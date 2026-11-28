@@ -1434,3 +1434,4 @@
 | 2026-11-28T23:28:21Z | TBD | W131.1 re-run: install batch pre-check then five approved installs. PURPOSE: BREADTH B1/B3/B4 + EXECUTION E1; surface_delta up to +5 |
 | 2026-11-28T23:33:12Z | W131.1-rerun | CLOSED — W131.1 re-run: no work done; stood down because W131.2 (live, GG-2014 box memory fix) owns the five approved installs (commit `4e6dba6`) |
 | 2026-11-28T23:33:29Z | W131.1-rerun | CLOSED — merge confirmed, HEAD (ee366f1) is ancestor of origin/main — stood down; W131.2 owns the five approved installs (GG-2014) |
+| 2026-11-28T23:52:04Z | W131.4 | CLOSED — W131.4: H-DEPTH-PAM-5 factor table built from PIT archetypes (seasons <=2025-26), frozen with sha256 in PREREG and HYPOTHESIS_DOCTRINE (PR #610); PAM5 arm has written zero rows so far. (commit `8505aad`) |

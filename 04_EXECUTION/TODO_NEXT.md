@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-11-28T23:35:00Z (W131.1-rerun — W131.1 re-run: no work done; stood down because W131.2 (live, GG-2014 box memory fix) owns the five approved installs) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261128T2335Z_W131_1_RERUN.md` for full session detail.
+**Last reviewed:** 2026-11-28T23:55:00Z (W131.4 — W131.4: H-DEPTH-PAM-5 factor table built from PIT archetypes (seasons <=2025-26), frozen with sha256 in PREREG and HYPOTHESIS_DOCTRINE (PR #610); PAM5 arm has written zero rows so far.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261128T2355Z_W131_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
