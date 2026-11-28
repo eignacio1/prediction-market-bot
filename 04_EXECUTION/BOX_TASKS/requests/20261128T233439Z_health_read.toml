@@ -1,0 +1,2 @@
+task = "health_read"
+note = "W131.2 step 2: which fault makes the healthcheck UNHEALTHY"
