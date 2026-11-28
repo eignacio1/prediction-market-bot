@@ -1436,3 +1436,4 @@
 | 2026-11-28T23:33:29Z | W131.1-rerun | CLOSED — merge confirmed, HEAD (ee366f1) is ancestor of origin/main — stood down; W131.2 owns the five approved installs (GG-2014) |
 | 2026-11-28T23:52:04Z | W131.4 | CLOSED — W131.4: H-DEPTH-PAM-5 factor table built from PIT archetypes (seasons <=2025-26), frozen with sha256 in PREREG and HYPOTHESIS_DOCTRINE (PR #610); PAM5 arm has written zero rows so far. (commit `8505aad`) |
 | 2026-11-28T23:53:28Z | W131.4 | CLOSED — merge confirmed, HEAD (ea58270) is ancestor of origin/main — H-DEPTH-PAM-5 factor table frozen (PR #610); PAM5 arm rows 0 so far |
+| 2026-11-28T23:53:23Z | W131.2 | CLOSED — merge confirmed, HEAD (eb6ea40) is ancestor of origin/main — box memory fix merged (#609); verification + 0 installs pending next NBA slate |

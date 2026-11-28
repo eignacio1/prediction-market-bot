@@ -3781,3 +3781,5 @@ nhl_inplay_install, data_offload_install (this also accepts MoneyPuck's terms), 
 - MoneyPuck terms accepted via data_offload_install: data is free for non-commercial use; credit MoneyPuck.com wherever it is used.
 - No real capital, Kelly unchanged (Hard Rule 2). props_arm_orders_install places flat demo stakes only (ADR-0072 demo forward test).
 - mlb_board_install must run by 2027-03-18 (MLB season start).
+
+| 2026-11-28 | W131.2 | Operator approved merging PR #609 (box memory fix, GG-2014) past a red CI `test` job ("Proceed with rec"); the failing NBA seat/tension tests (GG-2015) are outside the diff and likely predate it, not verified against a clean main. Installs stay unfiled until the post-slate memory read is GREEN (MemAvailable >= 250 MB, 0 OOM kills/24h, budget GREEN); Hard Rule 14 holds. |
