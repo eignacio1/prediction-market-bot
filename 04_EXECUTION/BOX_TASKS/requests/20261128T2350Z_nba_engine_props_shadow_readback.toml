@@ -1,0 +1,2 @@
+task = "nba_engine_props_shadow_readback"
+note = "W131.4: PAM5 arm rows + last row; confirm no 2026-27 PAM5 row scored; check pam_pit records.jsonl present on box"
