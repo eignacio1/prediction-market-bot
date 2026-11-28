@@ -45,15 +45,12 @@ def test_order_counts_by_sport_and_epoch(tmp_path):
     assert r["per"]["NHL|FADE"]["skips_7d"] == 1 and [p["order_id"] for p in r["placed"]] == ["o1"]
 
 
-def test_fills_by_sport_pnl_and_unlooked_orders():
-    placed = [{"sport": "nba", "order_id": "a", "ticker": "T", "side": "yes", "entry_price": 0.4},
-              {"sport": "nba", "order_id": "b", "ticker": "T", "side": "yes", "entry_price": 0.4},
-              {"sport": "nba", "order_id": "c", "ticker": "T", "side": "yes", "entry_price": 0.4}]
-    ans = {"a": {"fills": 1, "settled": True, "won": True, "price": 0.4}, "b": {"fills": 0}}
-    out = sob.fills_by_sport(placed, lambda o, t: ans.get(o))
-    n = out["NBA"]
-    assert (n["orders"], n["looked_up"], n["filled"], n["settled"]) == (3, 2, 1, 1)
-    assert abs(n["pnl_per_filled_before_fees"] - 0.6) < 1e-9
+def test_join_line_reports_complete_counts_and_unresolved():
+    b = {"placed": 10, "unresolved": 2, "filled": 4, "filled_full": 3, "filled_partial": 1, "fill_rate": 0.5, "fill_rate_n": 8,
+         "settled": 3, "E2_before_fees": 0.1, "E2_after_fees": 0.08, "E2_contracts": 12.0, "E3_win_fills": 0.6, "E3_n_fills": 3,
+         "E3_win_nonfills": 0.4, "E3_n_nonfills": 4}
+    ln = sob.join_line(b)
+    assert "4 filled of 10 placed" in ln and "2 unresolved" in ln and "+0.100 before / +0.080 after" in ln and sob.join_line(None) is None
 
 
 def test_red_signals_surface_silent_arm_health_and_budget():
