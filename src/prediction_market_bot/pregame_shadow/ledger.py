@@ -36,17 +36,19 @@ class CellLedger:
             self._size = size
             self._keys = set()
             if self.path.exists():
-                lines = self.path.read_text().splitlines()
-                for i, line in enumerate(lines):
-                    if not line.strip():
-                        continue
-                    try:
-                        r = json.loads(line)
-                        self._keys.add((r["run_id"], r["market_ticker"]))
-                    except (ValueError, KeyError, TypeError) as e:
-                        # GG-672: one torn line (crash mid-append) must not take the whole arm down.
-                        # Rows are never rewritten here; the line is skipped for dedup and alarmed.
-                        alarm(f"{self.path}:{i + 1}: unparseable shadow-ledger line skipped ({e!r})")
+                # W131.2 / GG-2014: stream the file (one line resident), never read_text().splitlines()
+                # -- the whole-file list was the T3 pregame shadow's peak-RSS driver on the 1 GB box.
+                with self.path.open() as fh:
+                    for i, line in enumerate(fh):
+                        if not line.strip():
+                            continue
+                        try:
+                            r = json.loads(line)
+                            self._keys.add((r["run_id"], r["market_ticker"]))
+                        except (ValueError, KeyError, TypeError) as e:
+                            # GG-672: one torn line (crash mid-append) must not take the whole arm down.
+                            # Rows are never rewritten here; the line is skipped for dedup and alarmed.
+                            alarm(f"{self.path}:{i + 1}: unparseable shadow-ledger line skipped ({e!r})")
         return self._keys
 
     def append(self, row: dict, row_extra: dict | None = None) -> bool:

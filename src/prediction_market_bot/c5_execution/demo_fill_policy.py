@@ -340,20 +340,23 @@ def pending_cancels(p: Optional[Path] = None) -> dict[str, dict]:
     sched: dict[str, dict] = {}
     done: set[str] = set()
     transient: Counter = Counter()
-    for line in p.read_text().splitlines():
-        try:
-            r = json.loads(line)
-        except ValueError:
-            continue
-        ev = r.get("event")
-        if ev == "cancel_scheduled":
-            sched[r["order_id"]] = r
-        elif ev == "cancel_failed" and r.get("venue_transient"):
-            transient[r.get("order_id")] += 1
-            if transient[r.get("order_id")] >= SWEEP_MAX_TRANSIENT:
+    # W131.2 / GG-2014: stream the log (the sweeper calls this every 10 s) and keep only the full
+    # cancel_scheduled record -- other event rows are dropped as read, not held as a whole-file list.
+    with p.open() as fh:
+        for line in fh:
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            ev = r.get("event")
+            if ev == "cancel_scheduled":
+                sched[r["order_id"]] = r
+            elif ev == "cancel_failed" and r.get("venue_transient"):
+                transient[r.get("order_id")] += 1
+                if transient[r.get("order_id")] >= SWEEP_MAX_TRANSIENT:
+                    done.add(r.get("order_id"))
+            elif ev in CANCEL_DONE_EVENTS:
                 done.add(r.get("order_id"))
-        elif ev in CANCEL_DONE_EVENTS:
-            done.add(r.get("order_id"))
     return {oid: r for oid, r in sched.items() if oid not in done}
 
 
