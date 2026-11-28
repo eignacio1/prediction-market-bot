@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-10 · Wave 131 in flight (written 2026-11-25 20:55 PT). One block: W131.1 install batch, all five approved by name 20:42 PT.**
+> **SW-10 · Wave 131: three Sonnet blocks, paste each into its own terminal. W131.2 red alert (box memory, then the five approved installs) · W131.3 complete fill join (EXECUTION) · W131.4 freeze the PAM-5 factor table (DEPTH / PAM). Written 2026-11-28 15:40 PT. W131.1 closed, installs NOT filed (GG-2014).**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -93,11 +93,115 @@ red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind 
 ---
 
 
-## ▶ NOW — WAVE 131 · SW-10 · written 2026-11-25 20:55 PT · one Sonnet terminal
+## ▶ NOW — WAVE 131 · SW-10 · three Sonnet blocks (operator 11-28: "give me the next wave")
 
-**Pushback:** five new crons on a 1 GB box with ~430 MB free (03:15Z). Each installer gates itself on disk and budget, but the block reads memory and budget first and stops on RED. **Surface:** up to +5 cron blocks. **Dependencies:** none. The rest of Wave 131 is written after this closes.
+**W131.1 CLOSED 2026-11-25 21:04 PT, installs NOT filed:** the pre-check found the box at 40 MB free, 20 OOM kills in 24 h, SURFACE BUDGET RED (GG-2014). The approval and queue reset landed (`c2d1691`, `4b664c3`).
 
-### W131.1 — INSTALL BATCH (operator-approved by name 2026-11-25 20:42 PT)
+**Pushback:** the box is RED, so Hard Rule 14 holds every install and new running component until W131.2 turns it green. W131.3 and W131.4 add nothing that runs: one read-only allowlisted box task and one frozen file. A memory fix that changes no arm moves no pillar, but the red alert forces it. The two build blocks go at EXECUTION (the weakest pillar) and PAM. **Surface:** W131.2 0 then up to +5 (installs, only on GREEN) · W131.3 +1 read-only box task, 0 crons · W131.4 0. **Dependencies:** none between blocks, and no block's merge needs another's. Shared files: W131.3 alone edits `scripts/box_tasks.py`; W131.2 alone edits `RUNTIME_REGISTRY.toml` and the queue; W131.4 alone edits `12_EXPLORATORY/pam_archetype/` and its HYPOTHESIS_DOCTRINE row.
+
+**Wave 131 common rules (every block, before anything else):**
+1. Read `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md` from origin/main and quote its first line. It applies unchanged, except where the rules below differ.
+2. **Box tasks with three terminals at once:** the workflow queues runs in one concurrency group, and GitHub keeps only ONE pending run. A request pushed while another is waiting can silently replace it. So: one request per push; wait for `results/<same stem>.md`; if it hasn't appeared within 10 minutes of the running job finishing, re-file it under a new stem. Never assume a result you didn't read.
+3. RED box: no block installs, enables or schedules anything, except W131.2 step 5 after GREEN. Read tasks are allowed. Run heavy reads outside the NBA slate (00:00-06:00 UTC).
+4. Words: a losing look closes only that hypothesis ("hypothesis closed (ID, parked for R&D)"); never "no edge". Every number is scored per arm / leaf, net after costs where money is involved.
+
+### W131.2 — RED ALERT: BOX MEMORY (GG-2014), THEN THE FIVE APPROVED INSTALLS
+
+```
+W131.2 - RED ALERT - FIX BOX MEMORY (GG-2014), CONFIRM COMBO ARMS, THEN FILE THE FIVE APPROVED INSTALLS - MODEL: Sonnet
+PURPOSE: PLUMBING (red alert, Hard Rule 14) that unblocks BREADTH B1/B3/B4 + EXECUTION E1. Measure: MemAvailable at NBA peak,
+OOM kills / 24 h, SURFACE BUDGET colour; then installs filed.
+
+0. Session start per CLAUDE.md (worktree, claim, scan). git fetch; work from origin/main. Read GG-2014 and
+   results/20261126T0452Z_box_memory_read.md first.
+1. Read the box fresh: box_memory_read, then capacity_read, then budget_read - one push each, wait for each result before the
+   next push (a newer push CANCELS an in-flight box run, W130.1).
+2. Diagnose before fixing. Window's read of the 04:52Z result (verify it, don't trust it):
+   - The "3-4 copies" are mostly sh / flock / timeout wrappers at ~1-2 MB, not duplicate interpreters. Check parent pids. If
+     so, fix box_memory_read.py to count interpreters only, and correct GG-2014's text.
+   - The real weight: run_nba_pregame_shadow.py --bands T3 (rss 227 MB, PEAK 753 MB, 565 MB in swap on a 1 GB box);
+     demo_cancel_sweeper.py (218 MB rss, runs EVERY MINUTE with no flock in deploy/cron_demo_fill.conf);
+     nba_engine.live (131 MB rss).
+   Find why each one is that big (whole-file loads, unbounded history, import weight) and whether runs overlap.
+3. Fix in code, smallest change that works, no behaviour change to any arm's rows or orders: stream / bound what the T3
+   pregame shadow loads; flock the sweeper and cut its memory (frequency change only with a written derivation); stagger
+   minutes if jobs collide. Every cap change cites its own derivation (GG-1935). Tests; PR; CI green; merge. Confirm the box
+   pulled it (deploy_truth_read HEAD).
+4. Re-read after the next full NBA slate: box_memory_read + budget_read + silent_arms_read. GREEN means MemAvailable >= 250 MB
+   at the NBA peak, 0 OOM kills in the last 24 h, and SURFACE BUDGET GREEN. The two silent NBA combo arms (W126.4 shadow,
+   W130.3 RFQ demo) must have rows from that slate, or a found and fixed cause. If not GREEN: stop, write the numbers into
+   GG-2014, hand off. Do not install.
+5. Only if GREEN: run W131.1 steps 3-7 unchanged (pre-check, then props_arm_orders -> nhl_inplay -> data_offload ->
+   archive_dense -> mlb_board, each with its readback, one at a time; registry flips; strike in Needs your decision).
+   Operator authorization of 2026-11-25 20:42 PT stands (DECISION_LOG c2d1691).
+6. Handoff: memory before / after with result stems; what was fixed and why it was big; combo arms status; per install
+   result stem or "not filed, why"; surface_delta; what you did NOT verify. Close GG-2014 only if step 4 was GREEN.
+END OF BLOCK W131.2
+```
+
+### W131.3 — EXECUTION: COMPLETE FILL JOIN (B-136)
+
+```
+W131.3 - EXECUTION - COMPLETE FILL JOIN: E1 / E2 / E3 PER BOOK FROM EVERY DEMO ORDER, NOT A BUDGET-CAPPED SAMPLE - MODEL: Sonnet
+First: read 04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md from origin/main, quote its first line, then the Wave 131 common
+rules in ACTIVE_QUEUE.md NOW.
+PURPOSE: EXECUTION E1 (orders filled / placed, per book), E2 (P&L per filled contract, before AND after fees), E3 (win rate,
+fills vs non-fills = adverse selection). Today: NBA 41 of 1,686 placed looked up, NFL 3 of 18, NHL 0 of 316
+(STATE_OF_THE_BOT 11-26), because scripts/state_of_the_bot.py looks fills up one order at a time under a time budget.
+
+0. Session start per CLAUDE.md (worktree, claim, scan). Backlog B-136.
+1. Read how fills are fetched today: scripts/state_of_the_bot.py (fills_by_sport, FILLS_BUDGET_S), the arm-order reader it
+   calls, and the paginated pullers that already exist: src/prediction_market_bot/t4_fill_status.py (_paginate
+   /portfolio/fills) and scripts/w60_1_cohort_fill_truth.py (fills + settlements, retention horizons). Reuse; don't write a
+   third puller.
+2. Build one read-only fill join: page through demo GET /portfolio/fills and /portfolio/settlements to the end, once each,
+   then join to every post-epoch placed order (epoch 2026-11-06T01:03:42Z) by order_id. Bounded memory (stream pages, don't
+   hold raw JSON). Report the oldest fill the venue still returns. If it is newer than the epoch, say so and count the orders
+   that can't be resolved. Never call an unresolved order "unfilled".
+3. Output per book (sport x family x arm, YES/NO side kept): placed, filled (full / partial), fill rate; settled; P&L per filled
+   contract before fees AND after Kalshi's fee schedule (cite the fee formula's source in the code); win rate on fills vs the
+   same leaves' non-filled orders at settlement (E3). n on every number. No verdict: no frozen test reads this. It's the
+   measurement.
+4. Wire it: add a read-only allowlisted box task (name it fill_join_read) in scripts/box_tasks.py with a test, CI green,
+   merge. Make state_of_the_bot.py use the join instead of per-order lookups, so the state page's fills line is complete.
+5. Run fill_join_read once (00:00-06:00 UTC), then state_of_the_bot_read. Commit the regenerated STATE_OF_THE_BOT.md.
+6. Handoff: the per-book table (top 10 books by orders + all-sport totals), oldest fill returned, unresolved count, E1/E2/E3
+   before -> after with result stems, surface_delta (+1 read task, 0 crons), what you did NOT verify.
+END OF BLOCK W131.3
+```
+
+### W131.4 — DEPTH / PAM: FREEZE THE H-DEPTH-PAM-5 FACTOR TABLE BEFORE ANY 2026-27 SCORING
+
+```
+W131.4 - DEPTH / PAM - BUILD AND FREEZE THE H-DEPTH-PAM-5 FACTOR TABLE (PLAYER ARCHETYPE x OPPONENT ARCHETYPE) - MODEL: Sonnet
+First: read 04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md from origin/main, quote its first line, then the Wave 131 common
+rules in ACTIVE_QUEUE.md NOW.
+PURPOSE: DEPTH D3 / D5(b) NBA (PAM applied as a tested split) + PROOF P3. W130.4 pre-registered H-DEPTH-PAM-5 and turned on the
+PAM5 shadow arm, but left its factor table (scripts/pam_pit_factor_table.py -> factors_frozen.json) UNWRITTEN. PREREG §4: if the
+table isn't committed with its sha256 before the first 2026-27 PAM5 row is scored, H-DEPTH-PAM-5 is not judged this season.
+PAM is the operator's highest-value depth work ("it's not even 1/4 built out yet"). This is not a side task.
+
+0. Session start per CLAUDE.md. Read 12_EXPLORATORY/pam_archetype/PREREG.md in full and
+   11_MEMORY_HANDOFF/SESSION_HANDOFF_20261126T0300Z_W130_4.md.
+1. Before building: confirm nothing has scored a 2026-27 PAM5 row (grep the ledger readers and any scheduled look for
+   PAM5). If something has, STOP and report it. Don't write the table after a look.
+2. Build the table exactly as PREREG specifies: training seasons <= 2025-26 ONLY, using the point-in-time archetypes in
+   qualitative_data/pam_pit/nba/. No 2026-27 outcome may enter. Add a test that fails if any training row is dated after
+   2026-06-30. Change no PREREG parameter. If the PREREG is ambiguous, pick the reading that's most conservative for the
+   challenger, write the choice into the handoff, and do not edit the PREREG.
+3. Freeze: write factors_frozen.json, record its sha256 in the PREREG's freeze line (the only PREREG edit allowed, and it's
+   the one §4 asks for) and in HYPOTHESIS_DOCTRINE.md's H-DEPTH-PAM-5 row, same PR. CI green, merge.
+4. Confirm the PAM5 arm is writing: file nba_engine_props_shadow_readback (00:00-06:00 UTC) and report PREGAME_SHADOW_EXP047_PAM5
+   rows / last row. Whether it reads the frozen table at run time or needs a code path to: if it needs one, build it behind
+   the existing PM_PROPS_PAM5 flag with a test, so it never changes S's probability, and merge it. Change nothing on the box
+   beyond the normal 5-minute pull.
+5. Handoff: table sha256 + commit, training window, cells in the table, PAM5 rows logging yes/no (result stem), the judged-n
+   date the PREREG implies, surface_delta 0, what you did NOT verify. Never describe this as money or as PAM being "built";
+   it's one frozen factor for one forward test.
+END OF BLOCK W131.4
+```
+
+### W131.1 — INSTALL BATCH · CLOSED, NOT FILED (GG-2014) — kept for its steps 3-7 (operator-approved by name 2026-11-25 20:42 PT)
 
 ```
 W131.1 - INSTALL BATCH - FILE FIVE OPERATOR-APPROVED BOX INSTALLS, ONE AT A TIME, EACH READ BACK - MODEL: Sonnet
@@ -142,6 +246,7 @@ END OF BLOCK W131.1
 > **W131.1 STOPPED at the pre-check, 2026-11-26 04:52Z (GG-2014):** box free memory 39 MB (< 250 MB floor), 20 OOM kills / 24 h, SURFACE BUDGET RED (two silent NBA combo arms). Result stems `20261126T0452Z_box_memory_read`, `20261126T0452Z_budget_read`, `20261126T0501Z_silent_arms_read`. Next: a box memory/overlap fix wave, then re-run the pre-check and the five installs. Nothing to decide from the operator.
 >
 > **OPEN:**
+> - **Muse's git transport (Muse, 11-27):** Muse's runtime strips the SSH setting from its git config on every call, so Muse can't pull its queue or push snapshots. Fix it on Muse's side before runs resume Mon 11-30: allowlist that setting there, or give Muse HTTPS access with a token scoped to the archive repo only. Window recommends the scoped HTTPS token; never disable the safety wrapper.
 > - ~~SW-9's Monday check-in~~ DONE 2026-11-25 20:49 PT: cancelled (operator); re-scheduled into SW-10's chat for Mon 11-30 21:00 PT (`trig_01F9qqN998ufNNN7w9Vo1WXU`).
 > - Muse goalie / referee files on the box (W129.1): (a) read-only token in box .env, or (b) vendor small files at a pinned SHA. Window recommends (b), pinned past 11-24 after Muse resumes.
 > - Long-carried: GG-529 (EXP-038 second look before January) · leaf map v2 promotion (GG-2010) · PM_LEAF_MAP_VERSION is yours.
