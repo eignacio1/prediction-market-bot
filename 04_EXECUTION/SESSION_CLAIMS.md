@@ -1431,3 +1431,4 @@
 | 2026-11-26T05:04:22Z | W131.1 | CLOSED — merge confirmed, HEAD (de44d67) is ancestor of origin/main — install batch stopped at pre-check; GG-2014 |
 | 2026-11-28T23:27:30Z | B-136 | W131.3 fill join. PURPOSE: moves EXECUTION E1/E2/E3 (complete per-book fills, not budget-capped sample) |
 | 2026-11-28T23:28:01Z | GG-2014 | W131.2 red alert: box memory GG-2014, combo arms, then 5 approved installs. PURPOSE: MemAvailable at NBA peak, OOM kills/24h, SURFACE BUDGET colour |
+| 2026-11-28T23:28:21Z | TBD | W131.1 re-run: install batch pre-check then five approved installs. PURPOSE: BREADTH B1/B3/B4 + EXECUTION E1; surface_delta up to +5 |
