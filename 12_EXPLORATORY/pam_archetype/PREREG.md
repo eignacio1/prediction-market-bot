@@ -26,6 +26,7 @@ Every NBA season through 2025-26 has been read: **C2** 2023-24; **PAM-3** 2022-2
 Per stat s and cell c: `f_sc = (A + K) / (M + K)`, A = Σ actual stat and M = Σ S expected stat over training rows in the cell, K = 40 × the cell's mean S expected stat (a 40-game pseudo-prior at ratio 1, so thin cells shrink to S). Fit on training seasons only
 (2022-23 .. 2025-26), by `scripts/pam_pit_factor_table.py` (SW-10 builds it; committed as `12_EXPLORATORY/pam_archetype/factors_frozen.json`
 with its sha256 **before** the first PAM5 row of 2026-27 is scored). Challenger mean = f_sc × S mean; same engine draws and strike code.
+**FROZEN (W131.4, 2026-11-28): `factors_frozen.json` sha256 = `b7e51d99a53a60ebe2232903b771ad5a5c632fd54bb1cabd81190002117570cc`.**
 **If the table is not committed before 2026-27 game 1 of the season's scoring, H-DEPTH-PAM-5 is not judged for 2026-27 (stated, not waived).**
 
 ## 5. Metric, power and rule
