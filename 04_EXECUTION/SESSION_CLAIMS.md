@@ -1432,3 +1432,4 @@
 | 2026-11-28T23:27:30Z | B-136 | W131.3 fill join. PURPOSE: moves EXECUTION E1/E2/E3 (complete per-book fills, not budget-capped sample) |
 | 2026-11-28T23:28:01Z | GG-2014 | W131.2 red alert: box memory GG-2014, combo arms, then 5 approved installs. PURPOSE: MemAvailable at NBA peak, OOM kills/24h, SURFACE BUDGET colour |
 | 2026-11-28T23:28:21Z | TBD | W131.1 re-run: install batch pre-check then five approved installs. PURPOSE: BREADTH B1/B3/B4 + EXECUTION E1; surface_delta up to +5 |
+| 2026-11-28T23:33:12Z | W131.1-rerun | CLOSED — W131.1 re-run: no work done; stood down because W131.2 (live, GG-2014 box memory fix) owns the five approved installs (commit `4e6dba6`) |
