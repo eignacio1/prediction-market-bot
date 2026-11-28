@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 326 of 349 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 327 of 350 are auto and unreviewed.
 
-**Counts:** Core=237 (139 OPEN), MLB=53 (19 OPEN), NBA=39 (18 OPEN), NHL=20 (9 OPEN) — 349 live gaps.
+**Counts:** Core=238 (140 OPEN), MLB=53 (19 OPEN), NBA=39 (18 OPEN), NHL=20 (9 OPEN) — 350 live gaps.
 
-## Core (237)
+## Core (238)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -243,6 +243,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2008 — OPEN · LOW _(auto)_: RIDE board demo caps (500 per event, 150 per day) are copies of real-money constants with no derivation of the
 - GG-2011 — OPEN · LOW _(auto)_: NBA_PLAYER_POINTS has no leaves in the frozen v1 map; its candidate leaves cannot reach D6 layers 6 and 7
 - GG-2012 — OPEN · LOW _(auto)_: No allowlisted box task reads the EXP-047-C2 ledger, so "C2 rows are logging" cannot be verified from a cloud 
+- GG-2014 — OPEN · HIGH _(auto)_: Box has ~39 MB free memory and 20 OOM kills in 24 h, so five approved installs are blocked by the pre-check (W
 
 ## MLB (53)
 

@@ -121,17 +121,21 @@ def hours_to_tip(row: dict, now: datetime) -> Optional[float]:
     return (t - now).total_seconds() / 3600.0
 
 
-def _read(path: Path) -> list:
-    out = []
+def _stream(path: Path):
+    """W131.2 / GG-2014: yield parsed rows one line at a time -- never the whole file as text plus a line list."""
     try:
-        for line in path.read_text().splitlines():
-            try:
-                out.append(json.loads(line))
-            except ValueError:
-                continue
+        with path.open() as fh:
+            for line in fh:
+                try:
+                    yield json.loads(line)
+                except ValueError:
+                    continue
     except FileNotFoundError:
-        pass
-    return out
+        return
+
+
+def _read(path: Path) -> list:
+    return list(_stream(path))
 
 
 def order_key(leaf_id: str, ticker: str, day: str) -> str:

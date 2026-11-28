@@ -79,21 +79,25 @@ def append_order_log(entry: dict, path: Optional[Path] = None) -> None:
         fh.write(json.dumps(entry, sort_keys=True) + "\n")
 
 
-def _read(path: Path) -> list:
-    out = []
+def _stream(path: Path):
+    """W131.2 / GG-2014: yield parsed rows one line at a time -- never the whole file as text plus a line list."""
     try:
-        for line in path.read_text().splitlines():
-            try:
-                out.append(json.loads(line))
-            except ValueError:
-                continue
+        with path.open() as fh:
+            for line in fh:
+                try:
+                    yield json.loads(line)
+                except ValueError:
+                    continue
     except FileNotFoundError:
-        pass
-    return out
+        return
+
+
+def _read(path: Path) -> list:
+    return list(_stream(path))
 
 
 def _placed(path: Optional[Path] = None) -> list:
-    return [e for e in _read(path or order_log_path()) if e.get("event") == ORDER_EVENT and e.get("ok")]
+    return [e for e in _stream(path or order_log_path()) if e.get("event") == ORDER_EVENT and e.get("ok")]
 
 
 def book_caps() -> asz.DemoBookCaps:
