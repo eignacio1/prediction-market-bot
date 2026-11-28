@@ -34,7 +34,6 @@ sys.path.insert(0, str(HERE))
 SPORTS = ("NBA", "NFL", "NHL", "MLB")
 OUT_REL = "04_EXECUTION/STATE_OF_THE_BOT.md"
 RES_DIR = "04_EXECUTION/BOX_TASKS/results"
-FILLS_BUDGET_S = 240
 PY = [sys.executable]
 
 # arm key (silent_arms.SPECS) -> (sport, ledger globs relative to the repo whose rows it counts). Exact names, never a sport
@@ -171,29 +170,15 @@ def order_counts(path: Path, now: datetime) -> dict:
             "skip_reasons": {f"{s}|{a}": dict(c.most_common(3)) for (s, a), c in skip_reasons.items()}, "placed": placed}
 
 
-def fills_by_sport(placed: list, fills_for: Optional[Callable]) -> dict:
-    """Per sport, post-epoch placed demo orders: filled, settled, win rate and P&L per filled contract before fees (settle minus
-    price). Only orders the (budgeted) lookup answered count; `looked_up` says how many that was."""
-    out: dict = defaultdict(lambda: {"orders": 0, "looked_up": 0, "filled": 0, "settled": 0, "pnl": []})
-    for r in placed:
-        if r.get("side") != "yes":
-            continue
-        c = out[str(r.get("sport") or "?").upper()]
-        c["orders"] += 1
-        f = fills_for(r["order_id"], r.get("ticker")) if fills_for else None
-        if f is None or f.get("status") == "unretrievable":
-            continue
-        c["looked_up"] += 1
-        if (f.get("fills") or 0) > 0:
-            c["filled"] += 1
-            if f.get("settled") and f.get("won") is not None:
-                c["settled"] += 1
-                price = f.get("price") if f.get("price") is not None else r.get("entry_price")
-                if price is not None:
-                    c["pnl"].append((1.0 - float(price)) if f["won"] else -float(price))
-    return {s: {**{k: v for k, v in c.items() if k != "pnl"},
-                "pnl_per_filled_before_fees": (sum(c["pnl"]) / len(c["pnl"])) if c["pnl"] else None, "n_pnl": len(c["pnl"])}
-            for s, c in out.items()}
+def join_line(b: Optional[dict]) -> Optional[str]:
+    """One sport's fills line from the complete fill join (W131.3): every placed post-epoch order, not a budget-capped sample."""
+    if not b:
+        return None
+    f = lambda v: "n/a" if v is None else f"{v:+.3f}"
+    return (f"- fills (complete join, all sides): {b['filled']} filled of {b['placed']} placed (full {b['filled_full']}, partial {b['filled_partial']}; "
+            f"{b['unresolved']} unresolved - older than the venue's fill horizon, not counted unfilled); fill rate {f(b['fill_rate'])} on n={b['fill_rate_n']}; "
+            f"settled {b['settled']}; P&L per filled contract {f(b['E2_before_fees'])} before / {f(b['E2_after_fees'])} after fees on {b['E2_contracts']} contracts; "
+            f"win rate fills {f(b['E3_win_fills'])} (n={b['E3_n_fills']}) vs non-fills {f(b['E3_win_nonfills'])} (n={b['E3_n_nonfills']})")
 
 
 def sh(cmd: str, timeout: int = 90) -> str:
@@ -247,12 +232,17 @@ def build(repo: Path = REPO, now: Optional[datetime] = None) -> str:
     import arm_orders_read as aor
     import d6_read
     oc = order_counts(aor.LOG, now)
-    fills_for, note, state, d6out, d6_err = None, "", None, None, None
+    fills_for, note, join, d6out, d6_err = None, "", None, None, None
     try:
         rows = d6_read.load_rows_slim(aor.LOG)
-        fills_for, note = aor.make_fills_for(rows)
-        if fills_for is not None:
-            fills_for, state = d6_read.budgeted(fills_for, FILLS_BUDGET_S)
+        client, note = aor.demo_client()
+        if client is not None:  # W131.3: ONE paged fills + settlements pull joined to every placed order (no per-order lookups, no budget)
+            from prediction_market_bot.c5_execution.placement import fill_join as fj
+            orders, meta = fj.load_placed(aor.LOG)
+            join = fj.run(orders, client._get, now)
+            join["orders"] = meta
+            fills_for = fj.fills_for_from(join.pop("records"))
+            del orders
         from prediction_market_bot.decision_trees import coverage
         ledger = coverage.ledger_evidence(__import__("itertools").chain(
             d6_read.ledger_rows(now - timedelta(days=d6_read.LEDGER_DAYS)), d6_read.passyds_t1_rows(now - timedelta(days=d6_read.LEDGER_DAYS))))
@@ -260,7 +250,6 @@ def build(repo: Path = REPO, now: Optional[datetime] = None) -> str:
         del rows
     except Exception as e:  # noqa: BLE001 - one broken section never blanks the page
         d6_err = f"{type(e).__name__}: {str(e)[:200]}"
-    fills = fills_by_sport(oc.get("placed", []), fills_for) if "error" not in oc else {}
     health = sh("awk '/^=== VPS Health Check/{buf=\"\"} {buf=buf $0 \"\\n\"} END{printf \"%s\", buf}' logs/health.log | grep -E '^(=== |\\[FAIL\\]|\\[WARN\\])'", 20)
     budget = sh(f"{sys.executable} scripts/runtime_registry.py live --refresh", 90)
     deploy = sh("python3 scripts/ops/deploy_truth.py check", 60)
@@ -273,7 +262,7 @@ def build(repo: Path = REPO, now: Optional[datetime] = None) -> str:
               "| arm | status | games in window | rows 24h | rows 7d | last row |", "|---|---|---|---|---|---|"]
         for a in [x for x in arms if x["sport"] == sp]:
             L.append(f"| {a['key']} | {a['status']} | {fmt(a['games_in_window'])} | {fmt(a['rows_24h'])} | {fmt(a['rows_7d'])} | {fmt(a['last_row'])} |")
-        L += ["", "**Demo orders** (arm-order log, post-epoch, YES side for fills)", ""]
+        L += ["", "**Demo orders** (arm-order log, post-epoch)", ""]
         per = {k.split("|", 1)[1]: v for k, v in oc.get("per", {}).items() if k.split("|", 1)[0] == sp}
         if "error" in oc:
             L.append(f"- not read: {oc['error']}")
@@ -284,16 +273,28 @@ def build(repo: Path = REPO, now: Optional[datetime] = None) -> str:
             for arm, v in sorted(per.items()):
                 L.append(f"| {arm} | {v.get('orders_24h', 0)}/{v.get('orders_7d', 0)}/{v.get('orders_epoch', 0)} | {v.get('would_7d', 0)} | "
                          f"{v.get('skips_7d', 0)} | {v.get('refused_epoch', 0)} |")
-        f = fills.get(sp)
-        if f:
-            L.append(f"- fills: {f['filled']} filled of {f['looked_up']} looked up ({f['orders']} placed YES-side); settled {f['settled']}; "
-                     f"P&L per filled contract before fees {fmt(f['pnl_per_filled_before_fees'])} on {f['n_pnl']} settled")
+        if join:
+            ln = join_line(join["all"] if sp == "ALL" else join["sports"].get(sp))
+            if ln:
+                L.append(ln)
+        elif sp != "ALL":
+            L.append(f"- fills: not read ({note or d6_err or 'no demo client'})")
         d = d6s.get(sp.lower())  # d6_read keys sports lowercase
         L.append(f"- **D6** {d['wired']}/{d['registered']} cells wired through 7 layers (cells per layer {'/'.join(map(str, d['per_layer']))})"
                  if d else f"- D6: not computed ({d6_err or 'sport not in read'})")
         L.append("")
-    if state is not None:
-        L.append(f"Fills lookup: {state['calls']} read-only GETs" + (" - BUDGET EXHAUSTED, fills may be understated" if state["exhausted"] else "") + ".")
+    if join:
+        h = join["horizon"]
+        L += ["## Fill join (E1/E2/E3, every post-epoch demo order)", "",
+              f"Venue fills pulled {h['fills_pulled']} (complete={h['fills_complete']}); settlements {h['settlements_pulled']} (complete={h['settlements_complete']}). "
+              f"Oldest fill the venue still returns: {h['oldest_fill']} (newer than the epoch: {h['oldest_fill_newer_than_epoch']}); "
+              f"orders older than that horizon, unresolvable: {h['orders_before_fill_horizon']} of {h['orders_joined']}.", "",
+              "| book (sport/family/arm/side) | placed | filled | rate (n) | settled | P&L/contract pre / post fee | win fills (n) vs non-fills (n) |", "|---|---|---|---|---|---|---|"]
+        g = lambda v: "n/a" if v is None else f"{v:+.3f}"
+        for b in join["books"][:10]:
+            L.append(f"| {b['sport']}/{b['family']}/{b['arm']}/{b['side']} | {b['placed']} | {b['filled']} | {g(b['fill_rate'])} ({b['fill_rate_n']}) | {b['settled']} | "
+                     f"{g(b['E2_before_fees'])} / {g(b['E2_after_fees'])} | {g(b['E3_win_fills'])} ({b['E3_n_fills']}) vs {g(b['E3_win_nonfills'])} ({b['E3_n_nonfills']}) |")
+        L.append("")
     if d6out:
         L.append(f"D6 overall: **{d6out['d6']['wired']}/{d6out['d6']['registered']}** read {d6out['read_utc']} "
                  f"({d6out['arm_order_rows']} arm-order rows, {d6out['ledger_rows']} ledger rows).")
