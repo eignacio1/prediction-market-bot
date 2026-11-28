@@ -1,0 +1,2 @@
+task = "box_memory_read"
+note = "W131.2 step 1: fresh read before diagnosis"
