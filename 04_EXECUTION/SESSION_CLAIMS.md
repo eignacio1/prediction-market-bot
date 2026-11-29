@@ -1451,3 +1451,4 @@
 | 2026-11-29T01:11:11Z | W132.1 | CLOSED — merge confirmed, HEAD (502d739) is ancestor of origin/main — partial: memory fixes #612/#616 on box, #617 merged not on box; post-slate verify + installs TO RUN |
 | 2026-11-29T01:19:47Z | TBD | W133.4 NFL same-game combo shadow script, prereg, not installed. PURPOSE: B4 parlay families logging 1->2 once installed, D3 +1 |
 | 2026-11-29T01:20:07Z | TBD | W133.2 fill rate per book + placement_v2 challenger OFF + W132 close-out. PURPOSE: EXECUTION E1 / PROOF P3 |
+| 2026-11-29T01:20:19Z | TBD | W133.3 PAM into NFL: PIT QB/RB/WR/TE archetypes + 1 prereg split + flagged shadow field. PURPOSE: DEPTH D5(b) NFL + D3 +1 |
