@@ -1457,3 +1457,4 @@
 | 2026-11-29T02:07:23Z | W133.3 | MERGED: NO — branch `session/20261129T012011Z-w133-3-pam-nfl` awaiting merge — W133.3: point-in-time NFL QB/RB/WR/TE archetypes (3,058 records), H-DEPTH-PAM-6 pre-registered (219 QB-games per leaf, first look end of 2027 season), pam_nfl logged field behind PM_PAM_NFL_LOG default OFF; PR #622 merged (commit `bec98db`) |
 | 2026-11-29T02:07:54Z | W133.3 | CLOSED — merge confirmed, HEAD (ce4ecf1) is ancestor of origin/main — NFL PIT PAM archetypes, H-DEPTH-PAM-6 pre-registered, PR #622 merged |
 | 2026-11-29T03:00:00Z | W133.2 | CLOSED — fill-cause read, placement_v2 (OFF) + H-EXEC-5 prereg merged (#620, #624, #627); Wave 132 close-out merged (#628); GG-2020 |
+| 2026-11-29T06:04:05Z | W133.1 | CLOSED — W133.1 box red: deploy-gap reader fixed, 4 memory hogs bounded, box NOT GREEN (no installs filed), GG-2014 open. (commit `6cfdaf8`) |

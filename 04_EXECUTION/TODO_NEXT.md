@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-11-29T02:07:00Z (W133.3 — W133.3: point-in-time NFL QB/RB/WR/TE archetypes (3,058 records), H-DEPTH-PAM-6 pre-registered (219 QB-games per leaf, first look end of 2027 season), pam_nfl logged field behind PM_PAM_NFL_LOG default OFF; PR #622 merged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261129T0200Z_W133_3.md` for full session detail.
+**Last reviewed:** 2026-11-29T06:10:00Z (W133.1 — W133.1 box red: deploy-gap reader fixed, 4 memory hogs bounded, box NOT GREEN (no installs filed), GG-2014 open.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261129T0610Z_W133_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.

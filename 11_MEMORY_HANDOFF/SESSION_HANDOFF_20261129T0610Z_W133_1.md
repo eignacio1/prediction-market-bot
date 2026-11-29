@@ -1,3 +1,19 @@
+<!-- session-meta
+task_id: W133.1
+tier: STANDARD
+timestamp: 2026-11-29T06:10:00Z
+commit: 6cfdaf8
+one_line_summary: W133.1 box red: deploy-gap reader fixed, 4 memory hogs bounded, box NOT GREEN (no installs filed), GG-2014 open.
+gg_touched: GG-2017, GG-2014
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: PLUMBING
+gap_measure: PLUMBING
+gap_delta: D6 17/129 wired (d6_read 2026-11-29); P1 25/49; MemAvailable low 137 MB -> 307 MB (box_memory_read, ssh sample 05:47Z)
+pattern_sweep: whole-file reads of 100+ MB jsonl logs: arm_orders _placed, dashboard, nhl_shadow_settle, exposure_gate.shadow_state fixed (#621,#625,#626); remaining ride_orders, state_of_the_bot, demo_cancel_sweeper ranked in GG-2014
+surface_delta: 0
+-->
+
 # SESSION HANDOFF — W133.1 BOX RED ALERT (Sonnet 5.5) — 2026-11-29T06:10Z
 
 Purpose measure: PLUMBING (Hard Rule 14). Result: **NOT GREEN. No install filed.**
