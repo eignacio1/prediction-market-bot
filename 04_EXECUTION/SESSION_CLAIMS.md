@@ -1439,3 +1439,4 @@
 | 2026-11-28T23:53:23Z | W131.2 | CLOSED — merge confirmed, HEAD (eb6ea40) is ancestor of origin/main — box memory fix merged (#609); verification + 0 installs pending next NBA slate |
 | 2026-11-28T23:59:25Z | GG-2014 | W132.1 red alert: verify #609 memory, combo RFQ silent, installs. PURPOSE: PLUMBING; MemAvailable/OOM/surface budget |
 | 2026-11-29T00:02:55Z | TBD | W132.3 PAM5 end to end: archetypes on box, classified/unclassified counted, frozen scorer. PURPOSE: DEPTH D5(b) NBA + PROOF P3 |
+| 2026-11-29T00:06:16Z | W132.4 | W132.4 NBA matchup engine v4 (flag OFF) PURPOSE: DEPTH D1 NBA matchup 0->1, D3 +1 challenger |
