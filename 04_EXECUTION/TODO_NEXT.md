@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-11-29T00:25:00Z (W132.2 — W132.2: main CI green again (NBA-T10 evidence + NBA_TENSIONS.md regenerated, GG-2015 resolved); Wave 131 window close-out landed.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261129T0025Z_W132_2.md` for full session detail.
+**Last reviewed:** 2026-11-29T00:50:00Z (W132.4 — W132.4 NBA engine v4 (matchup class) merged flag OFF (PR #614), EXP-NBAMATCHUP-001 pre-registered, GG-2016 zone gap.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261129T0002Z_W132_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.

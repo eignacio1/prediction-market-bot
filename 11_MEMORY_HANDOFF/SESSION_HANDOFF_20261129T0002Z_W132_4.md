@@ -1,3 +1,21 @@
+# Session Handoff — 2026-11-29T00:50Z (W132.4)
+
+<!-- session-meta
+task_id: W132.4
+tier: STANDARD
+timestamp: 2026-11-29T00:50:00Z
+commit: 4ea89bc
+one_line_summary: W132.4 NBA engine v4 (matchup class) merged flag OFF (PR #614), EXP-NBAMATCHUP-001 pre-registered, GG-2016 zone gap.
+gg_touched: GG-2016
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: DEPTH
+gap_measure: D1, D3
+gap_delta: none yet (D1 NBA matchup counts only once PM_NBA_V4 is on; D3 +1 challenger registered, PREREG @ PR #614)
+pattern_sweep: grepped src/ scripts/ tests/ for other callers of team_game_table / build_team_box / price_event_rows; only live_v3 and tests, all re-run green.
+surface_delta: 0
+-->
+
 # Handoff W132.4 — NBA engine v4 (matchup class), flag OFF
 
 **Last reviewed:** 2026-11-28. PR #614. `vision_pillar: DEPTH` — moves D1 (NBA factor classes: personnel, team, venue -> + matchup, **counts only once the flag is on**) and D3 (+1 pre-registered challenger, EXP-NBAMATCHUP-001). Hard Rule 12 measure: D1 / D3 as above, source `engine_v4.py` + PREREG.
