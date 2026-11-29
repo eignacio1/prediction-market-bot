@@ -173,6 +173,27 @@ def test_head_lag_ignores_unrelated_merges(tmp_path):
     assert r["state"] == "BEHIND_UNRELATED" and not r["alarm"]
 
 
+def test_head_lag_counts_cron_only_script_and_alarms(tmp_path):
+    """W133.1 (GG-2016): a scripts/ file no service imports (a cron job) unpulled for > 45 min must alarm."""
+    now = datetime.now(timezone.utc)
+    box, origin = _remote_pair(tmp_path, now)
+    _commit(origin, "scripts/combo_rfq_demo.py", "x=2\n", now - timedelta(minutes=20))
+    _fetch(box)
+    r = dt.head_lag(box, now=now)
+    assert r["state"] == "BEHIND" and not r["alarm"] and r["files"] == ["scripts/combo_rfq_demo.py"]
+    assert dt.head_lag(box, now=now + timedelta(minutes=40))["alarm"]
+    lines = dt.check(box, tmp_path / "st", "false", 6, now=now + timedelta(minutes=40))
+    assert any(l.startswith("ALARM box HEAD") and "cron" in l for l in lines)
+
+
+def test_docs_only_roots_match_vps_deploy_sh():
+    import re
+    from pathlib import Path
+    sh = (Path(__file__).resolve().parents[1] / "scripts/ops/vps_deploy.sh").read_text()
+    block = re.search(r"DOCS_ONLY_ROOTS=\((.*?)\)", sh, re.S).group(1)
+    assert tuple(block.split()) == dt.DOCS_ONLY_ROOTS
+
+
 def test_head_lag_ages_from_first_service_file_commit_not_latest(tmp_path):
     now = datetime.now(timezone.utc)
     box, origin = _remote_pair(tmp_path, now)

@@ -4,7 +4,7 @@ tier: STANDARD
 timestamp: 2026-11-29T02:00:00Z
 commit: see PR
 one_line_summary: W133.4: NFL same-game combo shadow script built, pre-registered (EXP-NFLCOMBO-001), registered as paused, install task stub NOT run; 62 of 4,024 in-schedule NFL same-game combos fully priced (1.5%)
-gg_touched: GG-2017 (new, OPEN: forward_test.py strike convention "> N" vs live ">= N")
+gg_touched: GG-2018 (new, OPEN: forward_test.py strike convention "> N" vs live ">= N")
 adr_touched: none
 plan_deliverable_moved: yes
 vision_pillar: BREADTH B4 (1 -> 2 parlay families once installed), DEPTH D3 (+1 pre-registered challenger); neither moves until installed
@@ -26,4 +26,4 @@ surface_delta: 0 (registry entry status paused, cron file not deployed, install 
 
 **Open for decision:** list is over 400k combos and hits the cap; a narrower server-side filter is needed. `series_ticker=KXMVECROSSCATEGORY` is accepted by the API but no NFL-specific filter was found. Board lines come from the nflverse schedule, not live Kalshi ladders.
 
-**Not verified:** Kalshi combo fee multiplier (fee is 0.07p(1-p) single-market formula); NFL moneyline tie rule (flag `ml_tie_rule_unverified`); semantics of the `...PROT` series; strike convention conflict with forward_test.py (GG-2017); a full Sunday slate under cron; pot_of_gold ask threshold 0.15 is a design choice, not derived; `tests/test_silent_arms_coverage.py` not runnable locally (Python 3.9, no tomllib; CI covers it); `test_runtime_registry` live-background test flaked once in a broad run and passes alone.
+**Not verified:** Kalshi combo fee multiplier (fee is 0.07p(1-p) single-market formula); NFL moneyline tie rule (flag `ml_tie_rule_unverified`); semantics of the `...PROT` series; strike convention conflict with forward_test.py (GG-2018); a full Sunday slate under cron; pot_of_gold ask threshold 0.15 is a design choice, not derived; `tests/test_silent_arms_coverage.py` not runnable locally (Python 3.9, no tomllib; CI covers it); `test_runtime_registry` live-background test flaked once in a broad run and passes alone.
