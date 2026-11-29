@@ -5204,3 +5204,9 @@ W133.1, 2026-11-29. W132.1 read the box as "behind origin/main, but no file a se
 **Status:** OPEN · **Severity:** MEDIUM
 
 W133.4, 2026-11-29. `nfl_engine/forward_test.py` says "a strike suffix N means YES iff value > N, so the threshold is N itself". Live markets checked 2026-11-29 say otherwise: `KXNFLSPREAD-26NOV29NOCIN-CIN11` is "Cincinnati wins by over 10.5", `KXNFLTOTAL-26NOV29LVCLE-39` is "over 38.5", `KXNFLTEAMTOTAL-26NOV29NOCIN-CIN22` is "over 21.5" (`floor_strike` N-0.5, `strike_type` greater), i.e. YES iff value >= N. The new combo pricer (`nfl_engine/combo_price.py`) uses >= N. Not fixed here (scope, Hard Rule 11). To do: check `engine_prob` / `outcome` in forward_test.py against the same markets, and if EXP-045's threshold is N rather than N-0.5 re-score any look already read. Related unverified: the Kalshi tie rule for NFL moneyline legs (flag `ml_tie_rule_unverified`, rows with it are excluded from scored rows in EXP-NFLCOMBO-001).
+
+
+### GG-2019 — NFL PIT archetypes use a hit-or-sack pressure proxy; true pressure, coverage faced, snap share and formation / motion are not available point-in-time for 2026
+**Status:** OPEN · **Severity:** LOW
+
+W133.3, 2026-11-29. `pam/nfl_pit_archetype.py` is pbp-only so fit and 2026 use share one definition. nflverse participation (`was_pressure`, routes, coverage) ends at 2025 and has no 2026 file; FTN (formation / motion) starts 2022 and is partial; snap share is not in pbp. The QB hold-and-absorb archetype therefore rests on (QB hit or sack) per dropback, not true pressure, and the TE inline archetype cannot see blocking snaps. Positions come from the season roster, not a position-as-of feed (small leakage). Registered unbuilt: `true_pressure`, `coverage_faced`, `snap_share`, `formation_motion`. Closes when a free 2026 source exists or the factor is declared paid-only. No pillar number depends on it; H-DEPTH-PAM-6 does not read pressure.
