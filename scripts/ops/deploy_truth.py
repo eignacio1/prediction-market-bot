@@ -37,6 +37,13 @@ OK_OUTCOMES = {"docs_only", "deployed", "pending_restart_done", "noop"}
 DEFAULT_SERVICES = ("t4-mlb", "pmbot-web-dashboard")
 # Services whose code is "anything the deploy restarts them for" (they restart on every code deploy).
 BROAD_PREFIXES = ("src/", "scripts/web_dashboard.py")
+# W133.1 (GG-2016): the roots vps_deploy.sh treats as docs-only (no gate, no restart). ANY other changed path is code the
+# deploy pulls, and cron entries run scripts/ and deploy/ files that no service imports. The box reader used to count
+# only service-imported files, so an unpulled cron-only change read "OK ... no file a service uses differs" and could
+# never alarm (W132.1 misread a one-minute race as a deploy gap for this reason). tests/test_deploy_truth.py pins this
+# tuple to vps_deploy.sh's DOCS_ONLY_ROOTS.
+DOCS_ONLY_ROOTS = ("03_DECISIONS/", "04_EXECUTION/", "11_MEMORY_HANDOFF/", "00_ADMIN/", "02_ARCHITECTURE_DESIGN/",
+                   "05_RESEARCH_EXPERIMENTS/", "07_TEST_VALIDATION_EVIDENCE/", "08_MODEL_RISK_GOVERNANCE/", "01_SPEC/")
 
 
 def _now() -> datetime:
@@ -202,7 +209,7 @@ def unapplied_changes(proj: Path, service: str, sha: str, head: str) -> tuple[li
 
 def head_lag(proj: Path, now: datetime | None = None, max_lag_min: float = MAX_HEAD_LAG_MIN,
              remote_ref: str = REMOTE_REF, services=DEFAULT_SERVICES) -> dict | None:
-    """W95.3 (GG-1462): is the box checkout behind `remote_ref` for a file a running service imports?
+    """W95.3 (GG-1462): is the box checkout behind `remote_ref` for a file a running service imports or a cron runs (W133.1)?
     The deploy tick fetches `remote_ref` every 5 min, so it is the box's own view of main. None = not a git
     checkout (nothing to say). Unrelated merges (docs, other scripts) never make the box "behind"; only the
     first commit touching a service-used file counts, aged from its committer time (GitHub squash = merge time)."""
@@ -219,6 +226,8 @@ def head_lag(proj: Path, now: datetime | None = None, max_lag_min: float = MAX_H
     hits: list[str] = []
     for svc in services:
         hits += [h for h in _hits(changed, relevant_files(proj, svc)) if h not in hits]
+    # W133.1 (GG-2016): cron-run scripts and every other non-docs path are pulled by the deploy tick too.
+    hits += [c for c in changed if c and not c.startswith(DOCS_ONLY_ROOTS) and c not in hits]
     if not hits:
         return {"state": "BEHIND_UNRELATED", "alarm": False, "head": head[:8], "remote": remote[:8]}
     t0 = _git(proj, "log", "--reverse", "--format=%ct", f"{head}..{remote}", "--", *hits[:50])
@@ -279,10 +288,10 @@ def check(proj: Path, state_dir: Path, systemctl: str, max_age_h: float, now: da
         if hl["state"] == "CURRENT":
             out.append(f"OK box HEAD {hl['head']} = {REMOTE_REF}")
         elif hl["state"] == "BEHIND_UNRELATED":
-            out.append(f"OK box HEAD {hl['head']} behind {REMOTE_REF} {hl['remote']}, no file a service uses differs")
+            out.append(f"OK box HEAD {hl['head']} behind {REMOTE_REF} {hl['remote']}, only docs-only paths differ")
         elif hl["state"] == "BEHIND":
             out.append(f"{'ALARM' if hl['alarm'] else 'OK'} box HEAD {hl['head']} behind {REMOTE_REF} {hl['remote']}: "
-                       f"{hl['n_files']} file(s) a service uses ({', '.join(hl['files'])}) unpulled for {hl['lag_min']} min "
+                       f"{hl['n_files']} code file(s) a service or cron uses ({', '.join(hl['files'])}) unpulled for {hl['lag_min']} min "
                        f"(alarm > {max_lag_min:g} min; check logs/vps_deploy.log for a red gate or dirty-tree abort)")
         else:
             out.append(f"UNKNOWN box HEAD vs {REMOTE_REF}: {hl['detail']}")
