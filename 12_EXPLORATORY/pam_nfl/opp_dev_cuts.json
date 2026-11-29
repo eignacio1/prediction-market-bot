@@ -1,0 +1,7 @@
+{
+ "fit_seasons": "2020-2025",
+ "n": 3221,
+ "opp_soft_above": 1.2197,
+ "opp_stiff_below": -12.6583,
+ "rule": "opp_dev >= opp_soft_above -> opp_soft (defense allows more passing yards); <= opp_stiff_below -> opp_stiff; else opp_mid"
+}

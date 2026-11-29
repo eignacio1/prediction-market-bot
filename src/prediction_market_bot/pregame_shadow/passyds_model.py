@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import re
 import unicodedata
 from datetime import datetime, timezone
@@ -276,6 +277,31 @@ def model_fields(m: dict, now: datetime, root: Optional[Path] = None) -> dict:
         if _RT is None:
             r = Path(root) if root else Path(__file__).resolve().parents[3]
             _RT = Runtime(r, r / "models", now)
-        return _RT.fields(m, now)
+        out = _RT.fields(m, now)
     except Exception as e:  # shadow row still lands with a null model and the reason
         return {**_NULL, "model_status": "error:" + type(e).__name__ + ":" + str(e)[:120]}
+    if os.environ.get("PM_PAM_NFL_LOG", "").lower() in ("1", "on", "true"):  # W133.3 logged field, default OFF; never touches model_p
+        out = {**out, "pam_nfl": _pam_nfl_field(_RT, m, now)}
+    return out
+
+
+def _pam_nfl_field(rt, m: dict, now: datetime) -> dict:
+    """Point-in-time PIT archetype of the market's QB (pam_pit/nfl). Logged only: no probability, sizing or arm reads it."""
+    try:
+        from prediction_market_bot.pam.store import pam_as_of
+        name = (m.get("no_sub_title") or m.get("yes_sub_title") or "").split(":")[0].strip()
+        key = norm_name(name)
+        when = pd.Timestamp(now.date())
+        hist = rt.qg[(rt.qg["name_key"] == key) & (rt.qg["gameday"] < when)]
+        if hist.empty or "player_id" not in hist.columns:
+            return {"status": "unclassified", "reason": "no_gsis_id"}
+        gid = str(hist["player_id"].iloc[-1])
+        root = Path(__file__).resolve().parents[3] / "qualitative_data" / "pam_pit"
+        rec = pam_as_of("nfl", gid, now.date(), root=root)
+        if rec is None:
+            return {"status": "unclassified", "reason": "no_record", "gsis_id": gid}
+        return {"status": "ok", "gsis_id": gid, "record_id": rec.record_id, "version": rec.classified_by.version,
+                "weights": {a.id: a.weight for a in rec.archetypes}, "top": max(rec.archetypes, key=lambda a: a.weight).id,
+                "confidence": rec.confidence, "effective_from": str(rec.effective_from)}
+    except Exception as e:
+        return {"status": "error", "reason": type(e).__name__ + ":" + str(e)[:80]}
