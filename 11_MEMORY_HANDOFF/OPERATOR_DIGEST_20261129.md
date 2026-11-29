@@ -7,3 +7,5 @@ Main had been failing its test suite since 11-26 because one NBA note had no sou
 - Not yet seen: whether the box has pulled this, and how many rows it logged. I'll check after the next NBA game window.
 - Known weakness: the classifications are from last season, so new players show as unclassified until they're rebuilt.
 - Pillar: DEPTH. This is a measurement of an input, not money. Zero real money at risk.
+
+**W132.1 (box memory).** The box was being killed for memory about 35 times a day. I fixed three of the heavy loaders so they hold far less in memory; no bets or orders changed. Two fixes are live on the box. The third, for the combo-parlay order job that has been silent since 11-26, is merged but the box won't pick it up on its own, because it only updates for service files. That needs your call on a deploy trigger. Still to do after tonight's NBA slate (about 07:00 UTC): check whether memory is healthy. The five installs wait on that; nothing is installed. Still zero real money at risk.

@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-11-29T00:50:00Z (W132.4 — W132.4 NBA engine v4 (matchup class) merged flag OFF (PR #614), EXP-NBAMATCHUP-001 pre-registered, GG-2016 zone gap.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261129T0002Z_W132_4.md` for full session detail.
+**Last reviewed:** 2026-11-29T00:45:00Z (W132.1 — W132.1: #609 confirmed on box; peaks measured; shadow dedup bounded (#612, #616, on box); combo fetch bounded (#617, merged, NOT on box: cron-only scripts don't trigger a pull); post-slate verification and installs TO RUN) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261129T0045Z_W132_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

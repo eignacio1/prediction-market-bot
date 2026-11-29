@@ -2,8 +2,8 @@
 task_id: W132.1
 tier: STANDARD
 timestamp: 2026-11-29T00:45:00Z
-commit: b61d948
-one_line_summary: W132.1: #609 confirmed on box; peaks measured; shadow dedup bounded (#612, #616, on box); post-slate verification and installs TO RUN
+commit: 054ee0d
+one_line_summary: W132.1: #609 confirmed on box; peaks measured; shadow dedup bounded (#612, #616, on box); combo fetch bounded (#617, merged, NOT on box: cron-only scripts don't trigger a pull); post-slate verification and installs TO RUN
 gg_touched: GG-2014 (numbers written, still OPEN)
 adr_touched: none
 plan_deliverable_moved: no
