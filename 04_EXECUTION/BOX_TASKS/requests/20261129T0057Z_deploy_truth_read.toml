@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W132.1: confirm box pulled #617 (combo fetch)"
