@@ -194,21 +194,14 @@ def main(argv=None) -> int:
         print(f"S ledger_dir={s_dir} written:", dict(rs["written"]))
     if os.environ.get("PM_PROPS_PAM5", "on").lower() != "off":      # W130.4 H-DEPTH-PAM-5 forward arm: S's p_yes + archetype cell in reasons; PM_PROPS_PAM5=off is the off-switch
         from prediction_market_bot.nba_engine import shrunk_means as SM
-        from prediction_market_bot.pam.store import PamStore
         from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name
         from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2
         from prediction_market_bot.pregame_shadow import nba_engine_props_archetype_forecaster as AR
         prev = json.loads((ROOT / "data" / "reference" / "nba_prev_season_2025_26.json").read_text())["players"]
         pit_root = ROOT / "qualitative_data" / "pam_pit"
-        pit_store, pit_recs = PamStore(pit_root), PamStore(pit_root).load("nba")
         name_map = json.loads((pit_root / "nba" / "name_map.json").read_text()) if (pit_root / "nba" / "name_map.json").exists() else {}
-        def pit_lookup(name, team, date):
-            pid = name_map.get(norm_name(name))
-            r = pit_store.as_of("nba", pid, date, known_at=date, records=pit_recs) if pid else None
-            if r is None:
-                return None, 0.0
-            top = max(r.archetypes, key=lambda x: x.weight)
-            return top.id, top.weight
+        pit_counts: dict = {}
+        pit_lookup = AR.make_pit_lookup(pit_root, name_map, norm_name, pit_counts)   # W132.3: point in time, counted
         fca = AR.NBAEnginePropsArchetype(games, pl, load_tips(tips_path), None, C2.parse_attempts(json.loads(store.read_text())),
                                          prev=prev, league=SM.league_band_rates(prev), lookup=pit_lookup)
         fca.out_lookup = _c1_out_lookup(fca)
@@ -220,6 +213,12 @@ def main(argv=None) -> int:
                       only_bands=({b.strip() for b in a.bands.split(",") if b.strip()} or None), on_row=None,
                       props_for=_props_supply(games, pl))
         print(f"PAM5 ledger_dir={a_dir} written:", dict(ra["written"]))
+        pc = fca.row_counts
+        n_rows = pc["player_classified"] + pc["player_unclassified"]
+        print(f"PAM5 archetype: records_loaded={'yes' if (pit_root / 'nba' / 'records.jsonl').exists() else 'NO'} "
+              f"rows_classified={pc['player_classified']} rows_unclassified={pc['player_unclassified']} "
+              f"classified_share={(pc['player_classified'] / n_rows if n_rows else float('nan')):.3f} "
+              f"lookups={dict(pit_counts)}")
     return 0
 
 
