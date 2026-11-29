@@ -119,6 +119,12 @@ def main(argv=None) -> int:
         sized.append((f.stat().st_size / 1e6, f.relative_to(ROOT)))
     for mb, f in sorted(sized, reverse=True)[:14]:
         print("  %8.1f MB  %s" % (mb, f))
+    print("\n== data inputs the forecasters load (W132.1: sum of file sizes, MB) ==")
+    for d in ("data/raw/nba", "data/raw/nhl/boxscore", "data/raw/nhl/schedule", "data/raw/nfl", "data/raw/mlb", "models"):
+        fs = [q for q in (ROOT / d).rglob("*") if q.is_file()] if (ROOT / d).exists() else []
+        big = max(fs, key=lambda q: q.stat().st_size) if fs else None
+        print("  %8.1f MB in %5d files  %s%s" % (sum(q.stat().st_size for q in fs) / 1e6, len(fs), d,
+              ("  (largest %s %.1f MB)" % (big.name, big.stat().st_size / 1e6)) if big else ""))
     sk = ROOT / "logs" / "t3_skips.jsonl"
     rws = [json.loads(x) for x in sk.read_text().splitlines() if x.strip()] if sk.exists() else []
     print("\n== lock skips (logs/t3_skips.jsonl): %d  %s ==" % (len(rws), json.dumps(Counter(r.get("runner") for r in rws))))

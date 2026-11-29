@@ -157,10 +157,13 @@ def append_rows(rows: list[dict], root: Path, on_row=None, extra_for=None) -> di
         if p not in seen:
             seen[p] = set()
             if p.exists():
-                for line in p.read_text().splitlines():
-                    if line.strip():
-                        d = json.loads(line)
-                        seen[p].add((d["run_id"], d["market_ticker"]))
+                # W132.1 / GG-2014: stream the file (one line resident); read_text().splitlines() held the whole
+                # cell ledger as text plus a line list on the 1 GB box. Same keys, same rows, no order change.
+                with p.open() as fh:
+                    for line in fh:
+                        if line.strip():
+                            d = json.loads(line)
+                            seen[p].add((d["run_id"], d["market_ticker"]))
         key = (r["run_id"], r["market_ticker"])
         if key in seen[p]:
             continue
