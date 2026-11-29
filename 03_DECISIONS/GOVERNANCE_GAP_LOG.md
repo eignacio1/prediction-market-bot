@@ -5193,3 +5193,10 @@ W131.2, 2026-11-28. CI `test` on PR #609 failed `tests/test_tensions.py::test_ev
 **Status:** OPEN · **Severity:** LOW
 
 W132.4, 2026-11-28. The only shot-zone table in the repo is a single 2025-26 snapshot (`12_EXPLORATORY/nba_depth_splits/profiles.json`), not as-of for any training season, so engine v4 (`nba_engine/engine_v4.py`) proxies zones by 3PA share and the 3P% / 2P% a team allows, from box scores. True zone mix needs per-season point-in-time zone tables (free sources first; a paid-only source stays a registered gap). Also unverified: v4's matchup shifts are fit on v2-core residuals because the v3 factor parquet is not rebuildable, so they assume orthogonality to the v3 availability factors (a joint refit would check it); the 2020 season is in training without a sensitivity test. Pre-registration: `12_EXPLORATORY/nba_matchup_engine/PREREG.md` section 3. Closes when a point-in-time zone table exists and a joint refit is run.
+
+### GG-2017 — deploy_truth head_lag ignored cron-only code changes, so a merged fix (#617) read as "no file a service uses differs"
+**Status:** RESOLVED · **Severity:** MEDIUM
+
+W133.1, 2026-11-29. W132.1 read the box as "behind origin/main, but no file a service uses differs" and concluded the box would not pull a cron-only change (#617). Reading `scripts/ops/vps_deploy.sh` in full shows that conclusion was wrong: the box pulls on ANY change outside its docs-only roots (`03_DECISIONS/ 04_EXECUTION/ 11_MEMORY_HANDOFF/ 00_ADMIN/ 02_ARCHITECTURE_DESIGN/ 05_RESEARCH_EXPERIMENTS/ 07_TEST_VALIDATION_EVIDENCE/ 08_MODEL_RISK_GOVERNANCE/ 01_SPEC/`); #617 was on the box within one 5-minute tick. The defect was the reader: `deploy_truth.head_lag` counted only files a service uses, so a cron-only script change could sit behind origin/main with no alarm.
+
+**RESOLVED W133.1, 2026-11-29.** `head_lag` now counts every changed file outside the same docs-only roots (a test pins the list to the array in `vps_deploy.sh`) and alarms after 45 min; docs-only differences read BEHIND_UNRELATED. Tests: `tests/test_deploy_truth.py` (17 pass with the arm_orders test).
