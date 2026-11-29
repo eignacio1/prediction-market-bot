@@ -26,9 +26,13 @@ class CellLedger:
         self.extra = dict(extra or {})      # constant labels appended to every row (e.g. season_phase)
         self.path = Path(base_dir) / f"{sport}_{market_type}_{band}.jsonl"
         self._keys: set[tuple[str, str]] | None = None
+        self._wanted: set[str] = set()   # W132.1: run_ids this process appends; only their keys are held (see _load)
         self._size: int = -1    # file size when _keys was last loaded; a change means another process appended
 
-    def _load(self) -> set[tuple[str, str]]:
+    def _load(self, only_wanted: bool = False) -> set[tuple[str, str]]:
+        """Dedup keys. ``only_wanted`` (W132.1, GG-2014): keep just the keys whose run_id this process has appended.
+        Exact for dedup, because a key is (run_id, market_ticker) and can only repeat within its own run_id; it drops
+        the other ~100k historical keys per cell (a 50 MB ledger x 12 cells) that held the shadow runners at 400-750 MB."""
         size = self.path.stat().st_size if self.path.exists() else 0
         if self._keys is not None and size != self._size:
             self._keys = None   # another process appended since our last load (W76.3, GG-748): re-read dedup keys
@@ -44,6 +48,8 @@ class CellLedger:
                             continue
                         try:
                             r = json.loads(line)
+                            if only_wanted and r["run_id"] not in self._wanted:
+                                continue
                             self._keys.add((r["run_id"], r["market_ticker"]))
                         except (ValueError, KeyError, TypeError) as e:
                             # GG-672: one torn line (crash mid-append) must not take the whole arm down.
@@ -61,7 +67,10 @@ class CellLedger:
         # W76.3 / GG-748: cross-process flock (<ledger>.lock) so concurrent runners appending to one arm's
         # ledger can neither lose nor interleave a row; dedup is re-checked under the lock.
         with file_lock(self.path):
-            keys = self._load()
+            if k[0] not in self._wanted:
+                self._wanted.add(k[0])
+                self._keys = None       # new run_id: reload its keys (a no-op for a run's later rows)
+            keys = self._load(only_wanted=True)
             if k in keys:
                 return False
             payload = line.encode()
