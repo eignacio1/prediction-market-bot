@@ -18,3 +18,10 @@ Main had been failing its test suite since 11-26 because one NBA note had no sou
 - Not yet green: the target is 250 MB free at the busiest moment, and I only saw about 10 minutes of the NBA slate. One health fault is still unnamed, and the combo order demo has been silent since 11-26.
 - So I filed none of the five approved installs. Zero real money at risk.
 - Next: check the 18:17Z combo run tonight, then fix the NBA player-points job (about 210 MB).
+
+## W134.1 — box red alert (07:00Z)
+**Not green. No installs filed.**
+- The healthcheck fault was a false alarm on MLB opening day. It read last season's schedule. Fixed.
+- The combo RFQ demo wrote nothing because the box killed it for running out of memory on 11-27 and 11-28. I cut the fetch size, and that is deployed. No run has happened since.
+- Still unmeasured: memory over a full NBA slate. Surface budget is still red until the 11-29 18:17Z combo run.
+- Next window: read that run, then the memory and budget reads. Only if green, file the five installs.
