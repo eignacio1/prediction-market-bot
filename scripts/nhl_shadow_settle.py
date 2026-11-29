@@ -29,7 +29,7 @@ def outcome_of(market: dict):
     return {"yes": 1, "no": 0}.get(market.get("result"))
 
 
-def settle_rows(rows: list[dict], markets: dict[str, dict]) -> list[dict]:
+def settle_rows(rows, markets: dict[str, dict]) -> list[dict]:
     out = []
     for r in rows:
         y = outcome_of(markets.get(r["market_ticker"], {}))
@@ -43,9 +43,16 @@ def settle_rows(rows: list[dict], markets: dict[str, dict]) -> list[dict]:
     return out
 
 
+def iter_jsonl(p: Path):
+    """One parsed row at a time (W133.1 / GG-2014: the whole ledger as text, a line list and a list of dicts peaked 451 MB)."""
+    with p.open() as fh:
+        for line in fh:
+            if line.strip():
+                yield json.loads(line)
+
+
 def read_cell_rows(root: Path) -> dict[Path, list[dict]]:
-    return {p: [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
-            for p in sorted(root.glob("NHL_*.jsonl"))}
+    return {p: list(iter_jsonl(p)) for p in sorted(root.glob("NHL_*.jsonl"))}
 
 
 def main(argv=None) -> int:
@@ -53,15 +60,14 @@ def main(argv=None) -> int:
     ap.add_argument("--root", default=str(SHADOW_DIR))
     a = ap.parse_args(argv)
     root = Path(a.root)
-    cells = read_cell_rows(root)
+    cells = sorted(root.glob("NHL_*.jsonl"))
     th = ni.Throttle(1.0)
     markets: dict[str, dict] = {}
     done: dict[Path, set] = {}
-    for p, rows in cells.items():
+    for p in cells:
         sp = root / "settled" / p.name
-        done[p] = {(d["run_id"], d["market_ticker"]) for d in
-                   (json.loads(l) for l in sp.read_text().splitlines() if l.strip())} if sp.exists() else set()
-    todo = {r["market_ticker"] for p, rows in cells.items() for r in rows
+        done[p] = {(d["run_id"], d["market_ticker"]) for d in iter_jsonl(sp)} if sp.exists() else set()
+    todo = {r["market_ticker"] for p in cells for r in iter_jsonl(p)
             if (r["run_id"], r["market_ticker"]) not in done[p]}
     for t in sorted(todo):
         try:
@@ -69,8 +75,8 @@ def main(argv=None) -> int:
         except ni.NhlHttpError:
             continue
     n = 0
-    for p, rows in cells.items():
-        new = [r for r in settle_rows(rows, markets) if (r["run_id"], r["market_ticker"]) not in done[p]]
+    for p in cells:
+        new = [r for r in settle_rows(iter_jsonl(p), markets) if (r["run_id"], r["market_ticker"]) not in done[p]]
         if new:
             sp = root / "settled" / p.name
             sp.parent.mkdir(parents=True, exist_ok=True)
