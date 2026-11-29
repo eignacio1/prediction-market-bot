@@ -265,14 +265,15 @@ def shadow_state(log_path: Path, notional: float = SHADOW_NOTIONAL_USD, order_ev
     market has not settled counts as open stake. Realized P&L is not tracked here (GG-1175)."""
     pos = []
     try:
-        for line in log_path.read_text().splitlines():
-            try:
-                e = json.loads(line)
-            except ValueError:
-                continue
-            if e.get("event") == order_event and e.get("ok") and e.get("order_id"):
-                pos.append({"kalshi_ticker": e.get("ticker"), "size_usd": float(e.get("stake_usd") or 0.0),
-                            "status": "OPEN"})
+        with log_path.open() as fh:  # streamed: the logs are 100+ MB (W133.1)
+            for line in fh:
+                try:
+                    e = json.loads(line)
+                except ValueError:
+                    continue
+                if e.get("event") == order_event and e.get("ok") and e.get("order_id"):
+                    pos.append({"kalshi_ticker": e.get("ticker"), "size_usd": float(e.get("stake_usd") or 0.0),
+                                "status": "OPEN"})
     except FileNotFoundError:
         pass
     return {"initial_bankroll_usd": notional, "total_realized_pnl": 0.0, "open_positions": pos}
