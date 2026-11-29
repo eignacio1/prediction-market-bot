@@ -56,7 +56,9 @@ def fee_default(p: float) -> float:
     return math.ceil(DEFAULT_FEE_MULT * p * (1 - p) * 1e4 - 1e-9) / 1e4
 
 
-def fetch_open_combos(limit_pages: int = 80) -> list:
+def fetch_open_combos(limit_pages: int = 80, keep=None, seen: dict | None = None) -> list:
+    """``keep`` (W132.1, GG-2014): predicate applied while paging so only matching combos stay resident (a full
+    fetch is ~80,000 market dicts, of which ~8 are same-game NBA); ``seen['fetched']`` still counts every combo."""
     out, cur = [], ""
     for _ in range(limit_pages):
         q = {"status": "open", "mve_filter": "only", "limit": 1000, **({"cursor": cur} if cur else {})}
@@ -70,7 +72,10 @@ def fetch_open_combos(limit_pages: int = 80) -> list:
                 time.sleep(2 + i)
         if d is None:
             break
-        out += [m for m in d.get("markets", []) if m.get("mve_selected_legs")]
+        page = [m for m in d.get("markets", []) if m.get("mve_selected_legs")]
+        if seen is not None:
+            seen["fetched"] = seen.get("fetched", 0) + len(page)
+        out += [m for m in page if keep is None or keep(m)]
         cur = d.get("cursor") or ""
         if not cur:
             break
@@ -198,7 +203,7 @@ def main(argv=None) -> int:
     def tip_for(suf):
         return fc.kickoff_for_event("KXNBAPTS-" + suf) and fc.kickoff_for_event("KXNBAPTS-" + suf)[0]
 
-    rows = build_rows(fetch_open_combos(), draws_for, tip_for, now, now.strftime("%Y%m%dT%H%M%SZ"))
+    rows = build_rows(fetch_open_combos(keep=same_game), draws_for, tip_for, now, now.strftime("%Y%m%dT%H%M%SZ"))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "NBA_SAME_GAME_COMBO.jsonl", "a") as f:
