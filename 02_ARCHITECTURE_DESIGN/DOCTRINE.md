@@ -1,6 +1,6 @@
 # DOCTRINE — the binding strategy, in one place
 
-**Last reviewed:** 2026-11-24 (SW-9, Wave 126 close) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+**Last reviewed:** 2026-11-28 (SW-10, Wave 131 close; reviewed, no change) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
 Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
 
 *Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
