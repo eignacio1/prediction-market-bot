@@ -1446,3 +1446,4 @@
 | 2026-11-29T00:48:09Z | W132.3 | MERGED: NO — branch `session/20261129T000221Z-w132-3-pam5` awaiting merge — W132.3: PAM5 point-in-time archetypes ship to the box, classified/unclassified counted per run, frozen H-DEPTH-PAM-5 scorer built (synthetic tests only). Box rows: not yet read. (commit `see PR #615`) |
 | 2026-11-29T00:48:21Z | W132.3 | CLOSED — merge confirmed, HEAD (9060464) is ancestor of origin/main — PAM5 archetypes on box + frozen scorer; PR #615 merged c1349b9 |
 | 2026-11-29T00:50:09Z | W132.3 | CLOSED — merge confirmed, HEAD (7b0363d) is ancestor of origin/main — PAM5 archetypes on box + frozen scorer; PR #615 merged c1349b9 |
+| 2026-11-29T00:54:35Z | W132.4 | CLOSED — merge confirmed, HEAD (c69a1f6) is ancestor of origin/main — NBA engine v4 matchup, flag OFF, PR #614/#618 |
