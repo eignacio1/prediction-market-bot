@@ -28781,3 +28781,195 @@ END OF BLOCK W131.1
 
 ---
 
+
+
+---
+
+## WAVE 132 NOW SECTION (with W131.3 carried), archived by SW-10 at the Wave 132 close (2026-11-28)
+
+## ▶ NOW — WAVE 132 · SW-10 · four Sonnet blocks (operator 11-28 15:54 PT: "set up next wave, send 4")
+
+**Wave 131 result (verified on GitHub 2026-11-28 ~16:00 PT):**
+- **W131.2:** memory fix merged (#609, `ab772a2`: streamed whole-file loads). The box had not pulled it at 23:49Z (box HEAD `ec45f342`) and memory is unverified. 0 of 5 installs filed. Merged past red CI (GG-2015) on the operator's go-ahead.
+- **W131.3:** fill join merged (#608, `ec45f34`). The first `fill_join_read` ran before the box pulled it (file not found); a retry (`20261128T235303Z`) has no result yet. **No handoff: still in flight.**
+- **W131.4:** H-DEPTH-PAM-5 factor table frozen (#610, `8505aad`). The PAM5 arm has written 0 rows, and `qualitative_data/pam_pit/nba/records.jsonl` is gitignored, so it is likely NOT on the box.
+- **Main CI is red:** GG-2015 (NBA tensions tests) and Docs Guard "Gaps-by-arm index is current". Three PRs were admin-merged past it.
+
+**Pushback:** the box is still RED (131 MB free, 39 OOM kills / 24 h at 23:29Z), and main CI is red. Two of four blocks are repair, which the red alert forces. The build blocks add nothing that runs until GREEN: W132.3's records file is data the existing arm reads; W132.4's challenger ships with its flag OFF. Merging past red CI three times in one wave is how unverified code reaches the box, so W132.2 makes main green first, and every block after it merges only on green. **Surface:** W132.1 0, then up to +5 installs (only on GREEN) · W132.2 0 · W132.3 0 (a data file for an existing arm) · W132.4 0 (flag off). **Dependencies:** no merge dependency between blocks. File owners: W132.1 `RUNTIME_REGISTRY.toml`, the combo RFQ code, the queue's Needs your decision · W132.2 `GOVERNANCE_GAP_LOG.md` status lines, `SEATS/nba.toml`, `NBA_TENSIONS.md`, `CLAUDE.md`, `DOCTRINE.md`, `WINDOW_ERROR_LOG.md`, `ACTIVE_QUEUE_ARCHIVE.md` · W132.3 `.gitignore`, `qualitative_data/pam_pit/`, `12_EXPLORATORY/pam_archetype/` · W132.4 `src/prediction_market_bot/nba_engine/`, `12_EXPLORATORY/nba_matchup_engine/` (new). If two blocks both need a new GG, each appends and regenerates `scripts/generate_gap_arm_index.py` after rebasing.
+
+**Wave 132 common rules (every block, before anything else):**
+1. Read `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md` from origin/main and quote its first line. It applies unchanged, except where the rules below differ.
+2. **Box tasks with several terminals:** GitHub keeps only ONE pending run per concurrency group, so a request pushed while another is waiting can silently replace it. One request per push; wait for `results/<same stem>.md`; if it hasn't appeared within 10 minutes of the running job finishing, re-file under a new stem. Never assume a result you didn't read. A request filed within ~5 minutes of a merge may hit the box before it pulls (W131.3: file not found). Read `deploy_truth_read` HEAD first.
+3. **Merge only on green CI.** Until W132.2 lands, a red check is acceptable only if it is exactly GG-2015's two tests and/or the gaps-by-arm index guard, and the handoff names it. Anything else red: fix it or stop.
+4. RED box: no block installs, enables or schedules anything, except W132.1 step 5 after GREEN. Read tasks are allowed; run heavy reads outside the NBA slate (slate ~00:00-07:00 UTC).
+5. Words: a losing look closes only that hypothesis ("hypothesis closed (ID, parked for R&D)"); never "no edge". Every number is scored per arm / leaf, net after costs where money is involved. A calibration gain is not money.
+
+### W132.1 — RED ALERT CLOSE-OUT: VERIFY THE MEMORY FIX, FIND THE SILENT COMBO RFQ, THEN THE FIVE INSTALLS
+
+```
+W132.1 - RED ALERT - VERIFY #609 ON THE BOX AFTER A FULL NBA SLATE, FIX WHAT'S STILL BIG, FIND WHY COMBO RFQ IS SILENT, THEN
+THE FIVE APPROVED INSTALLS - MODEL: Sonnet
+First: read 04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md from origin/main, quote its first line, then the Wave 132 common
+rules in ACTIVE_QUEUE.md NOW.
+PURPOSE: PLUMBING (red alert, Hard Rule 14) unblocking BREADTH B1/B3/B4 + EXECUTION E1. Measure: MemAvailable at NBA peak,
+OOM kills / 24 h, SURFACE BUDGET colour; combo RFQ rows; installs filed.
+
+0. THIS BLOCK ONLY, before anything else: replace 04_EXECUTION/ACTIVE_QUEUE.md with "Claude outputs/W132_WAVE_ACTIVE_QUEUE.md"
+   verbatim (docs-only commit, push), so the other three terminals read Wave 132 from main. Ignore every other ACTIVE_QUEUE
+   copy in Claude outputs. Then session start per CLAUDE.md. Read SESSION_HANDOFF_20261128T2355Z_W131_2.md and GG-2014.
+1. deploy_truth_read: confirm box HEAD includes ab772a2 (#609).
+2. Now, before the slate: diagnose the silent combo RFQ demo (W130.3, silent since 11-26 18:18Z) and combo shadow (W126.4) from
+   their logs and the OOM timestamps (box_memory_read now lists them). Fix the cause in code if it's ours (tests, green CI,
+   merge). If it's the OOM killer, say which process died and when. Also measure the state-file sizes the readers load.
+   W131.2's "why it was big" is an unmeasured hypothesis; make it a number.
+3. After a FULL NBA slate (after ~07:00 UTC; if your session can't wait, hand off with step 3 onward marked TO RUN and stop):
+   box_memory_read, budget_read, silent_arms_read, one push each. GREEN = MemAvailable >= 250 MB at the slate peak, 0 OOM kills
+   in the last 24 h, SURFACE BUDGET GREEN, both combo arms with rows from that slate.
+4. Not GREEN: name the next-biggest process by peak RSS with its measured input size, fix the biggest one (stream / bound it,
+   no row or order change, a derivation for any cap), merge on green, and write the numbers into GG-2014. Do not install.
+   Then hand off.
+5. GREEN only: W131.1 steps 3-7 unchanged (pre-check, then props_arm_orders -> nhl_inplay -> data_offload -> archive_dense ->
+   mlb_board, each with its readback, one at a time; one registry-flip PR; strike each in Needs your decision with its stem).
+   The operator's 2026-11-25 20:42 PT approval stands (DECISION_LOG c2d1691). Close GG-2014. Note: health's only other red
+   was mlb_board_arm_date, which the mlb_board install clears.
+6. Last: distance_read, d6_read, state_of_the_bot_read (one push each); commit the regenerated STATE_OF_THE_BOT.md. The window
+   recomputes the distance table from these.
+7. Handoff: memory before / after with stems; combo cause; per install stem or "not filed, why"; surface_delta; what you did
+   NOT verify.
+END OF BLOCK W132.1
+```
+
+### W132.2 — MAIN CI GREEN (GG-2015) + WAVE 131 WINDOW CLOSE-OUT
+
+```
+W132.2 - MAKE MAIN CI GREEN (GG-2015 + GAPS-BY-ARM INDEX GUARD) AND LAND THE WINDOW'S WAVE 131 CLOSE-OUT FILES - MODEL: Sonnet
+First: read 04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md from origin/main, quote its first line, then the Wave 132 common
+rules in ACTIVE_QUEUE.md NOW (if main doesn't show Wave 132 yet, wait for W132.1's queue commit).
+PURPOSE: PLUMBING (red alert: main CI red; three merges went past it in Wave 131). Measure: main CI conclusion on the latest
+commit = success.
+
+0. Session start per CLAUDE.md. Read GG-2015.
+1. Find the real cause of both failures: tests/test_tensions.py::test_evidence_cites_an_existing_file_or_gap ('nba',
+   'NBA-T10') and NBA_TENSIONS.md != render_tensions.render(SEATS/nba.toml). Check git log on SEATS/nba.toml,
+   NBA_TENSIONS.md and the test (W125.3 / W125.4 / W126.2). Fix the DATA to satisfy the test (cite a real file or gap for
+   NBA-T10; regenerate NBA_TENSIONS.md from the renderer). Never weaken or skip a test.
+2. Fix Docs Guard "Gaps-by-arm index is current": run scripts/generate_gap_arm_index.py and
+   scripts/lib/gg_id_uniqueness_check.py; commit the regenerated index.
+3. PR; CI fully green (all jobs, including Docs Guard); merge. Then confirm main's latest-commit CI is green and close GG-2015
+   with the run URL.
+4. Window close-out, docs-only, its own PR after step 3, merged on green:
+   a. Append to 04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md, verbatim, the file "Claude outputs/W131_NOW_ARCHIVE.md" (the Wave 131
+      NOW section; heading already in it).
+   b. Append to 04_EXECUTION/WINDOW_ERROR_LOG.md, verbatim, the file "Claude outputs/W70_WINDOW_ERROR.md".
+   c. 02_ARCHITECTURE_DESIGN/DOCTRINE.md: change only the Last reviewed line to
+      "**Last reviewed:** 2026-11-28 (SW-10, Wave 131 close; reviewed, no change)". Everything after it on that line stays.
+   d. python3 scripts/claude_md_now.py --write; then in CLAUDE.md replace the "Window-maintained" block's heading date with
+      "(as of 2026-11-28, SW-10; ...)" and its "Last wave closed" bullet with:
+      "- **Last wave closed:** 131 (2026-11-28, SW-10). Box RED (memory, GG-2014): the five approved installs wait on W132.1.
+        H-DEPTH-PAM-5 factor table frozen (8505aad). Complete fill join merged (#608), first read pending. D6 18 of 129 (box
+        2026-11-26; not re-read since). Wave 132 in flight: memory verify + installs, main CI green, PAM5 end to end, NBA
+        matchup engine (D1)."
+5. Handoff: CI before / after with run URLs, GG-2015 cause, files landed in step 4 with commit SHAs, what you did NOT verify.
+END OF BLOCK W132.2
+```
+
+### W132.3 — PAM: PAM5 END TO END (ARCHETYPES ON THE BOX, ROWS LOGGING, THE SCORER BUILT)
+
+```
+W132.3 - DEPTH / PAM - GET H-DEPTH-PAM-5 LOGGING CLASSIFIED ROWS ON THE BOX AND BUILD ITS FROZEN SCORER - MODEL: Sonnet
+First: read 04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md from origin/main, quote its first line, then the Wave 132 common
+rules in ACTIVE_QUEUE.md NOW (if main doesn't show Wave 132 yet, wait for W132.1's queue commit).
+PURPOSE: DEPTH D5(b) NBA (PAM applied as a tested split, per leaf) + PROOF P3. W131.4 froze the factor table (8505aad) but:
+the PAM5 arm has 0 rows; qualitative_data/pam_pit/nba/records.jsonl is gitignored (.gitignore:96 *.jsonl), so the box
+likely has no archetypes and would log every player unclassified; and the scorer that applies the table doesn't exist.
+PAM is the operator's highest-value depth work. Not a side task.
+
+0. Session start per CLAUDE.md. Read 12_EXPLORATORY/pam_archetype/PREREG.md and SESSION_HANDOFF_20261128T2355Z_W131_4.md.
+1. Get the point-in-time archetypes onto the box, the way the bot already ships small data: a narrow .gitignore exception
+   for qualitative_data/pam_pit/nba/*.jsonl if the files are small (measure; this repo is public, so confirm nothing in
+   them is private or licensed - public box-score stats only) or a generation step the box already runs. No new cron. The
+   arm must read the archetypes as of each game date (point in time), never a later snapshot. Add a test for that.
+2. Make an unclassified player a counted, reported number (not a silent default): the arm's run line reports classified /
+   unclassified per run.
+3. Build the H-DEPTH-PAM-5 scorer exactly as PREREG specifies (the frozen table, its sha256 checked at load, the decision rule,
+   judged n 1,100). Unit-test it on SYNTHETIC rows only. Do not run it on 2026-27 rows; the look is at judged n.
+4. CI green; merge. After the box pulls (deploy_truth_read HEAD), and after the next NBA game window opens, run
+   nba_engine_props_shadow_readback (one push) and report PAM5 rows written and classified share. If no window has opened yet,
+   say so; don't call it broken.
+5. Update H-DEPTH-PAM-5's HYPOTHESIS_DOCTRINE row (scorer built; logging status) in the same PR as step 3.
+6. Handoff: records shipped (size, path), rows / classified share with stem, scorer path + tests, surface_delta 0, what you
+   did NOT verify. Never call this money or "PAM built".
+END OF BLOCK W132.3
+```
+
+### W132.4 — DEPTH D1: AN NBA PRE-GAME ENGINE THAT CONDITIONS ON MATCHUP (CHALLENGER, FLAG OFF)
+
+```
+W132.4 - DEPTH D1 - BUILD AN NBA PRE-GAME CHALLENGER ENGINE THAT CONDITIONS ON THE MATCHUP FACTOR CLASS, PRE-REGISTERED,
+SHIPPED WITH ITS FLAG OFF - MODEL: Sonnet
+First: read 04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md from origin/main, quote its first line, then the Wave 132 common
+rules in ACTIVE_QUEUE.md NOW (if main doesn't show Wave 132 yet, wait for W132.1's queue commit).
+PURPOSE: DEPTH D1 (factor classes a pre-game model conditions on: matchup 0 -> 1 for NBA) + D3 (+1 challenger). D1 is empty for
+every sport: no pre-game model conditions on matchup, weather or qualitative factors; today matchup exists only as tree splits
+(H-DEPTH-NBA-S2 shot-zone matchup). The operator's bar: "we can't even tell which PG's shoot better in the mid range with 2
+minutes left when their lineup is filled with defensive players against a team ranked #4 in defensive rating but #22 in
+perimeter shooting" (DOCTRINE 1b). This block puts matchup INSIDE the engine's game simulation, not only in a split.
+
+0. Session start per CLAUDE.md. Read the NBA engine (src/prediction_market_bot/nba_engine/, v3 = the current shadow), the
+   H-DEPTH-NBA-S1..S5 rows in HYPOTHESIS_DOCTRINE.md and their EXP (nba_depth_splits), and SEATS/nba.toml. Do NOT edit
+   SEATS/nba.toml (W132.2 owns it this wave).
+1. Design the matchup class as point-in-time team-vs-team inputs that change the simulated possessions: offense shot-zone mix
+   x opponent zone defence, pace interaction, opponent defensive rating split by perimeter / interior. Every input is as-of
+   the game date. Free data already in the repo first ($0); anything missing is a registered gap, not a purchase.
+2. Pre-register before any forward row (12_EXPLORATORY/nba_matchup_engine/PREREG.md + its HYPOTHESIS_DOCTRINE row, same PR):
+   challenger = v3 + matchup class; compared per cell and per leaf as an INPUT to the tree (does it change which arm a leaf
+   gets, net after costs), with calibration reported last; judged n derived from variance, forward 2026-27 rows only.
+   Training and fitting may use seasons <= 2025-26 only (every NBA season through 2025-26 has been read; nothing on them is
+   judged). Add a test that fails on any post-2026-06-30 training row.
+3. Build it as engine v4 behind a flag in the existing v3 runner, default OFF, logging to its own ledger beside v3 when on.
+   Measure its peak memory on the slate's largest input locally and report it: the box is at its memory limit, so the
+   flag is turned on only after the box is GREEN (W132.1), by the window, as a named step in a later wave.
+4. Tests; CI green; merge. Changes nothing on the box while the flag is off. Verify that claim in the handoff with the code
+   path.
+5. Handoff: inputs used (with as-of rule), PREREG path + judged n + first look date, peak memory measured, D1 before / after
+   (NBA: personnel, team, venue -> + matchup, once on), surface_delta 0, what you did NOT verify.
+END OF BLOCK W132.4
+```
+
+---
+
+### W131.3 — STILL IN FLIGHT (carried from Wave 131; let its terminal finish)
+
+
+```
+W131.3 - EXECUTION - COMPLETE FILL JOIN: E1 / E2 / E3 PER BOOK FROM EVERY DEMO ORDER, NOT A BUDGET-CAPPED SAMPLE - MODEL: Sonnet
+First: read 04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md from origin/main, quote its first line, then the Wave 131 common
+rules in ACTIVE_QUEUE.md NOW.
+PURPOSE: EXECUTION E1 (orders filled / placed, per book), E2 (P&L per filled contract, before AND after fees), E3 (win rate,
+fills vs non-fills = adverse selection). Today: NBA 41 of 1,686 placed looked up, NFL 3 of 18, NHL 0 of 316
+(STATE_OF_THE_BOT 11-26), because scripts/state_of_the_bot.py looks fills up one order at a time under a time budget.
+
+0. Session start per CLAUDE.md (worktree, claim, scan). Backlog B-136.
+1. Read how fills are fetched today: scripts/state_of_the_bot.py (fills_by_sport, FILLS_BUDGET_S), the arm-order reader it
+   calls, and the paginated pullers that already exist: src/prediction_market_bot/t4_fill_status.py (_paginate
+   /portfolio/fills) and scripts/w60_1_cohort_fill_truth.py (fills + settlements, retention horizons). Reuse; don't write a
+   third puller.
+2. Build one read-only fill join: page through demo GET /portfolio/fills and /portfolio/settlements to the end, once each,
+   then join to every post-epoch placed order (epoch 2026-11-06T01:03:42Z) by order_id. Bounded memory (stream pages, don't
+   hold raw JSON). Report the oldest fill the venue still returns. If it is newer than the epoch, say so and count the orders
+   that can't be resolved. Never call an unresolved order "unfilled".
+3. Output per book (sport x family x arm, YES/NO side kept): placed, filled (full / partial), fill rate; settled; P&L per filled
+   contract before fees AND after Kalshi's fee schedule (cite the fee formula's source in the code); win rate on fills vs the
+   same leaves' non-filled orders at settlement (E3). n on every number. No verdict: no frozen test reads this. It's the
+   measurement.
+4. Wire it: add a read-only allowlisted box task (name it fill_join_read) in scripts/box_tasks.py with a test, CI green,
+   merge. Make state_of_the_bot.py use the join instead of per-order lookups, so the state page's fills line is complete.
+5. Run fill_join_read once (00:00-06:00 UTC), then state_of_the_bot_read. Commit the regenerated STATE_OF_THE_BOT.md.
+6. Handoff: the per-book table (top 10 books by orders + all-sport totals), oldest fill returned, unresolved count, E1/E2/E3
+   before -> after with result stems, surface_delta (+1 read task, 0 crons), what you did NOT verify.
+END OF BLOCK W131.3
+```
+
+
+---
+

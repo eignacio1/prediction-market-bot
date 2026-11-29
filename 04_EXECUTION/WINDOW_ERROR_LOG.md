@@ -328,3 +328,13 @@ the conf and inferred the rest. It also called the memory diagnosis "verify it, 
 terminal caught it. **Cost:** a wrong lead in a red-alert block; the terminal spent time disproving it. **Caught by:**
 W131.2 (GG-2014 correction, `e6b0723`). **Pattern:** UNVERIFIED. **Rule:** a claim about code or config in a block is
 read from the whole file first, quoted with its line, or marked "unverified" in the block text.
+
+### W71 — 2026-11-28 16:01 PT · SW-10 · wrote a wave whose blocks waited on another block
+
+**What:** Wave 132's W132.2-.4 were told "if main doesn't show Wave 132 yet, wait for W132.1's queue commit", so three
+terminals were gated on a fourth for their rules, when the rules were already in a file on the operator's machine. The operator:
+"why the fuck did you send me a wave where blocks were dependent on 132.1 to run?" **Cost:** about a minute (W132.1 committed at
+15:59), plus an addendum the operator had to paste into two terminals. **Caught by:** the operator. **Pattern:** COLLISION /
+PROCESS. **Rule:** no block waits on another block for anything: rules, the queue commit, or a merge. Each block reads its rules
+from a file the operator already has. The queue commit is a record, not a gate. Every wave's Dependencies line is "none"
+unless the operator orders a sequence.

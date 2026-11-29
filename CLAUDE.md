@@ -28,17 +28,14 @@ Generated 2026-11-29 by `scripts/claude_md_now.py --write` from the code at that
   - NHL: 12 shadow · 9 not built
 - Not shadow, not unbuilt: mlb_player_prop_hits / T4M-ARITH - blocked; mlb_player_prop_hits / T4M-FLOW - blocked; mlb_player_prop_hits / T4M-PROJ - active; nba_player_points / T4 - dark.
 - Kelly (execution_bands.py): 0.0 on T1, T2, T3, T4-CORR, T4-EXIT, T4M-PROJ, T4NFL-ARITH, T4NFL-FLOW, T4NHL-ARITH, T4NHL-FLOW. Non-zero on a band with an ACTIVE cell: none. Provisional non-zero values on 12 bands with no ACTIVE cell; no real capital anywhere (Hard Rule 2).
-- Open governance gaps: 187 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
+- Open governance gaps: 189 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
 **Window-maintained (as of 2026-11-28, SW-10; RED in the session scan after 7 days):**
 - **In season:** NFL, NBA, NHL — game families as SHADOW arms logging every forecast, plus the ADR-0072 demo forward test with arm
   orders from the router (flat demo stakes, real fills, `kelly_fraction` 0). NBA player props log as 9 shadow cells. **MLB is idle**
   until the 2027 season; its 2026 rows are the look-back corpus.
-- **Last wave closed:** 131 (2026-11-28, SW-10). Box RED (memory, GG-2014): the five approved installs wait on W132.1.
-  H-DEPTH-PAM-5 factor table frozen (8505aad). Complete fill join merged (#608), first read pending. D6 18 of 129 (box
-  2026-11-26; not re-read since). Wave 132 in flight: memory verify + installs, main CI green, PAM5 end to end, NBA
-  matchup engine (D1).
+- **Last wave closed:** 132 (2026-11-28, SW-10). Box still RED (GG-2014): fixes #609 / #612 / #616 on the box; #617 blocked by a deploy gap (box skips cron-only changes), W133.1 fixing. Complete fill join: 258 of 3,715 demo orders filled; +0.075 per filled contract after fees (descriptive). PAM5 scorer built; NBA engine v4 (matchup) merged flag OFF. Wave 133 in flight: deploy gap + memory + installs, fill-rate challenger, PAM into NFL, NFL same-game parlays.
 - **Muse** (outside archive agent): reachable by Earl's message on Mondays only; the window watches it with `scripts/muse_check.py`
   (nightly in the window session) and `04_EXECUTION/MUSE_MONDAY_CHECKLIST.md` before every Monday message (W65, W66).
 
