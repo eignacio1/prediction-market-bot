@@ -1,7 +1,7 @@
 # Handoff W133.3 — NFL point-in-time PAM archetypes + one pre-registered split (2026-11-29)
 
 **vision_pillar:** DEPTH D5(b) NFL (PAM as a factor class) and D3 (+1 pre-registered challenger). **surface_delta:** 0 (no cron, no service, no registry entry; one default-OFF env flag on an existing writer).
-**gap_measure / gap_delta:** GG-2018 opened (LOW). **pattern_sweep:** grep of `src/ scripts/ tests/` for other PASSYDS row writers found only `passyds_prekickoff_snapshot.py` via `model_fields`; flag lives in `model_fields`, so every consumer gets it.
+**gap_measure / gap_delta:** GG-2019 opened (LOW). **pattern_sweep:** grep of `src/ scripts/ tests/` for other PASSYDS row writers found only `passyds_prekickoff_snapshot.py` via `model_fields`; flag lives in `model_fields`, so every consumer gets it.
 
 ## What shipped
 - **Classified:** QB 48, RB 86, WR 116, TE 61 distinct players across 3,058 snapshot records (one per 2026 game week, weeks 1-12; the last snapshot, 2026-11-19, classifies all 311 of them). Volume floors QB 150 dropbacks, RB 60 touches, WR 40 targets, TE 30 targets.
@@ -18,7 +18,7 @@
 - That `player_id` in the model's `qg` equals the gsis id in the roster for every QB (tested with synthetic ids and a shipped id, not across all 33 forward QBs).
 - Roster-position leakage (season roster, not as-of) and the dropped Balanced class.
 - Full CI and the box (the flag is untouched there). Not run: stub scan, `session_delta.sh`, `distance_to_optimum.py`.
-- Participation / FTN were not used; the pressure proxy is hit-or-sack (GG-2018).
+- Participation / FTN were not used; the pressure proxy is hit-or-sack (GG-2019).
 
 ## Next
 Operator decision only if a coarser split is wanted (new PREREG, new n). Box: turn the flag on after the next deploy; run line should report classified vs unclassified QB counts.
