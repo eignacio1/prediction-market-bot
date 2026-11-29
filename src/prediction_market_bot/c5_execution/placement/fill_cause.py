@@ -37,7 +37,7 @@ EXTENSION_S = 120    # how far past the cancel the lifetime test looks: the 60 s
 THIRDS = ((0, 20), (20, 40), (40, 60))  # fill-latency hazard bins across the life
 TICK = 0.01
 CAUSES = ("placement", "queue", "through", "lifetime", "market")
-EXTRA_KEYS = ("book_at_submit",)
+OFFSETS = (0, 1, 2, 3)  # ticks inside the own-side touch the flow counterfactual asks about
 
 
 def load_orders(path) -> Tuple[List[dict], dict]:
@@ -140,6 +140,14 @@ def fetch_trades(get: Callable, ticker: str, t0: float, t1: float, stats: dict, 
     return None
 
 
+def prints_at_or_below(trades: List[dict], o: dict, t0: float, t1: float, cents_up: int) -> int:
+    """Public trades in [t0, t1] that would have hit a resting buy raised ``cents_up`` ticks above the order's own-side limit
+    (price <= limit + cents_up). With the order inside the spread it is first in the queue at its new price, so for cents_up >= 1 this
+    is the number of trades that would have filled it (an upper bound only on size: one trade may be smaller than the order)."""
+    thr, at = trade_through(trades, {**o, "entry_price": float(o["entry_price"]) + cents_up * TICK}, t0, t1)
+    return thr + at
+
+
 def cause_of(o: dict, tch: Optional[dict], life_trades: Tuple[int, int], ext_trades: Tuple[int, int]) -> str:
     if tch is not None and tch["offset_ticks"] > 0:
         return "placement"
@@ -170,7 +178,7 @@ def hazards(latencies: List[float], placed: int) -> List[Optional[float]]:
 
 
 def analyse(recs: List[dict], orders: List[dict], cancels: Dict[str, datetime], get: Optional[Callable] = None,
-            sample: int = 25, sleep: float = 0.1) -> dict:
+            sample: int = 40, sleep: float = 0.05, sample_books: int = 12) -> dict:
     by_id = {str(o["order_id"]): o for o in orders}
     books: Dict[Tuple[str, str, str, str], List[dict]] = defaultdict(list)
     for r in recs:
@@ -181,6 +189,7 @@ def analyse(recs: List[dict], orders: List[dict], cancels: Dict[str, datetime], 
         books[key].append({"r": r, "o": o})
     stats = {"trade_calls": 0, "trade_failed": 0}
     rows = []
+    sampled = {k for k, _ in sorted(books.items(), key=lambda kv: -len(kv[1]))[:sample_books]}
     for key, items in books.items():
         n = len(items)
         res = [x for x in items if not x["r"].get("unresolved")]
@@ -211,7 +220,8 @@ def analyse(recs: List[dict], orders: List[dict], cancels: Dict[str, datetime], 
                "unfilled_rest_s_median": _med(rest), "unfilled_rest_n": len(rest)}
         # cause: sampled trades per book (evenly spaced over the unfilled, deterministic); placement needs no trades
         cc = {c: 0 for c in CAUSES}
-        samp = unf[:: max(1, len(unf) // sample)][:sample] if sample > 0 else []
+        cf = {k: [0, 0] for k in OFFSETS}  # k ticks inside the touch -> [eligible orders, orders with >= 1 print at/through that price]
+        samp = unf[:: max(1, len(unf) // sample)][:sample] if sample > 0 and key in sampled else []
         for x in samp:
             o, t = x["o"], parse_ts(x["o"].get("ts"))
             tc = tch[id(x)]
@@ -231,7 +241,19 @@ def analyse(recs: List[dict], orders: List[dict], cancels: Dict[str, datetime], 
                 continue
             c = cause_of(o, tc, trade_through(tr, o, t0, t_end), trade_through(tr, o, t_end, t_end + EXTENSION_S))
             cc[c] += 1
+            if tc is not None:
+                for k in OFFSETS:
+                    if k == 0 or round(tc["spread"] / TICK) + tc["offset_ticks"] - 1 >= k:  # room to the ask: limit + k must stay below it
+                        cf[k][0] += 1
+                        cf[k][1] += 1 if prints_at_or_below(tr, o, t0, t_end, k) > 0 else 0
         row["cause_sample"] = {"n": sum(cc.values()), "unfilled": len(unf), **cc}
+        row["flow_by_offset"] = {str(k): {"eligible": v[0], "with_print": v[1]} for k, v in cf.items()}
+        bp: Dict[str, List[int]] = defaultdict(lambda: [0, 0])
+        for x in res:
+            pl = str(x["o"].get("placement"))
+            bp[pl][0] += 1
+            bp[pl][1] += 1 if x["r"]["filled"] else 0
+        row["by_placement"] = {k: {"resolved": v[0], "filled": v[1]} for k, v in sorted(bp.items())}
         rows.append(row)
     rows.sort(key=lambda r: (-r["placed"], r["sport"], r["family"], r["arm"], r["side"]))
     return {"books": rows, "trade_stats": stats}
@@ -251,7 +273,7 @@ def sport_totals(books: List[dict]) -> dict:
     return out
 
 
-def run(orders_path, policy_log, get: Callable, sample: int = 25, now: Optional[datetime] = None) -> dict:
+def run(orders_path, policy_log, get: Callable, sample: int = 40, now: Optional[datetime] = None) -> dict:
     now = now or datetime.now(timezone.utc)
     orders, meta = load_orders(orders_path)
     j = fj.run(orders, get, now)
