@@ -1,0 +1,2 @@
+task = "box_memory_read"
+note = "W133.1 step3/5: slate read after #625 deploy 02:09Z"
