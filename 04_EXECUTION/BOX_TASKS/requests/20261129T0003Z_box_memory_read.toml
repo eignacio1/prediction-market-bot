@@ -1,0 +1,2 @@
+task = "box_memory_read"
+note = "W132.1 step 2: peaks, OOM timestamps, state-file sizes before slate"
