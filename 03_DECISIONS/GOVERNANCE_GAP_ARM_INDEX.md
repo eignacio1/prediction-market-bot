@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 328 of 351 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 329 of 352 are auto and unreviewed.
 
-**Counts:** Core=238 (140 OPEN), MLB=53 (19 OPEN), NBA=40 (19 OPEN), NHL=20 (9 OPEN) — 351 live gaps.
+**Counts:** Core=238 (140 OPEN), MLB=53 (19 OPEN), NBA=41 (20 OPEN), NHL=20 (9 OPEN) — 352 live gaps.
 
 ## Core (238)
 
@@ -301,7 +301,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1582 — CLOSED-AS-ARTIFACT · LOW _(auto)_: T1 MLB `SemanticFloorViolation` on 2026-07-10 is unexplained
 - GG-1957 — OPEN · MEDIUM _(auto)_: MLB regular-season game-market rows were never logged; the router cannot read the season it was meant to (W118
 
-## NBA (40)
+## NBA (41)
 
 - GG-007 — CLOSED-AS-ARTIFACT · LOW: T4/T5 Threshold Constants (`T4_MIN_DELTA_P`, `T5_YES_CERTAINTY`, `T5_NO_CERTAINTY`) Are Uncalibrated Skeleton 
 - GG-027 — OPEN · LOW: PAM Integration Incomplete Across Bands: T2/T3/T5 Have No Archetype Wiring; Environment Classifier Not Built
@@ -343,6 +343,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2009 — RESOLVED · LOW _(auto)_: NBA player-prop rows carried no factor filters: the prop event ticker was not parsed
 - GG-2010 — OPEN · MEDIUM _(auto)_: NBA / NFL moneyline rows land on leaves the frozen v1 leaf map has never seen (`leaf_not_in_map`), so layer 4 
 - GG-2015 — OPEN · MEDIUM _(auto)_: NBA seat tensions fail two tests on the PR #609 branch (NBA-T10 evidence; NBA_TENSIONS.md differs from its ren
+- GG-2016 — OPEN · LOW _(auto)_: NBA matchup class has no point-in-time shot-zone data; engine v4 uses box-score proxies and assumes orthogonal
 
 ## NHL (20)
 
