@@ -1,0 +1,2 @@
+task = "nba_combo_shadow_readback"
+note = "W132.1 combo diagnosis: crontab + env flags"

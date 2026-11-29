@@ -1,0 +1,2 @@
+task = "box_memory_read"
+note = "W132.1: data input sizes + deploy of 79c0eab"

@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-11-28T23:55:00Z (W131.4 — W131.4: H-DEPTH-PAM-5 factor table built from PIT archetypes (seasons <=2025-26), frozen with sha256 in PREREG and HYPOTHESIS_DOCTRINE (PR #610); PAM5 arm has written zero rows so far.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261128T2355Z_W131_4.md` for full session detail.
+**Last reviewed:** 2026-11-29T00:25:00Z (W132.2 — W132.2: main CI green again (NBA-T10 evidence + NBA_TENSIONS.md regenerated, GG-2015 resolved); Wave 131 window close-out landed.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261129T0025Z_W132_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
