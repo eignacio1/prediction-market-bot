@@ -4,7 +4,7 @@
 **gap_measure / gap_delta:** GG-2017 opened (LOW). **pattern_sweep:** grep of `src/ scripts/ tests/` for other PASSYDS row writers found only `passyds_prekickoff_snapshot.py` via `model_fields`; flag lives in `model_fields`, so every consumer gets it.
 
 ## What shipped
-- **Classified:** QB 48, RB 86, WR 116, TE 61 distinct players across 3,058 snapshot records (one per 2026 game week, weeks 1-12; last snapshot 2026-11-19 has 311 players: QB 48, RB 86, WR 93-ish by top-archetype counts below). Volume floors QB 150 dropbacks, RB 60 touches, WR 40 targets, TE 30 targets.
+- **Classified:** QB 48, RB 86, WR 116, TE 61 distinct players across 3,058 snapshot records (one per 2026 game week, weeks 1-12; the last snapshot, 2026-11-19, classifies all 311 of them). Volume floors QB 150 dropbacks, RB 60 touches, WR 40 targets, TE 30 targets.
 - **Features per position (fixed, signed, not tuned):** QB aDOT, deep rate, short rate, sack rate, hit-or-sack rate, sack per pressure, scramble rate, designed-run rate. RB carry share, target share, explosive rate, YPC, inside rate, goal-line share, receiving aDOT. WR/TE aDOT, deep, short, target share, air-yards share, YAC over expected, middle rate.
 - **Archetypes:** QB 5 (Deep, Quick, Mobile, Hold, Balanced), RB 4, WR 4, TE 4, ids prefixed `PIT-`. Balanced QB is never the top weight in the last snapshot (dead class, left in, not hidden).
 - **Records:** `qualitative_data/pam_pit/nfl/records.jsonl` 3.8 MB, plus `fit_params.json`, `name_map.json`. Code `pam/nfl_pit_archetype.py`, `scripts/pam_nfl_pit_build.py`. Fit seasons 2020-2025 (2019 as prior only), hard guard raises on any fit row after 2026-06-30; test `test_fit_refuses_rows_after_cutoff`.
