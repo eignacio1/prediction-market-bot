@@ -18,7 +18,7 @@ ORDERS = REPO / "logs" / "arm_orders" / "orders.jsonl"
 POLICY = REPO / "logs" / "demo_fill_policy.jsonl"
 
 
-def compute(sample: int = 25, client=None, orders=ORDERS, policy=POLICY) -> dict:
+def compute(sample: int = 40, client=None, orders=ORDERS, policy=POLICY) -> dict:
     if client is None:
         import arm_orders_read as aor
         client, why = aor.demo_client()
@@ -49,6 +49,8 @@ def render(res: dict, top: int = 10) -> str:
                  f"spread {b['spread_median']} queue {b['queue_ahead_median']} ordered {b['ordered_median']} | "
                  f"fill latency med {lt['median']}s n{lt['n']} hazard/3rds {lt['hazard_thirds']} unfilled rest {b['unfilled_rest_s_median']}s "
                  f"n{b['unfilled_rest_n']} | cause n{c['n']}/{c['unfilled']}: {cs(c)}")
+        L.append("    flow if k ticks inside (prints/eligible): " + " ".join(f"k{k}:{v['with_print']}/{v['eligible']}" for k, v in b["flow_by_offset"].items())
+                 + " | fill by placement: " + " ".join(f"{k} {v['filled']}/{v['resolved']}" for k, v in b["by_placement"].items()))
     L.append(f"books total {len(res['books'])}")
     return "\n".join(L)
 
@@ -57,7 +59,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--top", type=int, default=10)
-    ap.add_argument("--sample", type=int, default=25, help="unfilled orders per book checked against public trades")
+    ap.add_argument("--sample", type=int, default=40, help="unfilled orders per book (top 12 books) checked against public trades")
     a = ap.parse_args(argv)
     res = compute(a.sample)
     print(json.dumps(res, default=str)[:55000] if a.json else render(res, a.top))
