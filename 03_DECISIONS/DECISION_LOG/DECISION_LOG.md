@@ -3783,3 +3783,5 @@ nhl_inplay_install, data_offload_install (this also accepts MoneyPuck's terms), 
 - mlb_board_install must run by 2027-03-18 (MLB season start).
 
 | 2026-11-28 | W131.2 | Operator approved merging PR #609 (box memory fix, GG-2014) past a red CI `test` job ("Proceed with rec"); the failing NBA seat/tension tests (GG-2015) are outside the diff and likely predate it, not verified against a clean main. Installs stay unfiled until the post-slate memory read is GREEN (MemAvailable >= 250 MB, 0 OOM kills/24h, budget GREEN); Hard Rule 14 holds. |
+
+| 2026-11-28 | W132.4 | NBA engine v4 (v3 + matchup class inside the means) shipped flag OFF (PM_NBA_V4); EXP-NBAMATCHUP-001 pre-registered before any forward row, judged n 238 games/leaf from variance, descriptive first look 2027-03-01; matchup built from box-score proxies because no point-in-time zone data (GG-2016); orthogonality to v3 factors assumed, unverified. Window turns flag on only after box GREEN (W132.1). |
