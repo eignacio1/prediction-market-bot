@@ -1442,3 +1442,5 @@
 | 2026-11-29T00:06:16Z | W132.4 | W132.4 NBA matchup engine v4 (flag OFF) PURPOSE: DEPTH D1 NBA matchup 0->1, D3 +1 challenger |
 | 2026-11-29T00:22:16Z | W132.2 | CLOSED — W132.2: main CI green again (NBA-T10 evidence + NBA_TENSIONS.md regenerated, GG-2015 resolved); Wave 131 window close-out landed. (commit `62d424a`) |
 | 2026-11-29T00:27:19Z | W132.2 | CLOSED — merge confirmed, HEAD (dd37187) is ancestor of origin/main — main CI green; GG-2015 resolved; Wave 131 close-out landed |
+| 2026-11-29T00:48:09Z | W132.3 | MERGED: NO — branch `session/20261129T000221Z-w132-3-pam5` awaiting merge — W132.3: PAM5 point-in-time archetypes ship to the box, classified/unclassified counted per run, frozen H-DEPTH-PAM-5 scorer built (synthetic tests only). Box rows: not yet read. (commit `see PR #615`) |
+| 2026-11-29T00:48:21Z | W132.3 | CLOSED — merge confirmed, HEAD (9060464) is ancestor of origin/main — PAM5 archetypes on box + frozen scorer; PR #615 merged c1349b9 |
