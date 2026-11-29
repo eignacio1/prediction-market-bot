@@ -1454,3 +1454,4 @@
 | 2026-11-29T01:20:19Z | TBD | W133.3 PAM into NFL: PIT QB/RB/WR/TE archetypes + 1 prereg split + flagged shadow field. PURPOSE: DEPTH D5(b) NFL + D3 +1 |
 | 2026-11-29T01:21:13Z | TBD | STANDARD — W133.1 box deploy-gap fix, memory at NBA peak, hog fixes, installs on GREEN — FOR PLUMBING (unblocks B1/B3/B4, E1) — box red alert |
 | 2026-11-29T01:53:46Z | W133.4 | CLOSED — merge confirmed, HEAD (51a7d11) is ancestor of origin/main — NFL same-game combo shadow built + pre-registered (EXP-NFLCOMBO-001); not installed; 62/4024 priced |
+| 2026-11-29T02:07:23Z | W133.3 | MERGED: NO — branch `session/20261129T012011Z-w133-3-pam-nfl` awaiting merge — W133.3: point-in-time NFL QB/RB/WR/TE archetypes (3,058 records), H-DEPTH-PAM-6 pre-registered (219 QB-games per leaf, first look end of 2027 season), pam_nfl logged field behind PM_PAM_NFL_LOG default OFF; PR #622 merged (commit `bec98db`) |

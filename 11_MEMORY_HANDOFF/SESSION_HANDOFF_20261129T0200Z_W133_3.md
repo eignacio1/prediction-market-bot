@@ -1,24 +1,29 @@
-# Handoff W133.3 — NFL point-in-time PAM archetypes + one pre-registered split (2026-11-29)
+<!-- session-meta
+task_id: W133.3
+tier: STANDARD
+timestamp: 2026-11-29T02:07:00Z
+commit: bec98db
+one_line_summary: W133.3: point-in-time NFL QB/RB/WR/TE archetypes (3,058 records), H-DEPTH-PAM-6 pre-registered (219 QB-games per leaf, first look end of 2027 season), pam_nfl logged field behind PM_PAM_NFL_LOG default OFF; PR #622 merged
+gg_touched: GG-2019 (new, OPEN LOW)
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: DEPTH D5(b) NFL, D3 (+1 pre-registered challenger); neither is applied until judged
+gap_measure: D5(b), D3
+gap_delta: none measured (distance_to_optimum.py not run)
+pattern_sweep: GG id collisions (two sessions took GG-2017, then GG-2018, on main while PR open); renumbered mine to GG-2019, uniqueness check clean; also *.jsonl gitignore vs shipped PAM records (NBA had exception, NFL now too)
+surface_delta: 0
+-->
+# Handoff W133.3 — NFL PIT PAM archetypes + one pre-registered split (2026-11-29)
 
-**vision_pillar:** DEPTH D5(b) NFL (PAM as a factor class) and D3 (+1 pre-registered challenger). **surface_delta:** 0 (no cron, no service, no registry entry; one default-OFF env flag on an existing writer).
-**gap_measure / gap_delta:** GG-2019 opened (LOW). **pattern_sweep:** grep of `src/ scripts/ tests/` for other PASSYDS row writers found only `passyds_prekickoff_snapshot.py` via `model_fields`; flag lives in `model_fields`, so every consumer gets it.
+**Strategic decisions:** pre-registered H-DEPTH-PAM-6 (DECISION_LOG row 2026-11-29). **surface_delta:** 0.
 
-## What shipped
-- **Classified:** QB 48, RB 86, WR 116, TE 61 distinct players across 3,058 snapshot records (one per 2026 game week, weeks 1-12; the last snapshot, 2026-11-19, classifies all 311 of them). Volume floors QB 150 dropbacks, RB 60 touches, WR 40 targets, TE 30 targets.
-- **Features per position (fixed, signed, not tuned):** QB aDOT, deep rate, short rate, sack rate, hit-or-sack rate, sack per pressure, scramble rate, designed-run rate. RB carry share, target share, explosive rate, YPC, inside rate, goal-line share, receiving aDOT. WR/TE aDOT, deep, short, target share, air-yards share, YAC over expected, middle rate.
-- **Archetypes:** QB 5 (Deep, Quick, Mobile, Hold, Balanced), RB 4, WR 4, TE 4, ids prefixed `PIT-`. Balanced QB is never the top weight in the last snapshot (dead class, left in, not hidden).
-- **Records:** `qualitative_data/pam_pit/nfl/records.jsonl` 3.8 MB, plus `fit_params.json`, `name_map.json`. Code `pam/nfl_pit_archetype.py`, `scripts/pam_nfl_pit_build.py`. Fit seasons 2020-2025 (2019 as prior only), hard guard raises on any fit row after 2026-06-30; test `test_fit_refuses_rows_after_cutoff`.
-- **PREREG:** `12_EXPLORATORY/pam_nfl/PREREG.md` + HYPOTHESIS_DOCTRINE row H-DEPTH-PAM-6. Split: QB primary archetype x opposing pass-defense tercile (cuts `opp_dev_cuts.json`, 2020-2025 only), 12 leaves, KXNFLPASSYDS pre2h, RIDE / FADE / NO BET net after costs.
-- **Judged n:** 219 QB-games per leaf at a 3c net lift (492 at 2c, 79 at 5c), 2,626 over 12 leaves, from price ladders only (`judged_n.py`: row sd 0.427, 7.25 rows per QB-game, ICC 0.042, 112 QB-games). **Not reachable in 2026** (about 190 QB-games a season, ~16 per leaf, ~14 seasons). First descriptive checkpoint end of 2027 regular season; no verdict before every leaf reaches n. n not shrunk.
-- **Logging:** `PM_PAM_NFL_LOG=1` adds `pam_nfl` to PASSYDS shadow rows (default OFF; `model_p` / sha unchanged; tests for OFF identical, ON, unclassified counted). Not turned on on the box.
-- **D5(b) NFL before/after:** not recomputed (`scripts/distance_to_optimum.py` not run). Claim is limited to: PAM at QB/RB/WR/TE grain now exists point-in-time and one split is pre-registered. It is **not** "applied" until judged, and not a money claim.
+## What shipped (PR #622 merged, CI green)
+- PIT archetypes QB 5 / RB 4 / WR 4 / TE 4, fit 2020-2025, guard + test on cutoff 2026-06-30; 3,058 records in `qualitative_data/pam_pit/nfl/` (gitignore exception added). Balanced QB class is dead (never top weight).
+- `12_EXPLORATORY/pam_nfl/PREREG.md`: QB archetype x opp pass-defense tercile, 12 leaves. Judged n 219 QB-games per leaf at 3c (2,626 total): not reachable in 2026; first look end of 2027 regular season. n not shrunk.
+- `pam_nfl` logged field behind `PM_PAM_NFL_LOG` (default OFF, no probability change). GG-2019 opened (pressure proxy is hit-or-sack).
 
-## What I did NOT verify
-- Archetype quality against any outcome (no outcome was read, by design); the 5-way QB scores are written-down judgment, e.g. Mahomes lands Quick, Allen Mobile, Lamar Deep.
-- That `player_id` in the model's `qg` equals the gsis id in the roster for every QB (tested with synthetic ids and a shipped id, not across all 33 forward QBs).
-- Roster-position leakage (season roster, not as-of) and the dropped Balanced class.
-- Full CI and the box (the flag is untouched there). Not run: stub scan, `session_delta.sh`, `distance_to_optimum.py`.
-- Participation / FTN were not used; the pressure proxy is hit-or-sack (GG-2019).
+## Not verified
+Archetype quality vs outcomes (none read, by design); gsis-id match for every forward QB; roster-position leakage; that the box ships `records.jsonl`; `distance_to_optimum.py` not run. Not a money claim, not "PAM built".
 
-## Next
-Operator decision only if a coarser split is wanted (new PREREG, new n). Box: turn the flag on after the next deploy; run line should report classified vs unclassified QB counts.
+## Next / resume
+Turn the flag on after the next box deploy; check classified vs unclassified QB counts. Stray-branch sweep: `scripts/sweep_stray_branches.sh 14`.
