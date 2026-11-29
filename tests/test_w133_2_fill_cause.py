@@ -103,6 +103,10 @@ def test_end_to_end_causes(tmp_path):
     c = b["cause_sample"]
     assert (c["placement"], c["queue"], c["lifetime"], c["market"], c["through"]) == (1, 1, 1, 2, 0)  # 'nb' has no book: no_book, trades say market
     assert res["sports"]["NBA"]["filled"] == 1
+    # flow counterfactual: T-QU printed at 0.50 (k0 yes), T-LT's 0.49 print is after the life; spread 4 ticks leaves room for k1..3
+    f = b["flow_by_offset"]
+    assert f["0"]["with_print"] == 1 and f["1"]["eligible"] == f["0"]["eligible"] - 0 and f["3"]["eligible"] >= 1
+    assert b["by_placement"]["None"] == {"resolved": 6, "filled": 1}
     out = fcr.render({**res, "orders": res["orders"]}, 5)
     assert "TOP 5 BOOKS" in out and "NBA/" in out
 
@@ -114,3 +118,11 @@ def test_no_client_no_trades_still_counts_placement(tmp_path):
     v = TradeVenue([], {})
     res = fc.run(log, tmp_path / "none.jsonl", v.get, sample=0, now=NOW)
     assert res["books"][0]["cause_sample"]["n"] == 0  # sample 0: nothing asked of the venue
+
+
+def test_prints_at_or_below_raised_limit():
+    o = {"side": "yes", "entry_price": 0.50}
+    t0 = T0.timestamp()
+    tr = [{"created_time": iso(T0 + timedelta(seconds=5)), "yes_price_dollars": "0.52"}]
+    assert fc.prints_at_or_below(tr, o, t0, t0 + 60, 1) == 0
+    assert fc.prints_at_or_below(tr, o, t0, t0 + 60, 2) == 1
