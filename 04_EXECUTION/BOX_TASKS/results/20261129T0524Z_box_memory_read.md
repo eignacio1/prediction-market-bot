@@ -1,0 +1,65 @@
+# Box task `box_memory_read` — 20261129T0524Z_box_memory_read
+
+- request: `04_EXECUTION/BOX_TASKS/requests/20261129T0524Z_box_memory_read.toml`
+- note: W133.1 post-#626 memory
+- ran: 2026-11-29T05:24:50Z on root@157.230.91.33:/opt/prediction-market-bot
+- exit code: 0
+- command (allowlisted, scripts/box_tasks.py): `PYTHONPATH=src:. venv/bin/python scripts/box_memory_read.py --since '24 hours ago'`
+
+```
+== meminfo / load ==
+  MemTotal:         984676 kB
+  MemAvailable:     568248 kB
+  SwapTotal:       2097148 kB
+  SwapFree:        1958428 kB
+  loadavg: 0.91 1.16 1.05 1/142 1978189
+
+== bot python processes now (4) ==
+  pid 1976967 scripts/web_dashboard.py                                   rss   82.8 MB  peak  131.7 MB  swap    9.1 MB
+  pid 1976974 /opt/prediction-market-bot/venv/bin/python src/prediction_ rss   62.7 MB  peak  149.3 MB  swap   70.1 MB
+  pid 1977987 scripts/demo_cancel_sweeper.py                             rss   33.8 MB  peak  133.5 MB  swap    0.0 MB
+  pid 1978189 scripts/box_memory_read.py                                 rss   13.2 MB  peak   13.2 MB  swap    0.0 MB
+
+== OOM kills since '24 hours ago': 27 ==
+  by UTC-offset hour of the journal stamp: 15:1 16:2 17:2 18:4 19:3 20:4 21:6 22:3 23:2
+  2026-11-28T20:44:18 pid 1943630 python     anon-rss 170.1 MB
+  2026-11-28T21:14:34 pid 1945428 python     anon-rss 122.9 MB
+  2026-11-28T21:24:07 pid 1945693 python     anon-rss 131.1 MB
+  2026-11-28T21:38:35 pid 1946519 python     anon-rss 192.6 MB
+  2026-11-28T21:42:20 pid 1945924 python     anon-rss 152.2 MB
+  2026-11-28T21:42:43 pid 1946670 python     anon-rss 77.3 MB
+  2026-11-28T21:45:18 pid 1946906 python     anon-rss 43.0 MB
+  2026-11-28T22:15:17 pid 1946912 python     anon-rss 72.2 MB
+  2026-11-28T22:41:52 pid 1949089 python     anon-rss 141.8 MB
+  2026-11-28T22:44:09 pid 1949547 python     anon-rss 58.6 MB
+  2026-11-28T23:28:42 pid 1949247 python     anon-rss 206.8 MB
+  2026-11-28T23:42:45 pid 1951074 python     anon-rss 239.1 MB
+  python               kills 27  largest anon-rss at kill 240.5 MB
+
+== state files jobs load (MB) ==
+     190.3 MB  logs/arm_orders/orders.jsonl
+     114.1 MB  logs/demo_fill_policy.jsonl
+      77.6 MB  exp_output/PREGAME_SHADOW/NBA_NBA_PLAYER_POINTS_T2.jsonl
+      60.6 MB  exp_output/PREGAME_SHADOW/NBA_NBA_PLAYER_POINTS_T3.jsonl
+      52.8 MB  exp_output/PREGAME_SHADOW/NBA_NBA_TEAM_TOTAL_T1.jsonl
+      50.7 MB  exp_output/PREGAME_SHADOW/NBA_NBA_SPREAD_T1.jsonl
+      50.3 MB  exp_output/PREGAME_SHADOW/NBA_NBA_GAME_TOTAL_T1.jsonl
+      50.2 MB  exp_output/PREGAME_SHADOW/NBA_NBA_SPREAD_T2.jsonl
+      46.2 MB  exp_output/PREGAME_SHADOW/NBA_NBA_TEAM_TOTAL_T2.jsonl
+      45.9 MB  exp_output/PREGAME_SHADOW/NBA_NBA_TEAM_TOTAL_T3.jsonl
+      45.9 MB  exp_output/PREGAME_SHADOW/NBA_NBA_SPREAD_T3.jsonl
+      40.7 MB  exp_output/PREGAME_SHADOW/NBA_NBA_GAME_TOTAL_T2.jsonl
+      39.5 MB  exp_output/PREGAME_SHADOW/NBA_NBA_GAME_TOTAL_T3.jsonl
+      30.6 MB  exp_output/PREGAME_SHADOW/NFL_NFL_TEAM_TOTAL_T1.jsonl
+
+== data inputs the forecasters load (W132.1: sum of file sizes, MB) ==
+       6.8 MB in     4 files  data/raw/nba  (largest players_2026.json 5.1 MB)
+     104.2 MB in  6974 files  data/raw/nhl/boxscore  (largest 2024020592.json 0.0 MB)
+       2.0 MB in     6 files  data/raw/nhl/schedule  (largest 2026.json 0.3 MB)
+       0.0 MB in     0 files  data/raw/nfl
+       0.0 MB in     0 files  data/raw/mlb
+       0.1 MB in    39 files  models  (largest prod_model.joblib 0.0 MB)
+
+== lock skips (logs/t3_skips.jsonl): 613  {"nba_pregame_shadow_t3": 334, "nba_player_points_t3": 21, "nhl_staked_t3": 118, "mlb_pregame_shadow_t3": 1, "pregame_shadow_t3": 24, "nhl_staked_t2": 57, "nba_pregame_shadow_t2": 48, "nba_player_points_t2": 2, "pregame_shadow_t2": 1, "nfl_inplay_shadow": 7} ==
+
+```
