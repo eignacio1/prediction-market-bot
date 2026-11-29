@@ -2,7 +2,7 @@
 
 Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 328 of 351 are auto and unreviewed.
 
-**Counts:** Core=238 (140 OPEN), MLB=53 (19 OPEN), NBA=40 (19 OPEN), NHL=20 (9 OPEN) — 351 live gaps.
+**Counts:** Core=238 (140 OPEN), MLB=53 (19 OPEN), NBA=40 (18 OPEN), NHL=20 (9 OPEN) — 351 live gaps.
 
 ## Core (238)
 
@@ -342,7 +342,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2007 — RESOLVED · MEDIUM _(auto)_: Router ERROR skips on 6,340 post-epoch rows (NBA 6,037)
 - GG-2009 — RESOLVED · LOW _(auto)_: NBA player-prop rows carried no factor filters: the prop event ticker was not parsed
 - GG-2010 — OPEN · MEDIUM _(auto)_: NBA / NFL moneyline rows land on leaves the frozen v1 leaf map has never seen (`leaf_not_in_map`), so layer 4 
-- GG-2015 — OPEN · MEDIUM _(auto)_: NBA seat tensions fail two tests on the PR #609 branch (NBA-T10 evidence; NBA_TENSIONS.md differs from its ren
+- GG-2015 — RESOLVED · MEDIUM _(auto)_: NBA seat tensions fail two tests on the PR #609 branch (NBA-T10 evidence; NBA_TENSIONS.md differs from its ren
 
 ## NHL (20)
 

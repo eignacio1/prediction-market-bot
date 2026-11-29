@@ -318,3 +318,13 @@ handoff found it still reading 11-06 figures (D6 0, B1 52 / 108). Second, the NO
 the prompts to ACTIVE_QUEUE_ARCHIVE.md. Fixed at the handoff: the table was recomputed from box sources, and the Waves 123-130 prompts
 were recovered verbatim from git history into the archive. Pattern: PROCESS. Rule: the wave-close checklist is the skill's step 1
 (results table + archive + sitrep + distance table), run in full at every close, not only at handoff.
+
+
+### W70 — 2026-11-28 15:35 PT · SW-10 · wrote "no flock" on the cancel sweeper into a red-alert block without reading the cron file closely
+
+**What:** W131.2's diagnosis told the terminal that `demo_cancel_sweeper.py` "runs EVERY MINUTE with no flock in
+deploy/cron_demo_fill.conf". The sweeper already had a flock; W131.2 corrected GG-2014. The window had grepped one line of
+the conf and inferred the rest. It also called the memory diagnosis "verify it, don't trust it", which is why the
+terminal caught it. **Cost:** a wrong lead in a red-alert block; the terminal spent time disproving it. **Caught by:**
+W131.2 (GG-2014 correction, `e6b0723`). **Pattern:** UNVERIFIED. **Rule:** a claim about code or config in a block is
+read from the whole file first, quoted with its line, or marked "unverified" in the block text.

@@ -5181,6 +5181,8 @@ SW-10 / W131.1, 2026-11-26T04:52Z. `box_memory_read` (result `20261126T0452Z_box
 
 
 ### GG-2015 — NBA seat tensions fail two tests on the PR #609 branch (NBA-T10 evidence; NBA_TENSIONS.md differs from its render of nba.toml)
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED · **Severity:** MEDIUM
 
 W131.2, 2026-11-28. CI `test` on PR #609 failed `tests/test_tensions.py::test_evidence_cites_an_existing_file_or_gap` (`('nba', 'NBA-T10')`, no path or gap) and the check that `NBA_TENSIONS.md` equals `render_tensions.render(SEATS/nba.toml)`. Reproduced locally on a branch that touches neither file; both were last changed 4-5 days earlier (W126.2, W125.3, W125.4), and main's Docs Guard runs fail too, so it likely predates #609 (not run against a clean main). #609 was merged past the red test on the operator's explicit go-ahead ("Proceed with rec", 2026-11-28). Fix: the owner of the NBA seats regenerates `NBA_TENSIONS.md` and gives NBA-T10 a cited file or gap.
+
+**RESOLVED W132.2, 2026-11-28.** Cause: 75b9f23 (SW-9 handoff, docs-only) added NBA-T10 to `TENSIONS/nba.toml` with no cited file or gap and did not re-render `NBA_TENSIONS.md`; `tests.yml` has failed on main since. Fix (#611, merge 78333815): NBA-T10 evidence cites the W130.4 handoff; `NBA_TENSIONS.md` regenerated. Main Test Suite on 78333815: success, https://github.com/eignacio1/prediction-market-bot/actions/runs/46204293322. The gaps-by-arm index `--check` passed (rc 0) on main at 513bf28; Docs Guard was green there, so no index change was needed.
