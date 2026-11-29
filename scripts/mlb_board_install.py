@@ -212,7 +212,10 @@ def opening_day(root: Path, today: date) -> tuple[date, str]:
         import pandas as pd
         g = pd.read_parquet(root.joinpath(*bd.SCHEDULE))
         d = pd.to_datetime(g["start_utc"], utc=True).dt.tz_convert(bd.ET).dt.date
-        nxt = [x for x in d if x >= date(today.year, 2, 15) and x >= today - timedelta(days=200)]
+        # W134.1 (GG-2021): the season is the one still ahead. After SEASON_END's month the next season is next calendar year; the old
+        # "x >= today - 200 days" floor let the 2026 opening day (05-13) count as "opening day" on 2026-11-29 and raised a false FAIL.
+        yr = today.year + (1 if (today.month, today.day) > (10, 31) else 0)
+        nxt = [x for x in d if date(yr, 2, 15) <= x <= date(yr, 11, 1)]
         if nxt:
             return min(nxt), "schedule_cache"
     except Exception:  # noqa: BLE001

@@ -129,3 +129,15 @@ def test_board_file_loads_into_the_forecaster_shape(tmp_path):
     fc = MLBEngineForecaster(bd.load_board(f))
     out = fc.forecast("KXMLBGAME-26JUL151910ATLLAD-LAD", datetime(2026, 7, 15, 12, tzinfo=timezone.utc))
     assert out is not None and abs(out.p_yes - 0.6) < 1e-9
+
+
+def test_opening_day_is_the_season_ahead_not_last_season(tmp_path):
+    """W134.1 (GG-2021): in Nov 2026 a cache holding only 2026 games must not yield 2026-05-13 as 'opening day' (false FAIL)."""
+    s = tmp_path / "exp_output/MLB_GAME/cache_w47"; s.mkdir(parents=True)
+    pd.DataFrame({"start_utc": ["2026-05-13T23:05:00Z", "2026-09-20T23:05:00Z"]}).to_parquet(s / "games_current.parquet")
+    d, src = bi.opening_day(tmp_path, date(2026, 11, 29))
+    assert (d, src) == (bi.ASSUMED_OPENING_DAY, "assumed")
+    assert bi.arm_date_status(date(2026, 11, 29), False, d, src)[0] == "PASS"
+    pd.DataFrame({"start_utc": ["2027-03-26T23:05:00Z", "2027-03-25T23:05:00Z"]}).to_parquet(s / "games_current.parquet")
+    assert bi.opening_day(tmp_path, date(2026, 11, 29))[0] == date(2027, 3, 25)
+    assert bi.opening_day(tmp_path, date(2027, 4, 1))[1] == "schedule_cache"
