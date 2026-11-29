@@ -152,6 +152,7 @@ def append_rows(rows: list[dict], root: Path, on_row=None, extra_for=None) -> di
     exceptions are swallowed. This file imports nothing order-related; the callback is injected."""
     counts: dict[str, int] = {}
     seen: dict[Path, set] = {}
+    wanted = {r["run_id"] for r in rows}   # W132.1: a key can only repeat within its own run_id; hold only those
     for r in rows:
         p = cell_path(root, r["market_type"], r["band"])
         if p not in seen:
@@ -163,6 +164,8 @@ def append_rows(rows: list[dict], root: Path, on_row=None, extra_for=None) -> di
                     for line in fh:
                         if line.strip():
                             d = json.loads(line)
+                            if d["run_id"] not in wanted:
+                                continue
                             seen[p].add((d["run_id"], d["market_ticker"]))
         key = (r["run_id"], r["market_ticker"])
         if key in seen[p]:

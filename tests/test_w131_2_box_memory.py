@@ -43,3 +43,16 @@ def test_ledger_load_streamed_skips_torn_line(tmp_path):
     led.path.write_text(json.dumps({"run_id": "r1", "market_ticker": "K1"}) + "\n{torn\n\n"
                         + json.dumps({"run_id": "r2", "market_ticker": "K2"}) + "\n")
     assert led._load() == {("r1", "K1"), ("r2", "K2")}
+
+
+def test_w132_1_only_wanted_run_ids_held_and_dedup_exact(tmp_path):
+    from prediction_market_bot.pregame_shadow.ledger import CellLedger, ROW_FIELDS
+    led = CellLedger(tmp_path, "nba", "mt", "T3")
+    led.path.write_text("".join(json.dumps({"run_id": f"old{i}", "market_ticker": "K"}) + "\n" for i in range(50)))
+    assert not led._load(only_wanted=True)                      # no historical keys resident
+    led._wanted.add("old7"); led._keys = None
+    assert led._load(only_wanted=True) == {("old7", "K")}       # a repeated run_id is still caught
+    row = {f: "x" for f in ROW_FIELDS}; row.update(run_id="old7", market_ticker="K")
+    assert led.append(row) is False                              # duplicate rejected
+    row["run_id"] = "new"
+    assert led.append(row) is True and led.append(row) is False  # new run_id appended once
