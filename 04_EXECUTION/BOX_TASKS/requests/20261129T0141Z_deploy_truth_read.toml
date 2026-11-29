@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W133.1 step1: box HEAD vs origin/main after 36ea3e0"

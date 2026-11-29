@@ -96,8 +96,22 @@ def _read(path: Path) -> list:
     return list(_stream(path))
 
 
-def _placed(path: Optional[Path] = None) -> list:
-    return [e for e in _stream(path or order_log_path()) if e.get("event") == ORDER_EVENT and e.get("ok")]
+def _placed(path: Optional[Path] = None, day: Optional[str] = None, event: Optional[str] = None) -> list:
+    """The log's ok orders. With ``day`` / ``event`` (W133.1, GG-2014) keep only what the sizing read can use -- today's
+    orders and this game's legs -- while streaming, so the whole 190 MB history is never held as parsed dicts. Every
+    consumer (open_exposure, cap_reason) sums only those rows, so the numbers are unchanged."""
+    gk = rs.game_key(event) if (day and event) else None
+
+    def keep(e: dict) -> bool:
+        if day is None:
+            return True
+        if str(e.get("ts", "")).startswith(day):
+            return True
+        if event is not None and e.get("event_ticker") == event:
+            return True
+        return bool(gk) and rs.game_key(e.get("event_ticker")) == gk
+
+    return [e for e in _stream(path or order_log_path()) if e.get("event") == ORDER_EVENT and e.get("ok") and keep(e)]
 
 
 def book_caps() -> asz.DemoBookCaps:
@@ -110,7 +124,7 @@ def cap_reason(event: str, stake: float, day: str, path: Optional[Path] = None,
     """Backstop behind size_for (it matters only when a SIZER override skips arm_sizing): stake placed today in the demo
     arm book, per event and in total, against the demo book's own caps. No real-money limit is read here."""
     caps = caps or book_caps()
-    today = [e for e in _placed(path) if str(e.get("ts", "")).startswith(day)]
+    today = [e for e in _placed(path, day=day) if str(e.get("ts", "")).startswith(day)]
     if sum(float(e.get("stake_usd") or 0) for e in today if e.get("event_ticker") == event) + stake > \
             caps.event_usd + 1e-9:
         return "demo_book_event_cap"
@@ -159,7 +173,8 @@ def sized_stake(arm: str, row: dict, router: dict, side: str, ctx: dict, log: Op
     if SIZER is not None:
         return float(SIZER(arm, None, ctx)), {}
     flat = size_for(arm, None, ctx)
-    d = rs.order_decision(row, router, side, flat, _placed(log), now, caps)
+    d = rs.order_decision(row, router, side, flat,
+                           _placed(log, day=now.strftime("%Y-%m-%d"), event=row.get("event_ticker")), now, caps)
     return float(d.stake_usd), d.as_row_fields()
 
 
