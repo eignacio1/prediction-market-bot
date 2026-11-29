@@ -14,6 +14,7 @@ from __future__ import annotations
 import glob
 import hashlib
 import json
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -23,12 +24,20 @@ import pandas as pd
 
 from prediction_market_bot.c1_signal_ingestion.nba_availability import ET, UNREPORTED
 from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name
-from prediction_market_bot.nba_engine import engine_v2 as V, engine_v3 as V3, live as L, live_v2 as L2, why as W
+from prediction_market_bot.nba_engine import engine_v2 as V, engine_v3 as V3, engine_v4 as V4, live as L, live_v2 as L2, why as W
 from prediction_market_bot.pregame_shadow.nba_forecaster import parse_market_ticker
 
 ROOT = Path(__file__).resolve().parents[3]
 FROZEN = ROOT / "12_EXPLORATORY/nba_engine_v3/frozen/v3_frozen_2027.json"
 OUT_DIR = Path("exp_output/NBA_ENGINE_LIVE_V3")
+# W132.4: v4 = v3 + matchup class. OFF unless PM_NBA_V4 is exactly "on"; logs to its own ledger beside v3, never into v3's.
+V4_FLAG = "PM_NBA_V4"
+V4_FROZEN = ROOT / "12_EXPLORATORY/nba_matchup_engine/frozen/v4_matchup_frozen_2027.json"
+V4_OUT_DIR = Path("exp_output/NBA_ENGINE_LIVE_V4")
+
+
+def v4_enabled() -> bool:
+    return os.environ.get(V4_FLAG, "off").strip().lower() == "on"
 CAPTURE_STATE = Path("exp_output/NBA/LINEUP_WINDOW/state.json")
 CLAIMED = ("NBA_SPREAD", "NBA_TEAM_TOTAL")   # EXP-044c claims these families only
 LEAD_MIN = 60.0
@@ -136,7 +145,7 @@ def game_factors(art: dict, home_id: str, away_id: str, statuses: dict, has_repo
 
 
 def price_event_rows(event_rows: dict, parsed_by_ticker: dict, tg: pd.DataFrame, team_ids: dict, art: dict, p: V.V2Params,
-                     centers: V3.Centers, snaps: list, tip: datetime, now: datetime, pid: str) -> list:
+                     centers: V3.Centers, snaps: list, tip: datetime, now: datetime, pid: str, v4: Optional[dict] = None) -> list:
     any_p = next(iter(parsed_by_ticker.values()))
     home, away = any_p["home"], any_p["away"]
     if home not in team_ids or away not in team_ids:
@@ -147,6 +156,10 @@ def price_event_rows(event_rows: dict, parsed_by_ticker: dict, tg: pd.DataFrame,
     gm = L.game_means(h, a)
     slot, statuses = select_snapshot(snaps, tip)
     x, cov = game_factors(art, team_ids[home], team_ids[away], statuses, slot is not None)
+    rotation_known = bool(x)
+    if v4 is not None:   # W132.4: matchup factors from the same as-of rule; v3 factors are untouched
+        x = {**x, **V4.matchup_x(V4.profile_asof(tg, team_ids[home], L.SEASON, cut), V4.profile_asof(tg, team_ids[away], L.SEASON, cut),
+                                 v4["league_ref"])}
     m, t = V3.game_means(p, centers, gm["mu_poss"] * gm["ppp_h"] / 100.0, gm["mu_poss"] * gm["ppp_a"] / 100.0, x)
     cf = _counterfactuals(tg, h, a, p, centers, x)   # W99.3: logging only
     rows = []
@@ -160,10 +173,10 @@ def price_event_rows(event_rows: dict, parsed_by_ticker: dict, tg: pd.DataFrame,
                          strike_n=None if pr["strike"] is None else int(round(pr["strike"] + 0.5)),
                          p_engine=float(pe), p_market=float(q["yes_mid"]), half_spread=q.get("half_spread"),
                          quote_ts=q["run_ts"], tip_utc=tip.isoformat(), logged_at=now.isoformat(),
-                         n_games_home=h["n_prior"], n_games_away=a["n_prior"], engine_version="v3",
+                         n_games_home=h["n_prior"], n_games_away=a["n_prior"], engine_version="v4" if v4 is not None else "v3",
                          engine_commit=L.ENGINE_COMMIT, params_hash=pid,
                          claim=pr["market_type"] in CLAIMED, injury_slot_et=slot,
-                         injury_report=slot is not None, rotation_known=bool(x),
+                         injury_report=slot is not None, rotation_known=rotation_known,
                          factors={k: round(v, 5) for k, v in x.items()}, **cov),
                            lambda pr=pr, pe=pe: W.top_reasons(pe, [(lab, val, L2.engine_p(p, mm, tt, pr)) for lab, val, (mm, tt) in cf])))
     return rows
@@ -185,7 +198,7 @@ def _counterfactuals(tg, h: dict, a: dict, p, centers, x: dict) -> list:
 
 def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Optional[datetime] = None,
         out_dir: Path = OUT_DIR, archive_dir: Path = L.ARCHIVE_DIR, state_path: Path = CAPTURE_STATE,
-        frozen: Path = FROZEN) -> dict:
+        frozen: Path = FROZEN, v4: bool = False, v4_frozen: Path = V4_FROZEN) -> dict:
     """Log rows for every game whose tip - 60 min has passed and that is not yet logged. Idempotent per event."""
     now = now or datetime.now(timezone.utc)
     art = load_frozen(frozen)
@@ -193,6 +206,13 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
     pid = art["sha256"][:16]
     hist = L.load_history(raw)
     tg = pd.concat([hist, current_tg[current_tg["season_type"] == "regular-season"]], ignore_index=True)
+    v4_ctx = None
+    if v4:   # W132.4: only reached with the flag on; the v3 path above and below is unchanged
+        art4 = V4.load_frozen(v4_frozen, art)
+        p, centers = V4.build_model(art, art4)
+        pid = art4["sha256"][:16]
+        tg = V4.game_stats(tg)
+        v4_ctx = dict(league_ref=V4.league_ref(tg, L.SEASON))
     sched = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(f"{raw}/schedule/*.parquet"))], ignore_index=True)
     abbr_id = {}
     for side in ("home", "away"):
@@ -229,7 +249,7 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
             if not q:
                 skipped.append((ev, "no_quote_at_tip_minus_60"))
                 continue
-            rows = price_event_rows(q, parsed, tg, abbr_id, art, p, centers, snaps, tip, now, pid)
+            rows = price_event_rows(q, parsed, tg, abbr_id, art, p, centers, snaps, tip, now, pid, v4_ctx)
             with open(f_out, "a") as fh:
                 for r in rows:
                     fh.write(json.dumps(r) + "\n")
@@ -259,6 +279,9 @@ def main(argv: Optional[list] = None) -> int:
     with attempt("v3", OUT_DIR):
         out = run(a.raw, espn, cur)
     print(json.dumps(out, indent=2, default=str))
+    if v4_enabled():   # W132.4: default OFF; own ledger and own attempt marker, after v3 has finished
+        with attempt("v4", V4_OUT_DIR):
+            print(json.dumps(run(a.raw, espn, cur, out_dir=V4_OUT_DIR, v4=True), indent=2, default=str))
     return 0
 
 
