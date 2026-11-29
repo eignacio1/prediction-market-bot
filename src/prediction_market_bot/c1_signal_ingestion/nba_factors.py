@@ -23,6 +23,9 @@ def _minutes(col: pd.Series) -> pd.Series:
     return pd.to_numeric(col.astype(str).str.split(":").str[0], errors="coerce")
 
 
+SHOT_COLS = ("field_goals_made", "field_goals_attempted", "three_pointers_made", "three_pointers_attempted")
+
+
 def team_game_table(schedule: pd.DataFrame, team_box: pd.DataFrame, tips: pd.DataFrame) -> pd.DataFrame:
     """One row per (game, team): pace, ortg, drtg, own/opp points, tips, Eastern date, side."""
     b = team_box.copy()
@@ -41,6 +44,12 @@ def team_game_table(schedule: pd.DataFrame, team_box: pd.DataFrame, tips: pd.Dat
         "pace": b["g_poss"] * 240.0 / b["g_mins"],
         "ortg": 100 * b["points"] / b["g_poss"], "drtg": 100 * opp_pts / b["g_poss"],
     })
+    # W132.4: shot-profile counts for the matchup class (own and opponent), carried only when the box has them. Additive columns:
+    # nothing above changes, so v1-v3 ratings and factors are byte-identical.
+    for c in SHOT_COLS:
+        if c in b.columns:
+            out[c] = b[c].astype(float).to_numpy()
+            out["opp_" + c] = (b.groupby("game_id")[c].transform("sum") - b[c]).astype(float).to_numpy()
     meta = tips[["season", "season_type", "game_date", "tip_earliest", "tip_latest", "tip_imputed"]]
     out = out.join(meta, on="game_id")
     out["date"] = pd.to_datetime(out["game_date"].astype(str))

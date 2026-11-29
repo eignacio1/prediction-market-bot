@@ -73,6 +73,8 @@ def build_team_box(schedule: pd.DataFrame, espn_box: pd.DataFrame, pbp: pd.DataF
     t = pd.concat(rows, ignore_index=True)
     keep = ["day", "abbr", "team_score", "field_goals_attempted", "free_throws_attempted", "offensive_rebounds",
             "turnovers", "total_turnovers", "team_turnovers"]
+    shot = ["field_goals_made", "three_point_field_goals_made", "three_point_field_goals_attempted"]
+    keep += [c for c in shot if c in e.columns]   # W132.4: optional, so a box without them still builds the v1-v3 columns
     m = t.merge(e[keep], how="left", left_on=["game_date", "abbr"], right_on=["day", "abbr"])
     bad_box = m["team_score"].isna()
     bad_score = ~bad_box & (m["team_score"].astype(float) != m["points"].astype(float))
@@ -85,8 +87,13 @@ def build_team_box(schedule: pd.DataFrame, espn_box: pd.DataFrame, pbp: pd.DataF
     m["rebounds_offensive"] = m["offensive_rebounds"].astype(float)
     m["minutes"] = m["game_id"].map(mins).astype(int).astype(str)
     m["points"] = m["points"].astype(float)
-    out = m[["game_id", "team_id", "side", "points", "minutes", "field_goals_attempted", "free_throws_attempted",
-             "rebounds_offensive", "turnovers"]].reset_index(drop=True)
+    cols = ["game_id", "team_id", "side", "points", "minutes", "field_goals_attempted", "free_throws_attempted",
+            "rebounds_offensive", "turnovers"]
+    if all(c in m.columns for c in shot):   # W132.4: matchup-class shot profile, renamed to the nba_stats names
+        m["three_pointers_made"] = m["three_point_field_goals_made"].astype(float)
+        m["three_pointers_attempted"] = m["three_point_field_goals_attempted"].astype(float)
+        cols += ["field_goals_made", "three_pointers_made", "three_pointers_attempted"]
+    out = m[cols].reset_index(drop=True)
     drops["games_kept"] = int(out["game_id"].nunique())
     return out, drops
 
