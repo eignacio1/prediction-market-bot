@@ -30,4 +30,4 @@ Anything on the box; v4 on 2026-27 forward rows (none exist); orthogonality to v
 pattern_sweep: grepped `src/ scripts/ tests/` for other callers of `team_game_table` / `build_team_box` / `price_event_rows`; only live_v3 and tests, all re-run green.
 surface_delta: 0 (no cron, service, workflow or RUNTIME_REGISTRY entry; flag OFF).
 directive_conflicts: none. SEATS/nba.toml, ROLLING_BACKLOG.json, frozen PREREGs / hashes / v1 leaf map untouched.
-CI: red check acceptable only if GG-2015's two tests / gap-index guard; see PR #614 result.
+CI: Test Suite and Docs Guard both green on PR #614 code head (no red check to name); handoff push is docs-only.
