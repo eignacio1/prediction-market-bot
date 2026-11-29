@@ -28,14 +28,19 @@ Generated 2026-11-29 by `scripts/claude_md_now.py --write` from the code at that
   - NHL: 12 shadow · 9 not built
 - Not shadow, not unbuilt: mlb_player_prop_hits / T4M-ARITH - blocked; mlb_player_prop_hits / T4M-FLOW - blocked; mlb_player_prop_hits / T4M-PROJ - active; nba_player_points / T4 - dark.
 - Kelly (execution_bands.py): 0.0 on T1, T2, T3, T4-CORR, T4-EXIT, T4M-PROJ, T4NFL-ARITH, T4NFL-FLOW, T4NHL-ARITH, T4NHL-FLOW. Non-zero on a band with an ACTIVE cell: none. Provisional non-zero values on 12 bands with no ACTIVE cell; no real capital anywhere (Hard Rule 2).
-- Open governance gaps: 189 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
+- Open governance gaps: 190 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
-**Window-maintained (as of 2026-11-28, SW-10; RED in the session scan after 7 days):**
+**Window-maintained (as of 2026-11-29, SW-10; RED in the session scan after 7 days):**
 - **In season:** NFL, NBA, NHL — game families as SHADOW arms logging every forecast, plus the ADR-0072 demo forward test with arm
   orders from the router (flat demo stakes, real fills, `kelly_fraction` 0). NBA player props log as 9 shadow cells. **MLB is idle**
   until the 2027 season; its 2026 rows are the look-back corpus.
-- **Last wave closed:** 132 (2026-11-28, SW-10). Box still RED (GG-2014): fixes #609 / #612 / #616 on the box; #617 blocked by a deploy gap (box skips cron-only changes), W133.1 fixing. Complete fill join: 258 of 3,715 demo orders filled; +0.075 per filled contract after fees (descriptive). PAM5 scorer built; NBA engine v4 (matchup) merged flag OFF. Wave 133 in flight: deploy gap + memory + installs, fill-rate challenger, PAM into NFL, NFL same-game parlays.
+- **Last wave closed:** 133, plus W134.1 (2026-11-28, SW-10). Box improving, not GREEN (GG-2014): idle 433-609 MB free, no OOM
+  kill since 11-29 05:30Z; the healthcheck fault was a false mlb_board_arm_date alarm (GG-2021, fixed); combo RFQ was OOM-killed
+  11-27 / 11-28 (fetch peak cut 225 -> 158 MB, #633). Five approved installs wait on a full-slate read. Fills: 258 / 3,715 demo
+  orders (6.9%), cause "market" (no prints at our price); placement_v2 OFF until the H-EXEC-4 first look (12-01 10:00Z). D6
+  17 / 129 (down 1). NFL PAM (3,058 PIT records) and NFL combo shadow built, both off. Wave 134 (4 blocks, Monday): box GREEN +
+  installs, memory guardrails, D6, NFL parlay pricing. Window rules: `04_EXECUTION/WINDOW_RULES.md`.
 - **Muse** (outside archive agent): reachable by Earl's message on Mondays only; the window watches it with `scripts/muse_check.py`
   (nightly in the window session) and `04_EXECUTION/MUSE_MONDAY_CHECKLIST.md` before every Monday message (W65, W66).
 

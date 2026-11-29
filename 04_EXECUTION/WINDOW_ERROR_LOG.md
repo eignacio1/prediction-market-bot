@@ -5,6 +5,8 @@ now in force against it. Started 2026-10-14 at the operator's direction ("What d
 well-documented and tracked against and 2) combat future oscillations"). Terminal mistakes live in their handoffs and the gap
 log; this file is for the window's own judgement, which nothing else tracked.
 
+**The rules in force live in `04_EXECUTION/WINDOW_RULES.md`** (SW-10, 2026-11-28): 73 entries merged into 24 rules, conflicts resolved. Read it before every wave. A new entry here also changes or adds a line there in the same commit.
+
 **Rules for this file.** Append-only. A window adds a row the moment it learns of its own mistake — not at handoff. Every
 incoming window reads this file before writing its first wave and names, in its first message to the operator, the pattern it
 is most at risk of repeating. `/strategic-handoff` step 1 tallies the patterns.
@@ -338,3 +340,22 @@ terminals were gated on a fourth for their rules, when the rules were already in
 PROCESS. **Rule:** no block waits on another block for anything: rules, the queue commit, or a merge. Each block reads its rules
 from a file the operator already has. The queue commit is a record, not a gate. Every wave's Dependencies line is "none"
 unless the operator orders a sequence.
+
+### W72 — 2026-11-28 17:40 PT · SW-10 · relayed a terminal's diagnosis to the operator as fact
+
+**What:** W132.1's handoff said the box "does not pull cron-only script changes". The window told the operator "One fix never
+reached the box. The box only pulls new code when a file used by an always-on service changes ... other fixes like it could be
+missing too", and wrote it into Wave 133 as established. W133.1 found the box was pulling all along; deploy_truth's lag check was
+what ignored cron-only files (GG-2017, #621). **Cost:** a wrong explanation to the operator during a red alert, and W133.1's
+first step aimed at a non-problem. **Caught by:** W133.1. **Pattern:** UNVERIFIED. **Rule:** a terminal's diagnosis is reported as
+"W1xx says ..." until a second, independent read confirms it, and the block that follows is told to check it first.
+
+### W73 — 2026-11-28 23:17 PT · SW-10 · put a time-dependent block in a wave (third time this window)
+
+**What:** Wave 134 carried W134.5 (the H-EXEC-4 look, "paste Tue 12-01 after 2:00 AM PT"). Before it: W132.1 told the terminal to
+wait for a full NBA slate, and W134.1 was recommended for Saturday night when its checks needed Sunday's runs. The operator:
+"Take out 134.5 if you're gonna time it ... Literally the 3rd time you've done this - no point of having anything in the wave
+block if its time dependent." **Cost:** blocks that idle or end "TO RUN", and an operator correction. **Caught by:** the
+operator. **Pattern:** REPEAT / PROCESS. **Rule:** a wave holds only blocks that can do all their work the moment they're
+pasted. Anything tied to a future time (a frozen look, a slate that hasn't happened, a cron run still ahead) is held by the
+window and written when its time has passed. No "wait until", no "paste after".

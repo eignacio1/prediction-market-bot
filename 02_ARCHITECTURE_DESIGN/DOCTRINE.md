@@ -1,6 +1,6 @@
 # DOCTRINE — the binding strategy, in one place
 
-**Last reviewed:** 2026-11-28 (SW-10, Wave 132 close; reviewed, no change) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+**Last reviewed:** 2026-11-28 (SW-10, Wave 133 close; operator spend rule added to §8) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
 Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
 
 *Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
@@ -83,11 +83,16 @@ deleted or treated as final, and its closed hypothesis is revisited when the ope
 window's. No window or block applies a new RULED_OUT to the registry for a model that lost (operator 2026-11-10 22:10 PT; 11-11 16:51 PT:
 only the test closes).
 
+**Money follows proof (operator, 2026-11-28 17:23 PT):** "No I'm not buying a bigger fucking server you know how much money I
+spent into this project AND WE AREN'T EVEN CLOSE TO WHAT I'D LIKE YET???? When I see multiple cells green I'll give the project
+as much money as it fucking likes - right now absolutely not." $0 on infrastructure until multiple cells are green; capacity
+problems (the 1 GB box, GG-2014) are solved in code.
+
 ## Doctrine stack — every file below carries a "Last reviewed" line and defers to this file
 | File | What it holds | Last reviewed |
 |---|---|---|
 | `CLAUDE.md` | read first by every session: Right now (generated block checked against code, `scripts/claude_md_now.py`), architecture, north star, rules | 2026-11-24 |
-| `02_ARCHITECTURE_DESIGN/DOCTRINE.md` | this file | 2026-11-24 |
+| `02_ARCHITECTURE_DESIGN/DOCTRINE.md` | this file | 2026-11-28 |
 | `03_DECISIONS/ADR-0077_multi-arm-routing-doctrine.md` | the multi-arm routing rule | 2026-11-11 |
 | `02_ARCHITECTURE_DESIGN/STRATEGY_OVERVIEW.md` | strategy history and the strategies A-J | 2026-11-18 (body rewritten, W120.4) |
 | `02_ARCHITECTURE_DESIGN/ARCHITECTURE_OVERVIEW.md` | system components | 2026-11-18 (body rewritten, W120.4) |
