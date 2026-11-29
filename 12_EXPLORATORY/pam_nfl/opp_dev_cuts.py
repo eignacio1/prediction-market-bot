@@ -3,6 +3,8 @@ defense_games / _shrunk / league_priors definitions. Reads passing yards allowed
 Usage: PYTHONPATH=src python3 12_EXPLORATORY/pam_nfl/opp_dev_cuts.py CACHE_DIR"""
 import json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out
 import numpy as np, pandas as pd
 from prediction_market_bot.pregame_shadow import passyds_model as M
 
@@ -20,5 +22,5 @@ for r in dg[(dg["gameday"] >= "2020-09-01") & (dg["gameday"] < "2026-03-01")].it
 lo, hi = np.quantile(vals, [1 / 3, 2 / 3])
 out = {"fit_seasons": "2020-2025", "n": len(vals), "opp_soft_above": round(float(hi), 4), "opp_stiff_below": round(float(lo), 4),
        "rule": "opp_dev >= opp_soft_above -> opp_soft (defense allows more passing yards); <= opp_stiff_below -> opp_stiff; else opp_mid"}
-Path(__file__).with_name("opp_dev_cuts.json").write_text(json.dumps(out, indent=1))
+safe_out(Path(__file__).with_name("opp_dev_cuts.json")).write_text(json.dumps(out, indent=1))
 print(out)

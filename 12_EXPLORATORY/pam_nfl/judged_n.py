@@ -1,12 +1,12 @@
 """H-DEPTH-PAM-6 judged n (W133.3). PRICES ONLY: no settlement, no outcome, no model_p is read. The row-level payoff
 variance and the within-QB-game ICC come from simulating one yardage per QB-game from that game's own monotone price
 ladder (the payoff step function is what makes rows in one ladder correlated); rows_per_game is counted from the ladder.
-Usage: PYTHONPATH=src python3 12_EXPLORATORY/pam_nfl/judged_n.py [snap_dir]"""
+Usage: PYTHONPATH=src python3 12_EXPLORATORY/pam_nfl/judged_n.py SNAP_DIR"""
 import glob, json, sys
 import numpy as np
 from prediction_market_bot.quant import variance as V, costs as C
 
-SNAP = sys.argv[1] if len(sys.argv) > 1 else "/Users/earlignacio/PredictionMarketEvidence/data/exp_output/PREGAME_SHADOW_PASSYDS"
+SNAP = sys.argv[1]   # the shipped-to-box snapshot dir of the PASSYDS writer (required; no default path here)
 SLOT, BAND, SEED, NSIM = "pre2h", (0.10, 0.90), 20261129, 400
 EFFECTS = (0.02, 0.03, 0.05)          # net $/contract the leaf's arm must clear zero by (named; the grid is the pre-registration)
 N_LEAVES = 12                          # 4 primary archetypes x 3 opponent terciles (QB-BAL folded into its nearest primary)
