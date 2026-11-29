@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 333 of 356 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 334 of 357 are auto and unreviewed.
 
-**Counts:** Core=242 (143 OPEN), MLB=53 (19 OPEN), NBA=41 (19 OPEN), NHL=20 (9 OPEN) — 356 live gaps.
+**Counts:** Core=243 (143 OPEN), MLB=53 (19 OPEN), NBA=41 (19 OPEN), NHL=20 (9 OPEN) — 357 live gaps.
 
-## Core (242)
+## Core (243)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -248,6 +248,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2018 — OPEN · MEDIUM _(auto)_: forward_test.py documents Kalshi strike N as "> N"; live NFL tickers mean ">= N" (EXP-045 may be off by one)
 - GG-2019 — OPEN · LOW _(auto)_: NFL PIT archetypes use a hit-or-sack pressure proxy; true pressure, coverage faced, snap share and formation /
 - GG-2020 — OPEN · LOW _(auto)_: Fill-cause read cannot see venue queue position, per-fill latency, or full trade tape; book_at_submit missing 
+- GG-2021 — RESOLVED · LOW _(auto)_: mlb_board_arm_date raised a false FAIL in the off-season: opening_day() returned the 2026 opening day on 2026-
 
 ## MLB (53)
 

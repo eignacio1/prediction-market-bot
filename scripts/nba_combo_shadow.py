@@ -56,12 +56,15 @@ def fee_default(p: float) -> float:
     return math.ceil(DEFAULT_FEE_MULT * p * (1 - p) * 1e4 - 1e-9) / 1e4
 
 
-def fetch_open_combos(limit_pages: int = 80, keep=None, seen: dict | None = None) -> list:
+PAGE_SIZE = 250   # W134.1 (GG-2014): same 80,000-market coverage in 4x the pages; a 1000-market JSON page peaked ~225 MB, 250 peaked ~158 MB (box, 2026-11-29)
+
+
+def fetch_open_combos(limit_pages: int = 320, keep=None, seen: dict | None = None) -> list:
     """``keep`` (W132.1, GG-2014): predicate applied while paging so only matching combos stay resident (a full
     fetch is ~80,000 market dicts, of which ~8 are same-game NBA); ``seen['fetched']`` still counts every combo."""
     out, cur = [], ""
     for _ in range(limit_pages):
-        q = {"status": "open", "mve_filter": "only", "limit": 1000, **({"cursor": cur} if cur else {})}
+        q = {"status": "open", "mve_filter": "only", "limit": PAGE_SIZE, **({"cursor": cur} if cur else {})}
         d = None
         for i in range(4):
             try:

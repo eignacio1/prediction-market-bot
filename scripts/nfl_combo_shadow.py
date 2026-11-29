@@ -39,7 +39,8 @@ UNQUOTED_SAMPLE = 0.05               # share of no-quote, no-volume combos logge
 DEFAULT_FEE_MULT = 0.07              # taker; combo multiplier unverified
 EDGE_MARGIN = 0.03                   # same margin over ask+fee the NBA prereg uses
 POT_OF_GOLD_ASK = 0.15               # longshot class: YES ask at or below this
-MAX_PAGES = 400                      # 400k markets; the run reports pages_exhausted if the cursor was still live
+PAGE_SIZE = 250                      # W134.1 (GG-2014): smaller JSON pages lower the peak (~225 -> ~158 MB measured on the NBA twin)
+MAX_PAGES = 1600                     # 400k markets at PAGE_SIZE; the run reports pages_exhausted if the cursor was still live
 
 
 def enabled() -> bool:
@@ -68,7 +69,7 @@ def fetch_open_combos(keep=None, seen: dict | None = None, max_pages: int = MAX_
     if seen is not None:
         seen.update(fetched=0, pages=0, truncated=False)
     for _ in range(max_pages):
-        q = {"status": "open", "mve_filter": "only", "limit": 1000, **({"cursor": cur} if cur else {})}
+        q = {"status": "open", "mve_filter": "only", "limit": PAGE_SIZE, **({"cursor": cur} if cur else {})}
         d = None
         for i in range(4):
             try:
