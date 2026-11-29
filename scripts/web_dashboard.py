@@ -811,6 +811,41 @@ def _count_lines(p: Path) -> int | None:
         return None
 
 
+_TAPE_KEYS = ("ts_utc", "sport", "market_type", "band", "market_ticker", "p_yes", "mid", "e_net_yes_k007",
+              "e_net_no_k007", "event_ticker", "run_id")
+
+
+def _tape_row(r: dict) -> dict:
+    """W133.1 / GG-2014: the tape and decision stream show only these fields plus the router's arm / leaf / filters, so
+    keep only them -- 300 full rows per ledger file (about 100 files) were held as parsed dicts, dashboard peak 348 MB."""
+    rt = r.get("router") or {}
+    o = {k: r.get(k) for k in _TAPE_KEYS}
+    o["router"] = {"arm": rt.get("arm"), "branch": rt.get("branch"), "leaf_id": rt.get("leaf_id"),
+                   "filters_fired": rt.get("filters_fired") or []}
+    return o
+
+
+def _settled_cell_keys(p: Path, tail: int):
+    """Cell key of each settled row among the last `tail` lines of `p`, one line at a time (was: the tail parsed into a
+    list of dicts). Same rows counted as _load_jsonl(p, tail) + _settled_y(r) is not None."""
+    import collections
+    keys: "collections.deque" = collections.deque(maxlen=tail)
+    try:
+        with open(p, "rb") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                keys.append(f"{r.get('sport')}|{r.get('market_type')}|{r.get('band')}"
+                            if _settled_y(r) is not None else None)
+    except OSError:
+        return []
+    return [k for k in keys if k is not None]
+
+
 def _shadow(now: datetime) -> dict:
     """Every shadow cell, labelled by what it is (W52.E / T-658):
     - each ledger with rows, with its registry status (a ledger whose registry cell is not
@@ -856,7 +891,7 @@ def _shadow(now: datetime) -> dict:
             if c["last_ts"] is None or ts > c["last_ts"]:
                 c["last_ts"] = ts
                 c["latest_e_net"] = r.get("e_net_yes_k007")
-            tape.append(r)
+            tape.append(_tape_row(r))
         if len(file_cells) == 1:            # one cell per file (both writers): exact total
             n = _count_lines(f)
             if n is not None:
@@ -873,9 +908,9 @@ def _shadow(now: datetime) -> dict:
                     for k in ("settled_n", "judged_n", "delta_brier_market", "delta_brier_climo"):
                         if k in s: c[k] = s[k]
     for sf in settled_files:            # settled copies: count settled rows per cell, nothing else
-        for r in _load_jsonl(sf, tail=100000):
-            c = cells.get(f"{r.get('sport')}|{r.get('market_type')}|{r.get('band')}")
-            if c is not None and _settled_y(r) is not None:     # `y` (NFL/MLB) or `outcome` (NHL): GG-499
+        for key in _settled_cell_keys(sf, 100000):
+            c = cells.get(key)
+            if c is not None:
                 c["settled_n"] = (c["settled_n"] or 0) + 1
     seen = set()
     hyps = _closed_hypotheses()
