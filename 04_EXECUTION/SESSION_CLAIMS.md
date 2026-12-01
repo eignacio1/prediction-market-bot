@@ -1483,3 +1483,4 @@
 | 2026-12-01T06:01:58Z | W136.4 | W136.4 distance_to_optimum E1/E2/E3 from fill join + D6 STALE; PURPOSE: PROOF/EXECUTION - table computed, never hand-patched |
 | 2026-12-01T06:47:50Z | W136.2 | CLOSED — W136.2: point-in-time NHL skater and goalie archetypes (853 players, 1,814 records), H-DEPTH-PAM-8 pre-registered (1,073 games per leaf at 3c), router not wired (commit `ed938be`) |
 | 2026-12-01T06:49:30Z | W136.4 | CLOSED — W136.4: distance_to_optimum E1/E2/E3 now read the box fill_join_read result per sport and per book; D6 and E rows print STALE after 7 days (PR #652 merged) (commit `3a7840c`) |
+| 2026-12-01T06:49:53Z | W136.4 | CLOSED — merge confirmed, HEAD (e68d8fe) is ancestor of origin/main — E1/E2/E3 from the fill join, STALE after 7 d (PR #652 merged) |
