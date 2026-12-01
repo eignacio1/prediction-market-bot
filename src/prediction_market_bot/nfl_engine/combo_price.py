@@ -7,8 +7,9 @@ dependence between legs is whatever the board carries (key numbers, margin-total
 
 Legs the board draws: moneyline (KXNFLGAME), spread (KXNFLSPREAD), game total (KXNFLTOTAL), team total (KXNFLTEAMTOTAL), win-margin
 buckets (KXNFLWINMARGIN: ``NYJ1TO6``, ``LAC7TO14``, ``JAC15PLUS``). Everything else is listed as ``unpriced: <reason>`` and makes
-``p_all`` None (player props, touchdowns, first-half / first-quarter markets, precise totals, the ``...PROT`` player-prop variants (RECYDSPROT, TDPROT, ...; exact
-semantics unidentified, all player-level): the engine draws no player or half-game outcomes). ``p_priced_subset`` (the joint of the legs that are
+``p_all`` None (first-half / first-quarter markets, precise totals, first TD, the ``...PROT`` player-prop variants (RECYDSPROT, TDPROT, ...; exact
+semantics unidentified), and player legs when no player layer is passed or a stat failed its frozen gate). With ``players`` (W134.4,
+``player_layer.PlayerPricer``) player legs are priced conditionally on each board support point (EXP-NFLCOMBO-002) and the combo carries the PLAYER_FLAGS. ``p_priced_subset`` (the joint of the legs that are
 priced) is an upper bound on the full combo, because dropping a leg can only raise a probability. Nothing is guessed.
 
 Strike convention (checked against live markets 2026-11-29: KXNFLSPREAD-26NOV29NOCIN-CIN11 = "Cincinnati wins by over 10.5",
@@ -25,6 +26,7 @@ from typing import Optional, Sequence
 
 import numpy as np
 
+from prediction_market_bot.nfl_engine import player_layer as PL
 from prediction_market_bot.nfl_engine.board_v2 import Board
 
 _EVENT = re.compile(r"^(?P<series>KXNFL[A-Z0-9]*)-(?P<date>\d{2}[A-Z]{3}\d{2})(?P<teams>[A-Z]+)$")
@@ -63,6 +65,8 @@ class NflLeg:
     lo: float = 0.0                 # threshold N (>= N) or win-margin bucket low end
     hi: Optional[float] = None      # win-margin bucket high end (None = open: "PLUS")
     reason: Optional[str] = None
+    stat: str = ""                  # player legs: player-layer stat key (PASSYDS, RECYDS, TD, ...)
+    player: str = ""                # player legs: Kalshi player code (CARTMCMILLAN4)
 
 
 def split_event(event_suffix: str, codes: Sequence[str]) -> Optional[tuple[str, str]]:
@@ -83,6 +87,10 @@ def parse_leg(ticker: str, side: str) -> NflLeg:
     if not ev:
         return NflLeg(ticker, yes, reason="unparseable_event")
     series, tail = ev["series"], parts[2:]
+    if series in PL.SERIES:                      # player props: priced only through the player layer (price_combo ``players``)
+        if len(tail) != 2 or not tail[1].isdigit():
+            return NflLeg(ticker, yes, series, reason="unparseable_strike")
+        return NflLeg(ticker, yes, series, "player", lo=float(tail[1]), stat=PL.SERIES[series], player=tail[0])
     if series not in PRICED_SERIES:
         return NflLeg(ticker, yes, series, reason=unpriced_reason(series))
     if len(tail) != 1:
@@ -127,27 +135,43 @@ def _holds(board: Board, leg: NflLeg, home: str, away: str) -> Optional[np.ndarr
     return a if leg.yes else ~a
 
 
-def price_combo(board: Optional[Board], home: str, away: str, legs: Sequence[tuple[str, str]]) -> dict:
+def price_combo(board: Optional[Board], home: str, away: str, legs: Sequence[tuple[str, str]], players=None, to_nfl=None) -> dict:
     """legs = [(market_ticker, 'yes'|'no'), ...] of one combo of ONE game (Kalshi team codes). ``board`` None = no board for the game
-    (every leg unpriced, reason ``no_board``). Returns the joint and the bookkeeping (see the module docstring)."""
+    (every leg unpriced, reason ``no_board``). ``players`` (a ``player_layer.PlayerPricer``, with ``to_nfl`` = Kalshi->nflverse team code)
+    prices player legs conditionally on each support point of the board; None = player legs stay unpriced. Each leg contributes a vector
+    over the support (0/1 for game legs, P(leg | point) for player legs); the joint is sum(p * prod(vectors)), so the game draw's
+    dependence is kept and legs are independent only GIVEN the draw. Returns the joint and the bookkeeping (see the module docstring)."""
     parsed = [parse_leg(t, s) for t, s in legs]
-    masks, priced, unpriced, flags = [], [], [], []
+    vecs, priced, unpriced, flags = [], [], [], []
     for p in parsed:
-        a = _holds(board, p, home, away) if board is not None else None
+        a, why = None, None
+        if board is not None and p.kind == "player":
+            if players is None:
+                why = unpriced_reason(p.series)
+            else:
+                a, why = players.leg_prob(p, board, home, away, to_nfl or (lambda c: c))
+        elif board is not None:
+            m = _holds(board, p, home, away)
+            a = None if m is None else m.astype(float)
         if a is None:
-            reason = p.reason or ("no_board" if board is None else "team_not_in_game")
+            reason = why or p.reason or ("no_board" if board is None else "team_not_in_game")
             unpriced.append({"ticker": p.ticker, "side": "yes" if p.yes else "no", "series": p.series, "reason": reason})
         else:
-            masks.append(a)
+            vecs.append(a)
             priced.append(p.ticker)
             if p.kind == "ml" and "ml_tie_rule_unverified" not in flags:
                 flags.append("ml_tie_rule_unverified")
+            if p.kind == "player":
+                for f in PL.PLAYER_FLAGS:
+                    if f not in flags:
+                        flags.append(f)
     out = dict(n_legs=len(parsed), legs_priced=priced, legs_unpriced=unpriced, flags=flags,
                p_all=None, p_priced_subset=None, p_naive=None, lift=None, ess=(board.ess if board is not None else None))
-    if not masks:
+    if not vecs:
         return out
-    pj = float(board.p[np.logical_and.reduce(masks)].sum())
-    marg = [float(board.p[a].sum()) for a in masks]
+    joint = np.multiply.reduce(vecs)
+    pj = float(board.p @ joint)
+    marg = [float(board.p @ v) for v in vecs]
     pn = float(np.prod(marg))
     out.update(p_priced_subset=pj, p_naive=pn, lift=(pj / pn if pn > 0 else None), p_marginals=marg)
     if not unpriced:

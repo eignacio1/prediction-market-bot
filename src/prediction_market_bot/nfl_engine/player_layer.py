@@ -1,0 +1,264 @@
+"""NFL player-prop layer for same-game combos (W134.4, EXP-NFLCOMBO-002): one player stat given the GAME DRAW.
+
+The board (``board_v2``) draws one joint (home margin, total) per game. A player stat is drawn conditionally on each support point of
+that board: ``y | (home pts, away pts) ~ NegBin(mu, alpha)``, ``log mu = b0 + b1*log(rate + eps) + b2*log((own_pts+3)/25) +
+b3*log((opp_pts+3)/25)`` where ``rate`` is the player's recency-weighted, shrunk per-game rate from nflverse player-week data (all
+prior games, point-in-time). The combo probability is then ``sum over support of p(point) * prod over legs P(leg | point)``: legs are
+independent GIVEN the game draw, so game-level dependence (shootouts lift every passer / receiver, blowouts lift rushers) is carried
+exactly as the board carries it; nothing is multiplied as if independent across the game.
+
+What is NOT in the draw (carried as flags on every combo that has a player leg): ``teammate_residual_correlation_unmodelled`` (two
+receivers of one QB are conditionally independent here; in life a QB's good day is shared), ``same_player_cross_stat_unmodelled``,
+``availability_unchecked`` (no injury or snap data; a player who sits is a 0 in life and a miss here), ``opponent_defense_unmodelled``.
+A stat whose frozen holdout gate failed is disabled in the artifact and its legs stay ``unpriced``. Kalshi's strike convention is the
+same as the game legs: ticker number N means ``>= N``.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Optional
+
+import numpy as np
+import pandas as pd
+from scipy.special import betainc
+
+MODEL_ID = "nfl_player_layer_v1"
+HALFLIFE = 6.0       # games, exponential weighting (same as passyds_model)
+SHRINK_K = 4.0       # pseudo-games toward the position prior
+MAX_WEEKS_STALE = 4  # last game more than 4 weeks before the newest week in the cache -> unpriced
+MIN_PRIOR = 3        # fewer prior games -> cold start, unpriced
+PTS_C = 3.0
+PTS_SCALE = 25.0
+
+# series -> stat key. ``cols`` are summed; ``topk`` = how many players per team-game (by prior rate) the fit and the gate cover.
+STATS = {
+    "PASSYDS": dict(cols=("passing_yards",), topk=1), "PASSTDS": dict(cols=("passing_tds",), topk=1),
+    "PASSATT": dict(cols=("attempts",), topk=1), "PASSCOMP": dict(cols=("completions",), topk=1),
+    "PASSINT": dict(cols=("passing_interceptions",), topk=1),
+    "RSHYDS": dict(cols=("rushing_yards",), topk=3), "RSHATT": dict(cols=("carries",), topk=3),
+    "RECYDS": dict(cols=("receiving_yards",), topk=5), "REC": dict(cols=("receptions",), topk=5),
+    "RRYDS": dict(cols=("rushing_yards", "receiving_yards"), topk=4),
+    "TD": dict(cols=("rushing_tds", "receiving_tds"), topk=8),
+}
+SERIES = {"KXNFL" + k: k for k in STATS}
+_PLAYER_TAIL = re.compile(r"^([A-Z]+?)([A-Z][A-Z\.\-']*?)(\d{1,2})$")
+
+
+def norm_code(s: str) -> str:
+    """nflverse 'T.McMillan' / 'D.J. Moore' -> 'TMCMILLAN' / 'DJMOORE' (letters only, upper)."""
+    return re.sub(r"[^A-Z]", "", (s or "").upper())
+
+
+def parse_player_tail(tail: str, teams: tuple) -> Optional[tuple]:
+    """'CARTMCMILLAN4' with the game's Kalshi team codes -> ('CAR', 'TMCMILLAN', 4). None when no team prefix matches."""
+    m = re.match(r"^([A-Z]+?)(\d{1,2})$", tail)
+    if not m:
+        return None
+    body, jersey = m.group(1), int(m.group(2))
+    for t in sorted(teams, key=len, reverse=True):
+        if body.startswith(t) and len(body) > len(t):
+            return t, body[len(t):], jersey
+    return None
+
+
+def nb_sf(k: np.ndarray, mu: np.ndarray, alpha: float) -> np.ndarray:
+    """P(Y >= k) for NegBin2 (mean mu, variance mu + alpha mu^2), k integer >= 0 (scalar or array like mu)."""
+    k = np.asarray(k, dtype=float)
+    mu = np.maximum(np.asarray(mu, dtype=float), 1e-9)
+    if alpha <= 1e-9:                                    # Poisson limit
+        from scipy.special import gammainc
+        return np.where(k <= 0, 1.0, gammainc(np.maximum(k, 1e-9), mu))
+    r = 1.0 / alpha
+    p = r / (r + mu)
+    # P(Y <= k-1) = I_p(r, k)
+    return np.where(k <= 0, 1.0, 1.0 - betainc(r, np.maximum(k, 1e-9), p))
+
+
+# ---------------------------------------------------------------- features (point-in-time, shared by the fit and the runtime)
+def load_week_stats(cache: Path, seasons: range) -> pd.DataFrame:
+    parts = []
+    for y in seasons:
+        p = Path(cache) / f"w{y}.parquet"
+        if p.exists():
+            d = pd.read_parquet(p)
+            d = d[d["season_type"] == "REG"]
+            parts.append(d)
+    if not parts:
+        return pd.DataFrame()
+    d = pd.concat(parts, ignore_index=True)
+    d["code"] = d["player_name"].map(norm_code)
+    return d
+
+
+def add_rates(d: pd.DataFrame, priors: dict) -> pd.DataFrame:
+    """Per player, chronologically: the shrunk recency-weighted rate of every stat BEFORE each game and the count of prior games.
+    ``priors[stat][position_group]`` is the shrink target (frozen from the training window). Adds ``n_prior`` and ``rate_<STAT>``."""
+    d = d.sort_values(["player_id", "season", "week"]).reset_index(drop=True)
+    decay = 0.5 ** (1.0 / HALFLIFE)
+    for st, spec in STATS.items():
+        d["y_" + st] = d[list(spec["cols"])].fillna(0).sum(axis=1).clip(lower=0).astype(float)   # negative yardage -> 0 (strikes are >= N >= 1)
+    n = len(d)
+    out = {st: np.zeros(n) for st in STATS}
+    post = {st: np.zeros(n) for st in STATS}       # rate AFTER the row's own game (the runtime's current rate)
+    nprior = np.zeros(n, dtype=int)
+    pid = d["player_id"].to_numpy()
+    posg = d["position_group"].fillna("NA").to_numpy()
+    ys = {st: d["y_" + st].to_numpy() for st in STATS}
+    s = {st: 0.0 for st in STATS}
+    w = 0.0
+    cnt = 0
+    prev = None
+    for i in range(n):
+        if pid[i] != prev:
+            s = {st: 0.0 for st in STATS}; w = 0.0; cnt = 0; prev = pid[i]
+        for st in STATS:
+            pr = priors[st].get(posg[i], priors[st]["_all"])
+            out[st][i] = (s[st] + SHRINK_K * pr) / (w + SHRINK_K)
+        nprior[i] = cnt
+        for st in STATS:
+            s[st] = decay * s[st] + ys[st][i]
+        w = decay * w + 1.0
+        cnt += 1
+        for st in STATS:
+            pr = priors[st].get(posg[i], priors[st]["_all"])
+            post[st][i] = (s[st] + SHRINK_K * pr) / (w + SHRINK_K)
+    for st in STATS:
+        d["rate_" + st] = out[st]
+        d["post_" + st] = post[st]
+    d["n_prior"] = nprior
+    return d
+
+
+def priors_from(d: pd.DataFrame) -> dict:
+    pri = {}
+    for st, spec in STATS.items():
+        y = d[list(spec["cols"])].fillna(0).sum(axis=1).clip(lower=0)
+        g = y.groupby(d["position_group"].fillna("NA")).mean().to_dict()
+        pri[st] = {**{k: float(v) for k, v in g.items()}, "_all": float(y.mean())}
+    return pri
+
+
+# ---------------------------------------------------------------- frozen model
+@dataclass
+class StatModel:
+    coef: tuple          # b0, b1, b2, b3
+    alpha: float
+    eps: float
+    enabled: bool
+
+    def mu(self, rate: float, own_pts: np.ndarray, opp_pts: np.ndarray) -> np.ndarray:
+        b0, b1, b2, b3 = self.coef
+        return np.exp(b0 + b1 * math.log(rate + self.eps) + b2 * np.log((own_pts + PTS_C) / PTS_SCALE)
+                      + b3 * np.log((opp_pts + PTS_C) / PTS_SCALE))
+
+
+class PlayerLayer:
+    def __init__(self, art: dict, sha: str = ""):
+        self.art, self.sha256 = art, sha
+        self.priors = art["priors"]
+        self.stats = {k: StatModel(tuple(v["coef"]), float(v["alpha"]), float(v["eps"]), bool(v["enabled"])) for k, v in art["stats"].items()}
+
+    def enabled(self, stat: str) -> bool:
+        return stat in self.stats and self.stats[stat].enabled
+
+
+def sha256_file(p: Path) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def write_frozen(art: dict, models_dir: Path) -> str:
+    md = Path(models_dir)
+    p = md / f"{MODEL_ID}.json"
+    p.write_text(json.dumps({**art, "model_id": MODEL_ID}, indent=1, sort_keys=True) + "\n")
+    (md / f"{MODEL_ID}.sha256").write_text(f"{sha256_file(p)}  {MODEL_ID}.json\n")
+    return sha256_file(p)
+
+
+def load_frozen(models_dir: Path) -> PlayerLayer:
+    """Load models/nfl_player_layer_v1.json, refusing if its bytes do not match the committed sha256."""
+    p = Path(models_dir) / f"{MODEL_ID}.json"
+    want = (Path(models_dir) / f"{MODEL_ID}.sha256").read_text().split()[0]
+    got = sha256_file(p)
+    if got != want:
+        raise RuntimeError(f"{MODEL_ID} artifact hash mismatch: {got} != {want}")
+    return PlayerLayer(json.loads(p.read_text()), got)
+
+
+# ---------------------------------------------------------------- runtime roster (latest rates per player)
+class Roster:
+    """Per (nflverse team, norm code) the player's current shrunk rates; built from the week-stat cache (every game before kickoff)."""
+
+    def __init__(self, layer: PlayerLayer, d: pd.DataFrame):
+        self.layer = layer
+        d = add_rates(d, layer.priors)
+        self.by_key: dict = {}
+        self.now_idx = int(d["season"].max()) * 18 + int(d[d["season"] == d["season"].max()]["week"].max())
+        last = d.sort_values(["player_id", "season", "week"]).groupby("player_id").tail(1)
+        for _, r in last.iterrows():
+            self.by_key.setdefault((r["team"], r["code"]), []).append(
+                dict(pid=r["player_id"], n=int(r["n_prior"]) + 1, last=(int(r["season"]), int(r["week"])),
+                     rates={st: float(r["post_" + st]) for st in STATS}))
+
+    def lookup(self, nfl_team: str, code: str) -> tuple:
+        """-> (record | None, reason | None)."""
+        c = self.by_key.get((nfl_team, code), [])
+        if not c:
+            return None, "player_not_found"
+        if len(c) > 1:
+            return None, "player_ambiguous"
+        r = c[0]
+        if r["n"] < MIN_PRIOR:
+            return None, "player_cold_start"
+        if self.now_idx - (r["last"][0] * 18 + r["last"][1]) > MAX_WEEKS_STALE:
+            return None, "player_inactive_recent"
+        return r, None
+
+
+def player_leg_prob(layer: PlayerLayer, rec: dict, stat: str, k: int, own_pts: np.ndarray, opp_pts: np.ndarray) -> np.ndarray:
+    """P(stat >= k | game draw) over the support points."""
+    sm = layer.stats[stat]
+    mu = sm.mu(rec["rates"][stat], own_pts, opp_pts)
+    return nb_sf(k, mu, sm.alpha)
+
+
+PLAYER_FLAGS = ("teammate_residual_correlation_unmodelled", "same_player_cross_stat_unmodelled", "availability_unchecked",
+                "opponent_defense_unmodelled")
+
+
+class PlayerPricer:
+    """Turns a parsed player leg into P(leg | each board support point), or a reason it cannot (the leg then stays unpriced)."""
+
+    def __init__(self, layer: PlayerLayer, roster: Roster):
+        self.layer, self.roster, self._c = layer, roster, {}
+
+    def leg_prob(self, leg, board, home: str, away: str, to_nfl) -> tuple:
+        key = (id(board), leg.ticker)
+        hit = self._c.get(key)
+        if hit is None or hit[0] is not board:
+            vec, why = self._leg_prob(leg, board, home, away, to_nfl)      # P(YES | point), cached by ticker
+            hit = self._c[key] = (board, vec, why)
+        vec, why = hit[1], hit[2]
+        if vec is not None and not leg.yes:                                # side applied AFTER the cache: YES and NO of one market share it
+            vec = 1.0 - vec
+        return vec, why
+
+    def _leg_prob(self, leg, board, home, away, to_nfl):
+        if not self.layer.enabled(leg.stat):
+            return None, f"player_stat_gate_failed_{leg.stat.lower()}"
+        pt = parse_player_tail(leg.player, (home, away))
+        if pt is None:
+            return None, "player_unparseable"
+        team, code, _jersey = pt
+        rec, why = self.roster.lookup(to_nfl(team), code)
+        if rec is None:
+            return None, why
+        hp = (board.t + board.m) / 2.0
+        ap = (board.t - board.m) / 2.0
+        own, opp = (hp, ap) if team == home else (ap, hp)
+        v = player_leg_prob(self.layer, rec, leg.stat, int(leg.lo), own, opp)
+        return v, None
