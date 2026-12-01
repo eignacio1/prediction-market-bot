@@ -1,4 +1,4 @@
-"""Aggregation web (operator 2026-10-21): MUSE_WEB.json validates, the builder injects it, nothing green."""
+"""Aggregation web (operator 2026-10-21): ASSET_REGISTRY.toml (muse_group assets) validates, the builder injects it, nothing green."""
 import json
 import pathlib
 import sys
@@ -8,7 +8,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_visual_dashboard_html as bvd  # noqa: E402
 
-WEB = ROOT / "02_ARCHITECTURE_DESIGN" / "QUAL_ARCHIVE" / "MUSE_WEB.json"
+WEB = ROOT / "02_ARCHITECTURE_DESIGN" / "ASSET_REGISTRY.toml"
+OLD = ROOT / "02_ARCHITECTURE_DESIGN" / "QUAL_ARCHIVE" / "MUSE_WEB.json"
 
 
 def test_source_file_validates():
@@ -21,13 +22,28 @@ def test_source_file_validates():
 
 
 def test_bad_state_is_rejected_not_drawn(tmp_path, monkeypatch):
-    d = json.loads(WEB.read_text())
-    d["spokes"][0]["states"][0] = "done"
-    fake = tmp_path / "02_ARCHITECTURE_DESIGN" / "QUAL_ARCHIVE"
+    txt = WEB.read_text()
+    assert '"built"' in txt
+    fake = tmp_path / "02_ARCHITECTURE_DESIGN"
     fake.mkdir(parents=True)
-    (fake / "MUSE_WEB.json").write_text(json.dumps(d))
+    (fake / "ASSET_REGISTRY.toml").write_text(txt.replace('"built"', '"done"', 1))
     monkeypatch.setattr(bvd, "ROOT", tmp_path)
     assert bvd.muse_web()["ok"] is False
+
+
+def test_registry_web_matches_the_superseded_json():
+    """The move was lossless: same 39 spokes, same states and notes as the history file."""
+    old = json.loads(OLD.read_text())
+    new = bvd.muse_web()
+    assert new["ok"], new.get("error")
+    key = lambda sp: (sp["sport"], sp["name"])
+    assert sorted(map(key, new["spokes"])) == sorted(map(key, old["spokes"]))
+    by = {key(sp): sp for sp in new["spokes"]}
+    for sp in old["spokes"]:
+        n = by[key(sp)]
+        assert n["states"] == sp["states"] and n["tickets"] == sp["tickets"] and n["taxonomy"] == sp.get("taxonomy")
+        assert n["notes"] == sp.get("notes", [""] * len(old["rings"]))
+    assert new["rings"] == old["rings"] and new["about"] == old["about"]
 
 
 def test_build_injects_the_web(tmp_path):

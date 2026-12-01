@@ -1,0 +1,1201 @@
+# ASSET REGISTRY (W135.1). One [[asset]] per structural asset: producer, consumers, freshness, the layer it feeds, whether a decision tree reads it.
+# Checked by scripts/asset_registry.py (CI, Docs Guard). `consumers` = code that READS the asset (verified by the `match` regexes); `display_only` = code that only draws it.
+# reaches_tree = true only if a file under decision_trees/ reads it at run time (the checker proves both directions). Orphans: tests/asset_orphan_allowlist.txt (shrink-only).
+# Muse spokes (kind = "muse_group") also drive the dashboard aggregation web (web_* fields); the [web] block holds its header.
+
+[discovery]
+globs = ["qualitative_data/pam_pit/**/*", "qualitative_data/pam/**/*", "02_ARCHITECTURE_DESIGN/SEATS/*.toml", "12_EXPLORATORY/pam_archetype/*.json",
+         "src/prediction_market_bot/decision_trees/*.json", "src/prediction_market_bot/decision_trees/leaf_maps/*.json", "src/prediction_market_bot/decision_trees/filter_data/*",
+         "02_ARCHITECTURE_DESIGN/QUAL_ARCHIVE/*.json", "12_EXPLORATORY/edge_map/*"]
+ignore = []
+
+[web]
+about = "State of Muse's aggregation work across the four sports, drawn as the Visual Dashboard's aggregation web. Maintained by the strategic window at every wave close from the archive (eignacio1/sports-intel-archive, commit below), TO_MUSE.md and the bot repo. built = delivered and in the repo/archive; pending = a ticket or block open now; future = planned, no ticket yet. Operator 2026-10-21 08:11 PT: 'give us an idea of pending, built, future'. Where it is going (operator 2026-11-02 21:40 PT): the raw tables are the starting place for conceptual aggregation - compound splits such as \"mid range jumper shooting archetypes during 2-4 minute close games on the road with your primary point guard hurt against a team that plays zone\" - and \"the interpretative data should be able to feed each other as each branch gets built - exponentially making each branch easier to build\". Each sport's 'Compound splits' spoke is that layer; its notes name the base branches it is built from. Muse's standing role (charter v3 amendment, 2026-11-02): aggregator and scout; every card names the engine and factor it feeds and whether the bot can capture the source itself. As of 11-02 the bot reads none of the archive's records directly (177,346); Muse's value so far is the scouting (fees, data routes, what does not exist)."
+as_of = "2026-11-03T05:50Z"
+archive_commit = "4bf92d1"
+sports = ["NFL", "NBA", "MLB", "NHL"]
+
+[[web.ring]]
+id = "scout"
+label = "Scouted"
+desc = "free source found and documented (source cards)"
+
+[[web.ring]]
+id = "record"
+label = "Recorded"
+desc = "values in the archive (REPORTED)"
+
+[[web.ring]]
+id = "map"
+label = "Mapped"
+desc = "defined against the index or PAM (taxonomy, signal map, split definition)"
+
+[[web.ring]]
+id = "verify"
+label = "Verified"
+desc = "the bot captured or recomputed it (VERIFIED / FAILED)"
+
+[[web.ring]]
+id = "apply"
+label = "Applied"
+desc = "in a factor tested against the market's price"
+
+[[asset]]
+id = "pam_nba_pit_archetypes"
+kind = "pam"
+sport = "NBA"
+status = "shadow"
+producer = "scripts/pam_pit_archetype_build.py"
+producer_also = ["src/prediction_market_bot/pam/nba_pit_archetype.py", "src/prediction_market_bot/pam/nba_pit_profile.py"]
+files = ["qualitative_data/pam_pit/nba/*"]
+match = ["pam_pit", "make_pit_lookup"]
+consumers = ["scripts/run_nba_engine_props_shadow.py", "src/prediction_market_bot/pregame_shadow/nba_engine_props_archetype_forecaster.py", "src/prediction_market_bot/decision_trees/pam_splits.py"]
+display_only = []
+layer = "2"
+reaches_tree = true
+updated = "2026-11-27"
+cadence_days = 35
+notes = "NBA point-in-time archetype records (W130.4), monthly snapshots of the eval season. Read by the shadow props forecaster only; no tree split reads it."
+
+[[asset]]
+id = "pam5_factor_table"
+kind = "pam_table"
+sport = "NBA"
+status = "static"
+producer = "scripts/pam_pit_factor_table.py"
+files = ["12_EXPLORATORY/pam_archetype/factors_frozen.json"]
+match = ["factors_frozen"]
+consumers = ["scripts/pam5_score.py"]
+display_only = []
+layer = "2"
+reaches_tree = false
+updated = "2026-11-27"
+cadence_days = 0
+notes = "H-DEPTH-PAM-5 frozen factor table (W131.4). Applied at judging time only; first look at judged n = 1,100 games. Not a tree split."
+
+[[asset]]
+id = "pam_nfl_pit_archetypes"
+kind = "pam"
+sport = "NFL"
+status = "shadow"
+producer = "scripts/pam_nfl_pit_build.py"
+producer_also = ["src/prediction_market_bot/pam/nfl_pit_archetype.py"]
+files = ["qualitative_data/pam_pit/nfl/*"]
+match = ["pam_pit"]
+consumers = ["src/prediction_market_bot/pregame_shadow/passyds_model.py", "src/prediction_market_bot/decision_trees/pam_splits.py"]
+display_only = []
+layer = "2"
+reaches_tree = true
+updated = "2026-11-28"
+cadence_days = 10
+notes = "NFL point-in-time archetype records for QB/RB/WR/TE (W133.3), one snapshot per 2026 week. passyds_model logs it only: no probability, sizing or arm reads it."
+
+[[asset]]
+id = "pam_nfl_wr_mass_tier"
+kind = "pam"
+sport = "NFL"
+status = "static"
+producer = "scripts/pam_nfl_wr_mass.py"
+producer_also = ["src/prediction_market_bot/pam/nfl_wr_mass.py"]
+files = ["qualitative_data/pam/nfl/records.jsonl", "02_ARCHITECTURE_DESIGN/PAM/NFL_WR_MASS_REPORT.txt"]
+match = ["pam/nfl/records", "NFL_WR_MASS_REPORT"]
+consumers = []
+display_only = []
+layer = "none"
+reaches_tree = false
+updated = "2026-11-01"
+cadence_days = 0
+notes = "NFL WR mass-tier classification 2023-2025 (W75.1). Offline analysis output; nothing reads it."
+
+[[asset]]
+id = "pam_nba_mass_tier"
+kind = "pam"
+sport = "NBA"
+status = "static"
+producer = "scripts/pam_state_backfill_nba.py"
+producer_also = ["src/prediction_market_bot/pam/nba_state_backfill.py", "src/prediction_market_bot/pam/nba_port.py"]
+files = ["qualitative_data/pam/nba/records.jsonl", "qualitative_data/pam/nba/mass_tier_*"]
+match = ["pam/nba/records", "pam/nba/mass_tier", "mass_tier_pit_2026", "mass_tier_season_end"]
+consumers = []
+display_only = []
+layer = "none"
+reaches_tree = false
+updated = "2026-11-01"
+cadence_days = 0
+notes = "NBA season-end mass-tier archetypes (pre-PIT). Superseded in practice by the PIT records; nothing reads it."
+
+[[asset]]
+id = "pam_taxonomies"
+kind = "pam_table"
+sport = "all"
+status = "static"
+producer = "02_ARCHITECTURE_DESIGN/PAM/README.md"
+display_only = ["scripts/build_visual_dashboard_html.py"]
+files = ["qualitative_data/pam/*/taxonomy*.json"]
+match = ["taxonomy_v4depth", "taxonomy\\.json"]
+consumers = ["src/prediction_market_bot/decision_trees/pam_splits.py"]
+layer = "2"
+reaches_tree = true
+updated = "2026-11-01"
+cadence_days = 0
+notes = "PAM archetype taxonomies (NBA, NFL, MLB, NHL). Drawn by the dashboard; the classifiers carry their own copies."
+
+[[asset]]
+id = "factor_seats"
+kind = "seat"
+sport = "all"
+status = "live"
+producer = "02_ARCHITECTURE_DESIGN/SEATS/README.md"
+display_only = ["scripts/render_seat.py"]
+files = ["02_ARCHITECTURE_DESIGN/SEATS/*.toml"]
+match = ["ARCHITECTURE_DESIGN/SEATS"]
+consumers = ["scripts/distance_to_optimum.py"]
+layer = "2"
+reaches_tree = false
+updated = "2026-11-20"
+cadence_days = 60
+notes = "Per-sport factor seats (the eyes-to-cells mapping). Read by the distance-to-optimum measurement and rendered to *_SEAT.md; no tree code reads a seat."
+
+[[asset]]
+id = "filter_splits"
+kind = "tree_table"
+sport = "all"
+status = "live"
+producer = "scripts/build_filter_splits_w112.py"
+producer_also = ["scripts/append_nhl_goalie_st_splits_w120_2.py"]
+files = ["src/prediction_market_bot/decision_trees/filter_splits.json"]
+match = ["filter_splits"]
+consumers = ["src/prediction_market_bot/decision_trees/router.py", "src/prediction_market_bot/decision_trees/leaf_map.py", "src/prediction_market_bot/decision_trees/filter_supply.py", "src/prediction_market_bot/decision_trees/coverage.py"]
+display_only = []
+layer = "2"
+reaches_tree = true
+updated = "2026-11-20"
+cadence_days = 60
+notes = "Layer-2 filter splits, scored per leaf; the router applies them when it routes a row."
+
+[[asset]]
+id = "leaf_map"
+kind = "tree_table"
+sport = "all"
+status = "live"
+producer = "12_EXPLORATORY/retro_route/export_leaf_map.py"
+files = ["src/prediction_market_bot/decision_trees/leaf_map.json", "src/prediction_market_bot/decision_trees/leaf_maps/*.json"]
+match = ["leaf_map"]
+consumers = ["src/prediction_market_bot/decision_trees/router.py", "src/prediction_market_bot/decision_trees/leaf_map.py", "src/prediction_market_bot/decision_trees/coverage.py", "src/prediction_market_bot/decision_trees/shadow_route.py", "scripts/distance_to_optimum.py", "scripts/d6_trace_read.py"]
+display_only = []
+layer = "3"
+reaches_tree = true
+updated = "2026-11-28"
+cadence_days = 30
+notes = "Layer-3 per-cell arm choice: v1 map plus per-sport v2 maps."
+
+[[asset]]
+id = "filter_data"
+kind = "tree_data"
+sport = "all"
+status = "live"
+producer = "scripts/nfl_build_snapshots.py"
+producer_also = ["scripts/nfl_backfill_weather.py"]
+files = ["src/prediction_market_bot/decision_trees/filter_data/*"]
+match = ["filter_data"]
+consumers = ["src/prediction_market_bot/decision_trees/filter_supply.py", "src/prediction_market_bot/nfl_engine/filters.py", "src/prediction_market_bot/nfl_engine/providers.py"]
+display_only = []
+layer = "2"
+reaches_tree = true
+updated = "2026-11-20"
+cadence_days = 14
+notes = "Point-in-time data the layer-2 filters read at run time (NFL/NBA snapshots, schedules, weather)."
+
+[[asset]]
+id = "fill_join"
+kind = "fill_join"
+sport = "all"
+status = "live"
+producer = "src/prediction_market_bot/c5_execution/placement/fill_join.py"
+files = ["src/prediction_market_bot/c5_execution/placement/fill_join.py"]
+match = ["fill_join"]
+consumers = ["scripts/d6_read.py", "scripts/fill_join_read.py", "scripts/state_of_the_bot.py", "src/prediction_market_bot/c5_execution/placement/fill_cause.py"]
+display_only = []
+layer = "none"
+reaches_tree = false
+updated = "2026-11-28"
+cadence_days = 30
+notes = "Complete fill join (E1/E2/E3 per book), read only. It measures execution; no tree reads it."
+
+[[asset]]
+id = "hypothesis_doctrine"
+kind = "hypothesis"
+sport = "all"
+status = "live"
+producer = "02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md"
+display_only = ["scripts/build_visual_dashboard_html.py"]
+files = ["02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md"]
+match = ["HYPOTHESIS_DOCTRINE"]
+consumers = ["scripts/hypothesis_registry_check.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-30"
+cadence_days = 30
+notes = "Hypothesis registry (Part II, now including the 40 edge-map rows in II.9). A document; CI checks it, no tree reads it."
+
+[[asset]]
+id = "edge_map"
+kind = "edge_map"
+sport = "all"
+status = "static"
+producer = "12_EXPLORATORY/edge_map/edge_map.json"
+display_only = ["scripts/build_visual_dashboard_html.py"]
+files = ["12_EXPLORATORY/edge_map/edge_map.json", "12_EXPLORATORY/edge_map/EDGE_MAP.md"]
+match = ["edge_map"]
+consumers = []
+layer = "none"
+reaches_tree = false
+updated = "2026-11-30"
+cadence_days = 0
+notes = "The 40 rows now live in HYPOTHESIS_DOCTRINE.md II.9 (W135.1); EDGE_MAP.md is a one-line pointer. The JSON stays as the dashboard's machine copy."
+
+[[asset]]
+id = "muse_web_json"
+kind = "muse_web"
+sport = "all"
+status = "superseded"
+producer = "02_ARCHITECTURE_DESIGN/QUAL_ARCHIVE/MUSE_WEB.json"
+files = ["02_ARCHITECTURE_DESIGN/QUAL_ARCHIVE/MUSE_WEB.json"]
+match = ["MUSE_WEB\\.json"]
+consumers = []
+display_only = []
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Hand-kept aggregation web. Superseded by the muse_group assets in this file (W135.1); the dashboard no longer reads it. Kept for history."
+
+[[asset]]
+id = "nba_engine_v1"
+kind = "engine"
+sport = "NBA"
+status = "live"
+producer = "src/prediction_market_bot/nba_engine/engine.py"
+files = ["src/prediction_market_bot/nba_engine/engine.py"]
+match = ["nba_engine\\.engine\\b", "nba_engine import engine\\b"]
+consumers = ["src/prediction_market_bot/nba_engine/live.py"]
+display_only = []
+layer = "none"
+reaches_tree = false
+updated = "2026-11-01"
+cadence_days = 0
+notes = "NBA engine v1. Its p reaches the tree as a logged row value (model_p), not as a code read."
+
+[[asset]]
+id = "nba_engine_v2"
+kind = "engine"
+sport = "NBA"
+status = "live"
+producer = "src/prediction_market_bot/nba_engine/engine_v2.py"
+files = ["src/prediction_market_bot/nba_engine/engine_v2.py"]
+match = ["engine_v2"]
+consumers = ["scripts/run_nba_engine_props_shadow.py", "scripts/nba_combo_shadow.py", "src/prediction_market_bot/nba_engine/engine_v3.py"]
+display_only = []
+layer = "none"
+reaches_tree = false
+updated = "2026-11-01"
+cadence_days = 0
+notes = "NBA engine v2 (props and combos in shadow). model_p reaches the tree as a row value."
+
+[[asset]]
+id = "nba_engine_v3"
+kind = "engine"
+sport = "NBA"
+status = "live"
+producer = "src/prediction_market_bot/nba_engine/engine_v3.py"
+files = ["src/prediction_market_bot/nba_engine/engine_v3.py"]
+match = ["engine_v3"]
+consumers = ["src/prediction_market_bot/nba_engine/live_v3.py", "src/prediction_market_bot/nba_engine/factors_applied.py", "src/prediction_market_bot/nba_engine/engine_v4.py"]
+display_only = []
+layer = "none"
+reaches_tree = false
+updated = "2026-11-01"
+cadence_days = 0
+notes = "NBA engine v3. model_p reaches the tree as a row value."
+
+[[asset]]
+id = "nba_engine_v4"
+kind = "engine"
+sport = "NBA"
+status = "live"
+producer = "src/prediction_market_bot/nba_engine/engine_v4.py"
+files = ["src/prediction_market_bot/nba_engine/engine_v4.py"]
+match = ["engine_v4"]
+consumers = ["src/prediction_market_bot/nba_engine/live_v3.py"]
+display_only = []
+layer = "none"
+reaches_tree = false
+updated = "2026-11-01"
+cadence_days = 0
+notes = "NBA engine v4. model_p reaches the tree as a row value."
+
+[[asset]]
+id = "nba_engine_filters"
+kind = "engine"
+sport = "NBA"
+status = "live"
+producer = "src/prediction_market_bot/nba_engine/filters.py"
+files = ["src/prediction_market_bot/nba_engine/filters.py"]
+match = ["nba_engine\\.filters", "nba_engine import filters"]
+consumers = ["src/prediction_market_bot/decision_trees/filter_supply.py", "src/prediction_market_bot/decision_trees/filters/nba_depth.py"]
+display_only = []
+layer = "2"
+reaches_tree = true
+updated = "2026-11-20"
+cadence_days = 60
+notes = "NBA layer-2 filters. Called by the router's filter supply at run time."
+
+[[asset]]
+id = "nfl_engine"
+kind = "engine"
+sport = "NFL"
+status = "live"
+producer = "src/prediction_market_bot/nfl_engine/board_v2.py"
+files = ["src/prediction_market_bot/nfl_engine/*.py"]
+match = ["nfl_engine"]
+consumers = ["src/prediction_market_bot/decision_trees/filter_supply.py", "src/prediction_market_bot/decision_trees/coverage.py", "src/prediction_market_bot/decision_trees/filters/nfl_splits.py"]
+display_only = []
+layer = "2"
+reaches_tree = true
+updated = "2026-11-20"
+cadence_days = 60
+notes = "NFL engine package. The tree reads its filters, providers and weather factor; board_v2 itself feeds model_p as a row value."
+
+[[asset]]
+id = "nhl_engine"
+kind = "engine"
+sport = "NHL"
+status = "live"
+producer = "src/prediction_market_bot/nhl_engine/model.py"
+files = ["src/prediction_market_bot/nhl_engine/*.py"]
+match = ["nhl_engine"]
+consumers = ["src/prediction_market_bot/decision_trees/filter_supply.py", "src/prediction_market_bot/decision_trees/coverage.py"]
+display_only = []
+layer = "2"
+reaches_tree = true
+updated = "2026-11-20"
+cadence_days = 60
+notes = "NHL engine package. The tree reads its filters and w112 factors."
+
+[[asset]]
+id = "mlb_engine"
+kind = "engine"
+sport = "MLB"
+status = "shadow"
+producer = "src/prediction_market_bot/mlb_engine/model.py"
+files = ["src/prediction_market_bot/mlb_engine/*.py"]
+match = ["mlb_engine"]
+consumers = ["scripts/mlb_board_daily.py", "scripts/mlb_engine_manifest.py"]
+display_only = []
+layer = "none"
+reaches_tree = false
+updated = "2026-11-01"
+cadence_days = 0
+notes = "MLB engine package (idle until the 2027 season). No decision-tree code imports it."
+
+[[asset]]
+id = "muse_nfl_pam_67_position_archetypes"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: PAM · 67 position archetypes. No bot code reads its records."
+web_name = "PAM · 67 position archetypes"
+web_tickets = "R-028 · R-018 · R-056"
+web_states = ["built", "future", "built", "future", "future"]
+web_notes = ["R-018: cards for the five blocked signals; one gap still fully open (GG-777), four partly filled", "No PAM records yet: the mass tier is the bot's job", "R-028 signal map: FREE 39 · PARTIAL 44 · NONE 16; R-056 dossiers for 19 groups (3 QB exemplars, PROPOSED)", "Mass tier not built yet (NFL after NBA)", "Nothing applied yet"]
+web_taxonomy = "nfl"
+
+[[asset]]
+id = "muse_nfl_coverage_pressure_personnel"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Coverage · pressure · personnel. No bot code reads its records."
+web_name = "Coverage · pressure · personnel"
+web_tickets = "R-011 · R-013 · R-015"
+web_states = ["built", "built", "built", "built", "future"]
+web_notes = ["13 NFL source cards (Sharp, NGS, PFR, SumerSports, nflverse)", "2026 through Week 6 for all 32 defenses + Sharp 2025 season-final (Wayback)", "Index entry INDEX_ENTRY_COVERAGE_PRESSURE.md (W82.3)", "W83.1: the bot captures five Sharp pages itself every week; card accuracy 22/22", "W82.3: traits, but no yards beyond the frozen passing model; the 2026 cross needs QB-level data (GG-730)"]
+
+[[asset]]
+id = "muse_nfl_qb_game_script_l3"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: QB game script (L3). No bot code reads its records."
+web_name = "QB game script (L3)"
+web_tickets = "R-008"
+web_states = ["built", "built", "built", "future", "future"]
+web_notes = ["PFR splits pages", "224 records, Week 6 (126 valued)", "L3 layer defined (schema v1.5)", "Margin bands and ranks are bot-side from nflverse", "Not applied"]
+
+[[asset]]
+id = "muse_nfl_charting_motion_play_action"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Charting · motion · play action. No bot code reads its records."
+web_name = "Charting · motion · play action"
+web_tickets = "R-037"
+web_states = ["built", "future", "future", "future", "future"]
+web_notes = ["R-037 CLOSED: nflverse FTN charting card (motion, play action, RPO, pass rushers, box), field by field", "The bot reads the files itself", "", "", ""]
+
+[[asset]]
+id = "muse_nfl_coordinators_play_callers"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Coordinators · play callers. No bot code reads its records."
+web_name = "Coordinators · play callers"
+web_tickets = "R-019"
+web_states = ["built", "built", "built", "built", "future"]
+web_notes = ["R-019 PARTIAL: OC/DC season table done", "665 team-role-seasons; play callers 0 records, mid-season changes 1", "Factor N11 coaching (seat: interpreted)", "94.2: the bot built its own caller proxy (nfl_play_callers.py)", "94.2: rigorous null - the line already holds the callers' tendencies (totals, team totals)"]
+
+[[asset]]
+id = "muse_nfl_officiating_crews"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Officiating crews. No bot code reads its records."
+web_name = "Officiating crews"
+web_tickets = "R-031"
+web_states = ["built", "built", "future", "future", "future"]
+web_notes = ["R-031 CLOSED: assignment and tendency cards", "Crew-season penalty records, all eleven seasons 2016-2026", "", "", ""]
+
+[[asset]]
+id = "muse_nfl_split_pairs_for_the_crosses"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Split pairs for the crosses. No bot code reads its records."
+web_name = "Split pairs for the crosses"
+web_tickets = "R-022"
+web_states = ["built", "built", "future", "future", "future"]
+web_notes = ["R-022 CLOSED", "Both sides of each split at the same definition", "", "", ""]
+
+[[asset]]
+id = "muse_nfl_venue_surface_weather"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Venue · surface · weather. No bot code reads its records."
+web_name = "Venue · surface · weather"
+web_tickets = "R-024 · R-026 · R-035"
+web_states = ["built", "pending", "future", "future", "future"]
+web_notes = ["R-026 CLOSED: NWS NDFD forecast archive, CAPTURABLE (grid issue + valid time; AWS copy 2020 -> now, NCEI 2004 -> now)", "R-024 stadium geometry and R-035 playing surfaces queued", "", "", ""]
+
+[[asset]]
+id = "muse_nfl_line_history_injury_report_timing"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Line history · injury-report timing. No bot code reads its records."
+web_name = "Line history · injury-report timing"
+web_tickets = "R-058 · R-059"
+web_states = ["built", "future", "future", "future", "future"]
+web_notes = ["R-058: NONE free for timestamped NFL lines 2016-2026; R-059 CLOSED: injury-report version chain and timestamps (5 cards)", "", "", "", "The anchor for the market-anchored price (85.1 uses nflverse closes)"]
+
+[[asset]]
+id = "muse_nfl_market_flow_forward_lines_splits_polymarket"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Market flow: forward lines · splits · Polymarket. No bot code reads its records."
+web_name = "Market flow: forward lines · splits · Polymarket"
+web_tickets = "R-065 · R-063 · R-064 · R-067"
+web_states = ["built", "future", "future", "future", "future"]
+web_notes = ["R-065 CLOSED: best free forward-line route The Odds API free tier (6 cards); R-063 CLOSED: Polymarket history + Kalshi mapping, NFL demonstrated live (3 cards); R-064 CLOSED: splits, single-book routes only; R-067 CLOSED: Kalshi rules verbatim, all four sports", "", "", "", "Feeds the ride / fade router. Polymarket: research only, no build (operator 2026-10-27 17:31 PT)"]
+
+[[asset]]
+id = "muse_nfl_participation_schedule_geometry"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Participation · schedule geometry. No bot code reads its records."
+web_name = "Participation · schedule geometry"
+web_tickets = "R-085 · R-086"
+web_states = ["built", "future", "future", "future", "future"]
+web_notes = ["R-085 CLOSED: nflverse participation (who was on the field, play by play) - the bot can read it itself; R-086 schedule geometry queued", "", "", "", ""]
+
+[[asset]]
+id = "muse_nfl_kickers_extra_points_4th_down_models"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Kickers · extra points · 4th-down models. No bot code reads its records."
+web_name = "Kickers · extra points · 4th-down models"
+web_tickets = "R-100 · R-101 · R-102"
+web_states = ["pending", "pending", "future", "future", "future"]
+web_notes = ["New 11-02: kicker range and accuracy by distance / stadium / weather; XP and 2-pt rates since 2015; public go / kick models", "Per kicker and per season", "Feeds the NFL engine's scoring and key numbers", "", ""]
+
+[[asset]]
+id = "muse_nfl_kalshi_venue_data_all_four_sports"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Kalshi venue data (all four sports). No bot code reads its records."
+web_name = "Kalshi venue data (all four sports)"
+web_tickets = "R-068 · R-072 · R-073 · R-074 · R-075 · R-076 · R-108 · R-109"
+web_states = ["built", "future", "future", "built", "built"]
+web_notes = ["CLOSED: R-068 fees verbatim, R-072 full trade tape, R-073 no published rate limit, R-074 liquidity programs. Queued: R-075 combos, R-076 in-game halts, R-108 open interest, R-109 depth history", "", "", "The bot fetches Kalshi itself; R-072 / R-073 unblocked its history pulls", "R-068 is in the bot's code: quant/kalshi_fees.json - every net is after the exact fee"]
+
+[[asset]]
+id = "muse_nfl_compound_splits_the_conceptual_layer"
+kind = "muse_group"
+sport = "NFL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Compound splits (the conceptual layer). No bot code reads its records."
+web_name = "Compound splits (the conceptual layer)"
+web_tickets = "future"
+web_states = ["future", "future", "future", "future", "future"]
+web_notes = ["Built from the base branches: coverage / pressure / personnel, charting, participation, play callers, officials, venue and weather", "e.g. a defense's pressure rate vs 3-wide motion sets, by down and field zone, against the QB's game script", "The granularity index: split -> rank vs history -> matchup cross -> market map -> application", "", ""]
+
+[[asset]]
+id = "muse_nba_pam_v4_template"
+kind = "muse_group"
+sport = "NBA"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: PAM · v4 template. No bot code reads its records."
+web_name = "PAM · v4 template"
+web_tickets = "R-027 · R-055"
+web_states = ["built", "built", "built", "built", "future"]
+web_notes = ["NBA.com source cards (play types, tracking, lineups)", "The signals: R-016/R-017 records (21,316)", "R-027 map (47 rows); R-055 dossiers: 15 factors + modifiers, 201 PROPOSED exemplars", "84.2: mass tier ~1,723 player-seasons; games-played grade 2 VERIFIED / 4 FAILED (GG-1063)", "Cross not run (n = 0, GG-1064)"]
+web_taxonomy = "nba"
+
+[[asset]]
+id = "muse_nba_play_types_tracking"
+kind = "muse_group"
+sport = "NBA"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Play types · tracking. No bot code reads its records."
+web_name = "Play types · tracking"
+web_tickets = "R-012 · R-016 · R-017"
+web_states = ["built", "built", "built", "built", "future"]
+web_notes = ["NBA.com, browser-only", "2023-24, 2024-25, 2025-26 complete (21,316 records); NBA.com serves nothing earlier", "Used by the R-027 signal map", "W83.2: play-type class graded PARTIAL (ordering against proxies, GG-1031)", "W83.2: play types x usage absorption null at n=131 (interpreted, not priced)"]
+
+[[asset]]
+id = "muse_nba_injury_report_route"
+kind = "muse_group"
+sport = "NBA"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Injury report route. No bot code reads its records."
+web_name = "Injury report route"
+web_tickets = "R-041 · R-077"
+web_states = ["built", "built", "future", "built", "pending"]
+web_notes = ["R-041: free plain-GET routes documented; R-077 CLOSED: the archive of past reports 2021-22 -> now (one card, no records)", "84.1: the bot relays the official PDFs through a GitHub runner", "", "Read back on the box 10-22 03:15Z (92 rows)", "v3 uses availability known before tip from the bot's own fetcher: beats v2 held-out on spreads and team totals; frozen EXP-044c"]
+
+[[asset]]
+id = "muse_nba_matchups_who_guards_whom"
+kind = "muse_group"
+sport = "NBA"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Matchups · who guards whom. No bot code reads its records."
+web_name = "Matchups · who guards whom"
+web_tickets = "R-046"
+web_states = ["built", "built", "built", "future", "future"]
+web_notes = ["R-046: NBA.com matchup tables card", "2025-26 and 2024-25 complete (~40k records); 2023-24 at the bottom of the backlog", "R-027 PRF-10 row NONE -> PARTIAL", "", ""]
+
+[[asset]]
+id = "muse_nba_defense_tracking_hustle"
+kind = "muse_group"
+sport = "NBA"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Defense tracking · hustle. No bot code reads its records."
+web_name = "Defense tracking · hustle"
+web_tickets = "R-043 · R-044"
+web_states = ["built", "built", "future", "future", "future"]
+web_notes = ["R-043 / R-044 CLOSED", "R-043 three seasons (~51,000 records); R-044 three seasons (20,580)", "Moves R-027 NONE rows where they can", "", ""]
+
+[[asset]]
+id = "muse_nba_lineups_on_off"
+kind = "muse_group"
+sport = "NBA"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Lineups · on/off. No bot code reads its records."
+web_name = "Lineups · on/off"
+web_tickets = "R-023 · R-042"
+web_states = ["built", "built", "future", "future", "future"]
+web_notes = ["Card written (R-012)", "R-023 CLOSED: 2025-26, 30 teams (1,380 records); R-042 prior seasons queued", "", "", ""]
+
+[[asset]]
+id = "muse_nba_player_team_advanced_clutch"
+kind = "muse_group"
+sport = "NBA"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Player & team advanced · clutch. No bot code reads its records."
+web_name = "Player & team advanced · clutch"
+web_tickets = "R-021 · R-025 · R-045"
+web_states = ["built", "built", "future", "future", "future"]
+web_notes = ["R-021 CLOSED (player season layer); R-025 team advanced and R-045 clutch queued", "R-021: 2023-24 -> 2026-27 to date, minutes + advanced, eight chunks", "", "", ""]
+
+[[asset]]
+id = "muse_nba_referees"
+kind = "muse_group"
+sport = "NBA"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Referees. No bot code reads its records."
+web_name = "Referees"
+web_tickets = "R-040 · R-097"
+web_states = ["built", "built", "future", "future", "future"]
+web_notes = ["R-040 CLOSED: league assignment card + NBAstuffer", "Referee-season records, three seasons; R-097 (when crews are posted) queued - the bot can only use a crew known before the price (GG-1390)", "", "", ""]
+
+[[asset]]
+id = "muse_nba_arena_geometry"
+kind = "muse_group"
+sport = "NBA"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Arena geometry. No bot code reads its records."
+web_name = "Arena geometry"
+web_tickets = "R-024 · R-078"
+web_states = ["built", "pending", "future", "future", "future"]
+web_notes = ["R-078 CLOSED: NBA and NHL arenas, time zones, tip times (3 cards); R-024 queued", "Coordinates, time zones, altitude", "Travel factor N5", "", ""]
+
+[[asset]]
+id = "muse_nba_closing_lines_the_anchor"
+kind = "muse_group"
+sport = "NBA"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Closing lines (the anchor). No bot code reads its records."
+web_name = "Closing lines (the anchor)"
+web_tickets = "R-057"
+web_states = ["built", "future", "future", "future", "future"]
+web_notes = ["R-057: no free bulk line history 2016-2026 (OddsPortal one-off only); the bot anchors on Kalshi's own history", "", "", "", ""]
+
+[[asset]]
+id = "muse_nba_data_speed_rest_rules_garbage_time"
+kind = "muse_group"
+sport = "NBA"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Data speed · rest rules · garbage time. No bot code reads its records."
+web_name = "Data speed · rest rules · garbage time"
+web_tickets = "R-110 · R-098 · R-103 · R-099"
+web_states = ["pending", "future", "future", "future", "future"]
+web_notes = ["New 11-02: how fast free sources post last night's games (the bot's store runs two days behind - top of the order); rest policy; garbage-time flags; NBA Cup games", "", "", "", ""]
+
+[[asset]]
+id = "muse_nba_compound_splits_the_conceptual_layer"
+kind = "muse_group"
+sport = "NBA"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Compound splits (the conceptual layer). No bot code reads its records."
+web_name = "Compound splits (the conceptual layer)"
+web_tickets = "future"
+web_states = ["future", "future", "future", "future", "future"]
+web_notes = ["Built from the base branches: play types and tracking, matchups (who guards whom), lineups and on/off, availability, clutch, defense tracking, arenas and travel", "Operator 11-02: \"mid range jumper shooting archetypes during 2-4 minute close games on the road with your primary point guard hurt against a team that plays zone\"", "PAM archetype x clutch split x road x availability x opponent scheme; each branch, once interpreted, feeds the next", "", ""]
+
+[[asset]]
+id = "muse_mlb_pam_24_archetypes"
+kind = "muse_group"
+sport = "MLB"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: PAM · 24 archetypes. No bot code reads its records."
+web_name = "PAM · 24 archetypes"
+web_tickets = "R-029 · R-061"
+web_states = ["built", "future", "built", "future", "future"]
+web_notes = ["R-029: 6 source cards", "No PAM records yet: the mass tier is the bot's job", "R-029 map FREE 38 / PARTIAL 13 / NONE 2; R-061 dossier (no record-cited exemplars yet)", "", ""]
+web_taxonomy = "mlb"
+
+[[asset]]
+id = "muse_mlb_pitch_arsenals_hitter_vs_pitcher"
+kind = "muse_group"
+sport = "MLB"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Pitch arsenals · hitter vs pitcher. No bot code reads its records."
+web_name = "Pitch arsenals · hitter vs pitcher"
+web_tickets = "R-054 · R-082 · R-083"
+web_states = ["built", "pending", "future", "future", "future"]
+web_notes = ["R-054 queued; R-082 CLOSED (Savant: what is free, per request, terms); R-083 CLOSED (Retrosheet vs the Stats API live feed)", "Per pitcher and pitch type, 2023-2026", "", "", "MLB becomes the look-back corpus after the World Series"]
+
+[[asset]]
+id = "muse_mlb_defense_park_umpire"
+kind = "muse_group"
+sport = "MLB"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Defense · park · umpire. No bot code reads its records."
+web_name = "Defense · park · umpire"
+web_tickets = "R-051 · R-052 · R-053"
+web_states = ["pending", "pending", "future", "future", "future"]
+web_notes = ["R-051 umpires, R-052 park factors, R-053 team defense", "Per season, 2016-2026", "", "", ""]
+
+[[asset]]
+id = "muse_mlb_closing_lines_probables_timing"
+kind = "muse_group"
+sport = "MLB"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Closing lines · probables timing. No bot code reads its records."
+web_name = "Closing lines · probables timing"
+web_tickets = "R-057 · R-060"
+web_states = ["built", "future", "future", "future", "future"]
+web_notes = ["R-057: no free bulk line history 2016-2026 (the bot anchors on Kalshi's own history); R-060 CLOSED: MLB probables and lineup cards, 4 cards", "", "", "", ""]
+
+[[asset]]
+id = "muse_mlb_bullpen_availability"
+kind = "muse_group"
+sport = "MLB"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Bullpen availability. No bot code reads its records."
+web_name = "Bullpen availability"
+web_tickets = "R-084"
+web_states = ["built", "future", "future", "future", "future"]
+web_notes = ["R-084 CLOSED: reliever pitch counts over the last three days, point-in-time route", "The bot can build it from the pitch feed (R-083)", "", "", "For the MLB engine before spring"]
+
+[[asset]]
+id = "muse_mlb_compound_splits_the_conceptual_layer"
+kind = "muse_group"
+sport = "MLB"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Compound splits (the conceptual layer). No bot code reads its records."
+web_name = "Compound splits (the conceptual layer)"
+web_tickets = "future"
+web_states = ["future", "future", "future", "future", "future"]
+web_notes = ["Built from: pitch arsenals, park factors by hand and batted-ball type, umpires, team defense, bullpen availability", "e.g. a lineup's results vs a pitcher's secondary pitch in a hitter's park with a tired bullpen behind him", "", "", ""]
+
+[[asset]]
+id = "muse_nhl_pam_18_archetypes"
+kind = "muse_group"
+sport = "NHL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: PAM · 18 archetypes. No bot code reads its records."
+web_name = "PAM · 18 archetypes"
+web_tickets = "R-030 · R-062"
+web_states = ["built", "future", "built", "future", "future"]
+web_notes = ["R-030 / R-020 cards", "", "R-030 map FREE 28 / PARTIAL 13 / NONE 2; R-062 CLOSED: dossier, 4 files, 0 exemplar records", "", ""]
+web_taxonomy = "nhl"
+
+[[asset]]
+id = "muse_nhl_xg_lines_edge_sources"
+kind = "muse_group"
+sport = "NHL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: xG · lines · EDGE sources. No bot code reads its records."
+web_name = "xG · lines · EDGE sources"
+web_tickets = "R-020 · R-080 · R-050 · R-081 · R-111"
+web_states = ["built", "future", "future", "built", "built"]
+web_notes = ["R-020: 8 factor-source cards; R-080 CLOSED (shot location and xG definitions); R-050 lines, R-081 special-teams units, R-111 shift-chart gaps queued", "", "", "The bot's own NHL event store (12 seasons) is the base", "97.4: the NHL board engine reads shot quality; trails Kalshi at n 33"]
+
+[[asset]]
+id = "muse_nhl_goalie_starts_workload"
+kind = "muse_group"
+sport = "NHL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Goalie starts · workload. No bot code reads its records."
+web_name = "Goalie starts · workload"
+web_tickets = "R-047"
+web_states = ["built", "future", "future", "built", "built"]
+web_notes = ["R-047 CLOSED: 6 cards, 16/16 accuracy on Oct 13, no free announcement archive (GG-1010)", "", "", "Workload built from the store, point-in-time", "84.3: goalie workload tested against the market"]
+
+[[asset]]
+id = "muse_nhl_officials_coaches"
+kind = "muse_group"
+sport = "NHL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Officials · coaches. No bot code reads its records."
+web_name = "Officials · coaches"
+web_tickets = "R-048 · R-049"
+web_states = ["pending", "pending", "future", "future", "future"]
+web_notes = ["R-048 IN PROGRESS (3 of 5 seasons); R-049 coaches queued", "Referee-season records 2021-22 -> 2025-26", "", "", ""]
+
+[[asset]]
+id = "muse_nhl_closing_lines_the_anchor"
+kind = "muse_group"
+sport = "NHL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Closing lines (the anchor). No bot code reads its records."
+web_name = "Closing lines (the anchor)"
+web_tickets = "R-057"
+web_states = ["built", "future", "future", "future", "future"]
+web_notes = ["R-057: no free bulk line history 2016-2026 (OddsPortal one-off only); the bot anchors on Kalshi's own history", "", "", "", ""]
+
+[[asset]]
+id = "muse_nhl_late_game_scoring_overtime"
+kind = "muse_group"
+sport = "NHL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Late-game scoring · overtime. No bot code reads its records."
+web_name = "Late-game scoring · overtime"
+web_tickets = "R-095 · R-096"
+web_states = ["pending", "future", "future", "future", "future"]
+web_notes = ["New 11-02: empty-net goals and goalie pulls; OT / shootout formats by season", "", "Why the NHL engine's totals run low (97.4)", "", "98.1 Part B models it"]
+
+[[asset]]
+id = "muse_nhl_compound_splits_the_conceptual_layer"
+kind = "muse_group"
+sport = "NHL"
+status = "static"
+producer = "Muse: eignacio1/sports-intel-archive"
+files = []
+match = []
+consumers = []
+display_only = ["scripts/build_visual_dashboard_html.py"]
+layer = "none"
+reaches_tree = false
+updated = "2026-11-03"
+cadence_days = 0
+notes = "Muse archive group: Compound splits (the conceptual layer). No bot code reads its records."
+web_name = "Compound splits (the conceptual layer)"
+web_tickets = "future"
+web_states = ["future", "future", "future", "future", "future"]
+web_notes = ["Built from: shot quality, goalie starts and workload, special-teams units, line combinations, officials, travel", "e.g. a power play's shot quality vs a penalty kill's scheme on the second night of a back-to-back with the backup in net", "", "", ""]
+
+[[asset]]
+id = "pam_nhl_pit_archetypes"
+kind = "pam"
+sport = "NHL"
+status = "shadow"
+producer = "scripts/pam_nhl_pit_build.py"
+producer_also = []
+files = ["qualitative_data/pam_pit/nhl/*"]
+match = ["pam_pit"]
+consumers = ["src/prediction_market_bot/decision_trees/pam_splits.py"]
+display_only = []
+layer = "2"
+reaches_tree = true
+updated = "2026-12-01"
+cadence_days = 10
+notes = "NHL skater + goalie point-in-time archetypes (W136.2). pam_splits.load_pit('nhl') can load them, but PAM_CELLS has no NHL cells yet, so no NHL tree uses them: the next connector step. Registered by the window at the #646 merge."
+

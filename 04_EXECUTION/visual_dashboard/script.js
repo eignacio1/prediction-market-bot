@@ -788,7 +788,7 @@ function museWeb(){
   $$('#mwOpen [data-go]').forEach(b=>b.addEventListener('click',()=>{ $('#museweb').scrollIntoView({behavior:'smooth',block:'start'}); focus(b.dataset.go,{expand:false,zoom:1.4}); }));
   $('#mwHead').textContent=`${pend.length} workstreams with open steps · ${T.b} of ${T.n} steps built`;
   $('#nvMuse').textContent=T.p;
-  $('#mwSrc').innerHTML=`Source <span class="mono">QUAL_ARCHIVE/MUSE_WEB.json</span> (kept by the strategic window at every wave close), <span class="mono">TO_MUSE.md</span> and the PAM taxonomies · as of <span class="mono">${esc(D.as_of||'?')}</span> · archive <span class="mono">${esc(D.archive_commit||'?')}</span>`;
+  $('#mwSrc').innerHTML=`Source <span class="mono">ASSET_REGISTRY.toml</span> (muse_group assets; kept by the strategic window at every wave close), <span class="mono">TO_MUSE.md</span> and the PAM taxonomies · as of <span class="mono">${esc(D.as_of||'?')}</span> · archive <span class="mono">${esc(D.archive_commit||'?')}</span>`;
   // ---- go
   D.sports.forEach(sp=>open.add('s:'+sp)); seed(); sync(); panel(); setView();
   cancelAnimationFrame(raf); raf=0; settle(220,0.9); alpha=0; draw();
