@@ -16,8 +16,12 @@ def test_parse_kinds_and_strike_ge():
     assert CP.parse_leg(t("KXNFLWINMARGIN", "ATL15PLUS"), "yes").hi is None
 
 def test_unpriced_reasons_never_guessed():
-    for s, r in (("KXNFLRECYDS", "receiving_yards_prop_not_drawn"), ("KXNFLRECYDSPROT", "player_prop_prot_variant_not_drawn"), ("KXNFL1HSPREAD", "half_market_not_drawn")):
+    for s, r in (("KXNFLRECYDSPROT", "player_prop_prot_variant_not_drawn"), ("KXNFL1HSPREAD", "half_market_not_drawn")):
         assert CP.parse_leg(f"{s}-{G}-X-5", "yes").reason == r
+    # player series parse as player legs (W134.4); with no player layer given they stay unpriced with the old reason
+    assert CP.parse_leg(f"KXNFLRECYDS-{G}-X-5", "yes").kind == "player"
+    r = CP.price_combo(board(), "MIN", "ATL", [(f"KXNFLRECYDS-{G}-X-5", "yes")])
+    assert r["p_all"] is None and r["legs_unpriced"][0]["reason"] == "receiving_yards_prop_not_drawn"
 
 def test_exact_joint_and_negation():
     b = board()  # home MIN, away ATL
