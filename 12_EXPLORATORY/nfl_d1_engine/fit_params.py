@@ -19,6 +19,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.nfl_engine.matchup_cross import MatchupBook, build_team_games  # noqa: E402
 
 FIT_FIRST, FIT_LAST = 2013, 2025       # 2011-12 only feed matchup priors
@@ -197,6 +199,8 @@ def main(pbp_dir: Path, out: Path) -> None:
         "fg_beta": [round(float(x), 5) for x in fgb], "p_xp": round(p_xp, 4), "clock": clk,
         "kappa": kappa, "cross_scale": {"xp": 10, "xr": 5, "xk": 10},
     }
+    # the fence keeps exploratory writes inside 12_EXPLORATORY; the frozen copy is then copied to src/.../v3_params.json by hand (cp)
+    out = safe_out(out)
     out.write_text(json.dumps(params, separators=(",", ":")))
     print(json.dumps({k: v for k, v in params.items() if not k.startswith("bank") and k != "clock"}, indent=1)[:3500])
     print("bytes", out.stat().st_size)
@@ -204,5 +208,5 @@ def main(pbp_dir: Path, out: Path) -> None:
 
 if __name__ == "__main__":
     pdir = Path(sys.argv[1])
-    outp = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "src/prediction_market_bot/nfl_engine/v3_params.json"
+    outp = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).parent / "v3_params.json"
     main(pdir, outp)
