@@ -1,0 +1,2 @@
+task = "box_memory_read_w134"
+note = "W134.6 OOM kills + procs since #633 deploy, covers 11-29 slate"
