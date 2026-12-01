@@ -34,14 +34,14 @@
       "rank": "proof",
       "title": "H-EXEC-4 first look 2026-12-01 (O'Brien-Fleming; frozen at #554) + the weekly evidence look reading C2 and combo candidates",
       "measure": "P2 / E2",
-      "why": "Operator 11-24 18:27 PT: \"set up the next wave - back to 4 ... we'll handoff after 130 finishes so you better set your backlog accordingly\" | SW-10 11-30: the window reads it at 12-01 10:30Z (time-bound; not a wave block).",
+      "why": "Operator 11-24 18:27 PT: \"set up the next wave - back to 4 ... we'll handoff after 130 finishes so you better set your backlog accordingly\" | SW-10 11-30: the window reads it at 12-01 10:30Z (time-bound; not a wave block). | 12-01: weekly evidence cron does not run it; W137.5 runs the frozen look.",
       "source": "SW-9 plan 2026-11-24",
       "wave": "SW-10 first wave (look 12-01)",
       "order": 1
     },
     {
       "id": "B-136",
-      "order": 14,
+      "order": 16,
       "status": "DONE",
       "lane": "EXECUTION",
       "rank": "execution",
@@ -53,7 +53,7 @@
     },
     {
       "id": "B-135",
-      "order": 2,
+      "order": 6,
       "status": "NOW",
       "lane": "PLUMBING",
       "rank": "plumbing",
@@ -65,13 +65,13 @@
     },
     {
       "id": "B-134",
-      "order": 9,
+      "order": 11,
       "status": "NEXT",
       "lane": "DATA",
       "rank": "plumbing",
       "title": "Muse goalie / referee files on the box: vendor the small snapshot files at the pinned SHA (window recommends) or a read-only token; pin bump past 2026-11-24 after Muse resumes 11-30",
       "measure": "D5(b) NHL confirmed-starter leaves 0 -> n",
-      "why": "W129.1: confirmed-starter leaves 0 until Muse files land | SW-10 11-30: Muse resumed and saves via the API; W136.1 vendored archive tables (#653), goalie / referee files next.",
+      "why": "W129.1: confirmed-starter leaves 0 until Muse files land | SW-10 11-30: Muse resumed and saves via the API; W136.1 vendored archive tables (#653), goalie / referee files next. | 12-01 audit: filters/nhl_depth.py already has goalie@game / officials@game (EXP-NHLDEPTH-001); the job is vendoring the data and bumping its pinned SHA, no new splits.",
       "source": "W129.1 handoff",
       "wave": "operator decision"
     },
@@ -85,7 +85,7 @@
       "measure": "PROOF P3: props / 5-min / trade-print data for H1, H3, H4",
       "why": "124.4 gate refused at 74% disk (projected 93.9%)",
       "source": "PR #556",
-      "order": 3
+      "order": 7
     },
     {
       "id": "B-128",
@@ -97,7 +97,7 @@
       "why": "Operator 11-24 21:59 PT: \"let's set up crons for what we can and have Muse do work that's substantive and valuable that we CAN'T do here.\"",
       "source": "W128.5 handoff",
       "wave": "approval pending",
-      "order": 4
+      "order": 8
     },
     {
       "id": "B-096",
@@ -109,11 +109,11 @@
       "why": "Done: the window checks Muse in-session and by scheduled checks (11-30); old sweep trigger retired.",
       "source": "SW-9 Fable review 2026-11-16",
       "wave": "116 (window)",
-      "order": 15
+      "order": 17
     },
     {
       "id": "B-017",
-      "order": 12,
+      "order": 14,
       "status": "NEXT",
       "lane": "flex",
       "rank": "plumbing",
@@ -133,7 +133,7 @@
       "why": "Build continues whatever the edge evidence says; tests judge cells, not whether we build",
       "source": "Operator 11-09 21:29 PT (\"it'll stay fkn negative for a while\"); ADR-0073 / ADR-0075",
       "wave": "folded into B-098",
-      "order": 13
+      "order": 15
     },
     {
       "id": "B-063",
@@ -145,7 +145,7 @@
       "why": "107.2 could not see under 20 minutes; H3 parked 11-20; needs forward trade prints (B-114 install) first",
       "source": "SW-9 W107 close",
       "wave": "123.3 (H3)",
-      "order": 16
+      "order": 18
     },
     {
       "id": "B-073",
@@ -157,11 +157,11 @@
       "why": "Build continues whatever the edge evidence says; tests judge cells, not whether we build",
       "source": "Operator 11-09 21:29 PT (\"it'll stay fkn negative for a while\"); ADR-0073 / ADR-0075",
       "wave": "after D6 > 20 cells",
-      "order": 17
+      "order": 19
     },
     {
       "id": "B-014",
-      "order": 18,
+      "order": 20,
       "status": "LATER",
       "lane": "engine",
       "rank": "6",
@@ -173,7 +173,7 @@
     },
     {
       "id": "B-015",
-      "order": 19,
+      "order": 21,
       "status": "LATER",
       "lane": "proof",
       "rank": "1",
@@ -185,7 +185,7 @@
     },
     {
       "id": "B-016",
-      "order": 20,
+      "order": 22,
       "status": "LATER",
       "lane": "flex",
       "rank": "plumbing",
@@ -197,7 +197,7 @@
     },
     {
       "id": "B-021",
-      "order": 21,
+      "order": 23,
       "status": "LATER",
       "lane": "proof",
       "rank": "1",
@@ -209,7 +209,7 @@
     },
     {
       "id": "B-001",
-      "order": 22,
+      "order": 24,
       "status": "PARKED",
       "lane": "engine",
       "rank": "2",
@@ -221,7 +221,7 @@
     },
     {
       "id": "B-008",
-      "order": 23,
+      "order": 25,
       "status": "PARKED",
       "lane": "proof",
       "rank": "1",
@@ -233,19 +233,19 @@
     },
     {
       "id": "B-022",
-      "order": 24,
+      "order": 26,
       "status": "PARKED",
       "lane": "flex",
       "rank": "8",
       "title": "Parlay / combo families into the archive and a cell (GG-1250 remainder)",
       "measure": "B4 parlays 0 -> 1",
-      "why": "Parlays come after the standard board is built (operator's market-class roadmap).",
+      "why": "Superseded 11-11: the pot of gold is an arm of the same tree now (DOCTRINE §6), not a phase after the standard board. Kept PARKED only as a pointer to B-143.",
       "source": "GG-1250",
       "wave": ""
     },
     {
       "id": "B-023",
-      "order": 25,
+      "order": 27,
       "status": "PARKED",
       "lane": "flex",
       "rank": "-",
@@ -257,7 +257,7 @@
     },
     {
       "id": "B-025",
-      "order": 26,
+      "order": 28,
       "status": "PARKED",
       "lane": "flex",
       "rank": "8",
@@ -269,7 +269,7 @@
     },
     {
       "id": "B-129",
-      "order": 27,
+      "order": 29,
       "status": "DONE",
       "lane": "BREADTH",
       "rank": "breadth",
@@ -282,7 +282,7 @@
     },
     {
       "id": "B-131",
-      "order": 28,
+      "order": 30,
       "status": "DONE",
       "lane": "EXECUTION",
       "rank": "execution",
@@ -295,7 +295,7 @@
     },
     {
       "id": "B-024",
-      "order": 29,
+      "order": 31,
       "status": "DONE",
       "lane": "engine",
       "rank": "8",
@@ -316,12 +316,12 @@
       "why": "Operator 11-24 18:27 PT: \"set up the next wave - back to 4 ... we'll handoff after 130 finishes so you better set your backlog accordingly\"",
       "source": "SW-9 plan 2026-11-24",
       "wave": "130.3",
-      "order": 30,
+      "order": 32,
       "outcome": "2 combo demo fills settled (+0.45, -0.45, n 2); EXP-COMBOORD-001 pre-registered (#600)"
     },
     {
       "id": "B-132",
-      "order": 31,
+      "order": 33,
       "status": "DONE",
       "lane": "DEPTH",
       "rank": "depth",
@@ -334,7 +334,7 @@
     },
     {
       "id": "B-133",
-      "order": 32,
+      "order": 34,
       "status": "DONE",
       "lane": "PROOF",
       "rank": "proof",
@@ -355,7 +355,7 @@
       "why": "Operator 11-24 18:27 PT: \"set up the next wave - back to 4 ... we'll handoff after 130 finishes so you better set your backlog accordingly\"",
       "source": "SW-9 plan 2026-11-24",
       "wave": "handoff",
-      "order": 33,
+      "order": 35,
       "outcome": "SW-9 handoff to SW-10: carry-forward, paste-in, queue, sitrep recomputed (2026-11-26)"
     },
     {
@@ -368,7 +368,7 @@
       "why": "Operator 11-24 18:27 PT: \"set up the next wave - back to 4 ... we'll handoff after 130 finishes so you better set your backlog accordingly\"",
       "source": "SW-9 plan 2026-11-24",
       "wave": "129.1",
-      "order": 34,
+      "order": 36,
       "outcome": "PM_NHL_DEPTH on in shadow; unknown starters 53/99 -> 0/351 (event-store prior); Muse files decision pending (#589 #597 #599)"
     },
     {
@@ -381,7 +381,7 @@
       "why": "H-DEPTH-PAM-3 SUPPORTED (W128.4); PREREG section 7 names this challenger as the path to applied",
       "source": "SW-9 plan 2026-11-25",
       "wave": "129.2",
-      "order": 35,
+      "order": 37,
       "outcome": "EXP-047-S SUPPORTED on 2025-26: D +0.00172 [+0.00140, +0.00204], 4 of 4 stats; logging beside C2 (#595)"
     },
     {
@@ -394,7 +394,7 @@
       "why": "Operator 11-24 18:27 PT: \"set up the next wave - back to 4 ... we'll handoff after 130 finishes so you better set your backlog accordingly\"",
       "source": "SW-9 plan 2026-11-24",
       "wave": "129.3",
-      "order": 36,
+      "order": 38,
       "outcome": "12-cell 2027 forward PREREG frozen; mlb_board_install built (run by 2027-03-18); dry run 8 of 12 cells at 4 of 7 layers (#591)"
     },
     {
@@ -407,7 +407,7 @@
       "why": "Operator 11-21 12:34 PT, PAM design note from the fantasy hotline test: \"each must reach APPLIED, not stop at interpreted\" (design motivation, not evidence)",
       "source": "operator 2026-11-21 12:34 PT; 02_ARCHITECTURE_DESIGN/PAM_ATTRIBUTE_CLASSES.md",
       "wave": "129.4",
-      "order": 37,
+      "order": 39,
       "outcome": "player_state / availability_profile / trait_reliability + NBA backfill; H-DEPTH-PAM-4 pre-registered (#593)"
     },
     {
@@ -420,12 +420,12 @@
       "why": "Operator 11-20 10:10 PT: \"a Hypothesis Doctrine doc where we have all hypotheses (including ones parked for R&D) listed in comprehensive detail\"",
       "source": "operator 2026-11-20 10:10 PT",
       "wave": "129.5",
-      "order": 38,
+      "order": 40,
       "outcome": "D6 from one box source (18 of 129); registry 42 -> 73 rows, 0 unregistered (#592 #598)"
     },
     {
       "id": "B-130",
-      "order": 39,
+      "order": 41,
       "status": "DONE",
       "lane": "BREADTH",
       "rank": "breadth",
@@ -446,7 +446,7 @@
       "why": "Fable review 11-16 I-1: the evidence rate is the binding constraint; more independent splits push verdicts away. Operator 11-30 22:15 PT: keep building the arms, wired so their evidence can be judged.",
       "source": "PROJECT_REVIEW_2026-11-16_FABLE + W77",
       "wave": "137",
-      "order": 5
+      "order": 3
     },
     {
       "id": "B-138",
@@ -458,7 +458,7 @@
       "why": "Fable I-7 / IT-8: D6 plateaus near ~30 until engines price the remaining families; one sport per wave, NBA first.",
       "source": "PROJECT_REVIEW_2026-11-16_FABLE",
       "wave": "137",
-      "order": 6
+      "order": 4
     },
     {
       "id": "B-139",
@@ -470,19 +470,19 @@
       "why": "Asset registry 12-01: NHL PAM is loadable but no NHL tree uses it (WINDOW_RULES 25).",
       "source": "W136.2 + ASSET_REGISTRY",
       "wave": "137",
-      "order": 7
+      "order": 5
     },
     {
       "id": "B-140",
-      "status": "NOW",
+      "status": "NEXT",
       "lane": "quant",
       "rank": "quant",
       "title": "Prize sizing per cell from the complete fill join: fillable size x net per filled contract, to rank which cells to wire and switch on first",
       "measure": "$/day per cell at $1k / $10k / $100k",
-      "why": "Fable I-2: the prize has never been sized against real fills; capacity table (11-20) predates the fill join.",
+      "why": "Fable I-2: the prize has never been sized against real fills; capacity table (11-20) predates the fill join. | 12-01 audit: per-cell net is below judged n (NHL 3 fills, NFL 16); rank by capacity, show net only with n and a judged-n flag.",
       "source": "PROJECT_REVIEW_2026-11-16_FABLE I-2",
       "wave": "137",
-      "order": 8
+      "order": 9
     },
     {
       "id": "B-141",
@@ -494,7 +494,7 @@
       "why": "All built flag OFF in Waves 132-136; each needs GREEN and, for installs, the operator's named approval.",
       "source": "SW-10 11-30",
       "wave": "after GREEN",
-      "order": 10
+      "order": 12
     },
     {
       "id": "B-142",
@@ -506,7 +506,31 @@
       "why": "W133.2: 93% of demo orders never fill (no flow at our price).",
       "source": "W133.2 / W135.3",
       "wave": "after LOOK_1",
-      "order": 11
+      "order": 13
+    },
+    {
+      "id": "B-143",
+      "status": "NEXT",
+      "lane": "proof",
+      "rank": "proof",
+      "title": "Pot-of-gold evidence path: router v2 has no POT_OF_GOLD arm and its pooling excludes deep longshots; give longshots / combos a skew-robust e-process so the arm can earn",
+      "measure": "pot-of-gold leaves with an arm",
+      "why": "12-01 audit: pipeline.py ARMS excludes it, model.py excludes deep longshots, longshot_cells.toml all IN_SAMPLE: the arm DOCTRINE §6 says exists cannot earn.",
+      "source": "independent audit 12-01 + DOCTRINE §6",
+      "wave": "138",
+      "order": 10
+    },
+    {
+      "id": "B-144",
+      "status": "NOW",
+      "lane": "flex",
+      "rank": "plumbing",
+      "title": "Box memory: cut run_nba_pregame_shadow_settle.py (519 MB) and run_evidence_weekly.py (736 MB peak) so the GREEN read passes",
+      "measure": "min MemAvailable at the slate / settle peak",
+      "why": "12-01 GREEN read failed on these two (mem_sample_read 10:31Z).",
+      "source": "SW-10 12-01",
+      "wave": "137",
+      "order": 2
     }
   ]
 }
