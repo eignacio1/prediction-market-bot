@@ -57,8 +57,19 @@ def rig(tmp_path):
     return proj, sysctl, crontab
 
 
+def _mem(proj, avail_mb=600, oom=""):
+    """W134.2: a fake /proc/meminfo and kernel OOM log so the memory check is deterministic, never the host's."""
+    mi = proj.parent / "meminfo"
+    mi.write_text("MemTotal: 984676 kB\nMemAvailable: %d kB\nSwapTotal: 0 kB\nSwapFree: 0 kB\n" % (avail_mb * 1024))
+    lg = proj.parent / "oom.log"
+    lg.write_text(oom)
+    return {"PMBOT_MEMINFO_FILE": str(mi), "PMBOT_OOM_LOG_FILE": str(lg)}
+
+
 def run(rig, **extra):
     proj, sysctl, crontab = rig
+    if "PMBOT_MEMINFO_FILE" not in extra:
+        extra = {**_mem(proj), **extra}
     env = {**os.environ, "PMBOT_DIR": str(proj), "PMBOT_PYTHON": sys.executable,
            "PMBOT_SYSTEMCTL": str(sysctl), "PMBOT_CRONTAB_CMD": f"cat {crontab}",
            "PMBOT_SKIP_NET": "1", "PMBOT_MIN_OPENSSL": "0", "PMBOT_DISK_FAKE_PCT": "40", **extra}   # W118.4: not the host's real disk
@@ -212,3 +223,32 @@ def test_disk_growth_is_ok_when_slow_or_unknown(rig):
     (proj / "logs/health.log").write_text(_disk_health([(6, 50), (0, 51)]))
     rc, out = run(rig, PMBOT_DISK_FAKE_PCT="51")
     assert "[WARN] disk growth" not in out and "[OK] disk growth" in out
+
+
+OOM_LINE = ("2026-11-30T03:12:09+0000 box kernel: Out of memory: Killed process 4242 (python3) total-vm:400000kB, "
+            "anon-rss:246272kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:900kB oom_score_adj:0\n")
+
+
+def test_memory_ok_names_the_floor(rig):
+    rc, out = run(rig)
+    assert rc == 0 and "[OK] memory: MemAvailable 600 MB (floor 250 MB), 0 OOM kills in 24 h" in out
+
+
+def test_low_memory_is_red(rig):
+    rc, out = run(rig, **_mem(rig[0], avail_mb=137))
+    assert rc == 1 and "[FAIL] memory: MemAvailable 137 MB < 250 MB floor" in out and "top 3 by RSS" in out
+
+
+def test_exactly_at_the_floor_is_ok(rig):
+    rc, out = run(rig, **_mem(rig[0], avail_mb=250))
+    assert rc == 0 and "[FAIL]" not in out
+
+
+def test_an_oom_kill_in_24h_is_red_even_with_free_memory(rig):
+    rc, out = run(rig, **_mem(rig[0], avail_mb=600, oom=OOM_LINE))
+    assert rc == 1 and "1 OOM kill(s) in 24 h, largest killed: python3 240 MB anon-rss at 2026-11-30T03:12:09" in out
+
+
+def test_unreadable_memory_warns_never_passes_silently(rig):
+    rc, out = run(rig, PMBOT_MEMINFO_FILE="/nonexistent/meminfo")
+    assert rc == 0 and "[WARN] memory: MemAvailable could not be read" in out

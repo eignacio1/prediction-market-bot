@@ -85,3 +85,14 @@ def test_d6_sport_key_is_lowercase_in_page():
     import inspect
     import scripts.state_of_the_bot as s
     assert "d6s.get(sp.lower())" in inspect.getsource(s.build)
+
+
+def test_memory_line_is_always_shown_and_non_ok_is_a_red_signal():
+    """W134.2 / GG-2014: STATE_OF_THE_BOT carries the memory line; FAIL and UNKNOWN are red signals, OK is quiet."""
+    ok = "  memory: OK - 600 MB available now (floor 250) · 7-day low 480 MB · OOM kills in 24 h: 0\n"
+    bad = "  memory: FAIL - 137 MB available now (floor 250) · 7-day low 39 MB · OOM kills in 24 h: 3\n"
+    assert sob.memory_line("x\n" + ok).startswith("memory: OK")
+    assert sob.memory_line("nothing here").startswith("memory: UNKNOWN")
+    assert not any("memory" in r for r in sob.red_signals([], "", ok, "", None))
+    assert any("memory: FAIL" in r for r in sob.red_signals([], "", bad, "", None))
+    assert any("memory: UNKNOWN" in r for r in sob.red_signals([], "", "no line", "", None))
