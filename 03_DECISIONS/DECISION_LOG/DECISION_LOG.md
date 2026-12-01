@@ -3808,8 +3808,5 @@ nhl_inplay_install, data_offload_install (this also accepts MoneyPuck's terms), 
 
 | 2026-12-01 | W135.4 | Box memory cut done by lazy package exports (PEP 562), no row/order change; GREEN deliberately NOT called - no slate has run post-deploy, only pre-deploy min MemAvailable 105 MB. |
 
-<<<<<<< HEAD
 | 2026-12-01 | W136.1 | Muse defense dashboard (2025-26) vendored at archive SHA eb2b3e69 as a compact projection (0.95 MB; upstream is ~50 MB, over the block's 5 MB cap, so a projection with verbatim values and upstream sha256 recorded). Offered as 6 candidate NBA splits behind PM_ARCHIVE_SPLITS (default OFF; flag-off byte-identical, tested). Pre-registered H-DEPTH-ARCH-1; judged n at 3c 1,717 games/side leaf. Not scored: no roster provider on the box, so leaves are `unknown` live. |
-=======
 | 2026-12-01 | W136.4 | distance_to_optimum E1/E2/E3 now read ONE source, the newest successful box fill_join_read result, per sport and per book (retires the 10-29 MLB paper sidecars); D6 stays on d6_read. Any row whose source ran more than 7 days ago prints STALE in its value. The North-Star table is no longer hand-patched at wave close. |
->>>>>>> e3f40b4 (W136.4: distance_to_optimum E1/E2/E3 from the fill join per sport and book; STALE after 7 days on E and D6)
