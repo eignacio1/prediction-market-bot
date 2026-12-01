@@ -4,6 +4,8 @@ No price, no settlement, no 2026-27 row is read. Usage: PYTHONPATH=src python3 1
 import datetime as dt, json, sys
 from pathlib import Path
 import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 import pam_nhl_pit_build as B
 from prediction_market_bot.pam import nhl_pit_archetype as A
@@ -13,7 +15,7 @@ d = dt.date(2026, 6, 1)
 assert d <= A.FIT_CUTOFF
 f = A.profiles_as_of(tab, d)["F"]
 bx = tab["box_players"][tab["box_players"]["season"] == 2025].sort_values("game_id").groupby("player_id")["team_id"].last()
-f = f.join(bx.rename("team_id")).dropna(subset=["danger_share", "team_id"])
+f = f.join(bx.to_frame("team_id")).dropna(subset=["danger_share", "team_id"])
 mix = {}
 for t, g in f.groupby("team_id"):
     g = g.nlargest(12, "toi")
@@ -25,4 +27,4 @@ lo, hi = np.quantile(pair, [1 / 3, 2 / 3])
 out = {"hypothesis": "H-DEPTH-PAM-8", "profile_date": d.isoformat(), "teams": len(mix), "pairs": len(pair), "unit": "mean of the two teams' danger mix", "tercile_low_cut": round(float(lo), 4),
        "tercile_high_cut": round(float(hi), 4), "team_mix_min": round(float(v.min()), 4), "team_mix_max": round(float(v.max()), 4)}
 print(json.dumps(out, indent=1))
-Path(__file__).with_name("danger_cuts.json").write_text(json.dumps(out, indent=1, sort_keys=True))
+safe_out(Path(__file__).with_name("danger_cuts.json")).write_text(json.dumps(out, indent=1, sort_keys=True))
