@@ -91,3 +91,11 @@ update by more than our measured reaction time (the T4 thesis; a stripped in-pla
 - Built per sport as each engine reaches that stage (ADR-0073: NFL as the template, NBA next, then NHL and MLB), not as one-off
   features for the example of the day.
 - What wins is accumulation: many small, subtle, correct entries, each with its market map, not one pot of gold.
+
+## Entry — NHL PAM point-in-time archetypes (W136.2, 2026-11-30)
+
+- **Built:** skater (F 6 / D 4) and goalie (G 6) archetype mixtures from the NHL event store (2025-26 fit only, guard 2026-06-30), change-only
+  PIT records in `qualitative_data/pam_pit/nhl/` (1,814 records, 1.96 MB), loadable through `pam_splits.load_pit('nhl')`.
+- **Applied:** not yet. One split pre-registered (H-DEPTH-PAM-8: starting-goalie archetype pair x game shot-danger tercile, KXNHLTOTAL), unjudged,
+  forward 2026-27 rows only; the router does not read it.
+- **Registered gaps (GG-2026):** rush vs cycle, defensive-zone starts, PP / PK time, expected goals, pre-2025 seasons.

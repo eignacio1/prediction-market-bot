@@ -99,6 +99,7 @@ data/live/
 # W132.3: PAM point-in-time archetypes (our own classification of public sportsdataverse box-score stats, ~3 MB) ship to the box
 !qualitative_data/pam_pit/nba/*.jsonl
 !qualitative_data/pam_pit/nfl/*.jsonl
+!qualitative_data/pam_pit/nhl/*.jsonl
 # --- Game-log CSVs excluded (large; registered as snapshots) ---
 exp_output/**/*.csv
 
