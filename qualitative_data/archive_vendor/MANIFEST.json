@@ -1,0 +1,29 @@
+{
+  "archive_repo": "eignacio1/sports-intel-archive",
+  "archive_sha": "eb2b3e69e4783c51c09b10c93f86ba73ae91c0fe",
+  "deviation": "Upstream claims files exceed the 5 MB per-file cap (defense dashboard ~50 MB / season), so a compact projection is vendored: one row per (player, category), the five published values copied verbatim, ids = upstream claim-id suffixes. Upstream sha256 is recorded so the projection is re-derivable.",
+  "family": "nba_defense_dashboard",
+  "files": [
+    {
+      "asof": [
+        "2026-06-30"
+      ],
+      "bytes": 953808,
+      "path": "nba/defense_dashboard_2025-26.jsonl",
+      "players": 582,
+      "rows": 3467,
+      "sha256": "82b988bce65987e405a140afa710645b5c8ebea1f1e8864917af38d8de9d7fa0",
+      "source_date": [
+        "2026-10-28",
+        "2026-10-29"
+      ],
+      "upstream_bytes": 51437113,
+      "upstream_path": "L3-split/nba/defense-dashboard-2025-26.claims.jsonl",
+      "upstream_sha256": "4dfdeff014de8a159a33fc5a4c3b070c576d4dafea70dda7dae79f2b08248eda",
+      "verification": "REPORTED (upstream); strict gate clean per STATUS_ARCHIVE R-043"
+    }
+  ],
+  "point_in_time": "a game dated D may use a row only if asof < D and source_date <= D (archive_splits.py)",
+  "total_bytes": 953808,
+  "w": "W136.1"
+}

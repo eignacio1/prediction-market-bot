@@ -275,11 +275,17 @@ def _pam_on() -> bool:
     return os.environ.get("PM_PAM_SPLITS", "").strip().lower() in ("1", "true", "on", "yes")
 
 
+def _archive_on() -> bool:
+    return os.environ.get("PM_ARCHIVE_SPLITS", "").strip().lower() in ("1", "true", "on", "yes")
+
+
 class FilterSupply:
     def __init__(self, nba_table_: Optional[dict] = None, nfl_providers=None,
                  nhl: Optional[Callable[[dict], Tuple[Optional[dict], Optional[str]]]] = None,
                  depth_profiles: Optional[dict] = None, depth_inputs: Optional[Callable[[dict], dict]] = None,
-                 pam=None, pam_inputs: Optional[Callable[[dict], dict]] = None):
+                 pam=None, pam_inputs: Optional[Callable[[dict], dict]] = None,
+                 archive=None, archive_inputs: Optional[Callable[[dict], dict]] = None):
+        self.archive, self.archive_inputs = archive, archive_inputs  # W136.1: ArchiveSplits + roster provider; only when PM_ARCHIVE_SPLITS is on
         self.pam, self.pam_inputs = pam, pam_inputs  # W135.2: PamSplits engine + roster provider; used only when PM_PAM_SPLITS is on
         self.nba_table, self.nfl_providers, self.nhl = nba_table_, nfl_providers, nhl or nhl_adapter
         self.depth_profiles, self.depth_inputs = depth_profiles, depth_inputs  # depth_inputs(row) -> lineup/crew snapshot kwargs (S3/S5)
@@ -313,12 +319,31 @@ class FilterSupply:
         except Exception:  # noqa: BLE001 - PAM never blocks a shadow row
             return out
 
+    def _with_archive(self, row: dict, sport: str, out: Tuple[Optional[dict], Optional[str]]) -> Tuple[Optional[dict], Optional[str]]:
+        """W136.1: add the archive (Muse defense dashboard) candidate leaves, untested until scored. Only reached when
+        PM_ARCHIVE_SPLITS is on. Never raises, never alters an existing filter; on any problem ``out`` is returned unchanged."""
+        filters, note = out
+        if filters is None:
+            return out
+        try:
+            from prediction_market_bot.decision_trees import archive_splits as asp
+            engine = self.archive if self.archive is not None else asp.load_vendor()
+            series = str(row.get("event_ticker", "")).split("-")[0]
+            if engine is None:
+                engine = asp.ArchiveSplits([])   # nothing vendored: every leaf is explicitly unknown
+            inputs = self.archive_inputs(row) if self.archive_inputs else None
+            extra = engine.candidates(sport, series, parse_ts(row["ts_utc"]), inputs)
+            return ({**filters, **{k: v for k, v in extra.items() if k not in filters}}, note) if extra else out
+        except Exception:  # noqa: BLE001 - archive splits never block a shadow row
+            return out
+
     def for_row(self, row: dict) -> Tuple[Optional[dict], Optional[str]]:
         sport = str(row.get("sport", "")).upper()
         try:
             if sport == "NBA":
                 out = nba_adapter(row, self.nba_table)
-                return self._with_pam(row, sport, out) if _pam_on() else out
+                out = self._with_pam(row, sport, out) if _pam_on() else out
+                return self._with_archive(row, sport, out) if _archive_on() else out
             if sport == "NFL":
                 return nfl_adapter(row, self.nfl_providers)
             if sport == "NHL":
