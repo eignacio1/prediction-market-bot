@@ -3802,3 +3802,5 @@ nhl_inplay_install, data_offload_install (this also accepts MoneyPuck's terms), 
 
 | 2026-11-30 | SW-10 | Operator, verbatim (16:44 PT): that was a doctrine that was made on day 1 lol it's clearly stale ... "This could be a DISASTROUS FINDING WHERE IS THE INFECTED?????" The "hundreds to ~1,000 evaluations per game" throughput doctrine is retired. Found in CLAUDE.md (scale section + Hard Rule 9), ARCHITECTURE_OVERVIEW.md, EXECUTION_BANDS.md, comments in run_t4_live.py / run_t4_mlb_live.py / semantic_contracts.py; no live numeric threshold computed from it. Removed the same turn; DOCTRINE §8 records the retirement. ADRs 0022/0023/0025/0026/0034 keep it as June rationale (immutable; their sizing is inert under kelly 0). |
 
+
+| 2026-12-01 | SW-10 | Operator on keeping Muse (2026-11-30 21:06 PT), verbatim: "Well it's still early - and it's free, so regardless I'll use it for something. Might as well use it for something that pushes its bounds". Muse stays. The window points it at work that stretches it (browser-only and qualitative sources the bot cannot scrape) and that feeds a decision tree; the API push tool is finished with guards first. |
