@@ -116,6 +116,31 @@ def test_evaluate_registry_failure_and_silent_arm_are_reasons():
     assert ev["budget"] == "RED" and any("SILENT ARM" in r for r in ev["reasons"])
 
 
+
+def test_memory_fail_is_a_named_first_budget_reason_and_ok_is_not():
+    """W134.2 / GG-2014: low memory or an OOM kill turns the SURFACE BUDGET red with a reason that names it."""
+    reg = [_c()]
+    base = {"epoch": 1.0, "head": "a", "writes": {}, "services": {}, "health": {"line": "HEALTHY: 0 faults"}}
+    bad = {"status": "FAIL", "text": "MemAvailable 137 MB < 250 MB floor; top 3 by RSS: x.py 120 MB (pid 1)"}
+    ev = rr.evaluate(reg, {**base, "memory": bad}, now=1.0)
+    assert ev["budget"] == "RED" and ev["reasons"][0].startswith("MEMORY MemAvailable 137 MB")
+    ok = {"status": "OK", "text": "fine", "mem_available_mb": 600.0}
+    assert rr.evaluate(reg, {**base, "memory": ok}, now=1.0)["budget"] == "GREEN"
+    assert rr.evaluate(reg, base, now=1.0)["budget"] == "GREEN"            # unreadable is shown in the memory line, not red
+
+
+def test_memory_line_says_unknown_rather_than_nothing():
+    assert "UNKNOWN" in rr.memory_line(None)
+    assert "UNKNOWN" in rr.memory_line({"error": "TimeoutExpired"})
+    line = rr.memory_line({"status": "FAIL", "mem_available_mb": 137.0, "floor_mb": 250.0, "min_available_7d_mb": 39.0, "oom_kills_24h": 3})
+    assert "FAIL" in line and "137 MB available now" in line and "7-day low 39 MB" in line and "OOM kills in 24 h: 3" in line
+
+
+def test_probe_local_ships_a_memory_field_and_stays_stdlib_self_contained():
+    import inspect
+    src = inspect.getsource(rr.probe_local)
+    assert "prediction_market_bot.memory_guard" in src and '"memory"' in src
+
 # ── W76.4 Part D: the live surfaces ────────────────────────────────────────────
 
 def _fake_ev(budget="RED"):

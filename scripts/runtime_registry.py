@@ -52,6 +52,17 @@ MAP = ROOT / "02_ARCHITECTURE_DESIGN" / "RUNTIME_MAP.md"
 
 SCRIPT_RE = re.compile(r"(?:scripts|src|deploy)/[\w/.\-]+\.(?:py|sh)")
 FLAG_RE = re.compile(r"(--[\w\-]+(?:[= ](?!-)[^\s>&|;]+)?)")
+def bad_peak(c: dict) -> bool:
+    """W134.2: ``peak_mb`` is optional; when present it must be a positive number and carry a non-empty ``peak_source`` (the stem or
+    file the measurement was read from). A declared peak with no source is not a measurement."""
+    if "peak_mb" not in c and "peak_source" not in c:
+        return False
+    try:
+        return not (float(c.get("peak_mb")) > 0 and str(c.get("peak_source", "")).strip())
+    except (TypeError, ValueError):
+        return True
+
+
 REQUIRED = ("key", "kind", "source", "status", "reviewed", "purpose", "pillar", "writes", "alarm")
 
 
@@ -173,7 +184,7 @@ def check(verbose: bool = True) -> int:
     by_key = {c.get("key"): c for c in reg}
     missing = sorted(k for k in found if k not in by_key)
     vanished = sorted(c["key"] for c in reg if c.get("status") == "live" and c.get("key") not in found)
-    malformed = sorted(c.get("key", "?") for c in reg if any(f not in c for f in REQUIRED))
+    malformed = sorted(c.get("key", "?") for c in reg if any(f not in c for f in REQUIRED) or bad_peak(c))
     dupes = sorted({c.get("key") for c in reg if [x.get("key") for x in reg].count(c.get("key")) > 1})
     debt = sorted(c["key"] for c in reg if c.get("status") == "live" and not c.get("reviewed"))
     if verbose:
@@ -384,6 +395,13 @@ def probe_local(payload: dict) -> dict:
         out["silent"] = json.loads(r.stdout)
     except Exception as e:
         out["silent"] = {"error": f"{type(e).__name__}"}
+    # W134.2 / GG-2014: memory is a budget signal (the box ran at 39-137 MB free with 20-39 OOM kills a day and nothing alarmed)
+    try:
+        r = subprocess.run([os.path.join(root, "venv", "bin", "python"), "-m", "prediction_market_bot.memory_guard", root, "--json"],
+                           cwd=root, capture_output=True, text=True, timeout=45, env=env)
+        out["memory"] = json.loads(r.stdout)
+    except Exception as e:
+        out["memory"] = {"error": f"{type(e).__name__}"}
     return out
 
 
@@ -482,6 +500,11 @@ def evaluate(reg: list, probe: dict, now: float | None = None, registry_ok: bool
         if row["state"] in ("DOWN", "BEHIND", "STALE"):
             reasons.append(f"{row['state']} {c['key']}: {row['detail']}")
         rows.append(row)
+    # W134.2: a named MEMORY reason, first in the list (the printed budget line keeps only the first six). Unreadable memory is shown
+    # in the memory line, not turned red here: the healthcheck WARNs on it.
+    mem = probe.get("memory") or {}
+    if mem.get("status") == "FAIL":
+        reasons.insert(0, "MEMORY " + mem.get("text", ""))
     h = probe.get("health", {}).get("line", "")
     m = re.search(r"(\d+) faults?", h)
     faults = int(m.group(1)) if m else None
@@ -499,7 +522,7 @@ def evaluate(reg: list, probe: dict, now: float | None = None, registry_ok: bool
                        "no_alarm_reasoned": sum(r["no_alarm"] and not r["unexplained"] for r in rows),
                        "unreviewed": sum(not r["reviewed"] for r in rows)},
             "head": probe.get("head", "")[:8], "as_of": probe.get("ts"), "health": h.strip("= "),
-            "deploy": probe.get("deploy", {}), "silent_text": [a.get("text") for a in silent.get("arms", [])]}
+            "deploy": probe.get("deploy", {}), "memory": mem, "silent_text": [a.get("text") for a in silent.get("arms", [])]}
 
 
 def live_cache_path() -> pathlib.Path:
@@ -555,6 +578,16 @@ def live_background() -> dict:
     return ev
 
 
+def memory_line(mem: dict | None) -> str:
+    """One line for the session scan / STATE_OF_THE_BOT: now, 7-day low, OOM kills in 24 h, the floor. UNKNOWN is said, never skipped."""
+    if not mem or "error" in mem or mem.get("mem_available_mb") is None:
+        return f"  memory: UNKNOWN - not read from the box ({(mem or {}).get('error', 'no probe field')})"
+    kills = mem.get("oom_kills_24h")
+    low = mem.get("min_available_7d_mb")
+    return (f"  memory: {mem.get('status', '?')} - {mem['mem_available_mb']:.0f} MB available now (floor {mem.get('floor_mb', 250):.0f}) · "
+            f"7-day low {'?' if low is None else format(low, '.0f')} MB · OOM kills in 24 h: {'unreadable' if kills is None else kills}")
+
+
 def print_runtime_block(ev: dict) -> None:
     if "error" in ev:
         print(f"  UNKNOWN - box probe failed ({ev['error']}); SURFACE BUDGET cannot be computed from here")
@@ -569,6 +602,7 @@ def print_runtime_block(ev: dict) -> None:
     for k in b.get("not_installed", []) + b.get("units_not_installed", []):
         print(f"    NOT INSTALLED (live entry, nothing on box): {k}")
     print(f"  healthcheck: {ev.get('health') or 'no summary line'} · deploy: {ev.get('deploy', {}).get('outcome', '?')} @ {ev.get('deploy', {}).get('ts', '?')}")
+    print(memory_line(ev.get("memory")))
     for r in ev["rows"]:
         if r["kind"] == "systemd":
             print(f"  {r['key']:<38} {r.get('active', '?'):<16} run {r.get('run_sha') or '?'} · {r.get('behind_h')}h behind HEAD · restarts {r.get('restarts')}"

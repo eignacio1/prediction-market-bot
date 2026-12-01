@@ -3,8 +3,8 @@
 
 Runs decision_trees/coverage.d6_layers with the box's arm-order log (layers 6 and 7) and the box's own filter data (layer 3),
 then prints d6_summary: wired / registered, per sport, cells per layer, every cell missing exactly one layer, and the layer-3
-inputs that decide NHL (does exp_output/NHL_EVENTS exist on this host). Layer 7 uses read-only demo GETs for fill status
-(in-memory cache); if they are unavailable layer 7 reads 0 and the output says so. Writes nothing: stdout only.
+inputs that decide NHL (does exp_output/NHL_EVENTS exist on this host). Layer 7 (W134.3) reads the complete fill join (fill_join.py: paged
+read-only demo GETs of /portfolio/fills, joined to every post-epoch placed order); if unavailable layer 7 reads 0 and the output says so. Writes nothing: stdout only.
 """
 from __future__ import annotations
 
@@ -149,20 +149,52 @@ def budgeted(fills_for, budget_s: float = FILLS_BUDGET_S, clock=None):
     return fn, state
 
 
+def join_fills_for(log: Path, get, now: Optional[datetime] = None):
+    """W134.3: layer 7 from the COMPLETE fill join (fill_join, #608), read-only. Pages /portfolio/fills once, joins every post-epoch
+    placed order by order_id (no per-order GETs, no wall-clock budget, no market GETs: d6 needs fill / no-fill, not the result).
+    Returns (fills_for, info). An order the join cannot resolve answers None (no evidence), never a guessed no-fill."""
+    from prediction_market_bot.c5_execution.placement import fill_join as fj
+    now = now or datetime.now(timezone.utc)
+    orders, meta = fj.load_placed(log)
+    fills = fj.pull_fills(get, {str(o["order_id"]) for o in orders})
+    recs = fj.join_orders(orders, fills, lambda tk: None, now)
+    info = {"source": "fill_join", "orders_joined": len(orders), "unresolved": sum(1 for r in recs if r["filled"] is None),
+            "fills_pulled": fills["n_total"], "fills_pages": fills["pages"], "fills_complete": fills["complete"],
+            "fills_error": fills.get("error"), "placed_pre_epoch": meta["placed_pre_epoch"]}
+    return fj.fills_for_from(recs), info
+
+
 def main(argv: Optional[list] = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--log", default=str(aor.LOG))
     ap.add_argument("--no-fills", action="store_true")
+    ap.add_argument("--per-order-fills", action="store_true", help="old layer-7 path: one budget-capped GET per order (superseded by the join)")
     a = ap.parse_args(argv)
     rows = load_rows_slim(Path(a.log))
-    fills_for, note = (None, "fills skipped: --no-fills") if a.no_fills else aor.make_fills_for(rows)
     state = None
-    if fills_for is not None:
-        fills_for, state = budgeted(fills_for)
+    join_info = None
+    if a.no_fills:
+        fills_for, note = None, "fills skipped: --no-fills"
+    elif a.per_order_fills:
+        fills_for, note = aor.make_fills_for(rows)
+        if fills_for is not None:
+            fills_for, state = budgeted(fills_for)
+    else:
+        client, why = aor.demo_client()
+        if client is None:
+            fills_for, note = None, why
+        else:
+            try:
+                fills_for, join_info = join_fills_for(Path(a.log), client._get)
+                note = "ok" if join_info["fills_complete"] else "fills pull incomplete: " + str(join_info["fills_error"])
+            except Exception as e:  # noqa: BLE001 - the counts must still print
+                fills_for, note = None, "fills skipped: join " + type(e).__name__
     now = datetime.now(timezone.utc)
     from prediction_market_bot.decision_trees import coverage
     ledger = coverage.ledger_evidence(itertools.chain(ledger_rows(now - timedelta(days=LEDGER_DAYS)), passyds_t1_rows(now - timedelta(days=LEDGER_DAYS))))  # streamed: counters only
     out = build(rows, fills_for, note, a.log, now, ledger)
+    if join_info is not None:
+        out["fills_join"] = join_info
     if state is not None:
         out["fills_calls"] = state["calls"]
         if state["exhausted"]:

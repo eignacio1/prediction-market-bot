@@ -47,4 +47,5 @@ def test_installer_own_paused_key_only_and_wired_not_live():
     import runtime_registry as rr
     assert {"mem_sample_install", "mem_sample_readback", "mem_sample_uninstall", "mem_sample_read"} <= set(bt.TASKS)
     e = [c for c in rr.load() if c["key"] == I.OWN_KEY]
-    assert len(e) == 1 and e[0]["status"] == "paused" and e[0]["reviewed"] is True
+    # Installed on the box 2026-11-30 (f9023ae, readback verified): the registry entry is live now.
+    assert len(e) == 1 and e[0]["status"] == "live" and e[0]["reviewed"] is True

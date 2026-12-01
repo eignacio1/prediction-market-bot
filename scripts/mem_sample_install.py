@@ -125,8 +125,8 @@ def readback() -> int:
         print("\n".join(l[:170] for l in lines[i:j + 1]))
     else:
         print("CRONTAB BLOCK: not installed")
-    print("\nLOG TAIL (logs/mem_sample.log): %d lines" % (len(LOG.read_text().splitlines()) if LOG.exists() else 0))
-    print("\n".join(LOG.read_text().splitlines()[-6:]) if LOG.exists() else "  (no log yet)")
+    print("\nLOG TAIL (logs/mem_sample.log): %d lines" % (len(LOG.read_text().splitlines()) if LOG.exists() else 0))  # ledger-read-ok: logs/mem_sample.log is one short line per cron tick, a few KB
+    print("\n".join(LOG.read_text().splitlines()[-6:]) if LOG.exists() else "  (no log yet)")  # ledger-read-ok: logs/mem_sample.log is one short line per cron tick, a few KB
     return 0
 
 

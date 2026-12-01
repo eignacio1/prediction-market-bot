@@ -200,6 +200,14 @@ def installs_pending(repo: Path) -> list[dict]:
             for c in reg.get("component", []) if c.get("status") == "paused"]
 
 
+def memory_line(budget: str) -> str:
+    """W134.2 / GG-2014: the one `memory:` line the box's budget read prints (now, 7-day low, OOM kills, floor); never silently absent."""
+    for line in budget.splitlines():
+        if line.strip().startswith("memory:"):
+            return line.strip()
+    return "memory: UNKNOWN - no memory line in the box budget read"
+
+
 def red_signals(arms: list[dict], health: str, budget: str, deploy: str, d6_err: Optional[str]) -> list[str]:
     out = []
     for a in arms:
@@ -211,6 +219,9 @@ def red_signals(arms: list[dict], health: str, budget: str, deploy: str, d6_err:
     for line in (budget + "\n" + deploy).splitlines():
         if re.search(r"\b(RED|ALARM|SILENT|UNKNOWN)\b", line):
             out.append("box: " + line.strip()[:240])
+    mem = memory_line(budget)
+    if not mem.startswith("memory: OK"):
+        out.append("box: " + mem[:240])               # FAIL and UNKNOWN both show; only OK is quiet
     if d6_err:
         out.append("D6 not computed: " + d6_err)
     return out
@@ -304,6 +315,7 @@ def build(repo: Path = REPO, now: Optional[datetime] = None) -> str:
     L += [f"- `{c['key']}` - {c['purpose'][:160]}" for c in inst] or ["- none"]
     L += ["", "## Last wave's verdicts (first_look_verdicts_read.py, newest engine JSON)", "", "~~~", verdicts(repo)[:3000] or "(no output)", "~~~", ""]
     reds = red_signals(arms, health, budget, deploy, d6_err)
+    L += ["## Memory (GG-2014)", "", memory_line(budget), ""]
     L += ["## Red signals", ""] + ([f"- {r}" for r in reds] or ["- none read red"]) + ["",
           "## Raw health / budget / deploy reads", "", "~~~", health[:1500], "", budget[:2500], "", deploy[:2000], "~~~"]
     return "\n".join(L) + "\n"

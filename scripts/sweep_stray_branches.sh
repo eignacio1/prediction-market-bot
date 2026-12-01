@@ -31,7 +31,7 @@ done
 cd "$(git rev-parse --show-toplevel)"
 
 echo "=== stray-branch sweep — $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
-if git fetch --quiet origin '+refs/heads/*:refs/remotes/origin/*' 2>/dev/null; then
+if git fetch --quiet --prune origin '+refs/heads/*:refs/remotes/origin/*' 2>/dev/null; then
   echo "fetched origin — ancestor checks below are against live origin/main"
 else
   echo "⚠️  COULD NOT FETCH. origin/main is frozen at whatever a prior fetch left."

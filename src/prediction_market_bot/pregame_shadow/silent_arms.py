@@ -511,6 +511,7 @@ WRITER_COVERAGE: dict = {
     "run_t3_mlb_pretip.py": ("probe", ("t1_mlb",)),
     "run_t2_mlb_sameday.py": ("probe", ("t1_mlb",)),
     # legacy NBA paper book: FROZEN (ADR-0035/0037, GG-630; run_paper_trade.NBA_BOOK_FROZEN): opens no positions, writes no forecast rows
+    "mem_sample.py": ("exempt", "box memory sampler (W134.6, GG-2014): one /proc/meminfo line a minute, no forecast or order rows"),
     "run_paper_trade.py": ("exempt", "legacy NBA paper book frozen (NBA_BOOK_FROZEN, GG-630): no rows"),
     "run_pregame.py": ("exempt", "legacy NBA pre-game run, same frozen book (GG-630): no rows"),
     "run_t3_pretip.py": ("exempt", "legacy NBA T3 pass on the frozen book; writes t3_skips / reports, no forecast or order rows"),

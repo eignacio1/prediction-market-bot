@@ -163,30 +163,43 @@ def pick_arm(p, bid, ask):
     return "no_bet", ey, en
 
 
-def build_rows(combos: list, board_for, game_for, tip_for, now: datetime, run_id: str) -> list:
-    """Pure core (tested). board_for(suffix) -> Board|None; game_for(suffix) -> (away, home)|None; tip_for(suffix) -> datetime|None."""
+def eligible(m: dict, now: datetime, tip_for):
+    """The population test (same game, in the pre-tip window, quoted or in the 5% hash sample of unquoted). Applied while PAGING so
+    ineligible combos are never held (#617: bounded memory) and again in build_rows (one definition, no drift).
+    Returns (suf, mins, bid, ask, has_bid, has_ask) or None."""
+    suf = same_game(m)
+    if suf is None:
+        return None
+    tip = tip_for(suf)
+    if tip is None:
+        return None
+    mins = (tip - now).total_seconds() / 60.0
+    if not WINDOW_MIN[0] <= mins <= WINDOW_MIN[1]:
+        return None
+    bid, ask = _f(m, "yes_bid_dollars"), _f(m, "yes_ask_dollars")
+    has_ask = 0 < ask < 1 and _f(m, "yes_ask_size_fp") > 0
+    has_bid = bid > 0 and _f(m, "yes_bid_size_fp") > 0
+    traded = _f(m, "volume_fp") > 0
+    if not (has_ask or has_bid or traded):
+        if int(hashlib.sha256(m["ticker"].encode()).hexdigest()[:6], 16) / 0xFFFFFF >= UNQUOTED_SAMPLE:
+            return None
+    return suf, mins, bid, ask, has_bid, has_ask
+
+
+def build_rows(combos: list, board_for, game_for, tip_for, now: datetime, run_id: str, players=None, to_nfl=None) -> list:
+    """Pure core (tested). board_for(suffix) -> Board|None; game_for(suffix) -> (away, home)|None; tip_for(suffix) -> datetime|None.
+    ``players`` = a player_layer.PlayerPricer (None: player legs stay unpriced)."""
     rows = []
     for m in combos:
-        suf = same_game(m)
-        if suf is None:
+        e = eligible(m, now, tip_for)
+        if e is None:
             continue
-        tip = tip_for(suf)
-        if tip is None:
-            continue
-        mins = (tip - now).total_seconds() / 60.0
-        if not WINDOW_MIN[0] <= mins <= WINDOW_MIN[1]:
-            continue
-        bid, ask = _f(m, "yes_bid_dollars"), _f(m, "yes_ask_dollars")
-        has_ask = 0 < ask < 1 and _f(m, "yes_ask_size_fp") > 0
-        has_bid = bid > 0 and _f(m, "yes_bid_size_fp") > 0
-        traded = _f(m, "volume_fp") > 0
-        if not (has_ask or has_bid or traded):
-            if int(hashlib.sha256(m["ticker"].encode()).hexdigest()[:6], 16) / 0xFFFFFF >= UNQUOTED_SAMPLE:
-                continue
+        suf, mins, bid, ask, has_bid, has_ask = e
         legs = [(l["market_ticker"], l["side"]) for l in m["mve_selected_legs"]]
         away_home = game_for(suf)
         b = board_for(suf)
-        r = CP.price_combo(b, away_home[1], away_home[0], legs) if away_home else CP.price_combo(None, "", "", legs)
+        r = (CP.price_combo(b, away_home[1], away_home[0], legs, players=players, to_nfl=to_nfl) if away_home
+             else CP.price_combo(None, "", "", legs))
         arm, ey, en = pick_arm(r["p_all"], bid if has_bid else 0.0, ask if has_ask else 0.0)
         rows.append(dict(
             run_id=run_id, ts_utc=now.isoformat(), model_id=MODEL_ID, market_ticker=m["ticker"], game=suf, minutes_to_tip=round(mins, 1),
@@ -206,12 +219,30 @@ def summarise(rows: list) -> dict:
                 unpriced_leg_reasons=dict(unp), arms=dict(Counter(r["arm"] for r in rows)))
 
 
+def load_players(cache: str):
+    """-> (PlayerPricer | None, kalshi->nflverse fn). Verifies the frozen artifact's sha256; any failure leaves player legs unpriced."""
+    try:
+        from prediction_market_bot.nfl_engine import player_layer as PL
+        from prediction_market_bot.pregame_shadow.nfl_forecaster import kalshi_to_nflverse
+        layer = PL.load_frozen(ROOT / "models")
+        d = PL.load_week_stats(Path(cache), range(2018, SEASON + 1))
+        if d.empty:
+            raise RuntimeError(f"no player-week parquet under {cache}")
+        return PL.PlayerPricer(layer, PL.Roster(layer, d)), kalshi_to_nflverse
+    except Exception as e:                       # noqa: BLE001 - degrade to game legs only, loudly
+        print(json.dumps({"event": "NFL_PLAYER_LAYER_UNAVAILABLE", "error": repr(e)[:300]}))
+        return None, None
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--schedule")
     ap.add_argument("--out", default=str(ROOT / "exp_output" / "COMBO_SHADOW"))
     ap.add_argument("--now")
     ap.add_argument("--combos", help="JSON list of combo markets (offline replay); default pages Kalshi")
+    ap.add_argument("--player-cache", default=str(ROOT / "exp_output" / "NFL" / "passyds_cache"),
+                    help="nflverse player-week parquet cache for the player layer (W134.4); missing -> player legs stay unpriced")
+    ap.add_argument("--no-players", action="store_true", help="price game legs only (the W133.4 behaviour; used for the before/after)")
     ap.add_argument("--no-window", action="store_true", help="report mode: ignore the 24 h window and log unquoted combos too")
     a = ap.parse_args(argv)
     if not enabled():
@@ -228,15 +259,18 @@ def main(argv=None) -> int:
     if a.combos:
         allc = json.load(open(a.combos))
         seen.update(fetched=len(allc), pages=0, truncated=False)
-        combos = [m for m in allc if same_game(m)]
+        combos = [m for m in allc if eligible(m, now, slate.tip)]
     else:
-        combos = fetch_open_combos(keep=same_game, seen=seen)
+        combos = fetch_open_combos(keep=lambda m: eligible(m, now, slate.tip) is not None, seen=seen)
+    players, to_nfl = None, None
+    if not a.no_players:
+        players, to_nfl = load_players(a.player_cache)
 
     def game_for(suf):
         g = slate.games.get(suf)
         return (g["away"], g["home"]) if g else None
 
-    rows = build_rows(combos, slate.board, game_for, slate.tip, now, now.strftime("%Y%m%dT%H%M%SZ"))
+    rows = build_rows(combos, slate.board, game_for, slate.tip, now, now.strftime("%Y%m%dT%H%M%SZ"), players=players, to_nfl=to_nfl)
     cur, peak = tracemalloc.get_traced_memory()
     tracemalloc.stop()
     out = Path(a.out)

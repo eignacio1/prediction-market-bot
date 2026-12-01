@@ -1,0 +1,2 @@
+task = "d6_read"
+note = "W134.3: one read after #637 (layer 7 from the fill join)"
