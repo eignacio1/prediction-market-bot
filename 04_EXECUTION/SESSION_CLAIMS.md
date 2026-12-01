@@ -1480,3 +1480,4 @@
 | 2026-12-01T05:56:04Z | W136.3 | W136.3 NFL engine v3 challenger (weather+matchup inside draws), flag off. PURPOSE: DEPTH D1 NFL weather/matchup 0->1 once on, D3 +1 |
 | 2026-12-01T06:35:02Z | W136.1 | CLOSED — merge confirmed, HEAD (c166a89) is ancestor of origin/main — W136.1 archive splits: squash-merged to main as PR #653 (c166a89); session branch SHAs differ because of the squash |
 | 2026-12-01T06:01:58Z | W136.4 | W136.4 distance_to_optimum E1/E2/E3 from fill join + D6 STALE; PURPOSE: PROOF/EXECUTION - table computed, never hand-patched |
+| 2026-12-01T06:47:50Z | W136.2 | CLOSED — W136.2: point-in-time NHL skater and goalie archetypes (853 players, 1,814 records), H-DEPTH-PAM-8 pre-registered (1,073 games per leaf at 3c), router not wired (commit `ed938be`) |

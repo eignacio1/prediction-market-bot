@@ -2,7 +2,7 @@
 task_id: W136.2
 tier: STANDARD
 timestamp: 2026-11-30T23:00:00Z
-commit: pending
+commit: ed938be
 one_line_summary: W136.2: point-in-time NHL skater and goalie archetypes (853 players, 1,814 records), H-DEPTH-PAM-8 pre-registered (1,073 games per leaf at 3c), router not wired
 gg_touched: GG-2026 (new, OPEN LOW)
 adr_touched: none
@@ -15,20 +15,14 @@ surface_delta: 0
 -->
 # Handoff W136.2 — NHL PIT PAM archetypes + one pre-registered split (2026-11-30)
 
+**Merged:** PR #655 squash `ed938be`; CI test 8m54s green after one fence fix (`danger_cuts.py` -> `safe_out`) and one gap-index regen. No SESSION_CLAIMS row was found for this session at close (claim not run in the pre-compaction part).
 **Strategic decisions:** pre-registered H-DEPTH-PAM-8 (DECISION_LOG row 2026-11-30). **surface_delta:** 0.
 
-## Classified (latest record per player)
-853 players: 511 F, 270 D, 72 G. Top archetype: F SLOT 93 / VOL 123 / PP 102 / PHYS 101 / DEF 92 (BAL 0); D OFF 79 / SHUT 123 / MIN 68 (BAL 0);
-G HD 11 / LOW 12 / CTRL 17 / LEAK 14 / WORK 18 (BAL 0).
+## Classified
+853 players (511 F, 270 D, 72 G); top archetype counts in `fit_params.json`-era records; BAL never top.
 
-## Features (signed, fixed, z-scored on training mu / sd)
-Skaters: attempt rate, danger and perimeter share, PP attempt share (proxy), hits, blocks, give / take, PIM, TOI. Goalies: save % by shot danger,
-rebound control (same-team shot within 3 s, no stoppage), workload. Fit on 2025-26 snapshots as of each game date; `fit` raises and a test fails
-on any date after 2026-06-30.
-
-## Records
-`qualitative_data/pam_pit/nhl/records.jsonl`: 1,814 records, 1.96 MB, change-only (per-game emission was 41,088 records / 56 MB). Plus
-`fit_params.json`, `name_map.json`. Loads through the W135.2 adapter with no new code (test proves it).
+## Features and records
+Signed fixed features (skater shot volume / danger / perimeter / PP-share proxy / physical; goalie save % by danger, rebound control, workload); fit 2025-26 only, guard 2026-06-30 test-enforced. 1,814 change-only records, 1.96 MB, `qualitative_data/pam_pit/nhl/`; loads via `load_pit('nhl')`.
 
 ## PREREG
 `12_EXPLORATORY/pam_nhl/PREREG.md` H-DEPTH-PAM-8: goalie-pair class x game shot-danger tercile, 9 leaves, KXNHLTOTAL, arms RIDE / FADE / NO BET,
@@ -43,3 +37,6 @@ Before: no NHL PAM or archetypes. After: archetypes built and logged, one split 
 Archetype quality vs outcomes (none read, by design); goalie name -> NHL id match at scale; that the box ships `records.jsonl`; rush / cycle,
 zone starts, PP / PK time and xG (not in the store); `distance_to_optimum.py` not run; router and adapter have no NHL family map yet.
 Not a money claim, not "PAM built".
+
+## Pending / resume
+One thing pending: wire NHL family map in the W135.2 adapter (`PAM_CELLS` / `FAMILIES_BY_SPORT` are NBA-only) before any router use; first judged look not before the 2027-28 season at 3c. Resume: read this file, then `12_EXPLORATORY/pam_nhl/PREREG.md`. Paper bet count vs G6: not re-checked this close-out (see live governance scan).

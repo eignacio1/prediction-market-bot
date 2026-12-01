@@ -16,3 +16,9 @@ We made the two NBA game-night jobs lighter. On my test machine, one went from 9
 - The test is written down before any result: about 1,000 to 1,700 games per group, judged on 2026-27 data only.
 - Nothing changes in the depth score yet, as expected. The real player data and lineups still need to be wired on the box.
 - Still zero real money at risk.
+
+## W136.2 — NHL player profiles (2026-11-30)
+- Built point-in-time style profiles for 853 NHL skaters and goalies from free data, fit on last season only.
+- Registered one test: does the pair of starting goalies, with how dangerous the shots are, tell us when to ride, fade or skip NHL totals? Not judged until 2027-28 at the earliest; it needs about 1,073 games per bucket.
+- Nothing is wired to the router, no money, Kelly stays 0. Known holes (rush vs cycle, zone starts, power-play time) are logged as GG-2026.
+- Pillar: DEPTH (NHL PAM). Not "PAM built".
