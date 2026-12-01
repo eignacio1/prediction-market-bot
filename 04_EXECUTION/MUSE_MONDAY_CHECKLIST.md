@@ -35,3 +35,5 @@ Write ONE message covering every item that needs Muse to act. Then tell Earl wha
 - Count the scheduled runs per day by type (snap / queue / ticket) from Muse's own job list, and the read / write size of one run of each.
 - Last measured burn: the whole weekly budget in ~13 h (11-30 20:52 PT reset, out 12-01 ~10:00 PT) at ~200 runs/day. A week needs about 1/13 of that load.
 - Snapshots (perishable) first; backfill only from what is left; a throttle stops backfill before snapshots; Muse logs its burn daily in HEARTBEAT.
+
+- Next message: `04_EXECUTION/MUSE_MONDAY_2026-12-07_DRAFT.md` (budget plan, W78).
