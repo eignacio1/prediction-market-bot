@@ -247,10 +247,11 @@ def decide(client: Any, ticker: str, direction: str, mid_price: float, position_
     return Decision("SUBMIT", anchored, "book_anchored_best_bid", meta)
 
 
-def schedule_cancel(client: Any, order_id: str, position_id: str, ticker: str) -> Optional[threading.Timer]:
+def schedule_cancel(client: Any, order_id: str, position_id: str, ticker: str,
+                    cancel_after_s: Optional[float] = None) -> Optional[threading.Timer]:
     """R1. Durable pending record first (so sweep_overdue can finish the job after a restart),
     then an in-process timer. The timer is a daemon: it never keeps a process alive."""
-    n = _float_env(CANCEL_AFTER_ENV, DEFAULT_CANCEL_AFTER_S)
+    n = _float_env(CANCEL_AFTER_ENV, DEFAULT_CANCEL_AFTER_S) if cancel_after_s is None else float(cancel_after_s)  # W135.3: None = unchanged
     append_log({"event": "cancel_scheduled", "order_id": order_id, "position_id": position_id,
                 "ticker": ticker, "cancel_after_s": n, "due_ts": datetime.now(timezone.utc).timestamp() + n})
     t = threading.Timer(n, cancel_now, args=(client, order_id, position_id, ticker, "unfilled_after_N"))
