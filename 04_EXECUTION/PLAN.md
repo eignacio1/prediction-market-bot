@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-01T05:40:00Z (W135.4 — W135.4 lazy package exports cut NBA T3 runner peak (pregame 94->28, points 157->89 MB local); deployed, post-deploy memory unmeasured) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261201T0200Z_W135_4.md` for full session detail.
+**Last reviewed:** 2026-12-01T06:00:00Z (W136.3 — W136.3: NFL engine v3, a play-by-play simulation conditioned on forecast weather and matchup inside the draws; flag OFF; EXP-NFLD1-001 pre-registered) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261201T0600Z_W136_3.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

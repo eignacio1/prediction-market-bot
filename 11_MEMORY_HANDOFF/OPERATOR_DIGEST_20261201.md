@@ -16,3 +16,6 @@ We made the two NBA game-night jobs lighter. On my test machine, one went from 9
 - The test is written down before any result: about 1,000 to 1,700 games per group, judged on 2026-27 data only.
 - Nothing changes in the depth score yet, as expected. The real player data and lineups still need to be wired on the box.
 - Still zero real money at risk.
+
+## W136.3 — NFL game simulation that reacts to weather and matchup (switched OFF)
+We built a new NFL game simulator that plays each game out play by play. Wind, cold, rain and the offence-vs-defence matchup change how the plays go. Before, those factors could only sort bets into groups. It is switched off and places no orders. Nothing about money changed. The test is written down before any data exists. It needs about 595 games per group to judge, which cannot happen this season. The first honest look is the end of the 2027 season. It runs fine on a laptop (78 MB). Not yet connected to anything, so it logs no rows until we wire it and you turn it on.
