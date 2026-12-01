@@ -1467,3 +1467,4 @@
 | 2026-12-01T00:56:53Z | W134.2 | CLOSED — merge confirmed, HEAD (9d9cd00) is ancestor of origin/main — memory guardrails squash-merged to main (#638, #643) |
 | 2026-12-01T00:59:10Z | W134.6 | CLOSED — merge confirmed, HEAD (1431963) is ancestor of origin/main — sampler installed + live (#639/#640), verdict pending a full slate read; GG-2014 open, 0 of 5 installs filed |
 | 2026-12-01T01:06:15Z | W134.4 | MERGED: NO — branch `session/20261201T002133Z-w134-4-nfl-combo-legs` awaiting merge — W134.4: NFL combo shadow now prices player legs from the board's joint draw; priced 174 -> 2,847 of 87,938 live same-game combos (0.2% -> 3.2%); 4 yardage/TD stats failed the frozen 2025 gate and stay unpriced (commit `see PR`) |
+| 2026-12-01T01:14:24Z | W134.4 | CLOSED — merge confirmed, HEAD (864429c) is ancestor of origin/main — NFL combo shadow prices player legs (174 -> 2,847 of 87,938); 4 yardage stats gated off; not installed |
