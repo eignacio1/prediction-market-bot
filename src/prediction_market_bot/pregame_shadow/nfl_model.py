@@ -22,7 +22,8 @@ import math
 from pathlib import Path
 from typing import Optional
 
-from prediction_market_bot.c1_signal_ingestion.nfl_pregame_features import FEATURE_NAMES
+# W135.4 (GG-2014): FEATURE_NAMES is imported inside _lin, not here. nba_model imports _phi / canonical_sha from this module,
+# and the top-level import dragged pandas (~45 MB) into every NBA pregame cron runner that never touches an NFL feature.
 
 # Historical NFL tie rate is ~0.4%; a tie pays $0.50 per side on the Kalshi moneyline.
 
@@ -49,6 +50,7 @@ class NFLPregameModel:
         return cls(json.loads(Path(path).read_text()))
 
     def _lin(self, key: str, feats: dict[str, float]) -> float:
+        from prediction_market_bot.c1_signal_ingestion.nfl_pregame_features import FEATURE_NAMES
         m = self.a[key]
         z = [(feats[n] - mu) / sd for n, mu, sd in zip(FEATURE_NAMES, m["mean"], m["std"])]
         return m["intercept"] + sum(c * x for c, x in zip(m["coef"], z))
