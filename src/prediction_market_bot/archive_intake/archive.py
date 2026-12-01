@@ -12,7 +12,12 @@ import re
 from collections.abc import Iterator
 from pathlib import Path
 
-import pandas as pd
+# W135.4 (GG-2014): pandas is imported inside the three frame-returning methods, not here. nba_depth imports _read_jsonl from this
+# module on every NBA shadow row; a top-level pandas import put ~55 MB (pandas + pyarrow) in every NBA cron runner.
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 SPORT_DIRS = {"nba": "nba", "nhl": "nhl", "nfl": "nfl", "mlb": "mlb"}
 KEEP = (
@@ -73,6 +78,7 @@ class Archive:
     def split_frame(self, sport: str, family: str | None = None, season: int | None = None,
                     contains: str | None = None) -> pd.DataFrame:
         """Claims for a sport as one frame, filtered by table family / season (2025 = 2025-26)."""
+        import pandas as pd
         rows = []
         for p in self.split_files(sport):
             for r in _read_jsonl(p):
@@ -97,6 +103,7 @@ class Archive:
 
     def families(self, sport: str) -> pd.DataFrame:
         """Table families present for a sport: row counts, seasons, files."""
+        import pandas as pd
         df = self.split_frame(sport)
         if df.empty:
             return df
@@ -105,6 +112,7 @@ class Archive:
 
     def snapshots(self, sport: str, kind: str) -> pd.DataFrame:
         """Game-day snapshot records (NBA lineups/refs, NHL goalies/refs), one row per game per file."""
+        import pandas as pd
         rows = []
         for p in self.snapshot_files(sport, kind):
             for r in _read_jsonl(p):
