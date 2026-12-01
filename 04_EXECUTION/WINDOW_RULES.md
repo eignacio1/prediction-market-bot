@@ -68,7 +68,8 @@ new rule replaces or merges with an old one.
 17. **Push back.** If the plan he asks for is weaker than an alternative, say so once, with the reason, then do what he decides
     (W4, W12).
 18. **His examples are illustrations, not specs** (W16, W29). **His stated doctrine goes into DOCTRINE.md the same turn**
-    (Hard Rule 16).
+    (Hard Rule 16). **Cite doctrine to him only from DOCTRINE.md, with its date;** a line found only in CLAUDE.md or older files is put
+    to him as a question, never as "your doctrine" (W75).
 
 ## E. Doctrine the window enforces in every block
 

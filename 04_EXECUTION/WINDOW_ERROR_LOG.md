@@ -371,3 +371,13 @@ five days, until the operator asked. **Cost:** ~70 waves of assets built side by
 a third time. **Caught by:** the operator. **Pattern:** FOREST / REPEAT. **Rule (WINDOW_RULES 25):** every wave carries one connector
 block that wires one asset into the tree, measured by D6 and by available splits, until the asset registry shows every asset reaching a
 tree. A forest directive is answered with wiring, never only with a report.
+
+### W75 — 2026-11-30 16:43 PT · SW-10 · quoted a stale day-1 line to the operator as "your doctrine"
+
+**What:** told the operator "Your doctrine says hundreds to about 1,000 evaluations per game" from CLAUDE.md's scale section and Hard Rule 9,
+without checking DOCTRINE.md (which wins, and doesn't contain it) or asking whether it still held. The operator: "that was a doctrine that was
+made on day 1 lol it's clearly stale". The 11-11 lean rewrite of CLAUDE.md and every "doctrine stack" review since kept the line. **Cost:**
+an alarming finding built on a stale rule; the operator's trust. **Caught by:** the operator. **Pattern:** UNVERIFIED / DOCTRINE. **Rule
+(WINDOW_RULES 18):** a rule cited to the operator as doctrine is quoted from DOCTRINE.md with its date. A line that exists only in CLAUDE.md
+or older files is "CLAUDE.md says (dated X), not in DOCTRINE", and is put to him as a question, not as his view.
+

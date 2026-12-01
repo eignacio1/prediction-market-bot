@@ -1,6 +1,6 @@
 # DOCTRINE — the binding strategy, in one place
 
-**Last reviewed:** 2026-11-28 (SW-10, Wave 133 close; operator spend rule added to §8) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+**Last reviewed:** 2026-11-30 (SW-10; day-1 throughput target retired, §8) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
 Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
 
 *Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
@@ -87,6 +87,11 @@ only the test closes).
 spent into this project AND WE AREN'T EVEN CLOSE TO WHAT I'D LIKE YET???? When I see multiple cells green I'll give the project
 as much money as it fucking likes - right now absolutely not." $0 on infrastructure until multiple cells are green; capacity
 problems (the 1 GB box, GG-2014) are solved in code.
+
+**Retired: the day-1 throughput target (operator, 2026-11-30 16:44 PT):** "that was a doctrine that was made on day 1 lol it's clearly stale". "Design for hundreds to ~1,000 evaluations per
+game, routed per bet" is no longer doctrine and nothing is built or judged against it. It was removed from CLAUDE.md, ARCHITECTURE_OVERVIEW.md,
+EXECUTION_BANDS.md and code comments the same turn. ADRs 0022 / 0023 / 0025 / 0026 / 0034 cite it in their June rationale; they are immutable
+history, and their capital-sizing rules are inert under kelly 0. They are re-derived at G6 without it.
 
 ## Doctrine stack — every file below carries a "Last reviewed" line and defers to this file
 | File | What it holds | Last reviewed |

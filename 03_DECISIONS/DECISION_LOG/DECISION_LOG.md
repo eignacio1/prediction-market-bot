@@ -3794,3 +3794,5 @@ nhl_inplay_install, data_offload_install (this also accepts MoneyPuck's terms), 
 
 | 2026-11-29 | SW-10 | Operator approved (2026-11-28 23:21 PT, "Sure if it's helpful") merging the window's 73 error-log lessons into one rules file, `04_EXECUTION/WINDOW_RULES.md`, and re-attaching push access for the strategic window. Operator 23:17 PT, verbatim: "no point of having anything in the wave block if its time dependent" - waves hold only blocks runnable the moment they are pasted (WINDOW_RULES 6, W73). |
 
+| 2026-11-30 | SW-10 | Operator, verbatim (16:44 PT): that was a doctrine that was made on day 1 lol it's clearly stale ... "This could be a DISASTROUS FINDING WHERE IS THE INFECTED?????" The "hundreds to ~1,000 evaluations per game" throughput doctrine is retired. Found in CLAUDE.md (scale section + Hard Rule 9), ARCHITECTURE_OVERVIEW.md, EXECUTION_BANDS.md, comments in run_t4_live.py / run_t4_mlb_live.py / semantic_contracts.py; no live numeric threshold computed from it. Removed the same turn; DOCTRINE §8 records the retirement. ADRs 0022/0023/0025/0026/0034 keep it as June rationale (immutable; their sizing is inert under kelly 0). |
+

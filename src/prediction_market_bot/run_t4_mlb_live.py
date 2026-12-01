@@ -41,7 +41,7 @@ Portfolio isolation (ADR-0013/ADR-0023):
   Isolated to paper_portfolio_mlb_t4.json. T1 bankroll untouched.
   Budget: pool × T4_BAND_WEIGHT=0.27 (ADR-0023).
 
-~1,000 evaluations per game expected (CLAUDE.md Hard Rule 9).
+Historical note: written to a ~1,000-evaluations-per-game target, retired 2026-11-30 as stale (DOCTRINE §8).
 
 Security (NFR-05):
   BOT_ENV=paper + BOT_C4_ACTIVE=true checked at startup.
