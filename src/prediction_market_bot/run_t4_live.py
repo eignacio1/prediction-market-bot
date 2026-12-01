@@ -267,7 +267,7 @@ SESSION_ID_PREFIX = "T4"
 # T4 Band Budget — ADR-0013 / ADR-0023
 # ---------------------------------------------------------------------------
 # T4 operates on a per-game capital allocation, not the full portfolio bankroll.
-# Without this, the high-throughput T4 band (~1000 evaluations/game) exhausts
+# Without this, the high-throughput T4 band (many evaluations/game) exhausts
 # capital after ~60 bets, leaving 940+ opportunities unfunded.
 #
 # Architecture: T4 RiskEngine receives t4_band_budget as its 'bankroll'.

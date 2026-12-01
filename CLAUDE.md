@@ -111,8 +111,8 @@ feeds, governance, dashboards) is necessary and is not a pillar; two consecutive
   interface ("deep mapping of sports-eyes to cells").
 - **Horizon (ADR-0068):** tree depth is governed by decision horizon — the longer the horizon, the deeper the tree; a shallow tree must be
   paid for in measured speed. Pre-game first, then carry the granularity inward.
-- **Throughput:** design for hundreds to ~1,000 evaluations per game, routed per bet, capital-ceiling agnostic; kill switches per band and
-  system-wide, independent. Anything that only works for a handful of bets per night is architecturally wrong.
+- **Throughput target RETIRED (operator 2026-11-30 16:44 PT: "that was a doctrine that was made on day 1 lol it's clearly stale").** There is no evaluations-per-game target; volume follows the
+  arms and leaves the trees route (DOCTRINE). Kill switches per band and system-wide, independent, stay (Hard Rule 6).
 
 When the operator asks for the vision, the scale or the bar, read it back in his words (`/vision`). Never compress his words into a slogan.
 
@@ -214,7 +214,8 @@ re-verified against that day's logs — skipping it once lost a betting day irre
 6. The kill switch halts every component within 60 seconds (NFR-03).
 7. Every strategic decision goes into DECISION_LOG.md immediately, verbatim where it is the operator's.
 8. At ~60% context: stop, run `/session-end` (budget ≤10% context, ≤10 min; append-only to DECISION_LOG — read that file's budget section).
-9. Design for hundreds of evaluations per game, routed per bet; bands are computed by the model, not pre-decided thresholds.
+9. Bands are computed by the model, not pre-decided thresholds. (The day-1 "hundreds of evaluations per game" target was retired 2026-11-30
+   as stale; see DOCTRINE §8. Whether this band clause still fits ADR-0068's horizon bands is open: the operator's call.)
 10. Concurrent sessions isolate in worktrees, claim atomically, re-read shared files before writing, and never run blanket git ops.
 11. One session, one deliverable, declared at claim. A defect outside scope gets a GG / T number and nothing else; if a task is bigger than
     one session, say so and propose the split.
