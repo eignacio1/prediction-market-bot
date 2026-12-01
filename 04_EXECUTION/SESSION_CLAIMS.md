@@ -1479,3 +1479,4 @@
 | 2026-12-01T05:55:52Z | W136.1 | W136.1 vendor Muse archive tables at pinned SHA, offer as NBA candidate splits flag OFF. PURPOSE: D5(b) NBA qualitative factor applied |
 | 2026-12-01T05:56:04Z | W136.3 | W136.3 NFL engine v3 challenger (weather+matchup inside draws), flag off. PURPOSE: DEPTH D1 NFL weather/matchup 0->1 once on, D3 +1 |
 | 2026-12-01T06:15:28Z | W136.3 | MERGED: NO — branch `session/20261201T055518Z-w136-3-nfl-v3` awaiting merge — W136.3: NFL engine v3, a play-by-play simulation conditioned on forecast weather and matchup inside the draws; flag OFF; EXP-NFLD1-001 pre-registered (commit `see PR`) |
+| 2026-12-01T06:35:02Z | W136.1 | CLOSED — merge confirmed, HEAD (c166a89) is ancestor of origin/main — W136.1 archive splits: squash-merged to main as PR #653 (c166a89); session branch SHAs differ because of the squash |
