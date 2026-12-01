@@ -108,34 +108,110 @@ def test_d3_on_this_repo_counts_exp041():
     assert any("EXP041" in f for f in r["files"])
 
 
-def _book(tmp_path, key, closed, sidecar):
-    pf, sc = d.BOOKS[key]
-    (tmp_path / "logs").mkdir(exist_ok=True)
-    (tmp_path / pf).write_text(json.dumps({"closed_positions": closed}))
-    (tmp_path / sc).write_text("\n".join(json.dumps(r) for r in sidecar))
+# ---- W136.4: E1 / E2 / E3 from the complete fill join (newest box fill_join_read result), STALE after 7 days ----
+from datetime import datetime, timezone  # noqa: E402
+
+NOW = datetime(2026, 12, 1, 6, 0, tzinfo=timezone.utc)
+
+FJ_BODY = """fill join 2026-11-28T23:53:32Z  epoch 2026-11-06T01:03:42Z  post-epoch all sides (pre-epoch YES-only is not joined here)
+orders joined 3715 (placed pre-epoch, not joined: 0)
+venue fills pulled 49637 in 50 pages complete=True; settlements 10169 complete=True
+OLDEST FILL RETURNED 2026-05-19T01:09:00Z  newest 2026-11-28T19:27:19Z  newer-than-epoch=False  orders before that horizon (unresolvable) 0
+market results: {'from_settlements': 279, 'market_gets': 3182, 'market_get_failed': 0}
+
+ALL        all                                placed  3715 unres    0 filled  258 (full 253/part 5) rate +0.069 n3715 | settled 253 E2 +0.085/+0.075 (n706.0) | E3 win fills +0.545 n253 vs non-fills +0.479 n3362
+NBA                                placed  2998 unres    0 filled  239 (full 234/part 5) rate +0.080 n2998 | settled 234 E2 +0.089/+0.079 (n674.0) | E3 win fills +0.534 n234 vs non-fills +0.436 n2696
+NHL                                placed   654 unres    0 filled    3 (full 3/part 0) rate +0.005 n654 | settled 3 E2 -0.223/-0.239 (n6.0) | E3 win fills +0.333 n3 vs non-fills +0.651 n619
+
+TOP 10 BOOKS (sport/family/arm/side) by placed; E2 = before/after fees per filled contract
+NBA/spread/FADE/yes                placed   393 unres    0 filled   38 (full 34/part 4) rate +0.097 n393 | settled 38 E2 +0.102/+0.095 (n215.0) | E3 win fills +0.210 n38 vs non-fills +0.144 n354
+NHL/total/RIDE/yes                 placed   200 unres    0 filled    0 (full 0/part 0) rate +0.000 n200 | settled 0 E2 -/- (n0.0) | E3 win fills - n0 vs non-fills +0.900 n190
+books total 51"""
 
 
-def _pos(i, outcome, pnl, tk):
-    return {"position_id": f"p{i}", "outcome": outcome, "pnl": pnl, "kalshi_ticker": tk, "band": "T4M-PROJ"}
+def _fj_md(ran="2026-11-28T23:57:21Z", exit_code=0, body=FJ_BODY):
+    return (f"# Box task `fill_join_read` - x\n\n- ran: {ran} on root@box:/opt/x\n- exit code: {exit_code}\n- command: `fill_join_read.py`\n\n```\n"
+            + body + "\n```\n")
 
 
-def test_execution_from_fixture_sidecars(tmp_path):
-    closed = [_pos(1, "LOSS", -2.0, "KX-G1-A"), _pos(2, "WIN", 1.0, "KX-G2-A"), _pos(3, "LOSS", -2.0, "KX-G3-A"),
-              _pos(4, "WIN", 1.0, "KX-G4-A"), _pos(5, "WIN", 1.0, "KX-G5-A")]
-    side = [{"position_id": "p1", "fill_class": "CONFIRMED_FILLED"}, {"position_id": "p3", "fill_class": "CONFIRMED_FILLED"},
-            {"position_id": "p2", "fill_class": "CONFIRMED_NOT_FILLED"}, {"position_id": "p4", "fill_class": "CONFIRMED_NOT_FILLED"},
-            {"position_id": "p5", "fill_class": "UNVERIFIABLE"}]
-    _book(tmp_path, "t4_mlb", closed, side)
-    m = by_id(d.execution(tmp_path))
-    assert "t4_mlb: 2 / 5 = 40.0%" in m["E1"]["value"]
-    assert "-2.00" in m["E2"]["value"] and "n=2" in m["E2"]["value"]
-    assert "fills 0.0% (n=2) vs non-fills 100.0% (n=2)" in m["E3"]["value"]
-    assert any("t1_mlb" in x for x in m["E1"]["unavailable"])      # absent book reported, never guessed
+def _fj_repo(tmp_path, **kw):
+    res = tmp_path / d.BOX_D6_DIR
+    res.mkdir(parents=True, exist_ok=True)
+    (res / "20261128T235303Z_fill_join_read.md").write_text(_fj_md(**kw))
+    return tmp_path
+
+
+def test_parse_fill_join_reads_all_sports_and_books():
+    r = d.parse_fill_join(_fj_md())
+    assert r["ran"] == "2026-11-28T23:57:21Z" and r["joined"] == 3715 and r["books_total"] == 51
+    assert (r["all"]["placed"], r["all"]["filled"], r["all"]["fill_rate"]) == (3715, 258, 0.069)
+    assert set(r["sports"]) == {"NBA", "NHL"} and r["sports"]["NHL"]["E2_after_fees"] == -0.239
+    assert [b["book"] for b in r["books"]] == ["NBA/spread/FADE/yes", "NHL/total/RIDE/yes"]
+    assert r["books"][1]["E2_before_fees"] is None and r["books"][1]["E3_win_fills"] is None and r["books"][1]["E3_n_fills"] == 0
+    assert r["fills_complete"] is True and r["settlements_complete"] is True
+
+
+def test_parse_fill_join_rejects_failed_error_or_foreign_files():
+    assert d.parse_fill_join(_fj_md(exit_code=1)) is None
+    assert d.parse_fill_join(_fj_md(body="fill_join_read: demo client refused")) is None
+    assert d.parse_fill_join(_fj_md(body=FJ_BODY.split("ALL ")[0])) is None          # cut before the ALL line
+    assert d.parse_fill_join("# Box task `x`\n- ran: 2026-11-28T23:57:21Z\n- exit code: 0\n```\nhello\n```\n") is None
+
+
+def test_execution_reads_fill_join_per_sport_and_book(tmp_path):
+    m = by_id(d.execution(_fj_repo(tmp_path), now=NOW))
+    assert m["E1"]["value"].startswith("ALL: 258 / 3715 filled = 6.9% (n=3715, 0 unresolved) · NBA: 239 / 2998 filled = 8.0%")
+    assert "NHL: $-0.223 before / $-0.239 after fees per filled contract (n=6 contracts, 3 settled orders)" in m["E2"]["value"]
+    assert "ALL: fills 54.5% (n=253) vs non-fills 47.9% (n=3362)" in m["E3"]["value"]
+    for k in ("E1", "E2", "E3"):
+        assert m[k]["source"].endswith("20261128T235303Z_fill_join_read.md") and m[k]["as_of"] == "2026-11-28T23:57:21Z"
+        assert not m[k]["value"].startswith("STALE") and len(m[k]["books"]) == 2
+    assert any(x.startswith("book NBA/spread/FADE/yes: 38 / 393 filled") for x in m["E1"]["books_detail"])
+    assert m["E1"]["books_detail"][-1].startswith("... 41 more books")
+
+
+def test_execution_stale_after_seven_days(tmp_path):
+    repo = _fj_repo(tmp_path)
+    fresh = by_id(d.execution(repo, now=datetime(2026, 12, 5, 23, 57, tzinfo=timezone.utc)))   # 7 d old: not stale
+    stale = by_id(d.execution(repo, now=datetime(2026, 12, 6, 23, 58, tzinfo=timezone.utc)))   # 8 d old
+    assert not fresh["E1"]["value"].startswith("STALE")
+    for k in ("E1", "E2", "E3"):
+        assert stale[k]["value"].startswith("STALE (source ran 2026-11-28T23:57:21Z, 8 d old > 7 d) - ALL:") and stale[k]["stale"]
+
+
+def test_execution_flags_incomplete_join_and_unresolvable(tmp_path):
+    body = FJ_BODY.replace("complete=True; settlements 10169 complete=True", "complete=False; settlements 10169 complete=True") \
+                  .replace("unresolvable) 0", "unresolvable) 12")
+    m = by_id(d.execution(_fj_repo(tmp_path, body=body), now=NOW))
+    assert "INCOMPLETE JOIN" in m["E1"]["value"] and "12 orders predate the venue's fill horizon" in m["E1"]["value"]
+
+
+def test_execution_takes_newest_ran_not_newest_name(tmp_path):
+    repo = _fj_repo(tmp_path)
+    (repo / d.BOX_D6_DIR / "20261130T000000Z_zzz_fill_join_read.md").write_text(_fj_md(ran="2026-11-20T00:00:00Z"))
+    (repo / d.BOX_D6_DIR / "20261130T010000Z_fill_join_read.md").write_text(_fj_md(ran="2026-11-30T01:00:00Z", exit_code=2))
+    m = by_id(d.execution(repo, now=NOW))
+    assert m["E1"]["as_of"] == "2026-11-28T23:57:21Z"
 
 
 def test_execution_missing_everything_is_unavailable(tmp_path):
-    m = by_id(d.execution(tmp_path))
-    assert all(m[k]["status"] == "UNAVAILABLE" and m[k]["reason"] for k in ("E1", "E2", "E3"))
+    m = by_id(d.execution(tmp_path, now=NOW))
+    assert all(m[k]["status"] == "UNAVAILABLE" and "fill_join_read" in m[k]["reason"] for k in ("E1", "E2", "E3"))
+
+
+def test_render_prints_book_lines_and_stale(tmp_path):
+    repo = _fj_repo(tmp_path)
+    out = d.render({"generated": "x", "measures": d.execution(repo, now=datetime(2026, 12, 20, tzinfo=timezone.utc))})
+    assert "STALE (source ran" in out and "      book NBA/spread/FADE/yes: " in out and "as of 2026-11-28T23:57:21Z" in out
+
+
+def test_real_box_result_in_repo_parses():
+    """The committed real box output (not a fixture) must parse - guards the render format against drifting from this reader."""
+    box = d.newest_box_result(d.REPO, d.FILL_JOIN_GLOB, d.parse_fill_join)
+    assert box is not None, "no committed fill_join_read result parses"
+    r = box[1]
+    assert r["all"]["placed"] > 0 and r["sports"] and r["books"]
+    assert sum(s["placed"] for s in r["sports"].values()) == r["all"]["placed"]
 
 
 def test_proof_unavailable_without_engine(tmp_path):
@@ -325,7 +401,7 @@ def test_d6_headline_is_box_number_with_static_labelled(tmp_path):
     res = tmp_path / d.BOX_D6_DIR
     res.mkdir(parents=True)
     (res / "20261125T0500Z_d6_read.md").write_text(_box_d6_md("2026-11-25T04:34:57Z", 18, 129))
-    (m,) = d.d6(tmp_path)
+    (m,) = d.d6(tmp_path, now=datetime(2026, 11, 27, tzinfo=timezone.utc))
     assert m["id"] == "D6" and m["value"].startswith("18 / 129 cells wired (box d6_read ran 2026-11-25T04:34:57Z")
     assert "repo-static" in m["value"] and "NOT the D6 number" in m["value"]
     assert m["source"].endswith("d6_read.md") and m["as_of"] == "2026-11-25T04:34:57Z"
@@ -334,3 +410,11 @@ def test_d6_headline_is_box_number_with_static_labelled(tmp_path):
 def test_d6_without_box_read_says_static_only(tmp_path):
     (m,) = d.d6(tmp_path)
     assert m["value"].startswith("NO BOX READ - repo-static only")
+
+
+def test_d6_stale_after_seven_days(tmp_path):
+    res = tmp_path / d.BOX_D6_DIR
+    res.mkdir(parents=True)
+    (res / "20261125T0500Z_d6_read.md").write_text(_box_d6_md("2026-11-25T04:34:57Z", 18, 129))
+    (m,) = d.d6(tmp_path, now=datetime(2026, 12, 4, tzinfo=timezone.utc))
+    assert m["value"].startswith("STALE (source ran 2026-11-25T04:34:57Z, 8 d old > 7 d) - 18 / 129 cells wired")

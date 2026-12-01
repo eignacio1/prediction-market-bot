@@ -1,0 +1,26 @@
+{
+ "sd_ceiling": 0.5,
+ "alpha": 0.05,
+ "power": 0.8,
+ "rows_per_game": 4.0,
+ "icc": 0.5,
+ "leaves": 9,
+ "games_per_regular_season": 1312,
+ "per_leaf": {
+  "0.02": {
+   "games_per_leaf": 2415,
+   "games_all_leaves": 21736,
+   "seasons_if_games_spread_evenly": 16.6
+  },
+  "0.03": {
+   "games_per_leaf": 1073,
+   "games_all_leaves": 9660,
+   "seasons_if_games_spread_evenly": 7.4
+  },
+  "0.05": {
+   "games_per_leaf": 386,
+   "games_all_leaves": 3478,
+   "seasons_if_games_spread_evenly": 2.7
+  }
+ }
+}

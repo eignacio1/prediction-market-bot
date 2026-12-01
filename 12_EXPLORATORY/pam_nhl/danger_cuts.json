@@ -1,0 +1,11 @@
+{
+ "hypothesis": "H-DEPTH-PAM-8",
+ "pairs": 496,
+ "profile_date": "2026-06-01",
+ "team_mix_max": 0.5695,
+ "team_mix_min": 0.4352,
+ "teams": 32,
+ "tercile_high_cut": 0.511,
+ "tercile_low_cut": 0.4946,
+ "unit": "mean of the two teams' danger mix"
+}

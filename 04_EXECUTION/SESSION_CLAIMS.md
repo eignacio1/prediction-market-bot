@@ -1479,4 +1479,10 @@
 | 2026-12-01T05:55:14Z | TBD | W136.2 NHL PIT PAM archetypes + 1 prereg split. PURPOSE: D5(b) NHL PAM classified, schema-loadable |
 | 2026-12-01T05:55:52Z | W136.1 | W136.1 vendor Muse archive tables at pinned SHA, offer as NBA candidate splits flag OFF. PURPOSE: D5(b) NBA qualitative factor applied |
 | 2026-12-01T05:56:04Z | W136.3 | W136.3 NFL engine v3 challenger (weather+matchup inside draws), flag off. PURPOSE: DEPTH D1 NFL weather/matchup 0->1 once on, D3 +1 |
+| 2026-12-01T06:15:28Z | W136.3 | MERGED: NO — branch `session/20261201T055518Z-w136-3-nfl-v3` awaiting merge — W136.3: NFL engine v3, a play-by-play simulation conditioned on forecast weather and matchup inside the draws; flag OFF; EXP-NFLD1-001 pre-registered (commit `see PR`) |
 | 2026-12-01T06:35:02Z | W136.1 | CLOSED — merge confirmed, HEAD (c166a89) is ancestor of origin/main — W136.1 archive splits: squash-merged to main as PR #653 (c166a89); session branch SHAs differ because of the squash |
+| 2026-12-01T06:01:58Z | W136.4 | W136.4 distance_to_optimum E1/E2/E3 from fill join + D6 STALE; PURPOSE: PROOF/EXECUTION - table computed, never hand-patched |
+| 2026-12-01T06:47:50Z | W136.2 | CLOSED — W136.2: point-in-time NHL skater and goalie archetypes (853 players, 1,814 records), H-DEPTH-PAM-8 pre-registered (1,073 games per leaf at 3c), router not wired (commit `ed938be`) |
+| 2026-12-01T06:49:30Z | W136.4 | CLOSED — W136.4: distance_to_optimum E1/E2/E3 now read the box fill_join_read result per sport and per book; D6 and E rows print STALE after 7 days (PR #652 merged) (commit `3a7840c`) |
+| 2026-12-01T06:49:53Z | W136.4 | CLOSED — merge confirmed, HEAD (e68d8fe) is ancestor of origin/main — E1/E2/E3 from the fill join, STALE after 7 d (PR #652 merged) |
+| 2026-12-01T06:50:18Z | W136.3 | CLOSED — merge confirmed, HEAD (354d43e) is ancestor of origin/main — NFL v3 play-level challenger (PM_NFL_ENGINE_V3 off), PREREG EXP-NFLD1-001, merged PR #654 (squash) |

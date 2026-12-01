@@ -7,6 +7,10 @@ drift from the data. Every value carries its source path and as-of timestamp. A 
 prints UNAVAILABLE with the reason -- never a guess. D1 is checked against a declared manifest
 (scripts/distance_to_optimum_d1_manifest.json); any mismatch is an ERROR, not a warning.
 
+W136.4: E1/E2/E3 read ONE source, the newest successful box fill_join_read result (every post-epoch demo arm order joined to the
+venue's fills and settlements), per sport and per book; D6 reads the newest box d6_read result. A row whose source ran more than
+STALE_DAYS (7) ago prints "STALE (source ran <ran>, N d old > 7 d) - " at the front of its value. No second definition of either.
+
 Alarm-only: exit code is 0 unless --strict is passed (then 1 if any measure is ERROR).
 Usage: python3 scripts/distance_to_optimum.py [--repo PATH] [--json]
 """
@@ -33,8 +37,6 @@ LOGGING = {"active", "shadow"}
 # so B1/B2/B3 count them as logging. A ruled-out cell whose cron is actually stopped must be moved out of this set by a
 # dated edit; the silent-arms probe (Hard Rule 14) is the check that a ruled-out arm is still writing.
 RULED_OUT_STATUS = "ruled_out"
-BOOKS = {"t4_mlb": ("logs/paper_portfolio_mlb_t4.json", "logs/t4_mlb_fill_status.jsonl"),
-         "t1_mlb": ("logs/paper_portfolio_mlb.json", "logs/t1_mlb_fill_status.jsonl")}
 BANDS5 = ("T1", "T2", "T3", "T4", "T5")
 
 
@@ -313,56 +315,150 @@ def d5(repo: Path) -> list[dict]:
     return out
 
 
-# --------------------------------------------------------------------------- EXECUTION
-def _load_book(repo: Path, key: str):
-    pf, sc = BOOKS[key]
-    pp, sp = repo / pf, repo / sc
-    if not pp.exists():
-        return None, f"{pf} not present"
-    if not sp.exists():
-        return None, f"{sc} not present"
-    sys.path.insert(0, str(repo / "src"))
-    from prediction_market_bot import t4_fill_status as tfs
-    closed = [p for p in json.loads(pp.read_text()).get("closed_positions", []) if p.get("position_id")]
-    status = tfs.load_fill_status(sp)
-    return (closed, status, tfs, max(pp.stat().st_mtime, sp.stat().st_mtime)), None
+# --------------------------------------------------------------------------- EXECUTION (W136.4: the complete fill join)
+BOX_D6_DIR = "04_EXECUTION/BOX_TASKS/results"   # every box task result (d6_read, fill_join_read) lands here
+STALE_DAYS = 7          # a row whose source ran more than this long ago prints STALE in its value
+FILL_JOIN_GLOB = "*_fill_join_read.md"
+BOOK_TOP = 10           # books printed per measure in the text table; --json carries every book the result file lists
+_RAN_RE = re.compile(r"^- ran: (\S+)", re.M)
+_EXIT_RE = re.compile(r"^- exit code: (\d+)", re.M)
+_N = r"[+-]?\d+(?:\.\d+)?|-"
+_FJ_LINE_RE = re.compile(
+    r"^(?:ALL\s+)?(?P<name>\S+)\s+placed\s+(?P<placed>\d+)\s+unres\s+(?P<unres>\d+)\s+filled\s+(?P<filled>\d+)\s+"
+    r"\(full\s+(?P<full>\d+)/part\s+(?P<part>\d+)\)\s+rate\s+(?P<rate>" + _N + r")\s+n(?P<rate_n>\d+)\s+\|\s+"
+    r"settled\s+(?P<settled>\d+)\s+E2\s+(?P<e2b>" + _N + r")/(?P<e2a>" + _N + r")\s+\(n(?P<e2n>[\d.]+)\)\s+\|\s+"
+    r"E3 win fills\s+(?P<w_f>" + _N + r")\s+n(?P<n_f>\d+)\s+vs non-fills\s+(?P<w_n>" + _N + r")\s+n(?P<n_n>\d+)\s*$")
+_FJ_HEAD_RE = re.compile(r"^fill join (\S+)\s+epoch (\S+)", re.M)
+_FJ_PULL_RE = re.compile(r"venue fills pulled (\d+) in (\d+) pages complete=(\w+).*?settlements (\d+) complete=(\w+)", re.S)
+_FJ_JOINED_RE = re.compile(r"orders joined (\d+)")
+_FJ_BOOKS_RE = re.compile(r"^books total (\d+)", re.M)
+_FJ_UNRES_RE = re.compile(r"orders before that horizon \(unresolvable\) (\d+)")
 
 
-def execution(repo: Path) -> list[dict]:
-    e1, e2, e3 = [], [], []
-    for key in BOOKS:
-        src = f"{BOOKS[key][0]} + {BOOKS[key][1]}"
-        loaded, why = _load_book(repo, key)
-        if loaded is None:
-            for lst, mid in ((e1, "E1"), (e2, "E2"), (e3, "E3")):
-                lst.append((key, m_na(mid, why, src)))
+def _f(v: str) -> Optional[float]:
+    return None if v == "-" else float(v)
+
+
+def parse_fill_join(text: str) -> Optional[dict]:
+    """Parse one box result file of fill_join_read (results/<stem>_fill_join_read.md; the script's render text). Returns
+    {ran, read_utc, epoch, all, sports{}, books[], joined, fills_complete, settlements_complete, books_total, unresolvable}
+    or None for anything that is not a complete, successful read (exit != 0, no ran line, no header, no ALL line)."""
+    ran, ex = _RAN_RE.search(text), _EXIT_RE.search(text)
+    if not ran or not ex or ex.group(1) != "0":
+        return None
+    try:
+        datetime.strptime(ran.group(1), "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return None
+    head = _FJ_HEAD_RE.search(text)
+    if not head:
+        return None
+    sports: dict[str, dict] = {}
+    books: list[dict] = []
+    allrow: Optional[dict] = None
+    in_books = False
+    for line in text.splitlines():
+        if line.startswith("TOP ") and "BOOKS" in line:
+            in_books = True
             continue
-        closed, status, tfs, mt = loaded
-        as_of = _iso(mt)
-        filled = sum(1 for p in closed if tfs.is_confirmed_filled(p, status))
-        rep = tfs.book_fill_report(closed, status)
-        f, nf = rep["filled"], rep["not_filled"]
-        e1.append((key, m_ok("E1", f"{filled} / {len(closed)} = {100*filled/len(closed):.1f}%" if closed else "0 / 0", src, as_of)))
-        if f["n"]:
-            ci = f["pnl_per_bet_ci95_game_clustered"]
-            e2.append((key, m_ok("E2", f"${f['pnl_per_bet']:+.2f} (n={f['n']}, {f['games']} games, 95% CI "
-                                       f"{'[%.2f, %.2f]' % ci if ci else 'n/a'}; ledger-priced, not fill-priced)", src, as_of)))
+        m = _FJ_LINE_RE.match(line)
+        if not m:
+            continue
+        g = m.groupdict()
+        row = {"placed": int(g["placed"]), "unresolved": int(g["unres"]), "filled": int(g["filled"]),
+               "filled_full": int(g["full"]), "filled_partial": int(g["part"]), "fill_rate": _f(g["rate"]),
+               "fill_rate_n": int(g["rate_n"]), "settled": int(g["settled"]), "E2_before_fees": _f(g["e2b"]),
+               "E2_after_fees": _f(g["e2a"]), "E2_contracts": float(g["e2n"]), "E3_win_fills": _f(g["w_f"]),
+               "E3_n_fills": int(g["n_f"]), "E3_win_nonfills": _f(g["w_n"]), "E3_n_nonfills": int(g["n_n"])}
+        if line.startswith("ALL"):
+            allrow = row
+        elif in_books:
+            books.append({"book": g["name"], **row})
         else:
-            e2.append((key, m_na("E2", "no CONFIRMED_FILLED settled rows", src)))
-        if f["n"] and nf["n"]:
-            e3.append((key, m_ok("E3", f"fills {100*f['win_rate']:.1f}% (n={f['n']}) vs non-fills {100*nf['win_rate']:.1f}% (n={nf['n']})", src, as_of)))
-        else:
-            e3.append((key, m_na("E3", f"need both classes settled (filled n={f['n']}, not-filled n={nf['n']})", src)))
+            sports[g["name"]] = row
+    if allrow is None:
+        return None
+    pull, joined, nb, un = (_FJ_PULL_RE.search(text), _FJ_JOINED_RE.search(text), _FJ_BOOKS_RE.search(text),
+                            _FJ_UNRES_RE.search(text))
+    return {"ran": ran.group(1), "read_utc": head.group(1), "epoch": head.group(2), "all": allrow, "sports": sports, "books": books,
+            "joined": int(joined.group(1)) if joined else None,
+            "fills_complete": (pull.group(3) == "True") if pull else None,
+            "settlements_complete": (pull.group(5) == "True") if pull else None,
+            "books_total": int(nb.group(1)) if nb else len(books),
+            "unresolvable": int(un.group(1)) if un else None}
+
+
+def newest_box_result(repo: Path, pattern: str, parse) -> Optional[tuple[str, dict]]:
+    """Newest successful box-task result matching ``pattern``, by the box's own 'ran' time (stems are not monotonic)."""
+    best: Optional[tuple[str, dict]] = None
+    for f in glob.glob(str(repo / BOX_D6_DIR / pattern)):
+        try:
+            r = parse(Path(f).read_text(encoding="utf-8", errors="ignore"))
+        except OSError:
+            continue
+        if r and (best is None or r["ran"] > best[1]["ran"]):
+            best = (str(Path(f).relative_to(repo)), r)
+    return best
+
+
+def _age_days(ran: str, now: Optional[datetime] = None) -> int:
+    t = datetime.strptime(ran, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    return ((now or datetime.now(timezone.utc)) - t).days
+
+
+def stale_prefix(ran: str, now: Optional[datetime] = None) -> str:
+    """'STALE (source ran <ran>, N d old > 7 d) - ' when the source is older than STALE_DAYS, else ''. One rule for every row
+    that reads a box result (D6, E1, E2, E3)."""
+    age = _age_days(ran, now)
+    return f"STALE (source ran {ran}, {age} d old > {STALE_DAYS} d) - " if age > STALE_DAYS else ""
+
+
+def _pct(v: Optional[float]) -> str:
+    return "n/a" if v is None else f"{100 * v:.1f}%"
+
+
+def _usd(v: Optional[float]) -> str:
+    return "n/a" if v is None else f"${v:+.3f}"
+
+
+def _e1(b: dict) -> str:
+    return f"{b['filled']} / {b['placed']} filled = {_pct(b['fill_rate'])} (n={b['fill_rate_n']}, {b['unresolved']} unresolved)"
+
+
+def _e2(b: dict) -> str:
+    return (f"{_usd(b['E2_before_fees'])} before / {_usd(b['E2_after_fees'])} after fees per filled contract "
+            f"(n={b['E2_contracts']:g} contracts, {b['settled']} settled orders)")
+
+
+def _e3(b: dict) -> str:
+    return f"fills {_pct(b['E3_win_fills'])} (n={b['E3_n_fills']}) vs non-fills {_pct(b['E3_win_nonfills'])} (n={b['E3_n_nonfills']})"
+
+
+def execution(repo: Path, now: Optional[datetime] = None) -> list[dict]:
+    """E1 / E2 / E3 from ONE source: the newest successful box fill_join_read (every post-epoch demo arm order joined to the venue's
+    fills and settlements; fees from the venue or the exact schedule). Per sport (and ALL) on the headline, per book (sport / family /
+    arm / side) beneath. Nothing is read from the old MLB paper sidecars."""
+    src_pat = f"{BOX_D6_DIR}/<UTC>_fill_join_read.md"
+    box = newest_box_result(repo, FILL_JOIN_GLOB, parse_fill_join)
+    if box is None:
+        why = f"no successful box fill_join_read result under {BOX_D6_DIR}/ (run the fill_join_read box task)"
+        return [m_na(i, why, src_pat) for i in ("E1", "E2", "E3")]
+    rel, r = box
+    pre = stale_prefix(r["ran"], now)
+    warn = []
+    if r["fills_complete"] is False or r["settlements_complete"] is False:
+        warn.append("INCOMPLETE JOIN (fills/settlements paging did not finish)")
+    if r["unresolvable"]:
+        warn.append(f"{r['unresolvable']} orders predate the venue's fill horizon (left out of every rate)")
+    ctx = f" [fill join read {r['read_utc']}, {r['joined']} orders joined, epoch {r['epoch']}" + ("; " + "; ".join(warn) if warn else "") + "]"
     out = []
-    for lst, mid in ((e1, "E1"), (e2, "E2"), (e3, "E3")):
-        oks = [(k, m) for k, m in lst if m["status"] == "OK"]
-        if oks:
-            val = " · ".join(f"{k}: {m['value']}" for k, m in lst if m["status"] == "OK")
-            na = [f"{k}: {m['reason']}" for k, m in lst if m["status"] != "OK"]
-            out.append(m_ok(mid, val, "; ".join(m["source"] for _, m in oks), max(m["as_of"] for _, m in oks),
-                            unavailable=na))
-        else:
-            out.append(m_na(mid, "; ".join(f"{k}: {m['reason']}" for k, m in lst), "logs/*fill_status.jsonl + logs/paper_portfolio_mlb*.json"))
+    for mid, fmt in (("E1", _e1), ("E2", _e2), ("E3", _e3)):
+        head = " · ".join([f"ALL: {fmt(r['all'])}"] + [f"{s}: {fmt(b)}" for s, b in r["sports"].items()])
+        books = [f"{b['book']}: {fmt(b)}" for b in r["books"]]
+        notes = [f"book {x}" for x in books[:BOOK_TOP]]
+        if r["books_total"] > BOOK_TOP:
+            notes.append(f"... {r['books_total'] - BOOK_TOP} more books in the source ({len(books)} listed there; all in --json)")
+        out.append(m_ok(mid, pre + head + ctx, rel, r["ran"], books_detail=notes, books=books, stale=bool(pre)))
     return out
 
 
@@ -412,9 +508,6 @@ def proof(repo: Path) -> list[dict]:
 
 
 # --------------------------------------------------------------------------- DEPTH D6 (ADR-0077)
-BOX_D6_DIR = "04_EXECUTION/BOX_TASKS/results"
-_RAN_RE = re.compile(r"^- ran: (\S+)", re.M)
-_EXIT_RE = re.compile(r"^- exit code: (\d+)", re.M)
 
 
 def parse_box_d6(text: str) -> Optional[dict]:
@@ -455,7 +548,7 @@ def _d6_parts(sm: dict) -> str:
                       for s, d in sorted(sm["by_sport"].items()))
 
 
-def d6(repo: Path) -> list[dict]:
+def d6(repo: Path, now: Optional[datetime] = None) -> list[dict]:
     """D6, ONE number (W129.5): the newest box d6_read (real arm orders, fills and shadow-ledger rows), dated. The repo-static count
     (coverage.d6_layers on leaf_map.json with no orders / fills / box rows, so layers 6-7 are 0 by construction) is printed beside it,
     labelled static, and is never the headline when a box read exists."""
@@ -475,7 +568,7 @@ def d6(repo: Path) -> list[dict]:
                            f"cells wired · " + _d6_parts(static), static_src, _mtime(lm) if (lm := repo / "src/prediction_market_bot/decision_trees/leaf_map.json").exists() else _iso())]
     rel, r = box
     sm = r["summary"]
-    age = (datetime.now(timezone.utc) - datetime.strptime(r["ran"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).days
+    age = _age_days(r["ran"], now)
     note = f"box d6_read ran {r['ran']} ({age} d old), {r.get('arm_order_rows')} arm-order rows, {r.get('ledger_rows')} ledger rows"
     if static is not None:
         side = f"repo-static {static['wired']} / {static['registered']} (no orders / fills / box rows; layers 6-7 = 0 by construction, NOT the D6 number)"
@@ -483,7 +576,7 @@ def d6(repo: Path) -> list[dict]:
             side += f"; REGISTRY MISMATCH box {sm['registered']} vs repo {static['registered']} (box checkout is behind or ahead of this commit)"
     else:
         side = f"repo-static UNAVAILABLE ({static_err})"
-    return [m_ok("D6", f"{sm['wired']} / {sm['registered']} cells wired ({note}) · " + _d6_parts(sm) + f" | {side}", rel, r["ran"])]
+    return [m_ok("D6", stale_prefix(r["ran"], now) + f"{sm['wired']} / {sm['registered']} cells wired ({note}) · " + _d6_parts(sm) + f" | {side}", rel, r["ran"])]
 
 
 # --------------------------------------------------------------------------- assemble/render
@@ -504,9 +597,9 @@ def render(res: dict) -> str:
         v = m["value"] if m["status"] == "OK" else f"{m['status']}: {m.get('reason')}"
         lines.append(f"  {m['id']:3} {v}")
         lines.append(f"      source: {m['source']} · as of {m['as_of'] or 'n/a'}")
-        for k in ("unavailable", "unavailable_models"):
+        for k in ("unavailable", "unavailable_models", "books_detail"):
             if m.get(k):
-                lines.append(f"      unavailable: {'; '.join(m[k])}")
+                lines.append(f"      unavailable: {'; '.join(m[k])}" if k != "books_detail" else "\n".join(f"      {x}" for x in m[k]))
     return "\n".join(lines)
 
 
