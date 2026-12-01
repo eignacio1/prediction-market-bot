@@ -87,6 +87,13 @@ new rule replaces or merges with an old one.
     measured by D6 and available splits, until the asset registry shows every asset reaching a tree. A new asset with no consumer
     doesn't count as progress.
 
+26. **Pre-flight before every wave (W77).** Before writing a wave the window checks it against, in order: DOCTRINE.md, OPERATOR_DIRECTIVES.md,
+    the top of ROLLING_BACKLOG (waves draw from it, and any reorder gets a one-line reason in the backlog), the latest project review
+    (PROJECT_REVIEW_*), and this file. The wave's Pushback line states: why these blocks, which backlog items, what they move, and what is
+    deliberately left out. The operator should be able to veto a wave in ten seconds, not discover its gaps a day later. Building the arms
+    he has envisioned is never "ahead of proof": the architecture has to be right for proof to be found (operator 11-30 22:15 PT). The
+    check is that each new arm is wired so its evidence can be pooled and judged.
+
 ## F. Muse
 
 22. **Muse acts only on the operator's message** (Mondays after ~20:50 PT; mid-week messages have worked twice). Everything Muse

@@ -388,3 +388,11 @@ resolver script and the commit in one shell line without stopping on failure; th
 Fixed within minutes both times; nothing reached main. **Pattern:** PROCESS. **Rule (WINDOW_RULES 4):** run `set -e` (or `&&` the whole chain)
 whenever a commit follows a step that can fail, and grep for conflict markers before every commit after a merge.
 
+### W77 — 2026-11-30 22:11 PT · SW-10 · waves written off the window's own read, not the rolling backlog; the operator caught it (fourth catch of the day)
+
+**What:** Waves 131-136 were written from the window's judgment of the moment. The rolling backlog (which the window owns, and which waves
+draw from) was never reordered, and its NOW section still listed finished work. PAM took five blocks in six waves with no stated reason for
+the order. The operator: "The backlog can't always get reworked for the most minor of reasons - there has to be intentionality with it."
+Earlier the same day the operator caught the stale throughput line (W75), the cohesion gap (W74) and the numbering (rule 8). **Pattern:**
+PROCESS / REPEAT. **Rule (WINDOW_RULES 26):** a pre-flight before every wave, written into the wave's Pushback line.
+
