@@ -21,6 +21,7 @@
 #  10  logs/ writable, disk < 90%
 #  13  NHL in-play write recency (W129.7): FAIL when a live game has no row written
 #  10b disk growth (W118.4): WARN when the 7-day growth reaches 90% within 14 days
+#  15  memory (W134.2 / GG-2014): FAIL when MemAvailable < 250 MB or any OOM kill in 24 h; names the top 3 by RSS and the killed process
 #  11  demo-fill stall (W109.6): WARN when 0 demo orders in 24h while shadow arms logged rows
 #
 # Env overrides exist for tests/test_healthcheck.py only:
@@ -229,6 +230,18 @@ if [ -f "$PROJ/data/shadow/nfl_inplay/pass_log.jsonl" ]; then
     else
         warn "nfl in-play health check errored: $(echo "$NF" | tail -1)"
     fi
+fi
+
+# 15. memory (W134.2 / GG-2014): the box sat at 39-137 MB free with 20-39 OOM kills a day and nothing alarmed.
+# Floor 250 MB = largest measured post-fix job peak (211 MB) + margin, derived in src/prediction_market_bot/memory_guard.py with its stems.
+if MG="$(cd "$PROJ" && PYTHONPATH="$PROJ/src" "$PYTHON" -m prediction_market_bot.memory_guard "$PROJ" --record 2>&1)"; then
+    case "$MG" in
+        FAIL*) fail "memory: ${MG#FAIL: }" ;;
+        UNKNOWN*) warn "memory: ${MG#UNKNOWN: }" ;;
+        *) pass "memory: ${MG#*: }" ;;
+    esac
+else
+    warn "memory check errored: $(echo "$MG" | tail -1)"
 fi
 
 echo ""

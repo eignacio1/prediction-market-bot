@@ -1,6 +1,9 @@
 # RUNTIME REGISTRY (ADR-0074). Every running piece of the bot, one entry each. CI fails on an unregistered
 # component (tests/test_runtime_registry.py). Fill purpose / pillar / writes / alarm and set reviewed = true.
 # pillar: BREADTH | DEPTH | EXECUTION | PROOF | PLUMBING.  alarm: what tells us it has stopped, or "none".
+# peak_mb / peak_source (optional, W134.2 / GG-2014): the job's measured peak resident memory in MB and where it was read from (a BOX_TASKS
+# result stem or a file). A new install declares both; scripts/lib/install_memory_gate.py refuses it when peak_mb plus the box's own
+# worst 7-day use would leave < 250 MB. A peak with no source fails the registry check.
 # status: live | paused | retired (only live counts toward surface and must exist in the mirrors). Generated skeletons say "(auto - review)".
 
 [[component]]
