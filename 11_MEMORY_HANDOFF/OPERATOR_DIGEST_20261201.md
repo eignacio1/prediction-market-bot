@@ -7,3 +7,13 @@ The NFL parlay tracker can now price bets on individual players (receptions, tou
 
 D6 slipped from 18 to 17 because of how we measured, not because a cell broke: NBA team totals (T2) had hundreds of orders, but the fill lookups timed out. The read now uses the complete fill join, so it should come back to 18. Fix is in PR #637, waiting on merge; I will read the new count after it deploys. Not wired, needs your call: two cells (NBA spread T1, NHL game total T1) need the frozen leaf map changed. Five NFL cells have no demo orders yet, which needs router changes outside this block. Zero real money at risk.
 - W135.1 (auto): W135.1 asset registry built (22 core + 39 Muse assets, CI orphan check, shrink-only allowlist); PR #646 awaits merge.
+
+## W135.4 — box memory
+We made the two NBA game-night jobs lighter. On my test machine, one went from 94 MB to 28 MB and the other from 157 MB to 89 MB, with identical bets logged. It is live on the box now. We can't call the box healthy yet: no game night has run on the new code, and the last low reading (105 MB free) came before the change. Next step is to check again after the next slate. No real money involved.
+
+## W135.2 — PAM splits
+- W135.2 is merged. The bot can now tag each NBA game and prop with the player-type matchup (creators, wings, bigs, role players) as a candidate split.
+- It is switched off, and even when on it only logs. It cannot change a bet until a forward-season test earns it a place.
+- The test is written down before any result: about 1,000 to 1,700 games per group, judged on 2026-27 data only.
+- Nothing changes in the depth score yet, as expected. The real player data and lineups still need to be wired on the box.
+- Still zero real money at risk.

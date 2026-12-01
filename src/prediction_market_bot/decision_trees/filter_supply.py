@@ -271,10 +271,16 @@ def nhl_adapter(row: dict) -> Tuple[Optional[dict], Optional[str]]:
     return (out, None) if out else (None, "filters_unavailable:nhl_game_not_in_store")
 
 
+def _pam_on() -> bool:
+    return os.environ.get("PM_PAM_SPLITS", "").strip().lower() in ("1", "true", "on", "yes")
+
+
 class FilterSupply:
     def __init__(self, nba_table_: Optional[dict] = None, nfl_providers=None,
                  nhl: Optional[Callable[[dict], Tuple[Optional[dict], Optional[str]]]] = None,
-                 depth_profiles: Optional[dict] = None, depth_inputs: Optional[Callable[[dict], dict]] = None):
+                 depth_profiles: Optional[dict] = None, depth_inputs: Optional[Callable[[dict], dict]] = None,
+                 pam=None, pam_inputs: Optional[Callable[[dict], dict]] = None):
+        self.pam, self.pam_inputs = pam, pam_inputs  # W135.2: PamSplits engine + roster provider; used only when PM_PAM_SPLITS is on
         self.nba_table, self.nfl_providers, self.nhl = nba_table_, nfl_providers, nhl or nhl_adapter
         self.depth_profiles, self.depth_inputs = depth_profiles, depth_inputs  # depth_inputs(row) -> lineup/crew snapshot kwargs (S3/S5)
 
@@ -289,11 +295,30 @@ class FilterSupply:
         except Exception:  # noqa: BLE001 - depth never blocks a shadow row
             return None
 
+    def _with_pam(self, row: dict, sport: str, out: Tuple[Optional[dict], Optional[str]]) -> Tuple[Optional[dict], Optional[str]]:
+        """W135.2: add the PAM candidate leaves (logged / untested until scored). Only reached when PM_PAM_SPLITS is on.
+        Never raises and never removes or alters an existing filter: on any problem ``out`` is returned unchanged."""
+        filters, note = out
+        if filters is None:
+            return out
+        try:
+            from prediction_market_bot.decision_trees import pam_splits as ps
+            engine = self.pam if self.pam is not None else ps.load_pit(sport)
+            series = str(row.get("event_ticker", "")).split("-")[0]
+            if engine is None:
+                engine = ps.PamSplits([], ps.FAMILIES_BY_SPORT.get(sport))   # no records: every leaf is explicitly unknown
+            inputs = self.pam_inputs(row) if self.pam_inputs else None
+            extra = engine.candidates(sport, series, parse_ts(row["ts_utc"]), inputs)
+            return ({**filters, **{k: v for k, v in extra.items() if k not in filters}}, note) if extra else out
+        except Exception:  # noqa: BLE001 - PAM never blocks a shadow row
+            return out
+
     def for_row(self, row: dict) -> Tuple[Optional[dict], Optional[str]]:
         sport = str(row.get("sport", "")).upper()
         try:
             if sport == "NBA":
-                return nba_adapter(row, self.nba_table)
+                out = nba_adapter(row, self.nba_table)
+                return self._with_pam(row, sport, out) if _pam_on() else out
             if sport == "NFL":
                 return nfl_adapter(row, self.nfl_providers)
             if sport == "NHL":
