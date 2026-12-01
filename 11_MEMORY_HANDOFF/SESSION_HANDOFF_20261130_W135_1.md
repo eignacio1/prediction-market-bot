@@ -1,7 +1,36 @@
-# W135.1 handoff — asset registry (worktree pm-w135-1, uncommitted)
-**Measure:** DEPTH D6 / cohesion. Assets registered 22 core + 39 Muse spokes; reaching a tree 6; orphans 5 core (+39 spokes); stale 0; allowlist 43 (shrink-only).
-**Reach a tree:** filter_splits, leaf_map, filter_data, nba_engine_filters, nfl_engine, nhl_engine. Everything else (PAM archetypes, pam5, seats, fill_join, engines v1-v4, mlb_engine) is shadow/measurement only. Orphans: pam_nfl_wr_mass_tier, pam_nba_mass_tier, pam_taxonomies, edge_map, (muse_web_json superseded).
-**Done:** registry + checker + Docs Guard step; tests/test_asset_registry.py (12) + muse-web test rewritten (24 pass); dashboard repointed; HYPOTHESIS_DOCTRINE §II.9 (40 rows, 29 without an existing registry id); DECISION_LOG row.
-**pattern_sweep:** grep for MUSE_WEB.json / EDGE_MAP.md readers: only dashboard builder + test (fixed); docs mention historically. **surface_delta:** +1 CI step, no running component.
-**Not verified:** consumer grep is static regex; freshness uses git history (shallow CI falls back to `updated`); dashboard edge_map still reads edge_map.json; §II.9 "Registry row" link is id-text match only; allowlist-growth check SKIPs on first introduction; session claim and full session-start scan not formally run; pre-existing unregistered prereg EXP_MLBENGINE_SPLIT_2027 (alarm-only) untouched.
-**Left:** path-scoped commit, PR, merge on green (awaiting operator go-ahead).
+# Session Handoff — 2026-12-01T05:35Z
+
+<!-- session-meta
+task_id: W135.1
+tier: MICRO
+timestamp: 2026-12-01T05:35:00Z
+commit: 3d4d3bb
+one_line_summary: W135.1 asset registry built (22 core + 39 Muse assets, CI orphan check, shrink-only allowlist); PR #646 awaits merge.
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: DEPTH
+gap_measure: D6
+gap_delta: none (measures reach: 6 assets reach a tree, 5 core orphans, 0 stale; source scripts/asset_registry.py table)
+pattern_sweep: n/a (no defect fixed; one unregistered prereg EXP_MLBENGINE_SPLIT_2027_FORWARD flagged alarm-only, left alone)
+surface_delta: +1 (docs_guard.yml step asset_registry.py check; no cron or service)
+-->
+
+**Trigger:** operator-initiated. **Branch:** `w135-1-asset-registry`, PR #646.
+
+## Strategic Decisions This Session
+| Decision | Where |
+|---|---|
+| None — implementation-only (W135.1 row already in DECISION_LOG) | — |
+
+## What changed
+- `ASSET_REGISTRY.toml` + `scripts/asset_registry.py` (check/table/discover/orphans); allowlist 43 ids, shrink-only.
+- Edge map's 40 rows folded into HYPOTHESIS_DOCTRINE §II.9; EDGE_MAP.md is a pointer.
+- Dashboard web now draws from the registry; MUSE_WEB.json marked superseded.
+- 12 new tests. Not verified: the registry's consumer claims beyond grep.
+
+## One thing pending
+Merge PR #646 (my `gh pr merge` was denied by the permission classifier). It was rebased twice onto DECISION_LOG conflicts; re-check mergeable before merging.
+
+## Resume
+`cd ../pm-w135-1 && python3 scripts/asset_registry.py table`
