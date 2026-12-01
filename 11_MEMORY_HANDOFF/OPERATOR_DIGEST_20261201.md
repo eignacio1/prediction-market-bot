@@ -22,3 +22,4 @@ We made the two NBA game-night jobs lighter. On my test machine, one went from 9
 - Registered one test: does the pair of starting goalies, with how dangerous the shots are, tell us when to ride, fade or skip NHL totals? Not judged until 2027-28 at the earliest; it needs about 1,073 games per bucket.
 - Nothing is wired to the router, no money, Kelly stays 0. Known holes (rush vs cycle, zone starts, power-play time) are logged as GG-2026.
 - Pillar: DEPTH (NHL PAM). Not "PAM built".
+- W136.4 (auto): W136.4: distance_to_optimum E1/E2/E3 now read the box fill_join_read result per sport and per book; D6 and E rows print STALE after 7 days (PR #652 merged)
