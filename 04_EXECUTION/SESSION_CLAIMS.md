@@ -1477,3 +1477,4 @@
 | 2026-12-01T06:00:00Z | W135.2 | CLOSED — merge confirmed, PR #649 merged to origin/main (PAM archetypes as candidate router splits, PM_PAM_SPLITS off, PREREG H-DEPTH-PAM-7); close-out docs PR follows |
 | 2026-12-01T05:55:14Z | TBD | W136.2 NHL PIT PAM archetypes + 1 prereg split. PURPOSE: D5(b) NHL PAM classified, schema-loadable |
 | 2026-12-01T05:55:52Z | W136.1 | W136.1 vendor Muse archive tables at pinned SHA, offer as NBA candidate splits flag OFF. PURPOSE: D5(b) NBA qualitative factor applied |
+| 2026-12-01T05:56:04Z | W136.3 | W136.3 NFL engine v3 challenger (weather+matchup inside draws), flag off. PURPOSE: DEPTH D1 NFL weather/matchup 0->1 once on, D3 +1 |
