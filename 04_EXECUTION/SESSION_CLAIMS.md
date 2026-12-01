@@ -1460,3 +1460,4 @@
 | 2026-11-29T06:04:05Z | W133.1 | CLOSED — W133.1 box red: deploy-gap reader fixed, 4 memory hogs bounded, box NOT GREEN (no installs filed), GG-2014 open. (commit `6cfdaf8`) |
 | 2026-11-29T06:04:17Z | W133.1 | CLOSED — merge confirmed, HEAD (fe991f8) is ancestor of origin/main — box red: deploy-gap fixed, memory hogs bounded, NOT GREEN, no installs filed |
 | 2026-11-29T07:03:45Z | W134.1 | CLOSED — W134.1: healthcheck fault named (false mlb_board_arm_date, fixed), combo RFQ OOM-killed twice (page size fix deployed), no full-slate read yet, NOT GREEN, no installs filed. (commit `4eb65ea7`) |
+| 2026-12-01T00:21:51Z | TBD | W134.4 NFL combo shadow: price more leg types from engine joint draws. PURPOSE: BREADTH B4 / DEPTH — priced share of 62/4024 |
