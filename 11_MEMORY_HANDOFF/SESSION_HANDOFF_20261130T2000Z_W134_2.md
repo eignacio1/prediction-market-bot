@@ -1,3 +1,19 @@
+<!-- session-meta
+task_id: W134.2
+tier: STANDARD
+timestamp: 2026-12-01T00:55:00Z
+commit: 4ea924a
+one_line_summary: W134.2 memory alarm, install memory gate, ledger-read CI test and ADR-0079 merged (PR #638); GG-2014 stays open.
+gg_touched: GG-2014
+adr_touched: ADR-0079
+plan_deliverable_moved: no
+vision_pillar: PLUMBING
+gap_measure: PLUMBING
+gap_delta: memory signals alarmed 0 -> 3; install memory gate 0 -> 1; ledger-read allowlist baseline 104 entries / 159 reads (tests/ledger_read_allowlist.txt @ 4ea924a)
+pattern_sweep: AST scan of src/ and scripts/ for whole-file ledger reads -> 88 files, allowlisted; memory consumers enumerated (healthcheck.sh, runtime_registry.py, state_of_the_bot.py, install gate); merge surfaced mem_sample_install.py, marked ledger-read-ok
+surface_delta: 0
+-->
+
 # Session handoff — W134.2 PLUMBING GUARDRAILS (2026-11-30)
 
 **vision_pillar:** PLUMBING (GG-2014). **gap_measure:** memory signals alarmed 0 -> 3 (healthcheck, SURFACE BUDGET/session scan, STATE_OF_THE_BOT); new-install memory gate 0 -> 1; whole-file ledger readers 159 reads / 104 allowlist entries (may only shrink).

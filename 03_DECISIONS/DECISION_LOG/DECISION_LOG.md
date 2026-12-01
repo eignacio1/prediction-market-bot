@@ -3794,3 +3794,5 @@ nhl_inplay_install, data_offload_install (this also accepts MoneyPuck's terms), 
 
 | 2026-11-29 | SW-10 | Operator approved (2026-11-28 23:21 PT, "Sure if it's helpful") merging the window's 73 error-log lessons into one rules file, `04_EXECUTION/WINDOW_RULES.md`, and re-attaching push access for the strategic window. Operator 23:17 PT, verbatim: "no point of having anything in the wave block if its time dependent" - waves hold only blocks runnable the moment they are pasted (WINDOW_RULES 6, W73). |
 
+
+| 2026-12-01 | W134.2 | Box memory is an alarmed health signal (GG-2014). Floor 250 MB MemAvailable = largest post-fix job peak (~211 MB, ps-sampled, unverified) + ~18%; any OOM kill in 24 h also FAILs. New installs must declare `peak_mb` (+ source) and prove `7-day-low MemAvailable - peak_mb >= 250` via `scripts/lib/install_memory_gate.py`; not yet wired into the five approved installs (W134.6 follow-up). Whole-file ledger reads fail CI against a shrink-only allowlist (104 entries). ADR-0079 (monthly ledger segments + index) is PROPOSED, design only. No real-capital or Kelly change. |
