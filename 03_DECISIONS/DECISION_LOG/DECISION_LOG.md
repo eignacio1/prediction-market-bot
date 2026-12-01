@@ -3805,3 +3805,5 @@ nhl_inplay_install, data_offload_install (this also accepts MoneyPuck's terms), 
 
 
 | 2026-12-01 | SW-10 | Operator on keeping Muse (2026-11-30 21:06 PT), verbatim: "Well it's still early - and it's free, so regardless I'll use it for something. Might as well use it for something that pushes its bounds". Muse stays. The window points it at work that stretches it (browser-only and qualitative sources the bot cannot scrape) and that feeds a decision tree; the API push tool is finished with guards first. |
+
+| 2026-12-01 | W135.4 | Box memory cut done by lazy package exports (PEP 562), no row/order change; GREEN deliberately NOT called - no slate has run post-deploy, only pre-deploy min MemAvailable 105 MB. |

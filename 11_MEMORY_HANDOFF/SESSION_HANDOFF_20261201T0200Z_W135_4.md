@@ -1,3 +1,19 @@
+<!-- session-meta
+task_id: W135.4
+tier: STANDARD
+timestamp: 2026-12-01T05:40:00Z
+commit: 5d772ce
+one_line_summary: W135.4 lazy package exports cut NBA T3 runner peak (pregame 94->28, points 157->89 MB local); deployed, post-deploy memory unmeasured
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: PLUMBING
+gap_measure: PLUMBING (box MemAvailable >=250 MB at slate peak)
+gap_delta: none measured on box; local peaks only (harness, not committed); box min MemAvailable 105 MB is pre-deploy (mem_sample_read 20261201T0526Z)
+pattern_sweep: eager package __init__ imports of pandas/nba_api fixed in c1_signal_ingestion and archive_intake; other runners (NFL/NHL/MLB/run_pregame_shadow) not swept - open
+surface_delta: 0
+-->
+
 # W135.4 — cut peak memory of the NBA T3 runners (PLUMBING)
 
 **Status:** merged (#647, 80b23c8) and deployed; box HEAD 655724a (results/20261201T0523Z-ish deploy_truth_read, `noop`, HEAD = origin/main). Post-deploy memory NOT yet measured.
