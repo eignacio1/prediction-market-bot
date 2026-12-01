@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W135.4: re-read; first read ran at c955bfc before 80b23c8 deployed"
