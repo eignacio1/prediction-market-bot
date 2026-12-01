@@ -5230,3 +5230,18 @@ W133.2, 2026-11-29. `fill_cause_read` infers "market, no flow at our price" from
 **Status:** RESOLVED · **Severity:** LOW
 
 W134.1, 2026-11-29. The one healthcheck FAIL on the box (`bash deploy/healthcheck.sh`, 06:2xZ) is `mlb_board_arm_date: NOT ARMED: opening day 2026-05-13 (schedule_cache), arm-by 2026-05-06, today 2026-11-29`. W133.1 assumed this fault without reading it; it is confirmed and it is the only fault (0 warnings). Cause: `scripts/mlb_board_install.py opening_day()` took the first cached game on or after `today - 200 days`, and 2026-11-29 minus 200 days is exactly 2026-05-13, so the finished 2026 season's opening day read as the one ahead. The real arm-by date is 2027-03-18 (opening day 2027-03-25 per the PREREG, unverified). Not `deploy/healthcheck.sh` (W134.2): the check lives in the runtime script. Fix: the season is the one ahead (next calendar year after Oct 31), cached games bounded to that year, otherwise the assumed 2027 date; a test pins it. `mlb_board_install` is still wanted (must run by 2027-03-18); it is not what clears this alarm any more.
+
+### GG-2022 — D6 layer 5 missing on NBA_SPREAD|T1 and NHL_GAME_TOTAL|T1: their leaves are NO_BET or carry no held-out games in the frozen leaf map
+**Status:** OPEN · **Severity:** LOW
+
+W134.3, 2026-11-30. Both cells are exactly one layer short of D6 (layer 5, per-leaf held-out net per arm: a leaf with `test_n_games >= 10` in `decision_trees/leaf_map.json`). Wiring them means re-running retro_route on box data and changing the frozen, pre-registered leaf map the router reads, so it is not done here (Hard Rule 11; pre-registration changes are the operator's). Open question not verified: NHL_GAME_TOTAL leaf `4|na` shows `test_games` 14 in `12_EXPLORATORY/retro_route/results.json` but `test` None in `leaf_map.json`; if `export_leaf_map.py` drops it by mistake, that alone may lift the cell (a code fix, no re-run). Closes when the export is checked and, if needed, a new pre-registered leaf map is committed.
+
+### GG-2023 — D6 layer 7 missing on five NFL cells (GAME_TOTAL T1/T2, SPREAD T2, TEAM_TOTAL T1/T2): no placed arm orders, wiring needs arm_orders.py
+**Status:** OPEN · **Severity:** LOW
+
+W134.3, 2026-11-30. Each cell is one layer short (layer 7, execution with fills measured) because no post-epoch placed arm order exists for it. Producing orders needs changes to `arm_orders.py` / the router, which W134.3 may not edit. Registered and left. Closes when the arm-order writer places demo orders for these cells and the fill join measures them.
+
+### GG-2024 — d6_trace_read still resolves fills with budget-capped per-order GETs (pattern sweep of the W134.3 layer-7 fix)
+**Status:** OPEN · **Severity:** LOW
+
+W134.3, 2026-11-30. `d6_read` now reads layer 7 from the complete fill join (`fill_join`), because per-order `lookup_fill` GETs returned "unretrievable" under the 420 s budget and a cell (NBA_TEAM_TOTAL|T2) fell out of D6 (18 -> 17 between the 11-26 and 11-29 reads). `scripts/d6_trace_read.py` still uses the per-order path, so its trace can disagree with `d6_read`. Fix: same `join_fills_for` swap, read-only. Not done in this session to keep the change to one reader.
