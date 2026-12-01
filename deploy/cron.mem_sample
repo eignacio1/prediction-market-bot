@@ -1,0 +1,5 @@
+# BEGIN W134.6 MEM SAMPLE
+# W134.6 (GG-2014) -- one line a minute to logs/mem_sample.log: MemAvailable, SwapFree, load, biggest process by RSS. Reads /proc only; no network,
+# no order, no state. PAUSED in the registry until the operator approves the named task mem_sample_install. Read it with scripts/mem_sample_read.py.
+* * * * * ( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python scripts/mem_sample.py >> logs/mem_sample.err 2>&1 ) 9>/tmp/mem_sample.lock
+# END W134.6 MEM SAMPLE

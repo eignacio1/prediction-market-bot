@@ -1664,3 +1664,17 @@ schedule = "*/2 17-23,0-6 * * *"
 mirrors = ["deploy/cron.nfl_inplay"]
 command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"nfl_inplay_shadow\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/nfl_inplay_shadow.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && PM_NFL_INPLAY=1 BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
 
+[[component]]
+key = "cron|* * * * *|scripts/mem_sample.py"
+kind = "cron"
+source = "deploy/cron.mem_sample"
+status = "paused"
+reviewed = true
+purpose = "W134.6 box memory history (GG-2014): one line a minute (MemAvailable, SwapFree, load, biggest process) so 'MemAvailable >= 250 MB at the slate peak' can be read after the fact; the box kept no history before. PLUMBING. Reads /proc only: no network, no order, no state. PAUSED until the operator approves the named install task mem_sample_install."
+pillar = "PLUMBING"
+writes = ["logs/mem_sample.log", "logs/mem_sample.err"]
+alarm = "staleness: SURFACE BUDGET goes RED if logs/mem_sample.log is older than 10 min once installed; read with scripts/mem_sample_read.py"
+max_age_h = "1"
+schedule = "* * * * *"
+mirrors = ["deploy/cron.mem_sample"]
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python scripts/mem_sample.py >> logs/mem_sample.err 2>&1 ) 9>/tmp/mem_sample.lock"

@@ -124,6 +124,11 @@ TASKS: dict[str, str] = {
     "nfl_combo_shadow_install": f"{PY} scripts/nfl_combo_shadow_install.py install",
     "nfl_combo_shadow_readback": f"{PY} scripts/nfl_combo_shadow_install.py readback",
     "nfl_combo_shadow_uninstall": f"{PY} scripts/nfl_combo_shadow_install.py uninstall",
+    # W134.6 (GG-2014): memory sampler cron (1 line/min to logs/mem_sample.log). Install runs only on the operator's approval of mem_sample_install by name.
+    "mem_sample_install": f"{PY} scripts/mem_sample_install.py install",
+    "mem_sample_readback": f"{PY} scripts/mem_sample_install.py readback",
+    "mem_sample_uninstall": f"{PY} scripts/mem_sample_install.py uninstall",
+    "mem_sample_read": f"{PY} scripts/mem_sample_read.py --since '2026-12-01 00:00'",
     # W127.3 Part A: DEMO-only RFQs on NBA same-game combos (kalshi_rfq.py refuses any non-demo host; caps in code; Kelly 0). One run per request.
     "combo_rfq_demo_run": "export $(grep -v '^#' .env | xargs); BOT_ENV=paper PM_COMBO_RFQ_DEMO=on " + PY + " scripts/combo_rfq_demo.py",
     "combo_rfq_demo_read": "tail -n 80 exp_output/COMBO_RFQ_DEMO/COMBO_RFQ_DEMO.jsonl",
@@ -181,6 +186,9 @@ TASKS: dict[str, str] = {
     "box_memory_read": f"{PY} scripts/box_memory_read.py --since '24 hours ago'",
     # W101.3 / B-027: READ-ONLY. Fixed window 11-03 20:00Z -> now = pre-lock night (11-03 PT slate) + the lock install (11-05 02:11Z) + the first locked night.
     "box_memory_read_w101": f"{PY} scripts/box_memory_read.py --since '2026-11-03 20:00'",
+    # W134.6 / GG-2014: READ-ONLY. Fixed window from the #633 deploy (11-29 06:53Z) so the 11-29 NBA slate and both 18:17Z combo runs are inside it
+    # whatever day it is read (the 24 h task above slides off Sunday's slate after a day).
+    "box_memory_read_w134": f"{PY} scripts/box_memory_read.py --since '2026-11-29 06:53'",
     "picks_sheet_read": f"{PY} scripts/picks_sheet_read.py",
     # W94.Q: read-only JSON for scripts/proof_calendar.py --input (engine cells + settle dates + archive game counts)
     "proof_calendar_read": f"{PY} scripts/proof_calendar.py --emit",

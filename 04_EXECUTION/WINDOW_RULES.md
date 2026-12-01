@@ -36,7 +36,7 @@ new rule replaces or merges with an old one.
    blocks edit the same file; shared append-only logs say "rebase, regenerate, take the next free id at push time". (W8,
    W13, W71)
 8. **Wave size is whatever the operator asks for in that message** ("send 4"). Sonnet by default; never Opus or Fable unless
-   he says so (W56). Waves are sequential, never preset beyond the one he asked for (W21, W45).
+   he says so (W56). Waves are sequential, never preset beyond the one he asked for (W21, W45). **Blocks are numbered .1 to .N in paste order, every wave.** A block that carries over or re-runs gets a fresh number in the new wave, never an odd one like W134.6 (operator 11-30: "Numbering is a bit confusing").
 9. **Every wave has Pushback, Surface and Dependencies lines; every block a PURPOSE line (the measure it moves, or PLUMBING)
    and END OF BLOCK.** A block that scores a factor or cell names the arm and leaf and scores net after costs per arm (W48,
    W50, W52, W53).
@@ -80,6 +80,11 @@ new rule replaces or merges with an old one.
     no real capital, pre-registration before a cell's first row, no score below judged n, no relabelled verdicts, no
     Polymarket build work, merge only on green CI, nothing new running while a health signal is red (Hard Rule 14). Every
     demo / shadow cap cites its own derivation, never a real-money constant (W57, GG-1935).
+
+25. **Cohesion is built, not reported (operator 10-09, 11-10, 11-30, W74).** Every wave carries one connector block that wires an
+    existing asset (PAM, factor seats, Muse's qualitative archive, the quant measurements) into the decision trees as a tested split,
+    measured by D6 and available splits, until the asset registry shows every asset reaching a tree. A new asset with no consumer
+    doesn't count as progress.
 
 ## F. Muse
 
