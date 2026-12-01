@@ -22,7 +22,7 @@ new rule replaces or merges with an old one.
 3. **A claim about code or config is read from the whole file, quoted with its line, or marked "unverified".** One grepped
    line is not a read. (W70)
 4. **"Done", "fixed", "live", "restarted" need proof of effect, not proof of merge.** Merge ≠ deploy ≠ activation ≠ rows
-   written. Say which one you checked. (W46, W51, W57, W67)
+   written. Say which one you checked. (W46, W51, W57, W67) A commit that follows a step that can fail runs under `set -e`, and after any merge the window greps for conflict markers before committing (W76).
 5. **Every report to the operator ends with what was NOT verified.** Never a bare "all set". (W65)
 
 ## B. Waves: how blocks are written

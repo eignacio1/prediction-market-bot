@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-10 · Wave 135: four Sonnet blocks, 135.1-135.4, all independent, all runnable now. 135.1 asset registry (cohesion) · 135.2 PAM as a tree split (connector) · 135.3 placement as a tree branch (flag OFF) · 135.4 biggest memory hog. Written 2026-11-30 17:45 PT. Held by the window (time-bound, rule 6): the slate-peak memory read + five installs (after tonight's slate), the H-EXEC-4 look (after 12-01 10:00Z).**
+> **SW-10 · Wave 136: four Sonnet blocks, 136.1-136.4, all independent, all runnable now. 136.1 Muse's archive into a tree (connector) · 136.2 PAM into NHL · 136.3 NFL pre-game engine conditions on weather + matchup (D1, flag OFF) · 136.4 the distance table computes EXECUTION from the fill join. Written 2026-11-30 22:00 PT. Window-held tonight: box GREEN read + five installs (23:20 PT), H-EXEC-4 look (02:30 PT).**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -93,132 +93,124 @@ only in the last two waves (props and combo order paths built, combo shadow + RF
 EXECUTION.**
 
 **Surface:** 97 live (registry) plus the 11-26 installs · budget GREEN · silent arms: every live writer probed or exempt (130.5) ·
-red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind spot.## ▶ NOW — WAVE 135 · SW-10 · four Sonnet blocks, 135.1-135.4 (operator 11-30 17:39 PT: "gimme 4")
+red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind spo## ▶ NOW — WAVE 136 · SW-10 · four Sonnet blocks, 136.1-136.4 (operator 11-30 21:51 PT: "still 4")
 
-**Wave 134 result (verified on GitHub 2026-11-30 17:40 PT):** memory guardrails merged (#638); sampler live (#639/#640); combo RFQ writing again; budget GREEN; slate-peak memory unmeasured, so no installs; D6 17 → 19 (#637: layer 7 reads the fill join); NFL combo pricing 0.2% → 3.2% (#642).
+**Wave 135 result (verified on GitHub 2026-11-30 21:55 PT):** 135.2 PAM splits merged flag OFF + H-DEPTH-PAM-7 (#649); 135.3 placement branch merged flag OFF (#648); 135.4 NBA T3 peaks cut (pregame 94 → 28 MB, points 157 → 89 MB local), deployed, box memory unmeasured; **135.1 asset registry: PR #646 green but had merge conflicts and no handoff.** The window resolved the conflicts (append-only files, both sides kept); it merges on green.
 
-**Pushback:** this wave is the cohesion work the operator has asked for since 10-09 (W74, WINDOW_RULES 25): one registry that shows which assets reach a tree, then the first connector (PAM as a split any cell's tree can test), then order placement moved into the tree as a branch. 135.4 is the one plumbing block: the box is one read from GREEN, and the biggest measured peak (the NBA T3 pre-game shadow, 227 MB) is what threatens that read. Held by the window, not in this wave: tonight's slate-peak read with the five installs, and the H-EXEC-4 first look (12-01 10:00Z). **Surface:** 0 for every block (flags OFF; no install). **Dependencies: none.**
+**Pushback:** WINDOW_RULES 25 needs a connector each wave. 136.1 is it: Muse's archive reaches no tree today, and this makes the first Muse tables feed one. 136.2 and 136.3 are the depth gaps no wave was building (PAM in every engine; D1 is empty for every sport). 136.4 fixes the forest view itself: the distance table's EXECUTION rows are still computed from an old MLB source, not the fill join. The box GREEN read, the five installs and the H-EXEC-4 look stay with the window tonight (time-bound, rule 6). **Surface:** 0 for every block (flags OFF, nothing installed). **Dependencies: none.**
 
 **File owners (no overlap):**
-- **135.1:** new `02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml`, new `scripts/asset_registry.py` + its test, `12_EXPLORATORY/edge_map/`, `02_ARCHITECTURE_DESIGN/QUAL_ARCHIVE/MUSE_WEB.json`, `scripts/build_visual_dashboard_html.py`.
-- **135.2:** new `src/prediction_market_bot/decision_trees/pam_splits.py`, `decision_trees/filter_supply.py`, `decision_trees/filter_splits.json`, new `12_EXPLORATORY/pam_splits/`.
-- **135.3:** `decision_trees/router.py`, `decision_trees/placement_v2.py`, `decision_trees/arm_orders.py` (flag-gated hook only).
-- **135.4:** `scripts/run_nba_pregame_shadow.py`, the `nba_player_points` T3 runner, and the modules only they import.
-- **Shared, append-only:** `GOVERNANCE_GAP_LOG.md` and `HYPOTHESIS_DOCTRINE.md` rows. Rebase before pushing; re-run `scripts/generate_gap_arm_index.py` + `scripts/lib/gg_id_uniqueness_check.py`; take the next free GG id at push time.
+- **136.1:** new `scripts/archive_intake.py`, new `qualitative_data/archive_vendor/`, new `12_EXPLORATORY/archive_intake/`.
+- **136.2:** new `src/prediction_market_bot/pam/nhl_*.py`, new `qualitative_data/pam_pit/nhl/`, new `12_EXPLORATORY/pam_nhl/`.
+- **136.3:** `src/prediction_market_bot/nfl_engine/` (`board_v2.py`, `weather_factor.py`, `matchup_cross.py` and a new challenger module), new `12_EXPLORATORY/nfl_d1_engine/`.
+- **136.4:** `scripts/distance_to_optimum.py`, `scripts/distance_read.py` and their tests.
+- **Shared, append-only:** `GOVERNANCE_GAP_LOG.md`, `HYPOTHESIS_DOCTRINE.md`, `DECISION_LOG.md`, `ASSET_REGISTRY.toml` (once #646 lands; until then, list your asset in your handoff). Rebase before pushing; re-run `scripts/generate_gap_arm_index.py` + `scripts/lib/gg_id_uniqueness_check.py`; take the next free GG id at push time. On a merge conflict in an append-only file, keep both sides and check that no conflict markers are left before you commit.
 
-**Wave 135 common rules (every block):**
+**Wave 136 common rules (every block):**
 1. Read `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md` and these rules (ACTIVE_QUEUE.md NOW) from origin/main; quote the first line of each. Start immediately; never wait for another block.
-2. Box tasks: only 135.4 files box tasks. One request per push; wait for `results/<same stem>.md`; re-file under a new stem if it hasn't appeared 10 minutes after the running job ends.
+2. No block files box tasks this wave (the window holds the box tonight). Work from repo data and local measurement.
 3. Merge only on fully green CI. Flags ship OFF. Nothing installed, enabled or scheduled.
 4. Words: a losing look closes only that hypothesis ("hypothesis closed (ID, parked for R&D)"); never "no edge". Score per arm / leaf, net after costs. A calibration gain is not money.
-5. Every claim about code, config or the box in a handoff is read from the whole file or a fresh read, or marked unverified. A previous terminal's diagnosis is "W1xx says" until checked.
+5. Every claim about code, data or the box in a handoff is read from the whole file or a fresh read, or marked unverified.
 
-### W135.1 — COHESION: THE ASSET REGISTRY (WHAT EVERY STRUCTURAL PIECE FEEDS, AND WHETHER IT REACHES A TREE)
-
-```
-W135.1 - COHESION - BUILD THE ASSET REGISTRY: EVERY STRUCTURAL ASSET, ITS PRODUCER, ITS CONSUMERS, ITS FRESHNESS, AND WHETHER IT
-REACHES A DECISION TREE; CI FLAGS ORPHANS; RETIRE THE DUPLICATES - MODEL: Sonnet
-PURPOSE: DEPTH D6 support + operator cohesion directive (10-09 "forest beyond the trees", 11-10, 11-30; W74). Measure: assets
-registered; assets reaching a tree (count) ; orphans (no live consumer) ; stale assets.
-
-0. Session start per CLAUDE.md. Read 04_EXECUTION/WINDOW_RULES.md rule 25, DOCTRINE §1 (layers), RUNTIME_REGISTRY.toml and
-   scripts/runtime_registry.py (the model to copy).
-1. ASSET_REGISTRY.toml: one entry per structural asset, at least: PAM NBA PIT archetypes, PAM5 factor table, PAM NFL PIT
-   archetypes, NFL WR mass tier, the factor seats (SEATS/*.toml), Muse's archive (per family group), the edge map, the
-   aggregation web (MUSE_WEB.json), HYPOTHESIS_DOCTRINE registry, the fill join, each sport engine (v1-v4), filter_splits.json,
-   leaf_map. Fields: producer (script / source), consumers (code paths that READ it, found with grep, not assumed), freshness
-   (last update + expected cadence), layer it feeds (DOCTRINE §1 layer 1-3, or none), reaches_tree (true only if a decision-tree
-   split or router path reads it at run time), status, notes.
-2. scripts/asset_registry.py: check mode (CI) fails on a NEW asset with no consumer and prints a table: asset, consumers,
-   reaches_tree, stale. Existing orphans are listed in an allowlist that may only shrink (same pattern as W134.2's ledger
-   allowlist). Wire it into Docs Guard.
-3. Retire the duplicates: fold the edge map's 40 rows into HYPOTHESIS_DOCTRINE.md (rows that already exist: link; missing ones:
-   add with their committed source) and leave EDGE_MAP.md as a one-line pointer; make the dashboard draw the aggregation web
-   from ASSET_REGISTRY.toml instead of a hand-kept MUSE_WEB.json (keep the old file for its history, marked superseded).
-4. Tests; merge on green.
-5. Handoff: the table (asset, consumers, reaches_tree), counts before / after, allowlist size, what you did NOT verify.
-END OF BLOCK W135.1
-```
-
-### W135.2 — CONNECTOR: PAM AS A SPLIT ANY CELL'S TREE CAN TEST
+### W136.1 — CONNECTOR: MUSE'S ARCHIVE FEEDS A TREE FOR THE FIRST TIME
 
 ```
-W135.2 - CONNECTOR - PAM ARCHETYPES BECOME CANDIDATE SPLITS IN THE ROUTER'S FILTER SUPPLY (ONE STANDARD ADAPTER), WIRED FOR NBA
-GAME AND PROPS CELLS, PRE-REGISTERED, FLAG OFF - MODEL: Sonnet
-PURPOSE: DEPTH D5(b) NBA (PAM applied as a tested split, per leaf) + D6 (layer 3 "factor filters as splits"). Today PAM reaches
-3 consumers (NBA props shadow, NFL pass-yards model, PAM5 scorer) and no router split. Operator: PAM is the origin of the
-granularity index and "unbelievably valuable"; it is "piped into every engine".
+W136.1 - CONNECTOR - VENDOR SELECTED MUSE ARCHIVE TABLES AT A PINNED SHA, POINT IN TIME, AND OFFER THEM AS CANDIDATE SPLITS TO THE
+NBA ROUTER (FLAG OFF), SO MUSE'S WORK REACHES A DECISION TREE - MODEL: Sonnet
+PURPOSE: DEPTH D5(b) NBA (a qualitative / scraped factor applied as a tested split) + cohesion (WINDOW_RULES 25: Muse's archive
+reaches no tree today; only old experiment scripts read it). Operator: Muse should feed the bot directly, not sit in an archive.
 
-0. Session start per CLAUDE.md. Read decision_trees/filter_supply.py, filter_splits.json, leaf_map.py, router.py (READ ONLY;
-   135.3 owns it), pam/ (schema, store, nba_pit_archetype), and HYPOTHESIS_DOCTRINE rows H-DEPTH-PAM-*.
-1. decision_trees/pam_splits.py: one adapter that turns any PAM point-in-time record set into split candidates the filter
-   supply understands (e.g. "player archetype x opponent archetype", "lineup archetype mix"), point in time: a game only
-   ever sees archetypes as of its date. Works for any sport whose PAM records follow pam/schema.py (NBA now; NFL records exist,
-   so test it on NFL too).
-2. Register the PAM splits in filter_supply / filter_splits.json for NBA game cells (spread, total, team total) and NBA props
-   cells, behind PM_PAM_SPLITS default OFF. With the flag off, nothing the router does changes (prove it with a test that
-   compares router output on a fixed fixture, flag off vs before your change).
-3. Pre-register (12_EXPLORATORY/pam_splits/PREREG.md + HYPOTHESIS_DOCTRINE row, same PR): the splits as tested candidates per
-   leaf, per arm, net after costs, forward 2026-27 rows only (every NBA season through 2025-26 has been read), judged n from
-   variance. A split that doesn't earn its leaf is routed, not deleted.
-4. Tests; merge on green. Don't edit router.py; if the router needs a hook, write it in your handoff for the window.
-5. Handoff: split candidates added (per cell), the flag-off proof, PREREG path + judged n, D5(b) NBA before / after, what you did
+0. Session start per CLAUDE.md. Read the archive (eignacio1/sports-intel-archive) through the gh API only, never clone it whole.
+   Read the open decision in the queue's Needs your decision (W129.1: (b) vendor small files at a pinned SHA is the window's
+   recommendation), decision_trees/pam_splits.py (W135.2, the adapter pattern to copy) and filter_supply.py.
+1. Pick the DONE archive families that a current NBA tree can use: NBA league matchups / defense and the defense-dashboard
+   tables (and the shot-zone family C-5800..C-6129 as its chunks land; skip any not DONE). Check each family's validator status.
+2. scripts/archive_intake.py: copy those families' claims files at a pinned archive SHA into qualitative_data/archive_vendor/
+   (total under 20 MB, no file over 5 MB: split by season), with a manifest (SHA, files, sizes, sha256). Point in time: each
+   record carries the date it describes and a game may only see records dated before it.
+3. Offer them as candidate splits through the same adapter path PAM uses (decision_trees/pam_splits.py pattern, a new
+   archive_splits.py), behind PM_ARCHIVE_SPLITS default OFF; prove flag-off changes nothing (fixed-fixture test).
+4. Pre-register (12_EXPLORATORY/archive_intake/PREREG.md + HYPOTHESIS_DOCTRINE row, same PR): forward 2026-27 rows only, per leaf,
+   per arm, net after costs, judged n from variance. Tests; merge on green.
+5. Handoff: families vendored (SHA, size), splits offered per cell, PREREG + judged n, the asset entry for ASSET_REGISTRY, what you did
    NOT verify.
-END OF BLOCK W135.2
+END OF BLOCK W136.1
 ```
 
-### W135.3 — EXECUTION: ORDER PLACEMENT AS A BRANCH OF THE TREE (FLAG OFF UNTIL AFTER THE H-EXEC-4 LOOK)
+### W136.2 — DEPTH / PAM: POINT-IN-TIME NHL PLAYER ARCHETYPES
 
 ```
-W135.3 - EXECUTION - MOVE ORDER PLACEMENT INTO THE DECISION TREE: AFTER THE ARM IS CHOSEN, A PER-LEAF BRANCH CHOOSES REST AT THE
-TOUCH vs CROSS THE SPREAD vs SKIP, FROM placement_v2's RULE, SCORED NET AFTER FEES; FLAG OFF - MODEL: Sonnet
-PURPOSE: EXECUTION E1 / E2 + DEPTH D6 (layer 7 inside the tree). 93% of demo orders never fill because nobody trades at our resting
-price (W133.2: cause "market"); every order is placed the same way whatever the leaf. A good pick that never fills earns nothing.
+W136.2 - DEPTH / PAM - POINT-IN-TIME NHL ARCHETYPES (SKATERS AND GOALIES) FROM DATA THE BOT ALREADY HAS, AND ONE PRE-REGISTERED NHL
+SPLIT THAT USES THEM - MODEL: Sonnet
+PURPOSE: DEPTH D5(b) NHL + PAM in every engine (operator: "obviously Zubac's 10 rebounds aren't the same as Wembys 10 rebounds").
+PAM has NBA and NFL archetypes; NHL and MLB have none.
 
-0. Session start per CLAUDE.md. Read decision_trees/router.py, arm_orders.py, ride_orders.py, placement_v2.py, H-EXEC-5's PREREG
-   (12_EXPLORATORY/exec_placement/) and H-EXEC-4's (frozen at #554; its first look is 12-01 10:00Z).
-1. Add a placement branch to the router's leaf output: for each leaf, rest / cross / skip, from placement_v2's per-book rule:
-   cross only when the leaf's expected edge exceeds the taker fee plus half the spread (derive it; cite the fee schedule), else
-   rest, else skip. The branch is recorded on every routed row (logged field) even when the flag is off, so H-EXEC-5 can score
-   it later without changing what's placed.
-2. PM_PLACEMENT_BRANCH default OFF: with it off, orders are placed exactly as today. Prove it with a test on a fixed fixture.
-   With it on (later, by the window after the H-EXEC-4 look and the operator's named approval), arm_orders.py places per the branch.
-3. Update H-EXEC-5's PREREG only where it's unfrozen (no forward rows yet); if anything is frozen, write a separately
-   pre-registered extension instead. HYPOTHESIS_DOCTRINE row, same PR.
-4. Tests; merge on green. Nothing switches on.
-5. Handoff: the branch rule with derivations, the logged field, the flag-off proof, what switch-on needs (named approval + LOOK_1),
-   what you did NOT verify.
-END OF BLOCK W135.3
+0. Session start per CLAUDE.md. Read pam/ (nba_pit_archetype.py and nfl_pit_archetype.py are the templates, schema.py, store.py),
+   the NHL engine's inputs (nhl_depth / NHL event store readers), and GRANULARITY_INDEX.md's PAM section.
+1. From NHL data already in the repo or the bot's free sources ($0; anything missing is a registered gap): skater archetypes
+   (e.g. shot volume and location mix, rush vs cycle share, PP usage, defensive-zone starts) and goalie archetypes (e.g.
+   save % by shot danger, rebound control, workload). Signed, fixed features. Fit on seasons <= 2025-26 only, snapshots as of
+   each game date. A test fails on any fit row dated after 2026-06-30. Records to qualitative_data/pam_pit/nhl/ (measure size;
+   public stats only).
+2. Pre-register ONE split that uses them (e.g. goalie archetype x opponent shot-danger mix on NHL totals / team totals), per leaf,
+   per arm, net after costs, forward 2026-27 rows only, judged n from variance; HYPOTHESIS_DOCTRINE row in the same PR.
+3. Make the records loadable by the W135.2 adapter (pam/schema.py), so the NHL router can take them as candidate splits later
+   with no new code. Don't wire the router in this block. Tests; merge on green.
+4. Handoff: players / goalies classified, features, records size + path, PREREG + judged n, D5(b) NHL before / after, the asset entry,
+   what you did NOT verify. Never call this money or "PAM built".
+END OF BLOCK W136.2
 ```
 
-### W135.4 — BOX: CUT THE BIGGEST MEASURED PEAK (NBA T3 PRE-GAME SHADOW) BEFORE THE GREEN READ
+### W136.3 — DEPTH D1: THE NFL PRE-GAME ENGINE CONDITIONS ON WEATHER AND MATCHUP (CHALLENGER, FLAG OFF)
 
 ```
-W135.4 - BOX - CUT THE PEAK MEMORY OF THE NBA T3 PRE-GAME SHADOW (227 MB PEAK, PARTLY SWAPPED) AND THE nba_player_points T3 RUNNER
-(~210 MB), MEASURED BEFORE AND AFTER, NO ROW OR ORDER CHANGE - MODEL: Sonnet
-PURPOSE: PLUMBING (Hard Rule 14). The box is one read from GREEN (budget GREEN, 0 OOM kills since 11-29, combo RFQ writing); the
-missing piece is MemAvailable >= 250 MB at a slate peak. These two are the largest measured peaks. Measure: their peak RSS
-before / after; mem_sample minimum MemAvailable.
+W136.3 - DEPTH D1 - AN NFL PRE-GAME CHALLENGER WHOSE GAME SIMULATION CONDITIONS ON WEATHER AND MATCHUP INSIDE THE DRAWS, NOT ONLY AS
+TREE SPLITS; PRE-REGISTERED, FLAG OFF - MODEL: Sonnet
+PURPOSE: DEPTH D1 (factor classes a pre-game model conditions on: NFL weather 0 -> 1, matchup 0 -> 1, once on) + D3 (+1). D1 is
+empty for every sport. NFL already has weather_factor.py, weather_forecast.py and matchup_cross.py. Find out whether they change the
+simulation or only feed splits.
 
-0. Session start per CLAUDE.md. Read SESSION_HANDOFF_20261201T0100Z_W134_6.md, GG-2014, ADR-0079 and tests/ledger_read_allowlist.txt.
-1. Measure first (W70): box_memory_read (now), then reproduce each runner's peak locally on its real input sizes (state the input
-   files and their sizes). Find what holds the memory (whole-ledger loads, all-games-at-once frames, imports).
-2. Fix the bigger one first, then the other: stream / bound / lazy-import; no change to any row, probability or order (prove it:
-   rows from a fixed fixture are byte-identical before / after). Each fix removes its entries from the ledger-read allowlist.
-3. Tests; merge on green; confirm the box pulled it (deploy_truth_read HEAD).
-4. mem_sample_read once after your deploy (one push) and report the minimum MemAvailable since deploy. If a slate hasn't run since,
-   say so; don't call it GREEN. The window does the GREEN read and the installs.
-5. Handoff: peak before / after per runner with how measured, allowlist entries removed, deploy proof, mem_sample stem, what you
-   did NOT verify.
-END OF BLOCK W135.4
+0. Session start per CLAUDE.md. Read nfl_engine/ in full (board_v2.py draws the game), weather_factor.py, weather_forecast.py,
+   matchup_cross.py, player_layer.py, and the H-* rows for NFL in HYPOTHESIS_DOCTRINE.md. Report what each does today, from code.
+1. Build a challenger draw (new module, e.g. nfl_engine/board_v3.py) where weather (wind, precipitation, temperature, roof; as
+   forecast at decision time, never observed after) changes pass / run rates and efficiency inside each drive, and matchup
+   (offense pass rate x defense pass-defense quality, from the existing matchup_cross inputs, point in time) changes play
+   success. Every input is as of the decision time. $0 data only.
+2. Pre-register (12_EXPLORATORY/nfl_d1_engine/PREREG.md + HYPOTHESIS_DOCTRINE row, same PR): v3 vs v2 as an INPUT to the trees, per
+   cell / leaf, net after costs, calibration last; forward 2026 rows only; judged n from variance. If it can't reach n this
+   season, say so and give the 2027 look date.
+3. Behind PM_NFL_ENGINE_V3 default OFF; flag-off proof (fixed fixture: v2 output byte-identical). Measure v3's peak memory on a
+   full Sunday slate locally (the box is near its memory limit). Tests; merge on green.
+4. Handoff: what the existing modules did (from code), what v3 changes, inputs + as-of rules, PREREG + judged n + first look, peak
+   memory, D1 NFL before / after (once on), what you did NOT verify.
+END OF BLOCK W136.3
+```
+
+### W136.4 — THE FOREST VIEW: THE DISTANCE TABLE COMPUTES EXECUTION FROM THE FILL JOIN
+
+```
+W136.4 - QUANT / COHESION - MAKE scripts/distance_to_optimum.py COMPUTE E1 / E2 / E3 FROM THE COMPLETE FILL JOIN PER BOOK, AND D6
+FROM d6_read, SO THE NORTH-STAR TABLE IS NEVER HAND-PATCHED AGAIN - MODEL: Sonnet
+PURPOSE: PROOF / EXECUTION measurement (the operator's 10-22 quant directive: measurement synchronicity). distance_read still
+reports EXECUTION from an old MLB source (10-29), so the window hand-patches the table at every close. One number, one source.
+
+0. Session start per CLAUDE.md. Read scripts/distance_to_optimum.py (E rows ~ lines 330-360), scripts/distance_read.py,
+   scripts/fill_join_read.py (#608) and scripts/d6_read.py.
+1. E1 / E2 / E3 read the fill join: per sport and per book (sport x family x arm x side), placed, filled, fill rate; P&L per filled
+   contract before and after fees; win rate fills vs non-fills. n on every number; source = the fill join's latest result stem.
+2. D6 reads d6_read's wired count per sport (same definition as the d6 read; no second definition).
+3. Every row prints its source and as-of date; a row whose source is older than 7 days prints STALE in its value.
+4. Tests on fixtures; merge on green. distance_read output on the box changes only in those rows. Report the before / after table
+   from a local run on fixtures.
+5. Handoff: rows changed, sources, the STALE rule, tests, what you did NOT verify.
+END OF BLOCK W136.4
 ```
 
 
 ---
 
-`
 
----
 
 ## Needs your decision
 
