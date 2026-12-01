@@ -1,0 +1,2 @@
+task = "box_memory_read_w134"
+note = "SW-10: OOM kills since 11-29 06:53Z, after the settle peak"
