@@ -160,5 +160,6 @@ def load_pit(sport: str, root: Optional[str] = None) -> Optional[PamSplits]:
     p = base / sport.lower() / "records.jsonl"
     if not p.exists():
         return None
-    recs = [PamRecord.from_dict(json.loads(line)) for line in p.read_text().splitlines() if line.strip()]
+    with p.open() as fh:   # streamed, not read whole (ledger-read guard)
+        recs = [PamRecord.from_dict(json.loads(line)) for line in fh if line.strip()]
     return PamSplits(recs, FAMILIES_BY_SPORT.get(sport.upper()))
