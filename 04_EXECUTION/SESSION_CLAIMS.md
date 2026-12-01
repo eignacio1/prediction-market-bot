@@ -1472,3 +1472,4 @@
 | 2026-12-01T01:35:59Z | W134.3 | CLOSED — merge confirmed, HEAD (fa3b780) is ancestor of origin/main — D6 17 -> 19 at 20261201T0133Z_d6_read (layer 7 from fill join, #637 merged); GG-2022/2023/2024 open |
 | 2026-12-01T01:47:44Z | W135.3 | W135.3 placement branch in decision tree (flag off). PURPOSE: E1/E2 + D6 layer 7: per-leaf rest/cross/skip logged on every routed row |
 | 2026-12-01T01:49:50Z | W135.2 | W135.2 PAM archetypes as candidate router splits, flag off. PURPOSE: DEPTH D5(b) NBA / D6 filter-splits layer |
+| 2026-12-01T05:14:12Z | W135.3 | CLOSED — merge confirmed, HEAD (d374317) is ancestor of origin/main — placement branch (rest/cross/skip) logged on every routed row; PM_PLACEMENT_BRANCH OFF, flag-off proof test; PR #648 merged on green; switch-on needs LOOK_1 + operator approval |
