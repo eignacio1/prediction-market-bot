@@ -100,6 +100,7 @@ data/live/
 !qualitative_data/pam_pit/nba/*.jsonl
 !qualitative_data/pam_pit/nfl/*.jsonl
 !qualitative_data/pam_pit/nhl/*.jsonl
+!qualitative_data/archive_vendor/nba/*.jsonl
 # --- Game-log CSVs excluded (large; registered as snapshots) ---
 exp_output/**/*.csv
 
