@@ -16,7 +16,7 @@ It invents no scoring rule. Each cell is read by the module that already impleme
     clean_n vs variance-derived n*, 95% power, one-sided alpha 0.05). T4M-PROJ counts CONFIRMED_FILLED rows only
     (GG-527). Reaching n* is the sample-adequacy gate; it is reported as such, never as an edge verdict (G6 also
     needs DS sign-off, ADR-0005).
-  * Execution E1-E3 -- distance_to_optimum.execution (fills from logs/*fill_status.jsonl; paper rows are not
+  * Execution E1-E3 -- distance_to_optimum.execution (W136.4: the box fill_join_read result; paper rows are not
     execution evidence, GG-527).
 
 A source that cannot be read is printed as UNAVAILABLE with the reason; nothing is filled in.
