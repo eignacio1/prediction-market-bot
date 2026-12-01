@@ -29142,3 +29142,152 @@ END OF BLOCK W133.4
 
 ---
 
+---
+
+## WAVE 134 NOW SECTION, archived by SW-10 at the Wave 134 close (2026-11-30 17:45 PT)
+
+## ▶ NOW — WAVE 134 · SW-10 · four Sonnet blocks, all runnable the moment they're pasted
+
+**Wave 133 result (verified on GitHub 2026-11-28 22:30 PT):**
+- **W133.1:** four memory hogs bounded (#621 arm_orders, #625 dashboard 348 → 119 MB, #626 nhl_shadow_settle 451 MB + exposure_gate). MemAvailable low 137 → 307 MB. Deploy gap was a reporting bug: the box was pulling all along (GG-2017, #621). NOT GREEN (budget RED: unnamed healthcheck fault + combo RFQ silent). No installs.
+- **W133.2:** fill cause per book: almost all "market" (no trades at our price). placement_v2 challenger OFF + H-EXEC-5 pre-registered (#627). Wave 132 close-out landed (#628).
+- **W133.3:** NFL PIT archetypes 3,058 records; H-DEPTH-PAM-6 pre-registered (first look end of 2027 season); logging flag OFF (#622).
+- **W133.4:** NFL same-game combo shadow built + EXP-NFLCOMBO-001, not installed; 62 of 4,024 combos priced (1.5%) (#623).
+
+**Pushback:** the box is two named items from GREEN, so W134.1 finishes it, and W134.2 makes sure we never fly blind on memory again (operator 11-28: "We need to prevent this kind of catastrophe to happen in the future"). W134.3 goes at the one pillar number that went backwards (D6 18 → 17). W134.4 lifts the NFL parlay pricing from 1.5%, since a parlay arm that prices 1 combo in 65 isn't an arm. The H-EXEC-4 first look (frozen time Tue 12-01 10:00Z) is NOT in this wave. The window writes it when its time comes (operator 11-28: no time-dependent blocks in a wave). **Surface:** W134.1 0, then up to +5 (installs, on GREEN) · W134.2 0 (checks and tests) · W134.3 0 · W134.4 0 (script not installed) **Dependencies: none.** No block waits on another block, the queue commit, or a merge.
+
+**File owners (no overlap):**
+- **W134.6 (was W134.1):** runtime readers still whole-file (`ride_orders.py`, `state_of_the_bot.py`, `demo_cancel_sweeper.py`, NBA T3 / NHL T3 runners), `scripts/combo_rfq_demo.py`, `RUNTIME_REGISTRY.toml`, the queue's Needs your decision.
+- **W134.2:** `deploy/healthcheck.sh` and the budget / session-scan checks, a new `scripts/lib/install_memory_gate.py`, a new `tests/test_no_whole_file_ledger_reads.py`, ADR for ledger rotation. The window did the Wave 133 close-out itself (push access back 11-28 23:21 PT).
+- **W134.3:** `scripts/d6_*`, `coverage` / d6 layer code, the router / split wiring it needs, but NOT `arm_orders.py`, `ride_orders.py` or combo code.
+- **W134.4:** `scripts/nfl_combo_shadow.py`, `12_EXPLORATORY/nfl_combos/`, NFL engine leg-pricing helpers it adds (new functions only).
+- **Shared, append-only:** `GOVERNANCE_GAP_LOG.md`, `HYPOTHESIS_DOCTRINE.md` rows. Rebase before pushing; re-run `scripts/generate_gap_arm_index.py` + `scripts/lib/gg_id_uniqueness_check.py`; take the next free GG id at push time (W133 had two id collisions).
+
+**Wave 134 common rules (every block):**
+1. Read `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md` from origin/main and quote its first line. Then read these rules in 04_EXECUTION/ACTIVE_QUEUE.md NOW on origin/main (the window committed them). Start immediately; never wait for another block.
+2. Box tasks: one request per push; wait for `results/<same stem>.md`; re-file under a new stem if it hasn't appeared 10 minutes after the running job ends. Read-only tasks only, except W134.6's installs on GREEN.
+3. Merge only on fully green CI.
+4. Box not GREEN: nothing installed, enabled or scheduled except W134.6 step 5. Flags ship OFF.
+5. Words: a losing look closes only that hypothesis ("hypothesis closed (ID, parked for R&D)"); never "no edge". Score per arm / leaf, net after costs. A calibration gain is not money. Descriptive E2 is not a verdict.
+6. Every claim about code, config or the box in a handoff is read from the whole file or a fresh read, or marked unverified. A previous terminal's diagnosis is "W1xx says" until you've checked it (W70, W72).
+
+### W134.1 — RAN SAT 11-28 22:19-22:54 PT: NOT GREEN, NO INSTALLS (handoff `SESSION_HANDOFF_20261129T0700Z_W134_1.md`, PRs #633 / #634)
+
+Healthcheck fault named and fixed: a false `mlb_board_arm_date` alarm (GG-2021, box health 0 faults at 06:5xZ). Combo RFQ cause found: the kernel OOM-killed it on 11-27 and 11-28 (216 / 246 MB); fetch peak cut 225 → 158 MB (#633, on the box). Not reached: a full-slate memory read and the combo RFQ's next run (11-29 18:17Z). W134.6 carries the rest.
+
+### W134.6 — BOX TO GREEN, PART 2: READ SUNDAY'S SLATE AND THE COMBO RFQ RUNS, THEN THE FIVE INSTALLS
+
+```
+W134.6 - BOX RED ALERT, PART 2 - PROVE GREEN ON SUNDAY'S FULL NBA SLATE AND THE 11-29 / 11-30 COMBO RFQ RUNS, FIX WHAT'S LEFT,
+THEN THE FIVE APPROVED INSTALLS - MODEL: Sonnet
+First: rules per Wave 134 common rule 1. Start now (Monday: every read below is already in the past).
+PURPOSE: PLUMBING (Hard Rule 14) unblocking BREADTH B1/B3/B4 + EXECUTION E1. Measure: combo RFQ rows, MemAvailable at a
+full-slate peak, OOM kills since #633 (11-29 06:53Z), SURFACE BUDGET colour; installs filed.
+
+0. Session start per CLAUDE.md. Read SESSION_HANDOFF_20261129T0700Z_W134_1.md (its TO RUN
+   list is this block's starting point) and GG-2014, GG-2021.
+1. Combo RFQ: did the 11-29 and 11-30 18:17Z runs write (COMBO_RFQ_DEMO.jsonl rows, log lines)? If not, the kernel journal for
+   OOM kills at those times. Still dying: measure the run's peak with imports (W134.1: 132 MB of imports alone) and cut it
+   (lazy imports, no whole lists), no change to rows, orders or the pre-registered schedule; merge on green; confirm deploy.
+2. box_memory_read (24 h window covering Sunday 11-29's NBA slate) and budget_read, one push each. The 17:00Z healthcheck
+   has rewritten health.log since GG-2021's fix, so the budget's health line is current. Check it.
+3. GREEN = MemAvailable >= 250 MB at the slate peak, 0 OOM kills since 11-29 06:53Z (#633), SURFACE BUDGET GREEN, combo RFQ
+   writing rows (or a fix deployed and its cause named, if no run has happened since the fix).
+4. Not GREEN: fix the biggest remaining hog by measured peak (nba_player_points T3 ~210 MB, NHL staked T3 re-measure,
+   ride_orders readers, state_of_the_bot 197 MB, demo_cancel_sweeper ~137 MB). Measure inputs first, no row or order change,
+   derivation for any cap, merge on green, confirm deploy, write the numbers into GG-2014. File nothing.
+5. GREEN only: W131.1 steps 3-7 unchanged (pre-check, then props_arm_orders -> nhl_inplay -> data_offload -> archive_dense ->
+   mlb_board, readback each, one at a time; one registry-flip PR; strike each in Needs your decision with its stem). Operator
+   approval 2026-11-25 20:42 PT stands (DECISION_LOG c2d1691). Close GG-2014 with the GREEN stems.
+   W134.2 is adding a memory gate for FUTURE installs. It is not wired into these five scripts. If you see it fire
+   on one of them anyway, stop and report; don't work around it.
+6. Handoff: combo RFQ rows (stems); memory over the slate (stems); GREEN or not; per install stem or "not filed, why"; surface
+   delta; what you did NOT verify.
+END OF BLOCK W134.6
+```
+
+### W134.2 — MEMORY GUARDRAILS: THE BOX CAN NEVER SILENTLY RUN OUT AGAIN
+
+```
+W134.2 - PLUMBING GUARDRAILS - MEMORY IS AN ALARMED HEALTH SIGNAL, NEW JOBS PROVE THEY FIT, WHOLE-FILE LEDGER READS FAIL CI,
+LEDGERS STOP GROWING FOREVER (ADR) - MODEL: Sonnet
+First: rules per Wave 134 common rule 1. Start now.
+PURPOSE: PLUMBING (operator 11-28: "We need to prevent this kind of catastrophe to happen in the future"). The box hit 40 MB free
+and 35 OOM kills / day before anyone saw it, because memory was not in the healthcheck, the budget, or the session scan, and a
+handoff carried "~430 MB free, load is fine" for days. Measure: memory signals alarmed (0 -> 3), whole-file ledger readers in
+code (count, shrinking), new-install memory gate (0 -> 1).
+
+0. Session start per CLAUDE.md. Read GG-2014 in full, deploy/healthcheck.sh, the budget / SURFACE BUDGET code, the session
+   scan (.claude/hooks/governance_scan*.sh), scripts/box_memory_read.py.
+1. Memory alarm: healthcheck FAILs when MemAvailable < 250 MB or any OOM kill in the last 24 h (each threshold derived in a
+   comment: 250 MB = the largest measured job peak after fixes + margin; cite the stems). The FAIL names the top 3 processes
+   by RSS and the killed process. SURFACE BUDGET goes RED on it; the session scan prints it; STATE_OF_THE_BOT shows a
+   memory line. Tests.
+2. New-install memory gate: scripts/lib/install_memory_gate.py refuses an install whose declared measured peak (a new
+   RUNTIME_REGISTRY field, e.g. peak_mb, with its source) + the box's current peak use would leave < 250 MB. Wire it into the
+   install template / future installs. Do NOT wire it into the five already-approved install scripts this wave (W134.6 runs
+   them). Register that as a follow-up. Tests.
+3. CI rule: tests/test_no_whole_file_ledger_reads.py fails on new code that reads a .jsonl ledger whole (read_text /
+   readlines / json.load of a whole ledger, f.read() on files under logs/ or exp_output/). Existing offenders go in an
+   allowlist file that may only shrink (W134.6 is removing some this wave). The test checks the allowlist never grows.
+4. ADR (next free number): ledger rotation, e.g. monthly segments plus an index, so no reader's input grows forever. Design
+   only, with the migration order and which readers change. Implementation is a later wave.
+5. Handoff: each guardrail with its test and the stems behind its threshold, allowlist size, ADR number,
+   surface_delta 0, what you did NOT verify.
+END OF BLOCK W134.2
+```
+
+### W134.3 — DEPTH D6: WHY A WIRED NBA CELL DROPPED, AND WIRE THE CELLS ONE LAYER SHORT
+
+```
+W134.3 - DEPTH D6 - FIND WHY D6 FELL 18 -> 17 (NBA 7 -> 6), FIX IT, THEN WIRE THE CELLS THAT ARE ONE LAYER FROM END TO END -
+MODEL: Sonnet
+First: rules per Wave 134 common rule 1. Start now.
+PURPOSE: DEPTH D6 (cells wired through all seven layers: simulated probability, market state, factor filters as splits, a
+tree choosing the arm, per-leaf held-out net per arm, risk / sizing, execution with fills measured). Only pillar measure that
+went backwards this window.
+
+0. Session start per CLAUDE.md. Read results/20261126T0238Z_d6_read.md and 20261129T0550Z_d6_read.md, scripts/d6_read.py,
+   the d6 layer rules (coverage.d6_layers), GG-1990-ish d6 history in the gap log, and d6_trace_read.
+1. Diff the two reads cell by cell: which NBA cell dropped, at which layer, and why (data aged out, a rule change, a writer
+   that stopped, the memory kills). Fix the cause if it's code; if it's real (the cell genuinely isn't wired), say so.
+2. Layer 7 is "execution with fills measured". The complete fill join (#608, fill_join_read) now resolves every demo order.
+   Check whether d6's layer 7 still uses the old budget-capped lookups. If so, make it read the join (read-only).
+3. List every cell missing exactly one layer, per sport, with the missing layer. Wire as many as the session allows, most
+   valuable first (in-season sports, NBA / NHL / NFL). Each wiring change is tested and changes no existing arm's orders or
+   rows. Don't edit arm_orders.py, ride_orders.py or combo code; if a cell needs them, register a GG and leave it.
+4. d6_read once (one push) after your merges deploy; report the new count with its stem.
+5. Handoff: the dropped cell and cause, layer-7 change, one-layer-short list, cells wired, D6 before / after (stems),
+   surface_delta 0, what you did NOT verify.
+END OF BLOCK W134.3
+```
+
+### W134.4 — POT OF GOLD: PRICE MOST OF THE NFL SAME-GAME COMBOS, NOT 1.5%
+
+```
+W134.4 - POT OF GOLD - RAISE THE NFL SAME-GAME COMBO SHADOW'S PRICED SHARE FROM 62 / 4,024 BY PRICING THE LEG TYPES IT SKIPS
+FROM THE NFL ENGINE'S JOINT DRAWS - MODEL: Sonnet
+First: rules per Wave 134 common rule 1. Start now.
+PURPOSE: BREADTH B4 (NFL parlays) + DEPTH (joint pricing). W133.4 built scripts/nfl_combo_shadow.py (EXP-NFLCOMBO-001,
+not installed) but priced only 62 of 4,024 in-schedule NFL same-game combos (1.5%); the rest have leg types it can't
+price. The pot of gold is "beating buddy off his phone placing parlays". Those parlays are mostly player-prop legs.
+
+0. Session start per CLAUDE.md. Read SESSION_HANDOFF_20261129T0200Z_W133_4.md, scripts/nfl_combo_shadow.py,
+   12_EXPLORATORY/nfl_combos/PREREG.md, and what the NFL engine draws jointly (nfl_engine/board_v2.py,
+   pregame_shadow/nfl_forecaster.py, passyds_model.py).
+1. Rank the unpriced leg types by how many combos they block. For each top type: can the engine draw it jointly with the game
+   (QB pass yards, anytime TD, rush / rec yards, receptions)? Price the ones it can, from the same game draw (correlation
+   kept, never legs multiplied as if independent). Any leg the engine can't draw stays "unpriced: <type>": counted, never
+   guessed.
+2. Keep the #617 lesson: filter while paging, bounded memory, measured on a full Sunday slate's combo list.
+3. Does this change EXP-NFLCOMBO-001's pre-registered population? If the PREREG fixed the priced set, add new leg types as a
+   separately pre-registered extension (same PR, HYPOTHESIS_DOCTRINE row). Never edit the frozen population after rows exist.
+4. Run once locally against the live combo list (read-only, no orders, no box): priced share before / after, by leg type.
+   Tests; merge on green. Still NOT installed. nfl_combo_shadow_install stays for the operator to approve by name.
+5. Handoff: priced share before / after, leg types added + how each is drawn, PREREG handling, memory measured, surface_delta 0,
+   what you did NOT verify.
+END OF BLOCK W134.4
+```
+
+---
+
