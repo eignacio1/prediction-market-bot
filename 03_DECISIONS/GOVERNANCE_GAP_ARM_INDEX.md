@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 334 of 357 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 337 of 360 are auto and unreviewed.
 
-**Counts:** Core=243 (143 OPEN), MLB=53 (19 OPEN), NBA=41 (19 OPEN), NHL=20 (9 OPEN) — 357 live gaps.
+**Counts:** Core=246 (146 OPEN), MLB=53 (19 OPEN), NBA=41 (19 OPEN), NHL=20 (9 OPEN) — 360 live gaps.
 
-## Core (243)
+## Core (246)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -249,6 +249,9 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2019 — OPEN · LOW _(auto)_: NFL PIT archetypes use a hit-or-sack pressure proxy; true pressure, coverage faced, snap share and formation /
 - GG-2020 — OPEN · LOW _(auto)_: Fill-cause read cannot see venue queue position, per-fill latency, or full trade tape; book_at_submit missing 
 - GG-2021 — RESOLVED · LOW _(auto)_: mlb_board_arm_date raised a false FAIL in the off-season: opening_day() returned the 2026 opening day on 2026-
+- GG-2022 — OPEN · LOW _(auto)_: D6 layer 5 missing on NBA_SPREAD|T1 and NHL_GAME_TOTAL|T1: their leaves are NO_BET or carry no held-out games 
+- GG-2023 — OPEN · LOW _(auto)_: D6 layer 7 missing on five NFL cells (GAME_TOTAL T1/T2, SPREAD T2, TEAM_TOTAL T1/T2): no placed arm orders, wi
+- GG-2024 — OPEN · LOW _(auto)_: d6_trace_read still resolves fills with budget-capped per-order GETs (pattern sweep of the W134.3 layer-7 fix)
 
 ## MLB (53)
 
