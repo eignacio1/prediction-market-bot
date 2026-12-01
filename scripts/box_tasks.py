@@ -124,6 +124,11 @@ TASKS: dict[str, str] = {
     "nfl_combo_shadow_install": f"{PY} scripts/nfl_combo_shadow_install.py install",
     "nfl_combo_shadow_readback": f"{PY} scripts/nfl_combo_shadow_install.py readback",
     "nfl_combo_shadow_uninstall": f"{PY} scripts/nfl_combo_shadow_install.py uninstall",
+    # W134.6 (GG-2014): memory sampler cron (1 line/min to logs/mem_sample.log). Install runs only on the operator's approval of mem_sample_install by name.
+    "mem_sample_install": f"{PY} scripts/mem_sample_install.py install",
+    "mem_sample_readback": f"{PY} scripts/mem_sample_install.py readback",
+    "mem_sample_uninstall": f"{PY} scripts/mem_sample_install.py uninstall",
+    "mem_sample_read": f"{PY} scripts/mem_sample_read.py --since '2026-12-01 00:00'",
     # W127.3 Part A: DEMO-only RFQs on NBA same-game combos (kalshi_rfq.py refuses any non-demo host; caps in code; Kelly 0). One run per request.
     "combo_rfq_demo_run": "export $(grep -v '^#' .env | xargs); BOT_ENV=paper PM_COMBO_RFQ_DEMO=on " + PY + " scripts/combo_rfq_demo.py",
     "combo_rfq_demo_read": "tail -n 80 exp_output/COMBO_RFQ_DEMO/COMBO_RFQ_DEMO.jsonl",
