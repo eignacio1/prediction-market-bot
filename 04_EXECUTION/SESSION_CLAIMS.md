@@ -1465,3 +1465,4 @@
 | 2026-12-01T00:39:23Z | GG-2014,GG-2021 | CLOSED — W134.6: combo RFQ writing rows, 0 OOM kills since #633, budget GREEN, slate-peak memory UNMEASURED so NOT GREEN, memory sampler shipped (#639) paused pending `mem_sample_install` approval by name, no installs filed. |
 | 2026-12-01T00:53:52Z | W134.2 | MERGED: NO — branch `session/20261201T002130Z-w134-2-memory-guardrails` awaiting merge — W134.2 memory alarm, install memory gate, ledger-read CI test and ADR-0079 merged (PR #638); GG-2014 stays open. (commit `4ea924a`) |
 | 2026-12-01T00:56:53Z | W134.2 | CLOSED — merge confirmed, HEAD (9d9cd00) is ancestor of origin/main — memory guardrails squash-merged to main (#638, #643) |
+| 2026-12-01T00:59:10Z | W134.6 | CLOSED — merge confirmed, HEAD (1431963) is ancestor of origin/main — sampler installed + live (#639/#640), verdict pending a full slate read; GG-2014 open, 0 of 5 installs filed |
