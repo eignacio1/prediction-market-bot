@@ -1,0 +1,2 @@
+task = "mem_sample_read"
+note = "W135.4: min MemAvailable since deploy (box HEAD 655724a includes 80b23c8)"
