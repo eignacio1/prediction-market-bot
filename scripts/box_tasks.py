@@ -181,6 +181,9 @@ TASKS: dict[str, str] = {
     "box_memory_read": f"{PY} scripts/box_memory_read.py --since '24 hours ago'",
     # W101.3 / B-027: READ-ONLY. Fixed window 11-03 20:00Z -> now = pre-lock night (11-03 PT slate) + the lock install (11-05 02:11Z) + the first locked night.
     "box_memory_read_w101": f"{PY} scripts/box_memory_read.py --since '2026-11-03 20:00'",
+    # W134.6 / GG-2014: READ-ONLY. Fixed window from the #633 deploy (11-29 06:53Z) so the 11-29 NBA slate and both 18:17Z combo runs are inside it
+    # whatever day it is read (the 24 h task above slides off Sunday's slate after a day).
+    "box_memory_read_w134": f"{PY} scripts/box_memory_read.py --since '2026-11-29 06:53'",
     "picks_sheet_read": f"{PY} scripts/picks_sheet_read.py",
     # W94.Q: read-only JSON for scripts/proof_calendar.py --input (engine cells + settle dates + archive game counts)
     "proof_calendar_read": f"{PY} scripts/proof_calendar.py --emit",
