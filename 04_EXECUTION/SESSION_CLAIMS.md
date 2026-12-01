@@ -1470,3 +1470,4 @@
 | 2026-12-01T01:14:24Z | W134.4 | CLOSED — merge confirmed, HEAD (864429c) is ancestor of origin/main — NFL combo shadow prices player legs (174 -> 2,847 of 87,938); 4 yardage stats gated off; not installed |
 | 2026-12-01T00:37:54Z | W134.3 | MERGED: NO — branch `w134-3-d6` awaiting merge — W134.3: D6 drop 18->17 traced to d6_read layer 7 per-order fill GETs; now reads the fill join; PR #637 open, count not re-read. (commit `b01581f`) |
 | 2026-12-01T01:35:59Z | W134.3 | CLOSED — merge confirmed, HEAD (fa3b780) is ancestor of origin/main — D6 17 -> 19 at 20261201T0133Z_d6_read (layer 7 from fill join, #637 merged); GG-2022/2023/2024 open |
+| 2026-12-01T01:47:44Z | W135.3 | W135.3 placement branch in decision tree (flag off). PURPOSE: E1/E2 + D6 layer 7: per-leaf rest/cross/skip logged on every routed row |
