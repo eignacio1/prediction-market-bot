@@ -60,8 +60,8 @@ Per-band contract intent (each band carries a distinct semantic commitment):
     when game_starts_in_min > 120 indicates stale or incorrect trigger).
 
   T4 (in-play, ACTIVE for MLB / dark for NBA off-season):
-    Intent: ~1,000 evaluations per game, dynamically routed by model
-    computation. Each evaluation must see a coherent data window: market
+    Intent: many evaluations per game, dynamically routed by model
+    computation (the ~1,000/game target was retired 2026-11-30, DOCTRINE §8). Each evaluation must see a coherent data window: market
     exists, price is fresh, player is in the live game, game is in progress.
     Failure mode: contamination (evaluation fires on stale/ghost data).
     Contracts: ContaminationGuard per evaluation (see below).
@@ -135,7 +135,7 @@ Integration points (caller responsibilities):
 
 ADR refs:   ADR-0029 (T4 sub-band architecture), ADR-0023 (T4 pool isolation)
             GG-049 (T1 MLB silent zero — root cause documentation)
-Policy refs: CLAUDE.md (hard rule 9: ~1,000 evaluations/game throughput design)
+Policy refs: DOCTRINE.md §8 (day-1 throughput target retired 2026-11-30)
              MONITORING_DRIFT_PLAN.md (Layer 2 baseline), OBSERVABILITY.md
 """
 

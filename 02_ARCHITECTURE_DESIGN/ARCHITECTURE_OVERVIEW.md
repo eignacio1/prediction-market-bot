@@ -59,8 +59,8 @@ Interface contracts for each hand-off: `INTERFACES_CONTRACTS.md`. Data lineage: 
 ## 4. Scale and design stance
 
 One deep engine per sport at Syndicate32-level granularity or deeper, every factor class built once and point in time, one game
-simulation pricing the whole board (ADR-0073, DOCTRINE §2). Design for hundreds to ~1,000 evaluations per game, routed per bet, capital-
-ceiling agnostic (Hard Rule 9); anything that only works for a handful of bets per night is architecturally wrong.
+simulation pricing the whole board (ADR-0073, DOCTRINE §2). (The day-1 throughput target of ~1,000
+evaluations per game was retired 2026-11-30 as stale; DOCTRINE §8.)
 
 ## 5. Deployment modes
 
