@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W134.6 install failed: mem_sample_install.py missing on box; did box pull #639 (d4b2ee8)?"
