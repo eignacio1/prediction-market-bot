@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W135.4: confirm box pulled 80b23c8 (lazy exports)"
