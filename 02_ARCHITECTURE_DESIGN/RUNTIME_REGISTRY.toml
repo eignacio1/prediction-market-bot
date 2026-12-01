@@ -1668,7 +1668,7 @@ command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"nfl_inplay_sh
 key = "cron|* * * * *|scripts/mem_sample.py"
 kind = "cron"
 source = "deploy/cron.mem_sample"
-status = "paused"
+status = "live"
 reviewed = true
 purpose = "W134.6 box memory history (GG-2014): one line a minute (MemAvailable, SwapFree, load, biggest process) so 'MemAvailable >= 250 MB at the slate peak' can be read after the fact; the box kept no history before. PLUMBING. Reads /proc only: no network, no order, no state. PAUSED until the operator approves the named install task mem_sample_install."
 pillar = "PLUMBING"

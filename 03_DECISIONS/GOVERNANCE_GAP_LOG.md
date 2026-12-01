@@ -5190,6 +5190,8 @@ SW-10 / W131.1, 2026-11-26T04:52Z. `box_memory_read` (result `20261126T0452Z_box
 
 **W134.6 measurements, 2026-12-01T00:22-00:31Z (not GREEN; no install filed).** Combo RFQ recovered: the 11-29 and 11-30 18:17Z runs each wrote 12 created / 12 quoted / 6 executed (`20261201T0022Z_combo_rfq_demo_read`). OOM kills since #633 (11-29 06:53Z): 0 (`20261201T0030Z_box_memory_read_w134`). SURFACE BUDGET GREEN, 97 live, 0 faults (`20261201T0022Z_budget_read`). MemAvailable 592 MB idle; swap 1.7 of 2.0 GB free with processes partly swapped. Slate-peak MemAvailable is UNMEASURED: the box kept no memory history. Shipped #639: one-line-a-minute sampler, reader (empty window = NOT GREEN), gated installer; registry entry paused, awaiting the operator naming `mem_sample_install`. GG-2014 stays OPEN until `mem_sample_read` over a full slate shows min >= 250 MB with 0 kills. See SESSION_HANDOFF_20261201T0100Z_W134_6.md.
 
+**W134.6 install, 2026-12-01T00:44Z.** `mem_sample_install` approved by the operator ("proceed with recommendation", confirmed by name 11-30 16:4x PT). The filed box task ran at 00:40Z, before the box pulled #639 (exit 2, no change); run by hand over ssh at 00:44Z with the same installer once the box was at HEAD 2538cc61: SURFACE BUDGET GREEN, crontab backed up, 1 line appended, readback shows the block, first sample 00:45:03Z `105 MB avail, load 8.20, top run_nba_player_points_shadow.py 194 MB` (already under the 250 MB floor outside a slate peak). Registry entry flipped to live. Read after a full slate with `mem_sample_read`.
+
 ### GG-2015 — NBA seat tensions fail two tests on the PR #609 branch (NBA-T10 evidence; NBA_TENSIONS.md differs from its render of nba.toml)
 **Status:** RESOLVED · **Severity:** MEDIUM
 
