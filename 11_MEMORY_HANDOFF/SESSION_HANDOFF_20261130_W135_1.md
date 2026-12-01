@@ -1,0 +1,7 @@
+# W135.1 handoff — asset registry (worktree pm-w135-1, uncommitted)
+**Measure:** DEPTH D6 / cohesion. Assets registered 22 core + 39 Muse spokes; reaching a tree 6; orphans 5 core (+39 spokes); stale 0; allowlist 43 (shrink-only).
+**Reach a tree:** filter_splits, leaf_map, filter_data, nba_engine_filters, nfl_engine, nhl_engine. Everything else (PAM archetypes, pam5, seats, fill_join, engines v1-v4, mlb_engine) is shadow/measurement only. Orphans: pam_nfl_wr_mass_tier, pam_nba_mass_tier, pam_taxonomies, edge_map, (muse_web_json superseded).
+**Done:** registry + checker + Docs Guard step; tests/test_asset_registry.py (12) + muse-web test rewritten (24 pass); dashboard repointed; HYPOTHESIS_DOCTRINE §II.9 (40 rows, 29 without an existing registry id); DECISION_LOG row.
+**pattern_sweep:** grep for MUSE_WEB.json / EDGE_MAP.md readers: only dashboard builder + test (fixed); docs mention historically. **surface_delta:** +1 CI step, no running component.
+**Not verified:** consumer grep is static regex; freshness uses git history (shallow CI falls back to `updated`); dashboard edge_map still reads edge_map.json; §II.9 "Registry row" link is id-text match only; allowlist-growth check SKIPs on first introduction; session claim and full session-start scan not formally run; pre-existing unregistered prereg EXP_MLBENGINE_SPLIT_2027 (alarm-only) untouched.
+**Left:** path-scoped commit, PR, merge on green (awaiting operator go-ahead).

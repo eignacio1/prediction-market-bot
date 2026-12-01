@@ -133,27 +133,42 @@ MUSE_WEB_STATES = ("built", "pending", "future")
 
 
 def muse_web() -> dict:
-    """The aggregation web (operator 2026-10-21): 02_ARCHITECTURE_DESIGN/QUAL_ARCHIVE/MUSE_WEB.json, maintained by the strategic
-    window at every wave close. Validated here; on any defect the section says so instead of drawing a wrong web."""
-    f = ROOT / "02_ARCHITECTURE_DESIGN" / "QUAL_ARCHIVE" / "MUSE_WEB.json"
+    """The aggregation web (operator 2026-10-21), drawn from the asset registry (W135.1): the `muse_group` assets and the [web] header
+    in 02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml. MUSE_WEB.json is superseded (history only). Validated here; on any defect the
+    section says so instead of drawing a wrong web."""
+    f = ROOT / "02_ARCHITECTURE_DESIGN" / "ASSET_REGISTRY.toml"
     try:
-        d = json.loads(f.read_text())
-        rings, sports = d["rings"], d["sports"]
-        for sp in d["spokes"]:
+        try:
+            import tomllib
+        except ModuleNotFoundError:  # python < 3.11
+            import tomli as tomllib  # type: ignore
+        reg = tomllib.loads(f.read_text())
+        w = reg["web"]
+        rings, sports = w["ring"], w["sports"]
+        spokes = []
+        for a in reg["asset"]:
+            if a.get("kind") != "muse_group":
+                continue
+            sp = {"sport": a["sport"], "name": a["web_name"], "taxonomy": a.get("web_taxonomy"), "tickets": a["web_tickets"],
+                  "states": list(a["web_states"]), "notes": list(a.get("web_notes") or [""] * len(rings))}
             if sp["sport"] not in sports:
                 raise ValueError(f"unknown sport {sp['sport']!r}")
             if len(sp["states"]) != len(rings) or any(x not in MUSE_WEB_STATES for x in sp["states"]):
                 raise ValueError(f"bad states on {sp['name']!r}")
-            sp.setdefault("notes", [""] * len(rings))
             if len(sp["notes"]) != len(rings):
                 raise ValueError(f"bad notes on {sp['name']!r}")
+            spokes.append(sp)
+        if not spokes:
+            raise ValueError("no muse_group assets in the registry")
+        order = {s_: i for i, s_ in enumerate(sports)}
+        spokes.sort(key=lambda x: order[x["sport"]])  # stable: registry order inside a sport
         tax = {}
-        for sp in d["spokes"]:
+        for sp in spokes:
             key = sp.get("taxonomy")
             if key and key not in tax:
                 tax[key] = muse_web_taxonomy(key)
-        return {"ok": True, "as_of": d.get("as_of"), "archive_commit": d.get("archive_commit"), "about": d.get("about", ""),
-                "rings": rings, "sports": sports, "spokes": d["spokes"], "taxonomy": tax, "tickets": muse_web_tickets()}
+        return {"ok": True, "as_of": w.get("as_of"), "archive_commit": w.get("archive_commit"), "about": w.get("about", ""),
+                "rings": rings, "sports": sports, "spokes": spokes, "taxonomy": tax, "tickets": muse_web_tickets()}
     except Exception as e:
         return {"ok": False, "error": f"{e.__class__.__name__}: {e}"}
 
