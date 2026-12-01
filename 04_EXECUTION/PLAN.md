@@ -10,11 +10,8 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-<<<<<<< HEAD
-**Last reviewed:** 2026-12-01T05:35:00Z (W135.1 — W135.1 asset registry built (22 core + 39 Muse assets, CI orphan check, shrink-only allowlist); PR #646 awaits merge.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261130_W135_1.md` for full session detail.
-=======
 **Last reviewed:** 2026-12-01T05:40:00Z (W135.4 — W135.4 lazy package exports cut NBA T3 runner peak (pregame 94->28, points 157->89 MB local); deployed, post-deploy memory unmeasured) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261201T0200Z_W135_4.md` for full session detail.
->>>>>>> origin/main
+**Last reviewed:** 2026-12-01T05:35:00Z (W135.1 — W135.1 asset registry built (22 core + 39 Muse assets, CI orphan check, shrink-only allowlist); PR #646 awaits merge.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261130_W135_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
