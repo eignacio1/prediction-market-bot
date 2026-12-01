@@ -81,6 +81,11 @@ new rule replaces or merges with an old one.
     Polymarket build work, merge only on green CI, nothing new running while a health signal is red (Hard Rule 14). Every
     demo / shadow cap cites its own derivation, never a real-money constant (W57, GG-1935).
 
+25. **Cohesion is built, not reported (operator 10-09, 11-10, 11-30, W74).** Every wave carries one connector block that wires an
+    existing asset (PAM, factor seats, Muse's qualitative archive, the quant measurements) into the decision trees as a tested split,
+    measured by D6 and available splits, until the asset registry shows every asset reaching a tree. A new asset with no consumer
+    doesn't count as progress.
+
 ## F. Muse
 
 22. **Muse acts only on the operator's message** (Mondays after ~20:50 PT; mid-week messages have worked twice). Everything Muse

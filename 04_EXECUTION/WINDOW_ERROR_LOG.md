@@ -359,3 +359,15 @@ block if its time dependent." **Cost:** blocks that idle or end "TO RUN", and an
 operator. **Pattern:** REPEAT / PROCESS. **Rule:** a wave holds only blocks that can do all their work the moment they're
 pasted. Anything tied to a future time (a frozen look, a slate that hasn't happened, a cron run still ahead) is held by the
 window and written when its time has passed. No "wait until", no "paste after".
+
+### W74 — 2026-11-30 16:41 PT · SW-10 (and SW-8, SW-9) · the operator's "forest beyond the trees" cohesion directive was answered with reports, not wiring
+
+**What:** The operator asked for a forest view on 10-09 (DECISION_LOG: "see the forest beyond the trees"), again on 11-10 22:10 PT ("I talked
+for how many fucking waves about 'forest beyond the trees' to address LITERALLY THIS"), and set the quant-refinement program on 10-22
+(measurement synchronicity). Windows turned it into reporting: the distance table, a "forest check" in the sitrep, the edge map, the
+aggregation web. Nobody built the connections. At 11-30: PAM has 3 consumers and is not a router split; the factor seats and Muse's archive
+reach no live tree; the edge map and aggregation web feed only the dashboard; D6 is 17 / 129. SW-10 inherited this and did not raise it in
+five days, until the operator asked. **Cost:** ~70 waves of assets built side by side instead of into the tree; the operator had to raise it
+a third time. **Caught by:** the operator. **Pattern:** FOREST / REPEAT. **Rule (WINDOW_RULES 25):** every wave carries one connector
+block that wires one asset into the tree, measured by D6 and by available splits, until the asset registry shows every asset reaching a
+tree. A forest directive is answered with wiring, never only with a report.
