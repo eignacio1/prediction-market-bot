@@ -90,7 +90,11 @@ new rule replaces or merges with an old one.
 26. **Pre-flight before every wave (W77).** Before writing a wave the window checks it against, in order: DOCTRINE.md, OPERATOR_DIRECTIVES.md,
     the top of ROLLING_BACKLOG (waves draw from it, and any reorder gets a one-line reason in the backlog), the latest project review
     (PROJECT_REVIEW_*), and this file. The wave's Pushback line states: why these blocks, which backlog items, what they move, and what is
-    deliberately left out. The operator should be able to veto a wave in ten seconds, not discover its gaps a day later. Building the arms
+    deliberately left out. The operator should be able to veto a wave in ten seconds, not discover its gaps a day later. **The independent check (operator 11-30 23:15 PT: "This needs to be an internal scaffolding for YOU not me"):** before
+    sending a wave, the window runs a fresh, read-only auditor (a separate agent that has not seen the window's reasoning) on five
+    questions: drift from DOCTRINE / directives, built-but-unconnected assets, claims without a box read or commit, stale rules or
+    numbers, and the biggest unraised gap between the vision and the build. The audit reports to the window only. The window fixes what
+    it finds or writes the reason in the wave's Pushback line; the operator hears only about decisions that are his. Building the arms
     he has envisioned is never "ahead of proof": the architecture has to be right for proof to be found (operator 11-30 22:15 PT). The
     check is that each new arm is wired so its evidence can be pooled and judged.
 
