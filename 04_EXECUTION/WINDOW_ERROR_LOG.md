@@ -396,3 +396,15 @@ the order. The operator: "The backlog can't always get reworked for the most min
 Earlier the same day the operator caught the stale throughput line (W75), the cohesion gap (W74) and the numbering (rule 8). **Pattern:**
 PROCESS / REPEAT. **Rule (WINDOW_RULES 26):** a pre-flight before every wave, written into the wave's Pushback line.
 
+
+### W78 — 2026-12-01 10:16 PT · SW-10 · Muse ran out of its weekly usage ~13 hours into the period, the second week in a row, after the window called it "set"
+
+**What:** On 11-30 the operator asked for Muse not to crash within controllables and to check it five times over. The window checked the
+transport (API saves), the deletion guards, file-size caps, the claim rules and the backlog floor, and called it set. It never compared the
+run schedule with the budget: 160 queue runs, 15 ticket runs and 27 snapshot runs a day, each re-reading a 3,800-line STATUS, a 6,096-row
+QUEUE and CLAIMS, some writing 7 MB verification files. The window had also retracted the 70%-usage stop the same night. The usage period
+reset 11-30 20:52 PT; Muse was out by 12-01 ~10:00 PT. Runs stop until 12-07 20:52 PT and skipped runs are not made up: six days of
+perishable snapshots (NBA lineups / refs, NHL goalies / refs, NFL inactives 12-06) lost, on top of 11-25..11-30.
+**Pattern:** VERIFICATION / REPEAT — the same failure (usage wall) as the prior week, and the controllable that caused it was not checked.
+**Rule (MUSE_MONDAY_CHECKLIST):** before any Muse message, state runs per day x cost per run against the week's budget, with the number;
+"set" may not be said without it. Every Muse plan carries a usage throttle that stops backfill before snapshots.

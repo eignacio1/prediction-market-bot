@@ -29,3 +29,9 @@ Read live (scripts/muse_check.py first; then STATUS.md tail, "For Earl's Monday 
 usage" (11-24 15:10 PT urgent fix applied to all 175 job files). Use it only for perishable breakage; it is not a reason to skip this list.
 
 Write ONE message covering every item that needs Muse to act. Then tell Earl what was checked and what was not.
+
+
+## Usage budget (W78, 2026-12-01) — checked before "set" is ever said
+- Count the scheduled runs per day by type (snap / queue / ticket) from Muse's own job list, and the read / write size of one run of each.
+- Last measured burn: the whole weekly budget in ~13 h (11-30 20:52 PT reset, out 12-01 ~10:00 PT) at ~200 runs/day. A week needs about 1/13 of that load.
+- Snapshots (perishable) first; backfill only from what is left; a throttle stops backfill before snapshots; Muse logs its burn daily in HEARTBEAT.
