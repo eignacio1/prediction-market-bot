@@ -25,8 +25,8 @@ def test_off_by_default_and_without_look(tmp_path, look):
 
 def test_nothing_imports_it():
     root = Path(__file__).resolve().parents[1] / "src"
-    hits = [p for p in root.rglob("*.py") if "placement_v2" in p.read_text() and p.name != "placement_v2.py"]
-    assert hits == []  # W133.1 owns arm_orders.py; no wiring this wave
+    hits = [p for p in root.rglob("*.py") if "placement_v2" in p.read_text() and p.name not in ("placement_v2.py", "placement_branch.py")]
+    assert hits == []  # W135.3: only placement_branch.py (default OFF, look-gated) imports it; nothing else may
 
 
 def test_cross_only_when_model_edge_pays_the_taker_fee(look):

@@ -16,6 +16,7 @@ from typing import Optional
 from prediction_market_bot.decision_trees import leaf_map as lm
 from prediction_market_bot.decision_trees import ride
 from prediction_market_bot.decision_trees.coverage import DEPTH
+from prediction_market_bot.decision_trees import placement_branch as _pb
 from prediction_market_bot.decision_trees.router import Evidence, Situation, route
 
 TAIL_BYTES = 2_000_000
@@ -311,6 +312,8 @@ def route_row(row: dict, series: str, prev_mid: Optional[float] = None, filters:
            "split_path": (d.leaf_id + (" > " + " > ".join(sp["kept"]) if sp and sp["kept"] else "")) if d else None,
            **_depth_fields(depth, r.depth_split),
            "move_source": move_src if prev_mid is not None else f"na:{move_src}"}
+    # W135.3: the placement branch (rest / cross / skip) is LOGGED on every routed row, switch on or off; it places nothing.
+    out["placement_branch"] = _pb.fields(row, series, out["arm"], out["side"])
     return out
 
 

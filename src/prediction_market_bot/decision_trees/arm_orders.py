@@ -44,6 +44,7 @@ from prediction_market_bot.c4_risk_engine import arm_sizing as asz
 from prediction_market_bot.decision_trees import row_sizing as rs
 from prediction_market_bot.c5_execution import demo_fill_policy as pol
 from prediction_market_bot.c5_execution.placement import policy as plc
+from prediction_market_bot.decision_trees import placement_branch as pb
 from prediction_market_bot.c5_execution import kill_switch_state as ksw
 from prediction_market_bot.c5_execution.shadow_flat_stake import SHADOW_KILL_BAND, demo_host_ok, order_context
 
@@ -305,6 +306,17 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
         if p.option == "no_place":
             return out(SKIP_EVENT, "placement_no_place", meta=dec.meta, stake_usd=stake)
         placement, price_yes = p.option, p.price_yes
+    cancel_after = None
+    if pb.is_on(pol.switch_value(pb.SWITCH_ENV)):  # W135.3: OFF by default; needs the exact word "on" AND the H-EXEC-4 look recorded
+        bk = dec.meta or {}
+        b = pb.branch(str(row.get("sport", "")), ticker, arm, side, bk.get("yes_bid"), bk.get("yes_ask"), row.get("p_yes"),
+                      row.get("horizon_hours_to_start"))
+        if b is not None:
+            base["placement_branch"] = b
+            if b["option"] == pb.SKIP:
+                return out(SKIP_EVENT, "placement_branch_skip", meta=dec.meta, stake_usd=stake)
+            if b["price_yes"] is not None:
+                placement, price_yes, cancel_after = "branch_" + b["option"], b["price_yes"], b["lifetime_s"]
     entry = price_yes if side == "yes" else 1.0 - price_yes
     if m == DRY:
         return out(WOULD_EVENT, "dry_run_no_order", side=side, stake_usd=stake, price_yes=price_yes, entry_price=entry,
@@ -318,6 +330,6 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
         r.update(pol.refusal_context(client, None))
     append_order_log(r, log)
     if order.ok and order.order_id:
-        pol.schedule_cancel(client, order.order_id, rid, ticker)
+        pol.schedule_cancel(client, order.order_id, rid, ticker, cancel_after)
     feed_exposure_gate(log)
     return r
