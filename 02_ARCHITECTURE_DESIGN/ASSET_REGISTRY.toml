@@ -1181,3 +1181,21 @@ web_name = "Compound splits (the conceptual layer)"
 web_tickets = "future"
 web_states = ["future", "future", "future", "future", "future"]
 web_notes = ["Built from: shot quality, goalie starts and workload, special-teams units, line combinations, officials, travel", "e.g. a power play's shot quality vs a penalty kill's scheme on the second night of a back-to-back with the backup in net", "", "", ""]
+
+[[asset]]
+id = "pam_nhl_pit_archetypes"
+kind = "pam"
+sport = "NHL"
+status = "shadow"
+producer = "scripts/pam_nhl_pit_build.py"
+producer_also = []
+files = ["qualitative_data/pam_pit/nhl/*"]
+match = ["pam_pit"]
+consumers = ["src/prediction_market_bot/decision_trees/pam_splits.py"]
+display_only = []
+layer = "2"
+reaches_tree = true
+updated = "2026-12-01"
+cadence_days = 10
+notes = "NHL skater + goalie point-in-time archetypes (W136.2). pam_splits.load_pit('nhl') can load them, but PAM_CELLS has no NHL cells yet, so no NHL tree uses them: the next connector step. Registered by the window at the #646 merge."
+
