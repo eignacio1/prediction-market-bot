@@ -1476,3 +1476,4 @@
 | 2026-12-01T05:36:54Z | W135.4 | CLOSED — W135.4 lazy package exports cut NBA T3 runner peak (pregame 94->28, points 157->89 MB local); deployed, post-deploy memory unmeasured (commit `5d772ce`) |
 | 2026-12-01T06:00:00Z | W135.2 | CLOSED — merge confirmed, PR #649 merged to origin/main (PAM archetypes as candidate router splits, PM_PAM_SPLITS off, PREREG H-DEPTH-PAM-7); close-out docs PR follows |
 | 2026-12-01T05:55:14Z | TBD | W136.2 NHL PIT PAM archetypes + 1 prereg split. PURPOSE: D5(b) NHL PAM classified, schema-loadable |
+| 2026-12-01T05:55:52Z | W136.1 | W136.1 vendor Muse archive tables at pinned SHA, offer as NBA candidate splits flag OFF. PURPOSE: D5(b) NBA qualitative factor applied |
