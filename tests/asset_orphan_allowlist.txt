@@ -1,7 +1,6 @@
 # Assets with no live consumer when the registry was built (W135.1). SHRINK ONLY: remove a line when the asset gets a consumer; never add one.
 pam_nfl_wr_mass_tier
 pam_nba_mass_tier
-pam_taxonomies
 edge_map
 muse_nfl_pam_67_position_archetypes
 muse_nfl_coverage_pressure_personnel
