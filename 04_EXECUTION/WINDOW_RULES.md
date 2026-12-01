@@ -36,7 +36,7 @@ new rule replaces or merges with an old one.
    blocks edit the same file; shared append-only logs say "rebase, regenerate, take the next free id at push time". (W8,
    W13, W71)
 8. **Wave size is whatever the operator asks for in that message** ("send 4"). Sonnet by default; never Opus or Fable unless
-   he says so (W56). Waves are sequential, never preset beyond the one he asked for (W21, W45).
+   he says so (W56). Waves are sequential, never preset beyond the one he asked for (W21, W45). **Blocks are numbered .1 to .N in paste order, every wave.** A block that carries over or re-runs gets a fresh number in the new wave, never an odd one like W134.6 (operator 11-30: "Numbering is a bit confusing").
 9. **Every wave has Pushback, Surface and Dependencies lines; every block a PURPOSE line (the measure it moves, or PLUMBING)
    and END OF BLOCK.** A block that scores a factor or cell names the arm and leaf and scores net after costs per arm (W48,
    W50, W52, W53).
