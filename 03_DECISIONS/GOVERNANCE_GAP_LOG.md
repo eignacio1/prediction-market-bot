@@ -5254,7 +5254,7 @@ W134.3, 2026-11-30. `d6_read` now reads layer 7 from the complete fill join (`fi
 W136.2, 2026-11-30. `pam/nhl_pit_archetype.py` classifies skaters and goalies from the NHL event store, which holds 2025-26 and 2026-27 only; the fit has one training season (2015-2024 are fetchable at $0 and not fetched). Not derivable from the store: rush vs cycle share (no zone-entry tag), defensive-zone starts, PP / PK time on ice (`pp_att_share` is an attempt-share proxy), an expected-goals model (save % by danger band stands in), screens / traffic. Blocked-shot ownership is ambiguous, so blocked attempts count toward volume only. The H-DEPTH-PAM-8 goalie name -> NHL id match is untested at scale. Fix: backfill 2015-2024 from api-web, refit, re-run `scripts/pam_nhl_pit_build.py`; a refit is a new `VERSION`, not an edit.
 
 
-### GG-9003 — Venue concentration: California sued Kalshi (2026-12-02); a ruling could geo-block sports contracts for the operator's account
+### GG-2027 — Venue concentration: California sued Kalshi (2026-12-02); a ruling could geo-block sports contracts for the operator's account
 
 **Status:** OPEN
 **Opened:** 2026-12-02 · SW-10 · **Owner:** operator (strategic) · **Severity:** watch
