@@ -5252,3 +5252,15 @@ W134.3, 2026-11-30. `d6_read` now reads layer 7 from the complete fill join (`fi
 **Status:** OPEN · **Severity:** LOW
 
 W136.2, 2026-11-30. `pam/nhl_pit_archetype.py` classifies skaters and goalies from the NHL event store, which holds 2025-26 and 2026-27 only; the fit has one training season (2015-2024 are fetchable at $0 and not fetched). Not derivable from the store: rush vs cycle share (no zone-entry tag), defensive-zone starts, PP / PK time on ice (`pp_att_share` is an attempt-share proxy), an expected-goals model (save % by danger band stands in), screens / traffic. Blocked-shot ownership is ambiguous, so blocked attempts count toward volume only. The H-DEPTH-PAM-8 goalie name -> NHL id match is untested at scale. Fix: backfill 2015-2024 from api-web, refit, re-run `scripts/pam_nhl_pit_build.py`; a refit is a new `VERSION`, not an edit.
+
+
+### GG-9003 — Venue concentration: California sued Kalshi (2026-12-02); a ruling could geo-block sports contracts for the operator's account
+
+**Status:** OPEN
+**Opened:** 2026-12-02 · SW-10 · **Owner:** operator (strategic) · **Severity:** watch
+**What:** CA AG filed suit in Sacramento County Superior Court (2026-12-02) to stop Kalshi's sports markets in California, plus penalties /
+restitution. The project is Kalshi-only (no Polymarket build, operator 10-27). An injunction could block live sports trading for a
+California account, which is the whole board, and so stall G6 for this book even if cells clear. Demo / shadow unaffected today (assumption:
+the demo is not geo-gated).
+**Operator 2026-12-02 15:24 PT:** "We won't jump to conclusions - we'll proceed as normal."
+**Action:** none now. Revisit at the first G6 candidate or on any ruling in the case or at the Supreme Court on state vs federal authority.
