@@ -1504,3 +1504,4 @@
 | 2026-12-03T03:43:55Z | W138.5 | W138.5 convert recurring whole-log readers to incremental/bounded. PURPOSE: PLUMBING (GG-2014); recurring readers on allowlist -> 0 |
 | 2026-12-03T04:22:33Z | B-141 | CLOSED — merge confirmed, HEAD (9421508) is ancestor of origin/main — W138.2: filter_leaves hook (PM_FILTER_LEAVES, off) + NHL pam_inputs provider; flag-off byte-identical; PR #669 squash-merged 9421508 |
 | 2026-12-03T04:23:40Z | W138.3 | CLOSED — merge confirmed, HEAD (a760ea1) is ancestor of origin/main — W138.3: router v2 POT_OF_GOLD arm behind PM_POT_OF_GOLD_ARM (OFF), betting e-process, EXP-POTEVID-001 prereg; flag-off byte-identical; modal outcome 0 arms |
+| 2026-12-03T04:40:58Z | W138.4 | CLOSED — W138.4 cut demo_fill_forward_report.py peak ~4x on fixtures with byte-identical output; deployed; mem_sample_read now names the top process per hour; 12-02 17-23Z process is an unnamed python; box not GREEN. (commit `c33af1b`) |

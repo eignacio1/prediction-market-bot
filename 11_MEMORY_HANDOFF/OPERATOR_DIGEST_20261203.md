@@ -12,3 +12,6 @@ The NHL side of the router can now be offered one pre-registered idea: how stron
 Plain English: the bot's tests could not see two kinds of factor information (player-type and defense-dashboard leaves) because they were never written to the logged rows, and the hockey one had no data feeding it. Both are fixed, and both are switched off, so nothing changed today.
 On a two-week slice of real October games from our own hockey data, the hockey leaf has an answer for 83% of games (the rest lack a goalie profile). That is a local copy, not the live box.
 Moves: DEPTH (factor leaves reach the tree). Nothing for you to decide; the switch-on order is in the handoff for the next block.
+
+## W138.4 — box memory
+The report job that was eating 562 MB of the box's memory now uses about a quarter as much in testing, with identical output. It is deployed. I could not name the process that starved the box 12-02 evening: it shows only as "python". Two more scripts also go low on memory (capacity read, calibration). The box is NOT green; that read waits for the next slate. Pillar: plumbing. No real money involved.

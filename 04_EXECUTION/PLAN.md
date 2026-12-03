@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-03T04:00:00Z (W138.2 — W138.2: router rows can log PAM / archive candidate leaf values (PM_FILTER_LEAVES, off) and the NHL PAM leaf gets its inputs from the NHL event store (pam_inputs.py); flag-off rows byte-identical) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203T0400Z_W138_2.md` for full session detail.
+**Last reviewed:** 2026-12-03T04:30:00Z (W138.4 — W138.4 cut demo_fill_forward_report.py peak ~4x on fixtures with byte-identical output; deployed; mem_sample_read now names the top process per hour; 12-02 17-23Z process is an unnamed python; box not GREEN.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203T0430Z_W138_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
