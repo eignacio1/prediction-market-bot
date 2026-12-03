@@ -1487,3 +1487,4 @@
 | 2026-12-01T06:49:53Z | W136.4 | CLOSED — merge confirmed, HEAD (e68d8fe) is ancestor of origin/main — E1/E2/E3 from the fill join, STALE after 7 d (PR #652 merged) |
 | 2026-12-01T06:50:18Z | W136.3 | CLOSED — merge confirmed, HEAD (354d43e) is ancestor of origin/main — NFL v3 play-level challenger (PM_NFL_ENGINE_V3 off), PREREG EXP-NFLD1-001, merged PR #654 (squash) |
 | 2026-12-03T00:40:38Z | TBD | W137.1 split candidates (PAM, archive) enter router v2 as children with partial pooling. PURPOSE: PROOF/D6 L3 - leaves with an arm under router v2; power calendar dates |
+| 2026-12-03T00:42:00Z | W137.3 | W137.3 NHL branch of filter_supply offers PAM candidates + H-DEPTH-PAM-8 split, flag off. PURPOSE: D5(b) NHL + registry cohesion |
