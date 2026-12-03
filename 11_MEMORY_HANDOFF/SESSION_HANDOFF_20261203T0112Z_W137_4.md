@@ -1,3 +1,19 @@
+<!-- session-meta
+task_id: W137.4
+tier: STANDARD
+timestamp: 2026-12-03T01:12:00Z
+commit: f62c380
+one_line_summary: W137.4 cut peak memory of settle (1.17 GiB to 183 MiB) and evidence weekly (1.13 GiB to 406 MiB) on fixtures; fix deployed, box not yet GREEN.
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: PLUMBING
+gap_measure: PLUMBING
+gap_delta: none
+pattern_sweep: grep whole-file ledger reads in the two scripts (tests/test_no_whole_file_ledger_reads.py); only these two allowlist entries were in scope; demo_fill_forward_report.py (562 MB) seen, not fixed, needs its own block
+surface_delta: 0
+-->
+
 # W137.4 handoff — cut peak memory of run_nba_pregame_shadow_settle.py and run_evidence_weekly.py (GG-2014)
 
 Purpose: PLUMBING (box memory RED). No row or result change. Surface delta: 0 (no new component).

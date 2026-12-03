@@ -1490,3 +1490,4 @@
 | 2026-12-03T00:42:00Z | W137.3 | W137.3 NHL branch of filter_supply offers PAM candidates + H-DEPTH-PAM-8 split, flag off. PURPOSE: D5(b) NHL + registry cohesion |
 | 2026-12-03T00:43:39Z | W137.5 | W137.5 H-EXEC-4 first look (LOOK_1.md) + read-only per-fill export box task. PURPOSE: PROOF P2/P3 + EXECUTION E2 |
 | 2026-12-03T00:45:42Z | B-140 | W137.6 prize per arm x sport from fills; PURPOSE: EXECUTION E2 dollar row |
+| 2026-12-03T01:10:54Z | W137.4 | CLOSED — W137.4 cut peak memory of settle (1.17 GiB to 183 MiB) and evidence weekly (1.13 GiB to 406 MiB) on fixtures; fix deployed, box not yet GREEN. (commit `f62c380`) |
