@@ -58,7 +58,7 @@ $10k and $100k are identical: the $25 event cap binds before bankroll does. The 
 | 4 | NBA · NBA_SPREAD · T2 · FADE | 187 | 56 | 10 [-8, 29] | 25 / 12 | 150: not judged | yes |
 | 5 | NBA · NBA_GAME_TOTAL · T2 · MOMENTUM | 179 | 99 | 13 [-3, 30] | 35 / 10 | 150: not judged | yes |
 
-**What to wire / switch on first (capacity order):** NBA spread T3 FADE, then NBA spread T2 MOMENTUM. Together they carry 1,710 of the 2,660 contracts/day across the five top cells. Both fill thinly (6% and 16%), so fill rate and then judged n are what limit them. None is armed by this table. NBA team-total T3 MOMENTUM ranks third on capacity but has no cell fills, so its row borrows the arm × sport net and cannot be judged.
+**What to wire / switch on first (capacity order):** NBA spread T3 FADE, then NBA spread T2 MOMENTUM. Together they carry 1,710 of the 2,297 contracts/day across the five top cells. Both fill thinly (6% and 16%), so fill rate and then judged n are what limit them. None is armed by this table. NBA team-total T3 MOMENTUM ranks third on capacity but has no cell fills, so its row borrows the arm × sport net and cannot be judged.
 
 ## Every other cell
 41 cells carry a priced ceiling and 13 have no net (no fills for that arm × sport). Every cell is listed with its n in `ceiling.json`; each is "not judged" (0 of 54 cells with fills reached its judged n). Cells with orders but no fills are carried by placed count in the box result.
