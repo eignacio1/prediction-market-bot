@@ -1492,3 +1492,4 @@
 | 2026-12-03T00:45:42Z | B-140 | W137.6 prize per arm x sport from fills; PURPOSE: EXECUTION E2 dollar row |
 | 2026-12-03T01:10:54Z | W137.4 | CLOSED — W137.4 cut peak memory of settle (1.17 GiB to 183 MiB) and evidence weekly (1.13 GiB to 406 MiB) on fixtures; fix deployed, box not yet GREEN. (commit `f62c380`) |
 | 2026-12-03T01:16:43Z | W137.4 | CLOSED — merge confirmed, HEAD (f6870ab) is ancestor of origin/main — W137.4 box memory fix merged and deployed; GREEN read pending next slate |
+| 2026-12-03T01:34:55Z | W137.2 | CLOSED — merge confirmed, HEAD (68c3bcb) is ancestor of origin/main — d6_read credits NBA props cells (EXP047) at layer 1; PR #662 merged f6870ab; reader only |
