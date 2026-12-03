@@ -408,3 +408,13 @@ perishable snapshots (NBA lineups / refs, NHL goalies / refs, NFL inactives 12-0
 **Pattern:** VERIFICATION / REPEAT — the same failure (usage wall) as the prior week, and the controllable that caused it was not checked.
 **Rule (MUSE_MONDAY_CHECKLIST):** before any Muse message, state runs per day x cost per run against the week's budget, with the number;
 "set" may not be said without it. Every Muse plan carries a usage throttle that stops backfill before snapshots.
+
+### W79 — 2026-12-02 19:36 PT · SW-10 · eight box-memory blocks in seven waves fixed symptoms; the cause was on a list from 11-30 and never scheduled
+
+**What:** Waves 131-138 sent eight memory blocks (W131.2, W132.1, W133.1, W134.2, W134.6, W135.4, W137.4, W138.4; 13 merged PRs). Each one
+fixed whichever process topped memory that day. W134.2 (#638, 12-01) found the cause: 155 whole-log reads in 89 files
+(`tests/ledger_read_allowlist.txt`), whose memory grows every day with the logs. It froze the list so it could only shrink. The window owns
+the backlog and never scheduled the burn-down, so every wave found the next hog. The operator: "Why the fuck wasn't fix 1 implemented
+already? How many fucking blocks have we sent trying to fix the box". **Pattern:** STRATEGY: incident fixes in place of the root cause.
+**Rule:** an incident fixed twice gets its root cause in the backlog as NOW, with a burn-down measure (here: recurring whole-log readers
+→ 0), and every wave carries a block on it until the measure is met. Added as Wave 138.5 / B-149.

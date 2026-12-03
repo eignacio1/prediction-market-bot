@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-10 · Wave 138 (12-02 19:55 PT): four Sonnet blocks, 138.1-138.4, all independent, all runnable the moment they're pasted. Wave 137 closed (all six merged). Box NOT GREEN yet (GG-2030; GREEN read after tonight's slate); five approved installs wait on it. Muse dark to 12-07.**
+> **SW-10 · Wave 138 (12-02 19:55 PT): five Sonnet blocks, 138.1-138.5, all independent, all runnable the moment they're pasted. Wave 137 closed (all six merged). Box NOT GREEN yet (GG-2030; GREEN read after tonight's slate); five approved installs wait on it. Muse dark to 12-07.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -100,7 +100,7 @@ red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind 
 
 **Close notes (SW-10, 12-01 02:45 PT):** the distance table was NOT recomputed at the Wave 135 or 136 closes (rule 12). From W136.4 on, `distance_read` computes E1-E3 from the fill join and marks rows STALE after 7 days. The window recomputes the table at the Wave 137 close from one distance_read. PAM row correction: NHL now has 853 players / 1,814 PIT records (W136.2), not "none". **Box 12-01 (mem_sample_read 10:31Z, 587 samples since 00:45Z): min MemAvailable 29 MB at 10:24Z (run_nba_pregame_shadow_settle.py 519 MB), 30 samples under 250 MB, 0 OOM kills (swap absorbed it); at 10:31Z run_evidence_weekly.py rss 537 MB, peak 736 MB, swap 773 MB. NOT GREEN. The five installs were not filed.**
 
-## ▶ NOW — WAVE 138 · SW-10 · four Sonnet blocks, 138.1-138.4 (operator 12-02 19:19 PT: "137 finished - send me 4 for the next wave")
+## ▶ NOW — WAVE 138 · SW-10 · five Sonnet blocks, 138.1-138.5 (operator 12-02 19:19 PT: "137 finished - send me 4 for the next wave"; 138.5 added 19:40 PT, the box's root cause, W79)
 
 **Wave 137 result (verified on GitHub 12-02 19:30 PT; all six merged):**
 - 137.1 (#658): router v2 split pooling, flag off. Its power calendar is the wave's main finding: at today's evidence rate (8.24 arm-order
@@ -130,6 +130,8 @@ red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind 
 - 138.2 (B-146): connector (rule 25). PAM / archive / NHL leaves actually reach the tree logs, so a switch-on is a real test.
 - 138.3 (B-143): PROOF for the pot-of-gold arm (DOCTRINE §6). Today it cannot earn under router v2.
 - 138.4 (B-145): Hard Rule 14. The last named memory peak between the box and GREEN, which unblocks five approved installs.
+- 138.5 (B-149): the root cause of every box-memory block so far: recurring jobs that load whole logs. Batch 1 of a burn-down that runs
+  every wave until the recurring list is zero (W79).
 
 **Left out:** switch-ons (B-141, after GREEN), placement switch-on (B-142, operator's call), NBA props layer 2 (B-148, needs the props
 install), Muse goalie / ref vendoring (B-134, Muse dark to 12-07). **Surface:** 0 every block. **Dependencies: none.**
@@ -143,6 +145,8 @@ install), Muse goalie / ref vendoring (B-134, Muse dark to 12-07). **Surface:** 
 - **138.3:** `decision_trees/evidence/` (pipeline.py, model.py, sequential.py, weekly.py, calendar.py), new `scripts/w138_3_*`, new
   `12_EXPLORATORY/pot_of_gold_evidence/`. Read only: `quant/retro_route.py` (POT_OF_GOLD net already in `extra_nets`).
 - **138.4:** `scripts/demo_fill_forward_report.py` and modules only it imports, `scripts/mem_sample_read.py`.
+- **138.5:** the recurring whole-log readers on `tests/ledger_read_allowlist.txt`, except any file another 138 block owns; new
+  `12_EXPLORATORY/box_memory/BURN_DOWN.md`.
 - **Shared, append-only:** `GOVERNANCE_GAP_LOG.md`, `HYPOTHESIS_DOCTRINE.md`, `DECISION_LOG.md`, `ASSET_REGISTRY.toml`,
   `tests/ledger_read_allowlist.txt` (shrink-only). Rebase before pushing, regenerate the gap index, next free GG id at push time. After any merge, grep for conflict markers before committing.
 
@@ -266,6 +270,32 @@ settle and weekly jobs; this is the last named peak.
    per-hour minima after your deploy time (not the overall minimum, which still shows 12-02). Don't call it GREEN. The window does the GREEN read after the next slate.
 5. Handoff: peak before / after and how measured, the 17-23Z process, deploy proof, mem_sample stem, what you did NOT verify.
 END OF BLOCK W138.4
+```
+
+### W138.5 — ROOT CAUSE: EVERY RECURRING JOB STOPS LOADING WHOLE LOGS (B-149, BATCH 1)
+
+```
+W138.5 - BOX ROOT CAUSE - CONVERT THE RECURRING WHOLE-LOG READERS (tests/ledger_read_allowlist.txt x deploy/cron.conf / RUNTIME_REGISTRY)
+TO INCREMENTAL OR BOUNDED READS, SO MEMORY STOPS GROWING WITH THE LOGS - MODEL: Sonnet
+PURPOSE: PLUMBING (Hard Rule 14), root cause of GG-2014. Eight memory blocks in seven waves fixed whichever job topped memory that day;
+the cause is 155 whole-log reads in 89 files whose memory grows every day (W79). Measure: recurring whole-log readers on the allowlist,
+now -> 0, and the allowlist line count.
+
+0. Session start per CLAUDE.md. Read ADR-0079, GG-2014, tests/test_no_whole_file_ledger_reads.py, tests/ledger_read_allowlist.txt,
+   deploy/cron.conf and RUNTIME_REGISTRY.toml. NOT YOURS (other 138 blocks own them; skip them): demo_fill_forward_report.py,
+   mem_sample_read.py, arm_orders_read.py, box_tasks.py, shadow_route.py, filter_supply.py, pam_splits.py, decision_trees/evidence/.
+1. The list: join the allowlist with cron.conf and the registry. Per entry: recurring (cron / service, with its schedule) or one-off
+   (installer, repair, preflight). Rank the recurring ones by how often they run x the size of the log they read (sizes from the newest
+   box read that has them, else mark unknown).
+2. Convert the recurring readers, biggest first, as many as this session can do with proof: read only new rows since a small state file
+   (offset + running totals), or a bounded window, or stream line by line. Each conversion: output byte-identical on a fixed fixture
+   before / after (for incremental state: identical after a cold start and after N incremental runs), then prune it from the allowlist.
+3. One-offs stay on the list, marked `# one-off` in a comment line above them (the test still counts them; no exemption mechanism).
+4. Tests; merge on green (rebase and re-run `--prune` if another block pruned the allowlist first). One deploy_truth_read is allowed via the
+   existing task, only if the merge needs proving on the box: 138.4 owns the memory reads.
+5. Write 12_EXPLORATORY/box_memory/BURN_DOWN.md: the ranked recurring list, what this batch converted, what's left (it is the next wave's
+   batch). Handoff: recurring readers before / after, allowlist lines before / after, what you did NOT verify.
+END OF BLOCK W138.5
 ```
 
 ---
