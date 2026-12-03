@@ -324,8 +324,13 @@ def health(root: Path, now: datetime) -> tuple[str, str]:
     if not p.exists():
         return "IDLE", "no in-play pass logged yet"
     cut = now - timedelta(hours=24)
-    passes = [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
-    recent = [x for x in passes if datetime.fromisoformat(x["ts_utc"]) >= cut]
+    from prediction_market_bot.io_jsonl import iter_lines   # W138.5: stream; only the last 24 h of passes is kept
+    recent = []
+    for l in iter_lines(p):
+        if l.strip():
+            x = json.loads(l)
+            if datetime.fromisoformat(x["ts_utc"]) >= cut:
+                recent.append(x)
     bad = [x for x in recent if x.get("recency") == "FAIL"]
     if bad:
         return "FAIL", f"{len(bad)} pass(es) in 24h with a live game and no row: last {bad[-1]['ts_utc']} ({bad[-1]['recency_detail']})"

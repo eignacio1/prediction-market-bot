@@ -15,6 +15,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+from prediction_market_bot.io_jsonl import iter_lines  # noqa: E402  W138.5: stream the cell ledgers (50-90 MB each), do not read them whole
 MT = {"MONEYLINE": "NBA_MONEYLINE", "SPREAD": "NBA_SPREAD", "GAME_TOTAL": "NBA_GAME_TOTAL", "TEAM_TOTAL": "NBA_TEAM_TOTAL"}
 BAND = {"T1": "T1_MULTI_DAY", "T2": "T2_SAME_DAY", "T3": "T3_PRE_TIP"}
 
@@ -40,14 +42,18 @@ def main(argv=None) -> int:
     for m, mt in MT.items():
         for b, bd in BAND.items():
             p = Path(a.ledger_dir) / f"NBA_{mt}_{b}.jsonl"
-            rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
-            n = sum(valid(r, sha) for r in rows)
+            n = total = 0
+            if p.exists():
+                for l in iter_lines(p):
+                    if l.strip():
+                        total += 1
+                        n += bool(valid(json.loads(l), sha))
             if n:
                 ok += 1
-                print(f"FLIP-OK  {mt}/{bd}: {n}/{len(rows)} valid rows -> "
+                print(f"FLIP-OK  {mt}/{bd}: {n}/{total} valid rows -> "
                       f'promote_cell_status(MarketType.{mt}, ExecutionBand.{bd}, CellStatus.SHADOW, superseding_reference="EXP-038")')
             else:
-                print(f"NO-ROWS  {mt}/{bd}: {len(rows)} rows, 0 valid -> leave NOT_IMPLEMENTED")
+                print(f"NO-ROWS  {mt}/{bd}: {total} rows, 0 valid -> leave NOT_IMPLEMENTED")
     return 0 if ok else 1
 
 

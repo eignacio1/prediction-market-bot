@@ -1141,15 +1141,20 @@ _NBA_AUTOFLIP_TYPES = {"nba_moneyline", "nba_spread", "nba_game_total", "nba_tea
 
 
 def _apply_nba_game_promotions() -> None:
+    import itertools
     import json
     from pathlib import Path
 
     path = Path(__file__).resolve().parents[3] / "exp_output" / "PREGAME_SHADOW" / "nba_promotions.jsonl"
+    from prediction_market_bot.io_jsonl import iter_lines   # W138.5: streamed (this runs at every import of the registry)
     try:
-        lines = path.read_text().splitlines()
+        lines = iter_lines(path)
+        first = next(lines, None)
     except OSError:
         return
-    for line in lines:
+    if first is None:
+        return
+    for line in itertools.chain([first], lines):
         try:
             rec = json.loads(line)
             mt, bd = MarketType(rec["market_type"]), ExecutionBand[rec["band"]]

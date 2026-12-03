@@ -224,7 +224,8 @@ class Runtime:
     def _injuries(root: Path) -> list:
         p = root / "exp_output" / "NFL" / "INJURY_SNAPSHOTS" / "snapshots.jsonl"
         try:
-            last = p.read_text().strip().splitlines()[-1]
+            from prediction_market_bot.io_jsonl import last_line   # W138.5: tail block read, not the whole snapshot history
+            last = last_line(p)
             d = json.loads(last)
             return [{**r, "_captured_utc": d.get("captured_utc")} for r in d.get("rows", []) if r.get("is_qb")]
         except Exception:

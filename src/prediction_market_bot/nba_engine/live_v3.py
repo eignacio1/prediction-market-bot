@@ -23,6 +23,7 @@ from typing import Optional
 import pandas as pd
 
 from prediction_market_bot.c1_signal_ingestion.nba_availability import ET, UNREPORTED
+from prediction_market_bot.io_jsonl import iter_lines
 from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name
 from prediction_market_bot.nba_engine import engine_v2 as V, engine_v3 as V3, engine_v4 as V4, live as L, live_v2 as L2, why as W
 from prediction_market_bot.pregame_shadow.nba_forecaster import parse_market_ticker
@@ -227,7 +228,7 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
     f_out = out_dir / "rows.jsonl"
     done = set()
     if f_out.exists():
-        done = {json.loads(l)["event_ticker"] for l in f_out.read_text().splitlines() if l.strip()}
+        done = {json.loads(l)["event_ticker"] for l in iter_lines(f_out) if l.strip()}   # W138.5: streamed, not read whole
     logged, skipped, seen = 0, [], {}
     for day in sorted({(now + timedelta(days=d)).strftime("%Y-%m-%d") for d in (0, 1)}):
         arch = L.read_archive(day, archive_dir) + L.read_archive((now - timedelta(days=1)).strftime("%Y-%m-%d"), archive_dir)

@@ -204,9 +204,19 @@ def test_the_allowlist_exists_and_is_sorted_and_documented():
 
 def _prune():
     found, allow = scan_all(), load_allow()
-    head = [ln for ln in ALLOW.read_text().splitlines() if ln.startswith("#")]
     kept = {k: min(n, found.get(k, 0)) for k, n in allow.items() if found.get(k, 0) > 0}
-    ALLOW.write_text("\n".join(head + [f"{k} = {kept[k]}" for k in sorted(kept)]) + "\n")
+    out, pending = [], []                      # W138.5: comments stay where they are; a '# one-off' line goes with its entry
+    for ln in ALLOW.read_text().splitlines():
+        if ln.startswith("# one-off"):
+            pending = [ln]
+        elif ln.startswith("#"):
+            out.append(ln)
+        elif ln.strip():
+            k = ln.rpartition(" = ")[0]
+            if k in kept:
+                out += pending + [f"{k} = {kept[k]}"]
+            pending = []
+    ALLOW.write_text("\n".join(out) + "\n")
     print(f"allowlist: {len(allow)} -> {len(kept)} entries ({sum(allow.values())} -> {sum(kept.values())} reads)")
 
 

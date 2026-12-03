@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from w59_3_nba_flip_check import BAND, MT, ROOT, frozen_model_sha, valid  # noqa: E402
+from prediction_market_bot.io_jsonl import iter_lines  # noqa: E402  W138.5: stream, do not read whole
 
 NOT_BEFORE = date(2026, 10, 20)
 BAND_ENUM = {"T1": "T1_MULTI_DAY", "T2": "T2_SAME_DAY", "T3": "T3_PRE_TIP"}
@@ -37,7 +38,7 @@ def main(argv=None) -> int:
     sha = frozen_model_sha()
     done = set()
     if out.exists():
-        for l in out.read_text().splitlines():
+        for l in iter_lines(out):
             try:
                 r = json.loads(l)
                 done.add((r["market_type"], r["band"]))
@@ -48,16 +49,17 @@ def main(argv=None) -> int:
         for b, bd in BAND.items():
             key = (mt.lower(), bd)
             p = led / f"NBA_{mt}_{b}.jsonl"
-            rows = []
+            n = 0
             if p.exists():
-                for l in p.read_text().splitlines():
+                for l in iter_lines(p):
                     try:
-                        rows.append(json.loads(l))
+                        r = json.loads(l)
                     except ValueError as exc:
                         # W77.3/GG-764 sweep: a torn cell-ledger row shrinks n
                         # that decides the flip; report, never silent.
                         print(f"[CORRUPT_READ] {p.name}: torn row skipped ({exc})", file=sys.stderr)
-            n = sum(valid(r, sha) for r in rows)
+                        continue
+                    n += bool(valid(r, sha))             # W138.5: count as it streams; no row list is held
             if n and key not in done:
                 new.append({"ts_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "market_type": key[0],
                             "band": bd, "valid_rows": n, "superseding_reference": "EXP-038"})

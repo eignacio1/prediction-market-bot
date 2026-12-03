@@ -25,7 +25,8 @@ from prediction_market_bot.pregame_shadow.nfl_forecaster import (  # noqa: E402
     NFLScheduleIndex, parse_market_ticker)
 from prediction_market_bot.pregame_shadow.nfl_settlement import join_row, typed_join  # noqa: E402
 from prediction_market_bot.pregame_shadow.settle_result import FINAL, LOOKUP_FAILED  # noqa: E402
-from prediction_market_bot.pregame_shadow.scoring import first_row_per_market  # noqa: E402
+from prediction_market_bot.io_jsonl import iter_lines  # noqa: E402
+from prediction_market_bot.pregame_shadow.scoring import first_row_per_market_stream  # noqa: E402  W138.5
 
 
 def _alarm(alarms, cell: str, row: dict, reason: str) -> None:
@@ -58,14 +59,14 @@ def settle(ledger_dir: Path, sched: pd.DataFrame, clim: dict, prefix: str = "NFL
     out_dir = ledger_dir / "settled"
     counts: dict[str, int] = {}
     for path in sorted(ledger_dir.glob(f"{prefix}_*_T[123].jsonl")):
-        rows = [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
+        rows = (json.loads(x) for x in iter_lines(path) if x.strip())     # W138.5: streamed; one row per market is kept
         out_path = out_dir / path.name
         have = set()
         if out_path.exists():
             have = {(j["market_ticker"], j["band"]) for j in
-                    (json.loads(x) for x in out_path.read_text().splitlines() if x.strip())}
+                    (json.loads(x) for x in iter_lines(out_path) if x.strip())}
         new = []
-        for r in first_row_per_market(rows):
+        for r in first_row_per_market_stream(rows):
             if (r["market_ticker"], r["band"]) in have:
                 continue
             p = parse_market_ticker(r["market_ticker"])
@@ -95,14 +96,14 @@ def settle_mlb(ledger_dir: Path, games: pd.DataFrame, alarms: "list | None" = No
     out_dir = ledger_dir / "settled"
     counts: dict[str, int] = {}
     for path in sorted(ledger_dir.glob("MLB_*_T[123].jsonl")):
-        rows = [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
+        rows = (json.loads(x) for x in iter_lines(path) if x.strip())     # W138.5: streamed; one row per market is kept
         out_path = out_dir / path.name
         have = set()
         if out_path.exists():
             have = {(j["market_ticker"], j["band"]) for j in
-                    (json.loads(x) for x in out_path.read_text().splitlines() if x.strip())}
+                    (json.loads(x) for x in iter_lines(out_path) if x.strip())}
         new = []
-        for r in first_row_per_market(rows):
+        for r in first_row_per_market_stream(rows):
             if (r["market_ticker"], r["band"]) in have:
                 continue
             res = ms.typed_join(r, finals, now)

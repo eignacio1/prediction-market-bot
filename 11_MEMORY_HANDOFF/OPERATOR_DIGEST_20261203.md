@@ -15,6 +15,8 @@ Moves: DEPTH (factor leaves reach the tree). Nothing for you to decide; the swit
 
 ## W138.4 — box memory
 The report job that was eating 562 MB of the box's memory now uses about a quarter as much in testing, with identical output. It is deployed. I could not name the process that starved the box 12-02 evening: it shows only as "python". Two more scripts also go low on memory (capacity read, calibration). The box is NOT green; that read waits for the next slate. Pillar: plumbing. No real money involved.
+## W138.5 - the box's memory problem, root cause work (plain English)
+The box kept running out of memory because many scheduled jobs read whole log files that grow every day. Today 20 of those jobs were changed to read a line at a time instead; the output of the ones I could compare side by side is identical. The jobs still reading whole files now read small daily or settings files, not growing logs. Not yet proven on the box itself, and the change is waiting to merge: the automatic test run is red on one unrelated test from another block that was already red on main. No real money touched.
 
 ## W138.1 — why the trees see about 8 games a week
 The 8 a week was never a routing problem. It counts only games where our order actually filled. Orders are sent on 10 to 37 games a week per arm; most just don't fill, because nobody trades at our price in the 60 seconds we wait (NBA team totals: 0 fills in 1,400 orders). The cap and bug problems that did cost games were already fixed. I shipped no switch. One mistake: I merged a change while another wave's test was red; it doesn't touch orders, and it's logged. Still your call: the NFL rule that withholds NFL orders. No real money at risk.

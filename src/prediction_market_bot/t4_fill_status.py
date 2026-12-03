@@ -81,7 +81,8 @@ def load_fill_status(path: Path = DEFAULT_SIDECAR) -> dict[str, dict]:
     path = Path(path)
     if not path.exists():
         return out
-    for line in path.read_text().splitlines():
+    from prediction_market_bot.io_jsonl import iter_lines   # W138.5: streamed, not read whole
+    for line in iter_lines(path):
         line = line.strip()
         if not line:
             continue

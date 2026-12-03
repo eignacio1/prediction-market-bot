@@ -23,6 +23,19 @@ def first_row_per_market(rows: Iterable[dict]) -> list[dict]:
     return list(seen.values())
 
 
+def first_row_per_market_stream(rows: Iterable[dict]) -> list[dict]:
+    """W138.5 (GG-2014): ``first_row_per_market`` over a stream, holding one row per (market, band) instead of every row.
+    Same result and order: the row with the smallest ``ts_utc`` per key (the earliest in the input on a tie), keys ordered by
+    that row's (``ts_utc``, input position), which is what the stable sort in ``first_row_per_market`` produces."""
+    best: dict[tuple[str, str], tuple] = {}
+    for i, r in enumerate(rows):
+        k = (r["market_ticker"], r["band"])
+        cur = best.get(k)
+        if cur is None or r["ts_utc"] < cur[0]:
+            best[k] = (r["ts_utc"], i, r)
+    return [v[2] for v in sorted(best.values(), key=lambda v: (v[0], v[1]))]
+
+
 def brier(p: float, y: float) -> float:
     return (p - y) ** 2
 

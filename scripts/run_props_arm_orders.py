@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections import Counter
+from collections import Counter, deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from prediction_market_bot.decision_trees import props_arm_orders as pao  # noqa: E402
+from prediction_market_bot.io_jsonl import iter_lines  # noqa: E402
 
 
 def recent_rows(ledger_dir: Path, now: datetime, window_min: float) -> list:
@@ -29,7 +30,7 @@ def recent_rows(ledger_dir: Path, now: datetime, window_min: float) -> list:
     lo = now - timedelta(minutes=window_min)
     for p in sorted(ledger_dir.glob("*NBA_PLAYER_*_T[23].jsonl")):
         try:
-            lines = p.read_text().splitlines()[-4000:]
+            lines = deque(iter_lines(p), maxlen=4000)   # W138.5: streamed; keeps the last 4000 lines only
         except OSError:
             continue
         for line in lines:

@@ -240,10 +240,11 @@ def sec_services(repo: Path, now: datetime, run: Run = default_run) -> dict:
                      "state": "bad" if alarms else ("warn" if any(ln.startswith("UNKNOWN") for ln in lines) else "ok")})
     last = None
     try:
-        for ln in (repo / "logs" / "vps_deploy_decisions.jsonl").read_text().splitlines():
-            rec = json.loads(ln)
-            if rec.get("t4_mlb_verdict") not in (None, "", "none", "not_applicable"):
-                last = rec
+        with open(repo / "logs" / "vps_deploy_decisions.jsonl") as fh:   # W138.5: streamed (the dashboard service reads this per request)
+            for ln in fh:
+                rec = json.loads(ln)
+                if rec.get("t4_mlb_verdict") not in (None, "", "none", "not_applicable"):
+                    last = rec
     except (OSError, ValueError):
         pass
     rows.append({"label": "Last deploy's t4-mlb restart decision", "source": "logs/vps_deploy_decisions.jsonl (GG-432)",

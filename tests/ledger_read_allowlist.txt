@@ -1,102 +1,145 @@
 # W134.2 (GG-2014): existing whole-file ledger readers. This list may only shrink (tests/test_no_whole_file_ledger_reads.py).
 # Format: path::function::call = count. Fix a reader, then `python tests/test_no_whole_file_ledger_reads.py --prune`. W134.6 removes the first ones.
+# one-off
 scripts/apply_resolved_hits.py::main::read_text = 1
+# one-off
 scripts/archive_cron_install.py::_backup::read_text = 1
+# one-off
 scripts/archive_cron_install.py::readback::read_text = 2
+# one-off
 scripts/archive_dense_install.py::readback::read_text = 1
+# one-off
 scripts/blend_test_read.py::build::read_text = 1
+# one-off
 scripts/blend_test_read.py::main::read_text = 1
+# one-off
 scripts/box_memory_read.py::main::read_text = 3
 scripts/build_visual_dashboard_html.py::_engine_cells::read_text = 1
+# one-off
 scripts/data_offload_install.py::readback::read_text = 1
 scripts/demo_fill_forward_report.py::main::read_text = 1
+# one-off
 scripts/demo_fill_timing_audit_collect.py::main::read_text = 1
+# one-off
 scripts/disk_retention_install.py::readback::read_text = 2
 scripts/distance_to_optimum.py::proof::read_text = 2
+# one-off
 scripts/evidence_boundary_census.py::run::read_text = 1
+# one-off
 scripts/evidence_weekly_install.py::readback::read_text = 2
+# one-off
 scripts/first_look_verdicts_read.py::main::read_text = 2
 scripts/generate_project_state.py::sec_calibration::read_text = 1
 scripts/generate_project_state.py::sec_forward_test::read_text = 1
+# one-off
 scripts/gg157_fill_haircut_analysis.py::<module>::json.load = 1
+# one-off
 scripts/gg271_bound_t4_rejected_positions.py::main::read_text = 2
 scripts/mlb_board_daily.py::input_status::read_text = 1
+# one-off
 scripts/mlb_board_install.py::readback::read_text = 1
+# one-off
 scripts/mlb_opening_day_preflight.py::preflight::read_text = 3
-scripts/nba_cell_autoflip.py::main::read_text = 2
+# one-off
 scripts/nba_combo_shadow_install.py::readback::read_text = 3
+# one-off
 scripts/nba_engine_catchup_install.py::readback::read_text = 4
+# one-off
 scripts/nba_engine_coverage_read.py::main::read_text = 1
+# one-off
 scripts/nba_engine_cron_install.py::readback::read_text = 4
+# one-off
 scripts/nba_engine_props_shadow_install.py::readback::read_text = 2
+# one-off
 scripts/nba_engine_v3_cron_install.py::readback::read_text = 4
+# one-off
 scripts/nba_lineup_window_install.py::readback::read_text = 1
+# one-off
 scripts/news_burst_capture_install.py::readback::read_text = 1
 scripts/nfl_combo_shadow.py::main::json.load = 1
+# one-off
 scripts/nfl_combo_shadow_install.py::readback::read_text = 2
+# one-off
 scripts/nfl_inplay_install.py::readback::read_text = 2
+# one-off
 scripts/nhl_event_store_install.py::readback::read_text = 2
+# one-off
 scripts/nhl_inplay_install.py::readback::read_text = 2
-scripts/nhl_inplay_shadow.py::health::read_text = 1
+# one-off
 scripts/pam_state_backfill_nba.py::main::json.load = 1
+# one-off
 scripts/passyds_install.py::readback::read_text = 1
-scripts/passyds_prekickoff_snapshot.py::_recent_keys::read_text = 1
+# one-off
 scripts/picks_sheet_cron_install.py::readback::read_text = 2
+# one-off
 scripts/picks_sheet_read.py::main::json.load = 1
 scripts/project_ops.py::sec_feeds::read_text = 1
-scripts/project_ops.py::sec_services::read_text = 1
+# one-off
 scripts/props_arm_orders_install.py::readback::read_text = 2
+# one-off
 scripts/props_c2_read.py::main::read_text = 1
+# one-off
 scripts/ride_board_install.py::readback::read_text = 2
+# one-off
 scripts/run_exp019b_empirical.py::main::json.load = 1
+# one-off
 scripts/run_exp030_t4_structure.py::load_rows::json.load = 1
 scripts/run_nba_engine_props_shadow.py::main::read_text = 7
 scripts/run_nba_player_points_shadow_settle.py::main::read_text = 1
-scripts/run_nba_player_points_shadow_settle.py::settle::read_text = 2
-scripts/run_nfl_inplay_shadow.py::health::read_text = 1
 scripts/run_pregame_shadow_settle.py::main::read_text = 1
-scripts/run_pregame_shadow_settle.py::settle::read_text = 2
-scripts/run_pregame_shadow_settle.py::settle_mlb::read_text = 2
-scripts/run_props_arm_orders.py::recent_rows::read_text = 1
+# one-off
 scripts/run_t153_haircut.py::build_spread_model_from_log::read_text = 1
+# one-off
 scripts/run_t153_haircut.py::main::read_text = 2
+# one-off
 scripts/run_t177_v2_backtest.py::main::json.load = 1
+# one-off
 scripts/run_t367_ab_window_repull.py::build_report::read_text = 1
+# one-off
 scripts/run_t4_budget_sim.py::build_parametric_report::read_text = 1
 scripts/runtime_registry.py::probe_local::json.load = 1
+# one-off
 scripts/source_capture_install.py::readback::read_text = 2
+# one-off
 scripts/t3_lock_stagger.py::readback::read_text = 1
+# one-off
 scripts/t437_task2_classify.py::main::json.load = 1
+# one-off
 scripts/t502_repair_d2_stuck_open.py::main::read_bytes = 3
+# one-off
 scripts/t503_repair_d1_d3_epoch12.py::main::read_bytes = 3
+# one-off
 scripts/t507_gg157_haircut_rerun.py::<module>::json.load = 1
+# one-off
 scripts/t571_deliverable2_confirmed_only_recompute.py::main::json.load = 2
+# one-off
 scripts/t571_ticker_crosscheck.py::main::json.load = 2
+# one-off
 scripts/t573_duplicate_ticker_full_join.py::main::json.load = 2
+# one-off
 scripts/t573_full_census.py::main::json.load = 2
+# one-off
 scripts/t573_selection_bias_test.py::main::json.load = 2
+# one-off
 scripts/t577_cohort_salvage.py::main::json.load = 3
+# one-off
 scripts/thin_capture_install.py::readback::read_text = 2
+# one-off
 scripts/train_model_v2b.py::main::json.load = 1
+# one-off
 scripts/w102_3_night/collect_night.py::<module>::json.load = 1
-scripts/w59_3_nba_flip_check.py::main::read_text = 1
+# one-off
 src/prediction_market_bot/c1_signal_ingestion/nba_store_verify.py::verify::read_text = 1
+# one-off
 src/prediction_market_bot/c1_signal_ingestion/nba_store_verify.py::write_sidecar::read_text = 1
-src/prediction_market_bot/c5_execution/market_type_registry.py::_apply_nba_game_promotions::read_text = 1
+# one-off
 src/prediction_market_bot/fetch_kalshi_prices.py::main::read_text = 1
-src/prediction_market_bot/memory_guard.py::min_available_7d::read = 1
-src/prediction_market_bot/memory_guard.py::snapshot::read_text = 1
-src/prediction_market_bot/nba_engine/attempts.py::read_attempts::read_text = 1
-src/prediction_market_bot/nba_engine/live.py::run::read_text = 1
-src/prediction_market_bot/nba_engine/live.py::write_coverage::read_text = 1
-src/prediction_market_bot/nba_engine/live_v2.py::run::read_text = 1
-src/prediction_market_bot/nba_engine/live_v3.py::run::read_text = 1
+# one-off
 src/prediction_market_bot/nfl_engine/weather_forecast.py::read_captures::read_text = 1
 src/prediction_market_bot/pregame_shadow/calibration_engine.py::load_manifest::read_text = 1
-src/prediction_market_bot/pregame_shadow/passyds_model.py::_injuries::read_text = 1
 src/prediction_market_bot/run_paper_trade.py::main::read_text = 1
 src/prediction_market_bot/run_pregame.py::main::read_text = 2
+# one-off
 src/prediction_market_bot/run_t2_sameday.py::main::read_text = 1
 src/prediction_market_bot/run_t3_pretip.py::main::read_text = 1
 src/prediction_market_bot/run_t4_live.py::_load_pregame_context::read_text = 1
-src/prediction_market_bot/t4_fill_status.py::load_fill_status::read_text = 1
