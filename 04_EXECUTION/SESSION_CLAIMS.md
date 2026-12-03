@@ -1494,3 +1494,4 @@
 | 2026-12-03T01:16:43Z | W137.4 | CLOSED — merge confirmed, HEAD (f6870ab) is ancestor of origin/main — W137.4 box memory fix merged and deployed; GREEN read pending next slate |
 | 2026-12-03T01:34:55Z | W137.2 | CLOSED — merge confirmed, HEAD (68c3bcb) is ancestor of origin/main — d6_read credits NBA props cells (EXP047) at layer 1; PR #662 merged f6870ab; reader only |
 | 2026-12-03T01:37:24Z | W137.1 | CLOSED — merge confirmed, HEAD (56349ea) is ancestor of origin/main — W137.1: split candidates enter router v2 as children with partial pooling behind PM_SPLIT_POOLING (default off, flag-off golden proof); power calendar added to 4 split PREREGs; PR #658 merged; filter_leaves hook for 137.3 in handoff |
+| 2026-12-03T02:10:13Z | W137.6 | CLOSED — W137.6: PRIZE row in distance_to_optimum = $163/day [-213, 539] at $10k from real fills, 0/54 cells judged; ceiling is not a sizing rule (commit `54611a8`) |
