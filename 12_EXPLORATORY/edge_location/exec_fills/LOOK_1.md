@@ -4,7 +4,7 @@
 Data: box task `exec_fills_export` (`04_EXECUTION/BOX_TASKS/results/20261203T021151Z_exec_fills_export.md`), read 2026-12-03T02:11:59Z,
 296 of 296 forward fills (first export run lost 46 rows to the 60 KB bridge cap and was NOT used). Forward = first fill after 2026-11-20T20:00Z,
 13 days. 294 settled, 2 unsettled/void (counted, not imputed). Fee: every row carried the fee actually charged (0 schedule fallbacks).
-Rows used: `look_1_recs.jsonl` (no order ids). Code: frozen `exec_fills.py` (net, cell, game, bucket, split) + `look_1_run.py` (applies PREREG 4-5).
+Rows used: `look_1_recs.json` (no order ids). Code: frozen `exec_fills.py` (net, cell, game, bucket, split) + `look_1_run.py` (applies PREREG 4-5).
 
 ## Result: CONTINUE. No cell is SUPPORTED, none is NOT SUPPORTED.
 **Named lead** (2-6 h, all arms pooled, n_target 310): n 97 fills / 26 games, t = 0.313, OBF one-sided alpha spent 0.00046,

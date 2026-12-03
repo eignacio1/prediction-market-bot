@@ -2,12 +2,14 @@
 """H-EXEC-4 look 1 (W137.5): applies PREREG sections 4-5 on top of the frozen exec_fills.py (imported, not edited).
 Per cell: n, t = n / n_target, Lan-DeMets O'Brien-Fleming one-sided spent alpha at t, the game-clustered bootstrap interval at that spent
 level (two-sided level = 2 * alpha_t, so the lower bound is the one-sided bound), verdict. Named lead = 2-6 h, all arms pooled, n_target 310.
-Input: recs.jsonl built from the exec_fills_export box result (see LOOK_1.md)."""
+Input: recs file (look_1_recs.json = one JSON record per line; .jsonl is gitignored) built from the exec_fills_export box result (see LOOK_1.md)."""
 import json, math, sys
 from collections import defaultdict
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import exec_fills as ef  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.quant.inference import cluster_bootstrap  # noqa: E402
 from statistics import NormalDist  # noqa: E402
 
@@ -52,7 +54,8 @@ def main(recs_path: str, out: str) -> None:
         for k, v in g.items():
             allg[k] += v
     P = judge(allg, sum(len(v) for v in allg.values()), 3436)
-    json.dump({"cells": rows, "named_lead": L, "all_pooled": P}, open(out, "w"), indent=1)
+    with open(safe_out(out), "w") as fh:
+        json.dump({"cells": rows, "named_lead": L, "all_pooled": P}, fh, indent=1)
     print(json.dumps({"lead": L, "pooled": P}, indent=1))
 
 
