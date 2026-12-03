@@ -1,0 +1,2 @@
+task = "mem_sample_read"
+note = "W138.4: per-hour top process + minima after deploy c33af1b (04:18Z)"
