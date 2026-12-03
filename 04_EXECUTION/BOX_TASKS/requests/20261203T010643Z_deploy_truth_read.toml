@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W137.6: confirm capacity_read fills change (#659 fc5ad52) is on the box"
