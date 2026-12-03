@@ -87,12 +87,32 @@ def _jl(path: str) -> Iterable[dict]:
                     continue
 
 
+# W137.4: the only row fields anything after the load reads (retro_route.dedupe / add_moves / leaf_key / game_id / arm_nets and
+# series_of). A shadow row also carries its whole feature block and reasons; holding those for every settled row of every
+# sport is what put this job at 736 MB RSS on a 984 MB box. A field absent on the row stays absent, so KeyError / skip
+# behaviour downstream is unchanged.
+_KEEP = ("market_ticker", "run_id", "ts_utc", "sport", "market_type", "band", "event_ticker", "start_time_utc",
+         "mid", "yes_bid", "yes_ask", "p_yes", "y", "move")
+
+
+def _slim(r: dict) -> dict:
+    out = {k: r[k] for k in _KEEP if k in r}
+    rt = r.get("router")
+    if rt is not None:
+        out["router"] = {"arm": rt.get("arm")} if isinstance(rt, dict) else rt
+    cands = r.get("router_candidates")
+    if cands is not None:
+        out["router_candidates"] = ({n: ({"arm": c.get("arm")} if isinstance(c, dict) else c) for n, c in cands.items()}
+                                    if isinstance(cands, dict) else cands)
+    return out
+
+
 def load_rows(shadow_dir: str, nhl_dir: str) -> List[dict]:
     """Settled rows. NFL / NBA / MLB: <shadow_dir>/settled/*.jsonl (already carry `y`). NHL: raw <nhl_dir>/NHL_*.jsonl joined to
     <nhl_dir>/settled/ on (market_ticker, run_id) via `outcome`."""
     rows: List[dict] = []
     for p in sorted(glob.glob(os.path.join(shadow_dir, "settled", "*.jsonl"))):
-        rows += list(_jl(p))
+        rows += [_slim(r) for r in _jl(p)]
     for p in sorted(glob.glob(os.path.join(nhl_dir, "NHL_*.jsonl"))):
         out = {}
         for q in glob.glob(os.path.join(nhl_dir, "settled", os.path.basename(p))):
@@ -102,7 +122,7 @@ def load_rows(shadow_dir: str, nhl_dir: str) -> List[dict]:
             y = out.get((r.get("market_ticker"), r.get("run_id")))
             if y is not None:
                 r["y"] = float(y)
-                rows.append(r)
+                rows.append(_slim(r))
     rows = rr.dedupe(rows)
     rr.add_moves(rows)
     return rows

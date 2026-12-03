@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-10 · Wave 137 (revised 12-01 02:45 PT after the independent audit and tonight's box read): five Sonnet blocks, 137.1-137.5, all independent, all runnable the moment they're pasted. Box NOT GREEN (settle + weekly-evidence jobs, 519 / 736 MB peaks); no installs filed. H-EXEC-4's look is 137.5.**
+> **SW-10 · Wave 137 (revised 12-01 02:45 PT after the independent audit and tonight's box read): six Sonnet blocks, 137.1-137.6, all independent, all runnable the moment they're pasted. Box NOT GREEN (settle + weekly-evidence jobs, 519 / 736 MB peaks); no installs filed. H-EXEC-4's look is 137.5.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -97,7 +97,7 @@ red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind 
 
 **Close notes (SW-10, 12-01 02:45 PT):** the distance table was NOT recomputed at the Wave 135 or 136 closes (rule 12). From W136.4 on, `distance_read` computes E1-E3 from the fill join and marks rows STALE after 7 days. The window recomputes the table at the Wave 137 close from one distance_read. PAM row correction: NHL now has 853 players / 1,814 PIT records (W136.2), not "none". **Box 12-01 (mem_sample_read 10:31Z, 587 samples since 00:45Z): min MemAvailable 29 MB at 10:24Z (run_nba_pregame_shadow_settle.py 519 MB), 30 samples under 250 MB, 0 OOM kills (swap absorbed it); at 10:31Z run_evidence_weekly.py rss 537 MB, peak 736 MB, swap 773 MB. NOT GREEN. The five installs were not filed.**
 
-## ▶ NOW — WAVE 137 · SW-10 · five Sonnet blocks, 137.1-137.5 (operator 11-30 23:08 PT: "give me 5"; revised 12-01 02:45 PT)
+## ▶ NOW — WAVE 137 · SW-10 · six Sonnet blocks, 137.1-137.6 (operator 11-30 23:08 PT: "give me 5"; revised 12-01 02:45 PT; 137.6 added 12-02 16:39 PT: "one more distance to optimum block - next highest priority ticket")
 
 **Wave 136 result (verified on GitHub 2026-11-30 23:10 PT):** 136.1 Muse's defense-dashboard tables vendored + candidate splits flag OFF (#653); 136.2 NHL PIT archetypes (853 players / 1,814 records), H-DEPTH-PAM-8; 136.3 NFL engine v3 (weather + matchup inside the draws), flag OFF, EXP-NFLD1-001; 136.4 distance E rows read the fill join (#652). Asset registry merged (#646).
 
@@ -117,8 +117,9 @@ Tonight's box read was NOT GREEN, so 137.4 fixes the two new peaks. The H-EXEC-4
 - 137.3 (B-139): NHL PAM into a real tree.
 - 137.4: Hard Rule 14 (box) unblocking the five installs.
 - 137.5 (B-121): PROOF, the first execution verdict.
+- 137.6 (B-140): EXECUTION E2 per arm x sport and the distance to optimum in $/day.
 
-**Left out:** switch-ons (B-141, need GREEN + approvals), placement switch-on (B-142, needs LOOK_1 + approval), prize sizing (B-140), new families. **Surface:** 0 every block. **Dependencies: none.**
+**Left out:** switch-ons (B-141, need GREEN + approvals), placement switch-on (B-142, needs LOOK_1 + approval), new families. (Prize sizing B-140 joined as 137.6 on 12-02: next-ranked ticket that can run now; B-135 / B-119 / B-128 wait on GREEN and approval.) **Surface:** 0 every block. **Dependencies: none.**
 
 **File owners (no overlap):**
 - **137.1:** router v2 code (`decision_trees/shadow_route.py`, `decision_trees/evidence/`), new `12_EXPLORATORY/router_v2_pooling/`. Not `filter_supply.py`.
@@ -126,11 +127,12 @@ Tonight's box read was NOT GREEN, so 137.4 fixes the two new peaks. The H-EXEC-4
 - **137.3:** `decision_trees/filter_supply.py` (NHL branch), `decision_trees/pam_splits.py`, the `pam_nhl_pit_archetypes` entry in `ASSET_REGISTRY.toml`.
 - **137.4:** `scripts/run_nba_pregame_shadow_settle.py`, `scripts/run_evidence_weekly.py` and modules only they import.
 - **137.5:** `12_EXPLORATORY/edge_location/exec_fills/` (LOOK_1.md, SCHEDULE.md), a new read-only box task in `scripts/box_tasks.py` if one is needed, H-EXEC-4's HYPOTHESIS_DOCTRINE row.
+- **137.6:** `scripts/capacity_read.py`, `scripts/distance_to_optimum.py` (new PRIZE row only), `12_EXPLORATORY/capacity/RESULT_FILLS_W137.md`. Read only: `fill_join_read.py`, `box_tasks.py`.
 - **Shared, append-only:** `GOVERNANCE_GAP_LOG.md`, `HYPOTHESIS_DOCTRINE.md`, `DECISION_LOG.md`, `ASSET_REGISTRY.toml`. Rebase before pushing, regenerate the gap index, next free GG id at push time. Any new data file gets an `[[asset]]` with a real consumer. After any merge, grep for conflict markers before committing.
 
 **Wave 137 common rules (every block):**
 1. Read `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md` and these rules (ACTIVE_QUEUE.md NOW) from origin/main; quote the first line of each. Start immediately; never wait for another block.
-2. Box tasks: only 137.4 and 137.5 file them. One request per push; wait for `results/<same stem>.md`; re-file under a new stem if it hasn't appeared 10 minutes after the running job ends.
+2. Box tasks: only 137.4, 137.5 and 137.6 file them (137.6 only the read-only capacity_read / fill_join_read). One request per push; wait for `results/<same stem>.md`; re-file under a new stem if it hasn't appeared 10 minutes after the running job ends.
 3. Merge only on fully green CI (asset registry and ledger-read checks included). Flags ship OFF. Nothing installed, enabled or scheduled.
 4. Words: a losing look closes only that hypothesis ("hypothesis closed (ID, parked for R&D)"); never "no edge". Score per arm / leaf, net after costs. A calibration gain is not money. No score is read below its judged n.
 5. Every claim about code, data or the box in a handoff is read from the whole file or a fresh read, or marked unverified.
@@ -242,6 +244,36 @@ box export of per-fill records.
 5. Handoff: per-cell table, what it means for money in plain English, whether H-EXEC-5's switch-on is now the operator's decision
    (LOOK_1 exists), what you did NOT verify.
 END OF BLOCK W137.5
+```
+
+### W137.6 — DISTANCE TO OPTIMUM IN DOLLARS: PRIZE SIZING FROM THE COMPLETE FILL JOIN (B-140)
+
+```
+W137.6 - EXECUTION / PROOF - RE-SIZE THE PRIZE PER ARM x SPORT (THEN PER CELL WHERE n ALLOWS) FROM REAL DEMO FILLS NET OF FEES, AND PUT IT
+IN THE DISTANCE TABLE AS A DOLLAR ROW - MODEL: Sonnet
+PURPOSE: EXECUTION E2 by arm x sport + the distance to optimum stated in $/day with honest intervals. Fable 11-16 I-2: "the prize has
+never been sized against real fills." The 11-20 capacity table (12_EXPLORATORY/capacity/RESULT.md) priced every cell with W117.1's crossing
+estimate, before the complete fill join existed (#608: E1 258 / 3,715 filled, E2 +0.075 per filled contract after fees, n 706).
+
+0. Session start per CLAUDE.md. Read 12_EXPLORATORY/capacity/RESULT.md in full, scripts/capacity_read.py, scripts/fill_join_read.py,
+   scripts/distance_to_optimum.py, and the newest results/*_fill_join_read.md and *_capacity_read.md. READ ONLY: fill_join_read.py,
+   scripts/box_tasks.py, 12_EXPLORATORY/edge_location/exec_fills/ (137.5 owns those).
+1. Net per FILLED contract after the fee actually charged, per arm x sport, from the fill join (game-clustered interval, n fills, n games).
+   If the fill join's output carries no arm / sport, extend capacity_read.py (you own it) to join order_id -> arm / series from
+   orders.jsonl against the fill join's cached output on the box; if no cache exists, report per-book only and write the exact hook needed.
+2. Ceiling per arm x sport, the method of RESULT.md with three changes: net = the filled-contract net from step 1; opportunities/day x
+   the MEASURED fill rate (E1 per arm x sport), not every order; the scenario knobs ($1k / $10k / $100k, 1% stake, $25 event cap) unchanged
+   and labelled scenario knobs. Per cell only where that cell has >= its judged n of fills; every other cell is listed with its n and
+   "not judged". Every row: point [low, high], n, and "spans 0" when it does.
+3. distance_to_optimum.py: add a PRIZE row (median-point $/day at $10k, its interval, source file and date, count of cells judged). No
+   other row changes; fixed-fixture test that the other rows are byte-identical.
+4. Box: file only the allowlisted read-only tasks capacity_read and fill_join_read (one per push, after deploy_truth_read confirms your
+   capacity_read change is on the box). Merge on green.
+5. Write 12_EXPLORATORY/capacity/RESULT_FILLS_W137.md: the new table beside the 11-20 one, what moved and why, and the ranking of what to
+   wire / switch on first by capacity (not by net while net is below judged n). Kelly stays 0; this is a ceiling, not a sizing rule. Words:
+   a negative or 0-spanning row is "routed to ride / no bet in these leaves", never "no edge".
+6. Handoff: the PRIZE row, the top 5 by capacity, how many cells are judged, what you did NOT verify.
+END OF BLOCK W137.6
 ```
 
 

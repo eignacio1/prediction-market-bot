@@ -474,7 +474,7 @@
     },
     {
       "id": "B-140",
-      "status": "NEXT",
+      "status": "NOW",
       "lane": "quant",
       "rank": "quant",
       "title": "Prize sizing per cell from the complete fill join: fillable size x net per filled contract, to rank which cells to wire and switch on first",
