@@ -35,10 +35,8 @@ None of these reads an append-only log; each reads one JSON document (or an md f
 | paused: `mlb_board_daily`, `nfl_combo_shadow` | paused | stamp JSON, combos JSON | convert or mark when un-paused |
 | `demo_fill_forward_report.py::main` | daily 11:25 | `logs/demo_fill_policy.jsonl` (~115 MB) | **owned by another W138 block** |
 
-One-offs (installers' `readback`, repairs, preflight, one-time analyses, `t5xx`/`t57x`) stay on the allowlist; there are 59 files. They are not marked
-with a `# one-off` comment (see "Not done").
+One-offs (installers' `readback`, repairs, preflight, one-time analyses) stay on the allowlist: 63 entries in 59 files, each marked `# one-off` above it.
+`--prune` now keeps comments in place (it used to move them to the top), so the marks survive.
 
 ## Not done
-- The `# one-off` comment lines above the one-off allowlist entries: not written. `--prune` keeps only comment lines in the header, so a comment per entry is
-  dropped on the next prune and the sorted-keys test would have to learn about them. Needs a decision on format; this table is the record for now.
 - No box read: nothing here was run on the box; memory effect on the real ledgers is **not measured**. The tracemalloc test shows an 8 MB fixture peaks >20x lower.
