@@ -49,3 +49,21 @@ def test_installer_own_paused_key_only_and_wired_not_live():
     e = [c for c in rr.load() if c["key"] == I.OWN_KEY]
     # Installed on the box 2026-11-30 (f9023ae, readback verified): the registry entry is live now.
     assert len(e) == 1 and e[0]["status"] == "live" and e[0]["reviewed"] is True
+
+
+def test_hourly_min_names_its_top_process_and_cli_prints_it(tmp_path, capsys, monkeypatch):
+    """W138.4 (GG-2030): each UTC hour reports the sample at its minimum with that sample's top process."""
+    t = lambda h, m, a, top, mb: "2026-12-02T%02d:%02d:00Z %d 100 1.0 %d %s" % (h, m, a, mb, top)
+    text = "\n".join([t(17, 0, 400, "a.py", 80), t(17, 1, 30, "demo_fill_forward_report.py", 560), t(17, 2, 300, "b.py", 90),
+                      t(18, 0, 120, "other.py", 200), t(18, 1, 500, "c.py", 10)])
+    s = R.summarize(R.parse(text))
+    assert s["hour_rows"]["12-02 17"]["top"] == "demo_fill_forward_report.py" and s["hour_rows"]["12-02 18"]["top"] == "other.py"
+    log = tmp_path / "mem_sample.log"
+    log.write_text(text + "\n")
+    monkeypatch.setattr(R, "LOG", log)
+    assert R.main(["--since", "2026-12-02 17:30"]) == 0
+    out = capsys.readouterr().out
+    assert "12-02 18: 120 MB at 18:00  other.py 200 MB  <floor" in out and "demo_fill_forward_report.py" not in out
+    assert R.main([]) == 0
+    out = capsys.readouterr().out
+    assert "12-02 17: 30 MB at 17:01  demo_fill_forward_report.py 560 MB" in out and "MIN MemAvailable 30 MB" in out

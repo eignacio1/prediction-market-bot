@@ -569,3 +569,77 @@ def test_arm_orders_report_per_arm_epoch_split():
     assert k["win_rate_fills"] == 1.0 and k["win_rate_nonfills_counterfactual"] == 0.0
     assert "RIDE|pre_epoch_yes_only" not in rep["by_arm"]  # the only pre-epoch row was NO side
     assert rep["skips_by_arm_reason"] == {"NO_BET|no_bet": 1}
+
+
+# ---- W138.4 (GG-2030): rows are cut to the keys the report reads; output must not move ----
+import inspect  # noqa: E402
+
+
+def _fat(r):
+    """Same row plus keys and values the report never reads (what made the ledgers heavy)."""
+    return {**r, "note": "x" * 300, "context": {"a": list(range(20)), "b": {"c": "y" * 200}}, "router": {"path": ["a", "b"]}}
+
+
+def _mixed_events():
+    e = [shadow_order(300, "o1"), shadow_order(290, "o2", tk="KXNBAGAME-26OCT12-Y"),
+         ev(300, event="cancel_scheduled", order_id="o1", position_id="run|KXNHLGAME-26OCT12-X", ticker="KXNHLGAME-26OCT12-X"),
+         ev(299, event="cancel_ok", order_id="o1", position_id="run|KXNHLGAME-26OCT12-X", ticker="KXNHLGAME-26OCT12-X"),
+         ev(280, event="shadow_skip", reason="control_arm", row_id="run|KXNHLGAME-26OCT12-Y"),
+         ev(270, event="skip", reason="no_edge", ticker="KXMLBGAME-26OCT12-Z", position_id="p9"),
+         ev(260, event="cancel_failed", order_id="o2", ticker="KXNBAGAME-26OCT12-Y", response={"error": "HTTP 503", "body": "z" * 500}),
+         ev(250, event="cancel_failed", order_id="o3", ticker="KXNBAGAME-26OCT12-Y", response={"error": "HTTP 404", "body": "q"}),
+         ev(240, event="cancel_failed", order_id="o4", ticker="KXNBAGAME-26OCT12-Y", response="a plain string response"),
+         ev(230, event="cancel_failed", order_id="o5", ticker="KXNBAGAME-26OCT12-Y", response={"detail": "no error key"}),
+         ev(220, event="cancel_failed", order_id="o6", ticker="KXNBAGAME-26OCT12-Y", venue_transient=True)]
+    return [_fat(r) for r in e]
+
+
+def test_slim_policy_rows_leave_the_report_identical():
+    full = _mixed_events()
+    slim = [rpt.slim_policy_event(r) for r in full]
+    assert max(len(json.dumps(r)) for r in slim) < min(len(json.dumps(r)) for r in full)
+    fills = lambda oid, tk: {"fills": 1.0, "settled": True, "won": True, "price": 0.4, "status": "executed",  # noqa: E731
+                             "last_update": (NOW - timedelta(minutes=10)).isoformat()}
+    a = rpt.build_report(full, NOW, fills, assign=("seed", 0.5), markout_dir=Path("/nonexistent"))
+    b = rpt.build_report(slim, NOW, fills, assign=("seed", 0.5), markout_dir=Path("/nonexistent"))
+    assert json.dumps(a, sort_keys=True, default=str) == json.dumps(b, sort_keys=True, default=str)
+    assert rpt.intended_sides(full) == rpt.intended_sides(slim)
+
+
+def _arm_rows():
+    base = {"sport": "NBA", "leaf_id": "L1", "placement": "rest_touch", "hours_to_start": 3.0, "adr0072_assignment": "treatment"}
+    rows = [{"ts": "2026-11-20T01:00:00Z", "event": "arm_order", "ok": True, "order_id": "a1", "ticker": "KXNBAGAME-26NOV20-A", "arm": "FADE",
+             "side": "no", "entry_price": 0.4, **base, "book_at_submit": {"yes_bid": 0.4, "yes_ask": 0.46, "own_touch_size": 12, "model_mid": 0.5, "gap": 1}},
+            {"ts": "2026-11-20T01:01:00Z", "event": "arm_order", "ok": False, "order_id": "a2", "ticker": "KXNBAGAME-26NOV20-A", "arm": "FADE", "side": "yes"},
+            {"ts": "2026-11-20T01:02:00Z", "event": "arm_skip", "arm": "RIDE", "reason": "no_bet"},
+            {"ts": "2026-11-20T01:03:00Z", "event": "arm_would_order", "arm": "RIDE", "reason": "dry_run_no_order", "side": "yes"}]
+    return [_fat(r) for r in rows]
+
+
+def test_slim_arm_rows_leave_arm_report_and_join_records_identical():
+    from prediction_market_bot.c5_execution.placement import join as pj
+    full = _arm_rows()
+    slim = [rpt.slim_arm_event(r) for r in full]
+    fills = lambda oid, tk: {"fills": 1.0, "settled": True, "won": True, "price": 0.4}  # noqa: E731
+    assert json.dumps(rpt.arm_orders_report(full, fills), sort_keys=True) == json.dumps(rpt.arm_orders_report(slim, fills), sort_keys=True)
+    now = datetime(2026, 11, 21, tzinfo=timezone.utc)
+    ra = pj.records(full, [], lambda tk: None, None, now)
+    rb = pj.records(slim, [], lambda tk: None, None, now)
+    assert ra and json.dumps(ra, sort_keys=True, default=str) == json.dumps(rb, sort_keys=True, default=str)
+
+
+def test_load_events_keeps_full_rows_without_keep(tmp_path):
+    p = tmp_path / "l.jsonl"
+    p.write_text(json.dumps({"ts": NOW.isoformat(), "event": "skip", "big": "x" * 50}) + "\n")
+    assert rpt.load_events(p)[0]["big"] == "x" * 50
+    assert "big" not in rpt.load_events(p, rpt.slim_policy_event)[0]
+
+
+def test_public_names_signatures_and_cli_flags_are_kept():
+    assert list(inspect.signature(rpt.lookup_fill).parameters) == ["client", "order_id", "ticker", "cache", "intended_side"]
+    assert list(inspect.signature(rpt._clustered).parameters) == ["vals_by_game"]
+    assert list(inspect.signature(rpt.normalize_timing_rows).parameters) == ["rows"]
+    assert list(inspect.signature(rpt.effective_side).parameters) == ["side", "action"]
+    src = inspect.getsource(rpt.main)
+    for flag in ("--out", "--no-act", "--print-json"):
+        assert f'"{flag}"' in src
