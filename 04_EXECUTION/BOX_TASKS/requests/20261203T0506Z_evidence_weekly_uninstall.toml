@@ -1,0 +1,2 @@
+task = "evidence_weekly_uninstall"
+note = "Operator approved evidence_weekly_uninstall and evidence_weekly_install 2026-12-03 (I approve the evidence_weekly_uninstall and evidence_weekly_install installs). W138.3c: reinstall with PM_POT_OF_GOLD_ARM=1"
