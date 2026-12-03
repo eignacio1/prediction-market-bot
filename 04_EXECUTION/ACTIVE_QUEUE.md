@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-10 · Wave 139 (12-02 22:50 PT): three Sonnet blocks, 139.1-139.3, all independent, all runnable the moment they're pasted. Wave 138 closed. Main CI green (4944cf4). Box GREEN read 12-03 05:40 PT; five approved installs filed only if GREEN. Muse dark to 12-07.**
+> **SW-10 · Wave 139 (12-02 22:50 PT): three Sonnet blocks, 139.1-139.3, all independent, all runnable the moment they're pasted. Wave 138 closed. Main CI green (4944cf4). Box memory GREEN 12-03 (hourly minima since 05:12Z >= 253 MB, 0 OOM). Installs still refused by the budget gate: five silent NBA arms (GG-2033), so W139.1 is now the install gate. Muse dark to 12-07.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -151,7 +151,7 @@ and 139.3 file read-only tasks, one per push; 139.2 files none. Only 139.1 may a
 
 ```
 W139.1 - DATA INTEGRITY - site.api.espn.com AND cdn.nba.com RETURN 403 TO THE BOX SINCE 12-02 ~03:41Z. MAP EVERY CONSUMER AND WHAT IS
-STALE, RESTORE NBA TIP TIMES WITHOUT ROUTING AROUND ESPN'S BLOCK, AND FIND WHY PROPS CHALLENGERS C2 / S STOPPED AT 16:39Z - MODEL: Sonnet
+STALE, RESTORE NBA TIP TIMES (12-03 13:40Z: EXP-047 main and combo RFQ are now silent too, five NBA arms in all, and they block the five approved installs) WITHOUT ROUTING AROUND ESPN'S BLOCK, AND FIND WHY PROPS CHALLENGERS C2 / S STOPPED AT 16:39Z - MODEL: Sonnet
 PURPOSE: BREADTH B1 / B4 (the NBA combo shadow and two props challengers are silent) + input integrity. GG-2033.
 OPERATOR RULE (12-02): do NOT switch to another ESPN host or any other route around a site's block of the box. The classifier refused
 that twice and the choice is the operator's; it is a "Needs your decision" line.
