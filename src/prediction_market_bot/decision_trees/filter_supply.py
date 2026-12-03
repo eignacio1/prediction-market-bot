@@ -279,6 +279,28 @@ def _archive_on() -> bool:
     return os.environ.get("PM_ARCHIVE_SPLITS", "").strip().lower() in ("1", "true", "on", "yes")
 
 
+LEAVES_FLAG = "PM_FILTER_LEAVES"
+
+
+def filter_leaves_on() -> bool:
+    """W138.2: log the candidate-split leaf values on each routed row (``router.filter_leaves``). Default OFF."""
+    return os.environ.get(LEAVES_FLAG, "").strip().lower() in ("1", "true", "on", "yes")
+
+
+def candidate_leaves(filters: Optional[dict]) -> dict:
+    """{split name: leaf string} for the PAM and archive candidate splits in a supply's ``filters`` dict. "unknown" is KEPT (it is
+    a counted outcome: the split applies to the row's cell, its input was missing); None / "" become "unknown". The tested NBA / NFL /
+    NHL filters are not candidates and are not listed. PAM names start ``pam_``; archive names are ``<FILTER_CATS key>@side|total|player``."""
+    if not filters:
+        return {}
+    from prediction_market_bot.decision_trees.archive_splits import FILTER_CATS
+    out = {}
+    for k, v in filters.items():
+        if str(k).startswith("pam_") or str(k).split("@", 1)[0] in FILTER_CATS:
+            out[str(k)] = "unknown" if v in (None, "") else str(v)
+    return out
+
+
 class FilterSupply:
     def __init__(self, nba_table_: Optional[dict] = None, nfl_providers=None,
                  nhl: Optional[Callable[[dict], Tuple[Optional[dict], Optional[str]]]] = None,
@@ -309,7 +331,7 @@ class FilterSupply:
             return out
         try:
             from prediction_market_bot.decision_trees import pam_splits as ps
-            engine = self.pam if self.pam is not None else ps.load_pit(sport)
+            engine = self.pam if self.pam is not None else ps.load_pit_cached(sport)
             series = str(row.get("event_ticker", "")).split("-")[0]
             if engine is None:
                 engine = ps.PamSplits([], ps.FAMILIES_BY_SPORT.get(sport))   # no records: every leaf is explicitly unknown
@@ -359,8 +381,14 @@ class FilterSupply:
 _DEFAULT: Optional[FilterSupply] = None
 
 
+def _default_pam_inputs(row: dict) -> Optional[dict]:
+    """W138.2: the NHL PAM provider (None for every other sport). Imported on first call, which only happens under PM_PAM_SPLITS."""
+    from prediction_market_bot.decision_trees.pam_inputs import pam_inputs
+    return pam_inputs(row)
+
+
 def default_supply() -> FilterSupply:
     global _DEFAULT
     if _DEFAULT is None:
-        _DEFAULT = FilterSupply()
+        _DEFAULT = FilterSupply(pam_inputs=_default_pam_inputs)
     return _DEFAULT

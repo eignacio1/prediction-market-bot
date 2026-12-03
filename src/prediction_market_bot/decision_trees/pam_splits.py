@@ -202,3 +202,23 @@ def load_pit(sport: str, root: Optional[str] = None) -> Optional[PamSplits]:
     with p.open() as fh:   # streamed, not read whole (ledger-read guard)
         recs = [PamRecord.from_dict(json.loads(line)) for line in fh if line.strip()]
     return PamSplits(recs, FAMILIES_BY_SPORT.get(sport.upper()))
+
+
+_PIT_CACHE: dict = {}
+
+
+def load_pit_cached(sport: str, root: Optional[str] = None) -> Optional[PamSplits]:
+    """``load_pit`` memoised per (file, mtime, size): the records are re-read only when the file changes, not on every shadow row (W138.2)."""
+    from pathlib import Path
+
+    base = Path(root) if root else Path(__file__).resolve().parents[3] / "qualitative_data" / "pam_pit"
+    p = base / sport.lower() / "records.jsonl"
+    try:
+        st = p.stat()
+    except OSError:
+        return None
+    key = (str(p), st.st_mtime, st.st_size)
+    if _PIT_CACHE.get("key") != key:
+        _PIT_CACHE.clear()
+        _PIT_CACHE.update(key=key, v=load_pit(sport, root))
+    return _PIT_CACHE["v"]
