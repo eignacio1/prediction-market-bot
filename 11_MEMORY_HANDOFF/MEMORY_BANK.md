@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-03T04:30:00Z (W138.4 — W138.4 cut demo_fill_forward_report.py peak ~4x on fixtures with byte-identical output; deployed; mem_sample_read now names the top process per hour; 12-02 17-23Z process is an unnamed python; box not GREEN.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203T0430Z_W138_4.md` for full session detail.
+**Last reviewed:** 2026-12-03T04:45:00Z (W138.5 — W138.5: 20 recurring whole-log readers now stream; recurring readers on the allowlist 30 -> 16 (all JSON documents); allowlist 101 -> 80 entries; PR #670 open, CI red on a W138.3 test that also fails on main) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203_W138_5.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
