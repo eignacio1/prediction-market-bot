@@ -5264,3 +5264,12 @@ California account, which is the whole board, and so stall G6 for this book even
 the demo is not geo-gated).
 **Operator 2026-12-02 15:24 PT:** "We won't jump to conclusions - we'll proceed as normal."
 **Action:** none now. Revisit at the first G6 candidate or on any ruling in the case or at the Supreme Court on state vs federal authority.
+
+### GG-2028 — test_join_fill_partial_and_void_known_answer used a fixed "now" (2026-12-03T00:00Z) against orders stamped with the real clock
+
+**Status:** RESOLVED (W137.5, same PR)
+**Opened:** 2026-12-03 · W137.5 · **Severity:** blocker for every PR after 2026-12-03T00:00Z
+**What:** the order log stamps `ts` from the real clock; the test judged non-fills at a hard-coded 12-03 00:00Z, so once the real clock passed
+it the REST_WINDOW had not elapsed and p4 read unresolved (None) instead of unfilled. Full suite red on every branch.
+**Fix:** `later = now + 2 days`. Sweep: other tests with a literal `datetime(2026, 12, ...)` as `now` against real-clock rows are not
+enumerated here (flagged, not verified).
