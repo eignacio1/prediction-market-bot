@@ -1,0 +1,9 @@
+cost 0.09, 26 weekly looks, 800 sims per cell; P(e ever >= 10); Type I bound 0.10 at true net 0
+true net +0.00  games/look 10  betting 0.015  gaussian 0.000
+true net +0.00  games/look 39  betting 0.009  gaussian 0.001
+true net +0.02  games/look 10  betting 0.101  gaussian 0.003
+true net +0.02  games/look 39  betting 0.406  gaussian 0.044
+true net +0.04  games/look 10  betting 0.349  gaussian 0.013
+true net +0.04  games/look 39  betting 0.929  gaussian 0.541
+true net +0.08  games/look 10  betting 0.904  gaussian 0.253
+true net +0.08  games/look 39  betting 1.000  gaussian 1.000

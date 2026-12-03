@@ -1,0 +1,338 @@
+{
+ "combos_stylised": {
+  "+0.01": {
+   "median_week": null,
+   "p_earned_in_season": 0.093
+  },
+  "+0.02": {
+   "median_week": null,
+   "p_earned_in_season": 0.26
+  },
+  "+0.03": {
+   "median_week": 9,
+   "p_earned_in_season": 0.62
+  },
+  "+0.05": {
+   "median_week": 6,
+   "p_earned_in_season": 0.973
+  }
+ },
+ "rows": [
+  {
+   "calendar": {
+    "+0.01": null,
+    "+0.02": null,
+    "+0.03": null,
+    "+0.05": null
+   },
+   "family": "MLB|MLB_GAME_TOTAL",
+   "games": 24,
+   "games_per_week": 5.5,
+   "observed_net": -0.05098,
+   "season_weeks": 0
+  },
+  {
+   "calendar": {
+    "+0.01": null,
+    "+0.02": null,
+    "+0.03": null,
+    "+0.05": null
+   },
+   "family": "MLB|MLB_RUN_LINE",
+   "games": 18,
+   "games_per_week": 4.0,
+   "observed_net": -0.0049,
+   "season_weeks": 0
+  },
+  {
+   "calendar": {
+    "+0.01": null,
+    "+0.02": null,
+    "+0.03": null,
+    "+0.05": null
+   },
+   "family": "MLB|MLB_TEAM_TOTAL",
+   "games": 24,
+   "games_per_week": 5.5,
+   "observed_net": -0.05387,
+   "season_weeks": 0
+  },
+  {
+   "calendar": {
+    "+0.01": {
+     "median_week": null,
+     "p_earned_in_season": 0.117,
+     "p_key2_alone": 0.117
+    },
+    "+0.02": {
+     "median_week": 11,
+     "p_earned_in_season": 0.6,
+     "p_key2_alone": 0.6
+    },
+    "+0.03": {
+     "median_week": 8,
+     "p_earned_in_season": 0.943,
+     "p_key2_alone": 0.943
+    },
+    "+0.05": {
+     "median_week": 4,
+     "p_earned_in_season": 1.0,
+     "p_key2_alone": 1.0
+    }
+   },
+   "family": "NBA|NBA_GAME_TOTAL",
+   "games": 309,
+   "games_per_week": 38.75,
+   "observed_net": -0.02149,
+   "season_weeks": 17
+  },
+  {
+   "calendar": {
+    "+0.01": {
+     "median_week": null,
+     "p_earned_in_season": 0.06,
+     "p_key2_alone": 0.067
+    },
+    "+0.02": {
+     "median_week": null,
+     "p_earned_in_season": 0.09,
+     "p_key2_alone": 0.103
+    },
+    "+0.03": {
+     "median_week": null,
+     "p_earned_in_season": 0.157,
+     "p_key2_alone": 0.167
+    },
+    "+0.05": {
+     "median_week": null,
+     "p_earned_in_season": 0.373,
+     "p_key2_alone": 0.377
+    }
+   },
+   "family": "NBA|NBA_MONEYLINE",
+   "games": 31,
+   "games_per_week": 5.25,
+   "observed_net": -0.00658,
+   "season_weeks": 17
+  },
+  {
+   "calendar": {
+    "+0.01": {
+     "median_week": null,
+     "p_earned_in_season": 0.07,
+     "p_key2_alone": 0.07
+    },
+    "+0.02": {
+     "median_week": 12,
+     "p_earned_in_season": 0.533,
+     "p_key2_alone": 0.533
+    },
+    "+0.03": {
+     "median_week": 8,
+     "p_earned_in_season": 0.937,
+     "p_key2_alone": 0.937
+    },
+    "+0.05": {
+     "median_week": 4,
+     "p_earned_in_season": 1.0,
+     "p_key2_alone": 1.0
+    }
+   },
+   "family": "NBA|NBA_SPREAD",
+   "games": 311,
+   "games_per_week": 39.25,
+   "observed_net": -0.01484,
+   "season_weeks": 17
+  },
+  {
+   "calendar": {
+    "+0.01": {
+     "median_week": null,
+     "p_earned_in_season": 0.003,
+     "p_key2_alone": 0.003
+    },
+    "+0.02": {
+     "median_week": null,
+     "p_earned_in_season": 0.43,
+     "p_key2_alone": 0.43
+    },
+    "+0.03": {
+     "median_week": 10,
+     "p_earned_in_season": 0.96,
+     "p_key2_alone": 0.96
+    },
+    "+0.05": {
+     "median_week": 5,
+     "p_earned_in_season": 1.0,
+     "p_key2_alone": 1.0
+    }
+   },
+   "family": "NBA|NBA_TEAM_TOTAL",
+   "games": 310,
+   "games_per_week": 39.0,
+   "observed_net": -0.03777,
+   "season_weeks": 17
+  },
+  {
+   "calendar": {
+    "+0.01": {
+     "median_week": null,
+     "p_earned_in_season": 0.0,
+     "p_key2_alone": 0.0
+    },
+    "+0.02": {
+     "median_week": null,
+     "p_earned_in_season": 0.003,
+     "p_key2_alone": 0.003
+    },
+    "+0.03": {
+     "median_week": null,
+     "p_earned_in_season": 0.02,
+     "p_key2_alone": 0.02
+    },
+    "+0.05": {
+     "median_week": null,
+     "p_earned_in_season": 0.123,
+     "p_key2_alone": 0.123
+    }
+   },
+   "family": "NFL|NFL_GAME_TOTAL",
+   "games": 130,
+   "games_per_week": 14.5,
+   "observed_net": -0.01272,
+   "season_weeks": 4
+  },
+  {
+   "calendar": {
+    "+0.01": null,
+    "+0.02": null,
+    "+0.03": null,
+    "+0.05": null
+   },
+   "family": "NFL|NFL_MONEYLINE",
+   "games": 6,
+   "games_per_week": 0.75,
+   "observed_net": 0.03954,
+   "season_weeks": 4
+  },
+  {
+   "calendar": {
+    "+0.01": {
+     "median_week": null,
+     "p_earned_in_season": 0.0,
+     "p_key2_alone": 0.0
+    },
+    "+0.02": {
+     "median_week": null,
+     "p_earned_in_season": 0.007,
+     "p_key2_alone": 0.007
+    },
+    "+0.03": {
+     "median_week": null,
+     "p_earned_in_season": 0.023,
+     "p_key2_alone": 0.023
+    },
+    "+0.05": {
+     "median_week": null,
+     "p_earned_in_season": 0.117,
+     "p_key2_alone": 0.117
+    }
+   },
+   "family": "NFL|NFL_SPREAD",
+   "games": 130,
+   "games_per_week": 14.5,
+   "observed_net": -0.03933,
+   "season_weeks": 4
+  },
+  {
+   "calendar": {
+    "+0.01": {
+     "median_week": null,
+     "p_earned_in_season": 0.0,
+     "p_key2_alone": 0.0
+    },
+    "+0.02": {
+     "median_week": null,
+     "p_earned_in_season": 0.0,
+     "p_key2_alone": 0.0
+    },
+    "+0.03": {
+     "median_week": null,
+     "p_earned_in_season": 0.007,
+     "p_key2_alone": 0.007
+    },
+    "+0.05": {
+     "median_week": null,
+     "p_earned_in_season": 0.123,
+     "p_key2_alone": 0.123
+    }
+   },
+   "family": "NFL|NFL_TEAM_TOTAL",
+   "games": 130,
+   "games_per_week": 14.5,
+   "observed_net": -0.03265,
+   "season_weeks": 4
+  },
+  {
+   "calendar": {
+    "+0.01": {
+     "median_week": null,
+     "p_earned_in_season": 0.023,
+     "p_key2_alone": 0.023
+    },
+    "+0.02": {
+     "median_week": null,
+     "p_earned_in_season": 0.42,
+     "p_key2_alone": 0.42
+    },
+    "+0.03": {
+     "median_week": 8,
+     "p_earned_in_season": 0.953,
+     "p_key2_alone": 0.953
+    },
+    "+0.05": {
+     "median_week": 4,
+     "p_earned_in_season": 1.0,
+     "p_key2_alone": 1.0
+    }
+   },
+   "family": "NHL|NHL_GAME_TOTAL",
+   "games": 421,
+   "games_per_week": 39.5,
+   "observed_net": -0.02442,
+   "season_weeks": 17
+  },
+  {
+   "calendar": {
+    "+0.01": {
+     "median_week": null,
+     "p_earned_in_season": 0.213,
+     "p_key2_alone": 0.257
+    },
+    "+0.02": {
+     "median_week": 11,
+     "p_earned_in_season": 0.503,
+     "p_key2_alone": 0.523
+    },
+    "+0.03": {
+     "median_week": 9,
+     "p_earned_in_season": 0.693,
+     "p_key2_alone": 0.703
+    },
+    "+0.05": {
+     "median_week": 6,
+     "p_earned_in_season": 0.987,
+     "p_key2_alone": 0.987
+    }
+   },
+   "family": "NHL|NHL_PUCK_LINE",
+   "games": 272,
+   "games_per_week": 26.0,
+   "observed_net": -0.03812,
+   "season_weeks": 17
+  }
+ ],
+ "schema": 1,
+ "sims": 300,
+ "summary": "12_EXPLORATORY/pot_of_gold_evidence/pot_summary_20261203.json"
+}
