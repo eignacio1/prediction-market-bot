@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W137.6: re-check, #659 71a4a51 merged 01:06Z after the first read"

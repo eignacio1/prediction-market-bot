@@ -76,6 +76,30 @@ def passyds_t1_rows(since: datetime, repo: Path = REPO):
                     yield {"market_type": "NFL_PLAYER_PASS_YDS", "band": "T1", "p_yes": r["model_p"], "router": {}}
 
 
+NBA_PROPS_CELLS = ("NBA_PLAYER_REBOUNDS", "NBA_PLAYER_ASSISTS", "NBA_PLAYER_THREES")
+
+
+def nba_props_rows(since: datetime, repo: Path = REPO):
+    """W137.2: layer 1 for the NBA engine props cells. scripts/run_nba_engine_props_shadow.py writes its rows (p_yes, router block, band
+    T1-T3 from the row's own horizon) to exp_output/PREGAME_SHADOW_EXP047/NBAENG_<MARKET_TYPE>_<band>.jsonl, a directory ledger_rows
+    never read. Only the three registered props market types are credited, each to the band stamped on its own row."""
+    for f in sorted((repo / "exp_output" / "PREGAME_SHADOW_EXP047").glob("NBAENG_*_T[123].jsonl")):
+        try:
+            fh = f.open("r", encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        with fh:
+            for line in fh:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                ts = aor.parse_ts(r.get("ts_utc")) if isinstance(r, dict) else None
+                if ts is not None and ts >= since and r.get("market_type") in NBA_PROPS_CELLS and r.get("band") in ("T1", "T2", "T3"):
+                    yield {"market_type": r["market_type"], "band": r["band"], "p_yes": r.get("p_yes"),
+                           "router": {k: (r.get("router") or {}).get(k) for k in ("split_kept", "split_logged_only")}}
+
+
 def unwired_causes(cells: list, names) -> dict:
     """W116.3 (B-091): for every cell not wired, its ONE cause = the first layer (1..7, pipeline order) it lacks.
     Per sport: {cause: [ 'MARKET_TYPE|BAND', ... ]}. The first gap upstream is the one that blocks every layer after it."""
@@ -191,7 +215,7 @@ def main(argv: Optional[list] = None) -> int:
                 fills_for, note = None, "fills skipped: join " + type(e).__name__
     now = datetime.now(timezone.utc)
     from prediction_market_bot.decision_trees import coverage
-    ledger = coverage.ledger_evidence(itertools.chain(ledger_rows(now - timedelta(days=LEDGER_DAYS)), passyds_t1_rows(now - timedelta(days=LEDGER_DAYS))))  # streamed: counters only
+    ledger = coverage.ledger_evidence(itertools.chain(ledger_rows(now - timedelta(days=LEDGER_DAYS)), passyds_t1_rows(now - timedelta(days=LEDGER_DAYS)), nba_props_rows(now - timedelta(days=LEDGER_DAYS))))  # streamed: counters only
     out = build(rows, fills_for, note, a.log, now, ledger)
     if join_info is not None:
         out["fills_join"] = join_info

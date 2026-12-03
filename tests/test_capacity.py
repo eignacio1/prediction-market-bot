@@ -76,3 +76,60 @@ def test_ceiling_math_and_caps():
 def test_task_is_allowlisted():
     bt = _load("box_tasks")
     assert bt.TASKS["capacity_read"].endswith("scripts/capacity_read.py")
+
+
+# ---- W137.6: net per filled contract, fill rate, ceiling from fills -------------------------------------------------
+def _rec(oid, arm, sport, tk, won, price=0.4, contracts=10.0, fee=0.01, filled=True, series="KXNBASPREAD"):
+    return {"order_id": oid, "arm": arm, "sport": sport, "ticker": tk, "series": series, "filled": filled,
+            "contracts": contracts if filled else 0.0, "won": won if filled else None, "price": price, "fee_per_contract": fee,
+            "placement": "rest_touch", "hours": 3.0}
+
+
+def test_game_key_is_shared_across_series():
+    assert cr.game_key("KXNBASPREAD-26NOV28LALDEN-LAL5") == cr.game_key("KXNBATOTAL-26NOV28LALDEN-220") == "26NOV28LALDEN"
+
+
+def test_fills_net_is_contract_weighted_after_fee_and_counts_games():
+    recs = [_rec("1", "FADE", "NBA", "S-G1-A", True, contracts=30),           # +1 - .4 - .01 = +.59, 30 contracts
+            _rec("2", "FADE", "NBA", "S-G2-A", False, contracts=10),          # -.4 - .01 = -.41, 10 contracts
+            _rec("3", "FADE", "NBA", "S-G3-A", None, filled=False)]           # placed, not filled: in the rate, not the net
+    b = cr.fills_table(recs)["arm_sport"]["FADE|NBA"]
+    assert b["filled"] == 2 and b["placed"] == 3 and b["n_games"] == 2
+    assert b["fill_rate"] == round(2 / 3, 4)
+    assert b["net"] == round((30 * .59 + 10 * -.41) / 40, 4)
+    assert b["contracts"] == 40.0
+
+
+def test_unknown_fill_status_is_left_out_of_the_rate():
+    recs = [_rec("1", "RIDE", "NBA", "S-G1-A", True), {**_rec("2", "RIDE", "NBA", "S-G2-A", None, filled=False), "filled": None}]
+    b = cr.fills_table(recs)["arm_sport"]["RIDE|NBA"]
+    assert b["fill_status_known"] == 1 and b["fill_rate"] == 1.0
+
+
+def test_cell_is_not_judged_below_its_preregistered_games():
+    recs = [_rec(str(i), "FADE", "NBA", f"S-G{i}-A", i % 2 == 0) for i in range(5)]
+    t = cr.fills_table(recs, {str(i): {"market_type": "SPREAD", "band": "T3"} for i in range(5)})
+    c = t["cells"]["NBA|SPREAD|T3|FADE"]
+    assert c["judged"] is False and c["judged_n_required_games"] == 150 and t["cells_judged"] == 0
+    assert c["n_games"] == 5
+
+
+def test_ceiling_uses_filled_net_and_measured_fill_rate_when_fills_present():
+    cell = {"cell": "NBA|S|T1|FADE", "sport": "NBA", "market_type": "S", "band": "T1", "arm": "FADE", "n_orders": 50,
+            "cross_touch_contracts": {"n": 50, "p25": 20, "median": 100, "p75": 200}, "entry_price": {"median": 0.5},
+            "opportunities_per_day": 10.0}
+    cap = {"as_of_utc": "x", "orders": {"cells": [cell]},
+           "fills": {"cells_judged": 0, "cells_total": 1, "cells": {},
+                     "arm_sport": {"FADE|NBA": {"net": 0.1, "lo": -0.05, "hi": 0.25, "fill_rate": 0.1, "n_fills": 40, "n_games": 12}}}}
+    r = cc.ceiling_rows(cap, 1000)[0]      # 20 contracts wanted, 10 opps/day x 0.1 fill rate -> 20 contracts/day
+    assert r["contracts_per_day"] == 20 and r["usd_per_day"] == 2.0
+    assert r["usd_per_day_low"] == -1.0 and r["usd_per_day_high"] == 5.0 and r["interval_spans_zero"] is True
+    assert r["n_fills"] == 40 and r["n_games"] == 12
+    assert cc.ceiling_rows({**cap, "fills": {**cap["fills"], "arm_sport": {}}}, 1000)[0]["usd_per_day"] is None
+
+
+def test_capacity_read_main_no_fills_flag(tmp_path, capsys):
+    o = tmp_path / "orders.jsonl"
+    o.write_text(json.dumps(_order("2026-11-10T00:00:00Z", "A", "yes", "RIDE", 100, 40)) + "\n")
+    assert cr.main(["--orders", str(o), "--depth-glob", str(tmp_path / "none_*.jsonl"), "--no-fills"]) == 0
+    assert json.loads(capsys.readouterr().out)["fills"] == {"skipped": True}

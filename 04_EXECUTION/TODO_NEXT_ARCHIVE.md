@@ -3,6 +3,14 @@
 ## Last Reviewed Chain Archive
 
 
+
+<!-- archived from TODO_NEXT.md, 3 entries -->
+**Last reviewed:** 2026-12-01T06:00:00Z (W136.3 — W136.3: NFL engine v3, a play-by-play simulation conditioned on forecast weather and matchup inside the draws; flag OFF; EXP-NFLD1-001 pre-registered) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261201T0600Z_W136_3.md` for full session detail.
+**Also reviewed (concurrent session):** 2026-11-30T23:00:00Z (W136.2 — W136.2: point-in-time NHL skater and goalie archetypes (853 players, 1,814 records), H-DEPTH-PAM-8 pre-registered (1,073 games per leaf at 3c), router not wired) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261130T2300Z_W136_2.md` for full session detail.
+**Last reviewed:** 2026-12-01T05:40:00Z (W135.4 — W135.4 lazy package exports cut NBA T3 runner peak (pregame 94->28, points 157->89 MB local); deployed, post-deploy memory unmeasured) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261201T0200Z_W135_4.md` for full session detail.
+**Last reviewed:** 2026-12-01T05:35:00Z (W135.1 — W135.1 asset registry built (22 core + 39 Muse assets, CI orphan check, shrink-only allowlist); PR #646 awaits merge.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261130_W135_1.md` for full session detail.
+**Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
+
 <!-- archived from TODO_NEXT.md, 2 entries -->
 **Last reviewed:** 2026-10-16T00:40:00Z (W76.1 — One kill switch drilled on the running processes (PASS, GG-745 resolved); forward-test read-back shows the treatment arm cannot reach judged n and the demo account is cash-starved) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261016T002805Z_W76_1.md` for full session detail.
 **Last reviewed:** 2026-10-16T00:45:00Z (GG-860..GG-879 (standing gap agent) — Gap agent ticks 1-3: 1 gap resolved, 23 retired to archive, 20 severities filled, 39 gaps bucketed; loop stopped manually.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261016T0045Z_GA.md` for full session detail.

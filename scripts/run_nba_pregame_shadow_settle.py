@@ -19,7 +19,6 @@ from prediction_market_bot.c1_signal_ingestion.nba_pregame_features import et_da
 from prediction_market_bot.pregame_shadow.nba_forecaster import parse_market_ticker  # noqa: E402
 from prediction_market_bot.pregame_shadow.nba_settlement import join_row, typed_join  # noqa: E402
 from prediction_market_bot.pregame_shadow.settle_result import FINAL, LOOKUP_FAILED  # noqa: E402
-from prediction_market_bot.pregame_shadow.scoring import first_row_per_market  # noqa: E402
 
 SEASONS = (2026, 2027)
 
@@ -33,20 +32,45 @@ def finals_index(raw: Path) -> dict:
     return out
 
 
+def _have_keys(out_path: Path) -> set:
+    """(market_ticker, band) already in the settled file. Streamed: the file only grows (W137.4)."""
+    have: set = set()
+    if out_path.exists():
+        with out_path.open() as fh:
+            for x in fh:
+                if x.strip():
+                    j = json.loads(x)
+                    have.add((j["market_ticker"], j["band"]))
+    return have
+
+
+def _first_rows(path: Path, have: set) -> list:
+    """The rows `first_row_per_market` would return for the not-yet-settled markets, in the same order, without holding the
+    file. One streaming pass; per (market_ticker, band) only the earliest ts_utc survives (a tie keeps the earlier line, as
+    the stable sort did) and only as its raw line, parsed again once the winners are known (W137.4: peak = one line + winners)."""
+    best: dict = {}                              # key -> (ts_utc, line number, raw line)
+    with path.open() as fh:
+        for n, line in enumerate(fh):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            k = (r["market_ticker"], r["band"])
+            if k in have:
+                continue
+            cur = best.get(k)
+            if cur is None or r["ts_utc"] < cur[0]:
+                best[k] = (r["ts_utc"], n, line)
+    return [json.loads(v[2]) for v in sorted(best.values(), key=lambda v: (v[0], v[1]))]
+
+
 def settle(ledger_dir: Path, finals: dict, clim: dict, alarms: "list | None" = None, now=None) -> dict:
     out_dir = ledger_dir / "settled"
     counts: dict[str, int] = {}
     for path in sorted(ledger_dir.glob("NBA_*_T[123].jsonl")):
-        rows = [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
         out_path = out_dir / path.name
-        have = set()
-        if out_path.exists():
-            have = {(j["market_ticker"], j["band"]) for j in
-                    (json.loads(x) for x in out_path.read_text().splitlines() if x.strip())}
+        have = _have_keys(out_path)
         new = []
-        for r in first_row_per_market(rows):
-            if (r["market_ticker"], r["band"]) in have:
-                continue
+        for r in _first_rows(path, have):
             p = parse_market_ticker(r["market_ticker"])
             if p is None:                      # GG-751: unparseable is an alarm, not a silent skip
                 if alarms is not None:
@@ -73,7 +97,7 @@ def main(argv=None) -> int:
     ap.add_argument("--ledger-dir", default=str(ROOT / "exp_output" / "PREGAME_SHADOW"))
     ap.add_argument("--model", default=str(ROOT / "models" / "nba_pregame_v1.json"))
     a = ap.parse_args(argv)
-    clim = json.loads(Path(a.model).read_text())["climatology"]
+    clim = json.loads(Path(a.model).read_text())["climatology"]  # ledger-read-ok: model json, a few KB
     alarms: list = []
     print("settled_new:", settle(Path(a.ledger_dir), finals_index(Path(a.raw)), clim, alarms))
     for al in alarms:

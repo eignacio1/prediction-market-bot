@@ -163,7 +163,7 @@ def test_join_fill_partial_and_void_known_answer(env):
     fills = [_fill("oid-1", 1.0), _fill("oid-2", 0.4), _fill("oid-3", 1.0)]
     res = {"KXNBAPTS-26DEC01AAABBB-P1-20": {"result": "yes"}, "KXNBAPTS-26DEC01AAABBB-P2-20": {"result": "no"},
            "KXNBAPTS-26DEC01AAABBB-P3-20": {"result": "", "status": "finalized"}, "KXNBAPTS-26DEC01AAABBB-P4-20": {"result": "yes"}}
-    later = datetime.now(timezone.utc) + timedelta(days=2)   # relative to the real clock the orders are stamped with (was a fixed date: a clock bomb)
+    later = datetime.now(timezone.utc) + timedelta(days=2)    # orders carry the real clock; a fixed date went stale on 2026-12-03 (GG-2028)
     recs = {r["ticker"]: r for r in pj.records(orders, fills, res.get, None, later)}
     p1, p2, p3, p4 = (recs["KXNBAPTS-26DEC01AAABBB-P%d-20" % i] for i in (1, 2, 3, 4))
     assert (p1["filled"], p1["won"], p1["contracts"]) == (True, True, 1.0)

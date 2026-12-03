@@ -1488,3 +1488,8 @@
 | 2026-12-01T06:50:18Z | W136.3 | CLOSED — merge confirmed, HEAD (354d43e) is ancestor of origin/main — NFL v3 play-level challenger (PM_NFL_ENGINE_V3 off), PREREG EXP-NFLD1-001, merged PR #654 (squash) |
 | 2026-12-03T00:40:38Z | TBD | W137.1 split candidates (PAM, archive) enter router v2 as children with partial pooling. PURPOSE: PROOF/D6 L3 - leaves with an arm under router v2; power calendar dates |
 | 2026-12-03T00:42:00Z | W137.3 | W137.3 NHL branch of filter_supply offers PAM candidates + H-DEPTH-PAM-8 split, flag off. PURPOSE: D5(b) NHL + registry cohesion |
+| 2026-12-03T00:43:39Z | W137.5 | W137.5 H-EXEC-4 first look (LOOK_1.md) + read-only per-fill export box task. PURPOSE: PROOF P2/P3 + EXECUTION E2 |
+| 2026-12-03T00:45:42Z | B-140 | W137.6 prize per arm x sport from fills; PURPOSE: EXECUTION E2 dollar row |
+| 2026-12-03T01:10:54Z | W137.4 | CLOSED — W137.4 cut peak memory of settle (1.17 GiB to 183 MiB) and evidence weekly (1.13 GiB to 406 MiB) on fixtures; fix deployed, box not yet GREEN. (commit `f62c380`) |
+| 2026-12-03T01:16:43Z | W137.4 | CLOSED — merge confirmed, HEAD (f6870ab) is ancestor of origin/main — W137.4 box memory fix merged and deployed; GREEN read pending next slate |
+| 2026-12-03T01:34:55Z | W137.2 | CLOSED — merge confirmed, HEAD (68c3bcb) is ancestor of origin/main — d6_read credits NBA props cells (EXP047) at layer 1; PR #662 merged f6870ab; reader only |

@@ -91,3 +91,18 @@ Pins three under-specified definitions. No leaf, cell, arm or threshold above ch
   2025-26 `total points per game` and `free-throw attempts per game` (min 20 games worked); at least 2 of 3 refs must join, else `unknown`.
   Leaf = terciles of the mean of the two percentiles against the league referee distribution.
 - Scored per (split x leaf x cell x band) as section 3 states; BH over all of those tests.
+
+
+---
+
+## Dated note 2026-12-02 (W137.1) — power calendar under router v2 pooling. No parameter changed.
+
+When this split enters router v2 as a child of its parent node (flag `PM_SPLIT_POOLING`, default off), the NBA game-cell calendar at today's evidence rate (8.24 games/week, power_ledger H-EXEC-2; per-game sd 0.495; routing rule P(net>0) >= 0.90 and path e-value >= 10; no season end applied) is, for a leaf holding 1/2, 1/4 or 1/8 of the parent's games:
+
+| true net per contract | judged alone (1/2, 1/4, 1/8) | pooled to the parent (1/2, 1/4, 1/8) |
+|---|---|---|
+| +0.02, +0.03 | none within 104 weeks | none within 104 weeks |
+| +0.05 | none within 104 weeks | 94 / 97 / 98 weeks (2028-09 to 2028-10) |
+| +0.10 | 36 weeks (2027-08-11) / 72 weeks / none | 22 / 23 / 23 weeks (2027-05-05 to 2027-05-12) |
+
+Reading: it answers "how long if the effect is real and this size", not "will it happen"; it assumes the leaf shares the parent's effect (pooling's best case, an upper bound on its help) and ignores the offseason, so any date past the NBA season slips to 2027-28. Pooling does not make a small effect earnable this season; it makes a large one earnable at about the family's pace instead of a thin leaf's. Source: `scripts/w137_1_split_calendar.py`.

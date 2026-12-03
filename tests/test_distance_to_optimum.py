@@ -418,3 +418,48 @@ def test_d6_stale_after_seven_days(tmp_path):
     (res / "20261125T0500Z_d6_read.md").write_text(_box_d6_md("2026-11-25T04:34:57Z", 18, 129))
     (m,) = d.d6(tmp_path, now=datetime(2026, 12, 4, tzinfo=timezone.utc))
     assert m["value"].startswith("STALE (source ran 2026-11-25T04:34:57Z, 8 d old > 7 d) - 18 / 129 cells wired")
+
+
+# ---- W137.6: PRIZE row -----------------------------------------------------------------------------------------------
+def _cap_md(ran="2026-12-02T01:00:00Z", fills=True):
+    cell = {"cell": "NBA|S|T1|FADE", "sport": "NBA", "market_type": "S", "band": "T1", "arm": "FADE", "n_orders": 50,
+            "cross_touch_contracts": {"n": 50, "p25": 20, "median": 100, "p75": 200}, "entry_price": {"median": 0.5},
+            "opportunities_per_day": 10.0}
+    cap = {"as_of_utc": ran, "orders": {"cells": [cell]}}
+    if fills:
+        cap["fills"] = {"cells_judged": 0, "cells_total": 1, "cells": {},
+                        "arm_sport": {"FADE|NBA": {"net": 0.1, "lo": -0.05, "hi": 0.25, "fill_rate": 0.1, "n_fills": 40, "n_games": 12}}}
+    return f"# Box task `capacity_read` - x\n\n- ran: {ran} on root@box:/opt/x\n- exit code: 0\n\n```\n{json.dumps(cap)}\n```\n"
+
+
+def test_prize_row_point_interval_and_judged_count(tmp_path):
+    res = tmp_path / d.BOX_D6_DIR
+    res.mkdir(parents=True)
+    (res / "20261202T010000Z_capacity_read.md").write_text(_cap_md())
+    m = d.prize(tmp_path, NOW)[0]
+    assert m["id"] == "PRIZE" and m["status"] == "OK"
+    # $10k wants 200 contracts, event cap $25 = 50, depth 100 -> 50; 10 opps x 0.1 fill = 1/day -> 50 contracts/day
+    assert m["usd_per_day"] == 5.0 and m["low"] == -2.5 and m["high"] == 12.5 and m["cells_judged"] == 0
+    assert "spans 0" in m["value"] and "scenario knobs" in m["value"]
+
+
+def test_prize_is_unavailable_without_fills_or_file(tmp_path):
+    assert d.prize(tmp_path, NOW)[0]["status"] != "OK"
+    res = tmp_path / d.BOX_D6_DIR
+    res.mkdir(parents=True)
+    (res / "20261202T010000Z_capacity_read.md").write_text(_cap_md(fills=False))
+    assert d.prize(tmp_path, NOW)[0]["status"] != "OK"
+
+
+def test_other_rows_are_unchanged_by_the_prize_row(tmp_path):
+    """Fixed fixture: every non-PRIZE measure in compute() equals what the pre-W137.6 functions return, byte for byte."""
+    _fj_repo(tmp_path)
+    got = [m for m in d.compute(tmp_path)["measures"] if m["id"] != "PRIZE"]
+    want = []
+    for fn in (d.breadth, d.depth, d.d4, d.d5, d.d6, d.execution, d.proof):
+        try:
+            want.extend(fn(tmp_path))
+        except Exception as e:  # same fallback compute() uses
+            want.append(d.m_err(fn.__name__, f"{type(e).__name__}: {e}", fn.__name__))
+    assert json.dumps(got, sort_keys=True) == json.dumps(want, sort_keys=True)
+    assert [m["id"] for m in got].count("PRIZE") == 0
