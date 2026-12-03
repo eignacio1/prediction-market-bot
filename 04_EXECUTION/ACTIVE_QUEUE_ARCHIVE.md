@@ -29545,3 +29545,185 @@ END OF BLOCK W136.4
 
 
 
+
+
+## WAVE 137 NOW SECTION, archived by SW-10 at the Wave 137 close (2026-12-02 19:55 PT)
+
+## ▶ NOW — WAVE 137 · SW-10 · six Sonnet blocks, 137.1-137.6 (operator 11-30 23:08 PT: "give me 5"; revised 12-01 02:45 PT; 137.6 added 12-02 16:39 PT: "one more distance to optimum block - next highest priority ticket")
+
+**Wave 136 result (verified on GitHub 2026-11-30 23:10 PT):** 136.1 Muse's defense-dashboard tables vendored + candidate splits flag OFF (#653); 136.2 NHL PIT archetypes (853 players / 1,814 records), H-DEPTH-PAM-8; 136.3 NFL engine v3 (weather + matchup inside the draws), flag OFF, EXP-NFLD1-001; 136.4 distance E rows read the fill join (#652). Asset registry merged (#646).
+
+**Pre-flight (WINDOW_RULES 26), independent audit run 11-30 23:20 PT, verdict "send with fixes".** All five flags acted on:
+- 137.1 and 137.3 no longer share `filter_supply.py`: 137.3 owns it.
+- The old 137.5 (Muse goalie / referee splits) is dropped: `filters/nhl_depth.py` already has those splits. Its data step moves to the backlog (B-134).
+- 137.2 is re-aimed at the 13 NBA prop / combo cells whose layer-1 gap is real.
+- Prize sizing (B-140) moves to NEXT: it would rank on net below judged n.
+- The queue header damage is repaired.
+- The pot-of-gold evidence path is added to the backlog (B-143).
+
+Tonight's box read was NOT GREEN, so 137.4 fixes the two new peaks. The H-EXEC-4 look is due (12-01 10:00Z passed) and needs code, so it is 137.5.
+
+**Why these blocks / what they move:**
+- 137.1 (B-137): router v2 pooling, so splits can earn arms.
+- 137.2 (B-138): D6 NBA via layer 1.
+- 137.3 (B-139): NHL PAM into a real tree.
+- 137.4: Hard Rule 14 (box) unblocking the five installs.
+- 137.5 (B-121): PROOF, the first execution verdict.
+- 137.6 (B-140): EXECUTION E2 per arm x sport and the distance to optimum in $/day.
+
+**Left out:** switch-ons (B-141, need GREEN + approvals), placement switch-on (B-142, needs LOOK_1 + approval), new families. (Prize sizing B-140 joined as 137.6 on 12-02: next-ranked ticket that can run now; B-135 / B-119 / B-128 wait on GREEN and approval.) **Surface:** 0 every block. **Dependencies: none.**
+
+**File owners (no overlap):**
+- **137.1:** router v2 code (`decision_trees/shadow_route.py`, `decision_trees/evidence/`), new `12_EXPLORATORY/router_v2_pooling/`. Not `filter_supply.py`.
+- **137.2:** NBA props / combo layer-1 wiring (`decision_trees/coverage.py` layer 1 rules, the props and combo shadow writers' cell mapping), new `12_EXPLORATORY/nba_layer1/`.
+- **137.3:** `decision_trees/filter_supply.py` (NHL branch), `decision_trees/pam_splits.py`, the `pam_nhl_pit_archetypes` entry in `ASSET_REGISTRY.toml`.
+- **137.4:** `scripts/run_nba_pregame_shadow_settle.py`, `scripts/run_evidence_weekly.py` and modules only they import.
+- **137.5:** `12_EXPLORATORY/edge_location/exec_fills/` (LOOK_1.md, SCHEDULE.md), a new read-only box task in `scripts/box_tasks.py` if one is needed, H-EXEC-4's HYPOTHESIS_DOCTRINE row.
+- **137.6:** `scripts/capacity_read.py`, `scripts/distance_to_optimum.py` (new PRIZE row only), `12_EXPLORATORY/capacity/RESULT_FILLS_W137.md`. Read only: `fill_join_read.py`, `box_tasks.py`.
+- **Shared, append-only:** `GOVERNANCE_GAP_LOG.md`, `HYPOTHESIS_DOCTRINE.md`, `DECISION_LOG.md`, `ASSET_REGISTRY.toml`. Rebase before pushing, regenerate the gap index, next free GG id at push time. Any new data file gets an `[[asset]]` with a real consumer. After any merge, grep for conflict markers before committing.
+
+**Wave 137 common rules (every block):**
+1. Read `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md` and these rules (ACTIVE_QUEUE.md NOW) from origin/main; quote the first line of each. Start immediately; never wait for another block.
+2. Box tasks: only 137.4, 137.5 and 137.6 file them (137.6 only the read-only capacity_read / fill_join_read). One request per push; wait for `results/<same stem>.md`; re-file under a new stem if it hasn't appeared 10 minutes after the running job ends.
+3. Merge only on fully green CI (asset registry and ledger-read checks included). Flags ship OFF. Nothing installed, enabled or scheduled.
+4. Words: a losing look closes only that hypothesis ("hypothesis closed (ID, parked for R&D)"); never "no edge". Score per arm / leaf, net after costs. A calibration gain is not money. No score is read below its judged n.
+5. Every claim about code, data or the box in a handoff is read from the whole file or a fresh read, or marked unverified.
+
+### W137.1 — ROUTER V2 POOLS THE NEW SPLITS (B-137)
+
+```
+W137.1 - PROOF / DEPTH - SPLIT CANDIDATES (PAM, ARCHIVE) ENTER ROUTER V2 AS CHILDREN OF THEIR PARENT NODE WITH PARTIAL POOLING, SO SIMILAR
+LEAVES SHARE EVIDENCE AND A LEAF CAN EARN AN ARM THIS SEASON - MODEL: Sonnet
+PURPOSE: PROOF (leaves with an arm under router v2) + DEPTH D6 layer 3. Fable 11-16 I-1: "The evidence rate is the binding constraint ...
+Pooling ... is the only way the tree routes this season."
+
+0. Session start per CLAUDE.md. Read 04_EXECUTION/PROJECT_REVIEW_2026-11-16_FABLE.md, HYPOTHESIS_DOCTRINE.md's pooled routing rule
+   (P(net > 0) >= 0.90 and node e-value >= 10), and router v2 in code (decision_trees/shadow_route.py, decision_trees/evidence/: pipeline.py
+   ARMS, model.py). READ ONLY: filter_supply.py, pam_splits.py, archive_splits.py (137.3 owns filter_supply / pam_splits).
+1. Report from code: how router v2 pools today (hierarchy, prior, what a node is) and how candidates from filter_supply reach it.
+2. Candidate splits enter router v2 as children of their parent node, with partial pooling toward the parent (router v2's existing
+   posterior + e-process; nothing new invented), so a split separates only when its own evidence says so. If this needs a change in
+   filter_supply.py, write the exact hook in your handoff instead of editing it. Flags off = today's behaviour exactly (fixed-fixture proof).
+3. Power calendar for NBA game cells: earliest date a pooled vs unpooled split could meet the routing rule at today's evidence rate. Add
+   it as a dated note to each split PREREG it touches (no parameter changes).
+4. Tests; merge on green.
+5. Handoff: how pooling works now (one paragraph), the flag-off proof, the power calendar, any filter_supply hook needed, what you did NOT
+   verify.
+END OF BLOCK W137.1
+```
+
+### W137.2 — LAYER 1 FOR THE 13 NBA PROP AND COMBO CELLS THAT HAVE FORECASTS BUT AREN'T WIRED (B-138)
+
+```
+W137.2 - ENGINE / D6 - THE 13 NBA CELLS WHOSE D6 GAP IS LAYER 1 (PROPS: ASSISTS, REBOUNDS, THREES, POINTS T4; SAME-GAME COMBOS) GET THEIR
+EXISTING ENGINE FORECASTS COUNTED AT LAYER 1 - MODEL: Sonnet
+PURPOSE: DEPTH D6 NBA (19 / 129 wired; NBA 7 / 28). The audit found the layer-1 gap is these 13 cells, not alt lines (the registry has no
+NBA alt-line or quarter families), and their forecasts already exist (nba_engine_v2 feeds the props and combo shadows).
+
+0. Session start per CLAUDE.md. Read results/20261201T0133Z_d6_read.md (the "1 model p" unwired list and unwired_cause), scripts/d6_read.py,
+   decision_trees/coverage.py (d6 layer rules), and the props and combo shadow writers (which cell each row maps to).
+1. For each of the 13 cells: why layer 1 fails today (no forecast row under that cell key? a key mismatch? a band mismatch?). From code
+   and ledger rows, not assumption.
+2. Fix the mapping so the existing forecasts count for their registered cells, with no new model, no change to any probability or
+   order. NBA_TEAM_TOTAL|T1 is stuck at layer 5, not layer 1: report it, don't fix it here.
+3. Tests; merge on green. d6 count from a local run on fixtures, before / after; the window reads d6 on the box after deploy.
+4. Handoff: per cell the cause and the fix, expected D6 NBA after deploy, what you did NOT verify.
+END OF BLOCK W137.2
+```
+
+### W137.3 — CONNECTOR: NHL PAM INTO A REAL NHL TREE (B-139)
+
+```
+W137.3 - CONNECTOR - THE NHL BRANCH OF filter_supply OFFERS PAM CANDIDATES, AND PAM_CELLS GAINS THE ONE NHL SPLIT H-DEPTH-PAM-8
+PRE-REGISTERED (KXNHLTOTAL / NHL_GAME_TOTAL), FLAG OFF - MODEL: Sonnet
+PURPOSE: DEPTH D5(b) NHL + cohesion (WINDOW_RULES 25). Today filter_supply.for_row adds PAM / archive candidates only when sport == "NBA";
+the NHL path returns self.nhl(row). ASSET_REGISTRY says pam_nhl_pit_archetypes reaches_tree = true while its note says no NHL tree uses
+it. This block makes that line true.
+
+0. Session start per CLAUDE.md. Read decision_trees/filter_supply.py (for_row), pam_splits.py (PAM_CELLS, FAMILIES_BY_SPORT), the
+   H-DEPTH-PAM-8 PREREG (12_EXPLORATORY/pam_nhl/) and decision_trees/filters/nhl_depth.py (existing NHL splits: don't duplicate them).
+1. NHL branch of for_row: add PAM candidates the same way NBA does, behind PM_PAM_SPLITS (off). Add to PAM_CELLS only the split the
+   PREREG names, on NHL_GAME_TOTAL only. Nothing else.
+2. Flag-off proof: NHL routing byte-identical on a fixed fixture.
+3. ASSET_REGISTRY: update pam_nhl_pit_archetypes (consumer, note); the check stays green.
+4. Tests; merge on green.
+5. Handoff: what now reaches the NHL tree, flag-off proof, registry diff, what you did NOT verify.
+END OF BLOCK W137.3
+```
+
+### W137.4 — BOX: CUT THE TWO NEW PEAKS (NBA SHADOW SETTLE 519 MB, WEEKLY EVIDENCE 736 MB)
+
+```
+W137.4 - BOX RED - CUT THE PEAK MEMORY OF run_nba_pregame_shadow_settle.py (519 MB AT 10:24Z) AND run_evidence_weekly.py (PEAK 736 MB,
+773 MB IN SWAP AT 10:31Z), NO ROW OR RESULT CHANGE - MODEL: Sonnet
+PURPOSE: PLUMBING (Hard Rule 14). The GREEN read on 12-01 failed on these two: min MemAvailable 29 MB at 10:24Z, 30 samples under the
+250 MB floor (results/20261201T103104Z_mem_sample_read.md, 20261201T103133Z_box_memory_read_w134.md). 0 OOM kills only because swap
+absorbed it. The five approved installs wait on GREEN.
+
+0. Session start per CLAUDE.md. Read both result files above, GG-2014, ADR-0079 and tests/ledger_read_allowlist.txt.
+1. Measure first: reproduce each script's peak locally on real input sizes (name the inputs and their sizes). Find what holds the memory
+   (whole-ledger loads, all-history frames, imports).
+2. Fix both: stream / bound / lazy-import; outputs byte-identical on a fixed fixture before / after. Remove their ledger-read allowlist
+   entries.
+3. Tests; merge on green; deploy_truth_read confirms the box pulled it (one push).
+4. mem_sample_read once after deploy (one push): report the minimum since deploy. Don't call it GREEN. The window does the GREEN read
+   after the next slate.
+5. Handoff: peak before / after per script and how measured, allowlist entries removed, deploy proof, mem_sample stem, what you did NOT
+   verify.
+END OF BLOCK W137.4
+```
+
+### W137.5 — PROOF: THE H-EXEC-4 FIRST LOOK (DUE 12-01 10:00Z, ALREADY PASSED)
+
+```
+W137.5 - PROOF - RUN H-EXEC-4'S FIRST LOOK EXACTLY AS FROZEN (#554) AND WRITE LOOK_1.md, ROUTED PER CELL - MODEL: Sonnet
+PURPOSE: PROOF P2 / P3 + EXECUTION. H-EXEC-4: filled demo orders beat the closing price, net of the fee actually charged, per arm x family x
+hours-to-start; O'Brien-Fleming, one-sided 0.05, looks every Tuesday from 12-01. Its LOOK_1.md is the gate H-EXEC-5 (placement) checks
+before the operator can approve switching it on. The weekly evidence cron does NOT run this look: SCHEDULE.md says it needs a read-only
+box export of per-fill records.
+
+0. Session start per CLAUDE.md. Read 12_EXPLORATORY/edge_location/exec_fills/ in full (PREREG.md, SCHEDULE.md, exec_fills.py) and
+   H-EXEC-4's HYPOTHESIS_DOCTRINE row. Change nothing frozen.
+1. Data: the PREREG's fields per fill (arm, series, hours, fill_price, fee_per_contract, won, markout.close, fill_ts, event_ticker; no
+   ids). If the existing fill_join_read output already carries them, use it. Otherwise add ONE read-only allowlisted box task that exports
+   exactly those fields (with a test), merge on green, file it once.
+2. Gate: >= 7 days of forward fills since 2026-11-20T20:00Z. Run exec_fills.py exactly as frozen on the export.
+3. LOOK_1.md per cell: n, t = n / n_target, the statistic, the OBF boundary at that t, and the result: supports / does not support /
+   not judged (below n). A cell that doesn't support it: "hypothesis closed for that cell (H-EXEC-4, parked for R&D)" plus the routing
+   note (which arm / placement the leaf goes to). Never "no edge". SCHEDULE.md's own estimate: the earliest cell can be SUPPORTED is
+   about 12-12 to 12-15, so "continue" is the expected result tonight. Report it plainly.
+4. Update H-EXEC-4's HYPOTHESIS_DOCTRINE row and SCHEDULE.md (next look date) in the same PR. Merge on green.
+5. Handoff: per-cell table, what it means for money in plain English, whether H-EXEC-5's switch-on is now the operator's decision
+   (LOOK_1 exists), what you did NOT verify.
+END OF BLOCK W137.5
+```
+
+### W137.6 — DISTANCE TO OPTIMUM IN DOLLARS: PRIZE SIZING FROM THE COMPLETE FILL JOIN (B-140)
+
+```
+W137.6 - EXECUTION / PROOF - RE-SIZE THE PRIZE PER ARM x SPORT (THEN PER CELL WHERE n ALLOWS) FROM REAL DEMO FILLS NET OF FEES, AND PUT IT
+IN THE DISTANCE TABLE AS A DOLLAR ROW - MODEL: Sonnet
+PURPOSE: EXECUTION E2 by arm x sport + the distance to optimum stated in $/day with honest intervals. Fable 11-16 I-2: "the prize has
+never been sized against real fills." The 11-20 capacity table (12_EXPLORATORY/capacity/RESULT.md) priced every cell with W117.1's crossing
+estimate, before the complete fill join existed (#608: E1 258 / 3,715 filled, E2 +0.075 per filled contract after fees, n 706).
+
+0. Session start per CLAUDE.md. Read 12_EXPLORATORY/capacity/RESULT.md in full, scripts/capacity_read.py, scripts/fill_join_read.py,
+   scripts/distance_to_optimum.py, and the newest results/*_fill_join_read.md and *_capacity_read.md. READ ONLY: fill_join_read.py,
+   scripts/box_tasks.py, 12_EXPLORATORY/edge_location/exec_fills/ (137.5 owns those).
+1. Net per FILLED contract after the fee actually charged, per arm x sport, from the fill join (game-clustered interval, n fills, n games).
+   If the fill join's output carries no arm / sport, extend capacity_read.py (you own it) to join order_id -> arm / series from
+   orders.jsonl against the fill join's cached output on the box; if no cache exists, report per-book only and write the exact hook needed.
+2. Ceiling per arm x sport, the method of RESULT.md with three changes: net = the filled-contract net from step 1; opportunities/day x
+   the MEASURED fill rate (E1 per arm x sport), not every order; the scenario knobs ($1k / $10k / $100k, 1% stake, $25 event cap) unchanged
+   and labelled scenario knobs. Per cell only where that cell has >= its judged n of fills; every other cell is listed with its n and
+   "not judged". Every row: point [low, high], n, and "spans 0" when it does.
+3. distance_to_optimum.py: add a PRIZE row (median-point $/day at $10k, its interval, source file and date, count of cells judged). No
+   other row changes; fixed-fixture test that the other rows are byte-identical.
+4. Box: file only the allowlisted read-only tasks capacity_read and fill_join_read (one per push, after deploy_truth_read confirms your
+   capacity_read change is on the box). Merge on green.
+5. Write 12_EXPLORATORY/capacity/RESULT_FILLS_W137.md: the new table beside the 11-20 one, what moved and why, and the ranking of what to
+   wire / switch on first by capacity (not by net while net is below judged n). Kelly stays 0; this is a ceiling, not a sizing rule. Words:
+   a negative or 0-spanning row is "routed to ride / no bet in these leaves", never "no edge".
+6. Handoff: the PRIZE row, the top 5 by capacity, how many cells are judged, what you did NOT verify.
+END OF BLOCK W137.6
+```
