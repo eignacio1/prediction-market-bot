@@ -24,8 +24,29 @@ GOLDEN_FLAG_OFF = {
     "2026-05-05.md": "796f836d0f819aff67672aa0f118e28a3b63f15d49534483ebadf5bf1e0626aa",
     "2026-06-23.json": "f3c7154bec136076cd1327685470069ce774645433c024b341080d200954f753",
     "2026-06-23.md": "78e407beaef19a2f3062078d75def09fcbe53e1539936ea2748e90b2c52c6b22",
-    "state.json": "ae6453649e6412370e26115aa2acb045dbdd352f55727db11fa85bbe0bc756c3",  # recomputed by running this fixture on the pre-wave code (1a11bb5), SW-10 12-03
 }
+# state.json carries e-process floats whose last digit differs across Python versions (3.11 vs 3.13 log / sum), so it is compared
+# after rounding every float to 9 significant digits. Value computed on the pre-wave code (1a11bb5) under 3.11 and 3.13 (SW-10, 12-03).
+GOLDEN_STATE_NORM = "f18f7e2a33cee40ea9b776cb418836c863d0d80cfaa3fbf7efb95104623a8cf4"
+
+
+def _round_floats(o):
+    if isinstance(o, float):
+        return float("%.9g" % o)
+    if isinstance(o, dict):
+        return {k: _round_floats(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_round_floats(v) for v in o]
+    return o
+
+
+def _state_norm_hash(path):
+    import hashlib
+    with open(path) as fh:
+        d = json.load(fh)
+    return hashlib.sha256(json.dumps(_round_floats(d), sort_keys=True).encode()).hexdigest()
+
+
 NEED = math.log(10.0)
 
 
@@ -38,7 +59,10 @@ def _flag_off(monkeypatch):
 # ------------------------------------------------------------------ flag off
 
 def test_flag_off_is_byte_identical_to_pre_wave(tmp_path):
-    assert F.run_two_looks(tmp_path) == GOLDEN_FLAG_OFF
+    got = F.run_two_looks(tmp_path)
+    got.pop("state.json")
+    assert got == GOLDEN_FLAG_OFF
+    assert _state_norm_hash(tmp_path / "out" / "state.json") == GOLDEN_STATE_NORM
 
 
 def test_flag_off_config_and_state_have_no_pot_arm():
