@@ -4,7 +4,8 @@
   python scripts/mem_sample_read.py [--since "2026-12-01 00:00"] [--until ...] [--floor 250]
 
 Prints sample count, coverage gaps (> 3 min), the minimum MemAvailable with its time and top process, minutes under the floor, and the
-minimum per UTC hour. GREEN on memory = samples cover the window AND minimum >= floor. A window with no samples is NOT GREEN.
+minimum per UTC hour. W138.4 (GG-2030): it also prints, for each UTC hour, the sample at that hour's minimum with the top process and its
+RSS (`--since` / `--until` take "YYYY-MM-DD HH:MM"; the box task fixes --since at 2026-12-01). GREEN on memory = samples cover the window AND minimum >= floor. A window with no samples is NOT GREEN.
 """
 from __future__ import annotations
 
@@ -37,11 +38,14 @@ def summarize(rows: list[dict], floor: float = 250.0) -> dict:
     lo = min(rows, key=lambda r: r["avail"])
     gaps = [(a["ts"], b["ts"]) for a, b in zip(rows, rows[1:]) if (b["ts"] - a["ts"]).total_seconds() > 180]
     hours = defaultdict(lambda: float("inf"))
+    hour_row: dict = {}
     for r in rows:
         k = r["ts"].strftime("%m-%d %H")
         hours[k] = min(hours[k], r["avail"])
+        if k not in hour_row or r["avail"] < hour_row[k]["avail"]:
+            hour_row[k] = r  # the sample at the hour's minimum: its top process is who held the memory then
     return {"n": len(rows), "min": lo, "gaps": gaps, "under": sum(1 for r in rows if r["avail"] < floor), "hours": dict(hours),
-            "green": lo["avail"] >= floor}
+            "hour_rows": hour_row, "green": lo["avail"] >= floor}
 
 
 def main(argv=None) -> int:
@@ -67,6 +71,10 @@ def main(argv=None) -> int:
     print("samples under %.0f MB: %d" % (a.floor, s["under"]))
     print("gaps > 3 min: %d%s" % (len(s["gaps"]), "".join("\n  %s -> %s" % (x.strftime("%m-%d %H:%M"), y.strftime("%H:%M")) for x, y in s["gaps"][:10])))
     print("min per UTC hour: " + " ".join("%s:%.0f" % (h, v) for h, v in sorted(s["hours"].items())))
+    print("top process at each UTC hourly minimum (hour: min MB at HH:MM, top process RSS MB):")
+    for h, r in sorted(s["hour_rows"].items()):
+        print("  %s: %.0f MB at %s  %s %.0f MB%s" % (h, r["avail"], r["ts"].strftime("%H:%M"), r["top"], r["top_mb"],
+                                                  "  <floor" if r["avail"] < a.floor else ""))
     print("MEMORY %s (floor %.0f MB; also needs 0 OOM kills from box_memory_read)" % ("GREEN" if s["green"] else "NOT GREEN", a.floor))
     return 0
 

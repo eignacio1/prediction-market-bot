@@ -94,7 +94,49 @@ def _ts(r: dict) -> Optional[datetime]:
     return parse_ts(r.get("ts"))  # GG-1934: tolerant of Z and 5-digit fractions
 
 
-def load_events(path: Path) -> list[dict]:
+# W138.4 (GG-2030): the peak was the two ledgers parsed whole, every key of every row, both alive at once (events was never
+# released before the arm-order log loaded). The report reads a fixed set of keys, so each row is cut to them at load. Output is
+# byte-identical (tests/test_demo_fill_forward_report.py::test_slim_*); `keep=None` is the old full-row behaviour.
+_POLICY_KEYS = ("ts", "event", "ok", "order_id", "ticker", "row_id", "position_id", "reason", "arm", "intended_side", "side",
+                "venue_transient")
+_INTERN = ("event", "ticker", "reason", "arm", "side", "intended_side")
+_ARM_KEYS_MIN = ("ts", "event", "ok", "order_id", "side", "arm", "reason", "ticker")
+_ARM_KEYS_PLACED = ("ts", "event", "ok", "order_id", "side", "arm", "reason", "ticker", "sport", "leaf_id", "placement", "entry_price",
+                    "hours_to_start", "adr0072_assignment")  # placement.join.records / arm_orders_report / make_join_inputs read these
+_BOOK_KEYS = ("yes_bid", "yes_ask", "own_touch_size")  # spread_at_submit / depth_at_submit
+
+
+def _cut(r: dict, keys: tuple) -> dict:
+    out = {}
+    for k in keys:
+        if k in r:
+            v = r[k]
+            out[k] = sys.intern(v) if (k in _INTERN and isinstance(v, str)) else v
+    return out
+
+
+def slim_policy_event(r: dict) -> dict:
+    """The keys build_report / assignment_check / intended_sides read. `response` is only ever read for `error` (is_venue_transient,
+    _historical_404_terminal); a non-dict response behaves as absent in both, so it is dropped."""
+    out = _cut(r, _POLICY_KEYS)
+    resp = r.get("response")
+    if isinstance(resp, dict):
+        out["response"] = {"error": resp["error"]} if "error" in resp else {}
+    return out
+
+
+def slim_arm_event(r: dict) -> dict:
+    """Arm-order log row. Placed orders keep what the join reads; skips and would-orders are counted by (arm, reason) only."""
+    if r.get("event") == "arm_order" and r.get("ok") and r.get("order_id"):
+        out = _cut(r, _ARM_KEYS_PLACED)
+        b = r.get("book_at_submit")
+        if isinstance(b, dict):
+            out["book_at_submit"] = {k: b[k] for k in _BOOK_KEYS if k in b}
+        return out
+    return _cut(r, _ARM_KEYS_MIN)
+
+
+def load_events(path: Path, keep: Optional[Callable[[dict], dict]] = None) -> list[dict]:
     out: list[dict] = []
     try:
         fh = io_jsonl.open_jsonl(path)
@@ -107,7 +149,7 @@ def load_events(path: Path) -> list[dict]:
             except ValueError:
                 continue
             if isinstance(r, dict) and _ts(r) is not None:
-                out.append(r)
+                out.append(keep(r) if keep else r)
     return out
 
 
@@ -534,7 +576,7 @@ def build_report(events: list[dict], now: datetime, fills_for: Optional[Callable
     mrows = load_markouts(markout_dir / "markouts.jsonl")
     epoch = None
     try:
-        epoch = _ts({"ts": json.loads((markout_dir / "EPOCH.json").read_text())["collection_start"]})
+        epoch = _ts({"ts": json.loads((markout_dir / "EPOCH.json").read_text())["collection_start"]})  # ledger-read-ok: EPOCH.json is a one-line status file (collection_start)
     except (OSError, ValueError, KeyError):
         pass
     # W109.6: the markout check is epoch-gated like the cancel-failure / orphan checks (GG-754 pattern). Fills before the
@@ -728,7 +770,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     os.environ["BOT_ENV"] = "paper"  # demo only; .env must not flip the host
     from prediction_market_bot.c5_execution import demo_fill_policy as pol
     now = datetime.now(timezone.utc)
-    events = load_events(Path(a.log) if a.log else REPO / pol.DEFAULT_LOG)
+    events = load_events(Path(a.log) if a.log else REPO / pol.DEFAULT_LOG, slim_policy_event)
     outp = Path(a.out)
     cache_p = outp.with_name("demo_fill_forward_cache.json")
     cache: dict = {}
@@ -763,9 +805,10 @@ def main(argv: Optional[list[str]] = None) -> int:
             note = f"fills skipped: {type(e).__name__}"
     since = parse_ts(a.since) if a.since else None
     rep = build_report(events, now, fills_for, note, since, _assign_params(Path(a.env_file)), epoch_floor=GG1771_EPOCH)
+    del events  # W138.4: not read again; release it before the arm-order log loads (the two used to be alive together)
     rep["gg1771_epoch"] = GG1771_EPOCH.isoformat()
     try:  # W112.3: per-arm E1/E2/E3 + markout on the arm-order log; a failure never blocks the main report
-        arm_rows = load_events(REPO / "logs" / "arm_orders" / "orders.jsonl") if not a.log else load_events(Path(a.log).parent / "arm_orders" / "orders.jsonl")
+        arm_rows = load_events(REPO / "logs" / "arm_orders" / "orders.jsonl" if not a.log else Path(a.log).parent / "arm_orders" / "orders.jsonl", slim_arm_event)
         sides.update({r["order_id"]: r["side"] for r in arm_rows if r.get("event") == "arm_order" and r.get("order_id") and r.get("side")})  # intended side, read by fills_for
         rep["arm_orders"] = arm_orders_report(arm_rows, fills_for, load_markouts(MARKOUT_DIR / "markouts.jsonl"))
     except Exception as e:  # noqa: BLE001
