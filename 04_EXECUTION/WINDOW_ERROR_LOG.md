@@ -418,3 +418,6 @@ the backlog and never scheduled the burn-down, so every wave found the next hog.
 already? How many fucking blocks have we sent trying to fix the box". **Pattern:** STRATEGY: incident fixes in place of the root cause.
 **Rule:** an incident fixed twice gets its root cause in the backlog as NOW, with a burn-down measure (here: recurring whole-log readers
 → 0), and every wave carries a block on it until the measure is met. Added as Wave 138.5 / B-149.
+
+### W80 — 2026-12-02 21:00 PT · W138.1 session (Sonnet) · merged PR #671 while its Test Suite was red
+The session chained `gh pr checks --watch` and `gh pr merge --squash` in one command, so the merge ran whether or not the check passed. The run had failed on `tests/test_w138_3_pot_of_gold.py::test_flag_off_is_byte_identical_to_pre_wave`, W138.3's test; main was already red on it at a760ea1 before the PR, and #671 touched only `scripts/arm_funnel_read.py` and its test. The block said "merge on green". **Pattern:** EXECUTION: a gate chained with `;` instead of `&&` and an explicit read of the result. **Rule:** read the check result, then merge in a separate step; never merge a PR whose run is red, even when the failure is not yours: log it and stop. Main's Test Suite stays red until W138.3 fixes its test.
