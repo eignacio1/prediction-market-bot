@@ -1,0 +1,2 @@
+task = "mem_sample_read"
+note = "W137.4: post-deploy read (box deployed f535e023 at 01:08:59Z)"
