@@ -1,6 +1,6 @@
 # H-EXEC-4 look schedule (W124.3) - COLLECTING, no forward look run
 
-**Last reviewed:** 2026-11-23. Status: **COLLECTING**. Part C gate (>= 1 week of forward fills) is not met: the forward population starts
+**Last reviewed:** 2026-11-23. Status: **COLLECTING - LOOK 1 HELD 2026-12-03 (continue; see LOOK_1.md). Next look 2026-12-08 10:00Z.** (Older text below is as of 11-23.) Part C gate (>= 1 week of forward fills) is not met: the forward population starts
 2026-11-20T20:00Z and no forward fill row has been read. Per PREREG.md the look is not run early.
 
 ## Look dates (weekly, Tue 10:00Z, O'Brien-Fleming, one-sided alpha 0.05)
