@@ -1,0 +1,2 @@
+task = "fill_join_read"
+note = "W137.6 step 4: per-book E1/E2 cross-check against the capacity_read fills table"
