@@ -1497,3 +1497,4 @@
 | 2026-12-03T02:10:38Z | W137.3 | CLOSED — W137.3: NHL branch of filter_supply offers the one H-DEPTH-PAM-8 candidate leaf on KXNHLTOTAL behind PM_PAM_SPLITS (off); flag-off NHL routing byte-identical; registry note made true (commit `PR #657 squash-merged to main 2026-12-03T01:43Z`) |
 | 2026-12-03T02:10:13Z | W137.6 | CLOSED — W137.6: PRIZE row in distance_to_optimum = $163/day [-213, 539] at $10k from real fills, 0/54 cells judged; ceiling is not a sizing rule (commit `54611a8`) |
 | 2026-12-03T02:14:55Z | W137.3 | CLOSED — merge confirmed, HEAD (1fd5536) is ancestor of origin/main — NHL PAM candidate in filter_supply behind PM_PAM_SPLITS (off); PRs #657 and #665 merged |
+| 2026-12-03T02:38:12Z | W137.5 | CLOSED — W137.5: H-EXEC-4 Look 1 held (continue: 296 fills, no cell supported or against); per-fill export task added; GG-2028 fixed (commit `54611a8`) |
