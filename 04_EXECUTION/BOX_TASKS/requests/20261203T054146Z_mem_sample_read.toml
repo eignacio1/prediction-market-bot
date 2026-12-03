@@ -1,0 +1,2 @@
+task = "mem_sample_read"
+note = "SW-10 W138 close: memory since #668/#670"
