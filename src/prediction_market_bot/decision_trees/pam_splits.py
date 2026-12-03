@@ -13,6 +13,7 @@ router logs it without changing the arm. A split that does not earn its leaf is 
   pam_lineup_mix@side    leaf "<home family>><away family>": dominant archetype family of each lineup (minutes-weighted mix)
   pam_lineup_mix@total   leaf "<family>": dominant family of both lineups pooled
   pam_player_x_opp@player leaf "<player family>|<opposing lineup family>"   (props)
+  pam_goalie_danger@total leaf "<STRONG|NEUTRAL|WEAK>|<mix_low|mix_mid|mix_high>" (NHL, H-DEPTH-PAM-8; 12_EXPLORATORY/pam_nhl/PREREG.md)
 
 Roster / minutes inputs come from an injected provider (``inputs(row) -> {"home": [...], "away": [...], "player": id,
 "opp": [...]}``, each list of ids or (id, minutes) pairs). With no provider every leaf is ``unknown``: reported coverage, not a
@@ -49,7 +50,15 @@ PAM_CELLS: Mapping[str, Mapping[str, Tuple[str, ...]]] = {
         "KXNBAPTS": ("pam_player_x_opp@player",), "KXNBAREB": ("pam_player_x_opp@player",),
         "KXNBAAST": ("pam_player_x_opp@player",),
     },
+    # W137.3: the ONE NHL split H-DEPTH-PAM-8 pre-registered (NHL_GAME_TOTAL = KXNHLTOTAL). Nothing else is registered for NHL.
+    "NHL": {"KXNHLTOTAL": ("pam_goalie_danger@total",)},
 }
+
+# H-DEPTH-PAM-8 (PREREG sections 1 and 7). Goalie primary archetype -> STOP / LEAK; every other id is NEUTRAL.
+NHL_GOALIE_STOP = frozenset({"PIT-NHL-G-HD", "PIT-NHL-G-CTRL"})
+NHL_GOALIE_LEAK = frozenset({"PIT-NHL-G-LEAK"})
+# Shot-danger terciles frozen in the PREREG commit (12_EXPLORATORY/pam_nhl/danger_cuts.json, 2025-26 only): LOW <= lo, HIGH >= hi.
+NHL_DANGER_CUTS = (0.4946, 0.5110)
 FAMILIES_BY_SPORT: Mapping[str, Mapping[str, str]] = {"NBA": NBA_FAMILIES}
 
 
@@ -129,6 +138,34 @@ class PamSplits:
         top, share = max(sorted(mix.items()), key=lambda kv: kv[1])
         return top if share >= MIN_SHARE else MIXED
 
+    # ---- NHL: goalie-pair class x game shot-danger tercile (H-DEPTH-PAM-8) --------------------------------
+    def goalie_class(self, player_id, as_of) -> str:
+        """STOP / LEAK / NEUTRAL from the goalie's PRIMARY archetype (highest weight, ties by id) at ``as_of``; unknown with no record."""
+        r = self.record_as_of(player_id, as_of) if player_id is not None else None
+        if r is None or not r.archetypes:
+            return UNKNOWN
+        top = max(sorted(r.archetypes, key=lambda a: a.id), key=lambda a: float(a.weight)).id
+        return "STOP" if top in NHL_GOALIE_STOP else "LEAK" if top in NHL_GOALIE_LEAK else "NEUTRAL"
+
+    def goalie_danger_leaf(self, goalies: Optional[Sequence], danger_mix, as_of) -> str:
+        """``<STRONG|NEUTRAL|WEAK>|mix_<low|mid|high>``. ``goalies`` = the two CONFIRMED starters' NHL ids (the provider passes None
+        for an unconfirmed or unmatched starter); a missing / unrecorded goalie or a missing mix is ``unknown``: a reported count,
+        never a leaf (PREREG section 1)."""
+        try:
+            gs = list(goalies or ())
+            if len(gs) != 2 or danger_mix is None:
+                return UNKNOWN
+            cls = [self.goalie_class(g, as_of) for g in gs]
+            if UNKNOWN in cls:
+                return UNKNOWN
+            score = sum(c == "STOP" for c in cls) - sum(c == "LEAK" for c in cls)
+            pair = "STRONG" if score >= 1 else "WEAK" if score <= -1 else "NEUTRAL"
+            lo, hi = NHL_DANGER_CUTS
+            m = float(danger_mix)
+            return f"{pair}|{'mix_low' if m <= lo else 'mix_high' if m >= hi else 'mix_mid'}"
+        except Exception:  # noqa: BLE001 - a PAM leaf never blocks a shadow row
+            return UNKNOWN
+
     # ---- the candidate splits -----------------------------------------------------------------------------
     def candidates(self, sport: str, series: Optional[str], as_of, inputs: Optional[Mapping] = None) -> dict:
         """{filter_name: leaf} for one row's cell. {} when the cell is not registered for PAM splits. Never raises."""
@@ -145,6 +182,8 @@ class PamSplits:
                     out[name] = self.lineup_leaf(list(inp.get("home") or ()) + list(inp.get("away") or ()), as_of)
                 elif name == "pam_player_x_opp@player":
                     out[name] = f"{self.player_leaf(inp.get('player'), as_of)}|{self.lineup_leaf(inp.get('opp'), as_of)}"
+                elif name == "pam_goalie_danger@total":
+                    out[name] = self.goalie_danger_leaf(inp.get("goalies"), inp.get("danger_mix"), as_of)
             return out
         except Exception:  # noqa: BLE001 - a PAM leaf never blocks a shadow row
             return {}

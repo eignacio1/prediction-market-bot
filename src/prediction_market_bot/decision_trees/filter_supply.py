@@ -347,7 +347,8 @@ class FilterSupply:
             if sport == "NFL":
                 return nfl_adapter(row, self.nfl_providers)
             if sport == "NHL":
-                return self.nhl(row)
+                out = self.nhl(row)   # W137.3: PAM candidate (H-DEPTH-PAM-8) only when PM_PAM_SPLITS is on; off returns self.nhl(row) untouched
+                return self._with_pam(row, sport, out) if _pam_on() else out
             return None, f"no_filter_adapter:{sport.lower() or 'unknown'}"
         except PITViolation as e:
             return None, f"pit_violation:{e}"
