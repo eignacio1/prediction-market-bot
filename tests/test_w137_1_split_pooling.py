@@ -11,7 +11,7 @@ from prediction_market_bot.decision_trees.evidence import pipeline as P
 from prediction_market_bot.decision_trees.evidence import weekly as W
 from tests.test_evidence_weekly import BASE_WEEK, _corpus, _now, _row, _write
 
-GOLDEN_FLAG_OFF = "bae3057f41cf51b6bd75e73db3cd29a86c2a68aa60083f0e3d0849d29ea1dcb5"  # sha256 of report + state, pre-change code
+GOLDEN_FLAG_OFF = "f73ac29c8fbdd166a776e62b24182a73483907a968f2af1e66ef97716d55c260"  # sha256 of report + state, pre-change code
 
 
 def _golden_rows():
@@ -32,7 +32,15 @@ tmp = Path(sys.argv[1])
 sh, nh = _write(tmp, _golden_rows())
 out = str(tmp / "out")
 rep = W.run(sh, nh, out, now=_now(BASE_WEEK + 8))
-txt = json.dumps(rep, sort_keys=True) + open(os.path.join(out, "state.json")).read()
+def _r(o):
+    if isinstance(o, float):
+        return round(o, 9)   # libm differs in the last digits across platforms; nothing coarser may differ
+    if isinstance(o, dict):
+        return {k: _r(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_r(v) for v in o]
+    return o
+txt = json.dumps(_r(rep), sort_keys=True) + json.dumps(_r(json.load(open(os.path.join(out, "state.json")))), sort_keys=True)
 print(hashlib.sha256(txt.replace(str(tmp), "<TMP>").encode()).hexdigest())
 """
 
