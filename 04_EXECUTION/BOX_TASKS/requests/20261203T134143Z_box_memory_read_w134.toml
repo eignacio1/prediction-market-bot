@@ -1,0 +1,2 @@
+task = "box_memory_read_w134"
+note = "SW-10 morning GREEN read 12-03: OOM kills"
