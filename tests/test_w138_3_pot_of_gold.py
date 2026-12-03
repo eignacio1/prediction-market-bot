@@ -24,7 +24,7 @@ GOLDEN_FLAG_OFF = {
     "2026-05-05.md": "796f836d0f819aff67672aa0f118e28a3b63f15d49534483ebadf5bf1e0626aa",
     "2026-06-23.json": "f3c7154bec136076cd1327685470069ce774645433c024b341080d200954f753",
     "2026-06-23.md": "78e407beaef19a2f3062078d75def09fcbe53e1539936ea2748e90b2c52c6b22",
-    "state.json": "c1fa3319492354606e2e699bcd504f7200a7b865cd5c2e632c4afb9c052d5c83",
+    "state.json": "ae6453649e6412370e26115aa2acb045dbdd352f55727db11fa85bbe0bc756c3",  # recomputed by running this fixture on the pre-wave code (1a11bb5), SW-10 12-03
 }
 NEED = math.log(10.0)
 

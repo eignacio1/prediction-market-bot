@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 338 of 361 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 341 of 364 are auto and unreviewed.
 
-**Counts:** Core=246 (146 OPEN), MLB=53 (19 OPEN), NBA=41 (19 OPEN), NHL=21 (10 OPEN) — 361 live gaps.
+**Counts:** Core=247 (147 OPEN), MLB=53 (19 OPEN), NBA=42 (20 OPEN), NHL=22 (11 OPEN) — 364 live gaps.
 
-## Core (246)
+## Core (247)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -252,6 +252,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2022 — OPEN · LOW _(auto)_: D6 layer 5 missing on NBA_SPREAD|T1 and NHL_GAME_TOTAL|T1: their leaves are NO_BET or carry no held-out games 
 - GG-2023 — OPEN · LOW _(auto)_: D6 layer 7 missing on five NFL cells (GAME_TOTAL T1/T2, SPREAD T2, TEAM_TOTAL T1/T2): no placed arm orders, wi
 - GG-2024 — OPEN · LOW _(auto)_: d6_trace_read still resolves fills with budget-capped per-order GETs (pattern sweep of the W134.3 layer-7 fix)
+- GG-2032 — OPEN · LOW _(auto)_: The ride-board demo book's caps are the old real-money values, kept "unchanged", with no derivation of their o
 
 ## MLB (53)
 
@@ -309,7 +310,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1582 — CLOSED-AS-ARTIFACT · LOW _(auto)_: T1 MLB `SemanticFloorViolation` on 2026-07-10 is unexplained
 - GG-1957 — OPEN · MEDIUM _(auto)_: MLB regular-season game-market rows were never logged; the router cannot read the season it was meant to (W118
 
-## NBA (41)
+## NBA (42)
 
 - GG-007 — CLOSED-AS-ARTIFACT · LOW: T4/T5 Threshold Constants (`T4_MIN_DELTA_P`, `T5_YES_CERTAINTY`, `T5_NO_CERTAINTY`) Are Uncalibrated Skeleton 
 - GG-027 — OPEN · LOW: PAM Integration Incomplete Across Bands: T2/T3/T5 Have No Archetype Wiring; Environment Classifier Not Built
@@ -352,8 +353,9 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2010 — OPEN · MEDIUM _(auto)_: NBA / NFL moneyline rows land on leaves the frozen v1 leaf map has never seen (`leaf_not_in_map`), so layer 4 
 - GG-2015 — RESOLVED · MEDIUM _(auto)_: NBA seat tensions fail two tests on the PR #609 branch (NBA-T10 evidence; NBA_TENSIONS.md differs from its ren
 - GG-2016 — OPEN · LOW _(auto)_: NBA matchup class has no point-in-time shot-zone data; engine v4 uses box-score proxies and assumes orthogonal
+- GG-2033 — OPEN · HIGH _(auto)_: ESPN returns 403 to the box; every NBA shadow that needs tip-offs has been silent since 2026-12-02 ~03:41Z (W1
 
-## NHL (21)
+## NHL (22)
 
 - GG-403 — PARTIALLY RESOLVED · MEDIUM _(auto)_: NHL Kalshi OT/SO settlement treatment and TEAM_ALIASES unverified
 - GG-405 — OPEN · LOW _(auto)_: NHL shadow: T1 abstentions uninvestigated, T3 cron-window coverage and 2026 schedule match unverified, travel 
@@ -376,3 +378,4 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1953 — RESOLVED · MEDIUM _(auto)_: NHL event store is not on the box, and its build does not fit the box's memory (W116.3)
 - GG-1936 — OPEN · MEDIUM _(auto)_: No free NBA / NHL closing-line history to give router v2 a long-history prior (W116.1)
 - GG-2026 — OPEN · LOW _(auto)_: NHL PIT archetypes are fit on one season (2025-26) and lack rush / cycle, zone starts, PP / PK time and xG: re
+- GG-2031 — OPEN · MEDIUM _(auto)_: The router never sees about a quarter of the slate: 48 of 202 NBA games, 39 of 198 NHL, 14 of 58 NFL per famil
