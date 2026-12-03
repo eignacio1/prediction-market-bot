@@ -1,0 +1,2 @@
+task = "mem_sample_read"
+note = "W137.4: min MemAvailable since deploy of f62c380"
