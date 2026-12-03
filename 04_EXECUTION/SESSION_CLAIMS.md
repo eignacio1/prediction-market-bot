@@ -1493,3 +1493,4 @@
 | 2026-12-03T01:10:54Z | W137.4 | CLOSED — W137.4 cut peak memory of settle (1.17 GiB to 183 MiB) and evidence weekly (1.13 GiB to 406 MiB) on fixtures; fix deployed, box not yet GREEN. (commit `f62c380`) |
 | 2026-12-03T01:16:43Z | W137.4 | CLOSED — merge confirmed, HEAD (f6870ab) is ancestor of origin/main — W137.4 box memory fix merged and deployed; GREEN read pending next slate |
 | 2026-12-03T01:34:55Z | W137.2 | CLOSED — merge confirmed, HEAD (68c3bcb) is ancestor of origin/main — d6_read credits NBA props cells (EXP047) at layer 1; PR #662 merged f6870ab; reader only |
+| 2026-12-03T01:37:24Z | W137.1 | CLOSED — merge confirmed, HEAD (56349ea) is ancestor of origin/main — W137.1: split candidates enter router v2 as children with partial pooling behind PM_SPLIT_POOLING (default off, flag-off golden proof); power calendar added to 4 split PREREGs; PR #658 merged; filter_leaves hook for 137.3 in handoff |
