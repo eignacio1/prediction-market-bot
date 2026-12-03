@@ -22,22 +22,39 @@ def _golden_rows():
     return rows
 
 
+_CHILD = """
+import hashlib, json, os, sys
+from pathlib import Path
+from prediction_market_bot.decision_trees.evidence import weekly as W
+from tests.test_evidence_weekly import BASE_WEEK, _corpus, _now, _write
+from tests.test_w137_1_split_pooling import _golden_rows
+tmp = Path(sys.argv[1])
+sh, nh = _write(tmp, _golden_rows())
+out = str(tmp / "out")
+rep = W.run(sh, nh, out, now=_now(BASE_WEEK + 8))
+txt = json.dumps(rep, sort_keys=True) + open(os.path.join(out, "state.json")).read()
+print(hashlib.sha256(txt.replace(str(tmp), "<TMP>").encode()).hexdigest())
+"""
+
+
 def _digest(tmp, env):
-    sh, nh = _write(tmp, _golden_rows())
-    out = str(tmp / "out")
-    rep = W.run(sh, nh, out, now=_now(BASE_WEEK + 8))
-    return hashlib.sha256((json.dumps(rep, sort_keys=True) + open(os.path.join(out, "state.json")).read()).encode()).hexdigest()
+    """Hash computed in a fresh interpreter so no state left by other tests can leak in."""
+    import subprocess
+    import sys
+    e = {k: v for k, v in os.environ.items() if not k.startswith("PM_")}
+    e.update(env or {})
+    e["PYTHONPATH"] = os.pathsep.join(p for p in sys.path if p)
+    r = subprocess.run([sys.executable, "-c", _CHILD, str(tmp)], capture_output=True, text=True, env=e, check=True)
+    return r.stdout.strip().splitlines()[-1]
 
 
-def test_flag_off_is_byte_identical_to_before(tmp_path, monkeypatch):
-    monkeypatch.delenv(W.SPLIT_FLAG, raising=False)
+def test_flag_off_is_byte_identical_to_before(tmp_path):
     assert _digest(tmp_path, None) == GOLDEN_FLAG_OFF
 
 
 @pytest.mark.parametrize("val", ["off", "0", ""])
-def test_explicit_off_values_equal_unset(tmp_path, monkeypatch, val):
-    monkeypatch.setenv(W.SPLIT_FLAG, val)
-    assert _digest(tmp_path, None) == GOLDEN_FLAG_OFF
+def test_explicit_off_values_equal_unset(tmp_path, val):
+    assert _digest(tmp_path, {W.SPLIT_FLAG: val}) == GOLDEN_FLAG_OFF
 
 
 def test_flag_on_adds_series_and_leaves_existing_ones_alone():
