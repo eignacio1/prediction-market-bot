@@ -28,18 +28,18 @@ Generated 2026-12-03 by `scripts/claude_md_now.py --write` from the code at that
   - NHL: 12 shadow · 9 not built
 - Not shadow, not unbuilt: mlb_player_prop_hits / T4M-ARITH - blocked; mlb_player_prop_hits / T4M-FLOW - blocked; mlb_player_prop_hits / T4M-PROJ - active; nba_player_points / T4 - dark.
 - Kelly (execution_bands.py): 0.0 on T1, T2, T3, T4-CORR, T4-EXIT, T4M-PROJ, T4NFL-ARITH, T4NFL-FLOW, T4NHL-ARITH, T4NHL-FLOW. Non-zero on a band with an ACTIVE cell: none. Provisional non-zero values on 12 bands with no ACTIVE cell; no real capital anywhere (Hard Rule 2).
-- Open governance gaps: 197 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
+- Open governance gaps: 200 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
-**Window-maintained (as of 2026-12-02, SW-10; RED in the session scan after 7 days):**
+**Window-maintained (as of 2026-12-02 22:50 PT, SW-10; RED in the session scan after 7 days):**
 - **In season:** NFL, NBA, NHL — game families as SHADOW arms logging every forecast, plus the ADR-0072 demo forward test with arm
   orders from the router (flat demo stakes, real fills, `kelly_fraction` 0). NBA player props log as 9 shadow cells. **MLB is idle**
   until the 2027 season; its 2026 rows are the look-back corpus.
-- **Last wave closed:** 137 (2026-12-02, SW-10). D6 19 / 129 (NBA layer 1 24). E1 6.5%, E2 +0.049 after fees per filled contract
-  (fill join 12-03). PRIZE $163/day [-213, +539] at $10k, 0 / 54 cells judged. H-EXEC-4 Look 1 = continue; Look 2 12-08 10:00Z.
-  Router v2 pooling built (flag OFF); its calendar says the evidence rate binds. Box NOT GREEN yet: GG-2030 (demo_fill_forward_report
-  562 MB); five approved installs wait on the GREEN read. Wave 138 (4 blocks): evidence-rate funnel, leaf-logging hook + NHL PAM
-  provider, pot-of-gold e-process, GG-2030. Window rules: `04_EXECUTION/WINDOW_RULES.md`.
+- **Last wave closed:** 138 (2026-12-02, SW-10). Evidence-rate funnel: the loss is sent -> filled (market), not caps. Leaf-logging
+  hook + NHL PAM provider, pot-of-gold arm + e-process (flags OFF). Recurring whole-log readers 30 -> 16. Main CI green (4944cf4).
+  Box NOT GREEN yet (read 12-03 05:40 PT; five approved installs wait). GG-2033: ESPN 403s the box since 12-02 03:41Z; NBA combo shadow
+  and props challengers C2 / S silent. D6 19 / 129. PRIZE $163/day [-213, +539], 0 / 54 judged. Wave 139 (3 blocks): ESPN consumers +
+  NBA tips, leaf-map export (GG-2022), box memory batch 2. Window rules: `04_EXECUTION/WINDOW_RULES.md`.
 - **Muse** (outside archive agent): reachable by Earl's message on Mondays only; the window watches it with `scripts/muse_check.py`
   (nightly in the window session) and `04_EXECUTION/MUSE_MONDAY_CHECKLIST.md` before every Monday message (W65, W66).
   **Dark until 2026-12-07 20:52 PT** (weekly usage spent 12-01); budget plan in `04_EXECUTION/MUSE_MONDAY_2026-12-07_DRAFT.md` (W78).

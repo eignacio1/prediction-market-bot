@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-10 · Wave 138 (12-02 19:55 PT): five Sonnet blocks, 138.1-138.5, all independent, all runnable the moment they're pasted. Wave 137 closed (all six merged). Box NOT GREEN yet (GG-2030; GREEN read after tonight's slate); five approved installs wait on it. Muse dark to 12-07.**
+> **SW-10 · Wave 139 (12-02 22:50 PT): three Sonnet blocks, 139.1-139.3, all independent, all runnable the moment they're pasted. Wave 138 closed. Main CI green (4944cf4). Box GREEN read 12-03 05:40 PT; five approved installs filed only if GREEN. Muse dark to 12-07.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -100,207 +100,141 @@ red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind 
 
 **Close notes (SW-10, 12-01 02:45 PT):** the distance table was NOT recomputed at the Wave 135 or 136 closes (rule 12). From W136.4 on, `distance_read` computes E1-E3 from the fill join and marks rows STALE after 7 days. The window recomputes the table at the Wave 137 close from one distance_read. PAM row correction: NHL now has 853 players / 1,814 PIT records (W136.2), not "none". **Box 12-01 (mem_sample_read 10:31Z, 587 samples since 00:45Z): min MemAvailable 29 MB at 10:24Z (run_nba_pregame_shadow_settle.py 519 MB), 30 samples under 250 MB, 0 OOM kills (swap absorbed it); at 10:31Z run_evidence_weekly.py rss 537 MB, peak 736 MB, swap 773 MB. NOT GREEN. The five installs were not filed.**
 
-## ▶ NOW — WAVE 138 · SW-10 · five Sonnet blocks, 138.1-138.5 (operator 12-02 19:19 PT: "137 finished - send me 4 for the next wave"; 138.5 added 19:40 PT, the box's root cause, W79)
+## ▶ NOW — WAVE 139 · SW-10 · three Sonnet blocks, 139.1-139.3 (prepared 12-02 22:30 PT, before the operator asked; add or cut at will)
 
-**Wave 137 result (verified on GitHub 12-02 19:30 PT; all six merged):**
-- 137.1 (#658): router v2 split pooling, flag off. Its power calendar is the wave's main finding: at today's evidence rate (8.24 arm-order
-  games / week per NBA game family) pooling earns a large effect (+0.10 net) by about 2027-05 and a small one (+0.02 to +0.05) not this
-  season. **The evidence rate, not the model, is what stands between the trees and their first earned arm.**
-- 137.2 (#662): d6_read reads the NBA props engine ledger. Box d6 12-03 03:20Z: **NBA layer 1 15 → 24**; wired stays 19 / 129. The 12 NBA
-  prop cells now stop at layer 2 (no market state).
-- 137.3 (#657): NHL PAM candidate in filter_supply, flag off. Its leaf is `unknown` on every row: no provider supplies starters and danger mix.
-- 137.4 (#660): settle 1.17 GiB → 183 MiB and weekly evidence 1.13 GiB → 406 MiB on fixtures, deployed 12-03 01:08Z. New top process at
-  the 23 MB minimum: `demo_fill_forward_report.py` 562 MB (GG-2030). GREEN read after tonight's slate.
-- 137.5 (#656 #664 #666): H-EXEC-4 Look 1 = **continue** (294 fills / 70 games, net +0.079 per contract, interval [-0.089, +0.202]; no cell
-  supported or against). Look 2: 12-08 10:00Z. H-EXEC-5 gate (LOOK_1 exists) is met; switch-on is the operator's call.
-- 137.6 (#659 #663): **PRIZE $163/day [-$213, +$539] at $10k, 0 of 54 cells judged.** The 11-20 paper ceiling was ~$1,300/day; real fill
-  rates (6.5%) and real fills cut it.
+**Wave 138 result (verified on GitHub 12-02 22:00 PT):**
+- 138.1 (#667 #671): funnel measured. The ~8 games / week is H-EXEC-2's *filled* FADE games. Orders go out for 10-37 games / week per
+  arm x family; the loss is sent → filled (market, no flow at our price). The caps and router errors that dropped rows were already
+  fixed: 0 rows since 11-18. No flag shipped. GG-2031, GG-2032.
+- 138.2 (#669): `router.filter_leaves` + NHL `pam_inputs` provider, flags off, route rows byte-identical with the flag off.
+- 138.3: POT_OF_GOLD arm + betting e-process, flag off, EXP-POTEVID-001 pre-registered. Weekly job ~400 MB with the flag on (measured on
+  the box). Its flag-off test failed on CI (Python 3.11 vs 3.13 float digits); the window fixed it 12-03 06:15Z, main green at 4944cf4.
+- 138.4 (#668): daily fill report peak ~4x lower on fixtures, deployed. mem_sample names the top process per hour; its names still read
+  "python" (139.3).
+- 138.5 (#670): 20 recurring readers stream. **Recurring whole-log readers 30 → 16, and all 16 left read JSON documents, not growing
+  logs.** Allowlist 155 → 130 reads.
+- Found at the close: **GG-2033**. ESPN and cdn.nba.com return 403 to the box since 12-02 ~03:41Z. silent_arms 12-03 05:48Z: the NBA
+  combo shadow is silent for 26 h; props challengers C2 and S are silent for 13 h. The main game shadows, EXP-047, arm orders and combo RFQ
+  are OK.
 
-**Pre-flight (WINDOW_RULES 26).** Backlog read top-down:
-- B-135 / B-119 / B-128 wait on GREEN and approvals: not blocks.
-- B-143 (pot-of-gold evidence path) is the first runnable ranked ticket: 138.3.
-- Wave 137's handoffs name three new needs: GG-2030 (the GREEN gate), the provider + leaf-logging hook that 137.1 and 137.3 left open
-  (without it both are inert even with their flags on), and the evidence rate.
-- New tickets: B-145, B-146, B-147. NBA props layer 2 (market state) is B-148, NEXT: the 12 cells also need props arm orders, an
-  approved install waiting on GREEN.
-- Independent audit (12-02 19:50 PT): verdict "send with fixes", all five acted on. The demo caps profile already exists (`ARM_BOOK_CAPS`, W115.2), so 138.1 extends the skip report instead of adding a flag. 138.2 logs leaves as a dict, unknowns kept, and builds goalie IDs, not names. 138.3's file list was completed. 138.4 owns `mem_sample_read.py`, and its consumer list was completed. The allowlist is now shared.
+**Pre-flight (WINDOW_RULES 26).** GG-2033 is live data loss every night: 139.1. Backlog: B-149 (box root cause) continues: 139.3.
+B-147 / B-146 / B-143 / B-145 are done. B-135 / B-119 / B-128 / B-141 / B-148 wait on GREEN (read 12-03 05:40 PT) and the approved
+installs. The D6 gaps the box reported on 12-03 that need no install are 10 cells at layers 4-5: 139.2. NFL / NHL T4-T5 (layer 1) wait on the
+in-play installs. Independent audit (12-02 22:40 PT): "rework 139.2, send 139.1 / 139.3 with fixes"; all six acted on. 139.2 was aimed at cells whose
+layers 4-5 come from the frozen v1 leaf map (LEAF-MAP-FWD still collecting; GG-2010 / GG-2022), so it is narrowed to GG-2022's open
+question, and the v1-vs-v2 choice goes to "Needs your decision". 139.1 no longer assumes Kalshi carries tip times (it doesn't), no longer
+routes around ESPN's block (operator decision below), covers every ESPN consumer (Hard Rule 13) and doesn't assert a cause for C2 / S.
+139.3 works from what mem_sample already logs.
 
 **Why these blocks / what they move:**
-- 138.1 (B-147): PROOF. The evidence rate; every leaf's earliest verdict date depends on it.
-- 138.2 (B-146): connector (rule 25). PAM / archive / NHL leaves actually reach the tree logs, so a switch-on is a real test.
-- 138.3 (B-143): PROOF for the pot-of-gold arm (DOCTRINE §6). Today it cannot earn under router v2.
-- 138.4 (B-145): Hard Rule 14. The last named memory peak between the box and GREEN, which unblocks five approved installs.
-- 138.5 (B-149): the root cause of every box-memory block so far: recurring jobs that load whole logs. Batch 1 of a burn-down that runs
-  every wave until the recurring list is zero (W79).
+- 139.1 (B-150): the three silent NBA arms, plus the props engine's box-score inputs. Data integrity first.
+- 139.2 (B-151): D6. Whether the leaf-map export drops held-out games it has (GG-2022), the one layer-5 fix that doesn't touch the
+  frozen map.
+- 139.3 (B-149 batch 2): GREEN, measured, not guessed.
 
-**Left out:** switch-ons (B-141, after GREEN), placement switch-on (B-142, operator's call), NBA props layer 2 (B-148, needs the props
-install), Muse goalie / ref vendoring (B-134, Muse dark to 12-07). **Surface:** 0 every block. **Dependencies: none.**
+**Left out:** switch-ons (B-141), NBA props layer 2 (B-148), Muse vendoring (B-134). **Surface:** 0 every block. **Dependencies: none.**
 
 **File owners (no overlap):**
-- **138.1:** `scripts/arm_orders_read.py`, `scripts/box_tasks.py` (one new read-only task, if needed), `c4_risk_engine/arm_sizing.py`,
-  `decision_trees/arm_orders.py`, new `12_EXPLORATORY/evidence_rate/`. Read only: `demo_fill_forward_report.py`, `shadow_route.py`,
-  `filter_supply.py` (a defect found there gets a GG number only).
-- **138.2:** `decision_trees/shadow_route.py` (route_row output only), `decision_trees/filter_supply.py`, `decision_trees/pam_splits.py`,
-  new `decision_trees/pam_inputs.py`. Read only: `filters/nhl_depth.py`, `evidence/weekly.py`.
-- **138.3:** `decision_trees/evidence/` (pipeline.py, model.py, sequential.py, weekly.py, calendar.py), new `scripts/w138_3_*`, new
-  `12_EXPLORATORY/pot_of_gold_evidence/`. Read only: `quant/retro_route.py` (POT_OF_GOLD net already in `extra_nets`).
-- **138.4:** `scripts/demo_fill_forward_report.py` and modules only it imports, `scripts/mem_sample_read.py`.
-- **138.5:** the recurring whole-log readers on `tests/ledger_read_allowlist.txt`, except any file another 138 block owns; new
-  `12_EXPLORATORY/box_memory/BURN_DOWN.md`.
-- **Shared, append-only:** `GOVERNANCE_GAP_LOG.md`, `HYPOTHESIS_DOCTRINE.md`, `DECISION_LOG.md`, `ASSET_REGISTRY.toml`,
-  `tests/ledger_read_allowlist.txt` (shrink-only). Rebase before pushing, regenerate the gap index, next free GG id at push time. After any merge, grep for conflict markers before committing.
+- **139.1:** `scripts/run_nba_engine_props_shadow.py`, `scripts/nba_combo_shadow.py`, `scripts/combo_rfq_demo.py`, the ESPN consumers in
+  `src/prediction_market_bot/c1_signal_ingestion/` (nba_ingest.py, nba_player_ingest.py, nfl_injury_snapshot.py),
+  `scripts/run_nfl_inplay_shadow.py`, `scripts/box_tasks.py` (one read-only task), new `data/static/nba_schedule_2026_27.*` if used.
+- **139.2:** the leaf-map export (`export_leaf_map` and its module) and new `12_EXPLORATORY/leaf_map_export/`. Read only:
+  `decision_trees/leaf_map.json` (frozen v1), `decision_trees/coverage.py` (the D6 definition), `scripts/d6_read.py`.
+- **139.3:** `scripts/mem_sample.py`, `scripts/mem_sample_read.py`, the processes it names except any file 139.1 owns and anything under
+  `decision_trees/`, `tests/ledger_read_allowlist.txt` (shrink-only, shared).
 
-**Wave 138 common rules (every block):**
-1. Read `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W130.md` and these rules (ACTIVE_QUEUE.md NOW) from origin/main; quote the first line of
-   each. Start immediately; never wait for another block.
-2. Box tasks: 138.1 files only read-only tasks (it alone may add one to box_tasks.py); 138.4 files deploy_truth_read and
-   mem_sample_read; 138.2 and 138.3 file none. One request per push; wait for `results/<same stem>.md`; re-file under a new stem if it hasn't appeared 10 minutes
-   after the running job ends.
-3. Merge only on fully green CI. Flags ship OFF. Nothing installed, enabled or scheduled. No frozen PREREG, test population or parameter
-   changes; if the work needs one, stop that part and write it up for the operator.
-4. Words: a losing look closes only that hypothesis ("hypothesis closed (ID, parked for R&D)"); never "no edge". Score per arm / leaf,
-   net after costs. No score is read below its judged n. Kelly stays 0.
-5. Every claim about code, data or the box in a handoff is read from the whole file or a fresh read, or marked unverified.
+**Wave 139 common rules:** the Wave 138 rules hold: read COMMON_RULES_W130 and these; start immediately; flags off; nothing installed;
+no frozen PREREG / population / parameter change; never "no edge"; Kelly 0; claims read fresh or marked unverified. Box tasks: 139.1
+and 139.3 file read-only tasks, one per push; 139.2 files none. Only 139.1 may add one new read-only task to box_tasks.py.
 
-### W138.1 — PROOF: THE EVIDENCE RATE, MEASURED STEP BY STEP, AND EVERY CAP WITHOUT A DERIVATION FIXED (B-147)
+### W139.1 — DATA: EVERY ESPN CONSUMER AFTER THE 403, AND NBA TIP TIMES FROM A SOURCE WE MAY USE (GG-2033, B-150)
 
 ```
-W138.1 - PROOF - WHY DO THE TREES SEE ~8 ARM-ORDER GAMES A WEEK PER FAMILY WHEN THE SLATES HOLD FAR MORE? MEASURE THE FUNNEL FROM SLATE TO
-SETTLED FILL PER SPORT x FAMILY x ARM, NAME EACH LOSS WITH A NUMBER, AND FIX THE ONES THAT ARE CAPS WITHOUT A DERIVATION (FLAG OFF) -
+W139.1 - DATA INTEGRITY - site.api.espn.com AND cdn.nba.com RETURN 403 TO THE BOX SINCE 12-02 ~03:41Z. MAP EVERY CONSUMER AND WHAT IS
+STALE, RESTORE NBA TIP TIMES WITHOUT ROUTING AROUND ESPN'S BLOCK, AND FIND WHY PROPS CHALLENGERS C2 / S STOPPED AT 16:39Z - MODEL: Sonnet
+PURPOSE: BREADTH B1 / B4 (the NBA combo shadow and two props challengers are silent) + input integrity. GG-2033.
+OPERATOR RULE (12-02): do NOT switch to another ESPN host or any other route around a site's block of the box. The classifier refused
+that twice and the choice is the operator's; it is a "Needs your decision" line.
+
+0. Session start per CLAUDE.md. Read GG-2033 in full, results/20261203T054846Z_silent_arms_read.md, and every file that calls
+   site.api.espn.com or cdn.nba.com (grep src/ scripts/; at least run_nba_engine_props_shadow.py, nba_combo_shadow.py,
+   c1_signal_ingestion/nba_ingest.py, nba_player_ingest.py, nfl_injury_snapshot.py, scripts/run_nfl_inplay_shadow.py).
+1. Inventory (one read-only box task you add): per consumer, its last successful fetch, what it feeds (shadow / engine inputs / NFL
+   in-play), and what is stale now. NFL's next game is 12-04 01:15Z: say plainly which NFL paths will fail on it.
+2. NBA tip times without ESPN: the regular-season schedule is fixed in advance. Vendor it as a static file in the repo from a source
+   the terminal may use (cite source and terms), loaded point in time (a later reschedule is only applied from the time it was known).
+   Kalshi carries no start time (archive_dense_capture.py:17, nba_forecaster.py:63), so don't use it. Wire tips.json to fall back to it.
+   No new cron / service.
+3. C2 / S stopped at 16:39Z, 13 h after the block, while EXP-047 kept writing: find the actual cause from their logs and code (silent_arms
+   calls that pattern "the challenger itself failed"). Fix it if it is in your files.
+4. Box scores and every other ESPN consumer: register each one that has no permitted source as a GG (what it feeds, how stale it may go
+   before a frozen input drifts). Don't fix them by switching hosts.
+5. Tests; merge on green; deploy_truth_read. Handoff: inventory table, the schedule source, what resumes and when, the C2 / S cause, the
+   GGs, what you did NOT verify.
+END OF BLOCK W139.1
+```
+
+### W139.2 — D6: DOES THE LEAF-MAP EXPORT DROP HELD-OUT GAMES IT HAS? (GG-2022, B-151)
+
+```
+W139.2 - D6 - GG-2022'S OPEN QUESTION: DOES export_leaf_map DROP HELD-OUT GAMES THAT results.json HAS, LEAVING test: None ON THE T1
+LEAVES OF NBA_SPREAD, NBA_TEAM_TOTAL, NHL_GAME_TOTAL? ANSWER IT AND FIX THE EXPORT ONLY IF EVERY ROUTED ARM STAYS BYTE-IDENTICAL -
 MODEL: Sonnet
-PURPOSE: PROOF (the date every leaf can earn its first arm). W137.1's calendar: at 8.24 games / week a +0.10 leaf earns by ~2027-05 and a
-+0.05 leaf not this season. Fill join 12-03: E1 6.5% overall, NHL 16 / 1,035 = 1.5%, NFL 63 orders in four weeks of Sundays.
+PURPOSE: DEPTH D6 layer 5 (the audit: only NBA_SPREAD|T1 and NHL_GAME_TOTAL|T1 are one layer short). Layers 4-5 come from the
+frozen v1 decision_trees/leaf_map.json (LEAF-MAP-FWD still collecting); changing the map itself is the operator's call (GG-2010 v2-or-wait).
 
-0. Session start per CLAUDE.md. Read W137.1's handoff (power calendar), GG-1935, scripts/arm_orders_read.py, c4_risk_engine/arm_sizing.py,
-   decision_trees/arm_orders.py, the newest results/*_fill_join_read.md and *_arm_orders_read.md, and CLAUDE.md Q1 ("every cap on a DEMO
-   path must cite its own derivation; every skip reason is a reported number").
-1. First read the box's ARM_BOOK_CAPS value (base or raised) and say which profile the numbers come from. The caps already have their
-   own demo profile (W115.2, arm_sizing.py) and arm_orders_read.py already reports skip reasons per epoch and arm: extend those, no
-   second caps flag. New: the funnel per sport x family x arm, games and orders per week since the 11-06 epoch: games on the slate ->
-   rows the router saw -> routed to an arm (vs NO_BET, UNROUTED, ERROR) -> order sent (vs each skip reason, existing) -> filled (E1) ->
-   settled. Read-only box task (one new allowlisted task if cleaner, with a test). Every step is a number with its source.
-2. For each loss step, classify it: (a) routing by design (NO_BET is a routing result, keep it), (b) a cap or filter on the DEMO path with no
-   derivation in DECISION_LOG, (c) a bug, (d) market (no flow at our price). Name the code line for (b) and (c).
-3. Fix (b) in arm_sizing.py's existing profile mechanism, and (c) in the files you own, flag OFF: each demo cap value cites its
-   derivation (box memory, rate limits, venue rules), never a real-money constant. A (c) in shadow_route.py / filter_supply.py gets a GG
-   number only (138.2 owns those). Leave (a) and (d). Do not change what any frozen test counts; if a fix would, stop it and write it up.
-4. Re-run W137.1's power calendar with the projected rate if the flag were on; the result goes in FUNNEL.md only, not in the split
-   PREREGs. Tests; merge on green.
-5. Write 12_EXPLORATORY/evidence_rate/FUNNEL.md: the funnel table, the classification, the flag, the projected games / week and the new
-   earliest-earned-arm dates. Handoff: those numbers, what you did NOT verify, and the switch-on as a line for B-141 that says
-   plainly: turning it on adds orders to H-EXEC-4's population, so the operator decides it after Look 2 (12-08) or accepts that.
-END OF BLOCK W138.1
+0. Session start per CLAUDE.md. Read GG-2010, GG-2022, HYPOTHESIS_DOCTRINE's LEAF-MAP-FWD row, coverage.d6_layers (layers 4-5 rules),
+   export_leaf_map and its inputs (results.json). READ ONLY: leaf_map.json, coverage.py, d6_read.py.
+1. Count: per leaf of those T1 cells, held-out games in results.json vs games the export put in `test`. Same for the moneyline leaves
+   (fit {}).
+2. If the export drops games it has: fix the export so a NEW export would carry them, prove every route row's arm is byte-identical on
+   a fixed fixture, and do NOT regenerate or replace the frozen leaf_map.json (that is GG-2010's decision). Show the D6 count a
+   regenerated map would give, as a what-if.
+3. If it doesn't: say so with the numbers, and close GG-2022's question.
+4. Tests; merge on green. Handoff: the counts, the fix or the answer, the what-if D6, and a one-paragraph v1-vs-v2 brief for the
+   operator's GG-2010 decision. Never edit the D6 definition (coverage.py rules).
+END OF BLOCK W139.2
 ```
 
-### W138.2 — CONNECTOR: PAM, ARCHIVE AND NHL LEAVES REACH THE TREE LOGS (B-146)
+### W139.3 — BOX: NAME AND FIX WHAT DRAINS MEMORY EACH HOUR (B-149, BATCH 2)
 
 ```
-W138.2 - CONNECTOR - THE LEAF-LOGGING HOOK W137.1 SPECIFIED, AND THE NHL PAM PROVIDER W137.3 LEFT OPEN, SO A SPLIT SWITCHED ON IS
-ACTUALLY TESTED - MODEL: Sonnet
-PURPOSE: DEPTH D5(b) / D6 layer 3 + cohesion (WINDOW_RULES 25). Today PAM / archive leaf values never reach the logged route rows, so router
-v2's pooling (137.1) can't see them. The NHL PAM leaf is `unknown` on every row because nothing supplies its inputs (137.3). Switching
-either flag on now would look like a test and wouldn't be one.
+W139.3 - BOX ROOT CAUSE - mem_sample NAMES THE REAL SCRIPT (NOT "python") FOR EVERY HOUR, AND EVERY HOURLY MINIMUM UNDER 250 MB SINCE
+12-03 05:12Z GETS ITS PROCESS FIXED (STREAM / BOUND / STAGGER), OUTPUT BYTE-IDENTICAL - MODEL: Sonnet
+PURPOSE: PLUMBING (Hard Rule 14), B-149: the box GREEN read gates five approved installs and every switch-on. 138.5 took recurring
+whole-log readers 30 → 16, all JSON. What is left is whatever the hourly minima name.
 
-0. Session start per CLAUDE.md. Read the W137.1 handoff "filter_supply hook" section and the W137.3 handoff in full, then
-   decision_trees/shadow_route.py (route_row), filter_supply.py, pam_splits.py and filters/nhl_depth.py (expected_goalie). READ ONLY:
-   decision_trees/evidence/ (138.3 owns it), nhl_depth.py.
-1. Hook: route_row's output dict gains `filter_leaves`, a dict {split name: leaf} of the PAM / archive / NHL candidate splits, with
-   "unknown" KEPT (evidence/weekly.split_leaves_of reads exactly this shape and counts unknowns), behind a flag (default OFF).
-   filter_supply keeps those values in `filters`. Flag off: route rows byte-identical on a fixed fixture.
-2. Provider: new decision_trees/pam_inputs.py implementing pam_inputs(row) -> {"goalies": [home_id, away_id], "danger_mix": float} for
-   NHL rows and None for every other sport (filter_supply calls one pam_inputs for NBA and NHL). Point in time, from the bot's own NHL
-   event store, loaded lazily and only when the flag is on (box memory). Goalies = PAM player_ids (pam_splits keys by id): build each
-   team's prior starters as ids from box_players, strictly before the game, and pick the most-played of the last 10, the same rule as
-   nhl_depth.expected_goalie (no nhl_depth.py edit; label the leaf expected, not confirmed). danger_mix = the game's mean top-12-forward danger share from the PIT
-   archetypes, with each team's top-12 forwards taken from its previous game (point in time; labelled expected). Missing input = "unknown" (counted, never scored). No Muse files (Muse is dark until 12-07 and has gaps).
-3. Fixture test: share of NHL rows whose PAM leaf is not "unknown" on a fixed slate. No box task (138.1 owns box_tasks.py): mark the box
-   share unverified.
-4. Tests; merge on green.
-5. Handoff: what now reaches the logs, the flag-off proof, the share of NHL rows with a known PAM leaf, what you did NOT verify, and the
-   switch-on as a line for B-141.
-END OF BLOCK W138.2
-```
-
-### W138.3 — PROOF: THE POT-OF-GOLD ARM CAN EARN (B-143)
-
-```
-W138.3 - PROOF - ROUTER V2 GETS A POT_OF_GOLD ARM WITH A SKEW-ROBUST E-PROCESS FOR LONGSHOTS AND COMBOS, SO THE ARM DOCTRINE §6 SAYS
-EXISTS CAN BE JUDGED - MODEL: Sonnet
-PURPOSE: PROOF for the pot-of-gold arm (DOCTRINE §6: "an arm of the same tree now, not a later phase"). Audit 12-01: pipeline.py ARMS has
-no POT_OF_GOLD; model.py excludes deep longshots; longshot_cells.toml is all IN_SAMPLE. A longshot's payoff is mostly zeros with rare large
-wins, so an e-process built for near-symmetric net mis-states it.
-
-0. Session start per CLAUDE.md. Read DOCTRINE §6, decision_trees/evidence/ (pipeline.py, model.py, sequential.py, calendar.py),
-   longshot_cells.toml, the same-game combo PREREGs (EXP-NFLCOMBO-001 and the NBA combo shadow) and HYPOTHESIS_DOCTRINE's routing rule.
-   READ ONLY: shadow_route.py, arm_orders.py, quant/retro_route.py (POT_OF_GOLD's net is already computed in extra_nets; use it).
-1. Report from code: why POT_OF_GOLD is not in pipeline.py's ARMS and how longshots and combos are excluded today (model.py's longshot
-   note is a docstring caveat, check whether any code acts on it), and what net per contract looks like on the logged longshot / combo
-   rows (skew, share of zeros, n). Read-only box task if needed.
-2. Add POT_OF_GOLD to router v2 behind a flag (default OFF): a betting-martingale e-process that is valid for bounded, heavily skewed
-   payoffs (cite the construction; payoff per contract is bounded by price). Same routing rule (P(net > 0) >= 0.90 and e >= 10) unless the
-   pre-registration says otherwise. A change to the rule is the operator's call: write it up, don't make it.
-3. Power calendar for the pot-of-gold arm at today's logged longshot / combo rate (same script family as W137.1).
-4. Pre-register: a new PREREG (12_EXPLORATORY/pot_of_gold_evidence/PREREG.md) committed before any pot-of-gold row is scored, plus its
-   HYPOTHESIS_DOCTRINE row. Flag off = today's routing AND the weekly evidence output (cron Tuesdays 10:00Z) byte-identical on a fixed
-   fixture. Tests; merge on green.
-5. Handoff: how the arm is judged, the calendar, the flag-off proof, what you did NOT verify.
-END OF BLOCK W138.3
-```
-
-### W138.4 — BOX: CUT demo_fill_forward_report.py (562 MB AT THE 23 MB MINIMUM) (B-145)
-
-```
-W138.4 - BOX RED - CUT THE PEAK MEMORY OF scripts/demo_fill_forward_report.py (562 MB, THE TOP PROCESS AT THE 23 MB MINIMUM, 12-02 11:28Z,
-CRON 11:25 UTC) WITH NO CHANGE TO ITS OUTPUT, AND NAME THE 12-02 17-23Z LOW-MEMORY PROCESS - MODEL: Sonnet
-PURPOSE: PLUMBING (Hard Rule 14). GG-2030. The box GREEN read gates five approved installs and every switch-on (B-141). W137.4 cut the
-settle and weekly jobs; this is the last named peak.
-
-0. Session start per CLAUDE.md. Read GG-2030, GG-2014, ADR-0079, the W137.4 handoff, results/20261203T0109Z_mem_sample_read.md and
-   tests/ledger_read_allowlist.txt.
-1. Measure first: reproduce the script's peak locally on real input sizes (name them). Find what holds the memory.
-2. Fix: stream / bound / lazy-import. Keep every name other scripts use, with its signature: lookup_fill (arm_orders_read.py),
-   _clustered (quant_reconcile.py), normalize_timing_rows (demo_fill_timing_audit.py), effective_side (demo_fill_timing_audit_collect.py),
-   and the CLI flags --out, --no-act, --print-json (demo_fill_rearm.py, box_tasks.py). Output JSON byte-identical on a fixed fixture before / after. Remove its ledger-read
-   allowlist entry if it no longer needs it.
-3. mem_sample_read.py (you own it) prints the top process only at the overall minimum and its box task's --since is fixed at 12-01: add
-   the top process per hourly minimum and a --since option (box_tasks.py's fixed argument is 138.1's file; pass --since only if the task
-   already accepts it, else report the per-hour tops from the existing window). Name the top process at each 12-02 17:00-23:00Z hourly
-   minimum. A different script goes into GG-2030 with its numbers; don't fix it here.
-4. Tests; merge on green; deploy_truth_read confirms the box pulled it (one push). Then mem_sample_read once (one push): report the
-   per-hour minima after your deploy time (not the overall minimum, which still shows 12-02). Don't call it GREEN. The window does the GREEN read after the next slate.
-5. Handoff: peak before / after and how measured, the 17-23Z process, deploy proof, mem_sample stem, what you did NOT verify.
-END OF BLOCK W138.4
-```
-
-### W138.5 — ROOT CAUSE: EVERY RECURRING JOB STOPS LOADING WHOLE LOGS (B-149, BATCH 1)
-
-```
-W138.5 - BOX ROOT CAUSE - CONVERT THE RECURRING WHOLE-LOG READERS (tests/ledger_read_allowlist.txt x deploy/cron.conf / RUNTIME_REGISTRY)
-TO INCREMENTAL OR BOUNDED READS, SO MEMORY STOPS GROWING WITH THE LOGS - MODEL: Sonnet
-PURPOSE: PLUMBING (Hard Rule 14), root cause of GG-2014. Eight memory blocks in seven waves fixed whichever job topped memory that day;
-the cause is 155 whole-log reads in 89 files whose memory grows every day (W79). Measure: recurring whole-log readers on the allowlist,
-now -> 0, and the allowlist line count.
-
-0. Session start per CLAUDE.md. Read ADR-0079, GG-2014, tests/test_no_whole_file_ledger_reads.py, tests/ledger_read_allowlist.txt,
-   deploy/cron.conf and RUNTIME_REGISTRY.toml. NOT YOURS (other 138 blocks own them; skip them): demo_fill_forward_report.py,
-   mem_sample_read.py, arm_orders_read.py, box_tasks.py, shadow_route.py, filter_supply.py, pam_splits.py, decision_trees/evidence/.
-1. The list: join the allowlist with cron.conf and the registry. Per entry: recurring (cron / service, with its schedule) or one-off
-   (installer, repair, preflight). Rank the recurring ones by how often they run x the size of the log they read (sizes from the newest
-   box read that has them, else mark unknown).
-2. Convert the recurring readers, biggest first, as many as this session can do with proof: read only new rows since a small state file
-   (offset + running totals), or a bounded window, or stream line by line. Each conversion: output byte-identical on a fixed fixture
-   before / after (for incremental state: identical after a cold start and after N incremental runs), then prune it from the allowlist.
-3. One-offs stay on the list, marked `# one-off` in a comment line above them (the test still counts them; no exemption mechanism).
-4. Tests; merge on green (rebase and re-run `--prune` if another block pruned the allowlist first). One deploy_truth_read is allowed via the
-   existing task, only if the merge needs proving on the box: 138.4 owns the memory reads.
-5. Write 12_EXPLORATORY/box_memory/BURN_DOWN.md: the ranked recurring list, what this batch converted, what's left (it is the next wave's
-   batch). Handoff: recurring readers before / after, allowlist lines before / after, what you did NOT verify.
-END OF BLOCK W138.5
+0. Session start per CLAUDE.md. Read ADR-0079, GG-2014, GG-2030, the W138.4 and W138.5 handoffs, 12_EXPLORATORY/box_memory/
+   BURN_DOWN.md and the newest results/*_mem_sample_read.md.
+1. mem_sample.py already logs the script name; what still reads "python" is jobs started with `python -m` (e.g. the nba_engine.live_v*
+   crons). Log the module name for -m jobs. Test it. Merge; deploy_truth_read confirms the box HEAD (one push).
+2. mem_sample_read (one push): its box task's --since is fixed at 12-01 (box_tasks.py is 139.1's), so filter its output to hours after
+   12-03 05:12Z. For every such hour under 250 MB, name the process and its RSS. Where it still says "python", match the minute to
+   deploy/cron.conf and label it a match, not a reading.
+3. Fix each named recurring process (stream / bound / lazy import), or, where two heavy jobs land in the same minutes, prepare a cron.conf
+   stagger and name the existing install / reinstall task that would apply it: crontab changes reach the box only through an install the
+   operator approves by name, so don't file it; write it as a "Needs your decision" line in the handoff. Output byte-identical on a
+   fixed fixture. Prune the allowlist where a reader is fixed.
+4. Tests; merge on green; deploy_truth_read. Update BURN_DOWN.md (what is left).
+5. Handoff: hourly minima before, the named processes, what you fixed, what is left, what you did NOT verify. Don't call it GREEN; the
+   window does that read.
+END OF BLOCK W139.3
 ```
 
 ---
 
 ## Needs your decision
+
+> **New 12-02 (SW-10), your call, none urgent tonight:**
+> 1. **ESPN blocked the box (GG-2033).** Another ESPN address still answers. Switching to it would route around their block, and the
+>    permission system refused it twice. My view: don't. It risks a wider ban, and 139.1 restores NBA tip times without it. Box scores
+>    and NFL injury / in-play data need a permitted source or your OK.
+> 2. **Leaf map v1 vs v2 (GG-2010).** Moneyline leaves the frozen map never saw stay unrouted until LEAF-MAP-FWD finishes, or a v2 map
+>    replaces v1 now. 139.2 brings you a one-paragraph brief.
+> 3. **NFL per-leaf withholding (W138.1).** Turning it off adds NFL orders (63 in four weeks today) but changes H-EXEC-4's population:
+>    after Look 2 (12-08), or now.
+> 4. **Pot-of-gold weekly flag (W138.3).** Built and measured (~400 MB); switching it on is an evidence_weekly reinstall you approve
+>    by name, after the box is GREEN.
 
 > **APPROVED BY NAME 2026-11-25 20:42 PT (approval stands, 0 of 5 installed; 12-01 GREEN read failed on two new peaks, W137.4 fixes them):** `props_arm_orders_install` · `nhl_inplay_install` · `data_offload_install` (accepts MoneyPuck's terms) · `archive_dense_install` · `mlb_board_install` (must run by 2027-03-18).
 > **W131.1 STOPPED at the pre-check, 2026-11-26 04:52Z (GG-2014):** box free memory 39 MB (< 250 MB floor), 20 OOM kills / 24 h, SURFACE BUDGET RED (two silent NBA combo arms). Result stems `20261126T0452Z_box_memory_read`, `20261126T0452Z_budget_read`, `20261126T0501Z_silent_arms_read`. Next: a box memory/overlap fix wave, then re-run the pre-check and the five installs. Nothing to decide from the operator.
