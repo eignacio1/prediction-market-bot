@@ -5273,3 +5273,18 @@ the demo is not geo-gated).
 it the REST_WINDOW had not elapsed and p4 read unresolved (None) instead of unfilled. Full suite red on every branch.
 **Fix:** `later = now + 2 days`. Sweep: other tests with a literal `datetime(2026, 12, ...)` as `now` against real-clock rows are not
 enumerated here (flagged, not verified).
+
+
+### GG-2029 — evidence weekly `state.json` is not deterministic: float sums depend on PYTHONHASHSEED
+
+**Status:** OPEN
+**Opened:** 2026-12-03 · W137.4 · **Severity:** LOW
+**What:** `decision_trees/evidence/weekly.py` iterates sets / dicts whose order changes with the hash seed, so float summation order, and the last digits of `state.json`, differ run to run (seed 0 sha 6ab0b773, seed 1 34691d83, on the same input, on the unmodified code). `.json` / `.md` reports were identical across seeds in the W137.4 check. Not caused by W137.4.
+**Fix:** sort keys before summing in the accumulators, then pin a test that two seeds give byte-identical `state.json`. Sweep: other scripts that sum floats over set / dict iteration not enumerated.
+
+### GG-2030 — Box memory: demo_fill_forward_report.py (562 MB) was the top process at the 23 MB MemAvailable minimum; hourly mins of 35-105 MB on 12-02 17-23Z unexplained
+
+**Status:** OPEN
+**Opened:** 2026-12-03 · W137.4 · **Severity:** MEDIUM (box memory GREEN is gated on this)
+**What:** `mem_sample_read` 20261203T0109Z: min 23 MB at 12-02 11:28Z, 127 samples under the 250 MB floor. W137.4 fixed the settle and weekly scripts only. Whether they now stay above the floor is unmeasured (no slate has run on the fix).
+**Fix:** after the next slate, read mem_sample again; measure and bound demo_fill_forward_report.py the same way (stream, slim, fixture before / after); identify the 12-02 17-23Z low-memory process.
