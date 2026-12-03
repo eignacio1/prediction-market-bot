@@ -15,3 +15,5 @@ Moves: DEPTH (factor leaves reach the tree). Nothing for you to decide; the swit
 
 ## W138.4 — box memory
 The report job that was eating 562 MB of the box's memory now uses about a quarter as much in testing, with identical output. It is deployed. I could not name the process that starved the box 12-02 evening: it shows only as "python". Two more scripts also go low on memory (capacity read, calibration). The box is NOT green; that read waits for the next slate. Pillar: plumbing. No real money involved.
+## W138.5 - the box's memory problem, root cause work (plain English)
+The box kept running out of memory because many scheduled jobs read whole log files that grow every day. Today 20 of those jobs were changed to read a line at a time instead; the output of the ones I could compare side by side is identical. The jobs still reading whole files now read small daily or settings files, not growing logs. Not yet proven on the box itself, and the change is waiting to merge: the automatic test run is red on one unrelated test from another block that was already red on main. No real money touched.

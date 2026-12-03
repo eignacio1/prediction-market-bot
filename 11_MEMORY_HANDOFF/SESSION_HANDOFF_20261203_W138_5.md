@@ -1,3 +1,27 @@
+<!-- session-meta
+task_id: W138.5
+tier: STANDARD
+timestamp: 2026-12-03T04:45:00Z
+commit: e949f72
+one_line_summary: W138.5: 20 recurring whole-log readers now stream; recurring readers on the allowlist 30 -> 16 (all JSON documents); allowlist 101 -> 80 entries; PR #670 open, CI red on a W138.3 test that also fails on main
+gg_touched: GG-2014
+adr_touched: ADR-0079 (progress only)
+plan_deliverable_moved: no
+vision_pillar: PLUMBING
+gap_measure: recurring whole-log readers on the allowlist; allowlist lines
+gap_delta: 30 -> 16 recurring; 103 -> 82 lines (tests/ledger_read_allowlist.txt, git 5d5dc44 vs branch); box memory effect not measured
+pattern_sweep: whole-file read of an append-only ledger; searched src/ scripts/ via tests/test_no_whole_file_ledger_reads.py; 20 sites fixed, 16 JSON-document readers remain (BURN_DOWN.md)
+surface_delta: 0
+-->
+
+## Strategic Decisions This Session
+None - implementation-only session.
+
+## Pending
+PR #670 not merged: Test Suite fails only test_w138_3_pot_of_gold::test_flag_off_is_byte_identical_to_pre_wave, which also fails on main at a760ea1 (W138.3). Merge after it is fixed, or on operator say-so. Then run the box memory read to measure the effect.
+
+Resume: cd PM-worktrees/20261203T034343Z-w138-5-whole-log-readers; gh pr checks 670.
+
 # W138.5 handoff - whole-log readers to streaming (PLUMBING, GG-2014)
 **Measure:** recurring whole-log readers on the allowlist **30 -> 16**, and the 16 left all read JSON documents, not append logs (excluding the one owned by
 another block). Allowlist 103 -> 82 lines, 101 -> 80 entries, 155 -> 130 reads (source: `tests/ledger_read_allowlist.txt`, git 5d5dc44 vs this branch).
