@@ -1,0 +1,2 @@
+task = "arm_funnel_read"
+note = "W138.1: funnel slate->settled fill per sport x family x arm; skip reasons classed"
