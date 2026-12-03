@@ -11,6 +11,9 @@ Two sources, never mixed in one number:
 Per (sport, market_type, band, arm): n orders, own-touch size (the queue ahead of a resting order), cross-touch size (the OPPOSITE
 touch: what a taker crossing the spread meets), spread, by time to start. Opportunities / day = distinct (ticker, side, arm) per UTC
 day among routed rows (orders and routed skips), post-GG-1771-epoch only. Writes nothing; stdout JSON only. Python 3.9-safe.
+FILLS (W137.6): `fills` = net per FILLED contract after the fee charged, by arm x sport and by cell, game-clustered 90% interval, from the
+complete fill join (placement/fill_join.run, read-only demo GETs; the same pulls as fill_join_read.py, whose output drops the per-order
+records and so cannot give arm x sport with an interval). --no-fills skips it.
 """
 from __future__ import annotations
 
@@ -157,10 +160,116 @@ def ladder_table(files: List[str]) -> dict:
             "note": "hours_to_close, NOT to start: the archive stores close_time only. Series: MLB and NFL; no NBA / NHL ladder is captured."}
 
 
+# ---- W137.6: net per FILLED contract by arm x sport (and cell), from the complete fill join ---------------------------------
+def game_key(ticker: str) -> str:
+    """Game id from a Kalshi ticker: KXNBASPREAD-26NOV28LALDEN-LAL5 -> 26NOV28LALDEN (the middle segment, shared by every
+    market on the game across series). A ticker with no middle segment is its own cluster."""
+    parts = str(ticker or "").split("-")
+    return parts[1] if len(parts) >= 3 else str(ticker or "?")
+
+
+def judged_n(sport: str, family: str) -> Optional[int]:
+    """Pre-registered first-look n (calibration_engine PREREG) in games / player-games; None when the sport has none."""
+    from prediction_market_bot.pregame_shadow.calibration_engine import policy_for
+    pol = policy_for("NBA_PTS" if (family == "prop" and sport == "NBA") else sport)
+    return pol.looks[0] if getattr(pol, "looks", None) else None
+
+
+def weighted_cluster_mean(y: List[float], w: List[float], g: List[str], z: float = 1.645) -> dict:
+    """Contract-weighted mean net with a game-clustered (CR1) interval, ratio estimator: m = sum(w y)/sum(w),
+    se^2 = G/(G-1) * sum_g (sum_{i in g} w_i (y_i - m))^2 / (sum w)^2. 90% normal interval. Few games undercover: n_games is reported."""
+    W = sum(w)
+    if not y or W <= 0:
+        return {"net": None, "lo": None, "hi": None, "n_fills": len(y), "n_games": len(set(g)), "contracts": round(W, 2)}
+    m = sum(a * b for a, b in zip(y, w)) / W
+    sums: Dict[str, float] = defaultdict(float)
+    for yi, wi, gi in zip(y, w, g):
+        sums[gi] += wi * (yi - m)
+    G = len(sums)
+    out = {"net": round(m, 4), "n_fills": len(y), "n_games": G, "contracts": round(W, 2)}
+    if G < 2:
+        return {**out, "lo": None, "hi": None, "why_no_interval": "fewer than 2 games"}
+    se = (G / (G - 1.0) * sum(v * v for v in sums.values())) ** 0.5 / W
+    return {**out, "lo": round(m - z * se, 4), "hi": round(m + z * se, 4)}
+
+
+def fm_family(series: Optional[str]) -> str:
+    from prediction_market_bot.c5_execution.placement.fill_model import family_of
+    return family_of(series)
+
+
+def _block(recs: List[dict]) -> dict:
+    """One group: fill rate over orders whose fill status is known, and the settled net per filled contract."""
+    from prediction_market_bot.c5_execution.placement.fill_model import net_per_filled
+    known = [r for r in recs if r.get("filled") is not None]
+    filled = [r for r in known if r["filled"]]
+    y, w, g = [], [], []
+    for r in filled:
+        v = net_per_filled(r)
+        if v is not None and (r.get("contracts") or 0) > 0:
+            y.append(v); w.append(float(r["contracts"])); g.append(game_key(r.get("ticker")))
+    nt = weighted_cluster_mean(y, w, g)
+    lo, hi = nt.get("lo"), nt.get("hi")
+    return {"placed": len(recs), "fill_status_known": len(known), "filled": len(filled),
+            "fill_rate": round(len(filled) / len(known), 4) if known else None,
+            **nt, "spans_zero": bool(lo is not None and hi is not None and lo < 0 < hi)}
+
+
+def fills_table(recs: List[dict], order_meta: Optional[Dict[str, dict]] = None) -> dict:
+    """E2 per filled contract after the fee actually charged, by arm x sport and by cell (sport|market_type|band|arm), from the
+    fill join's per-order records. order_meta maps order_id -> {market_type, band} (from orders.jsonl). A cell is judged only when
+    its settled games reach the pre-registered first-look n; otherwise 'not judged' with n shown."""
+    order_meta = order_meta or {}
+    by_as: Dict[str, List[dict]] = defaultdict(list)
+    by_cell: Dict[str, List[dict]] = defaultdict(list)
+    for r in recs:
+        sport, arm = r.get("sport") or "?", r.get("arm") or "?"
+        by_as[f"{arm}|{sport}"].append(r)
+        m = order_meta.get(str(r.get("order_id")), {})
+        by_cell[f"{sport}|{m.get('market_type')}|{m.get('band')}|{arm}"].append(r)
+    arm_sport = {k: _block(v) for k, v in sorted(by_as.items())}
+    cells = {}
+    for k, v in sorted(by_cell.items()):
+        b = _block(v)
+        need = judged_n(k.split("|")[0], fm_family(v[0].get("series")))
+        b["judged_n_required_games"] = need
+        b["judged"] = bool(need is not None and b["n_games"] >= need)
+        cells[k] = b
+    # 60 KB bridge cap: a cell with no filled settled contract carries only its placed count (n_fills 0, not judged)
+    no_fill = {k: c["placed"] for k, c in cells.items() if not c["n_fills"]}
+    cells = {k: c for k, c in cells.items() if c["n_fills"]}
+    return {"arm_sport": arm_sport, "cells": cells, "cells_no_fills_placed": no_fill, "cells_judged": sum(1 for c in cells.values() if c["judged"]),
+            "cells_total": len(cells) + len(no_fill), "net_definition": "won - fill price - fee charged, per FILLED contract, contract-weighted; "
+            "interval = 90% game-clustered (CR1 ratio estimator); games = ticker middle segment"}
+
+
+def fills_section(rows: List[dict], log: Path, client=None) -> dict:
+    """Run the fill join (read-only demo GETs, same pulls as fill_join_read) keeping its records, then tabulate. A failure is a
+    reported {"error": ...}; the depth / orders tables are unaffected."""
+    try:
+        from prediction_market_bot.c5_execution.placement import fill_join as fj
+        if client is None:
+            sys.path.insert(0, str(REPO / "scripts"))
+            import arm_orders_read as aor
+            client, why = aor.demo_client()
+            if client is None:
+                return {"error": why}
+        orders, _meta = fj.load_placed(log)
+        res = fj.run(orders, client._get)
+        meta_by_oid = {str(r["order_id"]): {"market_type": r.get("market_type"), "band": r.get("band")}
+                       for r in rows if r.get("event") == "arm_order" and r.get("order_id")}
+        out = fills_table(res.get("records", []), meta_by_oid)
+        out["read_utc"] = res.get("read_utc")
+        return out
+    except Exception as e:  # noqa: BLE001 - a read tool reports, never raises into the bridge
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
 def main(argv: Optional[list] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--orders", default=str(REPO / "logs" / "arm_orders" / "orders.jsonl"))
     ap.add_argument("--depth-glob", default=str(REPO / "exp_output" / "DEPTH_ARCHIVE" / "depth_*.jsonl"))
+    ap.add_argument("--no-fills", action="store_true", help="skip the fill join (no demo GETs)")
     a = ap.parse_args(argv)
     order_files = glob_files(a.orders) or glob_files(a.orders + ".gz")
     rows = [r for f in order_files for r in iter_jsonl(f)]
@@ -168,6 +277,7 @@ def main(argv: Optional[list] = None) -> int:
            "orders_files": len(order_files), "order_rows": len(rows),
            "orders": orders_table(rows),
            "ladder": ladder_table(glob_files(a.depth_glob)),
+           "fills": {"skipped": True} if a.no_fills else fills_section(rows, Path(a.orders)),
            "limits": ["ORDERS log the touch size only; ticks 1 / 2 / 3 are measured from the ladder archive (MLB, NFL)",
                       "own_touch = queue ahead of a resting order; cross_touch = size a taker meets at the opposite touch"]}
     print(json.dumps(out, separators=(",", ":"), sort_keys=True))  # compact: box results cap at 60 KB

@@ -579,11 +579,63 @@ def d6(repo: Path, now: Optional[datetime] = None) -> list[dict]:
     return [m_ok("D6", stale_prefix(r["ran"], now) + f"{sm['wired']} / {sm['registered']} cells wired ({note}) · " + _d6_parts(sm) + f" | {side}", rel, r["ran"])]
 
 
+# --------------------------------------------------------------------------- PRIZE (W137.6)
+CAPACITY_GLOB = "*_capacity_read.md"
+PRIZE_BANKROLL = "10000"  # scenario knob, labelled as such in the row
+
+
+def parse_capacity(text: str) -> Optional[dict]:
+    """One successful box capacity_read result with a usable `fills` section -> {ran, cap}; None otherwise (exit != 0, no JSON, no fills)."""
+    ran, ex = _RAN_RE.search(text), _EXIT_RE.search(text)
+    if not ran or not ex or ex.group(1) != "0":
+        return None
+    try:
+        datetime.strptime(ran.group(1), "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return None
+    m = re.search(r"```\n(\{.*\})\n```", text, re.S)
+    if not m:
+        return None
+    try:
+        cap = json.loads(m.group(1))
+    except ValueError:
+        return None
+    f = cap.get("fills")
+    if not isinstance(f, dict) or "arm_sport" not in f:
+        return None
+    return {"ran": ran.group(1), "cap": cap}
+
+
+def prize(repo: Path, now: Optional[datetime] = None) -> list[dict]:
+    """PRIZE: dollars per DAY at the $10k scenario bankroll (1% stake, $25 event cap: SCENARIO KNOBS), summed over every cell with a
+    depth row, = opportunities/day x measured fill rate x contracts x filled-contract net (capacity_ceiling, W137.6). Point, 90%
+    interval, cells judged. A ceiling, not a sizing rule: Kelly stays 0."""
+    src_pat = f"{BOX_D6_DIR}/<UTC>_capacity_read.md"
+    box = newest_box_result(repo, CAPACITY_GLOB, parse_capacity)
+    if box is None:
+        return [m_na("PRIZE", f"no successful box capacity_read result with fills under {BOX_D6_DIR}/ (run the capacity_read box task)", src_pat)]
+    rel, r = box
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import capacity_ceiling as cc
+    rows = cc.ceiling_rows(r["cap"], float(PRIZE_BANKROLL))
+    used = [x for x in rows if x.get("usd_per_day") is not None]
+    pt = sum(x["usd_per_day"] for x in used)
+    lo = sum(x["usd_per_day_low"] for x in used)
+    hi = sum(x["usd_per_day_high"] for x in used)
+    f = r["cap"]["fills"]
+    span = " (spans 0)" if lo < 0 < hi else ""
+    val = (stale_prefix(r["ran"], now) + f"${pt:,.0f}/day [${lo:,.0f}, ${hi:,.0f}]{span} at ${int(PRIZE_BANKROLL):,} (scenario knobs: 1% stake, $25 event cap) "
+           f"· cells judged {f.get('cells_judged', 0)} / {f.get('cells_total', 0)} with fills · {len(used)} cells priced, "
+           f"{len(rows) - len(used)} without a net · ceiling, not a sizing rule; Kelly 0")
+    return [m_ok("PRIZE", val, rel, r["ran"], usd_per_day=round(pt, 2), low=round(lo, 2), high=round(hi, 2),
+                 cells_judged=f.get("cells_judged", 0))]
+
+
 # --------------------------------------------------------------------------- assemble/render
 def compute(repo: Path | str = REPO) -> dict:
     repo = Path(repo)
     ms: list[dict] = []
-    for fn in (breadth, depth, d4, d5, d6, execution, proof):
+    for fn in (breadth, depth, d4, d5, d6, execution, proof, prize):
         try:
             ms.extend(fn(repo))
         except Exception as e:  # one broken source never blanks the table
