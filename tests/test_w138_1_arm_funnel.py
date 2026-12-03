@@ -98,3 +98,21 @@ def test_box_task_registered_read_only():
     import box_tasks
     cmd = box_tasks.TASKS["arm_funnel_read"]
     assert "scripts/arm_funnel_read.py" in cmd and "install" not in cmd and ">>" not in cmd
+
+
+def test_game_partition_and_matrices():
+    t = "2026-11-10T12:00:00Z"
+    rows = [row("arm_order", t, "KXNBASPREAD-26NOV12AAABBB-A1", "FADE", ok=True),
+            row("arm_skip", t, "KXNBASPREAD-26NOV12CCCDDD-C1", "RIDE", reason="size_zero:cap binds, stake 0: day", book_caps="base"),
+            row("arm_skip", t, "KXNBASPREAD-26NOV12CCCDDD-C2", "RIDE", reason="size_zero:cap binds, stake 0: day", book_caps="base"),
+            row("arm_skip", t, "KXNBASPREAD-26NOV12EEEFFF-E1", "ERROR", reason="unrouted"),
+            row("arm_skip", t, "KXNBASPREAD-26NOV12GGGHHH-G1", "NO_BET", reason="no_bet")]
+    fl = af.funnel_from_log(iter(rows))
+    p = af.game_partition(fl["games"], {"games": {("NBA", "spread"): {"a", "b", "c", "d", "e", "f"}}})["NBA/spread"]
+    assert (p["slate"], p["seen"], p["sent"], p["routed_not_sent"], p["unrouted_only"], p["no_bet_only"]) == (6, 4, 1, 1, 1, 1)
+    assert p["routed_not_sent_by_reason"] == {"size_zero:cap binds, stake 0: day": 1}
+    m = af._matrix(fl["skip_week"])
+    assert m["size_zero:cap binds, stake 0: day"] == {"0": 2}
+    assert af._matrix(fl["skip_profile"])["size_zero:cap binds, stake 0: day"] == {"base": 2}
+    fg = af.fill_games([{"ticker": "KXNBASPREAD-26NOV12AAABBB-A1", "sport": "NBA", "filled": True, "won": True}])
+    assert fg["NBA/spread"] == {"placed": 1, "filled": 1, "settled": 1}

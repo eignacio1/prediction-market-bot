@@ -132,6 +132,9 @@ def funnel_from_log(rows: Iterable[dict], epoch: datetime = EPOCH) -> dict:
     """S1-S3 per (sport, family, arm) from the arm-order log rows. ``arm`` is the router's arm; rows with no arm keep their
     UNROUTED / NO_BET / ERROR label so the loss is a row of the table, not a missing one."""
     cells: Dict[Tuple[str, str, str], dict] = defaultdict(_blank)
+    games: Dict[Tuple[str, str, str], dict] = defaultdict(lambda: {"sent": False, "routed": False, "bad": False, "reasons": Counter()})
+    skip_week: Counter = Counter()      # (reason, week of the row's own time) -> rows: WHEN each loss happened
+    skip_profile: Counter = Counter()   # (reason, caps profile on the row) -> rows
     other_events = n_rows = 0
     for r in rows:
         n_rows += 1
@@ -153,13 +156,20 @@ def funnel_from_log(rows: Iterable[dict], epoch: datetime = EPOCH) -> dict:
         c["tickers"].add(tk)
         c["games"].add(gk)
         c["seen_games_week"][wk].add(gk)
-        c["profiles"][str(r.get("book_caps") or "none")] += 1
+        prof = str(r.get("book_caps") or "none")
+        c["profiles"][prof] += 1
+        g = games[(sp, fam, gk)]
+        if arm in ARMS:
+            g["routed"] = True
+        elif arm in ("ERROR", "UNROUTED"):
+            g["bad"] = True
         if arm in ARMS:
             c["routed_rows"] += 1
             c["routed_games"].add(gk)
             c["routed_games_week"][wk].add(gk)
         if ev == "arm_order":
             if r.get("ok"):
+                g["sent"] = True
                 c["sent"] += 1
                 c["sent_games"].add(gk)
                 c["sent_games_week"][wk].add(gk)
@@ -171,7 +181,39 @@ def funnel_from_log(rows: Iterable[dict], epoch: datetime = EPOCH) -> dict:
             reason = str(r.get("reason") or "(none)")
             c["skip"][reason] += 1
             c["skip_games"][reason].add(gk)
-    return {"cells": cells, "other_events": other_events, "rows_read": n_rows}
+            skip_week[(reason[:60], week_of("", ts, epoch))] += 1
+            skip_profile[(reason[:60], prof)] += 1
+            if arm in ARMS:
+                g["reasons"][reason[:60]] += 1
+    return {"cells": cells, "other_events": other_events, "rows_read": n_rows, "games": games, "skip_week": skip_week,
+            "skip_profile": skip_profile}
+
+
+def game_partition(games: Dict[Tuple[str, str, str], dict], slate: Optional[dict] = None,
+                   fills: Optional[Dict[Tuple[str, str, str], dict]] = None) -> Dict[str, dict]:
+    """Every game the router saw, once, by the furthest it got in ANY arm: sent > routed (an arm, no order) > unrouted (ERROR /
+    UNROUTED rows only) > no_bet only. A routed game with no order carries the reason that cost it most rows (its dominant skip).
+    The slate count is added so the games the router never saw are a row, not a gap."""
+    out: Dict[str, dict] = {}
+    for (sp, fam, _gk), g in games.items():
+        o = out.setdefault("%s/%s" % (sp, fam), {"seen": 0, "sent": 0, "routed_not_sent": 0, "unrouted_only": 0, "no_bet_only": 0,
+                                                 "routed_not_sent_by_reason": Counter()})
+        o["seen"] += 1
+        if g["sent"]:
+            o["sent"] += 1
+        elif g["routed"]:
+            o["routed_not_sent"] += 1
+            if g["reasons"]:
+                o["routed_not_sent_by_reason"][g["reasons"].most_common(1)[0][0]] += 1
+        elif g["bad"]:
+            o["unrouted_only"] += 1
+        else:
+            o["no_bet_only"] += 1
+    for k, o in out.items():
+        sp, fam = k.split("/", 1)
+        o["slate"] = len((slate or {}).get("games", {}).get((sp, fam), ()))
+        o["routed_not_sent_by_reason"] = dict(o["routed_not_sent_by_reason"].most_common(8))
+    return out
 
 
 def stream_rows(path: Path) -> Iterable[dict]:
@@ -250,6 +292,23 @@ def fills_by_cell(recs: Iterable[dict]) -> Dict[Tuple[str, str, str], dict]:
     return out
 
 
+def fill_games(recs: Iterable[dict]) -> Dict[str, dict]:
+    """Per sport/family: distinct games with >= 1 placed order, >= 1 fill, >= 1 settled fill (any arm), from the fill join."""
+    out: Dict[str, dict] = defaultdict(lambda: {"placed": set(), "filled": set(), "settled": set()})
+    for r in recs:
+        if r.get("unresolved"):
+            continue
+        tk = str(r.get("ticker") or "")
+        o = out["%s/%s" % (sport_of(r.get("sport"), tk), family_of(tk.split("-")[0]))]
+        gk = game_key(tk)
+        o["placed"].add(gk)
+        if r.get("filled"):
+            o["filled"].add(gk)
+            if r.get("won") is not None:
+                o["settled"].add(gk)
+    return {k: {n: len(v) for n, v in o.items()} for k, o in out.items()}
+
+
 def caps_from_env(path: Path = ENV_FILE) -> Optional[str]:
     """The ARM_BOOK_CAPS line of the deployed env file (the file the service reads), or None when absent (= base)."""
     try:
@@ -283,10 +342,32 @@ def render(rep: dict) -> str:
         L.append("  class %s: %d rows" % (cl, d["rows"]))
         for rs, (n, g) in list(d["reasons"].items())[:14]:
             L.append("      %6d rows %4d games  %s" % (n, g, rs[:90]))
+    L += ["", "GAMES, each counted once by the furthest it got in any arm (S0 slate -> seen -> sent; the rest say where it stopped)"]
+    for k, o in sorted(rep["game_partition"].items()):
+        fg = rep["fill_games"].get(k, {})
+        L.append("  %-16s slate %4d | seen %4d | sent %4d (filled %s, settled %s) | routed-not-sent %4d | unrouted-only %4d | no_bet-only %4d"
+                 % (k, o["slate"], o["seen"], o["sent"], fg.get("filled", "-"), fg.get("settled", "-"), o["routed_not_sent"],
+                    o["unrouted_only"], o["no_bet_only"]))
+        if o["routed_not_sent_by_reason"]:
+            L.append("      routed-not-sent, dominant skip: " + "; ".join("%s=%d" % (r[:48], n) for r, n in o["routed_not_sent_by_reason"].items()))
+    L += ["", "WHEN (rows by 7-day block of the row's own time; w0 = epoch week) and UNDER WHICH CAPS PROFILE"]
+    for r, d in rep["skip_by_week"].items():
+        L.append("  %-52s %s" % (r[:52], " ".join("w%s:%d" % (k, n) for k, n in d.items())))
+    L.append("  -- by caps profile on the row (none = row never reached sizing, or pre-W116.2 rows that did not log it)")
+    for r, d in rep["skip_by_profile"].items():
+        L.append("  %-52s %s" % (r[:52], " ".join("%s:%d" % (k, n) for k, n in d.items())))
     L += ["", "SENT GAMES PER WEEK (games with >= 1 order sent, 7-day blocks since the epoch; week index 0 = epoch week)"]
     for k, wk in rep["sent_games_per_week"].items():
         L.append("  %-26s %s" % (k, " ".join("w%s:%d" % (w, n) for w, n in sorted(wk.items()))))
     return "\n".join(L)
+
+
+def _matrix(c: Counter) -> Dict[str, dict]:
+    """{reason: {column: rows}} for the reasons with the most rows (the table must fit the 60 KB bridge cap)."""
+    tot: Counter = Counter()
+    for (r, _k), n in c.items():
+        tot[r] += n
+    return {r: {str(k): n for (rr, k), n in sorted(c.items(), key=lambda kv: str(kv[0][1])) if rr == r} for r, _ in tot.most_common(14)}
 
 
 def build(rows: Iterable[dict], recs: Optional[List[dict]], slate: dict, now: datetime, env_caps: Optional[str]) -> dict:
@@ -321,6 +402,8 @@ def build(rows: Iterable[dict], recs: Optional[List[dict]], slate: dict, now: da
             "other_events": fl["other_events"],
             "slate": {"days_read": slate["days_read"], "undated_rows": slate["undated_rows"],
                       "by_sport_family": {"%s/%s" % k: len(v) for k, v in sorted(slate["games"].items())}},
+            "game_partition": game_partition(fl["games"], slate, fb), "fill_games": fill_games(recs) if recs is not None else {},
+            "skip_by_week": _matrix(fl["skip_week"]), "skip_by_profile": _matrix(fl["skip_profile"]),
             "cells": cells, "skips_by_class": {k: skips[k] for k in sorted(skips)}, "sent_games_per_week": sent_week,
             "reason_class_table": {k: list(v) for k, v in REASON_CLASS.items()}}
 
