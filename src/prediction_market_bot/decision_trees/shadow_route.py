@@ -314,6 +314,13 @@ def route_row(row: dict, series: str, prev_mid: Optional[float] = None, filters:
            "move_source": move_src if prev_mid is not None else f"na:{move_src}"}
     # W135.3: the placement branch (rest / cross / skip) is LOGGED on every routed row, switch on or off; it places nothing.
     out["placement_branch"] = _pb.fields(row, series, out["arm"], out["side"])
+    # W138.2: the PAM / archive candidate leaf VALUES (unknown kept) so router v2's pooling can read them (weekly.split_leaves_of).
+    # Flag PM_FILTER_LEAVES, default OFF: with it off the key is absent and the row is byte-identical to before.
+    from prediction_market_bot.decision_trees.filter_supply import candidate_leaves, filter_leaves_on
+    if filter_leaves_on():
+        fl = candidate_leaves(filters)
+        if fl:
+            out["filter_leaves"] = fl
     return out
 
 
