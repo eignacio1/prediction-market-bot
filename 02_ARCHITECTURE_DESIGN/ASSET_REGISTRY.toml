@@ -1195,7 +1195,7 @@ consumers = ["src/prediction_market_bot/decision_trees/pam_splits.py"]
 display_only = []
 layer = "2"
 reaches_tree = true
-updated = "2026-12-01"
+updated = "2026-12-03"
 cadence_days = 10
-notes = "NHL skater + goalie point-in-time archetypes (W136.2). pam_splits.load_pit('nhl') can load them, but PAM_CELLS has no NHL cells yet, so no NHL tree uses them: the next connector step. Registered by the window at the #646 merge."
+notes = "NHL skater + goalie point-in-time archetypes (W136.2). W137.3: the NHL branch of filter_supply (via pam_splits.load_pit) offers ONE candidate leaf, pam_goalie_danger@total (goalie-pair class x shot-danger tercile, H-DEPTH-PAM-8), on KXNHLTOTAL only, behind PM_PAM_SPLITS (default OFF); the leaf is untested and cannot move an arm. It is unknown on every row until a roster/danger provider (confirmed starters -> NHL ids, game danger mix) is wired: that is the next step. Skater archetypes are not used by any tree."
 
