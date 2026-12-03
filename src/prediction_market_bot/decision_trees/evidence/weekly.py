@@ -29,6 +29,34 @@ from prediction_market_bot.quant import retro_route as rr
 SCHEMA = 1
 BOARD = "board"
 V1 = "v1"
+SPLIT_FLAG = "PM_SPLIT_POOLING"  # W137.1: default OFF; off = series_of returns exactly the series it did before
+SPLIT_PREFIX = "split:"
+_NO_LEAF = (None, False, "", "unknown")
+
+
+def split_pooling_on() -> bool:
+    return os.environ.get(SPLIT_FLAG, "").strip().lower() in ("1", "true", "on", "yes")
+
+
+def split_leaves_of(row: dict) -> Dict[str, str]:
+    """{split name: leaf} for the candidate splits a settled row carries. Reads only what the row already logs:
+    router.filter_leaves (the filter-supply hook: PAM / archive leaves; absent until the hook lands), router.depth_leaves,
+    and the leaves logged beside a candidate (nba_props prop_leaves; nfl_splits / nhl_depth split_leaves).
+    A name present with value unknown stays in the dict (the split applies to the row's cell; the leaf is unknown)."""
+    out: Dict[str, str] = {}
+    rt = row.get("router") or {}
+    for src, blk in (("filter", rt.get("filter_leaves")), ("depth", rt.get("depth_leaves"))):
+        if isinstance(blk, dict):
+            for k, v in blk.items():
+                out[f"{src}.{k}"] = "unknown" if v in _NO_LEAF else str(v)
+    cands = row.get("router_candidates")
+    if isinstance(cands, dict):
+        for cname, field in (("nba_props", "prop_leaves"), ("nfl_splits", "split_leaves"), ("nhl_depth", "split_leaves")):
+            blk = (cands.get(cname) or {}).get(field) if isinstance(cands.get(cname), dict) else None
+            if isinstance(blk, dict):
+                for k, v in blk.items():
+                    out[f"{cname}.{k}"] = "unknown" if v in _NO_LEAF else str(v)
+    return out
 
 
 def cut_of(now: datetime) -> datetime:
@@ -84,10 +112,16 @@ def _only(nets: dict, arm: Optional[str]) -> dict:
     return {a: (x if a == arm else None) for a, x in nets.items()}
 
 
-def series_of(rows: Iterable[dict]) -> Dict[str, List[P.Obs]]:
+def series_of(rows: Iterable[dict], split_pooling: Optional[bool] = None) -> Dict[str, List[P.Obs]]:
     """-> {"<SPORT>|<map>": [Obs]}. A map's series holds, per row, only the arm THAT MAP chose (its nets for other arms are None),
     so its e-process scores the map's own routing; `board` keeps every arm on every row. Rows without a map's block are not
-    in that map's series (the candidates exist only on rows logged since W120.2)."""
+    in that map's series (the candidates exist only on rows logged since W120.2).
+
+    split_pooling (None = read PM_SPLIT_POOLING, default off; W137.1): per split name f, one more series "<SPORT>|split:<f>"
+    in which each row with a known leaf v sits at the CHILD node leaf_key + ("f=v",) of its parent leaf, and a row whose leaf
+    is unknown sits at the parent itself. Rows partition between parent and children (no row is counted twice), every arm is
+    scored as in `board`, and model.fit_tree pools each child toward its parent by the tau^2 the data gives that depth."""
+    on = split_pooling_on() if split_pooling is None else split_pooling
     out: Dict[str, List[P.Obs]] = collections.defaultdict(list)
     for r in rows:
         try:
@@ -104,6 +138,9 @@ def series_of(rows: Iterable[dict]) -> Dict[str, List[P.Obs]]:
             for name, rec in cands.items():
                 if isinstance(rec, dict) and rec.get("arm") is not None:
                     out[f"{sp}|{name}"].append(P.Obs(k, g, lk, _only(nets, rec["arm"])))
+        if on:
+            for f, v in sorted(split_leaves_of(r).items()):
+                out[f"{sp}|{SPLIT_PREFIX}{f}"].append(P.Obs(k if v == "unknown" else k + (f"{f}={v}",), g, lk, nets))
     return out
 
 
