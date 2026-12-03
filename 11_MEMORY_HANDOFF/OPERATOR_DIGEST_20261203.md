@@ -4,3 +4,4 @@ The box was running out of memory on two nightly jobs. I made both read much les
 
 ## W137.3 — NHL goalie/shot-danger split wired in (off)
 The NHL side of the router can now be offered one pre-registered idea: how strong the two starting goalies are against how dangerous the game's shots are, on NHL totals only. It is switched off and can't change any bet. Right now it has no data feeding it, so it does nothing until the next block adds that. No real money involved. Moves DEPTH (NHL). A test that broke on the date rolling over was already fixed by another session; our merge sat blocked for about 40 minutes because it conflicted with the main branch.
+- W137.6 (auto): W137.6: PRIZE row in distance_to_optimum = $163/day [-213, 539] at $10k from real fills, 0/54 cells judged; ceiling is not a sizing rule
