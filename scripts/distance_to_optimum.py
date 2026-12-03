@@ -593,7 +593,7 @@ def parse_capacity(text: str) -> Optional[dict]:
         datetime.strptime(ran.group(1), "%Y-%m-%dT%H:%M:%SZ")
     except ValueError:
         return None
-    m = re.search(r"```\n(\{.*\})\n```", text, re.S)
+    m = re.search(r"```\n(\{.*\})\s*```", text, re.S)  # the box wraps stdout as ```\n<json>\n\n```
     if not m:
         return None
     try:
