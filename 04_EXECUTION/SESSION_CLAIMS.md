@@ -1500,3 +1500,4 @@
 | 2026-12-03T02:38:12Z | W137.5 | CLOSED — W137.5: H-EXEC-4 Look 1 held (continue: 296 fills, no cell supported or against); per-fill export task added; GG-2028 fixed (commit `54611a8`) |
 | 2026-12-03T02:38:24Z | W137.5 | CLOSED — merge confirmed, HEAD (aeff9f2) is ancestor of origin/main — H-EXEC-4 Look 1 held, continue; per-fill export; GG-2028 |
 | 2026-12-03T03:32:40Z | B-141 | W138.2 leaf-logging hook + NHL pam_inputs provider. PURPOSE: DEPTH D5(b)/D6 layer 3 - PAM leaf known share on NHL rows |
+| 2026-12-03T03:33:01Z | B-145..B-148 TBD | W138.3 PROOF: pot-of-gold arm in router v2 behind flag + skew-robust e-process. PURPOSE: P1/P2 - POT_OF_GOLD arm judgeable (calendar, PREREG); flag-off byte-identical |
