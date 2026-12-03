@@ -121,7 +121,7 @@ def snapshot(project: Optional[str] = None) -> dict:
     killed (the largest killed process), top3, min_available_7d_mb (from logs/mem_samples.jsonl plus this read), ts."""
     mf = os.environ.get("PMBOT_MEMINFO_FILE", "/proc/meminfo")
     try:
-        mi = parse_meminfo(Path(mf).read_text())
+        mi = parse_meminfo(Path(mf).read_text())   # ledger-read-ok: /proc/meminfo, a ~1.5 kB kernel file
     except OSError:
         mi = {}
     kills = read_oom()
@@ -145,7 +145,7 @@ def min_available_7d(project: Optional[str], now_mb: Optional[float], days: floa
             size = f.stat().st_size
             with open(f, "rb") as fh:
                 fh.seek(max(0, size - 65536))
-                tail = fh.read().decode(errors="replace").splitlines()
+                tail = fh.read().decode(errors="replace").splitlines()   # ledger-read-ok: the last 64 kB only (seek above)
             for ln in tail:
                 try:
                     d = json.loads(ln)

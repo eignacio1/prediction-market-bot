@@ -19,7 +19,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-from prediction_market_bot.io_jsonl import glob_files, open_jsonl  # W119.4: reads .jsonl or .jsonl.gz
+from prediction_market_bot.io_jsonl import glob_files, iter_lines, open_jsonl  # W119.4: reads .jsonl or .jsonl.gz
 from prediction_market_bot.c1_signal_ingestion import nba_factors as F, nba_point_in_time as P
 from prediction_market_bot.c1_signal_ingestion.nba_point_in_time import COMPLETION_BUFFER, ESPN_TO_NBA_ABBR
 from prediction_market_bot.nba_engine import engine as E, ratings as R, why as W
@@ -207,7 +207,7 @@ def write_coverage(out_dir: Path, misses: list, now: datetime) -> int:
     f = out_dir / "coverage.jsonl"
     have = set()
     if f.exists():
-        have = {(d["event_ticker"], d["reason"]) for d in map(json.loads, (l for l in f.read_text().splitlines() if l.strip()))}
+        have = {(d["event_ticker"], d["reason"]) for d in map(json.loads, (l for l in iter_lines(f) if l.strip()))}   # W138.5: streamed
     new = [dict(m, first_seen=now.isoformat()) for m in misses if (m["event_ticker"], m["reason"]) not in have]
     if new:
         with open(f, "a") as fh:
@@ -234,7 +234,7 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
     f_out = out_dir / "rows.jsonl"
     done = set()
     if f_out.exists():
-        done = {json.loads(l)["event_ticker"] for l in f_out.read_text().splitlines() if l.strip()}
+        done = {json.loads(l)["event_ticker"] for l in iter_lines(f_out) if l.strip()}   # W138.5: streamed, not read whole
     logged, skipped, seen = 0, [], {}
     for day in sorted({(now + timedelta(days=d)).strftime("%Y-%m-%d") for d in (0, 1)}):
         arch = read_archive(day, archive_dir) + read_archive((now - timedelta(days=1)).strftime("%Y-%m-%d"), archive_dir)

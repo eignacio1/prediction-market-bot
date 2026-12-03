@@ -20,7 +20,8 @@ from prediction_market_bot.c1_signal_ingestion import nba_player_ingest as P  # 
 from prediction_market_bot.c1_signal_ingestion.nba_pregame_features import _dt, et_date  # noqa: E402
 from prediction_market_bot.pregame_shadow.nba_player_points_forecaster import parse_market_ticker  # noqa: E402
 from prediction_market_bot.pregame_shadow.nba_player_points_settlement import join_row  # noqa: E402
-from prediction_market_bot.pregame_shadow.scoring import first_row_per_market  # noqa: E402
+from prediction_market_bot.io_jsonl import iter_lines  # noqa: E402
+from prediction_market_bot.pregame_shadow.scoring import first_row_per_market_stream  # noqa: E402  W138.5
 
 SEASONS = (2026, 2027)
 GLOB = "NBA_NBA_PLAYER_POINTS_T[123].jsonl"
@@ -42,14 +43,14 @@ def settle(ledger_dir: Path, boxes: dict, clim: dict) -> dict:
     out_dir = ledger_dir / "settled"
     counts: dict[str, int] = {}
     for path in sorted(ledger_dir.glob(GLOB)):
-        rows = [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
+        rows = (json.loads(x) for x in iter_lines(path) if x.strip())     # W138.5: streamed; one row per market is kept
         out_path = out_dir / path.name
         have = set()
         if out_path.exists():
             have = {(j["market_ticker"], j["band"]) for j in
-                    (json.loads(x) for x in out_path.read_text().splitlines() if x.strip())}
+                    (json.loads(x) for x in iter_lines(out_path) if x.strip())}
         new = []
-        for r in first_row_per_market(rows):
+        for r in first_row_per_market_stream(rows):
             if (r["market_ticker"], r["band"]) in have:
                 continue
             p = parse_market_ticker(r["market_ticker"])

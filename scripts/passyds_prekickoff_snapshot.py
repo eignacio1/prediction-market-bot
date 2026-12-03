@@ -33,6 +33,7 @@ from typing import Optional
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import board_survey_sports_store as bs  # noqa: E402
 import thin_market_depth_capture as tc  # noqa: E402
+from prediction_market_bot.io_jsonl import iter_lines  # noqa: E402  W138.5
 
 ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT / "exp_output" / "PREGAME_SHADOW_PASSYDS"
@@ -143,7 +144,7 @@ def _recent_keys(store: Path, day: str, now: float) -> set:
     keys = set()
     p = store / f"snap_{day}.jsonl"
     if p.exists():
-        for ln in p.read_text().splitlines():
+        for ln in iter_lines(p):   # W138.5: streamed
             try:
                 r = json.loads(ln)
                 if now - bs.iso_ts(r["ts_utc"]) < DEDUP_S:

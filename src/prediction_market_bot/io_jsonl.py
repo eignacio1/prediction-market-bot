@@ -60,6 +60,35 @@ def open_jsonl(path, mode: str = "r", encoding: str = "utf-8"):
     return open(real, "rb") if "b" in mode else open(real, "r", encoding=encoding)
 
 
+def iter_lines(path) -> Iterator[str]:
+    """W138.5 (GG-2014): stream a text ledger one line at a time, trailing newline removed. Yields exactly what
+    ``path.read_text().splitlines()`` yields for any file whose rows are separated by ``\\n`` / ``\\r\\n`` (blank lines stay as ``""``),
+    but holds one line in memory instead of the whole file."""
+    with open_jsonl(path) as fh:
+        for line in fh:
+            yield line[:-1] if line.endswith("\n") else line
+
+
+def last_line(path, block: int = 65536) -> str:
+    """W138.5: the last non-blank line of a text file (stripped), reading blocks from the end. Equals
+    ``path.read_text().strip().splitlines()[-1]``; raises IndexError when the file has no non-blank line (as that does)."""
+    with open(resolve(path), "rb") as fh:
+        fh.seek(0, os.SEEK_END)
+        pos, buf = fh.tell(), b""
+        while pos > 0:
+            step = min(block, pos)
+            pos -= step
+            fh.seek(pos)
+            buf = fh.read(step) + buf
+            body = buf.rstrip()
+            if body and (b"\n" in body or pos == 0):
+                return body.rsplit(b"\n", 1)[-1].decode("utf-8").strip()
+        body = buf.strip()
+    if not body:
+        raise IndexError("no non-blank line")
+    return body.decode("utf-8")
+
+
 def iter_jsonl(path) -> Iterator[dict]:
     with open_jsonl(path) as fh:
         for line in fh:

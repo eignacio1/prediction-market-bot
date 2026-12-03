@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator, Optional
 
+from prediction_market_bot.io_jsonl import iter_lines
+
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -47,7 +49,7 @@ def read_attempts(out_dir: Path) -> list:
     if not p.exists():
         return []
     out = []
-    for ln in p.read_text().splitlines():
+    for ln in iter_lines(p):   # W138.5: streamed
         try:
             out.append(json.loads(ln))
         except ValueError:
