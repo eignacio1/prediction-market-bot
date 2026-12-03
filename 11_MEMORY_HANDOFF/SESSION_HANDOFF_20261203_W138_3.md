@@ -50,3 +50,10 @@ Also asserts no `bet` / `pot_first_look` key in a flag-off state and no POT net 
 ## 6. Needs your decision (operator), written up not made
 Q1 should routing wait for judged n at the node (30 games, 5 winners)? Q2 replace the Gaussian P(net>0) key for this arm with a distribution-free one? Q3 switch the flag on
 (add `PM_POT_OF_GOLD_ARM=1` to the cron line; forward-only from the next Tuesday cut)? Recommend: Q3 yes after a memory measurement, Q1 yes (cheap, conservative), Q2 later.
+
+---
+## W138.3b follow-up (2026-12-03, operator: "Proceed with recommendations in full")
+- **Q1 done:** POT routes only when the source node has >= 30 games and >= 5 winning contracts (`Config.pot_min_games/pot_min_wins`; PREREG Addendum 1, written before any POT row scored). POT only; the other four arms untouched. Test shows a strong 24-game run holds an e-process claim but is not routed.
+- **Q2 deferred** (per recommendation); revisit once forward rows exist.
+- **Box memory measured** (read-only; temp copy of the code under /tmp, scratch out-dir, removed after; MemAvailable 467-641 MB before each run): weekly look, peak RSS **flag off 416 MB / 120 s; flag on, activation run 400 MB / 128 s; flag on, worst case (arm scores the entire history) 424 MB / 92 s**. +2% worst case. The same full-history replay put no POT leader in the top 10 (consistent with the modal outcome). Not measured: steady state after months of forward rows (state grows by one arm's node stats; negligible next to the row load).
+- **Q3 prepared, NOT live:** `deploy/cron.evidence_weekly` now carries `PM_POT_OF_GOLD_ARM=1`. The box's crontab is unchanged. It takes effect only via `evidence_weekly_uninstall` then `evidence_weekly_install`, each needing the operator's approval BY NAME (CLAUDE.md). The first cut after install fixes `pot_first_look`.

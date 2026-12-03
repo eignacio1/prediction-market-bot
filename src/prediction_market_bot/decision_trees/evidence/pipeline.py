@@ -85,6 +85,8 @@ class Config:
     var_k: float = 10.0
     deff_depth: int = 2
     arms: Sequence[str] = field(default_factory=active_arms)
+    pot_min_games: int = 30  # EXP-POTEVID-001 addendum 1 (Q1): the POT arm is routed only at a source node with this many games ...
+    pot_min_wins: int = 5    # ... and this many winning contracts (a sample with no winners has no variance)
     pot_lam_max: float = BT.LAM_MAX  # the pot-of-gold arm's largest bet fraction of stake (< 1)
     null_var: str = "binary"  # "binary": floor the increment variance at the net=0 variance of a binary contract; "none"
     prior_obs: Dict[str, Dict[Key, Tuple[float, float]]] = field(default_factory=dict)
@@ -177,6 +179,7 @@ class Result:
     clusters: Dict[str, Dict[Key, M.Cluster]]
     deff: Dict[str, Dict[Key, float]]
     looks: List[int]
+    bet: Dict[str, Dict[Key, List[float]]] = field(default_factory=dict)  # POT arm node stats [S1, S2, SQ, games, wins]
 
     def path_log_e(self, key: Key, arm: str) -> Tuple[float, Optional[Key]]:
         """(running max over looks of log mean-E over the path nodes, the node contributing most at that look).
@@ -210,6 +213,10 @@ class Result:
             s = self.source(key, a)
             if s:
                 src[a] = ["|".join(str(x) for x in s[0]), round(s[1], 3)]
+            if s and a == POT:  # judged-n gate, POT only: the node that earned the claim must have enough games and winners
+                nst = self.bet.get(a, {}).get(s[0]) or [0, 0, 0, 0, 0]
+                if nst[3] < self.cfg.pot_min_games or nst[4] < self.cfg.pot_min_wins:
+                    continue
             if s and p.p_pos >= self.cfg.bar and p.mean > 0 and (best is None or p.mean > best[1]):
                 best = (a, p.mean)
         c = self.clusters[self.cfg.arms[0]].get(key)
@@ -363,7 +370,7 @@ def result_of(state: State, cfg: Config) -> Result:
         leaves, cl, df = leaf_inputs_from_clusters(state.leaves[a], cfg)
         fits[a] = M.fit_tree(leaves, root_prior=(0.0, cfg.root_sd ** 2), tau_floor=cfg.tau_floor, prior_obs=cfg.prior_obs.get(a))
         clusters[a], deff[a] = cl, df
-    return Result(cfg, fits, state.hist, clusters, deff, list(state.looks))
+    return Result(cfg, fits, state.hist, clusters, deff, list(state.looks), state.bet)
 
 
 def run(obs: Sequence[Obs], cfg: Optional[Config] = None) -> Result:

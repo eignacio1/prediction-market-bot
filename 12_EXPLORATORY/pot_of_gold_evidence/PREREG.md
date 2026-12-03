@@ -99,3 +99,12 @@ propose a demo arm order for it. **No order path reads router v2 today; this cha
 - **Q1** Should routing wait for judged n (30 games, 5 winners) at the node, in addition to the two keys?
 - **Q2** Replace the Gaussian P(net > 0) key for this arm with a distribution-free one (a betting posterior or a game bootstrap), or keep it?
 - **Q3** Switch `PM_POT_OF_GOLD_ARM` on (forward-only from the next Tuesday cut)?
+
+---
+## ADDENDUM 1 (2026-12-03, written BEFORE any pot-of-gold row is scored; the flag was OFF and no look has run with the arm)
+**Operator decision, Q1 (2026-12-03, "Proceed with recommendations in full"):** routing for POT_OF_GOLD waits for judged n. A leaf takes the arm
+only if the node that earned the e-process claim has **>= 30 games and >= 5 winning contracts** (`Config.pot_min_games`, `pot_min_wins`), in
+addition to P(net > 0) >= 0.90 and path-mean e >= 10. Applies to this arm only; the four existing arms' rule is untouched. The weekly report
+still lists POT leaders below judged n, flagged `below_judged_n`. This can only remove arms, so the Ville bound is unchanged.
+**Q2 (distribution-free P(net>0) key):** deferred by the operator's acceptance of the recommendation; revisit once forward rows exist.
+**Q3 (switch the flag on):** approved subject to a box memory measurement; see the W138.3b handoff.

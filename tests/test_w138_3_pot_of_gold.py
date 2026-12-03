@@ -205,3 +205,18 @@ def test_judged_n_is_reported_for_a_pot_leader(tmp_path, monkeypatch):
     lead = [e for e in reps[-1]["series"]["NBA|board"]["e_leaders"] if e["arm"] == P.POT][0]
     assert {"node_games", "node_wins", "below_judged_n"} <= set(lead)
     assert lead["below_judged_n"] == (lead["node_games"] < 30 or lead["node_wins"] < 5)
+
+
+def test_judged_n_gate_blocks_routing_below_30_games_and_5_wins(monkeypatch):
+    monkeypatch.setenv(P.POT_FLAG, "1")
+    key = ("NBA", "S", "T1", 4, "na")
+    def route(n_games, p_win):
+        cfg = P.Config(min_inc_games=1)
+        rng = random.Random(2)
+        obs = [P.Obs(key, f"g{i}", F.BASE_WEEK + i // 8, {"RIDE": None, "FADE": None, "MODEL_FADE": None, "MOMENTUM": None,
+                     P.POT: 0.91 if rng.random() < p_win else -0.09}) for i in range(n_games)]
+        return P.run(obs, cfg).route(key)
+    big = route(200, 0.45)
+    assert big["arm"] == P.POT
+    small = route(24, 0.5)  # a strong run but under 30 games at every node
+    assert small["arm"] == "NO_BET" and "POT_OF_GOLD" in small["source"]  # the e-process claim exists; the gate held it back
