@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-03T02:45:00Z (W137.5 — W137.5: H-EXEC-4 Look 1 held (continue: 296 fills, no cell supported or against); per-fill export task added; GG-2028 fixed) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203T0245Z_W137_5.md` for full session detail.
+**Last reviewed:** 2026-12-03T04:00:00Z (W138.2 — W138.2: router rows can log PAM / archive candidate leaf values (PM_FILTER_LEAVES, off) and the NHL PAM leaf gets its inputs from the NHL event store (pam_inputs.py); flag-off rows byte-identical) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203T0400Z_W138_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.

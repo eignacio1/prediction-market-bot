@@ -7,3 +7,8 @@ The NHL side of the router can now be offered one pre-registered idea: how stron
 - W137.6 (auto): W137.6: PRIZE row in distance_to_optimum = $163/day [-213, 539] at $10k from real fills, 0/54 cells judged; ceiling is not a sizing rule
 
 **W137.5 — first look at whether our demo fills beat the closing price.** Result: keep collecting. 296 filled demo orders over 13 days averaged about +8 cents per contract after fees, but the range of plausible values still includes losing money, and the statistical bar this early is deliberately very high. No order type is proven, none is shown to lose, nothing was dropped. Next look is Tuesday 12-08. Switching on the new placement test (H-EXEC-5) is now yours to decide; I'd wait. Pillar: PROOF / EXECUTION. No real money at risk. Side fix: a test with a hard-coded date was failing every build tonight; fixed.
+
+## W138.2 — the logs can now carry the factor leaves (2026-12-03)
+Plain English: the bot's tests could not see two kinds of factor information (player-type and defense-dashboard leaves) because they were never written to the logged rows, and the hockey one had no data feeding it. Both are fixed, and both are switched off, so nothing changed today.
+On a two-week slice of real October games from our own hockey data, the hockey leaf has an answer for 83% of games (the rest lack a goalie profile). That is a local copy, not the live box.
+Moves: DEPTH (factor leaves reach the tree). Nothing for you to decide; the switch-on order is in the handoff for the next block.
