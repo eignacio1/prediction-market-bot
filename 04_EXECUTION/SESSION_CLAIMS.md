@@ -1502,3 +1502,4 @@
 | 2026-12-03T03:32:40Z | B-141 | W138.2 leaf-logging hook + NHL pam_inputs provider. PURPOSE: DEPTH D5(b)/D6 layer 3 - PAM leaf known share on NHL rows |
 | 2026-12-03T03:33:01Z | B-145..B-148 TBD | W138.3 PROOF: pot-of-gold arm in router v2 behind flag + skew-robust e-process. PURPOSE: P1/P2 - POT_OF_GOLD arm judgeable (calendar, PREREG); flag-off byte-identical |
 | 2026-12-03T03:43:55Z | W138.5 | W138.5 convert recurring whole-log readers to incremental/bounded. PURPOSE: PLUMBING (GG-2014); recurring readers on allowlist -> 0 |
+| 2026-12-03T04:22:33Z | B-141 | CLOSED — merge confirmed, HEAD (9421508) is ancestor of origin/main — W138.2: filter_leaves hook (PM_FILTER_LEAVES, off) + NHL pam_inputs provider; flag-off byte-identical; PR #669 squash-merged 9421508 |
