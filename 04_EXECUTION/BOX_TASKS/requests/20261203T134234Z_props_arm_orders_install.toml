@@ -1,0 +1,2 @@
+task = "props_arm_orders_install"
+note = "SW-10: operator approved 11-28 by name; box GREEN 12-03 (hourly minima since 05:12Z >= 253 MB, 0 OOM)"
