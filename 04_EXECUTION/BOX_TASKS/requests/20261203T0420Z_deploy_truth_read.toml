@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W138.4: confirm box HEAD contains c33af1b (demo_fill_forward_report memory cut)"
