@@ -1507,3 +1507,4 @@
 | 2026-12-03T04:40:58Z | W138.4 | CLOSED — W138.4 cut demo_fill_forward_report.py peak ~4x on fixtures with byte-identical output; deployed; mem_sample_read now names the top process per hour; 12-02 17-23Z process is an unnamed python; box not GREEN. (commit `c33af1b`) |
 | 2026-12-03T05:08:52Z | W138.1 | CLOSED — W138.1: arm_funnel_read (PR #667, #671), FUNNEL.md, GG-2031/GG-2032; no flag shipped, no order path touched. PR #671 merged with W138.3's test red (WINDOW_ERROR_LOG W80). (commit `34125c5`) |
 | 2026-12-03T05:09:10Z | W138.1 | CLOSED — W138.1 funnel measured: ~8 games/wk is FADE filled games, loss is sent-to-filled (market); no flag; GG-2031, GG-2032 (commit `814b675`) |
+| 2026-12-03T05:09:31Z | W138.1 | CLOSED — merge confirmed, HEAD (fa8373b) is ancestor of origin/main — merge confirmed; funnel measured, no flag, GG-2031/GG-2032 |
