@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-03T01:12:00Z (W137.4 — W137.4 cut peak memory of settle (1.17 GiB to 183 MiB) and evidence weekly (1.13 GiB to 406 MiB) on fixtures; fix deployed, box not yet GREEN.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203T0112Z_W137_4.md` for full session detail.
+**Last reviewed:** 2026-12-03T01:00:00Z (W137.3 — W137.3: NHL branch of filter_supply offers the one H-DEPTH-PAM-8 candidate leaf on KXNHLTOTAL behind PM_PAM_SPLITS (off); flag-off NHL routing byte-identical; registry note made true) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203T0100Z_W137_3.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
