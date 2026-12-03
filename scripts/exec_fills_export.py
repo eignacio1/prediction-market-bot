@@ -22,10 +22,20 @@ from prediction_market_bot.c5_execution.placement import fill_join as fj  # noqa
 CUT = "2026-11-20T20:00:00+00:00"
 LOG = REPO / "logs" / "arm_orders" / "orders.jsonl"
 FIELDS = ("arm", "series", "hours", "fill_price", "fee_per_contract", "won", "fill_ts", "ticker")
+# Wire format: one JSON array per fill, columns COLS (series is the first ticker segment, exactly as placement.join derives it, so it is not sent).
+# Keys per row cost ~100 bytes and a week of fills overran the bridge cap once (first run: 250 of 296 rows survived).
+COLS = ("arm", "hours", "fill_price", "fee_per_contract", "won", "fill_ts", "ticker")
+
+
+def to_record(row: list) -> dict:
+    """Wire row -> the record shape exec_fills.py reads (filled True, markout.close null: fill_join.run joins without candles)."""
+    d = dict(zip(COLS, row))
+    d.update(series=d["ticker"].split("-")[0], filled=True, markout={"close": None})
+    return d
 
 
 def export_rows(recs, cut: str = CUT):
-    """(header, rows): rows = forward filled records slimmed to FIELDS + markout_close + filled=True; header counts what was left out."""
+    """(header, rows): rows = forward filled records as arrays in COLS order (filled implied, markout.close null for every row: the join has no candles); header counts what was left out."""
     rows, pre, nots = [], 0, 0
     for r in recs:
         if not r.get("filled") or not r.get("fill_ts"):
@@ -33,10 +43,7 @@ def export_rows(recs, cut: str = CUT):
         if r["fill_ts"] <= cut:
             pre += 1
             continue
-        row = {k: r.get(k) for k in FIELDS}
-        row["filled"] = True
-        row["markout"] = {"close": (r.get("markout") or {}).get("close")}
-        rows.append(row)
+        rows.append([r.get(k) for k in COLS])
         nots += r.get("won") is None
     return {"cut": cut, "forward_filled": len(rows), "forward_unsettled_or_void": nots, "pre_cut_filled_not_exported": pre}, rows
 
@@ -51,9 +58,13 @@ def main() -> int:
     res = fj.run(orders, client._get)
     head, rows = export_rows(res["records"])
     head["read_utc"], head["horizon"] = res["read_utc"], res["horizon"]
+    lines = [json.dumps(r, separators=(",", ":"), default=str) for r in rows]
+    head["cols"] = list(COLS)
+    head["rows"], head["row_bytes"] = len(lines), sum(len(x) + 1 for x in lines)
+    head["fits_bridge_cap"] = head["row_bytes"] < 52_000  # the bridge cuts the MIDDLE of an output over 60,000 bytes; a cut export must not be scored
     print(json.dumps(head, default=str))
-    for r in rows:
-        print(json.dumps(r, separators=(",", ":"), default=str))
+    for x in lines:
+        print(x)
     return 0
 
 
