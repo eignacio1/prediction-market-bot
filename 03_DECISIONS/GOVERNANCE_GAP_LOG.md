@@ -5298,3 +5298,8 @@ enumerated here (flagged, not verified).
 **Status:** OPEN · **Severity:** MEDIUM
 
 W138.1, 2026-12-03. Box `arm_funnel_read` 20261203T045524Z: the price archive holds 202 NBA, 198 NHL and 58 NFL games per game family since the 11-06 epoch; the arm-order log (one event per shadow row that reached `arm_orders.act`) holds 154-156, 159 and 44. The cause is not known: the game has an archive row and no shadow row. Candidates (unverified): shadow runner time window, series the runner does not cover, postponed games. Owner: shadow_route / filter_supply (138.2). Next: list the archive games with no shadow row, by hours to start and date. Does not change a frozen test; the games are absent from every arm.
+
+### GG-2032 — The ride-board demo book's caps are the old real-money values, kept "unchanged", with no derivation of their own (W138.1)
+**Status:** OPEN · **Severity:** LOW
+
+W138.1, 2026-12-03, from the Q1 sweep (`daily_breaker`, `MAX_DAILY_LOSS_PCT` in `src/`). `decision_trees/ride_orders.py:40-41`: `DEMO_BOOK_EVENT_CAP_USD = 500` and `DEMO_BOOK_DAY_CAP_USD = 150` were copied from `risk._HARD_LIMITS` and notional x `MAX_DAILY_LOSS_PCT` in W116.2 "AT THE SAME VALUES" so behaviour would not change. They are demo caps with a real-money number as their only source (CLAUDE.md Q1; the GG-1935 pattern). Not measured: whether either cap ever binds (this block's funnel covers the arm-order book only), so nothing was changed. Next: read the ride-order log's skip reasons per day; if a cap binds, derive a demo value from box memory / rate limits / demand and put it behind a switch like `ARM_BOOK_CAPS`.
