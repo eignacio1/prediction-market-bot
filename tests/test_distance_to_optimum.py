@@ -429,7 +429,7 @@ def _cap_md(ran="2026-12-02T01:00:00Z", fills=True):
     if fills:
         cap["fills"] = {"cells_judged": 0, "cells_total": 1, "cells": {},
                         "arm_sport": {"FADE|NBA": {"net": 0.1, "lo": -0.05, "hi": 0.25, "fill_rate": 0.1, "n_fills": 40, "n_games": 12}}}
-    return f"# Box task `capacity_read` - x\n\n- ran: {ran} on root@box:/opt/x\n- exit code: 0\n\n```\n{json.dumps(cap)}\n```\n"
+    return f"# Box task `capacity_read` - x\n\n- ran: {ran} on root@box:/opt/x\n- exit code: 0\n\n```\n{json.dumps(cap)}\n\n```\n"
 
 
 def test_prize_row_point_interval_and_judged_count(tmp_path):
