@@ -59,6 +59,13 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** Asset registry 12-01: NHL PAM is loadable but no NHL tree uses it (WINDOW_RULES 25).
 - **source:** W136.2 + ASSET_REGISTRY
 
+### B-140 · Prize sizing per cell from the complete fill join: fillable size x net per filled contract, to rank which cells to wire and switch on first
+
+- order 9 · lane: quant · rank: quant · wave: 137
+- **measure:** $/day per cell at $1k / $10k / $100k
+- **why:** Fable I-2: the prize has never been sized against real fills; capacity table (11-20) predates the fill join. | 12-01 audit: per-cell net is below judged n (NHL 3 fills, NFL 16); rank by capacity, show net only with n and a judged-n flag.
+- **source:** PROJECT_REVIEW_2026-11-16_FABLE I-2
+
 ### B-144 · Box memory: cut run_nba_pregame_shadow_settle.py (519 MB) and run_evidence_weekly.py (736 MB peak) so the GREEN read passes
 
 - order 2 · lane: flex · rank: plumbing · wave: 137
@@ -88,13 +95,6 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **measure:** OPEN gaps
 - **why:** Build continues whatever the edge evidence says; tests judge cells, not whether we build
 - **source:** Operator 11-09 21:29 PT ("it'll stay fkn negative for a while"); ADR-0073 / ADR-0075
-
-### B-140 · Prize sizing per cell from the complete fill join: fillable size x net per filled contract, to rank which cells to wire and switch on first
-
-- order 9 · lane: quant · rank: quant · wave: 137
-- **measure:** $/day per cell at $1k / $10k / $100k
-- **why:** Fable I-2: the prize has never been sized against real fills; capacity table (11-20) predates the fill join. | 12-01 audit: per-cell net is below judged n (NHL 3 fills, NFL 16); rank by capacity, show net only with n and a judged-n flag.
-- **source:** PROJECT_REVIEW_2026-11-16_FABLE I-2
 
 ### B-141 · Switch-ons once the box is GREEN: NBA engine v4, NFL engine v3, PAM / archive split logging, NFL combo shadow (install by name), props demo orders
 
