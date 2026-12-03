@@ -24,17 +24,31 @@ not binary contract payoffs (use null_var="none", e.g. the Gaussian synthetic te
 from __future__ import annotations
 
 import math
+import os
 import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
+from prediction_market_bot.decision_trees.evidence import betting as BT
 from prediction_market_bot.decision_trees.evidence import model as M
 from prediction_market_bot.decision_trees.evidence import sequential as S
 
 Key = Tuple
 ARMS = ("RIDE", "FADE", "MODEL_FADE", "MOMENTUM")
+POT = "POT_OF_GOLD"  # W138.3 (EXP-POTEVID-001): judged by the betting e-process in betting.py, not the Gaussian one
+POT_FLAG = "PM_POT_OF_GOLD_ARM"  # default OFF: off = ARMS above, state and reports byte-identical to before the arm existed
+
+
+def pot_arm_on() -> bool:
+    return os.environ.get(POT_FLAG, "").strip().lower() in ("1", "true", "on", "yes")
+
+
+def active_arms() -> Tuple[str, ...]:
+    return ARMS + (POT,) if pot_arm_on() else ARMS
+
+
 LOOK_ANCHOR = datetime(2026, 1, 6, 10, 0, tzinfo=timezone.utc)  # a Tuesday 10:00 UTC; looks are whole weeks from here
 _TS = re.compile(r"(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?")
 
@@ -70,7 +84,8 @@ class Config:
     source_min_depth: int = 2  # (sport, family) or deeper may earn the sequential claim; sport and root may not
     var_k: float = 10.0
     deff_depth: int = 2
-    arms: Sequence[str] = ARMS
+    arms: Sequence[str] = field(default_factory=active_arms)
+    pot_lam_max: float = BT.LAM_MAX  # the pot-of-gold arm's largest bet fraction of stake (< 1)
     null_var: str = "binary"  # "binary": floor the increment variance at the net=0 variance of a binary contract; "none"
     prior_obs: Dict[str, Dict[Key, Tuple[float, float]]] = field(default_factory=dict)
 
@@ -220,22 +235,39 @@ class State:
     pend_null: Dict[str, Dict[Key, Dict[str, float]]]
     leaves: Dict[str, Dict[Key, M.Cluster]]  # all rows through the last look, per arm per leaf (the posterior's input)
     looks: List[int]
+    bet: Dict[str, Dict[Key, List[float]]] = field(default_factory=dict)  # POT arm only: node -> [S1, S2, SQ, games, winning rows]
+    pot_first_look: Optional[int] = None  # looks before this are never scored for the POT arm (forward-only judgment)
 
     @classmethod
     def new(cls, arms: Sequence[str]) -> "State":
         return cls(tuple(arms), {a: {} for a in arms}, {a: {} for a in arms}, {a: {} for a in arms}, {a: {} for a in arms},
-                   {a: {} for a in arms}, {a: {} for a in arms}, [])
+                   {a: {} for a in arms}, {a: {} for a in arms}, [], {a: {} for a in arms if a == POT})
+
+    def extend_arms(self, arms: Sequence[str]) -> None:
+        """Add arms a saved state does not have yet (an empty history each: they are scored from the next look on)."""
+        for a in arms:
+            if a in self.arms:
+                continue
+            for d in (self.run_e, self.hist, self.pend, self.pend_prior, self.pend_null, self.leaves):
+                d[a] = {}
+            if a == POT:
+                self.bet[a] = {}
+        self.arms = tuple(self.arms) + tuple(a for a in arms if a not in self.arms)
 
     def to_json(self) -> dict:
         kj = lambda k: list(k)
         cj = lambda c: c.by_game
-        return {"arms": list(self.arms), "looks": self.looks,
+        out = {"arms": list(self.arms), "looks": self.looks,
                 "run_e": {a: [[kj(k), v] for k, v in d.items()] for a, d in self.run_e.items()},
                 "hist": {a: [[kj(k), [list(x) for x in h]] for k, h in d.items()] for a, d in self.hist.items()},
                 "pend": {a: [[kj(k), cj(c)] for k, c in d.items()] for a, d in self.pend.items()},
                 "pend_prior": {a: [[kj(k), list(v)] for k, v in d.items()] for a, d in self.pend_prior.items()},
                 "pend_null": {a: [[kj(k), v] for k, v in d.items()] for a, d in self.pend_null.items()},
                 "leaves": {a: [[kj(k), cj(c)] for k, c in d.items()] for a, d in self.leaves.items()}}
+        if POT in self.arms:  # absent without the arm, so a state written with the flag off is unchanged
+            out["bet"] = {a: [[kj(k), list(v)] for k, v in d.items()] for a, d in self.bet.items()}
+            out["pot_first_look"] = self.pot_first_look
+        return out
 
     @classmethod
     def from_json(cls, j: dict) -> "State":
@@ -249,7 +281,9 @@ class State:
                    {a: {tk(k): (float(v[0]), float(v[1])) for k, v in j["pend_prior"][a]} for a in arms},
                    {a: {tk(k): dict(v) for k, v in j["pend_null"][a]} for a in arms},
                    {a: {tk(k): cl(g) for k, g in j["leaves"][a]} for a in arms},
-                   [int(x) for x in j["looks"]])
+                   [int(x) for x in j["looks"]],
+                   {a: {tk(k): [float(x) for x in v] for k, v in rows} for a, rows in j.get("bet", {}).items()},
+                   j.get("pot_first_look"))
 
 
 def advance(state: State, new_obs: Iterable[Obs], cfg: Config) -> State:
@@ -261,6 +295,9 @@ def advance(state: State, new_obs: Iterable[Obs], cfg: Config) -> State:
         if state.looks and k <= state.looks[-1]:
             raise ValueError(f"look {k} is not after the last look taken ({state.looks[-1]}): a look is never re-scored")
         for a in cfg.arms:
+            if a == POT:
+                _advance_pot(state, a, by_look[k], k, cfg)
+                continue
             lv, _, _ = leaf_inputs_from_clusters(state.leaves[a], cfg)
             fit = M.fit_tree(lv, root_prior=(0.0, cfg.root_sd ** 2), tau_floor=cfg.tau_floor, prior_obs=cfg.prior_obs.get(a))
             nulls = node_null_sd(by_look[k], a, cfg.source_min_depth) if cfg.null_var == "binary" else {}
@@ -292,6 +329,32 @@ def advance(state: State, new_obs: Iterable[Obs], cfg: Config) -> State:
                     state.leaves[a].setdefault(o.key, M.Cluster.empty()).add(o.game, x)
         state.looks.append(k)
     return state
+
+
+def _advance_pot(state: State, a: str, obs_k: Sequence[Obs], k: int, cfg: Config) -> None:
+    """One look of the pot-of-gold arm: per node (family depth or deeper) a betting-martingale increment over the look's games
+    (betting.py). The bet is set from games of earlier looks only, and the look's games enter the node's sums afterwards;
+    rows enter the leaf posterior after the look is scored, as for the other arms. Looks before pot_first_look are skipped."""
+    if state.pot_first_look is not None and k < state.pot_first_look:
+        return
+    per_node: Dict[Key, Dict[str, List[float]]] = {}
+    for o in obs_k:
+        x = o.nets.get(a)
+        if x is None:
+            continue
+        for d in range(cfg.source_min_depth, len(o.key) + 1):
+            per_node.setdefault(o.key[:d], {}).setdefault(o.game, []).append(x)
+    for node, gm in per_node.items():
+        rets = BT.game_returns(gm)
+        st = state.bet[a].setdefault(node, [0.0, 0.0, 0.0, 0.0, 0.0])
+        state.run_e[a][node] = state.run_e[a].get(node, 0.0) + BT.increment(st, rets, cfg.pot_lam_max)
+        state.hist[a].setdefault(node, []).append((k, state.run_e[a][node]))
+        BT.update(st, [x for x, _ in rets.values()], [q for _, q in rets.values()])
+        st[4] += sum(1 for xs in gm.values() for x in xs if x > 0)
+    for o in obs_k:
+        x = o.nets.get(a)
+        if x is not None:
+            state.leaves[a].setdefault(o.key, M.Cluster.empty()).add(o.game, x)
 
 
 def result_of(state: State, cfg: Config) -> Result:

@@ -132,7 +132,7 @@ def _only(nets: dict, arm: Optional[str]) -> dict:
     return {a: (x if a == arm else None) for a, x in nets.items()}
 
 
-def series_of(rows: Iterable[dict], split_pooling: Optional[bool] = None) -> Dict[str, List[P.Obs]]:
+def series_of(rows: Iterable[dict], split_pooling: Optional[bool] = None, pot_arm: Optional[bool] = None) -> Dict[str, List[P.Obs]]:
     """-> {"<SPORT>|<map>": [Obs]}. A map's series holds, per row, only the arm THAT MAP chose (its nets for other arms are None),
     so its e-process scores the map's own routing; `board` keeps every arm on every row. Rows without a map's block are not
     in that map's series (the candidates exist only on rows logged since W120.2).
@@ -140,14 +140,23 @@ def series_of(rows: Iterable[dict], split_pooling: Optional[bool] = None) -> Dic
     split_pooling (None = read PM_SPLIT_POOLING, default off; W137.1): per split name f, one more series "<SPORT>|split:<f>"
     in which each row with a known leaf v sits at the CHILD node leaf_key + ("f=v",) of its parent leaf, and a row whose leaf
     is unknown sits at the parent itself. Rows partition between parent and children (no row is counted twice), every arm is
-    scored as in `board`, and model.fit_tree pools each child toward its parent by the tau^2 the data gives that depth."""
+    scored as in `board`, and model.fit_tree pools each child toward its parent by the tau^2 the data gives that depth.
+
+    pot_arm (None = read PM_POT_OF_GOLD_ARM, default off; W138.3): every row's nets gain POT_OF_GOLD (retro_route.extra_nets: the
+    lottery-ticket side on pot-bucket rows, else None). Off: the nets are exactly arm_nets, as before."""
     on = split_pooling_on() if split_pooling is None else split_pooling
+    pot = P.pot_arm_on() if pot_arm is None else pot_arm
     out: Dict[str, List[P.Obs]] = collections.defaultdict(list)
     for r in rows:
         try:
             k, g, lk, nets = rr.leaf_key(r), rr.game_id(r), P.look_index(r["start_time_utc"]), rr.arm_nets(r)
         except (KeyError, ValueError, TypeError):
             continue
+        if pot:
+            try:
+                nets = dict(nets, **{P.POT: rr.extra_nets(r)[P.POT]})
+            except (KeyError, ValueError, TypeError):
+                nets = dict(nets, **{P.POT: None})
         sp = str(r["sport"]).upper()
         out[f"{sp}|{BOARD}"].append(P.Obs(k, g, lk, nets))
         v1 = (r.get("router") or {}).get("arm")
@@ -203,7 +212,7 @@ def _calendar(res: P.Result, cfg: P.Config, obs_all: List[P.Obs], now_look: int)
     for k in res.leaf_keys():
         if res.route(k)["arm"] != "NO_BET":
             continue
-        best = max(cfg.arms, key=lambda a: res.fits[a].predict(k).mean)
+        best = max([a for a in cfg.arms if a != P.POT], key=lambda a: res.fits[a].predict(k).mean)  # POT: see the pot calendar script
         post = res.fits[best].predict(k)
         c = res.clusters[best].get(k)
         if post.mean <= 0 or not c or c.games < 2 or not c.var_cr():
@@ -234,10 +243,15 @@ def _calendar(res: P.Result, cfg: P.Config, obs_all: List[P.Obs], now_look: int)
 
 
 def look_series(name: str, state_json: Optional[dict], obs: List[P.Obs], upto: int, cfg: P.Config,
-                prev_last: Optional[int] = None, taken: Optional[Dict[str, int]] = None) -> Tuple[dict, dict, dict, Dict[str, int]]:
+                prev_last: Optional[int] = None, taken: Optional[Dict[str, int]] = None,
+                pot_first_look: Optional[int] = None) -> Tuple[dict, dict, dict, Dict[str, int]]:
     """-> (new state json, report, routes, rows taken per look). Scores the looks after `prev_last` (the last week any series took)
     and before `upto`; rows for a week at or before prev_last that were not in it when it was taken are late and score nowhere."""
     st = P.State.from_json(state_json) if state_json else P.State.new(cfg.arms)
+    if P.POT in cfg.arms:  # W138.3: a state saved without the arm gets it empty; it is scored from pot_first_look on, never before
+        st.extend_arms(cfg.arms)
+        if st.pot_first_look is None:
+            st.pot_first_look = pot_first_look
     new = [o for o in obs if o.look < upto and (prev_last is None or o.look > prev_last)]
     taken = dict(taken or {})
     now_by_look = collections.Counter(o.look for o in obs if prev_last is not None and o.look <= prev_last)
@@ -256,8 +270,12 @@ def look_series(name: str, state_json: Optional[dict], obs: List[P.Obs], upto: i
         for a in cfg.arms:
             le, who = res.path_log_e(k, a)
             if who is not None and le > 0:
-                leaders.append({"leaf": _leaf_id(k), "arm": a, "log_e": round(le, 3), "e": round(math.exp(min(le, 50)), 2),
-                                "p_pos": round(res.fits[a].predict(k).p_pos, 4), "mean": round(res.fits[a].predict(k).mean, 5)})
+                lead = {"leaf": _leaf_id(k), "arm": a, "log_e": round(le, 3), "e": round(math.exp(min(le, 50)), 2),
+                        "p_pos": round(res.fits[a].predict(k).p_pos, 4), "mean": round(res.fits[a].predict(k).mean, 5)}
+                if a == P.POT:  # EXP-POTEVID-001 judged n: >= 30 games and >= 5 winning contracts at the node that earned the claim
+                    nst = st.bet.get(a, {}).get(who) or [0, 0, 0, 0, 0]
+                    lead.update({"node_games": int(nst[3]), "node_wins": int(nst[4]), "below_judged_n": nst[3] < 30 or nst[4] < 5})
+                leaders.append(lead)
     leaders.sort(key=lambda x: -x["log_e"])
     games = len({o.game for o in obs if o.look < upto})
     rep = {"series": name, "looks_in_state": len(st.looks), "last_look": st.looks[-1] if st.looks else None,
@@ -291,9 +309,13 @@ def run(shadow_dir: str, nhl_dir: str, out_dir: str, now: Optional[datetime] = N
               "prior": f"root N(0, {cfg.root_sd}^2); no sportsbook prior; bar {cfg.bar}; alpha {cfg.alpha}; min_inc_games {cfg.min_inc_games}",
               "rows_loaded": len(rows), "series": {}, "earned": [], "lost": []}
     prev_routes = top.get("routes", {})
+    if P.POT in cfg.arms:  # EXP-POTEVID-001: forward-only; the first cut at which the arm is on fixes the first scored look, once
+        top.setdefault("pot_first_look", upto)
+        report["pot_first_look"] = top["pot_first_look"]
     for name in sorted(all_series):
         meta = top.setdefault("rows_taken", {})
-        sj, rep, routes, meta[name] = look_series(name, top["series"].get(name), all_series[name], upto, cfg, prev_last, meta.get(name))
+        sj, rep, routes, meta[name] = look_series(name, top["series"].get(name), all_series[name], upto, cfg, prev_last, meta.get(name),
+                                                  top.get("pot_first_look"))
         top["series"][name] = sj
         report["series"][name] = rep
         for leaf, arm in routes.items():
