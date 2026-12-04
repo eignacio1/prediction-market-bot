@@ -1,0 +1,114 @@
+# Box task `mem_sample_read` — 20261204T230547Z_mem_sample_read
+
+- request: `04_EXECUTION/BOX_TASKS/requests/20261204T230547Z_mem_sample_read.toml`
+- note: SW-10 Wave 143 close
+- ran: 2026-12-04T23:07:58Z on root@157.230.91.33:/opt/prediction-market-bot
+- exit code: 0
+- command (allowlisted, scripts/box_tasks.py): `PYTHONPATH=src:. venv/bin/python scripts/mem_sample_read.py --since '2026-12-01 00:00'`
+
+```
+samples 5663  12-01 00:45Z -> 12-04 23:07Z
+MIN MemAvailable 23 MB at 12-02 11:28Z (swapfree 929 MB, load 1.80, top demo_fill_forward_report.py 562 MB)
+samples under 250 MB: 201
+gaps > 3 min: 0
+min per UTC hour: 12-01 00:105 12-01 01:332 12-01 02:283 12-01 03:433 12-01 04:375 12-01 05:423 12-01 06:415 12-01 07:472 12-01 08:515 12-01 09:489 12-01 10:26 12-01 11:34 12-01 12:436 12-01 13:157 12-01 14:373 12-01 15:498 12-01 16:311 12-01 17:256 12-01 18:120 12-01 19:202 12-01 20:194 12-01 21:185 12-01 22:270 12-01 23:71 12-02 00:257 12-02 01:309 12-02 02:299 12-02 03:268 12-02 04:449 12-02 05:497 12-02 06:376 12-02 07:504 12-02 08:487 12-02 09:379 12-02 10:377 12-02 11:23 12-02 12:390 12-02 13:192 12-02 14:341 12-02 15:516 12-02 16:517 12-02 17:51 12-02 18:37 12-02 19:35 12-02 20:94 12-02 21:105 12-02 22:51 12-02 23:63 12-03 00:222 12-03 01:42 12-03 02:85 12-03 03:142 12-03 04:58 12-03 05:330 12-03 06:253 12-03 07:473 12-03 08:429 12-03 09:451 12-03 10:406 12-03 11:303 12-03 12:442 12-03 13:188 12-03 14:366 12-03 15:460 12-03 16:159 12-03 17:158 12-03 18:58 12-03 19:105 12-03 20:86 12-03 21:127 12-03 22:256 12-03 23:50 12-04 00:156 12-04 01:413 12-04 02:288 12-04 03:514 12-04 04:484 12-04 05:432 12-04 06:326 12-04 07:429 12-04 08:534 12-04 09:534 12-04 10:530 12-04 11:317 12-04 12:534 12-04 13:422 12-04 14:369 12-04 15:428 12-04 16:386 12-04 17:274 12-04 18:238 12-04 19:160 12-04 20:294 12-04 21:351 12-04 22:324 12-04 23:179
+top process at each UTC hourly minimum (hour: min MB at HH:MM, top process RSS MB):
+  12-01 00: 105 MB at 00:45  run_nba_player_points_shadow.py 194 MB  <floor
+  12-01 01: 332 MB at 01:47  run_nhl_shadow_staked.py 231 MB
+  12-01 02: 283 MB at 02:13  python 267 MB
+  12-01 03: 433 MB at 03:52  thin_market_depth_capture.py 112 MB
+  12-01 04: 375 MB at 04:42  nba_combo_shadow.py 239 MB
+  12-01 05: 423 MB at 05:53  demo_cancel_sweeper.py 135 MB
+  12-01 06: 415 MB at 06:48  run_nba_engine_props_shadow.py 117 MB
+  12-01 07: 472 MB at 07:07  demo_cancel_sweeper.py 112 MB
+  12-01 08: 515 MB at 08:54  thin_market_depth_capture.py 113 MB
+  12-01 09: 489 MB at 09:41  run_nba_engine_props_shadow.py 185 MB
+  12-01 10: 26 MB at 10:57  run_evidence_weekly.py 627 MB  <floor
+  12-01 11: 34 MB at 11:29  demo_fill_forward_report.py 670 MB  <floor
+  12-01 12: 436 MB at 12:42  run_nba_engine_props_shadow.py 163 MB
+  12-01 13: 157 MB at 13:53  calibration_engine.py 409 MB  <floor
+  12-01 14: 373 MB at 14:01  run_nhl_shadow_staked.py 291 MB
+  12-01 15: 498 MB at 15:53  thin_market_depth_capture.py 114 MB
+  12-01 16: 311 MB at 16:43  python 269 MB
+  12-01 17: 256 MB at 17:43  python 264 MB
+  12-01 18: 120 MB at 18:54  python 321 MB  <floor
+  12-01 19: 202 MB at 19:45  demo_fill_markout_collector.py 154 MB  <floor
+  12-01 20: 194 MB at 20:55  demo_fill_markout_collector.py 141 MB  <floor
+  12-01 21: 185 MB at 21:15  run_nba_player_points_shadow.py 136 MB  <floor
+  12-01 22: 270 MB at 22:37  run_nhl_shadow_staked.py 210 MB
+  12-01 23: 71 MB at 23:45  python 169 MB  <floor
+  12-02 00: 257 MB at 00:43  python 284 MB
+  12-02 01: 309 MB at 01:03  python 383 MB
+  12-02 02: 299 MB at 02:43  python 320 MB
+  12-02 03: 268 MB at 03:43  python 277 MB
+  12-02 04: 449 MB at 04:42  nba_combo_shadow.py 136 MB
+  12-02 05: 497 MB at 05:42  nba_combo_shadow.py 179 MB
+  12-02 06: 376 MB at 06:45  demo_cancel_sweeper.py 136 MB
+  12-02 07: 504 MB at 07:54  thin_market_depth_capture.py 115 MB
+  12-02 08: 487 MB at 08:54  thin_market_depth_capture.py 117 MB
+  12-02 09: 379 MB at 09:42  run_nba_engine_props_shadow.py 214 MB
+  12-02 10: 377 MB at 10:42  run_nba_engine_props_shadow.py 220 MB
+  12-02 11: 23 MB at 11:28  demo_fill_forward_report.py 562 MB  <floor
+  12-02 12: 390 MB at 12:42  run_nba_engine_props_shadow.py 183 MB
+  12-02 13: 192 MB at 13:53  calibration_engine.py 311 MB  <floor
+  12-02 14: 341 MB at 14:01  run_nhl_shadow_staked.py 299 MB
+  12-02 15: 516 MB at 15:53  thin_market_depth_capture.py 121 MB
+  12-02 16: 517 MB at 16:52  thin_market_depth_capture.py 121 MB
+  12-02 17: 51 MB at 17:45  python 286 MB  <floor
+  12-02 18: 37 MB at 18:24  python 464 MB  <floor
+  12-02 19: 35 MB at 19:45  python 236 MB  <floor
+  12-02 20: 94 MB at 20:04  python 390 MB  <floor
+  12-02 21: 105 MB at 21:34  python 413 MB  <floor
+  12-02 22: 51 MB at 22:24  python 415 MB  <floor
+  12-02 23: 63 MB at 23:24  python 478 MB  <floor
+  12-03 00: 222 MB at 00:44  python 388 MB  <floor
+  12-03 01: 42 MB at 01:18  capacity_read.py 574 MB  <floor
+  12-03 02: 85 MB at 02:44  python 446 MB  <floor
+  12-03 03: 142 MB at 03:14  python 434 MB  <floor
+  12-03 04: 58 MB at 04:44  python 311 MB  <floor
+  12-03 05: 330 MB at 05:10  python 170 MB
+  12-03 06: 253 MB at 06:15  demo_fill_markout_collector.py 171 MB
+  12-03 07: 473 MB at 07:43  nba_combo_shadow.py 92 MB
+  12-03 08: 429 MB at 08:44  run_nba_engine_props_shadow.py 121 MB
+  12-03 09: 451 MB at 09:44  run_nba_engine_props_shadow.py 106 MB
+  12-03 10: 406 MB at 10:43  demo_cancel_sweeper.py 137 MB
+  12-03 11: 303 MB at 11:27  demo_fill_forward_report.py 334 MB
+  12-03 12: 442 MB at 12:44  run_nba_engine_props_shadow.py 99 MB
+  12-03 13: 188 MB at 13:50  calibration_engine.py 365 MB  <floor
+  12-03 14: 366 MB at 14:01  run_nhl_shadow_staked.py 291 MB
+  12-03 15: 460 MB at 15:44  run_nba_engine_props_shadow.py 98 MB
+  12-03 16: 159 MB at 16:54  python 385 MB  <floor
+  12-03 17: 158 MB at 17:14  python 375 MB  <floor
+  12-03 18: 58 MB at 18:25  python 276 MB  <floor
+  12-03 19: 105 MB at 19:04  python 398 MB  <floor
+  12-03 20: 86 MB at 20:54  python 491 MB  <floor
+  12-03 21: 127 MB at 21:44  python 289 MB  <floor
+  12-03 22: 256 MB at 22:24  python 306 MB
+  12-03 23: 50 MB at 23:43  python 459 MB  <floor
+  12-04 00: 156 MB at 00:23  python 304 MB  <floor
+  12-04 01: 413 MB at 01:35  run_nhl_shadow_staked.py 142 MB
+  12-04 02: 288 MB at 02:18  run_nhl_shadow_staked.py 235 MB  + demo_cancel_sweeper.py 142 MB
+  12-04 03: 514 MB at 03:52  thin_market_depth_capture.py 116 MB  + multipathd 26 MB
+  12-04 04: 484 MB at 04:42  nba_combo_shadow.py 183 MB  + multipathd 26 MB
+  12-04 05: 432 MB at 05:44  web_dashboard.py 124 MB  + demo_cancel_sweeper.py 108 MB
+  12-04 06: 326 MB at 06:07  python3 120 MB  + web_dashboard.py 106 MB
+  12-04 07: 429 MB at 07:34  demo_cancel_sweeper.py 135 MB  + web_dashboard.py 125 MB
+  12-04 08: 534 MB at 08:52  thin_market_depth_capture.py 116 MB  + multipathd 26 MB
+  12-04 09: 534 MB at 09:52  thin_market_depth_capture.py 116 MB  + systemd-journald 29 MB
+  12-04 10: 530 MB at 10:52  thin_market_depth_capture.py 116 MB  + fwupd 29 MB
+  12-04 11: 317 MB at 11:27  demo_fill_forward_report.py 337 MB  + multipathd 26 MB
+  12-04 12: 534 MB at 12:13  demo_cancel_sweeper.py 37 MB  + systemd-journald 30 MB
+  12-04 13: 422 MB at 13:50  calibration_engine.py 212 MB  + multipathd 26 MB
+  12-04 14: 369 MB at 14:01  run_nhl_shadow_staked.py 287 MB  + demo_cancel_sweeper.py 98 MB
+  12-04 15: 428 MB at 15:10  demo_cancel_sweeper.py 138 MB  + web_dashboard.py 120 MB
+  12-04 16: 386 MB at 16:35  run_nhl_shadow_staked.py 236 MB  + demo_cancel_sweeper.py 99 MB
+  12-04 17: 274 MB at 17:25  demo_fill_markout_collector.py 122 MB  + web_dashboard.py 100 MB
+  12-04 18: 238 MB at 18:55  run_nba_player_points_shadow.py 145 MB  + demo_fill_markout_collector.py 122 MB  <floor
+  12-04 19: 160 MB at 19:05  demo_fill_markout_collector.py 161 MB  + prediction_market_bot.pregame_shadow.sil 152 MB  <floor
+  12-04 20: 294 MB at 20:33  prediction_market_bot.nba_engine.live_v2 217 MB  + nhl_inplay_shadow.py 149 MB
+  12-04 21: 351 MB at 21:35  run_nhl_shadow_staked.py 274 MB  + nhl_inplay_shadow.py 173 MB
+  12-04 22: 324 MB at 22:06  run_nhl_shadow_staked.py 235 MB  + nhl_inplay_shadow.py 131 MB
+  12-04 23: 179 MB at 23:07  run_nhl_shadow_staked.py 227 MB  + d6_read.py 202 MB  <floor
+MEMORY NOT GREEN (floor 250 MB; also needs 0 OOM kills from box_memory_read)
+
+```
