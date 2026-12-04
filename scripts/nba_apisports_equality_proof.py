@@ -45,6 +45,12 @@ def main() -> int:
     lookups, gid_try = 0, anchor
     while len(keys) < a.min_games and lookups < a.min_games * 3:
         lookups += 1
+        if str(gid_try) in cache["games"]:                  # looked up and fetched by an earlier run: no second call
+            gm, gid_try = {k: v for k, v in cache["games"][str(gid_try)].items() if k not in ("lines", "retrieved_utc")}, gid_try - 1
+            k = (gm["et_date"], gm["home"], gm["away"])
+            if k in espn_keys:
+                keys[k] = espn_keys[k]
+            continue
         try:
             resp = client.get("/games", {"id": gid_try}).get("response") or []
         except (AP.ApiSportsError, AP.BudgetExhausted) as e:
