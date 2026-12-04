@@ -4,6 +4,12 @@
 
 
 
+
+<!-- archived from TODO_NEXT.md, 2 entries -->
+**Last reviewed:** 2026-12-04T07:40:00Z (W141.4 — W141.4: NFL engine v3 challenger rows (conditioned, neutral, board_v2 in one row) written beside the frozen NFL rows from the T1 run, own ledger, flag OFF; real 12-game slate replay clean) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W141_4.md` for full session detail.
+=======
+**Last reviewed:** 2026-12-04T07:30:00Z (W141.3 — W141.3: NBA rest / 3-in-4 density pre-registered as logged split S6 (EXP-NBADEPTH-002); orders unchanged; D5(b) seat count unchanged.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W141_3.md` for full session detail.
+
 <!-- archived from TODO_NEXT.md, 3 entries -->
 **Last reviewed:** 2026-12-01T06:00:00Z (W136.3 — W136.3: NFL engine v3, a play-by-play simulation conditioned on forecast weather and matchup inside the draws; flag OFF; EXP-NFLD1-001 pre-registered) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261201T0600Z_W136_3.md` for full session detail.
 **Also reviewed (concurrent session):** 2026-11-30T23:00:00Z (W136.2 — W136.2: point-in-time NHL skater and goalie archetypes (853 players, 1,814 records), H-DEPTH-PAM-8 pre-registered (1,073 games per leaf at 3c), router not wired) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261130T2300Z_W136_2.md` for full session detail.

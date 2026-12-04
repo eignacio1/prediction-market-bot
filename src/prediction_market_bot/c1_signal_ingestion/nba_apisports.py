@@ -336,7 +336,15 @@ def sync_cache(client: Client, now: datetime, et_from: date, et_to: date, skip: 
             done = cache["dates_listed"].get(d)
             if done and done.get("all_final") and done.get("retrieved_utc", "") > f"{d}T23:59:59":     # listed after the day ended: settled
                 continue
-            resp = client.get("/games", {"date": d}).get("response") or []
+            try:
+                resp = client.get("/games", {"date": d}).get("response") or []
+            except ApiSportsError as e:
+                # Free plan serves only a rolling ~3-day date window (read 12-04: "try from 2026-12-03 to 2026-12-05"). A date outside it
+                # is a plan limit, not a failure: record it, keep the dates inside the window.
+                if "do not have access to this date" in str(e):
+                    rep.setdefault("plan_blocked_dates", []).append(d)
+                    continue
+                raise
             parsed = [p for p in (parse_game(g) for g in resp) if p]
             rep["listed_dates"] += 1
             cache["dates_listed"][d] = {"retrieved_utc": now.isoformat(), "all_final": all(p["final"] for p in parsed), "n": len(parsed)}
