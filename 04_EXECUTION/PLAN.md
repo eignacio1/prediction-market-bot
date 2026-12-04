@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-03T05:10:00Z (W138.1 — W138.1 funnel measured: ~8 games/wk is FADE filled games, loss is sent-to-filled (market); no flag; GG-2031, GG-2032) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203T0500Z_W138_1.md` for full session detail.
+**Last reviewed:** 2026-12-04T01:35:00Z (B-153 — W139.4: botanical drill-down tree of the whole bot at the bottom of /visual (129 cells, 10 roots, 7 layers); merged #673, +5 MB RSS) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204T0135Z_W139_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
