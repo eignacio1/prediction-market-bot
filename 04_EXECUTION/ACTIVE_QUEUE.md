@@ -225,16 +225,11 @@ END OF BLOCK W139.3
 
 ## Needs your decision
 
-> **New 12-02 (SW-10), your call, none urgent tonight:**
-> 1. **ESPN blocked the box (GG-2033).** Another ESPN address still answers. Switching to it would route around their block, and the
->    permission system refused it twice. My view: don't. It risks a wider ban, and 139.1 restores NBA tip times without it. Box scores
->    and NFL injury / in-play data need a permitted source or your OK.
-> 2. **Leaf map v1 vs v2 (GG-2010).** Moneyline leaves the frozen map never saw stay unrouted until LEAF-MAP-FWD finishes, or a v2 map
->    replaces v1 now. 139.2 brings you a one-paragraph brief.
-> 3. **NFL per-leaf withholding (W138.1).** Turning it off adds NFL orders (63 in four weeks today) but changes H-EXEC-4's population:
->    after Look 2 (12-08), or now.
-> 4. **Pot-of-gold weekly flag (W138.3).** Built and measured (~400 MB); switching it on is an evidence_weekly reinstall you approve
->    by name, after the box is GREEN.
+> **Decided 12-03 16:33 PT** (operator: "proceed w recommendations for these operator decisions"; DECISION_LOG SW-10 D1-D4):
+> 1. ESPN (GG-2033): no routing around the block; tips from a vendored schedule (W139.1); other ESPN consumers get permitted sources or GGs.
+> 2. Leaf map (GG-2010): v1 stays frozen until LEAF-MAP-FWD's judged n; v2 is a pre-registered shadow challenger after W139.2's brief.
+> 3. NFL per-leaf withholding: stays on until Look 2 (12-08 10:00Z), switched off in the first wave after.
+> 4. Pot-of-gold weekly: `evidence_weekly_install` with PM_POT_OF_GOLD_ARM=1, approved; filed by the window once the budget is GREEN.
 
 > **APPROVED BY NAME 2026-11-25 20:42 PT (approval stands, 0 of 5 installed; 12-01 GREEN read failed on two new peaks, W137.4 fixes them):** `props_arm_orders_install` · `nhl_inplay_install` · `data_offload_install` (accepts MoneyPuck's terms) · `archive_dense_install` · `mlb_board_install` (must run by 2027-03-18).
 > **W131.1 STOPPED at the pre-check, 2026-11-26 04:52Z (GG-2014):** box free memory 39 MB (< 250 MB floor), 20 OOM kills / 24 h, SURFACE BUDGET RED (two silent NBA combo arms). Result stems `20261126T0452Z_box_memory_read`, `20261126T0452Z_budget_read`, `20261126T0501Z_silent_arms_read`. Next: a box memory/overlap fix wave, then re-run the pre-check and the five installs. Nothing to decide from the operator.
