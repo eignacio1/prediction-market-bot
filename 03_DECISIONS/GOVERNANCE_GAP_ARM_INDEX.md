@@ -2,7 +2,7 @@
 
 Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 349 of 372 are auto and unreviewed.
 
-**Counts:** Core=251 (151 OPEN), MLB=54 (20 OPEN), NBA=45 (23 OPEN), NHL=22 (11 OPEN) — 372 live gaps.
+**Counts:** Core=251 (149 OPEN), MLB=54 (20 OPEN), NBA=45 (23 OPEN), NHL=22 (11 OPEN) — 372 live gaps.
 
 ## Core (251)
 
@@ -254,9 +254,9 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2024 — OPEN · LOW _(auto)_: d6_trace_read still resolves fills with budget-capped per-order GETs (pattern sweep of the W134.3 layer-7 fix)
 - GG-2032 — OPEN · LOW _(auto)_: The ride-board demo book's caps are the old real-money values, kept "unchanged", with no derivation of their o
 - GG-2034 — OPEN · LOW _(auto)_: The whole-file-read detector cannot see a reader whose path is a parameter (W139.3)
-- GG-2035 — OPEN · HIGH _(auto)_: EXP-047-C2 / S / PAM5 died on a truncated `box.json`: three crons rewrite it non-atomically and the :39 run re
+- GG-2035 — RESOLVED · HIGH _(auto)_: EXP-047-C2 / S / PAM5 died on a truncated `box.json`: three crons rewrite it non-atomically and the :39 run re
 - GG-2037 — OPEN · MEDIUM _(auto)_: NFL paths that need ESPN fail from 12-04 01:15Z (first game since the block): injury snapshot, in-play pricer,
-- GG-2041 — OPEN · LOW _(auto)_: EXP-047-PAM5 has no silent-arm probe (W139.1)
+- GG-2041 — RESOLVED · LOW _(auto)_: EXP-047-PAM5 has no silent-arm probe (W139.1)
 
 ## MLB (54)
 
