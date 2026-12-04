@@ -344,3 +344,12 @@ def test_players_append_fills_a_game_the_scoreboard_holds_only_as_scheduled(tmp_
     rep = AP.run_sync(NOW, season=2027, raw=raw, client=c, cache_root=tmp_path / "cache", since=date(2026, 12, 2))
     assert rep["players"]["added"] == ["apisports:900"]
     assert N.load_season(2027, raw)["games"]["555"]["completed"] is False        # the ESPN record is not rewritten
+
+
+def test_known_spelling_aliases():
+    idx = AP.NameIndex()
+    for team, n in [("MIL", "Jaime Jaquez Jr."), ("DET", "Ronald Holland II"), ("DET", "Elijah Harkless")]:
+        idx.add_display(team, n)
+    assert idx.display_for("MIL", "Jamie Jr. Jaquez") == "Jaime Jaquez Jr."
+    assert idx.display_for("DET", "Ron II Holland") == "Ronald Holland II"
+    assert idx.display_for("DET", "EJ Harkless") == "Elijah Harkless"
