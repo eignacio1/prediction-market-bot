@@ -1531,3 +1531,4 @@
 | 2026-12-04T06:36:21Z | W140.2 | CLOSED — W140.2: NBA box-score drift measured (13 games missed, 266 of 308 rotation players stale by 1 game); no permitted box-score source exists, registered and stopped; schedule refresh path built; PAM5 silent-arm probe live. (commit `6acb050`) |
 | 2026-12-04T06:39:36Z | W140.1 | CLOSED — W140.1: NFL resolver on Kalshi settlement, injury snapshot on nflverse with own-clock stamp, in-play pricer logs BLIND and registry live; proof read from the box: identical on 100% (commit `33900ac`) |
 | 2026-12-04T06:47:31Z | W140.4 | CLOSED — merge confirmed, HEAD (ea02270) is ancestor of origin/main — PR #680 merged (ea02270): param-path whole-read detector, 2 ledger readers streamed, recurring 94 -> 61; not deployed, box not read |
+| 2026-12-04T07:08:45Z | W141.3 | W141.3 D5(b) NBA: rest/travel/density split S6 in nba_depth.py, kept:false. PURPOSE: DEPTH D5(b) NBA applied count |
