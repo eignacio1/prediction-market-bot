@@ -316,9 +316,9 @@ END OF BLOCK W141.6
 
 ## Needs your decision
 
-> **New 12-03 23:30 PT, your call:** NBA box scores (GG-2036). No permitted source exists while ESPN blocks the box; 13 games
-> are missing and 266 of 308 rotation players are a game stale in the props engine. The only option, sportsdataverse, republishes
-> ESPN's data on GitHub (2 days behind). Using it is a D1 question: you accepted an ESPN-derived feed for the schedule. Say yes or no.
+> **Decided 12-03 23:01 PT (D5):** NBA box scores from API-NBA (API-Sports) on its free plan. **One thing only you can do:** create the
+> free account at api-sports.io (about 2 minutes) and keep the key handy. A terminal block asks you to paste it into the terminal
+> prompt, never the chat, and puts it on the box. The window writes that block (B-160) for the next wave.
 
 > **Decided 12-03 16:33 PT** (operator: "proceed w recommendations for these operator decisions"; DECISION_LOG SW-10 D1-D4):
 > 1. ESPN (GG-2033): no routing around the block; tips from a vendored schedule (W139.1); other ESPN consumers get permitted sources or GGs.

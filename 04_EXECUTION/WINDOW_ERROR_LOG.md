@@ -435,3 +435,11 @@ header counts pillar blocks vs plumbing. Fewer than three pillar blocks in a fou
 **What:** ran `git stash` (unscoped) to clear a dirty tree before a check; CLAUDE.md Step 0 forbids it. `refs/stash` is shared across worktrees.
 **Impact:** none — popped at once; the stash held only this session's two files; the older stash was untouched.
 **Rule:** never stash; commit path-scoped or leave the tree dirty. Also: the session claim failed (GG-419) because a cherry-picked commit was already on HEAD; claim before committing, or from a clean main worktree.
+
+### W82 — 2026-12-03 23:00 PT · SW-10 · relayed W140.2's "no permitted NBA box-score source" as fact
+
+**What:** W140.2 searched only ESPN mirrors and concluded no permitted source exists. The window passed that to the operator as a yes/no
+on sportsdataverse without checking. A ten-minute search found API-NBA (API-Sports, free account) and the NBA's own stats feed; the
+operator caught it ("What is ESPN the only source for NBA box scores? Be fucking real"). **Pattern:** VERIFICATION, the same as W72: a
+terminal's conclusion relayed as fact. **Rule:** before a "no source / not possible / only option" finding reaches the operator, the
+window runs its own search for alternatives and states what it checked.
