@@ -343,6 +343,18 @@ def picks() -> dict:
     return {"ok": True, "today": today, "yesterday": prev}
 
 
+def tree_data() -> dict:
+    """W139.4 (B-153): the botanical tree at the bottom of /visual (roots = data sources, trunk = the seven D6 layers, limbs = sports,
+    branches = families, twigs = bands, leaves = cells, fruit = cells that win). Built from the registry and the newest small box-result
+    files only (scripts/visual_tree_data.py); never a ledger. A failure says so on the page instead of drawing a wrong tree."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    try:
+        import visual_tree_data
+        return visual_tree_data.tree_data(ROOT)
+    except Exception as e:  # the page must still build
+        return {"error": f"{e.__class__.__name__}: {str(e)[:200]}"}
+
+
 def wave_chip() -> str:
     import re
     q = (ROOT / "04_EXECUTION" / "ACTIVE_QUEUE.md").read_text()
@@ -364,6 +376,7 @@ def render() -> tuple[str, str]:
 
     script = ((SRC / "script.js").read_text().replace("__CELLS__", js(cells())).replace("__RUNTIME__", js(runtime())).replace("__LIVE__", js(runtime_live()))
               .replace("__WINERR__", js(window_errors())).replace("__GAGENT__", js(gg_agent())).replace("__GOV__", js(governance())).replace("__MUSEWEB__", js(muse_web())).replace("__BACKLOG__", js(backlog())).replace("__PICKS__", js(picks())).replace("__CALAGE__", js(calendar_age())).replace("__EDGEMAP__", js(edge_map())).replace("__HYP__", js(hypotheses())))
+    script += "\n" + (SRC / "tree.js").read_text().replace("__TREE__", js(tree_data()))
     html = (SRC / "head.html").read_text() + body + "\n<script>\n" + script + "\n</script>\n</body>\n</html>\n"
     return html, sha
 

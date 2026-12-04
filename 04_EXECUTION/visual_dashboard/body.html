@@ -43,6 +43,7 @@
     <div class="lbl">Action</div>
     <a class="nv" href="#desk"><span class="ic">✦</span>Your desk<span class="ct" id="nvDesk"></span></a>
     <a class="nv" href="#rules"><span class="ic">⛒</span>Standing rules</a>
+    <a class="nv" href="#tree"><span class="ic">❦</span>The tree</a>
   </div>
 </nav>
 
@@ -623,6 +624,31 @@
   </div>
 </section>
 
+
+<!-- ============================================================ THE TREE (W139.4) -->
+<section id="tree">
+  <div class="sechead"><h2>The tree</h2><span class="num" id="trHead"></span></div>
+  <p class="lede">The whole bot as one living thing. <strong>Roots</strong> are data sources, the <strong>trunk</strong> is the seven layers a cell must pass,
+    <strong>limbs</strong> are sports, <strong>branches</strong> are families, <strong>twigs</strong> are bands, <strong>leaves</strong> are cells.
+    Sap moves only where rows are being written. <strong>Green appears only on fruit, and fruit is a cell that wins.</strong> Tap anything to go in; tap empty space to pull back.</p>
+  <div id="trProblems" class="tr-problems"></div>
+  <div class="tr-bar">
+    <nav id="trCrumb" class="tr-crumb" aria-label="Tree breadcrumb"></nav>
+    <span class="tr-tools">
+      <span class="tr-find"><input id="trSearch" type="search" placeholder="Find a cell: NBA_SPREAD T2" autocomplete="off" aria-label="Find a cell"><div id="trHits" class="tr-hits"></div></span>
+      <button class="btn sm" id="trBack" type="button">Pull back</button>
+      <button class="btn sm" id="trZoomIn" type="button" aria-label="Zoom in">+</button>
+      <button class="btn sm" id="trZoomOut" type="button" aria-label="Zoom out">&minus;</button>
+      <button class="btn sm" id="trReset" type="button">Reset</button>
+    </span>
+  </div>
+  <div class="tr-stage" id="trStage">
+    <div class="tr-svgwrap"><svg id="trSvg" class="tr-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The bot drawn as a tree"></svg></div>
+    <aside id="trCard" class="tr-card" hidden></aside>
+  </div>
+  <div id="trLegend" class="tr-legend"></div>
+  <div id="trSrc" class="tr-srcs"></div>
+</section>
   </div>
   <footer>
     <b style="color:var(--ink-2)">Visual Dashboard</b> — built at <span class="mono">origin/main __SHA__</span>, __DATE__,

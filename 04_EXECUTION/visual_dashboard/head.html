@@ -573,4 +573,104 @@ footer{border-top:1px solid var(--hair); padding:22px 30px 40px; color:var(--ink
 .mw-opencard>summary h3::before{content:'▸ ';color:var(--ink-3)}
 .mw-opencard[open]>summary h3::before{content:'▾ '}
 .mw-opencard[open]>summary{margin-bottom:10px}
+
+/* ---------- THE TREE (W139.4) — green appears here only on fruit (operator 10-19: "I want green to mean it wins") ---------- */
+#tree{--bark:#8b6b4e; --bark-d:#6a503a; --sap:#9fd3ff; --soil:var(--surface-2);
+  --st-active:var(--s1); --st-logging:var(--seq-250); --st-blocked:var(--serious); --st-dark:var(--ink-3); --st-bud:var(--ink-3);
+  --a-ride:#8e7cc3; --a-fade:#e0779d; --a-modelfade:#b8527f; --a-momentum:#4fb3d9; --a-nobet:#898781; --a-pot:#d9b84a}
+.tr-problems{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px}
+.tr-problems .tp{font-size:11.5px; border:1px solid var(--warn); border-radius:12px; padding:2px 9px; background:color-mix(in srgb,var(--warn) 9%,transparent); color:var(--ink-2); cursor:default}
+.tr-problems .tp.cut{border-color:var(--crit); background:color-mix(in srgb,var(--crit) 9%,transparent)}
+.tr-problems .tp.fine{border-color:var(--hair); background:var(--surface-2)}
+.tr-bar{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+.tr-crumb{font-size:12.5px; color:var(--ink-2)}
+.tr-crumb a{cursor:pointer; text-decoration:none; border-bottom:1px dotted var(--ink-3)}
+.tr-crumb a:hover{color:var(--ink)}
+.tr-crumb .sep{margin:0 6px; color:var(--ink-3)}
+.tr-crumb b{color:var(--ink); font-weight:600}
+.tr-tools{display:flex; gap:6px; align-items:center; flex-wrap:wrap}
+.tr-find{position:relative}
+.tr-find input{font:inherit; font-size:12.5px; width:220px; padding:4px 9px; border:1px solid var(--hair); border-radius:var(--r-sm); background:var(--surface); color:var(--ink)}
+.tr-hits{position:absolute; top:100%; left:0; right:0; z-index:5; background:var(--surface); border:1px solid var(--hair); border-radius:var(--r-sm); box-shadow:var(--shadow); display:none; max-height:260px; overflow:auto}
+.tr-hits.on{display:block}
+.tr-hits div{padding:5px 9px; font-size:12px; cursor:pointer; font-family:var(--mono)}
+.tr-hits div:hover{background:var(--surface-2)}
+.tr-stage{position:relative; border:1px solid var(--hair); border-radius:var(--r); background:var(--surface); box-shadow:var(--shadow); overflow:hidden}
+.tr-svgwrap{position:relative; width:100%; padding-bottom:62.5%}
+.tr-svg{position:absolute; left:0; top:0; width:100%; height:100%; display:block; cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none}
+.tr-svg.drag{cursor:grabbing}
+.tr-svg [data-k]{cursor:pointer}
+.tr-svg .tr-bg{fill:transparent}
+.tr-svg .soil{fill:var(--soil)}
+.tr-svg .ground{stroke:var(--axis); stroke-width:2; fill:none}
+.tr-svg .bark{fill:var(--bark); stroke:var(--bark-d); stroke-width:1; stroke-linejoin:round}
+.tr-svg .bark.thin{opacity:.5}
+.tr-svg .ring{fill:none; stroke:var(--bark-d); stroke-width:1.5; opacity:.6}
+.tr-svg .band{fill:var(--sap)}
+.tr-svg .sap{fill:none; stroke:var(--sap); stroke-width:2.4; stroke-linecap:round; stroke-dasharray:1 15; pointer-events:none; animation:trSap 1.5s linear infinite}
+.tr-svg .sap.slow{animation-duration:2.6s}
+@keyframes trSap{to{stroke-dashoffset:-16}}
+.tr-svg .lf path.bl{stroke:var(--plane); stroke-width:.8}
+.tr-svg .lf path.vein{fill:none; stroke:var(--plane); stroke-width:.9; opacity:.55}
+.tr-svg .lf{transition:transform .75s cubic-bezier(.4,0,.2,1), opacity .4s}
+.tr-svg .lf .in{transition:transform .75s cubic-bezier(.4,0,.2,1)}
+.tr-svg .st-active .bl{fill:var(--st-active)}
+.tr-svg .st-logging .bl{fill:var(--st-logging)}
+.tr-svg .st-blocked .bl{fill:var(--st-blocked)}
+.tr-svg .st-dark .bl{fill:var(--st-dark); opacity:.7}
+.tr-svg .st-bud .bud{fill:none; stroke:var(--st-bud); stroke-width:1.6}
+.tr-svg .lf.silent{opacity:.42}
+.tr-svg .lf.silent .bl, .tr-svg .lf.degraded .bl{stroke:var(--warn); stroke-width:1.6}
+.tr-svg .fruit{fill:var(--good); stroke:var(--plane); stroke-width:1.2}
+.tr-svg .sel .bl, .tr-svg .sel .bud{stroke:var(--ink); stroke-width:2}
+.tr-svg .hit .bl, .tr-svg .hit .bud{stroke:var(--ink); stroke-width:2.2}
+.tr-svg .tw{fill:none; stroke:var(--bark); stroke-linecap:round; opacity:0; transition:opacity .5s; pointer-events:none}
+.tr-svg .tw.on{opacity:.9}
+.tr-svg .rl{opacity:0; transition:opacity .5s; pointer-events:none}
+.tr-svg .rl.on{opacity:1}
+.tr-svg .rl circle{stroke:var(--plane); stroke-width:.5}
+.tr-svg .t{font-family:var(--sans); fill:var(--ink); paint-order:stroke; stroke:var(--surface); stroke-width:4px; stroke-linejoin:round; pointer-events:none}
+.tr-svg .t.sub{fill:var(--ink-2); font-size:12px}
+.tr-svg .lbl-limb{font-size:34px; font-weight:600}
+.tr-svg .lbl-branch, .tr-svg .lbl-band{opacity:0; transition:opacity .4s}
+.tr-svg .lbl-branch{font-size:17px}
+.tr-svg .lbl-band{font-size:12px}
+.tr-svg.lv-limb .lbl-branch.show, .tr-svg.lv-branch .lbl-branch.show, .tr-svg.lv-cell .lbl-branch.show{opacity:1}
+.tr-svg .lbl-band.on{opacity:1}
+.tr-svg .lbl-ring{opacity:0; transition:opacity .4s; font-size:15px}
+.tr-svg.lv-trunk .lbl-ring{opacity:1}
+.tr-svg.dim [data-hot="0"]{opacity:.16}
+.tr-svg [data-hot]{transition:opacity .45s}
+.tr-svg .rt-cut{fill:none; stroke:var(--crit); stroke-width:3.5; stroke-linecap:round}
+.tr-svg .rt-sever{fill:var(--bark); opacity:.28; stroke:var(--bark-d); stroke-dasharray:4 5}
+.tr-card{position:absolute; top:10px; right:10px; width:318px; max-height:calc(100% - 20px); overflow:auto; background:color-mix(in srgb,var(--surface) 96%,transparent);
+  border:1px solid var(--hair); border-radius:var(--r); box-shadow:var(--shadow); padding:13px 15px; font-size:12.5px; color:var(--ink-2)}
+.tr-card[hidden]{display:none}
+.tr-card h3{font-size:15px; color:var(--ink); margin:0 0 2px; word-break:break-word}
+.tr-card h4{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); margin:12px 0 4px; font-weight:600}
+.tr-card .sub{font-size:11.5px; color:var(--ink-3); margin-bottom:6px}
+.tr-card .cl{position:absolute; top:6px; right:8px; cursor:pointer; color:var(--ink-3); font-size:16px; line-height:1; background:none; border:0}
+.tr-card .kv{display:grid; grid-template-columns:auto 1fr; gap:2px 10px}
+.tr-card .kv dt{color:var(--ink-3)} .tr-card .kv dd{margin:0; color:var(--ink); min-width:0; word-break:break-word}
+.tr-card dl{margin:0}
+.tr-card .src{font-family:var(--mono); font-size:10.5px; color:var(--ink-3)}
+.tr-card .pill{display:inline-block; font-size:11px; border:1px solid var(--hair); border-radius:10px; padding:0 7px; margin:0 4px 3px 0; color:var(--ink-2); background:var(--surface-2)}
+.tr-card .pill.warn{border-color:var(--warn)} .tr-card .pill.bad{border-color:var(--crit)}
+.tr-card .pill .dot{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:0}
+.tr-card .lay{display:flex; gap:3px; margin:3px 0 2px}
+.tr-card .lay i{flex:1; height:16px; border-radius:3px; background:var(--surface-3); position:relative; font-style:normal; font-size:9.5px; text-align:center; line-height:16px; color:var(--ink-3)}
+.tr-card .lay i.p{background:var(--st-logging); color:#0b0b0b}
+.tr-card .lay i.x{background:var(--serious); color:#0b0b0b}
+.tr-card table{width:100%; border-collapse:collapse; font-size:11.5px}
+.tr-card td, .tr-card th{padding:2px 4px; text-align:left; border-bottom:1px solid var(--hair-2); font-weight:400}
+.tr-card th{color:var(--ink-3)}
+.tr-card a.go{cursor:pointer; border-bottom:1px dotted var(--ink-3); color:var(--ink)}
+.tr-card .bar{height:7px; background:var(--surface-3); border-radius:4px; overflow:hidden; margin:2px 0 4px}
+.tr-card .bar i{display:block; height:100%; background:var(--st-logging)}
+.tr-legend{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:12px; font-size:12px; color:var(--ink-2)}
+.tr-legend span{display:inline-flex; align-items:center; gap:6px}
+.tr-legend svg{width:22px; height:14px; overflow:visible}
+.tr-srcs{margin-top:8px; font-family:var(--mono); font-size:10.5px; color:var(--ink-3); line-height:1.6}
+@media (max-width:900px){ .tr-card{position:static; width:auto; max-height:none; margin:8px; } .tr-find input{width:150px} }
+@media (prefers-reduced-motion: reduce){ .tr-svg .sap{animation:none; stroke-dasharray:none; opacity:.55} .tr-svg .lf, .tr-svg .lf .in{transition:none} }
 </style>
