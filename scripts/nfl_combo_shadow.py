@@ -331,7 +331,7 @@ def main(argv=None) -> int:
     sched = load_schedule(a.schedule)
     lines_override = None
     if "spread_line" not in sched.columns or "total_line" not in sched.columns:     # GG-2045: the box schedule has no closing lines
-        mk = json.load(open(a.ladders)) if a.ladders else {s_: fetch_series_markets(s_) for s_ in LADDER_SERIES}
+        mk = json.load(open(a.ladders)) if a.ladders else {s_: fetch_series_markets(s_) for s_ in LADDER_SERIES}  # ledger-read-ok: offline-replay fixture of a few hundred market dicts, not a ledger
         lines_override = ladder_lines(mk)
     slate = Slate(sched, lines_override=lines_override)
     seen: dict = {}
