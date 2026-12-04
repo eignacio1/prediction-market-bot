@@ -75,3 +75,11 @@ Orders, sizing, `PM_LEAF_MAP_VERSION`, factor filters as splits, model changes, 
   corpus needs the box-pulled rows from that run; that is not on this machine.
 - **Memory (measured, Python heap, `_cand_ev` load):** +0.85 MB heap (peak 1.07 MB), +1.7 MB max RSS delta, per process that loads candidates.
 - **Box deploy time** (forward starts after it) is recorded in the W141.2 handoff.
+
+## Erratum 1 (appended 2026-12-04, W141.2; the rule and the artifact are unchanged)
+Box `candidate_arms_read` 20261204T1507Z: NBA 406 rows all NO_BET; **NHL 194 rows, 9 logged `RIDE`**. A row with no `band` skips the leaf map
+(`router.route` falls to the legacy ride / fade / pot tables) and the candidate logger recorded that tree as the arm. `router_v2` / `nhl_v2` carry the
+same artifact (894 NHL RIDE of 4287); not changed here. For this challenger the arm is the MAP's arm only. Fix (this PR): a row the map did not
+decide logs `arm: NO_BET`, `leaf_id: null`, `reason: map_not_applied_no_band:...`. **Scoring rule:** a row counts toward any leaf or arm-table test only if its
+`leaf_challenger_w141.leaf_id` is non-null; rows logged before the fix deploys (identified by `arm: RIDE` with `leaf_id: null`) are excluded.
+NFL had no challenger rows in that 72-hour window (its rows predate the deploy or none ran); not yet seen.
