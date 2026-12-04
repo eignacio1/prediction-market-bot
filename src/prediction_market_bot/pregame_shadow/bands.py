@@ -16,3 +16,12 @@ def band_for_horizon(hours_to_start: float) -> Optional[str]:
         if lo <= hours_to_start < hi:
             return band
     return None
+
+
+def row_band(row: dict) -> Optional[str]:
+    """Band of a combo shadow row. New rows carry ``band`` (W142.1 NFL, W143.2 NBA); history written before the tag is derived on read from
+    ``minutes_to_tip`` with the same windows, so no existing ledger row is rewritten (append-only)."""
+    if "band" in row:
+        return row["band"]
+    m = row.get("minutes_to_tip")
+    return band_for_horizon(float(m) / 60.0) if m is not None else None

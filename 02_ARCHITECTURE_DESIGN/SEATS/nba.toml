@@ -409,7 +409,7 @@ evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
 [[cell]]
 market = "nba_same_game_combo"
 band = "T3"
-status = "not_implemented"
-serving_model = "none"
+status = "shadow"
+serving_model = "scripts/nba_combo_shadow.py (NBA engine joint draws, hourly :41; rows carry band from W143.2, history banded on read)"
 factors = []
-evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
+evidence = "12_EXPLORATORY/pot_of_gold/COMBO_PREREG_BANDS.md"
