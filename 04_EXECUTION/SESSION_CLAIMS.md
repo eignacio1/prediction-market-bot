@@ -1565,3 +1565,5 @@
 | 2026-12-04T18:14:46Z | W142.1 | CLOSED — merge confirmed, HEAD (702328f) is ancestor of origin/main — NFL passing-yards T1 SHADOW; combo T1/T2/T3 pre-registered, GG-2045 fixed in code, cells await nfl_combo_shadow_install |
 | 2026-12-04T18:14:51Z | W142.6 | CLOSED — W142.6: NFL T5 in-play on API-Sports scoreboard merged (#701), flag-gated, 56/100 calls Sunday; T4 no fit; no rows yet (commit `a08922e`) |
 | 2026-12-04T18:15:39Z | W142.6 | CLOSED — merge confirmed, HEAD (0a8430c) is ancestor of origin/main — NFL T5 in-play on API-Sports scoreboard merged (#701), flag-gated; no rows until 12-06 flip |
+| 2026-12-04T18:14:11Z | W142.3 | CLOSED — W142.3: dated point-in-time NFL matchup book (84 weeks, 2022-2026 wk 12) built off the box in the weekly nfl_event_store workflow and read ONLY by the v3 challenger; live book, filter_supply and router untouched; 12-06 slate replay weeks_missing 3 -> 0 (commit `3c58340`) |
+| 2026-12-04T18:16:25Z | W142.3 | CLOSED — merge confirmed, HEAD (edf5a3b) is ancestor of origin/main — dated NFL matchup book v3 merged (#700 3c58340); live book untouched |

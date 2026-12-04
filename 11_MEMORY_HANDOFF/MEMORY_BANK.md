@@ -16,7 +16,11 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
+<<<<<<< HEAD
 **Last reviewed:** 2026-12-04T18:15:00Z (W142.6 — W142.6: NFL T5 in-play on API-Sports scoreboard merged (#701), flag-gated, 56/100 calls Sunday; T4 no fit; no rows yet) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_1815_W142_6_CLOSE.md` for full session detail.
+=======
+**Last reviewed:** 2026-12-04T17:30:00Z (W142.3 — W142.3: dated point-in-time NFL matchup book (84 weeks, 2022-2026 wk 12) built off the box in the weekly nfl_event_store workflow and read ONLY by the v3 challenger; live book, filter_supply and router untouched; 12-06 slate replay weeks_missing 3 -> 0) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W142_3.md` for full session detail.
+>>>>>>> 2d8f1e9 (Session close: W142.3 — decision, digest, handoff, generated nav lines)
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.

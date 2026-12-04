@@ -42,3 +42,13 @@ We now have a legal, free source for NBA box scores (API-Sports) wired in and te
 - It is merged and on the server but switched off. Nothing logs and no money is involved.
 - Open question for Sunday: nobody has seen the feed's clock during a live game, so the window will read the first games and then turn the prices on.
 - Pillar: BREADTH (NFL last-quarter cells). Zero cells logging yet; they count once the switch is flipped.
+# Operator digest — W142.3 (2026-12-04)
+
+**Pillar moved:** DEPTH (NFL matchup input is current for the new challenger model).
+- The NFL challenger model was reading matchup data that stopped at 11-10, three weeks stale for Sunday. It now reads a separate, dated book that runs through week 12. Replay on Sunday's 12-game slate ran clean.
+- Your live NFL book and the router were not touched, so Monday's 12-08 look is not contaminated.
+- One surprise: the data provider quietly re-scored old seasons after 11-10, so a rebuild doesn't match the old snapshot exactly. The shift is small (about 15% of normal spread).
+- Challenger is still switched off. Turning it on is your call, and it needs a deploy.
+- **Your call after 12-08 10:00Z:** switch the live NFL book to the new one. It restarts NFL's per-leaf record, so it isn't free.
+- Not proven until a live game: the box run, and the new weekly build step (first real run 12-08).
+No real money touched.

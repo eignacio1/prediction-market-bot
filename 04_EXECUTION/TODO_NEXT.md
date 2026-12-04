@@ -11,7 +11,11 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
+<<<<<<< HEAD
 **Last reviewed:** 2026-12-04T18:15:00Z (W142.6 — W142.6: NFL T5 in-play on API-Sports scoreboard merged (#701), flag-gated, 56/100 calls Sunday; T4 no fit; no rows yet) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_1815_W142_6_CLOSE.md` for full session detail.
+=======
+**Last reviewed:** 2026-12-04T17:30:00Z (W142.3 — W142.3: dated point-in-time NFL matchup book (84 weeks, 2022-2026 wk 12) built off the box in the weekly nfl_event_store workflow and read ONLY by the v3 challenger; live book, filter_supply and router untouched; 12-06 slate replay weeks_missing 3 -> 0) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W142_3.md` for full session detail.
+>>>>>>> 2d8f1e9 (Session close: W142.3 — decision, digest, handoff, generated nav lines)
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
@@ -1114,3 +1118,5 @@ T-453 added `CellKillSwitchState`/`resolve_kill_switch_state()`/`halt_cell()` to
 - T-681 — GG-477 remedy 2: apply `scripts/ops/gg477_cron_stagger.py` on the VPS (dry-run, then `APPLY=1`; backs up crontab). Blocked on ssh-write permission (classifier denied remote writes 2026-10-05). Swap (remedy 1) already applied. After the next clean 01:30 UTC window (`journalctl -k --since 01:25 --until 01:40 | grep -ci oom` = 0), mark GG-477 RESOLVED.
 
 - T-732 (open, W59.3 follow-up): Live Terminal Feeds & Health should render an explicit "SHADOW NBA ledgers: no data - awaiting" row when `freshness.nba_shadow.last_ts` is absent (JS currently hides it). Edit `web_dashboard.py` `_html` and `Live Terminal.html` identically. Also: remove `EXP-038 NBA PRESEASON` cron block after 2026-10-20; run `scripts/w59_3_nba_flip_check.py` on 10-21.
+
+- W142.3 follow-up (operator decision, not before 12-08 10:00Z Look 2): switch the live NFL book (`NflProviders` / `filter_supply.nfl_adapter`) to `data/nfl/matchup_book_v3`; it starts a new NFL epoch for per-leaf reads. Also: workflow step first runs 12-08 09:43Z (or dispatch); check it commits week 13. GG-2044 closes when the live book is switched.

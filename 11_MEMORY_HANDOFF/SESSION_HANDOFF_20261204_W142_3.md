@@ -2,7 +2,7 @@
 task_id: W142.3
 tier: STANDARD
 timestamp: 2026-12-04T17:30:00Z
-commit: see PR
+commit: 3c58340
 one_line_summary: W142.3: dated point-in-time NFL matchup book (84 weeks, 2022-2026 wk 12) built off the box in the weekly nfl_event_store workflow and read ONLY by the v3 challenger; live book, filter_supply and router untouched; 12-06 slate replay weeks_missing 3 -> 0
 gg_touched: GG-2044
 adr_touched: none
