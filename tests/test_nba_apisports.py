@@ -324,3 +324,13 @@ def test_name_resolution_initials_reversed_and_ambiguous():
     assert idx.display_for("CLE", "J. Allen") == "J. Allen"                  # two Allens on the team: not guessed
     assert idx.id_for("B. Burries", 99, "MIL") == "1" and idx.id_for("J. Allen", 98, "CLE") == "ap:98"
     assert idx.display_for("MIL", "Someone New") == "Someone New"
+
+
+def test_name_resolution_hyphen_dropped_and_v_initial_not_a_suffix():
+    idx = AP.NameIndex()
+    for team, n in [("TOR", "Trayce Jackson-Davis"), ("PHI", "VJ Edgecombe"), ("MEM", "Olivier-Maxence Prosper")]:
+        idx.add_display(team, n)
+    assert idx.display_for("TOR", "Trayce JacksonDavis") == "Trayce Jackson-Davis"
+    assert idx.display_for("PHI", "V. Edgecombe") == "VJ Edgecombe"
+    assert idx.display_for("MEM", "OlivierMaxence Prosper") == "Olivier-Maxence Prosper"
+    assert AP.norm_name("Gary Trent Jr.") == "gary trent" and AP.norm_name("Larry Nance III") == "larry nance"

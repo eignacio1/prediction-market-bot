@@ -175,7 +175,7 @@ def norm_name(s: str) -> str:
     s = unicodedata.normalize("NFKD", s or "")
     s = "".join(c for c in s if not unicodedata.combining(c)).lower().replace("-", " ")
     s = re.sub(r"[^a-z0-9 ]", "", s)
-    toks = [t for t in s.split() if t not in _SUFFIX]
+    toks = [t for i, t in enumerate(s.split()) if i == 0 or t not in _SUFFIX]      # a suffix is never the first token ("V. Edgecombe")
     k = " ".join(toks)
     return NAME_ALIASES.get(k, k)
 
@@ -265,6 +265,10 @@ class NameIndex:
             return self.display[(team, n)]
         toks = sorted(n.split())
         same = [d for k, d in self._by_team.get(team, []) if sorted(k.split()) == toks]
+        if len(same) == 1:
+            return same[0]
+        compact = n.replace(" ", "")                           # API drops hyphens: "Jackson-Davis" -> "JacksonDavis"
+        same = [d for k, d in self._by_team.get(team, []) if k.replace(" ", "") == compact]
         if len(same) == 1:
             return same[0]
         t = n.split()
