@@ -5433,3 +5433,14 @@ SW-10, 2026-12-04 18:50Z. data_offload_install, archive_dense_install and mlb_bo
 (results/20261204T1849*, 1850*, 1851*). The existing growth alone (+0.50 %/day) projects 89% in 30 days, so any install fails until the
 existing growth is cut. Needed: which directories grow (logs, ledgers, raw caches, crontab backups), rotation / compaction / offload of
 the biggest, without losing an append-only ledger row. mlb_board_install must run by 2027-03-18.
+
+### GG-2050 — nhl_inplay_shadow probe reads pass_log.jsonl, so it can never go SILENT; RUNTIME_REGISTRY still says the NHL in-play cron is "paused"
+
+**Status:** OPEN · **Severity:** MEDIUM (a silent arm that cannot alarm)
+
+Found W143.3, 2026-12-04. `silent_arms.py` probe `nhl_inplay_shadow` takes the last timestamp over `dir_files(inplay, "*.jsonl")`, which includes
+`pass_log.jsonl`. The runner writes a pass_log line on every pass, idle passes included, so the probe is satisfied whenever the cron runs, even if no
+priced row is ever written. The NFL probe already excludes it (its comment says why). Fix: glob `*_T4NHL-ARITH.jsonl` only (the new T5 probe reads `*_T5.jsonl`
+only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the night of the first puck). Second item: the
+`cron|*/2 17-23,0-6 * * *|scripts/nhl_inplay_shadow.py` entry in RUNTIME_REGISTRY.toml still carries `status = "paused"` although the install ran 2026-12-04T18:49Z
+(results/20261204T184836Z_nhl_inplay_install.md); the NFL entry had the same stale line (W140.1).

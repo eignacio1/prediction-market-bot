@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 356 of 379 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 357 of 380 are auto and unreviewed.
 
-**Counts:** Core=256 (154 OPEN), MLB=54 (20 OPEN), NBA=47 (24 OPEN), NHL=22 (11 OPEN) — 379 live gaps.
+**Counts:** Core=256 (154 OPEN), MLB=54 (20 OPEN), NBA=47 (24 OPEN), NHL=23 (12 OPEN) — 380 live gaps.
 
 ## Core (256)
 
@@ -370,7 +370,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2046 — OPEN · HIGH _(auto)_: NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provi
 - GG-2042 — RESOLVED · LOW _(auto)_: NBA combo RFQ demo execution (W130.3) silent since 12-03 18:29Z, while the combo shadow writes (SW-10 GREEN re
 
-## NHL (22)
+## NHL (23)
 
 - GG-403 — PARTIALLY RESOLVED · MEDIUM _(auto)_: NHL Kalshi OT/SO settlement treatment and TEAM_ALIASES unverified
 - GG-405 — OPEN · LOW _(auto)_: NHL shadow: T1 abstentions uninvestigated, T3 cron-window coverage and 2026 schedule match unverified, travel 
@@ -394,3 +394,4 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1936 — OPEN · MEDIUM _(auto)_: No free NBA / NHL closing-line history to give router v2 a long-history prior (W116.1)
 - GG-2026 — OPEN · LOW _(auto)_: NHL PIT archetypes are fit on one season (2025-26) and lack rush / cycle, zone starts, PP / PK time and xG: re
 - GG-2031 — OPEN · MEDIUM _(auto)_: The router never sees about a quarter of the slate: 48 of 202 NBA games, 39 of 198 NHL, 14 of 58 NFL per famil
+- GG-2050 — OPEN · MEDIUM _(auto)_: nhl_inplay_shadow probe reads pass_log.jsonl, so it can never go SILENT; RUNTIME_REGISTRY still says the NHL i

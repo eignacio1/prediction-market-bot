@@ -148,6 +148,13 @@ SPECS = {
                                  "W130.5: paused and not installed; polls every 2 min while a game is live, so a game started 3h ago with no "
                                  "row is dead. Judged once data/shadow/nhl_inplay exists. W142.4: run_gated, the poller only runs 17-06Z, so a game "
                                  "that started before its first run of the day is not a miss", run_gated=True),
+    "nhl_inplay_t5_shadow": ArmSpec("nhl_inplay_t5_shadow", "NHL in-play T5 slice, final 5 min of regulation (W143.3, EXP-NHLINPLAY-002)", 6, 0,
+                                    "W143.3: the same pass as nhl_inplay_shadow also writes data/shadow/nhl_inplay/<MARKET_TYPE>_T5.jsonl for a state in "
+                                    "period 3 with <= 5.0 min left. A game only reaches that state ~2h15 after puck drop, so a game counts once it has been "
+                                    "under way 3h (start_grace_h) and for 6h after it started; run_gated like its parent poller (17-06Z). Reads ONLY *_T5.jsonl: "
+                                    "pass_log.jsonl is written on every pass (idle included) and would hide a dead slice. Judged once a *_T5.jsonl exists. "
+                                    "A blowout can leave a legitimate game with no two-sided quote in the last 5 min, so the probe reads the arm, not one game",
+                                    start_grace_h=3.0, run_gated=True),
     "nfl_inplay_shadow": ArmSpec("nfl_inplay_shadow", "NFL in-play shadow pricer (W130.1, probe added W140.1)", 3, 0,
                                  "installed 2026-11-26; polls every 2 min while a game is live, so an NFL game started 3h ago with no market "
                                  "row is dead. pass_log.jsonl is EXCLUDED: it is written every pass (IDLE / BLIND included), so it proves "
@@ -186,6 +193,7 @@ CRON_BINDING: dict = {
     "nba_combo_shadow": (("nba_combo_shadow.py",), ()),
     "combo_rfq_demo": (("combo_rfq_demo.py",), ()),
     "nhl_inplay_shadow": (("nhl_inplay_shadow.py",), ()),
+    "nhl_inplay_t5_shadow": (("nhl_inplay_shadow.py",), ()),
     "nfl_inplay_shadow": (("run_nfl_inplay_shadow.py",), ()),
 }
 
@@ -694,6 +702,8 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
             lambda: last_ts_in_files(dir_files(repo / "exp_output" / "COMBO_RFQ_DEMO", "*.jsonl"), until=now)),
         arm("nhl_inplay_shadow", when_installed(inplay, lambda: _nhl_starts(repo, now)),
             lambda: last_ts_in_files(dir_files(inplay, "*.jsonl"), until=now)),
+        arm("nhl_inplay_t5_shadow", when_installed(inplay, lambda: _nhl_starts(repo, now)),
+            lambda: last_ts_in_files(dir_files(inplay, "*_T5.jsonl"), until=now)),
         arm("nfl_inplay_shadow", when_installed(nfl_inplay, lambda: _nfl_starts(repo)),
             lambda: last_ts_in_files([f for f in dir_files(nfl_inplay, "*.jsonl") if f.name != "pass_log.jsonl"], until=now)),
     ]
@@ -719,7 +729,7 @@ WRITER_COVERAGE: dict = {
     "run_ride_board.py": ("probe", ("ride_board", "arm_orders")),
     "nba_combo_shadow.py": ("probe", ("nba_combo_shadow",)),
     "combo_rfq_demo.py": ("probe", ("combo_rfq_demo",)),
-    "nhl_inplay_shadow.py": ("probe", ("nhl_inplay_shadow",)),
+    "nhl_inplay_shadow.py": ("probe", ("nhl_inplay_shadow", "nhl_inplay_t5_shadow")),
     "run_nfl_inplay_shadow.py": ("probe", ("nfl_inplay_shadow",)),
     "run_t4_live.py": ("probe", ("t4_mlb",)),
     "t4-mlb.service": ("probe", ("t4_mlb",)),

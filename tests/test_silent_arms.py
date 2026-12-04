@@ -236,7 +236,8 @@ def test_t4_mlb_gg163_style_outage_still_alarms():
 
 
 def test_grace_applies_to_t4_mlb_only():
-    assert [k for k, sp in SPECS.items() if sp.start_grace_h] == ["t4_mlb"]
+    # W143.3: nhl_inplay_t5_shadow is the second: a game only reaches the last 5 min of regulation ~2h15 after puck drop
+    assert [k for k, sp in SPECS.items() if sp.start_grace_h] == ["t4_mlb", "nhl_inplay_t5_shadow"]
     # a non-T4 arm with the same 4-minute-old game is still counted (thresholds of other arms unchanged)
     assert evaluate_arm(_arm("mlb_shadow", starts=[NOW - timedelta(minutes=4)], last=H(20)), NOW)["status"] == "silent"
 

@@ -1085,6 +1085,15 @@ for _mt in (MarketType.NHL_MONEYLINE, MarketType.NHL_PUCK_LINE, MarketType.NHL_G
     promote_cell_status(_mt, ExecutionBand.T4NHL_ARITH, CellStatus.SHADOW, superseding_reference="EXP-NHLINPLAY-001")
 
 
+# --- EXP-NHLINPLAY-002 / W143.3: the three NHL T5_LATE_GAME cells (ML / puck line / game total) are CODE-READY and stay
+# NOT_IMPLEMENTED on purpose. scripts/nhl_inplay_shadow.py (the pricer installed 2026-12-04T18:49Z) writes a tagged copy of every row
+# whose state is period 3 / regulation / <= 5.0 min left to data/shadow/nhl_inplay/<MARKET_TYPE>_T5.jsonl (band "T5"). A cell says SHADOW
+# only when rows exist (the NFL T5 rule above): the promotion goes in the change that first reads a *_T5.jsonl row on the box:
+#     for _mt in _NHL_FAMILIES: promote_cell_status(_mt, ExecutionBand.T5_LATE_GAME, CellStatus.SHADOW, superseding_reference="EXP-NHLINPLAY-002")
+# That promotion raises the SHADOW count pin in tests/test_pregame_shadow_framework.py by 3. T4 coarse (T4_IN_PLAY) and T4NHL-FLOW stay
+# NOT_IMPLEMENTED: coarse T4 would be a relabelled copy of ARITH, and FLOW has no flow adjustment (an identity copy would inflate B1).
+# Pre-registration: 05_RESEARCH_EXPERIMENTS/EXP-NHLINPLAY-002_T5_FINAL_5_MIN_PREREGISTRATION_2026-12-04.md.
+
 # --- EXP-NFLINPLAY-001 / W130.1: NFL in-play SHADOW cells (T4NFL-ARITH, T4NFL-FLOW), 4 families x 2 sub-bands ---
 # Installed 2026-11-26T02:52Z on the operator's named approval of nfl_inplay_install (RUNTIME_REGISTRY entry live, W140.1);
 # rows need a readable ESPN scoreboard, which the box has not had since 2026-12-04 (GG-2037: logs BLIND); gated by PM_NFL_INPLAY (scripts/run_nfl_inplay_shadow.py). SHADOW is evaluate-and-log:
