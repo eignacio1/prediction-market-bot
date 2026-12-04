@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+from prediction_market_bot.atomic_io import atomic_write_text  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion.nba_ingest import kalshi_code  # noqa: E402
 from prediction_market_bot.pregame_shadow import nba_engine_props_forecaster as F  # noqa: E402
 from prediction_market_bot.pregame_shadow.runner import run_once  # noqa: E402
@@ -101,9 +102,11 @@ def refresh(store: Path, tips_path: Path, now: datetime) -> None:
     for k in filled:
         tips[k] = static[k]
     store.parent.mkdir(parents=True, exist_ok=True)
-    store.write_text(json.dumps(box))
-    tips_path.write_text(json.dumps(tips))
-    tips_path.with_name("tips_static.json").write_text(json.dumps(sorted(filled)))
+    # W139.1: atomic (tmp + fsync + replace). Three crons write these files and the :39 run re-reads box.json for each challenger; a
+    # plain write_text let a reader see a truncated file (JSONDecodeError at ~char 1.8M) and killed C2, S and PAM5 (GG-2034).
+    atomic_write_text(store, json.dumps(box))
+    atomic_write_text(tips_path, json.dumps(tips))
+    atomic_write_text(tips_path.with_name("tips_static.json"), json.dumps(sorted(filled)))
     print(f"refresh: espn_ok={espn_ok} espn_calls={espn_calls} tips_espn={n_espn} tips_static={len(filled)} "
           f"box_games={len(box)} (box scores {'current' if espn_ok else 'STALE: ESPN blocked, no permitted source'})", flush=True)
 
@@ -171,7 +174,8 @@ def main(argv=None) -> int:
         refresh(store, tips_path, now)
     if not store.exists():
         raise SystemExit(f"no box-score store at {store} -- run without --no-refresh once")
-    games, pl = F.parse_box(json.loads(store.read_text()))
+    raw_box = json.loads(store.read_text())      # read ONCE per run: every challenger below prices from this same parse (GG-2034)
+    games, pl = F.parse_box(raw_box)
     fc = F.NBAEngineProps(games, pl, load_tips(tips_path))
     ledger_dir = Path(a.ledger_dir)
     if a.dry_run:
@@ -189,7 +193,9 @@ def main(argv=None) -> int:
     print(f"run_id={run_id} ledger_dir={ledger_dir}")
     print("written:", dict(res["written"]))
     print("skipped:", dict(res["skipped"]))
-    if a.c1 or os.environ.get("PM_PROPS_C1", "off").lower() == "on":      # default OFF; activation is an operator-dated proposal
+    def _run_c1():      # default OFF; activation is an operator-dated proposal
+        if not (a.c1 or os.environ.get("PM_PROPS_C1", "off").lower() == "on"):
+            return
         from prediction_market_bot.pregame_shadow import nba_engine_props_c1_forecaster as C1
         fc1 = C1.NBAEnginePropsC1(games, pl, load_tips(tips_path), None)
         fc1.out_lookup = _c1_out_lookup(fc1)
@@ -201,9 +207,11 @@ def main(argv=None) -> int:
                       only_bands=({b.strip() for b in a.bands.split(",") if b.strip()} or None), on_row=None,
                       props_for=_props_supply(games, pl))
         print(f"C1 ledger_dir={c1_dir} written:", dict(r1["written"]))
-    if a.c2 or os.environ.get("PM_PROPS_C2", "on").lower() != "off":      # default ON (W127.1, shadow logging only); PM_PROPS_C2=off is the off-switch
+    def _run_c2():      # default ON (W127.1, shadow logging only); PM_PROPS_C2=off is the off-switch
+        if not (a.c2 or os.environ.get("PM_PROPS_C2", "on").lower() != "off"):
+            return
         from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2
-        fc2 = C2.NBAEnginePropsC2(games, pl, load_tips(tips_path), None, C2.parse_attempts(json.loads(store.read_text())))
+        fc2 = C2.NBAEnginePropsC2(games, pl, load_tips(tips_path), None, C2.parse_attempts(raw_box))
         fc2.out_lookup = _c1_out_lookup(fc2)
         c2_dir = ledger_dir.parent / "PREGAME_SHADOW_EXP047_C2" if not a.dry_run else ledger_dir / "c2"
         r2 = run_once(forecaster=fc2, cells=CELLS, list_markets=ad.list_series_markets_raw,
@@ -213,13 +221,15 @@ def main(argv=None) -> int:
                       only_bands=({b.strip() for b in a.bands.split(",") if b.strip()} or None), on_row=None,
                       props_for=_props_supply(games, pl))
         print(f"C2 ledger_dir={c2_dir} written:", dict(r2["written"]))
-    if os.environ.get("PM_PROPS_SHRUNK", "on").lower() != "off":      # default ON (W129.2, shadow logging only); PM_PROPS_SHRUNK=off is the off-switch
+    def _run_s():      # default ON (W129.2, shadow logging only); PM_PROPS_SHRUNK=off is the off-switch
+        if not (os.environ.get("PM_PROPS_SHRUNK", "on").lower() != "off"):
+            return
         from prediction_market_bot.nba_engine import shrunk_means as SM
         from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2
         from prediction_market_bot.pregame_shadow import nba_engine_props_shrunk_forecaster as SH
         prev_path = ROOT / "data" / "reference" / "nba_prev_season_2025_26.json"       # frozen 2025-26 totals by norm_name
         prev = json.loads(prev_path.read_text())["players"]
-        fcs = SH.NBAEnginePropsShrunk(games, pl, load_tips(tips_path), None, C2.parse_attempts(json.loads(store.read_text())),
+        fcs = SH.NBAEnginePropsShrunk(games, pl, load_tips(tips_path), None, C2.parse_attempts(raw_box),
                                       prev=prev, league=SM.league_band_rates(prev))
         fcs.out_lookup = _c1_out_lookup(fcs)
         s_dir = ledger_dir.parent / "PREGAME_SHADOW_EXP047_S" if not a.dry_run else ledger_dir / "shrunk"
@@ -230,17 +240,19 @@ def main(argv=None) -> int:
                       only_bands=({b.strip() for b in a.bands.split(",") if b.strip()} or None), on_row=None,
                       props_for=_props_supply(games, pl))
         print(f"S ledger_dir={s_dir} written:", dict(rs["written"]))
-    if os.environ.get("PM_PROPS_PAM5", "on").lower() != "off":      # W130.4 H-DEPTH-PAM-5 forward arm: S's p_yes + archetype cell in reasons; PM_PROPS_PAM5=off is the off-switch
+    def _run_pam5():      # W130.4 H-DEPTH-PAM-5 forward arm: S's p_yes + archetype cell in reasons; PM_PROPS_PAM5=off is the off-switch
+        if not (os.environ.get("PM_PROPS_PAM5", "on").lower() != "off"):
+            return
         from prediction_market_bot.nba_engine import shrunk_means as SM
         from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name
         from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2
         from prediction_market_bot.pregame_shadow import nba_engine_props_archetype_forecaster as AR
-        prev = json.loads((ROOT / "data" / "reference" / "nba_prev_season_2025_26.json").read_text())["players"]
+        prev = json.loads((ROOT / "data" / "reference" / "nba_prev_season_2025_26.json").read_text())["players"]  # ledger-read-ok: frozen reference table, not a ledger
         pit_root = ROOT / "qualitative_data" / "pam_pit"
-        name_map = json.loads((pit_root / "nba" / "name_map.json").read_text()) if (pit_root / "nba" / "name_map.json").exists() else {}
+        name_map = json.loads((pit_root / "nba" / "name_map.json").read_text()) if (pit_root / "nba" / "name_map.json").exists() else {}  # ledger-read-ok: PAM name map, a small reference file
         pit_counts: dict = {}
         pit_lookup = AR.make_pit_lookup(pit_root, name_map, norm_name, pit_counts)   # W132.3: point in time, counted
-        fca = AR.NBAEnginePropsArchetype(games, pl, load_tips(tips_path), None, C2.parse_attempts(json.loads(store.read_text())),
+        fca = AR.NBAEnginePropsArchetype(games, pl, load_tips(tips_path), None, C2.parse_attempts(raw_box),
                                          prev=prev, league=SM.league_band_rates(prev), lookup=pit_lookup)
         fca.out_lookup = _c1_out_lookup(fca)
         a_dir = ledger_dir.parent / "PREGAME_SHADOW_EXP047_PAM5" if not a.dry_run else ledger_dir / "pam5"
@@ -257,7 +269,17 @@ def main(argv=None) -> int:
               f"rows_classified={pc['player_classified']} rows_unclassified={pc['player_unclassified']} "
               f"classified_share={(pc['player_classified'] / n_rows if n_rows else float('nan')):.3f} "
               f"lookups={dict(pit_counts)}")
-    return 0
+    failures = []
+    for name, fn in (("C1", _run_c1), ("C2", _run_c2), ("S", _run_s), ("PAM5", _run_pam5)):
+        try:        # W139.1 / GG-2034: one challenger raising must not silence the ones after it (C2 took S and PAM5 down with it)
+            fn()
+        except Exception:  # noqa: BLE001
+            failures.append(name)
+            import traceback
+            print(f"CHALLENGER_FAILED {name} run_id={run_id}\n{traceback.format_exc()}", flush=True)
+    if failures:
+        print(f"challengers failed: {','.join(failures)} (EXP-047 main rows above were written)", flush=True)
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
