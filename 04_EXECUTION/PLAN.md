@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-04T01:55:00Z (W139.3 — W139.3: mem_sample names -m jobs; NBA engine archive and calibration ledgers stream, outputs byte-identical on fixtures; deployed, box not yet re-read, not GREEN) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W139_3.md` for full session detail.
+**Last reviewed:** 2026-12-04T02:05:00Z (W139.1 — W139.1: NBA tip times restored from a vendored schedule without touching ESPN's block; ESPN / cdn consumers inventoried on the box; C2 / S / PAM5 cause found (truncated box.json) and fixed; GG-2035..2041.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W139_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

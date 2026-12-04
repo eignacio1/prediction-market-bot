@@ -1518,3 +1518,4 @@
 | 2026-12-04T01:33:55Z | B-153 | CLOSED — merge confirmed, HEAD (751ebb2) is ancestor of origin/main — W139.4 tree on /visual merged #673; handoff pushed |
 | 2026-12-04T01:48:02Z | W139.3 | CLOSED — W139.3: mem_sample names -m jobs; NBA engine archive and calibration ledgers stream, outputs byte-identical on fixtures; deployed, box not yet re-read, not GREEN (commit `fdc275f`) |
 | 2026-12-04T01:54:26Z | W139.3 | CLOSED — merge confirmed, HEAD (fb0eccb) is ancestor of origin/main — merge confirmed (#674 fdc275f, handoff fb0eccb on origin/main); box HEAD fdc275ff; box not re-read, memory NOT GREEN |
+| 2026-12-04T02:09:36Z | W139.1 | CLOSED — W139.1: NBA tip times restored from a vendored schedule without touching ESPN's block; ESPN / cdn consumers inventoried on the box; C2 / S / PAM5 cause found (truncated box.json) and fixed; GG-2035..2041. (commit `ae2c781`) |
