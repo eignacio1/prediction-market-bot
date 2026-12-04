@@ -78,7 +78,10 @@ how the forward rows are written, so the section 3 comparison is computable and 
 - **Inputs, point in time and source-stamped on every row.** Weather: the forecast capture used (Open-Meteo, `issued_utc`, `lead_h`, source), its
   exposures after kappa; a missing or refused forecast runs weather-neutral and says so (`weather_used: false`). Matchup: `MatchupBook.cross`
   for each offence against the other defence (the units the coefficients were fitted on), plus `data_through_utc`, the game's week, the last week in
-  the book and **weeks missing**. board_v2 library: nflverse seasons strictly before the game's season (`build_library(before_season=season)`).
+  the book and **weeks missing**. board_v2 library: the frozen committed snapshot `decision_trees/filter_data/nfl_board_library.csv` (nflverse regular-season games 2011-2025, 3,919 games with both scores
+  and both closing lines; sha256 in `nfl_board_library_meta.json` and on every row), seasons strictly before the game's season (`build_library(before_season=season)`).
+  *Amended 2026-12-04, still before any v3 row:* the T1 cron's schedule cache carries scores but no closing lines and the NFL_EVENTS store is not on the box, so
+  the comparator cannot read either; the snapshot is rebuilt only by hand, after a season ends (`scripts/nfl_build_board_library.py`), never by a cron.
   Simulation: 20,000 draws, seed 20261201, params sha256 and kappa stamped.
 - **Stated limitation, before any row.** The matchup book is the committed snapshot `decision_trees/filter_data/nfl_team_games.csv` (data through
   2026-11-10, built once in W113.2, no refresh job). For the 2026 weeks after its last game the conditioned matchup term is built from older games

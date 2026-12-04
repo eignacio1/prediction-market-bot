@@ -725,10 +725,10 @@ kind = "cron"
 source = "deploy/cron.conf"
 status = "live"
 reviewed = true
-purpose = "Game-market pre-game shadow arm (EXP-037): evaluates and logs forecasts for its band, no orders (T1)."
+purpose = "Game-market pre-game shadow arm (EXP-037): evaluates and logs forecasts for its band, no orders (T1). W141.4: while PM_NFL_ENGINE_V3=on (ships off) it also writes the NFL engine v3 challenger rows (EXP-NFLD1-001 s8) after the frozen rows."
 pillar = "BREADTH"
-writes = ["logs/pregame_shadow_t1.log"]
-alarm = "SILENT ARMS block in the governance scan"
+writes = ["logs/pregame_shadow_t1.log", "exp_output/PREGAME_SHADOW_NFLV3/"]
+alarm = "SILENT ARMS block in the governance scan (nfl_shadow; nfl_v3_challenger judged only while the switch in deploy/demo_fill.env is on)"
 schedule = "5 */6 * * *"
 mirrors = ["deploy/cron.conf", "deploy/cron_exp037_pregame_shadow.conf"]
 command = "cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python scripts/run_pregame_shadow.py --refresh --bands T1 >> logs/pregame_shadow_t1.log 2>&1"

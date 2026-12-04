@@ -1536,3 +1536,4 @@
 | 2026-12-04T07:08:56Z | B-149 | W141.6 box root cause: convert recurring whole-log readers off baseline/allowlist. PURPOSE: PLUMBING - recurring readers 61 -> N, per-hour box minima |
 | 2026-12-04T07:09:04Z | B-152,GG-2010,GG-2022 | W141.2 D6/PROOF: leaf map v2 shadow challenger beside frozen v1, prereg first. PURPOSE: DEPTH D6 layers 4-5 + PROOF P1/P3 |
 | 2026-12-04T07:09:13Z | W141.4 | W141.4 NFL engine v3 challenger rows beside v2 in run_pregame_shadow (flag OFF). PURPOSE: DEPTH D1/D3/D4 NFL |
+| 2026-12-04T15:13:58Z | W141.4 | MERGED: NO — branch `session/20261204T070754Z-w141-4-nfl-v3-challenger` awaiting merge — W141.4: NFL engine v3 challenger rows (conditioned, neutral, board_v2 in one row) written beside the frozen NFL rows from the T1 run, own ledger, flag OFF; real 12-game slate replay clean (commit `0bcc781`) |
