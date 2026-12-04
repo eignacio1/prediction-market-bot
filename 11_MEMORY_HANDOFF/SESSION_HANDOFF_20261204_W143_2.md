@@ -2,7 +2,7 @@
 task_id: W143.2
 tier: STANDARD
 timestamp: 2026-12-04T19:40:00Z
-commit: pending
+commit: dd501cf
 one_line_summary: W143.2: NBA same-game combo T3 pre-registered (EXP-NBACOMBO-002), rows band-tagged, cell flipped to SHADOW; T1/T2 measured (+4.8 / +42.8 MB/day) and not built because the disk gate refuses any addition
 gg_touched: GG-2049
 adr_touched: none

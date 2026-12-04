@@ -1580,3 +1580,4 @@
 | 2026-12-04T19:32:09Z | W143.3 | CLOSED — merge confirmed, HEAD (af13da5) is ancestor of origin/main — NHL T5 slice merged (#706, 6eb9ebb) and on box b6480f7c; cells flip when first *_T5.jsonl row exists |
 | 2026-12-04T19:11:52Z | W143.1 | MERGED: NO — PR #705 — W143.1: D6 layer 5 net rule on main, props arm orders credit layers 2 / 7; 698 tests pass |
 | 2026-12-04T22:19:10Z | W143.2 | W143.2 close-out: handoff, digest, closure row; PURPOSE: B1 +1 recorded (T3 SHADOW), PLUMBING |
+| 2026-12-04T22:19:18Z | W143.2 | CLOSED — W143.2: NBA same-game combo T3 pre-registered (EXP-NBACOMBO-002), rows band-tagged, cell flipped to SHADOW; T1/T2 measured (+4.8 / +42.8 MB/day) and not built because the disk gate refuses any addition (commit `dd501cf`) |
