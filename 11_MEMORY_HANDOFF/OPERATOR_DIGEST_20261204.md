@@ -20,3 +20,4 @@ The switch that makes every built split record its result is in place but not tu
 - The headline depth count for NBA did not move (2 / 3 / 11 of 17). Reason: the seat file already calls rest and travel "applied" because the engine uses them as inputs, but by your own definition (a tested split in the tree) they are not applied yet.
 - Your call: should rest, travel and refs drop to "interpreted" so the count matches your definition?
 - Not yet checked on the live box: that the new leaves appear on real rows after deploy.
+- W141.2 (auto): W141.2 built the leaf map challenger (900 leaves, 0 armed) as a pre-registered shadow candidate beside frozen v1; orders follow v1 only; D6 layer 5 what-if 23 -> 31 cells by game count, 23 -> 0 by net.
