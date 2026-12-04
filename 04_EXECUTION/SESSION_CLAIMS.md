@@ -1533,3 +1533,4 @@
 | 2026-12-04T06:47:31Z | W140.4 | CLOSED — merge confirmed, HEAD (ea02270) is ancestor of origin/main — PR #680 merged (ea02270): param-path whole-read detector, 2 ledger readers streamed, recurring 94 -> 61; not deployed, box not read |
 | 2026-12-04T07:08:45Z | W141.3 | W141.3 D5(b) NBA: rest/travel/density split S6 in nba_depth.py, kept:false. PURPOSE: DEPTH D5(b) NBA applied count |
 | 2026-12-04T07:08:51Z | W141.5 | W141.5 placement decision brief. PURPOSE: EXECUTION E1/E2 + PROOF: operator decision brief, read-only |
+| 2026-12-04T07:08:56Z | B-149 | W141.6 box root cause: convert recurring whole-log readers off baseline/allowlist. PURPOSE: PLUMBING - recurring readers 61 -> N, per-hour box minima |
