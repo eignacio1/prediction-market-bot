@@ -23,6 +23,8 @@ source = "game dates"
 engine_slot = "schedule context"
 stage = "applied"
 evidence = "src/prediction_market_bot/c1_signal_ingestion/nba_pregame_features.py"
+# W141.3: "applied" here = an engine feature (nba_pregame_features). As a ROUTER TREE SPLIT scored per leaf on net per arm it is only pre-registered:
+# S6 rest@side / density@total (12_EXPLORATORY/nba_rest_density/PREREG.md), logged, kept:false, 0 scored rows. Stage left unchanged; see the W141.3 handoff.
 
 [[factor]]
 id = "B3"

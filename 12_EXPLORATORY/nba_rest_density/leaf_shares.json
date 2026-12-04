@@ -1,0 +1,44 @@
+{
+ "games": 1226,
+ "snapshot_utc": "2026-12-04T00:49:00Z",
+ "rest@side": {
+  "away_b2b_only": [
+   180,
+   0.1468
+  ],
+  "both_b2b": [
+   52,
+   0.0424
+  ],
+  "home_b2b_only": [
+   145,
+   0.1183
+  ],
+  "neither_b2b": [
+   833,
+   0.6794
+  ],
+  "unknown": [
+   16,
+   0.0131
+  ]
+ },
+ "density@total": {
+  "away_dense": [
+   213,
+   0.1737
+  ],
+  "both_dense": [
+   112,
+   0.0914
+  ],
+  "home_dense": [
+   196,
+   0.1599
+  ],
+  "normal_density": [
+   705,
+   0.575
+  ]
+ }
+}

@@ -14,3 +14,9 @@ Since last night's read, 9 of 20 hours still dipped under the memory floor. One 
 
 ## W141.1 — built depth splits start logging (switch built, still OFF)
 The switch that makes every built split record its result is in place but not turned on. I proved that turning it on changes no order: same side, size and price on every test row. One catch: the NBA lineup and defender splits can't know their answer yet (no NBA lineup feed), so they would log "unknown" only; that is logged as a gap. The server's memory is also not healthy right now, and the NBA jobs would each grow by about 27 MB, so the window waits for a green memory read. No real money, no order change. This moves DEPTH and PROOF only once the switch is on.
+## W141.3 — NBA rest and back-to-back as a tree split
+- Added rest (back-to-back) and 3-in-4 schedule density as logged NBA tree splits, from the schedule file already in the repo. They record on every NBA game row and cannot change any bet. Still zero real money at risk.
+- Pre-registered before any result, with the calendar: no leaf is expected to earn a verdict this season.
+- The headline depth count for NBA did not move (2 / 3 / 11 of 17). Reason: the seat file already calls rest and travel "applied" because the engine uses them as inputs, but by your own definition (a tested split in the tree) they are not applied yet.
+- Your call: should rest, travel and refs drop to "interpreted" so the count matches your definition?
+- Not yet checked on the live box: that the new leaves appear on real rows after deploy.
