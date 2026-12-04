@@ -23,3 +23,11 @@ The switch that makes every built split record its result is in place but not tu
 - Your call: should rest, travel and refs drop to "interpreted" so the count matches your definition?
 - Not yet checked on the live box: that the new leaves appear on real rows after deploy.
 - W141.2 (auto): W141.2 built the leaf map challenger (900 leaves, 0 armed) as a pre-registered shadow candidate beside frozen v1; orders follow v1 only; D6 layer 5 what-if 23 -> 31 cells by game count, 23 -> 0 by net.
+
+## Placement decision brief for Look 2 (W141.5)
+- **Bottom line: don't switch order placement on, now or at Look 2 as built.** No real money, nothing switched.
+- Waiting at our price rarely fills because nobody trades there (97% of sampled NBA orders saw no trade at all). Paying 1-2 cents more buys almost nothing.
+- Paying the full spread does get fills, but the extra ones lose about 9 cents per contract (range 4 to 14). It would not bring the first earned bet any sooner once that cost is counted (still about May 2027).
+- Two things must be fixed before any switch: there is no A/B split by game, and the switch changes every arm's order lifetime.
+- Slip on my side: I briefly pushed a file with merge-conflict markers to the PR branch; fixed in minutes, never reached main, logged.
+- Brief: `12_EXPLORATORY/placement_decision/BRIEF.md`.
