@@ -57,3 +57,10 @@ No real money touched.
 The alarm that said the combo-order job had gone quiet was wrong: that job only runs once a day, and the alarm assumed it ran all day. It blocked two installs yesterday. Fixed and checked live on the server: at 18:17Z it read healthy, a day after its last run. The same flaw was in two other alarms, also fixed.
 New: a register of every outside website the bot calls. CI now fails if a new one is added without an entry. Where we have no backup: Kalshi (the only venue), ESPN and the NBA's own sites (both blocking the server), the NHL feed, GitHub (NFL data, injuries, NBA schedule), and a few smaller ones. Nobody has read most providers' terms yet; the register says so.
 Nothing changed on money: still zero real capital at risk.
+
+## W142.2 — NBA depth: the matrix can now see NBA lineups (switches still OFF)
+- Built the missing piece that lets the NBA player-type and defense-tier splits actually read a team's rotation. Before, every NBA row would have logged "unknown".
+- Found and fixed a hidden bug: half the defense-tier splits could never have worked (a one-day date gap in the vendored table dropped one category).
+- Tested on 280 real past NBA rows on the box: 268 carry full real leaves; memory cost is about 20 MB per NBA job.
+- Nothing is switched on and no orders changed. Next step for the window: turn the three lines on once the box memory read is green, then check the first live rows.
+- No real money involved.

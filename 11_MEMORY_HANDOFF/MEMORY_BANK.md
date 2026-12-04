@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-04T18:20:00Z (W142.4 — W142.4: silent-arm windows follow cron (GG-2042 resolved, live on box) + DATA_SOURCES.toml registry with CI check) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204T1820Z_W142_4.md` for full session detail.
+**Last reviewed:** 2026-12-04T17:00:00Z (W142.2 — W142.2: NBA rotation provider for the PAM / archive splits (GG-2046), props runner loads only the 3 logging keys (GG-2047), archive `overall` snapshot bug found and fixed (GG-2048); switches stay OFF) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204T1700Z_W142_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
