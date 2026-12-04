@@ -111,8 +111,12 @@ class NBAEngineProps:
         if not m or m.group(3) not in _MON:
             return None
         away, home = m.group(5)[:3], m.group(5)[3:]
-        t = self.tips.get((f"20{m.group(2)}-{_MON[m.group(3)]:02d}-{m.group(4)}", frozenset((home, away))))
-        return (t, "espn_scoreboard_start_time") if t else None
+        key = (f"20{m.group(2)}-{_MON[m.group(3)]:02d}-{m.group(4)}", frozenset((home, away)))
+        t = self.tips.get(key)
+        if not t:
+            return None
+        # W139.1: a tip from the vendored schedule says so (ESPN 403s the box, GG-2033)
+        return (t, "static_schedule_snapshot" if key in getattr(self.tips, "static", ()) else "espn_scoreboard_start_time")
 
     def _ratings(self, before: str):
         f, a = collections.defaultdict(list), collections.defaultdict(list)
