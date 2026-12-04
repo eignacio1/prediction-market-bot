@@ -281,3 +281,12 @@ def test_source_default_is_espn_and_bad_value_raises():
     assert AP.source_selected({"PM_NBA_BOX_SOURCE": "apisports"}) is True
     with pytest.raises(AP.ApiSportsError):
         AP.source_selected({"PM_NBA_BOX_SOURCE": "nba"})
+
+
+def test_plan_window_blocked_date_is_skipped_not_fatal(tmp_path):
+    blocked = {"errors": {"plan": "Free plans do not have access to this date, try from 2026-12-03 to 2026-12-05."}, "response": []}
+    routes = {"/games?date=2026-12-02": blocked, "/games?date=2026-12-03": {"errors": [], "response": [game(900)]},
+              "/games?date=2026-12-04": {"errors": [], "response": []}, "/players/statistics?game=900": {"errors": [], "response": STATS}}
+    c, _ = client(tmp_path, routes)
+    rep = AP.sync_cache(c, NOW, date(2026, 12, 2), date(2026, 12, 3), root=tmp_path / "cache")
+    assert rep["plan_blocked_dates"] == ["2026-12-02"] and rep["fetched_games"] == 1
