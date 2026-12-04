@@ -27,7 +27,7 @@ def test_same_game_filter_and_window():
     mixed["mve_selected_legs"][0]["event_ticker"] = "KXNBAPTS-26NOV29PHIHOU"
     assert rows([mixed]) == []
     ok = combo([(f"KXNFLTOTAL-{G}-50", "yes")], ask="0.2")
-    assert len(rows([ok])) == 1 and rows([ok], tip_h=48) == []
+    assert len(rows([ok])) == 1 and rows([ok], tip_h=60) == []   # W142.1: window widened 24 -> 48 h (T1 band)
 
 def test_arm_pot_of_gold_fade_no_ride_no_bet():
     # model p(total>=50)=0.2: ask 0.05 -> big YES edge, longshot -> pot_of_gold
