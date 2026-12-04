@@ -39,10 +39,10 @@ CONSUMERS = [
      "legacy NBA T1 paper pipeline: which games are live / scheduled for its paper entries", "per run; paper only"),
     ("nba_t4_live", "site.api.espn.com NBA scoreboard+summary", "cron 23:00 run_t4_live.py (legacy NBA T4 live pass)", [], "logs/t4_live_cron.log",
      "legacy NBA T4 in-game pass: live status and box stats for open T4 paper positions", "live: minutes; paper only"),
-    ("nfl_injury", "site.api.espn.com NFL scoreboard+injuries", "cron 22,52 nfl_injury_snapshot.py", ["exp_output/NFL_INJURY"], "logs/nfl_injury_snapshot_cron.log",
+    ("nfl_injury", "site.api.espn.com NFL scoreboard+injuries", "cron 22,52 nfl_injury_snapshot.py", ["exp_output/NFL/INJURY_SNAPSHOTS"], "logs/nfl_injury_snapshot_cron.log",
      "point-in-time NFL injury snapshots before kickoff (capture-only)", "per kickoff window; a missed pre-kickoff snapshot is not recoverable"),
-    ("nfl_inplay", "site.api.espn.com + sports.core.api.espn.com", "cron */2 run_nfl_inplay_shadow.py (PAUSED, not installed)", ["data/shadow/nfl_inplay"], "logs/nfl_inplay.log",
-     "NFL in-play shadow pricer (T4NFL-ARITH / T4NFL-FLOW): live plays feed + pre-game pickcenter line", "live: seconds; not installed, so nothing runs"),
+    ("nfl_inplay", "site.api.espn.com + sports.core.api.espn.com", "cron */2 run_nfl_inplay_shadow.py (registry says paused; the box log shows it writing every 2 min)", ["data/shadow/nfl_inplay"], "logs/nfl_inplay.log",
+     "NFL in-play shadow pricer (T4NFL-ARITH / T4NFL-FLOW): live plays feed + pre-game pickcenter line", "live: seconds; with the scoreboard 403 it sees no live game, so it logs IDLE rows for a game that is being played"),
     ("nfl_results", "site.api.espn.com NFL scoreboard", "manual apply_resolved_nfl_game_markets.py", [], "",
      "final scores for open NFL game-market paper positions", "per resolution run"),
     ("mlb_family", "site.api.espn.com MLB", "cron 06:30 run_resolve_mlb.py ; run_t4_mlb_live.py ; fetch_hits_unblocked_network.py (manual)", [], "logs/resolve_mlb_cron.log",
@@ -58,7 +58,7 @@ PROBES = [("espn_nba_scoreboard", "https://site.api.espn.com/apis/site/v2/sports
           ("espn_nfl_scoreboard", "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"),
           ("espn_core_nfl", "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl"),
           ("cdn_nba_boxscore", "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022500001.json")]
-BLOCK = re.compile(r"403|Forbidden|HTTP Error|urlopen error|timed out", re.I)
+BLOCK = re.compile(r"\b403\b(?!\w)|Forbidden|HTTP Error 4|urlopen error|timed out", re.I)   # not a session id that happens to hold 403
 
 
 def age_h(p: Path, now: datetime):
@@ -118,7 +118,16 @@ def scan_log(path: Path, tail_lines: int = 4000) -> dict:
                     break
             tb = tb[-14:]
             break
-    return {"present": True, "lines_scanned": len(lines), "last_block_line": (blk or "")[:240] or None,
+    ends = {}
+    for i, l in enumerate(lines):
+        if l.startswith("Traceback"):
+            for ln in lines[i + 1:i + 80]:
+                if ln and not ln[0].isspace():
+                    ends[ln[:110]] = ends.get(ln[:110], 0) + 1
+                    break
+    failed = sum(1 for l in lines if l.startswith("CHALLENGER_FAILED"))
+    return {"present": True, "lines_scanned": len(lines), "tracebacks_by_exception": dict(sorted(ends.items(), key=lambda kv: -kv[1])[:6]),
+            "challenger_failed_lines": failed, "last_block_line": (blk or "")[:240] or None,
             "last_refresh_line": (ref or "")[:260] or None, "last_traceback": tb}
 
 
@@ -134,8 +143,12 @@ def tips_box(root: Path, now: datetime) -> dict:
                        "first": dates[0] if dates else None, "last": dates[-1] if dates else None}
     bp = raw / "box.json"
     if bp.exists():
-        b = json.loads(bp.read_text())
-        out["box"] = {"age_h": age_h(bp, now), "games": len(b), "latest_game_date": max((g.get("date", "") for g in b.values()), default=None)}
+        try:
+            b = json.loads(bp.read_text())
+            out["box"] = {"age_h": age_h(bp, now), "parses": True, "games": len(b),
+                          "latest_game_date": max((g.get("date", "") for g in b.values()), default=None)}
+        except ValueError as e:
+            out["box"] = {"age_h": age_h(bp, now), "parses": False, "error": str(e)[:120]}
     return out
 
 
@@ -169,7 +182,7 @@ def main(argv=None) -> int:
             lg = root / log
             s = scan_log(lg)
             print(f" log {log}: " + (f"age {age_h(lg, now)} h" if s["present"] else "absent"))
-            for k in ("last_block_line", "last_refresh_line"):
+            for k in ("last_block_line", "last_refresh_line", "tracebacks_by_exception", "challenger_failed_lines"):
                 if s.get(k):
                     print(f"   {k}: {s[k]}")
             if s.get("last_traceback"):

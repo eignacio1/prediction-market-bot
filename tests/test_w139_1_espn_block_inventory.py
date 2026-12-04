@@ -33,7 +33,7 @@ def _tree(tmp_path):
 def test_tips_box_counts_static_and_dates(tmp_path):
     r = INV.tips_box(_tree(tmp_path), NOW)
     assert r["tips"]["keys"] == 2 and r["tips"]["from_static"] == 1 and r["tips"]["last"] == "2026-12-05"
-    assert r["box"]["games"] == 2 and r["box"]["latest_game_date"] == "2026-12-02"
+    assert r["box"]["parses"] is True and r["box"]["games"] == 2 and r["box"]["latest_game_date"] == "2026-12-02"
 
 
 def test_scan_log_finds_block_refresh_and_traceback(tmp_path):
@@ -68,3 +68,19 @@ def test_box_task_is_allowlisted_read_only():
     import box_tasks
     cmd = box_tasks.TASKS["espn_block_inventory_read"]
     assert cmd.endswith("scripts/espn_block_inventory.py --probe") and ">" not in cmd and "install" not in cmd
+
+
+def test_block_regex_ignores_a_session_id_and_finds_a_real_403():
+    assert not INV.BLOCK.search("Session:  PT-4037A657")
+    assert INV.BLOCK.search("REFUSED: upstream fetch failed: 403 Client Error: Forbidden for url: https://x")
+    assert INV.BLOCK.search("urllib.error.HTTPError: HTTP Error 403: Forbidden")
+
+
+def test_truncated_box_is_reported_not_raised_and_tracebacks_are_counted(tmp_path):
+    t = _tree(tmp_path)
+    (t / "data" / "raw" / "nba_props" / "box.json").write_text('{"1": {"date": "2026-12-0')
+    assert INV.tips_box(t, NOW)["box"]["parses"] is False
+    log = t / "logs" / "nba_engine_props_shadow.log"
+    log.write_text(log.read_text() + "CHALLENGER_FAILED C2 run_id=x\n" + "Traceback (most recent call last):\n  File \"y\"\nImportError: No module named 'pypdf'\n")
+    s = INV.scan_log(log)
+    assert s["challenger_failed_lines"] == 1 and s["tracebacks_by_exception"] == {"ImportError: No module named 'pypdf'": 2}

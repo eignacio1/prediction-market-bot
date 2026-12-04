@@ -117,3 +117,45 @@ def test_refresh_espn_wins_and_static_only_fills_gaps(monkeypatch, tmp_path):
     assert ("2026-12-04", frozenset(("DAL", "SAS"))) in tips.static                              # the game ESPN did not list
     fc = F.NBAEngineProps({}, {}, tips)
     assert fc.kickoff_for_event("KXNBAPTS-26DEC04PHIATL")[1] == "espn_scoreboard_start_time"
+
+
+def test_refresh_writes_are_atomic(monkeypatch, tmp_path):
+    """GG-2034: box.json / tips.json are written tmp + replace, never truncated in place (three crons share them)."""
+    wrote = []
+    real = RUN.atomic_write_text
+    monkeypatch.setattr(RUN, "atomic_write_text", lambda p, t: (wrote.append(Path(p).name), real(p, t)))
+    monkeypatch.setattr(RUN, "_get", lambda url: None)
+    monkeypatch.setattr(NS, "DEFAULT_PATH", tmp_path / "sched.json")
+    (tmp_path / "sched.json").write_text(json.dumps(DOC))
+    RUN.refresh(tmp_path / "box.json", tmp_path / "tips.json", T("2026-12-04T12:00:00"))
+    assert sorted(wrote) == ["box.json", "tips.json", "tips_static.json"]
+    assert not list(tmp_path.glob(".*.tmp"))
+
+
+def test_one_failing_challenger_does_not_silence_the_rest(monkeypatch, tmp_path, capsys):
+    """GG-2034: C2 raising used to end the run before S and PAM5; now each runs and the failure is loud (exit 1)."""
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    (raw / "box.json").write_text("{}")
+    (raw / "tips.json").write_text("{}")
+    seen = []
+
+    def fake_run_once(**kw):
+        seen.append(kw["ledger_dir"].name)
+        if kw["ledger_dir"].name == "PREGAME_SHADOW_EXP047_C2":
+            raise RuntimeError("boom in C2")
+        return {"written": {}, "skipped": {}}
+
+    class Ad:
+        list_series_markets_raw = staticmethod(lambda *a, **k: [])
+    monkeypatch.setattr(RUN, "run_once", fake_run_once)
+    monkeypatch.setattr(RUN, "make_adapter", lambda: Ad())
+    monkeypatch.setattr(RUN, "_props_supply", lambda g, p: None)
+    monkeypatch.setenv("PM_PROPS_C2", "on")
+    monkeypatch.setenv("PM_PROPS_SHRUNK", "on")
+    monkeypatch.setenv("PM_PROPS_PAM5", "on")
+    rc = RUN.main(["--no-refresh", "--raw", str(raw), "--ledger-dir", str(tmp_path / "PREGAME_SHADOW_EXP047"),
+                   "--now", "2026-12-04T12:00:00"])
+    out = capsys.readouterr().out
+    assert rc == 1 and "CHALLENGER_FAILED C2" in out and "boom in C2" in out
+    assert "PREGAME_SHADOW_EXP047_S" in seen and "PREGAME_SHADOW_EXP047_PAM5" in seen and seen[0] == "PREGAME_SHADOW_EXP047"
