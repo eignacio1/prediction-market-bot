@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 341 of 364 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 342 of 365 are auto and unreviewed.
 
-**Counts:** Core=247 (147 OPEN), MLB=53 (19 OPEN), NBA=42 (20 OPEN), NHL=22 (11 OPEN) — 364 live gaps.
+**Counts:** Core=248 (148 OPEN), MLB=53 (19 OPEN), NBA=42 (20 OPEN), NHL=22 (11 OPEN) — 365 live gaps.
 
-## Core (247)
+## Core (248)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -253,6 +253,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2023 — OPEN · LOW _(auto)_: D6 layer 7 missing on five NFL cells (GAME_TOTAL T1/T2, SPREAD T2, TEAM_TOTAL T1/T2): no placed arm orders, wi
 - GG-2024 — OPEN · LOW _(auto)_: d6_trace_read still resolves fills with budget-capped per-order GETs (pattern sweep of the W134.3 layer-7 fix)
 - GG-2032 — OPEN · LOW _(auto)_: The ride-board demo book's caps are the old real-money values, kept "unchanged", with no derivation of their o
+- GG-2034 — OPEN · LOW _(auto)_: The whole-file-read detector cannot see a reader whose path is a parameter (W139.3)
 
 ## MLB (53)
 
