@@ -62,3 +62,13 @@ def test_what_if_d6_layer5_only_moves_the_cells_with_unscored_held_out_games():
     for x, y in zip(a, b):
         assert x["layers"][:4] == y["layers"][:4] and x["layers"][5:] == y["layers"][5:]
         assert not (x["layers"][4] and not y["layers"][4])
+
+
+def test_w140_3_out_flag_never_defaults_into_the_frozen_path():
+    m = _export()
+    src, out = m.parse_args([])
+    assert out == os.path.join(RR, "leaf_map.json") and src == os.path.join(RR, "results.json")
+    src, out = m.parse_args(["--out", "12_EXPLORATORY/leaf_map_export/"])
+    assert out == os.path.join("12_EXPLORATORY/leaf_map_export/", "leaf_map.json") and src == os.path.join(RR, "results.json")
+    src, out = m.parse_args(["x.json", "--out", "d"])
+    assert (src, out) == ("x.json", os.path.join("d", "leaf_map.json"))
