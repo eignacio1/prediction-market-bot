@@ -2,7 +2,7 @@
 task_id: W142.2
 tier: STANDARD
 timestamp: 2026-12-04T17:00:00Z
-commit: see PR
+commit: 63af466 (PR #702, merged, on the box)
 one_line_summary: W142.2: NBA rotation provider for the PAM / archive splits (GG-2046), props runner loads only the 3 logging keys (GG-2047), archive `overall` snapshot bug found and fixed (GG-2048); switches stay OFF
 gg_touched: GG-2046 (fixed in code, OPEN until box measure), GG-2047 (fixed in code, OPEN until install note), GG-2048 (new, fixed in code)
 adr_touched: none
@@ -34,13 +34,19 @@ Per filter known/n: arch overall + rim (side, total, player) and pam_lineup_mix 
 Fixture test (`test_known_share_of_nba_rows_on_the_real_engines`): 20 of 21 leaf values known, 6 of 7 rows fully known (the unknown is a deliberately unresolvable prop player).
 Order-identical: flags off vs on, 5 NBA game rows (RIDE / FADE / MOMENTUM) + 1 prop, real provider: router block differs only in `filters_fired / filters_n / split_untested_n / filter_leaves`; venue orders equal.
 
+## Measured ON THE BOX (12-04 18:49Z, box HEAD a7ec211d contains 63af466; same probe, real `data/raw/nba/players_2027.json`, 280 rows)
+- Known: identical to local, 268 / 280 rows fully known, `pam_player_x_opp@player` 108 / 120, every other filter 100%.
+- Peak RSS: **30.6 MB off -> 50.6 MB on (+20 MB)** (Linux). Box had 419 MB available at the time. 0.22 s per row on.
+- `deploy_truth.py check`: OK, box HEAD = origin/main, t4-mlb and dashboard on HEAD code. `deploy_truth_read` task file not filed: the same command was run over ssh.
+- Still NOT measured: a real flag-on ledger row (switches are OFF), and known share on real upcoming boards.
+
 ## Window checklist
-1. The +31 MB per NBA writer (more than W141.1's +27) is the same box gate: `mem_sample_read` GREEN and lowest hour >= 280 MB before the switches go on. Box RAM 961 MB total, 567 available at 12-04 16:5xZ.
+1. +20 MB per NBA writer on the box (local macOS read +31; W141.1 estimated +27) under the same box gate: `mem_sample_read` GREEN and lowest hour >= 280 MB before the switches go on. Box RAM 961 MB total, 567 available at 12-04 16:5xZ.
 2. After the switches go on: a flag-on NBA row must carry known leaves; then measure the known share on the box (closes GG-2046 / GG-2048).
 3. `scripts/w141_1_split_calendar.py` still says "never" for NBA PAM / archive; re-run it with the measured known share before quoting a date.
 
 ## NOT verified
-- Nothing on the box: no box RSS, no box known share, no flag-on box row. `deploy_truth_read` for this change: see the merge note below.
+- No flag-on ledger row on the box (switches OFF). The box probe above is a replay, not live rows.
 - The replay is past games with a rotation from the store as of 3 h before tip; real boards add injuries, trades and API-NBA source differences (the +-1 minute differences W141.7 found).
 - Expected rotation is NOT the confirmed lineup: a late scratch is a wrong leaf, not unknown.
 - Early season / a team traded-in player: unknown by design (current-season file only).
