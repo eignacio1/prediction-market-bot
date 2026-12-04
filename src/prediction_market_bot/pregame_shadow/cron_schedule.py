@@ -69,7 +69,7 @@ def job_lines(repo: Path, token: str, exclude: Iterable[str] = ()) -> list:
     """Cron lines (installed-shape files only) that mention ``token`` and none of ``exclude``."""
     out = []
     for p in cron_files(repo):
-        for ln in p.read_text(errors="replace").splitlines():
+        for ln in p.read_text(errors="replace").splitlines():  # ledger-read-ok: a cron file, a few KB
             if ln.lstrip().startswith("#") or token not in ln or any(x in ln for x in exclude):
                 continue
             out.append((p.name, ln))

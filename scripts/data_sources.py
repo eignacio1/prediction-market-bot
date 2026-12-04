@@ -52,7 +52,7 @@ def hosts_in_code(root: Path = ROOT) -> dict:
     out: dict = {}
     for p in _files(root):
         try:
-            text = p.read_text(errors="replace")
+            text = p.read_text(errors="replace")  # ledger-read-ok: one source file, small; CI and hand runs only
         except OSError:
             continue
         for h in set(URL_RE.findall(text)):
@@ -69,7 +69,7 @@ def libraries_in_code(root: Path = ROOT) -> dict:
         if p.suffix != ".py":
             continue
         try:
-            for lib in set(pat.findall(p.read_text(errors="replace"))):
+            for lib in set(pat.findall(p.read_text(errors="replace"))):  # ledger-read-ok: one source file, small; CI and hand runs only
                 out.setdefault(lib, set()).add(str(p.relative_to(root)))
         except OSError:
             continue
@@ -77,7 +77,7 @@ def libraries_in_code(root: Path = ROOT) -> dict:
 
 
 def load(path: Path = REGISTRY) -> list:
-    return tomllib.loads(path.read_text()).get("source", [])
+    return tomllib.loads(path.read_text()).get("source", [])  # ledger-read-ok: the registry toml, ~15 KB
 
 
 def check(root: Path = ROOT, path: Path = REGISTRY) -> list:
