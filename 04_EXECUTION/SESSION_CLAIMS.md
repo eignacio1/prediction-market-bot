@@ -1532,3 +1532,7 @@
 | 2026-12-04T06:39:36Z | W140.1 | CLOSED — W140.1: NFL resolver on Kalshi settlement, injury snapshot on nflverse with own-clock stamp, in-play pricer logs BLIND and registry live; proof read from the box: identical on 100% (commit `33900ac`) |
 | 2026-12-04T06:47:31Z | W140.4 | CLOSED — merge confirmed, HEAD (ea02270) is ancestor of origin/main — PR #680 merged (ea02270): param-path whole-read detector, 2 ledger readers streamed, recurring 94 -> 61; not deployed, box not read |
 | 2026-12-04T07:08:45Z | W141.3 | W141.3 D5(b) NBA: rest/travel/density split S6 in nba_depth.py, kept:false. PURPOSE: DEPTH D5(b) NBA applied count |
+| 2026-12-04T07:08:51Z | W141.5 | W141.5 placement decision brief. PURPOSE: EXECUTION E1/E2 + PROOF: operator decision brief, read-only |
+| 2026-12-04T07:08:56Z | B-149 | W141.6 box root cause: convert recurring whole-log readers off baseline/allowlist. PURPOSE: PLUMBING - recurring readers 61 -> N, per-hour box minima |
+| 2026-12-04T07:09:04Z | B-152,GG-2010,GG-2022 | W141.2 D6/PROOF: leaf map v2 shadow challenger beside frozen v1, prereg first. PURPOSE: DEPTH D6 layers 4-5 + PROOF P1/P3 |
+| 2026-12-04T07:09:13Z | W141.4 | W141.4 NFL engine v3 challenger rows beside v2 in run_pregame_shadow (flag OFF). PURPOSE: DEPTH D1/D3/D4 NFL |
