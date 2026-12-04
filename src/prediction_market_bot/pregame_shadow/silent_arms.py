@@ -110,6 +110,9 @@ SPECS = {
                                    "W130.5: same cron pass as EXP-047, own ledger dir; silent while EXP-047 writes means the challenger itself failed"),
     "nba_props_exp047_s": ArmSpec("nba_props_exp047_s", "NBA player props EXP-047-S (shrunk means)", 12, 1,
                                   "W130.5: default ON since W129.2 (PM_PROPS_SHRUNK); same cron pass, own ledger dir PREGAME_SHADOW_EXP047_S"),
+    "nba_props_exp047_pam5": ArmSpec("nba_props_exp047_pam5", "NBA player props EXP-047-PAM5 (archetype)", 12, 1,
+                                     "W140.2 / GG-2041: default ON (W130.4); same cron pass, own ledger dir PREGAME_SHADOW_EXP047_PAM5; "
+                                     "it died with C2 and S on 12-02 16:39Z (truncated box.json, GG-2035) and no alarm named it"),
     "ride_board": ArmSpec("ride_board", "Ride/fade board (decisions)", 12, 1,
                           "W130.5: cron every 5 min through the NBA/NHL/NFL windows logs a decision row per routed market; a game that "
                           "started in 12h with no decisions row (logs/ride_board/decisions.jsonl) means the board is dead"),
@@ -438,7 +441,8 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
 
     ex = repo / "exp_output"
     props = {k: ex / v for k, v in (("nba_props_exp047", "PREGAME_SHADOW_EXP047"), ("nba_props_exp047_c1", "PREGAME_SHADOW_EXP047_C1"),
-                                    ("nba_props_exp047_c2", "PREGAME_SHADOW_EXP047_C2"), ("nba_props_exp047_s", "PREGAME_SHADOW_EXP047_S"))}
+                                    ("nba_props_exp047_c2", "PREGAME_SHADOW_EXP047_C2"), ("nba_props_exp047_s", "PREGAME_SHADOW_EXP047_S"),
+                                    ("nba_props_exp047_pam5", "PREGAME_SHADOW_EXP047_PAM5"))}
     combo = ex / "COMBO_SHADOW"
     inplay = repo / "data" / "shadow" / "nhl_inplay"
 
@@ -498,7 +502,7 @@ WRITER_COVERAGE: dict = {
     "NBA_ENGINE_LIVE/rows.jsonl": ("probe", ("nba_engine_v1", "nba_engine_v2")),
     "NBA_ENGINE_LIVE_V3/rows.jsonl": ("probe", ("nba_engine_v3",)),
     "NBA_ENGINE_LIVE/attempts.jsonl": ("probe", ("nba_engine_v1", "nba_engine_v2", "nba_engine_v3")),
-    "run_nba_engine_props_shadow.py": ("probe", ("nba_props_exp047", "nba_props_exp047_c1", "nba_props_exp047_c2", "nba_props_exp047_s")),
+    "run_nba_engine_props_shadow.py": ("probe", ("nba_props_exp047", "nba_props_exp047_c1", "nba_props_exp047_c2", "nba_props_exp047_s", "nba_props_exp047_pam5")),
     "run_ride_board.py": ("probe", ("ride_board", "arm_orders")),
     "nba_combo_shadow.py": ("probe", ("nba_combo_shadow",)),
     "combo_rfq_demo.py": ("probe", ("combo_rfq_demo",)),

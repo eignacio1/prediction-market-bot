@@ -9,11 +9,22 @@ Point in time: every entry carries the moment it became known. The base schedule
 reschedule goes into ``amendments`` with its own ``known_at`` and applies only from that moment. ``tips_for(now)`` never
 returns a tip, or a tip change, that was not yet known at ``now``.
 
+W140.2 / GG-2040 refresh: ``refresh_amendments`` (called from ``run_nba_engine_props_shadow.refresh``, so inside an existing
+cron, no new job) re-reads the same GitHub release file at most every ``MIN_CHECK_H`` hours and writes what changed (a moved
+tip, a game added such as a Cup knockout slot filled in or a play-in game, a postponed or removed game) as amendments in
+``data/raw/nba_props/schedule_amendments.json``, each stamped ``known_at`` = the moment this run retrieved it. The repo file is
+never rewritten; ``tips_for`` applies a runtime amendment only from its ``known_at``. The source is the one the operator
+accepted on 12-03 (SW-10 D1); no ESPN or NBA host is called.
+
 Keys match ``tips.json``: ``"<ET date>|<code>|<code>"`` with the two Kalshi team codes sorted.
 """
 from __future__ import annotations
 
+import hashlib
+import io
 import json
+import urllib.error
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
@@ -21,7 +32,15 @@ from typing import Optional
 from prediction_market_bot.c1_signal_ingestion.nba_ingest import kalshi_code
 
 SOURCE_LABEL = "static_schedule_snapshot"
+SOURCE_URL = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2027.parquet"
+MIN_CHECK_H = 6                                  # one GitHub download per 6 h at most, however many crons call refresh()
+KEEP_SEASON_TYPES = (2, 3, 5)                    # regular season (incl. Cup rows), playoffs, play-in; never preseason (1)
+DROP_STATUS = ("STATUS_POSTPONED", "STATUS_CANCELED")
+HEALTHY_SHARE = 0.9                              # an upstream with fewer games than this share of the vendored file records no removals
 DEFAULT_PATH = Path(__file__).resolve().parents[3] / "data" / "reference" / "nba_schedule_2026_27.json"
+
+
+RUNTIME_PATH = Path(__file__).resolve().parents[3] / "data" / "raw" / "nba_props" / "schedule_amendments.json"
 
 
 def _utc(s: str) -> datetime:
@@ -38,9 +57,35 @@ def load(path: Optional[Path] = None) -> dict:
     return json.loads(Path(path or DEFAULT_PATH).read_text())
 
 
-def tips_for(now: datetime, since_et: str, until_et: str, path: Optional[Path] = None, data: Optional[dict] = None) -> dict:
+def load_runtime_amendments(path: Optional[Path] = None) -> list:
+    """Amendments the refresh wrote at runtime (each with its own ``known_at``); [] if none / unreadable."""
+    try:
+        return list(json.loads(Path(path or RUNTIME_PATH).read_text()).get("amendments", []))
+    except (OSError, ValueError, AttributeError):
+        return []
+
+
+def _view(now: datetime, d: dict, extra: Optional[list] = None) -> dict:
+    """{tips.json key: (date_et, home, away, tip datetime, tip iso)} as known at ``now`` (base snapshot, then amendments by known_at)."""
+    out: dict[str, tuple] = {}
+    if _utc(d["snapshot_utc"]) <= now:
+        for date_et, home, away, tip in d["games"]:
+            out[game_key(date_et, home, away)] = (date_et, home, away, _utc(tip), tip)
+    # amendments: newest known_at (<= now) wins per game; one that moves a game to another ET day also needs the old key dropped
+    for a in sorted(list(d.get("amendments", [])) + list(extra or []), key=lambda r: r["known_at"]):
+        if _utc(a["known_at"]) > now:
+            continue
+        out.pop(game_key(a["old_date_et"] if a.get("old_date_et") else a["date_et"], a["home"], a["away"]), None)
+        if a.get("tip_utc"):
+            out[game_key(a["date_et"], a["home"], a["away"])] = (a["date_et"], a["home"], a["away"], _utc(a["tip_utc"]), a["tip_utc"])
+    return out
+
+
+def tips_for(now: datetime, since_et: str, until_et: str, path: Optional[Path] = None, data: Optional[dict] = None,
+             extra: Optional[list] = None) -> dict:
     """{tips.json key: ISO UTC tip} for games whose ET date is in [since_et, until_et], as known at ``now``.
 
+    ``extra``: runtime amendments (``load_runtime_amendments``), applied like the file's own, each only from its ``known_at``.
     A missing file returns {} (the caller logs it): a fallback that is not there must not break the primary path."""
     try:
         d = data if data is not None else load(path)
@@ -48,20 +93,111 @@ def tips_for(now: datetime, since_et: str, until_et: str, path: Optional[Path] =
         return {}
     if now.tzinfo is None:
         now = now.replace(tzinfo=timezone.utc)
-    out: dict[str, tuple[datetime, str]] = {}
-    if _utc(d["snapshot_utc"]) <= now:
-        for date_et, home, away, tip in d["games"]:
-            if since_et <= date_et <= until_et:
-                out[game_key(date_et, home, away)] = (_utc(tip), tip)
-    # amendments: newest known_at (<= now) wins per game; one that moves a game to another ET day also needs the old key dropped
-    for a in sorted(d.get("amendments", []), key=lambda r: r["known_at"]):
-        if _utc(a["known_at"]) > now:
+    return {k: v[4] for k, v in _view(now, d, extra).items() if since_et <= v[0] <= until_et}
+
+
+def normalize(rows: list[dict]) -> tuple[list, dict]:
+    """Upstream schedule rows -> ([ET date, home, away, tip UTC] sorted, counts). Rows: date, home_abbreviation, away_abbreviation and
+    optionally season_type / status_type_name. A TBD slot, a preseason row and a postponed / cancelled row are not games; two rows
+    with the same (ET day, pair) are ambiguous and both dropped."""
+    games, seen, c = [], {}, {"skipped_tbd": 0, "skipped_other": 0, "dropped_ambiguous": 0}
+    for r in rows:
+        if "TBD" in (r["home_abbreviation"], r["away_abbreviation"]):
+            c["skipped_tbd"] += 1
             continue
-        old = game_key(a["old_date_et"] if a.get("old_date_et") else a["date_et"], a["home"], a["away"])
-        out.pop(old, None)
-        if a.get("tip_utc") and since_et <= a["date_et"] <= until_et:
-            out[game_key(a["date_et"], a["home"], a["away"])] = (_utc(a["tip_utc"]), a["tip_utc"])
-    return {k: iso for k, (_, iso) in out.items()}
+        if "season_type" in r and int(r["season_type"]) not in KEEP_SEASON_TYPES or r.get("status_type_name") in DROP_STATUS:
+            c["skipped_other"] += 1
+            continue
+        try:
+            tip = _utc(str(r["date"]))
+            d = et_date_of(tip)
+            k = game_key(d, r["home_abbreviation"], r["away_abbreviation"])
+        except (ValueError, KeyError):                 # an unparseable date or a team code the Kalshi map lacks: not a usable game
+            c["skipped_other"] += 1
+            continue
+        seen[k] = seen.get(k, 0) + 1
+        games.append([d, r["home_abbreviation"], r["away_abbreviation"], tip.strftime("%Y-%m-%dT%H:%MZ")])
+    keep = sorted(g for g in games if seen[game_key(*g[:3])] == 1)
+    c["dropped_ambiguous"] = len(games) - len(keep)
+    return keep, c
+
+
+def diff_amendments(known: dict, upstream: list, known_at: str, today_et: str, healthy: bool) -> list:
+    """What upstream says that the schedule as known does not, for games on or after ``today_et``: added, retimed, removed.
+    ``known`` is ``_view`` output. Removals are recorded only when ``healthy`` (a truncated upstream must not delete games)."""
+    up = {game_key(d, h, a): (d, h, a, t) for d, h, a, t in upstream if d >= today_et}
+    out = []
+    for k, (d, h, a, t) in sorted(up.items()):
+        old = known.get(k)
+        if old is None:
+            out.append({"kind": "added", "date_et": d, "home": h, "away": a, "tip_utc": t, "known_at": known_at})
+        elif old[4] != t:
+            out.append({"kind": "retimed", "date_et": d, "home": h, "away": a, "tip_utc": t, "old_tip_utc": old[4], "known_at": known_at})
+    if healthy:
+        for k, (d, h, a, _, t) in sorted(known.items()):
+            if d >= today_et and k not in up:
+                out.append({"kind": "removed", "date_et": d, "home": h, "away": a, "tip_utc": None, "old_tip_utc": t, "known_at": known_at})
+    return out
+
+
+def fetch_upstream(last_modified: Optional[str] = None, timeout: int = 40) -> tuple[Optional[bytes], Optional[str], str]:
+    """(bytes | None, Last-Modified, status). 'not_modified' / 'ok' / 'error: ...'. One GET to a GitHub release asset; no retry."""
+    req = urllib.request.Request(SOURCE_URL, headers={"User-Agent": "prediction-market-bot schedule-refresh"})
+    if last_modified:
+        req.add_header("If-Modified-Since", last_modified)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read(), r.headers.get("Last-Modified"), "ok"
+    except urllib.error.HTTPError as e:
+        return None, last_modified, "not_modified" if e.code == 304 else f"error: HTTP {e.code}"
+    except Exception as e:  # noqa: BLE001 - the fallback must never break the primary path
+        return None, last_modified, f"error: {type(e).__name__}"
+
+
+def refresh_amendments(now: datetime, path: Optional[Path] = None, fetch=None, data: Optional[dict] = None) -> dict:
+    """Check upstream (at most every ``MIN_CHECK_H`` h) and append what changed to the runtime amendments file. Never raises.
+    Returns a small status dict, also stored in the file (``last``), so the log line and the inventory can print it."""
+    from prediction_market_bot.atomic_io import atomic_write_text
+    p = Path(path or RUNTIME_PATH)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        st = json.loads(p.read_text()) if p.exists() else {}
+    except (OSError, ValueError):
+        st = {}
+    st.setdefault("amendments", [])
+    if st.get("checked_at") and now - _utc(st["checked_at"]) < timedelta(hours=MIN_CHECK_H):
+        return {"checked": False, "reason": "interval", "amendments": len(st["amendments"])}
+    try:
+        d = data if data is not None else load()
+        raw, lm, status = (fetch or fetch_upstream)(st.get("upstream_last_modified"))
+        res = {"checked": True, "status": status, "new": 0, "amendments": len(st["amendments"])}
+        if raw is not None:
+            sha = hashlib.sha256(raw).hexdigest()
+            if sha != st.get("source_sha256"):
+                import pandas as pd
+                df = pd.read_parquet(io.BytesIO(raw))
+                cols = [c for c in ("date", "home_abbreviation", "away_abbreviation", "season_type", "status_type_name") if c in df.columns]
+                up, counts = normalize(df[cols].astype(str).to_dict("records"))
+                today_et = et_date_of(now)
+                new = diff_amendments(_view(now, d, st["amendments"]), up, stamp, today_et, healthy=len(up) >= HEALTHY_SHARE * len(d["games"]))
+                for a in new:
+                    a["upstream_last_modified"] = lm
+                st["amendments"] += new
+                st.update(source_sha256=sha, upstream_games=len(up), upstream_counts=counts)
+                res.update(new=len(new), kinds=sorted({a["kind"] for a in new}), amendments=len(st["amendments"]), upstream_games=len(up))
+            else:
+                res["status"] = "unchanged"
+            st["upstream_last_modified"] = lm
+        if not status.startswith("error"):            # an error is retried on the next run, not after 6 h
+            st["checked_at"] = stamp
+        st["last"] = res
+        p.parent.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(p, json.dumps(st))
+        return res
+    except Exception as e:  # noqa: BLE001
+        return {"checked": False, "reason": f"error: {type(e).__name__}: {e}"[:200]}
 
 
 def coverage(path: Optional[Path] = None) -> dict:
@@ -72,7 +208,7 @@ def coverage(path: Optional[Path] = None) -> dict:
         return {"present": False}
     dates = [g[0] for g in d["games"]]
     return {"present": True, "snapshot_utc": d["snapshot_utc"], "games": len(dates), "first": min(dates), "last": max(dates),
-            "amendments": len(d.get("amendments", []))}
+            "amendments": len(d.get("amendments", [])), "runtime_amendments": len(load_runtime_amendments())}
 
 
 def et_date_of(tip_utc: datetime) -> str:

@@ -96,8 +96,13 @@ def refresh(store: Path, tips_path: Path, now: datetime) -> None:
                 tips[k] = e["date"]
         d += timedelta(days=1)
     n_espn = len(tips)
+    # W140.2 / GG-2040: pick up reschedules, added games (Cup knockout, play-in) and removals from the same GitHub release file the
+    # vendored schedule came from; each change is stamped with this run's time and applies only from then. Never raises.
+    am_path = tips_path.with_name("schedule_amendments.json")
+    am = NS.refresh_amendments(now, path=am_path)
+    print(f"schedule_refresh: {am}", flush=True)
     since, until = NS.window(now)
-    static = NS.tips_for(now, since, until)
+    static = NS.tips_for(now, since, until, extra=NS.load_runtime_amendments(am_path))
     filled = [k for k in static if k not in tips]
     for k in filled:
         tips[k] = static[k]

@@ -53,6 +53,7 @@ TASKS: dict[str, str] = {
     "placement_fill_read": f"{PY} scripts/placement_fill_read.py",  # W125.1 B-095/B-113, read-only: fill model per arm x family x hours + skip-reason counts, compact (<60KB)
     "capacity_read": f"{PY} scripts/capacity_read.py",  # W121.3 B-097, read-only: fillable size per cell and arm from logged depth
     "router_error_read": f"{PY} scripts/router_error_read.py",  # W125.2 GG-2007, read-only: ERROR / UNROUTED arm skips by exception, cell, date
+    "nba_box_staleness_read": f"{PY} scripts/nba_box_staleness_read.py",  # W140.2 GG-2036, read-only: games missed in box.json / players_2027.json since 12-02, per team, players stale by N games per EXP-047 cell
     "espn_block_inventory_read": f"{PY} scripts/espn_block_inventory.py --probe",  # W139.1 GG-2033, read-only: every ESPN / cdn.nba.com consumer, last good write, last 403 / Traceback in its log, challenger ledgers, 4 probe GETs (no retry, no other host)
     "props_c2_read": f"{PY} scripts/props_c2_read.py",  # W128.2 B-116, read-only: NBA props C2 vs EXP-047 rows since 11-25 (descriptive, no outcome) + forward look schedule
     # W129.1: Muse NHL goalie/referee snapshots at the PINNED archive SHA via the GitHub API into NHL_MUSE_DIR only (idempotent, byte-capped, 150M memory cap). Never a clone, never a write to the archive.
