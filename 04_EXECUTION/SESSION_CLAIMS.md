@@ -1569,3 +1569,4 @@
 | 2026-12-04T18:16:25Z | W142.3 | CLOSED — merge confirmed, HEAD (edf5a3b) is ancestor of origin/main — dated NFL matchup book v3 merged (#700 3c58340); live book untouched |
 | 2026-12-04T18:17:20Z | W142.3 | CLOSED — merge confirmed, HEAD (3732e28) is ancestor of origin/main — dated NFL matchup book v3 merged (#700 3c58340); live book untouched |
 | 2026-12-04T18:17:56Z | W142.4 | CLOSED — W142.4: silent-arm windows follow cron (GG-2042 resolved, live on box) + DATA_SOURCES.toml registry with CI check (commit `0fdbd2f`) |
+| 2026-12-04T18:18:17Z | W142.4 | CLOSED — merge confirmed, HEAD (2cac42c) is ancestor of origin/main — silent-arm windows follow cron + DATA_SOURCES registry; GG-2042 resolved, live on box (PR #698, 0fdbd2f; close 2cac42c) |
