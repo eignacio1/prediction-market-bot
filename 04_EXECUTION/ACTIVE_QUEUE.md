@@ -275,8 +275,9 @@ END OF BLOCK W143.5
 
 > **Decided 12-04 08:39 PT (D6):** D6 layer 5 counts by profit, always (theoretical while shadow). DOCTRINE §7; the code follows in B-165.
 
-> **New 12-04, your call:** `nfl_combo_shadow_install` (NFL same-game combos T1-T3, pot of gold; W142.1). It also needs the disk gate
-> (GG-2049, 143.5) to pass. Approve it by name and the window files it when the gate allows.
+> **Approved 12-04 11:04 PT (operator: "Yes approved"):** `nfl_combo_shadow_install` (NFL same-game combos T1-T3, pot of gold; W142.1;
+> SW-10 D7). Not filed yet: the disk gate (GG-2049) refuses installs today. The window files it once, after 143.5 merges and a fresh
+> disk_read shows the gate's projection within 80%, and reports the result.
 
 > **Decided 12-03 16:33 PT** (operator: "proceed w recommendations for these operator decisions"; DECISION_LOG SW-10 D1-D4):
 > 1. ESPN (GG-2033): no routing around the block; tips from a vendored schedule (W139.1); other ESPN consumers get permitted sources or GGs.
