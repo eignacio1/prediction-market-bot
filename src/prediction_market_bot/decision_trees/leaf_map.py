@@ -26,7 +26,9 @@ MAP_VERSIONS = {"v1": DEFAULT_MAP,
                 # W121.2: NBA player-prop market-state leaves + the 4 PREREG'd player splits (EXP-NBAPROPS-001). Candidate only.
                 "nba_props": os.path.join(os.path.dirname(os.path.abspath(__file__)), "leaf_maps", "nba_props_v2.json"),
                 # W122.4: the frozen MLB 2027 forward-test map (12 game cells, every leaf NO_BET until v2 earns one on 2027 rows). Candidate only.
-                "mlb_2027": os.path.join(os.path.dirname(os.path.abspath(__file__)), "leaf_maps", "mlb_2026_lookback.json")}
+                "mlb_2027": os.path.join(os.path.dirname(os.path.abspath(__file__)), "leaf_maps", "mlb_2026_lookback.json"),
+                # W141.2 (LEAF-MAP-V2-FWD): router v2's 900 keys in v1's record shape, per-arm fit for thin leaves, held-out counts. Shadow only.
+                "challenger_w141": os.path.join(os.path.dirname(os.path.abspath(__file__)), "leaf_maps", "leaf_map_challenger_w141.json")}
 
 
 def map_path(version: Optional[str] = None) -> str:
