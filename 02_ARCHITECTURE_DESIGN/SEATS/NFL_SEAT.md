@@ -67,7 +67,7 @@ Source of truth: `02_ARCHITECTURE_DESIGN/SEATS/nfl.toml`. This file is generated
 | nfl_game_total | T4NFL-FLOW | shadow | none | — |
 | nfl_team_total | T4NFL-ARITH | shadow | none | — |
 | nfl_team_total | T4NFL-FLOW | shadow | none | — |
-| nfl_player_pass_yds | T1 | not_implemented | passyds_strike_v1 (frozen, sha256 1053c843...; not yet serving) | N18, N19 |
+| nfl_player_pass_yds | T1 | shadow | passyds_strike_v1 (frozen, sha256 1053c843...; serving via scripts/passyds_prekickoff_snapshot.py, rows carry model_p; W142.1 box read 12-04: 6,488 rows, 5,857 with model_p) | N18, N19 |
 | nfl_same_game_combo | T1 | not_implemented | none | — |
 | nfl_same_game_combo | T2 | not_implemented | none | — |
 | nfl_same_game_combo | T3 | not_implemented | none | — |

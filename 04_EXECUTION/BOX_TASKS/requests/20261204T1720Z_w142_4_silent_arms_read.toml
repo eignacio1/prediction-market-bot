@@ -1,0 +1,2 @@
+task = "silent_arms_read"
+note = "W142.4: confirm combo_rfq_demo is not SILENT before its 18:17Z run (per-run probe live on the box)"

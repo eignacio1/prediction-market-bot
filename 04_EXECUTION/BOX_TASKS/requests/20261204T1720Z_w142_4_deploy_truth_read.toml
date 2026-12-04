@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W142.4 post-merge: silent-arm windows follow cron + DATA_SOURCES registry on main (0fdbd2f); confirm box HEAD and no new red"

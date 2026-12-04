@@ -69,9 +69,9 @@ def _run_v3_stage(ad, frozen_ledger_dir: Path, run_id: str, raw_filter, kickoff_
     import tempfile
     d = Path(tempfile.mkdtemp(prefix="nflv3_dry_")) if dry else Path(frozen_ledger_dir).parent / "PREGAME_SHADOW_NFLV3"
     try:
-        from prediction_market_bot.nfl_engine.providers import default_nfl_providers
+        from prediction_market_bot.nfl_engine.matchup_book_v3 import v3_providers
         from prediction_market_bot.pregame_shadow import nfl_v3_challenger as v3
-        prov = default_nfl_providers()
+        prov = v3_providers()      # W142.3: dated matchup book for v3 only; the live book and filter_supply are untouched
         if prov is None:
             raise RuntimeError("nfl filter_data snapshots missing")
         rec = v3.run_stage(list_markets=ad.list_series_markets_raw, cells=CELLS, kickoff_for=kickoff_for,

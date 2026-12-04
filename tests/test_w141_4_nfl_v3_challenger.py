@@ -404,6 +404,8 @@ def rig(tmp_path, monkeypatch, quiet_router):
     ad = _Adapter(_slate())
     monkeypatch.setattr(rps, "make_adapter", lambda: ad)
     monkeypatch.setattr(prv, "default_nfl_providers", lambda: _Prov(WeatherContext("forecast", "outdoors", 40.0, 14.0, 0.0, 30.0)))
+    from prediction_market_bot.nfl_engine import matchup_book_v3 as mbv3   # W142.3: the stage now takes v3_providers()
+    monkeypatch.setattr(mbv3, "v3_providers", lambda: _Prov(WeatherContext("forecast", "outdoors", 40.0, 14.0, 0.0, 30.0)))
     monkeypatch.setattr(v3, "N_DRAWS", N)
     monkeypatch.setattr(v3, "run_stage", _small(v3.run_stage))
     return rps, ad, tmp_path
