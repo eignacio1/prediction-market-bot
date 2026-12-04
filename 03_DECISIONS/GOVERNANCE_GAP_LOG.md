@@ -5382,3 +5382,11 @@ SW-10, 2026-12-04 13:50Z. silent_arms_read: SILENT for 19.2 h, with 3 games star
 W140.4 streamed `combo_rfq_demo.nightly_remaining` (merged 12-04 06:47Z, after the last row, so probably not); the W139.1 / W140.2
 schedule / tips changes; an RFQ-side refusal. This blocks the box's GREEN read (no SILENT arm), and so the five approved installs and
 pot-of-gold weekly (D4). Owner: next wave's plumbing slot, unless a live arm is down sooner.
+
+
+### GG-2043 — The thin-capture state file is 30.7 MB and read + rewritten whole every run: the candle queue drains at most 24 markets an hour (W141.6)
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-04 · W141.6
+**What:** `state_sizes_read` on the box (12-04 07:25Z) shows `exp_output/KALSHI_HISTORY/thin_capture/state.json` at 30.7 MB, written 32 min earlier. `scripts/thin_market_depth_capture.py` parses all of it and dumps all of it every run (hourly, :51), and deletes a ticker's record only after its candles are fetched, at most `MAX_CANDLE_MARKETS_PER_RUN` = 24 markets a run and 20 MB of candle bytes a day. Intake (every open market of 17 series incl. the player-prop families) is probably higher than that drain, so the file likely grows without bound. **Inference, not measured:** the ticker count was not read (30.7 MB at a few hundred bytes a record suggests tens of thousands).
+**Why not fixed in W141.6:** draining faster changes what the capture writes (a data decision: the candle byte cap and the order of the queue), and a keyed state store changes the format of a capture whose rows cannot be recovered. Its process (about 115 MB at hourly minima) was never the top process under the 250 MB floor.
+**Fix:** read the ticker count and the age of the oldest record from the box; decide the drain rate or a retention rule for the queue (operator-visible: it changes the candle record); then move the state to a keyed store (`src/prediction_market_bot/kv_jsonl.py` is the pattern) so a run touches only the tickers it changes.

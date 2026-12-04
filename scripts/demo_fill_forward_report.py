@@ -32,6 +32,7 @@ sys.path.insert(0, str(REPO / "src"))
 from prediction_market_bot.atomic_io import atomic_write_text  # noqa: E402  GG-754
 from prediction_market_bot.c5_execution.demo_fill_policy import is_venue_transient  # noqa: E402  GG-841
 from prediction_market_bot.timeparse import parse_ts  # noqa: E402  GG-1934 (box is Python 3.9)
+from prediction_market_bot.kv_jsonl import KeyedJsonl  # noqa: E402  W141.6
 from prediction_market_bot import io_jsonl  # noqa: E402  B-103: logs may be stored plain or .gz
 
 JUDGED_N = 550
@@ -772,17 +773,15 @@ def main(argv: Optional[list[str]] = None) -> int:
     now = datetime.now(timezone.utc)
     events = load_events(Path(a.log) if a.log else REPO / pol.DEFAULT_LOG, slim_policy_event)
     outp = Path(a.out)
-    cache_p = outp.with_name("demo_fill_forward_cache.json")
-    cache: dict = {}
-    try:
-        cache = json.loads(cache_p.read_text())
-    except (OSError, ValueError):
-        pass
+    cache_p = outp.with_name("demo_fill_forward_cache.json")  # legacy single-document cache: migrated once, then left alone
+    # W141.6 (GG-2014): the cache was 30.7 MB of JSON parsed whole and dumped whole every run; now a keyed store holding offsets only.
+    cache = KeyedJsonl(cache_p.with_suffix(".jsonl"), legacy_json=cache_p)
     sides = intended_sides(events)
     if a.rescore_cache:
         new, st = rescore_cache(cache, sides)
         atomic_write_text(cache_p.with_name("demo_fill_forward_cache_rescored.json"), json.dumps(new))
         print(json.dumps(st))
+        cache.close()
         return 0
     fills_for = None
     client = None
@@ -826,9 +825,10 @@ def main(argv: Optional[list[str]] = None) -> int:
     outp.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_text(outp, json.dumps(rep, indent=2, default=str) + "\n")
     try:
-        atomic_write_text(cache_p, json.dumps(cache))
+        cache.compact()
     except OSError:
         pass
+    cache.close()
     print(summary_line(rep))
     return 0
 

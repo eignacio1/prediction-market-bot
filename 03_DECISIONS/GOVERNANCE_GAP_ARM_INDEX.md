@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 350 of 373 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 351 of 374 are auto and unreviewed.
 
-**Counts:** Core=251 (149 OPEN), MLB=54 (20 OPEN), NBA=46 (24 OPEN), NHL=22 (11 OPEN) — 373 live gaps.
+**Counts:** Core=252 (150 OPEN), MLB=54 (20 OPEN), NBA=46 (24 OPEN), NHL=22 (11 OPEN) — 374 live gaps.
 
-## Core (251)
+## Core (252)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -257,6 +257,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2035 — RESOLVED · HIGH _(auto)_: EXP-047-C2 / S / PAM5 died on a truncated `box.json`: three crons rewrite it non-atomically and the :39 run re
 - GG-2037 — OPEN · MEDIUM _(auto)_: NFL paths that need ESPN fail from 12-04 01:15Z (first game since the block): injury snapshot, in-play pricer,
 - GG-2041 — RESOLVED · LOW _(auto)_: EXP-047-PAM5 has no silent-arm probe (W139.1)
+- GG-2043 — OPEN · LOW _(auto)_: The thin-capture state file is 30.7 MB and read + rewritten whole every run: the candle queue drains at most 2
 
 ## MLB (54)
 
