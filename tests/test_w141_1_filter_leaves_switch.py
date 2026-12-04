@@ -131,6 +131,7 @@ def test_flags_on_vs_off_order_is_identical(row, monkeypatch, venue):
     assert r_off["event"] == ao.ORDER_EVENT and len(calls_off) == 1                  # a real order, so size and price are compared
     assert calls_off == calls_on                                           # ticker, side, size_usd, mid_price, band, client_order_id
     ff_off, ff_on = r_off["split_path"].pop("filters_fired"), r_on["split_path"].pop("filters_fired")
+    r_off.pop("submit_ts_utc", None), r_on.pop("submit_ts_utc", None)      # W142.2: a wall-clock stamp; two calls straddling a second boundary differed (flake)
     assert set(ff_off) <= set(ff_on)                                       # only ever MORE names listed, never fewer
     assert r_off == r_on                                                   # event, stake, price, size_for, placement, leaf, every other field
 
