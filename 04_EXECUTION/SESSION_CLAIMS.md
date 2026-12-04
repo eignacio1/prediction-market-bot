@@ -1563,3 +1563,4 @@
 | 2026-12-04T17:18:47Z | W142.6, GG-2037, EXP-NFLINPLAY-002 | W142.6 NFL in-play on API-Sports scoreboard (T5). PURPOSE: BREADTH B1/B3 NFL T5 cells + GG-2037 data root; measure: calls/Sunday, T5 rows once flag flips |
 | 2026-12-04T18:14:17Z | W142.1 | CLOSED — W142.1: NFL passing-yards T1 flipped to SHADOW (rows already live); NFL combo T1/T2/T3 pre-registered, band-tagged, GG-2045 fixed in code, left NOT_IMPLEMENTED until the cron is installed (commit `697b26d`) |
 | 2026-12-04T18:14:46Z | W142.1 | CLOSED — merge confirmed, HEAD (702328f) is ancestor of origin/main — NFL passing-yards T1 SHADOW; combo T1/T2/T3 pre-registered, GG-2045 fixed in code, cells await nfl_combo_shadow_install |
+| 2026-12-04T18:14:51Z | W142.6 | CLOSED — W142.6: NFL T5 in-play on API-Sports scoreboard merged (#701), flag-gated, 56/100 calls Sunday; T4 no fit; no rows yet (commit `a08922e`) |

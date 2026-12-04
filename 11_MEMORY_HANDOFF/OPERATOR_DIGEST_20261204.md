@@ -36,3 +36,9 @@ The switch that makes every built split record its result is in place but not tu
 We now have a legal, free source for NBA box scores (API-Sports) wired in and tested. Your key is installed on the server. I checked it against 10 games ESPN already gave us: 200 players, and minutes, points and threes matched exactly. Rebounds and assists differed by one in 4 of 1,000 numbers. I did not load the 14 games we missed into the live data. The data is saved and ready, but you or the window should decide whether a one-off difference is acceptable. I never read their terms (their site blocks automated reading), and your key is visible in this chat, so replace it if you like. No money at risk. Pillar: breadth (props inputs).
 
 **W142.1 (NFL parlays + passing yards).** Passing yards is now counted as logging: it was already recording data on the server, it just wasn't registered. The NFL parlay arm is built and pre-registered but not switched on, because it needs a server cron you have to approve: `nfl_combo_shadow_install`. I also cut its memory use roughly in half; the server is small, so I'd like a memory read before you approve. Expect coverage numbers only this season, not a verdict. Pillar moved: BREADTH (one cell now, three more once approved). No real money involved.
+## W142.6 — NFL in-play from a permitted scoreboard
+- Built the in-play feed for the last quarter of NFL games using the API-Sports account you already have. It uses about 56 of the 100 daily calls on a full Sunday.
+- It cannot do the earlier quarters: the feed has no possession or down, and the free plan is too slow for minute-by-minute.
+- It is merged and on the server but switched off. Nothing logs and no money is involved.
+- Open question for Sunday: nobody has seen the feed's clock during a live game, so the window will read the first games and then turn the prices on.
+- Pillar: BREADTH (NFL last-quarter cells). Zero cells logging yet; they count once the switch is flipped.
