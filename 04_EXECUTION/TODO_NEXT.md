@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-04T08:00:00Z (W141.5 — W141.5: placement decision brief for Look 2: recommend NOT switching; rule's extra fills net -8.6c, earliest-arm dates do not move once crossing cost is charged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204T0800Z_W141_5.md` for full session detail.
+**Last reviewed:** 2026-12-04T16:25:30Z (W141.7 — W141.7: NBA box scores from API-NBA free plan built+deployed, key on box, proof run, 14 missed games cached; switch not flipped) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_1625_W141_7.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
