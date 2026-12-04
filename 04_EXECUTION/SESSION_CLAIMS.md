@@ -1587,3 +1587,4 @@
 | 2026-12-04T22:23:45Z | W143.1 | CLOSED — merge confirmed, HEAD (8e6ee40) is ancestor of origin/main — D6 layer 5 net rule + props arm orders credit layers 2/7; PR #705 merged |
 | 2026-12-04T22:29:48Z | W143.5 | CLOSED — merge confirmed, HEAD (9fcb450) is ancestor of origin/main — W143.5: disk growth cut at writers (thin_capture compress, settle alarm collapse, 3 registry lines live); rate target 0.2 NOT met, NBA ledgers held; PR #709 |
 | 2026-12-04T23:41:23Z | B-142 | W144.3 placement A/B by game parity, built OFF. PURPOSE: EXECUTION E1/E3 - concurrent control for placement changes |
+| 2026-12-04T23:41:23Z | W144.4,GG-2036,GG-2049 | W144.4 multigame NBA combo shadow ledger. PURPOSE: B1/B4 breadth (MULTIGAME_COMBO T3 -> SHADOW) |
