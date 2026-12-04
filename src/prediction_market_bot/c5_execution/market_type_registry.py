@@ -1133,6 +1133,15 @@ for _mt in _NBA_ENGINE_PROP_TYPES:
         promote_cell_status(_mt, _bd, CellStatus.SHADOW, superseding_reference="EXP-047")
 
 
+# --- W142.1: NFL passing yards T1 -> SHADOW (THIN-MARKET pre-registration, frozen 2026-10-20, accepted by the operator 2026-10-19) ---
+# Rows exist: the live cron scripts/passyds_prekickoff_snapshot.py (W81.3) writes exp_output/PREGAME_SHADOW_PASSYDS/snap_*.jsonl with the frozen
+# strike model's model_p (pre24h = the 12-48 h T1 window, pre2h, pre30). Box read 2026-12-04: 6,488 rows, 5,857 with model_p, 177 events.
+# SHADOW is evaluate-and-log: no order, position, fill, stake or kelly_fraction.
+promote_cell_status(MarketType.NFL_PLAYER_PASS_YDS, ExecutionBand.T1_MULTI_DAY, CellStatus.SHADOW, superseding_reference="THIN-MARKET-2026-10-20")
+
+# NFL same-game combo T1/T2/T3 stay NOT_IMPLEMENTED until scripts/nfl_combo_shadow.py has a cron on the box (task nfl_combo_shadow_install,
+# operator approval by name); they flip to SHADOW the turn its first row lands (EXP-NFLCOMBO-003, 12_EXPLORATORY/nfl_combos/PREREG_BANDS.md).
+
 # --- EXP-038 / W69.2: NBA game cells, flipped to SHADOW by evidence, not by hand ---
 # scripts/nba_cell_autoflip.py (daily cron) appends a record to NBA_PROMOTIONS_FILE only after a cell holds >=1 valid
 # regular-season row (same predicate as scripts/w59_3_nba_flip_check.py). This loader applies those records at import.
