@@ -1573,3 +1573,4 @@
 | 2026-12-04T18:52:04Z | W142.2 | CLOSED — merge confirmed, HEAD (819b784) is ancestor of origin/main — W142.2: NBA rotation provider for PAM / archive splits, props runner logging keys, archive overall fix; merged #702/#703, on box (RSS +20 MB, 268/280 rows known); switches OFF (commit 63af466) |
 | 2026-12-04T18:53:08Z | W142.2 | CLOSED — W142.2: NBA rotation provider for the PAM / archive splits (GG-2046), props runner loads only the 3 logging keys (GG-2047), archive `overall` snapshot bug found and fixed (GG-2048); switches stay OFF (commit `63af466 (PR #702, merged, on the box)`) |
 | 2026-12-04T19:06:49Z | TBD | W143.4 D5(b) NBA rotation split S7 + PM_NBA_BOX_SOURCE switch reach. PURPOSE: moves D5(b) NBA personnel/availability aggregated->applied |
+| 2026-12-04T19:10:16Z | W143.3 | W143.3 NHL T5 cells (final 5 min slice of the in-play pricer). PURPOSE: BREADTH B1/B3 NHL T5 (3 cells, flip when rows exist) |
