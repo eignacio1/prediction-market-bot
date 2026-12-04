@@ -1540,3 +1540,4 @@
 | 2026-12-04T15:05:23Z | W141.3 | CLOSED — merge confirmed, HEAD (8925364) is ancestor of origin/main — W141.3: NBA rest / 3-in-4 density logged split S6 (EXP-NBADEPTH-002) merged via PR #682; orders unchanged; D5(b) seat count unchanged |
 | 2026-12-04T15:06:02Z | TBD | --help |
 | 2026-12-04T15:06:15Z | --help | CLOSED — merge confirmed, HEAD (ae1ec76) is ancestor of origin/main — Accidental claim row from a --help probe of claim_session.sh (no session); ignore |
+| 2026-12-04T15:06:18Z | W141.2 | CLOSED — merge confirmed, HEAD (40e1b12) is ancestor of origin/main — W141.2: leaf map challenger (900 leaves, 0 armed) shadow candidate merged #683, box HEAD verified; forward starts after 2026-12-04T15:05:40Z; layer-5 what-if 23->31 by games, 23->0 by net (operator call); box row-level logging not yet read |
