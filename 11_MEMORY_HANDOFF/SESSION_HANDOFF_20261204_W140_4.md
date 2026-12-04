@@ -2,7 +2,7 @@
 task_id: W140.4
 tier: STANDARD
 timestamp: 2026-12-04T03:30:00Z
-commit: pending
+commit: dce1d78
 one_line_summary: W140.4: whole-file-read detector now sees parameterized readers (309 found, 94 recurring); 2 ledger readers streamed, 31 marked bounded; recurring 94 -> 61; not deployed, box not read
 gg_touched: GG-2034, GG-2014, GG-2030
 adr_touched: none
@@ -31,3 +31,9 @@ Paper-portfolio JSON readers (9.6 MB local cache copy of the box's MLB T4 portfo
 - Marked entries assume the path is the committed file.
 - Local Python 3.11 env cannot collect some tests (pyarrow / numpy mismatch); the full suite result is in the PR's CI.
 - The session claim push was rejected (concurrent push); the claim commit rides with this branch.
+
+## Strategic Decisions This Session
+None — implementation-only session.
+
+## Pending / resume
+CI: Test Suite run 47276137143 success (workflow_dispatch). After merge of PR #680: `deploy_truth_read`, then `mem_sample_read` after a slate (not done this session). Resume: read BURN_DOWN.md W140.4; batch 4 = paper-portfolio JSON readers, and un-exempt the W140.1-3 files.
