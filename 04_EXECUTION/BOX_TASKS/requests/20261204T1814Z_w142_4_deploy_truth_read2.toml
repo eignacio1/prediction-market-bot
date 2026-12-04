@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W142.4: is 0fdbd2f on the box yet (box HEAD vs origin/main)"

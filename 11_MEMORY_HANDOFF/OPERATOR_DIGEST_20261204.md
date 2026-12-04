@@ -34,3 +34,26 @@ The switch that makes every built split record its result is in place but not tu
 
 ## NBA box scores: a new source is built, not switched on (W141.7)
 We now have a legal, free source for NBA box scores (API-Sports) wired in and tested. Your key is installed on the server. I checked it against 10 games ESPN already gave us: 200 players, and minutes, points and threes matched exactly. Rebounds and assists differed by one in 4 of 1,000 numbers. I did not load the 14 games we missed into the live data. The data is saved and ready, but you or the window should decide whether a one-off difference is acceptable. I never read their terms (their site blocks automated reading), and your key is visible in this chat, so replace it if you like. No money at risk. Pillar: breadth (props inputs).
+
+**W142.1 (NFL parlays + passing yards).** Passing yards is now counted as logging: it was already recording data on the server, it just wasn't registered. The NFL parlay arm is built and pre-registered but not switched on, because it needs a server cron you have to approve: `nfl_combo_shadow_install`. I also cut its memory use roughly in half; the server is small, so I'd like a memory read before you approve. Expect coverage numbers only this season, not a verdict. Pillar moved: BREADTH (one cell now, three more once approved). No real money involved.
+## W142.6 — NFL in-play from a permitted scoreboard
+- Built the in-play feed for the last quarter of NFL games using the API-Sports account you already have. It uses about 56 of the 100 daily calls on a full Sunday.
+- It cannot do the earlier quarters: the feed has no possession or down, and the free plan is too slow for minute-by-minute.
+- It is merged and on the server but switched off. Nothing logs and no money is involved.
+- Open question for Sunday: nobody has seen the feed's clock during a live game, so the window will read the first games and then turn the prices on.
+- Pillar: BREADTH (NFL last-quarter cells). Zero cells logging yet; they count once the switch is flipped.
+# Operator digest — W142.3 (2026-12-04)
+
+**Pillar moved:** DEPTH (NFL matchup input is current for the new challenger model).
+- The NFL challenger model was reading matchup data that stopped at 11-10, three weeks stale for Sunday. It now reads a separate, dated book that runs through week 12. Replay on Sunday's 12-game slate ran clean.
+- Your live NFL book and the router were not touched, so Monday's 12-08 look is not contaminated.
+- One surprise: the data provider quietly re-scored old seasons after 11-10, so a rebuild doesn't match the old snapshot exactly. The shift is small (about 15% of normal spread).
+- Challenger is still switched off. Turning it on is your call, and it needs a deploy.
+- **Your call after 12-08 10:00Z:** switch the live NFL book to the new one. It restarts NFL's per-leaf record, so it isn't free.
+- Not proven until a live game: the box run, and the new weekly build step (first real run 12-08).
+No real money touched.
+
+## W142.4 — false "silent" alarms fixed, and a list of what we depend on
+The alarm that said the combo-order job had gone quiet was wrong: that job only runs once a day, and the alarm assumed it ran all day. It blocked two installs yesterday. Fixed and checked live on the server: at 18:17Z it read healthy, a day after its last run. The same flaw was in two other alarms, also fixed.
+New: a register of every outside website the bot calls. CI now fails if a new one is added without an entry. Where we have no backup: Kalshi (the only venue), ESPN and the NBA's own sites (both blocking the server), the NHL feed, GitHub (NFL data, injuries, NBA schedule), and a few smaller ones. Nobody has read most providers' terms yet; the register says so.
+Nothing changed on money: still zero real capital at risk.

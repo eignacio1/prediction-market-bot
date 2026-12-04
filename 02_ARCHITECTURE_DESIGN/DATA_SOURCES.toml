@@ -1,0 +1,189 @@
+# DATA_SOURCES.toml -- one entry per external host the bot calls (W142.4, operator 12-03: the ESPN block showed this guardrail was missing).
+# Last reviewed: 2026-12-04 (W142.4)
+#
+# `scripts/data_sources.py --check` fails CI when a host named in src/ scripts/ .github/ deploy/ has no entry here, when an entry is
+# incomplete, or when an entry lists a host no code mentions. `--report` prints runs/day per entry, measured from deploy/cron*.
+#
+# Fields (all required unless noted):
+#   id, hosts[], role (data | venue | documentation_link | reference_only), feeds, terms, budget, single_point_of_failure (bool),
+#   second_source (required when single_point_of_failure = false), calls_per_run (role data/venue: a number only where someone read the
+#   code, else "not read"), libraries[] (optional: fetcher libraries that call these hosts with no URL literal in our code), status (optional).
+#
+# HONESTY RULES. `terms = "not read"` means nobody has read this provider's terms for this project: it is NOT "permitted". A URL here
+# means a person read it and the repo cites it. `budget` is what a provider states or the repo enforces; "none stated" is not "unlimited".
+# A second source counts only if the repo can actually switch to it today; a hope is `single_point_of_failure = true`.
+# The operator ruled 12-03 16:33 PT: no routing around a block (no other host, no changed header, no retry-around).
+
+[[source]]
+id = "kalshi_prod"
+hosts = ["api.elections.kalshi.com", "external-api.kalshi.com"]
+role = "venue"
+feeds = "Every market price, ladder and order book the bot reads (price archive, dense capture, ride board, router inputs, in-play pricers) and the settlement result of every market. Read-only calls today: Kalshi is the only venue and no real order is placed (Hard Rule 2)."
+terms = "read 2026-11-25 for the RFQ endpoints per the header of src/prediction_market_bot/c5_execution/kalshi_rfq.py (docs.kalshi.com); the account terms of use are not read"
+calls_per_run = "not read"
+budget = "Basic read tier 200 tokens/s = ~20 default requests/s, DERIVED from docs.kalshi.com (scripts/archive_dense_install.py); GET /account/limits is the authority. The dense-capture install refuses above half of it (10 req/s)."
+second_source = ""
+single_point_of_failure = true
+status = "external-api.kalshi.com is the live trading-API base URL constant in kalshi_client.py (_KALSHI_LIVE_BASE_URL); api.elections.kalshi.com is the host the capture and shadow scripts read. Same venue either way, not a second source."
+
+[[source]]
+id = "kalshi_demo"
+hosts = ["external-api.demo.kalshi.co"]
+role = "venue"
+feeds = "The demo exchange: the ADR-0072 arm-order forward test, demo fills and markouts, the combo RFQ demo. Demo money only."
+terms = "not read"
+calls_per_run = "not read"
+budget = "same account limits as production per the Kalshi docs; not measured separately"
+second_source = ""
+single_point_of_failure = true
+
+[[source]]
+id = "espn"
+hosts = ["site.api.espn.com", "sports.core.api.espn.com"]
+role = "data"
+feeds = "NBA/NFL scoreboard and tip times, NBA box scores, NFL live scores for the in-play pricer, injury and result feeds, legacy MLB/NBA paper paths, lineup-window capture."
+terms = "not read"
+calls_per_run = "not read"
+budget = "none stated"
+second_source = ""
+single_point_of_failure = true
+status = "BLOCKED for the box: site.api.espn.com scoreboard and summary return 403 from 12-03 (GG-2033, GG-2036..2039); sports.core.api.espn.com answered 200 on 12-04 01:34Z but is NOT used (operator: no routing around the block). Stopgaps in place: vendored NBA schedule (data/reference/nba_schedule_2026_27.json), nflverse injuries, API-Sports box scores. NFL in-play pricer reads BLIND."
+
+[[source]]
+id = "nba_official"
+hosts = ["stats.nba.com", "cdn.nba.com", "ak-static.cms.nba.com"]
+role = "data"
+feeds = "NBA player/team stat tables and live box scores (via the nba_api library and direct calls), NBA injury-report PDFs (ak-static, relayed through a GitHub workflow), live scoreboard JSON."
+terms = "not read"
+calls_per_run = "not read"
+budget = "none stated"
+second_source = ""
+single_point_of_failure = true
+libraries = ["nba_api"]
+status = "stats.nba.com and cdn.nba.com refuse the box (403, GG-2033, data_offload TRIAGE); not scraped around. ak-static.cms.nba.com 403s the box datacenter IP but serves GitHub runners (GG-1030), so injury-report PDFs are fetched by .github/workflows/nba_ir_relay.yml; scripts/nba_lineup_window_capture.py still names the host directly (not verified from this window what it gets on the box)."
+
+[[source]]
+id = "api_sports_nba"
+hosts = ["v2.nba.api-sports.io"]
+role = "data"
+feeds = "NBA box scores for the props engine and the player-points shadow (the permitted replacement for the ESPN box scores, W141.7)."
+terms = "free plan, 100 requests/day, per the header of src/prediction_market_bot/c1_signal_ingestion/nba_apisports.py; the full terms page is not read"
+calls_per_run = "not read"
+budget = "100 requests/day on the free plan; the code stops routine work at 60 and never goes past 90 (per-UTC-day counter on disk)"
+second_source = ""
+single_point_of_failure = true
+status = "needs API_SPORTS_KEY in the box .env; equality proof against ESPN shape is scripts/nba_apisports_equality_proof.py."
+
+[[source]]
+id = "api_sports_nfl"
+hosts = ["v1.american-football.api-sports.io"]
+role = "data"
+feeds = "NFL live scoreboard (score by quarter, status, timer) for the T5 last-quarter in-play shadow rows (EXP-NFLINPLAY-002), the permitted replacement for the ESPN scoreboard (W142.6, GG-2037). Also the line source: nflverse games.csv via raw.githubusercontent.com (entry above)."
+terms = "free plan, same key as api_sports_nba, its own 100 requests/day counter (read 12-04 from /status); the full terms page is not read (site 403s automated readers; operator waived 12-04)"
+calls_per_run = "at most 1 (GET /games?live=all); a cron tick that is not due makes none"
+budget = "100 requests/day; one call per 6 min in the late-game window, one per 30 min otherwise; simulated 13-game Sunday 56 calls; code stops routine work at 80 and never goes past 90 (data/raw/nfl_apisports/budget.json)"
+second_source = ""
+single_point_of_failure = true
+status = "default OFF: used only when PM_NFL_INPLAY_SOURCE=apisports; no price until PM_NFL_INPLAY_TIMER declares the timer unit (unverified until a live game, 12-06)."
+
+[[source]]
+id = "mlb_statsapi"
+hosts = ["statsapi.mlb.com"]
+role = "data"
+feeds = "MLB schedule, live game state for T4, boxscores (lineups, umpires), game history and features, resolution of MLB paper positions. MLB is idle until the 2027 season."
+terms = "not read (the code comments call it public and unauthenticated)"
+calls_per_run = "not read"
+budget = "none stated; scripts/data_offload.py pauses 0.5 s per call"
+second_source = "GitHub Actions runner fetch (.github/workflows/mlb_games_cache_sync.yml, mlb_features_sync.yml) writes the games cache and features the box cannot fetch itself; it still reads the same MLB host"
+single_point_of_failure = false
+status = "the box gets HTTP 406 on range queries (GG-470); single-date queries answer 200. The 'second source' is a second route to the same provider, so an MLB outage still stops it: treat as a SPOF in season."
+
+[[source]]
+id = "baseball_savant"
+hosts = ["baseballsavant.mlb.com"]
+role = "data"
+feeds = "Baseball Savant leaderboard CSVs (expected stats, barrels, percentiles, arsenals) for the MLB engine and the data offload."
+terms = "public CSV export, 1 request per 3 s per data_offload TRIAGE.md; the site terms are not read"
+calls_per_run = "not read"
+budget = "1 request per 3 s (PAUSE_S in scripts/data_offload.py, enforced in code)"
+second_source = ""
+single_point_of_failure = true
+
+[[source]]
+id = "nhl_api"
+hosts = ["api-web.nhle.com", "api.nhle.com"]
+role = "data"
+feeds = "NHL schedule, live game state, event store (play-by-play), officials, goalie game logs; feeds the NHL shadow, the NHL event store and the in-play shadow."
+terms = "public API; the domain carries Content-Signal ai-train=no (we do not train AI) per data_offload TRIAGE.md; the terms page is not read"
+calls_per_run = "not read"
+budget = "0.5-1 s pause per call in scripts/data_offload.py; none stated by the provider"
+second_source = "MoneyPuck game-by-game CSVs cover some team/goalie history only (not schedule or live state)"
+single_point_of_failure = true
+status = "second_source above is partial, so the NHL schedule and live feed are a SPOF."
+
+[[source]]
+id = "moneypuck"
+hosts = ["moneypuck.com"]
+role = "data"
+feeds = "NHL season summaries and team game-by-game CSVs (data offload, depth factors)."
+terms = "free, non-commercial, must credit MoneyPuck.com, 1 request per 3 s (12_EXPLORATORY/data_offload/TRIAGE.md)"
+calls_per_run = "not read"
+budget = "1 request per 3 s (PAUSE_S 2.0 s in scripts/data_offload.py)"
+second_source = ""
+single_point_of_failure = true
+status = "credit requirement: any published use must credit MoneyPuck.com; nothing is published today."
+
+[[source]]
+id = "offload_probe_sites"
+hosts = ["umpscorecards.com", "kofsports.com", "www.pro-football-reference.com"]
+role = "data"
+feeds = "Reachability probes in scripts/data_offload.py (one capped sample each) to decide whether the server may fetch these families; no model input."
+terms = "not read"
+calls_per_run = "not read"
+budget = "probe only; a 401/403/429 or challenge page stops the family for the night (data_offload politeness rule)"
+second_source = "none needed: nothing depends on them"
+single_point_of_failure = false
+
+[[source]]
+id = "sharp_football"
+hosts = ["www.sharpfootballanalysis.com"]
+role = "data"
+feeds = "NFL situational stat tables captured Tuesday/Wednesday 21:41Z by scripts/source_capture_nfl.py (input capture for NFL depth factors)."
+terms = "not read"
+calls_per_run = "not read"
+budget = "2 runs/week from cron; per-run page count not read"
+second_source = ""
+single_point_of_failure = true
+
+[[source]]
+id = "open_meteo"
+hosts = ["api.open-meteo.com", "previous-runs-api.open-meteo.com"]
+role = "data"
+feeds = "NFL game-day weather forecast captures (exp_output/NFL_WEATHER) for the NFL weather factor."
+terms = "not read"
+calls_per_run = "not read"
+budget = "none stated"
+second_source = "backfill CSV (decision_trees/filter_data/nfl_weather_backfill.csv) covers history only, not a live forecast"
+single_point_of_failure = true
+
+[[source]]
+id = "github"
+hosts = ["github.com", "raw.githubusercontent.com", "api.github.com"]
+role = "data"
+feeds = "nflverse schedules / injuries / game results (NFL event store), sportsdataverse NBA schedule and event store, the Chadwick people register, Muse's private archive repo (pinned-SHA read), and the project's own repo (deploy, CI)."
+terms = "nflverse data licence linked in decision_trees/filter_data/nfl_board_library_meta.json (nflverse-data LICENSE.md); GitHub terms not read"
+calls_per_run = "not read"
+budget = "api.github.com is authenticated with a token from .env (GH_TOKEN); rate limit not read; downloads are release assets"
+second_source = ""
+single_point_of_failure = true
+status = "the NFL event store, NFL injuries (post-ESPN block) and NBA schedule refresh all ride this one host; deploys and CI run from it."
+
+[[source]]
+id = "polymarket"
+hosts = ["clob.polymarket.com"]
+role = "reference_only"
+feeds = "Nothing. The Polymarket venue adapter is reference code; no Polymarket build work (operator 10-27)."
+terms = "not read"
+budget = "not called"
+second_source = "not applicable"
+single_point_of_failure = false

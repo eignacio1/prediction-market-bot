@@ -482,8 +482,8 @@ evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
 [[cell]]
 market = "nfl_player_pass_yds"
 band = "T1"
-status = "not_implemented"
-serving_model = "passyds_strike_v1 (frozen, sha256 1053c843...; not yet serving)"
+status = "shadow"
+serving_model = "passyds_strike_v1 (frozen, sha256 1053c843...; serving via scripts/passyds_prekickoff_snapshot.py, rows carry model_p; W142.1 box read 12-04: 6,488 rows, 5,857 with model_p)"
 factors = ["N18", "N19"]
 evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
 

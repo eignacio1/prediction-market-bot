@@ -1557,3 +1557,16 @@
 | 2026-12-04T16:25:51Z | W141.7 | CLOSED — W141.7: NBA box scores from API-NBA free plan built+deployed, key on box, proof run, 14 missed games cached; switch not flipped (commit `46c12be`) |
 | 2026-12-04T16:27:26Z | W141.7 | CLOSED — merge confirmed, HEAD (2b6441b) is ancestor of origin/main — W141.7: NBA box scores from API-NBA built+deployed (#685-#697), key on box, proof run, 14 games cached, switch not flipped |
 | 2026-12-04T16:43:08Z | GG-2046,GG-2047 | W142.2 NBA PAM/archive provider + GG-2047. PURPOSE: D5(b) NBA PAM applied; share of NBA rows with known PAM leaf |
+| 2026-12-04T16:43:09Z | B-161 | W142.1 NFL combo T1/T2/T3 + PASS_YDS T1 shadow. PURPOSE: BREADTH B1/B4 + pot of gold |
+| 2026-12-04T16:43:11Z | W142.4 | W142.4 silent-arm windows follow schedule + DATA_SOURCES registry. PURPOSE: PLUMBING (false SILENT alarms blocking installs) |
+| 2026-12-04T16:45:02Z | W142.3,GG-2044 | W142.3 NFL matchup book v3 (dated PIT, off-box, v3 loader only). PURPOSE: DEPTH D1/D4 NFL |
+| 2026-12-04T17:18:47Z | W142.6, GG-2037, EXP-NFLINPLAY-002 | W142.6 NFL in-play on API-Sports scoreboard (T5). PURPOSE: BREADTH B1/B3 NFL T5 cells + GG-2037 data root; measure: calls/Sunday, T5 rows once flag flips |
+| 2026-12-04T18:14:17Z | W142.1 | CLOSED — W142.1: NFL passing-yards T1 flipped to SHADOW (rows already live); NFL combo T1/T2/T3 pre-registered, band-tagged, GG-2045 fixed in code, left NOT_IMPLEMENTED until the cron is installed (commit `697b26d`) |
+| 2026-12-04T18:14:46Z | W142.1 | CLOSED — merge confirmed, HEAD (702328f) is ancestor of origin/main — NFL passing-yards T1 SHADOW; combo T1/T2/T3 pre-registered, GG-2045 fixed in code, cells await nfl_combo_shadow_install |
+| 2026-12-04T18:14:51Z | W142.6 | CLOSED — W142.6: NFL T5 in-play on API-Sports scoreboard merged (#701), flag-gated, 56/100 calls Sunday; T4 no fit; no rows yet (commit `a08922e`) |
+| 2026-12-04T18:15:39Z | W142.6 | CLOSED — merge confirmed, HEAD (0a8430c) is ancestor of origin/main — NFL T5 in-play on API-Sports scoreboard merged (#701), flag-gated; no rows until 12-06 flip |
+| 2026-12-04T18:14:11Z | W142.3 | CLOSED — W142.3: dated point-in-time NFL matchup book (84 weeks, 2022-2026 wk 12) built off the box in the weekly nfl_event_store workflow and read ONLY by the v3 challenger; live book, filter_supply and router untouched; 12-06 slate replay weeks_missing 3 -> 0 (commit `3c58340`) |
+| 2026-12-04T18:16:25Z | W142.3 | CLOSED — merge confirmed, HEAD (edf5a3b) is ancestor of origin/main — dated NFL matchup book v3 merged (#700 3c58340); live book untouched |
+| 2026-12-04T18:17:20Z | W142.3 | CLOSED — merge confirmed, HEAD (3732e28) is ancestor of origin/main — dated NFL matchup book v3 merged (#700 3c58340); live book untouched |
+| 2026-12-04T18:17:56Z | W142.4 | CLOSED — W142.4: silent-arm windows follow cron (GG-2042 resolved, live on box) + DATA_SOURCES.toml registry with CI check (commit `0fdbd2f`) |
+| 2026-12-04T18:18:17Z | W142.4 | CLOSED — merge confirmed, HEAD (2cac42c) is ancestor of origin/main — silent-arm windows follow cron + DATA_SOURCES registry; GG-2042 resolved, live on box (PR #698, 0fdbd2f; close 2cac42c) |

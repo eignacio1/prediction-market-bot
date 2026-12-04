@@ -30,11 +30,18 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from prediction_market_bot.nfl_engine import combo_price as CP  # noqa: E402
+from prediction_market_bot.pregame_shadow.bands import band_for_horizon  # noqa: E402
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 MODEL_ID = "nfl_combo_shadow_w133_4"
+BAND_MODEL_ID = "nfl_combo_shadow_w142_1"   # rows carry `band` + `line_source` from W142.1 (cells T1/T2/T3, EXP-NFLCOMBO-003)
 SEASON = 2026
-WINDOW_MIN = (0.0, 24 * 60.0)        # games kicking off within 0-24 h (a Sunday slate is priced from the day before)
+WINDOW_MIN = (0.0, 48 * 60.0)        # W142.1: 0-48 h so the T1 window (12-48 h) is covered; EXP-NFLCOMBO-001 scored rows (T-120 / T-30) are unchanged
+SCHEDULE_CANDIDATES = (              # GG-2045: the first one that exists. The box has the first; the second is the dev / Muse store.
+    ("exp_output", "NFL", "cache_w47", "schedule_extended.parquet"),
+)
+LEGACY_SCHEDULE_DIR = ("exp_output", "NFL_EVENTS", "raw", "schedules")
+LADDER_SERIES = ("KXNFLSPREAD", "KXNFLTOTAL")
 UNQUOTED_SAMPLE = 0.05               # share of no-quote, no-volume combos logged anyway (coverage of how often a price exists)
 DEFAULT_FEE_MULT = 0.07              # taker; combo multiplier unverified
 EDGE_MARGIN = 0.03                   # same margin over ask+fee the NBA prereg uses
@@ -96,33 +103,97 @@ def fetch_open_combos(keep=None, seen: dict | None = None, max_pages: int = MAX_
 
 
 def load_schedule(path: str | None):
+    """GG-2045: default to the schedule the box has (``schedule_extended.parquet``, no closing lines), else the legacy NFL_EVENTS store
+    (which has them). A frame without ``spread_line`` / ``total_line`` is fine: ``Slate`` then takes lines from the Kalshi ladders and the
+    library from the frozen committed snapshot. Nothing found -> a clear exit naming every path tried."""
     import pandas as pd
     if path is None:
-        cands = sorted((ROOT / "exp_output" / "NFL_EVENTS" / "raw" / "schedules").glob("*.parquet"))
-        if not cands:
-            raise SystemExit("no schedule given and none under exp_output/NFL_EVENTS/raw/schedules")
-        path = str(cands[-1])
+        tried = [ROOT.joinpath(*c) for c in SCHEDULE_CANDIDATES]
+        legacy = sorted(ROOT.joinpath(*LEGACY_SCHEDULE_DIR).glob("*.parquet"))
+        found = [c for c in tried if c.exists()] + legacy[-1:]
+        if not found:
+            raise SystemExit("no schedule given and none found: " + ", ".join(str(t) for t in tried + [ROOT.joinpath(*LEGACY_SCHEDULE_DIR)]))
+        path = str(found[0])
     return pd.read_parquet(path) if path.endswith(".parquet") else pd.read_csv(path)
 
 
-class Slate:
-    """Schedule-backed game map + a per-game board cache (a game's board is built once per run)."""
+def fetch_series_markets(series: str, max_pages: int = 20) -> list:
+    """Open markets of one (small) series, e.g. KXNFLSPREAD. [] on a failed page (the caller records no_ladder, never guesses)."""
+    out, cur = [], ""
+    for _ in range(max_pages):
+        q = {"status": "open", "series_ticker": series, "limit": 1000, **({"cursor": cur} if cur else {})}
+        d = None
+        for i in range(3):
+            try:
+                req = urllib.request.Request(KALSHI + "/markets?" + urllib.parse.urlencode(q), headers={"User-Agent": "research-client"})
+                d = json.load(urllib.request.urlopen(req, timeout=60))
+                break
+            except Exception:
+                time.sleep(2 + i)
+        if d is None:
+            return out
+        out += d.get("markets", [])
+        cur = d.get("cursor") or ""
+        if not cur:
+            break
+    return out
 
-    def __init__(self, sched, season: int = SEASON):
+
+def ladder_lines(markets_by_series: dict) -> dict:
+    """{event suffix: (home spread line, total line)} from the Kalshi spread / total ladders (the same reading the W141.4 v3 challenger uses:
+    mid-price ladder, linear crossing of 0.5, never extrapolated). A game whose ladder does not straddle 0.5 is absent (no line, no board)."""
+    from prediction_market_bot.pregame_shadow.nfl_v3_challenger import game_ladders, ladder_median
+    by_ev: dict = {}
+    for series, ms in markets_by_series.items():
+        for m in ms or []:
+            ev = (m.get("event_ticker") or m.get("ticker", "").rsplit("-", 1)[0])
+            if "-" in ev:
+                by_ev.setdefault(ev.split("-", 1)[1], {}).setdefault(series, []).append(m)
+    out = {}
+    for suf, per in by_ev.items():
+        for lad in game_ladders(per).values():
+            sp, _ = ladder_median(lad["spread"])
+            tt, _ = ladder_median(lad["total"])
+            if sp is not None and tt is not None:
+                out[suf] = (sp, tt)
+    return out
+
+
+class Slate:
+    """Schedule-backed game map + a per-game board cache (a game's board is built once per run).
+
+    GG-2045: when the schedule carries closing lines (``spread_line`` / ``total_line``) the library and lines come from it as before
+    (``line_source`` "schedule"). When it does not (the box's ``schedule_extended.parquet``), the library is the frozen committed
+    ``nfl_board_library.csv`` and the lines are the Kalshi ladders passed as ``lines_override`` (``line_source`` "kalshi_ladder")."""
+
+    def __init__(self, sched, season: int = SEASON, lines_override: dict | None = None, library_frame=None):
         from prediction_market_bot.nfl_engine.board_v2 import build_library
         from prediction_market_bot.nfl_engine.forward_test import games_from_schedule
+        import pandas as pd
         self.games = games_from_schedule(sched, season)
-        self.lib = build_library(sched, before_season=season)
-        rows = sched[(sched.season == season) & (sched.game_type == "REG")]
-        _a = {"LA": "LAR"}
-        self.lines = {}
-        for r in rows.itertuples():
-            import pandas as pd
-            if pd.notna(r.spread_line) and pd.notna(r.total_line):
-                d = pd.Timestamp(r.gameday)
-                h, a = _a.get(r.home_team, r.home_team), _a.get(r.away_team, r.away_team)
-                key = f"{d:%y}{CP_MON[d.month - 1]}{d:%d}{a}{h}"
-                self.lines[key] = (float(r.spread_line), float(r.total_line))
+        has_lines = "spread_line" in sched.columns and "total_line" in sched.columns
+        if has_lines:
+            self.lib = build_library(sched, before_season=season)
+        else:
+            if library_frame is None:
+                from prediction_market_bot.pregame_shadow.nfl_v3_challenger import load_library_frame
+                library_frame = load_library_frame()[0]
+            self.lib = build_library(library_frame, before_season=season)
+        self.lines, self.line_source = {}, {}
+        if has_lines:
+            rows = sched[(sched.season == season) & (sched.game_type == "REG")]
+            _a = {"LA": "LAR"}
+            for r in rows.itertuples():
+                if pd.notna(r.spread_line) and pd.notna(r.total_line):
+                    d = pd.Timestamp(r.gameday)
+                    h, a = _a.get(r.home_team, r.home_team), _a.get(r.away_team, r.away_team)
+                    key = f"{d:%y}{CP_MON[d.month - 1]}{d:%d}{a}{h}"
+                    self.lines[key] = (float(r.spread_line), float(r.total_line))
+                    self.line_source[key] = "schedule"
+        for key, ln in (lines_override or {}).items():
+            if key not in self.lines and key in self.games:
+                self.lines[key] = (float(ln[0]), float(ln[1]))
+                self.line_source[key] = "kalshi_ladder"
         self._boards: dict = {}
 
     def board(self, suf: str):
@@ -186,9 +257,10 @@ def eligible(m: dict, now: datetime, tip_for):
     return suf, mins, bid, ask, has_bid, has_ask
 
 
-def build_rows(combos: list, board_for, game_for, tip_for, now: datetime, run_id: str, players=None, to_nfl=None) -> list:
+def build_rows(combos: list, board_for, game_for, tip_for, now: datetime, run_id: str, players=None, to_nfl=None, source_for=None) -> list:
     """Pure core (tested). board_for(suffix) -> Board|None; game_for(suffix) -> (away, home)|None; tip_for(suffix) -> datetime|None.
-    ``players`` = a player_layer.PlayerPricer (None: player legs stay unpriced)."""
+    ``players`` = a player_layer.PlayerPricer (None: player legs stay unpriced). ``source_for(suffix)`` -> where the main lines came from.
+    Every row carries ``band`` (T1 12-48 h, T2 4-8 h, T3 15-60 min before kickoff, else None) so the per-band cells can be read apart."""
     rows = []
     for m in combos:
         e = eligible(m, now, tip_for)
@@ -202,7 +274,8 @@ def build_rows(combos: list, board_for, game_for, tip_for, now: datetime, run_id
              else CP.price_combo(None, "", "", legs))
         arm, ey, en = pick_arm(r["p_all"], bid if has_bid else 0.0, ask if has_ask else 0.0)
         rows.append(dict(
-            run_id=run_id, ts_utc=now.isoformat(), model_id=MODEL_ID, market_ticker=m["ticker"], game=suf, minutes_to_tip=round(mins, 1),
+            run_id=run_id, ts_utc=now.isoformat(), model_id=BAND_MODEL_ID, market_ticker=m["ticker"], game=suf, minutes_to_tip=round(mins, 1),
+            band=band_for_horizon(mins / 60.0), line_source=(source_for(suf) if source_for else None),
             yes_bid=bid if has_bid else None, yes_ask=ask if has_ask else None, last_price=_f(m, "last_price_dollars") or None,
             volume=_f(m, "volume_fp"), quote_state=("bid" if has_bid else "-") + ("ask" if has_ask else "-"),
             market_p=(ask if has_ask else None), fee_at_ask_default=(fee_default(ask) if has_ask else None), fee_multiplier_verified=False,
@@ -225,7 +298,7 @@ def load_players(cache: str):
         from prediction_market_bot.nfl_engine import player_layer as PL
         from prediction_market_bot.pregame_shadow.nfl_forecaster import kalshi_to_nflverse
         layer = PL.load_frozen(ROOT / "models")
-        d = PL.load_week_stats(Path(cache), range(2018, SEASON + 1))
+        d = PL.load_week_stats(Path(cache), range(2018, SEASON + 1), columns=PL.RUNTIME_COLS)
         if d.empty:
             raise RuntimeError(f"no player-week parquet under {cache}")
         return PL.PlayerPricer(layer, PL.Roster(layer, d)), kalshi_to_nflverse
@@ -239,6 +312,7 @@ def main(argv=None) -> int:
     ap.add_argument("--schedule")
     ap.add_argument("--out", default=str(ROOT / "exp_output" / "COMBO_SHADOW"))
     ap.add_argument("--now")
+    ap.add_argument("--ladders", help="JSON {series: [markets]} of KXNFLSPREAD / KXNFLTOTAL (offline replay); default pages Kalshi")
     ap.add_argument("--combos", help="JSON list of combo markets (offline replay); default pages Kalshi")
     ap.add_argument("--player-cache", default=str(ROOT / "exp_output" / "NFL" / "passyds_cache"),
                     help="nflverse player-week parquet cache for the player layer (W134.4); missing -> player legs stay unpriced")
@@ -254,7 +328,12 @@ def main(argv=None) -> int:
     now = datetime.fromisoformat(a.now) if a.now else datetime.now(timezone.utc)
     now = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
     tracemalloc.start()
-    slate = Slate(load_schedule(a.schedule))
+    sched = load_schedule(a.schedule)
+    lines_override = None
+    if "spread_line" not in sched.columns or "total_line" not in sched.columns:     # GG-2045: the box schedule has no closing lines
+        mk = json.load(open(a.ladders)) if a.ladders else {s_: fetch_series_markets(s_) for s_ in LADDER_SERIES}  # ledger-read-ok: offline-replay fixture of a few hundred market dicts, not a ledger
+        lines_override = ladder_lines(mk)
+    slate = Slate(sched, lines_override=lines_override)
     seen: dict = {}
     if a.combos:
         allc = json.load(open(a.combos))
@@ -270,7 +349,8 @@ def main(argv=None) -> int:
         g = slate.games.get(suf)
         return (g["away"], g["home"]) if g else None
 
-    rows = build_rows(combos, slate.board, game_for, slate.tip, now, now.strftime("%Y%m%dT%H%M%SZ"), players=players, to_nfl=to_nfl)
+    rows = build_rows(combos, slate.board, game_for, slate.tip, now, now.strftime("%Y%m%dT%H%M%SZ"), players=players, to_nfl=to_nfl,
+                      source_for=slate.line_source.get)
     cur, peak = tracemalloc.get_traced_memory()
     tracemalloc.stop()
     out = Path(a.out)
@@ -282,7 +362,9 @@ def main(argv=None) -> int:
     rss_mb = rss / (1024 * 1024) if sys.platform == "darwin" else rss / 1024
     print(json.dumps({"event": "NFL_COMBO_SHADOW_RUN", "ts": now.isoformat(), "kalshi_combos_seen": seen.get("fetched"),
                       "pages": seen.get("pages"), "truncated": seen.get("truncated"), "same_game_kept": len(combos),
-                      "games_boarded": sum(b is not None for b in slate._boards.values()), "py_peak_mb": round(peak / 1e6, 1),
+                      "games_boarded": sum(b is not None for b in slate._boards.values()),
+                      "games_with_lines": len(slate.lines), "line_sources": dict(Counter(slate.line_source.values())),
+                      "bands": dict(Counter(str(r["band"]) for r in rows)), "py_peak_mb": round(peak / 1e6, 1),
                       "rss_peak_mb": round(rss_mb, 1), **summarise(rows)}))
     return 0
 

@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W142.6 post-merge (ab19aed): confirm box HEAD has the API-Sports NFL path; PM_NFL_INPLAY_SOURCE is unset so behaviour must be unchanged (nfl_inplay still logs BLIND)"

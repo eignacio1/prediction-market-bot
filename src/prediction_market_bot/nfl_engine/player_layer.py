@@ -80,12 +80,18 @@ def nb_sf(k: np.ndarray, mu: np.ndarray, alpha: float) -> np.ndarray:
 
 
 # ---------------------------------------------------------------- features (point-in-time, shared by the fit and the runtime)
-def load_week_stats(cache: Path, seasons: range) -> pd.DataFrame:
+RUNTIME_COLS = tuple(sorted({"player_id", "player_name", "position_group", "season", "week", "season_type", "team"}
+                            | {c for spec in STATS.values() for c in spec["cols"]}))
+
+
+def load_week_stats(cache: Path, seasons: range, columns: Optional[tuple] = None) -> pd.DataFrame:
+    """``columns`` (W142.1): read only these parquet columns. The cache files carry 150 columns and the runtime needs ~20; the full read
+    peaked at ~810 MB RSS, the column read ~100 MB (the box has 961 MB). None = every column (the fit scripts)."""
     parts = []
     for y in seasons:
         p = Path(cache) / f"w{y}.parquet"
         if p.exists():
-            d = pd.read_parquet(p)
+            d = pd.read_parquet(p, columns=list(columns) if columns else None)
             d = d[d["season_type"] == "REG"]
             parts.append(d)
     if not parts:

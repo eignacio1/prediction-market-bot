@@ -12,6 +12,9 @@ NEW extension with no replay (see the W130.1 addendum): mode="team_total_ext_unv
 
 OFF unless PM_NFL_INPLAY is 1/on/true. No orders, kelly 0, no kelly import. No User-Agent is sent (GG-163, handled in the feed).
 
+W142.6: PM_NFL_INPLAY_SOURCE=apisports swaps the ESPN scoreboard (403 on the box, GG-2037) for API-Sports' live scoreboard + the nflverse
+schedule line, and writes the T5 (last quarter) cells only. Unset / "espn" is the ESPN path above, unchanged. See run_pass_apisports.
+
   --health   one line OK|IDLE|BLIND|FAIL for logs/health.log: FAIL = a live game with a priceable market and no row for 10 minutes;
              BLIND = the latest pass could not read the scoreboard, so it does not know whether a game is live (W140.1).
 """
@@ -33,6 +36,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from prediction_market_bot.c1_signal_ingestion import nfl_live_feed as feed  # noqa: E402
 from prediction_market_bot.quant import inplay_nfl as q  # noqa: E402
+from prediction_market_bot.c1_signal_ingestion import nfl_apisports as ap  # noqa: E402
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary"
@@ -48,6 +52,10 @@ SHADOW_DIR = Path("data/shadow/nfl_inplay")
 PASS_LOG = "pass_log.jsonl"
 STATE_FILE = "_last_state.json"
 ENV_FLAG = "PM_NFL_INPLAY"
+SOURCE_ENV = "PM_NFL_INPLAY_SOURCE"      # W142.6: unset / "espn" = the ESPN path; "apisports" = API-Sports scoreboard, T5 cells
+T5_BAND = "T5"
+AP_STATE_FILE = "_apisports_state.json"
+AP_CAPTURE = "apisports_capture.jsonl"
 WRITE_RECENCY_S = 600.0
 PREGAME_AHEAD_H = 4          # cache pre-game lines for games starting within this many hours
 _MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
@@ -56,6 +64,10 @@ _SUF = re.compile(r"^([A-Z]*)(\d*)$")
 
 def enabled(env=os.environ) -> bool:
     return str(env.get(ENV_FLAG, "")).strip().lower() in ("1", "on", "true", "yes")
+
+
+def source(env=os.environ) -> str:
+    return str(env.get(SOURCE_ENV, "")).strip().lower() or "espn"
 
 
 def kcode(abbr: str) -> str:
@@ -171,14 +183,15 @@ def _p_team_total(is_home: bool, st: Any, M: float, T: float, k: float) -> float
 
 
 def make_rows(market: dict, series: str, p_yes: float, mode: str, st: Any, ev: dict, M: float, T: float, line_info: dict,
-              run_id: str, quote_ts: datetime, now: datetime, code_sha: str) -> list[dict]:
+              run_id: str, quote_ts: datetime, now: datetime, code_sha: str, bands: tuple = BANDS,
+              extra: Optional[dict] = None) -> list[dict]:
     qt = quote(market)
     if qt is None:
         return []
     bid, ask = qt
     fetched = datetime.strptime(st.fetch_time_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     rows = []
-    for band in BANDS:
+    for band in bands:
         rows.append({
             "run_id": run_id, "ts_utc": now.isoformat(), "sport": "NFL", "market_type": SERIES[series], "band": band,
             "mode": "flow_identity" if (band == "T4NFL-FLOW" and mode == "arith") else mode,
@@ -190,7 +203,7 @@ def make_rows(market: dict, series: str, p_yes: float, mode: str, st: Any, ev: d
             "pregame_margin": M, "pregame_total": T, **line_info, "s2_margin_pm": S2_MARGIN_PM, "s2_total_pm": S2_TOTAL_PM,
             "play_wallclock_utc": st.wallclock_utc, "state_fetched_at_utc": st.fetch_time_utc, "feed_lag_s": st.feed_lag_s,
             "quote_fetched_at_utc": quote_ts.isoformat(), "state_to_quote_s": round((quote_ts - fetched).total_seconds(), 3),
-            "code_sha": code_sha,
+            "code_sha": code_sha, **(extra or {}),
         })
     return rows
 
@@ -330,6 +343,195 @@ def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
     return summary
 
 
+# ---------------------------------------------------------------- W142.6: API-Sports scoreboard path (T5 cells)
+class ScoreState:
+    """State from a scoreboard only: score, quarter, a minute-resolution clock. No down / distance / yard line / possession, so the
+    pricer's drive term is 0 (possession "", yards None, down 0). Duck-types the PlayState fields make_rows reads."""
+
+    def __init__(self, g: "ap.Game", secs_left: float, fetched: datetime):
+        self.home_score, self.away_score = int(g.home_total or 0), int(g.away_total or 0)
+        self.secs_left_reg, self.period = secs_left, 4
+        self.yards_to_endzone, self.down, self.distance, self.possession = None, 0, None, ""
+        self.play_id, self.wallclock_utc, self.feed_lag_s = None, None, None
+        self.fetch_time_utc = fetched.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+class ApiSportsIo(Io):
+    """Network for the API-Sports path. Everything the pass needs from outside goes through here; tests swap it."""
+
+    def __init__(self, budget_path: Optional[Path] = None) -> None:
+        self._budget_path = budget_path or ap.CACHE_DIR / "budget.json"
+
+    def live(self) -> dict:
+        client = ap.NflClient(ap.load_key(), ap.NflBudget(self._budget_path))
+        return client.get("/games", {"live": "all"})
+
+    def schedule_text(self) -> str:
+        import requests
+        r = requests.get(ap.SCHEDULE_URL, timeout=30)
+        r.raise_for_status()
+        return r.text
+
+
+def _ap_schedule(root: Path, io: Io, now: datetime, st: dict) -> tuple[list[dict], Optional[str]]:
+    """The slate around now, from the cached nflverse schedule (refreshed at most hourly). (slate, error): on a failed refresh the
+    cache is used and the error is still returned; no cache and no fetch -> ([], error)."""
+    sch = st.get("_schedule") or {}
+    fresh = sch.get("fetched_utc") and (now - datetime.fromisoformat(sch["fetched_utc"])).total_seconds() < ap.SCHEDULE_TTL_S
+    err = None
+    if not fresh:
+        try:
+            games = ap.slate_around(ap.parse_schedule(io.schedule_text()), now, days=4.0)
+            sch = {"fetched_utc": now.isoformat(), "slate": games}
+            st["_schedule"] = sch
+        except Exception as exc:    # noqa: BLE001 - reported
+            err = f"schedule: {type(exc).__name__}: {str(exc)[:120]}"
+    return ap.slate_around(sch.get("slate", []), now, days=2.0), err
+
+
+def _ap_line_for(g: "ap.Game", slate: list[dict], lines: dict, now: datetime) -> Optional[dict]:
+    key = f"{g.home}|{g.away}|{g.kickoff_utc:%Y-%m-%d}"
+    if key in lines:
+        return lines[key]
+    for s_ in slate:
+        if s_["home"] == g.home and s_["away"] == g.away and abs((datetime.fromisoformat(s_["kickoff_utc"]) - g.kickoff_utc).total_seconds()) < 6 * 3600:
+            lines[key] = {"spread": s_["spread_line"], "total": s_["total_line"], "first_seen_utc": now.isoformat(),
+                          "pre_kickoff": now < g.kickoff_utc, "source": "nflverse_schedule"}
+            return lines[key]
+    return None
+
+
+def run_pass_apisports(root: Path, io: Io, run_id: Optional[str] = None, env=os.environ) -> dict:
+    """One cron tick on the API-Sports path. Spends at most one API call, and only when ``ap.poll_due`` says so; a tick that is not
+    due writes nothing but the state file (pre-kickoff line caching is free: it reads the nflverse schedule, not the API)."""
+    now = io.now()
+    run_id = run_id or f"NFLAP-{now:%Y%m%dT%H%M}-{uuid.uuid4().hex[:4]}"
+    root.mkdir(parents=True, exist_ok=True)
+    stp = root / AP_STATE_FILE
+    try:
+        st = json.loads(stp.read_text()) if stp.exists() else {}   # ledger-read-ok: one small JSON state document, not a ledger
+    except Exception:
+        st = {}
+    lines: dict = dict(st.get("_lines", {}))
+    slate, serr = _ap_schedule(root, io, now, st)
+    for s_ in slate:      # cache the nflverse line BEFORE kickoff, stamped with our clock (in-game it may be amended)
+        ko = datetime.fromisoformat(s_["kickoff_utc"])
+        key = f"{s_['home']}|{s_['away']}|{ko:%Y-%m-%d}"
+        if key not in lines and timedelta(0) <= ko - now <= timedelta(hours=PREGAME_AHEAD_H):
+            lines[key] = {"spread": s_["spread_line"], "total": s_["total_line"], "first_seen_utc": now.isoformat(),
+                          "pre_kickoff": True, "source": "nflverse_schedule"}
+    st["_lines"] = lines
+
+    def save() -> None:
+        ap.store_json(stp, st)
+
+    last = datetime.fromisoformat(st["_last_call_utc"]) if st.get("_last_call_utc") else None
+    due, why, gap = ap.poll_due(now, slate, last, st.get("_last_games", []))
+    summary: dict = {"run_id": run_id, "ts_utc": now.isoformat(), "source": "apisports", "live_games": None, "rows": 0, "skips": {},
+                     "poll_reason": why, "gap_s": gap}
+    if not due:
+        if serr and not slate:
+            summary.update(recency="BLIND", recency_detail=f"no schedule, cannot place a game window: {serr}", priceable_markets=0)
+            save()
+            with (root / PASS_LOG).open("a") as f:
+                f.write(json.dumps(summary, sort_keys=True) + "\n")
+            return summary
+        save()
+        summary["not_due"] = True
+        return summary
+
+    def blind(detail: str) -> dict:
+        summary.update(recency="BLIND", recency_detail=detail, priceable_markets=0, scoreboard_error=detail)
+        save()
+        with (root / PASS_LOG).open("a") as f:
+            f.write(json.dumps(summary, sort_keys=True) + "\n")
+        return summary
+
+    st["_last_call_utc"] = now.isoformat()          # an attempt counts even when it fails: no retry storm inside the gap
+    try:
+        payload = io.live()
+        games, unmapped = ap.parse_games(payload)
+    except ap.BudgetExhausted as exc:
+        return blind(f"budget: {exc}")
+    except ap.ApiSportsError as exc:
+        return blind(f"api-sports: {exc}")
+    live = [g for g in games if g.live]
+    st["_last_games"] = [{"api_id": g.api_id, "status": g.status} for g in live]
+    summary["live_games"] = len(live)
+    if unmapped:
+        summary["skips"]["unmapped_team"] = len(unmapped)
+
+    def skip(k: str) -> None:
+        summary["skips"][k] = summary["skips"].get(k, 0) + 1
+
+    # capture: every live game at every poll (the timer's unit and the feed's lag are read from this, not assumed)
+    with (root / AP_CAPTURE).open("a") as f:
+        for g in live:
+            f.write(json.dumps({"ts_utc": now.isoformat(), "run_id": run_id, "api_id": g.api_id, "home": g.home, "away": g.away,
+                                "status": g.status, "timer_raw": g.timer, "home_total": g.home_total, "away_total": g.away_total,
+                                "q_home": list(g.quarters_home), "q_away": list(g.quarters_away),
+                                "scoreboard_update_utc": None}, sort_keys=True) + "\n")
+    sem = str(env.get(ap.TIMER_ENV, "")).strip().lower() or None
+    sha, rows, priceable, clock_unverified = _git_sha(), [], 0, False
+    for g in live:
+        if g.status != "Q4":
+            skip("not_q4" if g.status != "OT" else "overtime_abstain")
+            continue
+        left = ap.secs_left_q4(g.status, g.timer, sem)
+        if left is None:
+            clock_unverified = clock_unverified or sem is None
+            skip("clock_unverified" if sem is None else "clock_unparseable")
+            continue
+        if left <= 0:
+            skip("regulation_over")
+            continue
+        ln = _ap_line_for(g, slate, lines, now)
+        if ln is None:
+            skip("no_pregame_line")
+            continue
+        M, T = float(ln["spread"]), float(ln["total"])          # nflverse: spread_line > 0 = home favoured, so M = spread_line
+        ev = {"id": f"apisports:{g.api_id}", "date": g.kickoff_utc.isoformat(), "home": g.home, "away": g.away}
+        state = ScoreState(g, left, now)
+        line_info = {"line_first_seen_utc": ln["first_seen_utc"], "line_pre_kickoff": ln["pre_kickoff"]}
+        extra = {"source": "apisports", "line_source": ln.get("source"), "api_game_id": g.api_id, "api_status": g.status,
+                 "api_timer_raw": g.timer, "timer_semantics": sem, "clock_resolution_s": 60, "drive_term": "off",
+                 "state_received_utc": now.isoformat(), "scoreboard_update_utc": None}
+        n_mk = 0
+        for series in SERIES:
+            mks = io.markets(event_ticker(series, ev))
+            quote_ts = io.now()
+            for m in mks:
+                info = parse_market(m)
+                priced = price_market(series, info, state, ev, M, T) if info else None
+                if priced is None:
+                    skip("not_priced")
+                    continue
+                n_mk += 1
+                priceable += 1
+                made = make_rows(m, series, priced[0], priced[1] + "_no_drive",
+                                 state, ev, M, T, line_info, run_id, quote_ts, now, sha, bands=(T5_BAND,), extra=extra)
+                if not made:
+                    skip("one_sided_book")
+                    continue
+                rows.extend(made)
+        if n_mk == 0:
+            skip("no_open_market_for_game")
+    summary["rows"] = append_rows(rows, root)
+    last_row = datetime.fromisoformat(st["_last_row_utc"]) if st.get("_last_row_utc") else None
+    if summary["rows"]:
+        last_row = now
+        st["_last_row_utc"] = now.isoformat()
+    q4 = [g.api_id for g in live if g.status == "Q4"]
+    status, detail = write_recency(q4 if priceable else [], last_row, now)
+    if clock_unverified and not priceable:
+        status, detail = "CLOCK_UNVERIFIED", f"Q4 game(s) seen, {ap.TIMER_ENV} unset: timer unit unverified, no T5 price made"
+    summary["recency"], summary["recency_detail"], summary["priceable_markets"] = status, detail, priceable
+    save()
+    with (root / PASS_LOG).open("a") as f:
+        f.write(json.dumps(summary, sort_keys=True) + "\n")
+    return summary
+
+
 def health(root: Path, now: datetime) -> tuple[str, str]:
     p = root / PASS_LOG
     if not p.exists():
@@ -346,6 +548,8 @@ def health(root: Path, now: datetime) -> tuple[str, str]:
     if bad:
         return "FAIL", f"{len(bad)} pass(es) in 24h with a live game and no row: last {bad[-1]['ts_utc']} ({bad[-1]['recency_detail']})"
     blind = [x for x in recent if x.get("recency") == "BLIND"]
+    if recent and recent[-1].get("recency") == "CLOCK_UNVERIFIED":   # W142.6: a Q4 game was seen, no price made (timer unit not declared)
+        return "BLIND", f"latest poll {recent[-1]['ts_utc']} saw a Q4 game but {ap.TIMER_ENV} is unset: clock unit unverified, no T5 row"
     if recent and recent[-1].get("recency") == "BLIND":     # W140.1: the latest pass could not see the scoreboard at all
         return "BLIND", (f"{len(blind)} of {len(recent)} passes in 24h could not read the scoreboard; "
                          f"last {recent[-1]['ts_utc']} ({recent[-1].get('scoreboard_error')})")
@@ -369,7 +573,13 @@ def main(argv=None) -> int:
     if not enabled():
         print(f"{ENV_FLAG} is off: nothing fetched, nothing written")
         return 0
-    print(json.dumps(run_pass(root, Io()), sort_keys=True))
+    src = source()
+    if src == "apisports":
+        print(json.dumps(run_pass_apisports(root, ApiSportsIo()), sort_keys=True))
+    elif src == "espn":
+        print(json.dumps(run_pass(root, Io()), sort_keys=True))
+    else:
+        print(f"{SOURCE_ENV}={src!r} is not a known source (espn | apisports): nothing fetched, nothing written")
     return 0
 
 

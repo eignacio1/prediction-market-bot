@@ -1096,6 +1096,12 @@ for _mt in _NFL_FAMILIES:
         promote_cell_status(_mt, _bd, CellStatus.SHADOW, superseding_reference="EXP-NFLINPLAY-001")
 
 
+# W142.6 / EXP-NFLINPLAY-002: the four NFL T5_LATE_GAME cells (ML / spread / game total / team total) are CODE-READY and stay
+# NOT_IMPLEMENTED on purpose. scripts/run_nfl_inplay_shadow.py writes their rows (band "T5", API-Sports scoreboard) only when the
+# window sets PM_NFL_INPLAY_SOURCE=apisports and PM_NFL_INPLAY_TIMER on the box. The promotion below goes in the same change as that
+# flip (a cell says SHADOW only when rows can be written; tests/test_w142_6_nfl_apisports.py pins the row shape):
+#     for _mt in _NFL_FAMILIES: promote_cell_status(_mt, ExecutionBand.T5_LATE_GAME, CellStatus.SHADOW, superseding_reference="EXP-NFLINPLAY-002")
+
 # --- EXP-037 / T-608 / W63.1 (T-763): MLB pre-game game-market SHADOW cells ---
 # Records reality, not a promotion: cron (run_mlb_pregame_shadow.py, T1 7 */6, T2 12 *, T3 3,13,..)
 # already evaluates these twelve cells at kelly_fraction 0 and banks rows in
@@ -1132,6 +1138,15 @@ for _mt in _NBA_ENGINE_PROP_TYPES:
     for _bd in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY, ExecutionBand.T3_PRE_TIP):
         promote_cell_status(_mt, _bd, CellStatus.SHADOW, superseding_reference="EXP-047")
 
+
+# --- W142.1: NFL passing yards T1 -> SHADOW (THIN-MARKET pre-registration, frozen 2026-10-20, accepted by the operator 2026-10-19) ---
+# Rows exist: the live cron scripts/passyds_prekickoff_snapshot.py (W81.3) writes exp_output/PREGAME_SHADOW_PASSYDS/snap_*.jsonl with the frozen
+# strike model's model_p (pre24h = the 12-48 h T1 window, pre2h, pre30). Box read 2026-12-04: 6,488 rows, 5,857 with model_p, 177 events.
+# SHADOW is evaluate-and-log: no order, position, fill, stake or kelly_fraction.
+promote_cell_status(MarketType.NFL_PLAYER_PASS_YDS, ExecutionBand.T1_MULTI_DAY, CellStatus.SHADOW, superseding_reference="THIN-MARKET-2026-10-20")
+
+# NFL same-game combo T1/T2/T3 stay NOT_IMPLEMENTED until scripts/nfl_combo_shadow.py has a cron on the box (task nfl_combo_shadow_install,
+# operator approval by name); they flip to SHADOW the turn its first row lands (EXP-NFLCOMBO-003, 12_EXPLORATORY/nfl_combos/PREREG_BANDS.md).
 
 # --- EXP-038 / W69.2: NBA game cells, flipped to SHADOW by evidence, not by hand ---
 # scripts/nba_cell_autoflip.py (daily cron) appends a record to NBA_PROMOTIONS_FILE only after a cell holds >=1 valid
