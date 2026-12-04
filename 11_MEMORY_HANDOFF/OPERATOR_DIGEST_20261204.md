@@ -14,3 +14,9 @@ Since last night's read, 9 of 20 hours still dipped under the memory floor. One 
 
 ## W141.4 - NFL weather-and-matchup engine now has a place to log (switched off)
 The deeper NFL engine (it simulates plays with the weather forecast and team matchups built in) can now write its own side-by-side forecasts next to the current ones, for every NFL game, without placing anything. It ships OFF, and turning it on is your call. I replayed this Sunday's slate (12 games, 839 forecasts): it ran clean and used about 16 MB more memory. Two things to know: its matchup data is three weeks old (nothing refreshes it, now logged as a gap), and its forecasts sit noticeably further from the market than the plain engine's. Whether that is signal or overreach is what the pre-registered test judges, not me. Sunday's games are 12-06; 12-07 is Monday night. Still zero real money at risk.
+## W141.3 — NBA rest and back-to-back as a tree split
+- Added rest (back-to-back) and 3-in-4 schedule density as logged NBA tree splits, from the schedule file already in the repo. They record on every NBA game row and cannot change any bet. Still zero real money at risk.
+- Pre-registered before any result, with the calendar: no leaf is expected to earn a verdict this season.
+- The headline depth count for NBA did not move (2 / 3 / 11 of 17). Reason: the seat file already calls rest and travel "applied" because the engine uses them as inputs, but by your own definition (a tested split in the tree) they are not applied yet.
+- Your call: should rest, travel and refs drop to "interpreted" so the count matches your definition?
+- Not yet checked on the live box: that the new leaves appear on real rows after deploy.

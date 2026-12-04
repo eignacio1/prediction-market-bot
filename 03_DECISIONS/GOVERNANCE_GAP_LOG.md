@@ -5177,6 +5177,8 @@ SW-9, W127.1, 2026-11-25. PM_PROPS_C2 went default ON in #573 (deployed, box HEA
 **12-01 GREEN read (SW-10):** NOT GREEN. mem_sample_read 20261201T103104Z: 587 samples, min MemAvailable 29 MB at 10:24Z (run_nba_pregame_shadow_settle.py 519 MB), 30 samples < 250 MB; box_memory_read_w134 20261201T103133Z: 0 OOM kills since 11-29 06:53Z, run_evidence_weekly.py rss 537 MB / peak 736 MB / swap 773 MB. No installs filed. W137.4 cuts both.
 
 **12-03 GREEN read (SW-10, 13:40Z): MEMORY GREEN.** mem_sample_read 20261203T134054Z: every hourly MemAvailable minimum since the W138.5 merge (05:12Z) is >= 250 MB: 05h 330, 06h 253, 07h 473, 08h 429, 09h 451, 10h 406 (settle), 11h 303 (fill report), 12h 442, 13h 496. box_memory_read_w134 20261203T134254Z: 0 OOM kills since 11-29. Installs still refused by the Hard Rule 14 gate (props_arm_orders_install 20261203T134234Z, nhl_inplay_install 20261203T134318Z): budget RED on five silent NBA arms (EXP-047, C2, S, combo shadow, combo RFQ), all GG-2033 (ESPN 403). The other three installs were not filed. The install gate is now GG-2033 / W139.1, not memory. 06h at 253 MB is a thin margin.
+
+**12-04 GREEN read #2 (SW-10, 13:40Z): memory GREEN, box NOT GREEN.** mem_sample_read 20261204T134058Z: every hourly minimum since the W139.3 deploy (~01:40Z) >= 288 MB (02h 288, 06h 326, 11h 317, others 413-536). 0 OOM kills since 11-29. silent_arms 12-04 ~13:50Z: NBA combo RFQ demo execution (W130.3) SILENT 19.2 h (last row 12-03 18:29Z, 3 games started); every other arm OK / IDLE. Nothing filed (no SILENT arm is part of GREEN; the install gate refuses on it).
 **Status:** OPEN · **Severity:** HIGH
 
 SW-10 / W131.1, 2026-11-26T04:52Z. `box_memory_read` (result `20261126T0452Z_box_memory_read`): MemAvailable 40,060 kB of 984,676 kB; swap 897 MB free of 2 GB; 20 OOM kills in 24 h (python, largest 207 MB); 540 lock skips in `t3_skips.jsonl` (nba_pregame_shadow_t3 292). `run_nba_pregame_shadow.py --bands T3` shows 3 copies (one 227 MB rss, 753 MB peak), `nba_engine.live` 4 copies, `nfl_inplay_shadow` 3 copies, `demo_cancel_sweeper` 218 MB rss. SURFACE BUDGET RED (`20261126T0452Z_budget_read`): SILENT NBA combo pot-of-gold shadow (W126.4) and NBA combo RFQ demo execution (W130.3). A silent_arms re-read at 05:02Z shows the same two silent. Both combo arms were installed around 02:53Z on 11-26 (W130 handoff), so part of the silence may be install timing, not breakage; not verified. Hard Rule 14 forbids adding live components while health is red. The five approved installs (props_arm_orders, nhl_inplay, data_offload, archive_dense, mlb_board) were NOT filed. Fix: a wave that finds why NBA jobs overlap (3-4 copies each) and why memory is so low (node sizing, job staggering, or overlap guards), clears the OOM kills, and confirms the two combo arms log on the next NBA slate; then re-run the pre-check and the five installs. mlb_board_install must run by 2027-03-18.
@@ -5370,12 +5372,23 @@ W139.1, 2026-12-04. `pregame_shadow/silent_arms.py` probes `nba_props_exp047`, `
 
 **Verified 05:52Z:** the deployed silent-arms read lists `NBA player props EXP-047-PAM5 (archetype)` and reports OK.
 
-### GG-2042 — The NFL matchup book is a one-off snapshot (data through 2026-11-10) with no refresh job: every NFL matchup input after week 9 is stale (W141.4)
+
+### GG-2042 — NBA combo RFQ demo execution (W130.3) silent since 12-03 18:29Z, while the combo shadow writes (SW-10 GREEN read #2)
+
+**Status:** OPEN · **Severity:** MEDIUM
+
+SW-10, 2026-12-04 13:50Z. silent_arms_read: SILENT for 19.2 h, with 3 games started in the last 12 h. It was OK at 12-04 02:39Z
+(last row inside its 12 h window). The NBA combo pot-of-gold shadow and every other NBA arm are OK. Candidate causes to check, unverified:
+W140.4 streamed `combo_rfq_demo.nightly_remaining` (merged 12-04 06:47Z, after the last row, so probably not); the W139.1 / W140.2
+schedule / tips changes; an RFQ-side refusal. This blocks the box's GREEN read (no SILENT arm), and so the five approved installs and
+pot-of-gold weekly (D4). Owner: next wave's plumbing slot, unless a live arm is down sooner.
+
+### GG-2044 — The NFL matchup book is a one-off snapshot (data through 2026-11-10) with no refresh job: every NFL matchup input after week 9 is stale (W141.4)
 **Status:** OPEN · **Severity:** MEDIUM
 
 W141.4, 2026-12-04. `decision_trees/filter_data/nfl_team_games.csv` + `nfl_snapshot_meta.json` were built once by `scripts/nfl_build_snapshots.py` in W113.2 and nothing refreshes them (no cron, no registry entry; the script reads pbp 2022-now, which does not fit the 1 GB box). `NflProviders.terms()` / `MatchupBook` therefore see games through week 9 only. A week-13 game (12-06 slate) reads its current-season matchup from weeks 1-9 plus decayed prior seasons: point-in-time safe, three weeks stale. It feeds the existing NFL matchup filter leaves AND the W141.4 v3 challenger (every v3 row carries `matchup.weeks_missing`, 3 on the 12-06 slate replay). Not fixed here on purpose: rebuilding the snapshot changes the inputs of live router rows, and the NFL per-leaf withholding test (H-EXEC-4 Look 2, 12-08 10:00Z) must read a clean population. Next step: decide the refresh path (off-box build, committed snapshot, weekly) after Look 2, and log which leaves moved. Measure: `weeks_missing` on v3 rows and the snapshot's `data_through_utc` vs the last completed week.
 
-### GG-2043 — `nfl_combo_shadow.py` reads its schedule from `exp_output/NFL_EVENTS/raw/schedules`, which does not exist on the box (W141.4)
+### GG-2045 — `nfl_combo_shadow.py` reads its schedule from `exp_output/NFL_EVENTS/raw/schedules`, which does not exist on the box (W141.4)
 **Status:** OPEN · **Severity:** LOW
 
 W141.4, 2026-12-04. Found while locating a board_v2 library source for the v3 challenger: `ls exp_output/NFL_EVENTS/raw/schedules/` on the box returns "No such file or directory" (read-only check, 12-04), and the T1 cron's `schedule_extended.parquet` carries scores but no `spread_line` / `total_line`. `scripts/nfl_combo_shadow.py` `load_schedule()` (and its `Slate` main lines) needs both, so the combo shadow, paused and not installed today, exits "no schedule given" the moment it is un-paused on the box. No live harm now. The v3 challenger avoids the problem with a frozen committed library (`filter_data/nfl_board_library.csv`, `scripts/nfl_build_board_library.py`) and Kalshi-ladder main lines; the combo shadow can reuse both when it is resumed. Same pattern as GG-2041: a writer whose input is absent from the box and says nothing until it runs.

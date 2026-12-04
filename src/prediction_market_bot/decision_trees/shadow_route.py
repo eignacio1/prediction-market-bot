@@ -137,7 +137,9 @@ CANDIDATES = {"router_v2": ("v2", None, False), "nba_depth": ("v1+nba_depth", ("
               # W128.3: NFL play-level personnel / coverage / motion crosses (EXP-NFLPLAYLEVEL-001); off unless PM_NFL_PLAYLEVEL=on
               "nfl_playlevel": ("v2", ("NFL",), False),
               # W128.1: NHL goalie / referee / availability splits (EXP-NHLDEPTH-001) log their leaves beside nhl_v2's arm; ON by default (W129.1), PM_NHL_DEPTH=off is the off-switch
-              "nhl_depth": ("nhl_v2", ("NHL",), False)}
+              "nhl_depth": ("nhl_v2", ("NHL",), False),
+              # W141.2 (LEAF-MAP-V2-FWD): the pre-registered shadow challenger map beside v1 on every row; orders follow v1 only
+              "leaf_challenger_w141": ("challenger_w141", None, False)}
 
 
 @lru_cache(maxsize=None)
