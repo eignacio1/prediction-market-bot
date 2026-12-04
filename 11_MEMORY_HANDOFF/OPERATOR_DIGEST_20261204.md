@@ -64,3 +64,5 @@ Nothing changed on money: still zero real capital at risk.
 - Tested on 280 real past NBA rows on the box: 268 carry full real leaves; memory cost is about 20 MB per NBA job.
 - Nothing is switched on and no orders changed. Next step for the window: turn the three lines on once the box memory read is green, then check the first live rows.
 - No real money involved.
+
+**W143.4 (NBA depth + data source).** The bot now records, for every NBA game, whether one of a team's top five rotation players is listed Out tonight versus who has been playing lately. It only records it; no bet changes. The test of whether it helps is written down in advance. It stays blank until two logging switches are turned on, which waits on the box memory check. Separately, the switch that lets the player-stats job use the second data source is wired in but off. Nothing was run on the live box yet. No real money involved.
