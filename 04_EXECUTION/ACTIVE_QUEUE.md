@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-10 · Wave 142 (12-04 09:10 PT): four Sonnet blocks, 142.1-142.4, three pillar + one plumbing, all independent, all runnable now. Wave 141 closed. Box memory GREEN; the window runs the GREEN read, the five approved installs and the 141 switches after today's 18:17Z combo RFQ run (GG-2042 was a probe artifact). Muse dark to 12-07.**
+> **SW-10 · Wave 142 (12-04 09:10 PT): six Sonnet blocks, 142.1-142.6, five pillar + one plumbing, all independent, all runnable now. Wave 141 closed. Box memory GREEN; the window runs the GREEN read, the five approved installs and the 141 switches after today's 18:17Z combo RFQ run (GG-2042 was a probe artifact). Muse dark to 12-07.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -100,9 +100,9 @@ red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind 
 
 **Close notes (SW-10, 12-01 02:45 PT):** the distance table was NOT recomputed at the Wave 135 or 136 closes (rule 12). From W136.4 on, `distance_read` computes E1-E3 from the fill join and marks rows STALE after 7 days. The window recomputes the table at the Wave 137 close from one distance_read. PAM row correction: NHL now has 853 players / 1,814 PIT records (W136.2), not "none". **Box 12-01 (mem_sample_read 10:31Z, 587 samples since 00:45Z): min MemAvailable 29 MB at 10:24Z (run_nba_pregame_shadow_settle.py 519 MB), 30 samples under 250 MB, 0 OOM kills (swap absorbed it); at 10:31Z run_evidence_weekly.py rss 537 MB, peak 736 MB, swap 773 MB. NOT GREEN. The five installs were not filed.**
 
-## ▶ NOW — WAVE 142 · SW-10 · four Sonnet blocks, 142.1-142.4 (operator 12-04 08:30 PT: "let's run 4 this time")
+## ▶ NOW — WAVE 142 · SW-10 · six Sonnet blocks, 142.1-142.6 (operator 12-04 08:30 PT: "let's run 4 this time"; 08:58 PT after the usage reset: "Give me 2 more blocks to send in this wave")
 
-**Pillar count (W81): three pillar (142.1-142.3), one plumbing (142.4).**
+**Pillar count (W81): five pillar (142.1-142.3, 142.5, 142.6), one plumbing (142.4).**
 
 **Wave 141 result (verified on GitHub 12-04 08:45 PT):**
 - 141.1 (#684): the three logging switches are in demo_fill.env, OFF, proven order-identical. NBA PAM / archive leaves would log only
@@ -148,6 +148,10 @@ red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind 
   `.github/workflows/nfl_event_store.yml` (off the box), v3's loader, new `12_EXPLORATORY/nfl_matchup_refresh/`. Read only:
   `nfl_team_games.csv`, `filter_supply.py`, `scripts/nfl_build_snapshots.py` on the box.
 - **142.4:** `pregame_shadow/silent_arms.py`, new `02_ARCHITECTURE_DESIGN/DATA_SOURCES.toml`, `scripts/data_sources.py` and their tests.
+- **142.5:** `decision_trees/coverage.py` (d6 rules), `scripts/d6_read.py` (except `passyds_t1_rows`, 142.1's), `scripts/distance_to_optimum.py`
+  (D6 row) and their tests.
+- **142.6:** `scripts/run_nfl_inplay_shadow.py`, a new `c1_signal_ingestion/apisports_nfl.py`, the eight NFL T4 / T5 registry cells, new
+  `12_EXPLORATORY/nfl_inplay_apisports/`, `deploy/demo_fill.env` (PM_NFL_INPLAY_SOURCE line only).
 - **Nobody edits `scripts/box_tasks.py`.** Reader baselines: no additions (use the
   `ledger-read-ok` note). Needs-your-decision lines go in handoffs.
 
@@ -244,6 +248,56 @@ ESPN block showed was missing (operator 12-03).
 3. Tests; merge on green; deploy_truth_read. Handoff: probes corrected, the SPOF list in plain English for the operator, what you did
    NOT verify.
 END OF BLOCK W142.4
+```
+
+### W142.5 — D6 COUNTED BY PROFIT (DECISION D6, B-165)
+
+```
+W142.5 - PROOF / D6 - D6 LAYER 5 COUNTS A CELL ONLY ON MEASURED NET AFTER COSTS PER LEAF (THEORETICAL FROM SHADOW ROWS UNTIL FILLS REPLACE
+IT, LABELLED), NEVER ON GAMES LOGGED; MAKE THE CODE, THE BOX READER AND THE DISTANCE TABLE SAY SO - MODEL: Sonnet (added 12-04 08:58 PT)
+PURPOSE: PROOF and an honest D6. Operator 12-04 08:39 PT: "Always count by profit (theoretic at this point since we're shadow logging)"
+(DECISION_LOG SW-10 D6, DOCTRINE §7). Today coverage.d6_layers counts games for layer 5 (W140.3 / W141.2: 23 → 31 by games, 23 → 0 by net).
+
+0. Session start per CLAUDE.md. Read DOCTRINE §7's new line, DECISION_LOG SW-10 D6, the W140.3 and W141.2 handoffs (layer-5 what-ifs),
+   decision_trees/coverage.py (d6_layers, layer-5 rule), scripts/d6_read.py, scripts/distance_to_optimum.py (D6 row), and how per-leaf
+   net is computed today (evidence/weekly.py, quant/retro_route.py arm_nets).
+1. Layer 5 = the cell has at least one non-NO_BET leaf whose held-out net per arm after costs is > 0 (point estimate), with its lower
+   bound shown. Theoretical basis: the frozen map's held-out test_mean / test_lo / test_hi (LEAF-MAP-FWD's forward shadow rows are its
+   frozen population, and its PREREG forbids peeking before 15 forward games per leaf, so forward rows count only for leaves it has
+   judged). Fills basis: none published per leaf before H-EXEC-4's Look 2 (12-08). Report three counts per sport: games-logged (today's
+   rule), scored, profitable. Games logged never passes.
+2. Change coverage.d6_layers and d6_read.py to that rule, reusing d6_read's ledger_rows / box_evidence (no new whole-log reader). Leave
+   d6_read.passyds_t1_rows alone (142.1's), and keep parse_box_d6 reading older results without the basis field. The distance table's D6
+   row shows the wired count, the layer-5 basis and the date. A dated note in CLAUDE.md's pillar table is the window's job: put the text in your handoff.
+3. Before / after on fixtures, and the expected box count. Tests; merge on green. The window reads d6 on the box after deploy.
+4. Handoff: the rule, the before / after count, which cells are theoretical vs fills, what you did NOT verify.
+END OF BLOCK W142.5
+```
+
+### W142.6 — NFL IN-PLAY: DOES API-SPORTS' LIVE SCOREBOARD FIT 100 CALLS A DAY? (GG-2037, B-166)
+
+```
+W142.6 - BREADTH B1 NFL - EIGHT NFL CELLS (SPREAD / TOTAL / MONEYLINE / TEAM TOTAL x T4 IN-PLAY, T5 LATE GAME) ARE UNBUILT, AND THE INSTALLED
+NFL IN-PLAY PRICER LOGS BLIND SINCE ESPN'S BLOCK (W140.1). MEASURE WHETHER API-SPORTS' AMERICAN-FOOTBALL SCOREBOARD (THE OPERATOR'S ACCOUNT,
+100 / DAY) CAN FEED IT, AND WIRE IT BEHIND A FLAG FOR SUNDAY 12-06 IF IT FITS - MODEL: Sonnet (added 12-04 08:58 PT)
+PURPOSE: BREADTH B1 / B3 (T4 / T5 for NFL) and data roots (GG-2037 option b). One scoreboard call returns every live game, so the budget
+question is cadence, not game count.
+
+0. Session start per CLAUDE.md. Read GG-2037, the W140.1 and W141.7 handoffs (API-Sports key in /opt/prediction-market-bot/.env as
+   API_SPORTS_KEY; pacing and budget pattern), scripts/run_nfl_inplay_shadow.py, its RUNTIME_REGISTRY entry (live, logs BLIND),
+   DECISION_LOG SW-10 D1 / D5, market_type_registry.py (the eight NFL T4 / T5 cells).
+1. Fit: what one API-Sports american-football call returns for live games (score, clock, quarter, possession if present) and its
+   latency vs real time, from a past game's data if live isn't available. Budget: Sunday's slate (~11 h, up to 13 games) at one
+   all-games call every N minutes. Choose N so the day stays ≤ 80 of 100, and say what T4 (every minute matters) vs T5 (last quarter)
+   can do at that N.
+2. If T5 fits: wire the scoreboard into run_nfl_inplay_shadow.py behind PM_NFL_INPLAY_SOURCE (default stays blind, so nothing changes
+   until the window flips it), with a daily call counter and a hard stop at 90. Point in time: each row stamps the scoreboard's own
+   update time and our receipt time. If it doesn't fit, say what would (cadence, cells) and stop.
+3. Pre-register the T5 cells before any row (PREREG + HYPOTHESIS_DOCTRINE). Registry cells flip to SHADOW only when rows can be written.
+   Orders: none. These are shadow cells.
+4. Tests (mocked HTTP; no key in tests); merge on green; deploy_truth_read. Handoff: the fit numbers, the cadence chosen, cells built,
+   "not verified until a live game" (12-06), what you did NOT verify.
+END OF BLOCK W142.6
 ```
 
 ---
