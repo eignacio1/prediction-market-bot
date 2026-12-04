@@ -443,3 +443,8 @@ on sportsdataverse without checking. A ten-minute search found API-NBA (API-Spor
 operator caught it ("What is ESPN the only source for NBA box scores? Be fucking real"). **Pattern:** VERIFICATION, the same as W72: a
 terminal's conclusion relayed as fact. **Rule:** before a "no source / not possible / only option" finding reaches the operator, the
 window runs its own search for alternatives and states what it checked.
+
+### W83 — 2026-12-04 00:25 PT · W141.5 session (Sonnet) · committed and pushed a merge with conflict markers
+**What:** resolved a DECISION_LOG merge conflict with a script whose assertion failed, but the command chain used `;` before `git add && git commit`, so the file went in with `<<<<<<<` markers and was pushed to the PR branch.
+**Impact:** none on main (PR unmerged, fixed in the next commit, ~10 min on the branch). **Pattern:** VERIFICATION, a failed step not stopping the chain.
+**Rule:** after any conflict resolution, `grep -c '^<<<<<<<'` the file and stop on a nonzero script exit before staging; chain with `&&`, never `;`.

@@ -34,3 +34,6 @@ No crossed order was ever placed (all counterfactual, far-touch fill assumed whe
 
 ## One thing pending
 Merge (CI). Look 2 re-run: dispatch box task `placement_brief_read` after merge deploys, then compare to `data/placement_brief_read_20261204.json`.
+
+## Close-out addendum
+PR #687 merged (squash) on green `guard`/`test` for the pre-final-merge head; the last head's checks were still pending at merge. Window error W83 logged (conflict markers pushed to the PR branch, fixed, never on main). Not registered as GG: the global placement switch with no parity assignment, and the 20 s lifetime applied to every arm; the window should register both before any switch.
