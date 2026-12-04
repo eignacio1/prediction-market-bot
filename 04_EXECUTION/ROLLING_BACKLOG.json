@@ -625,6 +625,18 @@
       "why": "Operator 12-03 D2: keep v1 frozen until its judged n; build v2 alongside.",
       "source": "DECISION_LOG SW-10 D2",
       "order": 4
+    },
+    {
+      "id": "B-153",
+      "status": "NOW",
+      "lane": "flex",
+      "rank": "plumbing",
+      "wave": "139",
+      "title": "The project as a living tree at the bottom of the Visual Dashboard: roots = sources, trunk = D6 layers, leaves = all 129 cells, fruit = wins; drill-down",
+      "measure": "operator sees every cell's state and breakages at a glance (dashboard)",
+      "why": "Operator 12-03 16:37-16:42 PT, sample approved ('beautiful').",
+      "source": "operator 12-03",
+      "order": 50
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-10 · Wave 139 (12-02 22:50 PT): three Sonnet blocks, 139.1-139.3, all independent, all runnable the moment they're pasted. Wave 138 closed. Main CI green (4944cf4). Box memory GREEN 12-03 (hourly minima since 05:12Z >= 253 MB, 0 OOM). Installs still refused by the budget gate: five silent NBA arms (GG-2033), so W139.1 is now the install gate. Muse dark to 12-07.**
+> **SW-10 · Wave 139 (12-02 22:50 PT): four Sonnet blocks, 139.1-139.4, all independent, all runnable the moment they're pasted. Wave 138 closed. Main CI green (4944cf4). Box memory GREEN 12-03 (hourly minima since 05:12Z >= 253 MB, 0 OOM). Installs still refused by the budget gate: five silent NBA arms (GG-2033), so W139.1 is now the install gate. Muse dark to 12-07.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -100,7 +100,7 @@ red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind 
 
 **Close notes (SW-10, 12-01 02:45 PT):** the distance table was NOT recomputed at the Wave 135 or 136 closes (rule 12). From W136.4 on, `distance_read` computes E1-E3 from the fill join and marks rows STALE after 7 days. The window recomputes the table at the Wave 137 close from one distance_read. PAM row correction: NHL now has 853 players / 1,814 PIT records (W136.2), not "none". **Box 12-01 (mem_sample_read 10:31Z, 587 samples since 00:45Z): min MemAvailable 29 MB at 10:24Z (run_nba_pregame_shadow_settle.py 519 MB), 30 samples under 250 MB, 0 OOM kills (swap absorbed it); at 10:31Z run_evidence_weekly.py rss 537 MB, peak 736 MB, swap 773 MB. NOT GREEN. The five installs were not filed.**
 
-## ▶ NOW — WAVE 139 · SW-10 · three Sonnet blocks, 139.1-139.3 (prepared 12-02 22:30 PT, before the operator asked; add or cut at will)
+## ▶ NOW — WAVE 139 · SW-10 · four Sonnet blocks, 139.1-139.4 (prepared 12-02 22:30 PT; 139.4 added 12-03 16:42 PT: "set up the block for a terminal -- lets do it")
 
 **Wave 138 result (verified on GitHub 12-02 22:00 PT):**
 - 138.1 (#667 #671): funnel measured. The ~8 games / week is H-EXEC-2's *filled* FADE games. Orders go out for 10-37 games / week per
@@ -131,6 +131,7 @@ routes around ESPN's block (operator decision below), covers every ESPN consumer
 - 139.2 (B-151): D6. Whether the leaf-map export drops held-out games it has (GG-2022), the one layer-5 fix that doesn't touch the
   frozen map.
 - 139.3 (B-149 batch 2): GREEN, measured, not guessed.
+- 139.4 (B-153): the whole project as a living tree at the bottom of the Visual Dashboard; drill-down from roots to every cell.
 
 **Left out:** switch-ons (B-141), NBA props layer 2 (B-148), Muse vendoring (B-134). **Surface:** 0 every block. **Dependencies: none.**
 
@@ -140,8 +141,10 @@ routes around ESPN's block (operator decision below), covers every ESPN consumer
   `scripts/run_nfl_inplay_shadow.py`, `scripts/box_tasks.py` (one read-only task), new `data/static/nba_schedule_2026_27.*` if used.
 - **139.2:** the leaf-map export (`export_leaf_map` and its module) and new `12_EXPLORATORY/leaf_map_export/`. Read only:
   `decision_trees/leaf_map.json` (frozen v1), `decision_trees/coverage.py` (the D6 definition), `scripts/d6_read.py`.
-- **139.3:** `scripts/mem_sample.py`, `scripts/mem_sample_read.py`, the processes it names except any file 139.1 owns and anything under
-  `decision_trees/`, `tests/ledger_read_allowlist.txt` (shrink-only, shared).
+- **139.3:** `scripts/mem_sample.py`, `scripts/mem_sample_read.py`, the processes it names except any file 139.1 or 139.4 owns and anything
+  under `decision_trees/`, `tests/ledger_read_allowlist.txt` (shrink-only, shared).
+- **139.4:** `scripts/build_visual_dashboard_html.py`, `04_EXECUTION/visual_dashboard/`, its new tests. Read only: `scripts/web_dashboard.py`,
+  `decision_trees/leaf_map.json`, the box result files.
 
 **Wave 139 common rules:** the Wave 138 rules hold: read COMMON_RULES_W130 and these; start immediately; flags off; nothing installed;
 no frozen PREREG / population / parameter change; never "no edge"; Kelly 0; claims read fresh or marked unverified. Box tasks: 139.1
@@ -219,6 +222,52 @@ whole-log readers 30 → 16, all JSON. What is left is whatever the hourly minim
 5. Handoff: hourly minima before, the named processes, what you fixed, what is left, what you did NOT verify. Don't call it GREEN; the
    window does that read.
 END OF BLOCK W139.3
+```
+
+### W139.4 — THE PROJECT AS A LIVING TREE, AT THE BOTTOM OF THE VISUAL DASHBOARD (B-153)
+
+```
+W139.4 - DASHBOARD - A BOTANICAL, ANIMATED, DRILL-DOWN TREE OF THE WHOLE BOT AT THE BOTTOM OF THE VISUAL DASHBOARD (/visual): ROOTS =
+DATA SOURCES, TRUNK = THE SEVEN D6 LAYERS, LIMBS = SPORTS, BRANCHES = FAMILIES, TWIGS = BANDS, LEAVES = CELLS, FRUIT = CELLS THAT WIN,
+BUILT FROM LIVE FILES - MODEL: Sonnet (operator 12-03 16:42 PT: "set up the block for a terminal -- lets do it")
+PURPOSE: PLUMBING (dashboards) serving every pillar: the operator sees the whole project, and anything broken in it, at a glance.
+He approved a sample in the window on 12-03 ("beautiful"). Design bar: 04_EXECUTION/OPERATOR_DIRECTIVES.md dashboard lines plus the
+sample's rules below. He doesn't design; you deliver the finished thing.
+
+0. Session start per CLAUDE.md. Read scripts/build_visual_dashboard_html.py (render, cells), 04_EXECUTION/visual_dashboard/ (head.html,
+   body.html, script.js), scripts/web_dashboard.py's /visual handler (cache + background refresh), the newest
+   04_EXECUTION/BOX_TASKS/results/*_{d6_read,silent_arms_read,fill_join_read,capacity_read,mem_sample_read}.md, decision_trees/
+   leaf_map.json, RUNTIME_REGISTRY.toml and HYPOTHESIS_DOCTRINE.md's registry.
+1. Data, new tree_data() in build_visual_dashboard_html.py: one JSON document, no whole-log reads (the ledger-read allowlist may not grow;
+   CI enforces it). It reads only the registry, the newest result files above and small JSON / TOML. Per node:
+   - ROOTS: each data source (Kalshi markets, NBA / NHL / NFL stores, PAM, Muse archive, ESPN, others found in RUNTIME_REGISTRY):
+     status feeding / dormant / cut, last delivery, and which limbs it feeds. ESPN is cut (GG-2033); Muse is dormant until 12-07.
+   - TRUNK: the seven D6 layers as rings, cells passing each (d6_read per_layer).
+   - LIMBS / BRANCHES / TWIGS / LEAVES: every registered cell, all 129, all bands and T4 sub-bands. Status logging / active / blocked
+     / dark / bud (registered, not built) / silent (from silent_arms). Its deepest D6 layer, the arm per router leaf (leaf_map), net
+     per filled contract with interval and n (fill join / capacity, only with its judged-n flag), next look and pre-registered modal
+     outcome (HYPOTHESIS_DOCTRINE).
+   - FRUIT: only a cell whose pre-registered test says it wins. Today none. Green appears nowhere else on the tree (operator 10-19:
+     "I want green to mean it wins").
+   Every number carries its source file and date.
+2. Render, at the bottom of /visual, desktop-first:
+   - A real tree growing up from a ground line: roots below, bark-colored trunk and limbs tapering, organic seeded curves (stable between
+     loads), leaves as small leaf shapes colored by status, buds as rings.
+   - Motion that means something: sap flows from live roots up the trunk to the limbs whose arms are writing rows. A silent arm's sap
+     stops and its leaves droop and fade. A cut root is drawn severed. A gentle sway on the whole tree. Nothing moves that isn't data.
+   - Drill-down: tap a root and it highlights what it feeds and dims the rest. Tap the trunk and it opens into its seven rings. Tap a limb
+     and the camera moves to that sport, families spread out. Tap a branch and its band twigs and router leaves show. Tap a leaf and its
+     card opens: layers passed, current arm, net per fill [interval], fills vs target, next look. Breadcrumb (Bot > NBA > Props > T2) and
+     tap-empty-space to pull back, animated.
+   - Zoom and pan, search a cell by name, a legend.
+   - Fits the page's existing look; works in Safari. Use a library only if head.html already loads it; else plain SVG / JS.
+3. Box safety: the /visual build runs on the 1 GB box. Measure tree_data()'s peak RSS on real-size inputs locally (state it). It must
+   not add more than ~30 MB, and it is built in /visual's existing background refresh, not per request. No new service or cron.
+4. Tests: tree_data() on fixtures (every registered cell appears exactly once; green only on fruit; a silent arm and a cut root render
+   as such); the page builds; Safari-safe JS (no unsupported syntax). Merge on green. One deploy_truth_read confirms the box pulled it.
+5. Handoff: what each level shows and its sources, the measured memory, a screenshot or description of the rendered page from a local
+   build, what you did NOT verify.
+END OF BLOCK W139.4
 ```
 
 ---

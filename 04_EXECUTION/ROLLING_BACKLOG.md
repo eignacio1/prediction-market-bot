@@ -52,6 +52,13 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** d6_read 12-03 unwired_cause; audit 12-02
 - **source:** GG-2010 / GG-2022
 
+### B-153 · The project as a living tree at the bottom of the Visual Dashboard: roots = sources, trunk = D6 layers, leaves = all 129 cells, fruit = wins; drill-down
+
+- order 50 · lane: flex · rank: plumbing · wave: 139
+- **measure:** operator sees every cell's state and breakages at a glance (dashboard)
+- **why:** Operator 12-03 16:37-16:42 PT, sample approved ('beautiful').
+- **source:** operator 12-03
+
 ## NEXT — drawn into the next wave or two
 
 ### B-134 · Muse goalie / referee files on the box: vendor the small snapshot files at the pinned SHA (window recommends) or a read-only token; pin bump past 2026-11-24 after Muse resumes 11-30
