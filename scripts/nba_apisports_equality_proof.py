@@ -20,20 +20,6 @@ from prediction_market_bot.pregame_shadow.nba_engine_props_forecaster import par
 FIELDS = ("min", "points", "rebounds", "assists", "threes")
 
 
-def pick(box: dict, before: str, n: int) -> dict:
-    by_date = collections.defaultdict(list)
-    for gid, g in box.items():
-        if g.get("source") != AP.SOURCE and g["date"] < before:
-            by_date[g["date"]].append(gid)
-    chosen: dict = {}
-    for d in sorted(by_date, reverse=True):          # newest dates first: fewest listing calls
-        for gid in by_date[d]:
-            chosen[gid] = box[gid]
-        if len(chosen) >= n:
-            break
-    return chosen
-
-
 def key_of(g: dict) -> tuple:
     h = {x.split(":")[1]: N.kalshi_code(x.split(":")[0]) for x in g["hdr"]}
     return g["date"], h["home"], h["away"]
@@ -44,19 +30,42 @@ def main() -> int:
     ap.add_argument("--raw", default="data/raw/nba_props")
     ap.add_argument("--min-games", type=int, default=10)
     ap.add_argument("--before", default="2026-12-02")
+    ap.add_argument("--anchor-id", type=int, default=0)
     a = ap.parse_args()
     raw = Path(a.raw)
     box = json.loads((raw / "box.json").read_text())   # ledger-read-ok: bounded JSON document / env file, not a ledger
-    chosen = pick(box, a.before, a.min_games)
-    if len(chosen) < a.min_games:
-        print(f"only {len(chosen)} ESPN games before {a.before}; need {a.min_games}"); return 2
-    keys = {key_of(g): gid for gid, g in chosen.items()}
-    d0, d1 = date.fromisoformat(min(k[0] for k in keys)), date.fromisoformat(max(k[0] for k in keys))
+    espn_keys = {key_of(g): gid for gid, g in box.items() if g.get("source") != AP.SOURCE and g["date"] < a.before}
     cache_root = raw.parent / "nba_apisports"
     client = AP.Client(AP.load_key(), AP.Budget(cache_root / "budget.json"))
-    now = datetime.now(timezone.utc)
-    rep = AP.sync_cache(client, now, d0, d1, skip=lambda r: (r["et_date"], r["home"], r["away"]) not in keys, root=cache_root, max_games=len(keys) + 2)
     cache = AP.load_cache(cache_root)
+    # The free plan serves older games by id (not by date). Walk ids downward from just under the first post-block game and keep the
+    # ones ESPN also has: one /games?id call each, then one stat call per matched game.
+    anchor = a.anchor_id or (min(int(r["api_id"]) for r in cache["games"].values() if r["et_date"] >= a.before) - 1)
+    keys: dict = {}
+    lookups, gid_try = 0, anchor
+    while len(keys) < a.min_games and lookups < a.min_games * 3:
+        lookups += 1
+        try:
+            resp = client.get("/games", {"id": gid_try}).get("response") or []
+        except (AP.ApiSportsError, AP.BudgetExhausted) as e:
+            print(f"stopped at id {gid_try}: {e}"); break
+        gm = AP.parse_game(resp[0]) if resp else None
+        gid_try -= 1
+        if not gm or not gm["final"]:
+            continue
+        k = (gm["et_date"], gm["home"], gm["away"])
+        if k in espn_keys:
+            keys[k] = espn_keys[k]
+            rec = cache["games"].setdefault(str(gm["api_id"]), {**gm, "lines": None, "retrieved_utc": None})
+            if rec.get("lines") is None:
+                rec["lines"] = AP.parse_stat_lines(client.get("/players/statistics", {"game": gm["api_id"]}).get("response") or [])
+                rec["retrieved_utc"] = datetime.now(timezone.utc).isoformat()
+                AP.save_cache(cache, cache_root)
+    chosen = {gid: box[gid] for gid in keys.values()}
+    if len(chosen) < a.min_games:
+        print(f"only {len(chosen)} comparable games found in {lookups} lookups; need {a.min_games}"); return 2
+    d0, d1 = min(k[0] for k in keys), max(k[0] for k in keys)
+    rep = {"id_lookups": lookups, "anchor_id": anchor}
     api_by_key = {(r["et_date"], r["home"], r["away"]): r for r in cache["games"].values() if r.get("lines") is not None}
     idx = AP.index_from_box(box)
     miss_map = [k for k in keys if k not in api_by_key]
