@@ -63,3 +63,15 @@ zero after costs at this n" is closed for that look only and parked for R&D (DOC
 
 ## Out of scope
 Orders, sizing, `PM_LEAF_MAP_VERSION`, factor filters as splits, model changes, MLB, the D6 definition, props (covered by `nba_props`).
+
+## Freeze record (appended 2026-12-04, W141.2; nothing above is edited after this)
+- **Artifact:** `decision_trees/leaf_maps/leaf_map_challenger_w141.json` == `12_EXPLORATORY/leaf_map_v2/leaf_map_challenger_w141.json`, sha256
+  `c9817e45262dd7467c8c025e464429283c2150bcff620c91ee9bf829aff0134b`. 900 leaves, 0 armed. Pinned by `tests/test_w141_2_leaf_challenger.py`.
+- **Provenance caveat (the rule above is unchanged by it):** the 365 seen leaves keep `results.json`'s fit / fit_rows / fit_games / thin / test exactly
+  as v1 exports them. The local scratch corpus (`PM-scratch/w111_3`, 108,439 deduped rows, 380 fit / 163 held-out games) is NOT the frozen corpus
+  (106,430 rows, 375 / 161): no start-time or ts cutoff reproduces `results.json` (181 of 365 leaves differ at the 11-11 cut, 105 at the best cut tried).
+  The per-arm fit of the 189 thin leaves therefore comes from the scratch corpus's own 70/30 split, tagged `fit_src` in each record. Those
+  means are fit-window only, never choose an arm (arms are router v2's), and feed only `stump_root`'s pooled sign. Rebuilding on the exact W110.5
+  corpus needs the box-pulled rows from that run; that is not on this machine.
+- **Memory (measured, Python heap, `_cand_ev` load):** +0.85 MB heap (peak 1.07 MB), +1.7 MB max RSS delta, per process that loads candidates.
+- **Box deploy time** (forward starts after it) is recorded in the W141.2 handoff.
