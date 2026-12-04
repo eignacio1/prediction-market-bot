@@ -5,6 +5,9 @@ One pass per invocation (cron runs it every 2 minutes in the game window; it exi
   live games (NHL /score/now) -> play-by-play state with measured latency -> staleness gate -> pre-game goal rates
   -> in-play price per open Kalshi market of that game -> one JSONL row per market in
   data/shadow/nhl_inplay/<MARKET_TYPE>_T4NHL-ARITH.jsonl.
+  W143.3 (EXP-NHLINPLAY-002): a row whose state is in the T5 window (period 3, regulation, <= 5.0 min left) is ALSO written, as a
+  tagged copy (band "T5"), to <MARKET_TYPE>_T5.jsonl. The ARITH file is written first and exactly as before; the copy is append-only
+  and never touches it. Same price, same quote, same pass: T5 is a judged slice, not a second model.
 
 OFF unless PM_NHL_INPLAY is 1/on/true. No orders, kelly 0, no kelly import. DATA RULE: NHL data is fetched, never used to
 train a model (Content-Signal ai-train=no).
@@ -35,6 +38,8 @@ from prediction_market_bot.c3_forecasting.nhl_pregame import MARKET_TYPE, parse_
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 SERIES = {"KXNHLGAME": "NHL_MONEYLINE", "KXNHLSPREAD": "NHL_PUCK_LINE", "KXNHLTOTAL": "NHL_GAME_TOTAL"}
 BAND = "T4NHL-ARITH"
+T5_BAND = "T5"
+T5_MAX_MIN_LEFT = 5.0   # EXP-NHLINPLAY-002: T5 = final 5 minutes of regulation (EXECUTION_BANDS "final 2-5 minutes", upper edge)
 SHADOW_DIR = Path("data/shadow/nhl_inplay")
 PASS_LOG = "pass_log.jsonl"
 STATE_FILE = "_last_state.json"
@@ -85,11 +90,22 @@ def make_row(market: dict, info: dict, p_yes: float, state: dict, lam: tuple[flo
     }
 
 
+def in_t5_window(row: dict) -> bool:
+    """T5 = regulation period 3 with 0 < minutes_left_reg <= 5.0 (OT / SO never reach here: the pricer abstains)."""
+    ml = row.get("minutes_left_reg")
+    return row.get("period") == 3 and ml is not None and 0.0 < ml <= T5_MAX_MIN_LEFT
+
+
+def t5_row(row: dict) -> dict:
+    """Tagged copy of an ARITH row for the T5 cell. Adds keys, changes only `band`; the source row is not mutated."""
+    return {**row, "band": T5_BAND, "t5_window_max_min_left": T5_MAX_MIN_LEFT, "t5_source_band": row["band"]}
+
+
 def append_rows(rows: list[dict], root: Path) -> int:
     n = 0
     root.mkdir(parents=True, exist_ok=True)
     for r in rows:
-        with (root / f"{r['market_type']}_{BAND}.jsonl").open("a") as f:
+        with (root / f"{r['market_type']}_{r['band']}.jsonl").open("a") as f:
             f.write(json.dumps(r, sort_keys=True) + "\n")
         n += 1
     return n
@@ -174,6 +190,7 @@ def run_pass(root: Path, now: datetime, fcst: Any, th_nhl: ni.Throttle, th_k: ni
                     continue
                 rows.append(row)
         summary["rows"] = append_rows(rows, root)
+        summary["t5_rows"] = append_rows([t5_row(r) for r in rows if in_t5_window(r)], root)   # W143.3: after ARITH, own files
         if summary["rows"]:
             last_row_dt = now
         new_state["_last_row_utc"] = last_row_dt.isoformat() if last_row_dt else None
