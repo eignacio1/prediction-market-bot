@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-04T20:10:00Z (W143.5 — W143.5: measured the box disk by writer; compress closed thin_capture days, one alarm line per cell in the NBA settle log, 3 registry lines live. Rate NOT cut to 0.2: NBA shadow ledgers (~120 of ~160 MB/day) stay HELD.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204T2010Z_W143_5.md` for full session detail.
+**Last reviewed:** 2026-12-04T19:40:00Z (W143.2 — W143.2: NBA same-game combo T3 pre-registered (EXP-NBACOMBO-002), rows band-tagged, cell flipped to SHADOW; T1/T2 measured (+4.8 / +42.8 MB/day) and not built because the disk gate refuses any addition) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W143_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
