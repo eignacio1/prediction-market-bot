@@ -1,11 +1,13 @@
 """NBA depth splits from the sports-intel archive (W118.2, EXP-NBADEPTH-001; PREREG 12_EXPLORATORY/nba_depth_splits/PREREG.md).
 
-Five factor classes, each a layer-3 split (ADR-0075) that tags an NBA row with categorical leaves before routing it to an arm:
+Six factor classes, each a layer-3 split (ADR-0075) that tags an NBA row with categorical leaves before routing it to an arm:
   S1 ``pace_prod@total`` / ``net_rating@side``  -- 2025-26 team pace and net rating (r025 team advanced).
   S2 ``shotzone_matchup@total`` / ``@side``     -- offence zone mix x opponent allowed FG% by zone, points per shot.
   S3 ``lineup_status``                          -- confirmed vs projected lineups, rotation players OUT (daily snapshot).
   S4 ``home_road_gap@side``                     -- home team's home win% vs away team's road win%.
   S5 ``ref_crew@total``                         -- assigned crew's 2025-26 points / FTA per game (referee register).
+  S6 ``rest@side`` / ``density@total``          -- back-to-back and 3-in-4 from the vendored 2026-27 schedule (W141.3,
+                                                   EXP-NBADEPTH-002; PREREG 12_EXPLORATORY/nba_rest_density/PREREG.md). Logged, kept:false.
 Point-in-time: team / referee values are PRIOR COMPLETED season only (``PRIOR_SEASON`` = 2025, i.e. 2025-26; a profile whose season
 is not strictly before the row's season is refused); snapshot values are used only when ``status_at_utc`` / ``snapshot_at_utc`` <=
 the row's ``ts_utc``. Values come from the archive pinned at ``ARCHIVE_SHA`` (read-only). Unjoined inputs give leaf ``unknown``,
@@ -14,7 +16,7 @@ Applies when: tagging an NBA row with depth leaves before routing; profiles come
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Mapping, Optional
 
 from prediction_market_bot.archive_intake.archive import Archive, _read_jsonl
@@ -27,7 +29,13 @@ ZONES = ("restricted area", "in the paint (non-ra)", "mid-range", "corner 3", "a
 ZONE_POINTS = {"restricted area": 2, "in the paint (non-ra)": 2, "mid-range": 2, "corner 3": 3, "above the break 3": 3}
 LEAVES_LINEUP = ("confirmed", "mixed", "projected_clean", "projected_rotation_out")
 SPLIT_NAMES = ("pace_prod@total", "net_rating@side", "shotzone_matchup@total", "shotzone_matchup@side",
-               "lineup_status", "home_road_gap@side", "ref_crew@total")
+               "lineup_status", "home_road_gap@side", "ref_crew@total", "rest@side", "density@total")
+S6_NAMES = ("rest@side", "density@total")
+LEAVES_REST = ("both_b2b", "home_b2b_only", "away_b2b_only", "neither_b2b")
+LEAVES_DENSITY = ("both_dense", "home_dense", "away_dense", "normal_density")
+GAME_LEN_H = 4            # a row whose ts is within 4 h after a tip still belongs to that game (NBA games run ~2.5 h)
+DENSE_LOOKBACK_DAYS = 3   # "3-in-4": the game plus two or more of the team's games on the three Eastern days before it
+DENSE_MIN_PRIOR = 2
 
 
 class PITViolation(RuntimeError):
@@ -240,9 +248,88 @@ def ref_leaf(prof: dict, crew: list, snap_at_utc, ts_utc) -> str:
     return _tercile(p)
 
 
+# ---------------------------------------------------------------- S6: rest / density from the vendored schedule --------------
+_SCHED_CACHE: dict = {}
+
+
+def _schedule_index(ts) -> Optional[dict]:
+    """{'by_team': {code: [(tip, et_date)]}, 'pair': {(home, away): [(tip, et_date)]}} from the vendored 2026-27 file as known at ``ts``.
+    The base file is the schedule the league published before the season (its ``snapshot_utc`` is only when we downloaded it), so it is
+    treated as known throughout; every amendment (reschedule, Cup knockout slot, play-in) applies only from its own ``known_at``.
+    Cached per set of amendments in force. Returns None if the file cannot be read (leaves are then ``unknown``)."""
+    from prediction_market_bot.c1_signal_ingestion import nba_static_schedule as ss
+    from prediction_market_bot.c1_signal_ingestion.nba_ingest import kalshi_code
+
+    base = _SCHED_CACHE.get("base")
+    if base is None:
+        base = _SCHED_CACHE["base"] = ss.load()
+    extra = [a for a in ss.load_runtime_amendments() if _utc(a["known_at"]) <= ts]
+    sig = tuple(sorted((a["known_at"], a.get("date_et", ""), a.get("home", ""), a.get("away", "")) for a in
+                       list(base.get("amendments", [])) + extra if _utc(a["known_at"]) <= ts))
+    if sig not in _SCHED_CACHE:
+        view = ss._view(ts, {**base, "snapshot_utc": "1970-01-01T00:00:00Z"}, extra)
+        by_team: dict = {}
+        pair: dict = {}
+        for date_et, home, away, tip, _ in view.values():
+            h, a = kalshi_code(home), kalshi_code(away)
+            for t in (h, a):
+                by_team.setdefault(t, []).append((tip, date_et))
+            pair.setdefault((h, a), []).append((tip, date_et))
+        for v in list(by_team.values()) + list(pair.values()):
+            v.sort()
+        _SCHED_CACHE[sig] = {"by_team": by_team, "pair": pair}
+    return _SCHED_CACHE[sig]
+
+
+def schedule_game(idx: Mapping, home: str, away: str, ts: datetime):
+    """The scheduled (tip, ET date) of home v away this row is about: the earliest meeting of that ordered pair whose tip is not more
+    than ``GAME_LEN_H`` hours before ``ts``. None if there is none."""
+    for tip, d in idx["pair"].get((home, away), []):
+        if tip + timedelta(hours=GAME_LEN_H) >= ts:
+            return tip, d
+    return None
+
+
+def team_rest(idx: Mapping, team: str, tip: datetime, date_et: str) -> tuple:
+    """(rest_days, games_on_the_3_prior_ET_days) for ``team`` before the game at ``tip``. rest_days = ET-date gap to the team's
+    previous scheduled game minus 1 (0 = back-to-back); None when the team has no earlier game this season (opener)."""
+    prior = [(t, d) for t, d in idx["by_team"].get(team, []) if t < tip]
+    if any(t >= tip for t, _ in prior):
+        raise PITViolation("schedule game not strictly before the game it is a prior of")
+    day = date.fromisoformat(date_et)
+    rest = (day - date.fromisoformat(prior[-1][1])).days - 1 if prior else None
+    lo = (day - timedelta(days=DENSE_LOOKBACK_DAYS)).isoformat()
+    return rest, sum(1 for _, d in prior if lo <= d < date_et)
+
+
+def rest_leaves(home: str, away: str, ts_utc, schedule: Optional[Mapping] = None) -> dict:
+    """{'rest@side', 'density@total'} for a game. Never raises: any problem (no file, no scheduled game, an opener) is ``unknown``."""
+    unk = {n: "unknown" for n in S6_NAMES}
+    try:
+        ts = _utc(ts_utc)
+        if ts is None:
+            return unk
+        idx = schedule if schedule is not None else _schedule_index(ts)
+        g = schedule_game(idx, home, away, ts) if idx else None
+        if g is None:
+            return unk
+        (rh, nh), (ra, na) = team_rest(idx, home, *g), team_rest(idx, away, *g)
+    except PITViolation:
+        raise
+    except Exception:  # noqa: BLE001 - S6 never blocks S1-S5 or the row
+        return unk
+    out = dict(unk)
+    if rh is not None and ra is not None:
+        out["rest@side"] = ("both_b2b" if rh == 0 and ra == 0 else "home_b2b_only" if rh == 0 else
+                            "away_b2b_only" if ra == 0 else "neither_b2b")
+    dh, da = nh >= DENSE_MIN_PRIOR, na >= DENSE_MIN_PRIOR
+    out["density@total"] = "both_dense" if dh and da else "home_dense" if dh else "away_dense" if da else "normal_density"
+    return out
+
+
 # ---------------------------------------------------------------- the interface -------------------------------------------------
 def depth_filters(home: str, away: str, prof: dict, *, row_season: int, lineup_snap=None, rotation=None,
-                  crew=None, refs_snap_at=None, ts_utc=None) -> dict:
+                  crew=None, refs_snap_at=None, ts_utc=None, schedule=None) -> dict:
     """{filter_name: leaf} for one game. ``home``/``away`` are team abbreviations; every input is point-in-time by construction."""
     assert_prior_season(prof["season"], row_season)
     T = prof["teams"]
@@ -267,4 +354,5 @@ def depth_filters(home: str, away: str, prof: dict, *, row_season: int, lineup_s
     hw, rw = _team_pcts(prof, "home_wp"), _team_pcts(prof, "road_wp")
     out["home_road_gap@side"] = _side_from_pct(hw.get(home), rw.get(away))
     out["ref_crew@total"] = ref_leaf(prof, crew or [], refs_snap_at, ts_utc) if crew else "unknown"
+    out.update(rest_leaves(home, away, ts_utc, schedule))   # S6 (W141.3): logged, not in nba_depth_v2.json, so it cannot move an arm
     return out
