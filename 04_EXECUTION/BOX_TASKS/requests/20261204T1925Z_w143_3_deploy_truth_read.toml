@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W143.3: after merge 6eb9ebb (NHL T5 tagging in nhl_inplay_shadow.py) - does the box carry it before first puck 12-05 00:00Z"

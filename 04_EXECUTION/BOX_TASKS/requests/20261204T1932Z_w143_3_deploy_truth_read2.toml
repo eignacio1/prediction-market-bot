@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W143.3: second read - first ran 30 s after merge 6eb9ebb, box was still on 25412e4; is 6eb9ebb (NHL T5 tagging) on the box now"

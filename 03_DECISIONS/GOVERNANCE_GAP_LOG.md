@@ -5435,3 +5435,13 @@ existing growth is cut. Needed: which directories grow (logs, ledgers, raw cache
 the biggest, without losing an append-only ledger row. mlb_board_install must run by 2027-03-18.
 
 W143.5 progress (2026-12-04, PR #709): rate by writer measured (`scripts/writer_rate_read.py`): NBA shadow ledgers ~120 of ~160 MB/day, thin_capture ~40, rest small. Cut: thin_capture closed days compress, NBA settle alarm spam collapsed (~41 MB/day, ~0.17 pct/day). STILL OPEN: gate-basis rate ~0.33 projected vs the 0.2 needed; remaining lever is segmenting the NBA ledgers (every reader must read the union; not before Look 2 12-08 10:00Z). The gate itself reads a 7-day df slope, so a one-time cut flatters it for a week.
+### GG-2050 — nhl_inplay_shadow probe reads pass_log.jsonl, so it can never go SILENT; RUNTIME_REGISTRY still says the NHL in-play cron is "paused"
+
+**Status:** OPEN · **Severity:** MEDIUM (a silent arm that cannot alarm)
+
+Found W143.3, 2026-12-04. `silent_arms.py` probe `nhl_inplay_shadow` takes the last timestamp over `dir_files(inplay, "*.jsonl")`, which includes
+`pass_log.jsonl`. The runner writes a pass_log line on every pass, idle passes included, so the probe is satisfied whenever the cron runs, even if no
+priced row is ever written. The NFL probe already excludes it (its comment says why). Fix: glob `*_T4NHL-ARITH.jsonl` only (the new T5 probe reads `*_T5.jsonl`
+only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the night of the first puck). Second item: the
+`cron|*/2 17-23,0-6 * * *|scripts/nhl_inplay_shadow.py` entry in RUNTIME_REGISTRY.toml still carries `status = "paused"` although the install ran 2026-12-04T18:49Z
+(results/20261204T184836Z_nhl_inplay_install.md); the NFL entry had the same stale line (W140.1).

@@ -8,6 +8,8 @@ Six factor classes, each a layer-3 split (ADR-0075) that tags an NBA row with ca
   S5 ``ref_crew@total``                         -- assigned crew's 2025-26 points / FTA per game (referee register).
   S6 ``rest@side`` / ``density@total``          -- back-to-back and 3-in-4 from the vendored 2026-27 schedule (W141.3,
                                                    EXP-NBADEPTH-002; PREREG 12_EXPLORATORY/nba_rest_density/PREREG.md). Logged, kept:false.
+  S7 ``rotation_out@side`` / ``@total``       -- a top-5 expected-rotation player listed OUT at the latest permitted injury-report slot
+                                                   (W143.4, EXP-NBADEPTH-003; PREREG 12_EXPLORATORY/nba_rotation_out/PREREG.md). Logged, kept:false.
 Point-in-time: team / referee values are PRIOR COMPLETED season only (``PRIOR_SEASON`` = 2025, i.e. 2025-26; a profile whose season
 is not strictly before the row's season is refused); snapshot values are used only when ``status_at_utc`` / ``snapshot_at_utc`` <=
 the row's ``ts_utc``. Values come from the archive pinned at ``ARCHIVE_SHA`` (read-only). Unjoined inputs give leaf ``unknown``,
@@ -29,8 +31,13 @@ ZONES = ("restricted area", "in the paint (non-ra)", "mid-range", "corner 3", "a
 ZONE_POINTS = {"restricted area": 2, "in the paint (non-ra)": 2, "mid-range": 2, "corner 3": 3, "above the break 3": 3}
 LEAVES_LINEUP = ("confirmed", "mixed", "projected_clean", "projected_rotation_out")
 SPLIT_NAMES = ("pace_prod@total", "net_rating@side", "shotzone_matchup@total", "shotzone_matchup@side",
-               "lineup_status", "home_road_gap@side", "ref_crew@total", "rest@side", "density@total")
+               "lineup_status", "home_road_gap@side", "ref_crew@total", "rest@side", "density@total",
+               "rotation_out@side", "rotation_out@total")
 S6_NAMES = ("rest@side", "density@total")
+S7_NAMES = ("rotation_out@side", "rotation_out@total")
+LEAVES_ROTATION_OUT = ("both_top_out", "home_top_out", "away_top_out", "none_top_out")
+TOP_ROT_OUT = 5           # "top rotation" = the 5 players with the highest mean minutes over the team's last 10 previous games (nba_pam_inputs.rotation)
+OUT_STATUS = "Out"        # only the league's own "Out"; Doubtful / Questionable are NOT counted
 LEAVES_REST = ("both_b2b", "home_b2b_only", "away_b2b_only", "neither_b2b")
 LEAVES_DENSITY = ("both_dense", "home_dense", "away_dense", "normal_density")
 GAME_LEN_H = 4            # a row whose ts is within 4 h after a tip still belongs to that game (NBA games run ~2.5 h)
@@ -327,9 +334,33 @@ def rest_leaves(home: str, away: str, ts_utc, schedule: Optional[Mapping] = None
     return out
 
 
+# ---------------------------------------------------------------- S7: rotation out vs the expected rotation --------------
+def rotation_out_leaves(rotation_out: Optional[Mapping], ts_utc) -> dict:
+    """{'rotation_out@side', 'rotation_out@total'} from ``rotation_out`` = {"home": [names Out among the top-5 expected rotation] | None,
+    "away": ..., "slot_utc": the injury-report slot the statuses come from}. ``None`` for a side = that team's rotation or report is not known
+    (-> ``unknown``, counted, never scored). An empty list = known and nobody in the top 5 is Out. A report slot after the row raises PITViolation.
+    Both filters carry the same leaf (the cells that read ``@side`` and ``@total`` score separately)."""
+    unk = {n: "unknown" for n in S7_NAMES}
+    if not rotation_out:
+        return unk
+    try:
+        slot, ts = _utc(rotation_out.get("slot_utc")), _utc(ts_utc)
+    except (ValueError, TypeError):
+        return unk
+    if slot is None or ts is None:
+        return unk
+    if slot > ts:
+        raise PITViolation(f"injury-report slot {slot} is after row time {ts}")
+    h, a = rotation_out.get("home"), rotation_out.get("away")
+    if h is None or a is None:
+        return unk
+    leaf = "both_top_out" if h and a else "home_top_out" if h else "away_top_out" if a else "none_top_out"
+    return {n: leaf for n in S7_NAMES}
+
+
 # ---------------------------------------------------------------- the interface -------------------------------------------------
 def depth_filters(home: str, away: str, prof: dict, *, row_season: int, lineup_snap=None, rotation=None,
-                  crew=None, refs_snap_at=None, ts_utc=None, schedule=None) -> dict:
+                  crew=None, refs_snap_at=None, ts_utc=None, schedule=None, rotation_out=None) -> dict:
     """{filter_name: leaf} for one game. ``home``/``away`` are team abbreviations; every input is point-in-time by construction."""
     assert_prior_season(prof["season"], row_season)
     T = prof["teams"]
@@ -355,4 +386,5 @@ def depth_filters(home: str, away: str, prof: dict, *, row_season: int, lineup_s
     out["home_road_gap@side"] = _side_from_pct(hw.get(home), rw.get(away))
     out["ref_crew@total"] = ref_leaf(prof, crew or [], refs_snap_at, ts_utc) if crew else "unknown"
     out.update(rest_leaves(home, away, ts_utc, schedule))   # S6 (W141.3): logged, not in nba_depth_v2.json, so it cannot move an arm
+    out.update(rotation_out_leaves(rotation_out, ts_utc))   # S7 (W143.4): logged, not in nba_depth_v2.json, so it cannot move an arm
     return out

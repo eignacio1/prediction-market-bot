@@ -175,8 +175,8 @@ def main(argv=None) -> int:
     ap.add_argument("--c2", action="store_true", help="W126.2: also log EXP-047-C2 (stat-specific absorption); env PM_PROPS_C2=on does the same")
     ap.add_argument("--dry-run", action="store_true", help="evaluate into a throwaway ledger dir")
     a = ap.parse_args(argv)
-    # W142.2 / GG-2047: this runner has no order path (on_row=None below) and its cron does not source deploy/demo_fill.env, so the three
-    # leaf-logging switches would never reach its rows. Load ONLY those three keys; ARM_ORDERS / ARM_BOOK_CAPS / ... never enter this process.
+    # W142.2 / GG-2047: this runner has no order path (on_row=None below) and its cron does not source deploy/demo_fill.env, so the leaf-logging
+    # switches would never reach its rows. Load ONLY the logging keys (the three leaf switches + PM_NBA_BOX_SOURCE, W143.4: refresh() below reads it); ARM_ORDERS / ARM_BOOK_CAPS / ... never enter this process.
     from prediction_market_bot.decision_trees.logging_switches import load_logging_switches
     switches = load_logging_switches()
     if switches:

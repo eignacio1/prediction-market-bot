@@ -223,3 +223,51 @@ def nba_archive_inputs(row: dict, store: Optional[str] = None, engine=None) -> O
         return {"home": home, "away": away, "opp": opp}
     except Exception:  # noqa: BLE001
         return None
+
+
+# ---------------------------------------------------------------------------------------------------------------- W143.4: S7 rotation-out input
+def nba_injury_dir() -> str:
+    return os.environ.get("NBA_INJURY_DIR") or str(Path(__file__).resolve().parents[3] / "data" / "raw" / "nba_injury")
+
+
+def _cache_only(_url: str) -> bytes:
+    raise OSError("S7 reads the injury-report cache only: a routing process never calls the league's server")
+
+
+def nba_rotation_inputs(row: dict, store: Optional[str] = None, injury_dir: Optional[str] = None, engine=None) -> Optional[dict]:
+    """S7 input for ``nba_depth.rotation_out_leaves``: {"home": [names Out], "away": [...], "slot_utc": iso} or None.
+
+    For each team, the top ``nba_depth.TOP_ROT_OUT`` players of the EXPECTED rotation (this module's ``rotation``: mean minutes over the
+    last ``LAST_N`` previous games) whose ``norm_name`` the league's injury report lists as ``Out`` at the latest slot
+    <= min(row ts, tip - 4 h) (``InjurySnapshots.snapshot``, cached files only, never the network). A side is None (unknown) when its
+    rotation is None (< ``MIN_PRIOR_GAMES``), the tip is not in the vendored schedule, or no readable report exists; an EMPTY report is
+    unknown too (a parse failure and "nobody listed" look the same, and the first is not a leaf). Reached only when a store-backed split
+    switch is on (PM_PAM_SPLITS / PM_ARCHIVE_SPLITS): the same store load the box's memory gate covers. Never raises, never prices."""
+    try:
+        if engine is None and not (ps.enabled() or asp.enabled()):
+            return None                                   # flags off: neither the store nor the injury cache is touched
+        if str(row.get("sport", "")).upper() != "NBA":
+            return None
+        from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import InjurySnapshots, norm_name
+        from prediction_market_bot.decision_trees.filters import nba_depth as nd
+
+        ts = parse_ts(row["ts_utc"])
+        ah = nba_game_teams(str(row.get("event_ticker") or ""))
+        by_team = _load(store or nba_store_dir(), season_file_label(ts))
+        idx = nd._schedule_index(ts)
+        if ah is None or by_team is None or not idx:
+            return None
+        away, home = ah
+        g = nd.schedule_game(idx, home, away, ts)
+        if g is None:
+            return None
+        snap, _label, slot = InjurySnapshots(Path(injury_dir or nba_injury_dir()), fetch=_cache_only).snapshot(g[0], ts)
+        if not snap:                                       # no slot published yet at row time, or an empty parse
+            return None
+        out: dict = {"slot_utc": slot.isoformat()}
+        for side, team in (("home", home), ("away", away)):
+            rot = rotation(by_team, team, ts)
+            out[side] = None if rot is None else [n for _p, n, _m in rot[:nd.TOP_ROT_OUT] if snap.get(norm_name(n)) == nd.OUT_STATUS]
+        return out
+    except Exception:  # noqa: BLE001 - a provider never blocks a shadow row; no input = explicit unknown leaves
+        return None

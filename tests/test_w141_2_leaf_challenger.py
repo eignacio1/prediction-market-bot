@@ -65,8 +65,11 @@ def test_d6_layers_reads_the_challenger_and_credits_held_out_counts_and_moneylin
 
     def n(cells, i, sport):
         return sum(1 for c in cells if c["layers"][i] and c["sport"] == sport)
-    assert [n(a, 4, s) for s in ("nba", "nfl", "nhl")] == [7, 9, 7]
-    assert [n(b, 4, s) for s in ("nba", "nfl", "nhl")] == [12, 10, 9]
+    # W143.1 / W142.5: layer 5 = held-out NET > 0 on a non-NO_BET leaf, never games logged. v1 (scored leaves): 5 / 5 / 7 profitable.
+    # The challenger carries held-out game COUNTS only (no net) on its unscored leaves: games logged 12 / 10 / 9, layer 5 passes 0.
+    assert [n(a, 4, s) for s in ("nba", "nfl", "nhl")] == [5, 5, 7]
+    assert [n(b, 4, s) for s in ("nba", "nfl", "nhl")] == [0, 0, 0]
+    assert [sum(1 for c in b if c["sport"] == s and c["l5"]["games_logged"]) for s in ("nba", "nfl", "nhl")] == [12, 10, 9]
     assert [n(b, 3, s) for s in ("nba", "nfl", "nhl")] == [12, 12, 9]
     ml = [c for c in b if c["market_type"] == "NBA_MONEYLINE" and c["band"] == "T1"][0]
     assert ml["layers"][3] and ml["l4_stump"] and ml["stump_arm"] == "NO_BET"

@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W143.3: third read - box deploys by 5-minute cron; is 6eb9ebb (NHL T5 tagging) on the box now"
