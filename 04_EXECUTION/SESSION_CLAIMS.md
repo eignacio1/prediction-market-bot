@@ -1568,3 +1568,4 @@
 | 2026-12-04T18:14:11Z | W142.3 | CLOSED — W142.3: dated point-in-time NFL matchup book (84 weeks, 2022-2026 wk 12) built off the box in the weekly nfl_event_store workflow and read ONLY by the v3 challenger; live book, filter_supply and router untouched; 12-06 slate replay weeks_missing 3 -> 0 (commit `3c58340`) |
 | 2026-12-04T18:16:25Z | W142.3 | CLOSED — merge confirmed, HEAD (edf5a3b) is ancestor of origin/main — dated NFL matchup book v3 merged (#700 3c58340); live book untouched |
 | 2026-12-04T18:17:20Z | W142.3 | CLOSED — merge confirmed, HEAD (3732e28) is ancestor of origin/main — dated NFL matchup book v3 merged (#700 3c58340); live book untouched |
+| 2026-12-04T18:17:56Z | W142.4 | CLOSED — W142.4: silent-arm windows follow cron (GG-2042 resolved, live on box) + DATA_SOURCES.toml registry with CI check (commit `0fdbd2f`) |

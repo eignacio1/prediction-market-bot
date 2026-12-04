@@ -52,3 +52,8 @@ We now have a legal, free source for NBA box scores (API-Sports) wired in and te
 - **Your call after 12-08 10:00Z:** switch the live NFL book to the new one. It restarts NFL's per-leaf record, so it isn't free.
 - Not proven until a live game: the box run, and the new weekly build step (first real run 12-08).
 No real money touched.
+
+## W142.4 — false "silent" alarms fixed, and a list of what we depend on
+The alarm that said the combo-order job had gone quiet was wrong: that job only runs once a day, and the alarm assumed it ran all day. It blocked two installs yesterday. Fixed and checked live on the server: at 18:17Z it read healthy, a day after its last run. The same flaw was in two other alarms, also fixed.
+New: a register of every outside website the bot calls. CI now fails if a new one is added without an entry. Where we have no backup: Kalshi (the only venue), ESPN and the NBA's own sites (both blocking the server), the NHL feed, GitHub (NFL data, injuries, NBA schedule), and a few smaller ones. Nobody has read most providers' terms yet; the register says so.
+Nothing changed on money: still zero real capital at risk.
