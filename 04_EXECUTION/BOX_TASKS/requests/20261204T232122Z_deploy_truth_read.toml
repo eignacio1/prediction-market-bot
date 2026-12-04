@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "SW-10: box HEAD has 829772f before evidence_weekly_install"
