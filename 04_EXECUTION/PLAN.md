@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-04T04:30:00Z (W140.1 — W140.1: NFL resolver on Kalshi settlement, injury snapshot on nflverse with own-clock stamp, in-play pricer logs BLIND and registry live; proof read from the box: identical on 100%) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W140_1.md` for full session detail.
+**Last reviewed:** 2026-12-04T07:30:00Z (W141.3 — W141.3: NBA rest / 3-in-4 density pre-registered as logged split S6 (EXP-NBADEPTH-002); orders unchanged; D5(b) seat count unchanged.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W141_3.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

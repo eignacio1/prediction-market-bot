@@ -11,3 +11,10 @@ Since last night's read, 9 of 20 hours still dipped under the memory floor. One 
 - W140.3 (auto): W140.3 answered GG-2022 (export dropped held-out games on 146 of 251 leaves), fix + --out flag, V2 brief; arms byte-identical, frozen map untouched.
 
 **W140.1 (NFL data integrity), plain English.** The one manual tool that settles NFL paper bets now asks Kalshi what actually happened instead of a sports site that has blocked us. I checked it against our own game results on all 9,527 NFL markets we have logged: they agree on every one. The injury-report capture also stopped depending on the blocked site; it now uses a free public dataset. One thing needs you: the live in-game NFL pricer is running but cannot see which games are live, because that list only comes from the blocked site. It now says so ("blind") instead of looking idle. Pick a source in "Needs your decision". No real money was touched. Next real test: Sunday 12-06 kickoffs.
+
+## W141.3 — NBA rest and back-to-back as a tree split
+- Added rest (back-to-back) and 3-in-4 schedule density as logged NBA tree splits, from the schedule file already in the repo. They record on every NBA game row and cannot change any bet. Still zero real money at risk.
+- Pre-registered before any result, with the calendar: no leaf is expected to earn a verdict this season.
+- The headline depth count for NBA did not move (2 / 3 / 11 of 17). Reason: the seat file already calls rest and travel "applied" because the engine uses them as inputs, but by your own definition (a tested split in the tree) they are not applied yet.
+- Your call: should rest, travel and refs drop to "interpreted" so the count matches your definition?
+- Not yet checked on the live box: that the new leaves appear on real rows after deploy.

@@ -1,0 +1,13 @@
+leaf                          share   mu     alone                      pooled
+rest@side=away_b2b_only       0.147  0.05  none within 104 weeks      98w (2028-10-20)
+rest@side=away_b2b_only       0.147  0.10  none within 104 weeks      23w (2027-05-14)
+rest@side=both_b2b            0.042  0.05  none within 104 weeks      99w (2028-10-27)
+rest@side=both_b2b            0.042  0.10  none within 104 weeks      23w (2027-05-14)
+rest@side=home_b2b_only       0.118  0.05  none within 104 weeks      98w (2028-10-20)
+rest@side=home_b2b_only       0.118  0.10  none within 104 weeks      23w (2027-05-14)
+density@total=away_dense      0.174  0.05  none within 104 weeks      98w (2028-10-20)
+density@total=away_dense      0.174  0.10  104w (2028-12-01)          23w (2027-05-14)
+density@total=both_dense      0.091  0.05  none within 104 weeks      98w (2028-10-20)
+density@total=both_dense      0.091  0.10  none within 104 weeks      23w (2027-05-14)
+density@total=home_dense      0.160  0.05  none within 104 weeks      98w (2028-10-20)
+density@total=home_dense      0.160  0.10  none within 104 weeks      23w (2027-05-14)

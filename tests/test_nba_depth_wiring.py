@@ -31,7 +31,7 @@ def test_depth_fields_present_with_pinned_sha_and_s3_s5_logged_not_split():
     d, note = fs.nba_depth_adapter(ROW, _prof())
     assert note is None and d["archive_sha"] == nd.ARCHIVE_SHA and d["season"] == 2025
     assert set(d["leaves"]) == {"pace_prod@total", "net_rating@side", "shotzone_matchup@total", "shotzone_matchup@side",
-                                "home_road_gap@side"}
+                                "home_road_gap@side", "rest@side", "density@total"}   # W141.3 S6 rides in leaves, kept:false
     assert set(d["logged_only"]) == {"lineup_status", "ref_crew@total"}
 
 
