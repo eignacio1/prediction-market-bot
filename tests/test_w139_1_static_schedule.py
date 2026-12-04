@@ -120,7 +120,7 @@ def test_refresh_espn_wins_and_static_only_fills_gaps(monkeypatch, tmp_path):
 
 
 def test_refresh_writes_are_atomic(monkeypatch, tmp_path):
-    """GG-2034: box.json / tips.json are written tmp + replace, never truncated in place (three crons share them)."""
+    """GG-2035: box.json / tips.json are written tmp + replace, never truncated in place (three crons share them)."""
     wrote = []
     real = RUN.atomic_write_text
     monkeypatch.setattr(RUN, "atomic_write_text", lambda p, t: (wrote.append(Path(p).name), real(p, t)))
@@ -133,7 +133,7 @@ def test_refresh_writes_are_atomic(monkeypatch, tmp_path):
 
 
 def test_one_failing_challenger_does_not_silence_the_rest(monkeypatch, tmp_path, capsys):
-    """GG-2034: C2 raising used to end the run before S and PAM5; now each runs and the failure is loud (exit 1)."""
+    """GG-2035: C2 raising used to end the run before S and PAM5; now each runs and the failure is loud (exit 1)."""
     raw = tmp_path / "raw"
     raw.mkdir()
     (raw / "box.json").write_text("{}")
