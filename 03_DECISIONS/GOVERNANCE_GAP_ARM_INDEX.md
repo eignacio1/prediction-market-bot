@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 349 of 372 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 350 of 373 are auto and unreviewed.
 
-**Counts:** Core=251 (149 OPEN), MLB=54 (20 OPEN), NBA=45 (23 OPEN), NHL=22 (11 OPEN) — 372 live gaps.
+**Counts:** Core=251 (149 OPEN), MLB=54 (20 OPEN), NBA=46 (24 OPEN), NHL=22 (11 OPEN) — 373 live gaps.
 
 ## Core (251)
 
@@ -315,7 +315,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1957 — OPEN · MEDIUM _(auto)_: MLB regular-season game-market rows were never logged; the router cannot read the season it was meant to (W118
 - GG-2039 — OPEN · MEDIUM _(auto)_: MLB resolution and T4 live need ESPN (`run_resolve_mlb`, `run_t4_mlb_live`, `fetch_hits_unblocked_network`); i
 
-## NBA (45)
+## NBA (46)
 
 - GG-007 — CLOSED-AS-ARTIFACT · LOW: T4/T5 Threshold Constants (`T4_MIN_DELTA_P`, `T5_YES_CERTAINTY`, `T5_NO_CERTAINTY`) Are Uncalibrated Skeleton 
 - GG-027 — OPEN · LOW: PAM Integration Incomplete Across Bands: T2/T3/T5 Have No Archetype Wiring; Environment Classifier Not Built
@@ -362,6 +362,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2036 — OPEN · HIGH _(auto)_: NBA box scores have no permitted source while ESPN 403s the box: EXP-047 family means, the combo shadow and th
 - GG-2038 — OPEN · LOW _(auto)_: Legacy NBA paper paths and the lineup-window capture hit the ESPN 403 and say nothing (W139.1)
 - GG-2040 — OPEN · MEDIUM _(auto)_: The vendored NBA schedule is a snapshot: no refresh path, no amendment feed, scope limited to the regular seas
+- GG-2042 — OPEN · MEDIUM _(auto)_: NBA combo RFQ demo execution (W130.3) silent since 12-03 18:29Z, while the combo shadow writes (SW-10 GREEN re
 
 ## NHL (22)
 
