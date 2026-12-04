@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W141.1: is merge 2d41c019 on the box now"
