@@ -69,7 +69,7 @@ def load_key(env_file: Path = Path("/opt/prediction-market-bot/.env"), environ: 
     """The key from the environment, else from the one ``API_SPORTS_KEY=`` line of the box ``.env``. Never printed."""
     k = environ.get(KEY_ENV, "").strip()
     if not k and env_file.exists():
-        for line in env_file.read_text().splitlines():
+        for line in env_file.read_text().splitlines():   # ledger-read-ok: bounded JSON document / env file, not a ledger
             if line.startswith(KEY_ENV + "="):
                 k = line.split("=", 1)[1].strip().strip("'\"")
     if not k:
@@ -86,7 +86,7 @@ class Budget:
     def _load(self) -> dict:
         today = self._now().date().isoformat()
         try:
-            d = json.loads(self.path.read_text())
+            d = json.loads(self.path.read_text())   # ledger-read-ok: bounded JSON document / env file, not a ledger
         except (OSError, ValueError):
             d = {}
         return d if d.get("day_utc") == today else {"day_utc": today, "used": 0, "log": []}
@@ -306,7 +306,7 @@ def cache_path(root: Path = CACHE_DIR) -> Path:
 
 def load_cache(root: Path = CACHE_DIR) -> dict:
     try:
-        return json.loads(cache_path(root).read_text())
+        return json.loads(cache_path(root).read_text())   # ledger-read-ok: bounded JSON document / env file, not a ledger
     except (OSError, ValueError):
         return {"games": {}, "dates_listed": {}}
 
@@ -372,7 +372,7 @@ def sync_cache(client: Client, now: datetime, et_from: date, et_to: date, skip: 
 # ---------------------------------------------------------------- store appenders (append-only)
 def append_box(store_path: Path, cache: Mapping[str, Any]) -> dict:
     """Add cached finished games that ``box.json`` does not hold (matched by ET date + pair, any source). Existing entries untouched."""
-    box = json.loads(store_path.read_text()) if store_path.exists() else {}
+    box = json.loads(store_path.read_text()) if store_path.exists() else {}   # ledger-read-ok: bounded JSON document / env file, not a ledger
     have = set()
     for g in box.values():
         try:
@@ -435,7 +435,7 @@ def source_selected(environ: Mapping[str, str] = os.environ) -> bool:
 def missing_since(box_path: Path, default_from: date) -> date:
     """ET date to start from: the day after the newest game already in ``box.json`` minus one (a late finish), floored at ``default_from``."""
     try:
-        box = json.loads(box_path.read_text())
+        box = json.loads(box_path.read_text())   # ledger-read-ok: bounded JSON document / env file, not a ledger
         last = max(date.fromisoformat(g["date"]) for g in box.values())
     except (OSError, ValueError):
         return default_from
@@ -445,7 +445,7 @@ def missing_since(box_path: Path, default_from: date) -> date:
 def _have_box(box_path: Path) -> set:
     have: set = set()
     if box_path and box_path.exists():
-        for g in json.loads(box_path.read_text()).values():
+        for g in json.loads(box_path.read_text()).values():   # ledger-read-ok: bounded JSON document / env file, not a ledger
             try:
                 h = {x.split(":")[1]: N.kalshi_code(x.split(":")[0]) for x in g["hdr"]}
                 have.add((g["date"], h["home"], h["away"]))

@@ -46,7 +46,7 @@ def main() -> int:
     ap.add_argument("--before", default="2026-12-02")
     a = ap.parse_args()
     raw = Path(a.raw)
-    box = json.loads((raw / "box.json").read_text())
+    box = json.loads((raw / "box.json").read_text())   # ledger-read-ok: bounded JSON document / env file, not a ledger
     chosen = pick(box, a.before, a.min_games)
     if len(chosen) < a.min_games:
         print(f"only {len(chosen)} ESPN games before {a.before}; need {a.min_games}"); return 2
