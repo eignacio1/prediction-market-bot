@@ -1157,6 +1157,13 @@ promote_cell_status(MarketType.NFL_PLAYER_PASS_YDS, ExecutionBand.T1_MULTI_DAY, 
 # NFL same-game combo T1/T2/T3 stay NOT_IMPLEMENTED until scripts/nfl_combo_shadow.py has a cron on the box (task nfl_combo_shadow_install,
 # operator approval by name); they flip to SHADOW the turn its first row lands (EXP-NFLCOMBO-003, 12_EXPLORATORY/nfl_combos/PREREG_BANDS.md).
 
+# --- W143.2: NBA same-game combo T3 -> SHADOW (EXP-NBACOMBO-002, 12_EXPLORATORY/pot_of_gold/COMBO_PREREG_BANDS.md) ---
+# scripts/nba_combo_shadow.py has run hourly at :41 on the box since 2026-11-27 and logs combos whose game tips in 0-180 min; the rows inside
+# 15-60 min (the T3 window) are this cell's (box read 2026-12-04: 7,808 of 12,224 rows, banded on read; new rows carry `band`). T1 (12-48 h) and
+# T2 (4-8 h) stay NOT_IMPLEMENTED: the writer's window is 0-180 min and widening it fails the install disk gate (GG-2049; number in the PREREG).
+# SHADOW is evaluate-and-log: no order, position, fill, stake or kelly_fraction.
+promote_cell_status(MarketType.NBA_SAME_GAME_COMBO, ExecutionBand.T3_PRE_TIP, CellStatus.SHADOW, superseding_reference="EXP-NBACOMBO-002")
+
 # --- EXP-038 / W69.2: NBA game cells, flipped to SHADOW by evidence, not by hand ---
 # scripts/nba_cell_autoflip.py (daily cron) appends a record to NBA_PROMOTIONS_FILE only after a cell holds >=1 valid
 # regular-season row (same predicate as scripts/w59_3_nba_flip_check.py). This loader applies those records at import.
