@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 352 of 375 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 354 of 377 are auto and unreviewed.
 
-**Counts:** Core=253 (151 OPEN), MLB=54 (20 OPEN), NBA=46 (24 OPEN), NHL=22 (11 OPEN) — 375 live gaps.
+**Counts:** Core=254 (152 OPEN), MLB=54 (20 OPEN), NBA=47 (25 OPEN), NHL=22 (11 OPEN) — 377 live gaps.
 
-## Core (253)
+## Core (254)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -257,6 +257,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2035 — RESOLVED · HIGH _(auto)_: EXP-047-C2 / S / PAM5 died on a truncated `box.json`: three crons rewrite it non-atomically and the :39 run re
 - GG-2037 — OPEN · MEDIUM _(auto)_: NFL paths that need ESPN fail from 12-04 01:15Z (first game since the block): injury snapshot, in-play pricer,
 - GG-2041 — RESOLVED · LOW _(auto)_: EXP-047-PAM5 has no silent-arm probe (W139.1)
+- GG-2047 — OPEN · LOW _(auto)_: `run_nba_engine_props_shadow` (EXP-047 REB / AST / 3PT) loads no `deploy/demo_fill.env`, so the W141.1 switche
 - GG-2044 — OPEN · MEDIUM _(auto)_: The NFL matchup book is a one-off snapshot (data through 2026-11-10) with no refresh job: every NFL matchup in
 - GG-2045 — OPEN · LOW _(auto)_: `nfl_combo_shadow.py` reads its schedule from `exp_output/NFL_EVENTS/raw/schedules`, which does not exist on t
 
@@ -317,7 +318,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1957 — OPEN · MEDIUM _(auto)_: MLB regular-season game-market rows were never logged; the router cannot read the season it was meant to (W118
 - GG-2039 — OPEN · MEDIUM _(auto)_: MLB resolution and T4 live need ESPN (`run_resolve_mlb`, `run_t4_mlb_live`, `fetch_hits_unblocked_network`); i
 
-## NBA (46)
+## NBA (47)
 
 - GG-007 — CLOSED-AS-ARTIFACT · LOW: T4/T5 Threshold Constants (`T4_MIN_DELTA_P`, `T5_YES_CERTAINTY`, `T5_NO_CERTAINTY`) Are Uncalibrated Skeleton 
 - GG-027 — OPEN · LOW: PAM Integration Incomplete Across Bands: T2/T3/T5 Have No Archetype Wiring; Environment Classifier Not Built
@@ -364,6 +365,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2036 — OPEN · HIGH _(auto)_: NBA box scores have no permitted source while ESPN 403s the box: EXP-047 family means, the combo shadow and th
 - GG-2038 — OPEN · LOW _(auto)_: Legacy NBA paper paths and the lineup-window capture hit the ESPN 403 and say nothing (W139.1)
 - GG-2040 — OPEN · MEDIUM _(auto)_: The vendored NBA schedule is a snapshot: no refresh path, no amendment feed, scope limited to the regular seas
+- GG-2046 — OPEN · HIGH _(auto)_: NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provi
 - GG-2042 — OPEN · MEDIUM _(auto)_: NBA combo RFQ demo execution (W130.3) silent since 12-03 18:29Z, while the combo shadow writes (SW-10 GREEN re
 
 ## NHL (22)

@@ -5372,6 +5372,16 @@ W139.1, 2026-12-04. `pregame_shadow/silent_arms.py` probes `nba_props_exp047`, `
 
 **Verified 05:52Z:** the deployed silent-arms read lists `NBA player props EXP-047-PAM5 (archetype)` and reports OK.
 
+### GG-2046 — NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provider is wired (W141.1)
+**Status:** OPEN · **Severity:** HIGH
+
+W141.1, 2026-12-04. `filter_supply.default_supply()` passes `pam_inputs` (NHL only: `pam_inputs.py` returns None for NBA) and no `archive_inputs` at all, so with `PM_PAM_SPLITS` / `PM_ARCHIVE_SPLITS` / `PM_FILTER_LEAVES` on, every NBA row's PAM and archive leaf is `unknown` (probe, 270 of 270 leaf values over 90 routed NBA rows: 0 known). The flags start a record of `unknown` counts and nothing else; the six NBA PAM / archive splits cannot reach a judged n until a point-in-time rotation provider (expected minutes by team, opposing lineup for props) exists, and the power calendar (`scripts/w141_1_split_calendar.py`) reads "never" for each until then. The PREREGs say this in words (ARCH-1: "No box-side provider exists yet"); nothing alarmed on it. Fix: an NBA provider built from the box-score / lineup stores already on the box (W139.1 / W141.7 sources), point in time like `pam_inputs.py`'s NHL one, passed through `default_supply()`. Do not switch the NBA claim on in a measure ("splits logging") until the known share is reported. Closes when a real flag-on NBA row carries a known leaf and its known share is measured on the box.
+
+### GG-2047 — `run_nba_engine_props_shadow` (EXP-047 REB / AST / 3PT) loads no `deploy/demo_fill.env`, so the W141.1 switches never reach its rows (W141.1)
+**Status:** OPEN · **Severity:** LOW
+
+W141.1, 2026-12-04. Every other routing writer's cron line runs `export $(grep -sv '^#' deploy/demo_fill.env | xargs)` (NHL, NBA game, NBA player points); `deploy/cron.nba_engine_props_shadow` does not, and it routes through `pregame_shadow.runner` like the others. When `nba_engine_props_shadow_install` is approved, its rows will carry no PAM / archive leaves however the three lines are set. The cron is PAUSED today, so nothing is lost yet. Fix at install time: the same `export $(grep ...)` prefix, or an explicit `PM_*` pair on its line, with a registry note. Closes when the installed cron line carries the switches or the registry says why not.
+
 
 ### GG-2042 — NBA combo RFQ demo execution (W130.3) silent since 12-03 18:29Z, while the combo shadow writes (SW-10 GREEN read #2)
 
