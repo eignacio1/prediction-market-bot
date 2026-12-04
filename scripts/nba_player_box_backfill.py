@@ -15,6 +15,12 @@ from datetime import datetime, timezone
 
 
 def main() -> int:
+    # W143.4: this job's cron line does not source deploy/demo_fill.env, so PM_NBA_BOX_SOURCE would never reach it. Load ONLY the logging keys
+    # (never ARM_ORDERS and friends); an explicit environment value wins; commented in the file = espn.
+    from prediction_market_bot.decision_trees.logging_switches import load_logging_switches
+    switches = load_logging_switches()
+    if switches:
+        print(f"logging_switches: {switches}", flush=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("--seasons", nargs="*", type=int, default=[2027])
     ap.add_argument("--root", default=str(N.RAW_DIR))

@@ -1,9 +1,12 @@
-"""W142.2 (GG-2047): load ONLY the three leaf-logging switches from ``deploy/demo_fill.env`` into a process that does not source that file.
+"""W142.2 (GG-2047) / W143.4: load ONLY the leaf-logging switches (the three split flags + ``PM_NBA_BOX_SOURCE``) from ``deploy/demo_fill.env`` into a
+process that does not source that file.
 
 Every other routing writer's cron line runs ``export $(grep -sv '^#' deploy/demo_fill.env | xargs)``, which exports the whole file. The
 EXP-047 props shadow (``scripts/run_nba_engine_props_shadow.py``) has no order path (``on_row=None``) and must not receive ``ARM_ORDERS`` /
 ``ARM_BOOK_CAPS`` / ``ARM_PLACEMENT_POLICY`` or any other key the file carries, so it calls ``load_logging_switches()`` instead of the export.
-Only uncommented ``KEY=value`` lines for the three keys count (commented = OFF, the file's own convention). A value already in the
+``PM_NBA_BOX_SOURCE`` (W143.4) is the box-score source for the two jobs that read NBA box scores (the props refresh and
+``nba_player_box_backfill.py``; neither cron sources the env file); it is a data-source switch, not an order key.
+Only uncommented ``KEY=value`` lines for the listed keys count (commented = OFF, the file's own convention). A value already in the
 environment wins (an explicit ``PM_PAM_SPLITS=off`` on a command line is respected). Never raises: a missing or unreadable file = nothing set.
 """
 from __future__ import annotations
@@ -13,7 +16,9 @@ import re
 from pathlib import Path
 from typing import MutableMapping, Optional
 
-LOGGING_KEYS = ("PM_FILTER_LEAVES", "PM_PAM_SPLITS", "PM_ARCHIVE_SPLITS")
+SPLIT_KEYS = ("PM_FILTER_LEAVES", "PM_PAM_SPLITS", "PM_ARCHIVE_SPLITS")
+BOX_SOURCE_KEY = "PM_NBA_BOX_SOURCE"
+LOGGING_KEYS = SPLIT_KEYS + (BOX_SOURCE_KEY,)
 DEFAULT_PATH = Path(__file__).resolve().parents[3] / "deploy" / "demo_fill.env"
 _LINE = re.compile(r"^([A-Z0-9_]+)=(\S+)\s*$")
 
