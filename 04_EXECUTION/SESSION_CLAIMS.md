@@ -1582,3 +1582,4 @@
 | 2026-12-04T22:19:10Z | W143.2 | W143.2 close-out: handoff, digest, closure row; PURPOSE: B1 +1 recorded (T3 SHADOW), PLUMBING |
 | 2026-12-04T22:19:18Z | W143.2 | CLOSED — W143.2: NBA same-game combo T3 pre-registered (EXP-NBACOMBO-002), rows band-tagged, cell flipped to SHADOW; T1/T2 measured (+4.8 / +42.8 MB/day) and not built because the disk gate refuses any addition (commit `dd501cf`) |
 | 2026-12-04T22:19:38Z | W143.2 | CLOSED — merge confirmed, HEAD (f9597ee) is ancestor of origin/main — NBA combo T3 SHADOW + band tags merged (dd501cf); T1/T2 not built (disk gate) |
+| 2026-12-04T22:23:45Z | W143.1 | CLOSED — merge confirmed, HEAD (8e6ee40) is ancestor of origin/main — D6 layer 5 net rule + props arm orders credit layers 2/7; PR #705 merged |
