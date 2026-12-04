@@ -5385,13 +5385,17 @@ W141.1, 2026-12-04. Every other routing writer's cron line runs `export $(grep -
 
 ### GG-2042 — NBA combo RFQ demo execution (W130.3) silent since 12-03 18:29Z, while the combo shadow writes (SW-10 GREEN read #2)
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** OPEN · **Severity:** LOW (probe artifact)
 
 SW-10, 2026-12-04 13:50Z. silent_arms_read: SILENT for 19.2 h, with 3 games started in the last 12 h. It was OK at 12-04 02:39Z
 (last row inside its 12 h window). The NBA combo pot-of-gold shadow and every other NBA arm are OK. Candidate causes to check, unverified:
 W140.4 streamed `combo_rfq_demo.nightly_remaining` (merged 12-04 06:47Z, after the last row, so probably not); the W139.1 / W140.2
 schedule / tips changes; an RFQ-side refusal. This blocks the box's GREEN read (no SILENT arm), and so the five approved installs and
 pot-of-gold weekly (D4). Owner: next wave's plumbing slot, unless a live arm is down sooner.
+
+**12-04 audit (SW-10): a probe false positive, not a dead arm.** combo_rfq_demo.py runs once a day at 18:17Z (deploy/cron.nba_combo_shadow;
+RUNTIME_REGISTRY alarm 30 h); silent_arms ArmSpec gives it window_h 12 / lead_h 1, so any read between ~07:30Z and 18:17Z shows SILENT.
+The same artifact refused props_arm_orders_install and nhl_inplay_install on 12-03 at 13:4xZ. Fix: W142.4 (probe windows from schedules).
 
 ### GG-2044 — The NFL matchup book is a one-off snapshot (data through 2026-11-10) with no refresh job: every NFL matchup input after week 9 is stale (W141.4)
 **Status:** OPEN · **Severity:** MEDIUM

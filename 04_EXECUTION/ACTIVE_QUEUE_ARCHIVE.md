@@ -30254,3 +30254,254 @@ and the pot-of-gold switch-on (D4).
 5. Handoff: detector change, new hits found, converted, recurring readers before / after, what you did NOT verify.
 END OF BLOCK W140.4
 ```
+
+
+## WAVE 141 NOW SECTION, archived by SW-10 at the Wave 141 close (2026-12-04 09:10 PT)
+
+## ▶ NOW — WAVE 141 · SW-10 · seven Sonnet blocks, 141.1-141.7 (operator 12-03 22:52 PT: "Let's send 6 this time - make them substantive"; 141.7 added 23:05 PT after the operator created the API-Sports account, D5)
+
+**Pillar count (W81): five pillar blocks (141.1-141.5), one plumbing (141.6, B-149: a block every wave until done, W79).**
+
+**Wave 140 result (verified on GitHub 12-03 23:00 PT; all four merged; Docs Guard fixed by the window at 6cc0b61):**
+- 140.1 (#678): the NFL manual resolver runs on Kalshi's `result`. Injuries come from nflverse (CC-BY-4.0, capture-time stamp). The
+  in-play pricer logs BLIND, and the registry says live. Needs a live game to verify (12-07).
+- 140.2 (#679): NBA box scores have **no permitted source** (GG-2036). 13 games missed; 266 of 308 rotation players stale by one game.
+  sportsdataverse republishes ESPN's box scores and is 2 days behind: that's your D1 call (below). Schedule refresh path built. PAM5
+  probe live.
+- 140.3 (#677): GG-2022 answered. The export dropped held-out games on 146 of 251 leaves; fixed with arms byte-identical, frozen map
+  untouched. What-if D6 19 → 21. V2 brief written (`12_EXPLORATORY/leaf_map_export/V2_BRIEF.md`). It also raised a question: D6 layer 5
+  is a game count in code, not a net per leaf.
+- 140.4 (#680): the detector sees parameterized readers (309 found). Recurring whole-log readers 94 → 61. Not yet deployed or read.
+
+**Independent audit (12-03 23:20 PT): "send with fixes", all nine acted on.** 141.2 owns the router's candidate list. 141.1 owns the three
+flags the leaves need. 141.3 builds inside nba_depth.py. 141.4 goes where NFL game rows are actually written (run_pregame_shadow.py).
+The v2 map gets a new name (v2 already exists). **Switch lines ship OFF:** the window turns them on after a GREEN read, within each
+block's stated memory budget.
+
+**The realignment (W81).** Every depth split we built is behind a flag that's off, so none of them is gathering evidence. The binding
+constraint is evidence: fills are 6.5% and leaves earn slowly. This wave starts evidence on what is built, builds the challengers, and
+prepares the placement decision for Look 2.
+
+**Why these blocks / what they move:**
+- 141.1 (B-156): D5(b) / PROOF. Every built split logs its leaf on every route row, so its record starts today.
+- 141.2 (B-152): D6 layers 4-5 / PROOF. Leaf map v2 as a shadow challenger to frozen v1 (D2).
+- 141.3 (B-157): D5(b) NBA. The next NBA factor class goes from aggregated to applied.
+- 141.4 (B-158): D1 / D3 / D4 NFL. Engine v3 (weather + matchup in the draws) as a logging challenger for Sunday.
+- 141.5 (B-159): EXECUTION / PROOF. The placement decision brief for Look 2 (12-08), with numbers.
+- 141.6 (B-149 batch 4): GREEN.
+- 141.7 (B-160): NBA box scores from API-NBA (D5). The props engine stops going stale.
+
+**Left out:**
+- Installs and pot-of-gold weekly: the window files them after the GREEN read (12-04 05:40 PT).
+- NBA usage / lineup factor: needs box scores (GG-2036, your call).
+- NHL depth vendoring (B-134): Muse is dark.
+
+**Surface:** 0 new services or crons (flag switches through an existing env file only, or a named install for you to approve).
+**Dependencies: none.**
+
+**File owners (no overlap):**
+- **141.1:** `decision_trees/filter_supply.py`, `deploy/demo_fill.env` (the PM_FILTER_LEAVES, PM_PAM_SPLITS, PM_ARCHIVE_SPLITS lines
+  only), new `12_EXPLORATORY/split_evidence/`.
+- **141.2:** `decision_trees/shadow_route.py` (CANDIDATES only), `decision_trees/leaf_map.py` (MAP_VERSIONS entry), new
+  `decision_trees/leaf_maps/leaf_map_challenger_w141.json`, new `12_EXPLORATORY/leaf_map_challenger/`. Read only: `leaf_map.json`
+  (frozen v1), `leaf_maps/leaf_map_v2.json`, `coverage.py`. **Never set PM_LEAF_MAP_VERSION**: it changes the map that orders follow.
+- **141.3:** `decision_trees/filters/nba_depth.py` (a new S6 split), `decision_trees/filter_splits.json` (new NBA entries, `kept: false`
+  only), new `12_EXPLORATORY/nba_depth_next/`. Read only: `filter_supply.py`, `nba_depth_v2.json`.
+- **141.4:** `src/prediction_market_bot/nfl_engine/`, `scripts/run_pregame_shadow.py` (the NFL T1 path only),
+  `pregame_shadow/silent_arms.py` (one new probe), new `12_EXPLORATORY/nfl_engine_v3_shadow/`.
+- **141.5:** new `12_EXPLORATORY/placement_decision/` and read-only scripts there. Read only: every placement / fill file.
+- **141.6:** the recurring readers on `tests/ledger_read_param_baseline.txt` and `tests/ledger_read_allowlist.txt` (shrink-only)
+  except files 141.1-141.5 and 141.7 own, `12_EXPLORATORY/box_memory/BURN_DOWN.md`.
+- **141.7:** `nba_player_ingest.py`, `scripts/nba_player_box_backfill.py`, the box-score part of `run_nba_engine_props_shadow.py`, a new
+  `src/prediction_market_bot/c1_signal_ingestion/apisports_nba.py`, `deploy/demo_fill.env` (PM_NBA_BOX_SOURCE line only).
+- **Nobody edits `scripts/box_tasks.py`.** Use existing read-only tasks (fill_join_read, capacity_read, placement_fill_read,
+  arm_orders_read, mem_sample_read, deploy_truth_read, silent_arms_read), one per push.
+- **Shared, append-only:** GOVERNANCE_GAP_LOG, HYPOTHESIS_DOCTRINE, DECISION_LOG, ASSET_REGISTRY. Rebase before push; regenerate the
+  gap index (`scripts/generate_gap_arm_index.py`). **Docs Guard must be green on your merge commit.**
+- **Reader baselines are 141.6's.** Other blocks add no entries; a new reader that has to read a whole small file carries the
+  `ledger-read-ok` note.
+- **Needs-your-decision lines go in your handoff,** not in ACTIVE_QUEUE.md. The window carries them to the operator.
+
+**Wave 141 common rules:**
+- Read COMMON_RULES_W130 and these; start immediately; never wait for another block.
+- A pre-registration is committed before any row it scores. No frozen PREREG / population / parameter change.
+- Kelly 0; no order logic changes unless a block says so, and then only with a byte-identical flag-off proof.
+- Never "no edge"; net per arm per leaf after costs; no score read below its judged n.
+- D1: no routing around a site's block.
+- Flags reach the box through `deploy/demo_fill.env`, which the pregame, NBA, NHL and MLB shadow crons source on every run. **Ship every
+  switch line OFF (commented, with its value).** The window turns it on after a GREEN read, within the memory budget you state. If a
+  flag needs a crontab change, write the install task's name in your handoff.
+- Push your branch and open the PR early.
+
+### W141.1 — START THE EVIDENCE CLOCK ON EVERY BUILT SPLIT (B-156)
+
+```
+W141.1 - D5(b) / PROOF - EVERY BUILT DEPTH SPLIT (NBA PAM, ARCHIVE, NBA PROPS FILTERS, NHL PAM, NHL GOALIE / REFS) LOGS ITS LEAF ON EVERY
+ROUTE ROW FROM TODAY, SO EACH FACTOR STARTS ITS RECORD; ORDERS UNCHANGED - MODEL: Sonnet
+PURPOSE: DEPTH D5(b) (a factor is applied when it is a tested split scored per leaf) and PROOF. Every day a built split doesn't log is
+evidence we never get back. W138.2 built the hook (`router.filter_leaves`, PM_FILTER_LEAVES) and left it off.
+
+0. Session start per CLAUDE.md. Read the W138.2 / W137.1 / W137.3 handoffs, filter_supply.py, shadow_route.py (route_row), evidence/
+   weekly.py (split_leaves_of), filter_splits.json, the split PREREGs (12_EXPLORATORY/archive_intake, pam_nhl, nhl_depth and NBA PAM) and
+   HYPOTHESIS_DOCTRINE's rows for them.
+1. Inventory: every split that is built, its PREREG (committed before its first scored row? if not, commit one now, before switching),
+   its population, its judged n.
+2. Switch: filter_leaves needs three flags (W138.2 handoff): PM_FILTER_LEAVES, PM_PAM_SPLITS, PM_ARCHIVE_SPLITS. Add all three to
+   deploy/demo_fill.env commented out (OFF), with values. Prove with them on vs off, on a fixed fixture, that order arm, side, price and
+   size are identical. `filters_fired` metadata in order records will change (arm_orders.py:236): say so. Measure each routing process's
+   RSS before / after with the flags on, and state the budget the window must see before switching them on.
+3. Scoring: show that evidence/weekly.py reads these leaves (flag-off pooling still per split). Write a power calendar per split at
+   today's rate (same script family as W137.1).
+4. Tests; merge on green; deploy_truth_read. The window switches the lines on after a GREEN read and checks route rows carry
+   filter_leaves.
+5. Handoff: splits now logging (count per sport), each one's PREREG and judged n, the calendar, the memory cost, what you did NOT verify.
+END OF BLOCK W141.1
+```
+
+### W141.2 — LEAF MAP V2 AS A SHADOW CHALLENGER TO FROZEN V1 (B-152, DECISION D2)
+
+```
+W141.2 - D6 / PROOF - BUILD LEAF MAP V2 FROM 12_EXPLORATORY/leaf_map_export/V2_BRIEF.md AS A PRE-REGISTERED SHADOW CHALLENGER: IT ROUTES
+EVERY ROW ALONGSIDE FROZEN V1, LOGS ITS ARM, PLACES NOTHING, AND IS SCORED PER LEAF - MODEL: Sonnet
+PURPOSE: DEPTH D6 layers 4-5 and PROOF. Operator D2 (12-03): v1 stays frozen until LEAF-MAP-FWD reaches its judged n; v2 is built
+alongside as a pre-registered challenger and routes nothing until it earns it.
+
+0. Session start per CLAUDE.md. Read V2_BRIEF.md, the W140.3 handoff, GG-2010, GG-2022, DECISION_LOG SW-10 D2, decision_trees/leaf_map.py
+   (PM_LEAF_MAP_VERSION), decision_trees/leaf_maps/leaf_map_v2.json (W115.1, existing), coverage.d6_layers, HYPOTHESIS_DOCTRINE
+   LEAF-MAP-FWD.
+1. PREREG first (12_EXPLORATORY/leaf_map_v2/PREREG.md + HYPOTHESIS_DOCTRINE row): population, the per-leaf test, judged n, modal
+   outcome, what earning means and who decides a switch (the operator).
+2. Build the challenger per the brief: fit from the export with the held-out carry, as a NEW file
+   (leaf_map_challenger_w141.json, new MAP_VERSIONS key). leaf_map.json (v1) and leaf_maps/leaf_map_v2.json (W115.1) are untouched.
+3. Shadow route: add it to shadow_route.py's CANDIDATES (which log by default), so every row logs the challenger's arm beside v1's.
+   Orders follow v1 only: byte-identical proof. Never set PM_LEAF_MAP_VERSION. Moneyline and T1 leaves that v1 can't route get a
+   challenger arm here. Measure memory per routing process.
+4. The D6 question from W140.3 (layer 5 counts games, not net per leaf): put a decision line in your handoff with both readings and
+   what each does to the count; don't change the D6 definition.
+5. Tests; merge on green; deploy_truth_read. Handoff: v2's leaves and arms, the PREREG, the D6 what-if, the memory cost, what you did
+   NOT verify.
+END OF BLOCK W141.2
+```
+
+### W141.3 — NBA DEPTH: THE NEXT FACTOR CLASS FROM AGGREGATED TO APPLIED (B-157)
+
+```
+W141.3 - D5(b) NBA - FIND WHICH NBA FACTOR CLASSES ARE AGGREGATED BUT NOT A TESTED SPLIT, AND MAKE THE BEST-DATA ONE A PRE-REGISTERED SPLIT
+IN THE NBA GAME TREES (SPREAD / TOTAL / TEAM TOTAL), FLAG OFF FOR ORDERS, LOGGING ITS LEAF - MODEL: Sonnet
+PURPOSE: DEPTH D5(b) NBA, at the operator's granularity bar ("cool info, so what?" = application). NBA is the speed lane. Usage /
+lineup waits on box scores (GG-2036); rest / travel, schedule density, refs and matchup do not.
+
+0. Session start per CLAUDE.md. Read GRANULARITY_INDEX.md, 02_ARCHITECTURE_DESIGN/SEATS/nba.toml, filter_splits.json (NBA),
+   decision_trees/filters/, the NBA engine's feature sets, the vendored schedule (W139.1 / W140.2) and HYPOTHESIS_DOCTRINE's NBA depth
+   rows.
+1. Table: each NBA factor class (matchup, personnel / availability, rest / travel, venue, refs, qualitative, PAM) x aggregated /
+   interpreted / applied, with the file that proves it. That's D5(b) NBA, before.
+2. Pick the class with the best permitted point-in-time data that isn't applied, and say why. Rest / travel / density exist only for NHL
+   today (filter_splits.json ~2474+), and NBA refs are built but only logged (filter_supply.py:93), so the likely pick is rest / travel /
+   schedule density from the vendored schedule. Pre-register it as a split (population, leaves, test, judged n, modal outcome) before any
+   scored row.
+3. Build it as S6 in decision_trees/filters/nba_depth.py. NBA depth leaves already log on every NBA row via nba_adapter /
+   DEPTH_SPLIT_LOGGED; don't touch filter_supply.py or nba_depth_v2.json. Any filter_splits.json entry is `kept: false` (a kept split can
+   change an arm). Orders byte-identical. Retro look on the 2025-26 rows only if the PREREG names it as a look-back test.
+4. Tests; merge on green. Handoff: the D5(b) NBA table before / after, the PREREG, the calendar, what you did NOT verify.
+END OF BLOCK W141.3
+```
+
+### W141.4 — NFL ENGINE V3 AS A LOGGING CHALLENGER FOR SUNDAY (B-158)
+
+```
+W141.4 - D1 / D3 / D4 NFL - NFL ENGINE V3 (WEATHER + MATCHUP INSIDE THE DRAWS, W136.3, PM_NFL_ENGINE_V3, EXP-NFLD1-001) WRITES ITS OWN
+CHALLENGER ROWS BESIDE V2 FOR EVERY NFL GAME FROM SUNDAY 12-07, PLACING NOTHING - MODEL: Sonnet
+PURPOSE: DEPTH D1 (factor classes conditioned on), D3 (challengers ready per arm), D4 NFL (whole board from one engine). NFL is the
+template sport, and v3 has sat behind its flag since W136.
+
+0. Session start per CLAUDE.md. Read the W136.3 handoff, nfl_engine/board_v3.py, EXP-NFLD1-001's PREREG, scripts/run_pregame_shadow.py
+   (NFL game rows come from nfl_forecaster here; no game writer calls board_v2 today, only the paused combo shadow does), the QB
+   challenger's separate-ledger convention (run_nfl_qb_challenger_shadow.py, silent_arms.py), and the W140.1 handoff.
+1. Check EXP-NFLD1-001 is committed before any v3 row is scored; if it needs a challenger clause, add it now (dated), never after a row.
+2. Wire v3 as a challenger inside run_pregame_shadow.py on the T1 run only (every 6 h). Write to its own ledger folder (the QB-challenger
+   convention): board_v2 and v3-neutral in the same row, as the PREREG's secondary test needs, with weather and matchup inputs point in
+   time and source stamped. The existing NFL game rows and orders stay byte-identical (flag-off proof).
+3. The switch (PM_NFL_ENGINE_V3) ships OFF in deploy/demo_fill.env (the pregame cron sources it). Measure v3's RSS on a real slate's
+   inputs locally and state the budget.
+4. A silent-arm probe for the v3 challenger (same pattern as PAM5).
+5. Tests; merge on green; deploy_truth_read. Handoff: what v3 conditions on that v2 doesn't, the PREREG status, the switch path, memory,
+   "not verified until a live game" items for 12-07.
+END OF BLOCK W141.4
+```
+
+### W141.5 — EXECUTION: THE PLACEMENT DECISION BRIEF FOR LOOK 2 (B-159)
+
+```
+W141.5 - EXECUTION / PROOF - 6.5% OF DEMO ORDERS FILL; THE LOSS IS SENT -> FILLED (W138.1). THE PLACEMENT BRANCH (H-EXEC-5) IS BUILT AND
+OFF. WRITE THE BRIEF THE OPERATOR DECIDES FROM AT LOOK 2 (12-08): WHAT PLACEMENT WOULD CHANGE, IN FILLS / GAMES PER WEEK AND NET PER FILL,
+PER ARM x SPORT - MODEL: Sonnet
+PURPOSE: EXECUTION E1 / E2 and PROOF (the evidence rate is what stands between every leaf and its first earned arm). Decision D3 already
+ties the NFL withholding switch to Look 2; placement is the bigger lever. Read-only analysis; nothing switches.
+
+0. Session start per CLAUDE.md. Read H-EXEC-4 and H-EXEC-5's PREREGs and LOOK_1.md, the W135.3 / W137.5 / W138.1 handoffs,
+   12_EXPLORATORY/evidence_rate/FUNNEL.md, and the newest fill_join_read / placement_fill_read / capacity_read results.
+1. From existing data: for unfilled orders, how far they rested from the price that traded, and what crossing or improving by 1-2c would
+   have cost against the closing markout, per arm x sport x hours to start (game-clustered intervals, with n).
+2. Projection: fills / week and games / week per leaf under H-EXEC-5's pre-registered placement rule vs today, and the new earliest
+   earned-arm dates (W137.1's calendar method).
+3. What switching changes in H-EXEC-4's population and how Look 2's reading would be kept clean (a cutoff timestamp, a separate
+   population).
+4. Write 12_EXPLORATORY/placement_decision/BRIEF.md: one page for the operator in plain English up top (switch now / after Look 2 /
+   not yet, with the numbers), then the tables. Merge on green.
+5. Handoff: the recommendation and the three numbers it rests on, what you did NOT verify.
+END OF BLOCK W141.5
+```
+
+### W141.6 — BOX: BATCH 4 OF THE WHOLE-LOG READERS (B-149)
+
+```
+W141.6 - BOX ROOT CAUSE - CONVERT THE RECURRING WHOLE-LOG READERS STILL ON THE BASELINE / ALLOWLIST (61 RECURRING AFTER W140.4),
+BIGGEST FIRST, OUTPUT BYTE-IDENTICAL - MODEL: Sonnet
+PURPOSE: PLUMBING (Hard Rule 14), B-149: GREEN gates five approved installs and pot-of-gold weekly (D4). The one plumbing block this wave
+(W81).
+
+0. Session start per CLAUDE.md. Read ADR-0079, GG-2014, GG-2034, BURN_DOWN.md, the W140.4 handoff, both baselines and their tests, the
+   newest mem_sample_read.
+1. Deploy check: deploy_truth_read confirms W140.4's merge is on the box. Then mem_sample_read: per-hour minima since that deploy, top
+   process per hour.
+2. Convert recurring readers, biggest first (run frequency x file size; the per-hour tops first): incremental state, bounded window or
+   streaming, output byte-identical (cold start and after N runs for incremental state). Skip files 141.1-141.5 own and list them.
+   Prune each converted reader from its baseline.
+3. Tests; merge on green; deploy_truth_read. Update BURN_DOWN.md.
+4. Handoff: recurring readers before / after, the per-hour minima, what is left, what you did NOT verify. Don't call it GREEN.
+END OF BLOCK W141.6
+```
+
+### W141.7 — NBA BOX SCORES FROM API-NBA (DECISION D5, B-160)
+
+```
+W141.7 - DATA / BREADTH B4 - NBA BOX SCORES FROM API-NBA (API-SPORTS, FREE PLAN, 100 REQUESTS / DAY PER SPORT): THE KEY GOES ON THE BOX
+FROM A TERMINAL PROMPT, THEN PROVE IT MATCHES THE ESPN GAMES WE HAVE, BACKFILL THE MISSED GAMES POINT IN TIME, AND FEED THE PROPS ENGINE
+- MODEL: Sonnet
+PURPOSE: BREADTH B4 + the props engine's inputs (GG-2036: 13 games missed, 266 of 308 rotation players stale). Operator decision D5
+(12-03 23:01 PT). The operator created the account on 12-03: free plan, 100 / day, NBA host v2.nba.api-sports.io. The same key also
+covers american-football, hockey and baseball, each 100 / day.
+
+0. Session start per CLAUDE.md. Read DECISION_LOG SW-10 D5, GG-2036, the W140.2 and W139.1 handoffs, nba_player_ingest.py,
+   scripts/nba_player_box_backfill.py, run_nba_engine_props_shadow.py (box.json / players_2027.json consumers), and how secrets reach box
+   jobs (/opt/prediction-market-bot/.env, which crons export and services load as EnvironmentFile).
+1. KEY (the one step the operator does): ask him in this terminal to paste the API-Sports key at a hidden prompt (getpass), not in any
+   chat. Append `API_SPORTS_KEY=<key>` to /opt/prediction-market-bot/.env on the box over the existing SSH (keep the file's mode; never
+   echo, log, commit or print the key; check `.env` is git-ignored). Confirm with one authenticated call to the account status endpoint
+   that prints only the plan and the requests used today.
+2. Terms and fit: read API-Sports' terms for the free plan (cite the clause on personal / non-commercial use and on storing data). If
+   our use doesn't fit, stop and write it up. Budget: calls per NBA night (games + player stats per game) must stay at or under ~60 of the
+   100, leaving room for retries. Design a daily call budget with a hard stop at 90.
+3. Equality proof before any switch: for at least 10 games ESPN already gave us (before 12-02), API-NBA's per-player minutes, points,
+   rebounds, assists and threes must match. Report mismatches by field. Player and game id mapping must be explicit and tested.
+4. Ingest: a box-score source behind PM_NBA_BOX_SOURCE (default stays espn, so nothing changes until the window flips it after your proof
+   and a GREEN read). With it set to apisports, new games append to players_2027.json's store with `source` and `retrieved_utc`, atomic
+   writes (GG-2035). The 13 missed games are backfilled point in time: each row carries its retrieval time, and arm rows logged since
+   12-02 are never rewritten (GG-2036). It runs inside the existing refresh job: no new cron.
+5. Tests (mocked HTTP, no key in tests); merge on green; deploy_truth_read. Handoff: the key status (plan, calls used; never the key), the
+   terms clause, the equality table, the call budget, the backfill plan and count, what you did NOT verify. Add a line for the window:
+   API-Sports' american-football / hockey / baseball endpoints are candidates for GG-2037 (NFL scoreboard) and GG-2039 (MLB) within
+   100 / day.
+END OF BLOCK W141.7
+```

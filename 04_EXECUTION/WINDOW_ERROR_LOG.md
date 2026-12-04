@@ -448,3 +448,11 @@ window runs its own search for alternatives and states what it checked.
 **What:** resolved a DECISION_LOG merge conflict with a script whose assertion failed, but the command chain used `;` before `git add && git commit`, so the file went in with `<<<<<<<` markers and was pushed to the PR branch.
 **Impact:** none on main (PR unmerged, fixed in the next commit, ~10 min on the branch). **Pattern:** VERIFICATION, a failed step not stopping the chain.
 **Rule:** after any conflict resolution, `grep -c '^<<<<<<<'` the file and stop on a nonzero script exit before staging; chain with `&&`, never `;`.
+
+### W84 — 2026-12-04 06:45 PT · SW-10 · told the operator an arm "has stopped" from a probe that can't tell once-a-day jobs from dead ones
+
+**What:** The GREEN reads on 12-03 and 12-04 both ran at 13:40Z. The silent-arm probe flagged the NBA combo RFQ (a once-a-day 18:17Z job)
+as SILENT, and the window reported to the operator that it "has stopped" and blocked the installs both mornings. The auditor found the
+probe's 12 h window. GG-2042 itself said its causes were unverified. **Pattern:** VERIFICATION, the same as W72 / W82. **Rule:** a
+SILENT reading is checked against the job's schedule before it's reported or used to hold an install. GREEN reads are scheduled after the
+day's last once-a-day writer.
