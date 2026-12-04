@@ -1524,3 +1524,4 @@
 | 2026-12-04T02:50:33Z | GG-2036, GG-2040, GG-2041, B-155 | W140.2 NBA box scores from a permitted source + schedule refresh + PAM5 silent probe. PURPOSE: BREADTH B4 + input integrity of props engine (GG-2036/2040/2041) |
 | 2026-12-04T05:44:06Z | W140.3 | CLOSED — W140.3 answered GG-2022 (export dropped held-out games on 146 of 251 leaves), fix + --out flag, V2 brief; arms byte-identical, frozen map untouched. (commit `1933a59`) |
 | 2026-12-04T05:44:18Z | W140.3 | CLOSED — merge confirmed, HEAD (395aa12) is ancestor of origin/main — GG-2022 answered, export fix + --out, V2 brief; PR #677 merged |
+| 2026-12-04T05:56:27Z | GG-2036 | CLOSED — W140.2: box-score drift measured (13 games, 266/308 players stale 1 game); no permitted source (GG-2036); schedule refresh built; PAM5 probe live; GG-2035/2041 resolved (PR #679) |
