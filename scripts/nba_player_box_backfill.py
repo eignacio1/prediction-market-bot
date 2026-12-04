@@ -10,6 +10,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from prediction_market_bot.c1_signal_ingestion import nba_ingest as N
 from prediction_market_bot.c1_signal_ingestion import nba_player_ingest as P
+from prediction_market_bot.c1_signal_ingestion import nba_apisports as AP
+from datetime import datetime, timezone
 
 
 def main() -> int:
@@ -23,6 +25,9 @@ def main() -> int:
         if a.with_scoreboard:
             n = N.backfill_season(s, th, root)
             print(f"season {s}: scoreboard dates fetched {n}", flush=True)
+        if AP.source_selected():            # W141.7: PM_NBA_BOX_SOURCE=apisports -> API-NBA (budgeted, append-only); ESPN is not called
+            print(f"season {s}: apisports {AP.run_sync(datetime.now(timezone.utc), season=s, raw=root, cache_root=root.parent / 'nba_apisports')}", flush=True)
+            continue
         g = P.backfill_players(s, th, root)
         print(f"season {s}: box scores fetched {g}; stored {len(P.load_players(s, root)['games'])}", flush=True)
     return 0

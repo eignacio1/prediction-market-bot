@@ -185,6 +185,10 @@ def candidate_fields(row: dict, series: str, prev_mid: Optional[float], filters:
             d = r.leaf
             rec.update(arm=d.arm if d else r.tree, branch=r.tree, side=r.side, leaf_id=d.leaf_id if d else None,
                        reason=";".join(map(str, r.reasons))[:160])
+            if name == "leaf_challenger_w141" and d is None:
+                # W141.2: a row with no band skips the leaf map and the router falls to the legacy ride/fade/pot tables (box read
+                # 12-04: 9 NHL rows logged RIDE from a map with no armed leaf). The challenger's arm is the MAP's arm only: no leaf, no bet.
+                rec.update(arm="NO_BET", side=None, reason="map_not_applied_no_band:" + rec["reason"][:120])
             if name == "nfl_splits":  # W126.5: tag only; the arm is router v2's, the split leaves are logged, never acted on
                 rec.update(split_leaves=props or None, split_applied=False)
             if name == "nhl_depth":  # W128.1: tag only; the arm is nhl_v2's, the leaves are logged (None = no Muse data: abstain), never acted on

@@ -19,6 +19,7 @@ import glob
 import json
 import math
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from typing import Dict, Iterable, List, Optional, Tuple
 
@@ -32,6 +33,7 @@ V1 = "v1"
 SPLIT_FLAG = "PM_SPLIT_POOLING"  # W137.1: default OFF; off = series_of returns exactly the series it did before
 SPLIT_PREFIX = "split:"
 _NO_LEAF = (None, False, "", "unknown")
+_COMPONENTS = re.compile(r"[>|]")   # separators of the PAM / archive composite leaves (home>away, family|opp, goalie|mix)
 
 
 def split_pooling_on() -> bool:
@@ -48,7 +50,13 @@ def split_leaves_of(row: dict) -> Dict[str, str]:
     for src, blk in (("filter", rt.get("filter_leaves")), ("depth", rt.get("depth_leaves"))):
         if isinstance(blk, dict):
             for k, v in blk.items():
-                out[f"{src}.{k}"] = "unknown" if v in _NO_LEAF else str(v)
+                # W141.1: the PAM / archive filters log composite leaves ("unknown>unknown", "creator>unknown", "wing|unknown"). A
+                # composite with an unknown component is not one of the registered leaves (PREREG: unknown is a reported count,
+                # never a scored leaf), so it pools at the parent exactly like a plain "unknown". Only the filter block is touched.
+                if v in _NO_LEAF or (src == "filter" and "unknown" in _COMPONENTS.split(str(v))):
+                    out[f"{src}.{k}"] = "unknown"
+                else:
+                    out[f"{src}.{k}"] = str(v)
     cands = row.get("router_candidates")
     if isinstance(cands, dict):
         for cname, field in (("nba_props", "prop_leaves"), ("nfl_splits", "split_leaves"), ("nhl_depth", "split_leaves")):
