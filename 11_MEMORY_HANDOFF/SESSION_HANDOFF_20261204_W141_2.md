@@ -6,7 +6,7 @@ tier: MICRO
 timestamp: 2026-12-04T08:00:00Z
 commit: see PR
 plan_deliverable_moved: yes
-one_line_summary: W141.2 built the leaf map challenger (900 leaves, 0 armed) as a pre-registered shadow candidate beside frozen v1; orders follow v1 only; D6 layer 5 what-if 26 -> 31 cells by game count, 23 -> 0 by net.
+one_line_summary: W141.2 built the leaf map challenger (900 leaves, 0 armed) as a pre-registered shadow candidate beside frozen v1; orders follow v1 only; D6 layer 5 what-if 23 -> 31 cells by game count, 23 -> 0 by net.
 gg_touched: GG-2010, GG-2022
 vision_pillar: DEPTH
 gap_measure: D6 layers 4-5
