@@ -1538,3 +1538,4 @@
 | 2026-12-04T07:09:13Z | W141.4 | W141.4 NFL engine v3 challenger rows beside v2 in run_pregame_shadow (flag OFF). PURPOSE: DEPTH D1/D3/D4 NFL |
 | 2026-12-04T07:24:17Z | W141.3 | MERGED: NO — branch `session/20261204T070821Z-w141-3-nba-rest-split` awaiting merge — W141.3: NBA rest / 3-in-4 density pre-registered as logged split S6 (EXP-NBADEPTH-002); orders unchanged; D5(b) seat count unchanged. (commit `1719c5c`) |
 | 2026-12-04T15:05:23Z | W141.3 | CLOSED — merge confirmed, HEAD (8925364) is ancestor of origin/main — W141.3: NBA rest / 3-in-4 density logged split S6 (EXP-NBADEPTH-002) merged via PR #682; orders unchanged; D5(b) seat count unchanged |
+| 2026-12-04T15:06:02Z | TBD | --help |
