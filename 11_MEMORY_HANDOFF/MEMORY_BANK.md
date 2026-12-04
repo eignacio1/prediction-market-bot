@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-04T07:30:00Z (W141.3 — W141.3: NBA rest / 3-in-4 density pre-registered as logged split S6 (EXP-NBADEPTH-002); orders unchanged; D5(b) seat count unchanged.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W141_3.md` for full session detail.
+**Last reviewed:** 2026-12-04T15:25:00Z (W141.6 — W141.6: box sizes measured (state_sizes_read, merged #681); forward-report fill cache -> keyed store (fixture peak 0.12x) parked as green draft PR #686; recurring baseline 61 -> 61; box memory NOT GREEN, not read after a deploy of this work) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W141_6.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.

@@ -1537,3 +1537,4 @@
 | 2026-12-04T07:09:04Z | B-152,GG-2010,GG-2022 | W141.2 D6/PROOF: leaf map v2 shadow challenger beside frozen v1, prereg first. PURPOSE: DEPTH D6 layers 4-5 + PROOF P1/P3 |
 | 2026-12-04T07:09:13Z | W141.4 | W141.4 NFL engine v3 challenger rows beside v2 in run_pregame_shadow (flag OFF). PURPOSE: DEPTH D1/D3/D4 NFL |
 | 2026-12-04T07:24:17Z | W141.3 | MERGED: NO — branch `session/20261204T070821Z-w141-3-nba-rest-split` awaiting merge — W141.3: NBA rest / 3-in-4 density pre-registered as logged split S6 (EXP-NBADEPTH-002); orders unchanged; D5(b) seat count unchanged. (commit `1719c5c`) |
+| 2026-12-04T15:22:00Z | W141.6 | MERGED: NO — branch `session/w141-6-kv-cache-parked` awaiting merge — W141.6: box sizes measured (state_sizes_read, merged #681); forward-report fill cache -> keyed store (fixture peak 0.12x) parked as green draft PR #686; recurring baseline 61 -> 61; box memory NOT GREEN, not read after a deploy of this work (commit `19d264c`) |

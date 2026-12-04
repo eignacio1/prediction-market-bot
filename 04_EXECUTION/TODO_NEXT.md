@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-04T07:30:00Z (W141.3 — W141.3: NBA rest / 3-in-4 density pre-registered as logged split S6 (EXP-NBADEPTH-002); orders unchanged; D5(b) seat count unchanged.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W141_3.md` for full session detail.
+**Last reviewed:** 2026-12-04T15:25:00Z (W141.6 — W141.6: box sizes measured (state_sizes_read, merged #681); forward-report fill cache -> keyed store (fixture peak 0.12x) parked as green draft PR #686; recurring baseline 61 -> 61; box memory NOT GREEN, not read after a deploy of this work) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W141_6.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
@@ -1114,3 +1114,6 @@ T-453 added `CellKillSwitchState`/`resolve_kill_switch_state()`/`halt_cell()` to
 - T-681 — GG-477 remedy 2: apply `scripts/ops/gg477_cron_stagger.py` on the VPS (dry-run, then `APPLY=1`; backs up crontab). Blocked on ssh-write permission (classifier denied remote writes 2026-10-05). Swap (remedy 1) already applied. After the next clean 01:30 UTC window (`journalctl -k --since 01:25 --until 01:40 | grep -ci oom` = 0), mark GG-477 RESOLVED.
 
 - T-732 (open, W59.3 follow-up): Live Terminal Feeds & Health should render an explicit "SHADOW NBA ledgers: no data - awaiting" row when `freshness.nba_shadow.last_ts` is absent (JS currently hides it). Edit `web_dashboard.py` `_html` and `Live Terminal.html` identically. Also: remove `EXP-038 NBA PRESEASON` cron block after 2026-10-20; run `scripts/w59_3_nba_flip_check.py` on 10-21.
+
+## W141.6-MERGE — land PR #686 (forward-report keyed cache) — 🟡 PARKED 2026-12-04, awaiting operator go
+CI green, draft. After merge: `deploy_truth_read`, then `mem_sample_read` after the 11:25Z run (334 MB on 12-03 is the baseline). Open: GG-2043 (thin-capture queue, needs drain-rate decision); `box.json` layout with the W140.1-3 exempt files; paper-portfolio incremental state (own block).

@@ -18,3 +18,9 @@ Since last night's read, 9 of 20 hours still dipped under the memory floor. One 
 - The headline depth count for NBA did not move (2 / 3 / 11 of 17). Reason: the seat file already calls rest and travel "applied" because the engine uses them as inputs, but by your own definition (a tested split in the tree) they are not applied yet.
 - Your call: should rest, travel and refs drop to "interpreted" so the count matches your definition?
 - Not yet checked on the live box: that the new leaves appear on real rows after deploy.
+
+**W141.6 (box memory).** No real money at risk; nothing changed on the box from this work yet.
+- Measured real file sizes on the box. The depth-capture state file is 30.7 MB and probably grows without limit (GG-2043 — needs your call on how fast it should clear).
+- Fixed the biggest memory user I could tie to the low-memory hours: the daily fill report's 30.7 MB cache, about an eighth of the memory on a test.
+- That fix is parked as a draft (PR #686), tests green, not merged. It needs your go; the first run after deploy migrates the old file once.
+- Box memory is still NOT green. The "61 recurring readers" count did not drop (61 → 61): the one fixed wasn't on that list.
