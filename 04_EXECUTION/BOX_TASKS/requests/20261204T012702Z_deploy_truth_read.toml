@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W139.4: confirm box HEAD contains 18cc333 (tree on /visual)"
