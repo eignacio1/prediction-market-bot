@@ -1,6 +1,6 @@
 # DOCTRINE — the binding strategy, in one place
 
-**Last reviewed:** 2026-11-30 (SW-10, Wave 134 close; day-1 throughput target retired, §8) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+**Last reviewed:** 2026-12-04 (SW-10, Wave 141 close; D6 counts by profit, §7) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
 Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
 
 *Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
@@ -72,6 +72,11 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
 - Build blocks, not administrative ones: "Unless there's something red alert - no need to send an administrative block ... Let's build
   out the bot" (11-20). An operator side-project note goes to the backlog, not into a wave, unless he pulls it in (11-23 16:22 PT).
 - Doctrine check at every wave close (W48): the premise and its strongest counter-evidence; something said but not built.
+
+- **Progress is counted by profit, never by activity** (operator 2026-12-04 08:39 PT: "Always count by profit (theoretic at this point since
+  we're shadow logging)"). A cell passes D6 layer 5 (per-leaf held-out net per arm) only on measured net after costs per leaf, not on
+  games logged. While a leaf is shadow-only, that net is theoretical: scored from its logged rows at the price it would have paid. It is
+  labelled theoretical until fills replace it.
 
 ## 8. Guardrails (unchanged)
 No real capital; Kelly 0; pre-registration before a cell's first row; no score read below judged n; installs only on the operator's

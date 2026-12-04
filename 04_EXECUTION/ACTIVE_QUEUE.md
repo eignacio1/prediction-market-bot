@@ -253,8 +253,7 @@ END OF BLOCK W142.4
 > **Decided 12-03 23:01 PT (D5):** NBA box scores from API-NBA's free plan. Account created by the operator 12-03 23:05 PT (100 / day per
 > sport). W141.7 asks for the key at its terminal prompt (never the chat) and does the rest.
 
-> **New 12-04, your call:** how D6 counts layer 5 (per-leaf held-out score). By games logged: 23 cells today, 31 with the challenger.
-> By measured net per leaf: 0 today. My recommendation: count by net. It's the honest bar and matches how "applied" is defined.
+> **Decided 12-04 08:39 PT (D6):** D6 layer 5 counts by profit, always (theoretical while shadow). DOCTRINE §7; the code follows in B-165.
 
 > **Decided 12-03 16:33 PT** (operator: "proceed w recommendations for these operator decisions"; DECISION_LOG SW-10 D1-D4):
 > 1. ESPN (GG-2033): no routing around the block; tips from a vendored schedule (W139.1); other ESPN consumers get permitted sources or GGs.
