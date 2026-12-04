@@ -1,6 +1,6 @@
 # Whole-log reader burn-down (W138.5, GG-2014, ADR-0079)
 
-**Last reviewed:** 2026-12-04 (W139.3 section added at the end). Allowlist: `tests/ledger_read_allowlist.txt` 103 lines / 101 entries -> 82 lines / 80 entries (155 -> 130 reads).
+**Last reviewed:** 2026-12-04 (W141.6 section added at the end). Allowlist: `tests/ledger_read_allowlist.txt` 103 lines / 101 entries -> 82 lines / 80 entries (155 -> 130 reads).
 Method: allowlist x `RUNTIME_REGISTRY.toml` (key + command, because the registry truncates long commands) x a static import closure from each
 live or paused cron entry, plus the `pmbot-web-dashboard` and `t4-mlb` services and the daily healthcheck. "Recurring" = reachable from one of those.
 Closure is static: a dynamic import or a `-m` module outside the registry key would be missed (not verified).
@@ -120,3 +120,44 @@ Recurring: 94 -> 61. 33 left the count: **2 converted**, **31 marked** `# ledger
 **Not verified:** nothing run on the box; sizes above are from a local cache copy or arithmetic, not a box read; the closure is static (a dynamic import or a `-m` job outside the registry key is missed); the "marked" entries rest on the file being committed to git, which a caller passing another path would not satisfy.
 
 Merge note (W140.4): W140.2 landed `nba_static_schedule.load_runtime_amendments` and `refresh_amendments` (two new `read_text` calls on a path parameter, the schedule amendments file) while this PR was open. The file is in `EXEMPT` with the other W140.2 files; they are not in the baseline, so the next batch must measure and convert or mark them when it un-exempts the file.
+
+
+---
+
+## W141.6 (2026-12-04): sizes measured on the box, one reader converted, the rest not what the baseline implied
+Sources: `deploy_truth_read` 07:23Z (box HEAD 310097bb = origin/main, contains W140.4's ea02270); `mem_sample_read` 07:09Z (4,705 samples, 12-01 00:45Z -> 12-04 07:09Z);
+`state_sizes_read` 07:25Z (new box task, PR #681: size and age of every non-ledger state file >= 100 kB, and directories with >= 200 of them).
+
+**Per-hour minima since the W140.4 deploy: not readable yet.** W140.4 merged 06:47Z and `t4-mlb` restarted 06:49Z; the 07:09Z read holds ~20 minutes after it, and the 06Z minimum (326 MB, 06:07) predates it.
+The nights: 12-03 16Z -> 12-04 00Z under the 250 MB floor in 8 of 9 hours (50-159 MB; top process an unnamed `python` = an NBA engine `-m` job, per W139.3). 12-04 01Z-04Z (game hours) all at or above 288 MB (413, 288, 514, 484) with W139.3's fix on the box: one night, not a verdict. `MEMORY NOT GREEN`.
+
+**What the sizes say about the recurring readers (W140.4 called them "unmeasured"):**
+
+| Reader (cadence) | File it loads whole | Box size (12-04) | Verdict |
+|---|---|---|---|
+| `demo_fill_forward_report.main` (daily 11:25Z) | `exp_output/FORWARD_TEST/demo_fill_forward_cache.json` | **30.7 MB**, grows with every order looked up | **converted** (below) |
+| `thin_market_depth_capture.load_state` (hourly) | `KALSHI_HISTORY/thin_capture/state.json` | **30.7 MB** (not small: the candle queue drains <= 24 markets a run) | **not changed**: GG-2043 (the drain rate is a capture decision) |
+| `nba_combo_shadow.make_forecaster`, `run_nba_engine_props_shadow` (hourly) | `data/raw/nba_props/box.json` | **8.0 MB** (W140.4 estimated ~1.8 MB) | not changed: store layout is shared with the W140.1-3 exempt files; one batch with them |
+| `nhl_ingest.load_games` via `run_nhl_shadow_staked` (every 10 min in game hours) | 7,007 files in `data/raw/nhl/boxscore`, 99.9 MB | 15 kB largest | memory is per file (only parsed rows kept); cost is I/O and CPU. Not changed; an mtime-keyed row cache is the fix if it matters |
+| `evidence/weekly.load_state` (weekly) | `EVIDENCE_WEEKLY/state.json` | 5.6 MB | skipped: W141.1 owns `evidence/weekly.py` |
+| `paper_trader`, `t4_fill_status`, `build_t4_resolved_ledger`, `run_mlb_calib_monitor`, `t571_verify`, `exp_retrospective_core` | `logs/paper_portfolio_mlb_t4.json` | 9.1 MB, last written 36 d ago | not changed: it is the paper ledger (read-modify-write, GG-663 quarantine); MLB idle. Needs its own design (incremental state) |
+| ride board, lineup window, `exposure_gate`, `calibration_engine.load_schedule`, `passyds_model`, `nba_engine/live*` parquet | not in the top-60 list (the list ends near 3.5 MB) | under ~3.5 MB | bounded by the open board; left as they are |
+
+**Converted: the `demo_fill_forward_report` cache** (the biggest process in the hourly minima: 670 MB 12-01 11Z, 562 MB 12-02 11Z, 334 MB 12-03 after W138.4).
+It parsed the whole cache JSON and dumped all of it back every run. New `src/prediction_market_bot/kv_jsonl.py` (`KeyedJsonl`): one line per write, only key -> byte offset in memory, `get` reads one line, a run appends only the records it changed, compaction when dead lines outnumber live ones.
+The legacy `demo_fill_forward_cache.json` is migrated once into `demo_fill_forward_cache.jsonl` and then left untouched (no other reader: grep of src/ scripts/ tests/ deploy/). A revert after the migration would read that stale legacy file and re-fetch every order that settled since.
+`tests/test_w141_6_kv_cache.py`: same answers, venue-call counts and persisted content as the replaced dict-plus-JSON path on a cold start and after 4 runs; dict semantics over 600 random operations; torn last line; compaction; migration; `rescore_cache` on the keyed store.
+Fixture, 40,000 entries (tracemalloc): peak 42.1 MB -> 5.2 MB (0.12x). `tests/ledger_read_allowlist.txt` 80 -> 79 entries (124 -> 123 reads).
+
+**The recurring count:** the 61 of W140.4 is the *parametric* baseline and it does **not** move; the converted read was an old-allowlist entry. So "61 -> N" is **61 -> 61**; one reader moved, and it is the one the memory data points at.
+
+## What is left (W141.6)
+- PR #686 is a **draft, parked**: not merged, not deployed. After deploy: read the 11Z hour tomorrow (334 MB on 12-03 is the number this should move) and the NBA game-night hours.
+- The first run after deploy migrates once: it reads the legacy 30.7 MB file whole (today's peak, once). Check it on the box.
+- GG-2043 (thin-capture queue), the `box.json` layout (with the W140.1-3 files, still in `EXEMPT`; un-exempting them was not done), the paper-portfolio JSON, `evidence/weekly` state (W141.1).
+
+## Not verified (W141.6)
+- The converted report has not run on the box; the peak numbers are from a synthetic 40k-entry fixture, not the box's file.
+- `main()` was not run end to end with a venue client; the cache path is exercised through `lookup_fill`, `rescore_cache` and the migration.
+- The ticker count behind the thin-capture state is inferred from the byte size.
+- `state_sizes_read` shows the top 60 files and ignores files under 100 kB.
