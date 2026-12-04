@@ -1557,3 +1557,4 @@
 | 2026-12-04T16:25:51Z | W141.7 | CLOSED — W141.7: NBA box scores from API-NBA free plan built+deployed, key on box, proof run, 14 missed games cached; switch not flipped (commit `46c12be`) |
 | 2026-12-04T16:27:26Z | W141.7 | CLOSED — merge confirmed, HEAD (2b6441b) is ancestor of origin/main — W141.7: NBA box scores from API-NBA built+deployed (#685-#697), key on box, proof run, 14 games cached, switch not flipped |
 | 2026-12-04T16:43:08Z | GG-2046,GG-2047 | W142.2 NBA PAM/archive provider + GG-2047. PURPOSE: D5(b) NBA PAM applied; share of NBA rows with known PAM leaf |
+| 2026-12-04T16:43:09Z | B-161 | W142.1 NFL combo T1/T2/T3 + PASS_YDS T1 shadow. PURPOSE: BREADTH B1/B4 + pot of gold |
