@@ -30,3 +30,8 @@ surface_delta: 0 processes; +1 candidate key logged per row, +0.85 MB heap per c
 - **PR #683 merged** `2984b15`. `deploy_truth_read` 20261204T1505Z (`BOX_TASKS/results/`): box HEAD `85ba7cb1` = origin/main and contains `2984b15`; t4-mlb and pmbot-web-dashboard run box HEAD code.
 - **Forward start time for LEAF-MAP-V2-FWD (PREREG "Population"): games with `start_time_utc` after 2026-12-04T15:05:40Z**, the first verified read. Conservative: the box may have had the code earlier, never later.
 - **Still not verified:** that a box shadow row actually carries `router_candidates.leaf_challenger_w141` (deployed != logging; GG-163). Next window: read one box row per sport (NBA/NHL/NFL) for the key, `arm: NO_BET`, and sha `c9817e45...`; also `box_memory_read` after the next shadow tick.
+
+## Close addendum 2 (PR #688, b013252)
+- Box read 20261204T1507Z: NBA challenger 406 rows all NO_BET; NHL 194 rows, **9 logged RIDE** (band-less rows skip the map and the logger recorded the legacy tree). Fixed in #688 (challenger logs NO_BET, `leaf_id` null, `map_not_applied_no_band`); prereg Erratum 1 excludes the old rows (arm RIDE + null leaf_id). `router_v2`/`nhl_v2` carry the same artifact, untouched (894 NHL RIDE of 4287).
+- Box HEAD `1426047b` contains the fix. **Not verified:** the 15:25Z read showed no new challenger rows (406/194 unchanged), so the fix is unseen on rows; NFL has no challenger rows yet. Next: `candidate_arms_read` after the next NHL/NFL shadow run; expect NHL count > 194 with RIDE still 9.
+- Stray: a `--help` probe of `claim_session.sh` wrote a claim row `--help` (closed with a note).
