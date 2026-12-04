@@ -1589,3 +1589,4 @@
 | 2026-12-04T23:41:23Z | B-142 | W144.3 placement A/B by game parity, built OFF. PURPOSE: EXECUTION E1/E3 - concurrent control for placement changes |
 | 2026-12-04T23:41:23Z | W144.4,GG-2036,GG-2049 | W144.4 multigame NBA combo shadow ledger. PURPOSE: B1/B4 breadth (MULTIGAME_COMBO T3 -> SHADOW) |
 | 2026-12-04T23:41:27Z | GG-2031,GG-2033,GG-2014 | W144.2 PROOF: evidence-rate gap (archive vs shadow/arm-order games); PURPOSE: PROOF games/week -> PROOF_CALENDAR dates |
+| 2026-12-04T23:41:46Z | TBD | W144.5 PLUMBING: rotate EXP-047 closed days offline + box-task memory wait; PURPOSE: PLUMBING (disk gate on four installs) |
