@@ -108,7 +108,7 @@ def nba_season_of(ts) -> int:
 
 
 def nba_depth_adapter(row: dict, prof: Optional[dict] = None, lineup_snap=None, rotation=None, crew=None,
-                      refs_snap_at=None) -> Tuple[Optional[dict], Optional[str]]:
+                      refs_snap_at=None, rotation_out=None) -> Tuple[Optional[dict], Optional[str]]:
     """W119.2: {'leaves', 'logged_only', 'archive_sha', 'season'} for an NBA row from PRIOR-season archive profiles only.
     S1/S2/S4 leaves may split (when the switch is on); S3 lineup and S5 refs are computed when a point-in-time snapshot is
     passed in (no runtime source on the box yet: they are 'unknown') and are never split on. Raises PITViolation (wrapped by
@@ -122,7 +122,8 @@ def nba_depth_adapter(row: dict, prof: Optional[dict] = None, lineup_snap=None, 
     away, home = ah
     try:
         leaves = nd.depth_filters(home, away, prof, row_season=nba_season_of(row["ts_utc"]), lineup_snap=lineup_snap,
-                                  rotation=rotation, crew=crew, refs_snap_at=refs_snap_at, ts_utc=row["ts_utc"])
+                                  rotation=rotation, crew=crew, refs_snap_at=refs_snap_at, ts_utc=row["ts_utc"],
+                                  rotation_out=rotation_out)
     except nd.PITViolation as e:
         raise PITViolation(str(e))
     logged = [k for k in DEPTH_SPLIT_LOGGED if k in leaves]
@@ -397,8 +398,14 @@ def _default_archive_inputs(row: dict) -> Optional[dict]:
     return nba_archive_inputs(row)
 
 
+def _default_depth_inputs(row: dict) -> dict:
+    """W143.4 (S7): the only depth input the default supply carries. S3 (lineup) / S5 (refs) stay unknown, as before."""
+    from prediction_market_bot.decision_trees.nba_pam_inputs import nba_rotation_inputs
+    return {"rotation_out": nba_rotation_inputs(row)}
+
+
 def default_supply() -> FilterSupply:
     global _DEFAULT
     if _DEFAULT is None:
-        _DEFAULT = FilterSupply(pam_inputs=_default_pam_inputs, archive_inputs=_default_archive_inputs)
+        _DEFAULT = FilterSupply(pam_inputs=_default_pam_inputs, archive_inputs=_default_archive_inputs, depth_inputs=_default_depth_inputs)
     return _DEFAULT
