@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W141.6 step 1: is W140.4 merge ea02270 on the box"
