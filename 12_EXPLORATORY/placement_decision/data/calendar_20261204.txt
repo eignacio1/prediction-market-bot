@@ -1,0 +1,21 @@
+--- today: 8.24 games/wk
+mu=0.050 share=0.500  unpooled never(>104w)                 pooled 94w -> 2028-09-20
+mu=0.050 share=0.250  unpooled never(>104w)                 pooled 97w -> 2028-10-11
+mu=0.050 share=0.125  unpooled never(>104w)                 pooled 98w -> 2028-10-18
+mu=0.100 share=0.500  unpooled 36w -> 2027-08-11            pooled 22w -> 2027-05-05
+mu=0.100 share=0.250  unpooled 72w -> 2028-04-19            pooled 23w -> 2027-05-12
+mu=0.100 share=0.125  unpooled never(>104w)                 pooled 23w -> 2027-05-12
+--- rule, same net: 19.5 games/wk
+mu=0.050 share=0.500  unpooled 69w -> 2028-03-29            pooled 40w -> 2027-09-08
+mu=0.050 share=0.250  unpooled never(>104w)                 pooled 41w -> 2027-09-15
+mu=0.050 share=0.125  unpooled never(>104w)                 pooled 42w -> 2027-09-22
+mu=0.100 share=0.500  unpooled 16w -> 2027-03-24            pooled 9w -> 2027-02-03
+mu=0.100 share=0.250  unpooled 32w -> 2027-07-14            pooled 10w -> 2027-02-10
+mu=0.100 share=0.125  unpooled 63w -> 2028-02-16            pooled 10w -> 2027-02-10
+--- rule, cost-adjusted: 19.5 games/wk
+mu=0.016 share=0.500  unpooled never(>104w)                 pooled never(>104w)
+mu=0.016 share=0.250  unpooled never(>104w)                 pooled never(>104w)
+mu=0.016 share=0.125  unpooled never(>104w)                 pooled never(>104w)
+mu=0.066 share=0.500  unpooled 37w -> 2027-08-18            pooled 22w -> 2027-05-05
+mu=0.066 share=0.250  unpooled 74w -> 2028-05-03            pooled 23w -> 2027-05-12
+mu=0.066 share=0.125  unpooled never(>104w)                 pooled 23w -> 2027-05-12

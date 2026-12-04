@@ -113,3 +113,13 @@ def test_challenger_applies_to_mlb_rows_too_and_an_error_never_blocks(monkeypatc
     monkeypatch.setitem(sr.CANDIDATES, "leaf_challenger_w141", ("nope", None, False))
     out = sr.router_fields(_row(*ROWS[0][:4]), "KXNBAGAME", prev_mid=0.55)
     assert out["router"]["branch"] != "ERROR" and out["router_candidates"]["leaf_challenger_w141"]["arm"] == "ERROR"
+
+
+def test_bandless_row_never_logs_a_legacy_tree_as_the_challengers_arm(monkeypatch):
+    """Box read 2026-12-04: 9 NHL rows logged RIDE from the challenger because a row without a band skips the map."""
+    monkeypatch.setenv("PM_CANDIDATE_ARMS", "on")
+    r = _row("NHL", "NHL_MONEYLINE", None, "KXNHLGAME-26DEC05AAABBB-AAA", bid=0.60, ask=0.64)
+    out = sr.router_fields(r, "KXNHLGAME", prev_mid=0.62)
+    c = out["router_candidates"]["leaf_challenger_w141"]
+    assert c["arm"] == "NO_BET" and c["side"] is None and c["leaf_id"] is None and c["reason"].startswith("map_not_applied_no_band")
+    assert c["map_sha256"] == SHA_CH
