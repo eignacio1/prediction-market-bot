@@ -156,6 +156,13 @@ def order_evidence(orders, fills_for=None, epoch_iso: str = GG1771_EPOCH_ISO) ->
     return l6, l7
 
 
+def price_evidence(props_orders) -> set:
+    """W143.1: cells whose props arm-order rows logged a market price (``price_yes``, set on every placed or would-be order after the placement
+    rule read the book). That is layer-2 market-state evidence for a cell the frozen leaf map has no leaves for (the 12 NBA prop cells).
+    Skips carry no price and never count."""
+    return {(r.get("market_type"), r.get("band")) for r in props_orders or [] if r.get("price_yes") is not None}
+
+
 def ledger_evidence(rows) -> Dict[Tuple[str, str], dict]:
     """W117.3 (GG-1951): per (market_type, band), what the BOX shadow-ledger rows themselves carry.
     p: rows with a logged model p (``p_yes``)  -> layer 1.
@@ -198,13 +205,43 @@ def stump_root(leaves: List[dict]) -> Optional[dict]:
             "pooled_mean_net": {a: round(m, 5) for a, m in sorted(means.items())}, "rows": rows}
 
 
+L5_BASIS = "theoretical"  # W142.5: held-out net per arm from shadow rows; becomes "fills" only when per-leaf fill nets are published (H-EXEC-4 Look 2)
+
+
+def layer5_net(leaves: List[dict]) -> dict:
+    """W142.5 (operator 12-04 08:39 PT: "Always count by profit (theoretic at this point since we're shadow logging)").
+    Layer 5 of a cell is its leaves' held-out NET per arm after costs, never games logged.
+      games_logged: any leaf with MIN_HELD_GAMES+ held-out games (the pre-W142.5 rule; reported, NEVER passes).
+      scored: a non-NO_BET leaf with MIN_HELD_GAMES+ held-out games and a test_mean (net per contract after the exact taker fee).
+      profitable: scored and test_mean > 0 (point estimate); ``best_lo`` = the 90% game-clustered lower bound of the best profitable leaf.
+    Basis is THEORETICAL (frozen map, held-out shadow rows). LEAF-MAP-FWD's forward rows are the frozen map's own population and its
+    PREREG forbids reading them before 15 forward games per leaf, so no forward row is counted here until a leaf has been judged."""
+    games = scored = prof = 0
+    best_lo = None
+    for x in leaves:
+        t = x.get("test") or {}
+        if t.get("test_n_games", 0) < MIN_HELD_GAMES:
+            continue
+        games += 1
+        if x.get("arm") == "NO_BET" or t.get("test_mean") is None:
+            continue
+        scored += 1
+        if t["test_mean"] > 0:
+            prof += 1
+            lo = t.get("test_lo")
+            if lo is not None and (best_lo is None or lo > best_lo):
+                best_lo = lo
+    return {"games_logged": games, "scored": scored, "profitable": prof, "best_lo": best_lo, "basis": L5_BASIS}
+
+
 def d6_layers(leaf_map_doc: Optional[dict] = None, rows: Optional[List[dict]] = None, splits_doc: Optional[dict] = None,
-              filter_sports: Optional[set] = None, orders=None, fills_for=None, box_evidence: Optional[dict] = None) -> List[dict]:
+              filter_sports: Optional[set] = None, orders=None, fills_for=None, box_evidence: Optional[dict] = None,
+              props_orders=None) -> List[dict]:
     """W111.3 Part C -- D6: for every registered cell, which of the seven layers are present AND evidenced.
     Evidence only, no credit for intent: layer 1 = the cell's leaves carry a logged model p (a MODEL_FADE fit entry);
-    2 = the cell has leaves split on market state; 3 = factor filters reach the router as per-row splits (W112.1: the sport's
-    adapter has data AND the cell's series has a KEPT tested split, i.e. a split a tested leaf uses); 4 = at least one non-thin leaf routed to an arm, or (W119.2) the cell's tree is a stump whose root decides from the pooled family posterior (stump_root; ``l4_stump``); 5 = at least one leaf with
-    10+ held-out games; 6 = the cell's arm-path rows carry a size_for decision for an arm other than NO_BET (order_evidence); 7 = the cell's current-epoch arm orders have fills
+    2 = the cell has leaves split on market state, or (W143.1) its props arm orders logged a market price; 3 = factor filters reach the router as per-row splits (W112.1: the sport's
+    adapter has data AND the cell's series has a KEPT tested split, i.e. a split a tested leaf uses); 4 = at least one non-thin leaf routed to an arm, or (W119.2) the cell's tree is a stump whose root decides from the pooled family posterior (stump_root; ``l4_stump``); 5 = (W142.5) at least one non-NO_BET leaf
+    whose held-out net per arm after costs is > 0 (layer5_net: theoretical until fills replace it; games logged never passes); 6 = the cell's arm-path rows carry a size_for decision for an arm other than NO_BET (order_evidence); 7 = the cell's current-epoch arm orders have fills
     measured, fill or no-fill (shadow rows are not fills). A cell is 'wired' only with all seven. When it applies: pre-game cells (T1-T3).
     In-play bands score 0 layers by construction (router returns NO_BET).
     W117.3: with ``box_evidence`` (ledger_evidence of the host's shadow rows) layer 1 is ALSO present when the cell's rows carry a logged
@@ -224,7 +261,10 @@ def d6_layers(leaf_map_doc: Optional[dict] = None, rows: Optional[List[dict]] = 
     for key, rec in leaf_map_doc["leaves"].items():
         sport, mt, band = key.split("|")[:3]
         by.setdefault((mt, band), []).append(rec)
-    l6_cells, l7_cells = order_evidence(orders, fills_for)
+    # W143.1: the props arm-order log (logs/props_arm_orders/orders.jsonl, installed 12-04) is a second order log. Its rows credit layer 2
+    # (a logged market price) and layer 7 (fills measured) for the cell they name; they carry no size_for, so layer 6 is untouched.
+    l6_cells, l7_cells = order_evidence(list(orders or []) + list(props_orders or []), fills_for)
+    l2_props = price_evidence(props_orders)
     out = []
     for r in (rows if rows is not None else cell_rows()):
         ls = by.get((r["market_type"], r["band"]), [])
@@ -232,19 +272,20 @@ def d6_layers(leaf_map_doc: Optional[dict] = None, rows: Optional[List[dict]] = 
         l3_file = bool(ls) and str(r["sport"]).lower() in fsports and any(
             x["sport"].lower() == str(r["sport"]).lower() and x["series"] in (None, r.get("family")) for x in kept)
         arm_leaf = any(not x["thin"] and x["arm"] != "NO_BET" for x in ls)
+        l5 = layer5_net(ls)
         stump = None if arm_leaf else stump_root(ls)   # W119.2: no arm leaf -> the cell's tree is a stump (root decides)
         have = [
             any("MODEL_FADE" in x.get("fit", {}) for x in ls) or bool(ev.get("p")),
-            bool(ls),
+            bool(ls) or (r["market_type"], r["band"]) in l2_props,
             bool(ev.get("tested")) if box_evidence is not None else l3_file,
             arm_leaf or stump is not None,
-            any((x.get("test") or {}).get("test_n_games", 0) >= MIN_HELD_GAMES for x in ls),
+            l5["profitable"] > 0,
             (r["market_type"], r["band"]) in l6_cells,
             (r["market_type"], r["band"]) in l7_cells,
         ]
         out.append({"market_type": r["market_type"], "band": r["band"], "sport": r["sport"], "layers": have,
                     "n_layers": sum(have), "wired": all(have),
-                    "l4_stump": stump is not None, "stump_arm": stump["arm"] if stump else None,
+                    "l5": l5, "l2_props": (r["market_type"], r["band"]) in l2_props, "l4_stump": stump is not None, "stump_arm": stump["arm"] if stump else None,
                     "l3_kept": bool(ev.get("kept")) if box_evidence is not None else l3_file})
     return out
 
@@ -262,15 +303,22 @@ def d6_summary(cells: List[dict]) -> dict:
     """Per sport: cells wired end to end / registered, and cells per layer. The number scripts/distance_to_optimum reads."""
     sports: Dict[str, dict] = {}
     for c in cells:
-        d = sports.setdefault(c["sport"], {"registered": 0, "wired": 0, "per_layer": [0] * 7, "l3_stump": 0, "l3_kept": 0, "l4_stump": 0})
+        d = sports.setdefault(c["sport"], {"registered": 0, "wired": 0, "per_layer": [0] * 7, "l3_stump": 0, "l3_kept": 0, "l4_stump": 0,
+                                                    "l5_games": 0, "l5_scored": 0, "l5_profitable": 0})
         d["registered"] += 1
         d["l3_stump"] += bool(c["layers"][2])
         d["l3_kept"] += bool(c.get("l3_kept"))
         d["l4_stump"] += bool(c.get("l4_stump"))
         d["wired"] += c["wired"]
+        l5 = c.get("l5") or {}
+        d["l5_games"] += bool(l5.get("games_logged"))
+        d["l5_scored"] += bool(l5.get("scored"))
+        d["l5_profitable"] += bool(l5.get("profitable"))
         for i, h in enumerate(c["layers"]):
             d["per_layer"][i] += h
-    return {"wired": sum(d["wired"] for d in sports.values()), "registered": len(cells), "by_sport": sports}
+    return {"wired": sum(d["wired"] for d in sports.values()), "registered": len(cells), "by_sport": sports,
+            "layer5_basis": L5_BASIS,
+            "layer5_cells": {k: sum(d["l5_" + k] for d in sports.values()) for k in ("games", "scored", "profitable")}}
 
 
 if __name__ == "__main__":  # pragma: no cover

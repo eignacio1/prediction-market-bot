@@ -1577,3 +1577,4 @@
 | 2026-12-04T19:26:35Z | W143.4 | CLOSED — merge confirmed, HEAD (c62efbb) is ancestor of origin/main — S7 rotation_out split pre-registered + PM_NBA_BOX_SOURCE reaches box-score jobs, OFF; PR #708 merged |
 | 2026-12-04T19:31:54Z | W143.3 | CLOSED — W143.3: NHL T5 (final 5 min of regulation) tagged slice of the in-play pricer merged and on the box; cells flip when rows exist. (commit `649e84c`) |
 | 2026-12-04T19:32:09Z | W143.3 | CLOSED — merge confirmed, HEAD (af13da5) is ancestor of origin/main — NHL T5 slice merged (#706, 6eb9ebb) and on box b6480f7c; cells flip when first *_T5.jsonl row exists |
+| 2026-12-04T19:11:52Z | W143.1 | MERGED: NO — PR #705 — W143.1: D6 layer 5 net rule on main, props arm orders credit layers 2 / 7; 698 tests pass |

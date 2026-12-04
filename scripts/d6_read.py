@@ -113,14 +113,20 @@ def unwired_causes(cells: list, names) -> dict:
 
 
 def build(orders: list, fills_for, note: str, source: str, now: Optional[datetime] = None,
-          ledger_ev: Optional[dict] = None) -> dict:
+          ledger_ev: Optional[dict] = None, props_orders: Optional[list] = None) -> dict:
     from prediction_market_bot.decision_trees import coverage
     ev = ledger_ev
-    cells = coverage.d6_layers(orders=orders, fills_for=fills_for, box_evidence=ev)
+    cells = coverage.d6_layers(orders=orders, fills_for=fills_for, box_evidence=ev, props_orders=props_orders)
     s = coverage.d6_summary(cells)
     s["layer_names"] = list(coverage.LAYER_NAMES)
+    # W142.5: layer 5 counts held-out NET per arm (theoretical until fills), three counts per sport; games logged never passes.
+    s["layer5_rule"] = ("profitable = a non-NO_BET leaf with held-out net per contract after fees > 0 (point estimate), basis "
+                        + coverage.L5_BASIS + " (frozen leaf map, shadow rows); games_logged is reported and never passes")
+    s["layer5_by_cell"] = {c["market_type"] + "|" + c["band"]: c["l5"] for c in cells if c["l5"]["games_logged"]}
     return {"source": source, "read_utc": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "arm_order_rows": len(orders), "ledger_rows": None if ev is None else sum(d["rows"] for d in ev.values()),
+            "arm_order_rows": len(orders), "props_order_rows": len(props_orders or []),
+            "props_credit": [c["market_type"] + "|" + c["band"] for c in cells if c.get("l2_props")],
+            "ledger_rows": None if ev is None else sum(d["rows"] for d in ev.values()),
             "layer3_rule": "box rows: stump = splits tested and logged with verdicts (kept or not); l3_kept = a kept split on box rows"
                            if ev is not None else "split file (no ledger rows read)",
             "layer3_kept_cells": [c["market_type"] + "|" + c["band"] for c in cells if c.get("l3_kept")], "fills_note": note or "ok", "d6": s,
@@ -131,7 +137,8 @@ def build(orders: list, fills_for, note: str, source: str, now: Optional[datetim
             "cells_by_n_layers": {str(n): sum(1 for c in cells if c["n_layers"] == n) for n in range(8)}}
 
 
-ORDER_KEYS = ("event", "ts", "market_type", "band", "order_id", "side", "ticker", "ok")
+ORDER_KEYS = ("event", "ts", "market_type", "band", "order_id", "side", "ticker", "ok", "price_yes")
+PROPS_LOG = REPO / "logs" / "props_arm_orders" / "orders.jsonl"  # W143.1: props_arm_orders.order_log_path(), installed 12-04
 FILLS_BUDGET_S = 420  # W130.5: the 00:30Z read hit the bridge's 900 s timeout and printed nothing (exit 124)
 
 
@@ -173,13 +180,17 @@ def budgeted(fills_for, budget_s: float = FILLS_BUDGET_S, clock=None):
     return fn, state
 
 
-def join_fills_for(log: Path, get, now: Optional[datetime] = None):
+def join_fills_for(log: Path, get, now: Optional[datetime] = None, extra_logs: tuple = ()):
     """W134.3: layer 7 from the COMPLETE fill join (fill_join, #608), read-only. Pages /portfolio/fills once, joins every post-epoch
     placed order by order_id (no per-order GETs, no wall-clock budget, no market GETs: d6 needs fill / no-fill, not the result).
     Returns (fills_for, info). An order the join cannot resolve answers None (no evidence), never a guessed no-fill."""
     from prediction_market_bot.c5_execution.placement import fill_join as fj
     now = now or datetime.now(timezone.utc)
     orders, meta = fj.load_placed(log)
+    for extra in extra_logs:   # W143.1: the props order log, same reader, one fills pull for both
+        if Path(extra).exists():
+            more, m2 = fj.load_placed(extra)
+            orders, meta = orders + more, {**meta, "placed_pre_epoch": meta["placed_pre_epoch"] + m2["placed_pre_epoch"]}
     fills = fj.pull_fills(get, {str(o["order_id"]) for o in orders})
     recs = fj.join_orders(orders, fills, lambda tk: None, now)
     info = {"source": "fill_join", "orders_joined": len(orders), "unresolved": sum(1 for r in recs if r["filled"] is None),
@@ -191,10 +202,13 @@ def join_fills_for(log: Path, get, now: Optional[datetime] = None):
 def main(argv: Optional[list] = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--log", default=str(aor.LOG))
+    ap.add_argument("--props-log", default=str(PROPS_LOG))
     ap.add_argument("--no-fills", action="store_true")
     ap.add_argument("--per-order-fills", action="store_true", help="old layer-7 path: one budget-capped GET per order (superseded by the join)")
     a = ap.parse_args(argv)
     rows = load_rows_slim(Path(a.log))
+    props_log = Path(a.props_log)
+    props_rows = load_rows_slim(props_log) if props_log.exists() else []
     state = None
     join_info = None
     if a.no_fills:
@@ -209,14 +223,14 @@ def main(argv: Optional[list] = None) -> int:
             fills_for, note = None, why
         else:
             try:
-                fills_for, join_info = join_fills_for(Path(a.log), client._get)
+                fills_for, join_info = join_fills_for(Path(a.log), client._get, extra_logs=(props_log,))
                 note = "ok" if join_info["fills_complete"] else "fills pull incomplete: " + str(join_info["fills_error"])
             except Exception as e:  # noqa: BLE001 - the counts must still print
                 fills_for, note = None, "fills skipped: join " + type(e).__name__
     now = datetime.now(timezone.utc)
     from prediction_market_bot.decision_trees import coverage
     ledger = coverage.ledger_evidence(itertools.chain(ledger_rows(now - timedelta(days=LEDGER_DAYS)), passyds_t1_rows(now - timedelta(days=LEDGER_DAYS)), nba_props_rows(now - timedelta(days=LEDGER_DAYS))))  # streamed: counters only
-    out = build(rows, fills_for, note, a.log, now, ledger)
+    out = build(rows, fills_for, note, a.log, now, ledger, props_rows)
     if join_info is not None:
         out["fills_join"] = join_info
     if state is not None:
