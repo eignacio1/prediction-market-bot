@@ -40,7 +40,7 @@ PY = [sys.executable]
 # prefix glob (GG-892). A key with no entry is still reported (status from silent_arms) with rows "n/a".
 ARM_SPORT = {
     "mlb_shadow": "MLB", "t1_mlb": "MLB", "t4_mlb": "MLB",
-    "nfl_shadow": "NFL", "nfl_qb_challenger": "NFL", "nfl_passyds_snap": "NFL",
+    "nfl_shadow": "NFL", "nfl_qb_challenger": "NFL", "nfl_v3_challenger": "NFL", "nfl_passyds_snap": "NFL",
     "nhl_shadow": "NHL", "nhl_inplay_shadow": "NHL", "nfl_inplay_shadow": "NFL",
     "nba_engine_v1": "NBA", "nba_engine_v2": "NBA", "nba_engine_v3": "NBA", "nba_preseason_shadow": "NBA", "nba_shadow": "NBA",
     "nba_player_points_shadow": "NBA", "nba_player_points_minutes_shadow": "NBA", "nba_props_exp047": "NBA",
@@ -51,6 +51,7 @@ ARM_GLOBS = {
     "mlb_shadow": ["exp_output/PREGAME_SHADOW/MLB_MLB_*.jsonl"],
     "nfl_shadow": ["exp_output/PREGAME_SHADOW/NFL_NFL_*.jsonl"],
     "nfl_qb_challenger": ["exp_output/PREGAME_SHADOW_NFLQB/NFLQB_*.jsonl"],
+    "nfl_v3_challenger": ["exp_output/PREGAME_SHADOW_NFLV3/NFLV3_*.jsonl"],
     "nfl_passyds_snap": ["exp_output/PREGAME_SHADOW_PASSYDS/snap_*.jsonl"],
     "nhl_shadow": ["data/shadow/nhl/NHL_*.jsonl"],
     "nba_engine_v1": ["exp_output/NBA_ENGINE_LIVE/rows.jsonl"],

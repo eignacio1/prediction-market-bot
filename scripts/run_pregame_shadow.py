@@ -58,6 +58,34 @@ def refresh_cache(now: datetime) -> None:
     stats.to_parquet(CACHE / "team_stats.parquet")
 
 
+def _v3_flag_on() -> bool:
+    """PM_NFL_ENGINE_V3, default OFF (shipped off in deploy/demo_fill.env). The only place the T1 run learns of the challenger."""
+    from prediction_market_bot.nfl_engine.board_v3 import nfl_engine_v3_on
+    return nfl_engine_v3_on()
+
+
+def _run_v3_stage(ad, frozen_ledger_dir: Path, run_id: str, raw_filter, kickoff_for, *, dry: bool, now_override=None) -> None:
+    import json
+    import tempfile
+    d = Path(tempfile.mkdtemp(prefix="nflv3_dry_")) if dry else Path(frozen_ledger_dir).parent / "PREGAME_SHADOW_NFLV3"
+    try:
+        from prediction_market_bot.nfl_engine.providers import default_nfl_providers
+        from prediction_market_bot.pregame_shadow import nfl_v3_challenger as v3
+        prov = default_nfl_providers()
+        if prov is None:
+            raise RuntimeError("nfl filter_data snapshots missing")
+        rec = v3.run_stage(list_markets=ad.list_series_markets_raw, cells=CELLS, kickoff_for=kickoff_for,
+                           providers=prov, ledger_dir=d, run_id=run_id, code_sha=code_sha(), raw_filter=raw_filter,
+                           **({"now_fn": lambda: now_override} if now_override is not None else {}))
+        print("v3 challenger:", {k: rec[k] for k in ("games_in_window", "games_priced", "written", "challenger_skips", "elapsed_s", "peak_rss_mb")})
+    except Exception as e:  # noqa: BLE001 - a challenger failure is recorded, never raised into the frozen run
+        d.mkdir(parents=True, exist_ok=True)
+        with (d / "_attempts.jsonl").open("a") as fh:
+            fh.write(json.dumps({"run_id": run_id, "ts_utc": datetime.now(timezone.utc).isoformat(), "flag": "on",
+                                 "error": f"{type(e).__name__}: {e}"}) + "\n")
+        print(f"v3 challenger FAILED: {type(e).__name__}: {e}", file=sys.stderr)
+
+
 def make_adapter():
     from prediction_market_bot.c5_execution.kalshi_client import KalshiMarketClient
     from prediction_market_bot.c5_execution.venue_adapter import KalshiVenueAdapter
@@ -116,6 +144,13 @@ def main(argv=None) -> int:
     print(f"run_id={run_id} ledger_dir={ledger_dir}")
     print("written:", res["written"])
     print("skipped:", res["skipped"])
+    only = {b.strip() for b in a.bands.split(",") if b.strip()}
+    if only == {"T1"} and _v3_flag_on():
+        # W141.4 (EXP-NFLD1-001 s8): the v3 challenger, T1 only, own ledger dir, AFTER the frozen rows are written. Nothing above
+        # is read back or changed; a failure here never alters the exit code or the rows already on disk.
+        fc = model = stats = None           # free the frozen stage's frames before the simulation (1 GB box, GG-2014)
+        _run_v3_stage(ad, ledger_dir, run_id, raw_filter, index.kickoff_for_event, dry=a.dry_run,
+                      now_override=now if a.now else None)
     return 0
 
 

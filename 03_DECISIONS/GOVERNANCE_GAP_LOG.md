@@ -5392,3 +5392,13 @@ SW-10, 2026-12-04 13:50Z. silent_arms_read: SILENT for 19.2 h, with 3 games star
 W140.4 streamed `combo_rfq_demo.nightly_remaining` (merged 12-04 06:47Z, after the last row, so probably not); the W139.1 / W140.2
 schedule / tips changes; an RFQ-side refusal. This blocks the box's GREEN read (no SILENT arm), and so the five approved installs and
 pot-of-gold weekly (D4). Owner: next wave's plumbing slot, unless a live arm is down sooner.
+
+### GG-2044 — The NFL matchup book is a one-off snapshot (data through 2026-11-10) with no refresh job: every NFL matchup input after week 9 is stale (W141.4)
+**Status:** OPEN · **Severity:** MEDIUM
+
+W141.4, 2026-12-04. `decision_trees/filter_data/nfl_team_games.csv` + `nfl_snapshot_meta.json` were built once by `scripts/nfl_build_snapshots.py` in W113.2 and nothing refreshes them (no cron, no registry entry; the script reads pbp 2022-now, which does not fit the 1 GB box). `NflProviders.terms()` / `MatchupBook` therefore see games through week 9 only. A week-13 game (12-06 slate) reads its current-season matchup from weeks 1-9 plus decayed prior seasons: point-in-time safe, three weeks stale. It feeds the existing NFL matchup filter leaves AND the W141.4 v3 challenger (every v3 row carries `matchup.weeks_missing`, 3 on the 12-06 slate replay). Not fixed here on purpose: rebuilding the snapshot changes the inputs of live router rows, and the NFL per-leaf withholding test (H-EXEC-4 Look 2, 12-08 10:00Z) must read a clean population. Next step: decide the refresh path (off-box build, committed snapshot, weekly) after Look 2, and log which leaves moved. Measure: `weeks_missing` on v3 rows and the snapshot's `data_through_utc` vs the last completed week.
+
+### GG-2045 — `nfl_combo_shadow.py` reads its schedule from `exp_output/NFL_EVENTS/raw/schedules`, which does not exist on the box (W141.4)
+**Status:** OPEN · **Severity:** LOW
+
+W141.4, 2026-12-04. Found while locating a board_v2 library source for the v3 challenger: `ls exp_output/NFL_EVENTS/raw/schedules/` on the box returns "No such file or directory" (read-only check, 12-04), and the T1 cron's `schedule_extended.parquet` carries scores but no `spread_line` / `total_line`. `scripts/nfl_combo_shadow.py` `load_schedule()` (and its `Slate` main lines) needs both, so the combo shadow, paused and not installed today, exits "no schedule given" the moment it is un-paused on the box. No live harm now. The v3 challenger avoids the problem with a frozen committed library (`filter_data/nfl_board_library.csv`, `scripts/nfl_build_board_library.py`) and Kalshi-ladder main lines; the combo shadow can reuse both when it is resumed. Same pattern as GG-2041: a writer whose input is absent from the box and says nothing until it runs.

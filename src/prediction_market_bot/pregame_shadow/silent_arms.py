@@ -61,6 +61,12 @@ SPECS = {
                                  "row inside that game's own 12-48h T1 window (the W78.1 'silent 17.8h' alarm on the "
                                  "10-15 SEA@DEN game was false: 12 rows at horizons 42.0 -> 12.0h)",
                                  t1_window_h=(12.0, 48.0)),
+    "nfl_v3_challenger": ArmSpec("nfl_v3_challenger", "NFL engine v3 challenger shadow (EXP-NFLD1-001)", 12, 1,
+                                 "W141.4: runs inside the T1 pregame cron (--bands T1) only while PM_NFL_ENGINE_V3=on, so it is judged only when "
+                                 "deploy/demo_fill.env (what the cron sources) says on; same 12-48h T1 window as the QB challenger, so a game that "
+                                 "started in 12h is served iff a row landed inside its own T1 window. A stage that errors every run leaves "
+                                 "_attempts.jsonl lines and no cell rows: that is exactly the silence this probe names",
+                                 t1_window_h=(12.0, 48.0)),
     "nhl_shadow": ArmSpec("nhl_shadow", "NHL shadow", 12, 1,
                           "T1 daily 14:00Z, T2 every 30 min 15-01Z, T3 every 10 min 17-02Z: evening starts get "
                           "rows within the hour; 12h keeps a matinee start from false-alarming before T1 at 14Z"),
@@ -394,6 +400,47 @@ def _t1_last(logs: Path, until: datetime) -> Optional[datetime]:
 PASSYDS_LIVE_SINCE = datetime(2026, 10, 20, 6, 0, tzinfo=timezone.utc)
 
 
+def nfl_v3_flag_on(repo: Path) -> bool:
+    """Is the NFL v3 challenger switched on where the T1 cron reads it? deploy/demo_fill.env (sourced by that cron line) is the
+    shipped switch; the process env is honoured too. Missing file / key = off. Reads files only."""
+    on = os.environ.get("PM_NFL_ENGINE_V3", "").strip().lower() == "on"
+    try:
+        for ln in (Path(repo) / "deploy" / "demo_fill.env").read_text().splitlines():
+            ln = ln.strip()
+            if ln.startswith("PM_NFL_ENGINE_V3="):
+                on = ln.split("=", 1)[1].strip().lower() == "on"      # the last assignment wins, as `export $(grep ... | xargs)` does
+    except OSError:
+        pass
+    return on
+
+
+# A game can only have been served by the v3 challenger if a T1 run (every 6h, 12-48h before start) happened AFTER the switch went on:
+# a start at least 12h + one 6h run interval after the switch has a post-switch run inside its own T1 window. Earlier starts are excused.
+V3_FIRST_SERVABLE_AFTER_H = 18.0
+
+
+def _v3_live_since(repo: Path) -> Optional[datetime]:
+    """When the challenger could first have served a game: the first attempt row (the stage ran), else the switch file's mtime."""
+    first = None
+    try:
+        with (Path(repo) / "exp_output" / "PREGAME_SHADOW_NFLV3" / "_attempts.jsonl").open() as fh:
+            for ln in fh:
+                try:
+                    t = _parse(json.loads(ln).get("ts_utc"))
+                except ValueError:
+                    continue
+                if t and (first is None or t < first):
+                    first = t
+    except OSError:
+        pass
+    if first is None:
+        try:
+            first = datetime.fromtimestamp((Path(repo) / "deploy" / "demo_fill.env").stat().st_mtime, tz=timezone.utc)
+        except OSError:
+            return None
+    return first + timedelta(hours=V3_FIRST_SERVABLE_AFTER_H)
+
+
 def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime] = None) -> list[ArmInput]:
     repo = Path(repo)
     logs = Path(logs) if logs else repo / "logs"
@@ -410,6 +457,17 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
     def qb_files():
         # the QB arm's ledgers are NFLQB_{market_type}_{band}.jsonl; exact cell names, same rule as the others
         return cell_files(repo / "exp_output" / "PREGAME_SHADOW_NFLQB", "NFL", "NFLQB_")
+
+    def v3_starts():
+        # judged only while the switch the T1 cron reads is on, and only for starts the challenger could have served
+        if not nfl_v3_flag_on(repo):
+            return []
+        since = _v3_live_since(repo)
+        return [t for t in _nfl_starts(repo) if since is None or t >= since]
+
+    def v3_files():
+        # W141.4: NFLV3_{market_type}_{band}.jsonl; exact cell names. _attempts.jsonl is deliberately outside the glob
+        return cell_files(repo / "exp_output" / "PREGAME_SHADOW_NFLV3", "NFL", "NFLV3_")
 
     def passyds_files():
         # W81.3 snapshot store: snap_YYYY-MM-DD.jsonl, one file per UTC day; exact store, no shared glob (GG-892)
@@ -456,6 +514,8 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
         arm("nfl_shadow", lambda: _nfl_starts(repo), lambda: last_ts_in_files(cell_files(led, "NFL", "NFL_"), until=now)),
         arm("nfl_qb_challenger", lambda: _nfl_starts(repo),
             lambda: last_ts_in_files(qb_files(), until=now), row_times_fn=lambda: row_times_in_files(qb_files(), until=now)),
+        arm("nfl_v3_challenger", v3_starts,
+            lambda: last_ts_in_files(v3_files(), until=now), row_times_fn=lambda: row_times_in_files(v3_files(), until=now)),
         arm("nfl_passyds_snap", lambda: [t for t in _nfl_starts(repo) if t >= PASSYDS_LIVE_SINCE],
             lambda: last_ts_in_files(passyds_files(), until=now),
             row_times_fn=lambda: row_times_in_files(passyds_files(), until=now)),
@@ -500,7 +560,7 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
 WRITER_COVERAGE: dict = {
     # forecast / order row writers -> probes
     "run_mlb_pregame_shadow.py": ("probe", ("mlb_shadow",)),
-    "run_pregame_shadow.py": ("probe", ("nfl_shadow",)),
+    "run_pregame_shadow.py": ("probe", ("nfl_shadow", "nfl_v3_challenger")),
     "run_nfl_qb_challenger_shadow.py": ("probe", ("nfl_qb_challenger",)),
     "passyds_prekickoff_snapshot.py": ("probe", ("nfl_passyds_snap",)),
     "run_nhl_shadow_staked.py": ("probe", ("nhl_shadow",)),

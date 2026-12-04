@@ -1,0 +1,13 @@
+{
+ "built_by": "scripts/nfl_build_board_library.py (W141.4)",
+ "convention": "spread_line positive = home favoured (nflverse); margin = home_score - away_score",
+ "csv_sha256": "c04493d1bbcb6e23d218cbc280e2b4183a265afb4df11cc56086e2f1692aa6a5",
+ "game_type": "REG",
+ "rows": 3919,
+ "seasons": [
+  2011,
+  2025
+ ],
+ "source": "https://github.com/nflverse/nfldata/blob/master/data/games.csv",
+ "source_sha256": "719255c5fcaab73ffcecbbdc3b74f4545e9a7fc3630613977acbd19e5710376b"
+}
