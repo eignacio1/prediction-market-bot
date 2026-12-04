@@ -87,7 +87,7 @@ def test_dry_run_changes_nothing(tmp_path, capsys):
 
 def test_every_policy_target_with_verified_readers_is_covered_by_a_reader_test():
     # adding a verified target requires adding its reader test here (this list is the checklist)
-    assert {t.name for t in dr.POLICY if t.readers_verified} == {"kalshi_history_raw", "kalshi_history_thin_raw", "json_bak", "price_archive", "price_archive_depth", "frozen_evidence_check_pre", "data_offload_manifest"}
+    assert {t.name for t in dr.POLICY if t.readers_verified} == {"kalshi_history_raw", "kalshi_history_thin_raw", "json_bak", "price_archive", "price_archive_depth", "frozen_evidence_check_pre", "data_offload_manifest", "thin_capture_books", "thin_capture_candles"}
 
 
 def test_data_offload_manifest_still_reads_after_compression(tmp_path):

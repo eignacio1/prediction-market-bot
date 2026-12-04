@@ -7,9 +7,13 @@ Rows that repeat a book (`unchanged_of`) carry the last seen book forward, so th
 post-game = more than 3.5h after kickoff (book is of a finished/settling market).
 Rows written before W80.1 have no event_time: kickoff is estimated as close_time - 45h - 3h and flagged `est`.
 """
-import argparse, glob, json, os
+import argparse, json, os, sys
 from collections import defaultdict
 from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from prediction_market_bot.io_jsonl import glob_files, open_jsonl  # noqa: E402  (W143.5: a closed day may be stored books_*.jsonl.gz)
 
 BUCKETS = [("post-game", -10**9, -12600), ("in-game", -12600, 0), ("0-30m", 0, 1800), ("30m-2h", 1800, 7200), ("2-6h", 7200, 21600), (">6h", 21600, 10**9)]
 LEAD_EST_S = (45 + 3) * 3600
@@ -52,8 +56,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     last, acc, tick, est = {}, defaultdict(list), defaultdict(set), defaultdict(int)
     rows = []
-    for f in sorted(glob.glob(os.path.join(a.store, "books_*.jsonl"))):
-        for line in open(f):
+    for f in glob_files(os.path.join(a.store, "books_*.jsonl")):
+        for line in open_jsonl(f):
             try:
                 rows.append(json.loads(line))
             except ValueError:

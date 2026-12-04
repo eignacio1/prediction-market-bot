@@ -766,6 +766,8 @@ WRITER_COVERAGE: dict = {
     "run_nba_player_points_shadow_settle.py": ("exempt", "settles existing rows"),
     "run_nba_pregame_shadow_settle.py": ("exempt", "settles existing rows"),
     "run_pregame_shadow_settle.py": ("exempt", "settles existing rows"),
+    "run_props_arm_orders.py": ("exempt", "places demo orders from existing rows; own skip counts and staleness alarm (W143.5)"),
+    "run_disk_retention.py": ("exempt", "plumbing: compresses old files; staleness alarm on logs/disk_retention.log (W143.5)"),
     "run_t140_check.py": ("exempt", "check"),
     "run_band_monitor.py": ("exempt", "band monitor read"),
     "source_capture_nfl.py": ("exempt", "input capture"),

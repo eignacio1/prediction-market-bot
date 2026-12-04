@@ -62,7 +62,7 @@ def test_tasks_allowlisted_registry_paused_and_dryrun_is_read_only():
     assert "--dry-run" in bt.TASKS["disk_retention_dryrun"] and ">" not in bt.TASKS["disk_retention_dryrun"]
     import runtime_registry as rr
     e = [c for c in rr.load() if c["key"] == I.OWN_KEY]
-    assert len(e) == 1 and e[0]["status"] == "paused" and e[0]["reviewed"] is True
+    assert len(e) == 1 and e[0]["status"] == "live" and e[0]["reviewed"] is True
 
 
 def test_runner_dry_run_changes_nothing(tmp_path):
