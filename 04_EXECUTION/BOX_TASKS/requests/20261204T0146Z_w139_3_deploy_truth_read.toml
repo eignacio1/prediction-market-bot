@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W139.3: box HEAD after merge fdc275f"
