@@ -456,3 +456,6 @@ as SILENT, and the window reported to the operator that it "has stopped" and blo
 probe's 12 h window. GG-2042 itself said its causes were unverified. **Pattern:** VERIFICATION, the same as W72 / W82. **Rule:** a
 SILENT reading is checked against the job's schedule before it's reported or used to hold an install. GREEN reads are scheduled after the
 day's last once-a-day writer.
+
+### W142.3 close-out (2026-12-04) — conflict markers pushed to main
+Rebasing the close-out commit onto a concurrent session's close hit conflicts in DECISION_LOG, PLAN, TODO_NEXT and MEMORY_BANK. The resolver script aborted on an assertion, nothing was written, and the window staged the files, continued the rebase and pushed `3cf52ef` to main with `<<<<<<<` markers in all four. Caught on the next fetch and fixed within minutes; no reader was known to hit it. **Pattern:** VERIFICATION. **Rule:** after any conflict resolution, grep the resolved files for markers before `git add` and before `rebase --continue`; a script that errors is not a script that ran.
