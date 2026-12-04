@@ -67,7 +67,7 @@ def _append(entry: dict, path: Path) -> None:
 
 def kept_entries(path: Path = MAP_PATH) -> dict:
     """{(leaf, split, split_leaf): arm} for the kept entries of the candidate map, plus the file's sha256."""
-    raw = Path(path).read_bytes()
+    raw = Path(path).read_bytes()  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
     doc = json.loads(raw)
     kept = {(s["leaf"], s["split"], s["split_leaf"]): s["arm"] for s in doc["splits"] if s.get("kept")}
     return kept, hashlib.sha256(raw).hexdigest()

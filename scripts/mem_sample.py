@@ -55,13 +55,13 @@ def top_processes(proc: Path = Path("/proc"), k: int = 2) -> list[tuple[float, s
             continue
         try:
             rss = 0.0
-            for ln in (p / "status").read_text().splitlines():
+            for ln in (p / "status").read_text().splitlines():  # ledger-read-ok: /proc/<pid>/status, cmdline, comm: kernel-generated, a few kB each
                 if ln.startswith("VmRSS:"):
                     rss = int(ln.split()[1]) / 1024.0
                     break
             if rss > 0:
-                argv = [x for x in (p / "cmdline").read_bytes().decode(errors="replace").split("\0") if x]
-                found.append((rss, process_name(argv, (p / "comm").read_text().strip() if not argv else "")))
+                argv = [x for x in (p / "cmdline").read_bytes().decode(errors="replace").split("\0") if x]  # ledger-read-ok: /proc/<pid>/status, cmdline, comm: kernel-generated, a few kB each
+                found.append((rss, process_name(argv, (p / "comm").read_text().strip() if not argv else "")))  # ledger-read-ok: /proc/<pid>/status, cmdline, comm: kernel-generated, a few kB each
         except OSError:
             continue
     found.sort(key=lambda t: -t[0])

@@ -50,7 +50,7 @@ class SnapshotLeakError(RuntimeError):
 
 def load_frozen(path: Path = FROZEN) -> dict:
     """Load the frozen artifact and verify its sha256 (computed over the body without the hash key)."""
-    art = json.loads(Path(path).read_text())
+    art = json.loads(Path(path).read_text())  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
     want = art.pop("sha256")
     got = hashlib.sha256(json.dumps(art, sort_keys=True, indent=1).encode()).hexdigest()
     if got != want:

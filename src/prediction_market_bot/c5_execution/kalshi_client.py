@@ -416,7 +416,7 @@ def _load_private_key(key_path: str) -> Any:
     """Load RSA private key from PEM file. Returns cryptography key object."""
     try:
         from cryptography.hazmat.primitives.serialization import load_pem_private_key
-        pem_bytes = Path(key_path).read_bytes()
+        pem_bytes = Path(key_path).read_bytes()  # ledger-read-ok: a PEM private key file (a few kB)
         return load_pem_private_key(pem_bytes, password=None)
     except ImportError:
         raise ImportError(

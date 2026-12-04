@@ -73,7 +73,7 @@ class LeafMap:
     @classmethod
     def load(cls, path: str = DEFAULT_MAP) -> "LeafMap":
         with open(path) as fh:
-            return cls(json.load(fh))
+            return cls(json.load(fh))  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
 
     @staticmethod
     def row_for(sport: str, market_type: str, band: str, mid: float, prev_mid: Optional[float],
@@ -149,7 +149,7 @@ class FilterSplits:
     @classmethod
     def load(cls, path: str = DEFAULT_SPLITS) -> "FilterSplits":
         with open(path) as fh:
-            return cls(json.load(fh))
+            return cls(json.load(fh))  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
 
     def lookup(self, sport: str, series: str, filters: dict) -> dict:
         """-> {'kept': [...], 'logged_only': [...], 'untested': [...], 'arm': arm|None, 'conflict': bool}; entries are 'filter=leaf'."""
@@ -191,7 +191,7 @@ class DepthSplits:
     @classmethod
     def load(cls, path: str = DEPTH_SPLITS) -> "DepthSplits":
         with open(path) as fh:
-            return cls(json.load(fh))
+            return cls(json.load(fh))  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
 
     def lookup(self, market_type: str, band: str, depth: dict) -> dict:
         kept, logged = [], []
@@ -226,7 +226,7 @@ class PropSplits:
     @classmethod
     def load(cls, path: Optional[str] = None) -> "PropSplits":
         with open(path or MAP_VERSIONS["nba_props"]) as fh:
-            return cls(json.load(fh))
+            return cls(json.load(fh))  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
 
     def lookup(self, leaf_id: str, props: dict) -> dict:
         kept, logged = [], []

@@ -22,7 +22,7 @@ class NBAPregameModel:
 
     @classmethod
     def load(cls, path: str | Path) -> "NBAPregameModel":
-        return cls(json.loads(Path(path).read_text()))
+        return cls(json.loads(Path(path).read_text()))  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
 
     def _lin(self, key: str, feats: dict[str, float]) -> float:
         m = self.a[key]

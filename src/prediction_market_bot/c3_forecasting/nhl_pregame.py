@@ -220,7 +220,7 @@ def artifact_sha256(params: dict) -> str:
 
 
 def load_model(path: Path = MODEL_PATH) -> tuple[NhlGoalsModel, str]:
-    params = json.loads(Path(path).read_text())
+    params = json.loads(Path(path).read_text())  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
     sha = artifact_sha256(params)
     if params.get("sha256") != sha:
         raise ValueError(f"model artifact hash mismatch: stored {params.get('sha256')} computed {sha}")

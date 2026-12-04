@@ -54,7 +54,7 @@ def game_key(date_et: str, home: str, away: str) -> str:
 
 
 def load(path: Optional[Path] = None) -> dict:
-    return json.loads(Path(path or DEFAULT_PATH).read_text())
+    return json.loads(Path(path or DEFAULT_PATH).read_text())  # ledger-read-ok: vendored schedule data/reference/nba_schedule_2026_27.json, committed to git (58 kB)
 
 
 def load_runtime_amendments(path: Optional[Path] = None) -> list:

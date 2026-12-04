@@ -167,7 +167,7 @@ def seal(body: dict) -> dict:
 
 def load_frozen(path: Path, v3_art: dict) -> dict:
     """Load the v4 matchup artifact, verify its own hash and that it was fitted against THIS v3 artifact."""
-    art = json.loads(Path(path).read_text())
+    art = json.loads(Path(path).read_text())  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
     want = art.pop("sha256")
     got = hashlib.sha256(json.dumps(art, sort_keys=True, indent=1).encode()).hexdigest()
     if got != want:

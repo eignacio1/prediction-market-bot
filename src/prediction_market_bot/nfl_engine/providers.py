@@ -29,11 +29,11 @@ CAPTURE_GRACE_S = 120.0
 
 class NflProviders:
     def __init__(self, data_dir: Path = DATA, forecaster: Optional[wf.CachedForecaster] = None, live: bool = True):
-        self.sched = pd.read_csv(data_dir / "nfl_schedule.csv")
-        self.tg = pd.read_csv(data_dir / "nfl_team_games.csv")
-        self.meta = json.loads((data_dir / "nfl_snapshot_meta.json").read_text())
+        self.sched = pd.read_csv(data_dir / "nfl_schedule.csv")  # ledger-read-ok: decision_trees/filter_data snapshot committed to git (csv 95 + 194 kB, json 133 B)
+        self.tg = pd.read_csv(data_dir / "nfl_team_games.csv")  # ledger-read-ok: decision_trees/filter_data snapshot committed to git (csv 95 + 194 kB, json 133 B)
+        self.meta = json.loads((data_dir / "nfl_snapshot_meta.json").read_text())  # ledger-read-ok: decision_trees/filter_data snapshot committed to git (csv 95 + 194 kB, json 133 B)
         pf = data_dir / "nfl_team_percentiles.json"
-        self.pct = json.loads(pf.read_text()) if pf.exists() else {"entries": {}, "data_through_utc": "1970-01-01T00:00:00Z"}
+        self.pct = json.loads(pf.read_text()) if pf.exists() else {"entries": {}, "data_through_utc": "1970-01-01T00:00:00Z"}  # ledger-read-ok: decision_trees/filter_data snapshot committed to git (csv 95 + 194 kB, json 133 B)
         self.book = MatchupBook(self.tg)
         self.forecaster = forecaster if forecaster is not None else (wf.CachedForecaster() if live else None)
 

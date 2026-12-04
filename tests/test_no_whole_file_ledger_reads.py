@@ -85,14 +85,15 @@ def _functions(tree):
     return out
 
 
-def scan_file(path: Path) -> Counter:
+def _flagged(path: Path):
+    """[(unit, kind, node)] for every whole-file read the detector counts in ``path`` (marker-exempt calls excluded)."""
     src = path.read_text(encoding="utf-8", errors="replace")
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")           # old scripts carry invalid-escape strings; not this test's business
             tree = ast.parse(src)
     except SyntaxError:
-        return Counter()
+        return []
     lines = src.splitlines()
     consts = {t.id for n in tree.body if isinstance(n, ast.Assign) and any(k in _strs(n.value) for k in KEYS)
               for t in n.targets if isinstance(t, ast.Name)}
@@ -106,15 +107,24 @@ def scan_file(path: Path) -> Counter:
     mod_only = ast.Module(body=[n for n in tree.body if not isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))],
                           type_ignores=[])
     ctx["<module>"] = any(k in _strs(mod_only) for k in KEYS)
-    out = Counter()
-    rel = path.relative_to(ROOT).as_posix()
+    out = []
     for unit, kind, node in w.found:
         if not ctx.get(unit):
             continue
         if OK_MARK in lines[node.lineno - 1] or (node.lineno >= 2 and OK_MARK in lines[node.lineno - 2]):
             continue
-        out[f"{rel}::{unit}::{kind}"] += 1
+        out.append((unit, kind, node))
     return out
+
+
+def scan_file(path: Path) -> Counter:
+    rel = path.relative_to(ROOT).as_posix()
+    return Counter(f"{rel}::{unit}::{kind}" for unit, kind, _n in _flagged(path))
+
+
+def flagged_calls(path: Path, root=None) -> set:
+    """(lineno, col_offset) of every call this detector counts: tests/test_no_param_ledger_reads.py (W140.4) does not count them twice."""
+    return {(n.lineno, n.col_offset) for _u, _k, n in _flagged(path)}
 
 
 def scan_all() -> Counter:

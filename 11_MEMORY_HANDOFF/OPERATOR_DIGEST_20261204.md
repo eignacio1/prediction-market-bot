@@ -1,3 +1,5 @@
+# Operator digest — 2026-12-04
+The tool that hunts for programs that load whole log files into memory (the likely cause of the box running out of memory) was blind to a whole class of them. It now sees them: 309 found, 94 of which run repeatedly. Two real log readers now read line by line, and 31 harmless ones (tiny fixed files) are marked. Repeat offenders went from 94 to 61. The biggest left is the MLB portfolio file (about 10 MB), which only matters in season. Nothing was run on the box yet, so memory is not declared fixed. Still zero real money at risk.
 # Operator Digest — 2026-12-04
 
 - B-153 (auto): W139.4: botanical drill-down tree of the whole bot at the bottom of /visual (129 cells, 10 roots, 7 layers); merged #673, +5 MB RSS
