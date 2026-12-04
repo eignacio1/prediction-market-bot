@@ -85,7 +85,11 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
   point-estimate-vs-lower-bound choice (12-04 15:35 PT: "Profit needs to be regression backed against quant mechanics based on the type of
   bet that's being made, market, size etc etc. I'm not going to give  abasic answer for that"). Profit is a regression-backed estimate of
   net after costs per bet, conditioned on its mechanics (arm, market family, band, price, size, placement, fees, spread), game-clustered,
-  held out (SW-10 D8, backlog B-179); until it is built both interim counts are reported and neither is the verdict.
+  held out (SW-10 D8, backlog B-179). **Acceptance is banded** (operator 12-04 15:39 PT: "our ACCEPTANCE for "profitability" can be
+  banded. We don't have enough here yet to definitively base it on one metric - so we can proceed with a range"): a leaf is reported in
+  the band its evidence reaches, from a positive estimate (loose) to a held-out lower bound above zero at judged n (strict), and D6 is a
+  range, not one number (SW-10 D10). Each band edge is pre-registered with its derivation, never picked by hand. Interim, before B-179:
+  14 cells at the loose end, 1 at the strict end (12-04).
 - **Waves are drafted when the operator says, after the current wave finishes, and audited before they are sent** (operator 2026-12-04,
   SW-10 chat: "No -- we'll still proceed with normal operations. So you'll draft and audit the next wave when I say - not before the
   current wave finishes. This is how to ensure quality -- with my eyes watching over it"). The audit is an independent, read-only agent

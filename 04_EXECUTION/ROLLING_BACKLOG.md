@@ -131,11 +131,11 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** GG-2051
 - **source:** SW-10 doctrine review
 
-### B-179 · Regression-backed profit: net after costs per bet regressed on its mechanics (arm, market family, band, price, size, placement maker/taker, fees, spread), game-clustered, held out; becomes D6 layer 5 and every 'profitable' claim
+### B-179 · Regression-backed, banded profit: net after costs per bet regressed on its mechanics (arm, market family, band, price, size, placement maker/taker, fees, spread), game-clustered, held out; acceptance reported as bands (loose estimate > 0 ... strict lower bound > 0 at judged n), each edge pre-registered with its derivation; D6 becomes a range
 
 - order 1 · lane: proof · rank: proof
 - **measure:** D6 layer 5 (honest profit); E2
-- **why:** operator 12-04 15:35 PT (SW-10 D8): "Profit needs to be regression backed against quant mechanics based on the type of bet that's being made, market, size etc etc"
+- **why:** operator 12-04 15:35 PT (SW-10 D8): "Profit needs to be regression backed against quant mechanics based on the type of bet that's being made, market, size etc etc" | D10 (15:39 PT): "our ACCEPTANCE for \"profitability\" can be banded ... we can proceed with a range"
 - **source:** SW-10 D8
 
 ## LATER — in scope, waiting on data, a date or a higher ticket
