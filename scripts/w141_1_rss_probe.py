@@ -22,7 +22,7 @@ def _mb(ru) -> float:
 def _nhl_rows(store: str, n: int):
     import pandas as pd
     mons = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
-    g = pd.read_parquet(f"{store}/games_2026.parquet", columns=["game_id", "game_type", "start_time_utc", "game_date_et", "home", "away"])
+    g = pd.read_parquet(f"{store}/games_2026.parquet", columns=["game_id", "game_type", "start_time_utc", "game_date_et", "home", "away"])  # ledger-read-ok: one season's games table, 6 columns, hand-run probe
     g = g[g["game_type"] == 2].sort_values("start_time_utc").tail(n)
     rows = []
     for r in g.itertuples():

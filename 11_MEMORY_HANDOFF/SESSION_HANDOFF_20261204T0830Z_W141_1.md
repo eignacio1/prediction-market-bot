@@ -3,8 +3,8 @@ task_id: W141.1
 tier: STANDARD
 timestamp: 2026-12-04T08:30:00Z
 commit: see PR
-one_line_summary: W141.1: the three logging switches are in deploy/demo_fill.env (commented, OFF), proven order-identical on/off; NBA PAM / archive leaves would log only `unknown` (no NBA provider, GG-2042); composite-unknown leaves now pool as unknown; calendar and RSS probe written
-gg_touched: GG-2042 (new, OPEN), GG-2043 (new, OPEN)
+one_line_summary: W141.1: the three logging switches are in deploy/demo_fill.env (commented, OFF), proven order-identical on/off; NBA PAM / archive leaves would log only `unknown` (no NBA provider, GG-2046); composite-unknown leaves now pool as unknown; calendar and RSS probe written
+gg_touched: GG-2046 (new, OPEN), GG-2047 (new, OPEN)
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: DEPTH D5(b) / PROOF (every built split starts its record the day the window switches the lines on) - NOT yet moved: lines are OFF, memory box not GREEN
@@ -34,7 +34,7 @@ Fixed fixture: 7 real-arm rows (NHL total RIDE / FADE / MOMENTUM; NBA total MOME
 | NBA | archive defense tiers (6 filters) | H-DEPTH-ARCH-1 (11-30) | **with the lines: `unknown` only** | 1,717 / 1,073 / 716 |
 | NHL | PAM goalie x danger (1) | H-DEPTH-PAM-8 (11-30) | with the lines: known (83.5% local W138.2; 60 of 60 on the last 60 local games) | 1,073 games |
 | NHL | goalie / refs (A abstains) | EXP-NHLDEPTH-001 (11-24; code same commit, default on 11-24+) | already (`nhl_depth.split_leaves`) | 1,030 games |
-Count with a known leaf after the lines go on: NBA 7 (3 depth + 4 props), NHL 3 (PAM-8, G, R). NBA PAM / archive = 9 filter names that log but are unjudgeable: **GG-2042** (no NBA roster / rotation provider; probe 270 of 270 NBA leaf values unknown). NFL: none switched (`PM_NFL_SPLITS`, `PM_NFL_PLAYLEVEL` stay off; not in this block). No new PREREG was needed: every built split's PREREG predates its first row. "Judged n" is unreached for all of them; every look before it is NOT YET JUDGED.
+Count with a known leaf after the lines go on: NBA 7 (3 depth + 4 props), NHL 3 (PAM-8, G, R). NBA PAM / archive = 9 filter names that log but are unjudgeable: **GG-2046** (no NBA roster / rotation provider; probe 270 of 270 NBA leaf values unknown). NFL: none switched (`PM_NFL_SPLITS`, `PM_NFL_PLAYLEVEL` stay off; not in this block). No new PREREG was needed: every built split's PREREG predates its first row. "Judged n" is unreached for all of them; every look before it is NOT YET JUDGED.
 
 ## Power calendar (`scripts/w141_1_split_calendar.py`, 12-04; league-calendar rates, even leaf shares = best case, regular season only)
 - NBA PAM / archive: **never** until a provider exists (0% known). If one lands at the 60% coverage floor: PAM side 2044, PAM total 2030, PAM player 2027-08-30; archive side 2036, total 2028-12, player 2027-01-23.
@@ -49,7 +49,7 @@ Count with a known leaf after the lines go on: NBA 7 (3 depth + 4 props), NHL 3 
 
 ## Window checklist
 1. After a GREEN `mem_sample_read` and `deploy_truth_read`: uncomment the three lines in `deploy/demo_fill.env`, deploy.
-2. Check a new route row carries `router.filter_leaves` (NHL KXNHLTOTAL; NBA rows show `unknown>unknown`, expected until GG-2042).
+2. Check a new route row carries `router.filter_leaves` (NHL KXNHLTOTAL; NBA rows show `unknown>unknown`, expected until GG-2046).
 3. A week of rows, THEN `PM_SPLIT_POOLING` (W138.2 order). Never before: the splits would look tested.
 
 ## NOT verified
@@ -59,4 +59,4 @@ Count with a known leaf after the lines go on: NBA 7 (3 depth + 4 props), NHL 3 
 - Calendar rates are league-calendar arithmetic with even leaf shares, not a measured box yield; props assume ~10 priced player-games per game (PREREG).
 - Local Python 3.9: `test_silent_arms_coverage.py` not run (no `tomllib`); CI runs it.
 
-Pushback: switching on while the box memory is NOT GREEN would add 27 MB to six NBA writers; the checklist above gates it. Surface: no live component added. Dependencies: GG-2042 (NBA provider) before the NBA PAM / archive counts mean anything; GG-2043 at the `nba_engine_props_shadow_install`.
+Pushback: switching on while the box memory is NOT GREEN would add 27 MB to six NBA writers; the checklist above gates it. Surface: no live component added. Dependencies: GG-2046 (NBA provider) before the NBA PAM / archive counts mean anything; GG-2047 at the `nba_engine_props_shadow_install`.

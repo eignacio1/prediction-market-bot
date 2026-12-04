@@ -5177,6 +5177,8 @@ SW-9, W127.1, 2026-11-25. PM_PROPS_C2 went default ON in #573 (deployed, box HEA
 **12-01 GREEN read (SW-10):** NOT GREEN. mem_sample_read 20261201T103104Z: 587 samples, min MemAvailable 29 MB at 10:24Z (run_nba_pregame_shadow_settle.py 519 MB), 30 samples < 250 MB; box_memory_read_w134 20261201T103133Z: 0 OOM kills since 11-29 06:53Z, run_evidence_weekly.py rss 537 MB / peak 736 MB / swap 773 MB. No installs filed. W137.4 cuts both.
 
 **12-03 GREEN read (SW-10, 13:40Z): MEMORY GREEN.** mem_sample_read 20261203T134054Z: every hourly MemAvailable minimum since the W138.5 merge (05:12Z) is >= 250 MB: 05h 330, 06h 253, 07h 473, 08h 429, 09h 451, 10h 406 (settle), 11h 303 (fill report), 12h 442, 13h 496. box_memory_read_w134 20261203T134254Z: 0 OOM kills since 11-29. Installs still refused by the Hard Rule 14 gate (props_arm_orders_install 20261203T134234Z, nhl_inplay_install 20261203T134318Z): budget RED on five silent NBA arms (EXP-047, C2, S, combo shadow, combo RFQ), all GG-2033 (ESPN 403). The other three installs were not filed. The install gate is now GG-2033 / W139.1, not memory. 06h at 253 MB is a thin margin.
+
+**12-04 GREEN read #2 (SW-10, 13:40Z): memory GREEN, box NOT GREEN.** mem_sample_read 20261204T134058Z: every hourly minimum since the W139.3 deploy (~01:40Z) >= 288 MB (02h 288, 06h 326, 11h 317, others 413-536). 0 OOM kills since 11-29. silent_arms 12-04 ~13:50Z: NBA combo RFQ demo execution (W130.3) SILENT 19.2 h (last row 12-03 18:29Z, 3 games started); every other arm OK / IDLE. Nothing filed (no SILENT arm is part of GREEN; the install gate refuses on it).
 **Status:** OPEN · **Severity:** HIGH
 
 SW-10 / W131.1, 2026-11-26T04:52Z. `box_memory_read` (result `20261126T0452Z_box_memory_read`): MemAvailable 40,060 kB of 984,676 kB; swap 897 MB free of 2 GB; 20 OOM kills in 24 h (python, largest 207 MB); 540 lock skips in `t3_skips.jsonl` (nba_pregame_shadow_t3 292). `run_nba_pregame_shadow.py --bands T3` shows 3 copies (one 227 MB rss, 753 MB peak), `nba_engine.live` 4 copies, `nfl_inplay_shadow` 3 copies, `demo_cancel_sweeper` 218 MB rss. SURFACE BUDGET RED (`20261126T0452Z_budget_read`): SILENT NBA combo pot-of-gold shadow (W126.4) and NBA combo RFQ demo execution (W130.3). A silent_arms re-read at 05:02Z shows the same two silent. Both combo arms were installed around 02:53Z on 11-26 (W130 handoff), so part of the silence may be install timing, not breakage; not verified. Hard Rule 14 forbids adding live components while health is red. The five approved installs (props_arm_orders, nhl_inplay, data_offload, archive_dense, mlb_board) were NOT filed. Fix: a wave that finds why NBA jobs overlap (3-4 copies each) and why memory is so low (node sizing, job staggering, or overlap guards), clears the OOM kills, and confirms the two combo arms log on the next NBA slate; then re-run the pre-check and the five installs. mlb_board_install must run by 2027-03-18.
@@ -5370,12 +5372,23 @@ W139.1, 2026-12-04. `pregame_shadow/silent_arms.py` probes `nba_props_exp047`, `
 
 **Verified 05:52Z:** the deployed silent-arms read lists `NBA player props EXP-047-PAM5 (archetype)` and reports OK.
 
-### GG-2042 — NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provider is wired (W141.1)
+### GG-2046 — NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provider is wired (W141.1)
 **Status:** OPEN · **Severity:** HIGH
 
 W141.1, 2026-12-04. `filter_supply.default_supply()` passes `pam_inputs` (NHL only: `pam_inputs.py` returns None for NBA) and no `archive_inputs` at all, so with `PM_PAM_SPLITS` / `PM_ARCHIVE_SPLITS` / `PM_FILTER_LEAVES` on, every NBA row's PAM and archive leaf is `unknown` (probe, 270 of 270 leaf values over 90 routed NBA rows: 0 known). The flags start a record of `unknown` counts and nothing else; the six NBA PAM / archive splits cannot reach a judged n until a point-in-time rotation provider (expected minutes by team, opposing lineup for props) exists, and the power calendar (`scripts/w141_1_split_calendar.py`) reads "never" for each until then. The PREREGs say this in words (ARCH-1: "No box-side provider exists yet"); nothing alarmed on it. Fix: an NBA provider built from the box-score / lineup stores already on the box (W139.1 / W141.7 sources), point in time like `pam_inputs.py`'s NHL one, passed through `default_supply()`. Do not switch the NBA claim on in a measure ("splits logging") until the known share is reported. Closes when a real flag-on NBA row carries a known leaf and its known share is measured on the box.
 
-### GG-2043 — `run_nba_engine_props_shadow` (EXP-047 REB / AST / 3PT) loads no `deploy/demo_fill.env`, so the W141.1 switches never reach its rows (W141.1)
+### GG-2047 — `run_nba_engine_props_shadow` (EXP-047 REB / AST / 3PT) loads no `deploy/demo_fill.env`, so the W141.1 switches never reach its rows (W141.1)
 **Status:** OPEN · **Severity:** LOW
 
 W141.1, 2026-12-04. Every other routing writer's cron line runs `export $(grep -sv '^#' deploy/demo_fill.env | xargs)` (NHL, NBA game, NBA player points); `deploy/cron.nba_engine_props_shadow` does not, and it routes through `pregame_shadow.runner` like the others. When `nba_engine_props_shadow_install` is approved, its rows will carry no PAM / archive leaves however the three lines are set. The cron is PAUSED today, so nothing is lost yet. Fix at install time: the same `export $(grep ...)` prefix, or an explicit `PM_*` pair on its line, with a registry note. Closes when the installed cron line carries the switches or the registry says why not.
+
+
+### GG-2042 — NBA combo RFQ demo execution (W130.3) silent since 12-03 18:29Z, while the combo shadow writes (SW-10 GREEN read #2)
+
+**Status:** OPEN · **Severity:** MEDIUM
+
+SW-10, 2026-12-04 13:50Z. silent_arms_read: SILENT for 19.2 h, with 3 games started in the last 12 h. It was OK at 12-04 02:39Z
+(last row inside its 12 h window). The NBA combo pot-of-gold shadow and every other NBA arm are OK. Candidate causes to check, unverified:
+W140.4 streamed `combo_rfq_demo.nightly_remaining` (merged 12-04 06:47Z, after the last row, so probably not); the W139.1 / W140.2
+schedule / tips changes; an RFQ-side refusal. This blocks the box's GREEN read (no SILENT arm), and so the five approved installs and
+pot-of-gold weekly (D4). Owner: next wave's plumbing slot, unless a live arm is down sooner.
