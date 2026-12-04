@@ -5323,9 +5323,11 @@ W138.3c, 2026-12-03. `site.api.espn.com` scoreboard and summary return 403 from 
 
 
 ### GG-2035 — EXP-047-C2 / S / PAM5 died on a truncated `box.json`: three crons rewrite it non-atomically and the :39 run re-read it once per challenger (W139.1)
-**Status:** OPEN (fixed in code, awaiting the next hourly runs) · **Severity:** HIGH
+**Status:** RESOLVED · **Severity:** HIGH
 
 W139.1, 2026-12-04. Box read `20261204T013421Z_espn_block_inventory_read`: the last Traceback in `logs/nba_engine_props_shadow.log` is `json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 1806317 (char 1806316)`, raised in `run_nba_engine_props_shadow.main` where the PAM5 section re-parses `box.json`. C2's ledger last row is `2026-12-02T16:39:08Z`; the S and PAM5 ledger dirs hold only a `.lock` (32.9 h old). **Mechanism:** `refresh()` wrote `box.json` with a plain `write_text` (truncate, then write), and three crons write it (:39 props, :41 combo, 18:17 RFQ). While ESPN 403s, each refresh waits through retry sleeps (about 45 dates x 6 s, estimated, not timed), so the :41 combo write landed inside the :39 run's re-reads for C2, S and PAM5. EXP-047 main parses its copy before that, so it kept writing until its own tips ran out. C2 raising also skipped S and PAM5 (they run after it), which is why the three go silent together. **Fix (PR #675, merged 12-04 01:44Z):** atomic writes (tmp + fsync + replace), one read of `box.json` per run shared by every challenger, each challenger isolated (`CHALLENGER_FAILED <name>` plus its traceback in the log, exit 1; the others still run). **Not verified:** that C2 and S raised this same error (the inventory shows only the last Traceback; its new `tracebacks_by_exception` / `challenger_failed_lines` fields will show the count on the next read), and that the first runs after deploy write rows. **Close when:** the 02:39Z+ runs write C2 / S / PAM5 rows and `silent_arms_read` shows no SILENT for them. Related: GG-2033, GG-2030 (OOM kills can also truncate a write).
+
+**W140.2 verification (2026-12-04 05:52Z, box silent_arms_read at HEAD 6852e610):** EXP-047, C2, S and PAM5 all `[OK] 7 game(s) started in the last 12h, rows written`. Close condition met.
 
 ### GG-2036 — NBA box scores have no permitted source while ESPN 403s the box: EXP-047 family means, the combo shadow and the player-points shadow drift per missed game (W139.1)
 **Status:** OPEN · **Severity:** HIGH
@@ -5359,8 +5361,10 @@ W139.1, 2026-12-04. `data/reference/nba_schedule_2026_27.json`: 1,226 regular-se
 **W140.2 update (2026-12-04): refresh path built.** `nba_static_schedule.refresh_amendments`, called from `run_nba_engine_props_shadow.refresh` (existing :39 / :41 / 18:17 jobs; no new cron), re-reads the same GitHub release file at most every 6 h (conditional GET) and records added games (Cup knockout slots once teams are known, play-in / playoff rows if the file carries them), retimed games and removed / postponed games as amendments in `data/raw/nba_props/schedule_amendments.json`, each `known_at` = retrieval time; `tips_for` applies one only from its `known_at`. The repo file is never rewritten, past games are never amended, a truncated upstream (<90% of the vendored games) records no removals, errors never raise and retry next run. Still open: the source is still ESPN's schedule republished on GitHub (confirm line stands); upstream has not updated since 12-02 13:02Z, so the first real amendment waits on it. Not verified: a live amendment end to end on the box.
 
 ### GG-2041 — EXP-047-PAM5 has no silent-arm probe (W139.1)
-**Status:** OPEN (fixed in code; box read pending) · **Severity:** LOW
+**Status:** RESOLVED · **Severity:** LOW
 
 W139.1, 2026-12-04. `pregame_shadow/silent_arms.py` probes `nba_props_exp047`, `_c1`, `_c2` and `_s` (line 440) but not `PREGAME_SHADOW_EXP047_PAM5`, a live default-ON arm written by the same cron (W130.4). PAM5 has been dead with C2 and S since 12-02 16:39Z and no alarm named it. Add the probe in the wave that confirms GG-2035's fix.
 
 **W140.2 update (2026-12-04): fixed in code.** `silent_arms.py` has `nba_props_exp047_pam5` (ledger dir `PREGAME_SHADOW_EXP047_PAM5`, same pattern as C2 / S), listed in `WRITER_COVERAGE` for the props cron and in `state_of_the_bot.py`; test updated. Closes when the deployed silent-arms read lists PAM5.
+
+**Verified 05:52Z:** the deployed silent-arms read lists `NBA player props EXP-047-PAM5 (archetype)` and reports OK.
