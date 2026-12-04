@@ -1,0 +1,2 @@
+task = "silent_arms_read"
+note = "W142.4: per-run probe on the box, read just before the 18:17Z combo RFQ run"
