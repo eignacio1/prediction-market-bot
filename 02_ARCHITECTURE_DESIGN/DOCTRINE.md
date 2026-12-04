@@ -81,8 +81,11 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
   we're shadow logging)"). A cell passes D6 layer 5 (per-leaf held-out net per arm) only on measured net after costs per leaf, not on
   games logged. While a leaf is shadow-only, that net is theoretical: scored from its logged rows at the price it would have paid. It is
   labelled theoretical until fills replace it. As built (W143.1, `coverage.py`): a non-NO_BET leaf of the frozen v1 map with >= 10
-  held-out games and a held-out mean net > 0; the 90% lower bound is reported beside it, not required. Point estimate vs lower bound is
-  open for the operator (ACTIVE_QUEUE "Needs your decision").
+  held-out games and a held-out mean net > 0; the 90% lower bound is reported beside it. That is **interim**: the operator rejected the
+  point-estimate-vs-lower-bound choice (12-04 15:35 PT: "Profit needs to be regression backed against quant mechanics based on the type of
+  bet that's being made, market, size etc etc. I'm not going to give  abasic answer for that"). Profit is a regression-backed estimate of
+  net after costs per bet, conditioned on its mechanics (arm, market family, band, price, size, placement, fees, spread), game-clustered,
+  held out (SW-10 D8, backlog B-179); until it is built both interim counts are reported and neither is the verdict.
 - **Waves are drafted when the operator says, after the current wave finishes, and audited before they are sent** (operator 2026-12-04,
   SW-10 chat: "No -- we'll still proceed with normal operations. So you'll draft and audit the next wave when I say - not before the
   current wave finishes. This is how to ensure quality -- with my eyes watching over it"). The audit is an independent, read-only agent

@@ -75,7 +75,8 @@ Look 2 is read (`arm_orders.py` ~260, SW-10 D3). No real-money order exists befo
 - No score is read below the look's pre-registered judged n (DOCTRINE §8); a pre-registration is committed before a cell's first row.
 - D6 layer 5 counts a cell only on that **profit** — theoretical, from shadow rows at the price they would have paid, until fills replace
   it — never on games logged (DOCTRINE §7, SW-10 D6). As built (W143.1): a non-NO_BET v1 leaf with >= 10 held-out games and a held-out
-  mean net > 0; the lower bound is shown, not required (point estimate vs lower bound is the operator's open call).
+  mean net > 0, lower bound shown. Interim: the operator wants profit regression-backed on the bet's mechanics (type, market, size;
+  SW-10 D8, B-179), not either simple bar.
 - Model-vs-market Brier may be reported, last; it never gates an arm.
 
 ## 6. What this file does not cover

@@ -493,7 +493,7 @@ def test_challenger_reads_after_the_frozen_run_and_orders_nothing(rig, monkeypat
 # ---------------------------------------------------------------- the switch and the silent-arm probe
 def test_the_switch_ships_off():
     cfg = dict(ln.split("=", 1) for ln in (ROOT / "deploy" / "demo_fill.env").read_text().splitlines() if ln.strip() and not ln.startswith("#"))
-    assert cfg["PM_NFL_ENGINE_V3"] == "off"
+    assert cfg["PM_NFL_ENGINE_V3"] == "on"                                              # SW-10 12-04: operator switched it on (D9)
     assert not b3.nfl_engine_v3_on()                                                    # the module default with the key absent is off
 
 

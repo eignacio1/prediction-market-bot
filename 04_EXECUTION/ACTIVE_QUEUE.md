@@ -283,13 +283,8 @@ END OF BLOCK W144.5
 
 > **Decided 12-04 08:39 PT (D6):** D6 layer 5 counts by profit, always (theoretical while shadow). DOCTRINE §7; the code follows in B-165.
 
-> **New 12-04, your call — D6's bar:** a cell counts as wired on layer 5 when its best leaf's held-out profit is positive on its
-> point estimate (14 cells today, theoretical) or only when its lower bound is positive too (1 cell: NHL moneyline T2). Window recommends:
-> headline the point estimate, labelled theoretical, with the lower-bound count always beside it.
-
-> **New 12-04, your call — NFL engine v3 for Sunday:** the v3 challenger (weather + matchup in the simulated draws, its own ledger, no
-> orders) ships off and switching it on is yours (W141.4). Its matchup book is current (W142.3); it costs ~16 MB. The window switches it
-> on Saturday only if you say yes and Saturday's memory read is clean.
+> **Decided 12-04 15:35 PT (D8, D9):** D6 profit is to be "regression backed against quant mechanics based on the type of bet that's being
+> made, market, size etc etc" (B-179, next wave); interim counts reported as both numbers. NFL engine v3: "yes - switch NFL on" (ON).
 
 > **Approved 12-04 11:04 PT (operator: "Yes approved"):** `nfl_combo_shadow_install` (NFL same-game combos T1-T3, pot of gold; W142.1;
 > SW-10 D7). Not filed yet: the disk gate (GG-2049) refuses installs today. The window files it once, after 143.5 merges and a fresh
