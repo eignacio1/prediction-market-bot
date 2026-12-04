@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-10 · Wave 141 (12-03 23:30 PT): six Sonnet blocks, 141.1-141.6, five pillar + one plumbing (W81), all independent, all runnable now. Wave 140 closed. Switch lines ship OFF; the window turns them on after a GREEN read (12-04 05:40 PT), which also gates the five approved installs + pot-of-gold weekly (D4). Muse dark to 12-07.**
+> **SW-10 · Wave 141 (12-03 23:30 PT): seven Sonnet blocks, 141.1-141.7, five pillar + one plumbing (W81) + D5's box scores, all independent, all runnable now. Wave 140 closed. Switch lines ship OFF; the window turns them on after a GREEN read (12-04 05:40 PT), which also gates the five approved installs + pot-of-gold weekly (D4). Muse dark to 12-07.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -100,7 +100,7 @@ red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind 
 
 **Close notes (SW-10, 12-01 02:45 PT):** the distance table was NOT recomputed at the Wave 135 or 136 closes (rule 12). From W136.4 on, `distance_read` computes E1-E3 from the fill join and marks rows STALE after 7 days. The window recomputes the table at the Wave 137 close from one distance_read. PAM row correction: NHL now has 853 players / 1,814 PIT records (W136.2), not "none". **Box 12-01 (mem_sample_read 10:31Z, 587 samples since 00:45Z): min MemAvailable 29 MB at 10:24Z (run_nba_pregame_shadow_settle.py 519 MB), 30 samples under 250 MB, 0 OOM kills (swap absorbed it); at 10:31Z run_evidence_weekly.py rss 537 MB, peak 736 MB, swap 773 MB. NOT GREEN. The five installs were not filed.**
 
-## ▶ NOW — WAVE 141 · SW-10 · six Sonnet blocks, 141.1-141.6 (operator 12-03 22:52 PT: "Let's send 6 this time - make them substantive")
+## ▶ NOW — WAVE 141 · SW-10 · seven Sonnet blocks, 141.1-141.7 (operator 12-03 22:52 PT: "Let's send 6 this time - make them substantive"; 141.7 added 23:05 PT after the operator created the API-Sports account, D5)
 
 **Pillar count (W81): five pillar blocks (141.1-141.5), one plumbing (141.6, B-149: a block every wave until done, W79).**
 
@@ -131,6 +131,7 @@ prepares the placement decision for Look 2.
 - 141.4 (B-158): D1 / D3 / D4 NFL. Engine v3 (weather + matchup in the draws) as a logging challenger for Sunday.
 - 141.5 (B-159): EXECUTION / PROOF. The placement decision brief for Look 2 (12-08), with numbers.
 - 141.6 (B-149 batch 4): GREEN.
+- 141.7 (B-160): NBA box scores from API-NBA (D5). The props engine stops going stale.
 
 **Left out:**
 - Installs and pot-of-gold weekly: the window files them after the GREEN read (12-04 05:40 PT).
@@ -152,7 +153,9 @@ prepares the placement decision for Look 2.
   `pregame_shadow/silent_arms.py` (one new probe), new `12_EXPLORATORY/nfl_engine_v3_shadow/`.
 - **141.5:** new `12_EXPLORATORY/placement_decision/` and read-only scripts there. Read only: every placement / fill file.
 - **141.6:** the recurring readers on `tests/ledger_read_param_baseline.txt` and `tests/ledger_read_allowlist.txt` (shrink-only)
-  except files 141.1-141.5 own, `12_EXPLORATORY/box_memory/BURN_DOWN.md`.
+  except files 141.1-141.5 and 141.7 own, `12_EXPLORATORY/box_memory/BURN_DOWN.md`.
+- **141.7:** `nba_player_ingest.py`, `scripts/nba_player_box_backfill.py`, the box-score part of `run_nba_engine_props_shadow.py`, a new
+  `src/prediction_market_bot/c1_signal_ingestion/apisports_nba.py`, `deploy/demo_fill.env` (PM_NBA_BOX_SOURCE line only).
 - **Nobody edits `scripts/box_tasks.py`.** Use existing read-only tasks (fill_join_read, capacity_read, placement_fill_read,
   arm_orders_read, mem_sample_read, deploy_truth_read, silent_arms_read), one per push.
 - **Shared, append-only:** GOVERNANCE_GAP_LOG, HYPOTHESIS_DOCTRINE, DECISION_LOG, ASSET_REGISTRY. Rebase before push; regenerate the
@@ -312,13 +315,45 @@ PURPOSE: PLUMBING (Hard Rule 14), B-149: GREEN gates five approved installs and 
 END OF BLOCK W141.6
 ```
 
+### W141.7 — NBA BOX SCORES FROM API-NBA (DECISION D5, B-160)
+
+```
+W141.7 - DATA / BREADTH B4 - NBA BOX SCORES FROM API-NBA (API-SPORTS, FREE PLAN, 100 REQUESTS / DAY PER SPORT): THE KEY GOES ON THE BOX
+FROM A TERMINAL PROMPT, THEN PROVE IT MATCHES THE ESPN GAMES WE HAVE, BACKFILL THE MISSED GAMES POINT IN TIME, AND FEED THE PROPS ENGINE
+- MODEL: Sonnet
+PURPOSE: BREADTH B4 + the props engine's inputs (GG-2036: 13 games missed, 266 of 308 rotation players stale). Operator decision D5
+(12-03 23:01 PT). The operator created the account on 12-03: free plan, 100 / day, NBA host v2.nba.api-sports.io. The same key also
+covers american-football, hockey and baseball, each 100 / day.
+
+0. Session start per CLAUDE.md. Read DECISION_LOG SW-10 D5, GG-2036, the W140.2 and W139.1 handoffs, nba_player_ingest.py,
+   scripts/nba_player_box_backfill.py, run_nba_engine_props_shadow.py (box.json / players_2027.json consumers), and how secrets reach box
+   jobs (/opt/prediction-market-bot/.env, which crons export and services load as EnvironmentFile).
+1. KEY (the one step the operator does): ask him in this terminal to paste the API-Sports key at a hidden prompt (getpass), not in any
+   chat. Append `API_SPORTS_KEY=<key>` to /opt/prediction-market-bot/.env on the box over the existing SSH (keep the file's mode; never
+   echo, log, commit or print the key; check `.env` is git-ignored). Confirm with one authenticated call to the account status endpoint
+   that prints only the plan and the requests used today.
+2. Terms and fit: read API-Sports' terms for the free plan (cite the clause on personal / non-commercial use and on storing data). If
+   our use doesn't fit, stop and write it up. Budget: calls per NBA night (games + player stats per game) must stay at or under ~60 of the
+   100, leaving room for retries. Design a daily call budget with a hard stop at 90.
+3. Equality proof before any switch: for at least 10 games ESPN already gave us (before 12-02), API-NBA's per-player minutes, points,
+   rebounds, assists and threes must match. Report mismatches by field. Player and game id mapping must be explicit and tested.
+4. Ingest: a box-score source behind PM_NBA_BOX_SOURCE (default stays espn, so nothing changes until the window flips it after your proof
+   and a GREEN read). With it set to apisports, new games append to players_2027.json's store with `source` and `retrieved_utc`, atomic
+   writes (GG-2035). The 13 missed games are backfilled point in time: each row carries its retrieval time, and arm rows logged since
+   12-02 are never rewritten (GG-2036). It runs inside the existing refresh job: no new cron.
+5. Tests (mocked HTTP, no key in tests); merge on green; deploy_truth_read. Handoff: the key status (plan, calls used; never the key), the
+   terms clause, the equality table, the call budget, the backfill plan and count, what you did NOT verify. Add a line for the window:
+   API-Sports' american-football / hockey / baseball endpoints are candidates for GG-2037 (NFL scoreboard) and GG-2039 (MLB) within
+   100 / day.
+END OF BLOCK W141.7
+```
+
 ---
 
 ## Needs your decision
 
-> **Decided 12-03 23:01 PT (D5):** NBA box scores from API-NBA (API-Sports) on its free plan. **One thing only you can do:** create the
-> free account at api-sports.io (about 2 minutes) and keep the key handy. A terminal block asks you to paste it into the terminal
-> prompt, never the chat, and puts it on the box. The window writes that block (B-160) for the next wave.
+> **Decided 12-03 23:01 PT (D5):** NBA box scores from API-NBA's free plan. Account created by the operator 12-03 23:05 PT (100 / day per
+> sport). W141.7 asks for the key at its terminal prompt (never the chat) and does the rest.
 
 > **Decided 12-03 16:33 PT** (operator: "proceed w recommendations for these operator decisions"; DECISION_LOG SW-10 D1-D4):
 > 1. ESPN (GG-2033): no routing around the block; tips from a vendored schedule (W139.1); other ESPN consumers get permitted sources or GGs.

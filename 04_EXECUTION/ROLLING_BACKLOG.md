@@ -73,6 +73,13 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** W138.1: loss is sent->filled
 - **source:** W141
 
+### B-160 · NBA box scores via API-NBA free plan (D5): key to box env via terminal prompt, plan/terms check, reachability, equality proof vs stored ESPN games, backfill 13 games point in time
+
+- order 7 · lane: flex · rank: breadth · wave: 141
+- **measure:** props engine stale games -> 0 (GG-2036)
+- **why:** Operator D5 12-03; W82 | Account created 12-03 23:05 PT; W141.7.
+- **source:** DECISION_LOG SW-10 D5
+
 ## NEXT — drawn into the next wave or two
 
 ### B-134 · Muse goalie / referee files on the box: vendor the small snapshot files at the pinned SHA (window recommends) or a read-only token; pin bump past 2026-11-24 after Muse resumes 11-30
@@ -116,13 +123,6 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **measure:** D6 NBA
 - **why:** d6_read 20261203T032055Z: NBA layer 1 24, layer 2 12; the 12 prop cells are the layer-2 gap.
 - **source:** box d6_read 12-03
-
-### B-160 · NBA box scores via API-NBA free plan (D5): key to box env via terminal prompt, plan/terms check, reachability, equality proof vs stored ESPN games, backfill 13 games point in time
-
-- order 7 · lane: flex · rank: breadth
-- **measure:** props engine stale games -> 0 (GG-2036)
-- **why:** Operator D5 12-03; W82
-- **source:** DECISION_LOG SW-10 D5
 
 ## LATER — in scope, waiting on data, a date or a higher ticket
 
