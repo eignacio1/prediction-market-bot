@@ -313,3 +313,14 @@ def test_pacing_keeps_calls_at_least_the_gap_apart(tmp_path):
     for _ in range(3):
         c.get("/x")
     assert len(slept) == 2 and all(abs(x - 6.5) < 1e-9 for x in slept)
+
+
+def test_name_resolution_initials_reversed_and_ambiguous():
+    idx = AP.NameIndex()
+    for team, n, pid in [("MIL", "Brayden Burries", "1"), ("CLE", "Mario Hezonja", "2"), ("CLE", "Jarrett Allen", "3"), ("CLE", "Jaylon Allen", "4")]:
+        idx.add_display(team, n); idx.add_id(n, pid)
+    assert idx.display_for("MIL", "B. Burries") == "Brayden Burries"          # initial + last
+    assert idx.display_for("CLE", "Hezonja Mario") == "Mario Hezonja"         # reversed
+    assert idx.display_for("CLE", "J. Allen") == "J. Allen"                  # two Allens on the team: not guessed
+    assert idx.id_for("B. Burries", 99, "MIL") == "1" and idx.id_for("J. Allen", 98, "CLE") == "ap:98"
+    assert idx.display_for("MIL", "Someone New") == "Someone New"

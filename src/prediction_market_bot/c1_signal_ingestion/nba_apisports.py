@@ -237,24 +237,49 @@ def parse_stat_lines(resp: list[Mapping[str, Any]]) -> list[dict]:
 
 
 class NameIndex:
-    """normalised name -> ESPN displayName / athlete id, built from what is already stored (never invented)."""
+    """normalised name -> ESPN displayName / athlete id, built from what is already stored (never invented).
+
+    API-NBA spells some players differently from ESPN ("B. Burries", "Hezonja Mario"). ``resolve`` maps an API name to the ESPN
+    displayName of the same team, by three explicit rules in order: (1) exact normalised name; (2) the same set of name tokens in any
+    order; (3) first initial + the rest equal, accepted only when exactly one player on that team fits. No fit: the API's own spelling
+    is kept (a new player), never a guess."""
 
     def __init__(self) -> None:
         self.display: dict[tuple[str, str], str] = {}       # (team, norm) -> ESPN displayName
         self.ids: dict[str, set] = {}                        # norm -> {ESPN athlete id}
+        self._by_team: dict[str, list] = {}
 
     def add_display(self, team: str, name: str) -> None:
-        self.display.setdefault((team, norm_name(name)), name)
+        k = (team, norm_name(name))
+        if k not in self.display:
+            self.display[k] = name
+            self._by_team.setdefault(team, []).append((norm_name(name), name))
 
     def add_id(self, name: str, pid: str) -> None:
         if not str(pid).startswith("ap:"):
             self.ids.setdefault(norm_name(name), set()).add(str(pid))
 
-    def display_for(self, team: str, api_name: str) -> str:
-        return self.display.get((team, norm_name(api_name)), api_name)
+    def resolve(self, team: str, api_name: str) -> Optional[str]:
+        n = norm_name(api_name)
+        if (team, n) in self.display:
+            return self.display[(team, n)]
+        toks = sorted(n.split())
+        same = [d for k, d in self._by_team.get(team, []) if sorted(k.split()) == toks]
+        if len(same) == 1:
+            return same[0]
+        t = n.split()
+        if t and len(t[0]) == 1:                             # "b burries": initial + rest
+            fits = [d for k, d in self._by_team.get(team, []) if k.split()[0][:1] == t[0] and k.split()[1:] == t[1:]]
+            if len(fits) == 1:
+                return fits[0]
+        return None
 
-    def id_for(self, api_name: str, api_id: int) -> str:
-        c = self.ids.get(norm_name(api_name), set())
+    def display_for(self, team: str, api_name: str) -> str:
+        return self.resolve(team, api_name) or api_name
+
+    def id_for(self, api_name: str, api_id: int, team: Optional[str] = None) -> str:
+        r = self.resolve(team, api_name) if team else None
+        c = self.ids.get(norm_name(r or api_name), set())
         return next(iter(c)) if len(c) == 1 else f"ap:{api_id}"
 
 
@@ -300,7 +325,7 @@ def to_espn_summary(game: Mapping[str, Any], lines: list[Mapping[str, Any]], idx
         ath = []
         for ln in by_team.get(code, []):
             dnp = ln["min"] <= 0
-            ath.append({"athlete": {"id": idx.id_for(ln["name"], ln["api_player_id"]), "displayName": idx.display_for(code, ln["name"]), "jersey": ""},
+            ath.append({"athlete": {"id": idx.id_for(ln["name"], ln["api_player_id"], code), "displayName": idx.display_for(code, ln["name"]), "jersey": ""},
                         "didNotPlay": dnp,
                         "stats": [] if dnp else [_fmt(int(ln["min"] + 0.5)), f"{_fmt(ln['fgm'])}-{_fmt(ln['fga'])}", _fmt(ln["points"]), _fmt(ln["rebounds"]),
                                                  _fmt(ln["assists"]), f"{_fmt(ln['tpm'])}-{_fmt(ln['tpa'])}"]})
