@@ -30,9 +30,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from prediction_market_bot.nba_engine import combo_price as CP  # noqa: E402
 from prediction_market_bot.nba_engine import joint as J  # noqa: E402
 from prediction_market_bot.nba_engine.sgp_price import GameDraws  # noqa: E402
+from prediction_market_bot.pregame_shadow.bands import band_for_horizon  # noqa: E402
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 MODEL_ID = "nba_combo_shadow_w128_2"    # W128.2: player legs priced from the C2 means (w126_4 rows used raw trailing means); rows carry player_means_sha256
+BAND_MODEL_ID = "nba_combo_shadow_w143_2"   # rows carry `band` from W143.2 (cell T3, EXP-NBACOMBO-002); MODEL_ID is unchanged so the EXP-COMBO-001 population is the same
 WINDOW_MIN = (0.0, 180.0)            # log combos whose game tips within 0-3 h (T-2h and T-30m both inside)
 UNQUOTED_SAMPLE = 0.05               # share of no-quote, no-volume combos logged anyway (coverage of how often a price exists)
 DEFAULT_FEE_MULT = 0.07              # taker; combo multiplier unverified (MECHANICS.md)
@@ -173,7 +175,7 @@ def build_rows(combos: list, draws_for, tip_for, now: datetime, run_id: str) -> 
             last_price=_f(m, "last_price_dollars") or None, volume=_f(m, "volume_fp"), quote_state=("bid" if has_bid else "-") + ("ask" if has_ask else "-"),
             fee_at_ask_default=(fee_default(ask) if has_ask else None), fee_multiplier_verified=False,
             engine_p=r["p_all"], p_priced_subset=r["p_priced_subset"], p_product_of_legs=r["p_naive"], lift=r["lift"], mc_se=r["mc_se"],
-            resolved=r["resolved"], n_legs=r["n_legs"], legs_priced=r["legs_priced"], legs_unpriced=r["legs_unpriced"], flags=r["flags"],
+            resolved=r["resolved"], band=band_for_horizon(mins / 60.0), band_model_id=BAND_MODEL_ID, n_legs=r["n_legs"], legs_priced=r["legs_priced"], legs_unpriced=r["legs_unpriced"], flags=r["flags"],
             n_draws=r["n_draws"], legs=[{"ticker": t, "side": s} for t, s in legs]))
     return rows
 
