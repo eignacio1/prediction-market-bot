@@ -1555,3 +1555,4 @@
 | 2026-12-04T15:38:59Z | W141.5 | MERGED: NO — branch `session/20261204T070833Z-w141-5-placement-brief` awaiting merge — W141.5: placement decision brief for Look 2: recommend NOT switching; rule's extra fills net -8.6c, earliest-arm dates do not move once crossing cost is charged (commit `see git log (session/20261204T070833Z-w141-5-placement-brief)`) |
 | 2026-12-04T15:39:26Z | W141.5 | CLOSED — merge confirmed, HEAD (4b35c3d) is ancestor of origin/main — placement decision brief merged (#687): recommend not switching; window error W83 logged |
 | 2026-12-04T16:25:51Z | W141.7 | CLOSED — W141.7: NBA box scores from API-NBA free plan built+deployed, key on box, proof run, 14 missed games cached; switch not flipped (commit `46c12be`) |
+| 2026-12-04T16:27:26Z | W141.7 | CLOSED — merge confirmed, HEAD (2b6441b) is ancestor of origin/main — W141.7: NBA box scores from API-NBA built+deployed (#685-#697), key on box, proof run, 14 games cached, switch not flipped |
