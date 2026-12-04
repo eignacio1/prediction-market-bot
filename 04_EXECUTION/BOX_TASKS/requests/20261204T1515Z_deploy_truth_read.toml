@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W141.1 step 4: is the merged PR #684 (2d41c019) on the box"
