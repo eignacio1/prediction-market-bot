@@ -78,7 +78,8 @@ class Writer:
         self.day = datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%d")
         self.capped = ""
         self.bytes_today = sum(p.stat().st_size for p in store.glob(f"*_{self.day}.jsonl"))
-        self.bytes_total = sum(p.stat().st_size for p in store.glob("*.jsonl"))
+        # W143.5: closed days are stored .gz by disk_retention; the 4 GB store cap counts them too (compressed bytes, what they cost on disk)
+        self.bytes_total = sum(p.stat().st_size for p in store.glob("*.jsonl*"))
         self.candle_bytes_today = sum(p.stat().st_size for p in store.glob(f"candles_{self.day}.jsonl"))
         self.candle_capped = False
         self.rows = 0

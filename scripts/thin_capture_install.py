@@ -136,8 +136,9 @@ def readback() -> int:
     print("\n".join(LOG.read_text().splitlines()[-8:]) if LOG.exists() else "  (no log yet)")
     print("\nSTORE:")
     if STORE.exists():
-        for p in sorted(STORE.glob("*.jsonl")):
-            print(f"  {p.name}  {p.stat().st_size} bytes  {sum(1 for _ in p.open())} rows")
+        from prediction_market_bot.io_jsonl import open_jsonl  # W143.5: closed days may be .jsonl.gz
+        for p in sorted(STORE.glob("*.jsonl*")):
+            print(f"  {p.name}  {p.stat().st_size} bytes  {sum(1 for _ in open_jsonl(p))} rows")
         try:
             st = json.loads((STORE / "state.json").read_text())
             print(f"  state.json tracked tickers: {len(st.get('tickers', {}))}")
