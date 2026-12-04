@@ -548,6 +548,15 @@ def _d6_parts(sm: dict) -> str:
                       for s, d in sorted(sm["by_sport"].items()))
 
 
+def _l5_basis(sm: dict) -> str:
+    """W143.1: layer 5 wording. Older box results (pre-W142.5) carry no layer5 fields: say so rather than invent a count."""
+    l5 = sm.get("layer5_cells")
+    if not l5:
+        return " · layer 5: this read predates the W142.5 net rule (games-based count, not comparable)"
+    return (f" · layer 5 = held-out net per arm after costs, basis {sm.get('layer5_basis', 'theoretical')} (shadow rows, not fills): cells with a "
+            f"profitable leaf {l5['profitable']} / scored {l5['scored']} / games-logged {l5['games']} (games never pass)")
+
+
 def d6(repo: Path, now: Optional[datetime] = None) -> list[dict]:
     """D6, ONE number (W129.5): the newest box d6_read (real arm orders, fills and shadow-ledger rows), dated. The repo-static count
     (coverage.d6_layers on leaf_map.json with no orders / fills / box rows, so layers 6-7 are 0 by construction) is printed beside it,
@@ -565,7 +574,7 @@ def d6(repo: Path, now: Optional[datetime] = None) -> list[dict]:
         if static is None:
             return [m_na("D6", f"no box d6_read result and static count failed ({static_err})", static_src)]
         return [m_ok("D6", f"NO BOX READ - repo-static only (layers 6-7 read 0 by construction): {static['wired']} / {static['registered']} "
-                           f"cells wired · " + _d6_parts(static), static_src, _mtime(lm) if (lm := repo / "src/prediction_market_bot/decision_trees/leaf_map.json").exists() else _iso())]
+                           f"cells wired · " + _d6_parts(static) + _l5_basis(static), static_src, _mtime(lm) if (lm := repo / "src/prediction_market_bot/decision_trees/leaf_map.json").exists() else _iso())]
     rel, r = box
     sm = r["summary"]
     age = _age_days(r["ran"], now)
@@ -576,7 +585,7 @@ def d6(repo: Path, now: Optional[datetime] = None) -> list[dict]:
             side += f"; REGISTRY MISMATCH box {sm['registered']} vs repo {static['registered']} (box checkout is behind or ahead of this commit)"
     else:
         side = f"repo-static UNAVAILABLE ({static_err})"
-    return [m_ok("D6", stale_prefix(r["ran"], now) + f"{sm['wired']} / {sm['registered']} cells wired ({note}) · " + _d6_parts(sm) + f" | {side}", rel, r["ran"])]
+    return [m_ok("D6", stale_prefix(r["ran"], now) + f"{sm['wired']} / {sm['registered']} cells wired ({note}) · " + _d6_parts(sm) + _l5_basis(sm) + f" | {side}", rel, r["ran"])]
 
 
 # --------------------------------------------------------------------------- PRIZE (W137.6)
