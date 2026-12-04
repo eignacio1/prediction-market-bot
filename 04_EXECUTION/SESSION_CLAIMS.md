@@ -1575,5 +1575,6 @@
 | 2026-12-04T19:06:49Z | TBD | W143.4 D5(b) NBA rotation split S7 + PM_NBA_BOX_SOURCE switch reach. PURPOSE: moves D5(b) NBA personnel/availability aggregated->applied |
 | 2026-12-04T19:10:16Z | W143.3 | W143.3 NHL T5 cells (final 5 min slice of the in-play pricer). PURPOSE: BREADTH B1/B3 NHL T5 (3 cells, flip when rows exist) |
 | 2026-12-04T19:26:35Z | W143.4 | CLOSED — merge confirmed, HEAD (c62efbb) is ancestor of origin/main — S7 rotation_out split pre-registered + PM_NBA_BOX_SOURCE reaches box-score jobs, OFF; PR #708 merged |
+| 2026-12-04T19:31:39Z | W143.4 | CLOSED — W143.4: NBA S7 rotation_out split pre-registered and logged (kept:false, orders unchanged); PM_NBA_BOX_SOURCE now reaches the box-score jobs, ships OFF (commit `see PR #708`) |
 | 2026-12-04T19:31:54Z | W143.3 | CLOSED — W143.3: NHL T5 (final 5 min of regulation) tagged slice of the in-play pricer merged and on the box; cells flip when rows exist. (commit `649e84c`) |
 | 2026-12-04T19:32:09Z | W143.3 | CLOSED — merge confirmed, HEAD (af13da5) is ancestor of origin/main — NHL T5 slice merged (#706, 6eb9ebb) and on box b6480f7c; cells flip when first *_T5.jsonl row exists |
