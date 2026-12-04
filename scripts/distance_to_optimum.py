@@ -422,7 +422,10 @@ def d6(repo: Path) -> list[dict]:
     except Exception as e:
         return [m_na("D6", f"cannot compute ({type(e).__name__}: {e})", src)]
     parts = [f"{s} {d['wired']}/{d['registered']} (layers 1-7: {'/'.join(map(str, d['per_layer']))})" for s, d in sorted(sm["by_sport"].items())]
-    return [m_ok("D6", f"{sm['wired']} / {sm['registered']} cells wired · " + " · ".join(parts), src, _mtime(repo / "src/prediction_market_bot/decision_trees/leaf_map.json"))]
+    l5 = sm["layer5_cells"]
+    basis = (f" · layer 5 = held-out net per arm after costs, basis {sm['layer5_basis']} (shadow rows, not fills): cells with a profitable leaf "
+             f"{l5['profitable']} / scored {l5['scored']} / games-logged {l5['games']} (games never pass) · leaf map {_mtime(repo / 'src/prediction_market_bot/decision_trees/leaf_map.json')}")
+    return [m_ok("D6", f"{sm['wired']} / {sm['registered']} cells wired · " + " · ".join(parts) + basis, src, _mtime(repo / "src/prediction_market_bot/decision_trees/leaf_map.json"))]
 
 
 # --------------------------------------------------------------------------- assemble/render

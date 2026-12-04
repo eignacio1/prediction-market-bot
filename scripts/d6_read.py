@@ -75,6 +75,10 @@ def build(orders: list, fills_for, note: str, source: str, now: Optional[datetim
     cells = coverage.d6_layers(orders=orders, fills_for=fills_for, box_evidence=ev)
     s = coverage.d6_summary(cells)
     s["layer_names"] = list(coverage.LAYER_NAMES)
+    # W142.5: layer 5 counts held-out NET per arm (theoretical until fills), three counts per sport; games logged never passes.
+    s["layer5_rule"] = ("profitable = a non-NO_BET leaf with held-out net per contract after fees > 0 (point estimate), basis "
+                        + coverage.L5_BASIS + " (frozen leaf map, shadow rows); games_logged is reported and never passes")
+    s["layer5_by_cell"] = {c["market_type"] + "|" + c["band"]: c["l5"] for c in cells if c["l5"]["games_logged"]}
     return {"source": source, "read_utc": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "arm_order_rows": len(orders), "ledger_rows": None if ev is None else sum(d["rows"] for d in ev.values()),
             "layer3_rule": "box rows: stump = splits tested and logged with verdicts (kept or not); l3_kept = a kept split on box rows"
