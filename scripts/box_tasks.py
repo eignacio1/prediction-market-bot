@@ -53,6 +53,7 @@ TASKS: dict[str, str] = {
     "placement_fill_read": f"{PY} scripts/placement_fill_read.py",  # W125.1 B-095/B-113, read-only: fill model per arm x family x hours + skip-reason counts, compact (<60KB)
     "capacity_read": f"{PY} scripts/capacity_read.py",  # W121.3 B-097, read-only: fillable size per cell and arm from logged depth
     "router_error_read": f"{PY} scripts/router_error_read.py",  # W125.2 GG-2007, read-only: ERROR / UNROUTED arm skips by exception, cell, date
+    "espn_block_inventory_read": f"{PY} scripts/espn_block_inventory.py --probe",  # W139.1 GG-2033, read-only: every ESPN / cdn.nba.com consumer, last good write, last 403 / Traceback in its log, challenger ledgers, 4 probe GETs (no retry, no other host)
     "props_c2_read": f"{PY} scripts/props_c2_read.py",  # W128.2 B-116, read-only: NBA props C2 vs EXP-047 rows since 11-25 (descriptive, no outcome) + forward look schedule
     # W129.1: Muse NHL goalie/referee snapshots at the PINNED archive SHA via the GitHub API into NHL_MUSE_DIR only (idempotent, byte-capped, 150M memory cap). Never a clone, never a write to the archive.
     "nhl_muse_fetch": f"systemd-run --scope -q -p MemoryMax=150M -p MemorySwapMax=0 env {PY} scripts/nhl_muse_fetch.py",

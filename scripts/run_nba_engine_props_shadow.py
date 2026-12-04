@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -49,22 +50,39 @@ def make_adapter():
 
 
 def _get(url: str):
+    """One public GET, parsed. A 401/403 is the site's answer, not a glitch: no retry, no sleep, no other host
+    (operator rule 12-02, GG-2033). None on any failure."""
     for i in range(3):
         try:
             return json.load(urllib.request.urlopen(url, timeout=25))
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403):
+                return None
+            time.sleep(1 + i)
         except Exception:
             time.sleep(1 + i)
     return None
 
 
 def refresh(store: Path, tips_path: Path, now: datetime) -> None:
-    """Incremental: add newly completed games' box scores; rewrite tip times for today..today+2 (ET-ish dates)."""
+    """Incremental: add newly completed games' box scores; rewrite tip times for today..today+2 (ET-ish dates).
+
+    W139.1 / GG-2033: ESPN 403s the box. The first scoreboard call that fails ends the ESPN pass for this run (no
+    ~45-call rescan against a block), and any tip ESPN did not supply comes from the vendored schedule
+    (``nba_static_schedule``, point in time). Those keys are listed in ``tips_static.json`` so a row's
+    ``start_time_source`` says which source its tip came from. Box scores have no static source: they go stale while
+    ESPN is blocked (registered GG, not routed around)."""
+    from prediction_market_bot.c1_signal_ingestion import nba_static_schedule as NS
     box = json.loads(store.read_text()) if store.exists() else {}
     d, today = SEASON_START, (now - timedelta(hours=5)).date()
-    tips = {}
-    while d <= today + timedelta(days=2):
+    tips, espn_ok, espn_calls = {}, True, 0
+    while d <= today + timedelta(days=2) and espn_ok:
         sb = _get(SB + d.strftime("%Y%m%d"))
-        for e in (sb or {}).get("events", []):
+        espn_calls += 1
+        if sb is None:
+            espn_ok = False
+            break
+        for e in sb.get("events", []):
             comp = e["competitions"][0]["competitors"]
             if e["status"]["type"]["completed"] and e["id"] not in box:
                 s = _get(SUM + e["id"])
@@ -76,18 +94,38 @@ def refresh(store: Path, tips_path: Path, now: datetime) -> None:
                 k = d.isoformat() + "|" + "|".join(sorted(kalshi_code(c["team"]["abbreviation"]) for c in comp))
                 tips[k] = e["date"]
         d += timedelta(days=1)
+    n_espn = len(tips)
+    since, until = NS.window(now)
+    static = NS.tips_for(now, since, until)
+    filled = [k for k in static if k not in tips]
+    for k in filled:
+        tips[k] = static[k]
     store.parent.mkdir(parents=True, exist_ok=True)
     store.write_text(json.dumps(box))
     tips_path.write_text(json.dumps(tips))
+    tips_path.with_name("tips_static.json").write_text(json.dumps(sorted(filled)))
+    print(f"refresh: espn_ok={espn_ok} espn_calls={espn_calls} tips_espn={n_espn} tips_static={len(filled)} "
+          f"box_games={len(box)} (box scores {'current' if espn_ok else 'STALE: ESPN blocked, no permitted source'})", flush=True)
+
+
+class Tips(dict):
+    """{(ET date, frozenset{a,b}): tip UTC}; ``static`` holds the keys that came from the vendored schedule."""
+    static: frozenset = frozenset()
 
 
 def load_tips(path: Path) -> dict:
-    out = {}
+    out = Tips()
     if path.exists():
+        sp = path.with_name("tips_static.json")
+        static_keys = set(json.loads(sp.read_text())) if sp.exists() else set()
+        static = set()
         for k, v in json.loads(path.read_text()).items():
             ds, a, b = k.split("|")
             t = datetime.fromisoformat(v.replace("Z", "+00:00"))
             out[(ds, frozenset((a, b)))] = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+            if k in static_keys:
+                static.add((ds, frozenset((a, b))))
+        out.static = frozenset(static)
     return out
 
 
