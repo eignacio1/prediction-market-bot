@@ -1520,3 +1520,4 @@
 | 2026-12-04T01:54:26Z | W139.3 | CLOSED — merge confirmed, HEAD (fb0eccb) is ancestor of origin/main — merge confirmed (#674 fdc275f, handoff fb0eccb on origin/main); box HEAD fdc275ff; box not re-read, memory NOT GREEN |
 | 2026-12-04T02:09:36Z | W139.1 | CLOSED — W139.1: NBA tip times restored from a vendored schedule without touching ESPN's block; ESPN / cdn consumers inventoried on the box; C2 / S / PAM5 cause found (truncated box.json) and fixed; GG-2035..2041. (commit `ae2c781`) |
 | 2026-12-04T02:09:49Z | W139.1 | CLOSED — merge confirmed, HEAD (144ed30) is ancestor of origin/main — NBA tips from vendored schedule, C2/S/PAM5 box.json race fixed, GG-2035..2041; box rows after 02:39Z not yet verified |
+| 2026-12-04T02:49:10Z | TBD | W140.1 NFL resolution onto Kalshi result + injury PIT stamp + in-play BLIND row. PURPOSE: data integrity (GG-166 class), B4 |
