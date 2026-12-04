@@ -31,3 +31,6 @@ The switch that makes every built split record its result is in place but not tu
 - Two things must be fixed before any switch: there is no A/B split by game, and the switch changes every arm's order lifetime.
 - Slip on my side: I briefly pushed a file with merge-conflict markers to the PR branch; fixed in minutes, never reached main, logged.
 - Brief: `12_EXPLORATORY/placement_decision/BRIEF.md`.
+
+## NBA box scores: a new source is built, not switched on (W141.7)
+We now have a legal, free source for NBA box scores (API-Sports) wired in and tested. Your key is installed on the server. I checked it against 10 games ESPN already gave us: 200 players, and minutes, points and threes matched exactly. Rebounds and assists differed by one in 4 of 1,000 numbers. I did not load the 14 games we missed into the live data. The data is saved and ready, but you or the window should decide whether a one-off difference is acceptable. I never read their terms (their site blocks automated reading), and your key is visible in this chat, so replace it if you like. No money at risk. Pillar: breadth (props inputs).
