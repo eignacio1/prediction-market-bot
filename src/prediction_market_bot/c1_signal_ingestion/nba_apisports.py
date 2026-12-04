@@ -48,7 +48,8 @@ ET_OFFSET = timedelta(hours=5)          # the same fixed offset refresh() uses f
 API_TO_KALSHI = {c: c for c in N.KALSHI_TEAMS}
 API_TO_KALSHI.update({"PHO": "PHX", "GS": "GSW", "NY": "NYK", "NO": "NOP", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS", "BRK": "BKN", "CHO": "CHA"})
 # Known spelling differences ESPN displayName <-> API "first last" that normalisation does not remove. Filled from the equality proof.
-NAME_ALIASES: dict[str, str] = {}
+# Read 12-04 from the 14 missed games vs the 311-game ESPN roster (same team, same surname; API-NBA's own spelling differs):
+NAME_ALIASES: dict[str, str] = {"jamie jaquez": "jaime jaquez", "ron holland": "ronald holland", "ej harkless": "elijah harkless"}
 _SUFFIX = {"jr", "sr", "ii", "iii", "iv", "v"}
 
 
