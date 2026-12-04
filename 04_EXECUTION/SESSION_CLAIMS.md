@@ -1560,3 +1560,4 @@
 | 2026-12-04T16:43:09Z | B-161 | W142.1 NFL combo T1/T2/T3 + PASS_YDS T1 shadow. PURPOSE: BREADTH B1/B4 + pot of gold |
 | 2026-12-04T16:43:11Z | W142.4 | W142.4 silent-arm windows follow schedule + DATA_SOURCES registry. PURPOSE: PLUMBING (false SILENT alarms blocking installs) |
 | 2026-12-04T16:45:02Z | W142.3,GG-2044 | W142.3 NFL matchup book v3 (dated PIT, off-box, v3 loader only). PURPOSE: DEPTH D1/D4 NFL |
+| 2026-12-04T17:18:47Z | W142.6, GG-2037, EXP-NFLINPLAY-002 | W142.6 NFL in-play on API-Sports scoreboard (T5). PURPOSE: BREADTH B1/B3 NFL T5 cells + GG-2037 data root; measure: calls/Sunday, T5 rows once flag flips |
