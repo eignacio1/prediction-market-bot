@@ -1,0 +1,2 @@
+task = "espn_block_inventory_read"
+note = "W139.1 GG-2033: ESPN/cdn consumer inventory + C2/S traceback, read-only (rerun after deploy)"
