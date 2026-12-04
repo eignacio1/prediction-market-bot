@@ -29,8 +29,9 @@ SCAN_DIRS = ("src", "scripts", ".github", "deploy")
 SCAN_SUFFIXES = {".py", ".sh", ".yml", ".yaml", ".conf", ".env", ".service", ".timer", ".plist"}
 SKIP_PARTS = {"__pycache__", "node_modules", ".git", "venv"}
 URL_RE = re.compile(r"https?://([A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,})")
-# hosts that are never a data call: XML namespaces / DTDs, placeholders, a git author address
-IGNORED = {"www.w3.org", "www.apple.com", "example.com", "www.example.com", "users.noreply.github.com"}
+# hosts that are never a data call: XML namespaces / DTDs, placeholders, a git author address, and claude.ai (a `Claude-Session:` link
+# inside a commit-message trailer in scripts/window/boxtask.sh; text, not a request)
+IGNORED = {"www.w3.org", "www.apple.com", "example.com", "www.example.com", "users.noreply.github.com", "claude.ai"}
 # libraries that fetch from a host with no URL literal in our code: import name -> hosts they call (they must be named in an entry)
 FETCHER_LIBRARIES = {"nba_api": ("stats.nba.com", "cdn.nba.com"), "pybaseball": (), "nfl_data_py": (), "nflreadpy": ()}
 REQUIRED = ("id", "hosts", "role", "feeds", "terms", "budget", "single_point_of_failure")
