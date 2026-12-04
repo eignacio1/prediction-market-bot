@@ -1536,3 +1536,4 @@
 | 2026-12-04T07:08:56Z | B-149 | W141.6 box root cause: convert recurring whole-log readers off baseline/allowlist. PURPOSE: PLUMBING - recurring readers 61 -> N, per-hour box minima |
 | 2026-12-04T07:09:04Z | B-152,GG-2010,GG-2022 | W141.2 D6/PROOF: leaf map v2 shadow challenger beside frozen v1, prereg first. PURPOSE: DEPTH D6 layers 4-5 + PROOF P1/P3 |
 | 2026-12-04T07:09:13Z | W141.4 | W141.4 NFL engine v3 challenger rows beside v2 in run_pregame_shadow (flag OFF). PURPOSE: DEPTH D1/D3/D4 NFL |
+| 2026-12-04T07:24:34Z | W141.1 | MERGED: NO — branch `session/20261204T070825Z-w141-1-filter-leaves` awaiting merge — W141.1: the three logging switches are in deploy/demo_fill.env (commented, OFF), proven order-identical on/off; NBA PAM / archive leaves would log only `unknown` (no NBA provider, GG-2042); composite-unknown leaves now pool as unknown; calendar and RSS probe written (commit `see PR`) |
