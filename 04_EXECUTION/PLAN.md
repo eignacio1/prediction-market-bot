@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-04T16:25:30Z (W141.7 — W141.7: NBA box scores from API-NBA free plan built+deployed, key on box, proof run, 14 missed games cached; switch not flipped) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_1625_W141_7.md` for full session detail.
+**Last reviewed:** 2026-12-04T17:30:00Z (W142.1 — W142.1: NFL passing-yards T1 flipped to SHADOW (rows already live); NFL combo T1/T2/T3 pre-registered, band-tagged, GG-2045 fixed in code, left NOT_IMPLEMENTED until the cron is installed) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W142_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

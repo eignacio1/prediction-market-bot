@@ -1561,3 +1561,4 @@
 | 2026-12-04T16:43:11Z | W142.4 | W142.4 silent-arm windows follow schedule + DATA_SOURCES registry. PURPOSE: PLUMBING (false SILENT alarms blocking installs) |
 | 2026-12-04T16:45:02Z | W142.3,GG-2044 | W142.3 NFL matchup book v3 (dated PIT, off-box, v3 loader only). PURPOSE: DEPTH D1/D4 NFL |
 | 2026-12-04T17:18:47Z | W142.6, GG-2037, EXP-NFLINPLAY-002 | W142.6 NFL in-play on API-Sports scoreboard (T5). PURPOSE: BREADTH B1/B3 NFL T5 cells + GG-2037 data root; measure: calls/Sunday, T5 rows once flag flips |
+| 2026-12-04T18:14:17Z | W142.1 | CLOSED — W142.1: NFL passing-yards T1 flipped to SHADOW (rows already live); NFL combo T1/T2/T3 pre-registered, band-tagged, GG-2045 fixed in code, left NOT_IMPLEMENTED until the cron is installed (commit `697b26d`) |
