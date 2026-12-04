@@ -1,0 +1,2 @@
+task = "mem_sample_read"
+note = "W141.6 step 1: per-hour minima since the W140.4 deploy, top process per hour"

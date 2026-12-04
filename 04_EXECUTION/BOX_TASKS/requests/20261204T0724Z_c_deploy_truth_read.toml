@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W141.6: is the state_sizes_read merge (310097b) on the box"

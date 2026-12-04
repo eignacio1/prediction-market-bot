@@ -1,0 +1,2 @@
+task = "state_sizes_read"
+note = "W141.6: sizes of the state files recurring readers load whole"

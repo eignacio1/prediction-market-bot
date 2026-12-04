@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W141.2 deploy check: challenger map candidate live on box HEAD"
