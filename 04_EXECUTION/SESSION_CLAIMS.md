@@ -1564,3 +1564,4 @@
 | 2026-12-04T18:14:17Z | W142.1 | CLOSED — W142.1: NFL passing-yards T1 flipped to SHADOW (rows already live); NFL combo T1/T2/T3 pre-registered, band-tagged, GG-2045 fixed in code, left NOT_IMPLEMENTED until the cron is installed (commit `697b26d`) |
 | 2026-12-04T18:14:46Z | W142.1 | CLOSED — merge confirmed, HEAD (702328f) is ancestor of origin/main — NFL passing-yards T1 SHADOW; combo T1/T2/T3 pre-registered, GG-2045 fixed in code, cells await nfl_combo_shadow_install |
 | 2026-12-04T18:14:51Z | W142.6 | CLOSED — W142.6: NFL T5 in-play on API-Sports scoreboard merged (#701), flag-gated, 56/100 calls Sunday; T4 no fit; no rows yet (commit `a08922e`) |
+| 2026-12-04T18:15:39Z | W142.6 | CLOSED — merge confirmed, HEAD (0a8430c) is ancestor of origin/main — NFL T5 in-play on API-Sports scoreboard merged (#701), flag-gated; no rows until 12-06 flip |
