@@ -319,7 +319,7 @@ def _load_dotenv_if_needed(env_path: Path) -> None:
     """The weekly cron line does not export .env; load missing VENUE_* / BOT_ENV here."""
     if not env_path.exists():
         return
-    for line in env_path.read_text().splitlines():
+    for line in env_path.read_text().splitlines():  # ledger-read-ok: the .env file (a few hundred bytes)
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue

@@ -45,7 +45,7 @@ def load_table(path: Optional[Path] = None) -> Optional[dict]:
     """{"cells": {"<arm>" | "<arm>|<leaf>": {"best": option, "supported": bool}}} or None."""
     p = Path(path or os.environ.get(TABLE_ENV) or DEFAULT_TABLE)
     try:
-        t = json.loads(p.read_text())
+        t = json.loads(p.read_text())  # ledger-read-ok: config/placement_policy.json, committed to git (4 kB)
     except (OSError, ValueError):
         return None
     return t if isinstance(t, dict) and isinstance(t.get("cells"), dict) else None
@@ -125,7 +125,7 @@ def load_rules(path: Optional[Path] = None) -> Optional[dict]:
     """{"rules": {"<arm>|<family>|<hours>|<spread>": {"option", "reason", "n_games", "net", "ci"}}} or None."""
     p = Path(path or os.environ.get(RULES_ENV) or DEFAULT_RULES)
     try:
-        t = json.loads(p.read_text())
+        t = json.loads(p.read_text())  # ledger-read-ok: config/placement_rules.json, committed to git (4 kB)
     except (OSError, ValueError):
         return None
     return t if isinstance(t, dict) and isinstance(t.get("rules"), dict) else None

@@ -127,7 +127,7 @@ def fit(qg: pd.DataFrame, dg: pd.DataFrame, train_end: pd.Timestamp, min_date: p
 
 
 def sha256_file(p: Path) -> str:
-    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
 
 
 def write_frozen(art: dict, models_dir: Path) -> str:
@@ -144,11 +144,11 @@ def write_frozen(art: dict, models_dir: Path) -> str:
 def load_frozen(models_dir: Path) -> tuple[StrikeModel, str]:
     """Load models/passyds_strike_v1.json, refusing if its bytes do not match the committed sha256."""
     art_p = Path(models_dir) / "passyds_strike_v1.json"
-    want = (Path(models_dir) / "passyds_strike_v1.sha256").read_text().split()[0]
+    want = (Path(models_dir) / "passyds_strike_v1.sha256").read_text().split()[0]  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
     got = sha256_file(art_p)
     if got != want:
         raise RuntimeError(f"passyds_strike_v1 artifact hash mismatch: {got} != {want}")
-    return StrikeModel(json.loads(art_p.read_text())), got
+    return StrikeModel(json.loads(art_p.read_text())), got  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
 
 
 def baseline_p_ge(qg: pd.DataFrame, key: str, when: pd.Timestamp, season: int, strike: float, pooled_sd: float,

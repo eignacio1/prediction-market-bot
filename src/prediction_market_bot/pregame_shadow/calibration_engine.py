@@ -440,7 +440,7 @@ def ledger_summary(p: Path) -> tuple[int, Any, Any]:
 def gg_is_open(repo: Path, gg: str) -> bool:
     """True unless the live GG log's Status line for `gg` is readable and not OPEN."""
     try:
-        txt = (repo / "03_DECISIONS/GOVERNANCE_GAP_LOG.md").read_text()
+        txt = (repo / "03_DECISIONS/GOVERNANCE_GAP_LOG.md").read_text()  # ledger-read-ok: the gap log is a repo document (861 kB) read once per run
         m = re.search(rf"^### {re.escape(gg)}\b.*?\n\*\*Status:\*\*\s*([A-Z][A-Z \-]*)", txt, re.M | re.S)
         return True if not m else m.group(1).strip().startswith("OPEN")
     except Exception:

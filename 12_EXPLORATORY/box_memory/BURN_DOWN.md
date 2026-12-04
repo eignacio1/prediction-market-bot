@@ -87,3 +87,34 @@ so neither was on the allowlist and neither was counted in the 30 -> 16 of W138.
 - `capacity_read.py` 574 MB (12-03 01:18Z, min 42 MB): a box task run by hand, before the 05:12Z window; not fixed here.
 - Other recurring processes that were the top process at a minimum above the floor (06:15Z `demo_fill_markout_collector.py` 253 MB min): not touched.
 - No stagger prepared: the sampler logged one process per minute, so no pair of overlapping heavy jobs can be named from the data. The second-process field is how the next read names one.
+
+
+---
+
+## W140.4 (2026-12-04): the detector now sees readers whose path is a parameter (GG-2034)
+New test `tests/test_no_param_ledger_reads.py` + baseline `tests/ledger_read_param_baseline.txt` (shrink-only, own growth test, every entry marked `recurring` or `one-off`).
+It flags, in `src/` and `scripts/`, `read_text / read_bytes / readlines / read()` / `json.load` / `pd.read_*` / `np.load*` / `list(f)` / unconditional `[.. for l in f]` on a path that is a
+parameter, a variable, a glob loop, an attribute or a config subscript. Not detected (stated in the test docstring): append-loops that accumulate rows, reads hidden inside a wrapper, handles of unknown origin.
+The old detector's hits are not counted twice (`flagged_calls` added to it; its behaviour is unchanged). Files W140.1-3 edit are in `EXEMPT` (listed in the baseline, not enforced until the next batch).
+
+| | Entries | Of which recurring (reachable from a live or paused registry job, service or healthcheck; same static closure as W138.5) |
+|---|---|---|
+| Found by the new detector on origin/main d460aec | 309 (354 reads) | **94** (6 in exempt files) |
+| After this block | 276 (312 reads) | **61** (6 exempt, 55 enforced) |
+
+Recurring: 94 -> 61. 33 left the count: **2 converted**, **31 marked** `# ledger-read-ok: <why>` where the bound is structural and checked (frozen models / maps / tables / schedules committed to git, 4-200 kB; `/proc`; a PEM key; `.env` and override files), plus detector fixes
+(a `seek()`-then-read tail, `json.load(urlopen(..))`). Nothing was added to `ledger_read_allowlist.txt` and nothing could be pruned from it: neither converted reader was ever on it (that is the blind spot).
+
+**Converted (streamed with `io_jsonl.iter_lines`; old-vs-new in `tests/test_w140_4_param_readers.py`):**
+- `scripts/combo_rfq_demo.py::nightly_remaining`: the demo RFQ ledger (append-only, daily 18:17Z). 8 MB fixture: peak 0.1x of the file or less, was >1x; counts identical (torn, blank, CRLF, other-day rows).
+- `scripts/run_band_monitor.py::load_t4_ledger`: the T4M-PROJ resolved ledger (weekly Mon 14:20Z; local copy of the box's `t4_mlb_resolved_ledger.jsonl` is 2.7 MB, 12-03). Output list identical; a corrupt row still raises. The result list still dominates its memory.
+
+**Recurring and still read whole: 55 enforced entries, none an append-only log.** All "size unmeasured on the box" unless noted. By class:
+- **State documents (classed from the code, not size-checked, except where noted):** `run_ride_board._load_state` (every 5 min; pruned to 48 h), `nba_lineup_window_capture.load_state` (every 15 min; last report + book), `thin_market_depth_capture.load_state` (hourly; settled tickers deleted), `validators._load_state`, `exposure_gate.load_state/load_settled`, `nhl/nfl_*_shadow.load_prev`, `catchup`, `weekly.load_state`, `archive_dense_capture._load_state` (paused), `demo_fill_markout_collector.get_epoch`.
+- **Paper portfolio JSON (not streamable as one document):** `paper_trader` x2, `t4_fill_status.closed_t4_positions`, `build_t4_resolved_ledger`, `exp_retrospective_core`, `run_mlb_calib_monitor`, `t571_verify`. Measured: the local cache copy of the box's MLB T4 portfolio is **9.6 MB** (12-03), i.e. roughly 100 MB parsed. Weekly or MLB-season; MLB idle. **This is the largest item left**; the fix is incremental state or an index, not streaming.
+- **Per-day / per-season documents and tables:** `run_t2/t3/t4` pregame context, `t3_signal_loader`, `nba_combo_shadow.make_forecaster` (`box.json`, about 1.8 MB at 12-02 from the GG-2035 error offset), `nba_engine.live*` `team_game_<season>.parquet` (about 1k rows x columns: small by arithmetic, not measured), `passyds_model` parquet frames, `nhl_event_store` / `nhl_ingest`, `calibration_engine.load_schedule`, `mlb_board_daily` and `nfl_combo_shadow` (paused).
+- `disk_retention.read_bytes`: the helper's contract is to return whole bytes; its callers are a survey script and a test.
+
+**Left for the next batch because W140.1-3 own them (6 recurring entries, listed in the baseline as exempt):** `run_nba_engine_props_shadow` (`load_tips` x2, `refresh`: `box.json`, tips), `nba_ingest.load_season`, `nba_player_ingest.load_players`, `run_nfl_inplay_shadow.load_prev`, `coverage.d6_layers` (the other exempt files had no recurring hits). Also 216 one-off entries (installers, repairs, analyses) stay.
+
+**Not verified:** nothing run on the box; sizes above are from a local cache copy or arithmetic, not a box read; the closure is static (a dynamic import or a `-m` job outside the registry key is missed); the "marked" entries rest on the file being committed to git, which a caller passing another path would not satisfy.

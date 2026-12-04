@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from prediction_market_bot.c5_execution import kalshi_rfq as R  # noqa: E402
+from prediction_market_bot.io_jsonl import iter_lines  # noqa: E402
 
 WINDOW_MIN = (30.0, 1800.0)   # minutes to tip: tonight's slate (a 30 h look-ahead; combos exist ~2 days before the game)
 POLL_S = 3.0
@@ -70,7 +71,7 @@ def pick_sample(rows: list, k: int) -> list:
 def nightly_remaining(ledger: Path, day: str) -> int:
     used = 0
     if ledger.exists():
-        for line in ledger.read_text().splitlines():
+        for line in iter_lines(ledger):                  # W140.4 (GG-2034): streamed; the ledger only grows, one row held at a time
             try:
                 r = json.loads(line)
             except ValueError:

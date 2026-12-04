@@ -67,7 +67,7 @@ def override_path() -> Path:
 
 def read_override() -> dict[str, str]:
     try:
-        text = override_path().read_text()
+        text = override_path().read_text()  # ledger-read-ok: the git-ignored deploy override: a few KEY=value lines
     except OSError:
         return {}
     out: dict[str, str] = {}

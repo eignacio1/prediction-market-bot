@@ -168,7 +168,7 @@ class PlayerLayer:
 
 
 def sha256_file(p: Path) -> str:
-    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
 
 
 def write_frozen(art: dict, models_dir: Path) -> str:
@@ -182,11 +182,11 @@ def write_frozen(art: dict, models_dir: Path) -> str:
 def load_frozen(models_dir: Path) -> PlayerLayer:
     """Load models/nfl_player_layer_v1.json, refusing if its bytes do not match the committed sha256."""
     p = Path(models_dir) / f"{MODEL_ID}.json"
-    want = (Path(models_dir) / f"{MODEL_ID}.sha256").read_text().split()[0]
+    want = (Path(models_dir) / f"{MODEL_ID}.sha256").read_text().split()[0]  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
     got = sha256_file(p)
     if got != want:
         raise RuntimeError(f"{MODEL_ID} artifact hash mismatch: {got} != {want}")
-    return PlayerLayer(json.loads(p.read_text()), got)
+    return PlayerLayer(json.loads(p.read_text()), got)  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
 
 
 # ---------------------------------------------------------------- runtime roster (latest rates per player)

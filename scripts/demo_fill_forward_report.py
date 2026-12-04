@@ -682,7 +682,7 @@ def switches_active(env_path: Path = ENV_FILE) -> bool:
         return False
     ov = {}
     try:
-        for l in _override_for(env_path).read_text().splitlines():
+        for l in _override_for(env_path).read_text().splitlines():  # ledger-read-ok: env file of KEY=value lines (a few hundred bytes)
             if "=" in l and not l.lstrip().startswith("#"):
                 k, v = l.split("=", 1)
                 ov[k.strip()] = v.strip()
@@ -690,7 +690,7 @@ def switches_active(env_path: Path = ENV_FILE) -> bool:
         pass
     return any(l.split("=", 1)[0].strip() in SWITCH_KEYS and not l.lstrip().startswith("#")
                and ov.get(l.split("=", 1)[0].strip(), "x") != "off"
-               for l in env_path.read_text().splitlines() if "=" in l)
+               for l in env_path.read_text().splitlines() if "=" in l)  # ledger-read-ok: env file of KEY=value lines (a few hundred bytes)
 
 
 def turn_off(trips: list[dict], now: datetime, env_path: Path = ENV_FILE, log: Optional[Callable[[dict], None]] = None) -> bool:
@@ -744,7 +744,7 @@ def print_cached(path: Path) -> int:
 def _assign_params(env_path: Path) -> Optional[tuple[str, float]]:
     kv: dict[str, str] = {}
     try:
-        for line in env_path.read_text().splitlines():
+        for line in env_path.read_text().splitlines():  # ledger-read-ok: env file of KEY=value lines (a few hundred bytes)
             k, sep, v = line.partition("=")
             if sep and not k.strip().startswith("#"):
                 kv[k.strip()] = v.strip().strip("\"'")

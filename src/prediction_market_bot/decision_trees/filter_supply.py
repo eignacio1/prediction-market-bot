@@ -63,7 +63,7 @@ def nba_table(path: Optional[str] = None) -> dict:
     p = path or os.path.join(DATA_DIR, "nba_team_percentiles.json")
     if p not in _NBA:
         with open(p) as fh:
-            _NBA[p] = json.load(fh)
+            _NBA[p] = json.load(fh)  # ledger-read-ok: repo-tracked file, 4-200 kB, cached per process
     return _NBA[p]
 
 
@@ -97,7 +97,7 @@ def nba_depth_profiles(path: Optional[str] = None) -> dict:
     p = path or os.path.join(DATA_DIR, "nba_depth_profiles.json")
     if p not in _DEPTH_PROF:
         with open(p) as fh:
-            _DEPTH_PROF[p] = json.load(fh)
+            _DEPTH_PROF[p] = json.load(fh)  # ledger-read-ok: repo-tracked file, 4-200 kB, cached per process
     return _DEPTH_PROF[p]
 
 

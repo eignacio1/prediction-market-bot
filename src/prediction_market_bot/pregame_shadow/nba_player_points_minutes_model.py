@@ -21,7 +21,7 @@ class NBAPlayerPointsMinutesModel:
 
     @classmethod
     def load(cls, path: str | Path) -> "NBAPlayerPointsMinutesModel":
-        return cls(json.loads(Path(path).read_text()))
+        return cls(json.loads(Path(path).read_text()))  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
 
     def mean_points(self, feats: dict[str, float]) -> float:
         m = self.a["mean_model"]

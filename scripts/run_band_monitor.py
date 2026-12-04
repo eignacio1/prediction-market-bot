@@ -116,6 +116,7 @@ import ab_harness as abh                     # noqa: E402  metrics (EV/bet, $/st
 _SRC = Path(__file__).resolve().parent.parent / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
+from prediction_market_bot.io_jsonl import iter_lines  # noqa: E402  W140.4 (GG-2034): the resolved ledger is streamed, not read whole
 from prediction_market_bot.logic_epoch import (  # noqa: E402
     CURRENT_LOGIC_EPOCH,
     is_clean_for_band,
@@ -196,7 +197,7 @@ def load_t4_ledger(path: Path) -> list[dict]:
     recs: list[dict] = []
     if not path.exists():
         return recs
-    for line in path.read_text().splitlines():
+    for line in iter_lines(path):
         line = line.strip()
         if not line:
             continue

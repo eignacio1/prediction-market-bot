@@ -146,7 +146,7 @@ def _cand_ev(version: str, depth_on: bool):
 
     path = lm.map_path(version)
     with open(path, "rb") as fh:
-        sha = hashlib.sha256(fh.read()).hexdigest()
+        sha = hashlib.sha256(fh.read()).hexdigest()  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
     ev = Evidence(ride=ride.load(), leaf_map=lm.LeafMap.load(path), depth_on=depth_on,
                   prop_splits=lm.default_prop_splits() if version == "nba_props" else None)
     return ev, os.path.basename(path), sha
@@ -232,7 +232,7 @@ def _pot_table():
 
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), _POT_TABLE)
     with open(path, "rb") as fh:
-        sha = hashlib.sha256(fh.read()).hexdigest()
+        sha = hashlib.sha256(fh.read()).hexdigest()  # ledger-read-ok: frozen model / map / table committed to git (4-200 kB), changes only through a PR
     return longshot.load(path), _POT_TABLE, sha
 
 
