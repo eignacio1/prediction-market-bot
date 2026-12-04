@@ -334,3 +334,13 @@ def test_name_resolution_hyphen_dropped_and_v_initial_not_a_suffix():
     assert idx.display_for("PHI", "V. Edgecombe") == "VJ Edgecombe"
     assert idx.display_for("MEM", "OlivierMaxence Prosper") == "Olivier-Maxence Prosper"
     assert AP.norm_name("Gary Trent Jr.") == "gary trent" and AP.norm_name("Larry Nance III") == "larry nance"
+
+
+def test_players_append_fills_a_game_the_scoreboard_holds_only_as_scheduled(tmp_path):
+    raw = tmp_path / "nba"
+    N.save_season({"season": 2027, "dates": {}, "games": {"555": {"game_id": "555", "start_time_utc": "2026-12-03T00:30:00.000Z", "season": 2027, "season_type": 2,
+                   "state": "STATUS_SCHEDULED", "completed": False, "neutral_site": False, "home": "LAL", "away": "BOS", "home_score": None, "away_score": None}}}, raw)
+    c, _ = client(tmp_path, routes_ok())
+    rep = AP.run_sync(NOW, season=2027, raw=raw, client=c, cache_root=tmp_path / "cache", since=date(2026, 12, 2))
+    assert rep["players"]["added"] == ["apisports:900"]
+    assert N.load_season(2027, raw)["games"]["555"]["completed"] is False        # the ESPN record is not rewritten

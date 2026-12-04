@@ -452,7 +452,9 @@ def append_players(season: int, cache: Mapping[str, Any], root: Path = N.RAW_DIR
     shadow joins on; a synthetic record marked ``source``). Existing games untouched."""
     from prediction_market_bot.c1_signal_ingestion import nba_player_ingest as P
     store, sb = P.load_players(season, root), N.load_season(season, root)
-    have = {(et_date(g["start_time_utc"]), g["home"], g["away"]) for g in sb["games"].values()}
+    # "have" = a game the players store already holds rows for. A scoreboard entry that never completed (ESPN blocked since 12-02, so
+    # those games sit as scheduled) is not a stored game.
+    have = {(et_date(g["start_time_utc"]), g["home"], g["away"]) for gid, g in sb["games"].items() if gid in store["games"]}
     idx = index_from_players(store)
     added = []
     for rec in sorted(cache["games"].values(), key=lambda r: r["start_utc"]):
@@ -507,11 +509,15 @@ def _have_box(box_path: Path) -> set:
 
 
 def _have_players(season: int, raw: Path) -> set:
-    return {(et_date(g["start_time_utc"]), g["home"], g["away"]) for g in N.load_season(season, raw)["games"].values() if g.get("completed")}
+    from prediction_market_bot.c1_signal_ingestion import nba_player_ingest as P
+    sb, store = N.load_season(season, raw)["games"], P.load_players(season, raw)["games"]
+    return {(et_date(g["start_time_utc"]), g["home"], g["away"]) for gid, g in sb.items() if gid in store}
 
 
 def players_missing_since(season: int, raw: Path, default_from: date) -> date:
-    ds = [date.fromisoformat(et_date(g["start_time_utc"])) for g in N.load_season(season, raw)["games"].values() if g.get("completed")]
+    from prediction_market_bot.c1_signal_ingestion import nba_player_ingest as P
+    sb, store = N.load_season(season, raw)["games"], P.load_players(season, raw)["games"]
+    ds = [date.fromisoformat(et_date(g["start_time_utc"])) for gid, g in sb.items() if gid in store]
     return max(default_from, max(ds) - timedelta(days=1)) if ds else default_from
 
 
