@@ -1331,3 +1331,6 @@
 | 2026-11-19T05:00:04Z | W119.1 | CLOSED — merge confirmed, HEAD (9eed293) is ancestor of origin/main — NHL store on box, goalie+special-teams splits, NHL router v2 (all no bet), D6 NHL 6->6; PR #530 merged ea75451 |
 | 2026-11-19T05:16:56Z | W120.4 | CLOSED — W120.4: Strategy/Architecture overviews rewritten to DOCTRINE; PRs 477/458 closed; dashboard wording + CLAUDE.md fixed. (commit `0a3d7d1`) |
 | 2026-11-24T05:54:42Z | W125.1 | CLOSED — merge confirmed, HEAD (30a48ca) is ancestor of origin/main — placement fill model read, rules switch OFF, GG-2008 registered |
+| 2026-12-03T01:06:10Z | W137.2 | MERGED: NO — branch `w120-2-candidate-arms` awaiting merge — W137.2: d6_read now reads NBA props engine rows (EXP047), layer 1 for 9 props cells; no model/order change; uncommitted. (commit `21d0262`) |
+| 2026-12-04T01:00:12Z | W139.2 | MERGED: NO — branch `w120-2-candidate-arms` awaiting merge — W139.2 answered GG-2022: export dropped held-out game counts on unscored leaves; fixed export, arms byte-identical, frozen map untouched. (commit `a3ccec1`) |
+| 2026-12-04T17:13:17Z | W142.5 | MERGED: NO — branch `w120-2-candidate-arms` awaiting merge — W142.5: D6 layer 5 now counts held-out net per arm after costs (theoretical), never games logged; 23 -> 17 cells on frozen map. (commit `7f98144`) |
