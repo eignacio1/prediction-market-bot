@@ -1534,3 +1534,4 @@
 | 2026-12-04T07:08:45Z | W141.3 | W141.3 D5(b) NBA: rest/travel/density split S6 in nba_depth.py, kept:false. PURPOSE: DEPTH D5(b) NBA applied count |
 | 2026-12-04T07:08:51Z | W141.5 | W141.5 placement decision brief. PURPOSE: EXECUTION E1/E2 + PROOF: operator decision brief, read-only |
 | 2026-12-04T07:08:56Z | B-149 | W141.6 box root cause: convert recurring whole-log readers off baseline/allowlist. PURPOSE: PLUMBING - recurring readers 61 -> N, per-hour box minima |
+| 2026-12-04T07:09:04Z | B-152,GG-2010,GG-2022 | W141.2 D6/PROOF: leaf map v2 shadow challenger beside frozen v1, prereg first. PURPOSE: DEPTH D6 layers 4-5 + PROOF P1/P3 |
