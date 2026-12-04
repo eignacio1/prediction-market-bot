@@ -67,3 +67,40 @@ def test_hourly_min_names_its_top_process_and_cli_prints_it(tmp_path, capsys, mo
     assert R.main([]) == 0
     out = capsys.readouterr().out
     assert "12-02 17: 30 MB at 17:01  demo_fill_forward_report.py 560 MB" in out and "MIN MemAvailable 30 MB" in out
+
+
+def test_w139_3_process_name_names_dash_m_modules_and_keeps_script_names():
+    n = S.process_name
+    py = "/opt/prediction-market-bot/venv/bin/python"
+    assert n([py, "-m", "prediction_market_bot.nba_engine.live_v3", "--raw", "x"]) == "prediction_market_bot.nba_engine.live_v3"
+    assert n([py, "-W", "ignore", "-m", "pkg.mod"]) == "pkg.mod" and n([py, "-mpkg.mod"]) == "pkg.mod"
+    assert n([py, "-m", "pkg.mod", "--out", "r.py"]) == "pkg.mod"  # a later .py belongs to the module's own arguments
+    # unchanged cases: script arguments, non-python commands, empty cmdline
+    assert n([py, "scripts/run_x.py", "--a"]) == "run_x.py" and n([py, "-u", "/a/b/run_y.py"]) == "run_y.py"
+    assert n(["/usr/sbin/sshd", "-D"]) == "sshd" and n([py]) == "python" and n([], "kworker") == "kworker"
+    assert n([py, "-c", "import x"]) == "python_-c"
+    assert " " not in n([py, "-m", "a b"]) and len(n([py, "-m", "m" * 80])) == 40
+
+
+def test_w139_3_top_process_reads_fake_proc(tmp_path):
+    for pid, rss, cmd in ((101, 90, ["/v/python", "scripts/small.py"]), (102, 300, ["/v/python", "-m", "pkg.big"])):
+        d = tmp_path / str(pid)
+        d.mkdir()
+        (d / "status").write_text("Name:\tpython\nVmRSS:\t%d kB\n" % (rss * 1024))
+        (d / "cmdline").write_bytes("\0".join(cmd).encode() + b"\0")
+        (d / "comm").write_text("python\n")
+    (tmp_path / "self").mkdir()
+    assert S.top_process(tmp_path) == (300.0, "pkg.big")
+    assert S.top_processes(tmp_path) == [(300.0, "pkg.big"), (90.0, "small.py")] and S.top_processes(tmp_path, 1) == [(300.0, "pkg.big")]
+
+
+def test_w139_3_second_process_is_optional_and_old_lines_still_parse():
+    now = datetime(2026, 12, 4, 1, 2, 3, tzinfo=timezone.utc)
+    mem = {"MemAvailable": 100.0, "SwapFree": 200.0}
+    new = S.line(now, mem, "1.0", (300.0, "pkg.big"), (90.0, "small.py"))
+    old = S.line(now, mem, "1.0", (300.0, "pkg.big"))
+    assert old.split() == new.split()[:6] and len(new.split()) == 8 and len(old.split()) == 6
+    rn, ro = R.parse(new + "\n")[0], R.parse(old + "\n")[0]
+    assert (rn["top"], rn["top_mb"], rn["top2"], rn["top2_mb"]) == ("pkg.big", 300.0, "small.py", 90.0) and ro["top2"] is None and ro["avail"] == 100
+    out = R.summarize(R.parse(new + "\n" + old + "\n"))
+    assert out["n"] == 2 and out["min"]["top"] == "pkg.big"

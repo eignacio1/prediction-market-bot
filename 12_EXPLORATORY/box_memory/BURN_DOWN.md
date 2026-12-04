@@ -1,6 +1,6 @@
 # Whole-log reader burn-down (W138.5, GG-2014, ADR-0079)
 
-**Last reviewed:** 2026-12-03. Allowlist: `tests/ledger_read_allowlist.txt` 103 lines / 101 entries -> 82 lines / 80 entries (155 -> 130 reads).
+**Last reviewed:** 2026-12-04 (W139.3 section added at the end). Allowlist: `tests/ledger_read_allowlist.txt` 103 lines / 101 entries -> 82 lines / 80 entries (155 -> 130 reads).
 Method: allowlist x `RUNTIME_REGISTRY.toml` (key + command, because the registry truncates long commands) x a static import closure from each
 live or paused cron entry, plus the `pmbot-web-dashboard` and `t4-mlb` services and the daily healthcheck. "Recurring" = reachable from one of those.
 Closure is static: a dynamic import or a `-m` module outside the registry key would be missed (not verified).
@@ -40,3 +40,50 @@ One-offs (installers' `readback`, repairs, preflight, one-time analyses) stay on
 
 ## Not done
 - No box read: nothing here was run on the box; memory effect on the real ledgers is **not measured**. The tracemalloc test shows an 8 MB fixture peaks >20x lower.
+
+
+---
+
+## W139.3 (2026-12-04): what the hourly minima name, and what was fixed
+Source: `mem_sample_read` stem `20261204T0048Z_w139_3_mem_sample_read` (box, ran 00:56Z; 4,332 samples, 12-01 00:45Z -> 12-04 00:56Z). `--since` is fixed at 12-01 in the box
+task, so the rows below are that output filtered to hours after 12-03 05:12Z. Floor 250 MB. Hours not listed were at or above it.
+
+| UTC hour | Min MB | Top process (RSS) | Label |
+|---|---|---|---|
+| 12-03 13 (13:50) | 188 | `calibration_engine.py` 365 MB | **named** (also 12-01 13Z 409 MB, 12-02 13Z 311 MB: the daily 13:49 cron, three days running) |
+| 12-03 16 (16:54) | 159 | `python` 385 MB | cron match, below |
+| 12-03 17 (17:14) | 158 | `python` 375 MB | cron match |
+| 12-03 18 (18:25) | 58 | `python` 276 MB | cron match |
+| 12-03 19 (19:04) | 105 | `python` 398 MB | cron match |
+| 12-03 20 (20:54) | 86 | `python` 491 MB | cron match |
+| 12-03 21 (21:44) | 127 | `python` 289 MB | cron match |
+| 12-03 23 (23:43) | 50 | `python` 459 MB | cron match |
+| 12-04 00 (00:23) | 156 | `python` 304 MB | cron match |
+
+**"python" is a match to `deploy/cron.conf`, not a reading.** A job started as `python scripts/x.py` is already named `x.py`, so an unnamed `python` is a `-m` job (or `-c`). Every
+one of the eight minutes falls 0-3 min after a start of the NBA engine crons in game hours (16-23, 0-4Z): L663 `nba_engine.live` + `live_v2` (`:2,:12,...`), L666 `nba_engine.live_v3`
+(`:3,:13,...`); the 23:43 and 00:23 minutes are also within 6 min of L670 `nba_engine.catchup`. The three share `/tmp/nba_engine_live.lock`, so they do not overlap each other, only the other jobs of those minutes.
+Which of the four it was is **not known** until the `-m` naming (below) is on the box and read. The same unnamed `python` also fills 12-01 02Z/16-18Z/23Z and 12-02 17Z -> 12-03 04Z.
+
+**Fixed (all with old-vs-new on fixtures; nothing run on the box):**
+- `scripts/mem_sample.py`: `python -m pkg.mod` is logged as `pkg.mod`, `-c` as `python_-c`; the second-largest process is logged too (optional 7th/8th fields; the reader still takes the first six, and prints `+ name MB` when present), so a minute with two heavy jobs can be named next time.
+- `nba_engine/live.py`, `live_v2.py`, `live_v3.py` (three processes every 10 min in game hours): the price archive (all series, ~100 MB per day on the box, `disk_read` 11-24) was loaded for two days as a list of dicts, the first day's list still held while the second built.
+  Now two streamed passes (`live.pending_quotes`): events, then the quote of each event still to log. Parquet reads project the columns used (`load_history`, `abbr_id_map`). `live_v3`'s injury-snapshot log is streamed (it was read whole twice per run).
+- `pregame_shadow/calibration_engine.py` (daily 13:49Z): each cell's ledger (47-90 MB) was loaded as dicts to take a row count and two timestamps; now one streamed pass (`ledger_summary`). NHL joins keep only the ledger rows a settled row joins to.
+
+| Fixture | Old peak RSS | New peak RSS | Output |
+|---|---|---|---|
+| `live.run`, 2 archive days of 110 MB, 300k NBA-series rows each, wide parquet store | 1,179 MB | 127 MB (the pandas baseline) | rows.jsonl, status.json, coverage.jsonl byte-identical (small fixture: 12 rows, ties, post-cutoff rows, torn lines) |
+| `calibration_engine.run`, 5 cells x 76 MB ledgers | 750 MB | 147 MB | result JSON byte-identical |
+
+**What the fixtures do not say:** the box's real share of NBA-series rows in the day file, and the real width of the `team_box` store, are unknown, so the real saving is unknown. Peak RSS on the fixture includes ~127 MB of
+pandas that no change here removes. The settled-rows list in `calibration_engine` and the injury-snapshot dicts in `live_v3` are still held whole.
+
+**Blind spot in the detector (GG-2034):** `tests/test_no_whole_file_ledger_reads.py` finds reads of a path literal or a module constant. `calibration_engine._jsonl(p)` and `live.read_archive(day, dir)` take the path as a parameter,
+so neither was on the allowlist and neither was counted in the 30 -> 16 of W138.5. Allowlist entries pruned by this block: **0** (no entry was for a reader fixed here). The `load_manifest` entry stays (a manifest per cell, small).
+
+## What is left (W139.3)
+- Hours 12-02 17Z -> 12-03 04Z and 12-03 16Z -> 12-04 00Z stay unexplained until a read after the deploy names the `-m` job.
+- `capacity_read.py` 574 MB (12-03 01:18Z, min 42 MB): a box task run by hand, before the 05:12Z window; not fixed here.
+- Other recurring processes that were the top process at a minimum above the floor (06:15Z `demo_fill_markout_collector.py` 253 MB min): not touched.
+- No stagger prepared: the sampler logged one process per minute, so no pair of overlapping heavy jobs can be named from the data. The second-process field is how the next read names one.

@@ -38,10 +38,36 @@ ARCHIVE_DIR = Path("exp_output/PRICE_ARCHIVE")
 SERIES = ("KXNBAGAME", "KXNBASPREAD", "KXNBATOTAL", "KXNBATEAMTOTAL")
 
 
+SCHEDULE_COLS = ("game_id", "season", "season_type", "game_date", "home_team_abbreviation", "away_team_abbreviation")
+ESPN_COLS = ("date", "home_abbreviation", "away_abbreviation")
+TEAM_BOX_COLS = ("game_id", "team_id", "side", "points", "minutes", "field_goals_attempted", "free_throws_attempted", "rebounds_offensive", "turnovers")
+ABBR_COLS = ("home_team_id", "home_team_abbreviation", "away_team_id", "away_team_abbreviation")
+
+
+def _present(path, cols) -> list:
+    """The wanted columns that this parquet file has, in the wanted order (a column the file lacks is left out, so a later use fails as it
+    did before: a missing optional shot column is skipped by team_game_table, a missing required one is a KeyError there)."""
+    import pyarrow.parquet as pq
+    have = set(pq.read_schema(path).names)
+    return [c for c in dict.fromkeys(cols) if c in have]   # dict.fromkeys: field_goals_attempted is in both lists; a duplicate column breaks the frame
+
+
+def abbr_id_map(raw: str) -> dict:
+    """team abbreviation -> team id from the schedule store; the 4 columns it uses, not the whole table (same dict as before)."""
+    sched = pd.concat([pd.read_parquet(f, columns=list(ABBR_COLS)) for f in sorted(glob.glob(f"{raw}/schedule/*.parquet"))], ignore_index=True)
+    out = {}
+    for side in ("home", "away"):
+        for _, r in sched.drop_duplicates(f"{side}_team_id").iterrows():
+            out[r[f"{side}_team_abbreviation"]] = r[f"{side}_team_id"]
+    return out
+
+
 def load_history(raw: str) -> pd.DataFrame:
     """Team-game table from a rebuilt event store (``<raw>/schedule|espn_schedule|team_box``)."""
-    rd = lambda n: pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(f"{raw}/{n}/*.parquet"))], ignore_index=True)
-    sch, esp, tb = rd("schedule"), rd("espn_schedule"), rd("team_box")
+    # W139.3 (GG-2030): read only the columns tip_table / team_game_table use. The output table is the same frame; the unused columns of the
+    # season-long box store were being held for nothing, three times every ten minutes (live, live_v2, live_v3 each load the history).
+    rd = lambda n, cols: pd.concat([pd.read_parquet(f, columns=_present(f, cols)) for f in sorted(glob.glob(f"{raw}/{n}/*.parquet"))], ignore_index=True)
+    sch, esp, tb = rd("schedule", SCHEDULE_COLS), rd("espn_schedule", ESPN_COLS), rd("team_box", TEAM_BOX_COLS + tuple(F.SHOT_COLS))
     tg = F.team_game_table(sch, tb, P.tip_table(sch, esp))
     return tg[tg["season_type"] == "regular-season"].reset_index(drop=True)   # 93.3 scored regular season only
 
@@ -96,8 +122,9 @@ def engine_p(s: E.GameSample, parsed: dict) -> Optional[float]:
     return None
 
 
-def read_archive(day: str, archive_dir: Path = ARCHIVE_DIR) -> list:
-    out = []
+def iter_archive(day: str, archive_dir: Path = ARCHIVE_DIR):
+    """Rows of one day's price archive for the four NBA series, one at a time (W139.3: the day is ~100 MB of JSON; as a list of dicts it
+    was several hundred MB, held twice while the second day built)."""
     for f in glob_files(str(archive_dir / f"prices_{day}.jsonl")):
         with open_jsonl(f) as fh:
             for line in fh:
@@ -106,21 +133,64 @@ def read_archive(day: str, archive_dir: Path = ARCHIVE_DIR) -> list:
                 except ValueError:
                     continue
                 if r.get("series_ticker") in SERIES:
-                    out.append(r)
-    return out
+                    yield r
 
 
-def quote_at(rows: list, cutoff: datetime) -> dict:
+def read_archive(day: str, archive_dir: Path = ARCHIVE_DIR) -> list:
+    return list(iter_archive(day, archive_dir))
+
+
+def _fold_quote(best: dict, r: dict, cutoff: datetime) -> None:
+    """One step of quote_at: keep, per ticker, the latest row at or before ``cutoff`` and not older than MAX_QUOTE_AGE (first wins a tie)."""
+    ts = parse_ts(r["run_ts"])
+    if ts > cutoff or cutoff - ts > MAX_QUOTE_AGE:
+        return
+    cur = best.get(r["ticker"])
+    if cur is None or ts > cur[0]:
+        best[r["ticker"]] = (ts, r)
+
+
+def quote_at(rows, cutoff: datetime) -> dict:
     """ticker -> latest archive row at or before ``cutoff`` and not older than MAX_QUOTE_AGE."""
     best = {}
     for r in rows:
-        ts = parse_ts(r["run_ts"])
-        if ts > cutoff or cutoff - ts > MAX_QUOTE_AGE:
-            continue
-        cur = best.get(r["ticker"])
-        if cur is None or ts > cur[0]:
-            best[r["ticker"]] = (ts, r)
+        _fold_quote(best, r, cutoff)
     return {t: v[1] for t, v in best.items()}
+
+
+def pending_quotes(days: list, archive_dir: Path, parse, done: set, tips: dict, now: datetime, seen: dict) -> list:
+    """What the three runners' per-day block did, without holding the day's rows (W139.3, GG-2030).
+
+    Before: ``arch`` = every NBA row of the two days as one list, ``by_event`` from a pass over it, then for each event still to log a
+    ``quote_at`` over a filtered copy. Now: one streamed pass builds ``by_event``; the events to log are chosen exactly as before (same order,
+    same skips); a second streamed pass folds the quote of each of them. Returns [(event, parsed, tip, quote_by_ticker)] in by_event order
+    and records every event in ``seen`` as before. The quote of an event is quote_at over the rows of its own tickets, in archive order."""
+    by_event: dict = {}
+    for d in days:
+        for r in iter_archive(d, archive_dir):
+            p = parse(r["ticker"])
+            if p:
+                by_event.setdefault(p["event_ticker"], {})[r["ticker"]] = p
+    chosen = []
+    for ev, parsed in by_event.items():
+        seen.setdefault(ev, next(iter(parsed.values())))
+        if ev in done:
+            continue
+        p0 = next(iter(parsed.values()))
+        tip = tips.get((p0["game_date"], p0["home"], p0["away"]))
+        if tip is None or now < tip - LEAD or now >= tip:
+            continue
+        chosen.append((ev, parsed, tip))
+    best = {ev: {} for ev, _, _ in chosen}
+    owner = {t: ev for ev, parsed, _ in chosen for t in parsed}
+    cutoff = {ev: tip - LEAD for ev, _, tip in chosen}
+    if chosen:
+        for d in days:
+            for r in iter_archive(d, archive_dir):
+                ev = owner.get(r["ticker"])
+                if ev is not None:
+                    _fold_quote(best[ev], r, cutoff[ev])
+    return [(ev, parsed, tip, {t: v[1] for t, v in best[ev].items() if t in parsed}) for ev, parsed, tip in chosen]
 
 
 def tip_index(espn_schedule: pd.DataFrame) -> dict:
@@ -224,11 +294,7 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
     tg = pd.concat([hist, current_tg[current_tg["season_type"] == "regular-season"]], ignore_index=True)
     cal = calibrate(hist)
     pid = frozen_params_hash(cal)
-    abbr_id = {}
-    sched = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(f"{raw}/schedule/*.parquet"))], ignore_index=True)
-    for side in ("home", "away"):
-        for _, r in sched.drop_duplicates(f"{side}_team_id").iterrows():
-            abbr_id[r[f"{side}_team_abbreviation"]] = r[f"{side}_team_id"]
+    abbr_id = abbr_id_map(raw)
     tips = tip_index(espn_schedule)
     out_dir.mkdir(parents=True, exist_ok=True)
     f_out = out_dir / "rows.jsonl"
@@ -237,22 +303,7 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
         done = {json.loads(l)["event_ticker"] for l in iter_lines(f_out) if l.strip()}   # W138.5: streamed, not read whole
     logged, skipped, seen = 0, [], {}
     for day in sorted({(now + timedelta(days=d)).strftime("%Y-%m-%d") for d in (0, 1)}):
-        arch = read_archive(day, archive_dir) + read_archive((now - timedelta(days=1)).strftime("%Y-%m-%d"), archive_dir)
-        by_event = {}
-        for r in arch:
-            p = parse_market_ticker(r["ticker"])
-            if p:
-                by_event.setdefault(p["event_ticker"], {})[r["ticker"]] = p
-        for ev, parsed in by_event.items():
-            seen.setdefault(ev, next(iter(parsed.values())))
-            if ev in done:
-                continue
-            p0 = next(iter(parsed.values()))
-            tip = tips.get((p0["game_date"], p0["home"], p0["away"]))
-            if tip is None or now < tip - LEAD or now >= tip:
-                continue
-            q = quote_at([r for r in arch if r["ticker"] in parsed], tip - LEAD)
-            q = {t: v for t, v in q.items() if t in parsed}
+        for ev, parsed, tip, q in pending_quotes([day, (now - timedelta(days=1)).strftime("%Y-%m-%d")], archive_dir, parse_market_ticker, done, tips, now, seen):
             if not q:
                 skipped.append((ev, "no_quote_at_tip_minus_60"))
                 continue

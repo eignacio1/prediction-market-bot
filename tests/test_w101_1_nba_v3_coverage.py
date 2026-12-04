@@ -21,11 +21,11 @@ def _patch(monkeypatch, tmp_path):
     monkeypatch.setattr(L3, "build_model", lambda art: (None, None))
     monkeypatch.setattr(L, "load_history", lambda raw: pd.DataFrame(columns=["season_type"]))
     monkeypatch.setattr(L3.glob, "glob", lambda pat: ["x"])
-    monkeypatch.setattr(L3.pd, "read_parquet", lambda f: pd.DataFrame(dict(home_team_id=[1], away_team_id=[2], home_team_abbreviation=["BOS"], away_team_abbreviation=["NYK"])))
+    monkeypatch.setattr(L3.pd, "read_parquet", lambda f, **k: pd.DataFrame(dict(home_team_id=[1], away_team_id=[2], home_team_abbreviation=["BOS"], away_team_abbreviation=["NYK"])))
     monkeypatch.setattr(L, "tip_index", lambda s: tips)
-    monkeypatch.setattr(L, "read_archive", lambda day, d: [dict(ticker=t) for t in TICK])
+    # W139.3: the archive is streamed (iter_archive) and the quote folded by the real rule; quotes sit 35 min before NOW, inside the lead
+    monkeypatch.setattr(L, "iter_archive", lambda day, d: iter([dict(ticker=t, run_ts=(NOW - timedelta(minutes=35)).isoformat()) for t in TICK]))
     monkeypatch.setattr(L3, "parse_market_ticker", lambda t: TICK[t])
-    monkeypatch.setattr(L, "quote_at", lambda rows, at: {r["ticker"]: dict(yes_mid=0.5) for r in rows})
     monkeypatch.setattr(L3, "price_event_rows", lambda q, parsed, *a, **k: [dict(ticker=t, event_ticker=parsed[t]["event_ticker"]) for t in q])
     monkeypatch.setattr(L3, "append_snapshot", lambda *a, **k: False)
 

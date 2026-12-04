@@ -26,7 +26,8 @@ def parse(text: str) -> list[dict]:
             continue
         try:
             rows.append({"ts": datetime.strptime(p[0], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc), "avail": float(p[1]),
-                         "swap": float(p[2]), "load": float(p[3]), "top_mb": float(p[4]), "top": p[5]})
+                         "swap": float(p[2]), "load": float(p[3]), "top_mb": float(p[4]), "top": p[5],
+                         "top2_mb": float(p[6]) if len(p) >= 8 else None, "top2": p[7] if len(p) >= 8 else None})   # W139.3: optional 2nd process
         except ValueError:
             continue
     return rows
@@ -73,8 +74,9 @@ def main(argv=None) -> int:
     print("min per UTC hour: " + " ".join("%s:%.0f" % (h, v) for h, v in sorted(s["hours"].items())))
     print("top process at each UTC hourly minimum (hour: min MB at HH:MM, top process RSS MB):")
     for h, r in sorted(s["hour_rows"].items()):
-        print("  %s: %.0f MB at %s  %s %.0f MB%s" % (h, r["avail"], r["ts"].strftime("%H:%M"), r["top"], r["top_mb"],
-                                                  "  <floor" if r["avail"] < a.floor else ""))
+        print("  %s: %.0f MB at %s  %s %.0f MB%s%s" % (h, r["avail"], r["ts"].strftime("%H:%M"), r["top"], r["top_mb"],
+                                                    ("  + %s %.0f MB" % (r["top2"], r["top2_mb"])) if r.get("top2") else "",
+                                                    "  <floor" if r["avail"] < a.floor else ""))
     print("MEMORY %s (floor %.0f MB; also needs 0 OOM kills from box_memory_read)" % ("GREEN" if s["green"] else "NOT GREEN", a.floor))
     return 0
 

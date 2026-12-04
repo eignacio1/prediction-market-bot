@@ -5296,6 +5296,8 @@ enumerated here (flagged, not verified).
 - **Other scripts under the 250 MB floor, each its own fix:** `capacity_read.py` 574 MB (12-03 01:18Z, min 42 MB); `calibration_engine.py` 409 MB (12-01 13:53Z, min 157 MB) and 311 MB (12-02 13:53Z, min 192 MB); `run_evidence_weekly.py` 627 MB (12-01 10:57Z, pre W137.4 fix); `demo_fill_forward_report.py` 670 MB (12-01 11:29Z, pre-fix).
 - 12-03 04Z minimum 373 MB at 04:00 predates the deploy; no post-deploy slate hour exists yet.
 
+**W139.3 update (2026-12-04):** read `20261204T0048Z_w139_3_mem_sample_read`: after 12-03 05:12Z the hourly minima under 250 MB are 12-03 13Z (`calibration_engine.py` 365 MB), 16-21Z and 23Z and 12-04 00Z (unnamed `python` 276-491 MB). Fixed on fixtures, not yet on the box: `mem_sample.py` names `-m` modules and logs the second process; `calibration_engine.py` streams its ledgers (fixture peak 750 -> 147 MB); `nba_engine` live / live_v2 / live_v3 stream the price archive and project parquet columns (fixture 1,179 -> 127 MB), outputs byte-identical. The `python` hours are matched to the NBA engine crons in `deploy/cron.conf` (a match, not a reading). Stays OPEN: a read after the deploy must show every hour at or above 250 MB with the `-m` job named. See `12_EXPLORATORY/box_memory/BURN_DOWN.md`.
+
 ### GG-2031 — The router never sees about a quarter of the slate: 48 of 202 NBA games, 39 of 198 NHL, 14 of 58 NFL per family (W138.1)
 **Status:** OPEN · **Severity:** MEDIUM
 
@@ -5310,3 +5312,11 @@ W138.1, 2026-12-03, from the Q1 sweep (`daily_breaker`, `MAX_DAILY_LOSS_PCT` in 
 **Status:** OPEN · **Severity:** HIGH
 
 W138.3c, 2026-12-03. `site.api.espn.com` scoreboard and summary return 403 from the box for any user agent (`cdn.nba.com` too). `run_nba_engine_props_shadow.refresh` therefore writes `tips.json` = `{}`, so the NBA combo shadow logs `rows 0, games 0` hourly and the props shadows skip every market as `no_kickoff` (`written: {}`); box scores stopped refreshing. This is what holds the SURFACE BUDGET RED (silent arm "NBA combo pot-of-gold shadow", 25.5 h at the 05:08Z read) and blocked `evidence_weekly_install`. The refresh also re-requests every date since 2026-10-20 on each hourly run (~45 scoreboard calls) from three crons; unconfirmed as the trigger. Probe: `site.web.api.espn.com` answers 200 with the same scoreboard / summary schema. **Proposed fix (not applied: the auto-mode classifier twice refused the edit):** `_get` tries the second host after the first fails (`ESPN_HOSTS`), with three tests; and fetch only dates from today-3 instead of the whole season. Needs the operator to allow that edit. Related: GG-163 (earlier ESPN block on the box).
+
+### GG-2034 — The whole-file-read detector cannot see a reader whose path is a parameter (W139.3)
+
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-04 · W139.3
+**What:** `tests/test_no_whole_file_ledger_reads.py` flags reads of a path literal or a module constant under `exp_output/` and similar. A helper that takes the path as an argument (`calibration_engine._jsonl(p)`: `p.read_text().splitlines()`; `nba_engine.live.read_archive(day, dir)`: a list of every row; `live_v3.read_snapshots`) is invisible to it, so the W138.5 count of recurring readers (30 -> 16) missed them. Two of them were top process at hourly memory minima under the floor (GG-2030).
+**Fix:** extend the detector to flag `read_text().splitlines()` / `.read_text().split("\n")` and list-building loops over an opened ledger inside any function in `src/` or `scripts/` that is reachable from a registry entry, or add a fixture-peak test per recurring job. Then re-count.
+
