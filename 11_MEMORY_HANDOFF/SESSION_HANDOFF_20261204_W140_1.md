@@ -24,6 +24,7 @@ nflverse injuries via `nfl_event_store.http_get/source_url`; games/kickoff from 
 
 ## In-play pricer (item 3)
 Registry live (approval DECISION_LOG:3755). Scoreboard failure -> row `recency BLIND`, `live_games null`, error text kept; state untouched. `--health` prints BLIND; `healthcheck.sh` WARNs on it (one case line, outside the 140.1 file list). **No permitted scoreboard source: filed in ACTIVE_QUEUE "Needs your decision".** Nothing uninstalled.
+**Silent-arms probe added** (CI required a classification once the entry went live): `nfl_inplay_shadow` in `silent_arms.py` + `state_of_the_bot.py`, excluding `pass_log.jsonl` (written every pass, would mask a dead pricer). **Expect it to read SILENT for the next NFL game while the scoreboard 403s: that is true, not a regression, and it can keep the SURFACE BUDGET red until the operator picks a source.**
 
 ## Tests
 New/rewritten: `test_apply_resolved_nfl_game_markets`, `test_w140_1_nfl_resolution_proof`, `test_w66_3_nfl_injury_snapshot`, additions to `test_nfl_inplay_shadow`. Full local suite: 6778 passed, 44 skipped (Python 3.9; `test_silent_arms_coverage.py` ignored, needs `tomllib`; CI covers it).

@@ -41,7 +41,7 @@ PY = [sys.executable]
 ARM_SPORT = {
     "mlb_shadow": "MLB", "t1_mlb": "MLB", "t4_mlb": "MLB",
     "nfl_shadow": "NFL", "nfl_qb_challenger": "NFL", "nfl_passyds_snap": "NFL",
-    "nhl_shadow": "NHL", "nhl_inplay_shadow": "NHL",
+    "nhl_shadow": "NHL", "nhl_inplay_shadow": "NHL", "nfl_inplay_shadow": "NFL",
     "nba_engine_v1": "NBA", "nba_engine_v2": "NBA", "nba_engine_v3": "NBA", "nba_preseason_shadow": "NBA", "nba_shadow": "NBA",
     "nba_player_points_shadow": "NBA", "nba_player_points_minutes_shadow": "NBA", "nba_props_exp047": "NBA",
     "nba_props_exp047_c1": "NBA", "nba_props_exp047_c2": "NBA", "nba_props_exp047_s": "NBA", "nba_combo_shadow": "NBA", "combo_rfq_demo": "NBA",
@@ -67,6 +67,7 @@ ARM_GLOBS = {
     "nba_combo_shadow": ["exp_output/COMBO_SHADOW/*.jsonl"],
     "combo_rfq_demo": ["exp_output/COMBO_RFQ_DEMO/*.jsonl"],
     "nhl_inplay_shadow": ["data/shadow/nhl_inplay/*.jsonl"],
+    "nfl_inplay_shadow": ["data/shadow/nfl_inplay/*.jsonl"],
     "ride_board": ["logs/ride_board/decisions.jsonl"],
 }
 TS_KEYS = ("ts_utc", "ts", "timestamp", "logged_at")
