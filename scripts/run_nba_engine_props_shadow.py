@@ -114,6 +114,11 @@ def refresh(store: Path, tips_path: Path, now: datetime) -> None:
     atomic_write_text(tips_path.with_name("tips_static.json"), json.dumps(sorted(filled)))
     print(f"refresh: espn_ok={espn_ok} espn_calls={espn_calls} tips_espn={n_espn} tips_static={len(filled)} "
           f"box_games={len(box)} (box scores {'current' if espn_ok else 'STALE: ESPN blocked, no permitted source'})", flush=True)
+    # W141.7 / GG-2036: PM_NBA_BOX_SOURCE=apisports appends the games ESPN did not supply (API-NBA, free plan, budgeted; append-only,
+    # source + retrieved_utc on each). Default espn: nothing here runs.
+    from prediction_market_bot.c1_signal_ingestion import nba_apisports as AP
+    if AP.source_selected():
+        print(f"apisports_box: {AP.run_sync(now, box_path=store, cache_root=store.parent.parent / 'nba_apisports')}", flush=True)
 
 
 class Tips(dict):

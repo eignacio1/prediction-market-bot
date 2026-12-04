@@ -17,6 +17,7 @@ CONVERTED = [
     "c1_signal_ingestion/validators.py",
     "c1_signal_ingestion/nba_ingest.py",
     "c1_signal_ingestion/nba_player_ingest.py",
+    "c1_signal_ingestion/nba_apisports.py",
     "c1_signal_ingestion/nba_injury_reports.py",
     "c1_signal_ingestion/nhl_ingest.py",
     "pregame_shadow/calibration_engine.py",
