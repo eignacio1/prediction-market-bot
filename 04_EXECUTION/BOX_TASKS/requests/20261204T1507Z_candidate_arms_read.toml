@@ -1,0 +1,2 @@
+task = "candidate_arms_read"
+note = "W141.2: does leaf_challenger_w141 appear on box shadow rows, arm NO_BET, sha c9817e45"
