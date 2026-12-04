@@ -103,7 +103,7 @@ def refresh(store: Path, tips_path: Path, now: datetime) -> None:
         tips[k] = static[k]
     store.parent.mkdir(parents=True, exist_ok=True)
     # W139.1: atomic (tmp + fsync + replace). Three crons write these files and the :39 run re-reads box.json for each challenger; a
-    # plain write_text let a reader see a truncated file (JSONDecodeError at ~char 1.8M) and killed C2, S and PAM5 (GG-2034).
+    # plain write_text let a reader see a truncated file (JSONDecodeError at ~char 1.8M) and killed C2, S and PAM5 (GG-2035).
     atomic_write_text(store, json.dumps(box))
     atomic_write_text(tips_path, json.dumps(tips))
     atomic_write_text(tips_path.with_name("tips_static.json"), json.dumps(sorted(filled)))
@@ -174,7 +174,7 @@ def main(argv=None) -> int:
         refresh(store, tips_path, now)
     if not store.exists():
         raise SystemExit(f"no box-score store at {store} -- run without --no-refresh once")
-    raw_box = json.loads(store.read_text())      # read ONCE per run: every challenger below prices from this same parse (GG-2034)
+    raw_box = json.loads(store.read_text())      # read ONCE per run: every challenger below prices from this same parse (GG-2035)
     games, pl = F.parse_box(raw_box)
     fc = F.NBAEngineProps(games, pl, load_tips(tips_path))
     ledger_dir = Path(a.ledger_dir)
@@ -271,7 +271,7 @@ def main(argv=None) -> int:
               f"lookups={dict(pit_counts)}")
     failures = []
     for name, fn in (("C1", _run_c1), ("C2", _run_c2), ("S", _run_s), ("PAM5", _run_pam5)):
-        try:        # W139.1 / GG-2034: one challenger raising must not silence the ones after it (C2 took S and PAM5 down with it)
+        try:        # W139.1 / GG-2035: one challenger raising must not silence the ones after it (C2 took S and PAM5 down with it)
             fn()
         except Exception:  # noqa: BLE001
             failures.append(name)
