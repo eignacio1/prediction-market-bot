@@ -38,6 +38,15 @@ class ArmSpec:
     # A game is only "expected to have a row" once it has been under way this long. GG-1440 (W95.3): T4 writes from first
     # pitch, the schedule holds the :00/:30-rounded start, so the first row trails it by 8-16 min every night. 0 = no grace.
     start_grace_h: float = 0.0
+    # W142.4 / GG-2042: schedule-following modes. A once-a-day job cannot be judged by "games started in the last N hours":
+    # for most of the day its last scheduled run is older than N. per_run = (lo_h, hi_h): the job is judged per SCHEDULED RUN
+    # (from deploy/cron*): it is silent only when the latest run that should have finished (run_grace_h ago) served games
+    # tipping lo_h..hi_h after it started, and wrote nothing since it started.
+    per_run: Optional[tuple] = None
+    run_grace_h: float = 1.0
+    # run_gated: a job that only runs in certain hours (in-play pollers) cannot have served a game that started before its
+    # first run of the day: a game counts only if a scheduled run fell between its start and now.
+    run_gated: bool = False
 
 
 @dataclass
@@ -47,6 +56,7 @@ class ArmInput:
     last_row_ts: Optional[datetime]         # newest row the arm wrote (tz-aware UTC); None = none found
     note: str = ""                          # why a source was unreadable
     row_times: Optional[list] = None        # every recent row ts (tz-aware UTC); only T1-only arms need it
+    runs: Optional[list] = None             # W142.4: scheduled run instants (UTC) from deploy/cron*, last ~72h up to now; None = unreadable
 
 
 SPECS = {
@@ -129,16 +139,106 @@ SPECS = {
                                 "W130.5: paused and not installed on the box today; judged once exp_output/COMBO_SHADOW exists, so the probe "
                                 "is armed the moment the cron goes live"),
     "combo_rfq_demo": ArmSpec("combo_rfq_demo", "NBA combo RFQ demo execution (W130.3)", 12, 1,
-                              "W130.5: paused and not installed; once-a-day demo RFQ run. Judged once exp_output/COMBO_RFQ_DEMO exists; "
-                              "a day with games and no ledger row is a dead run. Same cadence caveat as the combo shadow"),
+                              "W130.5: once-a-day demo RFQ run (18:17Z, deploy/cron.nba_combo_shadow). Judged once exp_output/COMBO_RFQ_DEMO exists. "
+                              "W142.4 / GG-2042: judged PER SCHEDULED RUN, not by a 12h window (a 12h window read SILENT from ~07:30Z to 18:17Z "
+                              "every day and refused two installs): silent only when the latest run due (1h grace) should have served games "
+                              "tipping 0.5-30h after it (the script's own to-tip window) and wrote no row since it started",
+                              per_run=(0.5, 30.0)),
     "nhl_inplay_shadow": ArmSpec("nhl_inplay_shadow", "NHL in-play shadow pricer (W129.7)", 3, 0,
                                  "W130.5: paused and not installed; polls every 2 min while a game is live, so a game started 3h ago with no "
-                                 "row is dead. Judged once data/shadow/nhl_inplay exists"),
+                                 "row is dead. Judged once data/shadow/nhl_inplay exists. W142.4: run_gated, the poller only runs 17-06Z, so a game "
+                                 "that started before its first run of the day is not a miss", run_gated=True),
     "nfl_inplay_shadow": ArmSpec("nfl_inplay_shadow", "NFL in-play shadow pricer (W130.1, probe added W140.1)", 3, 0,
                                  "installed 2026-11-26; polls every 2 min while a game is live, so an NFL game started 3h ago with no market "
                                  "row is dead. pass_log.jsonl is EXCLUDED: it is written every pass (IDLE / BLIND included), so it proves "
-                                 "the cron ran, not that a game was priced. Expected to read SILENT while the ESPN scoreboard 403s the box (GG-2037)"),
+                                 "the cron ran, not that a game was priced. Expected to read SILENT while the ESPN scoreboard 403s the box (GG-2037). "
+                                 "W142.4: run_gated, the poller only runs 17-06Z, so a game that started before its first run of the day is not a miss",
+                                 run_gated=True),
 }
+
+
+# W142.4 / GG-2042: which deploy/cron* line(s) carry each probe's job: (tokens, exclude). tests/test_silent_arm_windows.py pins every
+# probe to either a binding here or a stated reason it has none, and fails when a window is shorter than the longest wait between
+# the job's scheduled runs (that shape reads SILENT on a healthy job). None = the job has no cron line of its own.
+CRON_BINDING: dict = {
+    "mlb_shadow": (("run_mlb_pregame_shadow.py",), ()),
+    "nfl_shadow": (("run_pregame_shadow.py",), ()),
+    "nfl_qb_challenger": (("run_nfl_qb_challenger_shadow.py",), ()),
+    "nfl_v3_challenger": None,       # a stage inside the nfl_shadow T1 line (--bands T1); no cron line of its own
+    "nfl_passyds_snap": (("passyds_prekickoff_snapshot.py",), ()),
+    "nhl_shadow": (("run_nhl_shadow_staked.py",), ()),
+    "nba_preseason_shadow": (("run_nba_pregame_shadow.py --preseason",), ()),
+    "nba_shadow": (("run_nba_pregame_shadow.py",), ("--preseason",)),
+    "nba_player_points_shadow": (("run_nba_player_points_shadow.py",), ("--preseason", "_settle")),
+    "nba_player_points_minutes_shadow": (("run_nba_player_points_shadow.py",), ("--preseason", "_settle")),
+    "nba_engine_v1": (("nba_engine.live",), ("nba_engine.live_v3",)),
+    "nba_engine_v2": (("nba_engine.live",), ("nba_engine.live_v3",)),
+    "nba_engine_v3": (("nba_engine.live_v3",), ()),
+    "t1_mlb": (("run_mlb_paper_trade.py", "run_mlb_pregame.py"), ()),
+    "t4_mlb": None,                  # systemd t4-mlb.timer / service, not a cron line
+    "nba_props_exp047": (("run_nba_engine_props_shadow.py",), ()),
+    "nba_props_exp047_c1": (("run_nba_engine_props_shadow.py",), ()),
+    "nba_props_exp047_c2": (("run_nba_engine_props_shadow.py",), ()),
+    "nba_props_exp047_s": (("run_nba_engine_props_shadow.py",), ()),
+    "nba_props_exp047_pam5": (("run_nba_engine_props_shadow.py",), ()),
+    "ride_board": (("run_ride_board.py",), ()),
+    "arm_orders": (("run_ride_board.py",), ()),
+    "nba_combo_shadow": (("nba_combo_shadow.py",), ()),
+    "combo_rfq_demo": (("combo_rfq_demo.py",), ()),
+    "nhl_inplay_shadow": (("nhl_inplay_shadow.py",), ()),
+    "nfl_inplay_shadow": (("run_nfl_inplay_shadow.py",), ()),
+}
+
+
+def _cron_lines(repo: Path, key: str) -> Optional[list]:
+    from prediction_market_bot.pregame_shadow import cron_schedule as cs
+    b = CRON_BINDING.get(key)
+    if not b:
+        return None
+    tokens, exclude = b
+    return [x for t in tokens for x in cs.job_lines(repo, t, exclude)]
+
+
+def scheduled_runs(repo: Path, key: str, now: datetime, hours: float = 72.0) -> Optional[list]:
+    """Scheduled run instants (UTC) of the probe's job in the last ``hours`` up to ``now``. None = no cron line / unparsable line
+    (the probe reports 'cannot check', never a guess)."""
+    from prediction_market_bot.pregame_shadow import cron_schedule as cs
+    lines = _cron_lines(Path(repo), key)
+    if not lines or any(cs.parse_line(ln) is None for _, ln in lines):
+        return None
+    return cs.runs_between(lines, _aware(now) - timedelta(hours=hours), _aware(now))
+
+
+def window_sweep(repo: Path) -> list:
+    """One row per probe: its window vs the longest wait between its job's scheduled runs. ``verdict``:
+    ok (window covers the longest gap) | per_run / run_gated (judged by schedule, window is informational) |
+    FALSE_ALARM_RISK (window shorter than the longest gap: reads SILENT on a healthy job) | no_cron_line | unparsable."""
+    from prediction_market_bot.pregame_shadow import cron_schedule as cs
+    out = []
+    for key, spec in SPECS.items():
+        lines = _cron_lines(Path(repo), key)
+        row = {"key": key, "window_h": spec.window_h, "lead_h": spec.lead_h, "max_gap_h": None, "verdict": "", "cron_lines": 0}
+        if key in CRON_BINDING and CRON_BINDING[key] is None:
+            row["verdict"] = "no_cron_line"
+        elif not lines:
+            row["verdict"] = "no_cron_line"
+        else:
+            row["cron_lines"] = len(lines)
+            if any(cs.parse_line(ln) is None for _, ln in lines):
+                row["verdict"] = "unparsable"
+            else:
+                gap = cs.max_gap_hours(lines)
+                row["max_gap_h"] = gap
+                if spec.per_run is not None:
+                    row["verdict"] = "per_run"
+                elif spec.run_gated:
+                    row["verdict"] = "run_gated"
+                elif gap is not None and gap > spec.window_h + spec.lead_h:
+                    row["verdict"] = "FALSE_ALARM_RISK"
+                else:
+                    row["verdict"] = "ok"
+        out.append(row)
+    return out
 
 
 def _aware(t: datetime) -> datetime:
@@ -164,10 +264,18 @@ def evaluate_arm(inp: ArmInput, now: datetime) -> dict:
     if inp.game_starts is None:
         return {**base, "status": "unknown", "games_in_window": None, "hours_silent": None,
                 "text": f"{s.name}: cannot check ({inp.note or 'schedule source unreadable'})"}
+    last = _aware(inp.last_row_ts) if inp.last_row_ts else None
+    if s.per_run is not None:
+        return _evaluate_per_run(inp, last, now)
     win_start = now - timedelta(hours=s.window_h)
     games = [g for g in (_aware(x) for x in inp.game_starts)
              if win_start <= g <= now - timedelta(hours=s.start_grace_h)]
-    last = _aware(inp.last_row_ts) if inp.last_row_ts else None
+    if s.run_gated and games:
+        if inp.runs is None:
+            return {**base, "status": "unknown", "games_in_window": None, "hours_silent": None,
+                    "text": f"{s.name}: cannot check (cron schedule unreadable)"}
+        runs = [_aware(r) for r in inp.runs]
+        games = [g for g in games if any(g <= r <= now for r in runs)]
     if s.t1_window_h is not None and games:
         return _evaluate_t1_only(inp, games, last, now)
     wrote = last is not None and last >= win_start - timedelta(hours=s.lead_h)
@@ -186,6 +294,38 @@ def evaluate_arm(inp: ArmInput, now: datetime) -> dict:
             "last_row": last.isoformat() if last else None,
             "text": f"{s.name} is SILENT: {len(games)} game(s) started in the last {s.window_h:g}h but {since} "
                     f"(last row {last_txt})"}
+
+
+def _evaluate_per_run(inp: ArmInput, last: Optional[datetime], now: datetime) -> dict:
+    """W142.4: judge a once-a-day (or sparse) job per scheduled run. Silent only when a run that should be finished wrote nothing."""
+    s = inp.spec
+    lo_h, hi_h = s.per_run
+    base = {"key": s.key, "name": s.name, "window_h": s.window_h}
+    if inp.runs is None:
+        if not inp.game_starts:      # nothing on the schedule (paused / not installed): nothing to judge, so nothing to be unsure of
+            return {**base, "status": "idle", "games_in_window": 0, "hours_silent": None,
+                    "text": f"{s.name}: no games on the schedule, nothing expected"}
+        return {**base, "status": "unknown", "games_in_window": None, "hours_silent": None,
+                "text": f"{s.name}: cannot check (cron schedule unreadable)"}
+    due = [r for r in (_aware(x) for x in inp.runs) if r <= now - timedelta(hours=s.run_grace_h)]
+    last_txt = last.strftime("%Y-%m-%d %H:%MZ") if last else "none found"
+    if not due:
+        return {**base, "status": "idle", "games_in_window": 0, "hours_silent": None, "last_row": last.isoformat() if last else None,
+                "text": f"{s.name}: no scheduled run has come due yet, nothing expected"}
+    run = max(due)
+    games = [g for g in (_aware(x) for x in inp.game_starts)
+             if run + timedelta(hours=lo_h) <= g <= run + timedelta(hours=hi_h)]
+    run_txt = run.strftime("%Y-%m-%d %H:%MZ")
+    if not games:
+        return {**base, "status": "idle", "games_in_window": 0, "hours_silent": None, "last_row": last.isoformat() if last else None,
+                "text": f"{s.name}: the {run_txt} run had no games tipping {lo_h:g}-{hi_h:g}h after it, nothing expected"}
+    if last is not None and last >= run:
+        return {**base, "status": "ok", "games_in_window": len(games), "hours_silent": None, "last_row": last.isoformat(),
+                "text": f"{s.name}: the {run_txt} run served {len(games)} game(s) and wrote rows"}
+    hrs = round((now - last).total_seconds() / 3600, 1) if last else None
+    return {**base, "status": "silent", "games_in_window": len(games), "hours_silent": hrs,
+            "last_row": last.isoformat() if last else None,
+            "text": f"{s.name} is SILENT: the {run_txt} run should have served {len(games)} game(s) and wrote nothing (last row {last_txt})"}
 
 
 def _evaluate_t1_only(inp: ArmInput, games: list, last: Optional[datetime], now: datetime) -> dict:
@@ -487,7 +627,13 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
             rows = row_times_fn() if row_times_fn else None
         except Exception:
             rows = None
-        return ArmInput(spec, starts, last, err, rows)
+        runs = None
+        if spec.per_run is not None or spec.run_gated:
+            try:
+                runs = scheduled_runs(repo, key, now)
+            except Exception:
+                runs = None
+        return ArmInput(spec, starts, last, err, rows, runs=runs)
 
     def mlb_starts_fn():
         if mlb_err:
