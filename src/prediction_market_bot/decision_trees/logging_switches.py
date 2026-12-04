@@ -23,7 +23,7 @@ def load_logging_switches(path: Optional[Path] = None, environ: Optional[Mutable
     env = os.environ if environ is None else environ
     set_: dict = {}
     try:
-        text = Path(path or DEFAULT_PATH).read_text()
+        text = Path(path or DEFAULT_PATH).read_text()  # ledger-read-ok: deploy/demo_fill.env, a ~40-line config file, not a ledger
     except OSError:
         return set_
     for ln in text.splitlines():
