@@ -430,3 +430,8 @@ move no pillar are drift, flagged unprompted. The window flagged nothing; the op
 yourself pls"). **Pattern:** STRATEGY, the same as W74 / W77: incidents set the wave and the vision waits.
 **Rule:** at most one plumbing block per wave unless a live arm is down. Every block names the pillar measure it moves, and the wave
 header counts pillar blocks vs plumbing. Fewer than three pillar blocks in a four-block wave needs a written reason in the wave header.
+
+### W82 — 2026-12-03 21:40 PT · W140.3 session (Sonnet) · unscoped `git stash` in a worktree
+**What:** ran `git stash` (unscoped) to clear a dirty tree before a check; CLAUDE.md Step 0 forbids it. `refs/stash` is shared across worktrees.
+**Impact:** none — popped at once; the stash held only this session's two files; the older stash was untouched.
+**Rule:** never stash; commit path-scoped or leave the tree dirty. Also: the session claim failed (GG-419) because a cherry-picked commit was already on HEAD; claim before committing, or from a clean main worktree.

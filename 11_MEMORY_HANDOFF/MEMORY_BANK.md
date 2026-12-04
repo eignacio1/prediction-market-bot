@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-04T02:05:00Z (W139.1 — W139.1: NBA tip times restored from a vendored schedule without touching ESPN's block; ESPN / cdn consumers inventoried on the box; C2 / S / PAM5 cause found (truncated box.json) and fixed; GG-2035..2041.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W139_1.md` for full session detail.
+**Last reviewed:** 2026-12-04T05:50:00Z (W140.3 — W140.3 answered GG-2022 (export dropped held-out games on 146 of 251 leaves), fix + --out flag, V2 brief; arms byte-identical, frozen map untouched.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W140_3.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.

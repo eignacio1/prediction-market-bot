@@ -3,7 +3,9 @@
 <!-- session-meta
 task_id: W140.3
 tier: MICRO
-commit: see branch
+timestamp: 2026-12-04T05:50:00Z
+commit: 1933a59
+plan_deliverable_moved: no
 one_line_summary: W140.3 answered GG-2022 (export dropped held-out games on 146 of 251 leaves), fix + --out flag, V2 brief; arms byte-identical, frozen map untouched.
 gg_touched: GG-2022, GG-2010
 vision_pillar: DEPTH
@@ -19,4 +21,5 @@ surface_delta: 0
 - **What-if D6:** 19 -> 21 (NBA 7->8, NHL 7->8). Layer 5 is a game count in code, not a net; two cells would wire on NO_BET / unscored leaves. Operator question.
 - **Brief:** `12_EXPLORATORY/leaf_map_export/V2_BRIEF.md`. Findings: v2 map cannot be read by `d6_layers` (no `thin`/`fit`/`test`); moneyline thin leaves have empty `fit`, so stumps stay None even with coverage.
 - **Not verified:** box D6 not re-run; box free memory / process count for the memory cost; why thin leaves carry no fit; GG-2022 left OPEN (closes when the fix merges and the box reads 21).
-- **Window error (self):** ran an unscoped `git stash` in my own worktree, popped it at once (only my two files were in it). Logged here.
+- **Window error (self):** ran an unscoped `git stash` in my own worktree, popped it at once (only my two files were in it). Logged as W82 in WINDOW_ERROR_LOG.
+- **Merged:** PR #677 (`1933a59`). Resume: `cat 12_EXPLORATORY/leaf_map_export/V2_BRIEF.md`.

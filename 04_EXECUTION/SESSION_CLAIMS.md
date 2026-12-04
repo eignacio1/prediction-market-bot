@@ -1522,3 +1522,4 @@
 | 2026-12-04T02:09:49Z | W139.1 | CLOSED — merge confirmed, HEAD (144ed30) is ancestor of origin/main — NBA tips from vendored schedule, C2/S/PAM5 box.json race fixed, GG-2035..2041; box rows after 02:39Z not yet verified |
 | 2026-12-04T02:49:10Z | TBD | W140.1 NFL resolution onto Kalshi result + injury PIT stamp + in-play BLIND row. PURPOSE: data integrity (GG-166 class), B4 |
 | 2026-12-04T02:50:33Z | GG-2036, GG-2040, GG-2041, B-155 | W140.2 NBA box scores from a permitted source + schedule refresh + PAM5 silent probe. PURPOSE: BREADTH B4 + input integrity of props engine (GG-2036/2040/2041) |
+| 2026-12-04T05:44:06Z | W140.3 | CLOSED — W140.3 answered GG-2022 (export dropped held-out games on 146 of 251 leaves), fix + --out flag, V2 brief; arms byte-identical, frozen map untouched. (commit `1933a59`) |
