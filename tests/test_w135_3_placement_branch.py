@@ -92,14 +92,18 @@ class FakeClient:
         return SimpleNamespace(ok=True, order_id="oid-1", error=None)
 
 
-def _row():
+def _row(event="EV1"):
+    return {**_row_base(), "event_ticker": event}
+
+
+def _row_base():
     return {"run_id": "r1", "market_ticker": "T1", "event_ticker": "EV1", "sport": "NBA", "market_type": "x", "band": "T1",
             "mid": 0.52, "yes_bid": 0.50, "yes_ask": 0.54, "p_yes": 0.95, "horizon_hours_to_start": 3,
             "router": {"branch": "MODEL_FADE", "arm": "MODEL_FADE", "side": "yes", "leaf_id": "L1", "tier": "T2-6h",
                        "filters_fired": ["rest"], "reason": "leaf_arm:MODEL_FADE"}}
 
 
-def _run(tmp_path, monkeypatch, sw):
+def _run(tmp_path, monkeypatch, sw, event="EV1"):
     tmp_path.mkdir(parents=True, exist_ok=True)
     cancels = []
     monkeypatch.setattr(ao.pol, "switch_value", lambda n: sw.get(n))
@@ -113,7 +117,7 @@ def _run(tmp_path, monkeypatch, sw):
     monkeypatch.setattr(ao, "feed_exposure_gate", lambda p=None: None)
     monkeypatch.setattr(ao, "size_for", lambda arm, cell, ctx: 1.0)
     cl = FakeClient()
-    res = ao.act(_row(), cl, log=tmp_path / "o.jsonl")
+    res = ao.act(_row(event), cl, log=tmp_path / "o.jsonl")
     return res, cl.calls, cancels
 
 
@@ -136,11 +140,20 @@ def test_flag_off_orders_identical_to_unset_and_to_on_without_look(tmp_path, mon
         assert len(k) == 1 and len(k[0][0]) == 5 and k[0][0][4] is None  # lifetime untouched: schedule_cancel gets None
 
 
+def _branch_game_event():
+    for i in range(50):
+        e = f"KXNBATOTAL-26DEC10G{i:02d}"
+        if pb.ab_arm(e) == pb.AB_BRANCH:
+            return e
+
+
 def test_flag_on_with_look_crosses_and_uses_20s(tmp_path, monkeypatch):
     look = tmp_path / "LOOK_1.md"
     look.write_text("x")
     monkeypatch.setattr(pb.v2, "LOOK_RECORD", look)
     monkeypatch.setattr(pb, "is_on", lambda v, p=look: str(v).strip().lower() == "on" and look.exists())
-    res, calls, cancels = _run(tmp_path / "d", monkeypatch, {"ARM_ORDERS": "on", pb.SWITCH_ENV: "on"})
+    ev = _branch_game_event()
+    res, calls, cancels = _run(tmp_path / "d", monkeypatch, {"ARM_ORDERS": "on", pb.SWITCH_ENV: "on", pb.T_SWITCH_ENV: "2020-01-01T00:00:00Z"},
+                               event=ev)
     assert calls[0]["mid_price"] == 0.54 and res["placement"] == "branch_cross"
     assert res["placement_branch"]["option"] == "cross" and cancels[0][0][4] == 20
