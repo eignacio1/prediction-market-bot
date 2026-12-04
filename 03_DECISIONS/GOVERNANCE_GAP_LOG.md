@@ -5383,6 +5383,13 @@ W141.1, 2026-12-04. `filter_supply.default_supply()` passes `pam_inputs` (NHL on
 W141.1, 2026-12-04. Every other routing writer's cron line runs `export $(grep -sv '^#' deploy/demo_fill.env | xargs)` (NHL, NBA game, NBA player points); `deploy/cron.nba_engine_props_shadow` does not, and it routes through `pregame_shadow.runner` like the others. When `nba_engine_props_shadow_install` is approved, its rows will carry no PAM / archive leaves however the three lines are set. The cron is PAUSED today, so nothing is lost yet. Fix at install time: the same `export $(grep ...)` prefix, or an explicit `PM_*` pair on its line, with a registry note. Closes when the installed cron line carries the switches or the registry says why not.
 
 
+**W142.2 fix (2026-12-04, GG-2046 / GG-2047 stay OPEN until merged and measured on the box):** `decision_trees/nba_pam_inputs.py` builds the NBA expected rotation (last 10 games before tip, 4 h finished cutoff, current-season `players_<season>.json`) for PAM ids and archive names, wired through `default_supply()`, loaded only with the flags on. Replay of 40 real stored games (280 rows, local): 268 rows carry only known leaves; the 12 others are `pam_player_x_opp@player` (player not in the PAM records). Peak RSS local 28 -> 59 MB. EXPECTED rotations, not confirmed lineups. Not yet measured on the box. GG-2047: `run_nba_engine_props_shadow` now calls `load_logging_switches()` (only the three `PM_*` keys; the cron line is unchanged); the registry note is still owed at `nba_engine_props_shadow_install`.
+
+### GG-2048 — `ArchiveSplits` read every `arch_def_overall` leaf as `unknown`: the vendored table's `overall` rows are scraped a day before the other categories (W142.2)
+**Status:** OPEN · **Severity:** MEDIUM
+
+W142.2, 2026-12-04. `archive_splits.ArchiveSplits` keyed a snapshot as (asof, source_date) in one unit. The vendored 2025-26 file has `overall` at source_date 2026-10-28 and `2pt/3pt/gt15/lt10/lt6` at 10-29, so `table_as_of` returned the 10-29 snapshot and no player had `overall`: 0 of 580 players, so three of the six archive filters were `unknown` on every row whatever the provider supplied. Existing tests used one source date and could not see it. Fix (in the W142.2 PR): snapshot per `asof`, rows filtered by `source_date <= D` per row, which is the PREREG's own wording; test `test_overall_survives_a_one_day_scrape_gap_between_categories`. No flag-on row existed, so no logged leaf changes. Closes when merged and a box flag-on row carries a known `arch_def_overall` leaf.
+
 ### GG-2042 — NBA combo RFQ demo execution (W130.3) silent since 12-03 18:29Z, while the combo shadow writes (SW-10 GREEN read #2)
 
 **Status:** OPEN · **Severity:** LOW (probe artifact)

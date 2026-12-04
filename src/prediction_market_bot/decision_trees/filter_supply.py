@@ -382,13 +382,23 @@ _DEFAULT: Optional[FilterSupply] = None
 
 
 def _default_pam_inputs(row: dict) -> Optional[dict]:
-    """W138.2: the NHL PAM provider (None for every other sport). Imported on first call, which only happens under PM_PAM_SPLITS."""
+    """W138.2 / W142.2: the PAM roster provider by sport: NHL goalies + danger mix, NBA rotation ids (None for every other sport).
+    Imported on first call, which only happens under PM_PAM_SPLITS."""
+    if str(row.get("sport", "")).upper() == "NBA":
+        from prediction_market_bot.decision_trees.nba_pam_inputs import nba_pam_inputs
+        return nba_pam_inputs(row)
     from prediction_market_bot.decision_trees.pam_inputs import pam_inputs
     return pam_inputs(row)
+
+
+def _default_archive_inputs(row: dict) -> Optional[dict]:
+    """W142.2: the NBA rotation by name for the archive defense tiers (None for every other sport). Only reached under PM_ARCHIVE_SPLITS."""
+    from prediction_market_bot.decision_trees.nba_pam_inputs import nba_archive_inputs
+    return nba_archive_inputs(row)
 
 
 def default_supply() -> FilterSupply:
     global _DEFAULT
     if _DEFAULT is None:
-        _DEFAULT = FilterSupply(pam_inputs=_default_pam_inputs)
+        _DEFAULT = FilterSupply(pam_inputs=_default_pam_inputs, archive_inputs=_default_archive_inputs)
     return _DEFAULT

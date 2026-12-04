@@ -84,17 +84,31 @@ class ArchiveSplits:
     """Point-in-time index over vendored defense-dashboard rows (any number of seasons)."""
 
     def __init__(self, rows: Iterable[Mapping]):
-        # (season_key, name) -> {cat: row}; season_key = (asof, source_date)
+        # asof -> source_date -> name -> {cat: row}. W142.2 (GG-2048): the snapshot used to be keyed (asof, source_date) as one unit, but the
+        # vendored 2025-26 file carries its `overall` rows at source_date 10-28 and every other category at 10-29: two "snapshots", the later
+        # one without `overall`, so every arch_def_overall leaf read unknown. The PREREG rule is per ROW (asof < D and source_date <= D).
         self._by: dict = {}
         for r in rows:
-            self._by.setdefault((r["asof"], r["source_date"]), {}).setdefault(norm_name(r["player"]), {})[r["cat"]] = r
-        self._keys = sorted(self._by)
+            self._by.setdefault(r["asof"], {}).setdefault(r["source_date"], {}).setdefault(norm_name(r["player"]), {})[r["cat"]] = r
+        self._cache: dict = {}
 
     def table_as_of(self, as_of) -> Optional[dict]:
-        """The most recent snapshot with asof < D and source_date <= D, else None (no peeking at a later scrape)."""
+        """name -> {cat: row} from the most recent season with asof < D that has any row with source_date <= D (that season's rows
+        with source_date <= D only), else None. No peeking at a later scrape, and no falling back to an older season once a newer qualifies."""
         d = _day(as_of)
-        ok = [k for k in self._keys if dt.date.fromisoformat(k[0]) < d and dt.date.fromisoformat(k[1]) <= d]
-        return self._by[ok[-1]] if ok else None
+        for asof in sorted((a for a in self._by if dt.date.fromisoformat(a) < d), reverse=True):
+            cut = max((sd for sd in self._by[asof] if dt.date.fromisoformat(sd) <= d), default=None)
+            if cut is None:
+                continue
+            if (asof, cut) not in self._cache:
+                tbl: dict = {}
+                for sd in sorted(self._by[asof]):
+                    if sd <= cut:
+                        for name, cats in self._by[asof][sd].items():
+                            tbl.setdefault(name, {}).update(cats)
+                self._cache[(asof, cut)] = tbl
+            return self._cache[(asof, cut)]
+        return None
 
     def lineup_value(self, lineup, cat: str, as_of) -> Optional[float]:
         """Minutes-weighted mean shrunk DIFF% of ``lineup`` ((name, minutes) pairs or bare names), or None below coverage."""

@@ -456,3 +456,8 @@ as SILENT, and the window reported to the operator that it "has stopped" and blo
 probe's 12 h window. GG-2042 itself said its causes were unverified. **Pattern:** VERIFICATION, the same as W72 / W82. **Rule:** a
 SILENT reading is checked against the job's schedule before it's reported or used to hold an install. GREEN reads are scheduled after the
 day's last once-a-day writer.
+
+### W85 — 2026-12-04 09:50 PT · W142.2 session (Sonnet) · `git stash` / `git stash pop` in a shared repo popped another session's stash
+**What:** ran `git stash` then `git stash pop` in the W142.2 worktree to compare test results without my changes. Stashes are shared by every worktree; another session pushed one on top in between, so my pop applied THEIRS (85 NFL matchup-book files + 4 edits) into my worktree and dropped it from the list. CLAUDE.md Step 0 already forbids unscoped stash.
+**Impact:** none lost. Rebuilt the stash from the applied state (`git stash create` + `store`, 89 files, now `stash@{0}` labelled RESTORED by W142.2), removed their files from my worktree with path-scoped commands, restored my files from my own stash commit. Their worktree was without its changes for ~10 min. **Pattern:** GUARDRAIL, ignoring a written rule.
+**Rule:** never `git stash` in this repo; to compare against HEAD, use `git worktree add` or `git show HEAD:path`.
