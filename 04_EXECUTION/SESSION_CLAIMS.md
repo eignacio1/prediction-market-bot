@@ -1513,3 +1513,4 @@
 | 2026-12-03T05:12:27Z | W138.5 | CLOSED — merge confirmed, HEAD (0c570c9) is ancestor of origin/main — W138.5: 20 recurring whole-log readers stream; recurring 30 -> 16; allowlist 101 -> 80 entries; merged (#670) with CI red on a pre-existing W138.3 test, on operator say-so |
 | 2026-12-04T00:48:12Z | GG-2033 | W139.1 ESPN/cdn.nba.com 403 inventory, static NBA schedule fallback, C2/S cause. PURPOSE: BREADTH B1/B4 + input integrity |
 | 2026-12-04T00:48:14Z | B-153 | W139.4 botanical tree on /visual. PURPOSE: PLUMBING (dashboards) - tree_data() + SVG tree, every registered cell appears once |
+| 2026-12-04T01:21:29Z | B-149, GG-2014, GG-2030 | W139.3 box memory: mem_sample names -m modules; hourly minima under 250 MB after 12-03 05:12Z get their process fixed. PURPOSE: PLUMBING (GG-2014/GG-2030, B-149): box GREEN read gates five installs |
