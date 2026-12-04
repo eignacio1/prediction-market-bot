@@ -1,0 +1,2 @@
+task = "candidate_arms_read"
+note = "W141.2 re-read after challenger arm fix b013252"
