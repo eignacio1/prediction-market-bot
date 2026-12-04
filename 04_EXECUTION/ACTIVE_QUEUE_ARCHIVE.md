@@ -30101,3 +30101,156 @@ sample's rules below. He doesn't design; you deliver the finished thing.
    build, what you did NOT verify.
 END OF BLOCK W139.4
 ```
+
+
+## WAVE 140 NOW SECTION, archived by SW-10 at the Wave 140 close (2026-12-03 23:30 PT)
+
+## ▶ NOW — WAVE 140 · SW-10 · four Sonnet blocks, 140.1-140.4 (operator 12-03 18:38 PT: "139 has finished - confirm receipt then set up next wave. 4 this wave")
+
+**Wave 139 result (verified on GitHub 12-03 18:45 PT):**
+- 139.1 (#672 #675 #676): NBA tip times now come from a vendored schedule, with no ESPN workaround (D1). The real killer of C2 / S / PAM5
+  was a non-atomic box.json rewrite (GG-2035), fixed. ESPN dependents are inventoried as GG-2036 to GG-2041.
+  **silent_arms 12-04 02:39Z: every NBA arm is OK again**: EXP-047, C2, S, combo shadow, combo RFQ.
+- 139.3 (#674): `-m` jobs are named. The calibration report and the NBA engine jobs were holding whole logs / two days of quotes; both
+  now stream. Not yet proven: 9 of 20 hours since the morning read dipped under 250 MB, before this fix. The detector can't see readers
+  whose path is a parameter (GG-2034).
+- 139.4 (#673): the living tree is at the bottom of /visual: 129 cells, 10 roots, 7 rings, +5 MB.
+- **139.2 left nothing on GitHub** (no PR, branch or handoff). GG-2022 is still open, so it is re-issued as 140.3.
+- Installs: not filed. The arms are back, but memory dipped below the floor during the day. The window does the GREEN read after
+  tonight's slate, then files the five approved installs and `evidence_weekly_install` (D4) if it's GREEN.
+
+**Pre-flight (WINDOW_RULES 26).**
+- GG-2037: NFL resolution, injuries and in-play all fail on ESPN; resolution is ledger integrity.
+- GG-2036: the NBA props engine's box scores go stale per missed game.
+- Both need sources we are allowed to use (D1): 140.1 and 140.2.
+- B-151 (GG-2022) re-issued: 140.3.
+- B-149 continues every wave until done (W79). Batch 3 fixes the detector's blind spot first: 140.4.
+- Waiting: B-152 (needs 140.3's brief), B-141 / B-148 (GREEN, installs), NFL withholding (after Look 2, D3).
+- Independent audit (12-03 18:55 PT): "send with fixes", all seven acted on. NFL positions already settle from Kalshi, so 140.1 narrows to the one manual ESPN script. The NFL in-play pricer is installed by your approval and only its registry line is stale; it now logs BLIND instead of pretending idle. 140.4 uses a separate baseline so CI stays green for the other blocks. Paths and file names corrected.
+
+**Why these blocks / what they move:**
+- 140.1 (B-154): data integrity for NFL. The last ESPN-only resolution path moves to Kalshi's settlements; the in-play pricer says when it's blind.
+- 140.2 (B-155): the NBA props engine's inputs (B4).
+- 140.3 (B-151): D6 layer 5 and the v1 / v2 brief.
+- 140.4 (B-149 batch 3): GREEN.
+
+**Surface:** 0 every block (no new cron / service; Hard Rule 14). **Dependencies: none.**
+
+**File owners (no overlap):**
+- **140.1:** `apply_resolved_nfl_game_markets.py`, `nfl_injury_snapshot.py`, `scripts/run_nfl_inplay_shadow.py`, its RUNTIME_REGISTRY
+  entry. Read only: `position_sweep.py`, `run_pregame_shadow_settle.py`, `nfl_event_store.py`.
+- **140.2:** NBA box-score and schedule paths: `nba_player_ingest.py`, `nba_ingest.py`, `scripts/nba_player_box_backfill.py`, the
+  box-score part of `scripts/run_nba_engine_props_shadow.py`, the vendored schedule and its loader, `silent_arms.py` (PAM5 probe only).
+- **140.3:** `12_EXPLORATORY/retro_route/export_leaf_map.py`, new `12_EXPLORATORY/leaf_map_export/`. Read only: `leaf_map.json`,
+  `coverage.py`, `d6_read.py`.
+- **140.4:** `tests/test_no_whole_file_ledger_reads.py` (the detector), `tests/ledger_read_allowlist.txt` (shrink-only), new
+  `tests/ledger_read_param_baseline.txt`, the readers it finds except any file 140.1 / 140.2 / 140.3 own,
+  `12_EXPLORATORY/box_memory/BURN_DOWN.md`.
+- **Allowlist rule for 140.1-140.3:** if an allowlisted line in your file changes, say so in the handoff; don't edit the allowlist.
+- **Nobody edits `scripts/box_tasks.py`.** Use the existing read-only tasks (`espn_block_inventory_read`, `silent_arms_read`,
+  `mem_sample_read`, `deploy_truth_read`), one per push.
+
+**Wave 140 common rules:** the Wave 138 / 139 rules hold:
+- Read COMMON_RULES_W130 and these; start immediately.
+- Flags off; nothing installed; no frozen PREREG / population / parameter change.
+- Never "no edge"; Kelly 0; claims read fresh or marked unverified.
+- **D1: no routing around any site's block.** Only sources whose terms allow this use, cited in the PR, $0, with no key that costs money.
+  ESPN data republished elsewhere (for example sportsdataverse) is a D1 question: write a Needs-your-decision line, don't adopt it.
+- Never rewrite a logged row (GG-166). Corrections and backfills go to the append-only settled / capture stores with provenance.
+- What needs a live NFL game (Sunday 12-07) is marked "not verified until a live game". Don't wait for it.
+
+### W140.1 — DATA: THE LAST ESPN-ONLY NFL PATHS (GG-2037, B-154)
+
+```
+W140.1 - DATA INTEGRITY - NFL POSITIONS ALREADY SETTLE FROM KALSHI (position_sweep, GG-746) AND SHADOW ROWS FROM NFLVERSE; MOVE THE ONE
+MANUAL ESPN RESOLVER ONTO KALSHI'S SETTLEMENTS, PROVE IT, AND MAKE THE INSTALLED IN-PLAY PRICER SAY WHEN IT IS BLIND - MODEL: Sonnet
+PURPOSE: data integrity (GG-166 class) + BREADTH B4. Next NFL slate: Sunday 12-07.
+
+0. Session start per CLAUDE.md. Read GG-2037, GG-746, GG-732, DECISION_LOG SW-10 D1 and the nfl_inplay_install approval (~line 3755),
+   results/*_espn_block_inventory_read.md (newest), apply_resolved_nfl_game_markets.py, position_sweep.py, run_pregame_shadow_settle.py,
+   kalshi_history.py (result field), capture_settlements.py, nfl_injury_snapshot.py, nfl_event_store.py (nflverse injuries),
+   scripts/run_nfl_inplay_shadow.py and RUNTIME_REGISTRY.toml (~1656).
+1. Resolution: point apply_resolved_nfl_game_markets.py at Kalshi's `result` via position_sweep / capture_settlements (no new client
+   module). Proof: Kalshi `result` vs the nflverse outcome on every settled NFL shadow row: identical on 100%, or list the mismatches. Any
+   backfill goes to the settled / capture store with provenance, never into original rows.
+2. Injuries: nflverse injuries are already wired (nfl_event_store.py) and carry no publish time (GG-732). Make nfl_injury_snapshot.py use
+   them with its own capture time as the point-in-time stamp (a snapshot taken after kickoff is never a pre-kickoff snapshot). Cite the
+   license.
+3. In-play pricer: it was installed 11-26 by the operator's approval; the registry's "paused" is the stale line. Set the registry entry to
+   live, and make the pricer log a BLIND row (with the 403) instead of an IDLE "live_games 0" when its scoreboard fails. A permitted
+   scoreboard source for it is a "Needs your decision" line if none exists. Don't uninstall anything.
+4. Tests; merge on green; deploy_truth_read. Handoff: the resolution proof, the injury path and license, the registry fix, what is
+   "not verified until a live game" (12-07), what you did NOT verify.
+END OF BLOCK W140.1
+```
+
+### W140.2 — DATA: NBA BOX SCORES AND SCHEDULE FROM PERMITTED SOURCES (GG-2036, GG-2040, GG-2041, B-155)
+
+```
+W140.2 - DATA INTEGRITY - THE NBA PROPS ENGINE'S BOX SCORES (EXP-047 MEANS, COMBO SHADOW, PLAYER-POINTS SHADOW) GO STALE ONE GAME AT A TIME
+WHILE ESPN 403S THE BOX (GG-2036); THE VENDORED SCHEDULE HAS NO REFRESH (GG-2040); PAM5 HAS NO SILENT PROBE (GG-2041) - MODEL: Sonnet
+PURPOSE: BREADTH B4 + input integrity of the props engine (a frozen model fed stale inputs drifts without saying so).
+
+0. Session start per CLAUDE.md. Read GG-2036, GG-2040, GG-2041, GG-2035, DECISION_LOG SW-10 D1, the W139.1 handoff, nba_player_ingest.py,
+   nba_ingest.py, run_nba_engine_props_shadow.py (box.json / players_2026.json), the vendored schedule and its loader.
+1. Measure: games missed in players_2027.json since 12-02 (the file espn_block_inventory.py names), and per EXP-047 cell how many player means are now stale and by how many
+   games (read-only task or local copy).
+2. Box scores: a permitted free source with terms that allow this use (cite them). The box must reach it. Prove equality on games ESPN
+   already gave (player minutes / points / rebounds / assists / threes) before switching. Backfill the missed games point in time,
+   recording each row's retrieval time. Never rewrite arm rows logged since 12-02 (GG-2036). If no permitted source exists, register it with the drift per game and stop.
+3. Schedule: a refresh path for the vendored schedule from a permitted source (postponements, NBA Cup, play-in later), run inside an
+   existing job (no new cron). Each change is applied only from the time it was known.
+4. silent_arms: add EXP-047-PAM5's probe (GG-2041), same pattern as C2 / S.
+5. Tests; merge on green; deploy_truth_read. Handoff: games missed, the source and its terms, the equality proof, backfill count, what you
+   did NOT verify.
+END OF BLOCK W140.2
+```
+
+### W140.3 — D6: DOES THE LEAF-MAP EXPORT DROP HELD-OUT GAMES IT HAS? (GG-2022, B-151, RE-ISSUED)
+
+```
+W140.3 - D6 - GG-2022'S OPEN QUESTION (RE-ISSUED: W139.2 LEFT NOTHING ON MAIN): DOES export_leaf_map DROP HELD-OUT GAMES THAT results.json
+HAS, LEAVING test: None ON THE T1 LEAVES OF NBA_SPREAD, NBA_TEAM_TOTAL, NHL_GAME_TOTAL? ANSWER IT; FIX THE EXPORT ONLY IF EVERY ROUTED
+ARM STAYS BYTE-IDENTICAL; NEVER TOUCH THE FROZEN v1 MAP - MODEL: Sonnet
+PURPOSE: DEPTH D6 layer 5 + the brief the operator's decision D2 asked for (v1 stays frozen; v2 is built as a shadow challenger from this
+brief, B-152).
+
+0. Session start per CLAUDE.md. Read GG-2010, GG-2022, DECISION_LOG SW-10 D2, HYPOTHESIS_DOCTRINE's LEAF-MAP-FWD row, coverage.d6_layers
+   (layers 4-5), 12_EXPLORATORY/retro_route/export_leaf_map.py and its inputs (results.json), and decision_trees/leaf_maps/leaf_map_v2.json
+   (W115.1, already exists). READ ONLY: leaf_map.json, coverage.py, d6_read.py. Never run the export with its default output: it
+   overwrites retro_route/leaf_map.json, which tests/test_leaf_map_router.py checks against the frozen copy. Always pass
+   --out 12_EXPLORATORY/leaf_map_export/ (add the flag if it's missing).
+1. Count: per leaf of those T1 cells and of the moneyline leaves (fit {}), held-out games in results.json vs games in the export's test.
+2. If the export drops games it has: fix the export so a NEW export carries them. Prove every route row's arm is byte-identical on a fixed
+   fixture. Don't regenerate or replace leaf_map.json. Show the D6 count a regenerated map would give, as a what-if.
+3. If it doesn't: say so with the numbers, and close GG-2022's question.
+4. Write 12_EXPLORATORY/leaf_map_export/V2_BRIEF.md: what a v2 shadow challenger would change, its PREREG outline (population, test, n,
+   modal outcome) and its memory cost. B-152 builds from it.
+5. Tests; merge on green. Handoff: the counts, the fix or the answer, the what-if D6, the brief, what you did NOT verify. Push your branch
+   and open the PR as you go, so the work is visible even if the session ends early.
+END OF BLOCK W140.3
+```
+
+### W140.4 — BOX: THE DETECTOR SEES PARAMETERIZED READERS, THEN BATCH 3 (GG-2034, B-149)
+
+```
+W140.4 - BOX ROOT CAUSE - THE WHOLE-LOG-READ DETECTOR MISSES READERS WHOSE PATH IS A PARAMETER (GG-2034), WHICH IS HOW THE CALIBRATION
+REPORT AND THE NBA ENGINE JOBS HID UNTIL W139.3. TEACH IT TO SEE THEM, THEN CONVERT THE RECURRING ONES IT FINDS - MODEL: Sonnet
+PURPOSE: PLUMBING (Hard Rule 14), B-149: a block every wave until recurring whole-log readers are 0 (W79). GREEN gates five approved installs
+and the pot-of-gold switch-on (D4).
+
+0. Session start per CLAUDE.md. Read ADR-0079, GG-2014, GG-2030, GG-2034, 12_EXPLORATORY/box_memory/BURN_DOWN.md, the W139.3 and W138.5
+   handoffs, tests/test_no_whole_file_ledger_reads.py.
+1. Detector: catch whole-file reads whose path arrives as a parameter or variable (read_text / readlines / json.load / pandas read_* /
+   list(open(...)) on a path from an argument, a glob or a config), across src/ and scripts/. The existing growth test fails whenever
+   the allowlist grows, so put the new hits in a separate baseline, tests/ledger_read_param_baseline.txt (shrink-only, its own test),
+   each marked recurring or one-off. It is enforced only for files outside 140.1-140.3, so their CI stays green mid-wave. Change the
+   tests in the same PR.
+2. Convert the recurring new hits, biggest first (run frequency x file size from the newest box read): incremental state, bounded window
+   or streaming. Output byte-identical on a fixed fixture (for incremental state: identical after a cold start and after N runs). Prune
+   each from the allowlist. Skip files 140.1 / 140.2 / 140.3 own and list them for the next batch.
+3. mem_sample_read once after deploy: per-hour minima since your deploy, top process per hour (don't call it GREEN).
+4. Tests; merge on green; deploy_truth_read. Update BURN_DOWN.md: recurring readers before / after, what is left.
+5. Handoff: detector change, new hits found, converted, recurring readers before / after, what you did NOT verify.
+END OF BLOCK W140.4
+```
