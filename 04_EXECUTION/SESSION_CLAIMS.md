@@ -1516,3 +1516,4 @@
 | 2026-12-04T01:21:29Z | B-149, GG-2014, GG-2030 | W139.3 box memory: mem_sample names -m modules; hourly minima under 250 MB after 12-03 05:12Z get their process fixed. PURPOSE: PLUMBING (GG-2014/GG-2030, B-149): box GREEN read gates five installs |
 | 2026-12-04T01:33:44Z | B-153 | CLOSED — W139.4: botanical drill-down tree of the whole bot at the bottom of /visual (129 cells, 10 roots, 7 layers); merged #673, +5 MB RSS (commit `44c2f8f`) |
 | 2026-12-04T01:33:55Z | B-153 | CLOSED — merge confirmed, HEAD (751ebb2) is ancestor of origin/main — W139.4 tree on /visual merged #673; handoff pushed |
+| 2026-12-04T01:48:02Z | W139.3 | CLOSED — W139.3: mem_sample names -m jobs; NBA engine archive and calibration ledgers stream, outputs byte-identical on fixtures; deployed, box not yet re-read, not GREEN (commit `fdc275f`) |
