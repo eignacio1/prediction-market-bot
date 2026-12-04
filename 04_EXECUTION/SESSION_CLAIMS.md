@@ -1511,3 +1511,4 @@
 | 2026-12-03T05:09:10Z | W138.1 | CLOSED — W138.1 funnel measured: ~8 games/wk is FADE filled games, loss is sent-to-filled (market); no flag; GG-2031, GG-2032 (commit `814b675`) |
 | 2026-12-03T05:09:31Z | W138.1 | CLOSED — merge confirmed, HEAD (fa8373b) is ancestor of origin/main — merge confirmed; funnel measured, no flag, GG-2031/GG-2032 |
 | 2026-12-03T05:12:27Z | W138.5 | CLOSED — merge confirmed, HEAD (0c570c9) is ancestor of origin/main — W138.5: 20 recurring whole-log readers stream; recurring 30 -> 16; allowlist 101 -> 80 entries; merged (#670) with CI red on a pre-existing W138.3 test, on operator say-so |
+| 2026-12-04T00:48:12Z | GG-2033 | W139.1 ESPN/cdn.nba.com 403 inventory, static NBA schedule fallback, C2/S cause. PURPOSE: BREADTH B1/B4 + input integrity |
