@@ -85,7 +85,7 @@ def append_snapshot(state_path: Path, snap_path: Path, now: datetime) -> bool:
         return False
     snap_path = Path(snap_path)
     if snap_path.exists():
-        for line in snap_path.read_text().splitlines():
+        for line in iter_lines(snap_path):   # W139.3: streamed; the log grows by a slot's report each time it changes, and this runs every 10 min
             if line.strip() and json.loads(line)["slot_et"] == slot:
                 return False
     rows = {norm_name(v["name"]): v["status"] for v in st["rows"].values()}
@@ -97,7 +97,7 @@ def append_snapshot(state_path: Path, snap_path: Path, now: datetime) -> bool:
 
 def read_snapshots(snap_path: Path) -> list:
     p = Path(snap_path)
-    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+    return [json.loads(l) for l in iter_lines(p) if l.strip()] if p.exists() else []   # W139.3: no whole-file text + line-list copies
 
 
 def select_snapshot(snaps: list, tip: datetime, lead_min: float = LEAD_MIN):
@@ -214,11 +214,7 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
         pid = art4["sha256"][:16]
         tg = V4.game_stats(tg)
         v4_ctx = dict(league_ref=V4.league_ref(tg, L.SEASON))
-    sched = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(f"{raw}/schedule/*.parquet"))], ignore_index=True)
-    abbr_id = {}
-    for side in ("home", "away"):
-        for _, r in sched.drop_duplicates(f"{side}_team_id").iterrows():
-            abbr_id[r[f"{side}_team_abbreviation"]] = r[f"{side}_team_id"]
+    abbr_id = L.abbr_id_map(raw)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     snap_path = out_dir / "injury_snapshots.jsonl"
@@ -231,22 +227,7 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
         done = {json.loads(l)["event_ticker"] for l in iter_lines(f_out) if l.strip()}   # W138.5: streamed, not read whole
     logged, skipped, seen = 0, [], {}
     for day in sorted({(now + timedelta(days=d)).strftime("%Y-%m-%d") for d in (0, 1)}):
-        arch = L.read_archive(day, archive_dir) + L.read_archive((now - timedelta(days=1)).strftime("%Y-%m-%d"), archive_dir)
-        by_event = {}
-        for r in arch:
-            pr = parse_market_ticker(r["ticker"])
-            if pr:
-                by_event.setdefault(pr["event_ticker"], {})[r["ticker"]] = pr
-        for ev, parsed in by_event.items():
-            seen.setdefault(ev, next(iter(parsed.values())))
-            if ev in done:
-                continue
-            p0 = next(iter(parsed.values()))
-            tip = tips.get((p0["game_date"], p0["home"], p0["away"]))
-            if tip is None or now < tip - L.LEAD or now >= tip:
-                continue
-            q = L.quote_at([r for r in arch if r["ticker"] in parsed], tip - L.LEAD)
-            q = {t: v for t, v in q.items() if t in parsed}
+        for ev, parsed, tip, q in L.pending_quotes([day, (now - timedelta(days=1)).strftime("%Y-%m-%d")], archive_dir, parse_market_ticker, done, tips, now, seen):
             if not q:
                 skipped.append((ev, "no_quote_at_tip_minus_60"))
                 continue

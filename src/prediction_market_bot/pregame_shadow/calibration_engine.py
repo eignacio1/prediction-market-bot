@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from prediction_market_bot.atomic_io import atomic_write_json
+from prediction_market_bot.io_jsonl import iter_lines
 
 from prediction_market_bot.pregame_shadow import scoring, settled_schema
 
@@ -405,17 +406,35 @@ def _parse(s: Any) -> datetime | None:
 
 # ── I/O (read-only) ───────────────────────────────────────────────────────────
 
-def _jsonl(p: Path) -> list[dict]:
+def _iter_rows(p: Path):
+    """Parsed rows of a JSONL ledger one at a time (W139.3, GG-2030). The daily run (13:49Z) read every cell's whole ledger, 47-90 MB each,
+    into a list of dicts to take a count and two timestamps; the box sample names ``calibration_engine.py`` at 311-409 MB at 13Z on 12-01..12-03."""
     if not p.exists():
-        return []
-    out = []
-    for line in p.read_text().splitlines():
+        return
+    for line in iter_lines(p):
         if line.strip():
             try:
-                out.append(json.loads(line))
+                yield json.loads(line)
             except ValueError:
                 pass
-    return out
+
+
+def _jsonl(p: Path) -> list[dict]:
+    return list(_iter_rows(p))
+
+
+def ledger_summary(p: Path) -> tuple[int, Any, Any]:
+    """(rows, max ts_utc, min ts_utc) of a ledger in one streamed pass; (0, None, None) when it is empty or absent. Equals
+    len / max(..., default=None) / min(..., default=None) over ``_jsonl(p)``."""
+    n, hi, lo = 0, None, None
+    for r in _iter_rows(p):
+        n += 1
+        t = r["ts_utc"]
+        if hi is None or t > hi:
+            hi = t
+        if lo is None or t < lo:
+            lo = t
+    return n, hi, lo
 
 
 def gg_is_open(repo: Path, gg: str) -> bool:
@@ -466,7 +485,14 @@ def load_settled(cell: dict) -> list[dict]:
     """Settled rows as scoring rows, normalised to the one schema (settled_schema.normalize). NHL settled rows
     carry no quotes or game id of their own, so they are joined to their ledger row on (run_id, market_ticker)."""
     rows = _jsonl(cell["settled"])
-    led = ({(r["run_id"], r["market_ticker"]): r for r in _jsonl(cell["ledger"])} if cell["sport"] == "NHL" else None)
+    led = None
+    if cell["sport"] == "NHL":    # W139.3: keep only the ledger rows a settled row joins to (the dict held every ledger row); last one wins, as before
+        need = {(s.get("run_id"), s.get("market_ticker")) for s in rows}
+        led = {}
+        for r in _iter_rows(cell["ledger"]):
+            k = (r["run_id"], r["market_ticker"])
+            if k in need:
+                led[k] = r
     out = []
     for s in rows:
         l = led.get((s.get("run_id"), s.get("market_ticker"))) if led is not None else None
@@ -511,17 +537,16 @@ def persist_release(repo: Path, cell: dict, release: dict, now: datetime) -> Pat
 
 def evaluate_cell(cell: dict, repo: Path, now: datetime, gg_open: dict[str, bool], persist: bool = False) -> dict:
     policy = policy_for(cell.get("policy", cell["sport"]))
-    ledger_rows = _jsonl(cell["ledger"])
+    n_rows, last, first = ledger_summary(cell["ledger"])
     settled = load_settled(cell)
     n_games_settled = len({r["game_key"] for r in first_row_per_unit(settled) if settled_schema.counts_toward_judged_n(r)})
     res = compute_scores(policy, cell["band"], settled, gg_open, load_manifest(repo, cell))
     if persist and res.get("release") and not res["release"]["frozen"]:
         persist_release(repo, cell, res["release"], now)
-    last = max((r["ts_utc"] for r in ledger_rows), default=None)
     res.update({"cell": cell["cell"], "sport": cell["sport"], "band": cell["band"],
-                "market_type": cell["market_type"], "rows": len(ledger_rows), "settled_games": n_games_settled,
+                "market_type": cell["market_type"], "rows": n_rows, "settled_games": n_games_settled,
                 "pct_to_first_look": (round(100 * min(res["judged_n"] / policy.looks[0], 1), 1) if policy.looks else None),
-                "projection": project_first_look(policy, settled, now, load_schedule(repo, cell["sport"]), min((r["ts_utc"] for r in ledger_rows), default=None)), "last_row": last,
+                "projection": project_first_look(policy, settled, now, load_schedule(repo, cell["sport"]), first), "last_row": last,
                 "prereg": policy.citation, "source": str(cell["ledger"].relative_to(repo))})
     return res
 
