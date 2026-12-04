@@ -1526,3 +1526,4 @@
 | 2026-12-04T05:44:18Z | W140.3 | CLOSED — merge confirmed, HEAD (395aa12) is ancestor of origin/main — GG-2022 answered, export fix + --out, V2 brief; PR #677 merged |
 | 2026-12-04T05:56:27Z | GG-2036 | CLOSED — W140.2: box-score drift measured (13 games, 266/308 players stale 1 game); no permitted source (GG-2036); schedule refresh built; PAM5 probe live; GG-2035/2041 resolved (PR #679) |
 | 2026-12-04T06:25:57Z | W140.1 | CLOSED — W140.1: NFL resolver on Kalshi settlement (proof identical 9527/9527 tickers), injuries on nflverse with own-clock stamp, in-play pricer logs BLIND + registry live + silent-arms probe; in-play needs a permitted source (operator). (commit `33900ac`) |
+| 2026-12-04T06:36:21Z | W140.2 | CLOSED — W140.2: NBA box-score drift measured (13 games missed, 266 of 308 rotation players stale by 1 game); no permitted box-score source exists, registered and stopped; schedule refresh path built; PAM5 silent-arm probe live. (commit `6acb050`) |
