@@ -29,7 +29,7 @@ ASOF_RE = re.compile(r"^Generated (\d{4}-\d{2}-\d{2})")
 
 # Plain words for the registry enum (DOCTRINE.md section 1b: human text never says "ruled out" for a model that lost).
 LABEL = {
-    "shadow": "shadow (no orders; logs when its sport is in season)",
+    "shadow": "shadow (no real-money orders; logs when its sport is in season)",
     "active": "active",
     "blocked": "blocked",
     "dark": "dark",

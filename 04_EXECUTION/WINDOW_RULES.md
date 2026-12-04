@@ -37,6 +37,8 @@ new rule replaces or merges with an old one.
    W13, W71)
 8. **Wave size is whatever the operator asks for in that message** ("send 4"). Sonnet by default; never Opus or Fable unless
    he says so (W56). Waves are sequential, never preset beyond the one he asked for (W21, W45). **Blocks are numbered .1 to .N in paste order, every wave.** A block that carries over or re-runs gets a fresh number in the new wave, never an odd one like W134.6 (operator 11-30: "Numbering is a bit confusing").
+   **Drift cap (W81, operator 12-03: "Too much drift again - realign yourself pls"):** at most one PLUMBING block per wave unless a
+   live arm is down; the wave's first line states the pillar count.
 9. **Every wave has Pushback, Surface and Dependencies lines; every block a PURPOSE line (the measure it moves, or PLUMBING)
    and END OF BLOCK.** A block that scores a factor or cell names the arm and leaf and scores net after costs per arm (W48,
    W50, W52, W53).
@@ -97,6 +99,9 @@ new rule replaces or merges with an old one.
     it finds or writes the reason in the wave's Pushback line; the operator hears only about decisions that are his. Building the arms
     he has envisioned is never "ahead of proof": the architecture has to be right for proof to be found (operator 11-30 22:15 PT). The
     check is that each new arm is wired so its evidence can be pooled and judged.
+    **Cadence (operator 12-04, SW-10 chat: "you'll draft and audit the next wave when I say - not before the current wave finishes"):**
+    the next wave is drafted only when the operator asks, after the current wave has finished, and the auditor runs before it is sent.
+    The auditor checks strategy (PART A) and tactics (PART B) every wave. Doctrine-file updates get the same audit before they are pushed.
 
 ## F. Muse
 

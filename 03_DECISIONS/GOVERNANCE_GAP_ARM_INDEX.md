@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 357 of 380 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 359 of 382 are auto and unreviewed.
 
-**Counts:** Core=256 (154 OPEN), MLB=54 (20 OPEN), NBA=47 (24 OPEN), NHL=23 (12 OPEN) — 380 live gaps.
+**Counts:** Core=258 (156 OPEN), MLB=54 (20 OPEN), NBA=47 (24 OPEN), NHL=23 (12 OPEN) — 382 live gaps.
 
-## Core (256)
+## Core (258)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -262,6 +262,8 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2044 — OPEN · MEDIUM _(auto)_: The NFL matchup book is a one-off snapshot (data through 2026-11-10) with no refresh job: every NFL matchup in
 - GG-2045 — OPEN · LOW _(auto)_: `nfl_combo_shadow.py` reads its schedule from `exp_output/NFL_EVENTS/raw/schedules`, which does not exist on t
 - GG-2049 — OPEN · HIGH _(auto)_: Box disk 74% and growing 0.5 %/day: the install budget gate now refuses every new install (projected 89-93% in
+- GG-2051 — OPEN · MEDIUM _(auto)_: The leaf-map reader cannot side POT_OF_GOLD: `LeafMap.decide` returns NO_BET `unknown_arm:POT_OF_GOLD` althoug
+- GG-2052 — OPEN · MEDIUM _(auto)_: OPERATOR_DIRECTIVES.md carries none of the operator's directives from 11-24 onward (last reviewed 11-11) (SW-1
 
 ## MLB (54)
 

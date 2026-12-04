@@ -2,7 +2,7 @@
 
 > **DOCTRINE NOTICE (2026-11-11, SW-9):** the binding strategy is `02_ARCHITECTURE_DESIGN/DOCTRINE.md`; where this file disagrees with it, DOCTRINE.md wins. In particular: the bot is layered multi-arm trees (ride / fade / momentum / pot of gold / no bet, ADR-0077); "does the model beat the market" is never the verdict - a factor is applied when it is a tested split in the tree, scored per leaf on net after costs per arm. State lives in the RUNNING SITREP (`04_EXECUTION/ACTIVE_QUEUE.md`), not here.
 
-**Last reviewed:** 2026-11-24 (SW-9 wave-126 spot-check: banner defers to DOCTRINE.md, no contradiction found; body unchanged)
+**Last reviewed:** 2026-12-04 (SW-10 doctrine review: the worked example now ends in the tree's arm choice, not a model-vs-market threshold; the pot of gold is one of the arms, DOCTRINE §1, §6). Previously 2026-11-24 (SW-9 spot-check)
 
 
 **Origin — PAM (operator, 2026-11-24 23:00 PT, verbatim):** "what'd I say about the PAM and the use case for it ...... it's so valuable like
@@ -74,8 +74,9 @@ base). It is less likely to price the cross of two splits, the tail of a distrib
 **Pre-game.** The engine estimates how often the defense will show a light box against this offense (its tendency by personnel,
 down and distance, and score state), multiplies through the cross (defense #26 vs light-box runs; offense #14 vs light boxes but
 stopped behind the line 75% of the time), and feeds the resulting run-play distribution into the game simulation. The simulation
-prices the rushing props, the team totals, the spread and the total from one draw. A bet is placed where that price beats the
-market's by more than the threshold and the fillability floor holds.
+prices the rushing props, the team totals, the spread and the total from one draw. That price is one input to the tree, never the bet
+by itself: the cross enters as a tested split, and the tree picks the arm for the leaf (ride, fade, momentum, pot of gold or no bet) on
+held-out net after costs per arm, with fillability measured (DOCTRINE §1). `model_p > market + vig` is only the fade arm's entry rule.
 
 **Mid-game.** The same cross is re-read with what has happened: box counts actually shown so far, stuffs so far, the score state
 (a trailing team passes more and a defense lightens its box). The in-play layer reprices and acts only where the market lags the
@@ -90,7 +91,8 @@ update by more than our measured reaction time (the T4 thesis; a stripped in-pla
 - An entry is never read below its judged n, and every cross is pre-registered before it touches a live cell.
 - Built per sport as each engine reaches that stage (ADR-0073: NFL as the template, NBA next, then NHL and MLB), not as one-off
   features for the example of the day.
-- What wins is accumulation: many small, subtle, correct entries, each with its market map, not one pot of gold.
+- What wins is accumulation: many small, subtle, correct entries, each with its market map, "picking up every damn cent" across every
+  arm, the pot of gold one of them (DOCTRINE §6).
 
 ## Entry — NHL PAM point-in-time archetypes (W136.2, 2026-11-30)
 

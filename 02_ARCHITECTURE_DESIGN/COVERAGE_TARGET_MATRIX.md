@@ -2,7 +2,13 @@
 
 > **DOCTRINE NOTICE (2026-11-11, SW-9):** the binding strategy is `02_ARCHITECTURE_DESIGN/DOCTRINE.md`; where this file disagrees with it, DOCTRINE.md wins. In particular: the bot is layered multi-arm trees (ride / fade / momentum / pot of gold / no bet, ADR-0077); "does the model beat the market" is never the verdict - a factor is applied when it is a tested split in the tree, scored per leaf on net after costs per arm. State lives in the RUNNING SITREP (`04_EXECUTION/ACTIVE_QUEUE.md`), not here.
 
-**Last reviewed:** 2026-11-24 (SW-9 wave-125/126 review: the 10-09 note's "long-shot classes after the standard board" corrected to DOCTRINE §6; Kalshi combo families registered W125.3)
+**Last reviewed:** 2026-12-04 (SW-10 doctrine review: the body below is marked a 2026-08-12 snapshot; its present-tense lines and its "edge" / "generality" framing are history, superseded by DOCTRINE §1, §1b and ADR-0076). Previously 2026-11-24 (SW-9 review)
+
+> **2026-12-04 (SW-10): everything below this banner is the 2026-08-12 snapshot, kept as history.** "Where we actually are", "the bot
+> today places exactly one kind of bet" and the counts are 08-12 facts, not today's (live: the CLAUDE.md Right-now block). Its "edge is the
+> score" / "generality vs. edge" / "thinner edge" framing is superseded: a market that loses is routed to ride / no bet in those leaves,
+> never a closed market (DOCTRINE §1, §1b). Its per-cell `clean_n >= n*` "covered" test predates ADR-0076, which qualifies live capital
+> per (book, sport). The target it states, the whole board across all five bands, stands (CLAUDE.md four pillars, BREADTH).
 
 
 **Status:** OPERATOR DIRECTIVE, 2026-08-12. This is the target the phase plan exists to reach. Everything in `MARKET_EXPANSION_ACTION_PLAN.md` should be read against it.

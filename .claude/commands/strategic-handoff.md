@@ -15,6 +15,11 @@ A window hands off only after its last wave is **verified**, never when the wave
    outgoing window confirms every mistake it made is a row there (the log, not the carry-forward's §7, is authoritative)
    and updates the pattern tally.
 
+0a. **Read `04_EXECUTION/WINDOW_RULES.md`** — what the window obeys (one list merged from the error log and the protocol files). In
+   particular rule 26: the next wave is drafted only when the operator asks, after the current wave has finished, and an independent
+   read-only auditor (strategy and tactics) runs before it is sent; doctrine updates get the same audit. Rule 8: wave size is his ask;
+   at most one PLUMBING block per wave unless a live arm is down (W81).
+
 0b. **Read `04_EXECUTION/ROLLING_BACKLOG.json`** (operator 2026-10-30: the rolling backlog, every piece of work in scope in one
    ordered list, shown on the Visual Dashboard). The window owns it: at every wave close it moves tickets (NOW / NEXT / LATER /
    PARKED / DONE), re-orders on the operator's mandates, adds what the wave found, and draws the next wave's blocks from the top
@@ -68,7 +73,7 @@ Every Monday before the operator's Muse reset (~20:50 PT) the window sweeps the 
 
 
 ## Doctrine freshness (operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening") - added 2026-11-11, SW-9
-**Last reviewed:** 2026-11-24 (SW-9 wave-126 review: still consistent with DOCTRINE.md)
+**Last reviewed:** 2026-12-04 (SW-10 doctrine review: step 0a reads WINDOW_RULES — cadence, independent audit, drift cap). Previously 2026-11-24 (SW-9)
 1. The incoming window reads `02_ARCHITECTURE_DESIGN/DOCTRINE.md` right after CLAUDE.md and before writing anything; the outgoing window
    names in its handoff the doctrine changes it made and the DOCTRINE.md date.
 2. At every wave close: re-read DOCTRINE.md against what the operator said this wave; anything he stated as doctrine is written into it

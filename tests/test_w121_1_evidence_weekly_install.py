@@ -62,4 +62,4 @@ def test_tasks_allowlisted_registry_paused_and_run_writes_only_its_dir():
     assert ">" not in bt.TASKS["evidence_weekly_run"] and "run_evidence_weekly.py" in bt.TASKS["evidence_weekly_run"]
     import runtime_registry as rr
     e = [c for c in rr.load() if c["key"] == I.OWN_KEY]
-    assert len(e) == 1 and e[0]["status"] == "paused" and e[0]["reviewed"] is True and e[0]["schedule"] == "0 10 * * 2"
+    assert len(e) == 1 and e[0]["status"] == "live" and e[0]["reviewed"] is True and e[0]["schedule"] == "0 10 * * 2"   # SW-10 12-04 23:30Z: installed (D4)

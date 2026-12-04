@@ -5,7 +5,7 @@
 
 **Purpose:** Navigation hub and canonical entry point for the Prediction Market Trading Bot project. Start here.
 **Owner (role):** Directory Steward (DS)
-**Last reviewed:** 2026-11-24 (SW-9 wave-126 spot-check, no contradiction found; banner 2026-11-11; body predates DOCTRINE.md - DOCTRINE.md wins). Previously: 2026-10-09 (strategic window "forest" pass — test: if somebody picked this up, would they know where we're at? Found this hub 82 days stale despite the 14-day staleness alert it describes below)
+**Last reviewed:** 2026-12-04 (SW-10 doctrine review: the queue row no longer fixes wave size at three blocks; banner 2026-11-11; body predates DOCTRINE.md - DOCTRINE.md wins). Previously 2026-11-24 (SW-9 spot-check). Previously: 2026-10-09 (strategic window "forest" pass — test: if somebody picked this up, would they know where we're at? Found this hub 82 days stale despite the 14-day staleness alert it describes below)
 **Last reviewed (prior):** 2026-07-19 (revival pass, Cowork session — see Compass Health section below for why this was needed)
 **Last reviewed (prior):** 2026-05-21 (baseline instantiation) — this file went **~7 weeks (2026-05-21 to 2026-07-19) without a single update**, despite the project moving from Phase 0 (all gates Not Started) to Phase 6/7 ACTIVE with MLB paper trading live and G6 in progress. See Compass Health below.
 **Next review:** Weekly (Directory Integrity Review cadence, per Update Cadence table below) — this cadence is aspirational until it is actually enforced; a staleness check was added to `.claude/hooks/governance_scan.sh` on 2026-07-19 (GG-127) so this file cannot silently drift unnoticed again.
@@ -22,7 +22,7 @@
 An automated prediction market trading bot, built from scratch with institutional governance, designed to progress from a research-only forecasting engine to a live-capital trading system. The bot ingests signals, generates calibrated probabilistic forecasts, and — once promoted through formal gates — executes positions on prediction market venues. Full framing (vision, alpha taxonomy, market efficiency thesis) lives in `CLAUDE.md` — read that for *why*, this document for *where*.
 
 **Current phase:** Phase 6 paper trading (G0–G5 closed, G6 not cleared). Four sports log pre-registered shadow forecasts (MLB, NFL, NHL, NBA); one cell trades flat demo measurement stakes (MLB player hits, T4M-PROJ); $0 real capital. **For where the project is right now, read the RUNNING SITREP at the top of [04_EXECUTION/ACTIVE_QUEUE.md](../04_EXECUTION/ACTIVE_QUEUE.md) — never this line.** The operator's north star is [CLAUDE.md](../CLAUDE.md) § "What winning looks like".
-**Capital status:** Research/paper-only. No real capital authorized. Live capital requires G6 Release Gate passage (30 resolved paper bets with positive P&L, per-band `clean_n ≥ n*` sample adequacy per APR-0024, and DS sign-off per ADR-0005).
+**Capital status:** Research/paper-only. No real capital authorized. Live capital requires G6, qualified per (book, sport) under ADR-0076 (supersedes the 30-paper-bet rule; paper rows do not qualify, GG-527).
 
 ---
 
@@ -49,7 +49,7 @@ An automated prediction market trading bot, built from scratch with institutiona
 | G6 gate checklist and current status | [08_MODEL_RISK_GOVERNANCE/G6_GATE_CHECKLIST.md](../08_MODEL_RISK_GOVERNANCE/G6_GATE_CHECKLIST.md) Checklist last edited 2026-07-06; since 2026-10-08 T4M-PROJ's G6 evidence counts real demo fills only (GG-527). |
 | **Commercial validation status (live n-counts, EV, tier progress)** | [03_DECISIONS/GOVERNANCE_GAP_LOG.md](../03_DECISIONS/GOVERNANCE_GAP_LOG.md) GG-004 + [05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/GG004_ev_validation_benchmark_history.md](../05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/GG004_ev_validation_benchmark_history.md) |
 | Open governance process gaps | [03_DECISIONS/GOVERNANCE_GAP_LOG.md](../03_DECISIONS/GOVERNANCE_GAP_LOG.md) |
-| What's being worked on right now | [04_EXECUTION/ACTIVE_QUEUE.md](../04_EXECUTION/ACTIVE_QUEUE.md) — the wave under NOW (three blocks run by terminals). `TODO_NEXT.md` is the per-task ledger through T-580 (2026-09-28), not the live list. |
+| What's being worked on right now | [04_EXECUTION/ACTIVE_QUEUE.md](../04_EXECUTION/ACTIVE_QUEUE.md) — the wave under NOW (blocks run by terminals; wave size is the operator's call each wave). `TODO_NEXT.md` is the per-task ledger through T-580 (2026-09-28), not the live list. |
 | Operator decisions waiting, and every standing authorization | [04_EXECUTION/ACTIVE_QUEUE.md](../04_EXECUTION/ACTIVE_QUEUE.md) § "Needs your decision" |
 | How the strategic window runs (protocols, traps, state at last handoff) | [04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md](../04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md) |
 | Market-type × band cells and their status (the live inventory) | `src/prediction_market_bot/c5_execution/market_type_registry.py` (`MARKET_TYPE_REGISTRY`); summarized in [EXECUTION_BANDS.md § Live Registry](../02_ARCHITECTURE_DESIGN/EXECUTION_BANDS.md) |

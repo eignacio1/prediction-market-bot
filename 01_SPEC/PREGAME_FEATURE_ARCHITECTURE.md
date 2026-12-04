@@ -2,7 +2,7 @@
 
 > **DOCTRINE NOTICE (2026-11-11, SW-9):** the binding strategy is `02_ARCHITECTURE_DESIGN/DOCTRINE.md`; where this file disagrees with it, DOCTRINE.md wins. In particular: the bot is layered multi-arm trees (ride / fade / momentum / pot of gold / no bet, ADR-0077); "does the model beat the market" is never the verdict - a factor is applied when it is a tested split in the tree, scored per leaf on net after costs per arm. State lives in the RUNNING SITREP (`04_EXECUTION/ACTIVE_QUEUE.md`), not here.
 
-**Last reviewed:** 2026-11-24 (SW-9 wave-126 spot-check: banner defers to DOCTRINE.md, no contradiction found; body unchanged)
+**Last reviewed:** 2026-12-04 (SW-10 doctrine review: §1 marked a dated 2026-09-30 snapshot; its present-tense lines are history). Previously 2026-11-24 (SW-9 spot-check)
 
 
 **Status:** SPEC — PROPOSES, does not authorize. Nothing here builds, trains, wires, schedules or sizes anything.
@@ -14,7 +14,11 @@ Conventions: **[Assumption]** = a claim with no source in the repo or a verified
 
 ---
 
-## 1. Present-tense inventory (what is consumed today)
+## 1. Inventory as of 2026-09-30 (snapshot, history)
+
+> **2026-12-04 (SW-10):** this section was written in the present tense on 2026-09-30 and is now history: NFL is not the only sport in
+> season, NBA is not dark, NFL player-prop cells exist, and most game-market families are priced. Live inventory: the CLAUDE.md Right-now
+> block, `market_type_registry.py`, and the per-sport seats `02_ARCHITECTURE_DESIGN/SEATS/<sport>.toml`.
 
 Definition used: a feature is *consumed* only if a run path passes it into a `predict_proba`/model fit that can produce an order. "Available" and "stored" are weaker and are listed separately.
 

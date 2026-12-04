@@ -4,7 +4,7 @@
 > strategies of this project fit the doctrine; it does not restate it. State (numbers, what is running) lives in the RUNNING SITREP at
 > the top of `04_EXECUTION/ACTIVE_QUEUE.md`, never here.
 
-**Owner (role):** Director/Sponsor (DS) · **Last reviewed:** 2026-11-18 (W120.4, body rewritten to DOCTRINE.md; ADR-0077)
+**Owner (role):** Director/Sponsor (DS) · **Last reviewed:** 2026-12-04 (SW-10 doctrine review: §3 pot of gold as built, §5 guardrails to DOCTRINE §8, §6 profit and the hypothesis scaffold); body rewritten 2026-11-18 (W120.4)
 **Next review:** every wave close, with the Doctrine stack (RED after 14 days, `scripts/doctrine_freshness.py`)
 **Upstream:** `DOCTRINE.md` · `03_DECISIONS/ADR-0077_multi-arm-routing-doctrine.md` · `03_DECISIONS/ADR-0075_betting-architecture-doctrine.md`
 **Downstream:** `DECISION_ROUTING.md` (the router) · `EXECUTION_BANDS.md` (bands, live registry) · `COVERAGE_TARGET_MATRIX.md`
@@ -66,6 +66,11 @@ DOCTRINE §6: the pot of gold (big hitters, longshots, parlays) is an **arm of t
 pot of gold decision trees routed in too" (operator 11-05). Retail-priced flow (props, parlays, thin markets) comes before
 institutionally priced headline lines: "beating buddy off his phone placing parlays, that's the first step" (10-16).
 
+As built: router v2 carries a POT_OF_GOLD arm judged by a betting-martingale e-process made for a bounded, heavily skewed payoff
+(W138.3, EXP-POTEVID-001), behind `PM_POT_OF_GOLD_ARM` (`DECISION_ROUTING.md` §3 has its status). Combos (same-game, multi-game) are
+registered as cells per band in `market_type_registry.py` and pre-registered before their first row; NBA same-game T3 logs as SHADOW
+(W143.2).
+
 ## 4. Bands and status
 
 Execution bands T1–T5 (T4 with its sub-bands) are the horizon axis. The cells are keyed (MarketType, ExecutionBand) in
@@ -74,12 +79,16 @@ Execution bands T1–T5 (T4 with its sub-bands) are the horizon axis. The cells 
 2026-05 "Band Assignment Registry" table that used to sit in this file (strategies A–K with ACTIVE / SKELETON / BLOCKED) is stale and is
 kept only in the archive; it is not a source of truth.
 
-## 5. Guardrails (DOCTRINE §8, unchanged)
+## 5. Guardrails (DOCTRINE §8)
 
 No real capital until G6 (ADR-0076); Kelly 0 on every live band; pre-registration is committed before a cell's first row; no score is
-read below its judged n; installs only on the operator's named approval; demo and paper actions are plumbing.
+read below its judged n; installs only on the operator's named approval; demo and paper actions are plumbing. Every closed hypothesis is
+provisional and keeps its cell logging; $0 on infrastructure until multiple cells are green (money follows proof, 11-28); a data source
+that blocks the box is never routed around (SW-10 D1).
 
 ## 6. How a strategy question is answered
 
 Ask of the leaf, not of the strategy: *where this filter holds, does riding win, does fading win, or is it no bet — net after costs, held
-out?* Work is chosen by the four pillars and the ranking in DOCTRINE §7; every block names the measure it moves.
+out?* The question is stated, pre-registered, tested and, if it loses, parked for R&D under `HYPOTHESIS_DOCTRINE.md`. Progress is counted by
+profit, never by activity: a leaf counts only on its measured net after costs (theoretical from shadow rows until fills replace it;
+DOCTRINE §7). Work is chosen by the four pillars and the ranking in DOCTRINE §7; every block names the measure it moves.

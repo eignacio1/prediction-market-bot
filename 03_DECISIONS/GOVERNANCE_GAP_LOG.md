@@ -5445,3 +5445,16 @@ priced row is ever written. The NFL probe already excludes it (its comment says 
 only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the night of the first puck). Second item: the
 `cron|*/2 17-23,0-6 * * *|scripts/nhl_inplay_shadow.py` entry in RUNTIME_REGISTRY.toml still carries `status = "paused"` although the install ran 2026-12-04T18:49Z
 (results/20261204T184836Z_nhl_inplay_install.md); the NFL entry had the same stale line (W140.1).
+
+### GG-2051 — The leaf-map reader cannot side POT_OF_GOLD: `LeafMap.decide` returns NO_BET `unknown_arm:POT_OF_GOLD` although ARM_TREE maps it (SW-10 doctrine audit)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-04 · SW-10 doctrine review audit
+**What:** `decision_trees/leaf_map.py` `decide()` has branches for RIDE / FADE / MODEL_FADE / MOMENTUM but none for POT_OF_GOLD, so a future leaf map that carries the pot-of-gold arm would silently place nothing (NO_BET `unknown_arm:POT_OF_GOLD`). DOCTRINE §6 makes the pot of gold an arm of the same tree now. Router v2 can route POT_OF_GOLD (W138.3) but no map today carries it, so nothing is lost yet.
+**Fix:** add the POT_OF_GOLD branch (longshot side, same side check as RIDE / FADE) with a test, before any map carries the arm. Backlog B-178.
+
+### GG-2052 — OPERATOR_DIRECTIVES.md carries none of the operator's directives from 11-24 onward (last reviewed 11-11) (SW-10 doctrine audit)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-04 · SW-10 doctrine review audit
+**What:** Hard Rule 15 / WINDOW_RULES 26 make OPERATOR_DIRECTIVES.md the directive ledger the window checks before every wave. Its last review is 2026-11-11; the directives since (PAM weight 11-24, time-dependent blocks 11-28, money follows proof 11-28, the auditor 11-30, backlog intentionality 11-30, root cause 12-02, drift 12-03, D1-D7, count by profit 12-04, wave cadence 12-04) live in DOCTRINE.md, WINDOW_RULES.md and DECISION_LOG only. Two of them were stated only in chat until the 12-04 doctrine review.
+**Fix:** one window pass adding a row per directive with its code status (built / partial / not built), as W114.3 did; then keep it current at each wave close.
+

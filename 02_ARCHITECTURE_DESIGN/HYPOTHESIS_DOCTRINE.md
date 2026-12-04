@@ -250,7 +250,7 @@ The 40-row edge map (`12_EXPLORATORY/edge_map/EDGE_MAP.md`, now a one-line point
 questions. It is folded here so there is one registry. `edge_map.json` stays as the machine copy the dashboard reads. Rows keep their E/R/M/L/P/X/T ids;
 **Registry row** names the EXP / HYP / T id already in this file when the hypothesis text carries one (else `new`). Every source is a committed result file
 with its commit. Data epoch: NO-side demo fills before 2026-11-06T01:03:42Z are mirror-priced (GG-1771 / GG-1784), never mixed with post-epoch.
-Green rule: net > 0 held out (operator 2026-10-19). Status keys are the map's own (RULED_OUT = the fade arm closed for that test, routed to ride / no bet in these leaves).
+Green rule: net > 0 held out (operator 2026-10-19). Status keys are the map's own machine keys (`edge_map.json`). RULED_OUT here is a legacy key meaning only "hypothesis closed (parked for R&D)": that test lost and its leaves route to ride / no bet. It closes no cell, market or arm, the fade arm included (DOCTRINE §1b, operator 11-11 16:51 PT).
 | ID | Sport | Hypothesis | Registry row | Status | Net | n | Next look | Committed source |
 |---|---|---|---|---|---|---|---|---|
 | E01 | NFL | Game total vs market, T1 and T2 (EXP-037) | EXP-037 | RULED_OUT | Held-out arm net/contract (retro_route, NFL game total, 28 games): RIDE -0.014 [-0.069,+0.039]; FADE -0.024 [-0.076,+0.032]; MODEL_FADE -0.032 [-0.122,+0.058]; MOMENTUM -0.025 [-0.085,+0.039]. All intervals include 0: routed to r… | 72 games | hypothesis closed (EXP-037, parked for R&D); per-leaf look rides the retro_route re-run | 12_EXPLORATORY/nfl_first_look/results_W100_2.md @ 4fe12e3 ; 04_EXECUTION/PROOF_CALENDAR.md @ ef80ff9 |

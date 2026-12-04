@@ -1,6 +1,6 @@
 # DOCTRINE — the binding strategy, in one place
 
-**Last reviewed:** 2026-12-04 (SW-10, Wave 141 close; D6 counts by profit, §7) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+**Last reviewed:** 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
 Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
 
 *Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
@@ -68,7 +68,11 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
 ## 7. How work is chosen
 - Four pillars and the distance table (CLAUDE.md § "What winning looks like"); every block names the measure it moves.
 - Ranking (operator 10-27): 1 market-anchored, 2 one engine per sport, 3 granularity, 4 quant, 5 architecture, 6 PAM, 7 Muse, 8 expansion.
-- Wave composition is the window's call (11-05); standing three blocks unless the operator asks; the build continues on every lane (11-09).
+  PAM's place in the ranking is not its weight (operator 11-24 22:55 PT): "it's so valuable like unbelievably valuable that's the literal
+  inception of my "granularity index" idea" and "it's not even 1/4 built out yet".
+- Wave size is the operator's ask each wave (WINDOW_RULES 8); which blocks fill it is the window's call (11-05); the build continues on
+  every lane (11-09). Nothing time-dependent goes in a block (operator 11-28: "no point of having anything in the wave block if its time
+  dependent"): the window does timed steps itself.
 - Build blocks, not administrative ones: "Unless there's something red alert - no need to send an administrative block ... Let's build
   out the bot" (11-20). An operator side-project note goes to the backlog, not into a wave, unless he pulls it in (11-23 16:22 PT).
 - Doctrine check at every wave close (W48): the premise and its strongest counter-evidence; something said but not built.
@@ -76,9 +80,26 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
 - **Progress is counted by profit, never by activity** (operator 2026-12-04 08:39 PT: "Always count by profit (theoretic at this point since
   we're shadow logging)"). A cell passes D6 layer 5 (per-leaf held-out net per arm) only on measured net after costs per leaf, not on
   games logged. While a leaf is shadow-only, that net is theoretical: scored from its logged rows at the price it would have paid. It is
-  labelled theoretical until fills replace it.
+  labelled theoretical until fills replace it. As built (W143.1, `coverage.py`): a non-NO_BET leaf of the frozen v1 map with >= 10
+  held-out games and a held-out mean net > 0; the 90% lower bound is reported beside it, not required. Point estimate vs lower bound is
+  open for the operator (ACTIVE_QUEUE "Needs your decision").
+- **Waves are drafted when the operator says, after the current wave finishes, and audited before they are sent** (operator 2026-12-04,
+  SW-10 chat: "No -- we'll still proceed with normal operations. So you'll draft and audit the next wave when I say - not before the
+  current wave finishes. This is how to ensure quality -- with my eyes watching over it"). The audit is an independent, read-only agent
+  that reports to the window, not to him (operator 11-30 23:15 PT: "This needs to be an internal scaffolding for YOU not me"). It checks
+  the wave's strategy (drift from this file and the directives, what the vision needs that the wave leaves out) as well as its tactics
+  (premises, files, conflicts); his hope (12-04) is that it "eventually grows into a strategic auditor not just tactical". Doctrine
+  updates are audited the same way. Rule: `WINDOW_RULES.md` 26.
+- **Drift** (operator 2026-12-03: "Too much drift again - realign yourself pls"): the window's rule after error W81 is at most one
+  PLUMBING block per wave unless a live arm is down (WINDOW_RULES 8). Two consecutive waves that move no pillar is drift, flagged
+  unprompted (CLAUDE.md).
+- **Root cause, not symptoms** (operator 2026-12-02: "Why the fuck wasn't fix 1 implemented already? How many fucking blocks have we sent
+  trying to fix the box"; error W79): a recurring box problem gets its root-cause fix into NOW with a burn-down measure, not another
+  incident patch.
+- **Search before saying "no source"** (operator 2026-12-03 23:00 PT: "What is ESPN the only source for NBA box scores? Be fucking real";
+  error W82): the window checks free alternatives itself before telling him something has no source.
 
-## 8. Guardrails (unchanged)
+## 8. Guardrails
 No real capital; Kelly 0; pre-registration before a cell's first row; no score read below judged n; installs only on the operator's
 named approval; demo / paper actions are plumbing.
 
@@ -91,7 +112,15 @@ only the test closes).
 **Money follows proof (operator, 2026-11-28 17:23 PT):** "No I'm not buying a bigger fucking server you know how much money I
 spent into this project AND WE AREN'T EVEN CLOSE TO WHAT I'D LIKE YET???? When I see multiple cells green I'll give the project
 as much money as it fucking likes - right now absolutely not." $0 on infrastructure until multiple cells are green; capacity
-problems (the 1 GB box, GG-2014) are solved in code.
+problems (the 1 GB box, GG-2014) are solved in code. The 80% disk ceiling on installs is not raised (operator 11-24 18:33 PT, "Approved on
+rec for both"; GG-2049).
+
+**Data sources (SW-10 D1, D5; operator 2026-12-03, 12-04):** free first. A source that blocks the box is **never routed around**: no other
+host of the same site and no way around the block (D1: "do NOT switch to another ESPN host or route around the block"). It is replaced by
+a different, permitted source on its free plan (API-Sports, nflverse, Kalshi's own `result`), or registered as a gap. Terms are recorded
+in DATA_SOURCES.toml, not a gate (operator 12-04: "Who fucking cares about the fucking terms"). Whether the vendored NBA schedule
+(sportsdataverse, which republishes ESPN's) fits D1 is the operator's open W139.1 confirm. Every external feed, and the arms that would go blind without it, is
+registered in `02_ARCHITECTURE_DESIGN/DATA_SOURCES.toml`. Keys live on the box env only, never in chat or git (NFR-05).
 
 **Retired: the day-1 throughput target (operator, 2026-11-30 16:44 PT):** "that was a doctrine that was made on day 1 lol it's clearly stale". "Design for hundreds to ~1,000 evaluations per
 game, routed per bet" is no longer doctrine and nothing is built or judged against it. It was removed from CLAUDE.md, ARCHITECTURE_OVERVIEW.md,
@@ -101,17 +130,17 @@ history, and their capital-sizing rules are inert under kelly 0. They are re-der
 ## Doctrine stack — every file below carries a "Last reviewed" line and defers to this file
 | File | What it holds | Last reviewed |
 |---|---|---|
-| `CLAUDE.md` | read first by every session: Right now (generated block checked against code, `scripts/claude_md_now.py`), architecture, north star, rules | 2026-11-24 |
-| `02_ARCHITECTURE_DESIGN/DOCTRINE.md` | this file | 2026-11-28 |
-| `03_DECISIONS/ADR-0077_multi-arm-routing-doctrine.md` | the multi-arm routing rule | 2026-11-11 |
-| `02_ARCHITECTURE_DESIGN/STRATEGY_OVERVIEW.md` | strategy history and the strategies A-J | 2026-11-18 (body rewritten, W120.4) |
-| `02_ARCHITECTURE_DESIGN/ARCHITECTURE_OVERVIEW.md` | system components | 2026-11-18 (body rewritten, W120.4) |
-| `02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md` | how hypotheses are stated, tested, judged, parked and revisited; the registry of every hypothesis | 2026-11-20 (new, operator 11-20 10:10 PT) |
-| `02_ARCHITECTURE_DESIGN/DECISION_ROUTING.md` | the router | 2026-11-11 (banner) |
-| `02_ARCHITECTURE_DESIGN/COVERAGE_TARGET_MATRIX.md` | the coverage target | 2026-11-11 (banner) |
-| `02_ARCHITECTURE_DESIGN/EXECUTION_BANDS.md` | bands, live registry | 2026-11-11 (banner) |
-| `02_ARCHITECTURE_DESIGN/GRANULARITY_INDEX.md` | the granularity index | 2026-11-11 (banner) |
-| `01_SPEC/PREGAME_FEATURE_ARCHITECTURE.md` | pre-game feature classes | 2026-11-11 (banner) |
-| `00_ADMIN/README.md` | navigation hub | 2026-11-11 (banner) |
-| `.claude/commands/strategic-handoff.md` | the window's protocol | 2026-11-11 |
-| `.claude/commands/status.md` | the status command | 2026-11-11 |
+| `CLAUDE.md` | read first by every session: Right now (generated block checked against code, `scripts/claude_md_now.py`), architecture, north star, rules | 2026-11-26 |
+| `02_ARCHITECTURE_DESIGN/DOCTRINE.md` | this file | 2026-12-04 |
+| `03_DECISIONS/ADR-0077_multi-arm-routing-doctrine.md` | the multi-arm routing rule | 2026-11-24 (decision text unchanged) |
+| `02_ARCHITECTURE_DESIGN/STRATEGY_OVERVIEW.md` | strategy history and the strategies A-J | 2026-12-04 (body rewritten 2026-11-18, W120.4) |
+| `02_ARCHITECTURE_DESIGN/ARCHITECTURE_OVERVIEW.md` | system components | 2026-12-04 (body rewritten 2026-11-18, W120.4) |
+| `02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md` | how hypotheses are stated, tested, judged, parked and revisited; the registry of every hypothesis | 2026-12-04 (new 2026-11-20, operator 10:10 PT) |
+| `02_ARCHITECTURE_DESIGN/DECISION_ROUTING.md` | the router | 2026-12-04 (body rewritten to the router as built) |
+| `02_ARCHITECTURE_DESIGN/COVERAGE_TARGET_MATRIX.md` | the coverage target | 2026-11-24 |
+| `02_ARCHITECTURE_DESIGN/EXECUTION_BANDS.md` | bands, live registry | 2026-12-04 (Live Registry points at the code) |
+| `02_ARCHITECTURE_DESIGN/GRANULARITY_INDEX.md` | the granularity index | 2026-11-24 |
+| `01_SPEC/PREGAME_FEATURE_ARCHITECTURE.md` | pre-game feature classes | 2026-11-24 |
+| `00_ADMIN/README.md` | navigation hub | 2026-12-04 |
+| `.claude/commands/strategic-handoff.md` | the window's protocol | 2026-11-24 |
+| `.claude/commands/status.md` | the status command | 2026-11-24 |
