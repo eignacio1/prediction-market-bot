@@ -6,6 +6,7 @@ name: NFL Event Store
 # (row counts, sha256 of the downloaded bytes, source Last-Modified/ETag) if it changed.
 # The raw store is git-ignored and rebuilt, not stored. The schedule file (games.parquet) is rolling and overwritten
 # upstream (GG-733), so each build's snapshot is kept as an asset on the rolling release `nfl-games-snapshots`.
+# W142.3: also builds data/nfl/matchup_book_v3/ (one file per COMPLETE week, stamped known_utc) for the v3 challenger only; live book untouched.
 # Fail-closed: a failed download, check or test leaves the committed manifest untouched.
 # Public repo => free Actions minutes; no paid service, no secret, touches no cron line, no VPS, no ledger.
 # Tuesday 09:43 UTC: after Monday night football, outside the :00/:30 pile-up (GG-477).
@@ -59,15 +60,20 @@ jobs:
               --notes "One games.parquet snapshot per event-store build (nflverse overwrites the live file; GG-733)."
           gh release upload nfl-games-snapshots "$SNAP" --clobber
 
+      - name: Build the dated matchup book for the v3 challenger (W142.3, GG-2044)
+        run: python3 scripts/nfl_build_matchup_book_v3.py --store exp_output/NFL_EVENTS --out data/nfl/matchup_book_v3
+
       - name: Commit manifest if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -z "$(git status --porcelain -- 02_ARCHITECTURE_DESIGN/NFL_ENGINE/event_store_manifest.json)" ]; then
-            echo "manifest unchanged"
+          # *.csv is git-ignored repo-wide: the book's week files are force-added on purpose.
+          git add -f data/nfl/matchup_book_v3
+          git add 02_ARCHITECTURE_DESIGN/NFL_ENGINE/event_store_manifest.json
+          if git diff --cached --quiet; then
+            echo "manifest and matchup book unchanged"
           else
-            git add 02_ARCHITECTURE_DESIGN/NFL_ENGINE/event_store_manifest.json
-            git commit -m "NFL event store: manifest refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "NFL event store: manifest + matchup book v3 refresh $(date -u +%Y-%m-%dT%H:%MZ)"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
