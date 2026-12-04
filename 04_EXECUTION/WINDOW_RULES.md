@@ -54,6 +54,8 @@ new rule replaces or merges with an old one.
 12. **At every close, from fresh box reads:** recompute the distance table (distance_read, d6_read, state_of_the_bot_read),
     run `claude_md_now.py --write`, rewrite CLAUDE.md's window lines, review DOCTRINE.md, check every block against GitHub.
     If a read can't be run, the sitrep says "not recomputed" in its first line. (W69, Hard Rule 16)
+    Heavy reads (d6_read, capacity_read) go one at a time and outside slate hours: the window's own reads count against the memory
+    floor it gates on (W87). The box-task bridge runs only in its own worktree (W87).
 13. **Read the box's memory at every close** (box_memory_read: MemAvailable at peak, OOM kills / 24 h) and put it in the
     sitrep. Never carry a memory number from a document. (GG-2014, 11-28)
 

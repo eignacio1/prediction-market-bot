@@ -464,3 +464,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 **What:** ran `git stash` then `git stash pop` in the W142.2 worktree to compare test results without my changes. Stashes are shared by every worktree; another session pushed one on top in between, so my pop applied THEIRS (85 NFL matchup-book files + 4 edits) into my worktree and dropped it from the list. CLAUDE.md Step 0 already forbids unscoped stash.
 **Impact:** none lost. Rebuilt the stash from the applied state (`git stash create` + `store`, 89 files, now `stash@{0}` labelled RESTORED by W142.2), removed their files from my worktree with path-scoped commands, restored my files from my own stash commit. Their worktree was without its changes for ~10 min. **Pattern:** GUARDRAIL, ignoring a written rule.
 **Rule:** never `git stash` in this repo; to compare against HEAD, use `git worktree add` or `git show HEAD:path`.
+
+### W87 — 2026-12-04 15:07 PT · SW-10 · the window's own box reads pushed memory under the floor, and its box-task bridge checked out branches in the shared working tree
+**What:** five read-only box tasks filed together at 23:05Z (d6_read 202 MB among them) during the NHL slate's busy hour; MemAvailable fell to 179 MB (23Z), under the 250 MB floor that gates the depth switches. Separately, `boxtask.sh` ran `git checkout -B` in the main working tree, where uncommitted doctrine edits sat; caught before it ran there.
+**Impact:** one more red hour in the memory gate the window itself reads; no OOM. No edit lost.
+**Rule:** heavy reads (d6_read, capacity_read) go one at a time and outside slate hours; 144.5 makes box tasks wait for headroom. The bridge runs only in its own worktree (`boxtask_wt.sh`, /home/claude/boxwt).

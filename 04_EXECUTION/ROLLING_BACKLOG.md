@@ -12,188 +12,209 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 
 ### B-135 · GG-2013: RUNTIME_REGISTRY status flips to live in the same PR as every install, plus a box check of installed crontab blocks vs registry status
 
-- order 7 · lane: PLUMBING · rank: plumbing · wave: SW-10
+- order 9 · lane: PLUMBING · rank: plumbing · wave: SW-10
 - **measure:** PLUMBING (surface truth)
 - **why:** SW-10 11-30: the window runs the GREEN read + five installs tonight with one registry-flip PR (mem_sample flipped in #640).
 - **source:** SW-9 handoff 2026-11-26
 
 ### B-119 · archive_dense_install: gate PASS at 30.5 MB/day (W127.4 #574); operator approval by name
 
-- order 8 · lane: execution · rank: install · wave: install on approval
+- order 10 · lane: execution · rank: install · wave: install on approval
 - **measure:** PROOF P3: props / 5-min / trade-print data for H1, H3, H4
 - **why:** 124.4 gate refused at 74% disk (projected 93.9%)
 - **source:** PR #556
 
 ### B-128 · data_offload_install: operator approval by name (gate PASS 12 MB/day; MoneyPuck terms: free non-commercial, credit MoneyPuck.com); then Muse retire list in the Monday message after the first nightly run
 
-- order 9 · lane: DATA · rank: plumbing · wave: approval pending
+- order 11 · lane: DATA · rank: plumbing · wave: approval pending
 - **measure:** D4 families fetched by the server 0 -> 4
 - **why:** Operator 11-24 21:59 PT: "let's set up crons for what we can and have Muse do work that's substantive and valuable that we CAN'T do here."
 - **source:** W128.5 handoff
 
 ### B-149 · Root cause of box memory: recurring jobs stop loading whole logs (allowlist burn-down, a block every wave until recurring readers = 0)
 
-- order 6 · lane: flex · rank: plumbing · wave: 141
+- order 8 · lane: flex · rank: plumbing · wave: 141
 - **measure:** recurring whole-log readers on tests/ledger_read_allowlist.txt -> 0; allowlist lines (155 calls / 89 files on 12-02)
-- **why:** W79: eight memory blocks in seven waves fixed symptoms; memory grows with the logs. Operator 12-02 19:36 PT. | W138.5: recurring whole-log readers 30 -> 16 (all JSON docs); batch 2 = W139.3 (per-hour named processes). | W139.3: -m jobs named, calibration report + NBA engine stream; GG-2034 detector blind spot -> W140.4.
+- **why:** W79: eight memory blocks in seven waves fixed symptoms; memory grows with the logs. Operator 12-02 19:36 PT. | W138.5: recurring whole-log readers 30 -> 16 (all JSON docs); batch 2 = W139.3 (per-hour named processes). | W139.3: -m jobs named, calibration report + NBA engine stream; GG-2034 detector blind spot -> W140.4. | W144: not a block (plumbing cap); 144.5 takes the read side of memory.
 - **source:** W79 / ADR-0079
 
-### B-165 · coverage.d6_layers layer 5 counts measured net per leaf (theoretical from shadow rows, labelled), not games logged (D6, DOCTRINE §7)
+### B-171 · NFL coverage tendency x offence response into the NFL game trees as a logged split (rule-25 connector, seat N20)
 
-- order 1 · lane: proof · rank: depth · wave: 143
-- **measure:** D6 honest count
-- **why:** Operator D6 12-04 | W142.5 vanished; re-issued W143.1.
-- **source:** DECISION_LOG SW-10 D6
+- order 1 · lane: depth · rank: depth · wave: 144
+- **measure:** D1 matchup / D5(b) NFL
+- **why:** no live model conditions on matchup
+- **source:** W144
 
-### B-167 · NBA same-game combo T3 SHADOW (T1/T2 if disk fits)
+### B-172 · GG-2031: the quarter of the slate that never reaches the router, causes counted, live causes fixed behind PM_SLATE_COVERAGE
 
-- order 2 · lane: proof · rank: breadth · wave: 143
-- **measure:** B1 / B4
-- **why:** combo shadow runs; cells unregistered
-- **source:** W143
+- order 2 · lane: proof · rank: proof · wave: 144
+- **measure:** P3 evidence rate
+- **why:** GG-2031
+- **source:** W144
 
-### B-168 · NHL T5 cells as a time-remaining slice of the in-play pricer
+### B-173 · Placement A/B: game parity + rest lifetime (placement brief's two fixes), OFF until after Look 2
 
-- order 3 · lane: proof · rank: breadth · wave: 143
-- **measure:** B1 / B3 NHL
-- **why:** nhl_inplay installed 12-04
-- **source:** W143
+- order 3 · lane: proof · rank: execution · wave: 144
+- **measure:** E1 / E3
+- **why:** brief 141.5
+- **source:** W144
 
-### B-169 · NBA rotation/usage change split S7 + PM_NBA_BOX_SOURCE reaches box-score jobs
+### B-174 · Multi-game NBA parlays as SHADOW in the combo shadow (own ledger), MULTIGAME_COMBO T3
 
-- order 4 · lane: proof · rank: depth · wave: 143
-- **measure:** D5(b) NBA
-- **why:** usage waited on box scores (GG-2036)
-- **source:** W143
+- order 4 · lane: proof · rank: breadth · wave: 144
+- **measure:** B1 / B4 + pot of gold
+- **why:** retail parlays first (10-16)
+- **source:** W144
 
-### B-170 · Disk growth rate to <=0.2%/day at the writers (GG-2049, third pass) + stale RUNTIME_REGISTRY status lines
+### B-175 · Box headroom: EXP-047 closed-day rotation + compression offline (readers read the union), box-task reads wait for memory
 
-- order 5 · lane: flex · rank: plumbing · wave: 143
-- **measure:** disk %/day; installs unblocked
-- **why:** disk gate refuses all installs
-- **source:** GG-2049
+- order 5 · lane: flex · rank: plumbing · wave: 144
+- **measure:** disk %/day; memory floor
+- **why:** GG-2049
+- **source:** W144
 
 ## NEXT — drawn into the next wave or two
 
 ### B-134 · Muse goalie / referee files on the box: vendor the small snapshot files at the pinned SHA (window recommends) or a read-only token; pin bump past 2026-11-24 after Muse resumes 11-30
 
-- order 13 · lane: DATA · rank: plumbing · wave: operator decision
+- order 15 · lane: DATA · rank: plumbing · wave: operator decision
 - **measure:** D5(b) NHL confirmed-starter leaves 0 -> n
 - **why:** W129.1: confirmed-starter leaves 0 until Muse files land | SW-10 11-30: Muse resumed and saves via the API; W136.1 vendored archive tables (#653), goalie / referee files next. | 12-01 audit: filters/nhl_depth.py already has goalie@game / officials@game (EXP-NHLDEPTH-001); the job is vendoring the data and bumping its pinned SHA, no new splits. | 12-04 audit: expected goalie already from the event store (W129.1); the real gap is Muse files on the box (token vs vendoring = operator) and the pin is in PREREG line 13 (amendment = operator).
 - **source:** W129.1 handoff
 
 ### B-017 · NBA store refresh lag: the last game date trails by about two days
 
-- order 14 · lane: flex · rank: plumbing · wave: 116 (Haiku): NBA store refresh lag
+- order 16 · lane: flex · rank: plumbing · wave: 116 (Haiku): NBA store refresh lag
 - **measure:** store lag <= 1 day
 - **why:** 15:46Z refresh line live; confirm the store reaches yesterday after its first run (next window).
 - **source:** 95.1 handoff (observed)
 
 ### B-074 · Governance: gap burn-down (250 OPEN) folded into blocks touching the same files
 
-- order 15 · lane: window · rank: plumbing · wave: folded into B-098
+- order 17 · lane: window · rank: plumbing · wave: folded into B-098
 - **measure:** OPEN gaps
 - **why:** Build continues whatever the edge evidence says; tests judge cells, not whether we build
 - **source:** Operator 11-09 21:29 PT ("it'll stay fkn negative for a while"); ADR-0073 / ADR-0075
 
 ### B-141 · Switch-ons once the box is GREEN: NBA engine v4, NFL engine v3, PAM / archive split logging, NFL combo shadow (install by name), props demo orders
 
-- order 10 · lane: flex · rank: engine · wave: after GREEN
+- order 12 · lane: flex · rank: engine · wave: after GREEN
 - **measure:** B4, D1, E1
-- **why:** All built flag OFF in Waves 132-136; each needs GREEN and, for installs, the operator's named approval. | 12-03 operator decisions: pot-of-gold weekly via evidence_weekly_install once GREEN (D4); NFL per-leaf withholding off after Look 2 12-08 (D3).
+- **why:** All built flag OFF in Waves 132-136; each needs GREEN and, for installs, the operator's named approval. | 12-03 operator decisions: pot-of-gold weekly via evidence_weekly_install once GREEN (D4); NFL per-leaf withholding off after Look 2 12-08 (D3). | 12-04: NBA box source switched on by the window; evidence_weekly installed with the pot-of-gold flag (D4); v3 is the operator's call; split switches wait for memory.
 - **source:** SW-10 11-30
 
 ### B-142 · Placement switch-on (H-EXEC-5 / placement branch) after H-EXEC-4 LOOK_1 + operator approval
 
-- order 11 · lane: proof · rank: proof · wave: after LOOK_1
+- order 13 · lane: proof · rank: proof · wave: after LOOK_1
 - **measure:** E1 fill rate per book
 - **why:** W133.2: 93% of demo orders never fill (no flow at our price).
 - **source:** W133.2 / W135.3
 
 ### B-148 · NBA props layer 2: the 12 prop cells now at layer 1 stop at market state; credit logged prop prices or log them (needs props_arm_orders_install after GREEN)
 
-- order 12 · lane: proof · rank: depth
+- order 14 · lane: proof · rank: depth
 - **measure:** D6 NBA
 - **why:** d6_read 20261203T032055Z: NBA layer 1 24, layer 2 12; the 12 prop cells are the layer-2 gap.
 - **source:** box d6_read 12-03
+
+### B-177 · Kalshi `result` as a second settlement source for NBA / NHL game-market shadow rows (settle_source field, equality proof)
+
+- order 6 · lane: proof · rank: proof
+- **measure:** rows settled; SPOF on API-Sports free plan
+- **why:** ESPN stalled settlement 12-02..12-04
+- **source:** W144 audit
+
+### B-178 · GG-2051: LeafMap.decide sides POT_OF_GOLD (longshot side, side check, test)
+
+- order 7 · lane: proof · rank: pot_of_gold
+- **measure:** pot-of-gold arm reachable from a leaf map
+- **why:** GG-2051
+- **source:** SW-10 doctrine review
 
 ## LATER — in scope, waiting on data, a date or a higher ticket
 
 ### B-063 · News lag at trade-print resolution (Kalshi public trades) - is there a minutes-long window the 20-min archive missed
 
-- order 19 · lane: quant · rank: 4 · wave: 123.3 (H3)
+- order 21 · lane: quant · rank: 4 · wave: 123.3 (H3)
 - **measure:** lag to half / full adjustment and net per news type
 - **why:** 107.2 could not see under 20 minutes; H3 parked 11-20; needs forward trade prints (B-114 install) first
 - **source:** SW-9 W107 close
 
 ### B-073 · Architecture / scaffolding: engine-to-registry wiring so a new market family is a config row, not a build (ADR-0073 "one engine prices the whole board")
 
-- order 20 · lane: flex · rank: plumbing · wave: after D6 > 20 cells
+- order 22 · lane: flex · rank: plumbing · wave: after D6 > 20 cells
 - **measure:** families added by config
 - **why:** Build continues whatever the edge evidence says; tests judge cells, not whether we build
 - **source:** Operator 11-09 21:29 PT ("it'll stay fkn negative for a while"); ADR-0073 / ADR-0075
 
 ### B-014 · PAM into the engines (NBA first): archetypes as engine inputs, tested held-out
 
-- order 21 · lane: engine · rank: 6
+- order 23 · lane: engine · rank: 6
 - **measure:** PAM factors applied in an engine
 - **why:** PAM pays only through an engine; its standalone tests were null (89.5).
 - **source:** operator 10-14 (PAM piped into the engines)
 
 ### B-015 · Ladder ride on NBA / NHL ladders (EXP-043's pooled hypothesis accrues from 10-28)
 
-- order 22 · lane: proof · rank: 1
+- order 24 · lane: proof · rank: 1
 - **measure:** EXP-043 rows by sport
 - **why:** The only ride mechanism we can see; NBA / NHL ladders started archiving 10-28.
 - **source:** EXP-043
 
 ### B-016 · NBA officials known before the price: a capture route for crew assignments (GG-1390)
 
-- order 23 · lane: flex · rank: plumbing
+- order 25 · lane: flex · rank: plumbing
 - **measure:** officials factor usable pre-game
 - **why:** Crews have no pre-game timestamp, so the officials factor is an upper bound.
 - **source:** 93.2, GG-1390, Muse R-040
 
 ### B-021 · Wire the accepted gate (position_gate.py) only after a cell passes a look
 
-- order 24 · lane: proof · rank: 1 · wave: after a pass
+- order 26 · lane: proof · rank: 1 · wave: after a pass
 - **measure:** a gate with a non-zero skill weight
 - **why:** No model earns a weight today (94.Q); wiring an empty gate changes nothing.
 - **source:** 85.2, 94.Q
+
+### B-176 · Remove the legacy Brier-skill FADE gate from router.py (never routes on the shadow path; DOCTRINE §1)
+
+- order 75 · lane: flex · rank: plumbing
+- **measure:** code conforms to DOCTRINE §1
+- **why:** doctrine audit 12-04
+- **source:** SW-10 doctrine review
 
 ## PARKED — out of scope until the operator says otherwise
 
 ### B-001 · NBA engine v3 (EXP-044c): installed 11-04 03:30Z; log every game (5 of 11 missed on 11-04, OOM) and read its first week
 
-- order 25 · lane: engine · rank: 2 · wave: superseded: NBA engine judged per leaf through the tree (B-094)
+- order 27 · lane: engine · rank: 2 · wave: superseded: NBA engine judged per leaf through the tree (B-094)
 - **measure:** D4 NBA engine pricing live boards; arms logging 0 -> 2 with rows; engine input classes 4 -> up to 7
 - **why:** v3 logging since 11-04 03:30Z (412 rows) but silent for 5 games (OOM).
 - **source:** 95.1 handoff, GG-1450
 
 ### B-008 · NBA and NHL calibration scan (89.2's method) on the new archive rows, as discovery; freeze survivors for a forward test
 
-- order 26 · lane: proof · rank: 1 · wave: superseded by B-094 (calibration scan becomes the long-history prior)
+- order 28 · lane: proof · rank: 1 · wave: superseded by B-094 (calibration scan becomes the long-history prior)
 - **measure:** in-season ride candidates (IN_SAMPLE) 0 -> n; frozen 0 -> n
 - **why:** Every ride cell so far is MLB; NBA / NHL prices have been archived since 10-28 and need about two weeks of rows.
 - **source:** 91.3 / 92.1 not-done part; GG-1250
 
 ### B-022 · Parlay / combo families into the archive and a cell (GG-1250 remainder)
 
-- order 27 · lane: flex · rank: 8
+- order 29 · lane: flex · rank: 8
 - **measure:** B4 parlays 0 -> 1
 - **why:** Superseded 11-11: the pot of gold is an arm of the same tree now (DOCTRINE §6), not a phase after the standard board. Kept PARKED only as a pointer to B-143.
 - **source:** GG-1250
 
 ### B-023 · Polymarket: any build work
 
-- order 28 · lane: flex · rank: -
+- order 30 · lane: flex · rank: -
 - **measure:** -
 - **why:** Operator 10-27 17:31 PT: "we're not building shit for polymarket yet".
 - **source:** operator
 
 ### B-025 · New sports, and the T5 band
 
-- order 29 · lane: flex · rank: 8
+- order 31 · lane: flex · rank: 8
 - **measure:** B3 5 of 5
 - **why:** Breadth outran proof; expansion ranks last.
 - **source:** ranking 10-27
@@ -202,287 +223,322 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 
 ### B-121 · ~~H-EXEC-4 first look 2026-12-01 (O'Brien-Fleming; frozen at #554) + the weekly evidence look reading C2 and combo candidates~~
 
-- order 16 · lane: PROOF · rank: proof · wave: SW-10 first wave (look 12-01)
+- order 18 · lane: PROOF · rank: proof · wave: SW-10 first wave (look 12-01)
 - **measure:** P2 / E2
 - **why:** Operator 11-24 18:27 PT: "set up the next wave - back to 4 ... we'll handoff after 130 finishes so you better set your backlog accordingly" | SW-10 11-30: the window reads it at 12-01 10:30Z (time-bound; not a wave block). | 12-01: weekly evidence cron does not run it; W137.5 runs the frozen look. | DONE 12-03: Look 1 = continue (#666). Look 2 12-08 10:00Z is a window task (scheduled), not a block.
 - **source:** SW-9 plan 2026-11-24
 
 ### B-136 · ~~Fill lookups: the state page's fill lookup ran out of budget (2,053 GETs) - NBA 41 of 1,686 placed looked up, NHL 0 of 316; get E1 / E2 / E3 per book from a complete fill join~~
 
-- order 17 · lane: EXECUTION · rank: execution · wave: SW-10
+- order 19 · lane: EXECUTION · rank: execution · wave: SW-10
 - **measure:** E1 / E2 / E3 per book
 - **why:** Done: complete fill join (#608, W131.3), d6 layer 7 (#637), distance E rows (#652).
 - **source:** STATE_OF_THE_BOT 2026-11-26
 
 ### B-096 · ~~Muse watchdog repair: the nightly sweep has failed to start since 11-13 (environment error); recreate it if 11-16 fails; move its fixes into the Monday message only (TO_MUSE fetch is safety-flagged on Muse's side)~~
 
-- order 18 · lane: window · rank: plumbing · wave: 116 (window)
+- order 20 · lane: window · rank: plumbing · wave: 116 (window)
 - **measure:** sweep runs / week
 - **why:** Done: the window checks Muse in-session and by scheduled checks (11-30); old sweep trigger retired.
 - **source:** SW-9 Fable review 2026-11-16
 
 ### B-129 · ~~NFL in-play: a free live game-state feed for the T4NFL cells, replayed on recorded games, shadow behind PM_NFL_INPLAY, install built~~
 
-- order 30 · lane: BREADTH · rank: breadth · wave: 130.1
+- order 32 · lane: BREADTH · rank: breadth · wave: 130.1
 - **measure:** B1 / B3
 - **why:** 16 NFL cells are in-play with no NFL live feed (W122.3); operator 11-25 16:09 PT: "Give me two more blocks to send"
 - **source:** SW-9 2026-11-25
 
 ### B-131 · ~~NBA props kept leaves (14 of 143, EXP-NBAPROPS-001) place flat demo orders under their own forward PREREG; E1 / E2 / E3 on props~~
 
-- order 31 · lane: EXECUTION · rank: execution · wave: 130.2
+- order 33 · lane: EXECUTION · rank: execution · wave: 130.2
 - **measure:** E1 / E2 / E3 props; D6 props layers 6-7
 - **why:** EXECUTION is the weakest pillar; paper rows are not execution evidence (GG-527)
 - **source:** SW-9 plan 2026-11-26
 
 ### B-024 · ~~Pot of gold as an ARM of the tree, now: Kalshi combo (parlay) markets priced from the engine joint draws and logged (KXMVENBASINGLEGAME etc.); longshot leaves scored per leaf (0 of 18 earned, W125.3)~~
 
-- order 32 · lane: engine · rank: 8 · wave: 130.3
+- order 34 · lane: engine · rank: 8 · wave: 130.3
 - **measure:** -
 - **why:** Operator 11-05: "we should have the pot of gold decision trees routed in too" - an arm of the same tree now, not a later phase (DOCTRINE §6, D-08); D-09 "beating buddy off his phone placing parlays, that's the first step".
 - **source:** CLAUDE.md north star
 
 ### B-124 · ~~Combo arm per leaf after a week of forward rows / RFQ quotes (COMBO_PREREG frozen at c9c9a63)~~
 
-- order 33 · lane: ARMS · rank: arms · wave: 130.3
+- order 35 · lane: ARMS · rank: arms · wave: 130.3
 - **measure:** B4 / P2
 - **why:** Operator 11-24 18:27 PT: "set up the next wave - back to 4 ... we'll handoff after 130 finishes so you better set your backlog accordingly"
 - **source:** SW-9 plan 2026-11-24
 
 ### B-132 · ~~PAM classifies from data: point-in-time NBA archetypes from production profiles (how a stat is produced), H-DEPTH-PAM-5 (archetype x opponent archetype) pre-registered on forward rows~~
 
-- order 34 · lane: DEPTH · rank: depth · wave: 130.4
+- order 36 · lane: DEPTH · rank: depth · wave: 130.4
 - **measure:** D5(b) NBA PAM classification; D3
 - **why:** Operator 2026-11-24 22:55 / 23:00 PT: "it's not even 1/4 built out yet - it's almost common sense like obviously Zubac's 10 rebounds aren't the same as Wembys 10 rebounds"; "it's so valuable like unbelievably valuable that's the literal inception of my \"granularity index\" idea"
 - **source:** SW-9 plan 2026-11-26
 
 ### B-133 · ~~Every live writer has a liveness probe (EXP-047 props, C2, S, combos, in-play missing from silent_arms); d6_read empty output fixed; STATE_OF_THE_BOT.md generated from box reads for SW-10~~
 
-- order 35 · lane: PROOF · rank: proof · wave: 130.5
+- order 37 · lane: PROOF · rank: proof · wave: 130.5
 - **measure:** live writers probed x/y -> y/y; D6 fresh
 - **why:** Silent-arms read 2026-11-26T00:21Z lists no EXP-047 props line; d6_read 00:30Z printed nothing
 - **source:** SW-9 2026-11-26
 
 ### B-125 · ~~Window handoff SW-9 -> SW-10 after Wave 130: doctrine stack review, distance table recomputed, backlog groomed, WINDOW_ERROR_LOG lessons, Muse checklist handed over~~
 
-- order 36 · lane: PLUMBING · rank: plumbing · wave: handoff
+- order 38 · lane: PLUMBING · rank: plumbing · wave: handoff
 - **measure:** handoff
 - **why:** Operator 11-24 18:27 PT: "set up the next wave - back to 4 ... we'll handoff after 130 finishes so you better set your backlog accordingly"
 - **source:** SW-9 plan 2026-11-24
 
 ### B-122 · ~~NHL engine depth: goalie / referee / availability splits built behind PM_NHL_DEPTH (W128.1); next: pinned-SHA Muse snapshot fetch, prior starters from the NHL event store, switch on in shadow, leaves recounted~~
 
-- order 37 · lane: DEPTH · rank: depth · wave: 129.1
+- order 39 · lane: DEPTH · rank: depth · wave: 129.1
 - **measure:** D4 / D5(b) NHL
 - **why:** Operator 11-24 18:27 PT: "set up the next wave - back to 4 ... we'll handoff after 130 finishes so you better set your backlog accordingly"
 - **source:** SW-9 plan 2026-11-24
 
 ### B-127 · ~~EXP-047 shrunk-mu challenger: C2 usage shift x PAM-3 stability shrinkage, pre-registered on data neither test read, logged in shadow beside C2~~
 
-- order 38 · lane: DEPTH · rank: depth · wave: 129.2
+- order 40 · lane: DEPTH · rank: depth · wave: 129.2
 - **measure:** D3 / D5(b) NBA PAM class 3
 - **why:** H-DEPTH-PAM-3 SUPPORTED (W128.4); PREREG section 7 names this challenger as the path to applied
 - **source:** SW-9 plan 2026-11-25
 
 ### B-123 · ~~MLB engine price as a layer-1 input: the 2027 forward pre-registration and the spring dry runs~~
 
-- order 39 · lane: DEPTH · rank: depth · wave: 129.3
+- order 41 · lane: DEPTH · rank: depth · wave: 129.3
 - **measure:** D6 MLB (opening day)
 - **why:** Operator 11-24 18:27 PT: "set up the next wave - back to 4 ... we'll handoff after 130 finishes so you better set your backlog accordingly"
 - **source:** SW-9 plan 2026-11-24
 
 ### B-117 · ~~PAM point-in-time state tables: player_state, availability_profile, trait_reliability (schema + store, no ingestion) (GG-2005)~~
 
-- order 40 · lane: D5 · rank: PAM schema · wave: 129.4
+- order 42 · lane: D5 · rank: PAM schema · wave: 129.4
 - **measure:** D5(a) cluster designs / PAM core; classes 2 and 4 get a home
 - **why:** Operator 11-21 12:34 PT, PAM design note from the fantasy hotline test: "each must reach APPLIED, not stop at interpreted" (design motivation, not evidence)
 - **source:** operator 2026-11-21 12:34 PT; 02_ARCHITECTURE_DESIGN/PAM_ATTRIBUTE_CLASSES.md
 
 ### B-110 · ~~Hypothesis Doctrine registry backfilled: every hypothesis since EXP-001 / HYP-010, live or parked, in full detail; a generator flags unregistered pre-registrations~~
 
-- order 41 · lane: PROOF · rank: registry · wave: 129.5
+- order 43 · lane: PROOF · rank: registry · wave: 129.5
 - **measure:** hypotheses registered by status; unregistered pre-registrations 0
 - **why:** Operator 11-20 10:10 PT: "a Hypothesis Doctrine doc where we have all hypotheses (including ones parked for R&D) listed in comprehensive detail"
 - **source:** operator 2026-11-20 10:10 PT
 
 ### B-130 · ~~NHL in-play: a free live game-state feed (NHL API) for the T4NHL cells, replayed on recorded games, shadow behind PM_NHL_INPLAY, install built~~
 
-- order 42 · lane: BREADTH · rank: breadth · wave: 129.7
+- order 44 · lane: BREADTH · rank: breadth · wave: 129.7
 - **measure:** B1 / B3
 - **why:** No NHL in-play cell logs; operator 11-25 16:09 PT: "Give me two more blocks to send"
 - **source:** SW-9 2026-11-25
 
 ### B-137 · ~~Router v2 pools the new split candidates (PAM, archive) so leaves share evidence instead of each waiting alone~~
 
-- order 43 · lane: quant · rank: proof · wave: 137
+- order 45 · lane: quant · rank: proof · wave: 137
 - **measure:** leaves with an arm under router v2; candidate splits scored pooled
 - **why:** Fable review 11-16 I-1: the evidence rate is the binding constraint; more independent splits push verdicts away. Operator 11-30 22:15 PT: keep building the arms, wired so their evidence can be judged.
 - **source:** PROJECT_REVIEW_2026-11-16_FABLE + W77
 
 ### B-138 · ~~Layer-1 coverage: the NBA engine prices the registered NBA cells that have no simulated probability on the box~~
 
-- order 44 · lane: engine · rank: engine · wave: 137
+- order 46 · lane: engine · rank: engine · wave: 137
 - **measure:** D6 NBA; layer-1 cells NBA
 - **why:** Fable I-7 / IT-8: D6 plateaus near ~30 until engines price the remaining families; one sport per wave, NBA first.
 - **source:** PROJECT_REVIEW_2026-11-16_FABLE
 
 ### B-139 · ~~NHL PAM archetypes become NHL tree split candidates (PAM_CELLS for NHL), flag OFF~~
 
-- order 45 · lane: engine · rank: pam · wave: 137
+- order 47 · lane: engine · rank: pam · wave: 137
 - **measure:** D5(b) NHL; assets reaching a tree
 - **why:** Asset registry 12-01: NHL PAM is loadable but no NHL tree uses it (WINDOW_RULES 25).
 - **source:** W136.2 + ASSET_REGISTRY
 
 ### B-140 · ~~Prize sizing per cell from the complete fill join: fillable size x net per filled contract, to rank which cells to wire and switch on first~~
 
-- order 46 · lane: quant · rank: quant · wave: 137
+- order 48 · lane: quant · rank: quant · wave: 137
 - **measure:** $/day per cell at $1k / $10k / $100k
 - **why:** Fable I-2: the prize has never been sized against real fills; capacity table (11-20) predates the fill join. | 12-01 audit: per-cell net is below judged n (NHL 3 fills, NFL 16); rank by capacity, show net only with n and a judged-n flag. | DONE 12-03: PRIZE $163/day [-213, 539] at $10k, 0/54 judged (#659 #663).
 - **source:** PROJECT_REVIEW_2026-11-16_FABLE I-2
 
 ### B-143 · ~~Pot-of-gold evidence path: router v2 has no POT_OF_GOLD arm and its pooling excludes deep longshots; give longshots / combos a skew-robust e-process so the arm can earn~~
 
-- order 47 · lane: proof · rank: proof · wave: 138
+- order 49 · lane: proof · rank: proof · wave: 138
 - **measure:** pot-of-gold leaves with an arm
 - **why:** 12-01 audit: pipeline.py ARMS excludes it, model.py excludes deep longshots, longshot_cells.toml all IN_SAMPLE: the arm DOCTRINE §6 says exists cannot earn.
 - **source:** independent audit 12-01 + DOCTRINE §6
 
 ### B-144 · ~~Box memory: cut run_nba_pregame_shadow_settle.py (519 MB) and run_evidence_weekly.py (736 MB peak) so the GREEN read passes~~
 
-- order 48 · lane: flex · rank: plumbing · wave: 137
+- order 50 · lane: flex · rank: plumbing · wave: 137
 - **measure:** min MemAvailable at the slate / settle peak
 - **why:** 12-01 GREEN read failed on these two (mem_sample_read 10:31Z).
 - **source:** SW-10 12-01
 
 ### B-145 · ~~Box memory GG-2030: cut demo_fill_forward_report.py (562 MB at the 23 MB minimum, cron 11:25Z) and name the 12-02 17-23Z low-memory process~~
 
-- order 49 · lane: flex · rank: plumbing · wave: 138
+- order 51 · lane: flex · rank: plumbing · wave: 138
 - **measure:** min MemAvailable at the slate / settle peak (GREEN gates 5 installs + B-141)
 - **why:** W137.4 handoff + mem_sample_read 20261203T0109Z.
 - **source:** GG-2030
 
 ### B-146 · ~~Connector: filter_leaves logging hook in route_row + NHL pam_inputs provider, flag OFF, so PAM / archive / NHL leaves reach the tree logs~~
 
-- order 50 · lane: proof · rank: depth · wave: 138
+- order 52 · lane: proof · rank: depth · wave: 138
 - **measure:** D5(b) applied; share of NHL rows with a known PAM leaf
 - **why:** W137.1 handoff (hook not landed) + W137.3 handoff (leaf unknown on every row). Without it the 137.1 / 137.3 flags are inert.
 - **source:** W137.1 / W137.3 handoffs
 
 ### B-147 · ~~Evidence rate: funnel from slate to settled fill per sport x family x arm; fix demo caps with no derivation (flag OFF)~~
 
-- order 51 · lane: proof · rank: proof · wave: 138
+- order 53 · lane: proof · rank: proof · wave: 138
 - **measure:** arm-order games / week per family; earliest-earned-arm date
 - **why:** W137.1 power calendar: at 8.24 games/wk a +0.10 leaf earns ~2027-05, +0.05 not this season. Fable I-1: the evidence rate binds.
 - **source:** W137.1 handoff + fill join 12-03
 
 ### B-150 · ~~ESPN 403 (GG-2033): inventory every ESPN consumer, NBA tips from a vendored schedule, C2 / S cause; no routing around the block~~
 
-- order 52 · lane: flex · rank: breadth · wave: 139
+- order 54 · lane: flex · rank: breadth · wave: 139
 - **measure:** silent arms (3 NBA) -> 0; stale inputs listed
 - **why:** silent_arms 12-03 05:48Z; GG-2033
 - **source:** W138.3c + audit
 
 ### B-151 · ~~GG-2022: does export_leaf_map drop held-out games? fix the export without touching frozen v1; v1/v2 brief for GG-2010~~
 
-- order 53 · lane: proof · rank: depth · wave: 140
+- order 55 · lane: proof · rank: depth · wave: 140
 - **measure:** D6 layer 5 (what-if)
 - **why:** d6_read 12-03 unwired_cause; audit 12-02 | W139.2 left nothing on main; re-issued as W140.3.
 - **source:** GG-2010 / GG-2022
 
 ### B-152 · ~~Leaf map v2 as a pre-registered shadow challenger to frozen v1 (GG-2010, decision D2), scoped from W139.2's brief~~
 
-- order 54 · lane: proof · rank: depth · wave: 141
+- order 56 · lane: proof · rank: depth · wave: 141
 - **measure:** D6 layers 4-5 (challenger); LEAF-MAP-FWD untouched
 - **why:** Operator 12-03 D2: keep v1 frozen until its judged n; build v2 alongside.
 - **source:** DECISION_LOG SW-10 D2
 
 ### B-153 · ~~The project as a living tree at the bottom of the Visual Dashboard: roots = sources, trunk = D6 layers, leaves = all 129 cells, fruit = wins; drill-down~~
 
-- order 55 · lane: flex · rank: plumbing · wave: 139
+- order 57 · lane: flex · rank: plumbing · wave: 139
 - **measure:** operator sees every cell's state and breakages at a glance (dashboard)
 - **why:** Operator 12-03 16:37-16:42 PT, sample approved ('beautiful').
 - **source:** operator 12-03
 
 ### B-154 · ~~NFL after ESPN: manual resolver onto Kalshi result, injuries via nflverse with capture-time PIT, in-play pricer logs BLIND, registry live~~
 
-- order 56 · lane: flex · rank: breadth · wave: 140
+- order 58 · lane: flex · rank: breadth · wave: 140
 - **measure:** NFL rows resolved / provenance; GG-2037
 - **why:** GG-2037; audit 12-03
 - **source:** W139.1
 
 ### B-155 · ~~NBA box scores + schedule refresh from permitted sources; PAM5 silent probe (GG-2036, GG-2040, GG-2041)~~
 
-- order 57 · lane: flex · rank: breadth · wave: 140
+- order 59 · lane: flex · rank: breadth · wave: 140
 - **measure:** props engine inputs stale games -> 0
 - **why:** GG-2036
 - **source:** W139.1
 
 ### B-156 · ~~Evidence clock: every built split logs its leaf on every route row (3 flags, shipped OFF, window switches after GREEN)~~
 
-- order 58 · lane: proof · rank: depth · wave: 141
+- order 60 · lane: proof · rank: depth · wave: 141
 - **measure:** D5(b) applied; splits logging
 - **why:** W81 realignment; W138.2 hook built and off
 - **source:** operator 12-03 'too much drift'
 
 ### B-157 · ~~NBA next factor class aggregated -> applied (likely rest/travel/density from the vendored schedule) as pre-registered S6~~
 
-- order 59 · lane: proof · rank: depth · wave: 141
+- order 61 · lane: proof · rank: depth · wave: 141
 - **measure:** D5(b) NBA
 - **why:** NBA speed lane; usage waits on GG-2036
 - **source:** W141
 
 ### B-158 · ~~NFL engine v3 (weather + matchup) as a logging challenger in run_pregame_shadow T1 (flag OFF until GREEN)~~
 
-- order 60 · lane: proof · rank: depth · wave: 141
+- order 62 · lane: proof · rank: depth · wave: 141
 - **measure:** D1 / D3 / D4 NFL
 - **why:** W136.3 built, never run
 - **source:** W141
 
 ### B-159 · ~~Placement decision brief for Look 2 (12-08): fills/games per week and net per fill under H-EXEC-5 vs today~~
 
-- order 61 · lane: proof · rank: execution · wave: 141
+- order 63 · lane: proof · rank: execution · wave: 141
 - **measure:** E1 / evidence rate
 - **why:** W138.1: loss is sent->filled
 - **source:** W141
 
 ### B-160 · ~~NBA box scores via API-NBA free plan (D5): key to box env via terminal prompt, plan/terms check, reachability, equality proof vs stored ESPN games, backfill 13 games point in time~~
 
-- order 62 · lane: flex · rank: breadth · wave: 141
+- order 64 · lane: flex · rank: breadth · wave: 141
 - **measure:** props engine stale games -> 0 (GG-2036)
 - **why:** Operator D5 12-03; W82 | Account created 12-03 23:05 PT; W141.7.
 - **source:** DECISION_LOG SW-10 D5
 
 ### B-161 · ~~Silent-arm probes follow each job's schedule (GG-2042 false positive) + DATA_SOURCES registry with SPOF flags~~
 
-- order 63 · lane: flex · rank: plumbing · wave: 142
+- order 65 · lane: flex · rank: plumbing · wave: 142
 - **measure:** false SILENT readings -> 0; hosts without an entry -> 0
 - **why:** W83; operator 12-03 guardrails
 - **source:** audit 12-04
 
 ### B-162 · ~~NBA PAM / archive provider so NBA rows carry real leaves (GG-2046) + props shadow loads only the logging keys (GG-2047)~~
 
-- order 64 · lane: proof · rank: depth · wave: 142
+- order 66 · lane: proof · rank: depth · wave: 142
 - **measure:** D5(b) NBA
 - **why:** PAM reaches no NBA tree
 - **source:** W141.1
 
 ### B-163 · ~~NFL matchup book rebuilt off the box (nflverse, dated, PIT) for the v3 challenger only; live book after Look 2~~
 
-- order 65 · lane: proof · rank: depth · wave: 142
+- order 67 · lane: proof · rank: depth · wave: 142
 - **measure:** D1 / D4 NFL
 - **why:** GG-2044
 - **source:** W141.4
 
 ### B-164 · ~~NFL same-game combos T1-T3 (pot of gold) + passing yards T1 as shadow (GG-2045)~~
 
-- order 66 · lane: proof · rank: breadth · wave: 142
+- order 68 · lane: proof · rank: breadth · wave: 142
 - **measure:** B1 / B4
 - **why:** B1 flat since 11-29; 12 NFL cells unbuilt mid-season
 - **source:** audit 12-04
 
+### B-165 · ~~coverage.d6_layers layer 5 counts measured net per leaf (theoretical from shadow rows, labelled), not games logged (D6, DOCTRINE §7)~~
+
+- order 69 · lane: proof · rank: depth · wave: 143
+- **measure:** D6 honest count
+- **why:** Operator D6 12-04 | W142.5 vanished; re-issued W143.1.
+- **source:** DECISION_LOG SW-10 D6
+
 ### B-166 · ~~NFL in-play T4/T5 from API-Sports american-football scoreboard within 100/day; T5 first behind PM_NFL_INPLAY_SOURCE~~
 
-- order 67 · lane: proof · rank: breadth · wave: 142
+- order 70 · lane: proof · rank: breadth · wave: 142
 - **measure:** B1 / B3 NFL
 - **why:** GG-2037 option b; 8 NFL cells unbuilt
 - **source:** audit 12-04
+
+### B-167 · ~~NBA same-game combo T3 SHADOW (T1/T2 if disk fits)~~
+
+- order 71 · lane: proof · rank: breadth · wave: 143
+- **measure:** B1 / B4
+- **why:** combo shadow runs; cells unregistered
+- **source:** W143
+
+### B-168 · ~~NHL T5 cells as a time-remaining slice of the in-play pricer~~
+
+- order 72 · lane: proof · rank: breadth · wave: 143
+- **measure:** B1 / B3 NHL
+- **why:** nhl_inplay installed 12-04 | merged W143.3; the window flips the 3 T5 cells on the first row (12-05).
+- **source:** W143
+
+### B-169 · ~~NBA rotation/usage change split S7 + PM_NBA_BOX_SOURCE reaches box-score jobs~~
+
+- order 73 · lane: proof · rank: depth · wave: 143
+- **measure:** D5(b) NBA
+- **why:** usage waited on box scores (GG-2036)
+- **source:** W143
+
+### B-170 · ~~Disk growth rate to <=0.2%/day at the writers (GG-2049, third pass) + stale RUNTIME_REGISTRY status lines~~
+
+- order 74 · lane: flex · rank: plumbing · wave: 143
+- **measure:** disk %/day; installs unblocked
+- **why:** disk gate refuses all installs | W143.5: rate 0.50 -> ~0.33 projected; the props ledgers continue in B-175.
+- **source:** GG-2049

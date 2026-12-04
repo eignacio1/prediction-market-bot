@@ -31,15 +31,15 @@ Generated 2026-12-04 by `scripts/claude_md_now.py --write` from the code at that
 - Open governance gaps: 215 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
-**Window-maintained (as of 2026-12-04 11:30 PT, SW-10; RED in the session scan after 7 days):**
+**Window-maintained (as of 2026-12-04 16:00 PT, SW-10; RED in the session scan after 7 days):**
 - **In season:** NFL, NBA, NHL — game families as SHADOW arms logging every forecast, plus the ADR-0072 demo forward test with arm
   orders from the router (flat demo stakes, real fills, `kelly_fraction` 0). NBA player props log as 12 shadow cells (points, rebounds, assists, threes x T1-T3). **MLB is idle**
   until the 2027 season; its 2026 rows are the look-back corpus.
-- **Last wave closed:** 142 (2026-12-04, SW-10). NFL passing yards T1 SHADOW (B1 73); NFL combos pre-registered (install pending
-  approval + disk); NBA rotation provider; NFL v3 matchup book current; silent probes follow cron (GG-2042 resolved); DATA_SOURCES.toml;
-  NFL T5 on API-Sports (flag OFF). 142.5 vanished, re-issued. Installed 12-04 18:48Z: props arm orders, NHL in-play. Disk 74%, +0.5 %/day
-  refuses every other install (GG-2049). D6 counted by profit (DOCTRINE §7, D6). Wave 143 (5 blocks): D6 by profit, NBA combo T3, NHL
-  T5, NBA rotation S7, disk rate. Operator decisions D1-D6 in DECISION_LOG. Window rules: `04_EXECUTION/WINDOW_RULES.md`.
+- **Last wave closed:** 143 (2026-12-04, SW-10). D6 counted by profit: 14 of 129 wired on point estimate, 1 on lower bound (bar is
+  the operator's call). NBA combo T3 SHADOW (B1 74). NHL T5 slice on the box, cells flip on the first row. NBA S7 split OFF. Disk 75%,
+  ~0.33 %/day projected (GG-2049). Window 12-04: `PM_NBA_BOX_SOURCE=apisports` ON (restarts NBA box scores, finals, settlement);
+  evidence_weekly installed with the pot-of-gold flag (D4). Doctrine review audited and pushed. Wave 144 (5 blocks): NFL coverage split
+  (connector), GG-2031 slate gap, placement A/B, multi-game NBA parlays, box headroom. Window rules: `04_EXECUTION/WINDOW_RULES.md`.
 - **Muse** (outside archive agent): reachable by Earl's message on Mondays only; the window watches it with `scripts/muse_check.py`
   (nightly in the window session) and `04_EXECUTION/MUSE_MONDAY_CHECKLIST.md` before every Monday message (W65, W66).
   **Dark until 2026-12-07 20:52 PT** (weekly usage spent 12-01); budget plan in `04_EXECUTION/MUSE_MONDAY_2026-12-07_DRAFT.md` (W78).
