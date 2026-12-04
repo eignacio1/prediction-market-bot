@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-04T17:00:00Z (W142.2 — W142.2: NBA rotation provider for the PAM / archive splits (GG-2046), props runner loads only the 3 logging keys (GG-2047), archive `overall` snapshot bug found and fixed (GG-2048); switches stay OFF) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204T1700Z_W142_2.md` for full session detail.
+**Last reviewed:** 2026-12-04T20:10:00Z (W143.5 — W143.5: measured the box disk by writer; compress closed thin_capture days, one alarm line per cell in the NBA settle log, 3 registry lines live. Rate NOT cut to 0.2: NBA shadow ledgers (~120 of ~160 MB/day) stay HELD.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204T2010Z_W143_5.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.

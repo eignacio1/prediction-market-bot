@@ -64,3 +64,5 @@ Nothing changed on money: still zero real capital at risk.
 - Tested on 280 real past NBA rows on the box: 268 carry full real leaves; memory cost is about 20 MB per NBA job.
 - Nothing is switched on and no orders changed. Next step for the window: turn the three lines on once the box memory read is green, then check the first live rows.
 - No real money involved.
+
+**W143.5 — the box disk (plain English).** The disk is 74% full and grows about 0.6% a day. Nearly all of that is the NBA shadow logs. I cut about a quarter of the growth safely: closed-day depth captures are now compressed (nothing deleted) and one runaway log line is gone. That is not enough to pass the install gate (needs 0.2%/day; now about 0.33). The rest means changing how ~35 readers open the NBA logs, which I won't do before the 12-08 Look 2. Alternative that needs no code: retire one of three challenger runs (~20 MB/day each) — your call. Heads-up: the gate reads a 7-day slope, so the one-time cleanup will flatter it for a week. No real money touched; Kelly 0.
