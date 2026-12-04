@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 342 of 365 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 349 of 372 are auto and unreviewed.
 
-**Counts:** Core=248 (148 OPEN), MLB=53 (19 OPEN), NBA=42 (20 OPEN), NHL=22 (11 OPEN) — 365 live gaps.
+**Counts:** Core=251 (151 OPEN), MLB=54 (20 OPEN), NBA=45 (23 OPEN), NHL=22 (11 OPEN) — 372 live gaps.
 
-## Core (248)
+## Core (251)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -254,8 +254,11 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2024 — OPEN · LOW _(auto)_: d6_trace_read still resolves fills with budget-capped per-order GETs (pattern sweep of the W134.3 layer-7 fix)
 - GG-2032 — OPEN · LOW _(auto)_: The ride-board demo book's caps are the old real-money values, kept "unchanged", with no derivation of their o
 - GG-2034 — OPEN · LOW _(auto)_: The whole-file-read detector cannot see a reader whose path is a parameter (W139.3)
+- GG-2035 — OPEN · HIGH _(auto)_: EXP-047-C2 / S / PAM5 died on a truncated `box.json`: three crons rewrite it non-atomically and the :39 run re
+- GG-2037 — OPEN · MEDIUM _(auto)_: NFL paths that need ESPN fail from 12-04 01:15Z (first game since the block): injury snapshot, in-play pricer,
+- GG-2041 — OPEN · LOW _(auto)_: EXP-047-PAM5 has no silent-arm probe (W139.1)
 
-## MLB (53)
+## MLB (54)
 
 - GG-004 — OPEN · HIGH: EV Validation Benchmark Was Never the Commercial Question
 - GG-046 — CLOSED-AS-ARTIFACT · HIGH: T4 Commercial Validation: Independent Alpha Hypothesis Untested and Unregistered
@@ -310,8 +313,9 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1431 — OPEN · LOW _(auto)_: W94.Q reported n differs from re-run n (KXMLBSPREAD 186 vs 179; 91.2 net2-5c 117 vs 202/324)
 - GG-1582 — CLOSED-AS-ARTIFACT · LOW _(auto)_: T1 MLB `SemanticFloorViolation` on 2026-07-10 is unexplained
 - GG-1957 — OPEN · MEDIUM _(auto)_: MLB regular-season game-market rows were never logged; the router cannot read the season it was meant to (W118
+- GG-2039 — OPEN · MEDIUM _(auto)_: MLB resolution and T4 live need ESPN (`run_resolve_mlb`, `run_t4_mlb_live`, `fetch_hits_unblocked_network`); i
 
-## NBA (42)
+## NBA (45)
 
 - GG-007 — CLOSED-AS-ARTIFACT · LOW: T4/T5 Threshold Constants (`T4_MIN_DELTA_P`, `T5_YES_CERTAINTY`, `T5_NO_CERTAINTY`) Are Uncalibrated Skeleton 
 - GG-027 — OPEN · LOW: PAM Integration Incomplete Across Bands: T2/T3/T5 Have No Archetype Wiring; Environment Classifier Not Built
@@ -355,6 +359,9 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2015 — RESOLVED · MEDIUM _(auto)_: NBA seat tensions fail two tests on the PR #609 branch (NBA-T10 evidence; NBA_TENSIONS.md differs from its ren
 - GG-2016 — OPEN · LOW _(auto)_: NBA matchup class has no point-in-time shot-zone data; engine v4 uses box-score proxies and assumes orthogonal
 - GG-2033 — OPEN · HIGH _(auto)_: ESPN returns 403 to the box; every NBA shadow that needs tip-offs has been silent since 2026-12-02 ~03:41Z (W1
+- GG-2036 — OPEN · HIGH _(auto)_: NBA box scores have no permitted source while ESPN 403s the box: EXP-047 family means, the combo shadow and th
+- GG-2038 — OPEN · LOW _(auto)_: Legacy NBA paper paths and the lineup-window capture hit the ESPN 403 and say nothing (W139.1)
+- GG-2040 — OPEN · MEDIUM _(auto)_: The vendored NBA schedule is a snapshot: no refresh path, no amendment feed, scope limited to the regular seas
 
 ## NHL (22)
 
