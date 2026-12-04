@@ -302,13 +302,13 @@ def test_logging_switches_load_only_the_three_keys_and_never_override(tmp_path):
     assert "PM_PAM_SPLITS" not in env                                            # commented = OFF
     assert not {k for k in env if k.startswith(("ARM_", "PROPS_ARM", "PM_NFL"))}
     assert load_logging_switches(tmp_path / "missing.env", {}) == {}             # a missing file sets nothing and raises nothing
-    assert LOGGING_KEYS == FLAGS + ("PM_NBA_BOX_SOURCE",)   # W143.4: the box-score source rides the same loader
+    assert LOGGING_KEYS == FLAGS + ("PM_NBA_BOX_SOURCE", "PM_NFL_COVERAGE_SPLITS", "PM_SLATE_COVERAGE", "PM_MULTIGAME_COMBO")   # W143.4: the box-score source rides the same loader
 
 
 def test_shipped_demo_fill_env_parses_and_the_loader_never_returns_an_order_key():
     env: dict = {}
     got = load_logging_switches(REPO / "deploy" / "demo_fill.env", env)
-    assert got == {} and env == {}                                                # the three switches are commented (OFF) in the shipped file: nothing set
+    assert got == env == {"PM_NBA_BOX_SOURCE": "apisports"}                 # split switches commented (OFF); SW-10 12-04 turned the box source on
 
 
 def test_props_runner_has_no_order_path_and_calls_the_loader():

@@ -279,7 +279,8 @@ def test_repo_mirrored_config_carries_registered_parameters():
     cfg.pop("PM_NFL_ENGINE_V3", None)  # W141.4 shadow-only challenger switch (ships off), not an ADR-0072 parameter
     assert cfg == {"DEMO_FILL_PLACEMENT_RULE": "book_anchor_cancel", "SHADOW_FLAT_STAKE": "on",
                    "DEMO_FILL_CANCEL_AFTER_S": "60", "DEMO_FILL_MAX_MID_GAP": "0.05",
-                   "DEMO_FILL_ASSIGN_SHARE": "0.5", "DEMO_FILL_SEED": "w64-2"}
+                   "DEMO_FILL_ASSIGN_SHARE": "0.5", "DEMO_FILL_SEED": "w64-2",
+                   "PM_NBA_BOX_SOURCE": "apisports"}   # SW-10 12-04
 
 
 # ---- W67.2 / GG-564: skip tickers the demo venue does not list --------------------------

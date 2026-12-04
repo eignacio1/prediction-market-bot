@@ -43,7 +43,7 @@ def test_box_source_is_a_logging_key_and_is_loaded_only_when_uncommented(tmp_pat
 
 def test_shipped_env_ships_the_box_source_line_commented():
     text = (REPO / "deploy" / "demo_fill.env").read_text()
-    assert re.search(r"^#PM_NBA_BOX_SOURCE=apisports\s*$", text, re.M) and not re.search(r"^PM_NBA_BOX_SOURCE=", text, re.M)
+    assert re.search(r"^PM_NBA_BOX_SOURCE=apisports\s*$", text, re.M)   # SW-10 12-04: the window turned it on (DECISION_LOG)
 
 
 def test_backfill_job_loads_the_switches_before_it_chooses_a_source():
