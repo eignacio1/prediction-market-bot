@@ -5433,3 +5433,5 @@ SW-10, 2026-12-04 18:50Z. data_offload_install, archive_dense_install and mlb_bo
 (results/20261204T1849*, 1850*, 1851*). The existing growth alone (+0.50 %/day) projects 89% in 30 days, so any install fails until the
 existing growth is cut. Needed: which directories grow (logs, ledgers, raw caches, crontab backups), rotation / compaction / offload of
 the biggest, without losing an append-only ledger row. mlb_board_install must run by 2027-03-18.
+
+W143.5 progress (2026-12-04, PR #709): rate by writer measured (`scripts/writer_rate_read.py`): NBA shadow ledgers ~120 of ~160 MB/day, thin_capture ~40, rest small. Cut: thin_capture closed days compress, NBA settle alarm spam collapsed (~41 MB/day, ~0.17 pct/day). STILL OPEN: gate-basis rate ~0.33 projected vs the 0.2 needed; remaining lever is segmenting the NBA ledgers (every reader must read the union; not before Look 2 12-08 10:00Z). The gate itself reads a 7-day df slope, so a one-time cut flatters it for a week.
