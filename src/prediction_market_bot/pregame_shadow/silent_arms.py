@@ -128,6 +128,10 @@ SPECS = {
     "nhl_inplay_shadow": ArmSpec("nhl_inplay_shadow", "NHL in-play shadow pricer (W129.7)", 3, 0,
                                  "W130.5: paused and not installed; polls every 2 min while a game is live, so a game started 3h ago with no "
                                  "row is dead. Judged once data/shadow/nhl_inplay exists"),
+    "nfl_inplay_shadow": ArmSpec("nfl_inplay_shadow", "NFL in-play shadow pricer (W130.1, probe added W140.1)", 3, 0,
+                                 "installed 2026-11-26; polls every 2 min while a game is live, so an NFL game started 3h ago with no market "
+                                 "row is dead. pass_log.jsonl is EXCLUDED: it is written every pass (IDLE / BLIND included), so it proves "
+                                 "the cron ran, not that a game was priced. Expected to read SILENT while the ESPN scoreboard 403s the box (GG-2037)"),
 }
 
 
@@ -445,6 +449,7 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
                                     ("nba_props_exp047_pam5", "PREGAME_SHADOW_EXP047_PAM5"))}
     combo = ex / "COMBO_SHADOW"
     inplay = repo / "data" / "shadow" / "nhl_inplay"
+    nfl_inplay = repo / "data" / "shadow" / "nfl_inplay"
 
     return [
         arm("mlb_shadow", mlb_starts_fn, lambda: last_ts_in_files(cell_files(led, "MLB", "MLB_"), until=now)),
@@ -483,6 +488,8 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
             lambda: last_ts_in_files(dir_files(repo / "exp_output" / "COMBO_RFQ_DEMO", "*.jsonl"), until=now)),
         arm("nhl_inplay_shadow", when_installed(inplay, lambda: _nhl_starts(repo, now)),
             lambda: last_ts_in_files(dir_files(inplay, "*.jsonl"), until=now)),
+        arm("nfl_inplay_shadow", when_installed(nfl_inplay, lambda: _nfl_starts(repo)),
+            lambda: last_ts_in_files([f for f in dir_files(nfl_inplay, "*.jsonl") if f.name != "pass_log.jsonl"], until=now)),
     ]
 
 
@@ -507,6 +514,7 @@ WRITER_COVERAGE: dict = {
     "nba_combo_shadow.py": ("probe", ("nba_combo_shadow",)),
     "combo_rfq_demo.py": ("probe", ("combo_rfq_demo",)),
     "nhl_inplay_shadow.py": ("probe", ("nhl_inplay_shadow",)),
+    "run_nfl_inplay_shadow.py": ("probe", ("nfl_inplay_shadow",)),
     "run_t4_live.py": ("probe", ("t4_mlb",)),
     "t4-mlb.service": ("probe", ("t4_mlb",)),
     # legacy MLB paper pipeline: one probe (the T1 audit sessions) stands for the pipeline. T2/T3 passes are an approximation.

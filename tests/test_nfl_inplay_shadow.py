@@ -186,3 +186,62 @@ def test_runner_imports_no_order_code():
                 assert n.id not in forbidden_names
             continue
         assert not any(f in m for m in mods for f in forbidden_mod), mods
+
+
+# ---- W140.1 / GG-2037: an unreadable scoreboard is BLIND, never "no live games" -------------------------------------
+ESPN_403 = "HTTPError: 403 Client Error: Forbidden for url: https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+
+
+class BlindIo(FakeIo):
+    def scoreboard(self):
+        return [], ESPN_403
+
+
+class EmptySlateIo(FakeIo):
+    def scoreboard(self):
+        return [], None
+
+
+def _rows(root):
+    return [json.loads(x) for x in (root / r.PASS_LOG).read_text().splitlines()]
+
+
+def test_scoreboard_failure_logs_a_blind_row_with_the_403_not_idle(tmp_path):
+    s = r.run_pass(tmp_path, BlindIo())
+    assert s["recency"] == "BLIND" and s["live_games"] is None and s["rows"] == 0
+    assert ESPN_403 in s["scoreboard_error"] and "403" in s["recency_detail"] and "unknown" in s["recency_detail"]
+    (row,) = _rows(tmp_path)
+    assert row["recency"] == "BLIND" and row["live_games"] is None and row["scoreboard_error"] == ESPN_403
+    assert row["recency"] != "IDLE" and row["live_games"] != 0
+
+
+def test_a_readable_empty_scoreboard_is_still_idle_with_zero_live_games(tmp_path):
+    s = r.run_pass(tmp_path, EmptySlateIo())
+    assert s["recency"] == "IDLE" and s["live_games"] == 0 and s["scoreboard_error"] is None
+
+
+def test_blind_pass_leaves_cached_pregame_lines_and_writes_no_market_rows(tmp_path):
+    r.run_pass(tmp_path, FakeIo())                                   # a real pass first: caches the line, writes rows
+    state = (tmp_path / r.STATE_FILE).read_bytes()
+    before = {p.name: p.read_bytes() for p in tmp_path.glob("*.jsonl") if p.name != r.PASS_LOG}
+    r.run_pass(tmp_path, BlindIo())
+    assert (tmp_path / r.STATE_FILE).read_bytes() == state
+    assert {p.name: p.read_bytes() for p in tmp_path.glob("*.jsonl") if p.name != r.PASS_LOG} == before
+
+
+def test_health_says_blind_and_the_healthcheck_warns_on_it(tmp_path):
+    now = datetime(2026, 12, 4, 2, 0, tzinfo=timezone.utc)
+    r.run_pass(tmp_path, FakeIo())                                   # an earlier healthy pass (FakeIo clock is 2026-11)
+    (tmp_path / r.PASS_LOG).write_text(
+        json.dumps({"ts_utc": now.isoformat(), "live_games": 1, "rows": 14, "recency": "OK"}) + "\n"
+        + json.dumps({"ts_utc": now.isoformat(), "live_games": None, "rows": 0, "recency": "BLIND",
+                      "scoreboard_error": ESPN_403}) + "\n")
+    st, detail = r.health(tmp_path, now)
+    assert st == "BLIND" and "403" in detail and "1 of 2" in detail
+    sh = (ROOT / "deploy" / "healthcheck.sh").read_text()
+    assert 'BLIND*) warn "nfl in-play BLIND' in sh
+    # a later readable pass clears the latest-pass BLIND but keeps the count visible
+    with (tmp_path / r.PASS_LOG).open("a") as f:
+        f.write(json.dumps({"ts_utc": now.isoformat(), "live_games": 1, "rows": 14, "recency": "OK"}) + "\n")
+    st2, detail2 = r.health(tmp_path, now)
+    assert st2 == "OK" and "1 BLIND pass(es) in 24h" in detail2

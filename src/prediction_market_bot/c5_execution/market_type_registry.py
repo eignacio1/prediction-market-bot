@@ -1086,8 +1086,8 @@ for _mt in (MarketType.NHL_MONEYLINE, MarketType.NHL_PUCK_LINE, MarketType.NHL_G
 
 
 # --- EXP-NFLINPLAY-001 / W130.1: NFL in-play SHADOW cells (T4NFL-ARITH, T4NFL-FLOW), 4 families x 2 sub-bands ---
-# Code-ready, not yet logging: rows start only when the operator approves the named install task nfl_inplay_install
-# (RUNTIME_REGISTRY entry paused until then); gated by PM_NFL_INPLAY (scripts/run_nfl_inplay_shadow.py). SHADOW is evaluate-and-log:
+# Installed 2026-11-26T02:52Z on the operator's named approval of nfl_inplay_install (RUNTIME_REGISTRY entry live, W140.1);
+# rows need a readable ESPN scoreboard, which the box has not had since 2026-12-04 (GG-2037: logs BLIND); gated by PM_NFL_INPLAY (scripts/run_nfl_inplay_shadow.py). SHADOW is evaluate-and-log:
 # no order, position, fill, stake or kelly_fraction. FLOW logs the same price with mode="flow_identity" (flow_adjustment is the
 # identity until its own pre-registered split exists). The team-total price is an unvalidated extension (W130.1 addendum).
 # Pre-registration: 05_RESEARCH_EXPERIMENTS/EXP048_NFL_INPLAY_ARITH_PREREGISTRATION_2026-11-25.md (EXP-NFLINPLAY-001).
