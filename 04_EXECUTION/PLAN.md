@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-04T03:30:00Z (W140.4 — W140.4: whole-file-read detector now sees parameterized readers (309 found, 94 recurring); 2 ledger readers streamed, 31 marked bounded; recurring 94 -> 61; not deployed, box not read) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W140_4.md` for full session detail.
+**Last reviewed:** 2026-12-04T05:55:00Z (W140.2 — W140.2: NBA box-score drift measured (13 games missed, 266 of 308 rotation players stale by 1 game); no permitted box-score source exists, registered and stopped; schedule refresh path built; PAM5 silent-arm probe live.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W140_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

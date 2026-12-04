@@ -53,7 +53,9 @@ TASKS: dict[str, str] = {
     "placement_fill_read": f"{PY} scripts/placement_fill_read.py",  # W125.1 B-095/B-113, read-only: fill model per arm x family x hours + skip-reason counts, compact (<60KB)
     "capacity_read": f"{PY} scripts/capacity_read.py",  # W121.3 B-097, read-only: fillable size per cell and arm from logged depth
     "router_error_read": f"{PY} scripts/router_error_read.py",  # W125.2 GG-2007, read-only: ERROR / UNROUTED arm skips by exception, cell, date
+    "nba_box_staleness_read": f"{PY} scripts/nba_box_staleness_read.py",  # W140.2 GG-2036, read-only: games missed in box.json / players_2027.json since 12-02, per team, players stale by N games per EXP-047 cell
     "espn_block_inventory_read": f"{PY} scripts/espn_block_inventory.py --probe",  # W139.1 GG-2033, read-only: every ESPN / cdn.nba.com consumer, last good write, last 403 / Traceback in its log, challenger ledgers, 4 probe GETs (no retry, no other host)
+    "nfl_resolution_proof_read": f"{PY} scripts/nfl_resolution_proof.py --budget-s 600",  # W140.1 GG-2037, read-only: Kalshi result vs nflverse y on every settled NFL shadow row; writes nothing
     "props_c2_read": f"{PY} scripts/props_c2_read.py",  # W128.2 B-116, read-only: NBA props C2 vs EXP-047 rows since 11-25 (descriptive, no outcome) + forward look schedule
     # W129.1: Muse NHL goalie/referee snapshots at the PINNED archive SHA via the GitHub API into NHL_MUSE_DIR only (idempotent, byte-capped, 150M memory cap). Never a clone, never a write to the archive.
     "nhl_muse_fetch": f"systemd-run --scope -q -p MemoryMax=150M -p MemorySwapMax=0 env {PY} scripts/nhl_muse_fetch.py",
@@ -172,7 +174,7 @@ TASKS: dict[str, str] = {
     "nhl_inplay_install": f"{PY} scripts/nhl_inplay_install.py install",
     "nhl_inplay_readback": f"{PY} scripts/nhl_inplay_install.py readback",
     "nhl_inplay_uninstall": f"{PY} scripts/nhl_inplay_install.py uninstall",
-    "nfl_inplay_install": f"{PY} scripts/nfl_inplay_install.py install",   # W130.1: approved by name only; paused registry entry
+    "nfl_inplay_install": f"{PY} scripts/nfl_inplay_install.py install",   # W130.1: approved by name only (done 2026-11-26; registry entry now live)
     "nfl_inplay_readback": f"{PY} scripts/nfl_inplay_install.py readback",
     "nfl_inplay_uninstall": f"{PY} scripts/nfl_inplay_install.py uninstall",
     # W98.3 / GG-1581: T3 runners get a per-runner flock + skip row (install backs up the crontab first); read-only memory probe

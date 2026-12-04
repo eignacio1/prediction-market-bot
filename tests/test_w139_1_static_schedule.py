@@ -64,6 +64,12 @@ def test_vendored_file_is_sound():
     assert cov["first"] <= "2026-10-31" and cov["last"] >= "2027-04-10"
 
 
+@pytest.fixture(autouse=True)
+def _offline_schedule_refresh(monkeypatch):
+    """W140.2: refresh() also checks upstream for schedule changes; these tests are offline, so that check sees an error."""
+    monkeypatch.setattr(NS, "fetch_upstream", lambda lm=None, timeout=0: (None, lm, "error: offline"))
+
+
 def _no_sleep(monkeypatch):
     monkeypatch.setattr(RUN.time, "sleep", lambda *_: (_ for _ in ()).throw(AssertionError("slept on a block")))
 

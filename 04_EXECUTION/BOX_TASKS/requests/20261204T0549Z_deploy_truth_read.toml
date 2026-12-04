@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W140.1 deploy check after #678 (33900ac)"

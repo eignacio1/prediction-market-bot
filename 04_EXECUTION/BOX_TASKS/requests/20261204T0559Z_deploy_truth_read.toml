@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W140.1 deploy re-check after the 5-min tick"

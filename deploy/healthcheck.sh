@@ -225,6 +225,7 @@ if [ -f "$PROJ/data/shadow/nfl_inplay/pass_log.jsonl" ]; then
     if NF="$(cd "$PROJ" && PYTHONPATH="$PROJ/src:$PROJ" "$PYTHON" scripts/run_nfl_inplay_shadow.py --health 2>&1)"; then
         case "$NF" in
             FAIL*) fail "nfl in-play: ${NF#FAIL: }" ;;
+            BLIND*) warn "nfl in-play BLIND: ${NF#*: }" ;;
             *) pass "nfl in-play: ${NF#*: }" ;;
         esac
     else

@@ -1,0 +1,2 @@
+task = "nba_box_staleness_read"
+note = "W140.2 verify"

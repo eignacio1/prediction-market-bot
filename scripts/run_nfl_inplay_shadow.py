@@ -12,7 +12,8 @@ NEW extension with no replay (see the W130.1 addendum): mode="team_total_ext_unv
 
 OFF unless PM_NFL_INPLAY is 1/on/true. No orders, kelly 0, no kelly import. No User-Agent is sent (GG-163, handled in the feed).
 
-  --health   one line OK|IDLE|FAIL for logs/health.log: FAIL = a live game with a priceable market and no row for 10 minutes.
+  --health   one line OK|IDLE|BLIND|FAIL for logs/health.log: FAIL = a live game with a priceable market and no row for 10 minutes;
+             BLIND = the latest pass could not read the scoreboard, so it does not know whether a game is live (W140.1).
 """
 from __future__ import annotations
 
@@ -236,6 +237,16 @@ def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
     now = io.now()
     run_id = run_id or f"NFLIP-{now:%Y%m%dT%H%M}-{uuid.uuid4().hex[:4]}"
     events, err = io.scoreboard()
+    if err is not None:
+        # W140.1 (GG-2037): a scoreboard that cannot be read is NOT "no live games". Logging live_games 0 / IDLE for a game
+        # being played hid the 12-04 ESPN 403 for a whole kickoff window. State (cached pre-game lines) is left untouched.
+        blind = {"run_id": run_id, "ts_utc": now.isoformat(), "live_games": None, "rows": 0, "skips": {},
+                 "scoreboard_error": err, "recency": "BLIND", "priceable_markets": 0,
+                 "recency_detail": f"scoreboard unreadable, live games unknown: {err}"}
+        root.mkdir(parents=True, exist_ok=True)
+        with (root / PASS_LOG).open("a") as f:
+            f.write(json.dumps(blind, sort_keys=True) + "\n")
+        return blind
     live = [e for e in events if e["status"] == "STATUS_IN_PROGRESS"]
     summary: dict = {"run_id": run_id, "ts_utc": now.isoformat(), "live_games": len(live), "rows": 0, "skips": {},
                      "scoreboard_error": err}
@@ -334,10 +345,15 @@ def health(root: Path, now: datetime) -> tuple[str, str]:
     bad = [x for x in recent if x.get("recency") == "FAIL"]
     if bad:
         return "FAIL", f"{len(bad)} pass(es) in 24h with a live game and no row: last {bad[-1]['ts_utc']} ({bad[-1]['recency_detail']})"
+    blind = [x for x in recent if x.get("recency") == "BLIND"]
+    if recent and recent[-1].get("recency") == "BLIND":     # W140.1: the latest pass could not see the scoreboard at all
+        return "BLIND", (f"{len(blind)} of {len(recent)} passes in 24h could not read the scoreboard; "
+                         f"last {recent[-1]['ts_utc']} ({recent[-1].get('scoreboard_error')})")
     live = [x for x in recent if x.get("live_games")]
     rows = sum(x.get("rows", 0) for x in recent)
-    return ("OK", f"{len(recent)} passes, {len(live)} with live games, {rows} rows in 24h") if live else \
-           ("IDLE", f"{len(recent)} passes in 24h, no live games")
+    tail = f"; {len(blind)} BLIND pass(es) in 24h" if blind else ""
+    return ("OK", f"{len(recent)} passes, {len(live)} with live games, {rows} rows in 24h{tail}") if live else \
+           ("IDLE", f"{len(recent)} passes in 24h, no live games{tail}")
 
 
 def main(argv=None) -> int:

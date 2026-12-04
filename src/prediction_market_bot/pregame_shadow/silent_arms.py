@@ -110,6 +110,9 @@ SPECS = {
                                    "W130.5: same cron pass as EXP-047, own ledger dir; silent while EXP-047 writes means the challenger itself failed"),
     "nba_props_exp047_s": ArmSpec("nba_props_exp047_s", "NBA player props EXP-047-S (shrunk means)", 12, 1,
                                   "W130.5: default ON since W129.2 (PM_PROPS_SHRUNK); same cron pass, own ledger dir PREGAME_SHADOW_EXP047_S"),
+    "nba_props_exp047_pam5": ArmSpec("nba_props_exp047_pam5", "NBA player props EXP-047-PAM5 (archetype)", 12, 1,
+                                     "W140.2 / GG-2041: default ON (W130.4); same cron pass, own ledger dir PREGAME_SHADOW_EXP047_PAM5; "
+                                     "it died with C2 and S on 12-02 16:39Z (truncated box.json, GG-2035) and no alarm named it"),
     "ride_board": ArmSpec("ride_board", "Ride/fade board (decisions)", 12, 1,
                           "W130.5: cron every 5 min through the NBA/NHL/NFL windows logs a decision row per routed market; a game that "
                           "started in 12h with no decisions row (logs/ride_board/decisions.jsonl) means the board is dead"),
@@ -125,6 +128,10 @@ SPECS = {
     "nhl_inplay_shadow": ArmSpec("nhl_inplay_shadow", "NHL in-play shadow pricer (W129.7)", 3, 0,
                                  "W130.5: paused and not installed; polls every 2 min while a game is live, so a game started 3h ago with no "
                                  "row is dead. Judged once data/shadow/nhl_inplay exists"),
+    "nfl_inplay_shadow": ArmSpec("nfl_inplay_shadow", "NFL in-play shadow pricer (W130.1, probe added W140.1)", 3, 0,
+                                 "installed 2026-11-26; polls every 2 min while a game is live, so an NFL game started 3h ago with no market "
+                                 "row is dead. pass_log.jsonl is EXCLUDED: it is written every pass (IDLE / BLIND included), so it proves "
+                                 "the cron ran, not that a game was priced. Expected to read SILENT while the ESPN scoreboard 403s the box (GG-2037)"),
 }
 
 
@@ -438,9 +445,11 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
 
     ex = repo / "exp_output"
     props = {k: ex / v for k, v in (("nba_props_exp047", "PREGAME_SHADOW_EXP047"), ("nba_props_exp047_c1", "PREGAME_SHADOW_EXP047_C1"),
-                                    ("nba_props_exp047_c2", "PREGAME_SHADOW_EXP047_C2"), ("nba_props_exp047_s", "PREGAME_SHADOW_EXP047_S"))}
+                                    ("nba_props_exp047_c2", "PREGAME_SHADOW_EXP047_C2"), ("nba_props_exp047_s", "PREGAME_SHADOW_EXP047_S"),
+                                    ("nba_props_exp047_pam5", "PREGAME_SHADOW_EXP047_PAM5"))}
     combo = ex / "COMBO_SHADOW"
     inplay = repo / "data" / "shadow" / "nhl_inplay"
+    nfl_inplay = repo / "data" / "shadow" / "nfl_inplay"
 
     return [
         arm("mlb_shadow", mlb_starts_fn, lambda: last_ts_in_files(cell_files(led, "MLB", "MLB_"), until=now)),
@@ -479,6 +488,8 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
             lambda: last_ts_in_files(dir_files(repo / "exp_output" / "COMBO_RFQ_DEMO", "*.jsonl"), until=now)),
         arm("nhl_inplay_shadow", when_installed(inplay, lambda: _nhl_starts(repo, now)),
             lambda: last_ts_in_files(dir_files(inplay, "*.jsonl"), until=now)),
+        arm("nfl_inplay_shadow", when_installed(nfl_inplay, lambda: _nfl_starts(repo)),
+            lambda: last_ts_in_files([f for f in dir_files(nfl_inplay, "*.jsonl") if f.name != "pass_log.jsonl"], until=now)),
     ]
 
 
@@ -498,11 +509,12 @@ WRITER_COVERAGE: dict = {
     "NBA_ENGINE_LIVE/rows.jsonl": ("probe", ("nba_engine_v1", "nba_engine_v2")),
     "NBA_ENGINE_LIVE_V3/rows.jsonl": ("probe", ("nba_engine_v3",)),
     "NBA_ENGINE_LIVE/attempts.jsonl": ("probe", ("nba_engine_v1", "nba_engine_v2", "nba_engine_v3")),
-    "run_nba_engine_props_shadow.py": ("probe", ("nba_props_exp047", "nba_props_exp047_c1", "nba_props_exp047_c2", "nba_props_exp047_s")),
+    "run_nba_engine_props_shadow.py": ("probe", ("nba_props_exp047", "nba_props_exp047_c1", "nba_props_exp047_c2", "nba_props_exp047_s", "nba_props_exp047_pam5")),
     "run_ride_board.py": ("probe", ("ride_board", "arm_orders")),
     "nba_combo_shadow.py": ("probe", ("nba_combo_shadow",)),
     "combo_rfq_demo.py": ("probe", ("combo_rfq_demo",)),
     "nhl_inplay_shadow.py": ("probe", ("nhl_inplay_shadow",)),
+    "run_nfl_inplay_shadow.py": ("probe", ("nfl_inplay_shadow",)),
     "run_t4_live.py": ("probe", ("t4_mlb",)),
     "t4-mlb.service": ("probe", ("t4_mlb",)),
     # legacy MLB paper pipeline: one probe (the T1 audit sessions) stands for the pipeline. T2/T3 passes are an approximation.

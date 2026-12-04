@@ -35,11 +35,11 @@ def test_exempt_entries_carry_a_reason():
     assert all(v[0] in ("probe", "exempt") and v[1] for v in sa.WRITER_COVERAGE.values())
 
 
-def test_props_writer_is_probed_by_all_four_arms():
+def test_props_writer_is_probed_by_all_five_arms():
     c = [x for x in _live() if "run_nba_engine_props_shadow.py" in x["key"]]
     assert c, "EXP-047 props cron missing from the registry"
     probes = {k for t in sa.classify_component(c[0]["key"], c[0].get("writes")) for k in sa.WRITER_COVERAGE[t][1]}
-    assert {"nba_props_exp047", "nba_props_exp047_c2", "nba_props_exp047_s"} <= probes
+    assert {"nba_props_exp047", "nba_props_exp047_c2", "nba_props_exp047_s", "nba_props_exp047_pam5"} <= probes
 
 
 def test_unprobed_live_writer_would_fail():
