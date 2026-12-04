@@ -421,3 +421,12 @@ already? How many fucking blocks have we sent trying to fix the box". **Pattern:
 
 ### W80 — 2026-12-02 21:00 PT · W138.1 session (Sonnet) · merged PR #671 while its Test Suite was red
 The session chained `gh pr checks --watch` and `gh pr merge --squash` in one command, so the merge ran whether or not the check passed. The run had failed on `tests/test_w138_3_pot_of_gold.py::test_flag_off_is_byte_identical_to_pre_wave`, W138.3's test; main was already red on it at a760ea1 before the PR, and #671 touched only `scripts/arm_funnel_read.py` and its test. The block said "merge on green". **Pattern:** EXECUTION: a gate chained with `;` instead of `&&` and an explicit read of the result. **Rule:** read the check result, then merge in a separate step; never merge a PR whose run is red, even when the failure is not yours: log it and stop. Main's Test Suite stays red until W138.3 fixes its test.
+
+### W81 — 2026-12-03 18:48 PT · SW-10 · drift: waves 139 and 140 were mostly plumbing, and the window didn't flag it
+
+**What:** Wave 139 (ESPN tips, memory batch 2, dashboard tree, plus one D6 block that left nothing on main) and Wave 140 (NFL data, NBA
+box scores, memory batch 3, D6 re-issue) moved data integrity and the box, not the pillars. CLAUDE.md says two consecutive waves that
+move no pillar are drift, flagged unprompted. The window flagged nothing; the operator caught it ("Too much drift again - realign
+yourself pls"). **Pattern:** STRATEGY, the same as W74 / W77: incidents set the wave and the vision waits.
+**Rule:** at most one plumbing block per wave unless a live arm is down. Every block names the pillar measure it moves, and the wave
+header counts pillar blocks vs plumbing. Fewer than three pillar blocks in a four-block wave needs a written reason in the wave header.
