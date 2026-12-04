@@ -1556,3 +1556,4 @@
 | 2026-12-04T15:39:26Z | W141.5 | CLOSED — merge confirmed, HEAD (4b35c3d) is ancestor of origin/main — placement decision brief merged (#687): recommend not switching; window error W83 logged |
 | 2026-12-04T16:25:51Z | W141.7 | CLOSED — W141.7: NBA box scores from API-NBA free plan built+deployed, key on box, proof run, 14 missed games cached; switch not flipped (commit `46c12be`) |
 | 2026-12-04T16:27:26Z | W141.7 | CLOSED — merge confirmed, HEAD (2b6441b) is ancestor of origin/main — W141.7: NBA box scores from API-NBA built+deployed (#685-#697), key on box, proof run, 14 games cached, switch not flipped |
+| 2026-12-04T16:43:08Z | GG-2046,GG-2047 | W142.2 NBA PAM/archive provider + GG-2047. PURPOSE: D5(b) NBA PAM applied; share of NBA rows with known PAM leaf |
