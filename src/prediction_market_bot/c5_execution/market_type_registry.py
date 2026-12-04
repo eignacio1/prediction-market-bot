@@ -1096,6 +1096,12 @@ for _mt in _NFL_FAMILIES:
         promote_cell_status(_mt, _bd, CellStatus.SHADOW, superseding_reference="EXP-NFLINPLAY-001")
 
 
+# W142.6 / EXP-NFLINPLAY-002: the four NFL T5_LATE_GAME cells (ML / spread / game total / team total) are CODE-READY and stay
+# NOT_IMPLEMENTED on purpose. scripts/run_nfl_inplay_shadow.py writes their rows (band "T5", API-Sports scoreboard) only when the
+# window sets PM_NFL_INPLAY_SOURCE=apisports and PM_NFL_INPLAY_TIMER on the box. The promotion below goes in the same change as that
+# flip (a cell says SHADOW only when rows can be written; tests/test_w142_6_nfl_apisports.py pins the row shape):
+#     for _mt in _NFL_FAMILIES: promote_cell_status(_mt, ExecutionBand.T5_LATE_GAME, CellStatus.SHADOW, superseding_reference="EXP-NFLINPLAY-002")
+
 # --- EXP-037 / T-608 / W63.1 (T-763): MLB pre-game game-market SHADOW cells ---
 # Records reality, not a promotion: cron (run_mlb_pregame_shadow.py, T1 7 */6, T2 12 *, T3 3,13,..)
 # already evaluates these twelve cells at kelly_fraction 0 and banks rows in

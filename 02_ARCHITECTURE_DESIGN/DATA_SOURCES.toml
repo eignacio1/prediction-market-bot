@@ -75,6 +75,18 @@ single_point_of_failure = true
 status = "needs API_SPORTS_KEY in the box .env; equality proof against ESPN shape is scripts/nba_apisports_equality_proof.py."
 
 [[source]]
+id = "api_sports_nfl"
+hosts = ["v1.american-football.api-sports.io"]
+role = "data"
+feeds = "NFL live scoreboard (score by quarter, status, timer) for the T5 last-quarter in-play shadow rows (EXP-NFLINPLAY-002), the permitted replacement for the ESPN scoreboard (W142.6, GG-2037). Also the line source: nflverse games.csv via raw.githubusercontent.com (entry above)."
+terms = "free plan, same key as api_sports_nba, its own 100 requests/day counter (read 12-04 from /status); the full terms page is not read (site 403s automated readers; operator waived 12-04)"
+calls_per_run = "at most 1 (GET /games?live=all); a cron tick that is not due makes none"
+budget = "100 requests/day; one call per 6 min in the late-game window, one per 30 min otherwise; simulated 13-game Sunday 56 calls; code stops routine work at 80 and never goes past 90 (data/raw/nfl_apisports/budget.json)"
+second_source = ""
+single_point_of_failure = true
+status = "default OFF: used only when PM_NFL_INPLAY_SOURCE=apisports; no price until PM_NFL_INPLAY_TIMER declares the timer unit (unverified until a live game, 12-06)."
+
+[[source]]
 id = "mlb_statsapi"
 hosts = ["statsapi.mlb.com"]
 role = "data"

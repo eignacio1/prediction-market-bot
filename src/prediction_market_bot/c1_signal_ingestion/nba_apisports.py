@@ -81,6 +81,8 @@ def load_key(env_file: Path = Path("/opt/prediction-market-bot/.env"), environ: 
 class Budget:
     """Calls made today (UTC day; API-Sports resets at 00:00 UTC). One small JSON file, atomic writes."""
 
+    soft_cap, hard_cap = SOFT_CAP, HARD_CAP     # W142.6: class attributes so the NFL budget (own file, own caps) subclasses this
+
     def __init__(self, path: Path, now: Callable[[], datetime] = lambda: datetime.now(timezone.utc)) -> None:
         self.path, self._now = path, now
 
@@ -97,11 +99,11 @@ class Budget:
 
     def spend(self, what: str, routine: bool = True) -> int:
         d = self._load()
-        cap = SOFT_CAP if routine else HARD_CAP
+        cap = self.soft_cap if routine else self.hard_cap
         if d["used"] >= cap:
             raise BudgetExhausted(f"{d['used']} calls used today (UTC {d['day_utc']}); {'soft' if routine else 'hard'} cap {cap}")
         d["used"] += 1
-        d["log"] = (d["log"] + [what])[-HARD_CAP:]
+        d["log"] = (d["log"] + [what])[-self.hard_cap:]
         self.path.parent.mkdir(parents=True, exist_ok=True)
         atomic_write_text(self.path, json.dumps(d, sort_keys=True))
         return d["used"]
@@ -117,6 +119,7 @@ class Budget:
 
 
 class Client:
+    HOST = HOST              # W142.6: the NFL client subclasses this with its own host (same key, own 100 / day)
     MIN_GAP_S = 6.5          # free plan: 10 requests / minute (read 12-04); 6.5 s keeps a margin
 
     def __init__(self, key: str, budget: Budget, opener: Callable = urllib.request.urlopen, sleep: Callable = time.sleep,
@@ -133,7 +136,7 @@ class Client:
 
     def get(self, path: str, params: Optional[Mapping[str, Any]] = None, routine: bool = True) -> dict:
         qs = ("?" + urllib.parse.urlencode(params)) if params else ""
-        url = f"{HOST}{path}{qs}"
+        url = f"{self.HOST}{path}{qs}"
         for attempt in range(3):
             self._pace()
             self.budget.spend(f"{path}{qs}", routine)
