@@ -1,0 +1,2 @@
+task = "mem_sample_read"
+note = "W139.3 step 2: hourly minima after 12-03 05:12Z, before the -m fix"
