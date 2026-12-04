@@ -59,7 +59,7 @@ EXEMPT = frozenset({
     # W140.2 NBA box scores, schedule, PAM5 probe
     "scripts/espn_block_inventory.py", "scripts/run_nba_engine_props_shadow.py",
     "src/prediction_market_bot/c1_signal_ingestion/nba_ingest.py", "src/prediction_market_bot/c1_signal_ingestion/nba_player_ingest.py",
-    "src/prediction_market_bot/pregame_shadow/silent_arms.py",
+    "src/prediction_market_bot/pregame_shadow/silent_arms.py", "src/prediction_market_bot/c1_signal_ingestion/nba_static_schedule.py",
     # W140.3 leaf-map export and D6 reads
     "scripts/d6_read.py", "src/prediction_market_bot/decision_trees/coverage.py",
 })
