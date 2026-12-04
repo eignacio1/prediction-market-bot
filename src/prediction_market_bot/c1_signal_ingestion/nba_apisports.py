@@ -116,13 +116,25 @@ class Budget:
 
 
 class Client:
-    def __init__(self, key: str, budget: Budget, opener: Callable = urllib.request.urlopen, sleep: Callable = time.sleep) -> None:
+    MIN_GAP_S = 6.5          # free plan: 10 requests / minute (read 12-04); 6.5 s keeps a margin
+
+    def __init__(self, key: str, budget: Budget, opener: Callable = urllib.request.urlopen, sleep: Callable = time.sleep,
+                 min_gap_s: Optional[float] = None, clock: Callable = time.monotonic) -> None:
         self._key, self.budget, self._open, self._sleep = key, budget, opener, sleep
+        self._gap, self._clock, self._last = (self.MIN_GAP_S if min_gap_s is None else min_gap_s), clock, None
+
+    def _pace(self) -> None:
+        if self._last is not None and self._gap:
+            wait = self._gap - (self._clock() - self._last)
+            if wait > 0:
+                self._sleep(wait)
+        self._last = self._clock()
 
     def get(self, path: str, params: Optional[Mapping[str, Any]] = None, routine: bool = True) -> dict:
         qs = ("?" + urllib.parse.urlencode(params)) if params else ""
         url = f"{HOST}{path}{qs}"
-        for attempt in range(2):
+        for attempt in range(3):
+            self._pace()
             self.budget.spend(f"{path}{qs}", routine)
             req = urllib.request.Request(url, headers={"x-apisports-key": self._key, "Accept": "application/json"})
             try:
@@ -142,6 +154,9 @@ class Client:
             if rem is not None and str(rem).isdigit():
                 self.budget.sync_remaining(int(rem))
             errs = body.get("errors")
+            if errs and "rateLimit" in json.dumps(errs) and attempt < 2:
+                self._sleep(62)                         # per-minute limit: wait the minute out, retry (the attempt is counted)
+                continue
             if errs:                                    # API-Sports reports quota / key problems in the body with HTTP 200
                 raise ApiSportsError(f"API errors on {path}: {json.dumps(errs)[:200]}")
             return body

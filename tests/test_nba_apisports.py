@@ -56,7 +56,7 @@ def make_opener(routes, calls):
 def client(tmp_path, routes, calls=None):
     calls = [] if calls is None else calls
     b = AP.Budget(tmp_path / "b.json", now=lambda: NOW)
-    return AP.Client(FAKE_KEY, b, opener=make_opener(routes, calls), sleep=lambda s: None), calls
+    return AP.Client(FAKE_KEY, b, opener=make_opener(routes, calls), sleep=lambda s: None, min_gap_s=0), calls
 
 
 def routes_ok():
@@ -103,7 +103,7 @@ def test_http_error_message_has_no_key(tmp_path):
 
     def opener(req, timeout=0):
         raise urllib.error.HTTPError(req.full_url, 429, "x", {}, io.BytesIO(b""))
-    c = AP.Client(FAKE_KEY, AP.Budget(tmp_path / "b.json", now=lambda: NOW), opener=opener, sleep=lambda s: None)
+    c = AP.Client(FAKE_KEY, AP.Budget(tmp_path / "b.json", now=lambda: NOW), opener=opener, sleep=lambda s: None, min_gap_s=0)
     with pytest.raises(AP.ApiSportsError) as e:
         c.get("/games")
     assert "429" in str(e.value) and FAKE_KEY not in str(e.value)
@@ -290,3 +290,26 @@ def test_plan_window_blocked_date_is_skipped_not_fatal(tmp_path):
     c, _ = client(tmp_path, routes)
     rep = AP.sync_cache(c, NOW, date(2026, 12, 2), date(2026, 12, 3), root=tmp_path / "cache")
     assert rep["plan_blocked_dates"] == ["2026-12-02"] and rep["fetched_games"] == 1
+
+
+def test_rate_limit_reply_waits_a_minute_and_retries_and_every_attempt_counts(tmp_path):
+    seq = [{"errors": {"rateLimit": "Too many requests. Your rate limit is 10 requests per minute."}, "response": []},
+           {"errors": [], "response": [1]}]
+    slept = []
+
+    def opener(req, timeout=0):
+        return Resp(seq.pop(0))
+    c = AP.Client(FAKE_KEY, AP.Budget(tmp_path / "b.json", now=lambda: NOW), opener=opener, sleep=slept.append, min_gap_s=0)
+    assert c.get("/x")["response"] == [1] and 62 in slept and c.budget.used() == 2
+
+
+def test_pacing_keeps_calls_at_least_the_gap_apart(tmp_path):
+    t, slept = [0.0], []
+
+    def sleep(s):
+        slept.append(s); t[0] += s
+    c = AP.Client(FAKE_KEY, AP.Budget(tmp_path / "b.json", now=lambda: NOW), opener=make_opener({"/x": {"errors": [], "response": []}}, []),
+                  sleep=sleep, min_gap_s=6.5, clock=lambda: t[0])
+    for _ in range(3):
+        c.get("/x")
+    assert len(slept) == 2 and all(abs(x - 6.5) < 1e-9 for x in slept)
