@@ -36,6 +36,7 @@ Generated 2026-12-04 by `scripts/claude_md_now.py --write` from the code at that
   orders from the router (flat demo stakes, real fills, `kelly_fraction` 0). NBA player props log as 9 shadow cells. **MLB is idle**
   until the 2027 season; its 2026 rows are the look-back corpus.
 - **Last wave closed:** 141 (2026-12-04, SW-10). Box memory GREEN (12-04, >= 288 MB every hour, 0 OOM). API-NBA box scores built,
+  12-04 18:50Z: props arm orders + NHL in-play INSTALLED; three installs refused by the disk gate (box disk 74%, +0.5 %/day).
   key on box, switch pending. Leaf-map challenger, NBA rest S6, NFL v3 challenger, split-leaf logging: all built, switches OFF; the window
   flips them after the 18:17Z combo RFQ run (GG-2042 was a probe artifact, W83). Placement: don't switch as built (141.5). Wave 142
   (4 blocks): NFL combos + pass yds shadow, NBA PAM provider, NFL matchup book for v3, probe windows + data-source registry.

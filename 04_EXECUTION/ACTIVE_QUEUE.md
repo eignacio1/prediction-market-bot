@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-10 · Wave 142 (12-04 09:10 PT): six Sonnet blocks, 142.1-142.6, five pillar + one plumbing, all independent, all runnable now. Wave 141 closed. Box memory GREEN; the window runs the GREEN read, the five approved installs and the 141 switches after today's 18:17Z combo RFQ run (GG-2042 was a probe artifact). Muse dark to 12-07.**
+> **SW-10 · Wave 142 (12-04): six Sonnet blocks, 142.1-142.6, five pillar + one plumbing, all independent, all runnable now. GREEN 12-04 18:45Z: props_arm_orders and nhl_inplay INSTALLED; data_offload / archive_dense / mlb_board REFUSED by the disk gate (74%, +0.5 %/day; new GG). Muse dark to 12-07.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
