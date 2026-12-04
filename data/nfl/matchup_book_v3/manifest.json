@@ -1,0 +1,606 @@
+{
+ "built_utc": "2026-12-04T16:48:38Z",
+ "files": {
+  "2022_w01.csv": {
+   "known_utc": "2022-09-13T06:00:00Z",
+   "rows": 32,
+   "season": 2022,
+   "sha256": "1fb66e478ecfb869a63705360c75cdd67c74fd7ad40374156294853a5666f2f2",
+   "week": 1
+  },
+  "2022_w02.csv": {
+   "known_utc": "2022-09-20T06:00:00Z",
+   "rows": 32,
+   "season": 2022,
+   "sha256": "ea6a0028cb3b96ba1355ce692bacebe6a5ee28d645722d926caf2a1b1df59e4d",
+   "week": 2
+  },
+  "2022_w03.csv": {
+   "known_utc": "2022-09-27T06:00:00Z",
+   "rows": 32,
+   "season": 2022,
+   "sha256": "85409c989df2cfabe44bcd554c9cca747f038b1ba118b876d8e1a616baa67441",
+   "week": 3
+  },
+  "2022_w04.csv": {
+   "known_utc": "2022-10-04T06:00:00Z",
+   "rows": 32,
+   "season": 2022,
+   "sha256": "13bcd5592730da2cfc803190650f2e2ac6052a4fab734dcb1d11f2645e149f32",
+   "week": 4
+  },
+  "2022_w05.csv": {
+   "known_utc": "2022-10-11T06:00:00Z",
+   "rows": 32,
+   "season": 2022,
+   "sha256": "73d032923b0870514d67da0020a721952a89f7023cfbd0660033aed1e784ebfc",
+   "week": 5
+  },
+  "2022_w06.csv": {
+   "known_utc": "2022-10-18T06:00:00Z",
+   "rows": 28,
+   "season": 2022,
+   "sha256": "101ecc3c223e7d6cbc3f4c93ef8cd3f85042425c8bf2aa15fe5af64915f4d405",
+   "week": 6
+  },
+  "2022_w07.csv": {
+   "known_utc": "2022-10-25T06:00:00Z",
+   "rows": 28,
+   "season": 2022,
+   "sha256": "ea1f2653e40a8a8bd57786ce5a961457896c05a25555e999baf05be95e4b2566",
+   "week": 7
+  },
+  "2022_w08.csv": {
+   "known_utc": "2022-11-01T06:00:00Z",
+   "rows": 30,
+   "season": 2022,
+   "sha256": "cbd5c475522419a495d0082cbae019463fbb2b87968c693648b9f35466aff4cb",
+   "week": 8
+  },
+  "2022_w09.csv": {
+   "known_utc": "2022-11-08T06:00:00Z",
+   "rows": 26,
+   "season": 2022,
+   "sha256": "9eb5227eb37ef9994fd1304711038fb8ab1d8e269f18a4c362eac179f55ca125",
+   "week": 9
+  },
+  "2022_w10.csv": {
+   "known_utc": "2022-11-15T06:00:00Z",
+   "rows": 28,
+   "season": 2022,
+   "sha256": "a6f40eea18a48602529258832d4f68d9811545793dd0ef9f7cac248146254ee5",
+   "week": 10
+  },
+  "2022_w11.csv": {
+   "known_utc": "2022-11-22T06:00:00Z",
+   "rows": 28,
+   "season": 2022,
+   "sha256": "d596aa77144ad7b77c67d96636d3c755db464ea4f7e3f591af1eca2ca80178e1",
+   "week": 11
+  },
+  "2022_w12.csv": {
+   "known_utc": "2022-11-29T06:00:00Z",
+   "rows": 32,
+   "season": 2022,
+   "sha256": "1ebd50d4997cd257ada48bdc7e16636441cecd540289746347e44e1372a85110",
+   "week": 12
+  },
+  "2022_w13.csv": {
+   "known_utc": "2022-12-06T06:00:00Z",
+   "rows": 30,
+   "season": 2022,
+   "sha256": "0717581187322ebcaa5b036304845d0bf9cee6a5603f52fa8ea80bc2dfb699c5",
+   "week": 13
+  },
+  "2022_w14.csv": {
+   "known_utc": "2022-12-13T06:00:00Z",
+   "rows": 26,
+   "season": 2022,
+   "sha256": "ec03a5526be62df13988d8a8395dd0979343ff9b29990c8234d53905f63b4193",
+   "week": 14
+  },
+  "2022_w15.csv": {
+   "known_utc": "2022-12-20T06:00:00Z",
+   "rows": 32,
+   "season": 2022,
+   "sha256": "2d6455c4a077ee61ae5251027ec540aece634c5ae50e7c2ffb581a79db3de327",
+   "week": 15
+  },
+  "2022_w16.csv": {
+   "known_utc": "2022-12-27T06:00:00Z",
+   "rows": 32,
+   "season": 2022,
+   "sha256": "8d93683929cbe651b640269472e01fd1b0709a6b8362a061bfa83e37a370d848",
+   "week": 16
+  },
+  "2022_w17.csv": {
+   "known_utc": "2023-01-02T06:00:00Z",
+   "rows": 30,
+   "season": 2022,
+   "sha256": "431609615d7004da75962035b6dd1e59227a6c656770573a9313707b19eb19d5",
+   "week": 17
+  },
+  "2022_w18.csv": {
+   "known_utc": "2023-01-09T06:00:00Z",
+   "rows": 32,
+   "season": 2022,
+   "sha256": "70550101cd6a61cf13cdc5105cd1e7eb614f1b2ebb73d558d2b4bea74a02784f",
+   "week": 18
+  },
+  "2023_w01.csv": {
+   "known_utc": "2023-09-12T06:00:00Z",
+   "rows": 32,
+   "season": 2023,
+   "sha256": "93e9c2426dc438dc6dac181e22693786aeb32593c97ba8c2498894ddec9c0590",
+   "week": 1
+  },
+  "2023_w02.csv": {
+   "known_utc": "2023-09-19T06:00:00Z",
+   "rows": 32,
+   "season": 2023,
+   "sha256": "11a8e3d12920ec7576c754475d6a54eddc865becf9c58abbd5aa4bdee8808545",
+   "week": 2
+  },
+  "2023_w03.csv": {
+   "known_utc": "2023-09-26T06:00:00Z",
+   "rows": 32,
+   "season": 2023,
+   "sha256": "3d8d444f52fbbf43dbc6a50a91a6e10f5ffccd20e5b953ad89ff1256e722e4ec",
+   "week": 3
+  },
+  "2023_w04.csv": {
+   "known_utc": "2023-10-03T06:00:00Z",
+   "rows": 32,
+   "season": 2023,
+   "sha256": "78c7610d671740b721f8c07e46eecabced8b40227be6e14a711ccdf722755d5a",
+   "week": 4
+  },
+  "2023_w05.csv": {
+   "known_utc": "2023-10-10T06:00:00Z",
+   "rows": 28,
+   "season": 2023,
+   "sha256": "6dba42dbebcb6f1bcdaa2ccb02e32a21e55b0f43d15ae25a80c7691dfd9307a4",
+   "week": 5
+  },
+  "2023_w06.csv": {
+   "known_utc": "2023-10-17T06:00:00Z",
+   "rows": 30,
+   "season": 2023,
+   "sha256": "47e9b8ae89c85a2aa2c2f318ea17b1bfb49b2ef5fbd0213eeeb170462a17e285",
+   "week": 6
+  },
+  "2023_w07.csv": {
+   "known_utc": "2023-10-24T06:00:00Z",
+   "rows": 26,
+   "season": 2023,
+   "sha256": "f2dd46716d6a8565920c997df66e60ce99b6e415e4c9b7cf5549db2a4e3d4efb",
+   "week": 7
+  },
+  "2023_w08.csv": {
+   "known_utc": "2023-10-31T06:00:00Z",
+   "rows": 32,
+   "season": 2023,
+   "sha256": "365cf1faf253a9e54284170548ca597156c022507695ed708f8a99da25801dc5",
+   "week": 8
+  },
+  "2023_w09.csv": {
+   "known_utc": "2023-11-07T06:00:00Z",
+   "rows": 28,
+   "season": 2023,
+   "sha256": "8dd2caff08093e3a8ba71237749ac272b58552c5bef9a8aa98f447c97605f9b0",
+   "week": 9
+  },
+  "2023_w10.csv": {
+   "known_utc": "2023-11-14T06:00:00Z",
+   "rows": 28,
+   "season": 2023,
+   "sha256": "a73d838d96ecde3779c6dc6092f9d3d3ba4bf9d737d07167173cc8196f7ffc81",
+   "week": 10
+  },
+  "2023_w11.csv": {
+   "known_utc": "2023-11-21T06:00:00Z",
+   "rows": 28,
+   "season": 2023,
+   "sha256": "9435d42dd12f2a87f0ee39089a5ce9b5115b1205958b3fe8dc07e810e9af523c",
+   "week": 11
+  },
+  "2023_w12.csv": {
+   "known_utc": "2023-11-28T06:00:00Z",
+   "rows": 32,
+   "season": 2023,
+   "sha256": "f33efe0401468cf47caaa22e634e93ed2a957c669b9c6678a3d4796b537b6463",
+   "week": 12
+  },
+  "2023_w13.csv": {
+   "known_utc": "2023-12-05T06:00:00Z",
+   "rows": 26,
+   "season": 2023,
+   "sha256": "90c5332789616e286401615e6017321e96eba0a3c9204cd0e56b71c088f2a13e",
+   "week": 13
+  },
+  "2023_w14.csv": {
+   "known_utc": "2023-12-12T06:00:00Z",
+   "rows": 30,
+   "season": 2023,
+   "sha256": "b2567295ed5220402b607d65dbbdb265ec9bb934ebbed6655fce41b3f2671574",
+   "week": 14
+  },
+  "2023_w15.csv": {
+   "known_utc": "2023-12-19T06:00:00Z",
+   "rows": 32,
+   "season": 2023,
+   "sha256": "da481ddb92ca96bdf80c036d22276710aa58547402abb6524e3bedc054e44f9c",
+   "week": 15
+  },
+  "2023_w16.csv": {
+   "known_utc": "2023-12-26T06:00:00Z",
+   "rows": 32,
+   "season": 2023,
+   "sha256": "73ca1a28111c96b18b57fe9797475c69f169711a4528bc2e61a82be82585e4f7",
+   "week": 16
+  },
+  "2023_w17.csv": {
+   "known_utc": "2024-01-01T06:00:00Z",
+   "rows": 32,
+   "season": 2023,
+   "sha256": "2a02cb8854185ebf3869fc932dfc3301492b41e60cc172efaa2fdf3ac3063454",
+   "week": 17
+  },
+  "2023_w18.csv": {
+   "known_utc": "2024-01-08T06:00:00Z",
+   "rows": 32,
+   "season": 2023,
+   "sha256": "3c8d2514228e51c9ee58d30bfa27a70a91ce87943068ba2cb29c96671a52206e",
+   "week": 18
+  },
+  "2024_w01.csv": {
+   "known_utc": "2024-09-10T06:00:00Z",
+   "rows": 32,
+   "season": 2024,
+   "sha256": "1470c1d4c203dd8dd4e99230dfd3166d8c0551a6418a97069c86c70ee2c3ae2e",
+   "week": 1
+  },
+  "2024_w02.csv": {
+   "known_utc": "2024-09-17T06:00:00Z",
+   "rows": 32,
+   "season": 2024,
+   "sha256": "12b224fa56197858a3c5b6ffa28a78ad0e68216da73f8ae6064b5ec05a6d3643",
+   "week": 2
+  },
+  "2024_w03.csv": {
+   "known_utc": "2024-09-24T06:00:00Z",
+   "rows": 32,
+   "season": 2024,
+   "sha256": "59aa7f8d3bef177358f48afb4a426bcc62582d0500947afb3b375d2ee6a2b1ef",
+   "week": 3
+  },
+  "2024_w04.csv": {
+   "known_utc": "2024-10-01T06:00:00Z",
+   "rows": 32,
+   "season": 2024,
+   "sha256": "5d8a8de49620ab1700d6194f00fa84a8dd5093a0c9af3e7b30a2bb3d260623a3",
+   "week": 4
+  },
+  "2024_w05.csv": {
+   "known_utc": "2024-10-08T06:00:00Z",
+   "rows": 28,
+   "season": 2024,
+   "sha256": "7fdc48e1c643ed08daa84a35f7422de5fc88806c22e5c8131a94f90c7e8598f5",
+   "week": 5
+  },
+  "2024_w06.csv": {
+   "known_utc": "2024-10-15T06:00:00Z",
+   "rows": 28,
+   "season": 2024,
+   "sha256": "48b5c13586415482aeca41e8cbeb24cdaa9427111e4e745cd10abd7c8faac940",
+   "week": 6
+  },
+  "2024_w07.csv": {
+   "known_utc": "2024-10-22T06:00:00Z",
+   "rows": 30,
+   "season": 2024,
+   "sha256": "5d9629c1aea81b904a153c93d767e62077311bb06e606dfe58c8d0eabde85ad8",
+   "week": 7
+  },
+  "2024_w08.csv": {
+   "known_utc": "2024-10-29T06:00:00Z",
+   "rows": 32,
+   "season": 2024,
+   "sha256": "81be221d293527705e35f4526c4d7d1bec2c9b0272016b073557039fba1e8236",
+   "week": 8
+  },
+  "2024_w09.csv": {
+   "known_utc": "2024-11-05T06:00:00Z",
+   "rows": 30,
+   "season": 2024,
+   "sha256": "d3ca2b6b7b09d6f386920c1692a6bf35e32d6f77f5ed75586553c0ea65273117",
+   "week": 9
+  },
+  "2024_w10.csv": {
+   "known_utc": "2024-11-12T06:00:00Z",
+   "rows": 28,
+   "season": 2024,
+   "sha256": "c30898f76767813e425c09c431b8871d1f48bb470944dc2fef90d221b5e2875e",
+   "week": 10
+  },
+  "2024_w11.csv": {
+   "known_utc": "2024-11-19T06:00:00Z",
+   "rows": 28,
+   "season": 2024,
+   "sha256": "1ceb041c9503c2628bfea688d612d393b46b3f5571887ceffaf0440b1c03ee2f",
+   "week": 11
+  },
+  "2024_w12.csv": {
+   "known_utc": "2024-11-26T06:00:00Z",
+   "rows": 26,
+   "season": 2024,
+   "sha256": "057cb19ebb919fbfab3707257f3b286c2279cd72fad482cbe694f1261541dcd6",
+   "week": 12
+  },
+  "2024_w13.csv": {
+   "known_utc": "2024-12-03T06:00:00Z",
+   "rows": 32,
+   "season": 2024,
+   "sha256": "709eddfc691c8c14b9b7afd87a35c73280fc4197334f7f3d952ca3a8aed0965b",
+   "week": 13
+  },
+  "2024_w14.csv": {
+   "known_utc": "2024-12-10T06:00:00Z",
+   "rows": 26,
+   "season": 2024,
+   "sha256": "0af82551de05491014477958fe8448c88b12309448c0497ad93b9f1df053ea59",
+   "week": 14
+  },
+  "2024_w15.csv": {
+   "known_utc": "2024-12-17T06:00:00Z",
+   "rows": 32,
+   "season": 2024,
+   "sha256": "802fc426c74fe5faddc15999a44a3a30606a0d14c05f32760f7acaaeea7c9711",
+   "week": 15
+  },
+  "2024_w16.csv": {
+   "known_utc": "2024-12-24T06:00:00Z",
+   "rows": 32,
+   "season": 2024,
+   "sha256": "8b73fb60d1e3c4facab4cb2dec46c222558235879e662366a121b3073767027c",
+   "week": 16
+  },
+  "2024_w17.csv": {
+   "known_utc": "2024-12-31T06:00:00Z",
+   "rows": 32,
+   "season": 2024,
+   "sha256": "544383e27c773f4aec33c8a7254e334baa369f347ef6dd134534327cf5c8d736",
+   "week": 17
+  },
+  "2024_w18.csv": {
+   "known_utc": "2025-01-06T06:00:00Z",
+   "rows": 32,
+   "season": 2024,
+   "sha256": "4888794c5f79038dc2b8ca494dc5748ef39482f8ce4ad74c47f999ce0787b052",
+   "week": 18
+  },
+  "2025_w01.csv": {
+   "known_utc": "2025-09-09T06:00:00Z",
+   "rows": 32,
+   "season": 2025,
+   "sha256": "93d5d884ec9fd71624d8c6e73f9b4aee7332634ae751f6dee9d9e5b8b6fcdd56",
+   "week": 1
+  },
+  "2025_w02.csv": {
+   "known_utc": "2025-09-16T06:00:00Z",
+   "rows": 32,
+   "season": 2025,
+   "sha256": "e70baf4b8b18244f2d89674317b9f6a281116784126582c6df6e1f1ffc14aeb6",
+   "week": 2
+  },
+  "2025_w03.csv": {
+   "known_utc": "2025-09-23T06:00:00Z",
+   "rows": 32,
+   "season": 2025,
+   "sha256": "eed24d59cf2a71f6d97e9dbbc20b854e4c5228cf204f9d15c0bd9b83c95305c4",
+   "week": 3
+  },
+  "2025_w04.csv": {
+   "known_utc": "2025-09-30T06:00:00Z",
+   "rows": 32,
+   "season": 2025,
+   "sha256": "2beb8ba40257f9447b6e9749135a453cb56d3118b7a03c628ba7da5148f4f18e",
+   "week": 4
+  },
+  "2025_w05.csv": {
+   "known_utc": "2025-10-07T06:00:00Z",
+   "rows": 28,
+   "season": 2025,
+   "sha256": "3ac74e80f8d5c413f5ae1a67ef69039f1f3a241e82508ff00ec6a8404849a9fe",
+   "week": 5
+  },
+  "2025_w06.csv": {
+   "known_utc": "2025-10-14T06:00:00Z",
+   "rows": 30,
+   "season": 2025,
+   "sha256": "6f4a8293320b2dafa71834d7d5d01e592b9cba64957f11a014388c119dd2aae3",
+   "week": 6
+  },
+  "2025_w07.csv": {
+   "known_utc": "2025-10-21T06:00:00Z",
+   "rows": 30,
+   "season": 2025,
+   "sha256": "6b5f57f657b0f9c7d6a6b62c232cbcf203bd21a2ff1f1a6f7560b8c24bb59ca3",
+   "week": 7
+  },
+  "2025_w08.csv": {
+   "known_utc": "2025-10-28T06:00:00Z",
+   "rows": 26,
+   "season": 2025,
+   "sha256": "f9b6b4e58c12238286c11e47b546e196258c887c1d1836152995e28efc9f0e9f",
+   "week": 8
+  },
+  "2025_w09.csv": {
+   "known_utc": "2025-11-04T06:00:00Z",
+   "rows": 28,
+   "season": 2025,
+   "sha256": "30e3d7abca3b2c5b2c1bac2291868561d591685524380741e155b7dae04f072d",
+   "week": 9
+  },
+  "2025_w10.csv": {
+   "known_utc": "2025-11-11T06:00:00Z",
+   "rows": 28,
+   "season": 2025,
+   "sha256": "df9d88cffe6582c2fd96a48ba2280398e4f28d483b531c79aab6b2c5483bbc9a",
+   "week": 10
+  },
+  "2025_w11.csv": {
+   "known_utc": "2025-11-18T06:00:00Z",
+   "rows": 30,
+   "season": 2025,
+   "sha256": "1cd26035e611f5f08c4141ca8ceea11a8c2840187afd3a1fa968c586ce515ead",
+   "week": 11
+  },
+  "2025_w12.csv": {
+   "known_utc": "2025-11-25T06:00:00Z",
+   "rows": 28,
+   "season": 2025,
+   "sha256": "1a1959b62940d625c89f510fddc38c9211b0137c539ac6d127a425a5688c133e",
+   "week": 12
+  },
+  "2025_w13.csv": {
+   "known_utc": "2025-12-02T06:00:00Z",
+   "rows": 32,
+   "season": 2025,
+   "sha256": "037c7e6f8dad13c8a4f1a4c2cf93cc9fd2a5717de8160467145e1c34054a2868",
+   "week": 13
+  },
+  "2025_w14.csv": {
+   "known_utc": "2025-12-09T06:00:00Z",
+   "rows": 28,
+   "season": 2025,
+   "sha256": "2212c904b3a1e8f1f14507f366d5fa101f37abba76c7437086635a2f962cdf39",
+   "week": 14
+  },
+  "2025_w15.csv": {
+   "known_utc": "2025-12-16T06:00:00Z",
+   "rows": 32,
+   "season": 2025,
+   "sha256": "9a11ab3c6f8c1a1c39e7c4056ed54833dee8ac661e134ba916fd42016e13ebd7",
+   "week": 15
+  },
+  "2025_w16.csv": {
+   "known_utc": "2025-12-23T06:00:00Z",
+   "rows": 32,
+   "season": 2025,
+   "sha256": "bf3f6d23873263d1a036429ed96b99e7befbb4ab5970ab14e67d34d95f40be81",
+   "week": 16
+  },
+  "2025_w17.csv": {
+   "known_utc": "2025-12-30T06:00:00Z",
+   "rows": 32,
+   "season": 2025,
+   "sha256": "dd921e17a3aee200ba9bd5a5b54dac5ca4afb40b66ba65694fd32c155eafc4cd",
+   "week": 17
+  },
+  "2025_w18.csv": {
+   "known_utc": "2026-01-05T06:00:00Z",
+   "rows": 32,
+   "season": 2025,
+   "sha256": "7a9a45bd55ff6fb28fe2ad3d4e74f6e7fb1a03cb7cf3d0cafa7431632a2c1fe1",
+   "week": 18
+  },
+  "2026_w01.csv": {
+   "known_utc": "2026-09-15T06:00:00Z",
+   "rows": 32,
+   "season": 2026,
+   "sha256": "df155949938319c57488c91443a2d517b884d65fc6f7e9ee1e18558d84613ee3",
+   "week": 1
+  },
+  "2026_w02.csv": {
+   "known_utc": "2026-09-22T06:00:00Z",
+   "rows": 32,
+   "season": 2026,
+   "sha256": "2594287abbca6b28f6932c689d84cf163e12269246c4616f16b2e1925d553ce1",
+   "week": 2
+  },
+  "2026_w03.csv": {
+   "known_utc": "2026-09-29T06:00:00Z",
+   "rows": 32,
+   "season": 2026,
+   "sha256": "cf4fd1749c7db654d2a157774ad58000957e9497b8ec3a56feba469738ffbf1b",
+   "week": 3
+  },
+  "2026_w04.csv": {
+   "known_utc": "2026-10-06T06:00:00Z",
+   "rows": 32,
+   "season": 2026,
+   "sha256": "a011a53872d3f550b322e665b1ea2d535a59f2ba1777ed3d0d25df99d9937456",
+   "week": 4
+  },
+  "2026_w05.csv": {
+   "known_utc": "2026-10-13T06:00:00Z",
+   "rows": 30,
+   "season": 2026,
+   "sha256": "4f2a416e03c4ee321f4262191d77b99bfebf05b00cb4bc1235d7e3f9351f4b1d",
+   "week": 5
+  },
+  "2026_w06.csv": {
+   "known_utc": "2026-10-20T06:00:00Z",
+   "rows": 28,
+   "season": 2026,
+   "sha256": "adf7a3cfc63b365085756211919116d4b5e050bcf79edc2b5c870ca82bc19c23",
+   "week": 6
+  },
+  "2026_w07.csv": {
+   "known_utc": "2026-10-27T06:00:00Z",
+   "rows": 28,
+   "season": 2026,
+   "sha256": "2316005414c79a0a3df7652a8469d7b03560a5a0299f2e41c6fb61a9c36ade60",
+   "week": 7
+  },
+  "2026_w08.csv": {
+   "known_utc": "2026-11-03T06:00:00Z",
+   "rows": 28,
+   "season": 2026,
+   "sha256": "9e31b3ea5a3c98d0800ed701a536c357140fa2512584b54e1c1b355a33a66462",
+   "week": 8
+  },
+  "2026_w09.csv": {
+   "known_utc": "2026-11-10T06:00:00Z",
+   "rows": 30,
+   "season": 2026,
+   "sha256": "5b8f8df22d871ef4f6d3b0b959c56ab18e5c3a97eaca58094aae4e42eb957007",
+   "week": 9
+  },
+  "2026_w10.csv": {
+   "known_utc": "2026-11-17T06:00:00Z",
+   "rows": 28,
+   "season": 2026,
+   "sha256": "85ba642e33de1de16c5b6da56aa9ed63501196acd6ee613be8a80dfc3bf99fa0",
+   "week": 10
+  },
+  "2026_w11.csv": {
+   "known_utc": "2026-11-24T06:00:00Z",
+   "rows": 26,
+   "season": 2026,
+   "sha256": "817cd144e329d22cd529627bee56545a55c3e56779611cbfcaa416f98fae8036",
+   "week": 11
+  },
+  "2026_w12.csv": {
+   "known_utc": "2026-12-01T06:00:00Z",
+   "rows": 32,
+   "season": 2026,
+   "sha256": "226b17d70438dad90731a5c402e68d71b6f77467c58471fa1a975d0fadfa9b5d",
+   "week": 12
+  }
+ },
+ "known_lag_h": 30,
+ "source": {
+  "license": "nflverse CC-BY-4.0",
+  "pbp_files": [
+   "pbp_2022.parquet",
+   "pbp_2023.parquet",
+   "pbp_2024.parquet",
+   "pbp_2025.parquet",
+   "pbp_2026.parquet"
+  ],
+  "pbp_last_game_date": "2026-12-03",
+  "schedule_file": "games.csv"
+ }
+}

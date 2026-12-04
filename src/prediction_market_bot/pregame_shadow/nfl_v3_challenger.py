@@ -243,6 +243,7 @@ class NFLV3Challenger:
                         "exposure_wind": round(wex[0], 4), "exposure_cold": round(wex[1], 4), "exposure_precip": round(wex[2], 4)},
             "matchup": {"home_off": asdict(ch), "away_off": asdict(ca),
                         "data_through_utc": through, "game_week": week, "last_week_in_book": last_wk,
+                        "book_id": getattr(self.prov, "book_id", "live_snapshot"),
                         "weeks_missing": max(week - 1 - last_wk, 0)},
             "sim": {"n_draws": self.n, "seed": self.seed, "d_total": round(res.d_total, 4), "d_margin": round(res.d_margin, 4),
                     "anchor_a": round(res.a, 6), "anchor_b": round(res.b, 6), "ess_v2": round(float(board2.ess), 2)},
