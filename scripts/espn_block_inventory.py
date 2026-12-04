@@ -79,18 +79,23 @@ def newest(path: Path):
     return best
 
 
+def tail_text(path: Path, nbytes: int) -> str:
+    """The last ``nbytes`` of a file as text (a log can be megabytes; the inventory never reads one whole)."""
+    with open(path, "rb") as h:
+        h.seek(0, 2)
+        h.seek(max(0, h.tell() - nbytes))
+        return h.read().decode("utf-8", "replace")  # ledger-read-ok: bounded by construction, at most nbytes from the end
+
+
 def last_row_ts(f: Path):
-    """``ts_utc`` of the last JSON line of a .jsonl file, else None."""
+    """``ts_utc`` of the last JSON line of a .jsonl file (from its last 64 KB), else None."""
     try:
-        with open(f, "rb") as h:
-            h.seek(0, 2)
-            h.seek(max(0, h.tell() - 65536))
-            for ln in reversed(h.read().decode("utf-8", "replace").splitlines()):
-                try:
-                    r = json.loads(ln)
-                except ValueError:
-                    continue
-                return r.get("ts_utc") or r.get("ts")
+        for ln in reversed(tail_text(f, 65536).splitlines()):
+            try:
+                r = json.loads(ln)
+            except ValueError:
+                continue
+            return r.get("ts_utc") or r.get("ts")
     except OSError:
         return None
     return None
@@ -100,7 +105,7 @@ def scan_log(path: Path, tail_lines: int = 4000) -> dict:
     """Last block line, last 'refresh:' line, last Traceback (up to 14 lines) from the tail of a log; nothing if absent."""
     if not path.is_file():
         return {"present": False}
-    lines = path.read_text(errors="replace").splitlines()[-tail_lines:]
+    lines = tail_text(path, 2_000_000).splitlines()[-tail_lines:]
     blk = next((l for l in reversed(lines) if BLOCK.search(l)), None)
     ref = next((l for l in reversed(lines) if l.startswith("refresh:")), None)
     tb = None
