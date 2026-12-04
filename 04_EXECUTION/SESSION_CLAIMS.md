@@ -1559,3 +1559,4 @@
 | 2026-12-04T16:43:08Z | GG-2046,GG-2047 | W142.2 NBA PAM/archive provider + GG-2047. PURPOSE: D5(b) NBA PAM applied; share of NBA rows with known PAM leaf |
 | 2026-12-04T16:43:09Z | B-161 | W142.1 NFL combo T1/T2/T3 + PASS_YDS T1 shadow. PURPOSE: BREADTH B1/B4 + pot of gold |
 | 2026-12-04T16:43:11Z | W142.4 | W142.4 silent-arm windows follow schedule + DATA_SOURCES registry. PURPOSE: PLUMBING (false SILENT alarms blocking installs) |
+| 2026-12-04T16:45:02Z | W142.3,GG-2044 | W142.3 NFL matchup book v3 (dated PIT, off-box, v3 loader only). PURPOSE: DEPTH D1/D4 NFL |
