@@ -1185,7 +1185,9 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: T4M-PROJ 
 
 ### GG-165 — 38/46 live gap entries carry no explicit Severity (UNSPECIFIED); full backfill deliberately deferred out of T-423's XS scope
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** RESOLVED (GA-7, 2026-12-05) · **Severity:** LOW
+
+**Evidence:** Severity backfill done: 0 of the OPEN entries carry UNSPECIFIED (grep of the log 2026-12-05; the 3 remaining UNSPECIFIED tokens are on non-OPEN entries). The 38/46 premise no longer holds.
 
 **Current state (2026-10-08, W59.1):** Severity backfill still partial; this block set no new severities. **Next:** Backfill UNSPECIFIED severities in a dedicated pass.
 
@@ -1956,7 +1958,9 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: T4M-PROJ 
 
 ### GG-234 — Task assignment named `T-508 / GG-231` for new work; both IDs were already consumed by unrelated, already-closed sessions by the time the assigned session actually started
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** RESOLVED (GA-7, 2026-12-05) · **Severity:** LOW
+
+**Evidence:** Folded into GG-256 per the entry's own Next line ("Fold into GG-256 fix"); same process family. Surviving gap: GG-256.
 
 **Current state (2026-10-08, W59.1):** Process gap, same family as GG-256: claim_session.sh collision check exists but assignments authored against a stale SESSION_CLAIMS snapshot are not validated. **Next:** Fold into GG-256 fix; close when that lands.
 
@@ -2411,7 +2415,9 @@ When a new governance process failure is discovered:
 
 ### GG-243 — T-number collision: "T-518" independently claimed by two unrelated tasks (TODO_NEXT.md's EXP-026 entry vs. this session's ADR-0060/0061/0062 re-recording)
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** RESOLVED (GA-7, 2026-12-05) · **Severity:** LOW
+
+**Evidence:** Folded into GG-256 per the entry's own Next line ("Close with GG-256"); same defect, claim_session.sh has no atomic reservation. Surviving gap: GG-256.
 
 **Current state (2026-10-08, W59.1):** Same family as GG-256: claim_session.sh has pre-claim check but no atomic reservation. **Next:** Close with GG-256.
 
@@ -4153,7 +4159,9 @@ First on-box forward report (W69.1, 2026-10-13T00:09Z) tripped `cancel_fail_rate
 
 ### GG-610 — EXP-040 injury-report history has no coverage for Jan–Apr 2026
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (GA-7, 2026-12-05) · **Severity:** MEDIUM
+
+**Evidence:** Premise gone: GG-620 (W70.2, T-850) found the "no injury-report coverage Jan-Apr 2026" was a URL rename on 2025-12-22, not missing data. The open work (re-fetch with the new names, re-run the contrast) is carried by GG-620. Surviving gap: GG-620.
 
 W69.3 (2026-10-12) found no official NBA injury-report PDFs retrievable for Jan–Apr 2026, so fold-B test coverage of the `minutes_inj` arm is ~34% and the rest is scored with `inj_missing=1`. The EXP-040 result is therefore a lower bound on the injury feature's value and its test fold is partly a `minutes_box` evaluation. Not fixed in-session (Rule 11). Remedy: locate an alternate archive for the gap window, or accept and state the coverage in any EXP-040 verdict.
 
@@ -4214,7 +4222,9 @@ W71.H1 L2. run_t4_mlb_live.py:1921,1969 (comment says UTC), 531, 570, 2051; pape
 
 ### GG-673 — Kalshi fee formula hand-inlined at 7+ src sites and ~12 scripts copies
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (GA-7, 2026-12-05) · **Severity:** MEDIUM
+
+**Evidence:** Duplicate of GG-755, which re-registers the same inlined Kalshi fee formula (`0.07*p*(1-p)`, 7 -> 9 src sites plus scripts) and carries the proposed fix (one `c5_execution/fees.py` plus a test). Surviving gap: GG-755.
 
 W71.H1 L5. `0.07*mid*(1-mid)` in run_mlb_paper_trade.py:915, run_paper_trade.py:589, run_t2_mlb_sameday.py:450, run_mlb_pregame.py:434, run_pregame.py:369, run_t4_mlb_live.py:1459, run_t4_live.py:666; separate pregame_shadow/fees.py:13-17. Realised cost: GG-119/122 fee-sign bugs. Pillar EXECUTION/PROOF (E2, net edge). Fix: one `c5_execution/fees.py` plus a parity test. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
 
@@ -4481,7 +4491,9 @@ W88.1 Part B. The 500 figure was justified by book depth, which GG-155 showed is
 
 ### GG-1230 — MLB games-cache sync seeded from the frozen season seed, not its own previous output; the MLB game-market shadow went silent 31h+
 
-**Status:** OPEN · **Severity:** HIGH
+**Status:** RESOLVED (GA-7, 2026-12-05) · **Severity:** HIGH
+
+**Evidence:** Fix is in `.github/workflows/mlb_games_cache_sync.yml` line 57 (seeds the box's previous `games_current.parquet`), regression test in `tests/test_fetch_mlb_game_history.py` (`refresh_chains_from_previous_output`). Read 2026-12-05: the chain advanced (cache last Final 2026-10-04 -> 2026-10-28) and the last successful scheduled run was 2026-11-17T21:20Z. The current daily failure is a different cause (offseason, `>21d behind`) and is registered separately as GG-2053.
 
 W88.2 Part 0 (RED surface budget). Cause, read on the box and in the run log: `mlb_games_cache_sync.yml` seeded only `games.parquet` (last Final 2026-10-04) and `refresh_recent` measures its 21-day gap from the last Final in whatever it patches. Every run from 2026-10-25 05:16Z failed `REFRESH FAILED: cache last Final 2026-10-04 is >21d behind` (4 consecutive scheduled failures); the box's `games_current.parquet` stayed at 2026-10-24T16:16Z, the runner's 26h stamp check refused to log, and the arm wrote nothing after 2026-10-25 18:07Z. Fix: seed the previous `games_current.parquet` from the VPS too (workflow and `scripts/sync_mlb_games_cache.sh`); regression test `test_refresh_chains_from_previous_output_not_the_frozen_seed`. Stays OPEN until a post-merge sync run is green and a new shadow row is read back on the box.
 
@@ -5312,7 +5324,9 @@ W138.1, 2026-12-03. Box `arm_funnel_read` 20261203T045524Z: the price archive ho
 **W144.2 update (2026-12-05, partial):** `scripts/slate_gap_read.py` (box task `slate_gap_read`, #712). Mac evidence copy, game dates 11-06..11-18: every archive game without an arm-order event is dated before the log's first event (2026-11-12T06:05Z, router path W112.3 merged 11-11): NBA 47 of 47, NFL 14 of 14, NHL 37 of 38 per family, all with shadow rows. So most of the 48/39/14 is the epoch window (11-06) starting before the arm-order log, not lost games. One NHL game (11-12, 17:00Z start) got a T1 row only (NHL T2/T3 cron hours). **Not counted:** 11-19..12-03 (box run failed: box not yet on #712). Stays OPEN until that count.
 
 ### GG-2032 — The ride-board demo book's caps are the old real-money values, kept "unchanged", with no derivation of their own (W138.1)
-**Status:** OPEN · **Severity:** LOW
+**Status:** RESOLVED (GA-7, 2026-12-05) · **Severity:** LOW
+
+**Evidence:** Duplicate of GG-2008: both register `DEMO_BOOK_EVENT_CAP_USD = 500` / `DEMO_BOOK_DAY_CAP_USD = 150` at `decision_trees/ride_orders.py:40-41` as real-money constants with no demo derivation (GG-1935 pattern). Surviving gap: GG-2008.
 
 W138.1, 2026-12-03, from the Q1 sweep (`daily_breaker`, `MAX_DAILY_LOSS_PCT` in `src/`). `decision_trees/ride_orders.py:40-41`: `DEMO_BOOK_EVENT_CAP_USD = 500` and `DEMO_BOOK_DAY_CAP_USD = 150` were copied from `risk._HARD_LIMITS` and notional x `MAX_DAILY_LOSS_PCT` in W116.2 "AT THE SAME VALUES" so behaviour would not change. They are demo caps with a real-money number as their only source (CLAUDE.md Q1; the GG-1935 pattern). Not measured: whether either cap ever binds (this block's funnel covers the arm-order book only), so nothing was changed. Next: read the ride-order log's skip reasons per day; if a cap binds, derive a demo value from box memory / rate limits / demand and put it behind a switch like `ARM_BOOK_CAPS`.
 
