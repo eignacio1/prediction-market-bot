@@ -45,6 +45,9 @@ PY = "PYTHONPATH=src:. venv/bin/python"
 TASKS: dict[str, str] = {
     "budget_read": f"{PY} scripts/runtime_registry.py live --refresh; echo; tail -n 40 logs/health.log | grep '^===' | tail -1",
     "silent_arms_read": f"{PY} -m prediction_market_bot.pregame_shadow.silent_arms",
+    "finals_lag_read": f"{PY} -m prediction_market_bot.pregame_shadow.finals_lag",  # W146.5, read-only: game markets past end+24h with no settled row
+    "nba_kalshi_crosscheck_read": f"{PY} scripts/kalshi_settlement_crosscheck.py exp_output/PREGAME_SHADOW/settled --sports NBA --out /tmp/nba_kalshi_crosscheck.json",  # W146.5, read-only: public Kalshi reads, result cache only
+    "nba_settle_fallback_dryrun_read": f"{PY} scripts/run_nba_pregame_shadow_settle.py --dry-run",  # W146.5: counts rows the Kalshi fallback WOULD settle, appends nothing
     "nfl_total_rows_read": f"{PY} scripts/nfl_total_rows_read.py",  # W99.2 Part C, read-only per-game rows
     "nba_engine_coverage_read": f"{PY} scripts/nba_engine_coverage_read.py",  # W101.1 B-030, read-only per-arm per-night coverage
     "blend_test_read": f"{PY} scripts/blend_test_read.py",  # W105.1 B-051, read-only, gated: counts only until a planned look

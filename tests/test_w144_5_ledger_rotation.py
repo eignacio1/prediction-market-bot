@@ -327,6 +327,7 @@ AUDITED = {  # file -> proof it goes through io_jsonl's union readers (or does n
     "scripts/run_props_arm_orders.py": "ledger_tail_lines", "scripts/d6_read.py": "iter_ledger_lines", "scripts/props_c2_read.py": "iter_ledger_lines",
     "scripts/state_of_the_bot.py": "iter_ledger_lines", "scripts/espn_block_inventory.py": "ledger_tail_lines",
     "src/prediction_market_bot/pregame_shadow/silent_arms.py": "ledger_tail_lines_bytes",
+    "scripts/distance_to_optimum.py": "ledger_files",                 # W146.3 B1H: locates the ledger with ledger_files, reads the tail via silent_arms._tail_lines (segment-aware)
     "scripts/nba_engine_props_shadow_install.py": "segments",       # lists files + segment sizes; reads no rows
     "scripts/run_nba_engine_props_shadow.py": None,                   # the WRITER (CellLedger appends to the live file)
     "scripts/ops/evidence_pull.sh": None, "scripts/ops/evidence_paths.txt": None,   # recursive find; covered by the test above

@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-05T17:00:00Z (W146.6 — W146.6: favoured-side leaf key challenger LEAF-KEY-FAV-FWD pre-registered, built, look-back run; v1 and frozen maps untouched, switches nothing) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205T1700Z_W146_6.md` for full session detail.
+**Last reviewed:** 2026-12-05T17:20:00Z (W146.4 — W146.4: demo_fill_markout_retire task built (cron line only, refuses before 12-08 10:00Z, not run); session guard refuses a stale base at session start; the handoff is gated on the session's commits being on origin/main (squash-aware). PRs #724, #728 merged.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205_W146_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.

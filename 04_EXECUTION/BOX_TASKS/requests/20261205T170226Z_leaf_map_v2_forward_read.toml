@@ -1,0 +1,2 @@
+task = "leaf_map_v2_forward_read"
+note = "W146.2 first read: LEAF-MAP-V2-FWD counts below n, first looks at n; box deployed 763163e7 contains 7e241a4"

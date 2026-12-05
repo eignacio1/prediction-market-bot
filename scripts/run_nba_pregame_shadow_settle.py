@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -17,7 +18,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from prediction_market_bot.c1_signal_ingestion import nba_ingest as N  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion.nba_pregame_features import et_date, _dt  # noqa: E402
 from prediction_market_bot.pregame_shadow.nba_forecaster import parse_market_ticker  # noqa: E402
-from prediction_market_bot.pregame_shadow.nba_settlement import join_row, typed_join  # noqa: E402
+from prediction_market_bot.pregame_shadow.kalshi_results import ResultCache, classify  # noqa: E402
+from prediction_market_bot.pregame_shadow.nba_settlement import join_row_kalshi, typed_join  # noqa: E402
 from prediction_market_bot.pregame_shadow.settle_result import FINAL, LOOKUP_FAILED  # noqa: E402
 
 SEASONS = (2026, 2027)
@@ -63,9 +65,22 @@ def _first_rows(path: Path, have: set) -> list:
     return [json.loads(v[2]) for v in sorted(best.values(), key=lambda v: (v[0], v[1]))]
 
 
-def settle(ledger_dir: Path, finals: dict, clim: dict, alarms: "list | None" = None, now=None) -> dict:
+def fallback_enabled(environ=None) -> bool:
+    """W146.5: PM_NBA_SETTLE_KALSHI_FALLBACK=on (pre-committed OFF; the window turns it on in deploy/demo_fill.env)."""
+    return (os.environ if environ is None else environ).get("PM_NBA_SETTLE_KALSHI_FALLBACK", "").lower() in ("on", "1", "true")
+
+
+def settle(ledger_dir: Path, finals: dict, clim: dict, alarms: "list | None" = None, now=None,
+           kalshi: "ResultCache | None" = None, fallback: bool = False, dry_run: bool = False,
+           stats: "dict | None" = None) -> dict:
+    """Finals first. A row whose game has no final past its settle window (LOOKUP_FAILED) settles from Kalshi's market
+    ``result`` only when ``fallback`` and ``kalshi`` are given; ``dry_run`` counts what would be appended and writes nothing.
+    ``stats`` collects fallback counts: kalshi_settled, kalshi_unresolved, kalshi_void_or_other, kalshi_capped."""
     out_dir = ledger_dir / "settled"
     counts: dict[str, int] = {}
+    st = stats if stats is not None else {}
+    for k in ("kalshi_settled", "kalshi_unresolved", "kalshi_void_or_other", "kalshi_capped"):
+        st.setdefault(k, 0)
     for path in sorted(ledger_dir.glob("NBA_*_T[123].jsonl")):
         out_path = out_dir / path.name
         have = _have_keys(out_path)
@@ -79,10 +94,27 @@ def settle(ledger_dir: Path, finals: dict, clim: dict, alarms: "list | None" = N
             fin = finals.get((p["game_date"], frozenset((p["home"], p["away"]))))
             res = typed_join(r, p["game_date"], fin, clim, now)
             if res.status == FINAL:
-                new.append(res.outcome)
-            elif res.status == LOOKUP_FAILED and alarms is not None:
-                alarms.append({"cell": path.stem, "market_ticker": r["market_ticker"], "reason": res.reason})
-        if new:
+                new.append({**res.outcome, "settle_source": "finals"})
+            elif res.status == LOOKUP_FAILED:
+                j = None
+                if fallback and kalshi is not None:
+                    m = kalshi.get(r["market_ticker"])
+                    y = classify(m)
+                    if y is not None:
+                        j = join_row_kalshi(r, y, clim)
+                    if j is None:
+                        if m.get("_capped"):
+                            st["kalshi_capped"] += 1
+                        elif m.get("result"):
+                            st["kalshi_void_or_other"] += 1
+                        else:
+                            st["kalshi_unresolved"] += 1
+                if j is not None:
+                    st["kalshi_settled"] += 1
+                    new.append(j)
+                elif alarms is not None:
+                    alarms.append({"cell": path.stem, "market_ticker": r["market_ticker"], "reason": res.reason})
+        if new and not dry_run:
             out_dir.mkdir(parents=True, exist_ok=True)
             with out_path.open("a") as fh:
                 for j in new:

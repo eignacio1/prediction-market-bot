@@ -456,7 +456,7 @@ def test_other_rows_are_unchanged_by_the_prize_row(tmp_path):
     _fj_repo(tmp_path)
     got = [m for m in d.compute(tmp_path)["measures"] if m["id"] != "PRIZE"]
     want = []
-    for fn in (d.breadth, d.depth, d.d4, d.d5, d.d6, d.execution, d.proof):
+    for fn in (d.breadth, d.breadth_honest, d.depth, d.d4, d.d5, d.d6, d.execution, d.proof):
         try:
             want.extend(fn(tmp_path))
         except Exception as e:  # same fallback compute() uses

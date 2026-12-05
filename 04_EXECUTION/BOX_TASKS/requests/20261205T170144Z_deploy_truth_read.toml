@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W146.2 recheck: box HEAD contains 7e241a4?"

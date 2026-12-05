@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W146.2 after #726 merge (7e241a4): box HEAD contains the LEAF-MAP-V2-FWD scorer?"
