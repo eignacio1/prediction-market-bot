@@ -474,3 +474,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 **What:** for months "profitable" meant a model-vs-market score, then a per-cell or per-leaf mean net with an interval (leaf maps from W110). No window ever asked for net to be modelled on how the bet is made (arm, market, band, price, size, placement, fees, spread). The operator asked for it on 12-04 (D8) and for banded acceptance (D10), then: "really wondering how this wasn't the case after our first like 3 months".
 **Impact:** every profit number before W145.1 is unconditioned on mechanics, so a leaf's "profit" could be a price-level or placement effect. The strategic window exists so he is not the one making this catch (operator 11-10 22:16 PT).
 **Rule:** WINDOW_RULES 26: the pre-flight asks of every measure the wave reports, "is this conditioned on how the bet is made?"; until W145.1 lands, every profit number is labelled interim.
+
+### W89 — 2026-12-05 00:18 PT · SW-10 · two desk-level gaps (portfolio risk, edge decay) were in no ticket
+**What:** asked whether five desk-level gaps were in the backlog, the window found portfolio risk and edge decay in none, and capacity only as a one-off (B-140). The operator: "the backlog is our conceptual roadmap".
+**Rule:** WINDOW_RULES 26: the pre-flight also checks the backlog against a mature desk's standing functions (portfolio risk, capacity, decay, closing-line value, research throughput); a missing one becomes a ticket the same turn.
