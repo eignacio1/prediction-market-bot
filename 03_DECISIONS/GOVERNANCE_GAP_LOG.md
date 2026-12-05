@@ -2994,3 +2994,9 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Opened:** 2026-12-05 · W145.1 (PR #717: no test failed; only the ceiling step failed, run 47502780245 at 09:19Z; the same suite at 08:48Z had 18 skips)
 **What:** the test reads the wall clock (`do.in_window(do.now_utc())`, `WINDOW_UTC = (9, 15)`) and skips inside the window, so for 6 of 24 hours every CI run on every branch, main included, carries one extra skip and fails GG-179's ceiling. Nothing is wrong with the code under test; the gate is time-dependent.
 **Fix:** make the test pass a fixed `now` (monkeypatch `do.now_utc`) so it never skips; do not raise the ceiling. W145.1 left it alone (Rule 11) and did not merge over a red check: re-run PR #717 after 15:00Z or land the fix first.
+
+### GG-2056 — nhl_inplay_shadow.py merges _last_state.json forever ({**prev_all, **new_state}) and never prunes (W146 audit)
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-05 · SW-10
+**What:** the in-play pricer state file grows by every game ever seen (nhl_inplay_shadow.py ~198); read and rewritten every 2 minutes.
+**Fix:** prune to live / recent games; 146.3 keeps FLOW history out of it.

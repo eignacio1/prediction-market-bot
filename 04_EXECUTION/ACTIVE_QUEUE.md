@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-10 · Wave 145 (12-05 01:00 PT): five Sonnet blocks, 145.1-145.5, four pillar + one plumbing, all independent, all runnable now. Wave 144 closed: NFL coverage split, slate gap (GG-2031 resolved: nothing lost), placement A/B, multi-game parlays, props-ledger rotation (all switches OFF). Box memory not GREEN (markout collector). Muse dark to 12-07.**
+> **SW-10 · Wave 146 (12-05 02:15 PT): four Sonnet blocks, 146.1-146.4, three pillar + one plumbing, all independent. Wave 145 closed: first forward verdicts (1 leaf earned: NFL spread T3 favourite >= 80c, RIDE), profit bands live (0 cells on the regression basis), PAM WR split, A/B reader, markout fix. Gaps 212 -> 173. Muse dark to 12-07.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -103,190 +103,170 @@ red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind 
 
 **Close notes (SW-10, 12-01 02:45 PT):** the distance table was NOT recomputed at the Wave 135 or 136 closes (rule 12). From W136.4 on, `distance_read` computes E1-E3 from the fill join and marks rows STALE after 7 days. The window recomputes the table at the Wave 137 close from one distance_read. PAM row correction: NHL now has 853 players / 1,814 PIT records (W136.2), not "none". **Box 12-01 (mem_sample_read 10:31Z, 587 samples since 00:45Z): min MemAvailable 29 MB at 10:24Z (run_nba_pregame_shadow_settle.py 519 MB), 30 samples under 250 MB, 0 OOM kills (swap absorbed it); at 10:31Z run_evidence_weekly.py rss 537 MB, peak 736 MB, swap 773 MB. NOT GREEN. The five installs were not filed.**
 
-## ▶ NOW — WAVE 145 · SW-10 · five Sonnet blocks, 145.1-145.5 (operator 12-04 23:45 PT: "144 is done - confirm receipt then give me 5 on the next wave")
+## ▶ NOW — WAVE 146 · SW-10 · four Sonnet blocks, 146.1-146.4 (operator 12-05 01:26 PT: "145 is finished ... set up next wave -- give me 4")
 
-**Pillar count (W81): four pillar (145.1 PROOF D6, 145.2 EXECUTION, 145.3 DEPTH connector, 145.4 PROOF first look), one plumbing (145.5).**
+**Pillar count (W81): three pillar (146.1 PROOF / EXECUTION, 146.2 DEPTH connector, 146.3 BREADTH), one plumbing (146.4).**
 
-**Wave 144 result (verified on GitHub and the box 12-05 07:46Z; the box had pulled W144.5: its dry run shows the rotation):**
-- 144.1 (#715): NFL coverage / pressure x protection candidate splits from the weekly Sharp captures, PREREG + look-back, behind
-  `PM_NFL_COVERAGE_SPLITS` (OFF). D1 / D5(b) move only once rows log and are judged.
-- 144.2 (#712): the slate-gap reader. **Window read 12-05: GG-2031 RESOLVED.** The "quarter of the slate" was the 11-06..11-12 window before
-  the arm-order log existed (NBA 47/47, NFL 14/14, NHL 37/39 per family). Since 11-12 the router sees every game with a shadow row but 2 NHL.
-- 144.3 (#711): placement A/B by game parity, rest keeps 60 s, built OFF. Not yet: the Look 3 runner's cut at the switch, and an A/B reader.
-- 144.4 (#714): NBA multi-game parlays pre-registered (EXP-NBAMULTI-001), own ledger, behind `PM_MULTIGAME_COMBO` (OFF). At least 29,414
-  open NBA-only multi-game combos in one fetch; capped at 1 MB/day.
-- 144.5 (#713): props ledgers rotate closed days into compressed segments in the daily retention run; box tasks wait for memory (live:
-  "[mem-wait] waited 0s"). **Box dry run: ~1.59 GB to compress + ~0.75 GB to rotate.** Projected rate ~0.33 → ~0.02 %/day.
-- **Window 12-04 / 12-05:** NBA box scores back (API-NBA: box.json 0 missed games since 12-02); evidence weekly installed with the
-  pot-of-gold flag; NHL T5 cells SHADOW (every band now has a logging cell); NFL v3 on for Sunday (D9); doctrine audited and pushed.
-- **Box memory still not GREEN:** hours under 250 MB in the last 24 h: 18Z (238), 19Z (160), 23Z (149), 06Z (230). **The markout collector
-  (122-165 MB) is in all four**, beside the cancel sweeper, the silent-arms probe or the points shadow. Five built depth / breadth switches
-  wait on this (S7, PAM, archive, NFL coverage, multi-game).
-- No silent arm. D6 (box 07:46Z): 14 cells on the point estimate, 1 on the lower bound (interim, D8 / D10).
+**Wave 145 result (GitHub 12-05 ~09:45Z):**
+- **145.4 (#716): the first verdicts.** LEAF-MAP-FWD's forward scorer ran its first look: 107 of 113 leaves, 3 of 3 family leads and
+  2 of 4 pooled tests had reached judged n. 83 looks read (the box's output cap cut the rest; 29 more via #721).
+  **1 leaf earned its arm: `L|NFL|NFL_SPREAD|T3|4|down`: NFL spread strikes 15-60 min before kickoff, favoured side at 80c or more,
+  after the YES mid fell >= 0.5c; RIDE (buy the favoured side) +7.5c per contract [+4.5, +10.4], p 0.0005, 39 games, 116 rows,
+  BH-rejected.** In the fit every row was NO-favoured, so in practice: buy NO on a spread strike whose YES is 20c or less, after the
+  favourite firmed. A taker (paper) number. Its neighbours (65-80c bin +9.2c p 0.032; team total T3 bin 4 p 0.05) share games:
+  correlated support, not independent confirmation. 82 routed away ("hypothesis closed, parked for R&D"); the 3 family leads span 0.
+  **Window read 12-05 09:53Z (box at 910f758): the remaining 29 first looks, none BH-rejected** (BH pool 110; the earned leaf holds).
+  Pooled per sport: NBA -1.1c [-2.5, +0.2], NHL -2.7c [-4.5, -0.9]: v1's routed arms, pooled, route to no bet ("parked for R&D").
+- **145.1 on the box (profit_bands_read 09:53Z): 0 cells at any band** on the regression-backed, held-out basis (v1's pre-11-12 corpus);
+  2 cells loose on realised fills (H-EXEC-4 Look 1, descriptive). The fit-rule overstates: predicted +1.9c, held out -1.3c. Wider spread at
+  decision costs net in every arm (FADE -0.65c per 1c of spread, se 0.04). 81 of 82 armed leaves have no held-out games, so most leaves
+  cannot be judged on that corpus at all (median detectable effect ~8c). Its strict band does not yet read LEAF-MAP-FWD's earned leaf (146.1).
+- 145.3 (#718): NFL WR PAM archetype mix x pass defence, a logged split behind `PM_NFL_PAM_WR_SPLITS` (OFF).
+- 145.1 (#717), 145.2 (#720), 145.5 (#719), 145.4's follow-up (#721): held by one CI check that skipped a test between 09:00 and 15:00
+  UTC (GG-2055). **Window 12-05: the test pins its clock now (6c4d3d2); all four merged after green CI.** 145.1 = profit as loose / middle / strict bands on constants already pre-registered, D6 as a range. 145.2 = the Look 3
+  cut and the A/B reader. 145.5 = the markout collector's fixture peak 266 → 52 MB.
+- **145.5 found the markout collector has made nothing since 11-19** (`new_rows=0` every run; its input, shadow orders, ended 11-18): it
+  reads ~116 MB of log and pages ~38k fills every 10 minutes for no output; top process at 6 of the 36 hours under 250 MB (12-01..12-05).
+  Retiring it is your call (146.4 builds the task).
+- Gap burner: OPEN 212 → 173 (GA-7..GA-9), working stray branches now.
 
-**Pre-flight (WINDOW_RULES 26 + strategic audit 12-05 08:40Z: "send with fixes", 15 must-fixes acted on).**
-- 145.1 would have peeked at two frozen tests (LEAF-MAP-FWD's forward rows, H-EXEC-4's post-cut fills): now pre-11-12 rows and scheduled
-  look outputs only, built on router v2's pooled model, with D10's bands anchored on constants already pre-registered.
-- 145.2 reads the order log for the A/B fields (the fills export has none) and refuses to pool A/B orders into Look 3.
-- 145.3: the WR records carry archetype weights, not a "tier mass"; team membership from a point-in-time roster.
-- 145.5: the collector's real memory is every demo fill since the epoch (~50k) held on every run, not its done-set.
+**Pre-flight (WINDOW_RULES 26 + strategic audit 12-05 10:00Z: "rework 146.2", 8 must-fixes acted on).**
+- The earned leaf was mislabelled (65-80c is bin 3; the earned leaf is bin 4, >= 80c). Fixed everywhere.
+- 146.2 was rebuilt: the "next map" already has a pre-registered route (LEAF-MAP-V2-FWD: T-E earned pairs, then the operator's approval);
+  what is missing is its scorer, and pot of gold's reachability.
+- 146.1's decay watch could never alarm as drafted (router v2's e-process only gathers evidence FOR net > 0): now a mirrored test.
+  Its stake draft now feeds D3's lift of NFL withholding after Look 2 (RIDE never crosses; the +7.5c is a taker number).
 
 **Why these blocks / what they move:**
-- 145.1 (B-179): PROOF / D6. Your 12-04 decisions D8 and D10: profit regression-backed on the bet's mechanics, acceptance banded.
-- 145.2 (B-173b): EXECUTION E1 / E3. The two pieces 144.3 left: the Look 3 runner's cut at T_switch and an A/B reader by `ab_arm`, so
-  the placement switch can be your call right after Look 2 (Tue 12-08).
-- 145.3 (B-180): DEPTH D5(b) NFL, rule-25 connector with PAM. The NFL WR mass-tier archetypes (2023-2025, `consumers = []`) into the
-  NFL passing-yards and team-total trees as a logged split. Sunday is the next slate.
-- 145.4 (B-182): PROOF P1 / P2. LEAF-MAP-FWD (frozen 11-12) has no forward scorer. Its pooled-per-sport (60 games) and family-lead
-  (40 games) tests have likely reached judged n: the first verdicts of the wave plan's "first scored looks", which slipped from W144.
-- 145.5 (B-149): PLUMBING. The markout collector's peak, the one process in every red hour. The gate on five switches.
+- 146.1 (B-185 + B-186): PROOF / EXECUTION. The first earned leaf gets what a desk gives it: a pre-registered decay watch, a measured
+  capacity, and a stake-proposal pre-registration **drafted for you** (ADR-0076; nothing switches, Kelly 0).
+- 146.2 (B-188 + B-178): PROOF / DEPTH D6, rule-25 connector (quant measurement into the trees). The LEAF-MAP-V2-FWD scorer (T-A: does
+  no bet beat v1's arm; T-E: which leaf-arm pairs earn; the per-leaf arm table) so the next map can be built from earned pairs when you
+  approve; plus pot of gold reachable from a leaf map (GG-2051) and a small addendum adding it to the arm table.
+- 146.3 (B-181 + B-183): BREADTH B1 / B3, honestly. NHL in-play FLOW with a real flow adjustment (3 cells), and B1 counts a SHADOW cell
+  only if its ledger wrote rows on its sport's last game day (the 8 NFL in-play cells, 4 ARITH + 4 identity FLOW, have written nothing
+  since ESPN's 403, GG-2037).
+- 146.4 (B-189, GG-2054): PLUMBING. The markout collector's retirement as a named task for your approval, and session_guard refusing to
+  run a block from a checkout not on origin/main (the cause of the two vanished blocks).
 
-**Pushback:** 145.1 changes how D6 is counted, not what any arm does; 145.3 logs nothing until memory allows its switch, which is why 145.5
-is the plumbing slot over B-177. NHL FLOW (B-181) moved to next: the auditor's swap for a look that can issue verdicts. Moving the markout
-collector's minute is a cron change, so it is your call (below), not the block's.
-**Surface:** 0 new crons / services. **Dependencies: none** (the window pre-committed `PM_NFL_PAM_WR_SPLITS`). A block that adds a box task or a 12_EXPLORATORY script
-confirms the box HEAD contains its merge before claiming a read ran (the deploy gate pulls only when a cron / service file changes).
+**Pushback:** no new depth factor this wave: the depth that exists is still switched off, and the first earned leaf is worth more
+attention than another split. 146.3 may lower B1 (honest count). Drift risk is real (the auditor's flag): what moves at close is
+146.2's scorer (P1 / P2 for the challenger) and B1 made honest; the switch-ons are the window's as memory allows (145.5 just deployed).
+**Surface:** 0 new crons / services (146.4 builds a retire task; it runs only on your approval). **Dependencies: none.**
 
 **File owners (no overlap):**
-- **145.1:** new `decision_trees/evidence/profit_bands.py`, `decision_trees/coverage.py` (layer 5 reporting only, lazy import), `scripts/d6_read.py`
-  (band counts only), `scripts/distance_to_optimum.py` (D6 row), new `scripts/profit_bands_read.py`, new `12_EXPLORATORY/profit_bands/`.
-- **145.2:** new `12_EXPLORATORY/edge_location/exec_fills/look_3_cut.py` and `ab_read.py`, new `scripts/ab_read.py`. **Not** anything Look 2
-  imports: `exec_fills.py`, `look_1_run.py`, `exec_fills_export.py`, `fill_join.py`, `scripts/arm_orders_read.py`, `quant/inference.py`, `_fence.py`.
-- **145.3:** new `decision_trees/filters/nfl_pam_wr.py`, `decision_trees/filter_supply.py` (NFL adapter only), `scripts/passyds_prekickoff_snapshot.py`
-  and the NFL team-total runner (their `load_logging_switches()` call only), `02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml` (pam_nfl_wr_mass_tier
-  entry only), new `12_EXPLORATORY/nfl_pam_wr_split/`.
-- **145.4:** new `quant/leaf_map_forward.py`, new `scripts/leaf_map_forward_read.py`, new `12_EXPLORATORY/retro_route/forward/`. **Not**
-  `leaf_map.json`, `retro_route.py` (read-only use), the PREREG.
-- **145.5:** `scripts/demo_fill_markout_collector.py` and its own helpers, new `12_EXPLORATORY/box_memory/`. **Not** `deploy/cron.demo_fill_markout`.
-- **Shared, own line each, rebase:** `scripts/box_tasks.py` (145.1, 145.2, 145.4 each add one allowlist line), `HYPOTHESIS_DOCTRINE.md`
-  (own rows only).
+- **146.1:** new `12_EXPLORATORY/earned_leaves/` (decay watch, capacity, the qualification PREREG draft), new `scripts/earned_leaf_read.py`,
+  `decision_trees/evidence/profit_bands.py` (strict band reads the forward looks) and its test.
+- **146.2:** `decision_trees/leaf_map.py` (decide: POT_OF_GOLD branch only), new `quant/leaf_map_v2_forward.py`, new
+  `scripts/leaf_map_v2_forward_read.py`, new `12_EXPLORATORY/leaf_map_v2/POT_ADDENDUM.md` and results files. Not `shadow_route.py`.
+- **146.3:** `scripts/nhl_inplay_shadow.py`, the three NHL T4NHL-FLOW cells in `market_type_registry.py`, FLOW entries in `SEATS/nhl.toml`
+  + `NHL_SEAT.md`, `scripts/distance_to_optimum.py` (B1 only), new `12_EXPLORATORY/nhl_inplay_flow/`.
+- **146.4:** `.claude/hooks/session_guard.sh` (and its test), the session-end check (`.claude/commands/session-end.md` step), new
+  `scripts/demo_fill_markout_retire.py`. **Not** `scripts/demo_fill_markout_collector.py` (Look 2 loads it by path).
+- **Shared, own line each, rebase:** `scripts/box_tasks.py` (146.1, 146.2, 146.4), `HYPOTHESIS_DOCTRINE.md` (own rows), the SHADOW pin (146.3 +3).
 
-**Wave 145 common rules:** the Wave 144 rules hold. Pre-registration before any scored row. Kelly 0. Never "no edge". D1. Switch lines
-ship OFF; the window turns them on. **Nothing changes what H-EXEC-4 Look 2 reads before 12-08 10:00Z.** No step needs future time
-("TO RUN" in the handoff). **Push your branch and open the PR within your first 30 minutes and after every step.** Docs Guard green on
-your merge commit. Needs-your-decision lines go in handoffs.
+**Wave 146 common rules:** the Wave 145 rules hold. Pre-registration before any scored row. Kelly 0. Never "no edge". D1. Switch lines
+ship OFF. **Nothing changes what H-EXEC-4 Look 2 reads before 12-08 10:00Z** (Look 2 imports: exec_fills.py, look_1_run.py,
+exec_fills_export.py, fill_join.py, scripts/arm_orders_read.py, quant/inference.py, _fence.py, and by path
+scripts/demo_fill_forward_report.py and scripts/demo_fill_markout_collector.py). Every new read streams; peak RSS measured, <= 60 MB
+unless the block says otherwise (capacity_read.py hit 574 MB on 12-03). Added MB/day of any logged field measured (disk 75%, gate 80%). No time-dependent step ("TO RUN" in the
+handoff). Confirm box HEAD contains your merge before claiming a read ran. **Push your branch and open the PR within your first 30 minutes
+and after every step.** Docs Guard green on your merge commit. Needs-your-decision lines go in handoffs.
 
-### W145.1 — PROFIT, REGRESSION-BACKED AND BANDED, ON ROUTER V2'S MODEL (SW-10 D8, D10; B-179)
-
-```
-W145.1 - PROOF / D6 LAYER 5 - OPERATOR 12-04 15:35 PT: "Profit needs to be regression backed against quant mechanics based on the type of
-bet that's being made, market, size etc etc." 15:39 PT (DECISION_LOG SW-10 D10, ~line 3855): "our ACCEPTANCE for "profitability" can be
-banded. We don't have enough here yet to definitively base it on one metric - so we can proceed with a range". BUILD IT ON ROUTER V2'S
-POOLED MODEL (decision_trees/evidence/model.py: net per arm over sport > family > band > price bin), WITHOUT PEEKING AT A FROZEN TEST - MODEL: Sonnet
-PURPOSE: PROOF. Every "profitable" claim rests on a model of the bet's mechanics; acceptance says how far the evidence reaches.
-
-0. Session start per CLAUDE.md. Open a draft PR in 30 minutes. Read DECISION_LOG SW-10 D6 / D8 / D10, DOCTRINE §7, coverage.py (layer 5,
-   MIN_HELD_GAMES), decision_trees/evidence/ (model, sequential, pipeline, weekly), decision_trees/leaf_map.json + 12_EXPLORATORY/retro_route/
-   (v1's fit / held-out split, retro_route.side_net), LEAF-MAP-FWD's PREREG, H-EXEC-4's PREREG (12_EXPLORATORY/edge_location/exec_fills/),
-   fill_join.py, arm_orders.py (book_at_submit.spread).
-1. Data, no peeking: shadow rows with start_time_utc before 2026-11-12T00:25Z only (v1's corpus); a forward row counts only for a leaf
-   LEAF-MAP-FWD has already judged; other forward evidence comes from router v2's always-valid weekly state (exp_output/EVIDENCE_WEEKLY/).
-   Realised net only from H-EXEC-4 look outputs (look_1_result.json now, Look 2 after 12-08); pre-cut fills are descriptive. Nothing
-   computes an interval on post-cut fills outside a scheduled look.
-2. Mechanics: basis (theoretical vs realised) is a factor; arm, family, band / hours to start, price, spread at decision on every row;
-   size and placement (maker / taker) fitted on the fill subset only (shadow rows are 1 contract at the taker touch); spread for fills joined
-   from logs/arm_orders by order_id inside the new module (fill_join.py not edited). Game-clustered.
-3. Bands, anchored on constants already pre-registered (PREREG before any read): loose = held-out mean > 0 on >= 10 games (MIN_HELD_GAMES,
-   today's rule); middle = router v2's P(net > 0) >= 0.90 (pipeline.py); strict = BH q 0.10 with lower bound > 0 on >= 15 held-out games
-   (retro_route's draft rule) or a LEAF-MAP-FWD judged leaf. The cost of a wrong accept is N/A until G6 (Kelly 0). No edge set by hand.
-4. Output: a separate allowlisted read (scripts/profit_bands_read.py, <= 200 MB, per-leaf results in its own result file); d6_read prints
-   only the band counts; D6 reports the range, the old count beside it for one wave. coverage.py imports the new module lazily inside the
-   D6 function (test: importing shadow_route does not load it). GG-072 consumers re-verified: shadow_route, arm_orders, pregame_shadow/runner,
-   web_dashboard, state_of_the_bot, d6_trace_read, distance_to_optimum, d6_read. No arm, order or switch changes.
-5. Tests; merge on green; deploy_truth_read (box HEAD contains the merge). Handoff: the bands, today's range, what you did NOT verify.
-END OF BLOCK W145.1
-```
-
-### W145.2 — PLACEMENT A/B: THE LOOK 3 CUT AND THE A/B READER (B-173b)
+### W146.1 — THE FIRST EARNED LEAF: DECAY WATCH, CAPACITY, THE QUALIFICATION PREREG (B-185, B-186)
 
 ```
-W145.2 - EXECUTION E1 / E3 - 144.3 BUILT THE GAME-PARITY A/B (OFF) AND LEFT TWO THINGS: THE LOOK 3 RUNNER MUST DROP ORDERS PLACED FROM
-T_switch ON (PREREG_W144_3_AB.md), AND NOTHING READS RESULTS BY ab_arm. BUILD BOTH WITHOUT TOUCHING ANYTHING LOOK 2 IMPORTS - MODEL: Sonnet
-PURPOSE: EXECUTION. So the placement switch is a clean call right after Look 2 (Tue 12-08 10:00Z), not a wave later.
+W146.1 - PROOF / EXECUTION - LEAF-MAP-FWD's FIRST LOOK (12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json) BH-REJECTED LEAF
+L|NFL|NFL_SPREAD|T3|4|down (FAVOURED SIDE >= 80c, YES MID FELL >= 0.5c; RIDE +0.0750 [+0.0448, +0.1041], p 0.0005, 39 GAMES, 116 ROWS; IN THE
+FIT EVERY ROW WAS NO-FAVOURED). THE PREREG: "the leaf keeps its arm and is a candidate for a stake proposal (needs its own pre-registration,
+ADR-0076 gates; none here)". GIVE IT A WATCH, A SIZE AND ITS QUALIFICATION PRE-REGISTRATION - MODEL: Sonnet
+PURPOSE: PROOF and EXECUTION: the first leaf with evidence gets what a desk gives it.
 
-0. Session start per CLAUDE.md. Open a draft PR in 30 minutes. Read the W144.3 handoff, PREREG_W144_3_AB.md (§2), the brief's "How Look 2 stays
-   clean", 12_EXPLORATORY/edge_location/exec_fills/ (PREREG, SCHEDULE, exec_fills.py, look_1_run.py), exec_fills_export.py, fill_join.py,
-   placement_branch.py (T_switch, ab_arm on orders).
-1. Both run on the box over fill_join.run records plus their own read of logs/arm_orders/orders.jsonl by order_id for ab_arm / T_switch /
-   ab_game (the fills export has no order ts, no ab fields, no unfilled orders). Nothing Look 2 imports is edited; Look 2's output on a
-   fixture byte-identical before / after (test).
-2. look_3_cut: T_switch from the orders' own field and the recorded switch request; if any order carries ab_arm or T_switch and none is
-   given, or the sources disagree, refuse with a non-zero exit.
-3. ab_read implements PREREG_W144_3_AB.md §2 exactly: FADE and MODEL_FADE are the comparison, RIDE / MOMENTUM / POT_OF_GOLD an invariance
-   check; Primary 1 and 2, delta 0.02, BH q 0.10; prints "unjudged" below 2,108 orders (fill rate) and 15,462 filled contracts (net) per arm;
-   the NBA MODEL_FADE 2-6 h candidate judged only at 310 filled contracts in the branch half and >= 30 games. A fixture with a known split
-   is recovered. One allowlisted read-only box task.
-4. Tests; merge on green; deploy_truth_read. Handoff: the switch request text for Earl after Look 2, what you did NOT verify.
-END OF BLOCK W145.2
+0. Session start per CLAUDE.md. Open a draft PR in 30 minutes. Read the LEAF-MAP-FWD PREREG and LOOKS.json (this leaf, and any other
+   BH-rejected leaf in the window's close note), quant/retro_route.py (FAV_BINS, leaf_key, side_net, dedupe), decision_trees/evidence/
+   sequential.py, placement_branch.py (RIDE never crosses), arm_orders.py ~203-211 (NFL per-leaf withholding, SW-10 D3), ADR-0076 §2,
+   ADR-0072, B-140 and capacity_read.py (do NOT call its whole-ledger path), DOCTRINE §1, §8, DECISION_LOG D8 / D10.
+1. Decay watch (B-185), pre-registered first: population = this leaf's rows with start_time_utc at or after the PREREG's commit, deduped
+   as retro_route.dedupe. A mirrored e-process testing H0: net >= delta against net < delta (delta pre-registered: 0, or the look's lower
+   bound +0.0448), increments by game start, prior fixed from the look's rows only; it alarms when it crosses 1/alpha. Closing-line value
+   (entry price vs the last pre-start mid) reported beside it, as the fastest early sign. It never recomputes the frozen look.
+2. Capacity (B-186): dollars per week at the far touch (taker), as a band from the lower bound to the mean (D8 / D10): fillable size from
+   the books on its rows x net per contract x qualifying games per week on NFL's remaining calendar. Formula and numbers shown.
+3. profit_bands' strict band reads LEAF-MAP-FWD's BH-rejected leaves (it printed 0 on 12-05 while one leaf had earned): fix it in
+   evidence/profit_bands.py and its test, so D6's range shows the earned leaf at the strict end.
+4. The ADR-0076 §2 qualification PREREG for this leaf's demo fills once D3 lifts NFL withholding after Look 2: placement stated (rest per
+   ADR-0072 / H-EXEC-5, or a taker variant kept out of the W144.3 A/B population), judged n, win rule, stop rule. Committed as DRAFT for
+   Earl (a Needs-your-decision line); nothing switches, Kelly 0.
+5. One read-only box task (earned_leaf_read: streaming, peak <= 60 MB measured). Tests; merge on green; deploy_truth_read; run it.
+   Handoff: the watch's state, CLV, the capacity band, the draft's path, what you did NOT verify.
+END OF BLOCK W146.1
 ```
 
-### W145.3 — CONNECTOR: PAM'S NFL WR ARCHETYPES INTO THE PASSING-YARDS AND TEAM-TOTAL TREES (B-180)
+### W146.2 — CONNECTOR: THE LEAF-MAP-V2-FWD SCORER, AND POT OF GOLD REACHABLE (B-188, B-178)
 
 ```
-W145.3 - DEPTH D5(b) NFL, RULE-25 CONNECTOR - THE NFL WR PAM RECORDS (W75.1; qualitative_data/pam/nfl/records.jsonl, taxonomy.json: archetype
-weights over WR-VOL / WR-MID / WR-VERT / WR-YAC per player, seasons 2023-2025) HAVE NO CONSUMER (ASSET_REGISTRY pam_nfl_wr_mass_tier).
-WIRE THEM INTO THE NFL PASSING-YARDS T1 AND TEAM-TOTAL TREES AS A PRE-REGISTERED LOGGED SPLIT BEHIND PM_NFL_PAM_WR_SPLITS (PRE-COMMITTED,
-OFF) - MODEL: Sonnet
-PURPOSE: DEPTH. PAM is the operator's "literal inception" of the granularity index and "not even 1/4 built out yet" (11-24).
+W146.2 - PROOF / DEPTH D6, RULE-25 CONNECTOR - THE NEXT MAP ALREADY HAS A PRE-REGISTERED ROUTE: LEAF-MAP-V2-FWD (12_EXPLORATORY/leaf_map_v2/
+PREREG.md): T-A (DOES NO_BET BEAT v1's ARM), T-E (A LEAF-ARM PAIR EARNS: LOWER BOUND > 0, BH q 0.10) AND THE PER-LEAF ARM TABLE; A SWITCH
+NEEDS LEAF-MAP-FWD READ OUT, AN EARNED T-E PAIR, AND THE OPERATOR'S APPROVAL. ITS SCORER WAS NEVER BUILT. AND LeafMap.decide RETURNS NO_BET
+"unknown_arm:POT_OF_GOLD" (GG-2051). BUILD BOTH - MODEL: Sonnet
+PURPOSE: PROOF and DEPTH: the measured arm per leaf ready for the next map; every arm, pot of gold included, reachable from a leaf.
 
-0. Session start per CLAUDE.md. Open a draft PR in 30 minutes. Read the records, taxonomy and NFL_WR_MASS_REPORT.txt, SEATS/nfl.toml,
-   filters/nfl_splits.py and the W144.1 nflcov module and PREREG (the pattern, incl. router v2 pooling PM_SPLIT_POOLING), filter_supply.py's
-   NFL adapter, scripts/passyds_prekickoff_snapshot.py and deploy/cron.passyds_prekickoff (does not source demo_fill.env), the passing-yards
-   T1 PREREG (W142.1), DOCTRINE §1, D1.
-1. Point-in-time: team membership from a free point-in-time source (nflverse weekly rosters or depth charts as of before kickoff; permitted
-   under D1); weights from prior targets only; a record counts from its effective date (2023 season -> 2024-03-01, 2024 -> 2025-03-01,
-   2025 -> 2026-03-01). A 2025-season look-back uses the 2024-season records. A receiver with no record is its own leaf.
-2. The split: the team's target-share-weighted WR archetype mix x the opposing pass defence, a few leaves. PREREG (incl. the pooling path
-   that lets it ever be judged) and a HYPOTHESIS_DOCTRINE row before any row.
-3. Logged on passing-yards and team-total rows when the key is on (the runners call load_logging_switches(); cron files not edited); cannot
-   change an arm; rows byte-identical with it off (fixture proof). Memory delta on a real slate <= 10 MB.
-4. Look-back (descriptive, excluded from verdicts). ASSET_REGISTRY: consumer, layer 2. Tests; merge on green; deploy_truth_read. Handoff:
-   leaves, PREREG, the switch line, what you did NOT verify.
-END OF BLOCK W145.3
+0. Session start per CLAUDE.md. Open a draft PR in 30 minutes. Read the LEAF-MAP-V2-FWD PREREG word for word, the LEAF-MAP-FWD PREREG,
+   quant/leaf_map_forward.py (W145.4, the pattern), quant/retro_route.py (side_net, extra_nets), decision_trees/leaf_map.py,
+   longshot_bias.route_side, scripts/candidate_arms_read.py (descriptive only), DOCTRINE §1, §6, GG-2051.
+1. The scorer, exactly as pre-registered: forward rows from its freeze, each in its challenger leaf; the arm table (all four arms per leaf,
+   descriptive); T-A and T-E with judged-n gates (counts only below n; scored once when n is reached; BH across tests at n). A read-only
+   box task, streaming, peak <= 60 MB, output bounded (the 60 KB result cap cut W145.4's run: write results to a file, print a summary).
+2. POT_OF_GOLD in LeafMap.decide: side = longshot_bias.route_side(BUY_LONGSHOT, mid), as retro_route.extra_nets; NO_BET
+   "pot_needs_longshot_price" when it returns None (mid 15-85c). v1's decisions byte-identical (it carries no POT leaf). Test.
+3. A small addendum PREREG (POT_ADDENDUM.md; the frozen PREREG's four-arm list is not edited) adding POT_OF_GOLD to the arm table,
+   population from its own commit; HYPOTHESIS_DOCTRINE row.
+4. Tests; merge on green; deploy_truth_read; run the read. Handoff: tests at n, any earned pair, the arm table's summary, what you did NOT verify.
+END OF BLOCK W146.2
 ```
 
-### W145.4 — LEAF-MAP-FWD: THE FORWARD SCORER AND ITS FIRST LOOK (B-182)
+### W146.3 — BREADTH, HONESTLY: NHL IN-PLAY FLOW, AND B1 COUNTS ONLY CELLS THAT WRITE (B-181, B-183)
 
 ```
-W145.4 - PROOF P1 / P2 - LEAF-MAP-FWD (12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_PREREGISTRATION_2026-11-12.md, frozen 11-12 00:25Z) HAS
-NO FORWARD SCORER: NOTHING HAS EVER COUNTED ITS FORWARD GAMES. BUILD THE SCORER EXACTLY AS PRE-REGISTERED AND RUN THE FIRST LOOK ON EVERY
-TEST THAT HAS REACHED ITS JUDGED n (LEAF 15 GAMES, FAMILY LEAD 40, POOLED PER SPORT 60) - MODEL: Sonnet
-PURPOSE: PROOF. The first verdicts the trees can earn; the strict end of D10's bands.
+W146.3 - BREADTH B1 / B3 - THE THREE NHL T4NHL-FLOW CELLS STAY NOT_IMPLEMENTED (NO FLOW ADJUSTMENT EXISTS). B1 COUNTS EVERY SHADOW CELL,
+INCLUDING THE 8 NFL IN-PLAY CELLS (4 T4NFL-ARITH + 4 T4NFL-FLOW, THE FLOW FOUR AN IDENTITY COPY) THAT HAVE WRITTEN NOTHING SINCE ESPN BEGAN
+403ing THE BOX (GG-2037). BUILD NHL FLOW FOR REAL, BEHIND PM_NHL_INPLAY_FLOW (PRE-COMMITTED, OFF), AND MAKE B1 HONEST - MODEL: Sonnet
+PURPOSE: BREADTH. More cells that really log, and a count that says logging only when rows exist.
 
-0. Session start per CLAUDE.md. Open a draft PR in 30 minutes. Read the PREREG word for word (forward rows, scoring rule, judged n, "scored
-   once per test when its n is reached", BH q 0.10 across tests that reach n, reading the result), quant/retro_route.py (dedupe, side_net),
-   decision_trees/leaf_map.json (sha in the PREREG), the shadow ledgers and their settled files, HYPOTHESIS_DOCTRINE's LEAF-MAP-FWD row.
-1. The scorer: forward rows (start_time_utc >= the freeze), deduped and settled as retro_route does, each placed in its v1 leaf; counts of
-   forward games per leaf, family lead and sport. Verify the map's sha first; a mismatch stops the block.
-2. A tests-reached table first (counts only, no interval for a test below n). Then the first look on every test at n: mean net, 90%
-   game-clustered bootstrap interval, BH across those tests, read as the PREREG says (a routing result; "hypothesis closed (parked for R&D)"
-   for an arm that loses; never "no edge"). A test scored now is never re-scored without a new pre-registration.
-3. A read-only box task (scripts/leaf_map_forward_read.py, streaming, <= 200 MB). HYPOTHESIS_DOCTRINE row updated with the look.
-4. Tests; merge on green; deploy_truth_read (box HEAD contains the merge), run the read. Handoff: tests reached, verdicts, P1 / P2 change,
-   the next look date per test, what you did NOT verify.
-END OF BLOCK W145.4
+0. Session start per CLAUDE.md. Open a draft PR in 30 minutes. Read nhl_inplay_shadow.py (STATE_FILE ~198, the NHL data rule at the top),
+   EXP-NHLINPLAY-001 / -002 PREREGs, run_nfl_inplay_shadow.py (flow_identity), GG-2037 (option b, the API-Sports T5 path, is the operator's
+   open W140.1 call: do not decide it), distance_to_optimum.py (B1, distance_read), market_type_registry.py (~1088), SEATS/nhl.toml.
+1. NHL FLOW: the mid's move over the last k minutes beyond ARITH's own price change, shrunk, capped; k, shrink and cap fixed in the PREREG
+   (not fitted) before any row; HYPOTHESIS_DOCTRINE row. History in its own bounded, pruned state file (not _last_state.json); never read a
+   ledger whole per pass. FLOW rows in their own files; ARITH and T5 rows byte-identical (fixture proof). Memory per pass <= 5 MB; MB/day.
+2. Registry: the three FLOW cells to SHADOW when rows exist (the window flips if the key is off at merge); SHADOW pin +3; seats + render.
+3. B1, honest: per cell, the ledger's last row time against its sport's last game day, computed on the box in distance_read; "n/a" off
+   the box, never 0. Identity-copy cells shown separately. Old and honest B1 both printed for one wave.
+4. Tests; merge on green; deploy_truth_read. Handoff: FLOW rows, MB/day, B1 old vs honest, what you did NOT verify.
+END OF BLOCK W146.3
 ```
 
-### W145.5 — BOX MEMORY: THE MARKOUT COLLECTOR HOLDS EVERY DEMO FILL ON EVERY RUN (B-149)
+### W146.4 — BOX HYGIENE: THE IDLE MARKOUT COLLECTOR'S RETIRE TASK, AND NO MORE LOST BLOCKS (B-189, GG-2054)
 
 ```
-W145.5 - PLUMBING (ROOT CAUSE, W79) - BOX mem_sample_read 12-05 07:46Z: EVERY HOUR UNDER THE 250 MB FLOOR IN THE LAST 24 H HAS
-demo_fill_markout_collector.py AT 122-165 MB (18Z 238 MB, 19Z 160, 23Z 149, 06Z 230). ITS paginate_fills KEEPS EVERY DEMO-ACCOUNT FILL SINCE
-THE EPOCH AS FULL DICTS ON EVERY 10-MINUTE RUN (~50k), THEN load_orders KEEPS ONLY "shadow_order" EVENTS. CUT THE PEAK WITHOUT CHANGING ONE
-MARKOUT - MODEL: Sonnet
-PURPOSE: PLUMBING (the one slot): the memory gate on five built switches (S7, PAM, archive, NFL coverage, multi-game).
+W146.4 - PLUMBING - (a) W145.5: demo_fill_markout_collector HAS WRITTEN new_rows=0 ON EVERY RUN SINCE 11-19 (ITS INPUT, shadow_order EVENTS,
+ENDED 11-18) WHILE READING ~116 MB OF LOG EVERY 10 MINUTES; TOP PROCESS AT 6 OF THE 36 HOURS UNDER 250 MB (12-01..12-05). (b) GG-2054: TWO
+BLOCKS (W139.2, W142.5) COMMITTED ON A MAC CHECKOUT 1,105 COMMITS BEHIND AND NEVER REACHED MAIN; THEY SKIPPED STEP 0 - MODEL: Sonnet
+PURPOSE: PLUMBING (the one slot): memory headroom for the switches, and no more lost blocks.
 
-0. Session start per CLAUDE.md. Open a draft PR in 30 minutes. Read deploy/cron.demo_fill_markout, demo_fill_markout_collector.py
-   (paginate_fills ~190-205, load_orders ~110-125, the done-set, the candle cache), GG-2014, the W139.3 / W140.4 / W142 memory handoffs.
-1. Measure first: the import baseline and the peak on a real-size fixture (~50k fills); and from logs/demo_fill_markout.log whether shadow
-   orders still get new markouts (if none for days, say so: retiring the job is the operator's call).
-2. Cut: slim each page to (order_id, created_time, side, price, count) for order ids in the order set and not done; drop the rest per page.
-   A watermark only if a replay proves identical rows. Target: the projected lowest hour >= 250 MB (the 23Z hour needs >= 101 MB off).
-   A replay gives byte-identical markouts.jsonl (proof).
-3. The cron minute is not yours (a cron edit needs the operator): if :x4 still collides with the points shadow (:14 :24 :44 :54), write
-   a Needs-your-decision line naming the install task and a candidate odd minute.
-4. Tests; merge on green; deploy_truth_read. Handoff: peak before / after, the projected lowest hour, what you did NOT verify.
-END OF BLOCK W145.5
+0. Session start per CLAUDE.md. Open a draft PR in 30 minutes. Read the W145.5 handoff, deploy/cron.demo_fill_markout, RUNTIME_REGISTRY's
+   entry and its staleness alarm (~1154), the *_install / uninstall pattern in scripts/box_tasks.py, scripts/arm_orders_read.py (it loads the
+   collector by path), fill_join (arm-order markouts / E3), .claude/hooks/session_guard.sh, scripts/claim_session.sh (~47-49, GG-419),
+   .claude/commands/session-end.md, GG-2054, branch rescue/mac-w120-2-20261205's README.
+1. Retire task demo_fill_markout_retire, run ONLY after Earl approves it by name and not before 12-08 10:00Z: removes the cron line only
+   (the file stays; Look 2 and arm_orders_read load it); a readback proves the line is gone; the registry entry flips to retired and its
+   staleness alarm is removed only in the change that follows the readback. First confirm arm-order markouts and E3 are covered by
+   arm_orders_read / fill_join (the collector reads only shadow_order events). The approval line goes to Earl.
+2. Lost blocks: the guard fires at session start only (not before every commit: main takes ~100 commits a day), measures behind from the
+   merge-base, warns (not refuses) when the fetch fails; and session-end refuses to write a handoff until the session's commits are on
+   origin/main (`git branch -r --contains`), which is the real failure. Tested on a stale fixture repo.
+3. Tests; merge on green. Handoff: the approval line for Earl, the guard's behaviour, what you did NOT verify.
+END OF BLOCK W146.4
 ```
 
 ---
@@ -302,6 +282,9 @@ END OF BLOCK W145.5
 > made, market, size etc etc" (B-179, next wave); interim counts reported as both numbers. NFL engine v3: "yes - switch NFL on" (ON).
 > **Decided 12-04 15:39 PT (D10):** "our ACCEPTANCE for "profitability" can be banded ... we can proceed with a range". D6 is reported as a
 > range (today 1-14 cells, interim); B-179 pre-registers the band edges on the regression-backed estimate.
+
+> **New 12-05, your call (from W146.4 when it lands):** retire the idle markout collector (`demo_fill_markout_retire`, not before 12-08 10:00Z).
+> It has written nothing since 11-19 and reads ~116 MB of log every 10 minutes.
 
 > **Approved 12-04 11:04 PT (operator: "Yes approved"):** `nfl_combo_shadow_install` (NFL same-game combos T1-T3, pot of gold; W142.1;
 > SW-10 D7). Not filed yet: the disk gate (GG-2049) refuses installs today. The window files it once, after 143.5 merges and a fresh
