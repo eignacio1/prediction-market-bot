@@ -2981,3 +2981,9 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Opened:** 2026-12-05 · GA-7 (gap burner) · **Pillar:** PLUMBING
 **What:** `gh run list --workflow mlb_games_cache_sync.yml`: the last success is 2026-11-17T21:20Z; every scheduled run since (checked 12-02 .. 12-05, five in a row) fails with `REFRESH FAILED: cache last Final 2026-10-28 is >21d behind 2026-12-05 -- re-seed`. The season ended, so there are no new Finals and the 21-day guard trips by design. Cause of the GG-1230 outage (seed) is fixed; this is the offseason edge of the same guard. It is the same blind spot as GG-1231: the failure is visible only in the Actions tab.
 **Fix:** pause the schedule until the 2027 season (or make the guard exit 0 with a log line when MLB is out of season), and register the pause in RUNTIME_REGISTRY. Touches a workflow, so a PR; not a gap-burner fix.
+
+### GG-2054 — The Mac's root checkout sat on branch w120-2-candidate-arms, 1,105 commits behind main: two "vanished" blocks (W139.2, W142.5) committed there and never reached main (SW-10, 12-05)
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-05 · SW-10, from W145.1's note ("your checkout was 1,089 commits behind main")
+**What:** `~/Documents/Claude/Projects/Prediction Markets` is on `w120-2-candidate-arms` (base 30a48ca), 1,105 behind origin/main, with 5 local commits (W125.1 close, W139.2 x2, W142.5 x2) and 23 uncommitted files from older sessions. A terminal that skips Step 0's worktree commits onto it and its push never lands; that is how W139.2 and W142.5 "vanished". Rescue copy: branch `rescue/mac-w120-2-20261205` (patches + uncommitted files; never merged). The Mac also holds ~15 prunable stale worktrees.
+**Fix:** move the root checkout onto main (needs the operator's OK: it changes files on his Mac); prune the stale worktrees; session_guard.sh refuses to run a block from a checkout not at origin/main.

@@ -1,0 +1,44 @@
+{
+ "state_built_utc": "2026-12-05T08:30:00Z",
+ "note": "counts of team-sides per leaf at game day 12:00Z minus 24h; no outcome read",
+ "seasons": {
+  "2025": {
+   "team_sides": 544,
+   "unknown": 96,
+   "norec": 64,
+   "leaves": {
+    "vert_low|pd_soft": 49,
+    "vert_low|pd_mid": 48,
+    "vert_low|pd_stout": 37,
+    "vert_mid|pd_soft": 44,
+    "vert_mid|pd_mid": 30,
+    "vert_mid|pd_stout": 42,
+    "vert_high|pd_soft": 42,
+    "vert_high|pd_mid": 38,
+    "vert_high|pd_stout": 54,
+    "norec|pd_soft": 19,
+    "norec|pd_mid": 23,
+    "norec|pd_stout": 22
+   }
+  },
+  "2026": {
+   "team_sides": 360,
+   "unknown": 0,
+   "norec": 61,
+   "leaves": {
+    "vert_low|pd_soft": 40,
+    "vert_low|pd_mid": 28,
+    "vert_low|pd_stout": 36,
+    "vert_mid|pd_soft": 32,
+    "vert_mid|pd_mid": 26,
+    "vert_mid|pd_stout": 35,
+    "vert_high|pd_soft": 30,
+    "vert_high|pd_mid": 35,
+    "vert_high|pd_stout": 37,
+    "norec|pd_soft": 20,
+    "norec|pd_mid": 21,
+    "norec|pd_stout": 20
+   }
+  }
+ }
+}
