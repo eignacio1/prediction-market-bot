@@ -111,9 +111,10 @@ def test_source_row_not_mutated():
 
 
 def test_t5_cells_and_flow_not_shadow_until_rows_exist():
-    # T5 flips in the handoff / next change once real *_T5.jsonl rows exist on the box; FLOW and coarse T4 are not built
+    # T5 flipped by the window 2026-12-05 once real *_T5.jsonl rows existed on the box; FLOW and coarse T4 are not built
     for mt in NHL:
-        for b in (ExecutionBand.T5_LATE_GAME, ExecutionBand.T4NHL_FLOW, ExecutionBand.T4_IN_PLAY):
+        assert get_cell(mt, ExecutionBand.T5_LATE_GAME).status is CellStatus.SHADOW, mt
+        for b in (ExecutionBand.T4NHL_FLOW, ExecutionBand.T4_IN_PLAY):
             assert get_cell(mt, b).status is CellStatus.NOT_IMPLEMENTED, (mt, b)
         assert get_cell(mt, ExecutionBand.T4NHL_ARITH).status is CellStatus.SHADOW
 

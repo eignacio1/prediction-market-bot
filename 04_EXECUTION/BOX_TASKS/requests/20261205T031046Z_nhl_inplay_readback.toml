@@ -1,0 +1,2 @@
+task = "nhl_inplay_readback"
+note = "SW-10: NHL T5 first-row check (W143.3 flip)"
