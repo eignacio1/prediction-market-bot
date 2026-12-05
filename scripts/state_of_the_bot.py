@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(HERE))
+from prediction_market_bot.io_jsonl import glob_ledger_files, iter_ledger_lines  # noqa: E402
 
 SPORTS = ("NBA", "NFL", "NHL", "MLB")
 OUT_REL = "04_EXECUTION/STATE_OF_THE_BOT.md"
@@ -94,11 +95,8 @@ def count_rows(files: Iterable[Path], now: datetime) -> dict:
         try:
             if datetime.fromtimestamp(p.stat().st_mtime, timezone.utc) < lo7:
                 continue
-            fh = p.open("r", encoding="utf-8", errors="ignore")
-        except OSError:
-            continue
-        with fh:
-            for line in fh:
+            # W144.5: segments (rotated EXP-047 days) then the live file; an unrotated file reads exactly as before
+            for line in iter_ledger_lines(p):
                 if not line.strip():
                     continue
                 try:
@@ -113,6 +111,8 @@ def count_rows(files: Iterable[Path], now: datetime) -> dict:
                 c7 += 1
                 c24 += t >= lo24
                 last = t if last is None or t > last else last
+        except OSError:
+            continue
     return {"rows_24h": c24, "rows_7d": c7, "last_row": last.strftime("%Y-%m-%dT%H:%MZ") if last else None}
 
 
@@ -121,7 +121,7 @@ def arm_section(repo: Path, now: datetime) -> list[dict]:
     res = sa.compute(repo, now=now)
     out = []
     for a in res["arms"]:
-        files = [Path(f) for pat in ARM_GLOBS.get(a["key"], []) for f in sorted(glob.glob(str(repo / pat)))]
+        files = [Path(f) for pat in ARM_GLOBS.get(a["key"], []) for f in glob_ledger_files(repo / pat)]
         cnt = count_rows(files, now) if a["key"] in ARM_GLOBS else {"rows_24h": None, "rows_7d": None, "last_row": a.get("last_row")}
         out.append({"key": a["key"], "name": a["name"], "sport": ARM_SPORT.get(a["key"], "?"), "status": a["status"],
                     "games_in_window": a.get("games_in_window"), "text": a["text"], **cnt})

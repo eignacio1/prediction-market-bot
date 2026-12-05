@@ -131,6 +131,11 @@ def readback() -> int:
         print("CRONTAB BLOCK: not installed")
     d = LEDGERS
     for f in sorted(d.glob("*")) if d.exists() else []:
+        if f.is_dir():      # W144.5: rotated closed days live in segments/<ledger>/; report them so a shrunken live file is not read as lost rows
+            segs = sorted(f.rglob("*.jsonl.gz")) if f.name == "segments" else []
+            print("  %s/  %d segment files  %d bytes (gz; rows are still readable through io_jsonl.iter_ledger_lines)" % (
+                f.name, len(segs), sum(s.stat().st_size for s in segs)))
+            continue
         print("  %s  %d bytes  mtime %s" % (f.name, f.stat().st_size, datetime.fromtimestamp(f.stat().st_mtime, timezone.utc).strftime("%Y-%m-%dT%H:%MZ")))
     if not d.exists():
         print("  exp_output/PREGAME_SHADOW_EXP047: (none yet)")

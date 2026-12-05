@@ -62,6 +62,7 @@ TASKS: dict[str, str] = {
     "nhl_depth_recount": f"{PY} scripts/nhl_depth_recount.py",  # W129.1, read-only: NHL game join (goalie leaf) muse-only vs store+muse
     "fill_cause_read": f"{PY} scripts/fill_cause_read.py",  # W133.2, read-only: per-book cause of unfilled demo orders (placement offset / queue / lifetime / market flow); samples public trades
     "arm_funnel_read": f"{PY} scripts/arm_funnel_read.py",  # W138.1 B-147, read-only: slate -> router -> arm -> order -> fill -> settled per sport x family x arm, skip reasons classed a/b/c/d
+    "slate_gap_read": f"{PY} scripts/slate_gap_read.py --list",  # W144.2 GG-2031, read-only: archive games with no arm-order event, per game and cause (before_router_log / shadow_row_no_arm_event / named outages / unknown)
     "fill_join_read": f"{PY} scripts/fill_join_read.py",  # W131.3 B-136, read-only: E1/E2/E3 per book from EVERY post-epoch demo order (fills + settlements paged once, joined by order_id)
     "placement_brief_read": f"{PY} scripts/placement_brief_read.py",  # W141.5 B-159, read-only: unfilled-order distance to the traded price, crossing / +1-2 tick counterfactuals and the H-EXEC-5 rule per sport x arm x hours (<58KB)
     "exec_fills_export": f"{PY} scripts/exec_fills_export.py",  # W137.5, read-only: per-fill rows (frozen H-EXEC-4 fields, no ids) for forward fills since 11-20T20Z
@@ -347,8 +348,27 @@ def parse_request(path: Path) -> tuple[str, str]:
     return task, note
 
 
+# W144.5: the box has 1 GB and the crons dip MemAvailable at slate peaks; a box task launched into a dip adds its own RSS to it. Non-exempt tasks
+# wait (polling /proc/meminfo, bounded) until MemAvailable is at or above MEM_FLOOR_MB, run regardless when the bound is hit, and print what
+# they did as the first output line so the result file records the wait. 250 MB is the W134.6 slate-peak figure (mem_sample.py). The bound
+# keeps wait + TIMEOUT_S + ssh connect inside ssh_run's TIMEOUT_S + 60.
+MEM_FLOOR_MB = 250
+MEM_WAIT_MAX_S = 40
+MEM_POLL_S = 5
+MEM_WAIT_EXEMPT = frozenset({"exec_fills_export", "first_look_verdicts_read", "box_memory_read", "box_memory_read_w101", "box_memory_read_w134"})
+assert TIMEOUT_S + MEM_WAIT_MAX_S + 15 <= TIMEOUT_S + 60
+
+
+def mem_wait_snippet() -> str:
+    return ("w=0; m=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo); "
+            f"while [ \"${{m:-0}}\" -lt {MEM_FLOOR_MB} ] && [ $w -lt {MEM_WAIT_MAX_S} ]; do sleep {MEM_POLL_S}; w=$((w+{MEM_POLL_S})); "
+            "m=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo); done; "
+            f"echo \"[mem-wait] waited ${{w}}s; MemAvailable=${{m:-?}}MB floor={MEM_FLOOR_MB}MB max_wait={MEM_WAIT_MAX_S}s\"; ")
+
+
 def remote_command(task: str) -> str:
-    return f"cd {BOX} && timeout {TIMEOUT_S} bash -c {_sh_quote(TASKS[task])}"
+    pre = "" if task in MEM_WAIT_EXEMPT else mem_wait_snippet()
+    return f"cd {BOX} && {pre}timeout {TIMEOUT_S} bash -c {_sh_quote(TASKS[task])}"
 
 
 def _sh_quote(s: str) -> str:

@@ -83,13 +83,10 @@ def nba_props_rows(since: datetime, repo: Path = REPO):
     """W137.2: layer 1 for the NBA engine props cells. scripts/run_nba_engine_props_shadow.py writes its rows (p_yes, router block, band
     T1-T3 from the row's own horizon) to exp_output/PREGAME_SHADOW_EXP047/NBAENG_<MARKET_TYPE>_<band>.jsonl, a directory ledger_rows
     never read. Only the three registered props market types are credited, each to the band stamped on its own row."""
-    for f in sorted((repo / "exp_output" / "PREGAME_SHADOW_EXP047").glob("NBAENG_*_T[123].jsonl")):
+    from prediction_market_bot.io_jsonl import iter_ledger_lines, ledger_files
+    for f in ledger_files(repo / "exp_output" / "PREGAME_SHADOW_EXP047", "NBAENG_*_T[123].jsonl"):   # W144.5: union of segments + live file
         try:
-            fh = f.open("r", encoding="utf-8", errors="ignore")
-        except OSError:
-            continue
-        with fh:
-            for line in fh:
+            for line in iter_ledger_lines(f):
                 try:
                     r = json.loads(line)
                 except ValueError:
@@ -98,6 +95,8 @@ def nba_props_rows(since: datetime, repo: Path = REPO):
                 if ts is not None and ts >= since and r.get("market_type") in NBA_PROPS_CELLS and r.get("band") in ("T1", "T2", "T3"):
                     yield {"market_type": r["market_type"], "band": r["band"], "p_yes": r.get("p_yes"),
                            "router": {k: (r.get("router") or {}).get(k) for k in ("split_kept", "split_logged_only")}}
+        except OSError:
+            continue
 
 
 def unwired_causes(cells: list, names) -> dict:

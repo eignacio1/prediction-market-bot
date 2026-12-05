@@ -308,15 +308,25 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
         placement, price_yes = p.option, p.price_yes
     cancel_after = None
     if pb.is_on(pol.switch_value(pb.SWITCH_ENV)):  # W135.3: OFF by default; needs the exact word "on" AND the H-EXEC-4 look recorded
-        bk = dec.meta or {}
-        b = pb.branch(str(row.get("sport", "")), ticker, arm, side, bk.get("yes_bid"), bk.get("yes_ask"), row.get("p_yes"),
-                      row.get("horizon_hours_to_start"))
-        if b is not None:
-            base["placement_branch"] = b
-            if b["option"] == pb.SKIP:
-                return out(SKIP_EVENT, "placement_branch_skip", meta=dec.meta, stake_usd=stake)
-            if b["price_yes"] is not None:
-                placement, price_yes, cancel_after = "branch_" + b["option"], b["price_yes"], b["lifetime_s"]
+        # W144.3: the A/B. Needs a valid T_switch; half the games (hash parity) follow the branch, the rest are placed exactly as today.
+        ab = pb.assignment(row.get("event_ticker") or ticker, pol.switch_value(pb.T_SWITCH_ENV), now)
+        if ab is None:
+            base["ab_blocked"] = "t_switch_missing_or_invalid"
+        else:
+            base.update(ab)
+            bk = dec.meta or {}
+            b = pb.branch(str(row.get("sport", "")), ticker, arm, side, bk.get("yes_bid"), bk.get("yes_ask"), row.get("p_yes"),
+                          row.get("horizon_hours_to_start"))
+            if ab["ab_arm"] != pb.AB_BRANCH:
+                if b is not None:
+                    base["placement_branch_counterfactual"] = b  # control / pre-switch: placed as today; the branch is logged, never used
+            elif b is not None:
+                base["placement_branch"] = b
+                if b["option"] == pb.SKIP:
+                    return out(SKIP_EVENT, "placement_branch_skip", meta=dec.meta, stake_usd=stake)
+                if b["price_yes"] is not None:
+                    # only a CROSSED order carries the branch's lifetime; a rest order keeps today's (None = unchanged, 60 s at the touch)
+                    placement, price_yes, cancel_after = "branch_" + b["option"], b["price_yes"], b["lifetime_s"]
     entry = price_yes if side == "yes" else 1.0 - price_yes
     if m == DRY:
         return out(WOULD_EVENT, "dry_run_no_order", side=side, stake_usd=stake, price_yes=price_yes, entry_price=entry,

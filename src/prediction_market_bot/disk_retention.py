@@ -176,8 +176,23 @@ def plan(root: Path, now: datetime, targets=POLICY) -> dict:
     ju = journal_usage_bytes()
     cap = parse_size(JOURNAL_CAP)
     j = {"usage": ju, "cap": cap, "saved": max(0, ju - cap) if ju else 0}
-    return {"compress": comp, "held": held, "journal": j,
+    rot = rotation_plan(root, now) if targets is POLICY else []
+    return {"compress": comp, "held": held, "journal": j, "rotate": rot, "saved_rotate": sum(r["saved"] for r in rot),
             "saved_compress": sum(r["saved"] for r in comp), "saved_held": sum(r["saved"] for r in held), "saved_journal": j["saved"]}
+
+
+def rotation_plan(root: Path, now: datetime) -> list:
+    """W144.5: closed-prefix rotation of the four EXP-047 ledger families (see ledger_rotation). Pure read."""
+    from prediction_market_bot import ledger_rotation as LR
+    out = []
+    for p in LR.targets(root):
+        r = LR.rotate_file(p, now, apply=False)
+        pre = r.get("prefix")
+        if r["status"] == "planned" and pre:
+            size = os.path.getsize(p)
+            out.append({"path": os.path.relpath(p, root), "bytes": pre["bytes"], "rows": pre["rows"],
+                        "saved": int(estimate_saved(str(p)) * pre["bytes"] / max(size, 1))})
+    return out
 
 
 def apply(root: Path, now: datetime, targets=POLICY) -> list:
@@ -201,10 +216,14 @@ def render(pl: dict) -> str:
     L += ["%10s -> saves ~%10s  age %5.1fd  %s" % (_mb(r["bytes"]), _mb(r["saved"]), r["age_days"], r["path"]) for r in pl["compress"][:40]]
     L += ["", "## held (readers not taught yet): %d files, ~%s would free once they are" % (len(pl["held"]), _mb(pl["saved_held"]))]
     L += ["%10s -> ~%10s  %-24s %s" % (_mb(r["bytes"]), _mb(r["saved"]), r["target"], r["path"]) for r in pl["held"][:15]]
+    L += ["", "## would rotate (W144.5, EXP-047 closed prefix into segments; lossless, under the writers' lock): %d files, ~%s freed" % (
+        len(pl["rotate"]), _mb(pl["saved_rotate"]))]
+    L += ["%10s -> saves ~%10s  %d rows  %s" % (_mb(r["bytes"]), _mb(r["saved"]), r["rows"], r["path"]) for r in pl["rotate"]]
     j = pl["journal"]
     L += ["", "## journald: %s used, cap %s -> frees ~%s" % (_mb(j["usage"]) if j["usage"] else "n/a", JOURNAL_CAP, _mb(j["saved"])),
-          "", "TOTAL if applied now: ~%s (compress %s + journald %s); held adds ~%s" % (
-              _mb(pl["saved_compress"] + pl["saved_journal"]), _mb(pl["saved_compress"]), _mb(pl["saved_journal"]), _mb(pl["saved_held"]))]
+          "", "TOTAL if applied now: ~%s (compress %s + rotate %s + journald %s); held adds ~%s" % (
+              _mb(pl["saved_compress"] + pl["saved_rotate"] + pl["saved_journal"]), _mb(pl["saved_compress"]), _mb(pl["saved_rotate"]),
+              _mb(pl["saved_journal"]), _mb(pl["saved_held"]))]
     return "\n".join(L)
 
 
@@ -221,6 +240,12 @@ def main(argv=None) -> int:
     for rel, ok, msg, f in apply(root, now):
         print("%s %s: %s (%s freed)" % ("OK  " if ok else "SKIP", rel, msg, _mb(f)))
         freed += f
+    from prediction_market_bot import ledger_rotation as LR
+    for r in LR.run(root, now, apply=True):
+        if r["status"] != "nothing":
+            print("%s %s: %s rows=%s freed=%s %s" % ("OK  " if r["status"] == "rotated" else "SKIP", os.path.relpath(r["file"], root), r["status"],
+                                                      r.get("rows", "-"), _mb(r.get("freed", 0)), r.get("error", "") or r.get("verify") or ""))
+            freed += r.get("freed", 0)
     if shutil.which("journalctl"):
         r = subprocess.run(["journalctl", "--vacuum-size=" + JOURNAL_CAP], capture_output=True, text=True)
         print("journald vacuum --vacuum-size=%s: rc=%d %s" % (JOURNAL_CAP, r.returncode, (r.stdout + r.stderr).strip().splitlines()[-1:] or ""))

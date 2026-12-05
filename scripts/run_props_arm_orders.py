@@ -22,15 +22,15 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from prediction_market_bot.decision_trees import props_arm_orders as pao  # noqa: E402
-from prediction_market_bot.io_jsonl import iter_lines  # noqa: E402
+from prediction_market_bot.io_jsonl import ledger_files, ledger_tail_lines  # noqa: E402
 
 
 def recent_rows(ledger_dir: Path, now: datetime, window_min: float) -> list:
     out = []
     lo = now - timedelta(minutes=window_min)
-    for p in sorted(ledger_dir.glob("*NBA_PLAYER_*_T[23].jsonl")):
+    for p in ledger_files(ledger_dir, "*NBA_PLAYER_*_T[23].jsonl"):   # W144.5: live files plus ledgers rotated into segments
         try:
-            lines = deque(iter_lines(p), maxlen=4000)   # W138.5: streamed; keeps the last 4000 lines only
+            lines = ledger_tail_lines(p, 4000)   # W138.5 / W144.5: streamed; the last 4000 lines of segments + live file
         except OSError:
             continue
         for line in lines:
