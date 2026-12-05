@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-10 · Wave 146 (12-05 02:15 PT): four Sonnet blocks, 146.1-146.4, three pillar + one plumbing, all independent. Wave 145 closed: first forward verdicts (1 leaf earned: NFL spread T3 favourite >= 80c, RIDE), profit bands live (0 cells on the regression basis), PAM WR split, A/B reader, markout fix. Gaps 212 -> 173. Muse dark to 12-07.**
+> **SW-10 · Wave 146 (12-05 02:15 PT): six Sonnet blocks, 146.1-146.6 (146.5-146.6 added 08:40 PT), five pillar + one plumbing, all independent. Wave 145 closed: first forward verdicts (1 leaf earned: NFL spread T3 favourite >= 80c, RIDE), profit bands live (0 cells on the regression basis), PAM WR split, A/B reader, markout fix. Gaps 212 -> 173. Muse dark to 12-07.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -172,6 +172,74 @@ scripts/demo_fill_forward_report.py and scripts/demo_fill_markout_collector.py).
 unless the block says otherwise (capacity_read.py hit 574 MB on 12-03). Added MB/day of any logged field measured (disk 75%, gate 80%). No time-dependent step ("TO RUN" in the
 handoff). Confirm box HEAD contains your merge before claiming a read ran. **Push your branch and open the PR within your first 30 minutes
 and after every step.** Docs Guard green on your merge commit. Needs-your-decision lines go in handoffs.
+
+**Added 12-05 08:40 PT (operator: "Give me two more blocks to run"): 146.5 (PROOF) and 146.6 (DEPTH challenger). Pillar count now five pillar,
+one plumbing. File owners below add to the list above; no overlap with 146.1-146.4. `scripts/box_tasks.py` is shared by 146.1, 146.2,
+146.4, 146.5, 146.6 (own line each); HYPOTHESIS_DOCTRINE by 146.2, 146.6 (own rows).**
+**Pushback (146.6):** it moves D3, not D6; B-148 (NBA props layer 2, D6) may be unblocked since props_arm_orders_install landed 12-04 and
+is next. 146.6 goes first because the first earned leaf's definition is the open question.**
+- **146.5:** `scripts/kalshi_settlement_crosscheck.py`, `scripts/run_nba_pregame_shadow_settle.py`, `scripts/nhl_shadow_settle.py` (the
+  settle_source stamp only), `pregame_shadow/nba_settlement.py`, `pregame_shadow/settled_schema.py`, `scripts/assert_ledger_invariants.py` (settle_source only),
+  new `12_EXPLORATORY/settle_second_source/`.
+- **146.6:** new `quant/leaf_key_fav.py`, new `scripts/leaf_map_fav_read.py`, new `12_EXPLORATORY/leaf_map_fav/`. **Not** `quant/retro_route.py`
+  or `decision_trees/leaf_map.json` (frozen; read-only).
+
+### W146.5 — A SECOND SETTLEMENT SOURCE: KALSHI'S OWN RESULT FOR NBA GAME ROWS (B-177)
+
+```
+W146.5 - PROOF - NBA GAME-MARKET SHADOW ROWS SETTLE FROM FINALS ONE FREE SOURCE WRITES (API-NBA, 100 CALLS/DAY, SINCE ESPN 403s THE BOX);
+WHEN ESPN DIED, NBA SETTLEMENT STALLED FOR TWO DAYS WITHOUT AN ALARM. KALSHI'S OWN MARKET `result` IS THE PAYOUT TRUTH, AND
+scripts/kalshi_settlement_crosscheck.py (W59.2, GG-487) ALREADY READS IT - FOR NFL AND MLB ONLY. MAKE IT NBA's SECOND SOURCE (NHL ALREADY
+SETTLES FROM KALSHI `result`, nhl_shadow_settle.py ~21-29) - MODEL: Sonnet
+PURPOSE: PROOF. Every theoretical-net number (D6, the profit bands, the forward looks) rests on settled rows; one free source is a single
+point of failure.
+
+0. Session start per CLAUDE.md. Open a draft PR in 30 minutes. Read kalshi_settlement_crosscheck.py, run_nba_pregame_shadow_settle.py
+   (finals_index, typed_join), nhl_shadow_settle.py, nba_settlement.py, settled_schema.py, assert_ledger_invariants.py, GG-2033 / GG-2036,
+   DATA_SOURCES.toml, D1 (SW-10). Kalshi only, public market data, rate-limited like the crosscheck.
+1. Cross-check first (read-only): extend the crosscheck to NBA; on every NBA row already settled from finals, Kalshi result vs the
+   assigned outcome, by date; disagreements listed (target 0), voids and pushes explicit. One fetch per market_ticker, an on-disk cache
+   of settled results (never fetched twice), a per-run call cap, run time measured. A read-only box task, streaming, peak <= 60 MB.
+2. Fallback behind `PM_NBA_SETTLE_KALSHI_FALLBACK` (pre-committed, OFF): a row whose game has no final after its settle window settles
+   from Kalshi `result`, carrying the same y / p_clim / game_key fields as join_row (fixture proof), and `settle_source` ("finals" /
+   "kalshi_result") on every new settled row, NBA and NHL (NHL stamps "kalshi_result"); schema + invariants check; append-only; finals
+   first; rows settled today unchanged; preseason / non-regular rows keep excluded_from_judged_n. The settle script loads the key via
+   load_logging_switches(). Report how many standing rows it would settle. The window switches it on only after step 1 prints 0
+   disagreements and with a DECISION_LOG line on how the frozen scorers (LEAF-MAP-FWD, LEAF-MAP-V2-FWD read settled/) treat
+   kalshi_result rows: in only for games in the finals scope, or filtered out until their looks close.
+3. A finals-lag alarm (finals behind Kalshi results by more than a day, any sport) in the governance scan beside silent_arms: the settle
+   cron's staleness alarm checks only log mtime, so a run that settles 0 new rows looked fresh, which is why 12-02 raised nothing.
+4. Tests; merge on green; deploy_truth_read; run the cross-check. Handoff: agreement table, rows the fallback would settle now, what you
+   did NOT verify.
+END OF BLOCK W146.5
+```
+
+### W146.6 — CHALLENGER: MEASURE THE MOVE ON THE FAVOURED SIDE (THE EARNED LEAF'S OWN DEFINITION PROBLEM)
+
+```
+W146.6 - DEPTH D3 (A PRE-REGISTERED CHALLENGER) - v1's LEAF KEY (quant/retro_route.leaf_key) BINS THE FAVOURED SIDE'S PRICE BUT TAKES THE
+MOVE ON THE YES MID. SO "down" MEANS THE FAVOURITE FIRMED WHEN NO IS FAVOURED AND WEAKENED WHEN YES IS FAVOURED: ONE LEAF HOLDS TWO
+OPPOSITE SITUATIONS. THE FIRST EARNED LEAF (L|NFL|NFL_SPREAD|T3|4|down): IN THE FIT (117 ROWS) EVERY ROW WAS NO-FAVOURED (RIDE = MOMENTUM NET,
+leaf_map.json ~4110-4127), SO THERE "down" MEANT "FAVOURITE FIRMED"; THE FORWARD ROWS' MIX IS UNVERIFIED. THE SAME KEY IS IN EVERY MAP (v1,
+challenger_w141, leaf_map_v2, nhl_v2, nba_props_v2, mlb_2026_lookback). BUILD
+THE CHALLENGER KEY ON THE FAVOURED SIDE, PRE-REGISTERED, WITHOUT TOUCHING v1 - MODEL: Sonnet
+PURPOSE: DEPTH. Leaves that mean one thing each, so a tree split routes a situation, not a mixture.
+
+0. Session start per CLAUDE.md. Open a draft PR in 30 minutes. Read quant/retro_route.py (FAV_BINS and _bin ~82-87, the move ~62-77 and
+   ~91-96, leaf_key ~98-99, side_net, dedupe ~52-57: moneyline keeps the higher-mid ticker, so it is YES-favoured by construction), decision_trees/leaf_map.json (v1, frozen), the LEAF-MAP-FWD PREREG and LOOKS.json, the
+   LEAF-MAP-V2-FWD PREREG (challenger pattern), DOCTRINE §1.
+1. quant/leaf_key_fav.py: the same bins, with the move signed on the favoured side (firmed / flat / weakened), same flat band. A table
+   of how v1's leaves split under it (rows and games per new leaf), on the pre-11-12 corpus only; moneyline must come out unchanged (check).
+   Every read projects each row to the ~12 fields it uses, streamed per ticker (the corpus is ~106k deduped rows; full dicts don't fit).
+2. PREREG (before any forward row): the challenger's forward population from its commit, arms scored per leaf (RIDE, FADE, MODEL_FADE,
+   MOMENTUM, POT_OF_GOLD where priced), judged n 15 games per leaf, BH q 0.10, "a later look needs a new pre-registration"; it switches
+   nothing (the operator decides any map). HYPOTHESIS_DOCTRINE row.
+3. Descriptive look-back on the pre-11-12 corpus only (excluded from verdicts): does splitting the earned leaf's neighbours by favoured-side
+   move separate winners from losers? No forward row is read before its judged n.
+4. A read-only box task (streaming, peak <= 60 MB measured, results to a file). Tests; merge on green; deploy_truth_read. Handoff: the split
+   table, the PREREG, `pattern_sweep:` (every map with this key named, all frozen ones left untouched), what you did NOT verify.
+END OF BLOCK W146.6
+```
 
 ### W146.1 — THE FIRST EARNED LEAF: DECAY WATCH, CAPACITY, THE QUALIFICATION PREREG (B-185, B-186)
 
