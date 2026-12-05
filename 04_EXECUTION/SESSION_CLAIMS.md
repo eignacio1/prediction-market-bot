@@ -1613,3 +1613,4 @@
 | 2026-12-05T09:09:10Z | W145.3 | CLOSED — W145.3 NFL WR PAM records get a consumer: pre-registered split nflwr_mix_x_pd@team logged on team-total rows and on the passing-yards row behind PM_NFL_PAM_WR_SPLITS (OFF). (commit `see PR #718 head`) |
 | 2026-12-05T09:20:33Z | W145.1 | MERGED: NO — branch `session/20261205T081049Z-w145-1-profit-bands` awaiting merge — W145.1: profit is a banded, regression-backed claim (loose / middle / strict); D6 reports a range; PR #717 built and tested, not merged (GG-2055 CI gate), box read pending. (commit `138ab0c`) |
 | 2026-12-05T16:33:34Z | B-185,B-186 | W146.1 earned-leaf watch+capacity+profit_bands fix+qual prereg draft. PURPOSE: PROOF P1/P3, EXECUTION (D6 strict band shows earned leaf) |
+| 2026-12-05T16:33:36Z | B-189,GG-2051 | W146.2 leaf-map-v2-fwd scorer + POT_OF_GOLD in LeafMap.decide. PURPOSE: PROOF/DEPTH D6: arm table per leaf, every arm reachable |
