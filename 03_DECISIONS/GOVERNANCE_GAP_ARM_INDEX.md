@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 222 of 234 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 223 of 235 are auto and unreviewed.
 
-**Counts:** Core=168 (133 OPEN), MLB=20 (6 OPEN), NBA=31 (21 OPEN), NHL=15 (10 OPEN) — 234 live gaps.
+**Counts:** Core=169 (134 OPEN), MLB=20 (6 OPEN), NBA=31 (21 OPEN), NHL=15 (10 OPEN) — 235 live gaps.
 
-## Core (168)
+## Core (169)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -174,6 +174,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2051 — OPEN · MEDIUM _(auto)_: The leaf-map reader cannot side POT_OF_GOLD: `LeafMap.decide` returns NO_BET `unknown_arm:POT_OF_GOLD` althoug
 - GG-2052 — OPEN · MEDIUM _(auto)_: OPERATOR_DIRECTIVES.md carries none of the operator's directives from 11-24 onward (last reviewed 11-11) (SW-1
 - GG-2054 — OPEN · HIGH _(auto)_: The Mac's root checkout sat on branch w120-2-candidate-arms, 1,105 commits behind main: two "vanished" blocks 
+- GG-2055 — OPEN · MEDIUM _(auto)_: CI "Enforce skip ceiling" fails every Test Suite run between 09:00 and 15:00 UTC: `test_w128_5_data_offload::t
 
 ## MLB (20)
 
