@@ -100,3 +100,31 @@ def test_bootstrap_uses_pre_registered_seed():
     tid = "L|" + "|".join([s, mt, band, str(b), "na"])
     by = lmf._by_game(lmf.test_rows(tid, rows, DOC))
     assert lmf.score_test(tid, rows, DOC)["lo90"] == rr.boot_ci(by, n=2000, seed=111, alpha=0.10)[1]
+
+
+def test_recorded_looks_file_is_consistent_with_the_frozen_tests():
+    looks = json.load(open("12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json"))["looks"]
+    tests = lmf.tabulate([], DOC)
+    assert set(looks) <= set(tests)
+    for tid, v in looks.items():
+        assert v["scored"] and v["lo90"] <= v["mean"] <= v["hi90"] and v["arm"] == tests[tid]["arm"]
+        assert v["games"] >= tests[tid]["judged_n"]
+
+
+def test_script_output_is_bounded_and_carries_recorded_looks(tmp_path, capsys):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("lmf_read", "scripts/leaf_map_forward_read.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    (tmp_path / "sh" / "settled").mkdir(parents=True)
+    (tmp_path / "nhl").mkdir()
+    s, mt, band, b = _leaf("RIDE")
+    with open(tmp_path / "sh" / "settled" / "X.jsonl", "w") as f:
+        for i in range(16):
+            f.write(json.dumps(_row(s, mt, band, b, i, y=1.0)) + "\n")
+    lid = "L|" + "|".join([s, mt, band, str(b), "na"])
+    looks = tmp_path / "looks.json"
+    looks.write_text(json.dumps({"looks": {lid: {"scored": True}}}))
+    assert mod.main(["--shadow", str(tmp_path / "sh"), "--nhl", str(tmp_path / "nhl"), "--looks", str(looks)]) == 0
+    out = capsys.readouterr().out
+    assert "FIRST LOOKS THIS RUN: 0 tests" in out and "RECORDED LOOKS CARRIED (never re-scored): 1" in out and lid + " | RIDE | 16/15 | recorded" in out
