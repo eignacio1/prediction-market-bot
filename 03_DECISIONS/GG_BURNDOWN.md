@@ -14,6 +14,7 @@ Purpose: PLUMBING, scored — OPEN gaps before → after, per tick. Procedure: `
 | 8 (GA-8, W145 addendum) | 2026-12-05T09:20Z | grep-exact OPEN 205 -> 181 (24 closed: 7 D, 2 A, 14 B incl. 12 to B-187 and GG-266 to SW-10 D1 / DATA_SOURCES espn; 12 ids added to B-187 gg_ids) | 2 / 14 / 0 (+7 D) | buckets 3, 1 (partial), 4 (partial) | session/20261205T082536Z-gap-burner |
 | 9 (GA-9, W145 bucket 6) | 2026-12-05T10:00Z | grep-exact OPEN 181 -> 172 | 2 A / 3 accepted / 4 B-or-D | bucket 6 (9 of 106 closable on proof; rest L, W or operator) | session/20261205T082536Z-gap-burner |
 | 10 (W147.5 batch 1) | 2026-12-05T21:55Z | grep-exact OPEN 177 -> 170 | 6 A / 0 B / 1 C | 7 closed with evidence (GG-347, 2006, 2012, 1690, 1600, 1520 A; GG-2050 C: NHL in-play probe excludes pass_log) | branch session/20261205T213106Z-w1475-gap-burn |
+| 11 (W147.5 batch 2, operator go-ahead) | 2026-12-05T22:30Z | grep-exact OPEN 170 -> 91 | 0 / 79 B / 0 | 79 consolidated into G-TOOLING / G-DEPTH / G-DATA (`GG_CONSOLIDATED_BACKLOG_2026-12-05.md`); defects NOT fixed, reopenable from archive | branch session/20261205T213106Z-w1475-gap-burn |
 
 ## Ledger
 | GG | Sev | Class | Evidence / reason | Next owner | Tick |
