@@ -103,6 +103,13 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** W133.2: 93% of demo orders never fill (no flow at our price).
 - **source:** W133.2 / W135.3
 
+### B-149 · Root cause of box memory: recurring jobs stop loading whole logs (allowlist burn-down, a block every wave until recurring readers = 0)
+
+- order 21 · lane: flex · rank: plumbing · wave: 145
+- **measure:** recurring whole-log readers on tests/ledger_read_allowlist.txt -> 0; allowlist lines (155 calls / 89 files on 12-02)
+- **why:** W79: eight memory blocks in seven waves fixed symptoms; memory grows with the logs. Operator 12-02 19:36 PT. | W138.5: recurring whole-log readers 30 -> 16 (all JSON docs); batch 2 = W139.3 (per-hour named processes). | W139.3: -m jobs named, calibration report + NBA engine stream; GG-2034 detector blind spot -> W140.4. | W144: not a block (plumbing cap); 144.5 takes the read side of memory. | 12-05 21:32Z mem_sample_read: under 250 MB at 06Z, 17Z-21Z (lowest 102 MB at 18:23Z). The evening NBA/NHL window stacks nba_engine.live_v2 (187-209 MB, cron 16-23Z every 10 min), demo_cancel_sweeper (107-142), run_nhl_shadow_staked (175-290), passyds_prekickoff_snapshot (160). Markout fix (145.5) helped mornings; evenings are the new root cause. Next wave's plumbing slot.
+- **source:** W79 / ADR-0079
+
 ### B-195 · Taker variant for the earned leaf only (cross to the far touch at order time), behind a switch OFF, kept out of the W144.3 A/B population; the window turns it on with D3's lift after Look 2 (SW-10 D12)
 
 - order 6 · lane: proof · rank: execution
@@ -388,13 +395,6 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **measure:** arm-order games / week per family; earliest-earned-arm date
 - **why:** W137.1 power calendar: at 8.24 games/wk a +0.10 leaf earns ~2027-05, +0.05 not this season. Fable I-1: the evidence rate binds.
 - **source:** W137.1 handoff + fill join 12-03
-
-### B-149 · ~~Root cause of box memory: recurring jobs stop loading whole logs (allowlist burn-down, a block every wave until recurring readers = 0)~~
-
-- order 21 · lane: flex · rank: plumbing · wave: 145
-- **measure:** recurring whole-log readers on tests/ledger_read_allowlist.txt -> 0; allowlist lines (155 calls / 89 files on 12-02)
-- **why:** W79: eight memory blocks in seven waves fixed symptoms; memory grows with the logs. Operator 12-02 19:36 PT. | W138.5: recurring whole-log readers 30 -> 16 (all JSON docs); batch 2 = W139.3 (per-hour named processes). | W139.3: -m jobs named, calibration report + NBA engine stream; GG-2034 detector blind spot -> W140.4. | W144: not a block (plumbing cap); 144.5 takes the read side of memory.
-- **source:** W79 / ADR-0079
 
 ### B-150 · ~~ESPN 403 (GG-2033): inventory every ESPN consumer, NBA tips from a vendored schedule, C2 / S cause; no routing around the block~~
 
