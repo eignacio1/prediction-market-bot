@@ -244,6 +244,15 @@ def main() -> None:
     ap.add_argument("--checkpoint-slug", default=None)
     args = ap.parse_args()
 
+    if not args.dry_run:
+        # W146.4 / GG-2054: no handoff-derived artifacts until this session's commits are on origin/main.
+        landed = subprocess.run([str(REPO_ROOT / "scripts/session_landed_check.sh"), str(REPO_ROOT)],
+                                capture_output=True, text=True)
+        print(landed.stdout.rstrip())
+        if landed.returncode != 0:
+            raise SystemExit("REFUSED: session commits are not on origin/main (scripts/session_landed_check.sh). "
+                             "Land them (session-end Step 8), then re-run.")
+
     handoff_path = args.handoff.resolve()
     meta = parse_session_meta(handoff_path)
     handoff_relpath = str(handoff_path.relative_to(REPO_ROOT))
