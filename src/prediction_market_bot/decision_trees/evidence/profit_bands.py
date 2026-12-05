@@ -425,7 +425,7 @@ def realised_block(look: Optional[dict]) -> dict:
 
 def spread_by_order(path) -> Dict[str, float]:
     """{order_id: spread at submit in dollars} from the arm-order log's own ``book_at_submit`` (placement.join.spread_at_submit), for
-    placed orders only. fill_join.load_placed slims the book away, so the spread is joined here by order_id; fill_join.py is not edited."""
+    placed orders only. the placement join's order loader slims the book away, so the spread is joined here by order_id; that join module is not edited."""
     from prediction_market_bot import io_jsonl
     from prediction_market_bot.c5_execution.placement import join as pj
     out: Dict[str, float] = {}
@@ -447,7 +447,7 @@ def spread_by_order(path) -> Dict[str, float]:
 
 def fill_mechanics(recs: Iterable[dict], spread_by_order: Dict[str, float], cut: str = FILL_CUT_UTC) -> dict:
     """DESCRIPTIVE. Settled net per contract of PRE-CUT filled arm orders ~ spread at submit + log(contracts) + maker share + log(1+hours),
-    arm fixed effects, clustered by game (the order's event). recs = fill_join.join_orders output; spread from logs/arm_orders book_at_submit
+    arm fixed effects, clustered by game (the order's event). recs = the placement fill join's per-order records (read here by shape, never imported); spread from logs/arm_orders book_at_submit
     by order_id. Fills at or after ``cut`` are never read here: their interval is computed only at a scheduled H-EXEC-4 look."""
     c = P.parse_ts(cut)
     X, y, grp, fe = [], [], [], []
