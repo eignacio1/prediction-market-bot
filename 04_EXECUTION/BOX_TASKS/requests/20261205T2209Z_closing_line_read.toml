@@ -1,0 +1,2 @@
+task = "closing_line_read"
+note = "W147.3: archive closing line for the earned leaf, coverage first"
