@@ -187,9 +187,11 @@ def test_window_and_caps():
     assert set(do.FAMILY_CAPS) == set(do.FAMILIES)
 
 
-def test_run_outside_window_does_nothing(capsys):
-    if do.in_window(do.now_utc()):
-        pytest.skip("inside the window right now")
+def test_run_outside_window_does_nothing(capsys, monkeypatch):
+    # SW-10 12-05 (GG-2055): pin the clock outside the window instead of skipping 09-15Z, which broke CI's skip ceiling
+    outside = datetime(2026, 12, 5, 3, 0, tzinfo=timezone.utc)
+    assert not do.in_window(outside)
+    monkeypatch.setattr(do, "now_utc", lambda: outside)
     assert do.main(["run", "--out", "/nonexistent-should-not-be-touched"]) == 0
     assert "outside" in capsys.readouterr().out
 

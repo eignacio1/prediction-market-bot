@@ -1604,3 +1604,8 @@
 | 2026-12-05T08:11:10Z | TBD | W145.5 markout collector memory peak cut. PURPOSE: PLUMBING (box memory floor >=250MB) |
 | 2026-12-05T08:12:19Z | B-142 | W145.2 EXECUTION E1/E3 PURPOSE: A/B reader by ab_arm + Look 3 cut so placement switch is clean after Look 2; moves E1/E3 readability |
 | 2026-12-05T08:17:14Z | W145.5 | MERGED: NO — branch `session/20261205T081056Z-w145-5-markout-mem` awaiting merge — W145.5: markout collector keeps only unprocessed fills/orders; fixture peak 266 -> 52 MB, markouts byte-identical; box not measured or deployed (commit `see PR`) |
+| 2026-12-05T08:25:54Z | GG-* | STANDING — gap burner bulk mode — FOR PLUMBING (OPEN gaps) — burn down the gap log |
+| 2026-12-05T08:41:03Z | GA-7..GA-9 | CLOSED — Gap burner closed 40 OPEN gaps (212 -> 172) by proof, bucketed all, registered GG-2053; no code changed. (commit `09bfbb9`) |
+| 2026-12-05T08:41:16Z | GA-7..GA-9 | CLOSED — merge confirmed, HEAD (74ea4d5) is ancestor of origin/main — Gap burner closed 40 gaps, OPEN 212 -> 172 |
+| 2026-12-05T08:52:24Z | W145.3 | CLOSED — merge confirmed, HEAD (ab5f4bd) is ancestor of origin/main — W145.3: NFL WR PAM records wired as logged split nflwr_mix_x_pd@team (H-DEPTH-PAM-WR-1) behind PM_NFL_PAM_WR_SPLITS OFF; PR #718 merged ab5f4bd; deploy_truth_read pending |
+| 2026-12-05T09:09:10Z | W145.3 | CLOSED — W145.3 NFL WR PAM records get a consumer: pre-registered split nflwr_mix_x_pd@team logged on team-total rows and on the passing-yards row behind PM_NFL_PAM_WR_SPLITS (OFF). (commit `see PR #718 head`) |

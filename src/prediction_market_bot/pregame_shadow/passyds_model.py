@@ -283,6 +283,9 @@ def model_fields(m: dict, now: datetime, root: Optional[Path] = None) -> dict:
         return {**_NULL, "model_status": "error:" + type(e).__name__ + ":" + str(e)[:120]}
     if os.environ.get("PM_PAM_NFL_LOG", "").lower() in ("1", "on", "true"):  # W133.3 logged field, default OFF; never touches model_p
         out = {**out, "pam_nfl": _pam_nfl_field(_RT, m, now)}
+    if os.environ.get("PM_NFL_PAM_WR_SPLITS", "").lower() in ("1", "on", "true"):  # W145.3 logged field, default OFF; never touches model_p
+        from prediction_market_bot.decision_trees import nfl_pam_wr_splits as npw
+        out = {**out, "pam_wr": npw.passyds_field(out.get("factor_inputs"), now)}
     return out
 
 

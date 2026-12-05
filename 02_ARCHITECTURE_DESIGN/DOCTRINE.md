@@ -100,6 +100,9 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
 - **Drift** (operator 2026-12-03: "Too much drift again - realign yourself pls"): the window's rule after error W81 is at most one
   PLUMBING block per wave unless a live arm is down (WINDOW_RULES 8). Two consecutive waves that move no pillar is drift, flagged
   unprompted (CLAUDE.md).
+- **The backlog is the conceptual roadmap** (operator 2026-12-05 00:18 PT: "I fear I'd be disappointed if they weren't already positioned in
+  some fashion within our backlog. I mean --- the backlog is our conceptual roadmap"). What a mature desk runs that the bot does not
+  (portfolio risk, capacity, edge decay, closing-line value, research throughput) is held there as tickets, not only in chat.
 - **Root cause, not symptoms** (operator 2026-12-02: "Why the fuck wasn't fix 1 implemented already? How many fucking blocks have we sent
   trying to fix the box"; error W79): a recurring box problem gets its root-cause fix into NOW with a burn-down measure, not another
   incident patch.

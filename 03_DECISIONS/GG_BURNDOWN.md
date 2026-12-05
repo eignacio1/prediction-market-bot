@@ -10,6 +10,10 @@ Purpose: PLUMBING, scored — OPEN gaps before → after, per tick. Procedure: `
 | 3 | 2026-10-16T02:00Z | log 185 → 185 exact-OPEN (no A/B yet; GG-156/158 queued as A-candidates pending read-only ssh) | 0 / 0 / 0 | 24 (10 severities filled + 14 bucketed) | branch session/20261016T000911Z-gap-agent |
 | 4 (GA-5 tick 1) | 2026-10-22T02:40Z | grep-exact OPEN 207 → 206 (GG-890 A; 6 other resolved-class entries retired, no OPEN change) | 1 / 0 / 0 | 9 (all 28 HIGH + CRITICAL carry an owner; 4 new HIGH bucketed; 3 box-read candidates tested) | session/20261022T021353Z-gap-agent |
 
+| 7 (GA-7 bulk) | 2026-12-05T08:50Z | grep-exact OPEN 212 -> 205 (7 closed, GG-2053 registered; retired to archive) | 2 / 4 B / 1 D / 0 C | all 205 bucketed (A/B/D need proof; C 15, O 19, L 75, W 96) | session/20261205T082536Z-gap-burner |
+| 8 (GA-8, W145 addendum) | 2026-12-05T09:20Z | grep-exact OPEN 205 -> 181 (24 closed: 7 D, 2 A, 14 B incl. 12 to B-187 and GG-266 to SW-10 D1 / DATA_SOURCES espn; 12 ids added to B-187 gg_ids) | 2 / 14 / 0 (+7 D) | buckets 3, 1 (partial), 4 (partial) | session/20261205T082536Z-gap-burner |
+| 9 (GA-9, W145 bucket 6) | 2026-12-05T10:00Z | grep-exact OPEN 181 -> 172 | 2 A / 3 accepted / 4 B-or-D | bucket 6 (9 of 106 closable on proof; rest L, W or operator) | session/20261205T082536Z-gap-burner |
+
 ## Ledger
 | GG | Sev | Class | Evidence / reason | Next owner | Tick |
 |---|---|---|---|---|---|
@@ -389,3 +393,242 @@ Closed GG-1462 (A). Checked, left open: GG-1581 (flock now on 6 box T3 lines, bu
 
 ### GA-6 tick 6 (2026-11-18): read-all-C pass
 Read all 151 C gaps individually. Closed GG-587, GG-596 (fix commits on box HEAD). Left open after check: GG-611 (box NBA player-points rows carry no EXP-040 sha c47cbac7 in the last 400KB), GG-348 (t4-mlb.timer still inactive on box; retire-or-rearm is a decision), GG-1230 (fix on box; no post-fix successful run visible in off-season). OPEN 264 -> 262.
+
+## GA-7 bulk bucket (2026-12-05, after closing 7: OPEN 213 -> 206 incl. new GG-2053)
+Method: script extracted every OPEN entry's paths / GG ids and checked existence at origin/main; then every entry was read (compact form) and classed by hand. A/B/D need a proof, so they are few. L/W are by entry text, not box probes; W (96) is a loose over-approximation (it lumps exploratory W89-W98 items with the running waves' D6/router work), so the window should re-route it. Counts: {'O': 19, 'L': 75, 'C': 15, 'W': 96}.
+
+Closed this tick:
+| GG | Sev | Class | Evidence |
+|---|---|---|---|
+| GG-1230 | HIGH | A | seed fix at workflow l.57 + test; cache chained 10-04 -> 10-28; last success 11-17 |
+| GG-165 | LOW | A | 0 OPEN entries UNSPECIFIED |
+| GG-243, GG-234 | LOW | B | folded into GG-256 |
+| GG-673 | MED | B | dup of GG-755 |
+| GG-2032 | LOW | B | dup of GG-2008 |
+| GG-610 | MED | D | premise gone, GG-620 |
+
+| GG | Sev | Age | Class | One-line evidence |
+|---|---|---|---|---|
+| GG-0004 | HIGH | 187d | O | G6 sample adequacy |
+| GG-0027 | LOW | 191d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0045 | LOW | 162d | O | live-depth sizing gate |
+| GG-0133 | LOW | 189d | C | add CHANGELOG entries since 2026-08-23 |
+| GG-0134 | MEDIUM | 136d | C | add limitations section to MC report |
+| GG-0137 | LOW | 136d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0151 | LOW | 143d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0158 | MEDIUM | 126d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0160 | MEDIUM | 128d | C | citation resolver (small script) |
+| GG-0162 | LOW | 151d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0164 | MEDIUM | 156d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0166 | CRITICAL | 125d | L | MLB ledger outcome re-derivation for 93 positions = live-ledger rewrite (never-list); 170 mitigation `_verify_official_date` is built, season over, closes with 166 |
+| GG-0167 | LOW | 120d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0170 | CRITICAL | 124d | L | MLB ledger outcome re-derivation for 93 positions = live-ledger rewrite (never-list); 170 mitigation `_verify_official_date` is built, season over, closes with 166 |
+| GG-0177 | LOW | 113d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0183 | LOW | 112d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0187 | LOW | 153d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0192 | MEDIUM | 190d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0196 | MEDIUM | 123d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0190 | HIGH | 125d | L | MLB ledger outcome re-derivation for 93 positions = live-ledger rewrite (never-list); 170 mitigation `_verify_official_date` is built, season over, closes with 166 |
+| GG-0206 | MEDIUM | 110d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0224 | MEDIUM | 99d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0487 | LOW | 59d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0748 | MEDIUM | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0749 | MEDIUM | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0750 | MEDIUM | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0752 | MEDIUM | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0754 | MEDIUM | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0755 | MEDIUM | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0756 | MEDIUM | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0758 | LOW | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0759 | LOW | d | C | fix 3 stale comments |
+| GG-0760 | LOW | 52d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0761 | LOW | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0762 | LOW | d | C | require tz-aware as_of in mlb_game_pregame_features |
+| GG-0763 | LOW | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0764 | LOW | d | C | try/except around assert_ledger_invariants load_json |
+| GG-0766 | LOW | 52d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0913 | MEDIUM | d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-0914 | MEDIUM | 52d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1000 | LOW | 45d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1001 | LOW | 44d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1260 | MEDIUM | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2013 | MEDIUM | 15d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-0256 | LOW | 151d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0257 | LOW | 89d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0261 | MEDIUM | 91d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0262 | LOW | 87d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0266 | LOW | 87d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0275 | MEDIUM | 85d | C | keep prior Last reviewed line on single-entry collapse |
+| GG-0279 | MEDIUM | 85d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0289 | LOW | 78d | O | classifier barrier |
+| GG-0298 | MEDIUM | 156d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0299 | LOW | 142d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0312 | HIGH | 141d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0326 | MEDIUM | 58d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0327 | LOW | 58d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0331 | LOW | 58d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0332 | MEDIUM | 64d | O | operator downloads fee PDF |
+| GG-0333 | HIGH | 64d | O | pre-registered D3 |
+| GG-0340 | MEDIUM | 64d | O | pre-registration template |
+| GG-0341 | LOW | 64d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0342 | LOW | 64d | O | operator OK on prune list A |
+| GG-0346 | MEDIUM | 155d | C | switch schedule validator date shape |
+| GG-0347 | MEDIUM | 63d | O | operator attribution 'probably' - not closable on probably |
+| GG-0348 | LOW | 154d | O | retire or reinstall t4-mlb.timer |
+| GG-0353 | MEDIUM | 58d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0355 | MEDIUM | 58d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0356 | LOW | 58d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0402 | LOW | 64d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0404 | MEDIUM | 58d | O | needs pre-registration |
+| GG-0405 | LOW | 63d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0408 | MEDIUM | 58d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0409 | LOW | 58d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0410 | LOW | 58d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0416 | MEDIUM | 58d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0418 | LOW | 58d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0421 | MEDIUM | 58d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0529 | MEDIUM | 58d | O | pre-registration edit |
+| GG-1750 | MEDIUM | 33d | O | look definition (pre-registration) |
+| GG-0564 | MEDIUM | 56d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0570 | LOW | 55d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0588 | LOW | 54d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0620 | MEDIUM | 348d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0621 | LOW | 53d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0670 | MEDIUM | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0671 | MEDIUM | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0674 | MEDIUM | 46d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0675 | MEDIUM | d | C | log failed demo_fill_policy audit write; retry cancel |
+| GG-0676 | LOW | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0677 | LOW | d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0690 | MEDIUM | 52d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0850 | LOW | 50d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0885 | LOW | 50d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0970 | MEDIUM | 135d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-0971 | MEDIUM | 46d | O | security posture (OQ-009) |
+| GG-0985 | MEDIUM | 46d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-0990 | MEDIUM | 45d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-1010 | HIGH | d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1011 | LOW | d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1012 | MEDIUM | d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1014 | MEDIUM | 52d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1030 | HIGH | 45d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1032 | LOW | d | C | tomllib guard / python3.11 note |
+| GG-1063 | LOW | d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1064 | LOW | 48d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1180 | LOW | d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1181 | LOW | d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1182 | LOW | d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1183 | LOW | d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1191 | MEDIUM | d | O | ADR-0076 qualification |
+| GG-1192 | LOW | d | O | ADR-0076 cap blank |
+| GG-1231 | MEDIUM | 41d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-1232 | MEDIUM | 46d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-1252 | MEDIUM | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1254 | MEDIUM | 126d | O | pre-registration |
+| GG-1280 | LOW | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1281 | LOW | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1282 | MEDIUM | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1283 | LOW | 46d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1284 | LOW | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1291 | LOW | 39d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-1331 | LOW | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1332 | MEDIUM | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1333 | LOW | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1334 | MEDIUM | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1300 | MEDIUM | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1301 | LOW | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1292 | MEDIUM | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1293 | MEDIUM | 39d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1340 | MEDIUM | 126d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1341 | MEDIUM | 38d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1451 | MEDIUM | d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1420 | MEDIUM | 38d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1390 | MEDIUM | 38d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1393 | MEDIUM | 38d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1394 | MEDIUM | 38d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1395 | LOW | 38d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1430 | LOW | 37d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1431 | LOW | 37d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1480 | LOW | 36d | C | add 12_EXPLORATORY/ to DOCS_ONLY_ROOTS in scripts/ops/vps_deploy.sh (PR) |
+| GG-1481 | MEDIUM | 54d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-1470 | MEDIUM | 36d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1471 | LOW | 36d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1472 | LOW | 36d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1520 | MEDIUM | 36d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1521 | MEDIUM | 36d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1522 | LOW | 36d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1580 | LOW | 32d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1600 | LOW | d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1690 | LOW | 31d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1720 | MEDIUM | 30d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1773 | MEDIUM | 30d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1774 | MEDIUM | 30d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1896 | LOW | 23d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1897 | MEDIUM | 23d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1930 | LOW | 23d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1931 | MEDIUM | 23d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1932 | LOW | 23d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1933 | MEDIUM | 22d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1940 | MEDIUM | 18d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1951 | MEDIUM | 18d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1952 | LOW | 18d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1936 | MEDIUM | 18d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1937 | MEDIUM | 18d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1938 | MEDIUM | 18d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1943 | MEDIUM | 18d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1957 | MEDIUM | 61d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1958 | LOW | 15d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-1959 | MEDIUM | 15d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2003 | MEDIUM | 14d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2004 | MEDIUM | 14d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2005 | LOW | 14d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2006 | MEDIUM | 11d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2008 | LOW | 18d | O | demo caps derivation (needs pre-reg'd value) |
+| GG-2010 | MEDIUM | 10d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2011 | LOW | 10d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2012 | LOW | 10d | C | add read-only props_c2_read box task (PR) |
+| GG-2014 | HIGH | 9d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2016 | LOW | 7d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2018 | MEDIUM | 6d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2019 | LOW | 6d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2020 | LOW | 6d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2022 | LOW | 5d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2023 | LOW | 5d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2024 | LOW | 5d | C | swap d6_trace_read to join_fills_for |
+| GG-2026 | LOW | 5d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2027 | watch | 3d | O | venue concentration, operator (strategic) |
+| GG-2029 | LOW | 2d | C | sort set/dict iteration in evidence weekly |
+| GG-2030 | MEDIUM | 2d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2034 | LOW | 1d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+| GG-2037 | MEDIUM | 1d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2038 | LOW | 1d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2039 | MEDIUM | 1d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2040 | MEDIUM | 3d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2046 | HIGH | 1d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2047 | LOW | 1d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2048 | MEDIUM | 38d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2044 | MEDIUM | 25d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2045 | LOW | 1d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2049 | HIGH | 1d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2050 | MEDIUM | 1d | W | owned by the running waves (router / D6 / NBA-NHL-NFL depth / box ops) or an exploratory frozen-evidence item |
+| GG-2051 | MEDIUM | 1d | C | add POT_OF_GOLD branch + test in LeafMap.decide |
+| GG-2052 | MEDIUM | 24d | O | window pass on OPERATOR_DIRECTIVES |
+| GG-2053 | LOW | 38d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+
+## Operator lines (GA-8, 2026-12-05) — never decided; one recommendation each
+- GG-312 (HIGH): backfill the ~36 missing APPROVALS_REGISTER rows. Rec: window pass at next wave close; rows cite the ADR's own accept date, no new approvals invented.
+- GG-333 (HIGH): EXP-035 candle numbers VOID. Rec: leave the verdict standing; pre-register D3 on a fresh family only if candle history is wanted again.
+- GG-340: pre-registration template lacks a lookback / no-data rule. Rec: add one line to the template (it changes pre-reg form, so your OK).
+- GG-1470, GG-1520, GG-1600: frozen ride evidence not reproduced on the full archive; repro exceeds the 900 s box limit. Rec: chunked, resumable repro over several box tasks; no change to frozen artifacts.
+- GG-1472: frozen_settle_fetch writes a gitignored cache. Rec: relabel "read-only except cache" in the task text.
+- GG-1521: EXP-045 pinned schedules parquet is on neither box nor Mac. Rec: re-pull from nflverse (free) and pin its sha in the pre-reg addendum.
+- GG-1773: live.run() loads history before checking pending events (frozen runner). Rec: leave frozen; fix in the successor runner.
+- GG-1937: Kalshi candles unparsed as a prior. Rec: parse after the 12-08 Look 2; wave-owned.
+- GG-1943: rest_inside cancelled at 60 s on arm path vs never-cancelled control. Rec: keep ON; log arm orders at rest_inside before any table names it.
+- GG-2010, GG-2022: leaf-map v1 is frozen and lacks live leaves. Rec: forward-map candidate (Wave 145 quant/leaf_map_forward.py), no edit to frozen v1.
+- GG-756: NFL engine interface not sport-agnostic. Rec: do it when NHL/NBA engines are consolidated (D4), not before.
+- GG-327: EXP-032 clock gate mis-sized for partial-game families. Rec: new pre-registration for those families, frozen gate untouched.
+- GG-850: unclassified write sites. Rec: sweep after GG-748 lands under B-187.
+- GG-289: classifier blocks session-end.md edits. Rec: stay blocked; run close-out steps by hand.
+- GG-1192: 500 per-event cap has stale depth rationale. Rec: leave blank per ADR-0076 s4 until G6 re-derivation.
+- GG-347: operator attribution is "probably" (home connection). Rec: say yes, once, and it closes.

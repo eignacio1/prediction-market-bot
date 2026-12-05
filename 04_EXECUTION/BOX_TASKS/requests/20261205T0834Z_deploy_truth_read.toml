@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W145.4 post-merge (#716): box HEAD must contain the leaf_map_forward_read merge"
