@@ -70,6 +70,7 @@ _src = Path(__file__).parent.parent / "src"
 if str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
 from prediction_market_bot.pregame_shadow.settled_schema import settled_y as _settled_y  # noqa: E402
+from prediction_market_bot.decision_trees.candidate_arm import own_arm  # noqa: E402
 try:
     from prediction_market_bot.logic_epoch import CURRENT_LOGIC_EPOCH  # T-321
 except Exception:
@@ -524,7 +525,7 @@ def _candidate_tally(r: dict, acc: dict) -> None:
     for name, rec in c.items():
         if not isinstance(rec, dict):
             continue
-        ca = str(rec.get("arm") or "").upper() or None
+        ca = str(own_arm(rec) or "").upper() or None  # W147.2: the candidate's own arm (map_arm), not the post-split arm
         x = acc.setdefault((sp, str(name)), {"rows": 0, "same": 0, "errors": 0, "diffs": []})
         x["rows"] += 1
         if ca == "ERROR":

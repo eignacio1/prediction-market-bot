@@ -9,6 +9,7 @@ exp_output/PREGAME_SHADOW); where that is unavailable the move bin is "na" and m
 from __future__ import annotations
 
 import os
+from dataclasses import replace
 import re
 from functools import lru_cache
 from typing import Optional
@@ -142,6 +143,9 @@ CANDIDATES = {"router_v2": ("v2", None, False), "nba_depth": ("v1+nba_depth", ("
               "leaf_challenger_w141": ("challenger_w141", None, False)}
 
 
+_OWN_OVERRIDE = ("nba_depth", "nba_props")  # W147.2: candidates whose depth / prop override is their own arm
+
+
 @lru_cache(maxsize=None)
 def _cand_ev(version: str, depth_on: bool):
     import hashlib
@@ -185,6 +189,20 @@ def candidate_fields(row: dict, series: str, prev_mid: Optional[float], filters:
             d = r.leaf
             rec.update(arm=d.arm if d else r.tree, branch=r.tree, side=r.side, leaf_id=d.leaf_id if d else None,
                        reason=";".join(map(str, r.reasons))[:160])
+            # W147.2 (GG-2057): `arm` above is post-override and stays for old readers. map_arm is the candidate's OWN arm: the map's
+            # arm with no override (nba_depth / nba_props keep their own depth / prop override, the live filter split is stripped).
+            # Logging only: v1's block and every order are unaffected.
+            if name in _OWN_OVERRIDE:
+                r_own = route(replace(s, filters=None), ev)  # same map, same depth / prop input, live filter split off
+                map_arm = r_own.leaf.arm if r_own.leaf else r_own.tree
+                map_side = r_own.side
+            else:
+                map_arm = r.arm_map if d else r.tree
+                map_side = r.side_map if d else r.side
+            if name == "leaf_challenger_w141" and d is None:
+                map_arm, map_side = "NO_BET", None
+            rec.update(map_arm=map_arm, map_side=map_side, filter_split_overrode=bool(r.filter_overrode),
+                       arm_after_filter=r.arm_after_filter, arm_after_depth=r.arm_after_depth)
             if name == "leaf_challenger_w141" and d is None:
                 # W141.2: a row with no band skips the leaf map and the router falls to the legacy ride/fade/pot tables (box read
                 # 12-04: 9 NHL rows logged RIDE from a map with no armed leaf). The challenger's arm is the MAP's arm only: no leaf, no bet.

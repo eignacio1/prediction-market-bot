@@ -78,6 +78,7 @@ TASKS: dict[str, str] = {
     "leaf_key_fav_read": f"systemd-run --scope -q -p MemoryMax=120M -p MemorySwapMax=0 env {PY} scripts/leaf_key_fav_read.py",  # W146.6, read-only apart from exp_output/LEAF_KEY_FAV/result.json: favoured-side leaf key, pre-cut look-back + LEAF-KEY-FAV-FWD counts (first looks only at judged n); peak RSS printed
     "leaf_map_v2_forward_read": f"{PY} scripts/leaf_map_v2_forward_read.py",  # W146.2, read-only (writes only exp_output/LEAF_MAP_V2_FWD/result.json): LEAF-MAP-V2-FWD scorer, arm table + T-A / T-E (counts below n, first looks at n; output bounded)
     "d6_read": f"{PY} scripts/d6_read.py",  # W114.2 B-090, read-only: D6 counted against the box's real logs
+    "map_arm_contamination_read": f"{PY} scripts/map_arm_contamination_read.py",  # W147.2, read-only, writes nothing: candidate rows whose logged arm differs from the frozen map arm, per candidate
     "candidate_arms_read": f"{PY} scripts/candidate_arms_read.py",  # W120.2, read-only: shadow rows carrying candidate-map arms, per sport
     "d6_trace_read": f"{PY} scripts/d6_trace_read.py",  # W115.3 B-091, read-only: one game per sport through the seven layers
     # SW-9 2026-11-18: the last healthcheck run's FAIL / WARN lines (read-only). A RED budget refused an approved install (Hard

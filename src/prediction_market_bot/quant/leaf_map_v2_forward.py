@@ -27,6 +27,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from typing import Dict, Iterable, List, Optional, Tuple
 
+from prediction_market_bot.decision_trees.candidate_arm import is_legacy, own_arm, split_overrode
 from prediction_market_bot.quant import retro_route as rr
 from prediction_market_bot.quant.leaf_map_forward import routed_leaves
 from prediction_market_bot.timeparse import parse_ts
@@ -125,8 +126,15 @@ def slim(row: dict, skipped: Optional[Dict[str, int]] = None, chal_arms: Optiona
         if ch[0] not in chal_arms:
             sk["challenger_leaf_not_in_frozen_map"] = sk.get("challenger_leaf_not_in_frozen_map", 0) + 1
             return None
-        if chal_arms[ch[0]] != ch[1]:
-            sk["logged_arm_differs_from_map_arm_split_override"] = sk.get("logged_arm_differs_from_map_arm_split_override", 0) + 1
+        rec = row["router_candidates"][CAND]
+        if is_legacy(rec):
+            if chal_arms[ch[0]] != ch[1]:
+                sk["logged_arm_differs_from_map_arm_split_override"] = sk.get("logged_arm_differs_from_map_arm_split_override", 0) + 1
+        else:  # W147.2: the row logged the map's own arm; it must equal the frozen artifact's, and a split override is its own count
+            if own_arm(rec) != chal_arms[ch[0]]:
+                sk["logged_map_arm_differs_from_frozen_artifact"] = sk.get("logged_map_arm_differs_from_frozen_artifact", 0) + 1
+            if split_overrode(rec):
+                sk["split_override_logged_arm_ignored"] = sk.get("split_override_logged_arm_ignored", 0) + 1
         ch = (ch[0], chal_arms[ch[0]])
     out = Row(**{k: _in(row.get(k)) for k in KEEP})
     out.cl, out.ca = _in(ch[0]), _in(ch[1])

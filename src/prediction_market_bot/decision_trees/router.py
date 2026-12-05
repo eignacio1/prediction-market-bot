@@ -94,6 +94,12 @@ class Route:
     arm_pre_split: Optional[str] = None  # the market-state leaf's own arm before a kept split replaced it
     depth_split: Optional[dict] = None  # W119.2: the depth-split lookup when the switch is on and the row carried depth leaves
     prop_split: Optional[dict] = None  # W121.2: the prop-split lookup when a candidate supplied PropSplits and the row carried prop leaves
+    # W147.2 (GG-2057), logging only: the arm at each stage, so a reader can tell the map's own arm from an override. Nothing reads these to route or order.
+    arm_map: Optional[str] = None  # the leaf map's own arm, before any filter / depth / prop override
+    side_map: Optional[str] = None
+    arm_after_filter: Optional[str] = None  # after the live filter_splits.json KEPT split (== arm_map when none applied)
+    arm_after_depth: Optional[str] = None  # after the depth split
+    filter_overrode: bool = False  # True when the live filter split replaced the arm
 
 
 def book_classes(s: Situation) -> tuple:
@@ -175,7 +181,9 @@ def _route_leaf(s: Situation, ev: Evidence) -> Route:
     row = lm.LeafMap.row_for(s.sport, s.market_type or "", s.band, s.mid, s.prev_mid,
                              ticker=s.ticker, yes_bid=s.yes_bid, yes_ask=s.yes_ask)
     d = ev.leaf_map.decide(row, s.model_p)
+    arm_map, side_map = d.arm, d.side
     split, pre = None, None
+    filter_overrode = False
     if s.filters:  # W112.1: leaf = market-state leaf x filter condition; only KEPT (tested per leaf) splits change the arm
         fs = ev.filter_splits if ev.filter_splits is not None else lm.default_splits()
         split = fs.lookup(s.sport.upper(), s.family, dict(s.filters))
@@ -183,6 +191,8 @@ def _route_leaf(s: Situation, ev: Evidence) -> Route:
             pre = d.arm
             d = ev.leaf_map.decide(row, s.model_p, arm_override=split["arm"])
             d = replace(d, reason=f"split_arm:{split['arm']};{d.reason}")
+            filter_overrode = True
+    arm_after_filter = d.arm
     dsplit = None
     if s.depth and (ev.depth_on if ev.depth_on is not None else lm.depth_enabled()):  # W119.2: depth splits (EXP-NBADEPTH-001), switch-gated; v1 path above is untouched when off
         dsplit = lm.default_depth_splits().lookup(s.market_type or "", s.band or "", dict(s.depth))
@@ -194,6 +204,7 @@ def _route_leaf(s: Situation, ev: Evidence) -> Route:
             d = replace(d, reason=f"depth_arm:{dsplit['arm']};{d.reason}")
         elif dsplit["arm"] and prior and prior != dsplit["arm"]:
             dsplit = {**dsplit, "conflict": True}  # depth and the live split disagree: nothing changes
+    arm_after_depth = d.arm
     psplit = None
     if s.props and ev.prop_splits is not None:  # W121.2: prop splits (EXP-NBAPROPS-001); only a candidate sets ev.prop_splits
         psplit = ev.prop_splits.lookup(d.leaf_id, dict(s.props))
@@ -206,8 +217,8 @@ def _route_leaf(s: Situation, ev: Evidence) -> Route:
         elif psplit["arm"] and prior and prior != psplit["arm"]:
             psplit = {**psplit, "conflict": True}
     if d.arm == "NO_BET":
-        return Route(NO_BET, None, (d.reason,), leaf=d, split=split, arm_pre_split=pre, depth_split=dsplit, prop_split=psplit)
-    return Route(lm.ARM_TREE[d.arm], d.side, (d.reason,), leaf=d, split=split, arm_pre_split=pre, depth_split=dsplit, prop_split=psplit)
+        return Route(NO_BET, None, (d.reason,), leaf=d, split=split, arm_pre_split=pre, depth_split=dsplit, prop_split=psplit, arm_map=arm_map, side_map=side_map, arm_after_filter=arm_after_filter, arm_after_depth=arm_after_depth, filter_overrode=filter_overrode)
+    return Route(lm.ARM_TREE[d.arm], d.side, (d.reason,), leaf=d, split=split, arm_pre_split=pre, depth_split=dsplit, prop_split=psplit, arm_map=arm_map, side_map=side_map, arm_after_filter=arm_after_filter, arm_after_depth=arm_after_depth, filter_overrode=filter_overrode)
 
 
 def route(s: Situation, ev: Evidence) -> Route:
