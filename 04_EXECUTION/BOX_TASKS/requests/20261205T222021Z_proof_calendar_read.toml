@@ -1,0 +1,2 @@
+task = "proof_calendar_read"
+note = "SW-10: fresh PROOF_CALENDAR so THRU is not stale (W147.3 left it)"
