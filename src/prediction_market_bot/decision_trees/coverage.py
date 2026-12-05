@@ -236,7 +236,7 @@ def layer5_net(leaves: List[dict]) -> dict:
 
 def d6_layers(leaf_map_doc: Optional[dict] = None, rows: Optional[List[dict]] = None, splits_doc: Optional[dict] = None,
               filter_sports: Optional[set] = None, orders=None, fills_for=None, box_evidence: Optional[dict] = None,
-              props_orders=None) -> List[dict]:
+              props_orders=None, profit_bands_doc: Optional[dict] = None) -> List[dict]:
     """W111.3 Part C -- D6: for every registered cell, which of the seven layers are present AND evidenced.
     Evidence only, no credit for intent: layer 1 = the cell's leaves carry a logged model p (a MODEL_FADE fit entry);
     2 = the cell has leaves split on market state, or (W143.1) its props arm orders logged a market price; 3 = factor filters reach the router as per-row splits (W112.1: the sport's
@@ -246,9 +246,17 @@ def d6_layers(leaf_map_doc: Optional[dict] = None, rows: Optional[List[dict]] = 
     In-play bands score 0 layers by construction (router returns NO_BET).
     W117.3: with ``box_evidence`` (ledger_evidence of the host's shadow rows) layer 1 is ALSO present when the cell's rows carry a logged
     model p, and layer 3 is the approved STUMP rule (splits tested on box rows and logged with verdicts, kept or not) read from the rows,
-    not from the split file (GG-1951). Each cell then reports ``l3_kept`` (a kept split on box rows) beside it. Without it: the old rules."""
+    not from the split file (GG-1951). Each cell then reports ``l3_kept`` (a kept split on box rows) beside it. Without it: the old rules.
+    W145.1: with ``profit_bands_doc`` (the result file of scripts/profit_bands_read.py) each cell also carries ``l5_band`` (loose / middle /
+    strict flags of its leaves, theoretical basis) and ``wired_by_band``: whether its other six layers are present AND layer 5 reaches that
+    band. ``wired`` and ``layers`` are unchanged (the W142.5 point-estimate rule stays the old count, shown beside the range for one wave).
+    The module is imported only here, only when a doc is given."""
     import json
     import os
+    band_of = {}
+    if profit_bands_doc is not None:
+        from prediction_market_bot.decision_trees.evidence import profit_bands as _pb
+        band_of = _pb.cell_flags(profit_bands_doc)
     if leaf_map_doc is None:
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "leaf_map.json")) as fh:
             leaf_map_doc = json.load(fh)
@@ -283,8 +291,13 @@ def d6_layers(leaf_map_doc: Optional[dict] = None, rows: Optional[List[dict]] = 
             (r["market_type"], r["band"]) in l6_cells,
             (r["market_type"], r["band"]) in l7_cells,
         ]
+        flags = band_of.get((r["market_type"], r["band"]))
+        others = all(h for i, h in enumerate(have) if i != 4)
+        extra = {} if profit_bands_doc is None else {
+            "l5_band": flags or {"loose": False, "middle": False, "strict": False, "highest": None},
+            "wired_by_band": {b: bool(others and flags and flags.get(b)) for b in ("loose", "middle", "strict")}}
         out.append({"market_type": r["market_type"], "band": r["band"], "sport": r["sport"], "layers": have,
-                    "n_layers": sum(have), "wired": all(have),
+                    "n_layers": sum(have), "wired": all(have), **extra,
                     "l5": l5, "l2_props": (r["market_type"], r["band"]) in l2_props, "l4_stump": stump is not None, "stump_arm": stump["arm"] if stump else None,
                     "l3_kept": bool(ev.get("kept")) if box_evidence is not None else l3_file})
     return out
@@ -316,9 +329,16 @@ def d6_summary(cells: List[dict]) -> dict:
         d["l5_profitable"] += bool(l5.get("profitable"))
         for i, h in enumerate(c["layers"]):
             d["per_layer"][i] += h
-    return {"wired": sum(d["wired"] for d in sports.values()), "registered": len(cells), "by_sport": sports,
-            "layer5_basis": L5_BASIS,
-            "layer5_cells": {k: sum(d["l5_" + k] for d in sports.values()) for k in ("games", "scored", "profitable")}}
+    out = {"wired": sum(d["wired"] for d in sports.values()), "registered": len(cells), "by_sport": sports,
+           "layer5_basis": L5_BASIS,
+           "layer5_cells": {k: sum(d["l5_" + k] for d in sports.values()) for k in ("games", "scored", "profitable")}}
+    if any("l5_band" in c for c in cells):
+        # W145.1: D6 as a RANGE (SW-10 D10). layer5_bands = cells whose leaves reach each band; wired_range = cells wired end to end at each
+        # band; wired_point_estimate_old = the W142.5 count, kept beside the range for one wave.
+        out["layer5_bands"] = {b: sum(bool((c.get("l5_band") or {}).get(b)) for c in cells) for b in ("loose", "middle", "strict")}
+        out["wired_range"] = {b: sum(bool((c.get("wired_by_band") or {}).get(b)) for c in cells) for b in ("strict", "middle", "loose")}
+        out["wired_point_estimate_old"] = out["wired"]
+    return out
 
 
 if __name__ == "__main__":  # pragma: no cover
