@@ -9,6 +9,11 @@ One pass per invocation (cron runs it every 2 minutes in the game window; it exi
   tagged copy (band "T5"), to <MARKET_TYPE>_T5.jsonl. The ARITH file is written first and exactly as before; the copy is append-only
   and never touches it. Same price, same quote, same pass: T5 is a judged slice, not a second model.
 
+  W146.3 (EXP-NHLINPLAY-003): with PM_NHL_INPLAY_FLOW on (pre-committed, OFF), each priced row ALSO yields a T4NHL-FLOW row (the mid's move
+  over the last 10 min beyond ARITH's own price change, shrunk, capped; c3_forecasting/nhl_inplay_flow.py) in <MARKET_TYPE>_T4NHL-FLOW.jsonl.
+  No lookback sample = no FLOW row (never an identity copy). The ARITH and T5 files are written first and are untouched by it. Its
+  lookback history is its own bounded state file (_flow_history.json), never a ledger read.
+
 OFF unless PM_NHL_INPLAY is 1/on/true. No orders, kelly 0, no kelly import. DATA RULE: NHL data is fetched, never used to
 train a model (Content-Signal ai-train=no).
 
@@ -33,6 +38,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from prediction_market_bot.c1_signal_ingestion import nhl_ingest as ni  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion import nhl_live as nl  # noqa: E402
 from prediction_market_bot.c3_forecasting import nhl_inplay as ip  # noqa: E402
+from prediction_market_bot.c3_forecasting import nhl_inplay_flow as nf  # noqa: E402
 from prediction_market_bot.c3_forecasting.nhl_pregame import MARKET_TYPE, parse_ticker  # noqa: E402
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
@@ -127,9 +133,22 @@ def load_prev(root: Path) -> dict:
         return {}
 
 
+def flow_rows(rows: list[dict], history: dict, now_ts: float, skip) -> list[dict]:
+    """W146.3: the T4NHL-FLOW rows for this pass's ARITH rows. A row with no usable lookback sample yields none (counted, not faked)."""
+    out = []
+    for r in rows:
+        fp = nf.flow_price(r["p_yes"], r["mid"], history.get(r["market_ticker"], []), now_ts)
+        if fp is None:
+            skip("flow_no_history")
+            continue
+        out.append({**r, "band": nf.BAND, "mode": "flow", "experiment": nf.EXPERIMENT, **fp})
+    return out
+
+
 def run_pass(root: Path, now: datetime, fcst: Any, th_nhl: ni.Throttle, th_k: ni.Throttle, opener_nhl=None,
-             opener_k=None, run_id: Optional[str] = None) -> dict:
+             opener_k=None, run_id: Optional[str] = None, flow: Optional[bool] = None) -> dict:
     run_id = run_id or f"INPLAY-{now:%Y%m%dT%H%M}-{uuid.uuid4().hex[:4]}"
+    flow = nf.enabled(os.environ) if flow is None else flow
     live = nl.list_live_game_ids(th_nhl, opener=opener_nhl)
     summary: dict = {"run_id": run_id, "ts_utc": now.isoformat(), "live_games": len(live), "rows": 0, "skips": {}}
 
@@ -191,6 +210,13 @@ def run_pass(root: Path, now: datetime, fcst: Any, th_nhl: ni.Throttle, th_k: ni
                 rows.append(row)
         summary["rows"] = append_rows(rows, root)
         summary["t5_rows"] = append_rows([t5_row(r) for r in rows if in_t5_window(r)], root)   # W143.3: after ARITH, own files
+        if flow:   # W146.3: after ARITH and T5, own files, own bounded state; nothing above is read or changed by it
+            now_ts = now.timestamp()
+            hist = nf.prune(nf.load_history(root), now_ts)
+            summary["flow_rows"] = append_rows(flow_rows(rows, hist, now_ts, skip), root)
+            for r in rows:
+                nf.record(hist, r["market_ticker"], now_ts, r["mid"], r["p_yes"])
+            summary["flow_hist_tickers"], summary["flow_hist_bytes"] = len(hist), nf.save_history(root, hist)
         if summary["rows"]:
             last_row_dt = now
         new_state["_last_row_utc"] = last_row_dt.isoformat() if last_row_dt else None
