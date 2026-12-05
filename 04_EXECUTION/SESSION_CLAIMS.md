@@ -1631,3 +1631,4 @@
 | 2026-12-05T17:47:24Z | W146.5 | CLOSED — merge confirmed, HEAD (86a456c) is ancestor of origin/main — NBA second settlement source: fallback OFF, cross-check 0 disagreements on 1,500/33,337, finals-lag alarm; merged #727 #730 |
 | 2026-12-05T21:31:19Z | GG burn | W147.5 — gap burn -57 — PURPOSE: PLUMBING, OPEN gaps 177->under 120 |
 | 2026-12-05T21:32:13Z | W147.1 | W147.1 D6 NBA props layers 3-5 connector. PURPOSE: D6 NBA per-layer counts (props credit) |
+| 2026-12-05T21:37:19Z | W147.2 | MERGED: NO — PR #736 draft — W147.2: candidate blocks log map_arm; readers score own arm (GG-2057). PURPOSE: PROOF |
