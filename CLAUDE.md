@@ -28,18 +28,18 @@ Generated 2026-12-05 by `scripts/claude_md_now.py --write` from the code at that
   - NHL: 15 shadow · 6 not built
 - Not shadow, not unbuilt: mlb_player_prop_hits / T4M-ARITH - blocked; mlb_player_prop_hits / T4M-FLOW - blocked; mlb_player_prop_hits / T4M-PROJ - active; nba_player_points / T4 - dark.
 - Kelly (execution_bands.py): 0.0 on T1, T2, T3, T4-CORR, T4-EXIT, T4M-PROJ, T4NFL-ARITH, T4NFL-FLOW, T4NHL-ARITH, T4NHL-FLOW. Non-zero on a band with an ACTIVE cell: none. Provisional non-zero values on 12 bands with no ACTIVE cell; no real capital anywhere (Hard Rule 2).
-- Open governance gaps: 175 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
+- Open governance gaps: 177 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
-**Window-maintained (as of 2026-12-05 02:15 PT, SW-10; RED in the session scan after 7 days):**
+**Window-maintained (as of 2026-12-05 10:10 PT, SW-10; RED in the session scan after 7 days):**
 - **In season:** NFL, NBA, NHL — game families as SHADOW arms logging every forecast, plus the ADR-0072 demo forward test with arm
   orders from the router (flat demo stakes, real fills, `kelly_fraction` 0). NBA player props log as 12 shadow cells (points, rebounds, assists, threes x T1-T3). **MLB is idle**
   until the 2027 season; its 2026 rows are the look-back corpus.
-- **Last wave closed:** 145 (2026-12-05, SW-10). First forward verdicts (LEAF-MAP-FWD): 1 leaf earned its arm, L|NFL|NFL_SPREAD|T3|4|down
-  RIDE +7.5c [+4.5, +10.4] (taker, paper), 111 routed (parked for R&D). Profit bands live (D8 / D10): 0 cells on the regression basis, 2
-  loose on realised fills. NFL WR PAM split, placement A/B reader, markout fix (OFF / deployed). Gaps 212 -> 173. Markout collector idle
-  since 11-19 (retire = operator). Mac root checkout stale (GG-2054). Wave 146 (4): earned leaf watch + capacity + qualification draft,
-  LEAF-MAP-V2-FWD scorer + pot of gold reachable, NHL FLOW + honest B1, markout retire + lost-block guard. Rules: `04_EXECUTION/WINDOW_RULES.md`.
+- **Last wave closed:** 146 (2026-12-05, SW-10). Earned leaf L|NFL|NFL_SPREAD|T3|4|down (= favourite firmed) has a decay watch
+  (first data after 12-10), capacity $4k-$7k a week careful, qualification PREREG DRAFT for Earl. LEAF-MAP-V2-FWD scorer live (0 of 442 at
+  n); pot of gold reachable from a leaf map. Honest B1 (B1H): 63 writing of 77 counted. NBA second settlement source (Kalshi result, 0
+  disagreements; fallback OFF). Markout retire task built (Earl, after 12-08). Wave 147 (5): props layers 3-5, candidate map_arm (GG-2057),
+  archive CLV + throughput, props layer 6, gap burn. Rules: `04_EXECUTION/WINDOW_RULES.md`.
 - **Muse** (outside archive agent): reachable by Earl's message on Mondays only; the window watches it with `scripts/muse_check.py`
   (nightly in the window session) and `04_EXECUTION/MUSE_MONDAY_CHECKLIST.md` before every Monday message (W65, W66).
   **Dark until 2026-12-07 20:52 PT** (weekly usage spent 12-01); budget plan in `04_EXECUTION/MUSE_MONDAY_2026-12-07_DRAFT.md` (W78).
