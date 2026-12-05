@@ -1,10 +1,10 @@
-# W147.2 handoff — candidate `map_arm` logging (GG-2057) — PR #736 (draft)
+# W147.2 handoff — candidate `map_arm` logging (GG-2057) — PR #736 (MERGED 2026-12-05)
 <!-- session-meta
 task_id: W147.2
 tier: STANDARD
 timestamp: 2026-12-05T22:10:00Z
 commit: 0410fdf
-one_line_summary: W147.2: candidate blocks log map_arm (the map's own arm); readers score it; PR #736 draft, unmerged, counts need a box read
+one_line_summary: W147.2: candidate blocks log map_arm (the map's own arm); readers score it; merged PR #736; per-candidate counts still need a box read
 gg_touched: GG-2057 (fix in PR #736, not resolved until merged)
 adr_touched: none
 plan_deliverable_moved: no
@@ -34,7 +34,7 @@ No shadow ledgers on this Mac. The only count in hand is GG-2057's: challenger 9
 Scorer exclusions to apply (no frozen PREREG edited; window logs any deviation in DECISION_LOG): for every candidate score legacy rows (no `map_arm`) only through the frozen artifact by leaf id, or exclude legacy rows whose logged arm != artifact arm; score new rows on `map_arm`. For nba_props the PREREG's order eligibility (`prop_split_applied`) is unaffected. I did not re-read each candidate's PREREG line by line.
 
 ## Not verified
-- Not merged: the branch has no CI checks; local run: 666 related tests pass, 2 collection errors (`tomllib` missing on this Mac's Python 3.9, same on main).
-- `deploy_truth_read` not run (needs merge + box).
+- Merged on local tests only (no CI on the branch); local run: 666 related tests pass, 2 collection errors (`tomllib` missing on this Mac's Python 3.9, same on main).
+- `deploy_truth_read` not run (needs the box); `map_arm_contamination_read` not yet run on the box.
 - Dashboard JS/body not exercised; only the Python reader.
 - Old branch `w120-2-candidate-arms` (local checkout) is far behind main; worked in a worktree off origin/main.
