@@ -29,7 +29,7 @@ One split, `nflwr_mix_x_pd@team`, 12 scored leaves `<offence>|<pass defence>` + 
 
 ## What changed
 - `decision_trees/nfl_pam_wr_splits.py` (pure-Python reader, no pandas), `nfl_pam_wr_build.py` (pandas / pyarrow builder, lazy imports), `filter_supply.py` (`_with_nfl_pam_wr`, `nflwr_` prefix in `candidate_leaves`), `passyds_model.py` (`pam_wr` field under the flag), `scripts/passyds_prekickoff_snapshot.py` (`load_logging_switches()` + state refresh under the flag; cron file not edited).
-- ASSET_REGISTRY consumer + orphan allowlist shrunk, seat N27, RUNTIME_REGISTRY `writes`, look-back script and counts, decision log, window error W88.
+- ASSET_REGISTRY consumer + orphan allowlist shrunk, seat N27, RUNTIME_REGISTRY `writes`, look-back script and counts, decision log, window error W90.
 - Tests: `tests/test_w145_3_nfl_pam_wr_splits.py`, 37 tests.
 
 ## Evidence
@@ -43,7 +43,7 @@ One split, `nflwr_mix_x_pd@team`, 12 scored leaves `<offence>|<pass defence>` + 
 - No outcome, price or net was joined anywhere; nothing here says whether the split earns an arm.
 - Depth-chart WR1-3 is the receiver set: a late scratch or an in-season trade after the last snapshot is not seen. The `pam_wr.depth_dt` field is the first snapshot of the current lineup span, not the latest snapshot. 2025 look-back has 96 unknowns because the compact state holds only 2025-26 defence games.
 - The suite: see the PR; local Python is 3.9 and `tests/test_silent_arms_coverage.py` cannot import `tomllib` here (pre-existing, CI runs 3.11).
-- Process: ran `git stash` and `git checkout origin/main -- .` once in my own worktree (WINDOW_ERROR_LOG W88); nothing lost.
+- Process: ran `git stash` and `git checkout origin/main -- .` once in my own worktree (WINDOW_ERROR_LOG W90); nothing lost.
 
 ## ONE THING PENDING
 Operator: switch `PM_NFL_PAM_WR_SPLITS` on (and `PM_FILTER_LEAVES`)? Forward rows count only after that. No real capital; Kelly 0 untouched.
