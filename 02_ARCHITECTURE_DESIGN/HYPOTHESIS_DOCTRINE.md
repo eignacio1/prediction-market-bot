@@ -1,6 +1,6 @@
 # Hypothesis Doctrine — how this project asks questions, and every question it has asked
 
-**Last reviewed:** 2026-12-04 (W142.6: H-INPLAY-NFL-2 row; earlier W138.3: EXP-POTEVID-001 row in II.5; earlier W135.1: §II.9 edge map folded in; earlier W129.5: §II.8 historical backfill, registry check; W129.3: EXP-MLBENGINE-SPLIT-2027 registry row; earlier W124.1: Part II Consequence cells carry judgeable dates from the power ledger). **Binding with:** DOCTRINE.md (wins any disagreement), ADR-0077 (multi-arm routing).
+**Last reviewed:** 2026-12-05 (W146.3: EXP-NHLINPLAY-003 row; earlier W142.6: H-INPLAY-NFL-2 row; earlier W138.3: EXP-POTEVID-001 row in II.5; earlier W135.1: §II.9 edge map folded in; earlier W129.5: §II.8 historical backfill, registry check; W129.3: EXP-MLBENGINE-SPLIT-2027 registry row; earlier W124.1: Part II Consequence cells carry judgeable dates from the power ledger). **Binding with:** DOCTRINE.md (wins any disagreement), ADR-0077 (multi-arm routing).
 **Operator, 2026-11-20 10:10 PT:** "a scaffolding matrix or a dissertation eliciting the protocols and procedures / operations / testing /
 parameters etc etc that you'd like to have FOUNDATIONALLY (we can't bottleneck it by being too specific yet - needs to have enough
 dynamism to conceptually grow) ... let's get a Hypothesis Doctrine doc where we have all hypotheses (including ones parked for R&D)
