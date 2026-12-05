@@ -83,9 +83,56 @@ def test_challenger_directory_cannot_hide_a_dead_arm(tmp_path, monkeypatch):
 
 
 def test_families_outside_the_ledger_map_are_unverifiable_not_no_rows(tmp_path):
-    """First box read (12-05 17:13Z) listed these as 'no rows' because their ledgers are not in the map: a map gap must not read as silence."""
+    """First box read (12-05 17:13Z) listed these as 'no rows' because their ledgers are not in the map: a map gap must not read as silence.
+    W148.5: combo and pass-yds are now mapped from their writers; MLB hits stay unmapped."""
     (tmp_path / "exp_output/PREGAME_SHADOW").mkdir(parents=True)
     (tmp_path / "data/shadow/nfl_inplay").mkdir(parents=True)
-    for mt in ("NBA_SAME_GAME_COMBO", "NFL_PLAYER_PASS_YDS", "MLB_PLAYER_PROP_HITS"):
-        assert d.cell_ledger(tmp_path, mt, "T1") is None
+    assert d.cell_ledger(tmp_path, "MLB_PLAYER_PROP_HITS", "T1") is None
+    assert d.cell_ledger(tmp_path, "NBA_SAME_GAME_COMBO", "T3") is None          # its directory is absent: cannot be verified, never 'no rows'
+    assert d.cell_ledger(tmp_path, "NFL_PLAYER_PASS_YDS", "T1") is None
     assert d.cell_ledger(tmp_path, "NFL_MONEYLINE", "T4NFL-ARITH") == []     # a mapped cell with no file is still 'no rows'
+
+
+def test_nfl_inplay_ledgers_are_found_by_the_writers_lower_case_name(tmp_path):
+    """W148.5: run_nfl_inplay_shadow files rows by the market type's VALUE (nfl_moneyline_T4NFL-ARITH.jsonl); the map looked up the enum name only,
+    so on a case-sensitive box every NFL in-play cell read 'no rows' whatever the directory held."""
+    nfl = tmp_path / "data/shadow/nfl_inplay"
+    _row(nfl / "nfl_moneyline_T4NFL-ARITH.jsonl", H(30))
+    _row(nfl / "nfl_moneyline_T5.jsonl", H(1))
+    assert [p.name.lower() for p in d.cell_ledger(tmp_path, "NFL_MONEYLINE", "T4NFL-ARITH")] == ["nfl_moneyline_t4nfl-arith.jsonl"]   # .lower(): a Mac checkout is case-insensitive
+    assert [p.name.lower() for p in d.cell_ledger(tmp_path, "NFL_MONEYLINE", "T5")] == ["nfl_moneyline_t5.jsonl"]
+    assert d.cell_ledger(tmp_path, "NFL_SPREAD", "T5") == []                 # exact name: a neighbour's file is never matched
+
+
+def test_combo_is_one_file_for_every_band_filtered_by_the_rows_band(tmp_path):
+    f = tmp_path / "exp_output/COMBO_SHADOW/NBA_SAME_GAME_COMBO.jsonl"
+    _row(f, H(9), minutes_to_tip=30)  # pre-tag history: derived on read (T3 = 15-60 min out)
+    _row(f, H(5), band="T3")
+    _row(f, H(1), band="T2")          # a newer row of ANOTHER band must not make T3 look alive
+    files = d.cell_ledger(tmp_path, "NBA_SAME_GAME_COMBO", "T3")
+    assert files == [f]
+    last, _ = d._last_row(files, NOW, d.cell_row_filter("NBA_SAME_GAME_COMBO", "T3"))
+    assert last == H(5)
+    last2, _ = d._last_row(files, NOW, d.cell_row_filter("NBA_SAME_GAME_COMBO", "T2"))
+    assert last2 == H(1)
+
+
+def test_passyds_t1_is_only_the_pre24h_slot_of_the_newest_daily_files(tmp_path):
+    base = tmp_path / "exp_output/PREGAME_SHADOW_PASSYDS"
+    for i in range(5):
+        _row(base / f"snap_2026-11-0{i + 1}.jsonl", H(100 - i), slot="pre24h")
+    _row(base / "snap_2026-11-05.jsonl", H(1), slot="pre30")      # newest row is pre30: not T1
+    files = d.cell_ledger(tmp_path, "NFL_PLAYER_PASS_YDS", "T1")
+    assert [p.name for p in files] == ["snap_2026-11-03.jsonl", "snap_2026-11-04.jsonl", "snap_2026-11-05.jsonl"]
+    last, _ = d._last_row(files, NOW, d.cell_row_filter("NFL_PLAYER_PASS_YDS", "T1"))
+    assert last == H(96)           # the 11-05 file's pre24h row, not its newer pre30 row
+
+
+def test_mlb_hits_is_out_of_season_not_unverifiable_while_mlb_has_no_game_in_window():
+    starts = {"MLB": H(900), "NFL": LAST_NFL}
+    cells = [("MLB_PLAYER_PROP_HITS", "T1", "shadow"), ("NFL_PLAYER_PASS_YDS", "T1", "shadow")]
+    c = d.classify_cells(cells, starts, lambda mt, b: "unmapped", now=NOW)
+    assert c["out_of_season"] == ["MLB_PLAYER_PROP_HITS / T1"] and c["unverifiable"] == ["NFL_PLAYER_PASS_YDS / T1"]
+    # in season (a game inside the window) an unmapped MLB cell is unverifiable again, never 'out of season'
+    c2 = d.classify_cells(cells[:1], {"MLB": H(5)}, lambda mt, b: "unmapped", now=NOW)
+    assert c2["out_of_season"] == [] and c2["unverifiable"] == ["MLB_PLAYER_PROP_HITS / T1"]
