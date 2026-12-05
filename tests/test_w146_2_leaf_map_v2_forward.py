@@ -112,6 +112,23 @@ def test_streaming_dedupe_equals_retro_route_dedupe():
     assert [key(r) for r in got] == [key(r) for r in want] and len(got) > 20
 
 
+def test_arm_is_the_maps_arm_not_a_split_override_in_the_log():
+    s, mt, band, b = _v1_leaf()
+    lid = "|".join([s, mt, band, str(b), "na"])
+    arms = {lid: "NO_BET"}
+    rows = [_row(s, mt, band, b, 1, arm="RIDE"), _row(s, mt, band, b, 2, arm="NO_BET"),
+            _row(s, mt, band, b, 3, leaf_id="NBA|NOT|A|LEAF|na", arm="NO_BET")]
+    sk = {}
+    out = m2.forward_rows(rows, sk, arms)
+    assert [r["ca"] for r in out] == ["NO_BET", "NO_BET"]
+    assert sk["logged_arm_differs_from_map_arm_split_override"] == 1 and sk["challenger_leaf_not_in_frozen_map"] == 1
+    assert [r["ca"] for r in m2.forward_rows(rows[:1])] == ["RIDE"]  # without the map, the logged arm (unit tests only)
+    # a logged RIDE equal to v1's arm would have hidden the leaf from T-A; the map's NO_BET does not
+    v1arm = V1["leaves"][lid]["arm"]
+    over = m2.forward_rows([_row(s, mt, band, b, i, arm=v1arm) for i in range(16)], {}, arms)
+    assert m2.tabulate(over, V1)["A|" + lid]["games"] == 16
+
+
 def test_counts_only_below_n_then_scored_once_at_n():
     s, mt, band, b = _v1_leaf()
     lid = "|".join([s, mt, band, str(b), "na"])

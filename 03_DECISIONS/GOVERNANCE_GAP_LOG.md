@@ -3000,3 +3000,9 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Opened:** 2026-12-05 · SW-10
 **What:** the in-play pricer state file grows by every game ever seen (nhl_inplay_shadow.py ~198); read and rewritten every 2 minutes.
 **Fix:** prune to live / recent games; 146.3 keeps FLOW history out of it.
+
+### GG-2057 — Every candidate map's logged arm can be a live filter-split override, not the map's own arm (found by the W146.2 first box read)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-05 · W146.2 · **Pillar:** PROOF
+**What:** `shadow_route.candidate_fields` calls `router.route`, which lets the live `filter_splits.json` KEPT splits (`router.py` ~178-185) replace a leaf's arm via `LeafMap.decide(arm_override=...)`. The candidate block logs the post-override arm. On the first `leaf_map_v2_forward_read` (box 2026-12-05T17:03Z) the challenger map (all 900 leaves NO_BET, sha `c9817e45...`) logged `RIDE` on 90 and `MOMENTUM` on 3 of 1,052 forward rows: those are split overrides, not the map's arm. The same path applies to router_v2, nhl_v2, mlb_2027 and the other candidates, so their logged arm mixes map and split. `candidate_arms_read` and any reader of `router_candidates.<name>.arm` count them as the map's arm.
+**Fix (not done here):** log the map's own arm beside the post-split arm (e.g. `map_arm`), or call the candidate with splits off. W146.2's scorer reads the challenger's arm from the frozen artifact by leaf id and counts the overridden rows (`logged_arm_differs_from_map_arm_split_override`), so LEAF-MAP-V2-FWD is not affected; other candidate readers are. `shadow_route.py` / `router.py` are outside W146.2's files.

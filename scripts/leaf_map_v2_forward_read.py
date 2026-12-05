@@ -90,7 +90,9 @@ def main(argv=None) -> int:
     v1doc = json.load(open(a.v1))  # ledger-read-ok: the frozen leaf map (~100 KB JSON), not a ledger
     looks = json.load(open(a.looks))["looks"] if os.path.exists(a.looks) else {}  # ledger-read-ok: the looks file, small
     skipped: dict = {}
-    rows = lm2.forward_rows(stream_rows(Path(a.shadow), Path(a.nhl)), skipped)
+    chal = json.load(open(CHAL_MAP))  # ledger-read-ok: the frozen challenger map (~200 KB JSON), not a ledger
+    chal_arms = {k: v["arm"] for k, v in chal["leaves"].items()}
+    rows = lm2.forward_rows(stream_rows(Path(a.shadow), Path(a.nhl)), skipped, chal_arms)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     res = lm2.look(rows, v1doc, looks, now)
     tests, new = res["tests"], res["new_looks"]
@@ -114,7 +116,7 @@ def main(argv=None) -> int:
         k["with_games"] += t["games"] > 0
         k["reached"] += t["reached"]
     p("TESTS REACHED (counts only): " + json.dumps(by_kind, sort_keys=True))
-    leaves = {t["leaf"]: t["games"] for t in tests.values() if t["kind"] == "pair"}
+    leaves = {t["leaf"]: t["games"] for t in tests.values() if t["kind"] == "pair" and t["family"] == "E" and t["arm"] == "RIDE"}  # one entry per leaf
     p("leaves with forward games: %d | at judged n (%d games): %d | max games in a leaf: %d" % (
         len(leaves), lm2.N_LEAF, sum(g >= lm2.N_LEAF for g in leaves.values()), max(leaves.values()) if leaves else 0))
     arms = {}
