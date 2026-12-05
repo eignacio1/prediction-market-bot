@@ -632,3 +632,5 @@ Closed this tick:
 - GG-289: classifier blocks session-end.md edits. Rec: stay blocked; run close-out steps by hand.
 - GG-1192: 500 per-event cap has stale depth rationale. Rec: leave blank per ADR-0076 s4 until G6 re-derivation.
 - GG-347: operator attribution is "probably" (home connection). Rec: say yes, once, and it closes.
+
+- Stray sweep 2026-12-05 (W145 addendum): remote branches 13 -> 12, worktrees 308 -> 151, local branches 701 -> 491; kept-with-unique-work table in `03_DECISIONS/STRAY_KEPT_2026-12-05.md`. GG-2054 root-checkout part stays OPEN (Earl).

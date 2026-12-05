@@ -20,7 +20,8 @@ SPLIT_KEYS = ("PM_FILTER_LEAVES", "PM_PAM_SPLITS", "PM_ARCHIVE_SPLITS")
 BOX_SOURCE_KEY = "PM_NBA_BOX_SOURCE"
 WAVE144_KEYS = ("PM_NFL_COVERAGE_SPLITS", "PM_SLATE_COVERAGE", "PM_MULTIGAME_COMBO")   # SW-10: pre-committed for W144.1 / .2 / .4
 WAVE145_KEYS = ("PM_NFL_PAM_WR_SPLITS", "PM_NHL_INPLAY_FLOW")   # SW-10: pre-committed for W145.3 / .4
-LOGGING_KEYS = SPLIT_KEYS + (BOX_SOURCE_KEY,) + WAVE144_KEYS + WAVE145_KEYS
+WAVE146_KEYS = ("PM_LEAF_MAP_NEXT",)   # SW-10: pre-committed for W146.2 (the next map, logged beside v1)
+LOGGING_KEYS = SPLIT_KEYS + (BOX_SOURCE_KEY,) + WAVE144_KEYS + WAVE145_KEYS + WAVE146_KEYS
 DEFAULT_PATH = Path(__file__).resolve().parents[3] / "deploy" / "demo_fill.env"
 _LINE = re.compile(r"^([A-Z0-9_]+)=(\S+)\s*$")
 

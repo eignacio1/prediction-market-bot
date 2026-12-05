@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-05T08:30:00Z (W145.3 — W145.3 NFL WR PAM records get a consumer: pre-registered split nflwr_mix_x_pd@team logged on team-total rows and on the passing-yards row behind PM_NFL_PAM_WR_SPLITS (OFF).) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205T0830Z_W145_3.md` for full session detail.
+**Last reviewed:** 2026-12-05T09:25:00Z (W145.1 — W145.1: profit is a banded, regression-backed claim (loose / middle / strict); D6 reports a range; PR #717 built and tested, not merged (GG-2055 CI gate), box read pending.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205_W145_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

@@ -111,18 +111,27 @@ def unwired_causes(cells: list, names) -> dict:
     return out
 
 
+PROFIT_BANDS_RESULT = REPO / "exp_output" / "PROFIT_BANDS" / "result.json"   # W145.1: written by scripts/profit_bands_read.py
+
+
 def build(orders: list, fills_for, note: str, source: str, now: Optional[datetime] = None,
-          ledger_ev: Optional[dict] = None, props_orders: Optional[list] = None) -> dict:
+          ledger_ev: Optional[dict] = None, props_orders: Optional[list] = None, bands_doc: Optional[dict] = None) -> dict:
     from prediction_market_bot.decision_trees import coverage
     ev = ledger_ev
-    cells = coverage.d6_layers(orders=orders, fills_for=fills_for, box_evidence=ev, props_orders=props_orders)
+    cells = coverage.d6_layers(orders=orders, fills_for=fills_for, box_evidence=ev, props_orders=props_orders, profit_bands_doc=bands_doc)
     s = coverage.d6_summary(cells)
     s["layer_names"] = list(coverage.LAYER_NAMES)
     # W142.5: layer 5 counts held-out NET per arm (theoretical until fills), three counts per sport; games logged never passes.
     s["layer5_rule"] = ("profitable = a non-NO_BET leaf with held-out net per contract after fees > 0 (point estimate), basis "
                         + coverage.L5_BASIS + " (frozen leaf map, shadow rows); games_logged is reported and never passes")
     s["layer5_by_cell"] = {c["market_type"] + "|" + c["band"]: c["l5"] for c in cells if c["l5"]["games_logged"]}
-    return {"source": source, "read_utc": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    band_note = None
+    if bands_doc is not None:   # W145.1: the band counts only; per-leaf results stay in the result file
+        band_note = {"read_utc": bands_doc.get("read_utc"), "basis": bands_doc.get("basis"), "range_cells_strict_middle_loose": bands_doc.get("range_cells"),
+                     "layer5_bands": s.get("layer5_bands"), "wired_range": s.get("wired_range"), "wired_point_estimate_old": s.get("wired_point_estimate_old"),
+                     "rule": "loose = held-out mean > 0 on >= 10 games; middle = loose + pooled P(net>0) >= 0.90; strict = >= 15 games, lower bound > 0, BH q 0.10 (PREREG 12_EXPLORATORY/profit_bands)"}
+    return {"profit_bands": band_note if band_note else "no result file (run the profit_bands_read box task)",
+            "source": source, "read_utc": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "arm_order_rows": len(orders), "props_order_rows": len(props_orders or []),
             "props_credit": [c["market_type"] + "|" + c["band"] for c in cells if c.get("l2_props")],
             "ledger_rows": None if ev is None else sum(d["rows"] for d in ev.values()),
@@ -229,7 +238,8 @@ def main(argv: Optional[list] = None) -> int:
     now = datetime.now(timezone.utc)
     from prediction_market_bot.decision_trees import coverage
     ledger = coverage.ledger_evidence(itertools.chain(ledger_rows(now - timedelta(days=LEDGER_DAYS)), passyds_t1_rows(now - timedelta(days=LEDGER_DAYS)), nba_props_rows(now - timedelta(days=LEDGER_DAYS))))  # streamed: counters only
-    out = build(rows, fills_for, note, a.log, now, ledger, props_rows)
+    from prediction_market_bot.decision_trees.evidence import profit_bands as _pb   # W145.1: a result file read, not a run
+    out = build(rows, fills_for, note, a.log, now, ledger, props_rows, _pb.load(str(PROFIT_BANDS_RESULT)))
     if join_info is not None:
         out["fills_join"] = join_info
     if state is not None:
