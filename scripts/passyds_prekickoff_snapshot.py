@@ -236,6 +236,13 @@ def main(argv=None) -> int:
     ap.add_argument("--pause", type=float, default=PAUSE_S)
     ap.add_argument("--dry-run", action="store_true", help="read and print rows; write nothing")
     a = ap.parse_args(argv)
+    # W145.3: this cron line does not source deploy/demo_fill.env, so read ONLY the logging switches from it (a key already in the environment wins).
+    from prediction_market_bot.decision_trees.logging_switches import load_logging_switches
+    load_logging_switches()
+    if os.environ.get("PM_NFL_PAM_WR_SPLITS", "").lower() in ("1", "on", "true") and not a.dry_run:
+        # the compact depth / defence state the team-total split reads; rebuilt here (an existing job) at most every 6 h, never raises
+        from prediction_market_bot.decision_trees.nfl_pam_wr_build import refresh_state
+        print("PASSYDS_SNAP PAM_WR_STATE " + json.dumps(refresh_state()), flush=True)
     run(bs.Client(pause=a.pause), Path(a.store), dry_run=a.dry_run)
     return 0
 
