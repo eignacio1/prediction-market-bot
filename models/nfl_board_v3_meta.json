@@ -1,0 +1,71 @@
+{
+ "consumed_by_pass_call_logit": {
+  "matchup_crosses": [
+   "xp",
+   "xr"
+  ],
+  "weather_exposures": [
+   "wind",
+   "cold",
+   "precip"
+  ]
+ },
+ "doc": "Factor-class inputs of NFL engine v3 (board_v3 / EXP-NFLD1-001), derived from the code by scripts/nfl_v3_meta_build.py. feature_names are the weather and matchup inputs the play-by-play simulation conditions its draws on; the market's spread / total anchors, game state and the board_v2 kernel are inputs but not factor classes (non_factor_inputs).",
+ "factor_inputs": {
+  "matchup": [
+   "matchup_home_off_xp",
+   "matchup_home_off_xr",
+   "matchup_home_off_xk",
+   "matchup_away_off_xp",
+   "matchup_away_off_xr",
+   "matchup_away_off_xk"
+  ],
+  "weather": [
+   "weather_roof",
+   "weather_temp_f",
+   "weather_wind_mph",
+   "weather_precip_mm"
+  ]
+ },
+ "feature_names": [
+  "weather_roof",
+  "weather_temp_f",
+  "weather_wind_mph",
+  "weather_precip_mm",
+  "matchup_home_off_xp",
+  "matchup_home_off_xr",
+  "matchup_home_off_xk",
+  "matchup_away_off_xp",
+  "matchup_away_off_xr",
+  "matchup_away_off_xk"
+ ],
+ "gates_not_features": [
+  "source",
+  "lead_h"
+ ],
+ "model_id": "nfl_board_v3",
+ "non_factor_inputs": [
+  "market main spread (Kalshi ladder median)",
+  "market main total (Kalshi ladder median)",
+  "game state (down, distance, field position, clock, score)",
+  "board_v2 empirical kernel (league scoring library, seasons before the game's)"
+ ],
+ "params_sha256": "a69252317bc8f0ec2b2b6a32baf4fea66268dbf0df733696134d84e3c2a41a42",
+ "play_outcome_coefficients": {
+  "b_cmp": 6,
+  "b_int": 6,
+  "b_sack": 6
+ },
+ "runs_at": "T1 only (nfl_v3_challenger.run_stage); own ledger PREGAME_SHADOW_NFLV3; shadow, no orders",
+ "source_files": [
+  "src/prediction_market_bot/nfl_engine/board_v3.py",
+  "src/prediction_market_bot/nfl_engine/weather_factor.py",
+  "src/prediction_market_bot/nfl_engine/v3_params.json"
+ ],
+ "switch": "PM_NFL_ENGINE_V3 (ON since SW-10 D9, 2026-12-04); memory gate may turn it OFF, then no row carries these inputs",
+ "weather_exposures": [
+  "wind",
+  "cold",
+  "precip"
+ ]
+}
