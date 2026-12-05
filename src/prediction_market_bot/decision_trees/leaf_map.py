@@ -127,6 +127,13 @@ class LeafMap:
             if max(ey, en) <= 0:
                 return LeafDecision(lid, "NO_BET", None, "model_fade_no_net_edge_now", **base)
             side = "yes" if ey >= en else "no"
+        elif arm == "POT_OF_GOLD":
+            # W146.2 (GG-2051): the lottery-ticket side, exactly retro_route.extra_nets' POT_OF_GOLD (BUY_LONGSHOT at the mid):
+            # YES in the 1-15c buckets, NO in 85-99c. Anywhere else (mid 15-85c, <1c, >=99c) the arm has no side: NO_BET.
+            from prediction_market_bot.quant.longshot_bias import BUY_LONGSHOT, route_side
+            side = route_side(BUY_LONGSHOT, float(r["mid"]))
+            if side is None:
+                return LeafDecision(lid, "NO_BET", None, "pot_needs_longshot_price", **base)
         else:
             return LeafDecision(lid, "NO_BET", None, f"unknown_arm:{arm}", **base)
         return LeafDecision(lid, arm, side, f"leaf_arm:{arm}", **base)
