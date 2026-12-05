@@ -27,6 +27,9 @@ surface_delta: +2 read-only box tasks (ab_read, look_3_cut); no cron, no service
 ## Switch request (Earl, after Look 2 on Tue 12-08 10:00Z)
 "Approve `PM_PLACEMENT_BRANCH=on` and `PM_PLACEMENT_T_SWITCH=<UTC time, after Look 2 is recorded>`. Half the games (by hash) cross the spread on FADE / MODEL_FADE orders; the other half are placed as today. Demo only, Kelly 0. Expect more fills and a worse net per fill; the A/B reads it. Look 3 onward drops every order from that time." The window then commits `SWITCH_REQUEST.md` with that `T_switch` line in the same push as the env change, so the Look 3 cut and the env cannot disagree.
 
+## CI / merge status (09:05Z)
+PR #720 NOT merged. Full suite passed (all tests), Docs Guard green after merging main; the only red is `Enforce skip ceiling (GG-179)`: 19 skips vs ceiling 18. The 19th is `tests/test_w128_5_data_offload.py::test_run_outside_window_does_nothing`, which skips whenever CI runs 09:00-15:00 UTC (`scripts/data_offload.py` `WINDOW_UTC = (9, 15)`). Not this block's; every PR run in that window trips it (needs a GG: make the test window-independent or raise the ceiling for it). Re-run CI at or after 15:00Z, then merge and run `deploy_truth_read`. Not done yet: the merge and `deploy_truth_read`.
+
 ## NOT verified
 - Neither task has run on the box against real fills or the real log (no A/B order exists; `ab_read` would print "no A/B yet"). The venue-joined path is tested only on synthetic records.
 - Interpretation to confirm: the pre-registered n (2,108 / 15,462 per arm) is applied per half at EVERY reported cell, so a sub-cell is judged only when it alone reaches n; the pooled FADE+MODEL_FADE line is the one that reaches n first. BH runs over the cells that reached n, per primary. PREREG s2 does not say whether n binds per cell or pooled.
