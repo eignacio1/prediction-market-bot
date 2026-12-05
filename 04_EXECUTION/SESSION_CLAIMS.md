@@ -1630,3 +1630,4 @@
 | 2026-12-05T17:47:11Z | W146.5 | CLOSED — W146.5 gave NBA a second settlement source (Kalshi result): cross-check 0 disagreements on 1,500 of 33,337 markets, fallback built OFF, finals-lag alarm live. (commit `9da6a76`) |
 | 2026-12-05T17:47:24Z | W146.5 | CLOSED — merge confirmed, HEAD (86a456c) is ancestor of origin/main — NBA second settlement source: fallback OFF, cross-check 0 disagreements on 1,500/33,337, finals-lag alarm; merged #727 #730 |
 | 2026-12-05T21:31:19Z | GG burn | W147.5 — gap burn -57 — PURPOSE: PLUMBING, OPEN gaps 177->under 120 |
+| 2026-12-05T21:35:33Z | GG-2058 | W147.3 archive closing line for earned leaf + throughput row; PURPOSE: PROOF - CLV_archive coverage and judged-tests/week measured |
