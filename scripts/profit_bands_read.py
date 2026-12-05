@@ -38,7 +38,7 @@ def latest_look(folder: Path):
     if not paths:
         return None
     with open(paths[-1], "r", encoding="utf-8") as fh:
-        j = json.load(fh)
+        j = json.load(fh)  # ledger-read-ok: one look_N_result.json, a few KB
     j["_file"] = os.path.basename(paths[-1])
     return j
 
@@ -72,7 +72,7 @@ def run(shadow: Path, nhl: Path, out: Path, look_dir: Path, orders_log: Path, no
     fills, note = (None, "fills skipped: --no-fills") if no_fills else fills_block(orders_log, now)
     try:
         with open(FROZEN_MAP, "r", encoding="utf-8") as fh:
-            frozen = json.load(fh)
+            frozen = json.load(fh)  # ledger-read-ok: the frozen leaf map, ~365 leaves, <1 MB
     except (OSError, ValueError):
         frozen = None
     doc = pb.build(leaf_doc, pb.realised_block(look), fills, now.strftime("%Y-%m-%dT%H:%M:%SZ"), frozen)

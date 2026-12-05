@@ -536,7 +536,7 @@ def cell_flags(doc: Optional[dict]) -> Dict[Tuple[str, str], dict]:
 def load(path: str) -> Optional[dict]:
     try:
         with open(path, "r", encoding="utf-8") as fh:
-            j = json.load(fh)
+            j = json.load(fh)  # ledger-read-ok: this module's own result file (~150 KB, a few hundred leaves)
     except (OSError, ValueError):
         return None
     return j if j.get("schema") == SCHEMA else None
