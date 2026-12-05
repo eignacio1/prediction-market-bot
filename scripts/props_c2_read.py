@@ -18,24 +18,24 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
+sys.path.insert(0, str(REPO / "src"))
 STATS = {"NBA_PLAYER_POINTS": "points", "NBA_PLAYER_REBOUNDS": "rebounds", "NBA_PLAYER_ASSISTS": "assists", "NBA_PLAYER_THREES": "threes"}
 RESULT = REPO / "12_EXPLORATORY" / "nba_props_role" / "RESULT_C2.json"
 
 
 def read_rows(d: Path, since: str):
-    for f in sorted(d.glob("NBAENG_*.jsonl")):
+    from prediction_market_bot.io_jsonl import iter_ledger_lines, ledger_files   # W144.5: union of rotated segments + live file
+    for f in ledger_files(d, "NBAENG_*.jsonl"):
         try:
-            fh = f.open("r", encoding="utf-8", errors="ignore")
-        except OSError:
-            continue
-        with fh:
-            for line in fh:
+            for line in iter_ledger_lines(f):
                 try:
                     r = json.loads(line)
                 except ValueError:
                     continue
                 if isinstance(r, dict) and str(r.get("ts_utc", ""))[:10] >= since and r.get("market_type") in STATS:
                     yield r
+        except OSError:
+            continue
 
 
 def compare(base_dir: Path, c2_dir: Path, since: str) -> dict:

@@ -348,8 +348,27 @@ def parse_request(path: Path) -> tuple[str, str]:
     return task, note
 
 
+# W144.5: the box has 1 GB and the crons dip MemAvailable at slate peaks; a box task launched into a dip adds its own RSS to it. Non-exempt tasks
+# wait (polling /proc/meminfo, bounded) until MemAvailable is at or above MEM_FLOOR_MB, run regardless when the bound is hit, and print what
+# they did as the first output line so the result file records the wait. 250 MB is the W134.6 slate-peak figure (mem_sample.py). The bound
+# keeps wait + TIMEOUT_S + ssh connect inside ssh_run's TIMEOUT_S + 60.
+MEM_FLOOR_MB = 250
+MEM_WAIT_MAX_S = 40
+MEM_POLL_S = 5
+MEM_WAIT_EXEMPT = frozenset({"exec_fills_export", "first_look_verdicts_read", "box_memory_read", "box_memory_read_w101", "box_memory_read_w134"})
+assert TIMEOUT_S + MEM_WAIT_MAX_S + 15 <= TIMEOUT_S + 60
+
+
+def mem_wait_snippet() -> str:
+    return ("w=0; m=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo); "
+            f"while [ \"${{m:-0}}\" -lt {MEM_FLOOR_MB} ] && [ $w -lt {MEM_WAIT_MAX_S} ]; do sleep {MEM_POLL_S}; w=$((w+{MEM_POLL_S})); "
+            "m=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo); done; "
+            f"echo \"[mem-wait] waited ${{w}}s; MemAvailable=${{m:-?}}MB floor={MEM_FLOOR_MB}MB max_wait={MEM_WAIT_MAX_S}s\"; ")
+
+
 def remote_command(task: str) -> str:
-    return f"cd {BOX} && timeout {TIMEOUT_S} bash -c {_sh_quote(TASKS[task])}"
+    pre = "" if task in MEM_WAIT_EXEMPT else mem_wait_snippet()
+    return f"cd {BOX} && {pre}timeout {TIMEOUT_S} bash -c {_sh_quote(TASKS[task])}"
 
 
 def _sh_quote(s: str) -> str:
