@@ -106,7 +106,7 @@ def breadth(repo: Path, cells_fams: Optional[tuple] = None) -> list[dict]:
     lf = {c[0] for c in logging_cells}
     lb = {c[1] for c in logging_cells}
     props = sorted(f for f in fams if "PLAYER" in f)
-    parl = sorted(f for f in fams if "PARLAY" in f)
+    parl = sorted(f for f in fams if "PARLAY" in f or "COMBO" in f)   # SW-10 12-05: Kalshi parlays are the *_COMBO families
     pl, ql = [f for f in props if f in lf], [f for f in parl if f in lf]
     return [
         m_ok("B1", f"{len(logging_cells)} / {len(cells)}", src, as_of, note=f"registered cells logging (ACTIVE+SHADOW+RULED_OUT-still-logging) / registered cells; {ruled_logging} of the logging cells are RULED_OUT (verdict issued, arm still logging; W100.2)"),
