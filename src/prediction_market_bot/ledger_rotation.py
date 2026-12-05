@@ -91,7 +91,7 @@ def recover(path: Path) -> Optional[str]:
     pf = sd / PENDING
     if not pf.exists():
         return None
-    pend = json.loads(pf.read_text())
+    pend = json.loads(pf.read_text())  # ledger-read-ok: PENDING marker, < 1 KB
     seg = sd / pend["segment"]
     with open(path, "rb") as fh:
         head = fh.read(pend["head_bytes"])

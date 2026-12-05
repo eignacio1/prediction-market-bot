@@ -123,7 +123,7 @@ def seg_dir(path) -> Path:
 def _pending(path):
     f = seg_dir(path) / PENDING
     try:
-        return json.loads(f.read_text())
+        return json.loads(f.read_text())  # ledger-read-ok: PENDING marker, < 1 KB
     except (OSError, ValueError):
         return None
 
@@ -255,10 +255,18 @@ def ledger_tail_lines_bytes(path, nbytes: int) -> list:
     got = sum(len(x) + 1 for x in lines)
     older: list = []
     for s in reversed(segment_files(p)):
+        need = nbytes - got
+        keep: deque = deque()          # streamed: only the trailing lines that fit the byte budget stay resident
+        held = 0
         with gzip.open(s, "rb") as h:
-            seg = [raw.decode("utf-8", "replace").rstrip("\n") for raw in h]
-        older = seg + older
-        got += sum(len(x) + 1 for x in seg)
+            for raw in h:
+                ln = raw.decode("utf-8", "replace").rstrip("\n")
+                keep.append(ln)
+                held += len(ln) + 1
+                while keep and held - (len(keep[0]) + 1) >= need:
+                    held -= len(keep.popleft()) + 1
+        older = list(keep) + older
+        got += held
         if got >= nbytes:
             break
     return older + lines
