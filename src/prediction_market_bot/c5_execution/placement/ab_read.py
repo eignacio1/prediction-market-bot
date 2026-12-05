@@ -79,7 +79,7 @@ def read_switch_request(path: Optional[Path] = None) -> Optional[str]:
     p = Path(path) if path is not None else SWITCH_REQUEST
     if not p.exists():
         return None
-    vals = {m for m in _REQ_LINE.findall(p.read_text())}
+    vals = {m for m in _REQ_LINE.findall(p.read_text())}  # ledger-read-ok: a few-line switch request file, not a ledger
     parsed = {pb.parse_t_switch(v) for v in vals}
     if not vals or None in parsed:
         raise CutRefused(f"switch request {p.name} exists but has no valid 'T_switch: <ISO-8601 UTC>' line")
