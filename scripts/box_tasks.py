@@ -69,6 +69,7 @@ TASKS: dict[str, str] = {
     "ab_read": f"{PY} scripts/ab_read.py",  # W145.2 B-142, read-only: placement A/B by ab_arm (PREREG_W144_3_AB s2); "no A/B yet" until a switch is recorded; refuses on a T_switch conflict
     "look_3_cut": f"{PY} scripts/look_3_cut.py",  # W145.2 B-142, read-only: exec_fills_export's rows cut to orders placed before T_switch (H-EXEC-4 Look 3 onward); refuses on a T_switch conflict
     "state_of_the_bot_read": f"{PY} scripts/state_of_the_bot.py",  # W130.5 Part C, read-only: the one-page state of what runs (arms, demo orders, fills, D6, installs pending, red signals)
+    "leaf_map_forward_read": f"{PY} scripts/leaf_map_forward_read.py",  # W145.4, read-only: LEAF-MAP-FWD forward scorer (counts below n, first looks at n)
     "d6_read": f"{PY} scripts/d6_read.py",  # W114.2 B-090, read-only: D6 counted against the box's real logs
     "candidate_arms_read": f"{PY} scripts/candidate_arms_read.py",  # W120.2, read-only: shadow rows carrying candidate-map arms, per sport
     "d6_trace_read": f"{PY} scripts/d6_trace_read.py",  # W115.3 B-091, read-only: one game per sport through the seven layers
