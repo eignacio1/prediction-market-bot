@@ -1,0 +1,93 @@
+[
+ {
+  "band": "T3",
+  "band_model_id": "nba_combo_shadow_w143_2",
+  "engine_p": 0.1394,
+  "fee_at_ask_default": 0.0112,
+  "fee_multiplier_verified": false,
+  "flags": [],
+  "game": "26NOV24BOSWAS",
+  "last_price": null,
+  "legs": [
+   {
+    "side": "yes",
+    "ticker": "KXNBAGAME-26NOV24BOSWAS-WAS"
+   },
+   {
+    "side": "no",
+    "ticker": "KXNBATOTAL-26NOV24BOSWAS-215"
+   }
+  ],
+  "legs_priced": [
+   "KXNBAGAME-26NOV24BOSWAS-WAS",
+   "KXNBATOTAL-26NOV24BOSWAS-215"
+  ],
+  "legs_unpriced": [],
+  "lift": 0.9669902546250437,
+  "market_ticker": "C1",
+  "mc_se": 0.004898318895294589,
+  "minutes_to_tip": 30.0,
+  "model_id": "nba_combo_shadow_w128_2",
+  "n_draws": 5000,
+  "n_legs": 2,
+  "p_priced_subset": 0.1394,
+  "p_product_of_legs": 0.14415863999999998,
+  "player_means_sha256": "e46340c625438a496ffe90a28ae08a844e81360c802184ecda1fa04ed7f79239",
+  "quote_state": "-ask",
+  "resolved": true,
+  "run_id": "r1",
+  "ts_utc": "2026-11-24T22:00:00+00:00",
+  "volume": 0.0,
+  "yes_ask": 0.2,
+  "yes_ask_size": 30.0,
+  "yes_bid": null
+ },
+ {
+  "band": "T3",
+  "band_model_id": "nba_combo_shadow_w143_2",
+  "engine_p": null,
+  "fee_at_ask_default": null,
+  "fee_multiplier_verified": false,
+  "flags": [],
+  "game": "26NOV24BOSWAS",
+  "last_price": null,
+  "legs": [
+   {
+    "side": "yes",
+    "ticker": "KXNBAGAME-26NOV24BOSWAS-WAS"
+   },
+   {
+    "side": "yes",
+    "ticker": "KXNBASTL-26NOV24BOSWAS-BOSJTATUM0-2"
+   }
+  ],
+  "legs_priced": [
+   "KXNBAGAME-26NOV24BOSWAS-WAS"
+  ],
+  "legs_unpriced": [
+   {
+    "reason": "steals_not_modelled",
+    "side": "yes",
+    "ticker": "KXNBASTL-26NOV24BOSWAS-BOSJTATUM0-2"
+   }
+  ],
+  "lift": 1.0,
+  "market_ticker": "C2",
+  "mc_se": 0.007063186816161669,
+  "minutes_to_tip": 30.0,
+  "model_id": "nba_combo_shadow_w128_2",
+  "n_draws": 5000,
+  "n_legs": 2,
+  "p_priced_subset": 0.4764,
+  "p_product_of_legs": 0.4764,
+  "player_means_sha256": "e46340c625438a496ffe90a28ae08a844e81360c802184ecda1fa04ed7f79239",
+  "quote_state": "bid-",
+  "resolved": true,
+  "run_id": "r1",
+  "ts_utc": "2026-11-24T22:00:00+00:00",
+  "volume": 0.0,
+  "yes_ask": null,
+  "yes_ask_size": null,
+  "yes_bid": 0.01
+ }
+]
