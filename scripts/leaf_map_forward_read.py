@@ -56,6 +56,14 @@ def stream_rows(base: Path, nhl: Path):
                 yield r
 
 
+def _line(tid, v):
+    if not v.get("scored"):
+        return "%s | %s | games %d | %s" % (tid, v["arm"], v["games"], v["reading"])
+    return "%s | %s | %d (%d) %d | %+.4f [%+.4f, %+.4f] p %.4f | BH %s | %s" % (
+        tid, v["arm"], v["games"], v["games_with_position"], v["rows"], v["mean"], v["lo90"], v["hi90"], v["p_gt0"], v["bh"],
+        "KEEPS" if (v["lo90"] > 0 and v.get("bh")) else "routed-away" if not tid.startswith("POOLED|") else "pooled")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--shadow", default=os.environ.get("PM_SHADOW_DIR", str(REPO / "exp_output" / "PREGAME_SHADOW")))
@@ -82,20 +90,26 @@ def main(argv=None) -> int:
         k["with_games"] += t["games"] > 0
         k["reached"] += t["reached"]
     print("TESTS REACHED (counts only):", json.dumps(by_kind, sort_keys=True))
-    print("games per test (id | arm | forward games / judged n | status):")
+    # Pooled and the tallies come first: the box bounds output at 60 KB and cuts the middle (the first run lost its tail that way).
+    new = res["new_looks"]
+    scored = {k: v for k, v in new.items() if v.get("scored")}
+    print("FIRST LOOKS THIS RUN: %d tests (%d scored, %d reached n with no position); BH pool %d (recorded + this run)" % (
+        len(new), len(scored), len(new) - len(scored), res["bh_pool"]))
+    print("  interval above 0: %s" % (sorted(k for k, v in scored.items() if v["lo90"] > 0) or "none"))
+    print("  BH-rejected (q 0.10): %s" % (sorted(k for k, v in scored.items() if v.get("bh")) or "none"))
+    for tid, v in sorted(new.items()):
+        if tid.startswith("POOLED|"):
+            print("  %s" % _line(tid, v))
+    print("RECORDED LOOKS CARRIED (never re-scored): %d" % len(looks))
+    print("games per test (id | arm | forward games / judged n | status), tests with games only:")
     for tid, t in sorted(tests.items()):
-        if t["games"] > 0 or t["kind"] != "leaf":
+        if t["games"] > 0:
             st = "recorded" if tid in looks else ("REACHED" if t["reached"] else "not yet judged")
             print("  %s | %s | %d/%d | %s" % (tid, t["arm"], t["games"], t["judged_n"], st))
-    print("FIRST LOOKS THIS RUN (%d; BH pool %d):" % (len(res["new_looks"]), res["bh_pool"]))
-    for tid, v in sorted(res["new_looks"].items()):
-        if v.get("scored"):
-            print("  %s | %s | games %d (%d with a position) rows %d | mean %+.4f 90%% [%+.4f, %+.4f] p %.4f | BH %s | %s" % (
-                tid, v["arm"], v["games"], v["games_with_position"], v["rows"], v["mean"], v["lo90"], v["hi90"], v["p_gt0"], v["bh"], v["reading"]))
-        else:
-            print("  %s | %s | games %d | %s" % (tid, v["arm"], v["games"], v["reading"]))
-    print("RECORDED LOOKS CARRIED (never re-scored): %d" % len(looks))
-    print("NEW_LOOKS_JSON " + json.dumps(res["new_looks"], sort_keys=True))
+    print("LOOKS (id | arm | games (with position) rows | mean 90% [lo, hi] p | BH):")
+    for tid, v in sorted(new.items()):
+        if not tid.startswith("POOLED|"):
+            print("  %s" % _line(tid, v))
     return 0
 
 
