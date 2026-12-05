@@ -96,7 +96,8 @@ def test_run_uses_exactly_the_allowlisted_command(tmp_path):
     remote = seen["cmd"][-1]
     assert seen["cmd"][:4] == ["ssh", "-n", "-i", "/k"] and bt.HOST in seen["cmd"]
     assert seen["stdin"] is subprocess.DEVNULL          # run 2 regression: ssh swallowed the request list
-    assert remote.startswith(f"cd {bt.BOX} && timeout {bt.TIMEOUT_S} bash -c ")
+    assert remote.startswith(f"cd {bt.BOX} && ") and f"timeout {bt.TIMEOUT_S} bash -c " in remote   # W144.5: memory wait precedes the timeout
+    assert "[mem-wait]" in remote
     assert "runtime_registry.py live" in remote
     txt = out.read_text()
     assert "SURFACE BUDGET GREEN" in txt and "abc123" not in txt and "API_KEY=[REDACTED]" in txt

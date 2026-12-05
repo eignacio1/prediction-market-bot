@@ -74,6 +74,8 @@ def newest(path: Path):
         return path
     best = None
     for f in path.rglob("*") if path.is_dir() else []:
+        if "segments" in f.relative_to(path).parts or f.name.endswith(".tmp"):
+            continue    # W144.5: rotated segments / staging files are not a ledger's live file; last_row_ts falls back to them
         if f.is_file() and (best is None or f.stat().st_mtime > best.stat().st_mtime):
             best = f
     return best
@@ -91,6 +93,16 @@ def last_row_ts(f: Path):
     """``ts_utc`` of the last JSON line of a .jsonl file (from its last 64 KB), else None."""
     try:
         for ln in reversed(tail_text(f, 65536).splitlines()):
+            try:
+                r = json.loads(ln)
+            except ValueError:
+                continue
+            return r.get("ts_utc") or r.get("ts")
+    except OSError:
+        return None
+    from prediction_market_bot.io_jsonl import ledger_tail_lines
+    try:    # W144.5: the live file is empty / has no row (everything was rotated): the last row is the newest segment's
+        for ln in reversed(ledger_tail_lines(f, 5)):
             try:
                 r = json.loads(ln)
             except ValueError:

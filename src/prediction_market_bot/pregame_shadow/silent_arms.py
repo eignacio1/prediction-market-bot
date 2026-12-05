@@ -381,6 +381,11 @@ def _parse(ts) -> Optional[datetime]:
 
 
 def _tail_lines(p: Path, nbytes: int) -> list[str]:
+    if (p.parent / "segments" / p.stem).is_dir():
+        # W144.5: a rotated ledger (EXP-047 families): tail of segments + live file, so a dormant ledger whose live file was emptied
+        # by rotation still reports its real last row instead of looking silent
+        from prediction_market_bot.io_jsonl import ledger_tail_lines_bytes
+        return ledger_tail_lines_bytes(p, nbytes)
     with p.open("rb") as f:
         f.seek(0, os.SEEK_END)
         size = f.tell()
@@ -649,7 +654,8 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
         return mlb_starts
 
     def dir_files(d: Path, pat: str):
-        return sorted(Path(d).glob(pat))
+        from prediction_market_bot.io_jsonl import ledger_files
+        return ledger_files(d, pat)      # W144.5: includes ledgers whose live rows were all rotated into segments
 
     def when_installed(d: Path, starts_fn):
         # a paused / not-yet-installed writer has no directory: nothing is expected (idle), never a false alarm
