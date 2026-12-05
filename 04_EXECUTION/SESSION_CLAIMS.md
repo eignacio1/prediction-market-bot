@@ -1590,3 +1590,4 @@
 | 2026-12-04T23:41:23Z | W144.4,GG-2036,GG-2049 | W144.4 multigame NBA combo shadow ledger. PURPOSE: B1/B4 breadth (MULTIGAME_COMBO T3 -> SHADOW) |
 | 2026-12-04T23:41:27Z | GG-2031,GG-2033,GG-2014 | W144.2 PROOF: evidence-rate gap (archive vs shadow/arm-order games); PURPOSE: PROOF games/week -> PROOF_CALENDAR dates |
 | 2026-12-04T23:41:46Z | TBD | W144.5 PLUMBING: rotate EXP-047 closed days offline + box-task memory wait; PURPOSE: PLUMBING (disk gate on four installs) |
+| 2026-12-05T07:36:41Z | W144.5 | CLOSED — W144.5: EXP-047 closed days rotate into gz segments under the writers' lock (writers untouched), every reader reads the union, box tasks wait (bounded) for memory. Rate PROJECTED ~0.33 -> ~0.02 pct/day; nothing measured on the box yet. (commit `414753f`) |

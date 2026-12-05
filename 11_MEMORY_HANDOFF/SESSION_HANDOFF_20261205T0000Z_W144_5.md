@@ -2,12 +2,14 @@
 task_id: W144.5
 tier: STANDARD
 timestamp: 2026-12-05T00:00:00Z
+commit: 414753f
 one_line_summary: W144.5: EXP-047 closed days rotate into gz segments under the writers' lock (writers untouched), every reader reads the union, box tasks wait (bounded) for memory. Rate PROJECTED ~0.33 -> ~0.02 pct/day; nothing measured on the box yet.
 gg_touched: GG-2049 (still OPEN until the 24 h snapshot diff is read)
 adr_touched: ADR-0079 (PROPOSED, item 4 held: writers unchanged; this block is an EXP-047-only prefix-rotation variant, not the monthly design)
 vision_pillar: PLUMBING (disk gate on four approved installs, NFL combos, depth switches)
 gap_measure: box disk growth pct/day (gate basis) and MB/day by writer
 pattern_sweep: grepped src/ scripts/ 12_EXPLORATORY/ deploy/ for PREGAME_SHADOW_EXP047 / NBAENG_; every hit is in AUDITED in tests/test_w144_5_ledger_rotation.py (a new unaudited hit fails CI)
+gap_delta: none measured (projection only: gate basis ~0.33 -> ~0.02 pct/day if the rotation runs; source W143.5 table, not read on the box)
 surface_delta: 0 components (rotation runs inside the existing run_disk_retention cron)
 -->
 # W144.5 handoff - EXP-047 rotation + box-task memory wait (GG-2049, fourth pass)
@@ -30,3 +32,6 @@ Gate basis (`pct_now + (existing + new) x 30 < 80`): existing ~0.33 pct/day afte
 
 **NOT verified:** anything on the box (deploy, first-run duration, writer-lock hold time on ~100 MB files, free space during staging, the 20x ratio on these exact files); the box's `disk_retention` cron time vs the writers' cron minute; ad-hoc scripts outside the repo that open these ledgers directly (they now see only the live 3 days); the full suite: on this Mac (python 3.11) it ends 151 failed + 37 collection errors, none in files this block touches (MLB seasonal tests, numpy/pyarrow mismatch); 15 of the 16 failures in the files I compared fail identically on a clean origin/main; the 16th (test_no_param_ledger_reads, my own whole-file reads) is fixed. CI is the check. C1 is not in the rotation set (not named by the block). `Not done:` MLB log, log rotation, ride_board / arm_orders / PRICE_ARCHIVE, the 29 PREGAME_SHADOW readers (NBA game ledgers still HELD).
 **Pushback:** the rate numbers are projections from W143.5's table; do not file the four installs on them until the 24 h diff is read. **Surface:** 0. **Dependencies:** deploy of this PR; ADR-0079 stays PROPOSED (this is a narrower variant; a superseding note belongs with the monthly-segment work).
+
+**Deploy truth (read 2026-12-05T07:24Z, after merge 414753f at 07:23Z):** box HEAD f7becfcd (W144.4) does NOT contain 414753f; the check's "box HEAD = origin/main" compared the box to its own stale view. So the rotation code is merged, NOT on the box, nothing rotated. Re-run `deploy_truth_read` after the next deploy tick, then `disk_retention_dryrun`, then two `writer_rate_read.py --sizes` 24 h apart. The `[mem-wait]` line appeared on the live result (MemAvailable=510MB, waited 0s): the wrapper runs from the workflow, so that part is live.
+**One-thing-pending:** confirm deploy, then the dry run. Resume: `git fetch origin main`; read this file; queue `deploy_truth_read`.
