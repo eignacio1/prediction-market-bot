@@ -133,6 +133,10 @@ B1H_LEDGER_ROOTS = (
     ("exp_output/PREGAME_SHADOW_EXP047", "NBAENG_"),
     ("data/shadow/nhl", ""), ("data/shadow/nhl_inplay", ""), ("data/shadow/nfl_inplay", ""),
 )
+# Families whose ledgers are NOT in any root above (first box read, 2026-12-05T17:13Z, showed them as "no rows": a map gap, not silence). They are
+# reported as unverifiable until each is mapped from a listing of the box: NBA combo (exp_output/COMBO_SHADOW/NBA_SAME_GAME_COMBO.jsonl, one file for
+# every band), NFL pass-yards (PREGAME_SHADOW_PASSYDS daily snapshots), MLB player hits (the T4 logs under logs/).
+B1H_UNMAPPED_FAMILIES = frozenset({"NBA_SAME_GAME_COMBO", "NFL_PLAYER_PASS_YDS", "MLB_PLAYER_PROP_HITS"})
 
 
 def _sport_of(market_type_name: str) -> str:
@@ -160,6 +164,8 @@ def cell_ledger(repo: Path, mt_name: str, band: str) -> Optional[list]:
     """The live ledger path(s) for a cell from the exact-name map. None = no mapped root exists for this cell's sport (cannot be
     verified); [] = mapped roots exist and none holds a file of that exact name."""
     from prediction_market_bot.io_jsonl import ledger_files
+    if mt_name in B1H_UNMAPPED_FAMILIES:
+        return None
     sp, found, mapped = _sport_of(mt_name), [], False
     for root, prefix in B1H_LEDGER_ROOTS:
         if prefix.startswith("NBAENG"):

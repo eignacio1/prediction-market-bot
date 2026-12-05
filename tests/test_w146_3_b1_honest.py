@@ -80,3 +80,12 @@ def test_challenger_directory_cannot_hide_a_dead_arm(tmp_path, monkeypatch):
     _row(tmp_path / "exp_output/PREGAME_SHADOW_NFLV3/NFL_NFL_MONEYLINE_T1.jsonl", H(1))
     assert d.cell_ledger(tmp_path, "NFL_MONEYLINE", "T4NFL-ARITH") == []
     assert d.cell_ledger(tmp_path, "NFL_MONEYLINE", "T1") == []     # PREGAME_SHADOW does not exist here; the V3 dir is never read
+
+
+def test_families_outside_the_ledger_map_are_unverifiable_not_no_rows(tmp_path):
+    """First box read (12-05 17:13Z) listed these as 'no rows' because their ledgers are not in the map: a map gap must not read as silence."""
+    (tmp_path / "exp_output/PREGAME_SHADOW").mkdir(parents=True)
+    (tmp_path / "data/shadow/nfl_inplay").mkdir(parents=True)
+    for mt in ("NBA_SAME_GAME_COMBO", "NFL_PLAYER_PASS_YDS", "MLB_PLAYER_PROP_HITS"):
+        assert d.cell_ledger(tmp_path, mt, "T1") is None
+    assert d.cell_ledger(tmp_path, "NFL_MONEYLINE", "T4NFL-ARITH") == []     # a mapped cell with no file is still 'no rows'
