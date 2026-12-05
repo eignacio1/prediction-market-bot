@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-05T07:40:00Z (W144.3 — W144.3: placement A/B by game parity + rest orders keep 60 s lifetime, built OFF, off-replay byte-identical; PR #711 merged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W144_3.md` for full session detail.
+**Last reviewed:** 2026-12-05T10:10:00Z (GA-7..GA-9 — Gap burner closed 40 OPEN gaps (212 -> 172) by proof, bucketed all, registered GG-2053; no code changed.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205T0841Z_GA7-9.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
