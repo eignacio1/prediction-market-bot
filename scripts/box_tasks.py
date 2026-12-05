@@ -67,6 +67,7 @@ TASKS: dict[str, str] = {
     "placement_brief_read": f"{PY} scripts/placement_brief_read.py",  # W141.5 B-159, read-only: unfilled-order distance to the traded price, crossing / +1-2 tick counterfactuals and the H-EXEC-5 rule per sport x arm x hours (<58KB)
     "exec_fills_export": f"{PY} scripts/exec_fills_export.py",  # W137.5, read-only: per-fill rows (frozen H-EXEC-4 fields, no ids) for forward fills since 11-20T20Z
     "state_of_the_bot_read": f"{PY} scripts/state_of_the_bot.py",  # W130.5 Part C, read-only: the one-page state of what runs (arms, demo orders, fills, D6, installs pending, red signals)
+    "profit_bands_read": f"{PY} scripts/profit_bands_read.py",  # W145.1 B-179, read-only apart from exp_output/PROFIT_BANDS/result.json: banded, regression-backed profit (loose / middle / strict) on pre-11-12 rows; D6 reads its result file
     "d6_read": f"{PY} scripts/d6_read.py",  # W114.2 B-090, read-only: D6 counted against the box's real logs
     "candidate_arms_read": f"{PY} scripts/candidate_arms_read.py",  # W120.2, read-only: shadow rows carrying candidate-map arms, per sport
     "d6_trace_read": f"{PY} scripts/d6_trace_read.py",  # W115.3 B-091, read-only: one game per sport through the seven layers
