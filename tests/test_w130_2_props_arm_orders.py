@@ -201,3 +201,46 @@ def test_install_script_is_wired_and_default_off():
     for t in ("install", "readback", "uninstall"):
         assert '"props_arm_orders_%s"' % t in bt
     assert "PROPS_ARM_ORDERS" not in (root / "deploy" / "demo_fill.env").read_text()
+
+
+# ---- W147.4: D6 layer 6 - prop order rows carry the size_for record; placed stake unchanged --------------------------------
+
+def test_order_row_carries_size_for_and_stake_is_flat(env):
+    r = go(env, row())
+    sf = r["size_for"]
+    assert sf["arm"] == "RIDE" and sf["kelly_placed"] is False and sf["kelly_fraction_live"] == 0.0
+    assert sf["context"] == "props_order_book" and r["stake_usd"] == 1.0
+    assert r["size_for_would_cut"] is False and r["size_for_cut_applied"] is False
+
+
+def test_skips_after_eligibility_keep_reason_and_carry_size_for(env):
+    r = go(env, row(start="2026-12-02T09:30:00+00:00"))  # 10 h to tip, T3 window is 15-60 min
+    assert r["event"] == pao.SKIP_EVENT and r["reason"] == "outside_band"
+    assert r["size_for"]["context"] == "row_level_empty_book"
+    r2 = go(env, row(applied=False))
+    assert r2["reason"] == "no_split_applied" and "size_for" not in r2
+
+
+def test_coverage_credits_layer6_from_props_rows(env):
+    from prediction_market_bot.decision_trees.coverage import order_evidence
+    go(env, row())
+    l6, _ = order_evidence(lines(env))
+    assert ("NBA_PLAYER_POINTS", "T3") in l6
+
+
+def _same_ticker_two_leaves(env):
+    go(env, row())
+    return go(env, row(leaf="NBA|NBA_PLAYER_POINTS|T3|2|na", kept=("minutes_trend@player=flat->RIDE",)))  # same market, same side, other leaf: one exposure
+
+
+def test_cluster_cut_is_logged_but_not_applied_when_switch_off(env):
+    r = _same_ticker_two_leaves(env)
+    assert r["event"] == pao.ORDER_EVENT and r["stake_usd"] == 1.0 and len(env.client.calls) == 2
+    assert r["size_for_would_cut"] is True and "same_game_cluster" in r["size_for"]["binding_caps"]
+    assert r["size_for_cut_applied"] is False
+
+
+def test_cluster_cut_applies_only_when_switch_on(env):
+    env.sw["PROPS_SIZE_FOR_CUTS"] = "on"
+    r = _same_ticker_two_leaves(env)
+    assert r["event"] == pao.SKIP_EVENT and r["reason"].startswith("size_zero:") and len(env.client.calls) == 1
