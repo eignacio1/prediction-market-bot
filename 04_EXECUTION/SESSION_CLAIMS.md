@@ -1634,3 +1634,4 @@
 | 2026-12-05T21:32:13Z | W147.1 | W147.1 D6 NBA props layers 3-5 connector. PURPOSE: D6 NBA per-layer counts (props credit) |
 | 2026-12-05T21:37:19Z | W147.2 | MERGED: NO — PR #736 draft — W147.2: candidate blocks log map_arm; readers score own arm (GG-2057). PURPOSE: PROOF |
 | 2026-12-05T22:09:51Z | W146.6-ADD | CLOSED — W146.6 addendum: stray-branch sweep after Wave 146 (158->109 worktrees) and first box read of leaf_key_fav_read, no forward looks yet (commit `829c842`) |
+| 2026-12-05T22:11:05Z | W147.2 | CLOSED — merge confirmed, HEAD (c349c55) is ancestor of origin/main — W147.2: candidate blocks log map_arm (the map's own arm); readers score it; merged PR #736; per-candidate counts need a box read |
