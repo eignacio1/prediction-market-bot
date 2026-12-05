@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W146.6 after #725 merged: confirm box code has leaf_key_fav_read before its request"
