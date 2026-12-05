@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W146.2 after #729 merge: box HEAD contains the map-arm fix?"
