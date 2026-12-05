@@ -8240,3 +8240,512 @@ The same artifact refused props_arm_orders_install and nhl_inplay_install on 12-
 
 **RESOLVED W142.4 (PR #698, 0fdbd2f; on the box at 1abe48b6).** combo_rfq_demo is judged per scheduled run (cron 18:17Z), the two in-play pollers only for games that started after their first run of the day; `window_sweep` found 3 of 26 windows disagreeing with their schedule, all fixed, and a test fails on any new one. Live proof: `silent_arms_read` on the box 18:17:23Z, ~24 h after the last row: `[OK] NBA combo RFQ demo execution: the 2026-12-03 18:17Z run served 7 game(s) and wrote rows` (the old 12 h window read SILENT here). Not tested live: the missed-run SILENT path (unit-tested only) and a post-18:17Z read.
 
+### GG-164 — T4 MLB cycle log's `game_date` field is wrong on 70% of all rows (45,217/64,396): stamped from UTC wall-clock "today" at write time, not the game's actual date; `(player_id, game_date, threshold)` is not a valid join key without correction, and doubleheaders break it further
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Season passed; 2026 data defect. Write-site fixed at HEAD (`run_t4_mlb_live.py:247`, ticker-derived `game_date`) and the 2026 ledger `game_date` was corrected in place (GG-166 T-429). 2026 rows are the look-back corpus.
+**Reopen trigger:** Reopen if a 2027 cycle log row carries a `game_date` that disagrees with its ticker.
+
+**Current state (2026-10-08, W59.1):** Assertion A still PENDING per entry; related repair work tracked in GG-166/GG-170/GG-185. **Next:** Land T-432 assertion A.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-164 |
+| Category | Data-quality / write-path field-labeling bug, distinct root cause from the already-RESOLVED GG-058 (UTC-midnight rollover dropping in-progress games) but in the same general area of the code — same class of "UTC calendar-day boundary interacting badly with an Eastern-evening game schedule," different mechanism (field mislabeling, not row-dropping). |
+| What was missed | T-421's join-key verification step (task explicitly required checking `(player_id, game_date, threshold)` uniqueness before relying on it, rather than assuming it) found 194/2,132 distinct keys (9.1%) collide when using the row's raw `game_date` field. Root-caused by comparing against the date embedded in each row's own `ticker` (Kalshi's `KXMLBHIT-{YYMONDD}{HHMM}{teams}-{player}{jersey}-{threshold}` format, which reliably encodes the true game date): 45,119 rows have `game_date` exactly one day *ahead* of the ticker's date, plus 98 rows two days ahead — 45,217/64,396 rows total (70.2%) are mislabeled. Sampled rows show the pattern is not a narrow midnight edge case: e.g. `ts=2026-07-03T00:01:16Z`, `ticker=KXMLBHIT-26JUL021940TBKC-...` (game=Jul 2), `game_date field=2026-07-03` — the field reflects the UTC calendar date *at evaluation-cycle write time*, not the game's actual date. Since most MLB games start 18:00-20:00 ET (22:00-01:00 UTC) and run ~3h, the majority of any given game's ~60-90s evaluation cycles land after 00:00 UTC, so `game_date` is off-by-one for most rows of most games by construction — not an occasional artifact. Recomputing the join key with the ticker-derived date instead cuts collisions to 4/2,017 (0.2%), and those 4 are a second, independent, correctly-flagged-by-the-task cause: genuine doubleheaders (`...TBBOSG1...` / `...TBBOSG2...` in the ticker, TB@BOS 2026-07-17) sharing player/date/threshold across two real games — the task brief's own stated concern, confirmed real. |
+| When it should have been caught | Whenever `game_date` was first stamped onto a cycle-log row from wall-clock UTC rather than parsed from the game's own scheduling data — not determinable from this session's read-only access without finding the write-site in `run_t4_mlb_live.py` (out of scope to locate/fix here). |
+| Phases it survived | Untouched through T4 MLB's entire live-measurement history (2026-07-02 onward) — nothing in the T1-focused rollover fix (GG-058/T-215) or any later T4 session checked this field's correctness against the ticker it's stored alongside on every row. |
+| Why it survived | The field is plausible-looking (a valid ISO date, usually close to correct) and nothing consumes it in a way that would surface a one-day skew as visibly wrong — it isn't used as a resolution join key anywhere in the existing pipeline (T4 does not currently join cycle-log rows back to outcomes at all, which is precisely the gap T-421 exists to fill). |
+| Impact | Any future code — this session's or otherwise — that joins/groups T4 MLB cycle-log rows by the literal `game_date` field will silently merge cycles from two different games (pre-midnight tail of one game, most of the next day's game) for the same player/threshold, corrupting per-game outcome resolution and any calibration/Brier analysis built on it. T-421's outcome-join store works around this by deriving the game date from the ticker instead of trusting the row field, and documents the workaround in its design doc rather than silently using the broken field. |
+| Discovery | This session (T-421, decoupled-outcome-store), 2026-08-05, during the task-mandated join-key uniqueness verification step (explicitly required: "Verify this is actually unique before relying on it... State what you find; do not assume") — found by cross-checking the row's `game_date` field against its own `ticker`'s embedded date rather than trusting the field at face value. |
+| Resolution | Not built this session — out of T-421's hard scope fence (no changes to `run_t4_mlb_live.py`'s write path). Workaround (not a fix) applied in the new read-only outcome-join store: derive game date from `ticker` via regex, never from the raw `game_date` field. A real fix would locate and correct whatever produces the `game_date` field at write time (likely a `datetime.utcnow().date()` call that should instead parse the game's own start time/date) — left for the operator to prioritize and staff. |
+| Status | OPEN — new, unstaffed, MEDIUM. |
+
+**T-431 addendum note (2026-08-11):** per `04_EXECUTION/ACTIVE_QUEUE.md` (T-431 prompt block), this gap's write-site was fixed by T-429, but that alone does not close it. GG-164 stays OPEN pending BOTH (1) the historical backfill of the 45,217 already-mislabeled cycle-log rows, and (2) T-433's executable-assertion requirement (ADR-0007 amendment: no gap may be marked RESOLVED without a checked assertion, not a prose claim) — this is the same class of failure T-433 exists to prevent: GG-164's own record does not yet have such an assertion. Do not close this on the write-site fix alone.
+
+</details>
+
+---
+
+### GG-166 — `run_resolve_mlb.py` consumes the same corrupted `game_date` field GG-164 documented, and silently resolves T4M-PROJ positions against the wrong day's box score for ~44% of the epoch-12 clean cohort — corrupting live paper-trading WIN/LOSS/pnl, not just a future-risk join key
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** CRITICAL
+
+**Reason:** Season passed (ended 2026-10-29). Code fix at HEAD: `src/prediction_market_bot/run_resolve_mlb.py:360` `_verify_official_date` (fail-closed officialDate cross-check, used at :320) and `:621` `game_date_ticker_mismatch` refusal; `run_t4_mlb_live.py:247` derives `game_date` from the ticker. What remains is 2026 data: the 93 stale-outcome positions, flagged `game_date_corrected_but_outcome_stale`; re-deriving them rewrites the live ledger (never-list) and the 2026 rows are the look-back corpus.
+**Reopen trigger:** Reopen if the same refusal fires in 2027 or the 2026 corpus is scored without the stale flag.
+
+**Current state (2026-10-08, W59.1):** Entry's own status: code fixed, 93 positions outstanding pending outcome-store coverage; not re-derived this session. **Next:** Finish outcome-store coverage for remaining 93.
+
+**T-429 (2026-08-07) update — full blast radius measured, code hardened both sides, `game_date` field corrected in place; `actual_hits`/`outcome`/`pnl` re-derivation for closed positions explicitly NOT done this session:**
+
+- **B1 (write-site fix, `run_t4_mlb_live.py`):** the `date.today()` UTC-wall-clock stamp at position-open is replaced with a ticker-derived date, closing the corruption at its source for all future positions.
+- **B2 (read-site hardening, `run_resolve_mlb.py`):** `_resolve_pool()` now independently re-derives the game date from each position's own `kalshi_ticker` (same anchored regex T-421 validated at 100% reliability across 2,021 tickers) and **refuses to resolve** — logs `game_date_ticker_mismatch` via `AuditLogger.warning` and skips — any position where the stored `game_date` disagrees with the ticker. This turns future instances of this bug into a loud, visible refusal instead of a silent wrong-day resolution.
+- **B2a:** checked T-416's 17 remaining stuck T1/MAIN `aged_open` positions against this same ticker-vs-`game_date` test — **0/17 mismatches**. T-416's positions are unrelated to GG-166 (genuine data absence, not date corruption); T1/MAIN's daily-batch write path does not share T4's long-running-session UTC-midnight-rollover mechanism.
+- **B3 (true blast radius, superseding the "~44% of epoch-12" estimate above):** measured ticker-vs-`game_date` mismatch across **every** `logic_epoch` in the full T4M-PROJ ledger (2,193 closed + 223 open positions), not just the 156-position epoch-12 clean cohort this entry originally scoped to:
+
+  ```
+  epoch=1:  total=122 mismatch=79  (64.8%)
+  epoch=2:  total=122 mismatch=0   (0.0%)   ← only clean epoch
+  epoch=3:  total=666 mismatch=247 (37.1%)
+  epoch=6:  total=143 mismatch=49  (34.3%)
+  epoch=7:  total=184 mismatch=49  (26.6%)
+  epoch=8:  total=799 mismatch=689 (86.2%)
+  epoch=12: total=157 mismatch=107 (68.2%)
+  OVERALL:  total=2193 mismatch=1220 (55.63%)
+  open_positions: 223/223 (100%) mismatched
+  ```
+
+  This is far larger than the original 44%/epoch-12-only estimate. **Every epoch's historical P&L/win-rate figure except epoch 2 is now known to rest on a ledger with material, non-random date corruption** — this is not confined to the clean cohort or to epoch-12.
+- **Ledger correction applied (not a full "re-resolve"):** `scripts/correct_t4_game_dates.py` (new, network-free, dry-run-by-default, mirrors `scripts/repair_stuck_mlb_positions.py`'s pattern) corrected the `game_date` field in place for all 1,220 closed + 223 open mismatched positions on the VPS ledger, after a verified backup (`paper_portfolio_mlb_t4.pre_gg166_correction_20260807T052850Z.json`). Closed positions were additionally flagged `game_date_corrected_but_outcome_stale: True` — **their `actual_hits`/`outcome`/`pnl` were deliberately NOT re-derived.** Re-deriving true outcomes for ~1,220 already-resolved positions requires live re-fetches against the MLB Stats API/ESPN, which GG-084 (T-416/T-422) showed escalates to a 100% Fastly-CDN block partway through any sequential batch from the VPS's own datacenter IP. The known-safe mitigation is the two-phase fetch-off-VPS/apply-on-VPS split T-422 used for the 5-position T1/MAIN repair — not attempted here; this is the single largest piece of GG-166 remediation still outstanding.
+- **B4 (recompute clean_n/mean/stdev/n\*, `logs/t4_mlb_resolved_ledger.jsonl` rebuilt via `scripts/build_t4_resolved_ledger.py` from the now-`game_date`-corrected portfolio, then `scripts/run_power_calc.py` re-run):** result is **numerically IDENTICAL to the pre-correction baseline** — `clean_n=157, mean_pnl/bet=$+0.3793, stdev_pnl/bet=$1.8821, n*=267` (raw_n=2193, win_rate=0.570 across the full rebuilt ledger). This is expected, not a null result: `clean_n`/mean/stdev are computed from `outcome`/`pnl`, which this session's fix did not touch — only `game_date` was corrected. **The actionable finding is structural, not numeric: the current clean_n=157 cohort (epoch 12) is exactly the epoch-12 population in the B3 table above, meaning 107/157 (68.2%) of the positions backing today's live `n*=267` governance target carry a `game_date` that was wrong at resolution time.** The power-calc baseline itself must be treated as unverified, not merely "unchanged," until those 107 positions' outcomes are re-derived.
+- **Not done earlier this session (now complete): epoch decision, Step 4 write-recency detector, downstream-doc flagging — see below for what is still open.**
+
+- **B5 (2026-08-07, later same day, T-429 continuation) — cross-check vs. T-421's decoupled outcome store, run to completion. Confirms the `game_date` fix is working; discovers a second, distinct, similarly-sized disagreement source that GG-166's original diagnosis does not explain.**
+
+  The T-421 outcome-store backfill (`scripts/build_t4_outcome_store.py`, parallelized this session with a `--workers` flag — I/O-bound HTTP fetches, no correctness change) was run to completion **off the VPS** (local network — GG-084's Fastly-CDN block is specific to the VPS's datacenter IP, not to the script itself; verified via direct `curl`/`ssh` A/B before running): **1,943/2,021 tickers resolved (96.1%), 78 permanently unresolved** after exhausting all three sources (MLB_R, MLB_P, ESPN) twice each with null results — a documented, expected terminal state, not a bug.
+
+  `logs/t4_mlb_resolved_ledger.jsonl` was rebuilt fresh (`scripts/build_t4_resolved_ledger.py --pull`, read-only ssh `cat` of the live VPS portfolio) against the now-corrected portfolio: raw_n=2,416 resolved positions, clean_n (epoch≥12)=187. Re-running T-426's own unmodified Task 1 script (`scripts/run_t426_shadow_power_calc.py`) against this corrected ledger + the completed store gives:
+
+  ```
+  clean_n (epoch>=12) = 187, all 187 matched a resolved store row (0 unmatched, 0 unresolved-in-store)
+  hits_agree=118  hits_disagree=69   (36.9%)
+  outcome_agree=140 outcome_disagree=47 (25.1%)
+  ```
+
+  **First check — does the original root cause (ticker-date vs. recorded `game_date` mismatch) still explain this?** No. Direct check of every one of the 187 clean-cohort rows: **187/187 (100%) now have `game_date == ticker-derived date`** — B1's write-site fix has fully eliminated the date-corruption mechanism for this cohort; zero mismatches remain (versus 107/157, 68.2%, before the fix). This is confirmation the B1/B2 fix works as designed.
+
+  **But the disagreement did not go away — it persists at a similar magnitude (36.9%/25.1% now vs. 44.2%/30.1% pre-fix) with the date-mismatch mechanism ruled out.** This is a second, distinct, currently-unexplained disagreement source. What was checked and ruled out this session: (a) not concentrated on one bad data day — disagreement rate is roughly even across all four dates in the cohort (41%, 37%, 29%, 26% for 07-31/08-01/08-02/08-03 respectively); (b) not a doubleheader/game-number ambiguity — zero player+game_date pairs in the clean cohort have more than one distinct ticker start-time/team-pair combination, so there is no same-day second-game collision to misattribute. Root cause **not yet identified**. One structural observation not yet investigated: the ledger's original resolution ran ~2026-08-02 (per `resolved_at`), while the store's independent re-fetch ran 2026-08-07 — a 5-day gap during which the same MLB Stats API endpoint was queried twice for the same, already-final game. Whether the API can return a different `actual_hits` value for a closed game on a later query (e.g. official scorer correction, box-score revision) is an open question, not a confirmed explanation.
+
+  **This is registered here, under GG-166, rather than as a new gap, because it was discovered by GG-166's own B5 follow-on and directly bears on the same governance question (is the T4M-PROJ clean_n=187 cohort trustworthy for GG-004/APR-0024?) — but it is explicitly a different mechanism than GG-166's diagnosed root cause and should not be assumed fixed by the `game_date` correction.** Net effect: the T4M-PROJ power-calc baseline remains unverified — not because the original bug persists (it doesn't, confirmed above), but because an independent, undiagnosed ~26-37% disagreement rate between the ledger's own resolution and an independently-sourced re-fetch is still present in the current clean cohort. Recommend continuing to treat GG-166 as a G6/GG-004 blocker until this second source is root-caused. Not staffed further this session — flagged for the operator to prioritize, per this project's capability-boundary standard (surface, don't unilaterally chase into `src/` changes beyond this task's fence).
+
+  **T-431 update (2026-08-10/11) — root-caused, registered separately as GG-170 (OPEN, CRITICAL):** the "5-day gap / box-score revision" structural observation noted above was the right instinct but not quite the mechanism. Three independent live-API ground-truth queries (Jackson Merrill, Freddie Freeman, Yordan Alvarez) confirmed the MLB Stats API's `gameLog` `date`-to-split labeling is transiently unstable near real-time: a delayed/retried resolution querying the identical `(player_id, game_date)` pair can return `game_date`+1's true hit total instead of `game_date`'s, with no error signal — explaining the pre-existing 44/44-vs-0/44 earliest-resolved-matches/latest-resolved-mismatches pattern. This is registered as **GG-170**, not folded into this entry, because it is a distinct external-data-source mechanism (API-side date-label instability) rather than an escalation of GG-166's own write-time `date.today()` bug (which remains fixed and confirmed dead — 0/187 mismatches). See GG-170 for full detail. Task 2 (re-deriving the ~1,220 `game_date_corrected_but_outcome_stale` positions, described below) was investigated but not executed this session — its target file (`paper_portfolio_mlb_t4.json`) is VPS-only, not present in this worktree, and that population is very likely dominated by this entry's already-fixed write-time mechanism rather than GG-170's newly-found API-timing mechanism; conflating the two in one re-derivation pass would risk mis-attributing outcomes, so it is left for a dedicated, VPS-coordinated follow-on.
+
+- **Still not done (tracked as follow-on):** re-deriving true outcomes for the ~1,220 positions flagged `game_date_corrected_but_outcome_stale: True` (requires the two-phase fetch-off-VPS/apply-on-VPS write-back pattern, since unlike B5's read-only cross-check this would write to the live ledger) — separate, larger, and out of B5's scope; and root-causing the new B5 disagreement source described above.
+
+- **T-437 (2026-08-11/12) update — the follow-on above is now done. GG-170 authority settled at n=69, the two mechanisms separated, ledger re-derived, and the power-calc baseline flips.**
+
+  **Task 1 — GG-170 authority, n≥50 (actual n=69, the full date-clean disagreement pool):** fresh live re-fetches (MLB Stats API primary / ESPN fallback), run days after the original disagreements, against every (`player_id`, `game_date`) pair in Set A (date-clean, i.e. ticker-matched `game_date`, where ledger `actual_hits` disagreed with the T-421 store). Result: **69/69 STORE, 0/69 LEDGER, 0/69 NEITHER.** The store is authoritative — confirmed at n=69, not the earlier n=3 spot-check. No third mechanism found (the "matches neither" bucket, the condition that would have blocked Task 2/3, was empty).
+
+  **Task 1 also surfaces a materially worse timing picture than GG-170's original framing.** All 69 sampled disagreements were *originally* resolved ~54.7–54.9h after `game_date` (a tight cluster, consistent with `_resolve_pool()`'s `>48h` aged-open grace-period retry picking them up on the first eligible cron pass) — and were **still wrong at that point**. They only became reliable somewhere between then and the store's build date (2026-08-07, T-421) or this session's re-fetch (2026-08-11) — i.e. the MLB Stats API's `gameLog` date-label instability GG-170 diagnosed is not a narrow "near-real-time" window; it was still actively wrong at +2 days for this entire sample. See GG-170 for the full timing writeup and T-437's proposed mitigation (design-only, not built).
+
+  **Task 2 — mechanism separation over the full 1,220-position stale population** (GG-166's write-time bug vs. GG-170's read-time API instability vs. neither), using the store as ground truth:
+
+  ```
+  GG166 (store hits != ledger hits — GG-166's wrong-day query is a sufficient explanation): 757 (62.0%)
+  NEITHER (store hits == ledger hits — wrong-day query coincidentally landed on the right total): 370 (30.3%)
+  UNRESOLVED (no resolved store row — needs a future live fetch, not attempted this session): 93 (7.6%)
+  ```
+
+  Framing note: this uses a GG166/NEITHER/UNRESOLVED split rather than a literal GG-166/GG-170/neither three-way split, because GG-170's specific mechanism (instability on an otherwise-*correct*-date query) does not apply to a population that, by construction, queried the *wrong* date at original resolution — GG-166's wrong-day query is already a sufficient explanation for every GG166-tagged disagreement, with no need to additionally invoke GG-170. GG-170 as its own mechanism is fully characterized by Task 1's n=69 date-clean sample instead.
+
+  **Task 3 — re-derivation, applied to the live VPS ledger.** `scripts/t437_task3_rederive_outcomes.py --apply`, gated behind the same advisory `fcntl.flock` discipline `PaperTrader._file_lock()` uses (to avoid racing the live T4 process), backed up automatically (`paper_portfolio_mlb_t4.pre_t437_rederivation_20260812T001532Z.json`) before write. 757 GG166 positions had `actual_hits`/`outcome`/`pnl` overwritten from the store (old values preserved under `_pre_t437_rederivation` per-position for audit); 370 NEITHER positions had only the `game_date_corrected_but_outcome_stale` flag cleared (no value change); 93 UNRESOLVED positions were left fully untouched, flag still set. Net applied P&L delta: **-$109.9643**.
+
+  Before/after power-calc, same clean_n=453 population (epoch≥12 — grown from the earlier clean_n=157/187 snapshots via ordinary trading volume since; not itself part of this correction), pre- vs. post-correction outcome data:
+
+  ```
+  BEFORE (pre-t437, using the automatic backup): clean_n=453, n*=328  → TARGET MET
+    mean_pnl/bet=$+0.3113  stdev_pnl/bet=$1.7126
+  AFTER  (post-t437, live ledger):               clean_n=453, n*=839  → TARGET NOT MET (needs 386 more clean bets)
+    mean_pnl/bet=$+0.1772  stdev_pnl/bet=$1.5593
+  ```
+
+  **This is a G6-relevant governance finding, not just a data cleanup: correcting the GG-166 write-time date bug's downstream outcome corruption flips T4M-PROJ's own commercial-validation gate from TARGET MET to target NOT met, and roughly halves the measured mean edge per bet.** The prior TARGET MET reading (and every `n*`/mean/stdev figure derived from `logs/t4_mlb_resolved_ledger.jsonl` before this correction) was computed on a ledger where 68.2%+ of the epoch-12 clean cohort carried a wrong `game_date` and, for 62% of that stale-flagged subset, a directly wrong outcome/pnl. Do not cite the pre-T-437 `clean_n=157/187, n*=267/...` figures as current; they are superseded by this correction the same way the earlier B4/B5 snapshots were superseded by population growth.
+
+  **Residual, not corrected this session:** 93 UNRESOLVED positions remain flagged `game_date_corrected_but_outcome_stale: True` with unchanged (potentially wrong) outcome/pnl — the T-421 store has no resolved row for them. A future session should extend the outcome store (two-phase off-VPS-fetch/on-VPS-apply, GG-084) to cover these 93 specifically, then re-run `t437_task3_rederive_outcomes.py --apply` (it already skips anything the store can't resolve, so it is safe to re-run once the store grows).
+
+  **Proposed mitigation (design-only, per T-437's explicit scope — not built):** GG-170's window of unreliability is now evidence-bound at ≥55 hours post-`game_date` (69/69 wrong at that point) and known-reliable by ≥7 days (T-421 store) / ≥11 days (this session's re-fetch), with no sampled data points in between to narrow it further. Recommend `run_resolve_mlb.py` treat any resolution attempt as provisional until a second independent re-fetch, taken no sooner than 7 days after the first, agrees with it — i.e. a reconcile-on-reread design rather than a single trust-after-N-hours wait, since the true stabilization point within the 2–7 day window is not established by this dataset and a fixed-N wait risks being either too short (data) or unnecessarily long (a single conservative N=7d for every position, most of which likely stabilize earlier).
+
+  Scripts (`t437_task1_settle_check.py`, `t437_task2_classify.py`, `t437_task3_rederive_outcomes.py`) live in `scripts/`, committed on `session/20260811T235604Z-t437-outcome-authority`.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-166 |
+| Category | Data-integrity bug with a direct P&L consequence — escalation of GG-164, not a duplicate. GG-164 characterized `game_date` as a mislabeled field with no active consumer ("it isn't used as a resolution join key anywhere in the existing pipeline"); this entry shows that claim is false for the ledger's own `game_date` field on position records, which IS consumed as a resolution join key, with a measured, non-hypothetical P&L impact. |
+| What was missed | T-426 (this session), building a decoupled outcome-measurement store independent of the paper-trading ledger, ran an agreement check between the store's ticker-derived `actual_hits` and the ledger's own recorded `actual_hits` for the T4M-PROJ epoch-12 clean cohort (156 matched, store-resolved positions). Found 69/156 (44.2%) hit-value disagreements and 47/156 (30.1%) outcome (WIN/LOSS) disagreements — far above noise. Root-caused by checking each disagreement's ledger `game_date` field against the true game date embedded in that position's own `kalshi_ticker` (Kalshi's `KXMLBHIT-{YYMONDD}...` format): **100% of the 69 hit-disagreements coincide exactly with a mismatched `game_date` (69/69); 0% of date-matched positions disagree (0/87).** Mechanism confirmed in code: `run_t4_mlb_live.py:1519` stamps `game_date = date.today().isoformat()` (UTC wall-clock at write time — the exact GG-164 bug pattern) onto the position record at bet-entry, and `run_resolve_mlb.py`'s `_fetch_mlb_hits()` (lines ~436-441, 214-221) later queries the MLB Stats API using that position-level `game_date` field as an exact-match key against `split.get("date")` in the player's season gameLog. When the (wrong) recorded date happens to also be a game day for that player's team — common, since MLB teams play near-daily — the API silently returns a valid split from a **different game**, producing wrong `actual_hits`, wrong `outcome`, and wrong `pnl` with no error, no warning, and no visible signal that resolution used the wrong day. |
+| When it should have been caught | At GG-164's own discovery (2026-08-05, T-421) — that entry's "Why it survived" field asserted the field had no consuming join, which was not verified against `run_resolve_mlb.py` before being written. A one-file grep (`grep -n game_date src/prediction_market_bot/run_resolve_mlb.py`) at that time would have found the same consumption path this session found. |
+| Phases it survived | Every T4M-PROJ resolution run since `run_t4_mlb_live.py`'s position-open write path began stamping `game_date` this way — i.e., plausibly the entire T4 MLB paper-trading history, not just epoch-12. This session only checked the epoch-12 clean cohort (156 positions); the raw (non-clean-filtered) resolved-position count is 2,193 per the same `run_power_calc.py` baseline this session used, so the affected population may be much larger than 69. |
+| Why it survived | Same root cause as GG-164: the field is plausible-looking (a valid ISO date, close to correct) and a wrong-game resolution produces a normal-looking WIN/LOSS/pnl record with no error signal — nothing in the pipeline cross-checks a resolved position's outcome against an independent source. This session's decoupled outcome store is the first artifact in the project with an independent enough data path to surface the mismatch at all. |
+| Impact | **Directly affects G6 gate evidence.** T4M-PROJ's current governance baseline (`exp_output/T323-POWER-CALC/power_calc_results.json`, re-run this session): `clean_n=157, mean_pnl/bet=$+0.3793, stdev_pnl/bet=$1.8821`. If ~44% of that clean_n's underlying positions have wrong outcome/pnl (consistent with the measured 44.2% rate in the 156-position matched subset), the mean/stdev feeding `n*` and the go/no-go P&L sign are both unreliable as currently computed. This is squarely inside GG-004/APR-0024's commercial-validation gate — a governance-grade verdict must not be drawn from the current ledger until this is fixed and the affected positions are re-resolved. Per T-426's explicit scope fence, none of this session's numbers (shadow `mu`/`sigma`, Task 2/3 figures) are being reported as governance-grade for the same reason — this gap is the reason, not merely correlated with it. |
+| Discovery | T-426 (2026-08-06), Task 1 (agreement check) of the decoupled-outcome-store shadow power-calc, immediately upon finding a 44%/30% disagreement rate against a value (`hits_agree`/`hits_disagree`) the task brief expected to be a near-total-agreement sanity check. |
+| Resolution | Not built this session — out of T-426's hard scope fence (read-only, no `src/` changes). The correct fix has two parts, both left for the operator to staff: (1) fix `run_t4_mlb_live.py`'s write-time `game_date` stamp to parse the game's actual scheduled date rather than `date.today()` (this also fixes GG-164 at the source, since both appear to derive from the same variable); (2) re-resolve every already-resolved T4M-PROJ position (and check other bands using the same `run_resolve_mlb.py` path) against the corrected date or the ticker-derived date directly, and recompute `clean_n`/mean/stdev/`n*` from the corrected ledger before treating the current power-calc baseline as valid. Until (2) is done, GG-004's live n-count/clean_n status should be read as unverified, not merely pending-more-data. |
+| Status | OPEN — new, unstaffed, CRITICAL. Recommend treating as a G6 blocker alongside GG-004 until resolved. |
+
+</details>
+
+---
+
+### GG-170 — MLB Stats API `gameLog` date-label is transiently unstable in near-real-time; a delayed/retried resolution query can bind to `game_date+1`'s true hit total instead of `game_date`'s, root-causing the second B5 disagreement source GG-166 left unexplained
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** CRITICAL
+
+**Reason:** Season passed. The mitigation named in the entry is built and at HEAD: Code fix at HEAD: `src/prediction_market_bot/run_resolve_mlb.py:360` `_verify_official_date` (fail-closed officialDate cross-check, used at :320) and `:621` `game_date_ticker_mismatch` refusal; `run_t4_mlb_live.py:247` derives `game_date` from the ticker. The 2026 resolutions it could not cover are look-back corpus.
+**Reopen trigger:** Reopen if a 2027 resolution binds to the wrong day despite the officialDate check.
+
+**Current state (2026-10-08, W59.1):** CRITICAL external-source instability; no fix evidence this session. **Next:** Pin resolution query to dated gameLog and cross-check totals.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-170 |
+| Category | External data-source instability, not a code bug — sibling to GG-166 (same governance impact, T4M-PROJ clean_n trustworthiness) but a structurally distinct mechanism: GG-166 was our own write-time date-stamping bug (fixed, confirmed dead, 0/187 mismatches); this is the MLB Stats API itself returning an ambiguous/incorrect `date`-labeled split on a later query for an already-resolved game. |
+| What was missed | T-431 (this session) tested GG-166's B5 follow-on question — a 36.9%/25.1% (hits/outcome) disagreement rate between the ledger's own resolution and T-421's independently-sourced outcome store, persisting at similar magnitude even after GG-166's `game_date` fix was confirmed 100% effective (0/187 mismatches in the current clean cohort). Direct code re-read of `run_resolve_mlb.py` ruled out any arithmetic/date-handling bug on our side: `_fetch_mlb_hits()` performs a pure exact-string-match, `split.get("date","") == game_date`, against the first matching split in the MLB Stats API's own `gameLog` response — no date offset, no timezone conversion, no our-side computation of any kind. Three independent live-API ground-truth queries this session (Jackson Merrill id=701538, Freddie Freeman id=518692, plus an earlier Yordan Alvarez check) confirmed: for each of these players' disagreeing ledger positions, the ledger's `actual_hits` value exactly matches the true hit total for **`game_date`+1**, while the store's (later-refetched, from a local non-VPS machine) value exactly matches the true hit total for `game_date` itself — i.e., the same `(player_id, game_date)` query pair, issued at two different times, returned two different hit totals, one of which is objectively wrong for the requested date. This is consistent with, and gives a causal mechanism for, the pre-existing deterministic pattern already established before this session: across all 44 tickers in the full ledger with >1 distinct `actual_hits` value sharing a ticker, the EARLIEST-resolved position matches the independently-sourced store 44/44 times, and the LATEST-resolved position matches it 0/44 times — i.e. resolving sooner after the game is safe, resolving later (a delayed or retried resolution against the identical join key) risks silently binding to the wrong day's split. |
+| When it should have been caught | Could not reasonably have been caught before GG-166's B5 cross-check existed — this requires an independently-sourced, differently-timed re-fetch to detect at all, since our own code performs no incorrect operation; the API itself is the source of the discrepancy. GG-166's B1 fix (ticker-derived `game_date`, correct at write time) does not protect against this, since the mechanism doesn't require an incorrect `game_date` — it happens even when `game_date` is already correct, purely as a function of *when* the resolution query is issued. |
+| Phases it survived | Plausibly the entire T4M-PROJ resolution history — any resolution that ran later than the game's near-real-time window (a delayed cron run, a retry after a transient failure, a backfill) is a candidate instance, independent of the epoch/game_date-corruption timeline GG-166 already measured. Not yet measured across the full ledger this session — only the 187-position epoch-12 clean cohort GG-166/B5 already isolated. |
+| Why it survived | Nothing in the pipeline cross-checks a resolved position's `actual_hits` against a second, independently-timed source — GG-166's B5 outcome-store cross-check is the first artifact in the project with an independent enough data path to surface this at all, and even then only because T-431 traced the *remaining* disagreement (after ruling out the already-fixed `game_date` mechanism) back to API-side timing rather than assuming it was already explained. |
+| Impact | Same governance surface as GG-166: directly bears on whether the T4M-PROJ `clean_n=187` cohort (and the `n*`/mean/stdev feeding GG-004/APR-0024) is trustworthy. Unlike GG-166's mechanism (which is now understood, fixed at the write site, and bounded to positions with a corrected-but-stale `game_date`), this mechanism has no known fix yet — a resolution can be individually correct in every way our code controls (right `game_date`, right join, right gating on `abstractGameState=="Final"`) and still resolve to the wrong day's outcome, purely as a function of query timing against an external API whose date-labeling is not guaranteed stable near real-time. Recommend continuing to treat T4M-PROJ's power-calc baseline as unverified pending a mitigation (e.g., a mandatory minimum resolution delay past game-final, or a second-source cross-check before accepting a resolution as final) — this is a live, unresolved architectural gap in `run_resolve_mlb.py`'s resolution timing, not a one-time data-correction task like GG-166's `game_date` fix was. |
+| Discovery | T-431 (2026-08-10/11), Task 1 of this session's charter (root-cause the B5 disagreement GG-166 left unexplained), via direct live MLB Stats API ground-truth queries against three players' disagreeing positions, cross-referenced against the pre-existing 44/44-vs-0/44 earliest/latest deterministic pattern. |
+| Resolution | Not built this session — out of T-431's scope fence (`scripts/` and the ledger only, with backup; no changes to `run_resolve_mlb.py` or any production pipeline file). A real fix requires a staffed follow-on to design and implement a mitigation in `run_resolve_mlb.py`'s resolution timing/gating logic (candidates: enforce a minimum delay after `abstractGameState=="Final"` before accepting a resolution as terminal; or add a second, differently-timed confirmatory fetch before writing `actual_hits`/`outcome`/`pnl`) — left for the operator to prioritize and staff. Separately, and NOT attempted this session per the HARD STOP condition governing Task 2/3: re-deriving outcomes for the ~1,220 `game_date_corrected_but_outcome_stale`-flagged positions (GG-166's own follow-on) targets a different, VPS-only file (`paper_portfolio_mlb_t4.json`, not present in this worktree) and is very likely dominated by GG-166's already-understood, already-fixed mechanism rather than this session's newly-found API-timing mechanism — the two should not be conflated when that re-derivation work is eventually staffed. |
+| Status | OPEN — new, unstaffed, CRITICAL. Recommend treating as a G6/GG-004 blocker alongside GG-166 until a mitigation is designed. |
+
+</details>
+
+**2026-08-17 update (T-458):** Mitigation built. (1) A new `_verify_official_date()` cross-check in `run_resolve_mlb.py`'s `_fetch_mlb_hits()` queries the MLB Stats API's `/api/v1/schedule?gamePk=` endpoint for the split's `gamePk`'s authoritative `officialDate` and refuses the resolution (returns `None`, fail-closed on both a confirmed mismatch and an inconclusive lookup) unless it exactly confirms the requested `game_date` — a second, independent signal beyond the `gameLog` split's own `date` label this gap found untrustworthy near real-time. (2) No new settle-window code was needed: a refusal here falls through the existing Postseason→ESPN fallback chain and, failing those, the pre-existing 48h aged-open retry window — reusing infrastructure that already never silently drops or guesses a value. (3) Backfill of already-corrupted epoch-12 rows was scoped, not executed (out of session scope): 532 closed T4M-PROJ epoch-12 positions carry the mismatch; 0 of 532 are currently re-derivable from the T-421 outcome store, not from a matching-key defect (ruled out) but because the store's own data coverage ends 2026-08-03, before the affected range (2026-08-07 onward) begins — all 532 are theoretically re-derivable via a direct re-query using the ticker's true date, reusing `fetch_actual_hits()` (now guarded by this fix), but building that backfill is a follow-on. (4) `assert_ledger_invariants.py` now prints a loud `[GG-170 RECURRENCE]` stderr banner and appends a `recurrence_alarm` JSONL report line whenever assertion A's violations include the *current* max `logic_epoch` for a band — confirmed firing against real data (`654 NEW ticker/game_date mismatches` for T4M-PROJ epoch 12), exit code unchanged (still 0, `--strict` not promoted). Independently re-verified the operator's cited epoch-12 figure while doing this: the correct closed-only violation rate is **532/719 = 74.0%**, not the cited 654/719 = 91.0% (654 is an all-status-combined count — 532 closed + 46 open + 76 rejected — not closed-only); 74.0% is still up from CLAUDE.md Q7's 69.9% (2026-08-11), supporting the "still accruing" direction of the claim even though the specific figure needed correction. Full detail: `DECISION_LOG.md` 2026-08-17, T-458. **A separate, unexplained anomaly surfaced during this verification — all 532 corrupted closed rows resolved strictly after the sibling GG-166 guard's confirmed deployment, which should have refused them — registered as [[GG-185]] rather than chased in this session (Hard Rule 11).**
+
+---
+
+### GG-196 — Outage-window (08-04..08-07) sub-bucket of the repaired epoch-12 cohort shows anomalous P&L nearly matching the pre-repair corruption artifact
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Season passed; the entry is about an anomalous 2026 outage-window sub-bucket (game_date 08-04..08-07) of 2026 data. 2026 rows are the look-back corpus.
+**Reopen trigger:** Reopen if the 2026 corpus is scored with this bucket unflagged.
+
+**Current state (2026-10-08, W59.1):** 2026-10-07 recompute from VPS t4_mlb_resolved_ledger.jsonl (4127 rows; T4M-PROJ epoch-12 WIN/LOSS n=1898): outage bucket game_date 08-04..08-07 n=153 mean pnl/bet +0.2751 (win 49.7%) vs pre-outage n=187 +0.0163 and post-outage n=1558 -0.0875; anomaly persists after repair, outcome-store accuracy for that window still unaudited. **Next:** Spot-check ~20 outage-window rows' outcome/actual_hits against box scores/Kalshi settlement (ADR-0071) to test the outcome-store reliability hypothesis.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-196 |
+| Category | Measurement integrity — a sub-population inside a just-repaired dataset still looks anomalous even after the known corruption (GG-166-class date/outcome mismatch) is corrected. |
+| What was missed | `ADR-0055` (T-477, 2026-08-20) pre-registered a dry-run repair of the 532 corrupted `logic_epoch`-12 closed positions and, per its own §5 pre-registered suspicion threshold (+0.15/bet), found that while the **pooled** repaired cohort (n=719, mean +0.0652/bet) does not cross it, the **outage/transition sub-bucket** (`game_date` 2026-08-04..08-07, n=144) does: mean +0.3037/bet, SE 0.1382, win rate 50.7% — nearly identical to the pre-repair corrupted-population artifact figure (+0.3085/bet) that this whole repair exists to correct away from, and well above both the pre-outage clean anchor (+0.0163) and the post-outage bucket (+0.0002). |
+| When it should have been caught | This session (T-477), which is why it is being registered now rather than left for a later session to rediscover. |
+| Phases it survived | N/A — newly surfaced by this session's dry-run; not a previously-known gap. |
+| Why it survived | The repair rule (ADR-0055 §2) corrects `game_date` and re-derives `outcome`/`pnl` from the T-421 decoupled outcome store, but assumes the outcome store itself is uniformly reliable across all dates. The 08-04..08-07 window is exactly the GG-163 ESPN-403 outage window, and its outcome-store coverage was the most recently and narrowly backfilled part of T-470's 2026-08-20 extension — plausible that the store's own resolution accuracy is not uniform across that specific window, which the repair's assertions (STEP 2, all passed) do not test for. |
+| Impact | Medium — does not affect live capital or sizing directly (this repair is a dry run only, nothing has been written to the production ledger), but if the in-place repair (D1) is authorized before this is investigated, a real bias could be baked into the corrected ledger under the appearance of a clean fix. Also directly affects how much weight epoch 12's edge question (separate from this repair, per ADR-0055 §6) should give to games played during that window. |
+| Discovery | T-477 (2026-08-20), `scripts/t477_dryrun_epoch12_repair.py` STEP-3 regime-boundary split, computed per ADR-0055 §4's pre-registered (not post-hoc) date-boundary definition. |
+| Resolution | Not started — register-and-stop per Hard Rule 11 (out of T-477's one-deliverable scope, which was pre-registration + dry-run, not investigation of an anomaly the dry-run surfaces). Candidate follow-on: audit the outcome store's `t4_mlb_outcome_store.jsonl` records specifically for `game_date` 2026-08-04 through 08-07 against a fresh independent source, before D1 (ADR-0055 §7) is decided. |
+| Status | OPEN — unstaffed. |
+
+</details>
+
+---
+
+### GG-190 — T-471: the step-function onset of GG-185's game_date corruption (0/77 mismatched under commit `cbd09ae`, 532/532 under `687bf9e`) is not explained by any source-code, deploy, or environment difference found between the two commits — root cause NOT found, evidence bounded and next steps specified
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** HIGH
+
+**Reason:** Season passed; the defect is in 2026 data. The onset root cause was never found, but the mechanism is moot at HEAD: `run_t4_mlb_live.py:247` derives `game_date` from the ticker and `run_resolve_mlb.py:621` refuses a mismatch. 2026 rows are the look-back corpus.
+**Reopen trigger:** Reopen if `game_date_ticker_mismatch` fires in 2027.
+
+**Current state (2026-10-08, W59.1):** Root cause NOT found per entry; no new evidence this session. **Next:** Run the entry's specified next steps.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-190 |
+| Category | Unresolved anomaly — sibling to GG-166/GG-170/GG-185 (same T4M-PROJ epoch-12 ledger-trust surface). GG-185's 2026-08-19 strategic review found the 8.5-day VPS deploy gap (T-465's root cause) cannot alone explain a step function, since guard-absence is constant across both the clean and corrupted cohorts. T-471 was tasked with finding the actual write-time trigger. It was not found within session budget; this entry records what was ruled out and what remains untested. |
+| What was missed | The precise mechanism by which two runtime windows — `cbd09ae` (deployed 2026-08-02T00:07:26Z, confirmed running through its last stop 2026-08-07T05:06:04Z) and `687bf9e` (deployed 2026-08-07T05:26:30Z, confirmed running continuously with no restart through at least 2026-08-10) — produce categorically different midnight-crosser correctness under `git diff --stat`-confirmed byte-identical `game_date` write-path code (`run_t4_mlb_live.py`'s unconditional, unguarded UTC-rollover reassignment at the in-loop `if today != _eval_date:` block, flowing unscoped into `_run_cycle(..., game_date=game_date, ...)` and thence into `trader.open_position(..., game_date=game_date, ...)`; `paper_trader.py` fully unchanged between the two commits). Precisely time-boxed query against `logs/t4_mlb_resolved_ledger.jsonl` (2,948 rows): `cbd09ae` window = 77 midnight-crossing positions, 77/77 correctly ticker-matched (including writes 1-3+ hours after that day's rollover fired, e.g. 2026-08-04T03:28:17 for a 2026-08-03 game); `687bf9e` window = 532 midnight-crossing positions, 0/532 correctly matched. `t4_mlb_live_cron.log` confirms the rollover fired with comparable carry-over magnitude (1-15 live games carried over) in BOTH windows (08-02, 08-03, 08-04 under `cbd09ae`; 08-08 through 08-15 under `687bf9e`), ruling out "a carry-over event occurred" as the sole discriminator. |
+| When it should have been caught | Should have been caught by GG-185's own T-465 root-cause pass (2026-08-18), which stopped at "guard was undeployed" without checking whether the underlying corruption mechanism itself was constant or variable across the deploy boundary — a gap the 2026-08-19 strategic review (recorded in GG-185's entry above) surfaced but did not close, tasking T-471 (this entry) to close it. |
+| Phases it survived | The full `687bf9e` deployment window, 2026-08-07T05:26:30Z through at least 2026-08-15T19:44:27Z (when `58b2eb6`'s guard finally landed) — undetected as a *mechanism* question (as opposed to GG-185's already-known *symptom*) for T-465's entire investigation and this session's investigation up to the point of write-up. |
+| Why it survived | No test or assertion compares write-path behavior across deploy boundaries when source code is unchanged — `assert_ledger_invariants.py`'s assertion A detects the mismatch's existence but has no mechanism to explain a rate change under identical code. The paradox only becomes visible when crosser rows are time-boxed precisely to actual VPS deploy timestamps (established via `journalctl`) rather than loosely bucketed by calendar date — an earlier pass in this same session used loose bucketing and produced a misleading result by inadvertently pooling in a third, older, pre-GG-081/082 code era (the July TBJCAMINERO13 double-fire window, which predates and motivated `_game_date_window()`'s creation and is not comparable to either `cbd09ae` or `687bf9e`). |
+| Impact | Same as GG-185: directly bears on T4M-PROJ epoch-12 `clean_n` trustworthiness (GG-004/APR-0024). Additionally: because the corruption's actual runtime trigger is unidentified, there is no assurance that redeploying `58b2eb6`'s guard alone prevents recurrence if the same unknown runtime condition reoccurs — the guard refuses mismatched writes but does not explain why they occur, so a monitoring gap remains even with the guard live. |
+| Discovery | T-471 (2026-08-19/2026-08-20 session), tasked directly with root-causing GG-185's step-function trigger. Investigation ruled out, with direct evidence: (1) VPS system timezone/clock (`timedatectl` confirms `Etc/UTC`, matches `date.today()`); (2) a `t4-mlb.service` systemd restart at the corruption onset (`journalctl` shows zero restart events between the `687bf9e` deploy, 2026-08-07T05:26:30Z, and at least 2026-08-10 — the process ran continuously through the entire 08-08 onset); (3) `paper_trader.py` source differences (`git diff --stat cbd09ae 687bf9e -- src/` shows the file untouched — only `run_t4_mlb_live.py` [ESPN UA header, 5 insertions/1 deletion, `_run_cycle`'s body included since it is confirmed to live in this same file with no other diff] and `run_resolve_mlb.py` changed between the two commits); (4) `run_resolve_mlb.py`'s ESPN User-Agent fix as a contributor (confirmed the resolve path only reads and carries forward the already-stored open-time `game_date` value — `pos.get("game_date", "")` — and does not independently derive or overwrite it; the GG-166 mismatch-refusal guard did not exist in either commit). None of these four explains the observed 0%-vs-100% step. The two untested leads, not pursued due to STANDARD-tier/one-deliverable session budget: (a) diffing `paper_portfolio_mlb_t4.pre_gg166_correction_20260807T052850Z.json` (a portfolio-state backup on the VPS, timestamped ~2 minutes after the `687bf9e` deploy — its filename suggests an anticipated game_date correction was already in view at that moment) against contemporaneous live portfolio state, to check for a persisted-runtime-state trigger rather than a source-code one; (b) directly instrumenting (in a future, code-permitted session) the live value of `game_date` immediately before `trader.open_position()` for one corrupted `687bf9e`-era write and one correct `cbd09ae`-era write, to catch the discriminating state directly rather than by source inference. |
+| Resolution | Not started — root cause not found. This is an explicit, bounded negative result per this task's own stated allowance. Candidate next steps for a staffed follow-on, in priority order: (1) diff the `pre_gg166_correction_20260807T052850Z.json` portfolio backup against live state at that timestamp; (2) instrument `game_date`'s value at the `trader.open_position()` call site for a live comparison pair (requires a code change — out of scope for a read-only investigation session); (3) if neither surfaces a mechanism, escalate to treating this as accepted residual risk on the guard (`58b2eb6`, deployed and confirmed unconditional since 2026-08-16) rather than a fully explained incident. |
+| Status | OPEN — unstaffed. Does NOT resolve GG-185; GG-185 remains PARTIALLY RESOLVED (T-465's deploy-gap finding stands as a necessary-but-insufficient explanation, per that entry's own 2026-08-19 strategic-review note) since this session did not find the actual trigger, only bounded what it is not. |
+
+</details>
+
+</details>
+
+---
+
+### GG-224 — Live systemd services holding an in-memory ledger copy silently revert external file-level repairs on their next flush cycle
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Code runs again in the 2027 season; the open work (t4-mlb honoring the ADR-0061 external-repair contract) is carried by backlog ticket B-187 (MLB 2027 readiness, mlb_board by 2027-03-18), which lists this GG id. MLB is idle until then.
+**Reopen trigger:** B-187 closes without this item done.
+
+**Current state (2026-10-08, W59.1):** ADR-0061 (external-repair safety contract) ACCEPTED 2026-09-03; no service-side enforcement verified this session. **Next:** Verify t4-mlb honors the ADR-0061 contract.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-224 |
+| Category | Architectural placeholder (no external-repair-safety contract exists for any service-owned ledger file) |
+| What was missed | `t4-mlb.service` (`run_t4_mlb_live.py`) holds its entire portfolio object in memory and periodically flushes that in-memory copy back to `logs/paper_portfolio_mlb_t4.json` via a read-modify-write pattern against its OWN in-memory state — it does not re-read the file from disk before each flush. An external repair script (T-502's `t502_repair_d2_stuck_open.py`) that writes directly to that file, using a fully correct verified-backup + optimistic-concurrency + atomic-write pattern, is still silently overwritten by the service's next scheduled flush, because the danger window is AFTER the external write completes, not before it — no purely external, read-before-write safeguard can detect or prevent this class of clobber. Observed flush cadence this session: ~22s and ~72s after a fresh service restart. |
+| When it should have been caught | At initial design of any long-running service that owns a shared, externally-repairable ledger file — the read-modify-write-against-memory pattern should have either re-read from disk before each flush, or the file should have carried a service-generation/version marker that an external writer could use to detect an in-flight staleness race. Neither existed. |
+| Phases it survived | Unknown — this is the pattern's first direct empirical demonstration; no prior repair script (including `correct_t4_game_dates.py`/GG-166/T-429) is known to have run this repair-under-load scenario against a concurrently-flushing service and observed the revert. |
+| Why it survived | No prior repair session combined (a) targeting a file owned by a currently-running, in-memory-caching service, and (b) verifying repair durability across multiple post-write intervals long enough to observe a flush cycle. T-502 is the first to do both, because its own repair-verification discipline (re-checking `repair_ref` presence after the write, not just trusting the write's own exit code) surfaced the revert. |
+| Impact | MEDIUM. Any future external repair to `paper_portfolio_mlb_t4.json` (or any other file with an analogous owning service) that does not coordinate a service restart/reload immediately post-write will appear to succeed (correct backup, correct write, correct exit code) and then silently revert within roughly one flush interval — a false-positive "repair complete" that a session could report without ever detecting the revert, had it not specifically re-verified persistence across multiple post-write intervals as this session did. |
+| Discovery | 2026-08-28, T-502, during execution of the ADR-0055 D2 repair — the first repair attempt (dry-run-equivalent full `--apply` run) appeared to succeed but was found reverted to zero `repair_ref`-carrying rows on a subsequent check. |
+| Resolution | Worked around this session via explicit operator authorization (`AskUserQuestion`, operator selected "Restart t4-mlb.service after write (Recommended)"): re-ran the repair script, then immediately ran `systemctl restart t4-mlb.service` so the freshly started process loads the corrected file from disk on startup rather than flushing stale in-memory state over it. Verified durable through two independent subsequent flush cycles post-restart (`last_updated` advancing at 00:43:05Z and 00:44:17Z, both preserving all 46 `repair_ref` stamps, `logic_epoch={12}` throughout, service `NRestarts=0` — a clean single restart, not a crash-loop). This is a session-scoped workaround, not a systemic fix. **Open follow-on, unstaffed, out of this session's scope fence:** modify `run_t4_mlb_live.py` (or the owning service pattern generally) to re-read ledger state from disk immediately before each flush, or to detect an external mtime/hash change since its last read and merge/abort accordingly, so future external repairs do not require a coordinated restart. Minor related doc-debt noted but NOT fixed (out of scope): `04_EXECUTION/LEDGER_INVARIANT_SUITE.md`'s documented cache-refresh command (`scp` against a VPS-side dotfile path) does not match the actually-working fetch pattern (`ssh ... cat ... > local.tmp` then atomic move, as used in `.claude/hooks/governance_scan.sh` and by this session) — the documented command targets a path that does not exist on the VPS. |
+| Status | OPEN. Workaround applied and verified for this session's specific repair; the general hazard (any future external write to a service-owned ledger file) remains unaddressed pending a code change to the owning service(s). |
+
+</details>
+
+---
+
+### GG-487 — MLB shadow settlement y is derived from games-cache final scores, never cross-checked against Kalshi's own settlement
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** LOW
+
+**Reason:** Code runs again in the 2027 season; the open work (MLB shadow settlement cross-check vs Kalshi result (`pregame_shadow/mlb_settlement.py`)) is carried by backlog ticket B-187 (MLB 2027 readiness, mlb_board by 2027-03-18), which lists this GG id. MLB is idle until then.
+**Reopen trigger:** B-187 closes without this item done.
+
+**Current state (2026-10-08, W59.1):** src/prediction_market_bot/pregame_shadow/mlb_settlement.py derives y only from Final games-cache scores via join_row(); no Kalshi market-result comparison exists (git grep finds none in pregame_shadow/scripts). VPS mlb_pregame_shadow_settle.log 2026-10-07 shows 21/4/12/28 settled per cell all derived this way. **Next:** Write a read-only script comparing settled/ y with Kalshi market `result` for the same tickers and report disagreement rate.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-487 |
+| Category | Data integrity |
+| What was found | W57.2 settles MLB shadow rows from Stats API final scores (per the W57 block). GG-472/GG-440 named Kalshi's own settlement as the authoritative source. Edge cases (suspended/shortened games, ticker grammar drift) could make derived y differ from Kalshi's. |
+| Why it matters | A wrong y poisons the cell's judged-n scoring later (cf. GG-166). Cheap to check now, expensive after scoring. |
+| Disposition | Registered only (operator, 2026-10-07: proceed with cross-check rec). Build a read-only comparison of settled/ y vs Kalshi market `result` for the same tickers; report disagreement rate. Not built this session (Hard Rule 11). |
+| Source | W57.2 |
+
+</details>
+
+### GG-748 — Live-ledger writers outside atomic_io: four scripts and CellLedger.append
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Code runs again in the 2027 season; the open work (atomic_io for the T4 ledger writers) is carried by backlog ticket B-187 (MLB 2027 readiness, mlb_board by 2027-03-18), which lists this GG id. MLB is idle until then.
+**Reopen trigger:** B-187 closes without this item done.
+
+B74-A L2. `scripts/correct_t4_game_dates.py:133`, `gg271_bound_t4_rejected_positions.py:149`, `replay_harness_t427.py:210`, `tag_locked_pairs_t4_mlb.py:116` rewrite the live T4 ledger with `open("w")` + `json.dump` (backup copy only, no lock, no atomic replace). `pregame_shadow/ledger.py` `CellLedger.append` has no cross-process lock and its dedup key set is cached per process, so two overlapping runners can double-write (0 duplicates found today, latent). Regenerable reports/caches also non-atomic (`nfl_ingestion.py:543/550`, `generate_mlb_features.py`, `run_add_players.py:136`). Pillar: PROOF. Proposed fix: route through `atomic_io` + `_file_lock`, refuse to run while t4-mlb is active, flock around `append`. Extends GG-680.
+
+### GG-750 — t4-mlb main loop never escalates repeated failure; Kalshi client init failure silently makes orders local_only
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Code runs again in the 2027 season; the open work (t4-mlb loop failure escalation and local_only alarm) is carried by backlog ticket B-187 (MLB 2027 readiness, mlb_board by 2027-03-18), which lists this GG id. MLB is idle until then.
+**Reopen trigger:** B-187 closes without this item done.
+
+B74-A L3. `run_t4_mlb_live.py:2037-2220` logs and loops forever; ESPN discovery failure returns `[]` (the GG-163 pattern, blind to `systemctl is-active`). `:1930-1934` a Kalshi client init failure makes orders `local_only` with no alarm, which GG-527 says is not execution evidence. Pillar: EXECUTION (E1). Proposed fix: consecutive-failure counter with alarm and a non-zero exit after N, and an alarm when the client falls back to local_only.
+
+### GG-758 — Silent-arm coverage is coarse (MLB postseason folded into mlb_shadow; T2/T3 have no arm)
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** LOW
+
+**Reason:** Code runs again in the 2027 season; the open work (silent-arm coverage for MLB postseason and T2/T3) is carried by backlog ticket B-187 (MLB 2027 readiness, mlb_board by 2027-03-18), which lists this GG id. MLB is idle until then.
+**Reopen trigger:** B-187 closes without this item done.
+
+B74-A L5. `pregame_shadow/silent_arms.py` SPECS has 10 arms; postseason is folded into `mlb_shadow` (`_mlb_starts` includes R/F/D/L/W, globs `MLB_*.jsonl`), so a dead postseason runner is masked by regular-season rows. MLB player-hits T2/T3 (registry SHADOW) have no arm; `t1_mlb` reads only `audit_mlb.jsonl` with a 30h window. Runs only in `governance_scan_full.sh:769`. Pillar: PROOF/BREADTH. Proposed fix: per-band file filters, a postseason spec keyed on game_type, run in the light scan.
+
+### GG-762 — MLB game feature builder is timezone-fragile on as_of
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** LOW
+
+**Reason:** Code runs again in the 2027 season; the open work (MLB feature builder `as_of` tz handling) is carried by backlog ticket B-187 (MLB 2027 readiness, mlb_board by 2027-03-18), which lists this GG id. MLB is idle until then.
+**Reopen trigger:** B-187 closes without this item done.
+
+B74-A L2. `mlb_game_pregame_features.py:88` uses `as_of.date().isoformat()` and `as_of.year` with no UTC normalization (strict `bisect_left`, so no look-ahead for UTC input). NFL normalizes with `astimezone(UTC)`. A naive or non-UTC as_of would shift the cutoff day. Pillar: PROOF. Proposed fix: require tz-aware and normalize.
+
+### GG-262 — Live VPS crontab's `run_mlb_pregame.py` schedule (`20 21 * * *`) diverges from repo `deploy/cron.conf`'s value (`30 16 * * *`); origin/cause not determined
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** LOW
+
+**Reason:** Code runs again in the 2027 season; the open work (`run_mlb_pregame.py` cron schedule drift vs `deploy/cron.conf`) is carried by backlog ticket B-187 (MLB 2027 readiness, mlb_board by 2027-03-18), which lists this GG id. MLB is idle until then.
+**Reopen trigger:** B-187 closes without this item done.
+
+**Current state (2026-10-08, W59.1):** Drift persists and has moved: live crontab has run_mlb_pregame at 45 18 * * * (read-only crontab -l, 2026-10-08) vs deploy/cron.conf 30 16 * * *. Tracked for fix as GG-498. **Next:** Handled under GG-498 (Part C, not done in this session).
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-262 |
+| Category | Deploy-drift — live infra vs. repo source of truth. |
+| What was found | While deploying T-533's NFL price-archive cron changes to the VPS, a full `crontab -l` vs. `deploy/cron.conf` diff surfaced one unrelated divergence: `run_mlb_pregame.py` is scheduled `20 21 * * *` on the live VPS crontab but `30 16 * * *` in the repo's `deploy/cron.conf`. Origin (stale VPS, stale repo, or an intentional un-synced hand-edit) not investigated. |
+| Why it matters | MLB pregame cron timing affects T1 MLB signal freshness; an unexplained live/repo mismatch on an ACTIVE-pool cron line warrants a look even though this session's scope explicitly excluded MLB changes. |
+| Discovery | 2026-09-09, T-533 (this session), VPS deploy step — full crontab diff during targeted NFL line replacement. |
+| Resolution | Not investigated or touched — explicitly out of this session's "no MLB line changes" scope fence. Register-and-stop per Hard Rule 11. |
+| Status | OPEN — needs a future session to determine which value (VPS live or repo) is correct and reconcile. |
+
+</details>
+
+---
+
+### GG-266 — Local dev machine's system Python (3.9.6/LibreSSL 2.8.3) cannot TLS-handshake with ESPN's scoreboard endpoint; affects every existing `integration`-marked live-network test, not just this session's new one
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** LOW
+
+**Reason:** The scoreboard endpoint it fails against is ESPN `site.api.espn.com`, BLOCKED for the project (SW-10 D1 12-03, DATA_SOURCES.toml `espn`; operator: no routing around the block). No integration test needs it; tip times come from the vendored schedule.
+**Reopen trigger:** Reopen if a permitted source with TLS needs are added.
+
+**Current state (2026-10-08, W59.1):** Local Python is still 3.9.6; TLS limitation not re-tested. **Next:** Use a newer interpreter for integration tests.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-266 |
+| Category | Local dev-environment limitation, not a code defect. |
+| What was found | T-535 (this session) added a new `@pytest.mark.integration` test (`tests/test_nfl_espn_results.py::test_fetch_final_score_live_real_game_2025_10_05`) making a genuine, unmocked network call against ESPN's real scoreboard endpoint. It fails on this machine with `SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol'))` after the full 5s/10s/30s retry+give-up schedule. Root cause confirmed: `/usr/bin/python3` on this machine is Python 3.9.6 linked against **LibreSSL 2.8.3** (`python3 -c "import ssl; print(ssl.OPENSSL_VERSION)"`), which cannot complete a TLS handshake with ESPN's current server-side TLS configuration; `curl` against the identical URL succeeds because it uses a different/newer TLS stack. No project `.venv`/`venv` exists in this worktree to route around the system interpreter. This is not new or specific to the new test: re-running the 5 pre-existing `integration`-marked live-network tests already in this repo (`tests/integration/test_mlb_api_connectivity.py`'s 14 network-touching cases, both MLB Stats API and ESPN) shows the identical `SSLEOFError` on every one of them (14 failed / 7 skipped in that file alone). |
+| Why it matters | `pyproject.toml`'s `addopts` has no `-m "not integration"` exclusion, so a bare `pytest` invocation on this machine already silently fails ~14+ pre-existing integration tests before this session touched anything — a standing, previously-undocumented condition. Anyone running the full suite locally (not on the VPS/CI) will see these failures and could mistake them for a real regression if the cause isn't on record. |
+| Discovery | 2026-09-09, T-535 (this session), Deliverable 3 — discovered while verifying the new live-network test; confirmed cross-cutting (not novel to this session's code) by running `tests/integration/test_mlb_api_connectivity.py` directly and observing the identical failure signature. |
+| Resolution | Not attempted — out of this session's scope fence (game_market_settlement.py / nfl_espn_results.py / apply_resolved_nfl_game_markets.py / their tests only). Fixing this machine's Python/LibreSSL linkage (e.g. installing a `.venv` against a Homebrew Python built against OpenSSL 1.1.1+/3.x) is a local-environment task, not a repo code change. Register-and-stop per Hard Rule 11. |
+| Status | OPEN — needs a future session (or the operator, out-of-band) to provision a working local Python/TLS stack (or document that `integration`-marked tests are VPS/CI-only in this environment) if local `integration` runs are expected to pass on this machine. |
+
+</details>
+
+---
+
+### GG-346 — PIPE-08 schedule validator fails with HTTP 406: 110 occurrences since 2026-07-03
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Code runs again in the 2027 season; the open work (schedule validator HTTP 406 date shape) is carried by backlog ticket B-187 (MLB 2027 readiness, mlb_board by 2027-03-18), which lists this GG id. MLB is idle until then.
+**Reopen trigger:** B-187 closes without this item done.
+
+**Current state (2026-10-08, W59.1):** Verified: run_schedule_validator_mlb.py:100 sends date as %m/%d/%Y; repair_stuck_mlb_positions.py:122 and fetch_hits_unblocked_network.py:12 document the schedule endpoint 406s on some URL shapes. **Next:** Switch validator to the ISO-date URL shape and add a regression test.
+
+**Current state (2026-10-22, GA-5):** Fix landed in repo, pending deploy and verification. Box read-only test: statsapi `date=2026-10-20` → 200, `date=10/20/2026` → 406. `run_schedule_validator_mlb.py` and `run_t4_mlb_live.py` (the only two `%m/%d/%Y` sites in src/scripts) now send ISO dates; regression test `test_fetch_schedule_uses_iso_date_gg346` added (28 passed). Closes after a clean box run post-deploy.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-346 |
+| Category | Pipeline integrity |
+| What was found | MM/DD/YYYY date URL returns 406, ISO date returns 200, per 46.2's diagnosis. Source: W45_462_sync_and_diagnose_results.md item 1. |
+| Why it matters | A validator that fails 110 times and does not stop the pipeline is either dead or unread; both mean a guard is not guarding. |
+| Disposition | Register only; fix is out of this block (Rule 11). |
+
+</details>
+
+### GG-348 — t4-mlb.timer is inactive with no NEXT; last fired 2026-07-04
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** LOW
+
+**Reason:** Code runs again in the 2027 season; the open work (retire or reinstall `t4-mlb.timer`) is carried by backlog ticket B-187 (MLB 2027 readiness, mlb_board by 2027-03-18), which lists this GG id. MLB is idle until then.
+**Reopen trigger:** B-187 closes without this item done.
+
+**Current state (2026-10-08, W59.1):** Verified on VPS: t4-mlb.timer 'inactive (dead) since Sun 2026-07-05 08:23:30 UTC'. The t4-mlb service itself is active (ActiveEnter 2026-10-07 06:13 UTC). **Next:** Decide whether the timer is retired (then delete unit) or must be re-armed.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-348 |
+| Category | Operational integrity |
+| What was found | systemd shows the timer inactive since 2026-07-04 while t4-mlb.service is active. Source: W45_462_sync_and_diagnose_results.md item 3. |
+| Why it matters | If the timer was meant to run something, it has not for three months; if not, it is dead config. |
+| Disposition | Register only; owner to confirm intent. |
+
+</details>
+
+### GG-564 — Kalshi demo lists only a subset of production markets; the bot sends orders for tickers demo does not carry, so they can never be accepted
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Code runs again in the 2027 season; the open work (demo-listed-ticker filter before MLB prop orders) is carried by backlog ticket B-187 (MLB 2027 readiness, mlb_board by 2027-03-18), which lists this GG id. MLB is idle until then.
+**Reopen trigger:** B-187 closes without this item done.
+
+**Current state (2026-10-11, W66.2):** On 2026-10-10 t4-mlb attempted 40 distinct KXMLBHIT tickers for CWS@CLE: 17 accepted orders (demo-listed players), 23 tickers 404 not_found (762 events), because demo carried 18 of production's 55 tickers for that game. Demo-fill statistics (E1, ADR-0072 arms) therefore describe only the demo-listed subset, and the failed attempts inflate `kalshi_order_failed` counts. **Next:** decide whether to (a) pre-check demo listing before ordering (changes order behavior - operator/ADR) or (b) just stratify E1 by demo-listed vs not. Not changed in W66.2.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-564 |
+| Category | Measurement validity - E1 denominator includes orders that cannot be placed |
+| Evidence | audit_mlb_t4.jsonl 2026-10-11: paper_order_opened with kalshi_order_id x17 vs kalshi_order_failed not_found x762 over 23 tickers; demo vs prod event listing 18 vs 55; GET demo/markets/<ticker> 404 vs prod 200 |
+| Source | W66.2 Part A |
+| Resolution | Not resolved. |
+| Cross-references | GG-560, GG-203, ADR-0072 |
+
+</details>
+
+### GG-671 — Local-time `date.today()` used where UTC is documented (correct only because the VPS is UTC)
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Code runs again in the 2027 season; the open work (`date.today()` vs UTC in the MLB scripts) is carried by backlog ticket B-187 (MLB 2027 readiness, mlb_board by 2027-03-18), which lists this GG id. MLB is idle until then.
+**Reopen trigger:** B-187 closes without this item done.
+
+W71.H1 L2. run_t4_mlb_live.py:1921,1969 (comment says UTC), 531, 570, 2051; paper_trader.py:150 `_today()`; run_resolve_mlb.py:592; run_t4_live.py:102/486/831; market_type_registry.py:1080 naive `datetime.utcnow()`. VPS `date` = UTC. Any Mac run or TZ change mis-keys game_date and the daily-loss reset. game_date meaning also differs by sport (UTC date MLB T4, ET NBA, gameday NFL); related GG-170. Fix: one `utc_today()` helper, tz-aware halted_at. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
+
+### GG-690 — 3,495 MLB ledger records carry no market_type, so cell-scoped invariants (G, K, I2, J2) report NO_FORMULA for them
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Season passed; the 3,495 untagged records are 2026 MLB ledger rows (look-back corpus). New rows carry `market_type` from the registry cell.
+**Reopen trigger:** Reopen if 2027 ledger rows arrive without `market_type`.
+
+W72.3 Part B. `assert_ledger_invariants.py` on read-only VPS copies (2026-10-14): `paper_portfolio_mlb` (485 closed) has market_type None on all 485; `paper_portfolio_mlb_t4` has None on 2,994 of 4,297 (1,311 tagged `mlb_player_prop_hits`). Invariants group these under UNKNOWN_MARKET_TYPE and evaluate 0 of 4 cell assertions, so the fee/edge formulas were never checked on 3,495 rows. Likely legacy rows from before the registry; unconfirmed. Register-only: no backfill (live-ledger rewrite is out of scope). Fix options for a later block: a read-only derivation from ticker prefix (KXMLBHIT) inside the invariants script, not a ledger edit.
+
+### GG-1030 — The box IP is blocked by the NBA CDN (Akamai 403 on all of ak-static.cms.nba.com), so the injury-report half of the W83.2 lineup-window capture cannot run on the VPS
+
+**Status:** RESOLVED (GA-8, 2026-12-05) · **Severity:** HIGH
+
+**Evidence:** Fix option (a) was built: `.github/workflows/nba_ir_relay.yml` fetches the injury-report PDFs from a GitHub runner onto branch `data/nba-injury-reports`; `scripts/nba_lineup_window_capture.py:129-133` reads that relay when the box is 403'd; RUNTIME_REGISTRY key `workflow|nba_ir_relay.yml`; last 4 scheduled runs all success (latest 2026-12-05T07:01Z). DATA_SOURCES.toml `nba_official` records the box block and the relay.
+
+W83.2, 2026-10-22 00:36Z. `curl` of `https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-10-21_05_00PM.pdf` returns 403 (AkamaiGHost) from the box with and without a browser User-Agent, and the host root also 403s; the same URLs return 200 from the operator's Mac. The installed cron `nba_lineup_window` therefore records `report: none` and only the KXNBAPTS book snapshots (control_books); no report-time/book-before/after pair can form. Not worked around (no proxy, no paid service). Fix options for the next window: (a) capture the PDF from a non-datacenter free path (e.g. a scheduled GitHub Actions run, which needs its own permission and registry entry); (b) fetch a free mirror of the same report (nba_api / stats endpoints are likely blocked the same way: test first). Until fixed the frozen pre-registration (PREREG_lineup_window.md) accrues zero scored games; the first look (30 games) cannot be reached. Related: GG-985.
+
+### GG-1301 — MLB game start taken from the ticker HHMM read as ET is unverified for the W90.3 time-to-start tiers
+**Status:** RESOLVED (GA-8, 2026-12-05) · **Severity:** LOW
+
+**Evidence:** GG-1253 (RESOLVED 2026-10-28, W91.1) checked ticker HHMM read as ET against each market's `rules_primary` clock for all 8 MLB families (100% on 7, 99.57% of 126,057 KXMLBHIT); `12_EXPLORATORY/ride_cells/results_W91_1.md`. The W90.3 `mlb_start` assumption is the same one.
+
+W90.3, 2026-10-27, T-1310. run_w90_3.py `mlb_start` reads the event-ticker HHMM as US/Eastern, the same assumption as GG-1253, and no join to a schedule source confirms it for the 52,474-ticker archive. It only drives the time-to-start tier and the news-window proxy, not the move or the cost; a wrong offset would shift tier boundaries. Closes with GG-1253.
+
+### GG-1481 — Demo `insufficient_balance` rejections with the cash guard active: cause unproven
+
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Season passed; the 2,000 `insufficient_balance` rejections are 2026-10-26..28 paper-T4 rows. The MLB paper path is idle until 2027.
+**Reopen trigger:** Reopen if `insufficient_balance` recurs with the cash guard active in 2027.
+
+W95.3, 2026-10-30, T-1481. Paper T4 (`$0.50` stakes) had 2,000 `insufficient_balance` rejections on game dates 10-26..28 at 00–04Z, while `demo_fill_policy.cash_skip_reason` is active in t4-mlb and logged 0 skips; shadow books had 3,743 since 10-12. Demo cash now $3,287.58. Hypothesis: resting 60 s shadow orders on the same account reserve cash not visible to the 2 s-cached guard (or the read failed open). Needed: log `balance_usd` and read status on every `insufficient_balance` rejection, then decide (C5 order-path change needs its own block). No operator step.
+
+**W96.3 update (2026-10-30):** logging shipped (PR #384): every `kalshi_order_failed` row now carries `demo_balance_usd`, `demo_portfolio_value_usd`, `demo_balance_age_s`, `open_exposure_usd`, `open_positions_n`, live on the box since the 16:06Z t4-mlb restart. Shadow refusals ran 2026-10-12T23:13Z to 2026-10-29T00:16Z and are zero since (~39 h, orders still placing); no balance series existed to prove the cause. Stays OPEN until the first refusal row carrying `demo_balance_usd` is read. Detail: `12_EXPLORATORY/demo_balance_w96/results_W96_3.md`.
+
+### GG-1931 — No pre-game NHL starting-goalie capture, so archive goalie snapshots are UNCHECKABLE (W113.4)
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Duplicate by root cause of GG-1010 (no pre-game NHL starter capture); the archive-goalie check cannot run until GG-1010's forward capture exists. Surviving gap: GG-1010.
+**Reopen trigger:** Reopen if GG-1010 closes and the archive snapshots are still unchecked.
+
+W113.4, 2026-11-12. The bot knows the NHL starter only post-game (see GG-1010). Archive snapshots carry no puck-drop time and the bot's NHL store and Kalshi NHL history end June 2026, so snapshot timing cannot be graded. Needs a forward capture (bot-side snapshots plus Kalshi candles for November games).
+
+### GG-1957 — MLB regular-season game-market rows were never logged; the router cannot read the season it was meant to (W118.1)
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Season passed; the 2026 regular-season game-market rows were never logged and cannot be back-filled. The 2026 T4 / audit logs are the look-back corpus; the 2027 board (B-187, mlb_board by 2027-03-18) logs router-shaped rows.
+**Reopen trigger:** Reopen if the 2027 board does not log router-shaped regular-season rows.
+
+W118.1, 2026-11-18. `exp_output/PREGAME_SHADOW/settled/MLB_*.jsonl` begins 2026-10-05; the regular season lives only in T4/audit logs without router-shaped fields (market price at row, game id, settled outcome per market). The look-back therefore has 22 games and no cell reaches the 10 held-out game minimum. Also: the game-id split sees 25 ids vs 22 per cell (3 games carry a different id in some family). Fix before opening day 2027: confirm all 12 game cells log from game one, and reconcile game ids across families. Deadline: March 2027.
+
+### GG-2039 — MLB resolution and T4 live need ESPN (`run_resolve_mlb`, `run_t4_mlb_live`, `fetch_hits_unblocked_network`); idle until the 2027 season, then no permitted source (W139.1)
+**Status:** CLOSED-AS-ARTIFACT (GA-8, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Code runs again in the 2027 season; the open work (MLB resolution / T4 live need a permitted source for 2027 (ESPN is blocked)) is carried by backlog ticket B-187 (MLB 2027 readiness, mlb_board by 2027-03-18), which lists this GG id. MLB is idle until then.
+**Reopen trigger:** B-187 closes without this item done.
+
+W139.1, 2026-12-04. The MLB family has no live games, so nothing is failing today (`logs/resolve_mlb_cron.log` last wrote 19.1 h before the read, no block line). From opening day, resolving MLB paper bets and the T4 live pass fail the same way unless ESPN lets the box back in or the operator approves a different source. Registered now so the March gap is not a surprise.
+

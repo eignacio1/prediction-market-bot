@@ -1057,7 +1057,7 @@
       "measure": "MLB 2027 opening day clean",
       "why": "gap burner consolidates 2026 MLB gaps whose code runs again in 2027 (operator 12-05: gap log under 100)",
       "source": "SW-10 12-05",
-      "gg_ids": [],
+      "gg_ids": ["GG-224", "GG-262", "GG-346", "GG-348", "GG-487", "GG-564", "GG-671", "GG-748", "GG-750", "GG-758", "GG-762", "GG-2039"],
       "order": 85
     }
   ]

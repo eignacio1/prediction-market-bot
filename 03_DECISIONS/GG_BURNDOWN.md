@@ -11,6 +11,7 @@ Purpose: PLUMBING, scored — OPEN gaps before → after, per tick. Procedure: `
 | 4 (GA-5 tick 1) | 2026-10-22T02:40Z | grep-exact OPEN 207 → 206 (GG-890 A; 6 other resolved-class entries retired, no OPEN change) | 1 / 0 / 0 | 9 (all 28 HIGH + CRITICAL carry an owner; 4 new HIGH bucketed; 3 box-read candidates tested) | session/20261022T021353Z-gap-agent |
 
 | 7 (GA-7 bulk) | 2026-12-05T08:50Z | grep-exact OPEN 212 -> 205 (7 closed, GG-2053 registered; retired to archive) | 2 / 4 B / 1 D / 0 C | all 205 bucketed (A/B/D need proof; C 15, O 19, L 75, W 96) | session/20261205T082536Z-gap-burner |
+| 8 (GA-8, W145 addendum) | 2026-12-05T09:20Z | grep-exact OPEN 205 -> 181 (24 closed: 7 D, 2 A, 14 B incl. 12 to B-187 and GG-266 to SW-10 D1 / DATA_SOURCES espn; 12 ids added to B-187 gg_ids) | 2 / 14 / 0 (+7 D) | buckets 3, 1 (partial), 4 (partial) | session/20261205T082536Z-gap-burner |
 
 ## Ledger
 | GG | Sev | Class | Evidence / reason | Next owner | Tick |
@@ -612,3 +613,21 @@ Closed this tick:
 | GG-2051 | MEDIUM | 1d | C | add POT_OF_GOLD branch + test in LeafMap.decide |
 | GG-2052 | MEDIUM | 24d | O | window pass on OPERATOR_DIRECTIVES |
 | GG-2053 | LOW | 38d | L | real, unfixed, needs more than a 20-minute safe change (entry text read 2026-12-05) |
+
+## Operator lines (GA-8, 2026-12-05) — never decided; one recommendation each
+- GG-312 (HIGH): backfill the ~36 missing APPROVALS_REGISTER rows. Rec: window pass at next wave close; rows cite the ADR's own accept date, no new approvals invented.
+- GG-333 (HIGH): EXP-035 candle numbers VOID. Rec: leave the verdict standing; pre-register D3 on a fresh family only if candle history is wanted again.
+- GG-340: pre-registration template lacks a lookback / no-data rule. Rec: add one line to the template (it changes pre-reg form, so your OK).
+- GG-1470, GG-1520, GG-1600: frozen ride evidence not reproduced on the full archive; repro exceeds the 900 s box limit. Rec: chunked, resumable repro over several box tasks; no change to frozen artifacts.
+- GG-1472: frozen_settle_fetch writes a gitignored cache. Rec: relabel "read-only except cache" in the task text.
+- GG-1521: EXP-045 pinned schedules parquet is on neither box nor Mac. Rec: re-pull from nflverse (free) and pin its sha in the pre-reg addendum.
+- GG-1773: live.run() loads history before checking pending events (frozen runner). Rec: leave frozen; fix in the successor runner.
+- GG-1937: Kalshi candles unparsed as a prior. Rec: parse after the 12-08 Look 2; wave-owned.
+- GG-1943: rest_inside cancelled at 60 s on arm path vs never-cancelled control. Rec: keep ON; log arm orders at rest_inside before any table names it.
+- GG-2010, GG-2022: leaf-map v1 is frozen and lacks live leaves. Rec: forward-map candidate (Wave 145 quant/leaf_map_forward.py), no edit to frozen v1.
+- GG-756: NFL engine interface not sport-agnostic. Rec: do it when NHL/NBA engines are consolidated (D4), not before.
+- GG-327: EXP-032 clock gate mis-sized for partial-game families. Rec: new pre-registration for those families, frozen gate untouched.
+- GG-850: unclassified write sites. Rec: sweep after GG-748 lands under B-187.
+- GG-289: classifier blocks session-end.md edits. Rec: stay blocked; run close-out steps by hand.
+- GG-1192: 500 per-event cap has stale depth rationale. Rec: leave blank per ADR-0076 s4 until G6 re-derivation.
+- GG-347: operator attribution is "probably" (home connection). Rec: say yes, once, and it closes.
