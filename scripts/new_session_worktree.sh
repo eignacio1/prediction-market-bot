@@ -53,7 +53,7 @@ Then, inside it:
   • You are on your own branch  $BRANCH  — a physically separate checkout.
   • Run the CLAUDE.md session-start protocol (Step 0 first):
         scripts/claim_session.sh "<one-line focus>" "<T-/GG-/ADR- range or TBD>"
-        bash .claude/hooks/session_guard.sh
+        bash .claude/hooks/session_guard.sh --session-start
   • Commit early and often — do not accumulate large uncommitted state.
   • When done:
         git push -u origin "$BRANCH"     # then fast-forward-merge / PR into main
