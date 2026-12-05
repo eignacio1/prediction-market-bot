@@ -1590,3 +1590,4 @@
 | 2026-12-04T23:41:23Z | W144.4,GG-2036,GG-2049 | W144.4 multigame NBA combo shadow ledger. PURPOSE: B1/B4 breadth (MULTIGAME_COMBO T3 -> SHADOW) |
 | 2026-12-04T23:41:27Z | GG-2031,GG-2033,GG-2014 | W144.2 PROOF: evidence-rate gap (archive vs shadow/arm-order games); PURPOSE: PROOF games/week -> PROOF_CALENDAR dates |
 | 2026-12-04T23:41:46Z | TBD | W144.5 PLUMBING: rotate EXP-047 closed days offline + box-task memory wait; PURPOSE: PLUMBING (disk gate on four installs) |
+| 2026-12-05T07:36:56Z | W144.1 | MERGED: NO — branch `session/20261204T234240Z-w144-1-nfl-coverage-splits` awaiting merge — W144.1 NFL coverage/pressure candidate splits (nflcov_*, switch OFF, untested) from weekly Sharp captures; PREREG + look-back. (commit `c6e8d4a`) |
