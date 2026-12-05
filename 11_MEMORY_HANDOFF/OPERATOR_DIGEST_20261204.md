@@ -75,3 +75,6 @@ Nothing changed on money: still zero real capital at risk.
 **Money:** No change. Still zero real money at risk, no orders placed.
 **Your decision:** No. I priced logging parlays 4-8 and 12-48 hours out and did not build it: the server disk is already on track for 89% in 30 days against an 80% limit, so any addition is refused.
 **Worried me:** The server hasn't picked up the new labels yet, so the new cell rests on parlays already recorded. Disk growth (GG-2049) is what blocks the rest.
+
+## W144.4 - parlays across several NBA games
+Kalshi has tens of thousands of open parlays that span two or more NBA games, the kind regular bettors build on their phones. I built the recorder that logs and prices them, with its own file, and committed the test plan before any data. It is switched off, and it only watches: no orders, no money. I did not mark the cell as logging yet, because it will not log a single row until the switch is on. Next: the switch is turned on after the box has the new code. Real money at risk: none.

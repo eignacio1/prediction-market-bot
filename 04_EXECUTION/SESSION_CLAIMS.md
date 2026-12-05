@@ -1590,3 +1590,4 @@
 | 2026-12-04T23:41:23Z | W144.4,GG-2036,GG-2049 | W144.4 multigame NBA combo shadow ledger. PURPOSE: B1/B4 breadth (MULTIGAME_COMBO T3 -> SHADOW) |
 | 2026-12-04T23:41:27Z | GG-2031,GG-2033,GG-2014 | W144.2 PROOF: evidence-rate gap (archive vs shadow/arm-order games); PURPOSE: PROOF games/week -> PROOF_CALENDAR dates |
 | 2026-12-04T23:41:46Z | TBD | W144.5 PLUMBING: rotate EXP-047 closed days offline + box-task memory wait; PURPOSE: PLUMBING (disk gate on four installs) |
+| 2026-12-05T07:36:37Z | W144.4 | MERGED: NO — branch `session/20261204T234104Z-w144-4-multigame-combo` awaiting merge — W144.4: NBA-only multi-game combos pre-registered (EXP-NBAMULTI-001) and logged to their own ledger / MODEL_ID behind PM_MULTIGAME_COMBO (OFF); multigame_combo T3 NOT flipped because no row exists yet (PR #714 merged) (commit `f711aaa`) |
