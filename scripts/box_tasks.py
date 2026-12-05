@@ -66,6 +66,8 @@ TASKS: dict[str, str] = {
     "fill_join_read": f"{PY} scripts/fill_join_read.py",  # W131.3 B-136, read-only: E1/E2/E3 per book from EVERY post-epoch demo order (fills + settlements paged once, joined by order_id)
     "placement_brief_read": f"{PY} scripts/placement_brief_read.py",  # W141.5 B-159, read-only: unfilled-order distance to the traded price, crossing / +1-2 tick counterfactuals and the H-EXEC-5 rule per sport x arm x hours (<58KB)
     "exec_fills_export": f"{PY} scripts/exec_fills_export.py",  # W137.5, read-only: per-fill rows (frozen H-EXEC-4 fields, no ids) for forward fills since 11-20T20Z
+    "ab_read": f"{PY} scripts/ab_read.py",  # W145.2 B-142, read-only: placement A/B by ab_arm (PREREG_W144_3_AB s2); "no A/B yet" until a switch is recorded; refuses on a T_switch conflict
+    "look_3_cut": f"{PY} scripts/look_3_cut.py",  # W145.2 B-142, read-only: exec_fills_export's rows cut to orders placed before T_switch (H-EXEC-4 Look 3 onward); refuses on a T_switch conflict
     "state_of_the_bot_read": f"{PY} scripts/state_of_the_bot.py",  # W130.5 Part C, read-only: the one-page state of what runs (arms, demo orders, fills, D6, installs pending, red signals)
     "profit_bands_read": f"{PY} scripts/profit_bands_read.py",  # W145.1 B-179, read-only apart from exp_output/PROFIT_BANDS/result.json: banded, regression-backed profit (loose / middle / strict) on pre-11-12 rows; D6 reads its result file
     "leaf_map_forward_read": f"{PY} scripts/leaf_map_forward_read.py",  # W145.4, read-only: LEAF-MAP-FWD forward scorer (counts below n, first looks at n)
@@ -357,7 +359,7 @@ def parse_request(path: Path) -> tuple[str, str]:
 MEM_FLOOR_MB = 250
 MEM_WAIT_MAX_S = 40
 MEM_POLL_S = 5
-MEM_WAIT_EXEMPT = frozenset({"exec_fills_export", "first_look_verdicts_read", "box_memory_read", "box_memory_read_w101", "box_memory_read_w134"})
+MEM_WAIT_EXEMPT = frozenset({"exec_fills_export", "look_3_cut", "first_look_verdicts_read", "box_memory_read", "box_memory_read_w101", "box_memory_read_w134"})
 assert TIMEOUT_S + MEM_WAIT_MAX_S + 15 <= TIMEOUT_S + 60
 
 
