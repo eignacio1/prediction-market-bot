@@ -96,6 +96,13 @@ def assignment(event_ticker: Optional[str], t_switch_value: Optional[str], now: 
     return {"ab_arm": arm, "T_switch": ts.strftime("%Y-%m-%dT%H:%M:%SZ"), "ab_game": game_of(event_ticker)}
 
 
+def placed_before_switch(order_ts: Optional[str], t_switch_value: Optional[str]) -> bool:
+    """The H-EXEC-4 population rule (PREREG_W144_3_AB s3): Look 3 onward judges only orders placed BEFORE T_switch. An order with no
+    parseable time, or no T_switch set, counts as before (nothing was switched)."""
+    ts, order = parse_t_switch(t_switch_value), parse_t_switch(order_ts)
+    return True if ts is None or order is None else order < ts
+
+
 def branch(sport: str, series: str, arm: Optional[str], side: Optional[str], yes_bid: Optional[float], yes_ask: Optional[float],
            model_p_yes: Optional[float], hours_to_start: Optional[float] = None, rules: Optional[dict] = None) -> Optional[dict]:
     """The branch for one routed leaf row, or None when there is no placement to decide (no arm / no side: NO_BET, unrouted).

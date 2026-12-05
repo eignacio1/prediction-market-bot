@@ -150,3 +150,9 @@ def test_rest_branch_has_no_lifetime_and_cross_has_20():
     c = pb.branch("NBA", "KXNBATOTAL-26DEC10AAABBB-210", "MODEL_FADE", "yes", 0.50, 0.54, 0.95, 5, rules={"rules": {}})
     assert r["option"] == "rest" and r["lifetime_s"] is None
     assert c["option"] == "cross" and c["lifetime_s"] == 20
+
+
+def test_h_exec_4_population_cut():
+    assert pb.placed_before_switch("2026-12-09T00:59:59+00:00", "2026-12-09T01:00:00Z")
+    assert not pb.placed_before_switch("2026-12-09T01:00:00+00:00", "2026-12-09T01:00:00Z")  # from T_switch on: excluded
+    assert pb.placed_before_switch("2026-12-12T00:00:00Z", None) and pb.placed_before_switch(None, "2026-12-09T01:00:00Z")
