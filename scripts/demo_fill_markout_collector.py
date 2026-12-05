@@ -107,20 +107,33 @@ def markouts_for(candles: Candles, fill_ts: datetime, side: str, price: float) -
     return out
 
 
-def load_orders(path: Path) -> dict:
-    """order_id -> {ticker, arm, order_ts} for ok shadow orders."""
+def load_orders(path: Path, wanted: Optional[set] = None, stats: Optional[dict] = None) -> dict:
+    """order_id -> {ticker, arm, order_ts} for ok shadow orders.
+
+    W145.5 (GG-2014): `wanted` (a set of order ids) keeps only those orders. The log holds ~155k shadow orders and almost every
+    one is already in the done set, so keeping all of them as dicts was most of the job's memory peak. Last-wins per order id and
+    every kept value are unchanged, so collect() sees the same rows for the ids it can use. `stats["shadow_events"]` counts the
+    ok shadow_order lines read."""
     orders: dict = {}
     if not path.exists():
         return orders
+    n = 0
     with open(path) as fh:
         for line in fh:
+            if "shadow_order" not in line:  # cheap superset test: a shadow_order event always carries this text
+                continue
             try:
                 r = json.loads(line)
             except ValueError:
                 continue
             if r.get("event") == "shadow_order" and r.get("ok") and r.get("order_id"):
+                n += 1
+                if wanted is not None and r["order_id"] not in wanted:
+                    continue
                 orders[r["order_id"]] = {"ticker": r.get("ticker") or "", "arm": r.get("arm") or "unassigned_pre_test",
                                          "order_ts": r.get("ts")}
+    if stats is not None:
+        stats["shadow_events"] = n
     return orders
 
 
@@ -187,8 +200,24 @@ def get_epoch(out_dir: Path, now: datetime) -> datetime:
     return now
 
 
-def paginate_fills(client: Any, min_ts: int) -> tuple[list[dict], bool]:
+# The only fill fields group_fills / fill_side_price read. Keeping just these is what makes the slim path produce the same rows.
+SLIM_KEYS = ("order_id", "created_time", "side", "yes_price_dollars", "yes_price", "no_price_dollars", "no_price",
+             "count_fp", "count")
+
+
+def slim_fill(f: dict) -> dict:
+    return {k: f[k] for k in SLIM_KEYS if k in f}
+
+
+def paginate_fills(client: Any, min_ts: int, skip: Optional[set] = None, stats: Optional[dict] = None) -> tuple[list[dict], bool]:
+    """All demo fills since min_ts. Default: every fill as the full dict (arm_orders_read.py relies on that).
+
+    W145.5 (GG-2014): with `skip` a set (an empty set is fine), each page is cut down as it arrives to the SLIM_KEYS of fills whose
+    order id is set and not in `skip` (the done set), so the ~38k-fill history never sits in memory as full dicts. Rows come out
+    the same because collect() already ignores done orders and group_fills drops fills with no order id. `stats["fills_seen"]`
+    counts every fill returned by the venue."""
     items: list[dict] = []
+    seen = 0
     cursor = None
     while True:
         params: dict[str, Any] = {"limit": 1000, "min_ts": min_ts}
@@ -198,9 +227,16 @@ def paginate_fills(client: Any, min_ts: int) -> tuple[list[dict], bool]:
         if not ok:
             return items, False
         batch = data.get("fills", [])
-        items.extend(batch)
+        seen += len(batch)
+        if stats is not None:
+            stats["fills_seen"] = seen
+        if skip is None:
+            items.extend(batch)
+        else:
+            items.extend(slim_fill(f) for f in batch if f.get("order_id") and f.get("order_id") not in skip)
+        del batch
         cursor = data.get("cursor")
-        if not cursor or not batch:
+        if not cursor or not data.get("fills"):
             return items, True
         time.sleep(0.15)
 
@@ -263,19 +299,25 @@ def main(argv: Optional[list[str]] = None) -> int:
     now = datetime.now(timezone.utc)
     out_dir = Path(args.out_dir)
     epoch = get_epoch(out_dir, now)
-    orders = load_orders(Path(args.log))
-    items, ok = paginate_fills(client, int(epoch.timestamp()))
+    mpath = out_dir / "markouts.jsonl"
+    done = read_done(mpath)
+    fstats: dict = {}
+    items, ok = paginate_fills(client, int(epoch.timestamp()), skip=done, stats=fstats)
     if not ok and not items:
         print("MARKOUT: fills fetch failed; nothing collected", file=sys.stderr)
         return 1
-    mpath = out_dir / "markouts.jsonl"
-    rows = collect(orders, group_fills(items), epoch, now, read_done(mpath),
+    fills = group_fills(items)
+    del items
+    ostats: dict = {}
+    orders = load_orders(Path(args.log), wanted=set(fills), stats=ostats)  # only orders that have an unprocessed fill
+    rows = collect(orders, fills, epoch, now, done,
                    lambda tk, a, b: fetch_candles(client, tk, a, b), args.max_orders)
     if rows:
         with open(mpath, "a") as fh:
             for r in rows:
                 fh.write(json.dumps(r) + "\n")
-    print(f"MARKOUT: epoch={epoch.isoformat()} orders_logged={len(orders)} fills_seen={len(items)} new_rows={len(rows)}")
+    print(f"MARKOUT: epoch={epoch.isoformat()} shadow_orders_seen={ostats.get('shadow_events', 0)} "
+          f"fills_seen={fstats.get('fills_seen', 0)} new_rows={len(rows)}")
     return 0
 
 

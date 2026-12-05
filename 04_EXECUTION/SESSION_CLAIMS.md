@@ -1603,6 +1603,7 @@
 | 2026-12-05T08:11:07Z | W145.3 | W145.3 DEPTH D5(b) NFL: PAM WR archetype split wired as logged split behind PM_NFL_PAM_WR_SPLITS (OFF); PURPOSE: D5(b) NFL applied, ASSET_REGISTRY consumer |
 | 2026-12-05T08:11:10Z | TBD | W145.5 markout collector memory peak cut. PURPOSE: PLUMBING (box memory floor >=250MB) |
 | 2026-12-05T08:12:19Z | B-142 | W145.2 EXECUTION E1/E3 PURPOSE: A/B reader by ab_arm + Look 3 cut so placement switch is clean after Look 2; moves E1/E3 readability |
+| 2026-12-05T08:17:14Z | W145.5 | MERGED: NO — branch `session/20261205T081056Z-w145-5-markout-mem` awaiting merge — W145.5: markout collector keeps only unprocessed fills/orders; fixture peak 266 -> 52 MB, markouts byte-identical; box not measured or deployed (commit `see PR`) |
 | 2026-12-05T08:25:54Z | GG-* | STANDING — gap burner bulk mode — FOR PLUMBING (OPEN gaps) — burn down the gap log |
 | 2026-12-05T08:41:03Z | GA-7..GA-9 | CLOSED — Gap burner closed 40 OPEN gaps (212 -> 172) by proof, bucketed all, registered GG-2053; no code changed. (commit `09bfbb9`) |
 | 2026-12-05T08:41:16Z | GA-7..GA-9 | CLOSED — merge confirmed, HEAD (74ea4d5) is ancestor of origin/main — Gap burner closed 40 gaps, OPEN 212 -> 172 |
