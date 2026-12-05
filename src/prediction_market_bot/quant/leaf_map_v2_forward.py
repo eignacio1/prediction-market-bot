@@ -105,7 +105,7 @@ def is_forward(row: dict) -> bool:
     return t is not None and t > DEPLOY and str(row.get("sport", "")).upper() in SPORTS
 
 
-def slim(row: dict, skipped: Optional[Dict[str, int]] = None) -> Optional["Row"]:
+def slim(row: dict, skipped: Optional[Dict[str, int]] = None, chal_arms: Optional[Dict[str, str]] = None) -> Optional["Row"]:
     """A Row of the fields the scorer reads (memory bound) plus the logged challenger leaf `cl` and arm `ca`; None when the row is not in
     the population (counted by reason by the caller)."""
     sk = skipped if skipped is not None else {}
@@ -118,13 +118,23 @@ def slim(row: dict, skipped: Optional[Dict[str, int]] = None) -> Optional["Row"]
     ch = challenger(row, sk)
     if ch is None:
         return None
+    if chal_arms is not None:
+        # The arm is the MAP's arm (PREREG: router v2's arm for the leaf; Erratum 1: "the MAP's arm only"). The router lets the live
+        # filter splits override a leaf's arm, and the candidate block logs that override (first box read 12-05: 93 of 1,052 rows logged
+        # RIDE / MOMENTUM from an all-NO_BET map). So the arm is read from the frozen artifact by leaf id, never from the logged arm.
+        if ch[0] not in chal_arms:
+            sk["challenger_leaf_not_in_frozen_map"] = sk.get("challenger_leaf_not_in_frozen_map", 0) + 1
+            return None
+        if chal_arms[ch[0]] != ch[1]:
+            sk["logged_arm_differs_from_map_arm_split_override"] = sk.get("logged_arm_differs_from_map_arm_split_override", 0) + 1
+        ch = (ch[0], chal_arms[ch[0]])
     out = Row(**{k: _in(row.get(k)) for k in KEEP})
     out.cl, out.ca = _in(ch[0]), _in(ch[1])
     out.pot = parse_ts(row.get("start_time_utc")) > POT_START  # POT_OF_GOLD counts only rows of games after the addendum's cut
     return out
 
 
-def forward_rows(rows: Iterable[dict], skipped: Optional[Dict[str, int]] = None) -> List[dict]:
+def forward_rows(rows: Iterable[dict], skipped: Optional[Dict[str, int]] = None, chal_arms: Optional[Dict[str, str]] = None) -> List[dict]:
     """Forward, settled, deduped challenger rows with `move` / `move_open` annotated.
 
     The dedupe is retro_route.dedupe's, done while streaming so only one copy of the rows is ever held (the box task's memory bound):
@@ -134,7 +144,7 @@ def forward_rows(rows: Iterable[dict], skipped: Optional[Dict[str, int]] = None)
     seen = set()
     out: Dict[tuple, dict] = {}
     for r in rows:
-        s = slim(r, skipped)
+        s = slim(r, skipped, chal_arms)
         if s is None:
             continue
         if not (0.0 < float(s["yes_bid"]) < float(s["yes_ask"]) < 1.0):
