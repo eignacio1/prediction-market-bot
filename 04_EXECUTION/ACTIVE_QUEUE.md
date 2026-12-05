@@ -298,9 +298,9 @@ END OF BLOCK W147.5
 > **Decided 12-04 15:39 PT (D10):** "our ACCEPTANCE for "profitability" can be banded ... we can proceed with a range". D6 is reported as a
 > range (today 1-14 cells, interim); B-179 pre-registers the band edges on the regression-backed estimate.
 
-> **New 12-05, your call:** (1) `demo_fill_markout_retire` by name (idle since 11-19; the task refuses before 12-08 10:00Z). (2) The earned
-> leaf's qualification PREREG (12_EXPLORATORY/earned_leaf/PREREG_QUALIFICATION_DRAFT_W146_1.md): demo fills on that leaf once NFL
-> withholding lifts after Look 2. Approve, change or hold.
+> **Decided 12-05 10:07 PT (D11, D12):** retire the markout collector ("Yep go ahead and retire it"; the window files it after Look 2 on
+> 12-08); the earned leaf's qualification PREREG accepted ("also yes put the demo orders on the leaf"), placement B (taker), in force from
+> D3's lift after Look 2 once B-195 builds the taker variant.
 
 > **Approved 12-04 11:04 PT (operator: "Yes approved"):** `nfl_combo_shadow_install` (NFL same-game combos T1-T3, pot of gold; W142.1;
 > SW-10 D7). Not filed yet: the disk gate (GG-2049) refuses installs today. The window files it once, after 143.5 merges and a fresh

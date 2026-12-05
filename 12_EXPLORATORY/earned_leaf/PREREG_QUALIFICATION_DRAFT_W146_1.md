@@ -1,6 +1,6 @@
 # Qualification pre-registration for the first earned leaf's demo fills: DRAFT for Earl (W146.1 / ADR-0076 s.2)
 
-**Status: DRAFT. Not accepted. Nothing in this file is in force until Earl accepts it, and accepting it switches nothing by itself.** Kelly stays 0. No real capital (Hard Rule 2). Amends no ADR (Hard Rule 3).
+**Status: ACCEPTED 2026-12-05 10:07 PT (operator: "also yes put the demo orders on the leaf"; DECISION_LOG SW-10 D12), placement B (the taker variant this file recommends) unless Earl says otherwise. In force from SW-10 D3's lift of NFL withholding after H-EXEC-4 Look 2 (Tue 12-08), once the taker variant is built (backlog B-195). Accepting it switched nothing by itself.** (Was: DRAFT.) Kelly stays 0. No real capital (Hard Rule 2). Amends no ADR (Hard Rule 3).
 **Written:** 2026-12-05. **Last reviewed:** 2026-12-05. **Leaf:** `L|NFL|NFL_SPREAD|T3|4|down`, arm RIDE (see `PREREG_DECAY_WATCH_W146_1.md` for the leaf, the look and the watch).
 **Evidence it builds on:** LEAF-MAP-FWD first look 2026-12-05T08:50Z: RIDE +0.0750 per contract, 90% game-clustered [+0.0448, +0.1041], p 0.0005, 39 games, 116 rows, BH-rejected. **A taker, paper number.** Its PREREG called an earned leaf "a candidate for a stake proposal (needs its own pre-registration, ADR-0076 gates)". This is that pre-registration's draft.
 
