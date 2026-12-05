@@ -2,7 +2,7 @@
 
 Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 359 of 382 are auto and unreviewed.
 
-**Counts:** Core=258 (156 OPEN), MLB=54 (20 OPEN), NBA=47 (24 OPEN), NHL=23 (12 OPEN) — 382 live gaps.
+**Counts:** Core=258 (156 OPEN), MLB=54 (20 OPEN), NBA=47 (24 OPEN), NHL=23 (11 OPEN) — 382 live gaps.
 
 ## Core (258)
 
@@ -395,5 +395,5 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1953 — RESOLVED · MEDIUM _(auto)_: NHL event store is not on the box, and its build does not fit the box's memory (W116.3)
 - GG-1936 — OPEN · MEDIUM _(auto)_: No free NBA / NHL closing-line history to give router v2 a long-history prior (W116.1)
 - GG-2026 — OPEN · LOW _(auto)_: NHL PIT archetypes are fit on one season (2025-26) and lack rush / cycle, zone starts, PP / PK time and xG: re
-- GG-2031 — OPEN · MEDIUM _(auto)_: The router never sees about a quarter of the slate: 48 of 202 NBA games, 39 of 198 NHL, 14 of 58 NFL per famil
+- GG-2031 — RESOLVED · MEDIUM _(auto)_: The router never sees about a quarter of the slate: 48 of 202 NBA games, 39 of 198 NHL, 14 of 58 NFL per famil
 - GG-2050 — OPEN · MEDIUM _(auto)_: nhl_inplay_shadow probe reads pass_log.jsonl, so it can never go SILENT; RUNTIME_REGISTRY still says the NHL i
