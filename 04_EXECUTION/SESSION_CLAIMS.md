@@ -1623,3 +1623,4 @@
 | 2026-12-05T17:08:49Z | W146.6 | CLOSED — merge confirmed, HEAD (b53a86a) is ancestor of origin/main — favoured-side leaf key challenger LEAF-KEY-FAV-FWD merged (#725); box run pending deploy |
 | 2026-12-05T17:10:10Z | W146.4 | CLOSED — merge confirmed, HEAD (fc5335b) is ancestor of origin/main — W146.4: markout retire task (not run, gated 12-08 10:00Z) + stale-base guard + landed gate; PRs #724 #728 |
 | 2026-12-05T17:40:00Z | W146.1 | CLOSED — merge confirmed, 6d74d8d is on origin/main — first earned leaf: decay watch + capacity + strict-band fix + qualification DRAFT; first box read run (0 post-look games; CLV unmeasurable GG-2058); PR #722 |
+| 2026-12-05T17:46:00Z | W146.2 | CLOSED — merge confirmed, b3ef873 (#729) and 7e241a4 (#726) on origin/main — LEAF-MAP-V2-FWD scorer + POT_OF_GOLD in LeafMap.decide (GG-2051); first box reads 0 tests at n; GG-2057 opened |
