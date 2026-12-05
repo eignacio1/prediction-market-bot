@@ -1601,3 +1601,4 @@
 | 2026-12-05T07:39:43Z | W144.5 | CLOSED — merge confirmed, HEAD (c6456fc) is ancestor of origin/main — W144.5: rotation + memory wait merged (#713, 414753f) but NOT yet on the box; disk rate projected only |
 | 2026-12-05T08:11:07Z | W145.1 | W145.1 profit bands: regression-backed banded profit acceptance on router v2 pooled model. PURPOSE: PROOF — D6 layer 5 reports a range (loose/middle/strict) instead of one count |
 | 2026-12-05T08:11:07Z | W145.3 | W145.3 DEPTH D5(b) NFL: PAM WR archetype split wired as logged split behind PM_NFL_PAM_WR_SPLITS (OFF); PURPOSE: D5(b) NFL applied, ASSET_REGISTRY consumer |
+| 2026-12-05T08:11:10Z | TBD | W145.5 markout collector memory peak cut. PURPOSE: PLUMBING (box memory floor >=250MB) |
