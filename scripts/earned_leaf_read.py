@@ -93,8 +93,18 @@ def build(tuples, stats: dict) -> tuple:
 
 
 def peak_rss_mb() -> float:
+    """This process's own peak resident set. Linux: VmHWM from /proc/self/status (per process image). getrusage's ru_maxrss is NOT used
+    there: Linux carries it across fork and exec, so a child started by a large parent (a test runner, a shell holding a big job) reports
+    the parent's peak (CI read 1155 MB for a ~30 MB script). macOS (no /proc): ru_maxrss, which is bytes there."""
+    try:
+        with open("/proc/self/status", "r", encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith("VmHWM:"):
+                    return round(int(line.split()[1]) / 1024.0, 1)
+    except (OSError, ValueError, IndexError):
+        pass
     v = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return round(v / (1024.0 * 1024.0 if sys.platform == "darwin" else 1024.0), 1)   # bytes on macOS, KB on Linux
+    return round(v / (1024.0 * 1024.0 if sys.platform == "darwin" else 1024.0), 1)
 
 
 def run(settled: Path, looks_path: Path, map_path: Path, now: datetime) -> dict:
