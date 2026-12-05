@@ -5,6 +5,14 @@
 - The disk-saving part is merged but NOT on the box yet, so nothing has shrunk. The "disk growth falls from about 0.33 to about 0.02 percent a day" figure is my projection, not a measurement; please don't treat the four approved installs as unblocked until a 24-hour before/after is read.
 - Two slips of mine, both fixed: I first wrote "all tests pass" when the full run had unrelated failures (MLB, a library mismatch on this Mac), and I briefly pushed merge-conflict junk into the decision log. No real money involved.
 - Pillar moved: plumbing only.
+## W144.1 — NFL defence matchup splits (depth)
+- Built, switched OFF: the bot can now tag each NFL game bet with how hard the two defences rush the passer and how often they play man coverage, using the weekly tables it already captures itself.
+- It only logs this. It cannot change a bet or an order, and no real money is involved.
+- Honest limit: the free data has no "how does this QB do against man or zone", so the coverage part is defence-only. Your "cover 6 against 3 wide-outs" bar is not reached.
+- A first look at the 2026 games shows nothing to act on. One pattern (totals, man-heavy defences, momentum arm) is worth watching, but 54 looks were taken, so some chance hits are expected.
+- Enough games to judge this properly is years away at NFL volumes, so expect "not yet judged" through this season.
+- Your call: switch it on? Only flagged games count toward the test, so the clock starts when you do.
+- Process misses: I opened the claim and the draft PR late.
 # Operator digest — 2026-12-05
 
 - Built the test that lets us tell whether paying the spread to get filled actually helps: half the games (picked by a fixed hash) would pay it, the other half keep waiting as today.
@@ -13,3 +21,6 @@
 - Nothing is switched and no real money is involved. The brief expects more fills but worse profit per fill.
 - Your call after Tuesday's Look 2 (12-08): approve the switch, with a start time. Request text is in the handoff.
 - Before any switch: wire the Look 3 exclusion and build the A/B reader (not done).
+# Operator Digest — 2026-12-05
+
+- W144.2 (auto): W144.2 PARTIAL: slate_gap_read reader merged (#712); 11-06..11-18 gap is the pre-router-log window (NBA 47/47, NFL 14/14, NHL 37/38); 11-19..12-03 box count not run

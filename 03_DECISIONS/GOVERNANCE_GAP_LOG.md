@@ -5307,6 +5307,8 @@ enumerated here (flagged, not verified).
 
 W138.1, 2026-12-03. Box `arm_funnel_read` 20261203T045524Z: the price archive holds 202 NBA, 198 NHL and 58 NFL games per game family since the 11-06 epoch; the arm-order log (one event per shadow row that reached `arm_orders.act`) holds 154-156, 159 and 44. The cause is not known: the game has an archive row and no shadow row. Candidates (unverified): shadow runner time window, series the runner does not cover, postponed games. Owner: shadow_route / filter_supply (138.2). Next: list the archive games with no shadow row, by hours to start and date. Does not change a frozen test; the games are absent from every arm.
 
+**W144.2 update (2026-12-05, partial):** `scripts/slate_gap_read.py` (box task `slate_gap_read`, #712). Mac evidence copy, game dates 11-06..11-18: every archive game without an arm-order event is dated before the log's first event (2026-11-12T06:05Z, router path W112.3 merged 11-11): NBA 47 of 47, NFL 14 of 14, NHL 37 of 38 per family, all with shadow rows. So most of the 48/39/14 is the epoch window (11-06) starting before the arm-order log, not lost games. One NHL game (11-12, 17:00Z start) got a T1 row only (NHL T2/T3 cron hours). **Not counted:** 11-19..12-03 (box run failed: box not yet on #712). Stays OPEN until that count.
+
 ### GG-2032 — The ride-board demo book's caps are the old real-money values, kept "unchanged", with no derivation of their own (W138.1)
 **Status:** OPEN · **Severity:** LOW
 
