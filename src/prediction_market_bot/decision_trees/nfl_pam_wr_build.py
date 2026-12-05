@@ -33,7 +33,7 @@ def _fetch(url: str, dest: Path, max_age_s: Optional[float]) -> Path:
 def depth_wr(path: Path) -> dict:
     """{team: [[first dt, [gsis rank1..3], last dt seen], ...]} from one depth_charts parquet, WR rows only; a repeated identical lineup extends the span."""
     import pyarrow.parquet as pq
-    tab = pq.read_table(path, columns=DEPTH_COLS, filters=[("pos_abb", "=", "WR"), ("pos_rank", "<=", npw.N_SLOTS)])
+    tab = pq.read_table(path, columns=DEPTH_COLS, filters=[("pos_abb", "=", "WR"), ("pos_rank", "<=", npw.N_SLOTS)])  # ledger-read-ok: nflverse depth chart (3.7 MB parquet), column- and row-filtered to WR1-3, not a ledger
     d = tab.to_pandas()
     d = d[d["gsis_id"].notna()]
     out: dict = {}
@@ -51,11 +51,11 @@ def depth_wr(path: Path) -> dict:
 def defence_games(stats_paths: List[Path], games_path: Path) -> dict:
     """{defence team: [[gameday, passing yards allowed by that defence to all QBs]]} over REG games."""
     import pandas as pd
-    frames = [pd.read_parquet(p, columns=["position", "season_type", "game_id", "opponent_team", "passing_yards"]) for p in stats_paths]
+    frames = [pd.read_parquet(p, columns=["position", "season_type", "game_id", "opponent_team", "passing_yards"]) for p in stats_paths]  # ledger-read-ok: nflverse player-week stats, 5 columns, not a ledger
     ws = pd.concat(frames, ignore_index=True)
     q = ws[(ws["position"] == "QB") & (ws["season_type"] == "REG")]
     d = q.groupby(["game_id", "opponent_team"], as_index=False)["passing_yards"].sum()
-    g = pd.read_parquet(games_path, columns=["game_id", "gameday"])
+    g = pd.read_parquet(games_path, columns=["game_id", "gameday"])  # ledger-read-ok: nflverse schedule, 2 columns, not a ledger
     d = d.merge(g, on="game_id", how="left").dropna(subset=["gameday"])
     out: dict = {}
     for r in d.sort_values("gameday").itertuples():

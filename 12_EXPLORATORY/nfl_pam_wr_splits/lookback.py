@@ -17,6 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "12_EXPLORATORY"))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.decision_trees import nfl_pam_wr_splits as npw  # noqa: E402
 
 
@@ -43,7 +45,7 @@ def main(argv=None) -> int:
     res = {"state_built_utc": st.built_utc, "note": "counts of team-sides per leaf at game day 12:00Z minus 24h; no outcome read",
            "seasons": {s: {"team_sides": sum(c.values()), "unknown": c.get("unknown", 0), "norec": sum(v for k, v in c.items() if k.startswith("norec|")),
                            "leaves": {l: c.get(l, 0) for l in npw.ALL_LEAVES}} for s, c in sorted(out.items())}}
-    Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
+    safe_out(a.out).write_text(json.dumps(res, indent=1) + "\n")
     for s, d in res["seasons"].items():
         print(s, "team-sides", d["team_sides"], "unknown", d["unknown"], "norec", d["norec"])
         print("  ", {k: v for k, v in d["leaves"].items() if v})
