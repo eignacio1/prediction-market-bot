@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-05T08:40:00Z (W145.2 — W145.2: Look 3 cut at T_switch + A/B reader by ab_arm, two read-only box tasks (ab_read, look_3_cut); Look 2 imports untouched) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205_W145_2.md` for full session detail.
+**Last reviewed:** 2026-12-05T08:30:00Z (W145.3 — W145.3 NFL WR PAM records get a consumer: pre-registered split nflwr_mix_x_pd@team logged on team-total rows and on the passing-yards row behind PM_NFL_PAM_WR_SPLITS (OFF).) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205T0830Z_W145_3.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
