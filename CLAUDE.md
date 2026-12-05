@@ -28,18 +28,18 @@ Generated 2026-12-05 by `scripts/claude_md_now.py --write` from the code at that
   - NHL: 15 shadow · 6 not built
 - Not shadow, not unbuilt: mlb_player_prop_hits / T4M-ARITH - blocked; mlb_player_prop_hits / T4M-FLOW - blocked; mlb_player_prop_hits / T4M-PROJ - active; nba_player_points / T4 - dark.
 - Kelly (execution_bands.py): 0.0 on T1, T2, T3, T4-CORR, T4-EXIT, T4M-PROJ, T4NFL-ARITH, T4NFL-FLOW, T4NHL-ARITH, T4NHL-FLOW. Non-zero on a band with an ACTIVE cell: none. Provisional non-zero values on 12 bands with no ACTIVE cell; no real capital anywhere (Hard Rule 2).
-- Open governance gaps: 215 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
+- Open governance gaps: 214 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
-**Window-maintained (as of 2026-12-04 16:00 PT, SW-10; RED in the session scan after 7 days):**
+**Window-maintained (as of 2026-12-05 01:00 PT, SW-10; RED in the session scan after 7 days):**
 - **In season:** NFL, NBA, NHL — game families as SHADOW arms logging every forecast, plus the ADR-0072 demo forward test with arm
   orders from the router (flat demo stakes, real fills, `kelly_fraction` 0). NBA player props log as 12 shadow cells (points, rebounds, assists, threes x T1-T3). **MLB is idle**
   until the 2027 season; its 2026 rows are the look-back corpus.
-- **Last wave closed:** 143 (2026-12-04, SW-10). D6 counted by profit: 14 of 129 wired on point estimate, 1 on lower bound (bar is
-  the operator's call). NBA combo T3 SHADOW (B1 74). NHL T5 slice on the box, cells flip on the first row. NBA S7 split OFF. Disk 75%,
-  ~0.33 %/day projected (GG-2049). Window 12-04: `PM_NBA_BOX_SOURCE=apisports` ON (restarts NBA box scores, finals, settlement);
-  evidence_weekly installed with the pot-of-gold flag (D4). Doctrine review audited and pushed. Wave 144 (5 blocks): NFL coverage split
-  (connector), GG-2031 slate gap, placement A/B, multi-game NBA parlays, box headroom. Window rules: `04_EXECUTION/WINDOW_RULES.md`.
+- **Last wave closed:** 144 (2026-12-05, SW-10). NFL coverage splits, placement A/B, NBA multi-game parlays, props-ledger rotation
+  (switches OFF); GG-2031 resolved (no slate lost). B1 77 / 129, B3 5 of 5, B4 6 props · 1 parlay. D6: 14 cells loose, 1 strict (interim;
+  profit regression-backed and banded, D8 / D10). NBA box scores back on API-NBA; pot-of-gold weekly installed; NFL v3 on (D9). Box memory
+  not GREEN (markout collector in every red hour); disk rotation pending its first run. Wave 145 (5 blocks): banded profit, Look 3 cut +
+  A/B reader, NFL WR PAM split, LEAF-MAP-FWD first look, markout memory. Window rules: `04_EXECUTION/WINDOW_RULES.md`.
 - **Muse** (outside archive agent): reachable by Earl's message on Mondays only; the window watches it with `scripts/muse_check.py`
   (nightly in the window session) and `04_EXECUTION/MUSE_MONDAY_CHECKLIST.md` before every Monday message (W65, W66).
   **Dark until 2026-12-07 20:52 PT** (weekly usage spent 12-01); budget plan in `04_EXECUTION/MUSE_MONDAY_2026-12-07_DRAFT.md` (W78).
