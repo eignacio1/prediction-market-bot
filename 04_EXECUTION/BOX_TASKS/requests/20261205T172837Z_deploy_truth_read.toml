@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W146.2 recheck 2 after #729 (b3ef873)"
