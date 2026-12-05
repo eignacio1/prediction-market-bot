@@ -59,3 +59,17 @@ Doctrine words only: "earned", "routed to ride / no bet in this leaf", "hypothes
 ## Out of scope
 Orders, sizing, any switch of a map or of `PM_LEAF_MAP_VERSION`, factor filters as splits, model changes, rebuilding any frozen map, MLB 2027, the D6 definition.
 Changing a frozen map's key is a new map under its own pre-registration; this one only measures the challenger key beside them.
+
+## Freeze record (appended 2026-12-05, W146.6, by the commit that adds the code; nothing above is edited after this)
+- **Forward start:** 2026-12-05T16:42:15Z, the commit time of this file (commit `ae42024`). `quant/leaf_key_fav.py` `FORWARD_FREEZE`; a game with
+  `start_time_utc` before it is not forward. The look-back stops at 2026-11-12T00:25Z (`CORPUS_CUT`, v1's forward start).
+- **Code:** `src/prediction_market_bot/quant/leaf_key_fav.py` (key, scorer; pure functions), `scripts/leaf_key_fav_read.py` (read-only box task
+  `leaf_key_fav_read`; writes only `exp_output/LEAF_KEY_FAV/result.json`). Looks are recorded in `12_EXPLORATORY/leaf_key_fav/LOOKS.json` by the
+  operator window the session a look is printed (the script never writes it), and a recorded test is never re-scored.
+- **Seed 146, 2000 resamples, q 0.10, judged n 15 position-games per (leaf, arm):** as above, in code (`BOOT_SEED`, `BOOT_N`, `BH_Q`, `N_LEAF_ARM`).
+- **Corpus caveat for the look-back (the rule is unchanged by it):** the W110.5 corpus is not on this machine. The look-back runs on the Mac
+  evidence copy (`~/PredictionMarketEvidence`, copied 2026-11-19): the raw PREGAME_SHADOW ledgers joined to the settled outcome by ticker, plus the
+  NHL store joined on (ticker, run_id). It has 279,345 deduped pre-cut rows over 547 games, against v1's 106,430 over 536, because the evidence
+  copy keeps every snapshot; a move is measured between consecutive snapshots, so the row counts per leaf differ from v1's `fit_rows`. Qualitative
+  facts (which favoured side a leaf holds) transfer; row counts do not.
+- **Memory (measured, macOS `ru_maxrss`, full look-back over 45 ledger files):** peak RSS 50.3 MB; the box task caps the scope at 120 MB.
