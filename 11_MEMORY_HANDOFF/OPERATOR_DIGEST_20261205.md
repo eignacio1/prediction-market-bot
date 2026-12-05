@@ -28,3 +28,5 @@
 
 ## Gap burner, 12-05
 The open-problem list went from 212 to 172. Every one closed has a written reason: 2026 baseball data problems (season is over), baseball code problems moved onto the 2027 readiness ticket (B-187), duplicates, and a few real fixes. No money, no code, nothing running changed. The rest are real work: small code fixes, things waiting on the weekend's wave, and 16 items that are yours to decide (one-line recommendations in the burn-down file). One new minor problem: the baseball data refresh job fails every day now that the season is over; it needs a pause.
+
+**W145.2 (execution):** Built the two tools the placement test needs before it's switched on: one that keeps the first test's numbers clean once the switch happens, and one that reads the split between the two halves of games. Nothing is switched, nothing places differently, no real money. Not merged yet: an unrelated time-of-day check fails CI until 15:00 UTC. After Look 2 on Tue 12-08, your one decision is approving the switch time.

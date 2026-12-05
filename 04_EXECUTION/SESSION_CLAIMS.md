@@ -1606,3 +1606,4 @@
 | 2026-12-05T08:25:54Z | GG-* | STANDING — gap burner bulk mode — FOR PLUMBING (OPEN gaps) — burn down the gap log |
 | 2026-12-05T08:41:03Z | GA-7..GA-9 | CLOSED — Gap burner closed 40 OPEN gaps (212 -> 172) by proof, bucketed all, registered GG-2053; no code changed. (commit `09bfbb9`) |
 | 2026-12-05T08:41:16Z | GA-7..GA-9 | CLOSED — merge confirmed, HEAD (74ea4d5) is ancestor of origin/main — Gap burner closed 40 gaps, OPEN 212 -> 172 |
+| 2026-12-05T09:09:10Z | W145.2 | MERGED: NO — branch `session/20261205T081049Z-w145-2-ab-read` awaiting merge — W145.2: Look 3 cut at T_switch + A/B reader by ab_arm, two read-only box tasks (ab_read, look_3_cut); Look 2 imports untouched (commit `PR #720`) |
