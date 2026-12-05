@@ -24,10 +24,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
+from prediction_market_bot.c4_risk_engine import arm_sizing as asz
 from prediction_market_bot.c5_execution import demo_fill_policy as pol
 from prediction_market_bot.c5_execution import kill_switch_state as ksw
 from prediction_market_bot.c5_execution.shadow_flat_stake import SHADOW_KILL_BAND, demo_host_ok, order_context
 from prediction_market_bot.decision_trees import arm_orders as ao
+from prediction_market_bot.decision_trees import row_sizing as rs
 
 BOOK = "PROPS_ARM_ORDERS"
 SWITCH_ENV = "PROPS_ARM_ORDERS"
@@ -41,6 +43,13 @@ ARMS = ("RIDE", "FADE")
 FLAT_STAKE_USD = 1.00
 EVENT_CAP_USD = 51.00   # ceil(1120 matched rows / 22 held-out games = 50.9) x $1
 DAY_CAP_USD = 408.00    # event cap x 8 games per slate
+
+# W147.4 (D6 layer 6). Every eligible prop order row carries the ``size_for`` record, exactly as arm_orders rows do. The PLACED
+# stake stays the flat demo stake (Kelly 0). size_for's own cuts (same-game cluster) are LOGGED, and applied only when this
+# switch is "on" (default OFF: a demo cap change is the operator's). The book caps size_for sees are the props book's own
+# (PREREG s3), arm budget = the day cap, so size_for adds no cap of its own beyond the cluster rule.
+SIZE_CUT_SWITCH_ENV = "PROPS_SIZE_FOR_CUTS"
+PROPS_CAPS = asz.DemoBookCaps("props_prereg_s3", EVENT_CAP_USD, DAY_CAP_USD, DAY_CAP_USD)
 
 # PREREG s2: band windows in hours to tip (pregame_shadow PREGAME_WINDOWS: T2 4-8 h, T3 15-60 min)
 BAND_HOURS = {"T2": (4.0, 8.0), "T3": (0.25, 1.0)}
@@ -157,6 +166,23 @@ def cap_reason(event: str, stake: float, day: str, log: list) -> Optional[str]:
     return None
 
 
+def size_cuts_on() -> bool:
+    return (pol.switch_value(SIZE_CUT_SWITCH_ENV) or "").strip().lower() == ON
+
+
+def sized_stake(row: dict, arm: str, side: str, logrows: list, now: datetime) -> tuple:
+    """(placed_stake, {'size_for': {...}, ...}). Layer 6 via arm_sizing.size_for on the props book's own caps and open exposure.
+    The placed stake is FLAT_STAKE_USD unless the cuts switch is on and size_for cut it; the record always shows what size_for said."""
+    placed = [e for e in logrows if e.get("event") == ORDER_EVENT and e.get("ok")]
+    d = rs.order_decision(row, {"branch": arm, "arm": arm, "side": side}, side, FLAT_STAKE_USD, placed, now, PROPS_CAPS)
+    f = d.as_row_fields()
+    cut = d.stake_usd < FLAT_STAKE_USD - 1e-9
+    f["size_for"]["context"] = "props_order_book"
+    f["size_for_cut_applied"] = bool(cut and size_cuts_on())
+    f["size_for_would_cut"] = bool(cut)
+    return (d.stake_usd if (cut and size_cuts_on()) else FLAT_STAKE_USD), f
+
+
 def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Path] = None,
         kept: Optional[dict] = None, map_sha: Optional[str] = None) -> Optional[dict]:
     """One shadow prop row -> at most one demo order. None when the switch is OFF. Never raises on a refusal; every outcome is logged."""
@@ -193,6 +219,10 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
     if why:
         return out(SKIP_EVENT, why)
     arm = rec["arm"]
+    try:  # W147.4: layer-6 evidence on every eligible row, before any later skip (empty-book decision); never blocks the order path
+        base.update(rs.row_decision(row, {"branch": arm, "arm": arm, "side": rec.get("side")}) or {})
+    except Exception as e:  # noqa: BLE001
+        base["size_for_error"] = (type(e).__name__ + ":" + str(e))[:160]
     side = ao.side_for(arm, row, {"side": rec.get("side")})
     if side is None:
         return out(SKIP_EVENT, "side_disagrees")
@@ -217,6 +247,13 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
     if why:
         return out(SKIP_EVENT, "listing:" + str(why))
     stake = FLAT_STAKE_USD
+    try:  # W147.4: the order-book decision replaces the empty-book one; the stake changes only under PROPS_SIZE_FOR_CUTS=on
+        stake, sz = sized_stake(row, arm, side, logrows, now)
+        base.update(sz)
+    except Exception as e:  # noqa: BLE001 - sizing evidence never blocks the order path; flat stake stands
+        base["size_for_error"] = (type(e).__name__ + ":" + str(e))[:160]
+    if stake <= 0:
+        return out(SKIP_EVENT, "size_zero:" + str((base.get("size_for") or {}).get("reason", "sizer")), stake_usd=stake)
     why = cap_reason(row.get("event_ticker") or ticker, stake, day, logrows)
     if why:
         return out(SKIP_EVENT, why, stake_usd=stake)
