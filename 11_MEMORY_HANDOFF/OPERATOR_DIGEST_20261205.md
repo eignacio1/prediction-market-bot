@@ -56,3 +56,5 @@ We had a record of what kind of receiver each NFL wideout is (volume, mid-range,
 - **One thing it caught:** the live filter rules were quietly changing the arm that the shadow map logs. I made the scorer ignore that and registered the problem for a fix (it affects the other shadow maps too).
 - **Your call, only if you disagree:** how I grouped the multiple-test correction, and the 18:00Z start for pot of gold.
 - No money, no orders, no switch. Any switch still needs your approval.
+
+**W146.5 — NBA now has a second way to settle (plain English).** If the free score feed dies again, the bot can read Kalshi's own result instead, so a two-day silent stall can't repeat. It is built but switched OFF. On the box, Kalshi agreed with our settled NBA rows 1,500 of 1,500 times so far (that is 1,500 of 33,337, about 4%); the rest needs about 21 more runs. A new alarm now flags any game more than a day past its end with no settled result: NBA and NFL are clean, MLB shows 32 old October rows. No money, no orders. Pillar: PROOF.
