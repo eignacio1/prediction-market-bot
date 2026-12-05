@@ -1600,3 +1600,7 @@
 | 2026-12-05T07:36:41Z | W144.2 | CLOSED — W144.2 PARTIAL: slate_gap_read reader merged (#712); 11-06..11-18 gap is the pre-router-log window (NBA 47/47, NFL 14/14, NHL 37/38); 11-19..12-03 box count not run (commit `2c3d8a8`) |
 | 2026-12-05T07:39:43Z | W144.5 | CLOSED — merge confirmed, HEAD (c6456fc) is ancestor of origin/main — W144.5: rotation + memory wait merged (#713, 414753f) but NOT yet on the box; disk rate projected only |
 | 2026-12-05T08:11:07Z | W145.1 | W145.1 profit bands: regression-backed banded profit acceptance on router v2 pooled model. PURPOSE: PROOF — D6 layer 5 reports a range (loose/middle/strict) instead of one count |
+| 2026-12-05T08:11:07Z | W145.3 | W145.3 DEPTH D5(b) NFL: PAM WR archetype split wired as logged split behind PM_NFL_PAM_WR_SPLITS (OFF); PURPOSE: D5(b) NFL applied, ASSET_REGISTRY consumer |
+| 2026-12-05T08:11:10Z | TBD | W145.5 markout collector memory peak cut. PURPOSE: PLUMBING (box memory floor >=250MB) |
+| 2026-12-05T08:12:19Z | B-142 | W145.2 EXECUTION E1/E3 PURPOSE: A/B reader by ab_arm + Look 3 cut so placement switch is clean after Look 2; moves E1/E3 readability |
+| 2026-12-05T08:25:54Z | GG-* | STANDING — gap burner bulk mode — FOR PLUMBING (OPEN gaps) — burn down the gap log |
