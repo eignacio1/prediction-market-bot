@@ -23,6 +23,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from typing import Dict, Iterable, List, Optional, Tuple
 
+from prediction_market_bot.decision_trees.candidate_arm import own_arm
 from prediction_market_bot.decision_trees.evidence import calendar as cal
 from prediction_market_bot.decision_trees.evidence import pipeline as P
 from prediction_market_bot.quant import retro_route as rr
@@ -109,8 +110,8 @@ def _slim(r: dict) -> dict:
     if rt is not None:
         out["router"] = {"arm": rt.get("arm")} if isinstance(rt, dict) else rt
     cands = r.get("router_candidates")
-    if cands is not None:
-        out["router_candidates"] = ({n: ({"arm": c.get("arm")} if isinstance(c, dict) else c) for n, c in cands.items()}
+    if cands is not None:  # W147.2 (GG-2057): each candidate's own arm (map_arm), not the post-split arm
+        out["router_candidates"] = ({n: ({"arm": own_arm(c)} if isinstance(c, dict) else c) for n, c in cands.items()}
                                     if isinstance(cands, dict) else cands)
     return out
 
