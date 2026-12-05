@@ -1617,3 +1617,4 @@
 | 2026-12-05T16:33:54Z | W146.4 | W146.4 PLUMBING: demo_fill_markout retire task + session guard behind-from-merge-base + session-end refuses handoff until commits on origin/main (memory headroom; no more lost blocks) |
 | 2026-12-05T16:34:51Z | TBD | W146.3 NHL T4NHL-FLOW real build behind PM_NHL_INPLAY_FLOW (OFF) + honest B1. PURPOSE: BREADTH B1/B3 - more cells that really log, count says logging only when rows exist |
 | 2026-12-05T16:39:11Z | W146.6 | W146.6 D3 challenger leaf key on favoured side. PURPOSE: D3 pre-registered challengers ready; D5(b) leaves one meaning each |
+| 2026-12-05T16:40:21Z | W146.5 | W146.5 PROOF: NBA second settlement source (Kalshi result) crosscheck + OFF fallback + finals-lag alarm. PURPOSE: P1/PROOF - settled rows stop depending on one free source |
