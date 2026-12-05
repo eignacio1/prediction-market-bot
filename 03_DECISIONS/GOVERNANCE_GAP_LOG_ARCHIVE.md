@@ -8749,3 +8749,53 @@ W118.1, 2026-11-18. `exp_output/PREGAME_SHADOW/settled/MLB_*.jsonl` begins 2026-
 
 W139.1, 2026-12-04. The MLB family has no live games, so nothing is failing today (`logs/resolve_mlb_cron.log` last wrote 19.1 h before the read, no block line). From opening day, resolving MLB paper bets and the T4 live pass fail the same way unless ESPN lets the box back in or the operator approves a different source. Registered now so the March gap is not a surprise.
 
+### GG-1334 — RIDE replay is in-sample
+
+**Status:** CLOSED-AS-ARTIFACT (GA-9, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** The in-sample ride replay is the same missing hold-out registered in GG-1254 (11 survivors, no out-of-sample window; forward window must be pre-registered). Surviving gap: GG-1254.
+**Reopen trigger:** Reopen if a ride replay is cited as evidence before GG-1254's forward window exists.
+
+W90.2, 2026-10-27. The stub ride table is the W89.2 survivor list drawn from the same archive; the replay is not evidence. Out-of-sample forward window is 90.1's pre-registration.
+
+### GG-1340 — Hourly-candle method fails the overlap bucket-agreement bar against the 20-min snapshot method, so the W91.1 backward test is VOID
+
+**Status:** CLOSED-AS-ARTIFACT (GA-9, 2026-12-05) · **Severity:** MEDIUM
+
+**Reason:** Hypothesis closed (EXP-042 backward test, VOID by its own pre-registered bar: 83.8% vs >=85%), parked for R&D; the bar is not relaxed post hoc. A finer-than-hourly source would be a new EXP, not this gap.
+**Reopen trigger:** Reopen when a new EXP with a finer source or a pre-derived bar is proposed.
+
+W91.1, 2026-10-28, T-1340. EXP-042 overlap check (2026-08-01..10-27, 1,902 matched (ticker, tier) observations): 83.8% same 5c bucket vs the >=85% bar; mean entry-price diff -0.0002 passes. Weakest: KXMLBTEAMTOTAL 73.2%, KXMLBF5 77.8%, KXMLBF5TOTAL 79.3%. Per the pre-registration the backward test is VOID and no pre-August date was scored. Not re-tuned. Fix: a new EXP with a finer-than-hourly source (the 20-min archive is box-only from 2026-08) or a bar re-derived before seeing data; do not relax the bar post hoc.
+
+### GG-1430 — W94.Q two KXMLBHIT T0-2h 20-25c cells in 89.2 do not reproduce
+
+**Status:** CLOSED-AS-ARTIFACT (GA-9, 2026-12-05) · **Severity:** LOW
+
+**Reason:** Instance of GG-1470, which lists these same non-reproductions (KXMLBHIT cells 1-2 n=0, KXMLBSPREAD 179 vs 186, 91.2 117 vs 202/324) from the 94.Q partial-archive re-run. Surviving gap: GG-1470.
+**Reopen trigger:** Reopen if GG-1470 closes with these cells unreconciled.
+
+W94.Q, 2026-10-29, T-1430. `12_EXPLORATORY/quant_w94/exact_fee_recompute.py` re-ran the two KXMLBHIT T0-2h 20-25c cells at n=0 from the local archive subset, so they are not reproduced. Cause not diagnosed (subset coverage vs original cell definition). Reproduce against the full box archive before citing either cell.
+
+### GG-1431 — W94.Q reported n differs from re-run n (KXMLBSPREAD 186 vs 179; 91.2 net2-5c 117 vs 202/324)
+
+**Status:** CLOSED-AS-ARTIFACT (GA-9, 2026-12-05) · **Severity:** LOW
+
+**Reason:** Instance of GG-1470, which lists these same non-reproductions (KXMLBHIT cells 1-2 n=0, KXMLBSPREAD 179 vs 186, 91.2 117 vs 202/324) from the 94.Q partial-archive re-run. Surviving gap: GG-1470.
+**Reopen trigger:** Reopen if GG-1470 closes with these cells unreconciled.
+
+W94.Q, 2026-10-29, T-1430. Re-run n differs from the n in the source reports: KXMLBSPREAD 186 reported vs 179; 91.2 net2-5c 117 reported vs 202 (324 alternate). Likely cell-definition or dedupe differences; not diagnosed. Do not cite the reported n for those cells until reconciled.
+
+### GG-1932 — W113.1 filter_supply has not yet picked up the 12 distance filters (W113.4)
+**Status:** RESOLVED (GA-9, 2026-12-05) · **Severity:** LOW
+
+**Evidence:** `decision_trees/filter_supply.py:72` imports `distance_filters` and `:88` merges them into the NBA filters (origin/main; box HEAD ef38130e is an ancestor of it).
+
+W113.4, 2026-11-12. Interface: `archive_intake.nba_distance_filters.distance_filters(home, away)`, percentiles in 12_EXPLORATORY/archive_intake/team_percentiles.json. 113.1 owns decision_trees/filter_supply.py; wiring is its call. All 54 leaves route to NO_BET provisionally (0 BH survivors).
+
+### GG-1952 — NBA_PLAYER_POINTS rows get no filters: "nba_event_ticker_unparsed" (W116.3)
+**Status:** RESOLVED (GA-9, 2026-12-05) · **Severity:** LOW
+
+**Evidence:** Parser half fixed: `decision_trees/filter_supply.py:42-45` `nba_game_teams` parses PLAYER-PROP event tickers (KXNBAPTS / REB / AST / 3PT; W127.1, GG-2009). The prop-leaves-in-map half is GG-2011 (open).
+
+W116.3, 2026-11-17. Box trace: every NBA_PLAYER_POINTS row has filters 0 with note `nba_event_ticker_unparsed`, and every leaf is `leaf_not_in_map` (layers all 0). `filter_supply.nba_adapter` parses with `nba_forecaster.parse_event_ticker`, which does not take the props event-ticker form. Needs a props parser (team pair from the props event) plus prop leaves in the map.
+
