@@ -142,10 +142,22 @@ def main(argv=None) -> int:
     ap.add_argument("--ledger-dir", default=str(ROOT / "exp_output" / "PREGAME_SHADOW"))
     ap.add_argument("--model", default=str(ROOT / "models" / "nba_pregame_v1.json"))
     ap.add_argument("--list-alarms", action="store_true", help="print every failing market (default: one summary line per cell and reason)")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="W146.5: count what the Kalshi fallback WOULD settle (switch ignored), append nothing")
+    ap.add_argument("--max-calls", type=int, default=1500, help="W146.5: per-run cap on live Kalshi calls (cache hits are free)")
     a = ap.parse_args(argv)
+    from prediction_market_bot.decision_trees.logging_switches import load_logging_switches
+    load_logging_switches()                      # W146.5: PM_NBA_SETTLE_KALSHI_FALLBACK from deploy/demo_fill.env (this cron does not source it)
     clim = json.loads(Path(a.model).read_text())["climatology"]  # ledger-read-ok: model json, a few KB
     alarms: list = []
-    print("settled_new:", settle(Path(a.ledger_dir), finals_index(Path(a.raw)), clim, alarms))
+    use_fb = a.dry_run or fallback_enabled()
+    kalshi = ResultCache(max_calls=a.max_calls) if use_fb else None
+    stats: dict = {}
+    print("settled_new:", settle(Path(a.ledger_dir), finals_index(Path(a.raw)), clim, alarms, kalshi=kalshi,
+                                 fallback=use_fb, dry_run=a.dry_run, stats=stats))
+    if use_fb:
+        print("kalshi_fallback:", json.dumps({"mode": "dry_run" if a.dry_run else "on", **stats,
+                                              "live_calls": kalshi.calls, "cache_hits": kalshi.hits}))
     for line in alarm_lines(alarms, a.list_alarms):
         print(line, file=sys.stderr)
     return 3 if alarms else 0

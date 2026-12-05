@@ -220,3 +220,30 @@ def test_finals_lag_quiet_when_settled_and_cannot_check_when_absent(tmp_path):
     r = FL.sport_lag("NFL", d, NOW)
     assert not r.checked and not r.alarm and "cannot check" in FL.render([r])[0]
     assert FL.ticker_date("KXMLBGAME-26OCT031600ATLLAD-LAD").isoformat() == "2026-10-03"
+
+
+# ---- main(): the real entry point (the first merge shipped settle() without wiring it here) ----
+def _main_fixture(tmp_path, monkeypatch, env_on):
+    d = _ledger(tmp_path / "led", [_row(ML_DEN)]) if (tmp_path / "led").mkdir() is None else None
+    model = tmp_path / "m.json"; model.write_text(json.dumps({"climatology": CLIM}))
+    monkeypatch.setattr(S, "finals_index", lambda raw: {})
+    cache_path = tmp_path / "c.jsonl"
+    f = Fake({ML_DEN: _mkt("yes")})
+    monkeypatch.setattr(S, "ResultCache", lambda max_calls: ResultCache(cache_path, fetch=f, max_calls=max_calls, pace_s=0, sleep=lambda s: None))
+    monkeypatch.setattr("prediction_market_bot.decision_trees.logging_switches.load_logging_switches", lambda *a, **k: {})
+    monkeypatch.delenv("PM_NBA_SETTLE_KALSHI_FALLBACK", raising=False)
+    if env_on:
+        monkeypatch.setenv("PM_NBA_SETTLE_KALSHI_FALLBACK", "on")
+    return d, model, f
+
+
+def test_main_default_off_dry_run_counts_and_on_appends(tmp_path, monkeypatch, capsys):
+    d, model, f = _main_fixture(tmp_path, monkeypatch, env_on=False)
+    argv = ["--ledger-dir", str(d), "--model", str(model), "--raw", str(tmp_path)]
+    S.main(argv)                                                           # OFF: no Kalshi call, nothing settled
+    assert f.n == 0 and _settled(d) == []
+    S.main(argv + ["--dry-run"])                                           # dry run: counts, writes nothing
+    assert "'kalshi_settled': 1" in capsys.readouterr().out.replace('"', "'") and _settled(d) == []
+    monkeypatch.setenv("PM_NBA_SETTLE_KALSHI_FALLBACK", "on")
+    S.main(argv)                                                           # ON: settles from Kalshi, stamped
+    assert [r["settle_source"] for r in _settled(d)] == ["kalshi_result"]
