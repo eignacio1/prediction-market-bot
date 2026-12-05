@@ -10,6 +10,8 @@ plan_deliverable_moved: no
 vision_pillar: PLUMBING
 gap_measure: PLUMBING (box memory floor 250 MB on five built switches); lowest hours had demo_fill_markout_collector at 122-165 MB
 gap_delta: fixture peak RSS 266 -> 52 MB (-214 MB) vs the 101 MB needed for the 23Z hour; box real peak not measured; projected lowest hour NOT yet claimed
+pattern_sweep: slurp-whole-history-as-dicts; swept scripts/ for paginate_fills/load_orders callers: only arm_orders_read.py (kept on full dicts via default); no other copies
+surface_delta: none (no cron/service added or retired; cron-minute change is a Needs-your-decision line only)
 -->
 # W145.5 handoff - markout collector memory peak (PLUMBING, GG-2014)
 
@@ -38,3 +40,9 @@ Box log: every run since 11-19 06:24Z says `new_rows=0`; last shadow_order in `l
 - **Box peak before/after and the projected lowest hour.** My attempt to run the old and new script on the box (scratch dir, read-only demo GETs) was denied by the permission classifier; I did not retry. Mac py3.9 RSS is not box py3.12 RSS, and the box's real 122-165 MB peaks may include allocator effects the fixture lacks. The 23Z hour needs >= 101 MB off; the fixture shows ~214 MB off, so the margin is large, but it is a projection.
 - Not merged, not deployed, no `deploy_truth_read`. Needs the box read after deploy: `mem_sample_read` over a slate.
 - Fixture has 39k fills, not 50k; box real is 38.5k.
+
+## Strategic Decisions This Session
+None — implementation-only session (retire-job and cron-minute are queued for the operator).
+
+**One thing pending:** operator decides box run / merge-deploy, then `mem_sample_read` after a slate.
+**Resume:** `bash .claude/hooks/session_guard.sh`; read this file; PR #719.

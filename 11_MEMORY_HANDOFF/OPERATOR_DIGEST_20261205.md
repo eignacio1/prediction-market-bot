@@ -25,3 +25,8 @@
 
 - W144.2 (auto): W144.2 PARTIAL: slate_gap_read reader merged (#712); 11-06..11-18 gap is the pre-router-log window (NBA 47/47, NFL 14/14, NHL 37/38); 11-19..12-03 box count not run
 - Three unmerged branches sit on the server that are not from this session (NBA injury-report data, a parked cache job, an older candidate-arms branch). Left alone; they need your routing call.
+# Operator digest 2026-12-05 — W145.5 (plumbing)
+- The job that measures price moves after our demo fills was eating the most memory on the box at the worst hours. I cut its memory use roughly five-fold on a box-size test and got byte-identical results.
+- I could not run it on the real box (the permission check blocked it), so the real saving is not measured yet. Nothing is deployed.
+- That job has produced nothing new since Nov 19 (no shadow orders since Nov 18). Retire it or keep it is your call; it is in your queue with a better run-minute.
+- No real money at risk; no pillar moved (plumbing).
