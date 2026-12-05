@@ -49,3 +49,10 @@ We had a record of what kind of receiver each NFL wideout is (volume, mid-range,
 
 **W146.6 (depth).** Our leaf labels mixed two opposite situations: "down" meant the favourite got stronger when the other side was favoured and weaker otherwise. I built and pre-registered a corrected version beside the old one. It switches nothing and touches no frozen map. Looking back at pre-11-12 data: your first earned leaf is unaffected (every row in it had the same favourite side), but about a fifth of all rows get a different label, and the lower-priced spread leaves do mix. No winners-vs-losers separation shown yet. Moneyline is almost, not exactly, unchanged (9 of 7,018 rows). Still zero real money at risk. Next: merge, then the box runs the forward counts.
 - W146.4 (auto): W146.4: demo_fill_markout_retire task built (cron line only, refuses before 12-08 10:00Z, not run); session guard refuses a stale base at session start; the handoff is gated on the session's commits being on origin/main (squash-aware). PRs #724, #728 merged.
+
+## W146.2: the scorer for the next map
+- **Pillar:** PROOF and DEPTH. The tool that will tell us which arm each leaf should get on the next map now exists and ran on the box. Pot of gold can now be routed from a leaf map.
+- **Result so far:** nothing to read yet. The biggest leaf has 4 games and needs 15, so no arm has earned anything. That is what we expected this early.
+- **One thing it caught:** the live filter rules were quietly changing the arm that the shadow map logs. I made the scorer ignore that and registered the problem for a fix (it affects the other shadow maps too).
+- **Your call, only if you disagree:** how I grouped the multiple-test correction, and the 18:00Z start for pot of gold.
+- No money, no orders, no switch. Any switch still needs your approval.

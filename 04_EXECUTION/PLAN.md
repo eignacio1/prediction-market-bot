@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-05T17:20:00Z (W146.4 — W146.4: demo_fill_markout_retire task built (cron line only, refuses before 12-08 10:00Z, not run); session guard refuses a stale base at session start; the handoff is gated on the session's commits being on origin/main (squash-aware). PRs #724, #728 merged.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205_W146_4.md` for full session detail.
+**Last reviewed:** 2026-12-05T17:50:00Z (W146.2 — W146.2 built the LEAF-MAP-V2-FWD scorer (arm table, T-A, T-E) as pre-registered and made POT_OF_GOLD reachable from a leaf map; first box reads: 1,052 forward rows, 0 of 442 tests at judged n, 0 earned pairs.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205_W146_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
