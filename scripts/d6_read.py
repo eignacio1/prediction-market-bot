@@ -93,8 +93,13 @@ def nba_props_rows(since: datetime, repo: Path = REPO):
                     continue
                 ts = aor.parse_ts(r.get("ts_utc")) if isinstance(r, dict) else None
                 if ts is not None and ts >= since and r.get("market_type") in NBA_PROPS_CELLS and r.get("band") in ("T1", "T2", "T3"):
-                    yield {"market_type": r["market_type"], "band": r["band"], "p_yes": r.get("p_yes"),
-                           "router": {k: (r.get("router") or {}).get(k) for k in ("split_kept", "split_logged_only")}}
+                    rt = {k: (r.get("router") or {}).get(k) for k in ("split_kept", "split_logged_only")}
+                    # W147.1: layer 3 for props is the prop split path (router_candidates.nba_props.prop_split_kept), not the game-level router
+                    # block above. A kept prop split is a kept split on this cell's rows; none logged leaves the v1 value as it was.
+                    pk = ((r.get("router_candidates") or {}).get("nba_props") or {}).get("prop_split_kept")
+                    if pk and not rt["split_kept"]:
+                        rt["split_kept"] = list(pk)
+                    yield {"market_type": r["market_type"], "band": r["band"], "p_yes": r.get("p_yes"), "router": rt}
         except OSError:
             continue
 
@@ -115,10 +120,12 @@ PROFIT_BANDS_RESULT = REPO / "exp_output" / "PROFIT_BANDS" / "result.json"   # W
 
 
 def build(orders: list, fills_for, note: str, source: str, now: Optional[datetime] = None,
-          ledger_ev: Optional[dict] = None, props_orders: Optional[list] = None, bands_doc: Optional[dict] = None) -> dict:
+          ledger_ev: Optional[dict] = None, props_orders: Optional[list] = None, bands_doc: Optional[dict] = None,
+          props_map_doc: Optional[dict] = None, props_skips: Optional[dict] = None) -> dict:
     from prediction_market_bot.decision_trees import coverage
     ev = ledger_ev
-    cells = coverage.d6_layers(orders=orders, fills_for=fills_for, box_evidence=ev, props_orders=props_orders, profit_bands_doc=bands_doc)
+    cells = coverage.d6_layers(orders=orders, fills_for=fills_for, box_evidence=ev, props_orders=props_orders, profit_bands_doc=bands_doc,
+                              props_map_doc=props_map_doc)
     s = coverage.d6_summary(cells)
     s["layer_names"] = list(coverage.LAYER_NAMES)
     # W142.5: layer 5 counts held-out NET per arm (theoretical until fills), three counts per sport; games logged never passes.
@@ -130,7 +137,17 @@ def build(orders: list, fills_for, note: str, source: str, now: Optional[datetim
         band_note = {"read_utc": bands_doc.get("read_utc"), "basis": bands_doc.get("basis"), "range_cells_strict_middle_loose": bands_doc.get("range_cells"),
                      "layer5_bands": s.get("layer5_bands"), "wired_range": s.get("wired_range"), "wired_point_estimate_old": s.get("wired_point_estimate_old"),
                      "rule": "loose = held-out mean > 0 on >= 10 games; middle = loose + pooled P(net>0) >= 0.90; strict = >= 15 games, lower bound > 0, BH q 0.10 (PREREG 12_EXPLORATORY/profit_bands)"}
-    return {"profit_bands": band_note if band_note else "no result file (run the profit_bands_read box task)",
+    # W147.1: the NBA props cells' own layer flags and where layers 3-5 came from (rows / props map), one line per cell
+    props_cells = {c["market_type"] + "|" + c["band"]: {"layers": [int(h) for h in c["layers"]], "l3_kept": bool(c.get("l3_kept")),
+                                                          "l4_from_props_map": bool(c.get("l4_props")), "l4_stump": bool(c.get("l4_stump")),
+                                                          "l5": c["l5"]}
+                   for c in cells if c["market_type"] in coverage.PROPS_MAP_TYPES and c["band"] in ("T1", "T2", "T3")}
+    return {"props_cells": props_cells,
+            "props_order_skips": props_skips if props_skips is not None else "not read",
+            "props_layers_rule": "L3 = prop_split_kept on the cell's shadow rows (router_candidates.nba_props); L4 / L5 from leaf_maps/nba_props_v2.json "
+                                 "(armed non-thin leaf or stump root; held-out net after costs, theoretical); a layer with no evidence stays uncredited; "
+                                 "threes have no PAM split (pam_splits PAM_CELLS covers KXNBAPTS / KXNBAREB / KXNBAAST)",
+            "profit_bands": band_note if band_note else "no result file (run the profit_bands_read box task)",
             "source": source, "read_utc": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "arm_order_rows": len(orders), "props_order_rows": len(props_orders or []),
             "props_credit": [c["market_type"] + "|" + c["band"] for c in cells if c.get("l2_props")],
@@ -147,7 +164,31 @@ def build(orders: list, fills_for, note: str, source: str, now: Optional[datetim
 
 ORDER_KEYS = ("event", "ts", "market_type", "band", "order_id", "side", "ticker", "ok", "price_yes")
 PROPS_LOG = REPO / "logs" / "props_arm_orders" / "orders.jsonl"  # W143.1: props_arm_orders.order_log_path(), installed 12-04
+PROPS_MAP = REPO / "src" / "prediction_market_bot" / "decision_trees" / "leaf_maps" / "nba_props_v2.json"  # W147.1
 FILLS_BUDGET_S = 420  # W130.5: the 00:30Z read hit the bridge's 900 s timeout and printed nothing (exit 124)
+
+
+def props_skip_counts(path: Path) -> dict:
+    """W147.1: the props order log's own outcome counts, streamed (events; skip reasons; rows carrying a price). Answers why props_credit is empty."""
+    from collections import Counter
+    ev, why, priced, total = Counter(), Counter(), 0, 0
+    try:
+        with aor.io_jsonl.open_jsonl(path) as fh:
+            for line in fh:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                if not isinstance(r, dict):
+                    continue
+                total += 1
+                ev[r.get("event")] += 1
+                priced += r.get("price_yes") is not None
+                if r.get("event") == "arm_skip":
+                    why[str(r.get("reason"))[:48]] += 1
+    except (OSError, EOFError):
+        pass
+    return {"rows": total, "events": dict(ev), "with_price_yes": priced, "skip_reasons": dict(why.most_common(25))}
 
 
 def load_rows_slim(path: Path) -> list:
@@ -239,7 +280,13 @@ def main(argv: Optional[list] = None) -> int:
     from prediction_market_bot.decision_trees import coverage
     ledger = coverage.ledger_evidence(itertools.chain(ledger_rows(now - timedelta(days=LEDGER_DAYS)), passyds_t1_rows(now - timedelta(days=LEDGER_DAYS)), nba_props_rows(now - timedelta(days=LEDGER_DAYS))))  # streamed: counters only
     from prediction_market_bot.decision_trees.evidence import profit_bands as _pb   # W145.1: a result file read, not a run
-    out = build(rows, fills_for, note, a.log, now, ledger, props_rows, _pb.load(str(PROFIT_BANDS_RESULT)))
+    try:   # W147.1: the frozen props map; a missing file leaves props layers 4-5 uncredited rather than failing the read
+        with open(PROPS_MAP) as fh:
+            props_map_doc = json.load(fh)  # ledger-read-ok: frozen leaf map committed to git, changes only through a PR
+    except (OSError, ValueError):
+        props_map_doc = None
+    out = build(rows, fills_for, note, a.log, now, ledger, props_rows, _pb.load(str(PROFIT_BANDS_RESULT)), props_map_doc,
+                props_skip_counts(props_log) if props_log.exists() else None)
     if join_info is not None:
         out["fills_join"] = join_info
     if state is not None:
