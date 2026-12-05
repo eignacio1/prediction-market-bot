@@ -1098,6 +1098,13 @@ for _mt in (MarketType.NHL_MONEYLINE, MarketType.NHL_PUCK_LINE, MarketType.NHL_G
 for _mt in _NHL_FAMILIES:
     promote_cell_status(_mt, ExecutionBand.T5_LATE_GAME, CellStatus.SHADOW, superseding_reference="EXP-NHLINPLAY-002")
 
+# --- EXP-NHLINPLAY-003 / W146.3: the three NHL T4NHL-FLOW cells have a REAL flow adjustment now (c3_forecasting/nhl_inplay_flow.py: the mid's
+#     10-min move beyond ARITH's own price change, shrunk 0.25, capped 0.03; frozen, not fitted), behind PM_NHL_INPLAY_FLOW, which is OFF
+#     (not in deploy/cron.nhl_inplay). They stay NOT_IMPLEMENTED until a data/shadow/nhl_inplay/*_T4NHL-FLOW.jsonl row is read on the box;
+#     the change that reads it then adds (the T5 precedent above), and raises the SHADOW pin in tests/test_pregame_shadow_framework.py by 3:
+#     for _mt in _NHL_FAMILIES: promote_cell_status(_mt, ExecutionBand.T4NHL_FLOW, CellStatus.SHADOW, superseding_reference="EXP-NHLINPLAY-003")
+# Pre-registration: 05_RESEARCH_EXPERIMENTS/EXP-NHLINPLAY-003_T4NHL_FLOW_PREREGISTRATION_2026-12-05.md.
+
 # --- EXP-NFLINPLAY-001 / W130.1: NFL in-play SHADOW cells (T4NFL-ARITH, T4NFL-FLOW), 4 families x 2 sub-bands ---
 # Installed 2026-11-26T02:52Z on the operator's named approval of nfl_inplay_install (RUNTIME_REGISTRY entry live, W140.1);
 # rows need a readable ESPN scoreboard, which the box has not had since 2026-12-04 (GG-2037: logs BLIND); gated by PM_NFL_INPLAY (scripts/run_nfl_inplay_shadow.py). SHADOW is evaluate-and-log:
