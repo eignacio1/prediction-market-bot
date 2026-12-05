@@ -1614,3 +1614,4 @@
 | 2026-12-05T09:20:33Z | W145.1 | MERGED: NO — branch `session/20261205T081049Z-w145-1-profit-bands` awaiting merge — W145.1: profit is a banded, regression-backed claim (loose / middle / strict); D6 reports a range; PR #717 built and tested, not merged (GG-2055 CI gate), box read pending. (commit `138ab0c`) |
 | 2026-12-05T16:33:34Z | B-185,B-186 | W146.1 earned-leaf watch+capacity+profit_bands fix+qual prereg draft. PURPOSE: PROOF P1/P3, EXECUTION (D6 strict band shows earned leaf) |
 | 2026-12-05T16:33:36Z | B-189,GG-2051 | W146.2 leaf-map-v2-fwd scorer + POT_OF_GOLD in LeafMap.decide. PURPOSE: PROOF/DEPTH D6: arm table per leaf, every arm reachable |
+| 2026-12-05T16:33:54Z | W146.4 | W146.4 PLUMBING: demo_fill_markout retire task + session guard behind-from-merge-base + session-end refuses handoff until commits on origin/main (memory headroom; no more lost blocks) |
