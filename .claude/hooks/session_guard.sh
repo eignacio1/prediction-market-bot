@@ -20,6 +20,10 @@
 # Modes:
 #   (no args)             informational — reads only, never modifies the tree,
 #                          always exits 0.
+#   --session-start        same reads, plus the W146.4 / GG-2054 stale-base REFUSAL: exits 1 if this checkout's merge-base with
+#                          origin/main is more than PM_GUARD_MAX_BEHIND (default 200) commits behind origin/main. Run it ONCE at
+#                          session start, never before each commit (main takes ~100 commits a day, so a long session is
+#                          legitimately behind by its end). If the fetch fails it WARNS and exits 0: it cannot measure.
 #   --guard-destructive    same reads, but exits 1 (refuses) if run on 'main'
 #                          with uncommitted changes present. Run this before
 #                          any destructive git op (reset --hard, checkout --,
@@ -50,18 +54,49 @@ else
 fi
 
 echo "--- HEAD vs origin/main ---"
+STALE_REFUSE=0
+FETCH_OK=0
 if git fetch --quiet origin main 2>/dev/null; then
-  LOCAL="$(git rev-parse HEAD)"
-  REMOTE="$(git rev-parse origin/main 2>/dev/null || echo none)"
+  FETCH_OK=1
+fi
+LOCAL="$(git rev-parse HEAD)"
+REMOTE="$(git rev-parse origin/main 2>/dev/null || echo none)"
+if [ "$REMOTE" = "none" ]; then
+  echo "!!  no origin/main ref in this tree; cannot measure how far behind it is. Fetch it before trusting shared-doc text."
+else
+  # W146.4 / GG-2054: behind is measured from the MERGE-BASE (the commit this checkout actually forked from), not from HEAD vs
+  # a tip: a checkout that carries its own unlanded commits is still "N behind" by how far main has moved past where it forked.
+  MB="$(git merge-base HEAD origin/main 2>/dev/null || echo "")"
+  if [ -z "$MB" ]; then
+    echo "!!  HEAD and origin/main share no merge-base (unrelated history). Do not commit here; start a fresh worktree."
+    BEHIND="?"; AHEAD="?"
+  else
+    BEHIND="$(git rev-list --count "$MB..origin/main" 2>/dev/null || echo "?")"
+    AHEAD="$(git rev-list --count "origin/main..HEAD" 2>/dev/null || echo "?")"
+    MB_AGE_DAYS="$(( ( $(date +%s) - $(git show -s --format=%ct "$MB" 2>/dev/null || date +%s) ) / 86400 ))"
+  fi
+  MAX_BEHIND="${PM_GUARD_MAX_BEHIND:-200}"
+  if [ "$FETCH_OK" -eq 0 ]; then
+    echo "!!  FETCH FAILED (offline? auth?): the numbers below are against the LAST-FETCHED origin/main, which may itself be old."
+    echo "    Guard WARNS here and does not refuse: it cannot tell whether this checkout is stale. Treat shared-doc narratives as possibly stale."
+  fi
   if [ "$LOCAL" = "$REMOTE" ]; then
     echo "OK  up to date with origin/main"
   else
-    echo "!!  HEAD != origin/main. Re-sync before trusting any shared-doc narrative (Hard Rule 10)."
-    echo "    behind by:"
-    git --no-pager log --oneline "$LOCAL..$REMOTE" 2>/dev/null | head -5 || true
+    echo "    merge-base ${MB:0:8} (${MB_AGE_DAYS:-?}d old): behind origin/main by $BEHIND commit(s); $AHEAD commit(s) here not on origin/main (limit $MAX_BEHIND)"
+    if [ "$BEHIND" != "?" ] && [ "$BEHIND" -gt "$MAX_BEHIND" ] 2>/dev/null; then
+      echo "!!  STALE BASE: this checkout forked from main $BEHIND commits ago. Work committed here will not reach main cleanly"
+      echo "    (GG-2054: W139.2 and W142.5 were committed on a checkout 1,105 behind and never landed). Do NOT commit here. Start from main:"
+      echo "      scripts/new_session_worktree.sh \"<slug>\""
+      if [ "$FETCH_OK" -eq 1 ]; then
+        [ "$MODE" = "--session-start" ] && STALE_REFUSE=1
+      fi
+    else
+      echo "!!  HEAD != origin/main. Re-sync before trusting any shared-doc narrative (Hard Rule 10)."
+      echo "    behind by (newest 5):"
+      git --no-pager log --oneline "HEAD..origin/main" 2>/dev/null | head -5 || true
+    fi
   fi
-else
-  echo "(fetch failed — offline? treat shared-doc narratives as possibly stale)"
 fi
 
 echo "--- Checkpoint staleness (T-369; format GG-103, 2026-07-15 — append-only, read LAST line only) ---"
@@ -184,5 +219,11 @@ if [ "$MODE" = "--guard-destructive" ] && [ "$BR" = "main" ] && [ "$DIRTY" -eq 1
   echo "REFUSED: --guard-destructive on 'main' with uncommitted changes present."
   echo "Resolve (commit path-scoped, or confirm the changes are genuinely yours)"
   echo "before running any destructive git operation here. (GG-101)"
+  exit 1
+fi
+
+if [ "${STALE_REFUSE:-0}" -eq 1 ]; then
+  echo "REFUSED: --session-start on a checkout $BEHIND commits behind origin/main (limit ${PM_GUARD_MAX_BEHIND:-200}, measured from the merge-base)."
+  echo "Start a fresh worktree from origin/main (scripts/new_session_worktree.sh \"<slug>\") and run the block there. (GG-2054)"
   exit 1
 fi

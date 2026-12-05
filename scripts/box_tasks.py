@@ -72,6 +72,7 @@ TASKS: dict[str, str] = {
     "profit_bands_read": f"{PY} scripts/profit_bands_read.py",  # W145.1 B-179, read-only apart from exp_output/PROFIT_BANDS/result.json: banded, regression-backed profit (loose / middle / strict) on pre-11-12 rows; D6 reads its result file
     "leaf_map_forward_read": f"{PY} scripts/leaf_map_forward_read.py",  # W145.4, read-only: LEAF-MAP-FWD forward scorer (counts below n, first looks at n)
     "leaf_key_fav_read": f"systemd-run --scope -q -p MemoryMax=120M -p MemorySwapMax=0 env {PY} scripts/leaf_key_fav_read.py",  # W146.6, read-only apart from exp_output/LEAF_KEY_FAV/result.json: favoured-side leaf key, pre-cut look-back + LEAF-KEY-FAV-FWD counts (first looks only at judged n); peak RSS printed
+    "leaf_map_v2_forward_read": f"{PY} scripts/leaf_map_v2_forward_read.py",  # W146.2, read-only (writes only exp_output/LEAF_MAP_V2_FWD/result.json): LEAF-MAP-V2-FWD scorer, arm table + T-A / T-E (counts below n, first looks at n; output bounded)
     "d6_read": f"{PY} scripts/d6_read.py",  # W114.2 B-090, read-only: D6 counted against the box's real logs
     "candidate_arms_read": f"{PY} scripts/candidate_arms_read.py",  # W120.2, read-only: shadow rows carrying candidate-map arms, per sport
     "d6_trace_read": f"{PY} scripts/d6_trace_read.py",  # W115.3 B-091, read-only: one game per sport through the seven layers
@@ -141,6 +142,9 @@ TASKS: dict[str, str] = {
     "mem_sample_install": f"{PY} scripts/mem_sample_install.py install",
     "mem_sample_readback": f"{PY} scripts/mem_sample_install.py readback",
     "mem_sample_uninstall": f"{PY} scripts/mem_sample_install.py uninstall",
+    # W146.4: retire the idle markout collector's CRON LINE only (file, markouts.jsonl and registry entry stay). Runs only on the operator's approval of demo_fill_markout_retire by name, and the script itself refuses before 2026-12-08T10:00Z.
+    "demo_fill_markout_retire": f"{PY} scripts/demo_fill_markout_retire.py retire",
+    "demo_fill_markout_retire_readback": f"{PY} scripts/demo_fill_markout_retire.py readback",   # read-only
     "mem_sample_read": f"{PY} scripts/mem_sample_read.py --since '2026-12-01 00:00'",
     # W127.3 Part A: DEMO-only RFQs on NBA same-game combos (kalshi_rfq.py refuses any non-demo host; caps in code; Kelly 0). One run per request.
     "combo_rfq_demo_run": "export $(grep -v '^#' .env | xargs); BOT_ENV=paper PM_COMBO_RFQ_DEMO=on " + PY + " scripts/combo_rfq_demo.py",

@@ -185,6 +185,14 @@ Provide a concise git commit message in this format:
 
 ## Step 6 — Create SESSION_HANDOFF File, Then Generate Everything Else From It
 
+**Landed gate (GG-2054, W146.4) — do this BEFORE writing the handoff.** A handoff that says "done" over commits that never reached `origin/main` is the failure that lost W139.2 and W142.5. So the work lands first (Step 8's push + merge, run for the work commits), then the handoff is written and lands in a second, small commit:
+
+```bash
+scripts/session_landed_check.sh   # exit 1 = REFUSED: lists the commits not on origin/main (git branch -r --contains HEAD)
+```
+
+If it refuses, do not write the handoff: land the commits (Step 8 items 1-3) and re-run. `scripts/generate_session_artifacts.py` runs the same check itself and refuses to write anything while HEAD is not on `origin/main`. Only override, for a genuinely un-landable session (offline, or the merge is gated on an operator decision): `PM_SESSION_END_ALLOW_UNLANDED=1`, and the handoff's first line must then say the commits are unlanded.
+
 ```bash
 scripts/session_end_timer.sh check   # before writing SESSION_HANDOFF — the other expensive artifact
 ```
@@ -217,7 +225,7 @@ Run this **after** Steps 2–4's substantive content edits (it reads TODO_NEXT/M
 
 The script writes files but does not commit — review its diff (`git status` / `git diff`) before Step 8's commit, same as any other generated content. If it errors (e.g. missing `session-meta` block), fix the block and re-run — do not fall back to hand-authoring the collapse/closure/checkpoint just to route around an error.
 
-**GG-186/T-462 — the closure row this writes is truth-checked, not assumed.** Item 2's SESSION_CLAIMS.md row asserts live whether `HEAD` is currently an ancestor of `origin/main` (`git merge-base --is-ancestor`) and writes "CLOSED" only if so — otherwise it writes "MERGED: NO — branch `<name>` awaiting merge". Since Step 6-gen runs *before* Step 8's push+merge, on the STANDARD path this row will correctly read "MERGED: NO" at this point — that is expected, not an error. Step 8 below is what turns it into a true "CLOSED".
+**GG-186/T-462 — the closure row this writes is truth-checked, not assumed.** Item 2's SESSION_CLAIMS.md row asserts live whether `HEAD` is currently an ancestor of `origin/main` (`git merge-base --is-ancestor`) and writes "CLOSED" only if so — otherwise it writes "MERGED: NO — branch `<name>` awaiting merge". Since W146.4 the generator refuses unless the session's work commits are already on `origin/main` (the Step 6 landed gate), so this row now normally reads "CLOSED" for the work; the handoff/doc commit it leaves uncommitted still goes through Step 8 as a second small push, and Step 8-confirm re-asserts it.
 
 ## Step 6B — Operator Digest (mandatory, T-372)
 

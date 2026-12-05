@@ -13,7 +13,7 @@ scripts/new_session_worktree.sh "<short-focus-slug>"
 #      then cd into the printed worktree path.
 
 # 0b — guard + atomic claim (run from your session's tree):
-bash .claude/hooks/session_guard.sh
+bash .claude/hooks/session_guard.sh --session-start   # refuses a checkout >200 commits behind origin/main (GG-2054); warns, does not refuse, if the fetch fails
 scripts/claim_session.sh "<TIER: MICRO|STANDARD> — <the ONE deliverable> — FOR <measure, e.g. D3 or E1, or PLUMBING> — <one-line focus>" "<T-/GG-/ADR- range or TBD>"
 ```
 **Purpose before work (Hard Rule 12, 2026-10-09).** The claim names the distance-to-optimum measure the session is FOR

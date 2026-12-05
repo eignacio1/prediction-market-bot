@@ -1,0 +1,4 @@
+{
+  "note": "LEAF-MAP-V2-FWD recorded looks (PREREG.md + POT_ADDENDUM.md). A test in here is carried through and never re-scored. The operator window copies a run's `new_looks` (scripts/leaf_map_v2_forward_read.py, box task leaf_map_v2_forward_read) into `looks` the same session. Empty until a test reaches its judged n.",
+  "looks": {}
+}

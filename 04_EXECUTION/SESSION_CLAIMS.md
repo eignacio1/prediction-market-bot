@@ -1618,3 +1618,4 @@
 | 2026-12-05T16:34:51Z | TBD | W146.3 NHL T4NHL-FLOW real build behind PM_NHL_INPLAY_FLOW (OFF) + honest B1. PURPOSE: BREADTH B1/B3 - more cells that really log, count says logging only when rows exist |
 | 2026-12-05T16:39:11Z | W146.6 | W146.6 D3 challenger leaf key on favoured side. PURPOSE: D3 pre-registered challengers ready; D5(b) leaves one meaning each |
 | 2026-12-05T16:54:20Z | W146.6 | MERGED: NO — branch `session/20261205T163854Z-w146-6-leaf-key-fav` awaiting merge — W146.6: favoured-side leaf key challenger LEAF-KEY-FAV-FWD pre-registered, built, look-back run; v1 and frozen maps untouched, switches nothing (commit `fe8c547`) |
+| 2026-12-05T16:40:21Z | W146.5 | W146.5 PROOF: NBA second settlement source (Kalshi result) crosscheck + OFF fallback + finals-lag alarm. PURPOSE: P1/PROOF - settled rows stop depending on one free source |
