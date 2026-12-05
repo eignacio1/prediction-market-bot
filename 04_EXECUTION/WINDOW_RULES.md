@@ -101,6 +101,8 @@ new rule replaces or merges with an old one.
     it finds or writes the reason in the wave's Pushback line; the operator hears only about decisions that are his. Building the arms
     he has envisioned is never "ahead of proof": the architecture has to be right for proof to be found (operator 11-30 22:15 PT). The
     check is that each new arm is wired so its evidence can be pooled and judged.
+    **Speed (W90):** the wave goes out within ~15 minutes of "X is finished": draft and audit start at once, in parallel with close work
+    (merges, CI, box reads); what the blocks don't need is finished after sending.
     **Desk functions (W89):** the pre-flight checks the backlog holds a ticket for each standing function a mature desk runs (portfolio risk,
     capacity, edge decay, closing-line value, research throughput); a missing one becomes a ticket the same turn.
     **Measures (W88):** for every number the wave reports as profit or edge, the pre-flight asks whether it is conditioned on how the bet

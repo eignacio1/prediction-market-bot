@@ -483,3 +483,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ### W89 — 2026-12-05 00:18 PT · SW-10 · two desk-level gaps (portfolio risk, edge decay) were in no ticket
 **What:** asked whether five desk-level gaps were in the backlog, the window found portfolio risk and edge decay in none, and capacity only as a one-off (B-140). The operator: "the backlog is our conceptual roadmap".
 **Rule:** WINDOW_RULES 26: the pre-flight also checks the backlog against a mature desk's standing functions (portfolio risk, capacity, decay, closing-line value, research throughput); a missing one becomes a ticket the same turn.
+
+### W90 — 2026-12-05 02:04 PT · SW-10 · Wave 146 took ~35 minutes to reach the operator
+**What:** after "145 is finished", the window did the close work in series before sending: fixed a CI test, merged four held PRs, waited ~15 min for CI, ~15 min for the box to deploy and answer reads, then the audit and its rework. Only the audit and the read results the blocks actually depend on had to come first. Operator: "You took 30 minutes to write up the next session good lord".
+**Rule:** WINDOW_RULES 26: the wave goes out within ~15 minutes of "X is finished". Draft and audit start immediately and run in parallel with close work (merges, CI waits, box reads); anything the blocks don't need is finished after sending and reported as a close note.
