@@ -1606,3 +1606,4 @@
 | 2026-12-05T08:25:54Z | GG-* | STANDING — gap burner bulk mode — FOR PLUMBING (OPEN gaps) — burn down the gap log |
 | 2026-12-05T08:41:03Z | GA-7..GA-9 | CLOSED — Gap burner closed 40 OPEN gaps (212 -> 172) by proof, bucketed all, registered GG-2053; no code changed. (commit `09bfbb9`) |
 | 2026-12-05T08:41:16Z | GA-7..GA-9 | CLOSED — merge confirmed, HEAD (74ea4d5) is ancestor of origin/main — Gap burner closed 40 gaps, OPEN 212 -> 172 |
+| 2026-12-05T08:52:24Z | W145.3 | CLOSED — merge confirmed, HEAD (ab5f4bd) is ancestor of origin/main — W145.3: NFL WR PAM records wired as logged split nflwr_mix_x_pd@team (H-DEPTH-PAM-WR-1) behind PM_NFL_PAM_WR_SPLITS OFF; PR #718 merged ab5f4bd; deploy_truth_read pending |
