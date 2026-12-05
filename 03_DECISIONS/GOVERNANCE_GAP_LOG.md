@@ -2373,21 +2373,27 @@ W87.1 Part A (`12_EXPLORATORY/quant_core_reconcile/results_W87.md`). `c7_monitor
 
 ### GG-1181 — irls_logistic differs from quant.slope_intercept by 1.8e-5 / 1.3e-4
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** ACCEPTED UNCERTAINTY (GA-9, 2026-12-05) · **Severity:** LOW
+
+**Evidence:** Definition difference (clamp / stopping tolerance on p=0/1 rows); pre-registrations use the core's, so it is kept by design. The entry itself says it was registered so a reader does not treat it as a bug (W87.1 Part A, `12_EXPLORATORY/quant_core_reconcile/results_W87.md`).
 
 W87.1 Part A. Clamp and stopping tolerance differ on p=0/1 rows. Pre-registrations use the core's. Not re-pointed.
 
 
 ### GG-1182 — scoring._best_side_e_net chooses the side by gross edge; core net_edge by net edge
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** ACCEPTED UNCERTAINTY (GA-9, 2026-12-05) · **Severity:** LOW
+
+**Evidence:** Definition difference (side chosen by gross edge); EXP-036/037 pre-registered realised E_net uses the gross choice, so it is kept; a change would be a new pre-registration. The entry itself says it was registered so a reader does not treat it as a bug (W87.1 Part A, `12_EXPLORATORY/quant_core_reconcile/results_W87.md`).
 
 W87.1 Part A. Differs on 2 of 4,000 snapshot quote/outcome pairs. EXP-036/037 pre-registered realised E_net uses the gross choice, so it is kept; any change is a new pre-registration, not an edit. Registered so a future reader does not treat it as a bug.
 
 
 ### GG-1183 — Forward-test CI is analytic (Z=1.645 one-sided); the core and every other look use a percentile bootstrap
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** ACCEPTED UNCERTAINTY (GA-9, 2026-12-05) · **Severity:** LOW
+
+**Evidence:** Definition difference (analytic forward-test CI, Z=1.645, vs percentile bootstrap); means identical, the forward-test rule uses the analytic one, kept. The entry itself says it was registered so a reader does not treat it as a bug (W87.1 Part A, `12_EXPLORATORY/quant_core_reconcile/results_W87.md`).
 
 W87.1 Part A. Means identical; half-widths differ 0.16 vs 0.17 on the snapshot. The forward-test rule uses the analytic one; kept. Registered as a definition difference.
 
@@ -2505,12 +2511,6 @@ W90.2, 2026-10-27. MOMENTUM trees get zero traffic. W89.2 Part B found 0 survivo
 
 W90.2, 2026-10-27. Ledgers are on the box and unsettled locally; FADE is gated to 0 by W88.3 skill regardless. Replay once any (sport, family) shows a positive CI lower bound.
 
-### GG-1334 — RIDE replay is in-sample
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W90.2, 2026-10-27. The stub ride table is the W89.2 survivor list drawn from the same archive; the replay is not evidence. Out-of-sample forward window is 90.1's pre-registration.
-
 ### GG-1300 — No archive of observed news-report timestamps; the W90.3 news/no-news split is a calendar proxy
 **Status:** OPEN · **Severity:** MEDIUM
 
@@ -2538,12 +2538,6 @@ W90.1, 2026-10-27. The candle sample (4 strikes/event, 3-minute fetch budget per
 **Update 2026-10-28 (W91.1):** item (2), the GG-1253 HHMM-as-ET check, is done and GG-1253 is RESOLVED; the other items remain.
 
 W90.1, 2026-10-27. Not done: (1) re-test of 89.2's three named MLB candidates after its window and on 2025 history (MLB PRICE_ARCHIVE is box-only); (2) GG-1253 MLB HHMM-as-ET check against the schedule; (3) prop-family candles; (4) one residual unmatched NFL event (LACDET, no_team_pair); (5) GG-1254 still open. Ride.py (Part B) not started.
-
-### GG-1340 — Hourly-candle method fails the overlap bucket-agreement bar against the 20-min snapshot method, so the W91.1 backward test is VOID
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W91.1, 2026-10-28, T-1340. EXP-042 overlap check (2026-08-01..10-27, 1,902 matched (ticker, tier) observations): 83.8% same 5c bucket vs the >=85% bar; mean entry-price diff -0.0002 passes. Weakest: KXMLBTEAMTOTAL 73.2%, KXMLBF5 77.8%, KXMLBF5TOTAL 79.3%. Per the pre-registration the backward test is VOID and no pre-August date was scored. Not re-tuned. Fix: a new EXP with a finer-than-hourly source (the 20-min archive is box-only from 2026-08) or a bar re-derived before seeing data; do not relax the bar post hoc.
 
 ### GG-1341 — Kalshi public market-data rate limit (~4 req/s global, 429s) makes every-strike candle fetch infeasible in one block
 
@@ -2591,18 +2585,6 @@ W93.3, 2026-10-28, T-1393. The box's `KALSHI_HISTORY/markets` holds only `KXNFLG
 **Status:** OPEN · **Severity:** LOW
 
 W93.3, 2026-10-28, T-1393. NBA archive has 3 snapshots (10-28 05:08-05:48Z), 33 games; public GETs show 0 settled markets. Paired Brier and the market-anchored skill weight `w` are n=0. Re-run `study_b.py` once settled games accumulate; do not read edge from the descriptive implied-distribution comparison.
-
-### GG-1430 — W94.Q two KXMLBHIT T0-2h 20-25c cells in 89.2 do not reproduce
-
-**Status:** OPEN · **Severity:** LOW
-
-W94.Q, 2026-10-29, T-1430. `12_EXPLORATORY/quant_w94/exact_fee_recompute.py` re-ran the two KXMLBHIT T0-2h 20-25c cells at n=0 from the local archive subset, so they are not reproduced. Cause not diagnosed (subset coverage vs original cell definition). Reproduce against the full box archive before citing either cell.
-
-### GG-1431 — W94.Q reported n differs from re-run n (KXMLBSPREAD 186 vs 179; 91.2 net2-5c 117 vs 202/324)
-
-**Status:** OPEN · **Severity:** LOW
-
-W94.Q, 2026-10-29, T-1430. Re-run n differs from the n in the source reports: KXMLBSPREAD 186 reported vs 179; 91.2 net2-5c 117 reported vs 202 (324 alternate). Likely cell-definition or dedupe differences; not diagnosed. Do not cite the reported n for those cells until reconciled.
 
 ### GG-1480 — Docs-only pushes under `12_EXPLORATORY/` run the full deploy gate (up to 23 min)
 
@@ -2692,11 +2674,6 @@ W113.1, 2026-11-12. `row_sizing.leg_draws` builds draws from identity (same tick
 
 W113.4, 2026-11-12. Recompute against the Muse archive (pinned cc7bf85) matched on shooting by distance, but MISMATCHED on NBA team turnovers per game (archive higher; likely team turnovers counted), home/road labeling for neutral-site games, and NHL penaltiesFor (neither committed nor drawn matches). Those items stay REPORTED, not VERIFIED. See 12_EXPLORATORY/archive_intake/GRADES.md.
 
-### GG-1932 — W113.1 filter_supply has not yet picked up the 12 distance filters (W113.4)
-**Status:** OPEN · **Severity:** LOW
-
-W113.4, 2026-11-12. Interface: `archive_intake.nba_distance_filters.distance_filters(home, away)`, percentiles in 12_EXPLORATORY/archive_intake/team_percentiles.json. 113.1 owns decision_trees/filter_supply.py; wiring is its call. All 54 leaves route to NO_BET provisionally (0 BH survivors).
-
 ### GG-1933 — NFL layer 3 is 0 on the box: NflProviders snapshots are not on disk there (W114.2)
 **Status:** OPEN · **Severity:** MEDIUM
 
@@ -2713,11 +2690,6 @@ W116.3, 2026-11-17. Box trace, game 26NOV16VANUTA: NHL_PUCK_LINE T2/T3 rows carr
 W116.3, 2026-11-17. `coverage.d6_layers` layer 3 = the sport has filter data AND its series has a kept split in filter_splits.json. The box trace shows `L3_rows_with_kept_split = 0` in every cell traced, including the NBA cells counted wired. Run locally, the same NBA supply against the shipped splits fires 6 kept splits on KXNBATOTAL (their arms conflict, so the arm stands) and 1 on KXNBASPREAD (RIDE). Either the box rows lose `split_kept` (check the trace's field read and the router's paths that return before the split lookup) or the rule over-credits. Do not tighten the rule until the cause is known; a row-evidence rule may drop D6.
 
 W116.3 2026-11-18: PR #507 adds the window-wide `split_kept` count per cell to d6_trace_read. Trace tables: `04_EXECUTION/W116_3_D6_TRACE_TABLES.md`.
-
-### GG-1952 — NBA_PLAYER_POINTS rows get no filters: "nba_event_ticker_unparsed" (W116.3)
-**Status:** OPEN · **Severity:** LOW
-
-W116.3, 2026-11-17. Box trace: every NBA_PLAYER_POINTS row has filters 0 with note `nba_event_ticker_unparsed`, and every leaf is `leaf_not_in_map` (layers all 0). `filter_supply.nba_adapter` parses with `nba_forecaster.parse_event_ticker`, which does not take the props event-ticker form. Needs a props parser (team pair from the props event) plus prop leaves in the map.
 
 ### GG-1936 — No free NBA / NHL closing-line history to give router v2 a long-history prior (W116.1)
 **Status:** OPEN · **Severity:** MEDIUM
@@ -3009,3 +2981,9 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Opened:** 2026-12-05 · GA-7 (gap burner) · **Pillar:** PLUMBING
 **What:** `gh run list --workflow mlb_games_cache_sync.yml`: the last success is 2026-11-17T21:20Z; every scheduled run since (checked 12-02 .. 12-05, five in a row) fails with `REFRESH FAILED: cache last Final 2026-10-28 is >21d behind 2026-12-05 -- re-seed`. The season ended, so there are no new Finals and the 21-day guard trips by design. Cause of the GG-1230 outage (seed) is fixed; this is the offseason edge of the same guard. It is the same blind spot as GG-1231: the failure is visible only in the Actions tab.
 **Fix:** pause the schedule until the 2027 season (or make the guard exit 0 with a log line when MLB is out of season), and register the pause in RUNTIME_REGISTRY. Touches a workflow, so a PR; not a gap-burner fix.
+
+### GG-2054 — The Mac's root checkout sat on branch w120-2-candidate-arms, 1,105 commits behind main: two "vanished" blocks (W139.2, W142.5) committed there and never reached main (SW-10, 12-05)
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-05 · SW-10, from W145.1's note ("your checkout was 1,089 commits behind main")
+**What:** `~/Documents/Claude/Projects/Prediction Markets` is on `w120-2-candidate-arms` (base 30a48ca), 1,105 behind origin/main, with 5 local commits (W125.1 close, W139.2 x2, W142.5 x2) and 23 uncommitted files from older sessions. A terminal that skips Step 0's worktree commits onto it and its push never lands; that is how W139.2 and W142.5 "vanished". Rescue copy: branch `rescue/mac-w120-2-20261205` (patches + uncommitted files; never merged). The Mac also holds ~15 prunable stale worktrees.
+**Fix:** move the root checkout onto main (needs the operator's OK: it changes files on his Mac); prune the stale worktrees; session_guard.sh refuses to run a block from a checkout not at origin/main.

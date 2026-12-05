@@ -94,18 +94,18 @@ notes = "NFL point-in-time archetype records for QB/RB/WR/TE (W133.3), one snaps
 id = "pam_nfl_wr_mass_tier"
 kind = "pam"
 sport = "NFL"
-status = "static"
+status = "shadow"
 producer = "scripts/pam_nfl_wr_mass.py"
 producer_also = ["src/prediction_market_bot/pam/nfl_wr_mass.py"]
 files = ["qualitative_data/pam/nfl/records.jsonl", "02_ARCHITECTURE_DESIGN/PAM/NFL_WR_MASS_REPORT.txt"]
 match = ["pam/nfl/records", "NFL_WR_MASS_REPORT"]
-consumers = []
+consumers = ["src/prediction_market_bot/decision_trees/nfl_pam_wr_splits.py"]
 display_only = []
-layer = "none"
-reaches_tree = false
-updated = "2026-11-01"
+layer = "2"
+reaches_tree = true
+updated = "2026-12-05"
 cadence_days = 0
-notes = "NFL WR mass-tier classification 2023-2025 (W75.1). Offline analysis output; nothing reads it."
+notes = "NFL WR mass-tier classification 2023-2025 (W75.1). Consumer since W145.3: nfl_pam_wr_splits.py builds the team WR archetype mix x opposing pass defence candidate split (H-DEPTH-PAM-WR-1, PM_NFL_PAM_WR_SPLITS off), logged on team-total rows and on the KXNFLPASSYDS row; cannot change an arm. Its compact depth-chart / defence state (exp_output/NFL/pam_wr_state, not in git) is rebuilt by the existing passyds pre-kickoff job under the flag."
 
 [[asset]]
 id = "pam_nba_mass_tier"
