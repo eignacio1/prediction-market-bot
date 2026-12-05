@@ -1591,3 +1591,4 @@
 | 2026-12-04T23:41:27Z | GG-2031,GG-2033,GG-2014 | W144.2 PROOF: evidence-rate gap (archive vs shadow/arm-order games); PURPOSE: PROOF games/week -> PROOF_CALENDAR dates |
 | 2026-12-04T23:41:46Z | TBD | W144.5 PLUMBING: rotate EXP-047 closed days offline + box-task memory wait; PURPOSE: PLUMBING (disk gate on four installs) |
 | 2026-12-05T07:36:40Z | W144.3 | CLOSED — W144.3: placement A/B by game parity + rest orders keep 60 s lifetime, built OFF, off-replay byte-identical; PR #711 merged (commit `3fe6997`) |
+| 2026-12-05T07:37:00Z | W144.3 | CLOSED — merge confirmed, HEAD (d7844a1) is ancestor of origin/main — placement A/B + rest lifetime fix built OFF; PR #711 merged; close-out on main |
