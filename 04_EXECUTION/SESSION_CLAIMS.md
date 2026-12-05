@@ -1637,3 +1637,4 @@
 | 2026-12-05T22:11:05Z | W147.2 | CLOSED — merge confirmed, HEAD (c349c55) is ancestor of origin/main — W147.2: candidate blocks log map_arm (the map's own arm); readers score it; merged PR #736; per-candidate counts need a box read |
 | 2026-12-05T22:33:36Z | GG-TBD | W148.1 earned-leaf taker demo orders behind switch OFF. PURPOSE: EXECUTION E1/E2 on the earned leaf |
 | 2026-12-05T22:33:43Z | TBD | W148.5 B1H NFL T5 flip readiness + B1H map. PURPOSE: BREADTH B1H |
+| 2026-12-05T22:33:37Z | W148.3 | W148.3 DEPTH D1/D5(b) NFL: credit NFL v3 inputs + pre-reg weather/matchup splits connector. PURPOSE: moves D1 NFL, D5(b) NFL |
