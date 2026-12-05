@@ -28,3 +28,6 @@
 
 ## Gap burner, 12-05
 The open-problem list went from 212 to 172. Every one closed has a written reason: 2026 baseball data problems (season is over), baseball code problems moved onto the 2027 readiness ticket (B-187), duplicates, and a few real fixes. No money, no code, nothing running changed. The rest are real work: small code fixes, things waiting on the weekend's wave, and 16 items that are yours to decide (one-line recommendations in the burn-down file). One new minor problem: the baseball data refresh job fails every day now that the season is over; it needs a pause.
+
+## W145.4 — first scored results for the routing trees
+We built the scorer that finally counts games played since the trees were frozen, and ran it once. Far more of the trees had enough games than we expected. Of the 83 results I could read, one NFL spread pattern held up after costs and corrections. The three headline leads (NFL moneyline, NHL moneyline, NHL puck line) did not, so those hypotheses are parked for later research. The rest are routed away. 29 results were cut off by a size limit on the box's report and will be scored on the next run. That needs a fresh test run after 15:00 UTC, because one unrelated test fails during those hours. No real money is involved.

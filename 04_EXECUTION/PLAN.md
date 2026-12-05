@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-05T10:10:00Z (GA-7..GA-9 — Gap burner closed 40 OPEN gaps (212 -> 172) by proof, bucketed all, registered GG-2053; no code changed.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205T0841Z_GA7-9.md` for full session detail.
+**Last reviewed:** 2026-12-05T09:15:00Z (W145.4 — W145.4: LEAF-MAP-FWD forward scorer built and merged (#716); 83 first looks recorded, 1 leaf BH-rejected; 29 looks pending (#721).) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205_W145_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
