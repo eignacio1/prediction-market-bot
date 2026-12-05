@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from prediction_market_bot.decision_trees.evidence import model as M
@@ -46,7 +46,6 @@ WATCHES = {                                    # name -> delta: H0 is net >= del
     "ZERO": 0.0,                               # has the edge reversed?  alarm -> stop rule
     "LOWER_BOUND": 0.0448,                     # has it fallen below the level the size was built on? alarm -> re-size
 }
-WEEKS_REMAINING_FLOOR = 0.0
 
 
 class ReconcileError(RuntimeError):
