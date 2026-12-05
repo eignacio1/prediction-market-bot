@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W147.3: does the box carry closing_line_read before it runs"
