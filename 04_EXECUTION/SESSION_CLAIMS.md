@@ -1599,3 +1599,4 @@
 | 2026-12-05T07:38:58Z | W144.1 | CLOSED — merge confirmed, HEAD (ae9727d) is ancestor of origin/main — W144.1 NFL coverage/pressure candidate splits (nflcov_*, switch OFF, untested); PR #715 merged |
 | 2026-12-05T07:36:41Z | W144.2 | CLOSED — W144.2 PARTIAL: slate_gap_read reader merged (#712); 11-06..11-18 gap is the pre-router-log window (NBA 47/47, NFL 14/14, NHL 37/38); 11-19..12-03 box count not run (commit `2c3d8a8`) |
 | 2026-12-05T07:39:43Z | W144.5 | CLOSED — merge confirmed, HEAD (c6456fc) is ancestor of origin/main — W144.5: rotation + memory wait merged (#713, 414753f) but NOT yet on the box; disk rate projected only |
+| 2026-12-05T08:11:07Z | W145.1 | W145.1 profit bands: regression-backed banded profit acceptance on router v2 pooled model. PURPOSE: PROOF — D6 layer 5 reports a range (loose/middle/strict) instead of one count |
