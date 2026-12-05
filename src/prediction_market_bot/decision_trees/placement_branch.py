@@ -29,10 +29,18 @@ THE RULE (all numbers derived, none borrowed from a real-money constant, GG-1935
          would remove orders from the arm test without a measured cell licensing it (no cell reaches 20 games).
   Offsets: every BOOK_RULES offset is 0 (placement_v2 derivation: no print at 1-3 ticks inside). A rule with a non-zero offset is not
   handled here and a test fails if one is added, so it cannot slip through silently.
-Lifetime (20 s, placement_v2.LIFETIME_S) is logged with the branch and applied only when the branch is on.
+Lifetime (20 s, placement_v2.LIFETIME_S) belongs to a CROSSED order only (W144.3): a rest order's ``lifetime_s`` is None, meaning
+"unchanged", so it keeps today's DEMO_FILL_CANCEL_AFTER_S (60 s) at the touch. It is applied only when the branch is on.
+
+W144.3 A/B (H-EXEC-5 PREREG s3, "assignment by game, hash parity"): even when the switch is on, only games whose parity reads
+``branch`` follow the branch; the other half (``control``) are placed exactly as today. ``PM_PLACEMENT_T_SWITCH`` (ISO-8601 UTC,
+written by the switch request) is required: with the switch on and no valid T_switch nothing changes. Orders carry ``placement``,
+``ab_arm`` and ``T_switch``; H-EXEC-4 Look 3 onward excludes orders placed at or after T_switch.
 """
 from __future__ import annotations
 
+import hashlib
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -42,6 +50,9 @@ from prediction_market_bot.c5_execution.placement import policy as plc
 from prediction_market_bot.decision_trees import placement_v2 as v2
 
 SWITCH_ENV = "PM_PLACEMENT_BRANCH"
+T_SWITCH_ENV = "PM_PLACEMENT_T_SWITCH"
+AB_SALT = "placement-ab-v1"  # fixed in code before switch-on (H-EXEC-5 PREREG s3); changing it re-draws every game, so never edit it after a switch
+AB_BRANCH, AB_CONTROL, AB_PRE_SWITCH = "branch", "control", "pre_switch"
 REST, CROSS, SKIP = "rest", "cross", "skip"
 ARMS = ("RIDE", "FADE", "MOMENTUM", "POT_OF_GOLD", "MODEL_FADE")
 
@@ -51,13 +62,54 @@ def is_on(value: Optional[str], look_path: Path = v2.LOOK_RECORD) -> bool:
     return str(value or "").strip().lower() == "on" and v2.look_recorded(look_path)
 
 
+def game_of(event_ticker: Optional[str]) -> str:
+    """KXNBASPREAD-26DEC04PHIATL and KXNBATOTAL-26DEC04PHIATL are one game: the part after the series. One game, one A/B arm."""
+    e = str(event_ticker or "")
+    return e.split("-", 1)[1] if "-" in e else e
+
+
+def ab_arm(event_ticker: Optional[str]) -> str:
+    """Hash parity of the game: ``branch`` follows the placement branch, ``control`` rests as today. Deterministic, ~50/50 by game."""
+    h = hashlib.sha256(f"{AB_SALT}|{game_of(event_ticker)}".encode()).digest()
+    return AB_BRANCH if int.from_bytes(h[:8], "big") % 2 == 0 else AB_CONTROL
+
+
+def parse_t_switch(value: Optional[str]) -> Optional[datetime]:
+    """T_switch as an aware UTC datetime, or None when unset / unparseable (the A/B then stays OFF)."""
+    s = str(value or "").strip()
+    if not s:
+        return None
+    try:
+        t = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def assignment(event_ticker: Optional[str], t_switch_value: Optional[str], now: datetime) -> Optional[dict]:
+    """The A/B fields for one order, or None when T_switch is missing / invalid (switch on but not armed: orders stay as today).
+    ``pre_switch`` = an order placed before T_switch: never in the A/B."""
+    ts = parse_t_switch(t_switch_value)
+    if ts is None:
+        return None
+    arm = AB_PRE_SWITCH if now < ts else ab_arm(event_ticker)
+    return {"ab_arm": arm, "T_switch": ts.strftime("%Y-%m-%dT%H:%M:%SZ"), "ab_game": game_of(event_ticker)}
+
+
+def placed_before_switch(order_ts: Optional[str], t_switch_value: Optional[str]) -> bool:
+    """The H-EXEC-4 population rule (PREREG_W144_3_AB s3): Look 3 onward judges only orders placed BEFORE T_switch. An order with no
+    parseable time, or no T_switch set, counts as before (nothing was switched)."""
+    ts, order = parse_t_switch(t_switch_value), parse_t_switch(order_ts)
+    return True if ts is None or order is None else order < ts
+
+
 def branch(sport: str, series: str, arm: Optional[str], side: Optional[str], yes_bid: Optional[float], yes_ask: Optional[float],
            model_p_yes: Optional[float], hours_to_start: Optional[float] = None, rules: Optional[dict] = None) -> Optional[dict]:
     """The branch for one routed leaf row, or None when there is no placement to decide (no arm / no side: NO_BET, unrouted).
     Never raises on a bad book: that is a logged skip. ``rules`` defaults to config/placement_rules.json."""
     if arm not in ARMS or side not in ("yes", "no"):
         return None
-    out = {"option": REST, "price_yes": None, "lifetime_s": v2.LIFETIME_S, "reason": "default_rest", "cross_net": None,
+    out = {"option": REST, "price_yes": None, "lifetime_s": None, "reason": "default_rest", "cross_net": None,
            "edge_vs_mid": None, "half_spread": None, "taker_fee": None, "arm": arm, "side": side}
     if yes_bid is None or yes_ask is None or not (0.0 < float(yes_bid) < float(yes_ask) < 1.0):
         return {**out, "option": SKIP, "reason": "book_not_two_sided"}
@@ -76,7 +128,7 @@ def branch(sport: str, series: str, arm: Optional[str], side: Optional[str], yes
         net = v2.cross_net(own_p, own_ask, series)
         out.update(edge_vs_mid=round(edge_mid, 4), taker_fee=round(fee, 5), cross_net=round(net, 4))
         if net >= v2.CROSS_NET_FLOOR:
-            return {**out, "option": CROSS, "price_yes": plc.price_for("cross", side, bid, ask),
+            return {**out, "option": CROSS, "price_yes": plc.price_for("cross", side, bid, ask), "lifetime_s": v2.LIFETIME_S,
                     "reason": f"edge {edge_mid:+.3f} > fee {fee:.3f} + half-spread {half:.3f}"}
     # A measured no_place rule (>= 20 games, written reason) is the only licensed skip besides an unusable book.
     spread_b = _pm.spread_bucket(round(ask - bid, 4))
