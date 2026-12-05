@@ -50,3 +50,6 @@ Operator: switch `PM_NFL_PAM_WR_SPLITS` on (and `PM_FILTER_LEAVES`)? Forward row
 
 ## Resume
 `bash .claude/hooks/session_guard.sh`, read `12_EXPLORATORY/nfl_pam_wr_splits/PREREG.md`; first look is a descriptive count per leaf once flagged rows exist.
+
+## Post-merge update (2026-12-05)
+PR #718 MERGED (`ab5f4bd`). Test Suite green on 3.11 at the merged head; Docs Guard showed failure on that head (gaps-by-arm index, not touched here) and passes on main and on the merge commit. Merged before reading that failure: a process miss, no harm found. Window error renumbered W90. Closure row on origin/main. Still pending: `deploy_truth_read` on the box; operator switch decision.
