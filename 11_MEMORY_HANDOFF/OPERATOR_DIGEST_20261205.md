@@ -46,3 +46,4 @@ We had a record of what kind of receiver each NFL wideout is (volume, mid-range,
 - Most armed leaves are MLB, which has no held-out games yet, so that part is "no power yet", not "no profit".
 - Not done: the code is not merged and the box read has not run. All tests pass; one CI gate fails only between 09:00 and 15:00 UTC because of a clock-dependent test in another block (logged as GG-2055). Re-run after 15:00Z and it should clear.
 - No real money touched; no arm, order or switch changed.
+- W146.4 (auto): W146.4: demo_fill_markout_retire task built (cron line only, refuses before 12-08 10:00Z, not run); session guard refuses a stale base at session start; the handoff is gated on the session's commits being on origin/main (squash-aware). PRs #724, #728 merged.
