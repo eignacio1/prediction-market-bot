@@ -1093,6 +1093,10 @@ for _mt in (MarketType.NHL_MONEYLINE, MarketType.NHL_PUCK_LINE, MarketType.NHL_G
 # That promotion raises the SHADOW count pin in tests/test_pregame_shadow_framework.py by 3. T4 coarse (T4_IN_PLAY) and T4NHL-FLOW stay
 # NOT_IMPLEMENTED: coarse T4 would be a relabelled copy of ARITH, and FLOW has no flow adjustment (an identity copy would inflate B1).
 # Pre-registration: 05_RESEARCH_EXPERIMENTS/EXP-NHLINPLAY-002_T5_FINAL_5_MIN_PREREGISTRATION_2026-12-04.md.
+# SW-10 2026-12-05 03:11Z: first rows read on the box (results/20261205T031046Z_nhl_inplay_readback.md: NHL_GAME_TOTAL_T5.jsonl 15,972 B,
+# NHL_MONEYLINE_T5.jsonl 9,835 B, NHL_PUCK_LINE_T5.jsonl 10,722 B, mtime 02:40Z) -> promoted.
+for _mt in _NHL_FAMILIES:
+    promote_cell_status(_mt, ExecutionBand.T5_LATE_GAME, CellStatus.SHADOW, superseding_reference="EXP-NHLINPLAY-002")
 
 # --- EXP-NFLINPLAY-001 / W130.1: NFL in-play SHADOW cells (T4NFL-ARITH, T4NFL-FLOW), 4 families x 2 sub-bands ---
 # Installed 2026-11-26T02:52Z on the operator's named approval of nfl_inplay_install (RUNTIME_REGISTRY entry live, W140.1);
