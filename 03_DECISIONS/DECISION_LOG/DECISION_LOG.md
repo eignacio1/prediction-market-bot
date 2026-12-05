@@ -3893,3 +3893,6 @@ nhl_inplay_install, data_offload_install (this also accepts MoneyPuck's terms), 
 | 2026-12-06 | SW-10 D14 | Operator 2026-12-06 13:29 PT: "I accept both recommendations" (asked: exclude the earned leaf's taker orders from H-EXEC-4's judged population as a dated amendment). Decided: **yes**. Amendment `12_EXPLORATORY/edge_location/exec_fills/AMENDMENT_2026-12-06_EARNED_LEAF_TAKER.md` (PREREG.md not edited; applies from Look 3, 12-15). Code (exec_fills / join exclusion) after Look 2, before Look 3: B-196. |
 
 | 2026-12-06 | W149.5 | Held #737 batch 2 (79 open gaps moved to the archive as "grouped, not fixed", 170 -> 91) out of the gap burn: the W149.5 brief requires per-gap evidence, so only batch 1 landed (via #743). Whether to accept the grouping is Earl's call; it would show about 94 open but fix nothing. Live OPEN count 182 -> 173. |
+
+
+| 2026-12-05 | W147.1 | NBA props D6: layers 4/5 read leaf_maps/nba_props_v2.json for REB/AST/THREES only (POINTS T1-T3 unbuilt, no credit); layer 3 reads prop_split_kept on rows. Layer 5 stays 0 (every armed props leaf has held-out mean <= 0; best -0.0004): routing result, not a stop. Layer 2 left as W143.1 had it. Block's NBA counts [13,12,12,9,5,9,5] were the NFL row; NBA layer 1 is 24. PR #735 NOT merged: guard fails on a stale gaps index that also fails on main; merge awaits operator OK or the gap-burn fix. |
