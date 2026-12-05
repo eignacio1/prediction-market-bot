@@ -1,0 +1,2 @@
+task = "leaf_key_fav_read"
+note = "W146.6: LEAF-KEY-FAV-FWD first box read: pre-11-12 look-back + forward counts; read-only, peak RSS printed"
