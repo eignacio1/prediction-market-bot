@@ -139,6 +139,22 @@ def test_ville_error_stays_below_alpha_when_the_true_net_sits_exactly_on_delta(n
     assert alarms / sims <= el.ALPHA + 0.03                                              # Ville bound 0.10; 3 points of Monte Carlo room
 
 
+def test_judged_games_for_the_qualification_draft_is_derived_from_the_look():
+    assert el.judged_games(LOOK) == 40 and el.judged_games(LOOK, 0.075) == 14 and el.judged_games(LOOK, 0.03) == 88
+
+
+def test_increments_with_no_loss_or_one_loss_still_have_a_usable_variance_because_it_is_moderated():
+    base = el.leaf_rows(_forward(_games(24, el.LOOK_CUT - timedelta(days=12), lambda i: i % 12 != 0, per_game=2, step_h=12, tag="B")))
+    om = el.baseline_omega2(base)
+    assert om and om > 0
+    first = el.LOOK_CUT + timedelta(days=5)
+    for wins in (lambda i: True, lambda i: i != 3):                                      # no loss in the week; one loss in the week
+        post = el.leaf_rows(_forward(_games(9, first, wins, per_game=2, step_h=18)))
+        incs, _ = el.increments(post, om)
+        assert incs and all(i["var"] > 0 and math.isfinite(i["var"]) for i in incs)
+    assert el.increments(el.leaf_rows(_forward(_games(9, first, lambda i: True, per_game=2, step_h=18))), None)[0] == []   # no pool: carried, not scored
+
+
 def test_power_is_honest_the_zero_watch_only_sees_a_full_reversal():
     assert el.power(LOOK, "ZERO", 10, 12, 0.075) is None and el.power(LOOK, "ZERO", 10, 12, -0.03) is None
     assert el.power(LOOK, "ZERO", 10, 12, -0.075) == 2

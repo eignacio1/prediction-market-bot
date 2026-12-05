@@ -189,6 +189,18 @@ def power(look: dict, name: str, games_per_week: float, weeks: int, true_net: fl
     return None
 
 
+Z_POWER80 = 0.8416
+
+
+def judged_games(look: dict, net: Optional[float] = None) -> int:
+    """Games with a fill needed for the 90% game-clustered lower bound to clear 0 with 80% power when the true net per contract is
+    `net` (default: the look's own lower bound): n = ((1.6449 + 0.8416) x sd_game / net)^2, sd_game = se_look x sqrt(look games).
+    Variance from the look; the qualification draft re-derives it from the realised sd of its first 15 games (never from a mean)."""
+    net = float(look["lo90"]) if net is None else float(net)
+    sd_game = look_se(look) * math.sqrt(float(look["games_with_position"]))
+    return int(math.ceil(((Z90 + Z_POWER80) * sd_game / net) ** 2))
+
+
 # ------------------------------------------------------------------ closing-line value
 def closing_map(rows: Iterable[dict]) -> Dict[str, Tuple[str, float]]:
     """ticker -> (ts_utc, mid) of its LAST shadow row. `rows` = every forward row of the family (any leaf): the close is the ticker's last."""
