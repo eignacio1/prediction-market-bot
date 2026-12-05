@@ -1,0 +1,4 @@
+{
+ "note": "LEAF-MAP-FWD first looks, one entry per test, written once by the window after scripts/leaf_map_forward_read.py scores it. A test in this file is never re-scored (PREREG: a later look needs a new pre-registration).",
+ "looks": {}
+}
