@@ -634,3 +634,5 @@ Closed this tick:
 - GG-347: operator attribution is "probably" (home connection). Rec: say yes, once, and it closes.
 
 - Stray sweep 2026-12-05 (W145 addendum): remote branches 13 -> 12, worktrees 308 -> 151, local branches 701 -> 491; kept-with-unique-work table in `03_DECISIONS/STRAY_KEPT_2026-12-05.md`. GG-2054 root-checkout part stays OPEN (Earl).
+
+- Stray sweep 2026-12-05 (after Wave 146): remote branches 9 -> 6 (3 deleted, all in origin/main or PR merged), worktrees 158 -> 110 (48 removed, clean and HEAD in origin/main), local branches 512 -> 425 (87 `-d`, none forced). Kept: 3 never-touch remote classes + `w120-2-candidate-arms` (4 unique commits, Mac root, GG-2054), 109 worktrees (dirty, unique work, or patch-equal under another SHA), local unmerged branches; full table in `11_MEMORY_HANDOFF/SWEEP_W146_KEPT.md`. Own worktree left for last.
