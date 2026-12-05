@@ -8,7 +8,7 @@
 - First look 2026-12-05 08:50Z, box, 66,857 forward rows after dedupe.
 
 ## Tests reached (counts, from the run)
-Leaves 107 of 113; family leads 3 of 3 (NFL ML 44 games, NHL ML 169, NHL puck line 169); pooled 2 of 4 (NHL and NBA/NFL one of these; pooled lines were in the cut part and are NOT read). **The PREREG expected a minority of leaves to reach 15 games. That was wrong**: NBA and NHL volume since 11-12 put every NBA and NHL leaf in the table far past 15.
+Leaves 107 of 113; family leads 3 of 3 (NFL ML 44 games, NHL ML 169, NHL puck line 169); pooled 2 of 4 (which two, and their results, were in the cut part: NOT read). **The PREREG expected a minority of leaves to reach 15 games. That was wrong**: 107 of 113 did; every NBA leaf I saw has 46 to 144 forward games.
 
 ## Verdicts so far (83 recorded, values as printed to 4 dp)
 - 33 NBA leaves, 44 NFL leaves, 3 NHL leaves, 3 family leads. 33 of 83 have a positive mean; 12 have an interval wholly below 0.
@@ -19,7 +19,7 @@ Leaves 107 of 113; family leads 3 of 3 (NFL ML 44 games, NHL ML 169, NHL puck li
 - 12 NBA/NFL leaves lose with an interval wholly below 0 (e.g. NBA spread T2 fav 50-65 up MOMENTUM -0.083 [-0.137, -0.031]; NFL team total T2 fav .35-.5 flat RIDE -0.210). 
 
 ## P1 / P2
-P2 (verdicts issued): +83 scored tests (1 BH-rejected, 82 routed away). P1: 83 of 116 tests now at a scored look (29 more are at n and unscored; 4 below n or without games). Source: `12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json`, box task result `20261205T0849Z_leaf_map_forward_read.md`. These are paper rows, not fills (GG-527).
+P2 (verdicts issued): +83 scored tests (1 BH-rejected, 82 routed away). P1: 83 of the 116 leaf and lead tests are at a scored look; 27 more are at n and unscored (cut part); 6 leaves are below n. The 2 pooled tests that reached n are unread too (29 unread looks in all). Source: `12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json`, box task result `20261205T0849Z_leaf_map_forward_read.md`. These are paper rows, not fills (GG-527).
 
 ## What is still open (do in this order)
 1. **#721** (records the 83 looks, makes output compact: tallies and pooled first). CI: the only failing step is the skip ceiling, because `tests/test_w128_5_data_offload.py::test_run_outside_window_does_nothing` skips between 09:00 and 15:00 UTC. Re-run CI after 15:00 UTC, merge on green.
