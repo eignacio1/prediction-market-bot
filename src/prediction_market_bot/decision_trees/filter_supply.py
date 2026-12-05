@@ -280,6 +280,10 @@ def _archive_on() -> bool:
     return os.environ.get("PM_ARCHIVE_SPLITS", "").strip().lower() in ("1", "true", "on", "yes")
 
 
+def _nfl_coverage_on() -> bool:
+    return os.environ.get("PM_NFL_COVERAGE_SPLITS", "").strip().lower() in ("1", "true", "on", "yes")
+
+
 LEAVES_FLAG = "PM_FILTER_LEAVES"
 
 
@@ -297,7 +301,7 @@ def candidate_leaves(filters: Optional[dict]) -> dict:
     from prediction_market_bot.decision_trees.archive_splits import FILTER_CATS
     out = {}
     for k, v in filters.items():
-        if str(k).startswith("pam_") or str(k).split("@", 1)[0] in FILTER_CATS:
+        if str(k).startswith(("pam_", "nflcov_")) or str(k).split("@", 1)[0] in FILTER_CATS:
             out[str(k)] = "unknown" if v in (None, "") else str(v)
     return out
 
@@ -307,7 +311,8 @@ class FilterSupply:
                  nhl: Optional[Callable[[dict], Tuple[Optional[dict], Optional[str]]]] = None,
                  depth_profiles: Optional[dict] = None, depth_inputs: Optional[Callable[[dict], dict]] = None,
                  pam=None, pam_inputs: Optional[Callable[[dict], dict]] = None,
-                 archive=None, archive_inputs: Optional[Callable[[dict], dict]] = None):
+                 archive=None, archive_inputs: Optional[Callable[[dict], dict]] = None, coverage_store=None):
+        self.coverage_store = coverage_store  # W144.1: {card: [Snapshot]} injected in tests; None -> the box's exp_output/SOURCE_CAPTURE
         self.archive, self.archive_inputs = archive, archive_inputs  # W136.1: ArchiveSplits + roster provider; only when PM_ARCHIVE_SPLITS is on
         self.pam, self.pam_inputs = pam, pam_inputs  # W135.2: PamSplits engine + roster provider; used only when PM_PAM_SPLITS is on
         self.nba_table, self.nfl_providers, self.nhl = nba_table_, nfl_providers, nhl or nhl_adapter
@@ -360,6 +365,20 @@ class FilterSupply:
         except Exception:  # noqa: BLE001 - archive splits never block a shadow row
             return out
 
+    def _with_nfl_coverage(self, row: dict, out: Tuple[Optional[dict], Optional[str]]) -> Tuple[Optional[dict], Optional[str]]:
+        """W144.1: add the as-of coverage / pressure candidate leaves (``nflcov_*``; untested until scored, so logged and never split on).
+        Only reached when PM_NFL_COVERAGE_SPLITS is on. Never raises, never removes or alters an existing filter: on any problem (no
+        capture held at the row's time, PIT, unparsed ticker) ``out`` is returned unchanged."""
+        filters, note = out
+        if filters is None:
+            return out
+        try:
+            from prediction_market_bot.decision_trees import nfl_coverage_splits as ncs
+            extra = ncs.coverage_leaves(row, self.coverage_store)
+            return ({**filters, **{k: v for k, v in extra.items() if k not in filters}}, note) if extra else out
+        except Exception:  # noqa: BLE001 - coverage splits never block a shadow row (a PITViolation lands here: the leaf is not added)
+            return out
+
     def for_row(self, row: dict) -> Tuple[Optional[dict], Optional[str]]:
         sport = str(row.get("sport", "")).upper()
         try:
@@ -368,7 +387,8 @@ class FilterSupply:
                 out = self._with_pam(row, sport, out) if _pam_on() else out
                 return self._with_archive(row, sport, out) if _archive_on() else out
             if sport == "NFL":
-                return nfl_adapter(row, self.nfl_providers)
+                out = nfl_adapter(row, self.nfl_providers)   # W144.1: coverage / pressure candidate leaves only when PM_NFL_COVERAGE_SPLITS is on; off returns it untouched
+                return self._with_nfl_coverage(row, out) if _nfl_coverage_on() else out
             if sport == "NHL":
                 out = self.nhl(row)   # W137.3: PAM candidate (H-DEPTH-PAM-8) only when PM_PAM_SPLITS is on; off returns self.nhl(row) untouched
                 return self._with_pam(row, sport, out) if _pam_on() else out
