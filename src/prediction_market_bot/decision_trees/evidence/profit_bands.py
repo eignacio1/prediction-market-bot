@@ -10,7 +10,10 @@ and reports the evidence in three bands, each anchored on a constant already pre
   loose   held-out mean net > 0 on >= MIN_HELD_GAMES (10) held-out games            (coverage.MIN_HELD_GAMES, W142.5 rule)
   middle  loose AND the pooled posterior P(net > 0) >= 0.90 on the held-out window   (pipeline.Config.bar)
   strict  >= 15 held-out games, 90% game-clustered lower bound > 0, BH q 0.10        (retro_route DRAFT_TEST_GAMES / BH_Q)
-          across every leaf tested, or a LEAF-MAP-FWD judged leaf (none exists yet).
+          across every leaf tested, or a LEAF-MAP-FWD leaf that earned its arm (scored, interval above 0, BH-rejected: forward_earned()).
+          W146.1: the forward-earned flag is read from LEAF_MAP_FORWARD_LOOKS.json by profit_bands_read; it printed 0 on 12-05 because
+          nothing passed the looks in. A forward-earned leaf is strict, middle and loose together (strict implies the looser bars) and
+          carries the LOOK's evidence, not a held-out one: the pre-cut corpus never sees forward rows.
 A mechanics regression (leaf fixed effects, game-clustered: spread at decision, hours to start, price) is fitted on the fit rows and
 checked on the held-out rows; size and placement are fitted on the pre-cut fill subset only. Neither moves a band.
 
@@ -40,6 +43,7 @@ BH_Q = rr.BH_Q                            # 0.10
 BAR = P.Config().bar                      # 0.90
 Z_MDE80 = 1.6449 + 0.8416                 # one-sided alpha 0.05, 80% power
 BANDS = ("loose", "middle", "strict")
+FORWARD_LOOKS = "12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json"
 MECH_FEATURES = ("spread_c", "log1p_hours", "fav_price")
 FILL_FEATURES = ("spread_c", "log_contracts", "maker_share", "log1p_hours")
 
@@ -230,12 +234,34 @@ def choose_arms(fit_obs: Sequence[P.Obs], cfg: P.Config) -> Tuple[Dict[tuple, Tu
     return chosen, fits
 
 
+def forward_earned(looks: Optional[dict]) -> Dict[str, dict]:
+    """leaf id (this module's form: no 'L|' prefix) -> the recorded LEAF-MAP-FWD look, for each leaf that earned its arm: a LEAF test
+    (not a family lead or a pooled test), scored, 90% lower bound above 0 and BH-rejected (the PREREG's 'keeps its arm'). `looks` is
+    the file's {"looks": {...}} document or its inner dict. Nothing else qualifies, whatever its mean."""
+    inner = (looks or {}).get("looks", looks or {})
+    return {tid[2:]: v for tid, v in inner.items()
+            if tid.startswith("L|") and v.get("kind") == "leaf" and v.get("scored") and v.get("bh") is True
+            and v.get("lo90") is not None and v["lo90"] > 0}
+
+
+def load_forward_looks(path: str) -> Dict[str, dict]:
+    """forward_earned() of the looks file; {} when the file is absent or unreadable (the bands then read as before)."""
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            return forward_earned(json.load(fh))  # ledger-read-ok: the looks file, at most 116 small entries
+    except (OSError, ValueError):
+        return {}
+
+
 def bands_of(rec: dict, in_bh: bool, judged_forward: bool = False) -> dict:
-    """The three flags of one leaf record. A flag is False, never missing."""
+    """The three flags of one leaf record. A flag is False, never missing. A leaf that earned its arm in LEAF-MAP-FWD is all three
+    (its evidence is the look, not this record's held-out numbers, and v2's own arm for it may differ from the map's)."""
+    if judged_forward:
+        return {"loose": True, "middle": True, "strict": True}
     g, mean = rec["held_games"], rec.get("mean")
     loose = bool(rec["arm"] != "NO_BET" and mean is not None and mean > 0 and g >= MIN_HELD_GAMES)
     middle = bool(loose and rec["p_pos"] is not None and rec["p_pos"] >= BAR)
-    strict = bool(rec["arm"] != "NO_BET" and ((g >= STRICT_GAMES and rec.get("lo") is not None and rec["lo"] > 0 and in_bh) or judged_forward))
+    strict = bool(rec["arm"] != "NO_BET" and g >= STRICT_GAMES and rec.get("lo") is not None and rec["lo"] > 0 and in_bh)
     return {"loose": loose, "middle": middle, "strict": strict}
 
 
@@ -259,6 +285,8 @@ def split_prepared(prep: list, frac: float = 0.7) -> Tuple[set, set]:
 
 def leaf_results(corp, cfg: Optional[P.Config] = None, judged_forward: Iterable[str] = ()) -> dict:
     """The whole banded read. ``corp`` = settled shadow rows (dicts, already cut) or the tuples load_prepared returns.
+    ``judged_forward`` = forward_earned()'s dict (leaf id -> look) or just leaf ids: each is strict; one with no pre-cut record is added
+    as a record of its own (arm NO_BET so no power count moves, ``from_forward`` True, held_games 0, the look under ``forward``).
     -> {"leaves": [...], "games": {...}, "mechanics": {...}, "calibration": {...}}."""
     cfg = cfg or P.Config()
     prep = corp if (corp and isinstance(corp[0], tuple)) else _prep(corp)
@@ -300,11 +328,23 @@ def leaf_results(corp, cfg: Optional[P.Config] = None, judged_forward: Iterable[
         recs.append(rec)
     keep = {leaf_id(k) for k in rr.bh_reject(pv, BH_Q)} if pv else set()
     jf = set(judged_forward)
+    fwd = dict(judged_forward) if isinstance(judged_forward, dict) else {}
+    have = {r["leaf"] for r in recs}
+    for lid in sorted(jf - have):
+        parts = lid.split("|")
+        if len(parts) < 3:
+            continue
+        recs.append({"leaf": lid, "sport": parts[0], "market_type": parts[1], "band": parts[2], "arm": "NO_BET", "fit_post_mean": None,
+                     "held_games": 0, "held_rows": 0, "mean": None, "lo": None, "hi": None, "p": None, "p_pos": None, "mde80": None,
+                     "bh": False, "from_forward": True})
     for rec in recs:
         rec["bh"] = rec["leaf"] in keep
         rec["flags"] = bands_of(rec, rec["bh"], rec["leaf"] in jf)
         rec["highest"] = highest(rec["flags"])
-    return {"leaves": recs, "games": {"fit": len(fit_g), "held": len(held_g)}, "tested_for_bh": len(pv),
+        if rec["leaf"] in jf and fwd.get(rec["leaf"]):
+            f = fwd[rec["leaf"]]
+            rec["forward"] = {k: f.get(k) for k in ("arm", "mean", "lo90", "hi90", "p_gt0", "games", "rows", "scored_at")}
+    return {"forward_earned": sorted(jf), "leaves": recs, "games": {"fit": len(fit_g), "held": len(held_g)}, "tested_for_bh": len(pv),
             "mechanics": mechanics_check(prep, fit_g, held_g, cfg), "calibration": selection_calibration(prep, fit_g, held_g, fits, cfg)}
 
 
@@ -504,7 +544,7 @@ def build(leaf_doc: dict, realised: dict, fills: Optional[dict], read_utc: str, 
     power = {"leaves": len(leaves), "leaves_with_arm": len(armed), "armed_with_min_games": sum(r["held_games"] >= MIN_HELD_GAMES for r in armed),
              "armed_with_no_held_games": sum(r["held_games"] == 0 for r in armed), "median_mde80_at_min_games": mde[len(mde) // 2] if mde else None}
     doc = {"schema": SCHEMA, "prereg": PREREG, "read_utc": read_utc, "basis": "theoretical", "corpus_cut_utc": CUT_UTC,
-           "games": leaf_doc["games"], "tested_for_bh": leaf_doc["tested_for_bh"],
+           "games": leaf_doc["games"], "tested_for_bh": leaf_doc["tested_for_bh"], "forward_earned": leaf_doc.get("forward_earned", []),
            "constants": {"MIN_HELD_GAMES": MIN_HELD_GAMES, "STRICT_GAMES": STRICT_GAMES, "BH_Q": BH_Q, "BAR": BAR, "alpha_mde": "one-sided 0.05, power 0.80"},
            "counts": {"cells": total, "by_sport": by_sport, "leaves": leaf_counts},
            "range_cells": [total["strict"], total["middle"], total["loose"]],
@@ -521,7 +561,8 @@ def summary(doc: dict) -> dict:
     c = doc["counts"]
     return {"basis": doc["basis"], "read_utc": doc["read_utc"], "corpus_cut_utc": doc["corpus_cut_utc"], "games": doc["games"],
             "cells": c["cells"], "by_sport": c["by_sport"], "leaves": c["leaves"], "range_cells": doc["range_cells"], "power": doc.get("power"),
-            "realised_loose_cells": (doc.get("realised") or {}).get("loose_cells")}
+            "realised_loose_cells": (doc.get("realised") or {}).get("loose_cells"),
+            "forward_earned_leaves": doc.get("forward_earned", [])}
 
 
 def cell_flags(doc: Optional[dict]) -> Dict[Tuple[str, str], dict]:

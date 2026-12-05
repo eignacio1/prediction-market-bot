@@ -224,7 +224,7 @@ def test_read_script_writes_its_own_result_file_and_prints_counts(tmp_path):
         (d / name).write_text("\n".join(json.dumps(r) for r in rs) + "\n")
     out = tmp_path / "res" / "result.json"
     r = subprocess.run([sys.executable, "scripts/profit_bands_read.py", "--shadow-dir", str(tmp_path / "shadow"), "--nhl-dir", str(tmp_path / "nhl"),
-                        "--out", str(out), "--look-dir", str(tmp_path), "--no-fills"], capture_output=True, text=True, env={**os.environ, "PYTHONPATH": "src"})
+                        "--out", str(out), "--look-dir", str(tmp_path), "--no-fills", "--forward-looks", str(tmp_path / "none.json")], capture_output=True, text=True, env={**os.environ, "PYTHONPATH": "src"})
     assert r.returncode == 0, r.stderr
     brief = json.loads(r.stdout)
     doc = json.loads(out.read_text())
@@ -236,3 +236,76 @@ def test_box_task_is_allowlisted_and_read_only():
     sys.path.insert(0, "scripts")
     import box_tasks
     assert box_tasks.TASKS["profit_bands_read"].endswith("scripts/profit_bands_read.py")
+
+
+# ---------------------------------------------------------------- W146.1: a LEAF-MAP-FWD leaf that earned its arm is strict
+def _look(tid="L|NFL|NFL_SPREAD|T3|4|down", **kw):
+    v = {"kind": "leaf", "scored": True, "bh": True, "lo90": 0.0448, "hi90": 0.1041, "mean": 0.075, "p_gt0": 0.0005, "games": 39,
+         "rows": 116, "arm": "RIDE", "scored_at": "2026-12-05T08:50Z"}
+    v.update(kw)
+    return {tid: v}
+
+
+def test_forward_earned_takes_only_bh_rejected_scored_leaf_tests_with_the_interval_above_zero():
+    looks = {"looks": {**_look(),
+                       **_look("L|NFL|NFL_SPREAD|T3|3|down", bh=False, lo90=0.0113),           # interval above 0, not BH-rejected
+                       **_look("L|NFL|NFL_TEAM_TOTAL|T3|3|up", lo90=-0.01),                    # BH flag set but interval spans 0
+                       **_look("FAM|NFL|NFL_MONEYLINE", kind="family"),                         # a family lead is not a leaf
+                       **_look("L|NHL|NHL_PUCK_LINE|T3|2|up", scored=False)}}                   # reached n, took no position
+    assert list(pb.forward_earned(looks)) == ["NFL|NFL_SPREAD|T3|4|down"]
+    assert list(pb.forward_earned(looks["looks"])) == ["NFL|NFL_SPREAD|T3|4|down"]              # the inner dict works too
+    assert pb.forward_earned(None) == {} and pb.forward_earned({}) == {}
+
+
+def test_forward_earned_leaf_is_all_three_bands_whatever_v2_chose_for_it():
+    assert pb.bands_of(_rec(arm="NO_BET", games=0, mean=None, lo=None, p_pos=None), False, judged_forward=True) == \
+        {"loose": True, "middle": True, "strict": True}
+    assert pb.bands_of(_rec(games=0, mean=None, lo=None, p_pos=None), False)["strict"] is False   # without the look: unchanged
+
+
+def test_leaf_results_marks_the_earned_leaf_and_adds_it_when_the_pre_cut_corpus_never_saw_it():
+    fwd = pb.forward_earned(_look())
+    doc = pb.leaf_results(pb._prep(_corpus()), judged_forward=fwd)       # the synthetic corpus has no NFL leaf at all
+    nfl = [l for l in doc["leaves"] if l["leaf"] == "NFL|NFL_SPREAD|T3|4|down"]
+    assert len(nfl) == 1 and nfl[0]["from_forward"] and nfl[0]["flags"] == {"loose": True, "middle": True, "strict": True}
+    assert nfl[0]["highest"] == "strict" and nfl[0]["forward"]["lo90"] == 0.0448 and nfl[0]["forward"]["games"] == 39
+    assert doc["forward_earned"] == ["NFL|NFL_SPREAD|T3|4|down"]
+    other = [l for l in doc["leaves"] if l["leaf"] != nfl[0]["leaf"]]
+    base = pb.leaf_results(pb._prep(_corpus()))
+    assert [l["flags"] for l in other] == [l["flags"] for l in base["leaves"]]   # nothing else moves
+
+
+def test_build_counts_the_earned_cell_at_the_strict_end_of_the_range():
+    fwd = pb.forward_earned(_look())
+    plain = pb.build(pb.leaf_results(pb._prep(_corpus())), {}, None, "2026-12-05T00:00:00Z")
+    earned = pb.build(pb.leaf_results(pb._prep(_corpus()), judged_forward=fwd), {}, None, "2026-12-05T00:00:00Z")
+    assert [c - p for c, p in zip(earned["range_cells"], plain["range_cells"])] == [1, 1, 1]
+    assert earned["cells"]["NFL_SPREAD|T3"]["highest"] == "strict" and earned["counts"]["by_sport"]["NFL"]["strict"] == 1
+    assert pb.summary(earned)["forward_earned_leaves"] == ["NFL|NFL_SPREAD|T3|4|down"]
+    assert pb.cell_flags(earned)[("NFL_SPREAD", "T3")]["highest"] == "strict"
+
+
+def test_the_recorded_looks_file_gives_the_one_earned_leaf():
+    got = pb.load_forward_looks(pb.FORWARD_LOOKS)
+    assert list(got) == ["NFL|NFL_SPREAD|T3|4|down"] and got["NFL|NFL_SPREAD|T3|4|down"]["arm"] == "RIDE"
+    assert pb.load_forward_looks("/nonexistent/looks.json") == {}
+
+
+def test_read_script_passes_the_recorded_looks_in_so_the_earned_leaf_is_strict(tmp_path):
+    looks = tmp_path / "looks.json"
+    looks.write_text(json.dumps({"looks": _look()}))
+    d = tmp_path / "shadow" / "settled"
+    d.mkdir(parents=True)
+    by_file = {}
+    for r in _corpus():
+        by_file.setdefault(f"NBA_{r['market_type']}_T1.jsonl", []).append(r)
+    for name, rs in by_file.items():
+        (d / name).write_text("\n".join(json.dumps(r) for r in rs) + "\n")
+    out = tmp_path / "res" / "result.json"
+    r = subprocess.run([sys.executable, "scripts/profit_bands_read.py", "--shadow-dir", str(tmp_path / "shadow"), "--nhl-dir", str(tmp_path / "nhl"),
+                        "--out", str(out), "--look-dir", str(tmp_path), "--no-fills", "--forward-looks", str(looks)], capture_output=True, text=True,
+                       env={**os.environ, "PYTHONPATH": "src"})
+    assert r.returncode == 0, r.stderr
+    brief = json.loads(r.stdout)
+    assert brief["cells"]["strict"] == 2 and brief["range_cells"] == [2, 2, 2]                 # the NBA spread cell + the earned NFL cell
+    assert brief["forward_earned_leaves"] == ["NFL|NFL_SPREAD|T3|4|down"]

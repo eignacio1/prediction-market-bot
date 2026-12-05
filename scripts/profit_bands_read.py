@@ -28,6 +28,7 @@ SHADOW = REPO / "exp_output" / "PREGAME_SHADOW"
 NHL = REPO / "data" / "shadow" / "nhl"
 OUT = REPO / "exp_output" / "PROFIT_BANDS" / "result.json"
 LOOKS = REPO / "12_EXPLORATORY" / "edge_location" / "exec_fills"
+FORWARD_LOOKS = REPO / "12_EXPLORATORY" / "retro_route" / "LEAF_MAP_FORWARD_LOOKS.json"   # W146.1: leaves that earned their arm are strict
 ORDERS = REPO / "logs" / "arm_orders" / "orders.jsonl"
 FROZEN_MAP = REPO / "src" / "prediction_market_bot" / "decision_trees" / "leaf_map.json"
 
@@ -62,11 +63,12 @@ def fills_block(orders_log: Path, now: datetime):
         return None, "fills skipped: " + type(e).__name__
 
 
-def run(shadow: Path, nhl: Path, out: Path, look_dir: Path, orders_log: Path, no_fills: bool, now: datetime = None) -> dict:
+def run(shadow: Path, nhl: Path, out: Path, look_dir: Path, orders_log: Path, no_fills: bool, now: datetime = None,
+        forward_looks: Path = FORWARD_LOOKS) -> dict:
     from prediction_market_bot.decision_trees.evidence import profit_bands as pb
     now = now or datetime.now(timezone.utc)
     prep = pb.load_prepared(str(shadow), str(nhl))
-    leaf_doc = pb.leaf_results(prep)
+    leaf_doc = pb.leaf_results(prep, judged_forward=pb.load_forward_looks(str(forward_looks)))
     del prep
     look = latest_look(look_dir)
     fills, note = (None, "fills skipped: --no-fills") if no_fills else fills_block(orders_log, now)
@@ -116,8 +118,9 @@ def main(argv=None) -> int:
     ap.add_argument("--look-dir", default=str(LOOKS))
     ap.add_argument("--orders-log", default=str(ORDERS))
     ap.add_argument("--no-fills", action="store_true")
+    ap.add_argument("--forward-looks", default=str(FORWARD_LOOKS))
     a = ap.parse_args(argv)
-    doc = run(Path(a.shadow_dir), Path(a.nhl_dir), Path(a.out), Path(a.look_dir), Path(a.orders_log), a.no_fills)
+    doc = run(Path(a.shadow_dir), Path(a.nhl_dir), Path(a.out), Path(a.look_dir), Path(a.orders_log), a.no_fills, forward_looks=Path(a.forward_looks))
     print(json.dumps(brief(doc, Path(a.out)), indent=1, sort_keys=True, default=str))
     return 0
 
