@@ -101,6 +101,8 @@ new rule replaces or merges with an old one.
     it finds or writes the reason in the wave's Pushback line; the operator hears only about decisions that are his. Building the arms
     he has envisioned is never "ahead of proof": the architecture has to be right for proof to be found (operator 11-30 22:15 PT). The
     check is that each new arm is wired so its evidence can be pooled and judged.
+    **Measures (W88):** for every number the wave reports as profit or edge, the pre-flight asks whether it is conditioned on how the bet
+    is made (arm, market, band, price, size, placement, fees, spread); until W145.1's banded regression exists, such numbers are interim.
     **Cadence (operator 12-04, SW-10 chat: "you'll draft and audit the next wave when I say - not before the current wave finishes"):**
     the next wave is drafted only when the operator asks, after the current wave has finished, and the auditor runs before it is sent.
     The auditor checks strategy (PART A) and tactics (PART B) every wave. Doctrine-file updates get the same audit before they are pushed.
