@@ -282,7 +282,7 @@ def main(argv: Optional[list] = None) -> int:
     from prediction_market_bot.decision_trees.evidence import profit_bands as _pb   # W145.1: a result file read, not a run
     try:   # W147.1: the frozen props map; a missing file leaves props layers 4-5 uncredited rather than failing the read
         with open(PROPS_MAP) as fh:
-            props_map_doc = json.load(fh)
+            props_map_doc = json.load(fh)  # ledger-read-ok: frozen leaf map committed to git, changes only through a PR
     except (OSError, ValueError):
         props_map_doc = None
     out = build(rows, fills_for, note, a.log, now, ledger, props_rows, _pb.load(str(PROFIT_BANDS_RESULT)), props_map_doc,
