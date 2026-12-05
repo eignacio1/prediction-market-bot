@@ -14,6 +14,35 @@ from __future__ import annotations
 from typing import Any
 
 
+SETTLE_SOURCES = ("finals", "kalshi_result")
+
+
+def settle_source_of(row: dict, sport: str = "") -> str:
+    """W146.5: where a settled row's y came from. A row written before the field existed has no stamp: NHL always settled
+    from Kalshi's result, every other sport from a final score."""
+    s = row.get("settle_source")
+    if s:
+        return s
+    return "kalshi_result" if sport.upper() == "NHL" else "finals"
+
+
+def settled_row_violations(row: dict, sport: str = "") -> list[str]:
+    """W146.5 invariants for one settled row (alarm-only; returns reasons, empty = clean). NBA rows must carry p_clim and a
+    dated game_key; any stamped settle_source must be a known one; y must be 0 / 0.5 / 1."""
+    bad: list[str] = []
+    y = settled_y(row)
+    if y is None or y not in (0.0, 0.5, 1.0):
+        bad.append(f"bad_y={y}")
+    if row.get("settle_source") and row["settle_source"] not in SETTLE_SOURCES:
+        bad.append(f"unknown_settle_source={row['settle_source']}")
+    if sport.upper() == "NBA":
+        if row.get("p_clim") is None:
+            bad.append("missing_p_clim")
+        if not row.get("game_key"):
+            bad.append("missing_game_key")
+    return bad
+
+
 def settled_y(row: dict) -> float | None:
     """Outcome of a settled row under either historical field name, or None if unsettled."""
     v = row.get("y")

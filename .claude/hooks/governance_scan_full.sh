@@ -785,6 +785,11 @@ echo ""
 echo "SILENT ARMS (W62.1 -- games in window with zero rows written; alarm-only):"
 PYTHONPATH="$PROJECT/src" python3 -m prediction_market_bot.pregame_shadow.silent_arms 2>&1 | tail -14 || true
 
+# W146.5: finals lag -- game markets more than a day past their end with NO settled row (a settle source that stalled with a fresh log).
+echo ""
+echo "FINALS LAG (W146.5 -- logged game markets past end+24h with no settled row; alarm-only):"
+PYTHONPATH="$PROJECT/src" python3 -m prediction_market_bot.pregame_shadow.finals_lag 2>&1 | tail -8 || true
+
 # --- Foundation-doc registry (W80.4 / GG-074): unregistered, missing, or stale LIVING docs; silent when clean; alarm-only ---
 python3 "$PROJECT/scripts/doc_registry.py" check 2>&1 | head -12 || true
 
