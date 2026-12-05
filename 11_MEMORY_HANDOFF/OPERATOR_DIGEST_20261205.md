@@ -46,3 +46,5 @@ We had a record of what kind of receiver each NFL wideout is (volume, mid-range,
 - Most armed leaves are MLB, which has no held-out games yet, so that part is "no power yet", not "no profit".
 - Not done: the code is not merged and the box read has not run. All tests pass; one CI gate fails only between 09:00 and 15:00 UTC because of a clock-dependent test in another block (logged as GG-2055). Re-run after 15:00Z and it should clear.
 - No real money touched; no arm, order or switch changed.
+
+**W146.6 (depth).** Our leaf labels mixed two opposite situations: "down" meant the favourite got stronger when the other side was favoured and weaker otherwise. I built and pre-registered a corrected version beside the old one. It switches nothing and touches no frozen map. Looking back at pre-11-12 data: your first earned leaf is unaffected (every row in it had the same favourite side), but about a fifth of all rows get a different label, and the lower-priced spread leaves do mix. No winners-vs-losers separation shown yet. Moneyline is almost, not exactly, unchanged (9 of 7,018 rows). Still zero real money at risk. Next: merge, then the box runs the forward counts.
