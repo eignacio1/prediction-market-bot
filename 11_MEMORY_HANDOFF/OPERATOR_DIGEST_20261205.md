@@ -31,3 +31,10 @@ The open-problem list went from 212 to 172. Every one closed has a written reaso
 
 ## W145.3 — NFL receiver mix, wired and logging-ready (still OFF)
 We had a record of what kind of receiver each NFL wideout is (volume, mid-range, deep, after-the-catch) with nothing using it. It now feeds a pre-registered test: each team's receiver mix against how soft or tough the opposing pass defence is, logged on team-total markets and on quarterback passing-yards lines. It only watches. It cannot move a bet, a size, or the passing-yards forecast, and the switch is off. There are too few NFL games to judge it for years on its own, so the verdict path is the pooled test. Nothing is on the live box yet. Decision for you: turn the switch on (plus the leaf-logging switch). Still zero real money at risk. Process note: I ran two forbidden git commands in my own scratch folder, nothing lost, logged as W90.
+
+## W145.1 — profit is now a range, backed by the bet's mechanics
+- Built what you asked on 12-04: "profitable" is now a banded claim. Loose = positive on at least 10 held-out games. Middle = loose plus the pooled model is 90% sure. Strict = a confidence interval clear of zero at 15+ games. Every cutoff was already on file; none picked by hand.
+- First read, on the Mac's data copy: zero cells in every band. The earlier "14 cells" was the old rule picking noise: it predicted +1.9 cents per bet and the held-out games paid -1.3 cents.
+- Most armed leaves are MLB, which has no held-out games yet, so that part is "no power yet", not "no profit".
+- Not done: the code is not merged and the box read has not run. All tests pass; one CI gate fails only between 09:00 and 15:00 UTC because of a clock-dependent test in another block (logged as GG-2055). Re-run after 15:00Z and it should clear.
+- No real money touched; no arm, order or switch changed.
