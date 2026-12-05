@@ -1603,3 +1603,4 @@
 | 2026-12-05T08:11:07Z | W145.3 | W145.3 DEPTH D5(b) NFL: PAM WR archetype split wired as logged split behind PM_NFL_PAM_WR_SPLITS (OFF); PURPOSE: D5(b) NFL applied, ASSET_REGISTRY consumer |
 | 2026-12-05T08:11:10Z | TBD | W145.5 markout collector memory peak cut. PURPOSE: PLUMBING (box memory floor >=250MB) |
 | 2026-12-05T08:12:19Z | B-142 | W145.2 EXECUTION E1/E3 PURPOSE: A/B reader by ab_arm + Look 3 cut so placement switch is clean after Look 2; moves E1/E3 readability |
+| 2026-12-05T08:25:54Z | GG-* | STANDING — gap burner bulk mode — FOR PLUMBING (OPEN gaps) — burn down the gap log |
