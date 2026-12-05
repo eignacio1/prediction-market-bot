@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 224 of 236 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 225 of 237 are auto and unreviewed.
 
-**Counts:** Core=170 (135 OPEN), MLB=20 (6 OPEN), NBA=31 (21 OPEN), NHL=15 (10 OPEN) — 236 live gaps.
+**Counts:** Core=171 (136 OPEN), MLB=20 (6 OPEN), NBA=31 (21 OPEN), NHL=15 (10 OPEN) — 237 live gaps.
 
-## Core (170)
+## Core (171)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -176,6 +176,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2054 — OPEN · HIGH _(auto)_: The Mac's root checkout sat on branch w120-2-candidate-arms, 1,105 commits behind main: two "vanished" blocks 
 - GG-2055 — OPEN · MEDIUM _(auto)_: CI "Enforce skip ceiling" fails every Test Suite run between 09:00 and 15:00 UTC: `test_w128_5_data_offload::t
 - GG-2056 — OPEN · LOW _(auto)_: nhl_inplay_shadow.py merges _last_state.json forever ({**prev_all, **new_state}) and never prunes (W146 audit)
+- GG-2057 — OPEN · MEDIUM _(auto)_: Every candidate map's logged arm can be a live filter-split override, not the map's own arm (found by the W146
 
 ## MLB (20)
 
