@@ -1596,3 +1596,4 @@
 | 2026-12-05T07:37:00Z | W144.3 | CLOSED — merge confirmed, HEAD (d7844a1) is ancestor of origin/main — placement A/B + rest lifetime fix built OFF; PR #711 merged; close-out on main |
 | 2026-12-05T07:37:29Z | W144.4 | CLOSED — merge confirmed, HEAD (52c74a9) is ancestor of origin/main — NBA-only multi-game combos logged behind PM_MULTIGAME_COMBO (OFF); PR #714 merged, cell flip pending first row |
 | 2026-12-05T07:38:58Z | W144.1 | CLOSED — merge confirmed, HEAD (ae9727d) is ancestor of origin/main — W144.1 NFL coverage/pressure candidate splits (nflcov_*, switch OFF, untested); PR #715 merged |
+| 2026-12-05T07:36:41Z | W144.2 | CLOSED — W144.2 PARTIAL: slate_gap_read reader merged (#712); 11-06..11-18 gap is the pre-router-log window (NBA 47/47, NFL 14/14, NHL 37/38); 11-19..12-03 box count not run (commit `2c3d8a8`) |

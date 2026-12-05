@@ -15,3 +15,6 @@
 - Nothing is switched and no real money is involved. The brief expects more fills but worse profit per fill.
 - Your call after Tuesday's Look 2 (12-08): approve the switch, with a start time. Request text is in the handoff.
 - Before any switch: wire the Look 3 exclusion and build the A/B reader (not done).
+# Operator Digest — 2026-12-05
+
+- W144.2 (auto): W144.2 PARTIAL: slate_gap_read reader merged (#712); 11-06..11-18 gap is the pre-router-log window (NBA 47/47, NFL 14/14, NHL 37/38); 11-19..12-03 box count not run
