@@ -6,38 +6,39 @@
 
 ## 🔥 GAP BURNER — standing block, always here (paste into its own terminal any time, alongside any wave)
 
-Target: OPEN gaps **214 (2026-12-05) → under 100** (operator 12-05 00:23 PT: "I want to get it to less than 100 eventually since we're in
-the midst of a large institutional build portion of the project"; earlier 11-17 21:17 PT: "250+ gaps is ridiculously high"). Inflow runs
-~2-3 a day from the waves, so the burner runs alongside every wave until the count is under 100.
+Target: OPEN gaps **212 (2026-12-05) → under 100** (operator 12-05 00:23 PT: "I want to get it to less than 100 eventually since we're in
+the midst of a large institutional build portion of the project"; 00:26 PT: "It needs direction"). Inflow is ~2-3 a day from the waves.
 It owns the status lines of existing gaps; wave blocks only append new ones. The window keeps this section at the top of the file.
 
 ```
-GAP BURNER - STANDING - BURN OPEN GOVERNANCE GAPS TOWARD UNDER 100 - MODEL: Sonnet
+GAP BURNER - STANDING - 212 OPEN -> UNDER 100, AT LEAST -60 THIS SESSION, FROM A PRE-BUCKETED PLAN - MODEL: Sonnet
+PURPOSE: PLUMBING, scored: OPEN gaps before -> after, every batch.
 
-FIRST: run `git fetch origin && git show origin/main:.claude/commands/gap-agent.md` and follow it (it binds this block: the never-list,
-the classes, the state files 03_DECISIONS/GG_BURNDOWN.md and GG_AGENT_STATE.md, the stop rule). Read it from origin/main; do not
-assume the local copy is current. Then read the newest 04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W*.md for which files the running wave
-owns - never edit those files.
-
-TARGET: OPEN gaps (`grep -cE "^\*\*Status:\*\* OPEN\b" 03_DECISIONS/GOVERNANCE_GAP_LOG.md`) down by 60 a session, toward under 100.
-Start with the 2 CRITICAL (GG-166, GG-170: MLB 2026 resolution; the season is over) and the 13 HIGH, then the 101 MEDIUM, then the 97 LOW.
-BULK MODE (operator 2026-11-17 21:47 PT: 2 a tick is far too slow). For this session these pace rules replace gap-agent.md's; its
-never-list still binds.
-1) Bucket ALL OPEN gaps in one scripted pass: for every gap, extract the files, scripts, PRs, tasks and GG ids it names, and check them
-   mechanically (exists, merged, an ancestor of box HEAD, duplicate). Write one table in GG_BURNDOWN.md: id, severity, age, class,
-   one-line evidence. Classes: A fixed + evidence / B duplicate / D premise gone (names something that no longer exists, superseded by
-   a later ADR or by the doctrine, or a one-season item the season has passed) / C small fix / L large / W owned by the running wave /
-   O watch.
-2) Close every A, B and D in batches of 20 per commit, each with its evidence line.
-3) Then class C: up to 10 per tick.
-4) L goes on the "Large (for waves)" list with a size; never start one.
-If you stall, report the count per class so the window can route the rest.
-
-COEXISTENCE: a wave runs alongside. You own the status lines of EXISTING gaps; blocks append new ones. `git pull --rebase` right before
-every push of the gap log; never rewrite another session's text; run scripts/lib/gg_id_uniqueness_check.py before pushing.
-
-Run as `/loop` ticks if the terminal has it; otherwise tick back to back. Stop per the stop rule. Report each tick: OPEN before -> after,
-closed by class, and the Large list.
+0. Session start per CLAUDE.md (own worktree, claim). Read from origin/main: .claude/commands/gap-agent.md (its never-list and classes
+   bind; its "about 15 per tick" pace does NOT: this block's pace replaces it), 03_DECISIONS/GG_BURN_PLAN_2026-12-05.md (the window's
+   pre-bucketed list of all 212), the NOW wave's file-owner list (a gap whose fix is in a file a block owns is class W: skip it).
+1. WORK THE PLAN IN ORDER, IN BATCHES OF 20 GAPS PER COMMIT. For each gap: open its entry, check the named files / scripts / PRs at
+   origin/main by script (exists? merged? renamed? an ancestor of box HEAD for anything that runs?), decide the class, write ONE
+   evidence line under its Status line, set the status. A bucket is a hint, never a verdict: "probably" closes nothing.
+   - Bucket 1 (text says fixed / superseded / duplicate, 21): verify the fix at HEAD -> RESOLVED (A), or name the surviving gap /
+     superseding ADR -> resolved by reference (B).
+   - Bucket 2 (names files gone from main, 8): find the rename first (git log --follow / grep). Gone with its premise -> D.
+   - Bucket 3 (MLB 2026, 41): the season ended 10-29. A defect in 2026 data or a 2026 run -> D ("season passed; 2026 rows are the
+     look-back corpus"). A defect in code that runs again in 2027 -> B, by reference to backlog B-187 (MLB 2027 readiness), adding the
+     GG id to B-187's list in ROLLING_BACKLOG.json. CRITICAL GG-166 / GG-170 first: confirm the 2026 resolution path's state, then A, B or D.
+   - Bucket 4 (superseded source or host, 18): ESPN / cdn.nba.com / nba_api / the old VPS / Polymarket. Superseded by SW-10 D1 and
+     DATA_SOURCES.toml (API-NBA, nflverse, vendored schedule, Kalshi result), ADR-0002 (Polymarket), the box -> B by reference, unless
+     the gap is about a consumer still reading the dead source (then it stays, with the consumer named).
+   - Bucket 5 (operator-shaped, 18): never decide. One line each with a recommendation in GG_BURNDOWN.md "Operator lines"; the window
+     routes them to Earl in one batch. Closing them is not this block's job.
+   - Bucket 6 (no hint, 106): CRITICAL / HIGH first, then oldest. A, B, D as above; C (<= 20 min safe fix, no wave-owned file, nothing on
+     the never-list) up to 10 this session; L (large) goes on "Large (for waves)" with a size, never started.
+2. PACE: one batch of 20 roughly every 30 minutes. Do not stop on a slow batch; skip a gap that needs more than 5 minutes of digging
+   (mark it "deferred: <why>") and move on. Do not stop before -60 unless every bucket is worked.
+3. EVERY COMMIT: `git pull --rebase` right before the push; scripts/lib/gg_id_uniqueness_check.py; header / status parity
+   (CLAUDE.md Step 3); scripts/generate_gap_arm_index.py; GG_BURNDOWN.md per-batch totals (OPEN before -> after, closed by class).
+   Never rewrite another session's text.
+4. HANDOFF: OPEN before -> after, closed by class and bucket, the Operator lines, the Large list, the deferred list, what you did NOT verify.
 END OF GAP BURNER
 ```
 

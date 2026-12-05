@@ -210,6 +210,13 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** desk gap (operator 12-05: "the backlog is our conceptual roadmap"); risk.py caps exposure per event, nothing models how singles move together
 - **source:** SW-10 desk-gap check 12-05
 
+### B-187 · MLB 2027 readiness: the MLB code defects carried from the gap log (GG ids listed here by the gap burner), fixed before the 2027 board (mlb_board by 2027-03-18)
+
+- order 85 · lane: flex · rank: plumbing
+- **measure:** MLB 2027 opening day clean
+- **why:** gap burner consolidates 2026 MLB gaps whose code runs again in 2027 (operator 12-05: gap log under 100)
+- **source:** SW-10 12-05
+
 ## PARKED — out of scope until the operator says otherwise
 
 ### B-001 · NBA engine v3 (EXP-044c): installed 11-04 03:30Z; log every game (5 of 11 missed on 11-04, OOM) and read its first week

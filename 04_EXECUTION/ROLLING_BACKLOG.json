@@ -1046,6 +1046,19 @@
       "why": "desk gap; B-140 sized cells once (DONE), nothing keeps it current",
       "source": "SW-10 desk-gap check 12-05",
       "order": 9
+    },
+    {
+      "id": "B-187",
+      "status": "LATER",
+      "lane": "flex",
+      "rank": "plumbing",
+      "wave": "",
+      "title": "MLB 2027 readiness: the MLB code defects carried from the gap log (GG ids listed here by the gap burner), fixed before the 2027 board (mlb_board by 2027-03-18)",
+      "measure": "MLB 2027 opening day clean",
+      "why": "gap burner consolidates 2026 MLB gaps whose code runs again in 2027 (operator 12-05: gap log under 100)",
+      "source": "SW-10 12-05",
+      "gg_ids": [],
+      "order": 85
     }
   ]
 }
