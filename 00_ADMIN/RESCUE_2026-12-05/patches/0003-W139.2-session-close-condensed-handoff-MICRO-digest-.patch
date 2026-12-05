@@ -1,0 +1,106 @@
+From bcb22e616a97b523025822f65459490c4cc68eab Mon Sep 17 00:00:00 2001
+From: Earl Ignacio <earlignacio1@gmail.com>
+Date: Thu, 3 Dec 2026 17:00:20 -0800
+Subject: [PATCH 3/5] W139.2 session close: condensed handoff + MICRO digest
+ line
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ 11_MEMORY_HANDOFF/OPERATOR_DIGEST_20261204.md |  3 +
+ .../SESSION_HANDOFF_20261203_W139_2.md        | 76 +++++++++----------
+ 2 files changed, 40 insertions(+), 39 deletions(-)
+ create mode 100644 11_MEMORY_HANDOFF/OPERATOR_DIGEST_20261204.md
+
+diff --git a/11_MEMORY_HANDOFF/OPERATOR_DIGEST_20261204.md b/11_MEMORY_HANDOFF/OPERATOR_DIGEST_20261204.md
+new file mode 100644
+index 0000000..425e953
+--- /dev/null
++++ b/11_MEMORY_HANDOFF/OPERATOR_DIGEST_20261204.md
+@@ -0,0 +1,3 @@
++# Operator Digest — 2026-12-04
++
++- W139.2 (auto): W139.2 answered GG-2022: export dropped held-out game counts on unscored leaves; fixed export, arms byte-identical, frozen map untouched.
+diff --git a/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203_W139_2.md b/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203_W139_2.md
+index 6d1815b..fb33c90 100644
+--- a/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203_W139_2.md
++++ b/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203_W139_2.md
+@@ -1,39 +1,37 @@
+-# W139.2 handoff — GG-2022 answered (D6 layer 5, export_leaf_map)
+-
+-**Purpose / measure:** DEPTH D6 layer 5. **Surface delta:** 0 (one script refactor, one test). Frozen `leaf_map.json` NOT touched or regenerated.
+-
+-## Answer
+-**Yes, the export drops held-out games results.json has.** `export_leaf_map.py` copied held-out fields only when the leaf carried
+-`test_mean/test_lo/test_hi/test_n_games`, which results.json writes only for scored leaves (non-thin, arm != NO_BET). Every NO_BET or thin leaf
+-has `test_games` (a count) in results.json that the export threw away: 146 of 365 leaves exported `test: None` while holding games.
+-Scored leaves are unaffected (0 changed).
+-
+-## Counts (results.json held-out games -> frozen export `test.test_n_games`)
+-- NBA_SPREAD T1: 3 leaves, 67 / 67 / 67 games (arm NO_BET, not thin, fit has FADE/RIDE/MODEL_FADE) -> export None on all
+-- NBA_TEAM_TOTAL T1: 67 / 66 / 66 -> None
+-- NHL_GAME_TOTAL T1: 11 leaves; the three `na` leaves hold 66 / 66 / 14 games -> None; the other 8 are thin with 0-6 games
+-- Moneyline T1 (fit `{}`, thin): NBA 30 / 25 / 12, NFL 13 / 11 / 4, NHL 52-game `na` leaf is NOT thin (fit has entries) -> None
+-
+-## Fix (export only)
+-`held_out(l)`: scored fields as before; if none and `test_games > 0`, carry `{"test_n_games": test_games}`. `build()` split out for testing.
+-Proof (tests/test_w139_2_export_held_out.py): every non-`test` field identical on all 365 leaves; no scored leaf's `test` changed;
+-`LeafMap.decide` (leaf_id, arm, side, reason, thin, known, fit, bh) identical old vs new on >5,000 fixed rows (7 mids x 4 moves x 3 model p x 365 leaves).
+-
+-## What-if D6 (file rules, new export vs frozen map; layer 5 only)
+-Cells gaining layer 5: NBA_SPREAD T1 (4->5 layers), NHL_GAME_TOTAL T1 (4->5), NBA_TEAM_TOTAL T1 (3->4, still lacks layer 3), NBA/NFL/NHL
+-moneyline T1 and NBA moneyline T2/T3 (+1 each, still far short). **Wired (all 7): 0 -> 0 on file rules**; the box D6 figure (4 of 117, `scripts/d6_read.py`) uses
+-box evidence and was not re-run here. The two one-layer-short cells (NBA_SPREAD T1, NHL_GAME_TOTAL T1) move to 5 of 7 on file rules, so they are not yet "one short" of 7
+-by this what-if; layers 6 and 7 still absent on file rules.
+-
+-## Caveat for the operator
+-Layer 5 reads "held-out net". For NO_BET and thin leaves the fix supplies a game COUNT, not a net. coverage.py's rule (>=10 games) would credit those,
+-including thin moneyline leaves with empty fit. That is a D6-definition question; I did not touch coverage.py.
+-
+-## v1 vs v2 brief (GG-2010)
+-v1 (frozen, LEAF-MAP-FWD collecting): arm chosen on one fit window, pre-registered forward test; leaf routes never change mid-test, so any evidence from now is clean. Changing it now, even only the `test` carry,
+-restarts or muddies that forward read; this fix is safe for routing (arms identical) but a regenerated file is a new artifact. v2 (pooled + sequential router): arms leaves only on earned evidence, which today arms none and
+-dates the first earned arm to 2027. Choice: stay on v1 until LEAF-MAP-FWD reads out and take this export fix with the next regeneration (cheap, no risk), or move to v2 now and accept an unarmed board until 2027. Recommendation: wait for v1's read, ship this carry with whatever map comes next.
+-
+-## Notes
+-- GG-2022 and GG-2010 text was not findable in `03_DECISIONS/` or the repo outside "Claude outputs/" drafts; the question was answered from the block text. Verify the gap entries exist before closing GG-2022.
+-- Not merged: working tree is on `w120-2-candidate-arms` with many unrelated modified files; merge to main left to the window.
++# Session Handoff — 2026-12-04T01:05Z (W139.2)
++
++<!-- session-meta
++task_id: W139.2
++tier: MICRO
++timestamp: 2026-12-04T01:05:00Z
++commit: a3ccec1
++one_line_summary: W139.2 answered GG-2022: export dropped held-out game counts on unscored leaves; fixed export, arms byte-identical, frozen map untouched.
++gg_touched: none
++adr_touched: none
++plan_deliverable_moved: no
++vision_pillar: DEPTH
++gap_measure: D6 layer 5
++gap_delta: what-if only, file rules: NBA_SPREAD T1 and NHL_GAME_TOTAL T1 4->5 layers; wired 0->0 (retro_route results.json vs frozen leaf_map.json @ a3ccec1). Box D6 not re-run.
++pattern_sweep: grep export_leaf_map / test_n_games / heldout in src scripts tests -> only coverage.py:241 and d6_trace_read.py read it; no arm path reads it. No other writers found.
++surface_delta: 0
++-->
++
++**Last commit:** `a3ccec1` on `w120-2-candidate-arms` — NOT merged, NOT pushed (shared tree, many unrelated dirty files).
++
++## Strategic Decisions This Session
++None — implementation-only session. (v1-vs-v2 map choice, GG-2010, remains the operator's.)
++
++## What changed
++- `12_EXPLORATORY/retro_route/export_leaf_map.py`: `held_out()` carries `{"test_n_games": test_games}` for leaves with games but no scored fields; `build()` split out.
++- `tests/test_w139_2_export_held_out.py` (4 tests): arms identical on >5,000 fixed rows; scored leaves unchanged.
++- Finding: 146 of 365 leaves exported `test: None` while holding games (NBA_SPREAD T1 67/67/67; NBA_TEAM_TOTAL T1 67/66/66; NHL_GAME_TOTAL T1 `na` leaves 66/66/14).
++- Caveat: layer 5 would be credited by a game count, not a net, incl. thin moneyline leaves. coverage.py untouched.
++- GG-2022 / GG-2010 entries not found in 03_DECISIONS; verify before closing.
++
++## v1 vs v2 (GG-2010)
++v1 frozen, LEAF-MAP-FWD still collecting; regenerating restarts the clean read. v2 arms no leaf, first earned arm dated 2027. Recommend: stay on v1 until its read, ship this carry with the next regeneration.
++
++## One thing pending
++Operator: v1-or-wait on GG-2010. Window: merge a3ccec1 from a clean worktree; run box `d6_read.py`.
++
++**Resume:** `git show a3ccec1 --stat && cat 11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203_W139_2.md`
+-- 
+2.34.1
+

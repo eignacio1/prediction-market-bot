@@ -1,0 +1,130 @@
+From 1406f0e1aa6560fd84777a2ea83b46869c496a0e Mon Sep 17 00:00:00 2001
+From: Earl Ignacio <earlignacio1@gmail.com>
+Date: Fri, 4 Dec 2026 09:13:38 -0800
+Subject: [PATCH 5/5] =?UTF-8?q?Session=20close:=20W142.5=20=E2=80=94=20han?=
+ =?UTF-8?q?doff,=20digest,=20decision=20log,=20claim=20row?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ 03_DECISIONS/DECISION_LOG/DECISION_LOG.md     |  2 +
+ 04_EXECUTION/.last_session_checkpoint         |  4 ++
+ 04_EXECUTION/SESSION_CLAIMS.md                |  3 +
+ 11_MEMORY_HANDOFF/OPERATOR_DIGEST_20261204.md |  2 +
+ .../SESSION_HANDOFF_20261204_W142_5.md        | 55 ++++++++++---------
+ 5 files changed, 40 insertions(+), 26 deletions(-)
+
+diff --git a/03_DECISIONS/DECISION_LOG/DECISION_LOG.md b/03_DECISIONS/DECISION_LOG/DECISION_LOG.md
+index e69cc18..ed8d588 100644
+--- a/03_DECISIONS/DECISION_LOG/DECISION_LOG.md
++++ b/03_DECISIONS/DECISION_LOG/DECISION_LOG.md
+@@ -3624,3 +3624,5 @@ fitted on spread-logged orders (30+ resolved per side), judged at 100 per arm an
+ | 2026-11-19 | W119.3 | FADE gets a pre-registered demo placement option, rest_inside (mid snapped toward own touch, 60 s cancel), assigned 50/50 by hash of the row id against a concurrent rest_touch control (EXP-W119.3, frozen 2026-11-19T01:08:53Z, judged n 100 orders and 20 games per option). "Mid when spread >= 2 ticks" was read as mid snapped toward own touch, which changes the old one-tick rule on wider spreads. Ride-board decisions.jsonl keeps 12 reader fields and logs a repeated NO_BET once an hour; order rows are never skipped. GG-1943 fixed in code via a cancel_rule guard. Demo only, Kelly 0. |
+ 
+ | 2026-11-19 | W119.4 | Retention compresses only targets whose every reader is provably .gz-safe: price_archive (>14d), depth, frozen_evidence_check_pre. PREGAME_SHADOW ledgers (29 readers plus live appenders) and idle MLB in-play logs stay HELD until a wave converts them; nothing is ever deleted. evidence_pull treats live append-only ledgers as verified when the Mac copy is an exact byte-prefix of the box file. Weekly launchd copy written but not loaded (operator yes required). |
++
++| 2026-12-04 | W142.5 | D6 layer 5 = a non-NO_BET leaf with held-out net per contract after fees > 0 (point estimate; lower bound shown), basis THEORETICAL from shadow rows until fills (H-EXEC-4 Look 2); games logged never passes (operator 12-04 08:39 PT, SW-10 D6). Frozen map 23 -> 17 cells. OPEN for operator: bar is point estimate vs lower bound > 0 (brief's "23 -> 0" implies lower bound). |
+diff --git a/04_EXECUTION/.last_session_checkpoint b/04_EXECUTION/.last_session_checkpoint
+index 7fb110e..ed027dc 100644
+--- a/04_EXECUTION/.last_session_checkpoint
++++ b/04_EXECUTION/.last_session_checkpoint
+@@ -432,3 +432,7 @@ f4266f6	2026-11-18T06:13:28Z	b-088
+ d2f9525	2026-11-19T04:45:32Z	w119.2
+ 30e6acb	2026-11-19T04:44:48Z	w119.3
+ 35920a5	2026-11-19T04:55:06Z	w119.4
++0a3d7d1	2026-11-19T05:16:59Z	w120.4
++21d0262	2026-12-03T01:06:11Z	w137.2
++a3ccec1	2026-12-04T01:00:14Z	w139.2
++7f98144	2026-12-04T17:13:18Z	w142.5
+diff --git a/04_EXECUTION/SESSION_CLAIMS.md b/04_EXECUTION/SESSION_CLAIMS.md
+index 6355ac7..d85b2c0 100644
+--- a/04_EXECUTION/SESSION_CLAIMS.md
++++ b/04_EXECUTION/SESSION_CLAIMS.md
+@@ -1331,3 +1331,6 @@
+ | 2026-11-19T05:00:04Z | W119.1 | CLOSED — merge confirmed, HEAD (9eed293) is ancestor of origin/main — NHL store on box, goalie+special-teams splits, NHL router v2 (all no bet), D6 NHL 6->6; PR #530 merged ea75451 |
+ | 2026-11-19T05:16:56Z | W120.4 | CLOSED — W120.4: Strategy/Architecture overviews rewritten to DOCTRINE; PRs 477/458 closed; dashboard wording + CLAUDE.md fixed. (commit `0a3d7d1`) |
+ | 2026-11-24T05:54:42Z | W125.1 | CLOSED — merge confirmed, HEAD (30a48ca) is ancestor of origin/main — placement fill model read, rules switch OFF, GG-2008 registered |
++| 2026-12-03T01:06:10Z | W137.2 | MERGED: NO — branch `w120-2-candidate-arms` awaiting merge — W137.2: d6_read now reads NBA props engine rows (EXP047), layer 1 for 9 props cells; no model/order change; uncommitted. (commit `21d0262`) |
++| 2026-12-04T01:00:12Z | W139.2 | MERGED: NO — branch `w120-2-candidate-arms` awaiting merge — W139.2 answered GG-2022: export dropped held-out game counts on unscored leaves; fixed export, arms byte-identical, frozen map untouched. (commit `a3ccec1`) |
++| 2026-12-04T17:13:17Z | W142.5 | MERGED: NO — branch `w120-2-candidate-arms` awaiting merge — W142.5: D6 layer 5 now counts held-out net per arm after costs (theoretical), never games logged; 23 -> 17 cells on frozen map. (commit `7f98144`) |
+diff --git a/11_MEMORY_HANDOFF/OPERATOR_DIGEST_20261204.md b/11_MEMORY_HANDOFF/OPERATOR_DIGEST_20261204.md
+index 425e953..122e00c 100644
+--- a/11_MEMORY_HANDOFF/OPERATOR_DIGEST_20261204.md
++++ b/11_MEMORY_HANDOFF/OPERATOR_DIGEST_20261204.md
+@@ -1,3 +1,5 @@
+ # Operator Digest — 2026-12-04
+ 
+ - W139.2 (auto): W139.2 answered GG-2022: export dropped held-out game counts on unscored leaves; fixed export, arms byte-identical, frozen map untouched.
++
++**W142.5 — honest D6 count.** The "fully wired" count used to treat a cell as proven once it had enough games logged. It now needs a leaf that actually makes money after fees in held-out data (on paper, since we're shadow logging). On the frozen map that takes 23 cells down to 17, and most of those 17 still have a range that includes zero. Decision for you: should the bar be "makes money on the average" (17) or "clearly makes money even at the low end" (0)? No real money moved.
+diff --git a/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W142_5.md b/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W142_5.md
+index 2a462d1..e043c9c 100644
+--- a/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W142_5.md
++++ b/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W142_5.md
+@@ -1,32 +1,35 @@
+-# W142.5 handoff — D6 layer 5 counts measured net, not games (PROOF / honest D6)
++# Session Handoff — 2026-12-04T17:15Z (W142.5)
+ 
+-**Rule (coverage.layer5_net, d6_layers):** layer 5 is present when the cell has at least one non-NO_BET leaf with MIN_HELD_GAMES (10) or more held-out
+-games whose held-out `test_mean` (net per contract after the exact taker fee, point estimate) is > 0; `best_lo` (90% game-clustered lower
+-bound) is carried beside it. Three counts per cell and per sport: `games_logged` (the old rule, reported, never passes), `scored`, `profitable`.
+-Basis label `theoretical` (frozen leaf map, held-out shadow rows). Fills basis: none, no per-leaf fill net is published before H-EXEC-4 Look 2 (12-08).
+-LEAF-MAP-FWD forward rows are NOT counted anywhere (its PREREG forbids a read before 15 forward games per leaf; no leaf has been judged).
++<!-- session-meta
++task_id: W142.5
++tier: STANDARD
++timestamp: 2026-12-04T17:15:00Z
++commit: 7f98144
++one_line_summary: W142.5: D6 layer 5 now counts held-out net per arm after costs (theoretical), never games logged; 23 -> 17 cells on frozen map.
++gg_touched: none
++adr_touched: none
++plan_deliverable_moved: no
++vision_pillar: PROOF
++gap_measure: D6 (honest layer-5 count)
++gap_delta: layer-5 cells 23 (games) -> 17 (profitable point estimate), scored 23 (coverage.d6_summary on leaf_map.json @ 7f98144); box wired count not read
++pattern_sweep: grep d6_layers/d6_summary in src scripts tests -> d6_trace_read.py, web_dashboard.py consume cells unchanged (tests pass); n/a defect
++surface_delta: 0
++-->
+ 
+-**Before / after (frozen leaf map, this checkout):** layer-5 cells 23 (games) -> 17 (profitable point estimate); scored 23.
+-By sport (games / scored / profitable): NBA 7/7/5 · NFL 9/9/5 · NHL 7/7/7 · MLB 0. Best lower bounds are mostly below 0 (intervals span 0).
+-Profitable cells: NBA game total T2/T3, spread T2/T3, team total T3; NFL game total T2, spread T2/T3, team total T2/T3; NHL game total T2/T3,
+-moneyline T2/T3, puck line T1/T2/T3.
+-**Expected box count:** wired can only fall or stay. Of the NBA cells wired on the box, only those in the five NBA cells above keep layer 5.
+-I could not compute the exact box number (no box logs here); the window reads `d6_read.py` after deploy. New output fields: `d6.layer5_cells`,
+-`d6.layer5_basis`, `layer5_rule`, `layer5_by_cell`, and per-sport `l5_games / l5_scored / l5_profitable`.
++**Trigger:** operator-initiated /session-end. **Last commit:** `7f98144` on `w120-2-candidate-arms` (not merged).
+ 
+-**Discrepancy to check:** the brief says "23 -> 0 by net" (W140.3 / W141.2). On the frozen map by point estimate I get 17, not 0. 0 is what you get
+-if the bar is a lower bound > 0. I followed the block's rule (point estimate > 0, lower bound shown). If the operator means lower bound > 0, it is
+-a one-line change in `layer5_net` (`test_lo > 0`).
++## Strategic Decisions This Session
++| Decision | Note |
++|---|---|
++| Layer 5 = non-NO_BET leaf, held-out net after fees > 0 (point estimate), lower bound shown; basis THEORETICAL | per operator 12-04 08:39 PT (already in SW-10 D6); point-estimate vs lower-bound bar is OPEN |
+ 
+-**Distance table D6 row** now shows wired count, layer-5 basis, profitable/scored/games counts and the leaf-map date.
++## What changed
++- `coverage.layer5_net`, `d6_layers`/`d6_summary` (l5 games/scored/profitable), `d6_read.py` output fields, distance-table D6 row, tests.
++- Frozen map: games 23, scored 23, profitable 17 (NBA 5, NFL 5, NHL 7). Brief said "23 -> 0 by net"; that is the lower-bound reading.
++- CLAUDE.md pillar-table note text is for the window (see commit message / D6 row wording: "layer 5 = measured held-out net, THEORETICAL until fills, games never pass, 2026-12-04").
+ 
+-**Text for CLAUDE.md pillar table (window's job), D6 cell:** "D6 layer 5 counts measured held-out net per arm after costs (point estimate > 0), basis
+-THEORETICAL from shadow rows until fills replace it (H-EXEC-4 Look 2, 12-08); games logged never passes. Changed 2026-12-04 (W142.5, operator 12-04 08:39 PT)."
++## Not verified
++Box count (`d6_read.py` on box), W140.3/W141.2 handoffs and DOCTRINE §7 line absent here, `parse_box_d6` not in repo, `test_mean` cost completeness.
+ 
+-**Not verified / not done:** the W140.3 and W141.2 handoffs are not in this checkout (could not read their what-ifs); `parse_box_d6` does not exist in
+-this repo (grep), so older-result parsing was not touched (the new fields are additive); DOCTRINE §7's new line is not in this checkout's file;
+-`d6_read.py` was not run against box logs; `d6_trace_read.py` and `web_dashboard.py` call d6_layers and inherit the new rule (their tests pass) but
+-their displayed text was not edited; not merged: branch `w120-2-candidate-arms` carries other sessions' work, so merge is the window's call.
+-Whether `test_mean` costs are complete (fee only, no spread beyond the logged quote) is retro_route's definition; I did not re-audit it.
+-pattern_sweep: coverage.py, d6_read.py, distance_to_optimum.py, tests; d6_trace_read / web_dashboard consume cells and are unaffected.
+-surface_delta: none. vision_pillar: PROOF / D6 (honest count).
++**One thing pending:** operator/window: point estimate or lower bound > 0 for layer 5? Then merge `7f98144` (branch also carries W137.2/W139.2 work) and read d6 on the box.
++**Resume:** `git show 7f98144 --stat && cat 11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W142_5.md`
+-- 
+2.34.1
+

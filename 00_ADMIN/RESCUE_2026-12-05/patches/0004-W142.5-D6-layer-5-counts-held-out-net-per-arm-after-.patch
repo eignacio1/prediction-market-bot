@@ -1,0 +1,237 @@
+From 7f98144a27fddda950cda4a989d13e3102de13b5 Mon Sep 17 00:00:00 2001
+From: Earl Ignacio <earlignacio1@gmail.com>
+Date: Fri, 4 Dec 2026 09:09:36 -0800
+Subject: [PATCH 4/5] W142.5: D6 layer 5 counts held-out net per arm after
+ costs (theoretical until fills), never games logged
+
+Layer 5 = a non-NO_BET leaf with held-out net > 0; games_logged / scored / profitable reported per sport.
+Frozen map: 23 cells by games -> 17 by profitable point estimate. d6_read and the distance table say the basis.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ .../SESSION_HANDOFF_20261204_W142_5.md        | 32 ++++++++++++
+ scripts/d6_read.py                            |  4 ++
+ scripts/distance_to_optimum.py                |  5 +-
+ .../decision_trees/coverage.py                | 49 ++++++++++++++++---
+ tests/test_d6_layers.py                       | 34 ++++++++++++-
+ 5 files changed, 116 insertions(+), 8 deletions(-)
+ create mode 100644 11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W142_5.md
+
+diff --git a/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W142_5.md b/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W142_5.md
+new file mode 100644
+index 0000000..2a462d1
+--- /dev/null
++++ b/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W142_5.md
+@@ -0,0 +1,32 @@
++# W142.5 handoff — D6 layer 5 counts measured net, not games (PROOF / honest D6)
++
++**Rule (coverage.layer5_net, d6_layers):** layer 5 is present when the cell has at least one non-NO_BET leaf with MIN_HELD_GAMES (10) or more held-out
++games whose held-out `test_mean` (net per contract after the exact taker fee, point estimate) is > 0; `best_lo` (90% game-clustered lower
++bound) is carried beside it. Three counts per cell and per sport: `games_logged` (the old rule, reported, never passes), `scored`, `profitable`.
++Basis label `theoretical` (frozen leaf map, held-out shadow rows). Fills basis: none, no per-leaf fill net is published before H-EXEC-4 Look 2 (12-08).
++LEAF-MAP-FWD forward rows are NOT counted anywhere (its PREREG forbids a read before 15 forward games per leaf; no leaf has been judged).
++
++**Before / after (frozen leaf map, this checkout):** layer-5 cells 23 (games) -> 17 (profitable point estimate); scored 23.
++By sport (games / scored / profitable): NBA 7/7/5 · NFL 9/9/5 · NHL 7/7/7 · MLB 0. Best lower bounds are mostly below 0 (intervals span 0).
++Profitable cells: NBA game total T2/T3, spread T2/T3, team total T3; NFL game total T2, spread T2/T3, team total T2/T3; NHL game total T2/T3,
++moneyline T2/T3, puck line T1/T2/T3.
++**Expected box count:** wired can only fall or stay. Of the NBA cells wired on the box, only those in the five NBA cells above keep layer 5.
++I could not compute the exact box number (no box logs here); the window reads `d6_read.py` after deploy. New output fields: `d6.layer5_cells`,
++`d6.layer5_basis`, `layer5_rule`, `layer5_by_cell`, and per-sport `l5_games / l5_scored / l5_profitable`.
++
++**Discrepancy to check:** the brief says "23 -> 0 by net" (W140.3 / W141.2). On the frozen map by point estimate I get 17, not 0. 0 is what you get
++if the bar is a lower bound > 0. I followed the block's rule (point estimate > 0, lower bound shown). If the operator means lower bound > 0, it is
++a one-line change in `layer5_net` (`test_lo > 0`).
++
++**Distance table D6 row** now shows wired count, layer-5 basis, profitable/scored/games counts and the leaf-map date.
++
++**Text for CLAUDE.md pillar table (window's job), D6 cell:** "D6 layer 5 counts measured held-out net per arm after costs (point estimate > 0), basis
++THEORETICAL from shadow rows until fills replace it (H-EXEC-4 Look 2, 12-08); games logged never passes. Changed 2026-12-04 (W142.5, operator 12-04 08:39 PT)."
++
++**Not verified / not done:** the W140.3 and W141.2 handoffs are not in this checkout (could not read their what-ifs); `parse_box_d6` does not exist in
++this repo (grep), so older-result parsing was not touched (the new fields are additive); DOCTRINE §7's new line is not in this checkout's file;
++`d6_read.py` was not run against box logs; `d6_trace_read.py` and `web_dashboard.py` call d6_layers and inherit the new rule (their tests pass) but
++their displayed text was not edited; not merged: branch `w120-2-candidate-arms` carries other sessions' work, so merge is the window's call.
++Whether `test_mean` costs are complete (fee only, no spread beyond the logged quote) is retro_route's definition; I did not re-audit it.
++pattern_sweep: coverage.py, d6_read.py, distance_to_optimum.py, tests; d6_trace_read / web_dashboard consume cells and are unaffected.
++surface_delta: none. vision_pillar: PROOF / D6 (honest count).
+diff --git a/scripts/d6_read.py b/scripts/d6_read.py
+index 202ac03..cba3f5f 100644
+--- a/scripts/d6_read.py
++++ b/scripts/d6_read.py
+@@ -75,6 +75,10 @@ def build(orders: list, fills_for, note: str, source: str, now: Optional[datetim
+     cells = coverage.d6_layers(orders=orders, fills_for=fills_for, box_evidence=ev)
+     s = coverage.d6_summary(cells)
+     s["layer_names"] = list(coverage.LAYER_NAMES)
++    # W142.5: layer 5 counts held-out NET per arm (theoretical until fills), three counts per sport; games logged never passes.
++    s["layer5_rule"] = ("profitable = a non-NO_BET leaf with held-out net per contract after fees > 0 (point estimate), basis "
++                        + coverage.L5_BASIS + " (frozen leaf map, shadow rows); games_logged is reported and never passes")
++    s["layer5_by_cell"] = {c["market_type"] + "|" + c["band"]: c["l5"] for c in cells if c["l5"]["games_logged"]}
+     return {"source": source, "read_utc": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+             "arm_order_rows": len(orders), "ledger_rows": None if ev is None else sum(d["rows"] for d in ev.values()),
+             "layer3_rule": "box rows: stump = splits tested and logged with verdicts (kept or not); l3_kept = a kept split on box rows"
+diff --git a/scripts/distance_to_optimum.py b/scripts/distance_to_optimum.py
+index 2230746..e80cca1 100644
+--- a/scripts/distance_to_optimum.py
++++ b/scripts/distance_to_optimum.py
+@@ -422,7 +422,10 @@ def d6(repo: Path) -> list[dict]:
+     except Exception as e:
+         return [m_na("D6", f"cannot compute ({type(e).__name__}: {e})", src)]
+     parts = [f"{s} {d['wired']}/{d['registered']} (layers 1-7: {'/'.join(map(str, d['per_layer']))})" for s, d in sorted(sm["by_sport"].items())]
+-    return [m_ok("D6", f"{sm['wired']} / {sm['registered']} cells wired · " + " · ".join(parts), src, _mtime(repo / "src/prediction_market_bot/decision_trees/leaf_map.json"))]
++    l5 = sm["layer5_cells"]
++    basis = (f" · layer 5 = held-out net per arm after costs, basis {sm['layer5_basis']} (shadow rows, not fills): cells with a profitable leaf "
++             f"{l5['profitable']} / scored {l5['scored']} / games-logged {l5['games']} (games never pass) · leaf map {_mtime(repo / 'src/prediction_market_bot/decision_trees/leaf_map.json')}")
++    return [m_ok("D6", f"{sm['wired']} / {sm['registered']} cells wired · " + " · ".join(parts) + basis, src, _mtime(repo / "src/prediction_market_bot/decision_trees/leaf_map.json"))]
+ 
+ 
+ # --------------------------------------------------------------------------- assemble/render
+diff --git a/src/prediction_market_bot/decision_trees/coverage.py b/src/prediction_market_bot/decision_trees/coverage.py
+index 6239797..3db14df 100644
+--- a/src/prediction_market_bot/decision_trees/coverage.py
++++ b/src/prediction_market_bot/decision_trees/coverage.py
+@@ -198,13 +198,42 @@ def stump_root(leaves: List[dict]) -> Optional[dict]:
+             "pooled_mean_net": {a: round(m, 5) for a, m in sorted(means.items())}, "rows": rows}
+ 
+ 
++L5_BASIS = "theoretical"  # W142.5: held-out net per arm from shadow rows; becomes "fills" only when per-leaf fill nets are published (H-EXEC-4 Look 2)
++
++
++def layer5_net(leaves: List[dict]) -> dict:
++    """W142.5 (operator 12-04 08:39 PT: "Always count by profit (theoretic at this point since we're shadow logging)").
++    Layer 5 of a cell is its leaves' held-out NET per arm after costs, never games logged.
++      games_logged: any leaf with MIN_HELD_GAMES+ held-out games (the pre-W142.5 rule; reported, NEVER passes).
++      scored: a non-NO_BET leaf with MIN_HELD_GAMES+ held-out games and a test_mean (net per contract after the exact taker fee).
++      profitable: scored and test_mean > 0 (point estimate); ``best_lo`` = the 90% game-clustered lower bound of the best profitable leaf.
++    Basis is THEORETICAL (frozen map, held-out shadow rows). LEAF-MAP-FWD's forward rows are the frozen map's own population and its
++    PREREG forbids reading them before 15 forward games per leaf, so no forward row is counted here until a leaf has been judged."""
++    games = scored = prof = 0
++    best_lo = None
++    for x in leaves:
++        t = x.get("test") or {}
++        if t.get("test_n_games", 0) < MIN_HELD_GAMES:
++            continue
++        games += 1
++        if x.get("arm") == "NO_BET" or t.get("test_mean") is None:
++            continue
++        scored += 1
++        if t["test_mean"] > 0:
++            prof += 1
++            lo = t.get("test_lo")
++            if lo is not None and (best_lo is None or lo > best_lo):
++                best_lo = lo
++    return {"games_logged": games, "scored": scored, "profitable": prof, "best_lo": best_lo, "basis": L5_BASIS}
++
++
+ def d6_layers(leaf_map_doc: Optional[dict] = None, rows: Optional[List[dict]] = None, splits_doc: Optional[dict] = None,
+               filter_sports: Optional[set] = None, orders=None, fills_for=None, box_evidence: Optional[dict] = None) -> List[dict]:
+     """W111.3 Part C -- D6: for every registered cell, which of the seven layers are present AND evidenced.
+     Evidence only, no credit for intent: layer 1 = the cell's leaves carry a logged model p (a MODEL_FADE fit entry);
+     2 = the cell has leaves split on market state; 3 = factor filters reach the router as per-row splits (W112.1: the sport's
+-    adapter has data AND the cell's series has a KEPT tested split, i.e. a split a tested leaf uses); 4 = at least one non-thin leaf routed to an arm, or (W119.2) the cell's tree is a stump whose root decides from the pooled family posterior (stump_root; ``l4_stump``); 5 = at least one leaf with
+-    10+ held-out games; 6 = the cell's arm-path rows carry a size_for decision for an arm other than NO_BET (order_evidence); 7 = the cell's current-epoch arm orders have fills
++    adapter has data AND the cell's series has a KEPT tested split, i.e. a split a tested leaf uses); 4 = at least one non-thin leaf routed to an arm, or (W119.2) the cell's tree is a stump whose root decides from the pooled family posterior (stump_root; ``l4_stump``); 5 = (W142.5) at least one non-NO_BET leaf
++    whose held-out net per arm after costs is > 0 (layer5_net: theoretical until fills replace it; games logged never passes); 6 = the cell's arm-path rows carry a size_for decision for an arm other than NO_BET (order_evidence); 7 = the cell's current-epoch arm orders have fills
+     measured, fill or no-fill (shadow rows are not fills). A cell is 'wired' only with all seven. When it applies: pre-game cells (T1-T3).
+     In-play bands score 0 layers by construction (router returns NO_BET).
+     W117.3: with ``box_evidence`` (ledger_evidence of the host's shadow rows) layer 1 is ALSO present when the cell's rows carry a logged
+@@ -232,19 +261,20 @@ def d6_layers(leaf_map_doc: Optional[dict] = None, rows: Optional[List[dict]] =
+         l3_file = bool(ls) and str(r["sport"]).lower() in fsports and any(
+             x["sport"].lower() == str(r["sport"]).lower() and x["series"] in (None, r.get("family")) for x in kept)
+         arm_leaf = any(not x["thin"] and x["arm"] != "NO_BET" for x in ls)
++        l5 = layer5_net(ls)
+         stump = None if arm_leaf else stump_root(ls)   # W119.2: no arm leaf -> the cell's tree is a stump (root decides)
+         have = [
+             any("MODEL_FADE" in x.get("fit", {}) for x in ls) or bool(ev.get("p")),
+             bool(ls),
+             bool(ev.get("tested")) if box_evidence is not None else l3_file,
+             arm_leaf or stump is not None,
+-            any((x.get("test") or {}).get("test_n_games", 0) >= MIN_HELD_GAMES for x in ls),
++            l5["profitable"] > 0,
+             (r["market_type"], r["band"]) in l6_cells,
+             (r["market_type"], r["band"]) in l7_cells,
+         ]
+         out.append({"market_type": r["market_type"], "band": r["band"], "sport": r["sport"], "layers": have,
+                     "n_layers": sum(have), "wired": all(have),
+-                    "l4_stump": stump is not None, "stump_arm": stump["arm"] if stump else None,
++                    "l5": l5, "l4_stump": stump is not None, "stump_arm": stump["arm"] if stump else None,
+                     "l3_kept": bool(ev.get("kept")) if box_evidence is not None else l3_file})
+     return out
+ 
+@@ -262,15 +292,22 @@ def d6_summary(cells: List[dict]) -> dict:
+     """Per sport: cells wired end to end / registered, and cells per layer. The number scripts/distance_to_optimum reads."""
+     sports: Dict[str, dict] = {}
+     for c in cells:
+-        d = sports.setdefault(c["sport"], {"registered": 0, "wired": 0, "per_layer": [0] * 7, "l3_stump": 0, "l3_kept": 0, "l4_stump": 0})
++        d = sports.setdefault(c["sport"], {"registered": 0, "wired": 0, "per_layer": [0] * 7, "l3_stump": 0, "l3_kept": 0, "l4_stump": 0,
++                                                    "l5_games": 0, "l5_scored": 0, "l5_profitable": 0})
+         d["registered"] += 1
+         d["l3_stump"] += bool(c["layers"][2])
+         d["l3_kept"] += bool(c.get("l3_kept"))
+         d["l4_stump"] += bool(c.get("l4_stump"))
+         d["wired"] += c["wired"]
++        l5 = c.get("l5") or {}
++        d["l5_games"] += bool(l5.get("games_logged"))
++        d["l5_scored"] += bool(l5.get("scored"))
++        d["l5_profitable"] += bool(l5.get("profitable"))
+         for i, h in enumerate(c["layers"]):
+             d["per_layer"][i] += h
+-    return {"wired": sum(d["wired"] for d in sports.values()), "registered": len(cells), "by_sport": sports}
++    return {"wired": sum(d["wired"] for d in sports.values()), "registered": len(cells), "by_sport": sports,
++            "layer5_basis": L5_BASIS,
++            "layer5_cells": {k: sum(d["l5_" + k] for d in sports.values()) for k in ("games", "scored", "profitable")}}
+ 
+ 
+ if __name__ == "__main__":  # pragma: no cover
+diff --git a/tests/test_d6_layers.py b/tests/test_d6_layers.py
+index b5dbbda..3376e57 100644
+--- a/tests/test_d6_layers.py
++++ b/tests/test_d6_layers.py
+@@ -2,7 +2,7 @@ from prediction_market_bot.decision_trees import coverage
+ 
+ 
+ def _doc():
+-    full = {"arm": "RIDE", "thin": False, "fit": {"RIDE": [0.1, 80], "MODEL_FADE": [0.0, 80]}, "test": {"test_n_games": 12}}
++    full = {"arm": "RIDE", "thin": False, "fit": {"RIDE": [0.1, 80], "MODEL_FADE": [0.0, 80]}, "test": {"test_n_games": 12, "test_mean": 0.03, "test_lo": -0.01, "test_hi": 0.07}}
+     thin = {"arm": "NO_BET", "thin": True, "fit": {}, "test": None}
+     return {"leaves": {"NBA|NBA_SPREAD|T1|2|na": full, "NBA|NBA_TOTAL|T1|2|na": thin}}
+ 
+@@ -28,3 +28,35 @@ def test_summary_counts_per_layer_and_wired_requires_all_seven(monkeypatch):
+ def test_real_registry_reports_a_number():
+     s = coverage.d6_summary(coverage.d6_layers())
+     assert s["registered"] > 0 and s["wired"] == 0
++
++
++# --- W142.5: layer 5 = held-out NET per arm after costs (theoretical until fills), never games logged ---
++def _leaf(arm, n, mean=None, lo=None):
++    t = {"test_n_games": n}
++    if mean is not None:
++        t.update(test_mean=mean, test_lo=lo, test_hi=(lo or 0) + 0.1)
++    return {"arm": arm, "thin": False, "fit": {}, "test": t}
++
++
++def test_layer5_games_logged_never_passes_net_does():
++    doc = {"leaves": {
++        "NBA|NBA_SPREAD|T1|2|na": _leaf("RIDE", 40, -0.02, -0.08),        # many games, loses after costs -> NOT layer 5
++        "NBA|NBA_TOTAL|T1|2|na": _leaf("FADE", 12, 0.04, -0.01),          # profitable point estimate, interval spans 0 -> layer 5
++        "NBA|NBA_ML|T1|2|na": _leaf("NO_BET", 30),                        # NO_BET leaf with games -> reported, never passes
++        "NBA|NBA_TEAM_TOTAL|T1|2|na": _leaf("RIDE", 9, 0.5, 0.4),         # below judged n -> not scored
++    }}
++    rows = [{"market_type": m, "band": "T1", "sport": "NBA"} for m in ("NBA_SPREAD", "NBA_TOTAL", "NBA_ML", "NBA_TEAM_TOTAL")]
++    cs = {c["market_type"]: c for c in coverage.d6_layers(doc, rows)}
++    assert [cs[m]["layers"][4] for m in ("NBA_SPREAD", "NBA_TOTAL", "NBA_ML", "NBA_TEAM_TOTAL")] == [False, True, False, False]
++    assert cs["NBA_SPREAD"]["l5"] == {"games_logged": 1, "scored": 1, "profitable": 0, "best_lo": None, "basis": "theoretical"}
++    assert cs["NBA_TOTAL"]["l5"]["best_lo"] == -0.01 and cs["NBA_ML"]["l5"]["games_logged"] == 1 and cs["NBA_ML"]["l5"]["scored"] == 0
++    s = coverage.d6_summary(list(cs.values()))
++    assert s["layer5_cells"] == {"games": 3, "scored": 2, "profitable": 1} and s["layer5_basis"] == "theoretical"
++    assert s["by_sport"]["NBA"]["per_layer"][4] == 1
++
++
++def test_real_map_before_after_layer5():
++    cs = coverage.d6_layers()
++    s = coverage.d6_summary(cs)
++    assert sum(c["layers"][4] for c in cs) == s["layer5_cells"]["profitable"] <= s["layer5_cells"]["scored"] <= s["layer5_cells"]["games"]
++    assert s["layer5_cells"]["games"] == 23   # the old games rule's count on the frozen map; it no longer decides layer 5
+-- 
+2.34.1
+

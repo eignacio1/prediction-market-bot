@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""W80R.1: the box bridge -- a narrow, allowlisted way for a cloud session to run NAMED jobs on the box and read the
+result. Driven by .github/workflows/box_tasks.yml (GitHub Actions runners reach the box over ssh with VPS_SSH_KEY).
+
+A request is a file 04_EXECUTION/BOX_TASKS/requests/<UTC>_<name>.toml pushed to main, holding exactly:
+    task = "<name in TASKS>"
+    note = "<why, <= 200 chars>"          (optional)
+Nothing else in the request is read: no arguments, no paths, no shell. The command run is TASKS[task], verbatim, from
+this file as it stands on main. The output (stdout+stderr, redacted, bounded) is written to
+04_EXECUTION/BOX_TASKS/results/<same stem>.md and to the job summary.
+
+Subcommands (the workflow uses these; tests import the functions):
+  collect --before SHA --after SHA        list request files ADDED in that push range
+  dispatch --task NAME [--note TEXT]      write a request file for a workflow_dispatch run, print its path
+  run REQUEST --out RESULT [--key PATH]   validate, ssh, redact, write the result
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # pragma: no cover - py<3.11
+    import tomli as tomllib  # type: ignore
+
+ROOT = Path(__file__).resolve().parents[1]
+REQ_DIR = "04_EXECUTION/BOX_TASKS/requests"
+RES_DIR = "04_EXECUTION/BOX_TASKS/results"
+HOST = "root@157.230.91.33"
+BOX = "/opt/prediction-market-bot"
+TIMEOUT_S = 900
+MAX_OUT_BYTES = 60_000
+NOTE_MAX = 200
+NAME_RE = re.compile(r"^[a-z][a-z0-9_]{2,40}$")
+STEM_RE = re.compile(r"^[0-9]{8}T[0-9]{4,6}Z_[a-z0-9_]{3,60}$")
+
+PY = "PYTHONPATH=src:. venv/bin/python"
+# Fixed allowlist: task name -> exact command, run in /opt/prediction-market-bot. Read tasks change nothing.
+# capture_install refuses unless the SURFACE BUDGET reads GREEN (scripts/thin_capture_install.py, Hard Rule 14).
+TASKS: dict[str, str] = {
+    "budget_read": f"{PY} scripts/runtime_registry.py live --refresh; echo; tail -n 40 logs/health.log | grep '^===' | tail -1",
+    "silent_arms_read": f"{PY} -m prediction_market_bot.pregame_shadow.silent_arms",
+    "nfl_total_rows_read": f"{PY} scripts/nfl_total_rows_read.py",  # W99.2 Part C, read-only per-game rows
+    "nba_engine_coverage_read": f"{PY} scripts/nba_engine_coverage_read.py",  # W101.1 B-030, read-only per-arm per-night coverage
+    "blend_test_read": f"{PY} scripts/blend_test_read.py",  # W105.1 B-051, read-only, gated: counts only until a planned look
+    "nfl_total_agg_read": f"{PY} scripts/nfl_total_rows_read.py --agg",  # W100.2 Part B, read-only per-game aggregates (<60KB)
+    "arm_orders_read": f"{PY} scripts/arm_orders_read.py",  # W114.2 B-090, read-only: arm-order log counts + E1-E3 per arm, split by the GG-1771 epoch
+    "capacity_read": f"{PY} scripts/capacity_read.py",  # W121.3 B-097, read-only: fillable size per cell and arm from logged depth
+    "d6_read": f"{PY} scripts/d6_read.py",  # W114.2 B-090, read-only: D6 counted against the box's real logs
+    "d6_trace_read": f"{PY} scripts/d6_trace_read.py",  # W115.3 B-091, read-only: one game per sport through the seven layers
+    # SW-9 2026-11-18: the last healthcheck run's FAIL / WARN lines (read-only). A RED budget refused an approved install (Hard
+    # Rule 14) and no read task showed which check failed.
+    "health_read": "awk '/^=== VPS Health Check/{buf=\"\"} {buf=buf $0 \"\\n\"} END{printf \"%s\", buf}' logs/health.log | grep -E '^(=== |\\[FAIL\\]|\\[WARN\\])'",
+    # W117.3: run the healthcheck exactly as its cron line does (same env export, appends to logs/health.log), then print the run's lines.
+    # Not read-only in the strict sense: it appends one run to logs/health.log, which is what the cron does every day.
+    "health_rerun": "export $(grep -v '^#' .env | xargs); bash deploy/healthcheck.sh >> logs/health.log 2>&1; "
+                    "awk '/^=== VPS Health Check/{buf=\"\"} {buf=buf $0 \"\\n\"} END{printf \"%s\", buf}' logs/health.log | grep -E '^(=== |\\[FAIL\\]|\\[WARN\\])'",
+    "disk_read": f"{PY} scripts/disk_read.py",  # W118.4 B-102, read-only: df, 25 largest dirs, logs/ + exp_output/ sizes, journald, 7-day growth
+    "deploy_truth_read": "git log -1 --format='box HEAD %h %cI %s'; python3 scripts/ops/deploy_truth.py check",
+    "capture_install": f"{PY} scripts/thin_capture_install.py install",
+    "capture_readback": f"{PY} scripts/thin_capture_install.py readback",
+    "thin_depth_stats": f"{PY} 12_EXPLORATORY/thin_markets/depth_stats.py",
+    # W83.1: weekly NFL source-card capture (install is budget-gated; run = one-off backfill of this week's state)
+    "source_capture_install": f"{PY} scripts/source_capture_install.py install",
+    "source_capture_readback": f"{PY} scripts/source_capture_install.py readback",
+    "source_capture_run": f"{PY} scripts/source_capture_nfl.py --log logs/source_capture_cron.log",
+    "source_capture_uninstall": f"{PY} scripts/source_capture_install.py uninstall",
+    "capture_uninstall": f"{PY} scripts/thin_capture_install.py uninstall",
+    # W107.2 B-060: prepared news-lag burst capture. NOT RUN until the operator approves news_burst_capture_install by name.
+    "news_burst_capture_install": f"{PY} scripts/news_burst_capture_install.py install",
+    "news_burst_capture_readback": f"{PY} scripts/news_burst_capture_install.py readback",
+    "news_burst_capture_uninstall": f"{PY} scripts/news_burst_capture_install.py uninstall",
+    # W92.1: NBA/NHL price-archiver cron lines (install is budget-gated, backs up the crontab first)
+    "archive_cron_install": f"{PY} scripts/archive_cron_install.py install",
+    "archive_cron_readback": f"{PY} scripts/archive_cron_install.py readback",
+    "archive_cron_uninstall": f"{PY} scripts/archive_cron_install.py uninstall",
+    # W95.1: NBA engine (EXP-044 v1 + EXP-044b v2) refresh + runner cron lines (install is budget-gated)
+    "nba_engine_cron_install": f"{PY} scripts/nba_engine_cron_install.py install",
+    "nba_engine_cron_readback": f"{PY} scripts/nba_engine_cron_install.py readback",
+    "nba_engine_cron_uninstall": f"{PY} scripts/nba_engine_cron_install.py uninstall",
+    # W97.1: NBA engine v3 (EXP-044c) runner cron line (install is budget-gated)
+    "nba_engine_v3_cron_install": f"{PY} scripts/nba_engine_v3_cron_install.py install",
+    "nba_engine_v3_cron_readback": f"{PY} scripts/nba_engine_v3_cron_install.py readback",
+    "nba_engine_v3_cron_uninstall": f"{PY} scripts/nba_engine_v3_cron_install.py uninstall",
+    "nba_engine_catchup_install": f"{PY} scripts/nba_engine_catchup_install.py install",
+    "nba_engine_catchup_readback": f"{PY} scripts/nba_engine_catchup_install.py readback",
+    "nba_engine_catchup_uninstall": f"{PY} scripts/nba_engine_catchup_install.py uninstall",
+    # W98.3: picks-sheet builder cron line (B-026; install is budget-gated, backs up the crontab first)
+    "picks_sheet_cron_install": f"{PY} scripts/picks_sheet_cron_install.py install",
+    "picks_sheet_cron_readback": f"{PY} scripts/picks_sheet_cron_install.py readback",
+    "picks_sheet_cron_uninstall": f"{PY} scripts/picks_sheet_cron_install.py uninstall",
+    # W105.5 / B-054: ride/fade board cron line (decisions logged; orders OFF). Install is budget-gated, backs up the crontab first. NOT run without the operator's named approval.
+    "ride_board_install": f"{PY} scripts/ride_board_install.py install",
+    # W109.5: dashboard MemoryMax 128M -> 384M via systemd drop-in (cgroup hit its cap 5082x; /api/data build peaks ~260 MB). NOT run without the operator's named approval.
+    "dashboard_memmax_install": f"{PY} scripts/dashboard_memmax_install.py install",
+    # W109.3 / B-070 (EXP-047): NBA engine props SHADOW cron line (evaluate-and-log only). Budget-gated, backs up the crontab first. NOT run without the operator's named approval.
+    "nba_engine_props_shadow_install": f"{PY} scripts/nba_engine_props_shadow_install.py install",
+    "nba_engine_props_shadow_readback": f"{PY} scripts/nba_engine_props_shadow_install.py readback",
+    "nba_engine_props_shadow_uninstall": f"{PY} scripts/nba_engine_props_shadow_install.py uninstall",
+    # W116.3 / B-092 (GG-1953): NHL event store daily refresh cron line (fetch + streamed two-season compile). Budget-gated, backs up the crontab first. NOT run without the operator's named approval.
+    "disk_retention_dryrun": f"{PY} scripts/run_disk_retention.py --dry-run",   # W118.4 B-102, read-only: lists what retention would compress + bytes saved
+    "disk_retention_install": f"{PY} scripts/disk_retention_install.py install",
+    "disk_retention_readback": f"{PY} scripts/disk_retention_install.py readback",
+    "disk_retention_uninstall": f"{PY} scripts/disk_retention_install.py uninstall",
+    "nhl_event_store_install": f"{PY} scripts/nhl_event_store_install.py install",
+    "nhl_event_store_readback": f"{PY} scripts/nhl_event_store_install.py readback",
+    "nhl_event_store_uninstall": f"{PY} scripts/nhl_event_store_install.py uninstall",
+    # W118.3: ONE run of the already-approved refresh job now (same script, same flock as the cron line, appends the same log) so the store exists before 13:29Z. Writes exp_output/NHL_EVENTS/ only; no order, stake or kelly.
+    "nhl_event_store_refresh_once": f"( flock -n 9 || {{ echo LOCKED; exit 0; }}; BOT_ENV=paper PYTHONPATH=src:. nice -n 10 venv/bin/python scripts/run_nhl_event_store_refresh.py >> logs/nhl_event_store_refresh.log 2>&1; tail -n 3 logs/nhl_event_store_refresh.log ) 9>/tmp/nhl_event_store_refresh.lock",
+    # W98.3 / GG-1581: T3 runners get a per-runner flock + skip row (install backs up the crontab first); read-only memory probe
+    "t3_lock_stagger_install": f"{PY} scripts/t3_lock_stagger.py install",
+    "t3_lock_stagger_readback": f"{PY} scripts/t3_lock_stagger.py readback",
+    "t3_lock_stagger_uninstall": f"{PY} scripts/t3_lock_stagger.py uninstall",
+    # W99.3 / B-036: ONE batch (T3 lock -> NBA events refresh -> NBA engine v3 -> picks builder), one gate rule, stops at the first failed step
+    "install_batch_w99_install": f"{PY} scripts/install_batch_w99.py install",
+    "install_batch_w99_readback": f"{PY} scripts/install_batch_w99.py readback",
+    "install_batch_w99_uninstall": f"{PY} scripts/install_batch_w99.py uninstall",
+    # W109.6: re-arm the demo-fill forward test (moves deploy/demo_fill.override.env aside; refuses if the epoch-gated report still trips)
+    "demo_fill_rearm_check": f"{PY} scripts/demo_fill_rearm.py check",
+    "demo_fill_rearm": f"{PY} scripts/demo_fill_rearm.py apply",
+    "box_memory_read": f"{PY} scripts/box_memory_read.py --since '24 hours ago'",
+    # W101.3 / B-027: READ-ONLY. Fixed window 11-03 20:00Z -> now = pre-lock night (11-03 PT slate) + the lock install (11-05 02:11Z) + the first locked night.
+    "box_memory_read_w101": f"{PY} scripts/box_memory_read.py --since '2026-11-03 20:00'",
+    "picks_sheet_read": f"{PY} scripts/picks_sheet_read.py",
+    # W94.Q: read-only JSON for scripts/proof_calendar.py --input (engine cells + settle dates + archive game counts)
+    "proof_calendar_read": f"{PY} scripts/proof_calendar.py --emit",
+    "proof_calendar_aggregate": f"{PY} scripts/proof_calendar.py --aggregate",
+    # W98.2 Part A: READ-ONLY. Prints the released first-look verdicts from the latest saved calibration-engine JSON (no re-scoring).
+    "forward_entry_cost_read": f"{PY} 12_EXPLORATORY/forward_entry_cost/entry_cost.py --log logs/demo_fill_policy.jsonl --report",
+    "first_look_verdicts_read": f"{PY} scripts/first_look_verdicts_read.py --report",
+    "distance_read": (
+        f"{PY} scripts/distance_to_optimum.py; echo; echo '--- forward-test report (tail)'; "
+        "tail -n 60 logs/demo_fill_forward_report.log 2>&1"
+    ),
+    # W81.1: labelled forward-test read; writes to its own --out so the cron's report/cache are untouched
+    "forward_report_read": (
+        f"mkdir -p exp_output/FORWARD_TEST/w81_1 && {PY} scripts/demo_fill_forward_report.py "
+        "--out exp_output/FORWARD_TEST/w81_1/demo_fill_forward_report.json --no-act; echo; "
+        "python3 -c \"import json;r=json.load(open('exp_output/FORWARD_TEST/w81_1/demo_fill_forward_report.json'));"
+        "print(json.dumps({k:r.get(k) for k in ('test_start_utc','topup_utc','assignment_check','tripped')},indent=1));"
+        "[print(json.dumps(c)) for c in r['cells']]\""
+    ),
+    # W82.2: prints the JSON the report already wrote (the cron's, or a detached run's); never re-fetches fills
+    "markout_book_proof_read": f"{PY} scripts/markout_book_proof_read.py",  # W102.2 Part B: legacy markout rows are all shadow_order
+    "forward_verdict_read": (
+        f"{PY} scripts/demo_fill_forward_report.py --print-json exp_output/FORWARD_TEST/w82_2/demo_fill_forward_report.json"
+    ),
+    # 2026-10-21: DigitalOcean PHP RCE notice (CVE-2026-109618/-109619). Read-only inventory: is PHP on the box, what listens.
+    "php_inventory_read": (
+        "echo '--- php binaries'; (command -v php php-fpm php-cgi 2>/dev/null; ls /usr/bin/php* /usr/sbin/php* 2>/dev/null) || true; "
+        "echo '--- php packages'; (dpkg -l 2>/dev/null | grep -i -E '^ii +(php|libapache2-mod-php)' || echo 'no php packages'); "
+        "echo '--- php processes'; (pgrep -a -f 'php' | grep -v pgrep || echo 'none running'); "
+        "echo '--- web servers'; (dpkg -l 2>/dev/null | grep -E '^ii +(nginx|apache2|caddy|lighttpd) ' || echo 'no web server packages'); "
+        "echo '--- listening tcp'; ss -tlnp 2>/dev/null | awk 'NR==1 || /LISTEN/'; "
+        "echo '--- os'; grep PRETTY_NAME /etc/os-release"
+    ),
+    # 2026-10-21: the dashboards as the operator's tunnel sees them (status, bytes; the web section present on /visual).
+    # 2026-11-05 (window): READ-ONLY. Is /visual serving the compact picks panel (#428)? Counts new vs old panel markers.
+    "dashboard_visual_markers_read": (
+        "printf 'compact picks panel markers on /visual (0 = old panel still served): '; "
+        "curl -s --max-time 60 http://127.0.0.1:8050/visual | grep -o 'pk-tabs' | wc -l"
+    ),
+    # W108.5 (READ-ONLY, no redirection): why /visual does not follow main, and how close the unit sits to its memory cap.
+    "dashboard_visual_headline_read": (
+        "printf 'box HEAD: '; git log -1 --format='%h %cI'; printf '/visual headline: '; "
+        "curl -s --max-time 60 http://127.0.0.1:8050/visual | grep -o 'State of the system . [0-9-]* . Wave [0-9]*' | head -1; "
+        "printf '/visual footer build: '; curl -s --max-time 60 http://127.0.0.1:8050/visual | grep -o 'dash-build[^<]*' | head -1; "
+        "systemctl show pmbot-web-dashboard.service -p ActiveEnterTimestamp,NRestarts"
+    ),
+    "dashboard_build_peak_read": f"{PY} scripts/dashboard_build_peak.py",  # W108.5: peak RSS of one build per page, fresh subprocess each
+    "dashboard_journal_read": (
+        "journalctl -u pmbot-web-dashboard.service --since '-1 hour' --no-pager 2>&1 | tail -n 60; "
+        "echo '--- error-ish lines, last hour'; journalctl -u pmbot-web-dashboard.service --since '-1 hour' --no-pager 2>&1 "
+        "| grep -c -i -E 'error|traceback|memoryerror|oom|killed|slow build'"
+    ),
+    "dashboard_cgroup_read": (
+        "cg=/sys/fs/cgroup/system.slice/pmbot-web-dashboard.service; echo '--- memory.events'; cat $cg/memory.events; "
+        "echo '--- memory.peak'; cat $cg/memory.peak 2>&1; echo '--- memory.current / max'; cat $cg/memory.current $cg/memory.max; "
+        "echo '--- memory.stat (anon, file, slab)'; grep -E '^(anon|file|slab|shmem) ' $cg/memory.stat; "
+        "echo '--- cpu.stat'; cat $cg/cpu.stat; "
+        "echo '--- process RSS'; ps -o pid,rss,etime,cmd -C python3 | grep web_dashboard"
+    ),
+    "dashboard_pages_read": (
+        "for u in / /api/data /visual /project; do printf '%-10s ' \"$u\"; "
+        "curl -s -o /dev/null -w '%{http_code} %{size_download}B %{time_total}s' --max-time 60 \"http://127.0.0.1:8050$u\"; echo; done; "
+        "printf 'museweb sections on /visual: '; curl -s --max-time 60 http://127.0.0.1:8050/visual | grep -o 'id=.museweb.' | wc -l; "
+        "printf 'backlog sections on /visual: '; curl -s --max-time 60 http://127.0.0.1:8050/visual | grep -o 'id=.backlog.' | wc -l; "
+        "systemctl show pmbot-web-dashboard.service -p NRestarts,ActiveState,MemoryCurrent,MemoryMax"
+    ),
+    # W95.2: frozen-evidence reproduction on the box's full archive. Read-only on the archive and the repo; `frozen_settle_fetch`
+    # writes only its own derived settlement cache (frozen_evidence_check/_cache/settle, public unauthenticated Kalshi GETs, resumable).
+    "frozen_inventory_read": f"{PY} 12_EXPLORATORY/frozen_evidence_check/repro.py inventory --archive exp_output/PRICE_ARCHIVE",
+    "frozen_settle_fetch": (
+        f"{PY} 12_EXPLORATORY/frozen_evidence_check/repro.py fetch --archive exp_output/PRICE_ARCHIVE "
+        "--cache frozen_evidence_check/_cache/settle --budget 780"
+    ),
+    "frozen_settle_fetch_short": (  # same resumable cache; short budget because a >5 min bridge SSH session was reset by the peer twice
+        f"{PY} 12_EXPLORATORY/frozen_evidence_check/repro.py fetch --archive exp_output/PRICE_ARCHIVE "
+        "--cache frozen_evidence_check/_cache/settle --budget 200"
+    ),
+    "frozen_repro_full": (
+        f"{PY} 12_EXPLORATORY/frozen_evidence_check/repro.py run --archive exp_output/PRICE_ARCHIVE "
+        "--settle frozen_evidence_check/_cache/settle"
+    ),
+    "frozen_repro_window": (
+        f"{PY} 12_EXPLORATORY/frozen_evidence_check/repro.py run --archive exp_output/PRICE_ARCHIVE "
+        "--settle frozen_evidence_check/_cache/settle --until 2026-10-28"
+    ),
+    # W97.2 (GG-1520): the same reproduction in resumable units, each call inside the 900 s limit; re-request until remaining_units is 0.
+    "frozen_resume_step": f"{PY} 12_EXPLORATORY/frozen_evidence_check/resume.py step --budget 700",
+    "frozen_resume_combine": f"{PY} 12_EXPLORATORY/frozen_evidence_check/resume.py combine",
+    # W96.2: re-runs 93.4's three nfl_board_v2 scripts unchanged with safe_out redirected to a /tmp scratch dir; prints the JSONs.
+    "nfl_board_v2_regen_read": f"{PY} 12_EXPLORATORY/frozen_evidence_check/regen_nfl_board.py --archive exp_output/PRICE_ARCHIVE",
+    "nba_opening_preflight": (
+        "git log -1 --format='box HEAD %h %cI'; echo '--- ledgers'; "
+        "ls -l --time-style=+%FT%T exp_output/PREGAME_SHADOW/NBA_*.jsonl exp_output/PREGAME_SHADOW_PRESEASON/*.jsonl "
+        "exp_output/PREGAME_SHADOW_EXP040/*.jsonl 2>&1 | tail -n 60; "
+        f"echo '--- flip check (regular-season ledgers)'; {PY} scripts/w59_3_nba_flip_check.py --ledger-dir exp_output/PREGAME_SHADOW; "
+        f"echo '--- flip check (preseason ledgers)'; {PY} scripts/w59_3_nba_flip_check.py --ledger-dir exp_output/PREGAME_SHADOW_PRESEASON; "
+        "echo '--- nba cron lines'; crontab -l | grep -n -i nba; "
+        "echo '--- nba log tails'; for f in logs/nba_pregame_shadow_t1.log logs/nba_pregame_shadow_preseason.log "
+        "logs/nba_player_points_shadow_t1.log logs/nba_autoflip.log; do echo \"== $f\"; tail -n 4 \"$f\" 2>&1; done; "
+        "echo '--- CORRUPT_READ counts'; grep -c CORRUPT_READ logs/nba_*.log 2>/dev/null; "
+        f"echo '--- silent arms'; {PY} -m prediction_market_bot.pregame_shadow.silent_arms"
+    ),
+}
+
+_REDACT = [
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----", re.S), "[REDACTED PRIVATE KEY]"),
+    (re.compile(r"(?im)^(\s*(?:export\s+)?[A-Z0-9_]*(?:KEY|SECRET|TOKEN|PASSWORD|PASSWD|CREDENTIAL)[A-Z0-9_]*\s*[=:]\s*).+$"),
+     r"\1[REDACTED]"),
+    (re.compile(r"(?i)\b(bearer|authorization:?)\s+[A-Za-z0-9._\-+/=]{8,}"), r"\1 [REDACTED]"),
+    (re.compile(r"\b(?:ghp|gho|ghs|github_pat)_[A-Za-z0-9_]{20,}\b"), "[REDACTED TOKEN]"),
+    (re.compile(r"\bsk-[A-Za-z0-9_\-]{20,}\b"), "[REDACTED TOKEN]"),
+]
+
+
+class BadRequest(ValueError):
+    pass
+
+
+def redact(text: str) -> str:
+    for pat, rep in _REDACT:
+        text = pat.sub(rep, text)
+    return text
+
+
+def bound(text: str, limit: int = MAX_OUT_BYTES) -> str:
+    b = text.encode()
+    if len(b) <= limit:
+        return text
+    head, tail = b[: limit // 2].decode(errors="ignore"), b[-limit // 2:].decode(errors="ignore")
+    return f"{head}\n\n[... {len(b) - limit} bytes cut ...]\n\n{tail}"
+
+
+def parse_request(path: Path) -> tuple[str, str]:
+    """(task, note). Anything but the two allowed keys, an unknown task or a bad stem is refused."""
+    if not STEM_RE.match(path.stem) or path.suffix != ".toml":
+        raise BadRequest(f"request file name must be <UTC>_<name>.toml, got {path.name}")
+    try:
+        data = tomllib.loads(path.read_text())
+    except (tomllib.TOMLDecodeError, UnicodeDecodeError) as e:
+        raise BadRequest(f"not valid TOML: {e}") from e
+    extra = set(data) - {"task", "note"}
+    if extra:
+        raise BadRequest(f"only 'task' and 'note' are read; refusing extra keys {sorted(extra)}")
+    task, note = data.get("task"), data.get("note", "")
+    if not isinstance(task, str) or task not in TASKS:
+        raise BadRequest(f"task {task!r} is not in the allowlist {sorted(TASKS)}")
+    if not isinstance(note, str) or len(note) > NOTE_MAX or any(ord(c) < 32 for c in note):
+        raise BadRequest(f"note must be a single-line string <= {NOTE_MAX} chars")
+    return task, note
+
+
+def remote_command(task: str) -> str:
+    return f"cd {BOX} && timeout {TIMEOUT_S} bash -c {_sh_quote(TASKS[task])}"
+
+
+def _sh_quote(s: str) -> str:
+    return "'" + s.replace("'", "'\"'\"'") + "'"
+
+
+def ssh_run(task: str, key: str, runner=subprocess.run) -> tuple[int, str]:
+    # -n + stdin=DEVNULL: ssh must never read the caller's stdin (in a `while read` loop it swallowed the remaining
+    # request list, so a 3-request push ran only the first -- W80R.1 run 2).
+    cmd = ["ssh", "-n", "-i", key, "-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=15", "-o", "BatchMode=yes",
+           HOST, remote_command(task)]
+    try:
+        r = runner(cmd, capture_output=True, text=True, timeout=TIMEOUT_S + 60, stdin=subprocess.DEVNULL)
+        return r.returncode, (r.stdout or "") + (("\n[stderr]\n" + r.stderr) if r.stderr else "")
+    except subprocess.TimeoutExpired:
+        return 124, f"[bridge] timed out after {TIMEOUT_S + 60}s"
+
+
+def render(request: Path, task: str, note: str, rc: int, output: str, now: datetime | None = None) -> str:
+    now = now or datetime.now(timezone.utc)
+    body = bound(redact(output)).replace("```", "``​`")
+    return (f"# Box task `{task}` — {request.stem}\n\n"
+            f"- request: `{request.as_posix()}`\n- note: {note or '(none)'}\n"
+            f"- ran: {now:%Y-%m-%dT%H:%M:%SZ} on {HOST}:{BOX}\n- exit code: {rc}\n"
+            f"- command (allowlisted, scripts/box_tasks.py): `{TASKS.get(task, '?')[:300]}`\n\n"
+            f"```\n{body}\n```\n")
+
+
+def run(request: Path, out: Path, key: str, runner=subprocess.run) -> int:
+    try:
+        task, note = parse_request(request)
+    except BadRequest as e:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(f"# Box task REFUSED — {request.name}\n\n{e}\n\nNothing was run on the box.\n")
+        print(f"REFUSED {request.name}: {e}")
+        return 0
+    rc, output = ssh_run(task, key, runner)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render(request, task, note, rc, output))
+    print(f"ran {task} rc={rc} -> {out}")
+    return 0
+
+
+def collect(before: str, after: str, cwd: Path = ROOT) -> list[str]:
+    if not before or set(before) == {"0"}:
+        rng = [after]
+        args = ["git", "show", "--name-only", "--diff-filter=A", "--format=", after]
+    else:
+        rng = [f"{before}..{after}"]
+        args = ["git", "diff", "--name-only", "--diff-filter=A", *rng]
+    out = subprocess.run(args, cwd=cwd, capture_output=True, text=True, check=True).stdout
+    return sorted(p for p in out.split() if p.startswith(REQ_DIR + "/") and p.endswith(".toml"))
+
+
+def dispatch(task: str, note: str, cwd: Path = ROOT, now: datetime | None = None) -> Path:
+    if not NAME_RE.match(task or ""):
+        raise BadRequest(f"bad task name {task!r}")
+    now = now or datetime.now(timezone.utc)
+    p = cwd / REQ_DIR / f"{now:%Y%m%dT%H%M%SZ}_{task}.toml"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    note = (note or "")[:NOTE_MAX].replace('"', "'").replace("\\", "/")
+    note = "".join(c for c in note if ord(c) >= 32)
+    p.write_text(f'task = "{task}"\nnote = "{note}"\n')
+    return p
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("collect"); c.add_argument("--before", default=""); c.add_argument("--after", required=True)
+    d = sub.add_parser("dispatch"); d.add_argument("--task", required=True); d.add_argument("--note", default="")
+    r = sub.add_parser("run"); r.add_argument("request"); r.add_argument("--out", required=True)
+    r.add_argument("--key", default=str(Path.home() / ".ssh" / "id_ed25519_droplet"))
+    a = ap.parse_args(argv)
+    if a.cmd == "collect":
+        print("\n".join(collect(a.before, a.after)))
+        return 0
+    if a.cmd == "dispatch":
+        print(dispatch(a.task, a.note).relative_to(ROOT).as_posix())
+        return 0
+    return run(Path(a.request), Path(a.out), a.key)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

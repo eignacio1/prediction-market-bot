@@ -1,0 +1,188 @@
+From a3ccec189c691f499627bf15d3c5bfd4750ac389 Mon Sep 17 00:00:00 2001
+From: Earl Ignacio <earlignacio1@gmail.com>
+Date: Thu, 3 Dec 2026 16:49:17 -0800
+Subject: [PATCH 2/5] W139.2: export_leaf_map carries held-out game counts for
+ unscored leaves (GG-2022); routed arms byte-identical, frozen leaf_map.json
+ untouched
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ .../SESSION_HANDOFF_20261203_W139_2.md        | 39 +++++++++++
+ 12_EXPLORATORY/retro_route/export_leaf_map.py | 45 ++++++++-----
+ tests/test_w139_2_export_held_out.py          | 64 +++++++++++++++++++
+ 3 files changed, 133 insertions(+), 15 deletions(-)
+ create mode 100644 11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203_W139_2.md
+ create mode 100644 tests/test_w139_2_export_held_out.py
+
+diff --git a/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203_W139_2.md b/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203_W139_2.md
+new file mode 100644
+index 0000000..6d1815b
+--- /dev/null
++++ b/11_MEMORY_HANDOFF/SESSION_HANDOFF_20261203_W139_2.md
+@@ -0,0 +1,39 @@
++# W139.2 handoff — GG-2022 answered (D6 layer 5, export_leaf_map)
++
++**Purpose / measure:** DEPTH D6 layer 5. **Surface delta:** 0 (one script refactor, one test). Frozen `leaf_map.json` NOT touched or regenerated.
++
++## Answer
++**Yes, the export drops held-out games results.json has.** `export_leaf_map.py` copied held-out fields only when the leaf carried
++`test_mean/test_lo/test_hi/test_n_games`, which results.json writes only for scored leaves (non-thin, arm != NO_BET). Every NO_BET or thin leaf
++has `test_games` (a count) in results.json that the export threw away: 146 of 365 leaves exported `test: None` while holding games.
++Scored leaves are unaffected (0 changed).
++
++## Counts (results.json held-out games -> frozen export `test.test_n_games`)
++- NBA_SPREAD T1: 3 leaves, 67 / 67 / 67 games (arm NO_BET, not thin, fit has FADE/RIDE/MODEL_FADE) -> export None on all
++- NBA_TEAM_TOTAL T1: 67 / 66 / 66 -> None
++- NHL_GAME_TOTAL T1: 11 leaves; the three `na` leaves hold 66 / 66 / 14 games -> None; the other 8 are thin with 0-6 games
++- Moneyline T1 (fit `{}`, thin): NBA 30 / 25 / 12, NFL 13 / 11 / 4, NHL 52-game `na` leaf is NOT thin (fit has entries) -> None
++
++## Fix (export only)
++`held_out(l)`: scored fields as before; if none and `test_games > 0`, carry `{"test_n_games": test_games}`. `build()` split out for testing.
++Proof (tests/test_w139_2_export_held_out.py): every non-`test` field identical on all 365 leaves; no scored leaf's `test` changed;
++`LeafMap.decide` (leaf_id, arm, side, reason, thin, known, fit, bh) identical old vs new on >5,000 fixed rows (7 mids x 4 moves x 3 model p x 365 leaves).
++
++## What-if D6 (file rules, new export vs frozen map; layer 5 only)
++Cells gaining layer 5: NBA_SPREAD T1 (4->5 layers), NHL_GAME_TOTAL T1 (4->5), NBA_TEAM_TOTAL T1 (3->4, still lacks layer 3), NBA/NFL/NHL
++moneyline T1 and NBA moneyline T2/T3 (+1 each, still far short). **Wired (all 7): 0 -> 0 on file rules**; the box D6 figure (4 of 117, `scripts/d6_read.py`) uses
++box evidence and was not re-run here. The two one-layer-short cells (NBA_SPREAD T1, NHL_GAME_TOTAL T1) move to 5 of 7 on file rules, so they are not yet "one short" of 7
++by this what-if; layers 6 and 7 still absent on file rules.
++
++## Caveat for the operator
++Layer 5 reads "held-out net". For NO_BET and thin leaves the fix supplies a game COUNT, not a net. coverage.py's rule (>=10 games) would credit those,
++including thin moneyline leaves with empty fit. That is a D6-definition question; I did not touch coverage.py.
++
++## v1 vs v2 brief (GG-2010)
++v1 (frozen, LEAF-MAP-FWD collecting): arm chosen on one fit window, pre-registered forward test; leaf routes never change mid-test, so any evidence from now is clean. Changing it now, even only the `test` carry,
++restarts or muddies that forward read; this fix is safe for routing (arms identical) but a regenerated file is a new artifact. v2 (pooled + sequential router): arms leaves only on earned evidence, which today arms none and
++dates the first earned arm to 2027. Choice: stay on v1 until LEAF-MAP-FWD reads out and take this export fix with the next regeneration (cheap, no risk), or move to v2 now and accept an unarmed board until 2027. Recommendation: wait for v1's read, ship this carry with whatever map comes next.
++
++## Notes
++- GG-2022 and GG-2010 text was not findable in `03_DECISIONS/` or the repo outside "Claude outputs/" drafts; the question was answered from the block text. Verify the gap entries exist before closing GG-2022.
++- Not merged: working tree is on `w120-2-candidate-arms` with many unrelated modified files; merge to main left to the window.
+diff --git a/12_EXPLORATORY/retro_route/export_leaf_map.py b/12_EXPLORATORY/retro_route/export_leaf_map.py
+index 63046dd..fbd49ad 100644
+--- a/12_EXPLORATORY/retro_route/export_leaf_map.py
++++ b/12_EXPLORATORY/retro_route/export_leaf_map.py
+@@ -6,19 +6,34 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ from _fence import safe_out
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-SRC = sys.argv[1] if len(sys.argv) > 1 else f"{HERE}/results.json"
++SRC = sys.argv[1] if len(sys.argv) > 1 and sys.argv[0].endswith("export_leaf_map.py") else f"{HERE}/results.json"
+ OUT = f"{HERE}/leaf_map.json"  # fenced; copy to src/prediction_market_bot/decision_trees/leaf_map.json (a test asserts they match)
+-d = json.load(open(SRC))["route"]
+-leaves = {}
+-for l in d["leaves"]:
+-    k = "|".join(str(x) for x in l["leaf"])
+-    leaves[k] = {"arm": l["arm"], "thin": l["thin"], "fit_rows": l["fit_rows"], "fit_games": l["fit_games"],
+-                 "fit": {a: [round(m, 5), n] for a, (m, n) in l["fit"].items()},
+-                 "test": ({k2: l[k2] for k2 in ("test_mean", "test_lo", "test_hi", "test_n_games") if k2 in l} or None),
+-                 "bh": l["bh"]}
+-doc = {"source": "12_EXPLORATORY/retro_route/results.json (W110.5)", "key": "sport|market_type|band|favprice_bin|move_bin",
+-       "fit_games": d["fit_games"], "test_games": d["test_games"],
+-       "note": "arm chosen on the fit window only; test fields are the held-out status carried for the log",
+-       "leaves": leaves}
+-json.dump(doc, open(safe_out(os.path.normpath(OUT)), "w"), indent=0, sort_keys=True)
+-print(len(leaves), "leaves ->", os.path.normpath(OUT))
++
++
++def held_out(l):
++    """Held-out status for a leaf. Scored leaves carry their test_* fields exactly as before. W139.2 (GG-2022): a leaf with
++    held-out games but no scored fields (NO_BET / thin / unscored arm) used to export test=None, dropping the game count
++    results.json has; it now carries {"test_n_games": test_games}. Never read by the arm choice (fit fields only)."""
++    t = {k2: l[k2] for k2 in ("test_mean", "test_lo", "test_hi", "test_n_games") if k2 in l}
++    if not t and l.get("test_games", 0) > 0:
++        t = {"test_n_games": l["test_games"]}
++    return t or None
++
++
++def build(d):
++    leaves = {}
++    for l in d["leaves"]:
++        k = "|".join(str(x) for x in l["leaf"])
++        leaves[k] = {"arm": l["arm"], "thin": l["thin"], "fit_rows": l["fit_rows"], "fit_games": l["fit_games"],
++                     "fit": {a: [round(m, 5), n] for a, (m, n) in l["fit"].items()},
++                     "test": held_out(l), "bh": l["bh"]}
++    return {"source": "12_EXPLORATORY/retro_route/results.json (W110.5)", "key": "sport|market_type|band|favprice_bin|move_bin",
++            "fit_games": d["fit_games"], "test_games": d["test_games"],
++            "note": "arm chosen on the fit window only; test fields are the held-out status carried for the log",
++            "leaves": leaves}
++
++
++if __name__ == "__main__":
++    doc = build(json.load(open(SRC))["route"])
++    json.dump(doc, open(safe_out(os.path.normpath(OUT)), "w"), indent=0, sort_keys=True)
++    print(len(doc["leaves"]), "leaves ->", os.path.normpath(OUT))
+diff --git a/tests/test_w139_2_export_held_out.py b/tests/test_w139_2_export_held_out.py
+new file mode 100644
+index 0000000..27ee164
+--- /dev/null
++++ b/tests/test_w139_2_export_held_out.py
+@@ -0,0 +1,64 @@
++"""W139.2 (GG-2022): export_leaf_map carries held-out game counts results.json has; routing is byte-identical."""
++import importlib.util
++import json
++import os
++
++from prediction_market_bot.decision_trees import coverage as cov
++from prediction_market_bot.decision_trees import leaf_map as lm
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++RR = os.path.join(ROOT, "12_EXPLORATORY", "retro_route")
++
++
++def _export():
++    spec = importlib.util.spec_from_file_location("export_leaf_map_w139", os.path.join(RR, "export_leaf_map.py"))
++    m = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(m)
++    return m
++
++
++def _new_doc():
++    return _export().build(json.load(open(os.path.join(RR, "results.json")))["route"])
++
++
++def _frozen():
++    return json.load(open(os.path.join(ROOT, "src/prediction_market_bot/decision_trees/leaf_map.json")))
++
++
++def test_no_leaf_loses_held_out_games_it_has():
++    for l in json.load(open(os.path.join(RR, "results.json")))["route"]["leaves"]:
++        t = _export().held_out(l)
++        if l["test_games"] > 0:
++            assert t is not None and t["test_n_games"] > 0
++
++
++def test_scored_leaves_and_every_non_test_field_unchanged():
++    old, new = _frozen()["leaves"], _new_doc()["leaves"]
++    assert set(old) == set(new)
++    for k in old:
++        if old[k]["test"] is not None:
++            assert old[k]["test"] == new[k]["test"]
++        assert {a: b for a, b in old[k].items() if a != "test"} == {a: b for a, b in new[k].items() if a != "test"}
++
++
++def test_every_routed_arm_is_byte_identical_on_a_fixed_fixture():
++    old, new = lm.LeafMap(_frozen()), lm.LeafMap(_new_doc())
++    n = 0
++    for k in old.leaves:
++        sport, mt, band = k.split("|")[:3]
++        for mid in (0.12, 0.30, 0.45, 0.55, 0.65, 0.80, 0.92):
++            for prev in (None, mid, mid - 0.06, mid + 0.06):
++                r = lm.LeafMap.row_for(sport, mt, band, mid, prev, "KXNBATOTAL-26NOV12AAABBB-T220", mid - 0.01, mid + 0.01)
++                for p in (None, 0.2, 0.8):
++                    a, b = old.decide(r, p), new.decide(r, p)
++                    assert (a.leaf_id, a.arm, a.side, a.reason, a.thin, a.known, a.fit, a.bh) == \
++                           (b.leaf_id, b.arm, b.side, b.reason, b.thin, b.known, b.fit, b.bh)
++                    n += 1
++    assert n > 5000
++
++
++def test_what_if_d6_layer5_only_moves_the_cells_with_unscored_held_out_games():
++    a, b = cov.d6_layers(_frozen()), cov.d6_layers(_new_doc())
++    for x, y in zip(a, b):
++        assert x["layers"][:4] == y["layers"][:4] and x["layers"][5:] == y["layers"][5:]
++        assert not (x["layers"][4] and not y["layers"][4])
+-- 
+2.34.1
+
