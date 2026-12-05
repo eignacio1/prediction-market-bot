@@ -22,7 +22,7 @@ import json
 import re
 import sys
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
 
@@ -116,6 +116,141 @@ def breadth(repo: Path, cells_fams: Optional[tuple] = None) -> list[dict]:
         m_ok("B4", f"{len(pl)} · {len(ql)}", src, as_of,
              note=f"props families logging · parlay families logging (of {len(props)} props, {len(parl)} parlay registered)"),
     ]
+
+
+# --------------------------------------------------------------------------- B1, HONEST (W146.3)
+# The registry count above says "logging" for every SHADOW cell, including cells that have written nothing since their feed died (the
+# 8 NFL in-play cells since ESPN began 403ing the box, GG-2037) and the NFL FLOW cells, which are an identity copy of ARITH. B1H counts a
+# cell as WRITING only when its own ledger has a row inside the window that ends at "now" and starts GRACE_H before its sport's last game
+# start. It is computed where the ledgers are (the box, in distance_read); anywhere else it is "n/a", never 0 and never a guess.
+# Old B1 and B1H are both printed for one wave (W146.3), then the window decides which one stays.
+HONEST_GRACE_H = 36.0            # pre-game cells write up to ~24-48 h before a start; in-play cells write during it. One window for all.
+IDENTITY_COPY_BANDS = {"T4NFL-FLOW"}   # documented identity copy of ARITH (run_nfl_inplay_shadow.py: mode "flow_identity"); also detected from the row's own mode
+# (ledger directory under the repo, filename prefix). The file for a cell is EXACTLY {prefix}{MARKET_TYPE}_{band}.jsonl in one of these: never a glob
+# over a sport prefix, never a challenger's directory (GG-892: a neighbour's fresh rows must not make a dead arm look alive).
+B1H_LEDGER_ROOTS = (
+    ("exp_output/PREGAME_SHADOW", "MLB_"), ("exp_output/PREGAME_SHADOW", "NFL_"), ("exp_output/PREGAME_SHADOW", "NBA_"),
+    ("exp_output/PREGAME_SHADOW_EXP047", "NBAENG_"),
+    ("data/shadow/nhl", ""), ("data/shadow/nhl_inplay", ""), ("data/shadow/nfl_inplay", ""),
+)
+
+
+def _sport_of(market_type_name: str) -> str:
+    return market_type_name.split("_", 1)[0]
+
+
+def sport_last_starts(repo: Path, now: datetime) -> dict:
+    """{sport: last scheduled start at or before now, or None} from the same schedule readers the silent-arms probe uses.
+    A sport whose schedule cannot be read maps to the string 'unreadable', never to a guess."""
+    sys.path.insert(0, str(repo / "src"))
+    from prediction_market_bot.pregame_shadow import silent_arms as sa
+    fns = {"MLB": lambda: sa._mlb_starts(repo), "NFL": lambda: sa._nfl_starts(repo),
+           "NBA": lambda: sa._nba_engine_starts(repo), "NHL": lambda: sa._nhl_starts(repo, now)}
+    out: dict = {}
+    for sp, fn in fns.items():
+        try:
+            past = [t for t in fn() if t <= now]
+            out[sp] = max(past) if past else None
+        except Exception:
+            out[sp] = "unreadable"
+    return out
+
+
+def cell_ledger(repo: Path, mt_name: str, band: str) -> Optional[list]:
+    """The live ledger path(s) for a cell from the exact-name map. None = no mapped root exists for this cell's sport (cannot be
+    verified); [] = mapped roots exist and none holds a file of that exact name."""
+    from prediction_market_bot.io_jsonl import ledger_files
+    sp, found, mapped = _sport_of(mt_name), [], False
+    for root, prefix in B1H_LEDGER_ROOTS:
+        if prefix.startswith("NBAENG"):
+            if sp != "NBA":
+                continue
+        elif prefix and not prefix.startswith(sp):
+            continue
+        d = repo / root
+        if d.exists():
+            mapped = True
+            found += ledger_files(d, f"{prefix}{mt_name}_{band}.jsonl")
+    return found if mapped else None
+
+
+def _last_row(files: list, until: datetime) -> tuple:
+    """(newest row time <= until, that row's `mode`) across the files' tails."""
+    from prediction_market_bot.pregame_shadow import silent_arms as sa
+    best, mode = None, None
+    for p in files:
+        if not Path(p).exists():
+            continue
+        for ln in reversed(sa._tail_lines(Path(p), 262144)):
+            try:
+                r = json.loads(ln)
+            except ValueError:
+                continue
+            t = next((x for x in (sa._parse(r.get(k)) for k in ("ts_utc", "ts", "timestamp", "logged_at")) if x), None)
+            if t and t <= until:
+                if best is None or t > best:
+                    best, mode = t, r.get("mode")
+                break
+    return best, mode
+
+
+def classify_cells(cells: list, starts: dict, last_row_fn, grace_h: float = HONEST_GRACE_H) -> dict:
+    """cells: [(market_type_name, band_value, status_value)] the registry calls logging. last_row_fn(mt, band) -> 'unmapped' or
+    (last_row_time_or_None, mode). Returns name lists: writing / stale / no_rows / unverifiable, and the same three for identity-copy cells."""
+    out: dict = {"writing": [], "stale": [], "no_rows": [], "unverifiable": [], "identity": {"writing": [], "stale": [], "no_rows": []}}
+    for mt, band, _st in cells:
+        name = f"{mt} / {band}"
+        lr = last_row_fn(mt, band)
+        if lr == "unmapped":
+            out["unverifiable"].append(name)
+            continue
+        last, mode = lr
+        start = starts.get(_sport_of(mt))
+        ident = band in IDENTITY_COPY_BANDS or mode == "flow_identity"
+        if last is None:
+            state = "no_rows"
+        elif start == "unreadable":
+            out["unverifiable"].append(name)
+            continue
+        elif start is None:
+            state = "writing"           # the sport has had no game on its schedule yet: any row is current
+        else:
+            state = "writing" if last >= start - timedelta(hours=grace_h) else "stale"
+        (out["identity"] if ident else out)[state].append(name)
+    return out
+
+
+def breadth_honest(repo: Path, now: Optional[datetime] = None) -> list[dict]:
+    src = "ledger files vs sport schedules (silent_arms readers); registry " + REGISTRY_SRC
+    repo = Path(repo)
+    now = now or datetime.now(timezone.utc)
+    if not any((repo / r).exists() for r, _ in B1H_LEDGER_ROOTS):
+        m = m_na("B1H", "n/a: no shadow ledger directory under this checkout (B1H is computed on the box, in distance_read)", src)
+        m["value"] = "n/a"
+        return [m]
+    try:
+        sys.path.insert(0, str(repo / "src"))
+        from prediction_market_bot.c5_execution import market_type_registry as r
+        logging = [(c.market_type.name, c.band.value, c.status.value) for c in r.MARKET_TYPE_REGISTRY.values()
+                   if c.status.value in LOGGING or c.status.value == RULED_OUT_STATUS]
+        total = len(r.MARKET_TYPE_REGISTRY)
+        starts = sport_last_starts(repo, now)
+
+        def last_row(mt, band):
+            files = cell_ledger(repo, mt, band)
+            return "unmapped" if files is None else _last_row(files, now)
+        c = classify_cells(logging, starts, last_row)
+    except Exception as e:
+        return [m_err("B1H", f"{type(e).__name__}: {e}", src)]
+    idn = c["identity"]
+    n_id = sum(len(v) for v in idn.values())
+    val = (f"{len(c['writing'])} writing / {total} registered · {len(c['stale'])} stale · {len(c['no_rows'])} no rows · "
+           f"{len(c['unverifiable'])} unverifiable (no ledger map) · {n_id} identity-copy (not counted)")
+    starts_txt = ", ".join(f"{k} {v.strftime('%m-%d %H:%MZ') if isinstance(v, datetime) else v}" for k, v in starts.items())
+    m = m_ok("B1H", val, src, _iso(), note=f"WRITING = a row in the ledger newer than {HONEST_GRACE_H:g} h before the sport's last game start (W146.3). "
+             f"Last game starts: {starts_txt}. Identity-copy cells (NFL FLOW) are shown, not counted.")
+    m["detail"] = {**{k: c[k] for k in ("stale", "no_rows", "unverifiable")}, "identity": idn}
+    return [m]
 
 
 # --------------------------------------------------------------------------- DEPTH
@@ -644,7 +779,7 @@ def prize(repo: Path, now: Optional[datetime] = None) -> list[dict]:
 def compute(repo: Path | str = REPO) -> dict:
     repo = Path(repo)
     ms: list[dict] = []
-    for fn in (breadth, depth, d4, d5, d6, execution, proof, prize):
+    for fn in (breadth, breadth_honest, depth, d4, d5, d6, execution, proof, prize):
         try:
             ms.extend(fn(repo))
         except Exception as e:  # one broken source never blanks the table
@@ -658,6 +793,12 @@ def render(res: dict) -> str:
         v = m["value"] if m["status"] == "OK" else f"{m['status']}: {m.get('reason')}"
         lines.append(f"  {m['id']:3} {v}")
         lines.append(f"      source: {m['source']} · as of {m['as_of'] or 'n/a'}")
+        for k in ("stale", "no_rows", "unverifiable"):
+            if m.get("detail", {}).get(k):
+                lines.append(f"      {k}: " + "; ".join(m["detail"][k]))
+        for k, v in (m.get("detail", {}).get("identity") or {}).items():
+            if v:
+                lines.append(f"      identity-copy {k}: " + "; ".join(v))
         for k in ("unavailable", "unavailable_models", "books_detail"):
             if m.get(k):
                 lines.append(f"      unavailable: {'; '.join(m[k])}" if k != "books_detail" else "\n".join(f"      {x}" for x in m[k]))
