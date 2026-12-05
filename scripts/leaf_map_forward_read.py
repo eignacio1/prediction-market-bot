@@ -65,8 +65,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
 
     sha = lmf.verify_map(a.map)  # a mismatch raises and stops the block
-    doc = json.load(open(a.map))
-    looks = json.load(open(a.looks))["looks"] if os.path.exists(a.looks) else {}
+    doc = json.load(open(a.map))  # ledger-read-ok: the frozen leaf map (~100 KB JSON), not a ledger
+    looks = json.load(open(a.looks))["looks"] if os.path.exists(a.looks) else {}  # ledger-read-ok: the looks file, at most 116 small entries
     skipped: dict = {}
     rows = lmf.forward_rows(stream_rows(Path(a.shadow), Path(a.nhl)), skipped)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")

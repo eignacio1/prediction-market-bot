@@ -48,7 +48,7 @@ class MapMismatch(RuntimeError):
 def verify_map(path: str) -> str:
     """The frozen map's sha256. A mismatch stops the block: any change to the map starts a new pre-registration."""
     with open(path, "rb") as fh:
-        sha = hashlib.sha256(fh.read()).hexdigest()
+        sha = hashlib.sha256(fh.read()).hexdigest()  # ledger-read-ok: the frozen leaf map (~100 KB JSON), not a ledger
     if sha != MAP_SHA256:
         raise MapMismatch("leaf_map.json sha256 %s != frozen %s" % (sha, MAP_SHA256))
     return sha
