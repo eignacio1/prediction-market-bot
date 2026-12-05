@@ -192,18 +192,20 @@ id = "N20"
 factor_class = "F2"
 name = "Defensive man/zone tendency x QB EPA response vs man vs zone (trait-gated, point-in-time)"
 source = "nflverse participation defense_man_zone_type + pbp epa (2018+; fill >=0.996 from 2023)"
-engine_slot = "granularity_index.cross (not wired to a serving model)"
+engine_slot = "decision_trees/nfl_coverage_splits.py candidate split nflcov_man@total (W144.1, PM_NFL_COVERAGE_SPLITS off; defence-only: QB response needs 2026 participation, GAP-1)"
 stage = "interpreted"
 evidence = "02_ARCHITECTURE_DESIGN/NFL_ENGINE/INDEX_ENTRY_COVERAGE_PRESSURE.md"
+result = "W144.1: wired as a pre-registered logged candidate split (H-DEPTH-NFL-COV-1, 12_EXPLORATORY/nfl_coverage_splits/PREREG.md), from the bot's own weekly Sharp capture; untested, cannot change an arm; stays interpreted until judged"
 
 [[factor]]
 id = "N21"
 factor_class = "F2"
 name = "Defensive pressure/blitz tendency x QB EPA response pressured vs clean (trait-gated, point-in-time)"
 source = "nflverse participation was_pressure, number_of_pass_rushers + FTN n_blitzers (2022+)"
-engine_slot = "granularity_index.cross (not wired to a serving model)"
+engine_slot = "decision_trees/nfl_coverage_splits.py candidate split nflcov_pressure@total / @side (W144.1, PM_NFL_COVERAGE_SPLITS off; defence pressure x offence protection allowed; QB response needs 2026 participation, GAP-1)"
 stage = "interpreted"
 evidence = "02_ARCHITECTURE_DESIGN/NFL_ENGINE/INDEX_ENTRY_COVERAGE_PRESSURE.md"
+result = "W144.1: wired as a pre-registered logged candidate split (H-DEPTH-NFL-COV-1, 12_EXPLORATORY/nfl_coverage_splits/PREREG.md), from the bot's own weekly Sharp capture; untested, cannot change an arm; stays interpreted until judged"
 
 [[factor]]
 id = "N22"
