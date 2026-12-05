@@ -57,3 +57,10 @@ and strict sit far apart, the honest reading is "profit evidence reaches only th
 ## 7. Out of scope
 Orders, sizing, switches, arms; the LEAF-MAP-FWD forward scorer (W145.4); the H-EXEC-4 looks themselves; any change to
 `filter_splits.json`, `leaf_map.json` or `fill_join.py`.
+
+## 8. Addendum 2026-12-05 (written while building, before any run on data)
+- A leaf with **no fit row for any arm** has nothing to pool at the leaf (the posterior would be its parent's): it is NO_BET and never banded.
+  Section 3.1's "arms with fit rows in that leaf" reads this way.
+- Game ids and the dedupe are `retro_route`'s; the corpus is read through `weekly.load_rows` (same dedupe, same `move`), then cut by start time.
+- Middle needs 10 held-out games as well (it is loose plus the posterior bar), so every band is at least `MIN_HELD_GAMES`.
+- The realised block publishes loose only: a look output carries no per-cell posterior and no BH list, so middle / strict there are null.
