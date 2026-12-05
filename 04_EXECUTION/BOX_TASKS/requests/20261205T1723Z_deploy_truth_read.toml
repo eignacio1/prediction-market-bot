@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W146.1: has the box pulled 6d74d8d (earned_leaf_read)?"
