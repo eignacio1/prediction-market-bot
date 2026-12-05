@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-05T07:40:00Z (W144.4 — W144.4: NBA-only multi-game combos pre-registered (EXP-NBAMULTI-001) and logged to their own ledger / MODEL_ID behind PM_MULTIGAME_COMBO (OFF); multigame_combo T3 NOT flipped because no row exists yet (PR #714 merged)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W144_4.md` for full session detail.
+**Last reviewed:** 2026-12-05T07:40:00Z (W144.3 — W144.3: placement A/B by game parity + rest orders keep 60 s lifetime, built OFF, off-replay byte-identical; PR #711 merged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261204_W144_3.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
