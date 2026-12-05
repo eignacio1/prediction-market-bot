@@ -302,7 +302,7 @@ def test_logging_switches_load_only_the_three_keys_and_never_override(tmp_path):
     assert "PM_PAM_SPLITS" not in env                                            # commented = OFF
     assert not {k for k in env if k.startswith(("ARM_", "PROPS_ARM", "PM_NFL"))}
     assert load_logging_switches(tmp_path / "missing.env", {}) == {}             # a missing file sets nothing and raises nothing
-    assert LOGGING_KEYS == FLAGS + ("PM_NBA_BOX_SOURCE", "PM_NFL_COVERAGE_SPLITS", "PM_SLATE_COVERAGE", "PM_MULTIGAME_COMBO", "PM_NFL_PAM_WR_SPLITS", "PM_NHL_INPLAY_FLOW", "PM_LEAF_MAP_NEXT")   # W143.4: the box-score source rides the same loader
+    assert LOGGING_KEYS == FLAGS + ("PM_NBA_BOX_SOURCE", "PM_NFL_COVERAGE_SPLITS", "PM_SLATE_COVERAGE", "PM_MULTIGAME_COMBO", "PM_NFL_PAM_WR_SPLITS", "PM_NHL_INPLAY_FLOW", "PM_LEAF_MAP_NEXT", "PM_NBA_SETTLE_KALSHI_FALLBACK")   # W143.4: the box-score source rides the same loader
 
 
 def test_shipped_demo_fill_env_parses_and_the_loader_never_returns_an_order_key():

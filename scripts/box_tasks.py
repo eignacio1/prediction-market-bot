@@ -141,6 +141,9 @@ TASKS: dict[str, str] = {
     "mem_sample_install": f"{PY} scripts/mem_sample_install.py install",
     "mem_sample_readback": f"{PY} scripts/mem_sample_install.py readback",
     "mem_sample_uninstall": f"{PY} scripts/mem_sample_install.py uninstall",
+    # W146.4: retire the idle markout collector's CRON LINE only (file, markouts.jsonl and registry entry stay). Runs only on the operator's approval of demo_fill_markout_retire by name, and the script itself refuses before 2026-12-08T10:00Z.
+    "demo_fill_markout_retire": f"{PY} scripts/demo_fill_markout_retire.py retire",
+    "demo_fill_markout_retire_readback": f"{PY} scripts/demo_fill_markout_retire.py readback",   # read-only
     "mem_sample_read": f"{PY} scripts/mem_sample_read.py --since '2026-12-01 00:00'",
     # W127.3 Part A: DEMO-only RFQs on NBA same-game combos (kalshi_rfq.py refuses any non-demo host; caps in code; Kelly 0). One run per request.
     "combo_rfq_demo_run": "export $(grep -v '^#' .env | xargs); BOT_ENV=paper PM_COMBO_RFQ_DEMO=on " + PY + " scripts/combo_rfq_demo.py",

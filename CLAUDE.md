@@ -165,7 +165,7 @@ The session hook prints a cached **governance scan** on every prompt (`.claude/h
 without its output in front of you.
 
 **Step 0 — Isolate and claim (GG-082, GG-101).** Launch in your own worktree by default (`scripts/new_session_worktree.sh "<slug>"`), run
-`bash .claude/hooks/session_guard.sh`, then claim atomically: `scripts/claim_session.sh "<focus + PURPOSE: measure it moves>" "<ids or
+`bash .claude/hooks/session_guard.sh --session-start` (refuses a checkout >200 commits behind origin/main, GG-2054), then claim atomically: `scripts/claim_session.sh "<focus + PURPOSE: measure it moves>" "<ids or
 TBD>"` (`/session-start` wires this). Check the last 24h of `04_EXECUTION/SESSION_CLAIMS.md` for other live sessions. In a shared tree:
 path-scoped commits only — **never** `git add -A`, `commit -a`, unscoped `stash`, `reset --hard`, `checkout -- <foreign>`, `clean -fd`.
 Re-read any shared nav file fresh before writing to it (Hard Rule 10).
