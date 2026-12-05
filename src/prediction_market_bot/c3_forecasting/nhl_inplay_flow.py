@@ -88,7 +88,7 @@ def prune(history: dict, now_ts: float) -> dict:
 def load_history(root: Path) -> dict:
     p = Path(root) / HISTORY_FILE
     try:
-        d = json.loads(p.read_text()) if p.exists() else {}
+        d = json.loads(p.read_text()) if p.exists() else {}  # ledger-read-ok: the bounded flow-history state file (<= ~0.5 MB, pruned every pass), not a ledger
         return d if isinstance(d, dict) else {}
     except Exception:
         return {}
