@@ -48,6 +48,19 @@ def join_row(row: dict, home: str, away: str, home_score: float, away_score: flo
     return out
 
 
+def join_row_kalshi(row: dict, y: float, clim: dict) -> Optional[dict]:
+    """W146.5: the same joined row as ``join_row``, with y from Kalshi's own market ``result`` instead of a final score.
+    Home / away come from the ticker (its event code is AWAYHOME), so p_clim and game_key are the values ``join_row`` writes
+    for the same game; ``settle_source`` says where y came from."""
+    parsed = parse_market_ticker(row["market_ticker"])
+    if parsed is None or y not in (0.0, 1.0):
+        return None
+    out = dict(row)
+    out.update(y=float(y), p_clim=climatology_p(clim, parsed, parsed["home"]),
+               game_key=f"{parsed['game_date']}:{parsed['away']}@{parsed['home']}", settle_source="kalshi_result")
+    return out
+
+
 def typed_join(row: dict, game_date: str, fin: Optional[tuple], clim: dict, now=None):
     """GG-751: FINAL(joined row) / NOT_FINAL / LOOKUP_FAILED(reason). `fin` is (home, away, hs, as) or None."""
     from prediction_market_bot.pregame_shadow import settle_result as sr

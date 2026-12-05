@@ -5,8 +5,8 @@
 # WHY: W139.2 and W142.5 were committed on a stale Mac checkout, wrote handoffs and closure rows, and never reached main. The
 # handoff said "done"; origin/main said nothing. The real failure is "committed but not landed", so the handoff is gated on it.
 #
-# Checks `git branch -r --contains HEAD` lists origin/main (HEAD is an ancestor of, or equal to, origin/main) and prints the
-# commits that are not there. Exit 0 = landed; exit 1 = REFUSED. Read-only apart from `git fetch origin main`.
+# Checks `git branch -r --contains HEAD` lists origin/main (HEAD is an ancestor of, or equal to, origin/main), else that this
+# repo's squash/rebase merge of it is on main (git cherry, or a merged PR with this exact head), and prints the commits not there. Exit 0 = landed; exit 1 = REFUSED. Read-only apart from `git fetch origin main`.
 #
 # Fetch failure: refuses (it cannot prove landing), and says so. A stale last-fetched origin/main can only produce a false
 # REFUSE, never a false OK. The one override, PM_SESSION_END_ALLOW_UNLANDED=1, prints a loud line so the handoff must say it.
@@ -27,6 +27,22 @@ fi
 if git branch -r --contains HEAD 2>/dev/null | sed 's/^[* ]*//' | grep -qx 'origin/main'; then
   echo "OK  HEAD $(git rev-parse --short HEAD) is on origin/main — this session's commits have landed.${FETCH_NOTE}"
   exit 0
+fi
+
+# This repo squash-merges PRs, so a landed branch's HEAD is usually NOT an ancestor of origin/main. Two further proofs, both exact:
+#  (1) `git cherry`: every commit here has a patch-equivalent on origin/main (rebase merge, or a one-commit squash);
+#  (2) a MERGED PR whose head commit is exactly this HEAD (any squash), asked of GitHub when `gh` is available.
+if [ -z "$(git cherry origin/main HEAD 2>/dev/null | grep '^+')" ] && [ -n "$(git cherry origin/main HEAD 2>/dev/null)" ]; then
+  echo "OK  every commit on $(git rev-parse --abbrev-ref HEAD) has a patch-equivalent on origin/main (rebase / one-commit squash merge).${FETCH_NOTE}"
+  exit 0
+fi
+if command -v gh >/dev/null 2>&1; then
+  MERGED_AT="$(gh pr list --head "$(git rev-parse --abbrev-ref HEAD)" --state merged --json headRefOid,mergedAt \
+      --jq ".[] | select(.headRefOid==\"$(git rev-parse HEAD)\") | .mergedAt" 2>/dev/null | head -1)"
+  if [ -n "$MERGED_AT" ]; then
+    echo "OK  a PR with head $(git rev-parse --short HEAD) was merged at $MERGED_AT (squash merge).${FETCH_NOTE}"
+    exit 0
+  fi
 fi
 
 N="$(git rev-list --count origin/main..HEAD 2>/dev/null || echo '?')"

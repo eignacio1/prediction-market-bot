@@ -1618,3 +1618,4 @@
 | 2026-12-05T16:34:51Z | TBD | W146.3 NHL T4NHL-FLOW real build behind PM_NHL_INPLAY_FLOW (OFF) + honest B1. PURPOSE: BREADTH B1/B3 - more cells that really log, count says logging only when rows exist |
 | 2026-12-05T16:39:11Z | W146.6 | W146.6 D3 challenger leaf key on favoured side. PURPOSE: D3 pre-registered challengers ready; D5(b) leaves one meaning each |
 | 2026-12-05T16:40:21Z | W146.5 | W146.5 PROOF: NBA second settlement source (Kalshi result) crosscheck + OFF fallback + finals-lag alarm. PURPOSE: P1/PROOF - settled rows stop depending on one free source |
+| 2026-12-05T17:00:21Z | W146.4 | MERGED: NO — branch `session/w146-4-landed-squash` awaiting merge — W146.4: demo_fill_markout_retire task built (cron line only, refuses before 12-08 10:00Z, not run); session guard refuses a stale base at session start; the handoff is gated on the session's commits being on origin/main (squash-aware). PRs #724, #728 merged. (commit `7cc5030`) |

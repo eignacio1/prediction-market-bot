@@ -268,9 +268,20 @@ def test_fetch_failure_warns_and_does_not_refuse(tmp_path):
 # --------------------------------------------------------------------------------------------------------------------
 # (c) landed gate
 # --------------------------------------------------------------------------------------------------------------------
-def run_landed(w, **env):
+def stub_gh(tmp_path, merged_at=""):
+    """A fake `gh` first on PATH so the tests never reach GitHub: `gh pr list ...` prints merged_at (or nothing)."""
+    d = tmp_path / "bin"
+    d.mkdir(exist_ok=True)
+    g = d / "gh"
+    g.write_text("#!/bin/sh\n%s\n" % ('echo "%s"' % merged_at if merged_at else "exit 0"))
+    g.chmod(0o755)
+    return str(d)
+
+
+def run_landed(w, merged_at="", **env):
+    path = stub_gh(Path(w).parent, merged_at) + os.pathsep + os.environ["PATH"]
     return subprocess.run(["bash", str(LANDED), str(w)], capture_output=True, text=True, timeout=60,
-                          env=dict(os.environ, **env))
+                          env=dict(os.environ, PATH=path, **env))
 
 
 def test_landed_when_head_is_on_origin_main(tmp_path):
@@ -346,3 +357,42 @@ def test_the_generator_refuses_to_write_while_commits_are_unlanded(tmp_path):
     assert "REFUSED" in r.stdout + r.stderr and "not on origin/main" in r.stdout + r.stderr
     assert "session-meta parsed" not in r.stdout          # it stopped before reading the handoff or touching any nav file
     assert not (w / "04_EXECUTION").exists()
+
+
+def _land_by_squash(seed, w, n):
+    """What the PR flow does: main gets ONE new commit with the branch's net change and a different SHA."""
+    git(seed, "fetch", "-q", str(w), "HEAD")
+    git(seed, "merge", "--squash", "FETCH_HEAD") if n > 1 else git(seed, "cherry-pick", "--no-commit", "FETCH_HEAD")
+    git(seed, "commit", "-q", "-m", "squash (#1)")   # a different message => a different SHA, as a GitHub squash has
+    git(seed, "push", "-q", "origin", "main")
+
+
+def test_a_one_commit_squash_merge_counts_as_landed_via_cherry(tmp_path):
+    bare, seed = make_origin(tmp_path)
+    w = clone(tmp_path, bare)
+    commit(w, "work.txt")
+    _land_by_squash(seed, w, 1)
+    r = run_landed(w)
+    assert r.returncode == 0 and "patch-equivalent" in r.stdout, r.stdout
+
+
+def test_a_multi_commit_squash_needs_the_merged_pr_proof(tmp_path):
+    bare, seed = make_origin(tmp_path)
+    w = clone(tmp_path, bare)
+    commit(w, "a.txt")
+    commit(w, "b.txt")
+    _land_by_squash(seed, w, 2)
+    assert run_landed(w).returncode == 1                                   # no PR proof: refuse, never guess
+    r = run_landed(w, merged_at="2026-12-05T17:00:00Z")
+    assert r.returncode == 0 and "was merged at 2026-12-05T17:00:00Z" in r.stdout, r.stdout
+
+
+def test_an_unmerged_commit_is_not_rescued_by_the_fallbacks(tmp_path):
+    bare, seed = make_origin(tmp_path)
+    w = clone(tmp_path, bare)
+    commit(w, "a.txt")
+    commit(w, "b.txt")
+    commit(seed, "unrelated.txt")
+    git(seed, "push", "-q", "origin", "main")
+    r = run_landed(w)
+    assert r.returncode == 1 and "REFUSED: 2 commit(s)" in r.stdout

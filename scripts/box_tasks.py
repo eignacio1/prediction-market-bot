@@ -45,6 +45,9 @@ PY = "PYTHONPATH=src:. venv/bin/python"
 TASKS: dict[str, str] = {
     "budget_read": f"{PY} scripts/runtime_registry.py live --refresh; echo; tail -n 40 logs/health.log | grep '^===' | tail -1",
     "silent_arms_read": f"{PY} -m prediction_market_bot.pregame_shadow.silent_arms",
+    "finals_lag_read": f"{PY} -m prediction_market_bot.pregame_shadow.finals_lag",  # W146.5, read-only: game markets past end+24h with no settled row
+    "nba_kalshi_crosscheck_read": f"{PY} scripts/kalshi_settlement_crosscheck.py exp_output/PREGAME_SHADOW/settled --sports NBA --out /tmp/nba_kalshi_crosscheck.json",  # W146.5, read-only: public Kalshi reads, result cache only
+    "nba_settle_fallback_dryrun_read": f"{PY} scripts/run_nba_pregame_shadow_settle.py --dry-run",  # W146.5: counts rows the Kalshi fallback WOULD settle, appends nothing
     "nfl_total_rows_read": f"{PY} scripts/nfl_total_rows_read.py",  # W99.2 Part C, read-only per-game rows
     "nba_engine_coverage_read": f"{PY} scripts/nba_engine_coverage_read.py",  # W101.1 B-030, read-only per-arm per-night coverage
     "blend_test_read": f"{PY} scripts/blend_test_read.py",  # W105.1 B-051, read-only, gated: counts only until a planned look
@@ -72,6 +75,7 @@ TASKS: dict[str, str] = {
     "profit_bands_read": f"{PY} scripts/profit_bands_read.py",  # W145.1 B-179, read-only apart from exp_output/PROFIT_BANDS/result.json: banded, regression-backed profit (loose / middle / strict) on pre-11-12 rows; D6 reads its result file
     "leaf_map_forward_read": f"{PY} scripts/leaf_map_forward_read.py",  # W145.4, read-only: LEAF-MAP-FWD forward scorer (counts below n, first looks at n)
     "earned_leaf_read": f"{PY} scripts/earned_leaf_read.py",  # W146.1 B-185 / B-186, read-only: the first earned leaf's mirrored decay watch, closing-line value and capacity band; streams NFL spread rows only, reports its own peak RSS
+    "leaf_map_v2_forward_read": f"{PY} scripts/leaf_map_v2_forward_read.py",  # W146.2, read-only (writes only exp_output/LEAF_MAP_V2_FWD/result.json): LEAF-MAP-V2-FWD scorer, arm table + T-A / T-E (counts below n, first looks at n; output bounded)
     "d6_read": f"{PY} scripts/d6_read.py",  # W114.2 B-090, read-only: D6 counted against the box's real logs
     "candidate_arms_read": f"{PY} scripts/candidate_arms_read.py",  # W120.2, read-only: shadow rows carrying candidate-map arms, per sport
     "d6_trace_read": f"{PY} scripts/d6_trace_read.py",  # W115.3 B-091, read-only: one game per sport through the seven layers
