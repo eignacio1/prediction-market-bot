@@ -62,6 +62,7 @@ TASKS: dict[str, str] = {
     "nhl_depth_recount": f"{PY} scripts/nhl_depth_recount.py",  # W129.1, read-only: NHL game join (goalie leaf) muse-only vs store+muse
     "fill_cause_read": f"{PY} scripts/fill_cause_read.py",  # W133.2, read-only: per-book cause of unfilled demo orders (placement offset / queue / lifetime / market flow); samples public trades
     "arm_funnel_read": f"{PY} scripts/arm_funnel_read.py",  # W138.1 B-147, read-only: slate -> router -> arm -> order -> fill -> settled per sport x family x arm, skip reasons classed a/b/c/d
+    "slate_gap_read": f"{PY} scripts/slate_gap_read.py --list",  # W144.2 GG-2031, read-only: archive games with no arm-order event, per game and cause (before_router_log / shadow_row_no_arm_event / named outages / unknown)
     "fill_join_read": f"{PY} scripts/fill_join_read.py",  # W131.3 B-136, read-only: E1/E2/E3 per book from EVERY post-epoch demo order (fills + settlements paged once, joined by order_id)
     "placement_brief_read": f"{PY} scripts/placement_brief_read.py",  # W141.5 B-159, read-only: unfilled-order distance to the traded price, crossing / +1-2 tick counterfactuals and the H-EXEC-5 rule per sport x arm x hours (<58KB)
     "exec_fills_export": f"{PY} scripts/exec_fills_export.py",  # W137.5, read-only: per-fill rows (frozen H-EXEC-4 fields, no ids) for forward fills since 11-20T20Z

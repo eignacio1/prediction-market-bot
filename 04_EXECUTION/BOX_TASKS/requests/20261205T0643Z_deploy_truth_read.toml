@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W144.2: has the box deployed d9b1085 (slate_gap_read)?"
