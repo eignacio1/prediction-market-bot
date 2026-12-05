@@ -2987,3 +2987,9 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Opened:** 2026-12-05 · SW-10, from W145.1's note ("your checkout was 1,089 commits behind main")
 **What:** `~/Documents/Claude/Projects/Prediction Markets` is on `w120-2-candidate-arms` (base 30a48ca), 1,105 behind origin/main, with 5 local commits (W125.1 close, W139.2 x2, W142.5 x2) and 23 uncommitted files from older sessions. A terminal that skips Step 0's worktree commits onto it and its push never lands; that is how W139.2 and W142.5 "vanished". Rescue copy: branch `rescue/mac-w120-2-20261205` (patches + uncommitted files; never merged). The Mac also holds ~15 prunable stale worktrees.
 **Fix:** move the root checkout onto main (needs the operator's OK: it changes files on his Mac); prune the stale worktrees; session_guard.sh refuses to run a block from a checkout not at origin/main.
+
+### GG-2055 — CI "Enforce skip ceiling" fails every Test Suite run between 09:00 and 15:00 UTC: `test_w128_5_data_offload::test_run_outside_window_does_nothing` skips "inside the window right now", making 19 skips against a ceiling of 18 (W145.1, 12-05)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-05 · W145.1 (PR #717: full suite 7,2xx passed, 0 failed, step failed on the ceiling only, run 47502780245 at 09:19Z; the same suite at 08:48Z had 18 skips)
+**What:** the test reads the wall clock (`do.in_window(do.now_utc())`, `WINDOW_UTC = (9, 15)`) and skips inside the window, so for 6 of 24 hours every CI run on every branch, main included, carries one extra skip and fails GG-179's ceiling. Nothing is wrong with the code under test; the gate is time-dependent.
+**Fix:** make the test pass a fixed `now` (monkeypatch `do.now_utc`) so it never skips; do not raise the ceiling. W145.1 left it alone (Rule 11) and did not merge over a red check: re-run PR #717 after 15:00Z or land the fix first.
