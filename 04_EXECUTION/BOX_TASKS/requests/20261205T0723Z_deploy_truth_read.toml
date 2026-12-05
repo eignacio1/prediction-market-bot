@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W144.5 after merge of #713: is the rotation / memory-wait code on the box?"
