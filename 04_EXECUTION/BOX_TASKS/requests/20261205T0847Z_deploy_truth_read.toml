@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W145.4 post-merge recheck: does box HEAD contain ee26d90 (leaf_map_forward_read)"
