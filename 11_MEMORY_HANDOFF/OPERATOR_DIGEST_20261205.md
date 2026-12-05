@@ -24,3 +24,4 @@
 # Operator Digest — 2026-12-05
 
 - W144.2 (auto): W144.2 PARTIAL: slate_gap_read reader merged (#712); 11-06..11-18 gap is the pre-router-log window (NBA 47/47, NFL 14/14, NHL 37/38); 11-19..12-03 box count not run
+- Three unmerged branches sit on the server that are not from this session (NBA injury-report data, a parked cache job, an older candidate-arms branch). Left alone; they need your routing call.

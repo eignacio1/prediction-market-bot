@@ -35,3 +35,5 @@ Gate basis (`pct_now + (existing + new) x 30 < 80`): existing ~0.33 pct/day afte
 
 **Deploy truth (read 2026-12-05T07:24Z, after merge 414753f at 07:23Z):** box HEAD f7becfcd (W144.4) does NOT contain 414753f; the check's "box HEAD = origin/main" compared the box to its own stale view. So the rotation code is merged, NOT on the box, nothing rotated. Re-run `deploy_truth_read` after the next deploy tick, then `disk_retention_dryrun`, then two `writer_rate_read.py --sizes` 24 h apart. The `[mem-wait]` line appeared on the live result (MemAvailable=510MB, waited 0s): the wrapper runs from the workflow, so that part is live.
 **One-thing-pending:** confirm deploy, then the dry run. Resume: `git fetch origin main`; read this file; queue `deploy_truth_read`.
+
+**Stray branches on origin at close (not mine, not merged; operator routes):** data/nba-injury-reports (150 commits, 0d), session/w141-6-kv-cache-parked (3, 0d), w120-2-candidate-arms (5, 0d).
