@@ -706,8 +706,9 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
             lambda: last_ts_in_files(dir_files(combo, "*.jsonl"), until=now)),
         arm("combo_rfq_demo", when_installed(repo / "exp_output" / "COMBO_RFQ_DEMO", lambda: _nba_engine_starts(repo)),
             lambda: last_ts_in_files(dir_files(repo / "exp_output" / "COMBO_RFQ_DEMO", "*.jsonl"), until=now)),
+        # W147.5 / GG-2050: pass_log.jsonl is written on every pass (idle included), so it must not satisfy the probe.
         arm("nhl_inplay_shadow", when_installed(inplay, lambda: _nhl_starts(repo, now)),
-            lambda: last_ts_in_files(dir_files(inplay, "*.jsonl"), until=now)),
+            lambda: last_ts_in_files([f for f in dir_files(inplay, "*.jsonl") if f.name != "pass_log.jsonl"], until=now)),
         arm("nhl_inplay_t5_shadow", when_installed(inplay, lambda: _nhl_starts(repo, now)),
             lambda: last_ts_in_files(dir_files(inplay, "*_T5.jsonl"), until=now)),
         arm("nfl_inplay_shadow", when_installed(nfl_inplay, lambda: _nfl_starts(repo)),
