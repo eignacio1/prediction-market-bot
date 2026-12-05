@@ -71,6 +71,7 @@ TASKS: dict[str, str] = {
     "state_of_the_bot_read": f"{PY} scripts/state_of_the_bot.py",  # W130.5 Part C, read-only: the one-page state of what runs (arms, demo orders, fills, D6, installs pending, red signals)
     "profit_bands_read": f"{PY} scripts/profit_bands_read.py",  # W145.1 B-179, read-only apart from exp_output/PROFIT_BANDS/result.json: banded, regression-backed profit (loose / middle / strict) on pre-11-12 rows; D6 reads its result file
     "leaf_map_forward_read": f"{PY} scripts/leaf_map_forward_read.py",  # W145.4, read-only: LEAF-MAP-FWD forward scorer (counts below n, first looks at n)
+    "earned_leaf_read": f"{PY} scripts/earned_leaf_read.py",  # W146.1 B-185 / B-186, read-only: the first earned leaf's mirrored decay watch, closing-line value and capacity band; streams NFL spread rows only, reports its own peak RSS
     "d6_read": f"{PY} scripts/d6_read.py",  # W114.2 B-090, read-only: D6 counted against the box's real logs
     "candidate_arms_read": f"{PY} scripts/candidate_arms_read.py",  # W120.2, read-only: shadow rows carrying candidate-map arms, per sport
     "d6_trace_read": f"{PY} scripts/d6_trace_read.py",  # W115.3 B-091, read-only: one game per sport through the seven layers
