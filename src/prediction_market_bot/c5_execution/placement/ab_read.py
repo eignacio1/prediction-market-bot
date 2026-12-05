@@ -42,6 +42,7 @@ EDGE_ARMS = ("FADE", "MODEL_FADE")
 INVARIANCE_ARMS = ("RIDE", "MOMENTUM", "POT_OF_GOLD")
 AB_HALVES = (pb.AB_BRANCH, pb.AB_CONTROL)
 AB_KEYS = ("ab_arm", "T_switch", "ab_game")
+TAKER_PLACEMENT = "earned_leaf_taker"   # W148.1: = decision_trees.earned_leaf_taker.PLACEMENT (a test pins it). Those orders are in no A/B half.
 SWITCH_REQUEST = Path(__file__).resolve().parents[4] / "12_EXPLORATORY" / "exec_placement" / "SWITCH_REQUEST.md"
 _REQ_LINE = re.compile(r"^\s*T_switch\s*[:=]\s*[\"'`]?([0-9][0-9T:.+\-]*Z?)[\"'`]?\s*$", re.M)
 
@@ -120,10 +121,14 @@ def look_3_cut(recs: Sequence[dict], ab: Dict[str, dict], given: Optional[str]) 
     """(records H-EXEC-4 may judge, info). Drops every order placed at or after T_switch by the tested rule
     ``placed_before_switch``, and also every order that labels itself an A/B order (ab_arm branch / control), so an A/B order can never be
     pooled into H-EXEC-4 even if its log ts and the assignment clock differ by a tick. No T_switch anywhere -> nothing dropped."""
+    taker = [r for r in recs if r.get("placement") == TAKER_PLACEMENT]
+    if taker:  # W148.1: BEFORE the no-T_switch early return, so a tag-only order is dropped whether or not a switch exists
+        recs = [r for r in recs if r.get("placement") != TAKER_PLACEMENT]
     t, info = resolve_t_switch(ab, given)
     joined = attach(recs, ab)
+    extra = {"dropped_earned_leaf_taker": len(taker), "dropped_earned_leaf_taker_filled": sum(bool(r.get("filled")) for r in taker)} if taker else {}
     if t is None:
-        return list(recs), {**info, "t_switch": None, "dropped_orders": 0, "dropped_filled": 0, "kept_orders": len(recs)}
+        return list(recs), {**info, "t_switch": None, "dropped_orders": 0, "dropped_filled": 0, "kept_orders": len(recs), **extra}
     keep, by_ts, by_label = [], 0, 0
     drop_filled = 0
     for r in joined:
@@ -136,7 +141,7 @@ def look_3_cut(recs: Sequence[dict], ab: Dict[str, dict], given: Optional[str]) 
             continue
         keep.append({k: v for k, v in r.items() if k not in AB_KEYS})
     return keep, {**info, "t_switch": t, "dropped_orders": len(joined) - len(keep), "dropped_by_ts": by_ts,
-                  "dropped_by_ab_label_only": by_label, "dropped_filled": drop_filled, "kept_orders": len(keep)}
+                  "dropped_by_ab_label_only": by_label, "dropped_filled": drop_filled, "kept_orders": len(keep), **extra}
 
 
 # ---------------------------------------------------------------- statistics
@@ -314,8 +319,11 @@ def read_ab(recs: Sequence[dict], ab: Dict[str, dict], given: Optional[str], n_f
     if t is None:
         out["status"] = "no A/B yet: no order carries ab_arm / T_switch"
         return out
-    pop, no_fields, pre, mismatch = [], 0, 0, 0
+    pop, no_fields, pre, mismatch, taker = [], 0, 0, 0, 0
     for r in attach(recs, ab):
+        if r.get("placement") == TAKER_PLACEMENT:  # W148.1: an earned-leaf taker order is in no half and not in the invariance check
+            taker += 1
+            continue
         a = r.get("ab_arm")
         if a is None:
             no_fields += 1
@@ -326,6 +334,8 @@ def read_ab(recs: Sequence[dict], ab: Dict[str, dict], given: Optional[str], n_f
                 mismatch += 1  # labelled A/B but its ts reads before T_switch: counted, kept (its own label is the assignment)
             pop.append(r)
     out["population"] = {"ab_orders": len(pop), "pre_switch_not_in_ab": pre, "no_ab_fields_not_in_ab": no_fields, "label_ts_mismatch": mismatch}
+    if taker:
+        out["population"]["earned_leaf_taker_excluded"] = taker
     unres = sum(1 for r in pop if r.get("filled") is None)
     out["population"]["unresolved_excluded_from_rates"] = unres
 

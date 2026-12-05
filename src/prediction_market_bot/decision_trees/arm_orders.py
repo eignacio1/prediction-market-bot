@@ -45,6 +45,7 @@ from prediction_market_bot.decision_trees import row_sizing as rs
 from prediction_market_bot.c5_execution import demo_fill_policy as pol
 from prediction_market_bot.c5_execution.placement import policy as plc
 from prediction_market_bot.decision_trees import placement_branch as pb
+from prediction_market_bot.decision_trees import earned_leaf_taker as elt
 from prediction_market_bot.c5_execution import kill_switch_state as ksw
 from prediction_market_bot.c5_execution.shadow_flat_stake import SHADOW_KILL_BAND, demo_host_ok, order_context
 
@@ -289,9 +290,16 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
     if dec.action != "SUBMIT":
         return out(SKIP_EVENT, dec.reason, meta=dec.meta, stake_usd=stake)
     price_yes = dec.mid_price
+    # W148.1 (SW-10 D12): the earned leaf's RIDE order crosses to the far touch. None for every other row and whenever
+    # PM_EARNED_LEAF_TAKER is not "on" (default OFF); after the NFL per-leaf withholding return above, so D3 still governs it.
+    tk = elt.plan(row, router, arm, side, dec.meta, now, pol.switch_value(elt.SWITCH_ENV))
+    if tk is not None and tk["action"] == elt.REFUSED:
+        base["earned_leaf_taker_refused"], tk = tk["reason"], None
+    if tk is not None and tk["action"] == elt.SKIP:
+        return out(SKIP_EVENT, tk["reason"], meta=dec.meta, stake_usd=stake)
     placement = "rest_touch"  # ADR-0072 rule. W116.2: the per-arm choice runs only when ARM_PLACEMENT_POLICY=on (default off)
     sw = pol.switch_value(plc.SWITCH_ENV)
-    if plc.is_on(sw) or plc.is_rules(sw):  # W125.1: "rules" = the table first, then the measured rules; "current"/unset = today
+    if tk is None and (plc.is_on(sw) or plc.is_rules(sw)):  # W125.1: "rules" = the table first, then the measured rules; "current"/unset = today
         bk = dec.meta or {}
         if plc.is_rules(sw):
             from prediction_market_bot.c5_execution.placement import fill_model as _fm, model as _pm
@@ -307,7 +315,7 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
             return out(SKIP_EVENT, "placement_no_place", meta=dec.meta, stake_usd=stake)
         placement, price_yes = p.option, p.price_yes
     cancel_after = None
-    if pb.is_on(pol.switch_value(pb.SWITCH_ENV)):  # W135.3: OFF by default; needs the exact word "on" AND the H-EXEC-4 look recorded
+    if tk is None and pb.is_on(pol.switch_value(pb.SWITCH_ENV)):  # W135.3: OFF by default; needs the exact word "on" AND the H-EXEC-4 look recorded
         # W144.3: the A/B. Needs a valid T_switch; half the games (hash parity) follow the branch, the rest are placed exactly as today.
         ab = pb.assignment(row.get("event_ticker") or ticker, pol.switch_value(pb.T_SWITCH_ENV), now)
         if ab is None:
@@ -327,6 +335,8 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
                 if b["price_yes"] is not None:
                     # only a CROSSED order carries the branch's lifetime; a rest order keeps today's (None = unchanged, 60 s at the touch)
                     placement, price_yes, cancel_after = "branch_" + b["option"], b["price_yes"], b["lifetime_s"]
+    if tk is not None:  # a taker order is in no placement A/B half: no ab_arm / T_switch, the tag is how readers drop it
+        placement, price_yes, cancel_after = tk["placement"], tk["price_yes"], tk["lifetime_s"]
     entry = price_yes if side == "yes" else 1.0 - price_yes
     if m == DRY:
         return out(WOULD_EVENT, "dry_run_no_order", side=side, stake_usd=stake, price_yes=price_yes, entry_price=entry,
@@ -335,7 +345,7 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
                                 client_order_id=str(uuid.uuid5(uuid.NAMESPACE_URL, f"arm-orders/{rid}")))
     r = {"event": ORDER_EVENT, "ok": order.ok, "order_id": order.order_id, "stake_usd": stake, "side": side,
          "price_yes": price_yes, "entry_price": entry, "error": order.error, "placement": placement,
-         **submit_context(row, side, dec.meta, now), **base}
+         **submit_context(row, side, dec.meta, now), **base, **(tk["fields"] if tk is not None else {})}
     if not order.ok:
         r.update(pol.refusal_context(client, None))
     append_order_log(r, log)
