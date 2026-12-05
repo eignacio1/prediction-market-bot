@@ -37,7 +37,7 @@ def settle_rows(rows, markets: dict[str, dict]) -> list[dict]:
             continue
         out.append({"run_id": r["run_id"], "market_ticker": r["market_ticker"], "market_type": r["market_type"],
                     "band": r["band"], "outcome": y, "p_yes": r["p_yes"], "mid": r["mid"],
-                    "brier_model": (r["p_yes"] - y) ** 2, "brier_market": (r["mid"] - y) ** 2,
+                    "settle_source": "kalshi_result", "brier_model": (r["p_yes"] - y) ** 2, "brier_market": (r["mid"] - y) ** 2,
                     "model_id": r["model_id"], "e_net_yes_k007": r["e_net_yes_k007"],
                     "e_net_no_k007": r["e_net_no_k007"], "start_time_utc": r["start_time_utc"]})
     return out
