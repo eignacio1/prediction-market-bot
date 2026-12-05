@@ -1,4 +1,20 @@
 # W147.2 handoff — candidate `map_arm` logging (GG-2057) — PR #736 (draft)
+<!-- session-meta
+task_id: W147.2
+tier: STANDARD
+timestamp: 2026-12-05T22:10:00Z
+commit: 0410fdf
+one_line_summary: W147.2: candidate blocks log map_arm (the map's own arm); readers score it; PR #736 draft, unmerged, counts need a box read
+gg_touched: GG-2057 (fix in PR #736, not resolved until merged)
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: PROOF
+gap_measure: P2
+gap_delta: none (no measured count yet; contaminated-row counts need map_arm_contamination_read on the box after merge)
+pattern_sweep: grep router_candidates / rec.get("arm") in src/ scripts/ tests/ -> 5 readers fixed (candidate_arms_read, weekly, leaf_map_v2_forward, web_dashboard; nhl_depth_recount does not read arm; props_arm_orders left by design); docs/PREREGs not swept line by line
+surface_delta: 0 (one read-only box task allowlisted, no cron/service)
+-->
+
 **Purpose / measure:** PROOF (P2). A challenger's forward evidence must be its own arm.
 
 ## Done
