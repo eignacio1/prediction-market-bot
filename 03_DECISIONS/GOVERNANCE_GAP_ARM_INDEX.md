@@ -2,7 +2,7 @@
 
 Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 359 of 382 are auto and unreviewed.
 
-**Counts:** Core=258 (156 OPEN), MLB=54 (20 OPEN), NBA=47 (24 OPEN), NHL=23 (11 OPEN) — 382 live gaps.
+**Counts:** Core=258 (156 OPEN), MLB=54 (20 OPEN), NBA=47 (22 OPEN), NHL=23 (11 OPEN) — 382 live gaps.
 
 ## Core (258)
 
@@ -365,8 +365,8 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2010 — OPEN · MEDIUM _(auto)_: NBA / NFL moneyline rows land on leaves the frozen v1 leaf map has never seen (`leaf_not_in_map`), so layer 4 
 - GG-2015 — RESOLVED · MEDIUM _(auto)_: NBA seat tensions fail two tests on the PR #609 branch (NBA-T10 evidence; NBA_TENSIONS.md differs from its ren
 - GG-2016 — OPEN · LOW _(auto)_: NBA matchup class has no point-in-time shot-zone data; engine v4 uses box-score proxies and assumes orthogonal
-- GG-2033 — OPEN · HIGH _(auto)_: ESPN returns 403 to the box; every NBA shadow that needs tip-offs has been silent since 2026-12-02 ~03:41Z (W1
-- GG-2036 — OPEN · HIGH _(auto)_: NBA box scores have no permitted source while ESPN 403s the box: EXP-047 family means, the combo shadow and th
+- GG-2033 — RESOLVED · HIGH _(auto)_: ESPN returns 403 to the box; every NBA shadow that needs tip-offs has been silent since 2026-12-02 ~03:41Z (W1
+- GG-2036 — RESOLVED · HIGH _(auto)_: NBA box scores have no permitted source while ESPN 403s the box: EXP-047 family means, the combo shadow and th
 - GG-2038 — OPEN · LOW _(auto)_: Legacy NBA paper paths and the lineup-window capture hit the ESPN 403 and say nothing (W139.1)
 - GG-2040 — OPEN · MEDIUM _(auto)_: The vendored NBA schedule is a snapshot: no refresh path, no amendment feed, scope limited to the regular seas
 - GG-2046 — OPEN · HIGH _(auto)_: NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provi
