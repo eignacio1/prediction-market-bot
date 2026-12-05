@@ -55,11 +55,14 @@ closed (H-DEPTH-PAM-WR-1, parked for R&D)"; leaves stay RIDE / no bet; no cell, 
 **Modal outcome (pre-registered): NOT YET JUDGED through 2026-27.** If judged later, no leaf-arm earned: the line already prices receiver talent and the
 opposing defence (W94.2, W110.1: factor leaves on the NFL board earned no arm).
 
-## 6. Descriptive look-back (not a verdict; `12_EXPLORATORY/nfl_pam_wr_splits/lookback.py`, results added after the code lands)
-Leaves recomputed as-of each 2025 and 2026 game from the depth snapshots that exist and the records effective that date; counts per leaf and `unknown` only.
-Any net figure is printed with its unadjusted interval and moves no arm.
+## 6. Descriptive look-back (not a verdict; `12_EXPLORATORY/nfl_pam_wr_splits/lookback.py`, `lookback_results.json`; added 2026-12-05 after the code landed, no outcome joined)
+Counts of team-sides per leaf at game day 12:00Z minus 24 h, from the depth snapshots and records that existed then (a 2025 game reads the 2024-season
+records). **2025 regular season: 544 team-sides, 96 unknown** (early weeks: the state holds the 2025 and 2026 defence games only, so a 2025 defence has fewer than
+3 prior games until its third game; the 2024 defence games are not in the compact state), 64 `norec`, the other 384 spread over the nine mix x defence leaves at
+30-54 each. **2026 so far: 360 team-sides, 0 unknown, 61 `norec`**, nine mix leaves at 26-40 each, `norec` 20-21 per defence tercile. Every one of the 12 leaves is
+populated in both seasons; with 272 games a season the per-leaf counts stay far below the judged n of section 4. No net, price or arm is read here.
 
 ## 7. Guardrails
 No cron, order, stake, cell or model change; `kelly_fraction` 0. With the flag off the supply output and the passing-yards row are byte-identical
 (`tests/test_w145_3_nfl_pam_wr_splits.py`). The passing-yards model_p, the frozen model and its sha256 are untouched. Memory on a real slate is measured and
-reported in the handoff (limit 10 MB).
+measured 2026-12-05 on a real week (14 games, 560 team-total rows through `default_supply` + `router_fields`, fresh interpreter per variant, local Mac): peak RSS 83.1 MB flag off, 83.8 MB flag on, +0.7 MB (limit 10 MB; the box's own number is not measured).
