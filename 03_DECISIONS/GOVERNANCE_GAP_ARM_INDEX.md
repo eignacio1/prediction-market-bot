@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 227 of 239 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 222 of 234 are auto and unreviewed.
 
-**Counts:** Core=171 (132 OPEN), MLB=22 (6 OPEN), NBA=31 (21 OPEN), NHL=15 (10 OPEN) — 239 live gaps.
+**Counts:** Core=168 (133 OPEN), MLB=20 (6 OPEN), NBA=31 (21 OPEN), NHL=15 (10 OPEN) — 234 live gaps.
 
-## Core (171)
+## Core (168)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -125,11 +125,9 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1331 — OPEN · LOW _(auto)_: News timing is not a measured routing condition
 - GG-1332 — OPEN · MEDIUM _(auto)_: No measured momentum transition table exists
 - GG-1333 — OPEN · LOW _(auto)_: FADE not replayed against shadow ledgers
-- GG-1334 — CLOSED-AS-ARTIFACT · MEDIUM _(auto)_: RIDE replay is in-sample
 - GG-1300 — OPEN · MEDIUM _(auto)_: No archive of observed news-report timestamps; the W90.3 news/no-news split is a calendar proxy
 - GG-1292 — OPEN · MEDIUM _(auto)_: The ride hold-out scan is underpowered: 52-121 games per family, 1 of 1,850 discovery cells testable
 - GG-1293 — OPEN · MEDIUM _(auto)_: W90.1 Part A undone items
-- GG-1340 — CLOSED-AS-ARTIFACT · MEDIUM _(auto)_: Hourly-candle method fails the overlap bucket-agreement bar against the 20-min snapshot method, so the W91.1 b
 - GG-1341 — OPEN · MEDIUM _(auto)_: Kalshi public market-data rate limit (~4 req/s global, 429s) makes every-strike candle fetch infeasible in one
 - GG-1395 — OPEN · LOW _(auto)_: W93.3 too few archive snapshots and zero settlements for engine-vs-market scoring
 - GG-1480 — OPEN · LOW _(auto)_: Docs-only pushes under `12_EXPLORATORY/` run the full deploy gate (up to 23 min)
@@ -147,10 +145,8 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1774 — OPEN · MEDIUM _(auto)_: `flock -w 240` cron lines exit silently on lock timeout (v3 confirmed; other lanes not audited)
 - GG-1896 — OPEN · LOW _(auto)_: Shadow rows cannot carry size_for: the pregame_shadow safety test forbids c4_risk_engine imports (W113.1)
 - GG-1897 — OPEN · MEDIUM _(auto)_: Same-game cap has no joint draws: only same market and side merge until 113.3 (W113.1)
-- GG-1932 — RESOLVED · LOW _(auto)_: W113.1 filter_supply has not yet picked up the 12 distance filters (W113.4)
 - GG-1933 — OPEN · MEDIUM _(auto)_: NFL layer 3 is 0 on the box: NflProviders snapshots are not on disk there (W114.2)
 - GG-1951 — OPEN · MEDIUM _(auto)_: Layer 3 credits a cell from the split file, not from rows that fired a kept split (W116.3)
-- GG-1952 — RESOLVED · LOW _(auto)_: NBA_PLAYER_POINTS rows get no filters: "nba_event_ticker_unparsed" (W116.3)
 - GG-1937 — OPEN · MEDIUM _(auto)_: Kalshi's own market history is not usable as a prior until its candles are parsed (W116.1)
 - GG-1938 — OPEN · MEDIUM _(auto)_: Settled shadow rows carry no filter column, so router v2 cannot fit the filter level (W116.1)
 - GG-1943 — OPEN · MEDIUM _(auto)_: rest_inside is cancelled at 60 s on the arm path but the model's rest_inside evidence is the never-cancelled A
@@ -177,8 +173,9 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2049 — OPEN · HIGH _(auto)_: Box disk 74% and growing 0.5 %/day: the install budget gate now refuses every new install (projected 89-93% in
 - GG-2051 — OPEN · MEDIUM _(auto)_: The leaf-map reader cannot side POT_OF_GOLD: `LeafMap.decide` returns NO_BET `unknown_arm:POT_OF_GOLD` althoug
 - GG-2052 — OPEN · MEDIUM _(auto)_: OPERATOR_DIRECTIVES.md carries none of the operator's directives from 11-24 onward (last reviewed 11-11) (SW-1
+- GG-2054 — OPEN · HIGH _(auto)_: The Mac's root checkout sat on branch w120-2-candidate-arms, 1,105 commits behind main: two "vanished" blocks 
 
-## MLB (22)
+## MLB (20)
 
 - GG-004 — OPEN · HIGH: EV Validation Benchmark Was Never the Commercial Question
 - GG-060 — IN PROGRESS · MEDIUM: Silent Success Indistinguishability: Zero Bets from "No Edge" Looks Identical to Zero Bets from Pipeline Failu
@@ -199,8 +196,6 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-674 — OPEN · MEDIUM _(auto)_: Sport defaults and registry dependence: venue layer defaults to NBA, C7 drift baselines NBA/MLB only, NBA regi
 - GG-842 — WATCH ITEM · LOW _(auto)_: t4-mlb armed message names only the legacy flag path
 - GG-1342 — WATCH ITEM · LOW _(auto)_: Ride cells have no scored look until MLB resumes: forward looks start 2027-04
-- GG-1430 — CLOSED-AS-ARTIFACT · LOW _(auto)_: W94.Q two KXMLBHIT T0-2h 20-25c cells in 89.2 do not reproduce
-- GG-1431 — CLOSED-AS-ARTIFACT · LOW _(auto)_: W94.Q reported n differs from re-run n (KXMLBSPREAD 186 vs 179; 91.2 net2-5c 117 vs 202/324)
 - GG-2053 — OPEN · LOW _(auto)_: `MLB Games Cache Sync` fails every scheduled run in the offseason (`cache last Final 2026-10-28 is >21d behind
 
 ## NBA (31)
