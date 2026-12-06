@@ -1172,13 +1172,13 @@
     },
     {
       "id": "B-196",
-      "status": "NEXT",
+      "status": "NOW",
       "lane": "proof",
       "rank": "execution",
       "wave": "",
       "title": "H-EXEC-4 readers drop placement=\"earned_leaf_taker\" orders (SW-10 D14 amendment), after Look 2 and before Look 3 (12-15 10:00Z); count excluded per look",
       "measure": "E1 / E2 for the first earned leaf; ADR-0076 qualification",
-      "why": "SW-10 D14, operator 12-06 13:29 PT. exec_fills.py / join.py are in Look 2's closure: not before 12-08 10:00Z. Look 3 must not run until merged.",
+      "why": "SW-10 D14, operator 12-06 13:29 PT. exec_fills.py / join.py are in Look 2's closure: not before 12-08 10:00Z. Look 3 must not run until merged. | W150 audit: look_3_cut -> ab_read already drops and counts them; W150.3 proves it end to end; no edit to exec_fills / join.",
       "source": "SW-10 D12",
       "order": 94
     }
