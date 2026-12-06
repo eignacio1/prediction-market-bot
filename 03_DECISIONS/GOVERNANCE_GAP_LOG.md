@@ -3018,20 +3018,26 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 
 W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by the newest `ts_utc` in `data/shadow/nfl_inplay/*.jsonl` except `pass_log.jsonl`. With `PM_NFL_INPLAY_SOURCE=apisports` the same directory also gets `apisports_capture.jsonl` (one row per live game per poll, from kickoff) and `_apisports_state.json` (not jsonl). Capture rows are written at every poll in Q1-Q4 whether or not a T5 price is made, so with the timer unit undeclared (stage 1 of the flip) the probe reads healthy while no `*_T5.jsonl` row exists, the exact failure the `pass_log.jsonl` exclusion was added to prevent (W140.1). Not fixed here: the block says rebase on #737 before touching `silent_arms.py` and #737 was still a draft at 12-05 14:30 PT. **Fix:** exclude `apisports_capture.jsonl` in the same list comprehension (and add it to its test), in the change that flips the source. **Closes when** a flag-on pass with captures and no T5 row reads SILENT or CLOCK_UNVERIFIED in the probe. Companion: B1H counts T5 cells by their exact `nfl_<family>_T5.jsonl` file, so it is not fooled by the capture file.
 
+### GG-2060 — demo_cancel_sweeper holds 107-142 MB through the evening NBA/NHL window; not touched before Look 2 (W148.2, 12-05)
+**Status:** OPEN · **Severity:** LOW · **Pillar:** PLUMBING
+**Opened:** 2026-12-05 · W148.2 (B-149) · **Source:** `mem_sample_read` 20261205T213216Z: top process in the dips at 17Z-21Z includes `demo_cancel_sweeper.py` 107-142 MB.
+**What:** the sweeper is a 10-second loop that is resident at the hourly minima under the 250 MB floor. It sets how long demo orders rest, which is Look 2's population (H-EXEC-4), so W148.2 did not read, change or profile it (block rule: no touch before 2026-12-08 10:00Z).
+**Fix (not done here):** after Look 2, measure its peak with tracemalloc on a box-sized `demo_fill_policy.jsonl`, then stream / bound whatever it holds. The window files that block.
 
-### GG-2060 — placement/join.py hard-codes cancel_rule "cancel_60s" on every arm order: crossed orders (20 s) and the earned-leaf taker orders are mislabelled (found by W148.1)
+
+### GG-2061 — placement/join.py hard-codes cancel_rule "cancel_60s" on every arm order: crossed orders (20 s) and the earned-leaf taker orders are mislabelled (found by W148.1)
 **Status:** OPEN · **Severity:** LOW
 **Opened:** 2026-12-05 · W148.1 · **Pillar:** EXECUTION
 **What:** `c5_execution/placement/join.py` ~247 (`model_records`) writes `"cancel_rule": "cancel_60s"` for every record ("every record here is an arm order: arm_orders.act schedules the 60 s cancel", GG-1943). Since W144.3 a crossed order (`placement` `branch_cross`) is scheduled with the branch's 20 s lifetime, and W148.1's `earned_leaf_taker` orders will be too. The placement model would read both as 60 s orders. Nothing is wrong today: the taker is OFF and the A/B is OFF.
 **Fix (not done here):** `join.py` is in H-EXEC-4 Look 2's import closure (12-08 10:00Z); edit it after Look 2 is read: carry `taker_lifetime_s` / the branch's `lifetime_s` through `fill_join.SLIM_ORDER_KEYS` and label `cancel_<n>s` from it. Rule 11: W148.1 registers it and does not fix it.
 
-### GG-2061 — Closing-line value AT THE FILL is built as a pure function but not wired to any reader (W148.1)
+### GG-2062 — Closing-line value AT THE FILL is built as a pure function but not wired to any reader (W148.1)
 **Status:** OPEN · **Severity:** LOW
 **Opened:** 2026-12-05 · W148.1 · **Pillar:** PROOF
 **What:** `closing_line` scores the shadow row's ask, not a fill. `earned_leaf_taker.clv_at_fill(fills, closes)` scores close minus the fill price actually paid (the side's own frame), from `fill_join` records joined by order_id and the archive closes `closing_line` already builds. It is tested on fixtures only. No box task runs it: `fill_join.run` needs authenticated demo GETs and a new task is a surface change (Hard Rule 14).
 **Fix (not done here):** when the first taker fill exists, add the call to `closing_line_read` (or a sibling read-only task), with the closes built by `closing_line`'s own loader. Descriptive only (PREREG s5: never a verdict).
 
-### GG-2062 — The NFL per-leaf withholding has no switch: SW-10 D3's "lift after Look 2" is a code change, and it lifts every NFL per-leaf leaf, not only the earned one (found by W148.1)
+### GG-2063 — The NFL per-leaf withholding has no switch: SW-10 D3's "lift after Look 2" is a code change, and it lifts every NFL per-leaf leaf, not only the earned one (found by W148.1)
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-05 · W148.1 · **Pillar:** EXECUTION
 **What:** `arm_orders.is_nfl_per_leaf` is unconditional code (W117.1 A3). W148.1's taker call sits after its return, as the block says, so switching `PM_EARNED_LEAF_TAKER` on places NOTHING until that return is changed. The qualification PREREG s2 prefers lifting for this leaf only; D3 as written lifts for all NFL per-leaf leaves, and every other leaf's orders would then be placed resting (adversely selected, not part of the test). The 12-08 flip therefore needs: (1) a code change to `is_nfl_per_leaf` (a switch, or "except the earned leaf"), (2) the taker switch, (3) a deploy.

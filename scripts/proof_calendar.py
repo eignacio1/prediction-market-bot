@@ -74,6 +74,11 @@ STATIC = [
      "fixed_look": "2027-01-12", "second": "state: continues into the 2027 regular season; second scored look when >= 337 games per family",
      "modal": "NOT DISTINGUISHABLE at Look 1 ~85% (family PASS ~5%)",
      "note": "dated look after the last 2026 game (2027-01-10); UNDERPOWERED by construction (MDE ~0.032 at n=165); counts every KXNFL game-day seen"},
+    {"id": "H-DEPTH-NFL-V3-1", "tests": "NFL v3 weather / matchup inputs + priced shift as logged-only router splits: per-leaf arm net after costs, game-clustered (W148.3)",
+     "sport": "NFL", "freeze": "2026-12-05", "need": 1161, "unit": "games", "family": "KXNFL",
+     "modal": "NOT YET JUDGED through 2026-27 (windy / cold / wet leaves never judged alone); if judged, no leaf-arm earned",
+     "note": "need = 3 tercile leaves x 387 games (5c lift, ladder families) at even fill; 619 per leaf for side families, 1,074 / 1,718 at 3c (PREREG 12_EXPLORATORY/nfl_v3_splits). "
+             "Counts every KXNFL game-day since freeze: an UPPER bound while PM_NFL_V3_SPLITS is off (no row carries the field until the window turns it on)"},
 ] + [
     {"id": f"EXP-042 cell {i}", "tests": "W89.2 ride cell %d, forward (price archive after the 2026-10-28 freeze)" % i, "sport": "NFL" if i == 6 else "MLB",
      "freeze": "2026-10-28", "need": n, "unit": "games", "family": "KXNFL" if i == 6 else "KXMLB",

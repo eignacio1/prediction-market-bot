@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 230 of 242 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 231 of 243 are auto and unreviewed.
 
-**Counts:** Core=176 (141 OPEN), MLB=20 (6 OPEN), NBA=31 (21 OPEN), NHL=15 (10 OPEN) — 242 live gaps.
+**Counts:** Core=176 (141 OPEN), MLB=20 (6 OPEN), NBA=31 (21 OPEN), NHL=16 (11 OPEN) — 243 live gaps.
 
 ## Core (176)
 
@@ -179,9 +179,9 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2057 — OPEN · MEDIUM _(auto)_: Every candidate map's logged arm can be a live filter-split override, not the map's own arm (found by the W146
 - GG-2058 — OPEN · LOW _(auto)_: Closing-line value cannot be measured for the first earned leaf: every leaf row is its ticker's last shadow ro
 - GG-2059 — OPEN · MEDIUM _(auto)_: The NFL in-play silent-arm probe would read OK on `apisports_capture.jsonl` alone: it excludes only `pass_log.
-- GG-2060 — OPEN · LOW _(auto)_: placement/join.py hard-codes cancel_rule "cancel_60s" on every arm order: crossed orders (20 s) and the earned
-- GG-2061 — OPEN · LOW _(auto)_: Closing-line value AT THE FILL is built as a pure function but not wired to any reader (W148.1)
-- GG-2062 — OPEN · MEDIUM _(auto)_: The NFL per-leaf withholding has no switch: SW-10 D3's "lift after Look 2" is a code change, and it lifts ever
+- GG-2061 — OPEN · LOW _(auto)_: placement/join.py hard-codes cancel_rule "cancel_60s" on every arm order: crossed orders (20 s) and the earned
+- GG-2062 — OPEN · LOW _(auto)_: Closing-line value AT THE FILL is built as a pure function but not wired to any reader (W148.1)
+- GG-2063 — OPEN · MEDIUM _(auto)_: The NFL per-leaf withholding has no switch: SW-10 D3's "lift after Look 2" is a code change, and it lifts ever
 
 ## MLB (20)
 
@@ -240,7 +240,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2040 — OPEN · MEDIUM _(auto)_: The vendored NBA schedule is a snapshot: no refresh path, no amendment feed, scope limited to the regular seas
 - GG-2046 — OPEN · HIGH _(auto)_: NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provi
 
-## NHL (15)
+## NHL (16)
 
 - GG-403 — PARTIALLY RESOLVED · MEDIUM _(auto)_: NHL Kalshi OT/SO settlement treatment and TEAM_ALIASES unverified
 - GG-405 — OPEN · LOW _(auto)_: NHL shadow: T1 abstentions uninvestigated, T3 cron-window coverage and 2026 schedule match unverified, travel 
@@ -257,3 +257,4 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1936 — OPEN · MEDIUM _(auto)_: No free NBA / NHL closing-line history to give router v2 a long-history prior (W116.1)
 - GG-2026 — OPEN · LOW _(auto)_: NHL PIT archetypes are fit on one season (2025-26) and lack rush / cycle, zone starts, PP / PK time and xG: re
 - GG-2050 — OPEN · MEDIUM _(auto)_: nhl_inplay_shadow probe reads pass_log.jsonl, so it can never go SILENT; RUNTIME_REGISTRY still says the NHL i
+- GG-2060 — OPEN · LOW _(auto)_: demo_cancel_sweeper holds 107-142 MB through the evening NBA/NHL window; not touched before Look 2 (W148.2, 12

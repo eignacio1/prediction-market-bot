@@ -160,6 +160,7 @@ class NFLV3Challenger:
         self._libs: dict = {}
         self._games: dict = {}          # key -> GameState | reason str
         self._extra: dict = {}          # market_ticker -> row fields
+        self._shift: dict = {}          # market_ticker -> clamp(p_yes) - clamp(p_yes_v3_neutral); NOT on the row (W148.3 carry file only)
         self.skips: Counter = Counter()
         self.sha = params_sha256()
         self.model_id = f"nfl_board_v3@{self.sha[:12]}"
@@ -284,6 +285,7 @@ class NFLV3Challenger:
         if pc is None or pn is None or p2 is None:
             return self._skip("leg_unpriced")
         clamp = lambda x: min(max(x, 1e-4), 1 - 1e-4)  # noqa: E731
+        self._shift[market_ticker] = clamp(pc) - clamp(pn)
         self._extra[market_ticker] = {
             "p_yes_v3_neutral": clamp(pn), "p_yes_board_v2": clamp(p2), "v3_inputs": gs.inputs,
             "ml_tie_rule_unverified": p["market_type"] == "NFL_MONEYLINE"}
@@ -340,5 +342,9 @@ def run_stage(*, list_markets, cells: list, kickoff_for, providers, ledger_dir: 
            "written": res["written"], "skipped": res["skipped"], "challenger_skips": dict(fc.skips), "list_failed": list_failed,
            "n_draws": n_draws, "elapsed_s": round(time.monotonic() - t0, 1), "peak_rss_mb": round(rss_mb(), 1),
            "params_sha256": fc.sha, "error": None}
+    from prediction_market_bot.decision_trees import nfl_v3_splits as v3s
+    if v3s.v3_splits_on():                  # W148.3: PM_NFL_V3_SPLITS (OFF): the carry file the router row reads; never touches the ledger rows
+        rec["carry"] = v3s.write_carry(ledger_dir, {v3s.game_key(*k): g.inputs for k, g in fc._games.items() if isinstance(g, GameState)},
+                                       fc._shift, now_v3)
     append_attempt(ledger_dir, rec)
     return rec

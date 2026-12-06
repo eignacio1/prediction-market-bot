@@ -62,12 +62,30 @@ def abbr_id_map(raw: str) -> dict:
     return out
 
 
-def load_history(raw: str) -> pd.DataFrame:
-    """Team-game table from a rebuilt event store (``<raw>/schedule|espn_schedule|team_box``)."""
+def _concat_kept(parts, keep=None) -> pd.DataFrame:
+    """Concat frames as they arrive, keeping only rows whose game_id (as str) is in ``keep`` (None = all). One source frame is live at a time."""
+    out = []
+    for part in parts:
+        out.append(part if keep is None else part[part["game_id"].astype(str).isin(keep)])
+        del part
+    return pd.concat(out, ignore_index=True)
+
+
+def load_history(raw: str, min_season: Optional[int] = None) -> pd.DataFrame:
+    """Team-game table from a rebuilt event store (``<raw>/schedule|espn_schedule|team_box``).
+
+    ``min_season`` (W148.2 / B-149, default None = every season, as before): drop seasons below it BEFORE the concat, one file at a time.
+    A caller passes it only for a window it can prove (``ratings.add_ratings`` reads the previous season's full means and nothing older), so the
+    kept rows, and every number built from them, are the same; the older seasons were being held for nothing, 3 times every ten minutes."""
     # W139.3 (GG-2030): read only the columns tip_table / team_game_table use. The output table is the same frame; the unused columns of the
     # season-long box store were being held for nothing, three times every ten minutes (live, live_v2, live_v3 each load the history).
-    rd = lambda n, cols: pd.concat([pd.read_parquet(f, columns=_present(f, cols)) for f in sorted(glob.glob(f"{raw}/{n}/*.parquet"))], ignore_index=True)
-    sch, esp, tb = rd("schedule", SCHEDULE_COLS), rd("espn_schedule", ESPN_COLS), rd("team_box", TEAM_BOX_COLS + tuple(F.SHOT_COLS))
+    rd = lambda n, cols, keep=None: _concat_kept((pd.read_parquet(f, columns=_present(f, cols)) for f in sorted(glob.glob(f"{raw}/{n}/*.parquet"))), keep)
+    sch, esp = rd("schedule", SCHEDULE_COLS), rd("espn_schedule", ESPN_COLS)
+    keep = None
+    if min_season is not None:
+        sch = sch[sch["season"] >= min_season]
+        keep = set(sch["game_id"].astype(str))
+    tb = rd("team_box", TEAM_BOX_COLS + tuple(F.SHOT_COLS), keep)
     tg = F.team_game_table(sch, tb, P.tip_table(sch, esp))
     return tg[tg["season_type"] == "regular-season"].reset_index(drop=True)   # 93.3 scored regular season only
 
@@ -290,7 +308,7 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
         out_dir: Path = OUT_DIR, archive_dir: Path = ARCHIVE_DIR) -> dict:
     """Log rows for every game whose tip - 60 min has passed and that is not yet logged. Idempotent per event."""
     now = now or datetime.now(timezone.utc)
-    hist = load_history(raw)
+    hist = load_history(raw, min_season=CAL_SEASON - 1)   # W148.2: calibrate() reads CAL_SEASON with CAL_SEASON-1 as prior; team_rating reads SEASON-1 = CAL_SEASON
     tg = pd.concat([hist, current_tg[current_tg["season_type"] == "regular-season"]], ignore_index=True)
     cal = calibrate(hist)
     pid = frozen_params_hash(cal)

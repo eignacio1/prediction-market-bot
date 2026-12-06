@@ -119,7 +119,6 @@ scripts/pam_nfl_pit_build.py::pos_map::pd.read_parquet = 1 one-off
 scripts/pam_nhl_pit_build.py::load::pd.read_parquet = 1 one-off
 scripts/pam_state_backfill_nba.py::load_inj::json.load = 1 one-off
 scripts/pam_state_backfill_nba.py::rd::pd.read_parquet = 1 one-off
-scripts/passyds_prekickoff_snapshot.py::load_kickoffs::pd.read_parquet = 1 recurring
 scripts/phase0_market_survey.py::_load::json.load = 1 recurring
 scripts/phase0_refresh_markets.py::main::read_text = 1 one-off
 scripts/project_ops.py::_load_json::read_text = 1 one-off

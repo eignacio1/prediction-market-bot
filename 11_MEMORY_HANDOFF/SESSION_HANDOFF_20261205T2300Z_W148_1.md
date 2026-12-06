@@ -6,24 +6,24 @@ tier: STANDARD
 timestamp: 2026-12-05T23:00:00Z
 commit: see PR #739
 one_line_summary: W148.1: earned-leaf taker demo orders (cross to the far touch) built OFF behind PM_EARNED_LEAF_TAKER; refuses before Look 2; ab_read drops them; no live order placed
-gg_touched: GG-2060, GG-2061, GG-2062 (opened)
+gg_touched: GG-2061, GG-2062, GG-2063 (opened)
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: EXECUTION
 gap_measure: E1/E2 on the earned leaf (the order path now exists; E1 stays 0 until the window turns it on after Look 2)
 gap_delta: none yet (built OFF; no fill)
-pattern_sweep: placement tag drop checked in ab_read.look_3_cut + read_ab (the two A/B consumers); grep of src/ scripts/ for other readers of `placement` that pool orders: only join.model_records (GG-2060, Look 2 closure, not edited)
+pattern_sweep: placement tag drop checked in ab_read.look_3_cut + read_ab (the two A/B consumers); grep of src/ scripts/ for other readers of `placement` that pool orders: only join.model_records (GG-2061, Look 2 closure, not edited)
 surface_delta: 0 (one new module, no cron, no service, no box task)
 -->
 
 **Trigger:** block complete. Draft PR #739. Merge on green, then `deploy_truth_read`.
 
 ## The switch line
-`PM_EARNED_LEAF_TAKER` (ORDER switch, default OFF, commented in `deploy/demo_fill.env`, not in `LOGGING_KEYS`). In code it refuses before **2026-12-08T10:00Z** even when ON. **ON alone still places nothing:** the NFL per-leaf withholding (`is_nfl_per_leaf`) returns before the taker's call and has no switch (GG-2062). The 12-08 flip is: leaf-scope the lift (one line) + uncomment the switch + deploy.
+`PM_EARNED_LEAF_TAKER` (ORDER switch, default OFF, commented in `deploy/demo_fill.env`, not in `LOGGING_KEYS`). In code it refuses before **2026-12-08T10:00Z** even when ON. **ON alone still places nothing:** the NFL per-leaf withholding (`is_nfl_per_leaf`) returns before the taker's call and has no switch (GG-2063). The 12-08 flip is: leaf-scope the lift (one line) + uncomment the switch + deploy.
 
 ## Needs your decision / flags for Earl
 - **The 20 s order lifetime** is my build parameter; the PREREG is silent. It is the crossed-order lifetime `placement_v2` derived, and the one W144.3's branch already uses. Alternative: 60 s (today's). Said in `12_EXPLORATORY/earned_leaf/TAKER_W148_1.md`.
-- **The lift is not leaf-scoped as D3 reads** (GG-2062): lifting the withholding for all NFL per-leaf leaves puts resting orders on every other NFL leaf. The PREREG s8 option 2 (this leaf only) needs one line; the window's call.
+- **The lift is not leaf-scoped as D3 reads** (GG-2063): lifting the withholding for all NFL per-leaf leaves puts resting orders on every other NFL leaf. The PREREG s8 option 2 (this leaf only) needs one line; the window's call.
 - Read beside this: archive CLV for the leaf is -0.53c at the ask and +0.01c at the mid (W147.3). The taker pays that half-spread by design; the +0.075 is a settlement number, not closing-line movement.
 
 ## Proofs

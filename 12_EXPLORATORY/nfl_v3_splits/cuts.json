@@ -1,0 +1,13 @@
+{
+ "book_id": "matchup_book_v3@32c4c2a29848",
+ "n_games": 544,
+ "pass_sum_q33": -0.03399,
+ "pass_sum_q67": 0.05025,
+ "pass_sum_sd": 0.09864,
+ "seasons": [
+  2024,
+  2025
+ ],
+ "side_diff_q67": 0.07084,
+ "side_diff_sd": 0.15029
+}
