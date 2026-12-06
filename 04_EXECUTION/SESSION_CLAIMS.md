@@ -1655,3 +1655,4 @@
 | 2026-12-06T22:06:42Z | W147.1 | CLOSED — merge confirmed, HEAD (7ff8ddb) is ancestor of origin/main — W147.1 D6 NBA props layers 3-5 connector merged as #735 (8832d97) by W149.1 |
 | 2026-12-06T22:06:44Z | W147.4 | CLOSED — merge confirmed, HEAD (35f102c) is ancestor of origin/main — W147.4 props order rows carry size_for merged as #733 (7045568) by W149.1; stake flat, switch OFF |
 | 2026-12-06T22:06:46Z | W149.1 | CLOSED — merge confirmed, HEAD (b57a81a) is ancestor of origin/main — W149.1 landed #735 + #733, orders identical switch OFF, box at origin/main; d6_read after-count pending 04Z window |
+| 2026-12-06T22:16:48Z | W149.1 | CLOSED — W149.1: landed #735 (D6 NBA props layers 3-5, 8832d97) and #733 (props order rows carry size_for, 7045568); orders identical with switch off; box at origin/main; d6_read after-count NOT yet read (16Z-04Z blackout) (commit `7045568`) |

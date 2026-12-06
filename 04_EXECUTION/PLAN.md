@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-06T22:00:00Z (W149.5 — W149.5: OPEN gaps 182 -> 173 (live grep). #737 batch 1 landed (7), GG-256 and GG-2055 closed with evidence; #737 batch 2 (79 gaps archived unfixed) held for Earl.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261206T2200Z_W149_5.md` for full session detail.
+**Last reviewed:** 2026-12-06T22:15:00Z (W149.1 — W149.1: landed #735 (D6 NBA props layers 3-5, 8832d97) and #733 (props order rows carry size_for, 7045568); orders identical with switch off; box at origin/main; d6_read after-count NOT yet read (16Z-04Z blackout)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261206_W149_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

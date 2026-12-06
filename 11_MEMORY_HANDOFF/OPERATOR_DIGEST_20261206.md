@@ -16,3 +16,6 @@ Three small follow-up gaps are logged. Moves: Execution, built but not yet filli
 
 ## W149.5 — gap cleanup
 Open gaps went 182 to 173; nine closed with proof, no money, orders or sizing touched. One call for you: a prior draft (#737) would hide 79 more gaps by filing them in the archive without fixing any. I left it out; say yes only if you want a shorter list that fixes nothing.
+
+## W149.1 — NBA player-prop plumbing landed (DEPTH)
+Two waiting changes are now merged and on the box: the one that lets the depth scorecard count NBA player props, and the one that records how big each prop bet would be sized. Real bets are untouched: still flat $1 demo orders, zero real money. I replayed 1,500 fake prop rows through old and new code with the sizing switch off, and every order came out identical. Memory use rose about 8 MB in that test. Not done yet: the actual before/after scorecard count, because the box is off-limits for that read until 04:00 UTC tonight. I also can't yet say the live props process restarted on the new code.
