@@ -1643,3 +1643,4 @@
 | 2026-12-06T20:11:12Z | W148.5 | CLOSED — merge confirmed, HEAD (ffb7e77) is ancestor of origin/main — B1H map fixed, T5 dry run + flip lines, ARITH decision queued; #741 merged |
 | 2026-12-06T20:41:12Z | W148.5 | CLOSED — merge confirmed, HEAD (c4cedce) is ancestor of origin/main — EXP-NFLINPLAY-003 (ARITH on API-Sports) pre-registered and decided yes; no code |
 | 2026-12-06T20:50:41Z | W148.3 | CLOSED — NFL engine v3 credited in D1 (matchup, weather); H-DEPTH-NFL-V3-1 pre-registered and a logged-only nfl_v3 router field wired behind PM_NFL_V3_SPLITS (OFF); PR #738 open, guard red from main (commit `see PR #738`) |
+| 2026-12-06T21:00:40Z | W148.1 | CLOSED — W148.1: earned-leaf taker demo orders (cross to the far touch) built OFF behind PM_EARNED_LEAF_TAKER; refuses before Look 2; ab_read drops them; no live order placed (PR #739 merged) (commit `e0b8f61`) |
