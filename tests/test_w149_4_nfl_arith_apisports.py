@@ -35,7 +35,8 @@ def _sha(monkeypatch):
 @pytest.mark.parametrize("extra", [{}, {r.ARITH_ENV: ""}, {r.ARITH_ENV: "espn"}, {r.ARITH_ENV: "0"}, {r.ARITH_ENV: "on"}])
 def test_off_output_is_byte_identical_to_the_base_runner(tmp_path, extra):
     drv.run_day(r, tmp_path, {**OFF, **extra})
-    got, want = drv.snapshot(tmp_path), drv.snapshot(GOLDEN)
+    got = drv.snapshot(tmp_path)
+    want = {k[:-len(".golden")]: v for k, v in drv.snapshot(GOLDEN).items()}      # *.jsonl is git-ignored: the golden files carry a suffix
     assert sorted(got) == sorted(want)
     for name in want:
         assert got[name] == want[name], name
