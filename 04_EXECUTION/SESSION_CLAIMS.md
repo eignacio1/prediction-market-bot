@@ -1650,3 +1650,4 @@
 | 2026-12-06T21:32:21Z | W149.1 | W149.1 land #735 + #733 (D6 NBA props). PURPOSE: DEPTH D6 NBA per-layer counts (props credited) |
 | 2026-12-06T21:32:27Z | TBD | W149.3 arm contamination: why 38k NBA router_v2 / 57k nba_depth rows have leaf ids not in the artifact; own_arm/is_legacy in descriptive readers. PURPOSE: PROOF P1 (rows a forward test can use) |
 | 2026-12-06T21:32:33Z | TBD | W149.4 BREADTH B1H: ARITH on API-Sports runner switch PM_NFL_INPLAY_ARITH_SOURCE (OFF). PURPOSE: B1H +4 NFL ARITH cells once flipped |
+| 2026-12-06T21:32:34Z | W149.5 | W149.5 gap burn — PURPOSE: PLUMBING (OPEN gaps 182 -> toward 130) |
