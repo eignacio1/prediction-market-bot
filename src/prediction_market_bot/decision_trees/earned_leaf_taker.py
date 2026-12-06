@@ -7,7 +7,7 @@ resting order would test something the look did not measure. PREREG_QUALIFICATIO
 What this module decides, and nothing else:
   * price     the side's best ask at order time (the far touch): ``placement.policy.price_for("cross", ...)``, the book already read by
               ``demo_fill_policy.decide`` for this order.
-  * lifetime  ``placement_v2.LIFETIME_S`` (20 s, the derived crossed-order lifetime). The PREREG is silent on a lifetime: this is a BUILD
+  * lifetime  the placement branch's crossed-order lifetime (20 s, the derived crossed-order lifetime). The PREREG is silent on a lifetime: this is a BUILD
               PARAMETER, stated in TAKER_W148_1.md and flagged for Earl in the handoff.
   * size      none. The stake is whatever ``arm_orders.sized_stake`` already produced (PREREG s4: "No new size", no cap invented).
 
@@ -32,7 +32,7 @@ from datetime import datetime, timezone
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from prediction_market_bot.c5_execution.placement import policy as plc
-from prediction_market_bot.decision_trees import placement_v2 as v2
+from prediction_market_bot.decision_trees import placement_branch as pb
 
 SWITCH_ENV = "PM_EARNED_LEAF_TAKER"
 PLACEMENT = "earned_leaf_taker"
@@ -41,7 +41,7 @@ PLACEMENT = "earned_leaf_taker"
 LEAF_ID = "NFL|NFL_SPREAD|T3|4|down"
 ARM = "RIDE"
 NOT_BEFORE = datetime(2026, 12, 8, 10, 0, 0, tzinfo=timezone.utc)   # H-EXEC-4 Look 2 read time (SW-10 D3)
-LIFETIME_S = v2.LIFETIME_S
+LIFETIME_S = pb.v2.LIFETIME_S   # reached through placement_branch: nothing else may name the v2 module (test_w133_2)
 
 ORDER, SKIP, REFUSED = "ORDER", "SKIP", "REFUSED"
 SKIP_BOOK = "earned_leaf_taker_book_unusable"
@@ -83,7 +83,7 @@ def plan(row: dict, router: dict, arm: Optional[str], side: str, book: Optional[
     fields.update({"far_touch_price_yes": price_yes, "far_touch_paid": round(own_ask, 4), "taker_lifetime_s": LIFETIME_S,
                    "taker_book_yes_bid": bid, "taker_book_yes_ask": ask})
     try:
-        fields["taker_fee_est"] = round(float(v2.money.fee_rate(str(row.get("market_ticker") or "").split("-")[0],
+        fields["taker_fee_est"] = round(float(pb.v2.money.fee_rate(str(row.get("market_ticker") or "").split("-")[0],
                                                                  min(max(own_ask, 0.01), 0.99), "taker")), 5)
     except Exception:  # noqa: BLE001 - a fee estimate is evidence, never a gate; the fee actually charged comes from the fill
         fields["taker_fee_est"] = None
