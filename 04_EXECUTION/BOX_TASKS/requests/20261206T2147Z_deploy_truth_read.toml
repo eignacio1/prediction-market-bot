@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W149.2 post-merge read (#745); expect box HEAD behind main until the 12-08 deploy"
