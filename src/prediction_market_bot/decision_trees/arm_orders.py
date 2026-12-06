@@ -213,6 +213,36 @@ def is_nfl_per_leaf(row: dict, router: dict) -> bool:
     return bool(router.get("leaf_id")) and "leaf_arm:" in str(router.get("reason") or "")
 
 
+# W149.2 (SW-10 D3/D13, GG-2063): how far the NFL per-leaf withholding lifts. ONE order-path switch, read with pol.switch_value (override file, else env).
+#   unset / "withhold_all" / anything unrecognised  today's behaviour, byte-identical (fail closed)
+#   "earned_leaf"  withholding returns False only for the earned leaf's RIDE row AND only while PM_EARNED_LEAF_TAKER is on; the leaf never gets a resting order
+#   "lift_all"     D3 as written (every NFL per-leaf row is released), but the earned leaf's RIDE row is still taker-only (withheld when the taker is off)
+# Before elt.NOT_BEFORE (H-EXEC-4 Look 2 read, 2026-12-08T10:00Z) every value behaves as withhold_all: same reason string, one extra refusal field.
+SCOPE_ENV = "PM_NFL_PER_LEAF_SCOPE"
+SCOPE_WITHHOLD_ALL, SCOPE_EARNED_LEAF, SCOPE_LIFT_ALL = "withhold_all", "earned_leaf", "lift_all"
+SCOPE_REFUSAL = "before_look_2_read_2026-12-08T10:00Z"
+
+
+def per_leaf_scope(value: Optional[str] = None) -> str:
+    """The scope switch's effective value: "earned_leaf" / "lift_all" only on an exact (trimmed, case-insensitive) match, else "withhold_all"."""
+    v = str(pol.switch_value(SCOPE_ENV) if value is None else value or "").strip().lower()
+    return v if v in (SCOPE_EARNED_LEAF, SCOPE_LIFT_ALL) else SCOPE_WITHHOLD_ALL
+
+
+def nfl_per_leaf_withheld(row: dict, router: dict, arm: Optional[str], now: datetime) -> tuple[bool, dict]:
+    """(withheld, extra log fields) for a row that ``is_nfl_per_leaf`` flagged. Pure apart from reading the two switches.
+    The fields are only ever ``nfl_per_leaf_scope_refused`` (a non-default scope was set but Look 2 has not been read): evidence, never a gate."""
+    scope = per_leaf_scope()
+    if scope == SCOPE_WITHHOLD_ALL:
+        return True, {}
+    if now < elt.NOT_BEFORE:
+        return True, {"nfl_per_leaf_scope_refused": SCOPE_REFUSAL, "nfl_per_leaf_scope": scope}
+    taker_on = elt.is_on(pol.switch_value(elt.SWITCH_ENV))
+    if elt.applies(row, router, arm):   # the earned leaf: taker-only under both scopes, so a resting order for it can never be placed
+        return (not taker_on), {}
+    return (scope != SCOPE_LIFT_ALL), {}
+
+
 def is_routed(row: dict) -> bool:
     """True when the row carries a usable router decision (so the arm, not the old rule, owns it when ON)."""
     r = row.get("router")
@@ -258,8 +288,10 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
     if arm is None:
         return out(SKIP_EVENT, "no_bet" if router.get("branch") == "NO_BET" else "unrouted")
     if is_nfl_per_leaf(row, router):  # W117.1 A3, operator-approved 11-17 17:45 PT: NFL v1 per-leaf demo orders route to NO BET
-        base["arm_pre_nfl_rule"], base["arm"] = arm, "NO_BET"
-        return out(SKIP_EVENT, NFL_PER_LEAF_REASON)
+        held, extra = nfl_per_leaf_withheld(row, router, arm, now)   # W149.2: PM_NFL_PER_LEAF_SCOPE (unset = withhold all, as before)
+        if held:
+            base["arm_pre_nfl_rule"], base["arm"] = arm, "NO_BET"
+            return out(SKIP_EVENT, NFL_PER_LEAF_REASON, **extra)
     side = side_for(arm, row, router)
     if side is None:
         return out(SKIP_EVENT, "side_unavailable_or_disagrees", router_side=router.get("side"))
