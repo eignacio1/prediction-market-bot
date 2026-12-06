@@ -234,9 +234,32 @@ def layer5_net(leaves: List[dict]) -> dict:
     return {"games_logged": games, "scored": scored, "profitable": prof, "best_lo": best_lo, "basis": L5_BASIS}
 
 
+PROPS_MAP_TYPES = ("NBA_PLAYER_REBOUNDS", "NBA_PLAYER_ASSISTS", "NBA_PLAYER_THREES")  # the props cells that log (POINTS T1-T3 is unbuilt: no row, no credit)
+
+
+def props_leaves_by_cell(props_map_doc: Optional[dict]) -> Dict[Tuple[str, str], List[dict]]:
+    """W147.1: leaves of leaf_maps/nba_props_v2.json, per (market_type, band), rewritten into the game leaf map's shape so layer4 / layer5_net /
+    stump_root read them unchanged. The props map stores ``test`` as {mean, games, ci:[lo, hi]} and ``fit`` as {arm: mean} (no per-arm n).
+    Mapping: test_n_games = games, test_mean = mean, test_lo = ci[0] (the 90% game-clustered lower bound); fit[arm] = [mean, fit_rows]
+    (the leaf's fit rows stand in for the per-arm n the props map does not record). Only the three props cells that log are read."""
+    out: Dict[Tuple[str, str], List[dict]] = {}
+    for key, x in ((props_map_doc or {}).get("leaves") or {}).items():
+        parts = key.split("|")
+        if len(parts) < 3 or parts[1] not in PROPS_MAP_TYPES:
+            continue
+        t = x.get("test") or None
+        rows = x.get("fit_rows") or 0
+        out.setdefault((parts[1], parts[2]), []).append({
+            "arm": x.get("arm"), "thin": bool(x.get("thin")),
+            "fit": {a: [m, rows] for a, m in (x.get("fit") or {}).items() if m is not None},
+            "test": None if not t else {"test_n_games": t.get("games", 0), "test_mean": t.get("mean"),
+                                         "test_lo": (t.get("ci") or [None])[0]}})
+    return out
+
+
 def d6_layers(leaf_map_doc: Optional[dict] = None, rows: Optional[List[dict]] = None, splits_doc: Optional[dict] = None,
               filter_sports: Optional[set] = None, orders=None, fills_for=None, box_evidence: Optional[dict] = None,
-              props_orders=None, profit_bands_doc: Optional[dict] = None) -> List[dict]:
+              props_orders=None, profit_bands_doc: Optional[dict] = None, props_map_doc: Optional[dict] = None) -> List[dict]:
     """W111.3 Part C -- D6: for every registered cell, which of the seven layers are present AND evidenced.
     Evidence only, no credit for intent: layer 1 = the cell's leaves carry a logged model p (a MODEL_FADE fit entry);
     2 = the cell has leaves split on market state, or (W143.1) its props arm orders logged a market price; 3 = factor filters reach the router as per-row splits (W112.1: the sport's
@@ -250,7 +273,10 @@ def d6_layers(leaf_map_doc: Optional[dict] = None, rows: Optional[List[dict]] = 
     W145.1: with ``profit_bands_doc`` (the result file of scripts/profit_bands_read.py) each cell also carries ``l5_band`` (loose / middle /
     strict flags of its leaves, theoretical basis) and ``wired_by_band``: whether its other six layers are present AND layer 5 reaches that
     band. ``wired`` and ``layers`` are unchanged (the W142.5 point-estimate rule stays the old count, shown beside the range for one wave).
-    The module is imported only here, only when a doc is given."""
+    The module is imported only here, only when a doc is given.
+    W147.1: with ``props_map_doc`` (leaf_maps/nba_props_v2.json) the three NBA props cells that log get layers 4 and 5 from that map's leaves
+    (armed non-thin leaf or the stump root; held-out net per arm after costs, theoretical), reported as ``l4_props`` / ``l5`` beside the cell.
+    Layer 2 is left as it was (W143.1 rule); layer 3 for props comes from the rows (ledger_evidence of prop_split_kept), not from the map."""
     import json
     import os
     band_of = {}
@@ -273,15 +299,18 @@ def d6_layers(leaf_map_doc: Optional[dict] = None, rows: Optional[List[dict]] = 
     # (a logged market price) and layer 7 (fills measured) for the cell they name; they carry no size_for, so layer 6 is untouched.
     l6_cells, l7_cells = order_evidence(list(orders or []) + list(props_orders or []), fills_for)
     l2_props = price_evidence(props_orders)
+    props_ls = props_leaves_by_cell(props_map_doc)
     out = []
     for r in (rows if rows is not None else cell_rows()):
         ls = by.get((r["market_type"], r["band"]), [])
+        pls = [] if ls else props_ls.get((r["market_type"], r["band"]), [])   # W147.1: props map leaves, only where the game map has none
         ev = (box_evidence or {}).get((r["market_type"], r["band"]), {})
         l3_file = bool(ls) and str(r["sport"]).lower() in fsports and any(
             x["sport"].lower() == str(r["sport"]).lower() and x["series"] in (None, r.get("family")) for x in kept)
-        arm_leaf = any(not x["thin"] and x["arm"] != "NO_BET" for x in ls)
-        l5 = layer5_net(ls)
-        stump = None if arm_leaf else stump_root(ls)   # W119.2: no arm leaf -> the cell's tree is a stump (root decides)
+        l4ls = ls or pls
+        arm_leaf = any(not x["thin"] and x["arm"] != "NO_BET" for x in l4ls)
+        l5 = layer5_net(l4ls)
+        stump = None if arm_leaf else stump_root(l4ls)   # W119.2: no arm leaf -> the cell's tree is a stump (root decides)
         have = [
             any("MODEL_FADE" in x.get("fit", {}) for x in ls) or bool(ev.get("p")),
             bool(ls) or (r["market_type"], r["band"]) in l2_props,
@@ -298,7 +327,7 @@ def d6_layers(leaf_map_doc: Optional[dict] = None, rows: Optional[List[dict]] = 
             "wired_by_band": {b: bool(others and flags and flags.get(b)) for b in ("loose", "middle", "strict")}}
         out.append({"market_type": r["market_type"], "band": r["band"], "sport": r["sport"], "layers": have,
                     "n_layers": sum(have), "wired": all(have), **extra,
-                    "l5": l5, "l2_props": (r["market_type"], r["band"]) in l2_props, "l4_stump": stump is not None, "stump_arm": stump["arm"] if stump else None,
+                    "l5": l5, "l2_props": (r["market_type"], r["band"]) in l2_props, "l4_props": bool(pls) and (arm_leaf or stump is not None), "l4_stump": stump is not None, "stump_arm": stump["arm"] if stump else None,
                     "l3_kept": bool(ev.get("kept")) if box_evidence is not None else l3_file})
     return out
 
