@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W149.1: is box HEAD at/after 7045568 (#735 8832d97, #733 7045568)?"
