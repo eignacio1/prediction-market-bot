@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W148.2: is 5ac97db (evening memory peaks) on the box? File mem_sample_read for the next two evenings only after this shows it deployed."
