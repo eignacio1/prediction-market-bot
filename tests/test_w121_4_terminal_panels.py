@@ -15,7 +15,7 @@ import web_dashboard as wd  # noqa: E402
 
 def _row(v1, cands, sport="NBA", ticker="K1"):
     return {"sport": sport, "ts_utc": "2026-11-20T01:00:00Z", "market_ticker": ticker, "band": "T1",
-            "router": {"arm": v1}, "router_candidates": {n: {"arm": a} for n, a in cands.items()}}
+            "router": {"arm": v1}, "router_candidates": {n: {"arm": a, "map_arm": a} for n, a in cands.items()}}
 
 
 @pytest.mark.unit

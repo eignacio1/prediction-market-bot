@@ -94,7 +94,9 @@ def test_candidate_arms_read_counts_own_arm_and_legacy():
     rows = [{"sport": "NBA", "router": {"arm": "NO_BET"}, "router_candidates": {"c": {"arm": "RIDE", "map_arm": "NO_BET", "filter_split_overrode": True}}},
             {"sport": "NBA", "router": {"arm": "NO_BET"}, "router_candidates": {"c": {"arm": "RIDE"}}}]
     x = car.count(rows)["candidates"]["NBA|c"]
-    assert x["arms"] == {"NO_BET": 1, "RIDE": 1} and x["same_as_v1"] == 1
+    # W149.3: the legacy row names no frozen map, so its own arm cannot be recovered: excluded and counted, not read as RIDE
+    assert x["arms"] == {"NO_BET": 1} and x["same_as_v1"] == 1
+    assert x["rows_excluded_own_arm_unknown"] == {"excluded_leaf_not_in_artifact": 1}
     assert x["legacy_rows_arm_may_be_split_override"] == 1 and x["rows_split_overrode_post_arm"] == 1
 
 

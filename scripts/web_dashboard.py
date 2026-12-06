@@ -70,7 +70,7 @@ _src = Path(__file__).parent.parent / "src"
 if str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
 from prediction_market_bot.pregame_shadow.settled_schema import settled_y as _settled_y  # noqa: E402
-from prediction_market_bot.decision_trees.candidate_arm import own_arm  # noqa: E402
+from prediction_market_bot.decision_trees.candidate_arm import reader_arm  # noqa: E402
 try:
     from prediction_market_bot.logic_epoch import CURRENT_LOGIC_EPOCH  # T-321
 except Exception:
@@ -525,8 +525,12 @@ def _candidate_tally(r: dict, acc: dict) -> None:
     for name, rec in c.items():
         if not isinstance(rec, dict):
             continue
-        ca = str(own_arm(rec) or "").upper() or None  # W147.2: the candidate's own arm (map_arm), not the post-split arm
-        x = acc.setdefault((sp, str(name)), {"rows": 0, "same": 0, "errors": 0, "diffs": []})
+        x = acc.setdefault((sp, str(name)), {"rows": 0, "same": 0, "errors": 0, "excluded": 0, "diffs": []})
+        arm, _status = reader_arm(str(name), rec)  # W147.2 / W149.3: the candidate's own arm (map_arm), not the post-split arm
+        if arm is None:  # a legacy row whose own arm is unknown: counted, kept out of the agreement rate
+            x["excluded"] += 1
+            continue
+        ca = str(arm).upper() or None
         x["rows"] += 1
         if ca == "ERROR":
             x["errors"] += 1
@@ -541,7 +545,7 @@ def _candidate_summary(acc: dict) -> dict:
     """{"rows": [{sport, candidate, rows, same_as_v1, agree_pct, errors, diffs}]} - agree_pct None when no rows."""
     rows = []
     for (sp, name), x in sorted(acc.items()):
-        rows.append({"sport": sp, "candidate": name, "rows": x["rows"], "same_as_v1": x["same"], "errors": x["errors"],
+        rows.append({"sport": sp, "candidate": name, "rows": x["rows"], "same_as_v1": x["same"], "errors": x["errors"], "excluded_own_arm_unknown": x["excluded"],
                      "agree_pct": round(100.0 * x["same"] / x["rows"], 1) if x["rows"] else None, "diffs": x["diffs"]})
     return {"rows": rows}
 
