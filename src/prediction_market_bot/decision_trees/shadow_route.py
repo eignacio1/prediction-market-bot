@@ -345,6 +345,13 @@ def route_row(row: dict, series: str, prev_mid: Optional[float] = None, filters:
         fl = candidate_leaves(filters)
         if fl:
             out["filter_leaves"] = fl
+    # W148.3: NFL v3's weather / matchup inputs and priced shift as LOGGED-ONLY leaves (PREREG H-DEPTH-NFL-V3-1). Flag PM_NFL_V3_SPLITS, default OFF:
+    # off = the key is absent and the row is byte-identical. Not in ``filters``: it cannot touch filters_n, the split path or the arm.
+    from prediction_market_bot.decision_trees import nfl_v3_splits as _v3s
+    if _v3s.v3_splits_on() and str(row.get("sport", "")).upper() == "NFL":
+        f3 = _v3s.router_field(row, series)
+        if f3:
+            out[_v3s.FIELD] = f3
     return out
 
 

@@ -21,7 +21,8 @@ BOX_SOURCE_KEY = "PM_NBA_BOX_SOURCE"
 WAVE144_KEYS = ("PM_NFL_COVERAGE_SPLITS", "PM_SLATE_COVERAGE", "PM_MULTIGAME_COMBO")   # SW-10: pre-committed for W144.1 / .2 / .4
 WAVE145_KEYS = ("PM_NFL_PAM_WR_SPLITS", "PM_NHL_INPLAY_FLOW")   # SW-10: pre-committed for W145.3 / .4
 WAVE146_KEYS = ("PM_LEAF_MAP_NEXT", "PM_NBA_SETTLE_KALSHI_FALLBACK")   # SW-10: pre-committed for W146.2 (the next map, logged beside v1)
-LOGGING_KEYS = SPLIT_KEYS + (BOX_SOURCE_KEY,) + WAVE144_KEYS + WAVE145_KEYS + WAVE146_KEYS
+WAVE148_KEYS = ("PM_NFL_V3_SPLITS",)   # W148.3: NFL v3 weather / matchup inputs + priced shift as logged-only router-row leaves (OFF until the window turns it on)
+LOGGING_KEYS = SPLIT_KEYS + (BOX_SOURCE_KEY,) + WAVE144_KEYS + WAVE145_KEYS + WAVE146_KEYS + WAVE148_KEYS
 DEFAULT_PATH = Path(__file__).resolve().parents[3] / "deploy" / "demo_fill.env"
 _LINE = re.compile(r"^([A-Z0-9_]+)=(\S+)\s*$")
 
