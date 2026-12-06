@@ -73,13 +73,6 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** GG-2057
 - **source:** W147.2
 
-### B-196 · H-EXEC-4 readers drop placement="earned_leaf_taker" orders (SW-10 D14 amendment), after Look 2 and before Look 3 (12-15 10:00Z); count excluded per look
-
-- order 94 · lane: proof · rank: execution
-- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
-- **why:** SW-10 D14, operator 12-06 13:29 PT. exec_fills.py / join.py are in Look 2's closure: not before 12-08 10:00Z. Look 3 must not run until merged. | W150 audit: look_3_cut -> ab_read already drops and counts them; W150.3 proves it end to end; no edit to exec_fills / join.
-- **source:** SW-10 D12
-
 ## NEXT — drawn into the next wave or two
 
 ### B-134 · Muse goalie / referee files on the box: vendor the small snapshot files at the pinned SHA (window recommends) or a read-only token; pin bump past 2026-11-24 after Muse resumes 11-30
@@ -674,4 +667,11 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - order 6 · lane: proof · rank: execution
 - **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
 - **why:** operator 12-05 10:07 PT: "also yes put the demo orders on the leaf" | 12-05 14:30 PT: W148.1. | 148.1 merged #739 (OFF); D3 scope switch is W149.2 (GG-2063).
+- **source:** SW-10 D12
+
+### B-196 · ~~H-EXEC-4 readers drop placement="earned_leaf_taker" orders (SW-10 D14 amendment), after Look 2 and before Look 3 (12-15 10:00Z); count excluded per look~~
+
+- order 94 · lane: proof · rank: execution
+- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
+- **why:** SW-10 D14, operator 12-06 13:29 PT. exec_fills.py / join.py are in Look 2's closure: not before 12-08 10:00Z. Look 3 must not run until merged. | W150 audit: look_3_cut -> ab_read already drops and counts them; W150.3 proved it end to end (tests/test_w150_3_d14_proof.py, B196_W150_3.md); no edit to exec_fills / join. OPEN follow-up: look_3_cut has no paged twin and the cumulative export likely passes 52,000 B before 12-15.
 - **source:** SW-10 D12
