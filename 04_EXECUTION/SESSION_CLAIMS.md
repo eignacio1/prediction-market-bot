@@ -1657,3 +1657,4 @@
 | 2026-12-06T22:06:46Z | W149.1 | CLOSED — merge confirmed, HEAD (b57a81a) is ancestor of origin/main — W149.1 landed #735 + #733, orders identical switch OFF, box at origin/main; d6_read after-count pending 04Z window |
 | 2026-12-06T22:16:48Z | W149.1 | CLOSED — W149.1: landed #735 (D6 NBA props layers 3-5, 8832d97) and #733 (props order rows carry size_for, 7045568); orders identical with switch off; box at origin/main; d6_read after-count NOT yet read (16Z-04Z blackout) (commit `7045568`) |
 | 2026-12-06T22:18:32Z | W149.4 | CLOSED — merge confirmed, HEAD (6ca6f64) is ancestor of origin/main — ARITH on API-Sports behind PM_NFL_INPLAY_ARITH_SOURCE (OFF, OFF proof vs base golden); dry run 116 calls, 22-24k ARITH rows, 62 MB Mac; flip is install-class; PR #744 merged 314b12c |
+| 2026-12-06T22:18:59Z | W149.3 | CLOSED — merge confirmed, HEAD (b59fe80) is ancestor of origin/main — PARTIAL: readers merged #746; leaf-not-in-artifact cause read pending 04Z window |
