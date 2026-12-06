@@ -188,8 +188,8 @@ PURPOSE: PLUMBING (evidenced closures; live OPEN count before / after; no count 
    exists: the check, run, pasted) / still real (stays OPEN; add a backlog id if it has none). No new status token, no rewording.
 2. Never touch: GG-2037, GG-2057, GG-2059..2063, GG-2060, any gap 150.3 registers, Bucket 5 (class O:
    pre-registration, Kelly, G6, operator calls - one line each for Earl in the handoff).
-3. Push every 10 closures (scripts/retire_resolved_gaps.py, generate_gap_arm_index.py, gg_id_uniqueness_check each batch). Do NOT close
-   #737: comment on it listing the ids closed here with evidence; Earl's answer decides #737. Leave #686 alone. Stop at 60% context with
+3. Push every 10 closures (scripts/retire_resolved_gaps.py, generate_gap_arm_index.py, gg_id_uniqueness_check each batch). #737 is closed (D15:
+   not landed); comment on it listing the ids closed here with evidence. Leave #686 alone. Stop at 60% context with
    the remainder listed by #737 group.
 4. Handoff: count before / after from the live grep, closures by class, the gaps that stay OPEN with their reason, what you did NOT verify.
 END OF BLOCK W150.2
@@ -231,7 +231,7 @@ END OF BLOCK W150.3
 ---
 
 ## Needs your decision
-> **W150 (12-06 14:50 PT), #737 batch 2:** it moved 79 OPEN gaps to the archive "grouped, not fixed". Landing it takes OPEN to ~94 and fixes nothing. Window recommends **no** (a relabel, not a fix); 150.2 does the evidence version, which stands under either answer. Say yes / no.
+> **DECIDED 2026-12-06 14:36 PT (D15, operator: "No don't land the batch"):** #737 batch 2 (79 gaps archived unfixed) is not landed; #737 closed by the window (batch 1 already on main via #743). 150.2 does the evidence version and comments its closures on #737.
 > **DECIDED 2026-12-06 13:29 PT (D13, operator: "I accept both recommendations"):** the withholding lifts for **the earned leaf only** (taker orders); every other NFL per-leaf leaf stays withheld. The 12-08 11:40Z scheduled run does it with W149.2's switch.
 > **DECIDED 2026-12-06 13:29 PT (D14):** earned-leaf taker orders are **excluded** from H-EXEC-4's judged population from Look 3 (dated amendment `12_EXPLORATORY/edge_location/exec_fills/AMENDMENT_2026-12-06_EARNED_LEAF_TAKER.md`); Look 3's cut (look_3_cut -> ab_read) already drops them; 150.3 proves it end to end (B-196).
 > **W148 (12-05 14:30 PT), FYI not a decision:** the API-Sports in-play source feeds only the 4 NFL last-quarter (T5) cells. The window flips those itself once 148.5's dry run shows rows, calls under budget and a memory figure the box can carry. The 4 full-game ARITH cells need a pre-registration amendment to run on API-Sports; 148.5 writes that decision for you.
