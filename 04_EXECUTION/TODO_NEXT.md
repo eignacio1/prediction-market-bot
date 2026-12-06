@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-05T23:00:00Z (W148.1 — W148.1: earned-leaf taker demo orders (cross to the far touch) built OFF behind PM_EARNED_LEAF_TAKER; refuses before Look 2; ab_read drops them; no live order placed (PR #739 merged)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205T2300Z_W148_1.md` for full session detail.
+**Last reviewed:** 2026-12-06T21:12:00Z (W148.2 — W148.2: NHL/passyds/NBA-live peaks cut at the cause (133->31, 109->56, 164->107 MB fixture), outputs identical; PR #742 merged, box minima unread) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205_W148_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.

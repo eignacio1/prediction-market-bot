@@ -1,3 +1,19 @@
+<!-- session-meta
+task_id: W148.2
+tier: STANDARD
+timestamp: 2026-12-06T21:12:00Z
+commit: 5ac97db
+one_line_summary: W148.2: NHL/passyds/NBA-live peaks cut at the cause (133->31, 109->56, 164->107 MB fixture), outputs identical; PR #742 merged, box minima unread
+gg_touched: GG-2060
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: PLUMBING
+gap_measure: PLUMBING (B-149: hourly MemAvailable minima 16Z-23Z >= 250 MB, 0 OOM kills, two slate evenings after deploy)
+gap_delta: fixture peak RSS NHL 132.6->30.8, passyds 108.5->56.0 (model hook 822->118), live v1 164->107, v2 173->132 MB (tests/w148_2_replay_harness.py); box minima not read
+pattern_sweep: eager package-__init__ imports of heavy libs: grep 'import' in c3_forecasting/c2_feature_store __init__ -> both fixed (lazy); module-scope scipy in quant/ladder -> lazy; whole-column parquet reads in passyds model/schedule and NBA history -> projected/filtered. Not swept: other __init__.py files and other c3 consumers' own pandas use.
+surface_delta: 0
+-->
+
 # W148.2 handoff - evening memory peaks, cut at the cause (PLUMBING, B-149)
 
 one_line_summary: W148.2: NHL runner, passyds snapshot (+ its model hook) and NBA live v1/v2 stop loading what they never use; outputs byte-identical on fixture replays; box minima NOT yet read
