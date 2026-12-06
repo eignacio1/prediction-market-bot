@@ -123,7 +123,7 @@ def test_count_read_prints_counts_and_bytes_and_no_outcome_column(monkeypatch, c
     assert d["use"] == "exec_fills_export" and d["fits_bridge_cap"] is True and d["pages"] == 1
     blob = out[0]
     for k in ("won", "fill_price", "fee_per_contract", "markout", "KXNBASPREAD"):          # no outcome column, no ticker
-        assert k not in blob.replace("fee_per_contract_UNUSED", ""), k
+        assert k not in blob, k
     assert d["headroom_bytes"] == 52_000 - d["row_bytes"]
 
 
