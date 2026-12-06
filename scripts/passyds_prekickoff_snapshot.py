@@ -109,9 +109,22 @@ def slot_for(secs_to_kickoff: float) -> Optional[str]:
 
 def load_kickoffs(path: Path = SCHEDULE) -> dict:
     """{frozenset(home, away) + gameday -> kickoff UTC} via the same index the NFL shadow arms use."""
-    from prediction_market_bot.pregame_shadow.nfl_forecaster import NFLScheduleIndex
-    import pandas as pd
-    return NFLScheduleIndex(pd.read_parquet(path))
+    # W148.2 (B-149): this job runs every 20 minutes and only needs kickoff times. It used to import nfl_forecaster (pandas + the feature
+    # builder) and read every column of the schedule; now: the stdlib index module, and the six columns the index reads, via pyarrow.
+    from collections import namedtuple
+    import pyarrow.parquet as pq
+    from prediction_market_bot.pregame_shadow.nfl_schedule_index import NFLScheduleIndex
+    wanted = ("gameday", "gametime", "home_team", "away_team", "home_rest", "away_rest")
+    have = set(pq.read_schema(path).names)
+    cols = [c for c in wanted if c in have]   # a column the file lacks is left out, so a later use fails as before (AttributeError -> caught in run)
+    # ParquetFile.read(use_pandas_metadata=False): pq.read_table makes pyarrow import pandas (~40 MB) to honour the file's pandas metadata
+    data = pq.ParquetFile(path).read(columns=cols, use_pandas_metadata=False).to_pydict()
+    Row = namedtuple("Row", cols)
+
+    class _Rows:
+        def itertuples(self):
+            return (Row(*vals) for vals in zip(*(data[c] for c in cols)))
+    return NFLScheduleIndex(_Rows())
 
 
 def kickoff_of(m: dict, sched) -> tuple[float, str]:

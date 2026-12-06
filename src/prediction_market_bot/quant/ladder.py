@@ -13,8 +13,19 @@ import re
 from datetime import datetime, timezone
 
 import numpy as np
-from scipy.optimize import minimize
-from scipy.stats import norm
+
+
+class _LazyNorm:
+    """W148.2 (B-149): ``scipy.stats`` is ~20 MB resident at import and ``scipy.optimize`` another ~18 MB. The NBA live engines import this
+    module for ``parse_ts`` only, three processes every ten minutes, so scipy loads on the first ``norm.<attr>`` use instead. Same scipy
+    object, same results."""
+
+    def __getattr__(self, name):
+        from scipy.stats import norm as _norm
+        return getattr(_norm, name)
+
+
+norm = _LazyNorm()
 
 _SUFFIX = re.compile(r"^([A-Za-z]*)(\d+)$")
 _TS = re.compile(r"^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})(\.\d+)?(Z|[+-]\d{2}:?\d{2})?$")
@@ -136,6 +147,7 @@ def fit_keynum(pts, w3: float, w7: float, lo: float = 0.03, hi: float = 0.97, mi
             return 1e3
         return float(np.sum((surv_keynum(xs, t[0], t[1], w3, w7) - ss) ** 2))
 
+    from scipy.optimize import minimize   # W148.2: deferred with norm (see _LazyNorm)
     r = minimize(sse, x0, method="Nelder-Mead", options={"xatol": 1e-3, "fatol": 1e-9, "maxiter": 400})
     return {"mu": float(r.x[0]), "sigma": float(r.x[1]), "sse": float(r.fun), "n": len(sel)}
 
