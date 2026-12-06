@@ -3,6 +3,7 @@
 <!-- session-meta
 task_id: W149.5
 tier: STANDARD
+commit: 6f48e90
 timestamp: 2026-12-06T22:00:00Z
 one_line_summary: W149.5: OPEN gaps 182 -> 173 (live grep). #737 batch 1 landed (7), GG-256 and GG-2055 closed with evidence; #737 batch 2 (79 gaps archived unfixed) held for Earl.
 gg_touched: GG-347, GG-2006, GG-2012, GG-1690, GG-1600, GG-1520, GG-2050, GG-256, GG-2055
