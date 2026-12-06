@@ -156,7 +156,7 @@ def _split_codes(s: str) -> tuple[str, str]:
     raise ValueError(f"cannot split team codes from {s!r}")
 
 
-def replay(timeline: list[dict], csv_text: str, root: Path, timer_semantics: str = "remaining") -> dict:
+def replay(timeline: list[dict], csv_text: str, root: Path, timer_semantics: str = "remaining", arith: bool = False) -> dict:
     import run_nfl_inplay_shadow as r
     from prediction_market_bot.c1_signal_ingestion import nfl_apisports as ap
 
@@ -185,7 +185,7 @@ def replay(timeline: list[dict], csv_text: str, root: Path, timer_semantics: str
             return fake_markets(et)
 
     io = SimIo()
-    env = {r.ENV_FLAG: "1", ap.TIMER_ENV: timer_semantics}
+    env = {r.ENV_FLAG: "1", ap.TIMER_ENV: timer_semantics, **({r.ARITH_ENV: "apisports"} if arith else {})}
     passes, recency, rows_by_pass, max_rows_pass = 0, {}, 0, 0
     for step in timeline:
         io.t = datetime.fromisoformat(step["ts"])
@@ -198,10 +198,17 @@ def replay(timeline: list[dict], csv_text: str, root: Path, timer_semantics: str
     per_cell = {}
     for p in sorted(root.glob("*_T5.jsonl")):
         per_cell[p.stem] = sum(1 for _ in p.open())
+    arith_cell = {p.stem: sum(1 for _ in p.open()) for p in sorted(root.glob("*_T4NFL-ARITH.jsonl"))}
+    by_q: dict = {}
+    for p in sorted(root.glob("*_T4NFL-ARITH.jsonl")):
+        for line in p.open():
+            q_ = json.loads(line)["quarter"]
+            by_q[q_] = by_q.get(q_, 0) + 1
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     rss_mb = rss / (1024 * 1024) if sys.platform == "darwin" else rss / 1024
     return {"ticks": passes, "calls_by_utc_day": io.calls_by_day, "calls_total": sum(io.calls_by_day.values()),
             "t5_rows_by_cell": per_cell, "t5_rows_total": sum(per_cell.values()), "polled_recency": recency,
+            "arith_rows_by_cell": arith_cell, "arith_rows_total": sum(arith_cell.values()), "arith_rows_by_quarter": by_q,
             "max_rows_in_one_pass": max_rows_pass, "peak_rss_mb": round(rss_mb, 1), "platform": sys.platform,
             "soft_cap": ap.SOFT_CAP, "hard_cap": ap.HARD_CAP}
 
@@ -219,17 +226,19 @@ def kickoffs_for(games_csv_text: str, gameday: str) -> list[datetime]:
     return sorted(out)
 
 
-def simulate_union(kickoffs: list[datetime], start: datetime, end: datetime, arith_gap_s: float | None, tick_s: int = TICK_S) -> dict:
+def simulate_union(kickoffs: list[datetime], start: datetime, end: datetime, arith_gap_s: float | None, tick_s: int = TICK_S,
+                   arith: bool = False) -> dict:
     """Calls per UTC day when the T5 cadence (``poll_due``: 6 min late-game, 30 min otherwise) runs alone (arith_gap_s None) or together
     with a full-game cadence of one call per ``arith_gap_s`` while ANY game is inside [kickoff, kickoff + 4.25 h]. One call serves both
     (``live=all`` returns every game), so a tick that both want costs one. No cap is applied here: the point is to see what each cadence
-    WOULD need against the 80 soft / 90 hard caps."""
+    WOULD need against the 80 soft / 90 hard caps. ``arith=True`` (W149.4) is the real switch: ``poll_due(arith=True)``, one call per
+    6 minutes across [kickoff, kickoff + 4.25 h], T5 riding the same call."""
     from prediction_market_bot.c1_signal_ingestion import nfl_apisports as ap
     slate = [{"kickoff_utc": k.isoformat()} for k in kickoffs]
     now, last, by_day = start, None, {}
     while now <= end:
         games = [{"status": "Q4"} for k in kickoffs if last is not None and 2 + 20 / 60 <= (now - k).total_seconds() / 3600.0 <= 3.25]
-        due, _why, _ = ap.poll_due(now, slate, last, games)
+        due, _why, _ = ap.poll_due(now, slate, last, games, arith=arith)
         if not due and arith_gap_s is not None:
             in_win = any(0.0 <= (now - k).total_seconds() / 3600.0 <= ap.WINDOW_END_H for k in kickoffs)
             due = in_win and (last is None or (now - last).total_seconds() >= arith_gap_s - ap.GAP_SLACK_S)
@@ -260,6 +269,7 @@ def main(argv=None) -> int:
     r_.add_argument("--timeline", required=True)
     r_.add_argument("--games", required=True)
     r_.add_argument("--timer", default="remaining")
+    r_.add_argument("--arith", action="store_true", help="W149.4: set PM_NFL_INPLAY_ARITH_SOURCE=apisports for the replay")
     r_.add_argument("--root", default=None, help="scratch shadow dir (default: a fresh temp dir)")
     args = a.parse_args(argv)
     if args.cmd == "build":
@@ -275,12 +285,13 @@ def main(argv=None) -> int:
         end = d0 + timedelta(hours=14)        # cron window 17:00Z -> 07:00Z next day
         print(f"{len(ks)} games on {args.gameday}: " + ", ".join(f"{k:%H:%MZ}" for k in ks))
         print("T5 only (poll_due):", json.dumps(simulate_union(ks, d0, end, None), sort_keys=True))
+        print("T5 + ARITH switch ON (poll_due arith=True, one call serves both):", json.dumps(simulate_union(ks, d0, end, None, arith=True), sort_keys=True))
         for g in args.gaps_min:
             print(f"full-game cadence {g:g} min + T5:", json.dumps(simulate_union(ks, d0, end, g * 60.0), sort_keys=True))
         return 0
     root = Path(args.root) if args.root else Path(tempfile.mkdtemp(prefix="nfl_t5_dryrun_"))
     tl = json.loads(Path(args.timeline).read_text())  # ledger-read-ok: one synthetic timeline JSON
-    print(json.dumps(replay(tl, Path(args.games).read_text(), root, args.timer), sort_keys=True, indent=1))
+    print(json.dumps(replay(tl, Path(args.games).read_text(), root, args.timer, args.arith), sort_keys=True, indent=1))
     print(f"shadow dir: {root}")
     return 0
 

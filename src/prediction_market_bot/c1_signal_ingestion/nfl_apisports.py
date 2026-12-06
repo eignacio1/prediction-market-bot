@@ -114,11 +114,9 @@ def parse_games(payload: dict) -> tuple[list[Game], list[str]]:
     return out, unmapped
 
 
-def secs_left_q4(status: str, timer: Any, semantics: Optional[str]) -> Optional[float]:
-    """Seconds left in regulation from a Q4 status and the API timer, ONLY under an explicitly declared timer meaning.
-    ``semantics`` None (unverified) -> None: no price is made from a clock whose unit was never read from a live game.
-    The timer is an integer count of minutes or "M:SS"; anything else, or a value outside 0..15, -> None."""
-    if status != "Q4" or semantics not in ("remaining", "elapsed") or timer is None:
+def _quarter_remaining(timer: Any, semantics: Optional[str]) -> Optional[float]:
+    """Seconds left IN THE CURRENT QUARTER from the API timer, only under an explicitly declared meaning (None otherwise)."""
+    if semantics not in ("remaining", "elapsed") or timer is None:
         return None
     s = str(timer).strip()
     try:
@@ -132,6 +130,28 @@ def secs_left_q4(status: str, timer: Any, semantics: Optional[str]) -> Optional[
     if not 0.0 <= val <= QUARTER_S:
         return None
     return val if semantics == "remaining" else QUARTER_S - val
+
+
+def secs_left_q4(status: str, timer: Any, semantics: Optional[str]) -> Optional[float]:
+    """Seconds left in regulation from a Q4 status and the API timer, ONLY under an explicitly declared timer meaning.
+    ``semantics`` None (unverified) -> None: no price is made from a clock whose unit was never read from a live game.
+    The timer is an integer count of minutes or "M:SS"; anything else, or a value outside 0..15, -> None."""
+    if status != "Q4":
+        return None
+    return _quarter_remaining(timer, semantics)
+
+
+_QUARTERS_AFTER = {"Q1": 3, "Q2": 2, "Q3": 1, "Q4": 0}
+
+
+def secs_left_regulation(status: str, timer: Any, semantics: Optional[str]) -> Optional[float]:
+    """W149.4 (EXP-NFLINPLAY-003): seconds left in regulation in Q1-Q4 = (4 - quarter) x 900 + the quarter's remaining seconds, under
+    the same declared-unit rule as ``secs_left_q4`` (undeclared / unparseable -> None). HT, OT and anything else -> None: no row."""
+    n = _QUARTERS_AFTER.get(status)
+    if n is None:
+        return None
+    within = _quarter_remaining(timer, semantics)
+    return None if within is None else n * QUARTER_S + within
 
 
 # ---------------------------------------------------------------- nflverse schedule (kickoffs + pre-game lines)
@@ -158,11 +178,14 @@ def slate_around(schedule: list[dict], now: datetime, days: float = 2.0) -> list
 
 
 # ---------------------------------------------------------------- cadence
-def poll_due(now: datetime, slate: list[dict], last_call_utc: Optional[datetime], last_games: list[dict]) -> tuple[bool, str, float]:
+def poll_due(now: datetime, slate: list[dict], last_call_utc: Optional[datetime], last_games: list[dict],
+             arith: bool = False) -> tuple[bool, str, float]:
     """(due, reason, gap_s). Pure function of the clock, the schedule and the previous call, so it can be simulated.
     * no game inside [kickoff, kickoff + WINDOW_END_H] and none seen live in the last call -> never due
     * FINE gap while any game is inside [kickoff + FINE_FROM_H, kickoff + FINE_TO_H], or the last call saw a game in Q4 / OT
-    * COARSE gap otherwise inside a window (finds games that start late / run long without paying the fine rate)."""
+    * COARSE gap otherwise inside a window (finds games that start late / run long without paying the fine rate).
+    * ``arith`` (W149.4, EXP-NFLINPLAY-003, switch PM_NFL_INPLAY_ARITH_SOURCE): FINE_GAP_S (6 min) across the whole window
+      [kickoff, kickoff + WINDOW_END_H]. Default False keeps every result above byte-identical."""
     in_window = False
     fine = False
     for g in slate:
@@ -175,10 +198,10 @@ def poll_due(now: datetime, slate: list[dict], last_call_utc: Optional[datetime]
         fine, in_window = True, True
     if not in_window:
         return False, "no_game_window", 0.0
-    gap = FINE_GAP_S if fine else COARSE_GAP_S
+    gap = FINE_GAP_S if (fine or arith) else COARSE_GAP_S
     if last_call_utc is not None and (now - last_call_utc).total_seconds() < gap - GAP_SLACK_S:
         return False, "gap_not_elapsed", gap
-    return True, "fine_late_game" if fine else "coarse_in_play", gap
+    return True, "fine_late_game" if fine else ("arith_six_min" if arith else "coarse_in_play"), gap
 
 
 def simulate_day(kickoffs_utc: list[datetime], start: datetime, end: datetime, tick_s: float = 120.0) -> dict:
