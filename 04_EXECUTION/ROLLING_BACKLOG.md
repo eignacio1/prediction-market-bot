@@ -35,14 +35,14 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 
 - order 1 · lane: proof · rank: depth · wave: 147
 - **measure:** D6 NBA
-- **why:** d6_read 20261203T032055Z: NBA layer 1 24, layer 2 12; the 12 prop cells are the layer-2 gap.
+- **why:** d6_read 20261203T032055Z: NBA layer 1 24, layer 2 12; the 12 prop cells are the layer-2 gap. | 147.1 #735 stranded; W149.1 lands it.
 - **source:** box d6_read 12-03
 
 ### B-149 · Root cause of box memory: recurring jobs stop loading whole logs (allowlist burn-down, a block every wave until recurring readers = 0)
 
 - order 21 · lane: flex · rank: plumbing · wave: 145
 - **measure:** recurring whole-log readers on tests/ledger_read_allowlist.txt -> 0; allowlist lines (155 calls / 89 files on 12-02)
-- **why:** W79: eight memory blocks in seven waves fixed symptoms; memory grows with the logs. Operator 12-02 19:36 PT. | W138.5: recurring whole-log readers 30 -> 16 (all JSON docs); batch 2 = W139.3 (per-hour named processes). | W139.3: -m jobs named, calibration report + NBA engine stream; GG-2034 detector blind spot -> W140.4. | W144: not a block (plumbing cap); 144.5 takes the read side of memory. | 12-05 21:32Z mem_sample_read: under 250 MB at 06Z, 17Z-21Z (lowest 102 MB at 18:23Z). The evening NBA/NHL window stacks nba_engine.live_v2 (187-209 MB, cron 16-23Z every 10 min), demo_cancel_sweeper (107-142), run_nhl_shadow_staked (175-290), passyds_prekickoff_snapshot (160). Markout fix (145.5) helped mornings; evenings are the new root cause. Next wave's plumbing slot. | 12-05 14:30 PT: W148.2.
+- **why:** W79: eight memory blocks in seven waves fixed symptoms; memory grows with the logs. Operator 12-02 19:36 PT. | W138.5: recurring whole-log readers 30 -> 16 (all JSON docs); batch 2 = W139.3 (per-hour named processes). | W139.3: -m jobs named, calibration report + NBA engine stream; GG-2034 detector blind spot -> W140.4. | W144: not a block (plumbing cap); 144.5 takes the read side of memory. | 12-05 21:32Z mem_sample_read: under 250 MB at 06Z, 17Z-21Z (lowest 102 MB at 18:23Z). The evening NBA/NHL window stacks nba_engine.live_v2 (187-209 MB, cron 16-23Z every 10 min), demo_cancel_sweeper (107-142), run_nhl_shadow_staked (175-290), passyds_prekickoff_snapshot (160). Markout fix (145.5) helped mornings; evenings are the new root cause. Next wave's plumbing slot. | 12-05 14:30 PT: W148.2. | 148.2 merged #742 (fixture peaks cut); box measure pending deploy (window).
 - **source:** W79 / ADR-0079
 
 ### B-190 · Closing-line value as a standing per-leaf score for every earned leaf (entry vs last pre-start mid), beside the decay watch
@@ -72,13 +72,6 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **measure:** challenger evidence integrity
 - **why:** GG-2057
 - **source:** W147.2
-
-### B-195 · Taker variant for the earned leaf only (cross to the far touch at order time), behind a switch OFF, kept out of the W144.3 A/B population; the window turns it on with D3's lift after Look 2 (SW-10 D12)
-
-- order 6 · lane: proof · rank: execution
-- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
-- **why:** operator 12-05 10:07 PT: "also yes put the demo orders on the leaf" | 12-05 14:30 PT: W148.1.
-- **source:** SW-10 D12
 
 ## NEXT — drawn into the next wave or two
 
@@ -668,3 +661,10 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **measure:** D3 challenger; leaf meaning
 - **why:** W146 audit: the earned leaf's own definition
 - **source:** W146.6
+
+### B-195 · ~~Taker variant for the earned leaf only (cross to the far touch at order time), behind a switch OFF, kept out of the W144.3 A/B population; the window turns it on with D3's lift after Look 2 (SW-10 D12)~~
+
+- order 6 · lane: proof · rank: execution
+- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
+- **why:** operator 12-05 10:07 PT: "also yes put the demo orders on the leaf" | 12-05 14:30 PT: W148.1. | 148.1 merged #739 (OFF); D3 scope switch is W149.2 (GG-2063).
+- **source:** SW-10 D12
