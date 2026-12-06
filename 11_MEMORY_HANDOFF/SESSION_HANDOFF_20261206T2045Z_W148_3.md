@@ -5,7 +5,7 @@ task_id: W148.3
 tier: STANDARD
 timestamp: 2026-12-06T20:45:00Z
 commit: see PR #738
-one_line_summary: NFL engine v3 credited in D1 (matchup, weather); H-DEPTH-NFL-V3-1 pre-registered and a logged-only nfl_v3 router field wired behind PM_NFL_V3_SPLITS (OFF); PR #738 open, guard red from main
+one_line_summary: NFL engine v3 credited in D1 (matchup, weather); H-DEPTH-NFL-V3-1 pre-registered and a logged-only nfl_v3 router field wired behind PM_NFL_V3_SPLITS (OFF); PR #738 merged
 gg_touched: none
 adr_touched: none
 plan_deliverable_moved: no
@@ -29,6 +29,6 @@ None. (Key `PM_NFL_V3_SPLITS` pre-committed OFF; window turns it on after a memo
 Nothing ran on the box; live game-key agreement; shift-leaf shares; no scorer; pooling does not read `nfl_v3`; no seat row added.
 
 ## One thing pending
-Merge PR #738: `guard` ("Gaps-by-arm index is current") fails identically on origin/main (`generate_gap_arm_index.py` rewrites 7 lines). Then box requests `deploy_truth_read`, `distance_read`.
+PR #738 merged (squash, guard fixed by regenerating the gap index). Window: read memory, then turn `PM_NFL_V3_SPLITS=on` in `deploy/demo_fill.env`. Box reads `deploy_truth_read`, `distance_read` requested after merge.
 
 Resume: `gh pr view 738; git log origin/main --oneline -5`

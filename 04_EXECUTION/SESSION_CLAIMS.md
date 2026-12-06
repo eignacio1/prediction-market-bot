@@ -1642,3 +1642,4 @@
 | 2026-12-06T20:11:01Z | W148.5 | CLOSED — W148.5: B1H map fixed (NFL in-play case bug, combo, pass-yds), offline T5 dry run, flip lines + ARITH decision; PR #741 draft, CI pending (commit `c18c8e1`) |
 | 2026-12-06T20:11:12Z | W148.5 | CLOSED — merge confirmed, HEAD (ffb7e77) is ancestor of origin/main — B1H map fixed, T5 dry run + flip lines, ARITH decision queued; #741 merged |
 | 2026-12-06T20:41:12Z | W148.5 | CLOSED — merge confirmed, HEAD (c4cedce) is ancestor of origin/main — EXP-NFLINPLAY-003 (ARITH on API-Sports) pre-registered and decided yes; no code |
+| 2026-12-06T20:50:41Z | W148.3 | CLOSED — NFL engine v3 credited in D1 (matchup, weather); H-DEPTH-NFL-V3-1 pre-registered and a logged-only nfl_v3 router field wired behind PM_NFL_V3_SPLITS (OFF); PR #738 open, guard red from main (commit `see PR #738`) |
