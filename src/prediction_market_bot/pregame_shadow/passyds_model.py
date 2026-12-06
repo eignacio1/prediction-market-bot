@@ -174,6 +174,9 @@ _OUT_STATUSES = {"out", "doubtful", "injured reserve", "suspended", "pup"}
 _EVENT_RE = re.compile(r"^KXNFLPASSYDS-(\d{2})([A-Z]{3})(\d{2})([A-Z]+)$")
 _NULL = {"model_p": None, "model_id": None, "model_sha256": None, "factor_inputs": None, "factor_as_of": None}
 _RT: Optional["Runtime"] = None
+# every weekly-stats column qb_games / defense_games / the filters touch (position and season_type are filtered on; they stay loaded)
+_WEEK_COLS = ("player_id", "player_display_name", "position", "team", "opponent_team", "season", "week", "season_type", "game_id",
+              "attempts", "passing_yards")
 
 
 def _fetch(url: str, dest: Path, max_age_s: Optional[float]) -> Path:
@@ -212,11 +215,14 @@ class Runtime:
         for y in range(2018, season + 1):
             p = _fetch(f"{_BASE}/stats_player/stats_player_week_{y}.parquet", cache / f"w{y}.parquet",
                        21600.0 if y == season else None)
-            frames.append(pd.read_parquet(p))
+            # W148.2 (B-149): this ran inside passyds_prekickoff_snapshot (every 20 min, in slot) and read every column of nine seasons of
+            # all-player weekly stats (~115 columns), then kept QB rows and 11 columns. Only what qb_games / defense_games read is loaded:
+            # the same rows in the same order (both functions start from the QB rows; the REG filter was applied after the concat).
+            frames.append(pd.read_parquet(p, columns=list(_WEEK_COLS),
+                                          filters=[("position", "==", "QB"), ("season_type", "==", "REG")]))
         ws = pd.concat(frames, ignore_index=True)
-        ws = ws[ws["season_type"] == "REG"]
         sp = _fetch(f"{_BASE}/schedules/games.parquet", cache / "games.parquet", 21600.0)
-        self.sched = pd.read_parquet(sp)
+        self.sched = pd.read_parquet(sp, columns=["game_id", "gameday", "home_team"])   # the three columns qb_games / defense_games use
         self.qg, self.dg = qb_games(ws, self.sched), defense_games(ws, self.sched)
         self.inj = self._injuries(Path(root))
 

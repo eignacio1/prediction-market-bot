@@ -137,7 +137,7 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
         out_dir: Path = OUT_DIR, archive_dir: Path = L.ARCHIVE_DIR) -> dict:
     """Log rows for every game whose tip - 60 min has passed and that is not yet logged. Idempotent per event."""
     now = now or datetime.now(timezone.utc)
-    hist = L.load_history(raw)
+    hist = L.load_history(raw, min_season=min(TRAIN_SEASONS) - 1)   # W148.2: add_ratings reads the previous season only; fit_frozen trains on TRAIN_SEASONS
     tg = pd.concat([hist, current_tg[current_tg["season_type"] == "regular-season"]], ignore_index=True)
     p = fit_frozen(hist)
     pid = params_hash(p)

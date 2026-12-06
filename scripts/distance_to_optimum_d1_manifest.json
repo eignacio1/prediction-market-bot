@@ -124,6 +124,16 @@
       ]
     },
     {
+      "id": "nfl_board_v3",
+      "arm": "NFL game markets (W148.3: EXP-NFLD1-001 engine v3, forecast weather + matchup crosses inside the simulation draws; T1 only, shadow)",
+      "meta": "models/nfl_board_v3_meta.json",
+      "features_key": "feature_names",
+      "declared_classes": [
+        "matchup",
+        "weather"
+      ]
+    },
+    {
       "id": "nhl_pregame_v1",
       "arm": "NHL game markets",
       "meta": "models/nhl_pregame_v1.json",

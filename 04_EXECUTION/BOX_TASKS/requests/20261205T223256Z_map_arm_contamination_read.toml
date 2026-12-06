@@ -1,0 +1,2 @@
+task = "map_arm_contamination_read"
+note = "SW-10: per-candidate contaminated rows after #736 (W147.2 left it)"

@@ -133,10 +133,24 @@ B1H_LEDGER_ROOTS = (
     ("exp_output/PREGAME_SHADOW_EXP047", "NBAENG_"),
     ("data/shadow/nhl", ""), ("data/shadow/nhl_inplay", ""), ("data/shadow/nfl_inplay", ""),
 )
-# Families whose ledgers are NOT in any root above (first box read, 2026-12-05T17:13Z, showed them as "no rows": a map gap, not silence). They are
-# reported as unverifiable until each is mapped from a listing of the box: NBA combo (exp_output/COMBO_SHADOW/NBA_SAME_GAME_COMBO.jsonl, one file for
-# every band), NFL pass-yards (PREGAME_SHADOW_PASSYDS daily snapshots), MLB player hits (the T4 logs under logs/).
-B1H_UNMAPPED_FAMILIES = frozenset({"NBA_SAME_GAME_COMBO", "NFL_PLAYER_PASS_YDS", "MLB_PLAYER_PROP_HITS"})
+# Families whose ledger is not `{prefix}{MARKET_TYPE}_{band}.jsonl` (W146.3 first box read, 2026-12-05T17:13Z, listed them as "no rows": a map gap, not
+# silence). W148.5 maps the two whose writers are in this repo, FROM THE WRITER'S CODE (a box listing is still owed, see below); MLB hits stay unmapped.
+#   NBA_SAME_GAME_COMBO: scripts/nba_combo_shadow.py appends EVERY band to exp_output/COMBO_SHADOW/NBA_SAME_GAME_COMBO.jsonl. The band is the row's
+#     (`pregame_shadow.bands.row_band`: the `band` field, else derived from `minutes_to_tip`), so the cell is that one file filtered by band.
+#   NFL_PLAYER_PASS_YDS: scripts/passyds_prekickoff_snapshot.py appends daily snapshots exp_output/PREGAME_SHADOW_PASSYDS/snap_YYYY-MM-DD.jsonl, rows tagged
+#     `slot`, not band. Only slot pre24h lies inside the T1 band (the writer's own comment: "pre30 / pre2h are not T1 and are never credited to it"),
+#     so T1 = pre24h rows of the daily files; the newest PASSYDS_FILES files are read (a pre24h row is written the day before a slate).
+#   MLB_PLAYER_PROP_HITS: the T1-T3 runners write portfolio JSON and logs, the T4M log is a log, not a cell ledger: stays unmapped, and while MLB has no game
+#     inside the window it is reported "out of season" (nothing could be written), never "unverifiable" or silent. In season it is unverifiable again.
+# NOT VERIFIED against the box: these paths and row fields are read from code. The box listing (box task `b1h_ledger_listing_read`) must run outside
+# 16Z-04Z; until its result is in the repo, a cell mapped here that reads "no rows" is a map question first.
+B1H_SPECIAL_LEDGERS = {
+    "NBA_SAME_GAME_COMBO": ("exp_output/COMBO_SHADOW", "NBA_SAME_GAME_COMBO.jsonl"),
+    "NFL_PLAYER_PASS_YDS": ("exp_output/PREGAME_SHADOW_PASSYDS", "snap_*.jsonl"),
+}
+PASSYDS_SLOT_BAND = {"pre24h": "T1"}     # passyds_prekickoff_snapshot.SLOTS: only pre24h sits inside a band a registered cell has
+PASSYDS_FILES = 3
+B1H_UNMAPPED_FAMILIES = frozenset({"MLB_PLAYER_PROP_HITS"})
 
 
 def _sport_of(market_type_name: str) -> str:
@@ -162,10 +176,20 @@ def sport_last_starts(repo: Path, now: datetime) -> dict:
 
 def cell_ledger(repo: Path, mt_name: str, band: str) -> Optional[list]:
     """The live ledger path(s) for a cell from the exact-name map. None = no mapped root exists for this cell's sport (cannot be
-    verified); [] = mapped roots exist and none holds a file of that exact name."""
+    verified); [] = mapped roots exist and none holds a file of that exact name.
+    W148.5: the name is tried as the enum name (NHL_MONEYLINE_T5.jsonl, the pre-game writers) AND lower case (nfl_moneyline_T5.jsonl: the NFL in-play
+    writer files by the market type's VALUE). Linux file names are case-sensitive, so the upper-case-only lookup read every NFL in-play cell as 'no rows'
+    whatever the directory held. Both are exact names, never a glob over a prefix (GG-892)."""
     from prediction_market_bot.io_jsonl import ledger_files
     if mt_name in B1H_UNMAPPED_FAMILIES:
         return None
+    if mt_name in B1H_SPECIAL_LEDGERS:
+        root, pat = B1H_SPECIAL_LEDGERS[mt_name]
+        d = repo / root
+        if not d.exists():
+            return None
+        files = ledger_files(d, pat)
+        return files[-PASSYDS_FILES:] if mt_name == "NFL_PLAYER_PASS_YDS" else files
     sp, found, mapped = _sport_of(mt_name), [], False
     for root, prefix in B1H_LEDGER_ROOTS:
         if prefix.startswith("NBAENG"):
@@ -176,21 +200,43 @@ def cell_ledger(repo: Path, mt_name: str, band: str) -> Optional[list]:
         d = repo / root
         if d.exists():
             mapped = True
-            found += ledger_files(d, f"{prefix}{mt_name}_{band}.jsonl")
-    return found if mapped else None
+            for nm in dict.fromkeys((mt_name, mt_name.lower())):
+                found += ledger_files(d, f"{prefix}{nm}_{band}.jsonl")
+    if not mapped:
+        return None
+    uniq: dict = {}
+    for f in sorted(found):          # a case-insensitive filesystem (a Mac checkout) matches both spellings to ONE file: keep it once
+        try:
+            uniq.setdefault((f.stat().st_dev, f.stat().st_ino), f)
+        except OSError:
+            uniq.setdefault(("missing", str(f)), f)
+    return list(uniq.values())
 
 
-def _last_row(files: list, until: datetime) -> tuple:
-    """(newest row time <= until, that row's `mode`) across the files' tails."""
+def cell_row_filter(mt_name: str, band: str):
+    """None when every row of the cell's file(s) belongs to it; else row -> bool for the families whose file holds more than one cell."""
+    if mt_name == "NBA_SAME_GAME_COMBO":
+        from prediction_market_bot.pregame_shadow.bands import row_band
+        return lambda r: row_band(r) == band
+    if mt_name == "NFL_PLAYER_PASS_YDS":
+        return lambda r: PASSYDS_SLOT_BAND.get(r.get("slot")) == band
+    return None
+
+
+def _last_row(files: list, until: datetime, row_ok=None, tail_bytes: int = 262144) -> tuple:
+    """(newest row time <= until, that row's `mode`) across the files' tails. ``row_ok`` keeps only the rows that belong to the cell (one file, many
+    cells); a filtered family reads a longer tail because its cell's rows are interleaved with the others'."""
     from prediction_market_bot.pregame_shadow import silent_arms as sa
     best, mode = None, None
     for p in files:
         if not Path(p).exists():
             continue
-        for ln in reversed(sa._tail_lines(Path(p), 262144)):
+        for ln in reversed(sa._tail_lines(Path(p), tail_bytes)):
             try:
                 r = json.loads(ln)
             except ValueError:
+                continue
+            if row_ok is not None and not row_ok(r):
                 continue
             t = next((x for x in (sa._parse(r.get(k)) for k in ("ts_utc", "ts", "timestamp", "logged_at")) if x), None)
             if t and t <= until:
@@ -200,15 +246,21 @@ def _last_row(files: list, until: datetime) -> tuple:
     return best, mode
 
 
-def classify_cells(cells: list, starts: dict, last_row_fn, grace_h: float = HONEST_GRACE_H) -> dict:
+def classify_cells(cells: list, starts: dict, last_row_fn, grace_h: float = HONEST_GRACE_H, now: Optional[datetime] = None) -> dict:
     """cells: [(market_type_name, band_value, status_value)] the registry calls logging. last_row_fn(mt, band) -> 'unmapped' or
-    (last_row_time_or_None, mode). Returns name lists: writing / stale / no_rows / unverifiable, and the same three for identity-copy cells."""
-    out: dict = {"writing": [], "stale": [], "no_rows": [], "unverifiable": [], "identity": {"writing": [], "stale": [], "no_rows": []}}
+    (last_row_time_or_None, mode). Returns name lists: writing / stale / no_rows / unverifiable / out_of_season, and the same three for
+    identity-copy cells. ``out_of_season`` (W148.5): an UNMAPPED cell of a sport with no game inside the window (``now`` given): nothing could be
+    written, so it is neither silent nor unverifiable; it is not counted as writing either."""
+    out: dict = {"writing": [], "stale": [], "no_rows": [], "unverifiable": [], "out_of_season": [],
+                 "identity": {"writing": [], "stale": [], "no_rows": []}}
     for mt, band, _st in cells:
         name = f"{mt} / {band}"
         lr = last_row_fn(mt, band)
         if lr == "unmapped":
-            out["unverifiable"].append(name)
+            sp_start = starts.get(_sport_of(mt))
+            off = now is not None and _sport_of(mt) == "MLB" and (
+                sp_start is None or (isinstance(sp_start, datetime) and now - sp_start > timedelta(hours=grace_h)))
+            out["out_of_season" if off else "unverifiable"].append(name)
             continue
         last, mode = lr
         start = starts.get(_sport_of(mt))
@@ -244,18 +296,22 @@ def breadth_honest(repo: Path, now: Optional[datetime] = None) -> list[dict]:
 
         def last_row(mt, band):
             files = cell_ledger(repo, mt, band)
-            return "unmapped" if files is None else _last_row(files, now)
-        c = classify_cells(logging, starts, last_row)
+            if files is None:
+                return "unmapped"
+            ok = cell_row_filter(mt, band)
+            return _last_row(files, now, ok, 4 * 1024 * 1024 if ok else 262144)
+        c = classify_cells(logging, starts, last_row, now=now)
     except Exception as e:
         return [m_err("B1H", f"{type(e).__name__}: {e}", src)]
     idn = c["identity"]
     n_id = sum(len(v) for v in idn.values())
     val = (f"{len(c['writing'])} writing / {total} registered · {len(c['stale'])} stale · {len(c['no_rows'])} no rows · "
-           f"{len(c['unverifiable'])} unverifiable (no ledger map) · {n_id} identity-copy (not counted)")
+           f"{len(c['unverifiable'])} unverifiable (no ledger map) · {len(c['out_of_season'])} out of season (MLB, not counted) · "
+           f"{n_id} identity-copy (not counted)")
     starts_txt = ", ".join(f"{k} {v.strftime('%m-%d %H:%MZ') if isinstance(v, datetime) else v}" for k, v in starts.items())
     m = m_ok("B1H", val, src, _iso(), note=f"WRITING = a row in the ledger newer than {HONEST_GRACE_H:g} h before the sport's last game start (W146.3). "
              f"Last game starts: {starts_txt}. Identity-copy cells (NFL FLOW) are shown, not counted.")
-    m["detail"] = {**{k: c[k] for k in ("stale", "no_rows", "unverifiable")}, "identity": idn}
+    m["detail"] = {**{k: c[k] for k in ("stale", "no_rows", "unverifiable", "out_of_season")}, "identity": idn}
     return [m]
 
 
@@ -885,7 +941,7 @@ def render(res: dict) -> str:
         v = m["value"] if m["status"] == "OK" else f"{m['status']}: {m.get('reason')}"
         lines.append(f"  {m['id']:3} {v}")
         lines.append(f"      source: {m['source']} · as of {m['as_of'] or 'n/a'}")
-        for k in ("stale", "no_rows", "unverifiable"):
+        for k in ("stale", "no_rows", "unverifiable", "out_of_season"):
             if m.get("detail", {}).get(k):
                 lines.append(f"      {k}: " + "; ".join(m["detail"][k]))
         for k, v in (m.get("detail", {}).get("identity") or {}).items():
