@@ -25,3 +25,5 @@ surface_delta: +0 running components (one read-only box task, one offline script
 
 **One thing pending:** after 04Z, file `b1h_ledger_listing_read` and correct the map; stage 1 flip (`PM_NFL_INPLAY_SOURCE=apisports`) is the window's call. PR #741 is draft, CI `test` was pending.
 **Resume:** read the decision doc above, then `gh pr view 741`.
+
+**Update 2026-12-06 (operator "proceed with the recommendation"):** ARITH on API-Sports decided YES as `EXP-NFLINPLAY-003` (pre-registration + sha256 committed, DECISION_LOG row, queue marked decided). No code/env/cron. Next block: runner change behind a default-OFF flag, then window switch-on with the T5 flip. Earliest rows ~12-08 (if stage 1 goes in 12-06) or the 12-13 Sunday; first scored look not before late December (>= 40 games per cell).
