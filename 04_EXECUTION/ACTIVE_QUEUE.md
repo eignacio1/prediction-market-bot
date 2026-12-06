@@ -203,6 +203,7 @@ PURPOSE: EXECUTION (E1/E2 on the earned leaf from 12-08). D12: "put the demo ord
    the switch, the replay table, what you did NOT verify (no live order placed).
 END OF BLOCK W149.2
 ```
+> **Earl answered 12-06 13:29 PT (D13): leaf only.** FLIP_W149_2.md leads with `earned_leaf`; keep `lift_all` built (OFF) but not in the flip steps. D14: taker orders leave H-EXEC-4 from Look 3; do not touch join.py / exec_fills here (B-196, after Look 2).
 
 ### W149.3 — CHALLENGER ROWS: WHY 95,000 NBA ROWS MATCH NO LEAF, AND THE DESCRIPTIVE READERS ON THE MAP'S OWN ARM (GG-2057)
 
@@ -464,8 +465,8 @@ END OF BLOCK W147.5
 ---
 
 ## Needs your decision
-> **W149 (12-06 13:40 PT), before 12-08, one line (replaces two lines that disagreed):** when the NFL withholding lifts after Look 2, lift it for **the earned leaf only** (taker orders, flat demo stake, Kelly 0), or for every NFL per-leaf leaf as D3 read 12-03? The other NFL per-leaf leaves are closed hypotheses; resting orders there are adversely selected and only add noise. Window recommends: **leaf only**. (My 12-05 line said "all"; that contradicted the W146.1 draft. This line is the one.) Say leaf only / all.
-> **W149 (12-06), the earned leaf's taker orders and H-EXEC-4:** from Look 3 (12-15) they are book ARM_ORDERS, so they enter H-EXEC-4's judged population unless its PREREG excludes them (only the placement A/B reader drops them today). Window recommends: exclude them, as a dated amendment (they test a different placement). Say yes / no.
+> **DECIDED 2026-12-06 13:29 PT (D13, operator: "I accept both recommendations"):** the withholding lifts for **the earned leaf only** (taker orders); every other NFL per-leaf leaf stays withheld. The 12-08 11:40Z scheduled run does it with W149.2's switch.
+> **DECIDED 2026-12-06 13:29 PT (D14):** earned-leaf taker orders are **excluded** from H-EXEC-4's judged population from Look 3 (dated amendment `12_EXPLORATORY/edge_location/exec_fills/AMENDMENT_2026-12-06_EARNED_LEAF_TAKER.md`); reader code after Look 2, before Look 3 (B-196).
 > **W148 (12-05 14:30 PT), FYI not a decision:** the API-Sports in-play source feeds only the 4 NFL last-quarter (T5) cells. The window flips those itself once 148.5's dry run shows rows, calls under budget and a memory figure the box can carry. The 4 full-game ARITH cells need a pre-registration amendment to run on API-Sports; 148.5 writes that decision for you.
 > **DECIDED 2026-12-06 (operator: "proceed with the recommendation") — W148.5, the 4 full-game ARITH cells on API-Sports:** yes, as EXP-NFLINPLAY-003 (dated addendum, own id, 6-minute cadence, drive term off; 001 untouched and BLIND). Pre-registration committed, no code or env yet. Next: a block builds the runner change behind a default-OFF flag, then the window switches it on with the T5 flip. Arithmetic: `04_EXECUTION/W148_5_NFL_T5_FLIP_AND_ARITH_DECISION.md`.
 > **W147.3 (12-05), the earned leaf's closing line:** amend the frozen decay-watch PREREG (PREREG_DECAY_WATCH_W146_1 s.2) so CLV is measured against the last archive mid before kickoff (covers 95.7% of rows; the old definition can never be measured for this leaf). Window recommends yes, as a dated amendment. Say yes / no.

@@ -110,6 +110,13 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** W133.2: 93% of demo orders never fill (no flow at our price).
 - **source:** W133.2 / W135.3
 
+### B-196 · H-EXEC-4 readers drop placement="earned_leaf_taker" orders (SW-10 D14 amendment), after Look 2 and before Look 3 (12-15 10:00Z); count excluded per look
+
+- order 94 · lane: proof · rank: execution
+- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
+- **why:** SW-10 D14, operator 12-06 13:29 PT. exec_fills.py / join.py are in Look 2's closure: not before 12-08 10:00Z. Look 3 must not run until merged.
+- **source:** SW-10 D12
+
 ## LATER — in scope, waiting on data, a date or a higher ticket
 
 ### B-063 · News lag at trade-print resolution (Kalshi public trades) - is there a minutes-long window the 20-min archive missed
