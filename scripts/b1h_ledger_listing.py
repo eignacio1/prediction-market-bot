@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 
 DIRS = ["data/shadow/nfl_inplay", "data/shadow/nhl_inplay", "data/shadow/nhl", "exp_output/COMBO_SHADOW", "exp_output/PREGAME_SHADOW_PASSYDS",
-        "exp_output/PREGAME_SHADOW", "exp_output/PREGAME_SHADOW_EXP047"]
+        "exp_output/PREGAME_SHADOW"]
 SKIP_ROWS = ("pass_log.jsonl",)
 MAX_FILES = 60
 

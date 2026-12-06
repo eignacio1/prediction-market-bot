@@ -101,9 +101,10 @@ def load_games(pbp_path: str, games_csv: str, days: list[str]) -> list[dict]:
     from zoneinfo import ZoneInfo
     from prediction_market_bot.c1_signal_ingestion import nfl_apisports as ap
     code_to_name = {v: k for k, v in ap.TEAM_CODE.items()}
-    sched = pd.read_csv(games_csv)
+    sched = pd.read_csv(games_csv)  # ledger-read-ok: nflverse schedule CSV, not a ledger
     sched = sched[(sched.season == 2026) & (sched.gameday.isin(days))]
-    pbp = pd.read_parquet(pbp_path, columns=["game_id", "play_id", "qtr", "quarter_seconds_remaining", "game_seconds_remaining",
+    pbp = pd.read_parquet(pbp_path,  # ledger-read-ok: nflverse play-by-play parquet, not a ledger
+                           columns=["game_id", "play_id", "qtr", "quarter_seconds_remaining", "game_seconds_remaining",
                                              "total_home_score", "total_away_score"])
     out = []
     for i, r in enumerate(sched.itertuples()):
@@ -268,7 +269,7 @@ def main(argv=None) -> int:
         print(json.dumps({"games": len(games), "ticks": len(tl), "ticks_with_live_games": sum(1 for x in tl if x["payload"]["results"])}))
         return 0
     if args.cmd == "budget":
-        text = Path(args.games).read_text()
+        text = Path(args.games).read_text()  # ledger-read-ok: nflverse schedule CSV
         ks = kickoffs_for(text, args.gameday)
         d0 = datetime.fromisoformat(args.gameday + "T17:00:00+00:00")
         end = d0 + timedelta(hours=14)        # cron window 17:00Z -> 07:00Z next day
@@ -278,7 +279,7 @@ def main(argv=None) -> int:
             print(f"full-game cadence {g:g} min + T5:", json.dumps(simulate_union(ks, d0, end, g * 60.0), sort_keys=True))
         return 0
     root = Path(args.root) if args.root else Path(tempfile.mkdtemp(prefix="nfl_t5_dryrun_"))
-    tl = json.loads(Path(args.timeline).read_text())
+    tl = json.loads(Path(args.timeline).read_text())  # ledger-read-ok: one synthetic timeline JSON
     print(json.dumps(replay(tl, Path(args.games).read_text(), root, args.timer), sort_keys=True, indent=1))
     print(f"shadow dir: {root}")
     return 0
