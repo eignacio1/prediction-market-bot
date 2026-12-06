@@ -20,7 +20,7 @@ Orders carry ``placement = "earned_leaf_taker"`` and NO ``ab_arm`` / ``T_switch`
 (``c5_execution/placement/ab_read``) drops them by that tag. They also carry ``closing_line``'s key names (market_ticker, ts_utc, mid,
 yes_bid, yes_ask, start_time_utc, the SHADOW row's values) so ``quant.closing_line`` can score them, plus the far touch paid.
 
-CLV-at-fill: ``closing_line`` scores the row's ask, not the fill. ``clv_at_fill`` below joins the fill price (from fill_join's records,
+CLV-at-fill: ``closing_line`` scores the row's ask, not the fill. ``clv_at_fill`` below joins the fill price (from the order-to-fill join's records,
 by order_id) to the same archive closes and scores close - fill. Pure; the caller supplies the closes.
 
 Demo only, Kelly 0, no real capital (Hard Rule 2).
@@ -112,7 +112,7 @@ def skip_counts(rows: Iterable[dict]) -> Dict[str, int]:
 
 
 def clv_at_fill(fills: Iterable[dict], closes: Dict[str, Tuple[str, float]]) -> Tuple[List[dict], dict]:
-    """Closing-line value at the FILL: the side's closing mid minus the price actually paid. ``fills`` are fill_join records of taker
+    """Closing-line value at the FILL: the side's closing mid minus the price actually paid. ``fills`` are order-to-fill join records of taker
     orders (order_id, ticker, side, filled, fill_price in the side's own frame); ``closes`` is ``closing_line``'s ticker ->
     (ts, YES mid) map of the last pre-kickoff archive mid. -> (scored rows, coverage). Unfilled orders and tickers with no close
     score nothing and are counted."""
