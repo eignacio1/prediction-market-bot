@@ -11,6 +11,8 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
+sys.path.insert(0, str(REPO / "12_EXPLORATORY"))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.nfl_engine.matchup_book_v3 import load_book  # noqa: E402
 from prediction_market_bot.nfl_engine.matchup_cross import MatchupBook  # noqa: E402
 
@@ -34,5 +36,5 @@ out = {"book_id": info["book_id"], "seasons": list(SEASONS), "n_games": n,
        "pass_sum_q33": round(float(np.quantile(pass_sum, 1 / 3)), 5), "pass_sum_q67": round(float(np.quantile(pass_sum, 2 / 3)), 5),
        "side_diff_q67": round(float(np.quantile(d_sym, 2 / 3)), 5),
        "pass_sum_sd": round(float(pass_sum.std()), 5), "side_diff_sd": round(float(d_sym.std()), 5)}
-(Path(__file__).with_name("cuts.json")).write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+safe_out(Path(__file__).with_name("cuts.json")).write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
 print(json.dumps(out, indent=1, sort_keys=True))
