@@ -15,6 +15,10 @@ OFF unless PM_NFL_INPLAY is 1/on/true. No orders, kelly 0, no kelly import. No U
 W142.6: PM_NFL_INPLAY_SOURCE=apisports swaps the ESPN scoreboard (403 on the box, GG-2037) for API-Sports' live scoreboard + the nflverse
 schedule line, and writes the T5 (last quarter) cells only. Unset / "espn" is the ESPN path above, unchanged. See run_pass_apisports.
 
+W149.4 (EXP-NFLINPLAY-003): PM_NFL_INPLAY_ARITH_SOURCE=apisports (default OFF; only read on the apisports path) also writes the four
+T4NFL-ARITH cells from the same one `live=all` call, Q1-Q4 (Q4 rows tagged, reported apart from T5), drive term off, and polls every
+6 minutes across [kickoff, kickoff + 4.25 h]. HT and OT write no row (counted). FLOW is not written on this path. No new feed-lag gate.
+
   --health   one line OK|IDLE|BLIND|FAIL for logs/health.log: FAIL = a live game with a priceable market and no row for 10 minutes;
              BLIND = the latest pass could not read the scoreboard, so it does not know whether a game is live (W140.1).
 """
@@ -54,6 +58,10 @@ STATE_FILE = "_last_state.json"
 ENV_FLAG = "PM_NFL_INPLAY"
 SOURCE_ENV = "PM_NFL_INPLAY_SOURCE"      # W142.6: unset / "espn" = the ESPN path; "apisports" = API-Sports scoreboard, T5 cells
 T5_BAND = "T5"
+ARITH_ENV = "PM_NFL_INPLAY_ARITH_SOURCE"   # W149.4: unset = OFF; "apisports" = ARITH cells from the API-Sports scoreboard (EXP-NFLINPLAY-003)
+ARITH_BAND = "T4NFL-ARITH"
+ARITH_EXP = "EXP-NFLINPLAY-003"
+IN_PLAY_QUARTERS = ("Q1", "Q2", "Q3", "Q4")
 AP_STATE_FILE = "_apisports_state.json"
 AP_CAPTURE = "apisports_capture.jsonl"
 WRITE_RECENCY_S = 600.0
@@ -68,6 +76,10 @@ def enabled(env=os.environ) -> bool:
 
 def source(env=os.environ) -> str:
     return str(env.get(SOURCE_ENV, "")).strip().lower() or "espn"
+
+
+def arith_on(env=os.environ) -> bool:
+    return str(env.get(ARITH_ENV, "")).strip().lower() == "apisports"
 
 
 def kcode(abbr: str) -> str:
@@ -350,7 +362,8 @@ class ScoreState:
 
     def __init__(self, g: "ap.Game", secs_left: float, fetched: datetime):
         self.home_score, self.away_score = int(g.home_total or 0), int(g.away_total or 0)
-        self.secs_left_reg, self.period = secs_left, 4
+        # W149.4: the quarter the scoreboard says (T5 is Q4 only, so 4 exactly as before; the ARITH switch also prices Q1-Q3)
+        self.secs_left_reg, self.period = secs_left, (int(g.status[1]) if g.status in IN_PLAY_QUARTERS else 4)
         self.yards_to_endzone, self.down, self.distance, self.possession = None, 0, None, ""
         self.play_id, self.wallclock_utc, self.feed_lag_s = None, None, None
         self.fetch_time_utc = fetched.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -426,9 +439,13 @@ def run_pass_apisports(root: Path, io: Io, run_id: Optional[str] = None, env=os.
         ap.store_json(stp, st)
 
     last = datetime.fromisoformat(st["_last_call_utc"]) if st.get("_last_call_utc") else None
-    due, why, gap = ap.poll_due(now, slate, last, st.get("_last_games", []))
+    arith = arith_on(env)
+    due, why, gap = ap.poll_due(now, slate, last, st.get("_last_games", []), arith=True) if arith else \
+        ap.poll_due(now, slate, last, st.get("_last_games", []))
     summary: dict = {"run_id": run_id, "ts_utc": now.isoformat(), "source": "apisports", "live_games": None, "rows": 0, "skips": {},
                      "poll_reason": why, "gap_s": gap}
+    if arith:
+        summary["arith_switch"] = "on"
     if not due:
         if serr and not slate:
             summary.update(recency="BLIND", recency_detail=f"no schedule, cannot place a game window: {serr}", priceable_markets=0)
@@ -474,10 +491,19 @@ def run_pass_apisports(root: Path, io: Io, run_id: Optional[str] = None, env=os.
     sem = str(env.get(ap.TIMER_ENV, "")).strip().lower() or None
     sha, rows, priceable, clock_unverified = _git_sha(), [], 0, False
     for g in live:
-        if g.status != "Q4":
-            skip("not_q4" if g.status != "OT" else "overtime_abstain")
-            continue
-        left = ap.secs_left_q4(g.status, g.timer, sem)
+        if arith:       # W149.4: Q1-Q4 priced; halftime and overtime write no row and are counted
+            if g.status == "HT":
+                skip("halftime_abstain")
+                continue
+            if g.status not in IN_PLAY_QUARTERS:
+                skip("overtime_abstain" if g.status == "OT" else "not_in_play_quarter")
+                continue
+            left = ap.secs_left_regulation(g.status, g.timer, sem)
+        else:
+            if g.status != "Q4":
+                skip("not_q4" if g.status != "OT" else "overtime_abstain")
+                continue
+            left = ap.secs_left_q4(g.status, g.timer, sem)
         if left is None:
             clock_unverified = clock_unverified or sem is None
             skip("clock_unverified" if sem is None else "clock_unparseable")
@@ -508,8 +534,15 @@ def run_pass_apisports(root: Path, io: Io, run_id: Optional[str] = None, env=os.
                     continue
                 n_mk += 1
                 priceable += 1
-                made = make_rows(m, series, priced[0], priced[1] + "_no_drive",
-                                 state, ev, M, T, line_info, run_id, quote_ts, now, sha, bands=(T5_BAND,), extra=extra)
+                made = []
+                if g.status == "Q4":       # T5 (EXP-NFLINPLAY-002) is the last quarter only, exactly as with the switch OFF
+                    made = make_rows(m, series, priced[0], priced[1] + "_no_drive",
+                                     state, ev, M, T, line_info, run_id, quote_ts, now, sha, bands=(T5_BAND,), extra=extra)
+                if arith:
+                    # ARITH row: same state and price, own band; quarter-tagged, Q4 flagged as the population T5 also prices
+                    made += make_rows(m, series, priced[0], priced[1] + "_no_drive", state, ev, M, T, line_info, run_id, quote_ts, now,
+                                      sha, bands=(ARITH_BAND,),
+                                      extra={**extra, "experiment": ARITH_EXP, "quarter": g.status, "q4_overlaps_t5": g.status == "Q4"})
                 if not made:
                     skip("one_sided_book")
                     continue
@@ -521,7 +554,7 @@ def run_pass_apisports(root: Path, io: Io, run_id: Optional[str] = None, env=os.
     if summary["rows"]:
         last_row = now
         st["_last_row_utc"] = now.isoformat()
-    q4 = [g.api_id for g in live if g.status == "Q4"]
+    q4 = [g.api_id for g in live if (g.status in IN_PLAY_QUARTERS if arith else g.status == "Q4")]
     status, detail = write_recency(q4 if priceable else [], last_row, now)
     if clock_unverified and not priceable:
         status, detail = "CLOCK_UNVERIFIED", f"Q4 game(s) seen, {ap.TIMER_ENV} unset: timer unit unverified, no T5 price made"
