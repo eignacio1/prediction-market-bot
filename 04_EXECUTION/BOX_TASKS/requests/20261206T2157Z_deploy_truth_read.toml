@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W149.3: is #746 (map_leaf_cause_read, own-arm readers) on the box?"
