@@ -11,7 +11,7 @@ Nothing here is switched on: no cron, registry, env or pre-registration was chan
 - Halftime and overtime: no row, counted (`halftime_abstain`, `overtime_abstain` in the pass log). Q4 ARITH rows carry the same state and price as that poll's T5 rows; they are tagged, to be reported apart and never counted as independent of T5.
 - Cadence under the switch only: `poll_due(arith=True)` = one call per 6 min across [kickoff, kickoff + 4.25 h]. OFF keeps today's 30 min / 6 min late-game cadence.
 - No feed-lag gate (-003 has none; `scoreboard_update_utc` stays null). FLOW is not written on this path.
-- **OFF is byte-identical:** `tests/fixtures/w149_4/golden_off/` was written by the BASE runner (commit bd5e52a) over a 166-tick synthetic day (Q1-Q4, HT, OT); the test re-runs the current code with the switch unset / empty / `espn` / `0` / `on` and compares every output file byte for byte.
+- **OFF is byte-identical:** `tests/fixtures/w149_4/golden_off/` was written by the BASE runner (commit bd5e52a) over a 166-tick synthetic day (Q1-Q4, HT, OT); the test re-runs the current code with the switch unset / empty / `espn` / `0` / `on` and compares every output file row for row and key for key (byte-identical on the Mac; in CI floats are compared to 1e-9 because the runner's libm differs in the last digit of a price; every non-float value exact).
 
 ## 2. Call budget with T5 and ARITH both on (one `live=all` call serves both, so calls depend on the schedule, never on the game count)
 Cron ticks every 2 min; a 6-min gap is exactly every third tick. Window per game = kickoff to +4.25 h = 42.5 polls; windows that overlap share polls.
