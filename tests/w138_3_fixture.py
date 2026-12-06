@@ -31,8 +31,9 @@ def build_rows(weeks=14, per_week=24, seed=7):
                              "start_time_utc": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
                              "ts_utc": (start - timedelta(hours=3 + j)).strftime("%Y-%m-%dT%H:%M:%SZ"),
                              "router": {"arm": ARMS[(g + j) % len(ARMS)]},
-                             "router_candidates": {"router_v2": {"arm": ARMS[(g + 2 * j) % len(ARMS)]},
-                                                   "pot_of_gold": {"arm": "POT_OF_GOLD" if mid < 0.15 or mid > 0.85 else "NO_BET"}}})
+                             "router_candidates": {"router_v2": {"arm": ARMS[(g + 2 * j) % len(ARMS)], "map_arm": ARMS[(g + 2 * j) % len(ARMS)]},
+                                                   "pot_of_gold": {"arm": "POT_OF_GOLD" if mid < 0.15 or mid > 0.85 else "NO_BET",
+                                                                   "map_arm": "POT_OF_GOLD" if mid < 0.15 or mid > 0.85 else "NO_BET"}}})  # W149.3: new-row shape (map_arm)
     return rows
 
 

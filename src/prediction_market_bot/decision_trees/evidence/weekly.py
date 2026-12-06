@@ -332,7 +332,9 @@ def run(shadow_dir: str, nhl_dir: str, out_dir: str, now: Optional[datetime] = N
               "looks_scored": looks_present, "missed_looks": missed,
               "catch_up": prev_last is not None and (upto - prev_last) > 1,
               "prior": f"root N(0, {cfg.root_sd}^2); no sportsbook prior; bar {cfg.bar}; alpha {cfg.alpha}; min_inc_games {cfg.min_inc_games}",
-              "rows_loaded": len(rows), "candidate_rows_excluded_own_arm_unknown": dict(sorted(EXCLUDED_OWN_ARM.items())), "series": {}, "earned": [], "lost": []}
+              "rows_loaded": len(rows), "series": {}, "earned": [], "lost": []}
+    if EXCLUDED_OWN_ARM:  # W149.3: only when non-empty, so a corpus with no excluded legacy rows reports byte-identically to before
+        report["candidate_rows_excluded_own_arm_unknown"] = dict(sorted(EXCLUDED_OWN_ARM.items()))
     prev_routes = top.get("routes", {})
     if P.POT in cfg.arms:  # EXP-POTEVID-001: forward-only; the first cut at which the arm is on fixes the first scored look, once
         top.setdefault("pot_first_look", upto)
