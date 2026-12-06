@@ -1,36 +1,41 @@
-# W149.3 handoff — PROOF P1: arm contamination (2026-12-06)
+# Session Handoff — 2026-12-06T22:20Z
 
-**Status: PARTIAL.** Readers fixed and merged (#746, `a622c63`). The real deliverable (cause counts) is **NOT read yet**: the box task is
-merged and allowlisted but must run outside 16Z-04Z, and it was 21:58Z when the code merged. Next window: push
-`04_EXECUTION/BOX_TASKS/requests/<UTC>_map_leaf_cause_read.toml` (`task = "map_leaf_cause_read"`) after 04:00Z, once `deploy_truth_read`
-shows the box HEAD at or past `a622c63`. Do not run it inside the window (streams every shadow row; box floor is 250 MB).
+<!-- session-meta
+task_id: W149.3
+tier: STANDARD
+timestamp: 2026-12-06T22:20:00Z
+commit: 5154503
+one_line_summary: W149.3 PARTIAL: readers use own arm (#746 merged, legacy depth/props rows excluded); leaf-not-in-artifact cause read pending 04Z
+gg_touched: GG-2057
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: PROOF
+gap_measure: P1 (rows a forward test can use)
+gap_delta: none (cause counts not read; box read must run outside 16Z-04Z)
+pattern_sweep: grep own_arm/arm readers of router_candidates in src/ scripts/ tests/ -> 3 descriptive readers fixed (weekly, candidate_arms_read, web_dashboard); 6 test fixtures given map_arm; frozen scorers untouched
+surface_delta: 0 (one read-only allowlisted box task, not a runtime component)
+-->
 
-## Readers fixed (descriptive only)
-`candidate_arm.reader_arm(name, rec)` → (arm, status): new row = `map_arm`; legacy map-pure candidate = the frozen artifact's arm by leaf id
-(what the frozen scorer does); legacy `nba_depth` / `nba_props` = excluded and counted (`excluded_own_override_unknown`), never rescored;
-legacy row whose leaf the artifact lacks = excluded (`excluded_leaf_not_in_artifact`). Applied in `weekly._slim` (report key
-`candidate_rows_excluded_own_arm_unknown`, present only when non-empty so the W137.1 / W138.3 goldens stay byte-identical),
-`candidate_arms_read.count` (`rows_excluded_own_arm_unknown`), `web_dashboard._candidate_tally` (`excluded_own_arm_unknown`).
-**Frozen scorers untouched** (`leaf_map_v2_forward`, `leaf_map_forward`, `leaf_key_fav`; a test diffs them against origin/main).
+**Trigger:** operator-initiated. **Last commit:** `5154503` (main).
 
-## Cause table — from CODE and the frozen maps only, NOT from a box read
-Verified locally: key format is identical in every map (`sport|market_type|band|price_bin|move`, 5 parts). Router v2 holds 900 leaves
-(bins 0-4), v1 holds 365 (bins 2-4 only). **Router v2 has zero non-NO_BET, non-thin leaves**, so "arm contamination" there is entirely a
-split override on a NO_BET leaf. By construction (`LeafMap.decide`) the logged `leaf_id` is the computed key even when the map never held
-it (`leaf_not_in_map`), so a missing leaf is a logged NO_BET, not a mismatch. Not yet counted:
-| candidate | hypothesis (UNVERIFIED) | check |
-|---|---|---|
-| NBA router_v2 38,294 | NBA_PLAYER_* props rows: game maps never hold props (NBA props rows in window: 36,457; leaves 1,837 unexplained) | `player_prop_market_type` vs other causes |
-| NBA nba_depth 56,801 | the same 38,294 plus ~18.5k game leaves v1 dropped (it resolves to **v1**, `map_path` strips `+nba_depth`) | `leaf_in_v2_not_in_this_map` |
-| pot_of_gold (NBA 2,694 / NFL 5,107 / NHL 369) | its leaf id is `series/tier/bucket` from the longshot table; no map holds it, and the W147.2 reader counts it as not-in-artifact because `map_version="pot_of_gold"` resolves to no map | `own_table_leaf_id` |
-| NBA leaf_challenger_w141 1,403 | props rows (challenger map is v2's 900 game keys) | same |
-If these hold there is **no key mismatch in a frozen scorer's population**; the scorer already drops such rows by reason
-(`challenger_leaf_not_in_frozen_map`). Whether NBA props rows *should* sit outside LEAF-MAP-V2-FWD is a pre-registration matter; it needs the box counts first.
+**Status: PARTIAL.** #746 (`a622c63`) merged, CI green. Cause counts NOT read.
 
-## Operator line
-None yet. Becomes one only if the read shows `key_not_5_parts` / `bin_or_move_not_in_vocab` on a candidate a frozen scorer reads.
+## Strategic Decisions This Session
+| Decision | Why |
+|---|---|
+| Descriptive readers exclude+count legacy nba_depth/nba_props rows; never rescore from router_v2 | their own override was not logged apart; block rule 1 |
 
-## What I did NOT verify
-The box counts above; whether the weekly series' observations change for past looks (legacy rows now recovered/excluded; only looks after the
-carried state are recomputed, but I did not check the pre-registered weekly series spec); `tests/test_w145_3_nfl_pam_wr_splits.py` fails on
-this Mac (env) and CI is green; the Mac's Python 3.9 lacks `tomllib`, so the wider suite ran on 3.11 with 12 collection errors (numpy), baseline-identical.
+## What changed
+- `candidate_arm.reader_arm`; used in weekly (report key only when non-empty), candidate_arms_read, web_dashboard. Frozen scorers untouched.
+- New allowlisted box task `map_leaf_cause_read` (counts only, no score keys; test asserts).
+
+## Code-derived hypotheses (UNVERIFIED, box read pending)
+Same 5-part key format in all maps; router v2 has 0 armed leaves. NBA router_v2 38k likely props rows (no game map holds them); nba_depth resolves to **v1** (365 leaves, bins 2-4) so ~18.5k more are "v1 dropped"; pot_of_gold ids are `series/tier/bucket`, no map. Operator line only if a key mismatch hits a frozen scorer's population: none yet.
+
+## One thing pending
+After 04:00Z: `deploy_truth_read` (box at/after `a622c63`), then push a `map_leaf_cause_read` request; fill the cause table.
+
+## Not verified
+Box counts; weekly series pre-reg vs the legacy-row change; Mac py3.9 lacks tomllib (CI authoritative).
+
+**Resume:** read this file, then `scripts/map_leaf_cause_read.py`.

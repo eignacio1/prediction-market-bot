@@ -19,3 +19,6 @@ Open gaps went 182 to 173; nine closed with proof, no money, orders or sizing to
 
 ## W149.1 — NBA player-prop plumbing landed (DEPTH)
 Two waiting changes are now merged and on the box: the one that lets the depth scorecard count NBA player props, and the one that records how big each prop bet would be sized. Real bets are untouched: still flat $1 demo orders, zero real money. I replayed 1,500 fake prop rows through old and new code with the sizing switch off, and every order came out identical. Memory use rose about 8 MB in that test. Not done yet: the actual before/after scorecard count, because the box is off-limits for that read until 04:00 UTC tonight. I also can't yet say the live props process restarted on the new code.
+
+## W149.3 — arm contamination (PROOF)
+Half done. The reports that summarize each candidate map now read the map's own arm, and old rows where that arm was never saved separately are set aside and counted, not guessed. The pre-registered scorers were not touched. Why tens of thousands of NBA rows point to leaves the map does not hold still needs one box read that cannot run during games; it is queued for after 04:00Z. Best guess from the code: most are player-prop rows the game maps were never built for, not a bug. Nothing for you to decide yet. Zero real money at risk.
