@@ -1651,3 +1651,4 @@
 | 2026-12-06T21:32:27Z | TBD | W149.3 arm contamination: why 38k NBA router_v2 / 57k nba_depth rows have leaf ids not in the artifact; own_arm/is_legacy in descriptive readers. PURPOSE: PROOF P1 (rows a forward test can use) |
 | 2026-12-06T21:32:33Z | TBD | W149.4 BREADTH B1H: ARITH on API-Sports runner switch PM_NFL_INPLAY_ARITH_SOURCE (OFF). PURPOSE: B1H +4 NFL ARITH cells once flipped |
 | 2026-12-06T21:32:34Z | W149.5 | W149.5 gap burn — PURPOSE: PLUMBING (OPEN gaps 182 -> toward 130) |
+| 2026-12-06T21:45:32Z | W149.5 | CLOSED — merge confirmed, HEAD (f219387) is ancestor of origin/main — OPEN gaps 182 -> 173; #737 batch 1 + GG-256, GG-2055 landed via #743; batch 2 held for operator |
