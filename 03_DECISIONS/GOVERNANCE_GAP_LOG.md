@@ -1282,32 +1282,6 @@ When a new governance process failure is discovered:
 
 </details>
 
-### GG-256 — `scripts/claim_session.sh`'s rebase-retry did not prevent a duplicate T-number claim; two concurrent sessions both claimed T-526 one second apart
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** scripts/claim_session.sh already runs check_id_collision pre-claim (l.55-62) and fetches all origin branches (GG-236), but no atomic reservation exists, so two pushes one second apart can still both pass. **Next:** Add a push-time re-check after rebase, failing the claim on duplicate.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-256 |
-| Category | Concurrent-session claim-atomicity gap (T-number analogue of GG-162, which covers the equivalent GG-number gap). |
-| What was found | `04_EXECUTION/SESSION_CLAIMS.md` on `origin/main` shows `2026-09-07T23:46:36Z \| T-526, GG-252 \| ...fix GG-252...` immediately followed by `2026-09-07T23:46:37Z \| T-526, GG-253 (resolving) \| ...NFL C1 ingestion module...` — two different concurrent sessions both claimed the literal number T-526 for two unrelated deliverables, one second apart. Per this file's own documentation, `claim_session.sh` is supposed to append-commit-push with rebase-retry specifically to prevent this (the 2026-07-07 T-247 race this mechanism was built to close). It did not prevent it here — most likely both sessions read the last-used number before either had pushed its own claim commit, so the retry only protects the commit landing, not the number-selection read. No data was lost (`SESSION_CLAIMS.md` is `merge=union`, both rows persist) and no file collision resulted (the two sessions' actual work — `kalshi_client.py` vs. a new C1 ingestion module — does not overlap), so this is a labeling/traceability defect, not a destructive one. |
-| When it should have been caught | At claim time, by the rebase-retry logic itself, before either session began substantive work under the ambiguous number. |
-| Phases it survived | N/A — first observed instance of this specific race for T-numbers; the analogous GG-number race (GG-162/GG-199) was already known and documented, but this file did not previously record a T-number instance. |
-| Why it survived | The rebase-retry protects the push of the claim row, not the read of "what is the next free number" — two sessions starting within the same ~1s window can both compute the same next number before either's push lands, identically to the root cause already described for GG-162. |
-| Impact | LOW — no work was lost or overwritten; this session (T-526/GG-252) and the concurrent one (T-526/GG-253) touch disjoint files. Purely a traceability/audit-log ambiguity: `SESSION_CLAIMS.md` and any future `git log`/`grep T-526` search will show two unrelated deliverables under one number. |
-| Discovery | 2026-09-07, this session (T-526/GG-252, worktree `session/20260907T234550Z-gg252-nfl-parser`), noticed while fetching `origin/main` before push and diffing `SESSION_CLAIMS.md`. Register-and-stop per Hard Rule 11 — not fixed in this session, out of this session's scope fence (`kalshi_client.py` and its tests only). |
-| Resolution | Not started. Same class of fix as GG-162's stated remaining work: atomic T-number reservation (e.g. a lock file or server-side counter) rather than read-then-append-then-push, would need to close both the GG- and T- number races together since they share the same root cause. |
-| Status | OPEN. |
-
-</details>
-
----
-
 ### GG-257 — `settle_position()`'s boolean win/loss model cannot express Kalshi's $0.50/$0.50 split payout for an NFL moneyline exact tie
 
 **Status:** OPEN · **Severity:** LOW
@@ -1715,27 +1689,6 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 | What was found | Remote branch session/...-kalshi-nonsports-control holds a stale pre-rebase line (0f5de4e); EXP-034 work was pushed to the -w46 branch instead of force-pushing (EXP034_NONSPORTS_CONTROL_RESULTS_2026-10-02.md item 5). 33 unmerged remote branches, ~8 landed under other SHAs and so read unlanded forever (WAVE45_land_the_record_results.md item 11). |
 | Why it matters | Merge-confirmation by ancestry (claim_session.sh) reports content-landed work as unlanded, so closure state is unreliable for those branches. |
 | Disposition | Needs a content-equivalence landed check and an operator-approved prune. No branch deleted here. |
-
-</details>
-
-### GG-347 — Unattributed manual restarts of t4-mlb (and dashboard), plus an ssh poller from 73.231.159.158
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-**Operator answer (2026-10-21 19:15 PT):** "I'm almost always working on this at home (about 95% of the time) so yes it's probably my home connection". The dashboard restarts match his old `Reload Dashboard.command` (it ran `systemctl restart` over SSH; retired to `_to_delete/` 2026-10-21). Next: the gap agent closes this as the operator's own access, unless a login appears from another address.
-
-**Current state (2026-10-08, W59.1):** VPS journalctl 2026-10-03 to 10-07 shows 8 more t4-mlb Stopping/Started pairs (6 on Oct 3 01:12-01:33 UTC, 2 on Oct 5 07:57, 1 on Oct 7 06:13); last -i shows root login from 73.231.159.158 Sep 22 04:35-06:51 and auth.log shows many publickey root logins from the same IP on Oct 8 01:25-01:27 UTC (likely this session's own operator IP, so poller attribution is probable but unconfirmed). No manual-service-action log exists; restarts remain unattributed. **Next:** Operator confirms 73.231.159.158 and the restart bursts are theirs, then add a manual-service-action log or restart note and close.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-347 |
-| Category | Operational provenance |
-| What was found | t4-mlb manually restarted 10/2 at 19:42, 21:09, 21:17, 21:45 UTC and 10/1 01:35-02:52 UTC by an unidentified actor (W45_462_sync_and_diagnose_results.md item 2). Manual dashboard restarts unrecorded; ssh poller from 73.231.159.158 seen (WAVE45_land_the_record_results.md item 6). |
-| Why it matters | Restarts reset session_id and counters and can change what a process reads; unrecorded ones break attribution of any T4 result window (compare GG-321). |
-| Disposition | Needs the operator to say whether these were theirs, and a place to log manual service actions. Not investigated further here. |
 
 </details>
 
@@ -2610,12 +2563,6 @@ W95.2, 2026-10-30, T-1471. Paths fixed (PR #381). Inputs live only on the box an
 
 W95.2, 2026-10-30, T-1470. The tasks write only under `12_EXPLORATORY/frozen_evidence_check/_cache/` (gitignored, through `safe_out`), but the block called them READ-ONLY. The writer set in `tests/test_box_tasks.py` is unchanged because the tasks have no install/rm/redirect tokens.
 
-### GG-1520 — `repro.py run` on the full archive does not finish inside the 900 s box-task limit
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W96.2, 2026-10-30, T-1520. `frozen_repro_window` (heartbeat deployed, #386) ran the full 900 s and was killed: exit 124, no cell output. The run makes several per-line `json.loads` passes over 1.4 GB on a 1-core ~1 GB box. Fix is a resumable per-series run or a one-time prefilter file; neither is built. Blocks GG-1470 (13 frozen cells not yet classified).
-
 ### GG-1521 — EXP-045's pinned schedules parquet is on neither the box nor the local checkout
 
 **Status:** OPEN · **Severity:** MEDIUM
@@ -2633,16 +2580,6 @@ W96.2, 2026-10-30, T-1522. The first window run (exit 255) lost all output; the 
 **Status:** OPEN · **Severity:** LOW
 
 W97.3, 2026-11-03, T-1580. The picks sheet prints "no reasons available" for every pick because shadow ledger rows store a hash of the feature row, not the factors behind the probability. Fix: a separate, permissioned change to the runner rows (log the top factors), not made here (NOT: any model or live runner).
-
-### GG-1600 — Frozen-evidence ladder re-run does not complete in one session on the 1-core box
-**Status:** OPEN · **Severity:** LOW
-
-W98.2 Part C: 259/570 ladder shards done in about 33 min of box time (total 2390.6 s, mean 9.2 s, max 52.3 s). No unit exceeds 900 s; the constraint is total throughput. 311 shards remain (KXMLBTOTAL, KXMLBSPREAD, KXMLBTEAMTOTAL x95, KXNFLTEAMTOTAL x26), needing about 5 more `frozen_resume_step` runs. The two 91.2 held-out KXMLBTOTAL cells stay unclassified until then. Registered by W98.2; no code fix needed.
-
-### GG-1690 — Picks sheet lists both mirror sides of one moneyline/spread bet, and T1 and T2 arms as separate picks
-**Status:** OPEN · **Severity:** LOW
-
-W100.3, 2026-11-05, T-1690. The 2026-11-04 22:47Z sheet has 2614 picks in 134 games (median 8, max 74 per game). The moneyline sample shows `ATL: YES` and `WAS: NO` at the same bot 0.8351, which are one bet seen from both tickers; the same pick also appears once per arm (T1 and T2). The count therefore overstates how many distinct opinions the bot holds. Registered, not fixed (the sheet's grouping is a presentation choice for the window to decide; Hard Rule 11). Also registered here: 259 picks still show "no reasons available" (the oldest arms), 2 more name a model that exposes no per-factor contributions.
 
 ### GG-1720 — `proof_calendar_read` box task drops its ssh session (exit 255) on the long `--emit` run and sits at the 60 KB cap
 **Status:** OPEN · **Severity:** MEDIUM
@@ -2736,11 +2673,6 @@ SW-9, 2026-11-21 (class 3). EXP-047 uses a raw mean with `MIN_PRIOR_GAMES = 4`; 
 
 SW-9, 2026-11-21. `PamRecord` (`src/prediction_market_bot/pam/schema.py`) holds archetype classifications over date ranges. Role state, availability distribution, role security and contributor concentration change game to game and have no home; nothing in PAM carries them, and no engine imports `PamStore`. Proposed minimum schema (player_state, availability_profile, trait_reliability) in PAM_ATTRIBUTE_CLASSES.md §3; no ingestion built. Task: B-117.
 
-### GG-2006 — The demo-fill stall alarm watches the pre-router order path; the live arm-order path has no stall alarm
-**Status:** OPEN · **Severity:** MEDIUM
-
-SW-9, 2026-11-24 00:50 UTC. healthcheck 11 (`pregame_shadow/demo_fill_stall.py`) counts only `shadow_order` events in `logs/demo_fill_policy.jsonl`. Since ARM_ORDERS=on (W112.3, 11-12), routed rows are placed by `decision_trees/arm_orders.py` and logged to `logs/arm_orders/orders.jsonl`; `shadow_flat_stake.place` returns early for them. As routing covers more rows the old path falls to zero, so the box WARNs "DEMO ORDERS = 0 in the last 24h" (health_read 20261124T0025Z) while arm orders keep placing (arm_orders_read 20261124T0040Z: 3,202 post-epoch orders vs ~1,340 on 11-19). Two defects: a false alarm now, and no alarm at all if the arm path stops. Fix: count arm-order `order` events too (and per path), WARN only when both are zero. Not fixed here (Hard Rule 11).
-
 ### GG-2008 — RIDE board demo caps (500 per event, 150 per day) are copies of real-money constants with no derivation of their own
 **Status:** OPEN · **Severity:** LOW
 
@@ -2761,11 +2693,6 @@ SW-9, W127.1, 2026-11-25. `d6_trace_read` 20261125T0039Z: NBA_MONEYLINE T1 10 ro
 SW-9, W127.1, 2026-11-25. `d6_read` 20261125T0039Z: NBA_PLAYER_POINTS T1-T3 miss layer 2 (market state), with model p present (`nba_player_points_v1`, 102 / 157 / 158 rows). The `nba_props` candidate map (`leaf_maps/nba_props_v2.json`, W121.2) does carry 12 points leaves per band, all thin NO_BET. D6 was not pointed at it: layer 6 reads arm-path rows with a `size_for` for a non-NO_BET arm and layer 7 reads arm orders with measured fills, and a candidate map logs beside v1 and never places an order ("orders follow v1"). Counting layer 2 from the candidate would raise a per-layer number for cells that cannot be wired, and changes the D6 definition. Registered, not routed. Revisit when a points leaf earns an arm in `nba_props` and a decision is made to let that candidate place flat demo orders.
 
 
-
-### GG-2012 — No allowlisted box task reads the EXP-047-C2 ledger, so "C2 rows are logging" cannot be verified from a cloud window
-**Status:** OPEN · **Severity:** LOW
-
-SW-9, W127.1, 2026-11-25. PM_PROPS_C2 went default ON in #573 (deployed, box HEAD c9859b5e), but `scripts/box_tasks.py` has no read for `exp_output/PREGAME_SHADOW_EXP047_C2/`, so the block's required "read back one logged C2 row" could not be done. Fix: add a read-only `props_c2_read` task (row count by day, one sample row) through a PR; until then C2 logging is deployed but unverified. Not an install task; no operator approval needed.
 
 ### GG-2014 — Box has ~39 MB free memory and 20 OOM kills in 24 h, so five approved installs are blocked by the pre-check (W131.1)
 
@@ -2954,7 +2881,7 @@ the biggest, without losing an append-only ledger row. mlb_board_install must ru
 W143.5 progress (2026-12-04, PR #709): rate by writer measured (`scripts/writer_rate_read.py`): NBA shadow ledgers ~120 of ~160 MB/day, thin_capture ~40, rest small. Cut: thin_capture closed days compress, NBA settle alarm spam collapsed (~41 MB/day, ~0.17 pct/day). STILL OPEN: gate-basis rate ~0.33 projected vs the 0.2 needed; remaining lever is segmenting the NBA ledgers (every reader must read the union; not before Look 2 12-08 10:00Z). The gate itself reads a 7-day df slope, so a one-time cut flatters it for a week.
 ### GG-2050 — nhl_inplay_shadow probe reads pass_log.jsonl, so it can never go SILENT; RUNTIME_REGISTRY still says the NHL in-play cron is "paused"
 
-**Status:** OPEN · **Severity:** MEDIUM (a silent arm that cannot alarm)
+**Status:** RESOLVED (W147.5, 2026-12-05)
 
 Found W143.3, 2026-12-04. `silent_arms.py` probe `nhl_inplay_shadow` takes the last timestamp over `dir_files(inplay, "*.jsonl")`, which includes
 `pass_log.jsonl`. The runner writes a pass_log line on every pass, idle passes included, so the probe is satisfied whenever the cron runs, even if no
@@ -2962,6 +2889,9 @@ priced row is ever written. The NFL probe already excludes it (its comment says 
 only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the night of the first puck). Second item: the
 `cron|*/2 17-23,0-6 * * *|scripts/nhl_inplay_shadow.py` entry in RUNTIME_REGISTRY.toml still carries `status = "paused"` although the install ran 2026-12-04T18:49Z
 (results/20261204T184836Z_nhl_inplay_install.md); the NFL entry had the same stale line (W140.1).
+
+**Resolution (W147.5, 2026-12-05):** Class C. (1) `silent_arms.py` `nhl_inplay_shadow` probe now excludes `pass_log.jsonl` (same form as the NFL probe); `tests/test_w143_3_nhl_t5.py::test_gg2050_nhl_inplay_probe_excludes_pass_log`. (2) The RUNTIME_REGISTRY entry `cron|*/2 17-23,0-6 * * *|scripts/nhl_inplay_shadow.py` already reads `status = "live"` (flipped W143.5, install result 20261204T184836Z). Takes effect on the box at the next deploy.
+
 
 ### GG-2051 — The leaf-map reader cannot side POT_OF_GOLD: `LeafMap.decide` returns NO_BET `unknown_arm:POT_OF_GOLD` although ARM_TREE maps it (SW-10 doctrine audit)
 **Status:** OPEN · **Severity:** MEDIUM
@@ -2988,12 +2918,6 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **What:** `~/Documents/Claude/Projects/Prediction Markets` is on `w120-2-candidate-arms` (base 30a48ca), 1,105 behind origin/main, with 5 local commits (W125.1 close, W139.2 x2, W142.5 x2) and 23 uncommitted files from older sessions. A terminal that skips Step 0's worktree commits onto it and its push never lands; that is how W139.2 and W142.5 "vanished". Rescue copy: branch `rescue/mac-w120-2-20261205` (patches + uncommitted files; never merged). The Mac also holds ~15 prunable stale worktrees.
 **Update (GA stray sweep, 2026-12-05):** stray-worktree / branch part DONE: worktrees 308 -> 151 (157 removed: clean, HEAD in origin/main, 24 h old, no ignored data), local branches 701 -> 491 (210 `git branch -d`), remote 13 -> 12; nothing forced. Kept lists: `03_DECISIONS/STRAY_KEPT_2026-12-05.md`. The root-checkout part stays OPEN for the operator.
 **Fix:** move the root checkout onto main (needs the operator's OK: it changes files on his Mac); prune the stale worktrees; session_guard.sh refuses to run a block from a checkout not at origin/main.
-
-### GG-2055 — CI "Enforce skip ceiling" fails every Test Suite run between 09:00 and 15:00 UTC: `test_w128_5_data_offload::test_run_outside_window_does_nothing` skips "inside the window right now", making 19 skips against a ceiling of 18 (W145.1, 12-05)
-**Status:** OPEN · **Severity:** MEDIUM
-**Opened:** 2026-12-05 · W145.1 (PR #717: no test failed; only the ceiling step failed, run 47502780245 at 09:19Z; the same suite at 08:48Z had 18 skips)
-**What:** the test reads the wall clock (`do.in_window(do.now_utc())`, `WINDOW_UTC = (9, 15)`) and skips inside the window, so for 6 of 24 hours every CI run on every branch, main included, carries one extra skip and fails GG-179's ceiling. Nothing is wrong with the code under test; the gate is time-dependent.
-**Fix:** make the test pass a fixed `now` (monkeypatch `do.now_utc`) so it never skips; do not raise the ceiling. W145.1 left it alone (Rule 11) and did not merge over a red check: re-run PR #717 after 15:00Z or land the fix first.
 
 ### GG-2056 — nhl_inplay_shadow.py merges _last_state.json forever ({**prev_all, **new_state}) and never prunes (W146 audit)
 **Status:** OPEN · **Severity:** LOW

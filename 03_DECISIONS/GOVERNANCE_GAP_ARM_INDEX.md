@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 231 of 243 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 222 of 234 are auto and unreviewed.
 
-**Counts:** Core=176 (141 OPEN), MLB=20 (6 OPEN), NBA=31 (21 OPEN), NHL=16 (11 OPEN) — 243 live gaps.
+**Counts:** Core=169 (134 OPEN), MLB=19 (5 OPEN), NBA=31 (21 OPEN), NHL=15 (10 OPEN) — 234 live gaps.
 
-## Core (176)
+## Core (169)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -55,7 +55,6 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2013 — OPEN · MEDIUM _(auto)_: RUNTIME_REGISTRY status stays "paused" after a component is installed, so the state page and the surface count
 - GG-232 — IN PROGRESS · MEDIUM _(auto)_: ADR-0054(a) staffing gap: three named-not-staffed follow-ons (replay-harness `market_type=`, cell-unaware ledg
 - GG-254 — PARTIALLY RESOLVED · HIGH _(auto)_: No moneyline/categorical-outcome settlement logic exists anywhere in `src/`, for any sport; `paper_trader.py::
-- GG-256 — OPEN · LOW _(auto)_: `scripts/claim_session.sh`'s rebase-retry did not prevent a duplicate T-number claim; two concurrent sessions 
 - GG-257 — OPEN · LOW _(auto)_: `settle_position()`'s boolean win/loss model cannot express Kalshi's $0.50/$0.50 split payout for an NFL money
 - GG-261 — OPEN · MEDIUM _(auto)_: T-528's capture-fidelity "zero coverage gaps" verdict tested kickoff-instant coverage only, not pregame-window
 - GG-275 — OPEN · MEDIUM _(auto)_: `lib_chain_archive.py` silently discards the prior "Last reviewed" line on every single-entry chain collapse (
@@ -134,12 +133,9 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1470 — OPEN · MEDIUM _(auto)_: The frozen ride evidence (EXP-042 x11, EXP-043 x2) is not yet shown to reproduce on the full archive
 - GG-1471 — OPEN · LOW _(auto)_: `nfl_board_v2` JSONs from the GG-1460 defect are not regenerated; 93.4's result is unverified
 - GG-1472 — OPEN · LOW _(auto)_: `frozen_settle_fetch*` box tasks write a derived cache file, so they are not strictly read-only
-- GG-1520 — OPEN · MEDIUM _(auto)_: `repro.py run` on the full archive does not finish inside the 900 s box-task limit
 - GG-1521 — OPEN · MEDIUM _(auto)_: EXP-045's pinned schedules parquet is on neither the box nor the local checkout
 - GG-1522 — OPEN · LOW _(auto)_: Box-task output is lost when the bridge ssh link drops
 - GG-1580 — OPEN · LOW _(auto)_: Picks sheet cannot say why: ledger rows hold `feature_row_sha256`, not the features
-- GG-1600 — OPEN · LOW _(auto)_: Frozen-evidence ladder re-run does not complete in one session on the 1-core box
-- GG-1690 — OPEN · LOW _(auto)_: Picks sheet lists both mirror sides of one moneyline/spread bet, and T1 and T2 arms as separate picks
 - GG-1720 — OPEN · MEDIUM _(auto)_: `proof_calendar_read` box task drops its ssh session (exit 255) on the long `--emit` run and sits at the 60 KB
 - GG-1773 — OPEN · MEDIUM _(auto)_: `live.run()` loads history and calibrates before checking for pending events, so every cron fire pays full mem
 - GG-1774 — OPEN · MEDIUM _(auto)_: `flock -w 240` cron lines exit silently on lock timeout (v3 confirmed; other lanes not audited)
@@ -153,10 +149,8 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1958 — OPEN · LOW _(auto)_: Live Terminal "Mac copy" row cannot see the Mac's LAST_RUN.json when the dashboard runs on the box (W121.4)
 - GG-1959 — OPEN · MEDIUM _(auto)_: No box task deploys code: a newly merged box task fails until someone pulls over ssh (W121.1)
 - GG-2005 — OPEN · LOW _(auto)_: PAM has no point-in-time player-state table; four of the five attribute classes are state, not classification
-- GG-2006 — OPEN · MEDIUM _(auto)_: The demo-fill stall alarm watches the pre-router order path; the live arm-order path has no stall alarm
 - GG-2008 — OPEN · LOW _(auto)_: RIDE board demo caps (500 per event, 150 per day) are copies of real-money constants with no derivation of the
 - GG-2011 — OPEN · LOW _(auto)_: NBA_PLAYER_POINTS has no leaves in the frozen v1 map; its candidate leaves cannot reach D6 layers 6 and 7
-- GG-2012 — OPEN · LOW _(auto)_: No allowlisted box task reads the EXP-047-C2 ledger, so "C2 rows are logging" cannot be verified from a cloud 
 - GG-2014 — OPEN · HIGH _(auto)_: Box has ~39 MB free memory and 20 OOM kills in 24 h, so five approved installs are blocked by the pre-check (W
 - GG-2018 — OPEN · MEDIUM _(auto)_: forward_test.py documents Kalshi strike N as "> N"; live NFL tickers mean ">= N" (EXP-045 may be off by one)
 - GG-2019 — OPEN · LOW _(auto)_: NFL PIT archetypes use a hit-or-sack pressure proxy; true pressure, coverage faced, snap share and formation /
@@ -174,7 +168,6 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2051 — OPEN · MEDIUM _(auto)_: The leaf-map reader cannot side POT_OF_GOLD: `LeafMap.decide` returns NO_BET `unknown_arm:POT_OF_GOLD` althoug
 - GG-2052 — OPEN · MEDIUM _(auto)_: OPERATOR_DIRECTIVES.md carries none of the operator's directives from 11-24 onward (last reviewed 11-11) (SW-1
 - GG-2054 — OPEN · HIGH _(auto)_: The Mac's root checkout sat on branch w120-2-candidate-arms, 1,105 commits behind main: two "vanished" blocks 
-- GG-2055 — OPEN · MEDIUM _(auto)_: CI "Enforce skip ceiling" fails every Test Suite run between 09:00 and 15:00 UTC: `test_w128_5_data_offload::t
 - GG-2056 — OPEN · LOW _(auto)_: nhl_inplay_shadow.py merges _last_state.json forever ({**prev_all, **new_state}) and never prunes (W146 audit)
 - GG-2057 — OPEN · MEDIUM _(auto)_: Every candidate map's logged arm can be a live filter-split override, not the map's own arm (found by the W146
 - GG-2058 — OPEN · LOW _(auto)_: Closing-line value cannot be measured for the first earned leaf: every leaf row is its ticker's last shadow ro
@@ -183,7 +176,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2062 — OPEN · LOW _(auto)_: Closing-line value AT THE FILL is built as a pure function but not wired to any reader (W148.1)
 - GG-2063 — OPEN · MEDIUM _(auto)_: The NFL per-leaf withholding has no switch: SW-10 D3's "lift after Look 2" is a code change, and it lifts ever
 
-## MLB (20)
+## MLB (19)
 
 - GG-004 — OPEN · HIGH: EV Validation Benchmark Was Never the Commercial Question
 - GG-060 — IN PROGRESS · MEDIUM: Silent Success Indistinguishability: Zero Bets from "No Edge" Looks Identical to Zero Bets from Pipeline Failu
@@ -197,7 +190,6 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-920 — IN PROGRESS · HIGH _(auto)_: SURFACE BUDGET read a stale t4-mlb as current (running SHA estimated from commit dates) → false GREEN
 - GG-255 — LIKELY RESOLVED · HIGH _(auto)_: `measurement_stake.py` defines all nine ADR-0058 T1 game-market cells but has exactly one real importer codeba
 - GG-282 — PARTIALLY RESOLVED · MEDIUM _(auto)_: Investigation: do the two new T1 game-market run scripts inherit the live $10 `min_bet_usd` floor instead of t
-- GG-347 — OPEN · MEDIUM _(auto)_: Unattributed manual restarts of t4-mlb (and dashboard), plus an ssh poller from 73.231.159.158
 - GG-410 — OPEN · LOW _(auto)_: NFL/MLB shadow T1, T2 and T3 use identical features
 - GG-453 — PARTIALLY RESOLVED · HIGH _(auto)_: EXP-037 MLB postseason shadow arm has no cron: 12 MLB game-market cells never log, queue says armed
 - GG-470 — PARTIALLY RESOLVED · HIGH _(auto)_: MLB pregame shadow cannot run on the VPS: games cache absent and unbuildable/unrefreshable (statsapi 406 on ra
@@ -240,7 +232,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2040 — OPEN · MEDIUM _(auto)_: The vendored NBA schedule is a snapshot: no refresh path, no amendment feed, scope limited to the regular seas
 - GG-2046 — OPEN · HIGH _(auto)_: NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provi
 
-## NHL (16)
+## NHL (15)
 
 - GG-403 — PARTIALLY RESOLVED · MEDIUM _(auto)_: NHL Kalshi OT/SO settlement treatment and TEAM_ALIASES unverified
 - GG-405 — OPEN · LOW _(auto)_: NHL shadow: T1 abstentions uninvestigated, T3 cron-window coverage and 2026 schedule match unverified, travel 
@@ -256,5 +248,4 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1940 — OPEN · MEDIUM _(auto)_: NHL rows reach the arm path without a router block (W115.3 / W116.3)
 - GG-1936 — OPEN · MEDIUM _(auto)_: No free NBA / NHL closing-line history to give router v2 a long-history prior (W116.1)
 - GG-2026 — OPEN · LOW _(auto)_: NHL PIT archetypes are fit on one season (2025-26) and lack rush / cycle, zone starts, PP / PK time and xG: re
-- GG-2050 — OPEN · MEDIUM _(auto)_: nhl_inplay_shadow probe reads pass_log.jsonl, so it can never go SILENT; RUNTIME_REGISTRY still says the NHL i
 - GG-2060 — OPEN · LOW _(auto)_: demo_cancel_sweeper holds 107-142 MB through the evening NBA/NHL window; not touched before Look 2 (W148.2, 12

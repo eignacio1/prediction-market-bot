@@ -13,3 +13,6 @@ The NFL simulation that reads forecast weather and team matchups is now counted 
 The one NFL pattern that has earned its place can now be traded on the demo account the way the test measured it: by paying the price on offer instead of waiting in the queue. It is built and turned off. Nothing was ordered, no real money moved.
 Two things to know. First, flipping the switch alone does nothing yet: a separate rule that blocks all NFL pattern orders has no switch, so after the 12-08 10:00Z execution read the window must narrow that block to this one pattern, then turn the switch on. Second, I chose how long an order may wait: 20 seconds; the pre-registration was silent. Say if you want 60.
 Three small follow-up gaps are logged. Moves: Execution, built but not yet filling.
+
+## W149.5 — gap cleanup
+Open gaps went 182 to 173; nine closed with proof, no money, orders or sizing touched. One call for you: a prior draft (#737) would hide 79 more gaps by filing them in the archive without fixing any. I left it out; say yes only if you want a shorter list that fixes nothing.

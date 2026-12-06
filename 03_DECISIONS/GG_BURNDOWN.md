@@ -13,6 +13,8 @@ Purpose: PLUMBING, scored — OPEN gaps before → after, per tick. Procedure: `
 | 7 (GA-7 bulk) | 2026-12-05T08:50Z | grep-exact OPEN 212 -> 205 (7 closed, GG-2053 registered; retired to archive) | 2 / 4 B / 1 D / 0 C | all 205 bucketed (A/B/D need proof; C 15, O 19, L 75, W 96) | session/20261205T082536Z-gap-burner |
 | 8 (GA-8, W145 addendum) | 2026-12-05T09:20Z | grep-exact OPEN 205 -> 181 (24 closed: 7 D, 2 A, 14 B incl. 12 to B-187 and GG-266 to SW-10 D1 / DATA_SOURCES espn; 12 ids added to B-187 gg_ids) | 2 / 14 / 0 (+7 D) | buckets 3, 1 (partial), 4 (partial) | session/20261205T082536Z-gap-burner |
 | 9 (GA-9, W145 bucket 6) | 2026-12-05T10:00Z | grep-exact OPEN 181 -> 172 | 2 A / 3 accepted / 4 B-or-D | bucket 6 (9 of 106 closable on proof; rest L, W or operator) | session/20261205T082536Z-gap-burner |
+| 10 (W147.5 batch 1) | 2026-12-05T21:55Z | grep-exact OPEN 177 -> 170 | 6 A / 0 B / 1 C | 7 closed with evidence (GG-347, 2006, 2012, 1690, 1600, 1520 A; GG-2050 C: NHL in-play probe excludes pass_log) | branch session/20261205T213106Z-w1475-gap-burn |
+| 11 (W149.5) | 2026-12-06T22:00Z | grep-exact OPEN 182 -> 173 (#737 batch 1 landed by cherry-pick: 7 closed, 182 -> 175; then GG-256, GG-2055 A: 175 -> 173). Batch 2 of #737 (79 gaps moved to archive without a fix) NOT landed, operator call | 9 A / 0 B / 0 C (GG-2050 C counted in batch 1) | 15 Bucket-1 gaps re-read at HEAD; 13 still true | branch session/20261206T213220Z-w1495-gap-burn |
 
 ## Ledger
 | GG | Sev | Class | Evidence / reason | Next owner | Tick |

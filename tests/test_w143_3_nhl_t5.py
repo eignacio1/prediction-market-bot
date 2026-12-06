@@ -137,3 +137,13 @@ def test_t5_probe_reads_only_t5_files_and_is_wired():
     assert "nhl_inplay_t5_shadow" in sa.WRITER_COVERAGE["nhl_inplay_shadow.py"][1]
     src = (ROOT / "src/prediction_market_bot/pregame_shadow/silent_arms.py").read_text()
     assert 'dir_files(inplay, "*_T5.jsonl")' in src      # never pass_log.jsonl (written every pass, even idle)
+
+
+def test_gg2050_nhl_inplay_probe_excludes_pass_log():
+    """W147.5 / GG-2050: nhl_inplay_shadow must not be satisfied by pass_log.jsonl (written every pass, idle included)."""
+    from pathlib import Path
+    src = Path("src/prediction_market_bot/pregame_shadow/silent_arms.py").read_text()
+    line = [l for l in src.splitlines() if 'arm("nhl_inplay_shadow"' in l]
+    assert line
+    i = src.index('arm("nhl_inplay_shadow"')
+    assert 'f.name != "pass_log.jsonl"' in src[i:i + 400]
