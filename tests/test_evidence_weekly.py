@@ -21,7 +21,7 @@ def _row(week, g, y, arm="RIDE", ticker_tag="A", cands=True):
          "start_time_utc": start.strftime("%Y-%m-%dT%H:%M:%SZ"), "ts_utc": (start - timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M:%SZ"),
          "router": {"arm": arm}}
     if cands:
-        r["router_candidates"] = {"router_v2": {"arm": arm}}
+        r["router_candidates"] = {"router_v2": {"arm": arm, "map_arm": arm}}
     return r
 
 

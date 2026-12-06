@@ -47,7 +47,7 @@ def _shadow_row(i, with_candidates=True):
          "start_time_utc": f"2026-11-{1 + i % 20:02d}T23:00:00Z", "mid": mid, "yes_bid": mid - 0.02, "yes_ask": mid + 0.02, "p_yes": 0.5,
          "y": float(i % 2), "features": {"a": [1.0] * 50}, "reasons": ["x"] * 9, "router": {"arm": "RIDE", "leaf": "z", "more": [1, 2]}}
     if with_candidates:
-        r["router_candidates"] = {"c1": {"arm": "FADE", "why": "q" * 20}, "c2": {"arm": None}}
+        r["router_candidates"] = {"c1": {"arm": "FADE", "map_arm": "FADE", "why": "q" * 20}, "c2": {"arm": None}}
     return r
 
 

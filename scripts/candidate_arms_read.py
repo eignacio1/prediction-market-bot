@@ -18,7 +18,7 @@ REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "src"))
 import arm_orders_read as aor  # noqa: E402
-from prediction_market_bot.decision_trees.candidate_arm import is_legacy, own_arm, split_overrode  # noqa: E402
+from prediction_market_bot.decision_trees.candidate_arm import is_legacy, reader_arm, split_overrode  # noqa: E402
 
 
 def files(repo: Path = REPO):
@@ -45,7 +45,7 @@ def rows(since: datetime, repo: Path = REPO):
 
 def count(it) -> dict:
     tot: Counter = Counter()
-    d: dict = defaultdict(lambda: {"rows": 0, "arms": Counter(), "errors": 0, "same_as_v1": 0, "legacy_rows": 0, "split_overrode": 0, "versions": set(), "shas": set()})
+    d: dict = defaultdict(lambda: {"rows": 0, "arms": Counter(), "errors": 0, "same_as_v1": 0, "legacy_rows": 0, "split_overrode": 0, "excluded": Counter(), "versions": set(), "shas": set()})
     for r in it:
         sp = str(r.get("sport") or "?").upper()
         tot[sp] += 1
@@ -56,17 +56,22 @@ def count(it) -> dict:
         for name, rec in c.items():
             x = d[(sp, name)]
             x["rows"] += 1
-            arm = own_arm(rec)  # W147.2 (GG-2057): the candidate's own arm; legacy rows only logged the post-override arm
-            x["arms"][arm] += 1
-            x["errors"] += arm == "ERROR"
-            x["same_as_v1"] += arm == v1
+            # W147.2 / W149.3 (GG-2057): the candidate's own arm. A legacy nba_depth / nba_props row's own arm is unknown (excluded and
+            # counted, never rescored); another legacy row's arm is the frozen artifact's for its leaf id (what the frozen scorer reads).
+            arm, status = reader_arm(name, rec)
             x["legacy_rows"] += is_legacy(rec)
+            if arm is None:
+                x["excluded"][status] += 1
+            else:
+                x["arms"][arm] += 1
+                x["errors"] += arm == "ERROR"
+                x["same_as_v1"] += arm == v1
             x["split_overrode"] += bool(split_overrode(rec))
             x["versions"].add(rec.get("map_version"))
             x["shas"].add((rec.get("map_sha256") or "")[:12])
     return {"rows_in_window": dict(tot),
             "candidates": {f"{sp}|{n}": {"rows": x["rows"], "arms": dict(x["arms"]), "errors": x["errors"],
-                                         "same_as_v1": x["same_as_v1"], "legacy_rows_arm_may_be_split_override": x["legacy_rows"],
+                                         "same_as_v1": x["same_as_v1"], "legacy_rows_arm_may_be_split_override": x["legacy_rows"], "rows_excluded_own_arm_unknown": dict(x["excluded"]),
                                          "rows_split_overrode_post_arm": x["split_overrode"], "map_versions": sorted(map(str, x["versions"])),
                                          "sha12": sorted(x["shas"])} for (sp, n), x in sorted(d.items())}}
 

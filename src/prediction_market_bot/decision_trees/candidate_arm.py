@@ -9,7 +9,7 @@ Pure and import-light so scripts, readers and the weekly look can share it. Logg
 """
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, Tuple
 
 
 def is_legacy(rec: Optional[dict]) -> bool:
@@ -31,3 +31,48 @@ def split_overrode(rec: Optional[dict]) -> Optional[bool]:
     if is_legacy(rec):
         return None
     return bool(rec.get("filter_split_overrode"))
+
+
+# W149.3: candidates whose depth / prop override IS their own arm (shadow_route._OWN_OVERRIDE, pinned equal by a test). On a legacy row
+# the override was not logged apart from the live filter split, so the row's own arm is unknown there.
+OWN_OVERRIDE = ("nba_depth", "nba_props")
+_ART: dict = {}
+
+
+def artifact_arm(version: Optional[str], leaf_id: Optional[str]) -> Optional[str]:
+    """The frozen map's arm for a leaf id (NO_BET when thin), or None when the version names no map or the leaf is not in it."""
+    if not leaf_id:
+        return None
+    if version not in _ART:
+        try:
+            import json
+            from prediction_market_bot.decision_trees import leaf_map as lm
+            _ART[version] = json.load(open(lm.map_path(version)))["leaves"]  # ledger-read-ok: frozen map committed to git
+        except Exception:  # noqa: BLE001
+            _ART[version] = None
+    leaves = _ART[version]
+    rec = leaves.get(leaf_id) if isinstance(leaves, dict) else None
+    return None if rec is None else ("NO_BET" if rec.get("thin") else rec.get("arm"))
+
+
+def reader_arm(name: str, rec: Optional[dict]) -> Tuple[Optional[str], str]:
+    """(arm, status) for a DESCRIPTIVE reader (never a scorer; the frozen scorers read the artifact by leaf id themselves).
+
+    own            a row logged since W147.2: its map_arm
+    error          the candidate errored: arm ERROR
+    recovered      a legacy row of a map-pure candidate: the frozen artifact's arm for its leaf id (what the frozen scorer does)
+    excluded_own_override_unknown   a legacy nba_depth / nba_props row: its own override was not logged apart, so the arm is
+                                    unknown; it is excluded and counted, NEVER rescored from the router_v2 artifact
+    excluded_leaf_not_in_artifact   a legacy row whose leaf id the artifact does not hold (and so cannot recover)
+    excluded_no_block               not a candidate block
+    """
+    if not isinstance(rec, dict):
+        return None, "excluded_no_block"
+    if rec.get("arm") == "ERROR":
+        return "ERROR", "error"
+    if not is_legacy(rec):
+        return own_arm(rec), "own"
+    if name in OWN_OVERRIDE:
+        return None, "excluded_own_override_unknown"
+    a = artifact_arm(rec.get("map_version"), rec.get("leaf_id"))
+    return (a, "recovered") if a is not None else (None, "excluded_leaf_not_in_artifact")

@@ -23,7 +23,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from prediction_market_bot.decision_trees.candidate_arm import own_arm
+from prediction_market_bot.decision_trees.candidate_arm import reader_arm
 from prediction_market_bot.decision_trees.evidence import calendar as cal
 from prediction_market_bot.decision_trees.evidence import pipeline as P
 from prediction_market_bot.quant import retro_route as rr
@@ -104,15 +104,30 @@ _KEEP = ("market_ticker", "run_id", "ts_utc", "sport", "market_type", "band", "e
          "mid", "yes_bid", "yes_ask", "p_yes", "y", "move")
 
 
+# W149.3: candidate rows kept out of the series because their own arm is unknown (legacy nba_depth / nba_props) or unrecoverable
+EXCLUDED_OWN_ARM: collections.Counter = collections.Counter()
+
+
 def _slim(r: dict) -> dict:
     out = {k: r[k] for k in _KEEP if k in r}
     rt = r.get("router")
     if rt is not None:
         out["router"] = {"arm": rt.get("arm")} if isinstance(rt, dict) else rt
     cands = r.get("router_candidates")
-    if cands is not None:  # W147.2 (GG-2057): each candidate's own arm (map_arm), not the post-split arm
-        out["router_candidates"] = ({n: ({"arm": own_arm(c)} if isinstance(c, dict) else c) for n, c in cands.items()}
-                                    if isinstance(cands, dict) else cands)
+    if cands is not None:  # W147.2 / W149.3 (GG-2057): each candidate's own arm (map_arm), not the post-split arm
+        if isinstance(cands, dict):
+            slim_c = {}
+            for n, c in cands.items():
+                if not isinstance(c, dict):
+                    slim_c[n] = c
+                    continue
+                a, st = reader_arm(n, c)  # None = a legacy row whose own arm is unknown: no observation, counted below
+                if a is None:
+                    EXCLUDED_OWN_ARM[f"{str(r.get('sport')).upper()}|{n}|{st}"] += 1
+                slim_c[n] = {"arm": a}
+            out["router_candidates"] = slim_c
+        else:
+            out["router_candidates"] = cands
     return out
 
 
@@ -120,6 +135,7 @@ def load_rows(shadow_dir: str, nhl_dir: str) -> List[dict]:
     """Settled rows. NFL / NBA / MLB: <shadow_dir>/settled/*.jsonl (already carry `y`). NHL: raw <nhl_dir>/NHL_*.jsonl joined to
     <nhl_dir>/settled/ on (market_ticker, run_id) via `outcome`."""
     rows: List[dict] = []
+    EXCLUDED_OWN_ARM.clear()
     for p in sorted(glob.glob(os.path.join(shadow_dir, "settled", "*.jsonl"))):
         rows += [_slim(r) for r in _jl(p)]
     for p in sorted(glob.glob(os.path.join(nhl_dir, "NHL_*.jsonl"))):
@@ -317,6 +333,8 @@ def run(shadow_dir: str, nhl_dir: str, out_dir: str, now: Optional[datetime] = N
               "catch_up": prev_last is not None and (upto - prev_last) > 1,
               "prior": f"root N(0, {cfg.root_sd}^2); no sportsbook prior; bar {cfg.bar}; alpha {cfg.alpha}; min_inc_games {cfg.min_inc_games}",
               "rows_loaded": len(rows), "series": {}, "earned": [], "lost": []}
+    if EXCLUDED_OWN_ARM:  # W149.3: only when non-empty, so a corpus with no excluded legacy rows reports byte-identically to before
+        report["candidate_rows_excluded_own_arm_unknown"] = dict(sorted(EXCLUDED_OWN_ARM.items()))
     prev_routes = top.get("routes", {})
     if P.POT in cfg.arms:  # EXP-POTEVID-001: forward-only; the first cut at which the arm is on fixes the first scored look, once
         top.setdefault("pot_first_look", upto)

@@ -9,10 +9,10 @@ s.loader.exec_module(car)
 
 def test_count_per_sport_and_candidate():
     rows = [{"sport": "NBA", "router": {"arm": "RIDE"}, "router_candidates": {
-                "router_v2": {"arm": "RIDE", "map_version": "v2", "map_sha256": "a" * 64},
+                "router_v2": {"arm": "RIDE", "map_arm": "RIDE", "map_version": "v2", "map_sha256": "a" * 64},
                 "nba_depth": {"arm": "ERROR", "map_version": "v1+nba_depth", "map_sha256": "b" * 64}}},
             {"sport": "NBA", "router": {"arm": "FADE"}},
-            {"sport": "NHL", "router": {"arm": "RIDE"}, "router_candidates": {"nhl_v2": {"arm": "FADE", "map_version": "nhl_v2"}}}]
+            {"sport": "NHL", "router": {"arm": "RIDE"}, "router_candidates": {"nhl_v2": {"arm": "FADE", "map_arm": "FADE", "map_version": "nhl_v2"}}}]
     o = car.count(rows)
     assert o["rows_in_window"] == {"NBA": 2, "NHL": 1}
     assert o["candidates"]["NBA|router_v2"]["rows"] == 1 and o["candidates"]["NBA|router_v2"]["same_as_v1"] == 1
