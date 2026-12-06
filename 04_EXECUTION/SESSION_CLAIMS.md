@@ -1653,3 +1653,4 @@
 | 2026-12-06T21:32:34Z | W149.5 | W149.5 gap burn — PURPOSE: PLUMBING (OPEN gaps 182 -> toward 130) |
 | 2026-12-06T21:45:32Z | W149.5 | CLOSED — merge confirmed, HEAD (f219387) is ancestor of origin/main — OPEN gaps 182 -> 173; #737 batch 1 + GG-256, GG-2055 landed via #743; batch 2 held for operator |
 | 2026-12-06T22:06:42Z | W147.1 | CLOSED — merge confirmed, HEAD (7ff8ddb) is ancestor of origin/main — W147.1 D6 NBA props layers 3-5 connector merged as #735 (8832d97) by W149.1 |
+| 2026-12-06T22:06:44Z | W147.4 | CLOSED — merge confirmed, HEAD (35f102c) is ancestor of origin/main — W147.4 props order rows carry size_for merged as #733 (7045568) by W149.1; stake flat, switch OFF |
