@@ -8864,3 +8864,39 @@ SW-9, W127.1, 2026-11-25. PM_PROPS_C2 went default ON in #573 (deployed, box HEA
 **Resolution (W147.5, 2026-12-05):** Class A. `scripts/box_tasks.py:62` carries the read-only `props_c2_read` task (W128.2); it ran on the box 2026-11-25T06:17:57Z (`04_EXECUTION/BOX_TASKS/results/20261125T061747Z_props_c2_read.md`, exit 0): C2-vs-EXP-047 pairs per market (points 146, rebounds 160, assists 136, threes 156). C2 logging is verifiable from a cloud window. Test: `tests/test_w128_2_props_c2_read.py`.
 
 
+### GG-256 — `scripts/claim_session.sh`'s rebase-retry did not prevent a duplicate T-number claim; two concurrent sessions both claimed T-526 one second apart
+
+**Status:** RESOLVED · **Severity:** LOW
+
+**Resolution (2026-12-06, W149.5, class A):** The "Next" is done by later work. `scripts/claim_session.sh` re-runs `check_id_collision` on every push retry and withdraws the local claim on a duplicate (T-595 D3 / GG-322, commit `214d517`; lines 45-51). `tests/test_claim_session_retry_recheck.py`: 3 passed at HEAD.
+
+**Current state (2026-10-08, W59.1):** scripts/claim_session.sh already runs check_id_collision pre-claim (l.55-62) and fetches all origin branches (GG-236), but no atomic reservation exists, so two pushes one second apart can still both pass. **Next:** Add a push-time re-check after rebase, failing the claim on duplicate.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-256 |
+| Category | Concurrent-session claim-atomicity gap (T-number analogue of GG-162, which covers the equivalent GG-number gap). |
+| What was found | `04_EXECUTION/SESSION_CLAIMS.md` on `origin/main` shows `2026-09-07T23:46:36Z \| T-526, GG-252 \| ...fix GG-252...` immediately followed by `2026-09-07T23:46:37Z \| T-526, GG-253 (resolving) \| ...NFL C1 ingestion module...` — two different concurrent sessions both claimed the literal number T-526 for two unrelated deliverables, one second apart. Per this file's own documentation, `claim_session.sh` is supposed to append-commit-push with rebase-retry specifically to prevent this (the 2026-07-07 T-247 race this mechanism was built to close). It did not prevent it here — most likely both sessions read the last-used number before either had pushed its own claim commit, so the retry only protects the commit landing, not the number-selection read. No data was lost (`SESSION_CLAIMS.md` is `merge=union`, both rows persist) and no file collision resulted (the two sessions' actual work — `kalshi_client.py` vs. a new C1 ingestion module — does not overlap), so this is a labeling/traceability defect, not a destructive one. |
+| When it should have been caught | At claim time, by the rebase-retry logic itself, before either session began substantive work under the ambiguous number. |
+| Phases it survived | N/A — first observed instance of this specific race for T-numbers; the analogous GG-number race (GG-162/GG-199) was already known and documented, but this file did not previously record a T-number instance. |
+| Why it survived | The rebase-retry protects the push of the claim row, not the read of "what is the next free number" — two sessions starting within the same ~1s window can both compute the same next number before either's push lands, identically to the root cause already described for GG-162. |
+| Impact | LOW — no work was lost or overwritten; this session (T-526/GG-252) and the concurrent one (T-526/GG-253) touch disjoint files. Purely a traceability/audit-log ambiguity: `SESSION_CLAIMS.md` and any future `git log`/`grep T-526` search will show two unrelated deliverables under one number. |
+| Discovery | 2026-09-07, this session (T-526/GG-252, worktree `session/20260907T234550Z-gg252-nfl-parser`), noticed while fetching `origin/main` before push and diffing `SESSION_CLAIMS.md`. Register-and-stop per Hard Rule 11 — not fixed in this session, out of this session's scope fence (`kalshi_client.py` and its tests only). |
+| Resolution | Not started. Same class of fix as GG-162's stated remaining work: atomic T-number reservation (e.g. a lock file or server-side counter) rather than read-then-append-then-push, would need to close both the GG- and T- number races together since they share the same root cause. |
+| Status | OPEN. |
+
+</details>
+
+---
+
+### GG-2055 — CI "Enforce skip ceiling" fails every Test Suite run between 09:00 and 15:00 UTC: `test_w128_5_data_offload::test_run_outside_window_does_nothing` skips "inside the window right now", making 19 skips against a ceiling of 18 (W145.1, 12-05)
+**Status:** RESOLVED · **Severity:** MEDIUM
+
+**Resolution (2026-12-06, W149.5, class A):** Fixed on main by `6c4d3d2` (SW-10, 12-05): `test_run_outside_window_does_nothing` pins `do.now_utc` outside 09-15Z instead of skipping. `tests/test_w128_5_data_offload.py`: 21 passed, 0 skipped at HEAD (`-rs`), so the skip ceiling no longer depends on the hour.
+**Opened:** 2026-12-05 · W145.1 (PR #717: no test failed; only the ceiling step failed, run 47502780245 at 09:19Z; the same suite at 08:48Z had 18 skips)
+**What:** the test reads the wall clock (`do.in_window(do.now_utc())`, `WINDOW_UTC = (9, 15)`) and skips inside the window, so for 6 of 24 hours every CI run on every branch, main included, carries one extra skip and fails GG-179's ceiling. Nothing is wrong with the code under test; the gate is time-dependent.
+**Fix:** make the test pass a fixed `now` (monkeypatch `do.now_utc`) so it never skips; do not raise the ceiling. W145.1 left it alone (Rule 11) and did not merge over a red check: re-run PR #717 after 15:00Z or land the fix first.
+

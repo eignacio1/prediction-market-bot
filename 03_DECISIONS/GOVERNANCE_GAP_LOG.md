@@ -1282,32 +1282,6 @@ When a new governance process failure is discovered:
 
 </details>
 
-### GG-256 — `scripts/claim_session.sh`'s rebase-retry did not prevent a duplicate T-number claim; two concurrent sessions both claimed T-526 one second apart
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** scripts/claim_session.sh already runs check_id_collision pre-claim (l.55-62) and fetches all origin branches (GG-236), but no atomic reservation exists, so two pushes one second apart can still both pass. **Next:** Add a push-time re-check after rebase, failing the claim on duplicate.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-256 |
-| Category | Concurrent-session claim-atomicity gap (T-number analogue of GG-162, which covers the equivalent GG-number gap). |
-| What was found | `04_EXECUTION/SESSION_CLAIMS.md` on `origin/main` shows `2026-09-07T23:46:36Z \| T-526, GG-252 \| ...fix GG-252...` immediately followed by `2026-09-07T23:46:37Z \| T-526, GG-253 (resolving) \| ...NFL C1 ingestion module...` — two different concurrent sessions both claimed the literal number T-526 for two unrelated deliverables, one second apart. Per this file's own documentation, `claim_session.sh` is supposed to append-commit-push with rebase-retry specifically to prevent this (the 2026-07-07 T-247 race this mechanism was built to close). It did not prevent it here — most likely both sessions read the last-used number before either had pushed its own claim commit, so the retry only protects the commit landing, not the number-selection read. No data was lost (`SESSION_CLAIMS.md` is `merge=union`, both rows persist) and no file collision resulted (the two sessions' actual work — `kalshi_client.py` vs. a new C1 ingestion module — does not overlap), so this is a labeling/traceability defect, not a destructive one. |
-| When it should have been caught | At claim time, by the rebase-retry logic itself, before either session began substantive work under the ambiguous number. |
-| Phases it survived | N/A — first observed instance of this specific race for T-numbers; the analogous GG-number race (GG-162/GG-199) was already known and documented, but this file did not previously record a T-number instance. |
-| Why it survived | The rebase-retry protects the push of the claim row, not the read of "what is the next free number" — two sessions starting within the same ~1s window can both compute the same next number before either's push lands, identically to the root cause already described for GG-162. |
-| Impact | LOW — no work was lost or overwritten; this session (T-526/GG-252) and the concurrent one (T-526/GG-253) touch disjoint files. Purely a traceability/audit-log ambiguity: `SESSION_CLAIMS.md` and any future `git log`/`grep T-526` search will show two unrelated deliverables under one number. |
-| Discovery | 2026-09-07, this session (T-526/GG-252, worktree `session/20260907T234550Z-gg252-nfl-parser`), noticed while fetching `origin/main` before push and diffing `SESSION_CLAIMS.md`. Register-and-stop per Hard Rule 11 — not fixed in this session, out of this session's scope fence (`kalshi_client.py` and its tests only). |
-| Resolution | Not started. Same class of fix as GG-162's stated remaining work: atomic T-number reservation (e.g. a lock file or server-side counter) rather than read-then-append-then-push, would need to close both the GG- and T- number races together since they share the same root cause. |
-| Status | OPEN. |
-
-</details>
-
----
-
 ### GG-257 — `settle_position()`'s boolean win/loss model cannot express Kalshi's $0.50/$0.50 split payout for an NFL moneyline exact tie
 
 **Status:** OPEN · **Severity:** LOW
@@ -2944,12 +2918,6 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **What:** `~/Documents/Claude/Projects/Prediction Markets` is on `w120-2-candidate-arms` (base 30a48ca), 1,105 behind origin/main, with 5 local commits (W125.1 close, W139.2 x2, W142.5 x2) and 23 uncommitted files from older sessions. A terminal that skips Step 0's worktree commits onto it and its push never lands; that is how W139.2 and W142.5 "vanished". Rescue copy: branch `rescue/mac-w120-2-20261205` (patches + uncommitted files; never merged). The Mac also holds ~15 prunable stale worktrees.
 **Update (GA stray sweep, 2026-12-05):** stray-worktree / branch part DONE: worktrees 308 -> 151 (157 removed: clean, HEAD in origin/main, 24 h old, no ignored data), local branches 701 -> 491 (210 `git branch -d`), remote 13 -> 12; nothing forced. Kept lists: `03_DECISIONS/STRAY_KEPT_2026-12-05.md`. The root-checkout part stays OPEN for the operator.
 **Fix:** move the root checkout onto main (needs the operator's OK: it changes files on his Mac); prune the stale worktrees; session_guard.sh refuses to run a block from a checkout not at origin/main.
-
-### GG-2055 — CI "Enforce skip ceiling" fails every Test Suite run between 09:00 and 15:00 UTC: `test_w128_5_data_offload::test_run_outside_window_does_nothing` skips "inside the window right now", making 19 skips against a ceiling of 18 (W145.1, 12-05)
-**Status:** OPEN · **Severity:** MEDIUM
-**Opened:** 2026-12-05 · W145.1 (PR #717: no test failed; only the ceiling step failed, run 47502780245 at 09:19Z; the same suite at 08:48Z had 18 skips)
-**What:** the test reads the wall clock (`do.in_window(do.now_utc())`, `WINDOW_UTC = (9, 15)`) and skips inside the window, so for 6 of 24 hours every CI run on every branch, main included, carries one extra skip and fails GG-179's ceiling. Nothing is wrong with the code under test; the gate is time-dependent.
-**Fix:** make the test pass a fixed `now` (monkeypatch `do.now_utc`) so it never skips; do not raise the ceiling. W145.1 left it alone (Rule 11) and did not merge over a red check: re-run PR #717 after 15:00Z or land the fix first.
 
 ### GG-2056 — nhl_inplay_shadow.py merges _last_state.json forever ({**prev_all, **new_state}) and never prunes (W146 audit)
 **Status:** OPEN · **Severity:** LOW
