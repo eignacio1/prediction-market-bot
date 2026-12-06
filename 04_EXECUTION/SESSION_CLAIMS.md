@@ -1660,3 +1660,4 @@
 | 2026-12-06T22:18:59Z | W149.3 | CLOSED — merge confirmed, HEAD (b59fe80) is ancestor of origin/main — PARTIAL: readers merged #746; leaf-not-in-artifact cause read pending 04Z window |
 | 2026-12-06T22:16:51Z | W149.2 | CLOSED — W149.2: PM_NFL_PER_LEAF_SCOPE (withhold_all | earned_leaf | lift_all) so the 12-08 flip is two env lines, not a code edit; ships commented/OFF; no order placed (PR #745 merged) (commit `2c844cc`) |
 | 2026-12-06T22:19:28Z | W149.2 | CLOSED — merge confirmed, HEAD (b4efb88) is ancestor of origin/main — PM_NFL_PER_LEAF_SCOPE merged (#745), OFF; 12-08 flip order in FLIP_W149_2.md |
+| 2026-12-06T22:38:03Z | TBD | W150.2 gap evidence closures; PURPOSE: PLUMBING, live OPEN count before/after |
