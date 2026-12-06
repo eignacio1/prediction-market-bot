@@ -22,3 +22,8 @@ Two waiting changes are now merged and on the box: the one that lets the depth s
 
 ## W149.3 — arm contamination (PROOF)
 Half done. The reports that summarize each candidate map now read the map's own arm, and old rows where that arm was never saved separately are set aside and counted, not guessed. The pre-registered scorers were not touched. Why tens of thousands of NBA rows point to leaves the map does not hold still needs one box read that cannot run during games; it is queued for after 04:00Z. Best guess from the code: most are player-prop rows the game maps were never built for, not a bug. Nothing for you to decide yet. Zero real money at risk.
+## W149.2 — the 12-08 flip is now a switch (no real money, nothing turned on)
+- You said "leaf only" on 12-06. That is now built: on 12-08, after the 10:00Z read, the window sets two lines and only the one earned leaf gets demo orders (crossing to the far price). Every other NFL leaf stays blocked.
+- It ships off. Before 10:00Z on 12-08 the code ignores the switch even if someone sets it.
+- Tested on a fake day of games, not a live order. Real fills are still unmeasured until the flip.
+- One thing to watch: the code that keeps these taker orders out of the next H-EXEC-4 read (your 12-06 yes) isn't built yet. It has to land before 12-15.

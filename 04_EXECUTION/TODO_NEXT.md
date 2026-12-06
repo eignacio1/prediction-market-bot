@@ -12,6 +12,8 @@
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
 **Last reviewed:** 2026-12-06T22:20:00Z (W149.3 — W149.3 PARTIAL: readers use own arm (#746 merged, legacy depth/props rows excluded); leaf-not-in-artifact cause read pending 04Z) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261206_W149_3.md` for full session detail.
+**Last reviewed:** 2026-12-06T22:15:00Z (W149.1 — W149.1: landed #735 (D6 NBA props layers 3-5, 8832d97) and #733 (props order rows carry size_for, 7045568); orders identical with switch off; box at origin/main; d6_read after-count NOT yet read (16Z-04Z blackout)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261206_W149_1.md` for full session detail.
+**Last reviewed:** 2026-12-06T22:20:00Z (W149.2 — W149.2: PM_NFL_PER_LEAF_SCOPE (withhold_all | earned_leaf | lift_all) so the 12-08 flip is two env lines, not a code edit; ships commented/OFF; no order placed (PR #745 merged)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261206_W149_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
