@@ -1661,3 +1661,4 @@
 | 2026-12-06T22:16:51Z | W149.2 | CLOSED — W149.2: PM_NFL_PER_LEAF_SCOPE (withhold_all | earned_leaf | lift_all) so the 12-08 flip is two env lines, not a code edit; ships commented/OFF; no order placed (PR #745 merged) (commit `2c844cc`) |
 | 2026-12-06T22:19:28Z | W149.2 | CLOSED — merge confirmed, HEAD (b4efb88) is ancestor of origin/main — PM_NFL_PER_LEAF_SCOPE merged (#745), OFF; 12-08 flip order in FLIP_W149_2.md |
 | 2026-12-06T22:38:03Z | TBD | W150.2 gap evidence closures; PURPOSE: PLUMBING, live OPEN count before/after |
+| 2026-12-06T22:38:03Z | W150.1 | W150.1 PROOF P3: step-back power table + 3 designs (STEPBACK_W150_1.md, PROOF_CALENDAR regen); measure: P3 next look+date for every open test |
