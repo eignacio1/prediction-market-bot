@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 229 of 241 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 230 of 242 are auto and unreviewed.
 
-**Counts:** Core=175 (140 OPEN), MLB=20 (6 OPEN), NBA=31 (21 OPEN), NHL=15 (10 OPEN) — 241 live gaps.
+**Counts:** Core=176 (141 OPEN), MLB=20 (6 OPEN), NBA=31 (21 OPEN), NHL=15 (10 OPEN) — 242 live gaps.
 
-## Core (175)
+## Core (176)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -178,9 +178,10 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2056 — OPEN · LOW _(auto)_: nhl_inplay_shadow.py merges _last_state.json forever ({**prev_all, **new_state}) and never prunes (W146 audit)
 - GG-2057 — OPEN · MEDIUM _(auto)_: Every candidate map's logged arm can be a live filter-split override, not the map's own arm (found by the W146
 - GG-2058 — OPEN · LOW _(auto)_: Closing-line value cannot be measured for the first earned leaf: every leaf row is its ticker's last shadow ro
-- GG-2059 — OPEN · LOW _(auto)_: placement/join.py hard-codes cancel_rule "cancel_60s" on every arm order: crossed orders (20 s) and the earned
-- GG-2060 — OPEN · LOW _(auto)_: Closing-line value AT THE FILL is built as a pure function but not wired to any reader (W148.1)
-- GG-2061 — OPEN · MEDIUM _(auto)_: The NFL per-leaf withholding has no switch: SW-10 D3's "lift after Look 2" is a code change, and it lifts ever
+- GG-2059 — OPEN · MEDIUM _(auto)_: The NFL in-play silent-arm probe would read OK on `apisports_capture.jsonl` alone: it excludes only `pass_log.
+- GG-2060 — OPEN · LOW _(auto)_: placement/join.py hard-codes cancel_rule "cancel_60s" on every arm order: crossed orders (20 s) and the earned
+- GG-2061 — OPEN · LOW _(auto)_: Closing-line value AT THE FILL is built as a pure function but not wired to any reader (W148.1)
+- GG-2062 — OPEN · MEDIUM _(auto)_: The NFL per-leaf withholding has no switch: SW-10 D3's "lift after Look 2" is a code change, and it lifts ever
 
 ## MLB (20)
 

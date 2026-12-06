@@ -14,12 +14,12 @@ The PREREG fixes the price (the far touch) and the size (today's) and says nothi
 
 ## What stands between the switch and an order
 1. In code the taker refuses before **2026-12-08T10:00Z** (H-EXEC-4 Look 2 read) even when ON. The row then takes today's path; the order carries `earned_leaf_taker_refused`.
-2. The NFL per-leaf withholding (`arm_orders.is_nfl_per_leaf`) returns BEFORE the taker's call. It has no switch: **ON alone places nothing**. SW-10 D3's lift is a code change (GG-2061).
+2. The NFL per-leaf withholding (`arm_orders.is_nfl_per_leaf`) returns BEFORE the taker's call. It has no switch: **ON alone places nothing**. SW-10 D3's lift is a code change (GG-2062).
 3. `ARM_ORDERS=on`, the demo host, the kill switch, the listing, size, caps, cash and placement-policy gates.
 
 ## What each order row carries
 `closing_line`'s key names, with the SHADOW row's values (`market_ticker`, `ts_utc`, `mid`, `yes_bid`, `yes_ask`, `start_time_utc`), so `quant.closing_line` can score it; plus `far_touch_price_yes`, `far_touch_paid` (own-side frame), `taker_book_yes_bid/ask` (the book at order time), `taker_lifetime_s`, `taker_fee_est` (evidence only; the fee actually charged comes from the fill).
-**CLV-at-fill needs the fill price joined in** (`fill_join` records, by order_id). `earned_leaf_taker.clv_at_fill` does that join as a pure function (small, tested on fixtures); no reader calls it yet (GG-2060).
+**CLV-at-fill needs the fill price joined in** (`fill_join` records, by order_id). `earned_leaf_taker.clv_at_fill` does that join as a pure function (small, tested on fixtures); no reader calls it yet (GG-2061).
 
 ## Turning it on (the window's, not a session's)
-After Look 2 is read (12-08 10:00Z): leaf-scope the withholding lift (GG-2061), uncomment `PM_EARNED_LEAF_TAKER=on` in `deploy/demo_fill.env`, deploy, `deploy_truth_read`, then `arm_funnel_read` for skips by reason. Turn off = comment the line.
+After Look 2 is read (12-08 10:00Z): leaf-scope the withholding lift (GG-2062), uncomment `PM_EARNED_LEAF_TAKER=on` in `deploy/demo_fill.env`, deploy, `deploy_truth_read`, then `arm_funnel_read` for skips by reason. Turn off = comment the line.

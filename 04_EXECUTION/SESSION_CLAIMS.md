@@ -1636,3 +1636,9 @@
 | 2026-12-05T22:09:51Z | W146.6-ADD | CLOSED — W146.6 addendum: stray-branch sweep after Wave 146 (158->109 worktrees) and first box read of leaf_key_fav_read, no forward looks yet (commit `829c842`) |
 | 2026-12-05T22:11:05Z | W147.2 | CLOSED — merge confirmed, HEAD (c349c55) is ancestor of origin/main — W147.2: candidate blocks log map_arm (the map's own arm); readers score it; merged PR #736; per-candidate counts need a box read |
 | 2026-12-05T22:33:36Z | GG-TBD | W148.1 earned-leaf taker demo orders behind switch OFF. PURPOSE: EXECUTION E1/E2 on the earned leaf |
+| 2026-12-05T22:33:43Z | TBD | W148.5 B1H NFL T5 flip readiness + B1H map. PURPOSE: BREADTH B1H |
+| 2026-12-05T22:33:37Z | W148.3 | W148.3 DEPTH D1/D5(b) NFL: credit NFL v3 inputs + pre-reg weather/matchup splits connector. PURPOSE: moves D1 NFL, D5(b) NFL |
+| 2026-12-06T20:06:29Z | TBD | W148.2 PLUMBING: evening NBA/NHL/passyds memory peaks (backlog B-149, GG-2059), PR #742. PURPOSE: hourly minima 16Z-23Z >= 250 MB |
+| 2026-12-06T20:11:01Z | W148.5 | CLOSED — W148.5: B1H map fixed (NFL in-play case bug, combo, pass-yds), offline T5 dry run, flip lines + ARITH decision; PR #741 draft, CI pending (commit `c18c8e1`) |
+| 2026-12-06T20:11:12Z | W148.5 | CLOSED — merge confirmed, HEAD (ffb7e77) is ancestor of origin/main — B1H map fixed, T5 dry run + flip lines, ARITH decision queued; #741 merged |
+| 2026-12-06T20:41:12Z | W148.5 | CLOSED — merge confirmed, HEAD (c4cedce) is ancestor of origin/main — EXP-NFLINPLAY-003 (ARITH on API-Sports) pre-registered and decided yes; no code |

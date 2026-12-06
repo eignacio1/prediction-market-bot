@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-05T21:40:00Z (W146.6-ADD — W146.6 addendum: stray-branch sweep after Wave 146 (158->109 worktrees) and first box read of leaf_key_fav_read, no forward looks yet) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205T2140Z_W146_6_ADDENDUM.md` for full session detail.
+**Last reviewed:** 2026-12-06T20:01:00Z (W148.5 — W148.5: B1H map fixed (NFL in-play case bug, combo, pass-yds), offline T5 dry run, flip lines + ARITH decision; PR #741 draft, CI pending) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261205_W148_5.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
