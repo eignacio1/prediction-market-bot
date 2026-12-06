@@ -1641,3 +1641,4 @@
 | 2026-12-06T20:06:29Z | TBD | W148.2 PLUMBING: evening NBA/NHL/passyds memory peaks (backlog B-149, GG-2059), PR #742. PURPOSE: hourly minima 16Z-23Z >= 250 MB |
 | 2026-12-06T20:11:01Z | W148.5 | CLOSED — W148.5: B1H map fixed (NFL in-play case bug, combo, pass-yds), offline T5 dry run, flip lines + ARITH decision; PR #741 draft, CI pending (commit `c18c8e1`) |
 | 2026-12-06T20:11:12Z | W148.5 | CLOSED — merge confirmed, HEAD (ffb7e77) is ancestor of origin/main — B1H map fixed, T5 dry run + flip lines, ARITH decision queued; #741 merged |
+| 2026-12-06T20:41:12Z | W148.5 | CLOSED — merge confirmed, HEAD (c4cedce) is ancestor of origin/main — EXP-NFLINPLAY-003 (ARITH on API-Sports) pre-registered and decided yes; no code |
