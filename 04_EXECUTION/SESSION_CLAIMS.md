@@ -1646,3 +1646,4 @@
 | 2026-12-06T21:00:40Z | W148.1 | CLOSED — W148.1: earned-leaf taker demo orders (cross to the far touch) built OFF behind PM_EARNED_LEAF_TAKER; refuses before Look 2; ab_read drops them; no live order placed (PR #739 merged) (commit `e0b8f61`) |
 | 2026-12-06T21:01:21Z | W148.1 | CLOSED — merge confirmed, HEAD (ffa67c8) is ancestor of origin/main — W148.1: earned-leaf taker demo orders built OFF (PR #739 merged, ffa67c8); no live order |
 | 2026-12-06T21:08:51Z | W148.2 | CLOSED — W148.2: NHL/passyds/NBA-live peaks cut at the cause (133->31, 109->56, 164->107 MB fixture), outputs identical; PR #742 merged, box minima unread (commit `5ac97db`) |
+| 2026-12-06T21:31:49Z | B-197,GG-2063 | W149.2 NFL per-leaf scope switch for 12-08 flip. PURPOSE: EXECUTION E1 earned leaf gets orders without a code edit |
