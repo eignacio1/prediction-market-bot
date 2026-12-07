@@ -1663,3 +1663,4 @@
 | 2026-12-06T22:38:03Z | TBD | W150.2 gap evidence closures; PURPOSE: PLUMBING, live OPEN count before/after |
 | 2026-12-06T22:38:03Z | W150.1 | W150.1 PROOF P3: step-back power table + 3 designs (STEPBACK_W150_1.md, PROOF_CALENDAR regen); measure: P3 next look+date for every open test |
 | 2026-12-06T22:38:16Z | W150.3 | W150.3 PROOF: D14 end-to-end proof in look_3_cut, paged exec_fills export twin, GG-072 enumeration; PURPOSE: H-EXEC-4 Look 2 (12-08) and Look 3 (12-15) scorable as pre-registered |
+| 2026-12-07T01:01:52Z | W150.3 | CLOSED — merge confirmed, HEAD (ab305fd) is ancestor of origin/main — W150.3: D14 proved end to end via look_3_cut.main; paged twin + count-only read (2 read-only box tasks); GG-2064; B-196 DONE; Look 2 closure untouched; PR #747 merged fb0e2e3. Count read pending 04Z 12-08; paged look_3_cut open |
