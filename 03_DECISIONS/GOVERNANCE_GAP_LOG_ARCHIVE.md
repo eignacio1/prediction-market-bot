@@ -8900,3 +8900,55 @@ SW-9, W127.1, 2026-11-25. PM_PROPS_C2 went default ON in #573 (deployed, box HEA
 **What:** the test reads the wall clock (`do.in_window(do.now_utc())`, `WINDOW_UTC = (9, 15)`) and skips inside the window, so for 6 of 24 hours every CI run on every branch, main included, carries one extra skip and fails GG-179's ceiling. Nothing is wrong with the code under test; the gate is time-dependent.
 **Fix:** make the test pass a fixed `now` (monkeypatch `do.now_utc`) so it never skips; do not raise the ceiling. W145.1 left it alone (Rule 11) and did not merge over a red check: re-run PR #717 after 15:00Z or land the fix first.
 
+### GG-761 — Layering inversions and sport literals outside C4/C6 (GG-674 unchanged)
+
+**Status:** RESOLVED · **Severity:** LOW
+Resolved by reference: duplicate of GG-674 (surviving)
+
+B74-A L5. `c3_forecasting -> pregame_shadow` (`nhl_pregame.py:43`, lazy), `pregame_shadow -> c5_execution` (analytics). `venue_router.py:132`, `venue_adapter.py:105,173,375,510` default `sport="NBA"`; `venue_adapter.py:350` hard-codes `"tag":"nba"` (KI-019); C7 baselines NBA/MLB only; C8 42 sport mentions. C4 and C6 hold zero. No import cycle among c1..c8. Pillar: PLUMBING. Proposed fix: make `sport` a required argument; move shared contract out of pregame_shadow.
+
+### GG-913 — NBA engine: no travel / venue geometry (coordinates, time zones, miles)
+
+**Status:** RESOLVED · **Severity:** MEDIUM
+Resolved by later work (W150.2, 2026-12-06): travel is built and applied. `nba_engine/factors_applied.py:30-41` carries the geometry class (`d_miles`, tz-based `d_late_body`, `alt_gain_a`); miles come from the event store's `h_travel_mi` (`12_EXPLORATORY/nba_engine_live/study_v2.py:49`, W94.1 v2_travel variant); applied via W110.2 (#475, 58c1cb1). `pytest tests/test_nba_factors_applied.py` and siblings: 27 passed.
+
+W79.3 GAP-4. Only venue city and state are loaded; no coordinates or time zones. Rest (N3) is built and interpreted without distance. Pillar: DEPTH (travel is a named granularity-bar factor). Proposed fix: a hand-built 30-arena coordinate table (free, small), plus rest-in-time-zone-hours; then test incremental to rest.
+
+### GG-1011 — NHL engine: travel and venue geometry factor not built
+
+**Status:** RESOLVED · **Severity:** LOW
+Resolved by later work (W150.2, 2026-12-06): `nhl_engine/factors_w112.py` `schedule_context` builds rest, schedule density, `travel_km` and `tz_shift_h` from an `ARENAS` table (NHL-6/7/8; W112; NHL through router v2 in W119.1, ea75451). `pytest tests/test_nhl_factors_w112.py` passes.
+
+W83.3 GAP-2 (NHL-8). Arena coordinates, time zones and travel distance between consecutive games are derivable from free data (venue names in the store plus a public arena table) but not built. Pillar: DEPTH. Proposed fix: small static arena table plus a rest/travel feature in the engine.
+
+### GG-1451 — NBA availability, lineups->total and officials factors not built (EXP-044b stays v2_core)
+**Status:** RESOLVED · **Severity:** MEDIUM
+Resolved by later work (W150.2, 2026-12-06): the three named factors now exist. Availability + rotation lineups: `nba_engine/engine_v3.py` (W96.1, 3f42ff6) and `player_availability.py`; vacated usage: `usage_redistribution.py` (`tests/test_w125_4_usage_redistribution.py`); officials: `crew_archive.py` (W99.1, 7abb3bd) and class `officials` in `factors_applied.py:31`. Applied through the tree in W110.2 (#475). Tests pass. The officials pre-game timestamp question stays open under GG-1390.
+
+W94.1 Part C. Sources for 93.1 expected missing minutes, 92.3 lineups and officials are not in the event store, so v2 tested only altitude and travel (neither kept). D5(b) NBA applied classes stay 4, not the addendum's 7. Related: GG-1420.
+
+### GG-1393 — W93.3 no 2026-27 NBA schedule/team_box in the event store
+
+**Status:** RESOLVED · **Severity:** MEDIUM
+Resolved by later work (W150.2, 2026-12-06): box read 2026-12-06: `exp_output/NBA_EVENTS/current/status.json` as_of 2026-12-06T15:46:08Z, season 2027, 329 games ingested, last game 2026-12-05, nothing dropped; `team_game_2027.parquet` present. The 2026-27 schedule/team_box are published. Not verified: whether `study_b.py` was re-run on them.
+
+W93.3, 2026-10-28, T-1393. `nba_event_store --only schedule team_box --min-season 2027` publishes nothing, so the NBA engine prices 2026-27 games from prior-only (2026 full-season) ratings and cannot see this season's results. Fix: publish the 2027 schedule/team_box (free source) and re-run `12_EXPLORATORY/nba_board/study_b.py`.
+
+### GG-2003 — NBA player props (EXP-047) have no role-state input: `mu` ignores who is out tonight
+**Status:** RESOLVED · **Severity:** MEDIUM
+Resolved by later work (W150.2, 2026-12-06): B-116 shipped as EXP-047-C2 (W126.2, #566; per-stat vacated-usage absorption, `nba_engine_props_c2_forecaster.py`), default ON since W127.1 (`scripts/run_nba_engine_props_shadow.py:226`). Box read 2026-12-06 22:41Z: `exp_output/PREGAME_SHADOW_EXP047_C2` holds 31,333 rows in 52 files, newest 22:41Z. The base EXP-047 arm still uses the plain mean; C2 is the logging shadow challenger.
+
+SW-9, 2026-11-21 (PAM design note, `02_ARCHITECTURE_DESIGN/PAM_ATTRIBUTE_CLASSES.md` class 1). `pregame_shadow/nba_engine_props_forecaster.roster()` sets each player's expected stat to the unweighted mean of his prior games on this team; `nba_engine/props.py` states it "does not model who plays". The game families already use usage redistribution when a rotation player is out (NBA-10, applied, W110.2). Props are priced as if the role a player had before tonight still holds when a creator sits. Task: B-116 (feed NBA-10's vacated-usage redistribution into a pre-registered EXP-047 challenger). Not fixed here (Hard Rule 11).
+
+### GG-2004 — No player-level shrinkage in the NBA props path: four games carry full weight
+**Status:** RESOLVED · **Severity:** MEDIUM
+Resolved by later work (W150.2, 2026-12-06): B-115 shipped as EXP-047-S, the shrunk-mean challenger (W129.2, #595, 202373c; pre-registered H-DEPTH-PAM-3), default ON (`scripts/run_nba_engine_props_shadow.py:240`). Box read 2026-12-06: `exp_output/PREGAME_SHADOW_EXP047_S` holds 31,178 rows in 52 files, newest 21:46Z. Base arm unchanged; S is a shadow challenger.
+
+SW-9, 2026-11-21 (class 3). EXP-047 uses a raw mean with `MIN_PRIOR_GAMES = 4`; team ratings are shrunk (`nba_engine/ratings.py`) but player inputs are not, so a noisy trait (threes, assists) at four games enters with the same weight as a stable one. Pre-registered test: `12_EXPLORATORY/pam_stability/PREREG.md` (H-DEPTH-PAM-3, 16fcd204). Task: B-115.
+
+### GG-2005 — PAM has no point-in-time player-state table; four of the five attribute classes are state, not classification
+**Status:** RESOLVED · **Severity:** LOW
+Resolved by later work (W150.2, 2026-12-06): W129.4 (#593, d746922) added `src/prediction_market_bot/pam/state.py` with the three point-in-time tables (`player_state`, `availability_profile`, `trait_reliability`; one `as_of` read path with a `known_at` cutoff), the NBA backfill `scripts/pam_state_backfill_nba.py` and `12_EXPLORATORY/pam_state/MANIFEST.json`. `pytest tests/test_pam_state.py tests/test_pam_state_backfill.py`: 12 passed. Delivered for NBA only; other sports' state tables are not claimed.
+
+SW-9, 2026-11-21. `PamRecord` (`src/prediction_market_bot/pam/schema.py`) holds archetype classifications over date ranges. Role state, availability distribution, role security and contributor concentration change game to game and have no home; nothing in PAM carries them, and no engine imports `PamStore`. Proposed minimum schema (player_state, availability_profile, trait_reliability) in PAM_ATTRIBUTE_CLASSES.md §3; no ingestion built. Task: B-117.
+

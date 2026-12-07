@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 223 of 235 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 215 of 227 are auto and unreviewed.
 
-**Counts:** Core=170 (135 OPEN), MLB=19 (5 OPEN), NBA=31 (21 OPEN), NHL=15 (10 OPEN) — 235 live gaps.
+**Counts:** Core=168 (133 OPEN), MLB=19 (5 OPEN), NBA=26 (16 OPEN), NHL=14 (9 OPEN) — 227 live gaps.
 
-## Core (170)
+## Core (168)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -40,7 +40,6 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-756 — OPEN · MEDIUM _(auto)_: NFL engine interface is not sport-agnostic and the code does not match INTERFACE.md
 - GG-759 — OPEN · LOW _(auto)_: Stale comments that now state the wrong thing
 - GG-760 — OPEN · LOW _(auto)_: Type debt: mypy 162 errors on c4/c5/pregame_shadow, including unsound unions in kalshi_client and paper_trader
-- GG-761 — OPEN · LOW _(auto)_: Layering inversions and sport literals outside C4/C6 (GG-674 unchanged)
 - GG-764 — OPEN · LOW _(auto)_: Read-side holes: assert_ledger_invariants crashes on a corrupt file; validators reset state on decode error
 - GG-766 — OPEN · LOW _(auto)_: Golden-SHA test `test_default_output_unchanged` fails off the pinned pandas; suite is not env-proof
 - GG-775 — ACCEPTED UNCERTAINTY · LOW _(auto)_: No free receiver/defender alignment or routes-run denominator (slot vs wide, TE/RB role)
@@ -148,7 +147,6 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1943 — OPEN · MEDIUM _(auto)_: rest_inside is cancelled at 60 s on the arm path but the model's rest_inside evidence is the never-cancelled A
 - GG-1958 — OPEN · LOW _(auto)_: Live Terminal "Mac copy" row cannot see the Mac's LAST_RUN.json when the dashboard runs on the box (W121.4)
 - GG-1959 — OPEN · MEDIUM _(auto)_: No box task deploys code: a newly merged box task fails until someone pulls over ssh (W121.1)
-- GG-2005 — OPEN · LOW _(auto)_: PAM has no point-in-time player-state table; four of the five attribute classes are state, not classification
 - GG-2008 — OPEN · LOW _(auto)_: RIDE board demo caps (500 per event, 150 per day) are copies of real-money constants with no derivation of the
 - GG-2011 — OPEN · LOW _(auto)_: NBA_PLAYER_POINTS has no leaves in the frozen v1 map; its candidate leaves cannot reach D6 layers 6 and 7
 - GG-2014 — OPEN · HIGH _(auto)_: Box has ~39 MB free memory and 20 OOM kills in 24 h, so five approved installs are blocked by the pre-check (W
@@ -199,14 +197,13 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1342 — WATCH ITEM · LOW _(auto)_: Ride cells have no scored look until MLB resumes: forward looks start 2027-04
 - GG-2053 — OPEN · LOW _(auto)_: `MLB Games Cache Sync` fails every scheduled run in the offseason (`cache last Final 2026-10-28 is >21d behind
 
-## NBA (31)
+## NBA (26)
 
 - GG-027 — OPEN · LOW: PAM Integration Incomplete Across Bands: T2/T3/T5 Have No Archetype Wiring; Environment Classifier Not Built
 - GG-056 — PLAN ACCEPTED · MEDIUM: NBA Main Pool Dormant at 24.9% Drawdown; No Reactivation Plan Before October Resume
 - GG-910 — ACCEPTED UNCERTAINTY · MEDIUM _(auto)_: NBA engine: no point-in-time injury history before 2026-09-08
 - GG-911 — ACCEPTED UNCERTAINTY · LOW _(auto)_: NBA engine: officials crew has no assignment timestamp
 - GG-912 — ACCEPTED UNCERTAINTY · LOW _(auto)_: NBA engine: coaches are season-level with no tenure dates
-- GG-913 — OPEN · MEDIUM _(auto)_: NBA engine: no travel / venue geometry (coordinates, time zones, miles)
 - GG-914 — OPEN · MEDIUM _(auto)_: NBA engine: PAM and structured qualitative factors not piped into the NBA engine
 - GG-1260 — OPEN · MEDIUM _(auto)_: NBA game-level Kalshi price history is not stored: the W88.3 pull of 1,228 games was kept only as aggregates, 
 - GG-1895 — ACCEPTED UNCERTAINTY · MEDIUM _(auto)_: NBA granularity index: data limits on lineup, position, tracking and props splits (W111.4)
@@ -220,26 +217,21 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1062 — ACCEPTED UNCERTAINTY · LOW _(auto)_: NBA PAM taxonomy v4 clauses that cannot be scored as written
 - GG-1063 — OPEN · LOW _(auto)_: Muse's NBA 2026 play-type games-played values appear to predate season end; 2024 values differ from the store
 - GG-1064 — OPEN · LOW _(auto)_: NBA player-points shadow rows cannot settle the PRF-1 cross: no outcome field and no 2026-27 games in the stor
-- GG-1451 — OPEN · MEDIUM _(auto)_: NBA availability, lineups->total and officials factors not built (EXP-044b stays v2_core)
 - GG-1420 — OPEN · MEDIUM _(auto)_: NBA availability cannot be tested against a price: no 2026-27 event data and no pre-tip price history
 - GG-1390 — OPEN · MEDIUM _(auto)_: NBA referee crew assignment has no timestamp in the archive and no verified free live-capture route, so the of
-- GG-1393 — OPEN · MEDIUM _(auto)_: W93.3 no 2026-27 NBA schedule/team_box in the event store
 - GG-1394 — OPEN · MEDIUM _(auto)_: W93.3 no NBA candles (89.7) to score the engine against
-- GG-2003 — OPEN · MEDIUM _(auto)_: NBA player props (EXP-047) have no role-state input: `mu` ignores who is out tonight
-- GG-2004 — OPEN · MEDIUM _(auto)_: No player-level shrinkage in the NBA props path: four games carry full weight
 - GG-2010 — OPEN · MEDIUM _(auto)_: NBA / NFL moneyline rows land on leaves the frozen v1 leaf map has never seen (`leaf_not_in_map`), so layer 4 
 - GG-2016 — OPEN · LOW _(auto)_: NBA matchup class has no point-in-time shot-zone data; engine v4 uses box-score proxies and assumes orthogonal
 - GG-2038 — OPEN · LOW _(auto)_: Legacy NBA paper paths and the lineup-window capture hit the ESPN 403 and say nothing (W139.1)
 - GG-2040 — OPEN · MEDIUM _(auto)_: The vendored NBA schedule is a snapshot: no refresh path, no amendment feed, scope limited to the regular seas
 - GG-2046 — OPEN · HIGH _(auto)_: NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provi
 
-## NHL (15)
+## NHL (14)
 
 - GG-403 — PARTIALLY RESOLVED · MEDIUM _(auto)_: NHL Kalshi OT/SO settlement treatment and TEAM_ALIASES unverified
 - GG-405 — OPEN · LOW _(auto)_: NHL shadow: T1 abstentions uninvestigated, T3 cron-window coverage and 2026 schedule match unverified, travel 
 - GG-514 — ACCEPTED UNCERTAINTY · MEDIUM _(auto)_: NHL judged n=2,500 unreachable this season; NFL first-look date rests on one week of coverage
 - GG-1010 — OPEN · HIGH _(auto)_: NHL engine: confirmed pre-game starting goalie not available free
-- GG-1011 — OPEN · LOW _(auto)_: NHL engine: travel and venue geometry factor not built
 - GG-1012 — OPEN · MEDIUM _(auto)_: NHL engine: officials, head coaches and scratches are free but not in the store
 - GG-1013 — ACCEPTED UNCERTAINTY · MEDIUM _(auto)_: NHL engine: no free injury or availability history
 - GG-1014 — OPEN · MEDIUM _(auto)_: NHL engine: PAM-derived and structured qualitative factors not piped into the engine

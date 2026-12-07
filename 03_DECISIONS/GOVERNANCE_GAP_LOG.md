@@ -990,12 +990,6 @@ B74-A L1. `c5_execution/market_type_registry.py:~945` says SHADOW = no orders, b
 
 B74-A Part A, 2026-10-14 (`mypy --ignore-missing-imports`, 3.11). 162 lines: 90 type-arg, 17 arg-type, 15 no-any-return, 14 no-untyped-def, 13 no-untyped-call, 6 assignment, 3 operator, 2 return-value. Worth a look: `kalshi_client.py:954,1024,1045` (`PlayerMarket | GameMarket` appended/returned as one type), `paper_trader.py:129` (`str | None` key), `:672/:676` (`str | int | float | Any | None` passed where `str` is required, on the order path), `demo_fill_policy.py:215`. None triaged as a live bug. Pillar: PLUMBING. Proposed fix: fix the 5 order-path ones first, then add mypy on c4/c5 to CI at the current count as a ratchet.
 
-### GG-761 — Layering inversions and sport literals outside C4/C6 (GG-674 unchanged)
-
-**Status:** OPEN · **Severity:** LOW
-
-B74-A L5. `c3_forecasting -> pregame_shadow` (`nhl_pregame.py:43`, lazy), `pregame_shadow -> c5_execution` (analytics). `venue_router.py:132`, `venue_adapter.py:105,173,375,510` default `sport="NBA"`; `venue_adapter.py:350` hard-codes `"tag":"nba"` (KI-019); C7 baselines NBA/MLB only; C8 42 sport mentions. C4 and C6 hold zero. No import cycle among c1..c8. Pillar: PLUMBING. Proposed fix: make `sport` a required argument; move shared contract out of pregame_shadow.
-
 ### GG-763 — Data observations for PROOF: NFL ties scored y=0.5, thin T4M-PROJ cross-path coverage, legacy null outcomes
 
 **Status:** OPEN · **Severity:** LOW
@@ -1079,12 +1073,6 @@ W79.3 GAP-2. `officials` lists the crew for finished games; nothing says when th
 **Reason:** Registered data limit, free sources only (operator 11-17: "a factor only a paid source has is a registered gap"); stays in the live log as the data-gap inventory. Reopen if a free source appears. Window triage 03_DECISIONS/GG_WINDOW_TRIAGE_2026-11-18.md (SW-9, operator-directed).
 
 W79.3 GAP-3. `coaches` has no start/end dates; mid-season firings and interims are invisible and the point-in-time contract refuses the table (`season_static`). Pillar: DEPTH. Proposed fix: derive head coach per game from game-level sources if a free one exists, else snapshot from now.
-
-### GG-913 — NBA engine: no travel / venue geometry (coordinates, time zones, miles)
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W79.3 GAP-4. Only venue city and state are loaded; no coordinates or time zones. Rest (N3) is built and interpreted without distance. Pillar: DEPTH (travel is a named granularity-bar factor). Proposed fix: a hand-built 30-arena coordinate table (free, small), plus rest-in-time-zone-hours; then test incremental to rest.
 
 ### GG-914 — NBA engine: PAM and structured qualitative factors not piped into the NBA engine
 
@@ -2127,6 +2115,7 @@ W71.H1 L4. audit_mlb_t4.jsonl 700MB, edge_decisions 259MB, cycle_log 228MB, 8518
 ### GG-674 — Sport defaults and registry dependence: venue layer defaults to NBA, C7 drift baselines NBA/MLB only, NBA registry cells flip from a mutable data file at import
 
 **Status:** OPEN · **Severity:** MEDIUM
+See also GG-761 (merged here, W150.2)
 
 W71.H1 L5. venue_adapter.py:105,173,375,510 and venue_router.py:132 `sport='NBA'` default, Polymarket tag hardcoded 'nba'; monitor.py:17-18,80-83 default NBA Brier/ECE baselines for NFL/NHL; market_type_registry.py ~957-980 reads exp_output/PREGAME_SHADOW/nba_promotions.jsonl at import (non-hermetic; B1 undercounts until flip on 2026-10-20); c3_forecasting/nhl_pregame.py:43 imports pregame_shadow.contract (layering inverted). Fix: required sport, baselines keyed (sport, band), explicit dated promotion, move contract to c3. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
 
@@ -2232,12 +2221,6 @@ Pattern sweep to do (Hard Rule 13): `scripts/thin_capture_install.py` gates outr
 **Status:** OPEN · **Severity:** HIGH
 
 W83.3 GAP-1 (NHL-2). The event store has the starter only post-game (box_players). A pre-game confirmed starter is not in a free structured feed with timestamps; W52.D verdict was "cannot tell" (GG-401). Without it the goalie factor cannot be used point-in-time at the pre-game horizon. Pillar: DEPTH (D1/D5 NHL). Proposed fix: capture lines/probable-starter pages on a schedule from the free NHL endpoints and timestamp them (forward only; no history).
-
-### GG-1011 — NHL engine: travel and venue geometry factor not built
-
-**Status:** OPEN · **Severity:** LOW
-
-W83.3 GAP-2 (NHL-8). Arena coordinates, time zones and travel distance between consecutive games are derivable from free data (venue names in the store plus a public arena table) but not built. Pillar: DEPTH. Proposed fix: small static arena table plus a rest/travel feature in the engine.
 
 ### GG-1012 — NHL engine: officials, head coaches and scratches are free but not in the store
 
@@ -2504,11 +2487,6 @@ W91.1, 2026-10-28, T-1341. 8 parallel fetch processes shared ~4 req/s with frequ
 
 W91.1, 2026-10-28, T-1342. All 11 cells stay IN_SAMPLE (backward UNTESTED). MLB accrues nothing between the World Series and ~2027-03-25. Earliest full-effect looks: cell 6 ~2026-12-21 (NFL); 3 2027-04-11; 10 04-15; 5 04-28; 2 04-29; 4 05-06; 1 05-18; 9 06-07; 8 06-11; 7 06-17; 11 06-25. PASS needs the half-effect judged n (EXP-042 section 3). Reopens if a look date is reached or the operator changes the ride rule.
 
-### GG-1451 — NBA availability, lineups->total and officials factors not built (EXP-044b stays v2_core)
-**Status:** OPEN · **Severity:** MEDIUM
-
-W94.1 Part C. Sources for 93.1 expected missing minutes, 92.3 lineups and officials are not in the event store, so v2 tested only altitude and travel (neither kept). D5(b) NBA applied classes stay 4, not the addendum's 7. Related: GG-1420.
-
 ### GG-1420 — NBA availability cannot be tested against a price: no 2026-27 event data and no pre-tip price history
 
 **Status:** OPEN · **Severity:** MEDIUM
@@ -2520,12 +2498,6 @@ W93.1, 2026-10-28, T-1420. Known-at-tip availability is interpreted (B5/B6) but 
 **Status:** OPEN · **Severity:** MEDIUM
 
 W93.2, 2026-10-28, T-1390. `raw/officials/` carries each past game's crew (2016-2026, free) but its manifest marks it post_game: assignment time is not recorded (the league posts crews about 9am on game day). Per-official rates in `nba_officials.py` use only earlier games (point-in-time), but a game's own crew is taken from the archive. Live route unverified: `official.nba.com/referee-assignments/` returned HTTP 403 to a plain curl; a follow-up probe of the same page and the free NBA/ESPN scoreboard JSON with a browser user-agent was refused by the permission classifier (reason: bot-check circumvention) and was not retried. Cheapest free route to verify (hand-back): a plain read of the NBA CDN scoreboard / ESPN scoreboard `officials` field on a game day after ~9am ET, logging the observed-at time per game; if absent, a daily capture of the official.nba.com page by an approved route. No paid source. Reopens on: the route confirmed and a capture timestamped per game.
-
-### GG-1393 — W93.3 no 2026-27 NBA schedule/team_box in the event store
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W93.3, 2026-10-28, T-1393. `nba_event_store --only schedule team_box --min-season 2027` publishes nothing, so the NBA engine prices 2026-27 games from prior-only (2026 full-season) ratings and cannot see this season's results. Fix: publish the 2027 schedule/team_box (free source) and re-run `12_EXPLORATORY/nba_board/study_b.py`.
 
 ### GG-1394 — W93.3 no NBA candles (89.7) to score the engine against
 
@@ -2657,21 +2629,6 @@ W121.4, 2026-11-20. `_box_health` reads `$EVIDENCE_DEST/LAST_RUN.json` (default 
 **Status:** OPEN · **Severity:** MEDIUM
 
 W121.1, 2026-11-20. `evidence_weekly_run` was requested after merge and exited 2 (`scripts/run_evidence_weekly.py: No such file`) because the box had not pulled main; the window had to `git pull --ff-only` over ssh, which a cloud window cannot do. Fix: an allowlisted read-mostly `box_pull_main` task (ff-only, refuses a dirty tracked tree) or a documented auto-pull cadence in RUNTIME_REGISTRY. Deadline: before the next wave that adds a box task.
-
-### GG-2003 — NBA player props (EXP-047) have no role-state input: `mu` ignores who is out tonight
-**Status:** OPEN · **Severity:** MEDIUM
-
-SW-9, 2026-11-21 (PAM design note, `02_ARCHITECTURE_DESIGN/PAM_ATTRIBUTE_CLASSES.md` class 1). `pregame_shadow/nba_engine_props_forecaster.roster()` sets each player's expected stat to the unweighted mean of his prior games on this team; `nba_engine/props.py` states it "does not model who plays". The game families already use usage redistribution when a rotation player is out (NBA-10, applied, W110.2). Props are priced as if the role a player had before tonight still holds when a creator sits. Task: B-116 (feed NBA-10's vacated-usage redistribution into a pre-registered EXP-047 challenger). Not fixed here (Hard Rule 11).
-
-### GG-2004 — No player-level shrinkage in the NBA props path: four games carry full weight
-**Status:** OPEN · **Severity:** MEDIUM
-
-SW-9, 2026-11-21 (class 3). EXP-047 uses a raw mean with `MIN_PRIOR_GAMES = 4`; team ratings are shrunk (`nba_engine/ratings.py`) but player inputs are not, so a noisy trait (threes, assists) at four games enters with the same weight as a stable one. Pre-registered test: `12_EXPLORATORY/pam_stability/PREREG.md` (H-DEPTH-PAM-3, 16fcd204). Task: B-115.
-
-### GG-2005 — PAM has no point-in-time player-state table; four of the five attribute classes are state, not classification
-**Status:** OPEN · **Severity:** LOW
-
-SW-9, 2026-11-21. `PamRecord` (`src/prediction_market_bot/pam/schema.py`) holds archetype classifications over date ranges. Role state, availability distribution, role security and contributor concentration change game to game and have no home; nothing in PAM carries them, and no engine imports `PamStore`. Proposed minimum schema (player_state, availability_profile, trait_reliability) in PAM_ATTRIBUTE_CLASSES.md §3; no ingestion built. Task: B-117.
 
 ### GG-2008 — RIDE board demo caps (500 per event, 150 per day) are copies of real-money constants with no derivation of their own
 **Status:** OPEN · **Severity:** LOW
