@@ -30,6 +30,9 @@ None.
 - **Limit:** the bridge takes no arguments, so the paged task runs PAGE 1 only. If pages > 1, each further page needs a one-line allowlist entry merged before the Look.
 - **Open, NOT built:** look_3_cut.py has the same 52,000 cap and no paged twin. The export is cumulative: 296 rows (12-03) -> ~420 (12-08, block's estimate) projects ~595 rows / ~62 KB by 12-15. Projection, not a measurement. Needs a paged look_3_cut (or a size read) before ~12-13, or Look 3 is cut.
 
+## Merged / deploy
+PR #747 merged (fb0e2e3), test + guard green. deploy_truth_read 2026-12-07T01:02Z: box HEAD 8a47f8a = the deploy it last saw, which is BEFORE this merge; the two new scripts are NOT on the box yet, so exec_fills_count_read / exec_fills_export_paged cannot run until the 12-08 deploy (FLIP_W149_2 step 2). Run them after it, from 04Z.
+
 ## NOT verified
 Real venue pull and a real taker order; box-side log paths; any box size number; GG-2064 consumers marked "not traced" (fill_cause, arm_funnel_read, capacity_read).
 
