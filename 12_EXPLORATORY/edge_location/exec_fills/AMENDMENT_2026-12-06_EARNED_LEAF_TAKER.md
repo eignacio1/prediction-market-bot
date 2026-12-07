@@ -12,6 +12,9 @@
 - Their count per look is reported (excluded, by reason), never pooled.
 - Look 2 (2026-12-08 10:00Z) is unaffected: no such order can exist before 2026-12-08T10:00Z (the taker refuses before it in code).
 
-## Implementation (not yet built)
-The exclusion goes into the H-EXEC-4 readers (`exec_fills.py` / `c5_execution/placement/join.py`) **after** Look 2 is read and
-recorded, before Look 3: backlog B-196. `ab_read.py` already drops these orders (W148.1). Until B-196 merges, Look 3 must not run.
+## Implementation (W150.3, B-196: built; proved)
+**The judged population is cut in `scripts/look_3_cut.py` -> `ab_read.look_3_cut`** (W145.2 / W148.1), which drops earned-leaf taker orders
+before the export rows are built and counts them in the header (`look_3_cut.dropped_earned_leaf_taker`, `..._filled`). `exec_fills.py`,
+`join.py` and `exec_fills_export.py` are not edited: the exporter's columns carry no `placement`, so they never see the tag. Look 3 runs
+`look_3_cut`, not the plain export. Proof: `tests/test_w150_3_d14_proof.py` (6 taker orders in, 6 counted, exported rows string-identical) and
+`B196_W150_3.md`. B-196 closes on that proof. (Replaces the earlier text, which planned the exclusion inside `exec_fills.py` / `join.py`.)
