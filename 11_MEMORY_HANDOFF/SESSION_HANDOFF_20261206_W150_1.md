@@ -1,0 +1,6 @@
+# Handoff W150.1 (2026-12-06) — PROOF P3 step-back
+**Measure moved:** P3 (next look + date for every open test). PR #749 (draft, not merged: no CI checks reported).
+**Delivered:** `12_EXPLORATORY/edge_location/power_ledger/stepback_w150_1.py` (+ `.json`, `STEPBACK_W150_1.md`), `tests/test_stepback_w150_1.py` (7 pass), `04_EXECUTION/PROOF_CALENDAR.md` regenerated from the 12-05 box read. No PREREG / LOOKS.json / frozen file edited.
+**Headline:** 15 rows can decide this season, 19 cannot. Leaf sd median 0.30 (83 looks), tau 0.023. Pooling (a) moves no date at +0.05 (1.04x); sequential (b) is slower at the assumed effect, ~0.37x n only if the effect doubles; larger effect (c) is 1/4 n at 2x.
+**Not verified:** the box blob was cut by the 60 KB bound (9,099 bytes in archive_games_per_day; cells intact, dropped days predate every freeze). H-EXEC-4 lead date (2027-01-01) differs from LOOK_1.md's ~01-12, cause unknown. Earned-leaf sd 0.113 rests on ~1 loss; at 2.4-5% loss rate judged n is 72-146, not 40. EXP-W119.3 / H-EXEC-2 / carried rows are as of 11-23 and not re-counted. In-play 300-row bound not dateable offline. Whether the NFL in-play flip happened 12-06 is unchecked. MC factors +-2%. NFL v3 measured-sd date uses other cells' sd, not v3's.
+**Left in the old checkout:** branch w120-2-candidate-arms has uncommitted foreign changes; untouched.
