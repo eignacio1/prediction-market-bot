@@ -49,13 +49,13 @@ producer = "scripts/pam_pit_archetype_build.py"
 producer_also = ["src/prediction_market_bot/pam/nba_pit_archetype.py", "src/prediction_market_bot/pam/nba_pit_profile.py"]
 files = ["qualitative_data/pam_pit/nba/*"]
 match = ["pam_pit", "make_pit_lookup"]
-consumers = ["scripts/run_nba_engine_props_shadow.py", "src/prediction_market_bot/pregame_shadow/nba_engine_props_archetype_forecaster.py", "src/prediction_market_bot/decision_trees/pam_splits.py"]
+consumers = ["scripts/run_nba_engine_props_shadow.py", "src/prediction_market_bot/pregame_shadow/nba_engine_props_archetype_forecaster.py", "src/prediction_market_bot/decision_trees/pam_splits.py", "src/prediction_market_bot/nba_engine/engine_v4_pam.py"]
 display_only = []
 layer = "2"
 reaches_tree = true
-updated = "2026-11-27"
+updated = "2026-12-07"
 cadence_days = 35
-notes = "NBA point-in-time archetype records (W130.4), monthly snapshots of the eval season. Read by the shadow props forecaster only; no tree split reads it."
+notes = "NBA point-in-time archetype records (W130.4), monthly snapshots of the eval season. Read by the shadow props forecaster only; no tree split reads it. W151.5: engine_v4_pam.py (built OFF, PM_NBA_V4_PAM) reads it inside the game means; scored held out in 12_EXPLORATORY/pam_nba_engine/."
 
 [[asset]]
 id = "pam5_factor_table"
@@ -122,7 +122,7 @@ layer = "none"
 reaches_tree = false
 updated = "2026-11-01"
 cadence_days = 0
-notes = "NBA season-end mass-tier archetypes (pre-PIT). Superseded in practice by the PIT records; nothing reads it."
+notes = "NBA season-end mass-tier archetypes (pre-PIT). Superseded in practice by the PIT records; nothing reads it. W151.5 considered wiring it into engine_v4_pam and did not: its records are stamped after the 2025-26 season ended, so any 2025-26 score using them reads the future."
 
 [[asset]]
 id = "pam_taxonomies"
