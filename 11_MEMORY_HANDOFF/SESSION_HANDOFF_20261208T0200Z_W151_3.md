@@ -1,5 +1,22 @@
 # Session handoff W151.3 — PROOF P3: standing power and earliest decision date
 
+<!-- session-meta
+task_id: W151.3
+tier: MICRO
+timestamp: 2026-12-08T04:58:00Z
+commit: 016708c
+one_line_summary: W151.3: POWER row (earliest decision + detectable |net|) in distance_read, newest-read THRU, power notes on 6 look files; PR 751 green.
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: PROOF
+gap_measure: P3
+gap_delta: POWER row new: 13 of 34 open tests can decide this season (stepback_w150_1 table @ 12-05 box read); 6 look files / 648 entries carry a power note
+pattern_sweep: grep PROOF_CALENDAR / proof_calendar_read in src/ scripts/ tests/ docs -> only distance_to_optimum.THRU reads the calendar, no stem selector existed; CI ledger-read rule hit the new small-file reads, annotated
+surface_delta: 0
+-->
+
+
 vision_pillar: PROOF (P3)
 gap_measure: P3 evidence for B-198 (unit of testing): every open test's earliest decision date and detectable |net|, recomputed on every distance_read
 gap_delta: POWER row new (13 of 34 open tests can decide this season, as of the 12-05 box read); 6 look artifacts / 648 entries carry a power note (614 with a stated power); LEAF_MAP_V2_FWD_LOOKS has 0 entries so its note is empty
