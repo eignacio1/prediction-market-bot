@@ -1,0 +1,184 @@
+{
+ "cut": "2026-02-11 00:00:00-05:00",
+ "n_train": 11551,
+ "n_train_pam": 508,
+ "n_test": 397,
+ "n_test_with_pam": 397,
+ "k_ridge": 100.0,
+ "shifts_margin": {
+  "d_pam_creator": 5.243448298264697,
+  "d_pam_wing": 11.533134455545238,
+  "d_pam_big": 0.7452525759732925
+ },
+ "shifts_total": {
+  "s_pam_creator": -2.548229575738501,
+  "s_pam_wing": -4.016696745533013,
+  "s_pam_big": -8.571368998648754
+ },
+ "pam_margin_shift_sd": 1.3566418640060252,
+ "a_pooled": {
+  "decisions_v4": 359,
+  "decisions_pam": 363,
+  "changed": 62,
+  "by_kind": {
+   "no_bet->bet": 38,
+   "bet->no_bet": 20,
+   "flip_side": 4
+  },
+  "net_v4_per_game": {
+   "mean": -0.06168740554156171,
+   "lo": -0.0957574307304786,
+   "hi": -0.025258690176322394
+  },
+  "net_pam_per_game": {
+   "mean": -0.06546826196473551,
+   "lo": -0.10162267002518893,
+   "hi": -0.029241813602015082
+  },
+  "diff_all_games": {
+   "mean": -0.0037808564231738046,
+   "lo": -0.022803274559193957,
+   "hi": 0.013673551637279596
+  },
+  "net_on_changed_games_v4": -0.1733999999999999,
+  "net_on_changed_games_pam": -1.6743999999999999,
+  "diff_sum_changed": -1.5010000000000008,
+  "sd_diff_per_game": 0.18871693391889752,
+  "mde_measured": 0.023550476095759103,
+  "mde_sd030": 0.03743777880454558
+ },
+ "a_placebo": {
+  "mean_diff_p05_p50_p95": [
+   -0.007140478589420654,
+   0.010206926952141059,
+   0.0320377707808564
+  ],
+  "changed_p05_p50_p95": [
+   86.0,
+   96.0,
+   106.04999999999998
+  ]
+ },
+ "b_leaves": {
+  "v4": {
+   "fit_games": 277,
+   "test_games": 120,
+   "leaves": {
+    "('NBA', 'MONEYLINE', 'T3', 2, 'na')": {
+     "arm": "FADE",
+     "thin": false,
+     "fit_games": 89,
+     "test_games": 39,
+     "test_mean": -0.06661025641025636,
+     "test_lo": -0.1945538461538461,
+     "test_hi": 0.05927692307692311,
+     "test_n_games": 39
+    },
+    "('NBA', 'MONEYLINE', 'T3', 3, 'na')": {
+     "arm": "RIDE",
+     "thin": false,
+     "fit_games": 97,
+     "test_games": 29,
+     "test_mean": 0.08620689655172412,
+     "test_lo": -0.03525517241379312,
+     "test_hi": 0.19563103448275865,
+     "test_n_games": 29
+    },
+    "('NBA', 'MONEYLINE', 'T3', 4, 'na')": {
+     "arm": "RIDE",
+     "thin": false,
+     "fit_games": 91,
+     "test_games": 52,
+     "test_mean": 0.016144230769230758,
+     "test_lo": -0.04353846153846152,
+     "test_hi": 0.07019807692307692,
+     "test_n_games": 52
+    }
+   },
+   "model_fade_heldout": {
+    "('NBA', 'MONEYLINE', 'T3', 4, 'na')": {
+     "games": 52,
+     "mean": -0.0321057692307692
+    },
+    "('NBA', 'MONEYLINE', 'T3', 2, 'na')": {
+     "games": 30,
+     "mean": -0.048096666666666635
+    },
+    "('NBA', 'MONEYLINE', 'T3', 3, 'na')": {
+     "games": 27,
+     "mean": -0.14186666666666664
+    }
+   }
+  },
+  "v4_pam": {
+   "fit_games": 277,
+   "test_games": 120,
+   "leaves": {
+    "('NBA', 'MONEYLINE', 'T3', 2, 'na')": {
+     "arm": "FADE",
+     "thin": false,
+     "fit_games": 89,
+     "test_games": 39,
+     "test_mean": -0.06661025641025636,
+     "test_lo": -0.1945538461538461,
+     "test_hi": 0.05927692307692311,
+     "test_n_games": 39
+    },
+    "('NBA', 'MONEYLINE', 'T3', 3, 'na')": {
+     "arm": "RIDE",
+     "thin": false,
+     "fit_games": 97,
+     "test_games": 29,
+     "test_mean": 0.08620689655172412,
+     "test_lo": -0.03525517241379312,
+     "test_hi": 0.19563103448275865,
+     "test_n_games": 29
+    },
+    "('NBA', 'MONEYLINE', 'T3', 4, 'na')": {
+     "arm": "RIDE",
+     "thin": false,
+     "fit_games": 91,
+     "test_games": 52,
+     "test_mean": 0.016144230769230758,
+     "test_lo": -0.04353846153846152,
+     "test_hi": 0.07019807692307692,
+     "test_n_games": 52
+    }
+   },
+   "model_fade_heldout": {
+    "('NBA', 'MONEYLINE', 'T3', 4, 'na')": {
+     "games": 51,
+     "mean": -0.03606078431372546
+    },
+    "('NBA', 'MONEYLINE', 'T3', 2, 'na')": {
+     "games": 30,
+     "mean": -0.04811333333333331
+    },
+    "('NBA', 'MONEYLINE', 'T3', 3, 'na')": {
+     "games": 27,
+     "mean": -0.12141481481481481
+    }
+   }
+  },
+  "arm_changed_leaves": []
+ },
+ "c_calibration": {
+  "p_v4": {
+   "brier": 0.18907494392140928,
+   "logloss": 0.5642626201672143
+  },
+  "p_pam": {
+   "brier": 0.19479104773598974,
+   "logloss": 0.5767004769739027
+  },
+  "mid": {
+   "brier": 0.15292374055415617,
+   "logloss": 0.4694206754900687
+  },
+  "brier_pam_minus_v4": {
+   "mean": 0.00571610381458047,
+   "lo": 0.0026628995475562905,
+   "hi": 0.008798196449892522
+  }
+ }
+}
