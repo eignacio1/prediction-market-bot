@@ -75,6 +75,9 @@ def load_placed(path, epoch: datetime = EPOCH) -> Tuple[List[dict], dict]:
                 continue
             o = {k: r.get(k) for k in SLIM_ORDER_KEYS if k in r}
             o["ordered"] = ordered_contracts(r)
+            life = pj.lifetime_of(r)  # GG-2061: the order's own lifetime, as one scalar (a 60 s rest order carries none)
+            if life is not None:
+                o["lifetime_s"] = life
             out.append(o)
     return out, {"placed_total": seen, "placed_pre_epoch": pre}
 
@@ -256,19 +259,30 @@ def _fin(c: dict) -> dict:
 def tables(recs: Iterable[dict]) -> dict:
     """Per book (sport x family x arm x side) and per sport / all totals. E2 is per filled CONTRACT (contract-weighted), before and
     after fees; E3 is the win rate of filled orders against the SAME book's non-filled orders at settlement (the side it would have
-    bought). n is carried on every number."""
+    bought). n is carried on every number.
+    W152.4 (GG-2064): an earned-leaf taker order is NEVER in a book, a sport or ALL (it crosses to the far touch and is expected to
+    fill: pooled, it would move the resting RIDE book's fill rate, E2 and E3). It is its own row per (sport, family), under
+    ``earned_leaf_taker``, present only when such an order exists, so a log without one prints exactly what it printed before."""
     books: Dict[Tuple[str, str, str, str], dict] = defaultdict(_blank)
     sports: Dict[str, dict] = defaultdict(_blank)
+    takers: Dict[Tuple[str, str], dict] = defaultdict(_blank)
     allc = _blank()
     for r in recs:
         sp = str(r.get("sport") or "?").upper()
+        if pj.is_taker(r):
+            _add(takers[(sp, family_of(r.get("series")))], r)
+            continue
         key = (sp, family_of(r.get("series")), str(r.get("arm")), str(r.get("side")))
         _add(books[key], r)
         _add(sports[sp], r)
         _add(allc, r)
     rows = [{"sport": k[0], "family": k[1], "arm": k[2], "side": k[3], **_fin(v)} for k, v in books.items()]
     rows.sort(key=lambda x: (-x["placed"], x["sport"], x["family"], x["arm"], x["side"]))
-    return {"books": rows, "sports": {s: _fin(v) for s, v in sorted(sports.items())}, "all": _fin(allc)}
+    out = {"books": rows, "sports": {s: _fin(v) for s, v in sorted(sports.items())}, "all": _fin(allc)}
+    if takers:
+        out["earned_leaf_taker"] = [{"label": pj.taker_label(k[0], k[1]), "sport": k[0], "family": k[1], **_fin(v)}
+                                    for k, v in sorted(takers.items(), key=lambda kv: (-kv[1]["placed"], kv[0]))]
+    return out
 
 
 def horizon_report(fills: dict, setts: dict, orders: List[dict]) -> dict:

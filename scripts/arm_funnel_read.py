@@ -37,6 +37,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 from prediction_market_bot import io_jsonl  # noqa: E402
 from prediction_market_bot.timeparse import parse_ts  # noqa: E402
 from prediction_market_bot.c5_execution.placement.fill_model import family_of  # noqa: E402
+from prediction_market_bot.c5_execution.placement.join import TAKER  # noqa: E402  W152.4 (GG-2064)
 
 LOG = REPO / "logs" / "arm_orders" / "orders.jsonl"
 ARCHIVE = REPO / "exp_output" / "PRICE_ARCHIVE"
@@ -277,7 +278,9 @@ def fills_by_cell(recs: Iterable[dict]) -> Dict[Tuple[str, str, str], dict]:
                                                               "filled_games": set(), "settled_games": set()})
     for r in recs:
         tk = str(r.get("ticker") or "")
-        c = out[(sport_of(r.get("sport"), tk), family_of(tk.split("-")[0]), str(r.get("arm")))]
+        # W152.4 (GG-2064): an earned-leaf taker order is its own cell ("RIDE [earned_leaf_taker]"), never inside its arm's resting cell
+        c = out[(sport_of(r.get("sport"), tk), family_of(tk.split("-")[0]),
+                 str(r.get("arm")) + (" [%s]" % TAKER if r.get("placement") == TAKER else ""))]
         c["placed"] += 1
         if r.get("unresolved"):
             c["unresolved"] += 1
@@ -296,7 +299,7 @@ def fill_games(recs: Iterable[dict]) -> Dict[str, dict]:
     """Per sport/family: distinct games with >= 1 placed order, >= 1 fill, >= 1 settled fill (any arm), from the fill join."""
     out: Dict[str, dict] = defaultdict(lambda: {"placed": set(), "filled": set(), "settled": set()})
     for r in recs:
-        if r.get("unresolved"):
+        if r.get("unresolved") or r.get("placement") == TAKER:  # W152.4: the taker's games are read in its own cell (fills_by_cell), not here
             continue
         tk = str(r.get("ticker") or "")
         o = out["%s/%s" % (sport_of(r.get("sport"), tk), family_of(tk.split("-")[0]))]
@@ -337,6 +340,9 @@ def render(rep: dict) -> str:
         L.append("  %-26s rows %6d g%4d | routed %6d g%4d | sent %5d g%4d (refused %d, would %d) | filled %4s g%4s | settled %4s g%4s"
                  % (c["cell"], c["rows"], c["games"], c["routed_rows"], c["routed_games"], c["sent"], c["sent_games"], c["refused"],
                     c["would"], f.get("filled", "-"), f.get("filled_games", "-"), f.get("settled", "-"), f.get("settled_games", "-")))
+    for t in rep.get("earned_leaf_taker_cells", []):  # W152.4: its own row, never inside the resting cell above
+        L.append("  %-26s (own row, not in the cell above) placed %d | filled %d g%d | settled %d g%d"
+                 % (t["cell"], t["placed"], t["filled"], t["filled_games"], t["settled"], t["settled_games"]))
     L += ["", "SKIP REASONS by class (rows, games): a design, b cap/filter on the demo path, c bug, d market, ? decide from numbers, x unknown"]
     for cl, d in rep["skips_by_class"].items():
         L.append("  class %s: %d rows" % (cl, d["rows"]))
@@ -397,6 +403,10 @@ def build(rows: Iterable[dict], recs: Optional[List[dict]], slate: dict, now: da
             s["reasons"][reason] = (old[0] + n, old[1] + len(c["skip_games"][reason]))
     for s in skips.values():
         s["reasons"] = dict(sorted(s["reasons"].items(), key=lambda kv: -kv[1][0]))
+    # W152.4 (GG-2064): the earned-leaf taker's own cells (present only when such an order exists)
+    taker_cells = [{"cell": "%s/%s/%s" % k, "placed": f["placed"], "unresolved": f["unresolved"], "filled": f["filled"],
+                    "filled_games": len(f["filled_games"]), "settled": f["settled"], "settled_games": len(f["settled_games"])}
+                   for k, f in sorted(fb.items()) if k[2].endswith("[%s]" % TAKER)]
     return {"read_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "epoch": EPOCH.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "env_arm_book_caps": env_caps or "(absent = base)", "profile_on_rows": dict(prof), "rows_read": fl["rows_read"],
             "other_events": fl["other_events"],
@@ -405,7 +415,8 @@ def build(rows: Iterable[dict], recs: Optional[List[dict]], slate: dict, now: da
             "game_partition": game_partition(fl["games"], slate, fb), "fill_games": fill_games(recs) if recs is not None else {},
             "skip_by_week": _matrix(fl["skip_week"]), "skip_by_profile": _matrix(fl["skip_profile"]),
             "cells": cells, "skips_by_class": {k: skips[k] for k in sorted(skips)}, "sent_games_per_week": sent_week,
-            "reason_class_table": {k: list(v) for k, v in REASON_CLASS.items()}}
+            "reason_class_table": {k: list(v) for k, v in REASON_CLASS.items()},
+            **({"earned_leaf_taker_cells": taker_cells} if taker_cells else {})}
 
 
 def main(argv: Optional[list] = None) -> int:

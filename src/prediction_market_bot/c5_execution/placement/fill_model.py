@@ -19,6 +19,7 @@ import math
 from typing import Dict, Iterable, List, Optional, Sequence
 
 from prediction_market_bot.c5_execution.placement import model as pm
+from prediction_market_bot.c5_execution.placement.join import TAKER
 from prediction_market_bot.quant import variance as qv
 
 MIN_GAMES = 20          # same bar as placement.policy.MIN_GAMES: games, not orders, are the n
@@ -52,12 +53,15 @@ def net_per_filled(r: dict) -> Optional[float]:
         return None
     fee = r.get("fee_per_contract")  # the fee Kalshi actually charged on the fills (maker or taker, per fill)
     if fee is None:
-        fee = pm._fee(r, float(r["price"]), "taker" if r.get("placement") == "cross" else "maker")
+        fee = pm._fee(r, float(r["price"]), "taker" if r.get("placement") in ("cross", "branch_cross", TAKER) else "maker")
     return (1.0 if r["won"] else 0.0) - float(r["price"]) - float(fee)
 
 
 def cell_key(r: dict) -> str:
-    return "|".join((str(r.get("arm")), family_of(r.get("series")), pm.hours_bucket(r.get("hours"))))
+    """arm|family|hours bucket. W152.4 (GG-2064): an earned-leaf taker order is its own cell (``...|earned_leaf_taker``), never one of the
+    resting cells of its arm, and is never partially pooled with them (``pooled``)."""
+    k = "|".join((str(r.get("arm")), family_of(r.get("series")), pm.hours_bucket(r.get("hours"))))
+    return k + "|" + TAKER if r.get("placement") == TAKER else k
 
 
 def _mean(v: Sequence[float]) -> Optional[float]:
@@ -94,6 +98,8 @@ def pooled(rows_by_cell: Dict[str, dict]) -> Dict[str, dict]:
     arm's mu / tau under key "_arm|<arm>"."""
     by_arm: Dict[str, Dict[str, tuple]] = {}
     for c, v in rows_by_cell.items():
+        if pm.is_taker_cell(c):  # a taker cell is a different placement: it is never shrunk toward the arm's resting cells
+            continue
         ci = v.get("net_filled_ci90") or [None, None]
         if v.get("net_filled") is None or ci[0] is None or ci[1] is None:
             continue
@@ -121,7 +127,7 @@ def fill_model(records: Iterable[dict], min_orders: int = 5) -> dict:
     rows: Dict[str, dict] = {}
     dropped = 0
     for c, rs in sorted(cells.items()):
-        if len(rs) < min_orders:
+        if len(rs) < min_orders and not pm.is_taker_cell(c):  # the taker row is always listed: it is the earned leaf's own evidence
             dropped += 1
             continue
         mk: Dict[str, List[float]] = {}

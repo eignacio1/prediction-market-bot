@@ -28,6 +28,7 @@ from typing import Any, Dict, Iterable, List, Optional
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 from prediction_market_bot.io_jsonl import glob_files, iter_jsonl  # noqa: E402
+from prediction_market_bot.c5_execution.placement.join import TAKER  # noqa: E402  W152.4 (GG-2064)
 
 EPOCH = "2026-11-06T01:03:42Z"  # GG-1771 / GG-1784: post-epoch only
 ARMS = ("RIDE", "FADE", "MOMENTUM", "MODEL_FADE")
@@ -224,6 +225,8 @@ def fills_table(recs: List[dict], order_meta: Optional[Dict[str, dict]] = None) 
     by_cell: Dict[str, List[dict]] = defaultdict(list)
     for r in recs:
         sport, arm = r.get("sport") or "?", r.get("arm") or "?"
+        if r.get("placement") == TAKER:  # W152.4: the earned-leaf taker is its own row, never pooled into its arm's resting E2
+            arm = "%s [%s]" % (arm, TAKER)
         by_as[f"{arm}|{sport}"].append(r)
         m = order_meta.get(str(r.get("order_id")), {})
         by_cell[f"{sport}|{m.get('market_type')}|{m.get('band')}|{arm}"].append(r)

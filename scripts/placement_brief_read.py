@@ -168,6 +168,9 @@ def build_rows(recs: List[dict], orders: List[dict], extra: Dict[str, dict], sha
     drop = defaultdict(int)
     agree = {"both": 0, "same": 0}
     for r in recs:
+        if r.get("placement") == "earned_leaf_taker":  # W152.4 (GG-2064): a crossed taker order is not a resting order; reported by fill_join_read
+            drop["earned_leaf_taker"] += 1
+            continue
         if r.get("unresolved") or r.get("filled") is None:
             drop["unresolved"] += 1
             continue
