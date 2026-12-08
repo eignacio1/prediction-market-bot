@@ -1,0 +1,33 @@
+{
+ "n_games": 397,
+ "n_train": 198,
+ "n_test": 199,
+ "cuts": [
+  -0.01591052000000004,
+  0.009643353333333613
+ ],
+ "unmapped": [],
+ "train_arm_by_leaf": {
+  "away_edge": "ride",
+  "neutral": "no_bet",
+  "home_edge": "ride"
+ },
+ "train_arm_pooled": "ride",
+ "train_means": {
+  "away_edge": {
+   "ride": 0.07020949230769229,
+   "fade": -0.07057106153846154,
+   "no_bet": 0.0
+  },
+  "neutral": {
+   "ride": -0.02445198507462689,
+   "fade": -0.029179940298507463,
+   "no_bet": 0.0
+  },
+  "home_edge": {
+   "ride": 0.025893681818181805,
+   "fade": -0.07435786363636364,
+   "no_bet": 0.0
+  }
+ }
+}
