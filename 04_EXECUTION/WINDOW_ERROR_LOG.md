@@ -504,3 +504,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ### W94 — 2026-12-05 · SW-10 · Wave 148.5 premise wrong (API-Sports would unblock all 8 NFL in-play cells) [UNVERIFIED]
 **What:** the API-Sports path writes the T5 cells only; ARITH needed a pre-registration amendment and FLOW cells are identity copies. The wave auditor caught it before sending.
 **Rule:** before a block's premise names what a switch unblocks, read the runner's band list.
+
+### W95 — 2026-12-07 · SW-11 · Sent Wave 151 with two queue sections the handoff told me to fix still stale [STALE-DOCS]
+**What:** carry-forward §9 item 6 said to refresh the queue's "Verified against" table (11-26, SW-9 facts) and the gap-burner text (it told terminals to start with GG-166, closed). I prioritised the wave and the Muse message and shipped the queue without either. SW-10's review caught it (operator relayed 12-07 20:11 PT). Fixed 12-08 04:20Z from live reads.
+**Rule:** before sending the queue, grep it for every dated fact block and GG id it cites and re-derive them; a handoff's "docs back in line" list is done before the first wave, not after.
