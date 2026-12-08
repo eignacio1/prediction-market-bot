@@ -18,28 +18,63 @@ from prediction_market_bot.c5_execution.placement import fill_join as fj  # noqa
 import exec_fills_export as ee  # noqa: E402
 
 
+CAP = 52_000  # the bridge cuts the middle of an output over 60,000 B; a header with row_bytes >= CAP is a cut export and must not be scored
+USE_SINGLE, USE_PAGED = "look_3_cut", "look_3_cut_paged"
+
+
+def pull():
+    """(res, ab, given, why): the refusal checks, then the venue pull. Raises ar.CutRefused BEFORE any venue call. ``res`` is None with ``why``
+    set when there is no demo client. Shared by this script, look_3_cut_paged.py and look_3_count_read.py: one cut, one pull."""
+    ab = ar.load_ab_fields(ee.LOG)
+    given = ar.read_switch_request()
+    ar.resolve_t_switch(ab, given)  # refuse before any venue call
+    import arm_orders_read as aor
+    client, why = aor.demo_client()
+    if client is None:
+        return None, ab, given, why
+    orders, _ = fj.load_placed(ee.LOG)
+    return fj.run(orders, client._get), ab, given, None
+
+
+def cut_rows(res, ab, given):
+    """(head, rows, cut): THE row function. look_3_cut's cut (ab_read.look_3_cut, D14 included) then exec_fills_export's rows, unchanged.
+    The paged twin and the count-only read call this; neither re-implements the cut."""
+    kept, cut = ar.look_3_cut(res["records"], ab, given)
+    head, rows = ee.export_rows(kept)
+    return head, rows, cut
+
+
+def row_line(row) -> str:
+    return json.dumps(row, separators=(",", ":"), default=str)
+
+
+def compose_header(head, res, cut, lines) -> dict:
+    """The unpaged header, key for key and in the order this script has always printed it, plus ``use``."""
+    head = dict(head)
+    head.update(read_utc=res["read_utc"], horizon=res["horizon"], cols=list(ee.COLS), rows=len(lines),
+                row_bytes=sum(len(x) + 1 for x in lines), look_3_cut=cut)
+    head["fits_bridge_cap"] = head["row_bytes"] < CAP
+    head["use"] = which_export(head["row_bytes"])
+    return head
+
+
+def which_export(row_bytes: int) -> str:
+    """Which export the look must use: the single ``look_3_cut`` run below the cap, the paged run (look_3_cut_paged_p1..) at or above it."""
+    return USE_SINGLE if row_bytes < CAP else USE_PAGED
+
+
 def main() -> int:
     try:
-        ab = ar.load_ab_fields(ee.LOG)
-        given = ar.read_switch_request()
-        ar.resolve_t_switch(ab, given)  # refuse before any venue call
-        import arm_orders_read as aor
-        client, why = aor.demo_client()
-        if client is None:
+        res, ab, given, why = pull()
+        if res is None:
             print(json.dumps({"error": why}))
             return 1
-        orders, _ = fj.load_placed(ee.LOG)
-        res = fj.run(orders, client._get)
-        kept, cut = ar.look_3_cut(res["records"], ab, given)
+        head, rows, cut = cut_rows(res, ab, given)
     except ar.CutRefused as e:
         print(json.dumps({"look_3_cut": "REFUSED", "reason": str(e)}))
         return 2
-    head, rows = ee.export_rows(kept)
-    lines = [json.dumps(r, separators=(",", ":"), default=str) for r in rows]
-    head.update(read_utc=res["read_utc"], horizon=res["horizon"], cols=list(ee.COLS), rows=len(lines),
-                row_bytes=sum(len(x) + 1 for x in lines), look_3_cut=cut)
-    head["fits_bridge_cap"] = head["row_bytes"] < 52_000
-    print(json.dumps(head, default=str))
+    lines = [row_line(r) for r in rows]
+    print(json.dumps(compose_header(head, res, cut, lines), default=str))
     for x in lines:
         print(x)
     return 0
