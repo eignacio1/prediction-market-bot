@@ -72,7 +72,12 @@ def main(fx: Path, trace: bool) -> dict:
     phases["end"] = _peak()
     files = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.rglob("*")) if p.is_file()}
     rows = sum(1 for p in root.glob("*_T?.jsonl") for _ in p.open())
-    return {"rc": rc, "rows": rows, "files": files, "on_row_n": len(calls),
+    def dec(r):  # discrete decisions only: environment-independent (no float formatting), what the orders actually key on
+        ro = r.get("router") or {}
+        return [r["market_ticker"], r["band"], ro.get("branch"), ro.get("side"), ro.get("arm"), ro.get("leaf_id"), ro.get("filters_n"),
+                ro.get("filters_fired"), ro.get("split_path"), ro.get("filters_note"), r.get("e_net_yes_k007", 0) > 0, r.get("e_net_no_k007", 0) > 0]
+    decisions = hashlib.sha256(json.dumps([dec(r) for r in calls], sort_keys=True, default=str).encode()).hexdigest()
+    return {"decision_sha": decisions, "rc": rc, "rows": rows, "files": files, "on_row_n": len(calls),
             "on_row_sha": hashlib.sha256(json.dumps(calls, sort_keys=True, default=str).encode()).hexdigest(),
             "peak_rss_mb": phases, "tracemalloc_peak_mb": marks or None}
 

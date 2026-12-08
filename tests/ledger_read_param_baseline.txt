@@ -230,7 +230,6 @@ src/prediction_market_bot/c5_execution/paper_trader.py::_reload_locked::read_tex
 src/prediction_market_bot/c8_dashboard/dashboard.py::read_portfolio::read_text = 1 one-off
 src/prediction_market_bot/decision_trees/coverage.py::d6_layers::json.load = 2 recurring
 src/prediction_market_bot/decision_trees/evidence/weekly.py::load_state::json.load = 1 recurring
-src/prediction_market_bot/decision_trees/filter_supply.py::load::pd.read_parquet = 1 recurring
 src/prediction_market_bot/disk_guard.py::rd::read_text = 1 one-off
 src/prediction_market_bot/disk_retention.py::read_bytes::read = 1 recurring
 src/prediction_market_bot/fetch_kalshi_prices.py::_summarise_pregame_file::read_text = 1 one-off
