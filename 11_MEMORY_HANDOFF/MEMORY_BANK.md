@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-08T02:30:00Z (W151.2 — W151.2: paged twin + count-only read for H-EXEC-4 Look 3 (look_3_cut), 5 read-only box tasks, proved row for row (17 tests); B-201) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261208_W151_2.md` for full session detail.
+**Last reviewed:** 2026-12-08T04:35:00Z (W151.4 — W151.4: ARCH-1 registry drift fixed; NBA shot-zone split scored on 397 games (thin, routes ride/no bet), built OFF; PR #752 merged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261208T0200Z_W151_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.

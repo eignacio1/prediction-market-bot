@@ -1671,3 +1671,4 @@
 | 2026-12-08T01:34:37Z | TBD | W151.4 DEPTH D5b: register ARCH-1 consumer drift; wire NBA shot-zone split (built OFF) |
 | 2026-12-08T04:25:08Z | W151.2 | CLOSED — W151.2: paged twin + count-only read for H-EXEC-4 Look 3 (look_3_cut), 5 read-only box tasks, proved row for row (17 tests); B-201 (commit `see PR`) |
 | 2026-12-08T04:30:33Z | W151.1 | MERGED: NO — PR #755 (branch session/20261208T013305Z-w151-1-mem-peaks) held for window merge after H-EXEC-4 Look 2; NHL runner write-phase peak 331->194 MB on box-sized fixture, 60 MB and live_v2 90 MB targets NOT met; CI test job unread. No claim row was written at session start (protocol miss). |
+| 2026-12-08T04:31:34Z | W151.4 | CLOSED — W151.4: ARCH-1 registry drift fixed; NBA shot-zone split scored on 397 games (thin, routes ride/no bet), built OFF; PR #752 merged (commit `fb5d5c5`) |
