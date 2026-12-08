@@ -1,0 +1,669 @@
+{
+ "KXNFLSPREAD": [
+  {
+   "grid": [
+    55,
+    465
+   ],
+   "markets": 5852,
+   "t3_two_sided": 4629,
+   "t2_missing_among_markets": 1173,
+   "t3_rows": 4629,
+   "t3_rows_with_move": 4610,
+   "bin4": {
+    "games": 231,
+    "rows": 1582,
+    "mean": -0.0012,
+    "win_rate": 0.8944,
+    "mean_price_paid": 0.8889,
+    "sd_game": 0.2097,
+    "detectable": 0.0345,
+    "lo90": -0.0234,
+    "hi90": 0.0207
+   },
+   "rule_down": {
+    "games": 196,
+    "rows": 619,
+    "mean": -0.0038,
+    "win_rate": 0.8885,
+    "mean_price_paid": 0.8854,
+    "sd_game": 0.269,
+    "detectable": 0.048,
+    "lo90": -0.0358,
+    "hi90": 0.0246
+   },
+   "bin4_up": {
+    "games": 183,
+    "rows": 484,
+    "mean": 0.011,
+    "win_rate": 0.9008,
+    "mean_price_paid": 0.8826,
+    "sd_game": 0.2656,
+    "detectable": 0.0491,
+    "lo90": -0.0219,
+    "hi90": 0.0426
+   },
+   "bin4_flat": {
+    "games": 186,
+    "rows": 479,
+    "mean": -0.0102,
+    "win_rate": 0.8956,
+    "mean_price_paid": 0.8996,
+    "sd_game": 0.2493,
+    "detectable": 0.0457,
+    "lo90": -0.0543,
+    "hi90": 0.028
+   },
+   "bin4_not_down": {
+    "games": 221,
+    "rows": 963,
+    "mean": 0.0004,
+    "win_rate": 0.8982,
+    "mean_price_paid": 0.8911,
+    "sd_game": 0.2469,
+    "detectable": 0.0415,
+    "lo90": -0.0294,
+    "hi90": 0.0291
+   },
+   "rule_down_NOfav": {
+    "games": 193,
+    "rows": 613,
+    "mean": -0.0036,
+    "win_rate": 0.8891,
+    "mean_price_paid": 0.8857,
+    "sd_game": 0.2686,
+    "detectable": 0.0483,
+    "lo90": -0.0334,
+    "hi90": 0.0253
+   },
+   "bin4_NOfav": {
+    "games": 231,
+    "rows": 1552,
+    "mean": -0.0014,
+    "win_rate": 0.895,
+    "mean_price_paid": 0.8896,
+    "sd_game": 0.2075,
+    "detectable": 0.0341,
+    "lo90": -0.0242,
+    "hi90": 0.0212
+   },
+   "bin4_not_down_NOfav": {
+    "games": 219,
+    "rows": 939,
+    "mean": 0.0001,
+    "win_rate": 0.8988,
+    "mean_price_paid": 0.8921,
+    "sd_game": 0.2401,
+    "detectable": 0.0406,
+    "lo90": -0.031,
+    "hi90": 0.0274
+   },
+   "rule_down_YESfav": {
+    "games": 6,
+    "rows": 6,
+    "mean": -0.0256,
+    "win_rate": 0.8333,
+    "mean_price_paid": 0.85,
+    "sd_game": 0.4088,
+    "detectable": 0.4172,
+    "lo90": -0.3542,
+    "hi90": 0.1506
+   },
+   "bin4_YESfav": {
+    "games": 23,
+    "rows": 30,
+    "mean": 0.0064,
+    "win_rate": 0.8667,
+    "mean_price_paid": 0.8513,
+    "sd_game": 0.3464,
+    "detectable": 0.1806,
+    "lo90": -0.1354,
+    "hi90": 0.111
+   },
+   "bin4_not_down_YESfav": {
+    "games": 19,
+    "rows": 24,
+    "mean": 0.0145,
+    "win_rate": 0.875,
+    "mean_price_paid": 0.8517,
+    "sd_game": 0.3184,
+    "detectable": 0.1826,
+    "lo90": -0.1461,
+    "hi90": 0.1411
+   },
+   "games_in_family": 285
+  },
+  {
+   "grid": [
+    52,
+    465
+   ],
+   "markets": 5852,
+   "t3_two_sided": 4629,
+   "t2_missing_among_markets": 1173,
+   "t3_rows": 4629,
+   "t3_rows_with_move": 4610,
+   "bin4": {
+    "games": 232,
+    "rows": 1579,
+    "mean": -0.0017,
+    "win_rate": 0.8942,
+    "mean_price_paid": 0.8891,
+    "sd_game": 0.2083,
+    "detectable": 0.0342,
+    "lo90": -0.0243,
+    "hi90": 0.0199
+   },
+   "rule_down": {
+    "games": 195,
+    "rows": 618,
+    "mean": 0.0021,
+    "win_rate": 0.8948,
+    "mean_price_paid": 0.8858,
+    "sd_game": 0.2652,
+    "detectable": 0.0475,
+    "lo90": -0.0296,
+    "hi90": 0.0294
+   },
+   "bin4_up": {
+    "games": 184,
+    "rows": 487,
+    "mean": 0.0036,
+    "win_rate": 0.8932,
+    "mean_price_paid": 0.8824,
+    "sd_game": 0.2804,
+    "detectable": 0.0517,
+    "lo90": -0.0305,
+    "hi90": 0.0362
+   },
+   "bin4_flat": {
+    "games": 185,
+    "rows": 474,
+    "mean": -0.012,
+    "win_rate": 0.8945,
+    "mean_price_paid": 0.9003,
+    "sd_game": 0.2487,
+    "detectable": 0.0457,
+    "lo90": -0.0586,
+    "hi90": 0.0266
+   },
+   "bin4_not_down": {
+    "games": 223,
+    "rows": 961,
+    "mean": -0.0041,
+    "win_rate": 0.8939,
+    "mean_price_paid": 0.8912,
+    "sd_game": 0.2486,
+    "detectable": 0.0416,
+    "lo90": -0.036,
+    "hi90": 0.0244
+   },
+   "rule_down_NOfav": {
+    "games": 192,
+    "rows": 612,
+    "mean": 0.0023,
+    "win_rate": 0.8954,
+    "mean_price_paid": 0.8861,
+    "sd_game": 0.2648,
+    "detectable": 0.0478,
+    "lo90": -0.0284,
+    "hi90": 0.0313
+   },
+   "bin4_NOfav": {
+    "games": 232,
+    "rows": 1550,
+    "mean": -0.0017,
+    "win_rate": 0.8948,
+    "mean_price_paid": 0.8898,
+    "sd_game": 0.2061,
+    "detectable": 0.0338,
+    "lo90": -0.025,
+    "hi90": 0.0201
+   },
+   "bin4_not_down_NOfav": {
+    "games": 221,
+    "rows": 938,
+    "mean": -0.0043,
+    "win_rate": 0.8945,
+    "mean_price_paid": 0.8922,
+    "sd_game": 0.242,
+    "detectable": 0.0407,
+    "lo90": -0.0358,
+    "hi90": 0.0252
+   },
+   "rule_down_YESfav": {
+    "games": 6,
+    "rows": 6,
+    "mean": -0.0256,
+    "win_rate": 0.8333,
+    "mean_price_paid": 0.85,
+    "sd_game": 0.4088,
+    "detectable": 0.4172,
+    "lo90": -0.3542,
+    "hi90": 0.1506
+   },
+   "bin4_YESfav": {
+    "games": 22,
+    "rows": 29,
+    "mean": 0.0005,
+    "win_rate": 0.8621,
+    "mean_price_paid": 0.8528,
+    "sd_game": 0.3526,
+    "detectable": 0.1879,
+    "lo90": -0.1388,
+    "hi90": 0.1076
+   },
+   "bin4_not_down_YESfav": {
+    "games": 18,
+    "rows": 23,
+    "mean": 0.0073,
+    "win_rate": 0.8696,
+    "mean_price_paid": 0.8535,
+    "sd_game": 0.3257,
+    "detectable": 0.1919,
+    "lo90": -0.1586,
+    "hi90": 0.1388
+   },
+   "games_in_family": 285
+  },
+  {
+   "grid": [
+    60,
+    465
+   ],
+   "markets": 5852,
+   "t3_two_sided": 4625,
+   "t2_missing_among_markets": 1173,
+   "t3_rows": 4625,
+   "t3_rows_with_move": 4606,
+   "bin4": {
+    "games": 231,
+    "rows": 1563,
+    "mean": -0.0037,
+    "win_rate": 0.8925,
+    "mean_price_paid": 0.8894,
+    "sd_game": 0.2105,
+    "detectable": 0.0346,
+    "lo90": -0.0262,
+    "hi90": 0.0185
+   },
+   "rule_down": {
+    "games": 198,
+    "rows": 607,
+    "mean": -0.0057,
+    "win_rate": 0.8863,
+    "mean_price_paid": 0.885,
+    "sd_game": 0.2662,
+    "detectable": 0.0473,
+    "lo90": -0.0355,
+    "hi90": 0.0248
+   },
+   "bin4_up": {
+    "games": 180,
+    "rows": 476,
+    "mean": 0.0057,
+    "win_rate": 0.895,
+    "mean_price_paid": 0.882,
+    "sd_game": 0.2659,
+    "detectable": 0.0495,
+    "lo90": -0.0292,
+    "hi90": 0.0364
+   },
+   "bin4_flat": {
+    "games": 180,
+    "rows": 480,
+    "mean": -0.0104,
+    "win_rate": 0.8979,
+    "mean_price_paid": 0.9023,
+    "sd_game": 0.2505,
+    "detectable": 0.0467,
+    "lo90": -0.0518,
+    "hi90": 0.028
+   },
+   "bin4_not_down": {
+    "games": 219,
+    "rows": 956,
+    "mean": -0.0024,
+    "win_rate": 0.8964,
+    "mean_price_paid": 0.8922,
+    "sd_game": 0.2465,
+    "detectable": 0.0416,
+    "lo90": -0.0326,
+    "hi90": 0.0249
+   },
+   "rule_down_NOfav": {
+    "games": 194,
+    "rows": 600,
+    "mean": -0.0058,
+    "win_rate": 0.8867,
+    "mean_price_paid": 0.8854,
+    "sd_game": 0.2662,
+    "detectable": 0.0478,
+    "lo90": -0.0371,
+    "hi90": 0.0234
+   },
+   "bin4_NOfav": {
+    "games": 231,
+    "rows": 1533,
+    "mean": -0.0039,
+    "win_rate": 0.893,
+    "mean_price_paid": 0.8902,
+    "sd_game": 0.2082,
+    "detectable": 0.0343,
+    "lo90": -0.0271,
+    "hi90": 0.0189
+   },
+   "bin4_not_down_NOfav": {
+    "games": 217,
+    "rows": 933,
+    "mean": -0.0027,
+    "win_rate": 0.8971,
+    "mean_price_paid": 0.8932,
+    "sd_game": 0.2404,
+    "detectable": 0.0408,
+    "lo90": -0.0324,
+    "hi90": 0.0264
+   },
+   "rule_down_YESfav": {
+    "games": 7,
+    "rows": 7,
+    "mean": 0.0023,
+    "win_rate": 0.8571,
+    "mean_price_paid": 0.8457,
+    "sd_game": 0.3804,
+    "detectable": 0.3594,
+    "lo90": -0.2794,
+    "hi90": 0.1547
+   },
+   "bin4_YESfav": {
+    "games": 23,
+    "rows": 30,
+    "mean": 0.0074,
+    "win_rate": 0.8667,
+    "mean_price_paid": 0.8503,
+    "sd_game": 0.3469,
+    "detectable": 0.1808,
+    "lo90": -0.1345,
+    "hi90": 0.1119
+   },
+   "bin4_not_down_YESfav": {
+    "games": 19,
+    "rows": 23,
+    "mean": 0.009,
+    "win_rate": 0.8696,
+    "mean_price_paid": 0.8517,
+    "sd_game": 0.3184,
+    "detectable": 0.1826,
+    "lo90": -0.1562,
+    "hi90": 0.141
+   },
+   "games_in_family": 285
+  },
+  {
+   "grid": [
+    55,
+    425
+   ],
+   "markets": 5852,
+   "t3_two_sided": 4629,
+   "t2_missing_among_markets": 1170,
+   "t3_rows": 4629,
+   "t3_rows_with_move": 4613,
+   "bin4": {
+    "games": 231,
+    "rows": 1583,
+    "mean": -0.0012,
+    "win_rate": 0.8945,
+    "mean_price_paid": 0.8889,
+    "sd_game": 0.2097,
+    "detectable": 0.0345,
+    "lo90": -0.0234,
+    "hi90": 0.0207
+   },
+   "rule_down": {
+    "games": 197,
+    "rows": 597,
+    "mean": -0.0022,
+    "win_rate": 0.8894,
+    "mean_price_paid": 0.8846,
+    "sd_game": 0.2592,
+    "detectable": 0.0462,
+    "lo90": -0.0322,
+    "hi90": 0.0274
+   },
+   "bin4_up": {
+    "games": 183,
+    "rows": 465,
+    "mean": 0.0106,
+    "win_rate": 0.8989,
+    "mean_price_paid": 0.8811,
+    "sd_game": 0.2606,
+    "detectable": 0.0482,
+    "lo90": -0.0247,
+    "hi90": 0.0425
+   },
+   "bin4_flat": {
+    "games": 191,
+    "rows": 521,
+    "mean": -0.0106,
+    "win_rate": 0.8964,
+    "mean_price_paid": 0.9008,
+    "sd_game": 0.2407,
+    "detectable": 0.0435,
+    "lo90": -0.0528,
+    "hi90": 0.0277
+   },
+   "bin4_not_down": {
+    "games": 221,
+    "rows": 986,
+    "mean": -0.0006,
+    "win_rate": 0.8976,
+    "mean_price_paid": 0.8915,
+    "sd_game": 0.2473,
+    "detectable": 0.0416,
+    "lo90": -0.0299,
+    "hi90": 0.0273
+   },
+   "rule_down_NOfav": {
+    "games": 194,
+    "rows": 590,
+    "mean": -0.0022,
+    "win_rate": 0.8898,
+    "mean_price_paid": 0.8851,
+    "sd_game": 0.2587,
+    "detectable": 0.0464,
+    "lo90": -0.0324,
+    "hi90": 0.0278
+   },
+   "bin4_NOfav": {
+    "games": 231,
+    "rows": 1553,
+    "mean": -0.0014,
+    "win_rate": 0.895,
+    "mean_price_paid": 0.8896,
+    "sd_game": 0.2075,
+    "detectable": 0.0341,
+    "lo90": -0.0242,
+    "hi90": 0.0212
+   },
+   "bin4_not_down_NOfav": {
+    "games": 219,
+    "rows": 963,
+    "mean": -0.0008,
+    "win_rate": 0.8982,
+    "mean_price_paid": 0.8925,
+    "sd_game": 0.2406,
+    "detectable": 0.0406,
+    "lo90": -0.0319,
+    "hi90": 0.0262
+   },
+   "rule_down_YESfav": {
+    "games": 7,
+    "rows": 7,
+    "mean": 0.0009,
+    "win_rate": 0.8571,
+    "mean_price_paid": 0.8471,
+    "sd_game": 0.3797,
+    "detectable": 0.3588,
+    "lo90": -0.2821,
+    "hi90": 0.1519
+   },
+   "bin4_YESfav": {
+    "games": 23,
+    "rows": 30,
+    "mean": 0.0064,
+    "win_rate": 0.8667,
+    "mean_price_paid": 0.8513,
+    "sd_game": 0.3464,
+    "detectable": 0.1806,
+    "lo90": -0.1354,
+    "hi90": 0.111
+   },
+   "bin4_not_down_YESfav": {
+    "games": 19,
+    "rows": 23,
+    "mean": 0.0081,
+    "win_rate": 0.8696,
+    "mean_price_paid": 0.8526,
+    "sd_game": 0.3181,
+    "detectable": 0.1824,
+    "lo90": -0.1562,
+    "hi90": 0.1402
+   },
+   "games_in_family": 285
+  },
+  {
+   "grid": [
+    55,
+    475
+   ],
+   "markets": 5852,
+   "t3_two_sided": 4629,
+   "t2_missing_among_markets": 1173,
+   "t3_rows": 4629,
+   "t3_rows_with_move": 4610,
+   "bin4": {
+    "games": 231,
+    "rows": 1582,
+    "mean": -0.0012,
+    "win_rate": 0.8944,
+    "mean_price_paid": 0.8889,
+    "sd_game": 0.2097,
+    "detectable": 0.0345,
+    "lo90": -0.0234,
+    "hi90": 0.0207
+   },
+   "rule_down": {
+    "games": 194,
+    "rows": 611,
+    "mean": -0.0036,
+    "win_rate": 0.8887,
+    "mean_price_paid": 0.8853,
+    "sd_game": 0.264,
+    "detectable": 0.0474,
+    "lo90": -0.0341,
+    "hi90": 0.0244
+   },
+   "bin4_up": {
+    "games": 182,
+    "rows": 495,
+    "mean": 0.0102,
+    "win_rate": 0.901,
+    "mean_price_paid": 0.8837,
+    "sd_game": 0.2644,
+    "detectable": 0.049,
+    "lo90": -0.0246,
+    "hi90": 0.04
+   },
+   "bin4_flat": {
+    "games": 188,
+    "rows": 476,
+    "mean": -0.0101,
+    "win_rate": 0.895,
+    "mean_price_paid": 0.8988,
+    "sd_game": 0.2419,
+    "detectable": 0.0441,
+    "lo90": -0.0524,
+    "hi90": 0.0294
+   },
+   "bin4_not_down": {
+    "games": 221,
+    "rows": 971,
+    "mean": 0.0003,
+    "win_rate": 0.898,
+    "mean_price_paid": 0.8911,
+    "sd_game": 0.2465,
+    "detectable": 0.0415,
+    "lo90": -0.0297,
+    "hi90": 0.0285
+   },
+   "rule_down_NOfav": {
+    "games": 191,
+    "rows": 606,
+    "mean": -0.0032,
+    "win_rate": 0.8894,
+    "mean_price_paid": 0.8856,
+    "sd_game": 0.2636,
+    "detectable": 0.0477,
+    "lo90": -0.034,
+    "hi90": 0.0261
+   },
+   "bin4_NOfav": {
+    "games": 231,
+    "rows": 1552,
+    "mean": -0.0014,
+    "win_rate": 0.895,
+    "mean_price_paid": 0.8896,
+    "sd_game": 0.2075,
+    "detectable": 0.0341,
+    "lo90": -0.0242,
+    "hi90": 0.0212
+   },
+   "bin4_not_down_NOfav": {
+    "games": 219,
+    "rows": 946,
+    "mean": -0.0002,
+    "win_rate": 0.8985,
+    "mean_price_paid": 0.8921,
+    "sd_game": 0.2397,
+    "detectable": 0.0405,
+    "lo90": -0.0318,
+    "hi90": 0.0266
+   },
+   "rule_down_YESfav": {
+    "games": 5,
+    "rows": 5,
+    "mean": -0.0571,
+    "win_rate": 0.8,
+    "mean_price_paid": 0.848,
+    "sd_game": 0.4488,
+    "detectable": 0.5018,
+    "lo90": -0.4514,
+    "hi90": 0.1544
+   },
+   "bin4_YESfav": {
+    "games": 23,
+    "rows": 30,
+    "mean": 0.0064,
+    "win_rate": 0.8667,
+    "mean_price_paid": 0.8513,
+    "sd_game": 0.3464,
+    "detectable": 0.1806,
+    "lo90": -0.1354,
+    "hi90": 0.111
+   },
+   "bin4_not_down_YESfav": {
+    "games": 20,
+    "rows": 25,
+    "mean": 0.0191,
+    "win_rate": 0.88,
+    "mean_price_paid": 0.852,
+    "sd_game": 0.3107,
+    "detectable": 0.1737,
+    "lo90": -0.1343,
+    "hi90": 0.1418
+   },
+   "games_in_family": 285
+  }
+ ]
+}
