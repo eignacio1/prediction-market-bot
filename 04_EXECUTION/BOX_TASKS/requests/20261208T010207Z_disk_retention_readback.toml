@@ -1,0 +1,2 @@
+task = "disk_retention_readback"
+note = "SW-11: live since 11-18 per registry, but 12-05 dry-run found 47d-old files uncompressed - is the cron installed and succeeding?"
