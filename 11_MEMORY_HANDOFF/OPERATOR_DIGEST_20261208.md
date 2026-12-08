@@ -9,3 +9,4 @@ The next H-EXEC-4 look (12-15) was likely to produce more data than the box can 
 - Your call: whether the small zone table goes on the box (B-134).
 
 - W151.1 (memory fix): the NHL job now uses far less memory at its evening peak (331 to 194 MB in a box-sized test), with identical order decisions. It did not reach the 60 MB goal, and the NBA live job is unchanged; both need a bigger change. Ready to merge after the 12-08 Look 2 read. No money at risk, nothing running changed yet.
+- W151.3 (auto): W151.3: POWER row (earliest decision + detectable |net|) in distance_read, newest-read THRU, power notes on 6 look files; PR 751 green.
