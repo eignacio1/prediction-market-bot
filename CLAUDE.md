@@ -1,6 +1,6 @@
 # Prediction Market Trading Bot — read this first
 
-**Last reviewed:** 2026-11-26 (SW-9 wave-129 close; lean rewrite 2026-11-11, operator 2026-11-10 22:28 PT). **Binding strategy:** `02_ARCHITECTURE_DESIGN/DOCTRINE.md` —
+**Last reviewed:** 2026-12-07 (SW-10 handoff to SW-11; lean rewrite 2026-11-11, operator 2026-11-10 22:28 PT). **Binding strategy:** `02_ARCHITECTURE_DESIGN/DOCTRINE.md` —
 where anything disagrees with it, this file included, DOCTRINE.md wins.
 
 **What this file is.** Claude Code loads it into every session before anything else. So it holds four things only: what is true **right
@@ -37,12 +37,12 @@ Generated 2026-12-08 by `scripts/claude_md_now.py --write` from the code at that
   until the 2027 season; its 2026 rows are the look-back corpus.
 - **Last wave closed:** 150 (2026-12-07, SW-10's last). SW-11 writes Wave 151 when Earl asks (step-back first:
   `12_EXPLORATORY/edge_location/power_ledger/STEPBACK_W150_1.md` — leaf tests need ~220 games to see +0.05; pooling / sequential buy
-  validity, not speed). One earned leaf L|NFL|NFL_SPREAD|T3|4|down (CLV ~0: settlement, not drift). Tue 12-08: H-EXEC-4 Look 2 10:00Z,
-  then the earned-leaf flip (D13 leaf only, taker; D14 taker orders out of H-EXEC-4 from Look 3). Memory NOT green (12-07 18Z 155 MB;
+  validity, not speed). One earned leaf L|NFL|NFL_SPREAD|T3|4|down (CLV ~0: settlement, not drift). Tue 12-08: H-EXEC-4 Look 2 due 10:00Z (closure frozen until then; the task fires
+  11:00Z), then the earned-leaf flip (D13 leaf only, taker; D14 taker orders out of H-EXEC-4 from Look 3). Memory NOT green (12-07 18Z 155 MB;
   NHL staked runs twice at once). Gaps 166 (close only with evidence, D15). Handoff: `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md`.
 - **Muse** (outside archive agent): reachable by Earl's message on Mondays only; the window watches it with `scripts/muse_check.py`
   (nightly in the window session) and `04_EXECUTION/MUSE_MONDAY_CHECKLIST.md` before every Monday message (W65, W66).
-  Earl's 12-07 message (after 20:52 PT) cuts it to ~80 runs/week and rules 7 open items (`04_EXECUTION/MUSE_MONDAY_2026-12-07_DRAFT.md`);
+  Earl's 12-07 message (to be sent after 20:52 PT) cuts it to ~80 runs/week and rules 7 open items (`04_EXECUTION/MUSE_MONDAY_2026-12-07_DRAFT.md`);
   SW-11's Muse block is carry-forward §10.
 
 ---

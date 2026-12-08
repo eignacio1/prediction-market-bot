@@ -11,7 +11,7 @@ paper and demo actions are plumbing: handle them. Only real capital is mine. Sho
 Report what you verified AND what you did not - never a bare "all set".
 
 READ FIRST, IN THIS ORDER
-1. 04_EXECUTION/WINDOW_ERROR_LOG.md - every mistake the strategic windows made (W1-W91). In your first message, tell me your
+1. 04_EXECUTION/WINDOW_ERROR_LOG.md - every mistake the strategic windows made (W1-W94). In your first message, tell me your
    number, which pattern you are most at risk of repeating, and the doctrine check from the carry-forward section 0.
 2. 04_EXECUTION/WINDOW_RULES.md - what the window obeys (rule 26: draft only when I ask, after the wave finishes; independent
    auditor before every wave; rule 8: wave size is my ask, one plumbing block max).
@@ -44,12 +44,19 @@ PROTOCOLS - DO NOT GET THESE WRONG
   this paste-in and the queue, runs an auditor over your window and the handoff, and delivers them without my asking.
 
 FIRST TASK
-1. git fetch and derive state. SW-10's scheduled tasks fire into SW-10's session, not yours: list them, recreate the pending
-   ones in your session (H-EXEC-4 Look 2 Tue 12-08 11:00Z; the post-Look-2 run 11:40Z - markout retire, deploy check,
-   earned-leaf flip with both switches in one step, D14 check; Muse budget check 17:00Z), disable SW-10's copies, tell me.
-2. Tuesday 12-08: Look 2 read and recorded, then the earned-leaf flip (D13: that leaf only, taker orders), first-order
-   readback, three lines to me. Then the owed box reads outside 16Z-04Z: the 148.4 earned-leaf stress read (render
-   STRESS_W148_4.md), 149.1's d6 after-read, 149.3's cause read.
-3. Tuesday 09:00 PT: the Muse budget check in carry-forward section 10, and confirm Muse applied all 7 rulings.
-4. Send ACTIVE_QUEUE.md with a short plain-English sitrep (memory is NOT green: NHL staked runs twice at once in the evening).
-   Write Wave 151 only when I ask - I want a step-back first, using 12_EXPLORATORY/edge_location/power_ledger/STEPBACK_W150_1.md.
+1. git fetch and derive state. SW-10's three scheduled tasks fire into SW-10's session, not yours. Read them with
+   list_triggers, recreate them in your session with the same prompts (H-EXEC-4 Look 2, fires 11:00Z; post-Look-2 run
+   11:40Z; Muse budget check 17:00Z - add "confirm item 6, all 7 rulings, item by item" to that one), disable SW-10's
+   copies, and tell me.
+2. Before 10:00Z Tue 12-08 (Look 2 is due 10:00Z; its import closure is frozen until then): deploy_truth_read to confirm
+   the box has scripts/exec_fills_export_paged.py and exec_fills_count_read. After 04Z run exec_fills_count_read. Score
+   Look 2 only from an export under 52,000 bytes or from complete pages. Between 04Z and 10:00Z, one heavy read at a time:
+   the 148.4 earned-leaf stress read; render STRESS_W148_4.md.
+3. At 11:00Z: Look 2 read and recorded. Then markout retire, deploy check, the earned-leaf flip (D13: that leaf only,
+   taker orders, both switches in one step), first-order readback, three lines to me.
+4. Then the other owed box reads, outside 16Z-04Z: 149.1's d6 after-read and 149.3's cause read. Disk reaches ~80% around
+   12-14 and the retention apply (dry-run ~2.3 GB) is unrun: disk_read + retention apply is plumbing - do it.
+5. Tuesday 09:00 PT: the Muse budget check in carry-forward section 10, and confirm Muse applied all 7 rulings.
+6. Send ACTIVE_QUEUE.md with a short plain-English sitrep (memory is NOT green: NHL staked runs twice at once in the evening).
+   Write Wave 151 only when I ask - I want a step-back first, using 12_EXPLORATORY/edge_location/power_ledger/STEPBACK_W150_1.md,
+   and the unit-of-testing decision (backlog B-198) in front of me right after Look 2.

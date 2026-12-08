@@ -63,7 +63,7 @@ is most at risk of repeating. `/strategic-handoff` step 1 tallies the patterns.
 
 | Pattern | Count | Last |
 |---|---|---|
-| UNVERIFIED | 24 | W67 (11-25) |
+| UNVERIFIED | 30 | W94 (12-05; SW-10 adds W75, W78, W82, W84, W93, W94) |
 | NOTES | 4 | W27 (10-20) |
 | NO-PUSHBACK | 2 | W12 (10-13) |
 | SLICE | 2 | H2 (history) |
@@ -71,7 +71,7 @@ is most at risk of repeating. `/strategic-handoff` step 1 tallies the patterns.
 | COLLISION | 2 | W13 (10-14) |
 | SCOPE | 3 | W56 (11-16) |
 | REDUCED | 2 | W29 (10-21) |
-| PROCESS | 13 | W69 (11-26) |
+| PROCESS | 20 | W92 (12-06; SW-10 adds W76, W79, W83, W86, W87, W90, W91, W92 - count approximate, SW-10 entries were not tagged at the time) |
 | LITERAL | 4 | W68 (11-25, a misread, not a literal read) |
 | PRESET | 2 | W45 (11-05) |
 | REPEAT | 5 | W55 (11-12) |
@@ -492,3 +492,15 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 **What:** at "146 is finished" (12-05 14:14 PT) 147.1 (#735), 147.4 (#733) and 147.5 (#737) were draft PRs. The window saw them open, noted "in flight", and never re-checked; their terminals ended without merging. At "148 is finished" all three were conflicting drafts and OPEN gaps had risen 177 -> 182. 148.4 (#740) was also unmerged.
 **Also:** the window put two contradictory recommendations on the D3 scope in "Needs your decision" (12-05 "all, as decided" vs the W146.1 draft "this leaf only"), and told the operator on 12-06 that contaminated challenger rows meant forward tests "scoring the wrong thing" before checking that the frozen scorers read the artifact's arm (they do; the 149 audit caught it).
 **Rule:** WINDOW_RULES 26 (close check): at every "X is finished", list every open PR from the last two waves with draft / mergeable / CI state before drafting; a block is closed only when its PR is merged. Before telling the operator a frozen test is affected, read its scorer.
+
+### W92 — 2026-12-06 14:40 PT · SW-10 · A stub handoff written "just in case" [PROCESS]
+**What:** with usage nearly spent the window committed a minimal handoff the operator had not asked for ("lol that's cute ... These handoffs aren't cute bro --- they're exhaustively detailed and rigorously comprehensive").
+**Rule:** the handoff is written once, after the last wave is verified, in full (/strategic-handoff). If usage may run out, say so and ask.
+
+### W93 — 2026-12-07 15:20 PT · SW-10 · The Muse Monday draft ruled 1 of 7 open items [UNVERIFIED]
+**What:** the 12-07 draft (written 12-01) ruled only C-5875; six other items in Muse's "For Earl's Monday message" had no ruling until the operator asked "We all set for Muse?" and the checklist was run.
+**Rule:** MUSE_MONDAY_CHECKLIST item 2 is run on the day the message is sent, against the live STATUS.md, never against the draft's date.
+
+### W94 — 2026-12-05 · SW-10 · Wave 148.5 premise wrong (API-Sports would unblock all 8 NFL in-play cells) [UNVERIFIED]
+**What:** the API-Sports path writes the T5 cells only; ARITH needed a pre-registration amendment and FLOW cells are identity copies. The wave auditor caught it before sending.
+**Rule:** before a block's premise names what a switch unblocks, read the runner's band list.

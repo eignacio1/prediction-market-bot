@@ -16,5 +16,5 @@ header, in every queue commit it makes and in its handoff. The incoming window t
 | SW-7 | 61 → 80 | 2026-10-08 → 10-19 | `11_MEMORY_HANDOFF/STRATEGIC_WINDOW_CARRY_FORWARD_2026-10-19.md` | |
 | SW-8 | 81 → 100 | 2026-10-19 → 11-04 | `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md` (11-04) | error log W25-W43 |
 | SW-9 | 101 → 130 | 2026-11-04 → 11-26 | `11_MEMORY_HANDOFF/STRATEGIC_WINDOW_CARRY_FORWARD_2026-11-26.md` (and `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md` until SW-10 hands off) | error log W45-W69; review `04_EXECUTION/SW9_WINDOW_REVIEW.md` |
-| SW-10 | 131 → 150 | 2026-11-26 → 12-07 | `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md` (12-07; archived at SW-11's handoff) | error log W70-W91; audit `04_EXECUTION/SW10_WINDOW_AUDIT.md` |
-| **SW-11** | **151 →** | 2026-12-07 → | (at its handoff) | current; error log W92 → |
+| SW-10 | 131 → 150 | 2026-11-26 → 12-07 | `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md` (12-07; archived at SW-11's handoff) | error log W70-W94; audit `04_EXECUTION/SW10_WINDOW_AUDIT.md` |
+| **SW-11** | **151 →** | 2026-12-07 → | (at its handoff) | current; error log W95 → |
