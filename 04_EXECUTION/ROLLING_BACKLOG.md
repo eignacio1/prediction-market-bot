@@ -124,6 +124,13 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** STEPBACK_W150_1.md rec 1; memory gate
 - **source:** SW-10 D12
 
+### B-203 · R1 / R2 built-vs-running measure in distance_to_optimum.py: inventory of built components (runtime registry, default-OFF PM_* keys, models, splits, order paths, installs) x box state; R2 = each OFF item, its gate and age
+
+- order 100 · lane: proof · rank: execution · wave: 153
+- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
+- **why:** Operator 2026-12-07 21:32 PT approved the RUNNING measure ("finer measurements as we proceed further into the project only makes sense"); CLAUDE.md north star dated 2026-12-08. SW-11 window goal: close the gap between built and running. Built OFF never counts as progress; R1 moving does. Tagged wave 153 (first block).
+- **source:** SW-10 D12
+
 ## LATER — in scope, waiting on data, a date or a higher ticket
 
 ### B-063 · News lag at trade-print resolution (Kalshi public trades) - is there a minutes-long window the 20-min archive missed
