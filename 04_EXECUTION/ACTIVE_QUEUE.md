@@ -287,7 +287,7 @@ END OF BLOCK
 
 ## Needs your decision
 > **SW-11 (12-07 ~17:50 PT), new:**
-> **Switch off two of SW-10's scheduled tasks** (my disable was denied by a permission check; I did not work around it): "H-EXEC-4 Look 2 (12-08)" (11:00Z) and "After Look 2: retire markout, lift NFL withholding" (11:40Z). My copies run first (10:10Z, 10:50Z) and ownership is logged in DECISION_LOG, so theirs should stand down; switching them off removes the risk.
+> **DONE 2026-12-07 17:37 PT (operator: "Go ahead and switch them off"):** SW-10's two leftover scheduled tasks are disabled. Was: switch off two of SW-10's scheduled tasks: "H-EXEC-4 Look 2 (12-08)" (11:00Z) and "After Look 2: retire markout, lift NFL withholding" (11:40Z). My copies run first (10:10Z, 10:50Z) and ownership is logged in DECISION_LOG, so theirs should stand down; switching them off removes the risk.
 > **Muse message (send after 20:52 PT tonight):** in chat and in `04_EXECUTION/MUSE_MONDAY_2026-12-07_DRAFT.md`. It stops every job first, then sets ~75 runs a week, with daily caps (5 queue, 14 total) and per-slot snapshot de-duplication, and ends the charter fetch at the start of every run. All 7 open items plus C-5882 are ruled; the rulings run in Tuesday's ticket run, not tonight. I check Muse at 21:40 PT tonight and 09:00 PT Tuesday.
 > **151.4 and B-134:** once the archive split is scored, putting its small derived table on the box is your open B-134 call (vendor at a pinned SHA, recommended). Nothing reaches the box until you say yes.
 
