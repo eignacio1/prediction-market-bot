@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-08T04:35:00Z (W151.4 — W151.4: ARCH-1 registry drift fixed; NBA shot-zone split scored on 397 games (thin, routes ride/no bet), built OFF; PR #752 merged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261208T0200Z_W151_4.md` for full session detail.
+**Last reviewed:** 2026-12-08T04:30:00Z (W151.5 — W151.5: PAM inside the NBA engine (built OFF); held out on 397 priced moneylines it changes 0 of 3 leaf arms and 62 of 397 decisions, net -1.50 contracts, interval spans 0 at detectable >= 0.024) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261207T1900Z_W151_5.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

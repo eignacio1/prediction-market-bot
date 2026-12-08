@@ -1673,3 +1673,4 @@
 | 2026-12-08T04:30:33Z | W151.1 | MERGED: NO — PR #755 (branch session/20261208T013305Z-w151-1-mem-peaks) held for window merge after H-EXEC-4 Look 2; NHL runner write-phase peak 331->194 MB on box-sized fixture, 60 MB and live_v2 90 MB targets NOT met; CI test job unread. No claim row was written at session start (protocol miss). |
 | 2026-12-08T04:31:34Z | W151.4 | CLOSED — W151.4: ARCH-1 registry drift fixed; NBA shot-zone split scored on 397 games (thin, routes ride/no bet), built OFF; PR #752 merged (commit `fb5d5c5`) |
 | 2026-12-08T04:34:04Z | W151.4 | CLOSED — merge confirmed, HEAD (c8e1b5a) is ancestor of origin/main — ARCH-1 registry fix + NBA shot-zone split built OFF; PRs 752, 756 |
+| 2026-12-08T04:50:57Z | W151.5 | CLOSED — W151.5: PAM inside the NBA engine (built OFF); held out on 397 priced moneylines it changes 0 of 3 leaf arms and 62 of 397 decisions, net -1.50 contracts, interval spans 0 at detectable >= 0.024 (commit `1492e59`) |
