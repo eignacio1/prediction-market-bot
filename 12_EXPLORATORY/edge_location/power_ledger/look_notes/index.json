@@ -1,0 +1,128 @@
+{
+ "covered": [
+  {
+   "artifact": "12_EXPLORATORY/edge_location/exec_fills/look_1_result.json",
+   "note": "edge_location__exec_fills__look_1_result_power.md",
+   "status": "OK",
+   "entries": 26,
+   "with_power": 26,
+   "no_power": 0,
+   "n_min": 1,
+   "n_median": 6.5,
+   "n_max": 54,
+   "mde_min": 0.2393,
+   "mde_median": 0.6911,
+   "mde_max": 1.7582
+  },
+  {
+   "artifact": "12_EXPLORATORY/edge_location/exec_fills/look_1_obf.json",
+   "note": "edge_location__exec_fills__look_1_obf_power.md",
+   "status": "OK",
+   "entries": 2,
+   "with_power": 2,
+   "no_power": 0,
+   "n_min": 97,
+   "n_median": 195.5,
+   "n_max": 294,
+   "mde_min": 0.1025,
+   "mde_median": 0.1405,
+   "mde_max": 0.1785
+  },
+  {
+   "artifact": "12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json",
+   "note": "retro_route__LEAF_MAP_FORWARD_LOOKS_power.md",
+   "status": "OK",
+   "entries": 83,
+   "with_power": 83,
+   "no_power": 0,
+   "n_min": 22,
+   "n_median": 44,
+   "n_max": 169,
+   "mde_min": 0.0307,
+   "mde_median": 0.1014,
+   "mde_max": 0.236
+  },
+  {
+   "artifact": "12_EXPLORATORY/leaf_map_v2/LEAF_MAP_V2_FWD_LOOKS.json",
+   "note": "leaf_map_v2__LEAF_MAP_V2_FWD_LOOKS_power.md",
+   "status": "OK",
+   "entries": 0,
+   "with_power": 0,
+   "no_power": 0,
+   "n_min": null,
+   "n_median": null,
+   "n_max": null,
+   "mde_min": null,
+   "mde_median": null,
+   "mde_max": null
+  },
+  {
+   "artifact": "12_EXPLORATORY/leaf_key_fav/lookback_2026-12-05.json",
+   "note": "leaf_key_fav__lookback_2026-12-05_power.md",
+   "status": "OK",
+   "entries": 340,
+   "with_power": 336,
+   "no_power": 4,
+   "n_min": 1,
+   "n_median": 70.0,
+   "n_max": 87,
+   "mde_min": 0.0144,
+   "mde_median": 0.1053,
+   "mde_max": 0.7638
+  },
+  {
+   "artifact": "12_EXPLORATORY/mlb_lookback/results.json",
+   "note": "mlb_lookback__results_power.md",
+   "status": "OK",
+   "entries": 188,
+   "with_power": 158,
+   "no_power": 30,
+   "n_min": 4,
+   "n_median": 8.0,
+   "n_max": 22,
+   "mde_min": 0.0425,
+   "mde_median": 0.1365,
+   "mde_max": 0.7558
+  },
+  {
+   "artifact": "12_EXPLORATORY/20261009_nfl_first_look_expectations/results.json",
+   "note": "20261009_nfl_first_look_expectations__results_power.md",
+   "status": "OK",
+   "entries": 9,
+   "with_power": 9,
+   "no_power": 0,
+   "n_min": 252,
+   "n_median": 252,
+   "n_max": 272,
+   "mde_min": 0.013,
+   "mde_median": 0.0169,
+   "mde_max": 0.0227
+  }
+ ],
+ "not_covered": [
+  {
+   "artifact": "12_EXPLORATORY/edge_location/exec_fills/LOOK_1.md",
+   "why": "the prose of look_1_result.json / look_1_obf.json (covered through them)"
+  },
+  {
+   "artifact": "12_EXPLORATORY/nfl_first_look/results_W98_2.md .. results_W101_2.md",
+   "why": "markdown tables, no machine-readable n and spread"
+  },
+  {
+   "artifact": "12_EXPLORATORY/nfl_engine_forward/callers_kalshi_look_W94_2.json",
+   "why": "descriptive gap statistics, not a scored look (keys n_joined / gap_sd)"
+  },
+  {
+   "artifact": "12_EXPLORATORY/nfl_pam_wr_splits/lookback_results.json",
+   "why": "counts of team-sides per leaf, no outcome spread"
+  },
+  {
+   "artifact": "12_EXPLORATORY/nfl_coverage_splits/lookback_results.json",
+   "why": "row counts per leaf, no outcome spread"
+  },
+  {
+   "artifact": "src/prediction_market_bot/decision_trees/leaf_maps/mlb_2026_lookback.json",
+   "why": "a leaf map (an input to routing), not a look"
+  }
+ ]
+}
