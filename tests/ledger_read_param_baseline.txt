@@ -122,7 +122,6 @@ scripts/pam_state_backfill_nba.py::rd::pd.read_parquet = 1 one-off
 scripts/phase0_market_survey.py::_load::json.load = 1 recurring
 scripts/phase0_refresh_markets.py::main::read_text = 1 one-off
 scripts/project_ops.py::_load_json::read_text = 1 one-off
-scripts/proof_calendar.py::main::read_text = 2 one-off
 scripts/proof_calendar.py::render::read_text = 1 one-off
 scripts/proof_calendar_age.py::load::read_text = 1 one-off
 scripts/provenance_allowlist_recompute.py::load_allowlist::read_text = 1 one-off

@@ -83,20 +83,20 @@ def row(label, n, sd, sd_src, unit, deff=1.0) -> dict:
 
 # ---------------------------------------------------------------- adapters (n and spread only; never a mean)
 def rows_exec_look1(path: Path) -> list[dict]:
-    d = json.loads(path.read_text())
+    d = json.loads(path.read_text())  # ledger-read-ok: small committed look file
     return [row("%s %s %s%s" % (c["arm"], c["series"], c["bucket"], "" if c.get("judgeable") else " (below judged n)"), c["fills"],
                 S.S_CEIL, "PREREG s6 row-net sd ceiling 0.5", "fills (%d games)" % c["games"], EXEC_DEFF) for c in d["forward"]]
 
 
 def rows_exec_look1_obf(path: Path) -> list[dict]:
-    d = json.loads(path.read_text())
+    d = json.loads(path.read_text())  # ledger-read-ok: small committed look file
     return [row(lab, d[k]["n"], S.S_CEIL, "PREREG s6 row-net sd ceiling 0.5", "fills (%d games)" % d[k]["games"], EXEC_DEFF)
             for lab, k in (("named lead (2-6 h, all arms)", "named_lead"), ("all fills pooled", "all_pooled"))]
 
 
 def rows_interval(path: Path) -> list[dict]:
     """{looks: {key: {games | games_with_position, lo90, hi90}}}: sd from the published 90% interval width at that n."""
-    d = json.loads(path.read_text())
+    d = json.loads(path.read_text())  # ledger-read-ok: small committed look file
     out = []
     for k, v in d.get("looks", {}).items():
         n = v.get("games_with_position") or v.get("games")
@@ -123,7 +123,7 @@ def walk(o, path=""):
 
 
 def rows_tree(path: Path) -> list[dict]:
-    return [row(p or "(root)", n, sd, src, unit) for p, n, sd, src, unit in walk(json.loads(path.read_text()))]
+    return [row(p or "(root)", n, sd, src, unit) for p, n, sd, src, unit in walk(json.loads(path.read_text()))]  # ledger-read-ok: small committed look file
 
 
 ADAPTERS = {"exec_look1": rows_exec_look1, "exec_look1_obf": rows_exec_look1_obf, "interval": rows_interval, "tree": rows_tree}

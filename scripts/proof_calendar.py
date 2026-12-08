@@ -342,7 +342,7 @@ def newest_blob_path(repo: Path) -> Path | None:
 def load_blob_file(path: Path) -> dict:
     """A blob from .json, or from a box result .md (cut-tolerant: stepback_w150_1.load_blob, imported, not copied)."""
     if path.suffix != ".md":
-        return json.loads(path.read_text())
+        return json.loads(path.read_text())  # ledger-read-ok: one blob, <100 KB
     import importlib.util
     spec = importlib.util.spec_from_file_location("stepback_w150_1", REPO / "12_EXPLORATORY/edge_location/power_ledger/stepback_w150_1.py")
     mod = importlib.util.module_from_spec(spec)
