@@ -185,19 +185,46 @@ def _nhl_state(store: str):
     if _NHL_STATE.get("key") == key:
         return _NHL_STATE["v"]
 
-    def load(kind, cols, filters=None, agg=None):  # W116.3 (GG-1953): only the columns the factors read, one file at a time
+    def load(kind, cols, filters=None, agg=None, arrow_agg=None):  # W116.3 (GG-1953): only the columns the factors read, one file at a time
+        # W151.1 (B-149): streamed one row group at a time (a whole-file read + groupby held ~250 MB on the box-sized store). The same rows in the same
+        # order; ``type`` comes back as a category (isin / == behave the same); ``agg`` is a sum, so per-batch partials re-summed are equal.
+        import pyarrow as pa
+        import pyarrow.compute as pc
+        import pyarrow.parquet as pq
         out = []
         for p in sorted(f"{store}/{kind}_{y}.parquet" for y in store_seasons()):
             if not os.path.exists(p):
                 continue
-            d = pd.read_parquet(p, columns=cols, filters=filters)
-            out.append(agg(d) if agg else d)
+            parts = []
+            pf = pq.ParquetFile(p)
+            for i in range(pf.num_row_groups):  # use_threads=False: the threaded decode held ~70 MB of buffers per file on the 1 GB box
+                t = pf.read_row_group(i, columns=cols, use_threads=False, use_pandas_metadata=False)
+                for col, op, vals in (filters or []):
+                    assert op == "in"
+                    t = t.filter(pc.is_in(t[col], value_set=pa.array(vals)))
+                if t.num_rows == 0:
+                    continue
+                if "type" in t.column_names:
+                    t = t.set_column(t.column_names.index("type"), "type", t["type"].dictionary_encode())
+                if arrow_agg is not None:  # per-group partial sums in arrow: a pandas groupby per group kept growing the heap
+                    parts.append(arrow_agg(t).to_pandas())
+                    continue
+                d = t.to_pandas()
+                parts.append(agg(d) if agg else d)
+            if not parts:
+                d = pf.schema_arrow.empty_table().to_pandas()
+                parts.append(agg(d) if agg else d)
+            d = pd.concat(parts, ignore_index=True)
+            out.append(agg(d) if agg and len(parts) > 1 else d)
+            del parts, d
         return pd.concat(out, ignore_index=True) if out else None
     g = load("games", list(NHL_GAME_COLS))
     ev = load("events", ["game_id", "type", "x", "y", "owner_team_id"], filters=[("type", "in", list(fx.UNBLOCKED))])
     # shift time per (game, team, skater) is all deployment_rolling sums; aggregating per file keeps one season's raw shifts at most
     sh = load("shifts", ["game_id", "team_id", "player_id", "duration_s"],
-              agg=lambda d: d.groupby(["game_id", "team_id", "player_id"], as_index=False)["duration_s"].sum())
+              agg=lambda d: d.groupby(["game_id", "team_id", "player_id"], as_index=False)["duration_s"].sum(),
+              arrow_agg=lambda t: t.group_by(["game_id", "team_id", "player_id"]).aggregate([("duration_s", "sum")]).rename_columns(
+                  ["game_id", "team_id", "player_id", "duration_s"]))
     box = load("box_players", ["game_id", "season", "team_id", "player_id", "group", "toi_s", "pim", "pp_goals", "shots_against",
                                "saves", "starter"])      # W119.1: goalie + special-teams classes; absent box = those leaves "unknown"
     if g is None or ev is None or sh is None:
