@@ -1,6 +1,6 @@
 {
   "about": "The rolling backlog: every piece of work in scope, in one ordered list (operator 2026-10-30 08:26 PT: \"a rolling backlog of tickets ... so you (as well as any future windows) have a birds eye view of what needs to be addressed and we can move tickets up or back accordingly dependent on my mandates or what the project needs ... it puts all blocks in scope at once\"). Maintained ONLY by the strategic window, at every wave close and whenever the operator moves a ticket. Terminals never edit it; they report in their handoff and the window moves the ticket. A wave's blocks are drawn from the top of NOW and NEXT by lane. Shown on the Visual Dashboard (/visual).",
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "ranking": [
     "1 market-anchored pricing (10-21)",
     "2 one engine per sport (10-13)",
@@ -162,14 +162,14 @@
     {
       "id": "B-014",
       "order": 40,
-      "status": "LATER",
+      "status": "NOW",
       "lane": "engine",
       "rank": "6",
       "title": "PAM into the engines (NBA first): archetypes as engine inputs, tested held-out",
       "measure": "PAM factors applied in an engine",
-      "why": "PAM pays only through an engine; its standalone tests were null (89.5).",
+      "why": "PAM pays only through an engine; its standalone tests were null (89.5). | W151.5: PAM inside the NBA engine (new file over v4), scored on 2025-26",
       "source": "operator 10-14 (PAM piped into the engines)",
-      "wave": ""
+      "wave": "151"
     },
     {
       "id": "B-015",
@@ -1115,10 +1115,10 @@
       "status": "NOW",
       "lane": "proof",
       "rank": "proof",
-      "wave": "147",
+      "wave": "151",
       "title": "Research throughput as a standing measure: judged tests per week per sport and the PROOF_CALENDAR dates, in the distance table",
       "measure": "throughput (desk function)",
-      "why": "desk check W89 / W146 audit",
+      "why": "desk check W89 / W146 audit | W151.3: throughput + decision dates standing in distance_read",
       "source": "W146",
       "order": 4
     },
@@ -1208,13 +1208,13 @@
     },
     {
       "id": "B-200",
-      "status": "NEXT",
+      "status": "NOW",
       "lane": "proof",
       "rank": "execution",
-      "wave": "",
+      "wave": "151",
       "title": "Report power beside every 15-game leaf test (|net| detectable at n) on each look's output; optional: re-register NFL v3 with measured sd 0.30 (STEPBACK recs 2-3)",
       "measure": "E1 / E2 for the first earned leaf; ADR-0076 qualification",
-      "why": "STEPBACK_W150_1.md recs 2-3",
+      "why": "STEPBACK_W150_1.md recs 2-3 | W151.3: power note beside every committed look",
       "source": "SW-10 D12",
       "order": 97
     },
@@ -1223,10 +1223,10 @@
       "status": "NOW",
       "lane": "proof",
       "rank": "execution",
-      "wave": "",
+      "wave": "151",
       "title": "look_3_cut.py 52 KB cap: paged twin or cap fix before ~12-13 (Look 3 12-15, projected ~62 KB)",
       "measure": "E1 / E2 for the first earned leaf; ADR-0076 qualification",
-      "why": "W150.3 handoff; SW10 audit risk 2",
+      "why": "W150.3 handoff; SW10 audit risk 2 | W151.2 builds the paged cut + count read",
       "source": "SW-10 D12",
       "order": 98
     },
@@ -1235,10 +1235,10 @@
       "status": "NOW",
       "lane": "proof",
       "rank": "execution",
-      "wave": "",
+      "wave": "151",
       "title": "Disk: disk_read + retention apply (12-05 dry-run ~2.3 GB freeable; ~80% by 12-14); memory: run_nhl_shadow_staked overlaps itself (flock, after Look 2), box RSS 4-8x fixture",
       "measure": "E1 / E2 for the first earned leaf; ADR-0076 qualification",
-      "why": "SW10 audit; mem_sample_read 12-08 00:44Z",
+      "why": "SW10 audit; mem_sample_read 12-08 00:44Z | SW-11 12-08: disk half superseded (68.1%, retention cron live, disk_retention_readback 20261208T010207Z); memory half: W151.1 (read paths) + window overlap fix after Look 2",
       "source": "SW-10 D12",
       "order": 99
     }

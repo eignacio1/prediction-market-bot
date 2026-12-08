@@ -32227,3 +32227,15 @@ red signals: none at 03:15Z. GG-2013 (registry status drift) is the known blind 
 
 **Close notes (SW-10, 12-01 02:45 PT):** the distance table was NOT recomputed at the Wave 135 or 136 closes (rule 12). From W136.4 on, `distance_read` computes E1-E3 from the fill join and marks rows STALE after 7 days. The window recomputes the table at the Wave 137 close from one distance_read. PAM row correction: NHL now has 853 players / 1,814 PIT records (W136.2), not "none". **Box 12-01 (mem_sample_read 10:31Z, 587 samples since 00:45Z): min MemAvailable 29 MB at 10:24Z (run_nba_pregame_shadow_settle.py 519 MB), 30 samples under 250 MB, 0 OOM kills (swap absorbed it); at 10:31Z run_evidence_weekly.py rss 537 MB, peak 736 MB, swap 773 MB. NOT GREEN. The five installs were not filed.**
 
+
+
+---
+
+## SW-10 FINAL NOW placeholder (archived verbatim by SW-11, 2026-12-07 ~18:20 PT, before Wave 151 was written in)
+
+## ▶ NOW — WAVE 151: to be written by SW-11, when Earl asks
+
+SW-10 handed off 2026-12-07 ~17:00 PT. Wave 150 closed and verified: 150.1 step-back brief (`12_EXPLORATORY/edge_location/power_ledger/STEPBACK_W150_1.md`), 150.2 gaps 173 -> 165 with evidence (166 after GG-2064), 150.3 Look 2/3 scorable (D14 proved in look_3_cut; paged export twin). Earl wants a step-back before the next wave. Tue 12-08: Look 2 (10:00Z) then the earned-leaf flip (D13). Memory NOT green (12-07 18Z 155 MB; NHL staked runs twice at once). Read `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md` and `04_EXECUTION/SW10_WINDOW_AUDIT.md`.
+
+---
+
