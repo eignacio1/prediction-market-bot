@@ -7,3 +7,5 @@ The next H-EXEC-4 look (12-15) was likely to produce more data than the box can 
 - Tested it on 397 past games. It nudged results up a little, but the sample is too small to call it real. If it holds, it says ride the market in most games and skip the ones with no zone mismatch.
 - Real test is this season's games, which I did not look at. No real money, no change to the box.
 - Your call: whether the small zone table goes on the box (B-134).
+
+- W151.1 (memory fix): the NHL job now uses far less memory at its evening peak (331 to 194 MB in a box-sized test), with identical order decisions. It did not reach the 60 MB goal, and the NBA live job is unchanged; both need a bigger change. Ready to merge after the 12-08 Look 2 read. No money at risk, nothing running changed yet.

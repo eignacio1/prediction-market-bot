@@ -1674,3 +1674,4 @@
 | 2026-12-08T04:31:34Z | W151.4 | CLOSED — W151.4: ARCH-1 registry drift fixed; NBA shot-zone split scored on 397 games (thin, routes ride/no bet), built OFF; PR #752 merged (commit `fb5d5c5`) |
 | 2026-12-08T04:34:04Z | W151.4 | CLOSED — merge confirmed, HEAD (c8e1b5a) is ancestor of origin/main — ARCH-1 registry fix + NBA shot-zone split built OFF; PRs 752, 756 |
 | 2026-12-08T04:50:57Z | W151.5 | CLOSED — W151.5: PAM inside the NBA engine (built OFF); held out on 397 priced moneylines it changes 0 of 3 leaf arms and 62 of 397 decisions, net -1.50 contracts, interval spans 0 at detectable >= 0.024 (commit `1492e59`) |
+| 2026-12-08T05:00:26Z | W151.1 | MERGED: NO — PR #755 READY FOR WINDOW MERGE AFTER LOOK 2, CI green (supersedes the earlier row: CI was unread). Window merges after Look 2 (12-08 ~10:30Z). |

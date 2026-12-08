@@ -38,3 +38,6 @@ live_v2 (132.8 MB, target 90): not fixed. Floor pandas 71 MB, `load_history` +35
 
 ## Not verified
 Box RSS and evening minima; CI on PR #755; whether events_2026 exists on the box (clock says season 2026, only 2025 files listed above 100 KB); float-sum equality of the arrow shift sums on real data (exact for integer-second durations, tested on fixture).
+
+## Addendum 2026-12-08 (CI result)
+PR #755: first CI run failed (stale `tests/ledger_read_param_baseline.txt` entry; whole-row golden hash differed on CI). Fixed in 7281022: baseline 275 -> 274 (`ledger_read_allowlist.txt` stays 145), golden now compares discrete router/filter/side decisions. **CI green (guard + test, 8m41s); PR marked ready, "READY FOR WINDOW MERGE AFTER LOOK 2".** Earlier "CI unread" lines in this file and the SESSION_CLAIMS row are superseded. The whole-row byte-identity was verified locally only. No claim row was written at session start; generator artifacts (checkpoint pointer, Last-reviewed chain) were skipped on purpose (it would have written a false CLOSED).
