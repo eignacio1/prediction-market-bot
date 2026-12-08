@@ -27,3 +27,4 @@ Half done. The reports that summarize each candidate map now read the map's own 
 - It ships off. Before 10:00Z on 12-08 the code ignores the switch even if someone sets it.
 - Tested on a fake day of games, not a live order. Real fills are still unmeasured until the flip.
 - One thing to watch: the code that keeps these taker orders out of the next H-EXEC-4 read (your 12-06 yes) isn't built yet. It has to land before 12-15.
+- W150.1 (auto): W150.1: step-back table of every open test's decision date plus pooling/sequential/larger-effect arithmetic; PROOF_CALENDAR regenerated.
