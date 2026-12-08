@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "SW-11: confirm W150.3 paged twin + exec_fills_count_read on box before Look 2"
