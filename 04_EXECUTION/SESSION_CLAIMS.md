@@ -1676,3 +1676,4 @@
 | 2026-12-08T04:50:57Z | W151.5 | CLOSED — W151.5: PAM inside the NBA engine (built OFF); held out on 397 priced moneylines it changes 0 of 3 leaf arms and 62 of 397 decisions, net -1.50 contracts, interval spans 0 at detectable >= 0.024 (commit `1492e59`) |
 | 2026-12-08T05:00:26Z | W151.1 | MERGED: NO — PR #755 READY FOR WINDOW MERGE AFTER LOOK 2, CI green (supersedes the earlier row: CI was unread). Window merges after Look 2 (12-08 ~10:30Z). |
 | 2026-12-08T05:05:41Z | W151.3 | CLOSED — W151.3: POWER row (earliest decision + detectable |net|) in distance_read, newest-read THRU, power notes on 6 look files; PR 751 green. (commit `016708c`) |
+| 2026-12-08T05:05:51Z | W151.3 | CLOSED — merge confirmed, HEAD (65b5c8c) is ancestor of origin/main — POWER row, newest-read THRU, look power notes; PR 751 merged |
