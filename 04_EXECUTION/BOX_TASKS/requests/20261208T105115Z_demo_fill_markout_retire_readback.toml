@@ -1,0 +1,2 @@
+task = "demo_fill_markout_retire_readback"
+note = "SW-11: readback after retire"
