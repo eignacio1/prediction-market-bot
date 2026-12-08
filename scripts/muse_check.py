@@ -29,6 +29,53 @@ def gh(path, raw=False):
     return r.stdout
 
 
+
+def heartbeat_budget(text: str, now: "dt.datetime") -> dict:
+    """Parse HEARTBEAT.md (one line per run) against this week's budget. Pure: tested in tests/test_muse_check_budget.py."""
+    # the week starts Monday 20:52 PT = Tuesday 04:52Z: the latest such instant at or before now
+    week_start = now.replace(hour=4, minute=52, second=0, microsecond=0) - dt.timedelta(days=(now.weekday() - 1) % 7)
+    if week_start > now:
+        week_start -= dt.timedelta(days=7)
+    pt_today = (now - dt.timedelta(hours=8)).date()
+    runs = []
+    for line in text.splitlines():
+        m = re.match(r"^\s*-?\s*(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})Z?\s+(.*)$", line)
+        if not m:
+            continue
+        ts = dt.datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M:%S").replace(tzinfo=now.tzinfo)
+        rest = m.group(2).lower()
+        kind = "queue" if "queue" in rest else "snap" if "snap" in rest else "ticket" if "ticket" in rest else "other"
+        um = re.search(r"usage=(\d+(?:\.\d+)?)%?", rest)
+        runs.append((ts, kind, float(um.group(1)) if um else None))
+    week = [r for r in runs if r[0] >= week_start]
+    today = [r for r in week if (r[0] - dt.timedelta(hours=8)).date() == pt_today]
+    q_today = sum(1 for r in today if r[1] == "queue")
+    nonsnap_today = sum(1 for r in today if r[1] != "snap")
+    q_week = sum(1 for r in week if r[1] == "queue")
+    q_24h = sum(1 for r in runs if r[1] == "queue" and r[0] >= now - dt.timedelta(hours=24))
+    usage = next((r[2] for r in reversed(week) if r[2] is not None), None)
+    elapsed = max((now - week_start).total_seconds() / (7 * 86400), 0.0)
+    findings = []
+    if not week and elapsed > 0.05:
+        findings.append("NO HEARTBEAT: no run logged in HEARTBEAT.md this week (week starts Mon 20:52 PT).")
+    if q_today > 5:
+        findings.append(f"OVER CAP: {q_today} queue runs today (cap 5).")
+    if nonsnap_today > 15:
+        findings.append(f"OVER CAP: {nonsnap_today} non-snapshot runs today (cap 15).")
+    if q_week > 35:
+        findings.append(f"OVER CAP: {q_week} queue runs this week (cap 35).")
+    if len(week) > 83:
+        findings.append(f"OVER BUDGET: {len(week)} runs this week (plan 83).")
+    if usage is not None and elapsed > 0.02:
+        pace = usage / elapsed
+        if usage >= 85 or pace > 115:
+            left_days = (100 - usage) / (usage / (elapsed * 7)) if usage > 0 else 99
+            findings.append(f"USAGE BURN: {usage:.0f}% used at {elapsed * 100:.0f}% of the week; at this rate it runs out in "
+                            f"{left_days:.1f} days (before Monday 20:52 PT). Cut queue runs now.")
+    line = (f"{len(week)} runs this week (q {q_week}/35), today q {q_today}/5, non-snap {nonsnap_today}/15, "
+            f"usage {'n/a' if usage is None else f'{usage:.0f}%'} at {elapsed * 100:.0f}% of the week")
+    return {"findings": findings, "queue_24h": q_24h, "line": line}
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     since = (now - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -104,19 +151,24 @@ def main():
     except Exception:  # noqa: BLE001
         size_gb = -1.0
     findings = []
-    hb = [l for l in status.splitlines() if l.startswith("HEARTBEAT ") and l[10:30] >= since]
-    if not hb and now.strftime("%Y-%m-%dT%H") >= "2026-11-24T18":  # Earl's 11-23 rule: every run ends with a HEARTBEAT line
-        findings.append("NO HEARTBEAT: no HEARTBEAT line in STATUS.md in the last 24h (11-23 rule 6).")
+    # Week of 2026-12-07 (Earl's message, SW-11): the run log moved to HEARTBEAT.md, one line per run
+    # ("<UTC ts> <job> <type> ... usage=<pct>|n/a"); budget 83 runs/week; caps 5 queue/day, 35 queue/week, 15/day except snapshots.
+    try:
+        hb_text = gh(f"repos/{REPO}/contents/HEARTBEAT.md?ref=master", raw=True)
+    except Exception:  # noqa: BLE001
+        hb_text = ""
+    budget = heartbeat_budget(hb_text, now)
+    findings.extend(budget["findings"])
     # W66 (2026-11-24): the browser jam, late snapshots and a stalled queue were all visible in STATUS.md and nothing alarmed.
     recent_jam = [l for l in status.splitlines()[-1500:] if "backlog full" in l]
     if recent_jam:
         findings.append(f"BROWSER JAM: {len(recent_jam)} 'backlog full' note(s) in the newest STATUS entries; snapshots queue behind it.")
     claims_24h = sum(1 for c in commits if c["commit"]["message"].startswith("CLAIM C-"))
     done_24h = sum(1 for c in commits if c["commit"]["message"].startswith("DONE C-"))
-    if commits and done_24h < 40:
-        findings.append(f"SLOW QUEUE: {done_24h} chunks DONE in 24h ({claims_24h} claims); normal is ~150.")
+    if commits and budget["queue_24h"] >= 3 and done_24h == 0:  # 5 queue runs/day is the plan now; 0 DONE after 3 runs is a stall
+        findings.append(f"QUEUE STALL: {budget['queue_24h']} queue runs in 24h and 0 chunks DONE ({claims_24h} claims).")
     pt_hour = pt.hour + pt.minute / 60
-    first_slot = {"nba lineups": 12.5, "nba refs": 7.0, "nhl goalies": 8.0, "nhl refs": 7.0}
+    first_slot = {"nba lineups": 16.0, "nba refs": 10.0, "nhl goalies": 14.0, "nhl refs": 10.0}  # job table confirmed 2026-12-08 05:00Z
     for key, h in first_slot.items():
         t, _ = snaps.get(key, (0, 0))
         if pt_hour >= h + 1.5 and t == 0:
@@ -137,7 +189,7 @@ def main():
         findings.append(f"SNAPSHOT CHECK: no file today or yesterday for {', '.join(dark)} (confirm that sport played).")
 
     if not findings:
-        print(f"Muse OK - {len(commits)} commits/24h, {unclaimed:,} unclaimed, snapshots today/yesterday: {snap_line}, "
+        print(f"Muse OK - budget: {budget['line']} | {len(commits)} commits/24h, {unclaimed:,} unclaimed, snapshots today/yesterday: {snap_line}, "
               f"{open_items} open questions, repo {size_gb:.2f} GB, {len(hb)} heartbeats.")
         return 0
     print(findings[0].split(":")[0])
