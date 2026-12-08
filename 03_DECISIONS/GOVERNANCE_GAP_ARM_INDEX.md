@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 216 of 228 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 217 of 229 are auto and unreviewed.
 
-**Counts:** Core=168 (133 OPEN), MLB=19 (5 OPEN), NBA=26 (16 OPEN), NHL=15 (10 OPEN) — 228 live gaps.
+**Counts:** Core=168 (131 OPEN), MLB=20 (6 OPEN), NBA=26 (16 OPEN), NHL=15 (10 OPEN) — 229 live gaps.
 
 ## Core (168)
 
@@ -170,12 +170,12 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2057 — OPEN · MEDIUM _(auto)_: Every candidate map's logged arm can be a live filter-split override, not the map's own arm (found by the W146
 - GG-2058 — OPEN · LOW _(auto)_: Closing-line value cannot be measured for the first earned leaf: every leaf row is its ticker's last shadow ro
 - GG-2059 — OPEN · MEDIUM _(auto)_: The NFL in-play silent-arm probe would read OK on `apisports_capture.jsonl` alone: it excludes only `pass_log.
-- GG-2061 — OPEN · LOW _(auto)_: placement/join.py hard-codes cancel_rule "cancel_60s" on every arm order: crossed orders (20 s) and the earned
+- GG-2061 — RESOLVED · LOW _(auto)_: placement/join.py hard-codes cancel_rule "cancel_60s" on every arm order: crossed orders (20 s) and the earned
 - GG-2062 — OPEN · LOW _(auto)_: Closing-line value AT THE FILL is built as a pure function but not wired to any reader (W148.1)
 - GG-2063 — OPEN · MEDIUM _(auto)_: The NFL per-leaf withholding has no switch: SW-10 D3's "lift after Look 2" is a code change, and it lifts ever
-- GG-2064 — OPEN · LOW _(auto)_: Readers that will pool earned-leaf taker fills into RIDE NFL cells after the 12-08 flip (GG-072 enumeration, W
+- GG-2064 — RESOLVED · LOW _(auto)_: Readers that will pool earned-leaf taker fills into RIDE NFL cells after the 12-08 flip (GG-072 enumeration, W
 
-## MLB (19)
+## MLB (20)
 
 - GG-004 — OPEN · HIGH: EV Validation Benchmark Was Never the Commercial Question
 - GG-060 — IN PROGRESS · MEDIUM: Silent Success Indistinguishability: Zero Bets from "No Edge" Looks Identical to Zero Bets from Pipeline Failu
@@ -196,6 +196,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-842 — WATCH ITEM · LOW _(auto)_: t4-mlb armed message names only the legacy flag path
 - GG-1342 — WATCH ITEM · LOW _(auto)_: Ride cells have no scored look until MLB resumes: forward looks start 2027-04
 - GG-2053 — OPEN · LOW _(auto)_: `MLB Games Cache Sync` fails every scheduled run in the offseason (`cache last Final 2026-10-28 is >21d behind
+- GG-2065 — OPEN · LOW _(auto)_: visual_tree_data parses fill_join_read with its own regex that lists only ALL / NBA / NFL / NHL / MLB, so the 
 
 ## NBA (26)
 
