@@ -97,6 +97,15 @@ lines: "beating buddy off his phone placing parlays, that's the first step" (10-
 | **EXECUTION** | Orders that fill at prices that keep the edge. Paper rows are not execution evidence (GG-527). | **E1** demo orders filled / closed, per book · **E2** P&L per filled bet · **E3** win rate on fills vs non-fills (adverse selection) |
 | **PROOF** | "Grounded. Tested. Validated. Redone and tried again." | **P1** cells at a scored look / logging · **P2** verdicts issued · **P3** next look and its pre-registered modal outcome |
 
+**RUNNING — built vs running (added 2026-12-08, operator 2026-12-07 21:32 PT: "finer measurements as we proceed further into the project
+only makes sense").** Not a pillar: it measures how much of what is built actually runs; it overlaps B1 / B1H for cell runners and does not replace them. **R1** every built component (cell runner, model /
+engine, tree split, logging key, order path, box install) counted as *running green* (a box readback shows rows newer than B1H's grace window; a component that writes no rows counts only with its own readback, never its registry status) / *built OFF* /
+*installed, not writing*, as running ÷ built · **R2** each OFF item with the gate it waits on (memory, approval by name, a look, a switch,
+a defect) and its age. Sources: box readbacks (the B1H row check in `scripts/distance_to_optimum.py`) decide running;
+`RUNTIME_REGISTRY.toml` status and the default-OFF `PM_*` switch keys only list candidates, and a registry status is never evidence of running
+(GG-2013). R1 is reported per component kind, never pooled. Computed by B-203; reported n/a until then. R1 and R2 are recomputed at every wave
+close with source and date. "Built OFF" is never reported as progress; R1 moving is.
+
 **Distance to optimum** is those measures as numbers, recomputed at every wave close (`scripts/distance_to_optimum.py`); a measure is
 only reported with its source and date, and a definition change is a dated edit here logged in DECISION_LOG. **PLUMBING** (infrastructure,
 feeds, governance, dashboards) is necessary and is not a pillar; two consecutive waves that move no pillar is drift, flagged unprompted.
