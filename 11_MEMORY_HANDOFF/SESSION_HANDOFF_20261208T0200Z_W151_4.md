@@ -1,3 +1,21 @@
+# Session Handoff — 2026-12-08T04:35Z
+
+<!-- session-meta
+task_id: W151.4
+tier: STANDARD
+timestamp: 2026-12-08T04:35:00Z
+commit: fb5d5c5
+one_line_summary: W151.4: ARCH-1 registry drift fixed; NBA shot-zone split scored on 397 games (thin, routes ride/no bet), built OFF; PR #752 merged
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: DEPTH
+gap_measure: D5b (Muse families reaching a tree 1 -> 2)
+gap_delta: ASSET_REGISTRY reaching-a-tree assets 11 -> 12 (scripts/asset_registry.py check @ fb5d5c5); no pillar score claimed from the split itself
+pattern_sweep: n/a (registry drift fixed for the one named row only; other Muse groups read by decision_trees code not swept)
+surface_delta: 0 (new module built OFF, no cron/service)
+-->
+
 # W151.4 handoff (DEPTH D5b)
 vision_pillar: DEPTH D5b (Muse families reaching a tree 1 -> 2: ASSET_REGISTRY now shows defense tiers AND NBA team shot zones; reaches_tree rows 11 -> 12). gap_measure: none opened. gap_delta: 0. surface_delta: +1 module (built OFF), +1 vendored csv, +1 asset row; nothing on the box.
 pattern_sweep: registry rows for other Muse groups read by decision_trees code not swept beyond muse_nba_defense_tracking_hustle (checker green).
