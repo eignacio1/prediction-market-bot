@@ -74,6 +74,11 @@ TASKS: dict[str, str] = {
     "look_3_cut": f"{PY} scripts/look_3_cut.py",  # W145.2 B-142, read-only: exec_fills_export's rows cut to orders placed before T_switch (H-EXEC-4 Look 3 onward); refuses on a T_switch conflict
     "exec_fills_count_read": f"{PY} scripts/exec_fills_count_read.py",  # W150.3, read-only, COUNTS and bytes only (no outcome column): rows / row_bytes of the H-EXEC-4 export and its page plan; says which export the Look runs; run outside 16Z-04Z
     "exec_fills_export_paged": f"{PY} scripts/exec_fills_export_paged.py",  # W150.3, read-only: exec_fills_export's rows split by fill_ts into pages under the bridge cap; PAGE 1 (the allowlist takes no arguments)
+    "look_3_count_read": f"{PY} scripts/look_3_count_read.py",  # W151.2 B-201, read-only, COUNTS and bytes only (no outcome column): rows / row_bytes of the Look 3 cut, its page plan, the D14 earned_leaf_taker drop count, and which task the look runs; run outside 16Z-04Z
+    "look_3_cut_paged_p1": f"{PY} scripts/look_3_cut_paged.py --page 1",  # W151.2 B-201, read-only: look_3_cut's rows (same cut function) as page 1 of N under the bridge cap; every page prints plan_sha + total_rows; a page past N prints "page_exists": false
+    "look_3_cut_paged_p2": f"{PY} scripts/look_3_cut_paged.py --page 2",  # W151.2 B-201, read-only: look_3_cut's rows (same cut function) as page 2 of N under the bridge cap; every page prints plan_sha + total_rows; a page past N prints "page_exists": false
+    "look_3_cut_paged_p3": f"{PY} scripts/look_3_cut_paged.py --page 3",  # W151.2 B-201, read-only: look_3_cut's rows (same cut function) as page 3 of N under the bridge cap; every page prints plan_sha + total_rows; a page past N prints "page_exists": false
+    "look_3_cut_paged_p4": f"{PY} scripts/look_3_cut_paged.py --page 4",  # W151.2 B-201, read-only: look_3_cut's rows (same cut function) as page 4 of N under the bridge cap; every page prints plan_sha + total_rows; a page past N prints "page_exists": false
     "state_of_the_bot_read": f"{PY} scripts/state_of_the_bot.py",  # W130.5 Part C, read-only: the one-page state of what runs (arms, demo orders, fills, D6, installs pending, red signals)
     "profit_bands_read": f"{PY} scripts/profit_bands_read.py",  # W145.1 B-179, read-only apart from exp_output/PROFIT_BANDS/result.json: banded, regression-backed profit (loose / middle / strict) on pre-11-12 rows; D6 reads its result file
     "leaf_map_forward_read": f"{PY} scripts/leaf_map_forward_read.py",  # W145.4, read-only: LEAF-MAP-FWD forward scorer (counts below n, first looks at n)
@@ -375,7 +380,7 @@ def parse_request(path: Path) -> tuple[str, str]:
 MEM_FLOOR_MB = 250
 MEM_WAIT_MAX_S = 40
 MEM_POLL_S = 5
-MEM_WAIT_EXEMPT = frozenset({"exec_fills_export", "exec_fills_export_paged", "exec_fills_count_read", "look_3_cut", "first_look_verdicts_read", "box_memory_read", "box_memory_read_w101", "box_memory_read_w134"})
+MEM_WAIT_EXEMPT = frozenset({"exec_fills_export", "exec_fills_export_paged", "exec_fills_count_read", "look_3_cut", "look_3_count_read", "look_3_cut_paged_p1", "look_3_cut_paged_p2", "look_3_cut_paged_p3", "look_3_cut_paged_p4", "first_look_verdicts_read", "box_memory_read", "box_memory_read_w101", "box_memory_read_w134"})
 assert TIMEOUT_S + MEM_WAIT_MAX_S + 15 <= TIMEOUT_S + 60
 
 
