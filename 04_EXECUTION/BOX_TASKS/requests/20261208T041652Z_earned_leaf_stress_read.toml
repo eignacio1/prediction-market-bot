@@ -1,0 +1,2 @@
+task = "earned_leaf_stress_read"
+note = "SW-11 04:17Z: 148.4 stress read before the 10:50Z flip (leave-one-week-out, placebos)"
