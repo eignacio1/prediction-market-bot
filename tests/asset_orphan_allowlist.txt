@@ -19,7 +19,6 @@ muse_nba_pam_v4_template
 muse_nba_play_types_tracking
 muse_nba_injury_report_route
 muse_nba_matchups_who_guards_whom
-muse_nba_defense_tracking_hustle
 muse_nba_lineups_on_off
 muse_nba_player_team_advanced_clutch
 muse_nba_referees
