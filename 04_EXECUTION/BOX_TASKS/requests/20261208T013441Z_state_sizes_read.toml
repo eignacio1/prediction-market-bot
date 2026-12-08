@@ -1,0 +1,2 @@
+task = "state_sizes_read"
+note = "W151.1: current sizes of NHL event store / boxscore / state files the evening NHL runner loads (box-sized fixture)"
