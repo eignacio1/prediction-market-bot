@@ -158,7 +158,7 @@ def main(argv=None) -> int:
     if "--assemble" in argv:
         files = argv[argv.index("--assemble") + 1:]
         try:
-            head, rows, _ = assemble([Path(f).read_text() for f in files])
+            head, rows, _ = assemble([Path(f).read_text() for f in files])  # ledger-read-ok: local scorer mode; each file is one saved page output, under 60 KB (the bridge cap)
         except (PagesRefused, OSError) as e:
             print(json.dumps({KEY: "REFUSED", "reason": str(e)}))
             return 2
