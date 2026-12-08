@@ -3068,6 +3068,13 @@ as of 2026-07-31, GG-149/GG-150 T4 offsetting-position suppression close-out (ep
 
 
 
+
+<!-- archived from MEMORY_BANK.md, 3 entries -->
+**Last reviewed:** 2026-12-06T22:20:00Z (W149.3 — W149.3 PARTIAL: readers use own arm (#746 merged, legacy depth/props rows excluded); leaf-not-in-artifact cause read pending 04Z) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261206_W149_3.md` for full session detail.
+**Last reviewed:** 2026-12-06T22:15:00Z (W149.1 — W149.1: landed #735 (D6 NBA props layers 3-5, 8832d97) and #733 (props order rows carry size_for, 7045568); orders identical with switch off; box at origin/main; d6_read after-count NOT yet read (16Z-04Z blackout)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261206_W149_1.md` for full session detail.
+**Last reviewed:** 2026-12-06T22:20:00Z (W149.2 — W149.2: PM_NFL_PER_LEAF_SCOPE (withhold_all | earned_leaf | lift_all) so the 12-08 flip is two env lines, not a code edit; ships commented/OFF; no order placed (PR #745 merged)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261206_W149_2.md` for full session detail.
+**Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
+
 <!-- archived from MEMORY_BANK.md, 3 entries -->
 **Last reviewed:** 2026-12-01T06:00:00Z (W136.3 — W136.3: NFL engine v3, a play-by-play simulation conditioned on forecast weather and matchup inside the draws; flag OFF; EXP-NFLD1-001 pre-registered) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261201T0600Z_W136_3.md` for full session detail.
 **Also reviewed (concurrent session):** 2026-11-30T23:00:00Z (W136.2 — W136.2: point-in-time NHL skater and goalie archetypes (853 players, 1,814 records), H-DEPTH-PAM-8 pre-registered (1,073 games per leaf at 3c), router not wired) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261130T2300Z_W136_2.md` for full session detail.

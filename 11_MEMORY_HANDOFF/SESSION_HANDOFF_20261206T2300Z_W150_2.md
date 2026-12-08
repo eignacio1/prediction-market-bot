@@ -4,7 +4,8 @@
 task_id: W150.2
 tier: STANDARD
 timestamp: 2026-12-06T23:00:00Z
-one_line_summary: W150.2: OPEN gaps 173 -> 165 (live grep). 8 closed with evidence from #737's 79; 64 stay OPEN; context stop reached with the rest of the walk listed below.
+commit: 3d6ef7c
+one_line_summary: W150.2: OPEN gaps 173 -> 165 at close (166 after W150.3 registered GG-2064). 8 closed with evidence from #737's 79; 64 stay OPEN; context stop reached with the rest of the walk listed below.
 gg_touched: GG-913, GG-1011, GG-1451, GG-2005, GG-2003, GG-2004, GG-1393, GG-761, GG-674
 adr_touched: none
 vision_pillar: PLUMBING
