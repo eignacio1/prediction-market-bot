@@ -5,6 +5,8 @@ MOMENTUM not scored (rows carry one quote per game; no prior price). Net = per c
 Time split: first half of games by date fits terciles and picks each leaf's arm; second half is held out."""
 import glob, json, re, sys, os
 import numpy as np, pandas as pd
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from _fence import safe_out  # noqa: E402
 chunks, queue, out = sys.argv[1:4]
 ZONES = ["restricted-area", "in-the-paint-non-ra", "mid-range", "corner-3", "above-the-break-3"]
 PTS = dict(zip(ZONES, [2, 2, 2, 3, 3]))
@@ -33,7 +35,7 @@ for (t, s), d in sorted(prof.items()):
             for z, v in share(dd).items(): r[f"{k}_share_{z}".replace("-","_")] = round(v, 4)
             for z, v in fg(dd).items(): r[f"{k}_fg_{z}".replace("-","_")] = round(v, 4)
         rows.append(r)
-tab = pd.DataFrame(rows); tab.to_csv(os.path.join(out, "team_zone_table.csv"), index=False)
+tab = pd.DataFrame(rows); tab.to_csv(safe_out(os.path.join(os.path.abspath(out), "team_zone_table.csv")), index=False)
 P = {(r.team, r.season): r for r in tab.itertuples()}
 def pps(o, dfn):  # points per shot: offence zone mix x defence allowed FG% x zone points
     return sum(getattr(o, "own_share_"+z.replace("-","_")) * getattr(dfn, "opp_fg_"+z.replace("-","_")) * PTS[z] for z in ZONES)
@@ -76,6 +78,6 @@ row("routed by split (arm picked on train)", "routed", te.routed)
 glob_best = max(ARMS, key=lambda a: tr[a].mean()); row(f"no split (single arm picked on train: {glob_best})", glob_best, te[glob_best])
 res["train_arm_by_leaf"] = best; res["train_arm_pooled"] = glob_best
 res["train_means"] = {lf: {a: float(tr.loc[tr.leaf == lf, a].mean()) for a in ARMS} for lf in best}
-open(os.path.join(out, "RESULT_TABLE.md"), "w").write("\n".join(lines)+"\n")
-json.dump(res, open(os.path.join(out, "result.json"), "w"), indent=1, default=float)
+safe_out(os.path.join(os.path.abspath(out), "RESULT_TABLE.md")).write_text("\n".join(lines)+"\n")
+safe_out(os.path.join(os.path.abspath(out), "result.json")).write_text(json.dumps(res, indent=1, default=float))
 print("\n".join(lines)); print(res["train_arm_by_leaf"], glob_best)
