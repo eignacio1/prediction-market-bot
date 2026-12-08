@@ -5,6 +5,8 @@ Two modes:
   --emit          (runs on the box, read-only) prints one JSON blob: the calibration engine's cells plus, per cell,
                   the dates its judged games settled, and per-sport distinct-game counts per archive day.
   --input FILE    (runs anywhere) reads that blob and writes 04_EXECUTION/PROOF_CALENDAR.md. Never typed by hand.
+                  FILE is a blob (.json), a box result (results/<stem>_proof_calendar_read.md), or the word `newest`: the box result
+                  whose blob carries the latest `generated` time (W151.3: result stems are not monotonic, so never the last stem).
 
 Projection method (stated once, applies to every row): the rate is judged units per ACTIVE day over the trailing 14
 days (days inside the sport's season window; an off-season gap is not counted as a zero-rate day), the future walks the
@@ -308,6 +310,57 @@ def aggregate(blob: dict, repo: Path, today: date | None = None) -> list[dict]:
     return [{k: r.get(k) for k in AGG_KEYS} for r in rows]
 
 
+RESULTS_REL = "04_EXECUTION/BOX_TASKS/results"
+_GEN_RE = re.compile(r'^\{"generated": "(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)"')
+
+
+def result_generated(path: Path) -> str | None:
+    """The blob's own `generated` time from a box result file (its --emit line starts with it, so a blob cut by the box's 60 KB
+    bound still has it). None when the file has no blob line."""
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as fh:
+            for line in fh:
+                m = _GEN_RE.match(line)
+                if m:
+                    return m.group(1)
+    except OSError:
+        return None
+    return None
+
+
+def newest_blob_path(repo: Path) -> Path | None:
+    """W151.3: the proof_calendar_read result with the LATEST blob `generated` time, never the latest or the first stem (the box's
+    result stems are not monotonic: 20261105T0200Z_w1002d_ sorts after later reads that carry a different tag). Ties go to the later stem."""
+    best: tuple[str, str, Path] | None = None
+    for p in (repo / RESULTS_REL).glob("*_proof_calendar_read.md"):
+        g = result_generated(p)
+        if g and (best is None or (g, p.name) > best[:2]):
+            best = (g, p.name, p)
+    return best[2] if best else None
+
+
+def load_blob_file(path: Path) -> dict:
+    """A blob from .json, or from a box result .md (cut-tolerant: stepback_w150_1.load_blob, imported, not copied)."""
+    if path.suffix != ".md":
+        return json.loads(path.read_text())  # ledger-read-ok: one blob, <100 KB
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("stepback_w150_1", REPO / "12_EXPLORATORY/edge_location/power_ledger/stepback_w150_1.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(REPO / "12_EXPLORATORY/edge_location/power_ledger"))
+    spec.loader.exec_module(mod)
+    return mod.load_blob(str(path))[0]
+
+
+def _input_blob(arg: str, repo: Path) -> dict:
+    if arg == "newest":
+        p = newest_blob_path(repo)
+        if p is None:
+            raise SystemExit(f"no *_proof_calendar_read.md with a blob under {RESULTS_REL}")
+        print(f"newest read: {p.name}", file=sys.stderr)
+        return load_blob_file(p)
+    return load_blob_file(Path(arg))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--emit", action="store_true")
@@ -318,7 +371,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     repo = Path(a.repo)
     if a.aggregate:
-        blob = json.loads(Path(a.input).read_text()) if a.input else emit(repo)
+        blob = _input_blob(a.input, repo) if a.input else emit(repo)
         print(json.dumps(aggregate(blob, repo), separators=(",", ":")))
         return 0
     if a.emit:
@@ -326,7 +379,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not a.input:
         ap.error("--input FILE or --emit")
-    blob = json.loads(Path(a.input).read_text())
+    blob = _input_blob(a.input, repo)
     (repo / a.out).write_text(render(blob, repo))
     print(f"wrote {a.out}")
     return 0
