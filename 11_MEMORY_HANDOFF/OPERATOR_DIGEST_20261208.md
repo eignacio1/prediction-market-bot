@@ -1,0 +1,3 @@
+
+## W151.2 — Look 3 can now be scored even if its export is too big
+The next H-EXEC-4 look (12-15) was likely to produce more data than the box can hand back in one piece, and a cut-off export must never be scored. I built a paged version that splits the same rows into pieces, plus a read that only counts rows and bytes. The pieces are checked against each other, and if any is missing or altered the scorer refuses instead of scoring part of it. Proved on a fixture. Nothing runs yet and no money is involved. Next step is for the window to run the count read after 12-13. Real Look 3 size is still unmeasured. This moves PROOF.

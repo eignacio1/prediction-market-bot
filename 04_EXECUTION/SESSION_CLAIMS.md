@@ -1669,3 +1669,4 @@
 | 2026-12-08T00:25:22Z | W150.1 | CLOSED — merge confirmed, HEAD (acd01c4) is ancestor of origin/main — step-back table + three designs (STEPBACK_W150_1.md); PROOF_CALENDAR regenerated |
 | 2026-12-08T01:33:56Z | B-198,B-200 | W151.3 PROOF P3: standing power/earliest-decision in distance table + look power notes. PURPOSE: P3 measure moves |
 | 2026-12-08T01:34:37Z | TBD | W151.4 DEPTH D5b: register ARCH-1 consumer drift; wire NBA shot-zone split (built OFF) |
+| 2026-12-08T04:25:08Z | W151.2 | CLOSED — W151.2: paged twin + count-only read for H-EXEC-4 Look 3 (look_3_cut), 5 read-only box tasks, proved row for row (17 tests); B-201 (commit `see PR`) |

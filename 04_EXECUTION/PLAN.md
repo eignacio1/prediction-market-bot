@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-06T22:38:03Z (W150.1 — W150.1: step-back table of every open test's decision date plus pooling/sequential/larger-effect arithmetic; PROOF_CALENDAR regenerated.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261206_W150_1.md` for full session detail.
+**Last reviewed:** 2026-12-08T02:30:00Z (W151.2 — W151.2: paged twin + count-only read for H-EXEC-4 Look 3 (look_3_cut), 5 read-only box tasks, proved row for row (17 tests); B-201) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261208_W151_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
