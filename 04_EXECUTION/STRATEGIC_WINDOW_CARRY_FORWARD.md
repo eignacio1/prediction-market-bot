@@ -1,309 +1,330 @@
-# Strategic Window — Carry Forward (SW-9 → SW-10)
+# Strategic Window — Carry Forward (SW-10 → SW-11)
 
-**Written:** 2026-11-26 ~04:30 UTC (11-25 ~20:30 PT), at the close of **SW-9, Waves 101 → 130 (2026-11-04 → 11-26)**. Verified against
-`origin/main` at the handoff commit: GitHub REST, tracked files, and the box read through the box bridge (`04_EXECUTION/STATE_OF_THE_BOT.md`,
-box read 2026-11-26T03:15Z). Every figure in §4 was derived by running a command at write time. Treat each one as a claim to re-verify.
-**Previous version** (SW-8, Waves 81 → 100): `11_MEMORY_HANDOFF/STRATEGIC_WINDOW_CARRY_FORWARD_2026-11-04.md`.
-**Handoff procedure:** `.claude/commands/strategic-handoff.md` (`/strategic-handoff`). Run it at your own handoff.
-**This window was compacted many times.** Everything below is rebuilt from the repo (DECISION_LOG, handoffs, the error log, box-bridge
-results, Muse's archive), not from memory. SW-9's own review of its work: `04_EXECUTION/SW9_WINDOW_REVIEW.md`.
-
-> Read `04_EXECUTION/WINDOW_ERROR_LOG.md` BEFORE this file (ADR-0074), then this file, then `02_ARCHITECTURE_DESIGN/DOCTRINE.md`, then
-> the rolling backlog (`04_EXECUTION/ROLLING_BACKLOG.md`), then `04_EXECUTION/STATE_OF_THE_BOT.md`, then `ACTIVE_QUEUE.md` top to bottom.
+**Written:** 2026-12-07 ~17:00 PT (12-08 ~01:00Z), at the close of **SW-10, Waves 131 → 150 (2026-11-26 → 12-07)**. Wave 150 is verified:
+every block merged (150.1 commits on main, 150.2 commits on main, 150.3 #747 + #750). Nothing is in flight. **Wave 151 is yours to write,
+when Earl asks.** Every figure in §4 was derived by a command at write time; treat each as a claim to re-verify. The previous version
+is archived at `11_MEMORY_HANDOFF/STRATEGIC_WINDOW_CARRY_FORWARD_2026-11-26.md`. The independent audit of this window is
+`04_EXECUTION/SW10_WINDOW_AUDIT.md` (read it; it grades this window and lists what it got wrong in its own words).
 
 ---
 
-## 0. North star
+## 0. North star, distance, and the doctrine check
 
-**CLAUDE.md § "What winning looks like — the operator's north star (four pillars)"** — never restated here. The distance table at
-handoff is the first table of the RUNNING SITREP in `04_EXECUTION/ACTIVE_QUEUE.md` (recomputed 2026-11-26 from box sources). One line each:
-- **BREADTH:**
-  - B1 72 / 129 cells logging.
-  - B2 20 / 26 families.
-  - B3 4 of 5 bands (no T5); T4NFL in-play installed 11-26.
-  - B4 5 props families; parlays 0 → 1 (the combo shadow was installed 11-26 02:53Z).
-- **DEPTH:**
-  - D1: no pre-game model conditions on matchup, weather or qualitative factors.
-  - D5(b) applied: NFL 18 / 26, NBA 11 / 17, NHL 8 / 12.
-  - D6: **18 / 129** wired end to end (NBA 7, NHL 7, NFL 4, MLB 0).
-  - PAM: 469 NBA players with a point-in-time archetype.
-- **EXECUTION:** the ADR-0072 demo forward test places orders in all three winter sports, but the fill lookups ran out of budget, so
-  fills are understated.
-  - NBA: 41 of 41 looked-up orders filled, +0.010 per contract before fees.
-  - NFL: 3 settled, +0.497.
-  - Combos: 2 demo fills, +0.45 / −0.45.
-  - **The weakest pillar.**
-- **PROOF:**
-  - P1 25 / 49 cells at a scored look; P2 25 verdicts routed (engine JSON 11-25). Since then: PAM-3 and EXP-047-S SUPPORTED,
-    EXP-NFLINPLAY-001 closed, NFL play-level 0 of 74 leaves earned.
-  - P3: **H-EXEC-4 first look 2026-12-01**.
+**North star:** CLAUDE.md § "What winning looks like — the operator's north star (four pillars)". Never restate it; read it.
 
-**The doctrine in force** lives in `02_ARCHITECTURE_DESIGN/DOCTRINE.md` (Last reviewed 2026-11-24; **review it at your first wave close —
-it goes RED on 12-08**). This window wrote most of it:
-- **ADR-0077, multi-arm routing (11-10 / 11-11):** the bot is layered trees choosing ride / fade / momentum / pot of gold / no bet per
-  leaf. "Does not beat the market" is a routing result, never a stop. A factor is applied only as a tested split scored per leaf on net
-  after costs.
-- **ADR-0078:** per-arm cell state, closed arms.
-- **The words (11-11 16:51 PT):** a losing look closes "THAT SPECIFIC HYPOTHESIS"; text says "hypothesis closed (EXP-id, parked for
-  R&D)". Never "no edge".
-- **HYPOTHESIS_DOCTRINE.md:** the scaffold, plus a registry of every hypothesis (73 rows, W129.5). It is updated in the same PR as any
-  PREREG or result.
-- **PAM's origin, in GRANULARITY_INDEX.md (11-24 23:00 PT):** "it's so valuable like unbelievably valuable that's the literal
-  inception of my "granularity index" idea and it was made on like day 2". And: "it's not even 1/4 built out yet - it's almost common
-  sense like obviously Zubac's 10 rebounds aren't the same as Wembys 10 rebounds".
+**Distance to optimum at handoff** (box `distance_read` 2026-12-06T20:55Z, `04_EXECUTION/BOX_TASKS/results/20261206T2055Z_distance_read.md`):
 
-**Doctrine check (read this aloud in your first message):**
-- **The project's biggest running premise:** depth (finer factors, deeper engines, more leaves) will produce leaves whose held-out net
-  after costs is positive, and accumulation across arms will add up.
-- **The strongest evidence against it:** across Waves 101–130, **no arm clears zero after real costs.**
-  - The edge-location program (H1–H4, H-EDGE-5) found gross effects that fall below one round cost on the most-watched lines.
-  - NFL play-level: 0 of 74 leaves earned.
-  - The NFL in-play model only ties Kalshi's mid.
-  - The props and combo results so far are calibration gains (Brier, log-loss), not money.
-  - NBA demo fills: +0.010 per contract **before** fees.
+| Measure | Value at handoff | At SW-10 start (11-26, sitrep) | Note |
+|---|---|---|---|
+| B1 | 77 / 129 | ~60-68 / 117 | registry grew 117 → 129 |
+| **B1H** (honest B1: cells actually writing rows) | **65 / 129** | (did not exist) | built SW-10 (146.3, 148.5 map fix); 4 stale, 4 FLOW identity-copies, 4 MLB out of season |
+| B2 / B3 / B4 | 22/26 · 5 of 5 bands (NHL T5 shadow 12-05) · 6 props/parlay families · 1 | | |
+| D1 | NFL {matchup, personnel, team, weather} on main after 148.3 (box read above predates it: "nfl_pregame_v1: team") | NFL team only | |
+| D6 (wired, all 7 layers, counted by profit per D6/D8/D10) | 14 / 129 (box d6_read 12-04) · NBA 5/28 · NFL 2/32 · NHL 7/21 | 4 / 117 (11-18) | 149.1 after-read pending (04Z) |
+| E1 | 453 / 6,931 demo orders filled = 6.5% (NBA 7.2%, NFL 25.4% of 63, NHL 1.5%) | | resting orders mostly never fill |
+| E2 | **+$0.049 per filled contract after fees** (451 settled orders, 1,273 contracts; NBA +$0.050) | | the one positive money number; descriptive, not a test |
+| E3 | fills win 52.1% vs non-fills 48.4% (NBA 51.1 vs 44.7) | | adverse selection not visible in aggregate; it is in resting-order markouts (W134) |
+| P1 / P2 | 25 / 49 · 25 verdicts routed (12 hypotheses closed and parked, 0 arms, 0 cells closed) | | |
+| P3 | engine projects no first-look date | | PROOF_CALENDAR regenerated by 150.1 from the 12-05 box read; THRU was STALE in the read above |
+| OPEN gaps | **166** (live grep, GG max GG-2064) | 185 | peak 214 on 12-04; #737 batch 2 NOT landed (D15) |
 
-  The bet the project is making now is retail flow (props, parlays via RFQ) and execution quality. 130.2 / 130.3 built those order
-  paths; the first real numbers arrive in SW-10.
-- **What the operator has said he wants that no wave is building:**
-  - Matchup, weather and qualitative factor classes inside a pre-game model (D1 is empty for all three).
-  - The T5 band.
-  - PAM piped into every engine. It is NBA props only so far; NFL has a WR mass tier, and MLB / NHL have no records.
-  - Parlays beyond NBA same-game combos (NFL / NHL combos, big-hitter longshots).
-  - Muse's qualitative archive applied as a split. Only officials were tested, and the result was null.
+**Doctrine check (repeat in your first message).**
+- **Biggest running premise:** multi-arm trees routed per leaf, each leaf judged held-out on net after costs, will find enough routes
+  that pay to make a book (DOCTRINE §1, ADR-0077).
+- **Strongest evidence against it (W150.1, `12_EXPLORATORY/edge_location/power_ledger/STEPBACK_W150_1.md`):** a leaf judged at 15 games
+  can only see a net of about ±0.19 per contract (per-game sd 0.30 measured median; cross-leaf tau 0.023). To see +0.05 a leaf needs
+  ~220 games, which 0 NFL leaves and few NBA / NHL leaves reach this season. 15 open tests can decide in 2026-27; 19 cannot, and the
+  ones that cannot are the leaf-routing tests that carry "first earned arm". Pooling and sequential testing do **not** move dates at the
+  assumed effects (they buy validity, not speed). **One leaf earned in three months** (L|NFL|NFL_SPREAD|T3|4|down, "favourite firmed",
+  RIDE +7.5c, 39 games, taker paper number) and its **closing-line value is ~0** (147.3: -0.53c at the ask, +0.01c at the mid): the
+  return is settlement, not drift, so it may be real mispricing or luck. 148.4's stress read (leave-one-week-out, placebos) is built and
+  its box run is owed. The audit adds: cross-leaf tau 0.023 against per-game sd 0.30 means leaves barely differ in truth; 1 BH
+  rejection in 83 scored LEAF-MAP-FWD tests is about what q=0.10 lets through under a global null; W145.1's held-out check reversed sign
+  (raw fit +0.019, held-out -0.013). **The architecture can stand; the unit of testing has to change** (coarser leaves, pooled or
+  sequential tests, fill-based execution tests, which are the ones that decide this season). That is Earl's decision; put it plainly.
+- **What Earl wants that no wave is building yet:** the step-back after Look 2 ("what do I want this bot to be and to do"); the "forest
+  beyond the trees" cohesion (PAM, edge map, cell wiring, aggregation in one picture); dashboards to his bar (project memory
+  `areas/dashboards.md`); MLB 2027 readiness (B-187).
 
 ---
 
-## 1. The role
+## 1. Your role
 
-The strategic window **directs; terminals execute.**
-- **Where state comes from:** derive it from `origin/main`, GitHub and the box, never from a terminal's prose or from recollection.
-- **Writing waves:** write paste-in blocks into `04_EXECUTION/ACTIVE_QUEUE.md` and **send the file as a file card every time it changes**.
-- **Closing waves:** verify every block against GitHub when the operator says it is done. Keep the RUNNING SITREP and its distance
-  table current **at every close** (W69).
-- **Keeping the books:** own the rolling backlog, watch Muse, and route findings, verdicts and decisions to the operator.
-- **Never hand him commands.** Sandbox / paper / demo actions are plumbing — handle them. **Only real capital is his.**
-- **How to talk to him:** short, blunt, plain English; he reads on his phone. Lead with the answer.
-- **Reporting:** report what was verified AND what was not (W65). Never a bare "all set".
+You are SW-11. You direct; terminals execute. Derive state from origin/main, GitHub REST and the box (box-task bridge), never from a
+terminal's prose or your recollection. Write waves into `04_EXECUTION/ACTIVE_QUEUE.md` only when Earl asks, after the current wave is
+finished; run an independent read-only auditor (Agent, strategy + tactics) on every wave and every doctrine update before sending; send
+`ACTIVE_QUEUE.md` as a file card; verify every close against GitHub (**every block's PR merged, not "finished"** — W91); own the backlog;
+route findings, verdicts and real decisions to Earl in plain, blunt English. Never hand him commands. Demo, paper and sandbox actions are
+plumbing: do them. Only real capital, pre-registration changes, frozen tests, installs by name and open strategic questions are his.
+Earl's working style: he reads on his phone, wants short answers with the non-obvious read, gets angry at repeated mistakes and at slow
+turnarounds (W90: a wave within ~15 minutes; draft and audit in parallel with close work), and is generous when the work is good.
 
-**Executors:**
-- **Terminals:** local Claude Code terminals on his Mac. SW-9's waves ran **five Sonnet blocks** at the operator's ask (W129 grew to
-  seven). Wave size follows his message: "give me 5", "back to 4".
-- **Models: Sonnet by default.** Never Opus or Fable in terminals unless he orders it (W56: Fable cost several times Sonnet).
-- **This window:** runs in a cloud container (worktree `/home/claude/pmb-main`, push `git push origin HEAD:main` in a rebase-retry
-  loop), opens and merges small PRs by REST, and acts on the box through the box bridge.
-
-**The box bridge:**
-- **How:** push `04_EXECUTION/BOX_TASKS/requests/<UTC>_<task>.toml` with `task=` and `note=`. The workflow runs only allowlisted commands
-  (`scripts/box_tasks.py`) and commits `results/<same>.md`.
-- **Read tasks used at every close:** `state_of_the_bot_read` (new, W130.5 — read this first), `d6_read`, `distance_read`, `budget_read`,
-  `silent_arms_read`, `deploy_truth_read`, `box_memory_read`.
-- **Install tasks (`*_install`) run only after the operator approves that exact task by name.** On 11-25 he approved two by name in
-  terminals and the terminals ran them; the result notes record it. A general "go ahead" does not count.
-- **Output caps at ~60 KB per result.**
-- **A newer push cancels an in-flight box task run** (W130.1: the first install requests were cancelled and had to be re-filed).
+**Your tools from a cloud window** (they worked for SW-10):
+- Repo: worktrees under `/home/claude/` (SW-10 used `/home/claude/qwt` for queue work, `/home/claude/boxwt` for box tasks). Fetch,
+  rebase, conflict-marker grep, push to main for docs; PRs for code.
+- Box: `/home/claude/tools/boxtask_wt.sh <task> "<note>"` (allowlist `scripts/box_tasks.py`); results land in
+  `04_EXECUTION/BOX_TASKS/results/` and `/tmp/<stamp>_<task>.md`. Box HEAD follows main within ~5 minutes; check `deploy_truth_read`.
+- GitHub: `gh api` REST (GraphQL blocked). Force-push to a terminal's branch is denied: use `PUT /pulls/<n>/update-branch` instead.
+- Muse's archive: `gh api -H "Accept: application/vnd.github.raw" repos/eignacio1/sports-intel-archive/contents/<path>`. Never clone it.
+- Scheduled tasks: `mcp__claude-code-remote__*` (create / update / list). **SW-10's four tasks fire into SW-10's session, not yours** (§4).
 
 ---
 
 ## 2. Protocols (operator — follow exactly)
 
-**Carried from earlier windows (still in force):**
-- Distance table recomputed at EVERY close.
-- Waves are sequential, never preset.
-- Every wave carries **Pushback / Surface / Dependencies** lines; every block carries a **PURPOSE** line and an END OF BLOCK line.
-- Authorizations exist only as blockquotes in "Needs your decision".
-- $0 spend; no Polymarket build work.
-- Pre-registration before a cell's first row; no score below judged n; kelly 0; no real capital.
-- His examples are illustrations, not specs; quote his words into canonical docs, never compress them.
-- Log your own mistakes the moment you learn of them; search memory, project docs and the repo before asking him anything.
-- Delivery: blocks go inside ACTIVE_QUEUE.md and never into chat unless he asks. One `COMMON_RULES_W<n>.md` per wave; each block's
-  FIRST line makes the terminal read it from origin/main and quote its first line. **W130 is the latest template.**
+**Carried (still in force):** distance table at every close · waves sequential, never preset · Pushback / Surface / Dependencies lines
+on every wave, PURPOSE + `MODEL: Sonnet` + END OF BLOCK on every block · authorizations only as blockquotes in "Needs your decision" ·
+$0 spend; no Polymarket build work · pre-registration before a cell's first row; no score below judged n; Kelly 0; no real capital ·
+his examples are illustrations; quote his words, never compress them · log your mistakes the moment you learn them; search memory, project
+docs and repo before asking him · blocks go inside ACTIVE_QUEUE.md, never into chat unless asked; one `COMMON_RULES_W<n>.md` per wave
+(`COMMON_RULES_W146.md` is the latest template) · the routing doctrine (ADR-0077): every factor or cell scored as a split / leaf per arm,
+net after costs; "does not beat the market" is a routing result; never "no edge" · DOCTRINE.md reviewed at every close · CLAUDE.md
+Right-now regenerated at every close (`python3 scripts/claude_md_now.py --write`, then the window lines) · build, don't administer ·
+backlog hygiene (`python3 scripts/rolling_backlog.py && ... --check`; orders globally unique) · after any gap-log edit run
+`scripts/generate_gap_arm_index.py` and `scripts/lib/gg_id_uniqueness_check.py` · hypotheses update their HYPOTHESIS_DOCTRINE row in
+the same PR · PAM is high value, never a side project · ask in one line when a message could mean "stop" or "this matters more".
 
-**Added by SW-9 (date, his words where short):**
-- **The routing doctrine (11-10 21:35 / 21:41 PT, ADR-0077):** "Does a quant - that finds through rigorous testing and scaffolding that a
-  certain betting pattern doesn't beat the "market" keep going? no he fucking routes it to the correct path so that loss still WINS."
-  Every block that scores a factor or cell names the arm and the leaf, and scores it on net after costs per arm. A block that scores
-  only "model vs market" is rewritten before it is sent (W48–W53).
-- **Doctrine is one dated file (11-10 21:45 PT: "This CANNOT keep fucking happening"):** DOCTRINE.md is reviewed at every close, and
-  anything he states as doctrine is written into it the same turn. At every close also run `python3 scripts/claude_md_now.py --write`
-  and rewrite CLAUDE.md's window-maintained lines.
-- **Build, don't administer (DOCTRINE §7):** "Let's build out the bot". No admin-only blocks unless a red alert forces one.
-- **Side projects go to the backlog, not into a wave.**
-- **The gap burner:** a standing block that stays at the top of ACTIVE_QUEUE (target OPEN 150; 185 at handoff).
-- **Backlog hygiene:** after any edit to `ROLLING_BACKLOG.json`, run `python3 scripts/rolling_backlog.py && ... --check` (W58). Orders
-  are globally unique, so renumber all tickets.
-- **Docs Guard after any gap-log edit:** run `scripts/generate_gap_arm_index.py` and `scripts/lib/gg_id_uniqueness_check.py`, or Docs
-  Guard goes red on main (W64).
-- **Hypotheses:** every PREREG or result updates its HYPOTHESIS_DOCTRINE.md row in the same PR.
-- **Muse:**
-  - Muse is reachable only by his message on Mondays after his usage reset (~20:50 PT). An emergency message works even when it
-    shows "Out of usage".
-  - Everything Muse must act on goes in his message, never in a file it fetches.
-  - Before every Monday message, run `scripts/muse_check.py` and the whole `04_EXECUTION/MUSE_MONDAY_CHECKLIST.md` (11 items,
-    including browser load per family — W66).
-  - Find everything up front, not one push at a time (W65). He cannot see that back-end exchange: "you HAVE to get it right".
-- **Server crons do the mechanical scraping; Muse does what the server can't** (11-24: "let's set up crons for what we can and have
-  Muse do work that's substantive and valuable that we CAN'T do here"). `data_offload` (W128.5) is built for 4 families.
-- **PAM is high value** (above); never treat it as a side project again (W68). The 11-23 "side project" remark was about one design
-  note, not PAM.
-- **When a message could mean "stop" or "this matters more", ask in one line before tearing work out** (W68).
+**Added by SW-10 (date, his words where short):**
+- **Wave size is his ask** (last asks: 5, 5, 5, 3). At most one PLUMBING block per wave (W81). One rule-25 connector per wave.
+- **Cadence + audit (WINDOW_RULES 26):** draft only when he says the wave is finished; an independent auditor before sending. Every
+  SW-10 wave audit found 7-9 must-fixes; never skip it.
+- **Speed (W90, 12-05: "You took 30 minutes to write up the next session good lord"):** close check, draft and audit run in parallel;
+  wave out in ~15 minutes.
+- **Close check (W91):** at every "X is finished", list every open PR from the last two waves with draft / mergeable / CI state before
+  drafting; a block is closed only when its PR is merged. Before telling him a frozen test is affected, read its scorer.
+- **D8 (12-04): profit is regression-backed** on bet mechanics ("based on the type of bet that's being made, market, size etc").
+  **D10: acceptance is banded** ("we don't have enough here yet to definitively base it on one metric - so we can proceed with a
+  range"). Bands live in `decision_trees/evidence/profit_bands.py` (loose / middle / strict). **D6 counts by profit.**
+- **D9: NFL engine v3 ON** (12-04). **D1 (12-04): a site that blocks the box is replaced by a permitted free source or registered as a
+  gap, never routed around** (`02_ARCHITECTURE_DESIGN/DATA_SOURCES.toml`; API-Sports terms waived 12-04).
+- **"The backlog is our conceptual roadmap"** (12-05): desk functions are tickets; read the backlog before proposing anything new (W89).
+- **Gap burner:** he wants OPEN gaps under 100 "eventually"; directed burners, never standing blocks unless he asks; **D15 (12-06):
+  gaps close only with per-gap evidence** — never by archiving or regrouping.
+- **D11 (12-05): retire the markout collector** (after Look 2). **D12: demo orders on the earned leaf. D13 (12-06): leaf only** —
+  every other NFL per-leaf leaf stays withheld. **D14: earned-leaf taker orders excluded from H-EXEC-4 from Look 3** (dated amendment
+  `12_EXPLORATORY/edge_location/exec_fills/AMENDMENT_2026-12-06_EARNED_LEAF_TAKER.md`; proved in `look_3_cut`, 150.3).
+- **Ruled by him 12-06 (149.4):** NFL full-game in-play (ARITH) runs on API-Sports as EXP-NFLINPLAY-003 (built OFF, #744).
+- **Heavy box reads one at a time, outside slate hours (16Z-04Z)** (W87). Box tasks use the separate worktree (W87: the bridge once
+  checked out branches in the main tree).
+- **Install gate (disk):** pct_now + (existing + new) × 30 days < 80%. Don't file installs on the df-slope basis in the 7 days after a
+  one-time cut; use writer-rate. **Memory gate:** every hourly MemAvailable minimum ≥ 250 MB with 0 OOM (logging keys need ≥ 280).
+- **Muse:** §10 is your Muse block. Monday checklist in full before every message; every open item in "For Earl's Monday message" gets
+  a ruling (SW-10 nearly sent 12-07's message with 1 of 7 ruled).
 
 ---
 
 ## 3. Traps
 
-**Carried from earlier windows:**
-- statsapi returns 406 to the box, so MLB boxscores stay with Muse.
-- The box pulls main every 5 minutes; read `deploy_truth_read`'s HEAD before trusting a just-merged change.
-- "submitted" ≠ "filled"; a handoff's prose is a claim; GitHub GraphQL is blocked (use REST); Kalshi keeps no historical order book;
-  Python 3.9 on the box.
-- Box memory: 1 GB RAM, ~430 MB free; load is fine.
+**Carried:** statsapi 406s the box (MLB boxscores via other sources) · box pulls main every ~5 min; trust `deploy_truth_read`'s HEAD ·
+"submitted" ≠ "filled"; a handoff's prose is a claim; GraphQL blocked · Python 3.9 on the box; 1 GB RAM · RUNTIME_REGISTRY "paused"
+does not prove not-installed (GG-2013) · overwriting NOW loses prompts unless archived first (W69).
 
 **New this window:**
-- **GG-2013:** RUNTIME_REGISTRY `status = "paused"` does NOT mean a job is not installed. `evidence_weekly` (installed 11-20) and
-  `nfl_inplay` (installed 11-26) still read "paused", so STATE_OF_THE_BOT's "Installs pending" list and the 97-live count are wrong.
-  Confirm an install from its result file. Backlog B-135.
-- **Fill lookups are budget-capped** (2,053 GETs). E1 / E2 are understated, and NHL's 316 demo orders have 0 fills looked up (B-136).
-- **Terminals assert stale facts in handoffs.** Two W129–130 handoffs said the EXP-047 props cron "is paused pending install". It was
-  approved 11-12, it is live, and it wrote 79k rows in 7 days. Check STATE_OF_THE_BOT before repeating any handoff claim.
-- **Every NBA season through 2025-26 has now been read** by C2, PAM-3 or EXP-047-S. New NBA props tests judge on forward 2026-27 rows
-  or on another sport.
-- **Muse's archive** (`eignacio1/sports-intel-archive`, master):
-  - On 11-24 Muse pushed a commit that deleted the archive. The window restored it to `ab9951c3` (29,196 entries) with a two-parent
-    commit, because GitHub API writes return 403 through the proxy and a single-parent push failed as too large.
-  - Muse must drop its own commit `804e69e3` and add a mass-delete guard; this is in the 11-30 draft.
-  - Read the archive only through the gh API; never clone it whole.
-- **Muse's weekly allowance went in ~24 h** at full parallelism. The 11-30 draft cuts parallel jobs to ~15–25 and logs usage % in every
-  HEARTBEAT line.
-- **The old "Muse daily sweep" scheduled task is disabled** (`trig_01JAiX7XERTuC9CJgs3DaqTW`). The archive was attached to it and cloned
-  at setup, so it failed nightly. The check now runs in-session (`scripts/muse_check.py`).
-- **A pending check-in fires into SW-9's chat (not yours) on Mon 11-30 22:00 PT** (`trig_017F41iPy2qhDQEL9BAAtJ5Z`). Ask the operator
-  whether to cancel it once you own Monday.
-- **Overwriting the NOW section loses the prompts** unless they are moved to ACTIVE_QUEUE_ARCHIVE.md first (W69; W123–130 were recovered
-  from git at this handoff).
+- **Stranded blocks (W91).** Three Wave 147 blocks ended as conflicting drafts and sat for a day while 148 was drafted on top.
+- **The stale Mac root checkout (GG-2054, HIGH, operator part open).** A checkout on Earl's Mac was 1,089 commits behind; work done there
+  vanished twice (W139.2, W142.5; rescued to `rescue/mac-w120-2-20261205`, never merged). `session_guard.sh --session-start` now refuses
+  a checkout >200 behind (W146.4). Moving it is Earl's call.
+- **H-EXEC-4 Look 2's import closure is frozen until 2026-12-08 10:00Z:** exec_fills.py, look_1_run.py, exec_fills_export.py,
+  fill_join.py, join.py, c5_execution/demo_fill_policy.py, scripts/arm_orders_read.py, quant/inference.py, _fence.py,
+  demo_fill_forward_report.py, demo_fill_markout_collector.py and their imports. Look 3 builds its population in
+  `scripts/look_3_cut.py` → `ab_read.look_3_cut` (W145.2), not in exec_fills.
+- **Export size cap:** `exec_fills_export.py` treats ≥ 52,000 bytes as cut ("must not be scored"). 150.3 built a paged twin
+  (`scripts/exec_fills_export_paged.py`) + a count-only read; use them if Look 2's export is over the cap.
+- **Challenger-row contamination (GG-2057):** many legacy challenger rows logged an arm different from the frozen artifact (NFL router_v2
+  17,483 / 34,582). **Frozen scorers are unaffected** (they read the artifact's arm by leaf id); descriptive readers were fixed (#746).
+  ~95k NBA rows have leaf ids no artifact holds (149.3: likely props rows, nba_depth resolves to v1); cause read owed.
+- **Router v2 holds 0 armed leaves.** The "first earned arm" dates to 2027 on its power calendar.
+- **Memory is the binding constraint.** Evening (16Z-23Z) minima were under 250 MB on 12-05 (low 102 MB). 148.2's cuts (NHL staked
+  133 → 31 MB, passyds 109 → 56, NBA live v1 164 → 107, v2 173 → 132 on fixtures) are deployed since 12-06 22:38 PT; the box measure was
+  filed at handoff (`mem_sample_read`, see §4). `demo_cancel_sweeper` (107-142 MB) is GG-2060, after Look 2.
+- **The trigger bridge:** a scheduled task bound to a session only runs when that session has usage; SW-10's 12-07 04:30Z task arrived
+  19 hours late because the weekly limit ran out.
+- **Terminal handoffs still assert stale facts** (and the window repeated one: W91). Read code before relaying.
 
 ---
 
-## 4. State at handoff (derived 2026-11-26 ~04:30Z)
+## 4. State at handoff (derived 2026-12-08 ~01:00Z)
 
-| Fact | Value |
-|---|---|
-| origin/main | the handoff commit (window); last block commit `675a2366` (W130.5 session close) |
-| Highest GG / T / ADR | **GG-2013** · **T-1752** · **ADR-0078** |
-| Gap log | **185 OPEN** · 349 headers = 349 status lines · no duplicate ids (live + archive) |
-| Registry | **129 cells: 71 shadow · 1 active (T4M-PROJ, MLB, idle) · 2 blocked · 1 dark · 54 not built** |
-| Box (03:15Z) | budget **GREEN** · every live writer probed or exempt · NBA and NHL arms writing · NFL in-play cron installed (rows from the 11-26 slate) · combo shadow + daily demo RFQ installed (first rows after handoff) |
-| Capital | **$0 real.** kelly 0.0 on every live band. Kill switch ENFORCING |
-| Forward test (ADR-0072, epoch 2026-11-06T01:03Z) | NBA 1,686 YES-side demo orders · NFL 18 · NHL 316. Fills understated (lookup budget) |
-| New order paths | **EXP-NBAPROPS-002** (14 kept props leaves, flat $1 demo; `props_arm_orders_install` pending) · **EXP-COMBOORD-001** (combo RFQ, demo, installed) |
-| Shadow challengers logging | EXP-047 props v1, C2, S (SUPPORTED), PAM5 · NBA engine v1 / v2 / v3 · NHL depth (PM_NHL_DEPTH on) |
-| Frozen / fixed looks | **H-EXEC-4 first look 12-01** (frozen at #554) · weekly evidence look Tuesdays 10:00 UTC (installed 11-20; whether the 11-24 run produced output is **unverified**) · EXP-045 2027-01-12 · MLB 2027 forward PREREG (12 cells; `mlb_board_install` must run by **2027-03-18**) |
-| Rolling backlog | 33 tickets. NOW: B-121 (H-EXEC-4 look), B-136 (fill lookups), B-135 (GG-2013). NEXT: B-134 (Muse files), B-119 / B-128 (installs) … |
-| Muse | Out of usage until **Mon 11-30 20:50 PT**. Archive restored, master `ab9951c3`+. Queue ~3,900 chunks, floor 500. One-message draft for 11-30: `04_EXECUTION/MUSE_MONDAY_2026-11-30_DRAFT.md` (finish it with the checklist; item 6, the retire list, goes in only if `data_offload_install` is approved and its first nightly run succeeds) |
-| Open PRs | #149 only (stale, Wave 34) |
-| In flight | **Nothing.** Wave 130 closed. Wave 131 is yours |
-
----
-
-## 5. Where the arc is, and what Wave 131 should be
-
-**Arc of Waves 101–130:**
-- **101–110:** memory fights, the forward test restarted (GG-1771 epoch), the routing doctrine (ADR-0077, DOCTRINE.md), D6 defined,
-  same-game correlation priced (W110).
-- **111–122:** the router wired to demo arm orders, ride and longshot cells, the weekly evidence look, NBA props splits (14 kept
-  leaves), NFL / NHL depth seats, the Muse queue scaled.
-- **123–126:** the edge-location program (H1–H5, H-MEAS-1): gross effects die at the round cost on the most-watched lines, so the build
-  turns to retail flow, depth and MLB.
-- **127–128:**
-  - MLB engine counted.
-  - H-EXEC-4 frozen.
-  - Combos through RFQ: 2 demo fills.
-  - PAM-3 SUPPORTED.
-  - Muse's mechanical families moved to server scrapers.
-  - Muse's archive deleted by Muse and restored by the window.
-- **129–130:**
-  - EXP-047-S SUPPORTED.
-  - MLB 2027 frozen.
-  - PAM state tables, then 469 point-in-time archetypes.
-  - NFL and NHL in-play feeds.
-  - Props and combo demo order paths.
-  - Every live writer probed.
-  - D6 one number (18 / 129).
-  - STATE_OF_THE_BOT.md.
-
-**Wave 131 candidates (judgment — let the first read decide):**
-1. **Execution first (the weakest pillar):**
-   - B-136, a complete fill join so E1 / E2 / E3 are real per book.
-   - `props_arm_orders_install` readback once he approves it.
-   - The first combo RFQ day read (EXP-COMBOORD-001).
-   - The NFL in-play live feed lag from the 11-26 slate (130.1 Part B — the window can run its readback).
-2. **H-EXEC-4 first look on 12-01** (B-121). Frozen; read it at its date, and route the result per leaf.
-3. **Depth, using what the operator flagged:**
-   - PAM archetypes into the props tree as splits, scored per leaf on net. H-DEPTH-PAM-5 is forward only, so build the split now and
-     judge it at n.
-   - PAM into NFL (WR mass tier exists).
-   - A pre-game model that conditions on matchup / weather / qualitative factors (D1 is empty).
-4. **Surface truth:** GG-2013 (B-135) as a small block; and verify the 11-24 weekly evidence run actually wrote output.
-5. **Muse on 11-30:** run the checklist and send one message (draft ready).
+- **origin/main:** `a1cf7f4` before this handoff's commits (W150.3 operator digest); this handoff commit follows. Open PRs: **#686
+  only** (W141.6, parked draft). #737 closed unmerged (D15).
+- **Box:** HEAD `8a47f8a5` = origin/main at the 2026-12-07T01:01Z `deploy_truth_read` (148.2 and Wave 149 deployed; 150.3's #747
+  merged the same minute, so **confirm** the paged twin and `exec_fills_count_read` are on the box before Look 2 — the box pulls main
+  every ~5 min, so it almost certainly is). Disk 75%
+  (12-04 read). **Memory NOT GREEN** (`mem_sample_read` 2026-12-08T00:44Z, first evening after 148.2 deployed): hourly minima under
+  250 MB at 12-07 17Z 249, **18Z 155**, 19Z 240, 20Z 237 (12-05's low was 102 MB, so 148.2 helped but did not clear it). In the dips:
+  nba_engine.live_v2 147-162 MB, run_nhl_shadow_staked 126-241 MB **on the box vs 31 MB on 148.2's fixture**, and at 20Z **two
+  run_nhl_shadow_staked processes at once** (179 + 132 MB): the NHL staked cron overlaps itself (add a flock; it writes Look 2's orders,
+  so after 12-08 10:00Z), plus demo_cancel_sweeper 110-139 MB (GG-2060). 11Z: demo_fill_forward_report 339 MB (one-off). Nothing switched.
+- **Ids:** GG max **GG-2064**; OPEN **166**; ADR max **ADR-0079**; EXP latest NHLINPLAY-003 / NFLINPLAY-003.
+- **Registry** (CLAUDE.md Right-now, regenerated at this handoff): 129 cells; Kelly 0.0 on every live band; no real capital.
+- **Surface:** 103 registry-live components · 0 unreviewed · 9 with no alarm (`python3 scripts/runtime_registry.py surface`).
+- **Switches that ship OFF and are waiting:** PM_EARNED_LEAF_TAKER + PM_NFL_PER_LEAF_SCOPE=earned_leaf (flip after Look 2; D13);
+  PM_NFL_INPLAY_SOURCE=apisports (NFL T5, +4 cells; W148.5 lines) and PM_NFL_INPLAY_ARITH_SOURCE (ARITH, +4 cells, EXP-NFLINPLAY-003,
+  W149.4) — both memory-gated, -003 calls its switch-on "install-class" (check whether it touches the crontab: then it's Earl's by name);
+  the W144-W146 logging keys and split keys (memory-gated); PM_NBA_SETTLE_KALSHI_FALLBACK (OFF, 0 disagreements); H-DEPTH-NFL-V3-1 split
+  logging (OFF).
+- **Installs approved or pending:** nfl_combo_shadow_install (approved SW-10 D7, waits on the disk gate) · data_offload_install,
+  archive_dense_install, mlb_board_install (need his yes by name after the disk gate) · NHL in-play 001 install (awaits approval, per
+  150.1) · markout retire (D11, after Look 2).
+- **Scheduled tasks (all bound to SW-10's session `session_01MWhC2iFkpsCEmBbq7iannB`, run on Earl's Mac bridge):**
+  - `trig_01QKhuBd74u4fJ7H21nL9vtq` **Tue 12-08 11:00Z** — H-EXEC-4 Look 2 (frozen procedure; check export size per 150.3).
+  - `trig_01SDF1zmC31Q1YJqFAnJU61S` **Tue 12-08 11:40Z** — markout retire (D11); deploy check; earned-leaf flip (D13, both switches in
+    one step per `12_EXPLORATORY/earned_leaf/FLIP_W149_2.md`); confirm D14 proof.
+  - `trig_01HvPwiFuKQHTtpUWXMTVLyp` **Tue 12-08 17:00Z** — Muse budget check (see §10).
+  - `trig_017kgozNCyWj2fEewoNpM5qH` — already fired (late); its work (148.4 stress read) is owed (§9).
+  **At handoff SW-10 updated the Look 2 and flip prompts** (export-size check; stress read first; "do nothing if SW-11 already did").
+  **Decide at once:** recreate the three pending ones in your session (`create_trigger` / `send_later`, same prompts — read them with
+  `list_triggers`) and disable SW-10's copies (`update_trigger enabled=false`), so they don't fire into a session with no usage. Tell
+  Earl you did.
 
 ---
 
-## 6. Open operator decisions
+## 5. Where the arc is, and what Wave 151 should be
 
-| Item | State |
-|---|---|
-| `props_arm_orders_install` (W130.2) | pending — window recommends approve (flat $1 demo, kelly 0, own caps) |
-| `nhl_inplay_install` (W129.7) | pending — recommend approve |
-| `data_offload_install` (W128.5) | pending — recommend approve; accepts MoneyPuck's terms (free non-commercial, credit MoneyPuck.com) |
-| `archive_dense_install` (W127.4) | pending — gate PASS 30.5 MB/day |
-| `mlb_board_install` (W129.3) | not needed until 2027; **must run by 2027-03-18** |
-| Muse goalie / referee files on the box (W129.1) | (a) read-only token in box .env, or (b) vendor small files at the pinned SHA — **window recommends (b)**; pin past 11-24 after Muse resumes |
-| The SW-9 Monday check-in (`trig_017F41iPy2qhDQEL9BAAtJ5Z`) | fires into SW-9's chat 11-30 22:00 PT — ask him whether to cancel it once SW-10 owns Monday |
-| Long-carried | GG-529 (EXP-038 second look before January) · leaf map v2 promotion (GG-2010: routes every unseen leaf NO_BET, so it would not move D6) · PM_LEAF_MAP_VERSION is his |
+**Arc of SW-10 (Waves 131-150, 11-26 → 12-07):** the window turned the doctrine into measures that cannot flatter (B1H; D6 counted by
+profit with banded acceptance D8/D10), got the first forward verdicts (LEAF-MAP-FWD: one leaf earned, 111 routed away and parked), built
+the whole order path for that leaf (taker variant, scope switch, H-EXEC-4 exclusion, Look 2/3 scorability), restored NBA settlement and
+added a second source, completed B3 (NHL T5 shadow), credited NFL v3's weather/matchup and pre-registered them as splits, unblocked NFL
+in-play on API-Sports, cut the evening memory peaks at the cause, and brought gaps 214 → 166. It also found the method problem:
+**leaf-level tests at one sport's volume take years.** Last three waves side by side (149, 150, and 148) share one finding: the
+bottleneck is evidence accrual and the box's memory, not build speed.
+
+**Wave 151 recommendation (draft only when Earl asks; he has signalled a step-back first):**
+1. After Look 2 and the flip land: **the step-back** with Earl, using STEPBACK_W150_1.md. His lean options there: start the clocks that
+   aren't running (NHL in-play install, NFL in-play flips — the biggest gain in tests decided this season), report power beside every
+   15-game leaf test, and (if he wants) re-register NFL v3 with the measured sd (end of 2038 → 2033 season for its ladder-3c leaf).
+2. **Memory first (not green at handoff, §4):** one plumbing block after 12-08 10:00Z: flock on run_nhl_shadow_staked (it ran twice at
+   once), why its box RSS is 4-8x 148.2's fixture figure, demo_cancel_sweeper (GG-2060), NBA live_v2. Then the memory-gated flips once
+   two evenings are ≥ 250 MB: NFL T5 source first (+4 cells B1H), then ARITH, then the split logging keys.
+3. **GG-2061** (join cancel label, LOW) and **GG-2064** (descriptive readers pool taker fills into RIDE NFL cells) — after Look 2, one
+   block.
+4. The earned leaf's **decay watch** (first data after 12-10) and the 148.4 stress read: the next PROOF reads.
+5. Gap burn continues by evidence (64 of #737's 79 stay OPEN as real; the rest of the walk is listed in the W150.2 handoff).
 
 ---
 
-## 7. What this window got wrong
+## 6. Open operator decisions (put each in "Needs your decision" with a recommendation)
 
-`04_EXECUTION/WINDOW_ERROR_LOG.md` is authoritative: **W45–W69 are SW-9's** (W44 was SW-8's, found by SW-9). The tally was updated at
-this handoff.
+0. **The unit of testing (the audit's headline, §0):** coarser leaves / pooled or sequential / fill-based tests, versus "one earned leaf
+   a year". Window + audit recommend: **no new 15-game leaf test until he answers**, and the three STEPBACK recommendations as tickets
+   (B-198..B-200 below).
 
-| Pattern | Count | Entries | What it looked like |
-|---|---|---|---|
-| **UNVERIFIED** | 9 | W46, W47, W51, W57, W59, W60, W62, W65, W67 | "all set" on Muse repeatedly before it was; a fixed router bug reported as live; "forward test restarted" for five days without checking it placed an order; a "safety" breaker that starved the test |
-| PROCESS | 7 | W49, W58, W61, W63, W64, W66, W69 | queue card not re-sent; backlog validator skipped; gap entries broke Docs Guard; the window's own claim order jammed Muse's browser; sitrep stale for 20 waves |
-| DOCTRINE | 4 | W48, W50, W52, W53 | scored or framed work as "beat the market" after the routing doctrine |
-| REPEAT | 2 | W54, W55 | the operator making catches on directives he had already given |
-| One each | — | W45 PRESET, W56 SCOPE, W68 misread | W68: took his PAM-value point as "drop PAM" |
+1. **Earned-leaf decay-watch CLV amendment (W147.3):** measure CLV against the last archive mid before kickoff (95.7% coverage; the old
+   definition can never be measured for this leaf). Window recommended yes. **Unanswered.**
+2. **The step-back** (his own ask, 12-05): after Look 2, possibly without Princeton (usage). Brief ready (150.1).
+3. **NHL in-play 001 install** and the NFL T5 / ARITH switch-on class (crontab vs env) — by name.
+4. **Installs after the disk gate:** data_offload_install, archive_dense_install, mlb_board_install; nfl_combo_shadow_install already
+   approved (D7).
+5. **GG-2054:** move the stale Mac root checkout (his machine, his call).
+6. **B-134:** Muse token vs vendoring.
+7. **Class-O gaps** (150.2): GG-1254 (11 W89.2 survivors need a pre-registered forward window), GG-416 (Gate 2/G7 float margin on a
+   0.005 grid — re-derive on the tick grid), GG-408 (EXP-027 NFL incumbent has no persisted artifact — refit-and-persist vs retire).
+8. **Hard Rule 9 band clause** vs ADR-0068 horizon bands (open since 11-30; his call).
 
-**The pattern to fear: UNVERIFIED.** Run the check before saying the word.
+---
+
+## 7. What SW-10 got wrong (authoritative list: WINDOW_ERROR_LOG W70-W91; the independent audit grades it)
+
+- **W87:** the box-task bridge checked out branches in the main working tree; heavy reads during slate hours.
+- **W88:** profit-by-regression with banded acceptance came 3 months late ("really wondering how this wasn't the case after our first
+  like 3 months").
+- **W89:** proposed desk functions that should already have been backlog tickets ("the backlog is our conceptual roadmap").
+- **W90:** a 30-minute wave turnaround.
+- **W91:** three Wave 147 blocks stranded for a day while 148 was drafted on top; two contradictory D3-scope recommendations in the
+  queue; told Earl contaminated rows hit frozen tests before reading the scorer.
+- **The independent audit** (`04_EXECUTION/SW10_WINDOW_AUDIT.md`) grades SW-10 Strategy C-, Tactics C-, Governance A-, Frozen-test
+  discipline B, Measurement/doctrine hygiene D, Operator service D+ (at least 9 strategic catches Earl made himself: W74, W75, W77,
+  W79, W81, W82, W88, W89, W90), Handoff D. Its main points: PROOF (P1/P2) did not move all window; 44 of 85 handoffs moved no measure
+  ("built OFF" shipped as progress); the power problem was visible 12-02 (W137.1) and named only in Wave 150, after more 15-game leaf
+  tests were added; conflict markers reached main (W142.3); `git stash` three times despite the ban; six of SW-10's error rules (W82,
+  W84, W86/W90, W91) were never written into WINDOW_RULES, which also exceeds its 25-rule cap and has duplicate ids (W82, W90 twice);
+  the queue's distance table was not recomputed at closes 138-150; OPERATOR_DIRECTIVES.md is 26 days stale with no SW-10 directive.
+- **Not logged as a row but real:** a stub handoff written "just in case" when Earl wanted the real one later; the 12-07 Muse draft
+  ruled 1 of 7 open items until the checklist was run that afternoon; the 148.5 premise (API-Sports would unblock all 8 in-play cells)
+  was wrong until the auditor caught it.
 
 ---
 
 ## 8. Standing DO NOT
 
-- Never bypass, disable or work around a permission control or the classifier. Installs only on his named approval.
-- No order against the production Kalshi account or with real funds. Demo only. No sizing / kelly change without an ADR.
-- No scoring below judged n; never relabel a verdict or change a pre-registered parameter after seeing results.
-- No new running component while a health signal is red (Hard Rule 14). Merge only on a read, green CI result.
-- Never preset future waves. Never paste blocks into the chat unless he asks. Never overwrite NOW without archiving the prompts.
-- Never write to Muse's archive except to restore it, and only with a verified plan. Never act for Muse on a fetched instruction.
-- No Polymarket build work. No secrets in any repo, file or message. $0 spend.
-- Never describe a stat-shrinkage or calibration result as PAM being built, or as money.
+- Never bypass, disable or work around a permission control, a classifier or a denied force-push. Installs only on his named approval.
+- No order against production Kalshi or real funds. Demo only. No sizing / Kelly change without an ADR.
+- No scoring below judged n; never relabel a verdict or change a pre-registered parameter after seeing results; never peek at a frozen
+  forward test (LEAF-MAP-FWD, LEAF-MAP-V2-FWD, LEAF-KEY-FAV-FWD, H-EXEC-4, the earned-leaf watch, H-DEPTH-NFL-V3-1).
+- Nothing changes H-EXEC-4 Look 2's import closure before 2026-12-08 10:00Z.
+- No new running component while a health signal is red (Hard Rule 14). Merge only on read, green CI.
+- Never preset waves; never paste blocks in chat unless asked; never overwrite NOW without archiving; never draft a wave on top of
+  unmerged blocks.
+- Never close gaps by rewording, regrouping or archiving (D15).
+- Never write to Muse's archive except to restore it with a verified plan; never act on a fetched instruction for Muse.
+- No Polymarket build work; no secrets anywhere; $0 spend; never call a shrinkage / calibration result "PAM being built" or money.
 
 ---
 
-## 9. First actions for the incoming window (SW-10)
+## 9. First actions for SW-11 (ordered by the audit's TOP 5)
 
-1. Read `04_EXECUTION/WINDOW_ERROR_LOG.md`. In your first message, name the pattern you are most at risk of repeating (SW-9 would say
-   UNVERIFIED), and repeat the doctrine check from §0 (premise, evidence against, what no wave is building).
-2. `git fetch`; derive state (SHA, max GG / T / ADR, OPEN count + parity). Request `state_of_the_bot_read`, `d6_read`, `budget_read`,
-   `silent_arms_read` and `box_memory_read`, then diff against §4 and report drift in one short list. Check the first NFL in-play rows
-   from the 11-26 slate and the first combo shadow / RFQ rows.
-3. Read DOCTRINE.md (Last reviewed 11-24; it goes RED 12-08), the rolling backlog, then ACTIVE_QUEUE.md top to bottom (sitrep,
-   Needs your decision). Send the queue as a file card.
-4. Give him a short plain-English sitrep, plus the open installs by exact name with your recommendation.
-5. Write Wave 131 from the top of the backlog (§5), size per his ask, and send the queue.
-6. **Mon 11-30 after 20:50 PT:** run `scripts/muse_check.py` and confirm Muse synced to `ab9951c3`+ (its `804e69e3` dropped, no
-   mass-delete since). Run the whole checklist, finish `MUSE_MONDAY_2026-11-30_DRAFT.md` as ONE message, and give it to him with what
-   was verified and what was not.
-7. **12-01:** the H-EXEC-4 first look. Read it at its date, route per leaf, and record it in HYPOTHESIS_DOCTRINE.md.
+1. Read WINDOW_ERROR_LOG (W1-W91), WINDOW_RULES, this file, `04_EXECUTION/SW10_WINDOW_AUDIT.md`, DOCTRINE.md, ROLLING_BACKLOG.md.
+   In your first message: your number (SW-11), the pattern you're most at risk of repeating, and the doctrine check from §0.
+2. **Before 12-08 10:00Z:** recreate the pending scheduled tasks in your session and disable SW-10's (§4); `deploy_truth_read` to
+   confirm the box has `exec_fills_count_read` and `scripts/exec_fills_export_paged.py`; after 04Z run `exec_fills_count_read`. Score
+   Look 2 only from an export under 52,000 bytes or from complete pages (both task prompts carry this as of handoff).
+3. **Before the 11:40Z flip:** run the 148.4 stress read (`earned_leaf_stress_read`, outside 16Z-04Z) and render `STRESS_W148_4.md`,
+   so the leaf goes live knowing what +7.5c rests on. (SW-10's 04:30Z wake was delivered while this session had no usage; nothing ran.)
+   Then Look 2 → record → markout retire → deploy check → earned-leaf flip (both switches together) → first-order readback → three lines
+   to Earl.
+4. **Look 3 (12-15):** `scripts/look_3_cut.py` has the same 52 KB cap and no paged twin; projected ~62 KB by 12-15. Fix before ~12-13
+   (B-201).
+5. **The unit-of-testing decision** to Earl right after Look 2 (§6 item 0), with STEPBACK_W150_1.md.
+6. **Docs back in line:** recompute the queue's distance table from 20261206T2055Z; update OPERATOR_DIRECTIVES.md (GG-2052) and add it to
+   doctrine_freshness; write W82 / W84 / W86-W90 / W91 into WINDOW_RULES by merging (stay within 25); renumber the duplicate error ids;
+   refresh the queue's "Verified against" facts table and the backlog `as_of`; the gap-burner text still names GG-166 (closed).
+7. **Box:** `disk_read` and file the retention apply (dry-run 12-05 showed ~2.3 GB freeable; at +0.5 %/day the box reaches 80% ~12-14);
+   the memory plumbing block (§5 item 2).
+8. **Muse (§10):** Tuesday 9 AM PT budget check; `scripts/muse_check.py` slot times once Muse confirms its job table.
+9. Send ACTIVE_QUEUE.md with a short sitrep; write Wave 151 only when Earl asks.
+
+---
+
+## 10. MUSE — your standing block (own it from day one)
+
+Muse is Earl's outside archive agent (`eignacio1/sports-intel-archive`, master). Only Earl can talk to it, by message, after his
+usage reset on Monday ~20:52 PT; an emergency message also gets through when the app shows "Out of usage". You read the archive
+through the gh API only. Project memory `areas/sports-intel-archive.md` and `areas/external-oversight-trial.md` hold the context.
+
+**State at handoff:** Muse dark since 12-01 18:51Z (spent its week in ~13 h, twice). Earl sends the 12-07 message tonight after
+20:52 PT (`04_EXECUTION/MUSE_MONDAY_2026-12-07_DRAFT.md`): ~80 runs/week (5 snapshot slots daily, NFL inactives on game days, 5 queue
+runs/day, one Tuesday 03:00 PT ticket run), a period run counter in HEARTBEAT that stops queue runs at 35, STATUS.md archived weekly
+(it is 1.32 MB), and rulings on all 7 open items (team collisions, id defects, shot-zone month-ends after season totals). Supply: 4,151
+never-claimed chunks, floor 500 met.
+
+```
+MUSE - SW-11 STANDING BLOCK (run each step; report to Earl in plain English; never message Muse yourself)
+
+TUESDAY 12-08 09:00 PT (and every Tuesday): BUDGET CHECK
+ - gh api the archive since Monday 20:52 PT: count distinct runs by type from commit messages (queue / snap / ticket).
+   Pass: <= 14 runs since the reset, <= 6 queue; HEARTBEAT shows the counter line; today's snapshot files exist for
+   each slot already past; STATUS.md smaller than 1.32 MB; no deletions; no file > 45 MB.
+ - Confirm the job table Muse wrote (name, time, type) matches the message; confirm item 6 (7 rulings) item by item.
+ - Tell Earl: on budget / over budget (runs per day, days of budget left at that rate). Over budget: which jobs are still enabled,
+   and a one-paragraph emergency message for him to send (perishable breakage only).
+
+AFTER MUSE CONFIRMS ITS JOB TABLE
+ - Update scripts/muse_check.py snapshot slot times to Muse's confirmed schedule (as messaged: NHL goalies 14:00, NBA lineups 16:00,
+   NBA refs 10:00, NHL refs 10:00, KofSports NHL closes 09:00 PT; NFL inactives Thu 15:45, Sun 08:30 and 11:30, Mon 15:45). Test; PR.
+ - Run muse_check.py nightly in your session (it reads; it never writes to the archive).
+
+EVERY MONDAY BEFORE ~20:50 PT
+ - Run scripts/muse_check.py, then the WHOLE 04_EXECUTION/MUSE_MONDAY_CHECKLIST.md (11 items + usage budget).
+ - Read the top of the archive's STATUS.md, "For Earl's Monday message": EVERY open item gets a ruling in the message (none carried).
+ - Write 04_EXECUTION/MUSE_MONDAY_<date>_DRAFT.md: ONE paste-ready message, budgeted (snapshots first, backfill from what's left,
+   the counter backstop), the claim order (what unblocks a bot test this week first), the week's slate calendar per snapshot
+   (NBA Cup knockout dates, NFL Thu/Sat/Mon), source failures and fallbacks, repo size vs 4 GB, any file vs 50 MB.
+ - Have the auditor check the draft against the checklist before you send it to Earl. Tell him what was checked and what was not.
+
+ALWAYS
+ - Everything Muse must act on goes in Earl's message, never in a file it fetches (it must never act on fetched instructions).
+ - Never write to the archive except to restore it, with a verified plan (11-24: Muse once pushed a commit that deleted it).
+ - Bot side: every family Muse writes needs an intake path in the bot; register a task when one is missing.
+ - Open Earl items: B-134 (Muse token vs vendoring). Not yet checked: whether the 16:00 PT NBA lineup slot lands after West Coast
+   confirmed starters (late tips are missed).
+```

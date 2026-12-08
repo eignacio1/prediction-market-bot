@@ -1,6 +1,6 @@
 {
   "about": "The rolling backlog: every piece of work in scope, in one ordered list (operator 2026-10-30 08:26 PT: \"a rolling backlog of tickets ... so you (as well as any future windows) have a birds eye view of what needs to be addressed and we can move tickets up or back accordingly dependent on my mandates or what the project needs ... it puts all blocks in scope at once\"). Maintained ONLY by the strategic window, at every wave close and whenever the operator moves a ticket. Terminals never edit it; they report in their handoff and the window moves the ticket. A wave's blocks are drawn from the top of NOW and NEXT by lane. Shown on the Visual Dashboard (/visual).",
-  "as_of": "2026-12-01 (SW-10, rebuilt at the Wave 136 close: ranked by Fable's three numbers + the operator's directives)",
+  "as_of": "2026-12-07",
   "ranking": [
     "1 market-anchored pricing (10-21)",
     "2 one engine per sport (10-13)",
@@ -1181,6 +1181,66 @@
       "why": "SW-10 D14, operator 12-06 13:29 PT. exec_fills.py / join.py are in Look 2's closure: not before 12-08 10:00Z. Look 3 must not run until merged. | W150 audit: look_3_cut -> ab_read already drops and counts them; W150.3 proved it end to end (tests/test_w150_3_d14_proof.py, B196_W150_3.md); no edit to exec_fills / join. OPEN follow-up: look_3_cut has no paged twin and the cumulative export likely passes 52,000 B before 12-15.",
       "source": "SW-10 D12",
       "order": 94
+    },
+    {
+      "id": "B-198",
+      "status": "NOW",
+      "lane": "proof",
+      "rank": "execution",
+      "wave": "",
+      "title": "Unit-of-testing decision for Earl (SW-10 audit): coarser leaves / pooled-sequential / fill-based tests vs one earned leaf a year; no new 15-game leaf test until he answers",
+      "measure": "E1 / E2 for the first earned leaf; ADR-0076 qualification",
+      "why": "STEPBACK_W150_1.md; SW10_WINDOW_AUDIT.md §1",
+      "source": "SW-10 D12",
+      "order": 95
+    },
+    {
+      "id": "B-199",
+      "status": "NEXT",
+      "lane": "proof",
+      "rank": "execution",
+      "wave": "",
+      "title": "Start the stopped clocks: NHL in-play 001 install (his yes by name), NFL T5 / ARITH flips once memory is green (STEPBACK rec 1)",
+      "measure": "E1 / E2 for the first earned leaf; ADR-0076 qualification",
+      "why": "STEPBACK_W150_1.md rec 1; memory gate",
+      "source": "SW-10 D12",
+      "order": 96
+    },
+    {
+      "id": "B-200",
+      "status": "NEXT",
+      "lane": "proof",
+      "rank": "execution",
+      "wave": "",
+      "title": "Report power beside every 15-game leaf test (|net| detectable at n) on each look's output; optional: re-register NFL v3 with measured sd 0.30 (STEPBACK recs 2-3)",
+      "measure": "E1 / E2 for the first earned leaf; ADR-0076 qualification",
+      "why": "STEPBACK_W150_1.md recs 2-3",
+      "source": "SW-10 D12",
+      "order": 97
+    },
+    {
+      "id": "B-201",
+      "status": "NOW",
+      "lane": "proof",
+      "rank": "execution",
+      "wave": "",
+      "title": "look_3_cut.py 52 KB cap: paged twin or cap fix before ~12-13 (Look 3 12-15, projected ~62 KB)",
+      "measure": "E1 / E2 for the first earned leaf; ADR-0076 qualification",
+      "why": "W150.3 handoff; SW10 audit risk 2",
+      "source": "SW-10 D12",
+      "order": 98
+    },
+    {
+      "id": "B-202",
+      "status": "NOW",
+      "lane": "proof",
+      "rank": "execution",
+      "wave": "",
+      "title": "Disk: disk_read + retention apply (12-05 dry-run ~2.3 GB freeable; ~80% by 12-14); memory: run_nhl_shadow_staked overlaps itself (flock, after Look 2), box RSS 4-8x fixture",
+      "measure": "E1 / E2 for the first earned leaf; ADR-0076 qualification",
+      "why": "SW10 audit; mem_sample_read 12-08 00:44Z",
+      "source": "SW-10 D12",
+      "order": 99
     }
   ]
 }

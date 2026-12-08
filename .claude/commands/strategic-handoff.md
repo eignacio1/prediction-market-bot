@@ -58,6 +58,11 @@ A window hands off only after its last wave is **verified**, never when the wave
    after the expansion directive). Fix each in place; note it in the DECISION_LOG entry.
 5b. **Tension-register review** (ADR-0075): read `02_ARCHITECTURE_DESIGN/TENSIONS/{nfl,nba}.toml` (rules in `TENSIONS/README.md`). Add tensions this wave exposed, mark relieved ones with evidence, flag any relief deferred across two waves. A tension that needs an ADR-0075 definition changed goes to the operator.
 6. **DECISION_LOG** entry for the handoff; docs-only commit; push to main.
+6b. **Audit the window and the handoff (operator 2026-12-07: "translate the conceptual premise of the wave auditor to do a
+   comprehensive audit of your strategic window, set up the handoff for the next window (audit that)").** Run an independent
+   read-only auditor over the whole window (strategy, tactics, operator service, open risks, grades) and save it as
+   `04_EXECUTION/SW<n>_WINDOW_AUDIT.md`; then a second auditor over the carry-forward and paste-in; apply its must-fixes. The
+   carry-forward carries a dedicated **Muse block** (§10) for the incoming window. Give Earl a plain-English review in the chat.
 7. **Deliver, in the chat, without being asked:** `SendUserFile` with the carry-forward, the paste-in and
    `ACTIVE_QUEUE.md` (three file cards), then the paste-in text inside a code fence in the reply so he can copy it
    directly. One-paragraph sitrep. No commands for him to run.
