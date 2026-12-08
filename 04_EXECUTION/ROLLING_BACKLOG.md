@@ -31,13 +31,6 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** Operator 11-24 21:59 PT: "let's set up crons for what we can and have Muse do work that's substantive and valuable that we CAN'T do here."
 - **source:** W128.5 handoff
 
-### B-014 · PAM into the engines (NBA first): archetypes as engine inputs, tested held-out
-
-- order 40 · lane: engine · rank: 6 · wave: 151
-- **measure:** PAM factors applied in an engine
-- **why:** PAM pays only through an engine; its standalone tests were null (89.5). | W151.5: PAM inside the NBA engine (new file over v4), scored on 2025-26
-- **source:** operator 10-14 (PAM piped into the engines)
-
 ### B-148 · NBA props layer 2: the 12 prop cells now at layer 1 stop at market state; credit logged prop prices or log them (needs props_arm_orders_install after GREEN)
 
 - order 1 · lane: proof · rank: depth · wave: 147
@@ -57,13 +50,6 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - order 3 · lane: proof · rank: proof · wave: 147
 - **measure:** CLV (desk function)
 - **why:** desk check W89 / W146 audit
-- **source:** W146
-
-### B-191 · Research throughput as a standing measure: judged tests per week per sport and the PROOF_CALENDAR dates, in the distance table
-
-- order 4 · lane: proof · rank: proof · wave: 151
-- **measure:** throughput (desk function)
-- **why:** desk check W89 / W146 audit | W151.3: throughput + decision dates standing in distance_read
 - **source:** W146
 
 ### B-193 · Props layer 6: size_for logged on prop order rows (sizing unchanged, flat demo stake, Kelly 0) so the 12 prop cells can reach D6 wired
@@ -87,25 +73,11 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** STEPBACK_W150_1.md; SW10_WINDOW_AUDIT.md §1
 - **source:** SW-10 D12
 
-### B-200 · Report power beside every 15-game leaf test (|net| detectable at n) on each look's output; optional: re-register NFL v3 with measured sd 0.30 (STEPBACK recs 2-3)
-
-- order 97 · lane: proof · rank: execution · wave: 151
-- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
-- **why:** STEPBACK_W150_1.md recs 2-3 | W151.3: power note beside every committed look
-- **source:** SW-10 D12
-
-### B-201 · look_3_cut.py 52 KB cap: paged twin or cap fix before ~12-13 (Look 3 12-15, projected ~62 KB)
-
-- order 98 · lane: proof · rank: execution · wave: 151
-- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
-- **why:** W150.3 handoff; SW10 audit risk 2 | W151.2 builds the paged cut + count read
-- **source:** SW-10 D12
-
 ### B-202 · Disk: disk_read + retention apply (12-05 dry-run ~2.3 GB freeable; ~80% by 12-14); memory: run_nhl_shadow_staked overlaps itself (flock, after Look 2), box RSS 4-8x fixture
 
-- order 99 · lane: proof · rank: execution · wave: 151
+- order 99 · lane: proof · rank: execution · wave: 152
 - **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
-- **why:** SW10 audit; mem_sample_read 12-08 00:44Z | SW-11 12-08: disk half superseded (68.1%, retention cron live, disk_retention_readback 20261208T010207Z); memory half: W151.1 (read paths) + window overlap fix after Look 2
+- **why:** SW10 audit; mem_sample_read 12-08 00:44Z | SW-11 12-08: disk half superseded (68.1%, retention cron live, disk_retention_readback 20261208T010207Z); memory half: W151.1 (read paths) + window overlap fix after Look 2 | W151.1 #755 (held): NHL 331->194 MB fixture; pandas floor ~73 MB. W152.1: pandas off both hot paths
 - **source:** SW-10 D12
 
 ## NEXT — drawn into the next wave or two
@@ -269,6 +241,13 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **measure:** sweep runs / week
 - **why:** Done: the window checks Muse in-session and by scheduled checks (11-30); old sweep trigger retired.
 - **source:** SW-9 Fable review 2026-11-16
+
+### B-014 · ~~PAM into the engines (NBA first): archetypes as engine inputs, tested held-out~~
+
+- order 40 · lane: engine · rank: 6 · wave: 151
+- **measure:** PAM factors applied in an engine
+- **why:** PAM pays only through an engine; its standalone tests were null (89.5). | W151.5: PAM inside the NBA engine (new file over v4), scored on 2025-26 | DONE W151.5 #754 merged: PAM in engine (built OFF) changes nothing at n 397; EXP-NBAPAMENG-001 closed, parked for R&D
+- **source:** operator 10-14 (PAM piped into the engines)
 
 ### B-129 · ~~NFL in-play: a free live game-state feed for the T4NFL cells, replayed on recorded games, shadow behind PM_NFL_INPLAY, install built~~
 
@@ -690,6 +669,13 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** W145.5 / GG-2054
 - **source:** W146
 
+### B-191 · ~~Research throughput as a standing measure: judged tests per week per sport and the PROOF_CALENDAR dates, in the distance table~~
+
+- order 4 · lane: proof · rank: proof · wave: 151
+- **measure:** throughput (desk function)
+- **why:** desk check W89 / W146 audit | W151.3: throughput + decision dates standing in distance_read | DONE W151.3 #751 merged: POWER + newest-read THRU standing in distance_read (13 of 34 open tests decide this season)
+- **source:** W146
+
 ### B-192 · ~~Challenger leaf key with the move on the favoured side (v1 mixes 'favourite firmed' and 'weakened' in one leaf); pre-registered, every map's key named~~
 
 - order 14 · lane: depth · rank: depth · wave: 146
@@ -709,4 +695,18 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - order 94 · lane: proof · rank: execution
 - **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
 - **why:** SW-10 D14, operator 12-06 13:29 PT. exec_fills.py / join.py are in Look 2's closure: not before 12-08 10:00Z. Look 3 must not run until merged. | W150 audit: look_3_cut -> ab_read already drops and counts them; W150.3 proved it end to end (tests/test_w150_3_d14_proof.py, B196_W150_3.md); no edit to exec_fills / join. OPEN follow-up: look_3_cut has no paged twin and the cumulative export likely passes 52,000 B before 12-15.
+- **source:** SW-10 D12
+
+### B-200 · ~~Report power beside every 15-game leaf test (|net| detectable at n) on each look's output; optional: re-register NFL v3 with measured sd 0.30 (STEPBACK recs 2-3)~~
+
+- order 97 · lane: proof · rank: execution · wave: 151
+- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
+- **why:** STEPBACK_W150_1.md recs 2-3 | W151.3: power note beside every committed look | DONE W151.3 #751 merged: power notes on 6 look files / 648 entries
+- **source:** SW-10 D12
+
+### B-201 · ~~look_3_cut.py 52 KB cap: paged twin or cap fix before ~12-13 (Look 3 12-15, projected ~62 KB)~~
+
+- order 98 · lane: proof · rank: execution · wave: 151
+- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
+- **why:** W150.3 handoff; SW10 audit risk 2 | W151.2 builds the paged cut + count read | DONE W151.2 #753 merged: look_3_cut paged twin p1-p4 + count read; TO RUN look_3_count_read after 12-13
 - **source:** SW-10 D12

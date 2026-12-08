@@ -31,18 +31,20 @@ Generated 2026-12-08 by `scripts/claude_md_now.py --write` from the code at that
 - Open governance gaps: 166 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
-**Window-maintained (as of 2026-12-07 17:00 PT, SW-10 handoff to SW-11; RED in the session scan after 7 days):**
+**Window-maintained (as of 2026-12-08 05:30Z, SW-11 Wave 151 close; RED in the session scan after 7 days):**
 - **In season:** NFL, NBA, NHL — game families as SHADOW arms logging every forecast, plus the ADR-0072 demo forward test with arm
   orders from the router (flat demo stakes, real fills, `kelly_fraction` 0). NBA player props log as 12 shadow cells. **MLB is idle**
-  until the 2027 season; its 2026 rows are the look-back corpus.
-- **Last wave closed:** 150 (2026-12-07, SW-10's last). SW-11 writes Wave 151 when Earl asks (step-back first:
-  `12_EXPLORATORY/edge_location/power_ledger/STEPBACK_W150_1.md` — leaf tests need ~220 games to see +0.05; pooling / sequential buy
-  validity, not speed). One earned leaf L|NFL|NFL_SPREAD|T3|4|down (CLV ~0: settlement, not drift). Tue 12-08: H-EXEC-4 Look 2 due 10:00Z (closure frozen until then; the task fires
-  11:00Z), then the earned-leaf flip (D13 leaf only, taker; D14 taker orders out of H-EXEC-4 from Look 3). Memory NOT green (12-07 18Z 155 MB;
-  NHL staked runs twice at once). Gaps 166 (close only with evidence, D15). Handoff: `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md`.
+  until the 2027 season; its 2026 priced rows are postseason only (25 games).
+- **Last wave closed:** 151 (2026-12-08, SW-11): 151.2-151.5 merged; 151.1 (#755, NHL runner peak 331 -> 194 MB on a box-sized fixture)
+  green and held for the window to merge after Look 2. Wave 152 out (memory round 2, earned-leaf replication on unseen seasons, Muse NHL xG
+  and NFL connectors). POWER (distance_read 12-08 05:09Z): 13 of 34 open tests can decide this season. One earned leaf
+  L|NFL|NFL_SPREAD|T3|4|down: +7.5c on 39 games, its own pre-freeze rows +3.2c on 68 (STRESS_W148_4.md); generic favourite-riding is
+  closed (H-EDGE-5, H-ROUTER-3), so the open question is the "favourite firming" condition. Tue 12-08: Look 2 10:10Z (export 31 KB, fits),
+  earned-leaf flip 10:50Z (D13 leaf only, taker). Memory NOT green. Disk 68%. Gaps 166 (close only with evidence, D15).
+  Unit-of-testing decision (B-198) is Earl's, right after Look 2. Handoff: `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md`.
 - **Muse** (outside archive agent): reachable by Earl's message on Mondays only; the window watches it with `scripts/muse_check.py`
   (nightly in the window session) and `04_EXECUTION/MUSE_MONDAY_CHECKLIST.md` before every Monday message (W65, W66).
-  Earl's 12-07 message (to be sent after 20:52 PT) cuts it to ~80 runs/week and rules 7 open items (`04_EXECUTION/MUSE_MONDAY_2026-12-07_DRAFT.md`);
+  Earl's 12-07 message took effect 12-08 05:00Z: 16 jobs, 83 runs/week, daily caps, STATUS.md 1.32 MB -> 0.33 MB; rulings run Tue 03:00 PT (`04_EXECUTION/MUSE_MONDAY_2026-12-07_DRAFT.md`);
   SW-11's Muse block is carry-forward §10.
 
 ---

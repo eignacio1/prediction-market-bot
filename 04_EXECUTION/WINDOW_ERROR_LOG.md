@@ -508,3 +508,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ### W95 — 2026-12-07 · SW-11 · Sent Wave 151 with two queue sections the handoff told me to fix still stale [STALE-DOCS]
 **What:** carry-forward §9 item 6 said to refresh the queue's "Verified against" table (11-26, SW-9 facts) and the gap-burner text (it told terminals to start with GG-166, closed). I prioritised the wave and the Muse message and shipped the queue without either. SW-10's review caught it (operator relayed 12-07 20:11 PT). Fixed 12-08 04:20Z from live reads.
 **Rule:** before sending the queue, grep it for every dated fact block and GG id it cites and re-derive them; a handoff's "docs back in line" list is done before the first wave, not after.
+
+### W96 — 2026-12-07 · SW-11 · Endorsed "the earned leaf is the favourite-longshot bias" and proposed a pooled favourite test without searching the repo [UNVERIFIED]
+**What:** after the stress read I called the leaf a sell-the-underdog trade and, on SW-10's relayed read, proposed pooling "favourite >= 80c, ride at taker" across NFL cells for B-198. The repo had already closed that: H-EDGE-5 NOT SUPPORTED (11-24), H-ROUTER-3 "ride every favourite" -2.6c/row (11-17). The leaf's distinguishing condition is the favourite firming. Caught 70 minutes later while drafting Wave 152, corrected to Earl the same turn.
+**Rule:** before naming a mechanism or proposing a test, grep HYPOTHESIS_DOCTRINE for it; a relayed read (another window's, an auditor's) is a claim like any other.
