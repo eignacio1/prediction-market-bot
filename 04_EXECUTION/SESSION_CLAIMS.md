@@ -1678,3 +1678,4 @@
 | 2026-12-08T05:05:41Z | W151.3 | CLOSED — W151.3: POWER row (earliest decision + detectable |net|) in distance_read, newest-read THRU, power notes on 6 look files; PR 751 green. (commit `016708c`) |
 | 2026-12-08T05:05:51Z | W151.3 | CLOSED — merge confirmed, HEAD (65b5c8c) is ancestor of origin/main — POWER row, newest-read THRU, look power notes; PR 751 merged |
 | 2026-12-08T05:25:42Z | W152.3 | W152.3 NHL xG split; PURPOSE: D5b NHL factor class applied (xG tested split) + Muse registry rows |
+| 2026-12-08T05:35:26Z | TBD | W152.2 earned-leaf replication on 2025 NFL spreads; PURPOSE: P2/P3 measure = replication n, net, detectable |net| of the v1 rule on independent games |
