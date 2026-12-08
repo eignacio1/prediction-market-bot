@@ -1667,3 +1667,4 @@
 | 2026-12-08T00:24:40Z | W150.2 | CLOSED — W150.2: OPEN gaps 173 -> 165 at close (166 after W150.3 registered GG-2064). 8 closed with evidence from #737's 79; 64 stay OPEN; context stop reached with the rest of the walk listed below. (commit `3d6ef7c`) |
 | 2026-12-08T00:24:52Z | W150.2 | CLOSED — merge confirmed, HEAD (66ab67f) is ancestor of origin/main — gap evidence closures 173 -> 165 |
 | 2026-12-08T00:25:22Z | W150.1 | CLOSED — merge confirmed, HEAD (acd01c4) is ancestor of origin/main — step-back table + three designs (STEPBACK_W150_1.md); PROOF_CALENDAR regenerated |
+| 2026-12-08T01:33:56Z | B-198,B-200 | W151.3 PROOF P3: standing power/earliest-decision in distance table + look power notes. PURPOSE: P3 measure moves |
