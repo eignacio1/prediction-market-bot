@@ -1,0 +1,2 @@
+task = "arm_funnel_read"
+note = "SW-11: forward fills stalled after 12-03; where does the funnel stop?"
