@@ -1,0 +1,17 @@
+{
+ "files": {
+  "NHL_GAME_TOTAL_T1.jsonl": "d26a37babd6ac7054c2a8c195b46ededbab285b8bae7211d77cc3bf1b44e4ecf",
+  "NHL_GAME_TOTAL_T2.jsonl": "769a56b386f63415fd16f023140b73dd70a7d97137b4e7dfa28ecfa37364bfe9",
+  "NHL_GAME_TOTAL_T3.jsonl": "107da38ef58328ea77227920ef2e64b9b220da2d520e3ecb9ada0db21218bf56",
+  "NHL_MONEYLINE_T1.jsonl": "a8042ae90cdaa2a2ad5410b4eb60b5ca971b262f57d87ddbb730e8f47549d443",
+  "NHL_MONEYLINE_T2.jsonl": "6709abd313bee0a1af307d36479f81b87041be48cf9f41dac2bd7a589e0cff94",
+  "NHL_MONEYLINE_T3.jsonl": "d67a56c1a4066084144b25405a6d70d376492e0172b869f6c2cca6577c5b9391",
+  "NHL_PUCK_LINE_T1.jsonl": "3c3cc2eab29ab7a2bf1991f8f6fc8b1c95010745811b634f0cd900c65e5832b9",
+  "NHL_PUCK_LINE_T2.jsonl": "cc96f0fd58faa6efc20c78f1b957044fa7abc79dab0e7a4e82e8fc4d71579129",
+  "NHL_PUCK_LINE_T3.jsonl": "e869c63f39ab4c0e7f3b4bd28acf6e3c6d9a99e56cc5458de60ebc533717db7c",
+  "run_log.jsonl": "d8787655ba5b863499a9066be4864e5d2de32573a79b36835c60ddef161b4710"
+ },
+ "note": "recorded under origin/main code 47a3a82 (before W151.1), fixture kind=small",
+ "on_row_n": 80,
+ "on_row_sha": "7fdfe351731f0ca2fbc7cc56fcb2db0b20d4610fd4e7ef39be049d6ae283527f"
+}
