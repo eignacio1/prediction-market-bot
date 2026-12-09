@@ -201,7 +201,7 @@ def main(argv=None) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     sp = out / STATE
-    state = json.loads(sp.read_text()) if sp.exists() else {}
+    state = json.loads(sp.read_text()) if sp.exists() else {}  # ledger-read-ok: the day-cap state file, one small JSON object, not a ledger
     room = day_budget(state, now)
     seen: dict = {}
     if a.combos:

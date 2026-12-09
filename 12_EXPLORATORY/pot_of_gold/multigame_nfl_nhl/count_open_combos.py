@@ -9,6 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "12_EXPLORATORY"))
+from _fence import safe_out  # noqa: E402
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 _MON = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 _SUF = re.compile(r"^(\d\d)([A-Z]{3})(\d\d)([A-Z0-9]+)$")
@@ -124,7 +126,7 @@ def main():
     txt = json.dumps(out, indent=1)
     print(txt)
     if a.out:
-        Path(a.out).write_text(txt + "\n")
+        safe_out(Path(a.out)).write_text(txt + "\n")  # every write goes through the fence
 
 
 if __name__ == "__main__":
