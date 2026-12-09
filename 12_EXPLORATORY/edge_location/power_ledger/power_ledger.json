@@ -453,5 +453,1051 @@
    "H-EXEC-2 FADE crossing the spread"
   ],
   "source": "power_ledger.json; before = rows already carrying an ISO judgeable date in doctrine Part II (EXP-044, EXP-045)"
+ },
+ "forward": {
+  "asof": "2026-12-09",
+  "counts_asof": null,
+  "counts_source": "none: stored values only; TO RUN forward_counts_read",
+  "season_end": {
+   "NFL": "2027-01-10",
+   "NBA": "2027-04-12",
+   "NHL": "2027-04-17"
+  },
+  "before": {
+   "asof": "2026-12-06",
+   "decides": 15,
+   "total": 34
+  },
+  "after": {
+   "asof": "2026-12-09",
+   "decides": 17,
+   "total": 42
+  },
+  "rows": [
+   {
+    "id": "H-EXEC-4 named lead (2-6 h, all arms)",
+    "unit": "fills (game-clustered, design factor 2 assumed)",
+    "judged_n": 310,
+    "n_now": 97,
+    "n_src": "LOOK_1.md: 97 fills / 26 games at look 1 (12-03)",
+    "rate_src": "LOOK_1.md: 97 lead fills in 13 days",
+    "pool": "H-EXEC-4 pooled fills (its own pooled arm)",
+    "sd": 0.5,
+    "delta": 0.1,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "rates": {
+     "NBA": 52.23
+    },
+    "basis": "computed",
+    "reach_date": "2027-01-01",
+    "units_by_season_end": 1067,
+    "decides_this_season": true,
+    "power_at_season_end": 1.0
+   },
+   {
+    "id": "H-EXEC-4 arm x family cell (best-filled)",
+    "unit": "fills",
+    "judged_n": 1238,
+    "n_now": 113,
+    "n_src": "look_1_obf.json counts, MOMENTUM KXNBASPREAD (judged cells only: a lower bound)",
+    "rate_src": "same 13 days",
+    "pool": "H-EXEC-4 pooled fills (its own pooled arm)",
+    "sd": 0.5,
+    "delta": 0.05,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "rates": {
+     "NBA": 60.85
+    },
+    "basis": "computed",
+    "reach_date": "2027-04-12",
+    "units_by_season_end": 1243,
+    "decides_this_season": true,
+    "power_at_season_end": 0.97
+   },
+   {
+    "id": "H-EXEC-4 all fills pooled",
+    "unit": "fills",
+    "judged_n": 3436,
+    "n_now": 294,
+    "n_src": "LOOK_1.md: 294 fills / 70 games",
+    "rate_src": "LOOK_1.md: 296 in 13 days",
+    "pool": "H-EXEC-4 pooled fills (its own pooled arm)",
+    "sd": 0.5,
+    "delta": 0.03,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "rates": {
+     "NBA": 158.31
+    },
+    "basis": "computed",
+    "reach_date": null,
+    "units_by_season_end": 3234,
+    "decides_this_season": false,
+    "power_at_season_end": 0.961
+   },
+   {
+    "id": "H-EXEC-2 FADE crossing the spread",
+    "unit": "games (settlement)",
+    "judged_n": 3128,
+    "n_now": 20,
+    "n_src": "doctrine H-EXEC-2 (11-18)",
+    "rate_src": "power_ledger.json (/wk, as of 11-23)",
+    "pool": "H-EXEC-4 pooled fills (its own pooled arm)",
+    "sd": 0.4948,
+    "delta": 0.022,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "rates": {
+     "NBA": 8.24
+    },
+    "basis": "computed",
+    "reach_date": null,
+    "units_by_season_end": 185,
+    "decides_this_season": false,
+    "power_at_season_end": 0.149
+   },
+   {
+    "id": "EXP-W119.3 FADE one tick inside",
+    "unit": "resolved orders",
+    "judged_n": 100,
+    "n_now": 17,
+    "n_src": "power_ledger.json (as of 11-23)",
+    "rate_src": "power_ledger.json",
+    "pool": "H-EXEC-4 pooled fills (its own pooled arm)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "rates": {
+     "NBA": 7.0
+    },
+    "basis": "computed",
+    "reach_date": "2027-02-14",
+    "units_by_season_end": 157,
+    "decides_this_season": true,
+    "power_at_season_end": null
+   },
+   {
+    "id": "H-EXEC-5 placement rule (fill rate)",
+    "unit": "orders per arm",
+    "judged_n": 2108,
+    "n_now": 0,
+    "n_src": "challenger OFF; switches on only after Look 2 is recorded and the operator approves",
+    "rate_src": "no clock until switched on",
+    "pool": "H-EXEC-4 pooled fills (its own pooled arm)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "basis": "stored (leaf-level or no clock: STEPBACK_W150_1 reach table)",
+    "reach_date": null,
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "LEAF-MAP-V2-FWD (442 leaf-arm tests)",
+    "unit": "forward games per leaf-arm",
+    "judged_n": 15,
+    "n_now": 0,
+    "n_src": "box read 12-05 17:34Z: 0 of 442 at n, max 4 games in any leaf",
+    "rate_src": "leaf-level, see reach below",
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)",
+    "sd": 0.2984197709943682,
+    "delta": 0.05,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "basis": "stored (leaf-level or no clock: STEPBACK_W150_1 reach table)",
+    "reach_date": null,
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "LEAF-KEY-FAV-FWD",
+    "unit": "position-games per (leaf, arm)",
+    "judged_n": 15,
+    "n_now": 0,
+    "n_src": "forward start 2026-12-05; not read",
+    "rate_src": "leaf-level; the favoured-side key splits each v1 leaf, so per-leaf rate is at most the v1 leaf rate",
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)",
+    "sd": 0.2984197709943682,
+    "delta": 0.05,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "basis": "stored (leaf-level or no clock: STEPBACK_W150_1 reach table)",
+    "reach_date": null,
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "LEAF-MAP-FWD (113 leaves + 3 leads)",
+    "unit": "forward games per leaf",
+    "judged_n": 15,
+    "n_now": 107,
+    "n_src": "registry: 107 of 113 leaves at n; 83 looks recorded, 29 pending",
+    "rate_src": "scored once, never re-scored (PREREG)",
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "basis": "stored (leaf-level or no clock: STEPBACK_W150_1 reach table)",
+    "reach_date": "2026-12-06",
+    "units_by_season_end": null,
+    "decides_this_season": true,
+    "power_at_season_end": null
+   },
+   {
+    "id": "H-DEPTH-NFL-V3-1 tercile leaf (ladder 5c)",
+    "unit": "games per leaf",
+    "judged_n": 387,
+    "n_now": 25,
+    "n_src": "PREREG s6: ~25 games per tercile leaf in 2026",
+    "rate_src": "PREREG s6: ~91 games per leaf per season",
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)",
+    "sd": 0.3956,
+    "delta": 0.05,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "basis": "stored (leaf-level or no clock: STEPBACK_W150_1 reach table)",
+    "reach_date": "end of the 2030 season (Jan 2031)",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "H-DEPTH-NFL-V3-1 tercile leaf (side 5c)",
+    "unit": "games per leaf",
+    "judged_n": 619,
+    "n_now": 25,
+    "n_src": "PREREG s6: ~25 games per tercile leaf in 2026",
+    "rate_src": "PREREG s6: ~91 games per leaf per season",
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)",
+    "sd": 0.5,
+    "delta": 0.05,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "basis": "stored (leaf-level or no clock: STEPBACK_W150_1 reach table)",
+    "reach_date": "end of the 2033 season (Jan 2034)",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "H-DEPTH-NFL-V3-1 tercile leaf (ladder 3c)",
+    "unit": "games per leaf",
+    "judged_n": 1074,
+    "n_now": 25,
+    "n_src": "PREREG s6: ~25 games per tercile leaf in 2026",
+    "rate_src": "PREREG s6: ~91 games per leaf per season",
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)",
+    "sd": 0.3956,
+    "delta": 0.03,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "basis": "stored (leaf-level or no clock: STEPBACK_W150_1 reach table)",
+    "reach_date": "end of the 2038 season (Jan 2039)",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "H-DEPTH-NFL-V3-1 tercile leaf (side 3c)",
+    "unit": "games per leaf",
+    "judged_n": 1718,
+    "n_now": 25,
+    "n_src": "PREREG s6: ~25 games per tercile leaf in 2026",
+    "rate_src": "PREREG s6: ~91 games per leaf per season",
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)",
+    "sd": 0.5,
+    "delta": 0.03,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "basis": "stored (leaf-level or no clock: STEPBACK_W150_1 reach table)",
+    "reach_date": "end of the 2045 season (Jan 2046)",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "Earned leaf qualification (taker, filled games)",
+    "unit": "games with a filled leaf order",
+    "judged_n": 40,
+    "n_now": 0,
+    "n_src": "no order placed yet; taker earliest 12-08 10:00Z",
+    "rate_src": "earned_leaf_read 12-05: 13.0 qualifying games a week (upper bound: needs every one filled)",
+    "pool": "H-EXEC-4 pooled fills (its own pooled arm)",
+    "sd": 0.1126,
+    "delta": 0.0448,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "rates": {
+     "NFL": 13.0
+    },
+    "basis": "computed",
+    "reach_date": "2026-12-28",
+    "units_by_season_end": 65,
+    "decides_this_season": true,
+    "power_at_season_end": 0.941
+   },
+   {
+    "id": "Earned leaf decay watch (ZERO / LOWER_BOUND)",
+    "unit": "post-look games, weekly increments >= 5",
+    "judged_n": 0,
+    "n_now": 0,
+    "n_src": "0 post-look games at 12-05",
+    "rate_src": "PREREG: ~10 a week",
+    "pool": "H-EXEC-4 pooled fills (its own pooled arm)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "basis": "stored (leaf-level or no clock: STEPBACK_W150_1 reach table)",
+    "reach_date": "weekly from 12-10 (no verdict date)",
+    "units_by_season_end": 50,
+    "decides_this_season": true,
+    "power_at_season_end": null
+   },
+   {
+    "id": "EXP-NFLINPLAY-002 (T5, Q4 scoreboard) / -003 (Q1-Q4)",
+    "unit": "games per cell (>= 300 priceable rows per cell also)",
+    "judged_n": 40,
+    "n_now": 0,
+    "n_src": "CODE-READY, NO ROWS; first live Sunday 12-06 reads the timer",
+    "rate_src": "box proof_calendar_read 12-05: NFL settled games, trailing 14 d / 2",
+    "pool": "in-play pool per sport (none registered)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "rates": {
+     "NFL": 14.5
+    },
+    "basis": "computed",
+    "reach_date": "2026-12-26",
+    "units_by_season_end": 72,
+    "decides_this_season": true,
+    "power_at_season_end": null
+   },
+   {
+    "id": "EXP-NHLINPLAY-001 / -002 / -003 (ARITH / final 5 min / FLOW)",
+    "unit": "games per cell (>= 300 priceable rows per cell also)",
+    "judged_n": 40,
+    "n_now": 0,
+    "n_src": "001 install awaits approval; 003 behind PM_NHL_INPLAY_FLOW (OFF); 002 pre-registered",
+    "rate_src": "box proof_calendar_read 12-05: NHL settled games, trailing 14 d / 2",
+    "pool": "in-play pool per sport (none registered)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06)",
+    "rates": {
+     "NHL": 51.5
+    },
+    "basis": "computed",
+    "reach_date": "2026-12-12",
+    "units_by_season_end": 971,
+    "decides_this_season": true,
+    "power_at_season_end": null
+   },
+   {
+    "id": "Engine cells NFL (12 cells + QB), second look",
+    "unit": "judged games",
+    "judged_n": 150,
+    "n_now": "carried",
+    "n_src": "PROOF_CALENDAR.md (box read 12-05)",
+    "rate_src": "carried",
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "2026-12-15 .. 2026-12-27",
+    "units_by_season_end": null,
+    "decides_this_season": true,
+    "power_at_season_end": null
+   },
+   {
+    "id": "Engine cells NBA T1/TT1 (2 cells), second look",
+    "unit": "judged games",
+    "judged_n": 400,
+    "n_now": "carried",
+    "n_src": "PROOF_CALENDAR.md",
+    "rate_src": "carried",
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "2026-12-16 .. 2026-12-17",
+    "units_by_season_end": null,
+    "decides_this_season": true,
+    "power_at_season_end": null
+   },
+   {
+    "id": "Engine cells NBA player points (3 cells)",
+    "unit": "judged games",
+    "judged_n": 800,
+    "n_now": "carried",
+    "n_src": "PROOF_CALENDAR.md",
+    "rate_src": "carried",
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "no accrual in the trailing 14 d",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "Engine cells NHL (9 cells)",
+    "unit": "judged games",
+    "judged_n": 2500,
+    "n_now": "carried",
+    "n_src": "PROOF_CALENDAR.md",
+    "rate_src": "carried",
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "2028-03-10 .. 2028-04-07 (4 cells not reached by 2029-01-01)",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "Engine cells MLB (12 cells)",
+    "unit": "judged games",
+    "judged_n": 600,
+    "n_now": "carried",
+    "n_src": "PROOF_CALENDAR.md",
+    "rate_src": "carried",
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "MLB idle; judged games begin 2027-03-01",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "EXP-041 NFL market-anchored (pooled, 12 cells)",
+    "unit": "games",
+    "judged_n": 500,
+    "n_now": "carried",
+    "n_src": "PROOF_CALENDAR.md",
+    "rate_src": "carried",
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "2026 season alone cannot reach it; descriptive count 2027-01-10",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "EXP-043 H-B ladder trigger (pooled)",
+    "unit": "games",
+    "judged_n": 7535,
+    "n_now": "carried",
+    "n_src": "PROOF_CALENDAR.md",
+    "rate_src": "carried",
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "not reached by 2029-01-01",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "EXP-043 H-A (MLB totals, 2 cells)",
+    "unit": "games",
+    "judged_n": 284,
+    "n_now": "carried",
+    "n_src": "PROOF_CALENDAR.md",
+    "rate_src": "carried",
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "MLB idle until 2027-03-25",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "EXP-045 NFL engine forward",
+    "unit": "games",
+    "judged_n": 165,
+    "n_now": "carried",
+    "n_src": "PROOF_CALENDAR.md",
+    "rate_src": "carried",
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "2027-01-12 (dated, pre-registered); second look at 337 per family",
+    "units_by_season_end": null,
+    "decides_this_season": true,
+    "power_at_season_end": null
+   },
+   {
+    "id": "EXP-042 ride cells (10 of 11 live)",
+    "unit": "games",
+    "judged_n": "158 .. 1,367",
+    "n_now": "carried",
+    "n_src": "PROOF_CALENDAR.md",
+    "rate_src": "carried",
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "NFL cell 6 (408) and MLB cells: not reached by 2029-01-01 / MLB idle",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "H-EDGE-1 NBA props (re-run)",
+    "unit": "games per family",
+    "judged_n": 234,
+    "n_now": "carried",
+    "n_src": "POWER_LEDGER.md (11-23)",
+    "rate_src": "carried",
+    "pool": "props pool (none registered)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "2027-01-28",
+    "units_by_season_end": null,
+    "decides_this_season": true,
+    "power_at_season_end": null
+   },
+   {
+    "id": "H-EDGE-1 NFL props (re-run)",
+    "unit": "games per family",
+    "judged_n": 234,
+    "n_now": "carried",
+    "n_src": "POWER_LEDGER.md (11-23)",
+    "rate_src": "carried",
+    "pool": "props pool (none registered)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "2028-02-09",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "H-EDGE-3 NBA lineup confirmations",
+    "unit": "events",
+    "judged_n": 30,
+    "n_now": "carried",
+    "n_src": "POWER_LEDGER.md (11-23)",
+    "rate_src": "carried",
+    "pool": "none registered",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "2027-01-02",
+    "units_by_season_end": null,
+    "decides_this_season": true,
+    "power_at_season_end": null
+   },
+   {
+    "id": "H-DEPTH-NBA S1/S2/S4 best leaf",
+    "unit": "games per leaf",
+    "judged_n": 238,
+    "n_now": "carried",
+    "n_src": "POWER_LEDGER.md (11-23)",
+    "rate_src": "carried",
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "2027-05-22",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "EXP-044 / 044b / 044c NBA engine blend",
+    "unit": "games",
+    "judged_n": "see doctrine",
+    "n_now": "carried",
+    "n_src": "power_ledger.json cited",
+    "rate_src": "carried",
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "2027-02-15 (cited)",
+    "units_by_season_end": null,
+    "decides_this_season": true,
+    "power_at_season_end": null
+   },
+   {
+    "id": "Router v2 (H-ROUTER-2) pooled + sequential",
+    "unit": "leaves",
+    "judged_n": "e-process 1/alpha and P(net>0) >= 0.90",
+    "n_now": "carried",
+    "n_src": "RESULT.md power calendar (stated effects, 11-11); 0 of 442 armed",
+    "rate_src": "carried",
+    "pool": "none registered",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "at +0.05: first 2027-01-20; at +0.02: first 2027-07-21 (NHL)",
+    "units_by_season_end": null,
+    "decides_this_season": false,
+    "power_at_season_end": null
+   },
+   {
+    "id": "Profit bands (D8 / D10)",
+    "unit": "none (reads other tests)",
+    "judged_n": "loose 10 / middle 10 / strict 15 held-out games",
+    "n_now": "carried",
+    "n_src": "PREREG",
+    "rate_src": "carried",
+    "pool": "none registered",
+    "sd": null,
+    "delta": null,
+    "looks": null,
+    "origin": "STEPBACK_W150_1 (12-06), carried",
+    "basis": "stored (PROOF_CALENDAR / cited)",
+    "reach_date": "no own clock: strict follows LEAF-MAP-FWD, realised follows H-EXEC-4 looks",
+    "units_by_season_end": null,
+    "decides_this_season": true,
+    "power_at_season_end": null
+   },
+   {
+    "id": "H-POOLED-1 (MODEL_FADE, handicap lines pooled)",
+    "unit": "games with a position",
+    "judged_n": 587,
+    "n_now": 0,
+    "n_src": "PREREG: not started (stored 0)",
+    "rate_src": "doctrine / PREREG constants",
+    "pool": "it IS the pooled family (spreads / puck line)",
+    "sd": 0.287,
+    "delta": 0.03,
+    "looks": [
+     {
+      "n": 118,
+      "date": "2026-12-22"
+     },
+     {
+      "n": 235,
+      "date": "2026-12-29"
+     },
+     {
+      "n": 353,
+      "date": "2027-01-06"
+     },
+     {
+      "n": 470,
+      "date": "2027-01-13"
+     },
+     {
+      "n": 587,
+      "date": "2027-01-22"
+     }
+    ],
+    "origin": "PREREG on main, not in STEPBACK_W150_1 (added W156)",
+    "basis": "computed",
+    "rates": {
+     "NFL": 14.5,
+     "NBA": 45.5,
+     "NHL": 51.5
+    },
+    "reach_date": "2027-01-22",
+    "units_by_season_end": 1742,
+    "decides_this_season": true,
+    "power_at_season_end": 0.996,
+    "src": "PREREG_POOLED_1 s3 (frozen); sd is row-pooled, GG-2076"
+   },
+   {
+    "id": "H-DEPTH-ARCH-1 / H-DEPTH-PAM-7 (NBA game cells, total leaf)",
+    "unit": "games per leaf",
+    "judged_n": 1073,
+    "n_now": 0,
+    "n_src": "PREREG: not started (stored 0)",
+    "rate_src": "doctrine / PREREG constants",
+    "pool": "split-level pool across NBA leaves (none registered)",
+    "sd": 0.2984,
+    "delta": 0.05,
+    "looks": [
+     {
+      "n": 1073,
+      "date": null
+     }
+    ],
+    "origin": "PREREG on main, not in STEPBACK_W150_1 (added W156)",
+    "basis": "computed",
+    "rates": {
+     "NBA": 45.5
+    },
+    "reach_date": null,
+    "units_by_season_end": 806,
+    "decides_this_season": false,
+    "power_at_season_end": 0.999,
+    "src": "HYPOTHESIS_DOCTRINE rows 176, 180 (1,073 per total leaf at 3c); flag OFF"
+   },
+   {
+    "id": "H-DEPTH-PAM-5 (NBA props, EXP-047-S factors)",
+    "unit": "games",
+    "judged_n": 1100,
+    "n_now": 0,
+    "n_src": "PREREG: not started (stored 0)",
+    "rate_src": "doctrine / PREREG constants",
+    "pool": "props pool (none registered)",
+    "sd": 0.2984,
+    "delta": 0.05,
+    "looks": [
+     {
+      "n": 1100,
+      "date": null
+     }
+    ],
+    "origin": "PREREG on main, not in STEPBACK_W150_1 (added W156)",
+    "basis": "computed",
+    "rates": {
+     "NBA": 45.5
+    },
+    "reach_date": null,
+    "units_by_season_end": 806,
+    "decides_this_season": false,
+    "power_at_season_end": 0.999,
+    "src": "doctrine row 174: first read at 1,100 games"
+   },
+   {
+    "id": "H-DEPTH-PAM-8 (NHL KXNHLTOTAL goalie x danger leaf)",
+    "unit": "games per leaf",
+    "judged_n": 1073,
+    "n_now": 0,
+    "n_src": "PREREG: not started (stored 0)",
+    "rate_src": "doctrine / PREREG constants",
+    "pool": "NHL totals ladder pool (none registered)",
+    "sd": 0.2984,
+    "delta": 0.05,
+    "looks": [
+     {
+      "n": 1073,
+      "date": null
+     }
+    ],
+    "origin": "PREREG on main, not in STEPBACK_W150_1 (added W156)",
+    "basis": "computed",
+    "rates": {
+     "NHL": 51.5
+    },
+    "reach_date": null,
+    "units_by_season_end": 949,
+    "decides_this_season": false,
+    "power_at_season_end": 1.0,
+    "src": "doctrine row 177"
+   },
+   {
+    "id": "H-DEPTH-NFL-COV-1 (NFL coverage / pressure leaf)",
+    "unit": "games per leaf",
+    "judged_n": 1073,
+    "n_now": 0,
+    "n_src": "PREREG: not started (stored 0)",
+    "rate_src": "doctrine / PREREG constants",
+    "pool": "NFL split-level pool (none registered)",
+    "sd": 0.2984,
+    "delta": 0.05,
+    "looks": [
+     {
+      "n": 1073,
+      "date": null
+     }
+    ],
+    "origin": "PREREG on main, not in STEPBACK_W150_1 (added W156)",
+    "basis": "computed",
+    "rates": {
+     "NFL": 14.5
+    },
+    "reach_date": null,
+    "units_by_season_end": 66,
+    "decides_this_season": false,
+    "power_at_season_end": 0.389,
+    "src": "doctrine row 178 (totals leaf; sides 1,717)"
+   },
+   {
+    "id": "H-DEPTH-PAM-WR-1 (NFL team total, WR mix leaf)",
+    "unit": "team-games per leaf",
+    "judged_n": 1073,
+    "n_now": 0,
+    "n_src": "PREREG: not started (stored 0)",
+    "rate_src": "doctrine / PREREG constants",
+    "pool": "NFL split-level pool (none registered)",
+    "sd": 0.2984,
+    "delta": 0.05,
+    "looks": [
+     {
+      "n": 1073,
+      "date": null
+     }
+    ],
+    "origin": "PREREG on main, not in STEPBACK_W150_1 (added W156)",
+    "basis": "computed",
+    "rates": {
+     "NFL": 29.0
+    },
+    "reach_date": null,
+    "units_by_season_end": 133,
+    "decides_this_season": false,
+    "power_at_season_end": 0.612,
+    "src": "doctrine row 179 (2 team-games per game)"
+   },
+   {
+    "id": "EXP-NBAMATCHUP-001 (NBA matchup class, engine v4)",
+    "unit": "games per leaf",
+    "judged_n": 238,
+    "n_now": 0,
+    "n_src": "PREREG: not started (stored 0)",
+    "rate_src": "doctrine / PREREG constants",
+    "pool": "NBA split-level pool (none registered)",
+    "sd": 0.2984,
+    "delta": 0.05,
+    "looks": [
+     {
+      "n": 238,
+      "date": null
+     }
+    ],
+    "origin": "PREREG on main, not in STEPBACK_W150_1 (added W156)",
+    "basis": "computed",
+    "rates": {
+     "NBA": 8.62
+    },
+    "reach_date": null,
+    "units_by_season_end": 153,
+    "decides_this_season": false,
+    "power_at_season_end": 0.665,
+    "src": "doctrine row 157: 8.62 games / leaf / week; flag OFF"
+   },
+   {
+    "id": "EXP-NHLDEPTH-001 (H-DEPTH-NHL-1 goalie / special teams)",
+    "unit": "games",
+    "judged_n": 370,
+    "n_now": 0,
+    "n_src": "PREREG: not started (stored 0)",
+    "rate_src": "doctrine / PREREG constants",
+    "pool": "NHL split-level pool (none registered)",
+    "sd": 0.2984,
+    "delta": 0.05,
+    "looks": [
+     {
+      "n": 370,
+      "date": "2027-01-29"
+     }
+    ],
+    "origin": "PREREG on main, not in STEPBACK_W150_1 (added W156)",
+    "basis": "computed",
+    "rates": {
+     "NHL": 51.5
+    },
+    "reach_date": "2027-01-29",
+    "units_by_season_end": 949,
+    "decides_this_season": true,
+    "power_at_season_end": 1.0,
+    "src": "doctrine row 159 (judged n ~370 games); shadow candidate ON since W129.1; n now needs the counts read"
+   }
+  ],
+  "cannot_reach": [
+   {
+    "id": "H-EXEC-4 all fills pooled",
+    "judged_n": 3436,
+    "units_by_season_end": 3234,
+    "pool": "H-EXEC-4 pooled fills (its own pooled arm)"
+   },
+   {
+    "id": "H-EXEC-2 FADE crossing the spread",
+    "judged_n": 3128,
+    "units_by_season_end": 185,
+    "pool": "H-EXEC-4 pooled fills (its own pooled arm)"
+   },
+   {
+    "id": "H-EXEC-5 placement rule (fill rate)",
+    "judged_n": 2108,
+    "units_by_season_end": null,
+    "pool": "H-EXEC-4 pooled fills (its own pooled arm)"
+   },
+   {
+    "id": "LEAF-MAP-V2-FWD (442 leaf-arm tests)",
+    "judged_n": 15,
+    "units_by_season_end": null,
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)"
+   },
+   {
+    "id": "LEAF-KEY-FAV-FWD",
+    "judged_n": 15,
+    "units_by_season_end": null,
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)"
+   },
+   {
+    "id": "H-DEPTH-NFL-V3-1 tercile leaf (ladder 5c)",
+    "judged_n": 387,
+    "units_by_season_end": null,
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)"
+   },
+   {
+    "id": "H-DEPTH-NFL-V3-1 tercile leaf (side 5c)",
+    "judged_n": 619,
+    "units_by_season_end": null,
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)"
+   },
+   {
+    "id": "H-DEPTH-NFL-V3-1 tercile leaf (ladder 3c)",
+    "judged_n": 1074,
+    "units_by_season_end": null,
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)"
+   },
+   {
+    "id": "H-DEPTH-NFL-V3-1 tercile leaf (side 3c)",
+    "judged_n": 1718,
+    "units_by_season_end": null,
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)"
+   },
+   {
+    "id": "Engine cells NBA player points (3 cells)",
+    "judged_n": 800,
+    "units_by_season_end": null,
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)"
+   },
+   {
+    "id": "Engine cells NHL (9 cells)",
+    "judged_n": 2500,
+    "units_by_season_end": null,
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)"
+   },
+   {
+    "id": "Engine cells MLB (12 cells)",
+    "judged_n": 600,
+    "units_by_season_end": null,
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)"
+   },
+   {
+    "id": "EXP-041 NFL market-anchored (pooled, 12 cells)",
+    "judged_n": 500,
+    "units_by_season_end": null,
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)"
+   },
+   {
+    "id": "EXP-043 H-B ladder trigger (pooled)",
+    "judged_n": 7535,
+    "units_by_season_end": null,
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)"
+   },
+   {
+    "id": "EXP-043 H-A (MLB totals, 2 cells)",
+    "judged_n": 284,
+    "units_by_season_end": null,
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)"
+   },
+   {
+    "id": "EXP-042 ride cells (10 of 11 live)",
+    "judged_n": "158 .. 1,367",
+    "units_by_season_end": null,
+    "pool": "engine cells are already pooled (EXP-041 / EXP-043)"
+   },
+   {
+    "id": "H-EDGE-1 NFL props (re-run)",
+    "judged_n": 234,
+    "units_by_season_end": null,
+    "pool": "props pool (none registered)"
+   },
+   {
+    "id": "H-DEPTH-NBA S1/S2/S4 best leaf",
+    "judged_n": 238,
+    "units_by_season_end": null,
+    "pool": "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)"
+   },
+   {
+    "id": "Router v2 (H-ROUTER-2) pooled + sequential",
+    "judged_n": "e-process 1/alpha and P(net>0) >= 0.90",
+    "units_by_season_end": null,
+    "pool": "none registered"
+   },
+   {
+    "id": "H-DEPTH-ARCH-1 / H-DEPTH-PAM-7 (NBA game cells, total leaf)",
+    "judged_n": 1073,
+    "units_by_season_end": 806,
+    "pool": "split-level pool across NBA leaves (none registered)"
+   },
+   {
+    "id": "H-DEPTH-PAM-5 (NBA props, EXP-047-S factors)",
+    "judged_n": 1100,
+    "units_by_season_end": 806,
+    "pool": "props pool (none registered)"
+   },
+   {
+    "id": "H-DEPTH-PAM-8 (NHL KXNHLTOTAL goalie x danger leaf)",
+    "judged_n": 1073,
+    "units_by_season_end": 949,
+    "pool": "NHL totals ladder pool (none registered)"
+   },
+   {
+    "id": "H-DEPTH-NFL-COV-1 (NFL coverage / pressure leaf)",
+    "judged_n": 1073,
+    "units_by_season_end": 66,
+    "pool": "NFL split-level pool (none registered)"
+   },
+   {
+    "id": "H-DEPTH-PAM-WR-1 (NFL team total, WR mix leaf)",
+    "judged_n": 1073,
+    "units_by_season_end": 133,
+    "pool": "NFL split-level pool (none registered)"
+   },
+   {
+    "id": "EXP-NBAMATCHUP-001 (NBA matchup class, engine v4)",
+    "judged_n": 238,
+    "units_by_season_end": 153,
+    "pool": "NBA split-level pool (none registered)"
+   }
+  ],
+  "changed_since_stepback": [],
+  "rule": "decides this season = reaches its judged n by the sport's regular-season end at the stated weekly rate (computed), else the stored STEPBACK_W150_1 flag; power at the season's end is fixed-sample one-sided 0.05 (OBF rows: n / 1.03) at the row's sd and delta, blank where the PREREG is a minimum n"
  }
 }
