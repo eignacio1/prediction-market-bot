@@ -75,9 +75,23 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 
 ### B-202 · Disk: disk_read + retention apply (12-05 dry-run ~2.3 GB freeable; ~80% by 12-14); memory: run_nhl_shadow_staked overlaps itself (flock, after Look 2), box RSS 4-8x fixture
 
-- order 99 · lane: proof · rank: execution · wave: 152
+- order 99 · lane: proof · rank: execution · wave: 153
 - **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
-- **why:** SW10 audit; mem_sample_read 12-08 00:44Z | SW-11 12-08: disk half superseded (68.1%, retention cron live, disk_retention_readback 20261208T010207Z); memory half: W151.1 (read paths) + window overlap fix after Look 2 | W151.1 #755 (held): NHL 331->194 MB fixture; pandas floor ~73 MB. W152.1: pandas off both hot paths
+- **why:** SW10 audit; mem_sample_read 12-08 00:44Z | SW-11 12-08: disk half superseded (68.1%, retention cron live, disk_retention_readback 20261208T010207Z); memory half: W151.1 (read paths) + window overlap fix after Look 2 | W151.1 #755 (held): NHL 331->194 MB fixture; pandas floor ~73 MB. W152.1: pandas off both hot paths | W152.1 #760: NHL runner 194 -> 76.5 MB without pandas; live_v2 103.5 MB (lands in W153.1)
+- **source:** SW-10 D12
+
+### B-203 · R1 / R2 built-vs-running measure in distance_to_optimum.py: inventory of built components (runtime registry, default-OFF PM_* keys, models, splits, order paths, installs) x box state; R2 = each OFF item, its gate and age; reported per phase (DOCTRINE §1a: preparation / incident / post-incident), by component kind
+
+- order 100 · lane: proof · rank: execution · wave: 153
+- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
+- **why:** Operator 2026-12-07 21:32 PT approved the RUNNING measure ("finer measurements as we proceed further into the project only makes sense"); CLAUDE.md north star dated 2026-12-08. SW-11 window goal: close the gap between built and running. Built OFF never counts as progress; R1 moving does. Tagged wave 153 (first block).
+- **source:** SW-10 D12
+
+### B-204 · Post-incident layer (DOCTRINE §1a): standing per-order attribution - placed / filled / not filled and why (price vs touch, lifetime, cancel), markout after fill, CLV, settlement vs model and vs market - per sport / family / arm / band, read daily, streamed (fits the box bridge), counts and descriptives only for frozen populations
+
+- order 101 · lane: proof · rank: execution · wave: 153
+- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
+- **why:** Operator 12-08 16:16 PT ("so we can layer accordingly"). Post-incident is the thinnest phase: the forward fill sample stalled 5 days unseen and arm_orders_read now times out on the box (exit 124). First use: find why fills collapsed after 12-03 (NBA team totals 0 fills, NHL totals 1).
 - **source:** SW-10 D12
 
 ## NEXT — drawn into the next wave or two
@@ -122,20 +136,6 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - order 96 · lane: proof · rank: execution
 - **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
 - **why:** STEPBACK_W150_1.md rec 1; memory gate
-- **source:** SW-10 D12
-
-### B-203 · R1 / R2 built-vs-running measure in distance_to_optimum.py: inventory of built components (runtime registry, default-OFF PM_* keys, models, splits, order paths, installs) x box state; R2 = each OFF item, its gate and age; reported per phase (DOCTRINE §1a: preparation / incident / post-incident), by component kind
-
-- order 100 · lane: proof · rank: execution · wave: 153
-- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
-- **why:** Operator 2026-12-07 21:32 PT approved the RUNNING measure ("finer measurements as we proceed further into the project only makes sense"); CLAUDE.md north star dated 2026-12-08. SW-11 window goal: close the gap between built and running. Built OFF never counts as progress; R1 moving does. Tagged wave 153 (first block).
-- **source:** SW-10 D12
-
-### B-204 · Post-incident layer (DOCTRINE §1a): standing per-order attribution - placed / filled / not filled and why (price vs touch, lifetime, cancel), markout after fill, CLV, settlement vs model and vs market - per sport / family / arm / band, read daily, streamed (fits the box bridge), counts and descriptives only for frozen populations
-
-- order 101 · lane: proof · rank: execution · wave: 153
-- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
-- **why:** Operator 12-08 16:16 PT ("so we can layer accordingly"). Post-incident is the thinnest phase: the forward fill sample stalled 5 days unseen and arm_orders_read now times out on the box (exit 124). First use: find why fills collapsed after 12-03 (NBA team totals 0 fills, NHL totals 1).
 - **source:** SW-10 D12
 
 ## LATER — in scope, waiting on data, a date or a higher ticket

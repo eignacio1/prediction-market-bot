@@ -1235,16 +1235,16 @@
       "status": "NOW",
       "lane": "proof",
       "rank": "execution",
-      "wave": "152",
+      "wave": "153",
       "title": "Disk: disk_read + retention apply (12-05 dry-run ~2.3 GB freeable; ~80% by 12-14); memory: run_nhl_shadow_staked overlaps itself (flock, after Look 2), box RSS 4-8x fixture",
       "measure": "E1 / E2 for the first earned leaf; ADR-0076 qualification",
-      "why": "SW10 audit; mem_sample_read 12-08 00:44Z | SW-11 12-08: disk half superseded (68.1%, retention cron live, disk_retention_readback 20261208T010207Z); memory half: W151.1 (read paths) + window overlap fix after Look 2 | W151.1 #755 (held): NHL 331->194 MB fixture; pandas floor ~73 MB. W152.1: pandas off both hot paths",
+      "why": "SW10 audit; mem_sample_read 12-08 00:44Z | SW-11 12-08: disk half superseded (68.1%, retention cron live, disk_retention_readback 20261208T010207Z); memory half: W151.1 (read paths) + window overlap fix after Look 2 | W151.1 #755 (held): NHL 331->194 MB fixture; pandas floor ~73 MB. W152.1: pandas off both hot paths | W152.1 #760: NHL runner 194 -> 76.5 MB without pandas; live_v2 103.5 MB (lands in W153.1)",
       "source": "SW-10 D12",
       "order": 99
     },
     {
       "id": "B-203",
-      "status": "NEXT",
+      "status": "NOW",
       "lane": "proof",
       "rank": "execution",
       "wave": "153",
@@ -1256,7 +1256,7 @@
     },
     {
       "id": "B-204",
-      "status": "NEXT",
+      "status": "NOW",
       "lane": "proof",
       "rank": "execution",
       "wave": "153",

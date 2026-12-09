@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **SW-11. Wave 152 out 12-07 ~21:45 PT: four blocks, 152.1-152.4, below (151 closed; 151.1 #755 held for the window to merge after Look 2). Look 2 Tue 12-08 10:10Z, earned-leaf flip 10:50Z. Memory NOT green. Muse running on the new table since 05:00Z; reply text in "Needs your decision" and in chat.**
+> **SW-11. Wave 153 out 12-08 ~20:10 PT: six blocks, 153.1-153.6, below (152 closed; the earned leaf did not replicate). Decide B-198 (unit of testing) and B-134 in "Needs your decision". Memory NOT green. Muse on budget.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -87,181 +87,180 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 
 ---
 
-## ▶ NOW — WAVE 152 · SW-11 · four Sonnet blocks, 152.1-152.4 (operator 12-07 21:08 PT: "151 is done ... set up 152 -- give me 4 blocks (substantive blocks)")
+## ▶ NOW — WAVE 153 · SW-11 · six Sonnet blocks, 153.1-153.6 (operator 12-08 19:27 PT: "give me 6 to send right now for the next wave")
 
-**Wave 151 close (verified against GitHub 12-08 ~05:20Z):** 151.2 #753, 151.3 #751, 151.4 #752 (+#756 docs), 151.5 #754 all MERGED, each with a
-handoff on main. **151.1 #755 is OPEN by design**: CI green, marked READY FOR WINDOW MERGE AFTER LOOK 2; the window merges it after Look 2 is
-recorded (~10:30Z). What 151 found: the NHL runner's evening peak is 331 -> 194 MB on a box-sized fixture (cause: the router's NHL filter state
-read whole parquet files through pandas); live_v2 unchanged at 133 MB; both hit a pandas + pyarrow import floor of ~73 MB. 13 of 34 open tests
-can decide this season (NFL 5/12, NBA 7/14, NHL 1/2, MLB 0/2). Muse shot zones split: pooled routed +4.1c [-0.4, +8.3] on 199 held-out
-2025-26 games (detectable 5.5c): a lead, not a result. PAM inside the engine: no change at n 397 (EXP-NBAPAMENG-001 closed, parked for R&D).
+**Wave 152 close (verified on GitHub 12-09 ~03:40Z).** 152.2 #761 MERGED, handoff on main: **the earned leaf did not replicate**: its exact rule
+made -0.4c [-3.6, +2.5] on 196 independent 2025 NFL games (detectable >= 4.8c); the price-move condition added nothing (H-LEAF-REPL-1, closed,
+parked for R&D). **Not closed:** 152.1 #760 (NHL runner 194 -> 76.5 MB without pandas; live_v2 103.5 MB) and 152.4 #758 (taker fills on their
+own row) are green-in-design but now CONFLICT with main; 152.3 #759 (NHL xG: no leaf-arm above zero after costs on 1,309 games, closed, parked)
+is a draft. All three went red only because the window's D13 flip broke four guard tests on main (W97; fixed on main f8dae38). 153.1 and
+153.2 land #760 and #758 as their first step; the window lands #759.
 
-**Pillars: 3 + 1 plumbing.** 152.1 PLUMBING (memory, round 2: under the pandas floor) · 152.2 PROOF (does the earned leaf's exact rule
-hold on a season it has never seen?) · 152.3 DEPTH, the rule-25 connector (NHL game-level xG into the NHL trees, 2025-26) · 152.4 EXECUTION
-(the earned leaf's taker fills get their own row in every reader before they pollute E1-E3: GG-2064, GG-2061).
+**Pillars: 4 + 2 PLUMBING** (exception to the one-plumbing cap, stated: 153.3 is the operator-requested RUNNING measure, B-203, and the fill stall means
+the demo arm path is effectively down). 153.1 PLUMBING (memory) · 153.2 EXECUTION, post-incident (the fill stall, B-204) · 153.3 MEASURE
+(PLUMBING: RUNNING R1/R2 per phase, B-203) · 153.4 DEPTH, rule-25 connector (PAM NFL archetypes on independent 2025 NFL spreads) · 153.5 DEPTH (Muse's
+daily snapshots actually reach the bot) · 153.6 PROOF (the one depth lead, NBA shot zones, re-scored on 2025-26 spreads, ~3x the games).
 
 **Pushback (window).**
-- **I corrected myself to you tonight.** "Favourites are underpriced" is already closed (H-EDGE-5 NOT SUPPORTED; H-ROUTER-3 "ride every
-  favourite" -2.6c/row). The leaf's key is v1's: the YES mid fell >= 0.5c (`quant/retro_route.py` move_bin). In 114 of its 116 rows NO was
-  the favourite, so there "YES fell" means the favourite firmed. The direction-signed version is its own frozen forward test (LEAF-KEY-FAV-FWD).
-  152.2 tests the exact v1 rule on a season the leaf never saw: the cheapest way to learn whether +7.5c is real, and it reads no frozen row.
-- **The audit changed two blocks.** An NFL Muse connector was dropped: officiating -> totals is already a closed test (EXP-NFLSPLITS-001,
-  11-24), and NFL priced history no frozen test owns is too thin. In its place, 152.4 fixes the readers that would pool the earned leaf's
-  crossing taker fills into RIDE NFL cells from the 10:50Z flip on.
-- **Audited** (independent read-only auditor, 12-07 ~21:40 PT): READY WITH FIXES; all 4 must-fixes applied (152.2's rule is v1's "YES mid
-  down", imported from retro_route, not "favourite firmed"; the officiating connector dropped as a closed test; L01's KXNFLTOTAL rows
-  protected from 10-27; 152.1 precomputes nhl_filters_for_row's output, since the function itself imports pandas). It also flagged that the
-  NHL refresh cron is marked "paused" in the registry but logged as installed: 152.1 confirms which before relying on it.
-- **What the evidence closed or ruled out, so this wave doesn't repeat it:** "back the books when Kalshi differs" (H-ARMS-BOOKS-NHL, -5.5c),
-  "far-from-start drift" (H-EDGE-2), "news latency" (H-EDGE-3). MLB depth is out: the priced 2026 corpus is postseason only (25 games), so
-  nothing there has power (W118.1).
-- **No forward test** (B-198 is yours). 152.4 touches Look 2's closure files, so like 152.1 its PR is held and the window merges it after the
-  Look 2 read; all of its work can be done now.
-- **The memory read:** 151.1 cut the NHL peak 41% and hit a floor: importing pandas + pyarrow costs ~73 MB before any work. 152.1 removes
-  pandas from the two evening hot paths (precomputed state, persisted frozen fit). If that isn't enough, the next option is fewer
-  concurrent processes, not smaller ones.
+- **The earned leaf is most likely a false positive.** One BH rejection in 83 leaf tests is about what q = 0.10 lets through under a global
+  null (the audit said so), and it failed on independent data. It stays live in demo (Kelly 0) because it is the only path that exercises
+  taker execution end to end, but it is no longer evidence that leaf-level routing finds money. That makes your unit-of-testing decision
+  (B-198) more urgent, not less: it is in "Needs your decision" with my recommendation.
+- **Post-incident first (DOCTRINE §1a).** The fill sample stalled for five days and the reader that should show it times out on the box.
+  153.2 is the most important block in this wave.
+- **What's not here:** NFL in-play flips and the NHL in-play install still wait on two green evenings (153.1); B-148 / B-193 props demo orders
+  need props_arm_orders_install after memory; a second NHL goalie connector would duplicate H-DEPTH-NHL-1 (collecting).
+- **Session ends were too slow** (152.2 took an hour; part of that was fixing my W97 break). Common rule 11 now caps the handoff at 10 minutes,
+  written as you go, with no CI wait for a docs-only handoff.
 
-**Surface:** 0 new crons, services, installs or switches. **Dependencies:** none between blocks. 152.1 and 152.4 end at "PR green, READY FOR
-WINDOW MERGE AFTER LOOK 2"; the window merges #755, then 152.1, then 152.4. **Common rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W152.md`.
+**Surface:** 0 new crons, services or switch-ons. **Audited** (independent read-only auditor, 12-08 ~20:05 PT): READY WITH FIXES; all 6 must-fixes
+applied (152.2's price caches are gitignored: blocks re-fetch into their own folders, staggered; #758 must not change Look 3's output; 153.6 scores
+only games after W151.4's training window, with a committed spec first; 153.5 never switches on; two PLUMBING blocks stated; 153.2 joins no outcome).
+**Dependencies:** none between blocks. **Common rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W153.md`.
 
-### W152.1 — MEMORY ROUND 2: TAKE PANDAS OFF THE EVENING HOT PATHS (NHL runner filter state, NBA live_v2)
+### W153.1 — MEMORY ROUND 3: LAND #760, THEN THE CANCEL SWEEPER AND live_v2 (GG-2060)
 
 ```
-W152.1 - PLUMBING (the memory gate: every evening hourly minimum >= 250 MB, >= 280 MB for the logging keys; it gates +8 B1H cells,
-nhl_inplay_install and the B-141 switch-ons) - MODEL: Sonnet
-PURPOSE: 151.1 found the causes and a floor: importing pandas + pyarrow is ~73 MB before any work. Get both evening processes under it.
+W153.1 - PLUMBING (the memory gate: every evening hourly minimum >= 250 MB, >= 280 MB for logging keys; it gates +8 B1H cells, nhl_inplay_install
+and the B-141 switch-ons) - MODEL: Sonnet
+PURPOSE: the evening dips are three processes: run_nhl_shadow_staked (fixed in #760, not yet landed), nba_engine.live_v2 (103.5 MB after
+#760) and demo_cancel_sweeper (110-139 MB, GG-2060). Land the first, cut the other two.
 
-READ FIRST: 04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W152.md. Then PR #755 (W151.1, open, held for the window: its description has the
-measured phases) and 11_MEMORY_HANDOFF/SESSION_HANDOFF_20261208_W151_1.md, src/prediction_market_bot/decision_trees/filter_supply.py
-(_nhl_state), scripts/run_nhl_shadow_staked.py, nba_engine/live_v2.py (load_history +35 MB, fit_frozen +17 MB, pandas floor 71 MB).
-Base your PR on #755's branch (session/20261208T013305Z-w151-1-mem-peaks), not main; after the window merges #755, retarget to main and
-rebase. Do not edit #755.
-MERGE IS HELD, as for 151.1: the NHL runner writes rows Look 2 reads. You end at "PR green, proof attached, READY FOR WINDOW MERGE
-AFTER LOOK 2"; the window merges #755 and then yours.
+READ FIRST: 04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W153.md. PR #760 and 11_MEMORY_HANDOFF/SESSION_HANDOFF_20261208T0600Z_W152_1.md;
+GG-2060; mem_sample_read 20261208T004448Z (the per-process dips).
 
-1. NHL filters without pandas at run time. nhl_filters_for_row itself imports pandas (filter_supply.py ~line 235: pd.Timestamp, rank,
-   asof), and factors_w112's state builders are pandas, so precomputing _nhl_state alone is not enough. Precompute the per-game OUTPUT of
-   nhl_filters_for_row (the twelve leaves plus its `look` dict) for every game in the store, as a compact file (< 15 MB loaded), inside the
-   EXISTING daily step scripts/run_nhl_event_store_refresh.py (RUNTIME_REGISTRY key "cron|29 13 * * *|..."; no new cron or service). The
-   registry says status "paused" but DECISION_LOG (~line 3590) says it was installed 11-18: confirm it is actually live with the light box
-   tasks (deploy_truth_read / the cron readback the registry names) and say which. If it is not live, the precomputed file is never built:
-   write that as a finding, keep the fallback, and stop there. nhl_filters_for_row reads the precomputed row when its source stamp
-   matches and falls back to today's path otherwise (logged, counted). On the precomputed path the runner imports neither pandas nor pyarrow
-   (test under `python -X importtime`). Measure the refresh step's own peak before -> after (it is ~270 MB today).
-1b. Overlap: run_nhl_shadow_staked's T1 / T2 cron lines have no lock (T3 has flock; RUNTIME_REGISTRY ~lines 79, 619, 890) and on 12-07
-   20Z two instances ran at once (179 + 132 MB). Add an in-process single-instance lock (fcntl on a lock file; a second instance exits 0 and
-   logs one counted line). No crontab or deploy/cron.* edit.
-2. SECONDARY (only if 1 and 1b are done and green): live_v2: persist what fit_frozen computes (Hard Rule 4: a frozen model should be loaded, not fitted at run time) at the point the
-   frozen artifact is produced, and stream load_history to the columns and window live_v2 reads. Remove pandas from its hot path if the
-   math allows; if it can't, say exactly which call needs it.
-3. Equality gates (write the tests): NHL order replay byte-identical (the 151.1 replay); live_v2 output rows identical on a fixture; the
-   precomputed state equals the computed state field for field on the box-sized fixture (tests/fixtures/mem_w151_1/).
-4. Measure peak RSS per phase on the box-sized fixture, before -> after, both processes. Targets: NHL runner <= 60 MB, live_v2 <= 90 MB.
-   If a target is missed, say why in one line.
-5. Handoff: before -> after table, the import list proof, "TO RUN: mem_sample_read after one evening slate (window)". Not verified:
-   box evening minima.
+1. Land #760: check out its branch, rebase onto main (it conflicts since #755 merged as a squash and main's guard tests changed, f8dae38),
+   resolve keeping main's tests, re-run its equality gates (order replay byte-identical, precomputed == computed), push, get CI green, merge
+   it. Its single-instance lock for the NHL staked T1/T2 runs comes with it; confirm it is in.
+2. demo_cancel_sweeper (GG-2060): find what it holds (it is in the order path: cancels resting demo orders). Cut its peak at the cause with
+   an equality gate: the same cancels in the same order on a fixture. Look 2 is read, so its closure is no longer frozen; Look 3 (12-15) uses
+   look_3_cut only: do not touch look_3_cut*.py or ab_read.py.
+3. live_v2: the remaining 103.5 MB (its handoff names what is left). Same rule: output rows identical.
+4. Handoff (10 minutes, rule 11): before -> after per process on the box-sized fixture; "TO RUN: mem_sample_read after two evening slates
+   (window)". Not verified: box evening minima.
 END OF BLOCK
 ```
 
-### W152.2 — DOES THE EARNED LEAF REPLICATE? ITS EXACT v1 RULE ON A SEASON IT HAS NEVER SEEN
+### W153.2 — POST-INCIDENT: WHY THE DEMO FILLS STOPPED, AND A READER THAT FITS THE BOX (land #758, B-204)
 
 ```
-W152.2 - PROOF (P2/P3: the one earned leaf, L|NFL|NFL_SPREAD|T3|4|down, RIDE, +7.5c on 39 games, tested on independent data) - MODEL: Sonnet
-PURPOSE: the stress read (12_EXPLORATORY/earned_leaf/STRESS_W148_4.md) shows +7.5c [+4.5, +10.5] on 39 games, 116 rows, 114 of them NO-side:
-a favourite priced ~88c winning 96.6%. The same leaf's pre-freeze rows made +3.2c [-2.8, +8.3] on 68 games. Generic favourite-riding is
-closed (H-EDGE-5, H-ROUTER-3). Test the leaf's exact rule on data it never saw.
+W153.2 - EXECUTION (E1 / E2 / E3; DOCTRINE §1a post-incident) - MODEL: Sonnet
+PURPOSE: H-EXEC-4 Look 2 (12-08, LOOK_2.md): 296 forward fills in the 13 days to 12-03, then 5 in the next 5 days. Orders are still SENT in
+volume (arm_funnel_read 20261208T103537Z) but barely fill; NBA team totals 102 games sent / 0 filled, NHL totals 128 / 1. arm_orders_read now
+times out on the box (exit 124 at 900 s), so nobody could see it. Find the cause, and make the post-incident read standing.
 
-READ FIRST: COMMON_RULES_W152.md (rule 3: no NFL row from 2026-11-12 on; the earned-leaf qualification / decay watch, LEAF-MAP-FWD and
-LEAF-KEY-FAV-FWD forward rows are untouchable). The rule is v1's leaf key, in src/prediction_market_bot/quant/retro_route.py: leaf_key =
-(sport, market_type, band, fav-price bin, move_bin); move_bin "down" = the YES mid fell >= FLAT_BAND (0.005) since the ticker's previous
-row; arm RIDE; cost via side_net. IMPORT leaf_key, fav_price, move_bin, side_net; do not re-implement. "down" is not "the favourite firmed":
-it is the same only when NO is favoured (114 of 116 rows here). The direction-signed key is LEAF-KEY-FAV-FWD (HYPOTHESIS_DOCTRINE ~line 248,
-FROZEN forward); its pre-11-12 look-back is 12_EXPLORATORY/leaf_key_fav/LOOKBACK_2026-12-05.md. Read it; do not redo it.
-Then scripts/earned_leaf_stress_read.py (how the look's rows are streamed and cut), 12_EXPLORATORY/edge_location/h5_flb/ and
-12_EXPLORATORY/nfl_engine/market_tests/results.md (~lines 40-44: KXNFLGAME 2025 has 1-minute candle sets for ~185 games;
-KXNFLSPREAD history has NEVER been fetched, so step 1 is a real unknown), 12_EXPLORATORY/nba_pam_mass_tier/w89_join.py (~line 88:
-1-minute candle fetch you can reuse).
+READ FIRST: COMMON_RULES_W153.md. LOOK_2.md, the arm_funnel_read result, PR #758 and its description, GG-2064 / GG-2061, B-204 in
+ROLLING_BACKLOG.md, DOCTRINE §1a.
 
-1. Data first (W32): what Kalshi's free public history returns for NFL spread series in the 2025 season (and 2024), at what candle
-   granularity (prefer 1-minute), and how many games survive the leaf's filters (band T3 timing as the bot defines it, fav-price bin 4,
-   move "down"). Cache under 12_EXPLORATORY/earned_leaf/replication/.
-2. Replication on 2025 (and 2024) NFL spreads: the exact v1 rule, RIDE at the ask (or the closest proxy the candles allow: say which and
-   which way it biases), held to settlement, net after the taker fee, game-clustered. Report n, net, 90% interval, win rate vs price paid,
-   the detectable |net| at that n (rule 4), and the same rows WITHOUT the move condition (the bin-4 favourite baseline), so the move
-   condition's own contribution shows.
-3. Transfer, description only, power beside every number: the same v1 rule on NBA and NHL 2025-26 game markets that have candles. Report
-   YES-favoured and NO-favoured rows separately (there "down" means opposite things).
-4. Write 12_EXPLORATORY/earned_leaf/replication/RESULT_W152_2.md and an exploratory HYPOTHESIS_DOCTRINE row (own id). If NFL spread
-   history does not exist at usable granularity, the deliverable is the data table, the power you'd have, and what would make it testable.
-5. Handoff: one sentence ("the rule made X on N independent games, detectable >= Y; the move condition added Z"), the baseline, the
-   transfer table. Never "no edge". No forward PREREG (B-198 is Earl's).
+1. Land #758 first: rebase onto main, resolve (main's guard tests changed, f8dae38), its fixture tests green. **Look 3 guard:** look_3_cut.py
+   imports fill_join (and #758 edits fill_join.py, fill_model.py, join.py). Before merging, run look_3_cut on the Look 2 export at main and at
+   #758 and show byte-identical output in the PR. If it differs, do NOT merge: write "HOLD FOR WINDOW - changes Look 3" and the window decides.
+   Merge #758 before you push any distance_to_optimum.py change (153.3 edits the same file: #758 first, then rebase).
+2. A streaming reader that fits the bridge: new scripts/order_attribution_read.py + an allowlisted read-only box task: per day x sport x family
+   x arm x placement: orders sent, filled, cancelled, expired, and for non-fills the distance from the touch and the order's lifetime. Counts
+   and descriptives only. **It joins no settlement, close, markout or won field for any order after 2026-12-03** (H-EXEC-4 Look 3 is 12-15).
+   Peak <= 60 MB, runtime < 5 min on the box.
+3. Diagnose the stall with it (file the task yourself: it is light by design; if it is not, write TO RUN): what changed on or after 12-03 -
+   placement prices, lifetimes, the cancel sweeper, a code change (git log of c5_execution/, decision_trees/ from 12-01 to 12-08), the NBA
+   settlement path, or the market. Name the cause with the evidence, or the two best candidates and how to separate them.
+4. Fix it only if the cause is a defect in a demo path and the fix is small and gated by a test; anything that changes what H-EXEC-4
+   measures (placement policy, lifetimes) is a proposal for Earl, not a code change. If the cause is in demo_cancel_sweeper, 153.1 owns that
+   file: write the fix as a proposal in your handoff (153.1 or the window applies it). Log any fix that restores fills with its UTC time in
+   DECISION_LOG, so Look 3 can split its population before and after.
+5. Handoff (10 minutes): the cause, the per-day table, the fix or the proposal.
 END OF BLOCK
 ```
 
-### W152.3 — CONNECTOR: MUSE NHL GAME-LEVEL xG INTO THE NHL TREES, SCORED ON 2025-26 (rule 25)
+### W153.3 — THE RUNNING MEASURE: BUILT vs RUNNING, PER PHASE (R1 / R2, B-203)
 
 ```
-W152.3 - DEPTH (D5b NHL: a factor class applied = a tested split, per leaf, net after costs, held out, per arm; Muse families reaching a
-tree +1) - MODEL: Sonnet
-PURPOSE: NHL has the deepest clean priced history in the repo: 2025-26 moneyline, 1,296 games (h5_flb/RESULT.md ~line 13). Game-level xG
-(MoneyPuck, C-1378..C-1751 in Muse's queue) reaches no tree. Wire it in as a split and score it where there is power.
-KNOWN BEFORE YOU START: (a) shot quality is already a tested split (W112.4 shot_quality@side / @total, nominal leads only,
-12_EXPLORATORY/nhl_factors_w112/RESULTS.md ~line 7): your feature must be something else (xG share, finishing vs xG, xG trend); cite it.
-(b) Muse's xG asset row has files = [] and R-080 covers definitions, not game rows (ASSET_REGISTRY ~lines 1066-1083): find where the game
-rows actually live before anything else. (c) MoneyPuck game-by-game is also the bot's own SCRIPT family (data_offload/TRIAGE.md ~line 12),
-its install is pending Earl (B-128), and its terms are non-commercial with credit (DATA_SOURCES.toml ~line 129): use it for research
-only, credit it, and say so in the PR.
+W153.3 - MEASURE (RUNNING R1 / R2, CLAUDE.md north star, operator 12-07 21:32 PT; DOCTRINE §1a phases) - MODEL: Sonnet
+PURPOSE: make "how much of what is built actually runs" a number at every close, so "built OFF" can never again pass as progress.
 
-READ FIRST: COMMON_RULES_W152.md (no NHL row from 2026-27: those are the forward data of H-DEPTH-NHL-1, H-DEPTH-PAM-8 and the NHL leaves).
-Muse's archive per rule 10 (git trees API at a pinned SHA + contents API per file; never clone; never call archive_intake/fetch.py's
-ensure_clone). Then decision_trees/filters/nhl_depth.py (the pattern; read-only: H-DEPTH-NHL-1 is collecting), archive_intake/
-closing_lines.py (how a Muse table is pinned and hashed), 12_EXPLORATORY/edge_location/h5_flb/ and 12_EXPLORATORY/nhl_consensus/
-(where the 2025-26 NHL prices come from), 12_EXPLORATORY/archive_nba_split/ (151.4: the shape your deliverable should have).
+READ FIRST: COMMON_RULES_W153.md. CLAUDE.md "RUNNING - built vs running" (the binding definition: running = a box readback shows rows newer than
+B1H's grace window; registry status is never evidence, GG-2013; reported per component kind, never pooled), DOCTRINE §1a, scripts/
+distance_to_optimum.py (B1H's row check), 02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml, ASSET_REGISTRY.toml.
 
-0. Registry truth, NHL and NBA snapshot rows only: nhl_depth.py and nba_depth.py read Muse goalie, lineup and referee snapshots, but
-   ASSET_REGISTRY.toml shows those groups with consumers []. Correct only those rows, proved by import path (not this block's count).
-1. Coverage at one pinned SHA: which seasons x teams the xG family covers, and whether rows are per game with dates (needed for
-   point-in-time). COVERAGE.md under new 12_EXPLORATORY/archive_nhl_xg/.
-2. Features, point-in-time: rolling xG share / shot-quality over each team's PRIOR games only (no same-day row); prove it with a test.
-   Prefer a feature the NHL engine does not already carry (read its inputs first; if xG duplicates it, say so and pick the closest
-   non-duplicate: e.g. finishing vs xG, or xG trend).
-3. Score on 2025-26 NHL moneyline (and puck line / total where priced): a 2-3 leaf split, POOLED first, then per leaf per arm
-   (ride / fade / no bet; momentum only if intraday paths exist), time-split held out, game-clustered, power beside every number.
-   Exploratory HYPOTHESIS_DOCTRINE row (own id). Backward look-back, not a forward PREREG.
-4. Wire it: new decision_trees/filters/nhl_archive_xg.py behind a default-OFF key (built OFF: memory red; the table on the box is Earl's
-   B-134 call). ASSET_REGISTRY.toml consumer row (own rows; `scripts/asset_registry.py check` passes).
-5. Handoff: coverage, n, pooled and per-leaf results with power, the routing they imply in words, registry before -> after.
+1. Inventory (new scripts/running_inventory.py): every built component by kind (cell runner, engine / model, tree split, logging key, order
+   path, box install, Muse intake) with its phase (preparation / incident / post-incident) and its candidate evidence path (which rows on the
+   box prove it runs). Sources: RUNTIME_REGISTRY.toml, ASSET_REGISTRY.toml, the default-OFF PM_* switch keys (find them by reading code,
+   not by name: list which are on/off switches), market_type_registry. Commit the inventory as data.
+2. R1 / R2 in distance_to_optimum.py (its own section; the file is shared with 153.2's E rows: rebase at push): per phase x kind, running /
+   built; R2 = every OFF or not-writing item with its gate (memory, approval by name, a look, a switch, a defect) and its age in days.
+3. Run it on the box with distance_read (light enough? if not, write TO RUN) and put the first R1 / R2 table in the handoff.
+4. Handoff (10 minutes): the table, the ten oldest R2 items.
 END OF BLOCK
 ```
 
-### W152.4 — THE EARNED LEAF'S TAKER FILLS GET THEIR OWN ROW BEFORE THEY POLLUTE E1-E3 (GG-2064, GG-2061)
+### W153.4 — CONNECTOR: PAM NFL ARCHETYPES ON INDEPENDENT 2025 NFL SPREADS (rule 25)
 
 ```
-W152.4 - EXECUTION (E1 / E2 / E3 stay honest after the 12-08 10:50Z flip; the earned leaf's own evidence is reported as itself) - MODEL: Sonnet
-PURPOSE: from the flip on, the demo log holds RIDE / NFL / KXNFLSPREAD orders with placement = "earned_leaf_taker": they cross to the far
-touch, live 20 s and are expected to fill. Descriptive readers pool them into RIDE NFL cells, so E1's fill rate, E2's P&L per fill and E3's
-fills-vs-non-fills would mix a crossing order with resting ones (GG-2064). Fix every reader so taker fills are their own row; fix GG-2061
-(join cancel label) in the same pass.
+W153.4 - DEPTH (D5b NFL; PAM "unbelievably valuable", operator 11-24; a PAM asset reaching an NFL tree, scored with power) - MODEL: Sonnet
+PURPOSE: 152.2 found that Kalshi's free public history lists KXNFLSPREAD for the whole 2025 season (285 games, 1-minute candles): the first
+priced NFL corpus that no frozen test owns. PAM's NFL archetypes reach no NFL tree. Score them there.
 
-READ FIRST: COMMON_RULES_W152.md. GG-2064 and GG-2061 in 03_DECISIONS/GOVERNANCE_GAP_LOG.md (GG-2064 lists readers (1)-(3) and says its
-consumers are not fully traced: trace them first). D14 amendment
-12_EXPLORATORY/edge_location/exec_fills/AMENDMENT_2026-12-06_EARNED_LEAF_TAKER.md (H-EXEC-4 drops earned_leaf_taker from Look 3 on;
-scripts/look_3_cut.py already does: do not change it). 12_EXPLORATORY/edge_location/exec_fills/B196_W150_3.md.
-MERGE IS HELD: join.py, arm_orders_read.py and demo_fill_forward_report.py are in Look 2's frozen closure. You do all the work now and end at
-"PR green, READY FOR WINDOW MERGE AFTER LOOK 2"; the window merges it after #755 and 152.1. H-EXEC-4's frozen scorers
-(exec_fills.py, look_1_run.py, exec_fills_export.py) are NOT edited: their exclusion is D14's, already in look_3_cut.
+READ FIRST: COMMON_RULES_W153.md (rule 3: no NFL row from 2026-11-12; H-DEPTH-PAM-WR-1 is FROZEN forward on 2026 team totals: read-only, never
+scored here). 12_EXPLORATORY/earned_leaf/replication/ (fetch_lists.py, fetch_candles.py, RESULT_W152_2.md: the 2025 corpus and the bot grid
+T2 / T3 emulation). **152.2's caches are gitignored and NOT on main:** copy the fetchers into your own folder and re-fetch there;
+re-derive game starts from Kalshi milestones. The public endpoint is rate-capped: fetch NFL spreads only (153.6 fetches NBA), 12_EXPLORATORY/pam_nfl/ and nfl_pam_wr_splits/, ASSET_REGISTRY.toml PAM NFL rows, DOCTRINE §1.
 
-1. Trace (GG-072): grep every reader of the demo arm-order log, the fill join and the forward report (src/, scripts/, 12_EXPLORATORY/,
-   dashboards, distance_to_optimum.py, d6_read, fill_join_read). List each with how it keys cells, in the PR. Nothing is fixed before the
-   list is complete.
-2. Fix: every descriptive reader keys or filters on placement, so earned_leaf_taker rows are reported as their own row ("NFL spread
-   earned-leaf taker") and never pooled into a RIDE cell's fill rate, P&L or adverse-selection numbers. distance_to_optimum's E1-E3 print
-   that row separately.
-3. GG-2061: the join's cancel label, per its gap entry. Write the test it names.
-4. Tests on a fixture with mixed placements: pooled tables unchanged for non-taker rows (byte-identical), the taker row appears on its own,
-   counts add up. Close GG-2064 and GG-2061 with per-gap evidence in the same PR (D15).
-5. Handoff: the reader list, before -> after on the fixture, "READY FOR WINDOW MERGE AFTER LOOK 2". Not verified: the first live taker
-   rows (the window reads them after the flip).
+1. Coverage: which PAM NFL archetype tables exist point-in-time for the 2025 season (WR mass, QB, others), per team-week. If none is
+   point-in-time for 2025, say so and stop at the coverage table and the power arithmetic.
+2. Split: team archetype mix x opponent's pass defence (the PAM-WR-1 idea on a new season and a new market: spreads, not team totals). POOLED
+   first, then per leaf per arm (ride / fade / no bet), T3 snapshot, net after the taker fee, time-split held out, game-clustered, power beside
+   every number (detectable ~ 2.5 x sd / sqrt(games)). Backward, exploratory row in HYPOTHESIS_DOCTRINE (own id).
+3. Wire it as a split behind a default-OFF key (new decision_trees/filters/nfl_pam_split.py) ONLY if the pooled result clears its own
+   detectable effect; otherwise write the result and wire nothing (another OFF item counts against R1). Do not touch
+   decision_trees/nfl_pam_wr_splits.py (PAM-WR-1, frozen). ASSET_REGISTRY consumer rows only for what you wire.
+4. Handoff (10 minutes): coverage, n, pooled and per-leaf result with power, the routing in words. Never "no edge".
+END OF BLOCK
+```
+
+### W153.5 — MUSE'S DAILY SNAPSHOTS ACTUALLY REACH THE BOT (goalies, refs, lineups, closes; B-134 path)
+
+```
+W153.5 - DEPTH (Muse families reaching a live tree; RUNNING R1 for Muse intake) - MODEL: Sonnet
+PURPOSE: Muse now spends ~42 of its 83 weekly runs on daily snapshots (NHL closes 09:00, NBA / NHL refs 10:00, NHL goalies 14:00, NBA lineups
+16:00 and 18:45 PT, NFL inactives). Verify, end to end, which of them reach the box in time for a pre-game decision, and close the gap.
+
+READ FIRST: COMMON_RULES_W153.md (rule 10: Muse's archive read-only, contents API, pinned SHA; never call ensure_clone). archive_intake/,
+filters/nba_depth.py and nhl_depth.py (they read Muse snapshots), scripts/nhl_muse_fetch* and its RUNTIME_REGISTRY entry, B-134 in
+ROLLING_BACKLOG.md, Muse's snapshot paths in the archive (snapshots/<date>/...).
+
+1. Trace, per snapshot family: Muse writes at time X -> what on the box fetches it and when -> which filter reads it -> which cell / band
+   decides after it. Measure the latency on the last three days from file timestamps and box logs (light reads). Table: family, written,
+   on box, read by, decision time, "in time? Y/N".
+2. Fix what is broken in a fetch that already exists (small, tested). For a family with no path to the box, build the vendoring path
+   (B-134's recommended option) behind a default-OFF key in ALL cases: switching it on is a separate step Earl approves by exact name, after
+   memory is green, and a pin bump is his PREREG amendment (nhl_depth feeds H-DEPTH-NHL-1, frozen). Do not edit filters/nhl_depth.py until
+   153.1 has merged #760 (it edits that file); rebase first.
+3. ASSET_REGISTRY consumer rows for what you prove (own rows). Handoff (10 minutes): the table and what changed.
+END OF BLOCK
+```
+
+### W153.6 — THE ONE DEPTH LEAD, RE-SCORED WITH ~3x THE GAMES: NBA SHOT ZONES ON 2025-26 SPREADS AND TOTALS
+
+```
+W153.6 - PROOF (P2: the Muse shot-zone split, H-DEPTH from W151.4, pooled +4.1c [-0.4, +8.3] on 199 held-out moneyline games, detectable 5.5c)
+- MODEL: Sonnet
+PURPOSE: the only depth split this window with a positive pooled lead was scored on 397 priced moneyline games. 152.2 found 2025-26 NBA spread
+history in Kalshi's public candles (a 1-in-3 sample of 442 games). Re-score the same split, unchanged, on more data.
+
+READ FIRST: COMMON_RULES_W153.md (rule 3: no NBA row from the 2026-27 season). 12_EXPLORATORY/archive_nba_split/ (COVERAGE.md, RESULT.md,
+score.py: the split, its leaves and its 2024-25 profiles are FIXED; do not re-cut leaves after seeing data), 12_EXPLORATORY/earned_leaf/
+replication/ fetch scripts (NBA transfer used them), RESULT_W110_2.md.
+
+0. **Before fetching any price:** commit 12_EXPLORATORY/archive_nba_split/SPEC_W153_6.md defining the arms for spreads and totals (W151.4's
+   FADE is the W109.1 moneyline tree; a total has no favourite: say what ride / fade mean there) and the held-out set: **only games dated
+   after the last game W151.4 used for training** (its terciles and arms were fit on the first 198 2025-26 games by date, RESULT.md ~lines
+   4-5). Anything earlier is in-sample and is not scored.
+1. Data: 2025-26 KXNBASPREAD and KXNBATOTAL from public candles at the bot's grid, fetched into your own folder (152.2's caches are
+   gitignored and not on main; the endpoint is rate-capped; 153.4 fetches NFL only). Count games.
+2. Score the split as W151.4 defined it (same leaves, same 2024-25 profiles; arms per SPEC_W153_6.md) on the held-out games only: pooled first, per leaf per arm, net after
+   the taker fee, time-split held out, game-clustered, power beside every number. Report moneyline, spread and total separately and pooled.
+3. Update the W151.4 HYPOTHESIS_DOCTRINE row (H-DEPTH-ARCH-2) with the result. If it holds, write what a pooled forward test would look like as a
+   PROPOSAL for Earl's B-198 decision (not a PREREG).
+4. Handoff (10 minutes): one sentence (the split made X on N games, detectable >= Y), the table, the routing in words.
 END OF BLOCK
 ```
 
@@ -271,7 +270,8 @@ END OF BLOCK
 > **SW-11 (12-07 ~17:50 PT), new:**
 > **DONE 2026-12-07 17:37 PT (operator: "Go ahead and switch them off"):** SW-10's two leftover scheduled tasks are disabled. Was: switch off two of SW-10's scheduled tasks: "H-EXEC-4 Look 2 (12-08)" (11:00Z) and "After Look 2: retire markout, lift NFL withholding" (11:40Z). My copies run first (10:10Z, 10:50Z) and ownership is logged in DECISION_LOG, so theirs should stand down; switching them off removes the risk.
 > **Muse:** the 12-07 message was applied 05:00Z (16 jobs, 83 runs/week, STATUS 1.32 MB -> 0.33 MB). **Reply to send now** (in chat and below): IG unfollow watch stays off this week (your call: say the word to turn it on); feed-pulse jobs: does it cost usage; claim order C-5889 then the 61 cut-off chunks; usage % in HEARTBEAT.
-> **Unit of testing (B-198), right after Look 2:** coarser leaves / pooled or sequential / fill-based tests vs one earned leaf a year. 152.2 tells us, on a season the leaf never saw, whether its rule replicates; that is the concrete case for the decision.
+> **Unit of testing (B-198) - decide now; the window recommends (a)+(b):** 152.2 showed the one earned leaf does not replicate on independent data (-0.4c on 196 games), and 1 BH pass in 83 leaf tests is what chance gives. (a) **No new 15-game leaf tests**; existing frozen ones run to their looks. (b) **New forward tests at the split / mechanism level, pooled across leaves, with sequential monitoring** (e.g. the NBA shot-zone split if 153.6 holds), each with power and a decision date this season stated up front. (c) **Fill-based execution tests** once 153.2 restores fills. Your call: (a)+(b) now, (c) after 153.2; or something else.
+> **B-134 - Muse snapshot files on the box:** the window recommends **vendor** the small daily snapshot files into the bot repo at a pinned archive SHA (the box already pulls the repo; no token on the box). 153.5 builds that path OFF either way; switching it on is a separate step you approve by name once memory is green (and a pin bump is a PREREG amendment, yours).
 > **151.4 and B-134:** once the archive split is scored, putting its small derived table on the box is your open B-134 call (vendor at a pinned SHA, recommended). Nothing reaches the box until you say yes.
 
 > **SW-10 handoff (12-07) — open for Earl, one line each, SW-11 owns them:**
