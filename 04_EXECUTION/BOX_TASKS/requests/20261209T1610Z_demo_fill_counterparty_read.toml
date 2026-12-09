@@ -1,0 +1,2 @@
+task = "demo_fill_counterparty_read"
+note = "W154.1: who is on the other side of demo fills, demo flow per day 11-29..12-08; read-only, one job alone"
