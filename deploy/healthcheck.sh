@@ -14,7 +14,7 @@
 #   4  kelly_fraction 0.0 on T1_MULTI_DAY and T4M_PROJ (ADR-0048). A superseding ADR that
 #      reactivates sizing must update this check -- red is the point, it forces the review
 #   5  deploy/demo_fill.env present, not group/world-writable, unmodified vs git HEAD
-#   6  services t4-mlb and pmbot-web-dashboard active (WARN on restarts)
+#   6  services t4-mlb and pmbot-web-dashboard active (WARN on restarts); t4-mlb registered paused prints PAUSED (W155.5)
 #   7  required cron arms present in crontab (WARN: live cron scripts with no deploy/cron* mirror, GG-676)
 #   8  deploy truth (scripts/ops/deploy_truth.py): failed deploy / stale pending restart / stale service code
 #   9  Kalshi DEMO API reachable (read-only GET, 2 tries)
@@ -119,6 +119,11 @@ fi
 
 # 6. services
 for svc in t4-mlb pmbot-web-dashboard; do
+    # W155.5: t4-mlb registered `paused` in RUNTIME_REGISTRY.toml (MLB off-season) is stopped on purpose: print PAUSED, no fail.
+    if [ "$svc" = "t4-mlb" ] && PAUSED_MSG="$(python3 "$PROJ/scripts/deploy_restart_policy.py" --check-paused --repo "$PROJ" 2>/dev/null)"; then
+        pass "$PAUSED_MSG"
+        continue
+    fi
     if [ "$("$SYSTEMCTL" is-active "$svc" 2>/dev/null)" = "active" ]; then
         NR="$("$SYSTEMCTL" show "$svc" -p NRestarts --value 2>/dev/null || echo 0)"
         if [ -n "${NR:-}" ] && [ "${NR:-0}" != "0" ]; then warn "$svc active but NRestarts=$NR"; else pass "$svc active, 0 restarts"; fi
