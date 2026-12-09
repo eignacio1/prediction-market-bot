@@ -1,3 +1,19 @@
+<!-- session-meta
+task_id: W153.6
+tier: MICRO
+timestamp: 2026-12-09T05:10:00Z
+commit: 63f811d
+one_line_summary: W153.6: Muse shot-zone split on 294 held-out spread/total games made -2.5c [-3.8,-1.2]; does not hold across markets (parked).
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: PROOF
+gap_measure: P2
+gap_delta: P2 +1 verdict (H-DEPTH-ARCH-2 closed on this look; RESULT_W153_6.md @ 63f811d)
+pattern_sweep: n/a (no defect fixed)
+surface_delta: 0
+-->
+
 # SESSION HANDOFF W153.6 (2026-12-09) PROOF: Muse shot-zone split re-scored on held-out spreads and totals
 
 **One sentence:** the split, unchanged, made -2.5c per contract [-3.8, -1.2] on 294 held-out 2025-26 spread and total games, detectable >= 1.7c, so it does not hold across markets (H-DEPTH-ARCH-2 closed on this look, parked for R&D).
@@ -16,3 +32,7 @@
 - Deviations to know: FADE on spreads/totals is "complement of ride", not W151.4's tree FADE (no model probability exists); rows limited to mid 0.25-0.75 (declared before data); moneyline excludes the 3 games on 03-17; game start times copied from W152.2's H-EDGE-5 milestone cache (gitignored, not re-fetched).
 - TO RUN: none.
 - Not verified: the split's directional hit rate (this look scores arms after costs only); CI on main at time of writing; the 3 moneyline games with p_t3 on 03-17 were excluded, so moneyline is 196 not 199.
+
+**Strategic decisions this session:** one result row in DECISION_LOG: H-DEPTH-ARCH-2 closed on this look, parked for R&D.
+**One thing pending:** merge PR #768 after CI; Earl's call only if he wants a moneyline-only forward test (~360 games at the point estimate).
+**Resume:** `gh pr checks 768` from the W153.6 worktree.
