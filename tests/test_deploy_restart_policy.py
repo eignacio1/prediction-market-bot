@@ -76,6 +76,7 @@ def test_main_writes_outputs(tmp_path, monkeypatch):
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summ))
     monkeypatch.setattr(drp, "fetch_schedule", lambda *a, **k: LIVE)
+    monkeypatch.setattr(drp, "t4_mlb_pause", lambda repo: (False, ""))   # W155.5: the repo registry has t4-mlb paused; this test is the live-game path
     drp.main(["--repo", str(ROOT)])  # no before/after -> unknown changes -> live game -> skip
     assert "restart_t4=false" in out.read_text() and "verdict=skip_live_game" in out.read_text()
     assert "NOT restarted" in summ.read_text()

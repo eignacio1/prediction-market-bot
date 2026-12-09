@@ -47,7 +47,7 @@ def main(argv=None) -> int:
     ap.add_argument("--text", help="draft file to check instead of the queue's NOW section")
     a = ap.parse_args(argv)
     src = Path(a.text) if a.text else ROOT / "04_EXECUTION" / "ACTIVE_QUEUE.md"
-    body = now_section(src.read_text())
+    body = now_section(src.read_text())  # ledger-read-ok: the queue or a wave draft, a small markdown file
     files = git_files()
     basenames = {Path(f).name for f in files}
     findings: list[str] = []
@@ -86,7 +86,7 @@ def main(argv=None) -> int:
         where = ["03_DECISIONS", "02_ARCHITECTURE_DESIGN", "04_EXECUTION/ROLLING_BACKLOG.json", "05_RESEARCH_EXPERIMENTS", "12_EXPLORATORY"]
         if not grep_repo(tid, where):
             findings.append(f"ID unknown to the gap log / doctrine / backlog / experiments: {tid}  | {line_of(tid)}")
-    tasks_src = (ROOT / "scripts" / "box_tasks.py").read_text()
+    tasks_src = (ROOT / "scripts" / "box_tasks.py").read_text()  # ledger-read-ok: source file, not a ledger
     for t in sorted(set(TASK_RE.findall(body))):
         if f'"{t}"' not in tasks_src and not NEW_HINT.search(line_of(t)):
             findings.append(f"BOX TASK not in the allowlist: {t}  | {line_of(t)}")
