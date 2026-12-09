@@ -1,0 +1,14 @@
+{
+ "muse_regular_games": 1312,
+ "markets_2025_26_settled": 2908,
+ "markets_dropped_other_season": 420,
+ "priced_games": 1309,
+ "drops": {
+  "no_event_parse": 0,
+  "no_muse_match": 142,
+  "no_fav_close": 3,
+  "not_two_markets": 0,
+  "playoff_or_unlisted": 0
+ },
+ "kalshi_events_2025_26": 1454
+}

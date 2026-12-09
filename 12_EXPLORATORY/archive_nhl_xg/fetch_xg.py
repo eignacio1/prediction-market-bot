@@ -31,7 +31,7 @@ FOLDER = "L3-split/nhl/splits/"
 SITUATIONS = ("all", "5on5")
 METRICS = ("goalsFor", "goalsAgainst", "xGoalsFor", "xGoalsAgainst", "highDangerxGoalsFor", "highDangerxGoalsAgainst",
            "shotAttemptsFor", "shotAttemptsAgainst", "iceTime")
-CLAIM = re.compile(r"game (\d+) vs (\w+) \((HOME|AWAY), (\d{8})\), situation=(\w+)")
+CLAIM = re.compile(r"game (\d+) vs ([\w.]+) \((HOME|AWAY), (\d{8})\), situation=(\w+)")
 QUEUE_ROW = re.compile(r"\| C-(\d+) \| NHL \| moneypuck team game-level \| Team=([\w.]+) \| (\S+) \|")
 
 
