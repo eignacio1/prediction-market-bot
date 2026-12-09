@@ -550,3 +550,10 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
   (my #757) never covered this job. No paste was sent to Muse; nothing was wrong with Muse.
 - **Fix:** nhl closes excluded from the dark check before 10:30 PT; re-run end-to-end clean (W98's rule). Slot map gaps are checked against
   Muse's job table at every Monday review.
+
+## W103 - 2026-12-09 21:20Z (SW-11) - keep-both conflict resolution applied to code and JSON
+- **What:** landing #779, the window's keep-both resolver (meant for append-only logs) also resolved `scripts/running_inventory.py` and
+  `RUNNING_INVENTORY.json`, and the merge was pushed to the PR branch before the module's own tests ran. Result: `switch:ARM_BOOK_CAPS` sat in
+  both EVIDENCE_PATHS and NO_PATH; test_running_inventory failed. Caught before merge to main.
+- **Fix:** entry removed, 65 tests pass, `--check` clean; the resolver now refuses any non-markdown file. Rule: code / JSON conflicts are
+  resolved by reading both sides, and every touched module's tests run before any push.
