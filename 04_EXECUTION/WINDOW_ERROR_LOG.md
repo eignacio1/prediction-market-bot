@@ -516,3 +516,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ### W97 — 2026-12-08 · SW-11 · The D13 flip broke four tests on main, and a terminal paid for it [PROCESS]
 **What:** I flipped PM_EARNED_LEAF_TAKER and PM_NFL_PER_LEAF_SCOPE in deploy/demo_fill.env with a direct push to main (af0636b). Four tests asserted the shipped lines were commented OFF (test_demo_fill_policy.py, test_w149_2_nfl_scope.py). The test suite is skipped on pushes to main, so I saw nothing; every PR after it went red (#759, #760), and the W152.2 terminal spent its session close fixing the tests (f8dae38, 19:11 PT): the "1 hour session end" Earl flagged.
 **Rule:** before any window push that changes a config, switch or registry status, grep tests/ for the file and the key, and run those tests locally; a window change that flips a guarded state updates its guard in the same commit.
+
+## W98 - 2026-12-09 03:55Z (SW-11) - muse_check crashed on its all-clear path
+- **What:** PR #757 (mine) renamed the heartbeat parse into `heartbeat_budget()` but left `len(hb)` in the "Muse OK" print. Tests only covered the budget parser, so the checker raised NameError exactly when Muse was healthy; every alarm path still worked.
+- **Found:** Earl's 19:51 PT "Is Muse running good?" - the first run since #757 with zero findings.
+- **Fix:** removed the stale reference (main, this commit); check re-run clean. Rule: a checker change runs end-to-end once on live data before it merges, not only its unit tests.
