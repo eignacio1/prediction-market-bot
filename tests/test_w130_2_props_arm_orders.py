@@ -244,3 +244,32 @@ def test_cluster_cut_applies_only_when_switch_on(env):
     env.sw["PROPS_SIZE_FOR_CUTS"] = "on"
     r = _same_ticker_two_leaves(env)
     assert r["event"] == pao.SKIP_EVENT and r["reason"].startswith("size_zero:") and len(env.client.calls) == 1
+
+
+# ---- W156.5 (B-148): prop skips carry the logged YES mid, so D6 layer 2 is credited from them -------------------------------
+
+def test_skip_after_field_check_carries_mid_yes_and_credits_layer2(env):
+    from prediction_market_bot.decision_trees.coverage import price_evidence
+    r = go(env, row(mid=0.64, start="2026-12-02T09:30:00+00:00"))  # outside_band skip: no price_yes, but the market was read
+    assert r["reason"] == "outside_band" and "price_yes" not in r and r["mid_yes"] == 0.64
+    assert price_evidence(lines(env)) == {("NBA_PLAYER_POINTS", "T3")}
+
+
+def test_rows_before_the_field_check_carry_no_price_and_credit_nothing(env):
+    from prediction_market_bot.decision_trees.coverage import price_evidence
+    r = go(env, row(applied=False))  # no_split_applied: ineligible, never read the market
+    assert "mid_yes" not in r and price_evidence(lines(env)) == set()
+
+
+def test_order_row_golden_price_fields_and_flat_stake_unchanged(env):
+    r = go(env, row(mid=0.70))
+    assert (r["price_yes"], r["mid_yes"], r["stake_usd"], r["side"]) == (0.70, 0.70, 1.0, "yes")
+    assert env.client.calls[0]["mid_price"] == 0.70 and env.client.calls[0]["size_usd"] == 1.0
+
+
+def test_d6_read_slim_loader_keeps_mid_yes():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("d6r", Path(pao.__file__).resolve().parents[3] / "scripts" / "d6_read.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert "mid_yes" in m.ORDER_KEYS

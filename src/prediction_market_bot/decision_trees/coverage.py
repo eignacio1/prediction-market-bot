@@ -157,10 +157,11 @@ def order_evidence(orders, fills_for=None, epoch_iso: str = GG1771_EPOCH_ISO) ->
 
 
 def price_evidence(props_orders) -> set:
-    """W143.1: cells whose props arm-order rows logged a market price (``price_yes``, set on every placed or would-be order after the placement
-    rule read the book). That is layer-2 market-state evidence for a cell the frozen leaf map has no leaves for (the 12 NBA prop cells).
-    Skips carry no price and never count."""
-    return {(r.get("market_type"), r.get("band")) for r in props_orders or [] if r.get("price_yes") is not None}
+    """W143.1 / W156.5: cells whose props arm-order rows logged a market price: ``price_yes`` (placed or would-be orders, after the placement
+    rule read the book) or ``mid_yes`` (the shadow row's YES mid, written on every row that got past the field check, skips included).
+    That is layer-2 market-state evidence for a cell the frozen leaf map has no leaves for (the 12 NBA prop cells). A count only; no score."""
+    return {(r.get("market_type"), r.get("band")) for r in props_orders or []
+            if r.get("price_yes") is not None or r.get("mid_yes") is not None}
 
 
 def ledger_evidence(rows) -> Dict[Tuple[str, str], dict]:

@@ -1,0 +1,10 @@
+# Handoff W156.5 - B-148, why prop order rows earn no D6 layer-2 credit
+
+- vision_pillar: DEPTH (D6 layer 2, 12 NBA prop cells) | gap_measure: B-148 | gap_delta: 0 until the next d6_read shows props_credit | surface_delta: 0 (one extra float on an existing log row)
+- **Cause (from code; not confirmed on box rows):** `coverage.price_evidence` credits only rows with `price_yes`. `props_arm_orders.act` writes `price_yes` only on `arm_order` / would-order rows, after `pol.decide` returns SUBMIT. Every skip before that (outside_band, tip_passed, already_ordered, size_zero, caps, cash, listing, placement) has none. The 12-05 read's 1,252 rows were therefore credited nothing. The newest d6_read on main is 20261205T074557Z; it has no `props_skip_counts`, so the real skip mix is unread.
+- **Fix:** `props_arm_orders.py`: `base["mid_yes"] = float(mid)` right after the missing-field check (the shadow row's logged YES mid). `coverage.price_evidence` also credits `mid_yes`. `scripts/d6_read.py`: `ORDER_KEYS` += `mid_yes` (outside 156.5's listed files; without it `load_rows_slim` drops the field; one word). Nothing ordered, sized or priced changes. Rows skipped before the field check (ineligible, no candidate, host/kill-switch) still carry no price.
+- **Tests:** 4 new in `tests/test_w130_2_props_arm_orders.py` (skip carries mid_yes and credits; early skip credits nothing; order-row golden with flat $1 stake and mid_price unchanged; d6_read keeps the key). 38 pass with test_route_coverage and test_w130_5_d6_read.
+- **Projected (not measured):** once the box runs this code, new prop rows carry `mid_yes`; the next d6_read should list the NBA prop cells with a logged price in `props_credit`, and NBA layer 2 should go 12 -> up to 24 cells. Old rows stay uncredited (no backfill).
+- **Counts only**, no arm scoring (rule 3). No EXP-NBAPROPS-001/002 row read.
+- **Not verified:** box rows, the live skip-reason mix, the box deploy of this code (the window deploys), and the projected d6 layer.
+- **TO RUN:** `d6_read` after deploy plus ~1 NBA evening, to confirm `props_credit` is non-empty.
