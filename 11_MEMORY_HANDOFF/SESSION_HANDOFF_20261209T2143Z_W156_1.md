@@ -1,7 +1,7 @@
 <!-- session-meta
 task_id: W156.1
 tier: STANDARD
-timestamp: 2026-12-09T22:05:00Z
+timestamp: 2026-12-09T21:43:00Z
 commit: see PR
 one_line_summary: W156.1: placement variants (cross / rest 20-60-300 s / 1 tick inside) on the production counterfactual read, built not run; 156.1-A answers the taker-fill mechanism from code + 154.1, withdrawal-vs-consumption left open
 gg_touched: GG-2073 (pointer, stays OPEN), GG-527 (label rule)
