@@ -1,0 +1,2 @@
+task = "demo_fill_rearm_check"
+note = "SW-11: forward fills stalled 12-03 -> 12-08; is the demo order path disarmed?"

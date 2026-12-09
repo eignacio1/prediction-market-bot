@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "SW-11: pre-flip deploy check (FLIP_W149_2 step 2)"

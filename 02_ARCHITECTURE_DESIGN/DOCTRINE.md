@@ -1,6 +1,6 @@
 # DOCTRINE — the binding strategy, in one place
 
-**Last reviewed:** 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+**Last reviewed:** 2026-12-08 (SW-11: §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
 Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
 
 *Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
@@ -23,6 +23,32 @@ gold, or no bet.**
 - `model_p > market + vig` is the FADE arm's entry rule, nothing more.
 - Worked example (operator 11-10): simulations say the favourite wins 39 of 40; at 90c ride (+7.5c, small fee); at 97c no bet (+0.5c,
   one upset costs ~32 wins). The tree checks the simulation AND the price.
+
+## 1a. Three phases around every decision: preparation, incident, post-incident (operator 2026-12-08 16:13 / 16:16 PT)
+> "I'm thinking about the decision tree as preparation, incident, post incident" ... "this structure was always assumed given my rigorous
+> back and forth on how I wanted this to be a decision tree router not a "i think the 9ers will win so we bet $200 on the ML" bot but it's
+> good to get it documented so we can layer accordingly"
+
+The layers in §1 say WHAT the tree uses; the bands in §5 say WHEN it decides; the phases say WHERE in a decision's life each piece works.
+Every component belongs to exactly one phase, and each phase is built, run and measured in its own right.
+- **Preparation** (before the decision): everything that turns the world into inputs. Data and its intake (box feeds, Muse's archive),
+  the per-sport engines and their simulated probability, PAM, the depth factors and their point-in-time features, market-state tracking
+  (price, move, ladder, book, time to start), pre-registrations.
+- **Incident** (the decision and its execution): the tree, at its band, reads the prepared inputs and picks the arm per leaf; risk / sizing
+  (Kelly 0 until G6); the order is placed and fills or does not. Each (cell, band) decision is its own incident; in-play bands decide repeatedly.
+- **Post-incident** (what happened, and what it teaches): settlement; per-order attribution - filled or not and why, price after the fill
+  (markout), closing-line value, the model and the market each against the result; scored looks; and the routing change a pre-registered
+  look allows, made as a reviewed, versioned change (never an automated refit in production; models stay frozen, Hard Rule 4; changes to
+  frozen tests are the operator's). It is the phase that closes the loop.
+- **Two clocks.** The bet's clock (prepare -> decide and fill -> settle and learn) and the game's clock. A goal, an injury or a lead change
+  starts a new decision on the game's clock: the in-play bands run their own preparation, incident and post-incident. The momentum arm can
+  trade on either clock (pre-start and in play).
+- **Layer accordingly.** A component is reported with its phase, and the built-vs-running measure (R1 / R2, CLAUDE.md north star) is
+  reported per phase, by component kind (n/a until B-203). A thin phase is flagged and gets a block alongside the build, never instead of it
+  (the build continues on every lane, operator 11-09; ranking 10-27). As of 2026-12-08
+  preparation is the deepest phase and post-incident the thinnest (the forward fill sample stalled for five days: flagged 12-06 but not verified, then confirmed at H-EXEC-4 Look 2 on 2026-12-08).
+- This is not a betting bot that backs a pick ("I think the 9ers will win, $200 on the moneyline"). The tree routes; the phases make sure
+  what it routes on is prepared, executed and then learned from.
 
 ## 1b. Where we are, and the words we use (operator 2026-11-10 21:56 PT)
 > "I literally do not want a single fucking chance of you or any window coming up to me talking about "no edge" bc we can't beat the
