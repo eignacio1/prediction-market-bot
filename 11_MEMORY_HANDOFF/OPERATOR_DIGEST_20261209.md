@@ -29,3 +29,7 @@ We found a measuring mistake: an earlier read of the demo market's trade flow wa
 
 ## W155.2 — would production have filled our demo orders? (EXECUTION, counterfactual)
 Built the tool that checks, for each demo order, whether the real Kalshi market traded at or through our price while the order would have been resting. Nothing has been run yet, so there are no results. Everything it prints is labelled "not execution evidence" and feeds no execution or H-EXEC-4 number. One call for you: the no-peeking rule might apply to it; I read it as allowed because it joins no fills or outcomes. Still zero real money at risk.
+
+## W156.1 — placement test and the demo-venue question (EXECUTION)
+We built a tool that will answer, after the 12-15 check, which way of placing orders gets filled at a good price: pay up now, wait at the market price, or sit one cent better. It runs on real Kalshi prices only. It is built, not run, and nothing was bet.
+On the demo problem: our "waiting" orders were filled instantly as buyers because they were priced off the real market while the demo market sat elsewhere. Whether the demo venue's sellers left or we used them up is still unknown. One read answers it; it needs filing, and its default stopped a week early, so we added a fixed version. No change to any order path. Zero real money at risk.

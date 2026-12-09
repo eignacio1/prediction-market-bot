@@ -567,3 +567,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
   disservice to the next window"; 13:26 PT: "Trust but verify").
 - **Fix:** `04_EXECUTION/WAVE_BLOCKS/PREFLIGHT_TEMPLATE.md`, filled and committed as PREFLIGHT_W<n>.md before the first block of every wave;
   the auditor checks the wave against it. No handoff until the operator asks for one.
+
+## W105 - 2026-12-09 22:00Z (SW-11) - two tactical misses in the 156 addendums, caught by the strategic auditor (first test of the 13:33 PT rule)
+- 156.3-A asked for API-Sports' call budget (already measured: W142.6, W148.5) and treated API-Sports as able to restore the FLOW cells (it has no
+  down / distance / possession). 156.1-A (cost curve) would have read forward shadow half-spreads, a rule 3 grey zone, while Earl's own 12-09
+  investigation request (DECISION_LOG ~l.3939) had no block. The pre-flight table was not filled before the addendums were written.
+- **Fix:** both addendums replaced. The pre-flight table is filled before addendums too; an addendum is a block.

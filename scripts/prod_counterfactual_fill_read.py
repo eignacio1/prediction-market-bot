@@ -33,12 +33,32 @@ Sections, each over a deterministic STRATIFIED sample (day x family x arm, at mo
 What it never does: read a demo fill, settlement, close, outcome or P&L (rule 3; tests pin it), touch Look 3 or H-EXEC-4 code, or use the demo
 venue. Streams everything; keeps small tuples; peak <= 60 MB; a wall-clock budget bounds the fetches and every skip is a printed number.
 Not verified: the +-30 min book coverage and the 1-min candle bid/ask on production are public-API behaviours checked only on fixtures here;
-Kalshi's live / historical tier cut for older markets is tried in both paths and counted when both fail."""
+Kalshi's live / historical tier cut for older markets is tried in both paths and counted when both fail.
+
+W156.1 (--variants): the same production tape and the same stratified sampler, asked a different question: which PLACEMENT RULE would have
+filled, and at what cost, on the orders we will place once real execution starts (G6)? Per sampled order, five variants priced off the
+production own-side touch at submit (the last quoted 1-min candle ending at or before submit, at most 120 s old; mid = the touch mid):
+  X0    cross at the production touch (pay the ask). Taker: counted as filled whenever a quote exists (candles carry no depth, so size is
+        assumed, not tested).
+  R20 / R60 / R300   rest at the touch (our bid) for 20 / 60 / 300 s. FILL counts only prints STRICTLY THROUGH our price on the hitting side
+        (queue priority: a print at our price may have gone to the orders ahead of us); at-price prints are reported beside it.
+  I60   rest one tick inside the touch (bid + 1 tick) for 60 s. We would be alone at that price, so a print AT or through it is its main fill;
+        strictly-through is beside it. A spread of one tick leaves no room inside: counted ``no_room``, never filled in.
+Per family x arm x variant: n, counterfactual fill rate, cost vs the production mid at submit (cents, buyer pays +), markouts at +1 and +5 min
+(own-side mid of the production 1-min candle at fill time + horizon, minus our price; X0's clock starts at submit), and the expected markout
+per quoted order (an unfilled order is 0). Every interval is a game-clustered 95% (bootstrap over games, fixed seed); under MIN_GAMES_CI games
+the point is printed with no interval. No quote at submit, no candle at the horizon, a failed read: counted, never filled in. Counts, prices
+and markouts only; no demo fill, settlement, outcome or P&L is read. 155.2's own output (no --variants) is unchanged, byte for byte (tested).
+Not verified: the live Kalshi candle / trade shapes and the historical tier for older markets; tick = 1 cent; queue position beyond "strictly
+through"; whether our own order would have moved the price."""
 from __future__ import annotations
 
 import argparse
+import bisect
+import hashlib
 import json
 import math
+import random
 import re
 import statistics
 import sys
@@ -178,11 +198,17 @@ def load_orders(orders_path, policy_path, lo: float, hi: float) -> Tuple[List[di
     return out, meta
 
 
-def stratified_sample(orders: List[dict], per_stratum: int) -> List[dict]:
-    """Deterministic: per (day, family, arm) the orders sorted by (ts, id), evenly spaced, at most ``per_stratum``. No randomness, no outcome."""
+def week_of(day: str) -> str:
+    y, w, _d = datetime.strptime(day, "%Y-%m-%d").isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def stratified_sample(orders: List[dict], per_stratum: int, period: str = "day") -> List[dict]:
+    """Deterministic: per (day, family, arm) the orders sorted by (ts, id), evenly spaced, at most ``per_stratum``. No randomness, no outcome.
+    ``period="week"`` (W156.1) strata by ISO week instead of day; the default is 155.2's."""
     strata: Dict[tuple, List[dict]] = defaultdict(list)
     for o in orders:
-        strata[(o["day"], o["family"], o["arm"])].append(o)
+        strata[(o["day"] if period == "day" else week_of(o["day"]), o["family"], o["arm"])].append(o)
     out: List[dict] = []
     for k in sorted(strata):
         rows = sorted(strata[k], key=lambda x: (x["ts"], x["id"]))
@@ -249,7 +275,7 @@ def norm_candle(c: dict) -> Optional[dict]:
     return {"end": end, "yes_bid": cents(c.get("yes_bid"), "close"), "yes_ask": cents(c.get("yes_ask"), "close")}
 
 
-def fetch_candles(prod: ProductionPublic, ticker: str, t0: float, t1: float, budget: Budget) -> Optional[List[dict]]:
+def fetch_candles(prod: ProductionPublic, ticker: str, t0: float, t1: float, budget: Budget, retry_empty: bool = False) -> Optional[List[dict]]:
     """Production 1-min candles for ``ticker`` over [t0, t1], live path first then historical, chunked at 48 h. None on failure / no budget."""
     out: List[dict] = []
     a = int(t0)
@@ -260,9 +286,11 @@ def fetch_candles(prod: ProductionPublic, ticker: str, t0: float, t1: float, bud
             return None
         j = None
         for path in (f"/series/{series_of(ticker)}/markets/{ticker}/candlesticks", f"/historical/markets/{ticker}/candlesticks"):
-            j, _st = prod.get(path, start_ts=a, end_ts=b, period_interval=1)
-            if j is not None:
-                break
+            jj, _st = prod.get(path, start_ts=a, end_ts=b, period_interval=1)
+            if jj is not None:
+                j = jj
+                if jj.get("candlesticks") or not retry_empty:  # W156.1: an empty live answer may mean "older than the live tier": try historical
+                    break
         if j is None:
             return None
         out.extend(x for x in (norm_candle(c) for c in (j.get("candlesticks") or [])) if x is not None)
@@ -542,18 +570,363 @@ def render(res: dict, detail_days: bool = True) -> str:
     return head + ("\n" + body if body else "") + foot
 
 
+# ================================================================ W156.1: placement variants (--variants)
+# Everything below is new; 155.2's run() / render() above are not called by it and are not changed by it.
+
+VARIANTS = ("X0", "R20", "R60", "R300", "I60")
+VARIANT_NOTE = {"X0": "cross at the touch (pay the ask)", "R20": "rest at the touch 20 s", "R60": "rest at the touch 60 s",
+                "R300": "rest at the touch 300 s", "I60": "rest 1 tick inside the touch 60 s"}
+REST_S = {"R20": 20, "R60": 60, "R300": 300, "I60": 60}
+QUOTE_MAX_AGE_S = 120            # the touch at submit is the last quoted 1-min candle ending at or before submit, at most this old
+HORIZONS = (60, 300)             # markouts at +1 min and +5 min
+MIN_GAMES_CI = 8                 # under this many games a point is printed with no interval
+BOOT_B = 400                     # bootstrap resamples of games (fixed seed per cell, so a re-run prints the same intervals)
+VAR_DEFAULT_FROM, VAR_DEFAULT_TO = "2026-11-06", "2026-12-14"   # the arm-order epoch to the day before Look 3 (12-15)
+VAR_MAX_TICKERS = 600            # ~4 calls per ticker at 0.3 s each: ~700 s of the 780 s box budget
+VAR_SECONDS = 700.0              # leaves the bootstrap and the render room inside the 900 s box timeout
+
+
+def game_key(ticker: str) -> str:
+    """The game segment of the ticker (KXNBASPREAD-26NOV30AAABBB-AAA5 -> 26NOV30AAABBB): spread, total, moneyline and props of one game share it."""
+    parts = str(ticker).upper().split("-")
+    return parts[1] if len(parts) > 1 else parts[0]
+
+
+def own_quote(c: dict, side: str) -> Tuple[Optional[float], Optional[float]]:
+    """(own-side bid, own-side ask) in cents from a normalised candle; (None, None) when the candle carries no quote."""
+    yb, ya = c.get("yes_bid"), c.get("yes_ask")
+    if yb is None or ya is None:
+        return None, None
+    return (yb, ya) if side == "yes" else (100.0 - ya, 100.0 - yb)
+
+
+def valid_quote(bid: Optional[float], ask: Optional[float]) -> bool:
+    """Two-sided and uncrossed: a one-sided or locked book has no mid, so it is not a touch."""
+    return bid is not None and ask is not None and bid > 0 and ask < 100 and ask > bid
+
+
+def quote_at_submit(candles: List[dict], ends: List[float], side: str, t0: float) -> Tuple[Optional[Tuple[float, float]], Optional[str]]:
+    """((bid, ask), None) from the last quoted candle ending at or before submit and at most QUOTE_MAX_AGE_S old; (None, why) otherwise.
+    Never a later candle: nothing after submit is used to price the order."""
+    i = bisect.bisect_right(ends, t0) - 1
+    while i >= 0 and t0 - candles[i]["end"] <= QUOTE_MAX_AGE_S:
+        bid, ask = own_quote(candles[i], side)
+        if bid is not None:
+            return ((bid, ask), None) if valid_quote(bid, ask) else (None, "one_sided")
+        i -= 1
+    return None, "no_candle"
+
+
+def mid_after(candles: List[dict], ends: List[float], side: str, t: float, dt: float) -> Optional[float]:
+    """Own-side mid of the first candle whose period ends at or after t + dt and within MARKOUT_MAX_GAP_S of it; None = no candle (counted)."""
+    i = bisect.bisect_left(ends, t + dt)
+    if i >= len(ends) or candles[i]["end"] - (t + dt) > MARKOUT_MAX_GAP_S:
+        return None
+    bid, ask = own_quote(candles[i], side)
+    return (bid + ask) / 2.0 if valid_quote(bid, ask) else None
+
+
+def first_prints(prints: List[dict], side: str, price: float, t0: float, t1: float) -> Tuple[Optional[float], Optional[float]]:
+    """(time of the first print STRICTLY THROUGH ``price``, time of the first print AT OR THROUGH it) on the hitting side within [t0, t1].
+    Hitting side = the taker bought the other side (it sold ours) or the tape did not say, as in 155.2. Prices compare at 0.01 c."""
+    opp = "no" if side == "yes" else "yes"
+    p = round(price, 2)
+    thr = at = None
+    for pr in prints:
+        if pr["ts"] < t0 or pr["ts"] > t1 or pr["taker"] not in (None, "", opp):
+            continue
+        px = round(pr["yes"] if side == "yes" else pr["no"], 2)
+        if px < p:
+            thr = pr["ts"] if thr is None else min(thr, pr["ts"])
+            at = pr["ts"] if at is None else min(at, pr["ts"])
+        elif px == p:
+            at = pr["ts"] if at is None else min(at, pr["ts"])
+    return thr, at
+
+
+def evaluate_variants(o: dict, prints: Optional[List[dict]], candles: Optional[List[dict]]) -> dict:
+    """One order, five placement variants. ``prints`` / ``candles`` None = the production read failed (counted, never guessed)."""
+    side, t0 = o["side"], o["ts"]
+    r: Dict[str, Any] = {"game": game_key(o["ticker"]), "quote": None, "why": None, "v": {}}
+    if candles is None:
+        r["why"] = "read_failed"
+        return r
+    ends = [c["end"] for c in candles]
+    q, why = quote_at_submit(candles, ends, side, t0)
+    if q is None:
+        r["why"] = why
+        return r
+    bid, ask = q
+    mid = (bid + ask) / 2.0
+    r["quote"] = {"bid": bid, "ask": ask, "mid": mid}
+    for v in VARIANTS:
+        if v == "X0":
+            price = ask
+        elif v == "I60":
+            price = bid + 1.0
+        else:
+            price = bid
+        d: Dict[str, Any] = {"price": price, "cost": price - mid, "placeable": True, "thr": None, "at": None, "primary": None, "mk": {}}
+        if v == "I60" and price >= ask:
+            d["placeable"] = False  # a one-tick spread leaves no room inside the touch: counted, not filled in
+            r["v"][v] = d
+            continue
+        ft: Optional[float] = None
+        if v == "X0":
+            d["primary"], ft = True, t0  # a taker at the touch; candles carry no depth, so size is assumed, not tested
+        elif prints is not None:
+            thr_t, at_t = first_prints(prints, side, price, t0, t0 + REST_S[v])
+            d["thr"], d["at"] = thr_t is not None, at_t is not None
+            d["primary"] = d["thr"] if v != "I60" else d["at"]   # queue priority at the touch; alone at the price inside
+            ft = thr_t if v != "I60" else at_t
+        for h in HORIZONS:
+            if d["primary"] and ft is not None:
+                m = mid_after(candles, ends, side, ft, h)
+                d["mk"][h] = None if m is None else m - price
+        r["v"][v] = d
+    return r
+
+
+def cluster_ci(pairs: List[Tuple[str, float]], key: str, boot: int = BOOT_B) -> Tuple[Optional[float], Optional[float], Optional[float], int]:
+    """(mean, lo, hi, games): the mean of the values and a game-clustered 95% percentile bootstrap (games resampled whole, seed fixed by ``key``).
+    Fewer than MIN_GAMES_CI games: lo = hi = None. No values: (None, None, None, 0)."""
+    if not pairs:
+        return None, None, None, 0
+    per: Dict[str, List[float]] = {}
+    for g, v in pairs:
+        a = per.setdefault(g, [0.0, 0])
+        a[0] += v
+        a[1] += 1
+    S = [a[0] for a in per.values()]
+    C = [a[1] for a in per.values()]
+    G = len(S)
+    mean = sum(S) / sum(C)
+    if G < MIN_GAMES_CI:
+        return mean, None, None, G
+    rng = random.Random(key)
+    idx = range(G)
+    ms = []
+    for _ in range(boot):
+        pick = rng.choices(idx, k=G)
+        ms.append(sum(S[i] for i in pick) / sum(C[i] for i in pick))
+    ms.sort()
+    return mean, ms[int(0.025 * boot)], ms[int(0.975 * boot) - 1], G
+
+
+def size_sample(population: List[dict], max_tickers: int, period: str = "week") -> int:
+    """The largest per-stratum cap whose sample touches at most ``max_tickers`` distinct tickers (the fetch cost), at least 1. Deterministic."""
+    best = 1
+    for k in range(1, 61):
+        if len({o["ticker"] for o in stratified_sample(population, k, period)}) > max_tickers:
+            break
+        best = k
+    return best
+
+
+def ticker_order(tickers) -> List[str]:
+    """A fixed pseudo-random order, so a wall-clock cut drops tickers evenly across families and arms, not the alphabet's tail."""
+    return sorted(tickers, key=lambda t: hashlib.sha1(t.encode()).hexdigest())
+
+
+def run_variants(orders_path, policy_path, prod: ProductionPublic, lo_day: str, hi_day: str, max_tickers: int = VAR_MAX_TICKERS,
+                 seconds: float = VAR_SECONDS, period: str = "week", now: Optional[datetime] = None, family: Optional[str] = None) -> dict:
+    now = now or datetime.now(timezone.utc)
+    lo = datetime.strptime(lo_day, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()
+    hi = datetime.strptime(hi_day, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp() + 86400
+    population, meta = load_orders(orders_path, policy_path, lo, hi)
+    if family:
+        population = [o for o in population if o["family"] == family]
+    k = size_sample(population, max_tickers, period)
+    sample = stratified_sample(population, k, period)
+    by_tk: Dict[str, List[dict]] = defaultdict(list)
+    for o in sample:
+        by_tk[o["ticker"]].append(o)
+    budget = Budget(seconds)
+    rows: List[Tuple[dict, dict]] = []
+    skipped: Counter = Counter()
+    horizon = max(REST_S.values()) + max(HORIZONS) + MARKOUT_MAX_GAP_S + 60
+    for tk in ticker_order(by_tk):
+        os_ = sorted(by_tk[tk], key=lambda x: x["ts"])
+        if not budget.ok():
+            skipped["budget_tickers"] += 1
+            skipped["budget_orders"] += len(os_)
+            continue
+        candles = fetch_candles(prod, tk, os_[0]["ts"] - QUOTE_MAX_AGE_S - 60, os_[-1]["ts"] + horizon, budget, retry_empty=True)
+        prints: Optional[List[dict]] = None
+        if candles is not None:  # no candles = no touch = no variant to price: the trades call is not spent
+            prints = []
+            wins: List[List[float]] = []
+            for o in os_:
+                if wins and o["ts"] - wins[-1][1] <= MERGE_GAP_S:
+                    wins[-1][1] = max(wins[-1][1], o["ts"] + max(REST_S.values()))
+                else:
+                    wins.append([o["ts"], o["ts"] + max(REST_S.values())])
+            for a, b in wins:
+                got = fetch_trades(prod, tk, a, b, budget)
+                if got is None:
+                    prints = None
+                    break
+                prints.extend(got)
+            if prints is not None:
+                prints.sort(key=lambda p: p["ts"])
+        for o in os_:
+            rows.append((o, evaluate_variants(o, prints, candles)))
+    return {"read_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "from": lo_day, "to": hi_day, "population": len(population), "orders_meta": dict(meta),
+            "sampled": len(sample), "per_stratum": k, "period": period, "max_tickers": max_tickers, "tickers": len(by_tk), "rows": rows,
+            "skipped": dict(skipped), "prod_stats": dict(prod.stats), "family": family}
+
+
+def _fp(m, lo, hi) -> str:
+    if m is None:
+        return "-"
+    return f"{100 * m:.0f}%" + ("" if lo is None else f" [{100 * lo:.0f},{100 * hi:.0f}]")
+
+
+def _fc(m, lo, hi) -> str:
+    if m is None:
+        return "-"
+    return f"{m:+.1f}" + ("" if lo is None else f" [{lo:+.1f},{hi:+.1f}]")
+
+
+def variant_cell(rs: List[dict], v: str, key: str) -> dict:
+    """Every printed number of one family x arm x variant cell, from the per-order results ``rs`` (placed orders with a quote at submit)."""
+    q = [r for r in rs if r["quote"] and r["v"][v]["placeable"]]
+    pairs: Dict[str, List[Tuple[str, float]]] = {"cost": [(r["game"], r["v"][v]["cost"]) for r in q]}
+    unread = 0
+    if v != "X0":
+        for name in ("thr", "at"):
+            pairs[name] = [(r["game"], 1.0 if r["v"][v][name] else 0.0) for r in q if r["v"][v][name] is not None]
+        unread = sum(1 for r in q if r["v"][v]["thr"] is None)
+    for h in HORIZONS:
+        pairs[f"mk{h}"] = [(r["game"], r["v"][v]["mk"][h]) for r in q if r["v"][v]["primary"] and r["v"][v]["mk"].get(h) is not None]
+    ev, ev_excl = [], 0
+    for r in q:
+        d = r["v"][v]
+        if d["primary"] is None or (d["primary"] and d["mk"].get(300) is None):
+            ev_excl += 1                      # a read that failed, or a fill with no +5 min candle: counted, not filled in
+        else:
+            ev.append((r["game"], d["mk"][300] if d["primary"] else 0.0))
+    pairs["ev5"] = ev
+    out = {"n": len(q), "games": len({r["game"] for r in q}), "unread": unread, "ev_excl": ev_excl,
+           "no_room": sum(1 for r in rs if r["quote"] and not r["v"][v]["placeable"])}
+    for name, pr in pairs.items():
+        out[name] = cluster_ci(pr, f"{key}/{name}")
+        out[name + "_n"] = len(pr)
+    return out
+
+
+def sample_table(rows: List[Tuple[dict, dict]]) -> Dict[tuple, Counter]:
+    t: Dict[tuple, Counter] = defaultdict(Counter)
+    games: Dict[tuple, set] = defaultdict(set)
+    for o, r in rows:
+        k = (o["family"], o["arm"])
+        c = t[k]
+        c["sampled"] += 1
+        if r["quote"]:
+            c["quoted"] += 1
+            games[k].add(r["game"])
+        else:
+            c[r["why"] or "no_candle"] += 1
+    for k, g in games.items():
+        t[k]["games"] = len(g)
+    return t
+
+
+def render_variants(res: dict) -> str:
+    tab = sample_table(res["rows"])
+    fam: Dict[str, Counter] = defaultdict(Counter)
+    for (f, _a), c in tab.items():
+        fam[f]["sampled"] += c["sampled"]
+        fam[f]["quoted"] += c["quoted"]
+    ok_fam = {f: c["sampled"] > 0 and c["quoted"] / c["sampled"] >= MATCH_MIN for f, c in fam.items()}
+    meta = res["orders_meta"]
+    L = [LABEL,
+         f"production counterfactual PLACEMENT VARIANTS {res['read_utc']}  orders {res['from']}..{res['to']}  in range {res['population']}  "
+         f"sampled {res['sampled']} (<= {res['per_stratum']} per {res['period']} x family x arm, sized to <= {res['max_tickers']} tickers)  tickers {res['tickers']}"
+         + (f"  family {res['family']} only" if res.get("family") else ""),
+         f"not fetched (budget) {res['skipped'].get('budget_orders', 0)} orders; unusable orders {meta.get('unusable', 0)}; "
+         f"production calls {res['prod_stats']}",
+         "production getter: board_survey_sports_store.Client (public, unauthenticated, " + bs.API + "); no demo call, no demo fill, no outcome.",
+         f"touch at submit = last quoted production 1-min candle ending at or before submit (<= {QUOTE_MAX_AGE_S} s old); price vs that mid; cents; buyer pays + .",
+         "", "SAMPLE (n per family x arm: sampled, quoted at submit, why not, games)",
+         "family/arm                sampled quoted games  no_candle one_sided read_failed  quoted%"]
+    for k in sorted(tab):
+        c = tab[k]
+        L.append(f"{k[0] + '/' + k[1]:<26} {c['sampled']:>6} {c['quoted']:>6} {c['games']:>5} {c['no_candle']:>10} {c['one_sided']:>9} {c['read_failed']:>11}  "
+                 f"{_pct(c['quoted'], c['sampled']):>6}")
+    L += ["", "FAMILY BAR (quoted at submit >= 50% of sampled, else 'no counterfactual' and no variant row)",
+          "family          sampled quoted  quoted%  verdict"]
+    for f in sorted(fam):
+        L.append(f"{f:<15} {fam[f]['sampled']:>7} {fam[f]['quoted']:>6} {_pct(fam[f]['quoted'], fam[f]['sampled']):>8}  "
+                 f"{'counterfactual' if ok_fam[f] else 'no counterfactual'}")
+    L += ["", "VARIANTS " + "; ".join(f"{v} = {VARIANT_NOTE[v]}" for v in VARIANTS),
+          "thr = a print STRICTLY through our price on the hitting side (queue-safe fill); at+ = at or through (the at-price print may have gone to "
+          "the queue ahead of us); cost = our price minus the mid at submit; mk1 / mk5 = own-side mid at fill + 1 / 5 min minus our price, over "
+          "primary fills (R: thr; I60: at+; X0: every quoted order); ev5 = mean mk5 per quoted order, an unfilled order counting 0. "
+          f"[95% game-clustered bootstrap; no interval under {MIN_GAMES_CI} games]",
+          "family/arm   var  n_q  games  thr                at+                cost               mk1 (n)                 mk5 (n)                 ev5"]
+    cells: Dict[str, dict] = {}
+    by_fa: Dict[tuple, List[dict]] = defaultdict(list)
+    for o, r in res["rows"]:
+        if ok_fam.get(o["family"]):
+            by_fa[(o["family"], o["arm"])].append(r)
+    var_lines: List[str] = []
+    for k in sorted(by_fa):
+        for v in VARIANTS:
+            c = variant_cell(by_fa[k], v, f"{k[0]}/{k[1]}/{v}")
+            cells[f"{k[0]}/{k[1]}/{v}"] = {"n": c["n"], "games": c["games"]}
+            thr = "(taker; size assumed)" if v == "X0" else _fp(*c["thr"][:3])
+            at = "" if v == "X0" else _fp(*c["at"][:3])
+            tail = f"  (unread {c['unread']})" if c["unread"] else ""
+            tail += f"  (no_room {c['no_room']})" if c["no_room"] else ""
+            tail += f"  (ev excl {c['ev_excl']})" if c["ev_excl"] else ""
+            var_lines.append(f"{k[0] + '/' + k[1]:<18} {v:<4} {c['n']:>4} {c['games']:>6}  {thr:<18} {at:<18} {_fc(*c['cost'][:3]):<18} "
+                             f"{_fc(*c['mk60'][:3])} ({c['mk60_n']}){'':<3} {_fc(*c['mk300'][:3])} ({c['mk300_n']}){'':<3} {_fc(*c['ev5'][:3])}{tail}")
+    tail_lines = [f"skipped: {res['skipped']}",
+                  "SUMMARY_JSON: " + json.dumps({"read_utc": res["read_utc"], "mode": "variants", "from": res["from"], "to": res["to"],
+                                                 "orders": res["population"], "sampled": res["sampled"], "per_stratum": res["per_stratum"],
+                                                 "families": {f: {"sampled": fam[f]["sampled"], "quoted": fam[f]["quoted"], "counterfactual": ok_fam[f]}
+                                                              for f in sorted(fam)},
+                                                 "cells": {f"{k[0]}/{k[1]}": {"sampled": tab[k]["sampled"], "quoted": tab[k]["quoted"], "games": tab[k]["games"]}
+                                                           for k in sorted(tab)}}, separators=(",", ":")),
+                  LABEL]
+    head = "\n".join(L)
+    foot = "\n" + "\n".join(tail_lines)
+    room = MAX_OUT - len(head) - len(foot) - 160
+    body = "\n".join(var_lines)
+    if len(body) > room:  # the cap cuts variant rows from the end (counted), never the sample table, the label or the JSON line
+        kept: List[str] = []
+        used = 0
+        for ln in var_lines:
+            if used + len(ln) + 1 > max(room, 0):
+                break
+            kept.append(ln)
+            used += len(ln) + 1
+        body = "\n".join(kept) + f"\n... variant rows cut by the output cap: {len(var_lines) - len(kept)} lines omitted (re-run with --family for one family)"
+    return head + "\n" + body + foot
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--orders", type=Path, default=ORDERS)
     ap.add_argument("--policy", type=Path, default=POLICY)
     ap.add_argument("--thin", type=Path, default=THIN)
-    ap.add_argument("--from", dest="lo", default=DEFAULT_FROM)
-    ap.add_argument("--to", dest="hi", default=DEFAULT_TO)
+    ap.add_argument("--from", dest="lo", default=None)
+    ap.add_argument("--to", dest="hi", default=None)
     ap.add_argument("--per-stratum", type=int, default=6)
-    ap.add_argument("--seconds", type=float, default=780.0, help="wall-clock budget for the production fetches (box timeout is 900 s)")
+    ap.add_argument("--seconds", type=float, default=None, help="wall-clock budget for the production fetches (box timeout is 900 s); 780 s, 700 s with --variants")
     ap.add_argument("--no-detail-days", action="store_true")
+    ap.add_argument("--variants", action="store_true", help="W156.1: the placement-variant table (cross / rest 20, 60, 300 s / one tick inside) instead of 155.2's read")
+    ap.add_argument("--max-tickers", type=int, default=VAR_MAX_TICKERS, help="--variants: size the sample to at most this many tickers")
+    ap.add_argument("--family", default=None, help="--variants: one market family only (spread, total, moneyline, ...)")
     a = ap.parse_args(argv)
-    print(render(run(a.orders, a.policy, ProductionPublic(), a.lo, a.hi, a.per_stratum, a.seconds, a.thin), not a.no_detail_days))
+    if a.variants:
+        res = run_variants(a.orders, a.policy, ProductionPublic(), a.lo or VAR_DEFAULT_FROM, a.hi or VAR_DEFAULT_TO, a.max_tickers,
+                           a.seconds or VAR_SECONDS, family=a.family)
+        print(render_variants(res))
+    else:
+        print(render(run(a.orders, a.policy, ProductionPublic(), a.lo or DEFAULT_FROM, a.hi or DEFAULT_TO, a.per_stratum, a.seconds or 780.0, a.thin),
+                     not a.no_detail_days))
     try:
         import resource
         rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
