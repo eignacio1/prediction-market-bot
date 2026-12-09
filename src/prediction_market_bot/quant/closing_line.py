@@ -189,3 +189,79 @@ def preregistered_beside(leaf: List[dict], shadow_closing: Dict[str, Tuple[str, 
     return {"definition": "PREREG_DECAY_WATCH_W146_1 s.2 (frozen): close = the ticker's last shadow row", "rows_scored": len(items),
             "leaf_rows_without_later_row": none,
             "reading": "not measurable (GG-2058)" if not items else "measurable on %d rows" % len(items)}
+
+
+# ------------------------------------------------------------------ W154.4: every family x arm, rows BEFORE the leaf-map freeze (additive)
+# Everything below is new in W154.4 (B-198(b), PROOF P3). Nothing above is changed: scripts/closing_line_read.py's output is byte-identical
+# (tests/test_w154_4_clv_family.py pins it against a golden taken from the unmodified code).
+#
+# Why the opposite population. closing_line_read keeps FORWARD rows (start_time_utc >= leaf_map_forward.FREEZE) for one leaf. COMMON_RULES_W154
+# rule 3 forbids a forward row of LEAF-MAP-FWD, LEAF-MAP-V2-FWD and the other listed tests in any score before their looks, so the family
+# reader keeps rows that START BEFORE the freeze and nothing else: the v1 map's own fit and held-out corpus (W110.5), already published.
+# Each row is labelled in-sample (its game is in the earliest 70% the v1 map was fit on) or held-out (the later 30%), by the same
+# retro_route.split_games rule, so a reader of the result never mistakes a fitted leaf's CLV for an out-of-sample one.
+FAMILY_ARMS = ("RIDE", "FADE", "MODEL_FADE", "MOMENTUM", "POT_OF_GOLD", "MOMENTUM_OPEN")
+IN_SAMPLE, HELD_OUT = "in_sample", "held_out"
+
+
+def start_time(r: dict):
+    """The row's start_time_utc as an aware datetime, or None when it is missing or unparseable."""
+    try:
+        return parse_ts(r["start_time_utc"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def is_pre_freeze(r: dict) -> bool:
+    """True when the row's game STARTS before leaf_map_forward.FREEZE. The exact inverse of is_forward for a parseable start; a row with no
+    parseable start is in NEITHER set (is_forward says False, this says False): it is counted by the caller and kept out of every score."""
+    from prediction_market_bot.quant import leaf_map_forward as lmf
+    t = start_time(r)
+    return t is not None and t < lmf.FREEZE
+
+
+def arm_side(r: dict, arm: str) -> Optional[str]:
+    """'YES' | 'NO' | None: the side `arm` buys on row `r` (None = the arm takes no position). Mirrors retro_route.arm_nets (RIDE, FADE,
+    MODEL_FADE, MOMENTUM) and retro_route.extra_nets (POT_OF_GOLD, MOMENTUM_OPEN) exactly; a test pins side_net(r, arm_side) to those nets.
+    `r` carries `move` / `move_open` the way retro_route.add_moves annotates them."""
+    if arm in ("RIDE", "FADE"):
+        fs = rr.fav_side(r)
+        return fs if arm == "RIDE" else ("NO" if fs == "YES" else "YES")
+    if arm == "MODEL_FADE":
+        p = r.get("p_yes")
+        if p is None:
+            return None
+        ey, en = rr.side_net({**r, "y": float(p)}, "YES"), rr.side_net({**r, "y": float(p)}, "NO")
+        return ("YES" if ey >= en else "NO") if max(ey, en) > 0 else None
+    if arm in ("MOMENTUM", "MOMENTUM_OPEN"):
+        m = r.get("move" if arm == "MOMENTUM" else "move_open")
+        return ("YES" if m > 0 else "NO") if (m is not None and abs(m) >= rr.FLAT_BAND) else None
+    if arm == "POT_OF_GOLD":
+        from prediction_market_bot.quant.longshot_bias import BUY_LONGSHOT, route_side
+        s = route_side(BUY_LONGSHOT, float(r["mid"]))
+        return s.upper() if s else None
+    raise ValueError("unknown arm %r" % (arm,))
+
+
+def side_entry(r: dict, side: str) -> Tuple[float, float]:
+    """(taker price paid, the side's mid at entry) for buying `side`: YES at the ask, NO at 1 - the YES bid."""
+    if side == "YES":
+        return float(r["yes_ask"]), float(r["mid"])
+    return 1.0 - float(r["yes_bid"]), 1.0 - float(r["mid"])
+
+
+def side_clv(r: dict, side: str, close_yes_mid: float) -> Tuple[float, float]:
+    """(clv_ask, clv_mid) of buying `side` on row `r` against the archive close (a YES mid): the side's close minus the price paid, and minus
+    the side's entry mid. The same two numbers clv_archive_rows gives the earned leaf."""
+    paid, enter_mid = side_entry(r, side)
+    close_side = close_yes_mid if side == "YES" else 1.0 - close_yes_mid
+    return close_side - paid, close_side - enter_mid
+
+
+def label_games(first_start: Dict[str, str], frac: float = 0.7) -> Tuple[set, set, Optional[str]]:
+    """(fit games, held-out games, start of the LAST fit game) from {game: its earliest start_time_utc string}. retro_route.split_games on
+    a dict: order by (first start, game), the earliest `frac` are the fit window."""
+    order = sorted(first_start, key=lambda g: (first_start[g], g))
+    cut = int(len(order) * frac)
+    fit = set(order[:cut])
+    return fit, set(order[cut:]), (first_start[order[cut - 1]] if cut else None)

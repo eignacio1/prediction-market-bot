@@ -183,7 +183,9 @@ def main():
         findings.append(f"QUEUE EMPTY: {len(empty_24h)} line(s) in the last 24h.")
     if drift:
         findings.append(f"DRIFT: {len(drift)} already-DONE chunks re-claimed in 24h ({', '.join('C-%d' % c for c in drift[:8])}).")
-    dark = [k for k, (t, y) in snaps.items() if t == 0 and y == 0 and not k.startswith("nfl")]  # NFL: game days only
+    # NHL closes for game day D are written on D+1 at ~09:05 PT (snap-daily-128), dated D: before ~10:30 PT the newest file is D-2 (12-09 false alarm, W102).
+    dark = [k for k, (t, y) in snaps.items() if t == 0 and y == 0 and not k.startswith("nfl")  # NFL: game days only
+            and not (k == "nhl closes" and pt_hour < 10.5)]
     snap_line = ", ".join(f"{k} {t}/{y}" for k, (t, y) in sorted(snaps.items()))
     if dark:
         findings.append(f"SNAPSHOT CHECK: no file today or yesterday for {', '.join(dark)} (confirm that sport played).")
