@@ -1700,3 +1700,4 @@
 | 2026-12-09T16:23:05Z | W154.1 | CLOSED — merge confirmed, HEAD (3a09416) is ancestor of origin/main — demo fill stall: liquidity left the demo book; GG-2073; investigation block next |
 | 2026-12-09T16:06:20Z | GG-2068,GG-2073,B-203 | W154.2 PLUMBING: RUNNING R1/R2 evidence paths for the 33 no-readback items, NFL ARITH gates, retire arm_orders_read box key; PURPOSE: R1/R2 (B-203) no-readback 33 -> 0 undefined |
 | 2026-12-09T16:38:14Z | W154.2 | CLOSED — W154.2: 15 of the 34 no-readback items get an evidence path, 19 are listed in R2 as "no evidence path" (GG-2074), 4 NFL ARITH cells named (memory), arm_orders_read box key retired (GG-2068 closed) (commit `see PR`) |
+| 2026-12-09T16:55:00Z | W154.3 | MERGED: NO — #771 (re-landed #759, branch w154-3-land-759) CI pending; #773 (Muse consumer map, branch w154-3-muse-map) draft, awaiting #771. Handoff on main. |
