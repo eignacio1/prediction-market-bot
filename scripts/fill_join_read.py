@@ -61,6 +61,10 @@ def render(res: dict, top: int = 10) -> str:
     for b in res["books"][:top]:
         L.append(line(f"{b['sport']}/{b['family']}/{b['arm']}/{b['side']}", b))
     L.append(f"books total {len(res['books'])}")
+    if res.get("earned_leaf_taker"):  # W152.4 (GG-2064): only when such an order exists, so a log without one prints exactly as before
+        L += ["", "EARNED-LEAF TAKER (own rows: crossed to the far touch, 20 s life; never inside ALL / sports / books above; D14)"]
+        for b in res["earned_leaf_taker"]:
+            L.append("TAKER " + line(b["label"], b))
     return "\n".join(L)
 
 

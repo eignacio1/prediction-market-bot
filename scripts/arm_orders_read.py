@@ -34,6 +34,7 @@ PRE, POST = "pre_epoch_yes_only", "post_epoch_all_sides"
 
 from prediction_market_bot.timeparse import parse_ts  # noqa: E402  GG-1934: one tolerant parser
 from prediction_market_bot import io_jsonl  # noqa: E402  B-103: the log may be stored plain or .gz
+from prediction_market_bot.c5_execution.placement.join import TAKER  # noqa: E402  W152.4 (GG-2064): the earned-leaf taker's placement tag
 
 
 def load_rows(path: Path) -> List[dict]:
@@ -76,6 +77,8 @@ def counts(rows: List[dict], epoch: datetime = EPOCH) -> dict:
         if k == "orders" and not r.get("ok"):
             k = "refused"  # submit returned not-ok: counted apart from placed orders
         key = f"{ep}|{r.get('arm')}|{r.get('sport')}"
+        if r.get("placement") == TAKER:  # W152.4: an earned-leaf taker order is counted on its own row, never inside the arm's resting orders
+            key += "|" + TAKER
         per.setdefault(key, Counter())[k] += 1
         if k == "skips":
             reasons.setdefault(f"{ep}|{r.get('arm')}", Counter())[str(r.get("reason"))] += 1
@@ -98,8 +101,10 @@ def fills_report(rows: List[dict], fills_for: Optional[Callable[[str, str], dict
         ep = epoch_of(r, epoch)
         if ep is None or (ep == PRE and r.get("side") != "yes"):
             continue
-        c = acc.setdefault(f"{r.get('arm')}|{ep}", {"arm": r.get("arm"), "epoch": ep, "orders": 0, "fills": 0, "lookups_failed": 0,
-                                                 "pnl": [], "won": [], "nf_won": []})
+        tk = r.get("placement") == TAKER  # W152.4 (GG-2064): its own row; never pooled into the arm's resting E1 / E2 / E3
+        c = acc.setdefault(f"{r.get('arm')}|{TAKER}|{ep}" if tk else f"{r.get('arm')}|{ep}",
+                           {"arm": r.get("arm"), "epoch": ep, "orders": 0, "fills": 0, "lookups_failed": 0,
+                            "pnl": [], "won": [], "nf_won": [], "placement": TAKER if tk else None})
         c["orders"] += 1
         f = fills_for(r["order_id"], r.get("ticker")) if fills_for else None
         if f is None:
@@ -125,6 +130,8 @@ def fills_report(rows: List[dict], fills_for: Optional[Callable[[str, str], dict
                   "E2_pnl_per_filled_contract_before_fees": _mean(c["pnl"]), "n_settled_fills": len(c["pnl"]),
                   "E3_win_rate_fills": _mean(c["won"]), "E3_win_rate_nonfills_counterfactual": _mean(c["nf_won"]),
                   "n_nonfills_resolved": len(c["nf_won"]), "lookups_failed": c["lookups_failed"]}
+        if c["placement"]:
+            out[k]["placement"] = c["placement"]
     return out
 
 
@@ -240,7 +247,8 @@ def demo_client():
 
 def _trim(summ: dict, min_orders: int) -> dict:
     """Leaf tables only for cells with >= min_orders placed (the box output is capped at 60 KB); the count dropped is kept."""
-    keep = {c for c, v in summ["fill"].items() if v["n"] >= min_orders}
+    from prediction_market_bot.c5_execution.placement import model as pm
+    keep = {c for c, v in summ["fill"].items() if v["n"] >= min_orders or pm.is_taker_cell(c)}  # W152.4: the taker cell is always kept
     out = {k: v for k, v in summ.items() if k not in ("fill", "selection", "options")}
     for t in ("fill", "selection", "options"):
         out[t] = {c: v for c, v in summ[t].items() if c in keep}
