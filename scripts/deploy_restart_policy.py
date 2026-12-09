@@ -57,7 +57,7 @@ def t4_mlb_pause(repo_root: Path) -> tuple[bool, str]:
     this file runs under the box's and Actions' system python3, which may predate tomllib. Fail-safe: anything
     unreadable means NOT paused (the old behaviour: a down service is loud, never silently skipped)."""
     try:
-        text = (repo_root / REGISTRY).read_text(encoding="utf-8")
+        text = (repo_root / REGISTRY).read_text(encoding="utf-8")  # ledger-read-ok: RUNTIME_REGISTRY.toml is a small config file, not a ledger
     except OSError:
         return False, ""
     block: list[str] | None = None
