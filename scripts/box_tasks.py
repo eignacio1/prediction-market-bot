@@ -53,7 +53,7 @@ TASKS: dict[str, str] = {
     "nba_engine_coverage_read": f"{PY} scripts/nba_engine_coverage_read.py",  # W101.1 B-030, read-only per-arm per-night coverage
     "blend_test_read": f"{PY} scripts/blend_test_read.py",  # W105.1 B-051, read-only, gated: counts only until a planned look
     "nfl_total_agg_read": f"{PY} scripts/nfl_total_rows_read.py --agg",  # W100.2 Part B, read-only per-game aggregates (<60KB)
-    "arm_orders_read": f"{PY} scripts/arm_orders_read.py",  # W114.2 B-090, read-only: arm-order log counts + E1-E3 per arm, split by the GG-1771 epoch
+    # W154.2 GG-2068: the `arm_orders_read` task key is retired (609 MB RSS took the box to 27 MB free at 12-08 10:27Z; exit 124 at 900 s). scripts/arm_orders_read.py stays: ten readers import it. Per-arm order counts: order_attribution_read.
     "placement_fill_read": f"{PY} scripts/placement_fill_read.py",  # W125.1 B-095/B-113, read-only: fill model per arm x family x hours + skip-reason counts, compact (<60KB)
     "capacity_read": f"{PY} scripts/capacity_read.py",  # W121.3 B-097, read-only: fillable size per cell and arm from logged depth
     "router_error_read": f"{PY} scripts/router_error_read.py",  # W125.2 GG-2007, read-only: ERROR / UNROUTED arm skips by exception, cell, date
@@ -67,7 +67,6 @@ TASKS: dict[str, str] = {
     "fill_cause_read": f"{PY} scripts/fill_cause_read.py",  # W133.2, read-only: per-book cause of unfilled demo orders (placement offset / queue / lifetime / market flow); samples public trades
     "demo_fill_counterparty_read": f"{PY} scripts/demo_fill_counterparty_read.py",  # W154.1, read-only: per day (11-29..12-08) who is on the other side of demo fills: is_taker share, DEMO prints +-2 s of each fill, own-order self-cross, demo flow per day; production tape as labelled counterfactual context only (GG-527); joins no settlement / outcome / P&L
     "arm_funnel_read": f"{PY} scripts/arm_funnel_read.py",  # W138.1 B-147, read-only: slate -> router -> arm -> order -> fill -> settled per sport x family x arm, skip reasons classed a/b/c/d
-    "order_attribution_read": f"{PY} scripts/order_attribution_read.py",  # W153.2, read-only: per day x sport x family x arm x placement: orders sent / filled / cancelled / ended and the non-fills' distance from the touch + cancel delay; counts only, joins no settlement / close / markout / won
     "order_attribution_read": f"{PY} scripts/order_attribution_read.py",  # W153.2, read-only: per day x sport x family x arm x placement: orders sent / filled / cancelled / ended and the non-fills' distance from the touch + cancel delay; counts only, joins no settlement / close / markout / won
     "slate_gap_read": f"{PY} scripts/slate_gap_read.py --list",  # W144.2 GG-2031, read-only: archive games with no arm-order event, per game and cause (before_router_log / shadow_row_no_arm_event / named outages / unknown)
     "fill_join_read": f"{PY} scripts/fill_join_read.py",  # W131.3 B-136, read-only: E1/E2/E3 per book from EVERY post-epoch demo order (fills + settlements paged once, joined by order_id)

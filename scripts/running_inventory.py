@@ -44,7 +44,7 @@ DEMO_ENV_REL = "deploy/demo_fill.env"
 
 KINDS = ("cell_runner", "engine_model", "tree_split", "logging_key", "order_path", "box_install", "muse_intake")
 PHASES = ("preparation", "incident", "post_incident")
-GATES = ("memory", "approval", "look", "switch", "defect")
+GATES = ("memory", "approval", "look", "switch", "defect", "no_path")
 PILLAR_PHASE = {"BREADTH": "incident", "EXECUTION": "incident", "DEPTH": "preparation", "PROOF": "post_incident", "PLUMBING": "preparation"}
 MAX_FILES = 12            # newest files read per ledger evidence (bounded, streaming tails only)
 TAIL_BYTES = 262144
@@ -110,6 +110,66 @@ EXCLUDED: dict[str, str] = {
     "PM_PROPS_PAM5": "default-ON kill switch (run_nba_engine_props_shadow.py)",
     "PM_PROPS_SHRUNK": "default-ON kill switch (run_nba_engine_props_shadow.py)",
 }
+
+# --------------------------------------------------------------------------- evidence paths for the items that had none (W154.2)
+# Each path is read from the writer's own code (cited in ``why``); a row / file time inside the window is the only thing that counts as running.
+# NOT VERIFIED against the box: the first box run of distance_read decides; "not writing" on that run is a map question first (same caveat as B1H).
+_ORD = {"type": "ledger", "dir": "logs/arm_orders", "glob": "orders.jsonl"}
+_NBA_SHADOW = {"type": "ledger", "dir": "exp_output/PREGAME_SHADOW", "glob": "NBA_*.jsonl", "sport": "NBA"}
+EVIDENCE_PATHS: dict[str, dict] = {
+    # order switches: placed-order rows in the arm-order log (arm_orders.py appends one row per placed order, with these fields)
+    "switch:ARM_PLACEMENT_POLICY": {**_ORD, "field": "placement", "why": "arm_orders.py: every placed order row carries the placement the frozen policy chose"},
+    "switch:SHADOW_FLAT_STAKE": {**_ORD, "field": "stake_usd", "why": "arm_orders.py: every placed order row carries the flat demo stake"},
+    "switch:PM_EARNED_LEAF_TAKER": {**_ORD, "field": "placement", "equals": "earned_leaf_taker", "why": "earned_leaf_taker.PLACEMENT: a taker order row says so"},
+    "switch:PM_COMBO_RFQ_DEMO": {"type": "ledger", "dir": "exp_output/COMBO_RFQ_DEMO", "glob": "COMBO_RFQ_DEMO.jsonl", "sport": "NBA", "why": "combo_rfq_demo.run appends every RFQ record (ts_utc)"},
+    # engines: the sport's own shadow ledger (the engine's p is a row value)
+    "asset:nba_engine_v3": {**_NBA_SHADOW, "why": "live_v3 writes the NBA shadow rows (engine_version v3 / v4); a row proves the engine ran, not which version"},
+    "asset:nba_engine_v4": {"type": "ledger", "dir": "exp_output/NBA_ENGINE_LIVE_V4", "glob": "*.jsonl", "sport": "NBA", "why": "same ledger as PM_NBA_V4"},
+    "asset:nba_engine_v2": {"type": "ledger", "dir": "exp_output/PREGAME_SHADOW_EXP047", "glob": "*.jsonl", "sport": "NBA", "why": "the props shadow prices from engine v2 draws (RUNTIME_REGISTRY nba_engine_props_shadow)"},
+    "asset:nfl_engine": {"type": "ledger", "dir": "exp_output/PREGAME_SHADOW", "glob": "NFL_*.jsonl", "sport": "NFL", "why": "NFL shadow rows (B1H's own ledger root)"},
+    "asset:nhl_engine": {"type": "ledger", "dir": "data/shadow/nhl", "glob": "*.jsonl", "sport": "NHL", "why": "NHL shadow rows (B1H's own ledger root)"},
+    "asset:mlb_engine": {"type": "ledger", "dir": "exp_output/PREGAME_SHADOW", "glob": "MLB_*.jsonl", "sport": "MLB", "why": "MLB shadow rows (idle until 2027: out of season, not counted)"},
+    # the router's own row fields prove the tree tables are read at run time
+    "asset:leaf_map": {**_NBA_SHADOW, "field": "router.leaf_id", "why": "router.leaf_id is set from leaf_map on every routed row (arm_orders.py reads router.get('leaf_id'))"},
+    "asset:filter_splits": {**_NBA_SHADOW, "field": "router.filters_fired", "why": "router.filters_fired lists the filter splits that fired (non-empty only when one applied)"},
+    # files a workflow / service writes on the box (mtime inside the window; MLB items follow the season)
+    "install:workflow|mlb_games_cache_sync.yml": {"type": "file", "path": "exp_output/MLB_GAME/cache_w47/games_current.meta.json", "sport": "MLB", "max_age_h": 36, "why": "the workflow scp's it to the box (REMOTE in the workflow file)"},
+    "install:workflow|mlb_features_sync.yml": {"type": "file", "path": "exp_output/MLB/mlb_feature_matrix.meta.json", "sport": "MLB", "max_age_h": 36, "why": "the workflow scp's it to the box after the gate; an off-season clean skip writes nothing, so MLB follows the season"},
+    "install:systemd|t4-mlb.service": {"type": "file", "path": "logs/t4_mlb_cycle_log.jsonl", "sport": "MLB", "max_age_h": 36, "why": "run_t4_mlb_live.CYCLE_LOG_PATH; one row per 45 s cycle in season"},
+}
+# No evidence path exists. Listed in R2 as "no evidence path - cannot count as running" (gate no_path), one gap for all of them (NO_PATH_GG).
+NO_PATH_GG = "GG-2074"
+NO_PATH: dict[str, str] = {
+    "install:systemd|pmbot-web-dashboard.service": "serves a page; writes nothing (registry writes = []); a probe would be a new box task",
+    "install:workflow|deploy.yml": "manual-fallback deploy (workflow_dispatch); the normal path is the vps_deploy.sh cron, counted on its own; the run status lives on GitHub, not the box",
+    "install:workflow|docs_guard.yml": "CI check; its status is on GitHub, nothing on the box",
+    "install:workflow|tests.yml": "CI check; its status is on GitHub, nothing on the box",
+    "install:workflow|nba_ir_relay.yml": "commits to a GitHub data branch; the box has no readback of a relay run",
+    "asset:nba_engine_v1": "superseded; only live.py consumes it and no row says which engine version wrote it",
+    "asset:nba_engine_filters": "called inside the router's filter supply; no row field names its output",
+    "asset:pam_nba_mass_tier": "static, pre-PIT, no consumer",
+    "asset:pam_nba_pit_archetypes": "data files; every consumer is behind a default-OFF key (PM_PAM_SPLITS / PM_NBA_V4_PAM / props shadow); no row field names the archetype",
+    "asset:pam_nfl_pit_archetypes": "data files; read only behind PM_PAM_NFL_LOG / PM_PAM_SPLITS (OFF)",
+    "asset:pam_nfl_wr_mass_tier": "data files; read only by nfl_pam_wr_splits behind PM_NFL_PAM_WR_SPLITS (OFF)",
+    "asset:pam_nhl_pit_archetypes": "data files; read only by pam_splits behind PM_PAM_SPLITS (OFF)",
+    "asset:filter_data": "point-in-time snapshots read by the filters; no row field names them",
+    "asset:nba_team_zone_table": "not on the box (Earl's call, B-134); read only behind PM_NBA_ARCHIVE_ZONES (OFF)",
+    "asset:muse_snapshots_nhl_vendored": "vendored files; read only behind PM_MUSE_SNAPSHOT_VENDOR (OFF, Earl approves by name); no row field names them",
+    "asset:muse_nba_defense_tracking_hustle": "read by archive_splits behind PM_ARCHIVE_SPLITS (OFF); no row field names it",
+    "switch:ARM_BOOK_CAPS": "a cap profile; the order row names no cap profile, only a skip row when a cap binds",
+    "switch:PM_NFL_PER_LEAF_SCOPE": "scope switch; the order row names no scope, only the orders it lets through",
+    "switch:PM_POT_OF_GOLD_ARM": "arm in the evidence pipeline; its state is written only inside the evidence_weekly cron (not installed)",
+}
+
+
+# The four NFL ARITH cells B1H reports stale (distance_read 20261209T055813Z). The cron that feeds them is installed and live, so config says "on";
+# the feed is BLIND (ESPN scoreboard 403s the box since 2026-12-04 01:15Z, GG-2037) and the swap to the permitted source (PM_NFL_INPLAY_SOURCE=apisports,
+# W142.6) is held until box memory is green (ACTIVE_QUEUE, Wave 154: "the NFL ARITH flips ... wait on memory"). Gate named per cell; nothing is turned on here.
+_ARITH_TEXT = ("memory: the NFL in-play cron is live but BLIND (ESPN scoreboard 403s the box since 2026-12-04 01:15Z, GG-2037); the source swap "
+               "PM_NFL_INPLAY_SOURCE=apisports waits on a green box memory read (ACTIVE_QUEUE W154, RUNTIME_REGISTRY nfl_inplay)")
+CELL_GATES: dict[str, tuple[str, str]] = {
+    f"cell:NFL_{mt}/T4NFL-ARITH": ("memory", _ARITH_TEXT) for mt in ("MONEYLINE", "SPREAD", "GAME_TOTAL", "TEAM_TOTAL")}
+
 
 # --------------------------------------------------------------------------- small helpers
 def _utc(s: str) -> Optional[datetime]:
@@ -273,6 +333,11 @@ def build_inventory(repo: Path) -> dict:
     repo = Path(repo)
     comps = _toml(repo / RUNTIME_REL)["component"]
     items = _cell_items(repo) + _switch_items(repo, comps) + _component_items(repo, comps) + _asset_items(repo)
+    for it in items:
+        if it["id"] in EVIDENCE_PATHS:
+            it["evidence"] = dict(EVIDENCE_PATHS[it["id"]])
+        elif it["id"] in NO_PATH and it["cfg"] == "on":
+            it["evidence"] = {"type": "none", "why": NO_PATH[it["id"]], "gg": NO_PATH_GG}
     found = discover_pm_keys(repo)
     unclassified = sorted(k for k in found if k not in SWITCHES and k not in ENV_SWITCHES and k not in EXCLUDED)
     return {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -315,6 +380,8 @@ def ledger_last_row(repo: Path, ev: dict, now: datetime) -> tuple:
             except ValueError:
                 continue
             if ev.get("field") and not _field(row, ev["field"]):
+                continue
+            if ev.get("equals") is not None and _field(row, ev["field"]) != ev["equals"]:
                 continue
             t = next((x for x in (sa._parse(row.get(k)) for k in TIME_KEYS) if x), None)
             if t and t <= now:
@@ -454,8 +521,15 @@ def evaluate(inv: dict, repo: Path, now: Optional[datetime] = None) -> dict:
                     floor = (start - timedelta(hours=dto.HONEST_GRACE_H)) if isinstance(start, datetime) else now - timedelta(hours=dto.HONEST_GRACE_H)
                     r["state"] = "running" if t >= floor else "not_writing"
                     r["last_row"] = t.strftime("%Y-%m-%dT%H:%MZ")
-        elif ev and ev["type"] == "log":
-            r["evidence_class"] = "log (the cron's product is a log, rows unproven)"
+        elif ev and ev["type"] == "none":
+            r.update(state="unverifiable", gate="no_path", evidence_class="none",
+                     text=f"no evidence path - cannot count as running ({ev['gg']}): {ev['why']}")
+        elif ev and ev["type"] == "file" and ev.get("sport") == "MLB" and on_box and (
+                starts.get("MLB") is None or (isinstance(starts.get("MLB"), datetime) and now - starts["MLB"] > timedelta(hours=dto.HONEST_GRACE_H))):
+            r["evidence_class"] = "file (mtime of a file it writes)"
+            r["state"] = "out_of_season"
+        elif ev and ev["type"] in ("log", "file"):
+            r["evidence_class"] = "log (the cron's product is a log, rows unproven)" if ev["type"] == "log" else "file (mtime of a file it writes)"
             if cron_out_of_season(it.get("schedule"), now):
                 r["state"] = "out_of_season"
             elif not on_box:
@@ -471,6 +545,8 @@ def evaluate(inv: dict, repo: Path, now: Optional[datetime] = None) -> dict:
         if r["state"] == "not_writing":
             r["gate"] = "defect"
             r["text"] = f"on in config, no row inside the window (last row {r['last_row'] or 'none found'}); cause not diagnosed here"
+            if it["id"] in CELL_GATES:
+                r["gate"], r["text"] = CELL_GATES[it["id"]]
             lr = _utc(r["last_row"]) if r["last_row"] else None
             if lr:
                 r["age_days"], r["age_basis"] = (now - lr).days, "days since the last row"
@@ -509,7 +585,7 @@ def r1_text(r: dict) -> str:
 
 
 def r2_rows(res: dict) -> list[dict]:
-    rows = [i for i in res["items"] if i["state"] in ("off", "not_writing")]
+    rows = [i for i in res["items"] if i["state"] in ("off", "not_writing") or i.get("gate") == "no_path"]
     return sorted(rows, key=lambda i: (-(i["age_days"] if i["age_days"] is not None else -1), i["id"]))
 
 

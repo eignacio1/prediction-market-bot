@@ -120,7 +120,9 @@ def _bt():
 
 def test_allowlist_entries_are_read_only_and_exact():
     bt = _bt()
-    for name, script in (("arm_orders_read", "arm_orders_read.py"), ("d6_read", "d6_read.py")):
+    assert "arm_orders_read" not in bt.TASKS  # W154.2 GG-2068: key retired; the module stays (ten readers import it)
+    assert (REPO / "scripts" / "arm_orders_read.py").exists()
+    for name, script in (("d6_read", "d6_read.py"),):
         cmd = bt.TASKS[name]
         assert cmd.endswith(f"scripts/{script}") and bt.NAME_RE.match(name)
         assert not re.search(r">", cmd)
