@@ -2946,3 +2946,15 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Opened:** 2026-12-07 · W152.4 · **Pillar:** EXECUTION
 **What:** `scripts/visual_tree_data.py` `_parse_fill_join` (~143-150) reads the fill_join_read box result with `^(ALL|NBA|NFL|NHL|MLB)\s+...`. After W152.4 the taker's `TAKER NFL spread earned-leaf taker ...` line does not match, which is the safe direction (the NFL line no longer holds taker fills), but the page therefore shows no taker row at all: E1-E3 are honest there, and the earned leaf's own fills are invisible on that page. Nothing is wrong before the 12-08 flip.
 **Fix (not done here):** outside 152.4's ownership list; parse the `TAKER` line (same shape as `distance_to_optimum._FJ_TAKER_RE`) and show it as its own row.
+
+### GG-2067 — H-EXEC-4's forward fill population mixes two order lifetimes: cancels landed 65-120 s+ (11-18..11-28) and ~60 s from 11-29
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-09 · W153.2 · **Pillar:** EXECUTION
+**What:** `order_attribution_read` (box 20261209T0456Z): the observed cancel delay of non-fills was mostly (65,120] s with a tail over 120 s through 11-28, and (30,65] s on every day from 11-29 (11-28 15:48Z, W131.2, streamed `pending_cancels`; the sweeper before it re-read the whole log). 15-30% of orders per day were also already ended by the venue before our cancel to 11-28, 0 after. Look 2's 301 forward fills (11-20 on) therefore cover orders that rested about twice as long as the placement the PREREG describes, then orders that rested 60 s.
+**Fix (the window's call, not done here):** Look 3 splits its population at the order's own cancel time (counts both halves, scores neither before 12-15), or states the mix. No code change.
+
+### GG-2068 — `arm_orders_read` exceeds the 900 s box timeout (exit 124, 12-08 10:34Z), so the per-arm order read was dark during the fill stall
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-09 · W153.2 · **Pillar:** EXECUTION
+**What:** `arm_orders_read` ran 8,668 orders' venue joins with per-ticker market GETs and timed out. `order_attribution_read` (52 MB peak, seconds) is the standing replacement for the counts; `arm_orders_read` still owns the E1-E3 join.
+**Fix (not done here):** stream or budget `arm_orders_read` like `fill_join.make_market_of` (300 s budget); frozen-file rules do not apply (not a Look file), a later block.
