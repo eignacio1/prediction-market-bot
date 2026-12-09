@@ -5,7 +5,7 @@ import pytest
 
 from prediction_market_bot.archive_intake import snapshots as sn
 
-PIN = "ab9951c37958af812fd170c544399cf75825d561"
+PIN = "8243720dce1d669db74e37e04390ab567d52f153"
 ROW = lambda t, g="A-B-2026-12-08": json.dumps({"game_id": g, "snapshot_at_utc": t}).encode() + b"\n"  # noqa: E731
 
 
