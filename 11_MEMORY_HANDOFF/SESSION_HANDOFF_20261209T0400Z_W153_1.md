@@ -46,3 +46,11 @@ Target <= 90 MB: MISSED by 1.5 MB. Floor: pandas 71.1 + imports 3.4. tests/test_
 - After deploy, first live_v2 run writes `history_v2_window.parquet` beside the raw store; check `logs` for it once.
 ## Not verified
 Box evening minima; box RSS of any of the three (Mac numbers); the box log's mix of event rows (fixture is synthetic); that nothing writes into the NBA store between runs (a changing stamp rebuilds each run and loses the live_v2 saving). The memory gate is not shown met.
+
+## Strategic Decisions This Session
+None — implementation-only session (no operator decision). Judgment call logged in DECISION_LOG: GG-2060 left OPEN on Mac-fixture evidence.
+
+## One thing pending
+Window: `mem_sample_read` after two evening slates; compare the three processes' minima to the 250 / 280 MB gate. Paper bet count vs G6: not re-checked this close-out (see live governance scan).
+## Resume
+`git fetch origin && git log origin/main --oneline -5`; read this file, then `04_EXECUTION/BOX_TASKS/results/` newest `mem_sample_read`.

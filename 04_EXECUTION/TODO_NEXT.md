@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-09T04:00:00Z (W153.3 — W153.3: RUNNING R1 / R2 is now a number - 282 built components inventoried by phase x kind; cell runners 65 / 72 running (B1H); every other kind needs the box run (TO RUN)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T0400Z_W153_3.md` for full session detail.
+**Last reviewed:** 2026-12-09T04:00:00Z (W153.1 — W153.1: #760 rebased and landed; demo_cancel_sweeper read path 162.7 -> 37.7 MB, live_v2 103.1 -> 91.5 MB, same output on fixtures) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T0400Z_W153_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
