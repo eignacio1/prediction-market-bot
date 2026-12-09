@@ -69,3 +69,6 @@ The only change a frozen scorer can see is one new key, `lifetime_s`, on a recor
 None from the operator. Judgment calls the window may overrule: `arm_funnel_read`, `capacity_read`, `fill_cause`, `placement_brief_read` were not on 152.4's list but pool the same way, so they are fixed here; `d6_read` left as is (boolean, no rate).
 
 TO RUN: none. Resume: `gh pr checks 758`; merge after #755 and 152.1, after Look 2 (2026-12-08 10:00Z) is read.
+
+## Merge status (Step 8.5)
+NOT merged by design: PR #758 is held until Look 2 is read (2026-12-08 10:00Z) and #755 / 152.1 land; the window merges it. Closure row will read MERGED: NO until then. Stray branches: see the sweep line in the operator digest.
