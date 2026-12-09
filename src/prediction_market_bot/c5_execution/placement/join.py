@@ -32,6 +32,35 @@ EPOCH = datetime(2026, 11, 6, 1, 3, 42, tzinfo=timezone.utc)  # GG-1771 / GG-178
 PRE, POST = "pre_epoch_yes_only", "post_epoch_all_sides"
 REST_WINDOW = timedelta(seconds=120)  # 60 s cancel + slack: after this an order with no fill row is unfilled
 HORIZONS_MIN = (1, 5, 30)
+# W152.4 (GG-2064): the earned-leaf taker's placement tag (decision_trees/earned_leaf_taker.PLACEMENT; tests/test_w152_4_taker_readers.py
+# asserts the two are equal). Those orders cross to the far touch, live 20 s and are expected to fill: they are a different placement
+# from every resting RIDE order, so no descriptive table pools them (D14 amendment 2026-12-06). One predicate, used by every reader.
+TAKER = "earned_leaf_taker"
+
+
+def is_taker(r: Any) -> bool:
+    return isinstance(r, dict) and r.get("placement") == TAKER
+
+
+def taker_label(sport: Any, family: str) -> str:
+    """The row name of a taker book: "NFL spread earned-leaf taker" (sport, market family, the placement)."""
+    return f"{str(sport or '?').upper()} {family} earned-leaf taker"
+
+
+def _family(series: Any) -> str:
+    from prediction_market_bot.c5_execution.placement.fill_model import family_of  # lazy: fill_model imports model, never join
+    return family_of(series)
+
+
+def lifetime_of(row: dict) -> Optional[float]:
+    """GG-2061: the order's own lifetime in seconds when it was not the 60 s rest. The taker logs ``taker_lifetime_s``; a crossed order of the
+    placement branch logs ``placement_branch.lifetime_s`` (None for a rest option); a record already carrying ``lifetime_s`` keeps it."""
+    pbr = row.get("placement_branch")
+    for v in (row.get("lifetime_s"), row.get("taker_lifetime_s"), pbr.get("lifetime_s") if isinstance(pbr, dict) else None):
+        f = _f(v)
+        if f is not None and f > 0:
+            return f
+    return None
 
 
 def _f(x: Any) -> Optional[float]:
@@ -130,6 +159,9 @@ def records(rows: Iterable[dict], fills: Optional[Iterable[dict]], market_of: Ca
             "spread": spread_at_submit(r), "depth": depth_at_submit(r), "hours": _f(r.get("hours_to_start")),
             "spread_src": None, "spread_age_s": None, "filled": None, "contracts": 0.0, "fill_price": None, "fee_per_contract": None, "maker_share": None,
             "won": None, "outcome": "lookup_failed", "markout": {}}
+        life = lifetime_of(r)
+        if life is not None:  # only a crossed / taker order carries one; a 60 s rest order's record is unchanged
+            rec["lifetime_s"] = life
         if rec["spread"] is not None:
             rec["spread_src"] = "logged"
         elif book_of is not None and tk:  # W117.1: read-time backfill from the price archive; the order log is never edited
@@ -201,12 +233,15 @@ def _mean(v: List[float]) -> Optional[float]:
 
 def per_arm(recs: List[dict], by: str = "arm") -> Dict[str, dict]:
     """E1 / E2 / E3 and mean markouts per (arm, epoch) - or per (arm, placement option, epoch) with by="option". E2 is per
-    filled contract, before and after exact fees."""
+    filled contract, before and after exact fees. W152.4 (GG-2064): an earned-leaf taker order is never pooled into the (arm, epoch) row;
+    it is its own row ``<arm>|earned_leaf_taker|<epoch>`` carrying a ``label``."""
     acc: Dict[str, dict] = {}
     for r in recs:
-        k = f"{r['arm']}|{r['placement']}|{r['epoch']}" if by == "option" else f"{r['arm']}|{r['epoch']}"
+        tk = is_taker(r)
+        k = f"{r['arm']}|{r['placement']}|{r['epoch']}" if by == "option" else (
+            f"{r['arm']}|{TAKER}|{r['epoch']}" if tk else f"{r['arm']}|{r['epoch']}")
         c = acc.setdefault(k, {"arm": r["arm"], "epoch": r["epoch"], "orders": 0, "fills": 0, "gross": [], "net": [],
-                               "won_f": [], "won_u": [], "mk": {}})
+                               "won_f": [], "won_u": [], "mk": {}, "label": taker_label(r.get("sport"), _family(r.get("series"))) if tk else None})
         c["orders"] += 1
         if r["filled"]:
             c["fills"] += 1
@@ -226,7 +261,8 @@ def per_arm(recs: List[dict], by: str = "arm") -> Dict[str, dict]:
             c["won_u"].append(w)
     out = {}
     for k, c in sorted(acc.items()):
-        out[k] = {"arm": c["arm"], "epoch": c["epoch"], "placement": k.split("|")[1] if by == "option" else None, "E1_orders": c["orders"], "E1_fills": c["fills"],
+        out[k] = {"arm": c["arm"], "epoch": c["epoch"],
+                  "placement": k.split("|")[1] if (by == "option" or c["label"]) else None, "E1_orders": c["orders"], "E1_fills": c["fills"],
                   "fill_rate": round(c["fills"] / c["orders"], 4) if c["orders"] else None,
                   "E2_per_filled_contract_before_fees": _mean(c["gross"]),
                   "E2_per_filled_contract_after_fees": _mean(c["net"]), "n_settled_fills": len(c["gross"]),
@@ -234,7 +270,16 @@ def per_arm(recs: List[dict], by: str = "arm") -> Dict[str, dict]:
                   "n_nonfills_resolved": len(c["won_u"]),
                   "markout_mean": {h: _mean(v) for h, v in sorted(c["mk"].items())},
                   "markout_n": {h: len(v) for h, v in sorted(c["mk"].items())}}
+        if c["label"]:
+            out[k]["label"] = c["label"]
     return out
+
+
+def cancel_rule_of(rec: dict) -> str:
+    """GG-2061: ``cancel_<n>s`` from the order's own lifetime; ``cancel_60s`` when none was logged (arm_orders.act's default 60 s cancel,
+    GG-1943). A 20 s crossed or taker order is therefore never read as a 60 s rest order by ``model.same_cancel_rule``."""
+    life = rec.get("lifetime_s")
+    return "cancel_60s" if life is None else f"cancel_{float(life):g}s"
 
 
 def model_records(recs: List[dict]) -> List[dict]:
@@ -244,5 +289,5 @@ def model_records(recs: List[dict]) -> List[dict]:
              "series": r["series"], "ticker": r["ticker"], "order_id": r["order_id"], "spread_src": r.get("spread_src"),
              "spread_age_s": r.get("spread_age_s"),
              "fee_per_contract": r.get("fee_per_contract"), "markout": r.get("markout") or {},  # W125.1: the fee actually charged
-             "cancel_rule": "cancel_60s"}  # every record here is an arm order: arm_orders.act schedules the 60 s cancel (GG-1943)
+             "cancel_rule": cancel_rule_of(r)}  # GG-2061: the order's own lifetime (20 s crossed / taker), else the 60 s cancel (GG-1943)
             for r in recs if r["filled"] is not None and r["price"] is not None]

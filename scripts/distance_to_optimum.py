@@ -520,11 +520,14 @@ BOOK_TOP = 10           # books printed per measure in the text table; --json ca
 _RAN_RE = re.compile(r"^- ran: (\S+)", re.M)
 _EXIT_RE = re.compile(r"^- exit code: (\d+)", re.M)
 _N = r"[+-]?\d+(?:\.\d+)?|-"
-_FJ_LINE_RE = re.compile(
-    r"^(?:ALL\s+)?(?P<name>\S+)\s+placed\s+(?P<placed>\d+)\s+unres\s+(?P<unres>\d+)\s+filled\s+(?P<filled>\d+)\s+"
+_FJ_BODY = (
+    r"placed\s+(?P<placed>\d+)\s+unres\s+(?P<unres>\d+)\s+filled\s+(?P<filled>\d+)\s+"
     r"\(full\s+(?P<full>\d+)/part\s+(?P<part>\d+)\)\s+rate\s+(?P<rate>" + _N + r")\s+n(?P<rate_n>\d+)\s+\|\s+"
     r"settled\s+(?P<settled>\d+)\s+E2\s+(?P<e2b>" + _N + r")/(?P<e2a>" + _N + r")\s+\(n(?P<e2n>[\d.]+)\)\s+\|\s+"
     r"E3 win fills\s+(?P<w_f>" + _N + r")\s+n(?P<n_f>\d+)\s+vs non-fills\s+(?P<w_n>" + _N + r")\s+n(?P<n_n>\d+)\s*$")
+_FJ_LINE_RE = re.compile(r"^(?:ALL\s+)?(?P<name>\S+)\s+" + _FJ_BODY)
+# W152.4 (GG-2064): the earned-leaf taker's own row ("TAKER NFL spread earned-leaf taker  placed ..."); a name with spaces, so its own pattern
+_FJ_TAKER_RE = re.compile(r"^TAKER\s+(?P<name>.+?)\s+" + _FJ_BODY)
 _FJ_HEAD_RE = re.compile(r"^fill join (\S+)\s+epoch (\S+)", re.M)
 _FJ_PULL_RE = re.compile(r"venue fills pulled (\d+) in (\d+) pages complete=(\w+).*?settlements (\d+) complete=(\w+)", re.S)
 _FJ_JOINED_RE = re.compile(r"orders joined (\d+)")
@@ -552,13 +555,15 @@ def parse_fill_join(text: str) -> Optional[dict]:
         return None
     sports: dict[str, dict] = {}
     books: list[dict] = []
+    takers: list[dict] = []
     allrow: Optional[dict] = None
     in_books = False
     for line in text.splitlines():
         if line.startswith("TOP ") and "BOOKS" in line:
             in_books = True
             continue
-        m = _FJ_LINE_RE.match(line)
+        mt = _FJ_TAKER_RE.match(line)
+        m = mt or _FJ_LINE_RE.match(line)
         if not m:
             continue
         g = m.groupdict()
@@ -567,7 +572,9 @@ def parse_fill_join(text: str) -> Optional[dict]:
                "fill_rate_n": int(g["rate_n"]), "settled": int(g["settled"]), "E2_before_fees": _f(g["e2b"]),
                "E2_after_fees": _f(g["e2a"]), "E2_contracts": float(g["e2n"]), "E3_win_fills": _f(g["w_f"]),
                "E3_n_fills": int(g["n_f"]), "E3_win_nonfills": _f(g["w_n"]), "E3_n_nonfills": int(g["n_n"])}
-        if line.startswith("ALL"):
+        if mt:
+            takers.append({"book": g["name"], **row})
+        elif line.startswith("ALL"):
             allrow = row
         elif in_books:
             books.append({"book": g["name"], **row})
@@ -577,7 +584,7 @@ def parse_fill_join(text: str) -> Optional[dict]:
         return None
     pull, joined, nb, un = (_FJ_PULL_RE.search(text), _FJ_JOINED_RE.search(text), _FJ_BOOKS_RE.search(text),
                             _FJ_UNRES_RE.search(text))
-    return {"ran": ran.group(1), "read_utc": head.group(1), "epoch": head.group(2), "all": allrow, "sports": sports, "books": books,
+    return {"ran": ran.group(1), "read_utc": head.group(1), "epoch": head.group(2), "all": allrow, "sports": sports, "books": books, "taker": takers,
             "joined": int(joined.group(1)) if joined else None,
             "fills_complete": (pull.group(3) == "True") if pull else None,
             "settlements_complete": (pull.group(5) == "True") if pull else None,
@@ -651,6 +658,8 @@ def execution(repo: Path, now: Optional[datetime] = None) -> list[dict]:
     out = []
     for mid, fmt in (("E1", _e1), ("E2", _e2), ("E3", _e3)):
         head = " · ".join([f"ALL: {fmt(r['all'])}"] + [f"{s}: {fmt(b)}" for s, b in r["sports"].items()])
+        if r.get("taker"):  # W152.4: the earned-leaf taker is its own row, never inside ALL / a sport / a book (D14, GG-2064)
+            head += " · OWN ROW, not in ALL: " + " · ".join(f"{t['book']}: {fmt(t)}" for t in r["taker"])
         books = [f"{b['book']}: {fmt(b)}" for b in r["books"]]
         notes = [f"book {x}" for x in books[:BOOK_TOP]]
         if r["books_total"] > BOOK_TOP:
