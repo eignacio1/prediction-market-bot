@@ -573,3 +573,15 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
   down / distance / possession). 156.1-A (cost curve) would have read forward shadow half-spreads, a rule 3 grey zone, while Earl's own 12-09
   investigation request (DECISION_LOG ~l.3939) had no block. The pre-flight table was not filled before the addendums were written.
 - **Fix:** both addendums replaced. The pre-flight table is filled before addendums too; an addendum is a block.
+
+## W106 - 2026-12-09 23:30Z (SW-11) - the window's wave_preflight_check.py turned CI red on every open PR
+- Pushed to main with only its own test run; it broke tests/test_no_param_ledger_reads.py (two unmarked read_text calls). #783-#786 all failed
+  on it. Same class as W97. **Fix:** 88064e1 (marked reads), main merged into all four PRs. Rule: the window runs the full suite
+  (`pytest --continue-on-collection-errors tests/`) before any push to main that touches scripts/ or src/.
+
+## W107 - 2026-12-10 00:00Z (SW-11) - three tactical misses in the Wave 157 draft, caught by the strategic auditor (second test of the 13:33 PT rule)
+- 157.1 pointed at the 09:52Z re-print instead of the 08:49Z first look's JSON (full precision, exact schema), and used wrong field names
+  (p / read_utc for p_gt0 / scored_at). 157.2 proposed building look readers that calibration_engine.py already has, and listed 6 of the ~11
+  engine-cell looks due. The pre-flight table recorded the 0952Z file and PROOF_CALENDAR l.13-18 without reading the 0849Z tail or the
+  calendar's other rows. **Fix:** applied before send. Pattern: the pre-flight table names a source but the window read only part of it;
+  a row is "read" only when the whole artifact it cites was read.
