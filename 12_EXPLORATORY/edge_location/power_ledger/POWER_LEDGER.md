@@ -46,3 +46,85 @@ Archive proxy, 4566 favourite-side rows, 372 games, entry gd-1 15:00Z, reference
 - **clv (own side):** known-answer tests cover both sides; measured above.
 - **Largest measured shortening:** swapping settlement for CLV where a price path exists (H-EXEC-2: 3,128 games -> 30 by the minimum-n rule; NBA depth best leaf: 238 -> 208 games, floor 30). It is conditional on H-MEAS-1 licensing CLV; until then those dates are conditional, not earned.
 - **Not measured here (stated):** props and NFL have no 15:00Z game-day snapshot in this window, so no CLV path or ICC was measured for them; EXP-W117.1, H-ROUTER-2, NBA S3/S5, NHL-1, EXP-NBAPROPS-001 and NFL-1 are listed undated with the reason.
+
+## Forward tests (W156, as of 2026-12-09)
+
+Source: `power_ledger.py` forward section over `stepback_w150_1.json` (the 12-06 table) plus 8 PREREGs on main it did not list. Counts: none: stored values only; TO RUN forward_counts_read. **Counts only: no mean, interval or verdict of any forward row** (COMMON_RULES_W156 rule 3).
+
+**Can decide this season: 15 of 34 (2026-12-06) -> 17 of 42 (2026-12-09).** decides this season = reaches its judged n by the sport's regular-season end at the stated weekly rate (computed), else the stored STEPBACK_W150_1 flag; power at the season's end is fixed-sample one-sided 0.05 (OBF rows: n / 1.03) at the row's sd and delta, blank where the PREREG is a minimum n
+
+| Test | Unit | Judged n | n now (source) | Looks (n -> date) | Reaches judged n by | Units by season end | Power at season end | This season? | Pooled family it could join (B-198) |
+|---|---|---|---|---|---|---|---|---|---|
+| H-EXEC-4 named lead (2-6 h, all arms) | fills (game-clustered, design factor 2 assumed) | 310 | 97 (LOOK_1.md: 97 fills / 26 games at look 1 (12-03)) | single look | 2027-01-01 | 1067 | 100% | yes | H-EXEC-4 pooled fills (its own pooled arm) |
+| H-EXEC-4 arm x family cell (best-filled) | fills | 1238 | 113 (look_1_obf.json counts, MOMENTUM KXNBASPREAD (judged cells only: a lower bound)) | single look | 2027-04-12 | 1243 | 97% | yes | H-EXEC-4 pooled fills (its own pooled arm) |
+| H-EXEC-4 all fills pooled | fills | 3436 | 294 (LOOK_1.md: 294 fills / 70 games) | single look | not this season | 3234 | 96% | **NO** | H-EXEC-4 pooled fills (its own pooled arm) |
+| H-EXEC-2 FADE crossing the spread | games (settlement) | 3128 | 20 (doctrine H-EXEC-2 (11-18)) | single look | not this season | 185 | 15% | **NO** | H-EXEC-4 pooled fills (its own pooled arm) |
+| EXP-W119.3 FADE one tick inside | resolved orders | 100 | 17 (power_ledger.json (as of 11-23)) | single look | 2027-02-14 | 157 | n/a (minimum n or no sd) | yes | H-EXEC-4 pooled fills (its own pooled arm) |
+| H-EXEC-5 placement rule (fill rate) | orders per arm | 2108 | 0 (challenger OFF; switches on only after Look 2 is recorded and the operator approves) | single look | not this season | n/a | n/a (minimum n or no sd) | **NO** | H-EXEC-4 pooled fills (its own pooled arm) |
+| LEAF-MAP-V2-FWD (442 leaf-arm tests) | forward games per leaf-arm | 15 | 0 (box read 12-05 17:34Z: 0 of 442 at n, max 4 games in any leaf) | single look | not this season | n/a | n/a (minimum n or no sd) | **NO** | H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2) |
+| LEAF-KEY-FAV-FWD | position-games per (leaf, arm) | 15 | 0 (forward start 2026-12-05; not read) | single look | not this season | n/a | n/a (minimum n or no sd) | **NO** | H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2) |
+| LEAF-MAP-FWD (113 leaves + 3 leads) | forward games per leaf | 15 | 107 (registry: 107 of 113 leaves at n; 83 looks recorded, 29 pending) | single look | 2026-12-06 | n/a | n/a (minimum n or no sd) | yes | H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2) |
+| H-DEPTH-NFL-V3-1 tercile leaf (ladder 5c) | games per leaf | 387 | 25 (PREREG s6: ~25 games per tercile leaf in 2026) | single look | end of the 2030 season (Jan 2031) | n/a | n/a (minimum n or no sd) | **NO** | H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2) |
+| H-DEPTH-NFL-V3-1 tercile leaf (side 5c) | games per leaf | 619 | 25 (PREREG s6: ~25 games per tercile leaf in 2026) | single look | end of the 2033 season (Jan 2034) | n/a | n/a (minimum n or no sd) | **NO** | H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2) |
+| H-DEPTH-NFL-V3-1 tercile leaf (ladder 3c) | games per leaf | 1074 | 25 (PREREG s6: ~25 games per tercile leaf in 2026) | single look | end of the 2038 season (Jan 2039) | n/a | n/a (minimum n or no sd) | **NO** | H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2) |
+| H-DEPTH-NFL-V3-1 tercile leaf (side 3c) | games per leaf | 1718 | 25 (PREREG s6: ~25 games per tercile leaf in 2026) | single look | end of the 2045 season (Jan 2046) | n/a | n/a (minimum n or no sd) | **NO** | H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2) |
+| Earned leaf qualification (taker, filled games) | games with a filled leaf order | 40 | 0 (no order placed yet; taker earliest 12-08 10:00Z) | single look | 2026-12-28 | 65 | 94% (upper bound) | yes | H-EXEC-4 pooled fills (its own pooled arm) |
+| Earned leaf decay watch (ZERO / LOWER_BOUND) | post-look games, weekly increments >= 5 | 0 | 0 (0 post-look games at 12-05) | single look | weekly from 12-10 (no verdict date) | 50 | n/a (minimum n or no sd) | yes | H-EXEC-4 pooled fills (its own pooled arm) |
+| EXP-NFLINPLAY-002 (T5, Q4 scoreboard) / -003 (Q1-Q4) | games per cell (>= 300 priceable rows per cell also) | 40 | 0 (CODE-READY, NO ROWS; first live Sunday 12-06 reads the timer) | single look | 2026-12-26 | 72 | n/a (minimum n or no sd) | yes | in-play pool per sport (none registered) |
+| EXP-NHLINPLAY-001 / -002 / -003 (ARITH / final 5 min / FLOW) | games per cell (>= 300 priceable rows per cell also) | 40 | 0 (001 install awaits approval; 003 behind PM_NHL_INPLAY_FLOW (OFF); 002 pre-registered) | single look | 2026-12-12 | 971 | n/a (minimum n or no sd) | yes | in-play pool per sport (none registered) |
+| Engine cells NFL (12 cells + QB), second look | judged games | 150 | carried (PROOF_CALENDAR.md (box read 12-05)) | single look | 2026-12-15 .. 2026-12-27 | n/a | n/a (minimum n or no sd) | yes | engine cells are already pooled (EXP-041 / EXP-043) |
+| Engine cells NBA T1/TT1 (2 cells), second look | judged games | 400 | carried (PROOF_CALENDAR.md) | single look | 2026-12-16 .. 2026-12-17 | n/a | n/a (minimum n or no sd) | yes | engine cells are already pooled (EXP-041 / EXP-043) |
+| Engine cells NBA player points (3 cells) | judged games | 800 | carried (PROOF_CALENDAR.md) | single look | no accrual in the trailing 14 d | n/a | n/a (minimum n or no sd) | **NO** | engine cells are already pooled (EXP-041 / EXP-043) |
+| Engine cells NHL (9 cells) | judged games | 2500 | carried (PROOF_CALENDAR.md) | single look | 2028-03-10 .. 2028-04-07 (4 cells not reached by 2029-01-01) | n/a | n/a (minimum n or no sd) | **NO** | engine cells are already pooled (EXP-041 / EXP-043) |
+| Engine cells MLB (12 cells) | judged games | 600 | carried (PROOF_CALENDAR.md) | single look | MLB idle; judged games begin 2027-03-01 | n/a | n/a (minimum n or no sd) | **NO** | engine cells are already pooled (EXP-041 / EXP-043) |
+| EXP-041 NFL market-anchored (pooled, 12 cells) | games | 500 | carried (PROOF_CALENDAR.md) | single look | 2026 season alone cannot reach it; descriptive count 2027-01-10 | n/a | n/a (minimum n or no sd) | **NO** | engine cells are already pooled (EXP-041 / EXP-043) |
+| EXP-043 H-B ladder trigger (pooled) | games | 7535 | carried (PROOF_CALENDAR.md) | single look | not reached by 2029-01-01 | n/a | n/a (minimum n or no sd) | **NO** | engine cells are already pooled (EXP-041 / EXP-043) |
+| EXP-043 H-A (MLB totals, 2 cells) | games | 284 | carried (PROOF_CALENDAR.md) | single look | MLB idle until 2027-03-25 | n/a | n/a (minimum n or no sd) | **NO** | engine cells are already pooled (EXP-041 / EXP-043) |
+| EXP-045 NFL engine forward | games | 165 | carried (PROOF_CALENDAR.md) | single look | 2027-01-12 (dated, pre-registered); second look at 337 per family | n/a | n/a (minimum n or no sd) | yes | engine cells are already pooled (EXP-041 / EXP-043) |
+| EXP-042 ride cells (10 of 11 live) | games | 158 .. 1,367 | carried (PROOF_CALENDAR.md) | single look | NFL cell 6 (408) and MLB cells: not reached by 2029-01-01 / MLB idle | n/a | n/a (minimum n or no sd) | **NO** | engine cells are already pooled (EXP-041 / EXP-043) |
+| H-EDGE-1 NBA props (re-run) | games per family | 234 | carried (POWER_LEDGER.md (11-23)) | single look | 2027-01-28 | n/a | n/a (minimum n or no sd) | yes | props pool (none registered) |
+| H-EDGE-1 NFL props (re-run) | games per family | 234 | carried (POWER_LEDGER.md (11-23)) | single look | 2028-02-09 | n/a | n/a (minimum n or no sd) | **NO** | props pool (none registered) |
+| H-EDGE-3 NBA lineup confirmations | events | 30 | carried (POWER_LEDGER.md (11-23)) | single look | 2027-01-02 | n/a | n/a (minimum n or no sd) | yes | none registered |
+| H-DEPTH-NBA S1/S2/S4 best leaf | games per leaf | 238 | carried (POWER_LEDGER.md (11-23)) | single look | 2027-05-22 | n/a | n/a (minimum n or no sd) | **NO** | H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2) |
+| EXP-044 / 044b / 044c NBA engine blend | games | see doctrine | carried (power_ledger.json cited) | single look | 2027-02-15 (cited) | n/a | n/a (minimum n or no sd) | yes | engine cells are already pooled (EXP-041 / EXP-043) |
+| Router v2 (H-ROUTER-2) pooled + sequential | leaves | e-process 1/alpha and P(net>0) >= 0.90 | carried (RESULT.md power calendar (stated effects, 11-11); 0 of 442 armed) | single look | at +0.05: first 2027-01-20; at +0.02: first 2027-07-21 (NHL) | n/a | n/a (minimum n or no sd) | **NO** | none registered |
+| Profit bands (D8 / D10) | none (reads other tests) | loose 10 / middle 10 / strict 15 held-out games | carried (PREREG) | single look | no own clock: strict follows LEAF-MAP-FWD, realised follows H-EXEC-4 looks | n/a | n/a (minimum n or no sd) | yes | none registered |
+| H-POOLED-1 (MODEL_FADE, handicap lines pooled) | games with a position | 587 | 0 (PREREG: not started (stored 0)) | 118 -> 2026-12-22; 235 -> 2026-12-29; 353 -> 2027-01-06; 470 -> 2027-01-13; 587 -> 2027-01-22 | 2027-01-22 | 1742 | 100% | yes | it IS the pooled family (spreads / puck line) |
+| H-DEPTH-ARCH-1 / H-DEPTH-PAM-7 (NBA game cells, total leaf) | games per leaf | 1073 | 0 (PREREG: not started (stored 0)) | 1073 -> no | not this season | 806 | 100% (upper bound) | **NO** | split-level pool across NBA leaves (none registered) |
+| H-DEPTH-PAM-5 (NBA props, EXP-047-S factors) | games | 1100 | 0 (PREREG: not started (stored 0)) | 1100 -> no | not this season | 806 | 100% | **NO** | props pool (none registered) |
+| H-DEPTH-PAM-8 (NHL KXNHLTOTAL goalie x danger leaf) | games per leaf | 1073 | 0 (PREREG: not started (stored 0)) | 1073 -> no | not this season | 949 | 100% (upper bound) | **NO** | NHL totals ladder pool (none registered) |
+| H-DEPTH-NFL-COV-1 (NFL coverage / pressure leaf) | games per leaf | 1073 | 0 (PREREG: not started (stored 0)) | 1073 -> no | not this season | 66 | 39% (upper bound) | **NO** | NFL split-level pool (none registered) |
+| H-DEPTH-PAM-WR-1 (NFL team total, WR mix leaf) | team-games per leaf | 1073 | 0 (PREREG: not started (stored 0)) | 1073 -> no | not this season | 133 | 61% (upper bound) | **NO** | NFL split-level pool (none registered) |
+| EXP-NBAMATCHUP-001 (NBA matchup class, engine v4) | games per leaf | 238 | 0 (PREREG: not started (stored 0)) | 238 -> no | not this season | 153 | 66% (upper bound) | **NO** | NBA split-level pool (none registered) |
+| EXP-NHLDEPTH-001 (H-DEPTH-NHL-1 goalie / special teams) | games | 370 | 0 (PREREG: not started (stored 0)) | 370 -> 2027-01-29 | 2027-01-29 | 949 | 100% | yes | NHL split-level pool (none registered) |
+
+Rows flagged differently from the 12-06 table (same rule, rate from the newer count, or the n-now date advanced): none.
+Per-leaf rows use the family rate, an upper bound: their power at season end is an upper bound too, and a leaf that fails to reach n here fails for certain. Rows with no PREREG clock (flag OFF) count from today. A look opens at the first Tuesday on or after the reach date where its PREREG says so (H-POOLED-1).
+
+### Cannot reach judged n this season
+
+- H-EXEC-4 all fills pooled: judged n 3436, units by season end 3234; pooled family: H-EXEC-4 pooled fills (its own pooled arm)
+- H-EXEC-2 FADE crossing the spread: judged n 3128, units by season end 185; pooled family: H-EXEC-4 pooled fills (its own pooled arm)
+- H-EXEC-5 placement rule (fill rate): judged n 2108, units by season end None; pooled family: H-EXEC-4 pooled fills (its own pooled arm)
+- LEAF-MAP-V2-FWD (442 leaf-arm tests): judged n 15, units by season end None; pooled family: H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)
+- LEAF-KEY-FAV-FWD: judged n 15, units by season end None; pooled family: H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)
+- H-DEPTH-NFL-V3-1 tercile leaf (ladder 5c): judged n 387, units by season end None; pooled family: H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)
+- H-DEPTH-NFL-V3-1 tercile leaf (side 5c): judged n 619, units by season end None; pooled family: H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)
+- H-DEPTH-NFL-V3-1 tercile leaf (ladder 3c): judged n 1074, units by season end None; pooled family: H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)
+- H-DEPTH-NFL-V3-1 tercile leaf (side 3c): judged n 1718, units by season end None; pooled family: H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)
+- Engine cells NBA player points (3 cells): judged n 800, units by season end None; pooled family: engine cells are already pooled (EXP-041 / EXP-043)
+- Engine cells NHL (9 cells): judged n 2500, units by season end None; pooled family: engine cells are already pooled (EXP-041 / EXP-043)
+- Engine cells MLB (12 cells): judged n 600, units by season end None; pooled family: engine cells are already pooled (EXP-041 / EXP-043)
+- EXP-041 NFL market-anchored (pooled, 12 cells): judged n 500, units by season end None; pooled family: engine cells are already pooled (EXP-041 / EXP-043)
+- EXP-043 H-B ladder trigger (pooled): judged n 7535, units by season end None; pooled family: engine cells are already pooled (EXP-041 / EXP-043)
+- EXP-043 H-A (MLB totals, 2 cells): judged n 284, units by season end None; pooled family: engine cells are already pooled (EXP-041 / EXP-043)
+- EXP-042 ride cells (10 of 11 live): judged n 158 .. 1,367, units by season end None; pooled family: engine cells are already pooled (EXP-041 / EXP-043)
+- H-EDGE-1 NFL props (re-run): judged n 234, units by season end None; pooled family: props pool (none registered)
+- H-DEPTH-NBA S1/S2/S4 best leaf: judged n 238, units by season end None; pooled family: H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)
+- Router v2 (H-ROUTER-2) pooled + sequential: judged n e-process 1/alpha and P(net>0) >= 0.90, units by season end None; pooled family: none registered
+- H-DEPTH-ARCH-1 / H-DEPTH-PAM-7 (NBA game cells, total leaf): judged n 1073, units by season end 806; pooled family: split-level pool across NBA leaves (none registered)
+- H-DEPTH-PAM-5 (NBA props, EXP-047-S factors): judged n 1100, units by season end 806; pooled family: props pool (none registered)
+- H-DEPTH-PAM-8 (NHL KXNHLTOTAL goalie x danger leaf): judged n 1073, units by season end 949; pooled family: NHL totals ladder pool (none registered)
+- H-DEPTH-NFL-COV-1 (NFL coverage / pressure leaf): judged n 1073, units by season end 66; pooled family: NFL split-level pool (none registered)
+- H-DEPTH-PAM-WR-1 (NFL team total, WR mix leaf): judged n 1073, units by season end 133; pooled family: NFL split-level pool (none registered)
+- EXP-NBAMATCHUP-001 (NBA matchup class, engine v4): judged n 238, units by season end 153; pooled family: NBA split-level pool (none registered)
