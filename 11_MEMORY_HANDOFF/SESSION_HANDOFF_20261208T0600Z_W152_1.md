@@ -18,7 +18,7 @@ surface_delta: 0
 
 # W152.1 handoff - NHL filters precomputed, runner without pandas, single-instance lock, live_v2 frozen fit persisted
 
-**Status: PR #760 (draft, targets main, rebased after #755 merged 12-08 10:47Z). READY FOR WINDOW MERGE; CI `guard` passed, `test` was still pending at session end. Memory targets NOT met (NHL 76.5 vs 60 MB, live_v2 103.5 vs 90 MB).** Session claim row not written (claim_session.sh refuses from a stacked branch, GG-419): the window should add it from a clean checkout.
+**Status: PR #760 (draft, targets main, rebased after #755 merged 12-08 10:47Z). READY FOR WINDOW MERGE; CI `guard` passed; CI `test` FAILED 4 of 7,706 (test_repo_mirrored_config_carries_registered_parameters, test_tasks_are_allowlisted_and_the_registry_is_not_flipped_here, test_shipped_env_line_is_commented_off, test_the_switch_is_an_order_switch_not_a_logging_key): all four assert the pre-flip PM_EARNED_LEAF_TAKER / PM_NFL_PER_LEAF_SCOPE env state; main's own `Test Suite` is red at af0636b (the D13 flip), my diff does not touch deploy/. NOT merge-ready until the window fixes those on main; I did not touch them (not my files). Memory targets NOT met (NHL 76.5 vs 60 MB, live_v2 103.5 vs 90 MB).** Session claim row not written (claim_session.sh refuses from a stacked branch, GG-419): the window should add it from a clean checkout.
 `vision_pillar`: PLUMBING (the memory gate) | `gap_measure`: open gaps | `gap_delta`: +1 (GG-2066, found, not fixed) | `surface_delta`: 0 (no cron, service, install, crontab or deploy/cron edit; one new file the existing daily refresh writes)
 Built OFF: nothing is a flag; the new path is on by default and falls back to today's path whenever its file is missing or stale (counted).
 
