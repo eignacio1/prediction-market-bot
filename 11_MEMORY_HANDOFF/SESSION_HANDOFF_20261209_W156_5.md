@@ -1,17 +1,32 @@
-# Handoff W156.5 - B-148, why prop order rows earn no D6 layer-2 credit
+# Session Handoff — 2026-12-09 (W156.5)
 
-- vision_pillar: DEPTH (D6 layer 2, 12 NBA prop cells) | gap_measure: B-148 | gap_delta: 0 until the next d6_read shows props_credit | surface_delta: 0 (one extra float on an existing log row)
-- **Cause (from code; not confirmed on box rows):** `coverage.price_evidence` credits only rows with `price_yes`. `props_arm_orders.act` writes `price_yes` only on `arm_order` / would-order rows, after `pol.decide` returns SUBMIT. Every skip before that (outside_band, tip_passed, already_ordered, size_zero, caps, cash, listing, placement) has none. The 12-05 read's 1,252 rows were therefore credited nothing. The newest d6_read on main is 20261205T074557Z; it has no `props_skip_counts`, so the real skip mix is unread.
-- **Fix:** `props_arm_orders.py`: `base["mid_yes"] = float(mid)` right after the missing-field check (the shadow row's logged YES mid). `coverage.price_evidence` also credits `mid_yes`. `scripts/d6_read.py`: `ORDER_KEYS` += `mid_yes` (outside 156.5's listed files; without it `load_rows_slim` drops the field; one word). Nothing ordered, sized or priced changes. Rows skipped before the field check (ineligible, no candidate, host/kill-switch) still carry no price.
-- **Tests:** 4 new in `tests/test_w130_2_props_arm_orders.py` (skip carries mid_yes and credits; early skip credits nothing; order-row golden with flat $1 stake and mid_price unchanged; d6_read keeps the key). 38 pass with test_route_coverage and test_w130_5_d6_read.
-- **Projected (not measured):** once the box runs this code, new prop rows carry `mid_yes`; the next d6_read should list the NBA prop cells with a logged price in `props_credit`, and NBA layer 2 should go 12 -> up to 24 cells. Old rows stay uncredited (no backfill).
-- **Counts only**, no arm scoring (rule 3). No EXP-NBAPROPS-001/002 row read.
-- **Not verified:** box rows, the live skip-reason mix, the box deploy of this code (the window deploys), and the projected d6 layer.
-- **TO RUN:** `d6_read` after deploy plus ~1 NBA evening, to confirm `props_credit` is non-empty.
+<!-- session-meta
+task_id: W156.5
+tier: STANDARD
+timestamp: 2026-12-09T22:15:00Z
+commit: 67b8af4
+one_line_summary: W156.5: prop order rows now carry mid_yes so D6 layer 2 can credit skips (cause: price_yes only on placed rows); props_arm_orders_read --counts built (counts only), prop orders are production-priced (GG-2073 line); PR #783 draft, CI pending, NOT run on box
+gg_touched: GG-2073 (one line appended; stays OPEN)
+adr_touched: none
+vision_pillar: DEPTH
+gap_measure: D6 layer 2 (NBA, 12 prop cells), B-148
+gap_delta: none measured; projected NBA layer 2 above 12 after deploy plus one NBA evening (not verified)
+pattern_sweep: price_yes-only readers grepped in src/ scripts/ tests/: coverage.price_evidence and d6_read ORDER_KEYS (both fixed); unauthenticated-getter-for-demo-order pattern already swept under GG-2073 (this adds props)
+surface_delta: 0 (one log field, one read-only box task, off the schedule)
+-->
 
-## Part 2 - do the prop demo orders write, fill, cross? (counts only)
-- **Built:** `scripts/props_arm_orders_read.py --counts` (box task `props_arm_orders_counts_read`, allowlisted, MemoryMax 120M). Streams the prop order log and the demo-fill-policy cancel log; pages demo fills keeping only our order ids (is_taker, contracts). Per UTC day per prop cell since 12-04: placed / rejected / would-order / skipped, orders filled, contracts filled, taker share of fill contracts, cancels by outcome; prints price source and peak RSS. No settlement, no P&L, no join (rule 3). The existing default mode (E2/E3 join) is untouched and must not be run on EXP-NBAPROPS rows.
-- **Price source (code-verified, pinned by test):** production touch via the unauthenticated getter (T-114). Prop orders are production-priced like game orders. One line added to GG-2073 (`03_DECISIONS/GOVERNANCE_GAP_LOG.md`); no change to the order path.
-- **Tests:** 4 new in `tests/test_w130_2_props_arm_orders.py`; 60 pass with `tests/test_box_tasks.py`.
-- **TO RUN after 04Z, outside 16Z-04Z:** `props_arm_orders_counts_read` - whether props orders write rows, fill, and fill as taker (a taker share near 1 = the production-priced limit crossing the demo book, as on game markets).
-- **Not verified:** that any prop order was placed, filled or cancelled; the taker share; the box run, memory peak (<= 60 MB is a design target, not measured), or fills-pull time.
+## What changed
+- **B-148 cause (code-read, not box-confirmed):** `price_yes` is written only on placed / would-be prop orders; earlier skips carry no price, so D6 layer 2 got no credit from 1,252 rows. Fix: `props_arm_orders.py` writes `mid_yes` after the field check; `coverage.price_evidence` and `d6_read.ORDER_KEYS` read it. Nothing ordered, sized or priced changes. Projected: NBA layer 2 above 12 after deploy plus one NBA evening (not measured).
+- **Counts reader:** `props_arm_orders_read.py --counts`, box task `props_arm_orders_counts_read`: per day per prop cell placed / filled / cancelled, taker share, price source. No settlement, no P&L (rule 3).
+- **Price source:** prop orders are production-priced (unauthenticated getter, T-114), pinned by a test; one line added to GG-2073. Order path unchanged.
+- Tests: 60 pass locally (props, route coverage, d6_read, box tasks). `scripts/d6_read.py` touched outside 156.5's listed files (one key).
+
+## Strategic decisions this session
+| Decision | Note |
+|---|---|
+| None | implementation-only |
+
+- **Not verified:** box rows, skip mix, any prop order placed / filled, the projected d6 layer.
+- **TO RUN after 04Z, outside 16Z-04Z:** `props_arm_orders_counts_read`, then `d6_read`.
+- **One thing pending:** PR #783 merged, window deploys.
+- **Resume:** `gh pr checks 783`
