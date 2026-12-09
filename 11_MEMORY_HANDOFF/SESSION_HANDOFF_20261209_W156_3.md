@@ -1,3 +1,19 @@
+<!-- session-meta
+task_id: W156.3
+tier: STANDARD
+timestamp: 2026-12-09T22:15:00Z
+commit: bb0045b
+one_line_summary: W156.3: NFL ARITH source already built (awaits window switch), FLOW registered gap, T5 timer exclusion fixtures + M:SS bug fixed
+gg_touched: GG-2037 (updated, stays OPEN)
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: BREADTH
+gap_measure: B1H (8 NFL T4NFL-ARITH / FLOW cells writing)
+gap_delta: none (0 of 8 newly writing; nothing switched on; no box read)
+pattern_sweep: defect "M:SS with SS>59 parsed as a time" searched in nfl_apisports.py, nba_apisports.py and scripts/ for other M:SS parsers; only nfl_apisports._quarter_remaining had it, fixed with 34 fixture cases
+surface_delta: 0
+-->
+
 # Handoff W156.3 (2026-12-09) — NFL in-play cells: diagnosis, source, gap
 
 vision_pillar: BREADTH (B1H) · gap_measure: GG-2037 · gap_delta: 0 closed, 1 updated (OPEN) · surface_delta: 0 · pattern_sweep: grep PM_NFL_INPLAY_* across src/ scripts/ tests/ deploy/ docs; no other ESPN-scoreboard NFL caller found in the in-play path.
@@ -16,3 +32,11 @@ vision_pillar: BREADTH (B1H) · gap_measure: GG-2037 · gap_delta: 0 closed, 1 u
 **T5 timer:** not fetched (no key off the box, no live game on a Wednesday). Instead `tests/test_w156_3_t5_timer_exclusion.py` (34 cases) encodes the PREREG's exclusion. It found a real bug: `"7:75"` parsed as 495 s; fixed in `nfl_apisports._quarter_remaining` (seconds must be 0-59). Valid inputs unchanged; 107 tests pass across the three NFL in-play files.
 **Switch the window flips:** unchanged (see above). **Readback for the unit:** first live game, read `data/raw/nfl_apisports/apisports_capture.jsonl` timer_raw per poll within a quarter; then set `PM_NFL_INPLAY_TIMER`.
 **TO RUN:** none. **Not verified:** unit of the timer; no search beyond one web query, so a free source I did not find may exist.
+
+## Strategic Decisions This Session
+| Decision | Why |
+|---|---|
+| Did NOT write identity-copy FLOW rows on the API-Sports path | would make 4 cells look fresh with no measurement (EXP-NFLINPLAY-003: FLOW uncounted) |
+
+**One thing pending:** window flips ARITH switch (install-class, Earl's yes by task name, green memory evening); PR #784 draft awaiting CI.
+**Resume:** `git worktree` `../PM-worktrees/20261209-w156-3-nfl-inplay`, branch `w156-3-nfl-inplay-source`.
