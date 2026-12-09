@@ -47,13 +47,13 @@ Every Wave 156 block obeys these. Where a block says otherwise, the block wins o
     under another block's. Count priced games before you build a test (W32).
 
 **File ownership (no two blocks touch the same file):**
-- **156.1** `scripts/prod_counterfactual_fill_read.py` (extend; its output for 155.2's rules stays byte-identical, tested), new
+- **156.1** new `12_EXPLORATORY/demo_liquidity_why/`, `scripts/prod_counterfactual_fill_read.py` (extend; its output for 155.2's rules stays byte-identical, tested), new
   `12_EXPLORATORY/placement_counterfactual/`, tests. Read-only on `c5_execution/placement/*`, `demo_fill_policy.py`, `kalshi_client.py`.
-- **156.2** `12_EXPLORATORY/pooled_forward_1/` (the GG-2076 sd addendum only; the frozen PREREG text is not edited), new `12_EXPLORATORY/pooled_forward_2/`.
+- **156.2** `12_EXPLORATORY/edge_location/power_ledger/` (power_ledger.py, POWER_LEDGER.md, power_ledger.json), `12_EXPLORATORY/pooled_forward_1/` (the GG-2076 sd addendum only; the frozen PREREG text is not edited), new `12_EXPLORATORY/pooled_forward_2/`.
 - **156.3** the NFL in-play runners' source adapters (named at claim), `02_ARCHITECTURE_DESIGN/DATA_SOURCES.toml` (own rows), tests.
 - **156.4** new NFL / NHL multigame combo files (named at claim), their PREREG under `12_EXPLORATORY/pot_of_gold/`, RUNTIME_REGISTRY entry (off), tests.
   `scripts/nba_combo_shadow.py` is read-only.
-- **156.5** `props_arm_orders.py` (write-time field only), `decision_trees/coverage.py` (price_evidence only), tests.
+- **156.5** `scripts/props_arm_orders_read.py`, `props_arm_orders.py` (write-time field only), `decision_trees/coverage.py` (price_evidence only), tests.
 - **Shared, append-only, rebase at push:** `scripts/box_tasks.py` (own lines), `03_DECISIONS/GOVERNANCE_GAP_LOG.md` (new entries),
   `03_DECISIONS/DECISION_LOG/DECISION_LOG.md` (new rows), `02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md` (own row),
   `02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml` and `tests/asset_orphan_allowlist.txt` (own rows; `scripts/asset_registry.py check` passes),
