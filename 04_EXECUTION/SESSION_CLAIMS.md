@@ -1685,3 +1685,4 @@
 | 2026-12-09T03:47:16Z | W153.3 | W153.3 MEASURE: running_inventory + R1/R2. PURPOSE: running/built becomes a number (R1/R2) |
 | 2026-12-09T03:50:43Z | TBD | W153.6 PROOF: re-score H-DEPTH-ARCH-2 Muse shot-zone split on held-out 2025-26 NBA spreads/totals. PURPOSE: P2 verdict on the only positive pooled depth lead; D5(b) |
 | 2026-12-09T04:29:55Z | W153.3 | CLOSED — W153.3: RUNNING R1 / R2 is now a number - 282 built components inventoried by phase x kind; cell runners 65 / 72 running (B1H); every other kind needs the box run (TO RUN) (commit `see PR`) |
+| 2026-12-09T04:30:07Z | W153.3 | CLOSED — merge confirmed, HEAD (75f618d) is ancestor of origin/main — R1/R2 RUNNING measure merged (PR #763); box numbers TO RUN |
