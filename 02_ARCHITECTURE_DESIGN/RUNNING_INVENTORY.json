@@ -1,6 +1,5 @@
 {
- "generated": "2026-12-09T16:06:39Z",
- "generated": "2026-12-09T16:02:46Z",
+ "generated": "2026-12-09T16:46:46Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -9,7 +8,6 @@
   "PM_* keys discovered in src/ and scripts/"
  ],
  "pm_keys_found": 45,
- "pm_keys_found": 44,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_CANDIDATE_ARMS": "default-ON kill switch (shadow_route.py: on unless 'off')",
@@ -4529,7 +4527,6 @@
    "sport": "NHL",
    "built_on": "2026-12-09",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
    "evidence": {
     "type": "none",
     "why": "vendored files; read only behind PM_MUSE_SNAPSHOT_VENDOR (OFF, Earl approves by name); no row field names them",
