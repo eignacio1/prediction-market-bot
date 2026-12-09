@@ -1,6 +1,6 @@
 {
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "ab9951c37958af812fd170c544399cf75825d561",
+  "archive_sha": "8243720dce1d669db74e37e04390ab567d52f153",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "files": [
     {
@@ -124,6 +124,22 @@
       "snapshot_last": "2026-11-25T03:56:00Z"
     },
     {
+      "bytes": 19974,
+      "path": "goalies-2026-12-01.jsonl",
+      "rows": 18,
+      "sha256": "5b26be04d0476724779fe63d2f0e0e4956fad7301e41251805f7e85882b9130e",
+      "snapshot_first": "2026-12-01T16:01:36Z",
+      "snapshot_last": "2026-12-01T18:00:00Z"
+    },
+    {
+      "bytes": 8503,
+      "path": "goalies-2026-12-08.jsonl",
+      "rows": 10,
+      "sha256": "439a88257fc097e925e07dcc98a77f6cf226b4d39ffe8cd4ff3e442c7aad6a3a",
+      "snapshot_first": "2026-12-08T22:00:48Z",
+      "snapshot_last": "2026-12-08T22:00:48Z"
+    },
+    {
       "bytes": 5278,
       "path": "refs-2026-11-10.jsonl",
       "rows": 14,
@@ -242,9 +258,25 @@
       "sha256": "0ee61e8afe201bb4b557c0cb444292e686a64e5430dc579bd26aeb09b91c5559",
       "snapshot_first": "2026-11-24T15:02:28Z",
       "snapshot_last": "2026-11-24T22:47:25Z"
+    },
+    {
+      "bytes": 6727,
+      "path": "refs-2026-12-01.jsonl",
+      "rows": 18,
+      "sha256": "2f753f3d5e59e3d4abdcb326abf7d221aeea121012781dc14e8d8a298873772d",
+      "snapshot_first": "2026-12-01T15:05:36Z",
+      "snapshot_last": "2026-12-01T18:03:51Z"
+    },
+    {
+      "bytes": 3703,
+      "path": "refs-2026-12-08.jsonl",
+      "rows": 10,
+      "sha256": "90d60d19287198d41f8024293a95c3f19aa5e4c22db1e6b39a229738ba997ad1",
+      "snapshot_first": "2026-12-08T17:59:58Z",
+      "snapshot_last": "2026-12-08T17:59:58Z"
     }
   ],
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "total_bytes": 451508,
+  "total_bytes": 490415,
   "w": "W153.5"
 }
