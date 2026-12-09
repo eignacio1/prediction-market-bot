@@ -58,7 +58,7 @@ def main(series, workers=12, mod=1):
         if e in starts and zlib.crc32(e.encode()) % mod == 0 and m["ticker"] not in done and lo <= ts(starts[e]) < hi and m["result"] in ("yes", "no"):
             todo.append((m, ts(starts[e])))
     print(series, "todo", len(todo), "done", len(done), flush=True)
-    lock, cnt, f = threading.Lock(), [0], open(outp, "a")
+    lock, cnt, f = threading.Lock(), [0], open(safe_out(outp), "a")
 
     def one(x):
         m, s = x
