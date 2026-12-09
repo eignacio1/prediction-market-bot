@@ -68,3 +68,15 @@ def test_output_reads_no_outcome_and_fits_bridge(tmp_path, capsys):
     src = Path(oar.__file__).read_text()
     for banned in ("pull_settlements", 'get("won")', 'get("market_result")'):
         assert banned not in src
+
+
+def test_local_filled_cross_check_catches_a_blind_venue_pull(tmp_path):
+    o, c = tmp_path / "o.jsonl", tmp_path / "c.jsonl"
+    write(o, [order(1, "2026-12-06T10:00:00+00:00"), order(2, "2026-12-06T10:01:00+00:00"), order(3, "2026-12-06T10:02:00+00:00")])
+    write(c, [{"event": "cancel_already_terminal", "order_id": "O1", "ts": "2026-12-06T10:01:00+00:00", "order_status": "executed"},
+              {"event": "cancel_ok", "order_id": "O2", "ts": "2026-12-06T10:02:00+00:00", "response": {"order": {"fill_count": 2}}},
+              {"event": "cancel_ok", "order_id": "O3", "ts": "2026-12-06T10:03:00+00:00", "response": {"order": {"fill_count": 0}}}])
+    orders = oar.load_orders(o)
+    cells, _, _ = oar.aggregate(orders, oar.load_cancels(c, set(orders)), set())   # a venue pull that returned no fills at all
+    k = ("2026-12-06", "NBA", "spread", "FADE", "rest_touch")
+    assert cells[k]["filled"] == 0 and cells[k]["local_filled"] == 2

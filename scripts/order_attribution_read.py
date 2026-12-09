@@ -68,6 +68,23 @@ def bucket(v: Optional[float], edges: Tuple[float, ...], unit: str) -> str:
     return f">{edges[-1]:g}{unit}"
 
 
+def _fill_count(resp) -> float:
+    """Contracts already filled when the cancel landed, from the cancel response's order object (0 when absent)."""
+    o = resp.get("order", resp) if isinstance(resp, dict) else None
+    if not isinstance(o, dict):
+        return 0.0
+    for k in ("fill_count", "fill_count_fp", "taker_fill_count", "taker_fill_count_fp", "maker_fill_count", "maker_fill_count_fp"):
+        v = _f(o.get(k))
+        if v:
+            return v
+    return 0.0
+
+
+def local_filled(c: Optional[tuple]) -> bool:
+    """The cancel path's own evidence of a fill: a terminal status of executed / filled, or a cancel that found part of the order filled."""
+    return bool(c) and ((c[0] == "terminal" and c[2] in FILLED_STATUS) or (c[0] == "cancelled" and c[2] == "partial"))
+
+
 def load_orders(path: Path, epoch: datetime = EPOCH) -> Dict[str, tuple]:
     """order_id -> (day, sport, family, arm, placement, dist_cents, submit_ts_epoch_s, day_hours_bucket). One pass, nothing else kept."""
     out: Dict[str, tuple] = {}
@@ -111,7 +128,7 @@ def load_cancels(path: Path, ids: set) -> Dict[str, tuple]:
             t = parse_ts(r.get("ts"))
             ts = t.timestamp() if t else None
             if ev == "cancel_ok":
-                out[oid] = ("cancelled", ts, None)
+                out[oid] = ("cancelled", ts, "partial" if _fill_count(r.get("response")) > 0 else None)
             elif ev == "cancel_already_terminal":
                 out[oid] = ("terminal", ts, str(r.get("order_status") or "").lower())
             elif ev == "cancel_failed" and (oid not in out or out[oid][0] == "cancel_failed"):
@@ -135,6 +152,9 @@ def classify(oid: str, filled_ids: Optional[set], cancels: Dict[str, tuple]) -> 
 
 def aggregate(orders: Dict[str, tuple], cancels: Dict[str, tuple], filled_ids: Optional[set]):
     cells: Dict[tuple, Counter] = defaultdict(Counter)
+    for oid, o in orders.items():  # the cross-check: fills the local cancel path saw, whatever the venue pull says
+        if local_filled(cancels.get(oid)):
+            cells[(o[0], o[1], o[2], o[3], o[4])]["local_filled"] += 1
     nf_dist: Dict[tuple, Counter] = defaultdict(Counter)
     nf_life: Dict[tuple, Counter] = defaultdict(Counter)
     for oid, (day, sport, fam, arm, plc, dist, t0) in orders.items():
@@ -156,19 +176,19 @@ def render(cells, nf_dist, nf_life, meta: dict, max_out: int = MAX_OUT) -> str:
     lines = [f"order attribution {meta['read_utc']}  epoch {meta['epoch']}  fills source: {meta['fills_source']}",
              f"orders read {meta['orders']}  cancel rows matched {meta['cancel_rows']}  (no settlement / close / markout / won field is read)"]
     days = sorted({k[0] for k in cells})
-    lines.append("\nPER DAY (all sports): " + " ".join(OUTCOMES))
+    lines.append("\nPER DAY (all sports): " + " ".join(OUTCOMES) + " local_filled (the cancel path's own fill evidence, cross-check of 'filled')")
     for d in days:
         c = Counter()
         for k, v in cells.items():
             if k[0] == d:
                 c.update(v)
-        lines.append(f"  {d}  " + " ".join(f"{o}={c[o]}" for o in OUTCOMES))
-    lines.append("\nPER DAY x SPORT x FAMILY: " + " ".join(OUTCOMES))
+        lines.append(f"  {d}  " + " ".join(f"{o}={c[o]}" for o in OUTCOMES) + f" local_filled={c['local_filled']}")
+    lines.append("\nPER DAY x SPORT x FAMILY: " + " ".join(OUTCOMES) + " local_filled")
     agg: Dict[tuple, Counter] = defaultdict(Counter)
     for k, v in cells.items():
         agg[(k[0], k[1], k[2])].update(v)
     for k in sorted(agg):
-        lines.append("  %s %-3s %-10s " % k + " ".join(f"{agg[k][o]}" for o in OUTCOMES))
+        lines.append("  %s %-3s %-10s " % k + " ".join(f"{agg[k][o]}" for o in OUTCOMES + ("local_filled",)))
     lines.append("\nPER DAY x SPORT x FAMILY x ARM x PLACEMENT (non-fill distance from own touch | cancel delay buckets)")
     head = len("\n".join(lines))
     for k in sorted(cells):
