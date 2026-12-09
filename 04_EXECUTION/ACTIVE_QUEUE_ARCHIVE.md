@@ -32632,3 +32632,188 @@ END OF BLOCK
 
 ---
 
+
+
+---
+
+<!-- archived verbatim by SW-11 at the Wave 153 close, 2026-12-09 ~06:30Z -->
+
+## ▶ NOW — WAVE 153 · SW-11 · six Sonnet blocks, 153.1-153.6 (operator 12-08 19:27 PT: "give me 6 to send right now for the next wave")
+
+**Wave 152 close (verified on GitHub 12-09 ~03:40Z).** 152.2 #761 MERGED, handoff on main: **the earned leaf did not replicate**: its exact rule
+made -0.4c [-3.6, +2.5] on 196 independent 2025 NFL games (detectable >= 4.8c); the price-move condition added nothing (H-LEAF-REPL-1, closed,
+parked for R&D). **Not closed:** 152.1 #760 (NHL runner 194 -> 76.5 MB without pandas; live_v2 103.5 MB) and 152.4 #758 (taker fills on their
+own row) are green-in-design but now CONFLICT with main; 152.3 #759 (NHL xG: no leaf-arm above zero after costs on 1,309 games, closed, parked)
+is a draft. All three went red only because the window's D13 flip broke four guard tests on main (W97; fixed on main f8dae38). 153.1 and
+153.2 land #760 and #758 as their first step. **#759 NOT landed (04:20Z 12-09):** CI green at its head but the PR is a draft and conflicts with main (its branch carries old pre-squash commits; the real conflict is one DECISION_LOG row). The window's rebase passed 114 tests locally, but the force-push to the terminal's branch was denied and not worked around; its handoff (SESSION_HANDOFF_20261209T0210Z_W152_3.md) is not on main yet. Landing needs a terminal session (rebase its own 5 commits onto main, mark ready, merge) or Earl's OK to force-push.
+
+**Pillars: 4 + 2 PLUMBING** (exception to the one-plumbing cap, stated: 153.3 is the operator-requested RUNNING measure, B-203, and the fill stall means
+the demo arm path is effectively down). 153.1 PLUMBING (memory) · 153.2 EXECUTION, post-incident (the fill stall, B-204) · 153.3 MEASURE
+(PLUMBING: RUNNING R1/R2 per phase, B-203) · 153.4 DEPTH, rule-25 connector (PAM NFL archetypes on independent 2025 NFL spreads) · 153.5 DEPTH (Muse's
+daily snapshots actually reach the bot) · 153.6 PROOF (the one depth lead, NBA shot zones, re-scored on 2025-26 spreads, ~3x the games).
+
+**Pushback (window).**
+- **The earned leaf is most likely a false positive.** One BH rejection in 83 leaf tests is about what q = 0.10 lets through under a global
+  null (the audit said so), and it failed on independent data. It stays live in demo (Kelly 0) because it is the only path that exercises
+  taker execution end to end, but it is no longer evidence that leaf-level routing finds money. That makes your unit-of-testing decision
+  (B-198) more urgent, not less: it is in "Needs your decision" with my recommendation.
+- **Post-incident first (DOCTRINE §1a).** The fill sample stalled for five days and the reader that should show it times out on the box.
+  153.2 is the most important block in this wave.
+- **What's not here:** NFL in-play flips and the NHL in-play install still wait on two green evenings (153.1); B-148 / B-193 props demo orders
+  need props_arm_orders_install after memory; a second NHL goalie connector would duplicate H-DEPTH-NHL-1 (collecting).
+- **Session ends were too slow** (152.2 took an hour; part of that was fixing my W97 break). Common rule 11 now caps the handoff at 10 minutes,
+  written as you go, with no CI wait for a docs-only handoff.
+
+**Surface:** 0 new crons, services or switch-ons. **Audited** (independent read-only auditor, 12-08 ~20:05 PT): READY WITH FIXES; all 6 must-fixes
+applied (152.2's price caches are gitignored: blocks re-fetch into their own folders, staggered; #758 must not change Look 3's output; 153.6 scores
+only games after W151.4's training window, with a committed spec first; 153.5 never switches on; two PLUMBING blocks stated; 153.2 joins no outcome).
+**Dependencies:** none between blocks. **Common rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W153.md`.
+
+### W153.1 — MEMORY ROUND 3: LAND #760, THEN THE CANCEL SWEEPER AND live_v2 (GG-2060)
+
+```
+W153.1 - PLUMBING (the memory gate: every evening hourly minimum >= 250 MB, >= 280 MB for logging keys; it gates +8 B1H cells, nhl_inplay_install
+and the B-141 switch-ons) - MODEL: Sonnet
+PURPOSE: the evening dips are three processes: run_nhl_shadow_staked (fixed in #760, not yet landed), nba_engine.live_v2 (103.5 MB after
+#760) and demo_cancel_sweeper (110-139 MB, GG-2060). Land the first, cut the other two.
+
+READ FIRST: 04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W153.md. PR #760 and 11_MEMORY_HANDOFF/SESSION_HANDOFF_20261208T0600Z_W152_1.md;
+GG-2060; mem_sample_read 20261208T004448Z (the per-process dips).
+
+1. Land #760: check out its branch, rebase onto main (it conflicts since #755 merged as a squash and main's guard tests changed, f8dae38),
+   resolve keeping main's tests, re-run its equality gates (order replay byte-identical, precomputed == computed), push, get CI green, merge
+   it. Its single-instance lock for the NHL staked T1/T2 runs comes with it; confirm it is in.
+2. demo_cancel_sweeper (GG-2060): find what it holds (it is in the order path: cancels resting demo orders). Cut its peak at the cause with
+   an equality gate: the same cancels in the same order on a fixture. Look 2 is read, so its closure is no longer frozen; Look 3 (12-15) uses
+   look_3_cut only: do not touch look_3_cut*.py or ab_read.py.
+3. live_v2: the remaining 103.5 MB (its handoff names what is left). Same rule: output rows identical.
+4. Handoff (10 minutes, rule 11): before -> after per process on the box-sized fixture; "TO RUN: mem_sample_read after two evening slates
+   (window)". Not verified: box evening minima.
+END OF BLOCK
+```
+
+### W153.2 — POST-INCIDENT: WHY THE DEMO FILLS STOPPED, AND A READER THAT FITS THE BOX (land #758, B-204)
+
+```
+W153.2 - EXECUTION (E1 / E2 / E3; DOCTRINE §1a post-incident) - MODEL: Sonnet
+PURPOSE: H-EXEC-4 Look 2 (12-08, LOOK_2.md): 296 forward fills in the 13 days to 12-03, then 5 in the next 5 days. Orders are still SENT in
+volume (arm_funnel_read 20261208T103537Z) but barely fill; NBA team totals 102 games sent / 0 filled, NHL totals 128 / 1. arm_orders_read now
+times out on the box (exit 124 at 900 s), so nobody could see it. Find the cause, and make the post-incident read standing.
+
+READ FIRST: COMMON_RULES_W153.md. LOOK_2.md, the arm_funnel_read result, PR #758 and its description, GG-2064 / GG-2061, B-204 in
+ROLLING_BACKLOG.md, DOCTRINE §1a.
+
+1. Land #758 first: rebase onto main, resolve (main's guard tests changed, f8dae38), its fixture tests green. **Look 3 guard:** look_3_cut.py
+   imports fill_join (and #758 edits fill_join.py, fill_model.py, join.py). Before merging, run look_3_cut on the Look 2 export at main and at
+   #758 and show byte-identical output in the PR. If it differs, do NOT merge: write "HOLD FOR WINDOW - changes Look 3" and the window decides.
+   Merge #758 before you push any distance_to_optimum.py change (153.3 edits the same file: #758 first, then rebase).
+2. A streaming reader that fits the bridge: new scripts/order_attribution_read.py + an allowlisted read-only box task: per day x sport x family
+   x arm x placement: orders sent, filled, cancelled, expired, and for non-fills the distance from the touch and the order's lifetime. Counts
+   and descriptives only. **It joins no settlement, close, markout or won field for any order after 2026-12-03** (H-EXEC-4 Look 3 is 12-15).
+   Peak <= 60 MB, runtime < 5 min on the box.
+3. Diagnose the stall with it (file the task yourself: it is light by design; if it is not, write TO RUN): what changed on or after 12-03 -
+   placement prices, lifetimes, the cancel sweeper, a code change (git log of c5_execution/, decision_trees/ from 12-01 to 12-08), the NBA
+   settlement path, or the market. Name the cause with the evidence, or the two best candidates and how to separate them.
+4. Fix it only if the cause is a defect in a demo path and the fix is small and gated by a test; anything that changes what H-EXEC-4
+   measures (placement policy, lifetimes) is a proposal for Earl, not a code change. If the cause is in demo_cancel_sweeper, 153.1 owns that
+   file: write the fix as a proposal in your handoff (153.1 or the window applies it). Log any fix that restores fills with its UTC time in
+   DECISION_LOG, so Look 3 can split its population before and after.
+5. Handoff (10 minutes): the cause, the per-day table, the fix or the proposal.
+END OF BLOCK
+```
+
+### W153.3 — THE RUNNING MEASURE: BUILT vs RUNNING, PER PHASE (R1 / R2, B-203)
+
+```
+W153.3 - MEASURE (RUNNING R1 / R2, CLAUDE.md north star, operator 12-07 21:32 PT; DOCTRINE §1a phases) - MODEL: Sonnet
+PURPOSE: make "how much of what is built actually runs" a number at every close, so "built OFF" can never again pass as progress.
+
+READ FIRST: COMMON_RULES_W153.md. CLAUDE.md "RUNNING - built vs running" (the binding definition: running = a box readback shows rows newer than
+B1H's grace window; registry status is never evidence, GG-2013; reported per component kind, never pooled), DOCTRINE §1a, scripts/
+distance_to_optimum.py (B1H's row check), 02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml, ASSET_REGISTRY.toml.
+
+1. Inventory (new scripts/running_inventory.py): every built component by kind (cell runner, engine / model, tree split, logging key, order
+   path, box install, Muse intake) with its phase (preparation / incident / post-incident) and its candidate evidence path (which rows on the
+   box prove it runs). Sources: RUNTIME_REGISTRY.toml, ASSET_REGISTRY.toml, the default-OFF PM_* switch keys (find them by reading code,
+   not by name: list which are on/off switches), market_type_registry. Commit the inventory as data.
+2. R1 / R2 in distance_to_optimum.py (its own section; the file is shared with 153.2's E rows: rebase at push): per phase x kind, running /
+   built; R2 = every OFF or not-writing item with its gate (memory, approval by name, a look, a switch, a defect) and its age in days.
+3. Run it on the box with distance_read (light enough? if not, write TO RUN) and put the first R1 / R2 table in the handoff.
+4. Handoff (10 minutes): the table, the ten oldest R2 items.
+END OF BLOCK
+```
+
+### W153.4 — CONNECTOR: PAM NFL ARCHETYPES ON INDEPENDENT 2025 NFL SPREADS (rule 25)
+
+```
+W153.4 - DEPTH (D5b NFL; PAM "unbelievably valuable", operator 11-24; a PAM asset reaching an NFL tree, scored with power) - MODEL: Sonnet
+PURPOSE: 152.2 found that Kalshi's free public history lists KXNFLSPREAD for the whole 2025 season (285 games, 1-minute candles): the first
+priced NFL corpus that no frozen test owns. PAM's NFL archetypes reach no NFL tree. Score them there.
+
+READ FIRST: COMMON_RULES_W153.md (rule 3: no NFL row from 2026-11-12; H-DEPTH-PAM-WR-1 is FROZEN forward on 2026 team totals: read-only, never
+scored here). 12_EXPLORATORY/earned_leaf/replication/ (fetch_lists.py, fetch_candles.py, RESULT_W152_2.md: the 2025 corpus and the bot grid
+T2 / T3 emulation). **152.2's caches are gitignored and NOT on main:** copy the fetchers into your own folder and re-fetch there;
+re-derive game starts from Kalshi milestones. The public endpoint is rate-capped: fetch NFL spreads only (153.6 fetches NBA), 12_EXPLORATORY/pam_nfl/ and nfl_pam_wr_splits/, ASSET_REGISTRY.toml PAM NFL rows, DOCTRINE §1.
+
+1. Coverage: which PAM NFL archetype tables exist point-in-time for the 2025 season (WR mass, QB, others), per team-week. If none is
+   point-in-time for 2025, say so and stop at the coverage table and the power arithmetic.
+2. Split: team archetype mix x opponent's pass defence (the PAM-WR-1 idea on a new season and a new market: spreads, not team totals). POOLED
+   first, then per leaf per arm (ride / fade / no bet), T3 snapshot, net after the taker fee, time-split held out, game-clustered, power beside
+   every number (detectable ~ 2.5 x sd / sqrt(games)). Backward, exploratory row in HYPOTHESIS_DOCTRINE (own id).
+3. Wire it as a split behind a default-OFF key (new decision_trees/filters/nfl_pam_split.py) ONLY if the pooled result clears its own
+   detectable effect; otherwise write the result and wire nothing (another OFF item counts against R1). Do not touch
+   decision_trees/nfl_pam_wr_splits.py (PAM-WR-1, frozen). ASSET_REGISTRY consumer rows only for what you wire.
+4. Handoff (10 minutes): coverage, n, pooled and per-leaf result with power, the routing in words. Never "no edge".
+END OF BLOCK
+```
+
+### W153.5 — MUSE'S DAILY SNAPSHOTS ACTUALLY REACH THE BOT (goalies, refs, lineups, closes; B-134 path)
+
+```
+W153.5 - DEPTH (Muse families reaching a live tree; RUNNING R1 for Muse intake) - MODEL: Sonnet
+PURPOSE: Muse now spends ~42 of its 83 weekly runs on daily snapshots (NHL closes 09:00, NBA / NHL refs 10:00, NHL goalies 14:00, NBA lineups
+16:00 and 18:45 PT, NFL inactives). Verify, end to end, which of them reach the box in time for a pre-game decision, and close the gap.
+
+READ FIRST: COMMON_RULES_W153.md (rule 10: Muse's archive read-only, contents API, pinned SHA; never call ensure_clone). archive_intake/,
+filters/nba_depth.py and nhl_depth.py (they read Muse snapshots), scripts/nhl_muse_fetch* and its RUNTIME_REGISTRY entry, B-134 in
+ROLLING_BACKLOG.md, Muse's snapshot paths in the archive (snapshots/<date>/...).
+
+1. Trace, per snapshot family: Muse writes at time X -> what on the box fetches it and when -> which filter reads it -> which cell / band
+   decides after it. Measure the latency on the last three days from file timestamps and box logs (light reads). Table: family, written,
+   on box, read by, decision time, "in time? Y/N".
+2. Fix what is broken in a fetch that already exists (small, tested). For a family with no path to the box, build the vendoring path
+   (B-134's recommended option) behind a default-OFF key in ALL cases: switching it on is a separate step Earl approves by exact name, after
+   memory is green, and a pin bump is his PREREG amendment (nhl_depth feeds H-DEPTH-NHL-1, frozen). Do not edit filters/nhl_depth.py until
+   153.1 has merged #760 (it edits that file); rebase first.
+3. ASSET_REGISTRY consumer rows for what you prove (own rows). Handoff (10 minutes): the table and what changed.
+END OF BLOCK
+```
+
+### W153.6 — THE ONE DEPTH LEAD, RE-SCORED WITH ~3x THE GAMES: NBA SHOT ZONES ON 2025-26 SPREADS AND TOTALS
+
+```
+W153.6 - PROOF (P2: the Muse shot-zone split, H-DEPTH from W151.4, pooled +4.1c [-0.4, +8.3] on 199 held-out moneyline games, detectable 5.5c)
+- MODEL: Sonnet
+PURPOSE: the only depth split this window with a positive pooled lead was scored on 397 priced moneyline games. 152.2 found 2025-26 NBA spread
+history in Kalshi's public candles (a 1-in-3 sample of 442 games). Re-score the same split, unchanged, on more data.
+
+READ FIRST: COMMON_RULES_W153.md (rule 3: no NBA row from the 2026-27 season). 12_EXPLORATORY/archive_nba_split/ (COVERAGE.md, RESULT.md,
+score.py: the split, its leaves and its 2024-25 profiles are FIXED; do not re-cut leaves after seeing data), 12_EXPLORATORY/earned_leaf/
+replication/ fetch scripts (NBA transfer used them), RESULT_W110_2.md.
+
+0. **Before fetching any price:** commit 12_EXPLORATORY/archive_nba_split/SPEC_W153_6.md defining the arms for spreads and totals (W151.4's
+   FADE is the W109.1 moneyline tree; a total has no favourite: say what ride / fade mean there) and the held-out set: **only games dated
+   after the last game W151.4 used for training** (its terciles and arms were fit on the first 198 2025-26 games by date, RESULT.md ~lines
+   4-5). Anything earlier is in-sample and is not scored.
+1. Data: 2025-26 KXNBASPREAD and KXNBATOTAL from public candles at the bot's grid, fetched into your own folder (152.2's caches are
+   gitignored and not on main; the endpoint is rate-capped; 153.4 fetches NFL only). Count games.
+2. Score the split as W151.4 defined it (same leaves, same 2024-25 profiles; arms per SPEC_W153_6.md) on the held-out games only: pooled first, per leaf per arm, net after
+   the taker fee, time-split held out, game-clustered, power beside every number. Report moneyline, spread and total separately and pooled.
+3. Update the W151.4 HYPOTHESIS_DOCTRINE row (H-DEPTH-ARCH-2) with the result. If it holds, write what a pooled forward test would look like as a
+   PROPOSAL for Earl's B-198 decision (not a PREREG).
+4. Handoff (10 minutes): one sentence (the split made X on N games, detectable >= Y), the table, the routing in words.
+END OF BLOCK
+```
+
+---
+

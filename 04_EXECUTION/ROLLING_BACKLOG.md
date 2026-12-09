@@ -49,7 +49,7 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 
 - order 3 · lane: proof · rank: proof · wave: 147
 - **measure:** CLV (desk function)
-- **why:** desk check W89 / W146 audit
+- **why:** desk check W89 / W146 audit | Wave 154.4 (SW-11, 12-09).
 - **source:** W146
 
 ### B-193 · Props layer 6: size_for logged on prop order rows (sizing unchanged, flat demo stake, Kelly 0) so the 12 prop cells can reach D6 wired
@@ -77,14 +77,14 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 
 - order 100 · lane: proof · rank: execution · wave: 153
 - **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
-- **why:** Operator 2026-12-07 21:32 PT approved the RUNNING measure ("finer measurements as we proceed further into the project only makes sense"); CLAUDE.md north star dated 2026-12-08. SW-11 window goal: close the gap between built and running. Built OFF never counts as progress; R1 moving does. Tagged wave 153 (first block).
+- **why:** Operator 2026-12-07 21:32 PT approved the RUNNING measure ("finer measurements as we proceed further into the project only makes sense"); CLAUDE.md north star dated 2026-12-08. SW-11 window goal: close the gap between built and running. Built OFF never counts as progress; R1 moving does. Tagged wave 153 (first block). | Wave 154.2 (SW-11, 12-09).
 - **source:** SW-10 D12
 
 ### B-204 · Post-incident layer (DOCTRINE §1a): standing per-order attribution - placed / filled / not filled and why (price vs touch, lifetime, cancel), markout after fill, CLV, settlement vs model and vs market - per sport / family / arm / band, read daily, streamed (fits the box bridge), counts and descriptives only for frozen populations
 
 - order 101 · lane: proof · rank: execution · wave: 153
 - **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
-- **why:** Operator 12-08 16:16 PT ("so we can layer accordingly"). Post-incident is the thinnest phase: the forward fill sample stalled 5 days unseen and arm_orders_read now times out on the box (exit 124). First use: find why fills collapsed after 12-03 (NBA team totals 0 fills, NHL totals 1).
+- **why:** Operator 12-08 16:16 PT ("so we can layer accordingly"). Post-incident is the thinnest phase: the forward fill sample stalled 5 days unseen and arm_orders_read now times out on the box (exit 124). First use: find why fills collapsed after 12-03 (NBA team totals 0 fills, NHL totals 1). | Wave 154.1 (SW-11, 12-09).
 - **source:** SW-10 D12
 
 ## NEXT — drawn into the next wave or two

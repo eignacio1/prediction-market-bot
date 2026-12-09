@@ -528,3 +528,10 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
   a near-OOM on a 1 GB box can kill live runners. Fix: 154.2 retires the task; the window files no reader with an unknown peak.
 - **Four box requests pushed seconds apart; two were dropped** (mem_sample_read, distance_read at 05:38Z). The runner collects requests from
   the latest push range only; overlapping runs lost the middle pushes. Fix: one request per push, wait for its result before the next.
+
+## W100 - 2026-12-09 06:25Z (SW-11) - drafted CLV as a forward test's primary measure without checking H-MEAS-1
+- **What:** the first Wave 154 draft made closing-line value the primary measure of the first pooled forward test. H-MEAS-1 (11-23,
+  committed) licensed CLV in 1 of 50 families and found it miscalibrated in NBA / NHL / NFL. Same class as W96: a claim about what the
+  data supports, made without searching the hypothesis registry first. The draft also aimed a reader at rows rule 3 forbids.
+- **Caught by:** the independent wave auditor before send. **Fix:** 154.4 rewritten settlement-first; rule for the window: grep
+  HYPOTHESIS_DOCTRINE for the measure or mechanism before proposing a test on it.
