@@ -535,3 +535,11 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
   data supports, made without searching the hypothesis registry first. The draft also aimed a reader at rows rule 3 forbids.
 - **Caught by:** the independent wave auditor before send. **Fix:** 154.4 rewritten settlement-first; rule for the window: grep
   HYPOTHESIS_DOCTRINE for the measure or mechanism before proposing a test on it.
+
+## W101 - 2026-12-09 17:20Z (SW-11) - told Earl "the demo book prints almost nothing at our price" from a PRODUCTION tape
+- **What:** at the Wave 153 close the window read fill_cause_read (20261209T053826Z) as demo flow and put "the demo book has almost no flow"
+  in the queue, CLAUDE.md and its sitrep to Earl. The window did check the reader, but only grepped for a base URL; it missed that
+  unauthenticated calls route to production (T-114). W154.1 found it (GG-2073): our fills were 99% TAKER on 11-29 (we hit resting demo
+  orders), and the demo book's resting liquidity at our prices went from 15% of sampled orders to ~0 by 12-02.
+- **Fix:** CLAUDE.md and the queue corrected at the Wave 154 close; 155.1 sweeps every reader that measures demo through an unauthenticated
+  call. Rule for the window: a claim about which venue a number came from is verified at the call that fetched it, not the file's URLs.
