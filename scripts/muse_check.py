@@ -190,7 +190,7 @@ def main():
 
     if not findings:
         print(f"Muse OK - budget: {budget['line']} | {len(commits)} commits/24h, {unclaimed:,} unclaimed, snapshots today/yesterday: {snap_line}, "
-              f"{open_items} open questions, repo {size_gb:.2f} GB, {len(hb)} heartbeats.")
+              f"{open_items} open questions, repo {size_gb:.2f} GB.")
         return 0
     print(findings[0].split(":")[0])
     for f in findings:
