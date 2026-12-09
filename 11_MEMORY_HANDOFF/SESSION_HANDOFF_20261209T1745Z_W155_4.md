@@ -4,6 +4,7 @@
 task_id: W155.4
 tier: STANDARD
 timestamp: 2026-12-09T17:45:00Z
+commit: df95acb
 one_line_summary: W155.4: #771 and #773 merged green (21 min); Muse split SPEC for MLB park x total written and STOPPED: detectable net 0.045-0.11 > 4c, no score read (PR #780)
 gg_touched: GG-2070, GG-2071 (no change)
 adr_touched: none

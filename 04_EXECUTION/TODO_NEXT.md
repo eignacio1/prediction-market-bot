@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-09T16:55:00Z (W154.3 — W154.3: Muse consumer map built (39 groups: run-time consumers 1 -> 5, 0 readers built OFF, split candidates listed); #759 re-landed as #771 but NOT yet merged (CI pending); map PR #773 draft) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T1655Z_W154_3.md` for full session detail.
+**Last reviewed:** 2026-12-09T17:45:00Z (W155.4 — W155.4: #771 and #773 merged green (21 min); Muse split SPEC for MLB park x total written and STOPPED: detectable net 0.045-0.11 > 4c, no score read (PR #780)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T1745Z_W155_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
