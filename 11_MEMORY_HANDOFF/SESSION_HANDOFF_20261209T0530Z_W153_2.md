@@ -1,3 +1,18 @@
+<!-- session-meta
+task_id: W153.2
+tier: STANDARD
+timestamp: 2026-12-09T05:30:00Z
+commit: 93e595c
+one_line_summary: W153.2: #758 landed (look_3_cut output byte-identical); order_attribution_read built and run on the box; fill stall (NBA ~0 fills/day from 12-02) is not code, placement, lifetime or mix - two market-side candidates left, TO RUN fill_cause_read; GG-2067/2068 opened
+gg_touched: GG-2067 (opened), GG-2068 (opened)
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: EXECUTION
+gap_measure: E1 fills per day, from box order_attribution_read 20261209T0456Z / 0514Z (venue fills, cross-checked by the cancel path)
+gap_delta: 53 fills of 657 orders (12-01) -> 8 of 925 (12-02) -> ~0 per day to 12-08; cause not named; GG +2 opened
+pattern_sweep: n/a (no defect fixed; diagnosis only). Swept src/ scripts/ for order-path changes 11-29..12-08: none with a flag ON.
+surface_delta: 0 live components (one allowlisted read-only box task order_attribution_read; no cron, service or switch)
+-->
 # Handoff W153.2 (EXECUTION), 2026-12-09 ~05:30Z
 
 vision_pillar: EXECUTION (E1). gap_measure: open GG count. gap_delta: +2 (GG-2067, GG-2068). surface_delta: +0 live components (one allowlisted read-only box task, `order_attribution_read`; no cron, no service, no switch). pattern_sweep: the per-day / per-cell attribution is one script; `arm_funnel_read`, `capacity_read`, `fill_join_read` were not touched beyond #758.

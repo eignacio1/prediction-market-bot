@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-09T04:00:00Z (W153.4 — W153.4: PAM WR mix x pass defence on 265 2025 NFL spread games; held-out routing +2.6c [-0.2, +5.5] vs detectable 4.3c; gate failed, nothing wired) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T0400Z_W153_4.md` for full session detail.
+**Last reviewed:** 2026-12-09T05:30:00Z (W153.2 — W153.2: #758 landed (look_3_cut output byte-identical); order_attribution_read built and run on the box; fill stall (NBA ~0 fills/day from 12-02) is not code, placement, lifetime or mix - two market-side candidates left, TO RUN fill_cause_read; GG-2067/2068 opened) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T0530Z_W153_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
