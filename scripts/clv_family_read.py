@@ -288,7 +288,7 @@ def run(settled: Path, archive: Path, now: datetime, sports=DEFAULT_SPORTS, meas
             store.add(r)
     fit, held, fit_end = cl.label_games(store.first_start)
     try:
-        expect = json.load(open(str(leaf_map)))
+        expect = json.load(open(str(leaf_map)))  # ledger-read-ok: frozen leaf map committed to git
         want = (expect.get("fit_games"), expect.get("test_games"))
     except (OSError, ValueError):
         want = (None, None)
@@ -346,7 +346,7 @@ def run(settled: Path, archive: Path, now: datetime, sports=DEFAULT_SPORTS, meas
             acc[2] += m
             g["hist"][min(HIST_BINS - 1, max(0, int(cl._minutes(starts[r["market_ticker"]], c[0]) // HIST_WIDTH)))] += 1
     try:
-        doc = json.load(open(str(meas1)))
+        doc = json.load(open(str(meas1)))  # ledger-read-ok: committed H-MEAS-1 result file, ~100 KB
     except (OSError, ValueError):
         doc = None
     table = {}

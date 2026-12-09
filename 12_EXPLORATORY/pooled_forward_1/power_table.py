@@ -17,7 +17,12 @@ import os
 from datetime import date, timedelta
 from statistics import NormalDist
 
+import sys
+
 import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from _fence import safe_out  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -171,7 +176,7 @@ def main():
            "boundaries_z": [round(c, 3) for c in cs], "psi_design": round(psi_design, 4), "n_inflation_vs_fixed": round(obf_factor, 3),
            "F_assumed": F_ASSUMED.isoformat(), "games_per_week": GAMES_PER_WEEK, "season_end": {k: v.isoformat() for k, v in SEASON_END.items()},
            "candidates": table}
-    json.dump(doc, open(os.path.join(HERE, "power_table.json"), "w"), indent=1, sort_keys=True)
+    json.dump(doc, open(safe_out(os.path.join(HERE, "power_table.json")), "w"), indent=1, sort_keys=True)
     print(json.dumps({k: {x: v[x] for x in ("sd_per_game", "n_max_games", "decision_date_expected", "games_through_season_end", "detectable_net_at_season_end_fixed_n",
                                            "p_cross_by_decision_date_given_true_net")} for k, v in table.items()}, indent=1))
     for k, v in table.items():
@@ -206,4 +211,4 @@ def render(doc):
 if __name__ == "__main__":
     main()
     d = json.load(open(os.path.join(HERE, "power_table.json")))
-    open(os.path.join(HERE, "POWER_TABLE.md"), "w").write(render(d))
+    open(safe_out(os.path.join(HERE, "POWER_TABLE.md")), "w").write(render(d))
