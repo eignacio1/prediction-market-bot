@@ -1712,3 +1712,4 @@
 | 2026-12-09T20:52:42Z | W155.2 | CLOSED — W155.2: built the labelled production counterfactual fill read (would production prints at or through our limit have filled the demo arm orders during their rest); built, NOT run (commit `see PR`) |
 | 2026-12-09T20:52:59Z | W155.2 | CLOSED — merge confirmed, HEAD (b111431) is ancestor of origin/main — built the labelled production counterfactual fill read; built, NOT run |
 | 2026-12-09T21:35:09Z | GG-2073,GG-527 | W156.1 placement-variant counterfactual; PURPOSE: EXECUTION counterfactual beside E1-E3 (cross/rest/inside placement variants, production candles; no E-row) |
+| 2026-12-09T22:18:45Z | W156.1 | CLOSED — merge confirmed, HEAD (f773438) is ancestor of origin/main — placement variants on the production counterfactual (built, not run) + 156.1-A demo-liquidity mechanism; PR #782 merged |
