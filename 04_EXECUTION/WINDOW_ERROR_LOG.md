@@ -557,3 +557,13 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
   both EVIDENCE_PATHS and NO_PATH; test_running_inventory failed. Caught before merge to main.
 - **Fix:** entry removed, 65 tests pass, `--check` clean; the resolver now refuses any non-markdown file. Rule: code / JSON conflicts are
   resolved by reading both sides, and every touched module's tests run before any push.
+
+## W104 - 2026-12-09 21:30Z (SW-11) - drafted Waves 154-156 from recall; broke WINDOW_RULES 1, 2, 3 and 26 that earlier windows wrote after the same failures
+- **What:** both Wave 156 audits were NOT READY. The drafts proposed building cells that exist (NFL T5 / combo, NHL FLOW), listed live
+  switch-ons as waiting (NFL v3, props orders, NHL in-play), missed Earl's 12-09 ruling to a terminal, and set a test on data that rule 3 bars.
+  W100 (H-MEAS-1) and W101 (production tape) were the same failure a day earlier. The rules already said it: every state claim from a fresh
+  read (1), a terminal's diagnosis is "W1xx says" until confirmed (2), whole-file reads (3), pre-flight before every wave (26). Prior windows'
+  W32, W41 and W47 are this error. The window then blamed context length and proposed a handoff at wave 6 (operator 12-09 13:25 PT: "a massive
+  disservice to the next window"; 13:26 PT: "Trust but verify").
+- **Fix:** `04_EXECUTION/WAVE_BLOCKS/PREFLIGHT_TEMPLATE.md`, filled and committed as PREFLIGHT_W<n>.md before the first block of every wave;
+  the auditor checks the wave against it. No handoff until the operator asks for one.
