@@ -96,8 +96,8 @@ def test_the_switch_is_an_order_switch_not_a_logging_key():
     from prediction_market_bot.decision_trees import logging_switches as ls
     assert ao.SCOPE_ENV not in ls.LOGGING_KEYS
     env = (ROOT / "deploy" / "demo_fill.env").read_text().splitlines()
-    assert any(l.strip() == "#PM_NFL_PER_LEAF_SCOPE=earned_leaf" for l in env)        # shipped commented (OFF)
-    assert not any(l.startswith("PM_NFL_PER_LEAF_SCOPE") for l in env)
+    # D13 flip (operator, demo, Kelly 0): shipped ON as scope earned_leaf; exactly one live line, never lift_all
+    assert [l.strip() for l in env if l.startswith("PM_NFL_PER_LEAF_SCOPE")] == ["PM_NFL_PER_LEAF_SCOPE=earned_leaf"]
 
 
 def test_only_arm_orders_reads_the_scope():

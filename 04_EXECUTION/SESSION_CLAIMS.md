@@ -1679,3 +1679,5 @@
 | 2026-12-08T05:05:51Z | W151.3 | CLOSED — merge confirmed, HEAD (65b5c8c) is ancestor of origin/main — POWER row, newest-read THRU, look power notes; PR 751 merged |
 | 2026-12-08T05:25:42Z | W152.3 | W152.3 NHL xG split; PURPOSE: D5b NHL factor class applied (xG tested split) + Muse registry rows |
 | 2026-12-08T05:35:26Z | TBD | W152.2 earned-leaf replication on 2025 NFL spreads; PURPOSE: P2/P3 measure = replication n, net, detectable |net| of the v1 rule on independent games |
+| 2026-12-09T03:22:36Z | W152.2 | CLOSED — W152.2: the earned leaf's exact v1 rule on 196 independent 2025 NFL spread games made -0.4c [-3.6, +2.5], detectable >= 4.8c; the move condition added nothing (commit `see PR`) |
+| 2026-12-09T03:22:50Z | W152.2 | CLOSED — merge confirmed, HEAD (644d9d6) is ancestor of origin/main — earned-leaf replication on 2025 NFL spreads: -0.4c on 196 games, detectable >= 4.8c |
