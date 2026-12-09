@@ -1,0 +1,2 @@
+task = "mem_sample_read"
+note = "W153 close re-file (SW-11)"
