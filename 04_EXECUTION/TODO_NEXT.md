@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-09T18:00:00Z (W155.2 — W155.2: built the labelled production counterfactual fill read (would production prints at or through our limit have filled the demo arm orders during their rest); built, NOT run) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T1800Z_W155_2.md` for full session detail.
+**Last reviewed:** 2026-12-09T21:43:00Z (W156.1 — W156.1: placement variants (cross / rest 20-60-300 s / 1 tick inside) on the production counterfactual read, built not run; 156.1-A answers the taker-fill mechanism from code + 154.1, withdrawal-vs-consumption left open) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T2143Z_W156_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
