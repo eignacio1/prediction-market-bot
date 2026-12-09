@@ -1,0 +1,114 @@
+[
+ {
+  "sport": "nhl",
+  "kind": "closes",
+  "day": "2026-11-30",
+  "bytes": 2823,
+  "snapshot_first": "2026-12-01T17:10:53Z",
+  "snapshot_last": "2026-12-01T17:10:53Z",
+  "commits_utc": [
+   "2026-12-01T17:20:26Z"
+  ],
+  "archive_head": "8243720dce1d669db74e37e04390ab567d52f153"
+ },
+ {
+  "sport": "nba",
+  "kind": "refs",
+  "day": "2026-12-01",
+  "bytes": 5106,
+  "snapshot_first": "2026-12-01T14:58:00Z",
+  "snapshot_last": "2026-12-01T17:58:00Z",
+  "commits_utc": [
+   "2026-12-01T15:06:57Z",
+   "2026-12-01T18:08:24Z"
+  ],
+  "archive_head": "8243720dce1d669db74e37e04390ab567d52f153"
+ },
+ {
+  "sport": "nhl",
+  "kind": "goalies",
+  "day": "2026-12-01",
+  "bytes": 19974,
+  "snapshot_first": "2026-12-01T16:01:36Z",
+  "snapshot_last": "2026-12-01T18:00:00Z",
+  "commits_utc": [
+   "2026-12-01T16:05:25Z",
+   "2026-12-01T18:06:01Z"
+  ],
+  "archive_head": "8243720dce1d669db74e37e04390ab567d52f153"
+ },
+ {
+  "sport": "nhl",
+  "kind": "refs",
+  "day": "2026-12-01",
+  "bytes": 6727,
+  "snapshot_first": "2026-12-01T15:05:36Z",
+  "snapshot_last": "2026-12-01T18:03:51Z",
+  "commits_utc": [
+   "2026-12-01T15:08:18Z",
+   "2026-12-01T18:04:11Z"
+  ],
+  "archive_head": "8243720dce1d669db74e37e04390ab567d52f153"
+ },
+ {
+  "sport": "nhl",
+  "kind": "closes",
+  "day": "2026-12-07",
+  "bytes": 1889,
+  "snapshot_first": "2026-12-08T17:03:41Z",
+  "snapshot_last": "2026-12-08T17:03:41Z",
+  "commits_utc": [
+   "2026-12-08T17:04:42Z"
+  ],
+  "archive_head": "8243720dce1d669db74e37e04390ab567d52f153"
+ },
+ {
+  "sport": "nba",
+  "kind": "lineups",
+  "day": "2026-12-08",
+  "bytes": 886,
+  "snapshot_first": "2026-12-08T23:57:52Z",
+  "snapshot_last": "2026-12-09T02:44:57Z",
+  "commits_utc": [
+   "2026-12-08T23:57:59Z",
+   "2026-12-09T02:45:10Z"
+  ],
+  "archive_head": "8243720dce1d669db74e37e04390ab567d52f153"
+ },
+ {
+  "sport": "nba",
+  "kind": "refs",
+  "day": "2026-12-08",
+  "bytes": 631,
+  "snapshot_first": "2026-12-08T17:58:31Z",
+  "snapshot_last": "2026-12-08T17:58:31Z",
+  "commits_utc": [
+   "2026-12-08T17:58:57Z"
+  ],
+  "archive_head": "8243720dce1d669db74e37e04390ab567d52f153"
+ },
+ {
+  "sport": "nhl",
+  "kind": "goalies",
+  "day": "2026-12-08",
+  "bytes": 8503,
+  "snapshot_first": "2026-12-08T22:00:48Z",
+  "snapshot_last": "2026-12-08T22:00:48Z",
+  "commits_utc": [
+   "2026-12-08T22:09:39Z"
+  ],
+  "archive_head": "8243720dce1d669db74e37e04390ab567d52f153"
+ },
+ {
+  "sport": "nhl",
+  "kind": "refs",
+  "day": "2026-12-08",
+  "bytes": 3703,
+  "snapshot_first": "2026-12-08T17:59:58Z",
+  "snapshot_last": "2026-12-08T17:59:58Z",
+  "commits_utc": [
+   "2026-12-08T18:00:04Z"
+  ],
+  "archive_head": "8243720dce1d669db74e37e04390ab567d52f153"
+ }
+]

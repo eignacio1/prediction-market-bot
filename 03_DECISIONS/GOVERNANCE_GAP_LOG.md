@@ -2958,3 +2958,15 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Opened:** 2026-12-09 · W153.2 · **Pillar:** EXECUTION
 **What:** `arm_orders_read` ran 8,668 orders' venue joins with per-ticker market GETs and timed out. `order_attribution_read` (52 MB peak, seconds) is the standing replacement for the counts; `arm_orders_read` still owns the E1-E3 join.
 **Fix (not done here):** stream or budget `arm_orders_read` like `fill_join.make_market_of` (300 s budget); frozen-file rules do not apply (not a Look file), a later block.
+
+### GG-2070 — Muse's NBA lineups source (parlae.io) is gone: both 12-08 slots MISSED, and no NBA lineup or referee snapshot has a run-time reader (found by W153.5)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-09 · W153.5 · **Pillar:** DEPTH
+**What:** `L3-snapshots/nba/lineups-2026-12-08.jsonl` holds two MISSED rows ("Source page removed", title "Gone", 12-08 23:57Z and 12-09 02:44Z; the second in a row). Separately, `filter_supply._default_depth_inputs` passes no lineup snapshot or crew, so nba_depth S3 / S5 are `unknown` on every row whatever Muse writes.
+**Fix (not done here):** Muse picks a replacement free source for lineups (Earl's message); a reader for S3 / S5 needs its own block and PREREG. Evidence: `12_EXPLORATORY/muse_snapshot_intake/README.md`.
+
+### GG-2071 — Muse NHL snapshots never reach the box: `exp_output/NHL_MUSE` is empty since 2026-11-26 (found by W153.5)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-09 · W153.5 · **Pillar:** DEPTH
+**What:** no token on the box (`nhl_muse_fetch` -> NO_TOKEN), no schedule, and the fetch reads only the PREREG pin `ab9951c` (11-25), so 12-01 / 12-08 files could never arrive. The fetch itself is sound (30/30 locally).
+**Fix:** built OFF in W153.5: `scripts/muse_snapshot_vendor.py`, 30 files vendored at the pin. Switch-on (`PM_MUSE_SNAPSHOT_VENDOR=on`, `NHL_MUSE_DIR` to the vendored dir) is Earl's approval by name, after memory is green; a pin bump is his PREREG amendment.

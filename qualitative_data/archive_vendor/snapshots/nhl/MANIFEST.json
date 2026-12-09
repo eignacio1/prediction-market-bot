@@ -1,0 +1,250 @@
+{
+  "archive_repo": "eignacio1/sports-intel-archive",
+  "archive_sha": "ab9951c37958af812fd170c544399cf75825d561",
+  "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
+  "files": [
+    {
+      "bytes": 20015,
+      "path": "goalies-2026-11-10.jsonl",
+      "rows": 42,
+      "sha256": "51c8fede1ad4a5553aac5cd57324b3751a24643cb85d9e373430f6aecaf0c1f6",
+      "snapshot_first": "2026-11-10T15:57:00Z",
+      "snapshot_last": "2026-11-11T01:59:50Z"
+    },
+    {
+      "bytes": 18434,
+      "path": "goalies-2026-11-11.jsonl",
+      "rows": 36,
+      "sha256": "db647380e5d50a4ab8c65fed4937d2c8d2f45d2113361d47ecd6d97146f18906",
+      "snapshot_first": "2026-11-11T15:56:00Z",
+      "snapshot_last": "2026-11-12T02:01:28Z"
+    },
+    {
+      "bytes": 32134,
+      "path": "goalies-2026-11-12.jsonl",
+      "rows": 66,
+      "sha256": "a6e8ea59cdd2119b39392160642e35768f16874b11c25dd8ae4873a114c7c393",
+      "snapshot_first": "2026-11-12T15:57:00Z",
+      "snapshot_last": "2026-11-13T01:59:38Z"
+    },
+    {
+      "bytes": 7371,
+      "path": "goalies-2026-11-13.jsonl",
+      "rows": 11,
+      "sha256": "5431ddf3504acb0ce6d216e3bf24a776aceb62ed8b7633611a7a64e1973bac58",
+      "snapshot_first": "2026-11-13T15:57:50Z",
+      "snapshot_last": "2026-11-14T01:59:54Z"
+    },
+    {
+      "bytes": 50442,
+      "path": "goalies-2026-11-14.jsonl",
+      "rows": 84,
+      "sha256": "d25f5633e3eae159ea77a4913ac3fa63cee9fd1633db90a5a4376969524008ea",
+      "snapshot_first": "2026-11-14T15:58:03Z",
+      "snapshot_last": "2026-11-15T02:00:22Z"
+    },
+    {
+      "bytes": 14963,
+      "path": "goalies-2026-11-15.jsonl",
+      "rows": 26,
+      "sha256": "5fc9e6428da76cb7d02500d391230bb8f333772c3ea7ebae5bb4a888118fb39d",
+      "snapshot_first": "2026-11-15T15:56:54Z",
+      "snapshot_last": "2026-11-16T01:59:00Z"
+    },
+    {
+      "bytes": 7675,
+      "path": "goalies-2026-11-16.jsonl",
+      "rows": 12,
+      "sha256": "0d3bb2694c448fbd2016b9303c75531b75d8eb4ee5e90eec50a67e1b0895d550",
+      "snapshot_first": "2026-11-16T16:05:08Z",
+      "snapshot_last": "2026-11-17T02:00:07Z"
+    },
+    {
+      "bytes": 41084,
+      "path": "goalies-2026-11-17.jsonl",
+      "rows": 66,
+      "sha256": "7a22d02c81fe029e4339b70a70dca13d842ecff490023aeebfbc6591df776d91",
+      "snapshot_first": "2026-11-17T15:57:47Z",
+      "snapshot_last": "2026-11-18T02:00:28Z"
+    },
+    {
+      "bytes": 11169,
+      "path": "goalies-2026-11-18.jsonl",
+      "rows": 18,
+      "sha256": "7f273381ed6e4735f4530da7f18bc8b7c386f1213863bbd1e4aab46b8fa1717e",
+      "snapshot_first": "2026-11-18T15:58:55Z",
+      "snapshot_last": "2026-11-19T02:02:52Z"
+    },
+    {
+      "bytes": 44650,
+      "path": "goalies-2026-11-19.jsonl",
+      "rows": 72,
+      "sha256": "475c3b2c98ca3516b2b09be9910ac6217195d1094aa468408d4f09121400874f",
+      "snapshot_first": "2026-11-19T15:56:14Z",
+      "snapshot_last": "2026-11-20T02:01:30Z"
+    },
+    {
+      "bytes": 3395,
+      "path": "goalies-2026-11-20.jsonl",
+      "rows": 6,
+      "sha256": "e96da27b60bdf56c3ac23857d137d54ede0aba8f80d7270f97703233f309d1a5",
+      "snapshot_first": "2026-11-20T15:56:05Z",
+      "snapshot_last": "2026-11-21T01:59:45Z"
+    },
+    {
+      "bytes": 69816,
+      "path": "goalies-2026-11-21.jsonl",
+      "rows": 84,
+      "sha256": "4e435ae8bb763b088c56b1c5298b33166cc3e9e7230b0a68d2e34cc8f01d8c89",
+      "snapshot_first": "2026-11-21T16:00:33Z",
+      "snapshot_last": "2026-11-22T01:59:00Z"
+    },
+    {
+      "bytes": 23322,
+      "path": "goalies-2026-11-22.jsonl",
+      "rows": 30,
+      "sha256": "cbffe485e616ee0eddcd6f1529bef1c977b720a4d6e15602cccc6767fa406b27",
+      "snapshot_first": "2026-11-22T15:57:00Z",
+      "snapshot_last": "2026-11-23T02:00:00Z"
+    },
+    {
+      "bytes": 28003,
+      "path": "goalies-2026-11-23.jsonl",
+      "rows": 42,
+      "sha256": "311565a6f011e1d83c8cb010b0be335057f34722594035d4cb7c6f4dd98c6ef0",
+      "snapshot_first": "2026-11-23T15:57:00Z",
+      "snapshot_last": "2026-11-24T02:01:00Z"
+    },
+    {
+      "bytes": 3049,
+      "path": "goalies-2026-11-24.jsonl",
+      "rows": 4,
+      "sha256": "96283318b4e29186dac747b6c5bc5f129e6565390d7e946f5c233d8d2b5894ed",
+      "snapshot_first": "2026-11-24T16:04:44Z",
+      "snapshot_last": "2026-11-25T03:56:00Z"
+    },
+    {
+      "bytes": 5278,
+      "path": "refs-2026-11-10.jsonl",
+      "rows": 14,
+      "sha256": "6303fbc2a88a8e2eaa767a62a4253e985084c64bb691bbb1f6ec4cc9e1f236d5",
+      "snapshot_first": "2026-11-10T15:00:04Z",
+      "snapshot_last": "2026-11-10T17:58:25Z"
+    },
+    {
+      "bytes": 4368,
+      "path": "refs-2026-11-11.jsonl",
+      "rows": 12,
+      "sha256": "3b187d445841e0a106afb4c54fb0ab4037fc59e8adc54337c64d1f3f68369f71",
+      "snapshot_first": "2026-11-11T15:01:32Z",
+      "snapshot_last": "2026-11-11T17:59:08Z"
+    },
+    {
+      "bytes": 7950,
+      "path": "refs-2026-11-12.jsonl",
+      "rows": 22,
+      "sha256": "dfafb75d88bbeaa63fcf29a5691f2a411e7a6a64f39e560f279d7c3db3cbf906",
+      "snapshot_first": "2026-11-12T15:02:02Z",
+      "snapshot_last": "2026-11-12T17:58:59Z"
+    },
+    {
+      "bytes": 1141,
+      "path": "refs-2026-11-13.jsonl",
+      "rows": 2,
+      "sha256": "fbdd66196cb83b6844d1c74216fd007b898dba5a5c09828dee36eebdd654326b",
+      "snapshot_first": "2026-11-13T15:10:21Z",
+      "snapshot_last": "2026-11-13T18:23:35Z"
+    },
+    {
+      "bytes": 10280,
+      "path": "refs-2026-11-14.jsonl",
+      "rows": 28,
+      "sha256": "7bcd0cf7b3ab93aa7f80c49609eeeabf15408689ccba7936911f05dfc5d93ff9",
+      "snapshot_first": "2026-11-14T14:58:35Z",
+      "snapshot_last": "2026-11-14T17:59:19Z"
+    },
+    {
+      "bytes": 3620,
+      "path": "refs-2026-11-15.jsonl",
+      "rows": 10,
+      "sha256": "a1ed975b23f12b49d54f604e770fd6f393e4ed25237fe41145efb250d59a5b36",
+      "snapshot_first": "2026-11-15T15:02:42Z",
+      "snapshot_last": "2026-11-15T18:26:01Z"
+    },
+    {
+      "bytes": 1494,
+      "path": "refs-2026-11-16.jsonl",
+      "rows": 4,
+      "sha256": "78cd7dc49458da857998074287a47091f4a9a4fb46fca94efc674ec987f02139",
+      "snapshot_first": "2026-11-16T14:59:13Z",
+      "snapshot_last": "2026-11-16T18:00:14Z"
+    },
+    {
+      "bytes": 8084,
+      "path": "refs-2026-11-17.jsonl",
+      "rows": 22,
+      "sha256": "9e7974993ded949ba8c41d421a7317bb0ffe7e6dfae7b8d880c53383b1944a8e",
+      "snapshot_first": "2026-11-17T14:59:08Z",
+      "snapshot_last": "2026-11-17T17:59:30Z"
+    },
+    {
+      "bytes": 2160,
+      "path": "refs-2026-11-18.jsonl",
+      "rows": 6,
+      "sha256": "b9bb58ee76a14975e42bb27cbd3cd9f835a678fdf852f265b49721b3a4f0da52",
+      "snapshot_first": "2026-11-18T14:58:47Z",
+      "snapshot_last": "2026-11-18T17:59:01Z"
+    },
+    {
+      "bytes": 9110,
+      "path": "refs-2026-11-19.jsonl",
+      "rows": 24,
+      "sha256": "3c2016f950e907632e9f2b4860d15e6dd526ee9cd50ac92816f21552ad91bae2",
+      "snapshot_first": "2026-11-19T15:00:00Z",
+      "snapshot_last": "2026-11-19T17:59:31Z"
+    },
+    {
+      "bytes": 1590,
+      "path": "refs-2026-11-20.jsonl",
+      "rows": 2,
+      "sha256": "dfa87721b53d5e31161c62a20f08c193ce9242c79f254b613723623f6dc6cc3b",
+      "snapshot_first": "2026-11-20T15:05:16Z",
+      "snapshot_last": "2026-11-20T17:59:41Z"
+    },
+    {
+      "bytes": 10614,
+      "path": "refs-2026-11-21.jsonl",
+      "rows": 28,
+      "sha256": "f49debabbac53ba2c93b380fb0b37b9bed743493db8eea8ead51967248010bda",
+      "snapshot_first": "2026-11-21T15:00:03Z",
+      "snapshot_last": "2026-11-21T17:59:08Z"
+    },
+    {
+      "bytes": 3822,
+      "path": "refs-2026-11-22.jsonl",
+      "rows": 10,
+      "sha256": "c6af4f749ad7fbd5f61c7f4e3ff5c15de7bbc3b8337b1c1b4ef5ed8d1239e54b",
+      "snapshot_first": "2026-11-22T15:00:44Z",
+      "snapshot_last": "2026-11-22T17:59:54Z"
+    },
+    {
+      "bytes": 5292,
+      "path": "refs-2026-11-23.jsonl",
+      "rows": 14,
+      "sha256": "9da9ce59bfe3705907d5d9e1d921fc3b250f60a9259ed626e79ac41135a9bd62",
+      "snapshot_first": "2026-11-23T15:02:56Z",
+      "snapshot_last": "2026-11-23T18:01:22Z"
+    },
+    {
+      "bytes": 1183,
+      "path": "refs-2026-11-24.jsonl",
+      "rows": 2,
+      "sha256": "0ee61e8afe201bb4b557c0cb444292e686a64e5430dc579bd26aeb09b91c5559",
+      "snapshot_first": "2026-11-24T15:02:28Z",
+      "snapshot_last": "2026-11-24T22:47:25Z"
+    }
+  ],
+  "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
+  "total_bytes": 451508,
+  "w": "W153.5"
+}
