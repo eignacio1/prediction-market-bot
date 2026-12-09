@@ -105,6 +105,33 @@ def frozen_params(raw: str, k: float = L.K) -> V.V2Params:
     return p
 
 
+WINDOW_FILE = "history_v2_window.parquet"      # W153.1 (GG-2060 memory gate): the table the prices read, persisted beside the raw store
+WINDOW_STAMP_FILE = "history_v2_window.stamp.json"
+
+
+def window_history(raw: str) -> pd.DataFrame:
+    """``L.load_history(raw, min_season=SEASON - 1)``: loaded from a persisted copy when the store stamp matches, else built and written.
+    The build decodes the whole season-long box store (+27 MB on the box-sized fixture); the copy is ~2,500 rows. Same frame either way
+    (``assert_frame_equal`` in tests/test_w153_1_live_v2_window.py); any read problem or a stale stamp falls back to the build."""
+    path, sp = Path(raw) / WINDOW_FILE, Path(raw) / WINDOW_STAMP_FILE
+    stamp = dict(_frozen_stamp(raw), window_min_season=L.SEASON - 1)
+    try:
+        if json.loads(sp.read_text()) == stamp:  # ledger-read-ok: a ~10 KB stamp, not a ledger
+            return pd.read_parquet(path)
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    hist = L.load_history(raw, min_season=L.SEASON - 1)
+    try:
+        sp.unlink(missing_ok=True)   # never leave a stamp that matches a half-written table
+        tmp = path.with_name(path.name + ".tmp")
+        hist.to_parquet(tmp)
+        tmp.replace(path)
+        sp.write_text(json.dumps(stamp, sort_keys=True))
+    except Exception:  # noqa: BLE001 - a read-only store or a parquet quirk: use the built table, rebuild next run
+        pass
+    return hist
+
+
 def params_hash(p: V.V2Params) -> str:
     blob = json.dumps(dict(commit=L.ENGINE_COMMIT, K=L.K, train=list(TRAIN_SEASONS), hca=round(p.hca, 6), tbias=round(p.tbias, 6),
                            sd_margin=round(p.sd_margin, 6), sd_total=round(p.sd_total, 6),
@@ -184,7 +211,7 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
     now = now or datetime.now(timezone.utc)
     p = frozen_params(raw)   # W152.1: the persisted fit (refitted only when the store or the code changed)
     # team_rating reads season - 1 and season only, so the table the prices read starts there (the fit above reads its own, wider window)
-    hist = L.load_history(raw, min_season=L.SEASON - 1)
+    hist = window_history(raw)   # W153.1: persisted window table (same frame as L.load_history(raw, min_season=SEASON - 1))
     tg = pd.concat([hist, current_tg[current_tg["season_type"] == "regular-season"]], ignore_index=True)
     pid = params_hash(p)
     abbr_id = L.abbr_id_map(raw)
