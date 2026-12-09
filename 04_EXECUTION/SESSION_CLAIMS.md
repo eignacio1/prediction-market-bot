@@ -1682,3 +1682,4 @@
 | 2026-12-09T03:22:36Z | W152.2 | CLOSED — W152.2: the earned leaf's exact v1 rule on 196 independent 2025 NFL spread games made -0.4c [-3.6, +2.5], detectable >= 4.8c; the move condition added nothing (commit `see PR`) |
 | 2026-12-09T03:22:50Z | W152.2 | CLOSED — merge confirmed, HEAD (644d9d6) is ancestor of origin/main — earned-leaf replication on 2025 NFL spreads: -0.4c on 196 games, detectable >= 4.8c |
 | 2026-12-09T03:47:13Z | GG-2060 | W153.1 memory gate: land #760, cut demo_cancel_sweeper + live_v2 peaks. PURPOSE: PLUMBING, evening hourly min >=250MB |
+| 2026-12-09T03:47:16Z | W153.3 | W153.3 MEASURE: running_inventory + R1/R2. PURPOSE: running/built becomes a number (R1/R2) |
