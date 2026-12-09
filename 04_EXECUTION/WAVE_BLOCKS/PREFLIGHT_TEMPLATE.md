@@ -6,6 +6,9 @@ summaries, one-line handoff summaries or a terminal's prose (rule 2: "W1xx says 
 | Item the wave will touch | State now (built / on / off / blocked / closed / ruled) | Source (SHA:file:line or result stem) | Read by |
 |---|---|---|---|
 
+**Mechanical gate (runs whether or not the window thinks to):** `python3 scripts/wave_preflight_check.py --text <draft>` must print CLEAN
+(or every finding explained in the table) before the auditor sees the wave and before it is sent.
+
 Checked before drafting:
 - [ ] Each prior block's handoff read in full (findings, decisions, TO RUN), not its one_line_summary.
 - [ ] DECISION_LOG rows since the last wave, including rulings Earl gave a terminal directly.
