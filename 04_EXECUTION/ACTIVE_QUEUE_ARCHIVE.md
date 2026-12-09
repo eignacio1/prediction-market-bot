@@ -32989,3 +32989,194 @@ END OF BLOCK
 ```
 
 
+
+
+---
+
+<!-- archived verbatim by SW-11 at the Wave 155 close, 2026-12-09 ~22:10Z -->
+
+## ▶ NOW — WAVE 155 · SW-11 · five Sonnet blocks, 155.1-155.5 (operator 12-09 08:56 PT: "give me 5 for the next wave")
+
+**Wave 154 close (verified on GitHub, 12-09 ~17:20Z).**
+- 154.1 #772: **the fill stall's cause is the demo book, not us.** Our fills were 99% TAKER on 11-29 (we hit resting demo orders). The share of
+  sampled orders that saw a demo print at or through their price fell from 15% to ~0 by 12-02, with no self-cross. **The window's 12-09 claim
+  that "the demo book prints almost nothing" was read off a production tape** (GG-2073, W101); corrected here.
+- 154.2 #774: 15 of 34 no-readback items got an evidence path; 19 have none (GG-2074); the 4 NFL ARITH cells wait on memory; the arm_orders_read
+  key is retired (GG-2068 closed).
+- 154.3: the Muse consumer map counts 39 groups, with run-time consumers 1 -> 5, 4 of them once #771 lands. #771 (the #759 re-land) and the map #773 are
+  NOT merged: #771 conflicts with main after #775, and #773 is a draft. 155.4 lands both.
+- 154.4 #775, merged: H-POOLED-1 drafted. MODEL_FADE pooled across NFL spread, NBA spread and NHL puck line; 587 games to see +0.03 net per
+  contract; decision 2027-01-22; held-out pooled backward +0.023 on 161 games, mostly NHL puck line. CLV reader built, not run.
+- Memory: the 12-09 04Z low was 252 MB, with run_t4_mlb_live.py at 133 MB and run_nhl_shadow_staked.py still at 165-206 MB after #760. So it is not shown that
+  the memory fixes are active in the running processes (155.5).
+
+**Window decisions under Earl's 12-08 22:14 PT delegation (DECISION_LOG row 2026-12-09, "Wave 155 window decisions"):**
+- **H-POOLED-1 is approved for freezing** as drafted: +0.03 at 587 games; F = 2026-12-14 if frozen on main before then; NHL puck line stays in the pool (it re-tests a hypothesis closed at
+  LEAF-MAP-FWD look 1). CLV stays secondary (GG-2075 ruled: no CLV boundary). 155.3 freezes only after an in-block independent audit finds nothing blocking.
+- **Execution measurement:** the window applies ruling (2)(b) because demo liquidity at our prices stopped (whether it was one source is
+  155.1's question). 155.2 builds the production counterfactual read, labelled, outside E1-E3 and H-EXEC-4.
+
+**Pillars: 4 + 1 PLUMBING.**
+- 155.1 EXECUTION: who was the demo liquidity, and did we eat it? (Earl asked for a full investigation)
+- 155.2 EXECUTION: would production have filled us?
+- 155.3 PROOF: freeze H-POOLED-1 and build its look scorer.
+- 155.4 DEPTH: land #771 / #773, then score the best Muse split held-out.
+- 155.5 RUNNING (PLUMBING): stop the idle MLB service, verify the memory fixes are live, close GG-2074 items.
+
+**Pushback (window).**
+- **Look 3 (12-15) is now mostly a read of 11-29..12-01.** About 200 of Look 2's 301 forward fills are on-time-cancel orders from three days, and the stall adds
+  almost nothing after. Look 3 runs unchanged (rule 2). Its verdict is about a book that no longer exists; read it that way.
+- **The auditor found the likely mechanism:** demo arm orders appear to be priced off the PRODUCTION book (`get_market_book` uses an
+  unauthenticated call, which routes to production; T-114). Production prices crossing a separate demo book fits the 99% taker share. 155.1 confirms and
+  proposes; changing the order path changes H-EXEC-4's population, so that fix is Earl's call, not a block's.
+- **If 155.1 finds we consumed the demo liquidity ourselves,** E1 cannot be rebuilt on demo at all. The production counterfactual (155.2) becomes the only
+  forward execution read until G6, and it is not execution evidence (GG-527). Say that plainly in every report that uses it.
+- **H-POOLED-1 is a selection.** Its families were picked from held-out leads, and NHL carries the backward number. The modal outcome is "no boundary
+  crossed" (about 6 in 10). The value is a powered answer by 01-22, not a win.
+- **What's not here:** memory round 4 (tonight's evening decides), NFL ARITH flips and NHL in-play install (memory), props demo orders (memory).
+
+**Surface:** 0 new crons, services or switch-ons. 155.5 **stops** one service: t4-mlb, operator-approved 12-08 22:14 PT, until MLB spring
+training. **Box reads:** blocks build and fixture-test; heavy reads are TO RUN for the window after 04Z (rule 6).
+**Dependencies:** 155.5 edits running_inventory only after 155.4 merges #771 (which touches it), then rebases. 155.1 fixes the getter only in
+`fill_cause.py` and readers; 155.2 uses the explicit production getter named in GG-2073. #773 also conflicts with main.
+**Audited** (independent read-only auditor, 12-09 ~09:50 PT): READY WITH FIXES; all 12 must-fixes and the should-fixes applied. **Common rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W155.md`.
+
+### W155.1 — EXECUTION: WHO WAS THE DEMO LIQUIDITY, AND DID WE EAT IT? (the full investigation)
+
+```
+W155.1 - EXECUTION (E1; DOCTRINE §1a post-incident; GG-2073) - MODEL: Sonnet
+PURPOSE: Earl wants the demo liquidity loss fully investigated. W154.1 showed our fills came from us TAKING resting demo orders, and that
+demo prints at our prices went to ~0 by 12-02. Name who posted that liquidity and why it stopped, and whether our ~450 orders a day
+placed at the (production) touch used it up. Also fix the measuring error everywhere it lives.
+
+READ FIRST: COMMON_RULES_W155.md. SESSION_HANDOFF_20261209T1620Z_W154_1.md, GG-2073 (incl. the RESULT), the box result
+04_EXECUTION/BOX_TASKS/results/20261209T1615Z_demo_fill_counterparty_read.md, scripts/demo_fill_counterparty_read.py, KalshiMarketClient._get (T-114).
+
+0. Confirm the arm-order price source: demo_fill_policy.decide calls client.get_market_book (kalshi_client.py ~1214), an unauthenticated
+   _get that routes to PRODUCTION (T-114). Test "production-priced orders crossed the demo book until that liquidity left" against "we depleted it".
+   Do NOT change demo_fill_policy or kalshi_client: that is the order path and H-EXEC-4's population, Earl's call. Report and propose only.
+1. Hard Rule 13 sweep first: every call that measures the DEMO venue through an unauthenticated getter, which routes to production. Fix
+   fill_cause.fetch_trades, list every other hit with file:line, and fix the ones in this block's scope. Corrections are new rows only (DECISION_LOG
+   is append-only) plus the H-EXEC-5 row; list the affected published numbers (W133.2 11-29, 20261209T053826Z) in the GG-2073 update.
+2. Demo book: authenticated snapshots NOW only (Kalshi keeps no historical book; order age and owner are not exposed: do not infer them),
+   for tickers we traded heavily, tickers we never traded in the same families, and new tickers listed after 12-02. Back in time: the
+   authenticated demo trades tape (all prints, taker_side).
+3. Consumption: our taker fills as a share of all demo prints per ticker, 11-25..12-02, and prints on tickers we never traded (a venue-wide
+   change shows there too). Check Kalshi's public changelog / status pages for demo changes around 11-30..12-02 (WebFetch, cite, $0).
+4. Name the cause, with its evidence and its strength: production-priced crossing / venue-wide withdrawal / we depleted it / unknown. Write the GG-2073
+   update. Counts only: no settlement, outcome or P&L (rule 3).
+5. Reader as one allowlisted read-only box task, peak <= 60 MB, fixture tests. TO RUN; do not file it.
+6. Handoff (10 min): the cause and its strength, the sweep list, the corrections made, and "not verified".
+END OF BLOCK
+```
+
+### W155.2 — EXECUTION: WOULD PRODUCTION HAVE FILLED US? (labelled counterfactual, outside E1-E3)
+
+```
+W155.2 - EXECUTION (counterfactual read beside E1; ruling 12-08 22:14 PT (2)(b); GG-527) - MODEL: Sonnet
+PURPOSE: the window applies ruling (2)(b) under the delegation because demo liquidity at our prices stopped. The demo book can no longer tell us whether our orders would fill at prices that keep the edge. Production can, as a
+counterfactual: for each demo arm order, did the production book trade at or through our price on the same ticker while it would have
+rested? This is not execution evidence (GG-527). It enters no E1-E3 and no H-EXEC-4 row, and every output says so in its first line.
+
+READ FIRST: COMMON_RULES_W155.md. GG-527, GG-2073 (the production getter it names), SESSION_HANDOFF_20261209T1620Z_W154_1.md,
+scripts/thin_market_depth_capture.py (an existing production depth capture), src/.../placement/*.
+
+1. Match rate first. For a stratified sample of demo arm orders 11-18..12-08, report the share whose ticker exists on production with a
+   book. Below 50% for a family: report that family as "no counterfactual".
+2. For matched orders: during the order's actual rest (submit to cancel, as logged), production prints at or through our limit; the production
+   touch vs our limit; and a counterfactual fill flag under two rules: (a) any print through our price; (b) print size >= our size.
+   Report per family x arm x day, n and 95% interval. Production prints only, through the explicitly named production getter.
+   Our limit was the production touch at submit (if 155.1 confirms), so measure touch vs limit over the rest, not at submit. Reuse
+   thin_market_depth_capture books where they cover the ticker; do not build a second capture.
+3. Adverse selection, counterfactual: markout from production 1-minute candlesticks (public, $0), the minute close after +60 s, labelled;
+   where there is no candle the order is counted, not filled in. Per family x arm. Counts and
+   markouts only: no settlement, outcome or P&L (rule 3).
+4. A new, labelled COUNTERFACTUAL section in distance_to_optimum.py, outside E1-E3, with its source and date. Fixture tests that the
+   label prints first.
+5. Reader as one allowlisted read-only box task (streams, peak <= 60 MB). TO RUN.
+6. Handoff (10 min): match rate per family, the counterfactual fill rate under both rules, markout, and "not verified".
+END OF BLOCK
+```
+
+### W155.3 — PROOF: FREEZE H-POOLED-1 AND BUILD ITS LOOK SCORER
+
+```
+W155.3 - PROOF (P3; B-198(b), HYPOTHESIS_DOCTRINE I.6) - MODEL: Sonnet
+PURPOSE: the first pooled, split-level, sequential forward test. The window approved the draft under Earl's 12-08 delegation: +0.03 at 587
+games; F = 2026-12-14; NHL puck line kept in the pool, with its overlap with LEAF-MAP-FWD's family lead disclosed. Freeze it before F so no row is
+scored that was seen first, and build the scorer that reads each look exactly once.
+
+READ FIRST: COMMON_RULES_W155.md (rule 3), 12_EXPLORATORY/pooled_forward_1/PREREG_DRAFT_POOLED_1.md, POWER_TABLE.md, power_table.py,
+SESSION_HANDOFF_20261209T1700Z_W154_4.md, retro_route.arm_nets / retro_route.dedupe, HYPOTHESIS_DOCTRINE I.6 and the H-MEAS-1 row.
+
+1. Independent audit before freezing: spawn one read-only auditor on the draft. Check that the boundaries match the spending function, that
+   arm_nets uses the exact fee and the taker touch, the dedupe, that n counts games with a position, the overlap disclosure, and that no
+   row from 11-12 to F is read. Apply its fixes. If it finds something blocking, stop and say so in the handoff; do not freeze.
+2. Commit PREREG_POOLED_1.md, frozen, with the approval line (window, under operator delegation 12-08 22:14 PT, DECISION_LOG), F = 2026-12-14,
+   and the five look dates as rules (first Tuesday 10:00 UTC on or after n is reached), not as guesses. Update the HYPOTHESIS_DOCTRINE row.
+   **This block overrides COMMON_RULES rule 4 in words:** the window approved H-POOLED-1 under the 12-08 22:14 PT delegation (DECISION_LOG
+   row 2026-12-09 "Wave 155 window decisions"); a new test, no frozen test's population or measure changes.
+   **F guard:** F = 2026-12-14 only if the frozen PREREG is on origin/main before 2026-12-14T00:00Z; otherwise F = the first Monday after the
+   merge, and every look moves with it. **Dates:** decision = look 5 by rule (first Tuesday 10:00Z on or after 587 games with a position),
+   expected about 2027-01-26, latest 2027-04-13; drop the hard dates 01-06 / 01-13 / 01-22 from the PREREG and the HYPOTHESIS_DOCTRINE row.
+   **Overlap:** it re-tests a hypothesis closed at LEAF-MAP-FWD look 1 (12-05, spans 0) inside a pool under its own PREREG. Looks print the
+   pooled MODEL_FADE statistic and counts only: nothing per leaf and no RIDE / FADE / MOMENTUM nets until LEAF-MAP-FWD's pending leaves are scored.
+   **CLV:** secondary early warning, never a boundary (GG-2075, ruled by the window).
+3. scripts/pooled_1_look.py: filters start_time >= F before it parses anything else; reads the settled shadow ledgers, streaming. It refuses to print any statistic unless today >= the look's date AND
+   n >= the look's n, and writes each look once (a second run of the same look exits non-zero). Before each look it prints counts only
+   (games, positions per family). Fixture tests for: the refusal, the boundaries, the per-game statistic, and the dedupe.
+4. An allowlisted read-only box task for the counts mode only (safe any time); the look mode runs only as a window task on a look date. TO RUN.
+5. Handoff (10 min): the audit's findings and fixes, the freeze commit, look-1 expectations (date and n), and "not verified".
+END OF BLOCK
+```
+
+### W155.4 — DEPTH: LAND #771 AND #773, THEN SCORE THE BEST MUSE SPLIT HELD-OUT
+
+```
+W155.4 - DEPTH (D1 / D5b; Muse is the qualitative factor class) - MODEL: Sonnet
+PURPOSE: 154.3 mapped Muse's 39 groups and named split candidates, but its two PRs are not merged. Land them. Then do what the map exists
+for: take the best point-in-time Muse group and test it as a split, held out, per arm, net after costs, with power beside it.
+
+READ FIRST: COMMON_RULES_W155.md (rules 3, 4, 10, 12). SESSION_HANDOFF_20261209T1655Z_W154_3.md, PRs #771 and #773,
+02_ARCHITECTURE_DESIGN/MUSE_CONSUMERS.toml (on #773's branch), 12_EXPLORATORY/muse_consumer_map/, STEPBACK_W150_1.
+
+0. #771: merge main into its branch (never rebase or force-push someone else's branch). Resolve DECISION_LOG / GG log by keeping both rows,
+   regenerate GOVERNANCE_GAP_ARM_INDEX, and merge on green. Then #773: merge main in, mark it ready, merge on green. Re-count consumers after.
+1. Pick ONE candidate from #773's list: point-in-time yes, the most priced games outside every rule-3 population, and a seat in
+   SEATS/<sport>.toml. Write SPEC.md first: the split rule, the arm(s), the rows (dates, families) with counts, and the detectable effect at 80%
+   power from the per-game sd. If the detectable effect exceeds 4c, or the two merges took more than 60 minutes, stop at the SPEC and say so: do not score an under-powered split.
+2. If powered, score held out: a fit window and a later held-out window, per arm, net after costs, game-clustered interval, with the
+   detectable effect beside it. Pass or fail, write the HYPOTHESIS_DOCTRINE row (a loss reads "hypothesis closed (id, parked for R&D)").
+3. Nothing is wired or switched on. A pass gets a proposed forward test (pooled where possible, B-198), as a DRAFT.
+4. Handoff (10 min): consumers after the merges, the SPEC's power, the result if scored, and "not verified".
+END OF BLOCK
+```
+
+### W155.5 — RUNNING: STOP THE IDLE MLB SERVICE, PROVE THE MEMORY FIXES ARE LIVE, CLOSE GG-2074 ITEMS
+
+```
+W155.5 - PLUMBING (RUNNING R1 / R2, memory gate GG-2060; operator-approved stop 12-08 22:14 PT) - MODEL: Sonnet
+PURPOSE: memory is the gate in front of the NFL ARITH cells, the NHL in-play install, props demo orders and Muse logging keys. Two cheap
+levers: stop t4-mlb until MLB spring training (133 MB at the evening's lowest hour, MLB idle), and prove whether #760 / #765 are actually
+running. run_nhl_shadow_staked.py still showed 165-206 MB after #760 merged, and a merge is not a deploy or an activation.
+
+READ FIRST: COMMON_RULES_W155.md. 04_EXECUTION/BOX_TASKS/results/20261209T1609Z_mem_sample_read.md, SESSION_HANDOFF_20261209T0400Z_W153_1.md,
+the t4-mlb entry in RUNTIME_REGISTRY.toml, GG-2074, SESSION_HANDOFF_20261209T1620Z_W154_2.md, merge-deploy-activation notes in DEPLOY docs.
+
+0. Guard tests (W97): before changing any registry status, env file or service, grep tests/ for t4-mlb / run_t4_mlb_live and run them.
+1. Activation check: run_nhl_shadow_staked.py and demo_cancel_sweeper.py are CRONS (each run starts on the box's current code). For crons:
+   the commit each run is on, and whether #760's precomputed filter file exists and is the path taken (the 206 MB reading at 02:27Z was
+   before #760 merged at 04:23Z; the only reading after is 165 MB at 14:03Z). For services: start time vs merge time. Read-only task; TO RUN.
+2. t4-mlb stop: it will not stay stopped unless every restart path knows. vps_deploy.sh retry_pending_t4, deploy_restart_policy.py and
+   deploy.yml restart it when a push touches its imports; healthcheck.sh fails on "t4-mlb is not active"; deploy_truth.DEFAULT_SERVICES lists
+   it. Make each read the paused status (skip, print PAUSED), run tests/test_deploy_truth.py, test_deploy_restart_policy.py, test_box_tasks.py.
+   Then one allowlisted box task (`t4_mlb_stop`) that stops and disables the service and prints its state. Set the registry status to a
+   dated paused status with reason "MLB off-season, operator-approved 12-08 22:14 PT; restart before spring training", re-render
+   RUNTIME_MAP, and add a backlog line for the spring restart. Do not file the task: the window files it after merge.
+3. GG-2074's 19 items: light items only (an evidence path that needs no new code path). In R2, count t4-mlb as built-OFF, gate "season".
+4. R1 after: compute it from the inventory, by kind. The window confirms it on the box.
+5. Handoff (10 min): activation per process, the stop task, R1 before -> after, and "not verified".
+END OF BLOCK
+```
+
+
