@@ -170,6 +170,14 @@ def default_store(directory: Optional[str] = None) -> Optional[StarterStore]:
         key = (os.path.abspath(d), max([os.path.getmtime(f) for f in files] or [0]))
         if _STORE.get("key") == key:
             return _STORE["v"]
+        from prediction_market_bot.decision_trees.filter_supply import precomputed_depth_store
+        pre = precomputed_depth_store(d)   # W152.1: the refresh ran this function; its result is on file when the stamp matches (no pandas here)
+        if pre is not None:
+            v = (StarterStore([{"date": a, "home": b, "away": c} for a, b, c in pre["store"]["games"]], pre["store"]["starts"])
+                 if pre["store"] else None)
+            _STORE.clear()
+            _STORE.update(key=key, v=v)
+            return v
         import pandas as pd
         from prediction_market_bot.c1_signal_ingestion.nhl_event_store import store_seasons
         games, starts = [], []
