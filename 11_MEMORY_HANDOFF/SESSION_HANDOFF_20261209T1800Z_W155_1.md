@@ -27,7 +27,7 @@ surface_delta: 0 live components (one allowlisted read-only box task demo_liquid
 ## TO RUN (window, outside 16Z-04Z, one at a time)
 - `TO RUN: demo_liquidity_read` - separates venue-wide withdrawal / depleted / converged books. Streams fills pages once plus about 300-500 public GETs under a 700 s budget; peak RSS printed (W154.1's read printed 64 MB, over the 60 MB bar; not verified lower here).
 
-## Decision for Earl
+## Decision (RULED by Earl 12-09: keep production-priced; no order-path change; demo-priced arm only as a draft PREREG after the read, on the depleted / persistent-crossing branch)
 Keep the production-priced order for H-EXEC-4, and decide whether a demo-priced arm (price read from the demo book) is a new arm with its own PREREG. Changing `get_market_book` changes H-EXEC-4's population.
 
 ## Not verified
