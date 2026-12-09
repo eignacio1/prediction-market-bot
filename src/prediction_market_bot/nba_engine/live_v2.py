@@ -76,7 +76,7 @@ def _frozen_stamp(raw: str) -> dict:
     h = hashlib.sha256()
     for m in _FROZEN_CODE:
         q = here / m
-        h.update(q.read_bytes() if q.exists() else b"-")
+        h.update(q.read_bytes() if q.exists() else b"-")  # ledger-read-ok: a source file hashed for the stamp
     return {"files": files, "code_sha": h.hexdigest(), "train": list(TRAIN_SEASONS), "K": L.K, "commit": L.ENGINE_COMMIT}
 
 
@@ -86,7 +86,7 @@ def frozen_params(raw: str, k: float = L.K) -> V.V2Params:
     path = Path(raw) / FROZEN_FILE
     stamp = _frozen_stamp(raw)
     try:
-        doc = json.loads(path.read_text())
+        doc = json.loads(path.read_text())  # ledger-read-ok: the ~2 KB persisted fit, not a ledger
         if doc.get("stamp") == stamp:
             d = doc["params"]
             return V.V2Params(hca=d["hca"], tbias=d["tbias"], sd_margin=d["sd_margin"], sd_total=d["sd_total"], shift_margin=d["shift_margin"],

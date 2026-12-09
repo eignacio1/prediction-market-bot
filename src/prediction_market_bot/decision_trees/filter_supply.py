@@ -281,7 +281,7 @@ def _nhl_precompute_stamp(store: str) -> dict:
     h = hashlib.sha256()
     for rel in _NHL_CODE_FILES:
         with open(os.path.join(base, rel), "rb") as fh:
-            h.update(fh.read())
+            h.update(fh.read())  # ledger-read-ok: a ~30 KB source file, hashed for the stamp
     return {"version": NHL_PRECOMPUTE_VERSION, "tables": tables, "code_sha": h.hexdigest()}
 
 
@@ -310,7 +310,7 @@ def _nhl_precomputed(store: str) -> Optional[dict]:
         return None
     try:
         with open(path) as fh:
-            doc = json.load(fh)
+            doc = json.load(fh)  # ledger-read-ok: the precomputed filter file, ~1 MB, not a ledger
         stamp = _nhl_precompute_stamp(store)
         if doc.get("stamp") != stamp:
             _NHL_PRE.clear()
