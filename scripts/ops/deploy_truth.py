@@ -35,6 +35,25 @@ REMOTE_REF = "origin/main"
 FETCH_FAIL_GRACE_S = 30 * 60          # a flaky fetch is normal; 30 min of it is not
 OK_OUTCOMES = {"docs_only", "deployed", "pending_restart_done", "noop"}
 DEFAULT_SERVICES = ("t4-mlb", "pmbot-web-dashboard")
+
+
+def t4_paused(proj: Path) -> tuple[bool, str]:
+    """W155.5: t4-mlb registered `paused` in RUNTIME_REGISTRY.toml (deploy_restart_policy.t4_mlb_pause is the one reader)."""
+    sys.path.insert(0, str(proj / "scripts"))
+    try:
+        import deploy_restart_policy as p
+        return p.t4_mlb_pause(proj)
+    except Exception:                                      # noqa: BLE001 - unreadable = not paused (old behaviour)
+        return False, ""
+    finally:
+        sys.path.pop(0)
+
+
+def active_services(proj: Path, services=DEFAULT_SERVICES) -> tuple:
+    """DEFAULT_SERVICES minus a paused t4-mlb: a service stopped on purpose is neither stale nor owed a restart."""
+    if "t4-mlb" in services and t4_paused(proj)[0]:
+        return tuple(s for s in services if s != "t4-mlb")
+    return tuple(services)
 # Services whose code is "anything the deploy restarts them for" (they restart on every code deploy).
 BROAD_PREFIXES = ("src/", "scripts/web_dashboard.py")
 # W133.1 (GG-2016): the roots vps_deploy.sh treats as docs-only (no gate, no restart). ANY other changed path is code the
@@ -208,12 +227,13 @@ def unapplied_changes(proj: Path, service: str, sha: str, head: str) -> tuple[li
 
 
 def head_lag(proj: Path, now: datetime | None = None, max_lag_min: float = MAX_HEAD_LAG_MIN,
-             remote_ref: str = REMOTE_REF, services=DEFAULT_SERVICES) -> dict | None:
+             remote_ref: str = REMOTE_REF, services=None) -> dict | None:
     """W95.3 (GG-1462): is the box checkout behind `remote_ref` for a file a running service imports or a cron runs (W133.1)?
     The deploy tick fetches `remote_ref` every 5 min, so it is the box's own view of main. None = not a git
     checkout (nothing to say). Unrelated merges (docs, other scripts) never make the box "behind"; only the
     first commit touching a service-used file counts, aged from its committer time (GitHub squash = merge time)."""
     now = now or _now()
+    services = active_services(proj) if services is None else services
     head = _git(proj, "rev-parse", "HEAD")
     if not head:
         return None
@@ -236,9 +256,10 @@ def head_lag(proj: Path, now: datetime | None = None, max_lag_min: float = MAX_H
             "lag_min": round(lag, 1) if lag is not None else None, "n_files": len(hits), "files": hits[:3]}
 
 
-def staleness(proj: Path, state_dir: Path, services=DEFAULT_SERVICES, systemctl: str = "systemctl",
+def staleness(proj: Path, state_dir: Path, services=None, systemctl: str = "systemctl",
               now: datetime | None = None, max_age_h: float = MAX_AGE_H) -> list[dict]:
     now = now or _now()
+    services = active_services(proj) if services is None else services
     decisions = load_decisions(proj / "logs" / "vps_deploy_decisions.jsonl")
     head = _git(proj, "rev-parse", "HEAD") or ""
     rows = []
@@ -295,8 +316,11 @@ def check(proj: Path, state_dir: Path, systemctl: str, max_age_h: float, now: da
                        f"(alarm > {max_lag_min:g} min; check logs/vps_deploy.log for a red gate or dirty-tree abort)")
         else:
             out.append(f"UNKNOWN box HEAD vs {REMOTE_REF}: {hl['detail']}")
+    paused, why_paused = t4_paused(proj)
+    if paused:
+        out.append(f"OK t4-mlb PAUSED (registry), not a failure and no restart owed: {why_paused}")
     mk = _read_json(marker_path(state_dir))
-    if mk:
+    if mk and not paused:
         since = _parse_iso(mk.get("since", "")) or now
         age_h = (now - since).total_seconds() / 3600
         tag = "ALARM" if age_h > max_age_h else "OK"

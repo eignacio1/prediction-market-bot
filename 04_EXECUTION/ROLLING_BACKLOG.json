@@ -1265,6 +1265,18 @@
       "why": "Operator 12-08 16:16 PT (\"so we can layer accordingly\"). Post-incident is the thinnest phase: the forward fill sample stalled 5 days unseen and arm_orders_read now times out on the box (exit 124). First use: find why fills collapsed after 12-03 (NBA team totals 0 fills, NHL totals 1). | Wave 154.1 (SW-11, 12-09).",
       "source": "SW-10 D12",
       "order": 101
+    },
+    {
+      "id": "B-205",
+      "status": "LATER",
+      "lane": "flex",
+      "rank": "execution",
+      "wave": "155",
+      "title": "Spring restart of t4-mlb: before MLB spring training (late Feb 2027) enable + start t4-mlb.service, set its RUNTIME_REGISTRY status back to live, re-render RUNTIME_MAP, confirm healthcheck / deploy_truth read it active and the cycle log writes",
+      "measure": "PLUMBING (RUNNING R1: t4-mlb.service built-OFF gate season -> running); MLB T4M-PROJ is the one ACTIVE cell",
+      "why": "W155.5 paused it 2026-12-09 (operator-approved 12-08 22:14 PT: 133 MB at the evening's lowest hour, MLB idle, memory is the gate in front of the NFL ARITH cells, NHL in-play install, props demo orders and Muse logging keys). Every restart path reads the paused status (deploy_restart_policy.t4_mlb_pause), so it stays down until the registry says live. Needs a start box task or the operator's hand; no start task exists yet. | W155.5.",
+      "source": "W155.5",
+      "order": 102
     }
   ]
 }

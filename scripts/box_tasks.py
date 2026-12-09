@@ -171,6 +171,10 @@ TASKS: dict[str, str] = {
     "demo_fill_markout_retire": f"{PY} scripts/demo_fill_markout_retire.py retire",
     "demo_fill_markout_retire_readback": f"{PY} scripts/demo_fill_markout_retire.py readback",   # read-only
     "mem_sample_read": f"{PY} scripts/mem_sample_read.py --since '2026-12-01 00:00'",
+    # W155.5 (GG-2060): READ-ONLY. Is #760 / #765 ACTIVE in the running crons and services (commit per run, precomputed file taken, window table written, service start vs deploy)? Streams logs, peak << 60 MB.
+    "activation_read": f"{PY} scripts/activation_read.py",
+    # W155.5 (GG-2060): stops and disables t4-mlb.service until MLB spring training. Refuses unless RUNTIME_REGISTRY has it `paused` on the box checkout. Runs only on the window's filing, after the registry change is deployed.
+    "t4_mlb_stop": f"{PY} scripts/t4_mlb_stop.py",
     # W127.3 Part A: DEMO-only RFQs on NBA same-game combos (kalshi_rfq.py refuses any non-demo host; caps in code; Kelly 0). One run per request.
     "combo_rfq_demo_run": "export $(grep -v '^#' .env | xargs); BOT_ENV=paper PM_COMBO_RFQ_DEMO=on " + PY + " scripts/combo_rfq_demo.py",
     "combo_rfq_demo_read": "tail -n 80 exp_output/COMBO_RFQ_DEMO/COMBO_RFQ_DEMO.jsonl",
