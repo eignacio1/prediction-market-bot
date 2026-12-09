@@ -1,0 +1,270 @@
+{
+ "F_assumed": "2026-12-14",
+ "alpha_one_sided": 0.05,
+ "as_of": "2026-12-09",
+ "boundaries_z": [
+  4.232,
+  2.887,
+  2.295,
+  1.961,
+  1.741
+ ],
+ "candidates": {
+  "A": {
+   "decision_date_expected": "2027-01-22",
+   "design_effect": 0.03,
+   "detectable_net_at_season_end_fixed_n": 0.0171,
+   "games_per_week_pooled": 111.5,
+   "games_through_season_end": 1741,
+   "looks": [
+    {
+     "boundary_z": 4.232,
+     "date": "2026-12-22",
+     "detectable_net_80pct_by_this_look": 0.1345,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.0657,
+     "info_fraction": 0.2,
+     "look": 1,
+     "n_games": 118
+    },
+    {
+     "boundary_z": 2.887,
+     "date": "2026-12-29",
+     "detectable_net_80pct_by_this_look": 0.0699,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.0466,
+     "info_fraction": 0.4,
+     "look": 2,
+     "n_games": 235
+    },
+    {
+     "boundary_z": 2.295,
+     "date": "2027-01-06",
+     "detectable_net_80pct_by_this_look": 0.0478,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.038,
+     "info_fraction": 0.6,
+     "look": 3,
+     "n_games": 353
+    },
+    {
+     "boundary_z": 1.961,
+     "date": "2027-01-13",
+     "detectable_net_80pct_by_this_look": 0.0368,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.0329,
+     "info_fraction": 0.8,
+     "look": 4,
+     "n_games": 470
+    },
+    {
+     "boundary_z": 1.741,
+     "date": "2027-01-22",
+     "detectable_net_80pct_by_this_look": 0.03,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.0295,
+     "info_fraction": 1.0,
+     "look": 5,
+     "n_games": 587
+    }
+   ],
+   "n_max_games": 587,
+   "name": "MODEL_FADE pooled across leaves, handicap-line families",
+   "notes": {
+    "backward_heldout": {
+     "NBA": {
+      "games": 67,
+      "mean": -0.0321,
+      "sd": 0.329
+     },
+     "NFL": {
+      "games": 28,
+      "mean": 0.0022,
+      "sd": 0.288
+     },
+     "NHL": {
+      "games": 66,
+      "mean": 0.0884,
+      "sd": 0.244
+     }
+    },
+    "backward_pooled_mean_games_weighted": 0.0233
+   },
+   "p_cross_by_decision_date_given_true_net": {
+    "0.0": 0.05,
+    "0.01": 0.205,
+    "0.0233": 0.611,
+    "0.03": 0.8,
+    "0.05": 0.994
+   },
+   "sd_per_game": 0.287,
+   "sports": [
+    "NBA",
+    "NFL",
+    "NHL"
+   ]
+  },
+  "B": {
+   "decision_date_expected": "2027-01-25",
+   "design_effect": 0.03,
+   "detectable_net_at_season_end_fixed_n": 0.0177,
+   "games_per_week_pooled": 111.5,
+   "games_through_season_end": 1741,
+   "looks": [
+    {
+     "boundary_z": 4.232,
+     "date": "2026-12-22",
+     "detectable_net_80pct_by_this_look": 0.1345,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.0657,
+     "info_fraction": 0.2,
+     "look": 1,
+     "n_games": 127
+    },
+    {
+     "boundary_z": 2.887,
+     "date": "2026-12-30",
+     "detectable_net_80pct_by_this_look": 0.0699,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.0466,
+     "info_fraction": 0.4,
+     "look": 2,
+     "n_games": 253
+    },
+    {
+     "boundary_z": 2.295,
+     "date": "2027-01-07",
+     "detectable_net_80pct_by_this_look": 0.0478,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.038,
+     "info_fraction": 0.6,
+     "look": 3,
+     "n_games": 380
+    },
+    {
+     "boundary_z": 1.961,
+     "date": "2027-01-16",
+     "detectable_net_80pct_by_this_look": 0.0368,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.0329,
+     "info_fraction": 0.8,
+     "look": 4,
+     "n_games": 506
+    },
+    {
+     "boundary_z": 1.741,
+     "date": "2027-01-25",
+     "detectable_net_80pct_by_this_look": 0.03,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.0295,
+     "info_fraction": 1.0,
+     "look": 5,
+     "n_games": 632
+    }
+   ],
+   "n_max_games": 632,
+   "name": "RIDE the favourite after a down-move (market-state split), pooled across families and sports",
+   "notes": {
+    "backward_heldout": "none per row state: the v1 map's fit table (in-sample) has RIDE | down, fav >= .65 at -0.010 net on 8,673 rows vs -0.004 flat",
+    "sd_high": 0.37,
+    "sd_high_decision_date": "2027-02-19",
+    "sd_high_n_max": 974,
+    "sd_low": 0.15059718877676437,
+    "sd_low_decision_date": "2026-12-25",
+    "sd_low_n_max": 162
+   },
+   "p_cross_by_decision_date_given_true_net": {
+    "0.0": 0.05,
+    "0.01": 0.205,
+    "0.0233": 0.611,
+    "0.03": 0.8,
+    "0.05": 0.994
+   },
+   "sd_per_game": 0.298,
+   "sports": [
+    "NBA",
+    "NFL",
+    "NHL"
+   ]
+  },
+  "C": {
+   "decision_date_expected": "2027-01-25",
+   "design_effect": 0.03,
+   "detectable_net_at_season_end_fixed_n": 0.0177,
+   "games_per_week_pooled": 111.5,
+   "games_through_season_end": 1741,
+   "looks": [
+    {
+     "boundary_z": 4.232,
+     "date": "2026-12-22",
+     "detectable_net_80pct_by_this_look": 0.1345,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.0657,
+     "info_fraction": 0.2,
+     "look": 1,
+     "n_games": 127
+    },
+    {
+     "boundary_z": 2.887,
+     "date": "2026-12-30",
+     "detectable_net_80pct_by_this_look": 0.0699,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.0466,
+     "info_fraction": 0.4,
+     "look": 2,
+     "n_games": 253
+    },
+    {
+     "boundary_z": 2.295,
+     "date": "2027-01-07",
+     "detectable_net_80pct_by_this_look": 0.0478,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.038,
+     "info_fraction": 0.6,
+     "look": 3,
+     "n_games": 380
+    },
+    {
+     "boundary_z": 1.961,
+     "date": "2027-01-16",
+     "detectable_net_80pct_by_this_look": 0.0368,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.0329,
+     "info_fraction": 0.8,
+     "look": 4,
+     "n_games": 506
+    },
+    {
+     "boundary_z": 1.741,
+     "date": "2027-01-25",
+     "detectable_net_80pct_by_this_look": 0.03,
+     "fixed_sample_2.485_sd_over_sqrt_n": 0.0295,
+     "info_fraction": 1.0,
+     "look": 5,
+     "n_games": 632
+    }
+   ],
+   "n_max_games": 632,
+   "name": "no bet on the first shadow row of a ticker ('na' move bin), pooled",
+   "notes": {
+    "backward_heldout": "fit table only: RIDE -0.060, FADE -0.099 per contract in 'na' leaves vs about -0.005 / -0.029 elsewhere (a wide opening spread, not a routing finding)"
+   },
+   "p_cross_by_decision_date_given_true_net": {
+    "0.0": 0.05,
+    "0.01": 0.205,
+    "0.0233": 0.611,
+    "0.03": 0.8,
+    "0.05": 0.994
+   },
+   "sd_per_game": 0.298,
+   "sports": [
+    "NBA",
+    "NFL",
+    "NHL"
+   ]
+  }
+ },
+ "games_per_week": {
+  "NBA": 45.5,
+  "NFL": 14.5,
+  "NHL": 51.5
+ },
+ "looks_K": 5,
+ "n_inflation_vs_fixed": 1.035,
+ "paths": 1000000,
+ "power": 0.8,
+ "psi_design": 2.5301,
+ "season_end": {
+  "NBA": "2027-04-12",
+  "NFL": "2027-01-10",
+  "NHL": "2027-04-17"
+ },
+ "seed": 20261209,
+ "spending": "Lan-DeMets OBF-type, a(t)=2(1-Phi(z_.025/sqrt t))"
+}

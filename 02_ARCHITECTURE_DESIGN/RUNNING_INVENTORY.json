@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T03:54:57Z",
+ "generated": "2026-12-09T16:50:14Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 43,
+ "pm_keys_found": 45,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_CANDIDATE_ARMS": "default-ON kill switch (shadow_route.py: on unless 'off')",
@@ -1875,7 +1875,11 @@
    "schedule": "",
    "built_on": "2026-06-30",
    "source": "scripts/pmbot-web-dashboard.service",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "serves a page; writes nothing (registry writes = []); a probe would be a new box task",
+    "gg": "GG-2074"
+   },
    "cfg": "on"
   },
   {
@@ -1889,7 +1893,13 @@
    "schedule": "",
    "built_on": "2026-06-27",
    "source": "deploy/t4-mlb.service",
-   "evidence": null,
+   "evidence": {
+    "type": "file",
+    "path": "logs/t4_mlb_cycle_log.jsonl",
+    "sport": "MLB",
+    "max_age_h": 36,
+    "why": "run_t4_mlb_live.CYCLE_LOG_PATH; one row per 45 s cycle in season"
+   },
    "cfg": "on"
   },
   {
@@ -1937,7 +1947,11 @@
    "schedule": "",
    "built_on": "2026-06-12",
    "source": ".github/workflows/deploy.yml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "manual-fallback deploy (workflow_dispatch); the normal path is the vps_deploy.sh cron, counted on its own; the run status lives on GitHub, not the box",
+    "gg": "GG-2074"
+   },
    "cfg": "on"
   },
   {
@@ -1951,7 +1965,11 @@
    "schedule": "",
    "built_on": "2026-11-17",
    "source": ".github/workflows/docs_guard.yml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "CI check; its status is on GitHub, nothing on the box",
+    "gg": "GG-2074"
+   },
    "cfg": "on"
   },
   {
@@ -1965,7 +1983,13 @@
    "schedule": "",
    "built_on": "2026-10-06",
    "source": ".github/workflows/mlb_features_sync.yml",
-   "evidence": null,
+   "evidence": {
+    "type": "file",
+    "path": "exp_output/MLB/mlb_feature_matrix.meta.json",
+    "sport": "MLB",
+    "max_age_h": 36,
+    "why": "the workflow scp's it to the box after the gate; an off-season clean skip writes nothing, so MLB follows the season"
+   },
    "cfg": "on"
   },
   {
@@ -1979,7 +2003,13 @@
    "schedule": "",
    "built_on": "2026-10-05",
    "source": ".github/workflows/mlb_games_cache_sync.yml",
-   "evidence": null,
+   "evidence": {
+    "type": "file",
+    "path": "exp_output/MLB_GAME/cache_w47/games_current.meta.json",
+    "sport": "MLB",
+    "max_age_h": 36,
+    "why": "the workflow scp's it to the box (REMOTE in the workflow file)"
+   },
    "cfg": "on"
   },
   {
@@ -1993,7 +2023,11 @@
    "schedule": "1-59/15 14-23,0-4 UTC",
    "built_on": "2026-10-21",
    "source": ".github/workflows/nba_ir_relay.yml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "commits to a GitHub data branch; the box has no readback of a relay run",
+    "gg": "GG-2074"
+   },
    "cfg": "on"
   },
   {
@@ -2057,7 +2091,11 @@
    "schedule": "",
    "built_on": "2026-07-11",
    "source": ".github/workflows/tests.yml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "CI check; its status is on GitHub, nothing on the box",
+    "gg": "GG-2074"
+   },
    "cfg": "on"
   },
   {
@@ -3273,7 +3311,13 @@
    "sport": "MLB",
    "built_on": "2026-11-01",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/PREGAME_SHADOW",
+    "glob": "MLB_*.jsonl",
+    "sport": "MLB",
+    "why": "MLB shadow rows (idle until 2027: out of season, not counted)"
+   },
    "cfg": "on",
    "registry_status": "shadow",
    "consumers": 2
@@ -3285,7 +3329,11 @@
    "sport": "NBA",
    "built_on": "2026-11-20",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "called inside the router's filter supply; no row field names its output",
+    "gg": "GG-2074"
+   },
    "cfg": "on",
    "registry_status": "live",
    "consumers": 2
@@ -3297,7 +3345,11 @@
    "sport": "NBA",
    "built_on": "2026-11-01",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "superseded; only live.py consumes it and no row says which engine version wrote it",
+    "gg": "GG-2074"
+   },
    "cfg": "on",
    "registry_status": "live",
    "consumers": 1
@@ -3309,7 +3361,13 @@
    "sport": "NBA",
    "built_on": "2026-11-01",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/PREGAME_SHADOW_EXP047",
+    "glob": "*.jsonl",
+    "sport": "NBA",
+    "why": "the props shadow prices from engine v2 draws (RUNTIME_REGISTRY nba_engine_props_shadow)"
+   },
    "cfg": "on",
    "registry_status": "live",
    "consumers": 3
@@ -3321,7 +3379,13 @@
    "sport": "NBA",
    "built_on": "2026-11-01",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/PREGAME_SHADOW",
+    "glob": "NBA_*.jsonl",
+    "sport": "NBA",
+    "why": "live_v3 writes the NBA shadow rows (engine_version v3 / v4); a row proves the engine ran, not which version"
+   },
    "cfg": "on",
    "registry_status": "live",
    "consumers": 3
@@ -3333,7 +3397,13 @@
    "sport": "NBA",
    "built_on": "2026-11-01",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/NBA_ENGINE_LIVE_V4",
+    "glob": "*.jsonl",
+    "sport": "NBA",
+    "why": "same ledger as PM_NBA_V4"
+   },
    "cfg": "on",
    "registry_status": "live",
    "consumers": 1
@@ -3345,7 +3415,13 @@
    "sport": "NFL",
    "built_on": "2026-11-20",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/PREGAME_SHADOW",
+    "glob": "NFL_*.jsonl",
+    "sport": "NFL",
+    "why": "NFL shadow rows (B1H's own ledger root)"
+   },
    "cfg": "on",
    "registry_status": "live",
    "consumers": 3
@@ -3357,7 +3433,13 @@
    "sport": "NHL",
    "built_on": "2026-11-20",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "data/shadow/nhl",
+    "glob": "*.jsonl",
+    "sport": "NHL",
+    "why": "NHL shadow rows (B1H's own ledger root)"
+   },
    "cfg": "on",
    "registry_status": "live",
    "consumers": 2
@@ -3369,7 +3451,11 @@
    "sport": "NBA",
    "built_on": "2026-11-01",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "static, pre-PIT, no consumer",
+    "gg": "GG-2074"
+   },
    "cfg": "on",
    "registry_status": "static",
    "consumers": 0
@@ -3381,7 +3467,11 @@
    "sport": "NBA",
    "built_on": "2026-12-07",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "data files; every consumer is behind a default-OFF key (PM_PAM_SPLITS / PM_NBA_V4_PAM / props shadow); no row field names the archetype",
+    "gg": "GG-2074"
+   },
    "cfg": "on",
    "registry_status": "shadow",
    "consumers": 4
@@ -3393,7 +3483,11 @@
    "sport": "NFL",
    "built_on": "2026-11-28",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "data files; read only behind PM_PAM_NFL_LOG / PM_PAM_SPLITS (OFF)",
+    "gg": "GG-2074"
+   },
    "cfg": "on",
    "registry_status": "shadow",
    "consumers": 2
@@ -3405,7 +3499,11 @@
    "sport": "NFL",
    "built_on": "2026-12-05",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "data files; read only by nfl_pam_wr_splits behind PM_NFL_PAM_WR_SPLITS (OFF)",
+    "gg": "GG-2074"
+   },
    "cfg": "on",
    "registry_status": "shadow",
    "consumers": 1
@@ -3417,7 +3515,11 @@
    "sport": "NHL",
    "built_on": "2026-12-03",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "data files; read only by pam_splits behind PM_PAM_SPLITS (OFF)",
+    "gg": "GG-2074"
+   },
    "cfg": "on",
    "registry_status": "shadow",
    "consumers": 1
@@ -3781,7 +3883,11 @@
    "sport": "NBA",
    "built_on": "2026-12-07",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "read by archive_splits behind PM_ARCHIVE_SPLITS (OFF); no row field names it",
+    "gg": "GG-2074"
+   },
    "cfg": "on",
    "registry_status": "static",
    "consumers": 1
@@ -3875,14 +3981,16 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NBA",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-08",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
-   "cfg": "off",
+   "evidence": {
+    "type": "none",
+    "why": "profiles loaded by filter_supply; the S5 ref_crew leaf is logged only and unknown in production (GG-2070); no row field names it",
+    "gg": "GG-2074"
+   },
+   "cfg": "on",
    "registry_status": "static",
-   "consumers": 0,
-   "gate": "switch",
-   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+   "consumers": 1
   },
   {
    "id": "asset:muse_nfl_charting_motion_play_action",
@@ -4113,14 +4221,16 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NHL",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-08",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
-   "cfg": "off",
+   "evidence": {
+    "type": "none",
+    "why": "read by nhl_depth behind NHL_MUSE_DIR (shadow tag, split_applied False); a goalie leaf count in shadow rows is a TO RUN read, not a field this probe checks",
+    "gg": "GG-2074"
+   },
+   "cfg": "on",
    "registry_status": "static",
-   "consumers": 0,
-   "gate": "switch",
-   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+   "consumers": 1
   },
   {
    "id": "asset:muse_nhl_late_game_scoring_overtime",
@@ -4169,21 +4279,27 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NHL",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-08",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
-   "cfg": "off",
+   "evidence": {
+    "type": "none",
+    "why": "the group's only reader is filters/nhl_archive_xg.py behind PM_NHL_ARCHIVE_XG (OFF); no row field names it",
+    "gg": "GG-2074"
+   },
+   "cfg": "on",
    "registry_status": "static",
-   "consumers": 0,
-   "gate": "switch",
-   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+   "consumers": 1
   },
   {
    "id": "switch:ARM_BOOK_CAPS",
    "kind": "order_path",
    "phase": "incident",
    "sport": null,
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "a cap profile; the order row names no cap profile, only a skip row when a cap binds",
+    "gg": "GG-2074"
+   },
    "built_on": "2026-11-11",
    "cfg": "on",
    "source": "src/prediction_market_bot/decision_trees/arm_orders.py",
@@ -4217,7 +4333,13 @@
    "kind": "order_path",
    "phase": "incident",
    "sport": null,
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "logs/arm_orders",
+    "glob": "orders.jsonl",
+    "field": "placement",
+    "why": "arm_orders.py: every placed order row carries the placement the frozen policy chose"
+   },
    "built_on": "2026-10-09",
    "cfg": "on",
    "source": "src/prediction_market_bot/c5_execution/demo_fill_policy.py",
@@ -4232,7 +4354,13 @@
    "kind": "order_path",
    "phase": "incident",
    "sport": "NBA",
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/COMBO_RFQ_DEMO",
+    "glob": "COMBO_RFQ_DEMO.jsonl",
+    "sport": "NBA",
+    "why": "combo_rfq_demo.run appends every RFQ record (ts_utc)"
+   },
    "built_on": "2026-11-24",
    "cfg": "on",
    "source": "scripts/combo_rfq_demo.py",
@@ -4247,7 +4375,14 @@
    "kind": "order_path",
    "phase": "incident",
    "sport": "NFL",
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "logs/arm_orders",
+    "glob": "orders.jsonl",
+    "field": "placement",
+    "equals": "earned_leaf_taker",
+    "why": "earned_leaf_taker.PLACEMENT: a taker order row says so"
+   },
    "built_on": "2026-12-05",
    "cfg": "on",
    "source": "src/prediction_market_bot/decision_trees/earned_leaf_taker.py",
@@ -4262,7 +4397,11 @@
    "kind": "order_path",
    "phase": "incident",
    "sport": "NFL",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "scope switch; the order row names no scope, only the orders it lets through",
+    "gg": "GG-2074"
+   },
    "built_on": "2026-11-11",
    "cfg": "on",
    "source": "src/prediction_market_bot/decision_trees/arm_orders.py",
@@ -4290,7 +4429,11 @@
    "kind": "order_path",
    "phase": "incident",
    "sport": null,
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "arm in the evidence pipeline; its state is written only inside the evidence_weekly cron (not installed)",
+    "gg": "GG-2074"
+   },
    "built_on": "2026-11-17",
    "cfg": "on",
    "source": "src/prediction_market_bot/decision_trees/evidence/pipeline.py",
@@ -4305,7 +4448,13 @@
    "kind": "order_path",
    "phase": "incident",
    "sport": null,
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "logs/arm_orders",
+    "glob": "orders.jsonl",
+    "field": "stake_usd",
+    "why": "arm_orders.py: every placed order row carries the flat demo stake"
+   },
    "built_on": "2026-10-09",
    "cfg": "on",
    "source": "src/prediction_market_bot/c5_execution/shadow_flat_stake.py",
@@ -4336,7 +4485,11 @@
    "sport": "all",
    "built_on": "2026-11-20",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "point-in-time snapshots read by the filters; no row field names them",
+    "gg": "GG-2074"
+   },
    "cfg": "on",
    "registry_status": "live",
    "reaches_tree": true
@@ -4348,7 +4501,14 @@
    "sport": "all",
    "built_on": "2026-11-20",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/PREGAME_SHADOW",
+    "glob": "NBA_*.jsonl",
+    "sport": "NBA",
+    "field": "router.filters_fired",
+    "why": "router.filters_fired lists the filter splits that fired (non-empty only when one applied)"
+   },
    "cfg": "on",
    "registry_status": "live",
    "reaches_tree": true
@@ -4360,9 +4520,32 @@
    "sport": "all",
    "built_on": "2026-11-28",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/PREGAME_SHADOW",
+    "glob": "NBA_*.jsonl",
+    "sport": "NBA",
+    "field": "router.leaf_id",
+    "why": "router.leaf_id is set from leaf_map on every routed row (arm_orders.py reads router.get('leaf_id'))"
+   },
    "cfg": "on",
    "registry_status": "live",
+   "reaches_tree": true
+  },
+  {
+   "id": "asset:muse_snapshots_nhl_vendored",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NHL",
+   "built_on": "2026-12-09",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": {
+    "type": "none",
+    "why": "vendored files; read only behind PM_MUSE_SNAPSHOT_VENDOR (OFF, Earl approves by name); no row field names them",
+    "gg": "GG-2074"
+   },
+   "cfg": "on",
+   "registry_status": "static",
    "reaches_tree": true
   },
   {
@@ -4372,7 +4555,27 @@
    "sport": "NBA",
    "built_on": "2026-12-07",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "not on the box (Earl's call, B-134); read only behind PM_NBA_ARCHIVE_ZONES (OFF)",
+    "gg": "GG-2074"
+   },
+   "cfg": "on",
+   "registry_status": "shadow",
+   "reaches_tree": true
+  },
+  {
+   "id": "asset:nhl_xg_team_games",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NHL",
+   "built_on": "2026-12-08",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": {
+    "type": "none",
+    "why": "not on the box (Earl's call, B-134); read only behind PM_NHL_ARCHIVE_XG (OFF, no router call); no row field names it",
+    "gg": "GG-2074"
+   },
    "cfg": "on",
    "registry_status": "shadow",
    "reaches_tree": true
@@ -4395,6 +4598,19 @@
    "config_line": "PM_ARCHIVE_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "memory",
    "text": "OFF until the window turns it on after a GREEN box memory read (deploy/demo_fill.env comment)"
+  },
+  {
+   "id": "switch:PM_MUSE_SNAPSHOT_VENDOR",
+   "kind": "tree_split",
+   "phase": "preparation",
+   "sport": "NHL",
+   "evidence": null,
+   "built_on": "2026-12-08",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/archive_intake/snapshots.py",
+   "config_line": "PM_MUSE_SNAPSHOT_VENDOR unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "approval",
+   "text": "W153.5 / B-134: BUILT OFF; vendored Muse NHL snapshots are read only when Earl approves the switch-on by name (archive_intake/snapshots.py)"
   },
   {
    "id": "switch:PM_NBA_ARCHIVE_ZONES",
@@ -4473,6 +4689,19 @@
    "config_line": "PM_NFL_V3_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "memory",
    "text": "W148.3: OFF until the window turns it on (memory gate); needs PM_NFL_ENGINE_V3 on (demo_fill.env)"
+  },
+  {
+   "id": "switch:PM_NHL_ARCHIVE_XG",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NHL",
+   "evidence": null,
+   "built_on": "2026-12-09",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/filters/nhl_archive_xg.py",
+   "config_line": "PM_NHL_ARCHIVE_XG unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W152.3: BUILT OFF (nhl_archive_xg.py); hypothesis H-DEPTH-NHL-XG-1 closed (parked for R&D), no router call, no look or approval named in code"
   },
   {
    "id": "switch:PM_PAM_SPLITS",

@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W154.1: does the box have the merged demo_fill_counterparty_read script yet (first run found no file)"

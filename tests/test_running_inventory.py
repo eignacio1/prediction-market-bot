@@ -92,3 +92,45 @@ def test_distance_table_carries_r1_and_r2():
     import distance_to_optimum as dto
     ms = {m["id"]: m for m in dto.running(REPO, NOW)}
     assert "R1" in ms and "R2" in ms
+
+
+# ------------------------------------------------------------------------------------------------ W154.2: every built item has a readback or a named reason
+def test_every_on_item_has_an_evidence_path_or_a_named_no_path_reason():
+    cur = json.loads((REPO / ri.INVENTORY_REL).read_text())
+    bare = [i["id"] for i in cur["items"] if i["cfg"] == "on" and not i.get("evidence")]
+    assert not bare, f"give each an evidence path (EVIDENCE_PATHS) or list it with a reason (NO_PATH, one gap): {bare}"
+    for i in cur["items"]:
+        ev = i.get("evidence")
+        if ev and ev["type"] == "none":
+            assert ev["gg"] == ri.NO_PATH_GG and ev["why"], i["id"]
+
+
+def test_evidence_and_no_path_tables_do_not_overlap_and_point_at_real_items():
+    assert not set(ri.EVIDENCE_PATHS) & set(ri.NO_PATH)
+    ids = {i["id"] for i in json.loads((REPO / ri.INVENTORY_REL).read_text())["items"]}
+    assert set(ri.EVIDENCE_PATHS) <= ids and set(ri.NO_PATH) <= ids
+
+
+def test_no_path_items_are_in_r2_and_never_running():
+    inv = _inv([dict(id="asset:x", kind="engine_model", phase="preparation", cfg="on", sport=None,
+                     evidence={"type": "none", "why": "no row names it", "gg": ri.NO_PATH_GG})])
+    res = ri.evaluate(inv, REPO, NOW)
+    it = res["items"][0]
+    assert it["state"] == "unverifiable" and it["gate"] == "no_path" and "cannot count as running" in it["text"]
+    assert [r["id"] for r in ri.r2_rows(res)] == ["asset:x"]
+    assert ri.r1_table(res)[0]["running"] == 0
+
+
+def test_ledger_equals_and_file_evidence(tmp_path):
+    d = tmp_path / "logs" / "arm_orders"
+    d.mkdir(parents=True)
+    (d / "orders.jsonl").write_text(json.dumps({"ts": "2026-12-09T10:00:00Z", "placement": "ride"}) + "\n")
+    ev = {"type": "ledger", "dir": "logs/arm_orders", "glob": "orders.jsonl", "field": "placement", "equals": "earned_leaf_taker"}
+    assert ri.ledger_last_row(tmp_path, ev, NOW)[0] == "no_rows"          # another placement is not evidence of the taker
+    (d / "orders.jsonl").write_text(json.dumps({"ts": "2026-12-09T10:00:00Z", "placement": "earned_leaf_taker"}) + "\n")
+    assert ri.ledger_last_row(tmp_path, ev, NOW)[0] == "rows"
+
+
+def test_nfl_arith_cells_are_named_with_the_memory_gate():
+    assert set(ri.CELL_GATES) == {f"cell:NFL_{m}/T4NFL-ARITH" for m in ("MONEYLINE", "SPREAD", "GAME_TOTAL", "TEAM_TOTAL")}
+    assert all(g == "memory" for g, _ in ri.CELL_GATES.values())

@@ -1696,3 +1696,10 @@
 | 2026-12-09T05:33:49Z | W153.5 | CLOSED — W153.5: none of Muse's 6 snapshot families reached the box; NHL vendoring built, switched on (Earl approved), pin bump in PR 769 (commit `54ff73a`) |
 | 2026-12-09T15:52:21Z | GG-2067 | W154.1 demo fill counterparty read; PURPOSE: E1/E3 name who is on the other side of fast demo fills |
 | 2026-12-09T15:53:25Z | TBD | W154.3 DEPTH: Muse archive group consumer map (MUSE_CONSUMERS.toml) + land #759 as #771 (GG-2070/2071/2072); PURPOSE: D1/D5b - every Muse group gets a named path |
+| 2026-12-09T16:22:51Z | W154.1 | CLOSED — W154.1: demo fills stalled because the demo book stopped offering resting liquidity at our prices (we were 99% taker on 11-29; every order with demo flow at its price filled; flow 15% -> ~0 of sampled orders by 12-02); no self-cross; fill_cause_read's tape was production (GG-2073); cause of the liquidity loss open, operator wants a full investigation (commit `25fca47`) |
+| 2026-12-09T16:23:05Z | W154.1 | CLOSED — merge confirmed, HEAD (3a09416) is ancestor of origin/main — demo fill stall: liquidity left the demo book; GG-2073; investigation block next |
+| 2026-12-09T16:06:20Z | GG-2068,GG-2073,B-203 | W154.2 PLUMBING: RUNNING R1/R2 evidence paths for the 33 no-readback items, NFL ARITH gates, retire arm_orders_read box key; PURPOSE: R1/R2 (B-203) no-readback 33 -> 0 undefined |
+| 2026-12-09T16:38:14Z | W154.2 | CLOSED — W154.2: 15 of the 34 no-readback items get an evidence path, 19 are listed in R2 as "no evidence path" (GG-2074), 4 NFL ARITH cells named (memory), arm_orders_read box key retired (GG-2068 closed) (commit `see PR`) |
+| 2026-12-09T16:55:00Z | W154.3 | MERGED: NO — #771 (re-landed #759, branch w154-3-land-759) CI pending; #773 (Muse consumer map, branch w154-3-muse-map) draft, awaiting #771. Handoff on main. |
+| 2026-12-09T17:14:12Z | GG-2060,GG-2074 | W155.5 PLUMBING: stop t4-mlb until spring training (R1/R2 memory gate GG-2060) |
+| 2026-12-09T17:14:39Z | GG-2070,GG-2071 | W155.4 land #771/#773, Muse split SPEC+score; PURPOSE: D1/D5b |

@@ -53,7 +53,7 @@ TASKS: dict[str, str] = {
     "nba_engine_coverage_read": f"{PY} scripts/nba_engine_coverage_read.py",  # W101.1 B-030, read-only per-arm per-night coverage
     "blend_test_read": f"{PY} scripts/blend_test_read.py",  # W105.1 B-051, read-only, gated: counts only until a planned look
     "nfl_total_agg_read": f"{PY} scripts/nfl_total_rows_read.py --agg",  # W100.2 Part B, read-only per-game aggregates (<60KB)
-    "arm_orders_read": f"{PY} scripts/arm_orders_read.py",  # W114.2 B-090, read-only: arm-order log counts + E1-E3 per arm, split by the GG-1771 epoch
+    # W154.2 GG-2068: the `arm_orders_read` task key is retired (609 MB RSS took the box to 27 MB free at 12-08 10:27Z; exit 124 at 900 s). scripts/arm_orders_read.py stays: ten readers import it. Per-arm order counts: order_attribution_read.
     "placement_fill_read": f"{PY} scripts/placement_fill_read.py",  # W125.1 B-095/B-113, read-only: fill model per arm x family x hours + skip-reason counts, compact (<60KB)
     "capacity_read": f"{PY} scripts/capacity_read.py",  # W121.3 B-097, read-only: fillable size per cell and arm from logged depth
     "router_error_read": f"{PY} scripts/router_error_read.py",  # W125.2 GG-2007, read-only: ERROR / UNROUTED arm skips by exception, cell, date
@@ -65,8 +65,8 @@ TASKS: dict[str, str] = {
     "nhl_muse_fetch": f"systemd-run --scope -q -p MemoryMax=150M -p MemorySwapMax=0 env {PY} scripts/nhl_muse_fetch.py",
     "nhl_depth_recount": f"{PY} scripts/nhl_depth_recount.py",  # W129.1, read-only: NHL game join (goalie leaf) muse-only vs store+muse
     "fill_cause_read": f"{PY} scripts/fill_cause_read.py",  # W133.2, read-only: per-book cause of unfilled demo orders (placement offset / queue / lifetime / market flow); samples public trades
+    "demo_fill_counterparty_read": f"{PY} scripts/demo_fill_counterparty_read.py",  # W154.1, read-only: per day (11-29..12-08) who is on the other side of demo fills: is_taker share, DEMO prints +-2 s of each fill, own-order self-cross, demo flow per day; production tape as labelled counterfactual context only (GG-527); joins no settlement / outcome / P&L
     "arm_funnel_read": f"{PY} scripts/arm_funnel_read.py",  # W138.1 B-147, read-only: slate -> router -> arm -> order -> fill -> settled per sport x family x arm, skip reasons classed a/b/c/d
-    "order_attribution_read": f"{PY} scripts/order_attribution_read.py",  # W153.2, read-only: per day x sport x family x arm x placement: orders sent / filled / cancelled / ended and the non-fills' distance from the touch + cancel delay; counts only, joins no settlement / close / markout / won
     "order_attribution_read": f"{PY} scripts/order_attribution_read.py",  # W153.2, read-only: per day x sport x family x arm x placement: orders sent / filled / cancelled / ended and the non-fills' distance from the touch + cancel delay; counts only, joins no settlement / close / markout / won
     "slate_gap_read": f"{PY} scripts/slate_gap_read.py --list",  # W144.2 GG-2031, read-only: archive games with no arm-order event, per game and cause (before_router_log / shadow_row_no_arm_event / named outages / unknown)
     "fill_join_read": f"{PY} scripts/fill_join_read.py",  # W131.3 B-136, read-only: E1/E2/E3 per book from EVERY post-epoch demo order (fills + settlements paged once, joined by order_id)
@@ -87,6 +87,7 @@ TASKS: dict[str, str] = {
     "earned_leaf_read": f"{PY} scripts/earned_leaf_read.py",  # W146.1 B-185 / B-186, read-only: the first earned leaf's mirrored decay watch, closing-line value and capacity band; streams NFL spread rows only, reports its own peak RSS
     "earned_leaf_stress_read": f"{PY} scripts/earned_leaf_stress_read.py",  # W148.4 PROOF P3, read-only and DESCRIPTIVE (not a test): what the earned leaf's +0.0750 rests on (leave-one-week/team-out, price bin, home/away, move size, top-5 share) and same-rule placebos on rows the look did not use; streams NFL/NBA/NHL settled ledgers twice, <= 60 MB, run outside 16Z-04Z
     "closing_line_read": f"{PY} scripts/closing_line_read.py",  # W147.3 GG-2058, read-only: the earned leaf's ARCHIVE closing line (last price-archive mid before kickoff) beside the frozen not-measurable one; coverage first, streams .gz days, peak RSS reported
+    "clv_family_read": f"systemd-run --scope -q -p MemoryMax=120M -p MemorySwapMax=0 env {PY} scripts/clv_family_read.py",  # W154.4 B-198(b), read-only: archive closing-line value per family x arm on rows BEFORE 2026-11-12 only (NFL, MLB; NBA/NHL need a rule-3 ruling), labelled in-sample / held-out to the v1 map; coverage first, streams, peak RSS <= 60 MB. Filed by the window, not by W154.4
     "leaf_key_fav_read": f"systemd-run --scope -q -p MemoryMax=120M -p MemorySwapMax=0 env {PY} scripts/leaf_key_fav_read.py",  # W146.6, read-only apart from exp_output/LEAF_KEY_FAV/result.json: favoured-side leaf key, pre-cut look-back + LEAF-KEY-FAV-FWD counts (first looks only at judged n); peak RSS printed
     "leaf_map_v2_forward_read": f"{PY} scripts/leaf_map_v2_forward_read.py",  # W146.2, read-only (writes only exp_output/LEAF_MAP_V2_FWD/result.json): LEAF-MAP-V2-FWD scorer, arm table + T-A / T-E (counts below n, first looks at n; output bounded)
     "d6_read": f"{PY} scripts/d6_read.py",  # W114.2 B-090, read-only: D6 counted against the box's real logs
