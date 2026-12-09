@@ -37,8 +37,8 @@ def test_allowlist_v1_names():
 
 def test_only_capture_install_can_change_the_box():
     writers = {n for n, c in bt.TASKS.items() if any(w in c for w in ("crontab - ", "crontab -e", " install", " uninstall", "rm ", "systemctl restart",
-                                                                     "git pull", "git checkout"))}
-    assert writers == {"capture_install", "capture_uninstall", "source_capture_install", "source_capture_uninstall",
+                                                                     "git pull", "git checkout", "t4_mlb_stop"))}
+    assert writers == {"t4_mlb_stop", "capture_install", "capture_uninstall", "source_capture_install", "source_capture_uninstall",
                        "archive_cron_install", "archive_cron_uninstall",
                        "nba_engine_cron_install", "nba_engine_cron_uninstall",
                        "nba_engine_v3_cron_install", "nba_engine_v3_cron_uninstall", "nba_engine_catchup_install", "nba_engine_catchup_uninstall", "picks_sheet_cron_install", "picks_sheet_cron_uninstall",

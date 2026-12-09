@@ -192,9 +192,12 @@ jobs:
         # otherwise the job summary says loudly that it was skipped.
         env:
           RESTART_T4: ${{ steps.policy.outputs.restart_t4 }}
+          T4_VERDICT: ${{ steps.policy.outputs.verdict }}
         run: |
           SERVICES="pmbot-web-dashboard"
           if [ "$RESTART_T4" = "true" ]; then SERVICES="t4-mlb $SERVICES"; fi
+          # W155.5: a paused t4-mlb (RUNTIME_REGISTRY status = "paused") is never restarted; say so in the log.
+          if [ "$T4_VERDICT" = "paused" ]; then echo "t4-mlb PAUSED (registry): not restarted"; fi
           echo "Restarting: $SERVICES"
           ssh -i ~/.ssh/id_ed25519_droplet \
               -o StrictHostKeyChecking=no \

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T16:02:46Z",
+ "generated": "2026-12-09T17:26:06Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -1889,7 +1889,7 @@
    "pillar": "EXECUTION",
    "phase_basis": "pillar default (the phase is not stated in the registry)",
    "sport": null,
-   "registry_status": "live",
+   "registry_status": "paused",
    "schedule": "",
    "built_on": "2026-06-27",
    "source": "deploy/t4-mlb.service",
@@ -1900,7 +1900,9 @@
     "max_age_h": 36,
     "why": "run_t4_mlb_live.CYCLE_LOG_PATH; one row per 45 s cycle in season"
    },
-   "cfg": "on"
+   "cfg": "off",
+   "gate": "season",
+   "text": "paused 2026-12-09: MLB off-season, operator-approved 12-08 22:14 PT; restart before spring training"
   },
   {
    "id": "install:systemd|t4-mlb.timer",
@@ -4290,9 +4292,12 @@
    "phase": "incident",
    "sport": null,
    "evidence": {
-    "type": "none",
-    "why": "a cap profile; the order row names no cap profile, only a skip row when a cap binds",
-    "gg": "GG-2074"
+    "type": "ledger",
+    "dir": "logs/arm_orders",
+    "glob": "orders.jsonl",
+    "field": "book_caps",
+    "equals": "raised",
+    "why": "arm_orders.act sets base[\"book_caps\"] = caps.profile on every row that reaches the sizer (W155.5: was listed no_path in error); \"raised\" = the switch is ON in the running process"
    },
    "built_on": "2026-11-11",
    "cfg": "on",
