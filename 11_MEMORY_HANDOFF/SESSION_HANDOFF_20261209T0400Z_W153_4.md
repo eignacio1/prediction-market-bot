@@ -3,7 +3,7 @@ task_id: W153.4
 tier: STANDARD
 timestamp: 2026-12-09T04:00:00Z
 commit: 604f90e
-one_line_summary: W153.4: PAM WR mix x pass defence on 265 priced 2025 NFL spread games; pooled held-out routing +2.6c [-0.2, +5.5] vs detectable 4.3c, mostly rows moved to no bet; gate failed, nothing wired
+one_line_summary: W153.4: PAM WR mix x pass defence on 265 2025 NFL spread games; held-out routing +2.6c [-0.2, +5.5] vs detectable 4.3c; gate failed, nothing wired
 gg_touched: none
 adr_touched: none
 plan_deliverable_moved: no
@@ -22,10 +22,12 @@ surface_delta: 0 (built nothing live; no flag, cron, box task or registry row; r
 WR mass tier point-in-time for 2025: 265 games, 3,891 rows, 0 unknown, 8.6% norec. QB/RB/TE PIT archetypes: no 2025 table. 2024 depth chart has no `dt`.
 
 ## Numbers
-RIDE all -2.3c (265 games, detectable 2.9c). Per leaf-arm: 16-62 games, detectable 9-27c; none reaches it. Held-out routed per bet +2.7c on 18 games (detectable 13c). Power in RESULT_W153_4.md.
+RIDE all -2.3c (265 games, detectable 2.9c). Per leaf-arm: 16-62 games, detectable 9-27c, none reached. Power: RESULT_W153_4.md.
 
 ## Not wired (step 3)
 Gate declared before scoring (difference > 0, CI lower > 0, estimate >= detectable) failed, so no `filters/nfl_pam_split.py`, no ASSET_REGISTRY row, no key. PAM-WR-1 untouched; no 2026 row read (an earlier state build that included 2026 files was deleted unread).
+
+PR #764 (draft->ready) awaits CI `test`; merge only on green (W80). Resume: merge #764, then run generate_session_artifacts.py on this file.
 
 ## Not verified
 Bot's real T3 instant (emulated); other seasons; play-level archetypes; effects below ~4c pooled.
