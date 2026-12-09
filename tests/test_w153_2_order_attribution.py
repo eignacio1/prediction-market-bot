@@ -80,3 +80,15 @@ def test_local_filled_cross_check_catches_a_blind_venue_pull(tmp_path):
     cells, _, _ = oar.aggregate(orders, oar.load_cancels(c, set(orders)), set())   # a venue pull that returned no fills at all
     k = ("2026-12-06", "NBA", "spread", "FADE", "rest_touch")
     assert cells[k]["filled"] == 0 and cells[k]["local_filled"] == 2
+
+
+def test_context_blocks_split_by_hours_and_spread(tmp_path):
+    o = tmp_path / "o.jsonl"
+    rows = [{**order(1, "2026-12-06T10:00:00+00:00"), "hours_to_start": 1.0},
+            {**order(2, "2026-12-06T10:01:00+00:00"), "hours_to_start": 20.0, "book_at_submit": {"yes_bid": 0.40, "yes_ask": 0.50}}]
+    write(o, rows)
+    orders = oar.load_orders(o)
+    ctx = oar.by_context(orders, {}, {"O1"})
+    assert ctx[("2026-12-06", "h:<=2h")] == [1, 1] and ctx[("2026-12-06", "h:(12,24]h")] == [1, 0]
+    assert ctx[("2026-12-06", "s:(2,4]c")] == [1, 1] and ctx[("2026-12-06", "s:>4c")] == [1, 0]
+    assert "PER DAY x CONTEXT" in oar.render_context(ctx)

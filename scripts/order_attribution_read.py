@@ -85,6 +85,19 @@ def local_filled(c: Optional[tuple]) -> bool:
     return bool(c) and ((c[0] == "terminal" and c[2] in FILLED_STATUS) or (c[0] == "cancelled" and c[2] == "partial"))
 
 
+HOURS_EDGES = (2.0, 6.0, 12.0, 24.0)  # hours to start
+SPREAD_EDGES = (1.0, 2.0, 4.0)  # cents
+
+
+def _spread_c(book) -> Optional[float]:
+    if not isinstance(book, dict):
+        return None
+    sp = _f(book.get("spread"))
+    if sp is None and _f(book.get("yes_ask")) is not None and _f(book.get("yes_bid")) is not None:
+        sp = _f(book["yes_ask"]) - _f(book["yes_bid"])
+    return None if sp is None else round(sp * 100.0, 2)
+
+
 def load_orders(path: Path, epoch: datetime = EPOCH) -> Dict[str, tuple]:
     """order_id -> (day, sport, family, arm, placement, dist_cents, submit_ts_epoch_s, day_hours_bucket). One pass, nothing else kept."""
     out: Dict[str, tuple] = {}
@@ -104,7 +117,7 @@ def load_orders(path: Path, epoch: datetime = EPOCH) -> Dict[str, tuple]:
             side = str(r.get("side") or "")
             out[str(r["order_id"])] = (t.strftime("%Y-%m-%d"), str(r.get("sport") or "?"), fm.family_of(series), str(r.get("arm") or "?"),
                                        str(r.get("placement") or "rest_touch"), dist_cents(side, r.get("price_yes"), r.get("book_at_submit")),
-                                       t.timestamp())
+                                       t.timestamp(), _f(r.get("hours_to_start")), _spread_c(r.get("book_at_submit")))
     return out
 
 
@@ -157,7 +170,7 @@ def aggregate(orders: Dict[str, tuple], cancels: Dict[str, tuple], filled_ids: O
             cells[(o[0], o[1], o[2], o[3], o[4])]["local_filled"] += 1
     nf_dist: Dict[tuple, Counter] = defaultdict(Counter)
     nf_life: Dict[tuple, Counter] = defaultdict(Counter)
-    for oid, (day, sport, fam, arm, plc, dist, t0) in orders.items():
+    for oid, (day, sport, fam, arm, plc, dist, t0, _h, _sp) in orders.items():
         k = (day, sport, fam, arm, plc)
         out, ts = classify(oid, filled_ids, cancels)
         cells[k]["sent"] += 1
@@ -166,6 +179,25 @@ def aggregate(orders: Dict[str, tuple], cancels: Dict[str, tuple], filled_ids: O
             nf_dist[k][bucket(dist, DIST_EDGES, "c")] += 1
             nf_life[k]["na" if ts is None else bucket(ts - t0, LIFE_EDGES, "s")] += 1
     return cells, nf_dist, nf_life
+
+
+def by_context(orders: Dict[str, tuple], cancels: Dict[str, tuple], filled_ids: Optional[set]):
+    """(day, 'h:<bucket>' or 's:<bucket>') -> [sent, filled]: how the day's orders split by hours to start and by spread at submit."""
+    out: Dict[tuple, list] = defaultdict(lambda: [0, 0])
+    for oid, o in orders.items():
+        f = 1 if classify(oid, filled_ids, cancels)[0] == "filled" else 0
+        for key in ("h:" + bucket(o[7], HOURS_EDGES, "h"), "s:" + bucket(o[8], SPREAD_EDGES, "c")):
+            out[(o[0], key)][0] += 1
+            out[(o[0], key)][1] += f
+    return out
+
+
+def render_context(ctx) -> str:
+    lines = ["\nPER DAY x CONTEXT (sent/filled): h = hours to start, s = spread at submit"]
+    keys = sorted({k[1] for k in ctx})
+    for d in sorted({k[0] for k in ctx}):
+        lines.append(f"  {d[5:]} " + " ".join(f"{k}={ctx[(d, k)][0]}/{ctx[(d, k)][1]}" for k in keys if (d, k) in ctx))
+    return "\n".join(lines)
 
 
 def _fmt_counter(c: Counter) -> str:
@@ -236,6 +268,7 @@ def main(argv: Optional[list] = None) -> int:
     if filled is None and not a.no_venue:
         src = "local terminal status (proxy); " + src
     cells, nd, nl = aggregate(orders, cancels, filled)
+    print(render_context(by_context(orders, cancels, filled)))
     print(render(cells, nd, nl, {"read_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "epoch": EPOCH.strftime("%Y-%m-%dT%H:%M:%SZ"),
                                  "fills_source": src, "orders": len(orders), "cancel_rows": len(cancels)}))
     try:
