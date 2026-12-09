@@ -1,0 +1,2 @@
+task = "order_attribution_read"
+note = "W153.2 rerun: adds hours-to-start and spread splits per day (counts only, no settlement join)"
