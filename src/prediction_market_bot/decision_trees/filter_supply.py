@@ -255,19 +255,174 @@ def nhl_game_id(event_ticker: str, look: dict) -> Optional[int]:
     return None
 
 
+NHL_PRECOMPUTE_FILE = "nhl_filters_precomputed.json"
+NHL_PRECOMPUTE_VERSION = 1
+_NHL_CODE_FILES = ("nhl_engine/filters.py", "nhl_engine/factors_w112.py", "decision_trees/filters/nhl_depth.py")  # their bytes are in the stamp: a code change invalidates the file
+_NHL_PRE: dict = {}
+NHL_PRECOMPUTE_COUNTS: dict = {"hit": 0, "fallback": 0}   # counted per process; ``fallback_reasons`` says why (one stderr line per reason)
+NHL_PRECOMPUTE_REASONS: dict = {}
+_NHL_PRE_BYPASS = False
+
+
+def _nhl_precompute_stamp(store: str) -> dict:
+    """What the precomputed file was built from: the store's parquet tables (name, size, mtime) and the modules that compute a
+    leaf (sha256 of their bytes). Reads stat() and two small source files only; imports neither pandas nor pyarrow."""
+    import hashlib
+    import os
+    tables = []
+    try:
+        for n in sorted(os.listdir(store)):
+            if n.endswith(".parquet"):
+                st = os.stat(os.path.join(store, n))
+                tables.append([n, st.st_size, st.st_mtime_ns])
+    except OSError:
+        pass
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    h = hashlib.sha256()
+    for rel in _NHL_CODE_FILES:
+        with open(os.path.join(base, rel), "rb") as fh:
+            h.update(fh.read())
+    return {"version": NHL_PRECOMPUTE_VERSION, "tables": tables, "code_sha": h.hexdigest()}
+
+
+def _nhl_pre_fallback(reason: str) -> None:
+    import sys
+    NHL_PRECOMPUTE_COUNTS["fallback"] += 1
+    n = NHL_PRECOMPUTE_REASONS[reason] = NHL_PRECOMPUTE_REASONS.get(reason, 0) + 1
+    if n == 1:   # one line per reason per process; the counts are in NHL_PRECOMPUTE_COUNTS / NHL_PRECOMPUTE_REASONS
+        print(json.dumps({"ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "event": "NHL_PRECOMPUTE_FALLBACK", "reason": reason,
+                          "note": "computing NHL filters from the event store (pandas path)"}), file=sys.stderr)
+
+
+def _nhl_precomputed(store: str) -> Optional[dict]:
+    """The precomputed per-game filters for ``store`` when the file exists and its stamp matches the store and the code; else None
+    (counted, logged). W152.1: lets the evening runner skip pandas / pyarrow entirely."""
+    import os
+    if _NHL_PRE_BYPASS:   # the builder asks the compute paths for their answers; it must not read (or count a miss on) the file it is writing
+        return None
+    path = os.path.join(store, NHL_PRECOMPUTE_FILE)
+    cached = _NHL_PRE.get("v")
+    if cached is not None and _NHL_PRE.get("path") == path and _NHL_PRE.get("stamp") == _nhl_precompute_stamp(store):
+        return cached
+    if not os.path.exists(path):
+        _NHL_PRE.clear()
+        _nhl_pre_fallback("file_missing")
+        return None
+    try:
+        with open(path) as fh:
+            doc = json.load(fh)
+        stamp = _nhl_precompute_stamp(store)
+        if doc.get("stamp") != stamp:
+            _NHL_PRE.clear()
+            _nhl_pre_fallback("stamp_mismatch")
+            return None
+        v = {"look": {(d, a, h): int(g) for d, a, h, g in doc["look"]}, "filters": {int(k): x for k, x in doc["filters"].items()},
+             "depth": doc["depth"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        _NHL_PRE.clear()
+        _nhl_pre_fallback("unreadable")
+        return None
+    _NHL_PRE.clear()
+    _NHL_PRE.update(v=v, path=path, stamp=stamp)
+    return v
+
+
+def _depth_store_doc(store: str):
+    """What ``filters.nhl_depth.default_store(store)`` returns, as JSON-able data: None, or {"games": [[date, home, away]], "starts": [...]}.
+    Whatever that function does today is what is stored (it returns None on this code: see the W152.1 handoff, GG for starts_from_tables)."""
+    from prediction_market_bot.decision_trees.filters import nhl_depth as nd
+    nd._STORE.clear()
+    v = nd.default_store(store)
+    if v is None:
+        return None
+    return {"games": sorted([list(g) for g in v.games]), "starts": [x for t in sorted(v.by_team) for x in v.by_team[t]]}
+
+
+NHL_PRECOMPUTE_SINCE_DAYS = 3.0   # the runner only sees the open Kalshi board (upcoming or just played); ~0.3 s per game on a Mac
+
+
+def precomputed_depth_store(store: str) -> Optional[dict]:
+    """{"store": <depth_store_doc>} when the precomputed file is current for ``store``, else None (counted fallback)."""
+    pre = _nhl_precomputed(store)
+    return None if pre is None else {"store": pre["depth"]}
+
+
+def build_nhl_precomputed(store: str, out_path: Optional[str] = None, since_days: Optional[float] = NHL_PRECOMPUTE_SINCE_DAYS,
+                          now: Optional[datetime] = None) -> dict:
+    """Write the per-game output of ``_nhl_filters_computed`` (W152.1). Built by the daily event-store refresh, right after the compile.
+    ``since_days``: games starting within that many days before ``now`` or later (None = every game in the store; a two-season build
+    is ~2,600 games, ~13 min of a ~160 MB heap on the box's daytime hour). The ``look`` table always carries every game. Atomic (written
+    aside, renamed). A game whose leaves raise is left out and reported; a game outside the window is absent: in both cases the runner
+    computes that game the old way (counted). Returns a small report dict."""
+    global _NHL_PRE_BYPASS
+    import os
+    import pandas as pd
+    _NHL_PRE_BYPASS = True
+    try:
+        return _build_nhl_precomputed(store, out_path, since_days, now, pd, os)
+    finally:
+        _NHL_PRE_BYPASS = False
+
+
+def _build_nhl_precomputed(store, out_path, since_days, now, pd, os) -> dict:
+    st = _nhl_state(store)
+    if st is None:
+        return {"status": "skipped:no_store_state", "games": 0}
+    stamp = _nhl_precompute_stamp(store)
+    cut = None if since_days is None else pd.Timestamp((now or datetime.now(timezone.utc))) - pd.Timedelta(days=since_days)
+    if cut is not None and cut.tzinfo is None:
+        cut = cut.tz_localize("UTC")
+    filters, failed = {}, []
+    for gid in sorted(st["look"].values()):
+        if cut is not None:
+            t0 = pd.Timestamp(st["g"].loc[gid]["start_time_utc"])
+            if (t0.tz_localize("UTC") if t0.tzinfo is None else t0) < cut:
+                continue
+        try:
+            filters[str(gid)] = _nhl_filters_computed(st, gid)
+        except Exception as e:  # noqa: BLE001 - reported below; the runner falls back for this game
+            failed.append([int(gid), type(e).__name__])
+    doc = {"stamp": stamp, "look": [[d, a, h, int(g)] for (d, a, h), g in sorted(st["look"].items(), key=lambda kv: kv[1])], "filters": filters,
+           "depth": _depth_store_doc(store)}
+    out_path = out_path or os.path.join(store, NHL_PRECOMPUTE_FILE)
+    tmp = out_path + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(doc, fh, sort_keys=True)
+    os.replace(tmp, out_path)
+    return {"status": "built", "games": len(filters), "failed": failed, "bytes": os.path.getsize(out_path)}
+
+
 def nhl_filters_for_row(row: dict, store: Optional[str] = None) -> Optional[dict]:
     """The twelve NHL filter leaves (nhl_engine.filters.nhl_filters) for a shadow row's game, from facts known before puck drop:
     schedule context plus as-of rolling shot quality / deployment and league percentiles at the start time (factors_w112.asof
-    carries the point-in-time buffer). None when the game is not in the compiled store (the supply says why)."""
-    import pandas as pd
-    from prediction_market_bot.nhl_engine.filters import nhl_filters
-    st = _nhl_state(store or nhl_store_dir())
+    carries the point-in-time buffer). None when the game is not in the compiled store (the supply says why).
+    W152.1: reads the file the daily refresh precomputed when its stamp matches (no pandas, no pyarrow); otherwise computes (counted)."""
+    store = store or nhl_store_dir()
+    pre = _nhl_precomputed(store)
+    if pre is not None:
+        gid = nhl_game_id(str(row.get("event_ticker") or ""), pre["look"])
+        if gid is None:
+            return None
+        if gid in pre["filters"]:
+            NHL_PRECOMPUTE_COUNTS["hit"] += 1
+            return pre["filters"][gid]
+        _nhl_pre_fallback("game_not_precomputed")
+    st = _nhl_state(store)
     if st is None:
         return None
     gid = nhl_game_id(str(row.get("event_ticker") or ""), st["look"])
     if gid is None:
         return None
     if gid in st.setdefault("memo", {}):  # one game, one answer: facts are fixed at puck drop
+        return st["memo"][gid]
+    return _nhl_filters_computed(st, gid)
+
+
+def _nhl_filters_computed(st: dict, gid: int) -> dict:
+    """The pandas path: the twelve leaves for one game from the state tables (memoised per game)."""
+    import pandas as pd
+    from prediction_market_bot.nhl_engine.filters import nhl_filters
+    if gid in st.setdefault("memo", {}):
         return st["memo"][gid]
     fx, r = st["fx"], st["g"].loc[gid]
     start = pd.Timestamp(r["start_time_utc"])
