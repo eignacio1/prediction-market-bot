@@ -70,6 +70,11 @@ retry_pending_t4() {  # GG-661: restart t4-mlb once no game is live, if an earli
   out="$(mktemp)"; head="$(git rev-parse HEAD)"
   GITHUB_OUTPUT="$out" python3 scripts/deploy_restart_policy.py --pending >> "$LOG" 2>&1 || true
   verdict="$(sed -n 's/^verdict=//p' "$out" | tail -1)"; rm -f "$out"
+  if [ "$verdict" = "paused" ]; then   # W155.5: stopped on purpose (registry), so a skipped restart is no longer owed
+    "$PYTHON" "$PROJ/scripts/ops/deploy_truth.py" --proj "$PROJ" --state-dir "$STATE_DIR" marker clear >/dev/null 2>&1 || true
+    log "t4-mlb PAUSED (registry): pending restart dropped, not restarting"
+    return 0
+  fi
   if [ "$verdict" = "restart" ]; then
     if "$SYSTEMCTL" restart t4-mlb >> "$LOG" 2>&1; then
       rm -f "$STATE_DIR/t4_pending_restart.json"
@@ -210,6 +215,9 @@ main() {
   [ "$restart" = "true" ] && services="t4-mlb $services"
   local TRUTH=("$PYTHON" "$PROJ/scripts/ops/deploy_truth.py" --proj "$PROJ" --state-dir "$STATE_DIR")
   case "$verdict" in
+    paused)   # W155.5: t4-mlb is paused in the registry: no restart, and no pending marker owed
+      "${TRUTH[@]}" marker clear >/dev/null 2>&1 || true
+      log "t4-mlb PAUSED (registry): not restarting" ;;
     skip_live_game|skip_game_state_unknown|policy_failed)
       "${TRUTH[@]}" marker set --verdict "$verdict" --sha "$after" --reason "restart skipped at deploy ${after:0:8}" >/dev/null 2>&1 || true ;;
   esac
