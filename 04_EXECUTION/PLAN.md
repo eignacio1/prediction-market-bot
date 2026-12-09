@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-09T04:00:00Z (W153.1 — W153.1: #760 rebased and landed; demo_cancel_sweeper read path 162.7 -> 37.7 MB, live_v2 103.1 -> 91.5 MB, same output on fixtures) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T0400Z_W153_1.md` for full session detail.
+**Last reviewed:** 2026-12-09T04:00:00Z (W153.4 — W153.4: PAM WR mix x pass defence on 265 2025 NFL spread games; held-out routing +2.6c [-0.2, +5.5] vs detectable 4.3c; gate failed, nothing wired) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T0400Z_W153_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

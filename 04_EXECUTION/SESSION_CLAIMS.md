@@ -1688,3 +1688,4 @@
 | 2026-12-09T04:30:07Z | W153.3 | CLOSED — merge confirmed, HEAD (75f618d) is ancestor of origin/main — R1/R2 RUNNING measure merged (PR #763); box numbers TO RUN |
 | 2026-12-08T05:39:31Z | GG-2064,GG-2061 | W152.4 EXECUTION: earned-leaf taker rows are their own row in every descriptive reader; GG-2064 + GG-2061. PURPOSE: moves E1/E2/E3 honesty (no taker fill pooled into RIDE NFL cells) |
 | 2026-12-09T04:55:25Z | W153.1 | CLOSED — W153.1: #760 rebased and landed; demo_cancel_sweeper read path 162.7 -> 37.7 MB, live_v2 103.1 -> 91.5 MB, same output on fixtures (commit `see PR`) |
+| 2026-12-09T05:07:46Z | W153.4 | CLOSED — W153.4: PAM WR mix x pass defence on 265 2025 NFL spread games; held-out routing +2.6c [-0.2, +5.5] vs detectable 4.3c; gate failed, nothing wired (commit `6bc1770`) |

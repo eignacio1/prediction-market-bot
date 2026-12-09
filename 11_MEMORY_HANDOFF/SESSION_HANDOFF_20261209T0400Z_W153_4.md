@@ -2,7 +2,7 @@
 task_id: W153.4
 tier: STANDARD
 timestamp: 2026-12-09T04:00:00Z
-commit: 604f90e
+commit: 6bc1770
 one_line_summary: W153.4: PAM WR mix x pass defence on 265 2025 NFL spread games; held-out routing +2.6c [-0.2, +5.5] vs detectable 4.3c; gate failed, nothing wired
 gg_touched: none
 adr_touched: none
