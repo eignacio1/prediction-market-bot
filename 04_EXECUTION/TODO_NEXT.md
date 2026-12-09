@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-09T05:30:00Z (W153.2 — W153.2: #758 landed (look_3_cut output byte-identical); order_attribution_read built and run on the box; fill stall (NBA ~0 fills/day from 12-02) is not code, placement, lifetime or mix - two market-side candidates left, TO RUN fill_cause_read; GG-2067/2068 opened) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T0530Z_W153_2.md` for full session detail.
+**Last reviewed:** 2026-12-09T05:10:00Z (W153.6 — W153.6: Muse shot-zone split on 294 held-out spread/total games made -2.5c [-3.8,-1.2]; does not hold across markets (parked).) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T0420Z_W153_6.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.

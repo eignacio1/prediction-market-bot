@@ -1691,3 +1691,4 @@
 | 2026-12-09T05:07:46Z | W153.4 | CLOSED — W153.4: PAM WR mix x pass defence on 265 2025 NFL spread games; held-out routing +2.6c [-0.2, +5.5] vs detectable 4.3c; gate failed, nothing wired (commit `6bc1770`) |
 | 2026-12-09T05:08:02Z | W153.4 | CLOSED — merge confirmed, HEAD (1bd775c) is ancestor of origin/main — PAM WR mix x pass defence on 2025 NFL spreads; gate failed, nothing wired; PR #764 merged |
 | 2026-12-09T05:17:29Z | W153.2 | CLOSED — merge confirmed, HEAD (6eec81d) is ancestor of origin/main — #758, #766, #767 merged; fill stall not code/placement/lifetime/mix, two market-side candidates, TO RUN fill_cause_read; GG-2067/2068 |
+| 2026-12-09T05:29:02Z | W153.6 | CLOSED — W153.6: Muse shot-zone split on 294 held-out spread/total games made -2.5c [-3.8,-1.2]; does not hold across markets (parked). (commit `63f811d`) |
