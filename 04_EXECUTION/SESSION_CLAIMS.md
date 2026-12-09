@@ -1705,3 +1705,4 @@
 | 2026-12-09T17:14:39Z | GG-2070,GG-2071 | W155.4 land #771/#773, Muse split SPEC+score; PURPOSE: D1/D5b |
 | 2026-12-09T17:40:40Z | W155.4 | CLOSED — W155.4: #771 and #773 merged green (21 min); Muse split SPEC for MLB park x total written and STOPPED: detectable net 0.045-0.11 > 4c, no score read (PR #780) (commit `df95acb`) |
 | 2026-12-09T17:40:52Z | W155.4 | CLOSED — merge confirmed, HEAD (105b9e0) is ancestor of origin/main — Muse split SPEC (not scored, underpowered); #771/#773/#780 merged |
+| 2026-12-09T17:40:34Z | W155.3 | CLOSED — W155.3: audited then froze H-POOLED-1 (F 2026-12-14; looks on the first Tuesday 10:00Z on or after n_k; decision about 2027-01-26), built the once-only look scorer and a counts-only box task, all OFF. (commit `PR #778`) |
