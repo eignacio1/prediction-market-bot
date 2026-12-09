@@ -1709,3 +1709,4 @@
 | 2026-12-09T20:51:18Z | W155.1 | CLOSED — W155.1: fill_cause now reads the DEMO tape; sweep done; demo fills were production-priced buys crossing resting demo asks; why that liquidity left is UNKNOWN until demo_liquidity_read (built, not run) is run (commit `2b3b5ec`) |
 | 2026-12-09T20:51:32Z | W155.1 | CLOSED — merge confirmed, HEAD (23b450e) is ancestor of origin/main — GG-2073: fill_cause fixed to demo tape, sweep listed, demo_liquidity_read built not run; PR #776 merged |
 | 2026-12-09T17:22:31Z | GG-2073,GG-527 | W155.2 prod counterfactual fill read; PURPOSE: EXECUTION counterfactual beside E1 (labelled, outside E1-E3) |
+| 2026-12-09T20:52:42Z | W155.2 | CLOSED — W155.2: built the labelled production counterfactual fill read (would production prints at or through our limit have filled the demo arm orders during their rest); built, NOT run (commit `see PR`) |
