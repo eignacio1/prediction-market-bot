@@ -122,6 +122,8 @@ def _quarter_remaining(timer: Any, semantics: Optional[str]) -> Optional[float]:
     try:
         if ":" in s:
             m, sec = s.split(":", 1)
+            if not 0 <= int(sec) <= 59:      # W156.3: "7:75" is not a clock reading (it parsed as 495 s)
+                return None
             val = int(m) * 60.0 + int(sec)
         else:
             val = float(int(s)) * 60.0
