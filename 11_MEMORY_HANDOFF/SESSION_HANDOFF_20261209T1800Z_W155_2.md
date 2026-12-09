@@ -35,5 +35,5 @@ surface_delta: 0 live components (one allowlisted read-only box task, prod_count
 - "Has a book" is a proxy: production keeps no historical order book, so it means a recorded snapshot or a quoted candle. Thin-capture books cover only NFL/NBA series in its SERIES list, 30-minute cadence.
 - Whether live vs historical candle/trade tiers cover every 11-18..12-08 market: both candle paths are tried and a double failure is counted.
 - Whether our limit was the production touch at submit (155.1's question): this read measures the touch over the rest, not at submit.
-- Claim row not filed: `claim_session.sh` refuses to run with unpushed commits (GG-419); window to claim or file from a clean checkout.
+- Claim row: the first `claim_session.sh` attempt refused (unpushed commits); a second landed as commit 4767edc. Check it reached origin/main.
 - No match rate, fill rate or markout number exists yet.
