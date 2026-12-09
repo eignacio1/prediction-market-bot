@@ -8,3 +8,10 @@
 - **Counts only**, no arm scoring (rule 3). No EXP-NBAPROPS-001/002 row read.
 - **Not verified:** box rows, the live skip-reason mix, the box deploy of this code (the window deploys), and the projected d6 layer.
 - **TO RUN:** `d6_read` after deploy plus ~1 NBA evening, to confirm `props_credit` is non-empty.
+
+## Part 2 - do the prop demo orders write, fill, cross? (counts only)
+- **Built:** `scripts/props_arm_orders_read.py --counts` (box task `props_arm_orders_counts_read`, allowlisted, MemoryMax 120M). Streams the prop order log and the demo-fill-policy cancel log; pages demo fills keeping only our order ids (is_taker, contracts). Per UTC day per prop cell since 12-04: placed / rejected / would-order / skipped, orders filled, contracts filled, taker share of fill contracts, cancels by outcome; prints price source and peak RSS. No settlement, no P&L, no join (rule 3). The existing default mode (E2/E3 join) is untouched and must not be run on EXP-NBAPROPS rows.
+- **Price source (code-verified, pinned by test):** production touch via the unauthenticated getter (T-114). Prop orders are production-priced like game orders. One line added to GG-2073 (`03_DECISIONS/GOVERNANCE_GAP_LOG.md`); no change to the order path.
+- **Tests:** 4 new in `tests/test_w130_2_props_arm_orders.py`; 60 pass with `tests/test_box_tasks.py`.
+- **TO RUN after 04Z, outside 16Z-04Z:** `props_arm_orders_counts_read` - whether props orders write rows, fill, and fill as taker (a taker share near 1 = the production-priced limit crossing the demo book, as on game markets).
+- **Not verified:** that any prop order was placed, filled or cancelled; the taker share; the box run, memory peak (<= 60 MB is a design target, not measured), or fills-pull time.
