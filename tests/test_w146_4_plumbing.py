@@ -134,13 +134,13 @@ def test_the_real_deploy_mirror_retires_to_an_empty_crontab():
     assert len(removed) == 1 and new == ""
 
 
-def test_tasks_are_allowlisted_and_the_registry_is_not_flipped_here():
+def test_tasks_are_allowlisted_and_the_registry_is_retired_after_readback():
     assert bt.TASKS["demo_fill_markout_retire"].endswith("scripts/demo_fill_markout_retire.py retire")
     assert bt.TASKS["demo_fill_markout_retire_readback"].endswith("scripts/demo_fill_markout_retire.py readback")
     reg = (ROOT / "02_ARCHITECTURE_DESIGN" / "RUNTIME_REGISTRY.toml").read_text()
     i = reg.index('key = "cron|4-54/10 * * * *|scripts/demo_fill_markout_collector.py"')
     entry = reg[i:reg.index("[[component]]", i)]
-    assert 'status = "live"' in entry and "alarm = " in entry  # flips only in the change AFTER the readback
+    assert 'status = "retired"' in entry and "readback ABSENT" in entry  # flipped by the SW-10 D11 change after the readback
 
 
 def test_the_collector_file_and_its_loaders_are_untouched_by_the_task():
