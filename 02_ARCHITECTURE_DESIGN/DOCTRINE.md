@@ -1,6 +1,6 @@
 # DOCTRINE — the binding strategy, in one place
 
-**Last reviewed:** 2026-12-08 (SW-11: §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+**Last reviewed:** 2026-12-09 (SW-11: §1 unit of testing, operator 12-08 19:44 PT; §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
 Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
 
 *Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
@@ -21,6 +21,12 @@ gold, or no bet.**
 - **A factor is APPLIED when it is a tested split in the tree**, scored per leaf: net after costs, held out, per arm. "Model Brier vs
   market" may be reported; it is never the verdict.
 - `model_p > market + vig` is the FADE arm's entry rule, nothing more.
+- **The unit of testing (operator 2026-12-08 19:44 PT, B-198: "Proceed with recommendations for those decisions").** New forward tests judge a
+  split or mechanism pooled across its leaves, with sequential monitoring, and state their detectable effect and decision date this season
+  up front; no new leaf-level forward test is judged at an n too small to see its stated effect at 80% power (e.g. 15 games). Fill-based execution tests follow once the demo fill path is restored.
+  Leaves still route (that is the architecture); what changed is the unit a verdict is issued on. Why: a leaf judged at ~15 games can only
+  see about +-19c a contract, 1 BH pass in 83 leaf looks rests on an sd set by one or two losses (STEPBACK_W150_1), and the one earned leaf did not replicate on independent
+  data (W152.2, -0.4c on 196 games). Frozen tests run to their own looks unchanged (HYPOTHESIS_DOCTRINE I.6).
 - Worked example (operator 11-10): simulations say the favourite wins 39 of 40; at 90c ride (+7.5c, small fee); at 97c no bet (+0.5c,
   one upset costs ~32 wins). The tree checks the simulation AND the price.
 

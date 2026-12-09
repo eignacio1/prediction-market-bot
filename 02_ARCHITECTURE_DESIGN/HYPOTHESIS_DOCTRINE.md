@@ -96,6 +96,7 @@ a season change).
 | Round cost | spread + fee per contract, from logged book | every net figure |
 | Look cadence | weekly, Tuesday 10:00 UTC | forward hypotheses |
 | Power target | 80% at the stated effect, for the "n needed" line | UNDERPOWERED answers |
+| **Unit of a NEW forward test** (operator 2026-12-08 19:44 PT, B-198) | the split / mechanism, pooled across its leaves, monitored sequentially; its detectable effect at the n it can reach and its decision date this season are stated in the PREREG before the first row. **No new leaf-level forward test judged at an n too small to see its stated effect at 80% power** (e.g. 15 games). Fill-based execution tests are added once the demo fill path is restored (W153.2). Tests already frozen run to their own looks unchanged. | every new PREREG from 2026-12-08 |
 
 ### I.7 Growth rules (keeping it dynamic)
 - New programs and branches are welcome at STATED with only locus, mechanism and arm; they gain tests when data and priority allow.

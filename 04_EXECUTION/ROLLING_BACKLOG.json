@@ -71,7 +71,7 @@
       "rank": "plumbing",
       "title": "Muse goalie / referee files on the box: vendor the small snapshot files at the pinned SHA (window recommends) or a read-only token; pin bump past 2026-11-24 after Muse resumes 11-30",
       "measure": "D5(b) NHL confirmed-starter leaves 0 -> n",
-      "why": "W129.1: confirmed-starter leaves 0 until Muse files land | SW-10 11-30: Muse resumed and saves via the API; W136.1 vendored archive tables (#653), goalie / referee files next. | 12-01 audit: filters/nhl_depth.py already has goalie@game / officials@game (EXP-NHLDEPTH-001); the job is vendoring the data and bumping its pinned SHA, no new splits. | 12-04 audit: expected goalie already from the event store (W129.1); the real gap is Muse files on the box (token vs vendoring = operator) and the pin is in PREREG line 13 (amendment = operator).",
+      "why": "W129.1: confirmed-starter leaves 0 until Muse files land | SW-10 11-30: Muse resumed and saves via the API; W136.1 vendored archive tables (#653), goalie / referee files next. | 12-01 audit: filters/nhl_depth.py already has goalie@game / officials@game (EXP-NHLDEPTH-001); the job is vendoring the data and bumping its pinned SHA, no new splits. | 12-04 audit: expected goalie already from the event store (W129.1); the real gap is Muse files on the box (token vs vendoring = operator) and the pin is in PREREG line 13 (amendment = operator). | RULED 2026-12-08 19:44 PT: vendor the small snapshot files at a pinned SHA. W153.5 builds the path default-OFF; switching it on is a separate approval by name once memory is green; a pin bump is a PREREG amendment (operator).",
       "source": "W129.1 handoff",
       "wave": "operator decision"
     },
@@ -1184,13 +1184,13 @@
     },
     {
       "id": "B-198",
-      "status": "NOW",
+      "status": "DONE",
       "lane": "proof",
       "rank": "execution",
       "wave": "",
       "title": "Unit-of-testing decision for Earl (SW-10 audit): coarser leaves / pooled-sequential / fill-based tests vs one earned leaf a year; no new 15-game leaf test until he answers",
       "measure": "E1 / E2 for the first earned leaf; ADR-0076 qualification",
-      "why": "STEPBACK_W150_1.md; SW10_WINDOW_AUDIT.md §1",
+      "why": "STEPBACK_W150_1.md; SW10_WINDOW_AUDIT.md §1 | RULED 2026-12-08 19:44 PT (operator: \"Proceed with recommendations for those decisions\"): no new small-n leaf forward tests (frozen ones run to their looks); new forward tests at split/mechanism level, pooled, sequential, power + decision date up front; fill-based execution tests after W153.2. DOCTRINE §1, HYPOTHESIS_DOCTRINE I.6.",
       "source": "SW-10 D12",
       "order": 95
     },

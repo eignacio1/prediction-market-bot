@@ -66,13 +66,6 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** GG-2057
 - **source:** W147.2
 
-### B-198 · Unit-of-testing decision for Earl (SW-10 audit): coarser leaves / pooled-sequential / fill-based tests vs one earned leaf a year; no new 15-game leaf test until he answers
-
-- order 95 · lane: proof · rank: execution
-- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
-- **why:** STEPBACK_W150_1.md; SW10_WINDOW_AUDIT.md §1
-- **source:** SW-10 D12
-
 ### B-202 · Disk: disk_read + retention apply (12-05 dry-run ~2.3 GB freeable; ~80% by 12-14); memory: run_nhl_shadow_staked overlaps itself (flock, after Look 2), box RSS 4-8x fixture
 
 - order 99 · lane: proof · rank: execution · wave: 153
@@ -100,7 +93,7 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 
 - order 27 · lane: DATA · rank: plumbing · wave: operator decision
 - **measure:** D5(b) NHL confirmed-starter leaves 0 -> n
-- **why:** W129.1: confirmed-starter leaves 0 until Muse files land | SW-10 11-30: Muse resumed and saves via the API; W136.1 vendored archive tables (#653), goalie / referee files next. | 12-01 audit: filters/nhl_depth.py already has goalie@game / officials@game (EXP-NHLDEPTH-001); the job is vendoring the data and bumping its pinned SHA, no new splits. | 12-04 audit: expected goalie already from the event store (W129.1); the real gap is Muse files on the box (token vs vendoring = operator) and the pin is in PREREG line 13 (amendment = operator).
+- **why:** W129.1: confirmed-starter leaves 0 until Muse files land | SW-10 11-30: Muse resumed and saves via the API; W136.1 vendored archive tables (#653), goalie / referee files next. | 12-01 audit: filters/nhl_depth.py already has goalie@game / officials@game (EXP-NHLDEPTH-001); the job is vendoring the data and bumping its pinned SHA, no new splits. | 12-04 audit: expected goalie already from the event store (W129.1); the real gap is Muse files on the box (token vs vendoring = operator) and the pin is in PREREG line 13 (amendment = operator). | RULED 2026-12-08 19:44 PT: vendor the small snapshot files at a pinned SHA. W153.5 builds the path default-OFF; switching it on is a separate approval by name once memory is green; a pin bump is a PREREG amendment (operator).
 - **source:** W129.1 handoff
 
 ### B-017 · NBA store refresh lag: the last game date trails by about two days
@@ -709,6 +702,13 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - order 94 · lane: proof · rank: execution
 - **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
 - **why:** SW-10 D14, operator 12-06 13:29 PT. exec_fills.py / join.py are in Look 2's closure: not before 12-08 10:00Z. Look 3 must not run until merged. | W150 audit: look_3_cut -> ab_read already drops and counts them; W150.3 proved it end to end (tests/test_w150_3_d14_proof.py, B196_W150_3.md); no edit to exec_fills / join. OPEN follow-up: look_3_cut has no paged twin and the cumulative export likely passes 52,000 B before 12-15.
+- **source:** SW-10 D12
+
+### B-198 · ~~Unit-of-testing decision for Earl (SW-10 audit): coarser leaves / pooled-sequential / fill-based tests vs one earned leaf a year; no new 15-game leaf test until he answers~~
+
+- order 95 · lane: proof · rank: execution
+- **measure:** E1 / E2 for the first earned leaf; ADR-0076 qualification
+- **why:** STEPBACK_W150_1.md; SW10_WINDOW_AUDIT.md §1 | RULED 2026-12-08 19:44 PT (operator: "Proceed with recommendations for those decisions"): no new small-n leaf forward tests (frozen ones run to their looks); new forward tests at split/mechanism level, pooled, sequential, power + decision date up front; fill-based execution tests after W153.2. DOCTRINE §1, HYPOTHESIS_DOCTRINE I.6.
 - **source:** SW-10 D12
 
 ### B-200 · ~~Report power beside every 15-game leaf test (|net| detectable at n) on each look's output; optional: re-register NFL v3 with measured sd 0.30 (STEPBACK recs 2-3)~~
