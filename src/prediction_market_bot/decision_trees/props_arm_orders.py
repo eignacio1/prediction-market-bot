@@ -229,6 +229,7 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
     mid = row.get("mid")
     if not ticker or mid is None:
         return out(SKIP_EVENT, "row_missing_fields")
+    base["mid_yes"] = float(mid)  # W156.5 (B-148): the shadow row's logged YES mid, so every skip after this point carries a market price (D6 layer 2); orders, sizes, prices unchanged
     h = hours_to_tip(row, now)
     if h is None:
         return out(SKIP_EVENT, "no_start_time")
