@@ -1,0 +1,11 @@
+## W153.3 — how much of what we built actually runs (2026-12-09)
+We can now count it. Of the 72 betting cells that are built, 65 are writing rows today; 4 NFL cells have gone quiet and 3 are switched off. Everything else we built (splits, extra logging, order switches, background jobs) can only be counted on the server, so that number comes after the next server read. What we can already see: every built tree split and logging switch is currently OFF, and 38 of 39 Muse data groups are read by nothing. 79 things are off or quiet; the oldest has sat paused for six months. No money at risk, nothing new running. Nothing needs your decision except the two small choices flagged in the handoff.
+
+**W153.1 — memory gate (plumbing).** Three programs were crowding the evening memory on the box. The NHL fix from last wave is now live in the code, and I cut the other two on test copies: the order-cancel sweeper now uses about a quarter of the memory it did, and the NBA pricer about 11% less. Their outputs are identical to before. Not proven on the box yet: that needs the window to run the memory check after two evening slates. Zero real money at risk; no orders changed.
+
+## W153.4 - PAM receiver data on last season's NFL spreads
+
+**What changed:** We tested whether the player-archetype data (what kind of receivers a team has, against how good the opposing pass defence is) helps pick a side on last season's NFL point spreads. It doesn't, at this sample size (265 games). Sorting games that way and skipping the weak groups looked about 2.6 cents better per bet than betting everything, but that gain is mostly bets we chose not to place, and the sample can only detect about 4.3 cents.
+**Your money:** No change. Nothing was turned on, nothing was built, no real money at risk. Those groups stay on "ride or no bet". The test is closed as a hypothesis only; it can be revisited.
+**Worth knowing:** Only the receiver data existed in a form usable for last season. The quarterback, running back and tight end archetypes only start this season, so they can only be tested going forward.
+**Which part of the goal this moved:** Depth (NFL player archetypes now scored against real prices for the first time).

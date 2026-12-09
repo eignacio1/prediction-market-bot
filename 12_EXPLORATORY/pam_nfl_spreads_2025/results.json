@@ -1,0 +1,833 @@
+{
+ "rows": 3891,
+ "games": 265,
+ "train_games": 155,
+ "heldout_games": 110,
+ "cut_start_utc": "2025-11-23T18:00:00+00:00",
+ "unknown_rows": 0,
+ "unknown_games": 0,
+ "leaf_rows": {
+  "vert_low|pd_soft": 431,
+  "vert_low|pd_mid": 379,
+  "vert_low|pd_stout": 355,
+  "vert_mid|pd_soft": 344,
+  "vert_mid|pd_mid": 309,
+  "vert_mid|pd_stout": 392,
+  "vert_high|pd_soft": 454,
+  "vert_high|pd_mid": 409,
+  "vert_high|pd_stout": 485,
+  "norec|pd_soft": 85,
+  "norec|pd_mid": 144,
+  "norec|pd_stout": 104
+ },
+ "per_leaf": {
+  "vert_low|pd_soft": {
+   "all": {
+    "RIDE": {
+     "games": 55,
+     "rows": 431,
+     "mean": -0.0693,
+     "sd_game": 0.3456,
+     "detectable": 0.1165,
+     "lo90": -0.142,
+     "hi90": 0.0016
+    },
+    "FADE": {
+     "games": 55,
+     "rows": 431,
+     "mean": 0.0177,
+     "sd_game": 0.3509,
+     "detectable": 0.1183,
+     "lo90": -0.054,
+     "hi90": 0.0922
+    }
+   },
+   "heldout": {
+    "RIDE": {
+     "games": 21,
+     "rows": 176,
+     "mean": -0.127,
+     "sd_game": 0.3866,
+     "detectable": 0.2109,
+     "lo90": -0.2686,
+     "hi90": -0.001
+    },
+    "FADE": {
+     "games": 21,
+     "rows": 176,
+     "mean": 0.0866,
+     "sd_game": 0.3882,
+     "detectable": 0.2118,
+     "lo90": -0.039,
+     "hi90": 0.2295
+    }
+   },
+   "train": {
+    "RIDE": {
+     "games": 34,
+     "rows": 255,
+     "mean": -0.0295,
+     "sd_game": 0.317,
+     "detectable": 0.1359,
+     "lo90": -0.1171,
+     "hi90": 0.0547
+    },
+    "FADE": {
+     "games": 34,
+     "rows": 255,
+     "mean": -0.0298,
+     "sd_game": 0.3228,
+     "detectable": 0.1384,
+     "lo90": -0.1175,
+     "hi90": 0.0609
+    }
+   }
+  },
+  "vert_low|pd_mid": {
+   "all": {
+    "RIDE": {
+     "games": 41,
+     "rows": 379,
+     "mean": -0.0355,
+     "sd_game": 0.3197,
+     "detectable": 0.1248,
+     "lo90": -0.1048,
+     "hi90": 0.0297
+    },
+    "FADE": {
+     "games": 41,
+     "rows": 379,
+     "mean": -0.018,
+     "sd_game": 0.3224,
+     "detectable": 0.1259,
+     "lo90": -0.0849,
+     "hi90": 0.0523
+    }
+   },
+   "heldout": {
+    "RIDE": {
+     "games": 14,
+     "rows": 108,
+     "mean": -0.1243,
+     "sd_game": 0.3483,
+     "detectable": 0.2327,
+     "lo90": -0.2539,
+     "hi90": -0.0061
+    },
+    "FADE": {
+     "games": 14,
+     "rows": 108,
+     "mean": 0.081,
+     "sd_game": 0.349,
+     "detectable": 0.2332,
+     "lo90": -0.0375,
+     "hi90": 0.212
+    }
+   },
+   "train": {
+    "RIDE": {
+     "games": 27,
+     "rows": 271,
+     "mean": -0.0001,
+     "sd_game": 0.2908,
+     "detectable": 0.1399,
+     "lo90": -0.0868,
+     "hi90": 0.0766
+    },
+    "FADE": {
+     "games": 27,
+     "rows": 271,
+     "mean": -0.0575,
+     "sd_game": 0.2917,
+     "detectable": 0.1403,
+     "lo90": -0.1363,
+     "hi90": 0.0318
+    }
+   }
+  },
+  "vert_low|pd_stout": {
+   "all": {
+    "RIDE": {
+     "games": 39,
+     "rows": 355,
+     "mean": -0.0261,
+     "sd_game": 0.2904,
+     "detectable": 0.1163,
+     "lo90": -0.0964,
+     "hi90": 0.037
+    },
+    "FADE": {
+     "games": 39,
+     "rows": 355,
+     "mean": -0.0419,
+     "sd_game": 0.2995,
+     "detectable": 0.1199,
+     "lo90": -0.1113,
+     "hi90": 0.0346
+    }
+   },
+   "heldout": {
+    "RIDE": {
+     "games": 19,
+     "rows": 153,
+     "mean": 0.0323,
+     "sd_game": 0.2536,
+     "detectable": 0.1455,
+     "lo90": -0.0617,
+     "hi90": 0.1093
+    },
+    "FADE": {
+     "games": 19,
+     "rows": 153,
+     "mean": -0.0726,
+     "sd_game": 0.2471,
+     "detectable": 0.1417,
+     "lo90": -0.1476,
+     "hi90": 0.0207
+    }
+   },
+   "train": {
+    "RIDE": {
+     "games": 20,
+     "rows": 202,
+     "mean": -0.0704,
+     "sd_game": 0.3194,
+     "detectable": 0.1785,
+     "lo90": -0.1742,
+     "hi90": 0.0185
+    },
+    "FADE": {
+     "games": 20,
+     "rows": 202,
+     "mean": -0.0186,
+     "sd_game": 0.3451,
+     "detectable": 0.1929,
+     "lo90": -0.1295,
+     "hi90": 0.1054
+    }
+   }
+  },
+  "vert_mid|pd_soft": {
+   "all": {
+    "RIDE": {
+     "games": 41,
+     "rows": 344,
+     "mean": -0.0231,
+     "sd_game": 0.3133,
+     "detectable": 0.1223,
+     "lo90": -0.1011,
+     "hi90": 0.0515
+    },
+    "FADE": {
+     "games": 41,
+     "rows": 344,
+     "mean": -0.027,
+     "sd_game": 0.3064,
+     "detectable": 0.1196,
+     "lo90": -0.101,
+     "hi90": 0.0495
+    }
+   },
+   "heldout": {
+    "RIDE": {
+     "games": 17,
+     "rows": 135,
+     "mean": -0.0254,
+     "sd_game": 0.3469,
+     "detectable": 0.2104,
+     "lo90": -0.1477,
+     "hi90": 0.0909
+    },
+    "FADE": {
+     "games": 17,
+     "rows": 135,
+     "mean": -0.0154,
+     "sd_game": 0.3472,
+     "detectable": 0.2105,
+     "lo90": -0.1316,
+     "hi90": 0.1081
+    }
+   },
+   "train": {
+    "RIDE": {
+     "games": 24,
+     "rows": 209,
+     "mean": -0.0217,
+     "sd_game": 0.2945,
+     "detectable": 0.1503,
+     "lo90": -0.1164,
+     "hi90": 0.0655
+    },
+    "FADE": {
+     "games": 24,
+     "rows": 209,
+     "mean": -0.0346,
+     "sd_game": 0.2818,
+     "detectable": 0.1438,
+     "lo90": -0.1204,
+     "hi90": 0.057
+    }
+   }
+  },
+  "vert_mid|pd_mid": {
+   "all": {
+    "RIDE": {
+     "games": 38,
+     "rows": 309,
+     "mean": -0.0402,
+     "sd_game": 0.2907,
+     "detectable": 0.1179,
+     "lo90": -0.1318,
+     "hi90": 0.0489
+    },
+    "FADE": {
+     "games": 38,
+     "rows": 309,
+     "mean": -0.0123,
+     "sd_game": 0.2913,
+     "detectable": 0.1182,
+     "lo90": -0.1008,
+     "hi90": 0.0784
+    }
+   },
+   "heldout": {
+    "RIDE": {
+     "games": 16,
+     "rows": 119,
+     "mean": -0.0212,
+     "sd_game": 0.2784,
+     "detectable": 0.174,
+     "lo90": -0.1227,
+     "hi90": 0.0686
+    },
+    "FADE": {
+     "games": 16,
+     "rows": 119,
+     "mean": -0.0205,
+     "sd_game": 0.2776,
+     "detectable": 0.1735,
+     "lo90": -0.1097,
+     "hi90": 0.0812
+    }
+   },
+   "train": {
+    "RIDE": {
+     "games": 22,
+     "rows": 190,
+     "mean": -0.0522,
+     "sd_game": 0.3045,
+     "detectable": 0.1623,
+     "lo90": -0.1901,
+     "hi90": 0.0746
+    },
+    "FADE": {
+     "games": 22,
+     "rows": 190,
+     "mean": -0.0071,
+     "sd_game": 0.3047,
+     "detectable": 0.1624,
+     "lo90": -0.1309,
+     "hi90": 0.1298
+    }
+   }
+  },
+  "vert_mid|pd_stout": {
+   "all": {
+    "RIDE": {
+     "games": 55,
+     "rows": 392,
+     "mean": -0.0119,
+     "sd_game": 0.3191,
+     "detectable": 0.1076,
+     "lo90": -0.0833,
+     "hi90": 0.0593
+    },
+    "FADE": {
+     "games": 55,
+     "rows": 392,
+     "mean": -0.0424,
+     "sd_game": 0.3377,
+     "detectable": 0.1138,
+     "lo90": -0.114,
+     "hi90": 0.0295
+    }
+   },
+   "heldout": {
+    "RIDE": {
+     "games": 23,
+     "rows": 167,
+     "mean": 0.0025,
+     "sd_game": 0.266,
+     "detectable": 0.1387,
+     "lo90": -0.1134,
+     "hi90": 0.1077
+    },
+    "FADE": {
+     "games": 23,
+     "rows": 167,
+     "mean": -0.0446,
+     "sd_game": 0.2667,
+     "detectable": 0.139,
+     "lo90": -0.15,
+     "hi90": 0.0721
+    }
+   },
+   "train": {
+    "RIDE": {
+     "games": 32,
+     "rows": 225,
+     "mean": -0.0225,
+     "sd_game": 0.3544,
+     "detectable": 0.1566,
+     "lo90": -0.1168,
+     "hi90": 0.0674
+    },
+    "FADE": {
+     "games": 32,
+     "rows": 225,
+     "mean": -0.0407,
+     "sd_game": 0.3847,
+     "detectable": 0.17,
+     "lo90": -0.1298,
+     "hi90": 0.0548
+    }
+   }
+  },
+  "vert_high|pd_soft": {
+   "all": {
+    "RIDE": {
+     "games": 50,
+     "rows": 454,
+     "mean": 0.0034,
+     "sd_game": 0.3187,
+     "detectable": 0.1127,
+     "lo90": -0.0691,
+     "hi90": 0.0664
+    },
+    "FADE": {
+     "games": 50,
+     "rows": 454,
+     "mean": -0.0631,
+     "sd_game": 0.3294,
+     "detectable": 0.1165,
+     "lo90": -0.1294,
+     "hi90": 0.012
+    }
+   },
+   "heldout": {
+    "RIDE": {
+     "games": 22,
+     "rows": 168,
+     "mean": 0.0589,
+     "sd_game": 0.3315,
+     "detectable": 0.1767,
+     "lo90": -0.0466,
+     "hi90": 0.1458
+    },
+    "FADE": {
+     "games": 22,
+     "rows": 168,
+     "mean": -0.1033,
+     "sd_game": 0.3358,
+     "detectable": 0.179,
+     "lo90": -0.1909,
+     "hi90": 0.0032
+    }
+   },
+   "train": {
+    "RIDE": {
+     "games": 28,
+     "rows": 286,
+     "mean": -0.0293,
+     "sd_game": 0.3096,
+     "detectable": 0.1463,
+     "lo90": -0.1205,
+     "hi90": 0.0476
+    },
+    "FADE": {
+     "games": 28,
+     "rows": 286,
+     "mean": -0.0395,
+     "sd_game": 0.3284,
+     "detectable": 0.1552,
+     "lo90": -0.1222,
+     "hi90": 0.0563
+    }
+   }
+  },
+  "vert_high|pd_mid": {
+   "all": {
+    "RIDE": {
+     "games": 51,
+     "rows": 409,
+     "mean": 0.0116,
+     "sd_game": 0.2698,
+     "detectable": 0.0944,
+     "lo90": -0.0477,
+     "hi90": 0.0651
+    },
+    "FADE": {
+     "games": 51,
+     "rows": 409,
+     "mean": -0.08,
+     "sd_game": 0.2543,
+     "detectable": 0.089,
+     "lo90": -0.1305,
+     "hi90": -0.023
+    }
+   },
+   "heldout": {
+    "RIDE": {
+     "games": 18,
+     "rows": 145,
+     "mean": 0.0265,
+     "sd_game": 0.2237,
+     "detectable": 0.1318,
+     "lo90": -0.0589,
+     "hi90": 0.1118
+    },
+    "FADE": {
+     "games": 18,
+     "rows": 145,
+     "mean": -0.0686,
+     "sd_game": 0.2223,
+     "detectable": 0.131,
+     "lo90": -0.1532,
+     "hi90": 0.017
+    }
+   },
+   "train": {
+    "RIDE": {
+     "games": 33,
+     "rows": 264,
+     "mean": 0.0035,
+     "sd_game": 0.2947,
+     "detectable": 0.1283,
+     "lo90": -0.0772,
+     "hi90": 0.0755
+    },
+    "FADE": {
+     "games": 33,
+     "rows": 264,
+     "mean": -0.0862,
+     "sd_game": 0.2732,
+     "detectable": 0.1189,
+     "lo90": -0.1546,
+     "hi90": -0.0097
+    }
+   }
+  },
+  "vert_high|pd_stout": {
+   "all": {
+    "RIDE": {
+     "games": 62,
+     "rows": 485,
+     "mean": -0.0138,
+     "sd_game": 0.2679,
+     "detectable": 0.0851,
+     "lo90": -0.0712,
+     "hi90": 0.0416
+    },
+    "FADE": {
+     "games": 62,
+     "rows": 485,
+     "mean": -0.035,
+     "sd_game": 0.2698,
+     "detectable": 0.0857,
+     "lo90": -0.0908,
+     "hi90": 0.0226
+    }
+   },
+   "heldout": {
+    "RIDE": {
+     "games": 26,
+     "rows": 178,
+     "mean": -0.0054,
+     "sd_game": 0.2449,
+     "detectable": 0.1201,
+     "lo90": -0.0941,
+     "hi90": 0.0725
+    },
+    "FADE": {
+     "games": 26,
+     "rows": 178,
+     "mean": -0.0345,
+     "sd_game": 0.2436,
+     "detectable": 0.1194,
+     "lo90": -0.1115,
+     "hi90": 0.0551
+    }
+   },
+   "train": {
+    "RIDE": {
+     "games": 36,
+     "rows": 307,
+     "mean": -0.0186,
+     "sd_game": 0.2867,
+     "detectable": 0.1195,
+     "lo90": -0.0892,
+     "hi90": 0.0584
+    },
+    "FADE": {
+     "games": 36,
+     "rows": 307,
+     "mean": -0.0354,
+     "sd_game": 0.2906,
+     "detectable": 0.1211,
+     "lo90": -0.1133,
+     "hi90": 0.0364
+    }
+   }
+  },
+  "norec|pd_soft": {
+   "all": {
+    "RIDE": {
+     "games": 16,
+     "rows": 85,
+     "mean": 0.0009,
+     "sd_game": 0.2744,
+     "detectable": 0.1715,
+     "lo90": -0.1415,
+     "hi90": 0.122
+    },
+    "FADE": {
+     "games": 16,
+     "rows": 85,
+     "mean": -0.0535,
+     "sd_game": 0.2947,
+     "detectable": 0.1842,
+     "lo90": -0.1821,
+     "hi90": 0.0911
+    }
+   },
+   "heldout": {
+    "RIDE": {
+     "games": 11,
+     "rows": 52,
+     "mean": -0.1003,
+     "sd_game": 0.3065,
+     "detectable": 0.2311,
+     "lo90": -0.2751,
+     "hi90": 0.0717
+    },
+    "FADE": {
+     "games": 11,
+     "rows": 52,
+     "mean": 0.0641,
+     "sd_game": 0.3055,
+     "detectable": 0.2303,
+     "lo90": -0.1063,
+     "hi90": 0.2367
+    }
+   },
+   "train": {
+    "RIDE": {
+     "games": 5,
+     "rows": 33,
+     "mean": 0.1604,
+     "sd_game": 0.116,
+     "detectable": 0.1297,
+     "lo90": 0.0637,
+     "hi90": 0.2387
+    },
+    "FADE": {
+     "games": 5,
+     "rows": 33,
+     "mean": -0.239,
+     "sd_game": 0.188,
+     "detectable": 0.2102,
+     "lo90": -0.3403,
+     "hi90": -0.1217
+    }
+   }
+  },
+  "norec|pd_mid": {
+   "all": {
+    "RIDE": {
+     "games": 27,
+     "rows": 144,
+     "mean": -0.0916,
+     "sd_game": 0.3742,
+     "detectable": 0.18,
+     "lo90": -0.2188,
+     "hi90": 0.0423
+    },
+    "FADE": {
+     "games": 27,
+     "rows": 144,
+     "mean": 0.0089,
+     "sd_game": 0.403,
+     "detectable": 0.1939,
+     "lo90": -0.1411,
+     "hi90": 0.1516
+    }
+   },
+   "heldout": {
+    "RIDE": {
+     "games": 14,
+     "rows": 74,
+     "mean": -0.1141,
+     "sd_game": 0.4017,
+     "detectable": 0.2684,
+     "lo90": -0.3075,
+     "hi90": 0.0637
+    },
+    "FADE": {
+     "games": 14,
+     "rows": 74,
+     "mean": 0.074,
+     "sd_game": 0.402,
+     "detectable": 0.2686,
+     "lo90": -0.1031,
+     "hi90": 0.2667
+    }
+   },
+   "train": {
+    "RIDE": {
+     "games": 13,
+     "rows": 70,
+     "mean": -0.0679,
+     "sd_game": 0.3539,
+     "detectable": 0.2454,
+     "lo90": -0.2427,
+     "hi90": 0.0962
+    },
+    "FADE": {
+     "games": 13,
+     "rows": 70,
+     "mean": -0.0599,
+     "sd_game": 0.4059,
+     "detectable": 0.2814,
+     "lo90": -0.2803,
+     "hi90": 0.1495
+    }
+   }
+  },
+  "norec|pd_stout": {
+   "all": {
+    "RIDE": {
+     "games": 19,
+     "rows": 104,
+     "mean": -0.0003,
+     "sd_game": 0.2934,
+     "detectable": 0.1683,
+     "lo90": -0.0934,
+     "hi90": 0.096
+    },
+    "FADE": {
+     "games": 19,
+     "rows": 104,
+     "mean": -0.044,
+     "sd_game": 0.2902,
+     "detectable": 0.1664,
+     "lo90": -0.1414,
+     "hi90": 0.0493
+    }
+   },
+   "heldout": {
+    "RIDE": {
+     "games": 8,
+     "rows": 48,
+     "mean": 0.0413,
+     "sd_game": 0.1278,
+     "detectable": 0.1129,
+     "lo90": -0.0697,
+     "hi90": 0.1681
+    },
+    "FADE": {
+     "games": 8,
+     "rows": 48,
+     "mean": -0.0813,
+     "sd_game": 0.1271,
+     "detectable": 0.1124,
+     "lo90": -0.206,
+     "hi90": 0.0306
+    }
+   },
+   "train": {
+    "RIDE": {
+     "games": 11,
+     "rows": 56,
+     "mean": -0.036,
+     "sd_game": 0.3624,
+     "detectable": 0.2732,
+     "lo90": -0.1821,
+     "hi90": 0.1071
+    },
+    "FADE": {
+     "games": 11,
+     "rows": 56,
+     "mean": -0.012,
+     "sd_game": 0.3603,
+     "detectable": 0.2716,
+     "lo90": -0.1573,
+     "hi90": 0.1359
+    }
+   }
+  }
+ },
+ "route_from_train": {
+  "vert_low|pd_soft": "NO_BET",
+  "vert_low|pd_mid": "NO_BET",
+  "vert_low|pd_stout": "NO_BET",
+  "vert_mid|pd_soft": "NO_BET",
+  "vert_mid|pd_mid": "NO_BET",
+  "vert_mid|pd_stout": "NO_BET",
+  "vert_high|pd_soft": "NO_BET",
+  "vert_high|pd_mid": "RIDE",
+  "vert_high|pd_stout": "NO_BET",
+  "norec|pd_soft": "NO_BET",
+  "norec|pd_mid": "NO_BET",
+  "norec|pd_stout": "NO_BET"
+ },
+ "pooled": {
+  "RIDE_all": {
+   "games": 265,
+   "rows": 3891,
+   "mean": -0.0234,
+   "sd_game": 0.188,
+   "detectable": 0.0289,
+   "lo90": -0.0422,
+   "hi90": -0.0045
+  },
+  "FADE_all": {
+   "games": 265,
+   "rows": 3891,
+   "mean": -0.0334,
+   "sd_game": 0.1923,
+   "detectable": 0.0295,
+   "lo90": -0.0534,
+   "hi90": -0.0141
+  },
+  "heldout_routed_per_bet": {
+   "games": 18,
+   "rows": 145,
+   "mean": 0.0265,
+   "sd_game": 0.2237,
+   "detectable": 0.1318,
+   "lo90": -0.0589,
+   "hi90": 0.1118
+  },
+  "heldout_ride_all": {
+   "games": 110,
+   "rows": 1523,
+   "mean": -0.0232,
+   "sd_game": 0.18,
+   "detectable": 0.0429,
+   "lo90": -0.0516,
+   "hi90": 0.0038
+  },
+  "heldout_routed_minus_ride_per_row": {
+   "games": 110,
+   "rows": 1523,
+   "mean": 0.0257,
+   "sd_game": 0.1812,
+   "detectable": 0.0432,
+   "lo90": -0.0022,
+   "hi90": 0.0546
+  },
+  "heldout_rows_no_bet": 1378,
+  "heldout_rows": 1523,
+  "gate_clears": false
+ }
+}

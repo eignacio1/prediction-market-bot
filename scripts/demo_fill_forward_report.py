@@ -32,6 +32,7 @@ sys.path.insert(0, str(REPO / "src"))
 from prediction_market_bot.atomic_io import atomic_write_text  # noqa: E402  GG-754
 from prediction_market_bot.c5_execution.demo_fill_policy import is_venue_transient  # noqa: E402  GG-841
 from prediction_market_bot.timeparse import parse_ts  # noqa: E402  GG-1934 (box is Python 3.9)
+from prediction_market_bot.c5_execution.placement.join import TAKER  # noqa: E402  W152.4 (GG-2064): the earned-leaf taker's placement tag
 from prediction_market_bot import io_jsonl  # noqa: E402  B-103: logs may be stored plain or .gz
 
 JUDGED_N = 550
@@ -625,10 +626,11 @@ def arm_orders_report(rows: list[dict], fills_for: Optional[Callable[[str, str],
         post = ts >= epoch
         if not post and r.get("side") != "yes":
             continue  # pre-epoch NO side: mirror-priced, not evidence
-        key = f"{r.get('arm')}|{'post_epoch_all_sides' if post else 'pre_epoch_yes_only'}"
+        tk = r.get("placement") == TAKER  # W152.4 (GG-2064): an earned-leaf taker order is its own row, never pooled into the arm's
+        key = f"{r.get('arm')}|{TAKER + '|' if tk else ''}{'post_epoch_all_sides' if post else 'pre_epoch_yes_only'}"  # resting E1 / E2 / E3
         c = out.setdefault(key, {"arm": r.get("arm"), "epoch": "post_epoch_all_sides" if post else "pre_epoch_yes_only",
                                  "orders": 0, "fills": 0, "pnl": [], "won": [], "nf_won": [], "markout": [],
-                                 "assignment": Counter()})
+                                 "assignment": Counter(), "placement": TAKER if tk else None})
         c["orders"] += 1
         c["assignment"][r.get("adr0072_assignment")] += 1
         f = fills_for(r["order_id"], r.get("ticker")) if fills_for else None
@@ -651,6 +653,8 @@ def arm_orders_report(rows: list[dict], fills_for: Optional[Callable[[str, str],
                   "win_rate_fills": mean(c["won"]), "win_rate_nonfills_counterfactual": mean(c["nf_won"]),
                   "n_nonfills_resolved": len(c["nf_won"]), "markout_30m_mean": mean(c["markout"]),
                   "n_markout": len(c["markout"]), "assignment_it_would_have_had": dict(c["assignment"])}
+        if c["placement"]:
+            res[k]["placement"] = c["placement"]
     skips = Counter((r.get("arm"), r.get("reason")) for r in rows if r.get("event") == "arm_skip" and _ts(r) >= epoch)
     would = Counter(r.get("arm") for r in rows if r.get("event") == "arm_would_order" and _ts(r) >= epoch)
     return {"by_arm": res, "dry_run_would_orders_by_arm": dict(would),

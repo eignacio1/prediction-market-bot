@@ -1,0 +1,4497 @@
+{
+ "generated": "2026-12-09T03:54:57Z",
+ "sources": [
+  "src/prediction_market_bot/c5_execution/market_type_registry.py",
+  "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
+  "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+  "deploy/demo_fill.env",
+  "PM_* keys discovered in src/ and scripts/"
+ ],
+ "pm_keys_found": 43,
+ "unclassified_pm_keys": [],
+ "excluded_keys": {
+  "PM_CANDIDATE_ARMS": "default-ON kill switch (shadow_route.py: on unless 'off')",
+  "PM_LEAF_MAP_VERSION": "version selector (v1 default)",
+  "PM_NBA_BOX_SOURCE": "data-source selector (espn / apisports), not on/off; set to apisports 12-04",
+  "PM_NFL_INPLAY": "gates the NFL in-play cron; that cron's cells are counted as cell_runner and its install as box_install",
+  "PM_NFL_INPLAY_ARITH_SOURCE": "source selector for the ARITH cells (W149.4)",
+  "PM_NFL_INPLAY_SOURCE": "source selector (espn / apisports)",
+  "PM_NFL_INPLAY_TIMER": "clock-direction selector (remaining / elapsed)",
+  "PM_NFL_MATCHUP_BOOK_V3_DIR": "path selector",
+  "PM_NHL_DEPTH": "default-ON kill switch (nhl_depth.py: on unless 'off')",
+  "PM_NHL_INPLAY": "gates the NHL in-play cron; that cron's cells are counted as cell_runner and its install as box_install",
+  "PM_PLACEMENT_T_SWITCH": "timestamp parameter (H-EXEC-4 Look 3 cut), not a switch",
+  "PM_PRICE_ARCHIVE_DIR": "path selector",
+  "PM_PROPS_C2": "default-ON kill switch (run_nba_engine_props_shadow.py)",
+  "PM_PROPS_PAM5": "default-ON kill switch (run_nba_engine_props_shadow.py)",
+  "PM_PROPS_SHRUNK": "default-ON kill switch (run_nba_engine_props_shadow.py)",
+  "PM_SHADOW_DIR": "path selector (where the shadow ledgers live)"
+ },
+ "items": [
+  {
+   "id": "install:cron|* * * * *|scripts/demo_cancel_sweeper.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "* * * * *",
+   "built_on": "2026-10-11",
+   "source": "deploy/cron_demo_fill.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/demo_cancel_sweeper.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|* * * * *|scripts/mem_sample.py",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "* * * * *",
+   "built_on": "2026-11-30",
+   "source": "deploy/cron.mem_sample",
+   "evidence": {
+    "type": "log",
+    "path": "logs/mem_sample.log",
+    "max_age_h": "1"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|*/2 17-23,0-6 * * *|scripts/nhl_inplay_shadow.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "*/2 17-23,0-6 * * *",
+   "built_on": "2026-11-25",
+   "source": "deploy/cron.nhl_inplay",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nhl_inplay.log",
+    "max_age_h": "30"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|*/2 17-23,0-6 * * *|scripts/run_nfl_inplay_shadow.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "*/2 17-23,0-6 * * *",
+   "built_on": "2026-11-25",
+   "source": "deploy/cron.nfl_inplay",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nfl_inplay.log",
+    "max_age_h": "30"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|*/20 0-5 * * *|scripts/archive_market_prices.py --depth-sample-per-family 2 --out exp_output/PRICE_ARCHIVE --series KXMLBGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "*/20 0-5 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": "18"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|*/20 22-23 * * *|scripts/archive_market_prices.py --depth-sample-per-family 2 --out exp_output/PRICE_ARCHIVE --series KXMLBGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "*/20 22-23 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": "18"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|0 10 * * 2|scripts/run_evidence_weekly.py",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "0 10 * * 2",
+   "built_on": "2026-11-20",
+   "source": "deploy/cron.evidence_weekly",
+   "evidence": {
+    "type": "log",
+    "path": "logs/evidence_weekly.log",
+    "max_age_h": "200"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|0 11 * * *|src/prediction_market_bot/run_mlb_paper_trade.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "0 11 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/paper_mlb_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|0 14 * * *|scripts/run_nhl_shadow_staked.py --band T1 --run-id T1-$(date",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "0 14 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nhl_shadow_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|0 14 * * 1|deploy/check_model_freshness.py",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "0 14 * * 1",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/model_freshness.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|0 17 * * *|deploy/healthcheck.sh",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "0 17 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/health.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|0 18 * * *|src/prediction_market_bot/run_paper_trade.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "0 18 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/paper_early_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|0 23 * * *|src/prediction_market_bot/run_t4_live.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "0 23 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/t4_live_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|0 6 * * *|src/prediction_market_bot/run_resolve.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "0 6 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/resolve_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|0 9 * * *|scripts/nhl_backfill.py --refresh-schedule --seasons 2026",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "0 9 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nhl_shadow_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|1,11,21,31,41,51 * * * *|scripts/run_nba_pregame_shadow.py --bands T3",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "1,11,21,31,41,51 * * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_pregame_shadow_t3.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|1,16,31,46 0-3 * * *|src/prediction_market_bot/run_t3_pretip.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "1,16,31,46 0-3 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/t3_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|1,16,31,46 20-23 * * *|src/prediction_market_bot/run_t3_pretip.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "1,16,31,46 20-23 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/t3_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|1-56/5 * * * *|scripts/archive_dense_capture.py --mode prints",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "1-56/5 * * * *",
+   "built_on": "2026-11-23",
+   "source": "deploy/cron.archive_dense",
+   "evidence": {
+    "type": "log",
+    "path": "logs/archive_dense.log",
+    "max_age_h": "2"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task archive_dense_install approved by name (from deploy/cron.archive_dense)"
+  },
+  {
+   "id": "install:cron|10 * * * *|scripts/run_pregame_shadow.py --bands T2",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "10 * * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/pregame_shadow_t2.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|10 14 * * 1|scripts/run_mlb_calib_monitor.py",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "10 14 * * 1",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/mlb_calib_monitor.log",
+    "max_age_h": "200"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|10 14,17,20,23 * 3-10 *|scripts/mlb_board_daily.py",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "10 14,17,20,23 * 3-10 *",
+   "built_on": "2026-11-25",
+   "source": "deploy/cron.mlb_board",
+   "evidence": {
+    "type": "log",
+    "path": "logs/mlb_board.log",
+    "max_age_h": "7"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task mlb_board_install approved by name (from deploy/cron.mlb_board)"
+  },
+  {
+   "id": "install:cron|11 */6 * * *|scripts/run_nba_pregame_shadow.py --bands T1",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "11 */6 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_pregame_shadow_t1.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|11,31,51 0-5 * * *|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNHLGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "11,31,51 0-5 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|11,31,51 17-23 * * *|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNHLGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "11,31,51 17-23 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|12 * * * *|scripts/run_mlb_pregame_shadow.py --bands T2",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "12 * * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/mlb_pregame_shadow_t2.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|14 */6 * * *|scripts/run_nfl_qb_challenger_shadow.py --bands T1",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "14 */6 * * *",
+   "built_on": "2026-10-03",
+   "source": "deploy/cron_exp037_pregame_shadow.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nfl_qb_challenger_t1.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|14,24,44,54 * * * *|scripts/run_nba_player_points_shadow.py --bands T3",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "14,24,44,54 * * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_player_points_shadow_t3.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|14,44 0-5,17-23 * * *|scripts/archive_market_prices.py --out exp_output/PRICE_ARCHIVE --series KXNBAPTS",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "14,44 0-5,17-23 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|15 * * * *|scripts/nhl_shadow_settle.py",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "15 * * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nhl_shadow_cron.log",
+    "max_age_h": "30"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|16 * * * *|scripts/run_nba_pregame_shadow.py --bands T2",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "16 * * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_pregame_shadow_t2.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|17 14 * * *|scripts/run_disk_retention.py",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "17 14 * * *",
+   "built_on": "2026-11-17",
+   "source": "deploy/cron.disk_retention",
+   "evidence": {
+    "type": "log",
+    "path": "logs/disk_retention.log",
+    "max_age_h": "30"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|17 18 * * *|scripts/combo_rfq_demo.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "17 18 * * *",
+   "built_on": "2026-11-24",
+   "source": "deploy/cron.nba_combo_shadow",
+   "evidence": {
+    "type": "log",
+    "path": "logs/combo_rfq_demo.log",
+    "max_age_h": "30"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|17 9 * * *|scripts/data_offload.py --scope",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "17 9 * * *",
+   "built_on": "2026-11-24",
+   "source": "deploy/cron.data_offload",
+   "evidence": {
+    "type": "log",
+    "path": "logs/data_offload.log",
+    "max_age_h": "30"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task data_offload_install approved by name (from deploy/cron.data_offload)"
+  },
+  {
+   "id": "install:cron|17,47 0-5,17-23 * * *|scripts/archive_market_prices.py --out exp_output/PRICE_ARCHIVE --series KXNHLGOAL",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "17,47 0-5,17-23 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|18 11 * * 0|scripts/nba_player_box_backfill.py --seasons 2026",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "18 11 * * 0",
+   "built_on": "2026-10-13",
+   "source": "deploy/cron.nba_players_2026_refresh",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_players_2026_refresh.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|18 12-16 * * *|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNBAGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "18 12-16 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|2,12,22,32,42,52 16-23,0-4 * * *|--no-refresh --no-refresh --raw exp_output/NBA_EVENTS/raw --raw exp_output/NBA_EVENTS/raw",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "2,12,22,32,42,52 16-23,0-4 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "exp_output/NBA_ENGINE_LIVE/rows.jsonl",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|2,17,32,47 0-3 * * *|src/prediction_market_bot/run_t3_mlb_pretip.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "2,17,32,47 0-3 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/t3_mlb_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|2,17,32,47 20-23 * * *|src/prediction_market_bot/run_t3_mlb_pretip.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "2,17,32,47 20-23 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/t3_mlb_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|2,22,42 * * * *|scripts/passyds_prekickoff_snapshot.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "2,22,42 * * * *",
+   "built_on": "2026-10-19",
+   "source": "deploy/cron.passyds_prekickoff",
+   "evidence": {
+    "type": "log",
+    "path": "logs/passyds_prekickoff_cron.log",
+    "max_age_h": "1"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|2,22,42 6-16 * * *|scripts/archive_dense_capture.py --mode props",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "2,22,42 6-16 * * *",
+   "built_on": "2026-11-23",
+   "source": "deploy/cron.archive_dense",
+   "evidence": {
+    "type": "log",
+    "path": "logs/archive_dense.log",
+    "max_age_h": "2"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task archive_dense_install approved by name (from deploy/cron.archive_dense)"
+  },
+  {
+   "id": "install:cron|20 14 * * 1|scripts/run_band_monitor.py --portfolio logs/paper_portfolio_mlb_t4.json",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "20 14 * * 1",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/band_monitor_cron.log",
+    "max_age_h": "200"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|21 12-16 * * *|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNHLGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "21 12-16 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|21 4,10,16,22 * * *|scripts/run_nba_player_points_shadow.py --bands T1",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "21 4,10,16,22 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_player_points_shadow_t1.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|22,52 * * * *|scripts/nfl_injury_snapshot.py",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "22,52 * * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nfl_injury_snapshot_cron.log",
+    "max_age_h": "2"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|23 */2 * * 0,1,4,6|scripts/nfl_combo_shadow.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "23 */2 * * 0,1,4,6",
+   "built_on": "2026-11-28",
+   "source": "deploy/cron.nfl_combo_shadow",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nfl_combo_shadow.log",
+    "max_age_h": "30"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task nfl_combo_shadow_install approved by name (from deploy/cron.nfl_combo_shadow)"
+  },
+  {
+   "id": "install:cron|23 10 * * *|scripts/run_nba_pregame_shadow_settle.py",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "23 10 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_pregame_shadow_settle.log",
+    "max_age_h": "30"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|23,53 0-3,17-23 * * *|scripts/archive_market_prices.py --out exp_output/PRICE_ARCHIVE --series KXNFLPASSYDS",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "23,53 0-3,17-23 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|25 1 * * *|src/prediction_market_bot/run_pregame.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "25 1 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/pregame_late_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|25 11 * * *|scripts/demo_fill_forward_report.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "25 11 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/demo_fill_forward_report.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|25 17 * * *|scripts/run_t140_check.py",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "25 17 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/t140_cache_check.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|27 * * * *|scripts/run_nba_player_points_shadow.py --bands T2",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "27 * * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_player_points_shadow_t2.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|29 13 * * *|scripts/run_nhl_event_store_refresh.py",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "29 13 * * *",
+   "built_on": "2026-11-17",
+   "source": "deploy/cron.nhl_event_store",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nhl_event_store_refresh.log",
+    "max_age_h": "30"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task nhl_event_store_install approved by name (from deploy/cron.nhl_event_store)"
+  },
+  {
+   "id": "install:cron|3,13,23,33,43,53 * * * *|scripts/run_mlb_pregame_shadow.py --bands T3",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "3,13,23,33,43,53 * * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/mlb_pregame_shadow_t3.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|3,13,23,33,43,53 16-23,0-4 * * *|--no-refresh --raw exp_output/NBA_EVENTS/raw",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "3,13,23,33,43,53 16-23,0-4 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "exp_output/NBA_ENGINE_LIVE_V3/rows.jsonl",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|3,18,33,48 * * * *|scripts/nba_lineup_window_capture.py",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "3,18,33,48 * * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_lineup_window_cron.log",
+    "max_age_h": "2"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|3-58/5 * * * *|scripts/archive_dense_capture.py --mode games",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "3-58/5 * * * *",
+   "built_on": "2026-11-23",
+   "source": "deploy/cron.archive_dense",
+   "evidence": {
+    "type": "log",
+    "path": "logs/archive_dense.log",
+    "max_age_h": "2"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task archive_dense_install approved by name (from deploy/cron.archive_dense)"
+  },
+  {
+   "id": "install:cron|3-58/5 * * * *|scripts/ops/vps_deploy.sh",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "3-58/5 * * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "/opt/prediction-market-bot/logs/vps_deploy_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|3-58/5 0-5,17-23 * * *|scripts/run_ride_board.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "3-58/5 0-5,17-23 * * *",
+   "built_on": "2026-11-05",
+   "source": "deploy/cron.ride_board",
+   "evidence": {
+    "type": "log",
+    "path": "logs/ride_board_cron.log",
+    "max_age_h": "14"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|30 1 * * *|src/prediction_market_bot/run_paper_trade.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "30 1 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/paper_late_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|30 19 * * *|src/prediction_market_bot/run_t2_mlb_sameday.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "30 19 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/t2_mlb_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|30 6 * * *|src/prediction_market_bot/run_resolve_mlb.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "30 6 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/resolve_mlb_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|30 8 * * *|src/prediction_market_bot/run_schedule_validator_mlb.py",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "30 8 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/schedule_validator_mlb.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|30 9 * * *|scripts/run_pregame_shadow_settle.py --refresh",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "30 9 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/pregame_shadow_settle.log",
+    "max_age_h": "30"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|33 12 * * *|cmd:10bda36275",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "33 12 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "exp_output/NBA_EVENTS/current/team_game_2027.parquet",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|35 10 * * *|scripts/run_nba_player_points_shadow_settle.py",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "35 10 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_player_points_shadow_settle.log",
+    "max_age_h": "30"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|37 5,22 * * *|scripts/build_picks_sheet.py",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "37 5,22 * * *",
+   "built_on": "2026-10-30",
+   "source": "deploy/cron.picks_sheet",
+   "evidence": {
+    "type": "log",
+    "path": "logs/picks_sheet_cron.log",
+    "max_age_h": "18"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|39 * * * *|scripts/run_nba_engine_props_shadow.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "39 * * * *",
+   "built_on": "2026-11-10",
+   "source": "deploy/cron.nba_engine_props_shadow",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_engine_props_shadow.log",
+    "max_age_h": "3"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|4 10 * * *|scripts/nba_player_box_backfill.py --seasons 2027",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "4 10 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_player_points_backfill.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|4,34 0-1 * * *|scripts/run_nhl_shadow_staked.py --band T2 --run-id T2-$(date",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "4,34 0-1 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nhl_shadow_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|4,34 15-23 * * *|scripts/run_nhl_shadow_staked.py --band T2 --run-id T2-$(date",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "4,34 15-23 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nhl_shadow_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|40 12 * * *|scripts/nba_cell_autoflip.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "40 12 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_autoflip.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|41 * * * *|scripts/nba_combo_shadow.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "41 * * * *",
+   "built_on": "2026-11-24",
+   "source": "deploy/cron.nba_combo_shadow",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_combo_shadow.log",
+    "max_age_h": "3"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|41 11 * * *|scripts/run_pregame_shadow_settle.py --sport mlb",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "41 11 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/mlb_pregame_shadow_settle.log",
+    "max_age_h": "30"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|41 21 * * 2,3|scripts/source_capture_nfl.py",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "41 21 * * 2,3",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/source_capture_cron.log",
+    "max_age_h": "200"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|44 9 * * *|scripts/run_pregame_shadow_settle.py --ledger-dir exp_output/PREGAME_SHADOW_NFLQB --prefix NFLQB",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "44 9 * * *",
+   "built_on": "2026-10-03",
+   "source": "deploy/cron_exp037_pregame_shadow.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nfl_qb_challenger_settle.log",
+    "max_age_h": "30"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|45 18 * * *|src/prediction_market_bot/run_mlb_pregame.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "45 18 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/pregame_mlb_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|46 15 * * *|cmd:10bda36275",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "46 15 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "exp_output/NBA_EVENTS/current/team_game_2027.parquet",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|47 * * * *|scripts/run_props_arm_orders.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "47 * * * *",
+   "built_on": "2026-11-25",
+   "source": "deploy/cron.props_arm_orders",
+   "evidence": {
+    "type": "log",
+    "path": "logs/props_arm_orders.log",
+    "max_age_h": "3"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|47 9 * * *|scripts/nba_backfill.py --seasons 2026",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "47 9 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nba_shadow_backfill.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|49 13 * * *|scripts/calibration_engine.py",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "49 13 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/calibration_engine_cron.log",
+    "max_age_h": "30"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|5 */6 * * *|scripts/run_pregame_shadow.py --bands T1 --refresh",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "5 */6 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/pregame_shadow_t1.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|5,25,45 0-3 * * 1|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNFLGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "5,25,45 0-3 * * 1",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|5,25,45 0-3 * * 2|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNFLGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "5,25,45 0-3 * * 2",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|5,25,45 0-3 * * 4|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNFLGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "5,25,45 0-3 * * 4",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|5,25,45 0-3 * * 5|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNFLGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "5,25,45 0-3 * * 5",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|5,25,45 17-23 * * 0|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNFLGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "5,25,45 17-23 * * 0",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|5,25,45 17-23 * * 3|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNFLGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "5,25,45 17-23 * * 3",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|5,25,45 17-23 * * 6|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNFLGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "5,25,45 17-23 * * 6",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|51 * * * *|scripts/thin_market_depth_capture.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "51 * * * *",
+   "built_on": "2026-10-16",
+   "source": "deploy/cron.thin_capture",
+   "evidence": {
+    "type": "log",
+    "path": "logs/thin_capture_cron.log",
+    "max_age_h": "2"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|55 17 * * *|src/prediction_market_bot/run_pregame.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "55 17 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/pregame_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|55 21,22,23 * * *|scripts/news_burst_capture.py --interval 20 --minutes 30",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "55 21,22,23 * * *",
+   "built_on": "2026-11-09",
+   "source": "deploy/cron.news_burst",
+   "evidence": {
+    "type": "log",
+    "path": "logs/news_burst_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task news_burst_capture_install approved by name (from deploy/cron.news_burst)"
+  },
+  {
+   "id": "install:cron|6,16,26,36,46,56 0-2 * * *|scripts/run_nhl_shadow_staked.py --band T3 --run-id T3-$(date",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "6,16,26,36,46,56 0-2 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nhl_shadow_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|6,16,26,36,46,56 17-23 * * *|scripts/run_nhl_shadow_staked.py --band T3 --run-id T3-$(date",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "6,16,26,36,46,56 17-23 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nhl_shadow_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|7 */6 * * *|scripts/run_mlb_pregame_shadow.py --bands T1",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "7 */6 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/mlb_pregame_shadow_t1.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|7 */6 * * *|scripts/run_mlb_pregame_shadow.py --bands T1 --refresh",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "7 */6 * * *",
+   "built_on": "2026-10-03",
+   "source": "deploy/cron_exp037_pregame_shadow.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/mlb_pregame_shadow_t1.log",
+    "max_age_h": null
+   },
+   "cfg": "off",
+   "gate": "switch",
+   "text": "MLB game-market pre-game shadow arm: evaluates and logs forecasts for its band, no orders (T1)."
+  },
+  {
+   "id": "install:cron|7,17,27,37,47,57 16-23,0-4 * * *|--raw exp_output/NBA_EVENTS/raw",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "7,17,27,37,47,57 16-23,0-4 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "exp_output/NBA_ENGINE_LIVE/attempts.jsonl",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|8,18,28,38,48,58 * * * *|scripts/run_pregame_shadow.py --bands T3",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "8,18,28,38,48,58 * * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/pregame_shadow_t3.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|8,28,48 0-5 * * *|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNBAGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "8,28,48 0-5 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:cron|8,28,48 17-23 * * *|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNBAGAME",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "8,28,48 17-23 * * *",
+   "built_on": "2026-05-28",
+   "source": "deploy/cron.conf",
+   "evidence": {
+    "type": "log",
+    "path": "logs/price_archive_cron.log",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:systemd|pmbot-web-dashboard.service",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "",
+   "built_on": "2026-06-30",
+   "source": "scripts/pmbot-web-dashboard.service",
+   "evidence": null,
+   "cfg": "on"
+  },
+  {
+   "id": "install:systemd|t4-mlb.service",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "",
+   "built_on": "2026-06-27",
+   "source": "deploy/t4-mlb.service",
+   "evidence": null,
+   "cfg": "on"
+  },
+  {
+   "id": "install:systemd|t4-mlb.timer",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "",
+   "built_on": "2026-06-27",
+   "source": "deploy/t4-mlb.timer",
+   "evidence": null,
+   "cfg": "off",
+   "gate": "switch",
+   "text": "Timer unit for t4-mlb; enabled but dead since 2026-07-04, the service runs persistently instead."
+  },
+  {
+   "id": "install:workflow|box_tasks.yml",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "",
+   "built_on": "2026-10-16",
+   "source": ".github/workflows/box_tasks.yml",
+   "evidence": {
+    "type": "log",
+    "path": "04_EXECUTION/BOX_TASKS/results/",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:workflow|deploy.yml",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "",
+   "built_on": "2026-06-12",
+   "source": ".github/workflows/deploy.yml",
+   "evidence": null,
+   "cfg": "on"
+  },
+  {
+   "id": "install:workflow|docs_guard.yml",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "",
+   "built_on": "2026-11-17",
+   "source": ".github/workflows/docs_guard.yml",
+   "evidence": null,
+   "cfg": "on"
+  },
+  {
+   "id": "install:workflow|mlb_features_sync.yml",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "",
+   "built_on": "2026-10-06",
+   "source": ".github/workflows/mlb_features_sync.yml",
+   "evidence": null,
+   "cfg": "on"
+  },
+  {
+   "id": "install:workflow|mlb_games_cache_sync.yml",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "",
+   "built_on": "2026-10-05",
+   "source": ".github/workflows/mlb_games_cache_sync.yml",
+   "evidence": null,
+   "cfg": "on"
+  },
+  {
+   "id": "install:workflow|nba_ir_relay.yml",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "1-59/15 14-23,0-4 UTC",
+   "built_on": "2026-10-21",
+   "source": ".github/workflows/nba_ir_relay.yml",
+   "evidence": null,
+   "cfg": "on"
+  },
+  {
+   "id": "install:workflow|nfl_event_store.yml",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "43 9 * * 2",
+   "built_on": "2026-10-14",
+   "source": ".github/workflows/nfl_event_store.yml",
+   "evidence": {
+    "type": "log",
+    "path": "02_ARCHITECTURE_DESIGN/NFL_ENGINE/event_store_manifest.json",
+    "max_age_h": null
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:workflow|nhl_goalie_probe.yml",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "",
+   "built_on": "2026-10-06",
+   "source": ".github/workflows/nhl_goalie_probe.yml",
+   "evidence": null,
+   "cfg": "off",
+   "gate": "switch",
+   "text": "Read-only probe every 10 minutes in the NHL evening window timing when api-web.nhle.com first shows a confirmed starting goalie (EXP-036 T3); appends to the dat"
+  },
+  {
+   "id": "install:workflow|post_game_resolve.yml",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "",
+   "built_on": "2026-06-09",
+   "source": ".github/workflows/post_game_resolve.yml",
+   "evidence": null,
+   "cfg": "off",
+   "gate": "switch",
+   "text": "Post-game resolve job; schedule paused since 2026-07-29 (T-399), manual dispatch only."
+  },
+  {
+   "id": "install:workflow|tests.yml",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "PLUMBING",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "",
+   "built_on": "2026-07-11",
+   "source": ".github/workflows/tests.yml",
+   "evidence": null,
+   "cfg": "on"
+  },
+  {
+   "id": "cell:MLB_GAME_TOTAL/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_GAME_TOTAL",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_GAME_TOTAL/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_GAME_TOTAL",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_GAME_TOTAL/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_GAME_TOTAL",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_MONEYLINE/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_MONEYLINE",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_MONEYLINE/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_MONEYLINE",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_MONEYLINE/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_MONEYLINE",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_PLAYER_PROP_HITS/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_PLAYER_PROP_HITS",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_PLAYER_PROP_HITS/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_PLAYER_PROP_HITS",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_PLAYER_PROP_HITS/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_PLAYER_PROP_HITS",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_PLAYER_PROP_HITS/T4M-ARITH",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "blocked",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_PLAYER_PROP_HITS",
+    "band": "T4M-ARITH"
+   },
+   "built_on": null,
+   "cfg": "off",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py",
+   "gate": "defect",
+   "text": null
+  },
+  {
+   "id": "cell:MLB_PLAYER_PROP_HITS/T4M-FLOW",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "blocked",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_PLAYER_PROP_HITS",
+    "band": "T4M-FLOW"
+   },
+   "built_on": null,
+   "cfg": "off",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py",
+   "gate": "defect",
+   "text": null
+  },
+  {
+   "id": "cell:MLB_PLAYER_PROP_HITS/T4M-PROJ",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "active",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_PLAYER_PROP_HITS",
+    "band": "T4M-PROJ"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_RUN_LINE/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_RUN_LINE",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_RUN_LINE/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_RUN_LINE",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_RUN_LINE/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_RUN_LINE",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_TEAM_TOTAL/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_TEAM_TOTAL",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_TEAM_TOTAL/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_TEAM_TOTAL",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:MLB_TEAM_TOTAL/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "MLB",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "MLB_TEAM_TOTAL",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_GAME_TOTAL/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_GAME_TOTAL",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_GAME_TOTAL/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_GAME_TOTAL",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_GAME_TOTAL/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_GAME_TOTAL",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_MONEYLINE/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_MONEYLINE",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_MONEYLINE/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_MONEYLINE",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_MONEYLINE/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_MONEYLINE",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_PLAYER_ASSISTS/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_ASSISTS",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_PLAYER_ASSISTS/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_ASSISTS",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_PLAYER_ASSISTS/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_ASSISTS",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_PLAYER_POINTS/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_POINTS",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_PLAYER_POINTS/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_POINTS",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_PLAYER_POINTS/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_POINTS",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_PLAYER_POINTS/T4",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "dark",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_POINTS",
+    "band": "T4"
+   },
+   "built_on": null,
+   "cfg": "off",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py",
+   "gate": "approval",
+   "text": null
+  },
+  {
+   "id": "cell:NBA_PLAYER_REBOUNDS/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_REBOUNDS",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_PLAYER_REBOUNDS/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_REBOUNDS",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_PLAYER_REBOUNDS/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_REBOUNDS",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_PLAYER_THREES/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_THREES",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_PLAYER_THREES/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_THREES",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_PLAYER_THREES/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_PLAYER_THREES",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_SAME_GAME_COMBO/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_SAME_GAME_COMBO",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_SPREAD/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_SPREAD",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_SPREAD/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_SPREAD",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_SPREAD/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_SPREAD",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_TEAM_TOTAL/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_TEAM_TOTAL",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_TEAM_TOTAL/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_TEAM_TOTAL",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NBA_TEAM_TOTAL/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NBA",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NBA_TEAM_TOTAL",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_GAME_TOTAL/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_GAME_TOTAL",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_GAME_TOTAL/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_GAME_TOTAL",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_GAME_TOTAL/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_GAME_TOTAL",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_GAME_TOTAL/T4NFL-ARITH",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_GAME_TOTAL",
+    "band": "T4NFL-ARITH"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_GAME_TOTAL/T4NFL-FLOW",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_GAME_TOTAL",
+    "band": "T4NFL-FLOW"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_MONEYLINE/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_MONEYLINE",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_MONEYLINE/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_MONEYLINE",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_MONEYLINE/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_MONEYLINE",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_MONEYLINE/T4NFL-ARITH",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_MONEYLINE",
+    "band": "T4NFL-ARITH"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_MONEYLINE/T4NFL-FLOW",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_MONEYLINE",
+    "band": "T4NFL-FLOW"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_PLAYER_PASS_YDS/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_PLAYER_PASS_YDS",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_SPREAD/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_SPREAD",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_SPREAD/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_SPREAD",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_SPREAD/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_SPREAD",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_SPREAD/T4NFL-ARITH",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_SPREAD",
+    "band": "T4NFL-ARITH"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_SPREAD/T4NFL-FLOW",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_SPREAD",
+    "band": "T4NFL-FLOW"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_TEAM_TOTAL/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_TEAM_TOTAL",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_TEAM_TOTAL/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_TEAM_TOTAL",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_TEAM_TOTAL/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_TEAM_TOTAL",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_TEAM_TOTAL/T4NFL-ARITH",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_TEAM_TOTAL",
+    "band": "T4NFL-ARITH"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NFL_TEAM_TOTAL/T4NFL-FLOW",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NFL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NFL_TEAM_TOTAL",
+    "band": "T4NFL-FLOW"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_GAME_TOTAL/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_GAME_TOTAL",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_GAME_TOTAL/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_GAME_TOTAL",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_GAME_TOTAL/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_GAME_TOTAL",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_GAME_TOTAL/T4NHL-ARITH",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_GAME_TOTAL",
+    "band": "T4NHL-ARITH"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_GAME_TOTAL/T5",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_GAME_TOTAL",
+    "band": "T5"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_MONEYLINE/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_MONEYLINE",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_MONEYLINE/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_MONEYLINE",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_MONEYLINE/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_MONEYLINE",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_MONEYLINE/T4NHL-ARITH",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_MONEYLINE",
+    "band": "T4NHL-ARITH"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_MONEYLINE/T5",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_MONEYLINE",
+    "band": "T5"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_PUCK_LINE/T1",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_PUCK_LINE",
+    "band": "T1"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_PUCK_LINE/T2",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_PUCK_LINE",
+    "band": "T2"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_PUCK_LINE/T3",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_PUCK_LINE",
+    "band": "T3"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_PUCK_LINE/T4NHL-ARITH",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_PUCK_LINE",
+    "band": "T4NHL-ARITH"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "cell:NHL_PUCK_LINE/T5",
+   "kind": "cell_runner",
+   "phase": "incident",
+   "sport": "NHL",
+   "registry_status": "shadow",
+   "evidence": {
+    "type": "b1h",
+    "market_type": "NHL_PUCK_LINE",
+    "band": "T5"
+   },
+   "built_on": null,
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
+  },
+  {
+   "id": "asset:mlb_engine",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "MLB",
+   "built_on": "2026-11-01",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "shadow",
+   "consumers": 2
+  },
+  {
+   "id": "asset:nba_engine_filters",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-20",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "live",
+   "consumers": 2
+  },
+  {
+   "id": "asset:nba_engine_v1",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-01",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "live",
+   "consumers": 1
+  },
+  {
+   "id": "asset:nba_engine_v2",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-01",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "live",
+   "consumers": 3
+  },
+  {
+   "id": "asset:nba_engine_v3",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-01",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "live",
+   "consumers": 3
+  },
+  {
+   "id": "asset:nba_engine_v4",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-01",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "live",
+   "consumers": 1
+  },
+  {
+   "id": "asset:nfl_engine",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-20",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "live",
+   "consumers": 3
+  },
+  {
+   "id": "asset:nhl_engine",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NHL",
+   "built_on": "2026-11-20",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "live",
+   "consumers": 2
+  },
+  {
+   "id": "asset:pam_nba_mass_tier",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-01",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "static",
+   "consumers": 0
+  },
+  {
+   "id": "asset:pam_nba_pit_archetypes",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-12-07",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "shadow",
+   "consumers": 4
+  },
+  {
+   "id": "asset:pam_nfl_pit_archetypes",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-28",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "shadow",
+   "consumers": 2
+  },
+  {
+   "id": "asset:pam_nfl_wr_mass_tier",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-12-05",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "shadow",
+   "consumers": 1
+  },
+  {
+   "id": "asset:pam_nhl_pit_archetypes",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NHL",
+   "built_on": "2026-12-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "shadow",
+   "consumers": 1
+  },
+  {
+   "id": "switch:PM_COMBO_SHADOW",
+   "kind": "engine_model",
+   "phase": "incident",
+   "sport": "NBA",
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/COMBO_SHADOW",
+    "glob": "NBA_SAME_GAME_COMBO.jsonl",
+    "sport": "NBA"
+   },
+   "built_on": "2026-11-24",
+   "cfg": "on",
+   "source": "scripts/nba_combo_shadow.py",
+   "config_line": "PM_COMBO_SHADOW=on",
+   "gate_when_off": {
+    "class": "approval",
+    "text": "NBA same-game combo shadow: OFF unless the cron line sets it; install named nba_combo_shadow_install"
+   }
+  },
+  {
+   "id": "switch:PM_NBA_V4",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/NBA_ENGINE_LIVE_V4",
+    "glob": "*.jsonl",
+    "sport": "NBA"
+   },
+   "built_on": "2026-10-30",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/nba_engine/live_v3.py",
+   "config_line": "PM_NBA_V4 unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "memory",
+   "text": "NBA engine v4 (EXP-NBAMATCHUP-001): OFF waiting on box memory (engine_v4_pam.py)"
+  },
+  {
+   "id": "switch:PM_NBA_V4_PAM",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "evidence": null,
+   "built_on": "2026-12-07",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/nba_engine/engine_v4_pam.py",
+   "config_line": "PM_NBA_V4_PAM unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "memory",
+   "text": "W151.5: BUILT OFF; PAM rotation archetypes inside the v4 game means (engine_v4_pam.py)"
+  },
+  {
+   "id": "switch:PM_NFL_COMBO_SHADOW",
+   "kind": "engine_model",
+   "phase": "incident",
+   "sport": "NFL",
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/COMBO_SHADOW",
+    "glob": "NFL_SAME_GAME_COMBO.jsonl",
+    "sport": "NFL"
+   },
+   "built_on": "2026-11-28",
+   "cfg": "off",
+   "source": "scripts/nfl_combo_shadow.py",
+   "config_line": "PM_NFL_COMBO_SHADOW unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "approval",
+   "text": "W133.4: NFL combo shadow OFF until the operator approves nfl_combo_shadow_install after the box is GREEN"
+  },
+  {
+   "id": "switch:PM_NFL_ENGINE_V3",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NFL",
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/PREGAME_SHADOW_NFLV3",
+    "glob": "*.jsonl",
+    "sport": "NFL"
+   },
+   "built_on": "2026-11-30",
+   "cfg": "on",
+   "source": "src/prediction_market_bot/nfl_engine/board_v3.py",
+   "config_line": "PM_NFL_ENGINE_V3=on",
+   "gate_when_off": {
+    "class": "switch",
+    "text": "NFL engine v3 challenger; operator turned it ON 12-04 (demo_fill.env); shadow only"
+   }
+  },
+  {
+   "id": "switch:PM_NHL_INPLAY_FLOW",
+   "kind": "engine_model",
+   "phase": "incident",
+   "sport": "NHL",
+   "evidence": null,
+   "built_on": "2026-12-05",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/c3_forecasting/nhl_inplay_flow.py",
+   "config_line": "PM_NHL_INPLAY_FLOW unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W145.4 pre-committed (T4NHL-FLOW); OFF until the window turns it on"
+  },
+  {
+   "id": "switch:PM_FILTER_LEAVES",
+   "kind": "logging_key",
+   "phase": "incident",
+   "sport": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/PREGAME_SHADOW",
+    "glob": "NBA_*.jsonl",
+    "field": "router.filter_leaves",
+    "sport": "NBA"
+   },
+   "built_on": "2026-11-11",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/filter_supply.py",
+   "config_line": "PM_FILTER_LEAVES unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "memory",
+   "text": "OFF until the window turns it on after a GREEN box memory read (deploy/demo_fill.env comment)"
+  },
+  {
+   "id": "switch:PM_LEAF_MAP_NEXT",
+   "kind": "logging_key",
+   "phase": "post_incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-04",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/logging_switches.py",
+   "config_line": "PM_LEAF_MAP_NEXT unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W146.2 pre-committed: the next leaf map logged beside v1; OFF until the window turns it on"
+  },
+  {
+   "id": "switch:PM_MULTIGAME_COMBO",
+   "kind": "logging_key",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-11-24",
+   "cfg": "off",
+   "source": "scripts/nba_combo_shadow.py",
+   "config_line": "PM_MULTIGAME_COMBO unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W144.4 pre-committed; OFF until the window turns it on (logging_switches.py)"
+  },
+  {
+   "id": "switch:PM_NBA_SETTLE_KALSHI_FALLBACK",
+   "kind": "logging_key",
+   "phase": "post_incident",
+   "sport": "NBA",
+   "evidence": null,
+   "built_on": "2026-10-06",
+   "cfg": "off",
+   "source": "scripts/run_nba_pregame_shadow_settle.py",
+   "config_line": "PM_NBA_SETTLE_KALSHI_FALLBACK unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "look",
+   "text": "W146.5: OFF until step 1 shows 0 disagreements and a DECISION_LOG line accepts it (demo_fill.env)"
+  },
+  {
+   "id": "switch:PM_PAM_NFL_LOG",
+   "kind": "logging_key",
+   "phase": "preparation",
+   "sport": "NFL",
+   "evidence": null,
+   "built_on": "2026-10-20",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/pregame_shadow/passyds_model.py",
+   "config_line": "PM_PAM_NFL_LOG unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W133.3 logged field, default OFF; never touches model_p (passyds_model.py)"
+  },
+  {
+   "id": "switch:PM_PROPS_C1",
+   "kind": "logging_key",
+   "phase": "preparation",
+   "sport": "NBA",
+   "evidence": null,
+   "built_on": "2026-11-10",
+   "cfg": "off",
+   "source": "scripts/run_nba_engine_props_shadow.py",
+   "config_line": "PM_PROPS_C1 unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "NBA props shadow candidate C1; OFF unless --c1 or the key (run_nba_engine_props_shadow.py)"
+  },
+  {
+   "id": "switch:PM_SLATE_COVERAGE",
+   "kind": "logging_key",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-04",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/logging_switches.py",
+   "config_line": "PM_SLATE_COVERAGE unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W144.2 pre-committed; OFF until the window turns it on (logging_switches.py)"
+  },
+  {
+   "id": "switch:PM_SPLIT_POOLING",
+   "kind": "logging_key",
+   "phase": "post_incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-11-20",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/evidence/weekly.py",
+   "config_line": "PM_SPLIT_POOLING unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W137.1: weekly pooling; turned on only after a week of leaf rows (demo_fill.env order note)"
+  },
+  {
+   "id": "asset:muse_mlb_bullpen_availability",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "MLB",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_mlb_closing_lines_probables_timing",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "MLB",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_mlb_compound_splits_the_conceptual_layer",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "MLB",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_mlb_defense_park_umpire",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "MLB",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_mlb_pam_24_archetypes",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "MLB",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_mlb_pitch_arsenals_hitter_vs_pitcher",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "MLB",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nba_arena_geometry",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nba_closing_lines_the_anchor",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nba_compound_splits_the_conceptual_layer",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nba_data_speed_rest_rules_garbage_time",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nba_defense_tracking_hustle",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-12-07",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "static",
+   "consumers": 1
+  },
+  {
+   "id": "asset:muse_nba_injury_report_route",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nba_lineups_on_off",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nba_matchups_who_guards_whom",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nba_pam_v4_template",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nba_play_types_tracking",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nba_player_team_advanced_clutch",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nba_referees",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NBA",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_charting_motion_play_action",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_compound_splits_the_conceptual_layer",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_coordinators_play_callers",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_coverage_pressure_personnel",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_kalshi_venue_data_all_four_sports",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_kickers_extra_points_4th_down_models",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_line_history_injury_report_timing",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_market_flow_forward_lines_splits_polymarket",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_officiating_crews",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_pam_67_position_archetypes",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_participation_schedule_geometry",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_qb_game_script_l3",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_split_pairs_for_the_crosses",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nfl_venue_surface_weather",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NFL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nhl_closing_lines_the_anchor",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NHL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nhl_compound_splits_the_conceptual_layer",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NHL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nhl_goalie_starts_workload",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NHL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nhl_late_game_scoring_overtime",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NHL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nhl_officials_coaches",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NHL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nhl_pam_18_archetypes",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NHL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "asset:muse_nhl_xg_lines_edge_sources",
+   "kind": "muse_intake",
+   "phase": "preparation",
+   "sport": "NHL",
+   "built_on": "2026-11-03",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "static",
+   "consumers": 0,
+   "gate": "switch",
+   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+  },
+  {
+   "id": "switch:ARM_BOOK_CAPS",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-11-11",
+   "cfg": "on",
+   "source": "src/prediction_market_bot/decision_trees/arm_orders.py",
+   "config_line": "ARM_BOOK_CAPS=raised",
+   "gate_when_off": {
+    "class": "approval",
+    "text": "raised demo arm book caps, operator approved 2026-11-17"
+   }
+  },
+  {
+   "id": "switch:ARM_ORDERS",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "logs/arm_orders",
+    "glob": "orders.jsonl"
+   },
+   "built_on": "2026-11-11",
+   "cfg": "on",
+   "source": "src/prediction_market_bot/decision_trees/arm_orders.py",
+   "config_line": "ARM_ORDERS=on",
+   "gate_when_off": {
+    "class": "approval",
+    "text": "ADR-0072 addendum, operator 2026-11-11: router-arm demo orders; DEMO only, kelly 0"
+   }
+  },
+  {
+   "id": "switch:ARM_PLACEMENT_POLICY",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-10-09",
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/demo_fill_policy.py",
+   "config_line": "ARM_PLACEMENT_POLICY=on",
+   "gate_when_off": {
+    "class": "approval",
+    "text": "frozen per-arm placement table, operator approved 2026-11-17"
+   }
+  },
+  {
+   "id": "switch:PM_COMBO_RFQ_DEMO",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": "NBA",
+   "evidence": null,
+   "built_on": "2026-11-24",
+   "cfg": "on",
+   "source": "scripts/combo_rfq_demo.py",
+   "config_line": "PM_COMBO_RFQ_DEMO=on",
+   "gate_when_off": {
+    "class": "switch",
+    "text": "W127.3: DEMO RFQ for NBA same-game combos, runs on the box with demo credentials; OFF unless set (combo_rfq_demo.py)"
+   }
+  },
+  {
+   "id": "switch:PM_EARNED_LEAF_TAKER",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": "NFL",
+   "evidence": null,
+   "built_on": "2026-12-05",
+   "cfg": "on",
+   "source": "src/prediction_market_bot/decision_trees/earned_leaf_taker.py",
+   "config_line": "PM_EARNED_LEAF_TAKER=on",
+   "gate_when_off": {
+    "class": "look",
+    "text": "W148.1: taker orders for the earned leaf; code refuses before 2026-12-08T10:00Z (Look 2); ON in demo_fill.env but places nothing until PM_NFL_PER_LEAF_SCOPE lifts the withholding"
+   }
+  },
+  {
+   "id": "switch:PM_NFL_PER_LEAF_SCOPE",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": "NFL",
+   "evidence": null,
+   "built_on": "2026-11-11",
+   "cfg": "on",
+   "source": "src/prediction_market_bot/decision_trees/arm_orders.py",
+   "config_line": "PM_NFL_PER_LEAF_SCOPE=earned_leaf",
+   "gate_when_off": {
+    "class": "look",
+    "text": "W149.2: how far the NFL per-leaf withholding lifts; value earned_leaf counts as ON; before Look 2 (2026-12-08T10:00Z) behaves as withhold_all"
+   }
+  },
+  {
+   "id": "switch:PM_PLACEMENT_BRANCH",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-11-30",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/placement_branch.py",
+   "config_line": "PM_PLACEMENT_BRANCH unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W135.3: placement branch (D6 layer 7) is LOGGED on every row; the switch makes it ORDER-bearing (placement_branch.py)"
+  },
+  {
+   "id": "switch:PM_POT_OF_GOLD_ARM",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-11-17",
+   "cfg": "on",
+   "source": "src/prediction_market_bot/decision_trees/evidence/pipeline.py",
+   "config_line": "PM_POT_OF_GOLD_ARM=1",
+   "gate_when_off": {
+    "class": "approval",
+    "text": "W138.3c: pot-of-gold arm; ON only inside the evidence_weekly cron line, which needs evidence_weekly_install approved by name"
+   }
+  },
+  {
+   "id": "switch:SHADOW_FLAT_STAKE",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-10-09",
+   "cfg": "on",
+   "source": "src/prediction_market_bot/c5_execution/shadow_flat_stake.py",
+   "config_line": "SHADOW_FLAT_STAKE=on",
+   "gate_when_off": {
+    "class": "approval",
+    "text": "ADR-0072 flat demo stake"
+   }
+  },
+  {
+   "id": "asset:factor_seats",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "all",
+   "built_on": "2026-11-20",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "off",
+   "registry_status": "live",
+   "reaches_tree": false,
+   "gate": "look",
+   "text": "built, no decision_trees file reads it at run time (reaches_tree = false): not yet a tested split"
+  },
+  {
+   "id": "asset:filter_data",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "all",
+   "built_on": "2026-11-20",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "live",
+   "reaches_tree": true
+  },
+  {
+   "id": "asset:filter_splits",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "all",
+   "built_on": "2026-11-20",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "live",
+   "reaches_tree": true
+  },
+  {
+   "id": "asset:leaf_map",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "all",
+   "built_on": "2026-11-28",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "live",
+   "reaches_tree": true
+  },
+  {
+   "id": "asset:nba_team_zone_table",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NBA",
+   "built_on": "2026-12-07",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "shadow",
+   "reaches_tree": true
+  },
+  {
+   "id": "switch:PM_ARCHIVE_SPLITS",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/PREGAME_SHADOW",
+    "glob": "NBA_*.jsonl",
+    "field": "router.filter_leaves",
+    "sport": "NBA"
+   },
+   "built_on": "2026-11-11",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/filter_supply.py",
+   "config_line": "PM_ARCHIVE_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "memory",
+   "text": "OFF until the window turns it on after a GREEN box memory read (deploy/demo_fill.env comment)"
+  },
+  {
+   "id": "switch:PM_NBA_ARCHIVE_ZONES",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NBA",
+   "evidence": null,
+   "built_on": "2026-12-07",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/filters/nba_archive.py",
+   "config_line": "PM_NBA_ARCHIVE_ZONES unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W151.4: BUILT OFF (nba_archive.py); no look or approval named in code"
+  },
+  {
+   "id": "switch:PM_NFL_COVERAGE_SPLITS",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-04",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/nfl_coverage_splits.py",
+   "config_line": "PM_NFL_COVERAGE_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W144.1 pre-committed; OFF until the window turns it on (logging_switches.py)"
+  },
+  {
+   "id": "switch:PM_NFL_PAM_WR_SPLITS",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-11-11",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/filter_supply.py",
+   "config_line": "PM_NFL_PAM_WR_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W145.3 pre-committed; OFF until the window turns it on (logging_switches.py)"
+  },
+  {
+   "id": "switch:PM_NFL_PLAYLEVEL",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NFL",
+   "evidence": null,
+   "built_on": "2026-11-24",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/filters/nfl_playlevel.py",
+   "config_line": "PM_NFL_PLAYLEVEL unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "look",
+   "text": "W128.3 EXP-NFLPLAYLEVEL-001 play-level crosses; off until the pre-registered look (nfl_playlevel.py)"
+  },
+  {
+   "id": "switch:PM_NFL_SPLITS",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NFL",
+   "evidence": null,
+   "built_on": "2026-11-24",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/filters/nfl_splits.py",
+   "config_line": "PM_NFL_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "look",
+   "text": "W126.5 EXP-NFLSPLITS-001 factor splits; off until the pre-registered look (nfl_splits.py)"
+  },
+  {
+   "id": "switch:PM_NFL_V3_SPLITS",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NFL",
+   "evidence": null,
+   "built_on": "2026-12-06",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/nfl_v3_splits.py",
+   "config_line": "PM_NFL_V3_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "memory",
+   "text": "W148.3: OFF until the window turns it on (memory gate); needs PM_NFL_ENGINE_V3 on (demo_fill.env)"
+  },
+  {
+   "id": "switch:PM_PAM_SPLITS",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/PREGAME_SHADOW",
+    "glob": "NBA_*.jsonl",
+    "field": "router.filter_leaves",
+    "sport": "NBA"
+   },
+   "built_on": "2026-11-30",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/pam_splits.py",
+   "config_line": "PM_PAM_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "memory",
+   "text": "OFF until the window turns it on after a GREEN box memory read (deploy/demo_fill.env comment)"
+  }
+ ]
+}

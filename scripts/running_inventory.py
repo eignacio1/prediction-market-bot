@@ -1,0 +1,561 @@
+#!/usr/bin/env python3
+"""RUNNING inventory and R1 / R2 (W153.3, CLAUDE.md "RUNNING - built vs running", DOCTRINE s1a). Read-only except ``--write``.
+
+"How much of what is built actually runs" as a number. A component RUNS only when a readback shows a row newer than B1H's grace window
+(distance_to_optimum.HONEST_GRACE_H, measured from its sport's last game start; for a component with no sport, from now). A registry status,
+a ``status = "live"`` line or a switch line in a mirror file is never evidence of running (GG-2013): those only LIST candidates.
+
+Inventory (committed as data: 02_ARCHITECTURE_DESIGN/RUNNING_INVENTORY.json) -- every BUILT component, by kind, with its phase
+(preparation / incident / post-incident, DOCTRINE s1a) and the evidence path that would prove it runs:
+  cell_runner   market_type_registry cells that are built (any status but not_implemented)           evidence: B1H, the cell's own ledger
+  engine_model  engine / PAM assets and the engine switches                                           evidence: the engine's own ledger
+  tree_split    split modules behind their PM_* flag, and the tree data the assets register          evidence: a router-row field
+  logging_key   default-OFF PM_* keys that add a logged field or ledger                              evidence: a router-row field / the ledger
+  order_path    the ARM_* / PM_* order switches                                                       evidence: the arm-order ledger
+  box_install   RUNTIME_REGISTRY components (live and paused; retired is not built)                   evidence: the cron's own log, inside max_age_h
+  muse_intake   ASSET_REGISTRY muse_group assets                                                     evidence: a code reader (none = built, not read)
+The PM_* keys are found by reading the code (``discover_pm_keys``) and every key is classified here as a default-OFF switch (an inventory item)
+or as something else (a default-ON kill switch, a path or source selector) with the reason: a key found in the code and in neither table fails
+tests/test_running_inventory.py, so a new switch cannot be built without being counted.
+
+States: running | not_writing (installed, no row in the window) | off (built, switched / paused / gated) | unverifiable (no readback defined)
+| n/a (this checkout holds no ledgers: the box computes it) | out_of_season (MLB, not counted) | identity_copy (NFL FLOW, not counted).
+R1 = running / built per phase x kind, never pooled. R2 = every off and not_writing item with its gate and its age.
+
+Usage: python3 scripts/running_inventory.py [--repo PATH] [--write] [--check] [--json] [--r2]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Optional
+
+REPO = Path(__file__).resolve().parent.parent
+INVENTORY_REL = "02_ARCHITECTURE_DESIGN/RUNNING_INVENTORY.json"
+RUNTIME_REL = "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml"
+ASSET_REL = "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml"
+RESULTS_REL = "04_EXECUTION/BOX_TASKS/results"
+DEMO_ENV_REL = "deploy/demo_fill.env"
+
+KINDS = ("cell_runner", "engine_model", "tree_split", "logging_key", "order_path", "box_install", "muse_intake")
+PHASES = ("preparation", "incident", "post_incident")
+GATES = ("memory", "approval", "look", "switch", "defect")
+PILLAR_PHASE = {"BREADTH": "incident", "EXECUTION": "incident", "DEPTH": "preparation", "PROOF": "post_incident", "PLUMBING": "preparation"}
+MAX_FILES = 12            # newest files read per ledger evidence (bounded, streaming tails only)
+TAIL_BYTES = 262144
+TIME_KEYS = ("ts_utc", "ts", "timestamp", "logged_at")
+
+# --------------------------------------------------------------------------- the PM_* keys, classified (read from code, 2026-12-08)
+# Default-OFF on/off switches become inventory items. ``text`` is the gate as the code's own comment / the env mirror states it.
+_LEAVES = {"type": "ledger", "dir": "exp_output/PREGAME_SHADOW", "glob": "NBA_*.jsonl", "field": "router.filter_leaves", "sport": "NBA"}
+_MEM = "OFF until the window turns it on after a GREEN box memory read (deploy/demo_fill.env comment)"
+SWITCHES: dict[str, dict] = {
+    "PM_FILTER_LEAVES": dict(kind="logging_key", phase="incident", gate="memory", text=_MEM, defined_in="src/prediction_market_bot/decision_trees/filter_supply.py", evidence=_LEAVES),
+    "PM_PAM_SPLITS": dict(kind="tree_split", phase="incident", gate="memory", text=_MEM, defined_in="src/prediction_market_bot/decision_trees/pam_splits.py", evidence=_LEAVES),
+    "PM_ARCHIVE_SPLITS": dict(kind="tree_split", phase="incident", gate="memory", text=_MEM, defined_in="src/prediction_market_bot/decision_trees/filter_supply.py", evidence=_LEAVES),
+    "PM_NFL_COVERAGE_SPLITS": dict(kind="tree_split", phase="incident", gate="switch", text="W144.1 pre-committed; OFF until the window turns it on (logging_switches.py)", defined_in="src/prediction_market_bot/decision_trees/nfl_coverage_splits.py", evidence=None),
+    "PM_SLATE_COVERAGE": dict(kind="logging_key", phase="incident", gate="switch", text="W144.2 pre-committed; OFF until the window turns it on (logging_switches.py)", defined_in="src/prediction_market_bot/decision_trees/logging_switches.py", evidence=None),
+    "PM_MULTIGAME_COMBO": dict(kind="logging_key", phase="incident", gate="switch", text="W144.4 pre-committed; OFF until the window turns it on (logging_switches.py)", defined_in="scripts/nba_combo_shadow.py", evidence=None),
+    "PM_NFL_PAM_WR_SPLITS": dict(kind="tree_split", phase="incident", gate="switch", text="W145.3 pre-committed; OFF until the window turns it on (logging_switches.py)", defined_in="src/prediction_market_bot/decision_trees/filter_supply.py", evidence=None),
+    "PM_NHL_INPLAY_FLOW": dict(kind="engine_model", phase="incident", gate="switch", text="W145.4 pre-committed (T4NHL-FLOW); OFF until the window turns it on", defined_in="src/prediction_market_bot/c3_forecasting/nhl_inplay_flow.py", evidence=None, sport="NHL"),
+    "PM_LEAF_MAP_NEXT": dict(kind="logging_key", phase="post_incident", gate="switch", text="W146.2 pre-committed: the next leaf map logged beside v1; OFF until the window turns it on", defined_in="src/prediction_market_bot/decision_trees/logging_switches.py", evidence=None),
+    "PM_NBA_SETTLE_KALSHI_FALLBACK": dict(kind="logging_key", phase="post_incident", gate="look", text="W146.5: OFF until step 1 shows 0 disagreements and a DECISION_LOG line accepts it (demo_fill.env)", defined_in="scripts/run_nba_pregame_shadow_settle.py", evidence=None, sport="NBA"),
+    "PM_NFL_V3_SPLITS": dict(kind="tree_split", phase="incident", gate="memory", text="W148.3: OFF until the window turns it on (memory gate); needs PM_NFL_ENGINE_V3 on (demo_fill.env)", defined_in="src/prediction_market_bot/decision_trees/nfl_v3_splits.py", evidence=None, sport="NFL"),
+    "PM_NFL_ENGINE_V3": dict(kind="engine_model", phase="preparation", gate="switch", text="NFL engine v3 challenger; operator turned it ON 12-04 (demo_fill.env); shadow only", defined_in="src/prediction_market_bot/nfl_engine/board_v3.py", evidence={"type": "ledger", "dir": "exp_output/PREGAME_SHADOW_NFLV3", "glob": "*.jsonl", "sport": "NFL"}, sport="NFL"),
+    "PM_NBA_V4": dict(kind="engine_model", phase="preparation", gate="memory", text="NBA engine v4 (EXP-NBAMATCHUP-001): OFF waiting on box memory (engine_v4_pam.py)", defined_in="src/prediction_market_bot/nba_engine/live_v3.py", evidence={"type": "ledger", "dir": "exp_output/NBA_ENGINE_LIVE_V4", "glob": "*.jsonl", "sport": "NBA"}, sport="NBA"),
+    "PM_NBA_V4_PAM": dict(kind="engine_model", phase="preparation", gate="memory", text="W151.5: BUILT OFF; PAM rotation archetypes inside the v4 game means (engine_v4_pam.py)", defined_in="src/prediction_market_bot/nba_engine/engine_v4_pam.py", evidence=None, sport="NBA"),
+    "PM_NBA_ARCHIVE_ZONES": dict(kind="tree_split", phase="incident", gate="switch", text="W151.4: BUILT OFF (nba_archive.py); no look or approval named in code", defined_in="src/prediction_market_bot/decision_trees/filters/nba_archive.py", evidence=None, sport="NBA"),
+    "PM_NFL_SPLITS": dict(kind="tree_split", phase="incident", gate="look", text="W126.5 EXP-NFLSPLITS-001 factor splits; off until the pre-registered look (nfl_splits.py)", defined_in="src/prediction_market_bot/decision_trees/filters/nfl_splits.py", evidence=None, sport="NFL"),
+    "PM_NFL_PLAYLEVEL": dict(kind="tree_split", phase="incident", gate="look", text="W128.3 EXP-NFLPLAYLEVEL-001 play-level crosses; off until the pre-registered look (nfl_playlevel.py)", defined_in="src/prediction_market_bot/decision_trees/filters/nfl_playlevel.py", evidence=None, sport="NFL"),
+    "PM_PAM_NFL_LOG": dict(kind="logging_key", phase="preparation", gate="switch", text="W133.3 logged field, default OFF; never touches model_p (passyds_model.py)", defined_in="src/prediction_market_bot/pregame_shadow/passyds_model.py", evidence=None, sport="NFL"),
+    "PM_SPLIT_POOLING": dict(kind="logging_key", phase="post_incident", gate="switch", text="W137.1: weekly pooling; turned on only after a week of leaf rows (demo_fill.env order note)", defined_in="src/prediction_market_bot/decision_trees/evidence/weekly.py", evidence=None),
+    "PM_POT_OF_GOLD_ARM": dict(kind="order_path", phase="incident", gate="approval", text="W138.3c: pot-of-gold arm; ON only inside the evidence_weekly cron line, which needs evidence_weekly_install approved by name", defined_in="src/prediction_market_bot/decision_trees/evidence/pipeline.py", evidence=None),
+    "PM_EARNED_LEAF_TAKER": dict(kind="order_path", phase="incident", gate="look", text="W148.1: taker orders for the earned leaf; code refuses before 2026-12-08T10:00Z (Look 2); ON in demo_fill.env but places nothing until PM_NFL_PER_LEAF_SCOPE lifts the withholding", defined_in="src/prediction_market_bot/decision_trees/earned_leaf_taker.py", evidence=None, sport="NFL"),
+    "PM_PLACEMENT_BRANCH": dict(kind="order_path", phase="incident", gate="switch", text="W135.3: placement branch (D6 layer 7) is LOGGED on every row; the switch makes it ORDER-bearing (placement_branch.py)", defined_in="src/prediction_market_bot/decision_trees/placement_branch.py", evidence=None),
+    "PM_COMBO_SHADOW": dict(kind="engine_model", phase="incident", gate="approval", text="NBA same-game combo shadow: OFF unless the cron line sets it; install named nba_combo_shadow_install", defined_in="scripts/nba_combo_shadow.py", evidence={"type": "ledger", "dir": "exp_output/COMBO_SHADOW", "glob": "NBA_SAME_GAME_COMBO.jsonl", "sport": "NBA"}, sport="NBA"),
+    "PM_NFL_COMBO_SHADOW": dict(kind="engine_model", phase="incident", gate="approval", text="W133.4: NFL combo shadow OFF until the operator approves nfl_combo_shadow_install after the box is GREEN", defined_in="scripts/nfl_combo_shadow.py", evidence={"type": "ledger", "dir": "exp_output/COMBO_SHADOW", "glob": "NFL_SAME_GAME_COMBO.jsonl", "sport": "NFL"}, sport="NFL"),
+    "PM_COMBO_RFQ_DEMO": dict(kind="order_path", phase="incident", gate="switch", text="W127.3: DEMO RFQ for NBA same-game combos, runs on the box with demo credentials; OFF unless set (combo_rfq_demo.py)", defined_in="scripts/combo_rfq_demo.py", evidence=None, sport="NBA"),
+    "PM_PROPS_C1": dict(kind="logging_key", phase="preparation", gate="switch", text="NBA props shadow candidate C1; OFF unless --c1 or the key (run_nba_engine_props_shadow.py)", defined_in="scripts/run_nba_engine_props_shadow.py", evidence=None, sport="NBA"),
+}
+# Order switches that are not PM_* keys but live in deploy/demo_fill.env (an uncommented line = ON, the file's own convention).
+ENV_SWITCHES: dict[str, dict] = {
+    "ARM_ORDERS": dict(kind="order_path", phase="incident", gate="approval", text="ADR-0072 addendum, operator 2026-11-11: router-arm demo orders; DEMO only, kelly 0", defined_in="src/prediction_market_bot/decision_trees/arm_orders.py", evidence={"type": "ledger", "dir": "logs/arm_orders", "glob": "orders.jsonl"}),
+    "ARM_BOOK_CAPS": dict(kind="order_path", phase="incident", gate="approval", text="raised demo arm book caps, operator approved 2026-11-17", defined_in="src/prediction_market_bot/decision_trees/arm_orders.py", evidence=None),
+    "ARM_PLACEMENT_POLICY": dict(kind="order_path", phase="incident", gate="approval", text="frozen per-arm placement table, operator approved 2026-11-17", defined_in="src/prediction_market_bot/c5_execution/demo_fill_policy.py", evidence=None),
+    "SHADOW_FLAT_STAKE": dict(kind="order_path", phase="incident", gate="approval", text="ADR-0072 flat demo stake", defined_in="src/prediction_market_bot/c5_execution/shadow_flat_stake.py", evidence=None),
+    "PM_NFL_PER_LEAF_SCOPE": dict(kind="order_path", phase="incident", gate="look", text="W149.2: how far the NFL per-leaf withholding lifts; value earned_leaf counts as ON; before Look 2 (2026-12-08T10:00Z) behaves as withhold_all", defined_in="src/prediction_market_bot/decision_trees/arm_orders.py", evidence=None, sport="NFL", off_values=("", "withhold_all")),
+}
+# Keys found in the code that are NOT default-OFF on/off switches: why each is not an inventory item.
+EXCLUDED: dict[str, str] = {
+    "PM_SHADOW_DIR": "path selector (where the shadow ledgers live)",
+    "PM_PRICE_ARCHIVE_DIR": "path selector",
+    "PM_NFL_MATCHUP_BOOK_V3_DIR": "path selector",
+    "PM_NBA_BOX_SOURCE": "data-source selector (espn / apisports), not on/off; set to apisports 12-04",
+    "PM_LEAF_MAP_VERSION": "version selector (v1 default)",
+    "PM_NFL_INPLAY_SOURCE": "source selector (espn / apisports)",
+    "PM_NFL_INPLAY_ARITH_SOURCE": "source selector for the ARITH cells (W149.4)",
+    "PM_NFL_INPLAY_TIMER": "clock-direction selector (remaining / elapsed)",
+    "PM_PLACEMENT_T_SWITCH": "timestamp parameter (H-EXEC-4 Look 3 cut), not a switch",
+    "PM_NFL_INPLAY": "gates the NFL in-play cron; that cron's cells are counted as cell_runner and its install as box_install",
+    "PM_NHL_INPLAY": "gates the NHL in-play cron; that cron's cells are counted as cell_runner and its install as box_install",
+    "PM_NHL_DEPTH": "default-ON kill switch (nhl_depth.py: on unless 'off')",
+    "PM_CANDIDATE_ARMS": "default-ON kill switch (shadow_route.py: on unless 'off')",
+    "PM_PROPS_C2": "default-ON kill switch (run_nba_engine_props_shadow.py)",
+    "PM_PROPS_PAM5": "default-ON kill switch (run_nba_engine_props_shadow.py)",
+    "PM_PROPS_SHRUNK": "default-ON kill switch (run_nba_engine_props_shadow.py)",
+}
+
+# --------------------------------------------------------------------------- small helpers
+def _utc(s: str) -> Optional[datetime]:
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except (ValueError, AttributeError):
+        return None
+
+
+def _toml(path: Path) -> dict:
+    try:
+        import tomllib
+    except ModuleNotFoundError:  # python < 3.11: tomli if present
+        import tomli as tomllib  # type: ignore
+    return tomllib.loads(path.read_text())  # ledger-read-ok: config / registry / source text or the committed inventory (small), not a ledger
+
+
+def _first_commit(repo: Path, rel: str) -> Optional[str]:
+    """Date (YYYY-MM-DD) the file was first committed (git, --follow), None when git history is not there (a shallow CI checkout)."""
+    try:
+        out = subprocess.run(["git", "-C", str(repo), "log", "--follow", "--diff-filter=A", "--format=%cI", "--", rel],
+                             capture_output=True, text=True, timeout=30).stdout.split()
+        return out[-1][:10] if out else None
+    except Exception:
+        return None
+
+
+def discover_pm_keys(repo: Path) -> dict[str, list[str]]:
+    """{PM_KEY: [files]} for every quoted PM_* name in src/ and scripts/ (the code is the source, not a name list)."""
+    found: dict[str, list[str]] = {}
+    for root in ("src", "scripts"):
+        for p in sorted((repo / root).rglob("*.py")):
+            try:
+                text = p.read_text(errors="ignore")  # ledger-read-ok: config / registry / source text or the committed inventory (small), not a ledger
+            except OSError:
+                continue
+            for k in set(re.findall(r"""["'](PM_[A-Z0-9_]+)["']""", text)):
+                found.setdefault(k, []).append(str(p.relative_to(repo)))
+    return found
+
+
+def env_mirror_on(repo: Path) -> dict[str, str]:
+    """Uncommented KEY=value lines of deploy/demo_fill.env (the file's own convention: commented = OFF)."""
+    out: dict[str, str] = {}
+    p = repo / DEMO_ENV_REL
+    if p.exists():
+        for ln in p.read_text().splitlines():  # ledger-read-ok: config / registry / source text or the committed inventory (small), not a ledger
+            m = re.match(r"^([A-Z0-9_]+)=(\S+)\s*$", ln.strip())
+            if m and not ln.lstrip().startswith("#"):
+                out[m.group(1)] = m.group(2)
+    return out
+
+
+def live_cron_env(repo: Path, components: list) -> dict[str, str]:
+    """PM_* assignments set inline on a LIVE registry command (a paused or draft cron line sets nothing)."""
+    out: dict[str, str] = {}
+    for c in components:
+        if c.get("status") == "live":
+            for k, v in re.findall(r"\b((?:PM|ARM)_[A-Z0-9_]+)=(\S+)", c.get("command", "")):
+                out[k] = v
+    return out
+
+
+# --------------------------------------------------------------------------- build the inventory (static facts only)
+def _cell_items(repo: Path) -> list[dict]:
+    sys.path.insert(0, str(repo / "src"))
+    from prediction_market_bot.c5_execution import market_type_registry as r
+    items = []
+    for c in sorted(r.MARKET_TYPE_REGISTRY.values(), key=lambda x: (x.market_type.name, x.band.value)):
+        st = c.status.value
+        if st == "not_implemented":
+            continue
+        mt, band = c.market_type.name, c.band.value
+        it: dict[str, Any] = dict(id=f"cell:{mt}/{band}", kind="cell_runner", phase="incident", sport=mt.split("_", 1)[0], registry_status=st,
+                                  evidence={"type": "b1h", "market_type": mt, "band": band}, built_on=None, cfg="on", source=REGISTRY_SRC)
+        if st == "blocked":
+            it.update(cfg="off", gate="look" if "EXP-" in (c.reason or "") else "defect", text=c.reason)
+        elif st == "dark":
+            it.update(cfg="off", gate="approval", text=c.reason)
+        items.append(it)
+    return items
+
+
+REGISTRY_SRC = "src/prediction_market_bot/c5_execution/market_type_registry.py"
+
+
+def _switch_items(repo: Path, comps: list) -> list[dict]:
+    mirror, cron = env_mirror_on(repo), live_cron_env(repo, comps)
+    items = []
+    for key, d in {**SWITCHES, **ENV_SWITCHES}.items():
+        val = mirror.get(key, cron.get(key))
+        off_values = d.get("off_values", ())
+        on = val is not None and val.lower() not in ("off", "0", "false", "no") and val not in off_values
+        it: dict[str, Any] = dict(id=f"switch:{key}", kind=d["kind"], phase=d["phase"], sport=d.get("sport"), evidence=d.get("evidence"),
+                                  built_on=_first_commit(repo, d["defined_in"]), cfg="on" if on else "off", source=d["defined_in"],
+                                  config_line=f"{key}={val}" if val is not None else f"{key} unset / commented in {DEMO_ENV_REL} and in every live cron line")
+        if not on:
+            it.update(gate=d["gate"], text=d["text"])
+        else:
+            it["gate_when_off"] = {"class": d["gate"], "text": d["text"]}
+        items.append(it)
+    return items
+
+
+def _install_gate(repo: Path, comp: dict) -> tuple[str, str]:
+    src = repo / comp.get("source", "")
+    names: list[str] = []
+    if src.is_file():
+        names = sorted(set(re.findall(r"\b([a-z0-9_]+_install)\b", src.read_text(errors="ignore"))))  # ledger-read-ok: config / registry / source text or the committed inventory (small), not a ledger
+    if names:
+        return "approval", f"install task {names[0]} approved by name (from {comp['source']})"
+    return "switch", (comp.get("purpose", "")[:160] or "paused in RUNTIME_REGISTRY.toml, no reason recorded")
+
+
+def _component_items(repo: Path, comps: list) -> list[dict]:
+    items = []
+    for c in comps:
+        if c["status"] == "retired":
+            continue                         # retired = removed, not built
+        pillar = c.get("pillar", "PLUMBING")
+        w = (c.get("writes") or [None])[0]
+        it: dict[str, Any] = dict(id=f"install:{c['key']}", kind="box_install", phase=PILLAR_PHASE.get(pillar, "preparation"), pillar=pillar,
+                                  phase_basis="pillar default (the phase is not stated in the registry)", sport=None, registry_status=c["status"],
+                                  schedule=c.get("schedule"), built_on=_first_commit(repo, c.get("source", "")), source=c.get("source"),
+                                  evidence={"type": "log", "path": w, "max_age_h": c.get("max_age_h")} if w else None,
+                                  cfg="on" if c["status"] == "live" else "off")
+        if c["status"] != "live":
+            g, t = _install_gate(repo, c)
+            it.update(gate=g, text=t)
+        items.append(it)
+    return items
+
+
+def _asset_items(repo: Path) -> list[dict]:
+    if not (repo / ASSET_REL).exists():
+        return []
+    items = []
+    for a in _toml(repo / ASSET_REL).get("asset", []):
+        k = a["kind"]
+        if k == "muse_group":
+            consumers = a.get("consumers") or []
+            it: dict[str, Any] = dict(id=f"asset:{a['id']}", kind="muse_intake", phase="preparation", sport=a.get("sport"), built_on=a.get("updated"),
+                                      source=ASSET_REL, evidence=None, cfg="on" if consumers else "off", registry_status=a["status"], consumers=len(consumers))
+            if not consumers:
+                it.update(gate="switch", text="delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)")
+            items.append(it)
+        elif k in ("engine", "pam"):
+            items.append(dict(id=f"asset:{a['id']}", kind="engine_model", phase="preparation", sport=a.get("sport"), built_on=a.get("updated"), source=ASSET_REL,
+                              evidence=None, cfg="on", registry_status=a["status"], consumers=len(a.get("consumers") or [])))
+        elif k in ("tree_table", "tree_data", "seat"):
+            reaches = bool(a.get("reaches_tree"))
+            it = dict(id=f"asset:{a['id']}", kind="tree_split", phase="incident", sport=a.get("sport"), built_on=a.get("updated"), source=ASSET_REL,
+                      evidence=None, cfg="on" if reaches else "off", registry_status=a["status"], reaches_tree=reaches)
+            if not reaches:
+                it.update(gate="look", text="built, no decision_trees file reads it at run time (reaches_tree = false): not yet a tested split")
+            items.append(it)
+    return items
+
+
+def build_inventory(repo: Path) -> dict:
+    repo = Path(repo)
+    comps = _toml(repo / RUNTIME_REL)["component"]
+    items = _cell_items(repo) + _switch_items(repo, comps) + _component_items(repo, comps) + _asset_items(repo)
+    found = discover_pm_keys(repo)
+    unclassified = sorted(k for k in found if k not in SWITCHES and k not in ENV_SWITCHES and k not in EXCLUDED)
+    return {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "sources": [REGISTRY_SRC, RUNTIME_REL, ASSET_REL, DEMO_ENV_REL, "PM_* keys discovered in src/ and scripts/"],
+            "pm_keys_found": len(found), "unclassified_pm_keys": unclassified,
+            "excluded_keys": {k: EXCLUDED[k] for k in sorted(EXCLUDED) if k in found},
+            "items": sorted(items, key=lambda i: (i["kind"], i["id"]))}
+
+
+def _strip(inv: dict) -> list:
+    return [{k: v for k, v in i.items() if k != "built_on"} for i in inv["items"]]
+
+
+# --------------------------------------------------------------------------- evaluate against readbacks
+def _field(row: dict, dotted: str) -> Any:
+    cur: Any = row
+    for part in dotted.split("."):
+        if not isinstance(cur, dict):
+            return None
+        cur = cur.get(part)
+    return cur
+
+
+def ledger_last_row(repo: Path, ev: dict, now: datetime) -> tuple:
+    """('n/a' | 'no_rows' | 'rows', newest row time <= now). Reads only row TIMES (and one field's presence), never a price or an outcome."""
+    from prediction_market_bot.io_jsonl import ledger_files
+    from prediction_market_bot.pregame_shadow import silent_arms as sa
+    d = repo / ev["dir"]
+    if not d.exists():
+        return "n/a", None
+    files = ledger_files(d, ev["glob"])
+    files = sorted(files, key=lambda p: p.stat().st_mtime if p.exists() else 0, reverse=True)[:MAX_FILES]
+    best = None
+    for p in files:
+        if not Path(p).exists():
+            continue
+        for ln in reversed(sa._tail_lines(Path(p), TAIL_BYTES)):
+            try:
+                row = json.loads(ln)
+            except ValueError:
+                continue
+            if ev.get("field") and not _field(row, ev["field"]):
+                continue
+            t = next((x for x in (sa._parse(row.get(k)) for k in TIME_KEYS) if x), None)
+            if t and t <= now:
+                best = t if best is None or t > best else best
+                break
+    return ("rows", best) if best else ("no_rows", None)
+
+
+def cron_window_h(schedule: Optional[str], max_age_h: Any) -> float:
+    if max_age_h:
+        try:
+            return float(max_age_h)
+        except ValueError:
+            pass
+    f = (schedule or "* * * * *").split()
+    if len(f) == 5 and (f[2] != "*" or f[4] != "*"):
+        return 8 * 24.0             # a weekly / day-of-week job: one missed period is not silence
+    return 36.0
+
+
+def cron_out_of_season(schedule: Optional[str], now: datetime) -> bool:
+    f = (schedule or "").split()
+    if len(f) != 5 or f[3] == "*":
+        return False
+    months: set[int] = set()
+    for part in f[3].split(","):
+        a, _, b = part.partition("-")
+        try:
+            months |= set(range(int(a), int(b) + 1)) if b else {int(a)}
+        except ValueError:
+            return False
+    return now.month not in months
+
+
+def newest_b1h_result(repo: Path) -> Optional[tuple[str, dict]]:
+    """Parse the newest committed box ``distance_read`` result's B1H detail lines: {ran, stale, no_rows, unverifiable, out_of_season, identity}."""
+    d = repo / RESULTS_REL
+    files = sorted(d.glob("*_distance_read.md")) if d.exists() else []
+    for p in reversed(files):
+        text = p.read_text(errors="ignore")  # ledger-read-ok: config / registry / source text or the committed inventory (small), not a ledger
+        if not re.search(r"^\s+B1H ", text, re.M):
+            continue
+        ran = (re.search(r"^- ran: (\S+)", text, re.M) or [None, None])[1]
+        det: dict[str, Any] = {"ran": ran, "identity": []}
+        for k in ("stale", "no_rows", "unverifiable", "out_of_season"):
+            m = re.search(rf"^\s+{k}: (.*)$", text, re.M)
+            det[k] = [x.strip() for x in m.group(1).split(";")] if m else []
+        for m in re.finditer(r"^\s+identity-copy \w+: (.*)$", text, re.M):
+            det["identity"] += [x.strip() for x in m.group(1).split(";")]
+        return p.name, det
+    return None
+
+
+def _starts(repo: Path, now: datetime) -> dict:
+    sys.path.insert(0, str(Path(__file__).parent))
+    import distance_to_optimum as dto
+    return dto.sport_last_starts(repo, now)
+
+
+def evaluate(inv: dict, repo: Path, now: Optional[datetime] = None) -> dict:
+    """{items: [ {id, kind, phase, state, last_row, age_days, age_basis, gate, text, evidence_class} ], basis: {...}}."""
+    repo = Path(repo)
+    now = now or datetime.now(timezone.utc)
+    sys.path.insert(0, str(repo / "src"))
+    sys.path.insert(0, str(Path(__file__).parent))
+    import distance_to_optimum as dto
+    on_box = any((repo / r).exists() for r, _ in dto.B1H_LEDGER_ROOTS)
+    starts = _starts(repo, now) if on_box else {}
+    b1h_file = newest_b1h_result(repo)
+    basis = {"on_box": on_box, "b1h_result": b1h_file[0] if b1h_file else None, "b1h_ran": b1h_file[1]["ran"] if b1h_file else None,
+             "grace_h": dto.HONEST_GRACE_H}
+    live_cells: dict[str, str] = {}
+    cells = [i for i in inv["items"] if i["kind"] == "cell_runner" and i["cfg"] == "on"]
+    if on_box and cells:
+        logging = [(i["evidence"]["market_type"], i["evidence"]["band"], i["registry_status"]) for i in cells]
+
+        def last_row(mt, band):
+            files = dto.cell_ledger(repo, mt, band)
+            if files is None:
+                return "unmapped"
+            ok = dto.cell_row_filter(mt, band)
+            return dto._last_row(files, now, ok, 4 * 1024 * 1024 if ok else 262144)
+        c = dto.classify_cells(logging, starts, last_row, now=now)
+        for st, names in (("running", c["writing"]), ("not_writing", c["stale"] + c["no_rows"]), ("unverifiable", c["unverifiable"]),
+                          ("out_of_season", c["out_of_season"]), ("identity_copy", sum(c["identity"].values(), []))):
+            for n in names:
+                live_cells[n] = st
+    out = []
+    for it in inv["items"]:
+        r: dict[str, Any] = dict(id=it["id"], kind=it["kind"], phase=it["phase"], state="unverifiable", last_row=None, age_days=None, age_basis=None,
+                                 gate=it.get("gate"), text=it.get("text"), evidence_class="none")
+        ev = it.get("evidence")
+        if it["cfg"] == "off":
+            r["state"] = "off"
+            r["evidence_class"] = "config"
+            if it.get("built_on"):
+                r["age_days"] = (now.date() - datetime.fromisoformat(it["built_on"]).date()).days
+                r["age_basis"] = "days since first commit / delivered"
+        elif ev and ev["type"] == "b1h":
+            name = f"{ev['market_type']} / {ev['band']}"
+            r["evidence_class"] = "rows (B1H)"
+            if name in live_cells:
+                r["state"] = live_cells[name]
+                r["basis"] = "box ledgers"
+            elif b1h_file:
+                det = b1h_file[1]
+                r["basis"] = f"box result {b1h_file[0]}"
+                if name in det["identity"]:
+                    r["state"] = "identity_copy"
+                elif name in det["out_of_season"]:
+                    r["state"] = "out_of_season"
+                elif name in det["stale"] or name in det["no_rows"]:
+                    r["state"] = "not_writing"
+                elif name in det["unverifiable"]:
+                    r["state"] = "unverifiable"
+                else:
+                    r["state"] = "running"
+            else:
+                r["state"] = "n/a"
+        elif ev and ev["type"] == "ledger":
+            r["evidence_class"] = "rows"
+            if not on_box:
+                r["state"] = "n/a"
+            else:
+                cls, t = ledger_last_row(repo, ev, now)
+                sp = ev.get("sport") or it.get("sport")
+                start = starts.get(sp) if sp else None
+                if cls == "n/a":
+                    r["state"] = "n/a"
+                elif sp and start == "unreadable":
+                    r["state"] = "unverifiable"
+                elif sp == "MLB" and (start is None or (isinstance(start, datetime) and now - start > timedelta(hours=dto.HONEST_GRACE_H))):
+                    r["state"] = "out_of_season"
+                elif t is None:
+                    r["state"] = "not_writing"
+                else:
+                    floor = (start - timedelta(hours=dto.HONEST_GRACE_H)) if isinstance(start, datetime) else now - timedelta(hours=dto.HONEST_GRACE_H)
+                    r["state"] = "running" if t >= floor else "not_writing"
+                    r["last_row"] = t.strftime("%Y-%m-%dT%H:%MZ")
+        elif ev and ev["type"] == "log":
+            r["evidence_class"] = "log (the cron's product is a log, rows unproven)"
+            if cron_out_of_season(it.get("schedule"), now):
+                r["state"] = "out_of_season"
+            elif not on_box:
+                r["state"] = "n/a"
+            else:
+                p = repo / ev["path"]
+                if not p.exists():
+                    r["state"] = "not_writing"
+                else:
+                    t = datetime.fromtimestamp(p.stat().st_mtime, timezone.utc)
+                    r["last_row"] = t.strftime("%Y-%m-%dT%H:%MZ")
+                    r["state"] = "running" if now - t <= timedelta(hours=cron_window_h(it.get("schedule"), ev.get("max_age_h"))) else "not_writing"
+        if r["state"] == "not_writing":
+            r["gate"] = "defect"
+            r["text"] = f"on in config, no row inside the window (last row {r['last_row'] or 'none found'}); cause not diagnosed here"
+            lr = _utc(r["last_row"]) if r["last_row"] else None
+            if lr:
+                r["age_days"], r["age_basis"] = (now - lr).days, "days since the last row"
+            elif it.get("built_on"):
+                r["age_days"], r["age_basis"] = (now.date() - datetime.fromisoformat(it["built_on"]).date()).days, "days since first commit (no row ever seen)"
+        out.append(r)
+    return {"basis": basis, "items": out}
+
+
+# --------------------------------------------------------------------------- R1 / R2
+def r1_table(res: dict) -> list[dict]:
+    """One row per (phase, kind): built = running + not_writing + off + unverifiable + n/a; out_of_season and identity_copy are not counted."""
+    rows = []
+    for ph in PHASES:
+        for kd in KINDS:
+            sel = [i for i in res["items"] if i["phase"] == ph and i["kind"] == kd]
+            if not sel:
+                continue
+            n = lambda s: sum(1 for i in sel if i["state"] == s)       # noqa: E731
+            built = len(sel) - n("out_of_season") - n("identity_copy")
+            rows.append(dict(phase=ph, kind=kd, built=built, running=n("running"), not_writing=n("not_writing"), off=n("off"), unverifiable=n("unverifiable"),
+                             na=n("n/a"), out_of_season=n("out_of_season"), identity_copy=n("identity_copy")))
+    return rows
+
+
+def r1_text(r: dict) -> str:
+    run = "n/a" if r["na"] and not r["running"] else str(r["running"])
+    extra = [f"{r['not_writing']} not writing", f"{r['off']} off", f"{r['unverifiable']} no readback"]
+    if r["na"]:
+        extra.append(f"{r['na']} need the box")
+    if r["out_of_season"]:
+        extra.append(f"{r['out_of_season']} out of season")
+    if r["identity_copy"]:
+        extra.append(f"{r['identity_copy']} identity-copy")
+    return f"{r['phase']:13} {r['kind']:12} {run:>3} / {r['built']:<3} running · " + " · ".join(extra)
+
+
+def r2_rows(res: dict) -> list[dict]:
+    rows = [i for i in res["items"] if i["state"] in ("off", "not_writing")]
+    return sorted(rows, key=lambda i: (-(i["age_days"] if i["age_days"] is not None else -1), i["id"]))
+
+
+def r2_lines(rows: list[dict], top: int = 10) -> list[str]:
+    by = {g: sum(1 for r in rows if r["gate"] == g) for g in GATES}
+    out = ["R2 by gate: " + " · ".join(f"{g} {n}" for g, n in by.items()) + f" · total {len(rows)}"]
+    for r in rows[:top]:
+        age = f"{r['age_days']} d" if r["age_days"] is not None else "age n/a"
+        out.append(f"R2 {r['id']} [{r['kind']}/{r['phase']}] {r['state']} · gate {r['gate']}: {(r['text'] or '')[:150]} · {age} ({r['age_basis'] or 'no date'})")
+    return out
+
+
+def render(res: dict, all_r2: bool = False) -> str:
+    b = res["basis"]
+    lines = [f"RUNNING (W153.3) - readback basis: {'box ledgers (this checkout holds them)' if b['on_box'] else 'NO ledgers in this checkout; cell runners from box result ' + str(b['b1h_result'])}"
+             + (f", ran {b['b1h_ran']}" if b.get("b1h_ran") else "") + f"; window = B1H grace {b['grace_h']:g} h", "R1 running / built, per phase x kind (never pooled):"]
+    lines += ["  " + r1_text(r) for r in r1_table(res)]
+    rows = r2_rows(res)
+    lines += ["  " + ln for ln in r2_lines(rows, len(rows) if all_r2 else 10)]
+    return "\n".join(lines)
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--repo", default=str(REPO))
+    ap.add_argument("--write", action="store_true", help=f"regenerate {INVENTORY_REL}")
+    ap.add_argument("--check", action="store_true", help="exit 1 if the committed inventory differs from what the code and registries say")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--r2", action="store_true", help="print every R2 row, not the ten oldest")
+    a = ap.parse_args(argv)
+    repo = Path(a.repo)
+    path = repo / INVENTORY_REL
+    inv = build_inventory(repo) if (a.write or a.check) else None
+    if a.write:
+        path.write_text(json.dumps(inv, indent=1, sort_keys=False) + "\n")
+        print(f"wrote {INVENTORY_REL}: {len(inv['items'])} items")
+    if a.check:
+        cur = json.loads(path.read_text()) if path.exists() else {"items": []}  # ledger-read-ok: config / registry / source text or the committed inventory (small), not a ledger
+        bad = _strip(cur) != _strip(inv) or inv["unclassified_pm_keys"]
+        if bad:
+            print(f"DRIFT: {INVENTORY_REL} differs from the code / registries; unclassified PM_* keys: {inv['unclassified_pm_keys']}. Run --write.")
+        return 1 if bad else 0
+    stored = inv if a.write else json.loads(path.read_text())  # ledger-read-ok: config / registry / source text or the committed inventory (small), not a ledger
+    res = evaluate(stored, repo)
+    print(json.dumps(res, indent=1) if a.json else render(res, a.r2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

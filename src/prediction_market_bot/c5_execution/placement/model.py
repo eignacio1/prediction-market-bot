@@ -44,6 +44,7 @@ from __future__ import annotations
 import math
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from prediction_market_bot.c5_execution.placement.join import TAKER
 from prediction_market_bot.quant import money
 
 OPTIONS = ("rest_touch", "rest_inside", "cross", "no_place")
@@ -130,13 +131,25 @@ KEYS: Dict[str, Callable[[dict], str]] = {
 
 
 def cell_of(r: dict, by: Sequence[str]) -> str:
-    return "|".join(KEYS[k](r) for k in by)
+    """W152.4 (GG-2064): an earned-leaf taker order (placement ``earned_leaf_taker``) is its own cell - the cell name plus the
+    placement - whenever ``placement`` is not already part of ``by``, so it is never pooled with the resting orders of its arm."""
+    cell = "|".join(KEYS[k](r) for k in by)
+    return cell + "|" + TAKER if "placement" not in by and r.get("placement") == TAKER else cell
 
 
-def _group(records: Iterable[dict], by: Sequence[str]) -> Dict[str, List[dict]]:
+def is_taker_cell(cell: str) -> bool:
+    return cell.endswith("|" + TAKER)
+
+
+def _group(records: Iterable[dict], by: Sequence[str], taker: str = "split") -> Dict[str, List[dict]]:
+    """Group by cell. ``taker="split"`` (the fill and selection tables) gives a taker order its own cell; ``"drop"`` (the option
+    tables, which compare resting placements inside a cell) leaves taker orders out of the cell and its counts."""
     out: Dict[str, List[dict]] = {}
     for r in records:
-        out.setdefault(cell_of(r, by), []).append(r)
+        c = cell_of(r, by)
+        if taker == "drop" and is_taker_cell(c):
+            continue
+        out.setdefault(c, []).append(r)
     return out
 
 
@@ -207,7 +220,7 @@ def option_table(records: Iterable[dict], by: Sequence[str] = ("arm",), min_n: i
     and the best supported one. ``placement`` must not be in ``by``: the options are compared inside a cell."""
     assert "placement" not in by, "options are compared inside a cell"
     out = {}
-    for cell, rs in sorted(_group(records, by).items()):
+    for cell, rs in sorted(_group(records, by, taker="drop").items()):
         row: dict = {"no_place": {"net": 0.0, "n": len(rs)}}
         for opt in ("rest_touch", "rest_inside"):
             ors = [r for r in rs if (r.get("placement") or "rest_touch") == opt and same_cancel_rule(r)]
@@ -293,7 +306,7 @@ def option_net_clustered(records: Iterable[dict], by: Sequence[str] = ("arm",)) 
     rest_touch is on the same orders (``cross_minus_rest``)."""
     assert "placement" not in by
     out = {}
-    for cell, rs in sorted(_group(records, by).items()):
+    for cell, rs in sorted(_group(records, by, taker="drop").items()):
         res = [r for r in rs if (r.get("placement") or "rest_touch") == "rest_touch" and same_cancel_rule(r) and edge(r) is not None]
         sp = [r for r in res if r.get("spread") is not None]
 

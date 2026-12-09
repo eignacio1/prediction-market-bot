@@ -1,0 +1,2 @@
+task = "order_attribution_read"
+note = "W153.2: per-day order attribution since 11-06; why NBA fills stopped after 12-03 (counts only, no settlement join)"

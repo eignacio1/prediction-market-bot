@@ -341,24 +341,34 @@ def pending_cancels(p: Optional[Path] = None) -> dict[str, dict]:
     sched: dict[str, dict] = {}
     done: set[str] = set()
     transient: Counter = Counter()
-    # W131.2 / GG-2014: stream the log (the sweeper calls this every 10 s) and keep only the full
-    # cancel_scheduled record -- other event rows are dropped as read, not held as a whole-file list.
+    # W131.2 / GG-2014: stream the log (the sweeper calls this every 10 s). W153.1 / GG-2060: hold only what is still pending.
+    # The old loop kept the full cancel_scheduled record of EVERY order ever logged and filtered at the end (121 MB heap on a
+    # 116 MB log of 88k orders). Now a record is dropped the moment its order is done, and a scheduled row for an order already
+    # done is never kept; the result is the same set of records, since "done" wins whatever the row order. Lines without a
+    # '"cancel_' substring cannot be a cancel event (json.dumps writes ``"event": "cancel_..."``), so they are not parsed.
     with p.open() as fh:
         for line in fh:
+            if '"cancel_' not in line:
+                continue
             try:
                 r = json.loads(line)
             except ValueError:
                 continue
             ev = r.get("event")
+            oid = r.get("order_id")
             if ev == "cancel_scheduled":
-                sched[r["order_id"]] = r
+                oid = r["order_id"]
+                if oid not in done:
+                    sched[oid] = r
             elif ev == "cancel_failed" and r.get("venue_transient"):
-                transient[r.get("order_id")] += 1
-                if transient[r.get("order_id")] >= SWEEP_MAX_TRANSIENT:
-                    done.add(r.get("order_id"))
+                transient[oid] += 1
+                if transient[oid] >= SWEEP_MAX_TRANSIENT:
+                    done.add(oid)
+                    sched.pop(oid, None)
             elif ev in CANCEL_DONE_EVENTS:
-                done.add(r.get("order_id"))
-    return {oid: r for oid, r in sched.items() if oid not in done}
+                done.add(oid)
+                sched.pop(oid, None)
+    return sched
 
 
 def sweep_overdue(client: Any, now_ts: Optional[float] = None) -> int:

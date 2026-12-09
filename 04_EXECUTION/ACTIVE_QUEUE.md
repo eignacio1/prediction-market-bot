@@ -94,7 +94,7 @@ made -0.4c [-3.6, +2.5] on 196 independent 2025 NFL games (detectable >= 4.8c); 
 parked for R&D). **Not closed:** 152.1 #760 (NHL runner 194 -> 76.5 MB without pandas; live_v2 103.5 MB) and 152.4 #758 (taker fills on their
 own row) are green-in-design but now CONFLICT with main; 152.3 #759 (NHL xG: no leaf-arm above zero after costs on 1,309 games, closed, parked)
 is a draft. All three went red only because the window's D13 flip broke four guard tests on main (W97; fixed on main f8dae38). 153.1 and
-153.2 land #760 and #758 as their first step; the window lands #759.
+153.2 land #760 and #758 as their first step. **#759 NOT landed (04:20Z 12-09):** CI green at its head but the PR is a draft and conflicts with main (its branch carries old pre-squash commits; the real conflict is one DECISION_LOG row). The window's rebase passed 114 tests locally, but the force-push to the terminal's branch was denied and not worked around; its handoff (SESSION_HANDOFF_20261209T0210Z_W152_3.md) is not on main yet. Landing needs a terminal session (rebase its own 5 commits onto main, mark ready, merge) or Earl's OK to force-push.
 
 **Pillars: 4 + 2 PLUMBING** (exception to the one-plumbing cap, stated: 153.3 is the operator-requested RUNNING measure, B-203, and the fill stall means
 the demo arm path is effectively down). 153.1 PLUMBING (memory) · 153.2 EXECUTION, post-incident (the fill stall, B-204) · 153.3 MEASURE

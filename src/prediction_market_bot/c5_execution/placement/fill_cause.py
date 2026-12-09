@@ -28,6 +28,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 from prediction_market_bot import io_jsonl
 from prediction_market_bot.c5_execution.placement import fill_join as fj
+from prediction_market_bot.c5_execution.placement.join import TAKER
 from prediction_market_bot.c5_execution.placement.fill_model import family_of
 from prediction_market_bot.timeparse import parse_ts
 
@@ -185,7 +186,9 @@ def analyse(recs: List[dict], orders: List[dict], cancels: Dict[str, datetime], 
         o = by_id.get(str(r["order_id"]))
         if o is None:
             continue
-        key = (str(r.get("sport") or "?").upper(), family_of(r.get("series")), str(r.get("arm")), str(r.get("side")))
+        # W152.4 (GG-2064): an earned-leaf taker order is its own book ("RIDE [earned_leaf_taker]"), never inside its arm's resting book
+        arm = str(r.get("arm")) + (" [%s]" % TAKER if r.get("placement") == TAKER else "")
+        key = (str(r.get("sport") or "?").upper(), family_of(r.get("series")), arm, str(r.get("side")))
         books[key].append({"r": r, "o": o})
     stats = {"trade_calls": 0, "trade_failed": 0}
     rows = []
@@ -254,6 +257,8 @@ def analyse(recs: List[dict], orders: List[dict], cancels: Dict[str, datetime], 
             bp[pl][0] += 1
             bp[pl][1] += 1 if x["r"]["filled"] else 0
         row["by_placement"] = {k: {"resolved": v[0], "filled": v[1]} for k, v in sorted(bp.items())}
+        if key[2].endswith("[%s]" % TAKER):
+            row["placement"] = TAKER
         rows.append(row)
     rows.sort(key=lambda r: (-r["placed"], r["sport"], r["family"], r["arm"], r["side"]))
     return {"books": rows, "trade_stats": stats}
@@ -262,6 +267,8 @@ def analyse(recs: List[dict], orders: List[dict], cancels: Dict[str, datetime], 
 def sport_totals(books: List[dict]) -> dict:
     out: Dict[str, dict] = {}
     for b in books:
+        if b.get("placement") == TAKER:  # W152.4: the taker book is reported as its own book, never inside a sport's total
+            continue
         s = out.setdefault(b["sport"], {"placed": 0, "resolved": 0, "filled": 0, "no_book": 0, **{c: 0 for c in CAUSES}, "cause_n": 0})
         for k in ("placed", "resolved", "filled", "no_book"):
             s[k] += b[k]
