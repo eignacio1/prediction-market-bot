@@ -15,7 +15,7 @@ from collections import Counter
 from typing import Optional, Sequence
 
 ARCHIVE_REPO = "eignacio1/sports-intel-archive"
-ARCHIVE_SHA = "ab9951c37958af812fd170c544399cf75825d561"
+ARCHIVE_SHA = "8243720dce1d669db74e37e04390ab567d52f153"
 SPLIT_NAMES = ("goalie@game", "officials@game", "availability@game")
 REF_K = 20.0
 
