@@ -163,7 +163,6 @@ NO_PATH: dict[str, str] = {
     "asset:muse_nhl_xg_lines_edge_sources": "the group's only reader is filters/nhl_archive_xg.py behind PM_NHL_ARCHIVE_XG (OFF); no row field names it",
     "asset:muse_nhl_goalie_starts_workload": "read by nhl_depth behind NHL_MUSE_DIR (shadow tag, split_applied False); a goalie leaf count in shadow rows is a TO RUN read, not a field this probe checks",
     "asset:muse_nba_referees": "profiles loaded by filter_supply; the S5 ref_crew leaf is logged only and unknown in production (GG-2070); no row field names it",
-    "switch:ARM_BOOK_CAPS": "a cap profile; the order row names no cap profile, only a skip row when a cap binds",
     "switch:PM_NFL_PER_LEAF_SCOPE": "scope switch; the order row names no scope, only the orders it lets through",
     "switch:PM_POT_OF_GOLD_ARM": "arm in the evidence pipeline; its state is written only inside the evidence_weekly cron (not installed)",
 }
