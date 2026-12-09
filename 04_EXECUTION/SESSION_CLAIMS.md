@@ -1708,3 +1708,4 @@
 | 2026-12-09T17:40:34Z | W155.3 | CLOSED — W155.3: audited then froze H-POOLED-1 (F 2026-12-14; looks on the first Tuesday 10:00Z on or after n_k; decision about 2027-01-26), built the once-only look scorer and a counts-only box task, all OFF. (commit `PR #778`) |
 | 2026-12-09T20:51:18Z | W155.1 | CLOSED — W155.1: fill_cause now reads the DEMO tape; sweep done; demo fills were production-priced buys crossing resting demo asks; why that liquidity left is UNKNOWN until demo_liquidity_read (built, not run) is run (commit `2b3b5ec`) |
 | 2026-12-09T20:51:32Z | W155.1 | CLOSED — merge confirmed, HEAD (23b450e) is ancestor of origin/main — GG-2073: fill_cause fixed to demo tape, sweep listed, demo_liquidity_read built not run; PR #776 merged |
+| 2026-12-09T17:22:31Z | GG-2073,GG-527 | W155.2 prod counterfactual fill read; PURPOSE: EXECUTION counterfactual beside E1 (labelled, outside E1-E3) |
