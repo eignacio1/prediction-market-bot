@@ -13,4 +13,8 @@ Checked before drafting:
 - [ ] Registry / RUNTIME_REGISTRY / deploy env for every cell, switch or install the wave names (built? on since when?).
 - [ ] Every claim about which venue / file / endpoint a number came from, read at the call that fetched it (W101).
 - [ ] DOCTRINE.md, OPERATOR_DIRECTIVES.md, top of ROLLING_BACKLOG, newest PROJECT_REVIEW_*.
-- [ ] A read-only fact agent filled or checked this table when the wave touches more than ~10 items.
+- [ ] Every factual line in every block (file names, functions, switches, cells, tests, rulings, numbers) traced by the window to a row above.
+
+**Ownership (operator 12-09 13:33 PT):** tactical correctness is the window's, finished before the auditor sees the wave. The auditor shapes
+strategy (doctrine drift, what's missing, sequencing, the biggest unraised gap). A tactical must-fix from the auditor is a window error and is
+logged in WINDOW_ERROR_LOG the same turn.
