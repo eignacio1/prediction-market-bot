@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 225 of 237 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 226 of 238 are auto and unreviewed.
 
-**Counts:** Core=172 (134 OPEN), MLB=21 (7 OPEN), NBA=27 (17 OPEN), NHL=17 (12 OPEN) — 237 live gaps.
+**Counts:** Core=173 (135 OPEN), MLB=21 (7 OPEN), NBA=27 (17 OPEN), NHL=17 (12 OPEN) — 238 live gaps.
 
-## Core (172)
+## Core (173)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -178,6 +178,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2068 — RESOLVED · LOW _(auto)_: `arm_orders_read` exceeds the 900 s box timeout (exit 124, 12-08 10:34Z), so the per-arm order read was dark d
 - GG-2073 — OPEN · HIGH _(auto)_: The "no flow at our price" cause read for demo orders was measured on the PRODUCTION tape; the demo fill stall
 - GG-2074 — OPEN · LOW _(auto)_: 19 built items have no evidence path, so they cannot count as running (found by W154.2)
+- GG-2076 — OPEN · LOW _(auto)_: H-POOLED-1's power rests on a row-pooled sd (0.287); the equal-weight per-game sd of the frozen statistic is n
 
 ## MLB (21)
 

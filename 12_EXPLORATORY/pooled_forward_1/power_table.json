@@ -11,7 +11,7 @@
  ],
  "candidates": {
   "A": {
-   "decision_date_expected": "2027-01-22",
+   "decision_date_expected": "2027-01-26",
    "design_effect": 0.03,
    "detectable_net_at_season_end_fixed_n": 0.0171,
    "games_per_week_pooled": 111.5,
@@ -24,7 +24,8 @@
      "fixed_sample_2.485_sd_over_sqrt_n": 0.0657,
      "info_fraction": 0.2,
      "look": 1,
-     "n_games": 118
+     "n_games": 118,
+     "reach_date": "2026-12-22"
     },
     {
      "boundary_z": 2.887,
@@ -33,34 +34,38 @@
      "fixed_sample_2.485_sd_over_sqrt_n": 0.0466,
      "info_fraction": 0.4,
      "look": 2,
-     "n_games": 235
+     "n_games": 235,
+     "reach_date": "2026-12-29"
     },
     {
      "boundary_z": 2.295,
-     "date": "2027-01-06",
+     "date": "2027-01-12",
      "detectable_net_80pct_by_this_look": 0.0478,
      "fixed_sample_2.485_sd_over_sqrt_n": 0.038,
      "info_fraction": 0.6,
      "look": 3,
-     "n_games": 353
+     "n_games": 353,
+     "reach_date": "2027-01-06"
     },
     {
      "boundary_z": 1.961,
-     "date": "2027-01-13",
+     "date": "2027-01-19",
      "detectable_net_80pct_by_this_look": 0.0368,
      "fixed_sample_2.485_sd_over_sqrt_n": 0.0329,
      "info_fraction": 0.8,
      "look": 4,
-     "n_games": 470
+     "n_games": 470,
+     "reach_date": "2027-01-13"
     },
     {
      "boundary_z": 1.741,
-     "date": "2027-01-22",
+     "date": "2027-01-26",
      "detectable_net_80pct_by_this_look": 0.03,
      "fixed_sample_2.485_sd_over_sqrt_n": 0.0295,
      "info_fraction": 1.0,
      "look": 5,
-     "n_games": 587
+     "n_games": 587,
+     "reach_date": "2027-01-22"
     }
    ],
    "n_max_games": 587,
@@ -100,7 +105,7 @@
    ]
   },
   "B": {
-   "decision_date_expected": "2027-01-25",
+   "decision_date_expected": "2027-01-26",
    "design_effect": 0.03,
    "detectable_net_at_season_end_fixed_n": 0.0177,
    "games_per_week_pooled": 111.5,
@@ -113,43 +118,48 @@
      "fixed_sample_2.485_sd_over_sqrt_n": 0.0657,
      "info_fraction": 0.2,
      "look": 1,
-     "n_games": 127
+     "n_games": 127,
+     "reach_date": "2026-12-22"
     },
     {
      "boundary_z": 2.887,
-     "date": "2026-12-30",
+     "date": "2027-01-05",
      "detectable_net_80pct_by_this_look": 0.0699,
      "fixed_sample_2.485_sd_over_sqrt_n": 0.0466,
      "info_fraction": 0.4,
      "look": 2,
-     "n_games": 253
+     "n_games": 253,
+     "reach_date": "2026-12-30"
     },
     {
      "boundary_z": 2.295,
-     "date": "2027-01-07",
+     "date": "2027-01-12",
      "detectable_net_80pct_by_this_look": 0.0478,
      "fixed_sample_2.485_sd_over_sqrt_n": 0.038,
      "info_fraction": 0.6,
      "look": 3,
-     "n_games": 380
+     "n_games": 380,
+     "reach_date": "2027-01-07"
     },
     {
      "boundary_z": 1.961,
-     "date": "2027-01-16",
+     "date": "2027-01-19",
      "detectable_net_80pct_by_this_look": 0.0368,
      "fixed_sample_2.485_sd_over_sqrt_n": 0.0329,
      "info_fraction": 0.8,
      "look": 4,
-     "n_games": 506
+     "n_games": 506,
+     "reach_date": "2027-01-16"
     },
     {
      "boundary_z": 1.741,
-     "date": "2027-01-25",
+     "date": "2027-01-26",
      "detectable_net_80pct_by_this_look": 0.03,
      "fixed_sample_2.485_sd_over_sqrt_n": 0.0295,
      "info_fraction": 1.0,
      "look": 5,
-     "n_games": 632
+     "n_games": 632,
+     "reach_date": "2027-01-25"
     }
    ],
    "n_max_games": 632,
@@ -178,7 +188,7 @@
    ]
   },
   "C": {
-   "decision_date_expected": "2027-01-25",
+   "decision_date_expected": "2027-01-26",
    "design_effect": 0.03,
    "detectable_net_at_season_end_fixed_n": 0.0177,
    "games_per_week_pooled": 111.5,
@@ -191,43 +201,48 @@
      "fixed_sample_2.485_sd_over_sqrt_n": 0.0657,
      "info_fraction": 0.2,
      "look": 1,
-     "n_games": 127
+     "n_games": 127,
+     "reach_date": "2026-12-22"
     },
     {
      "boundary_z": 2.887,
-     "date": "2026-12-30",
+     "date": "2027-01-05",
      "detectable_net_80pct_by_this_look": 0.0699,
      "fixed_sample_2.485_sd_over_sqrt_n": 0.0466,
      "info_fraction": 0.4,
      "look": 2,
-     "n_games": 253
+     "n_games": 253,
+     "reach_date": "2026-12-30"
     },
     {
      "boundary_z": 2.295,
-     "date": "2027-01-07",
+     "date": "2027-01-12",
      "detectable_net_80pct_by_this_look": 0.0478,
      "fixed_sample_2.485_sd_over_sqrt_n": 0.038,
      "info_fraction": 0.6,
      "look": 3,
-     "n_games": 380
+     "n_games": 380,
+     "reach_date": "2027-01-07"
     },
     {
      "boundary_z": 1.961,
-     "date": "2027-01-16",
+     "date": "2027-01-19",
      "detectable_net_80pct_by_this_look": 0.0368,
      "fixed_sample_2.485_sd_over_sqrt_n": 0.0329,
      "info_fraction": 0.8,
      "look": 4,
-     "n_games": 506
+     "n_games": 506,
+     "reach_date": "2027-01-16"
     },
     {
      "boundary_z": 1.741,
-     "date": "2027-01-25",
+     "date": "2027-01-26",
      "detectable_net_80pct_by_this_look": 0.03,
      "fixed_sample_2.485_sd_over_sqrt_n": 0.0295,
      "info_fraction": 1.0,
      "look": 5,
-     "n_games": 632
+     "n_games": 632,
+     "reach_date": "2027-01-25"
     }
    ],
    "n_max_games": 632,

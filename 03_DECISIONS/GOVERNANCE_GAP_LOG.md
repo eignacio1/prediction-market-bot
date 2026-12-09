@@ -3005,3 +3005,10 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **What:** Rule 3 bars "no NBA or NHL game row from the 2026-27 season ... in any score this wave". Block 154.4 asks for CLV on "every family x arm", rows before 2026-11-12 only. Every NBA / NHL row in the ledger is 2026-27 (the W110.5 corpus: NBA 10-20 to 11-10, NHL 10-03 to 11-11), so the two cannot both hold. The block does not say in words that it overrides rule 3.
 **Fix (the window's ruling):** `scripts/clv_family_read.py` defaults to `--sports NFL,MLB`; NBA and NHL game START times are read only to set the v1 map's 70/30 split (no price, outcome or CLV). To score NBA / NHL pre-11-12 rows the window rules that rule 3 allows it for this reader, then files the box task with `--sports NFL,MLB,NBA,NHL`. Not verified: whether any NBA / NHL forward test's rows start before 11-12 (so a pre-11-12 CLV would leak nothing).
 **Measure:** PROOF P3 (CLV coverage by family x arm). Class W for the gap burner this wave.
+
+### GG-2076 — H-POOLED-1's power rests on a row-pooled sd (0.287); the equal-weight per-game sd of the frozen statistic is not measured (found by the W155.3 audit)
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-09 · W155.3 · **Pillar:** PROOF
+**What:** `power_table.py` takes sd from the 90% game-clustered bootstrap of the row-pooled mean (W110.5 tables), but H-POOLED-1's statistic is the equal-weight mean of per-game means. The two scales differ (games average about 56 / 62 / 37 rows in NFL / NBA / NHL); a 10 to 15% higher sd needs 21 to 32% more games and moves look 5 from about 01-26 to about 02-02. The running-sd z stays valid; only the power claim is unproven. PREREG_POOLED_1 §3 labels it.
+**Fix:** `TO RUN` (window, one at a time): compute the equal-weight per-game sd and mean on pre-2026-11-12 held-out games for the three families, and report the implied n_max. n_max may be re-planned only before F (2026-12-14); after F it is fixed. Class W for the gap burner.
+**Measure:** PROOF P3 (power stated for the statistic actually tested).
