@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 227 of 239 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 228 of 240 are auto and unreviewed.
 
-**Counts:** Core=174 (136 OPEN), MLB=21 (7 OPEN), NBA=27 (17 OPEN), NHL=17 (12 OPEN) — 239 live gaps.
+**Counts:** Core=174 (136 OPEN), MLB=21 (7 OPEN), NBA=27 (17 OPEN), NHL=18 (13 OPEN) — 240 live gaps.
 
 ## Core (174)
 
@@ -235,7 +235,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2046 — OPEN · HIGH _(auto)_: NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provi
 - GG-2070 — OPEN · MEDIUM _(auto)_: Muse's NBA lineups source (parlae.io) is gone: both 12-08 slots MISSED, and no NBA lineup or referee snapshot 
 
-## NHL (17)
+## NHL (18)
 
 - GG-403 — PARTIALLY RESOLVED · MEDIUM _(auto)_: NHL Kalshi OT/SO settlement treatment and TEAM_ALIASES unverified
 - GG-405 — OPEN · LOW _(auto)_: NHL shadow: T1 abstentions uninvestigated, T3 cron-window coverage and 2026 schedule match unverified, travel 
@@ -254,3 +254,4 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2066 — OPEN · MEDIUM _(auto)_: `nhl_depth.starts_from_tables` raises NameError (`pd` is not imported at module level), so `default_store()` r
 - GG-2071 — OPEN · MEDIUM _(auto)_: Muse NHL snapshots never reach the box: `exp_output/NHL_MUSE` is empty since 2026-11-26 (found by W153.5)
 - GG-2072 — OPEN · LOW _(auto)_: Muse daily snapshot files nothing reads: NHL `refs-*`, NBA `lineups-*` and `refs-*`; the xG family's real loca
+- GG-2078 — OPEN · LOW _(auto)_: NHL-only multigame combos have no pricer: 3,950 open, none priceable end to end (found by W156.4's count)

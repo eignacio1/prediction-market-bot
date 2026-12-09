@@ -1,5 +1,6 @@
 # Session handoff — W156.4 (pot of gold: NFL / NHL multigame combos), 2026-12-09
 
+**State:** NFL multigame shadow writer built and tested, flag OFF, registry entry paused (not installed). Pooled PREREG is a DRAFT for Earl, not frozen. NHL not built. Nothing switched on. PR #786.
 <!-- session-meta
 task_id: W156.4
 tier: STANDARD
