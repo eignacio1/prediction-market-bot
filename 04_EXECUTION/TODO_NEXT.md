@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-09T05:10:00Z (W153.6 — W153.6: Muse shot-zone split on 294 held-out spread/total games made -2.5c [-3.8,-1.2]; does not hold across markets (parked).) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T0420Z_W153_6.md` for full session detail.
+**Last reviewed:** 2026-12-09T05:45:00Z (W153.5 — W153.5: none of Muse's 6 snapshot families reached the box; NHL vendoring built, switched on (Earl approved), pin bump in PR 769) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T0500Z_W153_5.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.

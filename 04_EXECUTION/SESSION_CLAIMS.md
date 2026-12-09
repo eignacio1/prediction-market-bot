@@ -1693,3 +1693,4 @@
 | 2026-12-09T05:17:29Z | W153.2 | CLOSED — merge confirmed, HEAD (6eec81d) is ancestor of origin/main — #758, #766, #767 merged; fill stall not code/placement/lifetime/mix, two market-side candidates, TO RUN fill_cause_read; GG-2067/2068 |
 | 2026-12-09T05:29:02Z | W153.6 | CLOSED — W153.6: Muse shot-zone split on 294 held-out spread/total games made -2.5c [-3.8,-1.2]; does not hold across markets (parked). (commit `63f811d`) |
 | 2026-12-09T05:29:12Z | W153.6 | CLOSED — merge confirmed, HEAD (47b77ed) is ancestor of origin/main — Muse shot-zone split does not hold across spreads/totals (-2.5c, 294 games); PR 768 merged |
+| 2026-12-09T05:33:49Z | W153.5 | CLOSED — W153.5: none of Muse's 6 snapshot families reached the box; NHL vendoring built, switched on (Earl approved), pin bump in PR 769 (commit `54ff73a`) |
