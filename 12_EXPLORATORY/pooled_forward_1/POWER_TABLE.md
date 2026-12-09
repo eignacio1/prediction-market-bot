@@ -5,15 +5,15 @@ Boundaries (z): 4.232, 2.887, 2.295, 1.961, 1.741. n_max is 1.03x the fixed-samp
 
 ## A. MODEL_FADE pooled across leaves, handicap-line families
 
-Sports NBA/NFL/NHL, 111.5 games a week pooled, per-game sd 0.287. Powered for +0.03 net per contract: **n_max 587 games, expected decision date 2027-01-22**. Games through the last season end 1741 (fixed-sample detectable net there: 0.0171).
+Sports NBA/NFL/NHL, 111.5 games a week pooled, per-game sd 0.287. Powered for +0.03 net per contract: **n_max 587 games, expected decision date 2027-01-26**. Games through the last season end 1741 (fixed-sample detectable net there: 0.0171).
 
-| look | games | expected date | boundary z | smallest net detected at 80% by this look | fixed-sample 2.485 sd / sqrt(n) |
+| look | games | expected read date (Tuesday rule) | boundary z | smallest net detected at 80% by this look | fixed-sample 2.485 sd / sqrt(n) |
 |---|---|---|---|---|---|
 | 1 | 118 | 2026-12-22 | 4.23 | 0.1345 | 0.0657 |
 | 2 | 235 | 2026-12-29 | 2.89 | 0.0699 | 0.0466 |
-| 3 | 353 | 2027-01-06 | 2.29 | 0.0478 | 0.0380 |
-| 4 | 470 | 2027-01-13 | 1.96 | 0.0368 | 0.0329 |
-| 5 | 587 | 2027-01-22 | 1.74 | 0.0300 | 0.0295 |
+| 3 | 353 | 2027-01-12 | 2.29 | 0.0478 | 0.0380 |
+| 4 | 470 | 2027-01-19 | 1.96 | 0.0368 | 0.0329 |
+| 5 | 587 | 2027-01-26 | 1.74 | 0.0300 | 0.0295 |
 
 P(boundary crossed by the decision date) given the true net per contract: 0.0: 5%, 0.01: 20%, 0.0233: 61%, 0.03: 80%, 0.05: 99%
 
@@ -22,15 +22,15 @@ P(boundary crossed by the decision date) given the true net per contract: 0.0: 5
 
 ## B. RIDE the favourite after a down-move (market-state split), pooled across families and sports
 
-Sports NBA/NFL/NHL, 111.5 games a week pooled, per-game sd 0.298. Powered for +0.03 net per contract: **n_max 632 games, expected decision date 2027-01-25**. Games through the last season end 1741 (fixed-sample detectable net there: 0.0177).
+Sports NBA/NFL/NHL, 111.5 games a week pooled, per-game sd 0.298. Powered for +0.03 net per contract: **n_max 632 games, expected decision date 2027-01-26**. Games through the last season end 1741 (fixed-sample detectable net there: 0.0177).
 
-| look | games | expected date | boundary z | smallest net detected at 80% by this look | fixed-sample 2.485 sd / sqrt(n) |
+| look | games | expected read date (Tuesday rule) | boundary z | smallest net detected at 80% by this look | fixed-sample 2.485 sd / sqrt(n) |
 |---|---|---|---|---|---|
 | 1 | 127 | 2026-12-22 | 4.23 | 0.1345 | 0.0657 |
-| 2 | 253 | 2026-12-30 | 2.89 | 0.0699 | 0.0466 |
-| 3 | 380 | 2027-01-07 | 2.29 | 0.0478 | 0.0380 |
-| 4 | 506 | 2027-01-16 | 1.96 | 0.0368 | 0.0329 |
-| 5 | 632 | 2027-01-25 | 1.74 | 0.0300 | 0.0295 |
+| 2 | 253 | 2027-01-05 | 2.89 | 0.0699 | 0.0466 |
+| 3 | 380 | 2027-01-12 | 2.29 | 0.0478 | 0.0380 |
+| 4 | 506 | 2027-01-19 | 1.96 | 0.0368 | 0.0329 |
+| 5 | 632 | 2027-01-26 | 1.74 | 0.0300 | 0.0295 |
 
 P(boundary crossed by the decision date) given the true net per contract: 0.0: 5%, 0.01: 20%, 0.0233: 61%, 0.03: 80%, 0.05: 99%
 
@@ -44,15 +44,15 @@ P(boundary crossed by the decision date) given the true net per contract: 0.0: 5
 
 ## C. no bet on the first shadow row of a ticker ('na' move bin), pooled
 
-Sports NBA/NFL/NHL, 111.5 games a week pooled, per-game sd 0.298. Powered for +0.03 net per contract: **n_max 632 games, expected decision date 2027-01-25**. Games through the last season end 1741 (fixed-sample detectable net there: 0.0177).
+Sports NBA/NFL/NHL, 111.5 games a week pooled, per-game sd 0.298. Powered for +0.03 net per contract: **n_max 632 games, expected decision date 2027-01-26**. Games through the last season end 1741 (fixed-sample detectable net there: 0.0177).
 
-| look | games | expected date | boundary z | smallest net detected at 80% by this look | fixed-sample 2.485 sd / sqrt(n) |
+| look | games | expected read date (Tuesday rule) | boundary z | smallest net detected at 80% by this look | fixed-sample 2.485 sd / sqrt(n) |
 |---|---|---|---|---|---|
 | 1 | 127 | 2026-12-22 | 4.23 | 0.1345 | 0.0657 |
-| 2 | 253 | 2026-12-30 | 2.89 | 0.0699 | 0.0466 |
-| 3 | 380 | 2027-01-07 | 2.29 | 0.0478 | 0.0380 |
-| 4 | 506 | 2027-01-16 | 1.96 | 0.0368 | 0.0329 |
-| 5 | 632 | 2027-01-25 | 1.74 | 0.0300 | 0.0295 |
+| 2 | 253 | 2027-01-05 | 2.89 | 0.0699 | 0.0466 |
+| 3 | 380 | 2027-01-12 | 2.29 | 0.0478 | 0.0380 |
+| 4 | 506 | 2027-01-19 | 1.96 | 0.0368 | 0.0329 |
+| 5 | 632 | 2027-01-26 | 1.74 | 0.0300 | 0.0295 |
 
 P(boundary crossed by the decision date) given the true net per contract: 0.0: 5%, 0.01: 20%, 0.0233: 61%, 0.03: 80%, 0.05: 99%
 

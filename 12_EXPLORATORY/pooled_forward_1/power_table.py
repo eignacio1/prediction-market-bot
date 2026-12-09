@@ -64,6 +64,11 @@ def date_of(n, sports):
     return hi
 
 
+def look_tuesday(d):
+    """PREREG rule (W155.3): a look is read on the first Tuesday on or after the day n is reached (10:00 UTC)."""
+    return None if d is None else d + timedelta(days=(1 - d.weekday()) % 7)
+
+
 def spend(t):
     return min(ALPHA, 2.0 * (1.0 - ND.cdf(ND.inv_cdf(1 - ALPHA / 2) / math.sqrt(t))))
 
@@ -154,7 +159,7 @@ def main():
             dk = psi_k[k] / math.sqrt(n_max) * sd                               # = theta_k * sd, theta_k = psi_k / sqrt(n_max)
             d_fix = 2.485 * sd / math.sqrt(n_k)
             looks.append({"look": k + 1, "info_fraction": t[k], "boundary_z": round(cs[k], 3), "n_games": n_k,
-                          "date": (date_of(n_k, sports).isoformat() if date_of(n_k, sports) else None), "detectable_net_80pct_by_this_look": round(dk, 4),
+                          "date": (look_tuesday(date_of(n_k, sports)).isoformat() if date_of(n_k, sports) else None), "reach_date": (date_of(n_k, sports).isoformat() if date_of(n_k, sports) else None), "detectable_net_80pct_by_this_look": round(dk, 4),
                           "fixed_sample_2.485_sd_over_sqrt_n": round(d_fix, 4)})
         n_season = int(games_by(max(SEASON_END[s] for s in sports), sports))
         d_season = 2.485 * sd / math.sqrt(n_season)
@@ -163,7 +168,7 @@ def main():
         for eff in (0.0, 0.01, 0.0233, 0.03, 0.05):
             pc[str(eff)] = round(cum_cross(Z, cs, (eff / sd) * math.sqrt(n_max), K - 1), 3)
         row = {"name": c["name"], "sports": list(sports), "sd_per_game": round(sd, 3), "games_per_week_pooled": round(sum(GAMES_PER_WEEK[s] for s in sports), 1),
-               "design_effect": DELTA_DESIGN, "n_max_games": n_max, "decision_date_expected": (date_of(n_max, sports).isoformat() if date_of(n_max, sports) else None),
+               "design_effect": DELTA_DESIGN, "n_max_games": n_max, "decision_date_expected": (look_tuesday(date_of(n_max, sports)).isoformat() if date_of(n_max, sports) else None),
                "games_through_season_end": n_season, "detectable_net_at_season_end_fixed_n": round(d_season, 4), "looks": looks,
                "p_cross_by_decision_date_given_true_net": pc, "notes": {k: v for k, v in c.items() if k in ("backward_heldout", "backward_pooled_mean_games_weighted", "sd_low", "sd_high")}}
         if key == "B":
@@ -198,7 +203,7 @@ def render(doc):
               "Sports %s, %s games a week pooled, per-game sd %.3f. Powered for +%.2f net per contract: **n_max %d games, expected decision date %s**. Games through the last season end %d (fixed-sample detectable net there: %.4f)." % (
                   "/".join(r["sports"]), r["games_per_week_pooled"], r["sd_per_game"], r["design_effect"], r["n_max_games"], r["decision_date_expected"],
                   r["games_through_season_end"], r["detectable_net_at_season_end_fixed_n"]), "",
-              "| look | games | expected date | boundary z | smallest net detected at 80% by this look | fixed-sample 2.485 sd / sqrt(n) |", "|---|---|---|---|---|---|"]
+              "| look | games | expected read date (Tuesday rule) | boundary z | smallest net detected at 80% by this look | fixed-sample 2.485 sd / sqrt(n) |", "|---|---|---|---|---|---|"]
         for l in r["looks"]:
             L.append("| %d | %d | %s | %.2f | %.4f | %.4f |" % (l["look"], l["n_games"], l["date"], l["boundary_z"], l["detectable_net_80pct_by_this_look"], l["fixed_sample_2.485_sd_over_sqrt_n"]))
         L += ["", "P(boundary crossed by the decision date) given the true net per contract: " + ", ".join("%s: %.0f%%" % (k, 100 * v) for k, v in r["p_cross_by_decision_date_given_true_net"].items()), ""]
