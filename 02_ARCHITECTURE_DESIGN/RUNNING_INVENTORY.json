@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T16:02:46Z",
+ "generated": "2026-12-09T16:50:14Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 44,
+ "pm_keys_found": 45,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_CANDIDATE_ARMS": "default-ON kill switch (shadow_route.py: on unless 'off')",
@@ -3981,14 +3981,16 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NBA",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-08",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
-   "cfg": "off",
+   "evidence": {
+    "type": "none",
+    "why": "profiles loaded by filter_supply; the S5 ref_crew leaf is logged only and unknown in production (GG-2070); no row field names it",
+    "gg": "GG-2074"
+   },
+   "cfg": "on",
    "registry_status": "static",
-   "consumers": 0,
-   "gate": "switch",
-   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+   "consumers": 1
   },
   {
    "id": "asset:muse_nfl_charting_motion_play_action",
@@ -4219,14 +4221,16 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NHL",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-08",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
-   "cfg": "off",
+   "evidence": {
+    "type": "none",
+    "why": "read by nhl_depth behind NHL_MUSE_DIR (shadow tag, split_applied False); a goalie leaf count in shadow rows is a TO RUN read, not a field this probe checks",
+    "gg": "GG-2074"
+   },
+   "cfg": "on",
    "registry_status": "static",
-   "consumers": 0,
-   "gate": "switch",
-   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+   "consumers": 1
   },
   {
    "id": "asset:muse_nhl_late_game_scoring_overtime",
@@ -4275,14 +4279,16 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NHL",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-08",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
-   "cfg": "off",
+   "evidence": {
+    "type": "none",
+    "why": "the group's only reader is filters/nhl_archive_xg.py behind PM_NHL_ARCHIVE_XG (OFF); no row field names it",
+    "gg": "GG-2074"
+   },
+   "cfg": "on",
    "registry_status": "static",
-   "consumers": 0,
-   "gate": "switch",
-   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+   "consumers": 1
   },
   {
    "id": "switch:ARM_BOOK_CAPS",
@@ -4559,6 +4565,22 @@
    "reaches_tree": true
   },
   {
+   "id": "asset:nhl_xg_team_games",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NHL",
+   "built_on": "2026-12-08",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": {
+    "type": "none",
+    "why": "not on the box (Earl's call, B-134); read only behind PM_NHL_ARCHIVE_XG (OFF, no router call); no row field names it",
+    "gg": "GG-2074"
+   },
+   "cfg": "on",
+   "registry_status": "shadow",
+   "reaches_tree": true
+  },
+  {
    "id": "switch:PM_ARCHIVE_SPLITS",
    "kind": "tree_split",
    "phase": "incident",
@@ -4667,6 +4689,19 @@
    "config_line": "PM_NFL_V3_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "memory",
    "text": "W148.3: OFF until the window turns it on (memory gate); needs PM_NFL_ENGINE_V3 on (demo_fill.env)"
+  },
+  {
+   "id": "switch:PM_NHL_ARCHIVE_XG",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NHL",
+   "evidence": null,
+   "built_on": "2026-12-09",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/filters/nhl_archive_xg.py",
+   "config_line": "PM_NHL_ARCHIVE_XG unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W152.3: BUILT OFF (nhl_archive_xg.py); hypothesis H-DEPTH-NHL-XG-1 closed (parked for R&D), no router call, no look or approval named in code"
   },
   {
    "id": "switch:PM_PAM_SPLITS",
