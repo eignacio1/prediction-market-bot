@@ -2,7 +2,7 @@
 task_id: W152.4
 tier: STANDARD
 timestamp: 2026-12-08T06:00:00Z
-commit: see PR
+commit: PR #758
 one_line_summary: W152.4: earned-leaf taker fills are their own row in every descriptive reader (fill_join.tables was the E1-E3 source GG-2064 missed); join cancel label from the order's lifetime; GG-2064 and GG-2061 closed; PR HELD, READY FOR WINDOW MERGE AFTER LOOK 2
 gg_touched: GG-2064 (closed), GG-2061 (closed), GG-2065 (opened)
 adr_touched: none
@@ -59,14 +59,13 @@ Changed files IN the closure (held): `join.py`, `fill_join.py`, `model.py`, `fil
 The only change a frozen scorer can see is one new key, `lifetime_s`, on a record of a crossed or taker order; none exists before the flip, and the exporter reads fixed columns.
 
 ## Checks run
-`tests/test_w152_4_taker_readers.py` 21 passed. 62 existing test files that touch these modules: 916 passed; the 1 error is `test_w143_5_disk_rate.py` (`tomllib`, this machine runs Python 3.9; unrelated). `gg_id_uniqueness_check` OK, `generate_gap_arm_index` run. New code is Python 3.9-safe (the box).
+`tests/test_w152_4_taker_readers.py` 21 passed. 62 existing test files that touch these modules: 916 passed; the 1 error is `test_w143_5_disk_rate.py` (`tomllib`, this machine runs Python 3.9; unrelated). `gg_id_uniqueness_check` OK, `generate_gap_arm_index` run. PR #758: CI green (guard, test). New code is Python 3.9-safe (the box).
 
 ## Not verified
 - **The first live taker rows.** None exist before 2026-12-08T10:00Z; the window reads them after the flip (`fill_join_read` should print one `TAKER NFL spread earned-leaf taker` line, and ALL / NFL / RIDE book counts should drop by exactly that line's `placed`).
 - Nothing was run against the box's real log or the live demo API; all evidence is the fixture and the existing suite.
-- CI on the branch (not yet seen when this was written).
 
 ## Strategic Decisions This Session
 None from the operator. Judgment calls the window may overrule: `arm_funnel_read`, `capacity_read`, `fill_cause`, `placement_brief_read` were not on 152.4's list but pool the same way, so they are fixed here; `d6_read` left as is (boolean, no rate).
 
-TO RUN: none. Resume: `gh pr checks <this PR>`; merge after #755 and 152.1, after Look 2 (2026-12-08 10:00Z) is read.
+TO RUN: none. Resume: `gh pr checks 758`; merge after #755 and 152.1, after Look 2 (2026-12-08 10:00Z) is read.
