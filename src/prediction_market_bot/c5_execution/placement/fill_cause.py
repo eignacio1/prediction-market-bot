@@ -15,6 +15,9 @@ Every unfilled sampled order gets exactly one cause (first match):
 Not logged (said so, GG-2018): the market trades themselves (fetched here from the public trades endpoint, best effort, and counted when
 they fail), queue position at the venue, and ``book_at_submit`` on orders placed before it was logged (counted per book as ``no_book``).
 No verdict, no frozen test reads this.
+
+TAPE VENUE (W155.1, GG-2073): the trades are the DEMO venue's, an authenticated GET (``TAPE_VENUE``). Reads dated before 2026-12-09 (W133.2's
+11-29 box read and 20261209T053826Z) used the PRODUCTION tape: their "market / no flow" cause counts are not about the demo book.
 """
 from __future__ import annotations
 
@@ -38,6 +41,7 @@ EXTENSION_S = 120    # how far past the cancel the lifetime test looks: the 60 s
 THIRDS = ((0, 20), (20, 40), (40, 60))  # fill-latency hazard bins across the life
 TICK = 0.01
 CAUSES = ("placement", "queue", "through", "lifetime", "market")
+TAPE_VENUE = "demo"  # the venue whose public trades fetch_trades reads; pinned by tests/test_w155_1_demo_liquidity.py
 OFFSETS = (0, 1, 2, 3)  # ticks inside the own-side touch the flow counterfactual asks about
 
 
@@ -132,7 +136,10 @@ def trade_through(trades: List[dict], o: dict, t0: float, t1: float) -> Tuple[in
 def fetch_trades(get: Callable, ticker: str, t0: float, t1: float, stats: dict, tries: int = 2) -> Optional[List[dict]]:
     params = {"ticker": ticker, "min_ts": int(t0), "max_ts": int(t1) + 1, "limit": 1000}
     for i in range(tries):
-        ok, data = get("/markets/trades", params=params, authenticated=False)
+        # W155.1 (GG-2073): authenticated=True is what routes the call to the DEMO base URL (the venue our orders live on).
+        # authenticated=False goes to PRODUCTION (KalshiMarketClient._get, T-114): a different exchange with a different book.
+        # Until 2026-12-09 this read passed False, so every "flow at our price" count was a production tape.
+        ok, data = get("/markets/trades", params=params, authenticated=True)
         if ok and isinstance(data, dict):
             stats["trade_calls"] += 1
             return data.get("trades") or []
@@ -287,6 +294,6 @@ def run(orders_path, policy_log, get: Callable, sample: int = 40, now: Optional[
     recs = j.pop("records")
     cancels = cancel_times(policy_log)
     a = analyse(recs, orders, cancels, get, sample)
-    return {"read_utc": j["read_utc"], "epoch": j["epoch"], "horizon": j["horizon"], "orders": meta,
+    return {"tape_venue": TAPE_VENUE, "read_utc": j["read_utc"], "epoch": j["epoch"], "horizon": j["horizon"], "orders": meta,
             "cancels_logged": len(cancels), "books": a["books"], "sports": sport_totals(a["books"]),
             "trade_stats": a["trade_stats"], "all": j["all"]}

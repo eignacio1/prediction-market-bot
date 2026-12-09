@@ -31,7 +31,8 @@ def render(res: dict, top: int = 10) -> str:
     if res.get("error"):
         return "fill_cause_read: " + res["error"]
     h = res["horizon"]
-    L = [f"fill cause {res['read_utc']}  epoch {res['epoch']}  orders joined {h['orders_joined']}  cancels logged {res['cancels_logged']}  "
+    L = [f"TRADE TAPE: {res.get('tape_venue', 'production (read before 2026-12-09: GG-2073)')} venue",
+         f"fill cause {res['read_utc']}  epoch {res['epoch']}  orders joined {h['orders_joined']}  cancels logged {res['cancels_logged']}  "
          f"fills complete={h['fills_complete']}  trade calls ok {res['trade_stats']['trade_calls']} failed {res['trade_stats']['trade_failed']}",
          "cause (sampled unfilled): placement | queue | through | lifetime | market ; offsets in ticks, 0 = at the own-side touch", ""]
 
