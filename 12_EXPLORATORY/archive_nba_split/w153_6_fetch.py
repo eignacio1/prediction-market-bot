@@ -67,7 +67,7 @@ def candles(series, workers=12):
         if d and LO_D <= d <= HI_D and e in starts and m["ticker"] not in done and m["result"] in ("yes", "no"):
             todo.append((m, int(datetime.fromisoformat(starts[e].replace("Z", "+00:00")).timestamp())))
     print(series, "todo", len(todo), "done", len(done), flush=True)
-    lock, cnt, f = threading.Lock(), [0], open(outp, "a")
+    lock, cnt, f = threading.Lock(), [0], open(safe_out(outp), "a")
 
     def one(x):
         m, s = x
