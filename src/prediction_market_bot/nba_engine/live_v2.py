@@ -60,6 +60,51 @@ def fit_frozen(hist: pd.DataFrame, k: float = L.K, seasons=TRAIN_SEASONS) -> V.V
     return V.with_platt(p, platt)
 
 
+FROZEN_FILE = "frozen_v2_params.json"   # beside the raw store the fit reads; W152.1 (Hard Rule 4: the frozen fit is loaded, not refitted every ten minutes)
+_FROZEN_CODE = ("live_v2.py", "live.py", "ratings.py", "engine_v2.py", "features.py", "pregame.py")  # modules the fit and the history table run through
+
+
+def _frozen_stamp(raw: str) -> dict:
+    """What the persisted fit was built from: every parquet under the three store folders (path, size, mtime) and the bytes of the modules the fit
+    runs through. stat() only: no pandas, no parquet read."""
+    here = Path(__file__).resolve().parent
+    files = []
+    for n in ("schedule", "espn_schedule", "team_box"):
+        for f in sorted(glob.glob(f"{raw}/{n}/*.parquet")):
+            st = Path(f).stat()
+            files.append([f"{n}/{Path(f).name}", st.st_size, st.st_mtime_ns])
+    h = hashlib.sha256()
+    for m in _FROZEN_CODE:
+        q = here / m
+        h.update(q.read_bytes() if q.exists() else b"-")
+    return {"files": files, "code_sha": h.hexdigest(), "train": list(TRAIN_SEASONS), "K": L.K, "commit": L.ENGINE_COMMIT}
+
+
+def frozen_params(raw: str, k: float = L.K) -> V.V2Params:
+    """The v2 fit for ``raw``: loaded from ``<raw>/frozen_v2_params.json`` when its stamp matches, else fitted (``fit_frozen`` on the history from
+    ``min(TRAIN_SEASONS) - 1``) and written there. Same numbers either way (floats round-trip through JSON exactly); a stale file is never read."""
+    path = Path(raw) / FROZEN_FILE
+    stamp = _frozen_stamp(raw)
+    try:
+        doc = json.loads(path.read_text())
+        if doc.get("stamp") == stamp:
+            d = doc["params"]
+            return V.V2Params(hca=d["hca"], tbias=d["tbias"], sd_margin=d["sd_margin"], sd_total=d["sd_total"], shift_margin=d["shift_margin"],
+                              shift_total=d["shift_total"], platt={f: (a, b) for f, (a, b) in d["platt"].items()})
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    p = fit_frozen(L.load_history(raw, min_season=min(TRAIN_SEASONS) - 1), k=k)
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        tmp.write_text(json.dumps({"stamp": stamp, "params": {"hca": p.hca, "tbias": p.tbias, "sd_margin": p.sd_margin, "sd_total": p.sd_total,
+                                                               "shift_margin": p.shift_margin, "shift_total": p.shift_total,
+                                                               "platt": {f: list(v) for f, v in p.platt.items()}}}, sort_keys=True))
+        tmp.replace(path)
+    except OSError:
+        pass   # a read-only store: the fit is used this run and refitted next time
+    return p
+
+
 def params_hash(p: V.V2Params) -> str:
     blob = json.dumps(dict(commit=L.ENGINE_COMMIT, K=L.K, train=list(TRAIN_SEASONS), hca=round(p.hca, 6), tbias=round(p.tbias, 6),
                            sd_margin=round(p.sd_margin, 6), sd_total=round(p.sd_total, 6),
@@ -137,9 +182,10 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
         out_dir: Path = OUT_DIR, archive_dir: Path = L.ARCHIVE_DIR) -> dict:
     """Log rows for every game whose tip - 60 min has passed and that is not yet logged. Idempotent per event."""
     now = now or datetime.now(timezone.utc)
-    hist = L.load_history(raw, min_season=min(TRAIN_SEASONS) - 1)   # W148.2: add_ratings reads the previous season only; fit_frozen trains on TRAIN_SEASONS
+    p = frozen_params(raw)   # W152.1: the persisted fit (refitted only when the store or the code changed)
+    # team_rating reads season - 1 and season only, so the table the prices read starts there (the fit above reads its own, wider window)
+    hist = L.load_history(raw, min_season=L.SEASON - 1)
     tg = pd.concat([hist, current_tg[current_tg["season_type"] == "regular-season"]], ignore_index=True)
-    p = fit_frozen(hist)
     pid = params_hash(p)
     abbr_id = L.abbr_id_map(raw)
     tips = L.tip_index(espn_schedule)
