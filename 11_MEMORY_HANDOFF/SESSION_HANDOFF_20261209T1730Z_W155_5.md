@@ -2,6 +2,7 @@
 task_id: W155.5
 tier: STANDARD
 timestamp: 2026-12-09T17:30:00Z
+commit: 466f726
 one_line_summary: W155.5: t4-mlb paused in the registry and read as paused by every restart path; t4_mlb_stop + activation_read box tasks added (not filed); ARM_BOOK_CAPS gets an evidence path
 gg_touched: GG-2074 (updated, 19 -> 18, stays OPEN), GG-2060 (window-owned, not touched)
 vision_pillar: PLUMBING (RUNNING R1 / R2; memory gate GG-2060)
