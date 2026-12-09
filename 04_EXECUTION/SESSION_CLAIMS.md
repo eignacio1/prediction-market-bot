@@ -1713,3 +1713,4 @@
 | 2026-12-09T20:52:59Z | W155.2 | CLOSED — merge confirmed, HEAD (b111431) is ancestor of origin/main — built the labelled production counterfactual fill read; built, NOT run |
 | 2026-12-09T21:35:09Z | GG-2073,GG-527 | W156.1 placement-variant counterfactual; PURPOSE: EXECUTION counterfactual beside E1-E3 (cross/rest/inside placement variants, production candles; no E-row) |
 | 2026-12-09T22:18:45Z | W156.1 | CLOSED — merge confirmed, HEAD (f773438) is ancestor of origin/main — placement variants on the production counterfactual (built, not run) + 156.1-A demo-liquidity mechanism; PR #782 merged |
+| 2026-12-09T22:30:33Z | W156.3 | CLOSED — merge confirmed, HEAD (e1bfdd4) is ancestor of origin/main — NFL ARITH source ready (window flips), FLOW registered gap, T5 timer fixtures + M:SS fix; PR #784 blocked by red main test (wave_preflight_check.py ledger-read baseline, not ours) |
