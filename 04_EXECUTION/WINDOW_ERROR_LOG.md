@@ -543,3 +543,10 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
   orders), and the demo book's resting liquidity at our prices went from 15% of sampled orders to ~0 by 12-02.
 - **Fix:** CLAUDE.md and the queue corrected at the Wave 154 close; 155.1 sweeps every reader that measures demo through an unauthenticated
   call. Rule for the window: a claim about which venue a number came from is verified at the call that fetched it, not the file's URLs.
+
+## W102 - 2026-12-09 17:20Z (SW-11) - muse_check false SNAPSHOT alarm on NHL closes
+- **What:** the 09:05 PT check flagged "no nhl closes file today or yesterday". NHL closes for game day D land on D+1 at ~09:05 PT, dated D,
+  so before ~10:30 PT the newest file is D-2. The 12-09 run landed at 17:09Z, four minutes after the check. The checker's slot map
+  (my #757) never covered this job. No paste was sent to Muse; nothing was wrong with Muse.
+- **Fix:** nhl closes excluded from the dark check before 10:30 PT; re-run end-to-end clean (W98's rule). Slot map gaps are checked against
+  Muse's job table at every Monday review.
