@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T03:54:57Z",
+ "generated": "2026-12-09T16:06:39Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 43,
+ "pm_keys_found": 45,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_CANDIDATE_ARMS": "default-ON kill switch (shadow_route.py: on unless 'off')",
@@ -3875,14 +3875,12 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NBA",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-08",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
    "evidence": null,
-   "cfg": "off",
+   "cfg": "on",
    "registry_status": "static",
-   "consumers": 0,
-   "gate": "switch",
-   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+   "consumers": 1
   },
   {
    "id": "asset:muse_nfl_charting_motion_play_action",
@@ -4113,14 +4111,12 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NHL",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-08",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
    "evidence": null,
-   "cfg": "off",
+   "cfg": "on",
    "registry_status": "static",
-   "consumers": 0,
-   "gate": "switch",
-   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+   "consumers": 1
   },
   {
    "id": "asset:muse_nhl_late_game_scoring_overtime",
@@ -4169,14 +4165,12 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NHL",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-08",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
    "evidence": null,
-   "cfg": "off",
+   "cfg": "on",
    "registry_status": "static",
-   "consumers": 0,
-   "gate": "switch",
-   "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
+   "consumers": 1
   },
   {
    "id": "switch:ARM_BOOK_CAPS",
@@ -4366,11 +4360,35 @@
    "reaches_tree": true
   },
   {
+   "id": "asset:muse_snapshots_nhl_vendored",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NHL",
+   "built_on": "2026-12-09",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "static",
+   "reaches_tree": true
+  },
+  {
    "id": "asset:nba_team_zone_table",
    "kind": "tree_split",
    "phase": "incident",
    "sport": "NBA",
    "built_on": "2026-12-07",
+   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
+   "evidence": null,
+   "cfg": "on",
+   "registry_status": "shadow",
+   "reaches_tree": true
+  },
+  {
+   "id": "asset:nhl_xg_team_games",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NHL",
+   "built_on": "2026-12-08",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
    "evidence": null,
    "cfg": "on",
@@ -4395,6 +4413,19 @@
    "config_line": "PM_ARCHIVE_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "memory",
    "text": "OFF until the window turns it on after a GREEN box memory read (deploy/demo_fill.env comment)"
+  },
+  {
+   "id": "switch:PM_MUSE_SNAPSHOT_VENDOR",
+   "kind": "tree_split",
+   "phase": "preparation",
+   "sport": "NHL",
+   "evidence": null,
+   "built_on": "2026-12-08",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/archive_intake/snapshots.py",
+   "config_line": "PM_MUSE_SNAPSHOT_VENDOR unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "approval",
+   "text": "W153.5 / B-134: BUILT OFF; vendored Muse NHL snapshots are read only when Earl approves the switch-on by name (archive_intake/snapshots.py)"
   },
   {
    "id": "switch:PM_NBA_ARCHIVE_ZONES",
@@ -4473,6 +4504,19 @@
    "config_line": "PM_NFL_V3_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "memory",
    "text": "W148.3: OFF until the window turns it on (memory gate); needs PM_NFL_ENGINE_V3 on (demo_fill.env)"
+  },
+  {
+   "id": "switch:PM_NHL_ARCHIVE_XG",
+   "kind": "tree_split",
+   "phase": "incident",
+   "sport": "NHL",
+   "evidence": null,
+   "built_on": "2026-12-09",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/filters/nhl_archive_xg.py",
+   "config_line": "PM_NHL_ARCHIVE_XG unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W152.3: BUILT OFF (nhl_archive_xg.py); hypothesis H-DEPTH-NHL-XG-1 closed (parked for R&D), no router call, no look or approval named in code"
   },
   {
    "id": "switch:PM_PAM_SPLITS",
