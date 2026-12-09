@@ -521,3 +521,10 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** PR #757 (mine) renamed the heartbeat parse into `heartbeat_budget()` but left `len(hb)` in the "Muse OK" print. Tests only covered the budget parser, so the checker raised NameError exactly when Muse was healthy; every alarm path still worked.
 - **Found:** Earl's 19:51 PT "Is Muse running good?" - the first run since #757 with zero findings.
 - **Fix:** removed the stale reference (main, this commit); check re-run clean. Rule: a checker change runs end-to-end once on live data before it merges, not only its unit tests.
+
+## W99 - 2026-12-09 06:10Z (SW-11) - two box-task mistakes on 12-08 / 12-09
+- **arm_orders_read at 12-08 10:27Z took the box to 27 MB free** (mem_sample_read 20261209T055741Z: arm_orders_read.py 609 MB RSS). It was
+  outside 16Z-04Z, so it followed the letter of the heavy-read rule, but it was a known-heavy reader (it had already timed out at 900 s) and
+  a near-OOM on a 1 GB box can kill live runners. Fix: 154.2 retires the task; the window files no reader with an unknown peak.
+- **Four box requests pushed seconds apart; two were dropped** (mem_sample_read, distance_read at 05:38Z). The runner collects requests from
+  the latest push range only; overlapping runs lost the middle pushes. Fix: one request per push, wait for its result before the next.
