@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-09T05:45:00Z (W153.5 — W153.5: none of Muse's 6 snapshot families reached the box; NHL vendoring built, switched on (Earl approved), pin bump in PR 769) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T0500Z_W153_5.md` for full session detail.
+**Last reviewed:** 2026-12-09T16:20:00Z (W154.1 — W154.1: demo fills stalled because the demo book stopped offering resting liquidity at our prices (we were 99% taker on 11-29; every order with demo flow at its price filled; flow 15% -> ~0 of sampled orders by 12-02); no self-cross; fill_cause_read's tape was production (GG-2073); cause of the liquidity loss open, operator wants a full investigation) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T1620Z_W154_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.

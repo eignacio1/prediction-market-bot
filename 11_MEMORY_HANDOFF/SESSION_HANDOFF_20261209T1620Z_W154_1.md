@@ -2,8 +2,8 @@
 task_id: W154.1
 tier: STANDARD
 timestamp: 2026-12-09T16:20:00Z
-commit: a8831f0
-one_line_summary: W154.1: found that fill_cause_read's "no flow at our price" used the PRODUCTION tape (authenticated=False routes to production), not demo; built demo_fill_counterparty_read (demo tape, self-cross, taker share, demo flow per day), TO RUN; GG-2073 opened; the fast fills' counterparty is NOT yet named
+commit: 25fca47
+one_line_summary: W154.1: demo fills stalled because the demo book stopped offering resting liquidity at our prices (we were 99% taker on 11-29; every order with demo flow at its price filled; flow 15% -> ~0 of sampled orders by 12-02); no self-cross; fill_cause_read's tape was production (GG-2073); cause of the liquidity loss open, operator wants a full investigation
 gg_touched: GG-2073 (opened), GG-2067 (Look 3 population stated in GG-2073)
 adr_touched: none
 plan_deliverable_moved: no
@@ -37,3 +37,14 @@ Through 11-28 cancels landed mostly 65-120 s after submit and 15-30% of orders h
 - The 200 / 301 split is from handoff counts, not recomputed.
 - No E1-E3 number was computed; the earlier fill_cause_read results were not re-run.
 - `fill_cause.py` still fetches production prints. Not edited (block rule); a later block should fix or label it.
+
+## Strategic Decisions This Session
+| Decision | By |
+|---|---|
+| Run demo_fill_counterparty_read now, inside 16Z-04Z, on a green memory read (534 MB, floor 250) | Operator, 12-09 ("Can you be careful and do it") |
+| Treat the fill stall as a major issue and investigate further (a dedicated block) | Operator, 12-09 ("That's a massive issue - we need to investigate further") |
+
+## One thing pending
+A dedicated investigation block: why demo resting liquidity at our prices vanished after 12-01, and why "at the touch" orders were 99% taker on 11-29 (stale book at submit vs crossing the far touch). Also fix or label `fill_cause.py` (production tape) and reconcile fill rows (225) vs orders. Note: the quiet window 16Z-04Z is 8am-8pm PT.
+## Resume
+`git switch -c w155-fill-stall origin/main`; read GG-2073 and `04_EXECUTION/BOX_TASKS/results/20261209T1615Z_demo_fill_counterparty_read.md`.

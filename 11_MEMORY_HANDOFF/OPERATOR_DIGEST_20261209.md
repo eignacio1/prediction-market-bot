@@ -14,3 +14,6 @@ We can now count it. Of the 72 betting cells that are built, 65 are writing rows
 - W153.6 (auto): W153.6: Muse shot-zone split on 294 held-out spread/total games made -2.5c [-3.8,-1.2]; does not hold across markets (parked).
 
 **W153.5 (Muse snapshots):** None of Muse's daily files was reaching the box. The one that matters, NHL starting goalies, is now there and switched on as you approved (shadow only, no money). Muse's NBA lineup source has disappeared, so those files are blank until Muse finds another. Moving to the newer snapshot date is in a pull request waiting on its checks.
+
+## W154.1 — why the practice orders stopped filling (EXECUTION)
+We found out the practice market stopped offering anyone to trade against at our prices after Dec 1. Matching itself works: every order that had a trade at its price filled. We never traded against ourselves. The earlier "no one is trading at our price" check had looked at the real market by mistake, so one old placement decision rests on a bad check (gap logged). Why the liquidity left is still unknown, and you asked for a full investigation, so that is the next block. Still zero real money at risk. One housekeeping note: the quiet window for server jobs is 8am-8pm Pacific, not 4-8pm as I said earlier; I ran inside it with a green memory check.
