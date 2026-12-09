@@ -3013,3 +3013,10 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **What:** `power_table.py` takes sd from the 90% game-clustered bootstrap of the row-pooled mean (W110.5 tables), but H-POOLED-1's statistic is the equal-weight mean of per-game means. The two scales differ (games average about 56 / 62 / 37 rows in NFL / NBA / NHL); a 10 to 15% higher sd needs 21 to 32% more games and moves look 5 from about 01-26 to about 02-02. The running-sd z stays valid; only the power claim is unproven. PREREG_POOLED_1 §3 labels it.
 **Fix:** `TO RUN` (window, one at a time): compute the equal-weight per-game sd and mean on pre-2026-11-12 held-out games for the three families, and report the implied n_max. n_max may be re-planned only before F (2026-12-14); after F it is fixed. Class W for the gap burner.
 **Measure:** PROOF P3 (power stated for the statistic actually tested).
+
+### GG-2077 — The per-sport admissibility cut for a backward table is not settled: the ADR-0072 arm-order epoch (2026-11-06) and L01 (NFL, 10-28) vs the committed held-out sets (found by W156.2)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-09 · W156.2 · **Pillar:** PROOF
+**What:** The GG-2075 ruling bars rows at or after the earliest forward start of any test reading any family of the sport. LEAF-MAP-FWD gives 11-12 00:25Z (NBA, NHL). L01 gives NFL 10-28, which cuts through the committed NFL held-out set (28 games, probably all after 10-28). The ADR-0072 demo arm orders read NBA / NHL families from the 2026-11-06T01:03Z epoch; whether that binds is not ruled, and if it does the latest NBA / NHL held-out games are not admissible. W110.5's tables cannot be split by date. No registry-wide sweep of forward starts exists.
+**Fix:** the window rules the cut per sport; `scripts/pooled_1_sd_read.py` carries two policies (as written / strict) and a new read with the cut as a parameter produces the admissible H-POOLED-2 table. Until then the H-POOLED-2 table is provisional.
+**Measure:** PROOF P3 (backward tables from admissible rows). Class W for the gap burner.

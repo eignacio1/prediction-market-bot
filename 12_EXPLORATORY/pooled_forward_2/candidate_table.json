@@ -1,0 +1,1342 @@
+{
+ "F2_assumed": "2026-12-21",
+ "as_of": "2026-12-09",
+ "candidates": [
+  {
+   "arm": "RIDE",
+   "backward_games": 161,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": -0.0074,
+   "backward_pooled_lo90": -0.0445,
+   "backward_pooled_net": -0.0259,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-01",
+     "games_through_season_end": 1630,
+     "n_max_for_+0.03": 175,
+     "smallest_net_seen_at_season_end_80pct": 0.0098
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2026-12-30",
+     "games_through_season_end": 1630,
+     "n_max_for_+0.03": 140,
+     "smallest_net_seen_at_season_end_80pct": 0.0088
+    }
+   },
+   "class": "GAME_TOTAL",
+   "games_per_week": 111.5,
+   "overlap": [
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 1.0,
+     "games": 67,
+     "hi90": -0.0029,
+     "lo90": -0.0648,
+     "mean": -0.0342,
+     "rows": 4807,
+     "sd": 0.154,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 1.0,
+     "games": 28,
+     "hi90": 0.0393,
+     "lo90": -0.0691,
+     "mean": -0.0137,
+     "rows": 1423,
+     "sd": 0.1743,
+     "source": "results.json"
+    },
+    "NHL": {
+     "frac_games_with_position": 1.0,
+     "games": 66,
+     "hi90": 0.001,
+     "lo90": -0.0449,
+     "mean": -0.0227,
+     "rows": 6964,
+     "sd": 0.1134,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.14,
+   "sports": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "FADE",
+   "backward_games": 161,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": -0.0345,
+   "backward_pooled_lo90": -0.0717,
+   "backward_pooled_net": -0.0531,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-02",
+     "games_through_season_end": 1630,
+     "n_max_for_+0.03": 177,
+     "smallest_net_seen_at_season_end_80pct": 0.0099
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2026-12-30",
+     "games_through_season_end": 1630,
+     "n_max_for_+0.03": 141,
+     "smallest_net_seen_at_season_end_80pct": 0.0088
+    }
+   },
+   "class": "GAME_TOTAL",
+   "games_per_week": 111.5,
+   "overlap": [
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 1.0,
+     "games": 67,
+     "hi90": -0.0282,
+     "lo90": -0.0902,
+     "mean": -0.0593,
+     "rows": 4807,
+     "sd": 0.1544,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 1.0,
+     "games": 28,
+     "hi90": 0.0321,
+     "lo90": -0.0764,
+     "mean": -0.0235,
+     "rows": 1423,
+     "sd": 0.1745,
+     "source": "results.json"
+    },
+    "NHL": {
+     "frac_games_with_position": 1.0,
+     "games": 66,
+     "hi90": -0.0375,
+     "lo90": -0.0837,
+     "mean": -0.0594,
+     "rows": 6964,
+     "sd": 0.1142,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.14,
+   "sports": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "MODEL_FADE",
+   "backward_games": 160,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": 0.0065,
+   "backward_pooled_lo90": -0.0719,
+   "backward_pooled_net": -0.0327,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-02-15",
+     "games_through_season_end": 1619,
+     "n_max_for_+0.03": 809,
+     "smallest_net_seen_at_season_end_80pct": 0.0212
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-02-03",
+     "games_through_season_end": 1619,
+     "n_max_for_+0.03": 645,
+     "smallest_net_seen_at_season_end_80pct": 0.0189
+    }
+   },
+   "class": "GAME_TOTAL",
+   "games_per_week": 110.8,
+   "overlap": [
+    "H-POOLED-1 mechanism (MODEL_FADE pooled; disjoint families, same games)",
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 0.9851,
+     "games": 66,
+     "hi90": 0.0224,
+     "lo90": -0.1077,
+     "mean": -0.0432,
+     "rows": 3439,
+     "sd": 0.3213,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 1.0,
+     "games": 28,
+     "hi90": 0.0577,
+     "lo90": -0.1218,
+     "mean": -0.0317,
+     "rows": 1211,
+     "sd": 0.2887,
+     "source": "results.json"
+    },
+    "NHL": {
+     "frac_games_with_position": 1.0,
+     "games": 66,
+     "hi90": 0.0357,
+     "lo90": -0.08,
+     "mean": -0.0226,
+     "rows": 4653,
+     "sd": 0.2856,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.301,
+   "sports": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "MOMENTUM",
+   "backward_games": 154,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": -0.0039,
+   "backward_pooled_lo90": -0.0529,
+   "backward_pooled_net": -0.0284,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-10",
+     "games_through_season_end": 1554,
+     "n_max_for_+0.03": 296,
+     "smallest_net_seen_at_season_end_80pct": 0.0131
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-06",
+     "games_through_season_end": 1554,
+     "n_max_for_+0.03": 236,
+     "smallest_net_seen_at_season_end_80pct": 0.0117
+    }
+   },
+   "class": "GAME_TOTAL",
+   "games_per_week": 106.7,
+   "overlap": [
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 0.8955,
+     "games": 60,
+     "hi90": 0.002,
+     "lo90": -0.091,
+     "mean": -0.0447,
+     "rows": 2482,
+     "sd": 0.2188,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 1.0,
+     "games": 28,
+     "hi90": 0.0393,
+     "lo90": -0.0848,
+     "mean": -0.0248,
+     "rows": 590,
+     "sd": 0.1995,
+     "source": "results.json"
+    },
+    "NHL": {
+     "frac_games_with_position": 1.0,
+     "games": 66,
+     "hi90": 0.0124,
+     "lo90": -0.0442,
+     "mean": -0.0151,
+     "rows": 1432,
+     "sd": 0.1396,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.182,
+   "sports": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "POT_OF_GOLD",
+   "backward_games": 163,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": -0.0154,
+   "backward_pooled_lo90": -0.054,
+   "backward_pooled_net": -0.0347,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-02",
+     "games_through_season_end": 1625,
+     "n_max_for_+0.03": 184,
+     "smallest_net_seen_at_season_end_80pct": 0.0101
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2026-12-31",
+     "games_through_season_end": 1625,
+     "n_max_for_+0.03": 147,
+     "smallest_net_seen_at_season_end_80pct": 0.009
+    }
+   },
+   "class": "GAME_TOTAL",
+   "games_per_week": 109.9,
+   "overlap": [
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 1.0,
+     "games": 72,
+     "hi90": -0.011,
+     "lo90": -0.0769,
+     "mean": -0.0453,
+     "rows": 1738,
+     "sd": 0.17,
+     "source": "results_extra.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 0.8929,
+     "games": 25,
+     "hi90": 0.0987,
+     "lo90": -0.0385,
+     "mean": 0.0257,
+     "rows": 449,
+     "sd": 0.2085,
+     "source": "results_extra.json"
+    },
+    "NHL": {
+     "frac_games_with_position": 1.0,
+     "games": 66,
+     "hi90": -0.0273,
+     "lo90": -0.0622,
+     "mean": -0.0459,
+     "rows": 2842,
+     "sd": 0.0862,
+     "source": "results_extra.json"
+    }
+   },
+   "sd_row_scale": 0.143,
+   "sports": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "MOMENTUM_OPEN",
+   "backward_games": 156,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": -0.0057,
+   "backward_pooled_lo90": -0.0608,
+   "backward_pooled_net": -0.0333,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-16",
+     "games_through_season_end": 1604,
+     "n_max_for_+0.03": 385,
+     "smallest_net_seen_at_season_end_80pct": 0.0147
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-10",
+     "games_through_season_end": 1604,
+     "n_max_for_+0.03": 307,
+     "smallest_net_seen_at_season_end_80pct": 0.0131
+    }
+   },
+   "class": "GAME_TOTAL",
+   "games_per_week": 108.6,
+   "overlap": [
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 0.9701,
+     "games": 65,
+     "hi90": 0.0045,
+     "lo90": -0.0959,
+     "mean": -0.0446,
+     "rows": 2891,
+     "sd": 0.2463,
+     "source": "results_extra.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 0.8929,
+     "games": 25,
+     "hi90": 0.0352,
+     "lo90": -0.095,
+     "mean": -0.0307,
+     "rows": 593,
+     "sd": 0.1979,
+     "source": "results_extra.json"
+    },
+    "NHL": {
+     "frac_games_with_position": 1.0,
+     "games": 66,
+     "hi90": 0.0118,
+     "lo90": -0.0571,
+     "mean": -0.0231,
+     "rows": 6211,
+     "sd": 0.1701,
+     "source": "results_extra.json"
+    }
+   },
+   "sd_row_scale": 0.207,
+   "sports": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "RIDE",
+   "backward_games": 95,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": -0.0274,
+   "backward_pooled_lo90": -0.0685,
+   "backward_pooled_net": -0.048,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-06",
+     "games_through_season_end": 769,
+     "n_max_for_+0.03": 135,
+     "smallest_net_seen_at_season_end_80pct": 0.0126
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-03",
+     "games_through_season_end": 769,
+     "n_max_for_+0.03": 108,
+     "smallest_net_seen_at_season_end_80pct": 0.0112
+    }
+   },
+   "class": "TEAM_TOTAL",
+   "games_per_week": 60.0,
+   "overlap": [
+    "H-EDGE-5 (RIDE the favourite at the close, ML and team total; CLOSED 11-24, 0 of 7 testable cells net > 0; 2025-26 history, wholly before any forward start)",
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 1.0,
+     "games": 67,
+     "hi90": -0.038,
+     "lo90": -0.0895,
+     "mean": -0.0636,
+     "rows": 5801,
+     "sd": 0.128,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 1.0,
+     "games": 28,
+     "hi90": 0.0213,
+     "lo90": -0.0442,
+     "mean": -0.0107,
+     "rows": 1985,
+     "sd": 0.1053,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.123,
+   "sports": [
+    "NFL",
+    "NBA"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "FADE",
+   "backward_games": 95,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": -0.0378,
+   "backward_pooled_lo90": -0.0812,
+   "backward_pooled_net": -0.0595,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-08",
+     "games_through_season_end": 769,
+     "n_max_for_+0.03": 152,
+     "smallest_net_seen_at_season_end_80pct": 0.0133
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-05",
+     "games_through_season_end": 769,
+     "n_max_for_+0.03": 121,
+     "smallest_net_seen_at_season_end_80pct": 0.0119
+    }
+   },
+   "class": "TEAM_TOTAL",
+   "games_per_week": 60.0,
+   "overlap": [
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 1.0,
+     "games": 67,
+     "hi90": -0.0443,
+     "lo90": -0.0995,
+     "mean": -0.0719,
+     "rows": 5801,
+     "sd": 0.1373,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 1.0,
+     "games": 28,
+     "hi90": 0.0034,
+     "lo90": -0.0617,
+     "mean": -0.0301,
+     "rows": 1985,
+     "sd": 0.1047,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.13,
+   "sports": [
+    "NFL",
+    "NBA"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "MODEL_FADE",
+   "backward_games": 92,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": 0.0063,
+   "backward_pooled_lo90": -0.0785,
+   "backward_pooled_net": -0.0361,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-03-16",
+     "games_through_season_end": 736,
+     "n_max_for_+0.03": 567,
+     "smallest_net_seen_at_season_end_80pct": 0.0263
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-02-26",
+     "games_through_season_end": 736,
+     "n_max_for_+0.03": 452,
+     "smallest_net_seen_at_season_end_80pct": 0.0235
+    }
+   },
+   "class": "TEAM_TOTAL",
+   "games_per_week": 58.0,
+   "overlap": [
+    "H-POOLED-1 mechanism (MODEL_FADE pooled; disjoint families, same games)",
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 0.9552,
+     "games": 64,
+     "hi90": 0.0116,
+     "lo90": -0.1001,
+     "mean": -0.0459,
+     "rows": 3382,
+     "sd": 0.2716,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 1.0,
+     "games": 28,
+     "hi90": 0.0449,
+     "lo90": -0.0672,
+     "mean": -0.0137,
+     "rows": 1263,
+     "sd": 0.1804,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.252,
+   "sports": [
+    "NFL",
+    "NBA"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "MOMENTUM",
+   "backward_games": 78,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": -0.0123,
+   "backward_pooled_lo90": -0.0661,
+   "backward_pooled_net": -0.0392,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-23",
+     "games_through_season_end": 584,
+     "n_max_for_+0.03": 197,
+     "smallest_net_seen_at_season_end_80pct": 0.0174
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-14",
+     "games_through_season_end": 584,
+     "n_max_for_+0.03": 157,
+     "smallest_net_seen_at_season_end_80pct": 0.0155
+    }
+   },
+   "class": "TEAM_TOTAL",
+   "games_per_week": 48.5,
+   "overlap": [
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 0.7463,
+     "games": 50,
+     "hi90": -0.0062,
+     "lo90": -0.0837,
+     "mean": -0.0444,
+     "rows": 2751,
+     "sd": 0.1667,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 1.0,
+     "games": 28,
+     "hi90": -0.0002,
+     "lo90": -0.0578,
+     "mean": -0.0299,
+     "rows": 812,
+     "sd": 0.0927,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.148,
+   "sports": [
+    "NFL",
+    "NBA"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "POT_OF_GOLD",
+   "backward_games": 97,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": -0.0186,
+   "backward_pooled_lo90": -0.0641,
+   "backward_pooled_net": -0.0414,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-11",
+     "games_through_season_end": 764,
+     "n_max_for_+0.03": 170,
+     "smallest_net_seen_at_season_end_80pct": 0.0141
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-07",
+     "games_through_season_end": 764,
+     "n_max_for_+0.03": 136,
+     "smallest_net_seen_at_season_end_80pct": 0.0126
+    }
+   },
+   "class": "TEAM_TOTAL",
+   "games_per_week": 58.4,
+   "overlap": [
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 1.0,
+     "games": 72,
+     "hi90": -0.0188,
+     "lo90": -0.0759,
+     "mean": -0.048,
+     "rows": 2058,
+     "sd": 0.1474,
+     "source": "results_extra.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 0.8929,
+     "games": 25,
+     "hi90": 0.0126,
+     "lo90": -0.0513,
+     "mean": -0.0224,
+     "rows": 899,
+     "sd": 0.0971,
+     "source": "results_extra.json"
+    }
+   },
+   "sd_row_scale": 0.138,
+   "sports": [
+    "NFL",
+    "NBA"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "MOMENTUM_OPEN",
+   "backward_games": 80,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": -0.0016,
+   "backward_pooled_lo90": -0.0618,
+   "backward_pooled_net": -0.0317,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-30",
+     "games_through_season_end": 634,
+     "n_max_for_+0.03": 250,
+     "smallest_net_seen_at_season_end_80pct": 0.0188
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-01-21",
+     "games_through_season_end": 634,
+     "n_max_for_+0.03": 199,
+     "smallest_net_seen_at_season_end_80pct": 0.0168
+    }
+   },
+   "class": "TEAM_TOTAL",
+   "games_per_week": 50.3,
+   "overlap": [
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 0.8209,
+     "games": 55,
+     "hi90": -0.0009,
+     "lo90": -0.0818,
+     "mean": -0.0421,
+     "rows": 3277,
+     "sd": 0.1823,
+     "source": "results_extra.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 0.8929,
+     "games": 25,
+     "hi90": 0.0283,
+     "lo90": -0.0455,
+     "mean": -0.0087,
+     "rows": 795,
+     "sd": 0.1122,
+     "source": "results_extra.json"
+    }
+   },
+   "sd_row_scale": 0.167,
+   "sports": [
+    "NFL",
+    "NBA"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "RIDE",
+   "backward_games": 161,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": 0.0992,
+   "backward_pooled_lo90": -0.0088,
+   "backward_pooled_net": 0.0452,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": true,
+     "decision_date_expected": "2027-04-12",
+     "games_through_season_end": 1630,
+     "n_max_for_+0.03": 1591,
+     "smallest_net_seen_at_season_end_80pct": 0.0296
+    },
+    "0.05": {
+     "backward_net_is_visible": true,
+     "decision_date_expected": "2027-03-20",
+     "games_through_season_end": 1630,
+     "n_max_for_+0.03": 1267,
+     "smallest_net_seen_at_season_end_80pct": 0.0264
+    }
+   },
+   "class": "MONEYLINE",
+   "games_per_week": 111.5,
+   "overlap": [
+    "H-EDGE-5 (RIDE the favourite at the close, ML and team total; CLOSED 11-24, 0 of 7 testable cells net > 0; 2025-26 history, wholly before any forward start)",
+    "LEAF-MAP-FWD family lead NFL ML RIDE (scored 12-05, spans 0, CLOSED)",
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 1.0,
+     "games": 67,
+     "hi90": 0.1204,
+     "lo90": -0.0375,
+     "mean": 0.0429,
+     "rows": 195,
+     "sd": 0.3927,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 1.0,
+     "games": 28,
+     "hi90": 0.2359,
+     "lo90": 0.017,
+     "mean": 0.1337,
+     "rows": 84,
+     "sd": 0.352,
+     "source": "results.json"
+    },
+    "NHL": {
+     "frac_games_with_position": 1.0,
+     "games": 66,
+     "hi90": 0.1064,
+     "lo90": -0.0811,
+     "mean": 0.01,
+     "rows": 804,
+     "sd": 0.4629,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.422,
+   "sports": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "RIDE",
+   "backward_games": 133,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": 0.0878,
+   "backward_pooled_lo90": -0.0346,
+   "backward_pooled_net": 0.0266,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": null,
+     "games_through_season_end": 1588,
+     "n_max_for_+0.03": 1663,
+     "smallest_net_seen_at_season_end_80pct": 0.0307
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-03-27",
+     "games_through_season_end": 1588,
+     "n_max_for_+0.03": 1324,
+     "smallest_net_seen_at_season_end_80pct": 0.0274
+    }
+   },
+   "class": "MONEYLINE",
+   "games_per_week": 97.0,
+   "overlap": [
+    "H-EDGE-5 (RIDE the favourite at the close, ML and team total; CLOSED 11-24, 0 of 7 testable cells net > 0; 2025-26 history, wholly before any forward start)",
+    "LEAF-MAP-FWD family lead NFL ML RIDE (scored 12-05, spans 0, CLOSED)",
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 1.0,
+     "games": 67,
+     "hi90": 0.1204,
+     "lo90": -0.0375,
+     "mean": 0.0429,
+     "rows": 195,
+     "sd": 0.3927,
+     "source": "results.json"
+    },
+    "NHL": {
+     "frac_games_with_position": 1.0,
+     "games": 66,
+     "hi90": 0.1064,
+     "lo90": -0.0811,
+     "mean": 0.01,
+     "rows": 804,
+     "sd": 0.4629,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.431,
+   "sports": [
+    "NBA",
+    "NHL"
+   ],
+   "variant": "ex_closed_lead_NFL"
+  },
+  {
+   "arm": "FADE",
+   "backward_games": 161,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": -0.0344,
+   "backward_pooled_lo90": -0.1426,
+   "backward_pooled_net": -0.0885,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-04-13",
+     "games_through_season_end": 1630,
+     "n_max_for_+0.03": 1596,
+     "smallest_net_seen_at_season_end_80pct": 0.0297
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-03-20",
+     "games_through_season_end": 1630,
+     "n_max_for_+0.03": 1271,
+     "smallest_net_seen_at_season_end_80pct": 0.0265
+    }
+   },
+   "class": "MONEYLINE",
+   "games_per_week": 111.5,
+   "overlap": [
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 1.0,
+     "games": 67,
+     "hi90": -0.0066,
+     "lo90": -0.1658,
+     "mean": -0.0876,
+     "rows": 195,
+     "sd": 0.3962,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 1.0,
+     "games": 28,
+     "hi90": -0.0564,
+     "lo90": -0.2748,
+     "mean": -0.173,
+     "rows": 84,
+     "sd": 0.3514,
+     "source": "results.json"
+    },
+    "NHL": {
+     "frac_games_with_position": 1.0,
+     "games": 66,
+     "hi90": 0.0382,
+     "lo90": -0.1488,
+     "mean": -0.0535,
+     "rows": 804,
+     "sd": 0.4618,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.423,
+   "sports": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "MODEL_FADE",
+   "backward_games": 140,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": 0.0705,
+   "backward_pooled_lo90": -0.0531,
+   "backward_pooled_net": 0.0087,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": null,
+     "games_through_season_end": 1374,
+     "n_max_for_+0.03": 1795,
+     "smallest_net_seen_at_season_end_80pct": 0.0343
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": null,
+     "games_through_season_end": 1374,
+     "n_max_for_+0.03": 1430,
+     "smallest_net_seen_at_season_end_80pct": 0.0306
+    }
+   },
+   "class": "MONEYLINE",
+   "games_per_week": 95.7,
+   "overlap": [
+    "H-POOLED-1 mechanism (MODEL_FADE pooled; disjoint families, same games)",
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 0.9552,
+     "games": 64,
+     "hi90": 0.0622,
+     "lo90": -0.1126,
+     "mean": -0.0267,
+     "rows": 168,
+     "sd": 0.4249,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 0.9643,
+     "games": 27,
+     "hi90": 0.1279,
+     "lo90": -0.1292,
+     "mean": -0.0047,
+     "rows": 78,
+     "sd": 0.406,
+     "source": "results.json"
+    },
+    "NHL": {
+     "frac_games_with_position": 0.7424,
+     "games": 49,
+     "hi90": 0.1695,
+     "lo90": -0.0595,
+     "mean": 0.0623,
+     "rows": 541,
+     "sd": 0.4872,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.448,
+   "sports": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "MOMENTUM",
+   "backward_games": 143,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": 0.064,
+   "backward_pooled_lo90": -0.0223,
+   "backward_pooled_net": 0.0209,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": "2027-02-24",
+     "games_through_season_end": 1503,
+     "n_max_for_+0.03": 856,
+     "smallest_net_seen_at_season_end_80pct": 0.0226
+    },
+    "0.05": {
+     "backward_net_is_visible": true,
+     "decision_date_expected": "2027-02-10",
+     "games_through_season_end": 1503,
+     "n_max_for_+0.03": 682,
+     "smallest_net_seen_at_season_end_80pct": 0.0202
+    }
+   },
+   "class": "MONEYLINE",
+   "games_per_week": 100.0,
+   "overlap": [
+    "LEAF-MAP-FWD family lead NHL ML MOMENTUM (scored 12-05, spans 0, CLOSED)",
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 0.9701,
+     "games": 65,
+     "hi90": 0.0666,
+     "lo90": -0.0676,
+     "mean": -0.0011,
+     "rows": 102,
+     "sd": 0.3289,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 0.6786,
+     "games": 19,
+     "hi90": 0.0652,
+     "lo90": -0.2137,
+     "mean": -0.0701,
+     "rows": 28,
+     "sd": 0.3696,
+     "source": "results.json"
+    },
+    "NHL": {
+     "frac_games_with_position": 0.8939,
+     "games": 59,
+     "hi90": 0.1328,
+     "lo90": 0.0153,
+     "mean": 0.0744,
+     "rows": 116,
+     "sd": 0.2744,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.31,
+   "sports": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "MOMENTUM",
+   "backward_games": 84,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": 0.044,
+   "backward_pooled_lo90": -0.0775,
+   "backward_pooled_net": -0.0167,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": null,
+     "games_through_season_end": 734,
+     "n_max_for_+0.03": 1013,
+     "smallest_net_seen_at_season_end_80pct": 0.0352
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": null,
+     "games_through_season_end": 734,
+     "n_max_for_+0.03": 807,
+     "smallest_net_seen_at_season_end_80pct": 0.0314
+    }
+   },
+   "class": "MONEYLINE",
+   "games_per_week": 54.0,
+   "overlap": [
+    "LEAF-MAP-FWD family lead NHL ML MOMENTUM (scored 12-05, spans 0, CLOSED)",
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 0.9701,
+     "games": 65,
+     "hi90": 0.0666,
+     "lo90": -0.0676,
+     "mean": -0.0011,
+     "rows": 102,
+     "sd": 0.3289,
+     "source": "results.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 0.6786,
+     "games": 19,
+     "hi90": 0.0652,
+     "lo90": -0.2137,
+     "mean": -0.0701,
+     "rows": 28,
+     "sd": 0.3696,
+     "source": "results.json"
+    }
+   },
+   "sd_row_scale": 0.337,
+   "sports": [
+    "NFL",
+    "NBA"
+   ],
+   "variant": "ex_closed_lead_NHL"
+  },
+  {
+   "arm": "MOMENTUM_OPEN",
+   "backward_games": 146,
+   "backward_interval_excludes_zero_above": true,
+   "backward_pooled_hi90": 0.1196,
+   "backward_pooled_lo90": 0.003,
+   "backward_pooled_net": 0.0613,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": true,
+     "decision_date_expected": null,
+     "games_through_season_end": 1522,
+     "n_max_for_+0.03": 1658,
+     "smallest_net_seen_at_season_end_80pct": 0.0313
+    },
+    "0.05": {
+     "backward_net_is_visible": true,
+     "decision_date_expected": "2027-03-31",
+     "games_through_season_end": 1522,
+     "n_max_for_+0.03": 1320,
+     "smallest_net_seen_at_season_end_80pct": 0.0279
+    }
+   },
+   "class": "MONEYLINE",
+   "games_per_week": 100.3,
+   "overlap": [
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 1.0,
+     "games": 70,
+     "hi90": 0.1147,
+     "lo90": -0.047,
+     "mean": 0.0337,
+     "rows": 127,
+     "sd": 0.4112,
+     "source": "results_extra.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 0.6071,
+     "games": 17,
+     "hi90": 0.1023,
+     "lo90": -0.2176,
+     "mean": -0.0622,
+     "rows": 27,
+     "sd": 0.4009,
+     "source": "results_extra.json"
+    },
+    "NHL": {
+     "frac_games_with_position": 0.8939,
+     "games": 59,
+     "hi90": 0.2274,
+     "lo90": 0.0327,
+     "mean": 0.1297,
+     "rows": 574,
+     "sd": 0.4545,
+     "source": "results_extra.json"
+    }
+   },
+   "sd_row_scale": 0.431,
+   "sports": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "variant": "all"
+  },
+  {
+   "arm": "MOMENTUM_OPEN",
+   "backward_games": 87,
+   "backward_interval_excludes_zero_above": false,
+   "backward_pooled_hi90": 0.0871,
+   "backward_pooled_lo90": -0.0572,
+   "backward_pooled_net": 0.0149,
+   "by_alpha": {
+    "0.025": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": null,
+     "games_through_season_end": 753,
+     "n_max_for_+0.03": 1499,
+     "smallest_net_seen_at_season_end_80pct": 0.0423
+    },
+    "0.05": {
+     "backward_net_is_visible": false,
+     "decision_date_expected": null,
+     "games_through_season_end": 753,
+     "n_max_for_+0.03": 1193,
+     "smallest_net_seen_at_season_end_80pct": 0.0378
+    }
+   },
+   "class": "MONEYLINE",
+   "games_per_week": 54.3,
+   "overlap": [
+    "LEAF-MAP-FWD / LEAF-MAP-V2-FWD / LEAF-KEY-FAV-FWD leaf-level reads of the same families (live; per leaf, never pooled)"
+   ],
+   "per_sport": {
+    "NBA": {
+     "frac_games_with_position": 1.0,
+     "games": 70,
+     "hi90": 0.1147,
+     "lo90": -0.047,
+     "mean": 0.0337,
+     "rows": 127,
+     "sd": 0.4112,
+     "source": "results_extra.json"
+    },
+    "NFL": {
+     "frac_games_with_position": 0.6071,
+     "games": 17,
+     "hi90": 0.1023,
+     "lo90": -0.2176,
+     "mean": -0.0622,
+     "rows": 27,
+     "sd": 0.4009,
+     "source": "results_extra.json"
+    }
+   },
+   "sd_row_scale": 0.41,
+   "sports": [
+    "NFL",
+    "NBA"
+   ],
+   "variant": "ex_closed_lead_NHL"
+  }
+ ],
+ "games_per_week": {
+  "NBA": 45.5,
+  "NFL": 14.5,
+  "NHL": 51.5
+ },
+ "psi_alpha_0.05_reproduces_power_table_json": [
+  2.5301,
+  2.5301
+ ],
+ "psi_by_alpha": {
+  "0.025": {
+   "boundaries_z": [
+    4.706,
+    3.328,
+    2.67,
+    2.289,
+    2.031
+   ],
+   "psi": 2.8352
+  },
+  "0.05": {
+   "boundaries_z": [
+    4.232,
+    2.887,
+    2.295,
+    1.961,
+    1.741
+   ],
+   "psi": 2.5301
+  }
+ },
+ "qualifying_at_alpha_0.025": [
+  [
+   "MONEYLINE",
+   "RIDE",
+   "all"
+  ],
+  [
+   "MONEYLINE",
+   "MOMENTUM_OPEN",
+   "all"
+  ]
+ ],
+ "qualifying_at_alpha_0.05": [
+  [
+   "MONEYLINE",
+   "RIDE",
+   "all"
+  ],
+  [
+   "MONEYLINE",
+   "MOMENTUM",
+   "all"
+  ],
+  [
+   "MONEYLINE",
+   "MOMENTUM_OPEN",
+   "all"
+  ]
+ ],
+ "season_end": {
+  "NBA": "2027-04-12",
+  "NFL": "2027-01-10",
+  "NHL": "2027-04-17"
+ }
+}
