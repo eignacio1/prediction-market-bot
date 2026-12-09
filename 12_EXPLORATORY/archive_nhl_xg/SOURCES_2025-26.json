@@ -1,0 +1,288 @@
+{
+ "archive": "eignacio1/sports-intel-archive",
+ "pinned_sha": "feab5346af580ae17496c4a6e9a62b2bb75bca74",
+ "season": "2025-26",
+ "files": [
+  {
+   "chunk": 1378,
+   "team": "ANA",
+   "path": "L3-split/nhl/splits/C-1378-all.claims.jsonl",
+   "bytes": 18788904,
+   "git_blob_sha": "df66487a5bb81514867180399caa4c524517082c",
+   "verified": true
+  },
+  {
+   "chunk": 1378,
+   "team": "ANA",
+   "path": "L3-split/nhl/splits/C-1378-5on5.claims.jsonl",
+   "bytes": 18820276,
+   "git_blob_sha": "6859df491facf7188bf5972ed7e1026106b424a6",
+   "verified": true
+  },
+  {
+   "chunk": 1379,
+   "team": "BOS",
+   "path": "L3-split/nhl/splits/C-1379-all.claims.jsonl",
+   "bytes": 19888364,
+   "git_blob_sha": "8fd1f146c233c84f8b6e6ea3d19d8698763bffd6",
+   "verified": true
+  },
+  {
+   "chunk": 1379,
+   "team": "BOS",
+   "path": "L3-split/nhl/splits/C-1379-5on5.claims.jsonl",
+   "bytes": 19920350,
+   "git_blob_sha": "9b2a0b8fa958f9a8859b2ed10f9638179fa73d46",
+   "verified": true
+  },
+  {
+   "chunk": 1380,
+   "team": "BUF",
+   "path": "L3-split/nhl/splits/C-1380-all.claims.jsonl",
+   "bytes": 19141009,
+   "git_blob_sha": "deda88697c29c0595128afbedf4696b1752af139",
+   "verified": true
+  },
+  {
+   "chunk": 1380,
+   "team": "BUF",
+   "path": "L3-split/nhl/splits/C-1380-5on5.claims.jsonl",
+   "bytes": 19172852,
+   "git_blob_sha": "61f00adb3630c9dc429b37be1109b05e7faa5963",
+   "verified": true
+  },
+  {
+   "chunk": 1381,
+   "team": "CAR",
+   "path": "L3-split/nhl/splits/C-1381.claims.jsonl",
+   "bytes": 98790490,
+   "git_blob_sha": "30c72e4f9d5ae0d39aff91dece9a0f7212bcca93",
+   "verified": true
+  },
+  {
+   "chunk": 1382,
+   "team": "CBJ",
+   "path": "L3-split/nhl/splits/C-1382.claims.jsonl",
+   "bytes": 94032390,
+   "git_blob_sha": "8fd94745f93c540b7c0b3adbf61dfc22a5e004bb",
+   "verified": true
+  },
+  {
+   "chunk": 1383,
+   "team": "CGY",
+   "path": "L3-split/nhl/splits/C-1383.claims.jsonl",
+   "bytes": 93459652,
+   "git_blob_sha": "88e893119fed4aafd40a57aa55c7138e9bb9760b",
+   "verified": true
+  },
+  {
+   "chunk": 1384,
+   "team": "CHI",
+   "path": "L3-split/nhl/splits/C-1384.claims.jsonl",
+   "bytes": 93786242,
+   "git_blob_sha": "8f6cde63b0fe1a218854734d5ef1b981982fdf1d",
+   "verified": true
+  },
+  {
+   "chunk": 1385,
+   "team": "COL",
+   "path": "L3-split/nhl/splits/C-1385.claims.jsonl",
+   "bytes": 95140146,
+   "git_blob_sha": "6f69201d4870898ed0b04f7e4615a822f81f70b3",
+   "verified": true
+  },
+  {
+   "chunk": 1386,
+   "team": "DAL",
+   "path": "L3-split/nhl/splits/C-1386.claims.jsonl",
+   "bytes": 94688016,
+   "git_blob_sha": "e7a930c95b63903b2e9f9f9299bb1437d336ae1d",
+   "verified": true
+  },
+  {
+   "chunk": 1387,
+   "team": "DET",
+   "path": "L3-split/nhl/splits/C-1387.claims.jsonl",
+   "bytes": 94648288,
+   "git_blob_sha": "0537d8e655634a8e195d309678ba18a82021cdea",
+   "verified": true
+  },
+  {
+   "chunk": 1388,
+   "team": "EDM",
+   "path": "L3-split/nhl/splits/C-1388.claims.jsonl",
+   "bytes": 94935152,
+   "git_blob_sha": "9f9a389724211ace36d4080ae01e5535fac8597b",
+   "verified": true
+  },
+  {
+   "chunk": 1389,
+   "team": "FLA",
+   "path": "L3-split/nhl/splits/C-1389.claims.jsonl",
+   "bytes": 94567580,
+   "git_blob_sha": "ab565a703203cbfd0b2f0844967353540789c2d3",
+   "verified": true
+  },
+  {
+   "chunk": 1390,
+   "team": "LAK",
+   "path": "L3-split/nhl/splits/C-1390.claims.jsonl",
+   "bytes": 95099230,
+   "git_blob_sha": "e0ec638cd088775f1094ed5fd8c55da38b3aa7c1",
+   "verified": true
+  },
+  {
+   "chunk": 1391,
+   "team": "MIN",
+   "path": "L3-split/nhl/splits/C-1391.claims.jsonl",
+   "bytes": 94852686,
+   "git_blob_sha": "0128828ffcde3dc1d9bdcfff3770f7f2a289b521",
+   "verified": true
+  },
+  {
+   "chunk": 1392,
+   "team": "MTL",
+   "path": "L3-split/nhl/splits/C-1392.claims.jsonl",
+   "bytes": 95140716,
+   "git_blob_sha": "8ede0a5cd8805a6a6b319d44ffb9cfb8dd3a2174",
+   "verified": true
+  },
+  {
+   "chunk": 1393,
+   "team": "NJD",
+   "path": "L3-split/nhl/splits/C-1393.claims.jsonl",
+   "bytes": 94606294,
+   "git_blob_sha": "05a1d21851a5bc0f062424929ac4c8878944c04a",
+   "verified": true
+  },
+  {
+   "chunk": 1394,
+   "team": "NSH",
+   "path": "L3-split/nhl/splits/C-1394.claims.jsonl",
+   "bytes": 94772086,
+   "git_blob_sha": "aca91b441ea1e899ba44d74f38bea22059b14f09",
+   "verified": true
+  },
+  {
+   "chunk": 1395,
+   "team": "NYI",
+   "path": "L3-split/nhl/splits/C-1395.claims.jsonl",
+   "bytes": 94688988,
+   "git_blob_sha": "7cd820f82219baea2f2a8991937f7afde3ebf26d",
+   "verified": true
+  },
+  {
+   "chunk": 1396,
+   "team": "NYR",
+   "path": "L3-split/nhl/splits/C-1396.claims.jsonl",
+   "bytes": 94524730,
+   "git_blob_sha": "ace9f74ed8dcae896ade5ecd6434f2cbf6294bc4",
+   "verified": true
+  },
+  {
+   "chunk": 1397,
+   "team": "OTT",
+   "path": "L3-split/nhl/splits/C-1397.claims.jsonl",
+   "bytes": 94934532,
+   "git_blob_sha": "85871a0858c02509b32a2e0909530ab54566b22c",
+   "verified": true
+  },
+  {
+   "chunk": 1398,
+   "team": "PHI",
+   "path": "L3-split/nhl/splits/C-1398.claims.jsonl",
+   "bytes": 95263376,
+   "git_blob_sha": "e2362ea56b46fce58ab134910a3f6409d7d799f4",
+   "verified": true
+  },
+  {
+   "chunk": 1399,
+   "team": "PIT",
+   "path": "L3-split/nhl/splits/C-1399.claims.jsonl",
+   "bytes": 95262414,
+   "git_blob_sha": "793da615d152655d9d0b25b31ce8c5690617c796",
+   "verified": true
+  },
+  {
+   "chunk": 1400,
+   "team": "SEA",
+   "path": "L3-split/nhl/splits/C-1400.claims.jsonl",
+   "bytes": 94400512,
+   "git_blob_sha": "706740167e01987b7336e7556525c30138f67d2e",
+   "verified": true
+  },
+  {
+   "chunk": 1401,
+   "team": "SJS",
+   "path": "L3-split/nhl/splits/C-1401.claims.jsonl",
+   "bytes": 94483524,
+   "git_blob_sha": "5c4b46593ddfe371e8756f311a167eda6068172b",
+   "verified": true
+  },
+  {
+   "chunk": 1402,
+   "team": "STL",
+   "path": "L3-split/nhl/splits/C-1402.claims.jsonl",
+   "bytes": 94482404,
+   "git_blob_sha": "1788eeb23f5f11159448a1a6616ba00786231a3f",
+   "verified": true
+  },
+  {
+   "chunk": 1403,
+   "team": "TBL",
+   "path": "L3-split/nhl/splits/C-1403.claims.jsonl",
+   "bytes": 95222554,
+   "git_blob_sha": "b20cb0b0518b851537948cd12ba23e671b2a3a04",
+   "verified": true
+  },
+  {
+   "chunk": 1404,
+   "team": "TOR",
+   "path": "L3-split/nhl/splits/C-1404.claims.jsonl",
+   "bytes": 94812776,
+   "git_blob_sha": "a0a5cc5690da52e96e4085442fb9a7a372e6616f",
+   "verified": true
+  },
+  {
+   "chunk": 1405,
+   "team": "UTA",
+   "path": "L3-split/nhl/splits/C-1405.claims.jsonl",
+   "bytes": 95016814,
+   "git_blob_sha": "826e4f596ab34e5f96988e752a666387ea868137",
+   "verified": true
+  },
+  {
+   "chunk": 1406,
+   "team": "VAN",
+   "path": "L3-split/nhl/splits/C-1406.claims.jsonl",
+   "bytes": 95263042,
+   "git_blob_sha": "c3c8d62ce9621e7605ac4b67ef564c19396aa556",
+   "verified": true
+  },
+  {
+   "chunk": 1407,
+   "team": "VGK",
+   "path": "L3-split/nhl/splits/C-1407.claims.jsonl",
+   "bytes": 95385430,
+   "git_blob_sha": "8dd46dc6528f672d72e884854b02ae07127cc97b",
+   "verified": true
+  },
+  {
+   "chunk": 1408,
+   "team": "WPG",
+   "path": "L3-split/nhl/splits/C-1408.claims.jsonl",
+   "bytes": 94319672,
+   "git_blob_sha": "e58b90b8892ec2f4e1473bb8036110f8875f840e",
+   "verified": true
+  },
+  {
+   "chunk": 1409,
+   "team": "WSH",
+   "path": "L3-split/nhl/splits/C-1409.claims.jsonl",
+   "bytes": 94771786,
+   "git_blob_sha": "bc0dd10ff1ca28fbf24dfb0b6b1f51e5de2dde3f",
+   "verified": true
+  }
+ ],
+ "rows": 5248
+}
