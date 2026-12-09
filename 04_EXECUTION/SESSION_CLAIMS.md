@@ -1702,3 +1702,12 @@
 | 2026-12-09T16:38:14Z | W154.2 | CLOSED — W154.2: 15 of the 34 no-readback items get an evidence path, 19 are listed in R2 as "no evidence path" (GG-2074), 4 NFL ARITH cells named (memory), arm_orders_read box key retired (GG-2068 closed) (commit `see PR`) |
 | 2026-12-09T16:55:00Z | W154.3 | MERGED: NO — #771 (re-landed #759, branch w154-3-land-759) CI pending; #773 (Muse consumer map, branch w154-3-muse-map) draft, awaiting #771. Handoff on main. |
 | 2026-12-09T17:14:12Z | GG-2060,GG-2074 | W155.5 PLUMBING: stop t4-mlb until spring training (R1/R2 memory gate GG-2060) |
+| 2026-12-09T17:14:39Z | GG-2070,GG-2071 | W155.4 land #771/#773, Muse split SPEC+score; PURPOSE: D1/D5b |
+| 2026-12-09T17:40:40Z | W155.4 | CLOSED — W155.4: #771 and #773 merged green (21 min); Muse split SPEC for MLB park x total written and STOPPED: detectable net 0.045-0.11 > 4c, no score read (PR #780) (commit `df95acb`) |
+| 2026-12-09T17:40:52Z | W155.4 | CLOSED — merge confirmed, HEAD (105b9e0) is ancestor of origin/main — Muse split SPEC (not scored, underpowered); #771/#773/#780 merged |
+| 2026-12-09T17:40:34Z | W155.3 | CLOSED — W155.3: audited then froze H-POOLED-1 (F 2026-12-14; looks on the first Tuesday 10:00Z on or after n_k; decision about 2027-01-26), built the once-only look scorer and a counts-only box task, all OFF. (commit `PR #778`) |
+| 2026-12-09T20:51:18Z | W155.1 | CLOSED — W155.1: fill_cause now reads the DEMO tape; sweep done; demo fills were production-priced buys crossing resting demo asks; why that liquidity left is UNKNOWN until demo_liquidity_read (built, not run) is run (commit `2b3b5ec`) |
+| 2026-12-09T20:51:32Z | W155.1 | CLOSED — merge confirmed, HEAD (23b450e) is ancestor of origin/main — GG-2073: fill_cause fixed to demo tape, sweep listed, demo_liquidity_read built not run; PR #776 merged |
+| 2026-12-09T17:22:31Z | GG-2073,GG-527 | W155.2 prod counterfactual fill read; PURPOSE: EXECUTION counterfactual beside E1 (labelled, outside E1-E3) |
+| 2026-12-09T20:52:42Z | W155.2 | CLOSED — W155.2: built the labelled production counterfactual fill read (would production prints at or through our limit have filled the demo arm orders during their rest); built, NOT run (commit `see PR`) |
+| 2026-12-09T20:52:59Z | W155.2 | CLOSED — merge confirmed, HEAD (b111431) is ancestor of origin/main — built the labelled production counterfactual fill read; built, NOT run |
