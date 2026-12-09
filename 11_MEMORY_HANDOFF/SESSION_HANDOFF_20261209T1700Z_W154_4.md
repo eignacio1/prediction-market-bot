@@ -4,12 +4,12 @@ tier: STANDARD
 timestamp: 2026-12-09T17:00:00Z
 commit: PR #775 (draft; see below)
 one_line_summary: W154.4: drafted H-POOLED-1 (MODEL_FADE pooled across NFL spread / NBA spread / NHL puck line; 587 games for +0.03, decision 2027-01-22), a power table, and a family x arm CLV reader on pre-11-12 rows (built, not run); closing_line_read pinned byte-identical.
-gg_touched: GG-2074 (opened)
+gg_touched: GG-2075 (opened)
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: PROOF (P3)
 gap_measure: P3 (next look and its pre-registered modal outcome): a pooled test with a stated effect and date now exists as a draft; open GG count +1
-gap_delta: +1 GG (GG-2074); P3 not moved until Earl approves the draft
+gap_delta: +1 GG (GG-2075); P3 not moved until Earl approves the draft
 pattern_sweep: grep scripts/ src/ for is_forward callers (closing_line_read, earned_leaf_read, leaf_map_forward_read keep forward rows by design; only clv_family_read inverts it, via the new cl.is_pre_freeze). The "pool by family x arm, never per leaf" rule is in the reader only.
 surface_delta: 0 live components (one allowlisted read-only box task clv_family_read, NOT filed; no cron, service or switch; built OFF in the sense that nothing runs it)
 -->
@@ -41,7 +41,7 @@ Fixture results (16 tests, `tests/test_w154_4_clv_family.py`): a 45-game NFL spr
 **closing_line_read is byte-identical:** untouched; its output on a deterministic fixture equals a golden captured from the unmodified code (`tests/fixtures/closing_line_read_golden_w154_4.json`, `as_of_utc` and RSS excluded).
 
 ## Pushback / Surface / Dependencies
-- **Pushback:** rule 3 and this block disagree (GG-2074): every NBA / NHL row is 2026-27, so "every family, rows before 11-12" breaks rule 3 for those two sports. I defaulted to the safe reading: NFL and MLB scored, NBA / NHL game start times read only to set the 70/30 split. The window needs to rule before NBA / NHL are added (`--sports NFL,MLB,NBA,NHL`).
+- **Pushback:** rule 3 and this block disagree (GG-2075): every NBA / NHL row is 2026-27, so "every family, rows before 11-12" breaks rule 3 for those two sports. I defaulted to the safe reading: NFL and MLB scored, NBA / NHL game start times read only to set the 70/30 split. The window needs to rule before NBA / NHL are added (`--sports NFL,MLB,NBA,NHL`).
 - **Surface:** one allowlisted read-only box task line (`clv_family_read`, systemd-run MemoryMax 120M), not filed. Nothing else.
 - **Dependencies:** Earl's approval by name (and F, and +0.03 vs +0.02) freezes the draft; the forward scorer for the looks is not built (a later block, default-OFF).
 
@@ -53,5 +53,8 @@ Fixture results (16 tests, `tests/test_w154_4_clv_family.py`): a 45-game NFL spr
 - Peak RSS is asserted on macOS; the box's Linux VmHWM was not measured. The box task adds `MemoryMax=120M` as a backstop.
 - The sds come from 90% bootstrap intervals (se x sqrt(games)), an approximation to the per-game sd; games per week are the 12-05 constants; the all-star break and playoffs are not modelled; boundaries are Monte Carlo (+-0.01).
 - Whether every shadow row of the three families carries `p_yes` (1,578 of 2,091 NFL spread rows carry a MODEL_FADE position in the W110.5 table; NBA / NHL not checked row by row).
-- Whether any rule-3 forward test's rows start before 11-12 in NBA / NHL (the question GG-2074 hands the window).
+- Whether any rule-3 forward test's rows start before 11-12 in NBA / NHL (the question GG-2075 hands the window).
 - CI on PR #775 had not finished when this was written; the PR is a draft and was not merged by this handoff.
+
+## Update at close (16:35Z)
+CI on PR #775 failed once (two repo guards: power_table.py wrote outside the exploratory write fence; two small json.load calls lacked the ledger-read annotation). Fixed in 3966b9b, re-run pending at this write. **PR #775 is still an open draft, not merged.** Next: when `test` is green, mark ready and merge, then `scripts/close_session_claim.sh`. Stray-branch sweep: this session's branch `w154-4-pooled-prereg` is the only one of mine.

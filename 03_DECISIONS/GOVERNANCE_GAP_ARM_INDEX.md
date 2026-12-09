@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 223 of 235 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 224 of 236 are auto and unreviewed.
 
-**Counts:** Core=172 (134 OPEN), MLB=20 (6 OPEN), NBA=27 (17 OPEN), NHL=16 (11 OPEN) — 235 live gaps.
+**Counts:** Core=172 (134 OPEN), MLB=21 (7 OPEN), NBA=27 (17 OPEN), NHL=16 (11 OPEN) — 236 live gaps.
 
 ## Core (172)
 
@@ -179,7 +179,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2073 — OPEN · HIGH _(auto)_: The "no flow at our price" cause read for demo orders was measured on the PRODUCTION tape; the demo fill stall
 - GG-2074 — OPEN · LOW _(auto)_: 19 built items have no evidence path, so they cannot count as running (found by W154.2)
 
-## MLB (20)
+## MLB (21)
 
 - GG-004 — OPEN · HIGH: EV Validation Benchmark Was Never the Commercial Question
 - GG-060 — IN PROGRESS · MEDIUM: Silent Success Indistinguishability: Zero Bets from "No Edge" Looks Identical to Zero Bets from Pipeline Failu
@@ -201,6 +201,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1342 — WATCH ITEM · LOW _(auto)_: Ride cells have no scored look until MLB resumes: forward looks start 2027-04
 - GG-2053 — OPEN · LOW _(auto)_: `MLB Games Cache Sync` fails every scheduled run in the offseason (`cache last Final 2026-10-28 is >21d behind
 - GG-2065 — OPEN · LOW _(auto)_: visual_tree_data parses fill_join_read with its own regex that lists only ALL / NBA / NFL / NHL / MLB, so the 
+- GG-2075 — OPEN · MEDIUM _(auto)_: COMMON_RULES_W154 rule 3 and block 154.4 disagree on NBA / NHL rows before 2026-11-12, so the family CLV reade
 
 ## NBA (27)
 
