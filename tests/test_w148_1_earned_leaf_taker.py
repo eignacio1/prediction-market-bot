@@ -271,10 +271,11 @@ def test_switch_is_an_order_switch_never_a_logging_key():
     assert elt.SWITCH_ENV == "PM_EARNED_LEAF_TAKER" and elt.SWITCH_ENV not in LOGGING_KEYS
 
 
-def test_shipped_env_line_is_commented_off():
+def test_shipped_env_line_is_on_after_the_d13_flip():
+    """Shipped OFF (commented) in W148.1; flipped ON by the D13 change (operator, demo only, Kelly 0). Exactly one live line."""
     lines = (ROOT / "deploy" / "demo_fill.env").read_text().splitlines()
-    assert "#PM_EARNED_LEAF_TAKER=on" in lines
-    assert not [l for l in lines if l.strip().startswith("PM_EARNED_LEAF_TAKER")]
+    assert [l.strip() for l in lines if l.strip().startswith("PM_EARNED_LEAF_TAKER")] == ["PM_EARNED_LEAF_TAKER=on"]
+    assert "#PM_EARNED_LEAF_TAKER=on" not in lines
 
 
 def test_arm_orders_calls_the_taker_once_after_the_withholding_return():
