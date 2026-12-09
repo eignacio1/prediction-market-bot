@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-08T04:58:00Z (W151.3 — W151.3: POWER row (earliest decision + detectable |net|) in distance_read, newest-read THRU, power notes on 6 look files; PR 751 green.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261208T0200Z_W151_3.md` for full session detail.
+**Last reviewed:** 2026-12-09T03:00:00Z (W152.2 — W152.2: the earned leaf's exact v1 rule on 196 independent 2025 NFL spread games made -0.4c [-3.6, +2.5], detectable >= 4.8c; the move condition added nothing) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T0300Z_W152_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
