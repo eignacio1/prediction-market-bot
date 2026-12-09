@@ -1,6 +1,24 @@
+# Session Handoff - 2026-12-09T01:45Z
+
+<!-- session-meta
+task_id: W152.1
+tier: STANDARD
+timestamp: 2026-12-09T01:45:00Z
+commit: 7ae9fae
+one_line_summary: W152.1: NHL runner reads a precomputed filter file (no pandas, 194->76 MB), live_v2 fit persisted (133->104 MB); PR #760 held for merge
+gg_touched: GG-2066
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: PLUMBING
+gap_measure: PLUMBING (memory gate: evening hourly minimum >= 250 MB)
+gap_delta: none measured on the box; Mac fixture NHL runner peak 194.3 -> 76.5 MB, live_v2 132.6 -> 103.5 MB (tests/fixtures/mem_w151_1, w148_2 harness)
+pattern_sweep: second pandas reader of the NHL store found via import trace -> nhl_depth.default_store (fixed by reading the precomputed copy); grep of src/ scripts/ tests/ for _nhl_state / nhl_filters_for_row consumers: pam_inputs (own loader, flag off), coverage.py (comment only); nhl_depth NameError registered as GG-2066, not fixed
+surface_delta: 0
+-->
+
 # W152.1 handoff - NHL filters precomputed, runner without pandas, single-instance lock, live_v2 frozen fit persisted
 
-**Status: PR green locally, READY FOR WINDOW MERGE AFTER LOOK 2 (and after #755).** Based on #755's branch (session/20261208T013305Z-w151-1-mem-peaks); retarget to main and rebase after the window merges #755. #755 was not edited.
+**Status: PR #760 (draft, targets main, rebased after #755 merged 12-08 10:47Z). READY FOR WINDOW MERGE; CI `guard` passed, `test` was still pending at session end. Memory targets NOT met (NHL 76.5 vs 60 MB, live_v2 103.5 vs 90 MB).** Session claim row not written (claim_session.sh refuses from a stacked branch, GG-419): the window should add it from a clean checkout.
 `vision_pillar`: PLUMBING (the memory gate) | `gap_measure`: open gaps | `gap_delta`: +1 (GG-2066, found, not fixed) | `surface_delta`: 0 (no cron, service, install, crontab or deploy/cron edit; one new file the existing daily refresh writes)
 Built OFF: nothing is a flag; the new path is on by default and falls back to today's path whenever its file is missing or stale (counted).
 
