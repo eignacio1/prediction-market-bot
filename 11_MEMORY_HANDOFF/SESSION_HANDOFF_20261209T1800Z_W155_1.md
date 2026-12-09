@@ -1,5 +1,6 @@
 <!-- session-meta
 task_id: W155.1
+commit: 2b3b5ec
 tier: STANDARD
 timestamp: 2026-12-09T18:00:00Z
 one_line_summary: W155.1: fill_cause now reads the DEMO tape; sweep done; demo fills were production-priced buys crossing resting demo asks; why that liquidity left is UNKNOWN until demo_liquidity_read (built, not run) is run
@@ -35,4 +36,4 @@ Keep the production-priced order for H-EXEC-4, and decide whether a demo-priced 
 - No step-0 number from the box: the fill-vs-limit and fill-vs-production-ask distances are in the reader, not computed.
 - Changelog: read from docs.kalshi.com only through the first ~40k characters (covers the date range); status page unread.
 - Local tests: the system Python lacks `tomllib` and some deps, so only the files named here were run (68 passed); CI not run.
-- Nothing pushed to main; branch `w155-1-demo-liquidity`, draft PR.
+- PR #776 merged (CI green: test 12m20s, guard).

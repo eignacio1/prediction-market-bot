@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-09T17:45:00Z (W155.4 — W155.4: #771 and #773 merged green (21 min); Muse split SPEC for MLB park x total written and STOPPED: detectable net 0.045-0.11 > 4c, no score read (PR #780)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T1745Z_W155_4.md` for full session detail.
+**Last reviewed:** 2026-12-09T18:00:00Z (W155.1 — W155.1: fill_cause now reads the DEMO tape; sweep done; demo fills were production-priced buys crossing resting demo asks; why that liquidity left is UNKNOWN until demo_liquidity_read (built, not run) is run) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T1800Z_W155_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
