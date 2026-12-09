@@ -20,6 +20,7 @@ tests/test_running_inventory.py, so a new switch cannot be built without being c
 
 States: running | not_writing (installed, no row in the window) | off (built, switched / paused / gated) | unverifiable (no readback defined)
 | n/a (this checkout holds no ledgers: the box computes it) | out_of_season (MLB, not counted) | identity_copy (NFL FLOW, not counted).
+Gate "season" (W155.5): paused for the sport's off-season on purpose (t4-mlb); counted built-OFF, not out of season.
 R1 = running / built per phase x kind, never pooled. R2 = every off and not_writing item with its gate and its age.
 
 Usage: python3 scripts/running_inventory.py [--repo PATH] [--write] [--check] [--json] [--r2]
@@ -44,7 +45,7 @@ DEMO_ENV_REL = "deploy/demo_fill.env"
 
 KINDS = ("cell_runner", "engine_model", "tree_split", "logging_key", "order_path", "box_install", "muse_intake")
 PHASES = ("preparation", "incident", "post_incident")
-GATES = ("memory", "approval", "look", "switch", "defect", "no_path")
+GATES = ("memory", "approval", "look", "switch", "defect", "no_path", "season")
 PILLAR_PHASE = {"BREADTH": "incident", "EXECUTION": "incident", "DEPTH": "preparation", "PROOF": "post_incident", "PLUMBING": "preparation"}
 MAX_FILES = 12            # newest files read per ledger evidence (bounded, streaming tails only)
 TAIL_BYTES = 262144
@@ -121,6 +122,7 @@ _NBA_SHADOW = {"type": "ledger", "dir": "exp_output/PREGAME_SHADOW", "glob": "NB
 EVIDENCE_PATHS: dict[str, dict] = {
     # order switches: placed-order rows in the arm-order log (arm_orders.py appends one row per placed order, with these fields)
     "switch:ARM_PLACEMENT_POLICY": {**_ORD, "field": "placement", "why": "arm_orders.py: every placed order row carries the placement the frozen policy chose"},
+    "switch:ARM_BOOK_CAPS": {**_ORD, "field": "book_caps", "equals": "raised", "why": "arm_orders.act sets base[\"book_caps\"] = caps.profile on every row that reaches the sizer (W155.5: was listed no_path in error); \"raised\" = the switch is ON in the running process"},
     "switch:SHADOW_FLAT_STAKE": {**_ORD, "field": "stake_usd", "why": "arm_orders.py: every placed order row carries the flat demo stake"},
     "switch:PM_EARNED_LEAF_TAKER": {**_ORD, "field": "placement", "equals": "earned_leaf_taker", "why": "earned_leaf_taker.PLACEMENT: a taker order row says so"},
     "switch:PM_COMBO_RFQ_DEMO": {"type": "ledger", "dir": "exp_output/COMBO_RFQ_DEMO", "glob": "COMBO_RFQ_DEMO.jsonl", "sport": "NBA", "why": "combo_rfq_demo.run appends every RFQ record (ts_utc)"},
@@ -162,7 +164,6 @@ NO_PATH: dict[str, str] = {
     "asset:muse_nhl_xg_lines_edge_sources": "the group's only reader is filters/nhl_archive_xg.py behind PM_NHL_ARCHIVE_XG (OFF); no row field names it",
     "asset:muse_nhl_goalie_starts_workload": "read by nhl_depth behind NHL_MUSE_DIR (shadow tag, split_applied False); a goalie leaf count in shadow rows is a TO RUN read, not a field this probe checks",
     "asset:muse_nba_referees": "profiles loaded by filter_supply; the S5 ref_crew leaf is logged only and unknown in production (GG-2070); no row field names it",
-    "switch:ARM_BOOK_CAPS": "a cap profile; the order row names no cap profile, only a skip row when a cap binds",
     "switch:PM_NFL_PER_LEAF_SCOPE": "scope switch; the order row names no scope, only the orders it lets through",
     "switch:PM_POT_OF_GOLD_ARM": "arm in the evidence pipeline; its state is written only inside the evidence_weekly cron (not installed)",
 }
@@ -287,6 +288,8 @@ def _install_gate(repo: Path, comp: dict) -> tuple[str, str]:
         names = sorted(set(re.findall(r"\b([a-z0-9_]+_install)\b", src.read_text(errors="ignore"))))  # ledger-read-ok: config / registry / source text or the committed inventory (small), not a ledger
     if names:
         return "approval", f"install task {names[0]} approved by name (from {comp['source']})"
+    if comp.get("paused_since") and "season" in comp.get("paused_reason", ""):   # W155.5: paused for the sport's off-season (t4-mlb)
+        return "season", f"paused {comp['paused_since']}: {comp['paused_reason']}"
     return "switch", (comp.get("purpose", "")[:160] or "paused in RUNTIME_REGISTRY.toml, no reason recorded")
 
 

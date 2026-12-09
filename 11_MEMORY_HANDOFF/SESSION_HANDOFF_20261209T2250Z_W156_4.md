@@ -1,6 +1,24 @@
 # Session handoff — W156.4 (pot of gold: NFL / NHL multigame combos), 2026-12-09
 
 **State:** NFL multigame shadow writer built and tested, flag OFF, registry entry paused (not installed). Pooled PREREG is a DRAFT for Earl, not frozen. NHL not built. Nothing switched on. PR #786.
+<!-- session-meta
+task_id: W156.4
+tier: STANDARD
+timestamp: 2026-12-09T22:50:00Z
+commit: c351b14
+one_line_summary: W156.4: NFL multigame combo shadow built OFF, pooled PREREG drafted (not frozen), NHL not built (GG-2078); PR 786 unmerged, CI red from main
+gg_touched: GG-2078
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: BREADTH
+gap_measure: B4
+gap_delta: B4 NFL multigame writer built, 0 rows logging (count_20261209.json); none measured as logging
+pattern_sweep: n/a (no defect fixed); CI fixes were to my own new files
+surface_delta: +1 paused registry entry (not installed), 0 live
+-->
+
+
+**State:** NFL multigame shadow writer built and tested, flag OFF, registry entry paused (not installed). Pooled PREREG is a DRAFT for Earl, not frozen. NHL not built. Nothing switched on. PR #786 (UNMERGED: its CI `test` job fails only on `scripts/wave_preflight_check.py::main::read_text`, from main's commit f8727b9, not this PR; common rule 11 forbids merging red). Window: fix or baseline that read, re-run CI, merge #786.
 vision_pillar: BREADTH (B4) · gap_measure: B4 parlay families with a logging writer (NFL multigame: built, 0 rows) · gap_delta: +1 writer built (0 logging), GG-2078 opened · surface_delta: +1 paused registry entry, 0 installed, 0 live
 
 ## Counts (Kalshi public API, 2026-12-09 22:23Z; floor: 400-page cap, 100,000 combos seen)
