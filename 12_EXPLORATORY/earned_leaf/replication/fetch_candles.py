@@ -2,8 +2,8 @@
 [start - 36h, start - 40min] so the bot's T2 (~465 min) and T3 (~55 min) snapshots can be forward-filled. Read-only public GETs, $0.
 Resumable, parallel. Season cuts (rule 3 of COMMON_RULES_W152): NFL events starting 2025-09-01..2026-03-01; NBA / NHL 2025-09-01..2026-07-01.
 Nothing from the 2026-27 season is requested, so no forward row of any frozen test is ever fetched.
-usage: fetch_candles.py SERIES [workers]"""
-import json, os, sys, time, threading, urllib.error, urllib.request
+usage: fetch_candles.py SERIES [workers] [mod]   (mod k keeps every k-th event by crc32 of the event ticker: a sample, declared in RESULT)"""
+import json, os, sys, time, threading, zlib, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,7 +44,7 @@ def get(p):
     return None
 
 
-def main(series, workers=12):
+def main(series, workers=12, mod=1):
     lo, hi = (ts(x + "T00:00:00Z") for x in CUT[series[:5]])
     starts = json.load(open(os.path.join(DATA, "starts_h5_copy.json")))
     mk = [json.loads(l) for l in open(os.path.join(DATA, f"markets_{series}.jsonl"))]
@@ -55,7 +55,7 @@ def main(series, workers=12):
     todo = []
     for m in mk:
         e = m["event_ticker"]
-        if e in starts and m["ticker"] not in done and lo <= ts(starts[e]) < hi and m["result"] in ("yes", "no"):
+        if e in starts and zlib.crc32(e.encode()) % mod == 0 and m["ticker"] not in done and lo <= ts(starts[e]) < hi and m["result"] in ("yes", "no"):
             todo.append((m, ts(starts[e])))
     print(series, "todo", len(todo), "done", len(done), flush=True)
     lock, cnt, f = threading.Lock(), [0], open(outp, "a")
@@ -79,4 +79,4 @@ def main(series, workers=12):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 12)
+    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 12, int(sys.argv[3]) if len(sys.argv) > 3 else 1)

@@ -14,7 +14,7 @@ Spec, fixed BEFORE any net was read (counts only were printed while the fetch ra
   Sensitivity (declared, not chosen after): T3 in {52, 55, 60}, T2 in {425, 465, 475}.
 No p-value is printed. No verdict. Nothing here reads a 2026-27 row (the fetch never requested one).
 usage: replicate.py <out.json>"""
-import json, os, sys
+import json, os, sys, zlib
 from collections import defaultdict
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,6 +33,7 @@ FAMILIES = (("KXNFLSPREAD", "NFL", "NFL_SPREAD"), ("KXNFLGAME", "NFL", "NFL_MONE
             ("KXNHLSPREAD", "NHL", "NHL_PUCK_LINE"), ("KXNHLGAME", "NHL", "NHL_MONEYLINE"))
 GRIDS = ((55, 465), (52, 465), (60, 465), (55, 425), (55, 475))
 PRIMARY = (55, 465)
+SAMPLE_MOD = {"KXNBASPREAD": 3}   # NBA spread is a declared 1-in-3 sample of games (crc32 of the event ticker), the fetch rate bound
 
 
 def _f(x):
@@ -56,11 +57,16 @@ def two_sided(q):
 
 
 def build_rows(series, sport, mtype, t3_min, t2_min, drops):
-    rows = []
+    rows, seen = [], set()
     for line in open(os.path.join(DATA, f"candles_{series}.jsonl")):
         try:
             m = json.loads(line)
         except Exception:
+            continue
+        if m["ticker"] in seen:
+            continue
+        seen.add(m["ticker"])
+        if zlib.crc32(m["event"].encode()) % SAMPLE_MOD.get(series, 1):
             continue
         c = sorted(m["c"], key=lambda k: k[0])
         s = m["start"]
