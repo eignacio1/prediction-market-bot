@@ -668,6 +668,61 @@ def execution(repo: Path, now: Optional[datetime] = None) -> list[dict]:
     return out
 
 
+# --------------------------------------------------------------------------- COUNTERFACTUAL (W155.2; outside E1-E3)
+CF_LABEL = "COUNTERFACTUAL - production prints, NOT execution evidence (GG-527); in no E1-E3 row and no H-EXEC-4 row."
+CF_GLOB = "*_prod_counterfactual_fill_read.md"
+_CF_JSON_RE = re.compile(r"^SUMMARY_JSON: (\{.*\})\s*$", re.M)
+
+
+def parse_cf(text: str) -> Optional[dict]:
+    """One successful box prod_counterfactual_fill_read result with its SUMMARY_JSON line -> {ran, s}; None otherwise."""
+    ran, ex = _RAN_RE.search(text), _EXIT_RE.search(text)
+    if not ran or not ex or ex.group(1) != "0":
+        return None
+    try:
+        datetime.strptime(ran.group(1), "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return None
+    m = _CF_JSON_RE.search(text)
+    if not m:
+        return None
+    try:
+        s = json.loads(m.group(1))
+    except ValueError:
+        return None
+    return {"ran": ran.group(1), "s": s} if isinstance(s, dict) and "families" in s else None
+
+
+def counterfactual(repo: Path, now: Optional[datetime] = None) -> list[dict]:
+    """COUNTERFACTUAL: per family, the share of sampled demo arm orders for which PRODUCTION printed at or through our limit during the rest
+    (rule a) and a print at least our size (rule b), pooled over arms; a family whose match rate is under 50% reads 'no counterfactual'.
+    Never an E1-E3 or H-EXEC-4 input (GG-527). The label comes first, whether or not a result exists."""
+    src_pat = f"{BOX_D6_DIR}/<UTC>_prod_counterfactual_fill_read.md"
+    box = newest_box_result(repo, CF_GLOB, parse_cf)
+    if box is None:
+        m = m_na("CF", f"no successful box prod_counterfactual_fill_read result under {BOX_D6_DIR}/ (TO RUN: the window files it)", src_pat)
+        m["label"] = CF_LABEL
+        return [m]
+    rel, r = box
+    s = r["s"]
+    parts = []
+    for f, fam in sorted(s["families"].items()):
+        mt = f"{100 * fam['matched'] / fam['sampled']:.0f}%" if fam["sampled"] else "-"
+        if not fam.get("counterfactual"):
+            parts.append(f"{f} no counterfactual (match {mt}, n={fam['sampled']})")
+            continue
+        n = a = b = 0
+        for k, c in s.get("cells", {}).items():
+            if k.split("/", 1)[0] == f:
+                n, a, b = n + c["n"], a + c["a"], b + c["b"]
+        parts.append(f"{f} match {mt} · a {100 * a / n:.0f}% b {100 * b / n:.0f}% (n={n})" if n else f"{f} match {mt} · no read orders")
+    val = (stale_prefix(r["ran"], now) + f"{s.get('sampled', 0)} sampled of {s.get('orders', 0)} orders {s.get('from')}..{s.get('to')}: " + "; ".join(parts)
+           + " · a = production print at or through our limit in the rest, b = a print >= our size")
+    m = m_ok("CF", val, rel, r["ran"], families=s["families"])
+    m["label"] = CF_LABEL
+    return [m]
+
+
 # --------------------------------------------------------------------------- PROOF
 EXPECT_REL = "12_EXPLORATORY/NFL_FIRST_LOOK_EXPECTATIONS.md"
 MODAL_RE = re.compile(r"Vs market, every cell:\**\s*([A-Z][A-Z ]+?)\s*≈\s*(\d+)%")
@@ -1115,7 +1170,7 @@ def running(repo: Path, now: Optional[datetime] = None) -> list[dict]:
 def compute(repo: Path | str = REPO) -> dict:
     repo = Path(repo)
     ms: list[dict] = []
-    for fn in (breadth, breadth_honest, depth, d4, d5, d6, execution, proof, prize, throughput, power, running):
+    for fn in (breadth, breadth_honest, depth, d4, d5, d6, execution, counterfactual, proof, prize, throughput, power, running):
         try:
             ms.extend(fn(repo))
         except Exception as e:  # one broken source never blanks the table
@@ -1127,6 +1182,8 @@ def render(res: dict) -> str:
     lines = [f"DISTANCE TO OPTIMUM — computed {res['generated']} (alarm-only; values only from sources, never typed)"]
     for m in res["measures"]:
         v = m["value"] if m["status"] == "OK" else f"{m['status']}: {m.get('reason')}"
+        if m.get("label"):  # W155.2: a labelled measure prints its label FIRST (the counterfactual is outside E1-E3)
+            v = f"{m['label']} {v}"
         lines.append(f"  {m['id']:3} {v}")
         lines.append(f"      source: {m['source']} · as of {m['as_of'] or 'n/a'}")
         for k in ("stale", "no_rows", "unverifiable", "out_of_season"):

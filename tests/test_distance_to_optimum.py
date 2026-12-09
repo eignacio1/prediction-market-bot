@@ -454,7 +454,7 @@ def test_prize_is_unavailable_without_fills_or_file(tmp_path):
 def test_other_rows_are_unchanged_by_the_prize_row(tmp_path):
     """Fixed fixture: every non-PRIZE measure in compute() equals what the pre-W137.6 functions return, byte for byte."""
     _fj_repo(tmp_path)
-    got = [m for m in d.compute(tmp_path)["measures"] if m["id"] not in ("PRIZE", "THRU", "POWER", "R1", "R2")]   # W147.3: THRU is a new row; W153.3: R1 / R2 (RUNNING) likewise
+    got = [m for m in d.compute(tmp_path)["measures"] if m["id"] not in ("PRIZE", "THRU", "POWER", "R1", "R2", "CF")]   # W147.3: THRU is a new row; W153.3: R1 / R2 (RUNNING) likewise; W155.2: CF (COUNTERFACTUAL, outside E1-E3)
     want = []
     for fn in (d.breadth, d.breadth_honest, d.depth, d.d4, d.d5, d.d6, d.execution, d.proof):
         try:
