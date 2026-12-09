@@ -30,7 +30,7 @@ It also uses Aug-Sep only (58 dates), so a time split puts the held-out window i
 - **MLB is idle until the 2027 season**, so there is no forward test to propose before the rows to power it exist.
 
 ## What would make it scoreable (reopen conditions)
-1. Opening Day 2027 onward: 2027 MLB total rows plus the 735 reach about 940-980 held-out-able games after roughly the first third of the season (about 2,430 games a season; the archive prices about 30% of them, so about 730 priced per season: both seasons together clear ~1,460).
+1. More priced MLB games: the held-out set alone needs about 940-980 games, and the 2026 archive priced 735 of 2,429 (about 30%). Roughly one more full priced season (2027) gives a fit window plus that held-out set; the date is an extrapolation, not a calendar.
 2. A filled `mlb.toml` seat with a park factor entry, set only from a file on main (its own stage rule).
 3. A forward test would be pooled across terciles and sequentially monitored (B-198), written as a `PREREG_DRAFT_*.md` for Earl, not frozen.
 
