@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-09T21:43:00Z (W156.1 — W156.1: placement variants (cross / rest 20-60-300 s / 1 tick inside) on the production counterfactual read, built not run; 156.1-A answers the taker-fill mechanism from code + 154.1, withdrawal-vs-consumption left open) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261209T2143Z_W156_1.md` for full session detail.
+**Last reviewed:** 2026-12-10T02:30:00Z (W157.1 — W157.1: the 29 LEAF-MAP-FWD first looks cut from the 12-05 print (27 NHL leaves + POOLED|NBA, POOLED|NHL) recorded from the 08:49Z JSON tail at 4 dp, never re-scored; 112 recorded; golden test; POOLED|NHL headline and 27 NHL readings with power in HYPOTHESIS_DOCTRINE II.8.1; 16 live leaf assignments contradicted listed for the post-Look-3 review; LOOK_DAY.md lists 13 engine-cell second looks (12-15 .. 12-27).) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261210_W157_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
