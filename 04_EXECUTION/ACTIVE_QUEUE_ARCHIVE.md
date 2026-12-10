@@ -33433,3 +33433,152 @@ of running (GG-2013). Nobody has reported whether they write rows, whether they 
 3. TO RUN after 04Z. Handoff lines added to 156.5's.
 ```
 
+
+
+---
+
+<!-- archived verbatim by SW-11 at the Wave 157 close, 2026-12-10 ~04:40Z -->
+
+## ▶ NOW — WAVE 157 · SW-11 · four Sonnet blocks, 157.1-157.4 (operator 12-09 14:55 PT: "produce the next wave. Give me 4")
+
+**Wave 156 close (12-09 ~23:40Z).**
+- 156.1 #782 and 156.2 #781 are merged. #783 (props), #784 (NFL in-play), #785 (power ledger) and #786 (NFL multigame) are open with CI re-running; the
+  window lands them on green.
+- **Window error W106:** the window's own wave_preflight_check.py turned the ledger-read guard red on every PR. Fixed at 88064e1, and main
+  merged into all four.
+- Results:
+  - **156.1:** placement variants built; demo_liquidity_read_tape_1208 is TO RUN (the window, after 04Z).
+  - **156.2:** H-POOLED-2 has no candidate (stop; that is the answer). GG-2076's sd read is TO RUN by 12-12.
+  - **156.3:** the NFL ARITH source is ready for the window's switch; FLOW is a registered gap; the T5 timer bug is fixed.
+  - **156.4:** NFL multigame is built OFF with a pooled PREREG draft; NHL is not built (GG-2078, on PR #786, DRAFT until it merges).
+  - **156.5:** prop rows now carry the price; prop orders are production-priced too.
+  - **Power ledger:** 17 of 42 open tests can decide this season (was 15 of 34).
+
+**Window, after 04Z (one request per push):** demo_liquidity_read_tape_1208 (156.1: NOT the plain task), pooled_1_sd_read (by 12-12; rule on
+any n_max addendum before 12-14), t4_mlb_stop, activation_read, mem_sample_read, props_arm_orders_read --counts, earned_leaf_read. **No
+leaf_map_forward_read until 157.1 merges.**
+**Pre-flight:** `04_EXECUTION/WAVE_BLOCKS/PREFLIGHT_W157.md` (every item below traced to a fresh read).
+
+**Pillars: PROOF, EXECUTION, EXECUTION, RUNNING -> BREADTH.**
+- 157.1 PROOF: record the 29 unrecorded LEAF-MAP-FWD first looks (headline: POOLED|NHL routed -0.0265 [-0.0446, -0.0090]), plus the engine-cell look days.
+- 157.2 EXECUTION: price arm and prop orders off the DEMO book (built OFF; the flip is Earl's, after Look 3).
+- 157.3 EXECUTION: what demo can still measure: E1 restated, and the earned leaf's taker path.
+- 157.4 RUNNING: memory round 4 on the four biggest consumers. Memory gates the seven switch-ons.
+
+**Pushback (window).**
+- **The execution pillar cannot accrue while ~450 demo orders a day are priced off the production book (T-114).** 157.2 builds demo-book
+  pricing OFF now, so the flip can happen the day after Look 3 (12-15) if Earl says yes by name. H-EXEC-4's stream stays unchanged until then.
+- **157.1's headline is POOLED|NHL:** the NHL routed map loses after costs going forward (-0.0265 [-0.0446, -0.0090]). The 27 leaf readings sit at
+  25-155 games and carry their power beside them (B-198). They were scored at 08:50Z on 12-05 and never recorded (a window failure). The window
+  runs **no** leaf_map_forward_read until 157.1 merges: the next run would score them at a later n as "first looks".
+- **What's not here:** a new depth split (the last four were closed held-out; 17 of 42 tests decide this season, so the work is reading them),
+  H-POOLED-2 (no candidate), and the switch-ons (the window's job, gated on memory: 157.4).
+
+**Surface:** 0 new components; no switch-on or install from a block (rule 5). **Box reads:** TO RUN, filed by the window after 04Z.
+**Dependencies:** none. **Common rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W157.md`.
+**Gate:** `wave_preflight_check.py` CLEAN except GG-2078 (on PR #786, explained). **Strategic audit** (12-09 ~15:55 PT): SEND WITH CHANGES,
+all applied. It flagged three tactical misses of the window's (157.1's source and fields; 157.2 duplicating calibration_engine and missing
+cells), logged as W107; and the missing result-mover (demo-book pricing), now 157.2.
+
+### W157.1 — PROOF: RECORD THE 29 UNRECORDED LEAF-MAP-FWD FIRST LOOKS; LOOK DAYS FOR THE ENGINE CELLS
+
+```
+W157.1 - PROOF (P1 / P2 / P3) - MODEL: Sonnet
+PURPOSE: the LEAF-MAP-FWD first look ran at 2026-12-05 08:50Z and scored all 112 tests on the same 66,857 rows. Only 83 reached
+12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json; 29 did not. The 08:49Z run's JSON tail (04_EXECUTION/BOX_TASKS/results/20261205T0849Z_leaf_map_forward_read.md, after the
+"[... bytes cut ...]" marker) holds all 29 at full precision in the file's schema. The 09:52Z run (20261205T095219Z) re-printed them at the same n.
+Record them exactly as scored; never re-score (a recorded test is not re-scored, PREREG). Then list the engine-cell second looks due in
+the next three weeks, so they are read on their dates.
+
+READ FIRST: COMMON_RULES_W157.md (rule 3: transcribing a committed look artifact is allowed), both result files, the looks file's schema and
+git log -p (how the 83 entered: "values as printed, 4 dp"), scripts/leaf_map_forward_read.py, the LEAF-MAP-FWD PREREG, HYPOTHESIS_DOCTRINE,
+04_EXECUTION/PROOF_CALENDAR.md and src/prediction_market_bot/pregame_shadow/calibration_engine.py (its Policy looks: NFL / NFLQB (60, 150),
+NBA (150, 400)).
+
+1. Transcribe the 29 from the 08:49Z JSON at 4 dp with the existing fields (arm, bh, games, games_with_position, hi90, judged_n, kind, lo90,
+   mean, p_gt0, reading, scored, scored_at, source), scored_at 2026-12-05T08:50Z. POOLED entries carry bh = null. Use the 09:52Z lines only
+   as a cross-check. One line in the PR: the BH pool of 110 = 112 minus the 2 pooled tests, one BH pass, none rejected.
+2. Golden test: the parser against a fixture of the JSON tail; all 112 are recorded; a dry run of leaf_map_forward_read on fixtures finds no
+   test left to score at first look.
+3. HYPOTHESIS_DOCTRINE: POOLED|NHL as the headline routing result (the NHL routed map loses after costs going forward). The 27 leaf readings are
+   grouped by family, with power beside each (n, sd, detectable ≈ 2.5 x sd / sqrt(n), B-198), and read "hypothesis closed (id, parked for R&D)"
+   where routed away. No router change: list the live assignments these verdicts contradict, for the post-Look-3 review.
+4. LOOK_DAY.md beside PROOF_CALENDAR.md: every engine-cell second look on the calendar in the next three weeks, as the calendar lists them:
+   NFL ML T1/T2, SPREAD T1/T2, TEAM_TOTAL T1/T2 (about 12-15), ML T3 (12-16), SPREAD T3 (12-17), TOTAL T3 and TEAM_TOTAL T3 (12-20), NFLQB ML T1 (12-27),
+   and NBA T1 / TT1 (12-16 .. 12-17). For each: the calibration_engine look that reads it, the box task, the line the window reads, and each outcome stated as a
+   routing result per arm (not "beats the market" on Brier). Build nothing calibration_engine already does.
+5. Handoff (10 min): 112 recorded, POOLED|NHL, the contradiction list, LOOK_DAY.md, and "not verified".
+END OF BLOCK
+```
+
+### W157.2 — EXECUTION: PRICE ARM AND PROP ORDERS OFF THE DEMO BOOK (built OFF; the flip is Earl's, after Look 3)
+
+```
+W157.2 - EXECUTION (E1-E3 can accrue again; GG-2073, T-114) - MODEL: Sonnet
+PURPOSE: ~450 demo orders a day are priced off the PRODUCTION book, because demo_fill_policy.decide calls client.get_market_book, an unauthenticated
+_get that routes to production (T-114). So they cross or miss a separate demo book, and the execution pillar cannot accrue. Build pricing
+off the authenticated DEMO book behind a default-OFF switch, for arm orders and prop orders, so Earl can flip it the day after Look 3 (12-15).
+H-EXEC-4's order stream is unchanged until then.
+
+READ FIRST: COMMON_RULES_W157.md (rules 2, 3, 5), GG-2073 (incl. 155.1 / 156.1 / 156.5 lines), src/prediction_market_bot/c5_execution/demo_fill_policy.py,
+kalshi_client.py (get_market_book, _get, the authenticated getter), src/prediction_market_bot/decision_trees/props_arm_orders.py, the H-EXEC-4 PREREG
+(its population: no change before 12-15), DECISION_LOG 12-09 (Earl: production pricing through Look 3).
+
+1. An authenticated demo-book getter (or the existing one, named), used by demo_fill_policy and props_arm_orders only when the new switch is ON.
+   With the switch OFF, behaviour is byte-identical: golden tests on both paths.
+2. Same-defect sweep (Hard Rule 13): every order path that reads a book through the unauthenticated getter. List them with file:line, and put each
+   behind the same switch or say why not.
+3. Book-empty handling: on demo, a book with no resting size must give "no order" (counted as a skip reason), never a production-priced fallback.
+4. DECISION_DEMO_PRICING.md, one page for Earl: what flips, what H-EXEC-4 Look 3 is read on before it, what E1-E3 can measure after, and the risk
+   (if demo books stay empty, orders become skips). The flip is his by name; the window files nothing.
+5. Switch nothing on (rule 5). Handoff (10 min): files, the switch name, the golden tests, the sweep list, and "not verified".
+END OF BLOCK
+```
+
+### W157.3 — EXECUTION: WHAT DEMO CAN STILL MEASURE: E1 RESTATED, AND THE EARNED LEAF'S TAKER PATH
+
+```
+W157.3 - EXECUTION (E1 / E3) - MODEL: Sonnet
+PURPOSE: E1 has been read through instruments that were wrong. fill_cause read the production tape until 155.1, and the arm orders were priced off
+production (T-114). Restate E1 per book, per day since 11-06, with every number from the demo venue's own records. Then answer one question
+with a deadline: can the earned leaf's taker orders (live since 12-08) fill at all on today's demo book?
+
+READ FIRST: COMMON_RULES_W157.md (rule 3: counts and prices only; no settlement, outcome or P&L), GG-2073 and the 155.1 / 156.1 handoffs,
+scripts/order_attribution_read.py, scripts/earned_leaf_read.py, 12_EXPLORATORY/earned_leaf/ (FLIP_W149_2.md, TAKER_W148_1.md,
+PREREG_QUALIFICATION_DRAFT_W146_1.md), H-EXEC-4 PREREG (its rows are counted, never scored).
+
+1. E1_RESTATED.md: per book (family) x day, 11-06 .. today: orders placed, filled, cancelled, and taker share of fills, from the demo fills and orders
+   endpoints (authenticated). Mark each published E1 number that differs, with its source.
+2. Earned leaf: its taker orders since 12-08 (placed, filled, price vs the demo book at submit). If none can fill, because no resting
+   size sits at or through their limit, say so with the book snapshots, and write a dated note for the qualification DRAFT (Earl's) on what it can
+   and cannot accrue this season.
+3. The window's Thursday readback (12-10 18:30 PT) reads your numbers: put them in a single JSON the readback can print.
+4. One allowlisted read-only box task (streaming, peak <= 60 MB), TO RUN after 04Z. Fixture tests.
+5. Handoff (10 min): E1 restated, the earned-leaf answer, and "not verified".
+END OF BLOCK
+```
+
+### W157.4 — RUNNING: MEMORY ROUND 4 ON THE FOUR BIGGEST CONSUMERS (the gate in front of seven switch-ons)
+
+```
+W157.4 - PLUMBING -> BREADTH / DEPTH (memory gate GG-2060; B-149) - MODEL: Sonnet
+PURPOSE: seven built items wait for green evenings (>= 280 MB every hour 00Z-07Z). On 12-09 the box's biggest consumers were:
+silent_arms (prediction_market_bot.pregame_shadow.silent_arms, a monitor) at 138-160 MB in the evening lows; run_nhl_shadow_staked.py at 165 MB after
+#760; demo_fill_forward_report.py at 349 MB at 11:30Z; calibration_engine.py at 137 MB at 13:53Z (mem_sample_read 20261209T1609Z). Cut them, same
+output.
+
+READ FIRST: COMMON_RULES_W157.md, results/20261209T1609Z_mem_sample_read.md, SESSION_HANDOFF_20261209T0400Z_W153_1.md (round 3's method),
+src/prediction_market_bot/pregame_shadow/silent_arms.py, scripts/run_nhl_shadow_staked.py, scripts/demo_fill_forward_report.py,
+src/prediction_market_bot/pregame_shadow/calibration_engine.py, tests/test_no_param_ledger_reads.py.
+
+1. Order: silent_arms and run_nhl_shadow_staked first (they sit in the evening window), then the two daytime jobs.
+2. Per job: measured peak before / after on fixtures sized like the box's ledgers; golden output byte-identical on SYNTHETIC fixtures
+   (demo_fill_forward_report.py must never run against or diff real box output: rule 3); the reads streamed (io_jsonl.iter_lines,
+   tails, incremental state). Behaviour unchanged.
+3. Guard tests (W97): grep tests/ for each job and run them; run tests/test_no_param_ledger_reads.py before every push.
+4. Turn nothing on (rule 5). Per job, the window's readback line: what mem_sample_read must show after deploy.
+5. Handoff (10 min): before / after per job, the expected evening lowest hour after deploy (labelled projected), and "not verified".
+END OF BLOCK
+```
+
+
