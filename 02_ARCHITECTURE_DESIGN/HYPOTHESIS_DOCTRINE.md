@@ -249,7 +249,7 @@ no PREREG file (their records are in `RESULTS_SUMMARIES/` and DECISION_LOG); the
 | W107.3 threshold | NBA v3 availability threshold, written before any outcome | NBA | descriptive; EXP-044c looks untouched | DESCRIPTIVE below judged n | 12_EXPLORATORY/nba_engine_v3/PREREG_W107_3.md | COLLECTING |
 | NHL-TOTALS | NHL totals challenger beats the incumbent (B-029) | NHL totals | pre-registered (W101.1 Part C) | result not re-read here | 12_EXPLORATORY/nhl_engine/NHL_TOTALS_CHALLENGER_PREREGISTRATION_2026-11-05.md | COLLECTING |
 | EXP-W119.1-NHL-GOALIE-ST | Goalie and special-teams splits (4 layer-3 splits) change NHL arms | NHL game families | routing test, not a gate | see H-DEPTH-NHL-1: 8 positive of 42 held out, 0 BH | 12_EXPLORATORY/nhl_factors_w112/PREREG_W119_1_GOALIE_ST.md | COLLECTING |
-| LEAF-MAP-FWD | The 113 routed leaves' arms hold on forward shadow rows | 113 leaves + 3 family leads | routing result, not a verdict on a market | forward test (W111.3 / B-079); scorer built W145.4 (`scripts/leaf_map_forward_read.py`, box task `leaf_map_forward_read`). FIRST LOOK 2026-12-05 08:50Z: 107 of 113 leaves, 3 of 3 family leads and 2 of 4 pooled tests reached judged n (the PREREG's modal expectation, a minority, was wrong). 83 looks recorded in `12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json` (the run's output was cut at the box's 60 KB bound; the other 29 are scored by the next run, their first read): 1 leaf BH-rejected with its interval above 0 (NFL spread T3 favoured side 80c or more (bin 4; 65-80c is bin 3, the neighbour), down move, RIDE: +0.075, 90% [+0.045, +0.104], 39 games; watch, capacity and qualification draft in `12_EXPLORATORY/earned_leaf/`); 3 more intervals above 0 not BH-rejected; 3 family leads: NFL moneyline RIDE, NHL moneyline MOMENTUM, NHL puck line MODEL_FADE all span 0, hypotheses closed (parked for R&D). Scored tests are never re-scored without a new pre-registration | 12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_PREREGISTRATION_2026-11-12.md | LOOKED (83 recorded; 29 pending) |
+| LEAF-MAP-FWD | The 113 routed leaves' arms hold on forward shadow rows | 113 leaves + 3 family leads | routing result, not a verdict on a market | forward test (W111.3 / B-079); scorer built W145.4 (`scripts/leaf_map_forward_read.py`, box task `leaf_map_forward_read`). FIRST LOOK 2026-12-05 08:50Z: 107 of 113 leaves, 3 of 3 family leads and 2 of 4 pooled tests reached judged n (the PREREG's modal expectation, a minority, was wrong). all 112 recorded in `12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json` (83 from the printed table; the other 29, 27 NHL leaves and the 2 pooled tests, were cut from the print at the box's 60 KB bound and transcribed at 4 dp from the same run's JSON tail, W157.1, not re-scored; one BH pass over 110 = 112 minus the 2 pooled tests): **headline: POOLED|NHL, the NHL routed map as a whole, loses after costs going forward (-0.0265 per contract, 90% [-0.0446, -0.0090], 167 games with a position, P(net>0) 0.005; detectable at that n about 0.027, so the loss is about the size the n can see); POOLED|NBA -0.0114 [-0.0254, +0.0020], 144 games, spans 0 (detectable about 0.03)**. The 27 NHL leaf readings are in II.8.1. Of the 110 BH-pool tests, 1 leaf BH-rejected with its interval above 0 (it is among the 83; none of the 29 is) (NFL spread T3 favoured side 80c or more (bin 4; 65-80c is bin 3, the neighbour), down move, RIDE: +0.075, 90% [+0.045, +0.104], 39 games; watch, capacity and qualification draft in `12_EXPLORATORY/earned_leaf/`); 3 more intervals above 0 not BH-rejected; 3 family leads: NFL moneyline RIDE, NHL moneyline MOMENTUM, NHL puck line MODEL_FADE all span 0, hypotheses closed (parked for R&D). Scored tests are never re-scored without a new pre-registration | 12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_PREREGISTRATION_2026-11-12.md | LOOKED (112 recorded; all first looks read; next look needs a new pre-registration) |
 | LEAF-KEY-FAV-FWD | A leaf key with the move signed on the favoured side (firmed / flat / weakened) earns an arm per (leaf, arm) where v1's key mixes two opposite situations in one leaf | every sport's game cells with a forward settled shadow row | routing result, not a verdict on a market; modal outcome 0 earned pairs at the first looks | PRE-REGISTERED 2026-12-05 (W146.6), shadow only, switches nothing; v1 and every frozen map untouched; judged n 15 position-games per (leaf, arm), BH q 0.10, a later look needs a new pre-registration; look-back on pre-11-12 rows is descriptive and enters no verdict (`12_EXPLORATORY/leaf_key_fav/LOOKBACK_2026-12-05.md`); box task `leaf_key_fav_read` | 12_EXPLORATORY/leaf_key_fav/PREREG.md | PRE-REGISTERED |
 | H-LEAF-REPL-1 | The earned leaf's exact v1 rule (fav >= 80c, YES mid down >= 0.5c since the T2 snapshot, RIDE at the ask, T3) earns net after costs on independent games | 2025 NFL spreads, 285 games with 1-minute candles (2024 not listed); transfer description on NBA / NHL 2025-26 | RIDE | W152.2 | HYPOTHESIS CLOSED 2026-12-08 (parked for R&D): -0.0038 [-0.0358, +0.0246] on 196 games, detectable 0.048; the same favourites without the move condition -0.0012; the move condition adds nothing; exploratory, no forward row read, no PREREG | 12_EXPLORATORY/earned_leaf/replication/RESULT_W152_2.md | CLOSED (hypothesis only; leaf and decay watch untouched) |
 | H-DEPTH-PAM-WR-2 | PAM NFL WR archetype mix (nfl_wr_mass_v1, prior-season records) x opposing pass defence, as a split choosing RIDE / FADE / no bet per leaf, earns net after costs held out | 2025 NFL spreads (KXNFLSPREAD), 265 games, 3,891 T3 rows, 60/40 time split; backward, exploratory | RIDE / FADE / NO BET | W153.4 | HYPOTHESIS CLOSED 2026-12-09 (parked for R&D): routed-minus-ride +0.0257 [-0.0022, +0.0546] per row on 110 held-out games, detectable 0.043, gain is rows moved to no bet (1,378 of 1,523); no leaf-arm reaches its detectable (9-27c); QB/RB/TE PIT archetypes have no 2025 table; nothing wired; no forward row read, no PREREG; PAM-WR-1 untouched | 12_EXPLORATORY/pam_nfl_spreads_2025/RESULT_W153_4.md | CLOSED (hypothesis only; ride / no bet in these leaves) |
@@ -259,6 +259,80 @@ no PREREG file (their records are in `RESULTS_SUMMARIES/` and DECISION_LOG); the
 | EXP-035 (Part 1 + board survey) | The sports board survey finds candidate families on candle history | sports boards | frozen e28166a | Part 1 FAILED at 0972862 (GG-333); standing verdict unrescued | 05_RESEARCH_EXPERIMENTS/EXP035_BOARD_SURVEY_SPORTS_PREREGISTRATION_2026-10-02.md | PARKED (R&D) |
 | EXP-035 Gate 2 | KXMLBTOTAL candle history agrees with the archive | MLB totals | 7 agreement checks | PASSED 7/7 (2026-10-02) | 05_RESEARCH_EXPERIMENTS/EXP035_GATE2_PREREGISTRATION_2026-10-02.md | SUPPORTED |
 | HYP-012 | NFL moneyline LR track beats the base | NFL moneyline | as HYP-011 | PRE-REGISTERED 2026-09-09; result not re-read here | 05_RESEARCH_EXPERIMENTS/HYP012_nfl_moneyline_lr_preregistration_2026-09-09.md | PARKED (R&D) |
+
+### II.8.1 LEAF-MAP-FWD first look: the 27 NHL leaf readings and what contradicts the live map (W157.1, 2026-12-10)
+
+*Transcribed from the committed 12-05 08:49Z box result (box task `leaf_map_forward_read`); nothing re-scored. Power is beside every number (B-198; COMMON_RULES_W157 rule 4): n = games with a position, sd = published 90% interval width x sqrt(n) (`scripts/look_power_note.py`), detectable = about 2.5 x sd / sqrt(n), 80% power, one-sided 0.05 (full table: `12_EXPLORATORY/edge_location/power_ledger/look_notes/retro_route__LEAF_MAP_FORWARD_LOOKS_power.md`). A reading is a routing result for that leaf, not a verdict on a market: "routed away" means this leaf's arm did not clear zero after costs, and the next map decides the arm. None of the 27 has an interval above 0; none is BH-rejected.
+
+**Headline: POOLED|NHL.** The NHL routed map as a whole loses after costs going forward: -0.0265 per contract, 90% [-0.0446, -0.0090], 168 games (167 with a position), 10,982 rows; sd 0.140, detectable about 0.027. The pooled test is the one with the power to see an effect this size; the leaf readings below mostly cannot (detectable 0.04 to 0.30, median about 0.12).
+
+**NHL_GAME_TOTAL (11 leaves).**
+
+| Leaf (tier / bin / move) | Arm | n (with position) | mean net | 90% interval | sd | Detectable | Reading |
+|---|---|---|---|---|---|---|---|
+| T2/2/up | MOMENTUM | 77 | +0.0763 | [-0.0184, +0.1663] | 0.493 | 0.140 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T2/3/flat | FADE | 121 | -0.0064 | [-0.0619, +0.0480] | 0.367 | 0.083 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T2/3/up | RIDE | 89 | -0.0578 | [-0.1253, +0.0038] | 0.370 | 0.098 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T2/4/down | RIDE | 109 | -0.0273 | [-0.0684, +0.0104] | 0.250 | 0.060 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T2/4/flat | RIDE | 125 | -0.0235 | [-0.0551, +0.0061] | 0.208 | 0.046 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T2/4/up | RIDE | 127 | -0.0381 | [-0.0800, -0.0019] | 0.268 | 0.059 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) (interval below 0) |
+| T3/3/down | FADE | 66 | -0.0225 | [-0.1009, +0.0620] | 0.402 | 0.123 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T3/3/up | MOMENTUM | 76 | -0.0145 | [-0.1011, +0.0734] | 0.462 | 0.132 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T3/4/down | RIDE | 102 | -0.0295 | [-0.0813, +0.0190] | 0.308 | 0.076 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T3/4/flat | RIDE | 148 | -0.0206 | [-0.0492, +0.0055] | 0.202 | 0.041 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T3/4/up | MODEL_FADE | 105 | -0.0503 | [-0.0909, -0.0102] | 0.251 | 0.061 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) (interval below 0) |
+
+**NHL_MONEYLINE (6 leaves).**
+
+| Leaf (tier / bin / move) | Arm | n (with position) | mean net | 90% interval | sd | Detectable | Reading |
+|---|---|---|---|---|---|---|---|
+| T2/2/down | MODEL_FADE | 49 | -0.1269 | [-0.2418, +0.0034] | 0.522 | 0.185 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T2/2/flat | RIDE | 115 | -0.0255 | [-0.1073, +0.0553] | 0.530 | 0.123 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T2/2/up | MODEL_FADE | 53 | -0.2231 | [-0.3253, -0.1104] | 0.476 | 0.162 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) (interval below 0) |
+| T2/3/flat | RIDE | 25 | -0.1636 | [-0.3533, +0.0272] | 0.578 | 0.288 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T3/2/flat | MODEL_FADE | 94 | -0.1015 | [-0.1860, -0.0138] | 0.507 | 0.130 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) (interval below 0) |
+| T3/3/flat | MODEL_FADE | 19 | -0.0691 | [-0.2737, +0.1187] | 0.520 | 0.297 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+
+**NHL_PUCK_LINE (10 leaves).**
+
+| Leaf (tier / bin / move) | Arm | n (with position) | mean net | 90% interval | sd | Detectable | Reading |
+|---|---|---|---|---|---|---|---|
+| T1/4/na | MODEL_FADE | 94 | +0.0051 | [-0.0507, +0.0598] | 0.326 | 0.084 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T2/2/down | FADE | 36 | -0.0965 | [-0.2017, +0.0242] | 0.412 | 0.171 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T2/2/flat | FADE | 61 | +0.0346 | [-0.0610, +0.1303] | 0.454 | 0.145 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T2/3/down | RIDE | 98 | -0.0412 | [-0.1122, +0.0289] | 0.425 | 0.107 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T2/3/up | MOMENTUM | 100 | -0.0060 | [-0.0742, +0.0682] | 0.433 | 0.108 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T2/4/down | MODEL_FADE | 78 | +0.0016 | [-0.0644, +0.0595] | 0.333 | 0.094 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T3/2/flat | FADE | 67 | +0.0131 | [-0.0706, +0.1010] | 0.427 | 0.130 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T3/3/up | MOMENTUM | 81 | -0.0241 | [-0.1002, +0.0564] | 0.428 | 0.118 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T3/4/down | FADE | 35 | -0.0138 | [-0.1057, +0.0911] | 0.354 | 0.149 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+| T3/4/flat | MODEL_FADE | 123 | -0.0014 | [-0.0506, +0.0478] | 0.332 | 0.074 | routed away; hypothesis closed (LEAF-MAP-FWD, parked for R&D) |
+
+**Read the 27 together.** 4 of 27 intervals sit entirely below 0 (NHL_GAME_TOTAL T2/4/up RIDE, T3/4/up MODEL_FADE; NHL_MONEYLINE T2/2/up MODEL_FADE, T3/2/flat MODEL_FADE); the other 23 span 0 and most cannot rule out an effect up to their detectable size. The moneyline leaves are the weakest (means -0.03 to -0.22) and the least powered (n 19 to 115, detectable 0.12 to 0.30).
+
+**Live assignments these verdicts contradict (for the post-Look-3 review; no router change is made here).** The live assignments are the arms in `src/prediction_market_bot/decision_trees/leaf_map.json` (router default `PM_LEAF_MAP_VERSION=v1`; which version the box runs: not verified). A leaf is listed when its assigned arm's forward 90% interval is entirely below 0 after costs, as read at 12-05. The 90% intervals are not corrected for multiplicity on the negative side (BH was run only for "above 0"); 16 of 107 leaves below 0 against about 5 expected by chance at one-sided 5%, so read the list as "assigned arm did not hold", not as 16 confirmed losers.
+
+| Leaf | Assigned arm | Mean net | 90% interval |
+|---|---|---|---|
+| NBA/NBA_SPREAD/T2/3/up | MOMENTUM | -0.0828 | [-0.1372, -0.0312] |
+| NBA/NBA_SPREAD/T2/4/up | MOMENTUM | -0.0405 | [-0.0690, -0.0092] |
+| NBA/NBA_SPREAD/T3/3/down | FADE | -0.0844 | [-0.1397, -0.0257] |
+| NBA/NBA_SPREAD/T3/4/flat | FADE | -0.0327 | [-0.0520, -0.0092] |
+| NBA/NBA_TEAM_TOTAL/T3/3/flat | MODEL_FADE | -0.0859 | [-0.1576, -0.0131] |
+| NFL/NFL_GAME_TOTAL/T2/2/flat | FADE | -0.1081 | [-0.1963, -0.0131] |
+| NFL/NFL_GAME_TOTAL/T3/3/up | FADE | -0.0978 | [-0.1859, -0.0079] |
+| NFL/NFL_GAME_TOTAL/T3/4/flat | MODEL_FADE | -0.0661 | [-0.1344, -0.0002] |
+| NFL/NFL_SPREAD/T2/2/flat | RIDE | -0.1058 | [-0.2011, -0.0175] |
+| NFL/NFL_TEAM_TOTAL/T2/2/flat | RIDE | -0.2099 | [-0.3308, -0.0947] |
+| NFL/NFL_TEAM_TOTAL/T3/2/flat | RIDE | -0.0748 | [-0.1508, -0.0084] |
+| NHL/NHL_GAME_TOTAL/T2/2/flat | RIDE | -0.0524 | [-0.0893, -0.0154] |
+| NHL/NHL_GAME_TOTAL/T2/4/up | RIDE | -0.0381 | [-0.0800, -0.0019] |
+| NHL/NHL_GAME_TOTAL/T3/4/up | MODEL_FADE | -0.0503 | [-0.0909, -0.0102] |
+| NHL/NHL_MONEYLINE/T2/2/up | MODEL_FADE | -0.2231 | [-0.3253, -0.1104] |
+| NHL/NHL_MONEYLINE/T3/2/flat | MODEL_FADE | -0.1015 | [-0.1860, -0.0138] |
+| POOLED|NHL (the NHL map as a whole) | routed | -0.0265 | [-0.0446, -0.0090] |
+
+Not contradicted, mostly not supported: of the other 91 leaves, 90 plus the 3 family leads either span 0 (arm unconfirmed at the n reached) or sit above 0 without BH rejection (3 leaves). The 91st, NFL_SPREAD T3/4/down RIDE, is BH-rejected with its interval above 0 and is the only assignment the forward look supports.
 
 ### II.9 The edge map (W107.1 / B-059, folded in W135.1)
 The 40-row edge map (`12_EXPLORATORY/edge_map/EDGE_MAP.md`, now a one-line pointer) lived beside this registry as a second, hand-kept list of the same
