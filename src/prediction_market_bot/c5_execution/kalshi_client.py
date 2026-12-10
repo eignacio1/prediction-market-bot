@@ -1211,14 +1211,10 @@ class KalshiMarketClient:
     # demo_fill_policy; nothing here is called unless that switch is ON)
     # ------------------------------------------------------------------
 
-    def get_market_book(self, ticker: str) -> tuple[bool, dict[str, float]]:
-        """Top-of-book YES bid/ask in dollars for one market (read-only GET).
-
-        Returns (ok, {"yes_bid": float, "yes_ask": float}); 0.0 means that side is empty."""
-        ok, data = self._get(f"/markets/{ticker}")
-        if not ok:
-            return False, {}
-        raw = data.get("market", data)
+    @staticmethod
+    def _book_from_market(raw: dict[str, Any]) -> tuple[bool, dict[str, float]]:
+        """Top-of-book dict from one market payload. Shared by the production and the demo getter so both parse
+        identically (W157.2). Returns (False, {}) when a price field is not a number."""
         try:
             bid = float(raw.get("yes_bid_dollars") or raw.get("yes_bid") or 0)
             ask = float(raw.get("yes_ask_dollars") or raw.get("yes_ask") or 0)
@@ -1238,6 +1234,34 @@ class KalshiMarketClient:
                 except (TypeError, ValueError):
                     continue
         return True, out
+
+    def get_market_book(self, ticker: str) -> tuple[bool, dict[str, float]]:
+        """Top-of-book YES bid/ask in dollars for one market (read-only GET).
+
+        Returns (ok, {"yes_bid": float, "yes_ask": float}); 0.0 means that side is empty.
+        UNAUTHENTICATED: ``_get`` sends it to the PRODUCTION price-discovery URL (T-114), so this is production's book,
+        not the demo book a demo order meets (GG-2073). Unchanged on purpose; ``get_demo_market_book`` is the demo read."""
+        ok, data = self._get(f"/markets/{ticker}")
+        if not ok:
+            return False, {}
+        return self._book_from_market(data.get("market", data))
+
+    def get_demo_market_book(self, ticker: str) -> tuple[bool, dict[str, Any]]:
+        """W157.2 / GG-2073: the same top of book, read from the venue orders are routed to (demo under BOT_ENV=paper) with a
+        signed GET, i.e. the book a demo order actually meets. Used only by ``demo_fill_policy.decide`` when DEMO_BOOK_PRICING is
+        ``demo_book``. Never falls back to production: on any failure it returns (False, {"error": ...}) and the caller skips.
+        Refuses unless the order host is the demo host, so it can never read a signed production book under BOT_ENV=live."""
+        try:
+            on_demo = _kalshi_base_url() == _KALSHI_DEMO_BASE_URL
+        except ValueError as e:
+            return False, {"error": "unrecognised BOT_ENV", "detail": str(e)[:120]}
+        if not on_demo:
+            return False, {"error": "not_demo_host"}
+        ok, data = self._get(f"/markets/{ticker}", authenticated=True)
+        if not ok:
+            return False, {"error": str((data or {}).get("error") if isinstance(data, dict) else data)[:120]}
+        okb, book = self._book_from_market(data.get("market", data))
+        return (True, book) if okb else (False, {"error": "unparseable_book"})
 
     def is_listed_on_demo(self, ticker: str) -> bool | None:
         """W67.2/GG-564: is this ticker listed on the venue orders are routed to (demo under

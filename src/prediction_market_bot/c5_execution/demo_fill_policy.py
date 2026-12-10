@@ -88,6 +88,18 @@ def is_enabled() -> bool:
     return switch_value(SWITCH_ENV) == SWITCH_ON_VALUE
 
 
+BOOK_PRICING_ENV = "DEMO_BOOK_PRICING"  # W157.2 / GG-2073 / T-114: which venue's book prices a demo order. Default OFF = production.
+BOOK_PRICING_ON_VALUE = "demo_book"
+
+
+def book_pricing_on() -> bool:
+    """W157.2: True only when DEMO_BOOK_PRICING is exactly ``demo_book`` (override file beats environment, like every switch here).
+    Unset, empty, ``on``, ``true`` or anything else = OFF (fail closed): ``decide`` reads the PRODUCTION book through
+    ``client.get_market_book`` exactly as before. ON: it reads the authenticated DEMO book through ``client.get_demo_market_book``
+    and never falls back to production. Applies to every caller of ``decide`` (arm orders, props orders, shadow flat stake, paper trader)."""
+    return switch_value(BOOK_PRICING_ENV) == BOOK_PRICING_ON_VALUE
+
+
 ADOPT_ENV = "DEMO_FILL_ADOPT_BOOK_SPORT"  # W102.2: per-(book, sport) placement switch, default OFF everywhere
 _ADOPT_SPORTS = (("KXMLB", "MLB"), ("KXNBA", "NBA"), ("KXNHL", "NHL"), ("KXNFL", "NFL"))
 
@@ -228,10 +240,17 @@ class Decision:
 
 def decide(client: Any, ticker: str, direction: str, mid_price: float, position_id: str) -> Decision:
     """R2. Pure given the book read. Never raises: a failed read is a skip, not a fallback order."""
-    ok, book = client.get_market_book(ticker)
+    demo = book_pricing_on()  # W157.2: OFF = the lines below behave exactly as before (production book, same reasons, same meta)
+    ok, book = client.get_demo_market_book(ticker) if demo else client.get_market_book(ticker)
     if not ok:
+        if demo:  # no production fallback: a demo order is never priced off production because the demo read failed
+            return Decision("SKIP", mid_price, "demo_book_read_failed", {"book_source": "demo", "error": (book or {}).get("error")})
         return Decision("SKIP", mid_price, "book_read_failed")
     bid, ask = float(book.get("yes_bid", 0)), float(book.get("yes_ask", 0))
+    if demo and (bid <= 0 or ask <= 0 or any(book.get(k) is not None and float(book[k]) <= 0 for k in ("yes_bid_size", "yes_ask_size"))):
+        # an empty demo side (no price, or a reported resting size of 0) is "no order", counted under its own reason
+        return Decision("SKIP", mid_price, "demo_book_empty", {"book_source": "demo", "yes_bid": bid, "yes_ask": ask,
+                                                               "yes_bid_size": book.get("yes_bid_size"), "yes_ask_size": book.get("yes_ask_size")})
     if bid <= 0 or ask <= 0 or ask <= bid:
         return Decision("SKIP", mid_price, "one_sided_or_crossed_book", {"yes_bid": bid, "yes_ask": ask})
     book_mid = (bid + ask) / 2.0
@@ -239,6 +258,8 @@ def decide(client: Any, ticker: str, direction: str, mid_price: float, position_
     max_gap = _float_env(MAX_GAP_ENV, DEFAULT_MAX_MID_GAP)
     meta = {"yes_bid": bid, "yes_ask": ask, "model_mid": mid_price, "book_mid": book_mid, "gap": gap,
             "spread": round(ask - bid, 4), "yes_bid_size": book.get("yes_bid_size"), "yes_ask_size": book.get("yes_ask_size")}
+    if demo:
+        meta["book_source"] = "demo"  # only when ON, so OFF rows are byte-identical; submit_context carries it into book_at_submit
     if gap > max_gap:
         return Decision("SKIP", mid_price, "mid_gap_above_threshold", {**meta, "max_gap": max_gap})
     # submit_order buys YES at mid_price, or NO at 1 - mid_price. Our side's best bid:
