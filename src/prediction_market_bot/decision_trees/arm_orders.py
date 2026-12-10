@@ -142,6 +142,8 @@ def submit_context(row: dict, side: str, meta: Optional[dict], now: datetime) ->
                                                               "yes_bid_size", "yes_ask_size")}
     # W117.1 (B-095): the spread and the depth at the order's OWN touch are logged explicitly (YES rests on the bid, NO on the ask)
     b = ctx["book_at_submit"]
+    if (meta or {}).get("book_source"):  # W157.2: present only when DEMO_BOOK_PRICING is ON; OFF rows keep their exact keys
+        b["book_source"] = meta["book_source"]
     if b.get("spread") is None and b.get("yes_bid") is not None and b.get("yes_ask") is not None:
         b["spread"] = round(float(b["yes_ask"]) - float(b["yes_bid"]), 4)
     b["own_touch_size"] = b.get("yes_bid_size") if side == "yes" else b.get("yes_ask_size")
