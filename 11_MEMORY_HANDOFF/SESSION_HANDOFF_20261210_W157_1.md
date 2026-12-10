@@ -4,7 +4,7 @@
 task_id: W157.1
 tier: STANDARD
 timestamp: 2026-12-10T02:30:00Z
-commit: see PR
+commit: 61297da
 one_line_summary: W157.1: the 29 LEAF-MAP-FWD first looks cut from the 12-05 print (27 NHL leaves + POOLED|NBA, POOLED|NHL) recorded from the 08:49Z JSON tail at 4 dp, never re-scored; 112 recorded; golden test; POOLED|NHL headline and 27 NHL readings with power in HYPOTHESIS_DOCTRINE II.8.1; 16 live leaf assignments contradicted listed for the post-Look-3 review; LOOK_DAY.md lists 13 engine-cell second looks (12-15 .. 12-27).
 gg_touched: none
 adr_touched: none
@@ -35,5 +35,5 @@ surface_delta: 0 (nothing runs; one offline script, one doc)
 | None | transcription and documentation only; no PREREG, router, registry or Kelly change |
 
 - **TO RUN:** on each look day, `first_look_verdicts_read` (light), then log the label as printed. Refresh dates first with `proof_calendar_read` + `scripts/proof_calendar.py --input` (the calendar behind LOOK_DAY.md is the 12-05 22:20Z read).
-- **Not verified:** the calendar's look dates against today's box state; that the daily calibration cron ran on each day since 12-05; which `PM_LEAF_MAP_VERSION` the box actually runs (the contradiction list uses the v1 frozen map); CI on this PR; the full test suite (ran the files that touch the looks file, the power note, earned leaf, profit bands, closing line, placement v2, stepback, box tasks guard not run).
-- **Resume:** `gh pr checks` on the W157.1 PR.
+- **Not verified:** the calendar's look dates against today's box state; that the daily calibration cron ran on each day since 12-05; which `PM_LEAF_MAP_VERSION` the box actually runs (the contradiction list uses the v1 frozen map); the full suite locally (CI full suite passed on PR #789, merged 12-10 as 61297da after one fix: the parser's write now goes through the exploratory fence; local runs were the files that touch the looks file, the power note, earned leaf, profit bands, closing line, placement v2, stepback, box tasks guard not run).
+- **Resume:** nothing pending; PR #789 merged.
