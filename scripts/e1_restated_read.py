@@ -403,9 +403,10 @@ def render(res: dict, max_out: int = MAX_OUT) -> str:
 
 def from_result(path: Path) -> Optional[dict]:
     """Extract the JSON line from a saved box result (what the Thursday readback prints)."""
-    for line in path.read_text().splitlines():
-        if line.startswith(JSON_TAG):
-            return json.loads(line[len(JSON_TAG):])
+    with open(path) as fh:
+        for line in fh:
+            if line.startswith(JSON_TAG):
+                return json.loads(line[len(JSON_TAG):])
     return None
 
 
