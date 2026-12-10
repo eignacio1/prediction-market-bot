@@ -4,7 +4,7 @@
 
 **What it is.** LEAF-MAP-FWD first looks, one entry per test.
 
-**83 entries; 83 with a stated power, 0 without.** n ranges 22 to 169 (median 44); the smallest |net| these n can show runs 0.03 to 0.24 (median 0.10).
+**112 entries; 112 with a stated power, 0 without.** n ranges 19 to 169 (median 60.5); the smallest |net| these n can show runs 0.02 to 0.30 (median 0.10).
 
 A look that reads "continue", "earned" or "closed" on one of these entries is reading it at that n: an |net| below its figure here is not distinguishable from zero by this entry alone, in either direction.
 
@@ -93,3 +93,32 @@ A look that reads "continue", "earned" or "closed" on one of these entries is re
 | L/NHL/NHL_GAME_TOTAL/T1/4/na | games | 116 | 0.3375 | published 90% interval width x sqrt(n) | 1 | 0.078 | this n can only show |net| >= 0.08 (n = 116) |
 | L/NHL/NHL_GAME_TOTAL/T2/2/down | games | 90 | 0.5012 | published 90% interval width x sqrt(n) | 1 | 0.131 | this n can only show |net| >= 0.13 (n = 90) |
 | L/NHL/NHL_GAME_TOTAL/T2/2/flat | games | 122 | 0.2481 | published 90% interval width x sqrt(n) | 1 | 0.056 | this n can only show |net| >= 0.06 (n = 122) |
+| L/NHL/NHL_GAME_TOTAL/T2/2/up | games | 77 | 0.4927 | published 90% interval width x sqrt(n) | 1 | 0.140 | this n can only show |net| >= 0.14 (n = 77) |
+| L/NHL/NHL_GAME_TOTAL/T2/3/flat | games | 121 | 0.3675 | published 90% interval width x sqrt(n) | 1 | 0.083 | this n can only show |net| >= 0.08 (n = 121) |
+| L/NHL/NHL_GAME_TOTAL/T2/3/up | games | 89 | 0.3702 | published 90% interval width x sqrt(n) | 1 | 0.098 | this n can only show |net| >= 0.10 (n = 89) |
+| L/NHL/NHL_GAME_TOTAL/T2/4/down | games | 109 | 0.2501 | published 90% interval width x sqrt(n) | 1 | 0.060 | this n can only show |net| >= 0.06 (n = 109) |
+| L/NHL/NHL_GAME_TOTAL/T2/4/flat | games | 125 | 0.2080 | published 90% interval width x sqrt(n) | 1 | 0.046 | this n can only show |net| >= 0.05 (n = 125) |
+| L/NHL/NHL_GAME_TOTAL/T2/4/up | games | 127 | 0.2675 | published 90% interval width x sqrt(n) | 1 | 0.059 | this n can only show |net| >= 0.06 (n = 127) |
+| L/NHL/NHL_GAME_TOTAL/T3/3/down | games | 66 | 0.4023 | published 90% interval width x sqrt(n) | 1 | 0.123 | this n can only show |net| >= 0.12 (n = 66) |
+| L/NHL/NHL_GAME_TOTAL/T3/3/up | games | 76 | 0.4624 | published 90% interval width x sqrt(n) | 1 | 0.132 | this n can only show |net| >= 0.13 (n = 76) |
+| L/NHL/NHL_GAME_TOTAL/T3/4/down | games | 102 | 0.3079 | published 90% interval width x sqrt(n) | 1 | 0.076 | this n can only show |net| >= 0.08 (n = 102) |
+| L/NHL/NHL_GAME_TOTAL/T3/4/flat | games | 148 | 0.2023 | published 90% interval width x sqrt(n) | 1 | 0.041 | this n can only show |net| >= 0.04 (n = 148) |
+| L/NHL/NHL_GAME_TOTAL/T3/4/up | games | 105 | 0.2514 | published 90% interval width x sqrt(n) | 1 | 0.061 | this n can only show |net| >= 0.06 (n = 105) |
+| L/NHL/NHL_MONEYLINE/T2/2/down | games | 49 | 0.5217 | published 90% interval width x sqrt(n) | 1 | 0.185 | this n can only show |net| >= 0.19 (n = 49) |
+| L/NHL/NHL_MONEYLINE/T2/2/flat | games | 115 | 0.5300 | published 90% interval width x sqrt(n) | 1 | 0.123 | this n can only show |net| >= 0.12 (n = 115) |
+| L/NHL/NHL_MONEYLINE/T2/2/up | games | 53 | 0.4756 | published 90% interval width x sqrt(n) | 1 | 0.162 | this n can only show |net| >= 0.16 (n = 53) |
+| L/NHL/NHL_MONEYLINE/T2/3/flat | games | 25 | 0.5783 | published 90% interval width x sqrt(n) | 1 | 0.288 | this n can only show |net| >= 0.29 (n = 25) |
+| L/NHL/NHL_MONEYLINE/T3/2/flat | games | 94 | 0.5075 | published 90% interval width x sqrt(n) | 1 | 0.130 | this n can only show |net| >= 0.13 (n = 94) |
+| L/NHL/NHL_MONEYLINE/T3/3/flat | games | 19 | 0.5199 | published 90% interval width x sqrt(n) | 1 | 0.297 | this n can only show |net| >= 0.30 (n = 19) |
+| L/NHL/NHL_PUCK_LINE/T1/4/na | games | 94 | 0.3257 | published 90% interval width x sqrt(n) | 1 | 0.084 | this n can only show |net| >= 0.08 (n = 94) |
+| L/NHL/NHL_PUCK_LINE/T2/2/down | games | 36 | 0.4120 | published 90% interval width x sqrt(n) | 1 | 0.171 | this n can only show |net| >= 0.17 (n = 36) |
+| L/NHL/NHL_PUCK_LINE/T2/2/flat | games | 61 | 0.4542 | published 90% interval width x sqrt(n) | 1 | 0.145 | this n can only show |net| >= 0.14 (n = 61) |
+| L/NHL/NHL_PUCK_LINE/T2/3/down | games | 98 | 0.4246 | published 90% interval width x sqrt(n) | 1 | 0.107 | this n can only show |net| >= 0.11 (n = 98) |
+| L/NHL/NHL_PUCK_LINE/T2/3/up | games | 100 | 0.4329 | published 90% interval width x sqrt(n) | 1 | 0.108 | this n can only show |net| >= 0.11 (n = 100) |
+| L/NHL/NHL_PUCK_LINE/T2/4/down | games | 78 | 0.3326 | published 90% interval width x sqrt(n) | 1 | 0.094 | this n can only show |net| >= 0.09 (n = 78) |
+| L/NHL/NHL_PUCK_LINE/T3/2/flat | games | 67 | 0.4270 | published 90% interval width x sqrt(n) | 1 | 0.130 | this n can only show |net| >= 0.13 (n = 67) |
+| L/NHL/NHL_PUCK_LINE/T3/3/up | games | 81 | 0.4284 | published 90% interval width x sqrt(n) | 1 | 0.118 | this n can only show |net| >= 0.12 (n = 81) |
+| L/NHL/NHL_PUCK_LINE/T3/4/down | games | 35 | 0.3539 | published 90% interval width x sqrt(n) | 1 | 0.149 | this n can only show |net| >= 0.15 (n = 35) |
+| L/NHL/NHL_PUCK_LINE/T3/4/flat | games | 123 | 0.3317 | published 90% interval width x sqrt(n) | 1 | 0.074 | this n can only show |net| >= 0.07 (n = 123) |
+| POOLED/NBA | games | 144 | 0.0999 | published 90% interval width x sqrt(n) | 1 | 0.021 | this n can only show |net| >= 0.02 (n = 144) |
+| POOLED/NHL | games | 167 | 0.1398 | published 90% interval width x sqrt(n) | 1 | 0.027 | this n can only show |net| >= 0.03 (n = 167) |
