@@ -126,6 +126,64 @@ def slim_policy_event(r: dict) -> dict:
     return out
 
 
+class _SlotRow:
+    """W157.4 (GG-2060): a slim row held as slots, not a dict (a dict of 8-12 keys is ~360 B, the slots object ~140 B; the policy log is
+    ~340k rows, the arm-order log ~90k). The report reads rows only through ``get`` / ``[]``; a key the row never had reads as absent,
+    exactly like the dict."""
+    __slots__ = ()
+
+    def get(self, k, default=None):
+        return getattr(self, k, default)
+
+    def __getitem__(self, k):
+        try:
+            return getattr(self, k)
+        except AttributeError:
+            raise KeyError(k) from None
+
+    def __contains__(self, k):
+        return hasattr(self, k)
+
+
+class _PolicyRow(_SlotRow):
+    __slots__ = _POLICY_KEYS + ("response",)
+
+
+class _ArmMinRow(_SlotRow):
+    __slots__ = _ARM_KEYS_MIN
+
+
+_NO_ERROR_RESPONSE: dict = {}   # shared: the report only reads response["error"] (is_venue_transient, _historical_404_terminal); never mutated
+
+
+def make_compact_policy_event() -> Callable[[dict], "_PolicyRow"]:
+    """``slim_policy_event`` as a ``_PolicyRow``: same keys, same values (``response`` cut to ``error``). Repeated order / row / position ids
+    (each order logs 3 rows) and identical error responses share one object; the memo dies with the returned function."""
+    memo: dict = {}
+    resp_memo: dict = {}
+
+    def compact(r: dict) -> _PolicyRow:
+        out = _PolicyRow()
+        for k in _POLICY_KEYS:
+            if k in r:
+                v = r[k]
+                if isinstance(v, str):
+                    v = sys.intern(v) if k in _INTERN else memo.setdefault(v, v)
+                setattr(out, k, v)
+        resp = r.get("response")
+        if isinstance(resp, dict):
+            if "error" not in resp:
+                out.response = _NO_ERROR_RESPONSE
+            else:
+                e = resp["error"]
+                try:
+                    out.response = resp_memo.setdefault(e, {"error": e})
+                except TypeError:   # an unhashable error value: keep its own dict
+                    out.response = {"error": e}
+        return out
+    return compact
+
+
 def slim_arm_event(r: dict) -> dict:
     """Arm-order log row. Placed orders keep what the join reads; skips and would-orders are counted by (arm, reason) only."""
     if r.get("event") == "arm_order" and r.get("ok") and r.get("order_id"):
@@ -135,6 +193,58 @@ def slim_arm_event(r: dict) -> dict:
             out["book_at_submit"] = {k: b[k] for k in _BOOK_KEYS if k in b}
         return out
     return _cut(r, _ARM_KEYS_MIN)
+
+
+def slim_arm_event_compact(r: dict) -> Any:
+    """``slim_arm_event`` with the skip / would-order rows (about 70% of the arm-order log, counted by (arm, reason) only) as slot rows.
+    Placed orders stay dicts: placement.join and arm_orders_read take them whole."""
+    if r.get("event") == "arm_order" and r.get("ok") and r.get("order_id"):
+        return slim_arm_event(r)
+    out = _ArmMinRow()
+    for k in _ARM_KEYS_MIN:
+        if k in r:
+            v = r[k]
+            setattr(out, k, sys.intern(v) if (k in _INTERN and isinstance(v, str)) else v)
+    return out
+
+
+def _cache_pairs(pairs: list) -> dict:
+    """object_pairs_hook for the forward cache: the same dicts ``json.load`` builds, with the short repeated strings (status, side, ...)
+    shared instead of one copy per order, and an entry's second long string (last_update == terminal_ts) the first one's object."""
+    d: dict = {}
+    long_seen = None
+    for k, v in pairs:
+        if isinstance(v, str):
+            if len(v) < 16:
+                v = sys.intern(v)
+            elif v == long_seen:
+                v = long_seen
+            else:
+                long_seen = v
+        d[k] = v
+    return d
+
+
+def _write_json_atomic(path: Path, obj: Any) -> None:
+    """``atomic_write_text(path, json.dumps(obj))`` without building the whole text (the forward cache is ~30 MB of JSON and the string
+    was a third copy at the run's peak). ``iterencode`` yields the same text ``dumps`` returns; same tmp + fsync + replace discipline."""
+    from prediction_market_bot.atomic_io import _fsync_dir
+    path = Path(path)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    try:
+        with open(tmp, "w") as fh:
+            for chunk in json.JSONEncoder().iterencode(obj):
+                fh.write(chunk)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+        raise
+    _fsync_dir(path.parent)
 
 
 def load_events(path: Path, keep: Optional[Callable[[dict], dict]] = None) -> list[dict]:
@@ -774,14 +884,15 @@ def main(argv: Optional[list[str]] = None) -> int:
     os.environ["BOT_ENV"] = "paper"  # demo only; .env must not flip the host
     from prediction_market_bot.c5_execution import demo_fill_policy as pol
     now = datetime.now(timezone.utc)
-    events = load_events(Path(a.log) if a.log else REPO / pol.DEFAULT_LOG, slim_policy_event)
     outp = Path(a.out)
     cache_p = outp.with_name("demo_fill_forward_cache.json")
     cache: dict = {}
-    try:
-        cache = json.loads(cache_p.read_text())
+    try:  # W157.4: read before the event log (its text is freed before the rows exist) and without a second whole-file string
+        with open(cache_p) as cfh:
+            cache = json.load(cfh, object_pairs_hook=_cache_pairs)
     except (OSError, ValueError):
         pass
+    events = load_events(Path(a.log) if a.log else REPO / pol.DEFAULT_LOG, make_compact_policy_event())
     sides = intended_sides(events)
     if a.rescore_cache:
         new, st = rescore_cache(cache, sides)
@@ -812,7 +923,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     del events  # W138.4: not read again; release it before the arm-order log loads (the two used to be alive together)
     rep["gg1771_epoch"] = GG1771_EPOCH.isoformat()
     try:  # W112.3: per-arm E1/E2/E3 + markout on the arm-order log; a failure never blocks the main report
-        arm_rows = load_events(REPO / "logs" / "arm_orders" / "orders.jsonl" if not a.log else Path(a.log).parent / "arm_orders" / "orders.jsonl", slim_arm_event)
+        arm_rows = load_events(REPO / "logs" / "arm_orders" / "orders.jsonl" if not a.log else Path(a.log).parent / "arm_orders" / "orders.jsonl", slim_arm_event_compact)
         sides.update({r["order_id"]: r["side"] for r in arm_rows if r.get("event") == "arm_order" and r.get("order_id") and r.get("side")})  # intended side, read by fills_for
         rep["arm_orders"] = arm_orders_report(arm_rows, fills_for, load_markouts(MARKOUT_DIR / "markouts.jsonl"))
     except Exception as e:  # noqa: BLE001
@@ -830,7 +941,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     outp.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_text(outp, json.dumps(rep, indent=2, default=str) + "\n")
     try:
-        atomic_write_text(cache_p, json.dumps(cache))
+        _write_json_atomic(cache_p, cache)
     except OSError:
         pass
     print(summary_line(rep))
