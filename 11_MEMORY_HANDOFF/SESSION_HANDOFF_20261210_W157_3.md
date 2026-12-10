@@ -1,4 +1,20 @@
 # SESSION HANDOFF W157.3 (2026-12-10) - E1 restated from demo records; earned-leaf taker question
+<!-- session-meta
+task_id: W157.3
+tier: MICRO
+timestamp: 2026-12-10T02:20:00Z
+commit: 170bd6a
+one_line_summary: W157.3: e1_restated_read built and fixture-tested (E1 per book x day from demo orders+fills; earned-leaf taker book read); NOT run, TO RUN after 04Z; PR 787 draft
+gg_touched: GG-2073 (one line appended; stays OPEN)
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: EXECUTION
+gap_measure: E1, E3
+gap_delta: none (instrument built, not run)
+pattern_sweep: grepped demo order/fill readers for unauthenticated getters (W155.1 list stands); new reader authenticated for every demo call, test pins it; ledger-read guard hit once, fixed
+surface_delta: 0 (allowlisted read-only box task, no cron/service)
+-->
+
 
 vision_pillar: EXECUTION (E1 / E3)
 gap_measure: GG-2073 (demo fill stall): the instrument for E1 per book x day is built; the cause stays open
@@ -23,4 +39,4 @@ Nothing was run. This session has no demo credentials; the box does. So **E1 res
 - `/portfolio/orders` accepts `min_ts` and returns `taker_fill_count` / `fill_count_fp` as assumed (fields parsed tolerantly; fixture only). `/markets/{t}/orderbook` shape reused from demo_liquidity_read.
 - The leaf's order price is the production far touch; whether the production touch is a good proxy for what the order path actually sent is read from the order row's `price_yes`, not re-derived.
 - Peak RSS and the 700 s wall-clock budget on the box. Demo book NOW, not at submit (never recorded).
-- PR #787 CI not yet seen; not merged.
+- PR #787 is NOT merged. CI run 1 failed only on the ledger whole-file-read guard (`from_result`); fixed in 170bd6a, guard test passes locally, CI re-run pending. Window: confirm green, merge, then run the box task. The generated nav lines / claim closure row were not written (generator refuses until the PR lands).
