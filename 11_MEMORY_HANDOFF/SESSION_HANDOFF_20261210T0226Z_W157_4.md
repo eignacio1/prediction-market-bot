@@ -67,3 +67,5 @@ None for Earl. Judgment calls in DECISION_LOG: NHL runner left unchanged on evid
 The window: merge the PR (CI green first), deploy, then `activation_read` + `mem_sample_read`. Paper bet count vs G6: not re-checked this close-out (see live governance scan).
 ## Resume
 `git fetch origin && git log origin/main --oneline -5`; read this file, then the newest `mem_sample_read` in `04_EXECUTION/BOX_TASKS/results/`.
+
+**TRUNCATED AT STEP 8 (merge): PR #790 not merged, no CI checks had reported; registered T-763. generate_session_artifacts.py not run (refuses until landed): re-run it on this file after the merge.**
