@@ -1718,3 +1718,4 @@
 | 2026-12-09T22:50:15Z | TBD | W156.4 NFL/NHL multigame combos; PURPOSE: BREADTH B4 NFL multigame writer + pooled PREREG draft |
 | 2026-12-09T22:50:20Z | W156.4 | CLOSED — merge confirmed, HEAD (3a6ef17) is ancestor of origin/main — NFL multigame shadow built OFF, pooled PREREG DRAFT, NHL not built; PR 786 unmerged (CI red from main's wave_preflight_check) |
 | 2026-12-09T22:52:00Z | W156.4 | CORRECTION to the row above: MERGED: NO — branch session/20261209T213207Z-w156-4-nfl-nhl-multigame (PR #786, 4 commits) is NOT on origin/main; the CLOSED label came from running the closer on a clean origin/main checkout. Only the handoff (SESSION_HANDOFF_20261209T2250Z_W156_4.md) is on main. PR 786 CI fails only on scripts/wave_preflight_check.py::main::read_text (main commit f8727b9, not this PR); window: fix that, re-run CI, merge. |
+| 2026-12-10T01:56:29Z | GG-2073,T-114 | W157.2 demo-book pricing behind DEMO_BOOK_PRICING (PURPOSE: unblock E1-E3, default OFF) |
