@@ -11,8 +11,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from _fence import safe_out  # noqa: E402
 
 ID_RE = re.compile(r'"((?:L|FAM|POOLED)\|[^"]+)": \{')
 FLOATS = ("mean", "lo90", "hi90", "p_gt0")
@@ -84,7 +88,7 @@ def main(argv=None) -> int:
     if a.write:
         doc["looks"] = dict(sorted(merged.items()))
         doc["note"] = NOTE
-        with open(a.looks, "w") as fh:
+        with open(safe_out(a.looks), "w") as fh:
             json.dump(doc, fh, indent=1)  # same bytes layout as the file's first 83 entries: indent 1, no trailing newline
     return 0
 
