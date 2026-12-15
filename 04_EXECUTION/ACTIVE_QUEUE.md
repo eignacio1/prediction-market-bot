@@ -87,131 +87,143 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 
 ---
 
-## ▶ NOW — WAVE 158 · SW-11 · five Sonnet blocks, 158.1-158.5 (operator 12-09 20:26 PT: "send me 5"; Earl away until Tue 12-15, weekly usage ~2%)
+## ▶ NOW — WAVE 159 · SW-11 · five Sonnet blocks, 159.1-159.5 (operator 12-15 13:44 PT: "Set up the next wave with 5 blocks ready")
 
-**Wave 157 close (12-10 ~04:35Z).**
-- **Merged:** 157.1 #789 recorded the 29 cut looks, so 112 are now recorded; the headline is POOLED|NHL routed -0.0265 [-0.0446, -0.0090], and 16 live leaf
-  assignments are contradicted. 157.2 #788 built demo-book pricing behind DEMO_BOOK_PRICING (default OFF), with DECISION_DEMO_PRICING.md for Earl.
-- **Not merged:** 157.3 #787 (E1 restated, not run), 157.4 #790 (memory round 4, conflicts with main), and Wave 156's #785 / #786.
-- **Muse:** its scheduled jobs ran after Earl went out of usage (22:00Z, 23:58Z, 01:58Z).
+**State on return (verified 12-15 ~21:50Z).**
+- **Nothing landed while you were away.** Wave 158 never ran (no usage), and there are no commits since 12-10 05Z.
+- **The box is alive.** deploy_truth 20261215T214453Z: HEAD = origin/main 3d9e969, 654 MB free at 21:45Z, t4-mlb PAUSED in the registry.
+- **Open PRs:** #785 (power ledger), #786 (NFL multigame, PREREG DRAFT), #787 (E1 restated) and #790 (memory round 4).
+- **Muse ran about 22 runs, then stopped 12-11 .. 12-14 for credit**; it is back since 12-15. The Muse message is `04_EXECUTION/MUSE_MONDAY_2026-12-15_DRAFT.md`.
+- **H-POOLED-1's F (12-14) passed without a GG-2076 ruling**, so n_max stays at the frozen 587; the window logs it.
 
-**Why this wave looks like this.** Every recent block ends in "TO RUN": about 8 box reads wait, and each turns a build into a number.
-It is now 04:30Z, outside the 16Z-04Z heavy-read window, and the window has almost no usage left this week. So 158.1 runs the reads tonight,
-158.2 lands the open PRs, and 158.3-158.5 turn those numbers into decisions that are ready for Earl on Tuesday 12-15, the day of Look 3.
+**The window, tonight after 04Z (20:00 PT; one request per push):**
+1. H-EXEC-4 **Look 3** (12-15): look_3_count_read, then Look 3 exactly as Look 2 was run.
+2. mem_sample_read, then the earned-leaf readback (it was due 12-10 and never ran).
+3. demo_liquidity_read_tape_1208, then pooled_1_sd_read (recorded as a note).
+4. e1_restated_read, once #787 lands.
+5. The first switch-on if the evening is green.
+Wave 158 is retired; its live parts are folded in below.
 
-**Pillars: EXECUTION / PROOF (158.1), PLUMBING (158.2), PROOF (158.3), EXECUTION (158.4), QUANT routing (158.5).**
-**Surface:** none. 158.1 files read-only tasks plus t4_mlb_stop (operator-approved 12-08), and nothing else.
-**Dependencies:** 158.3 / 158.4 read 158.1's results. If a result is not on main yet, they write PENDING and finish everything else.
-**Gate:** wave_preflight_check CLEAN except e1_restated_read / props_arm_orders_read (land with #787 / #783's follow-up, in 158.2).
-**Audit:** no subagent audit this wave. It costs more usage than Earl has left; the window owns the tactical lines (pre-flight below the blocks).
-**Common rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W158.md`.
+**Pillars:**
+- 159.1 PLUMBING: land the four PRs.
+- 159.2 QUANT routing: NHL v2 DRAFT.
+- 159.3 DEPTH / RUNNING: Muse files that reach the bot, with callers.
+- 159.4 BREADTH: the NFL combo and multigame switch-on package, before 01-10 (NHL multigame moves to Wave 160).
+- 159.5 BREADTH: NFL in-play switch-on readiness (the season ends 01-10).
 
-### W158.1 — RUN THE READS: TURN THE TO-RUN BACKLOG INTO NUMBERS TONIGHT (04Z-16Z only)
+**Earl's decisions, in order:**
+1. Look 3 runs tonight (window). Its sample includes the 12-02 .. 12-15 stall; read it that way.
+2. Then your ruling on DEMO_BOOK_PRICING (#788, built OFF; `12_EXPLORATORY/demo_pricing/DECISION_DEMO_PRICING.md`). That is the fix for ~0 demo fills since 12-02.
+3. Then the window flips it with a readback.
+
+**Pushback.** The proof and execution numbers this week come from the window's reads and Look 3, not from these blocks. The blocks are the build
+and landing work that those reads unblock.
+
+**Surface:** no switch-on or install from a block (rule 5). **Dependencies:** 159.4 reads #786's branch (159.1 lands it; reading needs no merge).
+**Gate:** wave_preflight_check CLEAN except three explained findings: the Muse draft (committed with this wave), GG-2078 (on #786),
+and e1_restated_read (lands with #787). **Strategic audit** (12-15 ~14:10 PT): SEND WITH CHANGES, all 6 applied (159.2 protects
+H-POOLED-1; the demo-pricing ruling is listed; 159.4 swapped to NFL; Muse paste dates and counts fixed). **Common rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W159.md`.
+
+### W159.1 — LAND THE FOUR OPEN PRs (#787, #790, #785, #786), THEN #790's READBACK LINES
 
 ```
-W158.1 - EXECUTION / PROOF (results from built readers) - MODEL: Sonnet
-PURPOSE: about 8 built readers have never run, so their builds have produced no numbers. Run them on the box tonight, one at a time, and
-write each number where its owner doc has a PENDING cell. This block may file box tasks (COMMON_RULES_W158 rule 6 exception): one request
-per push, wait for its result, between 04Z and 16Z only; stop at 15:30Z.
+W159.1 - PLUMBING (four built deliverables are not on main) - MODEL: Sonnet
+PURPOSE: #787 (E1 restated), #790 (memory round 4: silent_arms, demo_fill_forward_report, calibration_engine), #785 (power ledger) and #786
+(NFL multigame, pooled PREREG stays DRAFT) are built and unmerged since 12-09 / 12-10. Land them, so the window can run e1_restated_read
+tonight and #790 deploys before the next evening.
 
-READ FIRST: COMMON_RULES_W158.md, scripts/box_tasks.py (the allowlist), the TO RUN lines of SESSION_HANDOFF_20261209T2143Z_W156_1.md,
-..._2100Z_W156_2.md, ..._20261210_W157_1.md, ..._20261210_W157_3.md, ..._0156Z_W157_2.md, and W155.5's handoff, plus WINDOW_ERROR_LOG W99 (one request per push).
-
-Order (stop at 15:30Z whatever is left):
-1. t4_mlb_stop (operator-approved 12-08 22:14 PT), then activation_read.
-2. mem_sample_read (the 12-09 evening: is every hour 00Z-07Z >= 280 MB?).
-3. pooled_1_sd_read (GG-2076, due before 12-14: 158.3 rules on it).
-4. demo_liquidity_read_tape_1208 (NOT the plain task).
-5. e1_restated_read, once #787 merges (158.2), then again >= 12 h later if time allows.
-6. earned_leaf_read, proof_calendar_read, first_look_verdicts_read.
-For each: the result stem, the key number, and where it was written (PENDING cell / sitrep row). A failed or timed-out read is reported
-with its error and NOT retried more than once. Never run leaf_map_forward_read, clv_family_read or any markout read before Look 3 (rule 3).
-Handoff (10 min): a table of read -> number -> where written, plus "not verified".
+READ FIRST: COMMON_RULES_W159.md, each PR's description and handoff, WINDOW_ERROR_LOG W103 (keep-both only on markdown logs) and W106 (run the full suite before a push touching scripts/ or src/).
+1. Order: #787, #790, #785, #786. Per PR: mark ready if draft (REST: POST /repos/{o}/{r}/pulls/{n}/ccr/ready_for_review). Merge main INTO its branch
+   (never rebase or force-push), and resolve conflicts by reading both sides. Run its tests plus tests/test_no_param_ledger_reads.py, push, wait
+   for CI, squash-merge on green.
+2. A red CI that is the PR's own and small: fix it. Otherwise write exactly what blocks it.
+3. #790: list, per changed job, the mem_sample_read line the window must see after deploy (peak before / after), in its PR and in the handoff.
+4. Handoff (10 min): merged SHAs, fixes made, #790's readback lines, and "not verified".
 END OF BLOCK
 ```
 
-### W158.2 — LAND THE FOUR OPEN PRs (#785, #786, #787, #790) CLEAN
+### W159.2 — QUANT ROUTING: WHAT SHOULD NHL ROUTE TO? (DRAFT; any router change waits for Look 3's verdict)
 
 ```
-W158.2 - PLUMBING (landing; four built deliverables are not on main) - MODEL: Sonnet
-PURPOSE: four finished PRs are not merged: #785 (power ledger), #786 (NFL multigame, PREREG DRAFT), #787 (E1 restated), and #790 (memory
-round 4, conflicts with main). Land them so 158.1 can run e1_restated_read and the memory fixes deploy before the next evening.
+W159.2 - QUANT / PROOF (DOCTRINE §1: "does not beat the market" is a routing result) - MODEL: Sonnet
+PURPOSE: POOLED|NHL routed -0.0265 [-0.0446, -0.0090] (recorded 12-05 08:50Z): the NHL routed map loses after costs going forward, and 16 live
+leaf assignments contradict the recorded looks (SESSION_HANDOFF_20261210_W157_1.md). Draft what NHL should route to, leaf by leaf, from
+recorded looks and committed backward tables only. A router change alters H-EXEC-4's order stream, so this stays a DRAFT, approved after Look 3.
 
-READ FIRST: COMMON_RULES_W158.md, each PR's description and handoff, WINDOW_ERROR_LOG W103 (keep-both only on markdown logs) and W106
-(run the full suite before pushing anything to main).
-1. Per PR: mark it ready if it is a draft, merge main INTO its branch (never rebase or force-push), and resolve conflicts by reading both sides.
-   Run its tests plus tests/test_no_param_ledger_reads.py, push, wait for CI, squash-merge on green.
-2. #787 first (158.1 needs e1_restated_read). Then #790: it changes four memory-heavy jobs, so confirm its golden tests pass at the merged head.
-3. A red CI that is the PR's own and small: fix it. Otherwise say exactly what blocks it.
-4. Handoff (10 min): merged SHAs, any fix made, and "not verified".
+READ FIRST: COMMON_RULES_W159.md (rule 3: recorded looks and committed tables only; compute nothing new from forward rows),
+12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json, HYPOTHESIS_DOCTRINE II.8.1, the v1 LEAF_MAP and its PREREG, src/prediction_market_bot/decision_trees/,
+deploy/*.env and the box's PM_LEAF_MAP_VERSION (W157.1 left it unverified: read deploy/ and say what the box runs).
+1. Per NHL leaf: the recorded verdict, the live arm, the proposed arm (ride / no bet / another arm), and the reason (the look or table cited),
+   with power beside each (B-198). Default to no bet where nothing supports an arm, EXCEPT: every leaf in H-POOLED-1's population (MODEL_FADE on NHL
+   puck line, frozen, rows from 12-14) keeps its arm unless Earl rules otherwise. For each proposed change, state its effect on H-POOLED-1's and
+   H-EXEC-4's sample counts (check first whether H-POOLED-1's positions come from the router's orders).
+2. 12_EXPLORATORY/nhl_routing_v2/NHL_ROUTING_V2_DRAFT.md + a draft map file. Not wired, not switched; the router is untouched.
+3. The change in the NHL order stream per arm, from logged decision rows (counts only).
+4. Handoff (10 min): the draft, the counts, and "not verified".
 END OF BLOCK
 ```
 
-### W158.3 — PROOF: GG-2076 RULED BEFORE H-POOLED-1's F (12-14), AND LOOK DAYS REFRESHED FOR THE WEEK EARL IS AWAY
+### W159.3 — DEPTH / RUNNING: MUSE FILES THAT REACH THE BOT, EACH WITH A CALLER
 
 ```
-W158.3 - PROOF (P3) - MODEL: Sonnet
-PURPOSE: H-POOLED-1 starts counting on 12-14 and its equal-weight sd question (GG-2076) must be settled first. The engine-cell second looks fall
-12-15 .. 12-27, and LOOK_DAY.md is built from a 12-05 calendar read.
+W159.3 - DEPTH (D1 qualitative class) / RUNNING (R1) - MODEL: Sonnet
+PURPOSE: Muse now runs on about 18 credit-limited runs a week (04_EXECUTION/MUSE_MONDAY_2026-12-15_DRAFT.md): NHL goalies daily, NFL inactives on
+game days, NBA + NHL refs every other day. Only NHL goalies reach the bot today (archive_intake/snapshots.py, PM_MUSE_SNAPSHOT_VENDOR, W153.5). Make
+the other three reach the bot and get read, or say plainly that Muse should stop spending credit on them.
 
-READ FIRST: COMMON_RULES_W158.md, 12_EXPLORATORY/pooled_forward_1/ (PREREG_POOLED_1.md frozen, POWER_TABLE.md), GG-2076, 158.1's
-pooled_1_sd_read result, 04_EXECUTION/LOOK_DAY.md, PROOF_CALENDAR.md, the window's DECISION_LOG row "Wave 158 window decisions".
-1. GG-2076: from pooled_1_sd_read, compute the implied n_max at the frozen +0.03 / 80% design. Apply the window's ex-ante rule (DECISION_LOG
-   "Wave 158 window decisions"): within 10% of 587, close GG-2076 with the number; otherwise write ADDENDUM_N_MAX.md raising n_max before F, as that
-   rule allows. Never edit the frozen PREREG text. If the result is not on main, write PENDING with the rule, and stop this step.
-2. Look days: from 158.1's proof_calendar_read, refresh PROOF_CALENDAR.md and LOOK_DAY.md (dates and n), so each second look 12-15 .. 12-27 has
-   its date, its reader (first_look_verdicts_read / calibration_engine) and its routing outcomes per arm.
-3. Handoff (10 min): GG-2076 closed or addendum, the refreshed look days, and "not verified".
+READ FIRST: COMMON_RULES_W159.md (rules 5, 10: the archive is read-only through the contents API at a pinned SHA), src/prediction_market_bot/archive_intake/snapshots.py,
+02_ARCHITECTURE_DESIGN/MUSE_CONSUMERS.toml, GG-2070, GG-2071, 12_EXPLORATORY/muse_snapshot_intake/, filters/nba_depth.py, filters/nhl_depth.py, the NFL engine's availability inputs.
+1. For NBA refs, NHL refs and NFL inactives: is there a seat (SEATS/<sport>.toml) and a function that would read the value on a shadow row? Name it
+   (file:line), or write "no caller", with what it would take.
+2. Where a caller exists: extend snapshots.py's vendoring to that family behind the same switch (default OFF for the new families), with a
+   reader that returns the point-in-time value for a game, fixture tests, and its memory cost.
+3. Where none exists: one line per family for the window's next Muse message ("stop" or "keep because …"). Build no orphan reader.
+4. Switch nothing on (rule 5). Handoff (10 min): per family caller / built / stop, memory, and "not verified".
 END OF BLOCK
 ```
 
-### W158.4 — EXECUTION: TUESDAY'S DECISION PACKET: LOOK 3 RUNBOOK + THE DEMO-PRICING FLIP, WITH REAL NUMBERS
+### W159.4 — BREADTH / POT OF GOLD: NFL COMBO + NFL MULTIGAME READY TO SWITCH ON BEFORE 01-10
 
 ```
-W158.4 - EXECUTION (E1-E3; GG-2073) - MODEL: Sonnet
-PURPOSE: Earl returns Tuesday 12-15, the day of H-EXEC-4 Look 3 and of his demo-pricing decision. Make both one read away: a Look 3 runbook
-(exact commands, the frozen cut, what each outcome means), and DECISION_DEMO_PRICING.md completed with tonight's real numbers.
+W159.4 - BREADTH (B4; DOCTRINE §6: the pot of gold is an arm of the same tree) - MODEL: Sonnet
+PURPOSE: two NFL pot-of-gold pricers are built and OFF: the NFL same-game combo shadow (nfl_combo_shadow.py, waiting on `nfl_combo_shadow_install`) and NFL
+multigame (#786, pooled PREREG DRAFT). The regular season has about four weeks left. Make both switch-on-ready: one pooled PREREG for
+the window to approve under delegation, measured memory, and readbacks. The window flips them one per green evening.
 
-READ FIRST: COMMON_RULES_W158.md (rules 2, 3: Look 3 code is frozen, so read it and never change it), the H-EXEC-4 PREREG, look_3_cut*.py,
-12_EXPLORATORY/edge_location/exec_fills/LOOK_2.md, 12_EXPLORATORY/demo_pricing/DECISION_DEMO_PRICING.md, 158.1's demo_liquidity_read_tape_1208 /
-e1_restated_read / earned_leaf_read results, GG-2073.
-1. LOOK_3_RUNBOOK.md: look_3_count_read first (counts), then the exact Look 3 command and inputs (as Look 2 was run), the PREREG's decision rule,
-   and the expected n given the stall (state it before the data). Nothing is run before 12-15.
-2. DECISION_DEMO_PRICING.md: fill in demo liquidity per day, E1 restated, and whether earned-leaf taker orders can fill. Each fact is
-   sourced to a result stem. The decision itself stays Earl's.
-3. Handoff (10 min): the two documents, every PENDING left, and "not verified".
+READ FIRST: COMMON_RULES_W159.md (rules 4, 5), PR #786's branch (pricer + pooled PREREG draft; 159.1 lands it, so read it there),
+12_EXPLORATORY/pot_of_gold/MULTIGAME_PREREG.md (NBA, leaf-level n: the B-198(a) conflict), nfl_combo_shadow.py and its PREREG, the install task in scripts/box_tasks.py,
+DECISION_LOG "Wave 156 window decisions" (switch-on order).
+1. One pooled PREREG DRAFT covering NFL combo, NFL multigame and the NBA multigame amendment: unit, pooled looks, detectable effect, decision
+   date, and the modal outcome stated first. A new file beside the drafts; no existing frozen PREREG is edited. The window approves by name.
+2. Memory cost per runner on fixtures. A readback per runner: the task, and the row count it must show after one NFL game day.
+3. The exact switch-on lines (env key / install task) as a prepared diff, never applied; the guard tests that must stay green (W97).
+4. Switch nothing on. Handoff (10 min): the PREREG draft, costs, readbacks, the diff, and "not verified".
 END OF BLOCK
 ```
 
-### W158.5 — QUANT ROUTING: WHAT SHOULD NHL ROUTE TO? (DRAFT for after Look 3)
+### W159.5 — BREADTH: NFL IN-PLAY SWITCH-ON READINESS (T5 / ARITH on API-Sports; the season ends 01-10)
 
 ```
-W158.5 - QUANT / PROOF (routing results applied; DOCTRINE §1: "does not beat the market" is a routing result) - MODEL: Sonnet
-PURPOSE: POOLED|NHL routed -0.0265 [-0.0446, -0.0090]: the NHL routed map loses after costs going forward, and 16 live leaf assignments contradict
-the recorded looks (157.1). Draft what NHL should route to instead (ride / no bet / another arm per leaf), from recorded verdicts and committed
-backward tables only. A router change alters H-EXEC-4's order stream, so this is a DRAFT for after Look 3, approved by Earl or the window.
+W159.5 - BREADTH (B1H: the 8 T4NFL cells silent since 12-04; switch-on items 1-2) - MODEL: Sonnet
+PURPOSE: #784 (merged 12-09) wired API-Sports as the NFL in-play source (PM_NFL_INPLAY_ARITH_SOURCE, PM_NFL_INPLAY_TIMER; c1_signal_ingestion/nfl_apisports.py;
+scripts/nfl_t5_dryrun.py). The window switches them on, NFL first, on the first green evening. Make that flip a one-line change, with a
+readback that proves rows within one game day.
 
-READ FIRST: COMMON_RULES_W158.md (rule 3: recorded looks and committed tables only; compute nothing new from forward rows),
-12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json, SESSION_HANDOFF_20261210_W157_1.md (the 16 contradictions), HYPOTHESIS_DOCTRINE II.8.1,
-the v1 LEAF_MAP and its PREREG, the router (decision_trees/), the box's PM_LEAF_MAP_VERSION (W157.1 lists it as unverified: read deploy/ and the env).
-1. Per NHL leaf: the recorded verdict, the arm the live router gives it, and the proposed arm with its reason (recorded look or backward table
-   cited). Default: no bet where nothing supports an arm. Power beside every leaf (B-198).
-2. NHL_ROUTING_V2_DRAFT.md + a draft map file. Not wired, not switched; the router is untouched.
-3. What the change would do to the NHL order stream (counts per arm, from the logged decision rows; counts only).
-4. Handoff (10 min): the draft, the proposed arm counts, and "not verified".
+READ FIRST: COMMON_RULES_W159.md (rule 5), SESSION_HANDOFF for W156.3 (PR #784), EXP-NFLINPLAY-002 / 003 PREREGs, nfl_apisports.py, scripts/nfl_t5_dryrun.py,
+deploy/demo_fill.env and the other deploy/*.env files, tests/ for every NFL in-play switch (W97 guard tests).
+1. Dry run: nfl_t5_dryrun.py (or its equivalent for ARITH) against Sunday 12-13 / Monday 12-14 games through API-Sports' free endpoints, within its
+   100 calls / day. The rows it would write, in the siblings' schema; the call count.
+2. The flip as a prepared diff (commented lines in the right deploy env file, never applied) and the guard tests that must stay green.
+3. The readback: an allowlisted read-only task (or an existing one, named) that prints T4NFL row counts per cell for the last game day.
+   The dry run prints schema and counts only: no score.
+4. Switch nothing on. Handoff (10 min): the dry-run rows and calls, the prepared diff, the readback task, and "not verified".
 END OF BLOCK
 ```
-
-**Pre-flight (the window, from fresh reads at 04:35Z):**
-- Box tasks on main: t4_mlb_stop, activation_read, mem_sample_read, demo_liquidity_read_tape_1208, pooled_1_sd_read, earned_leaf_read,
-  proof_calendar_read and first_look_verdicts_read are present; e1_restated_read is not (it is in #787).
-- PR states: GitHub REST.
-- 157.1 / 157.2 / 157.3: one-line summaries and TO RUN lines read from their handoffs.
-- DECISION_DEMO_PRICING.md exists; HYPOTHESIS_DOCTRINE II.8.1 is present.
-- Muse runs: HEARTBEAT.md.
 
 
 ## Needs your decision
+> **SW-11, 12-15:** (1) send the Muse message (`04_EXECUTION/MUSE_MONDAY_2026-12-15_DRAFT.md`, paste section); (2) after tonight's Look 3, your ruling on DEMO_BOOK_PRICING (#788; `12_EXPLORATORY/demo_pricing/DECISION_DEMO_PRICING.md`).
+
 > **RULED 2026-12-08 22:14 PT (operator: "Yes you have my approval for the recommendations regarding operator decisions"): all three as recommended.** (1) vendor switch stays on; #769 rebased as #770 and merged by the window. (2) wait for 154.1, then decide (b) as a labeled secondary read. (3) stop t4-mlb until MLB spring training: the window adds a stop task after 154.2 lands (154.2 owns box_tasks.py this wave), registry status in the same PR. Was: SW-11, Wave 153 close - three for the morning:
 > **1. Muse NHL snapshots: confirm your yes.** The 153.5 terminal recorded your approval as "Continue -- you have my approvals" and switched
 > `PM_MUSE_SNAPSHOT_VENDOR=on` on the box; PR #769 (pin bump to 8243720d) is green. The window did not see that approval, and it is not in

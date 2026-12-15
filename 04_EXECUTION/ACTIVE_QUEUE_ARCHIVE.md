@@ -33582,3 +33582,133 @@ END OF BLOCK
 ```
 
 
+
+
+---
+
+<!-- archived verbatim by SW-11, 2026-12-15 ~22:20Z: Wave 158 never ran (operator out of usage 12-09 .. 12-15); live parts folded into Wave 159 -->
+
+## ▶ NOW — WAVE 158 · SW-11 · five Sonnet blocks, 158.1-158.5 (operator 12-09 20:26 PT: "send me 5"; Earl away until Tue 12-15, weekly usage ~2%)
+
+**Wave 157 close (12-10 ~04:35Z).**
+- **Merged:** 157.1 #789 recorded the 29 cut looks, so 112 are now recorded; the headline is POOLED|NHL routed -0.0265 [-0.0446, -0.0090], and 16 live leaf
+  assignments are contradicted. 157.2 #788 built demo-book pricing behind DEMO_BOOK_PRICING (default OFF), with DECISION_DEMO_PRICING.md for Earl.
+- **Not merged:** 157.3 #787 (E1 restated, not run), 157.4 #790 (memory round 4, conflicts with main), and Wave 156's #785 / #786.
+- **Muse:** its scheduled jobs ran after Earl went out of usage (22:00Z, 23:58Z, 01:58Z).
+
+**Why this wave looks like this.** Every recent block ends in "TO RUN": about 8 box reads wait, and each turns a build into a number.
+It is now 04:30Z, outside the 16Z-04Z heavy-read window, and the window has almost no usage left this week. So 158.1 runs the reads tonight,
+158.2 lands the open PRs, and 158.3-158.5 turn those numbers into decisions that are ready for Earl on Tuesday 12-15, the day of Look 3.
+
+**Pillars: EXECUTION / PROOF (158.1), PLUMBING (158.2), PROOF (158.3), EXECUTION (158.4), QUANT routing (158.5).**
+**Surface:** none. 158.1 files read-only tasks plus t4_mlb_stop (operator-approved 12-08), and nothing else.
+**Dependencies:** 158.3 / 158.4 read 158.1's results. If a result is not on main yet, they write PENDING and finish everything else.
+**Gate:** wave_preflight_check CLEAN except e1_restated_read / props_arm_orders_read (land with #787 / #783's follow-up, in 158.2).
+**Audit:** no subagent audit this wave. It costs more usage than Earl has left; the window owns the tactical lines (pre-flight below the blocks).
+**Common rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W158.md`.
+
+### W158.1 — RUN THE READS: TURN THE TO-RUN BACKLOG INTO NUMBERS TONIGHT (04Z-16Z only)
+
+```
+W158.1 - EXECUTION / PROOF (results from built readers) - MODEL: Sonnet
+PURPOSE: about 8 built readers have never run, so their builds have produced no numbers. Run them on the box tonight, one at a time, and
+write each number where its owner doc has a PENDING cell. This block may file box tasks (COMMON_RULES_W158 rule 6 exception): one request
+per push, wait for its result, between 04Z and 16Z only; stop at 15:30Z.
+
+READ FIRST: COMMON_RULES_W158.md, scripts/box_tasks.py (the allowlist), the TO RUN lines of SESSION_HANDOFF_20261209T2143Z_W156_1.md,
+..._2100Z_W156_2.md, ..._20261210_W157_1.md, ..._20261210_W157_3.md, ..._0156Z_W157_2.md, and W155.5's handoff, plus WINDOW_ERROR_LOG W99 (one request per push).
+
+Order (stop at 15:30Z whatever is left):
+1. t4_mlb_stop (operator-approved 12-08 22:14 PT), then activation_read.
+2. mem_sample_read (the 12-09 evening: is every hour 00Z-07Z >= 280 MB?).
+3. pooled_1_sd_read (GG-2076, due before 12-14: 158.3 rules on it).
+4. demo_liquidity_read_tape_1208 (NOT the plain task).
+5. e1_restated_read, once #787 merges (158.2), then again >= 12 h later if time allows.
+6. earned_leaf_read, proof_calendar_read, first_look_verdicts_read.
+For each: the result stem, the key number, and where it was written (PENDING cell / sitrep row). A failed or timed-out read is reported
+with its error and NOT retried more than once. Never run leaf_map_forward_read, clv_family_read or any markout read before Look 3 (rule 3).
+Handoff (10 min): a table of read -> number -> where written, plus "not verified".
+END OF BLOCK
+```
+
+### W158.2 — LAND THE FOUR OPEN PRs (#785, #786, #787, #790) CLEAN
+
+```
+W158.2 - PLUMBING (landing; four built deliverables are not on main) - MODEL: Sonnet
+PURPOSE: four finished PRs are not merged: #785 (power ledger), #786 (NFL multigame, PREREG DRAFT), #787 (E1 restated), and #790 (memory
+round 4, conflicts with main). Land them so 158.1 can run e1_restated_read and the memory fixes deploy before the next evening.
+
+READ FIRST: COMMON_RULES_W158.md, each PR's description and handoff, WINDOW_ERROR_LOG W103 (keep-both only on markdown logs) and W106
+(run the full suite before pushing anything to main).
+1. Per PR: mark it ready if it is a draft, merge main INTO its branch (never rebase or force-push), and resolve conflicts by reading both sides.
+   Run its tests plus tests/test_no_param_ledger_reads.py, push, wait for CI, squash-merge on green.
+2. #787 first (158.1 needs e1_restated_read). Then #790: it changes four memory-heavy jobs, so confirm its golden tests pass at the merged head.
+3. A red CI that is the PR's own and small: fix it. Otherwise say exactly what blocks it.
+4. Handoff (10 min): merged SHAs, any fix made, and "not verified".
+END OF BLOCK
+```
+
+### W158.3 — PROOF: GG-2076 RULED BEFORE H-POOLED-1's F (12-14), AND LOOK DAYS REFRESHED FOR THE WEEK EARL IS AWAY
+
+```
+W158.3 - PROOF (P3) - MODEL: Sonnet
+PURPOSE: H-POOLED-1 starts counting on 12-14 and its equal-weight sd question (GG-2076) must be settled first. The engine-cell second looks fall
+12-15 .. 12-27, and LOOK_DAY.md is built from a 12-05 calendar read.
+
+READ FIRST: COMMON_RULES_W158.md, 12_EXPLORATORY/pooled_forward_1/ (PREREG_POOLED_1.md frozen, POWER_TABLE.md), GG-2076, 158.1's
+pooled_1_sd_read result, 04_EXECUTION/LOOK_DAY.md, PROOF_CALENDAR.md, the window's DECISION_LOG row "Wave 158 window decisions".
+1. GG-2076: from pooled_1_sd_read, compute the implied n_max at the frozen +0.03 / 80% design. Apply the window's ex-ante rule (DECISION_LOG
+   "Wave 158 window decisions"): within 10% of 587, close GG-2076 with the number; otherwise write ADDENDUM_N_MAX.md raising n_max before F, as that
+   rule allows. Never edit the frozen PREREG text. If the result is not on main, write PENDING with the rule, and stop this step.
+2. Look days: from 158.1's proof_calendar_read, refresh PROOF_CALENDAR.md and LOOK_DAY.md (dates and n), so each second look 12-15 .. 12-27 has
+   its date, its reader (first_look_verdicts_read / calibration_engine) and its routing outcomes per arm.
+3. Handoff (10 min): GG-2076 closed or addendum, the refreshed look days, and "not verified".
+END OF BLOCK
+```
+
+### W158.4 — EXECUTION: TUESDAY'S DECISION PACKET: LOOK 3 RUNBOOK + THE DEMO-PRICING FLIP, WITH REAL NUMBERS
+
+```
+W158.4 - EXECUTION (E1-E3; GG-2073) - MODEL: Sonnet
+PURPOSE: Earl returns Tuesday 12-15, the day of H-EXEC-4 Look 3 and of his demo-pricing decision. Make both one read away: a Look 3 runbook
+(exact commands, the frozen cut, what each outcome means), and DECISION_DEMO_PRICING.md completed with tonight's real numbers.
+
+READ FIRST: COMMON_RULES_W158.md (rules 2, 3: Look 3 code is frozen, so read it and never change it), the H-EXEC-4 PREREG, look_3_cut*.py,
+12_EXPLORATORY/edge_location/exec_fills/LOOK_2.md, 12_EXPLORATORY/demo_pricing/DECISION_DEMO_PRICING.md, 158.1's demo_liquidity_read_tape_1208 /
+e1_restated_read / earned_leaf_read results, GG-2073.
+1. LOOK_3_RUNBOOK.md: look_3_count_read first (counts), then the exact Look 3 command and inputs (as Look 2 was run), the PREREG's decision rule,
+   and the expected n given the stall (state it before the data). Nothing is run before 12-15.
+2. DECISION_DEMO_PRICING.md: fill in demo liquidity per day, E1 restated, and whether earned-leaf taker orders can fill. Each fact is
+   sourced to a result stem. The decision itself stays Earl's.
+3. Handoff (10 min): the two documents, every PENDING left, and "not verified".
+END OF BLOCK
+```
+
+### W158.5 — QUANT ROUTING: WHAT SHOULD NHL ROUTE TO? (DRAFT for after Look 3)
+
+```
+W158.5 - QUANT / PROOF (routing results applied; DOCTRINE §1: "does not beat the market" is a routing result) - MODEL: Sonnet
+PURPOSE: POOLED|NHL routed -0.0265 [-0.0446, -0.0090]: the NHL routed map loses after costs going forward, and 16 live leaf assignments contradict
+the recorded looks (157.1). Draft what NHL should route to instead (ride / no bet / another arm per leaf), from recorded verdicts and committed
+backward tables only. A router change alters H-EXEC-4's order stream, so this is a DRAFT for after Look 3, approved by Earl or the window.
+
+READ FIRST: COMMON_RULES_W158.md (rule 3: recorded looks and committed tables only; compute nothing new from forward rows),
+12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json, SESSION_HANDOFF_20261210_W157_1.md (the 16 contradictions), HYPOTHESIS_DOCTRINE II.8.1,
+the v1 LEAF_MAP and its PREREG, the router (decision_trees/), the box's PM_LEAF_MAP_VERSION (W157.1 lists it as unverified: read deploy/ and the env).
+1. Per NHL leaf: the recorded verdict, the arm the live router gives it, and the proposed arm with its reason (recorded look or backward table
+   cited). Default: no bet where nothing supports an arm. Power beside every leaf (B-198).
+2. NHL_ROUTING_V2_DRAFT.md + a draft map file. Not wired, not switched; the router is untouched.
+3. What the change would do to the NHL order stream (counts per arm, from the logged decision rows; counts only).
+4. Handoff (10 min): the draft, the proposed arm counts, and "not verified".
+END OF BLOCK
+```
+
+**Pre-flight (the window, from fresh reads at 04:35Z):**
+- Box tasks on main: t4_mlb_stop, activation_read, mem_sample_read, demo_liquidity_read_tape_1208, pooled_1_sd_read, earned_leaf_read,
+  proof_calendar_read and first_look_verdicts_read are present; e1_restated_read is not (it is in #787).
+- PR states: GitHub REST.
+- 157.1 / 157.2 / 157.3: one-line summaries and TO RUN lines read from their handoffs.
+- DECISION_DEMO_PRICING.md exists; HYPOTHESIS_DOCTRINE II.8.1 is present.
+- Muse runs: HEARTBEAT.md.
+
+
