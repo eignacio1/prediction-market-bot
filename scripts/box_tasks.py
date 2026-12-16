@@ -167,6 +167,9 @@ TASKS: dict[str, str] = {
     "nfl_combo_shadow_install": f"{PY} scripts/nfl_combo_shadow_install.py install",
     "nfl_combo_shadow_readback": f"{PY} scripts/nfl_combo_shadow_install.py readback",
     "nfl_combo_shadow_uninstall": f"{PY} scripts/nfl_combo_shadow_install.py uninstall",
+    # W159.4: READ-ONLY readback for the three pot-of-gold combo runners (NFL same-game, NFL multigame, NBA multigame): ledger rows / bytes / coverage counts per UTC day beside the
+    # run lines' own row claims and peak RSS. COUNTS AND MEMORY ONLY (rule 3: no engine_p, edge, arm, price or outcome is read). Streams; <= 120 MB cgroup.
+    "nfl_pot_of_gold_readback": f"systemd-run --scope -q -p MemoryMax=120M -p MemorySwapMax=0 env {PY} scripts/nfl_pot_of_gold_readback.py --days 3",
     # W134.6 (GG-2014): memory sampler cron (1 line/min to logs/mem_sample.log). Install runs only on the operator's approval of mem_sample_install by name.
     "mem_sample_install": f"{PY} scripts/mem_sample_install.py install",
     "mem_sample_readback": f"{PY} scripts/mem_sample_install.py readback",
