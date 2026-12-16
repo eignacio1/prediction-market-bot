@@ -4,7 +4,7 @@
 task_id: W159.2
 tier: STANDARD
 timestamp: 2026-12-16T01:30:00Z
-commit: see PR (branch w159-2-nhl-routing-v2)
+commit: 1d02a5b
 one_line_summary: W159.2: NHL routing v2 DRAFT, leaf by leaf, from recorded looks and committed backward tables only: 20 of the 30 live NHL leaves to NO_BET (5 with a forward interval below 0, 15 by default at low power), 10 puck-line leaves hold; H-POOLED-1 is not fed by router orders so its sample cannot move; one judged H-EXEC-4 NHL cell stops growing; NHL orders sent 1,640 -> 262 as an upper bound (kept filter splits can re-arm a NO_BET leaf, GG-2079). Router untouched, nothing wired.
 gg_touched: GG-2079 (opened); GG-2075, GG-2077 (cited, unchanged)
 adr_touched: none

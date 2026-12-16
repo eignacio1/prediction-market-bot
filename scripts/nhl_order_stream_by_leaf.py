@@ -85,8 +85,8 @@ def main(argv=None):
     ap.add_argument("--until", default=None)
     a = ap.parse_args(argv)
     since, until = parse(a.since), (parse(a.until) if a.until else None)
-    v1 = json.load(open(V1))["leaves"]
-    draft = json.load(open(DRAFT))["leaves"]
+    v1 = json.load(open(V1))["leaves"]  # ledger-read-ok: committed frozen map (~100 kB), changes only through a PR
+    draft = json.load(open(DRAFT))["leaves"]  # ledger-read-ok: committed draft map (~100 kB), changes only through a PR
     c, other = count(stream(Path(a.log)), since, until, v1, draft)
     print(f"order_stream_by_leaf: NHL arm events {a.since} .. {a.until or 'now'}; log {a.log}; counts only")
     print(f"draft map: {DRAFT.name}; v1 map: {V1.name}")
