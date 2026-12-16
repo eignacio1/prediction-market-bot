@@ -1724,3 +1724,4 @@
 | 2026-12-16T00:57:52Z | GG-2037 | W159.5 NFL in-play switch-on readiness; PURPOSE: BREADTH B1H flip is one prepared diff + readback |
 | 2026-12-16T00:59:46Z | GG-2070 GG-2071 | W159.3 DEPTH D1 qualitative / RUNNING R1: Muse NBA refs, NHL refs, NFL inactives -> caller or stop. PURPOSE: D1 qualitative class reaches shadow rows or Muse credit stops |
 | 2026-12-16T01:14:03Z | TBD | W159.4 BREADTH B4: NFL combo + NFL multigame + NBA multigame switch-on package. PURPOSE: three pot-of-gold runners become switch-on-ready (pooled PREREG DRAFT, memory, readbacks, prepared diffs); B4 +3 once the window flips them |
+| 2026-12-16T01:20:30Z | TBD | W159.2 QUANT/PROOF: NHL routing v2 DRAFT, leaf by leaf (recorded looks + committed backward tables only). PURPOSE: P2/D6 - an NHL route that stops the POOLED|NHL -0.0265 loss, as a draft Earl approves after Look 3 |
