@@ -585,3 +585,13 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
   engine-cell looks due. The pre-flight table recorded the 0952Z file and PROOF_CALENDAR l.13-18 without reading the 0849Z tail or the
   calendar's other rows. **Fix:** applied before send. Pattern: the pre-flight table names a source but the window read only part of it;
   a row is "read" only when the whole artifact it cites was read.
+
+## W108 - 2026-12-16 03:45Z (SW-11) - Wave 160 draft rebuilt the circular pattern the operator named the same hour; missed an existing GameDraws
+- **Operator 12-15 19:09 PT:** "minor fixes that end up needing more work in the future cus it's recursive / circular in strategic scope is almost
+  useless". The first Wave 160 draft had four engine blocks each building its own draw set, runner, ledger and PREREG, "plugged in by a later wave":
+  four bespoke paths now and a refactor wave later, the exact pattern. It also left the router blind to engine prices (route() takes one serving
+  model_p), so the challengers would only have produced a model-vs-market comparison, which is never a verdict. Tactical: nba_engine/sgp_price.py
+  already had a GameDraws type; the draft would have added a fourth pricer.
+- **Caught by:** the strategic auditor (its proper job). **Fix:** one frozen GameDraws spec in COMMON_RULES_W160, one runner and ledger (160.1),
+  a dual-p routing record, and a fast lane for families with no serving price. Rule: before a wave, ask of every block "what will the next
+  wave have to redo because of how this one is cut?", and design the shared interface first.

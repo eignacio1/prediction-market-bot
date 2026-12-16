@@ -87,136 +87,144 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 
 ---
 
-## ▶ NOW — WAVE 159 · SW-11 · five Sonnet blocks, 159.1-159.5 (operator 12-15 13:44 PT: "Set up the next wave with 5 blocks ready")
+## ▶ NOW — WAVE 160 · SW-11 · five Sonnet blocks, 160.1-160.5 (operator 12-15 19:09 PT: "give me 5 more"; "minor fixes that end up needing more work ... recursive / circular in strategic scope is almost useless")
 
-**State on return (verified 12-15 ~21:50Z).**
-- **Nothing landed while you were away.** Wave 158 never ran (no usage), and there are no commits since 12-10 05Z.
-- **The box is alive.** deploy_truth 20261215T214453Z: HEAD = origin/main 3d9e969, 654 MB free at 21:45Z, t4-mlb PAUSED in the registry.
-- **Open PRs:** #785 (power ledger), #786 (NFL multigame, PREREG DRAFT), #787 (E1 restated) and #790 (memory round 4).
-- **Muse ran about 22 runs, then stopped 12-11 .. 12-14 for credit**; it is back since 12-15. The Muse message is `04_EXECUTION/MUSE_MONDAY_2026-12-15_DRAFT.md`.
-- **H-POOLED-1's F (12-14) passed without a GG-2076 ruling**, so n_max stays at the frozen 587; the window logs it.
+**Wave 159 close (12-16 ~03:30Z).** All five merged. 159.1 landed #785 / #786 / #787 / #790.
+- 159.2: NHL routing v2 DRAFT. 20 of 30 NHL leaves go to no bet; 10 puck-line leaves hold, so H-POOLED-1 is untouched.
+- 159.3: NBA refs got a reader, built OFF. NHL refs and NFL inactives got a stop, because no caller exists. Both feed next Monday's Muse message.
+- 159.4: NFL combo + multigame pooled PREREG DRAFT (H-COMBO-POOLED-1) and readbacks.
+- 159.5: NFL in-play flip prepared, never applied. GG-2080: the installer would have duplicated a cron line.
 
-**The window, tonight after 04Z (20:00 PT; one request per push):**
-1. H-EXEC-4 **Look 3** (12-15): look_3_count_read, then Look 3 exactly as Look 2 was run.
-2. mem_sample_read, then the earned-leaf readback (it was due 12-10 and never ran).
-3. demo_liquidity_read_tape_1208, then pooled_1_sd_read (recorded as a note).
-4. e1_restated_read, once #787 lands.
-5. The first switch-on if the evening is green.
-Wave 158 is retired; its live parts are folded in below.
+**Why this wave is different: the 12% (window map, 12-15, verified file by file).**
+- **The engines don't price our cells.** In every sport, the registered game cells are still priced by the frozen baseline models: EXP-037 NFL
+  (nfl_model.py), EXP-038 NBA (nba_model.py), EXP-036 NHL (nhl_pregame.py) and the MLB pre-game model. The sport engines we have been building
+  run only as side challengers (NFL board_v3, NBA engine v1-v3), or not at all: NHL's goals engine has no runner, and MLB's
+  MLBEngineForecaster's only caller, mlb_board_daily.py, is paused. About 10 of 76 shadow cells log an engine price.
+- **No sport prices the whole board from one draw set.** NBA props and combos use two different player layers. NFL's player legs come from the older
+  board_v2. MLB's plate-appearance sim is the closest to the vision (game lines and hits from the same draws), but it is unwired.
+- **This is the gap behind "12%",** and no amount of defect fixing closes it. Wave 160 builds the vision's core (ADR-0073: one engine per sport, the
+  whole board from one simulation) as challengers. That is foundational: each block is built once and used by every family and cell of its sport.
 
-**Pillars:**
-- 159.1 PLUMBING: land the four PRs.
-- 159.2 QUANT routing: NHL v2 DRAFT.
-- 159.3 DEPTH / RUNNING: Muse files that reach the bot, with callers.
-- 159.4 BREADTH: the NFL combo and multigame switch-on package, before 01-10 (NHL multigame moves to Wave 160).
-- 159.5 BREADTH: NFL in-play switch-on readiness (the season ends 01-10).
+**Pillars: DEPTH D4 / D6 in all five (engine stage; cells wired through the simulated-probability layer), BREADTH B4 (props, combos).**
 
-**Earl's decisions, in order:**
-1. Look 3 runs tonight (window). Its sample includes the 12-02 .. 12-15 stall; read it that way.
-2. Then your ruling on DEMO_BOOK_PRICING (#788, built OFF; `12_EXPLORATORY/demo_pricing/DECISION_DEMO_PRICING.md`). That is the fix for ~0 demo fills since 12-02.
-3. Then the window flips it with a readback.
+**Pushback (window).**
+- **Challenger first, not a swap.** The frozen models serve cells under their own PREREGs. Replacing them blind would throw away the
+  forward evidence they carry. Each engine logs its price beside them; a pooled challenger PREREG judges it; serving changes only on a verdict (Earl's).
+- **These are 3-hour slices of multi-wave work.** Each block states what "done for this slice" is, so the next wave continues the build rather
+  than redoing it.
+- **What's not here:**
+  - Switch-ons: NFL in-play, combos, multigame. Those are the window's, one per green evening.
+  - NHL routing v2: Earl's call after Look 3.
+  - The demo-pricing flip: Earl's call after Look 3.
 
-**Pushback.** The proof and execution numbers this week come from the window's reads and Look 3, not from these blocks. The blocks are the build
-and landing work that those reads unblock.
+**Shape (strategic audit 12-15 ~19:45 PT, applied):**
+- **One frozen draw spec, `GameDraws`, in COMMON_RULES_W160.** Every engine block emits it; nothing gets re-plumbed later.
+- **One challenger runner, one ledger, one switch (160.1).**
+- **The router itself sees engine prices,** through a dual-p routing record. Without that, logging engine prices beside serving prices is only a
+  model-vs-market comparison, which is never the verdict (DOCTRINE §1).
+- **A fast lane:** families with no serving price take the engine as their first price.
+- The audit also caught a window miss: NBA already had a GameDraws type (sgp_price.py), which the spec now generalizes (W108).
 
-**Surface:** no switch-on or install from a block (rule 5). **Dependencies:** 159.4 reads #786's branch (159.1 lands it; reading needs no merge).
-**Gate:** wave_preflight_check CLEAN except three explained findings: the Muse draft (committed with this wave), GG-2078 (on #786),
-and e1_restated_read (lands with #787). **Strategic audit** (12-15 ~14:10 PT): SEND WITH CHANGES, all 6 applied (159.2 protects
-H-POOLED-1; the demo-pricing ruling is listed; 159.4 swapped to NFL; Muse paste dates and counts fixed). **Common rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W159.md`.
+**Surface:** 160.1 adds one runner, status off. **Dependencies:** none at build time. 160.2-160.5 import the frozen spec; 160.1's golden
+tests use the existing NBA / MLB draws.
+**Common rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W160.md` (the "challenger only" rule governs every block). **Gate:** wave_preflight_check: one explained finding (price.py matched inside combo_price.py). **Strategic audit:** SEND WITH CHANGES, all 6 applied.
 
-### W159.1 — LAND THE FOUR OPEN PRs (#787, #790, #785, #786), THEN #790's READBACK LINES
+### W160.1 — THE SHARED BOARD: GameDraws CONTRACT, LEG PARSER, ONE CHALLENGER RUNNER, AND THE ROUTER SEEING ENGINE PRICES
 
 ```
-W159.1 - PLUMBING (four built deliverables are not on main) - MODEL: Sonnet
-PURPOSE: #787 (E1 restated), #790 (memory round 4: silent_arms, demo_fill_forward_report, calibration_engine), #785 (power ledger) and #786
-(NFL multigame, pooled PREREG stays DRAFT) are built and unmerged since 12-09 / 12-10. Land them, so the window can run e1_restated_read
-tonight and #790 deploys before the next evening.
+W160.1 - DEPTH D4 / D6 (foundational; cross-sport) - MODEL: Sonnet
+PURPOSE: today each sport prices legs its own way: NBA has sgp_price.price_combo and combo_price.price_kalshi_combo, NFL combo_price.price_combo, MLB
+joint_board.joint_leg. And the router never sees an engine price (decision_trees/router.py route() l.224 takes one Situation.model_p, from the
+serving model). Build the one shared board that every engine feeds, and let the tree route on engine prices as well as serving prices.
 
-READ FIRST: COMMON_RULES_W159.md, each PR's description and handoff, WINDOW_ERROR_LOG W103 (keep-both only on markdown logs) and W106 (run the full suite before a push touching scripts/ or src/).
-1. Order: #787, #790, #785, #786. Per PR: mark ready if draft (REST: POST /repos/{o}/{r}/pulls/{n}/ccr/ready_for_review). Merge main INTO its branch
-   (never rebase or force-push), and resolve conflicts by reading both sides. Run its tests plus tests/test_no_param_ledger_reads.py, push, wait
-   for CI, squash-merge on green.
-2. A red CI that is the PR's own and small: fix it. Otherwise write exactly what blocks it.
-3. #790: list, per changed job, the mem_sample_read line the window must see after deploy (peak before / after), in its PR and in the handoff.
-4. Handoff (10 min): merged SHAs, fixes made, #790's readback lines, and "not verified".
+READ FIRST: COMMON_RULES_W160.md (the frozen GameDraws spec and the challenger rule), nba_engine/sgp_price.py (GameDraws l.41, build_leg, price_combo),
+nba_engine/combo_price.py, nfl_engine/combo_price.py, mlb_engine/joint_board.py, mlb_engine/sim.py, decision_trees/router.py (Situation, route l.224),
+c5_execution/market_type_registry.py (registered families and ticker forms).
+1. new board_draws/contract.py: GameDraws exactly as the spec, generalizing sgp_price.GameDraws (re-export or subclass; never a parallel type).
+2. new board_draws/legs.py: Kalshi ticker -> Leg for every REGISTERED family plus combo / multigame leg forms; fixtures from real tickers (no outcomes).
+   Also, once, the Kalshi series survey for all four sports (public API, counts per series open now) as a list for the registry; no edit.
+3. new board_draws/price.py: single-leg and joint price from GameDraws. Golden tests: equals sgp_price.price_combo and joint_board.joint_leg to 1e-9
+   on fixed seeds. List every existing pricer for deprecation in the handoff; replace nothing this slice.
+4. Adapters for NBA (sgp_price / joint draws) and MLB (sim.py draws) only; NFL's comes from 160.5, NHL's from 160.4.
+5. The dual-p routing record: for one shadow row, route() is called twice (serving p and engine p) and both arms / leaves are recorded. route() is
+   unchanged; tests prove identical output for the serving call.
+6. The ONE challenger runner + ledger schema (default-OFF switch, one memory line on fixtures), reading any GameDraws a sport emits. Switch nothing on.
+7. Handoff (10 min): the contract, families parsed, golden results, the deprecation list, the series survey, and "not verified".
 END OF BLOCK
 ```
 
-### W159.2 — QUANT ROUTING: WHAT SHOULD NHL ROUTE TO? (DRAFT; any router change waits for Look 3's verdict)
+### W160.2 — NBA: EMIT ONE GameDraws PER GAME FOR THE WHOLE BOARD (team means + the joint player layer)
 
 ```
-W159.2 - QUANT / PROOF (DOCTRINE §1: "does not beat the market" is a routing result) - MODEL: Sonnet
-PURPOSE: POOLED|NHL routed -0.0265 [-0.0446, -0.0090] (recorded 12-05 08:50Z): the NHL routed map loses after costs going forward, and 16 live
-leaf assignments contradict the recorded looks (SESSION_HANDOFF_20261210_W157_1.md). Draft what NHL should route to, leaf by leaf, from
-recorded looks and committed backward tables only. A router change alters H-EXEC-4's order stream, so this stays a DRAFT, approved after Look 3.
+W160.2 - DEPTH D4 / D6, BREADTH B4 - MODEL: Sonnet
+PURPOSE: NBA prices game lines with EXP-038, reb / ast / threes with engine_v2 + props.py (W110.4: wrong same-player covariance), points with a separate
+model, and combos with joint.py. Emit ONE GameDraws per game from which every NBA family prices: engine team means plus the joint.py player layer.
+That carries the built depth into it: use engine_v4 / engine_v4_pam means, or state exactly why v3.
 
-READ FIRST: COMMON_RULES_W159.md (rule 3: recorded looks and committed tables only; compute nothing new from forward rows),
-12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json, HYPOTHESIS_DOCTRINE II.8.1, the v1 LEAF_MAP and its PREREG, src/prediction_market_bot/decision_trees/,
-deploy/*.env and the box's PM_LEAF_MAP_VERSION (W157.1 left it unverified: read deploy/ and say what the box runs).
-1. Per NHL leaf: the recorded verdict, the live arm, the proposed arm (ride / no bet / another arm), and the reason (the look or table cited),
-   with power beside each (B-198). Default to no bet where nothing supports an arm, EXCEPT: every leaf in H-POOLED-1's population (MODEL_FADE on NHL
-   puck line, frozen, rows from 12-14) keeps its arm unless Earl rules otherwise. For each proposed change, state its effect on H-POOLED-1's and
-   H-EXEC-4's sample counts (check first whether H-POOLED-1's positions come from the router's orders).
-2. 12_EXPLORATORY/nhl_routing_v2/NHL_ROUTING_V2_DRAFT.md + a draft map file. Not wired, not switched; the router is untouched.
-3. The change in the NHL order stream per arm, from logged decision rows (counts only).
-4. Handoff (10 min): the draft, the counts, and "not verified".
+READ FIRST: COMMON_RULES_W160.md (the GameDraws spec), nba_engine/joint.py, sgp_price.py, engine_v3.py, engine_v4.py, engine_v4_pam.py, live_v3.py,
+props.py, pregame_shadow/nba_engine_props_forecaster.py, nba_player_points_model.py, pregame_shadow/nba_model.py (EXP-038: read-only), W110.4's result.
+1. new nba_engine/board_draws_v1.py: per game, GameDraws (team scores + every player stat the registered families need, same index), point-in-time
+   inputs stamped in inputs_stamp, cached per game per as_of.
+2. Tests: same-player covariance matches W110.4's corrected structure; team means match the chosen engine; known-answer prices.
+3. PREREG_DRAFT_NBA_BOARD_1.md: router(engine p) vs router(serving p), pooled across families, net per arm, decision date this season.
+4. Memory and runtime per slate on fixtures. No runner (160.1 owns it). Handoff (10 min): families covered, the v3 / v4 / v4_pam choice and why,
+   memory, the PREREG draft, and "not verified".
 END OF BLOCK
 ```
 
-### W159.3 — DEPTH / RUNNING: MUSE FILES THAT REACH THE BOT, EACH WITH A CALLER
+### W160.3 — MLB: THE PLATE-APPEARANCE ENGINE EMITS GameDraws, WITH PARK FACTORS AND FOUR MORE PROPS (opening-day slice)
 
 ```
-W159.3 - DEPTH (D1 qualitative class) / RUNNING (R1) - MODEL: Sonnet
-PURPOSE: Muse now runs on about 18 credit-limited runs a week (04_EXECUTION/MUSE_MONDAY_2026-12-15_DRAFT.md): NHL goalies daily, NFL inactives on
-game days, NBA + NHL refs every other day. Only NHL goalies reach the bot today (archive_intake/snapshots.py, PM_MUSE_SNAPSHOT_VENDOR, W153.5). Make
-the other three reach the bot and get read, or say plainly that Muse should stop spending credit on them.
+W160.3 - DEPTH D4 / D6, BREADTH B4 - MODEL: Sonnet
+PURPOSE: MLB's engine is the closest to the vision (mlb_engine/sim.py prices moneyline, run line, total, team totals and batter hits from the same
+draws), but it is unwired and lacks park factors. This slice: park factors, strikeouts / total bases / HR / RBI from the same draws, and GameDraws
+output. Bullpen fatigue and wiring are a later slice: MLB is idle until spring.
 
-READ FIRST: COMMON_RULES_W159.md (rules 5, 10: the archive is read-only through the contents API at a pinned SHA), src/prediction_market_bot/archive_intake/snapshots.py,
-02_ARCHITECTURE_DESIGN/MUSE_CONSUMERS.toml, GG-2070, GG-2071, 12_EXPLORATORY/muse_snapshot_intake/, filters/nba_depth.py, filters/nhl_depth.py, the NFL engine's availability inputs.
-1. For NBA refs, NHL refs and NFL inactives: is there a seat (SEATS/<sport>.toml) and a function that would read the value on a shadow row? Name it
-   (file:line), or write "no caller", with what it would take.
-2. Where a caller exists: extend snapshots.py's vendoring to that family behind the same switch (default OFF for the new families), with a
-   reader that returns the point-in-time value for a game, fixture tests, and its memory cost.
-3. Where none exists: one line per family for the window's next Muse message ("stop" or "keep because …"). Build no orphan reader.
-4. Switch nothing on (rule 5). Handoff (10 min): per family caller / built / stop, memory, and "not verified".
+READ FIRST: COMMON_RULES_W160.md (GameDraws spec), mlb_engine/ (sim.py, pa_model.py, joint_board.py, forecaster.py, lineup_aware.py, pit.py), SEATS/mlb.toml,
+pregame_shadow/mlb_model.py (serving: read-only), the 2026 MLB archive (postseason only: count first, rule 3).
+1. pa_model.py: park factors, point-in-time, from free data, with known-answer tests.
+2. sim.py: per-batter strikeouts, total bases, HR and RBI tracked on the same draw index as hits.
+3. new mlb_engine/board_draws_v1.py: GameDraws per game (scores, periods if cheap, players), inputs stamped.
+4. PREREG_DRAFT_MLB_BOARD_1.md (router(engine p) vs router(serving p), pooled, decision dates in the 2027 season). Handoff (10 min): families covered,
+   park factors' effect on known answers, memory, and "not verified".
 END OF BLOCK
 ```
 
-### W159.4 — BREADTH / POT OF GOLD: NFL COMBO + NFL MULTIGAME READY TO SWITCH ON BEFORE 01-10
+### W160.4 — NHL: THE GOALS ENGINE EMITS GameDraws (ML / PUCK LINE / TOTAL), AND NHL's FAST-LANE FAMILIES
 
 ```
-W159.4 - BREADTH (B4; DOCTRINE §6: the pot of gold is an arm of the same tree) - MODEL: Sonnet
-PURPOSE: two NFL pot-of-gold pricers are built and OFF: the NFL same-game combo shadow (nfl_combo_shadow.py, waiting on `nfl_combo_shadow_install`) and NFL
-multigame (#786, pooled PREREG DRAFT). The regular season has about four weeks left. Make both switch-on-ready: one pooled PREREG for
-the window to approve under delegation, measured memory, and readbacks. The window flips them one per green evening.
+W160.4 - DEPTH D4 / D6, BREADTH B4 (fast lane) - MODEL: Sonnet
+PURPOSE: NHL's engine (nhl_engine/goals.py, model.py: xG cross, goalie GSAx, rest) is used by no cell or runner; it is only imported by filter_supply and
+coverage. Every NHL cell is priced by the frozen Poisson GLM (EXP-036). Make it emit one GameDraws per game. Then name which unpriced NHL families it
+can price first, through the fast lane (no serving price to challenge).
 
-READ FIRST: COMMON_RULES_W159.md (rules 4, 5), PR #786's branch (pricer + pooled PREREG draft; 159.1 lands it, so read it there),
-12_EXPLORATORY/pot_of_gold/MULTIGAME_PREREG.md (NBA, leaf-level n: the B-198(a) conflict), nfl_combo_shadow.py and its PREREG, the install task in scripts/box_tasks.py,
-DECISION_LOG "Wave 156 window decisions" (switch-on order).
-1. One pooled PREREG DRAFT covering NFL combo, NFL multigame and the NBA multigame amendment: unit, pooled looks, detectable effect, decision
-   date, and the modal outcome stated first. A new file beside the drafts; no existing frozen PREREG is edited. The window approves by name.
-2. Memory cost per runner on fixtures. A readback per runner: the task, and the row count it must show after one NFL game day.
-3. The exact switch-on lines (env key / install task) as a prepared diff, never applied; the guard tests that must stay green (W97).
-4. Switch nothing on. Handoff (10 min): the PREREG draft, costs, readbacks, the diff, and "not verified".
+READ FIRST: COMMON_RULES_W160.md (GameDraws spec, fast lane), nhl_engine/goals.py, model.py, model_pit.py, inputs.py, decision_tree.py,
+c3_forecasting/nhl_pregame.py (EXP-036: read-only), archive_intake/snapshots.py (vendored goalies), SEATS/nhl.toml, 160.1's series survey if it is on main.
+1. new nhl_engine/board_draws_v1.py: per game, regulation and overtime goals as the markets settle them, and periods, from model.py's intensities.
+   The starting goalie from the vendored snapshot where present (flagged absent otherwise), point-in-time, in inputs_stamp.
+2. Known-answer tests; the moneyline / puck line / total prices from the draws vs EXP-036's on fixtures (both shown; no verdict).
+3. PREREG_DRAFT_NHL_BOARD_1.md: (a) router(engine p) vs router(serving p) for the existing cells; (b) a fast-lane shadow PREREG for team totals and
+   periods if Kalshi lists them (160.1's survey, or the public API counted here once).
+4. Memory per slate. No runner. Handoff (10 min): families covered, the fast-lane list, memory, and "not verified".
 END OF BLOCK
 ```
 
-### W159.5 — BREADTH: NFL IN-PLAY SWITCH-ON READINESS (T5 / ARITH on API-Sports; the season ends 01-10)
+### W160.5 — NFL: A PLAYER LAYER ON THE BOARD_V3 DRAWS, EMITTED AS GameDraws (props and combos from one simulation)
 
 ```
-W159.5 - BREADTH (B1H: the 8 T4NFL cells silent since 12-04; switch-on items 1-2) - MODEL: Sonnet
-PURPOSE: #784 (merged 12-09) wired API-Sports as the NFL in-play source (PM_NFL_INPLAY_ARITH_SOURCE, PM_NFL_INPLAY_TIMER; c1_signal_ingestion/nfl_apisports.py;
-scripts/nfl_t5_dryrun.py). The window switches them on, NFL first, on the first green evening. Make that flip a one-line change, with a
-readback that proves rows within one game day.
+W160.5 - DEPTH D4 / D6, BREADTH B4 (fast lane for NFL props) - MODEL: Sonnet
+PURPOSE: NFL board_v3 (drive-by-drive) gives joint team scores but no players. Player legs still come from the older board_v2 draws (player_layer.py).
+Put the player layer on the v3 draws and emit GameDraws, so NFL props and same-game combos price from one simulation. QB availability is the next slice:
+the season ends 01-10, so its forward value is next season.
 
-READ FIRST: COMMON_RULES_W159.md (rule 5), SESSION_HANDOFF for W156.3 (PR #784), EXP-NFLINPLAY-002 / 003 PREREGs, nfl_apisports.py, scripts/nfl_t5_dryrun.py,
-deploy/demo_fill.env and the other deploy/*.env files, tests/ for every NFL in-play switch (W97 guard tests).
-1. Dry run: nfl_t5_dryrun.py (or its equivalent for ARITH) against Sunday 12-13 / Monday 12-14 games through API-Sports' free endpoints, within its
-   100 calls / day. The rows it would write, in the siblings' schema; the call count.
-2. The flip as a prepared diff (commented lines in the right deploy env file, never applied) and the guard tests that must stay green.
-3. The readback: an allowlisted read-only task (or an existing one, named) that prints T4NFL row counts per cell for the last game day.
-   The dry run prints schema and counts only: no score.
-4. Switch nothing on. Handoff (10 min): the dry-run rows and calls, the prepared diff, the readback task, and "not verified".
+READ FIRST: COMMON_RULES_W160.md (GameDraws spec, fast lane), nfl_engine/board_v3.py (simulate l.233), board_v2.py, player_layer.py, combo_price.py,
+v3_params.json, pregame_shadow/nfl_model.py (EXP-037: read-only), pregame_shadow/passyds_model.py, SEATS/nfl.toml, 160.1's series survey if it is on main.
+1. Player layer on v3: per-drive play allocation (pass / rush / target shares from nflverse, point-in-time), giving same-index player stat arrays on v3's draws.
+   Known-answer tests against board_v2's layer on fixtures.
+2. The NFL adapter: v3 draws + players -> GameDraws (inputs stamped).
+3. PREREG_DRAFT_NFL_BOARD_1.md: router(engine p) vs router(serving p) for the existing NFL cells (decision date before or at the playoffs), plus a
+   fast-lane shadow PREREG for the NFL prop families Kalshi lists.
+4. Memory per slate. No runner. Handoff (10 min): the player layer, families covered, the fast-lane list, memory, and "not verified".
 END OF BLOCK
 ```
 
