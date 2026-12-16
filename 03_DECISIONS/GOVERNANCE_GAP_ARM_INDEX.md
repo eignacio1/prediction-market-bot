@@ -257,4 +257,4 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2071 — OPEN · MEDIUM _(auto)_: Muse NHL snapshots never reach the box: `exp_output/NHL_MUSE` is empty since 2026-11-26 (found by W153.5)
 - GG-2072 — OPEN · LOW _(auto)_: Muse daily snapshot files nothing reads: NHL `refs-*`, NBA `lineups-*` and `refs-*`; the xG family's real loca
 - GG-2078 — OPEN · MEDIUM _(auto)_: The NHL precomputed-filters file is stamped with the bytes of three code files, so a deploy of any of them sen
-- GG-2079 — OPEN · LOW _(auto)_: NHL-only multigame combos have no pricer: 3,950 open, none priceable end to end (found by W156.4's count)
+- GG-2081 — OPEN · LOW _(auto)_: NHL-only multigame combos have no pricer: 3,950 open, none priceable end to end (found by W156.4's count)

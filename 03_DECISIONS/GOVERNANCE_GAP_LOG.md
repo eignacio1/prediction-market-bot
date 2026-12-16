@@ -3048,7 +3048,7 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** `TO RUN` (window): `activation_read` (W155.5; streams the NHL cron log) for `NHL_PRECOMPUTE_FALLBACK` lines and their reasons since 04:23Z on 12-09; then `mem_sample_read` after the next evening. If the reason is `stamp_mismatch` or `file_missing`, the window deploys edits to the three files before 13:29Z or runs the refresh after the deploy; a code change (stamp by a version constant, not file bytes) belongs to whoever owns `filter_supply.py`, not W157.4. W157.4 changed nothing in the NHL runner.
 **Measure:** PLUMBING (memory gate GG-2060: evening hourly minimum >= 280 MB).
 
-### GG-2079 — NHL-only multigame combos have no pricer: 3,950 open, none priceable end to end (found by W156.4's count)
+### GG-2081 — NHL-only multigame combos have no pricer: 3,950 open, none priceable end to end (found by W156.4's count)
 **Status:** OPEN · **Severity:** LOW
 **Opened:** 2026-12-09 · W156.4 · **Pillar:** BREADTH (B4)
 **What:** Count of 2026-12-09 22:23Z (floor, 100,000 combos seen of a longer list): 3,950 open NHL-only combos span 2+ games (median 6 legs), 37 show an ask. The NHL engine has a goal simulator and `price_board` but no leg parser, no per-game draws exposed to a combo pricer, and 68% of the legs are player props (goals 41%, points 19%, assists 6%, first goal 1%) it does not price. Team-level legs (moneyline / total / spread) are at most 32% of legs; the share of combos with EVERY leg team-level is unmeasured. W156.4 built NFL only. This is a build-size judgment, not the block's rule-4 cut (NFL's draws ARE exposed); the PREREG draft names NHL a declared, inactive third stratum.
