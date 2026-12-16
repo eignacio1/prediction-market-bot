@@ -3,7 +3,7 @@
 
 Runners measured (each in its own child process, so ru_maxrss is that runner's own peak):
   same_game   scripts/nfl_combo_shadow.py              (EXP-NFLCOMBO-001/-003, flag PM_NFL_COMBO_SHADOW)
-  multigame   scripts/nfl_multigame_combo_shadow.py    (PR #786, EXP-NFLMULTI-001, flag PM_NFL_MULTIGAME_COMBO)
+  multigame   scripts/nfl_multigame_combo_shadow.py    (PR #786, EXP-NFLMULTI-001, flag on its cron line)
   nba_multigame_projection   scripts/nba_combo_shadow.py multigame_project (EXP-NBAMULTI-001, key PM_MULTIGAME_COMBO): ONLY the compact copies the
               flag makes the live hourly run retain while paging. The NBA game draws need the box's NBA store, so the draws and row-build cost
               are NOT measured here.
@@ -142,8 +142,8 @@ def child(runner: str, n: int, root: Path, seed: int) -> None:
     urllib.request.urlopen = fake_urlopen
     sys.path.insert(0, str(root / "scripts"))
     sys.path.insert(0, str(root / "src"))
-    os.environ["PM_NFL_COMBO_SHADOW" if runner == "same_game" else "PM_NFL_MULTIGAME_COMBO"] = "on"
     mod = __import__("nfl_combo_shadow" if runner == "same_game" else "nfl_multigame_combo_shadow")
+    mod.enabled = lambda: True      # the harness forces the writer's own enabled() check; it neither sets nor reads an env switch
     out = root / "out_run"
     t0 = time.time()
     buf = io.StringIO()
