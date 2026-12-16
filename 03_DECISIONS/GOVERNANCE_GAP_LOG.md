@@ -3032,6 +3032,13 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** the window rules the cut per sport; `scripts/pooled_1_sd_read.py` carries two policies (as written / strict) and a new read with the cut as a parameter produces the admissible H-POOLED-2 table. Until then the H-POOLED-2 table is provisional.
 **Measure:** PROOF P3 (backward tables from admissible rows). Class W for the gap burner.
 
+### GG-2079 — A NO_BET leaf in the map can still be re-armed by a kept filter split, so "NO_BET" alone does not stop orders (found by W159.2)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-16 · W159.2 · **Pillar:** EXECUTION (D6: the arm the tree chose is the arm that orders)
+**What:** `router.py` `_route_leaf` applies a kept filter split when `split["arm"] and not d.thin and d.known and split["arm"] != d.arm`, and `LeafMap.decide(..., arm_override=)` takes `arm = arm_override or rec["arm"]` before it checks for NO_BET. A known, non-thin leaf whose map arm is NO_BET is therefore re-armed whenever a kept split fires on the row. 20 NHL splits are kept (`filter_splits.json`: KXNHLGAME 10, KXNHLTOTAL 2, KXNHLSPREAD 8), and NHL filters come from the event store (on the box since 11-18). The NHL routing v2 draft (12_EXPLORATORY/nhl_routing_v2) moves 20 leaves to NO_BET; its order-stream reduction is an upper bound until this is counted. Not verified: whether any NHL order is split-armed on a NO_BET leaf today (no per-leaf count is committed; the 12-08 arm_funnel_read is by family and arm).
+**Fix:** TO RUN (window, one at a time, outside 16Z-04Z): box task `nhl_order_stream_by_leaf` (counts only; marks `split_arm` orders on leaves whose v1 arm is NO_BET). If the count is above 0, Earl rules whether a NO_BET map arm holds against splits; if yes, a router change with its own PR and tests (a split may apply only where the map arm is not NO_BET), applied to every sport, so the same count is needed for NBA and NFL first. No router change is made here. Class W for the gap burner.
+**Measure:** D6 / E1 (orders placed only on leaves whose map arm is an arm).
+
 ### GG-2078 — The NHL precomputed-filters file is stamped with the bytes of three code files, so a deploy of any of them sends every NHL run to the pandas path until the next 13:29Z refresh; the box's 165 MB at 14:03Z on 12-09 is not explained (found by W157.4)
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-10 · W157.4 · **Pillar:** PLUMBING
