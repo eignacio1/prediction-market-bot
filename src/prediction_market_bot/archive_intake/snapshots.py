@@ -4,7 +4,8 @@ Muse (eignacio1/sports-intel-archive) writes ``L3-snapshots/<sport>/<kind>-YYYY-
 token and does not clone, so a file reaches the bot only by being vendored into the repo at a pinned archive SHA
 (``scripts/muse_snapshot_vendor.py``, read-only to the archive) and deployed with the code.
 
-BUILT OFF. ``PM_MUSE_SNAPSHOT_VENDOR`` is unset by default; with it unset ``vendored_dir`` returns None and nothing reads the vendored
+BUILT OFF. ``PM_MUSE_SNAPSHOT_VENDOR`` is unset by default (W159.3: a family added after W153.5 additionally needs its own
+``sport:kind`` in ``PM_MUSE_SNAPSHOT_FAMILIES``, so turning the master key on for NHL never turns NBA on); with it unset ``vendored_dir`` returns None and nothing reads the vendored
 files. The NHL reader (``filters/nhl_depth.muse_dir``) takes ``NHL_MUSE_DIR``: pointing it at ``vendored_dir("nhl")`` is the
 switch-on step, and Earl approves it by name. A pin bump is a PREREG amendment (H-DEPTH-NHL-1 pins ``ab9951c``), also his.
 """
@@ -21,6 +22,8 @@ from typing import Optional
 
 ARCHIVE_REPO = "eignacio1/sports-intel-archive"
 KEY = "PM_MUSE_SNAPSHOT_VENDOR"
+FAMILIES_KEY = "PM_MUSE_SNAPSHOT_FAMILIES"  # W159.3: comma list "sport:kind" (e.g. "nba:refs") that opts a NEW family in; unset = none
+DEFAULT_ON = frozenset({("nhl", "goalies"), ("nhl", "refs")})  # what KEY=on has meant since W153.5; every later family is OFF until named
 ROOT = Path(__file__).resolve().parents[3]
 VENDOR_ROOT = ROOT / "qualitative_data" / "archive_vendor" / "snapshots"
 MANIFEST = "MANIFEST.json"
@@ -43,11 +46,14 @@ class Family:
 FAMILIES = {
     ("nhl", "goalies"): Family("nhl", "goalies", ("08:00", "10:00", "14:00"), "decision_trees/filters/nhl_depth.py (depth_for_row, reads NHL_MUSE_DIR)",
                                "confirmed / expected starter; shadow tag only (nhl_v2 arm, split_applied False)"),
-    ("nhl", "refs"): Family("nhl", "refs", ("07:00", "10:00"), None, "officials; nhl_depth officials leaf stays 'unknown' (no reader)"),
+    ("nhl", "refs"): Family("nhl", "refs", ("07:00", "10:00"), None, "officials; NO run-time reader possible (W159.3): the crew prior is built from this season's SETTLED games and scored offline; "
+                            "the free NHL API (right-rail gameInfo.referees) names the crew of a finished game, so Muse's pre-game file adds nothing a run-time read can use"),
     ("nhl", "closes"): Family("nhl", "closes", ("09:00",), None, "PRIOR day's scores + closing moneylines, written the next morning: a record, never a pre-game input"),
-    ("nba", "refs"): Family("nba", "refs", ("07:00", "10:00"), None, "crew; nba_depth S5 ref_crew@total is logged-only and filter_supply never passes a crew (unknown)"),
+    ("nba", "refs"): Family("nba", "refs", ("07:00", "10:00"), "archive_intake/nba_refs.py (crew_for_row / depth_inputs_for_row; caller: filter_supply._default_depth_inputs, NOT yet wired)",
+                            "crew; nba_depth S5 ref_crew@total is logged-only; built OFF (W159.3), needs family opt-in nba:refs AND the one-line wire in _default_depth_inputs"),
     ("nba", "lineups"): Family("nba", "lineups", ("16:00", "18:45"), None, "confirmed lineups; nba_depth S3 is logged-only and filter_supply never passes a snapshot (unknown)"),
-    ("nfl", "inactives"): Family("nfl", "inactives", ("game days",), None, "inactives; the box has its own injury snapshots (nfl_injury_snapshot cron)"),
+    ("nfl", "inactives"): Family("nfl", "inactives", ("game days",), None, "inactives; NO reader built (W159.3): at one run a day only 6 of 27 past games had inactives before kickoff; "
+                                 "the box has its own injury snapshots (nfl_injury_snapshot cron) feeding passyds_model's QB gate"),
 }
 
 
@@ -55,9 +61,21 @@ def enabled() -> bool:
     return os.environ.get(KEY, "").strip().lower() in ("on", "1", "true", "yes")
 
 
-def vendored_dir(sport: str, root: Optional[Path] = None) -> Optional[Path]:
-    """The vendored snapshot directory for a sport, or None while the key is off, the directory is absent, or its manifest does not verify."""
+def family_enabled(sport: str, kind: str) -> bool:
+    """Master key on AND (the family is one W153.5 already meant by KEY=on, or ``sport:kind`` is named in PM_MUSE_SNAPSHOT_FAMILIES)."""
     if not enabled():
+        return False
+    if (sport, kind) in DEFAULT_ON:
+        return True
+    asked = {x.strip().lower() for x in os.environ.get(FAMILIES_KEY, "").split(",") if x.strip()}
+    return f"{sport}:{kind}" in asked
+
+
+def vendored_dir(sport: str, root: Optional[Path] = None, kind: Optional[str] = None) -> Optional[Path]:
+    """The vendored snapshot directory for a sport, or None while the key is off, the family is not opted in, the directory is absent, or
+    its manifest does not verify. ``kind=None`` asks "any family of this sport is on" (NHL: yes whenever the master key is)."""
+    on = family_enabled(sport, kind) if kind else any(family_enabled(s, k) for (s, k) in FAMILIES if s == sport)
+    if not on:
         return None
     d = Path(root or VENDOR_ROOT) / sport
     return d if d.is_dir() and not verify(d) else None

@@ -44,3 +44,4 @@
 - Strategic audit 12-15 ~14:10 PT: SEND WITH CHANGES, applied: exact dates, counts summing to 18, refs as a one-week trial, NO SLATE counts as a run, replacement-source ask, unchecked items listed.
 - **The bot side changes too (Wave 159.3):** extend the vendoring that reaches the box to the refs and inactives files, but only where a named caller reads them. If a family keeps having no consumer by next Monday, drop it from Muse's plan.
 - **Ask Earl:** if he can see Muse's credit % on his side, a single number each Monday replaces guessing.
+- **Next Monday's message (agreed with Earl 12-15 17:18 PT):** if this week's 18 fit inside the credit, switch Muse from one-off runs to recurring jobs with a hard weekly counter: each job reads its run_n and skips once the week reaches the plan, so the schedule repeats without a weekly re-arm and still cannot overrun the credit.
