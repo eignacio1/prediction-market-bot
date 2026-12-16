@@ -1728,3 +1728,4 @@
 | 2026-12-16T01:20:30Z | TBD | W159.2 QUANT/PROOF: NHL routing v2 DRAFT, leaf by leaf (recorded looks + committed backward tables only). PURPOSE: P2/D6 - an NHL route that stops the POOLED|NHL -0.0265 loss, as a draft Earl approves after Look 3 |
 | 2026-12-16T01:18:06Z | W159.3 | MERGED: NO — branch `session/20261216T005531Z-w159-3-muse-families` awaiting merge — W159.3: NBA refs get a built-OFF point-in-time reader with a named caller; NHL refs and NFL inactives get a stop (no run-time caller can use them); per-family Muse switch. (commit `PR draft (see Resume)`) |
 | 2026-12-16T01:20:48Z | W159.3 | CLOSED — merge confirmed, HEAD (1d25968) is ancestor of origin/main — NBA refs reader built OFF (PR 791 merged); NHL refs and NFL inactives: stop recommended |
+| 2026-12-16T01:54:31Z | W159.1 | CLOSED — W159.1: #787 and #790 merged; #785 and #786 green-pending with main merged in; #786 gap renumbered GG-2078 to GG-2079 (commit `e44c3f3`) |

@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-16T01:15:00Z (W159.3 — W159.3: NBA refs get a built-OFF point-in-time reader with a named caller; NHL refs and NFL inactives get a stop (no run-time caller can use them); per-family Muse switch.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0115Z_W159_3.md` for full session detail.
+**Last reviewed:** 2026-12-16T01:55:00Z (W159.1 — W159.1: #787 and #790 merged; #785 and #786 green-pending with main merged in; #786 gap renumbered GG-2078 to GG-2079) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0155Z_W159_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
