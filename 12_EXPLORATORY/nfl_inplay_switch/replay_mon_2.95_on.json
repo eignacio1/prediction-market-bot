@@ -1,0 +1,36 @@
+{
+ "arith_rows_by_cell": {
+  "nfl_game_total_T4NFL-ARITH": 608,
+  "nfl_moneyline_T4NFL-ARITH": 64,
+  "nfl_spread_T4NFL-ARITH": 800,
+  "nfl_team_total_T4NFL-ARITH": 768
+ },
+ "arith_rows_by_quarter": {
+  "Q1": 560,
+  "Q2": 490,
+  "Q3": 700,
+  "Q4": 490
+ },
+ "arith_rows_total": 2240,
+ "calls_by_utc_day": {
+  "2026-12-15": 43
+ },
+ "calls_total": 43,
+ "hard_cap": 90,
+ "max_rows_in_one_pass": 140,
+ "peak_rss_mb": 52.6,
+ "platform": "darwin",
+ "polled_recency": {
+  "IDLE": 11,
+  "OK": 32
+ },
+ "soft_cap": 80,
+ "t5_rows_by_cell": {
+  "nfl_game_total_T5": 133,
+  "nfl_moneyline_T5": 14,
+  "nfl_spread_T5": 175,
+  "nfl_team_total_T5": 168
+ },
+ "t5_rows_total": 490,
+ "ticks": 421
+}
