@@ -1,0 +1,27 @@
+{
+ "arith_rows_by_cell": {},
+ "arith_rows_by_quarter": {},
+ "arith_rows_total": 0,
+ "calls_by_utc_day": {
+  "2026-12-13": 29,
+  "2026-12-14": 27
+ },
+ "calls_total": 56,
+ "hard_cap": 90,
+ "max_rows_in_one_pass": 630,
+ "peak_rss_mb": 59.8,
+ "platform": "darwin",
+ "polled_recency": {
+  "IDLE": 31,
+  "OK": 25
+ },
+ "soft_cap": 80,
+ "t5_rows_by_cell": {
+  "nfl_game_total_T5": 1748,
+  "nfl_moneyline_T5": 184,
+  "nfl_spread_T5": 2300,
+  "nfl_team_total_T5": 2208
+ },
+ "t5_rows_total": 6440,
+ "ticks": 421
+}
