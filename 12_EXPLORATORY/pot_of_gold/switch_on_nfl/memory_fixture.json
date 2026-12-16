@@ -1,0 +1,199 @@
+{
+ "fixture": {
+  "now": "2026-12-20T17:20:00+00:00",
+  "games": 13,
+  "page": 250,
+  "seed": 7,
+  "platform": "darwin",
+  "python": "3.9.6",
+  "import_only_rss_mb": 78.8,
+  "player_layer": "NOT loaded (--no-players): its footprint is not measured here"
+ },
+ "results": [
+  {
+   "runner": "same_game",
+   "combos_streamed": 100000,
+   "pages": 400,
+   "rc": 0,
+   "seconds": 213.2,
+   "rows_written": 197,
+   "ledger_bytes": 374228,
+   "run_line": {
+    "event": "NFL_COMBO_SHADOW_RUN",
+    "ts": "2026-12-20T17:20:00+00:00",
+    "kalshi_combos_seen": 100000,
+    "pages": 400,
+    "truncated": false,
+    "same_game_kept": 197,
+    "games_boarded": 12,
+    "games_with_lines": 12,
+    "line_sources": {
+     "kalshi_ladder": 12
+    },
+    "bands": {
+     "None": 61,
+     "T3": 136
+    },
+    "py_peak_mb": 7.7,
+    "rss_peak_mb": 100.6,
+    "combos": 197,
+    "priced": 35,
+    "partially_priced": 132,
+    "unpriced_leg_reasons": {
+     "unknown_series": 350,
+     "receiving_yards_prop_not_drawn": 178,
+     "passing_yards_prop_not_drawn": 149,
+     "no_board": 157
+    },
+    "arms": {
+     "no_bet": 195,
+     "ride": 2
+    }
+   }
+  },
+  {
+   "runner": "multigame",
+   "combos_streamed": 100000,
+   "pages": 400,
+   "rc": 0,
+   "seconds": 188.2,
+   "rows_written": 168,
+   "ledger_bytes": 249500,
+   "run_line": {
+    "event": "NFL_MULTIGAME_COMBO_RUN",
+    "ts": "2026-12-20T17:20:00+00:00",
+    "kalshi_combos_seen": 100000,
+    "pages": 400,
+    "truncated": false,
+    "kept": 222,
+    "priced": 29,
+    "unpriced": 139,
+    "arms": {
+     "no_bet": 168
+    },
+    "day_bytes": 249500,
+    "py_peak_mb": 7.6,
+    "rss_peak_mb": 100.9,
+    "seen": 222,
+    "not_member": 0,
+    "no_tip": 0,
+    "outside_window": 0,
+    "capped": 54,
+    "rows": 168,
+    "bytes": 249500
+   }
+  },
+  {
+   "runner": "same_game",
+   "combos_streamed": 400000,
+   "pages": 1600,
+   "rc": 0,
+   "seconds": 315.2,
+   "rows_written": 803,
+   "ledger_bytes": 1542669,
+   "run_line": {
+    "event": "NFL_COMBO_SHADOW_RUN",
+    "ts": "2026-12-20T17:20:00+00:00",
+    "kalshi_combos_seen": 400000,
+    "pages": 1600,
+    "truncated": false,
+    "same_game_kept": 803,
+    "games_boarded": 12,
+    "games_with_lines": 12,
+    "line_sources": {
+     "kalshi_ladder": 12
+    },
+    "bands": {
+     "None": 246,
+     "T3": 557
+    },
+    "py_peak_mb": 11.9,
+    "rss_peak_mb": 109.6,
+    "combos": 803,
+    "priced": 145,
+    "partially_priced": 561,
+    "unpriced_leg_reasons": {
+     "unknown_series": 1451,
+     "receiving_yards_prop_not_drawn": 708,
+     "passing_yards_prop_not_drawn": 735,
+     "no_board": 495
+    },
+    "arms": {
+     "no_bet": 795,
+     "ride": 6,
+     "pot_of_gold": 1,
+     "fade_yes": 1
+    }
+   }
+  },
+  {
+   "runner": "multigame",
+   "combos_streamed": 400000,
+   "pages": 1600,
+   "rc": 0,
+   "seconds": 388.0,
+   "rows_written": 173,
+   "ledger_bytes": 249404,
+   "run_line": {
+    "event": "NFL_MULTIGAME_COMBO_RUN",
+    "ts": "2026-12-20T17:20:00+00:00",
+    "kalshi_combos_seen": 400000,
+    "pages": 1600,
+    "truncated": false,
+    "kept": 887,
+    "priced": 17,
+    "unpriced": 156,
+    "arms": {
+     "no_bet": 169,
+     "ride": 3,
+     "pot_of_gold": 1
+    },
+    "day_bytes": 249404,
+    "py_peak_mb": 10.5,
+    "rss_peak_mb": 98.6,
+    "seen": 887,
+    "not_member": 0,
+    "no_tip": 0,
+    "outside_window": 0,
+    "capped": 714,
+    "rows": 173,
+    "bytes": 249404
+   }
+  },
+  {
+   "runner": "nba_multigame_projection",
+   "combos_streamed": 100000,
+   "pages": 400,
+   "rc": 0,
+   "seconds": 39.8,
+   "rows_written": 0,
+   "ledger_bytes": 0,
+   "run_line": {
+    "nba_multigame_members_seen": 29645,
+    "kept_compact": 3222,
+    "kept_json_bytes": 4215318,
+    "py_held_mb_after_paging": 13.8,
+    "py_peak_mb": 14.9,
+    "rss_peak_mb": 71.6
+   }
+  },
+  {
+   "runner": "nba_multigame_projection",
+   "combos_streamed": 400000,
+   "pages": 1600,
+   "rc": 0,
+   "seconds": 121.9,
+   "rows_written": 0,
+   "ledger_bytes": 0,
+   "run_line": {
+    "nba_multigame_members_seen": 117824,
+    "kept_compact": 12885,
+    "kept_json_bytes": 16582874,
+    "py_held_mb_after_paging": 54.2,
+    "py_peak_mb": 55.4,
+    "rss_peak_mb": 148.8
+   }
+  }
+ ],
+ "note": "the NBA projection rows were run by the child entry point after the parent loop (parent started before the third runner was added)"
+}
