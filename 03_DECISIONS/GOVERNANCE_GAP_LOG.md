@@ -3061,3 +3061,10 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** prepared, not applied: `12_EXPLORATORY/nfl_inplay_switch/patches/flip_1_capture.patch` makes `install` REPLACE the block when its content differs from the mirror (same GREEN-budget gate, backup first, no other line touched, idempotent), under a new task name `nfl_inplay_switch_install`. Class: the patch lands with the window's stage 1.
 **Close when:** stage 1 is applied, the task has run on the box, and `nfl_inplay_readback` shows exactly one line running `run_nfl_inplay_shadow.py` with the new token.
 **Measure:** PLUMBING (the flip cannot double-run).
+### GG-2081 — Two pot-of-gold writers have no memory or disk bound the window can read: the NBA combo run line carries no RSS, and the NFL same-game ledger has no per-day cap (found by W159.4)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-15 · W159.4 · **Pillar:** BREADTH (B4) / PLUMBING
+**What:** (1) `scripts/nba_combo_shadow.py` prints `{"event": "COMBO_SHADOW_RUN", rows, games, ts, multigame}` with no `rss_peak_mb`; with `PM_MULTIGAME_COMBO` on it also retains compact multigame combos while paging (fixture: ~14 MB at 100k combos seen, ~54 MB at 400k), so the flip's memory can be read only from `mem_sample.log`. (2) `scripts/nfl_combo_shadow.py` appends every sampled in-window combo on every two-hourly run with no byte cap (the multigame writers cap at 250 KB a run / 1 MB a day); fixture row ~1.9 KB, so a game day is an estimated 2-4 MB, ~40 MB to 01-10 (derived, unmeasured on the box). It is also the heaviest of the three at ~363 MB RSS with the player layer (W142.1) against a box low of 252 MB on 12-09.
+**Fix:** add `rss_peak_mb` to the NBA run line (new field only; the golden test pins the rows, not the line), and decide a day cap for the same-game ledger by ruling, not by this note. Neither is done: both writers are frozen OFF-path code under pre-registrations. Until then `nfl_pot_of_gold_readback` prints bytes per day and the window reads headroom before flipping S1.
+**Measure:** BREADTH B4 (the flips are safe to make and to roll back). Class W for the gap burner.
+

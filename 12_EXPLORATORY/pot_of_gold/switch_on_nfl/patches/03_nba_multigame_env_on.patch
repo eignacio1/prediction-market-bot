@@ -1,0 +1,67 @@
+From 2bf75df35e5b9b46d4a7a9904733da0790e282ba Mon Sep 17 00:00:00 2001
+From: w159 <w159@x>
+Date: Tue, 15 Dec 2026 17:05:45 -0800
+Subject: [PATCH 3/3] W159.4 switch-on 3/3: PM_MULTIGAME_COMBO on (NBA
+ multigame, EXP-NBAMULTI-001; needs the pooled PREREG approved by name first)
+
+---
+ deploy/demo_fill.env                 | 2 +-
+ tests/test_demo_fill_policy.py       | 1 +
+ tests/test_w142_2_nba_pam_inputs.py  | 2 +-
+ tests/test_w144_4_multigame_combo.py | 2 ++
+ 4 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/deploy/demo_fill.env b/deploy/demo_fill.env
+index acc1d31..977d047 100644
+--- a/deploy/demo_fill.env
++++ b/deploy/demo_fill.env
+@@ -40,7 +40,7 @@ PM_NBA_BOX_SOURCE=apisports
+ # PM_NFL_COVERAGE_SPLITS (144.1), PM_SLATE_COVERAGE (144.2), PM_MULTIGAME_COMBO (144.4). TURN ON = uncomment, value on.
+ #PM_NFL_COVERAGE_SPLITS=on
+ #PM_SLATE_COVERAGE=on
+-#PM_MULTIGAME_COMBO=on
++PM_MULTIGAME_COMBO=on
+ # W145 (window, pre-committed): PM_NFL_PAM_WR_SPLITS (145.3), PM_NHL_INPLAY_FLOW (145.4). OFF until the window turns each on.
+ #PM_NFL_PAM_WR_SPLITS=on
+ #PM_NHL_INPLAY_FLOW=on
+diff --git a/tests/test_demo_fill_policy.py b/tests/test_demo_fill_policy.py
+index c3389a4..536eff5 100644
+--- a/tests/test_demo_fill_policy.py
++++ b/tests/test_demo_fill_policy.py
+@@ -279,6 +279,7 @@ def test_repo_mirrored_config_carries_registered_parameters():
+     cfg.pop("PM_EARNED_LEAF_TAKER", None)  # D13 flip (operator, demo, Kelly 0): earned leaf taker ON, not an ADR-0072 parameter
+     cfg.pop("PM_NFL_PER_LEAF_SCOPE", None)  # D13 flip: scope earned_leaf, same
+     cfg.pop("PM_NFL_ENGINE_V3", None)  # W141.4 shadow-only challenger switch (ships off), not an ADR-0072 parameter
++    cfg.pop("PM_MULTIGAME_COMBO", None)  # W159.4: NBA multigame combo logging switch (shadow, no order path), not an ADR-0072 parameter
+     assert cfg == {"DEMO_FILL_PLACEMENT_RULE": "book_anchor_cancel", "SHADOW_FLAT_STAKE": "on",
+                    "DEMO_FILL_CANCEL_AFTER_S": "60", "DEMO_FILL_MAX_MID_GAP": "0.05",
+                    "DEMO_FILL_ASSIGN_SHARE": "0.5", "DEMO_FILL_SEED": "w64-2",
+diff --git a/tests/test_w142_2_nba_pam_inputs.py b/tests/test_w142_2_nba_pam_inputs.py
+index 3677876..cc6037e 100644
+--- a/tests/test_w142_2_nba_pam_inputs.py
++++ b/tests/test_w142_2_nba_pam_inputs.py
+@@ -308,7 +308,7 @@ def test_logging_switches_load_only_the_three_keys_and_never_override(tmp_path):
+ def test_shipped_demo_fill_env_parses_and_the_loader_never_returns_an_order_key():
+     env: dict = {}
+     got = load_logging_switches(REPO / "deploy" / "demo_fill.env", env)
+-    assert got == env == {"PM_NBA_BOX_SOURCE": "apisports"}                 # split switches commented (OFF); SW-10 12-04 turned the box source on
++    assert got == env == {"PM_NBA_BOX_SOURCE": "apisports", "PM_MULTIGAME_COMBO": "on"}   # split switches commented (OFF); SW-10 12-04 turned the box source on; W159.4: NBA multigame combo on
+ 
+ 
+ def test_props_runner_has_no_order_path_and_calls_the_loader():
+diff --git a/tests/test_w144_4_multigame_combo.py b/tests/test_w144_4_multigame_combo.py
+index 370be66..3afd2b6 100644
+--- a/tests/test_w144_4_multigame_combo.py
++++ b/tests/test_w144_4_multigame_combo.py
+@@ -167,6 +167,8 @@ class _FC:
+ 
+ def _run_main(monkeypatch, tmp_path, env):
+     monkeypatch.setenv("PM_COMBO_SHADOW", "on")
++    import prediction_market_bot.decision_trees.logging_switches as _LS   # W159.4: the test sets the key itself; it must not read the shipped deploy/demo_fill.env
++    monkeypatch.setattr(_LS, "DEFAULT_PATH", tmp_path / "no_such.env")
+     for k, v in env.items():
+         monkeypatch.setenv(k, v) if v else monkeypatch.delenv(k, raising=False)
+     sg = {"ticker": "S1", "mve_selected_legs": [_leg("KXNBAGAME", A, "WAS"), _leg("KXNBATOTAL", A, "215", "no")], "yes_ask_dollars": "0.2", "yes_ask_size_fp": "30"}
+-- 
+2.39.5 (Apple Git-154)
+
