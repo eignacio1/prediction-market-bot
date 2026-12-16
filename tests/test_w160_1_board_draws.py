@@ -80,10 +80,43 @@ def test_registered_family_tickers_parse(t, kind, side, line, extra):
     assert l.game_key.startswith(l.sport + ":")
 
 
+def test_tie_tails_and_period_winners():
+    for t, per in (("KXNFLWINMARGIN-26DEC17SFLAC-TIE", None), ("KXNBA1H-26DEC17ATLDEN-TIE", "1H"), ("KXNHL1P-26DEC17CARUTA-TIE", "1P")):
+        l = L.parse_ticker(t)
+        assert (l.kind, l.period, l.reason) == ("tie", per, None)
+    assert L.parse_ticker("KXNHL1P-26DEC17CARUTA-UTA").kind == "ml"
+    assert L.parse_ticker("KXNBAWINMARGIN-26DEC16DALBKN-DAL21PLUS").hi is None
+    assert L.parse_ticker("KXNBAWINMARGIN-26DEC16DALBKN-DAL6TO10").hi == 10.0
+
+
+def test_every_survey_sample_parses_or_says_why():
+    """The committed survey (open markets 2026-12-16): no per-game sample may fail for a GRAMMAR reason (unparseable / unknown team)."""
+    import json
+    from pathlib import Path
+    doc = json.load(open(Path(__file__).parent.parent / "12_EXPLORATORY/board_draws/SERIES_SURVEY_20261216.json"))
+    n = 0
+    for s in doc["series"]:
+        for m in s["samples"]:
+            l = L.parse_ticker(m["ticker"])
+            if l.game_key:
+                n += 1
+                assert l.kind or l.reason in {"prot_variant_undefined", "precise_market_not_modelled", "double_double_not_modelled", "triple_double_not_modelled",
+                                              "first_scorer_not_modelled", "special_market_not_modelled", "unknown_series", "btts_tail_unverified"}, (m["ticker"], l.reason)
+    assert n > 200
+
+
 def test_mlb_event_time_and_hit_ticker():
     l = L.parse_ticker("KXMLBHIT-26AUG201835BOSNYY-BOSWABREU52-2")
     assert (l.kind, l.stat, l.player, l.jersey, l.line, l.side, l.team) == ("player", "hits", "WABREU", "52", 2.0, "away", "BOS")
     assert l.game_key == "mlb:26AUG201835BOSNYY"
+
+
+def test_five_letter_events_split_by_team_codes():
+    for t, away, home in (("KXNFLTD-26DEC20MIAGB-MIAJTOLBERT1-1", "MIA", "GB"), ("KXNFLTD-26DEC20MIAGB-GBJLOVE10-1", "MIA", "GB"),
+                          ("KXNFLSPREAD-26DEC21NEKC-NE8", "NE", "KC"), ("KXNFLGAME-26DEC27SFLAC-SF", "SF", "LAC"),
+                          ("KXNHLGAME-26DEC22LAMIN-MIN", "LA", "MIN"), ("KXNFLGAME-26DEC21DENLV-LV", "DEN", "LV"), ("KXNFLGAME-26DEC21TBATL-TB", "TB", "ATL")):
+        l = L.parse_ticker(t)
+        assert (l.away, l.home, l.reason) == (away, home, None), (t, l)
 
 
 def test_five_letter_event_needs_the_team_code():

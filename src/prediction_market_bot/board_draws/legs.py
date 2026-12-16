@@ -11,13 +11,15 @@ One grammar for the four sports. A game market ticker is ``<SERIES>-<EVENT>-<TAI
     player           KXNBAPTS-26NOV24BOSWAS-BOSJTATUM0-30       ``<TEAM><INITIAL><SURNAME><JERSEY>-N`` = stat >= N
     period           KXNBA1HSPREAD / KXNHL1PTOTAL / KXMLBF5 ... the same shapes, scoped to a period (``Leg.period``)
 
-``Leg.line`` is the inclusive threshold of the integer outcome (">= N"), verified against live market titles for NBA and NFL
-(``nba_engine/combo_price.py``, ``nfl_engine/combo_price.py``); NHL and MLB follow the same suffix grammar and the survey samples
-(``12_EXPLORATORY/board_draws/``), but their settlement text was not read market by market (see the handoff, "not verified").
+``Leg.line`` is the inclusive threshold of the integer outcome (">= N"). Checked against live market TITLES on 2026-12-16 (the survey's
+samples, ``12_EXPLORATORY/board_draws/SERIES_SURVEY_20261216.json``): NBA, NFL and NHL spread / total / team total / period / player
+series all read "over N-0.5" or "N+". MLB had no open game market that day (offseason), so MLB's strike convention rests on
+``mlb_engine/joint_board.py``'s docstring and is NOT re-verified here. Titles are not settlement rules: the Kalshi tie / overtime rules
+per series are read from the contract terms by nobody yet (handoff, "not verified").
 
 A leg the engine cannot or should not price keeps ``kind=None`` and a ``reason``; nothing is guessed. ``side`` (home / away) is read
-from the event's AWAY-HOME order, so a leg needs no team table. A 5-letter team string (2+3 or 3+2 letters) is split with the tail's team
-code; if that is ambiguous the leg is ``ambiguous_team_split`` and stays unpriced.
+from the event's AWAY-HOME order, so a leg needs no team table. A 5-letter team string (2+3 or 3+2 letters) is split with the sport's team
+codes (``TEAM_CODES``), else with the tail's team code; if that is still ambiguous the leg is ``ambiguous_team_split`` and stays unpriced.
 """
 from __future__ import annotations
 
@@ -91,14 +93,27 @@ class Combo:
     n_unparsed: int = 0                 # legs that are not a parseable sports game leg (futures, politics, ...)
 
 
-def _split_teams(teams: str, hint: str = "") -> Optional[tuple]:
-    """'BOSWAS' -> ('BOS','WAS'). 4 letters = 2+2, 6 = 3+3, 5 = 2+3 or 3+2: chosen by ``hint`` (a team code, or a player tail that
-    starts with one); no unique answer -> None."""
-    n = len(teams)
-    cands = {4: [(2, 2)], 6: [(3, 3)], 5: [(2, 3), (3, 2)]}.get(n, [])
-    ok = [(teams[:a], teams[a:]) for a, _ in cands]
+# Kalshi team codes, only where a 5-letter event string is ambiguous (2+3 or 3+2 letters): the sports with 2-letter codes. NFL and MLB lists
+# are the full leagues as the survey's ``KXNFLWINS-xx`` / ``KXMLBWINS-xx`` series name them (2026-12-16); NHL is the 32 clubs as Kalshi writes
+# them in the survey's events (LA, NJ, SJ, TB two-letter). NBA codes are all three letters, so its events never need a table.
+TEAM_CODES = {
+    "nfl": set("ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAC KC LA LAC LAR LV MIA MIN NE NO NYG NYJ PHI PIT SEA SF TB TEN WAS".split()),
+    "mlb": set("ATH ATL AZ BAL BOS CHC CIN CLE COL CWS DET HOU KC LAA LAD MIA MIL MIN NYM NYY PHI PIT SD SEA SF STL TB TEX TOR WSH".split()),
+    "nhl": set("ANA BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LA MIN MTL NJ NSH NYI NYR OTT PHI PIT SEA SJ STL TB TOR UTA VAN VGK WPG WSH".split()),
+}
+
+
+def _split_teams(teams: str, hint: str = "", codes=None) -> Optional[tuple]:
+    """'BOSWAS' -> ('BOS','WAS') (away, home). 4 letters = 2+2, 6 = 3+3, 5 = 2+3 or 3+2: chosen by the sport's known codes when exactly one
+    split has both parts known, else by ``hint`` (a team code, or a player tail that starts with one); no unique answer -> None."""
+    cands = {4: (2,), 6: (3,), 5: (2, 3)}.get(len(teams), ())
+    ok = [(teams[:a], teams[a:]) for a in cands]
     if len(ok) == 1:
         return ok[0]
+    if codes:
+        v = [p for p in ok if p[0] in codes and p[1] in codes]
+        if len(v) == 1:
+            return v[0]
     if hint:
         good = [p for p in ok if hint in p or hint.startswith(p[0]) or hint.startswith(p[1])]
         if len(good) == 1:
@@ -141,21 +156,18 @@ def parse_ticker(ticker: str, side: str = "yes") -> Leg:
                 return _bad(ticker, yes, why, **base)
 
     def split(hint: str = ""):
-        return _split_teams(teams, hint)
+        return _split_teams(teams, hint, TEAM_CODES.get(sport))
 
     if pstat is not None:
         if len(tail) != 2 or not _NUM.match(tail[1]):
             return _bad(ticker, yes, "unparseable_strike", **base)
         code = tail[0]
-        sp = None
-        for cand in ([(teams[:a], teams[a:]) for a in (2, 3) if 2 <= len(teams) - a <= 3]):
-            if code.startswith(cand[0]) or code.startswith(cand[1]):
-                sp = sp or cand
-                if sp != cand and sp is not None:
-                    return _bad(ticker, yes, "ambiguous_team_split", **base)
+        sp = split(code)
         if sp is None:
+            return _bad(ticker, yes, "ambiguous_team_split" if len(teams) == 5 else "unparseable_player", **base)
+        team = sp[1] if code.startswith(sp[1]) else sp[0] if code.startswith(sp[0]) else None
+        if team is None:
             return _bad(ticker, yes, "unparseable_player", **base)
-        team = sp[0] if code.startswith(sp[0]) else sp[1]
         rest = code[len(team):]
         m = re.match(r"^([A-Z])([A-Z\.\-']+?)(\d{0,2})$", rest)
         if not m:
@@ -175,6 +187,9 @@ def parse_ticker(ticker: str, side: str = "yes") -> Leg:
                 if _NUM.match(t) else _bad(ticker, yes, "unparseable_strike", **base))
     if kind == "btts":
         return _bad(ticker, yes, "btts_tail_unverified", **base)
+    if kind == "winmargin" and t == "TIE":
+        sp = split()
+        return Leg(ticker, yes, sport, series, gk, "tie", None, "", 0.0, None, None, None, None, period, *(sp or ("", "")))
     if kind == "winmargin":
         m = _WINMARGIN.match(t)
         sp = split(m.group(1) if m else "")
