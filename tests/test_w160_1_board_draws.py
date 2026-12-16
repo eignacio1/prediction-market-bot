@@ -236,3 +236,21 @@ def test_cross_game_combo_multiplies_independent_games():
     assert r["p_all"] == pytest.approx(p1 * p2, abs=1e-12) and "games_independent" in r["flags"]
     r2 = P.price_combo({"nba:" + EV: g1}, c)
     assert r2["p_all"] is None and r2["legs_unpriced"][0]["reason"] == "no_draws_for_game"
+
+
+def test_from_nba_on_a_real_joint_draw():
+    """The adapter on ``joint.simulate_team`` output (not hand-made arrays): keys, shared draw index, and equality with combo_price."""
+    from prediction_market_bot.nba_engine import joint as J
+    rng = np.random.default_rng(5)
+    h = np.rint(112 + 10 * rng.standard_normal(4000))
+    a = np.rint(108 + 10 * rng.standard_normal(4000))
+    names = ("Jayson Tatum", "Jaylen Brown")
+    ros = J.JointRoster(names, [34.0, 32.0], {s: [8.0, 6.0] for s in J.STATS}, 108.0)
+    d = J.simulate_team(a, np.abs(h - a), ros, np.random.default_rng(6), opp_pts=h, opp_mean_pts=112.0)
+    g = AD.from_nba(h, a, {"away": (names, d)}, seed=5, game_id=EV, as_of="2026-11-24T20:00:00Z")
+    assert g.sport == "nba" and g.n == 4000
+    assert ("away", "JTATUM", "points") in g.players and ("away", "JBROWN", "rebounds") in g.players
+    assert np.array_equal(g.players[("away", "JTATUM", "points")], d.stat["points"][:, 0])
+    tk = [f"KXNBAGAME-{EV}-BOS", f"KXNBAPTS-{EV}-BOSJTATUM0-8"]
+    mine = P.price_joint(g, [L.parse_ticker(t) for t in tk])
+    assert abs(mine["p_all"] - NC.price_kalshi_combo(g, [(t, "yes") for t in tk])["p_all"]) < 1e-9
