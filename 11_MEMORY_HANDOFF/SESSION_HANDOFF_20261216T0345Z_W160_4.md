@@ -17,6 +17,12 @@ Now, no measured input missing: ML / puck line / total (existing cells, challeng
 After period shares are measured: 1P/2P/3P total, spread, winner (KXNHL1PTOTAL, 2PTOTAL, 3PTOTAL, 1P, 2P, 1PSPREAD, 2PSPREAD, 3PSPREAD). Not priceable: first goal, saves, points (empty player layer). Zero markets listed: KXNHL3P, 1P/2P/3PBTTS, KXNHLOVERTIME, KXNHL2OT, KXNHLF10G.
 **Fast-lane list, in order:** team total, overtime, periods. Counts are one public series listing + `/markets` paging on 12-15 (lower bounds where a page returned 1,000 / 500).
 
+## 160.4-A (added after the first push): skater / goalie layer
+- `nhl_engine/player_layer_v1.py` + `tests/test_w160_4a_nhl_player_layer.py` (12 tests): scorer + up to two assisters per regulation goal from PIT TOI / PP-unit / shooting% shrunk to the league; goalie start from the snapshot (confirmed 1, unconfirmed league prob, none named roster weights) and saves; team goals unchanged (tested); known-answer scorer shares, PP unit, assist split, shrinkage, saves mean.
+- Player families listed (public API, counted once 12-15): KXNHLGOAL 30,953 markets, KXNHLPTS 23,033, KXNHLAST 17,665, KXNHLSAVE 977; KXNHLFIRSTGOAL 17,754 NOT priceable (no goal order). Lane order and blockers in the PREREG draft §7. No sd or date drafted (would be invented).
+- Blocked: PIT per-player input table (not built), `LeagueRates` (not measured; required args, no defaults), ticker-to-player join, Kalshi rules for DNP / OT-shootout goals (not read). The tie-break goal is not credited to any player.
+- Not verified: saves independent of goals given rates (no shared-factor correlation), no pulled goalie, no line-mate structure; memory ~25 MB/game is arithmetic, not measured.
+
 ## Memory per slate
 ~3 MB transient per game at n = 20,000, freed on return; a one-game-at-a-time runner peaks ~3 MB. Nothing runs on the box from this block.
 

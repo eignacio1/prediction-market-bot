@@ -99,3 +99,21 @@ The engine's real `k` and `tie_odds` are fitted per training window and are not 
 ## 6. Open for Earl and for the window
 - **Earl:** approval by name of (a) and (b); F (this draft assumes 2026-12-21); +0.04 as drafted or +0.03 for (b); whether (a) is worth a stake of window time before the dual-p record exists.
 - **Window:** (1) a `NHL_TEAM_TOTAL` MarketType + shadow cell (registry, GG-217's premise is out of date); (2) 160.1's dual-p record and runner (this draft cannot start without them); (3) the Kalshi rule text for period markets: **whether a tied period resolves NO, void or a push is not read here**, and period-winner pricing depends on it; (4) the period-share box read (TO RUN in the handoff).
+
+## 7. W160.4-A: NHL player families from the skater / goalie layer (fast-lane PROPOSAL, no PREREG numbers yet)
+`nhl_engine/player_layer_v1.py` fills `GameDraws.players` on the same draw index (scorer and up to two assisters per regulation goal, goalie start and saves). Team goals are unchanged (tested: per-side skater goals sum to regulation goals in every draw).
+Counted once, 2026-12-15, same public listing method as Section 0 (markets listed, no price or outcome read). Contracts are "N+" thresholds (ticker suffix), e.g. `KXNHLGOAL-26DEC15SEANSH-SEAJEBERLE7-3` = "3+ goals".
+
+| Series | What | Events | Markets (active / settled) | Serving price | Priceable from the draws |
+|---|---|---|---|---|---|
+| KXNHLGOAL | player goals N+ | 481 | 30,953 (306 / 30,645; 2 inactive) | none | yes (`goals`) |
+| KXNHLPTS | player points N+ | 481 | 23,033 (208 / 22,822; 3 inactive) | none | yes (`points` = goals + assists) |
+| KXNHLAST | player assists N+ | 481 | 17,665 (165 / 17,497; 3 inactive) | none | yes (`assists`) |
+| KXNHLSAVE | goalie saves N+ | 480 | 977 (10 / 967) | none | yes (`saves`, conditional on starting) |
+| KXNHLFIRSTGOAL | first goalscorer | 481 | 17,754 (36 determined, 205 inactive) | none | **no**: draws carry counts, not goal order |
+| KXNHLSAVES, KXNHLANYGOAL | queried | 0 | 0 | none | no market |
+
+**Lane order for the proposal:** (1) KXNHLSAVE (smallest, ~2 goalies a game, the starter is the snapshot's named goalie, so it exercises the vendored feed); (2) KXNHLPTS and KXNHLGOAL 1+ strikes; (3) assists and 2+/3+ strikes.
+**Blocked on, in order:** (i) a point-in-time per-player input table (counts through earlier games, expected-lineup TOI and PP-unit shares) built from the event store: not built; (ii) `LeagueRates` measured on earlier seasons (shooting %, shots and assists per minute, assist split, save %, PP goal share, P(unconfirmed starter starts)): not measured, the layer takes them as REQUIRED arguments, no defaults; (iii) a ticker-to-player join (`SEAJEBERLE7` = team + first initial + surname + jersey) to the roster; (iv) Kalshi rules read for: a skater who does not play (void?), whether an OT or shootout goal counts as the scorer's goal (the layer allocates regulation goals only and does not credit the tie-break goal to a player), and goalie saves in a shootout.
+No sd, n_max or decision date is drafted here: with no backward corpus and (i)-(ii) unbuilt a number would be invented. It becomes a PREREG draft (pooled across players, unit = the game, B-198) once (i)-(ii) exist and an sd per game can be read from committed earlier-season tables.
+**Memory:** ~40 skaters x 3 stats int64 arrays (160 KB each at n = 20,000) = ~19 MB, plus goalies and allocation temporaries: ~25 MB transient per game, freed on return; a one-game-at-a-time runner peaks ~25 MB (measured only by this arithmetic, not on the box). No runner here.
