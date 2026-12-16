@@ -8,6 +8,18 @@ spec.loader.exec_module(mc)
 UTC = dt.timezone.utc
 
 
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _fixed_test_plan(monkeypatch, request):
+    """Logic tests use their own fixed plan (the 12-08 one), so a weekly plan change in MUSE_PLAN.json never breaks them."""
+    if request.node.name == "test_plan_comes_from_the_plan_file":
+        return
+    for k, v in {"PLAN_WEEK": 83, "CAP_Q_DAY": 5, "CAP_Q_WEEK": 35, "CAP_NONSNAP_DAY": 15}.items():
+        monkeypatch.setattr(mc, k, v)
+
+
 def _now(s):
     return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M").replace(tzinfo=UTC)
 
@@ -33,6 +45,7 @@ def test_last_week_not_counted():
     assert f"q 1/{mc.CAP_Q_WEEK}" in b["line"] and b["findings"] == []
 
 
-def test_week_plan_is_the_18_run_plan():
-    assert (mc.PLAN_WEEK, mc.CAP_Q_DAY, mc.CAP_Q_WEEK) == (18, 1, 3)
-    assert {"nba lineups", "nhl closes"} <= mc.RETIRED
+def test_plan_comes_from_the_plan_file():
+    p = mc.load_plan()
+    assert mc.PLAN_WEEK == p["runs_week"] and mc.CAP_Q_WEEK == p["queue_per_week"]
+    assert mc.RETIRED == set(p["retired"])
