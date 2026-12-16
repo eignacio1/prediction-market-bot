@@ -72,5 +72,5 @@ def test_smoke_build_and_render_on_repo_files():
     tbl["designs"] = S.designs(tbl)
     md = S.render_md(tbl)
     assert "Three designs" in md and "H-DEPTH-NFL-V3-1" in md and "What the numbers rest on" in md
-    assert looks["looks"] == 83 and 0.2 < looks["sd_med"] < 0.4
+    assert looks["looks"] == 112 and 0.2 < looks["sd_med"] < 0.4  # W157.1: 83 printed + 29 transcribed from the JSON tail
     assert "net" not in json.dumps(ex4)                 # counts only

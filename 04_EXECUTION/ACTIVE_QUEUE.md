@@ -87,150 +87,143 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 
 ---
 
-## ▶ NOW — WAVE 157 · SW-11 · four Sonnet blocks, 157.1-157.4 (operator 12-09 14:55 PT: "produce the next wave. Give me 4")
+## ▶ NOW — WAVE 159 · SW-11 · five Sonnet blocks, 159.1-159.5 (operator 12-15 13:44 PT: "Set up the next wave with 5 blocks ready")
 
-**Wave 156 close (12-09 ~23:40Z).**
-- 156.1 #782 and 156.2 #781 are merged. #783 (props), #784 (NFL in-play), #785 (power ledger) and #786 (NFL multigame) are open with CI re-running; the
-  window lands them on green.
-- **Window error W106:** the window's own wave_preflight_check.py turned the ledger-read guard red on every PR. Fixed at 88064e1, and main
-  merged into all four.
-- Results:
-  - **156.1:** placement variants built; demo_liquidity_read_tape_1208 is TO RUN (the window, after 04Z).
-  - **156.2:** H-POOLED-2 has no candidate (stop; that is the answer). GG-2076's sd read is TO RUN by 12-12.
-  - **156.3:** the NFL ARITH source is ready for the window's switch; FLOW is a registered gap; the T5 timer bug is fixed.
-  - **156.4:** NFL multigame is built OFF with a pooled PREREG draft; NHL is not built (GG-2078, on PR #786, DRAFT until it merges).
-  - **156.5:** prop rows now carry the price; prop orders are production-priced too.
-  - **Power ledger:** 17 of 42 open tests can decide this season (was 15 of 34).
+**State on return (verified 12-15 ~21:50Z).**
+- **Nothing landed while you were away.** Wave 158 never ran (no usage), and there are no commits since 12-10 05Z.
+- **The box is alive.** deploy_truth 20261215T214453Z: HEAD = origin/main 3d9e969, 654 MB free at 21:45Z, t4-mlb PAUSED in the registry.
+- **Open PRs:** #785 (power ledger), #786 (NFL multigame, PREREG DRAFT), #787 (E1 restated) and #790 (memory round 4).
+- **Muse ran about 22 runs, then stopped 12-11 .. 12-14 for credit**; it is back since 12-15. The Muse message is `04_EXECUTION/MUSE_MONDAY_2026-12-15_DRAFT.md`.
+- **H-POOLED-1's F (12-14) passed without a GG-2076 ruling**, so n_max stays at the frozen 587; the window logs it.
 
-**Window, after 04Z (one request per push):** demo_liquidity_read_tape_1208 (156.1: NOT the plain task), pooled_1_sd_read (by 12-12; rule on
-any n_max addendum before 12-14), t4_mlb_stop, activation_read, mem_sample_read, props_arm_orders_read --counts, earned_leaf_read. **No
-leaf_map_forward_read until 157.1 merges.**
-**Pre-flight:** `04_EXECUTION/WAVE_BLOCKS/PREFLIGHT_W157.md` (every item below traced to a fresh read).
+**The window, tonight after 04Z (20:00 PT; one request per push):**
+1. H-EXEC-4 **Look 3** (12-15): look_3_count_read, then Look 3 exactly as Look 2 was run.
+2. mem_sample_read, then the earned-leaf readback (it was due 12-10 and never ran).
+3. demo_liquidity_read_tape_1208, then pooled_1_sd_read (recorded as a note).
+4. e1_restated_read, once #787 lands.
+5. The first switch-on if the evening is green.
+Wave 158 is retired; its live parts are folded in below.
 
-**Pillars: PROOF, EXECUTION, EXECUTION, RUNNING -> BREADTH.**
-- 157.1 PROOF: record the 29 unrecorded LEAF-MAP-FWD first looks (headline: POOLED|NHL routed -0.0265 [-0.0446, -0.0090]), plus the engine-cell look days.
-- 157.2 EXECUTION: price arm and prop orders off the DEMO book (built OFF; the flip is Earl's, after Look 3).
-- 157.3 EXECUTION: what demo can still measure: E1 restated, and the earned leaf's taker path.
-- 157.4 RUNNING: memory round 4 on the four biggest consumers. Memory gates the seven switch-ons.
+**Pillars:**
+- 159.1 PLUMBING: land the four PRs.
+- 159.2 QUANT routing: NHL v2 DRAFT.
+- 159.3 DEPTH / RUNNING: Muse files that reach the bot, with callers.
+- 159.4 BREADTH: the NFL combo and multigame switch-on package, before 01-10 (NHL multigame moves to Wave 160).
+- 159.5 BREADTH: NFL in-play switch-on readiness (the season ends 01-10).
 
-**Pushback (window).**
-- **The execution pillar cannot accrue while ~450 demo orders a day are priced off the production book (T-114).** 157.2 builds demo-book
-  pricing OFF now, so the flip can happen the day after Look 3 (12-15) if Earl says yes by name. H-EXEC-4's stream stays unchanged until then.
-- **157.1's headline is POOLED|NHL:** the NHL routed map loses after costs going forward (-0.0265 [-0.0446, -0.0090]). The 27 leaf readings sit at
-  25-155 games and carry their power beside them (B-198). They were scored at 08:50Z on 12-05 and never recorded (a window failure). The window
-  runs **no** leaf_map_forward_read until 157.1 merges: the next run would score them at a later n as "first looks".
-- **What's not here:** a new depth split (the last four were closed held-out; 17 of 42 tests decide this season, so the work is reading them),
-  H-POOLED-2 (no candidate), and the switch-ons (the window's job, gated on memory: 157.4).
+**Earl's decisions, in order:**
+1. Look 3 runs tonight (window). Its sample includes the 12-02 .. 12-15 stall; read it that way.
+2. Then your ruling on DEMO_BOOK_PRICING (#788, built OFF; `12_EXPLORATORY/demo_pricing/DECISION_DEMO_PRICING.md`). That is the fix for ~0 demo fills since 12-02.
+3. Then the window flips it with a readback.
 
-**Surface:** 0 new components; no switch-on or install from a block (rule 5). **Box reads:** TO RUN, filed by the window after 04Z.
-**Dependencies:** none. **Common rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W157.md`.
-**Gate:** `wave_preflight_check.py` CLEAN except GG-2078 (on PR #786, explained). **Strategic audit** (12-09 ~15:55 PT): SEND WITH CHANGES,
-all applied. It flagged three tactical misses of the window's (157.1's source and fields; 157.2 duplicating calibration_engine and missing
-cells), logged as W107; and the missing result-mover (demo-book pricing), now 157.2.
+**Pushback.** The proof and execution numbers this week come from the window's reads and Look 3, not from these blocks. The blocks are the build
+and landing work that those reads unblock.
 
-### W157.1 — PROOF: RECORD THE 29 UNRECORDED LEAF-MAP-FWD FIRST LOOKS; LOOK DAYS FOR THE ENGINE CELLS
+**Surface:** no switch-on or install from a block (rule 5). **Dependencies:** 159.4 reads #786's branch (159.1 lands it; reading needs no merge).
+**Gate:** wave_preflight_check CLEAN except three explained findings: the Muse draft (committed with this wave), GG-2078 (on #786),
+and e1_restated_read (lands with #787). **Strategic audit** (12-15 ~14:10 PT): SEND WITH CHANGES, all 6 applied (159.2 protects
+H-POOLED-1; the demo-pricing ruling is listed; 159.4 swapped to NFL; Muse paste dates and counts fixed). **Common rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W159.md`.
+
+### W159.1 — LAND THE FOUR OPEN PRs (#787, #790, #785, #786), THEN #790's READBACK LINES
 
 ```
-W157.1 - PROOF (P1 / P2 / P3) - MODEL: Sonnet
-PURPOSE: the LEAF-MAP-FWD first look ran at 2026-12-05 08:50Z and scored all 112 tests on the same 66,857 rows. Only 83 reached
-12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json; 29 did not. The 08:49Z run's JSON tail (04_EXECUTION/BOX_TASKS/results/20261205T0849Z_leaf_map_forward_read.md, after the
-"[... bytes cut ...]" marker) holds all 29 at full precision in the file's schema. The 09:52Z run (20261205T095219Z) re-printed them at the same n.
-Record them exactly as scored; never re-score (a recorded test is not re-scored, PREREG). Then list the engine-cell second looks due in
-the next three weeks, so they are read on their dates.
+W159.1 - PLUMBING (four built deliverables are not on main) - MODEL: Sonnet
+PURPOSE: #787 (E1 restated), #790 (memory round 4: silent_arms, demo_fill_forward_report, calibration_engine), #785 (power ledger) and #786
+(NFL multigame, pooled PREREG stays DRAFT) are built and unmerged since 12-09 / 12-10. Land them, so the window can run e1_restated_read
+tonight and #790 deploys before the next evening.
 
-READ FIRST: COMMON_RULES_W157.md (rule 3: transcribing a committed look artifact is allowed), both result files, the looks file's schema and
-git log -p (how the 83 entered: "values as printed, 4 dp"), scripts/leaf_map_forward_read.py, the LEAF-MAP-FWD PREREG, HYPOTHESIS_DOCTRINE,
-04_EXECUTION/PROOF_CALENDAR.md and src/prediction_market_bot/pregame_shadow/calibration_engine.py (its Policy looks: NFL / NFLQB (60, 150),
-NBA (150, 400)).
-
-1. Transcribe the 29 from the 08:49Z JSON at 4 dp with the existing fields (arm, bh, games, games_with_position, hi90, judged_n, kind, lo90,
-   mean, p_gt0, reading, scored, scored_at, source), scored_at 2026-12-05T08:50Z. POOLED entries carry bh = null. Use the 09:52Z lines only
-   as a cross-check. One line in the PR: the BH pool of 110 = 112 minus the 2 pooled tests, one BH pass, none rejected.
-2. Golden test: the parser against a fixture of the JSON tail; all 112 are recorded; a dry run of leaf_map_forward_read on fixtures finds no
-   test left to score at first look.
-3. HYPOTHESIS_DOCTRINE: POOLED|NHL as the headline routing result (the NHL routed map loses after costs going forward). The 27 leaf readings are
-   grouped by family, with power beside each (n, sd, detectable ≈ 2.5 x sd / sqrt(n), B-198), and read "hypothesis closed (id, parked for R&D)"
-   where routed away. No router change: list the live assignments these verdicts contradict, for the post-Look-3 review.
-4. LOOK_DAY.md beside PROOF_CALENDAR.md: every engine-cell second look on the calendar in the next three weeks, as the calendar lists them:
-   NFL ML T1/T2, SPREAD T1/T2, TEAM_TOTAL T1/T2 (about 12-15), ML T3 (12-16), SPREAD T3 (12-17), TOTAL T3 and TEAM_TOTAL T3 (12-20), NFLQB ML T1 (12-27),
-   and NBA T1 / TT1 (12-16 .. 12-17). For each: the calibration_engine look that reads it, the box task, the line the window reads, and each outcome stated as a
-   routing result per arm (not "beats the market" on Brier). Build nothing calibration_engine already does.
-5. Handoff (10 min): 112 recorded, POOLED|NHL, the contradiction list, LOOK_DAY.md, and "not verified".
+READ FIRST: COMMON_RULES_W159.md, each PR's description and handoff, WINDOW_ERROR_LOG W103 (keep-both only on markdown logs) and W106 (run the full suite before a push touching scripts/ or src/).
+1. Order: #787, #790, #785, #786. Per PR: mark ready if draft (REST: POST /repos/{o}/{r}/pulls/{n}/ccr/ready_for_review). Merge main INTO its branch
+   (never rebase or force-push), and resolve conflicts by reading both sides. Run its tests plus tests/test_no_param_ledger_reads.py, push, wait
+   for CI, squash-merge on green.
+2. A red CI that is the PR's own and small: fix it. Otherwise write exactly what blocks it.
+3. #790: list, per changed job, the mem_sample_read line the window must see after deploy (peak before / after), in its PR and in the handoff.
+4. Handoff (10 min): merged SHAs, fixes made, #790's readback lines, and "not verified".
 END OF BLOCK
 ```
 
-### W157.2 — EXECUTION: PRICE ARM AND PROP ORDERS OFF THE DEMO BOOK (built OFF; the flip is Earl's, after Look 3)
+### W159.2 — QUANT ROUTING: WHAT SHOULD NHL ROUTE TO? (DRAFT; any router change waits for Look 3's verdict)
 
 ```
-W157.2 - EXECUTION (E1-E3 can accrue again; GG-2073, T-114) - MODEL: Sonnet
-PURPOSE: ~450 demo orders a day are priced off the PRODUCTION book, because demo_fill_policy.decide calls client.get_market_book, an unauthenticated
-_get that routes to production (T-114). So they cross or miss a separate demo book, and the execution pillar cannot accrue. Build pricing
-off the authenticated DEMO book behind a default-OFF switch, for arm orders and prop orders, so Earl can flip it the day after Look 3 (12-15).
-H-EXEC-4's order stream is unchanged until then.
+W159.2 - QUANT / PROOF (DOCTRINE §1: "does not beat the market" is a routing result) - MODEL: Sonnet
+PURPOSE: POOLED|NHL routed -0.0265 [-0.0446, -0.0090] (recorded 12-05 08:50Z): the NHL routed map loses after costs going forward, and 16 live
+leaf assignments contradict the recorded looks (SESSION_HANDOFF_20261210_W157_1.md). Draft what NHL should route to, leaf by leaf, from
+recorded looks and committed backward tables only. A router change alters H-EXEC-4's order stream, so this stays a DRAFT, approved after Look 3.
 
-READ FIRST: COMMON_RULES_W157.md (rules 2, 3, 5), GG-2073 (incl. 155.1 / 156.1 / 156.5 lines), src/prediction_market_bot/c5_execution/demo_fill_policy.py,
-kalshi_client.py (get_market_book, _get, the authenticated getter), src/prediction_market_bot/decision_trees/props_arm_orders.py, the H-EXEC-4 PREREG
-(its population: no change before 12-15), DECISION_LOG 12-09 (Earl: production pricing through Look 3).
-
-1. An authenticated demo-book getter (or the existing one, named), used by demo_fill_policy and props_arm_orders only when the new switch is ON.
-   With the switch OFF, behaviour is byte-identical: golden tests on both paths.
-2. Same-defect sweep (Hard Rule 13): every order path that reads a book through the unauthenticated getter. List them with file:line, and put each
-   behind the same switch or say why not.
-3. Book-empty handling: on demo, a book with no resting size must give "no order" (counted as a skip reason), never a production-priced fallback.
-4. DECISION_DEMO_PRICING.md, one page for Earl: what flips, what H-EXEC-4 Look 3 is read on before it, what E1-E3 can measure after, and the risk
-   (if demo books stay empty, orders become skips). The flip is his by name; the window files nothing.
-5. Switch nothing on (rule 5). Handoff (10 min): files, the switch name, the golden tests, the sweep list, and "not verified".
+READ FIRST: COMMON_RULES_W159.md (rule 3: recorded looks and committed tables only; compute nothing new from forward rows),
+12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json, HYPOTHESIS_DOCTRINE II.8.1, the v1 LEAF_MAP and its PREREG, src/prediction_market_bot/decision_trees/,
+deploy/*.env and the box's PM_LEAF_MAP_VERSION (W157.1 left it unverified: read deploy/ and say what the box runs).
+1. Per NHL leaf: the recorded verdict, the live arm, the proposed arm (ride / no bet / another arm), and the reason (the look or table cited),
+   with power beside each (B-198). Default to no bet where nothing supports an arm, EXCEPT: every leaf in H-POOLED-1's population (MODEL_FADE on NHL
+   puck line, frozen, rows from 12-14) keeps its arm unless Earl rules otherwise. For each proposed change, state its effect on H-POOLED-1's and
+   H-EXEC-4's sample counts (check first whether H-POOLED-1's positions come from the router's orders).
+2. 12_EXPLORATORY/nhl_routing_v2/NHL_ROUTING_V2_DRAFT.md + a draft map file. Not wired, not switched; the router is untouched.
+3. The change in the NHL order stream per arm, from logged decision rows (counts only).
+4. Handoff (10 min): the draft, the counts, and "not verified".
 END OF BLOCK
 ```
 
-### W157.3 — EXECUTION: WHAT DEMO CAN STILL MEASURE: E1 RESTATED, AND THE EARNED LEAF'S TAKER PATH
+### W159.3 — DEPTH / RUNNING: MUSE FILES THAT REACH THE BOT, EACH WITH A CALLER
 
 ```
-W157.3 - EXECUTION (E1 / E3) - MODEL: Sonnet
-PURPOSE: E1 has been read through instruments that were wrong. fill_cause read the production tape until 155.1, and the arm orders were priced off
-production (T-114). Restate E1 per book, per day since 11-06, with every number from the demo venue's own records. Then answer one question
-with a deadline: can the earned leaf's taker orders (live since 12-08) fill at all on today's demo book?
+W159.3 - DEPTH (D1 qualitative class) / RUNNING (R1) - MODEL: Sonnet
+PURPOSE: Muse now runs on about 18 credit-limited runs a week (04_EXECUTION/MUSE_MONDAY_2026-12-15_DRAFT.md): NHL goalies daily, NFL inactives on
+game days, NBA + NHL refs every other day. Only NHL goalies reach the bot today (archive_intake/snapshots.py, PM_MUSE_SNAPSHOT_VENDOR, W153.5). Make
+the other three reach the bot and get read, or say plainly that Muse should stop spending credit on them.
 
-READ FIRST: COMMON_RULES_W157.md (rule 3: counts and prices only; no settlement, outcome or P&L), GG-2073 and the 155.1 / 156.1 handoffs,
-scripts/order_attribution_read.py, scripts/earned_leaf_read.py, 12_EXPLORATORY/earned_leaf/ (FLIP_W149_2.md, TAKER_W148_1.md,
-PREREG_QUALIFICATION_DRAFT_W146_1.md), H-EXEC-4 PREREG (its rows are counted, never scored).
-
-1. E1_RESTATED.md: per book (family) x day, 11-06 .. today: orders placed, filled, cancelled, and taker share of fills, from the demo fills and orders
-   endpoints (authenticated). Mark each published E1 number that differs, with its source.
-2. Earned leaf: its taker orders since 12-08 (placed, filled, price vs the demo book at submit). If none can fill, because no resting
-   size sits at or through their limit, say so with the book snapshots, and write a dated note for the qualification DRAFT (Earl's) on what it can
-   and cannot accrue this season.
-3. The window's Thursday readback (12-10 18:30 PT) reads your numbers: put them in a single JSON the readback can print.
-4. One allowlisted read-only box task (streaming, peak <= 60 MB), TO RUN after 04Z. Fixture tests.
-5. Handoff (10 min): E1 restated, the earned-leaf answer, and "not verified".
+READ FIRST: COMMON_RULES_W159.md (rules 5, 10: the archive is read-only through the contents API at a pinned SHA), src/prediction_market_bot/archive_intake/snapshots.py,
+02_ARCHITECTURE_DESIGN/MUSE_CONSUMERS.toml, GG-2070, GG-2071, 12_EXPLORATORY/muse_snapshot_intake/, filters/nba_depth.py, filters/nhl_depth.py, the NFL engine's availability inputs.
+1. For NBA refs, NHL refs and NFL inactives: is there a seat (SEATS/<sport>.toml) and a function that would read the value on a shadow row? Name it
+   (file:line), or write "no caller", with what it would take.
+2. Where a caller exists: extend snapshots.py's vendoring to that family behind the same switch (default OFF for the new families), with a
+   reader that returns the point-in-time value for a game, fixture tests, and its memory cost.
+3. Where none exists: one line per family for the window's next Muse message ("stop" or "keep because …"). Build no orphan reader.
+4. Switch nothing on (rule 5). Handoff (10 min): per family caller / built / stop, memory, and "not verified".
 END OF BLOCK
 ```
 
-### W157.4 — RUNNING: MEMORY ROUND 4 ON THE FOUR BIGGEST CONSUMERS (the gate in front of seven switch-ons)
+### W159.4 — BREADTH / POT OF GOLD: NFL COMBO + NFL MULTIGAME READY TO SWITCH ON BEFORE 01-10
 
 ```
-W157.4 - PLUMBING -> BREADTH / DEPTH (memory gate GG-2060; B-149) - MODEL: Sonnet
-PURPOSE: seven built items wait for green evenings (>= 280 MB every hour 00Z-07Z). On 12-09 the box's biggest consumers were:
-silent_arms (prediction_market_bot.pregame_shadow.silent_arms, a monitor) at 138-160 MB in the evening lows; run_nhl_shadow_staked.py at 165 MB after
-#760; demo_fill_forward_report.py at 349 MB at 11:30Z; calibration_engine.py at 137 MB at 13:53Z (mem_sample_read 20261209T1609Z). Cut them, same
-output.
+W159.4 - BREADTH (B4; DOCTRINE §6: the pot of gold is an arm of the same tree) - MODEL: Sonnet
+PURPOSE: two NFL pot-of-gold pricers are built and OFF: the NFL same-game combo shadow (nfl_combo_shadow.py, waiting on `nfl_combo_shadow_install`) and NFL
+multigame (#786, pooled PREREG DRAFT). The regular season has about four weeks left. Make both switch-on-ready: one pooled PREREG for
+the window to approve under delegation, measured memory, and readbacks. The window flips them one per green evening.
 
-READ FIRST: COMMON_RULES_W157.md, results/20261209T1609Z_mem_sample_read.md, SESSION_HANDOFF_20261209T0400Z_W153_1.md (round 3's method),
-src/prediction_market_bot/pregame_shadow/silent_arms.py, scripts/run_nhl_shadow_staked.py, scripts/demo_fill_forward_report.py,
-src/prediction_market_bot/pregame_shadow/calibration_engine.py, tests/test_no_param_ledger_reads.py.
+READ FIRST: COMMON_RULES_W159.md (rules 4, 5), PR #786's branch (pricer + pooled PREREG draft; 159.1 lands it, so read it there),
+12_EXPLORATORY/pot_of_gold/MULTIGAME_PREREG.md (NBA, leaf-level n: the B-198(a) conflict), nfl_combo_shadow.py and its PREREG, the install task in scripts/box_tasks.py,
+DECISION_LOG "Wave 156 window decisions" (switch-on order).
+1. One pooled PREREG DRAFT covering NFL combo, NFL multigame and the NBA multigame amendment: unit, pooled looks, detectable effect, decision
+   date, and the modal outcome stated first. A new file beside the drafts; no existing frozen PREREG is edited. The window approves by name.
+2. Memory cost per runner on fixtures. A readback per runner: the task, and the row count it must show after one NFL game day.
+3. The exact switch-on lines (env key / install task) as a prepared diff, never applied; the guard tests that must stay green (W97).
+4. Switch nothing on. Handoff (10 min): the PREREG draft, costs, readbacks, the diff, and "not verified".
+END OF BLOCK
+```
 
-1. Order: silent_arms and run_nhl_shadow_staked first (they sit in the evening window), then the two daytime jobs.
-2. Per job: measured peak before / after on fixtures sized like the box's ledgers; golden output byte-identical on SYNTHETIC fixtures
-   (demo_fill_forward_report.py must never run against or diff real box output: rule 3); the reads streamed (io_jsonl.iter_lines,
-   tails, incremental state). Behaviour unchanged.
-3. Guard tests (W97): grep tests/ for each job and run them; run tests/test_no_param_ledger_reads.py before every push.
-4. Turn nothing on (rule 5). Per job, the window's readback line: what mem_sample_read must show after deploy.
-5. Handoff (10 min): before / after per job, the expected evening lowest hour after deploy (labelled projected), and "not verified".
+### W159.5 — BREADTH: NFL IN-PLAY SWITCH-ON READINESS (T5 / ARITH on API-Sports; the season ends 01-10)
+
+```
+W159.5 - BREADTH (B1H: the 8 T4NFL cells silent since 12-04; switch-on items 1-2) - MODEL: Sonnet
+PURPOSE: #784 (merged 12-09) wired API-Sports as the NFL in-play source (PM_NFL_INPLAY_ARITH_SOURCE, PM_NFL_INPLAY_TIMER; c1_signal_ingestion/nfl_apisports.py;
+scripts/nfl_t5_dryrun.py). The window switches them on, NFL first, on the first green evening. Make that flip a one-line change, with a
+readback that proves rows within one game day.
+
+READ FIRST: COMMON_RULES_W159.md (rule 5), SESSION_HANDOFF for W156.3 (PR #784), EXP-NFLINPLAY-002 / 003 PREREGs, nfl_apisports.py, scripts/nfl_t5_dryrun.py,
+deploy/demo_fill.env and the other deploy/*.env files, tests/ for every NFL in-play switch (W97 guard tests).
+1. Dry run: nfl_t5_dryrun.py (or its equivalent for ARITH) against Sunday 12-13 / Monday 12-14 games through API-Sports' free endpoints, within its
+   100 calls / day. The rows it would write, in the siblings' schema; the call count.
+2. The flip as a prepared diff (commented lines in the right deploy env file, never applied) and the guard tests that must stay green.
+3. The readback: an allowlisted read-only task (or an existing one, named) that prints T4NFL row counts per cell for the last game day.
+   The dry run prints schema and counts only: no score.
+4. Switch nothing on. Handoff (10 min): the dry-run rows and calls, the prepared diff, the readback task, and "not verified".
 END OF BLOCK
 ```
 
 
 ## Needs your decision
+> **SW-11, 12-15:** (1) send the Muse message (`04_EXECUTION/MUSE_MONDAY_2026-12-15_DRAFT.md`, paste section); (2) after tonight's Look 3, your ruling on DEMO_BOOK_PRICING (#788; `12_EXPLORATORY/demo_pricing/DECISION_DEMO_PRICING.md`).
+
 > **RULED 2026-12-08 22:14 PT (operator: "Yes you have my approval for the recommendations regarding operator decisions"): all three as recommended.** (1) vendor switch stays on; #769 rebased as #770 and merged by the window. (2) wait for 154.1, then decide (b) as a labeled secondary read. (3) stop t4-mlb until MLB spring training: the window adds a stop task after 154.2 lands (154.2 owns box_tasks.py this wave), registry status in the same PR. Was: SW-11, Wave 153 close - three for the morning:
 > **1. Muse NHL snapshots: confirm your yes.** The 153.5 terminal recorded your approval as "Continue -- you have my approvals" and switched
 > `PM_MUSE_SNAPSHOT_VENDOR=on` on the box; PR #769 (pin bump to 8243720d) is green. The window did not see that approval, and it is not in
