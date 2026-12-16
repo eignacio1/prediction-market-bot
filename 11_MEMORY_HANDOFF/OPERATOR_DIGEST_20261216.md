@@ -15,3 +15,9 @@ Two of the four are now in the main codebase: the restated fill-rate read, and t
 - **Catch:** a side rule in the router can still place bets in a spot we turned off. I logged it as a gap; it needs a count from the box before we know how big it is.
 - **Your calls, after Look 3:** approve the 20 changes; keep all 10 puck-line spots or only 3; whether that side rule may override a turned-off spot.
 - **Moved:** PROOF (a routing answer per NHL spot). Not verified on the box: which map version it runs (the repo says the original).
+
+## W159.5 — NFL in-play switch-on readiness
+Nothing was switched on and no money is at risk. I made the NFL in-play switch-on ready so the window can turn it on in three small, separate steps (capture the game clock first, then price the last quarter, then price the whole game), one per good evening.
+A practice run on last Sunday's 13 games and Monday's game says it fits the data allowance: at most 60 of 80 calls a day for the rest of the season. I did not call the real data service, because its key lives only on the server.
+I found a real problem: the install tool would have added a second copy of the in-play job instead of changing the first. The fix is prepared (gap GG-2080). One decision is the window's: whether it can approve the new install task name, or you need to.
+The first game to catch is Thursday night, 12-17 into 12-18.

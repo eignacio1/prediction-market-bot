@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-16T01:30:00Z (W159.2 — W159.2: NHL routing v2 DRAFT, leaf by leaf, from recorded looks and committed backward tables only: 20 of the 30 live NHL leaves to NO_BET (5 with a forward interval below 0, 15 by default at low power), 10 puck-line leaves hold; H-POOLED-1 is not fed by router orders so its sample cannot move; one judged H-EXEC-4 NHL cell stops growing; NHL orders sent 1,640 -> 262 as an upper bound (kept filter splits can re-arm a NO_BET leaf, GG-2079). Router untouched, nothing wired.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0130Z_W159_2.md` for full session detail.
+**Last reviewed:** 2026-12-16T01:20:00Z (W159.5 — W159.5: NFL in-play switch-on readiness: dry run on the 12-13 / 12-14 slates, the flip as three prepared never-applied patches, a read-only readback task; installer would have duplicated the cron line (GG-2080)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0120Z_W159_5.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
