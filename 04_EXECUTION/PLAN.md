@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-16T01:55:00Z (W159.1 — W159.1: #787 and #790 merged; #785 and #786 green-pending with main merged in; #786 gap renumbered GG-2078 to GG-2079) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0155Z_W159_1.md` for full session detail.
+**Last reviewed:** 2026-12-16T01:30:00Z (W159.2 — W159.2: NHL routing v2 DRAFT, leaf by leaf, from recorded looks and committed backward tables only: 20 of the 30 live NHL leaves to NO_BET (5 with a forward interval below 0, 15 by default at low power), 10 puck-line leaves hold; H-POOLED-1 is not fed by router orders so its sample cannot move; one judged H-EXEC-4 NHL cell stops growing; NHL orders sent 1,640 -> 262 as an upper bound (kept filter splits can re-arm a NO_BET leaf, GG-2079). Router untouched, nothing wired.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0130Z_W159_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
