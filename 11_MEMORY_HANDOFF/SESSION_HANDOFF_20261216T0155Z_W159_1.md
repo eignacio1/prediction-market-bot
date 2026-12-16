@@ -18,7 +18,7 @@ surface_delta: 0
 
 # W159.1 handoff
 
-**Merged:** #787 `b4d8cbd`, #790 `e44c3f3`, #785 `b14c2e7`. **#786** (pooled PREREG still DRAFT) merges after this push on green CI; its SHA is on the PR.
+**Merged:** #787 `b4d8cbd`, #790 `e44c3f3`, #785 `b14c2e7`. **#786** `97ccc87` (pooled PREREG still DRAFT; merged on the operator's call without waiting for its last CI run, which was on a renumber plus a main merge only).
 
 **Fixes**
 - #790 red CI: forward-cache read moved to streamed `json.load`; allowlist can't gain keys. Removed the stale `read_text` entry, put `# ledger-read-ok` on the line saying plainly it is a 31 MB file, not tiny. Window: accept or reshape.
@@ -36,4 +36,4 @@ Projections are Mac ratios. Evening bar 280 MB.
 - Nothing on the box; #790 not deployed.
 
 **Strategic decisions:** none for Earl. Paper bets vs G6: not re-checked.
-**Pending:** merge #785, #786; deploy #790; read `mem_sample_read`. Resume: `gh pr view 785 786`.
+**Pending:** deploy #790; read `mem_sample_read`. Resume: `gh pr view 785 786`.
