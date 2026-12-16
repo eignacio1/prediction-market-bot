@@ -889,7 +889,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     cache: dict = {}
     try:  # W157.4: read before the event log (its text is freed before the rows exist) and without a second whole-file string
         with open(cache_p) as cfh:
-            cache = json.load(cfh, object_pairs_hook=_cache_pairs)
+            cache = json.load(cfh, object_pairs_hook=_cache_pairs)  # ledger-read-ok: NOT tiny - the 31 MB forward cache (state_sizes_read 12-08), one pre-existing whole-file read moved off read_text() (was allowlisted); streamed from a handle, no second string, interned rows (W157.4)
     except (OSError, ValueError):
         pass
     events = load_events(Path(a.log) if a.log else REPO / pol.DEFAULT_LOG, make_compact_policy_event())
