@@ -9,6 +9,13 @@ summaries, one-line handoff summaries or a terminal's prose (rule 2: "W1xx says 
 **Mechanical gate (runs whether or not the window thinks to):** `python3 scripts/wave_preflight_check.py --text <draft>` must print CLEAN
 (or every finding explained in the table) before the auditor sees the wave and before it is sent.
 
+**Vision gap first (operator 12-15 19:33 PT: the "engines never priced our cells" catch came weeks late; structural catches are the window's job):**
+- [ ] For each block: which end-state component it moves (one engine per sport pricing the whole board; factors point-in-time; trees routing on
+      engine prices; execution measured), and the test "will the finished system still contain this as built?" (no circular rework).
+- [ ] Every 5 waves (and at a window's start), refresh the per-sport engine map: what prices each family, what the router sees, which cells use engine
+      prices. Last refreshed: 2026-12-15 (Wave 160 pre-flight).
+- [ ] Each block sized to about 3 h after every audit change (W109).
+
 Checked before drafting:
 - [ ] Each prior block's handoff read in full (findings, decisions, TO RUN), not its one_line_summary.
 - [ ] DECISION_LOG rows since the last wave, including rulings Earl gave a terminal directly.
