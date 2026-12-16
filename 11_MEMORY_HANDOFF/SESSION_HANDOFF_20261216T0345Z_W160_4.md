@@ -1,4 +1,23 @@
 # Session handoff W160.4 (NHL engine -> GameDraws), 2026-12-16 ~03:45Z
+
+<!-- session-meta
+task_id: W160.4
+tier: STANDARD
+timestamp: 2026-12-16T03:45:00Z
+commit: feaa7b6
+one_line_summary: W160.4/4-A: NHL engine emits GameDraws + skater/goalie layer; two PREREG drafts; default OFF, no runner; PR 795.
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: DEPTH, BREADTH
+gap_measure: D4, D6, B4
+gap_delta: none measured (no box read; fixtures and 31 local tests only)
+pattern_sweep: n/a (no defect fixed); grepped src/ tests/ for another draw type: none added, stand-in GameDraws pinned by test_contract_fields.
+surface_delta: 0
+-->
+
+**Strategic Decisions This Session:** two PREREG drafts (H-ENGINE-NHL-1, H-FAST-NHL-1), not frozen, for Earl; tie-break goal not credited to any player; stand-in GameDraws until 160.1 lands. Logged in DECISION_LOG.
+
 **Last reviewed:** 2026-12-16. PR #795 (draft, branch `session/20261216T032005Z-w160-4-nhl-board-draws`). This handoff rides that PR; it is on main when the PR merges.
 
 vision_pillar: DEPTH D4 / D6 (NHL engine now emits the one draw type), BREADTH B4 (fast-lane list named, nothing logging yet)
