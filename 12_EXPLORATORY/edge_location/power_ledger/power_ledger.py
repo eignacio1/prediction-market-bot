@@ -11,6 +11,7 @@ fit_mult x the judged n in total games. A proxy input is labelled proxy. A row w
 """
 import argparse, json, math, os, sys
 from datetime import date, timedelta
+from statistics import NormalDist
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src"))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -156,17 +157,164 @@ def md(led, meas):
     return "\n".join(L) + "\n"
 
 
+# ======================================================================================================================= W156: forward tests
+# Counts only (COMMON_RULES_W156 rule 3): n so far, rate per week, projected looks, power at the season's end. No mean, interval or verdict of any
+# forward row is read here. n now / rate come from `--counts` (box task forward_counts_read: games per family since each forward start, a presence
+# check on y) when given, else from the values stored in STEPBACK_W150_1 / the PREREG, and each row says which.
+FWD_SEASON_END = {"NFL": date(2027, 1, 10), "NBA": date(2027, 4, 12), "NHL": date(2027, 4, 17)}   # regular seasons, as STEPBACK_W150_1 (playoffs not counted)
+ND_Z_A = 1.6448536269514722           # one-sided alpha 0.05
+SEQ_INFLATION = 1.03                  # n_max / fixed n for the 5-look OBF-type design (power_table.py)
+LEAF_SD, LEAF_DELTA = 0.2984, 0.05    # STEPBACK_W150_1 convention (median leaf sd, router v2's stated +0.05); an assumption where a row has none of its own
+
+# Tests with a PREREG on main that STEPBACK_W150_1 (12-06) did not list. judged_n from the doctrine row / PREREG named in `src`; rate = games (or team-games) per week.
+# Per-leaf rows use the FAMILY rate, an upper bound: a leaf sees fewer games, so "cannot reach" here is firm and "can" is not.
+ADDED = [
+    dict(id="H-POOLED-1 (MODEL_FADE, handicap lines pooled)", unit="games with a position", judged_n=587, n_now=0, rates={"NFL": 14.5, "NBA": 45.5, "NHL": 51.5}, sd=0.287, delta=0.03,
+         looks=[118, 235, 353, 470, 587], seq=True, start=date(2026, 12, 14), count_since="2026-12-14T00:00:00Z", count_families=["NFL|NFL_SPREAD", "NBA|NBA_SPREAD", "NHL|NHL_PUCK_LINE"],
+         pool="it IS the pooled family (spreads / puck line)", src="PREREG_POOLED_1 s3 (frozen); sd is row-pooled, GG-2076"),
+    dict(id="H-DEPTH-ARCH-1 / H-DEPTH-PAM-7 (NBA game cells, total leaf)", unit="games per leaf", judged_n=1073, n_now=0, rates={"NBA": 45.5}, sd=LEAF_SD, delta=LEAF_DELTA, pool="split-level pool across NBA leaves (none registered)", src="HYPOTHESIS_DOCTRINE rows 176, 180 (1,073 per total leaf at 3c); flag OFF"),
+    dict(id="H-DEPTH-PAM-5 (NBA props, EXP-047-S factors)", unit="games", judged_n=1100, n_now=0, rates={"NBA": 45.5}, sd=LEAF_SD, delta=LEAF_DELTA, pool="props pool (none registered)", src="doctrine row 174: first read at 1,100 games"),
+    dict(id="H-DEPTH-PAM-8 (NHL KXNHLTOTAL goalie x danger leaf)", unit="games per leaf", judged_n=1073, n_now=0, rates={"NHL": 51.5}, sd=LEAF_SD, delta=LEAF_DELTA, pool="NHL totals ladder pool (none registered)", src="doctrine row 177"),
+    dict(id="H-DEPTH-NFL-COV-1 (NFL coverage / pressure leaf)", unit="games per leaf", judged_n=1073, n_now=0, rates={"NFL": 14.5}, sd=LEAF_SD, delta=LEAF_DELTA, pool="NFL split-level pool (none registered)", src="doctrine row 178 (totals leaf; sides 1,717)"),
+    dict(id="H-DEPTH-PAM-WR-1 (NFL team total, WR mix leaf)", unit="team-games per leaf", judged_n=1073, n_now=0, rates={"NFL": 29.0}, sd=LEAF_SD, delta=LEAF_DELTA, pool="NFL split-level pool (none registered)", src="doctrine row 179 (2 team-games per game)"),
+    dict(id="EXP-NBAMATCHUP-001 (NBA matchup class, engine v4)", unit="games per leaf", judged_n=238, n_now=0, rates={"NBA": 8.62}, sd=LEAF_SD, delta=LEAF_DELTA, pool="NBA split-level pool (none registered)", src="doctrine row 157: 8.62 games / leaf / week; flag OFF"),
+    dict(id="EXP-NHLDEPTH-001 (H-DEPTH-NHL-1 goalie / special teams)", unit="games", judged_n=370, n_now=0, rates={"NHL": 51.5}, sd=LEAF_SD, delta=LEAF_DELTA, pool="NHL split-level pool (none registered)", src="doctrine row 159 (judged n ~370 games); shadow candidate ON since W129.1; n now needs the counts read"),
+]
+
+
+def pool_hint(tid):
+    t = tid.lower()
+    if "exec" in t or "w119.3" in t or "earned" in t:
+        return "H-EXEC-4 pooled fills (its own pooled arm)"
+    if "inplay" in t:
+        return "in-play pool per sport (none registered)"
+    if "engine" in t or "exp-04" in t:
+        return "engine cells are already pooled (EXP-041 / EXP-043)"
+    if "prop" in t:
+        return "props pool (none registered)"
+    if "leaf-map" in t or "leaf-key" in t or "v3" in t or "depth" in t or "s1/s2" in t:
+        return "H-POOLED-1 (spreads) joins the spread leaves only; totals / moneylines: H-POOLED-2 has no candidate (W156.2)"
+    return "none registered"
+
+
+def fwd_reach(asof, n_now, need, rates, start=None):
+    """Cumulative units from asof at a constant weekly rate per sport, each stopping at its regular-season end. Returns (first date >= need | None, units by the last end)."""
+    d, cum = (start or asof), float(n_now)           # `start`: the date n_now is as of (or the forward start, if later); counting never begins before it
+    last = max(FWD_SEASON_END[s] for s in rates)
+    hit = d if cum >= need else None
+    while d < last:
+        d += timedelta(days=1)
+        cum += sum(r / 7.0 for s, r in rates.items() if d <= FWD_SEASON_END[s])
+        if hit is None and cum >= need:
+            hit = d
+    return hit, cum
+
+
+def power_at(n, sd, delta, seq):
+    if not (n and sd and delta):
+        return None
+    nn = n / (SEQ_INFLATION if seq else 1.0)
+    return round(NormalDist().cdf(delta * math.sqrt(nn) / sd - ND_Z_A), 3)
+
+
+def forward_build(asof, step, counts=None):
+    """step = STEPBACK_W150_1 json. counts = forward_counts_read output (or None). Returns the forward section."""
+    fam = (counts or {}).get("families", {})
+    sport_rate = {}
+    for k, v in fam.items():
+        sp = k.split("|")[0]
+        sport_rate[sp] = max(sport_rate.get(sp, 0.0), v["per_week_trailing_14d"])
+    rows = []
+    stored = {t["id"]: bool(t["this_season"] is True) for t in step["tests"]}
+    stored.update({c["id"]: bool(c["this_season"]) for c in step["carried"]})
+    for t in step["tests"]:
+        sp = t["sport"]
+        rate = t.get("per_week")
+        src_rate = t["per_week_src"]
+        if rate and sp in sport_rate and "games" in t["unit"] and "fills" not in t["unit"] and "orders" not in t["unit"]:
+            rate, src_rate = sport_rate[sp], "counts: trailing 14 d / 2, max family (box forward_counts_read)"
+        o = dict(id=t["id"], unit=t["unit"], judged_n=t["judged_n"], n_now=t["n_now"], n_src=t["n_now_src"], rate_src=src_rate, pool=pool_hint(t["id"]),
+                 sd=t.get("sd"), delta=t.get("delta"), looks=None, origin="STEPBACK_W150_1 (12-06)")
+        if rate and isinstance(t["judged_n"], (int, float)) and t["judged_n"] > 0:
+            o["rates"] = {sp: rate}
+            hit, by_end = fwd_reach(asof, t["n_now"], t["judged_n"], o["rates"], date.fromisoformat(t["asof_n"]) if t.get("asof_n") else date.fromisoformat(step["asof"]))
+            o.update(basis="computed", reach_date=hit.isoformat() if hit else None, units_by_season_end=round(by_end), decides_this_season=bool(hit))
+        else:
+            o.update(basis="stored (leaf-level or no clock: STEPBACK_W150_1 reach table)", reach_date=t["earliest"], units_by_season_end=t.get("units_by_season_end"),
+                     decides_this_season=bool(t["this_season"] is True))
+        o["power_at_season_end"] = power_at(o["units_by_season_end"], t.get("sd"), t.get("delta"), False)
+        rows.append(o)
+    for c in step["carried"]:
+        rows.append(dict(id=c["id"], unit=c["unit"], judged_n=c["judged_n"], n_now="carried", n_src=c["src"], rate_src="carried", pool=pool_hint(c["id"]), sd=None, delta=None, looks=None,
+                         origin="STEPBACK_W150_1 (12-06), carried", basis="stored (PROOF_CALENDAR / cited)", reach_date=c["earliest"], units_by_season_end=None,
+                         decides_this_season=bool(c["this_season"]), power_at_season_end=None))
+    before = sum(stored.values())                      # the 12-06 flags exactly as STEPBACK_W150_1 stored them
+    n_before = len(stored)
+    changed = [dict(id=r["id"], was=stored[r["id"]], now=r["decides_this_season"]) for r in rows if r["id"] in stored and stored[r["id"]] != r["decides_this_season"]]
+    for a in ADDED:
+        rates = dict(a["rates"])
+        n_now, n_src = a["n_now"], "PREREG: not started (stored 0)"
+        if counts and a.get("count_families"):
+            n_now = sum(fam.get(f, {}).get("games_since", {}).get(a["count_since"], 0) for f in a["count_families"])
+            n_src = "counts: games settled since %s over %s (an upper bound on games with a position)" % (a["count_since"], ", ".join(a["count_families"]))
+        for sp in rates:
+            if counts and sp in sport_rate and a.get("count_families"):
+                rates[sp] = sport_rate[sp]
+        looks = []
+        for n in (a.get("looks") or [a["judged_n"]]):
+            h, _ = fwd_reach(asof, n_now, n, rates, a.get("start"))
+            looks.append(dict(n=n, date=h.isoformat() if h else None))
+        hit, by_end = fwd_reach(asof, n_now, a["judged_n"], rates, a.get("start"))
+        rows.append(dict(id=a["id"], unit=a["unit"], judged_n=a["judged_n"], n_now=n_now, n_src=n_src, rate_src=("counts (box)" if counts and a.get("count_families") else "doctrine / PREREG constants"),
+                         pool=a["pool"], sd=a["sd"], delta=a["delta"], looks=looks, origin="PREREG on main, not in STEPBACK_W150_1 (added W156)", basis="computed", rates=rates,
+                         reach_date=hit.isoformat() if hit else None, units_by_season_end=round(by_end), decides_this_season=bool(hit),
+                         power_at_season_end=power_at(by_end, a["sd"], a["delta"], a.get("seq", False)), src=a["src"]))
+    after = sum(1 for r in rows if r["decides_this_season"])
+    flagged = [dict(id=r["id"], judged_n=r["judged_n"], units_by_season_end=r["units_by_season_end"], pool=r["pool"]) for r in rows if not r["decides_this_season"]]
+    return dict(asof=asof.isoformat(), counts_asof=(counts or {}).get("asof"), counts_source=("box forward_counts_read" if counts else "none: stored values only; TO RUN forward_counts_read"),
+                season_end={k: v.isoformat() for k, v in FWD_SEASON_END.items()}, before=dict(asof=step["asof"], decides=before, total=n_before),
+                after=dict(asof=asof.isoformat(), decides=after, total=len(rows)), rows=rows, cannot_reach=flagged, changed_since_stepback=changed,
+                rule="decides this season = reaches its judged n by the sport's regular-season end at the stated weekly rate (computed), else the stored STEPBACK_W150_1 flag; power at the season's end is fixed-sample one-sided 0.05 (OBF rows: n / 1.03) at the row's sd and delta, blank where the PREREG is a minimum n")
+
+
+def forward_md(f):
+    L = ["", "## Forward tests (W156, as of %s)" % f["asof"], "",
+         "Source: `power_ledger.py` forward section over `stepback_w150_1.json` (the 12-06 table) plus %d PREREGs on main it did not list. Counts: %s%s. **Counts only: no mean, interval or verdict of any forward row** (COMMON_RULES_W156 rule 3)."
+         % (len(ADDED), f["counts_source"], (", box read " + f["counts_asof"]) if f["counts_asof"] else ""),
+         "", "**Can decide this season: %d of %d (%s) -> %d of %d (%s).** %s" % (f["before"]["decides"], f["before"]["total"], f["before"]["asof"], f["after"]["decides"], f["after"]["total"], f["asof"], f["rule"]), "",
+         "| Test | Unit | Judged n | n now (source) | Looks (n -> date) | Reaches judged n by | Units by season end | Power at season end | This season? | Pooled family it could join (B-198) |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in f["rows"]:
+        lk = "; ".join("%s -> %s" % (l["n"], l["date"] or "no") for l in r["looks"]) if r.get("looks") else "single look"
+        pw = "%.0f%%" % (100 * r["power_at_season_end"]) if r["power_at_season_end"] is not None else "n/a (minimum n or no sd)"
+        if r["power_at_season_end"] is not None and "leaf" in r["unit"]:
+            pw += " (upper bound)"
+        L.append("| %s | %s | %s | %s (%s) | %s | %s | %s | %s | %s | %s |" % (r["id"], r["unit"], r["judged_n"], r["n_now"], r["n_src"], lk, r["reach_date"] or "not this season", r["units_by_season_end"] if r["units_by_season_end"] is not None else "n/a", pw,
+                                                                              "yes" if r["decides_this_season"] else "**NO**", r["pool"]))
+    L += ["", "Rows flagged differently from the 12-06 table (same rule, rate from the newer count, or the n-now date advanced): " + ("; ".join("%s: %s -> %s" % (c["id"], "yes" if c["was"] else "no", "yes" if c["now"] else "no") for c in f["changed_since_stepback"]) or "none") + ".",
+          "Per-leaf rows use the family rate, an upper bound: their power at season end is an upper bound too, and a leaf that fails to reach n here fails for certain. Rows with no PREREG clock (flag OFF) count from today. A look opens at the first Tuesday on or after the reach date where its PREREG says so (H-POOLED-1).",
+          "", "### Cannot reach judged n this season", ""] + ["- %s: judged n %s, units by season end %s; pooled family: %s" % (c["id"], c["judged_n"], c["units_by_season_end"], c["pool"]) for c in f["cannot_reach"]]
+    return "\n".join(L) + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--md")
     ap.add_argument("--meas", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "variance_measurements.json")); ap.add_argument("--asof", default="2026-11-23")
+    ap.add_argument("--forward-asof", default=None, help="W156: add the forward-tests section as of this date (needs stepback_w150_1.json beside this file)")
+    ap.add_argument("--counts", default=None, help="forward_counts_read output (JSON); without it the forward section uses stored values and says so")
     a = ap.parse_args(); meas = json.load(open(a.meas)); led = build(date.fromisoformat(a.asof), meas)
+    fwd = None
+    if a.forward_asof:
+        here = os.path.dirname(os.path.abspath(__file__))
+        counts = json.load(open(a.counts)) if a.counts else None
+        fwd = forward_build(date.fromisoformat(a.forward_asof), json.load(open(os.path.join(here, "stepback_w150_1.json"))), counts)
+        led["forward"] = fwd
     o = safe_out(a.out)
     with open(o, "w") as f:
         json.dump(led, f, indent=1)
     if a.md:
         m = safe_out(a.md)
         with open(m, "w") as f:
-            f.write(md(led, meas))
+            f.write(md(led, meas) + (forward_md(fwd) if fwd else ""))
     print(json.dumps(led["p3"]))
 
 
