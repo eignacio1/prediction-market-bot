@@ -229,7 +229,38 @@ END OF BLOCK
 ```
 
 
+
+### W160.6 — MUSE FEED, END TO END: THE BOT GETS MUSE'S FILES EVERY DAY (fire as a sixth terminal, or first in Wave 161)
+
+```
+W160.6 - RUNNING / DEPTH (D1 qualitative + availability; the only Muse feed the bot reads is a week stale) - MODEL: Sonnet
+PURPOSE: Muse writes its snapshot files daily, but the box's copy (qualitative_data/archive_vendor/snapshots/, MANIFEST archive_sha 8243720d) stops at
+2026-12-08 22:00Z. Vendoring (scripts/muse_snapshot_vendor.py) is a manual step pinned to one archive SHA, the pin is also H-DEPTH-NHL-1's frozen pin,
+and no job refreshes it. Build the end-state feed once: a daily refresh into a LIVE directory, kept separate from frozen-test pins, with a
+freshness alarm. Every current and future Muse family then reaches the bot without anyone remembering to copy it.
+
+READ FIRST: COMMON_RULES_W160.md, src/prediction_market_bot/archive_intake/snapshots.py (vendored_dir, families, manifest, PIT rule), scripts/muse_snapshot_vendor.py,
+archive_intake/nba_refs.py, decision_trees/filters/nhl_depth.py (NHL_MUSE_DIR, assert_pit), the H-DEPTH-NHL-1 PREREG (its pin), .github/workflows/*.yml (patterns;
+the box-task workflow shows how jobs commit), RUNTIME_REGISTRY.toml, rule 10 (the archive is read-only).
+1. Two directories: `.../snapshots/live/<sport>/` refreshed daily, and `.../snapshots/pinned/<test-id>/` for frozen tests (H-DEPTH-NHL-1 keeps its pin;
+   move its files there, byte-identical, with tests). Readers take live by default; a frozen test's reader takes its pin.
+2. A daily GitHub Actions workflow (after Muse's goalies run, about 22:30Z) that reads the private archive with secret ARCHIVE_READ_TOKEN (a read-only
+   fine-grained token Earl creates; never in code), runs muse_snapshot_vendor.py into live/ for the enabled families, verifies the manifest and
+   sizes, and commits data-only to main. If the secret is absent it exits 0 with one line saying so. A RUNTIME_REGISTRY entry and a docs_guard
+   allowance for data-only commits.
+3. A freshness alarm in the governance scan: live snapshot_last older than 36 h while Muse's HEARTBEAT shows the family ran = RED.
+4. The same row contract for every family (as the goalie files): snapshot_at_utc, game date / id, team, the family's fields, source; an
+   unknown family is refused, not guessed.
+5. Nothing reads live/ on the box until its family is enabled (PM_MUSE_SNAPSHOT_FAMILIES), as now. Handoff (10 min): the workflow, the dirs, the alarm,
+   what Earl must create (the secret's exact name and scope), and "not verified".
+END OF BLOCK
+```
+
 ## Needs your decision
+> **SW-11 12-15 19:30 PT: one action only you can take.** Create a fine-grained GitHub token, read-only, for repository eignacio1/sports-intel-archive
+> (Contents: Read), and save it as Actions secret ARCHIVE_READ_TOKEN in eignacio1/prediction-market-bot. Without it the bot's copy of Muse's files
+> stays frozen at 12-08 (W160.6 builds the daily refresh that uses it).
+
 > **SW-11, 12-15:** (1) send the Muse message (`04_EXECUTION/MUSE_MONDAY_2026-12-15_DRAFT.md`, paste section); (2) after tonight's Look 3, your ruling on DEMO_BOOK_PRICING (#788; `12_EXPLORATORY/demo_pricing/DECISION_DEMO_PRICING.md`).
 
 > **RULED 2026-12-08 22:14 PT (operator: "Yes you have my approval for the recommendations regarding operator decisions"): all three as recommended.** (1) vendor switch stays on; #769 rebased as #770 and merged by the window. (2) wait for 154.1, then decide (b) as a labeled secondary read. (3) stop t4-mlb until MLB spring training: the window adds a stop task after 154.2 lands (154.2 owns box_tasks.py this wave), registry status in the same PR. Was: SW-11, Wave 153 close - three for the morning:
