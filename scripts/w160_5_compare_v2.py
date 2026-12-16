@@ -42,7 +42,7 @@ def main():
     layer = PL.load_frozen(Path(a.models))
     ws = PL.load_week_stats(Path(a.cache), range(2018, a.season + 1), PL.RUNTIME_COLS)
     ro = DA.roster_asof(layer, ws, a.season, a.week)
-    g = pd.read_parquet(Path(a.cache) / "games.parquet")
+    g = pd.read_parquet(Path(a.cache) / "games.parquet")  # ledger-read-ok: offline schedule cache (games.parquet, ~1 MB, one row per game), not a ledger; script runs on a laptop only
     g = g[(g.season == a.season) & (g.week == a.week) & (g.game_type == "REG")]
     by_pid = {x['pid']: x for recs in ro.by_key.values() for x in recs}
     rows = []
