@@ -25,3 +25,11 @@ The first game to catch is Thursday night, 12-17 into 12-18.
 Nothing is switched on and no real money is involved. I prepared the three parlay loggers (NFL same-game, NFL multi-game, NBA multi-game) so the window can turn them on one evening at a time: one test plan to approve, the memory each needs, how to check each after a game day, and the exact edits.
 The honest part: the NFL ones will mostly give us coverage counts this season, not an answer. About 4 weeks of games are left and almost no parlays show a price. The real answer, if there is one, comes from the NBA one.
 Watch: the NFL same-game logger is the heaviest on the server's memory.
+
+## W160.4 — NHL engine can now price the whole board (plain English)
+- The NHL engine used to feed nothing; every NHL price came from the old frozen model. It now produces one full simulated game per matchup: scores, periods, and who scored, assisted and saved.
+- It is a building block only. Nothing runs, nothing is switched on, no orders, no real money.
+- Two new tests are written up for your approval, not started: (1) does the engine's price route better than the current one, and (2) first-ever prices for NHL team totals and overtime, which have no price today (Kalshi lists about 490 games of each).
+- Player markets (goals, points, assists, goalie saves) are proposed too. First-goal markets can't be priced this way.
+- Not ready yet: period prices are a shape until we measure real period scoring, and the player prices need a player-data feed and league rates that don't exist yet.
+- Your call: approve the two drafts by name, and the start date I assumed (2026-12-21).

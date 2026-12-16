@@ -1735,3 +1735,4 @@
 | 2026-12-16T02:52:05Z | W159.4 | CLOSED — W159.4: pooled PREREG DRAFT (H-COMBO-POOLED-1), fixture memory per runner, one read-only readback task, three prepared patches (never applied); nothing switched on or run on the box (commit `cdbb589`) |
 | 2026-12-16T03:22:16Z | TBD | W160.1 board_draws: one GameDraws contract, ticker->Leg parser, shared pricer, dual-p routing record, challenger runner (default OFF). PURPOSE: D4/D6 - one board every engine feeds |
 | 2026-12-16T03:32:08Z | GG x1 (engine_v2.simulate tie leak) | W160.2-A NBA end-state means (v4_pam) + every NBA family from one GameDraws. PURPOSE: moves D4/D6 NBA whole board from one engine; single deliverable nba_engine/board_draws_v2 on 160.1's contract |
+| 2026-12-16T03:50:45Z | W160.4 | CLOSED — W160.4/4-A: NHL engine emits GameDraws + skater/goalie layer; two PREREG drafts; default OFF, no runner; PR 795. (commit `feaa7b6`) |
