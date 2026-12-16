@@ -79,7 +79,7 @@ def report(json_path: str, md_path: str) -> None:
 
     root = Path(__file__).resolve().parent.parent
     reg = set(re.findall(r"KX[A-Z0-9]+", (root / "src/prediction_market_bot/c5_execution/market_type_registry.py").read_text()))
-    doc = json.load(open(json_path))
+    doc = json.load(open(json_path))  # ledger-read-ok: the committed survey snapshot (~340 kB), read once by a one-off report
     out = [f"# Kalshi series survey, open now ({doc['surveyed_at']})", "",
            "Public `/series?category=Sports` + `/markets?status=open` per series, $0, read-only (`scripts/board_draws_series_survey.py`). "
            f"Counts cap at {doc['cap']} per series. **The registry is not edited by this file**: the unregistered game-scoped rows are the list "

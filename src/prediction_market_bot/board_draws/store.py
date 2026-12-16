@@ -48,7 +48,7 @@ def load(root: str, game_key: str) -> Optional[GameDraws]:
     p = path_for(root, sport, suffix)
     if not os.path.exists(p):
         return None
-    with np.load(p, allow_pickle=False) as z:
+    with np.load(p, allow_pickle=False) as z:  # ledger-read-ok: one game's draws file (<= a few MB), the unit the runner holds at a time
         m = json.loads(str(z["__meta__"]))
         players = {tuple(k): z[f"p{i}"] for i, k in enumerate(m["player_keys"])}
         periods = {n: (z[f"ph{j}"], z[f"pa{j}"]) for j, n in enumerate(m["periods"])} or None
