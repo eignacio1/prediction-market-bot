@@ -452,14 +452,18 @@ def cell_files(directory: Path, sport: str, prefix: str = "") -> list[Path]:
     return sorted(p for c in GAME_CELLS[sport] for p in d.glob(f"{prefix}{c}_*.jsonl"))
 
 
+_MLB_COLS = ["season", "game_type", "status", "start_utc"]
+
+
 def _mlb_starts(repo: Path) -> list[datetime]:
     import pandas as pd
     from prediction_market_bot.pregame_shadow.mlb_forecaster import is_placeholder_start
     cache = repo / "exp_output" / "MLB_GAME" / "cache_w47"
-    g = pd.read_parquet(cache / "games.parquet")
+    cols = _MLB_COLS      # W157.4: only the four columns used below (the cache has ~60; reading all added ~100 MB)
+    g = pd.read_parquet(cache / "games.parquet", columns=cols)
     cur = cache / "games_current.parquet"
     if cur.exists():
-        c = pd.read_parquet(cur)
+        c = pd.read_parquet(cur, columns=cols)
         g = pd.concat([g[~g.season.isin(c.season.unique())], c], ignore_index=True)
     g = g[g.game_type.isin(["R", "F", "D", "L", "W"])]
     g = g[~g.status.astype(str).str.lower().str.contains("|".join(_NOT_STARTED))]
@@ -472,7 +476,10 @@ def _mlb_starts(repo: Path) -> list[datetime]:
 
 def _nfl_starts(repo: Path) -> list[datetime]:
     import pandas as pd
-    s = pd.read_parquet(repo / "exp_output" / "NFL" / "cache_w47" / "schedule_extended.parquet")
+    p = repo / "exp_output" / "NFL" / "cache_w47" / "schedule_extended.parquet"
+    import pyarrow.parquet as pq
+    have = set(pq.ParquetFile(p).schema_arrow.names)
+    s = pd.read_parquet(p, columns=[c for c in ("gameday", "gametime") if c in have])   # W157.4: two columns of ~50
     et = ZoneInfo("America/New_York")
     out = []
     for r in s.itertuples():
@@ -498,11 +505,16 @@ def _nhl_starts(repo: Path, now: datetime) -> list[datetime]:
     return out
 
 
-def _nba_starts(repo: Path, season_type: int) -> list[datetime]:
+def _nba_games(repo: Path) -> list:
     import sys
     sys.path.insert(0, str(repo / "scripts"))
     import run_nba_pregame_shadow as nba     # reuse the arm's own game loader
-    games = nba.load_games(repo / "data" / "raw" / "nba")
+    return nba.load_games(repo / "data" / "raw" / "nba")
+
+
+def _nba_starts(repo: Path, season_type: int, games: Optional[list] = None) -> list[datetime]:
+    if games is None:
+        games = _nba_games(repo)
     return [t for t in (_parse(g.get("start_time_utc")) for g in games if g.get("season_type") == season_type) if t]
 
 
@@ -517,11 +529,11 @@ def _nba_engine_starts(repo: Path) -> list[datetime]:
     return [t.to_pydatetime() for t in tips]
 
 
-def _all_sport_starts(repo: Path, now: datetime) -> list[datetime]:
+def _all_sport_starts(repo: Path, now: datetime, fns: Optional[tuple] = None) -> list[datetime]:
     """NBA + NFL + NHL starts (the sports the board and the arm orders run in). Unreadable sports are skipped; all unreadable raises."""
     out: list = []
     errs = 0
-    for fn in (lambda: _nba_engine_starts(repo), lambda: _nfl_starts(repo), lambda: _nhl_starts(repo, now)):
+    for fn in fns or (lambda: _nba_engine_starts(repo), lambda: _nfl_starts(repo), lambda: _nhl_starts(repo, now)):
         try:
             out += fn()
         except Exception:
@@ -531,12 +543,27 @@ def _all_sport_starts(repo: Path, now: datetime) -> list[datetime]:
     return out
 
 
+def _iter_tail_lines(p: Path, nbytes: int):
+    """W157.4: the lines ``_tail_lines`` returns, one at a time (the last ``nbytes`` of the file, the first line dropped when the file
+    is longer than that). Same text for any ledger whose rows are separated by ``\n`` / ``\r\n`` (json.dumps rows hold no other separator)."""
+    with p.open("rb") as f:
+        f.seek(0, os.SEEK_END)
+        size = f.tell()
+        f.seek(max(0, size - nbytes))
+        first = size > nbytes
+        for raw in f:
+            if first:
+                first = False
+                continue
+            yield raw.rstrip(b"\r\n").decode("utf-8", "replace")
+
+
 def _t1_last(logs: Path, until: datetime) -> Optional[datetime]:
     p = logs / "audit_mlb.jsonl"
     if not p.exists():
         return None
     best = None
-    for ln in _tail_lines(p, 12_000_000):        # ~2-3 days of audit rows; PT-/PG- sessions are the T1 pipeline
+    for ln in _iter_tail_lines(p, 12_000_000):   # ~2-3 days of audit rows; PT-/PG- sessions are the T1 pipeline
         if '"session_id": "PT-' not in ln and '"session_id": "PG-' not in ln:
             continue
         try:
@@ -607,6 +634,31 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
     except Exception as e:
         mlb_err = f"MLB games cache: {type(e).__name__}"
 
+    # W157.4: each schedule source is read once per pass and shared by every arm that judges against it (the NFL schedule was read 7
+    # times, the NBA event schedule 10, the NBA season JSONs 4); a source that fails fails the same way for every arm, as before
+    memo: dict = {}
+
+    def once(key, fn):
+        def call():
+            if key not in memo:
+                try:
+                    memo[key] = (True, fn())
+                except Exception as e:
+                    memo[key] = (False, e)
+            ok, v = memo[key]
+            if ok:
+                return v
+            raise v
+        return call
+
+    nfl_s = once("nfl", lambda: _nfl_starts(repo))
+    nba_eng_s = once("nba_eng", lambda: _nba_engine_starts(repo))
+    nhl_s = once("nhl", lambda: _nhl_starts(repo, now))
+    nba_games = once("nba_games", lambda: _nba_games(repo))
+    nba_s = lambda st: once(("nba", st), lambda: _nba_starts(repo, st, nba_games()))   # noqa: E731
+    nba_s1, nba_s2 = nba_s(1), nba_s(2)
+    all_s = once("all", lambda: _all_sport_starts(repo, now, (nba_eng_s, nfl_s, nhl_s)))
+
     def qb_files():
         # the QB arm's ledgers are NFLQB_{market_type}_{band}.jsonl; exact cell names, same rule as the others
         return cell_files(repo / "exp_output" / "PREGAME_SHADOW_NFLQB", "NFL", "NFLQB_")
@@ -616,7 +668,7 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
         if not nfl_v3_flag_on(repo):
             return []
         since = _v3_live_since(repo)
-        return [t for t in _nfl_starts(repo) if since is None or t >= since]
+        return [t for t in nfl_s() if since is None or t >= since]
 
     def v3_files():
         # W141.4: NFLV3_{market_type}_{band}.jsonl; exact cell names. _attempts.jsonl is deliberately outside the glob
@@ -671,47 +723,47 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
 
     return [
         arm("mlb_shadow", mlb_starts_fn, lambda: last_ts_in_files(cell_files(led, "MLB", "MLB_"), until=now)),
-        arm("nfl_shadow", lambda: _nfl_starts(repo), lambda: last_ts_in_files(cell_files(led, "NFL", "NFL_"), until=now)),
-        arm("nfl_qb_challenger", lambda: _nfl_starts(repo),
+        arm("nfl_shadow", lambda: nfl_s(), lambda: last_ts_in_files(cell_files(led, "NFL", "NFL_"), until=now)),
+        arm("nfl_qb_challenger", lambda: nfl_s(),
             lambda: last_ts_in_files(qb_files(), until=now), row_times_fn=lambda: row_times_in_files(qb_files(), until=now)),
         arm("nfl_v3_challenger", v3_starts,
             lambda: last_ts_in_files(v3_files(), until=now), row_times_fn=lambda: row_times_in_files(v3_files(), until=now)),
-        arm("nfl_passyds_snap", lambda: [t for t in _nfl_starts(repo) if t >= PASSYDS_LIVE_SINCE],
+        arm("nfl_passyds_snap", lambda: [t for t in nfl_s() if t >= PASSYDS_LIVE_SINCE],
             lambda: last_ts_in_files(passyds_files(), until=now),
             row_times_fn=lambda: row_times_in_files(passyds_files(), until=now)),
-        arm("nhl_shadow", lambda: _nhl_starts(repo, now),
+        arm("nhl_shadow", lambda: nhl_s(),
             lambda: last_ts_in_files(cell_files(repo / "data" / "shadow" / "nhl", "NHL"), until=now)),
-        arm("nba_engine_v1", lambda: _nba_engine_starts(repo),
+        arm("nba_engine_v1", lambda: nba_eng_s(),
             lambda: last_ts_in_files([repo / "exp_output" / "NBA_ENGINE_LIVE" / "rows.jsonl"], keys=("logged_at",), until=now)),
-        arm("nba_engine_v2", lambda: _nba_engine_starts(repo),
+        arm("nba_engine_v2", lambda: nba_eng_s(),
             lambda: last_ts_in_files([repo / "exp_output" / "NBA_ENGINE_LIVE_V2" / "rows.jsonl"], keys=("logged_at",), until=now)),
-        arm("nba_engine_v3", lambda: _nba_engine_starts(repo),
+        arm("nba_engine_v3", lambda: nba_eng_s(),
             lambda: last_ts_in_files([repo / "exp_output" / "NBA_ENGINE_LIVE_V3" / "rows.jsonl"], keys=("logged_at",), until=now)),
-        arm("nba_preseason_shadow", lambda: _nba_starts(repo, 1), lambda: last_ts_in_files(cell_files(pre, "NBA", "NBA_"), until=now)),
-        arm("nba_shadow", lambda: _nba_starts(repo, 2), lambda: last_ts_in_files(cell_files(led, "NBA", "NBA_"), until=now)),
-        arm("nba_player_points_shadow", lambda: _nba_starts(repo, 2),
+        arm("nba_preseason_shadow", lambda: nba_s1(), lambda: last_ts_in_files(cell_files(pre, "NBA", "NBA_"), until=now)),
+        arm("nba_shadow", lambda: nba_s2(), lambda: last_ts_in_files(cell_files(led, "NBA", "NBA_"), until=now)),
+        arm("nba_player_points_shadow", lambda: nba_s2(),
             lambda: last_ts_in_files(sorted(led.glob("NBA_NBA_PLAYER_POINTS_*.jsonl")), until=now)),
-        arm("nba_player_points_minutes_shadow", lambda: _nba_starts(repo, 2),
+        arm("nba_player_points_minutes_shadow", lambda: nba_s2(),
             lambda: last_ts_in_files(sorted((repo / "exp_output" / "PREGAME_SHADOW_EXP040").glob("NBAMIN_*.jsonl")), until=now)),
         arm("t1_mlb", mlb_starts_fn, lambda: _t1_last(logs, now)),
         arm("t4_mlb", mlb_starts_fn, lambda: last_ts_in_files([logs / "t4_mlb_cycle_log.jsonl"], nbytes=262144, until=now)),
-        *[arm(k, when_installed(d, lambda: _nba_engine_starts(repo)) if k.endswith("_c1") else (lambda: _nba_engine_starts(repo)),
+        *[arm(k, when_installed(d, lambda: nba_eng_s()) if k.endswith("_c1") else (lambda: nba_eng_s()),
               (lambda d=d: last_ts_in_files(dir_files(d, "NBAENG_*.jsonl"), until=now)))
           for k, d in props.items()],
-        arm("ride_board", lambda: _all_sport_starts(repo, now),
+        arm("ride_board", lambda: all_s(),
             lambda: last_ts_in_files([logs / "ride_board" / "decisions.jsonl"], until=now)),
-        arm("arm_orders", lambda: _all_sport_starts(repo, now),
+        arm("arm_orders", lambda: all_s(),
             lambda: last_ts_in_files([logs / "arm_orders" / "orders.jsonl"], until=now)),
-        arm("nba_combo_shadow", when_installed(combo, lambda: _nba_engine_starts(repo)),
+        arm("nba_combo_shadow", when_installed(combo, lambda: nba_eng_s()),
             lambda: last_ts_in_files(dir_files(combo, "*.jsonl"), until=now)),
-        arm("combo_rfq_demo", when_installed(repo / "exp_output" / "COMBO_RFQ_DEMO", lambda: _nba_engine_starts(repo)),
+        arm("combo_rfq_demo", when_installed(repo / "exp_output" / "COMBO_RFQ_DEMO", lambda: nba_eng_s()),
             lambda: last_ts_in_files(dir_files(repo / "exp_output" / "COMBO_RFQ_DEMO", "*.jsonl"), until=now)),
         # W147.5 / GG-2050: pass_log.jsonl is written on every pass (idle included), so it must not satisfy the probe.
-        arm("nhl_inplay_shadow", when_installed(inplay, lambda: _nhl_starts(repo, now)),
+        arm("nhl_inplay_shadow", when_installed(inplay, lambda: nhl_s()),
             lambda: last_ts_in_files([f for f in dir_files(inplay, "*.jsonl") if f.name != "pass_log.jsonl"], until=now)),
-        arm("nhl_inplay_t5_shadow", when_installed(inplay, lambda: _nhl_starts(repo, now)),
+        arm("nhl_inplay_t5_shadow", when_installed(inplay, lambda: nhl_s()),
             lambda: last_ts_in_files(dir_files(inplay, "*_T5.jsonl"), until=now)),
-        arm("nfl_inplay_shadow", when_installed(nfl_inplay, lambda: _nfl_starts(repo)),
+        arm("nfl_inplay_shadow", when_installed(nfl_inplay, lambda: nfl_s()),
             lambda: last_ts_in_files([f for f in dir_files(nfl_inplay, "*.jsonl") if f.name != "pass_log.jsonl"], until=now)),
     ]
 
