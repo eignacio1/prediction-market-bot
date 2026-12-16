@@ -244,3 +244,93 @@ def test_cluster_cut_applies_only_when_switch_on(env):
     env.sw["PROPS_SIZE_FOR_CUTS"] = "on"
     r = _same_ticker_two_leaves(env)
     assert r["event"] == pao.SKIP_EVENT and r["reason"].startswith("size_zero:") and len(env.client.calls) == 1
+
+
+# ---- W156.5 (B-148): prop skips carry the logged YES mid, so D6 layer 2 is credited from them -------------------------------
+
+def test_skip_after_field_check_carries_mid_yes_and_credits_layer2(env):
+    from prediction_market_bot.decision_trees.coverage import price_evidence
+    r = go(env, row(mid=0.64, start="2026-12-02T09:30:00+00:00"))  # outside_band skip: no price_yes, but the market was read
+    assert r["reason"] == "outside_band" and "price_yes" not in r and r["mid_yes"] == 0.64
+    assert price_evidence(lines(env)) == {("NBA_PLAYER_POINTS", "T3")}
+
+
+def test_rows_before_the_field_check_carry_no_price_and_credit_nothing(env):
+    from prediction_market_bot.decision_trees.coverage import price_evidence
+    r = go(env, row(applied=False))  # no_split_applied: ineligible, never read the market
+    assert "mid_yes" not in r and price_evidence(lines(env)) == set()
+
+
+def test_order_row_golden_price_fields_and_flat_stake_unchanged(env):
+    r = go(env, row(mid=0.70))
+    assert (r["price_yes"], r["mid_yes"], r["stake_usd"], r["side"]) == (0.70, 0.70, 1.0, "yes")
+    assert env.client.calls[0]["mid_price"] == 0.70 and env.client.calls[0]["size_usd"] == 1.0
+
+
+def test_d6_read_slim_loader_keeps_mid_yes():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("d6r", Path(pao.__file__).resolve().parents[3] / "scripts" / "d6_read.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert "mid_yes" in m.ORDER_KEYS
+
+
+# ---- W156.5: props_arm_orders_read --counts (counts and prices only) ----------------------------------------------------------
+
+def _par():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("par2", Path(pao.__file__).resolve().parents[3] / "scripts" / "props_arm_orders_read.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+def test_counts_per_day_cell_taker_share_and_cancels(env, tmp_path):
+    par = _par()
+    go(env, row())                                   # placed oid-1, fills below
+    go(env, row(ticker="KXNBAPTS-26DEC01AAABBB-P2-20"))  # placed oid-2, no fill
+    go(env, row(start="2026-12-02T09:30:00+00:00", ticker="KXNBAPTS-26DEC01AAABBB-P3-20"))  # skip
+    cells, orders = par.counts_from_log(env.log, "2000-01-01")
+    assert set(orders) == {"oid-1", "oid-2"}
+    fills = {"oid-1": [3.0, 3.0]}                    # 3 contracts, all taker
+    cancels = {"oid-2": "cancel_ok"}
+    rep = par.counts_report(cells, orders, cancels, fills)
+    (d,) = rep["per_day_cell"]
+    assert (d["placed"], d["skipped"], d["orders_filled"], d["contracts_filled"], d["taker_share"]) == (2, 1, 1, 3.0, 1.0)
+    assert d["cancels"] == {"no_cancel_event": 1, "cancel_ok": 1}
+    assert rep["totals"]["orders_with_taker_fill"] == 1 and "production" in rep["price_source"]
+
+
+def test_page_fills_keeps_only_our_orders_and_sums_taker():
+    par = _par()
+    pages = [{"fills": [{"order_id": "a", "count": 2, "is_taker": True}, {"order_id": "zz", "count": 9}], "cursor": "c"},
+             {"fills": [{"order_id": "a", "count_fp": "1.0", "is_taker": False}], "cursor": ""}]
+    class C:
+        def _get(self, path, params=None, authenticated=False):
+            assert authenticated is True
+            return True, pages.pop(0)
+    import time as _t; real = _t.sleep; _t.sleep = lambda s: None
+    try:
+        got, ok = par.page_fills(C(), 0, {"a"})
+    finally:
+        _t.sleep = real
+    assert ok and got == {"a": [3.0, 2.0]}
+
+
+def test_price_source_label_is_pinned_to_the_unauthenticated_getter():
+    import inspect
+    from prediction_market_bot.c5_execution import demo_fill_policy as pol
+    from prediction_market_bot.c5_execution.kalshi_client import KalshiMarketClient as K
+    assert "get_market_book" in inspect.getsource(pol.decide)
+    book = inspect.getsource(K.get_market_book)
+    assert "authenticated=True" not in book and "self._get(" in book          # -> _price_discovery_url() = production (T-114)
+    assert "_price_discovery_url()" in inspect.getsource(K._get)
+
+
+def test_counts_task_is_allowlisted_read_only():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("bt", Path(pao.__file__).resolve().parents[3] / "scripts" / "box_tasks.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    cmd = next(v for k, v in vars(m).items() if isinstance(v, dict) and "props_arm_orders_counts_read" in v)["props_arm_orders_counts_read"]
+    assert "props_arm_orders_read.py --counts" in cmd and "MemoryMax" in cmd

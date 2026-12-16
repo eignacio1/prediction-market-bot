@@ -17,6 +17,9 @@ deploy runner has no project venv). Two questions, in order:
    hand (`systemctl restart t4-mlb`). No cron or timer is added (needs the
    operator's authorization).
 
+0. (W155.5) Is t4-mlb registered `paused` in RUNTIME_REGISTRY.toml? Then it is stopped on purpose (MLB off-season): verdict
+   "paused", restart_t4=false, nothing else is looked up. `--check-paused` lets healthcheck.sh ask the same question.
+
 pmbot-web-dashboard is not decided here; it keeps restarting on every deploy.
 """
 from __future__ import annotations
@@ -25,6 +28,7 @@ import argparse
 import ast
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.request
@@ -39,6 +43,42 @@ RESTART = "restart"
 NOT_NEEDED = "not_needed"
 SKIP_LIVE = "skip_live_game"
 SKIP_UNKNOWN = "skip_game_state_unknown"
+PAUSED = "paused"
+
+REGISTRY = "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml"
+T4_SERVICE_KEY = "systemd|t4-mlb.service"
+
+
+def t4_mlb_pause(repo_root: Path) -> tuple[bool, str]:
+    """W155.5: is t4-mlb.service registered as paused (RUNTIME_REGISTRY.toml `status = "paused"`)?
+
+    The ONE reader every restart path uses (this policy, vps_deploy.sh retry, healthcheck.sh, deploy_truth), so a
+    stopped service is not restarted by a deploy and not reported as a failure. stdlib only and line-based on purpose:
+    this file runs under the box's and Actions' system python3, which may predate tomllib. Fail-safe: anything
+    unreadable means NOT paused (the old behaviour: a down service is loud, never silently skipped)."""
+    try:
+        text = (repo_root / REGISTRY).read_text(encoding="utf-8")  # ledger-read-ok: RUNTIME_REGISTRY.toml is a small config file, not a ledger
+    except OSError:
+        return False, ""
+    block: list[str] | None = None
+    for ln in text.splitlines():
+        if ln.strip() == "[[component]]":
+            if block is not None and any(b.strip() == f'key = "{T4_SERVICE_KEY}"' for b in block):
+                break
+            block = []
+        elif block is not None:
+            block.append(ln)
+    if block is None or not any(b.strip() == f'key = "{T4_SERVICE_KEY}"' for b in block):
+        return False, ""
+    fields = {}
+    for b in block:
+        m = re.match(r'^(status|paused_since|paused_reason)\s*=\s*"(.*)"\s*$', b.strip())
+        if m:
+            fields[m.group(1)] = m.group(2)
+    if fields.get("status") != "paused":
+        return False, ""
+    since = fields.get("paused_since", "?")
+    return True, f"paused since {since}: {fields.get('paused_reason', 'no reason recorded')}"
 
 
 def _module_file(src_root: Path, dotted: str) -> Path | None:
@@ -163,11 +203,28 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--before", default="")
     ap.add_argument("--after", default="")
     ap.add_argument("--repo", default=".")
+    ap.add_argument("--check-paused", action="store_true",
+                    help="W155.5: print PAUSED and exit 0 if t4-mlb is registered paused, else exit 1 (healthcheck.sh)")
     ap.add_argument("--pending", action="store_true",
                     help="retry a previously skipped restart (GG-661): code is already pulled, only the "
                          "live-game check decides")
     args = ap.parse_args(argv)
     repo = Path(args.repo).resolve()
+    paused, why_paused = t4_mlb_pause(repo)
+    if args.check_paused:
+        if paused:
+            print(f"PAUSED -- t4-mlb {why_paused}")
+        return 0 if paused else 1
+    if paused:
+        # No restart, no pending marker, no live-game lookup: the service is stopped on purpose.
+        print(f"t4-mlb restart decision: {PAUSED} -- PAUSED, not restarted ({why_paused})")
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+                fh.write(f"restart_t4=false\nverdict={PAUSED}\n")
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                fh.write(f"t4-mlb **PAUSED** (registry), not restarted: {why_paused}.\n")
+        return 0
     closure = import_closure(repo)
     changed = None if args.pending else changed_files(repo, args.before, args.after)
     schedule = None

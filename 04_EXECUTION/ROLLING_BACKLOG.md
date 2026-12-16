@@ -189,6 +189,13 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** gap burner consolidates 2026 MLB gaps whose code runs again in 2027 (operator 12-05: gap log under 100)
 - **source:** SW-10 12-05
 
+### B-205 · Spring restart of t4-mlb: before MLB spring training (late Feb 2027) enable + start t4-mlb.service, set its RUNTIME_REGISTRY status back to live, re-render RUNTIME_MAP, confirm healthcheck / deploy_truth read it active and the cycle log writes
+
+- order 102 · lane: flex · rank: execution · wave: 155
+- **measure:** PLUMBING (RUNNING R1: t4-mlb.service built-OFF gate season -> running); MLB T4M-PROJ is the one ACTIVE cell
+- **why:** W155.5 paused it 2026-12-09 (operator-approved 12-08 22:14 PT: 133 MB at the evening's lowest hour, MLB idle, memory is the gate in front of the NFL ARITH cells, NHL in-play install, props demo orders and Muse logging keys). Every restart path reads the paused status (deploy_restart_policy.t4_mlb_pause), so it stays down until the registry says live. Needs a start box task or the operator's hand; no start task exists yet. | W155.5.
+- **source:** W155.5
+
 ## PARKED — out of scope until the operator says otherwise
 
 ### B-001 · NBA engine v3 (EXP-044c): installed 11-04 03:30Z; log every game (5 of 11 missed on 11-04, OOM) and read its first week
