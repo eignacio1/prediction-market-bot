@@ -7,3 +7,11 @@
 
 ## W159.1 - landing four finished pieces of work
 Two of the four are now in the main codebase: the restated fill-rate read, and the memory cuts for three evening jobs. The other two (the power ledger and the NFL multi-game shadow) have passed everything locally and are waiting on the automated checks. Nothing was switched on, no real money is involved, and nothing ran on the live box. The memory cuts are measured only on a laptop; the real proof is the box memory reading after the next deploy. One call for you or the window: one check was relaxed with a plain note, since a 31 MB file is now read in one pass.
+
+## W159.2 — NHL routing draft (2026-12-16)
+- **What it is:** a drafted plan for where NHL bets should go, bet type by bet type. Nothing is switched on, and real money at risk is still zero.
+- **The picture:** NHL's current routing loses a little going forward, and we have enough games to see a loss that size. The draft stops betting 20 of the 30 NHL spots and leaves the puck-line spots alone, as instructed.
+- **Good news on the live test:** the puck-line test we're running reads game records, not our bets, so changing our bets cannot disturb it.
+- **Catch:** a side rule in the router can still place bets in a spot we turned off. I logged it as a gap; it needs a count from the box before we know how big it is.
+- **Your calls, after Look 3:** approve the 20 changes; keep all 10 puck-line spots or only 3; whether that side rule may override a turned-off spot.
+- **Moved:** PROOF (a routing answer per NHL spot). Not verified on the box: which map version it runs (the repo says the original).
