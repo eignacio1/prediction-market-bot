@@ -1102,6 +1102,20 @@ mirrors = []
 command = "nfl_event_store.yml"
 
 [[component]]
+key = "workflow|muse_live_refresh.yml"
+kind = "workflow"
+source = ".github/workflows/muse_live_refresh.yml"
+status = "live"
+reviewed = true
+purpose = "W160.6: twice daily (22:37Z, 04:37Z) copies Muse's snapshot files from the private archive (read-only, secret ARCHIVE_READ_TOKEN) into qualitative_data/archive_vendor/snapshots/live/ and commits data-only to main; no secret = one line and exit 0; frozen pins under snapshots/pinned/ are never touched; nothing reads live/ on the box until its family is in PM_MUSE_SNAPSHOT_FAMILIES"
+pillar = "DEPTH"
+writes = ["qualitative_data/archive_vendor/snapshots/live/"]
+alarm = "scripts/muse_freshness.py in the governance scan (RED when the last refresh is over 36 h old, or a family is stale while Muse's heartbeat shows its jobs ran); Actions run status (exit 1 on a row-contract refusal)"
+schedule = "37 22 * * *"
+mirrors = []
+command = "muse_live_refresh.yml"
+
+[[component]]
 key = "cron|51 * * * *|scripts/thin_market_depth_capture.py"
 kind = "cron"
 source = "deploy/cron.thin_capture"

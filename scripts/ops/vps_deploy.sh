@@ -39,9 +39,11 @@ REMOTE_NAME="${REMOTE_REF%%/*}"
 REMOTE_BRANCH="${REMOTE_REF#*/}"
 GATE_TESTS=(tests/test_approval_path_invariants.py tests/test_golden_replay.py)
 
-# Same list as deploy.yml's paths-ignore (verified-non-code governance directories).
+# Same list as deploy.yml's paths-ignore (verified-non-code governance directories), plus the Muse live-feed data dir (W160.6: the daily
+# data-only refresh commit pulls with no gate and no restart; its readers re-read the files on every call).
 DOCS_ONLY_ROOTS=(03_DECISIONS/ 04_EXECUTION/ 11_MEMORY_HANDOFF/ 00_ADMIN/ 02_ARCHITECTURE_DESIGN/
-                 05_RESEARCH_EXPERIMENTS/ 07_TEST_VALIDATION_EVIDENCE/ 08_MODEL_RISK_GOVERNANCE/ 01_SPEC/)
+                 05_RESEARCH_EXPERIMENTS/ 07_TEST_VALIDATION_EVIDENCE/ 08_MODEL_RISK_GOVERNANCE/ 01_SPEC/
+                 qualitative_data/archive_vendor/snapshots/live/)
 # Tracked files under these roots are cron-regenerated runtime output (GG-130).
 REGEN_ROOTS=(exp_output/ data/ logs/ models/)
 

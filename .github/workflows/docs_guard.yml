@@ -43,3 +43,6 @@ jobs:
 
       - name: Asset registry (every structural asset has a consumer; reaches_tree is proven; orphans only shrink)
         run: python3 scripts/asset_registry.py check
+
+      - name: Muse snapshot manifests verify (W160.6: the daily data-only live/ commit and the frozen pins; no network)
+        run: python3 scripts/muse_snapshot_vendor.py --verify

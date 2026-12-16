@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-16T01:30:00Z (W159.4 — W159.4: pooled PREREG DRAFT (H-COMBO-POOLED-1), fixture memory per runner, one read-only readback task, three prepared patches (never applied); nothing switched on or run on the box) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0130Z_W159_4.md` for full session detail.
+**Last reviewed:** 2026-12-16T04:00:00Z (W160.6 — W160.6: daily Muse refresh into snapshots/live/, frozen pins in snapshots/pinned/, row contract, freshness alarm; needs Earl's ARCHIVE_READ_TOKEN) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0400Z_W160_6.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

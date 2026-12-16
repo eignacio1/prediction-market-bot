@@ -1,0 +1,302 @@
+{
+  "archive_newest_day": {
+    "lineups": "2026-12-15",
+    "refs": "2026-12-15"
+  },
+  "archive_repo": "eignacio1/sports-intel-archive",
+  "archive_sha": "4388e703f0b5d56f691e7dd5c634d49b6103a5dd",
+  "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
+  "families": [
+    "nba:lineups",
+    "nba:refs"
+  ],
+  "files": [
+    {
+      "bytes": 147881,
+      "path": "lineups-2026-11-10.jsonl",
+      "rows": 66,
+      "sha256": "d4f31ab2baa96280090f65ddbbbb04904ee340824e5b75d6730a60626f4a9614",
+      "snapshot_first": "2026-11-10T20:30:00Z",
+      "snapshot_last": "2026-11-11T03:00:00Z"
+    },
+    {
+      "bytes": 196765,
+      "path": "lineups-2026-11-11.jsonl",
+      "rows": 110,
+      "sha256": "cbaa05801683983489bc9210958c9a1baf0452adcbe8965dbc0a64ce6268121c",
+      "snapshot_first": "2026-11-11T20:30:00Z",
+      "snapshot_last": "2026-11-12T03:00:00Z"
+    },
+    {
+      "bytes": 77200,
+      "path": "lineups-2026-11-12.jsonl",
+      "rows": 44,
+      "sha256": "242cc1cdf26e3a93a8d80e04ca82d9eb24cc709c464d01e8e5761ec62bf0e33c",
+      "snapshot_first": "2026-11-12T20:30:00Z",
+      "snapshot_last": "2026-11-13T03:00:00Z"
+    },
+    {
+      "bytes": 180111,
+      "path": "lineups-2026-11-13.jsonl",
+      "rows": 99,
+      "sha256": "42811d63f3a8791e18f6b32faba4e1db2984fe9eb648841913bc1d2cd39c6db4",
+      "snapshot_first": "2026-11-13T20:30:00Z",
+      "snapshot_last": "2026-11-14T03:00:00Z"
+    },
+    {
+      "bytes": 106932,
+      "path": "lineups-2026-11-14.jsonl",
+      "rows": 55,
+      "sha256": "0da05873b5238cd214e5ffdad39d05637f7b2514c1faa3f6db55fbb2cbf1dc52",
+      "snapshot_first": "2026-11-14T20:30:00Z",
+      "snapshot_last": "2026-11-15T03:02:00Z"
+    },
+    {
+      "bytes": 180526,
+      "path": "lineups-2026-11-15.jsonl",
+      "rows": 99,
+      "sha256": "4a7a7b89b4f055e3082e717438611b77c754457eab813cbf9c14026bd169337e",
+      "snapshot_first": "2026-11-15T22:21:00Z",
+      "snapshot_last": "2026-11-16T03:01:00Z"
+    },
+    {
+      "bytes": 158516,
+      "path": "lineups-2026-11-16.jsonl",
+      "rows": 88,
+      "sha256": "b052dd3ac632d4e7e510189b3128ebacb28f03dabe444db089e6cca07bb0c17b",
+      "snapshot_first": "2026-11-16T20:33:00Z",
+      "snapshot_last": "2026-11-17T03:03:00Z"
+    },
+    {
+      "bytes": 96327,
+      "path": "lineups-2026-11-17.jsonl",
+      "rows": 55,
+      "sha256": "555144c25b3dddd46e3633f676308d868fb17fa728b5178f791c7582c2fff57c",
+      "snapshot_first": "2026-11-17T20:32:00Z",
+      "snapshot_last": "2026-11-18T03:02:00Z"
+    },
+    {
+      "bytes": 237002,
+      "path": "lineups-2026-11-18.jsonl",
+      "rows": 132,
+      "sha256": "477c6ccea4633ea2d39b1625cdcdcf0d5659bd470e9096c749bd03a3e44b6c73",
+      "snapshot_first": "2026-11-18T20:30:00Z",
+      "snapshot_last": "2026-11-19T03:00:00Z"
+    },
+    {
+      "bytes": 91183,
+      "path": "lineups-2026-11-19.jsonl",
+      "rows": 44,
+      "sha256": "45ba7294b7965d68cdeaf9bed2148269aa6c2f83830fe15dc81ffa9f58040c83",
+      "snapshot_first": "2026-11-19T20:30:00Z",
+      "snapshot_last": "2026-11-20T03:00:00Z"
+    },
+    {
+      "bytes": 190813,
+      "path": "lineups-2026-11-20.jsonl",
+      "rows": 111,
+      "sha256": "f8f80c53c720eb80654773ef2574a7d56902302308b59e5b571744c71e2ce3e9",
+      "snapshot_first": "2026-11-20T20:28:00Z",
+      "snapshot_last": "2026-11-21T03:02:00Z"
+    },
+    {
+      "bytes": 123241,
+      "path": "lineups-2026-11-21.jsonl",
+      "rows": 66,
+      "sha256": "e163bfe573ae494ec5cdab4d91d6912025c9283b49e2930b234823390b0035eb",
+      "snapshot_first": "2026-11-21T20:29:00Z",
+      "snapshot_last": "2026-11-22T03:01:00Z"
+    },
+    {
+      "bytes": 148238,
+      "path": "lineups-2026-11-22.jsonl",
+      "rows": 77,
+      "sha256": "d053cf949631319945105d796f9a2d59150f43d4c370afd88b4a1be651db113e",
+      "snapshot_first": "2026-11-22T20:28:00Z",
+      "snapshot_last": "2026-11-23T03:02:00Z"
+    },
+    {
+      "bytes": 178825,
+      "path": "lineups-2026-11-23.jsonl",
+      "rows": 101,
+      "sha256": "c2ecc64767ba64177448dcc31c66c1c52756b7a9f53488cc5c9b8b4cbe53caa0",
+      "snapshot_first": "2026-11-23T20:28:00Z",
+      "snapshot_last": "2026-11-24T02:59:00Z"
+    },
+    {
+      "bytes": 15999,
+      "path": "lineups-2026-11-24.jsonl",
+      "rows": 11,
+      "sha256": "c6b8ea0b843b61351ede74d9c4067d91467d201a7836bfa20044dfeb8ad07b39",
+      "snapshot_first": "2026-11-25T00:07:00Z",
+      "snapshot_last": "2026-11-25T04:18:28Z"
+    },
+    {
+      "bytes": 886,
+      "path": "lineups-2026-12-08.jsonl",
+      "rows": 2,
+      "sha256": "cb35c753bf2794b4681c2dfe3038c8de9b65eb1e37e2da00b5ab7a07d59ec6db",
+      "snapshot_first": "2026-12-08T23:57:52Z",
+      "snapshot_last": "2026-12-09T02:44:57Z"
+    },
+    {
+      "bytes": 537,
+      "path": "lineups-2026-12-15.jsonl",
+      "rows": 1,
+      "sha256": "4ba42fc3f823353962c2ae2515075c395809c068655f9e5f279d86c2493ff93f",
+      "snapshot_first": "2026-12-15T23:59:11Z",
+      "snapshot_last": "2026-12-15T23:59:11Z"
+    },
+    {
+      "bytes": 3760,
+      "path": "refs-2026-11-10.jsonl",
+      "rows": 12,
+      "sha256": "0d1034d31dba5902d524bcfc2d5cf0bdb5894ab1ecd3a72aeca4743880d08e9b",
+      "snapshot_first": "2026-11-10T14:56:45Z",
+      "snapshot_last": "2026-11-10T17:58:41Z"
+    },
+    {
+      "bytes": 6416,
+      "path": "refs-2026-11-11.jsonl",
+      "rows": 20,
+      "sha256": "c1abd21a806c451761cb1e8a9c1bac7e33fef0ca3e010987bdf608fcb5e824ae",
+      "snapshot_first": "2026-11-11T14:55:45Z",
+      "snapshot_last": "2026-11-11T17:58:39Z"
+    },
+    {
+      "bytes": 2562,
+      "path": "refs-2026-11-12.jsonl",
+      "rows": 8,
+      "sha256": "1f196a31d06d34f6586b3f70930a15be4ea385bf23a99765c0182ec298095777",
+      "snapshot_first": "2026-11-12T14:56:00Z",
+      "snapshot_last": "2026-11-12T17:58:44Z"
+    },
+    {
+      "bytes": 5706,
+      "path": "refs-2026-11-13.jsonl",
+      "rows": 18,
+      "sha256": "a64d8ce4abbf77c75a2b37e7180364b36bca191f1e3ec2334511eac1b0e6e13e",
+      "snapshot_first": "2026-11-13T14:55:55Z",
+      "snapshot_last": "2026-11-13T17:58:51Z"
+    },
+    {
+      "bytes": 3200,
+      "path": "refs-2026-11-14.jsonl",
+      "rows": 10,
+      "sha256": "5c9432b027f62f1d313e074f023f4e8f47cf378fe052aa6016df819b0482ac38",
+      "snapshot_first": "2026-11-14T14:55:49Z",
+      "snapshot_last": "2026-11-14T17:58:40Z"
+    },
+    {
+      "bytes": 5714,
+      "path": "refs-2026-11-15.jsonl",
+      "rows": 18,
+      "sha256": "0e291e529cdcf89668f1859fdc7199e7e534a33c3d7f4a5eb5287f4d0861e72a",
+      "snapshot_first": "2026-11-15T15:02:52Z",
+      "snapshot_last": "2026-11-15T18:26:39Z"
+    },
+    {
+      "bytes": 5110,
+      "path": "refs-2026-11-16.jsonl",
+      "rows": 16,
+      "sha256": "059b36ae8d9a356aa78959c79c86f448de1f53ff19e044aeb41b04730fc11f7d",
+      "snapshot_first": "2026-11-16T14:56:04Z",
+      "snapshot_last": "2026-11-16T17:59:16Z"
+    },
+    {
+      "bytes": 3198,
+      "path": "refs-2026-11-17.jsonl",
+      "rows": 10,
+      "sha256": "68fab47a26d84cd83f0f9775aaf32e14acc9ad611c1a657cea2edb30bee2890b",
+      "snapshot_first": "2026-11-17T14:56:58Z",
+      "snapshot_last": "2026-11-17T17:58:48Z"
+    },
+    {
+      "bytes": 4127,
+      "path": "refs-2026-11-18.jsonl",
+      "rows": 13,
+      "sha256": "33232fd1e8a099d666d79c3cb35956bd7a084b11612b193513805fce2fd733f4",
+      "snapshot_first": "2026-11-18T14:55:52Z",
+      "snapshot_last": "2026-11-18T17:59:48Z"
+    },
+    {
+      "bytes": 2614,
+      "path": "refs-2026-11-19.jsonl",
+      "rows": 8,
+      "sha256": "b3ca1d3cb0808b3d4cfb09d85a64b42800d42020c65aefc524da2ca67307b4b7",
+      "snapshot_first": "2026-11-19T14:55:46Z",
+      "snapshot_last": "2026-11-19T17:58:37Z"
+    },
+    {
+      "bytes": 3511,
+      "path": "refs-2026-11-20.jsonl",
+      "rows": 10,
+      "sha256": "d7ba5a34b4612dd78d8e00032ca7d25460ab992699671fccf233a8f38157cc05",
+      "snapshot_first": "2026-11-20T15:10:25Z",
+      "snapshot_last": "2026-11-20T17:58:36Z"
+    },
+    {
+      "bytes": 3902,
+      "path": "refs-2026-11-21.jsonl",
+      "rows": 12,
+      "sha256": "b7c32c49dfbd11c424d37f4dc00b7ada31b5ce42e0dd8e307212506acba624ec",
+      "snapshot_first": "2026-11-21T14:56:04Z",
+      "snapshot_last": "2026-11-21T17:59:50Z"
+    },
+    {
+      "bytes": 4392,
+      "path": "refs-2026-11-22.jsonl",
+      "rows": 14,
+      "sha256": "07a8e648c9c2618a9cf0695c9d13f4b3ce74aea5a401a4522bcf7f0dff0e964e",
+      "snapshot_first": "2026-11-22T14:57:31Z",
+      "snapshot_last": "2026-11-22T17:59:03Z"
+    },
+    {
+      "bytes": 6418,
+      "path": "refs-2026-11-23.jsonl",
+      "rows": 20,
+      "sha256": "7b92350a06329058683fb212f27aaac88d717336d667240ae3fa2de3b5d05d71",
+      "snapshot_first": "2026-11-23T14:58:50Z",
+      "snapshot_last": "2026-11-23T18:02:11Z"
+    },
+    {
+      "bytes": 1874,
+      "path": "refs-2026-11-24.jsonl",
+      "rows": 6,
+      "sha256": "b3756e7cb9699dc55846ec02acfd260ef4fe9fd0909752cb5aaf580c37e8c9b3",
+      "snapshot_first": "2026-11-24T14:59:56Z",
+      "snapshot_last": "2026-11-24T22:37:45Z"
+    },
+    {
+      "bytes": 5106,
+      "path": "refs-2026-12-01.jsonl",
+      "rows": 16,
+      "sha256": "53cc2421ae56082e267c2ee879128ecaee9e3882546158ce4ecafaabb3209e0e",
+      "snapshot_first": "2026-12-01T14:58:00Z",
+      "snapshot_last": "2026-12-01T17:58:00Z"
+    },
+    {
+      "bytes": 631,
+      "path": "refs-2026-12-08.jsonl",
+      "rows": 2,
+      "sha256": "bbb3f6ebfc9620faf5b75e1502bdec79c5829fa9d71d637fa6eb19ebbe46bf75",
+      "snapshot_first": "2026-12-08T17:58:31Z",
+      "snapshot_last": "2026-12-08T17:58:31Z"
+    },
+    {
+      "bytes": 642,
+      "path": "refs-2026-12-15.jsonl",
+      "rows": 2,
+      "sha256": "6116fa0cb633498bfe15d5d08c9a517932d05d06b7778d20fbf433c48880f38a",
+      "snapshot_first": "2026-12-15T17:59:00Z",
+      "snapshot_last": "2026-12-15T17:59:00Z"
+    }
+  ],
+  "mode": "live",
+  "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
+  "refreshed_at_utc": "2026-12-16T03:35:14Z",
+  "refused": [],
+  "total_bytes": 2199865,
+  "w": "W160.6",
+  "window_days": 45
+}
