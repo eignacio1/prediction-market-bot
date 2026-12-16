@@ -157,7 +157,7 @@ seat = "N10 (injuries / availability, applied; the box has its own nfl_injury_sn
 split = "none"
 status = "R&D"
 reader = "none"
-note = "R&D, no consumer planned: redundant with the box's own source."
+note = "No consumer planned: redundant with the box's own source for the QB gate (passyds_model.fields reads nfl_injury_snapshot). W159.3 timing: at the planned one run a day only 6 of 27 past games (11-12..11-23) had inactives before kickoff; on a 12-game Sunday 1. Stop recommended for Muse credit."
 
 [[group]]
 id = "muse_nfl_market_flow_forward_lines_splits_polymarket"
@@ -347,12 +347,12 @@ tickets = "R-040 R-097"
 holds = "Referee season registers (games, PF/g, FTA/g, points/g; 3 seasons) and daily crew snapshots (refs-*, 17 files)."
 where = "L3-split/nba/referees-<season>, L3-snapshots/nba/refs-*"
 point_in_time = "no (register); yes (snapshots, from Nov 2026)"
-pit_note = "register is a season table (prior-season only); snapshots are stamped but NBA refs are not on the box"
+pit_note = "register is a season table (prior-season only); snapshots are stamped, and nba_refs.crew_for_row reads only the latest one at or before the row (W159.3 fixtures). Measured on the 17 files at 8243720d: 195 of 212 rows name >= 2 officials in the 2025 register; 108 of 117 games get a non-unknown S5 leaf. Not vendored into the repo yet (68 KB) and not on the box."
 seat = "B13 (officials, applied via the register)"
 split = "ref_crew@total (nba_depth S5): logged, split_applied False"
 status = "consumer exists"
-reader = "decision_trees/filters/nba_depth.py build_profiles -> filter_data/nba_depth_profiles.json (loaded by filter_supply). Also nba_engine/crew_archive.py (exploratory, W99.1: Brier null, n=1,072 test games)."
-note = "In production the S5 leaf is 'unknown': filter_supply passes no crew (GG-2070). Snapshot reader: PROPOSAL P-1."
+reader = "decision_trees/filters/nba_depth.py build_profiles -> filter_data/nba_depth_profiles.json (loaded by filter_supply; the register). Snapshots: archive_intake/nba_refs.py crew_for_row / depth_inputs_for_row, BUILT OFF (W159.3, gated by PM_MUSE_SNAPSHOT_VENDOR + PM_MUSE_SNAPSHOT_FAMILIES=nba:refs); named caller filter_supply._default_depth_inputs (not yet wired). Also nba_engine/crew_archive.py (exploratory, W99.1: Brier null, n=1,072 test games)."
+note = "In production the S5 leaf is unknown until the one-line wire in filter_supply._default_depth_inputs (window, not this block) and the opt-in keys. S5 is logged-only (DEPTH_SPLIT_LOGGED): it cannot move an arm. Replaces PROPOSAL P-1 for NBA."
 
 [[group]]
 id = "muse_nba_arena_geometry"
@@ -561,8 +561,8 @@ pit_note = "snapshots stamped; NHL refs files are vendored on the box (30 files 
 seat = "H9 (officials, none), H10 (head coaches, none)"
 split = "crew penalty / goal environment tercile @ total (officials@game); forward only: crews exist only from Nov 2026, so no backward priced-game test"
 status = "R&D"
-reader = "none at run time (nhl_depth's officials leaf is 'unknown' by design); PROPOSAL P-1"
-note = "Not a backward-scorable candidate: no per-game crew history."
+reader = "none at run time, by design (W159.3): the officials leaf needs this season's settled games (nhl_depth.split_leaves crew_prior_value / ref_cuts), so it is scored offline; no run-time value can exist before the games settle"
+note = "Stop recommended for Muse credit (W159.3): the free NHL API names the crew of a finished game (api-web.nhle.com gamecenter right-rail gameInfo.referees, checked on one game, coverage not measured). The 15 vendored refs files stay as the record. Replaces PROPOSAL P-1 for NHL."
 
 [[group]]
 id = "muse_nhl_closing_lines_the_anchor"

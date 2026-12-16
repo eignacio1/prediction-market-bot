@@ -16,7 +16,7 @@ def test_week_start_and_clean_day():
     text = "2026-12-08T05:00:10Z main-agent week-setup\n2026-12-08T06:00:05Z queue-daily-099 queue usage=3%\n"
     b = mc.heartbeat_budget(text, _now("2026-12-08T06:30"))
     assert b["findings"] == []
-    assert "2 runs this week" in b["line"] and "q 1/35" in b["line"]
+    assert "2 runs this week" in b["line"] and f"q 1/{mc.CAP_Q_WEEK}" in b["line"]
 
 
 def test_queue_cap_and_usage_burn():
@@ -30,4 +30,9 @@ def test_queue_cap_and_usage_burn():
 def test_last_week_not_counted():
     text = "2026-12-07T10:00:00Z queue-daily-001 queue usage=90%\n2026-12-08T06:00:00Z queue-daily-099 queue usage=2%\n"
     b = mc.heartbeat_budget(text, _now("2026-12-08T07:00"))
-    assert "q 1/35" in b["line"] and b["findings"] == []
+    assert f"q 1/{mc.CAP_Q_WEEK}" in b["line"] and b["findings"] == []
+
+
+def test_week_plan_is_the_18_run_plan():
+    assert (mc.PLAN_WEEK, mc.CAP_Q_DAY, mc.CAP_Q_WEEK) == (18, 1, 3)
+    assert {"nba lineups", "nhl closes"} <= mc.RETIRED

@@ -16,6 +16,11 @@ import sys
 
 REPO = "eignacio1/sports-intel-archive"
 FLOOR = 500
+# Week plan (Earl's message, 12-15; Muse's reply 75f94c72): 18 credit-limited runs a week, all one-off; queue 1 a day on 3 days.
+PLAN_WEEK, CAP_Q_DAY, CAP_Q_WEEK, CAP_NONSNAP_DAY = 18, 1, 3, 2
+RETIRED = {"nba lineups", "nhl closes"}          # retired 2026-12-15 (STATUS.md)
+PLAN_START = dt.datetime(2026, 12, 16, 0, 0, tzinfo=dt.timezone.utc)  # Earl's 12-15 message: plan window Wed 12-16 00:00Z .. Tue 12-22 23:59Z
+ALTERNATE_DAYS = {"nba refs", "nhl refs"}         # combined run on alternate days (Dec 16 / 18 / 20 trial): no daily dark alarm
 TOUCH = r"^(?:CLAIM|DONE|NONE|YIELD|BLOCKED|RETIRED|SUPERSEDED|REOPEN)\S* C-(\d+)"
 
 
@@ -47,6 +52,10 @@ def heartbeat_budget(text: str, now: "dt.datetime") -> dict:
         kind = "queue" if "queue" in rest else "snap" if "snap" in rest else "ticket" if "ticket" in rest else "other"
         um = re.search(r"usage=(\d+(?:\.\d+)?)%?", rest)
         runs.append((ts, kind, float(um.group(1)) if um else None))
+    plan_start = PLAN_START if now.tzinfo else PLAN_START.replace(tzinfo=None)
+    if now >= plan_start:  # the 18-run plan counts only runs from its own start (12-15 pre-plan runs are not over cap)
+        runs = [r for r in runs if r[0] >= plan_start]
+        week_start = max(week_start, plan_start)
     week = [r for r in runs if r[0] >= week_start]
     today = [r for r in week if (r[0] - dt.timedelta(hours=8)).date() == pt_today]
     q_today = sum(1 for r in today if r[1] == "queue")
@@ -58,21 +67,21 @@ def heartbeat_budget(text: str, now: "dt.datetime") -> dict:
     findings = []
     if not week and elapsed > 0.05:
         findings.append("NO HEARTBEAT: no run logged in HEARTBEAT.md this week (week starts Mon 20:52 PT).")
-    if q_today > 5:
-        findings.append(f"OVER CAP: {q_today} queue runs today (cap 5).")
-    if nonsnap_today > 15:
-        findings.append(f"OVER CAP: {nonsnap_today} non-snapshot runs today (cap 15).")
-    if q_week > 35:
-        findings.append(f"OVER CAP: {q_week} queue runs this week (cap 35).")
-    if len(week) > 83:
-        findings.append(f"OVER BUDGET: {len(week)} runs this week (plan 83).")
+    if q_today > CAP_Q_DAY:
+        findings.append(f"OVER CAP: {q_today} queue runs today (cap {CAP_Q_DAY}).")
+    if nonsnap_today > CAP_NONSNAP_DAY:
+        findings.append(f"OVER CAP: {nonsnap_today} non-snapshot runs today (cap {CAP_NONSNAP_DAY}).")
+    if q_week > CAP_Q_WEEK:
+        findings.append(f"OVER CAP: {q_week} queue runs this week (cap {CAP_Q_WEEK}).")
+    if len(week) > PLAN_WEEK:
+        findings.append(f"OVER BUDGET: {len(week)} runs this week (plan {PLAN_WEEK}).")
     if usage is not None and elapsed > 0.02:
         pace = usage / elapsed
         if usage >= 85 or pace > 115:
             left_days = (100 - usage) / (usage / (elapsed * 7)) if usage > 0 else 99
             findings.append(f"USAGE BURN: {usage:.0f}% used at {elapsed * 100:.0f}% of the week; at this rate it runs out in "
                             f"{left_days:.1f} days (before Monday 20:52 PT). Cut queue runs now.")
-    line = (f"{len(week)} runs this week (q {q_week}/35), today q {q_today}/5, non-snap {nonsnap_today}/15, "
+    line = (f"{len(week)} runs this week (q {q_week}/{CAP_Q_WEEK}), today q {q_today}/{CAP_Q_DAY}, non-snap {nonsnap_today}/{CAP_NONSNAP_DAY}, "
             f"usage {'n/a' if usage is None else f'{usage:.0f}%'} at {elapsed * 100:.0f}% of the week")
     return {"findings": findings, "queue_24h": q_24h, "line": line}
 
@@ -185,6 +194,7 @@ def main():
         findings.append(f"DRIFT: {len(drift)} already-DONE chunks re-claimed in 24h ({', '.join('C-%d' % c for c in drift[:8])}).")
     # NHL closes for game day D are written on D+1 at ~09:05 PT (snap-daily-128), dated D: before ~10:30 PT the newest file is D-2 (12-09 false alarm, W102).
     dark = [k for k, (t, y) in snaps.items() if t == 0 and y == 0 and not k.startswith("nfl")  # NFL: game days only
+            and k not in RETIRED and k not in ALTERNATE_DAYS
             and not (k == "nhl closes" and pt_hour < 10.5)]
     snap_line = ", ".join(f"{k} {t}/{y}" for k, (t, y) in sorted(snaps.items()))
     if dark:
