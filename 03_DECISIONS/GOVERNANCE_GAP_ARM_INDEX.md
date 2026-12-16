@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 227 of 239 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 228 of 240 are auto and unreviewed.
 
-**Counts:** Core=174 (136 OPEN), MLB=21 (7 OPEN), NBA=27 (17 OPEN), NHL=17 (12 OPEN) — 239 live gaps.
+**Counts:** Core=175 (137 OPEN), MLB=21 (7 OPEN), NBA=27 (17 OPEN), NHL=17 (12 OPEN) — 240 live gaps.
 
-## Core (174)
+## Core (175)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -180,6 +180,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2074 — OPEN · LOW _(auto)_: 19 built items have no evidence path, so they cannot count as running (found by W154.2)
 - GG-2076 — OPEN · LOW _(auto)_: H-POOLED-1's power rests on a row-pooled sd (0.287); the equal-weight per-game sd of the frozen statistic is n
 - GG-2077 — OPEN · MEDIUM _(auto)_: The per-sport admissibility cut for a backward table is not settled: the ADR-0072 arm-order epoch (2026-11-06)
+- GG-2079 — OPEN · MEDIUM _(auto)_: A NO_BET leaf in the map can still be re-armed by a kept filter split, so "NO_BET" alone does not stop orders 
 
 ## MLB (21)
 
