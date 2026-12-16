@@ -1,0 +1,148 @@
+{
+ "asof": "2026-12-09T22:23Z",
+ "fetched": 100000,
+ "pages": 400,
+ "truncated": true,
+ "by_sport": {
+  "NFL": {
+   "members": 8363,
+   "multigame": 4397,
+   "single_game": 3966,
+   "games_per_combo": {
+    "2": 468,
+    "3": 470,
+    "4": 520,
+    "5": 443,
+    "6": 410,
+    "7": 359,
+    "8": 319,
+    "9": 310,
+    "10": 238,
+    "11": 198,
+    "12": 157,
+    "13": 144,
+    "14": 158,
+    "15": 120,
+    "16": 25,
+    "17": 16,
+    "18": 12,
+    "19": 8,
+    "20": 6,
+    "21": 6,
+    "22": 2,
+    "23": 2,
+    "24": 2,
+    "25": 1,
+    "26": 1,
+    "27": 1,
+    "28": 1
+   },
+   "legs": {
+    "min": 2,
+    "median": 9,
+    "max": 50
+   },
+   "quoted_ask": 10,
+   "quoted_bid": 1,
+   "by_collection": {
+    "KXMVECROSSCATEGORY-1MISS-R": 16,
+    "KXMVECROSSCATEGORY-R": 4381
+   },
+   "by_first_game_date": {
+    "2026-12-10": 2760,
+    "2026-12-13": 1606,
+    "2026-12-14": 8,
+    "2026-12-17": 5,
+    "2026-12-19": 6,
+    "2026-12-20": 12
+   },
+   "leg_series": {
+    "KXNFLGAME": 15425,
+    "KXNFLSPREAD": 4801,
+    "KXNFLTD": 3752,
+    "KXNFLPASSYDS": 3181,
+    "KXNFLRECYDS": 2977,
+    "KXNFLRSHYDS": 2790,
+    "KXNFLTDPROT": 2346,
+    "KXNFLPASSYDSPROT": 2200,
+    "KXNFLPASSTDS": 1422,
+    "KXNFLRECYDSPROT": 1376,
+    "KXNFLTOTAL": 1363,
+    "KXNFLRSHYDSPROT": 1164,
+    "KXNFLPASSTDSPROT": 637,
+    "KXNFL1HTOTAL": 523,
+    "KXNFL1QTOTAL": 441,
+    "KXNFLTEAMTOTAL": 311,
+    "KXNFL1H": 229,
+    "KXNFLREC": 205,
+    "KXNFLOT": 183,
+    "KXNFL1HTEAMTOTAL": 176,
+    "KXNFLRSHATT": 93,
+    "KXNFLRRYDS": 86,
+    "KXNFL1QSPREAD": 84,
+    "KXNFLRECPROT": 73,
+    "KXNFLFIRSTTD": 46
+   },
+   "pricing": {
+    "share_combos_all_legs_game_market": 0.154,
+    "share_combos_all_legs_priceable_with_player_layer": 0.474,
+    "share_legs_priceable_with_player_layer": 0.651
+   }
+  },
+  "NHL": {
+   "members": 4637,
+   "multigame": 3950,
+   "single_game": 687,
+   "games_per_combo": {
+    "2": 1067,
+    "3": 2412,
+    "4": 90,
+    "5": 78,
+    "6": 55,
+    "7": 41,
+    "8": 34,
+    "9": 31,
+    "10": 24,
+    "11": 19,
+    "12": 23,
+    "13": 18,
+    "14": 14,
+    "15": 3,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 2,
+    "20": 2,
+    "21": 1,
+    "22": 33
+   },
+   "legs": {
+    "min": 2,
+    "median": 6,
+    "max": 72
+   },
+   "quoted_ask": 37,
+   "quoted_bid": 38,
+   "by_collection": {
+    "KXMVECROSSCATEGORY-R": 3899,
+    "KXMVECROSSCATEGORY-1MISS-R": 51
+   },
+   "by_first_game_date": {
+    "2026-12-09": 3885,
+    "2026-12-10": 64,
+    "2026-12-12": 1
+   },
+   "leg_series": {
+    "KXNHLGOAL": 14984,
+    "KXNHLPTS": 6986,
+    "KXNHLTOTAL": 5255,
+    "KXNHLGAME": 4755,
+    "KXNHLAST": 2161,
+    "KXNHLSPREAD": 1483,
+    "KXNHLFIRSTGOAL": 512
+   },
+   "pricing": null
+  }
+ },
+ "rss_peak_mb": 112.5
+}

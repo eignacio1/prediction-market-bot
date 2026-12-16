@@ -1607,6 +1607,21 @@ mirrors = ["deploy/cron.nfl_combo_shadow"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && BOT_ENV=paper PM_NFL_COMBO_SHADOW=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
 
 [[component]]
+key = "cron|41 0,17,20 * * 0,1,2,5,6|scripts/nfl_multigame_combo_shadow.py"
+kind = "cron"
+source = "deploy/cron.nfl_multigame_combo_shadow"
+status = "paused"
+reviewed = true
+purpose = "W156.4 pot-of-gold combo arm, NFL multi-game (EXP-NFLMULTI-001 DRAFT): prices open Kalshi NFL-only combos spanning 2+ games as the product of each game's exact joint (margin, total) board P (independence across games declared), earliest game 15-60 min out; a combo with an unpriced leg is logged unpriced, never guessed. BREADTH B4. Evaluate-and-log only: no order, position, fill, stake or kelly. Off unless PM_NFL_MULTIGAME_COMBO=on; PAUSED, not installed: the window installs it after the box is GREEN and the pooled PREREG draft is approved by name."
+pillar = "BREADTH"
+writes = ["logs/nfl_multigame_combo_shadow.log", "exp_output/COMBO_SHADOW/"]
+alarm = "staleness: SURFACE BUDGET goes RED if logs/nfl_multigame_combo_shadow.log is older than 30h once installed while NFL has games in window; a run line with truncated=true means the combo list outgrew the page cap; capped>0 means the 250 KB run cap bound"
+max_age_h = "30"
+schedule = "41 0,17,20 * * 0,1,2,5,6"
+mirrors = ["deploy/cron.nfl_multigame_combo_shadow"]
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && BOT_ENV=paper PM_NFL_MULTIGAME_COMBO=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
+
+[[component]]
 key = "cron|17 9 * * *|scripts/data_offload.py --scope"
 kind = "cron"
 source = "deploy/cron.data_offload"

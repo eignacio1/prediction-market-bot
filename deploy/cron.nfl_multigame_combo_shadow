@@ -1,0 +1,9 @@
+# BEGIN W156.4 NFL MULTIGAME COMBO SHADOW
+# W156.4 -- NFL-only MULTI-GAME combo (Kalshi MVE) shadow: product over games of the NFL board's per-game joint P vs the quote showing. EVALUATE-AND-LOG ONLY.
+# PAUSED in the registry: NOT installed by this PR (no install task). The window installs it, after the box is GREEN, in its switch-on order, once the
+# PREREG_DRAFT_MULTIGAME_POOLED.md is approved by name. Off unless PM_NFL_MULTIGAME_COMBO=on, set on the line itself so installing the line is the one switch.
+# Runs at :41 of 00Z, 17Z and 20Z (the hour before the usual NFL kickoff slots 01:15, 18:00, 21:05/21:25 UTC), so the EARLIEST game of a combo is 15-60 min out
+# (T3). Days Sun, Mon, Tue, Fri, Sat UTC. Public Kalshi list reads only (<= 400 pages a run); appends to exp_output/COMBO_SHADOW/NFL_MULTIGAME_COMBO.jsonl (<= 1 MB/day).
+# No order, position, fill, stake or kelly.
+41 0,17,20 * * 0,1,2,5,6 ( flock -n 9 || exit 0; cd /opt/prediction-market-bot && BOT_ENV=paper PM_NFL_MULTIGAME_COMBO=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/nfl_multigame_combo_shadow.py >> logs/nfl_multigame_combo_shadow.log 2>&1 ) 9>/tmp/nfl_multigame_combo_shadow.lock
+# END W156.4 NFL MULTIGAME COMBO SHADOW
