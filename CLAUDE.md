@@ -31,17 +31,15 @@ Generated 2026-12-09 by `scripts/claude_md_now.py --write` from the code at that
 - Open governance gaps: 170 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
-**Window-maintained (as of 2026-12-09 18:00Z, SW-11 Wave 154 close; RED in the session scan after 7 days):**
+**Window-maintained (as of 2026-12-15 22:20Z, SW-11 Wave 159 issue; RED in the session scan after 7 days):**
 - **In season:** NFL, NBA, NHL — game families as SHADOW arms logging every forecast, plus the ADR-0072 demo forward test with arm
   orders from the router (flat demo stakes, real fills, `kelly_fraction` 0). NBA player props log as 12 shadow cells. **MLB is idle**
   until the 2027 season; its 2026 priced rows are postseason only (25 games).
-- **Last wave closed:** 154 (2026-12-09, SW-11). **Demo fills stalled since 12-02** (~0 a day, ~450 orders a day still sent): our fills were 99%
-  TAKER (we crossed resting demo orders), and the demo prints at our prices went to ~0 by 12-02 (W154.1, GG-2073). Demo arm orders appear to be priced
-  off the PRODUCTION book (unauthenticated `get_market_book`, T-114): 155.1 confirms; changing the order path is Earl's call. The 12-09 "no demo flow"
-  read was off a production tape (W101). **RUNNING R1: 161 of 282** (distance_read 12-09); 19 items have no evidence path (GG-2074).
-  Memory NOT green (12-09 04Z low 252 MB). **H-POOLED-1** (MODEL_FADE pooled over NFL spread / NBA spread / NHL puck line, 587 games for +0.03)
-  approved by the window under Earl's 12-08 22:14 PT delegation; 155.3 freezes it (F 2026-12-14 if on main by then). t4-mlb stop approved
-  (MLB off-season); 155.5 makes it stick. Wave 155 out (5 blocks). Handoff: `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md`.
+- **Last wave closed:** 157 (12-10). Wave 158 never ran (operator out of usage 12-09 .. 12-15); Wave 159 issued 12-15. Box alive on main
+  (deploy_truth 12-15 21:45Z, 654 MB free). Demo fills ~0 since 12-02 (production-priced orders crossing an emptied demo book, GG-2073); the
+  demo-book pricing fix (#788, DEMO_BOOK_PRICING) is built OFF, Earl's ruling after Look 3 (12-15). 112 LEAF-MAP-FWD looks recorded; POOLED|NHL routed
+  -0.0265 [-0.0446, -0.0090]. H-POOLED-1 frozen, counting from 12-14 (n_max 587; GG-2076 lapsed unruled). Muse credit-limited (~20 runs/week).
+  Handoff: `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md`.
 - **Muse** (outside archive agent): reachable by Earl's message on Mondays only; the window watches it with `scripts/muse_check.py`
   (nightly in the window session) and `04_EXECUTION/MUSE_MONDAY_CHECKLIST.md` before every Monday message (W65, W66).
   Earl's 12-07 message took effect 12-08 05:00Z: 16 jobs, 83 runs/week, daily caps, STATUS.md 1.32 MB -> 0.33 MB; rulings run Tue 03:00 PT (`04_EXECUTION/MUSE_MONDAY_2026-12-07_DRAFT.md`);

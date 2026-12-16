@@ -32,15 +32,15 @@
    "artifact": "12_EXPLORATORY/retro_route/LEAF_MAP_FORWARD_LOOKS.json",
    "note": "retro_route__LEAF_MAP_FORWARD_LOOKS_power.md",
    "status": "OK",
-   "entries": 83,
-   "with_power": 83,
+   "entries": 112,
+   "with_power": 112,
    "no_power": 0,
-   "n_min": 22,
-   "n_median": 44,
+   "n_min": 19,
+   "n_median": 60.5,
    "n_max": 169,
-   "mde_min": 0.0307,
-   "mde_median": 0.1014,
-   "mde_max": 0.236
+   "mde_min": 0.0207,
+   "mde_median": 0.1038,
+   "mde_max": 0.2966
   },
   {
    "artifact": "12_EXPLORATORY/leaf_map_v2/LEAF_MAP_V2_FWD_LOOKS.json",
