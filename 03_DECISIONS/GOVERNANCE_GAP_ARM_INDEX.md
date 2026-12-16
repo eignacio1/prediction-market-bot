@@ -181,7 +181,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2076 — OPEN · LOW _(auto)_: H-POOLED-1's power rests on a row-pooled sd (0.287); the equal-weight per-game sd of the frozen statistic is n
 - GG-2077 — OPEN · MEDIUM _(auto)_: The per-sport admissibility cut for a backward table is not settled: the ADR-0072 arm-order epoch (2026-11-06)
 - GG-2079 — OPEN · MEDIUM _(auto)_: A NO_BET leaf in the map can still be re-armed by a kept filter split, so "NO_BET" alone does not stop orders 
-- GG-2079 — OPEN · MEDIUM _(auto)_: `nfl_inplay_install` appends a changed cron line beside the old one instead of replacing it, so setting an env
+- GG-2080 — OPEN · MEDIUM _(auto)_: `nfl_inplay_install` appends a changed cron line beside the old one instead of replacing it, so setting an env
 
 ## MLB (21)
 

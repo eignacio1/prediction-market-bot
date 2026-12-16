@@ -3,14 +3,14 @@ task_id: W159.5
 tier: STANDARD
 timestamp: 2026-12-16T01:20:00Z
 commit: see PR
-one_line_summary: W159.5: NFL in-play switch-on readiness: dry run on the 12-13 / 12-14 slates, the flip as three prepared never-applied patches, a read-only readback task; installer would have duplicated the cron line (GG-2079)
-gg_touched: GG-2037 (updated, stays OPEN), GG-2079 (new, OPEN)
+one_line_summary: W159.5: NFL in-play switch-on readiness: dry run on the 12-13 / 12-14 slates, the flip as three prepared never-applied patches, a read-only readback task; installer would have duplicated the cron line (GG-2080)
+gg_touched: GG-2037 (updated, stays OPEN), GG-2080 (new, OPEN)
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: BREADTH
 gap_measure: B1H (8 T4NFL cells: 0 writing today; ARITH +4 at stage 3, T5 registered-cell pin +4 at stage 2; FLOW stays 0 of 4)
 gap_delta: none today (nothing switched on, nothing run on the box); the flip is now 3 applyable patches + a named readback
-pattern_sweep: defect "installer matches crontab lines whole, so an edited line is appended beside the old one": grep -l missing_lines scripts/*.py = 19 installers, none with a replace path; only nfl_inplay_install patched (the only Wave 159 flip that edits an installed cron line); the other 18 listed in GG-2079
+pattern_sweep: defect "installer matches crontab lines whole, so an edited line is appended beside the old one": grep -l missing_lines scripts/*.py = 19 installers, none with a replace path; only nfl_inplay_install patched (the only Wave 159 flip that edits an installed cron line); the other 18 listed in GG-2080
 surface_delta: 0 live components. +1 allowlisted read-only box task (nfl_inplay_rows_read, not run). +1 install-class task name (nfl_inplay_switch_install) exists ONLY inside the prepared patch, not in main.
 -->
 
@@ -19,7 +19,7 @@ surface_delta: 0 live components. +1 allowlisted read-only box task (nfl_inplay_
 **Pushback up front (four things the block's text got wrong or I could not do):**
 1. **There is no `deploy/*.env` flip.** The in-play runner reads `PM_NFL_INPLAY_*` from the **crontab command line** (`deploy/cron.nfl_inplay` + its `RUNTIME_REGISTRY.toml` `command`); `deploy/demo_fill.env` and the other env files hold no in-play key (grepped). So the "commented lines in the deploy env file" form would not be appliable by the installer; the prepared diff is a patch chain instead.
 2. **"A one-line change" is one token per stage, three stages, one per green evening**, in the window's order (T5 first, ARITH second, DECISION_LOG 12-09): SOURCE (captures only) -> TIMER (prices T5; the unit is read from captures, not guessed) -> ARITH. Rows come at stage 2 (T5) and stage 3 (ARITH), not at stage 1.
-3. **The installer would have double-run the line.** `nfl_inplay_install install` appends a changed line next to the old one (whole-line match): two runners on one flock, the old ESPN-path one can win. GG-2079. Stage 1's patch makes it replace (budget gate, backup, no other line touched, idempotent), under a new task name `nfl_inplay_switch_install`. **Whether the 12-08 22:14 PT delegation covers that name or Earl's yes by name is needed is the window's call; I did not decide it.**
+3. **The installer would have double-run the line.** `nfl_inplay_install install` appends a changed line next to the old one (whole-line match): two runners on one flock, the old ESPN-path one can win. GG-2080. Stage 1's patch makes it replace (budget gate, backup, no other line touched, idempotent), under a new task name `nfl_inplay_switch_install`. **Whether the 12-08 22:14 PT delegation covers that name or Earl's yes by name is needed is the window's call; I did not decide it.**
 4. **I made no real API-Sports call.** The key is box-only and `live=all` cannot be replayed (a finished game has no live row; the free plan serves `?date=` only for the day before to the day after today). The call counts are the replay's own accounting through the real `NflBudget`. This is a deviation from "through API-Sports' free endpoints".
 
 ## What is on the PR (all new files except one box_tasks line and the shared logs)
