@@ -160,9 +160,21 @@ def brier_decomposition(ps: list[float], ys: list[float], n_bins: int = N_BINS) 
     return {"reliability": rel / n, "resolution": res / n, "uncertainty": ybar * (1 - ybar), "bins": n_bins}
 
 
+# W157.4 (GG-2060): scoring.score_cell reads exactly these fields and writes none; the shim used to copy every key of every row
+# (a settled row holds the whole ledger row, ~40 keys). A key a row lacks stays absent, so a missing field still raises KeyError there.
+_SCORE_FIELDS = ("y", "game_key", "p_yes", "mid", "p_clim", "yes_ask", "yes_bid")
+
+
+def _score_shim(r: dict) -> dict:
+    out = {k: r[k] for k in _SCORE_FIELDS if k in r}
+    if "p_clim" not in r:
+        out["p_clim"] = r["mid"]
+    return out
+
+
 def _score_rows(policy: Policy, rows: list[dict]) -> dict:
     """Run scoring.score_cell and add bins/decomposition. Caller has already passed the seal gate."""
-    shim = [dict(r) if "p_clim" in r else {**r, "p_clim": r["mid"]} for r in rows]
+    shim = [_score_shim(r) for r in rows]
     out = scoring.score_cell(shim, policy.boot_b, policy.boot_seed, policy.per_game_mean)
     if not policy.has_climatology or any("p_clim" not in r for r in rows):
         out.pop("brier_climatology", None)
@@ -481,27 +493,42 @@ def discover_cells(repo: Path) -> list[dict]:
     return cells
 
 
-def load_settled(cell: dict) -> list[dict]:
-    """Settled rows as scoring rows, normalised to the one schema (settled_schema.normalize). NHL settled rows
-    carry no quotes or game id of their own, so they are joined to their ledger row on (run_id, market_ticker)."""
-    rows = _jsonl(cell["settled"])
+# W157.4: every field the engine reads from a settled row between ``load_settled`` and the cell's result (compute_scores, eligible, _unit,
+# _games_in_order, first_row_per_unit -> scoring.first_row_per_market, settled_schema.counts_toward_judged_n, _score_rows / score_cell,
+# project_first_look). tests/test_w157_4_memory_cuts.py records every key actually read and fails if one is missing here.
+EVAL_ROW_KEYS = ("y", "game_key", "player_key", "start_time_utc", "ts_utc", "market_ticker", "band", "excluded_from_judged_n",
+                 "season_phase", "p_yes", "mid", "p_clim", "yes_ask", "yes_bid")
+
+
+def _slim(r: dict, keys: tuple) -> dict:
+    return {k: r[k] for k in keys if k in r}
+
+
+def iter_settled(cell: dict, keys: tuple | None = None):
+    """Settled rows as scoring rows, one at a time, normalised to the one schema (settled_schema.normalize). NHL settled rows
+    carry no quotes or game id of their own, so they are joined to their ledger row on (run_id, market_ticker).
+    ``keys``: keep only those fields of each row (None = the whole row). The NHL join's ledger rows are cut the same way, plus
+    ``event_ticker`` (the NHL game key comes from it)."""
     led = None
     if cell["sport"] == "NHL":    # W139.3: keep only the ledger rows a settled row joins to (the dict held every ledger row); last one wins, as before
-        need = {(s.get("run_id"), s.get("market_ticker")) for s in rows}
+        need = {(s.get("run_id"), s.get("market_ticker")) for s in _iter_rows(cell["settled"])}
         led = {}
         for r in _iter_rows(cell["ledger"]):
             k = (r["run_id"], r["market_ticker"])
             if k in need:
-                led[k] = r
-    out = []
-    for s in rows:
+                led[k] = _slim(r, keys + ("event_ticker",)) if keys else r
+    for s in _iter_rows(cell["settled"]):
         l = led.get((s.get("run_id"), s.get("market_ticker"))) if led is not None else None
         if led is not None and l is None:
             continue
         n = settled_schema.normalize(s, l)
         if n is not None:
-            out.append(n)
-    return out
+            yield _slim(n, keys) if keys else n
+
+
+def load_settled(cell: dict) -> list[dict]:
+    """``list(iter_settled(cell))``: every settled row of the cell, whole."""
+    return list(iter_settled(cell))
 
 
 MANIFEST_DIR = "exp_output/CALIBRATION/release_manifests"
@@ -538,7 +565,7 @@ def persist_release(repo: Path, cell: dict, release: dict, now: datetime) -> Pat
 def evaluate_cell(cell: dict, repo: Path, now: datetime, gg_open: dict[str, bool], persist: bool = False) -> dict:
     policy = policy_for(cell.get("policy", cell["sport"]))
     n_rows, last, first = ledger_summary(cell["ledger"])
-    settled = load_settled(cell)
+    settled = list(iter_settled(cell, EVAL_ROW_KEYS))   # W157.4: only the fields the engine reads, one row at a time
     n_games_settled = len({r["game_key"] for r in first_row_per_unit(settled) if settled_schema.counts_toward_judged_n(r)})
     res = compute_scores(policy, cell["band"], settled, gg_open, load_manifest(repo, cell))
     if persist and res.get("release") and not res["release"]["frozen"]:

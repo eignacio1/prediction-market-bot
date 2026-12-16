@@ -17,7 +17,6 @@ scripts/box_memory_read.py::main::read_text = 3
 scripts/build_visual_dashboard_html.py::_engine_cells::read_text = 1
 # one-off
 scripts/data_offload_install.py::readback::read_text = 1
-scripts/demo_fill_forward_report.py::main::read_text = 1
 # one-off
 scripts/demo_fill_timing_audit_collect.py::main::read_text = 1
 # one-off
