@@ -5,8 +5,8 @@ task_id: W159.1
 tier: STANDARD
 timestamp: 2026-12-16T01:55:00Z
 commit: e44c3f3
-one_line_summary: W159.1: #787 and #790 merged; #785 and #786 green-pending with main merged in; #786 gap renumbered GG-2078 to GG-2081
-gg_touched: GG-2081
+one_line_summary: W159.1: #787 and #790 merged; #785 and #786 green-pending with main merged in; #786 gap renumbered GG-2078 to GG-2082
+gg_touched: GG-2082
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: PLUMBING
@@ -22,7 +22,7 @@ surface_delta: 0
 
 **Fixes**
 - #790 red CI: forward-cache read moved to streamed `json.load`; allowlist can't gain keys. Removed the stale `read_text` entry, put `# ledger-read-ok` on the line saying plainly it is a 31 MB file, not tiny. Window: accept or reshape.
-- #786: GG-2078 collided with #790's. Multigame gap is now **GG-2081** (GG-2079 was taken by another block meanwhile). COMMON_RULES_W159 rule 9, ACTIVE_QUEUE and PREFLIGHT_W157 still say GG-2078; window to correct.
+- #786: GG-2078 collided with #790's. Multigame gap is now **GG-2082** (GG-2079 was taken by another block meanwhile). COMMON_RULES_W159 rule 9, ACTIVE_QUEUE and PREFLIGHT_W157 still say GG-2078; window to correct.
 
 **#790 readback (`mem_sample_read` after deploy; also in the PR body)**
 1. silent_arms (00Z-07Z min): before 130/136/141/**160**/142 MB; projected ~80-100.
