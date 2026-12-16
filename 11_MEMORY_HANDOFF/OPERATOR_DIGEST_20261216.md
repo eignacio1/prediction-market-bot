@@ -21,3 +21,7 @@ Nothing was switched on and no money is at risk. I made the NFL in-play switch-o
 A practice run on last Sunday's 13 games and Monday's game says it fits the data allowance: at most 60 of 80 calls a day for the rest of the season. I did not call the real data service, because its key lives only on the server.
 I found a real problem: the install tool would have added a second copy of the in-play job instead of changing the first. The fix is prepared (gap GG-2080). One decision is the window's: whether it can approve the new install task name, or you need to.
 The first game to catch is Thursday night, 12-17 into 12-18.
+## W159.4 (2026-12-15) - the NFL and NBA parlay runners are ready to switch on
+Nothing is switched on and no real money is involved. I prepared the three parlay loggers (NFL same-game, NFL multi-game, NBA multi-game) so the window can turn them on one evening at a time: one test plan to approve, the memory each needs, how to check each after a game day, and the exact edits.
+The honest part: the NFL ones will mostly give us coverage counts this season, not an answer. About 4 weeks of games are left and almost no parlays show a price. The real answer, if there is one, comes from the NBA one.
+Watch: the NFL same-game logger is the heaviest on the server's memory.
