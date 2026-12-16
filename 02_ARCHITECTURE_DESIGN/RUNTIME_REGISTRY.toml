@@ -977,12 +977,14 @@ command = "pmbot-web-dashboard.service"
 key = "systemd|t4-mlb.service"
 kind = "systemd"
 source = "deploy/t4-mlb.service"
-status = "live"
+status = "paused"
+paused_since = "2026-12-09"
+paused_reason = "MLB off-season, operator-approved 12-08 22:14 PT; restart before spring training"
 reviewed = true
-purpose = "The MLB T4M-PROJ live loop: polls live game state and Kalshi prices and logs the cycle (the one ACTIVE cell)."
+purpose = "The MLB T4M-PROJ live loop: polls live game state and Kalshi prices and logs the cycle (the one ACTIVE cell). PAUSED (stopped and disabled by box task t4_mlb_stop) until MLB spring training; every restart path reads this status (scripts/deploy_restart_policy.py t4_mlb_pause)."
 pillar = "EXECUTION"
 writes = []
-alarm = "Step 4 cycle-log recency probe + running-SHA alarm, W72.3"
+alarm = "none while paused (healthcheck.sh and deploy_truth print PAUSED). Before spring training: enable and start the service, set status = live, Step 4 cycle-log recency probe + running-SHA alarm, W72.3"
 schedule = ""
 mirrors = []
 command = "t4-mlb.service"

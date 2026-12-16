@@ -191,6 +191,18 @@ def _parse_show(out: str | None) -> dict[str, str] | None:
 def sec_services(repo: Path, now: datetime, run: Run = default_run) -> dict:
     rows = []
     for unit in ("t4-mlb", "pmbot-web-dashboard"):
+        if unit == "t4-mlb":   # W155.5: registered `paused` (MLB off-season) = stopped on purpose, neither bad nor nodata
+            sys.path.insert(0, str(repo / "scripts"))
+            try:
+                from deploy_restart_policy import t4_mlb_pause
+                paused, why = t4_mlb_pause(repo)
+            except Exception:  # noqa: BLE001 - unreadable = not paused (old behaviour)
+                paused, why = False, ""
+            finally:
+                sys.path.pop(0)
+            if paused:
+                rows.append({"label": f"{unit} service", "source": "RUNTIME_REGISTRY.toml status = paused", "value": f"PAUSED, {why}", "state": "ok"})
+                continue
         d = _parse_show(run(["systemctl", "show", f"{unit}.service", "-p", "NRestarts,ActiveState,ActiveEnterTimestamp"]))
         if d is None or "ActiveState" not in d:
             rows.append({"label": f"{unit} service", "source": f"systemctl show {unit}", "value": None, "state": "nodata"})

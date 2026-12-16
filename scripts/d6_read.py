@@ -162,7 +162,7 @@ def build(orders: list, fills_for, note: str, source: str, now: Optional[datetim
             "cells_by_n_layers": {str(n): sum(1 for c in cells if c["n_layers"] == n) for n in range(8)}}
 
 
-ORDER_KEYS = ("event", "ts", "market_type", "band", "order_id", "side", "ticker", "ok", "price_yes")
+ORDER_KEYS = ("event", "ts", "market_type", "band", "order_id", "side", "ticker", "ok", "price_yes", "mid_yes")
 PROPS_LOG = REPO / "logs" / "props_arm_orders" / "orders.jsonl"  # W143.1: props_arm_orders.order_log_path(), installed 12-04
 PROPS_MAP = REPO / "src" / "prediction_market_bot" / "decision_trees" / "leaf_maps" / "nba_props_v2.json"  # W147.1
 FILLS_BUDGET_S = 420  # W130.5: the 00:30Z read hit the bridge's 900 s timeout and printed nothing (exit 124)
