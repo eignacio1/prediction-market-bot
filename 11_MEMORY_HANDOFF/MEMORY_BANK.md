@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-10T01:56:28Z (W157.2 — W157.2: demo orders can be priced off the authenticated DEMO book behind DEMO_BOOK_PRICING=demo_book (default OFF, byte-identical when OFF, golden tests); empty / failed demo book = counted skip, never a production fallback; DECISION_DEMO_PRICING.md for Earl; NOT run on the box) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261210T0156Z_W157_2.md` for full session detail.
+**Last reviewed:** 2026-12-16T01:15:00Z (W159.3 — W159.3: NBA refs get a built-OFF point-in-time reader with a named caller; NHL refs and NFL inactives get a stop (no run-time caller can use them); per-family Muse switch.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0115Z_W159_3.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
