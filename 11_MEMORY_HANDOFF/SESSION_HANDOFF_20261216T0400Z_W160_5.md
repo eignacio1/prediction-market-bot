@@ -1,3 +1,19 @@
+<!-- session-meta
+task_id: W160.5
+tier: STANDARD
+timestamp: 2026-12-16T03:45:00Z
+commit: 1342ecc
+one_line_summary: W160.5 NFL player layer on board_v3 draws + GameDraws adapter + 2 PREREG drafts; draft PR 797, default OFF, not merged.
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: DEPTH, BREADTH
+gap_measure: D4, D6, B4
+gap_delta: none (code and drafts only; nothing logs, no switch on)
+pattern_sweep: tap hook additive in _simulate_chunk/simulate; consumers price_board_v3 + board_v3/player_layer/combo_price suites re-run green; share-denominator defect (sum of shrunk rates) found by the v2 comparison, only place it was used was team_slots
+surface_delta: 0
+-->
+
 # Session handoff: W160.5 NFL player layer on board_v3 draws (2026-12-15 PT)
 **Last reviewed:** 2026-12-15. Branch `session/20261216T032019Z-w160-5-nfl-player-v3` (from origin/main cc74c5a). **Not merged** (see "state").
 
