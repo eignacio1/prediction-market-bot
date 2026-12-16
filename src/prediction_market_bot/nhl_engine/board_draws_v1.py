@@ -1,0 +1,209 @@
+"""NHL engine -> one ``GameDraws`` per game (W160.4, DEPTH D4 / D6, BREADTH B4).
+
+The NHL engine (``goals`` + ``model`` + ``inputs``) prices a game from two regulation-goal intensities, a shared-factor
+dispersion ``k``, the home share of OT/SO tie-breaks and a tie-odds tilt. Until now only ``filter_supply`` / coverage imported it;
+every NHL cell is priced by the frozen EXP-036 GLM. This module turns the engine's output into the frozen Wave 160 draw spec
+(``COMMON_RULES_W160.md``): ``home`` / ``away`` final goals as Kalshi settles them, ``periods``, ``as_of`` and a point-in-time
+``inputs_stamp``. It builds no runner, no switch and no cell; it is a pure function.
+
+Settlement (goals.py docstring, Kalshi KXNHLGAME / SPREAD / TOTAL rules read 2026-10-30): a regulation tie is broken by ONE credited
+goal (OT goal or shootout winner). ``home`` / ``away`` carry that credit.
+
+Periods: keys ``1``, ``2``, ``3`` are regulation goals by period; key ``"OT"`` is the one credited tie-break goal (so the period arrays
+sum to ``home`` / ``away`` exactly). Regulation goals are split across the three periods multinomially given the regulation count,
+with shares ``period_shares``. The split keeps the game-level joint distribution untouched (it is a thinning of the same draws), so a
+period price is coherent with the total by construction. The DEFAULT shares are uniform and flagged ``uniform_unmeasured`` in
+``inputs_stamp``: the engine has no measured period shares yet. ``fit_period_shares`` measures them from earlier seasons' goals-by-period
+counts; supply them and the flag changes. Until then period prices are a shape, not a measured price.
+
+Goalie: the confirmed / expected starter from the vendored Muse snapshot (``archive_intake.snapshots``) when a row for the game exists
+with ``snapshot_at_utc <= as_of`` (rows after ``as_of`` are never read). The named starter moves the rate only when the caller also
+supplies his goals-saved-above-expected per shot (``gsax_by_goalie``, normalized name -> value, PIT); otherwise the model keeps its
+previous-starter proxy (``inputs.GOALIE_STARTER_NOTE``) and ``inputs_stamp["goalie"]`` says which. The name->GSAx table is NOT built here.
+
+Applies to regular-season games (regulation + one-goal tie-break). Does not apply to playoff overtime (sudden-death periods): a playoff
+``game_type`` raises. Does not apply to in-play (``late_game`` serves remaining-time pricing).
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from typing import Mapping, Optional, Sequence
+
+import numpy as np
+import pandas as pd
+
+from . import goals
+from .model import Fitted
+
+MODEL_ID = "nhl_engine_board_draws_v1"
+SPORT = "nhl"
+UNIFORM_SHARES = (1 / 3, 1 / 3, 1 / 3)
+PERIOD_KEYS = (1, 2, 3, "OT")
+
+try:  # 160.1's contract (board_draws/contract.py) is the one draw type; code to the frozen spec until it lands on main
+    from prediction_market_bot.board_draws.contract import GameDraws  # type: ignore
+except ImportError:  # pragma: no cover - exercised until 160.1 merges
+    from dataclasses import dataclass, field
+
+    @dataclass(frozen=True)
+    class GameDraws:  # type: ignore[no-redef]
+        """STAND-IN with exactly the frozen W160 fields. Remove when ``board_draws.contract`` is on main (test_contract_fields pins both)."""
+        home: np.ndarray
+        away: np.ndarray
+        n: int
+        seed: int
+        model_id: str
+        sport: str
+        game_id: str
+        as_of: datetime
+        inputs_stamp: dict
+        periods: Optional[dict] = None
+        players: Mapping = field(default_factory=dict)
+
+
+def _utc(x) -> datetime:
+    if isinstance(x, datetime):
+        return x if x.tzinfo else x.replace(tzinfo=timezone.utc)
+    return datetime.fromisoformat(str(x).replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def _iso(x) -> str:
+    return _utc(x).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# ------------------------------------------------------------------ goalie from the vendored snapshot
+def starter_from_snapshot(rows: Optional[Sequence[dict]], snapshot_key: str, as_of) -> dict:
+    """The latest snapshot row for ``snapshot_key`` ('HOME-AWAY-YYYY-MM-DD') with ``snapshot_at_utc <= as_of``.
+
+    Returns {'present': bool, 'home': {...}|None, 'away': {...}|None, 'snapshot_at_utc', 'excluded_after_as_of': int}. Rows stamped after
+    ``as_of`` are counted and dropped, never read. A row with no timestamp is dropped (cannot be shown point-in-time)."""
+    cut = _utc(as_of)
+    mine = [r for r in (rows or []) if str(r.get("game_id")) == snapshot_key]
+    ok, late = [], 0
+    for r in mine:
+        ts = r.get("snapshot_at_utc")
+        if not ts:
+            continue
+        if _utc(ts) <= cut:
+            ok.append(r)
+        else:
+            late += 1
+    if not ok:
+        return {"present": False, "home": None, "away": None, "snapshot_at_utc": None, "excluded_after_as_of": late}
+    r = max(ok, key=lambda x: _utc(x["snapshot_at_utc"]))
+    side = lambda s: {"name": r.get(f"{s}_goalie"), "confirmed": bool(r.get(f"{s}_confirmed"))} if r.get(f"{s}_goalie") else None  # noqa: E731
+    return {"present": True, "home": side("home"), "away": side("away"),
+            "snapshot_at_utc": _iso(r["snapshot_at_utc"]), "excluded_after_as_of": late}
+
+
+def goalie_gs_override(snap: dict, gsax_by_goalie: Optional[Mapping[str, float]]) -> tuple:
+    """({'h': gsax, 'a': gsax} for sides whose named starter has a GSAx value, per-side source labels)."""
+    from prediction_market_bot.decision_trees.filters.nhl_depth import norm_name
+    table = {norm_name(k): float(v) for k, v in (gsax_by_goalie or {}).items()}
+    over, src = {}, {}
+    for key, side in (("h", "home"), ("a", "away")):
+        s = snap.get(side)
+        if not snap.get("present"):
+            src[key] = "absent:no_snapshot_row_at_or_before_as_of"
+        elif not s:
+            src[key] = "absent:no_goalie_named"
+        elif norm_name(s["name"]) in table:
+            over[key] = table[norm_name(s["name"])]
+            src[key] = "snapshot_confirmed" if s["confirmed"] else "snapshot_expected_unconfirmed"
+        else:
+            src[key] = "named_but_no_gsax:previous_starter_proxy_kept"
+    return over, src
+
+
+# ------------------------------------------------------------------ periods
+def fit_period_shares(goals_by_period: Sequence[Sequence[float]]) -> tuple:
+    """Regulation goal share by period from EARLIER seasons: rows of (p1, p2, p3) goal totals (or per-game counts). Returns 3 shares summing to 1."""
+    a = np.asarray(goals_by_period, float).reshape(-1, 3).sum(axis=0)
+    if a.sum() <= 0:
+        raise ValueError("no goals to measure period shares from")
+    return tuple(float(x) for x in a / a.sum())
+
+
+def split_periods(reg_h: np.ndarray, reg_a: np.ndarray, tie_h: np.ndarray, tie_a: np.ndarray, shares: Sequence[float], seed: int) -> dict:
+    """Multinomial thinning of each draw's regulation goals over periods 1..3, plus the credited tie-break goal under ``"OT"``."""
+    p = np.asarray(shares, float)
+    if p.shape != (3,) or np.any(p < 0) or not np.isclose(p.sum(), 1.0):
+        raise ValueError("period shares: three non-negative numbers summing to 1")
+    rng = np.random.default_rng(seed)
+    out = {}
+    h = rng.multinomial(reg_h.astype(np.int64), p)    # (n, 3)
+    a = rng.multinomial(reg_a.astype(np.int64), p)
+    for i in range(3):
+        out[i + 1] = (h[:, i], a[:, i])
+    out["OT"] = (tie_h, tie_a)
+    return out
+
+
+# ------------------------------------------------------------------ the emitter
+def emit_game_draws(m: Fitted, row: pd.DataFrame, *, game_id: str, as_of, features_as_of, n: int = 20000, seed: int = 0,
+                    snapshot_rows: Optional[Sequence[dict]] = None, snapshot_key: Optional[str] = None,
+                    gsax_by_goalie: Optional[Mapping[str, float]] = None, period_shares: Optional[Sequence[float]] = None,
+                    period_shares_source: Optional[str] = None, rates: Optional[tuple] = None, game_type: str = "regular",
+                    fit_id: str = "unnamed_fit") -> GameDraws:
+    """One ``GameDraws`` for the single game in ``row`` (a one-row ``inputs.game_features`` frame).
+
+    ``features_as_of`` is the UTC time the last result folded into ``row`` was final; it must not be after ``as_of`` (the PIT assertion).
+    ``rates=(lam_h, lam_a)`` overrides the fitted rates (e.g. ``decision_tree.route`` output at a horizon depth, or ``level_adjust``).
+    Same ``seed`` and inputs give the same draws."""
+    if len(row) != 1:
+        raise ValueError("emit_game_draws prices one game: pass a one-row frame")
+    if str(game_type).lower() not in ("regular", "regular_season", "r", "2"):
+        raise ValueError("playoff overtime is sudden-death; the one-credited-goal settlement does not apply (goals.py)")
+    if _utc(features_as_of) > _utc(as_of):
+        raise ValueError(f"features_as_of {_iso(features_as_of)} is after as_of {_iso(as_of)}: not point-in-time")
+
+    snap = starter_from_snapshot(snapshot_rows, snapshot_key or str(game_id), as_of)
+    over, gsrc = goalie_gs_override(snap, gsax_by_goalie)
+    fr = row.copy()
+    for side, v in over.items():
+        fr[f"gs_{side}"] = v
+    if rates is None:
+        lh, la = m.rates(fr)
+        lam_h, lam_a = float(lh[0]), float(la[0])
+    else:
+        lam_h, lam_a = float(rates[0]), float(rates[1])
+
+    s = goals.simulate(lam_h, lam_a, m.k, m.p_home_ot, n, seed, m.tie_odds)
+    tie = s.reg_home == s.reg_away
+    tie_h = (tie & (s.home > s.reg_home)).astype(np.int64)      # the credited tie-break goal
+    tie_a = (tie & (s.away > s.reg_away)).astype(np.int64)
+    shares = tuple(period_shares) if period_shares is not None else UNIFORM_SHARES
+    psrc = period_shares_source or ("uniform_unmeasured" if period_shares is None else "supplied_unlabelled")
+    periods = split_periods(s.reg_home, s.reg_away, tie_h, tie_a, shares, seed + 1_000_003)
+
+    asof = _iso(as_of)
+    stamp = {
+        "game_features": {"source": f"nhl_engine.inputs.game_features + model.Fitted[{fit_id}]", "timestamp": _iso(features_as_of)},
+        "rates": {"source": "override" if rates is not None else "Fitted.rates", "lam_h": round(lam_h, 6), "lam_a": round(lam_a, 6),
+                  "k": None if not np.isfinite(m.k) else float(m.k), "p_home_ot": float(m.p_home_ot), "tie_odds": float(m.tie_odds)},
+        "goalie": {"source": "archive_intake.snapshots (Muse goalies, vendored)" if snap["present"] else "none",
+                   "snapshot_at_utc": snap["snapshot_at_utc"], "excluded_after_as_of": snap["excluded_after_as_of"],
+                   "home": snap["home"], "away": snap["away"], "rate_source": gsrc,
+                   "note": "named starter moves the rate only where rate_source is snapshot_*; otherwise the previous-starter proxy (GG-1010)"},
+        "period_shares": {"source": psrc, "shares": [round(x, 6) for x in shares]},
+        "settlement": {"source": "goals.py / Kalshi KXNHLGAME rules read 2026-10-30", "tie_break": "one credited goal"},
+    }
+    return GameDraws(home=s.home, away=s.away, periods=periods, players={}, n=int(n), seed=int(seed), model_id=MODEL_ID,
+                     sport=SPORT, game_id=str(game_id), as_of=_utc(as_of), inputs_stamp=stamp)
+
+
+# ------------------------------------------------------------------ pricing a GameDraws (market definitions as Kalshi settles them)
+def price_draws(d: GameDraws, spreads=(1.5, 2.5), totals=(4.5, 5.5, 6.5), team_totals=(1.5, 2.5, 3.5),
+                period_totals=(0.5, 1.5)) -> dict:
+    """Frequencies from the draws. Moneyline includes OT/SO; 'wins by over x' and 'total over x' are on the credited-goal score."""
+    h, a = np.asarray(d.home), np.asarray(d.away)
+    out = {"moneyline_home": float(np.mean(h > a)),
+           "home_wins_by_over": {x: float(np.mean((h - a) > x)) for x in spreads},
+           "away_wins_by_over": {x: float(np.mean((a - h) > x)) for x in spreads},
+           "total_over": {x: float(np.mean((h + a) > x)) for x in totals},
+           "home_goals_over": {x: float(np.mean(h > x)) for x in team_totals},
+           "away_goals_over": {x: float(np.mean(a > x)) for x in team_totals}}
+    if d.periods:
+        out["period_total_over"] = {p: {x: float(np.mean((d.periods[p][0] + d.periods[p][1]) > x)) for x in period_totals} for p in (1, 2, 3)}
+        out["period_home_win"] = {p: float(np.mean(d.periods[p][0] > d.periods[p][1])) for p in (1, 2, 3)}
+    return out
