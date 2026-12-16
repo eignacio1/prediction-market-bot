@@ -13,7 +13,7 @@ The Kalshi network call is replaced by a generator of synthetic pages (250 marke
 list's shape (composition from the 12-09 count in PREREG_DRAFT_MULTIGAME_POOLED.md section 1; filler fields stand in for the title / rules text a
 real market dict carries). It measures the code's memory on that shape, not the box's.
 
-  python3 measure_memory.py --repo <worktree> --stage <empty dir> --out <empty dir> [--multigame-from <path to nfl_multigame_combo_shadow.py>]
+  python3 scripts/measure_nfl_pot_of_gold_memory.py --repo <worktree> --stage <empty dir> --out <empty dir> [--multigame-from <path to nfl_multigame_combo_shadow.py>]
         [--combos 100000 400000] [--seed 7]
 Child mode (internal): --child same_game|multigame --combos N --root <staged repo>
 """

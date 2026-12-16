@@ -33,7 +33,7 @@ git apply --check 12_EXPLORATORY/pot_of_gold/switch_on_nfl/patches/01_nfl_same_g
 `test_w144_4_multigame_combo.py` (its golden test pins the OFF byte-for-byte path), `test_w143_2_nba_combo_bands.py`, `test_w142_2_nba_pam_inputs.py` (pins `LOGGING_KEYS`, which includes `PM_MULTIGAME_COMBO`), and every other test that mentions `demo_fill.env`, `RUNTIME_REGISTRY`, `box_tasks` or a combo writer (86 files collected; two could not be collected locally).
 `PM_MULTIGAME_COMBO` is **not** in `logging_switches.py`'s edit set: it is already a `WAVE144_KEYS` member, so patch 03 changes data, not code.
 
-## 3. Memory cost per runner, on fixtures (`measure_memory.py`; local macOS, Python 3.9; the box is Linux: the shape transfers, the absolute numbers do not)
+## 3. Memory cost per runner, on fixtures (`scripts/measure_nfl_pot_of_gold_memory.py`; local macOS, Python 3.9; the box is Linux: the shape transfers, the absolute numbers do not)
 Fixture: 13 NFL games on one Sunday, `--now` 40 min before the early kickoffs, synthetic Kalshi pages of 250 through the writers' own paging, `keep`, pricing and ledger append; seed 7; `--no-players`; results in `memory_fixture.json`.
 List sizes: **100,000** (what the 12-09 count saw) and **400,000** (the writers' page cap, 1,600 pages x 250). RSS includes ~79 MB of pandas / numpy / engine imports alone.
 
