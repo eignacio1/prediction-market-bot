@@ -11,11 +11,11 @@ The engine draws (NBA v4_pam `BoardDrawsCache`, NFL `nfl_game_draws`) need the 2
 |---|---|---|---|---|
 | NBA | 121 | 66 | 65 | **65** (< 100) |
 | NFL | 121 | 106 | 34 | **34** |
-| NHL | not counted: no local schedule with start times (NHL tips are not in a checkout) | | | |
-Held-out families present in all 99: alt spread, alt total, team total. **No player-prop quotes exist in the archive** (NBA / NFL / NHL series archived: GAME, SPREAD, TOTAL, TEAMTOTAL only), so props are not scored. NBA < 100 so NFL was added per the block; NHL could not be.
+| NHL | 64 events with an archive ticker | 64 | 61 | **61** (tip PROXY: 7 pm ET = 23:00Z of the ticker's date; no local NHL start times, so this count is approximate and NHL is not scored) |
+Held-out families present in all 99: alt spread, alt total, team total. **No player-prop quotes exist in the archive** (NBA / NFL / NHL series archived: GAME, SPREAD, TOTAL, TEAMTOTAL only), so props are not scored. NBA < 100 so NFL was added per the block (NBA 65 + NFL 34 = 99 scored; NHL's 61 counted only).
 
 ## Anchor behaviour (99 games)
-status: NBA ok 64 / infeasible 1; NFL ok 33 / infeasible 1. fallback_raw 0% at ESS floors 5 / 10 / 25% of n. ESS share of n (attempted weights): NBA p5 0.43, median 0.75, p95 0.97; NFL p5 0.48, median 0.72, p95 0.87. The 2 infeasible games are not diagnosed (handoff).
+status: NBA ok 64 / infeasible 1; NFL ok 33 / infeasible 1. fallback_raw 0% at ESS floors 5 / 10 / 25% of n. ESS share of n (attempted weights): NBA p5 0.43, median 0.75, p95 0.97; NFL p5 0.48, median 0.72, p95 0.87. The 2 infeasible games are stand-in shape artifacts, not anchor faults: NBA 26NOV02OKCCLE (market puts only ~5% of mass on margins 1-2: CLE ML 0.61-0.62 vs CLE -3 at 0.56-0.57, which a normal margin shape cannot meet together; ML residual 0.041); NFL 26SEP13GBMIN (the stand-in's rounded scores tie 3% of the time vs ~0.3% real, so the two ML bands, which sum to ~0.99, cannot both hold; residual 0.007). Both returned uniform weights and were priced raw.
 Time / memory: anchor() on 20,000 draws, 4 legs: **0.04 s, 2.7 MB peak** (tracemalloc; first call 0.4 s with the scipy import). The acceptance process itself peaked at 466 MB RSS because it caches archive days.
 
 ## Held-out legs, scored on settlement (8,688 legs, 99 games). Differences are anchored minus comparator; game-clustered 90% interval.
@@ -31,6 +31,6 @@ NFL total is the one cell whose anchored - mid interval excludes zero (log loss 
 Reading, without a verdict: with a generic shape the anchored p lands within noise of each held-out leg's own mid on NBA (spread, total, team total all within +-0.002 log loss) and is 0.05 log loss better than the unanchored prior on every family; NFL totals show the shape cost. That is the baseline an engine's joint shape has to beat; the engine run is the acceptance.
 
 ## Not verified / limits
-- Engine draws not run (above). Props not scored (no archive quotes). NHL not counted. Stretch (historically quoted same-game combos): not run, no combo quotes in the archive were checked.
+- Engine draws not run (above). Props not scored (no archive quotes). Stretch (historically quoted same-game combos): count = 0. PRICE_ARCHIVE holds no KXMVE / combo series before the floor (or at all), so there is nothing to price anchored vs raw.
 - Anchoring uses main-line quotes only (held-out quotes withheld from `anchor()`, so no leak); in production `anchor()` also projects with every quote it is handed.
 - Kalshi settlement rules (OT, ties) are taken from `result`, not read from contract terms.
