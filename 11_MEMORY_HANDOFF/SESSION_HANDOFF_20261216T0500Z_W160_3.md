@@ -1,4 +1,21 @@
 # Handoff W160.3 + 160.3-A (MLB board draws, park, bullpen, platoon tests, 2026 backtest) — 2026-12-16
+
+<!-- session-meta
+task_id: W160.3
+tier: STANDARD
+timestamp: 2026-12-16T05:00:00Z
+commit: 9ab3bcc
+one_line_summary: W160.3: MLB engine park factors, K/TB/HR/RBI draws, bullpen hook, GameDraws emitter, 2026 backtest; engine bias found (GG-2083).
+gg_touched: GG-2083
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: DEPTH, BREADTH
+gap_measure: D4, D6, B4
+gap_delta: none on the distance measures; engine bias on 2,429 held-out 2026 games measured (RESULTS_W160_3.json)
+pattern_sweep: n/a (no defect fixed); sim consumers grepped (simulate(, "hits"]) in src/ 12_EXPLORATORY/ scripts/ tests/: only joint_board, untouched
+surface_delta: 0
+-->
+
 **Last reviewed:** 2026-12-16. Branch `session/20261216T032137Z-w160-3-mlb-board-draws`. Kelly 0, demo only, nothing new runs on the box.
 
 - vision_pillar: DEPTH D4 / D6, BREADTH B4 (engine side only; nothing wired)
@@ -29,3 +46,9 @@ Base engine under-prices runs (total -0.068, first five -0.063) and over-prices 
 
 ## Not verified
 RBI vs a real scorer; lineups/starters as played (leak); Kalshi series names for TB/HR/K/RBI; real `GameDraws` import (stand-in used); 1,000 draws only; the 2027 calendar and 70% / 50% shares in the PREREG draft are assumptions; the PREREG draft is not approved or frozen.
+
+## Strategic Decisions This Session
+None from the operator. Window-owned: PREREG draft left unfrozen; GG-2083 registered.
+
+**One thing pending:** window decides the Kalshi candle fetch and approves or amends the PREREG draft by name.
+**Resume:** `git checkout session/20261216T032137Z-w160-3-mlb-board-draws`; PR #800.
