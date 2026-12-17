@@ -12,7 +12,7 @@ Fields (spec -> here):
 - ``players``: {(side, player_id, stat): (n,) array}, same draw index as ``home`` / ``away``. ``side`` is ``home`` or ``away``;
   ``player_id`` is the Kalshi player code without team prefix or jersey digits ("JTATUM"), or ``slotN`` when an engine only knows a
   lineup slot (MLB before the lineup is posted); ``stat`` is the canonical name in ``legs.STATS``.
-- ``n`` is DERIVED (``len(home)``), as in the base: a stored n could disagree with the arrays, so it is a checked property, not a field.
+- ``n`` is a field as the spec says (last, optional): omitted it is set to ``len(home)``; a value that disagrees with the arrays raises.
 - ``seed``, ``model_id``, ``sport``, ``game_id``, ``as_of`` (UTC ISO string: when the inputs were fixed), ``inputs_stamp``
   ({input_name: "source @ timestamp"}, point-in-time).
 """
@@ -37,11 +37,15 @@ class GameDraws(_BaseGameDraws):
     game_id: str = ""
     as_of: str = ""
     inputs_stamp: Mapping[str, str] = field(default_factory=dict)
+    n: Optional[int] = None          # the spec's field. Derived from the arrays when omitted; a passed value must equal len(home)
 
     def __post_init__(self) -> None:
         h, a = np.asarray(self.home), np.asarray(self.away)
         if h.ndim != 1 or h.shape != a.shape:
             raise ValueError("home and away must be 1-d arrays of the same length")
+        if self.n is not None and self.n != len(h):
+            raise ValueError(f"n={self.n} but the draws have length {len(h)}")
+        object.__setattr__(self, "n", len(h))
         for k, v in dict(self.players).items():
             if len(k) != 3 or k[0] not in ("home", "away"):
                 raise ValueError(f"player key must be (side, player_id, stat) with side home|away, got {k!r}")
