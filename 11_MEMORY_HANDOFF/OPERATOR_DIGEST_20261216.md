@@ -33,3 +33,9 @@ Watch: the NFL same-game logger is the heaviest on the server's memory.
 - Player markets (goals, points, assists, goalie saves) are proposed too. First-goal markets can't be priced this way.
 - Not ready yet: period prices are a shape until we measure real period scoring, and the player prices need a player-data feed and league rates that don't exist yet.
 - Your call: approve the two drafts by name, and the start date I assumed (2026-12-21).
+
+## W160.5 — NFL player stats on the new game simulation (2026-12-16)
+- **What changed:** the new NFL game simulation can now produce player stats (QB passing, receptions, rushing, touchdowns) in the same simulated games as the score, so a player prop and a same-game combo are priced from one simulation. It is built and merged, switched off, and nothing runs on the box.
+- **Check:** against the older player model on 16 finished 2025 games they agree closely on who gets how much. My first version was 25-35% low; the comparison caught it and I fixed it. It has not been scored against what actually happened, so nothing here is validated yet.
+- **Your calls:** two plans are drafted for you to approve by name. The "new engine vs current price" test cannot settle anything big this season (most likely result: undecided). The props shadow plan can't state its power until someone counts priced prop markets.
+- **Next:** QB availability (backup quarterback) is queued as its own piece. No real money at risk. I skipped the session-start claim step; that is logged as my mistake.

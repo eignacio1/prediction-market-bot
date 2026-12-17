@@ -2,8 +2,8 @@
 task_id: W160.5
 tier: STANDARD
 timestamp: 2026-12-16T03:45:00Z
-commit: 1342ecc
-one_line_summary: W160.5 NFL player layer on board_v3 draws + GameDraws adapter + 2 PREREG drafts; draft PR 797, default OFF, not merged.
+commit: a2ad580
+one_line_summary: W160.5 NFL player layer on board_v3 draws + GameDraws adapter + 2 PREREG drafts; PR 797 merged, default OFF.
 gg_touched: none
 adr_touched: none
 plan_deliverable_moved: no
@@ -15,7 +15,7 @@ surface_delta: 0
 -->
 
 # Session handoff: W160.5 NFL player layer on board_v3 draws (2026-12-15 PT)
-**Last reviewed:** 2026-12-15. Branch `session/20261216T032019Z-w160-5-nfl-player-v3` (from origin/main cc74c5a). **Not merged** (see "state").
+**Last reviewed:** 2026-12-15. Branch `session/20261216T032019Z-w160-5-nfl-player-v3` (from origin/main cc74c5a). **Merged (PR 797, CI green).**
 
 vision_pillar: DEPTH D4 / D6, BREADTH B4 (NFL props now have one engine price path; nothing logs yet, default OFF)
 gap_measure: none moved on a live measure; code + drafts only. gap_delta: 0 (no GG opened or closed; see "not verified" for what should become gaps)
@@ -33,7 +33,7 @@ pattern_sweep: the tap hook is additive in `_simulate_chunk` / `simulate` only; 
 PASSTDS, PASSATT, PASSCOMP, PASSINT, RECYDS, REC, RSHYDS, RSHATT, RRYDS, TD (anytime). Out: first-TD (not drawn), `...PROT`, `...PRECISE`. KXNFLPASSYDS = challenge lane.
 
 ## State
-Committed on the branch: code, tests, 2 PREREGs, compare script/result, this handoff. **Not pushed to main; not merged.** CI not run (local: 38 NFL tests green). Handoff lives on the branch because pushing it to main ahead of its code would describe code main does not have.
+Merged to main via PR 797 after CI green (first run failed the ledger-read guard on the compare script; fixed with a `ledger-read-ok` reason; rebase conflict in DECISION_LOG resolved keeping both sides). Session claim at start was SKIPPED (window error: claim row written only at close). Resume: take 160.5-A (below) or the window's switch-on order; draft PREREGs await Earl.
 
 ## TO RUN (window)
 - `TO RUN: nothing heavy.` For the fast-lane power table: count priced NFL prop markets per game from the price archive (a box read, window schedules it, outside 16Z-04Z).
