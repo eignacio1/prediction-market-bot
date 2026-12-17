@@ -62,7 +62,8 @@ BROAD_PREFIXES = ("src/", "scripts/web_dashboard.py")
 # never alarm (W132.1 misread a one-minute race as a deploy gap for this reason). tests/test_deploy_truth.py pins this
 # tuple to vps_deploy.sh's DOCS_ONLY_ROOTS.
 DOCS_ONLY_ROOTS = ("03_DECISIONS/", "04_EXECUTION/", "11_MEMORY_HANDOFF/", "00_ADMIN/", "02_ARCHITECTURE_DESIGN/",
-                   "05_RESEARCH_EXPERIMENTS/", "07_TEST_VALIDATION_EVIDENCE/", "08_MODEL_RISK_GOVERNANCE/", "01_SPEC/")
+                   "05_RESEARCH_EXPERIMENTS/", "07_TEST_VALIDATION_EVIDENCE/", "08_MODEL_RISK_GOVERNANCE/", "01_SPEC/",
+                   "qualitative_data/archive_vendor/snapshots/live/")
 
 
 def _now() -> datetime:
