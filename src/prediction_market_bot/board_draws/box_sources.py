@@ -51,7 +51,7 @@ class NbaBoxSource:
             art4 = V4.load_frozen(L3.V4_FROZEN, art)
             p, centers = V4.build_model(art, art4)
             cur_dir = Path(self.current_dir) if self.current_dir else C.DEFAULT_OUT
-            cur = pd.read_parquet(cur_dir / f"team_game_{C.SEASON}.parquet")
+            cur = pd.read_parquet(cur_dir / f"team_game_{C.SEASON}.parquet")  # ledger-read-ok: the current-season team-game table (~1.2k rows), the same file live_v3 loads whole
             tg = pd.concat([L.load_history(str(self.raw)), cur[cur["season_type"] == "regular-season"]], ignore_index=True)
             tg = V4.game_stats(tg)
             self._ctx = dict(p=p, centers=centers, tg=tg, lg=V4.league_ref(tg, L.SEASON), ids=L.abbr_id_map(str(self.raw)), art=art, art4=art4,
@@ -101,7 +101,7 @@ class NbaBoxSource:
         if not hasattr(self, "_fc"):
             from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2, nba_engine_props_forecaster as F
             from run_nba_engine_props_shadow import _c1_out_lookup, load_tips
-            box = json.loads((self.props_raw / "box.json").read_text())
+            box = json.loads((self.props_raw / "box.json").read_text())  # ledger-read-ok: the props box store, loaded whole by run_nba_engine_props_shadow and nba_combo_shadow every run
             games, pl = F.parse_box(box)
             fc = C2.NBAEnginePropsC2(games, pl, load_tips(self.props_raw / "tips.json"), None, C2.parse_attempts(box))
             fc.out_lookup = _c1_out_lookup(fc)
