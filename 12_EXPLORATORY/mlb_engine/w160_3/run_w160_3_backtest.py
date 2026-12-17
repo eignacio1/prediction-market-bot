@@ -87,7 +87,7 @@ def outcomes(games, pa, pitches):
     d["hr"] = (d["cls"] == 5).astype(int)
     d["k"] = (d["cls"] == 0).astype(int)
     bat = d.groupby(["game_pk", "batter"])[["hit", "tb", "hr", "k"]].sum().reset_index()
-    sp = d.groupby(["game_pk", "pitcher"])["k"].sum().rename("sp_k").reset_index()
+    sp = d.groupby(["game_pk", "pitcher"])["k"].sum().reset_index(name="sp_k")
     p5 = pitches[pitches["inning"] <= 5].sort_values(["game_pk", "at_bat_number", "pitch_number"]).groupby("game_pk").tail(1)
     f5 = p5[["game_pk", "post_home_score", "post_away_score"]].rename(columns={"post_home_score": "f5_home", "post_away_score": "f5_away"})
     return games.merge(f5, on="game_pk", how="left"), bat, sp

@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-16T03:45:00Z (W160.5 — W160.5 NFL player layer on board_v3 draws + GameDraws adapter + 2 PREREG drafts; PR 797 merged, default OFF.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0400Z_W160_5.md` for full session detail.
+**Last reviewed:** 2026-12-16T04:00:00Z (W160.1 — W160.1: one shared board (GameDraws contract, ticker->Leg, one pricer, NBA + MLB adapters, dual-p routing record, challenger runner default OFF); golden to 1e-9 against the three pricers it will replace; nothing switched on) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0400Z_W160_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
@@ -1118,3 +1118,5 @@ T-453 added `CellKillSwitchState`/`resolve_kill_switch_state()`/`halt_cell()` to
 - W142.3 follow-up (operator decision, not before 12-08 10:00Z Look 2): switch the live NFL book (`NflProviders` / `filter_supply.nfl_adapter`) to `data/nfl/matchup_book_v3`; it starts a new NFL epoch for per-leaf reads. Also: workflow step first runs 12-08 09:43Z (or dispatch); check it commits week 13. GG-2044 closes when the live book is switched.
 
 - T-763 PENDING (W157.4): merge PR #790 after CI is green (draft PR had no checks reported), then deploy; then activation_read + mem_sample_read (GG-2060, GG-2078). Session-end generator not run: it refuses until the commits are on origin/main.
+
+## T-764 — Merge W160.2-A (PR #799) after 160.1 (board_draws/) lands on main: rebase, rerun tests/test_w160_2a_nba_board_draws.py, merge. Blocked on W160.1 (2026-12-16)

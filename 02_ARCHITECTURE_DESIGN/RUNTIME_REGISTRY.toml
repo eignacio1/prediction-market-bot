@@ -1695,3 +1695,17 @@ max_age_h = "1"
 schedule = "* * * * *"
 mirrors = ["deploy/cron.mem_sample"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python scripts/mem_sample.py >> logs/mem_sample.err 2>&1 ) 9>/tmp/mem_sample.lock"
+
+[[component]]
+key = "cron|manual (default OFF, never scheduled)|scripts/run_board_challenger.py"
+kind = "cron"
+source = "scripts/run_board_challenger.py"
+status = "paused"
+reviewed = true
+purpose = "W160.1: the ONE engine-price challenger runner. Reads shadow rows + each sport's GameDraws store, records the router's arm on the serving p beside the engine p (Kelly 0, no orders). Default OFF (PM_BOARD_CHALLENGER); the window switches it on, one sport at a time."
+pillar = "DEPTH"
+writes = ["exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl"]
+alarm = "none: paused and unscheduled; when the window installs it, it gets an alarm and a max_age_h in the same PR"
+schedule = "manual"
+mirrors = []
+command = "cd $PROJ && PM_BOARD_CHALLENGER=on PYTHONPATH=$PYTHONPATH $PYTHON scripts/run_board_challenger.py --rows <shadow ledger> --draws-root <draws store>"

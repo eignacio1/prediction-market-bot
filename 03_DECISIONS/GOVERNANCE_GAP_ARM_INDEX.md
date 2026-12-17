@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 233 of 245 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 235 of 247 are auto and unreviewed.
 
-**Counts:** Core=176 (138 OPEN), MLB=22 (8 OPEN), NBA=28 (18 OPEN), NHL=19 (14 OPEN) — 245 live gaps.
+**Counts:** Core=178 (140 OPEN), MLB=22 (8 OPEN), NBA=28 (18 OPEN), NHL=19 (14 OPEN) — 247 live gaps.
 
-## Core (176)
+## Core (178)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -182,6 +182,8 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2077 — OPEN · MEDIUM _(auto)_: The per-sport admissibility cut for a backward table is not settled: the ADR-0072 arm-order epoch (2026-11-06)
 - GG-2079 — OPEN · MEDIUM _(auto)_: A NO_BET leaf in the map can still be re-armed by a kept filter split, so "NO_BET" alone does not stop orders 
 - GG-2080 — OPEN · MEDIUM _(auto)_: `nfl_inplay_install` appends a changed cron line beside the old one instead of replacing it, so setting an env
+- GG-2084 — OPEN · MEDIUM _(auto)_: Two statements of what a Kalshi strike suffix N means: `nfl_engine/forward_test.py` says "YES iff value > N", 
+- GG-2083 — OPEN · LOW _(auto)_: `engine_v2.simulate` documents "ties are broken by a coin flip" but leaves about half of tied draws tied, so h
 
 ## MLB (22)
 
@@ -206,7 +208,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2053 — OPEN · LOW _(auto)_: `MLB Games Cache Sync` fails every scheduled run in the offseason (`cache last Final 2026-10-28 is >21d behind
 - GG-2065 — OPEN · LOW _(auto)_: visual_tree_data parses fill_join_read with its own regex that lists only ALL / NBA / NFL / NHL / MLB, so the 
 - GG-2075 — OPEN · MEDIUM _(auto)_: COMMON_RULES_W154 rule 3 and block 154.4 disagree on NBA / NHL rows before 2026-11-12, so the family CLV reade
-- GG-2083 — OPEN · MEDIUM _(auto)_: The MLB engine is mis-calibrated on 2026: runs under-priced 4 to 7 points, batter hits / total bases / strikeo
+- GG-2085 — OPEN · MEDIUM _(auto)_: The MLB engine is mis-calibrated on 2026: runs under-priced 4 to 7 points, batter hits / total bases / strikeo
 
 ## NBA (28)
 

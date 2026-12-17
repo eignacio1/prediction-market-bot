@@ -1737,3 +1737,4 @@
 | 2026-12-16T03:32:08Z | GG x1 (engine_v2.simulate tie leak) | W160.2-A NBA end-state means (v4_pam) + every NBA family from one GameDraws. PURPOSE: moves D4/D6 NBA whole board from one engine; single deliverable nba_engine/board_draws_v2 on 160.1's contract |
 | 2026-12-16T03:50:45Z | W160.4 | CLOSED — W160.4/4-A: NHL engine emits GameDraws + skater/goalie layer; two PREREG drafts; default OFF, no runner; PR 795. (commit `feaa7b6`) |
 | 2026-12-17T00:52:23Z | W160.5 | CLOSED — W160.5 NFL player layer on board_v3 draws + GameDraws adapter + 2 PREREG drafts; PR 797 merged, default OFF. (commit `a2ad580`) |
+| 2026-12-17T01:02:58Z | W160.1 | CLOSED — W160.1: one shared board (GameDraws contract, ticker->Leg, one pricer, NBA + MLB adapters, dual-p routing record, challenger runner default OFF); golden to 1e-9 against the three pricers it will replace; nothing switched on (commit `4568827`) |

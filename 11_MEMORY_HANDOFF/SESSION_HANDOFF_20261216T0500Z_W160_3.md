@@ -5,8 +5,8 @@ task_id: W160.3
 tier: STANDARD
 timestamp: 2026-12-16T05:00:00Z
 commit: 9ab3bcc
-one_line_summary: W160.3: MLB engine park factors, K/TB/HR/RBI draws, bullpen hook, GameDraws emitter, 2026 backtest; engine bias found (GG-2083).
-gg_touched: GG-2083
+one_line_summary: W160.3: MLB engine park factors, K/TB/HR/RBI draws, bullpen hook, GameDraws emitter, 2026 backtest; engine bias found (GG-2085).
+gg_touched: GG-2085
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: DEPTH, BREADTH
@@ -19,7 +19,7 @@ surface_delta: 0
 **Last reviewed:** 2026-12-16. Branch `session/20261216T032137Z-w160-3-mlb-board-draws`. Kelly 0, demo only, nothing new runs on the box.
 
 - vision_pillar: DEPTH D4 / D6, BREADTH B4 (engine side only; nothing wired)
-- gap_measure: DEPTH D4 (engine calibration known and measured) · gap_delta: +1 (GG-2083 opened: engine bias on 2026); none closed
+- gap_measure: DEPTH D4 (engine calibration known and measured) · gap_delta: +1 (GG-2085 opened: engine bias on 2026); none closed
 - surface_delta: 0 (no runner, no cron, no registry entry; every new code path default-OFF; `sim.simulate` earlier outputs bit-identical, golden test)
 - pattern_sweep: sim consumers checked (`grep simulate( / "hits"]`): only `joint_board`; its price_draws and `MLBEngineForecaster` untouched; 40 existing MLB engine tests pass.
 
@@ -39,7 +39,7 @@ Platoon was already in W126.3; known-answer tests added.
 None: nothing here runs on the box. Off-box backtest peak not measured.
 
 ## Findings for the window
-Base engine under-prices runs (total -0.068, first five -0.063) and over-prices batter hits / TB / K (+0.03): GG-2083. Blocked block text said the 2026 archive was postseason only; the local store holds the full regular season (2,429 games); only Kalshi's LIVE list is postseason-only (history is under `/historical/markets`).
+Base engine under-prices runs (total -0.068, first five -0.063) and over-prices batter hits / TB / K (+0.03): GG-2085. Blocked block text said the 2026 archive was postseason only; the local store holds the full regular season (2,429 games); only Kalshi's LIVE list is postseason-only (history is under `/historical/markets`).
 
 ## TO RUN
 - `TO RUN: none` (no box task added). Window decision: fetch Kalshi MLB candles off-box for the price join (about 1.4 h KXMLBGAME, about 6 h four series at 1.5 req/s) — not done.
@@ -48,7 +48,7 @@ Base engine under-prices runs (total -0.068, first five -0.063) and over-prices 
 RBI vs a real scorer; lineups/starters as played (leak); Kalshi series names for TB/HR/K/RBI; real `GameDraws` import (stand-in used); 1,000 draws only; the 2027 calendar and 70% / 50% shares in the PREREG draft are assumptions; the PREREG draft is not approved or frozen.
 
 ## Strategic Decisions This Session
-None from the operator. Window-owned: PREREG draft left unfrozen; GG-2083 registered.
+None from the operator. Window-owned: PREREG draft left unfrozen; GG-2085 registered.
 
 **One thing pending:** window decides the Kalshi candle fetch and approves or amends the PREREG draft by name.
 **Resume:** `git checkout session/20261216T032137Z-w160-3-mlb-board-draws`; PR #800.

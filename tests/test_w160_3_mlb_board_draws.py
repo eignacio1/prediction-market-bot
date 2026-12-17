@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from prediction_market_bot.board_draws.contract import GameDraws
 from prediction_market_bot.mlb_engine import board_draws_v1 as B
 from prediction_market_bot.mlb_engine import pa_model as M
 from prediction_market_bot.mlb_engine.sim import simulate
@@ -167,26 +168,28 @@ def _draws(**kw):
     return B.emit_game_draws(_inputs(), 0, n=3000, seed=11, as_of=AS_OF, features_as_of=FEATS, **kw)
 
 
-def test_contract_fields_match_the_frozen_spec():
-    names = {f.name for f in dataclasses.fields(B.GameDraws)}
-    assert names == {"home", "away", "periods", "players", "n", "seed", "model_id", "sport", "game_id", "as_of", "inputs_stamp"}
+def test_emitter_returns_the_one_contract_type_and_defines_no_parallel_one():
+    """W161.1: the stand-in is gone; the emitter's draws are ``board_draws.contract.GameDraws`` built by ``adapters.from_mlb``."""
+    assert isinstance(_draws(), GameDraws) and B.GameDraws is GameDraws
+    names = {f.name for f in dataclasses.fields(GameDraws)}
+    assert {"home", "away", "periods", "players", "n", "seed", "model_id", "sport", "game_id", "as_of", "inputs_stamp"} <= names
 
 
 def test_emitted_draws_carry_scores_periods_and_every_player_stat_on_one_draw_index():
     g = _draws()
-    assert g.n == 3000 and g.sport == "mlb" and g.model_id == B.MODEL_ID and g.game_id == "777" and g.as_of == AS_OF
+    assert g.n == 3000 and g.sport == "mlb" and g.model_id == B.MODEL_ID and g.game_id == "777" and g.as_of == "2026-07-04T15:00:00Z"
     assert len(g.home) == len(g.away) == 3000 and (g.home != g.away).all()
     fh, fa = g.periods["F5"]
     assert (fh <= g.home).all() and (fa <= g.away).all()
     batters = [k for k in g.players if k[2] in B.PLAYER_STATS]
     assert len(batters) == 18 * len(B.PLAYER_STATS)
     assert all(len(v) == 3000 for v in g.players.values())
-    assert ("home", 900, "p_k") in g.players and ("away", 800, "p_k") in g.players
+    assert ("home", "900", "strikeouts") in g.players and ("away", "800", "strikeouts") in g.players
     # home starter's strikeouts are the AWAY lineup's strikeouts against him: never more than that lineup's total K
-    away_k = sum(g.players[("away", 101 + j, "k")] for j in range(9))
-    assert (g.players[("home", 900, "p_k")] <= away_k).all()
+    away_k = sum(g.players[("away", str(101 + j), "batter_strikeouts")] for j in range(9))
+    assert (g.players[("home", "900", "strikeouts")] <= away_k).all()
     # the same draw index: each side's batters' RBI add up to that side's runs (less the coin-flip run, only in a tie)
-    home_rbi = sum(g.players[("home", 110 + j, "rbi")] for j in range(9))
+    home_rbi = sum(g.players[("home", str(110 + j), "rbis")] for j in range(9))
     assert (g.home - home_rbi).min() >= 0 and (g.home - home_rbi).max() <= 1
 
 
@@ -194,32 +197,33 @@ def test_inputs_stamp_names_every_input_and_is_point_in_time():
     g = _draws(history_through="2026-07-03")
     for k in ("pa_history", "league_rates", "lineup", "park", "sim", "periods"):
         assert k in g.inputs_stamp
-    assert g.inputs_stamp["pa_history"]["timestamp"] == "2026-07-04T06:00:00Z"
-    assert g.inputs_stamp["lineup"]["source"] == "as_played" and g.inputs_stamp["park"]["source"] == "none"
+    assert all(isinstance(v, str) and " @ " in v for v in g.inputs_stamp.values())      # the contract's "source @ timestamp"
+    assert "@ 2026-07-04T06:00:00Z (through game date 2026-07-03)" in g.inputs_stamp["pa_history"]
+    assert g.inputs_stamp["lineup"].startswith("as_played @") and g.inputs_stamp["park"].startswith("none @")
     with pytest.raises(ValueError):
         B.emit_game_draws(_inputs(), 0, n=10, seed=1, as_of=FEATS, features_as_of=AS_OF)
     g2 = B.emit_game_draws(_inputs(park=True), 0, n=50, seed=1, as_of=AS_OF, features_as_of=FEATS)
-    assert g2.inputs_stamp["park"]["home_team"] == "COL" and len(g2.inputs_stamp["park"]["factor"]) == 7
+    assert "home_team=COL" in g2.inputs_stamp["park"] and "factor=[" in g2.inputs_stamp["park"]
 
 
 def test_same_seed_same_draws_and_a_park_factor_moves_a_player_stat():
     a, b = _draws(), _draws()
-    assert np.array_equal(a.home, b.home) and np.array_equal(a.players[("home", 110, "tb")], b.players[("home", 110, "tb")])
+    assert np.array_equal(a.home, b.home) and np.array_equal(a.players[("home", "110", "total_bases")], b.players[("home", "110", "total_bases")])
     pf = np.ones((1, 7))
     pf[0, M.CLASSES.index("HR")] = 1.8
     hi = B.emit_game_draws({**_inputs(M.apply_park(_P(LG)[None], pf)[0]), "park_factor": pf}, 0, n=6000, seed=11, as_of=AS_OF,
                            features_as_of=FEATS)
     lo = B.emit_game_draws(_inputs(), 0, n=6000, seed=11, as_of=AS_OF, features_as_of=FEATS)
-    assert hi.players[("home", 110, "hr")].mean() > 1.5 * lo.players[("home", 110, "hr")].mean()
+    assert hi.players[("home", "110", "home_runs")].mean() > 1.5 * lo.players[("home", "110", "home_runs")].mean()
     assert (hi.home + hi.away).mean() > (lo.home + lo.away).mean()
 
 
 def test_draws_price_a_cross_family_combo_and_a_win_with_a_home_run_lifts():
     """Known direction: a team that wins and its slot-3 batter hitting a home run co-occur more than independence says."""
     g = B.emit_game_draws(_inputs(), 0, n=40000, seed=3, as_of=AS_OF, features_as_of=FEATS)
-    r = SP.price_combo(g, [SP.LegSpec("ml", side="home"), SP.LegSpec("player", line=1, side="home", player=112, stat="hr")])
+    r = SP.price_combo(g, [SP.LegSpec("ml", side="home"), SP.LegSpec("player", line=1, side="home", player="112", stat="home_runs")])
     assert r["lift"] > 1.02 and r["p_joint"] > r["p_naive"]
-    r2 = SP.price_combo(g, [SP.LegSpec("total", line=9), SP.LegSpec("player", line=2, side="away", player=103, stat="tb")])
+    r2 = SP.price_combo(g, [SP.LegSpec("total", line=9), SP.LegSpec("player", line=2, side="away", player="103", stat="total_bases")])
     assert r2["lift"] > 1.0 and 0 < r2["p_joint"] < 1
 
 
@@ -332,3 +336,58 @@ def test_platoon_split_is_recovered_by_pitcher_hand_and_shrinks_with_little_hist
     el["home_starter"], er["home_starter"] = 300, 200
     gap_early = M.game_inputs(el, lus, h2, lg)["P"][0, 0, 0, 0, hr] - M.game_inputs(er, lus, h2, lg)["P"][0, 0, 0, 0, hr]
     assert 0 <= gap_early < 0.5 * (pl - pr)
+
+
+# ------------------------------------------------------------------ W161.1: one contract, one pricer, exact settlement
+EV = "26JUL041505SEACOL"
+
+
+def _board_draws(**kw):
+    return B.emit_game_draws(_inputs(), 0, n=kw.pop("n", 4000), seed=11, as_of=AS_OF, features_as_of=FEATS, game_id=f"mlb:{EV}", **kw)
+
+
+def test_mlb_home_ml_plus_away_ml_is_one_to_1e12_extras_settle_every_game():
+    """MLB cannot tie: extra innings are played and a coin-flip run ends a game still level after 15 (sim.py), so a draw has a winner."""
+    from prediction_market_bot.board_draws import price as PR
+    from prediction_market_bot.board_draws.legs import Leg
+    g = _board_draws(n=20000)
+    p = lambda leg: PR.price_leg(g, leg)["p"]                                          # noqa: E731
+    assert abs(p(Leg("H", kind="ml", side="home")) + p(Leg("A", kind="ml", side="away")) - 1.0) < 1e-12
+    assert p(Leg("T", kind="tie")) == 0.0 and not (g.home == g.away).any()
+
+
+def test_board_pricer_over_the_emitted_draws_equals_the_mlb_joint_board_to_1e12():
+    """price.py on ``GameDraws`` (via adapters.from_mlb) reads the same arrays as ``joint_board.price_draws`` on the sim dict."""
+    from prediction_market_bot.board_draws import price as PR
+    from prediction_market_bot.board_draws.legs import Leg
+    from prediction_market_bot.mlb_engine import joint_board as JB
+    inp = _inputs()
+    g = _board_draws(n=4000)
+    ref = JB.price_draws(simulate(inp["P"][0], inp["bf_mean"][0], 4000, 11))
+    p = lambda leg: PR.price_leg(g, leg)["p"]                                          # noqa: E731
+    assert abs(p(Leg("m", kind="ml", side="home")) - ref["p_home_ml"]) < 1e-12
+    for k in JB.TOTAL_RUNGS:
+        assert abs(p(Leg("t", kind="total", line=k)) - ref[f"ge_total_{k}"]) < 1e-12
+    for k in JB.SPREAD_RUNGS:
+        assert abs(p(Leg("s", kind="spread", side="home", line=k)) - ref[f"home_by_ge_{k}"]) < 1e-12
+        assert abs(p(Leg("s", kind="spread", side="away", line=k)) - ref[f"away_by_ge_{k}"]) < 1e-12
+    for k in JB.TEAM_RUNGS:
+        assert abs(p(Leg("c", kind="team_total", side="home", line=k)) - ref[f"home_runs_ge_{k}"]) < 1e-12
+    for slot in range(1, 10):
+        for k in JB.HIT_RUNGS:
+            leg = Leg("h", kind="player", side="home", player=str(110 + slot - 1), stat="hits", line=k)
+            assert abs(p(leg) - ref[f"home_slot{slot}_hits_ge_{k}"]) < 1e-12
+
+
+def test_mlb_ladders_are_monotone_and_f5_is_priced_f3_is_not():
+    from prediction_market_bot.board_draws import price as PR
+    from prediction_market_bot.board_draws.legs import Leg
+    g = _board_draws(n=4000)
+    p = lambda leg: PR.price_leg(g, leg)["p"]                                          # noqa: E731
+    for mk in (lambda k: Leg("t", kind="total", line=k), lambda k: Leg("s", kind="spread", side="home", line=k),
+               lambda k: Leg("c", kind="team_total", side="away", line=k),
+               lambda k: Leg("h", kind="player", side="away", player="103", stat="total_bases", line=k)):
+        ps = [p(mk(k)) for k in range(1, 16)]
+        assert all(a >= b - 1e-15 for a, b in zip(ps, ps[1:]))
+    assert p(Leg("f5", kind="total", line=3, period="F5")) is not None
+    assert PR.price_leg(g, Leg("f3", kind="total", line=3, period="F3"))["reason"] == "period_not_in_draws"
