@@ -4,6 +4,7 @@
 task_id: W161.1
 tier: STANDARD
 timestamp: 2026-12-17T02:00:00Z
+commit: ee1268b
 one_line_summary: W161.1: NBA legacy pricers are shims over board_draws/price.py (golden 1e-9), NBA overtime settlement, MLB emitter on the real contract (#800 merged with main), GG-2083 duplicate renumbered to GG-2085.
 gg_touched: GG-2083, GG-2085
 adr_touched: none
@@ -63,3 +64,11 @@ Docs naming a retired pricer: `board_draws/price.py`, `contract.py`, `nba combo_
 
 ## Not verified
 The shims on the box's real draws (only fixtures); OT dispersion 1.5 and OT mean scale vs real NBA overtimes; Kalshi's NBA / NHL / MLB settlement rules for overtime and ties read from contract terms (nobody has); NFL tie payout; `pytest -n` unavailable so full suites ran serially.
+
+## Strategic Decisions This Session
+| Decision | By |
+|---|---|
+| None from the operator. Window-owned, taken per the block: main's NBA entry keeps GG-2083, MLB's becomes GG-2085; NFL combo_price NOT shimmed (block text overrides the ownership table); NBA overtime model with assumed dispersion 1.5. | block / this session |
+
+**One thing pending:** window merges #800 then #805 (not merged this session: block says the window merges), then runs `nba_combo_shadow_readback`.
+**Resume:** `git checkout session/20261217T013257Z-w161-1-one-pricer`; PR #805. Paper bet count not re-checked this close-out.
