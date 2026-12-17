@@ -34,6 +34,13 @@ def test_contract_is_the_base_type_not_a_parallel_one():
     assert GameDraws(g.home, g.away, {}).sport == ""                                   # a bare 3-arg construction still works
 
 
+def test_n_is_a_field_that_must_match_the_arrays():
+    h = np.arange(10)
+    assert GameDraws(h, h, {}, n=10).n == 10 and GameDraws(h, h, {}).n == 10
+    with pytest.raises(ValueError):
+        GameDraws(h, h, {}, n=11)
+
+
 def test_contract_rejects_misaligned_draws():
     h = np.arange(10)
     with pytest.raises(ValueError):
