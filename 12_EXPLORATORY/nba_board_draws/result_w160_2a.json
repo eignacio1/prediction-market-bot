@@ -1,0 +1,241 @@
+{
+ "window": {
+  "cut": "2026-02-11 00:00:00-05:00",
+  "admissible_before": "2026-11-06T01:03:00+00:00",
+  "n_test_frame": 428,
+  "n_scored_games": 428
+ },
+ "means_source": {
+  "v4_pam": 428
+ },
+ "skipped": {
+  "dnp": 468
+ },
+ "families": {
+  "moneyline": {
+   "draws_n_legs": 428,
+   "draws_n_games": 428,
+   "draws_draws_logloss": 0.5749342994979464,
+   "draws_draws_brier": 0.1940879039135514,
+   "both_n_legs": 428,
+   "both_n_games": 428,
+   "both_draws_logloss": 0.5749342994979464,
+   "both_draws_brier": 0.1940879039135514,
+   "serving_logloss": 0.5341715983752232,
+   "serving_brier": 0.17776302798275898,
+   "mean_abs_dp": 0.10855892388460005,
+   "brier_draws_minus_serving": {
+    "mean": 0.01632487593079241,
+    "lo90": 0.006250329621889587,
+    "hi90": 0.02610891941293982,
+    "per_game_sd": 0.10488441606124871,
+    "n_games": 428
+   },
+   "logloss_draws_minus_serving": {
+    "mean": 0.040762701122723156,
+    "lo90": 0.01875255941936311,
+    "hi90": 0.06269567467441842
+   },
+   "market_subset": {
+    "n": 397,
+    "draws_brier": 0.19420459052267003,
+    "market_brier": 0.15292374055415617,
+    "serving_brier": 0.17585100366944606,
+    "draws_logloss": 0.5752473062529295,
+    "market_logloss": 0.4694206754900687
+   }
+  },
+  "total": {
+   "draws_n_legs": 2140,
+   "draws_n_games": 428,
+   "draws_draws_logloss": 0.6759999566575664,
+   "draws_draws_brier": 0.24150211895443927,
+   "both_n_legs": 2140,
+   "both_n_games": 428,
+   "both_draws_logloss": 0.6759999566575664,
+   "both_draws_brier": 0.24150211895443927,
+   "serving_logloss": 0.6767121406759007,
+   "serving_brier": 0.24186191015998923,
+   "mean_abs_dp": 0.05946535167042131,
+   "brier_draws_minus_serving": {
+    "mean": -0.00035979120554992326,
+    "lo90": -0.006711855122105652,
+    "hi90": 0.0052404388717113455,
+    "per_game_sd": 0.06493447403409063,
+    "n_games": 428
+   },
+   "logloss_draws_minus_serving": {
+    "mean": -0.0007121840183344481,
+    "lo90": -0.014055376585311762,
+    "hi90": 0.01111893574488672
+   }
+  },
+  "spread": {
+   "draws_n_legs": 2140,
+   "draws_n_games": 428,
+   "draws_draws_logloss": 0.7223258129234191,
+   "draws_draws_brier": 0.26031885449766357,
+   "both_n_legs": 2140,
+   "both_n_games": 428,
+   "both_draws_logloss": 0.7223258129234191,
+   "both_draws_brier": 0.26031885449766357,
+   "serving_logloss": 0.664498131312901,
+   "serving_brier": 0.23595350131641737,
+   "mean_abs_dp": 0.11936463802937068,
+   "brier_draws_minus_serving": {
+    "mean": 0.024365353181246215,
+    "lo90": 0.012186447438539309,
+    "hi90": 0.03699901793285418,
+    "per_game_sd": 0.12771515211354287,
+    "n_games": 428
+   },
+   "logloss_draws_minus_serving": {
+    "mean": 0.057827681610518274,
+    "lo90": 0.02960751255682399,
+    "hi90": 0.0864431135468768
+   }
+  },
+  "team_total": {
+   "draws_n_legs": 4280,
+   "draws_n_games": 428,
+   "draws_draws_logloss": 0.6682268861534105,
+   "draws_draws_brier": 0.23703289123831778,
+   "both_n_legs": 4280,
+   "both_n_games": 428,
+   "both_draws_logloss": 0.6682268861534105,
+   "both_draws_brier": 0.23703289123831778,
+   "serving_logloss": 0.6505263217779212,
+   "serving_brier": 0.22922474759170708,
+   "mean_abs_dp": 0.08388620287997273,
+   "brier_draws_minus_serving": {
+    "mean": 0.007808143646610664,
+    "lo90": 0.0025881310361478334,
+    "hi90": 0.012999981114615233,
+    "per_game_sd": 0.0566084712305967,
+    "n_games": 428
+   },
+   "logloss_draws_minus_serving": {
+    "mean": 0.017700564375489263,
+    "lo90": 0.006034145527412737,
+    "hi90": 0.029587475344878936
+   }
+  },
+  "player_points": {
+   "draws_n_legs": 6300,
+   "draws_n_games": 425,
+   "draws_draws_logloss": 0.6514595652332781,
+   "draws_draws_brier": 0.22697912644841273
+  },
+  "player_rebounds": {
+   "draws_n_legs": 6300,
+   "draws_n_games": 425,
+   "draws_draws_logloss": 0.6511072563391099,
+   "draws_draws_brier": 0.22975360784722224,
+   "both_n_legs": 6300,
+   "both_n_games": 425,
+   "both_draws_logloss": 0.6511072563391099,
+   "both_draws_brier": 0.22975360784722224,
+   "serving_logloss": 0.650364483655323,
+   "serving_brier": 0.22935130296049192,
+   "mean_abs_dp": 0.046991966066023176,
+   "brier_draws_minus_serving": {
+    "mean": 0.0004023048867303341,
+    "lo90": -0.001632327234324103,
+    "hi90": 0.0024480489994655862,
+    "per_game_sd": 0.021575569706994032,
+    "n_games": 425
+   },
+   "logloss_draws_minus_serving": {
+    "mean": 0.0007427726837868277,
+    "lo90": -0.0035210715754146592,
+    "hi90": 0.004997996827777243
+   }
+  },
+  "player_assists": {
+   "draws_n_legs": 6300,
+   "draws_n_games": 425,
+   "draws_draws_logloss": 0.645799741453243,
+   "draws_draws_brier": 0.22723421556547618,
+   "both_n_legs": 6300,
+   "both_n_games": 425,
+   "both_draws_logloss": 0.645799741453243,
+   "both_draws_brier": 0.22723421556547618,
+   "serving_logloss": 0.6436210353479669,
+   "serving_brier": 0.2262512374132101,
+   "mean_abs_dp": 0.04279823190035824,
+   "brier_draws_minus_serving": {
+    "mean": 0.0009829781522660954,
+    "lo90": -0.0009165499712025877,
+    "hi90": 0.0028145658791140947,
+    "per_game_sd": 0.018970969402894975,
+    "n_games": 425
+   },
+   "logloss_draws_minus_serving": {
+    "mean": 0.0021787061052762338,
+    "lo90": -0.00186554430452001,
+    "hi90": 0.006122889392879953
+   }
+  },
+  "player_threes": {
+   "draws_n_legs": 6300,
+   "draws_n_games": 425,
+   "draws_draws_logloss": 0.5985128999346392,
+   "draws_draws_brier": 0.20498285196031746,
+   "both_n_legs": 6300,
+   "both_n_games": 425,
+   "both_draws_logloss": 0.5985128999346392,
+   "both_draws_brier": 0.20498285196031746,
+   "serving_logloss": 0.5992445155247856,
+   "serving_brier": 0.205615806874543,
+   "mean_abs_dp": 0.0397116495876031,
+   "brier_draws_minus_serving": {
+    "mean": -0.0006329549142255865,
+    "lo90": -0.0022219789152822917,
+    "hi90": 0.0009388281284205198,
+    "per_game_sd": 0.0168643506935777,
+    "n_games": 425
+   },
+   "logloss_draws_minus_serving": {
+    "mean": -0.0007316155901465224,
+    "lo90": -0.004459773728993111,
+    "hi90": 0.0030078614761481076
+   }
+  }
+ },
+ "covariance_w110_4": {
+  "n_player_games": 2100,
+  "realised_corr_pts_3pm": 0.5386226432820634,
+  "draws_mean_corr_pts_3pm": 0.6266853409610437,
+  "serving_layer_note": "serving layer (props.py) corr not recomputed in this script; tests/test_w160_2a pins board corr > old layer + 0.3 on fixtures"
+ },
+ "build_seconds_per_game": 0.08561950318925218,
+ "n_draws": 4000,
+ "pam_art": {
+  "n_train_games": 508,
+  "k_ridge": 100.0,
+  "shift_margin": {
+   "d_pam_creator": 5.243448298264697,
+   "d_pam_wing": 11.533134455545238,
+   "d_pam_big": 0.7452525759732925
+  }
+ },
+ "memory": {
+  "box_shaped_inputs": {
+   "tg_2025_26_mb": 2.10084,
+   "by_team_2026_pickle_mb": 1.036976,
+   "pam_records_file_mb": 3.109123,
+   "note": "sizes of the objects the per-game path reads (current + previous season only); pickle size is a lower bound of resident bytes"
+  },
+  "rss_peak_mb": {
+   "start": 87.257088,
+   "after_frame": 244.903936,
+   "after_pam_inputs": 244.903936,
+   "after_store": 450.863104
+  },
+  "rss_after_all_mb": 1349.95968,
+  "cache_nbytes_mb": 297.6,
+  "games_in_cache": 428,
+  "per_game_mb": 0.6953271028037383
+ },
+ "wall_seconds": 223.25368189811707
+}

@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 233 of 245 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 234 of 246 are auto and unreviewed.
 
-**Counts:** Core=177 (139 OPEN), MLB=21 (7 OPEN), NBA=28 (18 OPEN), NHL=19 (14 OPEN) — 245 live gaps.
+**Counts:** Core=178 (140 OPEN), MLB=21 (7 OPEN), NBA=28 (18 OPEN), NHL=19 (14 OPEN) — 246 live gaps.
 
-## Core (177)
+## Core (178)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -183,6 +183,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2079 — OPEN · MEDIUM _(auto)_: A NO_BET leaf in the map can still be re-armed by a kept filter split, so "NO_BET" alone does not stop orders 
 - GG-2080 — OPEN · MEDIUM _(auto)_: `nfl_inplay_install` appends a changed cron line beside the old one instead of replacing it, so setting an env
 - GG-2084 — OPEN · MEDIUM _(auto)_: Two statements of what a Kalshi strike suffix N means: `nfl_engine/forward_test.py` says "YES iff value > N", 
+- GG-2083 — OPEN · LOW _(auto)_: `engine_v2.simulate` documents "ties are broken by a coin flip" but leaves about half of tied draws tied, so h
 
 ## MLB (21)
 

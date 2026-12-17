@@ -3075,3 +3075,11 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** none made (frozen). Read `12_EXPLORATORY/nfl_engine_forward/score_exp045.py` for which comparison it applies and which series EXP-045 covers (its docstring says "alternate strikes", which may be a different ticker form than the series surveyed); if it applies "> N" on these series, state the effect on its published look, do not rescore forward rows (COMMON_RULES_W160 no-peeking list). Either way correct the docstring.
 **Close when:** the scoring comparison is read, and the docstring and `combo_price.py` note agree with it and with a titled example.
 **Measure:** PROOF (a look scored on the right threshold).
+
+### GG-2083 — `engine_v2.simulate` documents "ties are broken by a coin flip" but leaves about half of tied draws tied, so home ML + away ML on its draws sum to ~0.97 (found by W160.2-A)
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-16 · W160.2-A · **Pillar:** PLUMBING (guards D4: one board from one engine)
+**What:** `nba_engine/engine_v2.py` `simulate` does `h[tied] += where(rng.random(tied.sum()) < 0.5, 1.0, 0.0)`: the +1 goes to home only when the flip says so, so the other half of tied draws stay tied. Measured on 400,000 v2 draws at a symmetric game (hca 0, sd 13 / 19, means 114): 1.5% of draws tied, home ML 0.4990, away ML 0.4861, summing to 0.985; a margin >= 1 leg excludes a tie for both sides, and the +1 always lands on home, so the leak also tilts toward home. The closed forms (`raw_prob`, `_surv`) treat a margin of 0 as an even split, so every closed-form price is unaffected; only draw-based prices (`props.py` / `joint.py` / `sgp_price` / `combo_price` inputs, EXP-047's team draws) read the leak. Not measured: its size on any player or combo price.
+**Fix:** `board_draws_nba._break_ties` breaks the remaining ties in the board (v2 is pinned and not edited). A fix in v2 (`a[tied & ~up] += 1`) changes every draw-based consumer's numbers and EXP-047's frozen draws, so it needs the window's ruling, not this block. Count the consumers first (`grep -rn "E2.simulate\|V.simulate\|engine_v2.simulate" src scripts`).
+**Close when:** the window rules fix-or-document and, if fixed, every consumer's golden tests are re-pinned.
+**Measure:** PLUMBING (one engine, one set of draws; ML sides sum to 1).

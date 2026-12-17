@@ -1118,3 +1118,5 @@ T-453 added `CellKillSwitchState`/`resolve_kill_switch_state()`/`halt_cell()` to
 - W142.3 follow-up (operator decision, not before 12-08 10:00Z Look 2): switch the live NFL book (`NflProviders` / `filter_supply.nfl_adapter`) to `data/nfl/matchup_book_v3`; it starts a new NFL epoch for per-leaf reads. Also: workflow step first runs 12-08 09:43Z (or dispatch); check it commits week 13. GG-2044 closes when the live book is switched.
 
 - T-763 PENDING (W157.4): merge PR #790 after CI is green (draft PR had no checks reported), then deploy; then activation_read + mem_sample_read (GG-2060, GG-2078). Session-end generator not run: it refuses until the commits are on origin/main.
+
+## T-764 — Merge W160.2-A (PR #799) after 160.1 (board_draws/) lands on main: rebase, rerun tests/test_w160_2a_nba_board_draws.py, merge. Blocked on W160.1 (2026-12-16)
