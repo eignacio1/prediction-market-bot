@@ -22,7 +22,7 @@ are not in the vendored schedule (Cup / amendment), so the NBA tip is "evening E
 
 ## What was built (BUILT OFF, nothing runs on the box)
 - `src/prediction_market_bot/archive_intake/snapshots.py` + `scripts/muse_snapshot_vendor.py`: vendor a family's snapshot files at an explicit pinned SHA (gh contents API, per file, no clone, never writes to the archive, caps 1 MB / file, 8 MB total, manifest with sha256 and PIT stamps, `--verify` offline, `--latency` read-only).
-- Vendored today at the PREREG pin: `qualitative_data/archive_vendor/snapshots/nhl/` (15 goalies + 15 refs, 30 files, byte-identical to `nhl_muse_fetch` output; the reader parses 590 goalie rows from it).
+- Vendored today at the PREREG pin (moved byte-identical to `qualitative_data/archive_vendor/snapshots/pinned/H-DEPTH-NHL-1/` in W160.6; a live, daily-refreshed copy of every family is `snapshots/live/`): was `qualitative_data/archive_vendor/snapshots/nhl/` (15 goalies + 15 refs, 30 files, byte-identical to `nhl_muse_fetch` output; the reader parses 590 goalie rows from it).
 - Key `PM_MUSE_SNAPSHOT_VENDOR` (unset = off). The switch-on step is two env lines on the box (`PM_MUSE_SNAPSHOT_VENDOR=on`, `NHL_MUSE_DIR=<repo>/qualitative_data/archive_vendor/snapshots/nhl`) after memory is green: **Earl approves by name.** `nhl_depth.py` is untouched (153.1 / #760 is still open).
 - A pin bump (vendoring 12-01 / 12-08 or later) is one command with a new `--sha`, and a PREREG amendment to H-DEPTH-NHL-1 line 13 first: Earl's.
 

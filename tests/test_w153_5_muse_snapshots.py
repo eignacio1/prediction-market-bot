@@ -75,9 +75,8 @@ def test_families_name_their_reader():
 
 
 def test_vendored_nhl_dir_at_the_prereg_pin_verifies_and_matches_what_nhl_depth_reads():
-    d = sn.VENDOR_ROOT / "nhl"
-    if not d.is_dir():
-        pytest.skip("no vendored nhl dir")
+    d = sn.PINNED_ROOT / "H-DEPTH-NHL-1"  # W160.6: moved from snapshots/nhl/; a missing pin now fails instead of skipping
+    assert d.is_dir()
     assert sn.verify(d) == []
     assert json.loads((d / sn.MANIFEST).read_text())["archive_sha"] == PIN
     from prediction_market_bot.decision_trees.filters.nhl_depth import ARCHIVE_SHA

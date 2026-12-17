@@ -1,4 +1,10 @@
-"""Muse daily snapshot families: what each one is, who reads it, and the vendored copy on the box (W153.5, B-134).
+"""Muse daily snapshot families: what each one is, who reads it, and the vendored copy on the box (W153.5, B-134; live feed W160.6).
+
+TWO DIRECTORIES under ``qualitative_data/archive_vendor/snapshots/`` (W160.6): ``live/<sport>/`` is refreshed daily by
+``.github/workflows/muse_live_refresh.yml`` (``scripts/muse_snapshot_vendor.py --live``) and is what readers take by default;
+``pinned/<test-id>/`` holds the bytes a frozen test was pre-registered on and is NEVER touched by the refresh (H-DEPTH-NHL-1 ->
+``pinned/H-DEPTH-NHL-1/``, byte-identical to the old ``nhl/``). A frozen test's reader asks ``pinned_dir(test_id)``; everything else asks
+``vendored_dir`` (live). Every file passes ``validate_rows`` (one row contract per family) before it is written; an unknown family is refused.
 
 Muse (eignacio1/sports-intel-archive) writes ``L3-snapshots/<sport>/<kind>-YYYY-MM-DD.jsonl`` on a schedule. The box has no
 token and does not clone, so a file reaches the bot only by being vendored into the repo at a pinned archive SHA
@@ -16,7 +22,7 @@ import json
 import os
 import re
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -26,6 +32,11 @@ FAMILIES_KEY = "PM_MUSE_SNAPSHOT_FAMILIES"  # W159.3: comma list "sport:kind" (e
 DEFAULT_ON = frozenset({("nhl", "goalies"), ("nhl", "refs")})  # what KEY=on has meant since W153.5; every later family is OFF until named
 ROOT = Path(__file__).resolve().parents[3]
 VENDOR_ROOT = ROOT / "qualitative_data" / "archive_vendor" / "snapshots"
+LIVE_ROOT = VENDOR_ROOT / "live"      # W160.6: refreshed daily; readers take this by default
+PINNED_ROOT = VENDOR_ROOT / "pinned"  # W160.6: <test-id>/ per frozen test; never refreshed
+LEGACY_NHL = VENDOR_ROOT / "nhl"      # where the box's NHL_MUSE_DIR pointed before the move (W153.5); see resolve_legacy
+HEARTBEAT_FILE = "HEARTBEAT.json"     # live/HEARTBEAT.json: when Muse's snapshot jobs last ran (tail of the archive's HEARTBEAT.md)
+LIVE_DAYS = 45                        # live keeps this many days per family (older stay in git history and in the archive)
 MANIFEST = "MANIFEST.json"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 NAME_RE = re.compile(r"^(?P<kind>[a-z]+)-(?P<day>\d{4}-\d{2}-\d{2})\.jsonl$")
@@ -77,8 +88,28 @@ def vendored_dir(sport: str, root: Optional[Path] = None, kind: Optional[str] = 
     on = family_enabled(sport, kind) if kind else any(family_enabled(s, k) for (s, k) in FAMILIES if s == sport)
     if not on:
         return None
-    d = Path(root or VENDOR_ROOT) / sport
+    d = Path(root or LIVE_ROOT) / sport
     return d if d.is_dir() and not verify(d) else None
+
+
+def pinned_dir(test_id: str, root: Optional[Path] = None) -> Optional[Path]:
+    """The frozen directory a pre-registered test reads, or None if it is absent or its manifest does not verify. Not gated by the
+    vendor key: a pin is the test's own data, and nothing refreshes it."""
+    if not re.match(r"^[A-Za-z0-9][A-Za-z0-9._-]*$", test_id or ""):
+        return None
+    d = Path(root or PINNED_ROOT) / test_id
+    return d if d.is_dir() and not verify(d) else None
+
+
+def resolve_legacy(path: str) -> str:
+    """The box's .env still names ``snapshots/nhl`` (set 2026-12-09). That directory moved to ``pinned/H-DEPTH-NHL-1`` byte-identical in W160.6,
+    so a path that is exactly the old one and no longer exists resolves to the pin; anything else is returned as given."""
+    p = Path(os.path.normpath(path))
+    if p == Path(os.path.normpath(LEGACY_NHL)) and not p.exists():
+        moved = PINNED_ROOT / "H-DEPTH-NHL-1"
+        if moved.is_dir():
+            return str(moved)
+    return path
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -113,17 +144,19 @@ def snapshot_range(body: bytes) -> tuple:
     return rows, (min(stamps) if stamps else None), (max(stamps) if stamps else None)
 
 
-def build_manifest(sha: str, files: dict) -> dict:
-    """``files`` = {relative path: bytes}. Deterministic: sorted, no clock."""
+def build_manifest(sha: str, files: dict, extra: Optional[dict] = None) -> dict:
+    """``files`` = {relative path: bytes}. Deterministic: sorted, no clock (``extra`` carries any clock the caller wants recorded)."""
     if not SHA_RE.match(sha):
         raise ValueError("the archive pin must be a full 40-hex commit SHA")
     ents = []
     for rel in sorted(files):
         rows, lo, hi = snapshot_range(files[rel])
         ents.append({"path": rel, "bytes": len(files[rel]), "sha256": sha256_bytes(files[rel]), "rows": rows, "snapshot_first": lo, "snapshot_last": hi})
-    return {"archive_repo": ARCHIVE_REPO, "archive_sha": sha, "w": "W153.5", "built_off": f"read only when {KEY}=on",
-            "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-            "total_bytes": sum(e["bytes"] for e in ents), "files": ents}
+    man = {"archive_repo": ARCHIVE_REPO, "archive_sha": sha, "w": "W153.5", "built_off": f"read only when {KEY}=on",
+           "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
+           "total_bytes": sum(e["bytes"] for e in ents), "files": ents}
+    man.update(extra or {})
+    return man
 
 
 def verify(directory: Path) -> list:
@@ -145,8 +178,9 @@ def verify(directory: Path) -> list:
     return bad
 
 
-def write_vendor(directory: Path, sha: str, files: dict) -> dict:
-    """Write snapshot files (rel path -> bytes) and the manifest under ``directory`` only; refuses a path that escapes it or over the caps."""
+def write_vendor(directory: Path, sha: str, files: dict, extra: Optional[dict] = None, prune: bool = False) -> dict:
+    """Write snapshot files (rel path -> bytes) and the manifest under ``directory`` only; refuses a path that escapes it or over the caps.
+    ``prune`` deletes ``*.jsonl`` in the directory that are not in ``files`` (the live window rolling forward); a pin is never written with it."""
     directory = Path(directory)
     total = sum(len(b) for b in files.values())
     if total > MAX_TOTAL_BYTES or any(len(b) > MAX_FILE_BYTES for b in files.values()):
@@ -158,9 +192,75 @@ def write_vendor(directory: Path, sha: str, files: dict) -> dict:
         tmp = directory / (rel + ".tmp")
         tmp.write_bytes(body)
         os.replace(tmp, directory / rel)
-    man = build_manifest(sha, files)
+    if prune:
+        for old in directory.glob("*.jsonl"):
+            if old.name not in files:
+                old.unlink()
+    man = build_manifest(sha, files, extra)
     (directory / MANIFEST).write_text(json.dumps(man, indent=2, sort_keys=True) + "\n")
     return man
+
+
+# ---- the row contract (W160.6): one shape for every family, as the goalie files already have ----------------------------------------
+# Every DATA row (one with a game_id) carries snapshot_at_utc (a UTC instant, the PIT stamp), game_id, home_team, away_team, source_url, plus the
+# family's own fields. Muse also writes MARKER rows with no game_id (a run that found nothing, or a note on a run): ``status`` in MARKER_STATUSES
+# (all four occur in the archive as of 2026-12-16), snapshot_at_utc, a source pointer (``source`` or ``source_url``) and usually ``reason``. Readers
+# skip them (nhl_depth._read drops rows without a game_id); they are kept so a gap in the files is visible, never back-filled.
+COMMON_FIELDS = ("snapshot_at_utc", "game_id", "home_team", "away_team", "source_url")
+FAMILY_FIELDS = {
+    ("nhl", "goalies"): ("home_goalie", "away_goalie", "home_confirmed", "away_confirmed"),
+    ("nhl", "refs"): ("referees", "linesmen"),
+    ("nhl", "closes"): ("game_date", "home_score", "away_score", "moneyline_home", "moneyline_away"),
+    ("nba", "refs"): ("crew_chief", "referee", "umpire"),
+    ("nba", "lineups"): ("tipoff_utc", "home_starters", "away_starters"),
+    ("nfl", "inactives"): ("announced_at_utc", "home_inactives", "away_inactives"),
+}
+MARKER_STATUSES = frozenset({"MISSED", "NO_GAMES", "PARTIAL", "COMPLETE"})
+_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$")
+
+
+def validate_rows(sport: str, kind: str, body: bytes) -> list:
+    """Problems with a snapshot file against its family's row contract; empty = clean. An unknown family is a problem, never a guess."""
+    if (sport, kind) not in FAMILIES or (sport, kind) not in FAMILY_FIELDS:
+        return [f"unknown family {sport}:{kind}"]
+    bad, n = [], 0
+    for i, line in enumerate(body.decode("utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        n += 1
+        try:
+            r = json.loads(line)
+        except ValueError:
+            bad.append(f"line {i}: not JSON")
+            continue
+        if not isinstance(r, dict):
+            bad.append(f"line {i}: not an object")
+            continue
+        if not _UTC_RE.match(str(r.get("snapshot_at_utc") or "")):
+            bad.append(f"line {i}: snapshot_at_utc missing or not a UTC instant")
+        if not r.get("game_id"):  # a marker row
+            if r.get("status") not in MARKER_STATUSES:
+                bad.append(f"line {i}: no game_id and status {r.get('status')!r} is not a known marker")
+            elif not (r.get("source") or r.get("source_url")):
+                bad.append(f"line {i}: {r['status']} marker has no source")
+            continue
+        missing = [f for f in COMMON_FIELDS if r.get(f) in (None, "")] + [f for f in FAMILY_FIELDS[(sport, kind)] if f not in r]
+        if missing:
+            bad.append(f"line {i}: missing {','.join(missing)}")
+    if n == 0:
+        bad.append("empty file")
+    return bad
+
+
+def git_blob_sha(body: bytes) -> str:
+    """The git blob id of ``body`` (what the contents API lists as ``sha``), so an unchanged file is never re-fetched."""
+    return hashlib.sha1(b"blob %d\0" % len(body) + body).hexdigest()
+
+
+def live_window(listing: list, sport: str, kinds: tuple, today: str, days: int = LIVE_DAYS) -> list:
+    """``wanted`` entries dated within ``days`` of ``today`` (YYYY-MM-DD), oldest first."""
+    cut = (datetime.fromisoformat(today) - timedelta(days=days)).strftime("%Y-%m-%d")
+    return [e for e in wanted(listing, sport, kinds) if parse_name(e["name"])[1] >= cut]
 
 
 def _utc(s: str) -> datetime:
@@ -170,3 +270,16 @@ def _utc(s: str) -> datetime:
 def latency_minutes(written_utc: str, first_event_utc: str) -> float:
     """Minutes from a Muse write to the day's first game; positive = the file landed before the first game."""
     return round((_utc(first_event_utc) - _utc(written_utc)).total_seconds() / 60, 1)
+
+
+def parse_heartbeat(text: str, now: datetime, hours: int = 96) -> list:
+    """UTC stamps (sorted, ``...Z``) of Muse's ``snapshot`` jobs in the last ``hours`` hours, from the archive's HEARTBEAT.md
+    (lines ``<ts> <job-id> <kind> ...``). Other kinds (queue jobs) and malformed lines are ignored; a future stamp is dropped."""
+    cut, out = now - timedelta(hours=hours), []
+    for line in text.splitlines():
+        parts = line.split()
+        if len(parts) >= 3 and parts[2] == "snapshot" and _UTC_RE.match(parts[0]):
+            t = _utc(parts[0])
+            if cut <= t <= now:
+                out.append(parts[0])
+    return sorted(out)
