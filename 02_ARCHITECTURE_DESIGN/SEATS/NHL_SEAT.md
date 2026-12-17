@@ -46,3 +46,6 @@ Source of truth: `02_ARCHITECTURE_DESIGN/SEATS/nhl.toml`. This file is generated
 | nhl_puck_line | T4NHL-FLOW | not_implemented | none | — |
 | nhl_game_total | T4NHL-ARITH | shadow | none | — |
 | nhl_game_total | T4NHL-FLOW | not_implemented | none | — |
+| nhl_team_total | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nhl_team_total | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nhl_team_total | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |

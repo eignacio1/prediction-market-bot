@@ -281,3 +281,29 @@ status = "not_implemented"
 serving_model = "none"
 factors = []
 evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
+
+# W161.5: families the current board draws price (board_draws.legs.PRICEABLE_NOW); registered, not logging.
+
+[[cell]]
+market = "nhl_team_total"
+band = "T1"
+status = "not_implemented"
+serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+factors = []
+evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+
+[[cell]]
+market = "nhl_team_total"
+band = "T2"
+status = "not_implemented"
+serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+factors = []
+evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+
+[[cell]]
+market = "nhl_team_total"
+band = "T3"
+status = "not_implemented"
+serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+factors = []
+evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"

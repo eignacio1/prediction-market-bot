@@ -413,3 +413,53 @@ status = "shadow"
 serving_model = "scripts/nba_combo_shadow.py (NBA engine joint draws, hourly :41; rows carry band from W143.2, history banded on read)"
 factors = []
 evidence = "12_EXPLORATORY/pot_of_gold/COMBO_PREREG_BANDS.md"
+
+# W161.5: families the current board draws price (board_draws.legs.PRICEABLE_NOW); registered, not logging.
+
+[[cell]]
+market = "nba_win_margin"
+band = "T1"
+status = "not_implemented"
+serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+factors = []
+evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+
+[[cell]]
+market = "nba_win_margin"
+band = "T2"
+status = "not_implemented"
+serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+factors = []
+evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+
+[[cell]]
+market = "nba_win_margin"
+band = "T3"
+status = "not_implemented"
+serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+factors = []
+evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+
+[[cell]]
+market = "nba_player_pra"
+band = "T1"
+status = "not_implemented"
+serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+factors = []
+evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+
+[[cell]]
+market = "nba_player_pra"
+band = "T2"
+status = "not_implemented"
+serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+factors = []
+evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+
+[[cell]]
+market = "nba_player_pra"
+band = "T3"
+status = "not_implemented"
+serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+factors = []
+evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"

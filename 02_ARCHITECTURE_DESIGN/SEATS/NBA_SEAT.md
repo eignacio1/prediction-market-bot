@@ -58,3 +58,9 @@ Source of truth: `02_ARCHITECTURE_DESIGN/SEATS/nba.toml`. This file is generated
 | nba_same_game_combo | T1 | not_implemented | none | — |
 | nba_same_game_combo | T2 | not_implemented | none | — |
 | nba_same_game_combo | T3 | shadow | scripts/nba_combo_shadow.py (NBA engine joint draws, hourly :41; rows carry band from W143.2, history banded on read) | — |
+| nba_win_margin | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nba_win_margin | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nba_win_margin | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nba_player_pra | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nba_player_pra | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nba_player_pra | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |

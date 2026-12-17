@@ -72,3 +72,36 @@ Source of truth: `02_ARCHITECTURE_DESIGN/SEATS/nfl.toml`. This file is generated
 | nfl_same_game_combo | T1 | not_implemented | none | — |
 | nfl_same_game_combo | T2 | not_implemented | none | — |
 | nfl_same_game_combo | T3 | not_implemented | none | — |
+| nfl_win_margin | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_win_margin | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_win_margin | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_pass_tds | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_pass_tds | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_pass_tds | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_pass_att | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_pass_att | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_pass_att | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_pass_comp | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_pass_comp | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_pass_comp | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_pass_int | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_pass_int | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_pass_int | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_rec_yds | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_rec_yds | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_rec_yds | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_receptions | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_receptions | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_receptions | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_rush_yds | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_rush_yds | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_rush_yds | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_rush_att | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_rush_att | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_rush_att | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_rush_rec_yds | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_rush_rec_yds | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_rush_rec_yds | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_anytime_td | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_anytime_td | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nfl_player_anytime_td | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |

@@ -1,0 +1,186 @@
+{
+ "n_games": 397,
+ "definition": "market p = quote mid; FADE entry via quant.money.net_edge; taker fee fee_k007; no-entry games score 0",
+ "window": [
+  "2026-02-11",
+  "2026-04-12"
+ ],
+ "bins": [
+  {
+   "bin": "engine << market (< -0.05)",
+   "n_games": 164,
+   "share": 0.41309823677581864,
+   "mean_delta": -0.14396646341463415,
+   "n_entries": 164,
+   "fade_mean_net_per_game": -0.08207398780487807,
+   "fade_ci90_per_game": [
+    -0.12441736707317073,
+    -0.036660644817073165
+   ],
+   "fade_mean_net_per_entry": -0.08207398780487807,
+   "fade_ci90_per_entry": [
+    -0.12513578140243906,
+    -0.03708599207317077
+   ],
+   "sides": {
+    "yes": 0,
+    "no": 164
+   },
+   "sd_per_game": 0.3468973019445803,
+   "sd_per_entry": 0.3468973019445803,
+   "n_entries_needed_80pct": {
+    "effect_0.02": 1861,
+    "effect_0.03": 828,
+    "effect_0.05": 298
+   },
+   "entries_per_week_at_49_games": 20.241813602015114
+  },
+  {
+   "bin": "engine < market (-0.05..-0.02)",
+   "n_games": 18,
+   "share": 0.04534005037783375,
+   "mean_delta": -0.03251388888888888,
+   "n_entries": 15,
+   "fade_mean_net_per_game": -0.040229555555555546,
+   "fade_ci90_per_game": [
+    -0.21689745555555556,
+    0.1383253611111111
+   ],
+   "fade_mean_net_per_entry": -0.04827546666666665,
+   "fade_ci90_per_entry": [
+    -0.25609314333333333,
+    0.1663936633333332
+   ],
+   "sides": {
+    "yes": 0,
+    "no": 15
+   },
+   "sd_per_game": 0.46185490268369706,
+   "sd_per_entry": 0.5085302960181102,
+   "n_entries_needed_80pct": {
+    "effect_0.02": 3999,
+    "effect_0.03": 1778,
+    "effect_0.05": 640
+   },
+   "entries_per_week_at_49_games": 1.8513853904282118
+  },
+  {
+   "bin": "agree (|d| <= 0.02)",
+   "n_games": 37,
+   "share": 0.09319899244332494,
+   "mean_delta": 0.0015472972972972942,
+   "n_entries": 2,
+   "fade_mean_net_per_game": 0.003983324324324325,
+   "fade_ci90_per_game": [
+    -0.007454972972972974,
+    0.01940494594594595
+   ],
+   "fade_mean_net_per_entry": 0.07369150000000002,
+   "fade_ci90_per_entry": [
+    -0.137917,
+    0.28530000000000005
+   ],
+   "sides": {
+    "yes": 1,
+    "no": 1
+   },
+   "sd_per_game": 0.05265983990568043,
+   "sd_per_entry": 0.29925961061342715,
+   "n_entries_needed_80pct": {
+    "effect_0.02": 1385,
+    "effect_0.03": 616,
+    "effect_0.05": 222
+   },
+   "entries_per_week_at_49_games": 0.2468513853904282
+  },
+  {
+   "bin": "engine > market (0.02..0.05)",
+   "n_games": 18,
+   "share": 0.04534005037783375,
+   "mean_delta": 0.037250000000000005,
+   "n_entries": 18,
+   "fade_mean_net_per_game": 0.08563566666666667,
+   "fade_ci90_per_game": [
+    -0.09169796388888887,
+    0.2505682555555555
+   ],
+   "fade_mean_net_per_entry": 0.08563566666666667,
+   "fade_ci90_per_entry": [
+    -0.08601451944444441,
+    0.24706044444444436
+   ],
+   "sides": {
+    "yes": 18,
+    "no": 0
+   },
+   "sd_per_game": 0.45353094013503054,
+   "sd_per_entry": 0.45353094013503054,
+   "n_entries_needed_80pct": {
+    "effect_0.02": 3181,
+    "effect_0.03": 1414,
+    "effect_0.05": 509
+   },
+   "entries_per_week_at_49_games": 2.2216624685138537
+  },
+  {
+   "bin": "engine >> market (> 0.05)",
+   "n_games": 160,
+   "share": 0.40302267002518893,
+   "mean_delta": 0.1862234375,
+   "n_entries": 160,
+   "fade_mean_net_per_game": -0.056727106250000006,
+   "fade_ci90_per_game": [
+    -0.10874409281250001,
+    -0.0066552512500000355
+   ],
+   "fade_mean_net_per_entry": -0.056727106250000006,
+   "fade_ci90_per_entry": [
+    -0.1050690753125,
+    -0.0073974628124999975
+   ],
+   "sides": {
+    "yes": 160,
+    "no": 0
+   },
+   "sd_per_game": 0.3841300617676487,
+   "sd_per_entry": 0.3841300617676487,
+   "n_entries_needed_80pct": {
+    "effect_0.02": 2282,
+    "effect_0.03": 1015,
+    "effect_0.05": 366
+   },
+   "entries_per_week_at_49_games": 19.748110831234257
+  }
+ ],
+ "pooled": {
+  "engine_route_mean_net": -0.05433697229219144,
+  "serving_route_mean_net": -0.05781008060453401,
+  "contrast_mean": 0.003473108312342571,
+  "contrast_ci90": [
+   -0.029166630982367756,
+   0.03452857682619647
+  ],
+  "contrast_sd_per_game": 0.39141844686063115,
+  "engine_entries": 359,
+  "serving_entries": 354,
+  "games_where_routes_differ": 135,
+  "engine_mean_net_per_entry": -0.060088518105849587,
+  "mean_abs_delta": 0.13864546599496222,
+  "sd_delta": 0.16836616433690246
+ },
+ "pooled_far_split": {
+  "n_entries": 324,
+  "mean_net": -0.06955700925925927,
+  "ci90": [
+   -0.10204522438271606,
+   -0.035482230401234584
+  ],
+  "sd": 0.36541029057112273,
+  "n_needed": {
+   "effect_0.02": 2065,
+   "effect_0.03": 918,
+   "effect_0.05": 331
+  },
+  "entries_per_week_at_49_games": 39.98992443324937
+ }
+}
