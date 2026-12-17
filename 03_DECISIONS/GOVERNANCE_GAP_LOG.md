@@ -3083,3 +3083,11 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** `board_draws_nba._break_ties` breaks the remaining ties in the board (v2 is pinned and not edited). A fix in v2 (`a[tied & ~up] += 1`) changes every draw-based consumer's numbers and EXP-047's frozen draws, so it needs the window's ruling, not this block. Count the consumers first (`grep -rn "E2.simulate\|V.simulate\|engine_v2.simulate" src scripts`).
 **Close when:** the window rules fix-or-document and, if fixed, every consumer's golden tests are re-pinned.
 **Measure:** PLUMBING (one engine, one set of draws; ML sides sum to 1).
+
+### GG-2085 — The MLB engine is mis-calibrated on 2026: runs under-priced 4 to 7 points, batter hits / total bases / strikeouts over-priced about 3 points (found by W160.3)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-16 · W160.3 · **Pillar:** DEPTH (D4 / D6) / PROOF
+**What:** `12_EXPLORATORY/mlb_engine/RESULT_W160_3.md`: 2,429 held-out 2026 games, base engine bias (mean p minus realised) game total -0.068, first five -0.063, team total -0.042, batter hits +0.030, total bases +0.030, batter K +0.033 (each beyond its 80%-power MDE of 0.005 to 0.019). Park factors and bullpen fatigue do not fix it (park total -0.065; fatigue shift about zero).
+**Fix:** not applied. Candidates, untested: refit league rates on the most recent season window, a home-field term, a pinch-hit / early-exit PA cap. Any fix is a new frozen-rate fit before a held-out look, not a tune on 2026.
+**Close when:** a re-fit engine's 2026-held-out bias per family is inside its MDE on a season it was not fit on, or the bias is shown to be a lineup artifact.
+**Measure:** DEPTH D4 (engine calibrated before it feeds layer 1; H-MLB-BOARD-1 depends on it).

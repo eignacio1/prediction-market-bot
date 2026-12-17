@@ -32,18 +32,42 @@ def from_nba(home_pts, away_pts, rosters: Mapping[str, tuple], *, seed: Optional
                      dict(inputs_stamp or {}))
 
 
+# sim output key -> canonical stat (legs.STATS). Batter strikeouts have no Kalshi series, so that stat is named but never matched by a leg.
+MLB_BATTER_STATS = {"hits": "hits", "tb": "total_bases", "hrs": "home_runs", "rbi": "rbis", "ks": "batter_strikeouts"}
+
+
 def from_mlb(draws: Mapping[str, np.ndarray], *, lineup_codes: Optional[Mapping[str, Sequence[str]]] = None, seed: Optional[int] = None,
              model_id: str = "mlb_engine_sim", game_id: str = "", as_of: str = "",
-             inputs_stamp: Optional[Mapping[str, str]] = None) -> GameDraws:
+             inputs_stamp: Optional[Mapping[str, str]] = None,
+             starter_codes: Optional[Mapping[str, Optional[str]]] = None) -> GameDraws:
     """``draws`` = the dict ``mlb_engine.sim.simulate`` returns (``home_runs``, ``away_runs``, ``hits`` (n, 2, 9) with side index 0 = away).
-    ``lineup_codes`` = {"home": [9 Kalshi codes in batting order], "away": [...]}; without it a batter is ``slotN`` (1-9). Ties are
-    resolved inside the sim (a coin flip worth one run after 15 innings), so ``home != away`` on every draw. The sim keeps no per-inning
-    line, so no ``F3``/``F5``/``F7`` period is carried (those legs come back ``period_not_in_draws``)."""
-    h = np.asarray(draws["hits"])
+    ``lineup_codes`` = {"home": [9 player ids in batting order], "away": [...]}: Kalshi codes when known, else any stable id (the MLB
+    emitter passes the MLBAM id as a string); without it a batter is ``slotN`` (1-9). Ties are resolved inside the sim (extra innings
+    played, a coin flip worth one run after 15 innings), so ``home != away`` on every draw and home ML + away ML = 1 exactly.
+
+    When the sim dict also carries them (W160.3) the adapter keeps, on the same draw index: ``tb`` / ``hrs`` / ``rbi`` / ``ks`` per batter
+    (``total_bases`` / ``home_runs`` / ``rbis`` / ``batter_strikeouts``), ``starter_ks`` as the starting pitcher's ``strikeouts`` (needs
+    ``starter_codes`` = {"home": id, "away": id}; a falsy id is skipped; the home starter faces the AWAY batters, sim side 0), and
+    ``runs_f5`` as the ``F5`` period (sim side 0 = away, 1 = home). Absent keys add nothing, so a dict with only ``hits`` is unchanged.
+    The sim keeps no per-inning line beyond the fifth, so ``F3`` / ``F7`` stay ``period_not_in_draws``."""
     players = {}
     for si, side in ((0, "away"), (1, "home")):
         codes = (lineup_codes or {}).get(side) or [f"slot{k}" for k in range(1, 10)]
-        for slot in range(9):
-            players[(side, codes[slot], "hits")] = h[:, si, slot]
-    return GameDraws(np.asarray(draws["home_runs"]), np.asarray(draws["away_runs"]), players, None, seed, model_id, "mlb", game_id, as_of,
+        for key, stat in MLB_BATTER_STATS.items():
+            if key not in draws:
+                continue
+            arr = np.asarray(draws[key])
+            for slot in range(9):
+                players[(side, codes[slot], stat)] = arr[:, si, slot]
+    if "starter_ks" in draws:
+        ks = np.asarray(draws["starter_ks"])
+        for pit_side, bat_s in (("home", 0), ("away", 1)):
+            sid = (starter_codes or {}).get(pit_side)
+            if sid:
+                players[(pit_side, sid, "strikeouts")] = ks[:, bat_s]
+    periods = None
+    if "runs_f5" in draws:
+        f5 = np.asarray(draws["runs_f5"])
+        periods = {"F5": (f5[:, 1], f5[:, 0])}
+    return GameDraws(np.asarray(draws["home_runs"]), np.asarray(draws["away_runs"]), players, periods, seed, model_id, "mlb", game_id, as_of,
                      dict(inputs_stamp or {}))
