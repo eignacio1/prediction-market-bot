@@ -1,0 +1,164 @@
+{
+ "combo": {
+  "collection": "KXMVE",
+  "flags": [],
+  "legs_priced": [
+   "KXNBAGAME-26NOV24BOSWAS-WAS",
+   "KXNBATOTAL-26NOV24BOSWAS-219",
+   "KXNBAPTS-26NOV24BOSWAS-BOSJTATUM0-30"
+  ],
+  "legs_unpriced": [],
+  "n_legs": 3,
+  "p_all": 0.06805,
+  "p_naive": 0.1307216591255,
+  "p_priced_subset": 0.06805,
+  "per_game": {
+   "nba:26NOV24BOSWAS": {
+    "flags": [],
+    "legs_priced": [
+     "KXNBAGAME-26NOV24BOSWAS-WAS",
+     "KXNBATOTAL-26NOV24BOSWAS-219",
+     "KXNBAPTS-26NOV24BOSWAS-BOSJTATUM0-30"
+    ],
+    "legs_unpriced": [],
+    "lift": 0.5205717281683845,
+    "mc_se": 0.0017807189208294495,
+    "n_draws": 20000,
+    "n_legs": 3,
+    "p_all": 0.06805,
+    "p_marginals": [
+     0.6082,
+     0.54365,
+     0.39535
+    ],
+    "p_naive": 0.1307216591255,
+    "p_priced_subset": 0.06805,
+    "resolved": true
+   }
+  },
+  "same_game": true,
+  "ticker": "KXMVE-X"
+ },
+ "joint": {
+  "flags": [],
+  "legs_priced": [
+   "KXNBAGAME-26NOV24BOSWAS-WAS",
+   "KXNBASPREAD-26NOV24BOSWAS-BOS5",
+   "KXNBATOTAL-26NOV24BOSWAS-219"
+  ],
+  "legs_unpriced": [],
+  "lift": 0.0,
+  "mc_se": 0.0,
+  "n_draws": 20000,
+  "n_legs": 3,
+  "p_all": 0.0,
+  "p_marginals": [
+   0.6082,
+   0.25555,
+   0.45635
+  ],
+  "p_naive": 0.07092843148849999,
+  "p_priced_subset": 0.0,
+  "resolved": false
+ },
+ "joint_all": {
+  "flags": [
+   "same_player_cross_stat"
+  ],
+  "legs_priced": [
+   "KXNBAGAME-26NOV24BOSWAS-WAS",
+   "KXNBASPREAD-26NOV24BOSWAS-BOS5",
+   "KXNBATOTAL-26NOV24BOSWAS-219",
+   "KXNBATEAMTOTAL-26NOV24BOSWAS-BOS110",
+   "KXNBAPTS-26NOV24BOSWAS-BOSJTATUM0-30",
+   "KXNBAREB-26NOV24BOSWAS-BOSJTATUM0-8",
+   "KXNBA1HSPREAD-26NOV24BOSWAS-WAS2",
+   "KXNBAGAME-26NOV24BOSWAS-WAS"
+  ],
+  "legs_unpriced": [],
+  "lift": 0.0,
+  "mc_se": 0.0,
+  "n_draws": 20000,
+  "n_legs": 8,
+  "p_all": 0.0,
+  "p_marginals": [
+   0.6082,
+   0.25555,
+   0.45635,
+   0.39795,
+   0.39535,
+   0.5652,
+   0.53805,
+   0.3918
+  ],
+  "p_naive": 0.001329596394345671,
+  "p_priced_subset": 0.0,
+  "resolved": false
+ },
+ "legs": [
+  {
+   "mc_se": 0.0034517586821792745,
+   "n_draws": 20000,
+   "p": 0.6082,
+   "reason": null,
+   "resolved": true,
+   "ticker": "KXNBAGAME-26NOV24BOSWAS-WAS"
+  },
+  {
+   "mc_se": 0.0030841870687427506,
+   "n_draws": 20000,
+   "p": 0.25555,
+   "reason": null,
+   "resolved": true,
+   "ticker": "KXNBASPREAD-26NOV24BOSWAS-BOS5"
+  },
+  {
+   "mc_se": 0.0035220354732739415,
+   "n_draws": 20000,
+   "p": 0.45635,
+   "reason": null,
+   "resolved": true,
+   "ticker": "KXNBATOTAL-26NOV24BOSWAS-219"
+  },
+  {
+   "mc_se": 0.0034611110752184766,
+   "n_draws": 20000,
+   "p": 0.39795,
+   "reason": null,
+   "resolved": true,
+   "ticker": "KXNBATEAMTOTAL-26NOV24BOSWAS-BOS110"
+  },
+  {
+   "mc_se": 0.0034572270499635977,
+   "n_draws": 20000,
+   "p": 0.39535,
+   "reason": null,
+   "resolved": true,
+   "ticker": "KXNBAPTS-26NOV24BOSWAS-BOSJTATUM0-30"
+  },
+  {
+   "mc_se": 0.0035053456320311696,
+   "n_draws": 20000,
+   "p": 0.5652,
+   "reason": null,
+   "resolved": true,
+   "ticker": "KXNBAREB-26NOV24BOSWAS-BOSJTATUM0-8"
+  },
+  {
+   "mc_se": 0.0035252815313106555,
+   "n_draws": 20000,
+   "p": 0.53805,
+   "reason": null,
+   "resolved": true,
+   "ticker": "KXNBA1HSPREAD-26NOV24BOSWAS-WAS2"
+  },
+  {
+   "mc_se": 0.0034517586821792745,
+   "n_draws": 20000,
+   "p": 0.3918,
+   "reason": null,
+   "resolved": true,
+   "ticker": "KXNBAGAME-26NOV24BOSWAS-WAS"
+  }
+ ]
+}

@@ -80,3 +80,51 @@ def frechet_bounds(*legs) -> tuple[float, float]:
 def excess(a, b) -> float:
     """Dependence in probability units: P(A and B) - P(A) P(B)."""
     return joint(a, b) - independent(a, b)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Weighted helpers (W161.2). A weight vector ``w`` is one non-negative number per draw summing to 1 (``board_draws.anchor`` makes it);
+# ``w=None`` anywhere upstream never reaches these, so the unweighted functions above are byte-for-byte what they were.
+# A weighted probability is sum(w * x); its Monte Carlo standard error is sqrt(sum w^2 (x - p)^2) (the sandwich form, exact for the
+# self-normalised estimator when w is fixed; it reduces to sqrt(p(1-p)/n) at w = 1/n); "resolved" is judged on the effective sample
+# size 1 / sum(w^2), not on n, because a tilted draw set carries fewer independent hits than it has rows.
+# ---------------------------------------------------------------------------------------------------------------------------------
+def check_weights(w, n: int) -> np.ndarray:
+    w = np.asarray(w, float)
+    if w.shape != (n,):
+        raise ValueError(f"weights must have shape ({n},), got {w.shape}")
+    if (w < 0).any() or not np.isfinite(w).all():
+        raise ValueError("weights must be finite and >= 0")
+    if abs(w.sum() - 1.0) > 1e-6:
+        raise ValueError(f"weights must sum to 1, got {w.sum()!r}")
+    return w
+
+
+def ess(w) -> float:
+    """Effective sample size 1 / sum(w^2) of a normalised weight vector (n at uniform weights)."""
+    w = np.asarray(w, float)
+    return float(1.0 / np.dot(w, w))
+
+
+def wmarginal(a, w) -> float:
+    return float(np.dot(np.asarray(w, float), np.asarray(a, bool)))
+
+
+def wjoint(*legs, w) -> float:
+    return float(np.dot(np.asarray(w, float), _stack(legs).all(axis=0)))
+
+
+def windependent(*legs, w) -> float:
+    return float(np.prod(_stack(legs) @ np.asarray(w, float)))
+
+
+def wmc_se(a, p: float, w) -> float:
+    """sqrt(sum w^2 (x - p)^2) for the 0/1 indicator ``a`` with weighted mean ``p``."""
+    w = np.asarray(w, float)
+    d = np.asarray(a, bool).astype(float) - p
+    return float(np.sqrt(np.dot(w * w, d * d)))
+
+
+def wresolved(p: float, w, min_hits: int = 5) -> bool:
+    """``resolved`` on the effective sample size of ``w``."""
+    return resolved(p, ess(w), min_hits)
