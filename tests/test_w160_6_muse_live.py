@@ -277,3 +277,8 @@ def test_snapshot_jsonl_is_not_gitignored_so_the_workflows_plain_git_add_takes_i
     for rel in ("live/nhl/goalies-2026-12-15.jsonl", "pinned/H-DEPTH-NHL-1/goalies-2026-11-10.jsonl"):
         p = subprocess.run(["git", "check-ignore", "-q", f"qualitative_data/archive_vendor/snapshots/{rel}"], cwd=ROOT)
         assert p.returncode == 1, rel   # 1 = not ignored
+
+
+def test_every_workflow_this_block_touched_parses_as_yaml():
+    for name in ("docs_guard", "tests", "muse_live_refresh"):
+        assert yaml.safe_load((ROOT / f".github/workflows/{name}.yml").read_text())["jobs"], name
