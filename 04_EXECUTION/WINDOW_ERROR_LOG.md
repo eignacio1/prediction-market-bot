@@ -595,3 +595,10 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Caught by:** the strategic auditor (its proper job). **Fix:** one frozen GameDraws spec in COMMON_RULES_W160, one runner and ledger (160.1),
   a dual-p routing record, and a fast lane for families with no serving price. Rule: before a wave, ask of every block "what will the next
   wave have to redo because of how this one is cut?", and design the shared interface first.
+
+## W109 - 2026-12-16 03:35Z (SW-11) - the audit's cut hollowed four engine blocks; 160.2 finished in 6 minutes
+- Applying the strategic auditor's "one runner, engine blocks emit GameDraws" change, the window removed the runner / ledger / PREREG-wiring work
+  from 160.2-160.5 and added nothing back: the same thinness the operator flagged at 12-09 13:35 PT ("barely give weight"), five minutes after
+  the 19:17 PT talk on wave deployment. **Fix:** addendums 160.2-A .. 160.5-A, each continuing that sport toward its end-state engine (NBA v4_pam
+  means + every family; MLB bullpen + platoon + backtest set; NHL skater / goalie layer; NFL QB in the sim + TD props). Rule: when an audit change
+  removes work from a block, the window re-sizes the block in the same edit, and every block is checked for ~3 h of work before send.

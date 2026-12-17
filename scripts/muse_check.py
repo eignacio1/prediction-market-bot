@@ -11,16 +11,27 @@ snapshot files per type for today / yesterday, open items under "## For Earl's M
 import datetime as dt
 import json
 import re
+from pathlib import Path
 import subprocess
 import sys
 
 REPO = "eignacio1/sports-intel-archive"
 FLOOR = 500
 # Week plan (Earl's message, 12-15; Muse's reply 75f94c72): 18 credit-limited runs a week, all one-off; queue 1 a day on 3 days.
-PLAN_WEEK, CAP_Q_DAY, CAP_Q_WEEK, CAP_NONSNAP_DAY = 18, 1, 3, 2
-RETIRED = {"nba lineups", "nhl closes"}          # retired 2026-12-15 (STATUS.md)
-PLAN_START = dt.datetime(2026, 12, 16, 0, 0, tzinfo=dt.timezone.utc)  # Earl's 12-15 message: plan window Wed 12-16 00:00Z .. Tue 12-22 23:59Z
-ALTERNATE_DAYS = {"nba refs", "nhl refs"}         # combined run on alternate days (Dec 16 / 18 / 20 trial): no daily dark alarm
+PLAN_FILE = Path(__file__).resolve().parents[1] / "04_EXECUTION" / "MUSE_PLAN.json"
+
+
+def load_plan(path=PLAN_FILE) -> dict:
+    """The week plan lives in 04_EXECUTION/MUSE_PLAN.json (one source; the weekly Muse message is written from it)."""
+    with open(path) as f:  # ledger-read-ok: a small config file
+        return json.load(f)
+
+
+_P = load_plan()
+PLAN_WEEK, CAP_Q_DAY, CAP_Q_WEEK, CAP_NONSNAP_DAY = _P["runs_week"], _P["queue_per_day"], _P["queue_per_week"], _P["nonsnapshot_per_day"]
+RETIRED = set(_P["retired"])
+PLAN_START = dt.datetime.strptime(_P["plan_start_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+ALTERNATE_DAYS = set(_P["alternate_days"]) | set(_P.get("game_days_only", []))
 TOUCH = r"^(?:CLAIM|DONE|NONE|YIELD|BLOCKED|RETIRED|SUPERSEDED|REOPEN)\S* C-(\d+)"
 
 

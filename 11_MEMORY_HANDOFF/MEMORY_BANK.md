@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-16T04:00:00Z (W160.6 — W160.6: daily Muse refresh into snapshots/live/, frozen pins in snapshots/pinned/, row contract, freshness alarm; needs Earl's ARCHIVE_READ_TOKEN) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0400Z_W160_6.md` for full session detail.
+**Last reviewed:** 2026-12-16T03:45:00Z (W160.5 — W160.5 NFL player layer on board_v3 draws + GameDraws adapter + 2 PREREG drafts; PR 797 merged, default OFF.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0400Z_W160_5.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.

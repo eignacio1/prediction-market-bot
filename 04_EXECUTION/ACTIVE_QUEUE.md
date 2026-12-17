@@ -256,6 +256,47 @@ the box-task workflow shows how jobs commit), RUNTIME_REGISTRY.toml, rule 10 (th
 END OF BLOCK
 ```
 
+
+### ADDENDUMS 160.2-A .. 160.5-A — paste into the SAME terminal when its block finishes (operator 12-15 19:29 PT: 160.2 finished in 6 minutes)
+
+Each one continues its block toward that sport's end-state engine. It is the work the "emit GameDraws, no runner" cut removed, with
+nothing to redo later. Same rules (COMMON_RULES_W160), same handoff, appended to the block's.
+
+```
+160.2-A - NBA: THE END-STATE MEANS AND EVERY NBA FAMILY FROM THE DRAWS
+1. Means: the draws take engine_v4_pam's team means (v4 matchup + PAM), not v3. If v4_pam cannot run point-in-time for a past game, say which input
+   is missing and fall back to v4 for that game only, flagged in inputs_stamp. Memory per slate measured (v4 was gated on memory, B-141).
+2. Every registered NBA family prices from the same GameDraws: spread, total, team totals, moneyline, points, rebounds, assists, threes, and same-game
+   combos. A family the draws cannot price yet is listed with the missing stat.
+3. Calibration on admissible rows only (GG-2075 rule: games before the earliest forward start of any test reading NBA): per family, the draws' price vs the
+   serving price, and log loss / Brier beside each other with n. Report only; no verdict (Brier is never the verdict, DOCTRINE §1).
+4. Tests: point-in-time (no input stamped after the row), and same-player covariance (W110.4).
+```
+
+```
+160.3-A - MLB: BULLPEN AND PLATOON INTO THE PLATE-APPEARANCE MODEL
+1. Bullpen fatigue: reliever pitches over the last 3 days and back-to-back use cut that reliever's availability in sim.py, point-in-time.
+2. Platoon: batter vs pitcher-hand rates by handedness with shrinkage to league (pa_model.py), known-answer tests.
+3. A 2026 regular-season backtest set from free MLB data plus Kalshi history (free endpoints, rule 12; cache in the block's folder; count first,
+   exclude any row a frozen test owns): calibration per family, with n and power. Report only.
+```
+
+```
+160.4-A - NHL: A SKATER / GOALIE LAYER ON THE GOAL DRAWS
+1. Allocate each drawn goal to a scorer and up to two assisters from point-in-time rates (TOI share, PP unit, shooting%), shrunk to the league.
+   Shots and saves from the same draws for the goalie, using the vendored starter where present. players[] in GameDraws on the same index.
+2. Price any NHL player families Kalshi lists (160.1's survey, or the public API counted once here) from those draws, as a fast-lane proposal.
+3. Tests: per-game goal totals unchanged by the allocation; known-answer shares.
+```
+
+```
+160.5-A - NFL: QB AVAILABILITY INTO THE SIMULATION, AND TD PROPS
+1. The starting QB from the nflverse injury snapshot / QB challenger inputs (nfl_qb_challenger_v1), point-in-time, shifts board_v3's offensive
+   parameters (pass efficiency, sack and INT rates). Unknown is flagged in inputs_stamp, never guessed.
+2. Anytime-TD and passing-TD prices from the player layer on the v3 draws, for the families Kalshi lists.
+3. Known-answer tests: a backup-QB game moves the team's scoring distribution the way the 2016-2025 nflverse record says (fit on early seasons, checked on later ones).
+```
+
 ## Needs your decision
 > **SW-11 12-15 19:30 PT: one action only you can take.** Create a fine-grained GitHub token, read-only, for repository eignacio1/sports-intel-archive
 > (Contents: Read), and save it as Actions secret ARCHIVE_READ_TOKEN in eignacio1/prediction-market-bot. Without it the bot's copy of Muse's files

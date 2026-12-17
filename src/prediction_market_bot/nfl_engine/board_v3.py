@@ -130,8 +130,10 @@ def _pick_q(bank: np.ndarray, u: np.ndarray) -> np.ndarray:
     return bank[np.minimum((u * len(bank)).astype(int), len(bank) - 1)]
 
 
-def _simulate_chunk(P: dict, sides: tuple[_Side, _Side], n: int, rng: np.random.Generator) -> np.ndarray:
-    """Both halves for ``n`` draws; returns int array (2, n) of (home, away) points. Consumes a fixed number of uniforms."""
+def _simulate_chunk(P: dict, sides: tuple[_Side, _Side], n: int, rng: np.random.Generator, tap=None) -> np.ndarray:
+    """Both halves for ``n`` draws; returns int array (2, n) of (home, away) points. Consumes a fixed number of uniforms.
+    ``tap`` (W160.5, default None): a read-only observer called once per step with the play outcome arrays; it draws from its OWN rng,
+    so scores are identical with and without it (nfl_engine/v3_players.PlayerTap)."""
     bank_cmp, bank_run = np.asarray(P["bank_cmp"], float), np.asarray(P["bank_run"], float)
     bank_sack, bank_punt, bank_start, bank_pen = (np.asarray(P[k], float) for k in ("bank_sack", "bank_punt", "bank_start", "bank_pen"))
     clk = {k: np.asarray(v, float) for k, v in P["clock"].items()}
@@ -207,6 +209,8 @@ def _simulate_chunk(P: dict, sides: tuple[_Side, _Side], n: int, rng: np.random.
             pts = np.where(td, 6 + (U[:, 7] < p_xp), 0) + np.where(fg_made, 3, 0)
             ai = alive
             score[poss[ai], idx[ai]] += pts[ai].astype(np.int16)
+            if tap is not None:
+                tap(poss=poss, scr=scr, is_pass=is_pass, sack=sack, cmp_=cmp_, intc=intc, td=td, yds=yds, yl=yl)
             # ---- next state
             flip = turnover | fail4 | fg_miss | punted
             kick = td | fg_made
@@ -230,7 +234,8 @@ def _simulate_chunk(P: dict, sides: tuple[_Side, _Side], n: int, rng: np.random.
     return score
 
 
-def simulate(cond: GameConditions, n: int = 20000, seed: int = 20261201, neutral: bool = False, P: Optional[dict] = None) -> tuple[np.ndarray, np.ndarray]:
+def simulate(cond: GameConditions, n: int = 20000, seed: int = 20261201, neutral: bool = False, P: Optional[dict] = None,
+             tap_factory=None, taps: Optional[list] = None) -> tuple[np.ndarray, np.ndarray]:
     """(home points, away points) per draw. ``neutral`` zeroes weather and matchup; the same seed gives the same uniforms either way."""
     P = P or params()
     if neutral:
@@ -243,7 +248,10 @@ def simulate(cond: GameConditions, n: int = 20000, seed: int = 20261201, neutral
     done = 0
     while done < n:
         k = min(CHUNK, n - done)
-        sc = _simulate_chunk(P, sides, k, rng)
+        tap = tap_factory(k, done) if tap_factory is not None else None
+        sc = _simulate_chunk(P, sides, k, rng, tap)
+        if tap is not None and taps is not None:
+            taps.append(tap)
         hs.append(sc[0].astype(np.int16)); as_.append(sc[1].astype(np.int16))
         done += k
     h, a = np.concatenate(hs), np.concatenate(as_)
