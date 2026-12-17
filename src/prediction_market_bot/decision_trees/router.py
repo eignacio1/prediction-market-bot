@@ -244,3 +244,43 @@ def route(s: Situation, ev: Evidence) -> Route:
     if mtree:
         return Route(mtree, mside, (mwhy,))
     return Route(NO_BET, None, ("no_tree_claims", fwhy, rwhy, pwhy, mwhy))
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# W160.1 (item 5): the dual-p routing record. ADDITIVE ONLY: route() above is untouched; this calls it twice. Nothing reads a DualRoute
+# to place, size or order anything: it is a logged record that lets the one challenger runner (board_draws/challenger.py) compare the
+# leaf and arm the tree picks on the SERVING price against the one it picks on the ENGINE's price for the same row.
+# ---------------------------------------------------------------------------------------------------------------------------------
+def route_record(r: Route) -> dict:
+    """Plain, JSON-safe view of one Route: the tree, side and the leaf behind it (id, held-out stats), arms at each stage."""
+    d = r.leaf
+    return {"tree": r.tree, "side": r.side, "reasons": [str(x) for x in r.reasons], "leaf_id": d.leaf_id if d else None,
+            "leaf_arm": d.arm if d else None, "thin": d.thin if d else None, "known": d.known if d else None,
+            "heldout": d.heldout if d else None, "arm_map": r.arm_map, "arm_after_filter": r.arm_after_filter,
+            "arm_after_depth": r.arm_after_depth}
+
+
+@dataclass(frozen=True)
+class DualRoute:
+    """route(s) on the serving model_p and route(s with model_p = engine_p) for ONE situation. ``engine`` is None when the engine had no
+    price for the row (``engine_p`` None): nothing is routed on a missing price."""
+    serving: Route
+    engine: Optional[Route]
+    serving_p: Optional[float]
+    engine_p: Optional[float]
+
+    def record(self) -> dict:
+        s, e = route_record(self.serving), (route_record(self.engine) if self.engine is not None else None)
+        return {"serving_p": self.serving_p, "engine_p": self.engine_p, "serving": s, "engine": e,
+                "same_tree": None if e is None else s["tree"] == e["tree"],
+                "same_side": None if e is None else s["side"] == e["side"],
+                "same_leaf": None if e is None else s["leaf_id"] == e["leaf_id"]}
+
+
+def route_dual(s: Situation, ev: Evidence, engine_p: Optional[float]) -> DualRoute:
+    """The serving call is exactly ``route(s, ev)`` (tests pin it byte-identical); the engine call is the same situation with only
+    ``model_p`` replaced. The model price enters the route only through the FADE arm (``_fade``) and the leaf map's MODEL_FADE side, so
+    the two calls differ exactly where an arm reads the model."""
+    serving = route(s, ev)
+    engine = route(replace(s, model_p=engine_p), ev) if engine_p is not None else None
+    return DualRoute(serving, engine, s.model_p, engine_p)
