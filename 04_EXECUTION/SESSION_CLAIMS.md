@@ -1738,3 +1738,4 @@
 | 2026-12-16T03:50:45Z | W160.4 | CLOSED — W160.4/4-A: NHL engine emits GameDraws + skater/goalie layer; two PREREG drafts; default OFF, no runner; PR 795. (commit `feaa7b6`) |
 | 2026-12-17T00:52:23Z | W160.5 | CLOSED — W160.5 NFL player layer on board_v3 draws + GameDraws adapter + 2 PREREG drafts; PR 797 merged, default OFF. (commit `a2ad580`) |
 | 2026-12-17T01:02:58Z | W160.1 | CLOSED — W160.1: one shared board (GameDraws contract, ticker->Leg, one pricer, NBA + MLB adapters, dual-p routing record, challenger runner default OFF); golden to 1e-9 against the three pricers it will replace; nothing switched on (commit `4568827`) |
+| 2026-12-17T04:31:30Z | GG-2090..GG-2093 | W161.4 joint structure: correlation atlas NBA/NHL/NFL realised vs draws + versioned corrections (nba_a copula, nfl_a factor). PURPOSE: moves D5(b) cross-reference/cluster applied + D6 parlay structure; measure = parlay-lift error in cents |
