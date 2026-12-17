@@ -19,7 +19,8 @@ Diagnostics, not a verdict (the verdict is net per arm, held out). Power beside 
 | starter strikeouts (ge 3..7) | 24,290 | .533 | .507 | +0.026 | 0.012 |
 
 Read plainly: the engine under-prices run scoring (totals, team totals, first five) and over-prices batter counting props, each beyond what the sample can hide. Moneyline and run line are inside noise.
-Likely causes, **not tested**: 2026 scoring above the 2024-25 training years; every as-played starter hitters get all nine slots' PA, and the PA-count leak; no pinch hitters or early exits. A router that reads p as calibrated is mis-fed here.
+Possible causes, **none tested**: 2026 scoring above the 2024-25 training years (league rates frozen on training); no pinch hitters or early exits, which gives every slot full PA; no home-field term.
+A router that reads p as calibrated is mis-fed here.
 Home-win rate 52.9% against p .500 is a home-field term the engine does not have (stated limit since W126.3).
 
 ## 2. Park factors (new, W160.3)
