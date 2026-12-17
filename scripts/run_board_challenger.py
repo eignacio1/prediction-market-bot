@@ -4,12 +4,19 @@ Reads the tail of a shadow ledger (``--rows``, bounded), loads each game's GameD
 (``--draws-root``, board_draws/store.py), and appends one ledger row per shadow row to exp_output/BOARD_CHALLENGER/ (board_draws/challenger.py).
 Orders nothing, sizes nothing (Kelly 0). Memory: one GameDraws in hand at a time per distinct game, rows streamed from the tail.
 Usage: PM_BOARD_CHALLENGER=on python3 scripts/run_board_challenger.py --rows LEDGER.jsonl --draws-root DIR [--tail 500] [--out PATH]
+
+W161.3: ``--board --sport nba|nhl|nfl`` logs a row for EVERY open ticker of the slate the ticker grammar prices (serving_p None; families with no serving
+price at all, the fast lane), from the public Kalshi open-market list (``--markets FILE`` for a saved list), capped per run (``challenger.MAX_BOARD_ROWS``).
+When 161.2's ``board_draws.quotes`` / ``anchor`` are on the tree the draws are anchored to the quotes at decision time (``--no-anchor`` skips);
+until then the v2 anchor fields are None and the engine route is on the raw engine p (flagged ``raw_engine``). Prints one JSON summary line.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import resource
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,17 +32,88 @@ from prediction_market_bot.decision_trees.router import Evidence  # noqa: E402
 from prediction_market_bot.decision_trees.shadow_route import tier_for_hours  # noqa: E402
 
 
+GAME_FAMILIES = ("GAME", "SPREAD", "TOTAL", "TEAMTOTAL")
+PERIODS = {"nba": ("1H", "2H", "1Q", "2Q", "3Q", "4Q"), "nfl": ("1H", "2H", "1Q", "2Q", "3Q", "4Q"), "nhl": ("1P", "2P", "3P"), "mlb": ("F3", "F5", "F7")}
+KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
+
+
+def board_series(sport: str) -> list:
+    """Every series ``legs.py`` can price for ``sport``: game families, their period variants, and the player stat series."""
+    from prediction_market_bot.board_draws import legs as L
+    pre = "KX" + sport.upper()
+    out = [pre + f for f in GAME_FAMILIES]
+    out += [pre + p + f for p in PERIODS.get(sport, ()) for f in GAME_FAMILIES[1:]]
+    out += [pre + s for s in L.PLAYER_SERIES.get(sport, {})]
+    return out
+
+
+def fetch_board_markets(sport: str, game_keys: set, http_get=None) -> list:
+    """Open markets of the priced series whose game is in ``game_keys`` -> compact dicts (ticker, event_ticker, yes_bid, yes_ask), paged, only the slate's games kept."""
+    import urllib.parse
+    import urllib.request
+    from prediction_market_bot.board_draws import legs as L
+
+    def get(url):
+        req = urllib.request.Request(url, headers={"User-Agent": "research-client"})
+        return json.load(urllib.request.urlopen(req, timeout=60))
+    http_get = http_get or get
+    out = []
+    for ser in board_series(sport):
+        cur = ""
+        for _ in range(30):
+            q = {"status": "open", "series_ticker": ser, "limit": 1000, **({"cursor": cur} if cur else {})}
+            try:
+                d = http_get(KALSHI + "/markets?" + urllib.parse.urlencode(q))
+            except Exception:  # noqa: BLE001  (a series that fails to list is a gap in the board, counted by the row total, never a stop)
+                break
+            for m in d.get("markets", []):
+                if L.parse_ticker(m["ticker"]).game_key in game_keys:
+                    f = lambda k: (float(m[k]) if m.get(k) not in (None, "") else None)  # noqa: E731
+                    out.append({"ticker": m["ticker"], "event_ticker": m.get("event_ticker"), "yes_bid": f("yes_bid_dollars"), "yes_ask": f("yes_ask_dollars")})
+            cur = d.get("cursor") or ""
+            if not cur:
+                break
+    return out
+
+
+def make_anchor_fn(quote_root: str):
+    """161.2's anchor wired as ``anchor_fn(draws, game_key, decision_ts)``; None while ``board_draws.quotes`` / ``anchor`` are not on this tree."""
+    try:
+        from prediction_market_bot.board_draws import anchor as A, quotes as Q
+    except ImportError:
+        return None
+
+    def fn(draws, game_key, decision_ts):
+        tickers = fn.tickers_by_game.get(game_key, [])
+        quotes = Q.quotes_at(tickers, decision_ts, max_age_s=2700, root=quote_root)
+        return A.anchor(draws, quotes, decision_ts=decision_ts, ess_floor=0.1 * draws.n, max_age_s=2700)
+    fn.tickers_by_game = {}
+    return fn
+
+
+def _rss_mb() -> float:
+    r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return round(r / 1e6 if sys.platform == "darwin" else r / 1e3, 1)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rows", required=True)
+    ap.add_argument("--rows", help="shadow ledger (shadow mode)")
     ap.add_argument("--draws-root", required=True)
     ap.add_argument("--tail", type=int, default=500)
     ap.add_argument("--out", default=str(ROOT / C.LEDGER))
+    ap.add_argument("--board", action="store_true", help="board mode: a row for every priced open ticker of the slate, serving_p None")
+    ap.add_argument("--sport", choices=("nba", "nhl", "nfl", "mlb"), help="board mode: the sport whose stored draws define the slate")
+    ap.add_argument("--markets", help="board mode: JSON list of open markets (ticker, event_ticker, yes_bid, yes_ask); default fetches Kalshi public")
+    ap.add_argument("--max-rows", type=int, default=C.MAX_BOARD_ROWS)
+    ap.add_argument("--no-anchor", action="store_true")
+    ap.add_argument("--quote-root", default=str(ROOT / "exp_output" / "PRICE_ARCHIVE"))
     a = ap.parse_args(argv)
     if not C.enabled():
         print(f"{C.SWITCH} is not 'on': nothing read, nothing written.")
         return 0
-    rows = [json.loads(l) for l in io_jsonl.ledger_tail_lines(a.rows, a.tail) if l.strip()]
+    t0 = time.time()
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     cache: dict = {}
 
     def draws_for(gk):
@@ -44,11 +122,35 @@ def main(argv=None) -> int:
             cache[gk] = store.load(a.draws_root, gk)
         return cache[gk]
 
+    anchor_fn = None if a.no_anchor else make_anchor_fn(a.quote_root)
+    stats: dict = {}
+    if a.board:
+        if not a.sport:
+            ap.error("--board needs --sport")
+        import os
+        sdir = os.path.join(a.draws_root, a.sport)
+        keys = {f"{a.sport}:{f[:-4]}" for f in (os.listdir(sdir) if os.path.isdir(sdir) else []) if f.endswith(".npz") and not f.endswith(".tmp.npz")}
+        mk = json.load(open(a.markets)) if a.markets else fetch_board_markets(a.sport, keys)  # ledger-read-ok: saved open-market list (a few thousand compact dicts), not a ledger
+        mk = [m for m in mk if C.L.parse_ticker(m.get("ticker") or m.get("market_ticker")).game_key in keys]
+        rows, stats = C.board_rows(mk, max_rows=a.max_rows)
+        if anchor_fn is not None:
+            for r in rows:
+                anchor_fn.tickers_by_game.setdefault(C.L.parse_ticker(r["market_ticker"]).game_key, []).append(r["market_ticker"])
+        tier_for, source = (lambda r: tier_for_hours(r.get("horizon_hours_to_start"))), "board"
+    else:
+        if not a.rows:
+            ap.error("shadow mode needs --rows")
+        rows = [json.loads(l) for l in io_jsonl.ledger_tail_lines(a.rows, a.tail) if l.strip()]
+        tier_for, source = (lambda r: tier_for_hours(r.get("horizon_hours_to_start"))), "shadow"
     rows.sort(key=lambda r: str(r.get("event_ticker")))      # same game together, so the one-game cache hits
     ev = Evidence(ride=ride.load(), leaf_map=lm.default_map())
-    out = C.run(rows, draws_for, ev, tier_for=lambda r: tier_for_hours(r.get("horizon_hours_to_start")),
-                now_iso=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), append=C.append_jsonl(a.out))
-    print(f"{len(out)} rows -> {a.out}; engine priced {sum(1 for r in out if r.get('engine_p') is not None)}")
+    out = C.run(rows, draws_for, ev, tier_for=tier_for, now_iso=now_iso, append=C.append_jsonl(a.out), anchor_fn=anchor_fn, row_source=source)
+    ok = [r for r in out if not r.get("error")]
+    print(json.dumps({"event": "BOARD_CHALLENGER_RUN", "mode": source, "sport": a.sport, "rows": len(out), "errors": len(out) - len(ok), "out": a.out,
+                      "engine_priced": sum(1 for r in ok if r.get("engine_p") is not None),
+                      "anchored": sum(1 for r in ok if r.get("anchored_p") is not None), "raw_engine_route": sum(1 for r in ok if r.get("engine_route_basis") == "raw_engine"),
+                      "anchor": "none" if anchor_fn is None else "board_draws.anchor", "board": stats, "seconds": round(time.time() - t0, 1),
+                      "peak_rss_mb": _rss_mb()}, sort_keys=True, default=str))
     return 0
 
 

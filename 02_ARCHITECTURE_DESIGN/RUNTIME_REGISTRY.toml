@@ -1709,3 +1709,33 @@ alarm = "none: paused and unscheduled; when the window installs it, it gets an a
 schedule = "manual"
 mirrors = []
 command = "cd $PROJ && PM_BOARD_CHALLENGER=on PYTHONPATH=$PYTHONPATH $PYTHON scripts/run_board_challenger.py --rows <shadow ledger> --draws-root <draws store>"
+
+[[component]]
+key = "cron|manual (default OFF, never scheduled)|scripts/board_draws_produce.py"
+kind = "cron"
+source = "scripts/board_draws_produce.py"
+status = "paused"
+reviewed = true
+purpose = "W161.3: the evening GameDraws producer. For each in-season sport (NBA, NFL; NHL once its inputs are built; MLB skips 'idle') emits one GameDraws per game of the slate as of decision time and saves it to the draws store the board challenger reads. Challenger only: no order, no sizing."
+pillar = "DEPTH"
+writes = ["exp_output/BOARD_DRAWS/"]
+alarm = "none until installed. Proposed with the install: alarm when the run summary line is absent or `written` is 0 on a day the sport had games; max_age_h 26 on the newest file under exp_output/BOARD_DRAWS/<sport>/"
+max_age_h = "26"
+schedule = "manual; proposed daily 21:20Z (pre-slate, before the 00Z-07Z memory-gate hours and outside the 02Z-04Z blackout), one sport per evening until its memory line is green"
+mirrors = []
+command = "cd $PROJ && PYTHONPATH=$PYTHONPATH $PYTHON scripts/board_draws_produce.py --sport <nba|nfl> --prune"
+
+[[component]]
+key = "cron|manual (default OFF, never scheduled)|scripts/run_board_challenger.py --board"
+kind = "cron"
+source = "scripts/run_board_challenger.py"
+status = "paused"
+reviewed = true
+purpose = "W161.3: the board-mode run of the one challenger runner: a row for every open ticker of the slate that the ticker grammar prices, serving_p None, engine route only (the fast lane for families with no serving price). Default OFF (PM_BOARD_CHALLENGER)."
+pillar = "DEPTH"
+writes = ["exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl"]
+alarm = "none until installed. Proposed: alarm when the run summary reports errors > 5% of rows; max_age_h 26"
+max_age_h = "26"
+schedule = "manual; proposed daily 21:50Z, 30 min after the producer"
+mirrors = []
+command = "cd $PROJ && PM_BOARD_CHALLENGER=on PYTHONPATH=$PYTHONPATH $PYTHON scripts/run_board_challenger.py --board --sport <nba|nfl> --draws-root exp_output/BOARD_DRAWS"

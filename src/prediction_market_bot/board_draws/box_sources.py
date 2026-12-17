@@ -1,0 +1,214 @@
+"""W161.3: what each sport's producer reads on the box. One class per sport, each method returns the inputs ``producers.py`` hands to the engine.
+
+NOT VERIFIED ON THE BOX AT WRITE TIME (the box run needs this PR merged, then the ``board_draws_*_dry`` tasks): these classes call the loaders the
+live runners already use (``nba_engine.live`` / ``live_v3``, ``nfl_engine.matchup_book_v3``, ``pregame_shadow.nfl_v3_challenger``) and read the same
+files, but their first run is the measurement. A loader that cannot find its input raises ``ProducerSkip(<reason>)``: that is a counted skip in the
+run summary, never a guess. Inputs are point in time: ``as_of`` cuts every history read; every stamp is ``source @ <time the input was observed
+through>`` and a stamp after ``as_of`` is refused by ``producers.assert_stamps_not_after``.
+
+NBA   v4 means from the frozen v3 + v4 artifacts and the team-game store (``live.team_rating`` as of ``as_of``); PAM shift off (no frozen PAM artifact
+      exists: ``MeansModel.pam`` None, stamped ``no_pam_artifact``, the board falls back to v4 for every game, which is what W151.5 shipped);
+      rotation + player means from the props C2 forecaster over ``box.json`` / ``tips.json``.
+NFL   weather + matchup book + library from ``v3_providers()`` and ``NFLV3Challenger``; the main spread and total are read from the PRICE_ARCHIVE
+      at ``as_of`` (the latest row of each ladder rung at or before it, not older than ``MAX_QUOTE_AGE_S``), never from a later book.
+NHL   ``NhlBoxSource.nhl`` raises ``nhl_inputs_not_on_box``: the engine's fitted model and a future-game feature row are not built on the box yet
+      (the compiled event store holds finished games only, and fitting needs the shots table, which does not fit the box's evening memory).
+      The draws path is built and tested on fixtures; the input build is registered as the gap, not faked.
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Optional
+
+from prediction_market_bot.board_draws.producers import Game, ProducerSkip, utc
+
+ROOT = Path(__file__).resolve().parents[3]
+MAX_QUOTE_AGE_S = 2700            # the archive samples about every 20 min; the NBA live runner uses 45 min too (nba_engine.live.MAX_QUOTE_AGE)
+FROZEN_THROUGH = datetime(2026, 4, 13, tzinfo=timezone.utc)   # the frozen v3 / v4 artifacts were fitted through this date (engine_v4_pam docstring)
+MON = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+
+
+def suffix_date(event: str) -> str:
+    """'26DEC19LALDEN' -> '2026-12-19' (the ticker's date, as the schedule feeds label it)."""
+    return f"20{event[:2]}-{MON.index(event[2:5]) + 1:02d}-{event[5:7]}"
+
+
+class NbaBoxSource:
+    """``raw`` = the NBA event store root (schedule / team_box), ``props_raw`` = the dir holding box.json / tips.json (the props runner's)."""
+
+    def __init__(self, raw: str, props_raw: str, current_dir: Optional[str] = None) -> None:
+        self.raw, self.props_raw, self.current_dir = Path(raw), Path(props_raw), current_dir
+        self._ctx: Optional[dict] = None
+
+    def _load(self) -> dict:
+        if self._ctx is None:
+            import pandas as pd
+            from prediction_market_bot.c1_signal_ingestion import nba_current_season as C
+            from prediction_market_bot.nba_engine import engine_v4 as V4, live as L, live_v3 as L3
+            art = L3.load_frozen(L3.FROZEN)
+            art4 = V4.load_frozen(L3.V4_FROZEN, art)
+            p, centers = V4.build_model(art, art4)
+            cur_dir = Path(self.current_dir) if self.current_dir else C.DEFAULT_OUT
+            cur = pd.read_parquet(cur_dir / f"team_game_{C.SEASON}.parquet")
+            tg = pd.concat([L.load_history(str(self.raw)), cur[cur["season_type"] == "regular-season"]], ignore_index=True)
+            tg = V4.game_stats(tg)
+            self._ctx = dict(p=p, centers=centers, tg=tg, lg=V4.league_ref(tg, L.SEASON), ids=L.abbr_id_map(str(self.raw)), art=art, art4=art4,
+                             stamp_through=cur_dir / f"team_game_{C.SEASON}.parquet")
+        return self._ctx
+
+    def tip_for(self, game: Game) -> Optional[datetime]:
+        from run_nba_engine_props_shadow import load_tips
+        t = load_tips(self.props_raw / "tips.json").get((suffix_date(game.event), frozenset((game.away, game.home))))
+        return utc(t) if t else None
+
+    def nba(self, game: Game, as_of: datetime):
+        import pandas as pd
+        from prediction_market_bot.nba_engine import board_draws_nba as B, engine_v4 as V4, joint as J, live as L
+        from prediction_market_bot.c1_signal_ingestion.nba_point_in_time import COMPLETION_BUFFER
+        c = self._load()
+        hid, aid = c["ids"].get(game.home), c["ids"].get(game.away)
+        if hid is None or aid is None:
+            raise ProducerSkip("team_not_in_store", f"{game.away}@{game.home}")
+        cut = pd.Timestamp(as_of)
+        h, a = L.team_rating(c["tg"], hid, L.SEASON, cut), L.team_rating(c["tg"], aid, L.SEASON, cut)
+        gm = L.game_means(h, a)
+        x = V4.matchup_x(V4.profile_asof(c["tg"], hid, L.SEASON, cut), V4.profile_asof(c["tg"], aid, L.SEASON, cut), c["lg"])
+        row = {**gm, **x}
+        fc = self._forecaster(as_of)
+        date = suffix_date(game.event)
+        parsed = {"game_date": date, "home": game.home, "away": game.away}
+        rosters, names = {}, {}
+        for side, team in (("home", game.home), ("away", game.away)):
+            ros, mu = fc.team_means(team, date, parsed, as_of)
+            if not ros:
+                raise ProducerSkip("no_roster", team)
+            rosters[side] = J.JointRoster(tuple(n for _, n, _ in ros), [m for m, _, _ in ros], {s: list(mu[s]) for s in J.STATS}, 0.0)
+            names[side] = tuple(n for _, n, _ in ros)
+        done = c["tg"][c["tg"]["tip_latest"] + COMPLETION_BUFFER <= cut]
+        through = utc(pd.Timestamp(done["tip_latest"].max()).to_pydatetime()) if len(done) else as_of    # the last game folded into the ratings
+        box_ts = datetime.fromtimestamp((self.props_raw / "box.json").stat().st_mtime, timezone.utc)
+        stamps = {"team_game_store": (f"{c['stamp_through'].name} + history", min(through, as_of)),
+                  "v3_v4_frozen": (f"v3 {c['art']['sha256'][:12]} / v4 {c['art4']['sha256'][:12]}", FROZEN_THROUGH),
+                  "rosters": ("props C2 forecaster over box.json", min(box_ts, as_of))}
+        inp = B.GameInputs(game.game_key, game.tip_utc or self.tip_for(game), as_of, B.MeansInput(row, {}, "no_pam_artifact"), rosters["home"], rosters["away"],
+                           names["home"], names["away"], stamps)
+        model = B.MeansModel(c["p"], c["centers"], None)
+        return inp, model
+
+    def _forecaster(self, now: datetime):
+        if not hasattr(self, "_fc"):
+            from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2, nba_engine_props_forecaster as F
+            from run_nba_engine_props_shadow import _c1_out_lookup, load_tips
+            box = json.loads((self.props_raw / "box.json").read_text())
+            games, pl = F.parse_box(box)
+            fc = C2.NBAEnginePropsC2(games, pl, load_tips(self.props_raw / "tips.json"), None, C2.parse_attempts(box))
+            fc.out_lookup = _c1_out_lookup(fc)
+            self._fc = fc
+        return self._fc
+
+
+class NflBoxSource:
+    """``archive_dir`` = exp_output/PRICE_ARCHIVE; the providers and library are the T1 v3 challenger's own."""
+
+    def __init__(self, archive_dir: str, tips: Optional[dict] = None) -> None:
+        self.archive_dir, self.tips, self._ctx = Path(archive_dir), tips or {}, None
+
+    def tip_for(self, game: Game) -> Optional[datetime]:
+        """Kickoff from the schedule feed the NFL combo runner reads (``schedule_extended.parquet``), one season at a time."""
+        if not self.tips:
+            import sys
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import nfl_combo_shadow as N
+            from prediction_market_bot.nfl_engine.forward_test import games_from_schedule
+            self.tips = {k: utc(g["ko"]) for k, g in games_from_schedule(N.load_schedule(None), N.SEASON).items()}
+        return self.tips.get(game.event)
+
+    def ladders_at(self, game: Game, as_of: datetime) -> dict:
+        """{series: [market dict]} for the game's KXNFLSPREAD / KXNFLTOTAL rungs: the latest archive row of each ticker at or before ``as_of`` and
+        not older than MAX_QUOTE_AGE_S. Rows carry floor_strike and yes_bid/yes_ask dollars as the archiver wrote them."""
+        from prediction_market_bot.io_jsonl import glob_files, open_jsonl
+        out: dict = {"KXNFLSPREAD": [], "KXNFLTOTAL": []}
+        best: dict = {}
+        days = {as_of.strftime("%Y-%m-%d"), (as_of - timedelta(days=1)).strftime("%Y-%m-%d")}
+        for day in sorted(days):
+            for f in glob_files(str(self.archive_dir / f"prices_{day}.jsonl")):
+                with open_jsonl(f) as fh:
+                    for line in fh:
+                        if game.event not in line:                       # cheap pre-filter; the day file is ~100 MB, never held whole
+                            continue
+                        try:
+                            r = json.loads(line)
+                        except ValueError:
+                            continue
+                        if r.get("series_ticker") not in out or not str(r.get("ticker", "")).split("-")[1:2] == [game.event]:
+                            continue
+                        ts = utc(r["run_ts"])
+                        if ts > as_of or (as_of - ts).total_seconds() > MAX_QUOTE_AGE_S:
+                            continue
+                        cur = best.get(r["ticker"])
+                        if cur is None or ts > cur[0]:
+                            best[r["ticker"]] = (ts, r)
+        newest = None
+        for _tk, (ts, r) in best.items():
+            out[r["series_ticker"]].append({"ticker": r["ticker"], "event_ticker": r["ticker"].rsplit("-", 1)[0], "floor_strike": r.get("floor_strike"),
+                                            "yes_bid_dollars": r.get("yes_bid_dollars"), "yes_ask_dollars": r.get("yes_ask_dollars")})
+            newest = ts if newest is None or ts > newest else newest
+        out["_newest"] = newest
+        return out
+
+    def nfl(self, game: Game, as_of: datetime):
+        from prediction_market_bot.nfl_engine.matchup_book_v3 import v3_providers
+        from prediction_market_bot.pregame_shadow import nfl_v3_challenger as V
+        ctx = self._ctx
+        if ctx is None:
+            prov = v3_providers()
+            if prov is None:
+                raise ProducerSkip("nfl_providers_missing", "nfl filter_data snapshots")
+            frame, lib_id = V.load_library_frame()
+            ctx = self._ctx = (prov, frame, lib_id)
+        prov, frame, lib_id = ctx
+        lad = self.ladders_at(game, as_of)
+        newest = lad.pop("_newest")
+        if not (lad["KXNFLSPREAD"] and lad["KXNFLTOTAL"]):
+            raise ProducerSkip("no_ladder", "no PRICE_ARCHIVE spread/total rungs at or before as_of")
+        fc = V.NFLV3Challenger(frame, prov, lad, library_id=lib_id, n_draws=1000)
+        pe = V.parse_event_ticker(f"KXNFLSPREAD-{game.event}")
+        if pe is None:
+            raise ProducerSkip("bad_event", game.event)
+        key = pe[1:]
+        gs = fc._game(key, {"event_ticker": f"KXNFLSPREAD-{game.event}", "home": key[2], "away": key[1]}, as_of)
+        if isinstance(gs, str):
+            raise ProducerSkip(gs)
+        inp = gs.inputs
+        from prediction_market_bot.nfl_engine import player_layer as PL
+        try:
+            layer = PL.load_frozen(ROOT / "models")
+            wk = PL.load_week_stats(ROOT / "exp_output" / "NFL" / "passyds_cache", range(2018, as_of.year + 1), columns=PL.RUNTIME_COLS)
+            from prediction_market_bot.nfl_engine.draws_adapter import roster_asof
+            g = prov.game({"event_ticker": f"KXNFLSPREAD-{game.event}", "ts_utc": as_of.isoformat()})
+            roster = roster_asof(layer, wk, int(g["season"]), int(g["week"])) if len(wk) else None
+        except Exception:  # noqa: BLE001  (no player rates = team-level draws; the player legs come back player_not_in_draws, said in the stamp)
+            roster = None
+        stamps = {"ladder_quotes": f"price_archive @ {newest.strftime('%Y-%m-%dT%H:%M:%SZ')}", "ladder_line_total": f"{inp['main_spread_home']:.3f} / {inp['main_total']:.3f}",
+                  "weather": f"{inp['weather']['source']} issued {inp['weather']['issued_utc']}", "matchup_book": f"{inp['matchup']['book_id']} through {inp['matchup']['data_through_utc']}",
+                  "library": f"{lib_id} before_season {inp['library']['before_season']}"}
+        return {"cond": gs.cond, "line": inp["main_spread_home"], "total": inp["main_total"], "home": key[2], "away": key[1], "roster": roster, "stamps": stamps}
+
+
+class NhlBoxSource:
+    blocked = "nhl_inputs_not_on_box"           # the run summary counts every slate game under this reason (produce.slate reads it)
+
+    def nhl(self, game: Game, as_of: datetime):
+        raise ProducerSkip("nhl_inputs_not_on_box", "needs the engine's fitted model + a future-game feature row (see box_sources docstring)")
+
+
+def build_source(sport: str, *, raw: str = "", props_raw: str = "", archive_dir: str = "", tips: Optional[dict] = None):
+    if sport == "nba":
+        return NbaBoxSource(raw, props_raw)
+    if sport == "nfl":
+        return NflBoxSource(archive_dir, tips)
+    if sport == "nhl":
+        return NhlBoxSource()
+    return None
