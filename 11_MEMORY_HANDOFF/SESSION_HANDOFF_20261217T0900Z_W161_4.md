@@ -4,7 +4,7 @@
 task_id: W161.4
 tier: STANDARD
 timestamp: 2026-12-17T09:00:00Z
-commit: pending
+commit: 01bc0a8
 one_line_summary: W161.4: correlation atlas (NBA, NHL, NFL) realised vs draws, ranked by parlay price impact; versioned corrections w161_4_nba_a (copula, marginals identical) and w161_4_nfl_a (shared passing factor, unwired); NHL and NBA latent-scale routes closed
 gg_touched: GG-2090, GG-2091, GG-2092, GG-2093
 adr_touched: none
