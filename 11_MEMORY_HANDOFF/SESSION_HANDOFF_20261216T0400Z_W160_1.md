@@ -4,7 +4,7 @@
 task_id: W160.1
 tier: STANDARD
 timestamp: 2026-12-16T04:00:00Z
-commit: see PR #796
+commit: 4568827
 one_line_summary: W160.1: one shared board (GameDraws contract, ticker->Leg, one pricer, NBA + MLB adapters, dual-p routing record, challenger runner default OFF); golden to 1e-9 against the three pricers it will replace; nothing switched on
 gg_touched: GG-2084 (opened)
 adr_touched: none
