@@ -3083,3 +3083,11 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** `board_draws_nba._break_ties` breaks the remaining ties in the board (v2 is pinned and not edited). A fix in v2 (`a[tied & ~up] += 1`) changes every draw-based consumer's numbers and EXP-047's frozen draws, so it needs the window's ruling, not this block. Count the consumers first (`grep -rn "E2.simulate\|V.simulate\|engine_v2.simulate" src scripts`).
 **Close when:** the window rules fix-or-document and, if fixed, every consumer's golden tests are re-pinned.
 **Measure:** PLUMBING (one engine, one set of draws; ML sides sum to 1).
+
+### GG-2090 — The NHL board producer has no inputs on the box: no frozen engine fit and no upcoming-game feature row (found by W161.3)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-17 · W161.3 · **Pillar:** DEPTH (D6) / BREADTH (B4)
+**What:** `board_draws/producers.produce_nhl` is built and tested on fixtures, but `box_sources.NhlBoxSource` raises `nhl_inputs_not_on_box` for every game. The engine's `Fitted` (coef, k, p_home_ot, tie_odds) is only ever fit in exploratory runs (`12_EXPLORATORY/nhl_engine/run_w97_4.py` on a 2015-2025 frame from `w97_4_build.py`); the box keeps two seasons of the event store, which cannot refit it (and the shots table + xG logistic fit does not fit the evening memory gate). Nothing builds a feature row for a game that has not been played.
+**Fix:** (1) fit once off-box on seasons before 2026 and commit a hashed frozen artifact (Hard Rule 4), with its xG coefficients; (2) build the upcoming-game row on the box by appending a placeholder team-game row at the tip and running `inputs.game_features` (its sequential pass reads each game's features before folding its outcome in); (3) wire both into `NhlBoxSource.nhl` with goalie snapshot rows from the Muse store. Own block, with a PREREG for the fit's training window.
+**Close when:** `board_draws_nhl_dry` on the box reports games written > 0 with `skipped` free of `nhl_inputs_not_on_box`.
+**Measure:** DEPTH D6 / BREADTH B4 (NHL families get engine prices).
