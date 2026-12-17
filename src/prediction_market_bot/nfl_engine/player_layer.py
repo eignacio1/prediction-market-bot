@@ -225,10 +225,34 @@ class Roster:
         return r, None
 
 
-def player_leg_prob(layer: PlayerLayer, rec: dict, stat: str, k: int, own_pts: np.ndarray, opp_pts: np.ndarray) -> np.ndarray:
-    """P(stat >= k | game draw) over the support points."""
+# ---------------------------------------------------------------- W161.4 versioned teammate dependence
+# The base layer is conditionally independent given the game draw (flag teammate_residual_correlation_unmodelled): a QB and his top receiver correlate only through
+# the team's points (draws 0.02-0.03 against 0.25-0.40 realised on 2022-25, 12_EXPLORATORY/joint_structure/RESULT_W161_4.md). ``w161_4_nfl_a`` adds ONE mean-one log-normal
+# passing-volume factor per team-game, shared by the stats in PASS_FACTOR_STATS of every player of that team. Fitted on 2022-23 weeks, held out 2024-25. A leg stays
+# P(leg | game point, factor node); a combo is the sum over support points AND quadrature nodes of p(point) w(node) prod_legs P(leg | point, node) (``factor_nodes``): the
+# combo pricer (not in this file's ownership) must integrate over the nodes, or the dependence does not reach the price. ``z=None`` / version "base" = today's output, bit-identical.
+PASS_FACTOR_STATS = ("PASSATT", "PASSCOMP", "PASSYDS", "REC", "RECYDS", "RRYDS")
+PASS_FACTOR_VERSIONS: dict = {"base": 0.0, "w161_4_nfl_a": 0.30}      # sd of the log factor
+DEFAULT_JOINT_VERSION = "base"
+
+
+def factor_nodes(version: str = DEFAULT_JOINT_VERSION, n_nodes: int = 9) -> tuple:
+    """(z, w): Gauss-Hermite nodes for the mean-one log-normal factor exp(s*N - s^2/2), weights summing to 1. Base: one node, z = 1."""
+    if version not in PASS_FACTOR_VERSIONS:
+        raise KeyError(f"unknown joint_version {version!r}; known: {sorted(PASS_FACTOR_VERSIONS)}")
+    s = PASS_FACTOR_VERSIONS[version]
+    if s <= 0:
+        return np.ones(1), np.ones(1)
+    x, wt = np.polynomial.hermite_e.hermegauss(n_nodes)          # weight exp(-x^2/2)
+    return np.exp(s * x - 0.5 * s * s), wt / wt.sum()
+
+
+def player_leg_prob(layer: PlayerLayer, rec: dict, stat: str, k: int, own_pts: np.ndarray, opp_pts: np.ndarray, z: Optional[float] = None) -> np.ndarray:
+    """P(stat >= k | game draw) over the support points. ``z`` (W161.4): the team's passing-volume factor node, applied to the stats in PASS_FACTOR_STATS only; None = none."""
     sm = layer.stats[stat]
     mu = sm.mu(rec["rates"][stat], own_pts, opp_pts)
+    if z is not None and stat in PASS_FACTOR_STATS:
+        mu = mu * float(z)
     return nb_sf(k, mu, sm.alpha)
 
 

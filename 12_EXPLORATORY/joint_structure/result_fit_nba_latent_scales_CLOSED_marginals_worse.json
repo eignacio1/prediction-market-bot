@@ -1,0 +1,25 @@
+{
+ "params": {
+  "blow_thresh": 4,
+  "blow_k": 0.26573624373100235,
+  "s_min": 0.16873097699588518,
+  "s_use": 0.41880521760039036,
+  "s_three": 0.1596709378755905,
+  "s_reb": 0.17816971394588202,
+  "s_ast": 0.13278918575399895,
+  "rest_floor": 0.03,
+  "beta_reb": -0.16905,
+  "beta_ast": 0.0,
+  "r_reb": 14.0,
+  "r_ast": 12.0,
+  "max_min": 42.0,
+  "s_pool": 0.14440493367629387,
+  "s_tmin": 0.19620665391245315,
+  "gamma_ast": 0.557140463034825,
+  "gamma_reb": 0.0
+ },
+ "train_loss": 0.033010441948731845,
+ "n_train_games": 130,
+ "seconds": 596.7537069320679,
+ "note": "First W161.4 NBA attempt: latent scales fitted on atlas gaps with MID-RANK draw scores. Held-out marginal Brier corrected minus base (428 games, n legs 10,482 per stat): points +0.0050 [+0.0041,+0.0060], rebounds +0.0063 [+0.0051,+0.0073], assists +0.0038 [+0.0030,+0.0046], threes +0.0018 [+0.0014,+0.0022], all +0.0042 [+0.0037,+0.0047]. Hypothesis closed (H-W161.4-NBA-LATENT, parked for R&D)."
+}
