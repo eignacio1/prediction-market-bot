@@ -602,3 +602,15 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
   the 19:17 PT talk on wave deployment. **Fix:** addendums 160.2-A .. 160.5-A, each continuing that sport toward its end-state engine (NBA v4_pam
   means + every family; MLB bullpen + platoon + backtest set; NHL skater / goalie layer; NFL QB in the sim + TD props). Rule: when an audit change
   removes work from a block, the window re-sizes the block in the same edit, and every block is checked for ~3 h of work before send.
+
+## W110 - 2026-12-17 02:10Z (SW-11) - three tactical misses in the Wave 161 blocks, caught by the auditor, not by the window
+- **What:**
+  - 161.1 told a terminal to edit `engine_v2.simulate`. That code feeds frozen EXP-047, and GG-2083's own Fix line says v2 is pinned. #799 had
+    already broken the ties in `board_draws_nba._break_ties`.
+  - 161.1 asked for an NFL `combo_price` shim to 1e-9. That pricer is exact over support points, so a draws shim cannot match it.
+  - 161.3 sent box runs through BOX_TASKS with arguments, which the allowlist cannot carry.
+- **Why:** the window read the GG-2083 header, not its Fix line, and did not read `box_tasks.py` or `combo_price.py` before writing those steps.
+  This is the same class as W105 / W107. The PREFLIGHT_TEMPLATE says tactical correctness is the window's job before audit.
+- **Fix:** all three rewritten before send; the auditor's other four must-fixes applied too.
+- **Rule:** before a block tells a terminal to EDIT a file, the window reads that file's callers (frozen-test consumers) and the relevant GG Fix line.
+  Before a block names a box run, the window reads `box_tasks.py`'s allowlist contract.
