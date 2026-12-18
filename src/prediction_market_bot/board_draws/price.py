@@ -11,6 +11,12 @@ draw index). Does not apply: a leg whose period / player / stat the draws do not
 verified tail (``btts``): each comes back unpriced with a reason and makes ``p_all`` None; ``p_priced_subset`` (the joint of what
 priced) is then only an upper bound. Fair value only: no fee, spread or fill is applied here (``quant/money.py`` / ``costs.py``).
 Cross-game combos multiply the per-game joints, which ASSUMES independence between games (stated, flagged ``games_independent``).
+
+Weights (W161.2). Every pricer takes optional per-draw weights (``board_draws.anchor.AnchoredDraws.w``: >= 0, sum 1, same draw index).
+``w=None`` runs the original code path untouched, so the output is identical to the unweighted pricer to 1e-12 (golden test). With
+weights, a probability is ``sum(w * x)``, ``mc_se`` is ``sqrt(sum w^2 (x - p)^2)``, ``resolved`` is judged on the effective sample size
+(the output then also carries ``ess``), and ``n_draws`` stays the row count. A weighted joint uses the same weights for every leg, so
+the engine's dependence survives the reweighting; a cross-game combo still multiplies per-game joints (independence ASSUMED, flagged).
 """
 from __future__ import annotations
 
@@ -80,15 +86,20 @@ def leg_array(g: GameDraws, leg: Leg) -> tuple:
     return (x if leg.yes else ~x), None
 
 
-def price_leg(g: GameDraws, leg: Leg) -> dict:
+def price_leg(g: GameDraws, leg: Leg, w=None) -> dict:
     a, why = leg_array(g, leg)
     if a is None:
         return dict(ticker=leg.ticker, p=None, mc_se=None, resolved=False, n_draws=g.n, reason=why)
+    if w is not None:
+        w = S.check_weights(w, g.n)
+        p = S.wmarginal(a, w)
+        return dict(ticker=leg.ticker, p=p, mc_se=S.wmc_se(a, p, w), resolved=bool(S.wresolved(p, w)), n_draws=g.n, reason=None,
+                    ess=S.ess(w))
     p = S.marginal(a)
     return dict(ticker=leg.ticker, p=p, mc_se=S.mc_se(p, g.n), resolved=bool(S.resolved(p, g.n)), n_draws=g.n, reason=None)
 
 
-def price_joint(g: GameDraws, legs: Sequence[Leg]) -> dict:
+def price_joint(g: GameDraws, legs: Sequence[Leg], w=None) -> dict:
     """Joint of ``legs`` of ONE game from its draws; bookkeeping mirrors ``nba_engine.combo_price.price_kalshi_combo``."""
     arrays, priced, unpriced, flags = [], [], [], []
     for l in legs:
@@ -106,7 +117,18 @@ def price_joint(g: GameDraws, legs: Sequence[Leg]) -> dict:
         flags.append("same_player_cross_stat")
     out = dict(n_legs=len(legs), legs_priced=priced, legs_unpriced=unpriced, flags=flags, n_draws=g.n,
                p_all=None, p_priced_subset=None, p_naive=None, lift=None, mc_se=None, resolved=False, p_marginals=[])
+    if w is not None:
+        w = S.check_weights(w, g.n)
+        out["ess"] = S.ess(w)
     if not arrays:
+        return out
+    if w is not None:
+        pj, pn = S.wjoint(*arrays, w=w), S.windependent(*arrays, w=w)
+        out.update(p_priced_subset=pj, p_naive=pn, lift=(pj / pn if pn > 0 else None),
+                   mc_se=S.wmc_se(np.vstack(arrays).all(axis=0), pj, w), resolved=bool(S.wresolved(pj, w)),
+                   p_marginals=[S.wmarginal(a, w) for a in arrays])
+        if not unpriced:
+            out["p_all"] = pj
         return out
     pj, pn = S.joint(*arrays), S.independent(*arrays)
     out.update(p_priced_subset=pj, p_naive=pn, lift=(pj / pn if pn > 0 else None), mc_se=S.mc_se(pj, g.n),
@@ -116,10 +138,11 @@ def price_joint(g: GameDraws, legs: Sequence[Leg]) -> dict:
     return out
 
 
-def price_combo(draws: Mapping[str, GameDraws], combo: Combo) -> dict:
+def price_combo(draws: Mapping[str, GameDraws], combo: Combo, weights: Optional[Mapping[str, np.ndarray]] = None) -> dict:
     """A Kalshi combo from per-game draws (``draws[game_key]``). Same-game: the joint. Cross-game: the product of per-game joints
     (independence between games ASSUMED, flagged). A leg that is not a parseable sports game leg, or a game with no draws, is
-    unpriced and leaves ``p_all`` None."""
+    unpriced and leaves ``p_all`` None. ``weights[game_key]`` (optional) weights that game's draws; a game absent from ``weights`` prices
+    unweighted."""
     unpriced = [{"ticker": l.ticker, "side": "yes" if l.yes else "no", "reason": l.reason or "not_a_sport_leg"}
                 for l in combo.legs if not l.game_key]
     per_game, p_all, p_sub, p_naive, flags, priced = {}, 1.0, 1.0, 1.0, [], []
@@ -128,7 +151,7 @@ def price_combo(draws: Mapping[str, GameDraws], combo: Combo) -> dict:
         if g is None:
             unpriced += [{"ticker": l.ticker, "side": "yes" if l.yes else "no", "reason": "no_draws_for_game"} for l in legs]
             continue
-        r = price_joint(g, legs)
+        r = price_joint(g, legs, (weights or {}).get(gk))
         per_game[gk] = r
         unpriced += r["legs_unpriced"]
         priced += r["legs_priced"]
