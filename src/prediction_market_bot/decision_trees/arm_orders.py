@@ -53,6 +53,7 @@ BOOK = "ARM_ORDERS"
 SWITCH_ENV = "ARM_ORDERS"
 KILL_BAND = SHADOW_KILL_BAND
 ORDER_EVENT = "arm_order"
+DEMO_CROSS_PLACEMENT = "demo_cross"  # W163.3: an order that crossed the demo book under DEMO_BOOK_CROSSING=edge
 WOULD_EVENT = "arm_would_order"
 SKIP_EVENT = "arm_skip"
 NOTIONAL_USD = xg.SHADOW_NOTIONAL_USD
@@ -331,9 +332,19 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
         base["earned_leaf_taker_refused"], tk = tk["reason"], None
     if tk is not None and tk["action"] == elt.SKIP:
         return out(SKIP_EVENT, tk["reason"], meta=dec.meta, stake_usd=stake)
+    xc = None  # W163.3: DEMO_BOOK_CROSSING=edge (default OFF = None everywhere below, so every row is exactly today's). Not for the earned leaf's taker row.
+    xc_on = pol.crossing_on()
+    if tk is None and xc_on:
+        bk0 = dec.meta or {}
+        try:
+            fee = float(pb.v2.money.fee_rate(str(ticker).split("-")[0], min(max(float(bk0["yes_ask"]) if side == "yes" else 1.0 - float(bk0["yes_bid"]), 0.01), 0.99), "taker"))
+        except Exception:  # noqa: BLE001 - no fee = rest (reason no_taker_fee), never an order on a guess
+            fee = None
+        xc = pol.crossing_plan(arm, pb.v2.EDGE_ARMS, side, row.get("p_yes"), bk0, fee)
+        base.update(xc["fields"])
     placement = "rest_touch"  # ADR-0072 rule. W116.2: the per-arm choice runs only when ARM_PLACEMENT_POLICY=on (default off)
     sw = pol.switch_value(plc.SWITCH_ENV)
-    if tk is None and (plc.is_on(sw) or plc.is_rules(sw)):  # W125.1: "rules" = the table first, then the measured rules; "current"/unset = today
+    if tk is None and not (xc and xc["cross"]) and (plc.is_on(sw) or plc.is_rules(sw)):  # W125.1: "rules" = the table first, then the measured rules; "current"/unset = today
         bk = dec.meta or {}
         if plc.is_rules(sw):
             from prediction_market_bot.c5_execution.placement import fill_model as _fm, model as _pm
@@ -349,7 +360,7 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
             return out(SKIP_EVENT, "placement_no_place", meta=dec.meta, stake_usd=stake)
         placement, price_yes = p.option, p.price_yes
     cancel_after = None
-    if tk is None and pb.is_on(pol.switch_value(pb.SWITCH_ENV)):  # W135.3: OFF by default; needs the exact word "on" AND the H-EXEC-4 look recorded
+    if tk is None and not (xc and xc["cross"]) and pb.is_on(pol.switch_value(pb.SWITCH_ENV)):  # W135.3: OFF by default; needs the exact word "on" AND the H-EXEC-4 look recorded
         # W144.3: the A/B. Needs a valid T_switch; half the games (hash parity) follow the branch, the rest are placed exactly as today.
         ab = pb.assignment(row.get("event_ticker") or ticker, pol.switch_value(pb.T_SWITCH_ENV), now)
         if ab is None:
@@ -369,8 +380,12 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
                 if b["price_yes"] is not None:
                     # only a CROSSED order carries the branch's lifetime; a rest order keeps today's (None = unchanged, 60 s at the touch)
                     placement, price_yes, cancel_after = "branch_" + b["option"], b["price_yes"], b["lifetime_s"]
+    if xc is not None and xc["cross"]:  # W163.3: the far touch of the DEMO book, the crossed-order lifetime; no ab_arm / T_switch (the tag is how readers drop it)
+        placement, price_yes, cancel_after = DEMO_CROSS_PLACEMENT, plc.price_for("cross", side, float((dec.meta or {})["yes_bid"]), float((dec.meta or {})["yes_ask"])), pb.v2.LIFETIME_S
     if tk is not None:  # a taker order is in no placement A/B half: no ab_arm / T_switch, the tag is how readers drop it
         placement, price_yes, cancel_after = tk["placement"], tk["price_yes"], tk["lifetime_s"]
+    if xc_on:  # W163.3: the population label for H-DEMO-BOOK-EXEC-1 (taker / resting), only while the switch is ON
+        base["demo_placement"] = pol.POP_TAKER if placement in (DEMO_CROSS_PLACEMENT, elt.PLACEMENT, "branch_cross") else pol.POP_RESTING
     entry = price_yes if side == "yes" else 1.0 - price_yes
     if m == DRY:
         return out(WOULD_EVENT, "dry_run_no_order", side=side, stake_usd=stake, price_yes=price_yes, entry_price=entry,

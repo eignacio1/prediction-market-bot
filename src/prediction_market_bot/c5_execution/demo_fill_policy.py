@@ -100,6 +100,66 @@ def book_pricing_on() -> bool:
     return switch_value(BOOK_PRICING_ENV) == BOOK_PRICING_ON_VALUE
 
 
+CROSSING_ENV = "DEMO_BOOK_CROSSING"  # W163.3 / E1-E3: cross the DEMO book for an edge arm when the edge pays the spread and the fee. Default OFF.
+CROSSING_ON_VALUE = "edge"
+POP_TAKER, POP_RESTING = "taker", "resting"  # the order row's population label (PREREG_DRAFT_DEMO_BOOK_EXEC_1 s1), present only when the switch is ON
+
+
+def crossing_on() -> bool:
+    """W163.3: True only when DEMO_BOOK_CROSSING is exactly ``edge`` AND DEMO_BOOK_PRICING is on (a crossing price is only meaningful
+    against the demo book the order will meet; with production pricing the branch does not exist). Override file beats environment,
+    like every switch here. Unset, empty, ``on``, ``true`` or anything else = OFF (fail closed): the order stream is byte-identical to today."""
+    return switch_value(CROSSING_ENV) == CROSSING_ON_VALUE and book_pricing_on()
+
+
+def crossing_plan(arm: str, edge_arms: Any, side: str, p_yes: Any, meta: Optional[dict], taker_fee: Optional[float]) -> dict[str, Any]:
+    """W163.3: the placement branch for ONE order, pure, from the demo book ``decide`` already read (no API call).
+    Cross (take the far touch) only when ALL of: the book is the DEMO book and two-sided; the far touch shows a known size > 0; the arm is an
+    edge arm (FADE / MODEL_FADE enter on a model edge, so they have an edge to pay a spread with; RIDE / MOMENTUM / POT_OF_GOLD enter on
+    tree state and rest); and  own_p - own_ask - taker_fee > 0  (the same test as  edge_vs_mid - half_spread - fee > 0, strict).
+    Otherwise rest. Returns {"cross": bool, "reason": str, "fields": {...}}; ``fields`` is merged into the order row (only when the switch is ON)."""
+    m = meta or {}
+    f: dict[str, Any] = {"demo_cross_reason": None, "demo_cross_net": None, "demo_edge_vs_mid": None, "demo_half_spread": None,
+                         "demo_taker_fee": None, "demo_far_touch_size": None}
+
+    def rest(reason: str) -> dict[str, Any]:
+        f["demo_cross_reason"] = reason
+        return {"cross": False, "reason": reason, "fields": f}
+
+    if m.get("book_source") != "demo":
+        return rest("not_demo_book")
+    try:
+        bid, ask = float(m["yes_bid"]), float(m["yes_ask"])
+    except (KeyError, TypeError, ValueError):
+        return rest("book_unusable")
+    if side not in ("yes", "no") or not (0.0 < bid < ask < 1.0):
+        return rest("one_sided_or_unusable_book")  # never cross a one-sided book
+    far_size = m.get("yes_ask_size") if side == "yes" else m.get("yes_bid_size")
+    try:
+        far_size = None if far_size is None else float(far_size)
+    except (TypeError, ValueError):
+        far_size = None
+    f["demo_far_touch_size"] = far_size
+    if far_size is None:
+        return rest("far_touch_size_unknown")
+    if far_size <= 0:
+        return rest("far_touch_empty")
+    if str(arm) not in set(edge_arms):
+        return rest("arm_has_no_model_edge")
+    if p_yes is None or taker_fee is None:
+        return rest("no_model_p" if p_yes is None else "no_taker_fee")
+    own_p = float(p_yes) if side == "yes" else 1.0 - float(p_yes)
+    own_bid, own_ask = (bid, ask) if side == "yes" else (1.0 - ask, 1.0 - bid)
+    half = (own_ask - own_bid) / 2.0
+    edge_mid = own_p - (own_bid + own_ask) / 2.0
+    net = own_p - own_ask - float(taker_fee)
+    f.update(demo_cross_net=round(net, 4), demo_edge_vs_mid=round(edge_mid, 4), demo_half_spread=round(half, 4), demo_taker_fee=round(float(taker_fee), 5))
+    if round(net, 9) > 0.0:  # rounded so float noise at an exact tie cannot cross
+        f["demo_cross_reason"] = f"edge {edge_mid:+.3f} > fee {float(taker_fee):.3f} + half-spread {half:.3f}"
+        return {"cross": True, "reason": "cross", "fields": f}
+    return rest("edge_below_cost")
+
+
 ADOPT_ENV = "DEMO_FILL_ADOPT_BOOK_SPORT"  # W102.2: per-(book, sport) placement switch, default OFF everywhere
 _ADOPT_SPORTS = (("KXMLB", "MLB"), ("KXNBA", "NBA"), ("KXNHL", "NHL"), ("KXNFL", "NFL"))
 
