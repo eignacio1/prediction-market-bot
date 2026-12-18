@@ -36,7 +36,6 @@ pushing integer line is not a market shape here; the draws' ties at the moneylin
 from __future__ import annotations
 
 import glob
-import gzip
 import json
 import os
 import re
@@ -44,6 +43,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from prediction_market_bot import io_jsonl
 from prediction_market_bot.board_draws import legs as L
 
 DEFAULT_MAX_AGE_S = 5400
@@ -104,20 +104,19 @@ def _mk(ticker, bid, ask, ts, depth, source) -> Optional[Quote]:
 _DAY_CACHE: Dict[tuple, Dict[str, list]] = {}
 
 
-def _open(path: str):
-    return gzip.open(path, "rt") if path.endswith(".gz") else open(path)
-
-
 def _load_day(root: str, day: str) -> Dict[str, list]:
     """{ticker: [(epoch, ts_iso, bid, ask, volume), ...] sorted by time} for one UTC day of sports rows. Cached per (root, day)."""
     key = (os.path.abspath(root), day)
     if key in _DAY_CACHE:
         return _DAY_CACHE[key]
     out: Dict[str, list] = {}
-    for p in (os.path.join(root, f"prices_{day}.jsonl"), os.path.join(root, f"prices_{day}.jsonl.gz")):
-        if not os.path.exists(p):
-            continue
-        with _open(p) as fh:
+    p = os.path.join(root, f"prices_{day}.jsonl")
+    try:
+        fh_cm = io_jsonl.open_jsonl(p)                  # the plain day file, or its .gz twin once disk_retention compressed it (plain wins)
+    except FileNotFoundError:
+        fh_cm = None
+    if fh_cm is not None:
+        with fh_cm as fh:
             for line in fh:
                 if not _SPORTS_SERIES.search(line[:140]):
                     continue
@@ -126,7 +125,6 @@ def _load_day(root: str, day: str) -> Dict[str, list]:
                     out.setdefault(r["ticker"], []).append((parse_ts(r["run_ts"]), r["run_ts"], r.get("yes_bid"), r.get("yes_ask"), r.get("volume")))
                 except (ValueError, KeyError):
                     continue
-        break                                          # the .jsonl wins over its .gz twin
     for v in out.values():
         v.sort(key=lambda t: t[0])
     _DAY_CACHE[key] = out

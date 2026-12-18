@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from _fence import safe_out  # noqa: E402
+from prediction_market_bot import io_jsonl
 from prediction_market_bot.board_draws import anchor as A, legs as L, quotes as Q
 
 FLOOR = "2026-11-06T01:03:00Z"
@@ -44,10 +45,10 @@ def nfl_games(repo):
 
 def event_tickers(root, lo, hi):
     ev = defaultdict(set)
-    for f in sorted(glob.glob(os.path.join(root, "prices_*.jsonl"))):
+    for f in io_jsonl.glob_files(os.path.join(root, "prices_*.jsonl")):
         if not (lo <= f[-16:-6] <= hi):
             continue
-        for line in open(f):
+        for line in io_jsonl.open_jsonl(f):
             m = re.match(r'\{"run_ts": "[^"]+", "series_ticker": "(KX(?:NBA|NFL|NHL)[A-Z]*)", "ticker": "([^"]+)"', line)
             if m:
                 ev[m.group(2).split("-")[1]].add(m.group(2))
