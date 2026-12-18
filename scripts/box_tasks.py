@@ -191,6 +191,11 @@ TASKS: dict[str, str] = {
     "demo_fill_markout_retire": f"{PY} scripts/demo_fill_markout_retire.py retire",
     "demo_fill_markout_retire_readback": f"{PY} scripts/demo_fill_markout_retire.py readback",   # read-only
     "mem_sample_read": f"{PY} scripts/mem_sample_read.py --since '2026-12-01 00:00'",
+    # W163.4: READ-ONLY, run outside 16Z-04Z. Per-hour 00Z-07Z attribution for the last 7 nights + the one-line gate, the deploy-gate (pytest) runs with their
+    # times, and the top processes by RSS with full command lines right now (the sampler keeps names only).
+    "mem_evening_attrib": f"{PY} scripts/mem_sample_read.py --since '2026-12-01 00:00' --evenings 7; {PY} scripts/mem_sample_read.py --since '2026-12-01 00:00' --summary; "
+                          "echo '--- vps_deploy gate runs (the unowned pytest)'; grep -iE 'gate|pytest' logs/vps_deploy.log | tail -40; "
+                          "echo '--- top 12 by RSS now, full command lines'; ps -eo rss,etime,args --sort=-rss | head -13 | cut -c1-260",
     # W155.5 (GG-2060): READ-ONLY. Is #760 / #765 ACTIVE in the running crons and services (commit per run, precomputed file taken, window table written, service start vs deploy)? Streams logs, peak << 60 MB.
     "activation_read": f"{PY} scripts/activation_read.py",
     # W155.5 (GG-2060): stops and disables t4-mlb.service until MLB spring training. Refuses unless RUNTIME_REGISTRY has it `paused` on the box checkout. Runs only on the window's filing, after the registry change is deployed.
