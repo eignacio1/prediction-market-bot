@@ -1,0 +1,2246 @@
+{
+ "floor": "2026-11-06T01:03:00Z",
+ "families": {
+  "KXNBATOTAL": {
+   "source": "kalshi_ev",
+   "rows": 2000,
+   "counts": {
+    "<|no": 1129,
+    "==|yes": 27,
+    ">|yes": 844
+   },
+   "rule": "gte",
+   "equality_rows": 27,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNBATOTAL-26NOV04MIALAC-263",
+      "value": 233.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBATOTAL-26NOV04MIALAC-261",
+      "value": 233.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBATOTAL-26NOV04MIALAC-259",
+      "value": 233.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBATOTAL-26NOV04MIALAC-233",
+      "value": 233.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBATOTAL-26NOV04LALSAC-219",
+      "value": 219.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBATOTAL-26NOV04PORPHX-251",
+      "value": 251.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNBATOTAL-26NOV04MIALAC-231",
+      "value": 233.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBATOTAL-26NOV04MIALAC-229",
+      "value": 233.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBATOTAL-26NOV04MIALAC-227",
+      "value": 233.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBASPREAD": {
+   "source": "kalshi_ev",
+   "rows": 1934,
+   "counts": {
+    "<|no": 1398,
+    "==|yes": 38,
+    ">|yes": 498
+   },
+   "rule": "gte",
+   "equality_rows": 38,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNBASPREAD-26NOV04MIALAC-MIA31",
+      "value": 1.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBASPREAD-26NOV04MIALAC-MIA29",
+      "value": 1.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBASPREAD-26NOV04MIALAC-MIA27",
+      "value": 1.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNBASPREAD-26NOV04LALSAC-LAL9",
+      "value": 13.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBASPREAD-26NOV04LALSAC-LAL8",
+      "value": 13.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBASPREAD-26NOV04LALSAC-LAL12",
+      "value": 13.0,
+      "result": "yes"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBASPREAD-26NOV04LALSAC-LAL13",
+      "value": 13.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBASPREAD-26NOV04UTANOP-NOP7",
+      "value": 7.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBASPREAD-26NOV04CLEOKC-OKC8",
+      "value": 8.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBATEAMTOTAL": {
+   "source": "kalshi_ev",
+   "rows": 1923,
+   "counts": {
+    "<|no": 1056,
+    "==|yes": 41,
+    ">|yes": 826
+   },
+   "rule": "gte",
+   "equality_rows": 41,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNBATEAMTOTAL-26NOV04MIALAC-LAC132",
+      "value": 116.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBATEAMTOTAL-26NOV04MIALAC-LAC130",
+      "value": 116.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBATEAMTOTAL-26NOV04MIALAC-LAC128",
+      "value": 116.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBATEAMTOTAL-26NOV04MIALAC-LAC116",
+      "value": 116.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBATEAMTOTAL-26NOV04MIALAC-MIA117",
+      "value": 117.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBATEAMTOTAL-26NOV04DALSAS-DAL111",
+      "value": 111.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNBATEAMTOTAL-26NOV04MIALAC-LAC114",
+      "value": 116.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBATEAMTOTAL-26NOV04MIALAC-LAC112",
+      "value": 116.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBATEAMTOTAL-26NOV04MIALAC-LAC110",
+      "value": 116.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBAPTS": {
+   "source": "kalshi_ev",
+   "rows": 1896,
+   "counts": {
+    "<|no": 1245,
+    "==|yes": 72,
+    ">|yes": 579
+   },
+   "rule": "gte",
+   "equality_rows": 72,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNBAPTS-26NOV04MIALAC-MIATHARDAWAY10-20",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBAPTS-26NOV04MIALAC-MIATHARDAWAY10-15",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBAPTS-26NOV04MIALAC-MIATHARDAWAY10-10",
+      "value": 0.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNBAPTS-26NOV04MIALAC-LACKWAGLER1-10",
+      "value": 11.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAPTS-26NOV04MIALAC-MIAGANTETOKOUNMPO7-25",
+      "value": 27.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAPTS-26NOV04MIALAC-MIADMITCHELL2-10",
+      "value": 11.0,
+      "result": "yes"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBAPTS-26NOV04MIALAC-MIABADEBAYO13-35",
+      "value": 35.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAPTS-26NOV04MIALAC-MIAKTHOMPSON11-30",
+      "value": 30.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAPTS-26NOV04MIALAC-LACBLOPEZ11-20",
+      "value": 20.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBAREB": {
+   "source": "kalshi_ev",
+   "rows": 1886,
+   "counts": {
+    "<|no": 1011,
+    "==|yes": 199,
+    ">|yes": 676
+   },
+   "rule": "gte",
+   "equality_rows": 199,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNBAREB-26NOV04MIALAC-MIATHARDAWAY10-6",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBAREB-26NOV04MIALAC-MIATHARDAWAY10-4",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBAREB-26NOV04MIALAC-MIATHARDAWAY10-2",
+      "value": 0.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBAREB-26NOV04MIALAC-LACKSANDERS4-2",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAREB-26NOV04MIALAC-LACKWAGLER1-2",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAREB-26NOV04MIALAC-MIABADEBAYO13-10",
+      "value": 10.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNBAREB-26NOV04MIALAC-MIAKTHOMPSON11-4",
+      "value": 5.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAREB-26NOV04MIALAC-MIABADEBAYO13-8",
+      "value": 10.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAREB-26NOV04MIALAC-MIAAWIGGINS22-2",
+      "value": 4.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBAAST": {
+   "source": "kalshi_ev",
+   "rows": 1882,
+   "counts": {
+    "<|no": 1173,
+    "==|yes": 214,
+    ">|yes": 495
+   },
+   "rule": "gte",
+   "equality_rows": 214,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNBAAST-26NOV04MIALAC-MIAKTHOMPSON11-6",
+      "value": 3.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBAAST-26NOV04MIALAC-MIAKTHOMPSON11-4",
+      "value": 3.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBAAST-26NOV04MIALAC-MIABADEBAYO13-8",
+      "value": 4.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNBAAST-26NOV04MIALAC-MIAKTHOMPSON11-2",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAAST-26NOV04MIALAC-MIABPORTIS95-4",
+      "value": 5.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAAST-26NOV04MIALAC-LACMSTRUSSF-4",
+      "value": 5.0,
+      "result": "yes"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBAAST-26NOV04MIALAC-MIABADEBAYO13-4",
+      "value": 4.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAAST-26NOV04MIALAC-MIAGANTETOKOUNMPO7-6",
+      "value": 6.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAAST-26NOV04MIALAC-MIADMITCHELL2-10",
+      "value": 10.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBA3PT": {
+   "source": "kalshi_ev",
+   "rows": 1887,
+   "counts": {
+    "<|no": 1242,
+    "==|yes": 273,
+    ">|yes": 372
+   },
+   "rule": "gte",
+   "equality_rows": 273,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNBA3PT-26NOV04MIALAC-MIAGANTETOKOUNMPO7-4",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBA3PT-26NOV04MIALAC-MIAGANTETOKOUNMPO7-3",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBA3PT-26NOV04MIALAC-MIAGANTETOKOUNMPO7-2",
+      "value": 0.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBA3PT-26NOV04MIALAC-MIABADEBAYO13-1",
+      "value": 1.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA3PT-26NOV04MIALAC-MIAKTHOMPSON11-8",
+      "value": 8.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA3PT-26NOV04MIALAC-LACKWAGLER1-3",
+      "value": 3.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNBA3PT-26NOV04MIALAC-MIAKTHOMPSON11-7",
+      "value": 8.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA3PT-26NOV04MIALAC-LACKWAGLER1-2",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA3PT-26NOV04MIALAC-LACMSTRUSSF-2",
+      "value": 3.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBAPRA": {
+   "source": "kalshi_ev",
+   "rows": 1900,
+   "counts": {
+    "<|no": 1039,
+    "==|yes": 84,
+    ">|yes": 777
+   },
+   "rule": "gte",
+   "equality_rows": 84,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNBAPRA-26NOV04MIALAC-MIAGANTETOKOUNMPO7-55",
+      "value": 47.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBAPRA-26NOV04MIALAC-MIAGANTETOKOUNMPO7-50",
+      "value": 47.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBAPRA-26NOV04MIALAC-MIADMITCHELL2-30",
+      "value": 23.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNBAPRA-26NOV04MIALAC-MIAGANTETOKOUNMPO7-45",
+      "value": 47.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAPRA-26NOV04MIALAC-MIADMITCHELL2-20",
+      "value": 23.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAPRA-26NOV04MIALAC-MIABPORTIS95-15",
+      "value": 19.0,
+      "result": "yes"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBAPRA-26NOV04DALSAS-SASSCASTLE5-30",
+      "value": 30.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAPRA-26NOV04PORPHX-PHXMBRIDGES22-30",
+      "value": 30.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBAPRA-26NOV04PORPHX-PORDAVDIJA8-40",
+      "value": 40.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBAWINMARGIN": {
+   "source": null,
+   "rows": 0,
+   "counts": {},
+   "rule": "no_realised_value",
+   "equality_rows": 0,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {}
+  },
+  "KXNBA1HTOTAL": {
+   "source": "kalshi_ev",
+   "rows": 2000,
+   "counts": {
+    "<|no": 1064,
+    "==|yes": 41,
+    ">|yes": 895
+   },
+   "rule": "gte",
+   "equality_rows": 41,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNBA1HTOTAL-26NOV04MIALAC-132",
+      "value": 119.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBA1HTOTAL-26NOV04MIALAC-130",
+      "value": 119.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBA1HTOTAL-26NOV04MIALAC-128",
+      "value": 119.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNBA1HTOTAL-26NOV04MIALAC-118",
+      "value": 119.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA1HTOTAL-26NOV04MIALAC-116",
+      "value": 119.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA1HTOTAL-26NOV04MIALAC-114",
+      "value": 119.0,
+      "result": "yes"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBA1HTOTAL-26NOV04INDMEM-106",
+      "value": 106.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA1HTOTAL-26NOV04MILBOS-103",
+      "value": 103.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA1HTOTAL-26NOV04PHIDET-98",
+      "value": 98.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBA1HSPREAD": {
+   "source": "kalshi_ev",
+   "rows": 1930,
+   "counts": {
+    "<|no": 1499,
+    "==|yes": 36,
+    ">|yes": 395
+   },
+   "rule": "gte",
+   "equality_rows": 36,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNBA1HSPREAD-26NOV04MIALAC-MIA21",
+      "value": -15.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBA1HSPREAD-26NOV04MIALAC-MIA19",
+      "value": -15.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBA1HSPREAD-26NOV04MIALAC-MIA9",
+      "value": -15.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNBA1HSPREAD-26NOV04MIALAC-LAC2",
+      "value": 15.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA1HSPREAD-26NOV04MIALAC-LAC8",
+      "value": 15.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA1HSPREAD-26NOV04MIALAC-LAC6",
+      "value": 15.0,
+      "result": "yes"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBA1HSPREAD-26NOV04LALSAC-LAL7",
+      "value": 7.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA1HSPREAD-26NOV04DALSAS-SAS17",
+      "value": 17.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA1HSPREAD-26NOV04CLEOKC-OKC16",
+      "value": 16.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFLTOTAL": {
+   "source": "kalshi_ev",
+   "rows": 1122,
+   "counts": {
+    "<|no": 553,
+    "==|yes": 102,
+    ">|yes": 467
+   },
+   "rule": "gte",
+   "equality_rows": 102,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNFLTOTAL-26NOV02CHISEA-68",
+      "value": 51.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLTOTAL-26NOV02CHISEA-65",
+      "value": 51.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLTOTAL-26NOV02CHISEA-62",
+      "value": 51.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNFLTOTAL-26NOV02CHISEA-50",
+      "value": 51.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLTOTAL-26NOV02CHISEA-49",
+      "value": 51.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLTOTAL-26NOV02CHISEA-48",
+      "value": 51.0,
+      "result": "yes"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNFLTOTAL-26NOV02CHISEA-44",
+      "value": 44.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLTOTAL-26NOV02CHISEA-29",
+      "value": 29.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLTOTAL-26NOV01NEMIA-43",
+      "value": 43.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFLSPREAD": {
+   "source": "nflverse",
+   "rows": 1398,
+   "counts": {
+    "<|no": 1033,
+    "==|yes": 43,
+    ">|yes": 322
+   },
+   "rule": "gte",
+   "equality_rows": 43,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNFLSPREAD-26NOV02CHISEA-CHI18",
+      "value": 17.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLSPREAD-26NOV02CHISEA-SEA2",
+      "value": -17.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLSPREAD-26NOV02CHISEA-SEA8",
+      "value": -17.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNFLSPREAD-26NOV02CHISEA-CHI17",
+      "value": 17.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLSPREAD-26NOV01PHIWAS-WAS17",
+      "value": 17.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLSPREAD-26NOV01KCDEN-DEN4",
+      "value": 4.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNFLSPREAD-26NOV02CHISEA-CHI15",
+      "value": 17.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLSPREAD-26NOV02CHISEA-CHI14",
+      "value": 17.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLSPREAD-26NOV02CHISEA-CHI11",
+      "value": 17.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFLTEAMTOTAL": {
+   "source": "nflverse",
+   "rows": 1431,
+   "counts": {
+    "<|no": 730,
+    "==|yes": 20,
+    ">|yes": 681
+   },
+   "rule": "gte",
+   "equality_rows": 20,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNFLTEAMTOTAL-26NOV02CHISEA-SEA43",
+      "value": 17.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLTEAMTOTAL-26NOV02CHISEA-SEA39",
+      "value": 17.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLTEAMTOTAL-26NOV02CHISEA-SEA36",
+      "value": 17.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNFLTEAMTOTAL-26NOV02CHISEA-CHI32",
+      "value": 34.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLTEAMTOTAL-26NOV02CHISEA-CHI29",
+      "value": 34.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLTEAMTOTAL-26NOV02CHISEA-CHI25",
+      "value": 34.0,
+      "result": "yes"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNFLTEAMTOTAL-26NOV01TENCIN-CIN43",
+      "value": 43.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLTEAMTOTAL-26NOV01BALBUF-BUF36",
+      "value": 36.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLTEAMTOTAL-26NOV01TENCIN-TEN36",
+      "value": 36.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFLPASSYDS": {
+   "source": "nflverse",
+   "rows": 235,
+   "counts": {
+    "<|no": 135,
+    ">|yes": 100
+   },
+   "rule": "no_equality_rows",
+   "equality_rows": 0,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNFLPASSYDS-26NOV01NEMIA-NEDMAYE10-350",
+      "value": 199.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLPASSYDS-26NOV01NEMIA-NEDMAYE10-325",
+      "value": 199.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLPASSYDS-26NOV01NEMIA-NEDMAYE10-300",
+      "value": 199.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNFLPASSYDS-26NOV01NEMIA-NEDMAYE10-175",
+      "value": 199.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLPASSYDS-26NOV01NEMIA-NEDMAYE10-150",
+      "value": 199.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLPASSYDS-26NOV01KCDEN-KCPMAHOMES15-300",
+      "value": 321.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFLRECYDS": {
+   "source": "nflverse",
+   "rows": 323,
+   "counts": {
+    "<|no": 215,
+    "==|yes": 6,
+    ">|yes": 102
+   },
+   "rule": "gte",
+   "equality_rows": 6,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNFLRECYDS-26NOV01KCDEN-KCCALLEN13-40",
+      "value": 20.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLRECYDS-26NOV01KCDEN-KCCALLEN13-30",
+      "value": 20.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLRECYDS-26NOV01KCDEN-KCCALLEN13-25",
+      "value": 20.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNFLRECYDS-26NOV01KCDEN-KCCALLEN13-5",
+      "value": 20.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLRECYDS-26NOV01KCDEN-KCCALLEN13-15",
+      "value": 20.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLRECYDS-26NOV01KCDEN-KCCALLEN13-10",
+      "value": 20.0,
+      "result": "yes"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNFLRECYDS-26NOV01KCDEN-KCCALLEN13-20",
+      "value": 20.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLRECYDS-26NOV01KCDEN-KCNGRAY83-15",
+      "value": 15.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLRECYDS-26NOV01KCDEN-KCKWALKER9-15",
+      "value": 15.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFLRSHYDS": {
+   "source": "nflverse",
+   "rows": 512,
+   "counts": {
+    "<|no": 343,
+    "==|yes": 7,
+    ">|yes": 162
+   },
+   "rule": "gte",
+   "equality_rows": 7,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNFLRSHYDS-26NOV01KCDEN-KCEJOHNSON10-40",
+      "value": 15.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLRSHYDS-26NOV01KCDEN-KCEJOHNSON10-30",
+      "value": 15.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLRSHYDS-26NOV01KCDEN-KCEJOHNSON10-25",
+      "value": 15.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNFLRSHYDS-26NOV01KCDEN-KCEJOHNSON10-5",
+      "value": 15.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLRSHYDS-26NOV01KCDEN-KCEJOHNSON10-10",
+      "value": 15.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLRSHYDS-26NOV01KCDEN-KCKWALKER9-60",
+      "value": 69.0,
+      "result": "yes"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNFLRSHYDS-26NOV01KCDEN-KCEJOHNSON10-15",
+      "value": 15.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLRSHYDS-26NOV01NEMIA-NEDMAYE10-5",
+      "value": 5.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLRSHYDS-26OCT25LARLV-LVAJEANTY2-15",
+      "value": 15.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFL1HTOTAL": {
+   "source": "kalshi_ev",
+   "rows": 763,
+   "counts": {
+    "<|no": 397,
+    "==|yes": 9,
+    ">|yes": 357
+   },
+   "rule": "gte",
+   "equality_rows": 9,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNFL1HTOTAL-26NOV02CHISEA-43",
+      "value": 22.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFL1HTOTAL-26NOV02CHISEA-39",
+      "value": 22.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFL1HTOTAL-26NOV02CHISEA-36",
+      "value": 22.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNFL1HTOTAL-26NOV02CHISEA-22",
+      "value": 22.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFL1HTOTAL-26OCT25TBCAR-39",
+      "value": 39.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFL1HTOTAL-26OCT25PITNO-23",
+      "value": 23.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNFL1HTOTAL-26NOV02CHISEA-8",
+      "value": 22.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFL1HTOTAL-26NOV02CHISEA-4",
+      "value": 22.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFL1HTOTAL-26NOV02CHISEA-21",
+      "value": 22.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFLWINMARGIN": {
+   "source": null,
+   "rows": 0,
+   "counts": {},
+   "rule": "no_realised_value",
+   "equality_rows": 0,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {}
+  },
+  "KXNHLTOTAL": {
+   "source": "kalshi_ev",
+   "rows": 315,
+   "counts": {
+    "<|no": 175,
+    "==|yes": 34,
+    ">|yes": 106
+   },
+   "rule": "gte",
+   "equality_rows": 34,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNHLTOTAL-26OCT14DALCOL-9",
+      "value": 5.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNHLTOTAL-26OCT14DALCOL-8",
+      "value": 5.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNHLTOTAL-26OCT14DALCOL-10",
+      "value": 5.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNHLTOTAL-26OCT14DALCOL-5",
+      "value": 5.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLTOTAL-26OCT14MTLWSH-9",
+      "value": 9.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLTOTAL-26OCT13BOSSJ-9",
+      "value": 9.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNHLTOTAL-26OCT14DALCOL-4",
+      "value": 5.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLTOTAL-26OCT14DALCOL-3",
+      "value": 5.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLTOTAL-26OCT14DALCOL-2",
+      "value": 5.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNHLSPREAD": {
+   "source": "join",
+   "rows": 1129,
+   "counts": {
+    "<|no": 995,
+    "==|yes": 75,
+    ">|yes": 59
+   },
+   "rule": "gte",
+   "equality_rows": 75,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNHLSPREAD-26NOV04CGYSEA-CGY5",
+      "value": -1.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNHLSPREAD-26NOV04CGYSEA-CGY4",
+      "value": -1.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNHLSPREAD-26NOV04CGYSEA-SEA4",
+      "value": 1.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNHLSPREAD-26NOV04CHIFLA-FLA2",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLSPREAD-26NOV03CARNSH-NSH3",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLSPREAD-26NOV03STLNYR-NYR2",
+      "value": 2.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNHLSPREAD-26NOV03CARNSH-NSH2",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLSPREAD-26NOV02COLCHI-COL2",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLSPREAD-26NOV01EDMNYR-EDM2",
+      "value": 3.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNHLTEAMTOTAL": {
+   "source": "kalshi_ev",
+   "rows": 1790,
+   "counts": {
+    "<|no": 1005,
+    "==|yes": 675,
+    ">|yes": 110
+   },
+   "rule": "gte",
+   "equality_rows": 675,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNHLTEAMTOTAL-26NOV04SJLA-SJ6",
+      "value": 2.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNHLTEAMTOTAL-26NOV04SJLA-SJ5",
+      "value": 2.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNHLTEAMTOTAL-26NOV04SJLA-SJ4",
+      "value": 2.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNHLTEAMTOTAL-26NOV04CGYSEA-SEA2",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLTEAMTOTAL-26NOV04SJLA-SJ2",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLTEAMTOTAL-26NOV04SJLA-LA6",
+      "value": 6.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNHLTEAMTOTAL-26NOV04SJLA-LA2",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLTEAMTOTAL-26NOV03WPGMTL-WPG4",
+      "value": 5.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLTEAMTOTAL-26NOV03WPGMTL-WPG3",
+      "value": 4.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNHLGOAL": {
+   "source": "kalshi_ev",
+   "rows": 1934,
+   "counts": {
+    "<|no": 1737,
+    "==|yes": 170,
+    ">|yes": 27
+   },
+   "rule": "gte",
+   "equality_rows": 170,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNHLGOAL-26NOV04SJLA-SJZOSTAPCHUK63-1",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNHLGOAL-26NOV04SJLA-SJWSMITH2-2",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNHLGOAL-26NOV04SJLA-SJWSMITH2-1",
+      "value": 0.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNHLGOAL-26NOV04SJLA-LAQBYFIELD55-2",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLGOAL-26NOV04SJLA-SJMCELEBRINI71-1",
+      "value": 1.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLGOAL-26NOV04SJLA-SJISTENBERG41-1",
+      "value": 1.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNHLGOAL-26NOV04SJLA-LAQBYFIELD55-1",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLGOAL-26NOV04SJLA-LAAKEMPE9-2",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHLGOAL-26NOV04SJLA-LAAKEMPE9-1",
+      "value": 3.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNHL1PTOTAL": {
+   "source": "kalshi_ev",
+   "rows": 926,
+   "counts": {
+    "<|no": 589,
+    "==|yes": 259,
+    ">|yes": 78
+   },
+   "rule": "gte",
+   "equality_rows": 259,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNHL1PTOTAL-26NOV04SJLA-5",
+      "value": 3.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNHL1PTOTAL-26NOV04SJLA-4",
+      "value": 3.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNHL1PTOTAL-26NOV04CGYSEA-5",
+      "value": 1.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNHL1PTOTAL-26NOV04SJLA-3",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHL1PTOTAL-26NOV04SJLA-1",
+      "value": 1.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHL1PTOTAL-26NOV04CHIFLA-2",
+      "value": 2.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNHL1PTOTAL-26NOV04SJLA-2",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHL1PTOTAL-26NOV04CGYSEA-1",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHL1PTOTAL-26NOV03ANAVAN-1",
+      "value": 2.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXMLBTOTAL": {
+   "source": "kalshi_ev",
+   "rows": 182,
+   "counts": {
+    "<|no": 84,
+    "==|yes": 68,
+    ">|yes": 30
+   },
+   "rule": "gte",
+   "equality_rows": 68,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXMLBTOTAL-26OCT282000MILTB-11",
+      "value": 5.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXMLBTOTAL-26OCT282000MILTB-9",
+      "value": 5.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXMLBTOTAL-26OCT282000MILTB-8",
+      "value": 5.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXMLBTOTAL-26OCT282000MILTB-5",
+      "value": 5.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXMLBTOTAL-26OCT282000MILTB-4",
+      "value": 4.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXMLBTOTAL-26OCT282000MILTB-3",
+      "value": 3.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXMLBTOTAL-26OCT272000MILTB-6",
+      "value": 7.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXMLBTOTAL-26OCT262000MILTB-9",
+      "value": 10.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXMLBTOTAL-26OCT262000MILTB-8",
+      "value": 9.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXMLBHIT": {
+   "source": "kalshi_ev",
+   "rows": 872,
+   "counts": {
+    "<|no": 643,
+    "==|yes": 159,
+    ">|yes": 70
+   },
+   "rule": "gte",
+   "equality_rows": 159,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXMLBHIT-26OCT282000MILTB-MILSFRELICK10-3",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXMLBHIT-26OCT282000MILTB-MILSFRELICK10-2",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXMLBHIT-26OCT282000MILTB-TBRVILADE26-3",
+      "value": 0.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXMLBHIT-26OCT282000MILTB-TBLHICKS34-1",
+      "value": 1.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXMLBHIT-26OCT282000MILTB-TBCSIMPSON14-2",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXMLBHIT-26OCT282000MILTB-MILDHAMILTON6-1",
+      "value": 1.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXMLBHIT-26OCT282000MILTB-TBCSIMPSON14-1",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXMLBHIT-26OCT282000MILTB-MILCPRATT87-1",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXMLBHIT-26OCT282000MILTB-MILBTURANG2-1",
+      "value": 2.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFLPASSTDS": {
+   "source": "nflverse",
+   "rows": 103,
+   "counts": {
+    "<|no": 63,
+    "==|yes": 20,
+    ">|yes": 20
+   },
+   "rule": "gte",
+   "equality_rows": 20,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNFLPASSTDS-26NOV01NEMIA-NEDMAYE10-5",
+      "value": 2.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLPASSTDS-26NOV01NEMIA-NEDMAYE10-4",
+      "value": 2.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLPASSTDS-26NOV01NEMIA-NEDMAYE10-3",
+      "value": 2.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNFLPASSTDS-26NOV01NEMIA-NEDMAYE10-2",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLPASSTDS-26NOV01KCDEN-KCPMAHOMES15-3",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLPASSTDS-26NOV01LVNYJ-LVKCOUSINS8-3",
+      "value": 3.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNFLPASSTDS-26NOV01NEMIA-NEDMAYE10-1",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLPASSTDS-26NOV01KCDEN-KCPMAHOMES15-2",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLPASSTDS-26NOV01KCDEN-KCPMAHOMES15-1",
+      "value": 3.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFLREC": {
+   "source": "nflverse",
+   "rows": 1070,
+   "counts": {
+    "<|no": 697,
+    "==|yes": 123,
+    ">|yes": 250
+   },
+   "rule": "gte",
+   "equality_rows": 123,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNFLREC-26NOV01KCDEN-KCCALLEN13-4",
+      "value": 2.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLREC-26NOV01KCDEN-KCCALLEN13-3",
+      "value": 2.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLREC-26NOV01KCDEN-KCTKELCE87-10",
+      "value": 5.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNFLREC-26NOV01KCDEN-KCCALLEN13-2",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLREC-26NOV01KCDEN-KCTKELCE87-5",
+      "value": 5.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLREC-26NOV01KCDEN-KCRRICE4-7",
+      "value": 7.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNFLREC-26NOV01KCDEN-KCKWALKER9-3",
+      "value": 4.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLREC-26NOV01KCDEN-KCTKELCE87-4",
+      "value": 5.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLREC-26NOV01NEMIA-NERSTEVENSON38-2",
+      "value": 3.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFL1HSPREAD": {
+   "source": "kalshi_ev",
+   "rows": 446,
+   "counts": {
+    "<|no": 192,
+    "==|yes": 31,
+    ">|yes": 223
+   },
+   "rule": "gte",
+   "equality_rows": 31,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNFL1HSPREAD-26NOV02CHISEA-CHI15",
+      "value": 4.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFL1HSPREAD-26NOV02CHISEA-CHI14",
+      "value": 4.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFL1HSPREAD-26NOV02CHISEA-CHI11",
+      "value": 4.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNFL1HSPREAD-26NOV02CHISEA-CHI4",
+      "value": 4.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFL1HSPREAD-26NOV01PHIWAS-WAS3",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFL1HSPREAD-26NOV01KCDEN-KC4",
+      "value": 4.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNFL1HSPREAD-26NOV02CHISEA-CHI3",
+      "value": 4.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFL1HSPREAD-26NOV01KCDEN-KC3",
+      "value": 4.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFL1HSPREAD-26NOV01NEMIA-MIA8",
+      "value": 10.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFLPASSCOMP": {
+   "source": "nflverse",
+   "rows": 73,
+   "counts": {
+    "<|no": 36,
+    "==|yes": 1,
+    ">|yes": 36
+   },
+   "rule": "gte",
+   "equality_rows": 1,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNFLPASSCOMP-26NOV01NEMIA-NEDMAYE10-26",
+      "value": 16.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLPASSCOMP-26NOV01NEMIA-NEDMAYE10-21",
+      "value": 16.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLPASSCOMP-26NOV01LVNYJ-LVKCOUSINS8-26",
+      "value": 19.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNFLPASSCOMP-26NOV01NEMIA-NEDMAYE10-16",
+      "value": 16.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNFLPASSCOMP-26NOV01KCDEN-KCPMAHOMES15-26",
+      "value": 30.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLPASSCOMP-26NOV01KCDEN-KCPMAHOMES15-21",
+      "value": 30.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLPASSCOMP-26NOV01KCDEN-KCPMAHOMES15-16",
+      "value": 30.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNFLPASSATT": {
+   "source": "nflverse",
+   "rows": 72,
+   "counts": {
+    "<|no": 36,
+    "==|yes": 1,
+    ">|yes": 35
+   },
+   "rule": "gte",
+   "equality_rows": 1,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNFLPASSATT-26NOV01NEMIA-NEDMAYE10-35",
+      "value": 20.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLPASSATT-26NOV01NEMIA-NEDMAYE10-30",
+      "value": 20.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNFLPASSATT-26NOV01NEMIA-NEDMAYE10-25",
+      "value": 20.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNFLPASSATT-26NOV01KCDEN-KCPMAHOMES15-39",
+      "value": 41.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLPASSATT-26NOV01KCDEN-KCPMAHOMES15-34",
+      "value": 41.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNFLPASSATT-26NOV01KCDEN-KCPMAHOMES15-29",
+      "value": 41.0,
+      "result": "yes"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNFLPASSATT-26OCT29CARGB-GBJLOVE10-41",
+      "value": 41.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNHL1PSPREAD": {
+   "source": "kalshi_ev",
+   "rows": 435,
+   "counts": {
+    "<|no": 385,
+    "==|yes": 42,
+    ">|yes": 8
+   },
+   "rule": "gte",
+   "equality_rows": 42,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNHL1PSPREAD-26NOV04SJLA-SJ2",
+      "value": -3.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNHL1PSPREAD-26NOV04CGYSEA-SEA2",
+      "value": -1.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNHL1PSPREAD-26NOV04CGYSEA-CGY2",
+      "value": 1.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNHL1PSPREAD-26NOV04SJLA-LA3",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHL1PSPREAD-26NOV04CHIFLA-FLA2",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHL1PSPREAD-26NOV03WPGMTL-MTL2",
+      "value": 2.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNHL1PSPREAD-26NOV04SJLA-LA2",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHL1PSPREAD-26NOV01OTTANA-OTT2",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNHL1PSPREAD-26OCT27FLAWPG-FLA2",
+      "value": 3.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBA1QTOTAL": {
+   "source": "kalshi_ev",
+   "rows": 1560,
+   "counts": {
+    "<|no": 886,
+    "==|yes": 59,
+    ">|yes": 615
+   },
+   "rule": "gte",
+   "equality_rows": 59,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNBA1QTOTAL-26NOV04MIALAC-70",
+      "value": 57.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBA1QTOTAL-26NOV04MIALAC-68",
+      "value": 57.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBA1QTOTAL-26NOV04MIALAC-66",
+      "value": 57.0,
+      "result": "no"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNBA1QTOTAL-26NOV04MIALAC-56",
+      "value": 57.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA1QTOTAL-26NOV04MIALAC-54",
+      "value": 57.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA1QTOTAL-26NOV04MIALAC-52",
+      "value": 57.0,
+      "result": "yes"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBA1QTOTAL-26NOV04LALSAC-56",
+      "value": 56.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA1QTOTAL-26NOV04DALSAS-58",
+      "value": 58.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBA1QTOTAL-26NOV04UTANOP-48",
+      "value": 48.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBASTL": {
+   "source": "kalshi_ev",
+   "rows": 2278,
+   "counts": {
+    "<|no": 1412,
+    "==|yes": 513,
+    ">|yes": 353
+   },
+   "rule": "gte",
+   "equality_rows": 513,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    "<": [
+     {
+      "ticker": "KXNBASTL-26NOV04MIALAC-LACKWAGLER1-2",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBASTL-26NOV04MIALAC-LACKWAGLER1-1",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBASTL-26NOV04MIALAC-LACKSANDERS4-2",
+      "value": 0.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBASTL-26NOV04MIALAC-MIAAWIGGINS22-1",
+      "value": 1.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBASTL-26NOV04MIALAC-MIABPORTIS95-1",
+      "value": 1.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBASTL-26NOV04MIALAC-MIAPLARSSON9-1",
+      "value": 1.0,
+      "result": "yes"
+     }
+    ],
+    ">": [
+     {
+      "ticker": "KXNBASTL-26NOV04MIALAC-MIADMITCHELL2-3",
+      "value": 4.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBASTL-26NOV04MIALAC-MIAGANTETOKOUNMPO7-1",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBASTL-26NOV04MIALAC-LACKDUNN8-1",
+      "value": 2.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBABLK": {
+   "source": "kalshi_ev",
+   "rows": 1285,
+   "counts": {
+    "<|no": 851,
+    "==|yes": 245,
+    ">|yes": 189
+   },
+   "rule": "gte",
+   "equality_rows": 245,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    ">": [
+     {
+      "ticker": "KXNBABLK-26NOV04MIALAC-MIAGANTETOKOUNMPO7-2",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBABLK-26NOV04MIALAC-LACDJONES5-2",
+      "value": 3.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBABLK-26NOV04MIALAC-LACBLOPEZ11-1",
+      "value": 2.0,
+      "result": "yes"
+     }
+    ],
+    "<": [
+     {
+      "ticker": "KXNBABLK-26NOV04MIALAC-MIABADEBAYO13-2",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBABLK-26NOV04MIALAC-MIABADEBAYO13-1",
+      "value": 0.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBABLK-26NOV04MIALAC-MIAAWIGGINS22-2",
+      "value": 1.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBABLK-26NOV04MIALAC-MIAAWIGGINS22-1",
+      "value": 1.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBABLK-26NOV04MIALAC-LACKDUNN8-1",
+      "value": 1.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBABLK-26NOV04MIALAC-LACBLOPEZ11-2",
+      "value": 2.0,
+      "result": "yes"
+     }
+    ]
+   }
+  },
+  "KXNBASTOCK": {
+   "source": "kalshi_ev",
+   "rows": 1024,
+   "counts": {
+    "<|no": 661,
+    "==|yes": 176,
+    ">|yes": 187
+   },
+   "rule": "gte",
+   "equality_rows": 176,
+   "contradicting": [],
+   "n_contradicting": 0,
+   "examples": {
+    ">": [
+     {
+      "ticker": "KXNBASTOCK-26NOV04MIALAC-MIAGANTETOKOUNMPO7-3",
+      "value": 5.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBASTOCK-26NOV04MIALAC-MIADMITCHELL2-3",
+      "value": 5.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBASTOCK-26NOV04MIALAC-LACDJONES5-3",
+      "value": 4.0,
+      "result": "yes"
+     }
+    ],
+    "<": [
+     {
+      "ticker": "KXNBASTOCK-26NOV04MIALAC-MIAKTHOMPSON11-3",
+      "value": 1.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBASTOCK-26NOV04MIALAC-MIAKTHOMPSON11-2",
+      "value": 1.0,
+      "result": "no"
+     },
+     {
+      "ticker": "KXNBASTOCK-26NOV04MIALAC-MIABADEBAYO13-4",
+      "value": 1.0,
+      "result": "no"
+     }
+    ],
+    "==": [
+     {
+      "ticker": "KXNBASTOCK-26NOV04MIALAC-MIAAWIGGINS22-2",
+      "value": 2.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBASTOCK-26NOV04MIALAC-LACDJONES5-4",
+      "value": 4.0,
+      "result": "yes"
+     },
+     {
+      "ticker": "KXNBASTOCK-26NOV04MIALAC-LACKDUNN8-3",
+      "value": 3.0,
+      "result": "yes"
+     }
+    ]
+   }
+  }
+ },
+ "winmargin_buckets": {
+  "nfl_plus|x<lo|no": 91,
+  "nfl_plus|x>lo|yes": 14,
+  "nfl_range|inside|yes": 23,
+  "nfl_range|outside|no": 173,
+  "nfl_range|x==hi|yes": 8,
+  "nfl_range|x==lo|yes": 6,
+  "plus|x<lo|no": 108,
+  "plus|x==lo|yes": 3,
+  "plus|x>lo|yes": 9,
+  "range|inside|yes": 31,
+  "range|outside|no": 312,
+  "range|x==hi|yes": 9,
+  "range|x==lo|yes": 8
+ }
+}
