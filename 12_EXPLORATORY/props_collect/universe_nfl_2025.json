@@ -1,0 +1,1906 @@
+[
+{
+"sport": "nfl",
+"suffix": "25SEP04DALPHI",
+"tip": "2025-09-05T00:20:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP05KCLAC",
+"tip": "2025-09-06T00:00:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07TBATL",
+"tip": "2025-09-07T17:00:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07CINCLE",
+"tip": "2025-09-07T17:00:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07MIAIND",
+"tip": "2025-09-07T17:00:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07CARJAC",
+"tip": "2025-09-07T17:00:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07LVNE",
+"tip": "2025-09-07T17:00:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07ARINO",
+"tip": "2025-09-07T17:00:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07PITNYJ",
+"tip": "2025-09-07T17:00:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07NYGWAS",
+"tip": "2025-09-07T17:00:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07TENDEN",
+"tip": "2025-09-07T20:05:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07SFSEA",
+"tip": "2025-09-07T20:05:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07DETGB",
+"tip": "2025-09-07T20:25:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07HOULAR",
+"tip": "2025-09-07T20:25:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP07BALBUF",
+"tip": "2025-09-08T00:20:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP08MINCHI",
+"tip": "2025-09-09T00:15:00Z",
+"season": "2025",
+"week": 1
+},
+{
+"sport": "nfl",
+"suffix": "25SEP11WASGB",
+"tip": "2025-09-12T00:15:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14CLEBAL",
+"tip": "2025-09-14T17:00:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14JACCIN",
+"tip": "2025-09-14T17:00:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14NYGDAL",
+"tip": "2025-09-14T17:00:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14CHIDET",
+"tip": "2025-09-14T17:00:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14NEMIA",
+"tip": "2025-09-14T17:00:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14SFNO",
+"tip": "2025-09-14T17:00:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14BUFNYJ",
+"tip": "2025-09-14T17:00:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14SEAPIT",
+"tip": "2025-09-14T17:00:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14LARTEN",
+"tip": "2025-09-14T17:00:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14CARARI",
+"tip": "2025-09-14T20:05:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14DENIND",
+"tip": "2025-09-14T20:05:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14PHIKC",
+"tip": "2025-09-14T20:25:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP14ATLMIN",
+"tip": "2025-09-15T00:20:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP15TBHOU",
+"tip": "2025-09-15T23:00:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP15LACLV",
+"tip": "2025-09-16T02:00:00Z",
+"season": "2025",
+"week": 2
+},
+{
+"sport": "nfl",
+"suffix": "25SEP18MIABUF",
+"tip": "2025-09-19T00:15:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21ATLCAR",
+"tip": "2025-09-21T17:00:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21GBCLE",
+"tip": "2025-09-21T17:00:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21HOUJAC",
+"tip": "2025-09-21T17:00:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21CINMIN",
+"tip": "2025-09-21T17:00:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21PITNE",
+"tip": "2025-09-21T17:00:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21LARPHI",
+"tip": "2025-09-21T17:00:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21NYJTB",
+"tip": "2025-09-21T17:00:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21INDTEN",
+"tip": "2025-09-21T17:00:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21LVWAS",
+"tip": "2025-09-21T17:00:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21DENLAC",
+"tip": "2025-09-21T20:05:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21NOSEA",
+"tip": "2025-09-21T20:05:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21DALCHI",
+"tip": "2025-09-21T20:25:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21ARISF",
+"tip": "2025-09-21T20:25:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP21KCNYG",
+"tip": "2025-09-22T00:20:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP22DETBAL",
+"tip": "2025-09-23T00:15:00Z",
+"season": "2025",
+"week": 3
+},
+{
+"sport": "nfl",
+"suffix": "25SEP25SEAARI",
+"tip": "2025-09-26T00:15:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28MINPIT",
+"tip": "2025-09-28T13:30:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28WASATL",
+"tip": "2025-09-28T17:00:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28NOBUF",
+"tip": "2025-09-28T17:00:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28CLEDET",
+"tip": "2025-09-28T17:00:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28TENHOU",
+"tip": "2025-09-28T17:00:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28CARNE",
+"tip": "2025-09-28T17:00:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28LACNYG",
+"tip": "2025-09-28T17:00:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28PHITB",
+"tip": "2025-09-28T17:00:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28INDLAR",
+"tip": "2025-09-28T20:05:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28JACSF",
+"tip": "2025-09-28T20:05:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28BALKC",
+"tip": "2025-09-28T20:25:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28CHILV",
+"tip": "2025-09-28T20:25:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP28GBDAL",
+"tip": "2025-09-29T00:20:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP29NYJMIA",
+"tip": "2025-09-29T23:15:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25SEP29CINDEN",
+"tip": "2025-09-30T00:15:00Z",
+"season": "2025",
+"week": 4
+},
+{
+"sport": "nfl",
+"suffix": "25OCT02SFLAR",
+"tip": "2025-10-03T00:15:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT05MINCLE",
+"tip": "2025-10-05T13:30:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT05HOUBAL",
+"tip": "2025-10-05T17:00:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT05MIACAR",
+"tip": "2025-10-05T17:00:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT05LVIND",
+"tip": "2025-10-05T17:00:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT05NYGNO",
+"tip": "2025-10-05T17:00:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT05DALNYJ",
+"tip": "2025-10-05T17:00:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT05DENPHI",
+"tip": "2025-10-05T17:00:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT05TENARI",
+"tip": "2025-10-05T20:05:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT05TBSEA",
+"tip": "2025-10-05T20:05:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT05DETCIN",
+"tip": "2025-10-05T20:25:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT05WASLAC",
+"tip": "2025-10-05T20:25:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT05NEBUF",
+"tip": "2025-10-06T00:20:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT06KCJAC",
+"tip": "2025-10-07T00:15:00Z",
+"season": "2025",
+"week": 5
+},
+{
+"sport": "nfl",
+"suffix": "25OCT09PHINYG",
+"tip": "2025-10-10T00:15:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT12DENNYJ",
+"tip": "2025-10-12T13:30:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT12LARBAL",
+"tip": "2025-10-12T17:00:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT12DALCAR",
+"tip": "2025-10-12T17:00:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT12ARIIND",
+"tip": "2025-10-12T17:00:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT12SEAJAC",
+"tip": "2025-10-12T17:00:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT12LACMIA",
+"tip": "2025-10-12T17:00:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT12NENO",
+"tip": "2025-10-12T17:00:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT12CLEPIT",
+"tip": "2025-10-12T17:00:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT12TENLV",
+"tip": "2025-10-12T20:05:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT12CINGB",
+"tip": "2025-10-12T20:25:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT12SFTB",
+"tip": "2025-10-12T20:25:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT12DETKC",
+"tip": "2025-10-13T00:20:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT13BUFATL",
+"tip": "2025-10-13T23:15:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT13CHIWAS",
+"tip": "2025-10-14T00:15:00Z",
+"season": "2025",
+"week": 6
+},
+{
+"sport": "nfl",
+"suffix": "25OCT16PITCIN",
+"tip": "2025-10-17T00:15:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT19LARJAC",
+"tip": "2025-10-19T13:30:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT19NOCHI",
+"tip": "2025-10-19T17:00:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT19MIACLE",
+"tip": "2025-10-19T17:00:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT19LVKC",
+"tip": "2025-10-19T17:00:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT19PHIMIN",
+"tip": "2025-10-19T17:00:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT19CARNYJ",
+"tip": "2025-10-19T17:00:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT19NETEN",
+"tip": "2025-10-19T17:00:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT19NYGDEN",
+"tip": "2025-10-19T20:05:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT19INDLAC",
+"tip": "2025-10-19T20:05:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT19GBARI",
+"tip": "2025-10-19T20:25:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT19WASDAL",
+"tip": "2025-10-19T20:25:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT19ATLSF",
+"tip": "2025-10-20T00:20:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT20TBDET",
+"tip": "2025-10-20T23:00:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT20HOUSEA",
+"tip": "2025-10-21T02:00:00Z",
+"season": "2025",
+"week": 7
+},
+{
+"sport": "nfl",
+"suffix": "25OCT23MINLAC",
+"tip": "2025-10-24T00:15:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT26MIAATL",
+"tip": "2025-10-26T17:00:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT26CHIBAL",
+"tip": "2025-10-26T17:00:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT26BUFCAR",
+"tip": "2025-10-26T17:00:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT26NYJCIN",
+"tip": "2025-10-26T17:00:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT26SFHOU",
+"tip": "2025-10-26T17:00:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT26CLENE",
+"tip": "2025-10-26T17:00:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT26NYGPHI",
+"tip": "2025-10-26T17:00:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT26TBNO",
+"tip": "2025-10-26T20:05:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT26DALDEN",
+"tip": "2025-10-26T20:25:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT26TENIND",
+"tip": "2025-10-26T20:25:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT26GBPIT",
+"tip": "2025-10-27T00:20:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT27WASKC",
+"tip": "2025-10-28T00:15:00Z",
+"season": "2025",
+"week": 8
+},
+{
+"sport": "nfl",
+"suffix": "25OCT30BALMIA",
+"tip": "2025-10-31T00:15:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV02CHICIN",
+"tip": "2025-11-02T18:00:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV02MINDET",
+"tip": "2025-11-02T18:00:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV02CARGB",
+"tip": "2025-11-02T18:00:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV02DENHOU",
+"tip": "2025-11-02T18:00:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV02ATLNE",
+"tip": "2025-11-02T18:00:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV02SFNYG",
+"tip": "2025-11-02T18:00:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV02INDPIT",
+"tip": "2025-11-02T18:00:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV02LACTEN",
+"tip": "2025-11-02T18:00:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV02NOLAR",
+"tip": "2025-11-02T21:05:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV02JACLV",
+"tip": "2025-11-02T21:05:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV02KCBUF",
+"tip": "2025-11-02T21:25:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV02SEAWAS",
+"tip": "2025-11-03T01:20:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV03ARIDAL",
+"tip": "2025-11-04T01:15:00Z",
+"season": "2025",
+"week": 9
+},
+{
+"sport": "nfl",
+"suffix": "25NOV06LVDEN",
+"tip": "2025-11-07T01:15:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV09ATLIND",
+"tip": "2025-11-09T14:30:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV09NOCAR",
+"tip": "2025-11-09T18:00:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV09NYGCHI",
+"tip": "2025-11-09T18:00:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV09JACHOU",
+"tip": "2025-11-09T18:00:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV09BUFMIA",
+"tip": "2025-11-09T18:00:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV09BALMIN",
+"tip": "2025-11-09T18:00:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV09CLENYJ",
+"tip": "2025-11-09T18:00:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV09NETB",
+"tip": "2025-11-09T18:00:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV09ARISEA",
+"tip": "2025-11-09T21:05:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV09LARSF",
+"tip": "2025-11-09T21:25:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV09DETWAS",
+"tip": "2025-11-09T21:25:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV09PITLAC",
+"tip": "2025-11-10T01:20:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV10PHIGB",
+"tip": "2025-11-11T01:15:00Z",
+"season": "2025",
+"week": 10
+},
+{
+"sport": "nfl",
+"suffix": "25NOV13NYJNE",
+"tip": "2025-11-14T01:15:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16WASMIA",
+"tip": "2025-11-16T14:30:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16CARATL",
+"tip": "2025-11-16T18:00:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16TBBUF",
+"tip": "2025-11-16T18:00:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16LACJAC",
+"tip": "2025-11-16T18:00:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16CHIMIN",
+"tip": "2025-11-16T18:00:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16GBNYG",
+"tip": "2025-11-16T18:00:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16CINPIT",
+"tip": "2025-11-16T18:00:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16HOUTEN",
+"tip": "2025-11-16T18:00:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16SFARI",
+"tip": "2025-11-16T21:05:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16SEALAR",
+"tip": "2025-11-16T21:05:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16BALCLE",
+"tip": "2025-11-16T21:25:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16KCDEN",
+"tip": "2025-11-16T21:25:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV16DETPHI",
+"tip": "2025-11-17T01:20:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV17DALLV",
+"tip": "2025-11-18T01:15:00Z",
+"season": "2025",
+"week": 11
+},
+{
+"sport": "nfl",
+"suffix": "25NOV20BUFHOU",
+"tip": "2025-11-21T01:15:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV23NYJBAL",
+"tip": "2025-11-23T18:00:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV23PITCHI",
+"tip": "2025-11-23T18:00:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV23NECIN",
+"tip": "2025-11-23T18:00:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV23NYGDET",
+"tip": "2025-11-23T18:00:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV23MINGB",
+"tip": "2025-11-23T18:00:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV23INDKC",
+"tip": "2025-11-23T18:00:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV23SEATEN",
+"tip": "2025-11-23T18:00:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV23JACARI",
+"tip": "2025-11-23T21:05:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV23CLELV",
+"tip": "2025-11-23T21:05:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV23PHIDAL",
+"tip": "2025-11-23T21:25:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV23ATLNO",
+"tip": "2025-11-23T21:25:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV23TBLAR",
+"tip": "2025-11-24T01:20:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV24CARSF",
+"tip": "2025-11-25T01:15:00Z",
+"season": "2025",
+"week": 12
+},
+{
+"sport": "nfl",
+"suffix": "25NOV27GBDET",
+"tip": "2025-11-27T18:00:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV27KCDAL",
+"tip": "2025-11-27T21:30:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV27CINBAL",
+"tip": "2025-11-28T01:20:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV28CHIPHI",
+"tip": "2025-11-28T20:00:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV30LARCAR",
+"tip": "2025-11-30T18:00:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV30SFCLE",
+"tip": "2025-11-30T18:00:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV30HOUIND",
+"tip": "2025-11-30T18:00:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV30NOMIA",
+"tip": "2025-11-30T18:00:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV30ATLNYJ",
+"tip": "2025-11-30T18:00:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV30ARITB",
+"tip": "2025-11-30T18:00:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV30JACTEN",
+"tip": "2025-11-30T18:00:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV30MINSEA",
+"tip": "2025-11-30T21:05:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV30LVLAC",
+"tip": "2025-11-30T21:25:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV30BUFPIT",
+"tip": "2025-11-30T21:25:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25NOV30DENWAS",
+"tip": "2025-12-01T01:20:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25DEC01NYGNE",
+"tip": "2025-12-02T01:15:00Z",
+"season": "2025",
+"week": 13
+},
+{
+"sport": "nfl",
+"suffix": "25DEC04DALDET",
+"tip": "2025-12-05T01:15:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC07SEAATL",
+"tip": "2025-12-07T18:00:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC07PITBAL",
+"tip": "2025-12-07T18:00:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC07CINBUF",
+"tip": "2025-12-07T18:00:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC07TENCLE",
+"tip": "2025-12-07T18:00:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC07INDJAC",
+"tip": "2025-12-07T18:00:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC07WASMIN",
+"tip": "2025-12-07T18:00:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC07MIANYJ",
+"tip": "2025-12-07T18:00:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC07NOTB",
+"tip": "2025-12-07T18:00:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC07DENLV",
+"tip": "2025-12-07T21:05:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC07LARARI",
+"tip": "2025-12-07T21:25:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC07CHIGB",
+"tip": "2025-12-07T21:25:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC07HOUKC",
+"tip": "2025-12-08T01:20:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC08PHILAC",
+"tip": "2025-12-09T01:15:00Z",
+"season": "2025",
+"week": 14
+},
+{
+"sport": "nfl",
+"suffix": "25DEC11ATLTB",
+"tip": "2025-12-12T01:15:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14CLECHI",
+"tip": "2025-12-14T18:00:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14BALCIN",
+"tip": "2025-12-14T18:00:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14ARIHOU",
+"tip": "2025-12-14T18:00:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14NYJJAC",
+"tip": "2025-12-14T18:00:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14LACKC",
+"tip": "2025-12-14T18:00:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14BUFNE",
+"tip": "2025-12-14T18:00:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14WASNYG",
+"tip": "2025-12-14T18:00:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14LVPHI",
+"tip": "2025-12-14T18:00:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14GBDEN",
+"tip": "2025-12-14T21:25:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14DETLAR",
+"tip": "2025-12-14T21:25:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14CARNO",
+"tip": "2025-12-14T21:25:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14INDSEA",
+"tip": "2025-12-14T21:25:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14TENSF",
+"tip": "2025-12-14T21:25:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC14MINDAL",
+"tip": "2025-12-15T01:20:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC15MIAPIT",
+"tip": "2025-12-16T01:15:00Z",
+"season": "2025",
+"week": 15
+},
+{
+"sport": "nfl",
+"suffix": "25DEC18LARSEA",
+"tip": "2025-12-19T01:15:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC20PHIWAS",
+"tip": "2025-12-20T22:00:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC20GBCHI",
+"tip": "2025-12-21T01:20:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC21TBCAR",
+"tip": "2025-12-21T18:00:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC21BUFCLE",
+"tip": "2025-12-21T18:00:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC21LACDAL",
+"tip": "2025-12-21T18:00:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC21CINMIA",
+"tip": "2025-12-21T18:00:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC21NYJNO",
+"tip": "2025-12-21T18:00:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC21MINNYG",
+"tip": "2025-12-21T18:00:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC21KCTEN",
+"tip": "2025-12-21T18:00:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC21ATLARI",
+"tip": "2025-12-21T21:05:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC21JACDEN",
+"tip": "2025-12-21T21:05:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC21PITDET",
+"tip": "2025-12-21T21:25:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC21LVHOU",
+"tip": "2025-12-21T21:25:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC21NEBAL",
+"tip": "2025-12-22T01:20:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC22SFIND",
+"tip": "2025-12-23T01:15:00Z",
+"season": "2025",
+"week": 16
+},
+{
+"sport": "nfl",
+"suffix": "25DEC25DALWAS",
+"tip": "2025-12-25T18:00:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC25DETMIN",
+"tip": "2025-12-25T21:30:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC25DENKC",
+"tip": "2025-12-26T01:15:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC27HOULAC",
+"tip": "2025-12-27T21:30:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC27BALGB",
+"tip": "2025-12-28T01:00:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC28SEACAR",
+"tip": "2025-12-28T18:00:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC28ARICIN",
+"tip": "2025-12-28T18:00:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC28PITCLE",
+"tip": "2025-12-28T18:00:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC28JACIND",
+"tip": "2025-12-28T18:00:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC28TBMIA",
+"tip": "2025-12-28T18:00:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC28NENYJ",
+"tip": "2025-12-28T18:00:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC28NOTEN",
+"tip": "2025-12-28T18:00:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC28NYGLV",
+"tip": "2025-12-28T21:05:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC28PHIBUF",
+"tip": "2025-12-28T21:25:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC28CHISF",
+"tip": "2025-12-29T01:20:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "25DEC29LARATL",
+"tip": "2025-12-30T01:15:00Z",
+"season": "2025",
+"week": 17
+},
+{
+"sport": "nfl",
+"suffix": "26JAN03CARTB",
+"tip": "2026-01-03T21:30:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN03SEASF",
+"tip": "2026-01-04T01:00:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04NOATL",
+"tip": "2026-01-04T18:00:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04CLECIN",
+"tip": "2026-01-04T18:00:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04INDHOU",
+"tip": "2026-01-04T18:00:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04TENJAC",
+"tip": "2026-01-04T18:00:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04GBMIN",
+"tip": "2026-01-04T18:00:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04DALNYG",
+"tip": "2026-01-04T18:00:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04NYJBUF",
+"tip": "2026-01-04T21:25:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04DETCHI",
+"tip": "2026-01-04T21:25:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04LACDEN",
+"tip": "2026-01-04T21:25:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04ARILAR",
+"tip": "2026-01-04T21:25:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04KCLV",
+"tip": "2026-01-04T21:25:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04MIANE",
+"tip": "2026-01-04T21:25:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04WASPHI",
+"tip": "2026-01-04T21:25:00Z",
+"season": "2025",
+"week": 18
+},
+{
+"sport": "nfl",
+"suffix": "26JAN04BALPIT",
+"tip": "2026-01-05T01:20:00Z",
+"season": "2025",
+"week": 18
+}
+]
