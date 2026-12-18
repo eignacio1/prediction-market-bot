@@ -11,7 +11,7 @@ Required by the operator's 2026-12-09 ruling (`DECISION_DEMO_PRICING.md`): order
   reported as their own families (`props`, `flat`) and are judged only when they reach the same n.
 - **Not judged:** orders before `T_flip` (production-priced; they stay H-EXEC-4's). Skips (`demo_book_empty`, `demo_book_read_failed`) are not orders: they are counted per night as the funnel's own number, never imputed.
 - **Separate from H-EXEC-4, which stays exactly as frozen.** This draft does NOT take any row after the flip out of H-EXEC-4. H-EXEC-4's population rule (post-epoch arm orders with a fill after 2026-11-20T20:00Z) still
-  admits post-flip fills, so **the two tests overlap on post-flip fills**. They are never pooled; every look reports the overlap count. Whether H-EXEC-4 should be cut at the flip is a frozen-test change and is Earl's call (flagged, not done here).
+  admits post-flip fills, so **the two tests overlap on post-flip fills**. They are never pooled; every look reports the overlap count. **Decision 2026-12-18 (operator delegated to the window): H-EXEC-4 is NOT cut at the flip**; the overlap is reported, never pooled.
 
 ## 2. The three measures (one per question E1-E3), all per arm family
 - **E1, fills per order against the book the order met.** `filled orders / orders sent`, a filled order = one the venue shows >= 1 fill row for (authenticated `/portfolio/fills`, joined on `order_id`). Reported with the book it met:

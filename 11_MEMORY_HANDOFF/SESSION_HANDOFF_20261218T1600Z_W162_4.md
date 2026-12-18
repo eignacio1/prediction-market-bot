@@ -41,11 +41,10 @@ filled orders, fill rows, taker share. Counts only; venue fills joined on order_
 
 **5. HYPOTHESIS_DOCTRINE:** two registry rows (H-ANCHOR-CMP-1, H-DEMO-BOOK-EXEC-1), Last reviewed bumped.
 
-**Decisions for Earl (plain English):** (a) approve or change `PREREG_FINAL_H-ANCHOR-CMP-1.md`, including the two RIDE arms and that NBA alone cannot judge +0.05 this season; (b) should H-EXEC-4 be cut at the flip, or keep the overlap?
-(c) the demo-book draft's first real read is tomorrow's funnel run, then freeze.
+**Decisions (operator delegated both to the window 12-18, DECISION_LOG):** the anchored PREREG stands as written (freezes when its section-7 preconditions pass); H-EXEC-4 is NOT cut at the flip (overlap reported, never pooled). Next: the window runs `demo_book_funnel_read` after 04Z, then freezes the demo-book draft.
 
 **Stretch done:** the delta split's power calendar per sport is in section 5 of the FINAL PREREG and `power_final_out.json`.
 
-**not verified:** full suite (this Mac has Python 3.9 without tomllib, and 3.11 with a numpy / pyarrow clash, so `tests/` cannot be run whole here; the files this block touches and the router / leaf-map / box-task tests pass; CI is
+**not verified:** full suite: local run 7,806 passed, 49 failed + 13 collection errors, all pyarrow/numpy or tomllib environment (spot-checked identical on clean origin/main); CI is
 the check); the volumes and season dates; that route A's "no net edge after the fee on a liquid leg" holds under a real `anchor()`; the session claim row did not land (push to main was rejected by a concurrent push and I did not push
 to main by hand; the claim commit is on this branch).

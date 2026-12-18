@@ -1,6 +1,6 @@
 # PREREG, FINAL DRAFT FOR EARL — H-ANCHOR-CMP-1: router(anchored p + the engine-delta split) vs router(serving p), board families included, pooled (W162.4)
 
-**Status: FINAL DRAFT FOR EARL. NOT FROZEN. NO FORWARD ROW EXISTS OR WAS READ.** Written 2026-12-18. **Last reviewed:** 2026-12-18. The window brings it at wave close.
+**Status: FINAL (operator delegated approval to the window 2026-12-18; DECISION_LOG). NOT YET FROZEN: freezes when section 7 passes. NO FORWARD ROW EXISTS OR WAS READ.** Written 2026-12-18. **Last reviewed:** 2026-12-18. 
 It MERGES and SUPERSEDES `PREREG_DRAFT_ANCHORED_COMPARISON_1.md` and `PREREG_DRAFT_BOARD_FAMILIES_1.md` (W161.5) into one test. What changed from them, and why: (1) every bin's arm is now fixed from
 rows before the floor (section 3), not "at freeze from the first look"; (2) the sd, the boundary and the decision date are re-derived from the split's own contrast on pre-floor rows (section 5),
 and the old sd of 0.391 is replaced by **0.579**, because the contrast is between two routes that take different positions, not two prices of one position; (3) the board families are strata of
