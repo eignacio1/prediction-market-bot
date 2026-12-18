@@ -274,30 +274,62 @@ def test_rfq_hook_defaults_leave_combo_rfq_demo_unchanged(tmp_path):
 MEMORY_LINE = {}
 
 
-def test_memory_new_runner_vs_old_nba_runner_import_and_slate():
-    """Peak RSS on a fixture slate, one process each (subprocess), new runner vs the old NBA runner's pricing path on the same draws."""
-    import subprocess
-    code = """
+FIXTURE_CODE = """
 import sys, resource, json
-sys.path[:0] = ['{r}/src', '{r}/scripts', '{r}/tests']
-import test_w163_1_pot_of_gold as T
-which = sys.argv[1]
-d = T.nba_draws(n=20000)
-combos = [T.combo(T.LEGS, tk='K%d' % i) for i in range(200)]
-if which == 'new':
+from datetime import datetime, timedelta, timezone
+import numpy as np
+sys.path[:0] = ['{r}/src', '{r}/scripts']
+SUF = '26NOV24BOSWAS'
+NOW = datetime(2026, 11, 24, 22, 0, tzinfo=timezone.utc)
+TIP = NOW + timedelta(minutes=90)
+LEGS = [('KXNBAGAME-%s-WAS' % SUF, 'yes'), ('KXNBATOTAL-%s-215' % SUF, 'yes'), ('KXNBAREB-%s-WASADAVIS23-7' % SUF, 'yes')]
+def combo(tk):
+    return {{'ticker': tk, 'mve_collection_ticker': 'KXMVENBASINGLEGAME-26', 'yes_ask_dollars': '0.10', 'yes_bid_dollars': '0.05', 'yes_ask_size_fp': '10',
+            'yes_bid_size_fp': '10', 'volume_fp': '3', 'last_price_dollars': '0.08',
+            'mve_selected_legs': [{{'event_ticker': '-'.join(t.split('-')[:2]), 'market_ticker': t, 'side': s}} for t, s in LEGS]}}
+def draws(GameDraws, n=20000):
+    r = np.random.default_rng(20261217)
+    sh = r.integers(-6, 7, n)
+    home = 100 + r.integers(0, 24, n) + sh
+    away = 100 + r.integers(0, 24, n) - sh
+    pl = {{('away', 'JTATUM', 'points'): np.clip(8 + (home - 100) // 2 + r.integers(0, 22, n), 0, None), ('away', 'JTATUM', 'rebounds'): r.integers(0, 14, n),
+          ('home', 'ADAVIS', 'rebounds'): np.clip(r.integers(0, 16, n) + (home - away) // 5, 0, None)}}
+    return GameDraws(home, away, pl, sport='nba', game_id='nba:' + SUF, model_id='fx', seed=1, as_of='2026-11-24T20:00:00Z', inputs_stamp={{'joint_version': 'base'}})
+def rss():
+    ru = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return ru / 1e6 if sys.platform == 'darwin' else ru / 1e3
+combos = [combo('K%d' % i) for i in range(200)]
+base = rss()
+if sys.argv[1] == 'new':
     import run_pot_of_gold as PG
-    PG.run(combos, lambda gk: d, None, lambda gk: T.TIP, T.NOW)
+    from prediction_market_bot.board_draws.contract import GameDraws
+    after_import = rss()
+    d = draws(GameDraws)
+    PG.run(combos, lambda gk: d, None, lambda gk: TIP, NOW)
 else:
     import nba_combo_shadow as N
-    N.build_rows(combos, lambda s: d, lambda s: T.TIP, T.NOW, 'r')
-ru = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-print(json.dumps(ru / 1e6 if sys.platform == 'darwin' else ru / 1e3))
-""".format(r=ROOT)
+    from prediction_market_bot.board_draws.contract import GameDraws
+    after_import = rss()
+    d = draws(GameDraws)
+    N.build_rows(combos, lambda s: d, lambda s: TIP, NOW, 'r')
+heavy = sorted(m for m in ('pandas', 'scipy', 'pyarrow', 'sklearn', 'pytest') if m in sys.modules)
+print(json.dumps(dict(base=base, after_import=after_import, peak=rss(), heavy=heavy)))
+"""
+
+
+def test_memory_new_runner_vs_old_nba_runner_import_and_slate():
+    """Peak RSS of the runner on a fixture slate, one clean process each. NOT through this test module: importing it pulls pytest, the NFL engine and
+    pandas / scipy / pyarrow, which is what CI measured at 1,209 MB (W164.1). The NBA path of the runner must not load the NFL engine at all."""
+    import subprocess
+    code = FIXTURE_CODE.format(r=ROOT)
     out = {}
     for w in ("new", "old"):
         res = subprocess.run([sys.executable, "-c", code, w], capture_output=True, text=True, cwd=str(ROOT), timeout=300)
         assert res.returncode == 0, res.stderr[-800:]
-        out[w] = float(res.stdout.strip().splitlines()[-1])
-    MEMORY_LINE["line"] = f"200 combos x 1 game x 20000 draws: new runner peak RSS {out['new']:.0f} MB vs old nba_combo_shadow pricing path {out['old']:.0f} MB (fixture; excludes the old runner's live engine imports)"
+        out[w] = json.loads(res.stdout.strip().splitlines()[-1])
+    n, o = out["new"], out["old"]
+    MEMORY_LINE["line"] = (f"200 combos x 1 game x 20000 draws, clean process: new runner import {n['after_import']:.0f} MB, peak {n['peak']:.0f} MB, heavy modules {n['heavy']}; "
+                           f"old nba_combo_shadow peak {o['peak']:.0f} MB, heavy {o['heavy']}")
     print(MEMORY_LINE["line"])
-    assert out["new"] < 700
+    assert "pandas" not in n["heavy"] and "pyarrow" not in n["heavy"], n          # the NFL engine stays out of an NBA run
+    assert n["peak"] < 700, n

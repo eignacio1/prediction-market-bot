@@ -29,7 +29,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from prediction_market_bot.nfl_engine import combo_price as CP  # noqa: E402
 from prediction_market_bot.pregame_shadow.bands import band_for_horizon  # noqa: E402
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
@@ -218,6 +217,12 @@ def _f(m: dict, k: str) -> float:
         return 0.0
 
 
+def _cp():
+    """Lazy: nfl_engine.combo_price pulls pandas + scipy + pyarrow at import. pick_arm / POT_OF_GOLD_ASK (what run_pot_of_gold reads) need none of it (W164.1)."""
+    from prediction_market_bot.nfl_engine import combo_price
+    return combo_price
+
+
 def pick_arm(p, bid, ask):
     """Arm the tree would pick for this combo (flat rule until a tested tree exists; per-leaf scoring is in the PREREG).
     Returns (arm, edge_yes_after_fee, edge_no_after_fee)."""
@@ -270,8 +275,8 @@ def build_rows(combos: list, board_for, game_for, tip_for, now: datetime, run_id
         legs = [(l["market_ticker"], l["side"]) for l in m["mve_selected_legs"]]
         away_home = game_for(suf)
         b = board_for(suf)
-        r = (CP.price_combo(b, away_home[1], away_home[0], legs, players=players, to_nfl=to_nfl) if away_home
-             else CP.price_combo(None, "", "", legs))
+        r = (_cp().price_combo(b, away_home[1], away_home[0], legs, players=players, to_nfl=to_nfl) if away_home
+             else _cp().price_combo(None, "", "", legs))
         arm, ey, en = pick_arm(r["p_all"], bid if has_bid else 0.0, ask if has_ask else 0.0)
         rows.append(dict(
             run_id=run_id, ts_utc=now.isoformat(), model_id=BAND_MODEL_ID, market_ticker=m["ticker"], game=suf, minutes_to_tip=round(mins, 1),
