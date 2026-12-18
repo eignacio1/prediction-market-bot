@@ -255,6 +255,63 @@ class PropSplits:
                 "arm": next(iter(arms)) if len(arms) == 1 else None, "conflict": len(arms) > 1}
 
 
+DELTA_CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "leaf_maps", "delta_split_config.json")
+
+
+class DeltaSplits:
+    """W162.4: the engine-delta split, a candidate layer-2 key (DOCTRINE section 1; PREREG H-ANCHOR-CMP-1). The key is the engine's RAW p minus the
+    devigged market p (YES side), cut into bins by the frozen config's ``bin_edges`` (a bin is lo < d <= hi; the first is d <= hi).
+    A split is keyed (scope, bin): scope = the leaf id's first three parts ``sport|market_type|band`` (a full leaf is far too thin to split
+    on a delta). ``splits`` EMPTY (the shipped config) = no bin carries an arm and nothing changes: the router output is byte-identical
+    (tests/test_w162_4_delta_split.py, golden over the frozen leaf maps). An arm is written into the config only from rows before the
+    GG-2075 floor, never from a forward look. Only a candidate sets ``Evidence.delta_splits``; None = the split does not apply."""
+
+    def __init__(self, doc: dict):
+        self.doc = doc
+        self.edges = [float(x) for x in doc.get("bin_edges", [])]
+        self.labels = list(doc.get("bin_labels", []))
+        if self.labels and len(self.labels) != len(self.edges) + 1:
+            raise ValueError("delta split config: bin_labels must be one more than bin_edges")
+        self.arms = {}
+        for s in doc.get("splits", []):
+            self.arms.setdefault((s["scope"], s["bin"]), set()).add(s["arm"])
+
+    @classmethod
+    def load(cls, path: str = DELTA_CONFIG) -> "DeltaSplits":
+        with open(path) as fh:
+            return cls(json.load(fh))  # ledger-read-ok: frozen model / map / table committed to git, changes only through a PR
+
+    @classmethod
+    def empty(cls) -> "DeltaSplits":
+        return cls({"bin_edges": [], "bin_labels": [], "splits": []})
+
+    @property
+    def is_empty(self) -> bool:
+        return not self.arms
+
+    def bin_of(self, delta: Optional[float]) -> Optional[str]:
+        if delta is None or not self.labels:
+            return None
+        for i, e in enumerate(self.edges):
+            if delta <= e:
+                return self.labels[i]
+        return self.labels[-1]
+
+    @staticmethod
+    def scope_of(leaf_id: str) -> str:
+        return "|".join(str(leaf_id).split("|")[:3])
+
+    def lookup(self, leaf_id: str, delta: Optional[float]) -> dict:
+        b, scope = self.bin_of(delta), self.scope_of(leaf_id)
+        arms = self.arms.get((scope, b)) if b else None
+        return {"bin": b, "scope": scope, "arm": next(iter(arms)) if arms and len(arms) == 1 else None, "conflict": bool(arms and len(arms) > 1)}
+
+
+@lru_cache(maxsize=1)
+def default_delta_splits() -> DeltaSplits:
+    return DeltaSplits.load()
+
+
 @lru_cache(maxsize=1)
 def default_prop_splits() -> PropSplits:
     return PropSplits.load()
