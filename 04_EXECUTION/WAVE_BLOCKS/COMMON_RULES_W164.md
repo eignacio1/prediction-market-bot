@@ -1,6 +1,7 @@
 # Common rules, Wave 164 (SW-11, 2026-12-18)
 
-W161's rules (admissibility: games before 2026-11-06T01:03Z only; challenger only; Kelly 0; no installs; one box request per push, heavy reads outside
+W161's rules (admissibility, CORRECTED 12-18 15:01 PT: games after Nov 6 are usable for everything except outcome measures on a frozen test's own
+population (arm x family / leaf, from its start date), which are computed blind and sealed until the look; challenger only; Kelly 0; no installs; one box request per push, heavy reads outside
 16Z-04Z) and **Hard Rule 17** apply: `python3 scripts/prepush_check.py` CLEAN (a test that also fails on origin/main shows as PRE-EXISTING and does
 not block), push ONCE, open the PR, write the handoff, END. Never wait on CI.
 

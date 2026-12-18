@@ -248,7 +248,8 @@ PURPOSE: demo cannot produce execution evidence at the n the tests need this sea
 12-18 14:59 PT: backfill it against history. Taker fills can be backfilled almost exactly: if the archived book had size at the ask when the order
 would have fired, it fills at that ask plus the fee. Resting fills come out as a range: sure fill when a later trade went through the limit, maybe
 when it only touched. Adverse selection on resting orders is understated by construction. Labelled a backfill, never live execution evidence (GG-527).
-Demo's real fills become the calibration check: backfill prediction vs what actually happened on the same orders, same nights.
+Demo's real fills become the calibration check: backfill prediction vs what actually happened on the same orders, same nights. Post-Nov 6 games are
+used; only the frozen tests' own populations are sealed until their looks (step 3).
 
 READ FIRST: COMMON_RULES_W164, scripts/archive_market_prices.py (top-of-book rows; depth is SAMPLED per family, not continuous),
 scripts/archive_dense_capture.py (forward trade prints from /markets/trades, depth samples), scripts/demo_fill_counterparty_read.py
@@ -264,11 +265,16 @@ edge_location/exec_fills/PREREG.md (what E1-E3 mean here), quant/kalshi_fees.jso
    the PRODUCTION archive and tape. Compare the predicted fill (taker / resting) with what demo actually did, per arm family.
    - Report agreement, and the direction of the miss: does the backfill over-fill resting orders, as expected?
    - One read-only box key, `exec_backfill_calibrate_read`: counts and prices only, MemoryMax.
-3. Net, backfilled, on games before the floor only (outcomes are admissible there):
-   - replay the router's arm decisions over pre-floor shadow rows (route() as frozen today);
-   - backfill each decision's fill and price, then net after costs per arm / family / leaf, game-clustered, with taker-only and taker + sure-resting as
-     two columns;
-   - after the floor, costs only: never an outcome (the frozen tests own that population).
+3. Net, backfilled, on EVERY game, Nov 6 onward included. Only the frozen tests' own populations are held back (operator 12-18 15:01 PT: "we
+   need a route for games after Nov 6").
+   - Build the held-back list from HYPOTHESIS_DOCTRINE: rows COLLECTING / FROZEN with a forward start date, each as (arm, family / leaf, start).
+     Today that includes H-POOLED-1 (MODEL_FADE x NFL_SPREAD / NBA_SPREAD / NHL_PUCK_LINE from 12-14), H-EXEC-4 (demo fills from 11-20) and the
+     router-v2 / LEAF-MAP-FWD arms from 11-06. Verify each one; do not trust this list.
+   - Everything outside that list gets backfilled net after costs, per arm / family / leaf, game-clustered, in two columns: taker-only and
+     taker + sure-resting. These are the post-Nov 6 routes.
+   - Held-back populations are computed BLIND and sealed: written only to the box under exp_output/sealed/, never printed, never committed, sha256 in
+     the handoff. The window opens each one at its test's scheduled look.
+   - Replay the router's arm decisions as frozen today: route() on the shadow rows.
    - One read-only box key, `exec_backfill_net_read`.
 4. RESULT_W164_5.md (report only): calibration table, backfilled net table, and in routing words which arms survive costs as takers.
    PREREG DRAFT: a pooled execution test on backfilled costs, calibrated monthly against demo (B-198 pooled at split level), for Earl.
