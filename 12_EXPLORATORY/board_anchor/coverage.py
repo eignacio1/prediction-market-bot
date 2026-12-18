@@ -11,6 +11,8 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.board_draws import anchor as A, legs as L, quotes as Q
 
 FLOOR = "2026-11-06T01:03:00Z"
@@ -52,12 +54,12 @@ def event_tickers(root, lo, hi):
     return ev
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--repo", default=os.path.join(os.path.dirname(__file__), "..", ".."))
     ap.add_argument("--out")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     games = [g for g in nba_games(a.repo) + nfl_games(a.repo) if g["tip"] < FLOOR]
     ev = event_tickers(a.root, "2026-09-01", "2026-11-07")
     res = defaultdict(lambda: Counter())
@@ -88,7 +90,9 @@ def main():
     for s, c in res.items():
         print(s, dict(c))
     if a.out:
-        json.dump(dict(floor=FLOOR, counts={s: dict(c) for s, c in res.items()}, games=admitted), open(a.out, "w"), indent=1)
+        json.dump(dict(floor=FLOOR, counts={s: dict(c) for s, c in res.items()}, games=admitted), open(safe_out(a.out), "w"), indent=1)
 
 
-main()
+
+if __name__ == "__main__":
+    main()
