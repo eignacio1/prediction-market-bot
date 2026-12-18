@@ -1747,3 +1747,4 @@
 | 2026-12-18T17:28:17Z | W162.1 | CLOSED — W162.1: all five Wave 161 PRs landed on main (#805 #803 #806 #807 #812); engine-acceptance code + board_anchor_accept_{nba,nfl} keys are deployed-bound; no box run yet (16Z-04Z rule), so no engine table. (commit `dea7079`) |
 | 2026-12-18T17:28:39Z | W162.1 | CLOSED — merge confirmed, HEAD (0853ea4) is ancestor of origin/main — Wave 161 landed on main; engine acceptance built, box runs wait for 04Z |
 | 2026-12-18T20:41:43Z | GG-2090 | W163.5 NHL board inputs: frozen fit + upcoming-game row. PURPOSE: DEPTH D6 / BREADTH B4 - NHL families get engine prices (nhl_inputs_not_on_box -> 0) |
+| 2026-12-18T21:00:00Z | W163.3 | CLOSED — W163.3: DEMO_BOOK_CROSSING=edge built OFF + golden-tested, box key demo_cross_read queued (book states not yet read), PREREG draft 1b (taker / resting labels). PR #815. |
