@@ -3081,5 +3081,46 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Opened:** 2026-12-16 · W160.2-A · **Pillar:** PLUMBING (guards D4: one board from one engine)
 **What:** `nba_engine/engine_v2.py` `simulate` does `h[tied] += where(rng.random(tied.sum()) < 0.5, 1.0, 0.0)`: the +1 goes to home only when the flip says so, so the other half of tied draws stay tied. Measured on 400,000 v2 draws at a symmetric game (hca 0, sd 13 / 19, means 114): 1.5% of draws tied, home ML 0.4990, away ML 0.4861, summing to 0.985; a margin >= 1 leg excludes a tie for both sides, and the +1 always lands on home, so the leak also tilts toward home. The closed forms (`raw_prob`, `_surv`) treat a margin of 0 as an even split, so every closed-form price is unaffected; only draw-based prices (`props.py` / `joint.py` / `sgp_price` / `combo_price` inputs, EXP-047's team draws) read the leak. Not measured: its size on any player or combo price.
 **Fix:** `board_draws_nba._break_ties` breaks the remaining ties in the board (v2 is pinned and not edited). A fix in v2 (`a[tied & ~up] += 1`) changes every draw-based consumer's numbers and EXP-047's frozen draws, so it needs the window's ruling, not this block. Count the consumers first (`grep -rn "E2.simulate\|V.simulate\|engine_v2.simulate" src scripts`).
+**W161.1 update (2026-12-17):** (1) the board path now settles by overtime (`board_draws_nba._break_ties`: five-minute overtimes until one side leads, negative binomial points, symmetric): home ML + away ML = 1 to 1e-12 (`tests/test_w161_1_settlement.py`). (2) The legacy path (`engine_v2.simulate` -> `from_nba`, read by `scripts/nba_combo_shadow.py` and EXP-047) is unchanged and its leak pinned by a test (sum 0.984, ties 1.5%). (3) NEW, measured: v2 adds the +1 to HOME on half of the regulation ties BEFORE the board sees them, and a margin of exactly 1 made that way cannot be told from a natural one, so after overtime a symmetric game (hca 0, 400,000 draws) still prices home ML 0.5073 / away ML 0.4927: a +0.73-point home tilt from ties alone (sum is 1; the split is not 0.5). Fix needs the pre-flip tie mask (re-derive v2's draws from the same seed inside the board, or a v2 fix the window rules on); the block allowed one hunk in `_break_ties` only, so it is not done. 161.4 owns `board_draws_nba.py` and should take it; its module docstring still says ties are "broken here" by v2's flip.
 **Close when:** the window rules fix-or-document and, if fixed, every consumer's golden tests are re-pinned.
 **Measure:** PLUMBING (one engine, one set of draws; ML sides sum to 1).
+
+### GG-2155 — NHL board draws carry the wrong sign and shape for home x away goals and for period pairs (found by W161.4's atlas)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-17 · W161.4 · **Pillar:** DEPTH (D4 NHL board) / PROOF
+**What:** 1,309 admissible 2025-26 regular-season games. Home x away regulation goals: normal-score correlation realised -0.047 [-0.090, -0.005], draws +0.033 (gap +0.079 [+0.038, +0.123], 1.2c on a two-leg parlay price). Team goals P2 x P3: realised +0.042, draws -0.008; P1 x P2: realised -0.046, draws -0.007 (0.7c, 0.6c). The positive home x away link is the engine's shared-factor dispersion `k` (`goals.simulate`); the period shapes are the multinomial split with uniform / measured-but-independent shares in `board_draws_v1.split_periods`. Neither is in W161.4's files (`player_layer_v1.py` is), so nothing was changed.
+**Fix:** none made. Fit `k` (or a negative score-effect term) on the atlas target with a held-out check, and give the period split a game-state dependence; `12_EXPLORATORY/joint_structure/atlas_nhl.py` is the measurement.
+**Close when:** home x away and the period pairs read inside their realised intervals on a held-out season with team-goal marginals unchanged.
+**Measure:** DEPTH D4 (NHL joint structure of team and period goals).
+
+### GG-2091 — NBA player points over-link to the team total and teammates' points are too negative; the latent-scale route that closes it breaks marginals (found by W161.4)
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-17 · W161.4 · **Pillar:** DEPTH (D6 parlay pricing)
+**What:** held out (428 games): player points x own team points draws +0.251 vs realised +0.150 (price error +1.88c [+1.09, +2.64]); teammates' points draws -0.068 vs -0.023 (-1.48c [-2.09, -0.90]; top two -3.28c). `w161_4_nba_a` (a rebound / assist copula) leaves points alone. Re-fitting the latent scales (`s_min`, `s_use`, `s_pool`, ...) closes these gaps but worsens every stat's held-out marginal Brier by +0.002 to +0.006 (hypothesis closed: H-W161.4-NBA-LATENT, parked for R&D).
+**Fix:** none made. A points-layer correction must be a reordering of the points split across draws (a copula on the multinomial's shares) so that the team total and each player's marginal stay identical.
+**Close when:** both pairs inside their realised interval on held-out games with points marginal Brier unchanged.
+**Measure:** DEPTH D6.
+
+### GG-2092 — NFL player legs are conditionally independent given the game draw: QB x receiver parlays are priced 4-5c too low; yardage legs are disabled (found by W161.4)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-17 · W161.4 · **Pillar:** DEPTH (D6) / BREADTH (B4 parlay families)
+**What:** 2022-25, 1,195 team-games on a proxy board: QB attempts x WR1 receptions realised +0.292 [+0.244, +0.337] vs layer +0.021; completions x receptions +0.348 vs +0.031; QB passing yards x WR1 receiving yards +0.381 vs +0.028 (the yardage stats are DISABLED in `models/nfl_player_layer_v1.json`, so those legs are unpriced today). A QB-plus-receiver same-game parlay is priced 4.3-5.0c below what the draws' dependence implies at realised (`flags: teammate_residual_correlation_unmodelled`). `w161_4_nfl_a` (one shared passing-volume factor, sd 0.30) fixes the held-out 2024-25 lift error (-4.90 [-6.53, -3.31]c -> +0.26 [-1.24, +1.86]c); QB-attempt marginal Brier +0.0019 (no interval computed), receiver receptions -0.0073.
+**Fix:** none in the pricer. The version and `factor_nodes()` are published in `nfl_engine/player_layer.py`; `PlayerPricer` / `combo_price.py` (not W161.4's files) must sum over the nodes for the dependence to reach a price. Re-run the atlas on the real `board_v2` and add an interval to the marginal Brier.
+**Close when:** the combo pricer integrates over `factor_nodes`, a QB x receiver parlay price moves as the atlas says, and the marginals have an interval.
+**Measure:** DEPTH D6; BREADTH B4.
+
+### GG-2093 — NBA draws carry no night-level scoring shift: totals of two games on one night correlate +0.045 (found by W161.4's stretch)
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-17 · W161.4 · **Pillar:** DEPTH
+**What:** 4,319 same-ET-date pairs of NBA games (154 dates): PIT correlation of the two games' totals +0.045 [+0.015, +0.077]; margins -0.012 [-0.039, +0.018]; NHL pairs all within +-0.03 of 0. A cross-game totals parlay priced as a product of per-game joints is about 0.7c light. Cause not read (a date-level mean error in the means, or genuine league-wide scoring nights).
+**Fix:** none made; multigame margin and NHL pricing stand.
+**Close when:** the cause is read and either a date term is added or the 0.7c is documented in the multigame price flags.
+**Measure:** DEPTH D6 (multigame).
+
+### GG-2090 — The NHL board producer has no inputs on the box: no frozen engine fit and no upcoming-game feature row (found by W161.3)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-17 · W161.3 · **Pillar:** DEPTH (D6) / BREADTH (B4)
+**What:** `board_draws/producers.produce_nhl` is built and tested on fixtures, but `box_sources.NhlBoxSource` raises `nhl_inputs_not_on_box` for every game. The engine's `Fitted` (coef, k, p_home_ot, tie_odds) is only ever fit in exploratory runs (`12_EXPLORATORY/nhl_engine/run_w97_4.py` on a 2015-2025 frame from `w97_4_build.py`); the box keeps two seasons of the event store, which cannot refit it (and the shots table + xG logistic fit does not fit the evening memory gate). Nothing builds a feature row for a game that has not been played.
+**Fix:** (1) fit once off-box on seasons before 2026 and commit a hashed frozen artifact (Hard Rule 4), with its xG coefficients; (2) build the upcoming-game row on the box by appending a placeholder team-game row at the tip and running `inputs.game_features` (its sequential pass reads each game's features before folding its outcome in); (3) wire both into `NhlBoxSource.nhl` with goalie snapshot rows from the Muse store. Own block, with a PREREG for the fit's training window.
+**Close when:** `board_draws_nhl_dry` on the box reports games written > 0 with `skipped` free of `nhl_inputs_not_on_box`.
+**Measure:** DEPTH D6 / BREADTH B4 (NHL families get engine prices).

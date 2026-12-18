@@ -17,7 +17,9 @@ def from_nba(home_pts, away_pts, rosters: Mapping[str, tuple], *, seed: Optional
              player_code: Optional[Callable[[str], str]] = None, periods: Optional[Mapping[str, tuple]] = None) -> GameDraws:
     """``rosters`` = {"home": (names, JointDraws), "away": (names, JointDraws)} from ``nba_engine.joint.simulate_team`` (``names`` in the
     order of the JointDraws' player axis). ``player_code`` maps a roster name to Kalshi's ``<INITIAL><SURNAME>`` (default: the one
-    ``scripts/nba_combo_shadow.py`` uses). Team scores are the engine's ``engine_v2.simulate`` draws, ties already broken there."""
+    ``scripts/nba_combo_shadow.py`` uses). Team scores are whatever the caller passes: ``engine_v2.simulate``'s own draws still carry ties (GG-2083: it adds the
+    +1 to home only on half of them), so the adapter does NOT settle them. ``nba_engine.board_draws_nba`` settles by overtime before it calls
+    this; ``scripts/nba_combo_shadow.py`` passes the raw v2 draws and keeps the leak (v2 is pinned by EXP-047)."""
     if player_code is None:
         from prediction_market_bot.pregame_shadow.nba_player_points_forecaster import _initial, _norm_surname
 
