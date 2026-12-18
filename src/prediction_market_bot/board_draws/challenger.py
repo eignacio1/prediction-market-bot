@@ -62,6 +62,29 @@ def enabled() -> bool:
     return os.environ.get(SWITCH, "").strip().lower() == "on"
 
 
+PLAYER_RUNGS_SWITCH = "PM_BOARD_PLAYER_RUNGS"        # "on" = anchor_fn_from anchors each quoted player's main rung too (W164.2). Default OFF.
+
+
+def player_rungs_enabled() -> bool:
+    return os.environ.get(PLAYER_RUNGS_SWITCH, "").strip().lower() == "on"
+
+
+def anchor_fn_from(quotes_for: Callable[[str, str], Iterable], *, player_rungs: Optional[bool] = None, max_age_s: int = 2700,
+                   ess_share: float = 0.10) -> Callable:
+    """The ``anchor_fn(draws, game_key, decision_ts)`` ``run`` takes, built on ``anchor.anchor``. ``quotes_for(game_key, decision_ts)`` returns that
+    game's quotes (``quotes.quotes_at`` over the slate's tickers: every ticker of the game the board rows carry, props included). ``player_rungs``
+    None reads ``PM_BOARD_PLAYER_RUNGS`` (default OFF); True / False forces it. OFF is the game-lines-only anchor, byte for byte (the ledger rows
+    are the same either way except ``anchor_on`` / ``anchored_p`` / ``anchor_ess``, which a player-rung run fills from the joint weights). One
+    weight vector per game prices every row of that game: game lines, prop ladders and parlay legs are then consistent with each other."""
+    from prediction_market_bot.board_draws import anchor as A
+
+    def fn(draws, game_key, decision_ts):
+        pr = player_rungs_enabled() if player_rungs is None else player_rungs
+        return A.anchor(draws, list(quotes_for(game_key, decision_ts)), decision_ts=decision_ts, ess_floor=ess_share * draws.n,
+                        max_age_s=max_age_s, player_rungs=pr)
+    return fn
+
+
 def situation_from_row(row: Mapping, tier: Optional[str], prev_mid: Optional[float] = None) -> Situation:
     """The same field mapping ``decision_trees/shadow_route.route_row`` uses, with the serving price as ``model_p``."""
     series = row.get("series_ticker") or str(row["market_ticker"]).split("-")[0]
