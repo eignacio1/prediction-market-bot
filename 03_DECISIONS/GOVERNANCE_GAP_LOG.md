@@ -3085,6 +3085,30 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Close when:** the window rules fix-or-document and, if fixed, every consumer's golden tests are re-pinned.
 **Measure:** PLUMBING (one engine, one set of draws; ML sides sum to 1).
 
+### GG-2150 — NHL board draws key periods 1, 2, 3, "OT" but `legs.py` / `price.py` read "1P".."3P", so every NHL period leg prices as `period_not_in_draws` (found by W161.5)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-17 · W161.5 · **Pillar:** BREADTH (B1/B4: NHL period families, 8 series open 12-16) / PLUMBING
+**What:** `nhl_engine/board_draws_v1.split_periods` returns `{1: .., 2: .., 3: .., "OT": ..}`; the contract says period labels are the ones `legs.py` emits (`1P`, `2P`, `3P`), and `board_draws/price._scores` does `periods.get(leg.period)`. Pinned by `tests/test_w161_5_family_rules.py::test_nhl_period_keys_mismatch_is_real` (a draw set keyed 1..3 prices KXNHL1PTOTAL as unpriced). Separately the emitter's period shares are `uniform_unmeasured` unless supplied. So no NHL period family can be registered or priced today (W161.5 did not register them).
+**Fix:** none made (`nhl_engine` and `board_draws/price.py` are other blocks' files). Emit labelled keys (or map in `price._scores`), supply measured shares, and state the tied-period rule from the contract text; then register the period cells.
+**Close when:** a draw set built by `emit_game_draws` prices KXNHL1PTOTAL / KXNHL1PSPREAD / KXNHL1P, and a test says so.
+**Measure:** BREADTH B4 (NHL period families logging).
+
+### GG-2151 — The series survey's "registered" column is a text match on `market_type_registry.py`, so names in comments read as registered (found by W161.5)
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-17 · W161.5 · **Pillar:** PLUMBING (guards the B1 count)
+**What:** `scripts/board_draws_series_survey.py` line 81 does `re.findall(r"KX[A-Z0-9]+", registry_text)`. KXNHLTEAMTOTAL (only in a "no such series" comment, GG-217), KXNFL1QSPREAD and others were reported "registered: yes" on 12-16; only 8 NBA families were real cells. GG-217's premise (no live NHL team-total series) is also stale: 178 markets open 12-16; W161.5 registered NHL_TEAM_TOTAL.
+**Fix:** none made (not W161.5's file). Read `_SERIES_TICKER_BY_MARKET_TYPE` plus the alias map instead of the file text; re-run the survey; close GG-217 against NHL_TEAM_TOTAL.
+**Close when:** the survey's registered set equals `MARKET_TYPE_REGISTRY`'s series, by a test.
+**Measure:** PLUMBING (B1 registered denominator).
+
+### GG-2152 — Two files still state the strike rule as open or wrong after GG-2084's evidence (found by W161.5; pattern_sweep of GG-2084)
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-17 · W161.5 · **Pillar:** PROOF / PLUMBING
+**What:** W161.5 settled the rule from settled markets (`12_EXPLORATORY/anchored_delta/strike_rule_evidence.json`: YES iff value >= N in 33 series, 0 contradictions; PASSYDS undecided by data). Files that disagree or hedge: `nfl_engine/forward_test.py:6` ("YES iff value > N", wrong; GG-2084's own close condition, EXP-045 is frozen so the effect on its published look is a window question, nothing rescored) and `nfl_engine/combo_price.py:17` ("a separate open question", now answered). Files checked and already right: `nba_engine/live.py:6`, `nba_engine/ml_team_total.py:4`, `board_draws/legs.py`.
+**Fix:** none made (not W161.5's files; forward_test.py is frozen-test code). Correct the docstring and the note; read `score_exp045.py`'s comparison per GG-2084.
+**Close when:** both texts agree with `legs.STRIKE_RULE` and cite the evidence file.
+**Measure:** PROOF (EXP-045 scored on the right threshold).
+
 ### GG-2155 — NHL board draws carry the wrong sign and shape for home x away goals and for period pairs (found by W161.4's atlas)
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-17 · W161.4 · **Pillar:** DEPTH (D4 NHL board) / PROOF

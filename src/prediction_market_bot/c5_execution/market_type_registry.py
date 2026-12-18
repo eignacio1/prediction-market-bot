@@ -133,6 +133,25 @@ class MarketType(Enum):
     MULTIGAME_COMBO = "multigame_combo"
     CROSS_CATEGORY_COMBO = "cross_category_combo"
 
+    # W161.5: families the CURRENT board draws price end to end (``board_draws.legs.PRICEABLE_NOW``), found unregistered by the 2026-12-16
+    # series survey (12_EXPLORATORY/board_draws/SERIES_SURVEY_20261216.md). Price source: anchored draws, raw-engine fallback flagged
+    # (board_draws/anchor.py). REGISTERED, NOT LOGGING: no cell below is built. Families the draws cannot price yet (periods, steals / blocks,
+    # NHL players, first scorers ...) are NOT registered here: ``legs.missing_piece`` names the one missing piece for each.
+    NBA_WIN_MARGIN = "nba_win_margin"
+    NBA_PLAYER_PRA = "nba_player_pra"
+    NFL_WIN_MARGIN = "nfl_win_margin"
+    NFL_PLAYER_PASS_TDS = "nfl_player_pass_tds"
+    NFL_PLAYER_PASS_ATT = "nfl_player_pass_att"
+    NFL_PLAYER_PASS_COMP = "nfl_player_pass_comp"
+    NFL_PLAYER_PASS_INT = "nfl_player_pass_int"
+    NFL_PLAYER_REC_YDS = "nfl_player_rec_yds"
+    NFL_PLAYER_RECEPTIONS = "nfl_player_receptions"
+    NFL_PLAYER_RUSH_YDS = "nfl_player_rush_yds"
+    NFL_PLAYER_RUSH_ATT = "nfl_player_rush_att"
+    NFL_PLAYER_RUSH_REC_YDS = "nfl_player_rush_rec_yds"
+    NFL_PLAYER_ANYTIME_TD = "nfl_player_anytime_td"
+    NHL_TEAM_TOTAL = "nhl_team_total"   # KXNHLTEAMTOTAL lists live (178 open 2026-12-16): GG-217's "no live series" premise no longer holds
+
 
 # Series ticker is a property of the market family, not of (family, band) — the
 # same series is evaluated by whichever band's decision tree fires on it.
@@ -174,6 +193,21 @@ _SERIES_TICKER_BY_MARKET_TYPE: dict[MarketType, str] = {
     MarketType.NFL_SAME_GAME_COMBO: "KXMVENFLSINGLEGAME",
     MarketType.MULTIGAME_COMBO: "KXMVESPORTSMULTIGAMEEXTENDED",
     MarketType.CROSS_CATEGORY_COMBO: "KXMVECROSSCATEGORY",
+    # W161.5 (series names from the 2026-12-16 survey: every one had open markets that day)
+    MarketType.NBA_WIN_MARGIN: "KXNBAWINMARGIN",
+    MarketType.NBA_PLAYER_PRA: "KXNBAPRA",
+    MarketType.NFL_WIN_MARGIN: "KXNFLWINMARGIN",
+    MarketType.NFL_PLAYER_PASS_TDS: "KXNFLPASSTDS",
+    MarketType.NFL_PLAYER_PASS_ATT: "KXNFLPASSATT",
+    MarketType.NFL_PLAYER_PASS_COMP: "KXNFLPASSCOMP",
+    MarketType.NFL_PLAYER_PASS_INT: "KXNFLPASSINT",
+    MarketType.NFL_PLAYER_REC_YDS: "KXNFLRECYDS",
+    MarketType.NFL_PLAYER_RECEPTIONS: "KXNFLREC",
+    MarketType.NFL_PLAYER_RUSH_YDS: "KXNFLRSHYDS",
+    MarketType.NFL_PLAYER_RUSH_ATT: "KXNFLRSHATT",
+    MarketType.NFL_PLAYER_RUSH_REC_YDS: "KXNFLRRYDS",
+    MarketType.NFL_PLAYER_ANYTIME_TD: "KXNFLTD",
+    MarketType.NHL_TEAM_TOTAL: "KXNHLTEAMTOTAL",
 }
 
 
@@ -217,6 +251,20 @@ _SPORT_BY_MARKET_TYPE: dict[MarketType, str] = {
     MarketType.NFL_SAME_GAME_COMBO: "nfl",
     MarketType.MULTIGAME_COMBO: "multi",       # spans sports; no sport engine owns it
     MarketType.CROSS_CATEGORY_COMBO: "multi",
+    MarketType.NBA_WIN_MARGIN: "nba",
+    MarketType.NBA_PLAYER_PRA: "nba",
+    MarketType.NFL_WIN_MARGIN: "nfl",
+    MarketType.NFL_PLAYER_PASS_TDS: "nfl",
+    MarketType.NFL_PLAYER_PASS_ATT: "nfl",
+    MarketType.NFL_PLAYER_PASS_COMP: "nfl",
+    MarketType.NFL_PLAYER_PASS_INT: "nfl",
+    MarketType.NFL_PLAYER_REC_YDS: "nfl",
+    MarketType.NFL_PLAYER_RECEPTIONS: "nfl",
+    MarketType.NFL_PLAYER_RUSH_YDS: "nfl",
+    MarketType.NFL_PLAYER_RUSH_ATT: "nfl",
+    MarketType.NFL_PLAYER_RUSH_REC_YDS: "nfl",
+    MarketType.NFL_PLAYER_ANYTIME_TD: "nfl",
+    MarketType.NHL_TEAM_TOTAL: "nhl",
 }
 
 # Fail-closed enforcement (ADR-0056 §2's enforcement clause): a MarketType
@@ -926,6 +974,24 @@ for _market_type in (MarketType.NBA_SAME_GAME_COMBO, MarketType.NFL_SAME_GAME_CO
                      MarketType.MULTIGAME_COMBO, MarketType.CROSS_CATEGORY_COMBO):
     for _band in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY, ExecutionBand.T3_PRE_TIP):
         _cells.append(MarketTypeCell(_market_type, _band, CellStatus.NOT_IMPLEMENTED))
+
+
+# --- W161.5: families the current board draws price (board_draws.legs.PRICEABLE_NOW), registered NOT LOGGING ---
+# Price source: anchored draws (board_draws/anchor.py; raw-engine fallback flagged on every row). Bands by the horizon rule (ADR-0068): the
+# pre-game bands T1 / T2 / T3, as every other pre-game-first family here (no in-play cell: the draws are pre-game). Status NOT_IMPLEMENTED until a
+# runner logs a first row under the pooled PREREG draft (12_EXPLORATORY/anchored_delta/PREREG_DRAFT_BOARD_FAMILIES_1.md, held for Earl): no
+# order, no stake, kelly_fraction untouched (0.0 on T1-T3).
+_W161_5_BOARD_FAMILIES: tuple[MarketType, ...] = (
+    MarketType.NBA_WIN_MARGIN, MarketType.NBA_PLAYER_PRA,
+    MarketType.NFL_WIN_MARGIN, MarketType.NFL_PLAYER_PASS_TDS, MarketType.NFL_PLAYER_PASS_ATT, MarketType.NFL_PLAYER_PASS_COMP,
+    MarketType.NFL_PLAYER_PASS_INT, MarketType.NFL_PLAYER_REC_YDS, MarketType.NFL_PLAYER_RECEPTIONS, MarketType.NFL_PLAYER_RUSH_YDS,
+    MarketType.NFL_PLAYER_RUSH_ATT, MarketType.NFL_PLAYER_RUSH_REC_YDS, MarketType.NFL_PLAYER_ANYTIME_TD,
+    MarketType.NHL_TEAM_TOTAL,
+)
+for _market_type in _W161_5_BOARD_FAMILIES:
+    for _band in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY, ExecutionBand.T3_PRE_TIP):
+        _cells.append(MarketTypeCell(_market_type, _band, CellStatus.NOT_IMPLEMENTED,
+                                     notes="W161.5: registered, not logging. Price source: anchored draws (raw-engine fallback flagged)."))
 
 
 MARKET_TYPE_REGISTRY: dict[CellKey, MarketTypeCell] = {
