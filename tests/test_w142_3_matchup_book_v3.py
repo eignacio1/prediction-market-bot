@@ -140,7 +140,8 @@ def test_nothing_about_the_live_book_or_the_router_changed():
     users = subprocess.run(["git", "grep", "-l", "matchup_book_v3", "--", "src", "scripts"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     assert set(users) <= {"src/prediction_market_bot/nfl_engine/matchup_book_v3.py", "scripts/nfl_build_matchup_book_v3.py",
                           "scripts/nfl_matchup_book_v3_proof.py", "scripts/run_pregame_shadow.py",
-                          "src/prediction_market_bot/pregame_shadow/nfl_v3_challenger.py"}, users
+                          "src/prediction_market_bot/pregame_shadow/nfl_v3_challenger.py",
+                          "src/prediction_market_bot/board_draws/box_sources.py"}, users     # W161.3: the board producer reads the DATED book for NFL draws (not the live one)
 
 
 def test_the_workflow_builds_then_force_adds_the_ignored_csvs():

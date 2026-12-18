@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 234 of 246 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 235 of 247 are auto and unreviewed.
 
-**Counts:** Core=178 (140 OPEN), MLB=21 (7 OPEN), NBA=28 (18 OPEN), NHL=19 (14 OPEN) — 246 live gaps.
+**Counts:** Core=178 (140 OPEN), MLB=21 (7 OPEN), NBA=28 (18 OPEN), NHL=20 (15 OPEN) — 247 live gaps.
 
 ## Core (178)
 
@@ -240,7 +240,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2070 — OPEN · MEDIUM _(auto)_: Muse's NBA lineups source (parlae.io) is gone: both 12-08 slots MISSED, and no NBA lineup or referee snapshot 
 - GG-2081 — OPEN · MEDIUM _(auto)_: Two pot-of-gold writers have no memory or disk bound the window can read: the NBA combo run line carries no RS
 
-## NHL (19)
+## NHL (20)
 
 - GG-403 — PARTIALLY RESOLVED · MEDIUM _(auto)_: NHL Kalshi OT/SO settlement treatment and TEAM_ALIASES unverified
 - GG-405 — OPEN · LOW _(auto)_: NHL shadow: T1 abstentions uninvestigated, T3 cron-window coverage and 2026 schedule match unverified, travel 
@@ -261,3 +261,4 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2072 — OPEN · LOW _(auto)_: Muse daily snapshot files nothing reads: NHL `refs-*`, NBA `lineups-*` and `refs-*`; the xG family's real loca
 - GG-2078 — OPEN · MEDIUM _(auto)_: The NHL precomputed-filters file is stamped with the bytes of three code files, so a deploy of any of them sen
 - GG-2082 — OPEN · LOW _(auto)_: NHL-only multigame combos have no pricer: 3,950 open, none priceable end to end (found by W156.4's count)
+- GG-2090 — OPEN · MEDIUM _(auto)_: The NHL board producer has no inputs on the box: no frozen engine fit and no upcoming-game feature row (found 
