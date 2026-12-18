@@ -11,11 +11,13 @@ One grammar for the four sports. A game market ticker is ``<SERIES>-<EVENT>-<TAI
     player           KXNBAPTS-26NOV24BOSWAS-BOSJTATUM0-30       ``<TEAM><INITIAL><SURNAME><JERSEY>-N`` = stat >= N
     period           KXNBA1HSPREAD / KXNHL1PTOTAL / KXMLBF5 ... the same shapes, scoped to a period (``Leg.period``)
 
-``Leg.line`` is the inclusive threshold of the integer outcome (">= N"). Checked against live market TITLES on 2026-12-16 (the survey's
-samples, ``12_EXPLORATORY/board_draws/SERIES_SURVEY_20261216.json``): NBA, NFL and NHL spread / total / team total / period / player
-series all read "over N-0.5" or "N+". MLB had no open game market that day (offseason), so MLB's strike convention rests on
-``mlb_engine/joint_board.py``'s docstring and is NOT re-verified here. Titles are not settlement rules: the Kalshi tie / overtime rules
-per series are read from the contract terms by nobody yet (handoff, "not verified").
+``Leg.line`` is the inclusive threshold of the integer outcome (">= N"). GG-2084 settled it from SETTLED markets (W161.5, games before the
+GG-2075 floor 2026-11-06T01:03Z; ``12_EXPLORATORY/anchored_delta/strike_rule_evidence.json``, method in ``strike_rule_check.py``): in every family
+with a realised value the rows whose realised value EQUALS N settled YES and none settled NO, so YES iff value >= N, the titles' "N+" / "over
+N-0.5". ``forward_test.py``'s "YES iff value > N" is the wrong statement. ``STRIKE_RULE_SETTLED`` names the series that evidence covers (with the
+count of equality rows); every other series reads ">= N" from its title only (``rule_status``). Win-margin buckets: ``a TO b`` is inclusive at BOTH
+ends and ``n PLUS`` is margin >= n (NBA and NFL, equality rows at both ends settled YES). Titles are still not the whole of settlement: the tie /
+overtime rules per series are read from the contract terms by nobody yet (handoff, "not verified").
 
 A leg the engine cannot or should not price keeps ``kind=None`` and a ``reason``; nothing is guessed. ``side`` (home / away) is read
 from the event's AWAY-HOME order, so a leg needs no team table. A 5-letter team string (2+3 or 3+2 letters) is split with the sport's team
@@ -44,7 +46,7 @@ PLAYER_SERIES = {
             "PR": "pr", "PA": "pa", "RA": "ra", "PRA": "pra", "FTM": "free_throws"},
     "nfl": {"PASSYDS": "PASSYDS", "PASSTDS": "PASSTDS", "PASSATT": "PASSATT", "PASSCOMP": "PASSCOMP", "PASSINT": "PASSINT",
             "RSHYDS": "RSHYDS", "RSHATT": "RSHATT", "RECYDS": "RECYDS", "REC": "REC", "RRYDS": "RRYDS", "TD": "TD"},
-    "nhl": {"PTS": "points", "GOAL": "goals", "AST": "assists", "SAVES": "saves"},
+    "nhl": {"PTS": "points", "GOAL": "goals", "AST": "assists", "SAVES": "saves", "SAVE": "saves"},   # Kalshi writes KXNHLSAVE (survey 2026-12-16)
     "mlb": {"HIT": "hits", "HR": "home_runs", "RBI": "rbis", "KS": "strikeouts", "TB": "total_bases", "HRR": "hits_runs_rbis",
             "SB": "stolen_bases", "WALK": "walks", "OUTS": "outs"},
 }
@@ -101,6 +103,82 @@ TEAM_CODES = {
     "mlb": set("ATH ATL AZ BAL BOS CHC CIN CLE COL CWS DET HOU KC LAA LAD MIA MIL MIN NYM NYY PHI PIT SD SEA SF STL TB TEX TOR WSH".split()),
     "nhl": set("ANA BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LA MIN MTL NJ NSH NYI NYR OTT PHI PIT SEA SJ STL TB TOR UTA VAN VGK WPG WSH".split()),
 }
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# Strike rule (GG-2084, W161.5). ONE convention, settled from settled markets: a strike suffix N settles YES iff the realised value >= N.
+# Series whose EQUALITY rows (realised value == N) settled YES with no contradicting row, and how many equality rows decided it.
+STRIKE_RULE = "gte"
+STRIKE_RULE_SETTLED = {
+    "KXMLBHIT": 159, "KXMLBTOTAL": 68, "KXNBA1HSPREAD": 36, "KXNBA1HTOTAL": 41, "KXNBA1QTOTAL": 59, "KXNBA3PT": 273,
+    "KXNBAAST": 214, "KXNBABLK": 245, "KXNBAPRA": 84, "KXNBAPTS": 72, "KXNBAREB": 199, "KXNBASPREAD": 38, "KXNBASTL": 513,
+    "KXNBASTOCK": 176, "KXNBATEAMTOTAL": 41, "KXNBATOTAL": 27, "KXNFL1HSPREAD": 31, "KXNFL1HTOTAL": 9, "KXNFLPASSATT": 1,
+    "KXNFLPASSCOMP": 1, "KXNFLPASSTDS": 20, "KXNFLREC": 123, "KXNFLRECYDS": 6, "KXNFLRSHYDS": 7, "KXNFLSPREAD": 43,
+    "KXNFLTEAMTOTAL": 20, "KXNFLTOTAL": 102, "KXNHL1PSPREAD": 42, "KXNHL1PTOTAL": 259, "KXNHLGOAL": 170, "KXNHLSPREAD": 75,
+    "KXNHLTEAMTOTAL": 675, "KXNHLTOTAL": 34,
+}
+# Series with rows consistent with ">= N" but NO equality row (strikes in steps wider than the stat moves), so the data cannot tell the two rules apart there.
+STRIKE_RULE_UNDECIDED = ('KXNFLPASSYDS',)
+# Win-margin buckets: equality rows at the low end, the high end and the PLUS end all settled YES (evidence file, ``winmargin_buckets``).
+WINMARGIN_SETTLED = ("KXNBAWINMARGIN", "KXNFLWINMARGIN")
+
+
+def rule_status(series: str) -> str:
+    """"settled" (equality rows decided it), "undecided_by_data" (rows consistent, no equality row) or "title_only" (nothing settled was read)."""
+    if series in STRIKE_RULE_SETTLED or series in WINMARGIN_SETTLED:
+        return "settled"
+    return "undecided_by_data" if series in STRIKE_RULE_UNDECIDED else "title_only"
+
+
+def settles_yes(leg: Leg, value: float) -> Optional[bool]:
+    """Whether the leg's YES side settles given the realised ``value`` (player stat; a team's points; the named team's margin for spread / win
+    margin; the sum for a total), by the one rule: YES iff value >= line; a win-margin bucket is lo <= margin <= hi (hi inclusive), PLUS = margin >= lo.
+    None for a leg with no strike (ml / tie / unpriceable) so a caller never treats it as a threshold."""
+    if leg.kind in ("spread", "total", "team_total", "player"):
+        return value >= leg.line
+    if leg.kind == "winmargin":
+        return value >= leg.line and (leg.hi is None or value <= leg.hi)
+    return None
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# What the CURRENT draws price end to end (W161.5; a test builds a draw set per sport and prices one real sample ticker of each) and, for every other
+# game-scoped Kalshi series, the one missing piece. The registry's new cells (market_type_registry, "anchored draws" price source) are exactly PRICEABLE_NOW.
+PRICEABLE_NOW = {
+    "nba": ("KXNBAWINMARGIN", "KXNBAPRA"),      # team draws; points + rebounds + assists on one draw index
+    "nfl": ("KXNFLWINMARGIN", "KXNFLPASSTDS", "KXNFLPASSATT", "KXNFLPASSCOMP", "KXNFLPASSINT", "KXNFLRECYDS", "KXNFLREC", "KXNFLRSHYDS",
+            "KXNFLRSHATT", "KXNFLRRYDS", "KXNFLTD"),   # board_v3 team draws + v3_players.player_arrays
+    "nhl": ("KXNHLTEAMTOTAL",),                  # team goals
+}
+_MISSING = (
+    (r"^KXNFL(?:FIRSTTD|TEAMFIRSTTD|FIRSTTDTEAM|1HTD|1HFT|DSTTD|LONGESTTD)$", "first / longest scorer is not drawn (board_v3 draws totals, margins and per-player counts, not the order of scores)"),
+    (r"^KXNFL(?:TEAMSACK|TEAMYDS|FG|FFPTS|FFPTSLADDER|BOTH|EQBTTS|SFTY|ROLE|DELAY)$", "team yardage / sacks / field goals / fantasy points / safeties are not drawn"),
+    (r"^KXNFL(?:LONGREC|LONGRSH|MOSTRSHYDS|LADDER\w+|ESCALATOR\w+)$", "ladder / longest / most-yards variants of a player stat: no tail grammar verified, longest-play and ranking draws not emitted"),
+    (r"^KX(?:NBA|NFL|NHL)(?:RACE|PTSLEADER|ESCALATOR\w+)$", "race-to / leader / escalator markets: no tail grammar verified, no first-to-N draw order"),
+    (r"^KX\w+PROT$", "PROT = the plain prop with the same N+ strike, protected: a player who plays the first half but not the second settles at the pre-tip fair price unless the stat is already met (Kalshi rules text, NBAPLAYERSTATCOVERED terms); needs a per-draw second-half-participation indicator the player layers do not emit"),
+    (r"^KX\w+PRECISE$", "PRECISE = the plain total ladder (\"over N-0.5 total points\") extended in unit steps far into the tail (strikes ~360 vs a ~230 mean); same grammar as TOTAL, no settled pre-floor market to test the rule on, and tail probabilities below ~1e-3 are unresolved at 4,000 draws (needs a tilted / closed-form tail)"),
+    (r"^KXNBA(?:STL|BLK|STOCK)$", "steals / blocks per player: nba_engine.joint STATS = points, rebounds, assists, threes only"),
+    (r"^KXNBA[23]D$", "double / triple double needs steals and blocks per player: not in nba_engine.joint STATS"),
+    (r"^KXNBA(?:OT|1H|2H|1Q|2Q|3Q|4Q|2HSPREAD|2HTOTAL|1HSPREAD|1HTOTAL|1HTEAMTOTAL|[1-4]Q(?:SPREAD|TOTAL))$", "period score draws: nba_engine.board_draws_nba emits periods=None (no half / quarter model)"),
+    (r"^KXNFL(?:1H|2H|[1-4]Q)(?:SPREAD|TOTAL|TEAMTOTAL)?$", "period score draws: nfl_engine.draws_adapter emits periods=None (no half / quarter model)"),
+    (r"^KXNHL[1-3]P(?:SPREAD|TOTAL)?$", "period draws: nhl board_draws_v1 keys periods 1, 2, 3, 'OT' (legs / price read '1P'..'3P') and its shares are uniform_unmeasured unless supplied"),
+    (r"^KXNHL(?:GOAL|AST|PTS|SAVE)$", "player draws: nhl_engine.board_draws_v1 emits players={} (the player layer is not on the draw index)"),
+    (r"^KX(?:NBA|NFL|NHL|MLB)OT$|^KXNHLOT$|^KXNFLOT$|^KXNFLTIE$|^KXNHLF10G$", "special market (overtime / tie / first-ten-minutes): not drawn"),
+    (r"^KX(?:NBA|NFL|NHL|MLB)(?:GAME|SPREAD|TOTAL|TEAMTOTAL)$|^KXNBA(?:PTS|REB|AST|3PT)$", "registered before W161.5 (priced by its serving model; the draws price it too)"),
+    (r"^KXNFLPASSYDS$", "already registered (NFL_PLAYER_PASS_YDS, EXP-037 serving price); its challenge is a follow-up, not a new family"),
+    (r"^KXNFL(?:1Q|2Q|3Q|4Q)BTTS$", "btts tail unverified (price.py leaves it unpriced)"),
+)
+
+
+def missing_piece(series: str) -> Optional[str]:
+    """None when the current draws price ``series`` (``PRICEABLE_NOW``); else the one missing piece, or "no_rule" when no rule classifies it."""
+    for lst in PRICEABLE_NOW.values():
+        if series in lst:
+            return None
+    for pat, why in _MISSING:
+        if re.match(pat, series):
+            return why
+    return "no_rule"
 
 
 def _split_teams(teams: str, hint: str = "", codes=None) -> Optional[tuple]:

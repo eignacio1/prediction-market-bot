@@ -28,6 +28,8 @@ Status: **BUILT** (code carries it and a test or scan checks it) · **PARTIAL** 
 
 ## How the work is run
 
+- **Terminals never wait on CI (2026-12-18 09:16 PT, said many times before, e.g. 12-08 "a one-hour session end is unacceptable"):** "I'm sick of every single one of our fucking terminals running useless CI's that waste incessant amount of time for shit they can run manually ... SESSION END? LETS CI THAT". Rule: Hard Rule 17 (CLAUDE.md); enforced by `scripts/prepush_check.py`, the HANDED OFF state in `scripts/session_landed_check.sh`, and the `.claude/hooks/no_ci_wait.sh` PreToolUse hook.
+
 | # | Directive (his words) | Raised | Home | Code / mechanism | Status |
 |---|---|---|---|---|---|
 | D-20 | "I'm eyes and ears on the project not the plumbing" — never hand him commands; demo / paper is plumbing | 10-12 (W9); 10-15 (W20); many | CLAUDE.md "operator and guardrails" | window rule; W8 / W9 / W20 errors | **BUILT** (rule); keep watching — merges and installs still route to him because the classifier refuses them |

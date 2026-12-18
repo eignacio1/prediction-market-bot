@@ -12,6 +12,8 @@ import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(REPO / "src")]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import atlas_lib as A
 from prediction_market_bot.nfl_engine import player_layer as PLY
 
@@ -125,4 +127,4 @@ if __name__ == "__main__":
     r = run(a.cache, seasons=tuple(int(x) for x in a.seasons.split(",")), s_pass=a.s_pass)
     for k, v in r["pairs"].items():
         print(f"{k:44s} n={v['n_units']:5d} real={v['rho_real']:+.3f}[{v['rho_real_lo90']:+.3f},{v['rho_real_hi90']:+.3f}] draws={v['rho_draws']:+.3f} gap={v['gap']:+.3f}[{v['gap_lo90']:+.3f},{v['gap_hi90']:+.3f}] impact_c={v['price_impact_c']:.2f} liftErr_c={v.get('parlay_lift_err_c', float('nan')):+.2f}")
-    if a.out: Path(a.out).write_text(json.dumps(r, indent=1, default=float))
+    if a.out: safe_out(a.out).write_text(json.dumps(r, indent=1, default=float))

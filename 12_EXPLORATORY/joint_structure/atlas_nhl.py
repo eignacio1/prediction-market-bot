@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import atlas_lib as A
 from prediction_market_bot.nhl_engine import player_layer_v1 as PL
 
@@ -60,4 +62,4 @@ if __name__ == "__main__":
     a = ap.parse_args()
     r, _ = run(pickle.load(open(a.cache, "rb")), a.joint)
     print(json.dumps(r, indent=1, default=float))
-    if a.out: Path(a.out).write_text(json.dumps(r, indent=1, default=float))
+    if a.out: safe_out(a.out).write_text(json.dumps(r, indent=1, default=float))

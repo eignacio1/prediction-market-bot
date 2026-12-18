@@ -11,6 +11,9 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from _fence import safe_out  # noqa: E402
+from prediction_market_bot import io_jsonl
 from prediction_market_bot.board_draws import anchor as A, legs as L, quotes as Q
 
 FLOOR = "2026-11-06T01:03:00Z"
@@ -42,22 +45,22 @@ def nfl_games(repo):
 
 def event_tickers(root, lo, hi):
     ev = defaultdict(set)
-    for f in sorted(glob.glob(os.path.join(root, "prices_*.jsonl"))):
+    for f in io_jsonl.glob_files(os.path.join(root, "prices_*.jsonl")):
         if not (lo <= f[-16:-6] <= hi):
             continue
-        for line in open(f):
+        for line in io_jsonl.open_jsonl(f):
             m = re.match(r'\{"run_ts": "[^"]+", "series_ticker": "(KX(?:NBA|NFL|NHL)[A-Z]*)", "ticker": "([^"]+)"', line)
             if m:
                 ev[m.group(2).split("-")[1]].add(m.group(2))
     return ev
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--repo", default=os.path.join(os.path.dirname(__file__), "..", ".."))
     ap.add_argument("--out")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     games = [g for g in nba_games(a.repo) + nfl_games(a.repo) if g["tip"] < FLOOR]
     ev = event_tickers(a.root, "2026-09-01", "2026-11-07")
     res = defaultdict(lambda: Counter())
@@ -88,7 +91,9 @@ def main():
     for s, c in res.items():
         print(s, dict(c))
     if a.out:
-        json.dump(dict(floor=FLOOR, counts={s: dict(c) for s, c in res.items()}, games=admitted), open(a.out, "w"), indent=1)
+        json.dump(dict(floor=FLOOR, counts={s: dict(c) for s, c in res.items()}, games=admitted), open(safe_out(a.out), "w"), indent=1)
 
 
-main()
+
+if __name__ == "__main__":
+    main()

@@ -1,7 +1,9 @@
 # Common rules, Wave 162 (SW-11, 2026-12-17)
 
 **W161's common rules apply unchanged:** frozen interfaces §1, admissibility §3 (games before 2026-11-06T01:03Z only), and standing rules §4
-(challenger only; Kelly 0; no installs; one box request per push; full suite before push; merge main in, never force-push).
+(challenger only; Kelly 0; no installs; one box request per push; merge main in, never force-push).
+**From 2026-12-18, Hard Rule 17 replaces "full suite before push" and "the window merges each PR when it is green; post when ready":**
+`python3 scripts/prepush_check.py` CLEAN, push ONCE, open the PR, handoff, END. Never wait on CI.
 See `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W161.md`.
 
 ## Ownership (touch only yours; anything else gets a GG / T)

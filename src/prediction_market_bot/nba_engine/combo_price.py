@@ -12,6 +12,10 @@ semantics not yet identified), and any leg whose player is not in the draws. Two
 are priced from the joint's shared latent but flagged ``same_player_cross_stat`` (W110.4 measured the older props layer wrong
 there; the flag keeps those rows out of scoring until the dependence is re-measured).
 
+W161.1: ``price_kalshi_combo`` is a THIN SHIM over ``board_draws.price.price_joint``: ``parse_leg`` (this module's NBA grammar) is
+unchanged and its ``ComboLeg`` is handed to the board pricer as a ``Leg``; output is golden-pinned to 1e-9 against the pre-shim code
+(``tests/test_w161_1_nba_pricer_shims.py``). The leg arrays and the joint are the board's, not a second copy.
+
 Strike convention (spread checked against the live market 2026-11-25: KXNBASPREAD-26NOV24BOSWAS-BOS19 = "Boston wins by over 18.5"): a ticker number N means "N or more" for player stats and totals
 (``KXNBATOTAL-...-219`` = total >= 219, i.e. "Over 218.5"); a spread ticker ``TEAM N`` means that team wins by >= N.
 """
@@ -21,10 +25,7 @@ import re
 from dataclasses import dataclass
 from typing import Sequence
 
-import numpy as np
-
 from prediction_market_bot.nba_engine.sgp_price import GameDraws
-from prediction_market_bot.quant import sgp as S
 
 _EVENT = re.compile(r"^(?P<series>KXNBA[A-Z0-9]*)-(?P<date>\d{2}[A-Z]{3}\d{2})(?P<away>[A-Z]{3})(?P<home>[A-Z]{3})$")
 _PLAYER = re.compile(r"^([A-Z]{2,3})([A-Z])([A-Z]+?)(\d{0,2})$")
@@ -90,53 +91,16 @@ def parse_leg(ticker: str, side: str) -> ComboLeg:
     return ComboLeg(ticker, yes, reason="unknown_series")
 
 
-def _array(g: GameDraws, leg: ComboLeg) -> np.ndarray | None:
-    """Boolean draws for one parsed leg, NO side negated; None when the draws do not carry it."""
-    if leg.kind is None:
-        return None
-    if leg.kind == "ml":
-        m = (g.home - g.away) if leg.side == "home" else (g.away - g.home)
-        a = m >= 1
-    elif leg.kind == "spread":
-        m = (g.home - g.away) if leg.side == "home" else (g.away - g.home)
-        a = m >= leg.line
-    elif leg.kind == "total":
-        a = (g.home + g.away) >= leg.line
-    elif leg.kind == "team_total":
-        a = (g.home if leg.side == "home" else g.away) >= leg.line
-    else:
-        d = g.players.get((leg.side, leg.player, leg.stat))
-        if d is None:
-            return None
-        a = np.asarray(d) >= leg.line
-    return a if leg.yes else ~a
+def _board_leg(p: ComboLeg):
+    from prediction_market_bot.board_draws.legs import Leg
+    return Leg(ticker=p.ticker, yes=p.yes, kind=p.kind, side=p.side, line=p.line, stat=p.stat, player=p.player, reason=p.reason)
 
 
 def price_kalshi_combo(g: GameDraws, legs: Sequence[tuple[str, str]]) -> dict:
     """legs = [(market_ticker, 'yes'|'no'), ...] of one combo. Returns the joint and bookkeeping (see module docstring)."""
-    parsed = [parse_leg(t, s) for t, s in legs]
-    arrays, priced, unpriced = [], [], []
-    for p in parsed:
-        a = _array(g, p)
-        if a is None:
-            unpriced.append({"ticker": p.ticker, "side": "yes" if p.yes else "no", "reason": p.reason or "player_not_in_draws"})
-        else:
-            arrays.append(a)
-            priced.append(p.ticker)
-    flags = []
-    seen: dict = {}
-    for p in parsed:
-        if p.kind == "player" and p.ticker in priced:
-            seen.setdefault((p.side, p.player), set()).add(p.stat)
-    if any(len(v) > 1 for v in seen.values()):
-        flags.append("same_player_cross_stat")
-    out = dict(n_legs=len(parsed), legs_priced=priced, legs_unpriced=unpriced, flags=flags, n_draws=g.n,
-               p_all=None, p_priced_subset=None, p_naive=None, lift=None, mc_se=None, resolved=False)
-    if not arrays:
-        return out
-    pj, pn = S.joint(*arrays), S.independent(*arrays)
-    out.update(p_priced_subset=pj, p_naive=pn, lift=(pj / pn if pn > 0 else None), mc_se=S.mc_se(pj, g.n),
-               resolved=bool(S.resolved(pj, g.n)), p_marginals=[S.marginal(a) for a in arrays])
-    if not unpriced:
-        out["p_all"] = pj
+    from prediction_market_bot.board_draws import price as PR
+    from prediction_market_bot.nba_engine.sgp_price import _View
+    out = PR.price_joint(_View(g), [_board_leg(parse_leg(t, s)) for t, s in legs])
+    if not out["legs_priced"]:
+        out.pop("p_marginals")                       # the pre-shim output carried p_marginals only when at least one leg priced
     return out

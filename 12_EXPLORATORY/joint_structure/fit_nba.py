@@ -8,6 +8,8 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import atlas_lib as A
 from prediction_market_bot.nba_engine import board_draws_nba as B, joint as J
 
@@ -135,5 +137,5 @@ if __name__ == "__main__":
     base = J.JointParams()
     best, l = search(train, base, log=lambda s: print(s, flush=True))
     out = dict(params={k: getattr(best, k) for k in asdict(best)}, train_loss=l, n_train_games=len(train), seconds=time.time() - t0)
-    json.dump(out, open(sys.argv[2], "w"), indent=1)
+    json.dump(out, open(safe_out(sys.argv[2]), "w"), indent=1)
     print(json.dumps(out, indent=1))

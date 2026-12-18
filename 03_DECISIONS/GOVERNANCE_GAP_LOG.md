@@ -3081,10 +3081,35 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Opened:** 2026-12-16 · W160.2-A · **Pillar:** PLUMBING (guards D4: one board from one engine)
 **What:** `nba_engine/engine_v2.py` `simulate` does `h[tied] += where(rng.random(tied.sum()) < 0.5, 1.0, 0.0)`: the +1 goes to home only when the flip says so, so the other half of tied draws stay tied. Measured on 400,000 v2 draws at a symmetric game (hca 0, sd 13 / 19, means 114): 1.5% of draws tied, home ML 0.4990, away ML 0.4861, summing to 0.985; a margin >= 1 leg excludes a tie for both sides, and the +1 always lands on home, so the leak also tilts toward home. The closed forms (`raw_prob`, `_surv`) treat a margin of 0 as an even split, so every closed-form price is unaffected; only draw-based prices (`props.py` / `joint.py` / `sgp_price` / `combo_price` inputs, EXP-047's team draws) read the leak. Not measured: its size on any player or combo price.
 **Fix:** `board_draws_nba._break_ties` breaks the remaining ties in the board (v2 is pinned and not edited). A fix in v2 (`a[tied & ~up] += 1`) changes every draw-based consumer's numbers and EXP-047's frozen draws, so it needs the window's ruling, not this block. Count the consumers first (`grep -rn "E2.simulate\|V.simulate\|engine_v2.simulate" src scripts`).
+**W161.1 update (2026-12-17):** (1) the board path now settles by overtime (`board_draws_nba._break_ties`: five-minute overtimes until one side leads, negative binomial points, symmetric): home ML + away ML = 1 to 1e-12 (`tests/test_w161_1_settlement.py`). (2) The legacy path (`engine_v2.simulate` -> `from_nba`, read by `scripts/nba_combo_shadow.py` and EXP-047) is unchanged and its leak pinned by a test (sum 0.984, ties 1.5%). (3) NEW, measured: v2 adds the +1 to HOME on half of the regulation ties BEFORE the board sees them, and a margin of exactly 1 made that way cannot be told from a natural one, so after overtime a symmetric game (hca 0, 400,000 draws) still prices home ML 0.5073 / away ML 0.4927: a +0.73-point home tilt from ties alone (sum is 1; the split is not 0.5). Fix needs the pre-flip tie mask (re-derive v2's draws from the same seed inside the board, or a v2 fix the window rules on); the block allowed one hunk in `_break_ties` only, so it is not done. 161.4 owns `board_draws_nba.py` and should take it; its module docstring still says ties are "broken here" by v2's flip.
 **Close when:** the window rules fix-or-document and, if fixed, every consumer's golden tests are re-pinned.
 **Measure:** PLUMBING (one engine, one set of draws; ML sides sum to 1).
 
-### GG-2090 — NHL board draws carry the wrong sign and shape for home x away goals and for period pairs (found by W161.4's atlas)
+### GG-2150 — NHL board draws key periods 1, 2, 3, "OT" but `legs.py` / `price.py` read "1P".."3P", so every NHL period leg prices as `period_not_in_draws` (found by W161.5)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-17 · W161.5 · **Pillar:** BREADTH (B1/B4: NHL period families, 8 series open 12-16) / PLUMBING
+**What:** `nhl_engine/board_draws_v1.split_periods` returns `{1: .., 2: .., 3: .., "OT": ..}`; the contract says period labels are the ones `legs.py` emits (`1P`, `2P`, `3P`), and `board_draws/price._scores` does `periods.get(leg.period)`. Pinned by `tests/test_w161_5_family_rules.py::test_nhl_period_keys_mismatch_is_real` (a draw set keyed 1..3 prices KXNHL1PTOTAL as unpriced). Separately the emitter's period shares are `uniform_unmeasured` unless supplied. So no NHL period family can be registered or priced today (W161.5 did not register them).
+**Fix:** none made (`nhl_engine` and `board_draws/price.py` are other blocks' files). Emit labelled keys (or map in `price._scores`), supply measured shares, and state the tied-period rule from the contract text; then register the period cells.
+**Close when:** a draw set built by `emit_game_draws` prices KXNHL1PTOTAL / KXNHL1PSPREAD / KXNHL1P, and a test says so.
+**Measure:** BREADTH B4 (NHL period families logging).
+
+### GG-2151 — The series survey's "registered" column is a text match on `market_type_registry.py`, so names in comments read as registered (found by W161.5)
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-17 · W161.5 · **Pillar:** PLUMBING (guards the B1 count)
+**What:** `scripts/board_draws_series_survey.py` line 81 does `re.findall(r"KX[A-Z0-9]+", registry_text)`. KXNHLTEAMTOTAL (only in a "no such series" comment, GG-217), KXNFL1QSPREAD and others were reported "registered: yes" on 12-16; only 8 NBA families were real cells. GG-217's premise (no live NHL team-total series) is also stale: 178 markets open 12-16; W161.5 registered NHL_TEAM_TOTAL.
+**Fix:** none made (not W161.5's file). Read `_SERIES_TICKER_BY_MARKET_TYPE` plus the alias map instead of the file text; re-run the survey; close GG-217 against NHL_TEAM_TOTAL.
+**Close when:** the survey's registered set equals `MARKET_TYPE_REGISTRY`'s series, by a test.
+**Measure:** PLUMBING (B1 registered denominator).
+
+### GG-2152 — Two files still state the strike rule as open or wrong after GG-2084's evidence (found by W161.5; pattern_sweep of GG-2084)
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-17 · W161.5 · **Pillar:** PROOF / PLUMBING
+**What:** W161.5 settled the rule from settled markets (`12_EXPLORATORY/anchored_delta/strike_rule_evidence.json`: YES iff value >= N in 33 series, 0 contradictions; PASSYDS undecided by data). Files that disagree or hedge: `nfl_engine/forward_test.py:6` ("YES iff value > N", wrong; GG-2084's own close condition, EXP-045 is frozen so the effect on its published look is a window question, nothing rescored) and `nfl_engine/combo_price.py:17` ("a separate open question", now answered). Files checked and already right: `nba_engine/live.py:6`, `nba_engine/ml_team_total.py:4`, `board_draws/legs.py`.
+**Fix:** none made (not W161.5's files; forward_test.py is frozen-test code). Correct the docstring and the note; read `score_exp045.py`'s comparison per GG-2084.
+**Close when:** both texts agree with `legs.STRIKE_RULE` and cite the evidence file.
+**Measure:** PROOF (EXP-045 scored on the right threshold).
+
+### GG-2155 — NHL board draws carry the wrong sign and shape for home x away goals and for period pairs (found by W161.4's atlas)
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-17 · W161.4 · **Pillar:** DEPTH (D4 NHL board) / PROOF
 **What:** 1,309 admissible 2025-26 regular-season games. Home x away regulation goals: normal-score correlation realised -0.047 [-0.090, -0.005], draws +0.033 (gap +0.079 [+0.038, +0.123], 1.2c on a two-leg parlay price). Team goals P2 x P3: realised +0.042, draws -0.008; P1 x P2: realised -0.046, draws -0.007 (0.7c, 0.6c). The positive home x away link is the engine's shared-factor dispersion `k` (`goals.simulate`); the period shapes are the multinomial split with uniform / measured-but-independent shares in `board_draws_v1.split_periods`. Neither is in W161.4's files (`player_layer_v1.py` is), so nothing was changed.
@@ -3115,3 +3140,11 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** none made; multigame margin and NHL pricing stand.
 **Close when:** the cause is read and either a date term is added or the 0.7c is documented in the multigame price flags.
 **Measure:** DEPTH D6 (multigame).
+
+### GG-2090 — The NHL board producer has no inputs on the box: no frozen engine fit and no upcoming-game feature row (found by W161.3)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-17 · W161.3 · **Pillar:** DEPTH (D6) / BREADTH (B4)
+**What:** `board_draws/producers.produce_nhl` is built and tested on fixtures, but `box_sources.NhlBoxSource` raises `nhl_inputs_not_on_box` for every game. The engine's `Fitted` (coef, k, p_home_ot, tie_odds) is only ever fit in exploratory runs (`12_EXPLORATORY/nhl_engine/run_w97_4.py` on a 2015-2025 frame from `w97_4_build.py`); the box keeps two seasons of the event store, which cannot refit it (and the shots table + xG logistic fit does not fit the evening memory gate). Nothing builds a feature row for a game that has not been played.
+**Fix:** (1) fit once off-box on seasons before 2026 and commit a hashed frozen artifact (Hard Rule 4), with its xG coefficients; (2) build the upcoming-game row on the box by appending a placeholder team-game row at the tip and running `inputs.game_features` (its sequential pass reads each game's features before folding its outcome in); (3) wire both into `NhlBoxSource.nhl` with goalie snapshot rows from the Muse store. Own block, with a PREREG for the fit's training window.
+**Close when:** `board_draws_nhl_dry` on the box reports games written > 0 with `skipped` free of `nhl_inputs_not_on_box`.
+**Measure:** DEPTH D6 / BREADTH B4 (NHL families get engine prices).

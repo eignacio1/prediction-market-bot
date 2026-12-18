@@ -1,12 +1,15 @@
 """W161.4 STRETCH: same-night cross-game dependence. For two DIFFERENT games on the same ET date, the PIT normal scores of their outcomes (home margin, total) inside each game's
 own draws should be uncorrelated (expected ~0): that is what multigame pricing (product of per-game joints) assumes. Pairs of games on one date, date-clustered bootstrap.
 NBA: 2025-26 admissible games; NHL: 2025-26 regulation goals (total). Run: PYTHONPATH=src python3 stretch_crossgame.py <nba cache> <nhl cache> <out.json>"""
-import json, pickle, sys
+import json, pickle, sys, zoneinfo
+import pandas as pd
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import atlas_lib as A
 from prediction_market_bot.nba_engine import board_draws_nba as B
 
@@ -44,7 +47,7 @@ if __name__ == "__main__":
         g = B.build_game_draws(gm["inp"], nba["model"])
         rng = np.random.default_rng(gm["gid"] % 99991)
         h, a = np.asarray(g.home, float), np.asarray(g.away, float)
-        by[gm["inp"].tip_utc.astimezone(__import__("zoneinfo").ZoneInfo("America/New_York")).date().isoformat()].append(
+        by[gm["inp"].tip_utc.astimezone(zoneinfo.ZoneInfo("America/New_York")).date().isoformat()].append(
             [A.pit_z(h - a, gm["home_pts"] - gm["away_pts"], rng), A.pit_z(h + a, gm["home_pts"] + gm["away_pts"], rng)])
     out = {"nba": pair_corr(by)}
     nhl = pickle.load(open(sys.argv[2], "rb"))
@@ -54,7 +57,7 @@ if __name__ == "__main__":
         rng = np.random.default_rng(gm["gid"] % 99991)
         ot = d.periods["OT"]
         rh, ra = np.asarray(d.home, float) - np.asarray(ot[0], float), np.asarray(d.away, float) - np.asarray(ot[1], float)
-        by[__import__("pandas").Timestamp(gm["tip"]).tz_convert("America/New_York").date().isoformat()].append([A.pit_z(rh - ra, gm["real_reg"]["home"] - gm["real_reg"]["away"], rng), A.pit_z(rh + ra, gm["real_reg"]["home"] + gm["real_reg"]["away"], rng)])
+        by[pd.Timestamp(gm["tip"]).tz_convert("America/New_York").date().isoformat()].append([A.pit_z(rh - ra, gm["real_reg"]["home"] - gm["real_reg"]["away"], rng), A.pit_z(rh + ra, gm["real_reg"]["home"] + gm["real_reg"]["away"], rng)])
     out["nhl"] = pair_corr(by)
-    Path(sys.argv[3]).write_text(json.dumps(out, indent=1))
+    safe_out(sys.argv[3]).write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))

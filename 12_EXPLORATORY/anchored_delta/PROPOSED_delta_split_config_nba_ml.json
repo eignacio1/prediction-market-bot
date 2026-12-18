@@ -1,0 +1,38 @@
+{
+ "version": "delta_split_v1_nba_ml_PROPOSED",
+ "status": "PROPOSED, NOT ACTIVE: installed only if Earl approves PREREG_H-ANCHOR-CMP-1 (FINAL DRAFT). Arms fixed from 397 pre-floor NBA moneyline games (fix_arms_out.json, input_sha256 a954fdcef609d63b39ee6d8d11dbbd54707f46e0685d906cd229c3e90b0c01d2); no forward row read.",
+ "delta_definition": "RAW engine p(YES) minus devigged market p(YES), at decision time",
+ "bin_rule": "a bin is lo < d <= hi; the first bin is d <= hi, the last is d > the last edge",
+ "bin_edges": [
+  -0.05,
+  -0.02,
+  0.02,
+  0.05
+ ],
+ "bin_labels": [
+  "engine_much_below",
+  "engine_below",
+  "agree",
+  "engine_above",
+  "engine_much_above"
+ ],
+ "scope": "sport|market_type|band, the first three parts of a leaf id",
+ "splits": [
+  {
+   "scope": "NBA|NBA_MONEYLINE|T3",
+   "bin": "engine_much_below",
+   "arm": "RIDE",
+   "source": "fix_arms_out.json",
+   "fit_games": 105,
+   "heldout_games": 59
+  },
+  {
+   "scope": "NBA|NBA_MONEYLINE|T3",
+   "bin": "engine_much_above",
+   "arm": "RIDE",
+   "source": "fix_arms_out.json",
+   "fit_games": 111,
+   "heldout_games": 49
+  }
+ ]
+}

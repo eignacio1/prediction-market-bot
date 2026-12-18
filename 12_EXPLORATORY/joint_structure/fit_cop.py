@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import fit_nba as F
 from prediction_market_bot.nba_engine import joint as J
 
@@ -32,4 +34,4 @@ if __name__ == "__main__":
         if np.abs(err).max() < 0.01:
             break
         tgt = np.clip(tgt + 0.9 * err, -0.95, 0.95)
-    json.dump(dict(cop=tgt.tolist(), history=hist, n_train_games=len(pgs), base_draws={k: r0[k]["draws"] for k in KEYS}, real=real), open(sys.argv[2], "w"), indent=1)
+    json.dump(dict(cop=tgt.tolist(), history=hist, n_train_games=len(pgs), base_draws={k: r0[k]["draws"] for k in KEYS}, real=real), open(safe_out(sys.argv[2]), "w"), indent=1)

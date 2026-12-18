@@ -185,6 +185,8 @@ Provide a concise git commit message in this format:
 
 ## Step 6 — Create SESSION_HANDOFF File, Then Generate Everything Else From It
 
+**No CI waiting (Hard Rule 17, operator 2026-12-18).** Run `python3 scripts/prepush_check.py` until CLEAN, commit, push ONCE, open the PR. That is "handed off": the landed gate below accepts it, the handoff says `MERGED: NO — PR #n awaiting window merge (prepush CLEAN)`, and you end. Never watch or poll CI; the window merges on green.
+
 **Landed gate (GG-2054, W146.4) — do this BEFORE writing the handoff.** A handoff that says "done" over commits that never reached `origin/main` is the failure that lost W139.2 and W142.5. So the work lands first (Step 8's push + merge, run for the work commits), then the handoff is written and lands in a second, small commit:
 
 ```bash
@@ -273,7 +275,7 @@ NEXT SESSION PRIMER:
    If it does NOT print OK (origin/main moved), fall back to the STANDARD path below — do not force-push or attempt a manual fast-forward through a divergence.
    A doc/governance/script-only change still gets full review value from the same-session verification already performed in Steps 0-7 (dry-run reviews, diff --stat checks, targeted reads) — a PR round-trip adds latency and token cost without adding safety here, since no `src/` behavior is at stake.]
 
-   **STANDARD path — any `src/` change, or the fast-forward precondition above failed:** open a PR (or merge conventionally) and merge it through the normal review path before ending the session, exactly as before this fix.
+   **STANDARD path — any `src/` change, or the fast-forward precondition above failed:** `python3 scripts/prepush_check.py` CLEAN, push once, open the PR, and END: do not wait for CI or the merge (Hard Rule 17; the window merges on green). Older text follows for history: open a PR (or merge conventionally) and merge it through the normal review path before ending the session, exactly as before this fix.
 4. Retire the isolated worktree (`scripts/end_session_worktree.sh`) only after the merge lands.
 5. If a merge genuinely cannot happen this session (e.g. it is gated on DS sign-off or an operator decision), say so explicitly in the SESSION_HANDOFF and register a T-NNN task for the merge itself — do not let it silently sit as an ordinary open branch.
 
