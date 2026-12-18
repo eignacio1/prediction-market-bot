@@ -1,5 +1,7 @@
 # PREREG DRAFT — H-BOARD-FAM-1: anchored draws as the first price of the 14 board families with no serving price, pooled (W161.5)
 
+> **SUPERSEDED 2026-12-18 (W162.4) by `PREREG_FINAL_H-ANCHOR-CMP-1.md`** (one merged test; arms fixed from pre-floor rows; sd, boundary and date re-derived). Kept as written for the record.
+
 **DRAFT FOR THE WINDOW / EARL. NOT FROZEN. NO FORWARD ROW EXISTS OR WAS READ.** Written 2026-12-17. **Last reviewed:** 2026-12-17. The window commits it before any first row (B-198).
 Fast lane (COMMON_RULES_W160 rule 4, as `PREREG_DRAFT_NFL_PROPS_FASTLANE_1.md`): a family with NO serving price takes the engine as its first price, shadow, Kelly 0. This draft pools the groups below into ONE test; it does not replace the NFL props fast-lane draft where they overlap (the window merges the two; the NFL rows below are the same ten series).
 

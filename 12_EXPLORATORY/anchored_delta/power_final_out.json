@@ -1,0 +1,165 @@
+{
+ "n_games": 397,
+ "kept_bins": {
+  "engine_much_below": "RIDE",
+  "engine_much_above": "RIDE"
+ },
+ "games_where_split_arm_applies": 324,
+ "all": {
+  "n": 397,
+  "route_A_mean_net": 0.0232,
+  "route_B_mean_net": -0.0578,
+  "contrast_mean": 0.081,
+  "contrast_sd": 0.5774,
+  "games_where_routes_differ": 335
+ },
+ "heldout_last_third": {
+  "n": 132,
+  "route_A_mean_net": 0.0196,
+  "route_B_mean_net": -0.0502,
+  "contrast_mean": 0.0698,
+  "contrast_sd": 0.5789,
+  "games_where_routes_differ": 116
+ },
+ "sd_used": 0.5789,
+ "n_needed_80pct_one_sided_05": {
+  "effect_0.03": 2304,
+  "effect_0.04": 1296,
+  "effect_0.05": 830,
+  "effect_0.06": 576,
+  "effect_0.08": 324
+ },
+ "n_target_effect_0.05": 830,
+ "looks": [
+  {
+   "n": 100,
+   "t": 0.12,
+   "alpha_spent": 0.0,
+   "z_crit": 5.526,
+   "min_mean_to_support": 0.3199
+  },
+  {
+   "n": 200,
+   "t": 0.241,
+   "alpha_spent": 7e-05,
+   "z_crit": 3.825,
+   "min_mean_to_support": 0.1566
+  },
+  {
+   "n": 300,
+   "t": 0.361,
+   "alpha_spent": 0.00111,
+   "z_crit": 3.058,
+   "min_mean_to_support": 0.1022
+  },
+  {
+   "n": 400,
+   "t": 0.482,
+   "alpha_spent": 0.00475,
+   "z_crit": 2.593,
+   "min_mean_to_support": 0.0751
+  },
+  {
+   "n": 500,
+   "t": 0.602,
+   "alpha_spent": 0.01156,
+   "z_crit": 2.271,
+   "min_mean_to_support": 0.0588
+  },
+  {
+   "n": 600,
+   "t": 0.723,
+   "alpha_spent": 0.02115,
+   "z_crit": 2.03,
+   "min_mean_to_support": 0.048
+  },
+  {
+   "n": 700,
+   "t": 0.843,
+   "alpha_spent": 0.03283,
+   "z_crit": 1.841,
+   "min_mean_to_support": 0.0403
+  },
+  {
+   "n": 800,
+   "t": 0.964,
+   "alpha_spent": 0.04589,
+   "z_crit": 1.686,
+   "min_mean_to_support": 0.0345
+  },
+  {
+   "n": 830,
+   "t": 1.0,
+   "alpha_spent": 0.05,
+   "z_crit": 1.645,
+   "min_mean_to_support": 0.0331
+  }
+ ],
+ "calendar_one_sport_alone": {
+  "NBA": {
+   "per_week": 49,
+   "start_assumed": "2027-01-04",
+   "end_assumed": "2027-04-12",
+   "games_by_season_end": 686,
+   "note": "49 a week: the 12-17 draft's figure",
+   "mde_at_season_end": 0.055,
+   "first_judgeable": {
+    "effect_0.05": {
+     "n": 830,
+     "date": "past season end: not judged this season"
+    },
+    "effect_0.08": {
+     "n": 324,
+     "date": "2027-02-19"
+    }
+   }
+  },
+  "NHL": {
+   "per_week": 48,
+   "start_assumed": "2027-01-04",
+   "end_assumed": "2027-04-17",
+   "games_by_season_end": 706,
+   "note": "~1,312 games / 27 weeks, ASSUMED",
+   "mde_at_season_end": 0.0542,
+   "first_judgeable": {
+    "effect_0.05": {
+     "n": 830,
+     "date": "past season end: not judged this season"
+    },
+    "effect_0.08": {
+     "n": 324,
+     "date": "2027-02-20"
+    }
+   }
+  },
+  "NFL": {
+   "per_week": 16,
+   "start_assumed": "2027-01-04",
+   "end_assumed": "2027-02-14",
+   "games_by_season_end": 29,
+   "note": "week 18 + 13 postseason games = 29, ASSUMED; ends at the Super Bowl",
+   "mde_at_season_end": 0.2674,
+   "first_judgeable": {
+    "effect_0.05": {
+     "n": 830,
+     "date": "past season end: not judged this season"
+    },
+    "effect_0.08": {
+     "n": 324,
+     "date": "past season end: not judged this season"
+    }
+   }
+  }
+ },
+ "pooled_NBA_NHL_per_week_while_both_run": 97,
+ "pooled_NBA_NHL_first_judgeable": {
+  "effect_0.05": {
+   "n": 830,
+   "date": "2027-03-04"
+  },
+  "effect_0.08": {
+   "n": 324,
+   "date": "2027-01-27"
+  }
+ }
+}

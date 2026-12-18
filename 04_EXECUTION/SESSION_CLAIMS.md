@@ -1739,4 +1739,7 @@
 | 2026-12-16T03:50:45Z | W160.4 | CLOSED — W160.4/4-A: NHL engine emits GameDraws + skater/goalie layer; two PREREG drafts; default OFF, no runner; PR 795. (commit `feaa7b6`) |
 | 2026-12-17T00:52:23Z | W160.5 | CLOSED — W160.5 NFL player layer on board_v3 draws + GameDraws adapter + 2 PREREG drafts; PR 797 merged, default OFF. (commit `a2ad580`) |
 | 2026-12-17T01:02:58Z | W160.1 | CLOSED — W160.1: one shared board (GameDraws contract, ticker->Leg, one pricer, NBA + MLB adapters, dual-p routing record, challenger runner default OFF); golden to 1e-9 against the three pricers it will replace; nothing switched on (commit `4568827`) |
+| 2026-12-18T15:49:25Z | TBD | W162.4 engine-delta split + anchored PREREG final + demo-book PREREG draft + demo_book_funnel_read; PURPOSE: DEPTH D5(b) applied / EXECUTION E1-E3 / PROOF P3 (split buildable, 2 PREREGs ready, funnel reader) |
 | 2026-12-18T15:40:22Z | TBD | W162.2 props + parlays scored vs anchored engine/stand-in/mid (PURPOSE: DEPTH D5(b)/PROOF - coverage table + scorer; measure: families with admissible quotes counted, engine-vs-standin per family routed) |
+| 2026-12-18T16:28:19Z | W162.4 | CLOSED — W162.4: engine delta as a router split (OFF, golden-tested), one final anchored PREREG with pre-floor arms, demo-book execution PREREG draft, box key demo_book_funnel_read (commit `see PR`) |
+| 2026-12-18T16:28:38Z | W162.4 | CLOSED — merge confirmed, HEAD (149782f) is ancestor of origin/main — engine delta split (OFF), final anchored PREREG, demo-book PREREG draft, funnel read key; PR 810 merged |

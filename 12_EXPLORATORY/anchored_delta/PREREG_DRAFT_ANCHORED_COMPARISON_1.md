@@ -1,5 +1,7 @@
 # PREREG DRAFT — H-ANCHOR-CMP-1: router(anchored p + the engine-vs-market delta split) vs router(serving p), pooled (W161.5)
 
+> **SUPERSEDED 2026-12-18 (W162.4) by `PREREG_FINAL_H-ANCHOR-CMP-1.md`** (one merged test; arms fixed from pre-floor rows; sd, boundary and date re-derived). Kept as written for the record.
+
 **DRAFT FOR EARL, brought by the window at wave close. NOT FROZEN. NO FORWARD ROW EXISTS OR WAS READ.** Written 2026-12-17. **Last reviewed:** 2026-12-17.
 It REPLACES the comparison in `PREREG_DRAFT_NBA_BOARD_1.md` / `NHL_BOARD_1` / `NFL_BOARD_1` (router(raw engine p) vs router(serving p)), as the W161 shape memo holds (approve nothing that gap 1 obsoletes). It is written beside them, not over them: the window decides which to freeze.
 
