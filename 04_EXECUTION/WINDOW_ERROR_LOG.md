@@ -624,3 +624,10 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fix:** applied before send.
 - **Rule (tightened):** for every block step that names a data source, a runner or a time window, the window writes down where that thing is and
   whether it exists today, BEFORE the audit.
+
+## W112 - 2026-12-18 21:30Z (SW-11) - 163.2 sized at ~3 h, actually ~5 h: the window asked for "ALL pre-floor NFL games" without costing the data pull
+- **What:** the block said "Coverage on ALL pre-floor NFL games (not a 40-game sample)". 2025 markets sit behind Kalshi's historical endpoint, which
+  takes one candle call per ticker: ~1.2 games/min, so 288 games is ~4 h of collection before any scoring.
+- **Why:** I wrote "more clusters" as a goal and never estimated what it costs to pull.
+- **Rule:** any block step that pulls external data states a cap (games or minutes). The window costs it before writing: calls x rate.
+  Default cap: 60 minutes of collection, then score what exists.
