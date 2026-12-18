@@ -113,19 +113,42 @@ def _seed(inp: GameInputs) -> int:
     return int(hashlib.sha256(f"{MODEL_ID}|{inp.game_id}|{inp.as_of.isoformat()}".encode()).hexdigest()[:8], 16) % 2_000_003
 
 
+OT_MINUTES, GAME_MINUTES = 5.0, 48.0
+OT_DISPERSION = 1.5      # variance / mean of one team's points in one overtime. ASSUMED, not measured: it widens the OT margin and adds
+                         # points to the total, it cannot move a moneyline (the two sides are exchangeable in overtime).
+MAX_OT = 12
+
+
 def _break_ties(h: np.ndarray, a: np.ndarray, rng: np.random.Generator):
+    """Settle a regulation tie the way the NBA does: play five-minute overtimes until one side leads (W161.1; was a coin flip worth one
+    point, which left the winner's margin at 1 and the total unchanged). Each team scores a negative binomial with mean
+    ``score * 5 / 48`` (its own regulation scoring rate over five minutes) and variance ``OT_DISPERSION`` times that mean, so both
+    teams' final scores, and with them the margin, total, team totals and the player layer's team points, include the overtime
+    points. Overtime is symmetric: given a tie, home and away are equally likely to lead, so home ML + away ML = 1 on every draw.
+    Draws that are not tied are returned untouched. If ``MAX_OT`` overtimes all tie (about 1e-10 of ties) a fair coin gives one point."""
     h, a = h.copy(), a.copy()
-    tied = h == a
-    if tied.any():
-        up = rng.random(int(tied.sum())) < 0.5
-        idx = np.flatnonzero(tied)
-        h[idx[up]] += 1.0
-        a[idx[~up]] += 1.0
+    for _ in range(MAX_OT):
+        idx = np.flatnonzero(h == a)
+        if idx.size == 0:
+            return h, a
+        mu = np.maximum(h[idx] * (OT_MINUTES / GAME_MINUTES), 1e-6)          # a zero score cannot make the size parameter zero
+        r, p = mu / (OT_DISPERSION - 1.0), 1.0 / OT_DISPERSION
+        h[idx] += rng.negative_binomial(r, p)
+        a[idx] += rng.negative_binomial(r, p)
+    idx = np.flatnonzero(h == a)
+    up = rng.random(idx.size) < 0.5
+    h[idx[up]] += 1.0
+    a[idx[~up]] += 1.0
     return h, a
 
 
-def build_game_draws(inp: GameInputs, model: MeansModel) -> GameDraws:
-    """Simulate one game once: v4_pam (or v4) means -> team scores -> joint player layer on the same draws -> contract ``GameDraws``."""
+def build_game_draws(inp: GameInputs, model: MeansModel, joint_version: str = J.DEFAULT_VERSION) -> GameDraws:
+    """Simulate one game once: v4_pam (or v4) means -> team scores -> joint player layer on the same draws -> contract ``GameDraws``.
+
+    ``joint_version`` (W161.4) picks the player layer's dependence parameters by id (``joint.VERSIONS``). The default leaves ``model.joint`` as given, so
+    default output is unchanged (bit-identical); a named version replaces it, names itself in ``inputs_stamp["joint_version"]`` and moves no team score."""
+    if joint_version != J.DEFAULT_VERSION:
+        model = replace(model, joint=J.params_for(joint_version))
     _check_point_in_time(inp)
     m, t, source, why = team_means(model, inp.means)
     seed = _seed(inp)
@@ -142,6 +165,8 @@ def build_game_draws(inp: GameInputs, model: MeansModel) -> GameDraws:
     stamp = {n: f"{src} @ {ts.isoformat()}" for n, (src, ts) in sorted(inp.stamps.items())}
     stamp["means"] = source if source == "v4_pam" else f"v4 (fallback, pam_missing: {why})"
     stamp["engine_params"] = f"{MODEL_ID} sha {model.sha()}"
+    if joint_version != J.DEFAULT_VERSION:
+        stamp["joint_version"] = joint_version
     stamp["mean_margin_total"] = f"{m:.4f} / {t:.4f}"
     return from_nba(h, a, {"home": (inp.home_names, jd["home"]), "away": (inp.away_names, jd["away"])}, seed=seed, model_id=MODEL_ID,
                     game_id=inp.game_id, as_of=inp.as_of.isoformat(), inputs_stamp=stamp)
@@ -150,8 +175,8 @@ def build_game_draws(inp: GameInputs, model: MeansModel) -> GameDraws:
 class BoardDrawsCache:
     """One ``GameDraws`` per (game, as_of); a repeat returns the cached object, a repeat with changed inputs raises."""
 
-    def __init__(self, model: MeansModel) -> None:
-        self.model, self._d, self.builds = model, {}, 0
+    def __init__(self, model: MeansModel, joint_version: str = J.DEFAULT_VERSION) -> None:
+        self.model, self.joint_version, self._d, self.builds = model, joint_version, {}, 0
 
     @staticmethod
     def _fingerprint(inp: GameInputs) -> str:
@@ -168,7 +193,7 @@ class BoardDrawsCache:
             if self._d[key][0] != fp:
                 raise ValueError(f"{key}: inputs changed at the same as_of; use a new as_of")
             return self._d[key][1]
-        g = build_game_draws(inp, self.model)
+        g = build_game_draws(inp, self.model, self.joint_version)
         self._d[key] = (fp, g)
         self.builds += 1
         return g

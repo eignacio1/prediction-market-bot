@@ -34,6 +34,20 @@ from .inputs import expected_xg
 
 MODEL_ID = "nhl_engine_player_layer_v1"
 
+# W161.4 versioned dependence corrections. ``s_share`` = sd of a per-draw, per-skater log-normal (mean one) on the scoring / assist weights: who scores a
+# given goal varies from night to night (line deployment, power-play time, a hot night) beyond the history-based share, which LOWERS a skater's correlation with his
+# team's goals without touching the team's goals (the allocation still sums to them). 0 = the base layer, bit-identical (no random number is consumed).
+# NO correction id is published: s_share = 0.8 (fitted on 2025-26 games before 2026-01-20) closed the skater gaps held out but worsened skater-leg marginal Brier by +0.0010
+# [+0.0006, +0.0014] (n = 8,624 legs, 539 games). Hypothesis closed (H-W161.4-NHL-SHARE, parked for R&D); the knob stays so a later fit can register an id. Report: 12_EXPLORATORY/joint_structure/RESULT_W161_4.md.
+LAYER_VERSIONS: dict = {"base": {"s_share": 0.0}}
+DEFAULT_VERSION = "base"
+
+
+def layer_params(version: str = DEFAULT_VERSION) -> dict:
+    if version not in LAYER_VERSIONS:
+        raise KeyError(f"unknown joint_version {version!r}; known: {sorted(LAYER_VERSIONS)}")
+    return LAYER_VERSIONS[version]
+
 
 @dataclass(frozen=True)
 class LeagueRates:
@@ -110,8 +124,8 @@ def _pick(rng, w: np.ndarray) -> np.ndarray:
     return np.where(tot > 0, idx, -1)
 
 
-def allocate_side(goals: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates, pp_goal_share: float, rng) -> dict:
-    """{pid: {'goals': (n,), 'assists': (n,)}} for one side. ``goals`` = regulation goals per draw."""
+def allocate_side(goals: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates, pp_goal_share: float, rng, s_share: float = 0.0) -> dict:
+    """{pid: {'goals': (n,), 'assists': (n,)}} for one side. ``goals`` = regulation goals per draw. ``s_share`` > 0: see ``LAYER_VERSIONS``."""
     n, K = len(goals), len(skaters)
     if K < 3:
         raise ValueError("a side needs at least 3 skaters to carry two assists")
@@ -124,6 +138,11 @@ def allocate_side(goals: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates,
         raise ValueError("no skater has positive weight")
     g_out = np.zeros((n, K), dtype=np.int64)
     a_out = np.zeros((n, K), dtype=np.int64)
+    if s_share > 0:                                   # per-draw nightly share noise (mean one); drawn BEFORE the goal loop so s_share = 0 changes no stream
+        ns = np.exp(s_share * rng.standard_normal((n, K)) - 0.5 * s_share ** 2)
+        na = np.exp(s_share * rng.standard_normal((n, K)) - 0.5 * s_share ** 2)
+    else:
+        ns = na = None
     p0, p1, p2 = lg.assist_split
     for j in range(int(goals.max()) if n else 0):
         live = goals > j
@@ -131,12 +150,16 @@ def allocate_side(goals: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates,
             break
         is_pp = (rng.random(n) < pp_goal_share) & live
         W = np.where(is_pp[:, None], w_pp[None, :], w_ev[None, :]) * live[:, None]
+        if ns is not None:
+            W = W * ns
         sc = _pick(rng, W)
         rows = np.where(live)[0]
         g_out[rows, sc[rows]] += 1
         u = rng.random(n)
         n_ast = np.where(u < p0, 0, np.where(u < p0 + p1, 1, 2)) * live
         A = np.where(is_pp[:, None], a_pp[None, :], a_ev[None, :]) * live[:, None]
+        if na is not None:
+            A = A * na
         A[np.arange(n)[live], sc[live]] = 0.0
         first = _pick(rng, A)
         ok1 = (n_ast >= 1) & (first >= 0)
@@ -186,7 +209,8 @@ def goalie_draws(lam_opp: float, goalies: Sequence[Goalie], snap_side: Optional[
 
 
 def add_player_layer(d: GameDraws, *, skaters: Mapping[str, Sequence[Skater]], goalies: Mapping[str, Sequence[Goalie]], league: LeagueRates,
-                     lam: Mapping[str, float], pp_goal_share: Optional[Mapping[str, float]] = None, seed: int = 0) -> GameDraws:
+                     lam: Mapping[str, float], pp_goal_share: Optional[Mapping[str, float]] = None, seed: int = 0,
+                     joint_version: str = DEFAULT_VERSION) -> GameDraws:
     """``d`` with ``players`` filled. ``skaters`` / ``goalies``: {'home': [...], 'away': [...]}; ``lam``: the regulation-goal rates {'home': lam_h, 'away': lam_a}
     (``d.inputs_stamp['rates']`` carries them). Team goals, periods and every other field of ``d`` are unchanged."""
     if d.periods is None or "OT" not in d.periods:
@@ -198,7 +222,7 @@ def add_player_layer(d: GameDraws, *, skaters: Mapping[str, Sequence[Skater]], g
         team = np.asarray(d.home if idx == 0 else d.away)
         reg = team - np.asarray(d.periods["OT"][idx])
         ppg = (pp_goal_share or {}).get(side, league.pp_goal_share)
-        alloc = allocate_side(reg, skaters[side], league, float(ppg), rng)
+        alloc = allocate_side(reg, skaters[side], league, float(ppg), rng, layer_params(joint_version)["s_share"])
         for pid, a in alloc.items():
             players[(side, pid, "goals")] = a["goals"]
             players[(side, pid, "assists")] = a["assists"]
@@ -211,6 +235,8 @@ def add_player_layer(d: GameDraws, *, skaters: Mapping[str, Sequence[Skater]], g
     new_stamp = dict(d.inputs_stamp)
     new_stamp["player_layer"] = {"source": MODEL_ID, "league": dataclasses.asdict(league), "sides": stamp,
                                  "note": "skater / goalie counts and lineup are caller-supplied, point-in-time; tie-break goal not allocated"}
+    if joint_version != DEFAULT_VERSION:
+        new_stamp["player_layer"]["joint_version"] = joint_version
     return dataclasses.replace(d, players=players, inputs_stamp=new_stamp)
 
 

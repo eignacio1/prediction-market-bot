@@ -49,6 +49,10 @@ class JointParams:
     s_tmin: float = 0.0             # sd of a team-level log-minutes shock shared by all named players (game script, rotation)
     gamma_ast: float = 0.0          # elasticity of a player's assists to his teammates' made shots (team points less his own, vs expectation)
     gamma_reb: float = 0.0          # elasticity of rebounds to the game's misses (opponent points below expectation -> more misses)
+    # W161.4 copula: None = off (the default; no random number is consumed, output bit-identical). (r_pr, r_pa, r_ra) = target Gaussian-copula (normal-score) correlations of a
+    # player's (points, rebounds), (points, assists), (rebounds, assists). Each player's rebound and assist draws are REORDERED across draws to follow a latent with that
+    # correlation (Iman-Conover): every marginal is exactly unchanged, points / threes / team scores are never touched.
+    cop: tuple | None = None
 
 
 @dataclass(frozen=True)
@@ -136,7 +140,36 @@ def simulate_team(team_pts: np.ndarray, margin_abs: np.ndarray, roster: JointRos
     reb = _nb(rate["rebounds"][None, :] * minutes * pace[:, None] ** p.beta_reb * miss * np.exp(p.s_reb * u - 0.5 * p.s_reb ** 2), p.r_reb, rng)
     ast = _nb(rate["assists"][None, :] * minutes * pace[:, None] ** p.beta_ast * makes * np.exp(p.s_ast * u - 0.5 * p.s_ast ** 2),
               p.r_ast, rng)
+    if p.cop is not None:
+        # its own stream (seeded by the draws themselves): the shared ``rng`` is not advanced, so every other draw is identical to the base layer's
+        reb, ast = _cross_stat_copula(pts, reb, ast, p.cop, np.random.default_rng([int(T.sum()) & 0xFFFFFFFF, 161]))
     return JointDraws(roster.players, {"points": pts, "rebounds": reb, "assists": ast, "threes": threes}, rest, minutes, pace)
+
+
+def _cross_stat_copula(pts: np.ndarray, reb: np.ndarray, ast: np.ndarray, cop: tuple, rng: np.random.Generator):
+    """Reorder each player's rebound and assist draws so that (points, rebounds, assists) follow a Gaussian copula with correlations ``cop`` = (r_pr, r_pa, r_ra), points
+    kept as drawn. Marginals are exactly preserved (a permutation of the same values per player). The (rebounds, assists) latent is drawn conditionally on points' own
+    normal scores, so the points' link to the team's total and margin is untouched."""
+    from scipy.special import ndtri
+    a, b, c = cop
+    cov = np.array([[1 - a * a, c - a * b], [c - a * b, 1 - b * b]])
+    if np.linalg.eigvalsh(cov)[0] < -1e-12:
+        raise ValueError(f"copula correlations {cop} are not a valid correlation matrix")
+    L = np.linalg.cholesky(cov + 1e-12 * np.eye(2))
+    n, k = pts.shape
+    out_r, out_a = np.empty_like(reb), np.empty_like(ast)
+    for j in range(k):
+        order = np.lexsort((rng.random(n), pts[:, j]))                 # ranks of points, ties broken at random
+        zp = np.empty(n)
+        zp[order] = ndtri((np.arange(n) + 0.5) / n)
+        e = rng.standard_normal((n, 2))
+        zr = a * zp + L[0, 0] * e[:, 0]
+        za = b * zp + L[1, 0] * e[:, 0] + L[1, 1] * e[:, 1]
+        for src, z, dst in ((reb[:, j], zr, out_r), (ast[:, j], za, out_a)):
+            rk = np.empty(n, dtype=np.int64)
+            rk[np.argsort(z, kind="stable")] = np.arange(n)
+            dst[:, j] = np.sort(src)[rk]
+    return out_r, out_a
 
 
 def price_game(home_pts: np.ndarray, away_pts: np.ndarray, home: JointRoster, away: JointRoster,
@@ -157,3 +190,23 @@ def price_game(home_pts: np.ndarray, away_pts: np.ndarray, home: JointRoster, aw
 
 def with_params(**kw) -> JointParams:
     return replace(JointParams(), **kw)
+
+
+# ---------------------------------------------------------------- versioned dependence corrections (W161.4)
+# "base" is the W113.3 fit and stays the default everywhere. A correction is a COMPLETE parameter set selectable by id; team scores, means and every game-line /
+# team-total price are untouched by construction (only this player layer reads the params).
+# w161_4_nba_a: copula on each player's (points, rebounds, assists), ``cop`` targets calibrated on 2025-26 games that tipped before 2026-02-11 ET (130 sampled games,
+# 1,500 draws; targets iterated until the draws' jittered normal-score correlations equal the realised ones), held out 2026-02-11 .. 2026-04-12. A first attempt that moved the
+# latent scales (s_min, s_use, ...) closed the same gaps but WORSENED every stat's marginal Brier by +0.002..+0.006 (held out, intervals excluding 0): closed in the report,
+# parked for R&D. The copula permutes values, so marginals are identical by construction. Report: 12_EXPLORATORY/joint_structure/RESULT_W161_4.md (fit_cop.py).
+VERSIONS: dict = {
+    "base": JointParams(),
+    "w161_4_nba_a": JointParams(cop=(0.2728, 0.1653, 0.2066)),
+}
+DEFAULT_VERSION = "base"
+
+
+def params_for(version: str = DEFAULT_VERSION) -> JointParams:
+    if version not in VERSIONS:
+        raise KeyError(f"unknown joint_version {version!r}; known: {sorted(VERSIONS)}")
+    return VERSIONS[version]

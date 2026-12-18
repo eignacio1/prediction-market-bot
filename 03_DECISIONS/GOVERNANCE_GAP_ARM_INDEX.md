@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 237 of 249 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 242 of 254 are auto and unreviewed.
 
-**Counts:** Core=180 (142 OPEN), MLB=21 (7 OPEN), NBA=28 (18 OPEN), NHL=20 (15 OPEN) — 249 live gaps.
+**Counts:** Core=181 (143 OPEN), MLB=21 (7 OPEN), NBA=30 (20 OPEN), NHL=22 (17 OPEN) — 254 live gaps.
 
-## Core (180)
+## Core (181)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -186,6 +186,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2083 — OPEN · LOW _(auto)_: `engine_v2.simulate` documents "ties are broken by a coin flip" but leaves about half of tied draws tied, so h
 - GG-2151 — OPEN · LOW _(auto)_: The series survey's "registered" column is a text match on `market_type_registry.py`, so names in comments rea
 - GG-2152 — OPEN · LOW _(auto)_: Two files still state the strike rule as open or wrong after GG-2084's evidence (found by W161.5; pattern_swee
+- GG-2092 — OPEN · MEDIUM _(auto)_: NFL player legs are conditionally independent given the game draw: QB x receiver parlays are priced 4-5c too l
 
 ## MLB (21)
 
@@ -211,7 +212,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2065 — OPEN · LOW _(auto)_: visual_tree_data parses fill_join_read with its own regex that lists only ALL / NBA / NFL / NHL / MLB, so the 
 - GG-2075 — OPEN · MEDIUM _(auto)_: COMMON_RULES_W154 rule 3 and block 154.4 disagree on NBA / NHL rows before 2026-11-12, so the family CLV reade
 
-## NBA (28)
+## NBA (30)
 
 - GG-027 — OPEN · LOW: PAM Integration Incomplete Across Bands: T2/T3/T5 Have No Archetype Wiring; Environment Classifier Not Built
 - GG-056 — PLAN ACCEPTED · MEDIUM: NBA Main Pool Dormant at 24.9% Drawdown; No Reactivation Plan Before October Resume
@@ -241,8 +242,10 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2046 — OPEN · HIGH _(auto)_: NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provi
 - GG-2070 — OPEN · MEDIUM _(auto)_: Muse's NBA lineups source (parlae.io) is gone: both 12-08 slots MISSED, and no NBA lineup or referee snapshot 
 - GG-2081 — OPEN · MEDIUM _(auto)_: Two pot-of-gold writers have no memory or disk bound the window can read: the NBA combo run line carries no RS
+- GG-2091 — OPEN · LOW _(auto)_: NBA player points over-link to the team total and teammates' points are too negative; the latent-scale route t
+- GG-2093 — OPEN · LOW _(auto)_: NBA draws carry no night-level scoring shift: totals of two games on one night correlate +0.045 (found by W161
 
-## NHL (20)
+## NHL (22)
 
 - GG-403 — PARTIALLY RESOLVED · MEDIUM _(auto)_: NHL Kalshi OT/SO settlement treatment and TEAM_ALIASES unverified
 - GG-405 — OPEN · LOW _(auto)_: NHL shadow: T1 abstentions uninvestigated, T3 cron-window coverage and 2026 schedule match unverified, travel 
@@ -264,3 +267,5 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2078 — OPEN · MEDIUM _(auto)_: The NHL precomputed-filters file is stamped with the bytes of three code files, so a deploy of any of them sen
 - GG-2082 — OPEN · LOW _(auto)_: NHL-only multigame combos have no pricer: 3,950 open, none priceable end to end (found by W156.4's count)
 - GG-2150 — OPEN · MEDIUM _(auto)_: NHL board draws key periods 1, 2, 3, "OT" but `legs.py` / `price.py` read "1P".."3P", so every NHL period leg 
+- GG-2155 — OPEN · MEDIUM _(auto)_: NHL board draws carry the wrong sign and shape for home x away goals and for period pairs (found by W161.4's a
+- GG-2090 — OPEN · MEDIUM _(auto)_: The NHL board producer has no inputs on the box: no frozen engine fit and no upcoming-game feature row (found 
