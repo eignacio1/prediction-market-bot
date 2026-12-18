@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Pre-push check: the CI failures a terminal can see in ~1-2 minutes locally, BEFORE pushing.
+
+Operator 2026-12-18 09:16 PT: terminals must stop pushing and waiting on CI for checks they can run themselves.
+Run this before EVERY push. It runs:
+  1. every step of the Docs Guard workflow (.github/workflows/docs_guard.yml), read from the workflow so it never drifts;
+  2. the repo-invariant tests that CI most often fails on (isolation, ledger reads, registries, host guard);
+  3. the tests for what this branch changed (changed tests + tests that name a changed module).
+Exit 0 = push. Exit 1 = fix first. Tests that cannot even be collected on this machine's Python
+(missing optional deps) are listed as ENV-SKIP, not failures; CI on 3.11 covers them.
+CI stays as the final record on the PR. NOBODY polls it: push once, write the handoff, end. The window merges on green.
+
+Usage: python3 scripts/prepush_check.py [--base origin/main] [--max-tests 60]
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+GUARD_WF = ROOT / ".github" / "workflows" / "docs_guard.yml"
+INVARIANT_TESTS = [
+    "tests/test_exploratory_isolation.py", "tests/test_no_param_ledger_reads.py", "tests/test_no_whole_file_ledger_reads.py",
+    "tests/test_runtime_registry.py", "tests/test_asset_registry.py", "tests/test_hypothesis_registry_check.py",
+    "tests/test_doc_registry.py", "tests/test_kalshi_host_guard.py", "tests/test_approval_path_invariants.py",
+    "tests/test_market_type_registry.py",
+]
+
+
+def sh(cmd: str, timeout: int = 600) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+
+
+def guard_steps() -> list[str]:
+    steps = []
+    for line in GUARD_WF.read_text().splitlines():
+        m = re.match(r"\s*run:\s*(python3? .+)$", line)
+        if m:
+            steps.append(m.group(1).strip())
+    return steps
+
+
+def changed_files(base: str) -> list[str]:
+    sh(f"git fetch -q origin {base.split('/', 1)[-1]}")
+    out = sh(f"git diff --name-only {base}...HEAD; git diff --name-only; git diff --name-only --cached; "
+             f"git ls-files --others --exclude-standard").stdout.split()
+    return sorted(set(f for f in out if (ROOT / f).exists()))
+
+
+def tests_for(changed: list[str], cap: int) -> list[str]:
+    tests = {f for f in changed if re.match(r"tests/test_.*\.py$", f)}
+    stems = {Path(f).stem for f in changed if f.endswith(".py") and (f.startswith("src/") or f.startswith("scripts/"))}
+    stems = {s for s in stems if s not in ("__init__", "__main__") and len(s) > 3}
+    for s in sorted(stems):
+        r = sh(f"grep -rlw --include='test_*.py' {s} tests")
+        tests.update(r.stdout.split())
+    return sorted(tests)[:cap]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", default="origin/main")
+    ap.add_argument("--max-tests", type=int, default=60)
+    a = ap.parse_args()
+    t0 = time.time()
+    bad = []
+    for step in guard_steps():
+        r = sh(step)
+        ok = r.returncode == 0
+        print(("ok    " if ok else "FAIL  ") + "guard: " + step)
+        if not ok:
+            bad.append(step)
+            print("      " + (r.stdout + r.stderr).strip().splitlines()[-1][:200] if (r.stdout + r.stderr).strip() else "")
+    changed = changed_files(a.base)
+    tests = sorted(set(t for t in INVARIANT_TESTS if (ROOT / t).exists()) | set(tests_for(changed, a.max_tests)))
+    print(f"tests: {len(tests)} files ({len(changed)} changed files vs {a.base})")
+    if tests:
+        r = sh("python3 -m pytest -q -p no:cacheprovider --continue-on-collection-errors " + " ".join(tests), timeout=1200)
+        tail = (r.stdout + r.stderr).strip().splitlines()
+        env = [l for l in tail if l.startswith("ERROR ") and ("ModuleNotFoundError" in r.stdout or "ImportError" in r.stdout)]
+        fails = [l for l in tail if l.startswith("FAILED ")]
+        for l in env:
+            print("ENV-SKIP " + l[6:] + "  (cannot collect on this Python; CI 3.11 covers it)")
+        for l in fails:
+            print("FAIL  " + l[7:])
+        if fails:
+            bad.append(f"{len(fails)} test(s)")
+        print("      " + (tail[-1] if tail else "no pytest output"))
+    print(f"prepush_check: {'CLEAN, push' if not bad else 'FIX FIRST: ' + '; '.join(bad)}  ({time.time() - t0:.0f}s)")
+    marker = Path(sh("git rev-parse --git-dir").stdout.strip() or ".git")
+    marker = marker if marker.is_absolute() else ROOT / marker
+    head = sh("git rev-parse HEAD").stdout.strip()
+    dirty = sh("git status --porcelain --untracked-files=no").stdout.strip()
+    if not bad and head and not dirty:
+        (marker / "prepush_clean").write_text(head)   # read by scripts/session_landed_check.sh (HANDED OFF state)
+    elif not bad and dirty:
+        print("note: uncommitted changes, so no CLEAN marker was written. Commit, then re-run, before the push.")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

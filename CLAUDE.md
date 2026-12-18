@@ -249,3 +249,10 @@ re-verified against that day's logs — skipping it once lost a betting day irre
     block is checked against the code every session (`scripts/claude_md_now.py`). When the operator states doctrine, it goes into
     DOCTRINE.md — and here, if it changes the rules or the state above — the same turn. At every wave close the window regenerates the
     Right-now block (`python3 scripts/claude_md_now.py --write`) and rewrites the window-maintained lines.
+
+17. **Terminals never wait on CI** (operator 2026-12-18 09:16 PT: "I'm sick of every single one of our fucking terminals running useless CI's that
+    waste incessant amount of time for shit they can run manually"). Before the ONE push: `python3 scripts/prepush_check.py` (every Docs Guard
+    step + the repo-invariant tests + the tests for what you changed, ~2 min) must say CLEAN. Push once, open the PR, write the handoff, end:
+    `session_landed_check.sh` accepts "HANDED OFF" (open PR at your exact HEAD + prepush CLEAN). Never `gh run watch`, `gh pr checks`, or a
+    sleep loop on check runs (the `no_ci_wait.sh` hook blocks them). The window merges on green and owns CI-only failures; a failure CI finds
+    that prepush missed gets added to prepush_check.py the same day.

@@ -57,7 +57,8 @@ price_leg(g, leg, w=None); price_joint(g, legs, w=None); price_combo(draws, comb
 - **Nothing is switched on or installed by a block.** Blocks build, test and measure. The window installs, one per green evening (memory gate: every
   evening hour 00Z-07Z >= 280 MB). Every new component gets a RUNTIME_REGISTRY entry in the same PR (status `paused`) and a measured memory line.
 - **Box reads:** one request per push; heavy reads only outside 16Z-04Z.
-- **Before any push touching `src/` or `scripts/`:** run the full suite. Never force-push someone else's branch; merge main INTO it.
+- **Before the ONE push:** `python3 scripts/prepush_check.py` must say CLEAN (Hard Rule 17, operator 12-18). Push once, open the PR, write the
+  handoff, end. Never wait on, watch or poll CI; the window merges on green. Never force-push someone else's branch; merge main INTO it.
   Path-scoped commits only.
 - **Words:** never "no edge". A losing pattern is "routed to ride / no bet"; a losing test is "hypothesis closed (id, parked for R&D)".
 - **Handoff (10 min):** `vision_pillar`, `gap_measure`, `gap_delta` (source + date), `pattern_sweep`, `surface_delta`, TO RUN lines for the window,
