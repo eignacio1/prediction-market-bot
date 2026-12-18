@@ -33,6 +33,9 @@ import ppl  # noqa: E402
 from prediction_market_bot.board_draws import anchor as A, legs as L, price as P, quotes as Q  # noqa: E402
 from prediction_market_bot.board_draws.contract import GameDraws  # noqa: E402
 from prediction_market_bot.quant import props_candles as PC  # noqa: E402
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), ".."))
+from _fence import safe_out  # noqa: E402  (12_EXPLORATORY isolation)
 
 ET = ZoneInfo("America/New_York")
 MON = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
@@ -144,7 +147,7 @@ def collect(fetch, games: list, path: str, budget_s: float, max_games: int) -> t
         todo = todo[: max(0, max_games - len(have))]
     t0, done = time.time(), 0
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "a") as fh:
+    with open(safe_out(path), "a") as fh:
         for g in todo:
             if time.time() - t0 > budget_s:
                 break
@@ -437,7 +440,7 @@ def run_combos(a, fetch, games: list, eng, notes: dict) -> dict:
     res.update(game_collect=prog, scored_combos=len(rows), not_scored=why, tables=combo_tables(rows) if rows else {})
     print("\nCOMBOS:", json.dumps({k: v for k, v in res.items() if k != "sample"}, indent=1, default=float))
     if a.out and a.cmd == "combos":
-        json.dump(res, open(a.out, "w"), indent=1, default=float)
+        json.dump(res, open(safe_out(a.out), "w"), indent=1, default=float)
     return res
 
 
@@ -460,7 +463,7 @@ def main(argv=None):
     ap.add_argument("--sports", nargs="*", default=["nba", "nfl"])
     ap.add_argument("--budget-s", type=float, default=2400)
     ap.add_argument("--max-games", type=int, default=0)
-    ap.add_argument("--cache", default="/tmp/w162_2")
+    ap.add_argument("--cache", default="12_EXPLORATORY/props_parlays/out")
     ap.add_argument("--nba-raw", default="")
     ap.add_argument("--pages", type=int, default=30)
     ap.add_argument("--sample", type=int, default=200)
@@ -517,7 +520,7 @@ def main(argv=None):
     if a.cmd == "score" and a.combos:
         out["combos"] = run_combos(a, fetch, games, eng, notes)
     if a.out:
-        json.dump(out, open(a.out, "w"), indent=1, default=float)
+        json.dump(out, open(safe_out(a.out), "w"), indent=1, default=float)
 
 
 if __name__ == "__main__":
