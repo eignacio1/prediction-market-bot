@@ -1751,3 +1751,4 @@
 | 2026-12-18T21:33:15Z | W163.4 | MERGED: NO — branch `w163-4-box-memory-peaks` awaiting merge — W163.4: 00Z-07Z memory peaks attributed, 8 big jobs share one lock, deploy gate waits for room; gate not yet read back (PR #816) (commit `f4348f5`) |
 | 2026-12-18T20:41:43Z | GG-2090 | W163.5 NHL board inputs: frozen fit + upcoming-game row. PURPOSE: DEPTH D6 / BREADTH B4 - NHL families get engine prices (nhl_inputs_not_on_box -> 0) |
 | 2026-12-18T21:46:07Z | W163.4 | CLOSED — merge confirmed, HEAD (a1c348d) is ancestor of origin/main — squash-merged as #816 (60df2d8): 00Z-07Z memory peaks attributed, 8 big jobs share one lock, deploy gate waits for room; gate NOT yet read back on the box (run mem_evening_attrib after one evening) |
+| 2026-12-18T23:18:37Z | W164.5 | W164.5 execution backfill. PURPOSE: EXECUTION E1-E3 backfilled+labelled; calibration vs demo |
