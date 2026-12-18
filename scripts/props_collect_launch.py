@@ -4,7 +4,7 @@
 A box key has a 900 s ssh limit, so this does not collect in the foreground: it starts ONE detached systemd service
 (MemoryMax 250M, MemorySwapMax 0, nice 10, unit name per job, so a second launch finds it active and only reports) running
 12_EXPLORATORY/props_collect/collect.py, which loops resumable chunks (<= 55 min each) until the job is done or 16:00Z, whichever is first.
-Refuses to START inside the 16Z-04Z blackout. Always prints the job's status file so the key's result file is the progress report.
+Refuses to START outside 07Z-16Z (the 16Z-04Z blackout plus 04Z-07Z, the evening memory gate's last hours). Always prints the job's status file so the key's result file is the progress report.
 Public Kalshi GETs only; writes only 12_EXPLORATORY/props_collect/out/. No order, no stake.
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ CHUNK_S = 3300                                         # 55 min: a chunk never e
 
 
 def in_blackout(now: datetime) -> bool:
-    return not (4 <= now.hour < 16)
+    return not (7 <= now.hour < 16)      # 16Z-04Z is the rule; 04Z-07Z also kept clear for the evening memory gate (W163.4)
 
 
 def unit_name(job: str) -> str:

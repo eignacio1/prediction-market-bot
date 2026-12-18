@@ -59,7 +59,7 @@ def args(tmp, **kw):
     return a
 
 
-def run(tmp, monkeypatch, fake=None, now=datetime(2026, 12, 19, 6, 0, tzinfo=timezone.utc), **kw):
+def run(tmp, monkeypatch, fake=None, now=datetime(2026, 12, 19, 8, 0, tzinfo=timezone.utc), **kw):
     monkeypatch.setattr(C, "universe", lambda sport, fetch=None: [dict(g) for g in GAMES])
     monkeypatch.setattr(C, "safe_out", lambda p: (Path(p).parent.mkdir(parents=True, exist_ok=True), Path(p))[1])   # tmp cache is outside the fence in a test
     fake = fake or FakeKalshi()
@@ -98,7 +98,7 @@ def test_shards_partition_and_resume_reads_every_shard_file(tmp_path, monkeypatc
 def test_blackout_and_lock_refuse(tmp_path, monkeypatch):
     st, fake = run(tmp_path, monkeypatch, now=datetime(2026, 12, 19, 17, 0, tzinfo=timezone.utc))
     assert st == dict(blackout=True) and not any("candlesticks" in c for c in fake.calls)
-    assert C.in_blackout(datetime(2026, 12, 19, 3, 59, tzinfo=timezone.utc)) and not C.in_blackout(datetime(2026, 12, 19, 4, 0, tzinfo=timezone.utc))
+    assert C.in_blackout(datetime(2026, 12, 19, 6, 59, tzinfo=timezone.utc)) and not C.in_blackout(datetime(2026, 12, 19, 7, 0, tzinfo=timezone.utc))
     assert C.in_blackout(datetime(2026, 12, 19, 16, 0, tzinfo=timezone.utc))
     import fcntl
     held = open(tmp_path / ".lock_nfl", "w"); fcntl.flock(held, fcntl.LOCK_EX)
@@ -143,15 +143,15 @@ def test_launch_refuses_in_blackout_and_reports_active_and_done(tmp_path, monkey
         calls.append(cmd); return R("inactive") if cmd[0] == "systemctl" else R()
     assert L.launch("nfl_2025", datetime(2026, 12, 19, 20, 0, tzinfo=timezone.utc), runner).startswith("BLACKOUT")
     assert [c[0] for c in calls] == ["systemctl"]                                           # nothing started
-    out = L.launch("nfl_2025", datetime(2026, 12, 19, 6, 0, tzinfo=timezone.utc), runner)
+    out = L.launch("nfl_2025", datetime(2026, 12, 19, 8, 0, tzinfo=timezone.utc), runner)
     assert out.startswith("STARTED") and calls[-1][0] == "systemd-run"
     cmd = calls[-1]
     assert "MemoryMax=250M" in cmd and "MemorySwapMax=0" in cmd and cmd[cmd.index("nice") + 1:cmd.index("nice") + 3] == ["-n", "10"]
     assert "--sport" in cmd and cmd[cmd.index("--sport") + 1] == "nfl" and cmd[cmd.index("--chunk-s") + 1] == "3300" and int(cmd[cmd.index("--chunk-s") + 1]) <= 3600
-    out = L.launch("nfl_2025", datetime(2026, 12, 19, 6, 0, tzinfo=timezone.utc), lambda c, **k: R("active"))
+    out = L.launch("nfl_2025", datetime(2026, 12, 19, 8, 0, tzinfo=timezone.utc), lambda c, **k: R("active"))
     assert out.startswith("RUNNING")
     (tmp_path / "status_nfl.json").write_text(json.dumps({"state": "done"}))
-    assert L.launch("nfl_2025", datetime(2026, 12, 19, 6, 0, tzinfo=timezone.utc), runner).startswith("DONE")
+    assert L.launch("nfl_2025", datetime(2026, 12, 19, 8, 0, tzinfo=timezone.utc), runner).startswith("DONE")
 
 
 def test_box_keys_are_argument_free_and_capped():

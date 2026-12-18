@@ -107,7 +107,7 @@ def deadline_utc(now: datetime, until: str) -> datetime:
 
 
 def in_blackout(now: datetime) -> bool:
-    return not (4 <= now.hour < 16)           # heavy box work is allowed 04Z-16Z only (COMMON_RULES_W161)
+    return not (7 <= now.hour < 16)           # 16Z-04Z is the rule; 04Z-07Z is also kept clear: the box's evening memory gate (>= 280 MB free each hour 00Z-07Z, W163.4) must not see this job
 
 
 def write_status(cache: str, sport_key: str, **kw):
