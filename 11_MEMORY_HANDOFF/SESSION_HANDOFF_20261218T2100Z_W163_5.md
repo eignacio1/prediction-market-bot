@@ -2,7 +2,7 @@
 task_id: W163.5
 tier: STANDARD
 timestamp: 2026-12-18T21:00:00Z
-commit: TBD
+commit: 7bf7e8d
 one_line_summary: W163.5: NHL board inputs built (frozen fit + upcoming-game row + Muse goalie PIT GSAx); local dry run 11/11 games built, 155 MB, 9 s; GG-2090 PARTIALLY RESOLVED until the box dry run.
 gg_touched: GG-2090
 adr_touched: none
