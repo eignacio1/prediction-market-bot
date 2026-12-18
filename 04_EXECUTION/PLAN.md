@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-18T17:30:00Z (W162.1 — W162.1: all five Wave 161 PRs landed on main (#805 #803 #806 #807 #812); engine-acceptance code + board_anchor_accept_{nba,nfl} keys are deployed-bound; no box run yet (16Z-04Z rule), so no engine table.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218T1730Z_W162_1.md` for full session detail.
+**Last reviewed:** 2026-12-18T19:30:00Z (W163.3 — W163.3: DEMO_BOOK_CROSSING=edge (built OFF, golden-tested), demo_cross_read box key, PREREG draft gets taker / resting as population labels) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_3.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

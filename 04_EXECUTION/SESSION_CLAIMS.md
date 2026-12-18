@@ -1748,3 +1748,4 @@
 | 2026-12-18T17:28:39Z | W162.1 | CLOSED — merge confirmed, HEAD (0853ea4) is ancestor of origin/main — Wave 161 landed on main; engine acceptance built, box runs wait for 04Z |
 | 2026-12-18T20:41:43Z | GG-2090 | W163.5 NHL board inputs: frozen fit + upcoming-game row. PURPOSE: DEPTH D6 / BREADTH B4 - NHL families get engine prices (nhl_inputs_not_on_box -> 0) |
 | 2026-12-18T21:00:00Z | W163.3 | CLOSED — W163.3: DEMO_BOOK_CROSSING=edge built OFF + golden-tested, box key demo_cross_read queued (book states not yet read), PREREG draft 1b (taker / resting labels). PR #815. |
+| 2026-12-18T20:51:16Z | W163.3 | MERGED: NO — branch `session/20261218T181948Z-w163-3-demo-crossing` awaiting merge — W163.3: DEMO_BOOK_CROSSING=edge (built OFF, golden-tested), demo_cross_read box key, PREREG draft gets taker / resting as population labels (commit `see PR`) |
