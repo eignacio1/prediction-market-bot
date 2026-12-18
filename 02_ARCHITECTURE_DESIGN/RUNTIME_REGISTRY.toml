@@ -1740,6 +1740,21 @@ mirrors = []
 command = "cd $PROJ && PYTHONPATH=$PYTHONPATH $PYTHON scripts/board_draws_produce.py --sport <nba|nfl> --prune"
 
 [[component]]
+key = "cron|manual (default OFF, never scheduled)|scripts/run_pot_of_gold.py"
+kind = "cron"
+source = "scripts/run_pot_of_gold.py"
+status = "paused"
+reviewed = true
+purpose = "W163.1: the ONE pot-of-gold runner on the shared board. For each open Kalshi combo whose games have draws in the store: anchors the draws on the game's main lines, prices the combo on the anchor's weights in two shapes (engine, standin; --shape picks the routed one), evaluates the existing flat pot-of-gold entry rule at the combo's own quote, asks the demo for one RFQ answer through combo_rfq_demo.run (accept=False: never accepts) and appends one row_source 'combo' ledger-v2 row. Evaluate-and-log only: orders false, Kelly 0. Off unless PM_POT_OF_GOLD=on. Replaces nba_combo_shadow, nfl_combo_shadow and nfl_multigame_combo_shadow once the window runs the swap (RESULT_W163_1.md); nothing here is installed."
+pillar = "BREADTH"
+writes = ["exp_output/POT_OF_GOLD/", "exp_output/COMBO_RFQ_DEMO/"]
+alarm = "none until installed. Proposed with the install: alarm when the run summary line is absent, or rows is 0 while combos_in > 0 on a day the sport had games (skipped{} names why); max_age_h 26 on exp_output/POT_OF_GOLD/POT_OF_GOLD.jsonl"
+max_age_h = "26"
+schedule = "manual; proposed daily 21:41Z (after board_draws_produce 21:20Z; before the 00Z-07Z memory-gate hours and outside the 02Z-04Z blackout), --rfq only on the NBA evening"
+mirrors = []
+command = "cd $PROJ && BOT_ENV=paper PM_POT_OF_GOLD=on PYTHONPATH=$PYTHONPATH $PYTHON scripts/run_pot_of_gold.py --sport nba --draws-root exp_output/BOARD_DRAWS --tips <tips.json> [--rfq]"
+
+[[component]]
 key = "cron|manual (default OFF, never scheduled)|scripts/run_board_challenger.py --board"
 kind = "cron"
 source = "scripts/run_board_challenger.py"
