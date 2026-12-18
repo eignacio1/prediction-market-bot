@@ -168,6 +168,10 @@ def produce_nba(game: Game, as_of, *, joint_version: str = "base", source=None, 
         g = B.build_game_draws(replace(inp, game_id=game.game_key, as_of=as_of, tip_utc=game.tip_utc), model, **kw)
     except B.LookaheadError as e:
         raise LookaheadError(str(e)) from e
+    except KeyError as e:                                   # 161.4's layer refuses an id it does not know: a skip, never priced on base
+        if "joint_version" in str(e):
+            raise UnsupportedJointVersion("nba", joint_version) from e
+        raise
     except B.MissingInput as e:
         raise ProducerSkip("missing_input", str(e)) from e
     return finalize(g, game, as_of, joint_version=joint_version)
@@ -192,7 +196,12 @@ def produce_nhl(game: Game, as_of, *, joint_version: str = "base", source=None, 
     if player_layer is not None:
         if joint_version != "base" and not _accepts(player_layer, "joint_version"):
             raise UnsupportedJointVersion("nhl", joint_version)
-        g = player_layer(g, joint_version=joint_version) if _accepts(player_layer, "joint_version") else player_layer(g)
+        try:
+            g = player_layer(g, joint_version=joint_version) if _accepts(player_layer, "joint_version") else player_layer(g)
+        except KeyError as e:                               # unknown correction id from the layer: a skip, never priced on base
+            if "joint_version" in str(e):
+                raise UnsupportedJointVersion("nhl", joint_version) from e
+            raise
     elif joint_version != "base":
         raise UnsupportedJointVersion("nhl", joint_version)
     return finalize(g, game, as_of, joint_version=joint_version)
