@@ -44,7 +44,8 @@ def test_off_switch(tmp_path):
 def test_big_jobs_take_the_lock_before_their_heavy_imports():
     """The guard sits right after `from __future__`, so a waiting process has imported nothing heavy yet."""
     for f in ("scripts/nba_combo_shadow.py", "scripts/run_nba_engine_props_shadow.py", "scripts/run_nhl_shadow_staked.py",
-              "scripts/run_pregame_shadow.py", "src/prediction_market_bot/run_pregame.py"):
+              "scripts/run_pregame_shadow.py", "src/prediction_market_bot/run_pregame.py",
+              "scripts/run_ride_board.py", "scripts/run_nba_player_points_shadow.py", "scripts/run_nba_pregame_shadow.py"):
         s = (ROOT / f).read_text()
         fut = s.index("from __future__ import annotations")
         assert 0 < s.index("_big_lock(") - fut < 400, f
