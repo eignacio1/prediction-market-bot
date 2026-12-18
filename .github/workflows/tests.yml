@@ -58,6 +58,7 @@ on:
       - '07_TEST_VALIDATION_EVIDENCE/**'
       - '08_MODEL_RISK_GOVERNANCE/**'
       - '01_SPEC/**'
+      - 'qualitative_data/archive_vendor/snapshots/live/**'   # W160.6: Muse live-feed data, committed daily by muse_live_refresh.yml; no code in it
       - '12_EXPLORATORY/**/*.md'    # 2026-11-05 (CI-trim): exploratory RESULTS files cannot execute; .py stays tested
       - '12_EXPLORATORY/**/*.json'
       - '12_EXPLORATORY/**/*.csv'
@@ -73,6 +74,7 @@ on:
       - '07_TEST_VALIDATION_EVIDENCE/**'
       - '08_MODEL_RISK_GOVERNANCE/**'
       - '01_SPEC/**'
+      - 'qualitative_data/archive_vendor/snapshots/live/**'   # W160.6: Muse live-feed data, committed daily by muse_live_refresh.yml; no code in it
       - '12_EXPLORATORY/**/*.md'    # 2026-11-05 (CI-trim): exploratory RESULTS files cannot execute; .py stays tested
       - '12_EXPLORATORY/**/*.json'
       - '12_EXPLORATORY/**/*.csv'
