@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 239 of 251 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 242 of 254 are auto and unreviewed.
 
-**Counts:** Core=179 (141 OPEN), MLB=21 (7 OPEN), NBA=30 (20 OPEN), NHL=21 (16 OPEN) — 251 live gaps.
+**Counts:** Core=181 (143 OPEN), MLB=21 (7 OPEN), NBA=30 (20 OPEN), NHL=22 (17 OPEN) — 254 live gaps.
 
-## Core (179)
+## Core (181)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -184,6 +184,8 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2080 — OPEN · MEDIUM _(auto)_: `nfl_inplay_install` appends a changed cron line beside the old one instead of replacing it, so setting an env
 - GG-2084 — OPEN · MEDIUM _(auto)_: Two statements of what a Kalshi strike suffix N means: `nfl_engine/forward_test.py` says "YES iff value > N", 
 - GG-2083 — OPEN · LOW _(auto)_: `engine_v2.simulate` documents "ties are broken by a coin flip" but leaves about half of tied draws tied, so h
+- GG-2151 — OPEN · LOW _(auto)_: The series survey's "registered" column is a text match on `market_type_registry.py`, so names in comments rea
+- GG-2152 — OPEN · LOW _(auto)_: Two files still state the strike rule as open or wrong after GG-2084's evidence (found by W161.5; pattern_swee
 - GG-2092 — OPEN · MEDIUM _(auto)_: NFL player legs are conditionally independent given the game draw: QB x receiver parlays are priced 4-5c too l
 
 ## MLB (21)
@@ -243,7 +245,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2091 — OPEN · LOW _(auto)_: NBA player points over-link to the team total and teammates' points are too negative; the latent-scale route t
 - GG-2093 — OPEN · LOW _(auto)_: NBA draws carry no night-level scoring shift: totals of two games on one night correlate +0.045 (found by W161
 
-## NHL (21)
+## NHL (22)
 
 - GG-403 — PARTIALLY RESOLVED · MEDIUM _(auto)_: NHL Kalshi OT/SO settlement treatment and TEAM_ALIASES unverified
 - GG-405 — OPEN · LOW _(auto)_: NHL shadow: T1 abstentions uninvestigated, T3 cron-window coverage and 2026 schedule match unverified, travel 
@@ -264,5 +266,6 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2072 — OPEN · LOW _(auto)_: Muse daily snapshot files nothing reads: NHL `refs-*`, NBA `lineups-*` and `refs-*`; the xG family's real loca
 - GG-2078 — OPEN · MEDIUM _(auto)_: The NHL precomputed-filters file is stamped with the bytes of three code files, so a deploy of any of them sen
 - GG-2082 — OPEN · LOW _(auto)_: NHL-only multigame combos have no pricer: 3,950 open, none priceable end to end (found by W156.4's count)
+- GG-2150 — OPEN · MEDIUM _(auto)_: NHL board draws key periods 1, 2, 3, "OT" but `legs.py` / `price.py` read "1P".."3P", so every NHL period leg 
 - GG-2155 — OPEN · MEDIUM _(auto)_: NHL board draws carry the wrong sign and shape for home x away goals and for period pairs (found by W161.4's a
 - GG-2090 — OPEN · MEDIUM _(auto)_: The NHL board producer has no inputs on the box: no frozen engine fit and no upcoming-game feature row (found 
