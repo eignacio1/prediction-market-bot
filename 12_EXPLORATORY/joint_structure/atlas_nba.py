@@ -10,6 +10,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import atlas_lib as A  # noqa: E402
 import nba_inputs as N  # noqa: E402
 from prediction_market_bot.nba_engine import board_draws_nba as B, joint as J  # noqa: E402
@@ -96,7 +98,7 @@ if __name__ == "__main__":
         data = pickle.load(open(a.cache, "rb"))
     else:
         data = N.load(a.raw, a.limit)
-        if a.cache: pickle.dump(data, open(a.cache, "wb"))
+        if a.cache: pickle.dump(data, open(safe_out(a.cache), "wb"))
     r, _ = run(data, a.joint, a.split, a.anchor)
     print(json.dumps(r, indent=1, default=float))
-    if a.out: Path(a.out).write_text(json.dumps(r, indent=1, default=float))
+    if a.out: safe_out(a.out).write_text(json.dumps(r, indent=1, default=float))

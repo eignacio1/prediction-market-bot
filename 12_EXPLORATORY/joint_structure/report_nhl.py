@@ -5,6 +5,8 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import atlas_lib as A, atlas_nhl as AH, fit_nhl as FN
 from prediction_market_bot.nhl_engine import player_layer_v1 as PL
 
@@ -39,7 +41,7 @@ if __name__ == "__main__":
     rows, same = marginals(te, data, v)
     res["marginals_brier_corrected_minus_base"] = {s: RN.paired(rows, s) for s in sorted({r[1] for r in rows})} | {"all": RN.paired(rows)}
     res["team_goals_identical"] = same
-    Path(sys.argv[3]).write_text(json.dumps(res, indent=1, default=float))
+    safe_out(sys.argv[3]).write_text(json.dumps(res, indent=1, default=float))
     b, c = res["atlas_base"], res[f"atlas_{v}"]
     for k in b: print(f"{k:28s} real={b[k]['rho_real']:+.3f} base={b[k]['rho_draws']:+.3f} new={c[k]['rho_draws']:+.3f} | lifterr base={b[k].get('parlay_lift_err_c', float('nan')):+.2f} new={c[k].get('parlay_lift_err_c', float('nan')):+.2f}")
     print(json.dumps(res["marginals_brier_corrected_minus_base"], indent=1), same)

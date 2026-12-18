@@ -5,6 +5,8 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import atlas_lib as A, atlas_nhl as AH
 from prediction_market_bot.nhl_engine import player_layer_v1 as PL
 CUT = "2026-01-20"
@@ -47,5 +49,5 @@ if __name__ == "__main__":
             out[s] = dict(loss=l, pairs=r)
             print(s, round(l, 5), flush=True)
     best = min(out, key=lambda k: out[k]["loss"])
-    json.dump(dict(best_s_share=best, grid={str(k): v for k, v in out.items()}, n_train_games=len(tr), cut=CUT), open(sys.argv[2], "w"), indent=1)
+    json.dump(dict(best_s_share=best, grid={str(k): v for k, v in out.items()}, n_train_games=len(tr), cut=CUT), open(safe_out(sys.argv[2]), "w"), indent=1)
     print("best", best)

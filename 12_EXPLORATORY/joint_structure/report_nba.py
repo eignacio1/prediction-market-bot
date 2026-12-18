@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import atlas_nba as AN, atlas_lib as A
 from prediction_market_bot.board_draws import price as PR  # noqa: F401  (pricer is what the legs below read)
 from prediction_market_bot.nba_engine import board_draws_nba as B, joint as J
@@ -59,7 +61,7 @@ if __name__ == "__main__":
     res["marginals_brier_corrected_minus_base"] = {s: paired(rows, s) for s in J.STATS}
     res["marginals_brier_corrected_minus_base"]["all"] = paired(rows)
     res["team_scores_identical"] = same
-    Path(out).write_text(json.dumps(res, indent=1, default=float))
+    safe_out(out).write_text(json.dumps(res, indent=1, default=float))
     ps = res["atlas_base"]["pairs"]; pc = res[f"atlas_{version}"]["pairs"]
     for k in ps:
         print(f"{k:28s} real {ps[k]['rho_real']:+.3f} | draws base {ps[k]['rho_draws']:+.3f} new {pc[k]['rho_draws']:+.3f} | lift err c base {ps[k].get('parlay_lift_err_c', float('nan')):+.2f} new {pc[k].get('parlay_lift_err_c', float('nan')):+.2f}")
