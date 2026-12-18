@@ -18,6 +18,8 @@ summaries, one-line handoff summaries or a terminal's prose (rule 2: "W1xx says 
 
 Checked before drafting:
 - [ ] Each prior block's handoff read in full (findings, decisions, TO RUN), not its one_line_summary.
+- [ ] COMMON_RULES delivery line is Hard Rule 17 verbatim: prepush_check CLEAN, push once, open the PR, handoff, end; never wait on CI;
+      never "done when merged", "push after every step" or "full suite before push" (operator 12-18).
 - [ ] DECISION_LOG rows since the last wave, including rulings Earl gave a terminal directly.
 - [ ] HYPOTHESIS_DOCTRINE grep for every measure, mechanism and family the wave tests (closed? licensed? overlapping?).
 - [ ] Registry / RUNTIME_REGISTRY / deploy env for every cell, switch or install the wave names (built? on since when?).

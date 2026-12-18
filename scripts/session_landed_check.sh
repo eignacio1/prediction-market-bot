@@ -45,10 +45,24 @@ if command -v gh >/dev/null 2>&1; then
   fi
 fi
 
+# (3) HANDED OFF (operator 2026-12-18 09:16 PT: terminals never wait on CI). The commits are on origin in an OPEN PR whose head is exactly
+#     this HEAD, and scripts/prepush_check.py came back CLEAN for this HEAD (it writes <git-dir>/prepush_clean). The window merges on green.
+#     This still refuses the GG-2054 failure (work that never reached origin): the PR must exist and carry this exact commit.
+HEAD_SHA="$(git rev-parse HEAD)"
+PREPUSH_FILE="$(git rev-parse --git-dir)/prepush_clean"
+if [ -f "$PREPUSH_FILE" ] && [ "$(cat "$PREPUSH_FILE")" = "$HEAD_SHA" ] && command -v gh >/dev/null 2>&1; then
+  OPEN_PR="$(gh pr list --head "$(git rev-parse --abbrev-ref HEAD)" --state open --json number,headRefOid \
+      --jq ".[] | select(.headRefOid==\"$HEAD_SHA\") | .number" 2>/dev/null | head -1)"
+  if [ -n "$OPEN_PR" ]; then
+    echo "OK  HANDED OFF: PR #$OPEN_PR is open at $(git rev-parse --short HEAD) and prepush_check was CLEAN at this commit. Do NOT wait on CI; the window merges on green.${FETCH_NOTE}"
+    exit 0
+  fi
+fi
+
 N="$(git rev-list --count origin/main..HEAD 2>/dev/null || echo '?')"
 echo "REFUSED: $N commit(s) on $(git rev-parse --abbrev-ref HEAD) are not on origin/main; do not write the handoff yet.${FETCH_NOTE}"
 git --no-pager log --oneline origin/main..HEAD 2>/dev/null | head -10
-echo "Land them first (push the branch, merge the PR, or fast-forward per session-end Step 8), then re-run this check."
+echo "Land them first (fast-forward per session-end Step 8), or hand them off: run scripts/prepush_check.py (CLEAN), push ONCE, open the PR, re-run this check. Never wait on CI."
 if [ "${PM_SESSION_END_ALLOW_UNLANDED:-0}" = "1" ]; then
   echo "!! OVERRIDE PM_SESSION_END_ALLOW_UNLANDED=1: continuing with UNLANDED commits. The handoff MUST say so on its first line."
   exit 0
