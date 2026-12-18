@@ -4,7 +4,7 @@
 task_id: W162.2
 tier: STANDARD
 timestamp: 2026-12-18T19:30:00Z
-commit: TBD
+commit: 5262457
 one_line_summary: W162.2: props and parlays scored admissibly: NBA props scoreable (generic shape within +0.010 log loss of the market ladder), NFL yards ladders quoted in ~40% of games, combos have no two-sided quote; engine columns and parlay scoring wait for the box key
 gg_touched: none (one defect to file, see below)
 adr_touched: none
