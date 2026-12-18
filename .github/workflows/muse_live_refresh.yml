@@ -1,0 +1,97 @@
+name: Muse Live Refresh
+
+# W160.6: the daily copy of Muse's snapshot files into the repo so the bot reads fresh ones (the box pulls main every 5 min,
+# scripts/ops/vps_deploy.sh). Reads the PRIVATE archive eignacio1/sports-intel-archive read-only through the contents API with the
+# secret ARCHIVE_READ_TOKEN (fine-grained, that repo only, Contents: Read; created by Earl, never in code), writes ONLY
+# qualitative_data/archive_vendor/snapshots/live/, and commits data-only to main. Pins under snapshots/pinned/ are never touched.
+# Muse's goalie run lands about 22:00Z; this fires at 22:37Z (off :00/:30, GG-477) and again at 04:37Z to catch the late-slate files.
+# No secret -> one line saying so, exit 0. Nothing reads live/ on the box until its family is in PM_MUSE_SNAPSHOT_FAMILIES.
+# Registry: RUNTIME_REGISTRY.toml "workflow|muse_live_refresh.yml". Alarm: scripts/muse_freshness.py (governance scan).
+
+on:
+  schedule:
+    - cron: '37 22 * * *'
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+    inputs:
+      families:
+        description: 'sport:kind list (blank = every registered family)'
+        required: false
+        default: ''
+        type: string
+
+concurrency:
+  group: muse-live-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  LIVE_DIR: qualitative_data/archive_vendor/snapshots/live
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Token present?
+        id: gate
+        env:
+          ARCHIVE_READ_TOKEN: ${{ secrets.ARCHIVE_READ_TOKEN }}
+        run: |
+          if [ -z "$ARCHIVE_READ_TOKEN" ]; then
+            echo "ARCHIVE_READ_TOKEN is not set: Muse live refresh skipped (create the secret to turn it on; the freshness alarm goes RED after 36 h)"
+            echo "active=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.active == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.active == 'true'
+        with:
+          python-version: '3.11'
+
+      - name: Refresh live/ from the archive head (read-only)
+        id: refresh
+        if: steps.gate.outputs.active == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.ARCHIVE_READ_TOKEN }}
+          FAMILIES: ${{ inputs.families }}
+        run: |
+          set +e
+          ARGS=(--live)
+          [ -n "$FAMILIES" ] && ARGS+=(--families "$FAMILIES")
+          python3 scripts/muse_snapshot_vendor.py "${ARGS[@]}"
+          echo "rc=$?" >> "$GITHUB_OUTPUT"   # 0 clean, 3 a file refused by the row contract (the rest is still written), anything else: nothing trusted
+          exit 0
+
+      - name: Verify manifests and sizes
+        if: steps.gate.outputs.active == 'true' && (steps.refresh.outputs.rc == '0' || steps.refresh.outputs.rc == '3')
+        run: |
+          python3 scripts/muse_snapshot_vendor.py --verify
+          test "$(du -sk "$LIVE_DIR" | cut -f1)" -le 12000 || { echo "live/ is over 12 MB"; exit 1; }
+
+      - name: Commit data-only to main
+        if: steps.gate.outputs.active == 'true' && (steps.refresh.outputs.rc == '0' || steps.refresh.outputs.rc == '3')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$LIVE_DIR"
+          if git diff --cached --quiet; then echo "no change in live/"; exit 0; fi
+          if git diff --cached --name-only | grep -v "^$LIVE_DIR/"; then echo "refusing: staged paths outside live/"; exit 1; fi
+          git commit -q -m "Muse live: daily refresh $(date -u +%Y-%m-%dT%H:%MZ) (data-only)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          echo "push failed after 4 attempts"; exit 1
+
+      - name: Fail the run if anything was refused or broke
+        if: steps.gate.outputs.active == 'true' && steps.refresh.outputs.rc != '0'
+        run: |
+          echo "refresh exit code ${{ steps.refresh.outputs.rc }} (3 = a file broke the row contract and was refused; its previous copy stays)"
+          exit 1

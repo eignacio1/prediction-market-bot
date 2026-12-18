@@ -208,3 +208,6 @@ exp_output/KALSHI_HISTORY/w89_7/
 
 # W129.4 PAM state backfill output (streamed gz; manifest is committed)
 exp_output/PAM_STATE/
+
+# W160.6: Muse snapshot data (live feed and frozen pins) is committed; without this the daily workflow's plain `git add` would skip every .jsonl
+!qualitative_data/archive_vendor/snapshots/**/*.jsonl

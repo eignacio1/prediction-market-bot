@@ -1,0 +1,68 @@
+{
+  "archive_newest_day": {
+    "inactives": "2026-11-23"
+  },
+  "archive_repo": "eignacio1/sports-intel-archive",
+  "archive_sha": "4388e703f0b5d56f691e7dd5c634d49b6103a5dd",
+  "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
+  "families": [
+    "nfl:inactives"
+  ],
+  "files": [
+    {
+      "bytes": 554,
+      "path": "inactives-2026-11-12.jsonl",
+      "rows": 1,
+      "sha256": "47403e2c737cc38275ed113374f4cea032a9e622cc4a2e6db89c9b032cf3ff82",
+      "snapshot_first": "2026-11-12T23:54:16Z",
+      "snapshot_last": "2026-11-12T23:54:16Z"
+    },
+    {
+      "bytes": 9020,
+      "path": "inactives-2026-11-15.jsonl",
+      "rows": 12,
+      "sha256": "50862d5ae34b4b70d51843e23513010ff61b3ff865fdc4e72fcbf6f437bc1215",
+      "snapshot_first": "2026-11-15T13:14:56Z",
+      "snapshot_last": "2026-11-16T00:20:44Z"
+    },
+    {
+      "bytes": 1237,
+      "path": "inactives-2026-11-16.jsonl",
+      "rows": 1,
+      "sha256": "c3b78f98f469ada11abf8bbb44a4becea9abec9155eab640799d677697ba1549",
+      "snapshot_first": "2026-11-17T00:05:33Z",
+      "snapshot_last": "2026-11-17T00:05:33Z"
+    },
+    {
+      "bytes": 1375,
+      "path": "inactives-2026-11-19.jsonl",
+      "rows": 1,
+      "sha256": "47d09e00c504a4d757394bac1aeb2786e9916c3fff3879f3a68817578074adf9",
+      "snapshot_first": "2026-11-19T23:51:06Z",
+      "snapshot_last": "2026-11-19T23:51:06Z"
+    },
+    {
+      "bytes": 10431,
+      "path": "inactives-2026-11-22.jsonl",
+      "rows": 11,
+      "sha256": "91eac45705d68bad9f95c30efd205a66a4e37f7a8d7c302fa2901db508bc90bc",
+      "snapshot_first": "2026-11-22T16:54:06Z",
+      "snapshot_last": "2026-11-22T23:57:52Z"
+    },
+    {
+      "bytes": 1086,
+      "path": "inactives-2026-11-23.jsonl",
+      "rows": 1,
+      "sha256": "1455ae059ff9536d302b1ed4f13ae5549d685fea22bbac6106c098c473b20127",
+      "snapshot_first": "2026-11-23T23:51:10Z",
+      "snapshot_last": "2026-11-23T23:51:10Z"
+    }
+  ],
+  "mode": "live",
+  "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
+  "refreshed_at_utc": "2026-12-16T03:35:14Z",
+  "refused": [],
+  "total_bytes": 23703,
+  "w": "W160.6",
+  "window_days": 45
+}

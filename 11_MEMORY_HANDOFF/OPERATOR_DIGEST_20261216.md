@@ -1,4 +1,6 @@
+# Operator Digest — 2026-12-16
 
+**Muse feed (DEPTH).** The bot's copy of Muse's daily files was a week stale. I built the daily refresh and a stale-feed alarm, and I refreshed the files once by hand (now current to 12-15). One thing from you: create a read-only GitHub token for the Muse archive and save it as `ARCHIVE_READ_TOKEN` in the bot's repo; until then the refresh does nothing and the alarm turns red after 36 hours. The frozen NHL test's files were moved, not changed. Nothing is merged yet and no real money is involved. Separately: Muse has written no NFL inactive lists since 11-23, worth a question to Muse.
 ## W159.3 — Muse's extra snapshots (2026-12-16)
 - **Referees, NBA:** the bot can now read Muse's NBA referee crews and tag each game with them. It is built but switched off, and it can't do anything until one wiring line is added. It only tags the game; it can't change a bet.
 - **Referees, NHL:** nothing to build. The data only becomes useful after games finish, and the NHL's own free feed has the crews then. My recommendation is that Muse stops spending credit on it.

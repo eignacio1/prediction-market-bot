@@ -614,3 +614,13 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fix:** all three rewritten before send; the auditor's other four must-fixes applied too.
 - **Rule:** before a block tells a terminal to EDIT a file, the window reads that file's callers (frozen-test consumers) and the relevant GG Fix line.
   Before a block names a box run, the window reads `box_tasks.py`'s allowlist contract.
+
+## W111 - 2026-12-17 ~07:30Z (SW-11) - three tactical misses in the Wave 162 blocks, caught by the combined audit
+- **What:**
+  - 162.2 scored pre-floor props with engine draws without saying where the engine stores live. They are on the box, which is what blocked 161.2 the night before.
+  - 162.3 asked for parity on "each old runner's ledger", but two of the three runners are paused and have no ledger.
+  - 162.4 projected from "the first nights' counts" of a switch flipped hours earlier.
+- **Why:** each step was written from the plan, not from the state of the thing it acts on. This is W110's class again; the rule written then was not applied.
+- **Fix:** applied before send.
+- **Rule (tightened):** for every block step that names a data source, a runner or a time window, the window writes down where that thing is and
+  whether it exists today, BEFORE the audit.

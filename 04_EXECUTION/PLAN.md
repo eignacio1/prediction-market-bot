@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-16T04:00:00Z (W160.1 — W160.1: one shared board (GameDraws contract, ticker->Leg, one pricer, NBA + MLB adapters, dual-p routing record, challenger runner default OFF); golden to 1e-9 against the three pricers it will replace; nothing switched on) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261216T0400Z_W160_1.md` for full session detail.
+**Last reviewed:** 2026-12-18T16:00:00Z (W162.4 — W162.4: engine delta as a router split (OFF, golden-tested), one final anchored PREREG with pre-floor arms, demo-book execution PREREG draft, box key demo_book_funnel_read) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218T1600Z_W162_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

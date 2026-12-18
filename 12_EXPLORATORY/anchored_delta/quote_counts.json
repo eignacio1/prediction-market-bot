@@ -1,0 +1,92 @@
+{
+ "floor": "2026-11-06T01:03:00Z",
+ "pages_cap": 12,
+ "counts": {
+  "combos": 12000,
+  "combos_traded": 12000,
+  "has_non_sports_leg": 10260,
+  "has_non_sports_leg_traded": 10260,
+  "multigame": 1462,
+  "multigame_traded": 1462,
+  "multigame_all_legs_priced_by_draws_or_registered": 12,
+  "multigame_all_legs_priced_traded": 12,
+  "same_game": 278,
+  "same_game_traded": 278,
+  "same_game_all_legs_priced_by_draws_or_registered": 5,
+  "same_game_all_legs_priced_traded": 5
+ },
+ "note": "capped at pages_cap",
+ "definition": "traded = volume_fp > 0 at settlement; counts only",
+ "families": {
+  "KXNBAPRA": {
+   "settled_markets": 2250,
+   "traded": 2169,
+   "capped": false
+  },
+  "KXNBAWINMARGIN": {
+   "settled_markets": 856,
+   "traded": 777,
+   "capped": false
+  },
+  "KXNFLPASSATT": {
+   "settled_markets": 336,
+   "traded": 336,
+   "capped": false
+  },
+  "KXNFLPASSCOMP": {
+   "settled_markets": 337,
+   "traded": 337,
+   "capped": false
+  },
+  "KXNFLPASSINT": {
+   "settled_markets": 336,
+   "traded": 334,
+   "capped": false
+  },
+  "KXNFLPASSTDS": {
+   "settled_markets": 466,
+   "traded": 466,
+   "capped": false
+  },
+  "KXNFLREC": {
+   "settled_markets": 3000,
+   "traded": 2974,
+   "capped": true
+  },
+  "KXNFLRECYDS": {
+   "settled_markets": 3000,
+   "traded": 2968,
+   "capped": true
+  },
+  "KXNFLRRYDS": {
+   "settled_markets": 660,
+   "traded": 651,
+   "capped": false
+  },
+  "KXNFLRSHATT": {
+   "settled_markets": 576,
+   "traded": 575,
+   "capped": false
+  },
+  "KXNFLRSHYDS": {
+   "settled_markets": 3000,
+   "traded": 2967,
+   "capped": true
+  },
+  "KXNFLTD": {
+   "settled_markets": 2884,
+   "traded": 2871,
+   "capped": false
+  },
+  "KXNFLWINMARGIN": {
+   "settled_markets": 392,
+   "traded": 392,
+   "capped": false
+  },
+  "KXNHLTEAMTOTAL": {
+   "settled_markets": 1810,
+   "traded": 1599,
+   "capped": false
+  }
+ }
+}

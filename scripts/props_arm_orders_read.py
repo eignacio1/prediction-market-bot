@@ -32,7 +32,8 @@ import arm_orders_read as aor  # noqa: E402
 LOG = REPO / "logs" / "props_arm_orders" / "orders.jsonl"
 
 
-PRICE_SOURCE = "production touch via unauthenticated getter (T-114): decide -> get_market_book -> _get(authenticated=False)"
+PRICE_SOURCE = ("rows with book_at_submit.book_source == \"demo\": the signed DEMO book (DEMO_BOOK_PRICING=demo_book, ON from 2026-12-17); "
+                "rows without it: production touch via unauthenticated getter (T-114): decide -> get_market_book -> _get(authenticated=False)")
 CANCEL_OUTCOMES = ("cancel_ok", "cancel_already_terminal", "cancel_failed")
 
 
