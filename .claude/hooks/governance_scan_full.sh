@@ -776,6 +776,10 @@ python3 "$PROJECT/scripts/runtime_registry.py" live 2>&1 | tail -30 || true
 # running and the last tick is > 2h old).
 python3 "$PROJECT/scripts/gg_burndown.py" "$PROJECT" 2>&1 | tail -3 || true
 
+# --- Muse live feed freshness (W160.6): snapshots/live vs Muse's own heartbeat; reads the repo only; alarm-only ---
+echo ""
+python3 "$PROJECT/scripts/muse_freshness.py" 2>&1 | tail -12 || true
+
 # --- Silent-arm alarm (W62.1 Part B / GG-532 follow-on) ---
 # For each shadow/paper arm: was a game scheduled to start in the arm's window (N hours, per its own schedule
 # source) with zero rows written? Off-days and off-season are not alarms. READ-ONLY; alarm-only. Reads the

@@ -206,6 +206,9 @@ def muse_dir() -> Optional[str]:
     # NHL_MUSE_DIR, else the directory nhl_muse_fetch.py writes by default (exp_output/NHL_MUSE under the repo root)
     d = os.environ.get("NHL_MUSE_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4, "exp_output", "NHL_MUSE")
     d = os.path.normpath(d)
+    if not os.path.isdir(d):  # W160.6: the box's .env names snapshots/nhl, which moved byte-identical to pinned/H-DEPTH-NHL-1 (this test's pin)
+        from prediction_market_bot.archive_intake.snapshots import resolve_legacy
+        d = resolve_legacy(d)
     return d if os.path.isdir(d) else None
 
 
