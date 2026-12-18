@@ -44,7 +44,7 @@ def is_active(job: str, runner=subprocess.run) -> bool:
 
 def status(job: str) -> str:
     p = OUT / f"status_{JOBS[job]}.json"
-    return p.read_text() if p.exists() else "no status file yet (nothing collected)"
+    return p.read_text() if p.exists() else "no status file yet (nothing collected)"  # ledger-read-ok: a ~1 KB status json the collector writes
 
 
 def launch(job: str, now: datetime | None = None, runner=subprocess.run) -> str:

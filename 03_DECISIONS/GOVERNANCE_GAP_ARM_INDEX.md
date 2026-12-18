@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 242 of 254 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 243 of 255 are auto and unreviewed.
 
-**Counts:** Core=181 (143 OPEN), MLB=21 (7 OPEN), NBA=30 (20 OPEN), NHL=22 (17 OPEN) — 254 live gaps.
+**Counts:** Core=182 (144 OPEN), MLB=21 (7 OPEN), NBA=30 (20 OPEN), NHL=22 (17 OPEN) — 255 live gaps.
 
-## Core (181)
+## Core (182)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -187,6 +187,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2151 — OPEN · LOW _(auto)_: The series survey's "registered" column is a text match on `market_type_registry.py`, so names in comments rea
 - GG-2152 — OPEN · LOW _(auto)_: Two files still state the strike rule as open or wrong after GG-2084's evidence (found by W161.5; pattern_swee
 - GG-2092 — OPEN · MEDIUM _(auto)_: NFL player legs are conditionally independent given the game draw: QB x receiver parlays are priced 4-5c too l
+- GG-2156 — OPEN · MEDIUM _(auto)_: Kalshi's live batch candle endpoint answers EMPTY for markets settled before the historical cutoff (2026-10-21
 
 ## MLB (21)
 
