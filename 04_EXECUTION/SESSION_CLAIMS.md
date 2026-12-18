@@ -1742,3 +1742,4 @@
 | 2026-12-18T15:49:25Z | TBD | W162.4 engine-delta split + anchored PREREG final + demo-book PREREG draft + demo_book_funnel_read; PURPOSE: DEPTH D5(b) applied / EXECUTION E1-E3 / PROOF P3 (split buildable, 2 PREREGs ready, funnel reader) |
 | 2026-12-18T15:40:22Z | TBD | W162.2 props + parlays scored vs anchored engine/stand-in/mid (PURPOSE: DEPTH D5(b)/PROOF - coverage table + scorer; measure: families with admissible quotes counted, engine-vs-standin per family routed) |
 | 2026-12-18T16:28:19Z | W162.4 | CLOSED — W162.4: engine delta as a router split (OFF, golden-tested), one final anchored PREREG with pre-floor arms, demo-book execution PREREG draft, box key demo_book_funnel_read (commit `see PR`) |
+| 2026-12-18T16:28:38Z | W162.4 | CLOSED — merge confirmed, HEAD (149782f) is ancestor of origin/main — engine delta split (OFF), final anchored PREREG, demo-book PREREG draft, funnel read key; PR 810 merged |
