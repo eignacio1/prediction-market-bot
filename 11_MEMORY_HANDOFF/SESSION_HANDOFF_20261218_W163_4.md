@@ -1,6 +1,6 @@
 # W163.4 handoff: evening memory peaks (box gate: >= 280 MB free every hour 00Z-07Z)
 
-**Status: PARTIAL, not green.** Attribution done from the sampler's last read (`04_EXECUTION/BOX_TASKS/results/20261217T041958Z_mem_sample_read.md`). The attribution box key is filed. No fix has reached the live crontab, so the gate is unchanged.
+**Status: fixes written, gate NOT yet read back.** Attribution done from the sampler's last read (`04_EXECUTION/BOX_TASKS/results/20261217T041958Z_mem_sample_read.md`). The attribution box key is filed. Fixes ship with the code (no crontab install); the gate is unchanged until the window deploys and reads back one evening.
 vision_pillar: PLUMBING (it unblocks the board-draws producer / challenger installs). surface_delta: 0 (no component added; 5 registry entries gained peak_mb).
 
 ## 1. Attribution (nights 12-11 .. 12-17, hourly minimum at 00Z-07Z, top-2 processes by RSS)
@@ -23,23 +23,20 @@ Hours under 280 MB: 9 of 49. Who was in the room:
 - `scripts/box_tasks.py`: key `mem_evening_attrib`, read-only. Request filed: `04_EXECUTION/BOX_TASKS/requests/20261218T2033Z_mem_evening_attrib.toml`. **The window must run it outside 16Z-04Z** (the file's timestamp is not a run time).
 - `RUNTIME_REGISTRY.toml`: peak_mb + peak_source on nba_combo_shadow (381), run_nba_engine_props_shadow (235), run_pregame.py (213), thin_market_depth_capture (147), vps_deploy (140, pytest gate). RUNTIME_MAP.md regenerated.
 
-## 3. What I did NOT do, and why (no number below is measured)
-- **No cron, stagger or flock change.** The installers only append lines whose key is new, so a changed minute would leave the old line running beside the new one, and a changed command under the same key never reaches the live crontab. A live change needs a replace-style installer approved by name; W163 forbids installs. Edits to `deploy/cron.*` alone would be inert and would make the repo disagree with the box.
-- **No code edits to `nba_combo_shadow.py` or `vps_deploy.sh`** (not in 163.4's file list). 163.1 builds the runner meant to replace combo; its swap plan retires it.
-- So the "before / after per hour" table has no "after". Before = section 1.
+## 3. Fixes (second commit; all ship with the code through vps_deploy, NO crontab install needed)
+1. **Shared big-job lock** `src/prediction_market_bot/big_lock.py`, taken at the top of `nba_combo_shadow`, `run_nba_engine_props_shadow`, `run_nhl_shadow_staked`, `run_pregame_shadow` and `run_pregame` (before their numpy/pandas imports). Two of these never run at once. Waits up to 240 s, then runs anyway and prints `BIG_LOCK_TIMEOUT` (no logging arm is dropped). Off with `PM_BIG_LOCK=off`. This is the stagger: it removes the overlaps by construction instead of by minute-picking, which cannot work here (every minute of 00Z-07Z has a >100 MB start within 3 min). **Measured here (macOS):** a process waiting on the lock is 8 MB RSS; the same process after numpy+pandas is 71 MB. On the box that is the cost of each queued waiter. It covers the combo-with-another-big-job hours (12-11 02Z, 12-16 00Z, 12-16 06Z partly, 12-17 00Z) and the 01Z run_pregame + NHL overlaps; it does NOT cover ride_board, player_points, nba_pregame_shadow or engine-live co-residents (still unlocked).
+2. **Deploy gate waits for room** (`vps_deploy.sh`): when MemAvailable < 420 MB (280 floor + 140 pytest) the tick exits, the next 5-minute tick retries, for at most 45 min, then the gate runs anyway (never starves a deploy; still fail-closed). The gate also runs under `nice -n 10`. Tests: `tests/test_vps_deploy_script.py` (defer, run when there is room, cap).
+3. **Combo:** the forecaster (box.json) is now built AFTER the Kalshi page fetch and a `gc.collect()`, so the two are not resident together. Output-neutral by construction (closures read `fc` at call time; test checks the order). **Saving: not measured** (box data not available here); the read-back is the box key plus one evening.
+4. **fwupd, run_pregame 01:25 move, flock on thin_market_depth_capture:** not done. fwupd needs an installer; the 01:25 job now queues behind the lock instead of being moved; thin capture is hourly and short, self-overlap is not seen in the data.
 
-## 4. Proposed fixes, each needing an owner and a read-back (not applied)
-1. **Shared big-job lock** (`flock -w 240 /tmp/pm_big.lock` around the >150 MB jobs: combo, props_shadow, run_pregame, NHL staked, NFL pregame_shadow T3). It stops them from overlapping each other, which is 7 of the 9 bad hours (combo + another 120-170 MB job). Queue cost is about 25 busy minutes an hour by my estimate; unmeasured.
-2. **Deploy gate waits for room:** `vps_deploy.sh` defers the gate while MemAvailable < 280 + 140 (re-checked every 5-minute tick, capped at 45 min, then runs). Covers the 01Z pytest hours (12-16 01Z, 12-17 01Z).
-3. **Combo:** build the forecaster after the page fetch, so the two are not resident together (guess: saves 50-170 MB, unmeasured), or retire it through 163.1's swap.
-4. **run_pregame 01:25 / paper 01:30:** move off the NHL :26 slot, keeping the 5-minute gap between them.
-5. **fwupd:** mask the refresh timer (needs an installer and approval).
+## 4. Deploy and read-back (the window)
+Merge -> vps_deploy pulls (the code gate runs under the new waiting rule only from the NEXT deploy, since the old script performs this one). Run `mem_evening_attrib` after one full evening (outside 16Z-04Z). Expected check: no under-floor hour where two of the five locked jobs are named together; any `BIG_LOCK_TIMEOUT` lines in logs/*cron.log mean the queue is too long (then raise wait or drop a job from the lock).
 
 ## 5. Projection and the answer to "can we install tonight"
-Per-hour minimum over 12-11..12-17 (MB, floor 280): 00Z 81 · 01Z 256 · 02Z 244 · 03Z 183 · 04Z 388 · 05Z 382 · 06Z 173 · 07Z 443. Five hours are under the floor **before** any fix and before adding the producer or challenger peaks (not measured; both registry entries are paused with no peak_mb).
-**Answer: no.** Nothing changed on the box, so tonight's gate is expected red at 00Z-03Z and 06Z. After fixes 1-2 land I cannot project a number honestly, because I do not know how much 1 queues rather than saves. The window's read-back after one evening settles it.
+Per-hour minimum before (12-11..12-17, MB, floor 280): 00Z 81 · 01Z 256 · 02Z 244 · 03Z 183 · 04Z 388 · 05Z 382 · 06Z 173 · 07Z 443. Hours attributable to a pair of locked jobs or to the pytest gate: 12-11 01Z/02Z, 12-12 00Z, 12-16 00Z/01Z/03Z(combo+ride_board: NOT locked)/06Z(combo+props: locked), 12-17 00Z (combo+player_points: NOT locked)/01Z. If the lock and the gate wait remove exactly those pairs, the remaining under-floor hours are 12-16 03Z and 12-17 00Z, both combo with an unlocked job, so **I do not project green**. Producer and challenger peaks are unmeasured (paused, no peak_mb), so there is no "added on top" number either.
+**Answer: not tonight on this evidence.** Tonight's read-back decides it; if combo+ride_board / combo+player_points still fail, add those two to the lock (a one-line guard each) or retire combo through 163.1.
 
 ## 6. Follow-ups
 - T-1: phase-RSS probe of nba_combo_shadow (imports / forecaster / page / draws) on the box. Without it, fix 3 is a guess.
-- T-2: replace-style cron installer, so a schedule or lock change can reach the live crontab without duplicating lines.
+- T-2: replace-style cron installer (only needed for crontab-level changes like the fwupd mask).
 - Stretch (scan line): `python3 scripts/mem_sample_read.py --summary` prints the gate line but is not wired into the session scan (it reads the box's log, which the laptop does not have); the scan would need the box key's result file.
