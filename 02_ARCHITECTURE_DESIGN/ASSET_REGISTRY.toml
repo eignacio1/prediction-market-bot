@@ -1221,13 +1221,13 @@ kind = "tree_data"
 sport = "NHL"
 status = "static"
 producer = "scripts/muse_snapshot_vendor.py"
-files = ["qualitative_data/archive_vendor/snapshots/nhl/*"]
+files = ["qualitative_data/archive_vendor/snapshots/pinned/H-DEPTH-NHL-1/*"]
 match = ["NHL_MUSE_DIR"]
 consumers = ["src/prediction_market_bot/decision_trees/filters/nhl_depth.py"]
 display_only = []
 layer = "2"
 reaches_tree = true
-updated = "2026-12-09"
+updated = "2026-12-16"
 cadence_days = 0
 notes = "W153.5 / B-134: Muse NHL goalie + referee snapshots vendored at the amended pin 8243720d (PREREG s7). BUILT OFF: nhl_depth reads them only when NHL_MUSE_DIR points here (Earl approves by name; PM_MUSE_SNAPSHOT_VENDOR gates archive_intake/snapshots.vendored_dir). Box today: exp_output/NHL_MUSE empty since 2026-11-26. Only goalies are read (shadow tag, split_applied False); refs have no reader (officials leaf stays unknown). NBA lineups/refs and NFL inactives snapshots have no run-time reader: filter_supply passes no lineup_snap / crew."
 

@@ -73,6 +73,8 @@ REASON_CLASS = {
     "mid_gap_above_threshold": ("a", "demo_fill_policy.decide: ADR-0072 registered DEMO_FILL_MAX_MID_GAP 0.05 (frozen test parameter)"),
     "placement_no_place": ("a", "arm_orders.act: placement policy says no_place"),
     "placement_branch_skip": ("a", "arm_orders.act: placement branch SKIP (flag on only)"),
+    "demo_book_empty": ("d", "demo_fill_policy.decide (DEMO_BOOK_PRICING=demo_book): demo book one-sided or zero size, no production fallback"),
+    "demo_book_read_failed": ("c", "demo_fill_policy.decide (DEMO_BOOK_PRICING=demo_book): signed demo book read failed (fail closed)"),
 }
 
 
