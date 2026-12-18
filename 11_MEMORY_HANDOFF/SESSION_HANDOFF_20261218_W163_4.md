@@ -1,3 +1,19 @@
+<!-- session-meta
+task_id: W163.4
+tier: STANDARD
+timestamp: 2026-12-18T21:35:00Z
+commit: f4348f5
+one_line_summary: W163.4: 00Z-07Z memory peaks attributed, 8 big jobs share one lock, deploy gate waits for room; gate not yet read back (PR #816)
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: PLUMBING
+gap_measure: PLUMBING (unblocks the board-draws producer/challenger installs)
+gap_delta: none (no after-fix box reading yet; before: 9 of 49 gate hours under 280 MB, 12-11..12-17, mem_sample_read result 20261217T041958Z)
+pattern_sweep: two big jobs overlapping under the 280 MB floor: grep of RUNTIME_REGISTRY schedules for >100 MB starts per minute 00Z-07Z -> every minute occupied, so a shared lock (8 jobs) replaced minute-picking; unlocked remainder: engine-live (own lock), NFL/NHL in-play 50 MB runners
+surface_delta: 0 (no component added; 5 registry entries gained peak_mb; lock is code, not a cron line)
+-->
+
 # W163.4 handoff: evening memory peaks (box gate: >= 280 MB free every hour 00Z-07Z)
 
 **Status: fixes written, gate NOT yet read back.** Attribution done from the sampler's last read (`04_EXECUTION/BOX_TASKS/results/20261217T041958Z_mem_sample_read.md`). The attribution box key is filed. Fixes ship with the code (no crontab install); the gate is unchanged until the window deploys and reads back one evening.
@@ -40,3 +56,11 @@ Per-hour minimum before (12-11..12-17, MB, floor 280): 00Z 81 · 01Z 256 · 02Z 
 - T-1: phase-RSS probe of nba_combo_shadow (imports / forecaster / page / draws) on the box. Without it, fix 3 is a guess.
 - T-2: replace-style cron installer (only needed for crontab-level changes like the fwupd mask).
 - Stretch (scan line): `python3 scripts/mem_sample_read.py --summary` prints the gate line but is not wired into the session scan (it reads the box's log, which the laptop does not have); the scan would need the box key's result file.
+
+## Strategic Decisions This Session
+| Decision | Why |
+|---|---|
+| Fix memory overlap in code (shared /tmp lock, taken before heavy imports; run-anyway after the wait) instead of editing crontab lines | Installers append only new keys, so a changed line duplicates or never lands; W163 forbids installs |
+
+## One thing pending / resume
+Window: merge PR #816, deploy, run box key `mem_evening_attrib` after one full evening (outside 16Z-04Z), compare to section 1. Resume: `git fetch && git checkout w163-4-box-memory-peaks`. Not done: fwupd mask (needs installer, approval by name), session-scan MEM GATE line, combo saving unmeasured.
