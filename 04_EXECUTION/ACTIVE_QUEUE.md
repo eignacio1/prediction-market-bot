@@ -87,7 +87,7 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 
 ---
 
-## ▶ NOW — WAVE 164 · SW-11 · four Sonnet blocks, 164.1-164.4 (operator 12-18 13:50 PT: "send me 4 for the next wave")
+## ▶ NOW — WAVE 164 · SW-11 · five Sonnet blocks, 164.1-164.5 (operator 12-18 13:50 PT: "send me 4"; 164.5 added 14:59 PT: "Proceed")
 
 **Wave 163 close (12-18 ~22:30Z).**
 - **Merged:** #816 (163.4 evening memory: 8 big jobs share one lock, deploy waits for room).
@@ -240,12 +240,53 @@ STRETCH: NHL same-game player x team-total correlation (skater points x team goa
 END OF BLOCK
 ```
 
+### W164.5 — EXECUTION BACKFILL: COST-AWARE NET FOR EVERY ARM FROM HISTORY, WITH DEMO AS THE CALIBRATION CHECK
+
+```
+W164.5 - EXECUTION E1-E3 (backfilled, labelled) / PROOF - MODEL: Sonnet - ~3 h
+PURPOSE: demo cannot produce execution evidence at the n the tests need this season (~35 fills / week vs 310 per arm family, 163.3). Operator
+12-18 14:59 PT: backfill it against history. Taker fills can be backfilled almost exactly: if the archived book had size at the ask when the order
+would have fired, it fills at that ask plus the fee. Resting fills come out as a range: sure fill when a later trade went through the limit, maybe
+when it only touched. Adverse selection on resting orders is understated by construction. Labelled a backfill, never live execution evidence (GG-527).
+Demo's real fills become the calibration check: backfill prediction vs what actually happened on the same orders, same nights. Post-Nov 6 games are
+used; only the frozen tests' own populations are sealed until their looks (step 3).
+
+READ FIRST: COMMON_RULES_W164, scripts/archive_market_prices.py (top-of-book rows; depth is SAMPLED per family, not continuous),
+scripts/archive_dense_capture.py (forward trade prints from /markets/trades, depth samples), scripts/demo_fill_counterparty_read.py
+(at_or_through: the trade-through rule already written), c5_execution/arm_orders.py (book_at_submit on every order row),
+c5_execution/demo_fill_policy.py, 12_EXPLORATORY/demo_pricing/PREREG_DRAFT_DEMO_BOOK_EXEC_1.md + 163.3's crossing rule,
+edge_location/exec_fills/PREREG.md (what E1-E3 mean here), quant/kalshi_fees.json.
+1. New 12_EXPLORATORY/exec_backfill/backfill.py, a pure function: (decision: ticker, side, limit, arm, ts, lifetime) + archived book rows + trade prints
+   -> {taker_fill: yes / no / unknown_depth, taker_price, resting: sure / maybe / no, resting_price, fee}.
+   - Taker = size at the far touch at ts (book row within N s, N justified); "unknown_depth" when no depth sample is near.
+   - Resting = at_or_through over [ts, ts + lifetime].
+   - Unit tests on hand-built books and tapes.
+2. Calibration (costs only, no outcomes): every real demo arm order since 11-06 (order logs + book_at_submit) through the backfill against
+   the PRODUCTION archive and tape. Compare the predicted fill (taker / resting) with what demo actually did, per arm family.
+   - Report agreement, and the direction of the miss: does the backfill over-fill resting orders, as expected?
+   - One read-only box key, `exec_backfill_calibrate_read`: counts and prices only, MemoryMax.
+3. Net, backfilled, on EVERY game, Nov 6 onward included. Only the frozen tests' own populations are held back (operator 12-18 15:01 PT: "we
+   need a route for games after Nov 6").
+   - Build the held-back list from HYPOTHESIS_DOCTRINE: rows COLLECTING / FROZEN with a forward start date, each as (arm, family / leaf, start).
+     Today that includes H-POOLED-1 (MODEL_FADE x NFL_SPREAD / NBA_SPREAD / NHL_PUCK_LINE from 12-14), H-EXEC-4 (demo fills from 11-20) and the
+     router-v2 / LEAF-MAP-FWD arms from 11-06. Verify each one; do not trust this list.
+   - Everything outside that list gets backfilled net after costs, per arm / family / leaf, game-clustered, in two columns: taker-only and
+     taker + sure-resting. These are the post-Nov 6 routes.
+   - Held-back populations are computed BLIND and sealed: written only to the box under exp_output/sealed/, never printed, never committed, sha256 in
+     the handoff. The window opens each one at its test's scheduled look.
+   - Replay the router's arm decisions as frozen today: route() on the shadow rows.
+   - One read-only box key, `exec_backfill_net_read`.
+4. RESULT_W164_5.md (report only): calibration table, backfilled net table, and in routing words which arms survive costs as takers.
+   PREREG DRAFT: a pooled execution test on backfilled costs, calibrated monthly against demo (B-198 pooled at split level), for Earl.
+5. Handoff: both keys (the window runs them after merge, outside 16Z-04Z), and the calibration answer.
+STRETCH: depth coverage. The share of decisions with a depth sample within N s, per family. If it is low, the one-line archiver change
+(--depth-sample-per-family) that would raise it, with its request-volume cost. Proposal only.
+END OF BLOCK
+```
+
 ## Needs your decision
-> **SW-11 12-18 (Wave 164) — EXECUTION, your call.** Demo cannot produce execution evidence at the n the PREREG draft needs this season. Derived from
-> 163.3 (night 1): about 35 fills a week across all arms, even with crossing, against 310 fills per arm family, so roughly 35 weeks. Options:
-> (1) pool every arm family into ONE execution test (B-198, pooled at split level): about 9 weeks to n. **Window recommends this.**
-> (2) Add a production-tape fill simulation as a labelled secondary measure. It is not execution evidence (GG-527); it only shows whether resting orders would have filled.
-> (3) Wait for live tiny-stake orders after G6 (real capital: yours).
+> **SW-11 12-18 (Wave 164) — EXECUTION: RULED 14:59 PT ("Proceed").** Backfill execution against history (164.5). Taker fills are backfilled almost
+> exactly; resting fills come out as a range. Demo's real fills calibrate the backfill. Pooling (option 1) comes with 164.5's PREREG draft for your approval.
 > **Still waiting on you:** the FINAL anchored PREREG (`12_EXPLORATORY/anchored_delta/PREREG_FINAL_H-ANCHOR-CMP-1.md`); flipping DEMO_BOOK_CROSSING=edge
 > (163.3, demo only, built OFF), which matters only once you pick option (1) or (2); ARCHIVE_READ_TOKEN.
 
