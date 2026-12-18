@@ -18,5 +18,6 @@ chunks (164.3 builds the collector). Collect newest first, so a capped sample is
 | 164.2 | `board_draws/anchor.py`, `board_draws/price.py`, `board_draws/challenger.py` (prop rows' anchor_fn only), `12_EXPLORATORY/props_anchor/` |
 | 164.3 | `quant/props_candles.py`, new `12_EXPLORATORY/props_collect/`, box keys `props_collect_nfl_2025`, `props_score_nfl` |
 | 164.4 | new `12_EXPLORATORY/nhl_props_shape/`. No src edits |
+| 164.5 | new `12_EXPLORATORY/exec_backfill/`, box keys `exec_backfill_calibrate_read`, `exec_backfill_net_read`. No src edits |
 
-`scripts/box_tasks.py` is shared by 164.1 and 164.3: each adds its own keys only, and merges main in before pushing.
+`scripts/box_tasks.py` is shared by 164.1, 164.3 and 164.5: each adds its own keys only, and merges main in before pushing.
