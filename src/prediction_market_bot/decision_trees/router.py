@@ -46,6 +46,7 @@ class Situation:
     filters: Optional[Mapping] = None  # W112.1: {filter_name: leaf_label} from the sport's adapter (None = none supplied)
     depth: Optional[Mapping] = None  # W119.2: NBA depth leaves; routes only when PM_LEAF_MAP_VERSION carries +nba_depth
     props: Optional[Mapping] = None  # W121.2: NBA prop split leaves (minutes_trend / zone_defence / pace / rest); candidate only
+    engine_delta: Optional[float] = None  # W162.4: RAW engine p minus devigged market p (YES side); None = not supplied (today). Routes only when Evidence.delta_splits is set
 
     @property
     def mid(self) -> Optional[float]:
@@ -80,6 +81,7 @@ class Evidence:
     filter_splits: Optional[object] = None  # W112.1: a leaf_map.FilterSplits; None -> the shipped filter_splits.json
     prop_splits: Optional[object] = None  # W121.2: a leaf_map.PropSplits; None -> prop splits do not apply (v1 path untouched)
     depth_on: Optional[bool] = None  # W120.2: candidate "+nba_depth" arm without the env switch; None -> leaf_map.depth_enabled()
+    delta_splits: Optional[object] = None  # W162.4: a leaf_map.DeltaSplits; None -> the engine-delta split does not apply (default OFF, route() unchanged)
 
 
 @dataclass(frozen=True)
@@ -94,6 +96,7 @@ class Route:
     arm_pre_split: Optional[str] = None  # the market-state leaf's own arm before a kept split replaced it
     depth_split: Optional[dict] = None  # W119.2: the depth-split lookup when the switch is on and the row carried depth leaves
     prop_split: Optional[dict] = None  # W121.2: the prop-split lookup when a candidate supplied PropSplits and the row carried prop leaves
+    delta_split: Optional[dict] = None  # W162.4: the delta-split lookup when a candidate supplied DeltaSplits and the situation carried engine_delta (not in route_record)
     # W147.2 (GG-2057), logging only: the arm at each stage, so a reader can tell the map's own arm from an override. Nothing reads these to route or order.
     arm_map: Optional[str] = None  # the leaf map's own arm, before any filter / depth / prop override
     side_map: Optional[str] = None
@@ -216,9 +219,20 @@ def _route_leaf(s: Situation, ev: Evidence) -> Route:
             d = replace(d, reason=f"prop_arm:{psplit['arm']};{d.reason}")
         elif psplit["arm"] and prior and prior != psplit["arm"]:
             psplit = {**psplit, "conflict": True}
+    xsplit = None
+    if s.engine_delta is not None and ev.delta_splits is not None:  # W162.4: engine-delta split (H-ANCHOR-CMP-1); only a candidate sets ev.delta_splits
+        xsplit = ev.delta_splits.lookup(d.leaf_id, s.engine_delta)
+        prior = split["arm"] if split else None
+        if (xsplit["arm"] and not xsplit["conflict"] and not (split and split["conflict"])
+                and (prior is None or prior == xsplit["arm"]) and not d.thin and d.known and xsplit["arm"] != d.arm):
+            pre = pre or d.arm
+            d = ev.leaf_map.decide(row, s.model_p, arm_override=xsplit["arm"])
+            d = replace(d, reason=f"delta_arm:{xsplit['arm']};{d.reason}")
+        elif xsplit["arm"] and prior and prior != xsplit["arm"]:
+            xsplit = {**xsplit, "conflict": True}
     if d.arm == "NO_BET":
-        return Route(NO_BET, None, (d.reason,), leaf=d, split=split, arm_pre_split=pre, depth_split=dsplit, prop_split=psplit, arm_map=arm_map, side_map=side_map, arm_after_filter=arm_after_filter, arm_after_depth=arm_after_depth, filter_overrode=filter_overrode)
-    return Route(lm.ARM_TREE[d.arm], d.side, (d.reason,), leaf=d, split=split, arm_pre_split=pre, depth_split=dsplit, prop_split=psplit, arm_map=arm_map, side_map=side_map, arm_after_filter=arm_after_filter, arm_after_depth=arm_after_depth, filter_overrode=filter_overrode)
+        return Route(NO_BET, None, (d.reason,), leaf=d, split=split, arm_pre_split=pre, depth_split=dsplit, prop_split=psplit, delta_split=xsplit, arm_map=arm_map, side_map=side_map, arm_after_filter=arm_after_filter, arm_after_depth=arm_after_depth, filter_overrode=filter_overrode)
+    return Route(lm.ARM_TREE[d.arm], d.side, (d.reason,), leaf=d, split=split, arm_pre_split=pre, depth_split=dsplit, prop_split=psplit, delta_split=xsplit, arm_map=arm_map, side_map=side_map, arm_after_filter=arm_after_filter, arm_after_depth=arm_after_depth, filter_overrode=filter_overrode)
 
 
 def route(s: Situation, ev: Evidence) -> Route:
@@ -263,18 +277,25 @@ def route_record(r: Route) -> dict:
 @dataclass(frozen=True)
 class DualRoute:
     """route(s) on the serving model_p and route(s with model_p = engine_p) for ONE situation. ``engine`` is None when the engine had no
-    price for the row (``engine_p`` None): nothing is routed on a missing price."""
+    price for the row (``engine_p`` None): nothing is routed on a missing price. W162.4: ``engine_delta`` / ``delta_leaf`` are set only when the
+    situation carried an engine_delta; ``delta_leaf`` = the delta bin and the arm the frozen split config gives it in the leaf's scope."""
     serving: Route
     engine: Optional[Route]
     serving_p: Optional[float]
     engine_p: Optional[float]
+    engine_delta: Optional[float] = None
+    delta_leaf: Optional[dict] = None
 
     def record(self) -> dict:
         s, e = route_record(self.serving), (route_record(self.engine) if self.engine is not None else None)
-        return {"serving_p": self.serving_p, "engine_p": self.engine_p, "serving": s, "engine": e,
-                "same_tree": None if e is None else s["tree"] == e["tree"],
-                "same_side": None if e is None else s["side"] == e["side"],
-                "same_leaf": None if e is None else s["leaf_id"] == e["leaf_id"]}
+        rec = {"serving_p": self.serving_p, "engine_p": self.engine_p, "serving": s, "engine": e,
+               "same_tree": None if e is None else s["tree"] == e["tree"],
+               "same_side": None if e is None else s["side"] == e["side"],
+               "same_leaf": None if e is None else s["leaf_id"] == e["leaf_id"]}
+        if self.engine_delta is not None:  # W162.4: absent otherwise, so every existing record keeps its exact keys
+            rec["engine_delta"] = self.engine_delta
+            rec["delta_leaf"] = self.delta_leaf
+        return rec
 
 
 def route_dual(s: Situation, ev: Evidence, engine_p: Optional[float]) -> DualRoute:
@@ -283,4 +304,12 @@ def route_dual(s: Situation, ev: Evidence, engine_p: Optional[float]) -> DualRou
     the two calls differ exactly where an arm reads the model."""
     serving = route(s, ev)
     engine = route(replace(s, model_p=engine_p), ev) if engine_p is not None else None
-    return DualRoute(serving, engine, s.model_p, engine_p)
+    delta_leaf = None
+    if s.engine_delta is not None:  # W162.4: record the bin (from the shipped frozen config when the candidate set none) and the arm it gives
+        from prediction_market_bot.decision_trees import leaf_map as lm
+
+        ds = ev.delta_splits if ev.delta_splits is not None else lm.default_delta_splits()
+        lf = (engine.leaf if engine is not None and engine.leaf is not None else serving.leaf)
+        if lf is not None:
+            delta_leaf = {**ds.lookup(lf.leaf_id, s.engine_delta), "leaf_id": lf.leaf_id, "applied": ev.delta_splits is not None}
+    return DualRoute(serving, engine, s.model_p, engine_p, s.engine_delta, delta_leaf)

@@ -1,0 +1,129 @@
+{
+ "floor": "2026-11-06T01:03Z",
+ "n_games": 397,
+ "fit_games": 265,
+ "heldout_games": 132,
+ "fit_window": [
+  "2026-02-11",
+  "2026-03-26"
+ ],
+ "heldout_window": [
+  "2026-03-27",
+  "2026-04-12"
+ ],
+ "rule": "arm = best fit mean net > 0 with fit games >= 20 else NO_BET (held-out never chooses); KEPT iff arm != NO_BET, held-out games >= 10, held-out mean net of the arm > 0",
+ "input_sha256": "a954fdcef609d63b39ee6d8d11dbbd54707f46e0685d906cd229c3e90b0c01d2",
+ "bins": {
+  "engine_much_below": {
+   "fit_games": 105,
+   "heldout_games": 59,
+   "fit_mean_net": {
+    "MODEL_FADE": -0.0924,
+    "RIDE": 0.0472,
+    "FADE": -0.0802
+   },
+   "arm": "RIDE",
+   "thin": false,
+   "kept": true,
+   "heldout_mean_net": {
+    "MODEL_FADE": -0.0636,
+    "RIDE": 0.016,
+    "FADE": -0.0462
+   },
+   "heldout_ci90_of_chosen": [
+    -0.0612,
+    0.0874
+   ]
+  },
+  "engine_below": {
+   "fit_games": 13,
+   "heldout_games": 5,
+   "fit_mean_net": {
+    "MODEL_FADE": 0.1222,
+    "RIDE": -0.0978,
+    "FADE": 0.0551
+   },
+   "arm": "NO_BET",
+   "thin": true,
+   "kept": false,
+   "heldout_mean_net": {
+    "MODEL_FADE": -0.4625,
+    "RIDE": -0.0164,
+    "FADE": -0.0266
+   },
+   "heldout_ci90_of_chosen": null
+  },
+  "agree": {
+   "fit_games": 26,
+   "heldout_games": 11,
+   "fit_mean_net": {
+    "MODEL_FADE": -0.0053,
+    "RIDE": -0.0651,
+    "FADE": 0.0243
+   },
+   "arm": "FADE",
+   "thin": false,
+   "kept": false,
+   "heldout_mean_net": {
+    "MODEL_FADE": 0.0259,
+    "RIDE": 0.1722,
+    "FADE": -0.2143
+   },
+   "heldout_ci90_of_chosen": [
+    -0.3962,
+    -0.015
+   ]
+  },
+  "engine_above": {
+   "fit_games": 10,
+   "heldout_games": 8,
+   "fit_mean_net": {
+    "MODEL_FADE": 0.0653,
+    "RIDE": 0.0484,
+    "FADE": -0.0898
+   },
+   "arm": "NO_BET",
+   "thin": true,
+   "kept": false,
+   "heldout_mean_net": {
+    "MODEL_FADE": 0.1111,
+    "RIDE": -0.0327,
+    "FADE": -0.0091
+   },
+   "heldout_ci90_of_chosen": null
+  },
+  "engine_much_above": {
+   "fit_games": 111,
+   "heldout_games": 49,
+   "fit_mean_net": {
+    "MODEL_FADE": -0.0794,
+    "RIDE": 0.0152,
+    "FADE": -0.0527
+   },
+   "arm": "RIDE",
+   "thin": false,
+   "kept": true,
+   "heldout_mean_net": {
+    "MODEL_FADE": -0.0053,
+    "RIDE": 0.0335,
+    "FADE": -0.0663
+   },
+   "heldout_ci90_of_chosen": [
+    -0.0521,
+    0.1158
+   ]
+  }
+ },
+ "proposed_splits": [
+  {
+   "scope": "NBA|NBA_MONEYLINE|T3",
+   "bin": "engine_much_below",
+   "arm": "RIDE"
+  },
+  {
+   "scope": "NBA|NBA_MONEYLINE|T3",
+   "bin": "engine_much_above",
+   "arm": "RIDE"
+  }
+ ]
+}
