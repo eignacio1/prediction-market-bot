@@ -5,3 +5,5 @@
 - **New test plan for the demo-exchange orders** (the ones now priced off the demo book). It is a draft. Tonight's first read counts how many orders the thin demo books actually accept. Expect that number to be low.
 - **Your two calls were handled for you:** the plan stands as written, and the older execution test is left alone, with any overlap reported.
 - **Money at risk:** still zero. No real capital, nothing changed on live trading.
+
+**W162.1 (plain English):** The five pieces of last wave's work are now all in the main code. No real money moved. The test that asks "does our engine's shape beat a generic shape?" has not run yet: it uses a lot of the server's memory, so the rules say wait until 8 pm PT. Tonight's runs are queued in the handoff. I wasted time waiting on automated checks instead of running them locally first; that is fixed going forward. Pillar: PROOF, nothing scored yet.

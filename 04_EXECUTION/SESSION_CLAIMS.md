@@ -1744,3 +1744,5 @@
 | 2026-12-18T15:40:22Z | TBD | W162.2 props + parlays scored vs anchored engine/stand-in/mid (PURPOSE: DEPTH D5(b)/PROOF - coverage table + scorer; measure: families with admissible quotes counted, engine-vs-standin per family routed) |
 | 2026-12-18T16:28:19Z | W162.4 | CLOSED — W162.4: engine delta as a router split (OFF, golden-tested), one final anchored PREREG with pre-floor arms, demo-book execution PREREG draft, box key demo_book_funnel_read (commit `see PR`) |
 | 2026-12-18T16:28:38Z | W162.4 | CLOSED — merge confirmed, HEAD (149782f) is ancestor of origin/main — engine delta split (OFF), final anchored PREREG, demo-book PREREG draft, funnel read key; PR 810 merged |
+| 2026-12-18T17:28:17Z | W162.1 | CLOSED — W162.1: all five Wave 161 PRs landed on main (#805 #803 #806 #807 #812); engine-acceptance code + board_anchor_accept_{nba,nfl} keys are deployed-bound; no box run yet (16Z-04Z rule), so no engine table. (commit `dea7079`) |
+| 2026-12-18T17:28:39Z | W162.1 | CLOSED — merge confirmed, HEAD (0853ea4) is ancestor of origin/main — Wave 161 landed on main; engine acceptance built, box runs wait for 04Z |

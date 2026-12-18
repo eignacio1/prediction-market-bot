@@ -312,14 +312,20 @@ def test_with_an_anchor_the_route_runs_on_anchored_p(nba_store, monkeypatch):
     assert r["dual"]["engine_p"] == 0.61 and r["quote_ts"] == "2026-12-17T21:40:00Z" and r["anchor_on"] == ["KXNBATOTAL-26DEC18BOSNYK-220"]
 
 
-def test_non_uniform_weights_on_an_unweighted_pricer_are_flagged_not_silently_unweighted(nba_store):
+def test_non_uniform_weights_on_an_unweighted_pricer_are_flagged_not_silently_unweighted(nba_store, monkeypatch):
     root, g = nba_store
     w = np.random.default_rng(1).random(g.n)
     w /= w.sum()
+    # 161.2 made board_draws.price weighted, so the guard is exercised with a pricer that genuinely takes no weights (the case it exists for).
+    real = PR_.price_leg
+    monkeypatch.setattr(PR_, "price_leg", lambda gd, leg: real(gd, leg))
     (r,) = _run([_shadow_row()], root, anchor_fn=lambda d, gk, ts: _Anch(w))
     assert r["anchored_p"] is None and r["anchor_status"] == "pricer_unweighted" and r["engine_route_basis"] == "raw_engine"
+    monkeypatch.setattr(PR_, "price_leg", real)
+    (k,) = _run([_shadow_row()], root, anchor_fn=lambda d, gk, ts: _Anch(w))   # the real (weighted) pricer prices the non-uniform weights
+    assert k["anchored_p"] is not None and k["engine_route_basis"] == "anchored"
     (u,) = _run([_shadow_row()], root, anchor_fn=lambda d, gk, ts: _Anch(np.full(g.n, 1.0 / g.n)))
-    assert u["anchored_p"] == u["engine_p"] and u["engine_route_basis"] == "anchored"           # uniform weights price exactly as the raw draws
+    assert u["anchored_p"] == pytest.approx(u["engine_p"], abs=1e-12) and u["engine_route_basis"] == "anchored"   # uniform weights price as the raw draws (weighted sum: float rounding only)
 
 
 def test_anchor_failure_is_a_status_and_the_raw_route_still_records(nba_store):
