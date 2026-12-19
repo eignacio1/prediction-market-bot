@@ -1,0 +1,35 @@
+{
+ "KXMVENBASINGLEGAME": {
+  "rows_listed": 1500000,
+  "pages": 1500,
+  "listing_exhausted": false,
+  "collections": 535,
+  "traded_share": 0.13917,
+  "player_leg_share": 0.9409833333333333,
+  "full_game_only_share": 0.05887,
+  "mean_legs": 5.1663293333333336,
+  "combos_by_collection_month": {
+   "25DEC": 624401,
+   "26APR": 2351,
+   "26FEB": 741,
+   "26JAN": 865890,
+   "26JUN": 1542,
+   "26MAR": 822,
+   "26MAY": 3684,
+   "26OCT": 569
+  }
+ },
+ "KXMVENFLSINGLEGAME": {
+  "rows_listed": 1500000,
+  "pages": 1500,
+  "listing_exhausted": false,
+  "collections": 25,
+  "traded_share": 0.18031333333333333,
+  "player_leg_share": 0.9210626666666667,
+  "full_game_only_share": 0.007876,
+  "mean_legs": 5.423236,
+  "combos_by_collection_month": {
+   "26JAN": 1500000
+  }
+ }
+}

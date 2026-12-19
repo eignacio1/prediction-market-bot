@@ -1,3 +1,9 @@
+
+## W162.2 — props and parlays (2026-12-18)
+- Checked whether the bot's models can earn their keep on player props and parlays. Player props are well covered for NBA (every game sampled); NFL props have prices an hour before kickoff in only about 4 games in 10.
+- A simple generic model, given the market's own price at one point on the ladder, already lands close to the market on NBA props. NFL receiving and rushing yards are where it falls well short, so that is where a real model might add something.
+- Parlays have no posted price at all (they trade by request), and most never trade. They can only be judged against last trade prices.
+- Not done: the engine's own scores and the parlay scoring. They need a run on the server; the task is written and tested but not run. No real money involved.
 # Operator digest — 2026-12-18 (W162.4)
 
 - **What moved:** the bot can now sort a bet by how far its own model disagrees with the market. It is built but switched off, and nothing it does today has changed (a test proves the output is identical).
@@ -7,3 +13,6 @@
 - **Money at risk:** still zero. No real capital, nothing changed on live trading.
 
 **W162.1 (plain English):** The five pieces of last wave's work are now all in the main code. No real money moved. The test that asks "does our engine's shape beat a generic shape?" has not run yet: it uses a lot of the server's memory, so the rules say wait until 8 pm PT. Tonight's runs are queued in the handoff. I wasted time waiting on automated checks instead of running them locally first; that is fixed going forward. Pillar: PROOF, nothing scored yet.
+
+## W163.4 — the box runs out of memory in the evening (plain English)
+The small server that runs the logging jobs runs short of memory most evenings around 00Z–03Z and 06Z, which is why the new installs keep waiting. I found who is in the room each time: mostly the NBA parlay logger, plus a test run the deploy process starts whenever new code lands. I made the big jobs take turns (no job is dropped, they just wait up to four minutes) and made the deploy test wait for room. None of it has run on the server yet, so I can't say it's fixed; the answer to "install tonight" is still no. After the next full evening the window reads it back. Real money at risk: still zero.

@@ -418,6 +418,8 @@ alarm = "Step 4 T1 MLB greps"
 schedule = "25 1 * * *"
 mirrors = ["deploy/cron.conf"]
 command = "cd $PROJ && export $(grep -v '^#' .env | xargs) && PYTHONPATH=$PYTHONPATH $PYTHON src/prediction_market_bot/run_pregame.py >> logs/pregame_late_cron.log 2>&1"
+peak_mb = "213"
+peak_source = "04_EXECUTION/BOX_TASKS/results/20261217T041958Z_mem_sample_read.md"
 
 [[component]]
 key = "cron|25 11 * * *|scripts/demo_fill_forward_report.py"
@@ -481,13 +483,15 @@ kind = "cron"
 source = "deploy/cron.conf"
 status = "live"
 reviewed = true
-purpose = "Pulls main onto the box every five minutes and restarts services only when their imports changed (the normal deploy path)."
+purpose = "Pulls main onto the box every five minutes and restarts services only when their imports changed (the normal deploy path). W163.4: it is also the OWNER of the pytest process seen on the box at 01Z (12-16, 12-17): when origin/main moved, its approval-path gate runs `python -m pytest` on tests/test_approval_path_invariants.py + tests/test_golden_replay.py in a scratch worktree (~140 MB RSS, one run per new commit, fail-closed). peak_mb is that child."
 pillar = "PLUMBING"
 writes = ["/opt/prediction-market-bot/logs/vps_deploy_cron.log"]
 alarm = "healthcheck / deploy status file / Actions status line"
 schedule = "3-58/5 * * * *"
 mirrors = ["deploy/cron.conf"]
 command = "/opt/prediction-market-bot/scripts/ops/vps_deploy.sh >> /opt/prediction-market-bot/logs/vps_deploy_cron.log 2>&1"
+peak_mb = "140"
+peak_source = "04_EXECUTION/BOX_TASKS/results/20261217T041958Z_mem_sample_read.md"
 
 [[component]]
 key = "cron|30 1 * * *|src/prediction_market_bot/run_paper_trade.py"
@@ -1129,6 +1133,8 @@ max_age_h = "2"
 schedule = "51 * * * *"
 mirrors = ["deploy/cron.thin_capture"]
 command = "cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python scripts/thin_market_depth_capture.py >> logs/thin_capture_cron.log 2>&1"
+peak_mb = "147"
+peak_source = "04_EXECUTION/BOX_TASKS/results/20261217T041958Z_mem_sample_read.md"
 
 [[component]]
 key = "workflow|box_tasks.yml"
@@ -1561,6 +1567,8 @@ alarm = "Actions status line (red run on main)"
 schedule = ""
 mirrors = []
 command = "docs_guard.yml"
+peak_mb = "235"
+peak_source = "04_EXECUTION/BOX_TASKS/results/20261217T041958Z_mem_sample_read.md"
 
 [[component]]
 key = "cron|0 10 * * 2|scripts/run_evidence_weekly.py"
@@ -1604,6 +1612,8 @@ max_age_h = "30"
 schedule = "17 18 * * *"
 mirrors = ["deploy/cron.nba_combo_shadow"]
 command = "( flock -n 8 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_COMBO_RFQ_DEMO=on PYTHONPATH=/opt/prediction-market-bot/"
+peak_mb = "381"
+peak_source = "04_EXECUTION/BOX_TASKS/results/20261217T041958Z_mem_sample_read.md"
 
 [[component]]
 key = "cron|23 */2 * * 0,1,4,6|scripts/nfl_combo_shadow.py"

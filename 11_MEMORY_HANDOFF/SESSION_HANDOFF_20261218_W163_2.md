@@ -1,0 +1,9 @@
+# Handoff — W163.2 (NFL props shape), 2026-12-18
+**Deliverable:** `12_EXPLORATORY/nfl_props_shape/` (collect.py, shape.py, engine.py, score.py, RESULT_W163_2.md, result_w163_2.json). Report only; no src edit; no order, Kelly 0.
+**Measure moved:** DEPTH D5(b) — tested scaffold evidence for NFL player-stat shapes: generic skewed family vs engine shape per stat, paired / clustered.
+**Result in one line:** a zero-inflated lognormal closes most of 162.2's receiving-yards gap (+0.191 → +0.029 vs the mid) and all of rushing yards; engine shape at the market's level beats the best generic family on RECYDS (−0.018) and REC (−0.029) and ties the mid; engine without the level is behind the mid on RECYDS.
+**Operator stop:** collection stopped at 44 games (weeks 13–17 of 2025 only); family selected on weeks 13–14, scored on 15–17 (30 clusters). The block's "before week 10" selection window and all 2026 games are not in the cache.
+**TO RUN (one line, outside 16Z–04Z):** `cd 12_EXPLORATORY/nfl_props_shape && for i in 0 1 2 3 4 5; do python3 collect.py --budget-s 60000 --sleep 0.25 --shard $i/6 & done; wait; python3 score.py` (resumable, ~244 games left, ~3.4 h; then set `SEL_WEEK_MAX = 9` in score.py to restore the block's selection window).
+**Gaps to file (outside my files):** (1) the live batch candle endpoint returns empty for markets settled before the 2026-10-21 historical cutoff — 162.2's NFL coverage may be understated; `props_candles` / `ppl.batch_candles` need the per-ticker `/historical` fallback. (2) `nfl_game_draws` has no `joint_version`, so `w161_4_nfl_a` is unwired. (3) Kalshi codes JAC / LAR vs nflverse JAX / LA break schedule-derived event suffixes.
+**Not done:** anytime-TD stretch; engine with weather / matchup (box-only snapshots); `w161_4_nfl_a` column.
+pillar: DEPTH. surface_delta: 0 (exploratory files only). pattern_sweep: n/a.

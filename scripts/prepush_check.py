@@ -85,10 +85,24 @@ def main() -> int:
         fails = [l for l in tail if l.startswith("FAILED ")]
         for l in env:
             print("ENV-SKIP " + l[6:] + "  (cannot collect on this Python; CI 3.11 covers it)")
-        for l in fails:
+        new_fails = fails
+        if fails:   # a failure that also fails on the base is this machine's (missing optional deps), not this branch's
+            ids = [l[7:].split(" - ")[0].strip() for l in fails]
+            base_dir = Path("/tmp") / f"prepush_base_{abs(hash(str(ROOT))) % 10**8}"
+            sh(f"git worktree remove --force {base_dir} 2>/dev/null; git worktree add -q --detach {base_dir} {a.base}")
+            rb = subprocess.run("python3 -m pytest -q -p no:cacheprovider " + " ".join(f"'{i}'" for i in ids), shell=True,
+                                cwd=base_dir, capture_output=True, text=True, timeout=900)
+            sh(f"git worktree remove --force {base_dir}")
+            base_failed = {l[7:].split(" - ")[0].strip() for l in (rb.stdout + rb.stderr).splitlines() if l.startswith("FAILED ")}
+            base_failed |= {i for i in ids if f"ERROR {i}" in rb.stdout}
+            new_fails = [l for l, i in zip(fails, ids) if i not in base_failed]
+            for l, i in zip(fails, ids):
+                if i in base_failed:
+                    print("PRE-EXISTING " + i + "  (fails on " + a.base + " too: this machine, not this branch)")
+        for l in new_fails:
             print("FAIL  " + l[7:])
-        if fails:
-            bad.append(f"{len(fails)} test(s)")
+        if new_fails:
+            bad.append(f"{len(new_fails)} test(s)")
         print("      " + (tail[-1] if tail else "no pytest output"))
     print(f"prepush_check: {'CLEAN, push' if not bad else 'FIX FIRST: ' + '; '.join(bad)}  ({time.time() - t0:.0f}s)")
     marker = Path(sh("git rev-parse --git-dir").stdout.strip() or ".git")

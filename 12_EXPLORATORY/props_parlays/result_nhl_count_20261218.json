@@ -1,0 +1,31 @@
+{
+ "progress": {
+  "nhl": {
+   "universe": 178,
+   "collected_now": 12,
+   "not_collected": 166
+  }
+ },
+ "notes": {},
+ "coverage": {
+  "nhl": {
+   "games_collected": 12,
+   "games_with_main_ml_spread_total": 11,
+   "tip_is_proxy": true,
+   "games_with_failed_fetch": 0,
+   "families": {
+    "KXNHLGOAL": {
+     "games_with_event": 12,
+     "games_with_a_quote": 11,
+     "games_with_scoreable_ladder": 10,
+     "games_scoreable_and_game_anchorable": 10,
+     "markets": 780,
+     "markets_settled": 758,
+     "markets_two_sided_at_tip-1h": 443,
+     "ladders_scoreable(>=2 rungs)": 95,
+     "heldout_rungs": 103
+    }
+   }
+  }
+ }
+}
