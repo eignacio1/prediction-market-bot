@@ -295,9 +295,7 @@ def draws(GameDraws, n=20000):
     pl = {{('away', 'JTATUM', 'points'): np.clip(8 + (home - 100) // 2 + r.integers(0, 22, n), 0, None), ('away', 'JTATUM', 'rebounds'): r.integers(0, 14, n),
           ('home', 'ADAVIS', 'rebounds'): np.clip(r.integers(0, 16, n) + (home - away) // 5, 0, None)}}
     return GameDraws(home, away, pl, sport='nba', game_id='nba:' + SUF, model_id='fx', seed=1, as_of='2026-11-24T20:00:00Z', inputs_stamp={{'joint_version': 'base'}})
-def rss():
-    ru = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return ru / 1e6 if sys.platform == 'darwin' else ru / 1e3
+from prediction_market_bot.memory_guard import peak_rss_mb as rss
 combos = [combo('K%d' % i) for i in range(200)]
 base = rss()
 if sys.argv[1] == 'new':
@@ -333,3 +331,19 @@ def test_memory_new_runner_vs_old_nba_runner_import_and_slate():
     print(MEMORY_LINE["line"])
     assert "pandas" not in n["heavy"] and "pyarrow" not in n["heavy"], n          # the NFL engine stays out of an NBA run
     assert n["peak"] < 700, n
+
+
+def test_peak_rss_is_this_process_not_the_parents(tmp_path):
+    """W165.2: ru_maxrss is inherited through fork+exec on Linux (a bare child read the parent's 1.2 GB peak in CI). peak_rss_mb reads VmHWM."""
+    import subprocess
+    from prediction_market_bot.memory_guard import peak_rss_mb
+    f = tmp_path / "status"
+    f.write_text("Name:\tx\nVmPeak:\t  999999 kB\nVmHWM:\t   20480 kB\nVmRSS:\t   10240 kB\n")
+    assert peak_rss_mb(str(f)) == 20.0
+    ballast = bytearray(400 * 1024 * 1024)                      # parent's own high-water mark, well above a bare interpreter
+    ballast[::4096] = b"\x01" * len(ballast[::4096])
+    code = f"import sys; sys.path.insert(0, {str(ROOT / 'src')!r}); from prediction_market_bot.memory_guard import peak_rss_mb; print(peak_rss_mb())"
+    res = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
+    assert res.returncode == 0, res.stderr[-400:]
+    assert float(res.stdout.strip().splitlines()[-1]) < 150, res.stdout
+    del ballast

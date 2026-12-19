@@ -10,7 +10,6 @@ COUNTS AND PRICES ONLY: no settlement, outcome or P&L column (rule 3). Writes no
 from __future__ import annotations
 
 import json
-import resource
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -112,8 +111,9 @@ def main(argv=None) -> int:
               f"{r['lat_med_s']!s:>7} {r['lat_p90_s']!s:>7} {r['lat_max_s']!s:>7}  {r['answered_yes_price_med']!s:>6} {r['our_engine_p_med']!s:>6} "
               f"{r['yes_minus_engine_med']!s:>7} {r['yes_minus_product_med']!s:>8} {r['overround_med']!s:>8}")
     print("POT_OF_GOLD_RFQ_ANSWERS_JSON " + json.dumps(s["pooled"], sort_keys=True))
-    ru = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    print(f"peak_rss_mb={round(ru / 1e6 if sys.platform == 'darwin' else ru / 1e3, 1)}")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    from prediction_market_bot.memory_guard import peak_rss_mb
+    print(f"peak_rss_mb={peak_rss_mb()}")
     return 0
 
 

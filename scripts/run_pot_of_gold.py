@@ -21,7 +21,6 @@ import argparse
 import hashlib
 import json
 import os
-import resource
 import sys
 import time
 import urllib.parse
@@ -358,8 +357,8 @@ def run(combos: list, draws_for, anchor_fn, tip_for, now: datetime, *, shape: st
 
 
 def _rss_mb() -> float:
-    r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return round(r / 1e6 if sys.platform == "darwin" else r / 1e3, 1)
+    from prediction_market_bot.memory_guard import peak_rss_mb
+    return peak_rss_mb()
 
 
 def main(argv=None) -> int:
