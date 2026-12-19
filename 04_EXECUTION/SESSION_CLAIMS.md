@@ -1754,3 +1754,4 @@
 | 2026-12-18T21:46:07Z | W163.4 | CLOSED — merge confirmed, HEAD (a1c348d) is ancestor of origin/main — squash-merged as #816 (60df2d8): 00Z-07Z memory peaks attributed, 8 big jobs share one lock, deploy gate waits for room; gate NOT yet read back on the box (run mem_evening_attrib after one evening) |
 | 2026-12-18T23:18:37Z | W164.5 | W164.5 execution backfill. PURPOSE: EXECUTION E1-E3 backfilled+labelled; calibration vs demo |
 | 2026-12-19T04:59:31Z | GG-2161 | W165.3 box keys that returned nothing; PURPOSE: PLUMBING for D6 / R1 (04Z chain returns numbers) |
+| 2026-12-19T05:42:23Z | W165.3 | MERGED: NO — branch `session/20261219T045248Z-w165-3-box-keys` awaiting merge — W165.3: the four 04Z box keys that returned nothing fixed at their causes (wrong props dir, no NFL ladder in the archive's off-hours, coverage cache never cleared, 3300 s budget under a 900 s timeout); box_keys_smoke added; NOT yet run on the box (commit `see PR`) |
