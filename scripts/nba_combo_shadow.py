@@ -10,6 +10,10 @@ No order, position, fill, stake or kelly. Pre-registration: 12_EXPLORATORY/pot_o
 """
 from __future__ import annotations
 
+if __name__ == "__main__":   # W163.4: one big job at a time on the 1 GB box; taken before the heavy imports below, so a waiter stays small
+    from prediction_market_bot.big_lock import acquire as _big_lock
+    _big_lock("nba_combo_shadow")
+
 import argparse
 import hashlib
 import json
@@ -364,7 +368,6 @@ def main(argv=None) -> int:
     raw = Path(a.raw)
     if not a.no_refresh:
         refresh(raw / "box.json", raw / "tips.json", now)
-    fc = make_forecaster(raw, now)
     cache: dict = {}
 
     def draws_for(suf):
@@ -381,6 +384,9 @@ def main(argv=None) -> int:
         fetched = fetch_open_combos(project=lambda m: m if same_game(m) else multigame_project(m, now))
     else:       # OFF: byte-for-byte the pre-W144.4 call
         fetched = fetch_open_combos(keep=same_game)
+    import gc
+    gc.collect()   # W163.4: the page parse garbage is gone before the forecaster (box.json, grows all season) is loaded: they are no longer resident together
+    fc = make_forecaster(raw, now)
     rows = build_rows(fetched, draws_for, tip_for, now, run_id)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

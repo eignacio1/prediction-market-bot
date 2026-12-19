@@ -3,6 +3,10 @@ nhl_shadow_eval and never altered; staking runs afterwards via the shared hook (
 Kept separate so nhl_shadow_eval.py stays free of any order-code import (tests/test_nhl_shadow_safety.py)."""
 from __future__ import annotations
 
+if __name__ == "__main__":   # W163.4: one big job at a time on the 1 GB box; taken before the heavy imports below, so a waiter stays small
+    from prediction_market_bot.big_lock import acquire as _big_lock
+    _big_lock("nhl_staked")
+
 import json
 import os
 import sys
