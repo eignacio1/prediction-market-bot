@@ -36,6 +36,19 @@ FLOORS = (0.05, 0.10, 0.25)
 SERIES = {"nba": ["GAME", "SPREAD", "TOTAL", "TEAMTOTAL"], "nfl": ["GAME", "SPREAD", "TOTAL", "TEAMTOTAL"]}
 
 
+RSS_LIMIT_MB = float(os.environ.get("ACCEPT_RSS_LIMIT_MB", "340"))   # the box key's scope is MemoryMax=400M; stop 60 MB short and print why
+
+
+def _rss_mb():
+    """CURRENT resident set (not the peak): /proc on the box, ps elsewhere."""
+    try:
+        with open("/proc/self/statm") as f:
+            return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 1e6
+    except OSError:
+        import subprocess
+        return int(subprocess.run(["ps", "-o", "rss=", "-p", str(os.getpid())], capture_output=True, text=True).stdout.strip() or 0) / 1e3
+
+
 def standin(game):
     s = int(hashlib.sha256(game["suffix"].encode()).hexdigest()[:8], 16)
     r = np.random.default_rng(s)
@@ -101,8 +114,16 @@ def main(argv=None):
     ev_tickers = {}
     rows, per_game, esss, stat, times = [], [], defaultdict(list), defaultdict(lambda: defaultdict(int)), []
     skipped, last_day = defaultdict(int), None
-    for gm in games:
+    for i, gm in enumerate(games):
         sp = gm["sport"]
+        rss = _rss_mb()
+        if i % 20 == 0:
+            print(f"[accept] game {i}/{len(games)} {gm['suffix']} rss={rss:.0f}MB legs={len(rows)}", flush=True)
+        if rss > RSS_LIMIT_MB:                               # W165.3: say so, with what was done, instead of being killed silently by the box's scope
+            import gc
+            Q.clear_cache(); gc.collect()
+            if _rss_mb() > RSS_LIMIT_MB:
+                raise MemoryError(f"rss {_rss_mb():.0f} MB over the {RSS_LIMIT_MB} MB self-limit at game {i}/{len(games)} ({gm['suffix']}); stopping before the box scope kills it")
         if gm["decision"][:10] != last_day:              # memory: one archive day at a time (the quote cache otherwise holds every day it has read)
             Q.clear_cache(); last_day = gm["decision"][:10]
         tickers = gm["tickers"]                              # the archive's own tickers for the event (quotes never depend on the settlement listing)
@@ -147,8 +168,9 @@ def main(argv=None):
             if gc is not None:
                 row["anchored_corr"] = P.price_leg(gc, l, wc)["p"] if wc is not None else P.price_leg(gc, l)["p"]
             rows.append(row)
+    times = times or [float("nan")]                      # W165.3: zero built games (every game a counted skip) is a report, not a ValueError
     out = dict(draws=a.draws, corr=a.corr, n_games=len(games), games_skipped=dict(skipped), skip_reasons=dict(getattr(draws_fn, "skips", {})), n_legs=len(rows), anchor_status={k: dict(v) for k, v in stat.items()},
-               anchor_seconds_mean=float(np.mean(times)), anchor_seconds_max=float(np.max(times)), maxrss_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1e6 if sys.platform == "darwin" else 1e3),
+               anchor_seconds_mean=float(np.nanmean(times)) if not np.isnan(times).all() else None, anchor_seconds_max=float(np.nanmax(times)) if not np.isnan(times).all() else None, maxrss_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1e6 if sys.platform == "darwin" else 1e3),
                ess_share={sp: {q: float(np.quantile(v, q)) for q in (0.05, 0.25, 0.5, 0.75, 0.95)} for sp, v in esss.items()},
                fallback_share_by_floor={sp: {str(f): float(np.mean([e < f for e in v])) for f in FLOORS} for sp, v in esss.items()}, tables={})
     for key in ["all"] + sorted({r["sport"] for r in rows}):
