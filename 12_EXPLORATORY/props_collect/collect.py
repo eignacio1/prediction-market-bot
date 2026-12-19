@@ -20,7 +20,8 @@ from prediction_market_bot.quant import props_candles as PC  # noqa: E402
 ET = ZoneInfo("America/New_York"); MON = BR.MON
 FIX = {"LA": "LAR", "JAX": "JAC"}          # Kalshi writes Jacksonville JAC and LA LAR; nflverse JAX / LA
 OUT = os.path.join(HERE, "out")
-NBA_SEASON_DAYS = ("2025-10-01", "2026-04-20")   # 2025-26 regular season; playoffs and 2026-27 are not in this key
+NBA_SEASON_DAYS = ("2025-10-01", "2026-04-20")   # 2025-26 regular season (games with engine inputs); playoffs are not in this key
+NBA_2627_FROM = "2026-10-20"                     # W166.4: 2026-27 regular season to date, from the ESPN schedule (no engine inputs after the 2026-11-06 floor)
 
 
 # ------------------------------------------------------------------------------------------------------------ universes
@@ -58,7 +59,34 @@ def universe_nba() -> list:
     if eng is None:
         raise SystemExit(f"nba universe: NBA inputs did not load: {games}")
     lo, hi = NBA_SEASON_DAYS
-    return [{k: v for k, v in g.items() if k != "_gm"} for g in games if lo <= g["tip"][:10] <= hi]
+    out = [{k: v for k, v in g.items() if k != "_gm"} for g in games if lo <= g["tip"][:10] <= hi]
+    have = {g["suffix"] for g in out}
+    return out + [g for g in universe_nba_2026_27(raw) if g["suffix"] not in have]
+
+
+def universe_nba_2026_27(raw: str) -> list:
+    """W166.4: 2026-27 regular-season games from the box's ESPN schedule (``espn_schedule_2027.parquet``: scheduled tip, UTC). The engine inputs stop at
+    the 2026-11-06 floor, so these games carry NO engine column (generic + mid only); ``tip_source`` says where the tip came from. A rescheduled game's tip
+    could be stale (the quote at tip - 1 h is then off); ``ppl.admissible`` still keeps unfinished games out. [] with a reason on stderr if the file is absent."""
+    import pandas as pd
+    from prediction_market_bot.c1_signal_ingestion import nba_ingest as NI
+    p = os.path.join(raw, "espn_schedule", "espn_schedule_2027.parquet")
+    if not os.path.exists(p):
+        print(f"nba universe 2026-27: {p} absent; 2025-26 only", file=sys.stderr); return []
+    d = pd.read_parquet(p, columns=["start_date", "season_type", "home_abbreviation", "away_abbreviation"])
+    d = d[(d.season_type == 2) & (d.start_date >= NBA_2627_FROM)]
+    out, seen = [], set()
+    for r in d.itertuples():
+        tip = r.start_date.replace("Z", ":00Z") if len(r.start_date) == 17 else r.start_date
+        if not ppl.admissible(tip) or "TBD" in (r.home_abbreviation, r.away_abbreviation):
+            continue
+        t = datetime.strptime(tip, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        suf = f"{t.astimezone(ET):%y}{MON[t.astimezone(ET).month - 1]}{t.astimezone(ET):%d}{NI.kalshi_code(r.away_abbreviation)}{NI.kalshi_code(r.home_abbreviation)}"
+        if suf in seen:
+            continue
+        seen.add(suf)
+        out.append(dict(sport="nba", suffix=suf, tip=tip, season="2026-27", split="forward", tip_source="espn_schedule"))
+    return out
 
 
 def universe(sport: str, fetch=None) -> list:
