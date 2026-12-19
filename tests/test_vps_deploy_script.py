@@ -63,7 +63,8 @@ def rig(tmp_path):
     sysctl.chmod(0o755)
     env = {**os.environ, "PMBOT_DIR": str(proj), "PMBOT_PYTHON": sys.executable,
            "PMBOT_SYSTEMCTL": str(sysctl), "PMBOT_STATE_DIR": str(tmp_path / "state"),
-           "SYSCTL_LOG": str(tmp_path / "sysctl.log"), "PMBOT_GATE_CMD": "true"}
+           "SYSCTL_LOG": str(tmp_path / "sysctl.log"), "PMBOT_GATE_CMD": "true",
+           "PMBOT_MEMINFO": str(tmp_path / "no_meminfo")}   # W163.4: the memory wait is off unless a test supplies a meminfo file
 
     def run(**over):
         return subprocess.run(["bash", str(SCRIPT)], env={**env, **over}, capture_output=True, text=True)
@@ -199,3 +200,33 @@ def test_policy_pending_flag_ignores_changed_files():
     assert v == p.RESTART
     v, _ = p.decide(None, set(), {"dates": [{"games": [{"status": {"abstractGameState": "Live"}, "teams": {}}]}]})
     assert v == p.SKIP_LIVE
+
+
+def _meminfo(path, mb):
+    path.write_text("MemTotal:  984676 kB\nMemAvailable:  %d kB\n" % (mb * 1024))
+    return str(path)
+
+
+def test_gate_defers_when_memory_is_short_then_runs_when_there_is_room(rig, tmp_path):
+    """W163.4: the gate's pytest (~140 MB) waits for 420 MB free; nothing is pulled while it waits, and the tick is not an error."""
+    before = _git(rig["proj"], "rev-parse", "HEAD")
+    _commit(rig["work"], "src/prediction_market_bot/other.py", "x = 1\n")
+    mi = tmp_path / "meminfo"
+    r = rig["run"](PMBOT_MEMINFO=_meminfo(mi, 300), PMBOT_GATE_CMD="false")   # a red gate would exit 1: it must not even run
+    assert r.returncode == 0 and _git(rig["proj"], "rev-parse", "HEAD") == before
+    assert (rig["state"] / "gate_defer_since").exists()
+    assert "gate deferred" in (rig["proj"] / "logs" / "vps_deploy.log").read_text()
+    assert not (rig["state"] / "rejected_sha").exists()
+    rig["run"](PMBOT_MEMINFO=_meminfo(mi, 600), PMBOT_GATE_CMD="true")           # room now: the gate runs and the deploy goes ahead
+    assert _git(rig["proj"], "rev-parse", "HEAD") != before
+    assert not (rig["state"] / "gate_defer_since").exists()
+
+
+def test_gate_deferral_is_capped_so_a_deploy_is_never_starved(rig, tmp_path):
+    _commit(rig["work"], "src/prediction_market_bot/other.py", "x = 1\n")
+    mi = _meminfo(tmp_path / "meminfo", 300)
+    (rig["state"]).mkdir(exist_ok=True)
+    (rig["state"] / "gate_defer_since").write_text("1")                          # deferred since 1970: the cap is long past
+    r = rig["run"](PMBOT_MEMINFO=mi, PMBOT_GATE_CMD="false")
+    assert r.returncode == 1                                                      # the gate RAN (and was red, fail-closed)
+    assert "running it anyway" in (rig["proj"] / "logs" / "vps_deploy.log").read_text()

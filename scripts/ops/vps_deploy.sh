@@ -130,6 +130,31 @@ heal_dirty_tree() {  # GG-130 guard, identical to deploy.yml. exit 1 = unexpecte
   return 0
 }
 
+# W163.4: the gate's pytest (~140 MB) was the unowned process under the 280 MB evening floor at 01Z (12-16, 12-17). It now waits for room: when
+# MemAvailable < GATE_ROOM_MB the tick exits and the next tick (5 min) retries, for at most GATE_DEFER_MAX_S since the first deferral, then runs
+# anyway (a deploy is never starved, and the gate itself is still fail-closed). Env overrides exist for the test suite only.
+GATE_ROOM_MB="${PMBOT_GATE_ROOM_MB:-420}"          # 280 MB floor + 140 MB pytest
+GATE_DEFER_MAX_S="${PMBOT_GATE_DEFER_MAX_S:-2700}"
+MEMINFO="${PMBOT_MEMINFO:-/proc/meminfo}"
+
+gate_must_wait() {  # 0 = defer this tick, 1 = run the gate now
+  local kb mb now since
+  [ -r "$MEMINFO" ] || return 1
+  kb="$(sed -n 's/^MemAvailable:[[:space:]]*\([0-9]*\) kB.*/\1/p' "$MEMINFO" | head -1)"
+  [ -n "$kb" ] || return 1
+  mb=$((kb / 1024))
+  if [ "$mb" -ge "$GATE_ROOM_MB" ]; then rm -f "$STATE_DIR/gate_defer_since"; return 1; fi
+  now="$(date +%s)"
+  since="$(cat "$STATE_DIR/gate_defer_since" 2>/dev/null || true)"
+  if [ -z "$since" ]; then echo "$now" > "$STATE_DIR/gate_defer_since"; since="$now"; fi
+  if [ $((now - since)) -ge "$GATE_DEFER_MAX_S" ]; then
+    log "gate deferred ${GATE_DEFER_MAX_S}s with MemAvailable ${mb} MB < ${GATE_ROOM_MB}: running it anyway"
+    rm -f "$STATE_DIR/gate_defer_since"; return 1
+  fi
+  log "gate deferred: MemAvailable ${mb} MB < ${GATE_ROOM_MB} MB (the gate's pytest is ~140 MB); retry next tick"
+  return 0
+}
+
 run_gate() {  # approval-path suites against the NEW commit, in a scratch worktree
   local after="$1" wt rc
   if [ -n "${PMBOT_GATE_CMD:-}" ]; then
@@ -144,7 +169,7 @@ run_gate() {  # approval-path suites against the NEW commit, in a scratch worktr
     # Fail closed if the editable install would shadow the worktree: the gate must test the NEW code.
     resolved="$("$PYTHON" -c 'import prediction_market_bot,os;print(os.path.dirname(prediction_market_bot.__file__))')"
     case "$resolved" in "$wt"/*) ;; *) echo "gate imports $resolved, not $wt/src -- refusing to certify"; exit 1 ;; esac
-    "$PYTHON" -m pytest -q -p no:cacheprovider "${GATE_TESTS[@]}"
+    nice -n 10 "$PYTHON" -m pytest -q -p no:cacheprovider "${GATE_TESTS[@]}"
   ) >> "$LOG" 2>&1
   rc=$?
   git worktree remove --force "$wt" >> "$LOG" 2>&1 || rm -rf "$wt"
@@ -195,6 +220,10 @@ main() {
     exit 0
   fi
 
+  if gate_must_wait; then
+    "$PYTHON" "$PROJ/scripts/ops/deploy_truth.py" --proj "$PROJ" --state-dir "$STATE_DIR" status --outcome noop >/dev/null 2>&1 || true
+    exit 0
+  fi
   if ! run_gate "$after"; then
     echo "$after" > "$STATE_DIR/rejected_sha"
     log "GATE RED for ${after:0:8}: nothing pulled (fail-closed). Re-armed by the next commit on main."
