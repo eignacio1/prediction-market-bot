@@ -19,6 +19,14 @@ finally:
         sys.modules.pop(_n, None)
     sys.modules.update(_saved)
 BT = importlib.import_module("box_tasks")
+import numpy as np
+_sv = {n: sys.modules.pop(n) for n in _FLAT if n in sys.modules}
+try:
+    ST = importlib.import_module("stretch_joint_nba")
+finally:
+    for _n in _FLAT:
+        sys.modules.pop(_n, None)
+    sys.modules.update(_sv)
 
 
 # ------------------------------------------------------------------------------------------------ the 2026-27 universe
@@ -81,3 +89,15 @@ def test_keys_are_allowlisted_inside_the_box_timeout_and_read_only():
     assert "build_inputs_nba.py" in b and "--unit=props-build-inputs-nba" in b and "nice -n 10" in b
     assert not any("install" in k for k in ("props_score_nba", "props_build_inputs_nba"))
     assert "props_collect_nba_2025_26" in BT.TASKS
+
+
+# ------------------------------------------------------------------------------------------------ the stretch
+def test_ipf_keeps_dependence_and_hits_the_marginals():
+    rng = np.random.default_rng(1); z = rng.normal(size=20000)
+    a, b = z + rng.normal(size=20000), z + rng.normal(size=20000)       # positively dependent
+    w = np.full(20000, 1 / 20000); ia, ib = (a >= 0).astype(int), (b >= 0).astype(int)
+    j = ST.ipf_both(w, ia, ib, 0.3, 0.4)
+    assert j > 0.3 * 0.4                                                  # dependence survives the re-levelling
+    assert ST.ipf_both(w, np.ones(20000, int), ib, 0.3, 0.4) is None      # an empty cell: no price, not a guess
+    ind = ST.ipf_both(w, rng.integers(0, 2, 20000), rng.integers(0, 2, 20000), 0.3, 0.4)
+    assert abs(ind - 0.12) < 0.01                                         # independent draws give the product

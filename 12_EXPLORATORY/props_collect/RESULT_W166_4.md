@@ -9,7 +9,7 @@ Method = 165.4's (`../nba_props_shape/RESULT_W165_4_NBA.md`), same columns; the 
 | Box collection | **Not run.** `props_collect_nba_2025_26`, `props_score_nba` and the collector were not on `main` until #827 landed mid-session, and the NBA scorer and 2026-27 universe are only in this PR. Handed off as TO RUN below. |
 | 2026-27 | Collector now builds a 2026-27 universe from the box's ESPN schedule (368 admissible regular-season games in the local copy). The engine has no inputs after 2026-11-06, so those games get mid + generic columns only. Tips are scheduled tips (flag `tip_source`). Tested on synthetic data, never run against Kalshi. |
 | Engine rows | 42 games built this run + 48 cached; 146 player-rows not in the draws (dropped, as in 165.4); 1 game infeasible anchor. No injury shift (`availability_unchecked`). |
-| Stretch (points × rebounds, points × threes) | Not done. |
+| Stretch (points × rebounds, points × threes) | Done on the same later-half games (`stretch_joint_nba.py`, `result_stretch_w166_4.json`); see the section below. |
 
 ## Held-out later half, Δ log loss [90% game-clustered]
 Generic families vs the market (all rungs):
@@ -35,6 +35,15 @@ Engine on its own rows:
 - **Points: ride the market.** Every shape loses to the mid (generic +0.009, interval off zero). n 1,285 / 89.
 - **Assists: ride the market; generic NB suffices.** All inside noise. n 852 / 85.
 - **Threes: ride the market.** Poisson equals the mid; engine behind. n 760 / 73.
+
+## Stretch: same-player points × rebounds and points × threes (later half)
+Event = both stats' main rungs hit; realised y = product of the two settled rungs. Both columns use the market's own marginals; they differ only in dependence: `indep` = mA·mB, `joint` = the engine's anchored draws re-levelled to (mA, mB) by iterative proportional fitting of the 2×2 cell masses (the two-stat form of engine_rung; the single-stat tilt does not define a joint). Δ log loss, joint − indep, 90% game-clustered:
+| pair | rows / games | realised rate | indep mean | joint mean | Δ log loss | Δ Brier |
+|---|---|---|---|---|---|---|
+| points × rebounds | 340 / 84 | .285 | .247 | .269 | −0.002 [−0.007, +0.003] | −0.001 [−0.002, +0.001] |
+| points × threes | 207 / 69 | .343 | .238 | .352 | −0.027 [−0.057, +0.001] | −0.010 [−0.022, +0.002] |
+| both | 547 / 85 | .307 | .244 | .300 | −0.011 [−0.024, +0.002] | −0.004 [−0.009, +0.001] |
+Reading: players who hit one main rung hit the other more often than the market's independent product says (realised .307 vs .244). The engine's dependence recovers most of that gap (.300) and points × threes is the larger effect, but no interval clears zero at this n. Route: parlay legs on the same player are positively correlated; the engine dependence is the better price, not yet a measured one. Note that `joint` is not `engine_corr_rung` (that column changes nothing for players, above).
 
 ## Not verified / limits
 - One fortnight of the season's end (rest, clinched seeds). Selection and scoring dates are adjacent, 2 weeks each. Different months may route differently — that is what the box collection is for.
