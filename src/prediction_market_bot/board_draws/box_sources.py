@@ -26,6 +26,10 @@ from prediction_market_bot.board_draws.producers import Game, ProducerSkip, utc
 
 ROOT = Path(__file__).resolve().parents[3]
 MAX_QUOTE_AGE_S = 2700            # the archive samples about every 20 min; the NBA live runner uses 45 min too (nba_engine.live.MAX_QUOTE_AGE)
+# W165.3 (GG-2161): the NFL archiver only runs in game windows (deploy/cron.conf: Sun / Wed / Sat 17-23Z, Mon / Tue / Thu / Fri 0-3Z), so a
+# Saturday game seen at 04Z Saturday has its newest rung ~25 h old and the 45-minute bound finds none. ``--next-slate`` (a measuring dry run) accepts
+# the newest rung up to this age, and the age is stamped ("ladder_age_s"); the live pre-slate producer keeps MAX_QUOTE_AGE_S.
+MAX_QUOTE_AGE_NEXT_SLATE_S = 36 * 3600
 FROZEN_THROUGH = datetime(2026, 4, 13, tzinfo=timezone.utc)   # the frozen v3 / v4 artifacts were fitted through this date (engine_v4_pam docstring)
 MON = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 
@@ -112,8 +116,8 @@ class NbaBoxSource:
 class NflBoxSource:
     """``archive_dir`` = exp_output/PRICE_ARCHIVE; the providers and library are the T1 v3 challenger's own."""
 
-    def __init__(self, archive_dir: str, tips: Optional[dict] = None) -> None:
-        self.archive_dir, self.tips, self._ctx = Path(archive_dir), tips or {}, None
+    def __init__(self, archive_dir: str, tips: Optional[dict] = None, max_quote_age_s: int = MAX_QUOTE_AGE_S) -> None:
+        self.archive_dir, self.tips, self._ctx, self.max_quote_age_s = Path(archive_dir), tips or {}, None, max_quote_age_s
 
     def tip_for(self, game: Game) -> Optional[datetime]:
         """Kickoff from the schedule feed the NFL combo runner reads (``schedule_extended.parquet``), one season at a time."""
@@ -131,7 +135,7 @@ class NflBoxSource:
         from prediction_market_bot.io_jsonl import glob_files, open_jsonl
         out: dict = {"KXNFLSPREAD": [], "KXNFLTOTAL": []}
         best: dict = {}
-        days = {as_of.strftime("%Y-%m-%d"), (as_of - timedelta(days=1)).strftime("%Y-%m-%d")}
+        days = {(as_of - timedelta(seconds=s)).strftime("%Y-%m-%d") for s in range(0, int(self.max_quote_age_s) + 86400, 86400)} | {as_of.strftime("%Y-%m-%d")}
         for day in sorted(days):
             for f in glob_files(str(self.archive_dir / f"prices_{day}.jsonl")):
                 with open_jsonl(f) as fh:
@@ -145,7 +149,7 @@ class NflBoxSource:
                         if r.get("series_ticker") not in out or not str(r.get("ticker", "")).split("-")[1:2] == [game.event]:
                             continue
                         ts = utc(r["run_ts"])
-                        if ts > as_of or (as_of - ts).total_seconds() > MAX_QUOTE_AGE_S:
+                        if ts > as_of or (as_of - ts).total_seconds() > self.max_quote_age_s:
                             continue
                         cur = best.get(r["ticker"])
                         if cur is None or ts > cur[0]:
@@ -191,7 +195,7 @@ class NflBoxSource:
             roster = roster_asof(layer, wk, int(g["season"]), int(g["week"])) if len(wk) else None
         except Exception:  # noqa: BLE001  (no player rates = team-level draws; the player legs come back player_not_in_draws, said in the stamp)
             roster = None
-        stamps = {"ladder_quotes": f"price_archive @ {newest.strftime('%Y-%m-%dT%H:%M:%SZ')}", "ladder_line_total": f"{inp['main_spread_home']:.3f} / {inp['main_total']:.3f}",
+        stamps = {"ladder_quotes": f"price_archive @ {newest.strftime('%Y-%m-%dT%H:%M:%SZ')}", "ladder_age_s": str(int((as_of - newest).total_seconds())), "ladder_line_total": f"{inp['main_spread_home']:.3f} / {inp['main_total']:.3f}",
                   "weather": f"{inp['weather']['source']} issued {inp['weather']['issued_utc']}", "matchup_book": f"{inp['matchup']['book_id']} through {inp['matchup']['data_through_utc']}",
                   "library": f"{lib_id} before_season {inp['library']['before_season']}"}
         return {"cond": gs.cond, "line": inp["main_spread_home"], "total": inp["main_total"], "home": key[2], "away": key[1], "roster": roster, "stamps": stamps}
@@ -265,11 +269,11 @@ class NhlBoxSource:
                 "period_shares_source": f"frozen_fit:{frozen.fit_id}", "fit_id": frozen.fit_id, "player_layer": None}
 
 
-def build_source(sport: str, *, raw: str = "", props_raw: str = "", archive_dir: str = "", tips: Optional[dict] = None):
+def build_source(sport: str, *, raw: str = "", props_raw: str = "", archive_dir: str = "", tips: Optional[dict] = None, next_slate: bool = False):
     if sport == "nba":
         return NbaBoxSource(raw, props_raw)
     if sport == "nfl":
-        return NflBoxSource(archive_dir, tips)
+        return NflBoxSource(archive_dir, tips, MAX_QUOTE_AGE_NEXT_SLATE_S if next_slate else MAX_QUOTE_AGE_S)
     if sport == "nhl":
         return NhlBoxSource()
     return None

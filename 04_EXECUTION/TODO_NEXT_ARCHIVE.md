@@ -6,6 +6,12 @@
 
 
 
+
+<!-- archived from TODO_NEXT.md, 2 entries -->
+**Last reviewed:** 2026-12-18T21:00:00Z (W163.5 — W163.5: NHL board inputs built (frozen fit + upcoming-game row + Muse goalie PIT GSAx); local dry run 11/11 games built, 155 MB, 9 s; GG-2090 PARTIALLY RESOLVED until the box dry run.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218T2100Z_W163_5.md` for full session detail.
+**Last reviewed:** 2026-12-18T21:35:00Z (W163.4 — W163.4: 00Z-07Z memory peaks attributed, 8 big jobs share one lock, deploy gate waits for room; gate not yet read back (PR #816)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_4.md` for full session detail.
+**Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
+
 <!-- archived from TODO_NEXT.md, 3 entries -->
 **Last reviewed:** 2026-12-06T22:20:00Z (W149.3 — W149.3 PARTIAL: readers use own arm (#746 merged, legacy depth/props rows excluded); leaf-not-in-artifact cause read pending 04Z) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261206_W149_3.md` for full session detail.
 **Last reviewed:** 2026-12-06T22:15:00Z (W149.1 — W149.1: landed #735 (D6 NBA props layers 3-5, 8832d97) and #733 (props order rows carry size_for, 7045568); orders identical with switch off; box at origin/main; d6_read after-count NOT yet read (16Z-04Z blackout)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261206_W149_1.md` for full session detail.

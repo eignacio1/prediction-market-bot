@@ -7,6 +7,9 @@
   python3 run.py combos   [--pages N --sample N]    the KXMVE combo universe, quote / trade availability at tip - 1 h; scores it when it can
 
 Resumable: every collected game is one line in <cache>/<sport>.jsonl; a rerun skips what is there. ``--budget-s`` stops cleanly and says so.
+``--deadline-s N`` (W165.3) is the WHOLE run's wall clock from process start, shared by every phase: the box allows a request 900 s and ``--budget-s 3300``
+ran into it (exit 124 after 15 min, nothing printed). Each phase checkpoints to <cache> (games per line; the combo listing per series; the combo sample per
+ticker), so the key finishes across nights; a run that stops on the deadline prints ``STATUS: INCOMPLETE`` with what is left and scores nothing partial.
 Games: NBA 2026-27 from data/reference/nba_schedule_2026_27.json, NFL from data/schedules/nfl_2026.json (both pre-floor only); NBA 2025-26 and
 the engine's draws come from the box's NBA inputs (``joint_structure/nba_inputs.load(raw)``) when ``--nba-raw`` loads, else they are absent and
 the report says so. NHL has no schedule file: its events come from the settled KXNHLGOAL listing, tip PROXY 23:00Z of the ticker's date.
@@ -131,7 +134,15 @@ def collect_game(fetch, g: dict) -> dict:
     return rec
 
 
+STOP_AT = [None]                                  # absolute time.time() of the run's deadline (--deadline-s), or None
+
+
+def left() -> float:
+    return float("inf") if STOP_AT[0] is None else STOP_AT[0] - time.time()
+
+
 def collect(fetch, games: list, path: str, budget_s: float, max_games: int) -> tuple:
+    budget_s = min(budget_s, left())
     have = {}
     if os.path.exists(path):
         for line in open(path):
@@ -303,40 +314,84 @@ def combo_legs(m: dict) -> list:
     return [dict(market_ticker=a, side=b) for a, b in zip(mk, sd) if a]
 
 
-def combo_survey(fetch, univ: dict, pages: int, sample: int, series=ppl.COMBO_SERIES) -> dict:
+def _jl_read(path: str) -> dict:
+    out = {}
+    if path and os.path.exists(path):
+        for line in open(path):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            out[r["key"]] = r["val"]
+    return out
+
+
+def _jl_add(path: str, key: str, val) -> None:
+    with open(safe_out(path), "a") as fh:
+        fh.write(json.dumps(dict(key=key, val=val), default=float) + "\n")
+        fh.flush()
+
+
+def combo_survey(fetch, univ: dict, pages: int, sample: int, series=ppl.COMBO_SERIES, cache_dir: str = "") -> dict:
     """Page the HISTORICAL combo listing (settled combos are served only there; no filter by game exists, so this is client-side), keep combos
     whose every leg parses to an admissible game in ``univ`` ({suffix: game}), and, for a seeded sample, look for a two-sided quote and for a
     last trade at or before tip - 1 h (earliest leg-game tip). Counts only."""
-    listed, keep = Counter(), []
+    listed, keep, incomplete = Counter(), [], []
+    lpath = os.path.join(cache_dir, "combo_listing.jsonl") if cache_dir else ""
+    done_series = _jl_read(lpath)                          # {series_pages: {listed, keep}}: a series is listed whole or not at all (W165.3)
     for s in series:
+        ck = f"{s}|pages={pages}|univ={len(univ)}"
+        if ck in done_series:
+            listed[s] += done_series[ck]["listed"]
+            keep += done_series[ck]["keep"]
+            continue
+        if left() < 60:
+            incomplete.append(f"listing:{s}")
+            continue
+        n_listed, kept = 0, []
         for m in PC.paged(fetch, "/historical/markets", {"series_ticker": s, "limit": 1000}, max_pages=pages):
-            listed[s] += 1
+            n_listed += 1
             c = L.parse_combo(dict(m, mve_selected_legs=combo_legs(m)))
             suff = {gk.split(":", 1)[1] for gk in c.games}
             if c.n_unparsed or not suff or not all(x in univ for x in suff):
                 continue
-            keep.append(dict(ticker=m["ticker"], series=s, suffixes=sorted(suff), n_legs=len(c.legs), same_game=c.same_game, result=m.get("result"),
+            kept.append(dict(ticker=m["ticker"], series=s, suffixes=sorted(suff), n_legs=len(c.legs), same_game=c.same_game, result=m.get("result"),
                              volume=float(m.get("volume_fp") or 0), legs=combo_legs(m)))
+        listed[s] += n_listed
+        keep += kept
+        if lpath:
+            _jl_add(lpath, ck, dict(listed=n_listed, keep=kept))
     out = dict(listed=dict(listed), pages_cap=pages, in_universe=len(keep), same_game=sum(k["same_game"] for k in keep),
                multigame=sum(not k["same_game"] for k in keep), games_with_a_combo=len({x for k in keep for x in k["suffixes"]}), sample=[])
     traded = [k for k in keep if k["volume"] > 0]          # a trade at or before tip - 1 h needs a trade at all: a necessary condition, not an outcome
     out["in_universe_ever_traded"] = len(traded)
     smp = random.Random(162).sample(traded, min(sample, len(traded)))
     c = Counter()
+    spath = os.path.join(cache_dir, "combo_sample.jsonl") if cache_dir else ""
+    have = _jl_read(spath)                                 # per-ticker checkpoint: {ticker: {quote, trade, decision, nc}}
     for k in smp:
         tip = min(univ[x]["tip"] for x in k["suffixes"])
         dec = ppl.decision_ts(tip)
         t = int(Q.parse_ts(dec))
-        cs = sorted(PC.fetch_candles_one(fetch, k["ticker"], t - WINDOW_S, t, 1), key=lambda x: x["end_period_ts"])
-        q = PC.quote_at(cs, t)
-        tr = ppl.last_trade_at(cs, t)
+        if k["ticker"] in have:
+            v = have[k["ticker"]]
+            q, tr, nc = v["quote"], v["trade"], v["no_candle"]
+        else:
+            if left() < 45:
+                incomplete.append("sample")
+                break
+            cs = sorted(PC.fetch_candles_one(fetch, k["ticker"], t - WINDOW_S, t, 1), key=lambda x: x["end_period_ts"])
+            q, tr, nc = PC.quote_at(cs, t), ppl.last_trade_at(cs, t), not cs
+            if spath:
+                _jl_add(spath, k["ticker"], dict(quote=q, trade=tr, no_candle=nc))
         c["sampled"] += 1
         c["two_sided_quote_at_tip-1h"] += q is not None
         c["trade_price_within_6h_before_tip-1h"] += tr is not None
-        c["no_candle_in_window"] += not cs
+        c["no_candle_in_window"] += nc
         out["sample"].append(dict(ticker=k["ticker"], quote=q, trade=tr, same_game=k["same_game"], n_legs=k["n_legs"], suffixes=k["suffixes"],
                                   result=k["result"], legs=k["legs"], decision=dec))
     out["sample_counts"] = dict(c)
+    out["incomplete"] = sorted(set(incomplete))
     return out
 
 
@@ -432,10 +487,19 @@ def combo_tables(rows: list) -> dict:
 # ---------------------------------------------------------------------------------------------------------------- main
 def run_combos(a, fetch, games: list, eng, notes: dict) -> dict:
     univ = {g["suffix"]: g for g in games}
-    res = combo_survey(fetch, univ, a.pages, a.sample)
+    res = combo_survey(fetch, univ, a.pages, a.sample, cache_dir=a.cache)
     res["notes"] = notes
+    if res.get("incomplete"):
+        print("\nCOMBOS: STATUS: INCOMPLETE", json.dumps(dict(waiting_on=res["incomplete"], sampled_so_far=res["sample_counts"].get("sampled", 0), seconds_left=round(left()))), flush=True)
+        if a.out and a.cmd == "combos":
+            json.dump(dict(res, status="INCOMPLETE"), open(safe_out(a.out), "w"), indent=1, default=float)
+        return res
     touched = sorted({s for k in res["sample"] if k["trade"] is not None and k["same_game"] for s in k["suffixes"]})
     recs, prog = collect(fetch, [univ[s] for s in touched], os.path.join(a.cache, "combo_games.jsonl"), a.budget_s, 0)
+    if prog["not_collected"]:
+        res.update(game_collect=prog, status="INCOMPLETE")
+        print("\nCOMBOS: STATUS: INCOMPLETE", json.dumps(dict(waiting_on="combo_games", game_collect=prog, seconds_left=round(left()))), flush=True)
+        return res
     rows, why = combo_rows(res["sample"], {r["suffix"]: r for r in recs}, eng)
     res.update(game_collect=prog, scored_combos=len(rows), not_scored=why, tables=combo_tables(rows) if rows else {})
     print("\nCOMBOS:", json.dumps({k: v for k, v in res.items() if k != "sample"}, indent=1, default=float))
@@ -462,6 +526,7 @@ def main(argv=None):
     ap.add_argument("cmd", choices=["coverage", "score", "combos"])
     ap.add_argument("--sports", nargs="*", default=["nba", "nfl"])
     ap.add_argument("--budget-s", type=float, default=2400)
+    ap.add_argument("--deadline-s", type=float, default=0, help="whole-run wall clock from start, shared by every phase; the box allows 900 s, so its key passes 720")
     ap.add_argument("--max-games", type=int, default=0)
     ap.add_argument("--cache", default="12_EXPLORATORY/props_parlays/out")
     ap.add_argument("--nba-raw", default="")
@@ -471,6 +536,7 @@ def main(argv=None):
     ap.add_argument("--sleep", type=float, default=0.35)
     ap.add_argument("--combos", action="store_true", help="after score: also the combo survey and its scoring")
     a = ap.parse_args(argv)
+    STOP_AT[0] = time.time() + a.deadline_s if a.deadline_s else None
     fetch = PC.make_fetch(sleep=a.sleep)
     games, notes, eng = [], {}, None
     for sp in a.sports:
@@ -508,6 +574,13 @@ def main(argv=None):
     out = dict(progress=prog, notes=notes, coverage=coverage(records))
     print(json.dumps(dict(progress=prog, notes=notes), indent=1))
     print(fmt_cov(out["coverage"]))
+    left_over = {sp: p["not_collected"] for sp, p in prog.items() if p["not_collected"]}
+    if left_over and a.cmd == "score":                   # a partial population is not scored: the table would be a different sample every night
+        out["status"] = "INCOMPLETE"
+        print("\nSTATUS: INCOMPLETE", json.dumps(dict(games_not_collected=left_over, seconds_left=round(left()), next="rerun the same key; it resumes from the cache")), flush=True)
+        if a.out:
+            json.dump(out, open(safe_out(a.out), "w"), indent=1, default=float)
+        return
     if a.cmd == "score":
         rows, status = prop_rows(records, eng)
         out["anchor_status"], out["rows"], out["tables"] = status, len(rows), score_tables(rows)
@@ -519,6 +592,10 @@ def main(argv=None):
                 print(json.dumps({m: ([round(x, 4) for x in z] if isinstance(z, list) else (round(z, 4) if isinstance(z, float) else z)) for m, z in v.items()}))
     if a.cmd == "score" and a.combos:
         out["combos"] = run_combos(a, fetch, games, eng, notes)
+        if out["combos"].get("status") == "INCOMPLETE" or out["combos"].get("incomplete"):
+            out["status"] = "INCOMPLETE"
+    if "status" not in out:
+        print("\nSTATUS: COMPLETE", flush=True)
     if a.out:
         json.dump(out, open(safe_out(a.out), "w"), indent=1, default=float)
 
