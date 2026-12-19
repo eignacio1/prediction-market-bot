@@ -136,7 +136,7 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 60 minutes per session; longer goes to a box key. Admissibility: games after Nov 6 are usable, and only the frozen tests' own populations are
 sealed until their looks (W113).
 
-### W165.1 — LAND WAVE 164 (four PRs: two conflicts, two CI failures)
+### W165.1 — LAND WAVE 164 (four PRs: two conflicts, two CI failures) + #815 (163.3, green, needs main merged in)
 
 ```
 W165.1 - RUNNING R1 (PLUMBING share) - MODEL: Sonnet - ~2 h
@@ -148,7 +148,7 @@ Land all four.
 READ FIRST: COMMON_RULES_W165, each PR's diff and handoff, its CI log (gh api .../actions/jobs/<id>/logs), scripts/prepush_check.py.
 1. For each PR: merge main INTO the branch (never force-push), resolve, read the CI failure, fix its cause, prepush_check CLEAN, ONE push.
    Post "ready" on the PR; the window merges. Do not wait on CI.
-2. Order: #823, #820, #822, #821. #821 and #822 both add box keys in scripts/box_tasks.py: keep both sets.
+2. Order: #815 (163.3: green CI, only a doc conflict: merge main in, one push), #823, #820, #822, #821. #821 and #822 both add box keys in scripts/box_tasks.py: keep both sets.
 3. Never "fix" a failing test by skipping it. The skip ceiling is 21 on main; a new data-dependent skip needs a named reason in tests.yml.
 4. Handoff: per PR, the cause of the failure and the fix; the box keys the window should run (backfill calibrate / net, props_collect_nfl_2025
    first chunk).
