@@ -9,8 +9,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "12_EXPLORATORY" / "props_collect"), str(ROOT / "scripts"), str(ROOT / "src")]
-C = importlib.import_module("collect")
-BR = importlib.import_module("base_run")
+# The exploratory dirs reuse flat module names (ppl, engine, shape, score, collect, base_run). Another test file may already have cached
+# 12_EXPLORATORY/props_parlays/ppl.py as "ppl" (CI saw: batch_candles() got an unexpected keyword argument 'settled_ts'). Import ours with those
+# names cleared, then put back whatever was cached so this file neither sees nor leaks a same-named module from another directory.
+_FLAT = ("ppl", "engine", "shape", "score", "collect", "base_run")
+_saved = {n: sys.modules.pop(n) for n in _FLAT if n in sys.modules}
+try:
+    C = importlib.import_module("collect")
+    BR = importlib.import_module("base_run")
+finally:
+    for _n in _FLAT:
+        sys.modules.pop(_n, None)
+    sys.modules.update(_saved)
 L = importlib.import_module("props_collect_launch")
 from prediction_market_bot.quant import props_candles as PC  # noqa: E402
 
