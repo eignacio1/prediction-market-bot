@@ -53,7 +53,13 @@ FIELDS = {
     "anchored_mc_se": "Monte Carlo se of anchored_p (effective sample size)", "anchor_status": "ok | fallback_raw | infeasible | no_quotes | error:<T> | pricer_unweighted",
     "anchor_ess": "effective sample size of the weights", "anchor_on": "tickers whose quotes set the tilt", "quote_ts": "latest quote time used by the anchor",
     "row_source": "shadow (a serving-priced market) | board (every priced ticker of the slate, serving_p None)",
-    "engine_route_basis": "anchored | raw_engine | None: which price the engine route used",
+    "engine_route_basis": "anchored | raw_engine | prop_shape | None: which price the engine route used",
+    # --- v2, W165.5 (prop rows only; None when PM_BOARD_PROP_SHAPES is OFF, for a non-prop row, or when no shape priced it) ---
+    "prop_shape": "the shape that priced this player-prop rung (board_draws/prop_shapes.ROUTES; a fallback names the generic that priced it)",
+    "prop_shape_evidence": "evidence id of the route row, e.g. 'W163.2 n=30g'; 'unmeasured' when the (sport, stat) has no measured row",
+    "prop_shape_measured": "True when the route row is measured, False when it is the flagged generic default",
+    "prop_shape_p": "P(yes) from that shape, level solved at the ladder's main rung (engine_rung: draws tilted to it); None when unpriced",
+    "prop_shape_status": "ok | fallback:<generic>:<why> | engine_unavailable:<why> | no_two_sided_main_rung | level_unsolved",
 }
 COMBO_SOURCE = "combo"
 # W163.1: row_source "combo" = one row per Kalshi combo (MVE), built by scripts/run_pot_of_gold.py via ``build_combo_row``. Same schema id (v2); a v2
@@ -93,7 +99,8 @@ def build_combo_row(*, ticker: str, collection: str, game_keys, legs, same_game:
             "orders": False, "kelly_fraction": 0}
 
 
-V2_ONLY = ("anchored_p", "anchored_mc_se", "anchor_status", "anchor_ess", "anchor_on", "quote_ts", "row_source", "engine_route_basis")
+PROP_SHAPE_KEYS = ("prop_shape", "prop_shape_evidence", "prop_shape_measured", "prop_shape_p", "prop_shape_status")
+V2_ONLY = ("anchored_p", "anchored_mc_se", "anchor_status", "anchor_ess", "anchor_on", "quote_ts", "row_source", "engine_route_basis") + PROP_SHAPE_KEYS
 
 
 def enabled() -> bool:
@@ -168,9 +175,11 @@ def _engine_only_dual(s: Situation, ev: Evidence, route_p: Optional[float]) -> d
 
 
 def build_row(row: Mapping, draws, ev: Evidence, *, tier: Optional[str], now_iso: str, prev_mid: Optional[float] = None,
-              anchored=None, anchor_error: Optional[str] = None, row_source: str = "shadow") -> dict:
+              anchored=None, anchor_error: Optional[str] = None, row_source: str = "shadow", prop_shape: Optional[Mapping] = None) -> dict:
     """One ledger row. ``draws`` = the game's GameDraws or None (then engine_p is None and only the serving route is recorded).
-    ``anchored`` = the game's ``AnchoredDraws`` (or None); with ``row_source="board"`` there is no serving p and only the engine route is recorded."""
+    ``anchored`` = the game's ``AnchoredDraws`` (or None); with ``row_source="board"`` there is no serving p and only the engine route is recorded.
+    ``prop_shape`` = ``prop_shapes.prop_shape_fn_from``'s answer for this rung (or None = OFF / not a prop): the shape columns are filled from it and,
+    when it priced the rung, the engine route runs on ``prop_shape_p`` (``engine_route_basis`` "prop_shape")."""
     leg = L.parse_ticker(row["market_ticker"])
     pe, why, se, res, prov = None, None, None, False, None
     if draws is None:
@@ -194,6 +203,13 @@ def build_row(row: Mapping, draws, ev: Evidence, *, tier: Optional[str], now_iso
             if ap is not None and not leg.yes:
                 ap = 1.0 - ap
     route_p, basis = (ap, "anchored") if ap is not None else ((pe, "raw_engine") if pe is not None else (None, None))
+    psh = dict.fromkeys(PROP_SHAPE_KEYS)
+    if prop_shape:
+        sp = prop_shape.get("p")
+        psh = {"prop_shape": prop_shape.get("shape"), "prop_shape_evidence": prop_shape.get("evidence_id"),
+               "prop_shape_measured": prop_shape.get("measured"), "prop_shape_p": sp, "prop_shape_status": prop_shape.get("status")}
+        if sp is not None:
+            route_p, basis = sp, "prop_shape"
     s = situation_from_row(row, tier, prev_mid)
     dual = _engine_only_dual(s, ev, route_p) if row_source == "board" else route_dual(s, ev, route_p).record()
     quote_ts = None
@@ -207,7 +223,7 @@ def build_row(row: Mapping, draws, ev: Evidence, *, tier: Optional[str], now_iso
             "anchored_p": ap, "anchored_mc_se": ase, "anchor_status": astatus,
             "anchor_ess": None if anchored is None else float(getattr(anchored, "ess", 0.0)),
             "anchor_on": None if anchored is None else list(getattr(anchored, "anchored_on", ())), "quote_ts": quote_ts,
-            "row_source": row_source, "engine_route_basis": basis}
+            "row_source": row_source, "engine_route_basis": basis, **psh}
 
 
 def normalize_row(r: Mapping) -> dict:
@@ -262,12 +278,14 @@ def board_rows(markets: Iterable[Mapping], *, max_rows: int = MAX_BOARD_ROWS, ti
 
 def run(rows: Iterable[Mapping], draws_for: Callable[[str], object], ev: Evidence, *, tier_for: Callable[[Mapping], Optional[str]],
         now_iso: str, append: Callable[[dict], None], prev_mid_for: Callable[[Mapping], Optional[float]] = lambda r: None,
-        force: bool = False, anchor_fn: Optional[Callable] = None, row_source: str = "shadow") -> list:
+        force: bool = False, anchor_fn: Optional[Callable] = None, row_source: str = "shadow", prop_shape_fn: Optional[Callable] = None) -> list:
     """Pure core. ``draws_for(game_key)`` returns that game's GameDraws or None (a sport's adapter, cached by the caller; this never
     simulates). OFF (the default) returns [] before reading a row. A malformed row records an ERROR row, never stops the batch.
     ``anchor_fn(draws, game_key, decision_ts) -> AnchoredDraws`` (161.2's ``quotes_at`` + ``anchor``), called once per game: with it the v2 anchor
     fields are filled and the engine route runs on ``anchored_p``; without it they are None and the route is on the raw engine p (``raw_engine``).
-    ``row_source="board"``: rows have no serving price (``serving_p`` None) and only the engine route is recorded."""
+    ``row_source="board"``: rows have no serving price (``serving_p`` None) and only the engine route is recorded.
+    ``prop_shape_fn(draws, leg, now_iso) -> dict | None`` (``prop_shapes.prop_shape_fn_from``, W165.5): fills the ``prop_shape*`` columns of a player-prop
+    row by its (sport, stat) route; None (the default, and the function's own OFF answer) leaves them None and the route unchanged."""
     if not (enabled() or force):
         return []
     out = []
@@ -285,8 +303,14 @@ def run(rows: Iterable[Mapping], draws_for: Callable[[str], object], ev: Evidenc
                     except Exception as e:  # noqa: BLE001  (an anchor failure is a status on the row; the raw engine route still records)
                         anch[leg.game_key] = (None, f"error:{type(e).__name__}")
                 a, aerr = anch[leg.game_key]
+            ps = None
+            if prop_shape_fn is not None and leg.kind == "player":
+                try:
+                    ps = prop_shape_fn(d, leg, now_iso)
+                except Exception as e:  # noqa: BLE001  (a shape failure is a status on the row, not a lost row)
+                    ps = {"shape": None, "evidence_id": None, "measured": None, "p": None, "status": f"error:{type(e).__name__}"}
             out.append(build_row(r, d, ev, tier=tier_for(r), now_iso=now_iso, prev_mid=prev_mid_for(r), anchored=a, anchor_error=aerr,
-                                 row_source=row_source))
+                                 row_source=row_source, prop_shape=ps))
         except Exception as e:  # noqa: BLE001  (logged as data; one bad row must not drop the rest)
             out.append({"schema": SCHEMA, "ts": now_iso, "ticker": r.get("market_ticker"), "error": f"{type(e).__name__}: {e}"[:200],
                         "row_source": row_source, "orders": False, "kelly_fraction": 0})

@@ -1,0 +1,52 @@
+{
+ "records": 44,
+ "heldout_games": 30,
+ "n_draws": 10000,
+ "table_digest": "0c7c4466cdce708990e55f267921a0538a38f0a5f20c178ed0c2e7285690b729",
+ "RSHYDS_hurdle": {
+  "rows": 633,
+  "priced": 633,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "n_over_1e_5": 0,
+  "logloss_selector": 0.5977769312934995,
+  "logloss_163_2": 0.5977769312934995,
+  "games": 29,
+  "shapes": {
+   "hurdle_lognormal": 633
+  },
+  "statuses": {
+   "ok": 633
+  },
+  "json_163_2": {
+   "rows": 633,
+   "games": 29,
+   "logloss_better": 0.5977769312934995
+  }
+ },
+ "RECYDS_engine_rung": {
+  "rows": 1178,
+  "priced": 1178,
+  "max_abs_diff": 9.067729789258294e-09,
+  "mean_abs_diff": 2.345792367771183e-10,
+  "n_over_1e_5": 0,
+  "logloss_selector": 0.6023357770079707,
+  "logloss_163_2": 0.6023357770527901,
+  "games": 30,
+  "shapes": {
+   "engine_rung": 1178
+  },
+  "statuses": {
+   "ok": 1178
+  },
+  "counts": {
+   "ok": 1178
+  },
+  "json_163_2": {
+   "rows": 1178,
+   "games": 30,
+   "logloss_engine_rung": 0.6023357770527901
+  }
+ },
+ "seconds": 182.7
+}
