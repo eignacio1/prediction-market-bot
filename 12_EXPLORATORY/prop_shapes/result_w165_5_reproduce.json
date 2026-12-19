@@ -2,7 +2,7 @@
  "records": 44,
  "heldout_games": 30,
  "n_draws": 10000,
- "table_digest": "0c7c4466cdce708990e55f267921a0538a38f0a5f20c178ed0c2e7285690b729",
+ "table_digest": "ae0b419814419ec3055e56836e062d5c659f9fc2bfe84829c77993eca51d338d",
  "RSHYDS_hurdle": {
   "rows": 633,
   "priced": 633,
@@ -48,5 +48,5 @@
    "logloss_engine_rung": 0.6023357770527901
   }
  },
- "seconds": 182.7
+ "seconds": 193.9
 }

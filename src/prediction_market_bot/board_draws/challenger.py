@@ -56,8 +56,8 @@ FIELDS = {
     "engine_route_basis": "anchored | raw_engine | prop_shape | None: which price the engine route used",
     # --- v2, W165.5 (prop rows only; None when PM_BOARD_PROP_SHAPES is OFF, for a non-prop row, or when no shape priced it) ---
     "prop_shape": "the shape that priced this player-prop rung (board_draws/prop_shapes.ROUTES; a fallback names the generic that priced it)",
-    "prop_shape_evidence": "evidence id of the route row, e.g. 'W163.2 n=30g'; 'unmeasured' when the (sport, stat) has no measured row",
-    "prop_shape_measured": "True when the route row is measured, False when it is the flagged generic default",
+    "prop_shape_evidence": "evidence id of the route row, e.g. 'W163.2 n=30g'; 'unmeasured' when the (sport, stat) has no row",
+    "prop_shape_route": "routed | provisional | unmeasured: the status of the route row that priced it (prop_shapes.STATUS RULE); unmeasured = the flagged generic default",
     "prop_shape_p": "P(yes) from that shape, level solved at the ladder's main rung (engine_rung: draws tilted to it); None when unpriced",
     "prop_shape_status": "ok | fallback:<generic>:<why> | engine_unavailable:<why> | no_two_sided_main_rung | level_unsolved",
 }
@@ -99,7 +99,7 @@ def build_combo_row(*, ticker: str, collection: str, game_keys, legs, same_game:
             "orders": False, "kelly_fraction": 0}
 
 
-PROP_SHAPE_KEYS = ("prop_shape", "prop_shape_evidence", "prop_shape_measured", "prop_shape_p", "prop_shape_status")
+PROP_SHAPE_KEYS = ("prop_shape", "prop_shape_evidence", "prop_shape_route", "prop_shape_p", "prop_shape_status")
 V2_ONLY = ("anchored_p", "anchored_mc_se", "anchor_status", "anchor_ess", "anchor_on", "quote_ts", "row_source", "engine_route_basis") + PROP_SHAPE_KEYS
 
 
@@ -207,7 +207,7 @@ def build_row(row: Mapping, draws, ev: Evidence, *, tier: Optional[str], now_iso
     if prop_shape:
         sp = prop_shape.get("p")
         psh = {"prop_shape": prop_shape.get("shape"), "prop_shape_evidence": prop_shape.get("evidence_id"),
-               "prop_shape_measured": prop_shape.get("measured"), "prop_shape_p": sp, "prop_shape_status": prop_shape.get("status")}
+               "prop_shape_route": prop_shape.get("route_status"), "prop_shape_p": sp, "prop_shape_status": prop_shape.get("status")}
         if sp is not None:
             route_p, basis = sp, "prop_shape"
     s = situation_from_row(row, tier, prev_mid)
@@ -308,7 +308,7 @@ def run(rows: Iterable[Mapping], draws_for: Callable[[str], object], ev: Evidenc
                 try:
                     ps = prop_shape_fn(d, leg, now_iso)
                 except Exception as e:  # noqa: BLE001  (a shape failure is a status on the row, not a lost row)
-                    ps = {"shape": None, "evidence_id": None, "measured": None, "p": None, "status": f"error:{type(e).__name__}"}
+                    ps = {"shape": None, "evidence_id": None, "route_status": None, "p": None, "status": f"error:{type(e).__name__}"}
             out.append(build_row(r, d, ev, tier=tier_for(r), now_iso=now_iso, prev_mid=prev_mid_for(r), anchored=a, anchor_error=aerr,
                                  row_source=row_source, prop_shape=ps))
         except Exception as e:  # noqa: BLE001  (logged as data; one bad row must not drop the rest)

@@ -9,6 +9,10 @@ W161.3: ``--board --sport nba|nhl|nfl`` logs a row for EVERY open ticker of the 
 price at all, the fast lane), from the public Kalshi open-market list (``--markets FILE`` for a saved list), capped per run (``challenger.MAX_BOARD_ROWS``).
 When 161.2's ``board_draws.quotes`` / ``anchor`` are on the tree the draws are anchored to the quotes at decision time (``--no-anchor`` skips);
 until then the v2 anchor fields are None and the engine route is on the raw engine p (flagged ``raw_engine``). Prints one JSON summary line.
+
+W166.1: with ``PM_BOARD_PROP_SHAPES=on`` (default OFF) every player-prop row is also priced by its (sport, stat) route in ``board_draws/prop_shapes.py`` and carries
+``prop_shape`` / ``prop_shape_evidence`` / ``prop_shape_route`` / ``prop_shape_status`` / ``prop_shape_p``; the summary line adds ``prop_rows``, the count of prop rows
+by ``sport|stat|shape|route`` (the shape that actually priced; a fallback shows its generic), and ``prop_status``.
 """
 from __future__ import annotations
 
@@ -25,6 +29,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from prediction_market_bot import io_jsonl  # noqa: E402
 from prediction_market_bot.board_draws import challenger as C  # noqa: E402
+from prediction_market_bot.board_draws import prop_shapes as PS  # noqa: E402
 from prediction_market_bot.board_draws import store  # noqa: E402
 from prediction_market_bot.decision_trees import leaf_map as lm  # noqa: E402
 from prediction_market_bot.decision_trees import ride  # noqa: E402
@@ -91,6 +96,36 @@ def make_anchor_fn(quote_root: str):
     return fn
 
 
+def make_quotes_for(anchor_fn, quote_root: str):
+    """``quotes_for(game_key, decision_ts)`` for the prop-shape hook: the archive book of every board ticker of that game (the tickers the anchor reads), read
+    once per (game, ts). [] when there is no anchor wiring on this tree (the shape rows then say ``no_two_sided_main_rung``)."""
+    memo: dict = {}
+
+    def fn(game_key, decision_ts):
+        if anchor_fn is None:
+            return []
+        k = (game_key, decision_ts)
+        if k not in memo:
+            memo.clear()
+            from prediction_market_bot.board_draws import quotes as Q
+            memo[k] = Q.quotes_at(anchor_fn.tickers_by_game.get(game_key, []), decision_ts, max_age_s=2700, root=quote_root)
+        return memo[k]
+    return fn
+
+
+def prop_report(out: list) -> dict:
+    """{"prop_rows": {"sport|stat|shape|route": n}, "prop_status": {status: n}} over the ledger rows this run wrote (rows with a shape column only)."""
+    from collections import Counter
+    rows, st = Counter(), Counter()
+    for r in out:
+        if r.get("error") or r.get("prop_shape_status") is None:
+            continue
+        lg = r.get("leg") or {}
+        rows["|".join(str(x) for x in (r.get("sport"), lg.get("stat"), r.get("prop_shape"), r.get("prop_shape_route")))] += 1
+        st[r["prop_shape_status"]] += 1
+    return {"prop_rows": dict(sorted(rows.items())), "prop_status": dict(sorted(st.items()))}
+
+
 def _rss_mb() -> float:
     r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return round(r / 1e6 if sys.platform == "darwin" else r / 1e3, 1)
@@ -144,12 +179,17 @@ def main(argv=None) -> int:
         tier_for, source = (lambda r: tier_for_hours(r.get("horizon_hours_to_start"))), "shadow"
     rows.sort(key=lambda r: str(r.get("event_ticker")))      # same game together, so the one-game cache hits
     ev = Evidence(ride=ride.load(), leaf_map=lm.default_map())
-    out = C.run(rows, draws_for, ev, tier_for=tier_for, now_iso=now_iso, append=C.append_jsonl(a.out), anchor_fn=anchor_fn, row_source=source)
+    prop_shape_fn = None
+    if PS.enabled():
+        prop_shape_fn = PS.prop_shape_fn_from(make_quotes_for(anchor_fn, a.quote_root))
+    out = C.run(rows, draws_for, ev, tier_for=tier_for, now_iso=now_iso, append=C.append_jsonl(a.out), anchor_fn=anchor_fn, row_source=source,
+                prop_shape_fn=prop_shape_fn)
     ok = [r for r in out if not r.get("error")]
     print(json.dumps({"event": "BOARD_CHALLENGER_RUN", "mode": source, "sport": a.sport, "rows": len(out), "errors": len(out) - len(ok), "out": a.out,
                       "engine_priced": sum(1 for r in ok if r.get("engine_p") is not None),
                       "anchored": sum(1 for r in ok if r.get("anchored_p") is not None), "raw_engine_route": sum(1 for r in ok if r.get("engine_route_basis") == "raw_engine"),
-                      "anchor": "none" if anchor_fn is None else "board_draws.anchor", "board": stats, "seconds": round(time.time() - t0, 1),
+                      "anchor": "none" if anchor_fn is None else "board_draws.anchor", "board": stats,
+                      "prop_shapes": "on" if prop_shape_fn is not None else "off", **prop_report(out), "seconds": round(time.time() - t0, 1),
                       "peak_rss_mb": _rss_mb()}, sort_keys=True, default=str))
     return 0
 

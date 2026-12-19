@@ -36,8 +36,10 @@ def test_every_route_row_has_a_measured_evidence_id_and_a_known_shape():
                               ("nba", "points"), ("nba", "rebounds"), ("nba", "assists"), ("nba", "threes")}
     for (sport, stat), r in PS.ROUTES.items():
         assert r["shape"] in PS.SHAPES and r["measured"] is True
-        assert r["evidence"]["id"] in ("W162.2", "W163.2", "W164.4") and r["evidence"]["games"] > 0 and r["evidence"]["logloss"]
-        assert r["routing"]
+        assert r["evidence"]["id"] in ("W163.2", "W164.4", "W165.4") and r["evidence"]["games"] > 0 and r["evidence"]["logloss"]
+        assert r["routing"] and r["status"] in PS.STATUSES and r["status"] != "unmeasured"
+        v = r["vs_mid"]
+        assert v["lo"] <= v["delta"] <= v["hi"], (sport, stat)                                            # the stored point sits inside its own interval
         assert (L.PLAYER_SERIES[sport] and stat in L.PLAYER_SERIES[sport].values()), (sport, stat)      # the key is the leg's own stat name
         if r["shape"] == "engine_rung":
             assert r["fallback"] and r["fallback"]["shape"] in PS.SHAPES and r["fallback"]["shape"] != "engine_rung"
@@ -45,18 +47,34 @@ def test_every_route_row_has_a_measured_evidence_id_and_a_known_shape():
             assert r["fallback"] is None
 
 
-def test_the_measured_routes_are_the_ones_the_three_waves_found():
+def test_the_measured_routes_are_the_ones_the_waves_found():
     R = PS.ROUTES
     assert R[("nfl", "RECYDS")]["shape"] == "engine_rung" and R[("nfl", "REC")]["shape"] == "engine_rung"             # 163.2
     assert (R[("nfl", "RSHYDS")]["shape"], R[("nfl", "RSHYDS")]["params"]) == ("hurdle_lognormal", dict(pi0=0.0, sigma=1.1))
     assert R[("nfl", "PASSYDS")]["shape"] == "hurdle_gamma"
     assert R[("nhl", "goals")]["shape"] == R[("nhl", "points")]["shape"] == "poisson"                                  # 164.4
-    assert {R[("nba", s)]["shape"] for s in ("points", "rebounds", "assists", "threes")} == {"nb"}                     # 162.2
+    assert R[("nba", "rebounds")]["shape"] == "engine_rung" and R[("nba", "rebounds")]["fallback"]["params"] == dict(pi0=0.05, alpha=0.05)   # 165.4
+    assert (R[("nba", "points")]["shape"], R[("nba", "points")]["params"]) == ("hurdle_lognormal", dict(pi0=0.08, sigma=0.35))
+    assert (R[("nba", "assists")]["shape"], R[("nba", "assists")]["params"]) == ("nb", dict(pi0=0.0, alpha=0.05))
+    assert R[("nba", "threes")]["shape"] == "poisson"
+    assert {R[("nba", s)]["evidence"]["id"] for s in ("points", "rebounds", "assists", "threes")} == {"W165.4"}        # 162.2's stand-ins are superseded
+
+
+def test_status_rule_routed_means_a_separated_win_or_a_large_matching_generic():
+    """The STATUS RULE in prop_shapes: ROUTED = interval off zero vs the best alternative, or the market-matching generic on >= 100 games; else PROVISIONAL."""
+    got = {k: r["status"] for k, r in PS.ROUTES.items()}
+    assert got == {("nfl", "RECYDS"): "routed", ("nfl", "REC"): "routed", ("nfl", "RSHYDS"): "provisional", ("nfl", "PASSYDS"): "provisional",
+                   ("nhl", "goals"): "routed", ("nhl", "points"): "routed", ("nba", "points"): "provisional", ("nba", "rebounds"): "provisional",
+                   ("nba", "assists"): "provisional", ("nba", "threes"): "provisional"}
+    for k, r in PS.ROUTES.items():
+        if r["status"] == "routed" and r["evidence"]["games"] < 100:
+            assert r["shape"] == "engine_rung", k                                      # a thin-sample routed row is one whose engine_rung interval is off zero
+    assert PS.route_for("nba", "steals")["status"] == "unmeasured" and PS.route_for("nba", "steals")["vs_mid"] is None
 
 
 def test_the_table_is_frozen_a_changed_row_changes_the_digest():
     """Pin. Editing any row (shape, params, evidence) changes this digest: update it only together with a NEW evidence id on the row."""
-    assert PS.table_digest() == "0c7c4466cdce708990e55f267921a0538a38f0a5f20c178ed0c2e7285690b729"
+    assert PS.table_digest() == "ae0b419814419ec3055e56836e062d5c659f9fc2bfe84829c77993eca51d338d"
 
 
 def test_unmeasured_pair_defaults_to_the_generic_and_says_so():
@@ -171,6 +189,39 @@ def test_engine_rung_without_the_player_falls_back_to_the_named_generic_and_says
     assert all(v is not None for v in miss["prices"].values())
 
 
+def test_engine_rung_from_a_base_weight_vector_is_the_exact_min_kl_tilt_from_those_weights():
+    """W166.1: the NBA column W165.4 scored tilts FROM the game-lines anchor's weights. ``base_w`` None must equal the anchor(player_rungs=True) form."""
+    g = _draws()
+    qs = _ladder("KXNFLRECYDS", "NYGJDANIELS12", [(20, 0.78, 0.82), (40, 0.46, 0.50), (60, 0.22, 0.26), (80, 0.08, 0.12)])
+    tks = [q.ticker for q in qs]
+    x = g.players[("away", "JDANIELS", "RECYDS")]
+    uni = PS.price_prop_ladder(g, "nfl", "RECYDS", tks, qs, decision_ts=TS)
+    n = len(x)
+    same = PS.price_prop_ladder(g, "nfl", "RECYDS", tks, qs, decision_ts=TS, base_w=np.full(n, 1.0 / n))
+    for t in tks:
+        assert same["prices"][t] == pytest.approx(uni["prices"][t], abs=1e-6)             # two-bucket == anchor(player_rungs=True) from a uniform base
+    rng = np.random.default_rng(3)
+    w = np.exp(0.8 * (x - x.mean()) / x.std() + 0.2 * rng.standard_normal(n)); w /= w.sum()
+    r = PS.price_prop_ladder(g, "nfl", "RECYDS", tks, qs, decision_ts=TS, base_w=w)
+    ind = x >= 40
+    p0 = float((w * ind).sum()); pm = 0.48
+    w1 = np.where(ind, w * pm / p0, w * (1 - pm) / (1 - p0))
+    assert r["shape"] == "engine_rung" and r["status"] == "ok"
+    for t in tks:
+        assert r["prices"][t] == pytest.approx(float((w1 * (x >= L.parse_ticker(t).line)).sum()), abs=1e-9)
+    assert float(sum(w1 * ind)) == pytest.approx(pm, abs=1e-9)                              # the main rung lands on its mid exactly
+    assert not np.allclose([r["prices"][t] for t in tks], [uni["prices"][t] for t in tks], atol=1e-3)   # and the base matters (it is not a no-op)
+
+
+def test_engine_rung_base_weights_with_no_mass_on_a_side_fall_back_and_say_so():
+    g = _draws()
+    qs = _ladder("KXNFLRECYDS", "NYGJDANIELS12", [(20, 0.78, 0.82), (40, 0.46, 0.50), (60, 0.22, 0.26)])
+    x = g.players[("away", "JDANIELS", "RECYDS")]
+    w = (x < 40).astype(float); w /= w.sum()                                                 # all mass below the main rung: untiltable
+    r = PS.price_prop_ladder(g, "nfl", "RECYDS", [q.ticker for q in qs], qs, decision_ts=TS, base_w=w)
+    assert r["shape"] == "hurdle_lognormal" and r["status"] == "fallback:hurdle_lognormal:main_rung_untiltable"
+
+
 # ---------------------------------------------------------------------------------------------------------------- reproduction of 163.2 (needs its cached records)
 def _records_dir():
     for p in (os.environ.get("PM_W163_2_RECORDS"), os.path.join(ROOT, "12_EXPLORATORY", "nfl_props_shape", "out"),
@@ -186,6 +237,10 @@ def repro():
     d = _records_dir()
     if d is None:
         pytest.skip("163.2's cached ladders (nfl_*of*.jsonl) are not on this machine; set PM_W163_2_RECORDS")
+    for n in ("ppl", "base_run", "score", "shape", "engine", "nba_inputs", "collect", "reproduce_163_2", "reproduce_165_4_nba"):   # 165.4's folder reuses these names
+        sys.modules.pop(n, None)
+    for q in [q for q in sys.path if q.endswith("nba_props_shape")]:
+        sys.path.remove(q)
     try:
         sys.path.insert(0, os.path.join(ROOT, "12_EXPLORATORY", "prop_shapes"))
         import reproduce_163_2 as R
@@ -267,13 +322,13 @@ def test_on_rows_carry_the_shape_the_evidence_and_the_route_price():
     rows = [_row(q.ticker) for q in qs] + [_row(f"KXNFLGAME-{GAME}-NYG")]
     out = {r["ticker"]: r for r in _run(rows, qs)}
     a = out[qs[0].ticker]
-    assert (a["prop_shape"], a["prop_shape_evidence"], a["prop_shape_measured"], a["prop_shape_status"]) == ("hurdle_lognormal", "W163.2 n=29g", True, "ok")
+    assert (a["prop_shape"], a["prop_shape_evidence"], a["prop_shape_route"], a["prop_shape_status"]) == ("hurdle_lognormal", "W163.2 n=29g", "provisional", "ok")
     assert a["prop_shape_p"] is not None and a["engine_route_basis"] == "prop_shape" and a["orders"] is False and a["kelly_fraction"] == 0
     assert a["engine_p"] is None                                          # the raw engine price is untouched: no draws were given
     n = out[qs[3].ticker]                                                  # an NHL ticker on an NFL game key still parses as nhl: priced by W164.4
-    assert (n["prop_shape"], n["prop_shape_evidence"]) == ("poisson", "W164.4 n=227g")
+    assert (n["prop_shape"], n["prop_shape_evidence"], n["prop_shape_route"]) == ("poisson", "W164.4 n=227g", "routed")
     u = out[qs[5].ticker]
-    assert (u["prop_shape_measured"], u["prop_shape_evidence"]) == (False, "unmeasured")
+    assert (u["prop_shape_route"], u["prop_shape_evidence"]) == ("unmeasured", "unmeasured")
     g = out[f"KXNFLGAME-{GAME}-NYG"]
     assert all(g[k] is None for k in C.PROP_SHAPE_KEYS)                    # a game line is not a prop: columns stay None
 
