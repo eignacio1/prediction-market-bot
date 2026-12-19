@@ -631,3 +631,18 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Why:** I wrote "more clusters" as a goal and never estimated what it costs to pull.
 - **Rule:** any block step that pulls external data states a cap (games or minutes). The window costs it before writing: calls x rate.
   Default cap: 60 minutes of collection, then score what exists.
+
+## W113 - 2026-12-18 23:05Z (SW-11) - the "no games after Nov 6" floor was the window's over-generalization, and it starved routing for three waves
+- **What:** COMMON_RULES_W161 §3 barred every measure from reading any outcome after 2026-11-06T01:03Z. No-peeking only protects the frozen tests'
+  own populations: H-POOLED-1's MODEL_FADE spreads, H-EXEC-4's fills, router-v2 / LEAF-MAP-FWD. Applying it to all games left every other arm
+  without post-Nov 6 evidence, and 164.5 inherited it. Operator 15:01 PT: "That's fucking stupid we need a route for games after Nov 6".
+- **Why:** I turned a test-scoped rule into a global one without reading what each frozen test's population actually is.
+- **Fix:** W161 §3 and W164 rules corrected. 164.5 backfills every game and seals only the frozen populations until their looks.
+- **Rule:** an admissibility limit names the exact test populations it protects (arm x family / leaf, start date), never a blanket date.
+
+## W114 - 2026-12-19 04:57Z (SW-11) - Wave 165 sent with four fix blocks and one forward block; the ratio was caught only after the operator had pasted it
+- **What:** 165.1-165.4 were all plumbing (landing, dead keys, memory, the pot-of-gold memory). Only 165.5 moved a result. I restructured AFTER sending;
+  the operator had already pasted the original.
+- **Why:** I wrote one block per defect instead of folding the fixes into one block and spending the rest on results.
+- **Fix:** the five run as sent. The forward blocks are 165.6 (NBA props engine test) and 165.7 (NFL same-game parlay correlations), for the first free terminals.
+- **Rule:** at most ONE block per wave is fixes / landing (priority-ordered inside it). Every other block must move a pillar result. Checked before the card is sent, never after.
