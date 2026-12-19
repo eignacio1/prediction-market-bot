@@ -61,7 +61,8 @@ def main(argv=None):
     ap.add_argument("--repo", default=os.path.join(os.path.dirname(__file__), "..", ".."))
     ap.add_argument("--out")
     a = ap.parse_args(argv)
-    games = [g for g in nba_games(a.repo) + nfl_games(a.repo) if g["tip"] < FLOOR]
+    games = sorted((g for g in nba_games(a.repo) + nfl_games(a.repo) if g["tip"] < FLOOR), key=lambda g: g["tip"])   # W165.3: by day, so the day cache below can be dropped
+    last_day = None
     ev = event_tickers(a.root, "2026-09-01", "2026-11-07")
     res = defaultdict(lambda: Counter())
     admitted = []
@@ -72,6 +73,9 @@ def main(argv=None):
         if not tick:
             continue
         dec = (datetime.fromisoformat(g["tip"].replace("Z", "+00:00")) - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if dec[:10] != last_day:       # W165.3 (GG-2161): quotes._DAY_CACHE holds each parsed ~100 MB archive day; unsorted + never cleared it held every day
+            Q.clear_cache()            # of the run and the box's 400 MB scope killed it silently (board_anchor_accept_nba / _nfl exit 255, no output)
+            last_day = dec[:10]
         qs = Q.quotes_at(sorted(tick), dec, max_age_s=Q.DEFAULT_MAX_AGE_S, root=a.root)
         m = A.select_main(qs)
         kinds = Counter()

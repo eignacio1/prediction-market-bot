@@ -3,12 +3,14 @@
 save them to the store (``board_draws/store.py``) for ``scripts/run_board_challenger.py`` to read. Challenger only: no order, no sizing.
 
   python3 scripts/board_draws_produce.py --sport nba --as-of 2026-12-17T22:00:00Z [--games 26DEC17ATLDEN,...] [--dry-run]
-                                         [--root exp_output/BOARD_DRAWS] [--horizon-h 30] [--draws N] [--joint-version base] [--prune]
+                                         [--root exp_output/BOARD_DRAWS] [--horizon-h 30] [--draws N] [--joint-version base] [--prune] [--next-slate]
 
 Slate: Kalshi's public open events of the sport's game series (``KXNBAGAME`` ...), or the explicit ``--games`` suffixes; a game is produced when its
 tip (the sport's schedule feed, via the source) is after ``--as-of`` and within ``--horizon-h``. ``--dry-run`` builds every game and measures its
 bytes in a scratch directory, writes nothing to the store. Prints ONE JSON line: games, written, skipped by reason, seconds, peak RSS, bytes.
-The memory discipline is one game in hand at a time (built, saved, released). Exit 0 unless the run itself fails to start; a game that fails is a
+``--next-slate`` (W165.3): the dry-run keys run outside the 16Z-04Z window, so a slate is chosen by DATE, not by a horizon: as_of is now, and the games are
+those of the earliest ticker date whose every known tip is after as_of (a date already part-tipped is passed over). The live producer never sets it:
+its schedule stays pre-slate, horizon-bound, under the shared lock. The memory discipline is one game in hand at a time (built, saved, released). Exit 0 unless the run itself fails to start; a game that fails is a
 counted skip, never a stop.
 """
 from __future__ import annotations
@@ -61,9 +63,12 @@ def open_events(sport: str, http_get=None) -> list:
     return sorted(set(out))
 
 
-def slate(sport: str, events: list, source, as_of: datetime, horizon_h: float, skipped: Counter) -> list:
-    """Games of ``events`` that tip after ``as_of`` and within ``horizon_h``. A game with no tip in the feed is a counted skip."""
+def slate(sport: str, events: list, source, as_of: datetime, horizon_h: float, skipped: Counter, next_slate: bool = False) -> list:
+    """Games of ``events`` that tip after ``as_of`` and within ``horizon_h``. A game with no tip in the feed is a counted skip.
+    ``next_slate``: no horizon; the games of the earliest ticker date none of whose games has tipped yet (see the module docstring)."""
     games = []
+    if next_slate:
+        return _next_slate(sport, events, source, as_of, skipped)
     if getattr(source, "blocked", None):                      # the sport's input build is a registered gap: say so once, per game, not "no_tip"
         skipped[source.blocked] += len(events)
         return []
@@ -84,12 +89,37 @@ def slate(sport: str, events: list, source, as_of: datetime, horizon_h: float, s
     return sorted(games, key=lambda g: (g.tip_utc, g.event))
 
 
+def _next_slate(sport: str, events: list, source, as_of: datetime, skipped: Counter) -> list:
+    if getattr(source, "blocked", None):
+        skipped[source.blocked] += len(events)
+        return []
+    by_date: dict = {}
+    for ev in events:
+        try:
+            g = PR.parse_game(sport, ev)
+        except PR.ProducerSkip as e:
+            skipped[e.reason] += 1
+            continue
+        tip = source.tip_for(g) if hasattr(source, "tip_for") else None
+        if tip is None:
+            skipped["no_tip"] += 1
+            continue
+        by_date.setdefault(g.event[:7], []).append(PR.Game(g.sport, g.event, g.away, g.home, tip))
+    # ticker dates sort by (year, month, day) not as strings ("26DEC19" < "26JAN02" alphabetically): order by the first tip of each date
+    for _d, gs in sorted(by_date.items(), key=lambda kv: min(g.tip_utc for g in kv[1])):
+        if all(g.tip_utc > as_of for g in gs):
+            skipped["outside_next_slate"] += sum(len(v) for k, v in by_date.items() if v is not gs)
+            return sorted(gs, key=lambda g: (g.tip_utc, g.event))
+    skipped["no_untipped_date"] += len(by_date)
+    return []
+
+
 def run(sport: str, as_of: datetime, events: list, source, root: str, *, dry_run: bool = False, horizon_h: float = 30.0,
-        n_draws=None, joint_version: str = "base", prune: bool = False, clock=time.time) -> dict:
+        n_draws=None, joint_version: str = "base", prune: bool = False, clock=time.time, next_slate: bool = False) -> dict:
     t0 = clock()
     skipped: Counter = Counter()
     errors: list = []
-    games = slate(sport, events, source, as_of, horizon_h, skipped)
+    games = slate(sport, events, source, as_of, horizon_h, skipped, next_slate)
     scratch = tempfile.mkdtemp(prefix="board_draws_dry_") if dry_run else None
     target = scratch or root
     written, nbytes, per_game = 0, 0, []
@@ -119,7 +149,8 @@ def run(sport: str, as_of: datetime, events: list, source, root: str, *, dry_run
             "games": len(games), "written": 0 if dry_run else written, "built": written, "skipped": dict(skipped), "first_errors": errors,
             "seconds": round(clock() - t0, 1), "peak_rss_mb": rss_mb(), "bytes": nbytes,
             "bytes_per_game": int(nbytes / written) if written else None, "bytes_max_game": max(per_game) if per_game else None,
-            "store_bytes_after": None if dry_run else store.size_bytes(root, sport), "pruned": pruned, "retention_days": store.RETENTION_DAYS}
+            "store_bytes_after": None if dry_run else store.size_bytes(root, sport), "pruned": pruned, "retention_days": store.RETENTION_DAYS,
+            "next_slate": next_slate, "slate_dates": sorted({g.event[:7] for g in games})}
 
 
 def main(argv=None) -> int:
@@ -132,9 +163,11 @@ def main(argv=None) -> int:
     ap.add_argument("--horizon-h", type=float, default=30.0, help="produce games tipping within this many hours after --as-of (an evening's slate)")
     ap.add_argument("--draws", type=int, default=None)
     ap.add_argument("--joint-version", default="base")
+    ap.add_argument("--next-slate", action="store_true", help="the next calendar slate (earliest ticker date with no game tipped yet), as_of now; for the dry-run keys outside 16Z-04Z")
     ap.add_argument("--prune", action="store_true", help=f"after writing, delete draws files older than {store.RETENTION_DAYS} days")
     ap.add_argument("--nba-raw", default=str(ROOT / "data" / "raw" / "nba"))
-    ap.add_argument("--props-raw", default=str(ROOT / "exp_output" / "NBA_ENGINE_PROPS"))
+    ap.add_argument("--props-raw", default=str(ROOT / "data" / "raw" / "nba_props"),
+                    help="the props runner's store (box.json / tips.json): data/raw/nba_props, the dir run_nba_engine_props_shadow and nba_combo_shadow write")
     ap.add_argument("--archive-dir", default=str(ROOT / "exp_output" / "PRICE_ARCHIVE"))
     a = ap.parse_args(argv)
     as_of = datetime.now(timezone.utc).replace(microsecond=0) if a.as_of == "now" else PR.utc(a.as_of)
@@ -143,10 +176,10 @@ def main(argv=None) -> int:
                           "seconds": 0.0, "peak_rss_mb": rss_mb()}))
         return 0
     from prediction_market_bot.board_draws import box_sources as BS
-    source = BS.build_source(a.sport, raw=a.nba_raw, props_raw=a.props_raw, archive_dir=a.archive_dir)
+    source = BS.build_source(a.sport, raw=a.nba_raw, props_raw=a.props_raw, archive_dir=a.archive_dir, next_slate=a.next_slate)
     events = [e.strip() for e in a.games.split(",") if e.strip()] if a.games else open_events(a.sport)
     print(json.dumps(run(a.sport, as_of, events, source, a.root, dry_run=a.dry_run, horizon_h=a.horizon_h, n_draws=a.draws,
-                         joint_version=a.joint_version, prune=a.prune), sort_keys=True))
+                         joint_version=a.joint_version, prune=a.prune, next_slate=a.next_slate), sort_keys=True))
     return 0
 
 
