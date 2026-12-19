@@ -1,0 +1,70 @@
+{
+ "cut_tip": "2026-04-02T00:00:00Z",
+ "rows": 547,
+ "pointsxrebounds": {
+  "rows": 340,
+  "rows_dropped_missing_column": 0,
+  "games": 84,
+  "logloss_indep": 0.6041269311478319,
+  "logloss_joint": 0.6019865490036583,
+  "logloss_diff_joint_minus_indep": [
+   -0.0021403821441736367,
+   -0.006953751695875276,
+   0.002924061169768339
+  ],
+  "brier_indep": 0.20583880901286766,
+  "brier_joint": 0.20521164319259208,
+  "brier_diff_joint_minus_indep": [
+   -0.0006271658202755432,
+   -0.0023741866790110257,
+   0.001223184303455983
+  ],
+  "realised_rate": 0.2852941176470588,
+  "indep_mean": 0.24694845588235298,
+  "joint_mean": 0.2686501358237642
+ },
+ "pointsxthrees": {
+  "rows": 207,
+  "rows_dropped_missing_column": 0,
+  "games": 69,
+  "logloss_indep": 0.6634831122107523,
+  "logloss_joint": 0.6366306572004817,
+  "logloss_diff_joint_minus_indep": [
+   -0.026852455010270372,
+   -0.056783725142100214,
+   0.00147696241140103
+  ],
+  "brier_indep": 0.2323002043931159,
+  "brier_joint": 0.22258577930653514,
+  "brier_diff_joint_minus_indep": [
+   -0.009714425086580797,
+   -0.022016376082995892,
+   0.0017730770002026823
+  ],
+  "realised_rate": 0.34299516908212563,
+  "indep_mean": 0.23783900966183574,
+  "joint_mean": 0.3519505601152915
+ },
+ "all": {
+  "rows": 547,
+  "rows_dropped_missing_column": 0,
+  "games": 85,
+  "logloss_indep": 0.6265889594476939,
+  "logloss_joint": 0.6150968422335348,
+  "logloss_diff_joint_minus_indep": [
+   -0.011492117214159025,
+   -0.024377872682059026,
+   0.00165773441819914
+  ],
+  "brier_indep": 0.21585253633226692,
+  "brier_joint": 0.21178649908945904,
+  "brier_diff_joint_minus_indep": [
+   -0.004066037242807878,
+   -0.009156541563113203,
+   0.001125289833044482
+  ],
+  "realised_rate": 0.3071297989031079,
+  "indep_mean": 0.2435011882998172,
+  "joint_mean": 0.30017333112238603
+ }
+}
