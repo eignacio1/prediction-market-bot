@@ -2,7 +2,7 @@
 task_id: W166.5
 tier: STANDARD
 timestamp: 2026-12-19T09:30:00Z
-commit: TBD
+commit: b29b79f
 one_line_summary: W166.5: NHL producer measured on the box (9/9 built, 167.6 MB, 25.7 s); NHL scratch / challenger / acceptance keys built and exercised locally; board-mode horizon defect fixed; box steps 2-3 TO RUN after merge.
 gg_touched: GG-2090
 adr_touched: none
@@ -33,3 +33,14 @@ None: nothing runs unattended. Window requests after merge, outside 16Z-04Z: `bo
 
 ## Memory numbers for the gate
 Producer: 167.6 MB peak / 25.7 s for 9 games (cap 250 MB). Acceptance key scope 400 MB, self-limit 340 MB (first box run will measure; the store load is ~155 MB peak, then ~one archive day ≈ 100 MB).
+
+## Strategic Decisions This Session
+| Decision | Where |
+|---|---|
+| NHL acceptance capped before 2026-12-14T00:00Z (H-POOLED-1 window unread); admission before settlement; resumable run | DECISION_LOG 2026-12-19 W166.5 |
+
+## One thing pending
+Merge PR #828 (CI `test` was re-running after a fixture fix; not merged by this session), then the four box requests above. Paper bet count / G6: not re-checked this close-out.
+
+## Resume
+`gh pr view 828`, then `gh workflow run box_tasks.yml -f task=board_draws_nhl_scratch_run` (outside 16Z-04Z).
