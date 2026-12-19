@@ -1,0 +1,2 @@
+task = "exec_backfill_calibrate_read"
+note = "W166.3 step 1: first run, backfill vs demo fills (read-only)"

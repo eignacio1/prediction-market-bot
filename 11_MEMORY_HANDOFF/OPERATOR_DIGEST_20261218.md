@@ -16,3 +16,13 @@
 
 ## W163.4 — the box runs out of memory in the evening (plain English)
 The small server that runs the logging jobs runs short of memory most evenings around 00Z–03Z and 06Z, which is why the new installs keep waiting. I found who is in the room each time: mostly the NBA parlay logger, plus a test run the deploy process starts whenever new code lands. I made the big jobs take turns (no job is dropped, they just wait up to four minutes) and made the deploy test wait for room. None of it has run on the server yet, so I can't say it's fixed; the answer to "install tonight" is still no. After the next full evening the window reads it back. Real money at risk: still zero.
+
+## W165.2 — pot-of-gold runner memory (plain English)
+The memory failure blocking the new pot-of-gold runner was a bad measurement, not a heavy program. On the test server, a small program started late in a long test run reported the long run's memory peak as its own: 1.2 GB for something that really uses about 40 MB. The measurement now reads the program's own peak. I pushed that fix and CI has not rerun on it yet. Still to do: the window runs two box checks (how often Kalshi answers our combo price requests, and a memory-capped dry run). Neither has run. No money, no live behavior changed.
+## W164.5 — execution backfill (EXECUTION / PROOF)
+We built the tool that replays past games to estimate what our bets would have cost to place: crossing the spread is measured almost exactly, waiting at a price is shown as a range, and the demo account's real fills will tell us how far to trust it. It is built and tested but not yet run, because the data lives on the server; no results yet, so no answer yet to which bet types survive costs. One correction to your list: the leaf-map test starts 11-12, not 11-06, so games between those dates stay open. Games inside the frozen tests are computed blind and locked away. Still zero real money at risk. One gap: spreads, totals, hockey and football props have no trade record, so waiting-orders can't be measured there yet.
+## W164.2 — player-rung anchoring
+- The pricing engine can now pin each player's main prop line to the market's price, and price every other line and parlay from the same set of simulations. This was before only a research script.
+- It matches what last block measured, to eight decimal places. Moves DEPTH.
+- Catch: doing this for every player in a game at once uses up most of the simulations. In 13 of 30 NFL games it falls back to the plain engine. It stays OFF; fixing that (more simulations, looser floor, or fewer players) is the next decision.
+- No orders, no real money, nothing running that wasn't before. PR #820 is waiting for CI and the window to merge.

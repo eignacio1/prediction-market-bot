@@ -1,0 +1,411 @@
+{
+ "n_draws": 10000,
+ "counts": {
+  "games": 30,
+  "point:ok": 623,
+  "band:ok": 623
+ },
+ "ref_none": {},
+ "point_band_vs_engine_rung": {
+  "PASSYDS": {
+   "n": 371,
+   "max": 6.372363026141414e-09,
+   "mean": 9.583822181827826e-11,
+   "n_over_1e6": 0
+  },
+  "REC": {
+   "n": 821,
+   "max": 7.667235013553153e-09,
+   "mean": 2.086067314371704e-10,
+   "n_over_1e6": 0
+  },
+  "RECYDS": {
+   "n": 1178,
+   "max": 9.067729789258294e-09,
+   "mean": 2.345792367771183e-10,
+   "n_over_1e6": 0
+  },
+  "RSHYDS": {
+   "n": 486,
+   "max": 1.0348064849452498e-08,
+   "mean": 2.527211701082815e-10,
+   "n_over_1e6": 0
+  }
+ },
+ "real_band_vs_engine_rung": {
+  "PASSYDS": {
+   "n": 371,
+   "max": 0.21477123855317182,
+   "mean": 0.00849773509321316,
+   "n_over_1e6": 371
+  },
+  "REC": {
+   "n": 821,
+   "max": 0.3618920282867296,
+   "mean": 0.03320293671306897,
+   "n_over_1e6": 821
+  },
+  "RECYDS": {
+   "n": 1178,
+   "max": 0.3199478626489172,
+   "mean": 0.030167908025981596,
+   "n_over_1e6": 1178
+  },
+  "RSHYDS": {
+   "n": 486,
+   "max": 0.2888422408249204,
+   "mean": 0.018864772086148007,
+   "n_over_1e6": 486
+  }
+ },
+ "worst_point": [
+  1.0348064849452498e-08,
+  "KXNFLRSHYDS-25DEC14INDSEA-SEAKWALKER9-60",
+  "KXNFLRSHYDS-25DEC14INDSEA-SEAKWALKER9-58",
+  0.47505542736108786,
+  0.475055417013023
+ ],
+ "ess_share_single_point": {
+  "p0": 0.1746,
+  "p5": 0.4261,
+  "p25": 0.7714,
+  "p50": 0.9101,
+  "p75": 0.9787,
+  "p95": 0.9992,
+  "p100": 1.0
+ },
+ "ess_share_single_real_band": {
+  "p0": 0.3635,
+  "p5": 0.663,
+  "p25": 0.8687,
+  "p50": 0.9625,
+  "p75": 0.9985,
+  "p95": 1.0,
+  "p100": 1.0
+ },
+ "joint_games": [
+  {
+   "game": "25DEC11ATLTB",
+   "ladders": 18,
+   "status": "ok",
+   "ess_share": 0.1308,
+   "attempt_ess_share": 0.1308,
+   "anchored_tickers": 18,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC14ARIHOU",
+   "ladders": 16,
+   "status": "ok",
+   "ess_share": 0.1079,
+   "attempt_ess_share": 0.1079,
+   "anchored_tickers": 16,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC14BALCIN",
+   "ladders": 21,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0836,
+   "anchored_tickers": 21,
+   "skipped": 0,
+   "max_resid": 0.30189999999999995
+  },
+  {
+   "game": "25DEC14BUFNE",
+   "ladders": 24,
+   "status": "ok",
+   "ess_share": 0.1965,
+   "attempt_ess_share": 0.1965,
+   "anchored_tickers": 24,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC14CARNO",
+   "ladders": 25,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0588,
+   "anchored_tickers": 25,
+   "skipped": 0,
+   "max_resid": 0.38959999999999995
+  },
+  {
+   "game": "25DEC14CLECHI",
+   "ladders": 18,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0843,
+   "anchored_tickers": 18,
+   "skipped": 0,
+   "max_resid": 0.3470999999999999
+  },
+  {
+   "game": "25DEC14GBDEN",
+   "ladders": 15,
+   "status": "ok",
+   "ess_share": 0.2155,
+   "attempt_ess_share": 0.2155,
+   "anchored_tickers": 15,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC14INDSEA",
+   "ladders": 24,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0842,
+   "anchored_tickers": 24,
+   "skipped": 0,
+   "max_resid": 0.3760000000000002
+  },
+  {
+   "game": "25DEC14LACKC",
+   "ladders": 22,
+   "status": "ok",
+   "ess_share": 0.3808,
+   "attempt_ess_share": 0.3808,
+   "anchored_tickers": 22,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC14LVPHI",
+   "ladders": 19,
+   "status": "ok",
+   "ess_share": 0.1805,
+   "attempt_ess_share": 0.1805,
+   "anchored_tickers": 19,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC14MINDAL",
+   "ladders": 25,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0779,
+   "anchored_tickers": 25,
+   "skipped": 0,
+   "max_resid": 0.2554000000000003
+  },
+  {
+   "game": "25DEC14NYJJAC",
+   "ladders": 14,
+   "status": "ok",
+   "ess_share": 0.1483,
+   "attempt_ess_share": 0.1483,
+   "anchored_tickers": 14,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC14TENSF",
+   "ladders": 24,
+   "status": "ok",
+   "ess_share": 0.2542,
+   "attempt_ess_share": 0.2542,
+   "anchored_tickers": 24,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC14WASNYG",
+   "ladders": 13,
+   "status": "ok",
+   "ess_share": 0.2931,
+   "attempt_ess_share": 0.2931,
+   "anchored_tickers": 13,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC15MIAPIT",
+   "ladders": 27,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0381,
+   "anchored_tickers": 27,
+   "skipped": 0,
+   "max_resid": 0.3813
+  },
+  {
+   "game": "25DEC20GBCHI",
+   "ladders": 14,
+   "status": "ok",
+   "ess_share": 0.2574,
+   "attempt_ess_share": 0.2574,
+   "anchored_tickers": 14,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC20PHIWAS",
+   "ladders": 17,
+   "status": "ok",
+   "ess_share": 0.1183,
+   "attempt_ess_share": 0.1183,
+   "anchored_tickers": 17,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC21ATLARI",
+   "ladders": 17,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0886,
+   "anchored_tickers": 17,
+   "skipped": 0,
+   "max_resid": 0.35939999999999994
+  },
+  {
+   "game": "25DEC21BUFCLE",
+   "ladders": 22,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0905,
+   "anchored_tickers": 22,
+   "skipped": 0,
+   "max_resid": 0.2766000000000001
+  },
+  {
+   "game": "25DEC21CINMIA",
+   "ladders": 16,
+   "status": "ok",
+   "ess_share": 0.2157,
+   "attempt_ess_share": 0.2157,
+   "anchored_tickers": 16,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC21JACDEN",
+   "ladders": 29,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0867,
+   "anchored_tickers": 29,
+   "skipped": 0,
+   "max_resid": 0.2838000000000009
+  },
+  {
+   "game": "25DEC21KCTEN",
+   "ladders": 20,
+   "status": "ok",
+   "ess_share": 0.2531,
+   "attempt_ess_share": 0.2531,
+   "anchored_tickers": 20,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC21LACDAL",
+   "ladders": 25,
+   "status": "ok",
+   "ess_share": 0.2706,
+   "attempt_ess_share": 0.2706,
+   "anchored_tickers": 25,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC21LVHOU",
+   "ladders": 20,
+   "status": "ok",
+   "ess_share": 0.1665,
+   "attempt_ess_share": 0.1665,
+   "anchored_tickers": 20,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC21MINNYG",
+   "ladders": 24,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0654,
+   "anchored_tickers": 24,
+   "skipped": 0,
+   "max_resid": 0.27000000000000024
+  },
+  {
+   "game": "25DEC21NEBAL",
+   "ladders": 33,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0687,
+   "anchored_tickers": 33,
+   "skipped": 0,
+   "max_resid": 0.3022999999999999
+  },
+  {
+   "game": "25DEC21NYJNO",
+   "ladders": 13,
+   "status": "ok",
+   "ess_share": 0.2764,
+   "attempt_ess_share": 0.2764,
+   "anchored_tickers": 13,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC21PITDET",
+   "ladders": 26,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0421,
+   "anchored_tickers": 26,
+   "skipped": 0,
+   "max_resid": 0.30609999999999904
+  },
+  {
+   "game": "25DEC25DENKC",
+   "ladders": 26,
+   "status": "ok",
+   "ess_share": 0.1511,
+   "attempt_ess_share": 0.1511,
+   "anchored_tickers": 26,
+   "skipped": 0,
+   "max_resid": 0.0
+  },
+  {
+   "game": "25DEC25DETMIN",
+   "ladders": 16,
+   "status": "fallback_raw",
+   "ess_share": 1.0,
+   "attempt_ess_share": 0.0524,
+   "anchored_tickers": 16,
+   "skipped": 0,
+   "max_resid": 0.32510000000000006
+  }
+ ],
+ "joint_status": {
+  "ok": 17,
+  "fallback_raw": 13
+ },
+ "joint_ess_share": {
+  "p0": 0.1079,
+  "p5": 0.1162,
+  "p25": 0.1511,
+  "p50": 0.2155,
+  "p75": 0.2574,
+  "p95": 0.3106,
+  "p100": 0.3808
+ },
+ "joint_attempt_ess_share": {
+  "p0": 0.0381,
+  "p5": 0.0467,
+  "p25": 0.0837,
+  "p50": 0.1245,
+  "p75": 0.2157,
+  "p95": 0.2856,
+  "p100": 0.3808
+ },
+ "seconds": 196.4
+}
