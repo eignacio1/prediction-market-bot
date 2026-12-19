@@ -1,0 +1,2 @@
+task = "exec_backfill_net_read"
+note = "W166.3 step 1: backfilled net after costs, sealed populations blind"
