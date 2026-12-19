@@ -6,7 +6,7 @@ Method = 165.4's (`../nba_props_shape/RESULT_W165_4_NBA.md`), same columns; the 
 | Piece | Status |
 |---|---|
 | Sample | **177 games, all 2026-03-20 to 04-13 (end of 2025-26 regular season)**: 165.4's 92 plus 85 more collected locally in 60 minutes (public API, ~1.4 games/min). ~820 of the 1,000 games with a prop event are still uncollected. **No 2026-27 game is in this result.** |
-| Box collection | **Not run.** `props_collect_nba_2025_26`, `props_score_nba` and the collector are not on `main` (PR #827 is open), so a request file would fail as an unknown task. Handed off as TO RUN below. |
+| Box collection | **Not run.** `props_collect_nba_2025_26`, `props_score_nba` and the collector were not on `main` until #827 landed mid-session, and the NBA scorer and 2026-27 universe are only in this PR. Handed off as TO RUN below. |
 | 2026-27 | Collector now builds a 2026-27 universe from the box's ESPN schedule (368 admissible regular-season games in the local copy). The engine has no inputs after 2026-11-06, so those games get mid + generic columns only. Tips are scheduled tips (flag `tip_source`). Tested on synthetic data, never run against Kalshi. |
 | Engine rows | 42 games built this run + 48 cached; 146 player-rows not in the draws (dropped, as in 165.4); 1 game infeasible anchor. No injury shift (`availability_unchecked`). |
 | Stretch (points × rebounds, points × threes) | Not done. |
