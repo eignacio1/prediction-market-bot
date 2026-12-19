@@ -4,12 +4,16 @@
 task_id: W165.2
 tier: STANDARD
 timestamp: 2026-12-18T23:45:00Z
-commit: see PR #817
+commit: 9c2a471
 one_line_summary: W165.2: the 1,209 MB on #817 was never the runner. Linux ru_maxrss is inherited through fork+exec, so a child spawned late in pytest reports pytest's peak (a bare interpreter read 1,208 MB in CI). Measurement now reads VmHWM.
 gg_touched: none
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: BREADTH (B4) unblocked; EXECUTION read-only
+gap_measure: PLUMBING (B4 unblocked: #817 CI memory test)
+gap_delta: none measured; Linux peak RSS to be read off the PR test job
+pattern_sweep: grep ru_maxrss over src scripts tests: 3 pot-of-gold sites fixed; ~25 others left (box runs are fresh processes, fine)
+surface_delta: 0 (one helper, no keys, no crons)
 -->
 
 ## State found (the block text was stale)
@@ -33,3 +37,10 @@ Unchanged from RESULT_W163_1.md "Swap plan"; step 2's first run is `pot_of_gold_
 
 surface_delta: 0 (one helper, no keys, no crons).
 pattern_sweep: grep ru_maxrss over src scripts tests: 3 pot-of-gold sites fixed; remainder listed above.
+
+## Strategic Decisions This Session
+None — implementation-only session.
+
+## Pending / resume
+One thing pending: PR #817 CI on 9c2a471 (read the `test` job's peak RSS), then merge, then the window runs the two TO RUN keys. Landed state: HANDED OFF (pushed, CI not awaited).
+Resume: `git -C PM-worktrees/20261218T181928Z-w163-1-pot-of-gold-runner log -3; gh pr checks 817`
