@@ -7,7 +7,8 @@ Public unauthenticated GETs only. No order, no account, no ledger. Measures the 
 * list_settled(fetch, series)      -- live + historical settled yes/no markets, de-duplicated by ticker. Scalar / void
                                       results are dropped: they settle to a fair price, not 0/1, so no binary P&L.
 * sample_events(markets, n, seed)  -- seeded sample of whole EVENTS (a game's markets stay together: clustering unit).
-* fetch_candles(fetch, tickers, start, end, interval) -- batch (<=100 tickers) candles, polite pacing, 429 backoff.
+* fetch_candles(fetch, tickers, start, end, interval) -- batch (<=100 tickers) candles, polite pacing, 429 backoff; a market
+                                      settled before Kalshi's historical cutoff (batch answers empty) is re-read from /historical.
 * quote_at(candles, ts)            -- the carried-forward two-sided quote at ts (last candle ending <= ts).
                                       Applies because minute candles are SPARSE (a row exists only when something
                                       changed): the quote persists until the next row. Not valid before the first row.
@@ -94,8 +95,29 @@ def sample_events(markets: list, n_events: int, seed: int = 109) -> list:
     return [m for k in sorted(pick) for m in by[k]]
 
 
-def fetch_candles(fetch: Fetch, tickers: list, start: int, end: int, interval: int = 1) -> dict:
-    """{ticker: [candle, ...]} for <=100 tickers in one call. Missing ticker -> []."""
+# Kalshi serves a market settled before this instant ONLY from /historical; the live batch endpoint answers EMPTY for it (no error, no flag),
+# which reads exactly like "no quote". GET /historical/cutoff publishes the real instant (market_settled_ts); this is its value on 2026-12-18.
+HISTORICAL_CUTOFF_TS = 1792540800  # 2026-10-21T00:00:00Z
+
+
+def historical_cutoff(fetch: Fetch) -> int:
+    """market_settled_ts from /historical/cutoff (epoch s); the constant when the call fails."""
+    d = fetch("/historical/cutoff") or {}
+    try:
+        return parse_ts(d["market_settled_ts"])
+    except (KeyError, TypeError, ValueError):
+        return HISTORICAL_CUTOFF_TS
+
+
+def fetch_candles(fetch: Fetch, tickers: list, start: int, end: int, interval: int = 1,
+                  settled_ts: Optional[dict] = None, cutoff_ts: Optional[int] = None, stats: Optional[dict] = None) -> dict:
+    """{ticker: [candle, ...]} for <=100 tickers. Missing ticker -> [].
+
+    W164.3 fix: the batch endpoint answers [] for a market settled before the historical cutoff, so such a ticker is re-read
+    from /historical, one call each (``fetch_candles_one``). Which tickers: those the batch left empty whose settle time
+    (``settled_ts[ticker]``, epoch s) is before ``cutoff_ts`` (default: the constant), or is UNKNOWN (no mapping / no entry:
+    cannot rule the defect out, so pay one call). A ticker settled on/after the cutoff keeps its live answer. ``stats``
+    (optional dict) gets counts: fallback_tried / fallback_found."""
     if len(tickers) > 100:
         raise ValueError("batch endpoint takes at most 100 tickers")
     q = urllib.parse.urlencode({"market_tickers": ",".join(tickers), "start_ts": start, "end_ts": end,
@@ -104,6 +126,25 @@ def fetch_candles(fetch: Fetch, tickers: list, start: int, end: int, interval: i
     out = {t: [] for t in tickers}
     for mk in (d or {}).get("markets", []):
         out[mk["market_ticker"]] = mk.get("candlesticks") or []
+    return fill_historical(fetch, out, start, end, interval, settled_ts, cutoff_ts, stats)
+
+
+def fill_historical(fetch: Fetch, out: dict, start: int, end: int, interval: int = 1, settled_ts: Optional[dict] = None,
+                    cutoff_ts: Optional[int] = None, stats: Optional[dict] = None, skip=()) -> dict:
+    """The W164.3 fallback on its own, for callers that run the batch call themselves (and keep their own failure handling):
+    every ticker of ``out`` still empty, not in ``skip`` (tickers whose batch call FAILED are unknown, not empty), and not
+    known to be settled on/after the cutoff is re-read from /historical. Edits and returns ``out``."""
+    cut = HISTORICAL_CUTOFF_TS if cutoff_ts is None else cutoff_ts
+    st = stats if stats is not None else {}
+    for t in list(out):
+        if out[t] or t in skip:
+            continue
+        s = (settled_ts or {}).get(t)
+        if s is not None and s >= cut:
+            continue
+        st["fallback_tried"] = st.get("fallback_tried", 0) + 1
+        out[t] = fetch_candles_one(fetch, t, start, end, interval)
+        st["fallback_found"] = st.get("fallback_found", 0) + bool(out[t])
     return out
 
 
