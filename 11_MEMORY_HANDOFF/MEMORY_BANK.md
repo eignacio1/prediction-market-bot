@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-19T05:30:00Z (W165.3 — W165.3: the four 04Z box keys that returned nothing fixed at their causes (wrong props dir, no NFL ladder in the archive's off-hours, coverage cache never cleared, 3300 s budget under a 900 s timeout); box_keys_smoke added; NOT yet run on the box) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261219_W165_3.md` for full session detail.
+**Last reviewed:** 2026-12-19T09:30:00Z (W166.2 — W166.2: NFL same-game dependence atlas (2025 + 2026 wk1-15) and versioned correction w166_2_nfl_a (marginals held fixed; held-out lift error better on 5 of 10 pairs, worse on 1); the box / RFQ half (item 1) NOT run because the runner is not on main) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261219_W166_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
