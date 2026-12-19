@@ -1,0 +1,2 @@
+task = "demo_cross_read"
+note = "W163.3: demo-book order book states per arm family + derived crossing projection (read-only, no outcome columns)"
