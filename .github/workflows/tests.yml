@@ -132,4 +132,5 @@ jobs:
       # in the CI log, not just in a collapsed summary line.
       - name: Enforce skip ceiling (GG-179)
         if: always()
-        run: python3 scripts/testing/check_skip_ceiling.py pytest-results.xml --ceiling 18
+        run: python3 scripts/testing/check_skip_ceiling.py pytest-results.xml --ceiling 21
+        # 18 -> 21 (2026-12-18, W163.5): tests/test_w163_5_nhl_inputs.py x3 need the local NHL event store (data/nhl_events), absent in CI by design, like the baseline data skips.
