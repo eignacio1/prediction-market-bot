@@ -1752,3 +1752,4 @@
 | 2026-12-18T20:41:43Z | GG-2090 | W163.5 NHL board inputs: frozen fit + upcoming-game row. PURPOSE: DEPTH D6 / BREADTH B4 - NHL families get engine prices (nhl_inputs_not_on_box -> 0) |
 | 2026-12-18T21:46:07Z | W163.4 | CLOSED — merge confirmed, HEAD (a1c348d) is ancestor of origin/main — squash-merged as #816 (60df2d8): 00Z-07Z memory peaks attributed, 8 big jobs share one lock, deploy gate waits for room; gate NOT yet read back on the box (run mem_evening_attrib after one evening) |
 | 2026-12-18T23:18:37Z | W164.5 | W164.5 execution backfill. PURPOSE: EXECUTION E1-E3 backfilled+labelled; calibration vs demo |
+| 2026-12-19T04:21:32Z | W164.5 | MERGED: NO — branch `session/20261218T230110Z-w164-5-exec-backfill` awaiting merge — W164.5: execution backfill built and tested (taker exact, resting as a range); both box keys written, NOT run (no box access); sealed-population rule built from HYPOTHESIS_DOCTRINE and verified (commit `see PR`) |
