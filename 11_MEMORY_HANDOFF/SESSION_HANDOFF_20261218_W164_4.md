@@ -1,11 +1,28 @@
-# Handoff — W164.4 (NHL props shape), 2026-12-18
-**Deliverable:** `12_EXPLORATORY/nhl_props_shape/` (collect.py, shape.py, engine.py, score.py, ppl.py, RESULT_W164_4.md, result_w164_4.json, out/events.json). Report only; no src edit; no order, Kelly 0.
-**Measure moved:** DEPTH D5(b) — tested scaffold evidence for NHL player-prop shapes: engine shape vs generic vs the mid, paired / game-clustered (227 scoring games).
-**Result in one line:** anytime goal / point: the mid is not beaten (engine +0.005 / +0.014 behind it, a base rate +0.03); goals 2+: Poisson at the 1+ level equals the market, engine shape ties; points 2+/3+: Poisson at the market's level is ahead of the mid by 0.0018 [−0.0028, −0.0008], engine shape adds nothing. NHL props route to a generic shape.
-**Not scored:** shots on goal — Kalshi has no SOG series (inventory in RESULT §Read first). Assists / saves series exist (KXNHLAST, KXNHLSAVE), not collected.
-**Sample:** 451 of 1,465 games, all 2026-10-15 → 12-18 (newest first, 60-min cap). Selection 224 games (to 11-18), scoring 227.
-**TO RUN (for 164.3's box collector; outside 16Z–04Z):** `cd 12_EXPLORATORY/nhl_props_shape && for i in 0 1 2 3; do python3 collect.py --budget-s 60000 --sleep 0.3 --shard $i/4 & done; wait; NHL_STORE=<store with 2026 rebuilt through today> python3 score.py` — ~1,014 games left (all of 2025-26 Dec–Apr, 2026-09-30 → 10-14); add KXNHLAST / KXNHLSAVE to `ppl.SERIES["nhl"]["props"]` for assists / saves.
-**Depends on #818 (W163.5):** `engine.py` imports `nhl_engine/frozen.py` and the frozen artifact, which are NOT in this PR (they are #818's). Collection and the generic columns run without them.
-**Gaps to file (outside my files):** (1) the checked-in local NHL store (exp_output/NHL_EVENTS) ends 2026-11-02 (its 2026 games after that read FUT); I rebuilt 2026 into a scratch copy, 198 shift fetches empty. (2) Muse goalie snapshots cover only 2026-11-10 → 11-24, 12-01, 12-08: 142 of 227 scoring games had no named starter. (3) The engine's skater layer allocates no tie-break (OT / shootout) goal to a scorer, so anytime-goal engine prices run below Kalshi's settlement if OT goals count.
-**Not done:** stretch (skater points × team goals correlation); 2025-26 games; assists / saves; per-game snapshot dates saved in the json.
-pillar: DEPTH. surface_delta: 0 (exploratory files only). pattern_sweep: n/a.
+# Session Handoff — 2026-12-19T04:25Z (W164.4)
+
+<!-- session-meta
+task_id: W164.4
+tier: MICRO
+timestamp: 2026-12-19T04:25:00Z
+commit: ae5b286
+one_line_summary: W164.4: NHL props shape test (451 games, PR #823) - mid not beaten; generic Poisson suffices, engine shape adds nothing
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: DEPTH
+gap_measure: D5(b)
+gap_delta: NHL goal/points shape scored on 227 clusters (result_w164_4.json @ ae5b286); no distance_to_optimum recompute
+pattern_sweep: n/a (no defect fixed; gaps filed in handoff text)
+surface_delta: 0
+-->
+
+**Strategic Decisions This Session:** None — implementation-only session.
+**One thing pending:** merge #823 after #818 (W163.5); then run the TO RUN collection for 2025-26.
+**Resume:** `cd 12_EXPLORATORY/nhl_props_shape && cat RESULT_W164_4.md`
+**Deliverable:** `12_EXPLORATORY/nhl_props_shape/` (RESULT_W164_4.md, result_w164_4.json, collect/shape/engine/score). Report only; Kelly 0; PR #823.
+**Result:** anytime goal/point: mid not beaten (engine +0.005 / +0.014 behind). Goals 2+: Poisson at the 1+ level equals the market. Points 2+/3+: Poisson −0.0018 [−0.0028, −0.0008] vs mid; engine shape adds nothing. No SOG series exists on Kalshi.
+**Sample:** 451 of 1,465 games, 2026-10-15 → 12-18; selection 224, scoring 227.
+**TO RUN (outside 16Z–04Z):** `cd 12_EXPLORATORY/nhl_props_shape && for i in 0 1 2 3; do python3 collect.py --budget-s 60000 --sleep 0.3 --shard $i/4 & done; wait; python3 score.py` (~1,014 games left; needs a 2026 store rebuilt to today).
+**Depends on #818:** engine.py imports frozen.py + artifact (not in this PR).
+**Gaps to file:** local NHL store ends 2026-11-02; Muse goalie files cover only 11-10→11-24, 12-01, 12-08 (142/227 games proxy); skater layer gives no scorer to OT/shootout goals.
+**Not done:** stretch; 2025-26; assists/saves.
