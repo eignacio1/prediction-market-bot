@@ -132,6 +132,18 @@ def main(argv=None) -> int:
         keys = {f"{a.sport}:{f[:-4]}" for f in (os.listdir(sdir) if os.path.isdir(sdir) else []) if f.endswith(".npz") and not f.endswith(".tmp.npz")}
         mk = json.load(open(a.markets)) if a.markets else fetch_board_markets(a.sport, keys)  # ledger-read-ok: saved open-market list (a few thousand compact dicts), not a ledger
         mk = [m for m in mk if C.L.parse_ticker(m.get("ticker") or m.get("market_ticker")).game_key in keys]
+        hz = {}                                              # W166.5: horizon from the tip the producer stamped in the draws (None when a sport does not stamp one)
+        now_dt = datetime.now(timezone.utc)
+        for gk in sorted(keys):
+            d = store.load(a.draws_root, gk)
+            tip = (d.inputs_stamp or {}).get("tip_utc") if d is not None else None
+            if tip:
+                hz[gk] = (datetime.fromisoformat(str(tip).replace("Z", "+00:00")) - now_dt).total_seconds() / 3600
+            del d
+        for m in mk:
+            gk = C.L.parse_ticker(m.get("ticker") or m.get("market_ticker")).game_key
+            if gk in hz and m.get("horizon_hours_to_start") is None:
+                m["horizon_hours_to_start"] = hz[gk]
         rows, stats = C.board_rows(mk, max_rows=a.max_rows)
         if anchor_fn is not None:
             for r in rows:
