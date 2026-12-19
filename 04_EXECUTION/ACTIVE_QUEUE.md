@@ -260,6 +260,10 @@ correlation version prices each combo family.
 END OF BLOCK
 ```
 
+### Folded / deferred (operator 20:56 PT: no new blocks this wave)
+- The NBA props engine test was given to the 165.4 terminal as an addendum after its memory fix (RESULT_W165_4_NBA.md).
+- NFL same-game parlay correlations are deferred to Wave 166.
+
 ## Needs your decision
 > **SW-11 12-18 (Wave 164) — EXECUTION: RULED 14:59 PT ("Proceed").** Backfill execution against history (164.5). Taker fills are backfilled almost
 > exactly; resting fills come out as a range. Demo's real fills calibrate the backfill. Pooling (option 1) comes with 164.5's PREREG draft for your approval.
