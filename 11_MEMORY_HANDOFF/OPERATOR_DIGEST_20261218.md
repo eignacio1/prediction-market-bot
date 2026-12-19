@@ -16,3 +16,6 @@
 
 ## W163.4 — the box runs out of memory in the evening (plain English)
 The small server that runs the logging jobs runs short of memory most evenings around 00Z–03Z and 06Z, which is why the new installs keep waiting. I found who is in the room each time: mostly the NBA parlay logger, plus a test run the deploy process starts whenever new code lands. I made the big jobs take turns (no job is dropped, they just wait up to four minutes) and made the deploy test wait for room. None of it has run on the server yet, so I can't say it's fixed; the answer to "install tonight" is still no. After the next full evening the window reads it back. Real money at risk: still zero.
+
+## W165.2 — pot-of-gold runner memory (plain English)
+The memory failure blocking the new pot-of-gold runner was a bad measurement, not a heavy program. On the test server, a small program started late in a long test run reported the long run's memory peak as its own: 1.2 GB for something that really uses about 40 MB. The measurement now reads the program's own peak. I pushed that fix and CI has not rerun on it yet. Still to do: the window runs two box checks (how often Kalshi answers our combo price requests, and a memory-capped dry run). Neither has run. No money, no live behavior changed.
