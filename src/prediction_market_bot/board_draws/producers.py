@@ -204,7 +204,10 @@ def produce_nhl(game: Game, as_of, *, joint_version: str = "base", source=None, 
             raise
     elif joint_version != "base":
         raise UnsupportedJointVersion("nhl", joint_version)
-    return finalize(g, game, as_of, joint_version=joint_version)
+    g = finalize(g, game, as_of, joint_version=joint_version)
+    # W166.5: the scheduled tip rides in the stamp (a plain ISO string: no " @ ", so the point-in-time check ignores it, and a schedule fact is known pre-game),
+    # so board mode can give every row its horizon; without it every board row routed NO_BET "started_or_unparseable".
+    return replace(g, inputs_stamp={**g.inputs_stamp, "tip_utc": iso_z(game.tip_utc)})
 
 
 def produce_nfl(game: Game, as_of, *, joint_version: str = "base", source=None, n_draws: Optional[int] = None) -> GameDraws:

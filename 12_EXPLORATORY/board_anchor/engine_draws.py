@@ -1,5 +1,6 @@
 """W162.1: the ENGINE draws for acceptance.py (``--draws engine``): the W161.3 producers read at decision = tip - 1 h, point in time.
 
+NHL  ``producers.produce_nhl`` over ``NhlBoxSource`` (frozen fit + upcoming-game row + Muse goalies, W163.5); pass ``source=`` to share one loaded store.
 NBA  ``producers.produce_nba`` over ``NbaBoxSource`` (engine v4 means + the props C2 rosters); NFL ``producers.produce_nfl`` over ``NflBoxSource``
      (the T1 v3 challenger's weather / matchup book / library, main spread and total read from the PRICE_ARCHIVE at the decision time).
 ``make(sport, joint_version)`` returns ``fn(game) -> GameDraws | None``; ``fn.skips`` is a Counter of reasons. A producer that cannot build a game
@@ -13,10 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def make(sport, joint_version="base", *, archive_dir=None, n_draws=None):
+def make(sport, joint_version="base", *, archive_dir=None, n_draws=None, source=None):
     from prediction_market_bot.board_draws import box_sources as BS, producers as PR
     arch = archive_dir or str(ROOT / "exp_output" / "PRICE_ARCHIVE")
-    source = BS.build_source(sport, raw=str(ROOT / "data" / "raw" / "nba"), props_raw=str(ROOT / "data" / "raw" / "nba_props"), archive_dir=arch)
+    source = source or BS.build_source(sport, raw=str(ROOT / "data" / "raw" / "nba"), props_raw=str(ROOT / "data" / "raw" / "nba_props"), archive_dir=arch)
     skips = Counter()
 
     def fn(gm):
