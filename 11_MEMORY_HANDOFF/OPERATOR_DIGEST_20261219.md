@@ -6,3 +6,4 @@
 # Operator Digest — 2026-12-19
 
 - W164.4 (auto): W164.4: NHL props shape test (451 games, PR #823) - mid not beaten; generic Poisson suffices, engine shape adds nothing
+- W166.4 (auto): W166.4: NBA props scorer + 2026-27 universe + 2 box keys; rebounds engine shape holds on 84 games (rides market); box run TO RUN

@@ -1,3 +1,19 @@
+<!-- session-meta
+task_id: W166.4
+tier: MICRO
+timestamp: 2026-12-19T09:35:00Z
+commit: 5815732
+one_line_summary: W166.4: NBA props scorer + 2026-27 universe + 2 box keys; rebounds engine shape holds on 84 games (rides market); box run TO RUN
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: DEPTH, PROOF
+gap_measure: D5(b), P2
+gap_delta: none (rebounds route: engine shape beats best generic on 84 games, not the mid; 177 games 2026-03-20..04-13; 12_EXPLORATORY/props_collect/result_w166_4_local.json)
+pattern_sweep: n/a (no defect fixed; merge conflicts in append-only logs resolved keep-both)
+surface_delta: 0 (two on-demand box keys, no always-on component)
+-->
+
 # W166.4 handoff (NBA props shape, Sonnet) — 2026-12-19
 
 **Purpose / measure:** DEPTH D5(b) / PROOF — does rebounds route to the engine shape. **Moved:** rebounds engine_rung beats best generic family on log loss and Brier (Δ −0.023 [−0.050, −0.003]; −0.005 [−0.010, −0.001]) on 84 games, up from 42, still no beat of the mid. Points / assists / threes: ride the market. `RESULT_W166_4.md` in `12_EXPLORATORY/props_collect/`.
