@@ -110,6 +110,8 @@ EXCLUDED: dict[str, str] = {
     "PM_NFL_INPLAY": "gates the NFL in-play cron; that cron's cells are counted as cell_runner and its install as box_install",
     "PM_NHL_INPLAY": "gates the NHL in-play cron; that cron's cells are counted as cell_runner and its install as box_install",
     "PM_NHL_DEPTH": "default-ON kill switch (nhl_depth.py: on unless 'off')",
+    "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
+    "PM_BIG_LOCK_PATH": "path selector for the shared memory lock file (big_lock.py, default /tmp/pm_big.lock; W163.4)",
     "PM_CANDIDATE_ARMS": "default-ON kill switch (shadow_route.py: on unless 'off')",
     "PM_PROPS_C2": "default-ON kill switch (run_nba_engine_props_shadow.py)",
     "PM_PROPS_PAM5": "default-ON kill switch (run_nba_engine_props_shadow.py)",

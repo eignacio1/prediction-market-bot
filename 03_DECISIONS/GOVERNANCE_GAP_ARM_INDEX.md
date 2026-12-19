@@ -2,7 +2,7 @@
 
 Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 242 of 254 are auto and unreviewed.
 
-**Counts:** Core=181 (143 OPEN), MLB=21 (7 OPEN), NBA=30 (20 OPEN), NHL=22 (17 OPEN) — 254 live gaps.
+**Counts:** Core=181 (143 OPEN), MLB=21 (7 OPEN), NBA=30 (20 OPEN), NHL=22 (16 OPEN) — 254 live gaps.
 
 ## Core (181)
 
@@ -268,4 +268,4 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2082 — OPEN · LOW _(auto)_: NHL-only multigame combos have no pricer: 3,950 open, none priceable end to end (found by W156.4's count)
 - GG-2150 — OPEN · MEDIUM _(auto)_: NHL board draws key periods 1, 2, 3, "OT" but `legs.py` / `price.py` read "1P".."3P", so every NHL period leg 
 - GG-2155 — OPEN · MEDIUM _(auto)_: NHL board draws carry the wrong sign and shape for home x away goals and for period pairs (found by W161.4's a
-- GG-2090 — OPEN · MEDIUM _(auto)_: The NHL board producer has no inputs on the box: no frozen engine fit and no upcoming-game feature row (found 
+- GG-2090 — PARTIALLY RESOLVED · MEDIUM _(auto)_: The NHL board producer has no inputs on the box: no frozen engine fit and no upcoming-game feature row (found 
