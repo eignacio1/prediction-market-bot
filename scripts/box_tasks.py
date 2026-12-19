@@ -202,6 +202,8 @@ TASKS: dict[str, str] = {
     "t4_mlb_stop": f"{PY} scripts/t4_mlb_stop.py",
     # W127.3 Part A: DEMO-only RFQs on NBA same-game combos (kalshi_rfq.py refuses any non-demo host; caps in code; Kelly 0). One run per request.
     "combo_rfq_demo_run": "export $(grep -v '^#' .env | xargs); BOT_ENV=paper PM_COMBO_RFQ_DEMO=on " + PY + " scripts/combo_rfq_demo.py",
+    "pot_of_gold_rfq_answers_read": f"systemd-run --scope -q -p MemoryMax=90M -p MemorySwapMax=0 env {PY} scripts/pot_of_gold_rfq_answers_read.py",  # W164.1, read-only, COUNTS AND PRICES ONLY (no settlement, no P&L): per UTC night since the first COMBO_RFQ_DEMO record, RFQs sent / answered / answer latency / answered YES price vs our engine_p and the legs' product; streams the ledger once; peak RSS printed. TO RUN outside 16Z-04Z
+    "pot_of_gold_dry": f"systemd-run --scope -q -p MemoryMax=300M -p MemorySwapMax=0 env PM_POT_OF_GOLD=on {PY} scripts/run_pot_of_gold.py --sport nba --draws-root exp_output/BOARD_DRAWS --dry-run",  # W164.1, measures only: prices tonight's NBA slate from the draws store, writes no ledger row and asks no RFQ; the POT_OF_GOLD_RUN line carries peak_rss_mb. Under MemoryMax=300M: a kill is the answer. TO RUN after the merge, outside 16Z-04Z
     "combo_rfq_demo_read": "tail -n 80 exp_output/COMBO_RFQ_DEMO/COMBO_RFQ_DEMO.jsonl",
     # W116.3 / B-092 (GG-1953): NHL event store daily refresh cron line (fetch + streamed two-season compile). Budget-gated, backs up the crontab first. NOT run without the operator's named approval.
     "disk_retention_dryrun": f"{PY} scripts/run_disk_retention.py --dry-run",   # W118.4 B-102, read-only: lists what retention would compress + bytes saved

@@ -374,6 +374,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(ROOT / LEDGER))
     ap.add_argument("--quote-root", default=str(ROOT / "exp_output" / "PRICE_ARCHIVE"))
     ap.add_argument("--no-anchor", action="store_true")
+    ap.add_argument("--dry-run", action="store_true", help="price the slate, write no ledger rows, ask no RFQ; prints the run line with peak RSS (W164.1 pot_of_gold_dry)")
     ap.add_argument("--now")
     a = ap.parse_args(argv)
     if not enabled():
@@ -399,7 +400,7 @@ def main(argv=None) -> int:
                         anchor_fn.tickers_by_game.setdefault(gk, set()).add(t)
             anchor_fn.tickers_by_game = {k: sorted(v) for k, v in anchor_fn.tickers_by_game.items()}
     client = None
-    if a.rfq:
+    if a.rfq and not a.dry_run:
         import combo_rfq_demo as R
         if R.enabled():
             from prediction_market_bot.c5_execution import kalshi_rfq as K
@@ -409,10 +410,11 @@ def main(argv=None) -> int:
         t = tips.get(gk)
         return None if t is None else datetime.fromisoformat(t.replace("Z", "+00:00"))
     rows, summary = run(combos, lambda gk: store.load(a.draws_root, gk), anchor_fn, tip_for, now, shape=a.shape, joint_version=a.joint_version, client=client)
-    w = C.append_jsonl(a.out)
-    for r in rows:
-        w(r)
-    print(json.dumps({"event": "POT_OF_GOLD_RUN", **summary, "fetched": seen.get("fetched"), "out": a.out, "seconds": round(time.time() - t0, 1),
+    if not a.dry_run:
+        w = C.append_jsonl(a.out)
+        for r in rows:
+            w(r)
+    print(json.dumps({"event": "POT_OF_GOLD_RUN", **summary, "fetched": seen.get("fetched"), "out": None if a.dry_run else a.out, "dry_run": a.dry_run, "seconds": round(time.time() - t0, 1),
                       "peak_rss_mb": _rss_mb()}, sort_keys=True, default=str))
     return 0
 
