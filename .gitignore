@@ -211,3 +211,6 @@ exp_output/PAM_STATE/
 
 # W160.6: Muse snapshot data (live feed and frozen pins) is committed; without this the daily workflow's plain `git add` would skip every .jsonl
 !qualitative_data/archive_vendor/snapshots/**/*.jsonl
+
+# W164.5: frozen tests' own populations, computed blind on the box; never committed (operator 12-18 15:01 PT)
+exp_output/sealed/

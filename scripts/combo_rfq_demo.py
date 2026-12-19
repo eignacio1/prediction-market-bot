@@ -119,7 +119,11 @@ def accept_side(m: dict, engine_p: float):
     return accept_decision(m, engine_p)[0]
 
 
-def run(client, rows: list, combos: dict, now: datetime, out_dir: Path, sleep=time.sleep, clock=time.monotonic) -> dict:
+def run(client, rows: list, combos: dict, now: datetime, out_dir: Path, sleep=time.sleep, clock=time.monotonic,
+        accept: bool = True, on_answer=None) -> dict:
+    """``accept`` / ``on_answer`` are the W163.1 reuse hook (scripts/run_pot_of_gold.py). Defaults (True / None) are today's behaviour exactly.
+    ``accept=False``: quotes are read and ``accept_possible`` recorded, but no accept is ever sent. ``on_answer(rec)``: called with every ledger
+    record of a combo (not_listed_on_demo, rfq_failed, rfq_created, quote, no_quote) after it is written, so a caller can pair the answer to its row."""
     day = now.strftime("%Y-%m-%d")
     ledger = out_dir / "COMBO_RFQ_DEMO.jsonl"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -128,6 +132,8 @@ def run(client, rows: list, combos: dict, now: datetime, out_dir: Path, sleep=ti
         rec.update(ts_utc=datetime.now(timezone.utc).isoformat(), day=day)
         with open(ledger, "a") as f:
             f.write(json.dumps(rec) + "\n")
+        if on_answer is not None and rec.get("market_ticker"):
+            on_answer(rec)
 
     budget = min(nightly_remaining(ledger, day), R.MAX_RFQS_PER_RUN)
     sample = pick_sample(rows, budget)
@@ -185,6 +191,8 @@ def run(client, rows: list, combos: dict, now: datetime, out_dir: Path, sleep=ti
                    engine_p=r["engine_p"], p_product_of_legs=r["p_product_of_legs"], n_legs=r["n_legs"], **m)
         side, why = accept_decision(m, r["engine_p"])
         rec["accept_possible"] = side is not None
+        if side and not accept:
+            side, why = None, "accept_off"                  # W163.1: the pot-of-gold runner reads answers, it never accepts
         if side and client.sent["accept"] >= R.MAX_ACCEPTS_PER_RUN:
             side, why = None, "cap"
         if not side:

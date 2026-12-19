@@ -27,6 +27,20 @@ ESS FLOOR. The weighted probability of a leg near 1/2 has se ~ 0.5 / sqrt(ESS). 
 max(400, 0.10 n): at ESS 400 the worst-case se is 2.5 c, about a typical full width of a main-line band on thin books, so anything weaker
 would blur the very bands being matched; the 10% share is a starting point and the acceptance run reports fallback rates at 5% / 10% / 25%.
 
+PLAYER RUNGS (W164.2, ``player_rungs=True``; default False = everything above, byte for byte). After the game tilt's statistics, the same dual
+gets one more smooth statistic per QUOTED player stat: the player's own stat, through a normal CDF at ``line - 1/2`` of that ladder's main rung.
+Main rung = the tightest two-sided band on the ladder (``select_player_mains``: ties by greater depth, then mid nearest 1/2, then ticker); the
+constraint is again on the TRUE leg (``price.leg_array``) with the same fixed-point correction, so the main rung lands inside its bid / ask band.
+Player stats are integer counts or yards, so the surrogate's bandwidth is ``PLAYER_BW`` = 0.05 (a tenth of the lattice step: the surrogate equals the
+step ``1[stat >= line]`` to ~1e-20 on integer draws). That is what makes the dual's solution for ONE quoted rung the exact two-bucket rescale
+W163.2 scored as ``engine_rung`` (mass above / below the main rung scaled to (p, 1 - p), the shape inside each side kept); with several rungs
+quoted the tilt is the joint minimum-KL one, so one player's rung moves the others through the engine's own dependence. A player with no quote, or
+one the draws do not carry, is untouched. A rung the draws cannot tilt (no mass on one side of it) is skipped and recorded as
+``residuals["skip_player:<ticker>"]`` (1 = no draw at or above the line, 2 = no draw below it); it never makes the game ``infeasible``. With players in the
+solve the dual runs to a tighter tolerance (``DUAL_TIGHT``) so a zero-width band is met to ~1e-9, not to ``TOL``.
+Status, ESS floor, fallback and residuals are unchanged: ESS is the ESS of the one weight vector, so many quoted players cost more of it, and a
+game whose joint tilt falls under the floor prices as the raw engine (``fallback_raw``), never as a partly anchored one.
+
 PUSHES. Legs are the pricer's own (``>= N`` on integers, win = margin >= 1, a tie pays neither side). When the draws contain ties and a
 moneyline is anchored, ``residuals["info:tie_mass"]`` records the tie probability (home + away ML then sum to 1 - tie mass; GG-2084
 overtime settlement is 161.5's, not changed here).
@@ -51,6 +65,8 @@ BW_SD, BW_MIN = 0.15, 0.5
 TOL = 1e-3               # a weighted leg p within TOL of its band counts as inside
 MU_MAX = 60.0
 MAX_ROUNDS = 25
+PLAYER_BW = 0.05          # player-stat surrogate bandwidth (stats are integers: this is the lattice step / 20)
+DUAL_TIGHT = dict(maxiter=1000, ftol=1e-15, gtol=1e-11)   # L-BFGS-B options when player rungs are in the solve
 INNER = 0.10             # aim at the band shrunk by this share of its width each side so the solution is not parked on an edge
 
 
@@ -92,6 +108,22 @@ def select_main(quotes: Sequence[Q.Quote], g: Optional[GameDraws] = None) -> Dic
     return out
 
 
+def select_player_mains(quotes: Sequence[Q.Quote], g: GameDraws) -> Dict[tuple, Q.Quote]:
+    """{(side, player, stat): the ladder's main-rung quote} over one game's full-game player quotes the draws carry: the tightest two-sided band,
+    ties by greater depth (unknown = -1), then mid nearest 0.5, then ticker. Ladders of one rung are included (nothing else to pick)."""
+    cand: Dict[tuple, list] = {}
+    for q in quotes:
+        l = L.parse_ticker(q.ticker)
+        if l.kind != "player" or l.period is not None or not l.yes or not Q.two_sided(q) or not P._same_game(g, l):
+            continue
+        if P._player(g, l) is None:
+            continue
+        lo, hi = Q.band(q)
+        cand.setdefault((l.side, l.player, l.stat), []).append(((hi - lo), -(q.depth if q.depth is not None else -1), abs((lo + hi) / 2 - 0.5),
+                                                                 q.ticker, q))
+    return {k: min(v, key=lambda t: t[:4])[4] for k, v in cand.items()}
+
+
 def _stat(g: GameDraws, l: L.Leg) -> Tuple[np.ndarray, float]:
     h, a = np.asarray(g.home, float), np.asarray(g.away, float)
     if l.kind == "total":
@@ -109,7 +141,7 @@ def _uniform(g: GameDraws, status: str, on: tuple, res: Mapping[str, float], sta
     return AnchoredDraws(g, np.full(n, 1.0 / n), float(n), status, on, dict(res), dict(stamp))
 
 
-def _solve_dual(Smat: np.ndarray, lo: np.ndarray, hi: np.ndarray) -> np.ndarray:
+def _solve_dual(Smat: np.ndarray, lo: np.ndarray, hi: np.ndarray, tight: bool = False) -> np.ndarray:
     n, k = Smat.shape
 
     def f(z):
@@ -123,14 +155,16 @@ def _solve_dual(Smat: np.ndarray, lo: np.ndarray, hi: np.ndarray) -> np.ndarray:
         val = lz - z[:k] @ lo + z[k:] @ hi
         return val, np.concatenate([ps - lo, hi - ps])
 
-    z = minimize(f, np.zeros(2 * k), jac=True, method="L-BFGS-B", bounds=[(0.0, MU_MAX)] * (2 * k), options=dict(maxiter=300)).x
+    z = minimize(f, np.zeros(2 * k), jac=True, method="L-BFGS-B", bounds=[(0.0, MU_MAX)] * (2 * k),
+                 options=(DUAL_TIGHT if tight else dict(maxiter=300))).x
     mu = z[:k] - z[k:]
     e = Smat @ mu
     w = np.exp(e - e.max())
     return w / w.sum()
 
 
-def anchor(g: GameDraws, quotes: Sequence[Q.Quote], *, decision_ts: str, ess_floor: float, max_age_s: int) -> AnchoredDraws:
+def anchor(g: GameDraws, quotes: Sequence[Q.Quote], *, decision_ts: str, ess_floor: float, max_age_s: int,
+           player_rungs: bool = False) -> AnchoredDraws:
     t = Q.parse_ts(decision_ts)
     ok = [q for q in quotes if Q.parse_ts(q.ts) <= t and t - Q.parse_ts(q.ts) <= max_age_s]
     latest: Dict[str, Q.Quote] = {}
@@ -142,7 +176,8 @@ def anchor(g: GameDraws, quotes: Sequence[Q.Quote], *, decision_ts: str, ess_flo
     proj, res = Q.project_consistent(gq, sport=g.sport)
     main = select_main(proj, g)
     chosen = main["ml"] + main["spread"] + main["total"]
-    if not chosen:
+    pmain = select_player_mains(proj, g) if player_rungs else {}
+    if not chosen and not pmain:
         return _uniform(g, "no_quotes", (), res, stamp)
 
     items = []                                  # (ticker, leg, true bool array, stat, centre, lo, hi)
@@ -154,6 +189,20 @@ def anchor(g: GameDraws, quotes: Sequence[Q.Quote], *, decision_ts: str, ess_flo
         v, c = _stat(g, l)
         lo, hi = Q.band(q)
         items.append((q.ticker, l, arr, v, c, lo, hi))
+    n_game = len(items)
+    for key in sorted(pmain):
+        q = pmain[key]
+        l = L.parse_ticker(q.ticker)
+        arr, why = P.leg_array(g, l)
+        if arr is None:
+            continue
+        m = float(np.mean(arr))
+        if m <= 0.0 or m >= 1.0:                                     # no draws on one side of the rung: it cannot be tilted to a level it never reaches
+            res[f"skip_player:{q.ticker}"] = 1.0 if m <= 0.0 else 2.0
+            continue
+        lo, hi = Q.band(q)
+        items.append((q.ticker, l, arr, np.asarray(P._player(g, l), float), l.line - 0.5, lo, hi))
+    tight = len(items) > n_game
     if not items:
         return _uniform(g, "no_quotes", (), res, stamp)
     on = tuple(i[0] for i in items)
@@ -162,7 +211,7 @@ def anchor(g: GameDraws, quotes: Sequence[Q.Quote], *, decision_ts: str, ess_flo
         res["info:tie_mass"] = float(np.mean(np.asarray(g.home) == np.asarray(g.away)))
 
     X = np.vstack([i[2] for i in items]).astype(float)               # (k, n) true indicators
-    Sm = np.column_stack([_surrogate(i[3], i[4]) for i in items])    # (n, k) smooth surrogates
+    Sm = np.column_stack([_surrogate(i[3], i[4]) if j < n_game else ndtr((i[3] - i[4]) / PLAYER_BW) for j, i in enumerate(items)])  # (n, k) smooth
     LO = np.array([i[5] for i in items])
     HI = np.array([i[6] for i in items])
     wid = HI - LO
@@ -183,7 +232,7 @@ def anchor(g: GameDraws, quotes: Sequence[Q.Quote], *, decision_ts: str, ess_flo
         lo_t = np.clip(LO + INNER * wid - delta, 1e-6, 1 - 1e-6)
         hi_t = np.clip(HI - INNER * wid - delta, 1e-6, 1 - 1e-6)
         hi_t = np.maximum(hi_t, lo_t)
-        w = _solve_dual(Sm, lo_t, hi_t)
+        w = _solve_dual(Sm, lo_t, hi_t, tight)
         r = float(residual(w).max())
         if r < best_r:
             best_w, best_r = w, r

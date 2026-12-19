@@ -55,11 +55,72 @@ FIELDS = {
     "row_source": "shadow (a serving-priced market) | board (every priced ticker of the slate, serving_p None)",
     "engine_route_basis": "anchored | raw_engine | None: which price the engine route used",
 }
+COMBO_SOURCE = "combo"
+# W163.1: row_source "combo" = one row per Kalshi combo (MVE), built by scripts/run_pot_of_gold.py via ``build_combo_row``. Same schema id (v2); a v2
+# reader that ignores unknown keys reads it, ``normalize_row`` passes it through. A combo row has its OWN key set (a combo is not a single leg).
+COMBO_FIELDS = {
+    "schema": "board_challenger.v2", "ts": "UTC time the row was built", "row_source": "combo", "sport": "nba|nfl|nhl|mlb|cross", "ticker": "combo market ticker",
+    "collection": "mve collection series", "game_keys": "the games the legs span", "n_legs": "legs in the combo", "same_game": "one game, every leg parsed",
+    "legs": "[{ticker, side}] as the combo lists them", "minutes_to_tip": "earliest game's tip minus ts, None without a tip", "band": "execution band of that horizon",
+    "shape": "engine|standin: which anchored joint the arm rule and the RFQ ask were run on", "joint_version": "the joint version asked for (draws' stamp must equal it)",
+    "draws": "{game_key: model_id, seed, n, as_of, inputs_stamp}", "anchor": "{game_key: status, ess, on}",
+    "engine": "raw engine joint: p_all, p_priced_subset, p_naive, lift, mc_se, resolved, flags, legs_unpriced",
+    "anchored_engine": "the engine joint on the anchor's weights (same fields)", "anchored_standin": "the stand-in joint on the same weights (same fields)",
+    "routed_p": "anchored_<shape>.p_all, None when unpriced", "yes_bid": "combo quote at build time", "yes_ask": "combo quote at build time",
+    "last_price": "last trade", "volume": "traded contracts", "quote_state": "bid|ask flags", "fee_at_ask": "taker fee at the ask (quant/money.fee at 1 contract, series default)",
+    "rule": "{source, arm, edge_yes_after_fee, edge_no_after_fee, margin, pot_of_gold_ask}: the pot-of-gold entry rule evaluated at the combo's own quote",
+    "rfq": "{status: quote|no_answer|not_requested|not_listed|failed, reason, rfq_id, time_to_quote_s, buy_yes_price, buy_no_price, overround, fee_at_buy_yes, fee_at_buy_no, yes_minus_routed, accept_possible}",
+    "orders": "always false", "kelly_fraction": "always 0",
+}
+
+
+def build_combo_row(*, ticker: str, collection: str, game_keys, legs, same_game: bool, ts: str, minutes_to_tip, band, shape: str, joint_version: str,
+                    draws: Mapping, anchor: Mapping, engine: Mapping, anchored_engine: Mapping, anchored_standin: Mapping, quote: Mapping,
+                    fee_at_ask, rule: Mapping, rfq: Mapping) -> dict:
+    """One ``row_source="combo"`` ledger row. Pure: every number is passed in (the runner prices, this only shapes the row). ``routed_p`` is the
+    anchored joint of ``shape``; orders false, Kelly 0 are written here, never taken from an argument."""
+    if shape not in ("engine", "standin"):
+        raise ValueError(f"shape must be engine|standin, got {shape!r}")
+    sports = sorted({str(g).split(":", 1)[0] for g in game_keys})
+    routed = (anchored_engine if shape == "engine" else anchored_standin).get("p_all")
+    return {"schema": SCHEMA, "ts": ts, "row_source": COMBO_SOURCE, "sport": sports[0] if len(sports) == 1 else ("cross" if sports else ""),
+            "ticker": ticker, "collection": collection, "game_keys": sorted(game_keys), "n_legs": len(legs), "same_game": bool(same_game),
+            "legs": [{"ticker": t, "side": s} for t, s in legs], "minutes_to_tip": minutes_to_tip, "band": band, "shape": shape,
+            "joint_version": joint_version, "draws": dict(draws), "anchor": dict(anchor), "engine": dict(engine),
+            "anchored_engine": dict(anchored_engine), "anchored_standin": dict(anchored_standin), "routed_p": routed,
+            "yes_bid": quote.get("yes_bid"), "yes_ask": quote.get("yes_ask"), "last_price": quote.get("last_price"), "volume": quote.get("volume"),
+            "quote_state": quote.get("quote_state"), "fee_at_ask": fee_at_ask, "rule": dict(rule), "rfq": dict(rfq),
+            "orders": False, "kelly_fraction": 0}
+
+
 V2_ONLY = ("anchored_p", "anchored_mc_se", "anchor_status", "anchor_ess", "anchor_on", "quote_ts", "row_source", "engine_route_basis")
 
 
 def enabled() -> bool:
     return os.environ.get(SWITCH, "").strip().lower() == "on"
+
+
+PLAYER_RUNGS_SWITCH = "PM_BOARD_PLAYER_RUNGS"        # "on" = anchor_fn_from anchors each quoted player's main rung too (W164.2). Default OFF.
+
+
+def player_rungs_enabled() -> bool:
+    return os.environ.get(PLAYER_RUNGS_SWITCH, "").strip().lower() == "on"
+
+
+def anchor_fn_from(quotes_for: Callable[[str, str], Iterable], *, player_rungs: Optional[bool] = None, max_age_s: int = 2700,
+                   ess_share: float = 0.10) -> Callable:
+    """The ``anchor_fn(draws, game_key, decision_ts)`` ``run`` takes, built on ``anchor.anchor``. ``quotes_for(game_key, decision_ts)`` returns that
+    game's quotes (``quotes.quotes_at`` over the slate's tickers: every ticker of the game the board rows carry, props included). ``player_rungs``
+    None reads ``PM_BOARD_PLAYER_RUNGS`` (default OFF); True / False forces it. OFF is the game-lines-only anchor, byte for byte (the ledger rows
+    are the same either way except ``anchor_on`` / ``anchored_p`` / ``anchor_ess``, which a player-rung run fills from the joint weights). One
+    weight vector per game prices every row of that game: game lines, prop ladders and parlay legs are then consistent with each other."""
+    from prediction_market_bot.board_draws import anchor as A
+
+    def fn(draws, game_key, decision_ts):
+        pr = player_rungs_enabled() if player_rungs is None else player_rungs
+        return A.anchor(draws, list(quotes_for(game_key, decision_ts)), decision_ts=decision_ts, ess_floor=ess_share * draws.n,
+                        max_age_s=max_age_s, player_rungs=pr)
+    return fn
 
 
 def situation_from_row(row: Mapping, tier: Optional[str], prev_mid: Optional[float] = None) -> Situation:
