@@ -1,0 +1,9 @@
+games in universe 1155 with a KXNBAPTS event 1000
+{'universe': 200, 'collected_now': 18, 'not_collected': 182}
+
+NBA: games collected 18 | with main ML + spread + total quoted at tip-1h 18 | games with a failed fetch 0
+  family | games w/ event | games w/ quote | games w/ scoreable ladder | + game-anchorable | markets | settled | two-sided | ladders>=2 rungs | held-out rungs
+  KXNBAPTS | 18 | 18 | 17 | 17 | 443 | 391 | 402 | 95 | 262
+  KXNBAREB | 17 | 17 | 16 | 16 | 435 | 390 | 364 | 76 | 256
+  KXNBAAST | 18 | 18 | 17 | 17 | 315 | 270 | 249 | 51 | 161
+  KXNBA3PT | 12 | 12 | 12 | 12 | 225 | 200 | 190 | 39 | 134
