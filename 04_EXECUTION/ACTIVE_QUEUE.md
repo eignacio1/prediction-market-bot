@@ -87,187 +87,184 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 
 ---
 
-## ▶ NOW — WAVE 163 · SW-11 · five Sonnet blocks, 163.1-163.5 (operator 12-18 10:09 PT: "Send me 5 for the next wave")
+## ▶ NOW — WAVE 165 · SW-11 · five Sonnet blocks, 165.1-165.5 (operator 12-18 20:28 PT: "Send me 5 more")
 
-**Wave 162 close (12-18).**
-- **Merged:** 162.1 (engine-acceptance box keys, #812) and 162.4 (#810: engine-delta split OFF, final anchored PREREG, demo-book execution PREREG draft).
-- **Open:** 162.2 (#811). **Never pushed:** 162.3, the one pot-of-gold runner; it carries forward as 163.1.
-- **Window, since:**
-  - Hard Rule 17 (#813): terminals never wait on CI. prepush_check, then one push, then end; a hook blocks CI polling.
-  - Main fixed after the 161 merges (#814).
-  - DEMO_BOOK_PRICING on (#808). Night 1: 308 orders, 5 filled (1.6%, from ~0.3%), 370 skipped for an empty demo book.
+**Wave 164 close (12-19 ~05:10Z).**
+- **Built:**
+  - player-rung anchoring in the pricing core; replay equals 163.2 to 1e-8 (#820);
+  - the execution backfill, with frozen populations sealed (#821);
+  - long props pulls moved to the box, with the empty-batch defect fixed (#822);
+  - the NHL props test (#823).
+- **164.1 never opened a PR,** so the pot-of-gold runner (#817) is still blocked at 1,209 MB.
+- **Landing state:** #820 and #823 conflict; #821, #822 and #817 fail CI.
+- **Window:** fixed main twice (W161 integration #814; PM_BIG_LOCK switches unclassified after #816). Merged #811, #818 and #819.
 
-**What 162 measured (report only, games before the floor):**
-- **NBA props:** a generic shape set at the ladder's own anchor-rung price reprices the rest of the ladder within +0.010 log loss of the market
-  (5,204 rungs, 40 games).
-- **NFL yards props:** the generic normal misses by +0.088 [+0.061, +0.116]. That gap is room for a better shape.
-- **Parlays:** KXMVE combos are RFQ markets with no resting two-sided quote (0 of 60 sampled), and most never trade. A parlay's only price is an
-  RFQ answer, so the pot of gold is measured by asking for quotes, not by reading mids.
-- **Engine columns:** these run on the box tonight after 04Z (162.1's keys plus props_parlays_score_read), filed by the window.
+**What 164 measured (report only):**
+- **NHL props, 451 games:** the market is not beaten. A generic Poisson prices the ladders as well as the engine shape. NHL props route to the
+  generic shape; the engine adds nothing there.
+- **NFL (163.2):** engine shape at market level earns on receiving yards and receptions.
+- **So the engine earns per stat, not per sport.**
 
-**Shape (window).** Five gaps between built and running:
-- the pot of gold has no runner that prices against a real quote (163.1);
-- NFL props are where a shape can earn (163.2);
-- demo fills need a placement that meets the demo book (163.3);
-- the evening memory gate has blocked every install for a week (163.4);
-- NHL has no board inputs on the box (163.5).
+**Tonight's box runs (the window, 04Z):** built is not running.
+- Producer dry runs: NBA 0 games (the slate had tipped by 04Z). NFL: 2 games, both `no_ladder` (no archive spread / total rungs before as_of).
+- Engine acceptance NBA / NFL: exit 255, no output.
+- props_parlays_score_read: exit 124 (timed out at 25 min).
+- Memory at 01Z: 218 MB < 280. src/prediction_market_bot/run_pregame.py (214 MB, cron 25 1 * * *, NOT under the shared lock) overlapped
+  run_nhl_shadow_staked.py (160 MB). No install.
+- Demo book: night 2, 13 of 370 orders filled (3.5%, from 1.6%).
 
-**Pillars:** BREADTH B4 (163.1) · DEPTH D5(b) (163.2) · EXECUTION E1-E3 (163.3) · RUNNING R1 (163.4, 163.5) · DEPTH D6 (163.5).
+**Shape (window).** The gap is running, not building:
+- land what exists (165.1);
+- make every built box key produce output (165.3);
+- clear the 01Z memory collision so the producer and challenger can install (165.4);
+- fix the pot-of-gold runner's memory, never done (165.2);
+- turn three waves of per-stat results into routes: a frozen prop-shape table (165.5).
 
-**Pushback (window):**
-- **No NBA engine depth until tonight's box results.** On NBA ladders a generic shape is already within 0.010 of the market.
-- **No new pot-of-gold PREREG until 163.1 shows how often RFQs get answered.**
+**Pillars:** RUNNING R1 (165.1, 165.3, 165.4) · BREADTH B4 (165.2) · DEPTH D5(b) applied (165.5).
 
-**Surface:**
-- 163.1 adds one runner (paused); once installed, it retires three.
-- 163.4 can only shrink the surface.
-- Everything else: none.
+**Pushback (window):** no new engine depth and no new pulls. Three waves of results are sitting unrouted, and four box keys fail.
 
-**Dependencies:** none between blocks. All start from main. 163.4 and 163.5 make box reads, one per push, outside 16Z-04Z.
+**Surface:** none added. 165.4 can only shrink it.
 
-**Gate:** wave_preflight_check, one explained finding: props_parlays_score_read sits on #811 (162.2), which the window lands before tonight's run.
-**Rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W163.md`. Delivery is **Hard Rule 17**: `python3 scripts/prepush_check.py` CLEAN, push once,
-open the PR, write the handoff, END. Never wait on CI.
+**Dependencies:**
+- 165.5 works from #820's branch, read-only, until 165.1 lands it.
+- 165.2 owns #817.
+- 165.3's keys run after the window merges, outside 16Z-04Z.
 
-### W163.1 — ONE POT-OF-GOLD RUNNER, PRICED AGAINST REAL RFQ ANSWERS (162.3 carried, sharpened by 162.2)
+**Gate:** wave_preflight_check CLEAN (21 paths, 2 switches, 3 task names).
+**Rules:** `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES_W165.md`. **Hard Rule 17** (prepush_check CLEAN, one push, PR, handoff, END). Data pulls are capped at
+60 minutes per session; longer goes to a box key. Admissibility: games after Nov 6 are usable, and only the frozen tests' own populations are
+sealed until their looks (W113).
+
+### W165.1 — LAND WAVE 164 (four PRs: two conflicts, two CI failures) + #815 (163.3, green, needs main merged in)
 
 ```
-W163.1 - BREADTH B4 / RUNNING R1 / DEPTH D6 - MODEL: Sonnet - ~3 h
-PURPOSE: the pot of gold is priced by three bespoke runners: scripts/nba_combo_shadow.py (live, hourly, up to 327 MB at peak, the largest
-evening memory user), scripts/nfl_combo_shadow.py and scripts/nfl_multigame_combo_shadow.py (both paused).
-162.2 found that KXMVE combos have no resting quote; the only price a parlay has is an RFQ answer. scripts/combo_rfq_demo.py already asks demo
-for RFQ quotes (cron 17 18 * * *). Build ONE runner on the shared board (producer store, anchor, price_combo) that prices each candidate combo
-and records the RFQ answer beside it. That gives the pot of gold its first real price comparison.
+W165.1 - RUNNING R1 (PLUMBING share) - MODEL: Sonnet - ~2 h
+PURPOSE: four built results sit unmerged. Nothing runs on the box until they are on main.
+- #820 (164.2 player-rung anchoring) and #823 (164.4 NHL props) conflict with main.
+- #821 (164.5 execution backfill) and #822 (164.3 props collector) fail CI.
+Land all four.
 
-READ FIRST: COMMON_RULES_W163, the three runners + combo_rfq_demo.py and their RUNTIME_REGISTRY entries,
-12_EXPLORATORY/props_parlays/RESULT_W162_2.md §4 (PR #811 branch), board_draws/challenger.py (ledger v2, row_source),
-store.py, price.py (price_combo, weights), anchor.py, legs.parse_combo, 12_EXPLORATORY/pot_of_gold/MECHANICS.md + COMBO_PREREG.md,
-H-COMBO-POOLED-1 in HYPOTHESIS_DOCTRINE, quant/kalshi_fees.json.
-1. New scripts/run_pot_of_gold.py. For each candidate combo of the slate:
-   - read the draws from the store and anchor them on the game's main lines;
-   - price_combo with weights, with joint_version passed through, and the shape as a parameter (engine | standin) so tonight's
-     engine-vs-generic answer re-routes it without a rebuild;
-   - request one demo RFQ through combo_rfq_demo's existing path (reuse it; do not duplicate it);
-   - write a ledger v2 row with row_source "combo": anchored joint p (both shapes), the RFQ answer or "no answer", fee, and the pot-of-gold
-     entry rule from the router's arm config (no new constants). orders false, Kelly 0.
-2. Parity on fixtures with all three old runners. Every difference is explained (anchoring, one pricer, the correction); no silent drift.
-3. Memory: peak RSS on a fixture slate vs the old three. Register the runner paused with a proposed schedule.
-   Swap plan for the window: install, one-evening overlap (read from decision columns only, never settlement), retire the three.
-   combo_rfq_demo also writes box.json / tips.json: name what keeps writing them.
-4. If H-COMBO-POOLED-1's population changes under the new runner, write a DRAFT amendment; never edit the frozen file.
-5. Handoff: parity table, memory before / after, the swap line, the RFQ answer rate on fixtures.
-STRETCH: cross-sport multigame (NBA x NHL same night), if any combo mixes sports.
+READ FIRST: COMMON_RULES_W165, each PR's diff and handoff, its CI log (gh api .../actions/jobs/<id>/logs), scripts/prepush_check.py.
+1. For each PR: merge main INTO the branch (never force-push), resolve, read the CI failure, fix its cause, prepush_check CLEAN, ONE push.
+   Post "ready" on the PR; the window merges. Do not wait on CI.
+2. Order: #815 (163.3: green CI, only a doc conflict: merge main in, one push), #823, #820, #822, #821. #821 and #822 both add box keys in scripts/box_tasks.py: keep both sets.
+3. Never "fix" a failing test by skipping it. The skip ceiling is 21 on main; a new data-dependent skip needs a named reason in tests.yml.
+4. Handoff: per PR, the cause of the failure and the fix; the box keys the window should run (backfill calibrate / net, props_collect_nfl_2025
+   first chunk).
+STRETCH: run the four PRs' own tests against the merged main locally, and list any cross-PR break (two PRs changing one contract), as 161 had.
 END OF BLOCK
 ```
 
-### W163.2 — NFL PROPS: THE ONE PLACE A SHAPE HAS ROOM (+0.088 log loss to close)
+### W165.2 — THE POT-OF-GOLD RUNNER FITS THE BOX (164.1, never done; #817 at 1,209 MB)
 
 ```
-W163.2 - DEPTH D5(b) - MODEL: Sonnet - ~3 h
-PURPOSE: on NFL receiving and rushing yards, a generic normal set at the market's anchor rung misses the rest of the ladder by
-+0.088 [+0.061, +0.116] log loss (162.2, 16 games). That is the measured room. Close it with (a) a better generic family (skewed,
-zero-inflated: catches can be 0, yards are right-skewed) and (b) 160.5's NFL player layer on board_v3, anchored to the game.
-Same admissible, paired, clustered scoring as 162.2. Report only.
+W165.2 - BREADTH B4 / RUNNING R1 - MODEL: Sonnet - ~3 h
+PURPOSE: W164.1 never ran. #817 (one pot-of-gold runner replacing three combo shadows) still fails CI's memory test: 1,209 MB measured against a
+700 cap, on a 1 GB box. Its handoff says 105 MB on a fixture, so the two measure different things. Also unknown: how often demo answers an RFQ,
+which is the parlay's only price. This block is 164.1's text, unchanged in purpose.
 
-READ FIRST: COMMON_RULES_W163, RESULT_W162_2.md + 12_EXPLORATORY/props_parlays/ppl.py and run.py (PR #811 branch: read them, do not edit them; copy
-what you need into your own folder), nfl_engine/player_layer.py, nfl_engine/draws_adapter.nfl_game_draws, board_draws/anchor.py,
-quant/props_candles.py (public candles, $0).
-1. Coverage on ALL pre-floor NFL games (not a 40-game sample): KXNFLRECYDS / RUSHYDS / PASSYDS / receptions ladders with >= 2 two-sided
-   rungs at kickoff - 1 h. Count before scoring. The NFL intervals in 162.2 rested on 14-16 clusters; get more.
-2. Generic families: a zero-inflated / skewed family per stat (e.g. a hurdle model with a gamma or lognormal body), with the level set at the
-   anchor rung exactly as 162.2 did. Choose the family on the 2025 regular season before week 10; score on the held-out weeks.
-3. Engine: nfl_game_draws + the player layer (joint_version base, and w161_4_nfl_a if it is wired), anchored on the game's main lines, scored on the
-   same rungs. NFL engine inputs before the floor are local (board_v3 is cloud-fit); if one is box-only, say which.
-4. RESULT_W163_2.md in 12_EXPLORATORY/nfl_props_shape/: mid vs normal vs the better family vs engine, paired, game-clustered 90% intervals,
-   per stat. End with one paragraph in routing words: which stats each shape earns, and the next n.
-5. Handoff.
-STRETCH: the same for NFL anytime-TD (binary per player) if quotes exist: engine vs a base-rate generic.
+READ FIRST: COMMON_RULES_W165, PR #817 (branch session/20261218T181928Z-w163-1-pot-of-gold-runner) + its handoff,
+tests/test_w163_1_pot_of_gold.py (test_memory_new_runner_vs_old_nba_runner_import_and_slate), scripts/run_pot_of_gold.py, scripts/combo_rfq_demo.py
+and its RUNTIME_REGISTRY entry (cron 17 18 * * *), scripts/running_inventory.py (PM_POT_OF_GOLD is unclassified: the other CI failure).
+1. Merge main into #817. Reproduce the 1,209 MB with the CI test's exact inputs, and find what allocates it (tracemalloc / per-import RSS).
+   Fix the cause (lazy imports, streaming, freeing draws per game), never the cap.
+2. Classify PM_POT_OF_GOLD in running_inventory.py.
+3. Two new box keys: `pot_of_gold_rfq_answers_read` (from exp_output/COMBO_RFQ_DEMO: per night, RFQs sent / answered / latency / answered price vs
+   ours; no settlement column) and `pot_of_gold_dry` (--dry-run on the next slate under systemd-run MemoryMax=300M, peak RSS on the run line).
+4. prepush_check CLEAN, one push. Handoff: the memory cause, before / after, the swap line, the TO RUN keys.
+STRETCH: if RFQ answers are rare, count the other price sources a combo has (last trade, the legs' product), per combo family.
 END OF BLOCK
 ```
 
-### W163.3 — DEMO FILLS: A PLACEMENT THAT MEETS THE DEMO BOOK (E1 is measurable only if orders fill)
+### W165.3 — EVERY BUILT BOX KEY PRODUCES OUTPUT (producer timing, NFL no_ladder, exit 255, exit 124)
 
 ```
-W163.3 - EXECUTION E1-E3 - MODEL: Sonnet - ~3 h
-PURPOSE: since DEMO_BOOK_PRICING went on, night 1 had 308 orders and 5 filled (1.6%). 370 more were skipped for an empty demo book, and
-3 of the 5 fills were takers. Resting at the demo touch rarely fills because demo has few counterparties, so E1-E3 cannot be measured from
-resting orders. Build the placement branch that crosses the demo book when its size sits within the arm's own edge, and rests otherwise.
-OFF, golden-tested, with the measured numbers that justify each threshold.
+W165.3 - RUNNING R1 / DEPTH D6 - MODEL: Sonnet - ~3 h
+PURPOSE: the window's 04Z run on 12-19 showed four built paths that produce nothing:
+(a) board_draws_nba_dry built 0 games: at 04Z the night's NBA slate has tipped, and the dry-run keys take no date, so they can never see a slate
+    outside the 16Z-04Z window;
+(b) board_draws_nfl_dry skipped both games with "no_ladder: no PRICE_ARCHIVE spread/total rungs at or before as_of" (26DEC19SEAPHI, 26DEC19CHIBUF),
+    plus no_tip 2;
+(c) board_anchor_accept_nba / _nfl exited 255 with no output at all;
+(d) props_parlays_score_read exited 124 (timed out at 25 min).
+Results: 04_EXECUTION/BOX_TASKS/results/20261219T040712Z_board_draws_nba_dry.md, ..._040816Z_board_draws_nfl_dry.md, ..._041027Z_board_anchor_accept_nba.md,
+..._041525Z_props_parlays_score_read.md. Fix each at its cause, so the next 04Z run returns numbers.
 
-READ FIRST: COMMON_RULES_W163, 12_EXPLORATORY/demo_pricing/DECISION_DEMO_PRICING.md + PREREG_DRAFT_DEMO_BOOK_EXEC_1.md (162.4),
-c5_execution/demo_fill_policy.py (decide, the demo-book path), c5_execution/arm_orders.py, config/placement_policy.json,
-scripts/demo_book_funnel_read.py, edge_location/exec_fills/LOOK_3.md, the earned-leaf taker path (PM_EARNED_LEAF_TAKER in deploy/demo_fill.env).
-1. Read the funnel and order logs since the flip (one read-only box key, counts and book states only, no outcomes):
-   - demo touch spread and size at submit;
-   - how far our price sat from the demo touch;
-   - taker vs resting fill rates.
-2. Placement branch (new switch, absent = OFF): taker at the demo ask / bid when (arm edge - half-spread - fee) > 0 at submit, else rest at
-   the touch, and never cross a one-sided book. The switch absent means the order stream is byte-identical to today (golden test).
-3. Fill-rate projection per arm family under the branch, from step 1's book states (labelled derived), with E1 per week vs the PREREG
-   draft's n. If the projection still cannot reach n this season, say so plainly; it routes execution measurement elsewhere.
-4. The PREREG draft: add the placement as its own population label (taker / resting), as a DRAFT edit for Earl. The 162.4 draft is not
-   frozen, so editing it is allowed; mark the change.
-5. Handoff: the numbers, the switch name, and the exact flip line for Earl (demo only, Kelly 0).
-STRETCH: the same branch for the props arm orders (props_arm_orders.py), if they share decide().
+READ FIRST: COMMON_RULES_W165, those four results, scripts/box_tasks.py (the four keys), scripts/board_draws_produce.py + board_draws/producers.py
+(slate selection, the NFL ladder lookup), scripts/archive_market_prices.py (which NFL series and strikes it archives), 12_EXPLORATORY/board_anchor/run_accept.py
++ acceptance.py, 12_EXPLORATORY/props_parlays/run.py.
+1. (a) A next-slate mode for the dry-run keys (`--next-slate`: the next calendar slate's games, as_of = now), so they run outside 16Z-04Z.
+   The live producer's own schedule stays pre-slate, under the shared lock.
+2. (b) Find why the archive has no NFL spread / total rungs for Saturday 12-19 games before as_of (series not archived, ticker format, a day-boundary bug)
+   and fix it at the cause. Name it as a GG if it is the archiver.
+3. (c) Reproduce run_accept locally with the box's arguments. Exit 255 with no stderr usually means a crash before logging or a systemd-run refusal;
+   make the failure print. Fix it.
+4. (d) Make props_parlays_score resumable in chunks under 20 minutes (checkpoint per game), so the key finishes across nights.
+5. prepush_check CLEAN, one push. Handoff: per path, cause + fix, and the four keys the window reruns after merge.
+STRETCH: a `box_keys_smoke` key that runs each read-only key with --limit 1 and reports exit code + bytes, so a dead key shows up in one request.
 END OF BLOCK
 ```
 
-### W163.4 — THE EVENING MEMORY GATE: CUT THE PEAKS SO THE INSTALLS CAN HAPPEN
+### W165.4 — THE 01Z MEMORY COLLISION: CLEAR IT SO THE PRODUCER AND CHALLENGER CAN INSTALL
 
 ```
-W163.4 - RUNNING R1 - MODEL: Sonnet - ~3 h
-PURPOSE: every install this week (board-draws producer, challenger, earned-leaf follow-ups) waited on the evening gate, >= 280 MB free every hour
-00Z-07Z on a 1 GB box. It failed nightly: 231 MB at 12-17 00Z, 256 MB at 01Z. Known peaks:
-- nba_combo_shadow, up to 327 MB;
-- a pytest process on the box at 01Z two nights running, owned by nothing in RUNTIME_REGISTRY;
-- NHL staked runs overlapping (12-07).
-Find every evening peak, give each one an owner, and cut the peaks so the gate goes green without losing a logging arm.
+W165.4 - RUNNING R1 - MODEL: Sonnet - ~2 h
+PURPOSE: 163.4 put eight big jobs under one shared lock, but the gate still failed on 12-19: 218 MB at 01Z. src/prediction_market_bot/run_pregame.py
+(214 MB, cron 25 1 * * *, logs/pregame_late_cron.log) is NOT under the lock and overlapped scripts/run_nhl_shadow_staked.py (160 MB). Until every
+evening hour holds >= 280 MB, the board producer and challenger cannot install: every engine price on the board waits on this.
 
-READ FIRST: COMMON_RULES_W163, scripts/mem_sample_read.py (and its last result under 04_EXECUTION/BOX_TASKS/results/),
-02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml, deploy/cron.conf, scripts/box_tasks.py, the W148.2 memory-peak work (tests/test_w148_2_memory_peaks.py).
-1. Attribution (one read-only box key, outside 16Z-04Z): per evening hour, the top processes by RSS with their command lines, for the last 7
-   evenings if the sampler kept them (else from now on). Name the pytest owner. Who runs pytest on the box at 01Z, and why?
-2. Fixes, each with its own measured saving:
-   - stagger cron starts that collide;
-   - flock every runner that can overlap itself;
-   - cap the cache that makes nba_combo_shadow peak (or document that 163.1 retires it);
-   - stop the unowned pytest, or register it.
-   No logging arm is turned off to buy memory.
-3. Projection: the 00Z-07Z minimum after the fixes, per hour, vs 280 MB, and the producer + challenger's measured peaks added on top.
-   That projection is the answer to "can we install tonight".
-4. Every change goes through RUNTIME_REGISTRY in the same PR (CI enforces it). The window deploys and reads back one evening.
-5. Handoff: before / after per hour, the install-tonight answer.
-STRETCH: a mem_sample_read summary line in the session scan (the window sees the gate without filing a request).
+READ FIRST: COMMON_RULES_W165, src/prediction_market_bot/big_lock.py, 163.4's handoff (W163_4), RUNTIME_REGISTRY.toml entries for run_pregame.py and
+run_nhl_shadow_staked.py, deploy/cron.conf, 04_EXECUTION/BOX_TASKS/results/20261219T041441Z_mem_sample_read.md (the hourly table).
+1. What run_pregame.py at 01:25Z is, which sport it serves and whether that sport is in season. If it serves MLB (idle until spring), pause it
+   for the off-season with a dated reason (RUNTIME_REGISTRY, the same PR).
+   If it serves a live arm, put it under big_lock.
+2. Every other job over 100 MB starting 00Z-07Z: under the lock or justified in one line.
+3. Projection per evening hour after the change, plus the producer and challenger's measured peaks (162.1 / 163.5: ~155 MB NHL, ~61 MB idle).
+   The answer to "install tonight: yes / no".
+4. prepush_check CLEAN, one push. The window deploys and reads back one evening (mem_sample_read).
+STRETCH: the gate status as one line in the session scan.
 END OF BLOCK
 ```
 
-### W163.5 — NHL BOARD INPUTS ON THE BOX (GG-2090): A FROZEN FIT AND AN UPCOMING-GAME ROW
+### W165.5 — THE PROP-SHAPE ROUTE TABLE: THREE WAVES OF RESULTS BECOME HOW EACH LADDER IS PRICED
 
 ```
-W163.5 - RUNNING R1 / DEPTH D6 / BREADTH B4 - MODEL: Sonnet - ~3 h
-PURPOSE: NHL is in season, but its board producer refuses every game with "nhl_inputs_not_on_box" (GG-2090). The engine's fit
-(coef, k, p_home_ot, tie_odds) exists only in exploratory runs, and there is no feature row for an upcoming game. So no NHL engine price, NHL
-families on the board, NHL anchored row or NHL pot-of-gold combo can ever log. Close GG-2090 exactly as its Fix line says.
+W165.5 - DEPTH D5(b) applied - MODEL: Sonnet - ~3 h
+PURPOSE: the doctrine says a test result is a route, never a stop. Three waves measured per stat which shape prices a prop ladder best at
+market level:
+- NFL receiving yards / receptions: engine shape (163.2);
+- NFL rushing yards: a zero-inflated lognormal, the generic hurdle (163.2);
+- NFL passing yards: anything, all within noise;
+- NHL goals / points / shots: generic Poisson (164.4, 451 games);
+- NBA: generic at market level within 0.010 (162.2).
+Nothing uses those findings yet. Build the frozen route table and the selector, so every prop row the challenger logs is priced by the measured
+shape for its (sport, stat), with the evidence id on the row.
 
-READ FIRST: COMMON_RULES_W163, GG-2090 (GOVERNANCE_GAP_LOG), board_draws/producers.produce_nhl + box_sources.NhlBoxSource,
-nhl_engine/board_draws_v1.py (emit_game_draws), nhl_engine/inputs.game_features, the NHL event store on the box, Hard Rule 4 (frozen models).
-1. Fit once, off the box, on seasons before 2026-27 (admissible). Commit a hashed frozen artifact with its xG coefficients and the fit's data
-   window; a test pins the hash.
-2. The upcoming-game row: on the box, append a placeholder team-game row at the tip and run inputs.game_features, point in time (no input
-   stamped after as_of). Goalie inputs come from the Muse vendor snapshot already on the box; say which snapshot date each game used.
-3. NhlBoxSource serves both. board_draws_nhl_dry then writes > 0 games with skipped free of nhl_inputs_not_on_box. Run it as the existing key
-   after the window merges; one request per push, outside 16Z-04Z.
-4. Measure peak RSS and seconds per slate for the NHL producer (it joins 163.4's memory projection).
-5. Close GG-2090 with that evidence. Handoff.
-STRETCH: NHL period / team-total families through the challenger's board mode on the scratch store.
+READ FIRST: COMMON_RULES_W165, RESULT_W162_2.md, RESULT_W163_2.md, 164.4's RESULT (PR #823), 164.2's anchor(..., player_rungs=True)
+(PR #820: work from that branch read-only until 165.1 lands it), board_draws/challenger.py (prop rows), 12_EXPLORATORY/nfl_props_shape/shape.py
+(the hurdle families), HYPOTHESIS_DOCTRINE (where each result is registered).
+1. New board_draws/prop_shapes.py, a frozen table (sport, stat) -> {shape: engine_rung | hurdle_lognormal | hurdle_gamma | poisson | nb | normal,
+   params, evidence: RESULT id + n games + log-loss vs mid}.
+   - Unmeasured (sport, stat) pairs default to the generic at market level, flagged "unmeasured".
+   - Changing a row needs a new evidence id.
+2. A selector price_prop_ladder(g_or_none, sport, stat, rungs, quotes):
+   - engine_rung uses anchor(..., player_rungs=True);
+   - the generic families take the level from the main rung, as 163.2 did;
+   - a test reproduces 163.2's RECYDS engine_rung column and its RSHYDS hurdle column from the cached data.
+3. Challenger: prop rows get shape + evidence id columns (ledger v2 additions, None when OFF). Default OFF.
+4. HYPOTHESIS_DOCTRINE: one line per routed (sport, stat), "routed to <shape> (evidence)", in routing words.
+5. prepush_check CLEAN, one push. Handoff: the table, which rows are measured vs unmeasured, and the next measurement each unmeasured row needs.
+STRETCH: the same table for parlays. Same-game player x team correlations measured so far (161.4 NBA, 164.4 NHL stretch, if run) -> which
+correlation version prices each combo family.
 END OF BLOCK
 ```
 
 ## Needs your decision
-> **SW-11 12-18 (Wave 163):** two drafts await your approval, both from 162.4: the FINAL anchored PREREG
-> (`12_EXPLORATORY/anchored_delta/PREREG_FINAL_H-ANCHOR-CMP-1.md`) and the demo-book execution PREREG draft. 163.3 may still amend the latter's
-> placement labels.
-> **RULED 12-16 20:57 PT ("Yes do it"): DEMO_BOOK_PRICING ON** (#808). Still open: ARCHIVE_READ_TOKEN (below).
+> **SW-11 12-18 (Wave 164) — EXECUTION: RULED 14:59 PT ("Proceed").** Backfill execution against history (164.5). Taker fills are backfilled almost
+> exactly; resting fills come out as a range. Demo's real fills calibrate the backfill. Pooling (option 1) comes with 164.5's PREREG draft for your approval.
+> **Still waiting on you:** the FINAL anchored PREREG (`12_EXPLORATORY/anchored_delta/PREREG_FINAL_H-ANCHOR-CMP-1.md`); flipping DEMO_BOOK_CROSSING=edge
+> (163.3, demo only, built OFF), which matters only once you pick option (1) or (2); ARCHIVE_READ_TOKEN.
 
 > **SW-11 12-15 19:30 PT: one action only you can take.** Create a fine-grained GitHub token, read-only, for repository eignacio1/sports-intel-archive
 > (Contents: Read), and save it as Actions secret ARCHIVE_READ_TOKEN in eignacio1/prediction-market-bot. Without it the bot's copy of Muse's files

@@ -49,8 +49,64 @@ def summarize(rows: list[dict], floor: float = 250.0) -> dict:
             "hour_rows": hour_row, "green": lo["avail"] >= floor}
 
 
+GATE_HOURS = range(0, 8)   # 00Z-07Z, the evening install gate (W163.4)
+GATE_FLOOR = 280.0
+
+
+def evening_attribution(rows: list[dict], nights: int = 7, floor: float = GATE_FLOOR, hours=GATE_HOURS) -> dict:
+    """W163.4: per gate hour (00Z-07Z) of each of the last ``nights`` UTC dates in ``rows``: the hour's minimum MemAvailable and the top-2
+    processes at that minute. Also per-hour minimum across the nights (the number the install gate needs) and how often each process
+    name is top-1/top-2 at an hour that fell under ``floor`` (who to fix first). The sampler keeps names and RSS, not command lines."""
+    dates = sorted({r["ts"].date() for r in rows})[-nights:]
+    cell: dict = {}
+    for r in rows:
+        if r["ts"].date() in dates and r["ts"].hour in hours:
+            k = (r["ts"].date(), r["ts"].hour)
+            if k not in cell or r["avail"] < cell[k]["avail"]:
+                cell[k] = r
+    per_hour = {h: min((c["avail"] for (d, hh), c in cell.items() if hh == h), default=None) for h in hours}
+    blame: dict = defaultdict(lambda: [0, 0.0])
+    for c in cell.values():
+        if c["avail"] < floor:
+            for nm, mb in ((c["top"], c["top_mb"]), (c.get("top2"), c.get("top2_mb"))):
+                if nm:
+                    blame[nm][0] += 1
+                    blame[nm][1] = max(blame[nm][1], mb)
+    return {"dates": dates, "cell": cell, "per_hour_min": per_hour, "blame": dict(blame),
+            "under": sum(1 for c in cell.values() if c["avail"] < floor), "hours_seen": len(cell)}
+
+
+def print_evenings(rows: list[dict], nights: int, floor: float) -> None:
+    e = evening_attribution(rows, nights, floor)
+    print("EVENING ATTRIBUTION 00Z-07Z, last %d nights (%s -> %s), gate floor %.0f MB" % (
+        len(e["dates"]), e["dates"][0] if e["dates"] else "-", e["dates"][-1] if e["dates"] else "-", floor))
+    for (d, h), c in sorted(e["cell"].items()):
+        print("  %s %02dZ: %4.0f MB at %s  %s %.0f MB%s%s" % (d, h, c["avail"], c["ts"].strftime("%H:%M"), c["top"], c["top_mb"],
+              ("  + %s %.0f MB" % (c["top2"], c["top2_mb"])) if c.get("top2") else "", "  <floor" if c["avail"] < floor else ""))
+    print("per-hour minimum over the window: " + " ".join("%02dZ:%s" % (h, "-" if v is None else "%.0f" % v) for h, v in e["per_hour_min"].items()))
+    print("hours under floor: %d of %d" % (e["under"], e["hours_seen"]))
+    print("who is in the room when an hour is under the floor (process: hours, peak MB):")
+    for nm, (n, mb) in sorted(e["blame"].items(), key=lambda kv: -kv[1][0]):
+        print("  %-42s %2d  %.0f MB" % (nm, n, mb))
+
+
+def summary_line(rows: list[dict], floor: float = GATE_FLOOR, nights: int = 7) -> str:
+    """One line for the session scan: the install gate at a glance."""
+    if not rows:
+        return "MEM GATE: NO SAMPLES (unmeasured, not green)"
+    e = evening_attribution(rows, nights, floor)
+    vals = [v for v in e["per_hour_min"].values() if v is not None]
+    worst = min(vals) if vals else None
+    last = max(r["ts"] for r in rows)
+    return "MEM GATE %s: 00Z-07Z worst hour %s MB vs %.0f, %d of %d hours under floor over %d nights (samples to %s)" % (
+        "GREEN" if worst is not None and worst >= floor and e["under"] == 0 else "RED", "-" if worst is None else "%.0f" % worst, floor,
+        e["under"], e["hours_seen"], len(e["dates"]), last.strftime("%m-%d %H:%MZ"))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--evenings", type=int, metavar="N", help="W163.4: per-hour 00Z-07Z attribution for the last N nights, then exit")
+    ap.add_argument("--summary", action="store_true", help="W163.4: one MEM GATE line, then exit")
     ap.add_argument("--since")
     ap.add_argument("--until")
     ap.add_argument("--floor", type=float, default=250.0)
@@ -61,6 +117,12 @@ def main(argv=None) -> int:
         rows = [r for r in rows if r["ts"] >= f(a.since)]
     if a.until:
         rows = [r for r in rows if r["ts"] <= f(a.until)]
+    if a.summary:
+        print(summary_line(rows, a.floor if a.floor != 250.0 else GATE_FLOOR))
+        return 0
+    if a.evenings:
+        print_evenings(rows, a.evenings, a.floor if a.floor != 250.0 else GATE_FLOOR)
+        return 0
     s = summarize(rows, a.floor)
     if not s["n"]:
         print("NO SAMPLES in window (log %s): memory is NOT GREEN, it is unmeasured" % ("missing" if not LOG.exists() else "has none in range"))

@@ -10,6 +10,10 @@ this script makes no ESPN call itself).
 """
 from __future__ import annotations
 
+if __name__ == "__main__":   # W163.4: one big job at a time on the 1 GB box; taken before the heavy imports below, so a waiter stays small
+    from prediction_market_bot.big_lock import acquire as _big_lock
+    _big_lock("nba_player_points_shadow")
+
 import argparse
 import subprocess
 import sys

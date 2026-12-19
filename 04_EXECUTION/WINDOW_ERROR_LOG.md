@@ -624,3 +624,18 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fix:** applied before send.
 - **Rule (tightened):** for every block step that names a data source, a runner or a time window, the window writes down where that thing is and
   whether it exists today, BEFORE the audit.
+
+## W112 - 2026-12-18 21:30Z (SW-11) - 163.2 sized at ~3 h, actually ~5 h: the window asked for "ALL pre-floor NFL games" without costing the data pull
+- **What:** the block said "Coverage on ALL pre-floor NFL games (not a 40-game sample)". 2025 markets sit behind Kalshi's historical endpoint, which
+  takes one candle call per ticker: ~1.2 games/min, so 288 games is ~4 h of collection before any scoring.
+- **Why:** I wrote "more clusters" as a goal and never estimated what it costs to pull.
+- **Rule:** any block step that pulls external data states a cap (games or minutes). The window costs it before writing: calls x rate.
+  Default cap: 60 minutes of collection, then score what exists.
+
+## W113 - 2026-12-18 23:05Z (SW-11) - the "no games after Nov 6" floor was the window's over-generalization, and it starved routing for three waves
+- **What:** COMMON_RULES_W161 §3 barred every measure from reading any outcome after 2026-11-06T01:03Z. No-peeking only protects the frozen tests'
+  own populations: H-POOLED-1's MODEL_FADE spreads, H-EXEC-4's fills, router-v2 / LEAF-MAP-FWD. Applying it to all games left every other arm
+  without post-Nov 6 evidence, and 164.5 inherited it. Operator 15:01 PT: "That's fucking stupid we need a route for games after Nov 6".
+- **Why:** I turned a test-scoped rule into a global one without reading what each frozen test's population actually is.
+- **Fix:** W161 §3 and W164 rules corrected. 164.5 backfills every game and seals only the frozen populations until their looks.
+- **Rule:** an admissibility limit names the exact test populations it protects (arm x family / leaf, start date), never a blanket date.

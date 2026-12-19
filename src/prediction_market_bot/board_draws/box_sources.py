@@ -11,9 +11,9 @@ NBA   v4 means from the frozen v3 + v4 artifacts and the team-game store (``live
       rotation + player means from the props C2 forecaster over ``box.json`` / ``tips.json``.
 NFL   weather + matchup book + library from ``v3_providers()`` and ``NFLV3Challenger``; the main spread and total are read from the PRICE_ARCHIVE
       at ``as_of`` (the latest row of each ladder rung at or before it, not older than ``MAX_QUOTE_AGE_S``), never from a later book.
-NHL   ``NhlBoxSource.nhl`` raises ``nhl_inputs_not_on_box``: the engine's fitted model and a future-game feature row are not built on the box yet
-      (the compiled event store holds finished games only, and fitting needs the shots table, which does not fit the box's evening memory).
-      The draws path is built and tested on fixtures; the input build is registered as the gap, not faked.
+NHL   W163.5 (GG-2090): the frozen fit (models/nhl_engine_board_v1.json, fit once on seasons before 2026-27, sha-checked) + the upcoming-game
+      feature row built on the box from the two kept store seasons (``nhl_engine.frozen.UpcomingRows``: a zero placeholder team-game row at the
+      tip through ``inputs.game_features``) + the Muse goalie snapshot rows at or before ``as_of``.
 """
 from __future__ import annotations
 
@@ -198,10 +198,71 @@ class NflBoxSource:
 
 
 class NhlBoxSource:
-    blocked = "nhl_inputs_not_on_box"           # the run summary counts every slate game under this reason (produce.slate reads it)
+    """W163.5 (GG-2090). ``store_root`` = the NHL event store (exp_output/NHL_EVENTS, the two seasons the box keeps), ``muse_dir`` = the Muse goalie
+    snapshots (NHL_MUSE_DIR / the vendored live directory), ``artifact`` = the frozen fit (models/nhl_engine_board_v1.json, sha-checked on load).
+
+    The game's team codes are Kalshi's (LA NJ SJ TB); the store and Muse use LAK NJD SJS TBL (``frozen.KALSHI_TO_STORE``). A game missing from the
+    store's schedule, a team with no finished game, or a store with no schedule file is a counted skip, never a default."""
+
+    def __init__(self, store_root: str = "", muse_dir: str = "", artifact: str = "") -> None:
+        self.store_root = store_root or str(ROOT / "exp_output" / "NHL_EVENTS")
+        self.muse_dir, self.artifact = muse_dir, artifact
+        self._frozen = self._rows = None
+
+    def _load(self):
+        if self._rows is None:
+            from prediction_market_bot.nhl_engine import frozen as F
+            try:
+                self._frozen = F.load_frozen(self.artifact or None)
+                self._rows = F.UpcomingRows(self.store_root, self._frozen)
+            except FileNotFoundError as e:
+                raise ProducerSkip("nhl_store_missing", str(e)[:160]) from e
+        return self._frozen, self._rows
+
+    def _sched(self, game: Game):
+        _f, rows = self._load()
+        return rows.lookup(suffix_date(game.event), self._code(game.home), self._code(game.away))
+
+    @staticmethod
+    def _code(k: str) -> str:
+        from prediction_market_bot.nhl_engine.frozen import store_code
+        return store_code(k)
+
+    def tip_for(self, game: Game) -> Optional[datetime]:
+        try:
+            m = self._sched(game)
+        except ProducerSkip:
+            return None
+        return utc(m["start_time_utc"]) if m is not None else None
+
+    def _muse_rows(self, date: str) -> list:
+        import glob
+        d = self.muse_dir
+        if not d:
+            from prediction_market_bot.decision_trees.filters.nhl_depth import muse_dir
+            d = muse_dir() or ""
+        if not d or not Path(d).is_dir():
+            return []
+        out = []
+        for f in sorted(glob.glob(str(Path(d) / f"goalies-{date}.jsonl"))):
+            with open(f) as fh:
+                out += [json.loads(x) for x in fh if x.strip()]
+        return out
 
     def nhl(self, game: Game, as_of: datetime):
-        raise ProducerSkip("nhl_inputs_not_on_box", "needs the engine's fitted model + a future-game feature row (see box_sources docstring)")
+        frozen, rows = self._load()
+        m = self._sched(game)
+        if m is None:
+            raise ProducerSkip("game_not_in_schedule", f"{game.event} not in the store's schedule for seasons {rows.seasons}")
+        try:
+            row, feat_as_of = rows.row_for(m, as_of, game.tip_utc)
+        except LookupError as e:
+            raise ProducerSkip(str(e).split(":")[0], str(e)) from e
+        date = suffix_date(game.event)
+        home, away = self._code(game.home), self._code(game.away)
+        return {"fit": frozen.fit, "row": row, "features_as_of": feat_as_of, "snapshot_rows": self._muse_rows(date),
+                "snapshot_key": f"{home}-{away}-{date}", "gsax_by_goalie": rows.goalie_gsax(as_of), "period_shares": frozen.period_shares,
+                "period_shares_source": f"frozen_fit:{frozen.fit_id}", "fit_id": frozen.fit_id, "player_layer": None}
 
 
 def build_source(sport: str, *, raw: str = "", props_raw: str = "", archive_dir: str = "", tips: Optional[dict] = None):

@@ -47,6 +47,9 @@ price_leg(g, leg, w=None); price_joint(g, legs, w=None); price_combo(draws, comb
 | 161.5 | `board_draws/legs.py`, `c5_execution/market_type_registry.py`, `12_EXPLORATORY/anchored_delta/`, new PREREG drafts, HYPOTHESIS_DOCTRINE lines for them |
 
 ## 3. Data admissibility (no peeking)
+**CORRECTED 2026-12-18 15:01 PT (operator; window error W113).** The floor below was over-broad. Games after 2026-11-06 are usable for every measure,
+EXCEPT outcome-based measures on a frozen test's own population (its arm x family / leaf, from its start date, per HYPOTHESIS_DOCTRINE). Those are
+computed blind and sealed (exp_output/sealed/ on the box, sha256 in the handoff) and opened by the window at the test's look. The original text follows.
 - Backtests and calibration use games that **tipped before 2026-11-06T01:03Z** (the GG-2075 floor). No measure in this wave reads an outcome of a later
   game. The frozen tests (H-POOLED-1, H-EXEC-4, LEAF-MAP-FWD, every PREREG'd cell) are never scored, read or touched.
 - Every input is point in time and stamped in `inputs_stamp` / `quotes_stamp`. A quote counts only if `ts <= decision_ts`. Historical Kalshi candles are
