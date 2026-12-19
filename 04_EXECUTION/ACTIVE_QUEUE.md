@@ -260,52 +260,9 @@ correlation version prices each combo family.
 END OF BLOCK
 ```
 
-### NEXT UP — 165.6 and 165.7 (forward work, added 12-18 20:55 PT): paste each into the FIRST terminal that finishes (165.1 and 165.4 are ~2 h)
-
-### W165.6 — NBA PROPS: DOES THE ENGINE SHAPE EARN ANYWHERE? (the answer the box timed out on, run locally)
-
-```
-W165.6 - DEPTH D5(b) - MODEL: Sonnet - ~3 h (collection capped at 60 minutes)
-PURPOSE: the engine earns per stat. NFL receiving yards / receptions earn (163.2); NHL props earn nothing (164.4, 451 games). NBA is unanswered:
-162.2 ran only the generic column (within +0.010 of the market on 40 games), and the box's engine column timed out (props_parlays_score_read,
-exit 124). The NBA engine runs locally: #799 ran 428 games with v4_pam. Run 163.2's exact test on NBA props here, not on the box. That decides
-which NBA stats the engine shape prices and which a generic one does.
-
-READ FIRST: COMMON_RULES_W165, RESULT_W162_2.md + RESULT_W163_2.md (the method: mid / generic / engine / engine_rung, paired, game-clustered),
-12_EXPLORATORY/nfl_props_shape/ (copy collect.py with its historical fallback, score.py, shape.py into 12_EXPLORATORY/nba_props_shape/),
-nba_engine/board_draws_nba.BoardDrawsCache (v4_pam) + the w161_4_nba_a correction, board_draws/anchor.py (player_rungs=True if #820 has landed; else
-163.2's tilt), Kalshi KXNBAPTS / REB / AST / 3PT.
-1. Collect newest first, HARD CAP 60 minutes. Games after Nov 6 are allowed (props are in no frozen test). Count before scoring.
-2. Columns: mid; generic at main-rung level (NB / Poisson for counts, a skewed family for points); engine (v4_pam, anchored on game lines);
-   engine_rung (engine tilted to the player's main rung); engine_rung + w161_4_nba_a.
-   Selection on the earlier half of the dates, scoring on the later half.
-3. RESULT_W165_6.md: per stat, which shape earns, in routing words, with n and intervals. These rows feed 165.5's route table.
-4. prepush_check CLEAN, one push, handoff.
-STRETCH: NBA same-player points x threes and points x rebounds, realised vs engine_rung draws (the pot-of-gold correlations), on the same games.
-END OF BLOCK
-```
-
-### W165.7 — NFL SAME-GAME PARLAYS: PRICE THE CORRELATIONS WHERE THE ENGINE EARNS (pot of gold)
-
-```
-W165.7 - BREADTH B4 / DEPTH D5(b) - MODEL: Sonnet - ~3 h (collection capped at 60 minutes)
-PURPOSE: the pot of gold is same-game parlays priced off the retail flow. NFL is where the engine's shape earns (receiving yards, receptions,
-163.2). A parlay of those legs is priced by their joint distribution, and that has never been measured against what happened. Measure the realised
-same-game correlations behind the common NFL parlay legs, compare them with the engine draws at market level, and fix the joint if it is off.
-This is what makes a combo price right before the runner (165.2) logs a single one.
-
-READ FIRST: COMMON_RULES_W165, RESULT_W163_2.md (engine_rung on NFL props), nfl_engine/player_layer.py + draws_adapter.nfl_game_draws,
-12_EXPLORATORY/joint_structure/ (161.4's NBA atlas: copy its method), board_draws/price.py (price_combo, weights), nflverse weekly stats (local, $0).
-1. Realised correlations (2025 season + 2026 to date; games after Nov 6 allowed, no frozen test covers them), game-clustered:
-   QB pass yds x top WR rec yds; WR rec yds x team total; WR receptions x rec yds (same player); RB rush yds x margin; anytime TD x team total.
-2. The same pairs under engine draws (anchored on game lines), and under engine_rung (tilted to the players' main rungs).
-3. Rank by price impact on a typical 2-3 leg same-game combo, and fix the top pairs in the NFL player layer as a versioned correction
-   (w165_7_nfl_a), selected on train weeks, checked on held-out weeks. Default unchanged.
-4. RESULT_W165_7.md: the atlas, the correction, held-out parlay-lift error before / after. Combo families now priced from measured structure.
-5. prepush_check CLEAN, one push, handoff.
-STRETCH: the same five pairs for any NFL combos with an RFQ answer in exp_output/COMBO_RFQ_DEMO: our joint p vs their answer.
-END OF BLOCK
-```
+### Folded / deferred (operator 20:56 PT: no new blocks this wave)
+- The NBA props engine test was given to the 165.4 terminal as an addendum after its memory fix (RESULT_W165_4_NBA.md).
+- NFL same-game parlay correlations are deferred to Wave 166.
 
 ## Needs your decision
 > **SW-11 12-18 (Wave 164) — EXECUTION: RULED 14:59 PT ("Proceed").** Backfill execution against history (164.5). Taker fills are backfilled almost
