@@ -1,0 +1,9 @@
+{
+ "version": "arm_cost_v0",
+ "status": "EMPTY. No row may be entered without an evidence_id that names a printed table of exec_backfill_net_read (RESULT_W166_3.md). Every number is a BACKFILL from archived books and the production tape, never live execution evidence (GG-527).",
+ "label": "BACKFILL",
+ "unit": "taker_cost_cents = (price paid - fair mid) + exact fee, per contract, cents; taker_fill_share = share of decisions that cross at the archived touch (taker_fill yes / decided)",
+ "key": "arm (router tree name: FADE, RIDE, POT_OF_GOLD, MOMENTUM_FOLLOW, MOMENTUM_FADE) x family (series ticker)",
+ "required_fields": ["arm", "family", "taker_cost_cents", "taker_fill_share", "n_games", "evidence_id"],
+ "entries": []
+}
