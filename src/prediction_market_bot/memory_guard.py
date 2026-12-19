@@ -41,6 +41,22 @@ TS_RE = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)")
 _INTERESTING = ("MemTotal", "MemAvailable", "SwapTotal", "SwapFree")
 
 
+
+def peak_rss_mb(status_path: str = "/proc/self/status") -> float:
+    """This process's own peak RSS in MB. Linux: VmHWM, which belongs to the current address space. getrusage's ru_maxrss is NOT used there: the kernel
+    carries the parent's high-water mark through fork+exec, so a child started late in a big pytest run reports pytest's peak (W165.2: a bare
+    interpreter read 1,208 MB in CI). Fallback (macOS, no /proc): ru_maxrss, bytes on darwin."""
+    try:
+        with open(status_path) as f:
+            for line in f:
+                if line.startswith("VmHWM:"):
+                    return round(int(line.split()[1]) / 1024.0, 1)
+    except OSError:
+        pass
+    import resource
+    ru = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return round(ru / 1e6 if sys.platform == "darwin" else ru / 1e3, 1)
+
 def parse_meminfo(text: str) -> dict:
     """{"MemTotal": MB, "MemAvailable": MB, "SwapTotal": MB, "SwapFree": MB} for the keys present."""
     out = {}

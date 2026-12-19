@@ -13,6 +13,18 @@ Required by the operator's 2026-12-09 ruling (`DECISION_DEMO_PRICING.md`): order
 - **Separate from H-EXEC-4, which stays exactly as frozen.** This draft does NOT take any row after the flip out of H-EXEC-4. H-EXEC-4's population rule (post-epoch arm orders with a fill after 2026-11-20T20:00Z) still
   admits post-flip fills, so **the two tests overlap on post-flip fills**. They are never pooled; every look reports the overlap count. **Decision 2026-12-18 (operator delegated to the window): H-EXEC-4 is NOT cut at the flip**; the overlap is reported, never pooled.
 
+### 1b. Placement as its own population label (W163.3 DRAFT EDIT, 2026-12-18, for Earl; the 162.4 draft is not frozen, so this edit is allowed)
+`DEMO_BOOK_CROSSING=edge` (built OFF, W163.3) adds a taker branch: an edge arm (FADE, MODEL_FADE) crosses the demo book at the far touch when `own_p - far_touch - taker_fee > 0` (strict) and the far touch shows a known size > 0; otherwise it rests at
+the touch as today. While the switch is ON every demo-book order row carries `demo_placement` = `taker` or `resting` (absent when OFF; an order with no label is `resting` by construction, since only the OFF stream exists before the flip).
+- **Judged populations are (arm family x placement), never pooled across placement.** A taker's fill is chosen by us, a resting fill is chosen by the counterparty: the E2 and E3 meanings differ (a taker has no adverse-selection term to estimate; a rest does),
+  so pooling them would average two different mechanisms. `taker` includes the router's earned-leaf taker (`placement = earned_leaf_taker`), reported as its own sub-line.
+- **`T_cross`** = the first row carrying `demo_placement`, read from the log like `T_flip` and fixed in the freeze commit. Orders before `T_cross` are `resting`. No row is re-labelled afterwards.
+- **E1** is reported per placement: fills per order, with the far-touch size bucket for takers. A crossed order that finds the far touch short of its contracts is a partial fill, counted as filled, with `partial` flagged from the fill rows.
+- **E2** (the one test) is per (arm family x placement); a taker's fee is the taker fee (`fee_cost_dollars` from the fill record, else the schedule's taker fee), a resting fill's the maker fee, as section 2. n_target is the section-3 number for each population separately.
+- **E3** is estimated for `resting` only. For `taker` it is not defined (the order fills when it crosses); the taker line reports the counterfactual win rate of orders the branch would have crossed but did not (switch OFF rows), labelled COUNTERFACTUAL, no verdict.
+- **Selection note:** the branch crosses only where the model's edge pays the cost, so a taker population is selected on the model's own edge. Its E2 is a test of that edge paying after costs at the far touch, not of "crossing" in general.
+- The branch's three thresholds (strict `> 0`, far size known and > 0, edge arms only) are fixed in code (`demo_fill_policy.crossing_plan`) and are not tuned on this population.
+
 ## 2. The three measures (one per question E1-E3), all per arm family
 - **E1, fills per order against the book the order met.** `filled orders / orders sent`, a filled order = one the venue shows >= 1 fill row for (authenticated `/portfolio/fills`, joined on `order_id`). Reported with the book it met:
   `own_touch_size` bucket (0-10, 10-50, 50+) and spread at submit, from `book_at_submit`. **Estimation, no verdict:** the 90% interval half-width for a rate p is 1.645 x sqrt(p(1-p)/n); n = 271 orders gives <= 0.05 at any p.

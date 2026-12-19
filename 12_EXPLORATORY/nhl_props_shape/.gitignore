@@ -1,0 +1,4 @@
+collect_*.log
+score.log
+__pycache__/
+out/nhl_props*.jsonl
