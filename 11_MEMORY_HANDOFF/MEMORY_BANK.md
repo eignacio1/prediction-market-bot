@@ -16,6 +16,8 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
+**Last reviewed:** 2026-12-18T19:30:00Z (W163.3 — W163.3: DEMO_BOOK_CROSSING=edge (built OFF, golden-tested), demo_cross_read box key, PREREG draft gets taker / resting as population labels) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_3.md` for full session detail.
+**Last reviewed:** 2026-12-18T21:35:00Z (W163.4 — W163.4: 00Z-07Z memory peaks attributed, 8 big jobs share one lock, deploy gate waits for room; gate not yet read back (PR #816)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_4.md` for full session detail.
 **Last reviewed:** 2026-12-18T21:00:00Z (W163.5 — W163.5: NHL board inputs built (frozen fit + upcoming-game row + Muse goalie PIT GSAx); local dry run 11/11 games built, 155 MB, 9 s; GG-2090 PARTIALLY RESOLVED until the box dry run.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218T2100Z_W163_5.md` for full session detail.
 **Last reviewed:** 2026-12-18T21:35:00Z (W163.4 — W163.4: 00Z-07Z memory peaks attributed, 8 big jobs share one lock, deploy gate waits for room; gate not yet read back (PR #816)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_4.md` for full session detail.
 **Last reviewed:** 2026-12-18T19:30:00Z (W163.3 — W163.3: DEMO_BOOK_CROSSING=edge (built OFF, golden-tested), demo_cross_read box key, PREREG draft gets taker / resting as population labels) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_3.md` for full session detail.

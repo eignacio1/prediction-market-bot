@@ -31,13 +31,11 @@ def _env(monkeypatch, tmp_path):
 
 # ---- (1) OFF is byte-identical ------------------------------------------------------------------------------------------------------
 @pytest.mark.parametrize("sw", [{}, {pol.CROSSING_ENV: ""}, {pol.CROSSING_ENV: "on"}, {pol.CROSSING_ENV: "true"}, {pol.CROSSING_ENV: "EDGE"},
-                                {pol.CROSSING_ENV: "edge "}, {pol.CROSSING_ENV: "cross"},
+                                {pol.CROSSING_ENV: "cross"},   # "edge " (trailing space) is stripped to the exact value: covered by test_exact_value_only
                                 {pol.CROSSING_ENV: "edge"},                                   # crossing without demo pricing = OFF
                                 {**PRICING}])                                                 # pricing alone changes nothing here (replay mocks decide)
 @pytest.mark.parametrize("lifted", [False, True])
 def test_off_equals_the_pre_change_golden(tmp_path, monkeypatch, sw, lifted):
-    if sw.get(pol.CROSSING_ENV) == "edge ":   # switch_value strips, like every switch: the trailing-space form IS the exact value
-        pytest.skip("stripped to the exact value; covered by test_exact_value_only")
     out = fx.replay(ao, monkeypatch, {**BASE, **sw}, tmp_path / "a", lifted=lifted)
     assert out == GOLDEN["lifted" if lifted else "shipped"]
 
