@@ -28,8 +28,8 @@ surface_delta: 0
 | #821 (164.5) | CI: 1 failed | `PM_BIG_LOCK` / `PM_BIG_LOCK_PATH` unclassified, the same main fix. Not this PR's code. | main merge. |
 
 ## Box keys the window should run, after the PRs are on main and deployed
-- Backfill: `exec_backfill_calibrate_read`, then `exec_backfill_net_read` (#821). Read-only apart from the sealed output; the calibrate read goes first because the net read uses its result.
-- Props: `props_collect_nfl_2025` (#822) starts the first chunk (one detached unit, resumable; rerun the same key to continue). `props_collect_nba_2025_26` and `props_score_nfl` follow it; `props_score_nfl` refuses until the collection reports done.
+- Backfill (#821): `exec_backfill_calibrate_read` first (its handoff: paste the table into RESULT section 2; watch the resting-order over-fill share), then `exec_backfill_net_read`. Order is from #821's own handoff; I did not verify that the net read depends on the calibrate output.
+- Props (#822), per its handoff: after 07Z request `props_collect_nfl_2025` (starts a 250M detached unit; re-running the key reads status). When status says `done`, run `props_score_nfl` once and paste `recount_162_2_population` into GG-2156. `props_collect_nba_2025_26` is #822's stretch key, unverified, collect only.
 - #815: `demo_cross_read`, after 04Z. #823 adds no key (report only).
 
 ## Stretch: the five merged together on current main
