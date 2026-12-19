@@ -28,6 +28,7 @@ INVARIANT_TESTS = [
     "tests/test_runtime_registry.py", "tests/test_asset_registry.py", "tests/test_hypothesis_registry_check.py",
     "tests/test_doc_registry.py", "tests/test_kalshi_host_guard.py", "tests/test_approval_path_invariants.py",
     "tests/test_market_type_registry.py",
+    "tests/test_running_inventory.py",   # every new PM_* switch must be classified (missed 3x in Waves 163-165)
 ]
 
 
