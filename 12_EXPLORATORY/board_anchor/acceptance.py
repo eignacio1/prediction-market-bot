@@ -40,13 +40,12 @@ RSS_LIMIT_MB = float(os.environ.get("ACCEPT_RSS_LIMIT_MB", "340"))   # the box k
 
 
 def _rss_mb():
-    """CURRENT resident set (not the peak): /proc on the box, ps elsewhere."""
+    """CURRENT resident set on the box (/proc); the peak where there is no /proc."""
     try:
         with open("/proc/self/statm") as f:
             return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 1e6
-    except OSError:
-        import subprocess
-        return int(subprocess.run(["ps", "-o", "rss=", "-p", str(os.getpid())], capture_output=True, text=True).stdout.strip() or 0) / 1e3
+    except OSError:                                          # no /proc (macOS): the peak is the best the stdlib gives, and only ever errs high
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1e6 if sys.platform == "darwin" else 1e3)
 
 
 def standin(game):
