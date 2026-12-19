@@ -88,6 +88,7 @@ def _book(sfx, drop=None):
 def _setup(ACC, monkeypatch, tmp_path, drop_total_for=None):
     import engine_draws as ED
     settled = []
+    monkeypatch.setattr(ACC, "RSS_LIMIT_MB", 1e9)                                     # the full suite's process is already past the box's 340 MB self-limit
 
     def fake_quotes(tickers, decision, **k):
         sfx = next(iter(tickers)).split("-")[1]
