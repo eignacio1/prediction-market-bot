@@ -2,12 +2,14 @@
 task_id: W165.4
 tier: STANDARD
 timestamp: 2026-12-19T05:00:00Z
-one_line_summary: W165.4 part 1: run_pregame was already under big_lock; lock timeout made memory-aware, thin_market_depth_capture locked; gate not yet read back
+one_line_summary: W165.4: run_pregame already under big_lock; lock timeout made memory-aware, thin capture locked, install tonight NO (gate unread); NBA props shape: nothing beats the mid, rebounds engine shape most promising (92 games)
 gg_touched: none
 adr_touched: none
 vision_pillar: PLUMBING (unblocks board producer / challenger installs)
 gap_measure: PLUMBING
-gap_delta: none (no after-fix evening read yet)
+gap_delta: none (no after-fix evening read yet); D5 NBA props application evidence added (RESULT_W165_4_NBA.md, 92 games, 1-13 Apr 2026)
+commit: 6403be6
+plan_deliverable_moved: no
 surface_delta: 0
 pattern_sweep: >=100 MB jobs in 00Z-07Z from the sampler tops: locked = pregame, nhl staked, combo, props shadow, player_points, pregame_shadow, ride_board, nba_pregame_shadow, now thin_market_depth_capture
 -->
