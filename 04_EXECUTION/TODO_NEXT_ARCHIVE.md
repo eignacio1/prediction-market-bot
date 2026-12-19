@@ -7,6 +7,20 @@
 
 
 
+
+<!-- archived from TODO_NEXT.md, 10 entries -->
+**Last reviewed:** 2026-12-19T05:30:00Z (W165.3 — W165.3: the four 04Z box keys that returned nothing fixed at their causes (wrong props dir, no NFL ladder in the archive's off-hours, coverage cache never cleared, 3300 s budget under a 900 s timeout); box_keys_smoke added; NOT yet run on the box) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261219_W165_3.md` for full session detail.
+**Last reviewed:** 2026-12-18T19:30:00Z (W163.3 — W163.3: DEMO_BOOK_CROSSING=edge (built OFF, golden-tested), demo_cross_read box key, PREREG draft gets taker / resting as population labels) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_3.md` for full session detail.
+**Last reviewed:** 2026-12-18T21:35:00Z (W163.4 — W163.4: 00Z-07Z memory peaks attributed, 8 big jobs share one lock, deploy gate waits for room; gate not yet read back (PR #816)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_4.md` for full session detail.
+**Last reviewed:** 2026-12-18T21:00:00Z (W163.5 — W163.5: NHL board inputs built (frozen fit + upcoming-game row + Muse goalie PIT GSAx); local dry run 11/11 games built, 155 MB, 9 s; GG-2090 PARTIALLY RESOLVED until the box dry run.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218T2100Z_W163_5.md` for full session detail.
+**Last reviewed:** 2026-12-18T21:35:00Z (W163.4 — W163.4: 00Z-07Z memory peaks attributed, 8 big jobs share one lock, deploy gate waits for room; gate not yet read back (PR #816)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_4.md` for full session detail.
+**Last reviewed:** 2026-12-18T19:30:00Z (W163.3 — W163.3: DEMO_BOOK_CROSSING=edge (built OFF, golden-tested), demo_cross_read box key, PREREG draft gets taker / resting as population labels) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_3.md` for full session detail.
+**Last reviewed:** 2026-12-18T23:45:00Z (W165.2 — W165.2: the 1,209 MB on #817 was never the runner. Linux ru_maxrss is inherited through fork+exec, so a child spawned late in pytest reports pytest's peak (a bare interpreter read 1,208 MB in CI). Measurement now reads VmHWM.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W165_2.md` for full session detail.
+**Last reviewed:** 2026-12-18T23:20:00Z (W164.5 — W164.5: execution backfill built and tested (taker exact, resting as a range); both box keys written, NOT run (no box access); sealed-population rule built from HYPOTHESIS_DOCTRINE and verified) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W164_5.md` for full session detail.
+**Last reviewed:** 2026-12-19T04:25:00Z (W164.4 — W164.4: NHL props shape test (451 games, PR #823) - mid not beaten; generic Poisson suffices, engine shape adds nothing) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W164_4.md` for full session detail.
+**Last reviewed:** 2026-12-18T23:00:00Z (W164.2 — W164.2: anchor(player_rungs=True) puts player-rung tilt in the pricing core; replay equals 163.2 to 1e-8; PR #820) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W164_2.md` for full session detail.
+**Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
+
 <!-- archived from TODO_NEXT.md, 2 entries -->
 **Last reviewed:** 2026-12-18T21:00:00Z (W163.5 — W163.5: NHL board inputs built (frozen fit + upcoming-game row + Muse goalie PIT GSAx); local dry run 11/11 games built, 155 MB, 9 s; GG-2090 PARTIALLY RESOLVED until the box dry run.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218T2100Z_W163_5.md` for full session detail.
 **Last reviewed:** 2026-12-18T21:35:00Z (W163.4 — W163.4: 00Z-07Z memory peaks attributed, 8 big jobs share one lock, deploy gate waits for room; gate not yet read back (PR #816)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_4.md` for full session detail.

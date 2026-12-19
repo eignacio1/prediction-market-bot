@@ -1,0 +1,100 @@
+{
+ "table_digest": "ae0b419814419ec3055e56836e062d5c659f9fc2bfe84829c77993eca51d338d",
+ "cut_tip": "2026-04-08T02:00:00Z",
+ "counts": {
+  "engine:ok": 46,
+  "points:hurdle_lognormal:ok": 474,
+  "rebounds:engine_rung:ok": 486,
+  "assists:nb:ok": 302,
+  "threes:poisson:ok": 283,
+  "player_not_in_draws": 44
+ },
+ "seconds": 19.9,
+ "rebounds_engine_rung": {
+  "rows": 486,
+  "priced": 486,
+  "games": 42,
+  "max_abs_diff": 8.881784197001252e-16,
+  "mean_abs_diff": 4.987151523939907e-17,
+  "n_over_1e_5": 0,
+  "logloss_selector": 0.4959166140064534,
+  "logloss_165_4": 0.4959166140064534,
+  "shapes": {
+   "engine_rung": 486
+  },
+  "statuses": {
+   "ok": 486
+  },
+  "json_165_4": {
+   "rows": 486,
+   "games": 42,
+   "logloss_engine_rung": 0.4959166140064534
+  }
+ },
+ "by_stat_selector_vs_165_4_route_column": {
+  "points": {
+   "rows": 474,
+   "priced": 474,
+   "games": 45,
+   "max_abs_diff": 0.0,
+   "mean_abs_diff": 0.0,
+   "n_over_1e_5": 0,
+   "logloss_selector": 0.4576604112056346,
+   "logloss_165_4": 0.4576604112056346,
+   "shapes": {
+    "hurdle_lognormal": 474
+   },
+   "statuses": {
+    "ok": 474
+   }
+  },
+  "rebounds": {
+   "rows": 486,
+   "priced": 486,
+   "games": 42,
+   "max_abs_diff": 8.881784197001252e-16,
+   "mean_abs_diff": 4.987151523939907e-17,
+   "n_over_1e_5": 0,
+   "logloss_selector": 0.4959166140064534,
+   "logloss_165_4": 0.4959166140064534,
+   "shapes": {
+    "engine_rung": 486
+   },
+   "statuses": {
+    "ok": 486
+   }
+  },
+  "assists": {
+   "rows": 302,
+   "priced": 302,
+   "games": 42,
+   "max_abs_diff": 4.316175244989395e-08,
+   "mean_abs_diff": 3.815510553585266e-09,
+   "n_over_1e_5": 0,
+   "logloss_selector": 0.5507272174895145,
+   "logloss_165_4": 0.5507272205596426,
+   "shapes": {
+    "nb": 302
+   },
+   "statuses": {
+    "ok": 302
+   }
+  },
+  "threes": {
+   "rows": 283,
+   "priced": 283,
+   "games": 33,
+   "max_abs_diff": 5.628631052911892e-08,
+   "mean_abs_diff": 5.177445465287062e-09,
+   "n_over_1e_5": 0,
+   "logloss_selector": 0.47497741518234954,
+   "logloss_165_4": 0.47497741620464545,
+   "shapes": {
+    "poisson": 283
+   },
+   "statuses": {
+    "ok": 283
+   }
+  }
+ }
+}
