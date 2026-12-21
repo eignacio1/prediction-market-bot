@@ -132,5 +132,6 @@ jobs:
       # in the CI log, not just in a collapsed summary line.
       - name: Enforce skip ceiling (GG-179)
         if: always()
-        run: python3 scripts/testing/check_skip_ceiling.py pytest-results.xml --ceiling 21
+        run: python3 scripts/testing/check_skip_ceiling.py pytest-results.xml --ceiling 24
         # 18 -> 21 (2026-12-18, W163.5): tests/test_w163_5_nhl_inputs.py x3 need the local NHL event store (data/nhl_events), absent in CI by design, like the baseline data skips.
+        # 21 -> 24 (2026-12-21, W166.1/W165.5): three more data-absent skips, each reasoned in its own skip message: tests/test_w165_5_prop_shapes.py x2 (163.2's cached ladders) and tests/test_w166_1_prop_shape_route.py x1 (165.4's cached ladders + inputs.pkl). Local-only data, absent in CI by design.
