@@ -1,10 +1,10 @@
 {
   "archive_newest_day": {
-    "lineups": "2026-12-15",
-    "refs": "2026-12-15"
+    "lineups": "2026-12-21",
+    "refs": "2026-12-20"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "4388e703f0b5d56f691e7dd5c634d49b6103a5dd",
+  "archive_sha": "4bb6a25bbbc78bdfe525ec4f7bb354b54863b849",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nba:lineups",
@@ -290,13 +290,41 @@
       "sha256": "6116fa0cb633498bfe15d5d08c9a517932d05d06b7778d20fbf433c48880f38a",
       "snapshot_first": "2026-12-15T17:59:00Z",
       "snapshot_last": "2026-12-15T17:59:00Z"
+    },
+    {
+      "bytes": 4152,
+      "path": "refs-2026-12-16.jsonl",
+      "rows": 13,
+      "sha256": "027e3d4d5ea9e47b56b54c68c68dc8154d171244188b9927a9ed5714a95ef99d",
+      "snapshot_first": "2026-12-16T17:56:00Z",
+      "snapshot_last": "2026-12-16T17:56:00Z"
+    },
+    {
+      "bytes": 3834,
+      "path": "refs-2026-12-18.jsonl",
+      "rows": 12,
+      "sha256": "8f7cc9d5c58c251447cc6fc962defe20e23fcfc466ad87047c2c87985109048c",
+      "snapshot_first": "2026-12-18T17:56:00Z",
+      "snapshot_last": "2026-12-18T17:56:00Z"
+    },
+    {
+      "bytes": 3180,
+      "path": "refs-2026-12-20.jsonl",
+      "rows": 10,
+      "sha256": "a7ea43d7b286548840e11ad2571a240317face31d90dc5787a529ece7f0752bb",
+      "snapshot_first": "2026-12-20T17:55:00Z",
+      "snapshot_last": "2026-12-20T17:55:00Z"
     }
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-16T03:35:14Z",
-  "refused": [],
-  "total_bytes": 2199865,
+  "refreshed_at_utc": "2026-12-21T23:41:02Z",
+  "refused": [
+    "nba/lineups-2026-12-17.jsonl: line 1: no game_id and status 'Expected' is not a known marker; line 2: no game_id and status 'Expected' is not a known marker; line 3: no game_id and status 'Expected' is not a known marker",
+    "nba/lineups-2026-12-19.jsonl: line 1: no game_id and status 'Confirmed' is not a known marker; line 2: no game_id and status 'Confirmed' is not a known marker; line 3: no game_id and status 'Confirmed' is not a known marker",
+    "nba/lineups-2026-12-21.jsonl: line 1: no game_id and status 'Expected' is not a known marker; line 2: no game_id and status 'Expected' is not a known marker; line 3: no game_id and status 'Expected' is not a known marker"
+  ],
+  "total_bytes": 2211031,
   "w": "W160.6",
   "window_days": 45
 }

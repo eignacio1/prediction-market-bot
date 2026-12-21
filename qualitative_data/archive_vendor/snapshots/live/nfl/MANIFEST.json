@@ -1,9 +1,9 @@
 {
   "archive_newest_day": {
-    "inactives": "2026-11-23"
+    "inactives": "2026-12-20"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "4388e703f0b5d56f691e7dd5c634d49b6103a5dd",
+  "archive_sha": "4bb6a25bbbc78bdfe525ec4f7bb354b54863b849",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nfl:inactives"
@@ -56,13 +56,34 @@
       "sha256": "1455ae059ff9536d302b1ed4f13ae5549d685fea22bbac6106c098c473b20127",
       "snapshot_first": "2026-11-23T23:51:10Z",
       "snapshot_last": "2026-11-23T23:51:10Z"
+    },
+    {
+      "bytes": 1325,
+      "path": "inactives-2026-12-17.jsonl",
+      "rows": 1,
+      "sha256": "11e1a745a20ebfffbf7ee23a0b6647322e39cc36b1629e8cfb98805b0fab6684",
+      "snapshot_first": "2026-12-17T23:52:30Z",
+      "snapshot_last": "2026-12-17T23:52:30Z"
+    },
+    {
+      "bytes": 12102,
+      "path": "inactives-2026-12-20.jsonl",
+      "rows": 12,
+      "sha256": "4d8e0a42ab8547dca526581aaab6bbd14d02a7069f9481956f10056f3f88e4b5",
+      "snapshot_first": "2026-12-20T23:59:00Z",
+      "snapshot_last": "2026-12-20T23:59:00Z"
     }
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-16T03:35:14Z",
-  "refused": [],
-  "total_bytes": 23703,
+  "refreshed_at_utc": "2026-12-21T23:41:02Z",
+  "refused": [
+    "nba/lineups-2026-12-17.jsonl: line 1: no game_id and status 'Expected' is not a known marker; line 2: no game_id and status 'Expected' is not a known marker; line 3: no game_id and status 'Expected' is not a known marker",
+    "nba/lineups-2026-12-19.jsonl: line 1: no game_id and status 'Confirmed' is not a known marker; line 2: no game_id and status 'Confirmed' is not a known marker; line 3: no game_id and status 'Confirmed' is not a known marker",
+    "nba/lineups-2026-12-21.jsonl: line 1: no game_id and status 'Expected' is not a known marker; line 2: no game_id and status 'Expected' is not a known marker; line 3: no game_id and status 'Expected' is not a known marker",
+    "nfl/inactives-2026-12-19.jsonl: line 2: missing away_inactives"
+  ],
+  "total_bytes": 37130,
   "w": "W160.6",
   "window_days": 45
 }
