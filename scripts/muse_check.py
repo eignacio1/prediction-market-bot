@@ -188,8 +188,10 @@ def main():
     if commits and budget["queue_24h"] >= 3 and done_24h == 0:  # 5 queue runs/day is the plan now; 0 DONE after 3 runs is a stall
         findings.append(f"QUEUE STALL: {budget['queue_24h']} queue runs in 24h and 0 chunks DONE ({claims_24h} claims).")
     pt_hour = pt.hour + pt.minute / 60
-    first_slot = {"nba lineups": 16.0, "nba refs": 10.0, "nhl goalies": 14.0, "nhl refs": 10.0}  # job table confirmed 2026-12-08 05:00Z
+    first_slot = {"nba lineups": 15.5, "nba refs": 10.0, "nhl goalies": 14.0, "nhl refs": 10.0}  # 12-16 plan: lineups 3:30 PM PT
     for key, h in first_slot.items():
+        if key in RETIRED or key in ALTERNATE_DAYS:   # retired, or not every day: the weekly dark check covers them (false LATE on 12-21)
+            continue
         t, _ = snaps.get(key, (0, 0))
         if pt_hour >= h + 1.5 and t == 0:
             findings.append(f"SNAPSHOT LATE: no {key} file for {day} and its first slot ({int(h)}:{int((h % 1) * 60):02d} PT) was >90 min ago (confirm the league plays today).")
