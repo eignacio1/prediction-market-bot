@@ -43,6 +43,8 @@ jobs:
           if [ -z "$ARCHIVE_READ_TOKEN" ]; then
             echo "ARCHIVE_READ_TOKEN is not set: Muse live refresh skipped (create the secret to turn it on; the freshness alarm goes RED after 36 h)"
             echo "active=false" >> "$GITHUB_OUTPUT"
+            echo "::error::ARCHIVE_READ_TOKEN is not set: nothing was refreshed. A skip must not look like a success (SW-11 12-21: green for 5 days while the bot got none of Muse's week)."
+            exit 1
           else
             echo "active=true" >> "$GITHUB_OUTPUT"
           fi
