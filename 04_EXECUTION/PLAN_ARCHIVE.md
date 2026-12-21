@@ -9,6 +9,8 @@
 
 
 <!-- archived from PLAN.md, 10 entries -->
+<!-- archived from PLAN.md, 11 entries -->
+**Last reviewed:** 2026-12-19T05:00:00Z (W165.4 — W165.4: run_pregame already under big_lock; lock timeout made memory-aware, thin capture locked, install tonight NO (gate unread); NBA props shape: nothing beats the mid, rebounds engine shape most promising (92 games)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261219_W165_4.md` for full session detail.
 **Last reviewed:** 2026-12-19T05:30:00Z (W165.3 — W165.3: the four 04Z box keys that returned nothing fixed at their causes (wrong props dir, no NFL ladder in the archive's off-hours, coverage cache never cleared, 3300 s budget under a 900 s timeout); box_keys_smoke added; NOT yet run on the box) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261219_W165_3.md` for full session detail.
 **Last reviewed:** 2026-12-18T19:30:00Z (W163.3 — W163.3: DEMO_BOOK_CROSSING=edge (built OFF, golden-tested), demo_cross_read box key, PREREG draft gets taker / resting as population labels) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_3.md` for full session detail.
 **Last reviewed:** 2026-12-18T21:35:00Z (W163.4 — W163.4: 00Z-07Z memory peaks attributed, 8 big jobs share one lock, deploy gate waits for room; gate not yet read back (PR #816)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261218_W163_4.md` for full session detail.
