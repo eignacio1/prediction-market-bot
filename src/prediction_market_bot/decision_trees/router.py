@@ -103,6 +103,7 @@ class Route:
     arm_after_filter: Optional[str] = None  # after the live filter_splits.json KEPT split (== arm_map when none applied)
     arm_after_depth: Optional[str] = None  # after the depth split
     filter_overrode: bool = False  # True when the live filter split replaced the arm
+    arm_cost: Optional[dict] = None  # W166.3: the frozen arm-cost row (taker cost, fill share, evidence id) for (tree, family); set only when PM_ARM_COST_TABLE is on and the pair was measured. Annotation only: never changes tree, side or size
 
 
 def book_classes(s: Situation) -> tuple:
@@ -236,6 +237,16 @@ def _route_leaf(s: Situation, ev: Evidence) -> Route:
 
 
 def route(s: Situation, ev: Evidence) -> Route:
+    r = _route_core(s, ev)
+    from prediction_market_bot.decision_trees import arm_costs
+
+    if not arm_costs.enabled() or r.tree == NO_BET:  # switch absent: the core result, untouched
+        return r
+    row = arm_costs.default_table().lookup(r.tree, s.family)
+    return replace(r, arm_cost=row) if row is not None else r
+
+
+def _route_core(s: Situation, ev: Evidence) -> Route:
     if ev.leaf_map is not None and s.band:
         return _route_leaf(s, ev)
     dq = _disqualify(s)
