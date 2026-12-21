@@ -1,11 +1,11 @@
 {
   "archive_newest_day": {
     "closes": "2026-12-14",
-    "goalies": "2026-12-15",
-    "refs": "2026-12-15"
+    "goalies": "2026-12-21",
+    "refs": "2026-12-16"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "4388e703f0b5d56f691e7dd5c634d49b6103a5dd",
+  "archive_sha": "4bb6a25bbbc78bdfe525ec4f7bb354b54863b849",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nhl:closes",
@@ -198,6 +198,54 @@
       "snapshot_last": "2026-12-15T22:00:00Z"
     },
     {
+      "bytes": 3510,
+      "path": "goalies-2026-12-16.jsonl",
+      "rows": 4,
+      "sha256": "d320b9048af9b9aa8c864e7756848b17807a60654094918227da9185c761f727",
+      "snapshot_first": "2026-12-16T21:58:00Z",
+      "snapshot_last": "2026-12-16T21:58:00Z"
+    },
+    {
+      "bytes": 6663,
+      "path": "goalies-2026-12-17.jsonl",
+      "rows": 8,
+      "sha256": "df40eac8f44f363c4397dbb116eef86e574687aed382fd182af47fa19b512131",
+      "snapshot_first": "2026-12-17T22:00:00Z",
+      "snapshot_last": "2026-12-17T22:00:00Z"
+    },
+    {
+      "bytes": 6292,
+      "path": "goalies-2026-12-18.jsonl",
+      "rows": 8,
+      "sha256": "109f33d4c276af74f3fb8daef048b6d0ef7b981461bbdac2de022c9b159aed4e",
+      "snapshot_first": "2026-12-18T22:00:00Z",
+      "snapshot_last": "2026-12-18T22:00:00Z"
+    },
+    {
+      "bytes": 7235,
+      "path": "goalies-2026-12-19.jsonl",
+      "rows": 9,
+      "sha256": "d0df63851c6959302bcab1690ce015c5e7dccf6092dac6fa8fd8a4ed42e037be",
+      "snapshot_first": "2026-12-19T21:57:00Z",
+      "snapshot_last": "2026-12-19T21:57:00Z"
+    },
+    {
+      "bytes": 7484,
+      "path": "goalies-2026-12-20.jsonl",
+      "rows": 9,
+      "sha256": "ea794750e8b11b53b3d8ec176646a8fbcc025599f16884034c9928e862496971",
+      "snapshot_first": "2026-12-20T21:58:00Z",
+      "snapshot_last": "2026-12-20T21:58:00Z"
+    },
+    {
+      "bytes": 4220,
+      "path": "goalies-2026-12-21.jsonl",
+      "rows": 5,
+      "sha256": "ca6edae2841426a176b61d87ced7b03d492c11a0801310a07516f92c1b075952",
+      "snapshot_first": "2026-12-21T21:59:00Z",
+      "snapshot_last": "2026-12-21T21:59:00Z"
+    },
+    {
       "bytes": 5278,
       "path": "refs-2026-11-10.jsonl",
       "rows": 14,
@@ -348,13 +396,26 @@
       "sha256": "7538bd8067d7e5eb9ade1bfe7e41c3ba064f4ff2fc8a43bb2655224d9fd6c269",
       "snapshot_first": "2026-12-15T17:59:41Z",
       "snapshot_last": "2026-12-15T17:59:41Z"
+    },
+    {
+      "bytes": 1526,
+      "path": "refs-2026-12-16.jsonl",
+      "rows": 4,
+      "sha256": "24408ac875d69cf258fef52b97a73081c6508191a57e55969228a2e1cd1ef09f",
+      "snapshot_first": "2026-12-16T17:57:00Z",
+      "snapshot_last": "2026-12-16T17:57:00Z"
     }
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-16T03:35:14Z",
-  "refused": [],
-  "total_bytes": 519136,
+  "refreshed_at_utc": "2026-12-21T23:41:02Z",
+  "refused": [
+    "nba/lineups-2026-12-17.jsonl: line 1: no game_id and status 'Expected' is not a known marker; line 2: no game_id and status 'Expected' is not a known marker; line 3: no game_id and status 'Expected' is not a known marker",
+    "nba/lineups-2026-12-19.jsonl: line 1: no game_id and status 'Confirmed' is not a known marker; line 2: no game_id and status 'Confirmed' is not a known marker; line 3: no game_id and status 'Confirmed' is not a known marker",
+    "nba/lineups-2026-12-21.jsonl: line 1: no game_id and status 'Expected' is not a known marker; line 2: no game_id and status 'Expected' is not a known marker; line 3: no game_id and status 'Expected' is not a known marker",
+    "nfl/inactives-2026-12-19.jsonl: line 2: missing away_inactives"
+  ],
+  "total_bytes": 556066,
   "w": "W160.6",
   "window_days": 45
 }
