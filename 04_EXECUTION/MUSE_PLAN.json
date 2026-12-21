@@ -1,13 +1,13 @@
 {
   "_doc": "Muse's current week plan. The single source the daily checker (scripts/muse_check.py) reads; the weekly Muse message is written from it. Change this file, not the checker, when the plan changes.",
-  "plan_start_utc": "2026-12-16T00:00:00Z",
-  "plan_end_utc": "2026-12-22T23:59:59Z",
-  "source": "Earl's messages 12-15; Muse replies 75f94c72, 4388e703",
-  "runs_week": 18,
-  "queue_per_day": 0,
-  "queue_per_week": 0,
-  "nonsnapshot_per_day": 1,
+  "plan_start_utc": "2026-12-22T05:00:00Z",
+  "plan_end_utc": "2026-12-29T04:49:59Z",
+  "source": "Earl 2026-12-21 15:45 PT (26% of the weekly limit used on 18 runs, so stretch to ~45 recurring runs, no stacked autos); MUSE_MONDAY_2026-12-21.md",
+  "runs_week": 45,
+  "queue_per_day": 2,
+  "queue_per_week": 10,
+  "nonsnapshot_per_day": 3,
   "retired": ["nhl closes", "nhl refs"],
-  "alternate_days": ["nba refs", "nba lineups"],
-  "game_days_only": ["nfl inactives"]
+  "alternate_days": [],
+  "game_days_only": ["nfl inactives", "nfl practice"]
 }
