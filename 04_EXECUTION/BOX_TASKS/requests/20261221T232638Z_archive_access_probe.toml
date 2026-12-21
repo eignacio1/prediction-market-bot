@@ -1,0 +1,2 @@
+task = "archive_access_probe"
+note = "SW-11: can the box credential read the archive?"
