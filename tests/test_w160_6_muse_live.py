@@ -241,22 +241,22 @@ def test_off_season_sport_alone_is_amber_and_game_day_family_is_never_red(tmp_pa
 
 
 # ---- plumbing: workflow, registry, deploy allowance ---------------------------------------------------------------------------------
-def test_workflow_exits_zero_without_the_secret_never_writes_outside_live_and_names_the_secret_only_via_secrets():
+def test_workflow_fails_red_without_the_secret_never_writes_outside_live_and_names_the_secret_only_via_secrets():   # was exits_zero: 3de573b made a missing token red (green for 5 days while the bot got none of Muse's week)
     text = (ROOT / ".github/workflows/muse_live_refresh.yml").read_text()
     wf = yaml.safe_load(text)
     steps = wf["jobs"]["refresh"]["steps"]
     gate = steps[0]
-    assert "ARCHIVE_READ_TOKEN is not set" in gate["run"] and "exit 1" not in gate["run"] and gate["id"] == "gate"
+    assert "ARCHIVE_READ_TOKEN is not set" in gate["run"] and "exit 1" in gate["run"] and gate["id"] == "gate"
     assert all(s.get("if", "").startswith("steps.gate.outputs.active == 'true'") for s in steps[1:])
     assert wf["permissions"] == {"contents": "write"}
     assert "git add -A \"$LIVE_DIR\"" in text and "refusing: staged paths outside live/" in text
     assert text.count("secrets.ARCHIVE_READ_TOKEN") == 2 and "ghp_" not in text and "github_pat_" not in text
 
 
-def test_workflow_gate_script_really_exits_zero_with_an_empty_secret():
+def test_workflow_gate_script_really_fails_with_an_empty_secret():
     run = yaml.safe_load((ROOT / ".github/workflows/muse_live_refresh.yml").read_text())["jobs"]["refresh"]["steps"][0]["run"]
     p = subprocess.run(["bash", "-c", run], env={"ARCHIVE_READ_TOKEN": "", "GITHUB_OUTPUT": "/dev/stdout", "PATH": "/usr/bin:/bin"}, capture_output=True, text=True)
-    assert p.returncode == 0 and "active=false" in p.stdout and "skipped" in p.stdout
+    assert p.returncode == 1 and "active=true" not in p.stdout and "ARCHIVE_READ_TOKEN is not set" in p.stdout     # a skip must not look like a success
 
 
 def test_registry_entry_and_data_only_allowance_are_in_place():
