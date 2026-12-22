@@ -1,9 +1,9 @@
 """W170.3 — how far does the price move before vs after we hold availability news? EXPLORATORY, read-only, no orders.
 
 Inputs (all free): Muse snapshots (committed), NHL games / box / rosters parquet, hoopR NBA player_box_2027.parquet, nflverse snap_counts_2026.csv,
-the local price archive (rung choice only) and Kalshi's public 1-minute candlesticks (every price used in the read; cached under --work).
+the local price archive (rung choice only) and Kalshi's public 1-minute candlesticks (every price used in the read; cached in the git-ignored work/ beside this file).
 
-    PYTHONPATH=src python3 12_EXPLORATORY/info_arrival/run_w170_3.py --work <dir> --archive <PRICE_ARCHIVE> --nhl <dir> --nba <parquet> --nfl <csv>
+    PYTHONPATH=src python3 12_EXPLORATORY/info_arrival/run_w170_3.py --archive <PRICE_ARCHIVE> --nhl <dir> --nba <parquet> --nfl <csv>
 """
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import glob
 import json
 import random
 import statistics
+import sys
 import time
 import unicodedata
 import urllib.request
@@ -21,6 +22,8 @@ from pathlib import Path
 
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.io_jsonl import open_jsonl
 from prediction_market_bot.quant import money
 from prediction_market_bot.timeparse import parse_ts
@@ -289,11 +292,11 @@ def candles(cache: Path, ticker: str, start: float, end: float):
         for attempt in range(5):
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "research-client"}), timeout=30) as resp:
-                    f.write_bytes(resp.read())
+                    safe_out(f).write_bytes(resp.read())
                 break
             except Exception as exc:  # noqa: BLE001
                 if getattr(exc, "code", None) == 404:
-                    f.write_text('{"candlesticks": [], "http": 404}')
+                    safe_out(f).write_text('{"candlesticks": [], "http": 404}')
                     break
                 if attempt == 4:
                     raise
@@ -463,10 +466,11 @@ def report(rows_, rng):
 
 def main():
     ap = argparse.ArgumentParser()
-    for a in ("work", "archive", "nhl", "nba", "nfl"):
+    for a in ("archive", "nhl", "nba", "nfl"):
         ap.add_argument("--" + a, type=Path, required=True)
     args = ap.parse_args()
-    cache = args.work / "candles"
+    work = safe_out("info_arrival/work")
+    cache = work / "candles"
     cache.mkdir(parents=True, exist_ok=True)
     drop: Counter = Counter()
     raw = nhl_events(args.nhl, drop) + nba_events(args.nba, drop) + nfl_events(args.nfl, drop)
@@ -487,7 +491,7 @@ def main():
             if r:
                 r["two_sided"] = (e["sport"], e["day"], e["opp"]) in teams
                 out.append(r)
-    (args.work / "rows.json").write_text(json.dumps(out))
+    safe_out(work / "rows.json").write_text(json.dumps(out))
     print("drops:", json.dumps(dict(sorted(drop.items())), indent=1))
     report(out, random.Random(1703))
 
