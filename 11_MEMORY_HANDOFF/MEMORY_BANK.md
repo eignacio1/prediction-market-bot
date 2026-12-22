@@ -17,6 +17,7 @@
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
 **Last reviewed:** 2026-12-22T20:19:00Z (W170.2-ADDON — W170.2: modal outcome lines added to the three H-DESK pre-registrations before the first row; PR 857 awaits merge) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T2019Z_W170_2_MODAL.md` for full session detail.
+**Last reviewed:** 2026-12-22T19:14:39Z (W170.3 — W170.3: availability at Muse's timing is a pre-game prior, not a timing edge; 10/10 net tests below zero) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T1914Z_W170_3.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.

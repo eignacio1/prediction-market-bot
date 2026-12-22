@@ -60,3 +60,4 @@ Mostly no, on what we measured. One exception: very likely NFL team totals two h
 
 ## W170.2 — predictions written down before the timing tests start (PROOF)
 We wrote down what we expect from the three "wait to bet" tests before their first data: each should show a cheaper price, with about a 2 in 10 chance each of not. A cheaper price is not a profit. It only counts if PR #857 is merged before 4:00 PM today. No real money involved.
+- W170.3 (auto): W170.3: availability at Muse's timing is a pre-game prior, not a timing edge; 10/10 net tests below zero
