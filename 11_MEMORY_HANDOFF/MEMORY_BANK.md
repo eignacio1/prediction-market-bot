@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-22T02:15:00Z (W167.4 — Game-family route table measured: engine earns (vs generic) on 5 of 12, beats the mid on none; NBA routes to generic on all four; NFL spread rides the market.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T0215Z_W167_4.md` for full session detail.
+**Last reviewed:** 2026-12-22T01:39:00Z (W167.3 — W167.3: NFL inactives enter player layer (PIT, unwired); teammate log loss worse, not a test. PR #840 open) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T0139Z_W167_3.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
