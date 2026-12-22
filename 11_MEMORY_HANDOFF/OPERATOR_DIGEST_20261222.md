@@ -20,3 +20,21 @@
 **Your decision:** none needed.
 
 **Worth knowing:** the first real run will rest on a very small stretch of data (about two days of trade records).
+
+## W168.1 (engine prices for every slate)
+
+**What changed:** built a once-a-day run that prices the next NFL, NBA and NHL slates. It is not switched on yet (PR #846, not merged).
+
+**Your money:** no change, zero real money at risk.
+
+**Your decision:** none; you already approved the install.
+
+**Worth knowing:** NBA currently fails on the server, and some afternoon games will get prices without a timing band.
+
+**North star:** breadth, once installed.
+
+19 other branches are still unlanded on GitHub; they are listed by group in the handoff.
+**W168.3 (desk rounds, moves EXECUTION):** I replayed two questions on past results, at quoted prices with no real fills.
+When to bet: 7 of 115 slices did better by waiting, mostly until under 2 hours before start. What to bet: no market group clearly beat the current mix (0 of 32).
+Longshots lost slightly while the rest made slightly money. These are leads to test, not proof. Zero real money at risk.
+The work is in PR #843, not yet merged.

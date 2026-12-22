@@ -3177,7 +3177,7 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **What:** `board_anchor/engine_draws.py` and `scripts/board_draws_produce.py` defaulted the NBA raw path to `data/raw/nba`; the schedule is in `exp_output/NBA_EVENTS/raw`.
 **Fix:** default changed in both.
 ### GG-2164 — NFL draws key players by gsis id, the pricer looks them up by Kalshi code: every NFL player-prop rung misses
-**Status:** OPEN · **Severity:** HIGH (NFL prop engine price and the routed engine_rung shape never apply)
+**Status:** RESOLVED (W168.1, 2026-12-21; verified locally, not on the box) · `producers._key_by_code` re-keys NFL players by Kalshi code, with a test; NFL run on 26DEC24HOUPHI shows `ok` on REC and RECYDS rungs · **Severity:** HIGH (NFL prop engine price and the routed engine_rung shape never applied)
 **Opened:** 2026-12-21 · W167.2 · **Pillar:** EXECUTION / BREADTH
 **What:** `nfl_engine/draws_adapter.py` stores players under the gsis id (`inputs_stamp["player_codes"]` carries the map);
 `board_draws/price.py` `_player` and `prop_shapes._engine_rung_prices` look up (side, Kalshi code, stat). Every NFL prop row returns
@@ -3187,10 +3187,22 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Measure:** ok rungs / priced rungs for nfl REC + RECYDS (0 / 226 on the 12-21 snapshot).
 
 ### GG-2165 — NFL draws carry no tip time: every NFL board prop row has band None
-**Status:** OPEN · **Severity:** HIGH (no NFL prop row can be ordered or horizon-routed)
+**Status:** RESOLVED (W168.1, 2026-12-21; verified locally, not on the box) · `finalize` stamps `tip_utc` for every sport, with a test; 192 of 192 NFL rows band T1 with the clock at 14 h before kickoff (at 70 h they are correctly outside every band) · **Severity:** HIGH (no NFL prop row could be ordered or horizon-routed)
 **Opened:** 2026-12-21 · W167.2 · **Pillar:** EXECUTION / BREADTH
 **What:** `board_draws/producers.py` adds `inputs_stamp["tip_utc"]` on its common path; `produce_nfl` does not pass through it, so
 `run_board_challenger.py` computes no band and NFL board rows route `NO_BET started_or_unparseable`.
 **Fix:** stamp `tip_utc` on NFL draws from the schedule.
 **Close when:** NFL challenger rows carry a band.
 **Measure:** NFL prop rows with a band (0 / 372 on the 12-21 snapshot).
+
+---
+
+### GG-2166 — NBA draws producer builds 0 games on the box: the raw files it loads are not there
+**Status:** OPEN · **Severity:** HIGH (the scheduled NBA step will fail every day until fixed)
+**Opened:** 2026-12-21 · W168.1 · **Pillar:** BREADTH
+**What:** box result `20261222T040659Z_board_draws_scratch_run`: NBA built 0 of 3, `ValueError: No objects to concatenate` on every game.
+Inferred cause (not verified on the box): `nba_engine/live.py` `load_history` finds no schedule / team_box parquet under `NBA_EVENTS/raw`.
+GG-2163 pointed the default there, and the live `nba_engine` crons pass the same `--raw`; what that directory holds on the box was not listed.
+**Fix:** put the raw files the loader needs on the box, or point the loader at what the box holds.
+**Close when:** a box NBA producer run writes draws for its next slate.
+**Measure:** NBA games with draws on the box (0 / 3 on 12-22).
