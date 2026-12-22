@@ -87,6 +87,13 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** Operator 12-08 16:16 PT ("so we can layer accordingly"). Post-incident is the thinnest phase: the forward fill sample stalled 5 days unseen and arm_orders_read now times out on the box (exit 124). First use: find why fills collapsed after 12-03 (NBA team totals 0 fills, NHL totals 1). | Wave 154.1 (SW-11, 12-09).
 - **source:** SW-10 D12
 
+### B-206 · Research desk: Program DESK (deployment theses tested in explore / confirm / deploy zones, paired against a baseline on the same logged opportunities). W167.6 builds the thesis registry and the policy replay harness; later waves explore How / When first, then What / With what, then How much (research only)
+
+- order 103 · lane: quant · rank: execution · wave: 167
+- **measure:** PROOF P1-P3 (theses at a scored look) and EXECUTION E2 (net per contract by policy); DEPTH D3 (challengers ready per arm)
+- **why:** Operator 12-21 17:02 PT: a quant / market research set-up 'built on exploring a multitude of different deployment hypothesis', 'dynamic enough to iterate with progress as granularity becomes clearer but ... enough shape that structurally the hypotheses hold enough weight to explore'. Whiteboard: https://claude.ai/artifact/E2NbuqVdaRpK22buus2toj
+- **source:** operator 2026-12-21 17:02 / 17:05 PT; HYPOTHESIS_DOCTRINE II.10
+
 ## NEXT — drawn into the next wave or two
 
 ### B-134 · Muse goalie / referee files on the box: vendor the small snapshot files at the pinned SHA (window recommends) or a read-only token; pin bump past 2026-11-24 after Muse resumes 11-30

@@ -42,7 +42,7 @@ looks 53/105/158/210. NFL cannot pass look 1 this season. The look scorer is not
    `deploy/demo_fill.env`. Until then, and until the board challenger is scheduled, the installed line places nothing.
 
 ## Limits to know
-- d6_read and the dashboards do not count engine orders (separate log).
+- d6_read does not count engine orders (separate log). The Live Terminal on main already reads this log (`ORDER_STREAMS` in `scripts/web_dashboard.py`).
 - The other-stream skip is one-way: the game-arm or props cron can still order a market after this stream did.
 
 ## Not verified
