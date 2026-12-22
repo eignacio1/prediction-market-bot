@@ -130,11 +130,11 @@ def main(argv=None) -> int:
         if p not in basenames and not NEW_HINT.search(line_of(p)):
             findings.append(f"SCRIPT not found anywhere: {p}  | {line_of(p)}")
     for sw in sorted(set(SWITCH_RE.findall(body))):
-        if not grep_repo(sw, ["src", "scripts", "deploy"]):
+        if not grep_repo(sw, ["src", "scripts", "deploy"]) and not NEW_HINT.search(line_of(sw)):
             findings.append(f"SWITCH not read anywhere in src/ scripts/ deploy/: {sw}  | {line_of(sw)}")
     for tid in sorted(set(ID_RE.findall(body))):
         where = ["03_DECISIONS", "02_ARCHITECTURE_DESIGN", "04_EXECUTION/ROLLING_BACKLOG.json", "05_RESEARCH_EXPERIMENTS", "12_EXPLORATORY"]
-        if not grep_repo(tid, where):
+        if not grep_repo(tid, where) and not NEW_HINT.search(line_of(tid)):
             findings.append(f"ID unknown to the gap log / doctrine / backlog / experiments: {tid}  | {line_of(tid)}")
     tasks_src = (ROOT / "scripts" / "box_tasks.py").read_text()  # ledger-read-ok: source file, not a ledger
     for t in sorted(set(TASK_RE.findall(body))):

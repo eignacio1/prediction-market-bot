@@ -67,3 +67,7 @@ def test_ci_wait_and_future_time_lines_fail_unless_negated(tmp_path, capsys):
 
 def test_text_without_blocks_skips_structure(tmp_path, capsys):
     assert _run(tmp_path, "Read `scripts/box_tasks.py`.") == 0
+
+
+def test_new_switch_and_id_are_allowed(tmp_path, capsys):
+    assert _run(tmp_path, "Add a new switch PM_BRAND_NEW_ZZ and a new hypothesis H-BRAND-NEW-ZZ-1.") == 0
