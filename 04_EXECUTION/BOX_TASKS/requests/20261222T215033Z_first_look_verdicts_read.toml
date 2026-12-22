@@ -1,0 +1,2 @@
+task = "first_look_verdicts_read"
+note = "SW-12: were the 12 engine-cell second looks due 12-15..12-20 (LOOK_DAY.md) scored? Reads one saved JSON"
