@@ -278,8 +278,11 @@ def collect_findings() -> tuple[list[str], int]:
                     f"{doc_id}: doc says resolved but register row still reads "
                     f"PENDING (the original GG-126 failure)"
                 )
+            # GG-312 / W169.6: an addendum shares its parent's ADR id, so the row's
+            # date cell records the PARENT's status, not the addendum's.
             if (
                 not resolved
+                and "_ADDENDUM" not in path.name
                 and UNRESOLVED_PAT.search(status)
                 and is_resolved(date_cell)
             ):

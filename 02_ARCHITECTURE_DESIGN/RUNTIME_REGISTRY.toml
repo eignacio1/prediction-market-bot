@@ -1750,6 +1750,36 @@ mirrors = ["deploy/cron.board_engines"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_board_engines.py >> logs/board_engines.log 2>&1 ) 9>/tmp/board_engines.lock"
 
 [[component]]
+key = "cron|5 7 * * *|scripts/run_board_engines.py"
+kind = "cron"
+source = "deploy/cron.board_engines"
+status = "paused"
+reviewed = true
+purpose = "W169.4: added pass of run_board_engines.py at 5 7 * * * so tips before 15Z and 19-23Z get a pre-game band (see the 0 11 entry). Challenger only: no order, sizing or kelly. PAUSED until board_engines_install runs."
+pillar = "BREADTH"
+writes = ["logs/board_engines.log", "exp_output/BOARD_ENGINES/RUNS.jsonl", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl", "exp_output/PRICE_ARCHIVE/"]
+alarm = "staleness: SURFACE BUDGET goes RED if logs/board_engines.log is older than 26h once installed; a failed sport is a status=failed:* line in RUNS.jsonl, read with board_engines_read"
+max_age_h = "26"
+schedule = "5 7 * * *"
+mirrors = ["deploy/cron.board_engines"]
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_board_engines.py >> logs/board_engines.log 2>&1 ) 9>/tmp/board_engines.lock"
+
+[[component]]
+key = "cron|30 14 * * *|scripts/run_board_engines.py"
+kind = "cron"
+source = "deploy/cron.board_engines"
+status = "paused"
+reviewed = true
+purpose = "W169.4: added pass of run_board_engines.py at 30 14 * * * so tips before 15Z and 19-23Z get a pre-game band (see the 0 11 entry). Challenger only: no order, sizing or kelly. PAUSED until board_engines_install runs."
+pillar = "BREADTH"
+writes = ["logs/board_engines.log", "exp_output/BOARD_ENGINES/RUNS.jsonl", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl", "exp_output/PRICE_ARCHIVE/"]
+alarm = "staleness: SURFACE BUDGET goes RED if logs/board_engines.log is older than 26h once installed; a failed sport is a status=failed:* line in RUNS.jsonl, read with board_engines_read"
+max_age_h = "26"
+schedule = "30 14 * * *"
+mirrors = ["deploy/cron.board_engines"]
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_board_engines.py >> logs/board_engines.log 2>&1 ) 9>/tmp/board_engines.lock"
+
+[[component]]
 key = "cron|manual (default OFF, never scheduled)|scripts/run_board_challenger.py"
 kind = "cron"
 source = "scripts/run_board_challenger.py"

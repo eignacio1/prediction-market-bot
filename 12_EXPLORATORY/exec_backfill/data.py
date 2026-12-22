@@ -7,6 +7,8 @@ Sources (all production; the demo venue is a separate exchange, GG-2073):
   depth   exp_output/PRICE_ARCHIVE/depth_<day>.jsonl[.gz]              SAMPLED per family per run (not continuous): top-of-book contracts per side
   prints  exp_output/TRADE_PRINTS/<day>.jsonl[.gz]                     public production trades, forward from 2026-11-10, PRINT_SERIES only, inside
                                                                         a market's 3 h pre-start window (archive_dense_capture.PRINT_SERIES)
+          exp_output/TRADE_PRINTS/history/<day>.jsonl.gz               pulled after the fact per ticker (archive_dense_capture --mode history, W169.5);
+          exp_output/TRADE_PRINTS/_covered.jsonl                       the tickers and spans that pull covers
 """
 from __future__ import annotations
 
@@ -121,21 +123,48 @@ def _norm_print(t: dict) -> Optional[dict]:
 
 
 def load_prints(tape: Path, tickers: Set[str], days: Iterable[str]) -> Tuple[Dict[str, List[dict]], Set[int]]:
-    """(ticker -> prints sorted by ts, alive) where ``alive`` is the set of UTC minutes in which the capture wrote ANY print (any ticker):
-    the proxy for "the tape was being recorded then" (a market with no print in an alive minute is a real "no", not a gap)."""
+    """(ticker -> prints sorted by ts, alive) where ``alive`` is the set of UTC minutes in which the forward capture wrote ANY print (any ticker):
+    the proxy for "the tape was being recorded then". Per-ticker history prints are read too but never mark a minute alive; a trade_id is kept once."""
     out: Dict[str, List[dict]] = {}
     alive: Set[int] = set()
+    seen: Set[str] = set()
     for day in days:
-        for r in _lines(Path(tape) / ("%s.jsonl" % day)):
-            n = _norm_print(r)
-            if n is None:
-                continue
-            alive.add(int(n["ts"] // 60))
-            if r.get("ticker") in tickers:
+        for sub in ("", "history"):
+            for r in _lines(Path(tape) / sub / ("%s.jsonl" % day)):
+                n = _norm_print(r)
+                if n is None:
+                    continue
+                if not sub:
+                    alive.add(int(n["ts"] // 60))
+                if r.get("ticker") not in tickers:
+                    continue
+                tid = r.get("trade_id")
+                if tid:
+                    if tid in seen:
+                        continue
+                    seen.add(tid)
                 out.setdefault(r["ticker"], []).append(n)
     for v in out.values():
         v.sort(key=lambda x: x["ts"])
     return out, alive
+
+
+def load_coverage(tape: Path) -> Dict[str, List[Tuple[float, float]]]:
+    """ticker -> spans the per-ticker history pull holds every print of."""
+    out: Dict[str, List[Tuple[float, float]]] = {}
+    for r in _lines(Path(tape) / "_covered.jsonl"):
+        try:
+            out.setdefault(r["ticker"], []).append((float(r["from"]), float(r["to"])))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+def covered(ticker: str, ts: float, lifetime: float, alive: Set[int], print_series, coverage: dict, tape_from: float = 0.0) -> bool:
+    """True when a missing print is a real "no": the history pull holds the ticker over the order's whole life, or the forward capture was running."""
+    if any(a <= ts and ts + lifetime <= b for a, b in coverage.get(ticker, ())):
+        return True
+    return ts >= tape_from and tape_covered(ticker, ts, lifetime, alive, print_series)
 
 
 def tape_covered(ticker: str, ts: float, lifetime: float, alive: Set[int], print_series) -> bool:

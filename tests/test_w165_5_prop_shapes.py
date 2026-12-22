@@ -356,7 +356,9 @@ def test_hypothesis_doctrine_has_one_routing_line_per_routed_pair_that_agrees_wi
         mine = [l for l in rows if l.startswith(f"| ROUTE-PROP-{sport.upper()}-{stat.upper()} |")]
         assert len(mine) == 1, (sport, stat)
         assert f"**Routed to {r['shape']}" in mine[0] and f"({r['evidence']['id']}," in mine[0]
-    assert "Last reviewed:** 2026-12-19" in text.split("\n", 3)[2]
+    import re as _re   # the routing rows were dated 2026-12-19; later edits move the header forward, never back (W169.1 broke the pin)
+    m = _re.search(r"Last reviewed:\*\* (\d{4}-\d{2}-\d{2})", text.split("\n", 3)[2])
+    assert m and m.group(1) >= "2026-12-19"
 
 
 # ---------------------------------------------------------------------------------------------------------------- stretch: combo routes

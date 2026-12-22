@@ -24,11 +24,15 @@ from __future__ import annotations
 
 import json
 import os
+from dataclasses import replace
+from functools import lru_cache
 from typing import Callable, Iterable, Mapping, Optional
 
+from prediction_market_bot.board_draws import game_routes as GR
 from prediction_market_bot.board_draws import legs as L
 from prediction_market_bot.board_draws import price as P
-from prediction_market_bot.decision_trees.router import Evidence, Situation, route_dual
+from prediction_market_bot.decision_trees.leaf_map import DeltaSplits
+from prediction_market_bot.decision_trees.router import Evidence, Situation, route, route_dual, route_record
 
 SWITCH = "PM_BOARD_CHALLENGER"
 SCHEMA_V1 = "board_challenger.v1"
@@ -60,8 +64,13 @@ FIELDS = {
     "prop_shape_route": "routed | provisional | unmeasured: the status of the route row that priced it (prop_shapes.STATUS RULE); unmeasured = the flagged generic default",
     "prop_shape_p": "P(yes) from that shape, level solved at the ladder's main rung (engine_rung: draws tilted to it); None when unpriced",
     "prop_shape_status": "ok | fallback:<generic>:<why> | engine_unavailable:<why> | no_two_sided_main_rung | level_unsolved",
+    # --- v2, W169.4 (full-game legs of the families game_routes sends to the engine; None otherwise) ---
+    "gap_route": "{gap: engine_p - anchored_p, bin, changed: tree or side differs from the serving/engine route without the split, route: route_record}; challenger only",
 }
 COMBO_SOURCE = "combo"
+# W169.4: the engine-gap split, challenger only. Its own frozen table (delta_split_config.json belongs to H-ANCHOR-CMP-1 and is not touched).
+GAP_SPLIT_CONFIG = os.path.join(os.path.dirname(os.path.dirname(__file__)), "decision_trees", "leaf_maps", "engine_gap_w169.json")
+_FAMILY_OF_KIND = {"ml": "moneyline", "spread": "spread", "total": "total", "team_total": "team_total"}
 # W163.1: row_source "combo" = one row per Kalshi combo (MVE), built by scripts/run_pot_of_gold.py via ``build_combo_row``. Same schema id (v2); a v2
 # reader that ignores unknown keys reads it, ``normalize_row`` passes it through. A combo row has its OWN key set (a combo is not a single leg).
 COMBO_FIELDS = {
@@ -110,7 +119,7 @@ def build_combo_row(*, ticker: str, collection: str, game_keys, legs, same_game:
 
 
 PROP_SHAPE_KEYS = ("prop_shape", "prop_shape_evidence", "prop_shape_route", "prop_shape_p", "prop_shape_status")
-V2_ONLY = ("anchored_p", "anchored_mc_se", "anchor_status", "anchor_ess", "anchor_on", "quote_ts", "row_source", "engine_route_basis") + PROP_SHAPE_KEYS
+V2_ONLY = ("anchored_p", "anchored_mc_se", "anchor_status", "anchor_ess", "anchor_on", "quote_ts", "row_source", "engine_route_basis", "gap_route") + PROP_SHAPE_KEYS
 
 
 def enabled() -> bool:
@@ -143,7 +152,8 @@ def anchor_fn_from(quotes_for: Callable[[str, str], Iterable], *, player_rungs: 
 def situation_from_row(row: Mapping, tier: Optional[str], prev_mid: Optional[float] = None) -> Situation:
     """The same field mapping ``decision_trees/shadow_route.route_row`` uses, with the serving price as ``model_p``."""
     series = row.get("series_ticker") or str(row["market_ticker"]).split("-")[0]
-    return Situation(sport=row.get("sport", ""), family=series, ticker=row["market_ticker"], event=row["event_ticker"], tier=tier,
+    # board rows carry legs' lower-case sport; the leaf map and the skill table are keyed upper-case
+    return Situation(sport=str(row.get("sport") or "").upper(), family=series, ticker=row["market_ticker"], event=row["event_ticker"], tier=tier,
                      yes_bid=row["yes_bid"], yes_ask=row["yes_ask"], half_spread=row.get("half_spread"), model_p=row.get("p_yes"),
                      market_type=row.get("market_type"), band=row.get("band"), prev_mid=prev_mid)
 
@@ -178,10 +188,33 @@ def price_weighted(draws, leg, anchored) -> dict:
 
 def _engine_only_dual(s: Situation, ev: Evidence, route_p: Optional[float]) -> dict:
     """The dual record when there is no serving price: only the engine route (the router is called on the engine p, never on a missing one)."""
-    from dataclasses import replace
-    from prediction_market_bot.decision_trees.router import route, route_record
     e = route_record(route(replace(s, model_p=route_p), ev)) if route_p is not None else None
     return {"serving_p": None, "engine_p": route_p, "serving": None, "engine": e, "same_tree": None, "same_side": None, "same_leaf": None}
+
+
+@lru_cache(maxsize=1)
+def gap_splits() -> DeltaSplits:
+    return DeltaSplits.load(GAP_SPLIT_CONFIG)
+
+
+def gap_route(s: Situation, ev: Evidence, leg, *, route_p: Optional[float], engine_p: Optional[float], anchored_p: Optional[float],
+              splits: Optional[DeltaSplits] = None) -> Optional[dict]:
+    """W169.4: the route with the engine-vs-market gap as a layer-2 split, logged beside the route without it. None for a leg outside the
+    engine-routed families. The gap is engine minus anchored market; with no anchored price there is no gap. Nothing here orders or sizes."""
+    fam = _FAMILY_OF_KIND.get(leg.kind)
+    if fam is None or leg.period or GR.route_for(str(s.sport).lower(), fam)["route"] != "engine":
+        return None
+    splits = gap_splits() if splits is None else splits
+    if engine_p is None or anchored_p is None or route_p is None:
+        return {"gap": None, "bin": None, "changed": False, "route": None}
+    gap = engine_p - anchored_p
+    s2 = replace(s, model_p=route_p, engine_delta=gap)
+    evc = replace(ev, delta_splits=splits)
+    r = route(s2, evc)
+    if any(str(x).startswith("delta_arm:") for x in r.reasons):
+        r = route(replace(s2, model_p=engine_p), evc)   # a MODEL_FADE arm picks its side from the engine, not from the market's own price
+    base = route(replace(s, model_p=route_p), ev)
+    return {"gap": gap, "bin": splits.bin_of(gap), "changed": (r.tree, r.side) != (base.tree, base.side), "route": route_record(r)}
 
 
 def build_row(row: Mapping, draws, ev: Evidence, *, tier: Optional[str], now_iso: str, prev_mid: Optional[float] = None,
@@ -233,7 +266,8 @@ def build_row(row: Mapping, draws, ev: Evidence, *, tier: Optional[str], now_iso
             "anchored_p": ap, "anchored_mc_se": ase, "anchor_status": astatus,
             "anchor_ess": None if anchored is None else float(getattr(anchored, "ess", 0.0)),
             "anchor_on": None if anchored is None else list(getattr(anchored, "anchored_on", ())), "quote_ts": quote_ts,
-            "row_source": row_source, "engine_route_basis": basis, **psh}
+            "row_source": row_source, "engine_route_basis": basis, **psh,
+            "gap_route": gap_route(s, ev, leg, route_p=route_p, engine_p=pe, anchored_p=ap)}
 
 
 def normalize_row(r: Mapping) -> dict:

@@ -1,0 +1,493 @@
+{
+ "fit_through": "2026-11-30",
+ "props": {
+  "points": {
+   "offset": 0.6474,
+   "fit_n": 6466,
+   "fit_games": 143,
+   "test": {
+    "n": 5091,
+    "games": 112,
+    "yes_rate": 0.4313,
+    "logloss": {
+     "raw": 0.582,
+     "level": 0.54849,
+     "mid": 0.51298
+    },
+    "mean_p": {
+     "raw": 0.334,
+     "level": 0.4262,
+     "mid": 0.4215
+    },
+    "level_minus_raw": [
+     -0.03351,
+     -0.04137,
+     -0.02544
+    ],
+    "level_minus_mid": [
+     0.03551,
+     0.02682,
+     0.0447
+    ],
+    "raw_minus_mid": [
+     0.06902,
+     0.0558,
+     0.08284
+    ]
+   }
+  },
+  "rebounds": {
+   "offset": 0.2664,
+   "fit_n": 7066,
+   "fit_games": 143,
+   "test": {
+    "n": 5589,
+    "games": 112,
+    "yes_rate": 0.4564,
+    "logloss": {
+     "raw": 0.48782,
+     "level": 0.48385,
+     "mid": 0.47546
+    },
+    "mean_p": {
+     "raw": 0.4205,
+     "level": 0.4627,
+     "mid": 0.4667
+    },
+    "level_minus_raw": [
+     -0.00397,
+     -0.00741,
+     -0.00043
+    ],
+    "level_minus_mid": [
+     0.0084,
+     0.00331,
+     0.01376
+    ],
+    "raw_minus_mid": [
+     0.01237,
+     0.00578,
+     0.01935
+    ]
+   }
+  },
+  "assists": {
+   "offset": 0.3788,
+   "fit_n": 5219,
+   "fit_games": 143,
+   "test": {
+    "n": 4323,
+    "games": 112,
+    "yes_rate": 0.393,
+    "logloss": {
+     "raw": 0.45248,
+     "level": 0.44382,
+     "mid": 0.43137
+    },
+    "mean_p": {
+     "raw": 0.3424,
+     "level": 0.3982,
+     "mid": 0.3861
+    },
+    "level_minus_raw": [
+     -0.00867,
+     -0.01342,
+     -0.0036
+    ],
+    "level_minus_mid": [
+     0.01244,
+     0.00715,
+     0.01775
+    ],
+    "raw_minus_mid": [
+     0.02111,
+     0.01414,
+     0.028
+    ]
+   }
+  },
+  "threes": {
+   "offset": 0.4175,
+   "fit_n": 7131,
+   "fit_games": 143,
+   "test": {
+    "n": 5667,
+    "games": 112,
+    "yes_rate": 0.3676,
+    "logloss": {
+     "raw": 0.47525,
+     "level": 0.46292,
+     "mid": 0.45517
+    },
+    "mean_p": {
+     "raw": 0.3086,
+     "level": 0.368,
+     "mid": 0.3569
+    },
+    "level_minus_raw": [
+     -0.01233,
+     -0.01757,
+     -0.00725
+    ],
+    "level_minus_mid": [
+     0.00775,
+     0.00236,
+     0.01315
+    ],
+    "raw_minus_mid": [
+     0.02008,
+     0.01335,
+     0.02653
+    ]
+   }
+  },
+  "all": {
+   "test": {
+    "n": 20670,
+    "games": 112,
+    "yes_rate": 0.4126,
+    "logloss": {
+     "raw": 0.50018,
+     "level": 0.48566,
+     "mid": 0.46992
+    },
+    "mean_p": {
+     "raw": 0.3522,
+     "level": 0.4142,
+     "mid": 0.4086
+    },
+    "level_minus_raw": [
+     -0.01452,
+     -0.01805,
+     -0.01081
+    ],
+    "level_minus_mid": [
+     0.01574,
+     0.01175,
+     0.01976
+    ],
+    "raw_minus_mid": [
+     0.03026,
+     0.0247,
+     0.03601
+    ]
+   }
+  }
+ },
+ "games": {
+  "moneyline": {
+   "offset": -0.0,
+   "fit_n": 482,
+   "fit_games": 241,
+   "test": {
+    "n": 224,
+    "games": 112,
+    "yes_rate": 0.5,
+    "logloss": {
+     "raw": 0.66418,
+     "level": 0.66418,
+     "mid": 0.66204
+    },
+    "mean_p": {
+     "raw": 0.5,
+     "level": 0.5,
+     "mid": 0.5003
+    },
+    "level_minus_raw": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "level_minus_mid": [
+     0.00214,
+     -0.0281,
+     0.03171
+    ],
+    "raw_minus_mid": [
+     0.00214,
+     -0.0281,
+     0.03171
+    ]
+   }
+  },
+  "spread": {
+   "offset": 0.0369,
+   "fit_n": 7607,
+   "fit_games": 241,
+   "test": {
+    "n": 1900,
+    "games": 60,
+    "yes_rate": 0.2121,
+    "logloss": {
+     "raw": 0.46536,
+     "level": 0.46688,
+     "mid": 0.45044
+    },
+    "mean_p": {
+     "raw": 0.2504,
+     "level": 0.2562,
+     "mid": 0.2476
+    },
+    "level_minus_raw": [
+     0.00152,
+     0.0003,
+     0.0027
+    ],
+    "level_minus_mid": [
+     0.01644,
+     -0.00789,
+     0.04052
+    ],
+    "raw_minus_mid": [
+     0.01491,
+     -0.0095,
+     0.0393
+    ]
+   }
+  },
+  "total": {
+   "offset": -0.3403,
+   "fit_n": 6748,
+   "fit_games": 241,
+   "test": {
+    "n": 3136,
+    "games": 112,
+    "yes_rate": 0.5255,
+    "logloss": {
+     "raw": 0.47103,
+     "level": 0.47559,
+     "mid": 0.45822
+    },
+    "mean_p": {
+     "raw": 0.5403,
+     "level": 0.484,
+     "mid": 0.5007
+    },
+    "level_minus_raw": [
+     0.00456,
+     -0.00919,
+     0.01819
+    ],
+    "level_minus_mid": [
+     0.01737,
+     0.00187,
+     0.03258
+    ],
+    "raw_minus_mid": [
+     0.01281,
+     -0.00561,
+     0.03064
+    ]
+   }
+  },
+  "team_total": {
+   "offset": -0.2694,
+   "fit_n": 9152,
+   "fit_games": 241,
+   "test": {
+    "n": 4256,
+    "games": 112,
+    "yes_rate": 0.5207,
+    "logloss": {
+     "raw": 0.46014,
+     "level": 0.463,
+     "mid": 0.45022
+    },
+    "mean_p": {
+     "raw": 0.5318,
+     "level": 0.4883,
+     "mid": 0.5006
+    },
+    "level_minus_raw": [
+     0.00286,
+     -0.0052,
+     0.0112
+    ],
+    "level_minus_mid": [
+     0.01278,
+     0.00189,
+     0.02394
+    ],
+    "raw_minus_mid": [
+     0.00992,
+     -0.00178,
+     0.02141
+    ]
+   }
+  }
+ },
+ "game_route_rescore": {
+  "moneyline": {
+   "offset_on_anchored": -0.0,
+   "dates": "after 2026-11-30 .. 2026-12-20",
+   "route": "generic",
+   "status": "routed",
+   "frozen_route": "generic",
+   "frozen_status": "routed",
+   "n": 224,
+   "games": 112,
+   "yes_rate": 0.5,
+   "logloss": {
+    "e": 0.65154,
+    "anchored": 0.65154,
+    "g": 0.6439,
+    "m": 0.66204
+   },
+   "mean_p": {
+    "e": 0.5,
+    "anchored": 0.5,
+    "g": 0.5,
+    "m": 0.5003
+   },
+   "e_minus_g": [
+    0.00763,
+    -0.01006,
+    0.0249
+   ],
+   "e_minus_m": [
+    -0.0105,
+    -0.02761,
+    0.0051
+   ],
+   "g_minus_m": [
+    -0.01814,
+    -0.04309,
+    0.00661
+   ],
+   "e_minus_anchored": [
+    -0.0,
+    -0.0,
+    0.0
+   ]
+  },
+  "spread": {
+   "offset_on_anchored": -0.0223,
+   "dates": "after 2026-11-30 .. 2026-12-20",
+   "route": "generic",
+   "status": "provisional",
+   "frozen_route": "generic",
+   "frozen_status": "routed",
+   "n": 1900,
+   "games": 60,
+   "yes_rate": 0.2121,
+   "logloss": {
+    "e": 0.45334,
+    "anchored": 0.45423,
+    "g": 0.44254,
+    "m": 0.45044
+   },
+   "mean_p": {
+    "e": 0.2501,
+    "anchored": 0.2535,
+    "g": 0.2311,
+    "m": 0.2476
+   },
+   "e_minus_g": [
+    0.01081,
+    -0.00082,
+    0.0215
+   ],
+   "e_minus_m": [
+    0.0029,
+    -0.00471,
+    0.00983
+   ],
+   "g_minus_m": [
+    -0.0079,
+    -0.02069,
+    0.0041
+   ],
+   "e_minus_anchored": [
+    -0.00089,
+    -0.00158,
+    -0.00015
+   ]
+  },
+  "total": {
+   "offset_on_anchored": -0.227,
+   "dates": "after 2026-11-30 .. 2026-12-20",
+   "route": "generic",
+   "status": "routed",
+   "frozen_route": "generic",
+   "frozen_status": "routed",
+   "n": 3136,
+   "games": 112,
+   "yes_rate": 0.5255,
+   "logloss": {
+    "e": 0.47383,
+    "anchored": 0.46869,
+    "g": 0.46621,
+    "m": 0.45822
+   },
+   "mean_p": {
+    "e": 0.4841,
+    "anchored": 0.5216,
+    "g": 0.5126,
+    "m": 0.5007
+   },
+   "e_minus_g": [
+    0.00762,
+    -0.00328,
+    0.01876
+   ],
+   "e_minus_m": [
+    0.0156,
+    0.00544,
+    0.02502
+   ],
+   "g_minus_m": [
+    0.00798,
+    -0.00769,
+    0.0226
+   ],
+   "e_minus_anchored": [
+    0.00514,
+    -0.00393,
+    0.01426
+   ]
+  },
+  "team_total": {
+   "offset_on_anchored": -0.1785,
+   "dates": "after 2026-11-30 .. 2026-12-20",
+   "route": "generic",
+   "status": "routed",
+   "frozen_route": "generic",
+   "frozen_status": "routed",
+   "n": 4256,
+   "games": 112,
+   "yes_rate": 0.5207,
+   "logloss": {
+    "e": 0.45963,
+    "anchored": 0.45644,
+    "g": 0.45032,
+    "m": 0.45022
+   },
+   "mean_p": {
+    "e": 0.4884,
+    "anchored": 0.5172,
+    "g": 0.5099,
+    "m": 0.5006
+   },
+   "e_minus_g": [
+    0.00932,
+    0.00172,
+    0.01657
+   ],
+   "e_minus_m": [
+    0.00941,
+    0.00359,
+    0.01531
+   ],
+   "g_minus_m": [
+    9e-05,
+    -0.00918,
+    0.00961
+   ],
+   "e_minus_anchored": [
+    0.00319,
+    -0.00215,
+    0.0087
+   ]
+  }
+ }
+}

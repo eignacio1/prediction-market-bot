@@ -1,0 +1,24 @@
+{
+ "note": "W169.4 challenger only. gap = engine_p - anchored_p. Written by 12_EXPLORATORY/engine_split/replay_w169_4.py; see its README. Empty splits = the challenger route equals the route without the split.",
+ "bin_edges": [
+  -0.05,
+  -0.02,
+  0.02,
+  0.05
+ ],
+ "bin_labels": [
+  "engine_much_below",
+  "engine_below",
+  "agree",
+  "engine_above",
+  "engine_much_above"
+ ],
+ "splits": [
+  {
+   "scope": "NHL|NHL_TEAM_TOTAL|T3",
+   "bin": "engine_below",
+   "arm": "RIDE"
+  }
+ ],
+ "fit_evidence": "replay_w169_4.py, games before 2026-11-06: fit +0.045/contract (26 games, 64 rows), held out +0.092 (10 games, 31 rows), paper taker cost. The held-out figure is selection-biased (kept because positive). NHL_TEAM_TOTAL has no leaf in map v1, so this split cannot act today."
+}

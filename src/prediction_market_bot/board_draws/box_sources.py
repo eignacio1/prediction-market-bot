@@ -18,6 +18,7 @@ NHL   W163.5 (GG-2090): the frozen fit (models/nhl_engine_board_v1.json, fit onc
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
@@ -31,6 +32,10 @@ MAX_QUOTE_AGE_S = 2700            # the archive samples about every 20 min; the 
 # the newest rung up to this age, and the age is stamped ("ladder_age_s"); the live pre-slate producer keeps MAX_QUOTE_AGE_S.
 MAX_QUOTE_AGE_NEXT_SLATE_S = 36 * 3600
 FROZEN_THROUGH = datetime(2026, 4, 13, tzinfo=timezone.utc)   # the frozen v3 / v4 artifacts were fitted through this date (engine_v4_pam docstring)
+# W169.4: W168.4's share-based redistribution of a listed-inactive player's usage, as a versioned draws input. Default OFF = the draws are unchanged
+# and carry no new stamp. A snapshot counts only when written before ``as_of``; with none, the draws are the base draws and the stamp says so.
+AVAILABILITY_FLAG = "PM_NFL_AVAILABILITY"
+NFL_SNAPSHOTS = ROOT / "qualitative_data" / "archive_vendor" / "snapshots" / "live" / "nfl"
 MON = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 
 
@@ -90,16 +95,40 @@ class NbaBoxSource:
                 raise ProducerSkip("no_roster", team)
             rosters[side] = J.JointRoster(tuple(n for _, n, _ in ros), [m for m, _, _ in ros], {s: list(mu[s]) for s in J.STATS}, 0.0)
             names[side] = tuple(n for _, n, _ in ros)
+        avail = self._availability(game, as_of, date, fc, rosters)
         done = c["tg"][c["tg"]["tip_latest"] + COMPLETION_BUFFER <= cut]
         through = utc(pd.Timestamp(done["tip_latest"].max()).to_pydatetime()) if len(done) else as_of    # the last game folded into the ratings
         box_ts = datetime.fromtimestamp((self.props_raw / "box.json").stat().st_mtime, timezone.utc)
         stamps = {"team_game_store": (f"{c['stamp_through'].name} + history", min(through, as_of)),
                   "v3_v4_frozen": (f"v3 {c['art']['sha256'][:12]} / v4 {c['art4']['sha256'][:12]}", FROZEN_THROUGH),
                   "rosters": ("props C2 forecaster over box.json", min(box_ts, as_of))}
+        if avail:
+            stamps["availability"] = avail
         inp = B.GameInputs(game.game_key, game.tip_utc or self.tip_for(game), as_of, B.MeansInput(row, {}, "no_pam_artifact"), rosters["home"], rosters["away"],
                            names["home"], names["away"], stamps)
         model = B.MeansModel(c["p"], c["centers"], None)
         return inp, model
+
+    def _availability(self, game: Game, as_of: datetime, date: str, fc, rosters: dict):
+        """W169.3, PM_NBA_AVAILABILITY (default off: None, rosters and stamps untouched). On: ``rosters`` is updated in place from the
+        last lineup snapshot before ``as_of``, and the stamp says which snapshot, or why nothing was applied."""
+        from prediction_market_bot.nba_engine import availability as AV
+        from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name
+        if not AV.enabled():
+            return None
+        rows = AV.lineup_rows(date)
+        if rows is None:
+            return ("availability not applied: vendored lineup read is off or unverified", as_of)
+        snap = AV.game_snapshot(rows, game.away, game.home, date, as_of)
+        if snap is None:
+            return ("availability not applied: no pre-game lineup snapshot", as_of)
+        for side, team in (("home", game.home), ("away", game.away)):
+            ros = rosters[side]
+            out = {norm_name(x) for x in (fc.out_lookup({"game_date": date, "home": game.home, "away": game.away, "team": team}, as_of) or ())}
+            last = sorted({d for (tm, _n), rs in fc.pl.items() if tm == team for d, _r in rs if d < date})[-10:]
+            frac = [sum(d in last for d, _r in fc.pl.get((team, n), ())) / len(last) if last else 1.0 for n in ros.players]
+            rosters[side] = AV.adjust(ros, snap, side, as_of, [n for n in ros.players if norm_name(n) in out], frac)
+        return (f"muse_lineups {AV.VERSION}", utc(snap["snapshot_at_utc"]))
 
     def _forecaster(self, now: datetime):
         if not hasattr(self, "_fc"):
@@ -111,6 +140,26 @@ class NbaBoxSource:
             fc.out_lookup = _c1_out_lookup(fc)
             self._fc = fc
         return self._fc
+
+
+def nfl_availability(roster, as_of: datetime, home: str, away: str, directory=NFL_SNAPSHOTS) -> tuple:
+    """(roster, stamps). ``home`` / ``away`` are nflverse codes. A listed player leaves the roster (his props are unpriced) and his targets /
+    carries move to teammates by ``player_layer.SHARE_LAMBDA``; the spread and total anchor is untouched."""
+    if os.environ.get(AVAILABILITY_FLAG, "").strip().lower() not in ("1", "true", "on", "yes"):
+        return roster, {}
+    from prediction_market_bot.nfl_engine import player_layer as PL
+    if roster is None:
+        return roster, {"availability": "not_applied:no_player_rates"}
+    try:
+        inactives, src = PL.inactives_as_of(directory, as_of, home, away)
+        if src is None:
+            return roster, {"availability": "not_applied:no_snapshot_before_as_of"}
+        new, rep = PL.apply_inactives(roster, inactives, PL.SHARE_VERSION)
+    except (OSError, ValueError, KeyError) as e:
+        return roster, {"availability": f"not_applied:{type(e).__name__}"}
+    name, _, at = src.partition("@")
+    return new, {"availability": f"{PL.SHARE_VERSION};teams={len(inactives)};matched={len(rep['matched'])};unmatched={len(rep['unmatched'])}",
+                 "availability_inactives": f"{name} @ {at}"}
 
 
 class NflBoxSource:
@@ -200,9 +249,10 @@ class NflBoxSource:
             roster = roster_asof(layer, wk, int(g["season"]), int(g["week"])) if len(wk) else None
         except Exception:  # noqa: BLE001  (no player rates = team-level draws; the player legs come back player_not_in_draws, said in the stamp)
             roster = None
+        roster, avail = nfl_availability(roster, as_of, key[2], key[1])
         stamps = {"ladder_quotes": f"price_archive @ {newest.strftime('%Y-%m-%dT%H:%M:%SZ')}", "ladder_age_s": str(int((as_of - newest).total_seconds())), "ladder_line_total": f"{inp['main_spread_home']:.3f} / {inp['main_total']:.3f}",
                   "weather": f"{inp['weather']['source']} issued {inp['weather']['issued_utc']}", "matchup_book": f"{inp['matchup']['book_id']} through {inp['matchup']['data_through_utc']}",
-                  "library": f"{lib_id} before_season {inp['library']['before_season']}"}
+                  "library": f"{lib_id} before_season {inp['library']['before_season']}", **avail}
         return {"cond": gs.cond, "line": inp["main_spread_home"], "total": inp["main_total"], "home": key[2], "away": key[1], "roster": roster, "stamps": stamps}
 
 

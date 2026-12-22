@@ -115,7 +115,7 @@ def test_wait_for_room_is_bounded():
     assert R.wait_for_room(250, 30, 10, available=lambda: None, sleep=slept.append) is True
 
 
-def test_install_adds_one_line_once_and_uninstall_restores():
+def test_install_adds_each_pass_once_and_uninstall_restores():
     """The cron mirror, the installer's key and the registry entry name the same line."""
     import sys
     from pathlib import Path
@@ -125,8 +125,9 @@ def test_install_adds_one_line_once_and_uninstall_restores():
     conf = inst.CRON_CONF.read_text()
     body = [l for l in conf.splitlines() if l and not l.startswith("#")]
     lines = [inst.aci._rr()._cron_key(l) for l in body]
-    assert [k for k, _ in lines] == [inst.OWN_KEYS[0]]
+    assert [k for k, _ in lines] == list(inst.OWN_KEYS)
     before = "0 1 * * * echo keep\n"
     after = inst.merged_crontab(before, lines)
-    assert after.startswith(before) and after.count("scripts/run_board_engines.py") == 1
+    assert after.startswith(before) and after.count("scripts/run_board_engines.py") == 3
     assert inst.without_block(after) == (before, True)
+    assert inst.without_block(inst.merged_crontab(inst.merged_crontab(before, lines[:1]), lines[1:])) == (before, True)

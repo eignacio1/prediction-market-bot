@@ -10,6 +10,10 @@ Three modes, each a NEW cron line (no existing archive line is edited):
   prints  Kalshi public trade prints (global /markets/trades feed), written forward (W123 H3 had prints only from 11-10).
           W127.4 cut: only the families H3 named (PRINT_SERIES) and only prints inside a market's 3 h pre-start window.
 
+  history (W169.5) prints pulled AFTER the fact, per ticker, only for markets in our order streams and settled shadow /
+          challenger rows: the venue keeps them (/markets/trades, and /historical/trades before its cutoff), so no cron has
+          to watch the tape. A per-ticker coverage manifest makes "no print" a real "no". Not a cron mode.
+
 Output: exp_output/PRICE_ARCHIVE_DENSE/<mode>/<UTC date>.jsonl.gz and exp_output/TRADE_PRINTS/<UTC date>.jsonl.gz.
 Rows are appended as gzip members (readable by gzip.open / io_jsonl.open_jsonl). Every row carries event timestamps
 (run_ts, plus occurrence_datetime / close_time / open_time for snapshots, created_time for prints).
@@ -23,14 +27,17 @@ Public, unauthenticated endpoints only. $0. No orders. --dry-run writes nothing 
 from __future__ import annotations
 
 import argparse
+import glob
 import gzip
 import json
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable
@@ -123,13 +130,22 @@ def snapshot(market: dict, series: str, run_ts: str) -> dict:
 class Http:
     """Counted, paced, retrying GET against the public API."""
 
-    def __init__(self, pause: float = PAUSE_S):
+    def __init__(self, pause: float = PAUSE_S, rps: float | None = None):
         self.pause, self.requests, self.started = pause, 0, time.time()
+        self.gap, self._next, self._lock = (1.0 / rps if rps else 0.0), 0.0, threading.Lock()
+
+    def _wait(self) -> None:
+        """Shared request-rate ceiling across threads; counts the request."""
+        with self._lock:
+            self.requests += 1
+            at = max(self._next, time.time())
+            self._next = at + self.gap
+        time.sleep(max(0.0, at - time.time()))
 
     def __call__(self, path: str, params: dict) -> dict:
         url = f"{BASE}{path}?{urllib.parse.urlencode(params)}"
         for attempt in range(4):
-            self.requests += 1
+            self._wait()
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "pm-dense-capture"}),
                                             timeout=30) as r:
@@ -139,7 +155,7 @@ class Http:
             except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
                 if isinstance(e, urllib.error.HTTPError) and e.code not in (429, 500, 502, 503, 504):
                     raise
-                time.sleep(self.pause * (2 ** attempt) + (2 if getattr(e, "code", 0) == 429 else 0))
+                time.sleep(max(self.pause, 0.5) * (2 ** attempt) + (2 if getattr(e, "code", 0) == 429 else 0))
         raise RuntimeError(f"GET {path} failed after retries")
 
 
@@ -270,6 +286,147 @@ def run_prints(fetch: Fetch, now: datetime, out: Path, dry_run: bool) -> dict:
             "start_map": len(starts), "truncated": bool(pages >= MAX_PRINT_PAGES and cursor)}
 
 
+# ---------------------------------------------------------------- history (W169.5): per-ticker pull after the fact
+HISTORY_DIR = "history"                 # under TRADE_PRINTS; kept apart from the forward feed so it never marks the feed "alive"
+COVERED = "_covered.jsonl"              # one line per ticker fully pulled: {ticker, from, to, prints} (epoch s)
+HISTORY_LEAD_S, HISTORY_TAIL_S = 60, 360   # window mode: before the first decision / after the last (longest resting lifetime 300 s)
+HISTORY_RPS = 8.0                       # under half the documented 20 req/s
+HISTORY_MAX_PAGES = 400
+HISTORY_FLUSH = 250                     # tickers buffered before prints, then their manifest lines, are written
+HISTORICAL_LOOKBACK_S = 30 * 86400      # full mode: a market first decided within this of the cutoff may have listed before it
+KEEP_PRINT = ("ticker", "trade_id", "created_time", "yes_price_dollars", "no_price_dollars", "count_fp", "taker_side")
+
+
+def _epoch(s: Any):
+    t = parse_ts(s)
+    return int(t.timestamp()) if t else None
+
+
+def want_from(ledgers: Iterable[Path], streams: Iterable[Path]) -> dict:
+    """ticker -> [first decision ts, last decision ts] from shadow ledgers (market_ticker, ts_utc) and order streams
+    (ticker, ts; skips are not orders)."""
+    out: dict = {}
+    for paths, tk_key, ts_key in ((ledgers, "market_ticker", "ts_utc"), (streams, "ticker", "ts")):
+        for p in paths:
+            if not Path(p).exists():
+                continue
+            with open(p) as fh:
+                for line in fh:
+                    if '"arm_skip"' in line:
+                        continue
+                    try:
+                        r = json.loads(line)
+                        tk, ts = r[tk_key], _epoch(r[ts_key])
+                    except (ValueError, KeyError, TypeError):
+                        continue
+                    if tk and ts:
+                        w = out.setdefault(tk, [ts, ts])
+                        w[0], w[1] = min(w[0], ts), max(w[1], ts)
+    return out
+
+
+def read_covered(tape: Path) -> dict:
+    out: dict = {}
+    try:
+        with open(tape / COVERED) as fh:
+            for line in fh:
+                try:
+                    r = json.loads(line)
+                    out.setdefault(r["ticker"], []).append((float(r["from"]), float(r["to"])))
+                except (ValueError, KeyError, TypeError):
+                    continue
+    except OSError:
+        pass
+    return out
+
+
+def fetch_ticker(fetch: Fetch, ticker: str, lo: int | None, hi: int, cutoff: int, historical: bool, live: bool):
+    """(prints, complete). ``lo`` None = from listing."""
+    got: dict = {}
+    for path, use in (("/historical/trades", historical), ("/markets/trades", live)):
+        cursor = None
+        for _ in range(HISTORY_MAX_PAGES if use else 0):
+            params = {"ticker": ticker, "max_ts": hi, "limit": 1000}
+            if lo is not None:
+                params["min_ts"] = lo
+            if cursor:
+                params["cursor"] = cursor
+            d = fetch(path, params)
+            for t in d.get("trades") or []:
+                got[t.get("trade_id")] = {k: t[k] for k in KEEP_PRINT if k in t}
+            cursor = d.get("cursor") or None
+            if not cursor or not d.get("trades"):
+                break
+        if use and cursor:
+            return list(got.values()), False
+    return list(got.values()), True
+
+
+def run_history(fetch: Fetch, now: datetime, out: Path, want: dict, *, window: bool = True, max_seconds: float = 3000.0,
+                threads: int = 4, dry_run: bool = False) -> dict:
+    """Pull prints for every wanted ticker not yet covered. Resumable: stops at ``max_seconds`` and reports what is left."""
+    tape = out / "TRADE_PRINTS"
+    have = read_covered(tape)
+    cutoff = _epoch(fetch("/historical/cutoff", {}).get("trades_created_ts")) or 0
+    now_s = int(now.timestamp())
+    todo = []
+    for tk, (a, b) in sorted(want.items(), key=lambda kv: kv[1][0]):
+        need_lo, need_hi = int(a - HISTORY_LEAD_S), int(min(b + HISTORY_TAIL_S, now_s))   # the manifest holds whole seconds
+        if not any(f <= need_lo and t >= need_hi for f, t in have.get(tk, [])):
+            todo.append((tk, need_lo, need_hi))
+
+    def one(item):
+        tk, lo, hi = item
+        if time.time() - t0 > max_seconds:
+            return None
+        try:
+            if window:
+                rows, ok = fetch_ticker(fetch, tk, lo, hi, cutoff, historical=lo < cutoff, live=hi >= cutoff)
+                return tk, lo, hi, rows, ok
+            rows, ok = fetch_ticker(fetch, tk, None, now_s, cutoff, historical=lo < cutoff + HISTORICAL_LOOKBACK_S, live=True)
+            return tk, 0, now_s, rows, ok
+        except Exception:  # noqa: BLE001 -- one bad ticker stays uncovered (unknown), counted
+            return tk, lo, hi, [], False
+
+    days: dict = {}
+    lines: list = []
+    n = {"wanted": len(want), "already": len(want) - len(todo), "pulled": 0, "failed": 0, "prints": 0, "gz_bytes": 0}
+
+    def flush():
+        for day, rows in sorted(days.items()):
+            sink = Sink(tape / HISTORY_DIR, parse_ts(day + "T00:00:00Z"), dry_run)
+            sink.write(rows)
+            n["gz_bytes"] += sink.bytes
+        if lines and not dry_run:   # manifest last: a ticker is covered only once its prints are on disk
+            tape.mkdir(parents=True, exist_ok=True)
+            with open(tape / COVERED, "a") as fh:
+                fh.write("".join(json.dumps(x) + "\n" for x in lines))
+        days.clear()
+        lines.clear()
+
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=max(1, threads)) as pool:
+        for start in range(0, len(todo), HISTORY_FLUSH):
+            if time.time() - t0 > max_seconds:
+                break
+            for res in pool.map(one, todo[start:start + HISTORY_FLUSH]):
+                if res is None:
+                    continue
+                tk, lo, hi, rows, ok = res
+                if not ok:
+                    n["failed"] += 1
+                    continue
+                n["pulled"] += 1
+                n["prints"] += len(rows)
+                for r in rows:
+                    days.setdefault(str(r.get("created_time"))[:10], []).append(r)
+                lines.append({"ticker": tk, "from": lo, "to": hi, "prints": len(rows)})
+            flush()
+            sys.stderr.write("[history] %d/%d pulled, %.0f s\n" % (n["pulled"], len(todo), time.time() - t0))
+    n["left"] = len(todo) - n["pulled"] - n["failed"]
+    return {"mode": "history", "window": window, **n}
+
+
 MODES = {"props": run_props, "games": run_games, "prints": run_prints}
 
 # Cadence each mode runs at per day on the box (calls/day) -- used to extrapolate a dry run. Keep in step with
@@ -279,16 +436,31 @@ RUNS_PER_DAY = {"props": 33, "games": 288, "prints": 288}
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--mode", choices=sorted(MODES), required=True)
+    ap.add_argument("--mode", choices=sorted(MODES) + ["history"], required=True)
+    ap.add_argument("--want", type=Path, help="history: JSON {ticker: [first_ts, last_ts]}; default = read --ledger-glob and --stream")
+    ap.add_argument("--ledger-glob", action="append", help="history: settled ledgers to take tickers from")
+    ap.add_argument("--stream", action="append", type=Path, help="history: order streams to take tickers from")
+    ap.add_argument("--full", action="store_true", help="history: listing to now, not just the decision window")
+    ap.add_argument("--max-seconds", type=float, default=3000.0)
     ap.add_argument("--out", default="exp_output")
     ap.add_argument("--dry-run", action="store_true", help="write nothing; print requests and gz bytes for this one run")
     ap.add_argument("--now", help="override UTC now (tests / replays), ISO-8601")
     args = ap.parse_args(argv)
     now = parse_ts(args.now) or datetime.now(timezone.utc)
-    http = Http()
+    http = Http(pause=0.0, rps=HISTORY_RPS) if args.mode == "history" else Http()
     t0 = time.time()
     try:
-        res = MODES[args.mode](http, now, Path(args.out), args.dry_run)
+        if args.mode == "history":
+            if args.want:
+                want = {k: v[:2] for k, v in json.loads(args.want.read_text()).items()}  # ledger-read-ok: a ticker list of a few MB, not a ledger
+            else:
+                globs = args.ledger_glob or ["exp_output/PREGAME_SHADOW/settled/*.jsonl", "data/shadow/nhl/NHL_*.jsonl"]
+                streams = args.stream or [Path("logs/arm_orders/orders.jsonl"), Path("logs/props_arm_orders/orders.jsonl")]
+                want = want_from([p for g in globs for p in sorted(glob.glob(g))], streams)
+            res = run_history(http, now, Path(args.out), want, window=not args.full, max_seconds=args.max_seconds,
+                              dry_run=args.dry_run)
+        else:
+            res = MODES[args.mode](http, now, Path(args.out), args.dry_run)
     except Exception as e:  # noqa: BLE001 -- a cron run must report, not crash silently
         print(json.dumps({"mode": args.mode, "error": f"{type(e).__name__}: {e}", "requests": http.requests}))
         return 1

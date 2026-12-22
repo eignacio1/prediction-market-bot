@@ -94,7 +94,7 @@ def actual_by_order(fills: List[dict]) -> Dict[str, dict]:
     return by
 
 
-def compare(decisions: List[dict], actual: Dict[str, dict], oldest_fill_ts: Optional[float], day_cache) -> dict:
+def compare(decisions: List[dict], actual: Dict[str, dict], oldest_fill_ts: Optional[float], day_cache, coverage: Optional[dict] = None) -> dict:
     """Backfill each decision (``day_cache(day, tickers)`` -> (books, depths, prints, alive)), compare with ``actual``. Pure given its inputs."""
     from prediction_market_bot.c5_execution.placement import fill_join as fj
     from archive_dense_capture import PRINT_SERIES
@@ -117,7 +117,7 @@ def compare(decisions: List[dict], actual: Dict[str, dict], oldest_fill_ts: Opti
             if not resolved:
                 c["unresolved"] += 1
             dec = bf.Decision(d["ticker"], d["side"], d["limit"], d["arm"], d["ts"], d["life"], d["contracts"])
-            covered = dd.tape_covered(d["ticker"], d["ts"], d["life"], alive, PRINT_SERIES)
+            covered = dd.covered(d["ticker"], d["ts"], d["life"], alive, PRINT_SERIES, coverage or {})
             r = bf.backfill(dec, books.get(d["ticker"], []), depths.get(d["ticker"], []), prints.get(d["ticker"], []), tape_covered=covered)
             fam = family_of(d["ticker"].split("-")[0])
             cv = COV[fam]
@@ -192,7 +192,7 @@ def run(orders_path: Path, demo_get, archive: Path, dense: Path, tape: Path, lo:
         prints, alive = dd.load_prints(tape, tickers, days)
         return books, depths, prints, alive
 
-    res = compare(decs, actual, pulled["oldest"], day_cache)
+    res = compare(decs, actual, pulled["oldest"], day_cache, dd.load_coverage(tape))
     res.update({"schema": SCHEMA, "label": "BACKFILL vs DEMO - costs only, not execution evidence (GG-527)", "from": lo, "to": hi,
                 "orders": len(decs), "demo_fills_pulled": pulled["n_total"], "demo_fills_complete": pulled["complete"],
                 "demo_oldest_fill": dd.day_of(pulled["oldest"]) if pulled["oldest"] else None,
