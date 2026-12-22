@@ -68,3 +68,16 @@ NBA will log a failed step each day until GG-2166 is fixed.
 - NFL producer and challenger on the box with these fixes (an earlier box NFL dry run had `no_ladder`).
 - Why NBA gives only 6 board rows this far out.
 - Disk growth: about 1.7-1.9 MB of board ledger per run; I did not confirm that any retention job covers it.
+
+## Strategic Decisions This Session
+| decision | status |
+|---|---|
+| Own quote pass; one 11:00Z run; band gaps accepted | window judgment, DECISION_LOG W168.1 |
+
+## Close-out
+- Paper bet count: not re-checked.
+- Merge: **not merged**. The wave's common rules leave landing to the window; CI `test` was still running at close-out.
+- Unlanded on origin at 04:34Z besides this branch: 19 (wave 167/168 branches, w160-3, w165-4, w166-2/3/4, w166-5, w150-1, w152-3, w153-5, data/nba-injury-reports). Some may have landed under other SHAs; not checked. None merged here.
+- CLAUDE.md "Right now" reads RED (33 days old); not regenerated (window's wave-close line).
+- **One thing pending:** land #846, then `board_engines_install`.
+- **Resume:** `gh pr checks 846`, then read this file.
