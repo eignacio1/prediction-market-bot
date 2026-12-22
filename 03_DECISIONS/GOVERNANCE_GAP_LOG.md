@@ -2420,7 +2420,7 @@ W89.5, 2026-10-27. KXNBAPTS-26OCT08PHIBKN and KXNBAPTS-26OCT05NYKPHI are preseas
 
 ### GG-1284 — Other Kalshi candlestick callers not audited for the window-400 limit
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/thin_market_depth_capture.py:63; audit note naming no failing caller; backlog B-215) · **Severity:** LOW
 
 W89.5, 2026-10-27. A wide start_ts..end_ts at period_interval=1 returns HTTP 400 (candle-count limit); w89_join.py caps its window at 6h. Nine other callers (listed in the W89.5 handoff pattern_sweep) were not checked for the same span problem.
 
@@ -2431,24 +2431,24 @@ W90.1, 2026-10-27. tests/test_exploratory_isolation.py polices builtin open() an
 
 ### GG-1331 — News timing is not a measured routing condition
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: entry names no file or job; design idea, unmeasured routing condition; backlog B-216) · **Severity:** LOW
 
 W90.2, 2026-10-27. No measurement of price reaction to news timing exists, so the router ignores it. A news-timestamp feed plus a pre-registered reaction study would be needed.
 
 ### GG-1332 — No measured momentum transition table exists
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: W90.3 12_EXPLORATORY/momentum_j/results_W90.md; the wave it deferred to ran the measurement) · **Severity:** MEDIUM
 
 W90.2, 2026-10-27. MOMENTUM trees get zero traffic. W89.2 Part B found 0 survivors; Wave 90.3 owns the momentum measurement.
 
 ### GG-1333 — FADE not replayed against shadow ledgers
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: FADE gated by W88.3 skill, per the entry; deferred analysis, no defect; backlog B-217) · **Severity:** LOW
 
 W90.2, 2026-10-27. Ledgers are on the box and unsettled locally; FADE is gated to 0 by W88.3 skill regardless. Replay once any (sport, family) shows a positive CI lower bound.
 
 ### GG-1300 — No archive of observed news-report timestamps; the W90.3 news/no-news split is a calendar proxy
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: 12_EXPLORATORY/momentum_j/core.py proxy; deploy news crons; data wish, no live defect; backlog B-218) · **Severity:** MEDIUM
 
 W90.3, 2026-10-27, T-1310. Strategy J's "news-driven vs unexplained" split needs the time a lineup, injury report, inactives list or practice report was actually published. None is archived (the NBA injury-report relay branch is recent-only; MLB lineup and NFL report times were never captured). 12_EXPLORATORY/momentum_j/core.py `news_intervals` substitutes scheduled windows (MLB start-4h..start-1.5h, NFL Wed-Fri 17:00-18:30 ET + inactives, NBA/NHL game-day windows), so 98% of MLB signals read as "quiet" and the one BH-positive cell (MLB news-window settle-fade, n=53/41 games) rests on the proxy. Needs a free source of real publish times captured going forward (MLB lineup posts from the stats API, NFL/NBA/NHL official reports) before any news-conditioned cell is pre-registered.
 
@@ -2461,7 +2461,7 @@ W90.3, 2026-10-27, T-1310. The follow/fade grid for NBA (91 signals) and NHL (11
 
 ### GG-1292 — The ride hold-out scan is underpowered: 52-121 games per family, 1 of 1,850 discovery cells testable
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: one-off W90.1 scan; low-power observation, not a defect; backlog B-219) · **Severity:** MEDIUM
 
 **Update 2026-10-28 (W91.1):** the same limit recurred in the backward test (GG-1341); see also GG-1340.
 
@@ -2469,7 +2469,7 @@ W90.1, 2026-10-27. The candle sample (4 strikes/event, 3-minute fetch budget per
 
 ### GG-1293 — W90.1 Part A undone items
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: W90.1 to-do list; item 5 keeps GG-1254; no concrete live defect; backlog B-220) · **Severity:** MEDIUM
 
 **Update 2026-10-28 (W91.1):** item (2), the GG-1253 HHMM-as-ET check, is done and GG-1253 is RESOLVED; the other items remain.
 
@@ -2477,7 +2477,7 @@ W90.1, 2026-10-27. Not done: (1) re-test of 89.2's three named MLB candidates af
 
 ### GG-1341 — Kalshi public market-data rate limit (~4 req/s global, 429s) makes every-strike candle fetch infeasible in one block
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: external Kalshi rate limit; constraint and collector idea; backlog B-221) · **Severity:** MEDIUM
 
 W91.1, 2026-10-28, T-1341. 8 parallel fetch processes shared ~4 req/s with frequent 429s; one family's every-strike window is tens of thousands of markets. The overlap sample was wall-clock-capped (~100-400 calls per family), so no cell reached 30 games; coverage is partial. Fix: a resumable low-rate background collector over several days, newest first, one sport at a time (also serves GG-1292).
 
@@ -2489,25 +2489,25 @@ W91.1, 2026-10-28, T-1342. All 11 cells stay IN_SAMPLE (backward UNTESTED). MLB 
 
 ### GG-1420 — NBA availability cannot be tested against a price: no 2026-27 event data and no pre-tip price history
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: deploy/cron.conf:663 logs forward quotes; data wait, no defect; backlog B-222) · **Severity:** MEDIUM
 
 W93.1, 2026-10-28, T-1420. Known-at-tip availability is interpreted (B5/B6) but cannot be taken to applied. The event store ends at 2025-26, relay injury reports cover about 8 days, pre-game price capture (92.1) starts 2026-10-28 05:03Z, and public settled KXNBAGAME listings carry no pre-tip price (candlesticks are rate-limited, GG-1341). Fix for the flex lane, no new running component: refresh the 2026-27 PBP/lineup/player-box event data weekly and let the existing price capture and injury relay (GG-985, GG-1030) accrue; rerun `12_EXPLORATORY/nba_availability/run_w93_1.py` with the price join once about 100 games have both.
 
 ### GG-1390 — NBA referee crew assignment has no timestamp in the archive and no verified free live-capture route, so the officials factor is a game-day-known upper bound, not a pre-game fact
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: factors_applied.py:5; ROLLING_BACKLOG B-016; data-source limitation already ticketed) · **Severity:** MEDIUM
 
 W93.2, 2026-10-28, T-1390. `raw/officials/` carries each past game's crew (2016-2026, free) but its manifest marks it post_game: assignment time is not recorded (the league posts crews about 9am on game day). Per-official rates in `nba_officials.py` use only earlier games (point-in-time), but a game's own crew is taken from the archive. Live route unverified: `official.nba.com/referee-assignments/` returned HTTP 403 to a plain curl; a follow-up probe of the same page and the free NBA/ESPN scoreboard JSON with a browser user-agent was refused by the permission classifier (reason: bot-check circumvention) and was not retried. Cheapest free route to verify (hand-back): a plain read of the NBA CDN scoreboard / ESPN scoreboard `officials` field on a game day after ~9am ET, logging the observed-at time per game; if absent, a daily capture of the official.nba.com page by an approved route. No paid source. Reopens on: the route confirmed and a capture timestamped per game.
 
 ### GG-1394 — W93.3 no NBA candles (89.7) to score the engine against
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: EXP-044 forward logging, nba_engine/live.py; forward quote pairing replaces candle scoring) · **Severity:** MEDIUM
 
 W93.3, 2026-10-28, T-1393. The box's `KALSHI_HISTORY/markets` holds only `KXNFLGAME`; no NBA candles since 10-01. Paired Brier vs Kalshi has no price history beyond the 3 archive snapshots. Fix: extend the 89.7 candle fetch to KXNBAGAME/SPREAD/TOTAL/TEAMTOTAL (public GETs).
 
 ### GG-1395 — W93.3 too few archive snapshots and zero settlements for engine-vs-market scoring
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: EXP-044/044b, nba_engine/live_scoring.py; archive-snapshot study replaced by forward test) · **Severity:** LOW
 
 W93.3, 2026-10-28, T-1393. NBA archive has 3 snapshots (10-28 05:08-05:48Z), 33 games; public GETs show 0 settled markets. Paired Brier and the market-anchored skill weight `w` are n=0. Re-run `study_b.py` once settled games accumulate; do not read edge from the descriptive implied-distribution comparison.
 
@@ -2519,19 +2519,19 @@ W95.3, 2026-10-30, T-1480. `vps_deploy.sh` DOCS_ONLY_ROOTS omits `12_EXPLORATORY
 
 ### GG-1470 — The frozen ride evidence (EXP-042 x11, EXP-043 x2) is not yet shown to reproduce on the full archive
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: 04_EXECUTION/BOX_TASKS/results/20261103T063526Z_z_frozen_resume_combine.md; 13 of 13 cells classified, none missing) · **Severity:** MEDIUM
 
 W95.2, 2026-10-30, T-1470. 94.Q's partial-archive re-run did not reproduce 89.2 KXMLBHIT cells 1-2 (n=0), KXMLBSPREAD 179 vs 186, F5TOTAL 84 vs 85, KXMLBF5 42 vs 44, or 91.2 HELD_OUT 202/324 vs 117. The box archive does hold 199,937 KXMLBHIT two-sided pre-start rows, so the n=0 is a local-coverage artifact. The full re-run is blocked on a settlement cache that is 2,334/5,907 events short (box SSH resets at ~780 s). Harness merged (PRs #377, #380). Close when `results_W95_2.md` classifies all 13 cells.
 
 ### GG-1471 — `nfl_board_v2` JSONs from the GG-1460 defect are not regenerated; 93.4's result is unverified
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-DUPLICATE (2026-12-22, W169.7: GG-1521; same missing schedules parquet) · **Severity:** LOW
 
 W95.2, 2026-10-30, T-1471. Paths fixed (PR #381). Inputs live only on the box and the scripts write into the repo tree, so regeneration needs a deliberate, new allowlisted task that prints the JSON. Until then 93.4's held-out and Kalshi-comparison numbers are of unconfirmed provenance.
 
 ### GG-1472 — `frozen_settle_fetch*` box tasks write a derived cache file, so they are not strictly read-only
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/box_tasks.py:371-381; cache write is documented behaviour) · **Severity:** LOW
 
 W95.2, 2026-10-30, T-1470. The tasks write only under `12_EXPLORATORY/frozen_evidence_check/_cache/` (gitignored, through `safe_out`), but the block called them READ-ONLY. The writer set in `tests/test_box_tasks.py` is unchanged because the tasks have no install/rm/redirect tokens.
 
@@ -2549,7 +2549,7 @@ W96.2, 2026-10-30, T-1522. The first window run (exit 255) lost all output; the 
 
 ### GG-1580 — Picks sheet cannot say why: ledger rows hold `feature_row_sha256`, not the features
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** RESOLVED (2026-12-22, W169.7: commits 5e2eb1c, 292b863; pregame_shadow/runner.py:130; ledger rows carry top-3 reasons) · **Severity:** LOW
 
 W97.3, 2026-11-03, T-1580. The picks sheet prints "no reasons available" for every pick because shadow ledger rows store a hash of the feature row, not the factors behind the probability. Fix: a separate, permissioned change to the runner rows (log the top factors), not made here (NOT: any model or live runner).
 
