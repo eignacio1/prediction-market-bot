@@ -187,6 +187,9 @@ TASKS: dict[str, str] = {
     "nba_engine_props_shadow_uninstall": f"{PY} scripts/nba_engine_props_shadow_install.py uninstall",
     "props_arm_orders_install": f"{PY} scripts/props_arm_orders_install.py install",
     "engine_orders_replay_read": f"systemd-run --scope -q -p MemoryMax=250M -p MemorySwapMax=0 env {PY} scripts/engine_orders_replay.py",  # W167.1, read-only, COUNTS ONLY (no outcome field): re-routes logged board challenger rows per sport x family x arm
+    "engine_arm_orders_install": f"{PY} scripts/engine_arm_orders_install.py install",  # W167.1, operator approved by name (DECISION_LOG 2026-12-22); the window runs it
+    "engine_arm_orders_uninstall": f"{PY} scripts/engine_arm_orders_install.py uninstall",
+    "engine_arm_orders_install_readback": f"{PY} scripts/engine_arm_orders_install.py readback",
     "engine_arm_orders_read": f"systemd-run --scope -q -p MemoryMax=120M -p MemorySwapMax=0 env {PY} scripts/run_engine_arm_orders.py --readback",  # W167.1, read-only: event and skip-reason counts of logs/engine_arm_orders/orders.jsonl
     "props_arm_orders_readback": f"{PY} scripts/props_arm_orders_install.py readback",
     "props_arm_orders_uninstall": f"{PY} scripts/props_arm_orders_install.py uninstall",

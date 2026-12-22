@@ -166,3 +166,18 @@ def test_h_pooled_1_and_leaf_map_forward_drop_every_engine_row_even_if_fed_one(e
     assert pooled([shadow]) == pooled([shadow] + engine) == (1, 1)
     assert len(lmf.forward_rows([shadow])) == len(lmf.forward_rows([shadow] + engine))
     assert not any(lm2.is_forward(e) and lmf.slim(e) for e in engine)
+
+
+def test_install_appends_only_its_line_when_budget_green_and_refuses_when_red(monkeypatch):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import engine_arm_orders_install as ins
+
+    tab = {"v": "0 1 * * * true\n"}
+    read, write = lambda: tab["v"], lambda s: tab.update(v=s)
+    monkeypatch.setattr(ins.aci, "_budget", lambda live_fn: {"budget": "x"})
+    monkeypatch.setattr(ins.aci, "gate", lambda ev, keys: (["red item"], []))
+    assert ins.install(read=read, write=write, backup=lambda c: "b") == 0 and tab["v"] == "0 1 * * * true\n"
+    monkeypatch.setattr(ins.aci, "gate", lambda ev, keys: ([], []))
+    assert ins.install(read=read, write=write, backup=lambda c: "b") == 0
+    assert "0 1 * * * true" in tab["v"] and tab["v"].count("scripts/run_engine_arm_orders.py") == 1
+    assert ins.uninstall(read=read, write=write, backup=lambda c: "b") == 0 and tab["v"] == "0 1 * * * true\n"
