@@ -1840,3 +1840,4 @@
 | 2026-12-22T19:42:12Z | W170.2-ADDON | CLOSED — merge confirmed, HEAD (291e152) is ancestor of origin/main — W170.2 add-on: the one ladder violation never traded on the tape; PROOF scoreboard lists 74 hypotheses |
 | 2026-12-22T19:42:36Z | TBD | STANDARD — W170.7 running inventory R1/R2 from box readbacks — FOR BREADTH (R1/R2) |
 | 2026-12-22T19:43:33Z | TBD | W170.6 land_wave.py: one integration PR per wave by script, safe merges only. PURPOSE: PLUMBING |
+| 2026-12-22T20:09:17Z | W170.6 | CLOSED — merge confirmed, HEAD (16231f2) is ancestor of origin/main — PR #860: land_wave.py + tests; Wave 169 replay matches #855 (OPEN 87) |
