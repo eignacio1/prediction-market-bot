@@ -1832,3 +1832,4 @@
 | 2026-12-22T18:49:19Z | W170.3 | STANDARD — W170.3 info-arrival event study (12_EXPLORATORY/info_arrival/RESULT_W170_3.md) — FOR D3/PROOF (availability: timing edge vs pre-game prior) — price move before vs after Muse snapshot time |
 | 2026-12-22T18:49:26Z | TBD | W170.5 PDTP edge assessment (MODEL lane). PURPOSE: PROOF — where the edge comes from, ten-wave sequence; deliverable 12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md |
 | 2026-12-22T18:50:08Z | W170.4 | W170.4 DESK-MOVE momentum vs reversal, paired vs RIDE through desk harness. PURPOSE: EXECUTION (momentum arm net per contract by leaf) |
+| 2026-12-22T19:21:28Z | W170.2 | CLOSED — merge confirmed, HEAD (721f9e7) is ancestor of origin/main — Ladder consistency check: 1 net violation in 761 games, no arm; PR #857 open |
