@@ -15,11 +15,14 @@ same as the game legs: ticker number N means ``>= N``.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import math
 import re
+import unicodedata
 from dataclasses import dataclass
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional
 
@@ -80,7 +83,7 @@ def nb_sf(k: np.ndarray, mu: np.ndarray, alpha: float) -> np.ndarray:
 
 
 # ---------------------------------------------------------------- features (point-in-time, shared by the fit and the runtime)
-RUNTIME_COLS = tuple(sorted({"player_id", "player_name", "position_group", "season", "week", "season_type", "team"}
+RUNTIME_COLS = tuple(sorted({"player_id", "player_name", "player_display_name", "position_group", "season", "week", "season_type", "team"}
                             | {c for spec in STATS.values() for c in spec["cols"]}))
 
 
@@ -91,7 +94,12 @@ def load_week_stats(cache: Path, seasons: range, columns: Optional[tuple] = None
     for y in seasons:
         p = Path(cache) / f"w{y}.parquet"
         if p.exists():
-            d = pd.read_parquet(p, columns=list(columns) if columns else None)
+            cols = list(columns) if columns else None
+            if cols and "player_display_name" in cols:                  # optional: only used to match inactives by full name
+                import pyarrow.parquet as pq
+                if "player_display_name" not in pq.read_schema(p).names:
+                    cols.remove("player_display_name")
+            d = pd.read_parquet(p, columns=cols)
             d = d[d["season_type"] == "REG"]
             parts.append(d)
     if not parts:
@@ -201,13 +209,14 @@ class Roster:
 
     def __init__(self, layer: PlayerLayer, d: pd.DataFrame):
         self.layer = layer
+        self.out: set = set()          # (team, code) listed inactive (apply_inactives); empty = base
         d = add_rates(d, layer.priors)
         self.by_key: dict = {}
         self.now_idx = int(d["season"].max()) * 18 + int(d[d["season"] == d["season"].max()]["week"].max())
         last = d.sort_values(["player_id", "season", "week"]).groupby("player_id").tail(1)
         for _, r in last.iterrows():
             self.by_key.setdefault((r["team"], r["code"]), []).append(
-                dict(pid=r["player_id"], n=int(r["n_prior"]) + 1, last=(int(r["season"]), int(r["week"])),
+                dict(name=str(r.get("player_display_name") or ""), pid=r["player_id"], n=int(r["n_prior"]) + 1, last=(int(r["season"]), int(r["week"])),
                      rates={st: float(r["post_" + st]) for st in STATS}))
 
     def lookup(self, nfl_team: str, code: str) -> tuple:
@@ -318,6 +327,104 @@ PLAYER_FLAGS = ("teammate_residual_correlation_unmodelled", "same_player_cross_s
                 "opponent_defense_unmodelled")
 
 
+# ---------------------------------------------------------------- W167.3 versioned availability input (inactives)
+# "base" = no availability input, output bit-identical. ``nfl_availability_w167_3``: a player listed inactive in a snapshot stamped before the price time takes zero
+# snaps; the rate he vacates goes to the next players on the layer's own depth order (prior rate, STATS[stat]["topk"]), pro rata. The frozen fit is not touched: only
+# the roster's per-player rates change, so both the analytic layer and v3_players' draws (team_slots reads roster.by_key) see it. Not fitted and not held out.
+AVAILABILITY_VERSION = "nfl_availability_w167_3"
+_SUFFIX = re.compile(r"\s+(jr|sr|ii|iii|iv|v)\.?$", re.IGNORECASE)
+TEAM_CODES = {
+    "Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL", "Buffalo Bills": "BUF", "Carolina Panthers": "CAR", "Chicago Bears": "CHI",
+    "Cincinnati Bengals": "CIN", "Cleveland Browns": "CLE", "Dallas Cowboys": "DAL", "Denver Broncos": "DEN", "Detroit Lions": "DET", "Green Bay Packers": "GB",
+    "Houston Texans": "HOU", "Indianapolis Colts": "IND", "Jacksonville Jaguars": "JAX", "Kansas City Chiefs": "KC", "Las Vegas Raiders": "LV",
+    "Los Angeles Chargers": "LAC", "Los Angeles Rams": "LA", "Miami Dolphins": "MIA", "Minnesota Vikings": "MIN", "New England Patriots": "NE",
+    "New Orleans Saints": "NO", "New York Giants": "NYG", "New York Jets": "NYJ", "Philadelphia Eagles": "PHI", "Pittsburgh Steelers": "PIT",
+    "San Francisco 49ers": "SF", "Seattle Seahawks": "SEA", "Tampa Bay Buccaneers": "TB", "Tennessee Titans": "TEN", "Washington Commanders": "WAS"}
+
+
+def _name_key(name: str) -> str:
+    plain = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode()      # 'Estimé' == 'Estime'
+    return norm_code(_SUFFIX.sub("", plain.strip()))
+
+
+def inactives_as_of(directory, price_time: datetime, home: str, away: str) -> tuple:
+    """({nflverse team: [names]}, stamp) for one game (nflverse codes) from the vendored ``inactives-*.jsonl`` files. PIT: only rows with
+    ``snapshot_at_utc`` strictly before ``price_time``, and written in the three days before it; the latest such row wins. A null list is
+    unknown (that team is absent from the dict), never "nobody out". ``stamp`` is None when no row qualified."""
+    if price_time.tzinfo is None:
+        raise ValueError("price_time must be timezone-aware UTC")
+    best = None
+    for f in sorted(Path(directory).glob("inactives-*.jsonl")):
+        for line in f.read_text().splitlines():  # ledger-read-ok: repo-tracked snapshot file, capped at 1 MB by snapshots.MAX_FILE_BYTES
+            r = json.loads(line) if line.strip() else {}
+            if not r.get("game_id") or (TEAM_CODES.get(r.get("home_team")), TEAM_CODES.get(r.get("away_team"))) != (home, away):
+                continue
+            at = datetime.fromisoformat(r["snapshot_at_utc"].replace("Z", "+00:00"))
+            if timedelta(0) < price_time - at <= timedelta(days=3) and (best is None or at >= best[0]):
+                best = (at, r)
+    if best is None:
+        return {}, None
+    out = {team: list(best[1][key]) for team, key in ((home, "home_inactives"), (away, "away_inactives")) if isinstance(best[1].get(key), list)}
+    return out, f"muse_nfl_inactives@{best[1]['snapshot_at_utc']}"
+
+
+def apply_inactives(roster: "Roster", inactives: dict) -> tuple:
+    """(new Roster, report). ``inactives`` = {nflverse team: [player names]}; ``roster`` is not modified. Names match on team by full name
+    (suffixes dropped); only a roster with no display names falls back to a unique first initial + last name. A listed player the layer would not price has no rate to vacate (``unmatched``
+    or ``nothing_to_vacate``). The new roster's ``out`` = {(team, code)} prices as zero snaps."""
+    new = copy.copy(roster)
+    new.by_key = {k: [dict(r, rates=dict(r["rates"])) for r in v] for k, v in roster.by_key.items()}
+    new.out = set(roster.out)
+    report = {"version": AVAILABILITY_VERSION, "matched": [], "unmatched": [], "nothing_to_vacate": []}
+
+    def priced(r):
+        return r["n"] >= MIN_PRIOR and new.now_idx - (r["last"][0] * 18 + r["last"][1]) <= MAX_WEEKS_STALE
+
+    for team, names in inactives.items():
+        mine = [(code, r) for (t, code), v in new.by_key.items() if t == team for r in v]
+        gone = []
+        for name in names:
+            key, parts = _name_key(name), _SUFFIX.sub("", name.strip()).split()
+            hit = [(c, r) for c, r in mine if _name_key(r["name"]) == key]
+            if not hit and len(parts) > 1 and not any(r["name"] for _, r in mine):   # no display names loaded: initial + last name
+                short = norm_code(parts[0][0] + "".join(parts[1:]))
+                hit = [(c, r) for c, r in mine if c == short]
+                hit = hit if len(hit) == 1 else []
+            if len(hit) > 1:                      # two players, one name: the one who played last, if only one did
+                newest = max(r["last"] for _, r in hit)
+                hit = [(c, r) for c, r in hit if r["last"] == newest]
+            if len(hit) != 1:
+                report["unmatched"].append(f"{team}:{name}")
+                continue
+            new.out.add((team, hit[0][0]))
+            gone.append(hit[0][1])
+            report["matched" if priced(hit[0][1]) else "nothing_to_vacate"].append(f"{team}:{name}")
+        vacating = [r for r in gone if priced(r)]
+        if not vacating:
+            continue
+        out_ids = {r["pid"] for r in gone}
+        left = [r for code, r in mine if r["pid"] not in out_ids and priced(r) and len(new.by_key[(team, code)]) == 1]
+        before = {r["pid"]: dict(r["rates"]) for r in left}
+        passers = [r for r in vacating if r["rates"]["PASSATT"] >= 5.0]
+        for stat, spec in STATS.items():
+            pool = [r for r in (passers if stat.startswith("PASS") else vacating)]
+            vacated = sum(r["rates"][stat] for r in pool)
+            top = sorted(left, key=lambda r: -before[r["pid"]]["PASSATT" if stat.startswith("PASS") else stat])[:spec["topk"]]
+            if vacated <= 0 or not top:
+                continue
+            if stat.startswith("PASS"):   # one passer: the backup takes the vacated attempts at his own per-attempt rate
+                b = before[top[0]["pid"]]
+                att = sum(r["rates"]["PASSATT"] for r in passers)
+                top[0]["rates"][stat] = att * b[stat] / b["PASSATT"] if b["PASSATT"] > 0 else vacated
+                continue
+            total = sum(before[r["pid"]][stat] for r in top)
+            for r in top:
+                r["rates"][stat] += vacated * (before[r["pid"]][stat] / total if total > 0 else 1.0 / len(top))
+    for key in new.out:
+        new.by_key.pop(key, None)
+    return new, report
+
+
 class PlayerPricer:
     """Turns a parsed player leg into P(leg | each board support point), or a reason it cannot (the leg then stays unpriced)."""
 
@@ -342,6 +449,8 @@ class PlayerPricer:
         if pt is None:
             return None, "player_unparseable"
         team, code, _jersey = pt
+        if (to_nfl(team), code) in getattr(self.roster, "out", ()):           # W167.3: listed inactive before the price time = zero snaps
+            return np.zeros(len(board.t)), None
         rec, why = self.roster.lookup(to_nfl(team), code)
         if rec is None:
             return None, why

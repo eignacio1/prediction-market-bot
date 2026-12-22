@@ -63,8 +63,8 @@ FAMILIES = {
     ("nba", "refs"): Family("nba", "refs", ("07:00", "10:00"), "archive_intake/nba_refs.py (crew_for_row / depth_inputs_for_row; caller: filter_supply._default_depth_inputs, NOT yet wired)",
                             "crew; nba_depth S5 ref_crew@total is logged-only; built OFF (W159.3), needs family opt-in nba:refs AND the one-line wire in _default_depth_inputs"),
     ("nba", "lineups"): Family("nba", "lineups", ("16:00", "18:45"), None, "confirmed lineups; nba_depth S3 is logged-only and filter_supply never passes a snapshot (unknown)"),
-    ("nfl", "inactives"): Family("nfl", "inactives", ("game days",), None, "inactives; NO reader built (W159.3): at one run a day only 6 of 27 past games had inactives before kickoff; "
-                                 "the box has its own injury snapshots (nfl_injury_snapshot cron) feeding passyds_model's QB gate"),
+    ("nfl", "inactives"): Family("nfl", "inactives", ("game days",), "nfl_engine.player_layer.inactives_as_of (W167.3)",
+                                 "availability input to the player layer (player props only; spread / total are market-anchored); not wired into a live run"),
 }
 
 
@@ -215,6 +215,9 @@ FAMILY_FIELDS = {
     ("nba", "lineups"): ("tipoff_utc", "home_starters", "away_starters"),
     ("nfl", "inactives"): ("announced_at_utc", "home_inactives", "away_inactives"),
 }
+# W167.3: from 2026-12-23 Muse writes NBA lineups with ``status`` confirmed / projected / out and a ``game_id``. Such a row needs only those two beyond the stamp
+# (its other fields are not specified anywhere yet); a row without that status is the older starters format above and is checked as before.
+NBA_LINEUP_STATUSES = frozenset({"confirmed", "projected", "out"})
 MARKER_STATUSES = frozenset({"MISSED", "NO_GAMES", "PARTIAL", "COMPLETE"})
 _UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$")
 
@@ -244,6 +247,8 @@ def validate_rows(sport: str, kind: str, body: bytes) -> list:
             elif not (r.get("source") or r.get("source_url")):
                 bad.append(f"line {i}: {r['status']} marker has no source")
             continue
+        if (sport, kind) == ("nba", "lineups") and str(r.get("status")) in NBA_LINEUP_STATUSES:
+            continue  # game_id and snapshot_at_utc are already checked
         missing = [f for f in COMMON_FIELDS if r.get(f) in (None, "")] + [f for f in FAMILY_FIELDS[(sport, kind)] if f not in r]
         if missing:
             bad.append(f"line {i}: missing {','.join(missing)}")

@@ -1,0 +1,85 @@
+# Program DESK thesis registry (HYPOTHESIS_DOCTRINE II.10). One [[thesis]] per DESK row; status mirrors the doctrine row.
+
+[[thesis]]
+id = "DESK-HOW"
+source = "liquidity and execution"
+axis = "How"
+locus = "all routed families"
+mechanism = "A resting bid saves the spread and pays the lower maker fee, but fills mostly when the price is moving against it; which of the two is larger differs by family and arm."
+arm = "any"
+baseline = "taker at the touch"
+candidates = ["rest_touch_20", "rest_touch_60", "rest_touch_300", "rest_inside_60", "cross_if_edge"]
+measure = "paired net per opportunity per contract after the exact fee and the spread, clustered by game"
+consequence = "a placement rule per family x arm, or routed to taker"
+zone = "EXPLORE"
+status = "STATED"
+
+[[thesis]]
+id = "DESK-WHEN"
+source = "market behaviour"
+axis = "When"
+locus = "all routed families"
+mechanism = "Spread, depth and the information already in the price change as the start approaches and after news, so the same signal costs and pays differently by hour."
+arm = "any"
+baseline = "act at the first logged decision"
+candidates = []
+measure = "paired net per opportunity per contract after the exact fee and the spread, clustered by game"
+consequence = "a time gate per leaf"
+zone = "EXPLORE"
+status = "STATED"
+
+[[thesis]]
+id = "DESK-WHAT"
+source = "retail flow"
+axis = "What"
+locus = "props, combos vs game families"
+mechanism = "Retail-priced flow is set with less institutional attention than headline lines, so the same signal strength may clear costs more often there."
+arm = "any"
+baseline = "headline game lines at matched signal strength"
+candidates = []
+measure = "paired net per opportunity per contract after the exact fee and the spread, clustered by game"
+consequence = "which families an arm trades"
+zone = "EXPLORE"
+status = "STATED"
+
+[[thesis]]
+id = "DESK-WITH"
+source = "structure"
+axis = "With what"
+locus = "same-game combos"
+mechanism = "Legs from one game are correlated; a combo priced near independence misprices the joint outcome net of the combined spread."
+arm = "POT_OF_GOLD / RIDE"
+baseline = "the same legs bought singly"
+candidates = []
+measure = "paired net per opportunity per contract after the exact fee and the spread, clustered by game"
+consequence = "combo policy per family"
+zone = "EXPLORE"
+status = "STATED"
+
+[[thesis]]
+id = "DESK-EXIT"
+source = "market behaviour"
+axis = "Exit"
+locus = "T4-EXIT band"
+mechanism = "Where the price moves toward the signal before the game, selling captures it without carrying settlement variance, at the cost of a second spread and fee."
+arm = "any"
+baseline = "hold to settlement"
+candidates = []
+measure = "paired net per opportunity per contract after the exact fee and the spread, clustered by game"
+consequence = "exit rule per leaf"
+zone = "EXPLORE"
+status = "STATED"
+
+[[thesis]]
+id = "DESK-SIZE"
+source = "structure"
+axis = "How much"
+locus = "portfolio"
+mechanism = "Correlated legs stack the same game risk; a cap or stake shape can improve net per unit of drawdown. Research only, kelly 0 until G6."
+arm = "n/a"
+baseline = "one flat contract per decision"
+candidates = []
+measure = "paired net per opportunity per contract after the exact fee and the spread, clustered by game"
+consequence = "input to the G6 sizing ADR"
+zone = "EXPLORE"
+status = "STATED"

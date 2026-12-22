@@ -1,0 +1,562 @@
+{
+ "status": "COMPLETE",
+ "draws": "engine",
+ "corr": null,
+ "alt": "standin",
+ "n_games": 359,
+ "games_skipped": {
+  "nba": 6
+ },
+ "skip_reasons": {
+  "no_roster": 6
+ },
+ "admission": null,
+ "n_legs": 33505,
+ "anchor_status": {
+  "nba": {
+   "ok": 346,
+   "infeasible": 7
+  }
+ },
+ "anchor_seconds_mean": 0.06677233261021946,
+ "anchor_seconds_max": 4.972966194152832,
+ "maxrss_mb": 383.3856,
+ "ess_share": {
+  "nba": {
+   "0.05": 0.7911937092561165,
+   "0.25": 0.889903554231948,
+   "0.5": 0.9405913790937217,
+   "0.75": 0.972951997359504,
+   "0.95": 0.9933087217365081
+  }
+ },
+ "fallback_share_by_floor": {
+  "nba": {
+   "0.05": 0.0,
+   "0.1": 0.0,
+   "0.25": 0.0
+  }
+ },
+ "tables": {
+  "all/all": {
+   "legs": 33505,
+   "games": 353,
+   "logloss_anchored": 0.4763346768604135,
+   "brier_anchored": 0.15530769879923592,
+   "logloss_raw": 0.48865970671676645,
+   "brier_raw": 0.15986248464594835,
+   "logloss_mid": 0.471199566751306,
+   "brier_mid": 0.1535179637367557,
+   "logloss_anchored_standin": 0.47530713874317737,
+   "brier_anchored_standin": 0.15454280097536585,
+   "logloss_diff_anchored_minus_mid": [
+    0.00513511010910759,
+    0.0019440903239872325,
+    0.008368083820706517
+   ],
+   "logloss_diff_anchored_minus_raw": [
+    -0.012325029856352974,
+    -0.01782674927466751,
+    -0.0070338663758750765
+   ],
+   "logloss_diff_anchored_standin_minus_mid": [
+    0.004107571991871372,
+    -0.0010648959784730877,
+    0.009656135770824581
+   ],
+   "logloss_diff_anchored_minus_anchored_standin": [
+    0.001027538117236226,
+    -0.003832685106968376,
+    0.005394149033406153
+   ],
+   "brier_diff_anchored_minus_mid": [
+    0.0017897350624802044,
+    0.0006708441383608771,
+    0.0029173114681551246
+   ],
+   "brier_diff_anchored_minus_raw": [
+    -0.004554785846712446,
+    -0.006609863056399002,
+    -0.002522542451947425
+   ],
+   "brier_diff_anchored_standin_minus_mid": [
+    0.001024837238610167,
+    -0.0007240970908403148,
+    0.0029022470829441834
+   ],
+   "brier_diff_anchored_minus_anchored_standin": [
+    0.0007648978238700322,
+    -0.000791700125417398,
+    0.0021451294278901473
+   ]
+  },
+  "all/spread": {
+   "legs": 9507,
+   "games": 301,
+   "logloss_anchored": 0.46246764251922606,
+   "brier_anchored": 0.15045155017177572,
+   "logloss_raw": 0.4766426755210356,
+   "brier_raw": 0.15562122175765225,
+   "logloss_mid": 0.4608546827905293,
+   "brier_mid": 0.15007499474071737,
+   "logloss_anchored_standin": 0.4640599586613859,
+   "brier_anchored_standin": 0.14989564831118185,
+   "logloss_diff_anchored_minus_mid": [
+    0.0016129597286967299,
+    -0.0015760342371529343,
+    0.004878075293816969
+   ],
+   "logloss_diff_anchored_minus_raw": [
+    -0.014175033001809577,
+    -0.02273928426784273,
+    -0.005856508487912311
+   ],
+   "logloss_diff_anchored_standin_minus_mid": [
+    0.0032052758708566295,
+    -0.004244094044370229,
+    0.011248302818932736
+   ],
+   "logloss_diff_anchored_minus_anchored_standin": [
+    -0.0015923161421599063,
+    -0.009334319208890583,
+    0.005678574661313984
+   ],
+   "brier_diff_anchored_minus_mid": [
+    0.0003765554310583626,
+    -0.0006216376357193803,
+    0.0013916970224810861
+   ],
+   "brier_diff_anchored_minus_raw": [
+    -0.005169671585876584,
+    -0.008452775076176016,
+    -0.0019203790401746915
+   ],
+   "brier_diff_anchored_standin_minus_mid": [
+    -0.00017934642953553153,
+    -0.0022855300394035885,
+    0.0020031723132782147
+   ],
+   "brier_diff_anchored_minus_anchored_standin": [
+    0.0005559018605938949,
+    -0.0014586309587704491,
+    0.002602291293556917
+   ]
+  },
+  "all/total": {
+   "legs": 9884,
+   "games": 353,
+   "logloss_anchored": 0.48360151833739934,
+   "brier_anchored": 0.15752097889725633,
+   "logloss_raw": 0.4947975125142121,
+   "brier_raw": 0.16166977789862405,
+   "logloss_mid": 0.47535825370490264,
+   "brier_mid": 0.15449144071226226,
+   "logloss_anchored_standin": 0.4810422502726131,
+   "brier_anchored_standin": 0.15646262629141058,
+   "logloss_diff_anchored_minus_mid": [
+    0.008243264632496732,
+    0.0028467609048093974,
+    0.013680848751755618
+   ],
+   "logloss_diff_anchored_minus_raw": [
+    -0.011195994176812725,
+    -0.018111594719494733,
+    -0.004867715012254489
+   ],
+   "logloss_diff_anchored_standin_minus_mid": [
+    0.005683996567710532,
+    -0.0019345756735654903,
+    0.013618681374853298
+   ],
+   "logloss_diff_anchored_minus_anchored_standin": [
+    0.002559268064786234,
+    -0.003761058737302915,
+    0.008094919013093924
+   ],
+   "brier_diff_anchored_minus_mid": [
+    0.0030295381849940856,
+    0.0010778962178642987,
+    0.005030224913364781
+   ],
+   "brier_diff_anchored_minus_raw": [
+    -0.004148799001367708,
+    -0.006776647093791809,
+    -0.0016536959190892376
+   ],
+   "brier_diff_anchored_standin_minus_mid": [
+    0.001971185579148346,
+    -0.000851649578051863,
+    0.004856457672340975
+   ],
+   "brier_diff_anchored_minus_anchored_standin": [
+    0.0010583526058457304,
+    -0.0011370492054550198,
+    0.003035883962752769
+   ]
+  },
+  "all/team_total": {
+   "legs": 13408,
+   "games": 353,
+   "logloss_anchored": 0.4735136865054485,
+   "brier_anchored": 0.1540477000286706,
+   "logloss_raw": 0.4848567814198244,
+   "brier_raw": 0.15819386367746865,
+   "logloss_mid": 0.4679975497657581,
+   "brier_mid": 0.15210343451670646,
+   "logloss_anchored_standin": 0.47123291557411046,
+   "brier_anchored_standin": 0.15312845866600566,
+   "logloss_diff_anchored_minus_mid": [
+    0.005516136739690493,
+    0.002100056429141154,
+    0.009001013450430735
+   ],
+   "logloss_diff_anchored_minus_raw": [
+    -0.01134309491437581,
+    -0.01663473517099081,
+    -0.006232779678233563
+   ],
+   "logloss_diff_anchored_standin_minus_mid": [
+    0.0032353658083524484,
+    -0.0020113308940514258,
+    0.008959887074418634
+   ],
+   "logloss_diff_anchored_minus_anchored_standin": [
+    0.0022807709313380406,
+    -0.0025910563723030716,
+    0.006524883109040549
+   ],
+   "brier_diff_anchored_minus_mid": [
+    0.0019442655119641435,
+    0.0007524608509137021,
+    0.0031549046757274506
+   ],
+   "brier_diff_anchored_minus_raw": [
+    -0.004146163648798071,
+    -0.00608205911416431,
+    -0.0022676615134286254
+   ],
+   "brier_diff_anchored_standin_minus_mid": [
+    0.0010250241492991963,
+    -0.0007518774708843658,
+    0.0030014708534502987
+   ],
+   "brier_diff_anchored_minus_anchored_standin": [
+    0.0009192413626649387,
+    -0.000731932244131787,
+    0.0023352506992065057
+   ]
+  },
+  "all/ml": {
+   "legs": 706,
+   "games": 353,
+   "logloss_anchored": 0.6149073015098645,
+   "brier_anchored": 0.2136439707938112,
+   "logloss_raw": 0.636775096882859,
+   "brier_raw": 0.22336286667847025,
+   "logloss_mid": 0.6130933255444788,
+   "brier_mid": 0.2131163597733711,
+   "logloss_anchored_standin": 0.6238457831220655,
+   "brier_anchored_standin": 0.21710431462765148,
+   "logloss_diff_anchored_minus_mid": [
+    0.0018139759653856653,
+    -0.006862629138223134,
+    0.010034186772351435
+   ],
+   "logloss_diff_anchored_minus_raw": [
+    -0.02186779537299458,
+    -0.03369794847401767,
+    -0.009903821747906511
+   ],
+   "logloss_diff_anchored_standin_minus_mid": [
+    0.010752457577586631,
+    -0.006249819343526565,
+    0.02638169145990756
+   ],
+   "logloss_diff_anchored_minus_anchored_standin": [
+    -0.008938481612200953,
+    -0.019488242031990177,
+    0.0024696789614379756
+   ],
+   "brier_diff_anchored_minus_mid": [
+    0.0005276110204400937,
+    -0.0030050322724654807,
+    0.003921691202324207
+   ],
+   "brier_diff_anchored_minus_raw": [
+    -0.009718895884659077,
+    -0.015174072114736281,
+    -0.004131413250903771
+   ],
+   "brier_diff_anchored_standin_minus_mid": [
+    0.00398795485428038,
+    -0.0028417731001491404,
+    0.010246879436939681
+   ],
+   "brier_diff_anchored_minus_anchored_standin": [
+    -0.003460343833840287,
+    -0.007958310580931188,
+    0.0012620311670937068
+   ]
+  },
+  "nba/all": {
+   "legs": 33505,
+   "games": 353,
+   "logloss_anchored": 0.4763346768604135,
+   "brier_anchored": 0.15530769879923592,
+   "logloss_raw": 0.48865970671676645,
+   "brier_raw": 0.15986248464594835,
+   "logloss_mid": 0.471199566751306,
+   "brier_mid": 0.1535179637367557,
+   "logloss_anchored_standin": 0.47530713874317737,
+   "brier_anchored_standin": 0.15454280097536585,
+   "logloss_diff_anchored_minus_mid": [
+    0.00513511010910759,
+    0.0019440903239872325,
+    0.008368083820706517
+   ],
+   "logloss_diff_anchored_minus_raw": [
+    -0.012325029856352974,
+    -0.01782674927466751,
+    -0.0070338663758750765
+   ],
+   "logloss_diff_anchored_standin_minus_mid": [
+    0.004107571991871372,
+    -0.0010648959784730877,
+    0.009656135770824581
+   ],
+   "logloss_diff_anchored_minus_anchored_standin": [
+    0.001027538117236226,
+    -0.003832685106968376,
+    0.005394149033406153
+   ],
+   "brier_diff_anchored_minus_mid": [
+    0.0017897350624802044,
+    0.0006708441383608771,
+    0.0029173114681551246
+   ],
+   "brier_diff_anchored_minus_raw": [
+    -0.004554785846712446,
+    -0.006609863056399002,
+    -0.002522542451947425
+   ],
+   "brier_diff_anchored_standin_minus_mid": [
+    0.001024837238610167,
+    -0.0007240970908403148,
+    0.0029022470829441834
+   ],
+   "brier_diff_anchored_minus_anchored_standin": [
+    0.0007648978238700322,
+    -0.000791700125417398,
+    0.0021451294278901473
+   ]
+  },
+  "nba/spread": {
+   "legs": 9507,
+   "games": 301,
+   "logloss_anchored": 0.46246764251922606,
+   "brier_anchored": 0.15045155017177572,
+   "logloss_raw": 0.4766426755210356,
+   "brier_raw": 0.15562122175765225,
+   "logloss_mid": 0.4608546827905293,
+   "brier_mid": 0.15007499474071737,
+   "logloss_anchored_standin": 0.4640599586613859,
+   "brier_anchored_standin": 0.14989564831118185,
+   "logloss_diff_anchored_minus_mid": [
+    0.0016129597286967299,
+    -0.0015760342371529343,
+    0.004878075293816969
+   ],
+   "logloss_diff_anchored_minus_raw": [
+    -0.014175033001809577,
+    -0.02273928426784273,
+    -0.005856508487912311
+   ],
+   "logloss_diff_anchored_standin_minus_mid": [
+    0.0032052758708566295,
+    -0.004244094044370229,
+    0.011248302818932736
+   ],
+   "logloss_diff_anchored_minus_anchored_standin": [
+    -0.0015923161421599063,
+    -0.009334319208890583,
+    0.005678574661313984
+   ],
+   "brier_diff_anchored_minus_mid": [
+    0.0003765554310583626,
+    -0.0006216376357193803,
+    0.0013916970224810861
+   ],
+   "brier_diff_anchored_minus_raw": [
+    -0.005169671585876584,
+    -0.008452775076176016,
+    -0.0019203790401746915
+   ],
+   "brier_diff_anchored_standin_minus_mid": [
+    -0.00017934642953553153,
+    -0.0022855300394035885,
+    0.0020031723132782147
+   ],
+   "brier_diff_anchored_minus_anchored_standin": [
+    0.0005559018605938949,
+    -0.0014586309587704491,
+    0.002602291293556917
+   ]
+  },
+  "nba/total": {
+   "legs": 9884,
+   "games": 353,
+   "logloss_anchored": 0.48360151833739934,
+   "brier_anchored": 0.15752097889725633,
+   "logloss_raw": 0.4947975125142121,
+   "brier_raw": 0.16166977789862405,
+   "logloss_mid": 0.47535825370490264,
+   "brier_mid": 0.15449144071226226,
+   "logloss_anchored_standin": 0.4810422502726131,
+   "brier_anchored_standin": 0.15646262629141058,
+   "logloss_diff_anchored_minus_mid": [
+    0.008243264632496732,
+    0.0028467609048093974,
+    0.013680848751755618
+   ],
+   "logloss_diff_anchored_minus_raw": [
+    -0.011195994176812725,
+    -0.018111594719494733,
+    -0.004867715012254489
+   ],
+   "logloss_diff_anchored_standin_minus_mid": [
+    0.005683996567710532,
+    -0.0019345756735654903,
+    0.013618681374853298
+   ],
+   "logloss_diff_anchored_minus_anchored_standin": [
+    0.002559268064786234,
+    -0.003761058737302915,
+    0.008094919013093924
+   ],
+   "brier_diff_anchored_minus_mid": [
+    0.0030295381849940856,
+    0.0010778962178642987,
+    0.005030224913364781
+   ],
+   "brier_diff_anchored_minus_raw": [
+    -0.004148799001367708,
+    -0.006776647093791809,
+    -0.0016536959190892376
+   ],
+   "brier_diff_anchored_standin_minus_mid": [
+    0.001971185579148346,
+    -0.000851649578051863,
+    0.004856457672340975
+   ],
+   "brier_diff_anchored_minus_anchored_standin": [
+    0.0010583526058457304,
+    -0.0011370492054550198,
+    0.003035883962752769
+   ]
+  },
+  "nba/team_total": {
+   "legs": 13408,
+   "games": 353,
+   "logloss_anchored": 0.4735136865054485,
+   "brier_anchored": 0.1540477000286706,
+   "logloss_raw": 0.4848567814198244,
+   "brier_raw": 0.15819386367746865,
+   "logloss_mid": 0.4679975497657581,
+   "brier_mid": 0.15210343451670646,
+   "logloss_anchored_standin": 0.47123291557411046,
+   "brier_anchored_standin": 0.15312845866600566,
+   "logloss_diff_anchored_minus_mid": [
+    0.005516136739690493,
+    0.002100056429141154,
+    0.009001013450430735
+   ],
+   "logloss_diff_anchored_minus_raw": [
+    -0.01134309491437581,
+    -0.01663473517099081,
+    -0.006232779678233563
+   ],
+   "logloss_diff_anchored_standin_minus_mid": [
+    0.0032353658083524484,
+    -0.0020113308940514258,
+    0.008959887074418634
+   ],
+   "logloss_diff_anchored_minus_anchored_standin": [
+    0.0022807709313380406,
+    -0.0025910563723030716,
+    0.006524883109040549
+   ],
+   "brier_diff_anchored_minus_mid": [
+    0.0019442655119641435,
+    0.0007524608509137021,
+    0.0031549046757274506
+   ],
+   "brier_diff_anchored_minus_raw": [
+    -0.004146163648798071,
+    -0.00608205911416431,
+    -0.0022676615134286254
+   ],
+   "brier_diff_anchored_standin_minus_mid": [
+    0.0010250241492991963,
+    -0.0007518774708843658,
+    0.0030014708534502987
+   ],
+   "brier_diff_anchored_minus_anchored_standin": [
+    0.0009192413626649387,
+    -0.000731932244131787,
+    0.0023352506992065057
+   ]
+  },
+  "nba/ml": {
+   "legs": 706,
+   "games": 353,
+   "logloss_anchored": 0.6149073015098645,
+   "brier_anchored": 0.2136439707938112,
+   "logloss_raw": 0.636775096882859,
+   "brier_raw": 0.22336286667847025,
+   "logloss_mid": 0.6130933255444788,
+   "brier_mid": 0.2131163597733711,
+   "logloss_anchored_standin": 0.6238457831220655,
+   "brier_anchored_standin": 0.21710431462765148,
+   "logloss_diff_anchored_minus_mid": [
+    0.0018139759653856653,
+    -0.006862629138223134,
+    0.010034186772351435
+   ],
+   "logloss_diff_anchored_minus_raw": [
+    -0.02186779537299458,
+    -0.03369794847401767,
+    -0.009903821747906511
+   ],
+   "logloss_diff_anchored_standin_minus_mid": [
+    0.010752457577586631,
+    -0.006249819343526565,
+    0.02638169145990756
+   ],
+   "logloss_diff_anchored_minus_anchored_standin": [
+    -0.008938481612200953,
+    -0.019488242031990177,
+    0.0024696789614379756
+   ],
+   "brier_diff_anchored_minus_mid": [
+    0.0005276110204400937,
+    -0.0030050322724654807,
+    0.003921691202324207
+   ],
+   "brier_diff_anchored_minus_raw": [
+    -0.009718895884659077,
+    -0.015174072114736281,
+    -0.004131413250903771
+   ],
+   "brier_diff_anchored_standin_minus_mid": [
+    0.00398795485428038,
+    -0.0028417731001491404,
+    0.010246879436939681
+   ],
+   "brier_diff_anchored_minus_anchored_standin": [
+    -0.003460343833840287,
+    -0.007958310580931188,
+    0.0012620311670937068
+   ]
+  }
+ }
+}
