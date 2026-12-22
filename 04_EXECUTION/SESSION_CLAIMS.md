@@ -1789,3 +1789,4 @@
 | 2026-12-22T05:12:20Z | GG TBD | W169.4 engine gap as tree split (challenger), runner bands, NFL availability switch. PURPOSE: DEPTH D5(b)/D6 |
 | 2026-12-22T05:13:04Z | H-COMBO-FADE-1 | W169.1 settle RFQ combo quotes vs engine vs result. PURPOSE: PROOF (P1/P2) |
 | 2026-12-22T05:13:08Z | W169.2 | W169.2 Program DESK EXPLORE->CONFIRM: Gate 1 audit, pre-registrations, forward scorer desk_confirm_read. PURPOSE: PROOF (P1/P3) |
+| 2026-12-22T05:14:51Z | TBD | W169.3 NBA producer: box 0-games fix, level correction, availability switch — PURPOSE: DEPTH |
