@@ -38,12 +38,15 @@ def test_allowlist_v1_names():
 def test_only_capture_install_can_change_the_box():
     writers = {n for n, c in bt.TASKS.items() if any(w in c for w in ("crontab - ", "crontab -e", " install", " uninstall", "rm ", "systemctl restart",
                                                                      "git pull", "git checkout", "t4_mlb_stop"))}
+    own = {"props_shape_orders_install", "props_shape_orders_uninstall"}     # W167.2; kept off the set below, which the W159.5 patches use as context
+    assert own <= writers
+    writers -= own
     assert writers == {"t4_mlb_stop", "capture_install", "capture_uninstall", "source_capture_install", "source_capture_uninstall",
                        "archive_cron_install", "archive_cron_uninstall",
                        "nba_engine_cron_install", "nba_engine_cron_uninstall",
                        "nba_engine_v3_cron_install", "nba_engine_v3_cron_uninstall", "nba_engine_catchup_install", "nba_engine_catchup_uninstall", "picks_sheet_cron_install", "picks_sheet_cron_uninstall",
                        "news_burst_capture_install", "news_burst_capture_uninstall", "t3_lock_stagger_install", "t3_lock_stagger_uninstall", "ride_board_install",
-                       "nba_engine_props_shadow_install", "nba_engine_props_shadow_uninstall", "props_arm_orders_install", "props_arm_orders_uninstall", "props_shape_orders_install", "props_shape_orders_uninstall", "nba_combo_shadow_install", "nba_combo_shadow_uninstall", "nfl_combo_shadow_install", "nfl_combo_shadow_uninstall", "mem_sample_install", "mem_sample_uninstall", "nhl_event_store_install", "nhl_event_store_uninstall", "nhl_inplay_install", "nhl_inplay_uninstall", "nfl_inplay_install", "nfl_inplay_uninstall", "disk_retention_install", "disk_retention_uninstall", "archive_dense_install", "archive_dense_uninstall", "mlb_board_install", "mlb_board_uninstall", "data_offload_install", "data_offload_uninstall", "evidence_weekly_install", "evidence_weekly_uninstall",
+                       "nba_engine_props_shadow_install", "nba_engine_props_shadow_uninstall", "props_arm_orders_install", "props_arm_orders_uninstall", "nba_combo_shadow_install", "nba_combo_shadow_uninstall", "nfl_combo_shadow_install", "nfl_combo_shadow_uninstall", "mem_sample_install", "mem_sample_uninstall", "nhl_event_store_install", "nhl_event_store_uninstall", "nhl_inplay_install", "nhl_inplay_uninstall", "nfl_inplay_install", "nfl_inplay_uninstall", "disk_retention_install", "disk_retention_uninstall", "archive_dense_install", "archive_dense_uninstall", "mlb_board_install", "mlb_board_uninstall", "data_offload_install", "data_offload_uninstall", "evidence_weekly_install", "evidence_weekly_uninstall",
                        "install_batch_w99_install", "install_batch_w99_uninstall", "dashboard_memmax_install"}
     import re
     for name, c in bt.TASKS.items():      # the only redirections allowed are stderr ones; nothing writes a file
