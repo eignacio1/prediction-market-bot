@@ -2,7 +2,7 @@
 
 <!-- session-meta
 task_id: W169.5
-tier: MICRO
+tier: STANDARD
 timestamp: 2026-12-22T17:50:00Z
 commit: 1ea1187
 one_line_summary: W169.5: prints pull feeds the backfill; resting is mostly decidable, rarely fills, and does not beat taking.
@@ -46,3 +46,6 @@ M3: resting fill "sure" only on prints strictly through the limit, "maybe" at th
 
 ## NOT VERIFIED
 No box run of the new key or new reads. Sealed-population tickers not pulled. Fill rule not re-checked against demo fills (`exec_backfill_calibrate_read`). The `_JSON` leaf tables were not reviewed.
+
+## Stray branches (reported, not merged)
+Mine: `w169-5-exec-prints` (PR #854). `scripts/sweep_stray_branches.sh 14` counts 28 unlanded on origin, 0-14 days old; oldest w150-1-stepback (3 commits, 14 d), w152-3-nhl-xg (6, 13 d). Routing them is the window's call.
