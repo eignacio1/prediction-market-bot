@@ -1799,6 +1799,7 @@
 | 2026-12-22T05:13:08Z | W169.2 | W169.2 Program DESK EXPLORE->CONFIRM: Gate 1 audit, pre-registrations, forward scorer desk_confirm_read. PURPOSE: PROOF (P1/P3) |
 | 2026-12-22T05:14:51Z | TBD | W169.3 NBA producer: box 0-games fix, level correction, availability switch — PURPOSE: DEPTH |
 | 2026-12-22T05:24:08Z | W169.5 | W169.5 lean prints pull + backfill reads prints. PURPOSE: EXECUTION — resting decisions decided (was 0) |
+| 2026-12-22T05:55:04Z | W169.2 | MERGED: NO — branch `session/20261222T051147Z-w169-2-desk-confirm` awaiting merge — W169.2: 3 DESK timing tests pre-registered (PR #849, awaiting window merge); backfill add-on found no survivor (commit `3d119ba`) |
 | 2026-12-22T05:29:45Z | TBD | W169.6 nine OPEN HIGH gaps, per-gap evidence close or fix. PURPOSE: PLUMBING (operator-requested) |
 | 2026-12-22T05:30:34Z | TBD | W169.7 sweep OPEN MEDIUM/LOW/UNSPECIFIED gaps to <100 OPEN. PURPOSE: PLUMBING (operator-requested) |
 | 2026-12-22T05:52:08Z | W169.6 | MERGED: NO — PR #848 awaiting window merge — 7 of 9 OPEN HIGH gaps closed with evidence; GG-2049 and GG-2054 stay open |
