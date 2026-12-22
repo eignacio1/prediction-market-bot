@@ -31,14 +31,15 @@ Generated 2026-12-22 by `scripts/claude_md_now.py --write` from the code at that
 - Open governance gaps: 87 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
-**Window-maintained (as of 2026-12-22 21:40Z, SW-11 handoff to SW-12; RED in the session scan after 7 days):**
+**Window-maintained (as of 2026-12-22 22:10Z, SW-12; RED in the session scan after 7 days):**
 - **In season:** NFL, NBA, NHL. Game families log as SHADOW arms and place ADR-0072 demo arm orders (flat stakes, `kelly_fraction` 0).
   NBA props place demo orders. **MLB is idle** until 2027 (t4-mlb paused since 12-09). Box memory is NOT green (12-22 evening lows
   167 / 220 MB from live services alone); disk 77%.
 - **Last wave closed:** 170 (landed as #863, 12-22; SW-11's last). The PDTP answer (`12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md`)
   is that no durable edge is demonstrated: every arm's backfill net interval spans 0, resting never beat taking, the engine split changed 0
   routes. What is alive: T1 sell long combos (untested), T2 late-entry timing (frozen H-DESK-LATE-1 / MID-1, first look **01-05**), T3
-  thin-market fair value. `distance_to_optimum.py` R2: **140 built components off or not writing**. Frozen: H-POOLED-1, H-EXEC-4,
+  thin-market fair value. `distance_to_optimum.py` R2: **150 built components off or not writing** (35 are Muse files with no reader).
+  Second looks read 12-22: the frozen pre-game models' hypothesis is closed (parked for R&D) on 9 more NFL / NBA cells, unresolved on 4. Frozen: H-POOLED-1, H-EXEC-4,
   router-v2 / LEAF-MAP-FWD, the three H-DESK confirms. Rules: `04_EXECUTION/WINDOW_RULES.md` (ten); land waves with `scripts/land_wave.py`.
   **Wave 171 is SW-12's**, from `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md`.
 - **Muse:** credit-limited; Earl's Monday message sets each week (Dec 23-28: 31 of 32 runs, `04_EXECUTION/MUSE_PLAN.json`; NBA lineup v2

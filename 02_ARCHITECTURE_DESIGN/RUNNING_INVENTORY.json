@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T06:49:18Z",
+ "generated": "2026-12-22T21:48:38Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,11 +7,12 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 53,
+ "pm_keys_found": 59,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
   "PM_BIG_LOCK_PATH": "path selector for the shared memory lock file (big_lock.py, default /tmp/pm_big.lock; W163.4)",
+  "PM_BIG_LOCK_ROOM_MB": "threshold parameter for the memory-aware lock wait (MemAvailable MB a big job needs before it starts; W165.4), not on/off",
   "PM_CANDIDATE_ARMS": "default-ON kill switch (shadow_route.py: on unless 'off')",
   "PM_LEAF_MAP_VERSION": "version selector (v1 default)",
   "PM_NBA_BOX_SOURCE": "data-source selector (espn / apisports), not on/off; set to apisports 12-04",
@@ -155,6 +156,26 @@
     "max_age_h": "200"
    },
    "cfg": "on"
+  },
+  {
+   "id": "install:cron|0 11 * * *|scripts/run_board_engines.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "0 11 * * *",
+   "built_on": "2026-12-21",
+   "source": "deploy/cron.board_engines",
+   "evidence": {
+    "type": "log",
+    "path": "logs/board_engines.log",
+    "max_age_h": "26"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task board_engines_install approved by name (from deploy/cron.board_engines)"
   },
   {
    "id": "install:cron|0 11 * * *|src/prediction_market_bot/run_mlb_paper_trade.py",
@@ -1143,6 +1164,26 @@
    "cfg": "on"
   },
   {
+   "id": "install:cron|30 14 * * *|scripts/run_board_engines.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "30 14 * * *",
+   "built_on": "2026-12-21",
+   "source": "deploy/cron.board_engines",
+   "evidence": {
+    "type": "log",
+    "path": "logs/board_engines.log",
+    "max_age_h": "26"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task board_engines_install approved by name (from deploy/cron.board_engines)"
+  },
+  {
    "id": "install:cron|30 19 * * *|src/prediction_market_bot/run_t2_mlb_sameday.py",
    "kind": "box_install",
    "phase": "incident",
@@ -1559,6 +1600,26 @@
    "cfg": "on"
   },
   {
+   "id": "install:cron|5 7 * * *|scripts/run_board_engines.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "5 7 * * *",
+   "built_on": "2026-12-21",
+   "source": "deploy/cron.board_engines",
+   "evidence": {
+    "type": "log",
+    "path": "logs/board_engines.log",
+    "max_age_h": "26"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task board_engines_install approved by name (from deploy/cron.board_engines)"
+  },
+  {
    "id": "install:cron|5,25,45 0-3 * * 1|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNFLGAME",
    "kind": "box_install",
    "phase": "post_incident",
@@ -1701,6 +1762,26 @@
     "max_age_h": "2"
    },
    "cfg": "on"
+  },
+  {
+   "id": "install:cron|53 * * * *|scripts/run_props_shape_orders.py --window-min 65",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "53 * * * *",
+   "built_on": "2026-12-21",
+   "source": "deploy/cron.props_shape_orders",
+   "evidence": {
+    "type": "log",
+    "path": "logs/props_shape_orders.log",
+    "max_age_h": "3"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task props_shape_orders_install approved by name (from deploy/cron.props_shape_orders)"
   },
   {
    "id": "install:cron|55 17 * * *|src/prediction_market_bot/run_pregame.py",
@@ -1887,6 +1968,26 @@
    "cfg": "on"
   },
   {
+   "id": "install:cron|9,29,49 * * * *|scripts/run_engine_arm_orders.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "9,29,49 * * * *",
+   "built_on": "2026-12-21",
+   "source": "scripts/run_engine_arm_orders.py",
+   "evidence": {
+    "type": "log",
+    "path": "logs/engine_arm_orders/orders.jsonl",
+    "max_age_h": null
+   },
+   "cfg": "off",
+   "gate": "switch",
+   "text": "W167.1: engine-routed flat $1 DEMO order stream (H-ENGINE-ORDERS-1). BUILT OFF: never installed; PM_ENGINE_ORDER_FAMILIES is empty. The window installs it and n"
+  },
+  {
    "id": "install:cron|manual (default OFF, never scheduled)|scripts/board_draws_produce.py",
    "kind": "box_install",
    "phase": "preparation",
@@ -1894,7 +1995,7 @@
    "phase_basis": "pillar default (the phase is not stated in the registry)",
    "sport": null,
    "registry_status": "paused",
-   "schedule": "manual; proposed daily 21:20Z (pre-slate, before the 00Z-07Z memory-gate hours and outside the 02Z-04Z blackout), one sport per evening until its memory line is green",
+   "schedule": "manual; scheduled form is run_board_engines.py at 11:00Z",
    "built_on": "2026-12-18",
    "source": "scripts/board_draws_produce.py",
    "evidence": {
@@ -3667,6 +3768,19 @@
    }
   },
   {
+   "id": "switch:PM_NBA_AVAILABILITY",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "evidence": null,
+   "built_on": "2026-12-21",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/nba_engine/availability.py",
+   "config_line": "PM_NBA_AVAILABILITY unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W169.3 default OFF: lineup-snapshot playing probability inside the NBA board draws; also needs the vendored read (PM_MUSE_SNAPSHOT_VENDOR, family nba:lineups); Muse's lineup source is gone (GG-2070)"
+  },
+  {
    "id": "switch:PM_NBA_V4",
    "kind": "engine_model",
    "phase": "preparation",
@@ -3790,7 +3904,7 @@
    "phase": "post_incident",
    "sport": null,
    "evidence": null,
-   "built_on": null,
+   "built_on": "2026-12-21",
    "cfg": "off",
    "source": "src/prediction_market_bot/decision_trees/arm_costs/__init__.py",
    "config_line": "PM_ARM_COST_TABLE unset / commented in deploy/demo_fill.env and in every live cron line",
@@ -3822,6 +3936,32 @@
    "config_line": "PM_BOARD_PLAYER_RUNGS unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W164.2 default OFF (challenger only): anchors each quoted player's main rung too; OFF is the game-lines-only anchor byte for byte; Kelly 0, no orders"
+  },
+  {
+   "id": "switch:PM_BOARD_PROP_SHAPES",
+   "kind": "logging_key",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-21",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/board_draws/prop_shapes.py",
+   "config_line": "PM_BOARD_PROP_SHAPES unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W165.5 / W166.1 default OFF (challenger only): prices each player-prop row by its measured (sport, stat) shape and fills the prop_shape* columns; Kelly 0, no orders"
+  },
+  {
+   "id": "switch:PM_ENGINE_ORDER_FAMILIES",
+   "kind": "logging_key",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-21",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/engine_arm_orders.py",
+   "config_line": "PM_ENGINE_ORDER_FAMILIES unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W167.1 default empty (OFF): families whose engine-routed rows place flat $1 DEMO orders (H-ENGINE-ORDERS-1); Kelly 0; the window sets it"
   },
   {
    "id": "switch:PM_FILTER_LEAVES",
@@ -3880,6 +4020,19 @@
    "config_line": "PM_NBA_SETTLE_KALSHI_FALLBACK unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "look",
    "text": "W146.5: OFF until step 1 shows 0 disagreements and a DECISION_LOG line accepts it (demo_fill.env)"
+  },
+  {
+   "id": "switch:PM_NFL_AVAILABILITY",
+   "kind": "logging_key",
+   "phase": "incident",
+   "sport": "NFL",
+   "evidence": null,
+   "built_on": "2026-12-18",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/board_draws/box_sources.py",
+   "config_line": "PM_NFL_AVAILABILITY unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W169.4 default OFF (challenger only): listed-inactive NFL players' usage moves to teammates by the W168.4 measured shares in the board draws; Kelly 0, no orders"
   },
   {
    "id": "switch:PM_PAM_NFL_LOG",
@@ -4642,6 +4795,19 @@
     "class": "approval",
     "text": "W138.3c: pot-of-gold arm; ON only inside the evidence_weekly cron line, which needs evidence_weekly_install approved by name"
    }
+  },
+  {
+   "id": "switch:PM_PROPS_SHAPE_FAMILIES",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-21",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/props_shape_orders.py",
+   "config_line": "PM_PROPS_SHAPE_FAMILIES unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W167.2 (H-PROPS-SHAPE-1): sport:stat list whose routed shape places demo props orders; empty until the window sets it (install approved 12-21)"
   },
   {
    "id": "switch:SHADOW_FLAT_STAKE",
