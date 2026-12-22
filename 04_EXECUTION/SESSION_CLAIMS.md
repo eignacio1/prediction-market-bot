@@ -1772,6 +1772,7 @@
 | 2026-12-22T00:45:17Z | W167.2 | W167.2 props shape order stream. PURPOSE: BREADTH B4 / E1-E3 props on routed (sport, stat) |
 | 2026-12-22T00:45:40Z | W167.4 | W167.4 game-family route table — PURPOSE: PROOF (families measured vs market) |
 | 2026-12-22T00:45:41Z | W167.5 | W167.5 NBA player layer: diagnose points/threes/assists miss, versioned correction, re-score. PURPOSE: DEPTH D5(b) |
+| 2026-12-22T01:05:57Z | W167.1 | CLOSED: engine-routed demo stream built off, handed off via PR (SESSION_HANDOFF_20261221_W167_1) |
 | 2026-12-22T01:12:26Z | W167.6 | W167.6 Program DESK replay harness + first DESK-HOW EXPLORE round. PURPOSE: PROOF (P1 paired deployment reads) |
 | 2026-12-22T01:29:11Z | W167.5 | MERGED: NO — branch `session/20261222T004458Z-w167-5-nba-player-layer` handed off as PR #836 (Hard Rule 17: the window merges on green) — NBA player-layer correction w167_5_nba_a and re-score |
 | 2026-12-22T01:31:41Z | W167.2 | CLOSED — merge confirmed, HEAD (db6a925) is ancestor of origin/main — props shape order stream built-off, PR #837 open (awaiting merge); TO RUN: props_shape_orders_install / readback / read |
