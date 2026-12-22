@@ -4,4 +4,9 @@
 # and the run is done before demo_fill_forward_report (~11:25Z, the 11Z-hour memory dip: 268-325 MB over 12-04..12-18, 20261219T041441Z_mem_sample_read).
 # .env is exported because each sport's quote pass needs the venue key, like the archive lines.
 0 11 * * * ( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_board_engines.py >> logs/board_engines.log 2>&1 ) 9>/tmp/board_engines.lock
+# W169.4 -- two more passes so every tip gets a pre-game band. 11:00Z alone left tips before 15Z (0-4h out) and 19-23Z (8-12h out) with none.
+# 07:05Z: tips about 11:15Z-15:05Z are T2, tips from about 19:15Z are T1. 14:30Z: tips about 18:50Z-22:30Z are T2. Both are outside
+# 00Z-07Z and 16Z-04Z. Box hourly minimum MemAvailable 12-04..12-21: hour 07 329 MB, hour 14 338 MB; largest measured step 166 MB.
+5 7 * * * ( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_board_engines.py >> logs/board_engines.log 2>&1 ) 9>/tmp/board_engines.lock
+30 14 * * * ( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_board_engines.py >> logs/board_engines.log 2>&1 ) 9>/tmp/board_engines.lock
 # END W168.1 BOARD ENGINES

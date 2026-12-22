@@ -18,6 +18,7 @@ NHL   W163.5 (GG-2090): the frozen fit (models/nhl_engine_board_v1.json, fit onc
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
@@ -31,6 +32,10 @@ MAX_QUOTE_AGE_S = 2700            # the archive samples about every 20 min; the 
 # the newest rung up to this age, and the age is stamped ("ladder_age_s"); the live pre-slate producer keeps MAX_QUOTE_AGE_S.
 MAX_QUOTE_AGE_NEXT_SLATE_S = 36 * 3600
 FROZEN_THROUGH = datetime(2026, 4, 13, tzinfo=timezone.utc)   # the frozen v3 / v4 artifacts were fitted through this date (engine_v4_pam docstring)
+# W169.4: W168.4's share-based redistribution of a listed-inactive player's usage, as a versioned draws input. Default OFF = the draws are unchanged
+# and carry no new stamp. A snapshot counts only when written before ``as_of``; with none, the draws are the base draws and the stamp says so.
+AVAILABILITY_FLAG = "PM_NFL_AVAILABILITY"
+NFL_SNAPSHOTS = ROOT / "qualitative_data" / "archive_vendor" / "snapshots" / "live" / "nfl"
 MON = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 
 
@@ -137,6 +142,26 @@ class NbaBoxSource:
         return self._fc
 
 
+def nfl_availability(roster, as_of: datetime, home: str, away: str, directory=NFL_SNAPSHOTS) -> tuple:
+    """(roster, stamps). ``home`` / ``away`` are nflverse codes. A listed player leaves the roster (his props are unpriced) and his targets /
+    carries move to teammates by ``player_layer.SHARE_LAMBDA``; the spread and total anchor is untouched."""
+    if os.environ.get(AVAILABILITY_FLAG, "").strip().lower() not in ("1", "true", "on", "yes"):
+        return roster, {}
+    from prediction_market_bot.nfl_engine import player_layer as PL
+    if roster is None:
+        return roster, {"availability": "not_applied:no_player_rates"}
+    try:
+        inactives, src = PL.inactives_as_of(directory, as_of, home, away)
+        if src is None:
+            return roster, {"availability": "not_applied:no_snapshot_before_as_of"}
+        new, rep = PL.apply_inactives(roster, inactives, PL.SHARE_VERSION)
+    except (OSError, ValueError, KeyError) as e:
+        return roster, {"availability": f"not_applied:{type(e).__name__}"}
+    name, _, at = src.partition("@")
+    return new, {"availability": f"{PL.SHARE_VERSION};teams={len(inactives)};matched={len(rep['matched'])};unmatched={len(rep['unmatched'])}",
+                 "availability_inactives": f"{name} @ {at}"}
+
+
 class NflBoxSource:
     """``archive_dir`` = exp_output/PRICE_ARCHIVE; the providers and library are the T1 v3 challenger's own."""
 
@@ -224,9 +249,10 @@ class NflBoxSource:
             roster = roster_asof(layer, wk, int(g["season"]), int(g["week"])) if len(wk) else None
         except Exception:  # noqa: BLE001  (no player rates = team-level draws; the player legs come back player_not_in_draws, said in the stamp)
             roster = None
+        roster, avail = nfl_availability(roster, as_of, key[2], key[1])
         stamps = {"ladder_quotes": f"price_archive @ {newest.strftime('%Y-%m-%dT%H:%M:%SZ')}", "ladder_age_s": str(int((as_of - newest).total_seconds())), "ladder_line_total": f"{inp['main_spread_home']:.3f} / {inp['main_total']:.3f}",
                   "weather": f"{inp['weather']['source']} issued {inp['weather']['issued_utc']}", "matchup_book": f"{inp['matchup']['book_id']} through {inp['matchup']['data_through_utc']}",
-                  "library": f"{lib_id} before_season {inp['library']['before_season']}"}
+                  "library": f"{lib_id} before_season {inp['library']['before_season']}", **avail}
         return {"cond": gs.cond, "line": inp["main_spread_home"], "total": inp["main_total"], "home": key[2], "away": key[1], "roster": roster, "stamps": stamps}
 
 
