@@ -114,7 +114,7 @@ Wave 170 is archived verbatim in `ACTIVE_QUEUE_ARCHIVE.md`. Results, one line ea
 
 **Open, each with the window's recommendation:**
 
-1. **Pause new main-line engine depth for ten waves?** Recommended: **yes, narrowly.** Stop engine work whose only goal is to beat the mid. Keep engines running as inputs, keep every frozen test, and keep PAM and factor splits, because those change routes. It narrows your DEPTH pillar, so nothing changes until you say so.
+1. **Pause new main-line engine depth for ten waves?** Recommended: **yes, narrowly.** Stop engine work whose only goal is to beat the mid. Keep engines running as inputs, keep every frozen test, and keep PAM and factor splits, because they are tested as routes, not as forecasts (none has been shown to change a route yet). It narrows your DEPTH pillar, so nothing changes until you say so.
 2. **Combo ledger or trade tape first, for box memory and disk?** Recommended: **combo ledger.** It is light, and it can kill the "sell long combos" idea in about 14 nights if there is no volume.
 3. **Drop `archive_dense_install`?** Recommended: **yes, shelve it.** Its gate needs disk under 80% after 30 days; today's rate gives about 92%.
 4. **Closing-line rule for the earned NFL spread leaf (W147.3, open since 12-05, missing from SW-11's list).** Measure it against the last archived mid before kickoff. Recommended: **yes**, as a dated amendment; the frozen definition can never be measured for this leaf.
