@@ -1810,3 +1810,4 @@
 | 2026-12-22T17:15:23Z | W169.4 | CLOSED — merge confirmed, HEAD (d98ffa5) is ancestor of origin/main — W169.4: engine-vs-market gap is a challenger tree split; 0 routes change today; runs added for every tip band (PR #853) |
 | 2026-12-22T17:19:07Z | W169.4 | CORRECTION of the 17:15Z W169.4 row: MERGED: NO, PR #853 open (branch session/20261222T051205Z-w169-4-engine-splits, 149ffee). That row checked a temporary main checkout, not the branch. |
 | 2026-12-22T17:21:28Z | W169.3 | MERGED: NO — branch session/20261222T051153Z-w169-3-nba-producer (PR #850, head 54e9d3c) awaiting window merge. CORRECTS the 06:04:08Z CLOSED row: its check ran from a main checkout, not the branch |
+| 2026-12-22T17:51:17Z | W169.5 | CLOSED — merge confirmed, HEAD (a2ef7f2) is ancestor of origin/main — PR #854: prints pull feeds the backfill; resting mostly decidable, rarely fills, does not beat taking |
