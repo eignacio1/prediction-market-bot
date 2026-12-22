@@ -1,0 +1,958 @@
+[
+ {
+  "game_id": "2026_10_WAS_NYG",
+  "teams_listed": [
+   "NYG",
+   "WAS"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-12T23:54:16Z",
+  "n_quotes": 474,
+  "matched": [
+   "NYG:Paulson Adebo",
+   "NYG:Thomas Fidone II",
+   "NYG:Malik Harrison",
+   "WAS:Lucas Patrick",
+   "WAS:Colson Yankoff"
+  ],
+  "nothing_to_vacate": 3,
+  "unmatched": 5,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 19,
+   "player_stat_gate_failed_rshyds": 62,
+   "player_stat_gate_failed_recyds": 135,
+   "player_cold_start": 2,
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passtds": 8
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 72,
+  "props_changed": 115
+ },
+ {
+  "game_id": "2026_10_NE_DET",
+  "teams_listed": [
+   "DET",
+   "NE"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-15T13:14:56Z",
+  "n_quotes": 377,
+  "matched": [
+   "DET:D.J. Reed",
+   "DET:Keith Abney II",
+   "DET:Amen Ogbongbemiga",
+   "NE:Carlton Davis III",
+   "NE:Ben Brown",
+   "NE:Brenden Schooler"
+  ],
+  "nothing_to_vacate": 2,
+  "unmatched": 4,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 20,
+   "player_stat_gate_failed_rshyds": 43,
+   "player_stat_gate_failed_recyds": 107,
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passtds": 10
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 72,
+  "props_changed": 82
+ },
+ {
+  "game_id": "2026_10_KC_ATL",
+  "teams_listed": [
+   "ATL",
+   "KC"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-15T17:19:28Z",
+  "n_quotes": 441,
+  "matched": [
+   "ATL:Divine Deablo",
+   "ATL:Avieon Terrell",
+   "ATL:Zachariah Branch",
+   "KC:Kenneth Walker",
+   "KC:Jaylon Moore",
+   "KC:Peter Woods"
+  ],
+  "nothing_to_vacate": 3,
+  "unmatched": 5,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 19,
+   "player_stat_gate_failed_rshyds": 50,
+   "player_stat_gate_failed_recyds": 122,
+   "player_not_found": 9,
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passtds": 9
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 72,
+  "props_changed": 119
+ },
+ {
+  "game_id": "2026_10_HOU_CLE",
+  "teams_listed": [
+   "CLE",
+   "HOU"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-15T17:19:28Z",
+  "n_quotes": 441,
+  "matched": [
+   "CLE:Ronnie Hickman",
+   "HOU:Azeez Al-Shaair",
+   "HOU:Brevin Jordan",
+   "HOU:Marvin Harrison Jr.",
+   "HOU:David Montgomery",
+   "HOU:Danielle Hunter"
+  ],
+  "nothing_to_vacate": 4,
+  "unmatched": 3,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 20,
+   "player_stat_gate_failed_rshyds": 47,
+   "player_stat_gate_failed_recyds": 137,
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passtds": 7,
+   "player_cold_start": 1
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 73,
+  "props_changed": 108
+ },
+ {
+  "game_id": "2026_10_MIN_GB",
+  "teams_listed": [
+   "GB",
+   "MIN"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-15T17:19:28Z",
+  "n_quotes": 453,
+  "matched": [
+   "GB:Josh Jacobs",
+   "GB:Pierre Strong Jr.",
+   "GB:Zaire Franklin",
+   "GB:Sean Rhyan",
+   "MIN:Kyler Murray",
+   "MIN:Jordan Addison",
+   "MIN:Max Brosmer",
+   "MIN:Jauan Jennings",
+   "MIN:Blake Cashman",
+   "MIN:T.J. Hockenson",
+   "MIN:Tyrion Ingram-Dawkins"
+  ],
+  "nothing_to_vacate": 1,
+  "unmatched": 1,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 20,
+   "player_stat_gate_failed_rshyds": 63,
+   "player_stat_gate_failed_recyds": 125,
+   "player_cold_start": 1,
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passtds": 8,
+   "player_not_found": 7,
+   "player_inactive_recent": 2
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 74,
+  "props_changed": 123
+ },
+ {
+  "game_id": "2026_10_MIA_IND",
+  "teams_listed": [
+   "IND"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-15T17:19:28Z",
+  "n_quotes": 392,
+  "matched": [
+   "IND:Jaylon Carlies",
+   "IND:Will Mallory",
+   "IND:Jerry Tillery"
+  ],
+  "nothing_to_vacate": 3,
+  "unmatched": 0,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 17,
+   "player_stat_gate_failed_rshyds": 53,
+   "player_stat_gate_failed_recyds": 103,
+   "player_not_found": 10,
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passtds": 7
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 73,
+  "props_changed": 41
+ },
+ {
+  "game_id": "2026_10_CAR_NO",
+  "teams_listed": [
+   "CAR",
+   "NO"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-15T17:19:28Z",
+  "n_quotes": 484,
+  "matched": [
+   "NO:CJ Donaldson",
+   "NO:Jaylan Ford",
+   "CAR:Will Lee III",
+   "CAR:Bobby Okereke",
+   "CAR:TeRah Edwards"
+  ],
+  "nothing_to_vacate": 4,
+  "unmatched": 4,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 18,
+   "player_stat_gate_failed_rshyds": 65,
+   "player_stat_gate_failed_recyds": 136,
+   "player_cold_start": 12,
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passtds": 9,
+   "player_inactive_recent": 22
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 72,
+  "props_changed": 116
+ },
+ {
+  "game_id": "2026_10_BUF_NYJ",
+  "teams_listed": [
+   "BUF",
+   "NYJ"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-15T17:19:28Z",
+  "n_quotes": 462,
+  "matched": [
+   "NYJ:Jarvis Brownlee Jr.",
+   "NYJ:Tim Patrick",
+   "NYJ:Trevin Wallace",
+   "NYJ:Jelani Woods",
+   "BUF:Greg Gaines"
+  ],
+  "nothing_to_vacate": 2,
+  "unmatched": 4,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 18,
+   "player_stat_gate_failed_rshyds": 53,
+   "player_stat_gate_failed_recyds": 136,
+   "player_ambiguous": 16,
+   "player_cold_start": 2,
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passtds": 9
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 76,
+  "props_changed": 121
+ },
+ {
+  "game_id": "2026_10_JAX_TEN",
+  "teams_listed": [
+   "JAX",
+   "TEN"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-15T17:19:28Z",
+  "n_quotes": 479,
+  "matched": [
+   "TEN:Carnell Tate",
+   "TEN:Cody Barton",
+   "TEN:Anthony Hill Jr.",
+   "JAX:Albert Regis"
+  ],
+  "nothing_to_vacate": 0,
+  "unmatched": 8,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 19,
+   "player_stat_gate_failed_rshyds": 53,
+   "player_stat_gate_failed_recyds": 143,
+   "player_cold_start": 3,
+   "player_not_found": 7,
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passtds": 9
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 73,
+  "props_changed": 115
+ },
+ {
+  "game_id": "2026_10_LA_ARI",
+  "teams_listed": [
+   "ARI",
+   "LA"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-15T20:13:34Z",
+  "n_quotes": 475,
+  "matched": [
+   "ARI:Eku Leota",
+   "ARI:Jon Gaines II",
+   "ARI:Hjalte Froholdt",
+   "LA:Maximus Pulley",
+   "LA:Joe Cardona",
+   "LA:Steve Avila",
+   "LA:Desjuan Johnson"
+  ],
+  "nothing_to_vacate": 3,
+  "unmatched": 3,
+  "unpriced_prop_quotes": {
+   "player_not_found": 17,
+   "player_unparseable": 2,
+   "player_stat_gate_failed_rshyds": 54,
+   "player_stat_gate_failed_recyds": 143,
+   "player_stat_gate_failed_passtds": 7,
+   "player_stat_gate_failed_passyds": 19,
+   "player_inactive_recent": 2
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 77,
+  "props_changed": 94
+ },
+ {
+  "game_id": "2026_10_SEA_LV",
+  "teams_listed": [
+   "LV",
+   "SEA"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-15T20:01:39Z",
+  "n_quotes": 428,
+  "matched": [
+   "LV:Malik Benson",
+   "LV:Thomas Booker IV",
+   "SEA:Sam Darnold",
+   "SEA:Emanuel Wilson",
+   "SEA:Avery Smith",
+   "SEA:Quenton Nelson",
+   "SEA:Charles Cross",
+   "SEA:Leonard Williams"
+  ],
+  "nothing_to_vacate": 2,
+  "unmatched": 3,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 18,
+   "player_stat_gate_failed_rshyds": 51,
+   "player_stat_gate_failed_recyds": 120,
+   "player_cold_start": 8,
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passtds": 7
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 74,
+  "props_changed": 128
+ },
+ {
+  "game_id": "2026_10_SF_DAL",
+  "teams_listed": [
+   "DAL",
+   "SF"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-15T20:12:30Z",
+  "n_quotes": 474,
+  "matched": [
+   "DAL:PJ Locke",
+   "DAL:Jake Ferguson",
+   "DAL:Donovan Ezeiruaku",
+   "DAL:Jonathan Mingo",
+   "DAL:Juanyeh Thomas",
+   "SF:Mike Evans",
+   "SF:Brandin Cooks"
+  ],
+  "nothing_to_vacate": 1,
+  "unmatched": 4,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 20,
+   "player_stat_gate_failed_rshyds": 53,
+   "player_stat_gate_failed_recyds": 135,
+   "player_cold_start": 1,
+   "player_unparseable": 4,
+   "player_stat_gate_failed_passtds": 10,
+   "player_not_found": 8
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 74,
+  "props_changed": 143
+ },
+ {
+  "game_id": "2026_10_PIT_CIN",
+  "teams_listed": [
+   "CIN",
+   "PIT"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-16T00:20:44Z",
+  "n_quotes": 461,
+  "matched": [
+   "PIT:DeShon Elliott",
+   "PIT:Sean Murphy-Bunting"
+  ],
+  "nothing_to_vacate": 2,
+  "unmatched": 5,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 20,
+   "player_stat_gate_failed_rshyds": 50,
+   "player_stat_gate_failed_recyds": 131,
+   "player_unparseable": 2,
+   "player_cold_start": 3,
+   "player_stat_gate_failed_passtds": 9,
+   "player_inactive_recent": 3
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 74,
+  "props_changed": 67
+ },
+ {
+  "game_id": "2026_10_LAC_BAL",
+  "teams_listed": [
+   "BAL",
+   "LAC"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-17T00:05:33Z",
+  "n_quotes": 492,
+  "matched": [
+   "BAL:Jaylinn Hawkins",
+   "BAL:Chandler Rivers",
+   "BAL:Aeneas Peebles",
+   "LAC:Ladd McConkey",
+   "LAC:Kendall Williamson",
+   "LAC:Isas Waxter",
+   "LAC:Bud Dupree",
+   "LAC:Justin Eboigbe"
+  ],
+  "nothing_to_vacate": 3,
+  "unmatched": 1,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 19,
+   "player_stat_gate_failed_rshyds": 63,
+   "player_stat_gate_failed_recyds": 146,
+   "player_unparseable": 2,
+   "player_not_found": 8,
+   "player_stat_gate_failed_passtds": 8,
+   "player_inactive_recent": 6
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 73,
+  "props_changed": 114
+ },
+ {
+  "game_id": "2026_11_IND_HOU",
+  "teams_listed": [
+   "HOU",
+   "IND"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-19T23:51:06Z",
+  "n_quotes": 451,
+  "matched": [
+   "HOU:Woody Marks",
+   "HOU:Brevin Jordan",
+   "HOU:Marvin Harrison Jr.",
+   "HOU:Danielle Hunter",
+   "IND:Sauce Gardner",
+   "IND:Charvarius Ward Sr.",
+   "IND:Bernhard Raimann",
+   "IND:Will Mallory",
+   "IND:Jerry Tillery"
+  ],
+  "nothing_to_vacate": 3,
+  "unmatched": 2,
+  "unpriced_prop_quotes": {
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passyds": 16,
+   "player_stat_gate_failed_rshyds": 55,
+   "player_stat_gate_failed_recyds": 136,
+   "player_stat_gate_failed_passtds": 8,
+   "player_cold_start": 1,
+   "player_inactive_recent": 13,
+   "player_not_found": 5
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 75,
+  "props_changed": 95
+ },
+ {
+  "game_id": "2026_11_MIA_BUF",
+  "teams_listed": [
+   "BUF"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-22T16:54:06Z",
+  "n_quotes": 432,
+  "matched": [
+   "BUF:Dorian Williams",
+   "BUF:Christian Benford",
+   "BUF:Dalton Kincaid",
+   "BUF:T.J. Sanders"
+  ],
+  "nothing_to_vacate": 1,
+  "unmatched": 2,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 19,
+   "player_stat_gate_failed_rshyds": 54,
+   "player_stat_gate_failed_recyds": 127,
+   "player_unparseable": 2,
+   "player_cold_start": 8,
+   "player_ambiguous": 8,
+   "player_stat_gate_failed_passtds": 8,
+   "player_inactive_recent": 2
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 75,
+  "props_changed": 53
+ },
+ {
+  "game_id": "2026_11_BAL_CAR",
+  "teams_listed": [
+   "BAL",
+   "CAR"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-22T16:54:06Z",
+  "n_quotes": 437,
+  "matched": [
+   "CAR:Marco Wilson",
+   "CAR:Bobby Okereke",
+   "CAR:TeRah Edwards",
+   "BAL:Nnamdi Madubuike",
+   "BAL:Marlon Humphrey",
+   "BAL:Jaylinn Hawkins"
+  ],
+  "nothing_to_vacate": 4,
+  "unmatched": 4,
+  "unpriced_prop_quotes": {
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passyds": 19,
+   "player_stat_gate_failed_rshyds": 43,
+   "player_stat_gate_failed_recyds": 127,
+   "player_inactive_recent": 6,
+   "player_stat_gate_failed_passtds": 9
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 72,
+  "props_changed": 119
+ },
+ {
+  "game_id": "2026_11_NO_CHI",
+  "teams_listed": [
+   "CHI",
+   "NO"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-22T16:54:06Z",
+  "n_quotes": 490,
+  "matched": [
+   "CHI:Kyler Gordon",
+   "NO:Pete Werner",
+   "NO:Martin Emerson Jr.",
+   "NO:Audric Estim\u00e9",
+   "NO:Asim Richards"
+  ],
+  "nothing_to_vacate": 3,
+  "unmatched": 4,
+  "unpriced_prop_quotes": {
+   "player_unparseable": 2,
+   "player_cold_start": 12,
+   "player_stat_gate_failed_passyds": 18,
+   "player_stat_gate_failed_passtds": 9,
+   "player_stat_gate_failed_recyds": 139,
+   "player_stat_gate_failed_rshyds": 63,
+   "player_inactive_recent": 12
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 76,
+  "props_changed": 126
+ },
+ {
+  "game_id": "2026_11_TEN_DAL",
+  "teams_listed": [
+   "DAL",
+   "TEN"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-22T16:54:06Z",
+  "n_quotes": 449,
+  "matched": [
+   "DAL:P.J. Locke",
+   "DAL:Jonathan Mingo",
+   "DAL:Tyler Booker",
+   "DAL:Jaishawn Barham",
+   "DAL:Jake Ferguson",
+   "DAL:Jonathan Bullard",
+   "TEN:Mohamoud Diabate"
+  ],
+  "nothing_to_vacate": 0,
+  "unmatched": 4,
+  "unpriced_prop_quotes": {
+   "player_unparseable": 4,
+   "player_stat_gate_failed_passyds": 19,
+   "player_stat_gate_failed_rshyds": 38,
+   "player_stat_gate_failed_recyds": 135,
+   "player_cold_start": 1,
+   "player_stat_gate_failed_passtds": 7,
+   "player_inactive_recent": 2
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 75,
+  "props_changed": 108
+ },
+ {
+  "game_id": "2026_11_TB_DET",
+  "teams_listed": [
+   "DET",
+   "TB"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-22T16:54:06Z",
+  "n_quotes": 446,
+  "matched": [
+   "DET:D.J. Reed",
+   "DET:Ennis Rakestraw Jr.",
+   "DET:Amen Ogbongbemiga",
+   "TB:Antoine Winfield Jr."
+  ],
+  "nothing_to_vacate": 1,
+  "unmatched": 7,
+  "unpriced_prop_quotes": {
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passyds": 25,
+   "player_stat_gate_failed_rshyds": 57,
+   "player_stat_gate_failed_recyds": 122,
+   "player_stat_gate_failed_passtds": 12
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 75,
+  "props_changed": 120
+ },
+ {
+  "game_id": "2026_11_ARI_KC",
+  "teams_listed": [
+   "ARI",
+   "KC"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-22T16:54:06Z",
+  "n_quotes": 455,
+  "matched": [
+   "KC:Kenneth Walker",
+   "KC:Trey Smith",
+   "KC:Jaylon Moore",
+   "KC:Peter Woods",
+   "ARI:Andrew Billings"
+  ],
+  "nothing_to_vacate": 5,
+  "unmatched": 2,
+  "unpriced_prop_quotes": {
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passyds": 26,
+   "player_stat_gate_failed_rshyds": 51,
+   "player_stat_gate_failed_recyds": 126,
+   "player_cold_start": 9,
+   "player_stat_gate_failed_passtds": 11,
+   "player_not_found": 8
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 76,
+  "props_changed": 92
+ },
+ {
+  "game_id": "2026_11_PIT_PHI",
+  "teams_listed": [
+   "PHI",
+   "PIT"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-22T16:54:06Z",
+  "n_quotes": 420,
+  "matched": [
+   "PHI:Mac McWilliams",
+   "PHI:Smael Mondon",
+   "PIT:Kaden Wetjen",
+   "PIT:Sean Murphy-Bunting",
+   "PIT:Nick Herbig",
+   "PIT:Gabe Rubio"
+  ],
+  "nothing_to_vacate": 3,
+  "unmatched": 4,
+  "unpriced_prop_quotes": {
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passyds": 18,
+   "player_stat_gate_failed_rshyds": 48,
+   "player_stat_gate_failed_recyds": 119,
+   "player_inactive_recent": 11,
+   "player_stat_gate_failed_passtds": 7
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 73,
+  "props_changed": 99
+ },
+ {
+  "game_id": "2026_11_NYJ_LAC",
+  "teams_listed": [
+   "LAC",
+   "NYJ"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-22T19:38:00Z",
+  "n_quotes": 469,
+  "matched": [
+   "LAC:Daiyan Henley",
+   "LAC:Tarheeb Still",
+   "LAC:Kendall Williamson",
+   "LAC:KeAndre Lambert-Smith",
+   "NYJ:Jarvis Brownlee Jr.",
+   "NYJ:Omar Cooper Jr.",
+   "NYJ:Trevin Wallace",
+   "NYJ:Isaiah Williams",
+   "NYJ:Jelani Woods"
+  ],
+  "nothing_to_vacate": 2,
+  "unmatched": 1,
+  "unpriced_prop_quotes": {
+   "player_unparseable": 2,
+   "player_stat_gate_failed_rshyds": 61,
+   "player_ambiguous": 8,
+   "player_inactive_recent": 6,
+   "player_stat_gate_failed_passtds": 8,
+   "player_stat_gate_failed_passyds": 18,
+   "player_stat_gate_failed_recyds": 141
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 74,
+  "props_changed": 105
+ },
+ {
+  "game_id": "2026_11_LV_DEN",
+  "teams_listed": [
+   "DEN",
+   "LV"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-22T20:05:00Z",
+  "n_quotes": 402,
+  "matched": [
+   "DEN:Brandon Jones",
+   "DEN:Lil'Jordan Humphrey",
+   "LV:Malik Benson",
+   "LV:Brock Bowers",
+   "LV:Tonka Hemingway"
+  ],
+  "nothing_to_vacate": 3,
+  "unmatched": 6,
+  "unpriced_prop_quotes": {
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passyds": 18,
+   "player_stat_gate_failed_rshyds": 53,
+   "player_stat_gate_failed_recyds": 101,
+   "player_cold_start": 11,
+   "player_stat_gate_failed_passtds": 7
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 76,
+  "props_changed": 101
+ },
+ {
+  "game_id": "2026_11_JAX_NYG",
+  "teams_listed": [
+   "JAX",
+   "NYG"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-22T20:05:00Z",
+  "n_quotes": 463,
+  "matched": [
+   "NYG:Darius Alexander",
+   "NYG:Thomas Fidone II",
+   "NYG:Nic Jones",
+   "NYG:Jason Pinnock",
+   "JAX:Matt Dickerson",
+   "JAX:Albert Regis",
+   "JAX:Danny Striggow"
+  ],
+  "nothing_to_vacate": 3,
+  "unmatched": 3,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 19,
+   "player_stat_gate_failed_rshyds": 53,
+   "player_stat_gate_failed_recyds": 144,
+   "player_unparseable": 2,
+   "player_not_found": 5,
+   "player_stat_gate_failed_passtds": 9,
+   "player_cold_start": 1
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 76,
+  "props_changed": 105
+ },
+ {
+  "game_id": "2026_11_MIN_SF",
+  "teams_listed": [
+   "MIN",
+   "SF"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-22T23:57:52Z",
+  "n_quotes": 468,
+  "matched": [
+   "SF:Khalid Kareem",
+   "SF:Demarcus Robinson",
+   "SF:Dre Greenlaw",
+   "MIN:Kyler Murray",
+   "MIN:Isaiah Rodgers",
+   "MIN:Jordan Addison",
+   "MIN:Max Brosmer",
+   "MIN:Jay Ward"
+  ],
+  "nothing_to_vacate": 0,
+  "unmatched": 2,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 19,
+   "player_stat_gate_failed_rshyds": 60,
+   "player_stat_gate_failed_recyds": 132,
+   "player_unparseable": 2,
+   "player_stat_gate_failed_passtds": 8
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 72,
+  "props_changed": 140
+ },
+ {
+  "game_id": "2026_11_CIN_WAS",
+  "teams_listed": [
+   "CIN",
+   "WAS"
+  ],
+  "snapshot_at_utc": "muse_nfl_inactives@2026-11-23T23:51:10Z",
+  "n_quotes": 517,
+  "matched": [
+   "WAS:Amik Robertson"
+  ],
+  "nothing_to_vacate": 6,
+  "unmatched": 3,
+  "unpriced_prop_quotes": {
+   "player_stat_gate_failed_passyds": 18,
+   "player_stat_gate_failed_rshyds": 63,
+   "player_stat_gate_failed_recyds": 154,
+   "player_unparseable": 2,
+   "player_cold_start": 2,
+   "player_stat_gate_failed_passtds": 10,
+   "player_inactive_recent": 13
+  },
+  "game_line_abs_delta_max": {
+   "total": 0.0,
+   "team_total": 0.0,
+   "ml": 0.0,
+   "spread": 0.0
+  },
+  "game_line_markets": 76,
+  "props_changed": 56
+ }
+]
