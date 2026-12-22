@@ -39,6 +39,7 @@ No box keys, no installs.
 - Build before the next wave is drafted: an `Inputs:` line enforced by `wave_preflight_check.py`, and a forward-look ledger.
 - Operator has not answered section 10's three questions.
 - The main folder sits on `w120-2-candidate-arms` with uncommitted work; sessions started there read November's rules.
+- No claim closure row for W170.5: `close_session_claim.sh` refuses from an unmerged branch (GG-451), though session-end step 5 says to run it. From a clean main checkout it would likely write CLOSED for unmerged work, so I did not.
 
 ## NOT VERIFIED
 170.1-170.4 results were not on main when the assessment was written. Two outside papers were read in part. CI result on PR #856.
