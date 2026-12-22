@@ -1843,6 +1843,7 @@
 | 2026-12-22T19:43:33Z | TBD | W170.6 land_wave.py: one integration PR per wave by script, safe merges only. PURPOSE: PLUMBING |
 | 2026-12-22T20:09:17Z | W170.6 | CLOSED — merge confirmed, HEAD (16231f2) is ancestor of origin/main — PR #860: land_wave.py + tests; Wave 169 replay matches #855 (OPEN 87) |
 | 2026-12-22T20:13:11Z | W170.1 | CLOSED — merge confirmed, HEAD (0b2b310) is ancestor of origin/main — market calibration merged (PR 859); thin net survivor; prereg drafted, not frozen; flb_confirm_read TO RUN |
+| 2026-12-22T20:18:33Z | W170.2-ADDON | MERGED: NO — branch `session/20261222T184856Z-w170-2-structural-consistency` awaiting merge — W170.2: modal outcome lines added to the three H-DESK pre-registrations before the first row; PR 857 awaits merge (commit `8f266c5`) |
 | 2026-12-22T20:14:09Z | W170.6 | MERGED: NO — PR #860 open, branch `session/20261222T194324Z-w170-6-land-wave` (16af223) not on origin/main. CORRECTS the 20:09:17Z CLOSED row: it was written from an origin/main checkout, so it checked 16231f2, not this branch. |
 | 2026-12-22T20:26:41Z | W170.7 | MERGED: NO — PR #861, branch `session/20261222T194222Z-w170-7-running-r1` awaiting merge — R1/R2 readable from a box readback; key running_inventory_read TO RUN |
 | 2026-12-22T20:28:54Z | W170.4 | MERGED: NO — branch session/20261222T184903Z-w170-4-desk-move awaiting merge (PR #862). DESK-MOVE: no follow rule survived; one fade cell beats ride, nets -5.6c. |

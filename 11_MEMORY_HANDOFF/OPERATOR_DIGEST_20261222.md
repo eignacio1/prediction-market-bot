@@ -57,3 +57,6 @@ We can now tell how most resting orders would have gone: 51,420 decided, up from
 
 ## W170.1 — is Kalshi's price systematically wrong? (PROOF)
 Mostly no, on what we measured. One exception: very likely NFL team totals two hours before kickoff, about 3 cents a contract on only 33 games, probably luck of which games had quotes. The earlier NFL spread pattern has lost money since it was checked. No real money involved.
+
+## W170.2 — predictions written down before the timing tests start (PROOF)
+We wrote down what we expect from the three "wait to bet" tests before their first data: each should show a cheaper price, with about a 2 in 10 chance each of not. A cheaper price is not a profit. It only counts if PR #857 is merged before 4:00 PM today. No real money involved.
