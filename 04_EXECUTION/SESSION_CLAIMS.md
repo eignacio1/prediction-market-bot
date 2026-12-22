@@ -1806,3 +1806,4 @@
 | 2026-12-22T06:03:31Z | W169.2 | MERGED: NO — branch `session/20261222T051147Z-w169-2-desk-confirm` awaiting window merge, PR #849 (T-3521) |
 | 2026-12-22T06:04:08Z | W169.3 | CLOSED — merge confirmed, HEAD (c6687f3) is ancestor of origin/main — GG-2166 resolved; level correction and availability off; PR #850 awaiting window merge |
 | 2026-12-22T06:09:44Z | W169.1 | MERGED: NO — branch `session/20261222T051143Z-w169-1-combo-settle` awaiting window merge, PR #852 (HEAD daf463a) — combo settle: H-COMBO-FADE-1 parked for R&D, fade path not built; box keys not yet run |
+| 2026-12-22T17:15:16Z | W169.7 | MERGED: NO, PR #851 (HEAD d016028). Corrects the earlier "TBD ... CLOSED" row for W169.7, written from a main checkout before the PR landed. |
