@@ -1830,3 +1830,4 @@
 | 2026-12-22T18:49:12Z | W170.2 | W170.2 structural consistency of game ladders (no prediction). PURPOSE: PROOF, P1/P2 |
 | 2026-12-22T18:49:15Z | none | W170.1 market calibration by price bucket (PURPOSE: PROOF — P2 verdicts) |
 | 2026-12-22T18:49:19Z | W170.3 | STANDARD — W170.3 info-arrival event study (12_EXPLORATORY/info_arrival/RESULT_W170_3.md) — FOR D3/PROOF (availability: timing edge vs pre-game prior) — price move before vs after Muse snapshot time |
+| 2026-12-22T18:49:26Z | TBD | W170.5 PDTP edge assessment (MODEL lane). PURPOSE: PROOF — where the edge comes from, ten-wave sequence; deliverable 12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md |
