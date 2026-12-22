@@ -2,6 +2,7 @@
 
 **Status:** drafted 2026-12-21 (PT), committed before any order. The strategic window freezes it (delegated 12-08). Not frozen yet.
 **Switch:** `PM_ENGINE_ORDER_FAMILIES` (empty = OFF). Code: `decision_trees/engine_arm_orders.py`, `scripts/run_engine_arm_orders.py`.
+**Population start (UTC):** not set (the window writes the later of freeze and switch-on here; the scorer reads it).
 **Money:** Kalshi DEMO only, flat $1 per order, Kelly 0. No capital follows from any outcome.
 
 ## 1. Claim
@@ -25,6 +26,9 @@ cancelled orders are reported (fill rate, fills vs non-fills: E1, E3) and are no
 - A result routes that cell (keep the engine arm / ride / no bet in those leaves). NOT SUPPORTED reads "hypothesis closed
   (H-ENGINE-ORDERS-1, cell), parked for R&D". No cell, market or arm closes.
 - Cells are never pooled after the fact. A pooled test needs its own pre-registration.
+- Scorer: `scripts/engine_orders_score.py` (box key `engine_orders_score_read`). Below a cell's look it prints only counts (orders,
+  fills, games with a fill) and the stream-wide fills vs non-fills win rate (E3, descriptive, never a verdict). BH is applied
+  across the looks that open on the same Tuesday. A look waits until every order of its games has a known fill and result.
 
 ## 4. Detectable effect at 80% power (net per filled contract)
 Per-game sd is **not measured for this stream**. Two values are stated: 0.287, the committed per-game sd of MODEL_FADE on the
@@ -84,5 +88,5 @@ ADR-0072 placement. Every skip is a counted reason.
 - Day cap $2,320: the widest one-game game-line board (NBA 43 spread + 46 total + 54 team total + 2 moneyline = 145) x 16 games.
 
 ## 7. Not tested here, and not built
-Queue position, size, production book, real capital. The look scorer is not written: it must exist and be committed before look 1
-(join: `scripts/arm_orders_read.py --log logs/engine_arm_orders/orders.jsonl`, `placement/fill_join.py`).
+Queue position, size, production book, real capital. The look scorer is `scripts/engine_orders_score.py`
+(join: `arm_orders_read.make_join_inputs` and `placement/join.py`).

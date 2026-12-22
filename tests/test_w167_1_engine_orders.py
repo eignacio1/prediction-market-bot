@@ -181,3 +181,48 @@ def test_install_appends_only_its_line_when_budget_green_and_refuses_when_red(mo
     assert ins.install(read=read, write=write, backup=lambda c: "b") == 0
     assert "0 1 * * * true" in tab["v"] and tab["v"].count("scripts/run_engine_arm_orders.py") == 1
     assert ins.uninstall(read=read, write=write, backup=lambda c: "b") == 0 and tab["v"] == "0 1 * * * true\n"
+
+
+# ---------------------------------------------------------------- look scorer
+def _scorer_inputs(n_games, won=lambda i: i % 4 != 0, pending=()):
+    start = datetime(2026, 12, 23, 0, 0, tzinfo=timezone.utc)
+    rows, recs = [], []
+    for i in range(n_games):
+        oid = "o%d" % i
+        rows.append({"source": "engine_v1", "event": "arm_order", "ok": True, "order_id": oid, "arm": "MOMENTUM",
+                     "family": "KXNBATOTAL", "ticker": "KXNBATOTAL-G%03d-220" % i, "hours_to_start_at_order": 1.0,
+                     "ts": (start + timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M:%SZ")})
+        recs.append({"order_id": oid, "filled": True, "won": won(i), "outcome": "pending" if i in pending else "resolved",
+                     "fill_price": 0.5, "fee_per_contract": 0.01, "contracts": 2.0})
+    return rows, recs, start
+
+
+def test_scorer_prints_no_score_below_a_look_and_scores_the_first_n_at_it():
+    sc = importlib.import_module("engine_orders_score")
+    later = datetime(2027, 3, 2, 12, 0, tzinfo=timezone.utc)
+    rows, recs, start = _scorer_inputs(52)
+    cell = sc.report(rows, recs, start, later)["cells"]["KXNBATOTAL|MOMENTUM"]
+    assert cell["games_with_fill"] == 52 and cell["looks"] == [] and cell["verdict"] == "COLLECTING"
+    assert not {"net", "z", "sd"} & set(cell)
+    rows, recs, start = _scorer_inputs(60)
+    cell = sc.report(rows, recs, start, later)["cells"]["KXNBATOTAL|MOMENTUM"]
+    assert [(x["look"], x["n"]) for x in cell["looks"]] == [(1, 53)] and cell["looks"][0]["net"] > 0
+
+
+def test_scorer_waits_for_settlement_and_for_tuesday_and_drops_other_sources():
+    sc = importlib.import_module("engine_orders_score")
+    later = datetime(2027, 3, 2, 12, 0, tzinfo=timezone.utc)
+    rows, recs, start = _scorer_inputs(60, pending={3})
+    assert sc.report(rows, recs, start, later)["cells"]["KXNBATOTAL|MOMENTUM"]["looks"] == []
+    rows, recs, start = _scorer_inputs(60)
+    assert sc.report(rows, recs, start, start + timedelta(days=3))["cells"]["KXNBATOTAL|MOMENTUM"]["looks"] == []
+    assert sc.look_opens(datetime(2026, 12, 29, 23, 0, tzinfo=timezone.utc)).strftime("%a %d %H") == "Tue 29 10"
+    assert sc.report([{**r, "source": "arm"} for r in rows], recs, start, later)["orders"] == 0
+    assert sc.population_start() is None
+
+
+def test_scorer_closes_a_losing_cell_and_stops_looking():
+    sc = importlib.import_module("engine_orders_score")
+    rows, recs, start = _scorer_inputs(110, won=lambda i: i % 5 == 0)
+    cell = sc.report(rows, recs, start, datetime(2027, 3, 2, 12, 0, tzinfo=timezone.utc))["cells"]["KXNBATOTAL|MOMENTUM"]
+    assert cell["verdict"] == "NOT SUPPORTED" and len(cell["looks"]) == 1
