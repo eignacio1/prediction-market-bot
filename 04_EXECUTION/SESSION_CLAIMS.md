@@ -1843,3 +1843,4 @@
 | 2026-12-22T19:43:33Z | TBD | W170.6 land_wave.py: one integration PR per wave by script, safe merges only. PURPOSE: PLUMBING |
 | 2026-12-22T20:09:17Z | W170.6 | CLOSED — merge confirmed, HEAD (16231f2) is ancestor of origin/main — PR #860: land_wave.py + tests; Wave 169 replay matches #855 (OPEN 87) |
 | 2026-12-22T20:13:11Z | W170.1 | CLOSED — merge confirmed, HEAD (0b2b310) is ancestor of origin/main — market calibration merged (PR 859); thin net survivor; prereg drafted, not frozen; flb_confirm_read TO RUN |
+| 2026-12-22T20:18:33Z | W170.2-ADDON | MERGED: NO — branch `session/20261222T184856Z-w170-2-structural-consistency` awaiting merge — W170.2: modal outcome lines added to the three H-DESK pre-registrations before the first row; PR 857 awaits merge (commit `8f266c5`) |
