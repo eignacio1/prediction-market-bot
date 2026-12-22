@@ -1808,3 +1808,7 @@
 | 2026-12-22T05:29:45Z | TBD | W169.6 nine OPEN HIGH gaps, per-gap evidence close or fix. PURPOSE: PLUMBING (operator-requested) |
 | 2026-12-22T05:30:34Z | TBD | W169.7 sweep OPEN MEDIUM/LOW/UNSPECIFIED gaps to <100 OPEN. PURPOSE: PLUMBING (operator-requested) |
 | 2026-12-22T05:52:08Z | W169.6 | MERGED: NO — PR #848 awaiting window merge — 7 of 9 OPEN HIGH gaps closed with evidence; GG-2049 and GG-2054 stay open |
+| 2026-12-22T05:56:28Z | TBD | CLOSED — merge confirmed, HEAD (f51b669) is ancestor of origin/main — W169.7 gap sweep: OPEN 192 -> 95, PLUMBING (PR open) |
+| 2026-12-22T06:03:31Z | W169.2 | MERGED: NO — branch `session/20261222T051147Z-w169-2-desk-confirm` awaiting window merge, PR #849 (T-3521) |
+| 2026-12-22T06:04:08Z | W169.3 | CLOSED — merge confirmed, HEAD (c6687f3) is ancestor of origin/main — GG-2166 resolved; level correction and availability off; PR #850 awaiting window merge |
+| 2026-12-22T06:09:44Z | W169.1 | MERGED: NO — branch `session/20261222T051143Z-w169-1-combo-settle` awaiting window merge, PR #852 (HEAD daf463a) — combo settle: H-COMBO-FADE-1 parked for R&D, fade path not built; box keys not yet run |
