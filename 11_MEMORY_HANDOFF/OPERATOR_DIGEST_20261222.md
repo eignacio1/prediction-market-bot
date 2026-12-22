@@ -38,3 +38,15 @@
 When to bet: 7 of 115 slices did better by waiting, mostly until under 2 hours before start. What to bet: no market group clearly beat the current mix (0 of 32).
 Longshots lost slightly while the rest made slightly money. These are leads to test, not proof. Zero real money at risk.
 The work is in PR #843, not yet merged.
+
+## W169.6 (the nine high-priority open problems)
+
+**What changed:** seven are closed with evidence, two stay open (PR #848, not merged yet).
+
+**Your money:** no change, zero real money at risk.
+
+**Your decision:** may we back up your Mac's Prediction Markets folder and move it to the current version?
+
+**Worth knowing:** the server disk reaches 90% around January 16, and it still runs low on memory in the evenings.
+
+**North star:** plumbing.
