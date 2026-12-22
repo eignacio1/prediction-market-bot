@@ -1831,6 +1831,7 @@
 | 2026-12-22T18:49:15Z | none | W170.1 market calibration by price bucket (PURPOSE: PROOF — P2 verdicts) |
 | 2026-12-22T18:49:19Z | W170.3 | STANDARD — W170.3 info-arrival event study (12_EXPLORATORY/info_arrival/RESULT_W170_3.md) — FOR D3/PROOF (availability: timing edge vs pre-game prior) — price move before vs after Muse snapshot time |
 | 2026-12-22T18:49:26Z | TBD | W170.5 PDTP edge assessment (MODEL lane). PURPOSE: PROOF — where the edge comes from, ten-wave sequence; deliverable 12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md |
+| 2026-12-22T18:58:48Z | W170.5 | CLOSED — W170.5 PDTP: no durable edge demonstrated; aim at selling long combos (paper only), then late-entry timing, then thin-market fair value (commit `1ef6f1b`) |
 | 2026-12-22T18:50:08Z | W170.4 | W170.4 DESK-MOVE momentum vs reversal, paired vs RIDE through desk harness. PURPOSE: EXECUTION (momentum arm net per contract by leaf) |
 | 2026-12-22T19:21:28Z | W170.2 | CLOSED — merge confirmed, HEAD (721f9e7) is ancestor of origin/main — Ladder consistency check: 1 net violation in 761 games, no arm; PR #857 open |
 | 2026-12-22T19:32:04Z | W170.1 | CLOSED — W170.1 market calibration: one thin net survivor (NFL team total 90-100c, 2h); CONFIRM prereg drafted, not frozen (commit `57247de`) |
@@ -1843,6 +1844,9 @@
 | 2026-12-22T19:43:33Z | TBD | W170.6 land_wave.py: one integration PR per wave by script, safe merges only. PURPOSE: PLUMBING |
 | 2026-12-22T20:09:17Z | W170.6 | CLOSED — merge confirmed, HEAD (16231f2) is ancestor of origin/main — PR #860: land_wave.py + tests; Wave 169 replay matches #855 (OPEN 87) |
 | 2026-12-22T20:13:11Z | W170.1 | CLOSED — merge confirmed, HEAD (0b2b310) is ancestor of origin/main — market calibration merged (PR 859); thin net survivor; prereg drafted, not frozen; flb_confirm_read TO RUN |
+| 2026-12-22T20:18:33Z | W170.2-ADDON | MERGED: NO — branch `session/20261222T184856Z-w170-2-structural-consistency` awaiting merge — W170.2: modal outcome lines added to the three H-DESK pre-registrations before the first row; PR 857 awaits merge (commit `8f266c5`) |
 | 2026-12-22T20:14:09Z | W170.6 | MERGED: NO — PR #860 open, branch `session/20261222T194324Z-w170-6-land-wave` (16af223) not on origin/main. CORRECTS the 20:09:17Z CLOSED row: it was written from an origin/main checkout, so it checked 16231f2, not this branch. |
 | 2026-12-22T20:26:41Z | W170.7 | MERGED: NO — PR #861, branch `session/20261222T194222Z-w170-7-running-r1` awaiting merge — R1/R2 readable from a box readback; key running_inventory_read TO RUN |
 | 2026-12-22T20:28:54Z | W170.4 | MERGED: NO — branch session/20261222T184903Z-w170-4-desk-move awaiting merge (PR #862). DESK-MOVE: no follow rule survived; one fade cell beats ride, nets -5.6c. |
+| 2026-12-22T19:45:04Z | W170.3 | MERGED: NO — branch `session/20261222T184904Z-w170-3-info-arrival` awaiting merge — W170.3: availability at Muse's timing is a pre-game prior, not a timing edge; 10/10 net tests below zero (commit `f8fd3ad`) |
+| 2026-12-22T20:24:58Z | W170.7 | MERGED: NO — branch `session/20261222T194222Z-w170-7-running-r1` awaiting merge — W170.7 R1/R2 now readable from a box readback (order streams, board producers, install keys added); not yet run on the box (commit `4b622dd`) |

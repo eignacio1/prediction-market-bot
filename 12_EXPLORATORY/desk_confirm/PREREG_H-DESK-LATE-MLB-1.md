@@ -40,3 +40,10 @@ Design effect +0.0031, game sd 0.016. n for 80% power at one-sided 0.05: 165 gam
 - d is a price saving on quoted asks, not a fill. Depth at the later quote is not checked (GG-527: not execution evidence).
 - Pairs need a quote in the bucket, so markets that stop quoting are not in the measure.
 - Secondary, no bound: the average spread narrowing between the two quotes (the mechanism's own check).
+
+## Modal outcome (addendum 2026-12-22 ~20:15Z, before the first row)
+Added on the operator's approval (2026-12-22, "Yes proceed with your tasks"). No forward row existed or was read. No constant, look, bound or rule above changes.
+
+**Pass at the one look** (about 8 in 10); no pass about 2 in 10. The exploratory basis is 19 games, so this figure is the least reliable of the three.
+
+Basis: simulation of the looks above with the true effect equal to the design effect (half the exploratory difference), normal game means and the stated sd. It is a power calculation, not new evidence: if the exploratory saving came mostly from the pre-floor data or from noise, the result is no pass.
