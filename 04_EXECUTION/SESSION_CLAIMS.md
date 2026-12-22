@@ -1836,3 +1836,6 @@
 | 2026-12-22T19:21:28Z | W170.2 | CLOSED — merge confirmed, HEAD (721f9e7) is ancestor of origin/main — Ladder consistency check: 1 net violation in 761 games, no arm; PR #857 open |
 | 2026-12-22T19:23:37Z | W170.2-ADDON | W170.2 add-on: prints check on ladder violations; proof_scoreboard.py + box key. PURPOSE: PROOF P1/P2/P3 |
 | 2026-12-22T19:37:14Z | W170.3 | CLOSED — merge confirmed, HEAD (641b6ec) is ancestor of origin/main — availability news is a pre-game prior, not a timing edge; Muse schedule recommendation written; PR 858 open |
+| 2026-12-22T19:39:42Z | W170.1 | CLOSED — merge confirmed, HEAD (e5b26c9) is ancestor of origin/main — market calibration measured; thin net survivor; prereg drafted, not frozen; PR 859 open |
+| 2026-12-22T19:39:54Z | W170.1 | MERGED: NO — branch `session/20261222T184856Z-w170-1-market-calibration` awaiting merge (PR #859 open). Corrects the CLOSED row for W170.1 just above: its ancestor check ran from a detached origin/main checkout, not this branch. |
+| 2026-12-22T19:42:12Z | W170.2-ADDON | CLOSED — merge confirmed, HEAD (291e152) is ancestor of origin/main — W170.2 add-on: the one ladder violation never traded on the tape; PROOF scoreboard lists 74 hypotheses |
