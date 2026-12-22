@@ -131,6 +131,8 @@ main in before the push.
 
 ### W167.1 — ENGINE PRICES PLACE DEMO ORDERS (game families)
 
+```
+W167.1 - EXECUTION - MODEL: Sonnet - ~3 h
 PURPOSE: EXECUTION — an engine-routed order stream on demo. The first time an engine price chooses an arm, places an order and meets a
 fill. Measured as E1-E3 for the new stream. Kelly 0, flat demo stake.
 
@@ -163,11 +165,14 @@ population filter.
 
 Handoff: replay counts per family × arm, exclusion proof per frozen test, PREREG path, keys TO RUN, and what was not verified.
 END OF BLOCK
+```
 
 ---
 
 ### W167.2 — PROPS PRICED BY THE MEASURED SHAPE PLACE DEMO ORDERS
 
+```
+W167.2 - BREADTH - MODEL: Sonnet - ~3 h
 PURPOSE: BREADTH — props, the retail-priced flow ("beating buddy off his phone placing parlays, that's the first step"), get an order
 stream priced by 166.1's route table: engine rung, hurdle or generic, per (sport, stat). E1-E3 for props on new stats; B4 moves.
 
@@ -188,11 +193,14 @@ READ FIRST: COMMON_RULES.md; `src/prediction_market_bot/board_draws/prop_shapes.
 
 Handoff: rows and would-orders per (sport, stat, shape), the exclusion proof, PREREG path, keys TO RUN, and what was not verified.
 END OF BLOCK
+```
 
 ---
 
 ### W167.3 — MUSE'S AVAILABILITY FILES BECOME ENGINE INPUTS, POINT-IN-TIME (NFL inactives; NBA lineups accepted)
 
+```
+W167.3 - DEPTH - MODEL: Sonnet - ~3 h
 PURPOSE: DEPTH — the personnel / availability factor class (D1) enters the NFL engine from Muse's snapshots, stamped point-in-time.
 Today nothing reads NFL inactives, and NBA lineups from 12-17 on are refused at intake. Ends in price deltas per game.
 
@@ -217,11 +225,14 @@ READ FIRST: COMMON_RULES.md; `src/prediction_market_bot/archive_intake/snapshots
 
 Handoff: games changed, price deltas, n, the PIT rule as built, and what was not verified.
 END OF BLOCK
+```
 
 ---
 
 ### W167.4 — WHERE THE ENGINE EARNS AT THE MARKET'S LEVEL, PER SPORT AND GAME FAMILY
 
+```
+W167.4 - PROOF - MODEL: Sonnet - ~3 h
 PURPOSE: PROOF — props got a measured route table (166.1); game families have none. Build it: per sport × family (spread / puck line,
 total, moneyline, team total), engine anchored vs best generic vs the market. Route a family to the engine only where it earns. The
 table sets 167.1's families.
@@ -239,11 +250,14 @@ READ FIRST: COMMON_RULES.md; `12_EXPLORATORY/board_anchor/` (`run_accept.py`, 16
 Handoff: the table (sport × family → route, effect, interval, n), the rows that changed versus the provisional engine-everywhere default,
 and what was not verified.
 END OF BLOCK
+```
 
 ---
 
 ### W167.5 — THE NBA ENGINE EARNS BEYOND REBOUNDS (points, threes, assists)
 
+```
+W167.5 - DEPTH - MODEL: Sonnet - ~3 h
 PURPOSE: DEPTH — on NBA props the engine beats generic only on rebounds (165.4, held at 84 games in 166.4). Find why it loses on points,
 threes and assists, fix the player layer at the cause, and re-score on the same games.
 
@@ -260,6 +274,7 @@ model.
 
 Handoff: the cause per stat with its share, the correction, re-scored rows, and what was not verified.
 END OF BLOCK
+```
 
 ## Needs your decision
 > **SW-11 12-18 (Wave 164) — EXECUTION: RULED 14:59 PT ("Proceed").** Backfill execution against history (164.5). Taker fills are backfilled almost
