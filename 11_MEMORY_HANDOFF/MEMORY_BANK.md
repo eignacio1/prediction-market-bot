@@ -16,7 +16,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-19T08:00:00Z (W166.1 — W166.1: frozen (sport, stat) prop-shape route table (10 rows, routed/provisional/unmeasured) + selector wired into the challenger runner; reproduces NFL 163.2 and NBA 165.4 columns; box runs TO RUN (code must land first)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261219_W166_1.md` for full session detail.
+**Last reviewed:** 2026-12-22T00:10:00Z (W166.LAND — Wave 166 landing: #830 merged; #828 #829 #831 #832 integrated into ONE PR #833 (CI green not yet seen); box steps NOT run (window runs them at 04:05Z); branch sweep deleted 8, kept 15.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261221_W166_LAND.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
