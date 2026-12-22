@@ -3,7 +3,7 @@
 Gate 1 (II.10): a mechanism, positive paired net after costs, surviving false-discovery control across its own round.
 
 ## DESK-WHEN round (7 of 115 cells survive BH q=0.10) — all 7 pass
-Source: `research_desk/rounds/20261222_DESK-WHEN.md`, commit be7620a (not on main when this was written).
+Source: `research_desk/rounds/20261222_DESK-WHEN.md`, commit be7620a (on main since Wave 168, #847).
 
 | Cell, wait | Result | Pre-registration |
 |---|---|---|

@@ -1,0 +1,2 @@
+task = "board_draws_scratch_run"
+note = "W169.3 GG-2166: dry run built 3/3; write the NBA slate to the scratch store (close condition)"

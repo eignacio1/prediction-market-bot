@@ -24,7 +24,7 @@ pattern_sweep: none (no defect fixed)
 
 ## For the window
 - Freeze the three PREREGs before the first row (forward start 2026-12-23T00:00Z), and rule on the two calls in DECISION_LOG (paired-net reading; overlap with LEAF-MAP-FWD).
-- DESK-WHEN round lives only in commit be7620a, not on main. It also edits the DESK-WHEN row in II.10: keep this branch's row (CONFIRM).
+- Wave 168 (#847) landed the DESK-WHEN round mid-session and set its II.10 row to EXPLORED; this branch moves it to CONFIRM. research_desk/theses.toml still says EXPLORED (not this block's file).
 
 ## Not verified
 - Leaf cells past the cut (above).
