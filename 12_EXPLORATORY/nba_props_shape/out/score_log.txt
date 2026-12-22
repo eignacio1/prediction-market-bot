@@ -1,0 +1,79 @@
+engine 0/46 0s
+engine 10/46 2s
+engine 20/46 3s
+engine 30/46 5s
+engine 40/46 6s
+{
+ "n": {
+  "selection_rows": 2627,
+  "selection_games": 46,
+  "test_rows": 1665,
+  "test_games": 46,
+  "dates": [
+   "2026-04-01T02:30:00Z",
+   "2026-04-13T00:30:00Z"
+  ]
+ },
+ "chosen": {
+  "points": [
+   "hurdle_ln",
+   {
+    "pi0": 0.08,
+    "sigma": 0.35
+   },
+   0.4283,
+   "normal",
+   0.4299
+  ],
+  "rebounds": [
+   "hurdle_nb",
+   {
+    "pi0": 0.05,
+    "alpha": 0.05
+   },
+   0.501,
+   "normal",
+   0.5083
+  ],
+  "assists": [
+   "hurdle_nb",
+   {
+    "pi0": 0.0,
+    "alpha": 0.05
+   },
+   0.4352,
+   "normal",
+   0.4362
+  ],
+  "threes": [
+   "hurdle_nb",
+   {
+    "pi0": 0.0,
+    "alpha": 0.0
+   },
+   0.4245,
+   "normal",
+   0.4245
+  ]
+ }
+}
+
+[all] base {"rows": 1665, "rows_dropped_missing_column": 0, "games": 46, "logloss_normal": 0.5084, "logloss_better": 0.5021, "logloss_mid": 0.4809, "logloss_diff_normal_minus_mid": [0.0275, 0.0079, 0.0516], "logloss_diff_better_minus_mid": [0.0212, 0.0042, 0.0426], "logloss_diff_better_minus_normal": [-0.0063, -0.0114, -0.0017]}
+
+[all] engine_set {"rows": 1545, "rows_dropped_missing_column": 0, "games": 46, "logloss_engine": 0.5194, "logloss_engine_rung": 0.4922, "logloss_engine_corr_rung": 0.4915, "logloss_better": 0.504, "logloss_normal": 0.5098, "logloss_mid": 0.4795, "logloss_diff_engine_minus_mid": [0.0399, 0.0132, 0.0706], "logloss_diff_engine_minus_better": [0.0154, -0.0186, 0.0528], "logloss_diff_engine_rung_minus_better": [-0.0118, -0.032, 0.0078], "logloss_diff_engine_rung_minus_normal": [-0.0176, -0.0419, 0.0043], "logloss_diff_engine_rung_minus_mid": [0.0127, 0.0001, 0.0274], "logloss_diff_engine_corr_rung_minus_engine_rung": [-0.0006, -0.0016, 0.0002], "logloss_diff_engine_corr_rung_minus_better": [-0.0124, -0.0326, 0.0072], "logloss_diff_better_minus_mid": [0.0245, 0.0062, 0.0466], "logloss_diff_normal_minus_mid": [0.0302, 0.0094, 0.056]}
+
+[points] base {"rows": 510, "rows_dropped_missing_column": 0, "games": 45, "logloss_normal": 0.4599, "logloss_better": 0.4584, "logloss_mid": 0.4421, "logloss_diff_normal_minus_mid": [0.0178, 0.0056, 0.0288], "logloss_diff_better_minus_mid": [0.0164, 0.0022, 0.0299], "logloss_diff_better_minus_normal": [-0.0014, -0.0054, 0.0034]}
+
+[points] engine_set {"rows": 474, "rows_dropped_missing_column": 0, "games": 45, "logloss_engine": 0.5007, "logloss_engine_rung": 0.4563, "logloss_engine_corr_rung": 0.4563, "logloss_better": 0.4577, "logloss_normal": 0.4594, "logloss_mid": 0.4411, "logloss_diff_engine_minus_mid": [0.0597, 0.0178, 0.1095], "logloss_diff_engine_minus_better": [0.0431, 0.0031, 0.0918], "logloss_diff_engine_rung_minus_better": [-0.0013, -0.0199, 0.0206], "logloss_diff_engine_rung_minus_normal": [-0.0031, -0.0233, 0.0207], "logloss_diff_engine_rung_minus_mid": [0.0153, -0.0091, 0.0432], "logloss_diff_engine_corr_rung_minus_engine_rung": [0.0, 0.0, 0.0], "logloss_diff_engine_corr_rung_minus_better": [-0.0013, -0.0199, 0.0206], "logloss_diff_better_minus_mid": [0.0166, 0.0014, 0.0305], "logloss_diff_normal_minus_mid": [0.0184, 0.0054, 0.0296]}
+
+[rebounds] base {"rows": 516, "rows_dropped_missing_column": 0, "games": 42, "logloss_normal": 0.5558, "logloss_better": 0.544, "logloss_mid": 0.4954, "logloss_diff_normal_minus_mid": [0.0604, -0.0026, 0.1519], "logloss_diff_better_minus_mid": [0.0486, -0.0071, 0.1287], "logloss_diff_better_minus_normal": [-0.0118, -0.027, 0.0004]}
+
+[rebounds] engine_set {"rows": 486, "rows_dropped_missing_column": 0, "games": 42, "logloss_engine": 0.4946, "logloss_engine_rung": 0.4959, "logloss_engine_corr_rung": 0.4945, "logloss_better": 0.537, "logloss_normal": 0.5458, "logloss_mid": 0.4836, "logloss_diff_engine_minus_mid": [0.0111, -0.0235, 0.0533], "logloss_diff_engine_minus_better": [-0.0423, -0.1252, 0.0265], "logloss_diff_engine_rung_minus_better": [-0.041, -0.0993, 0.0009], "logloss_diff_engine_rung_minus_normal": [-0.0499, -0.1212, -0.0018], "logloss_diff_engine_rung_minus_mid": [0.0123, -0.0121, 0.0425], "logloss_diff_engine_corr_rung_minus_engine_rung": [-0.0015, -0.0044, 0.0007], "logloss_diff_engine_corr_rung_minus_better": [-0.0425, -0.1003, -0.0008], "logloss_diff_better_minus_mid": [0.0534, -0.0054, 0.1377], "logloss_diff_normal_minus_mid": [0.0622, -0.0044, 0.1578]}
+
+[assists] base {"rows": 334, "rows_dropped_missing_column": 0, "games": 42, "logloss_normal": 0.5445, "logloss_better": 0.5336, "logloss_mid": 0.5314, "logloss_diff_normal_minus_mid": [0.0131, -0.0131, 0.0448], "logloss_diff_better_minus_mid": [0.0021, -0.0211, 0.0305], "logloss_diff_better_minus_normal": [-0.0109, -0.0201, -0.0025]}
+
+[assists] engine_set {"rows": 302, "rows_dropped_missing_column": 0, "games": 42, "logloss_engine": 0.5715, "logloss_engine_rung": 0.5438, "logloss_engine_corr_rung": 0.5428, "logloss_better": 0.5507, "logloss_normal": 0.5633, "logloss_mid": 0.541, "logloss_diff_engine_minus_mid": [0.0305, -0.0114, 0.0823], "logloss_diff_engine_minus_better": [0.0208, -0.0359, 0.0812], "logloss_diff_engine_rung_minus_better": [-0.0069, -0.0368, 0.0222], "logloss_diff_engine_rung_minus_normal": [-0.0195, -0.0533, 0.0124], "logloss_diff_engine_rung_minus_mid": [0.0028, -0.0146, 0.0227], "logloss_diff_engine_corr_rung_minus_engine_rung": [-0.001, -0.0026, 0.0005], "logloss_diff_engine_corr_rung_minus_better": [-0.0079, -0.038, 0.0211], "logloss_diff_better_minus_mid": [0.0097, -0.0127, 0.0402], "logloss_diff_normal_minus_mid": [0.0223, -0.0023, 0.0559]}
+
+[threes] base {"rows": 305, "rows_dropped_missing_column": 0, "games": 36, "logloss_normal": 0.4697, "logloss_better": 0.4697, "logloss_mid": 0.4659, "logloss_diff_normal_minus_mid": [0.0038, -0.0046, 0.0133], "logloss_diff_better_minus_mid": [0.0038, -0.0046, 0.0133], "logloss_diff_better_minus_normal": [0.0, 0.0, 0.0]}
+
+[threes] engine_set {"rows": 283, "rows_dropped_missing_column": 0, "games": 33, "logloss_engine": 0.5374, "logloss_engine_rung": 0.4908, "logloss_engine_corr_rung": 0.4908, "logloss_better": 0.475, "logloss_normal": 0.475, "logloss_mid": 0.4713, "logloss_diff_engine_minus_mid": [0.0661, 0.0135, 0.1265], "logloss_diff_engine_minus_better": [0.0624, 0.0107, 0.1239], "logloss_diff_engine_rung_minus_better": [0.0158, -0.0043, 0.0388], "logloss_diff_engine_rung_minus_normal": [0.0158, -0.0043, 0.0388], "logloss_diff_engine_rung_minus_mid": [0.0195, -0.0014, 0.0435], "logloss_diff_engine_corr_rung_minus_engine_rung": [0.0, 0.0, 0.0], "logloss_diff_engine_corr_rung_minus_better": [0.0158, -0.0043, 0.0388], "logloss_diff_better_minus_mid": [0.0037, -0.0053, 0.0139], "logloss_diff_normal_minus_mid": [0.0037, -0.0053, 0.0139]}

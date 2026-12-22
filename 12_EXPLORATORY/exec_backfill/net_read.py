@@ -24,6 +24,7 @@ Stream sport by sport, then one UTC day of tape at a time. Python 3.9-safe.
 from __future__ import annotations
 
 import argparse
+import gc
 import glob
 import json
 import os
@@ -43,6 +44,7 @@ import backfill as bf  # noqa: E402
 import data as dd  # noqa: E402
 import sealed as sl  # noqa: E402
 
+NKEYS = ("taker_net", "taker_state", "rest_net", "rest_state")   # W166.3: a record keeps these four as a tuple (a dict per decision blew the box's 300 MB cap)
 SCHEMA = "exec_backfill_net/1"
 JSON_TAG = "EBN_JSON: "
 FLOOR = datetime(2026, 11, 6, 1, 3, 0, tzinfo=timezone.utc)
@@ -124,7 +126,8 @@ def collect(rows: List[dict], tape: Path, tape_from: float = 0.0) -> tuple:
             start = parse_ts(r["start_time_utc"])
             seal = sl.seal_of(dec["arm"], r["market_type"], start)
             period = "pre" if start < FLOOR else "post"
-            out.append((dec["arm"], "%s %s" % (r["sport"], r["market_type"]), dec["leaf"], rr.game_id(r), period, seal, n))
+            out.append((sys.intern(dec["arm"]), sys.intern("%s %s" % (r["sport"], r["market_type"])), sys.intern(dec["leaf"]), sys.intern(rr.game_id(r)), period, seal,
+                        tuple(n[k] for k in NKEYS)))
     return out, dict(skips)
 
 
@@ -147,7 +150,7 @@ def _cell(items: list) -> dict:
     pooled: Dict[str, List[float]] = defaultdict(list)
     ts_, rs_ = defaultdict(int), defaultdict(int)
     for it in items:
-        n = it[6]
+        n = it[6] if isinstance(it[6], dict) else dict(zip(NKEYS, it[6]))
         ts_[n["taker_state"]] += 1
         rs_[n["rest_state"]] += 1
         if n["taker_net"] is not None:
@@ -178,6 +181,12 @@ def survives(cell: dict) -> str:
     if t.get("lo") is None:
         return "not told (under %d games)" % MIN_GAMES
     return "survives costs as a taker" if t["lo"] > 0 else "loses to costs as a taker" if t["hi"] < 0 else "not told (interval spans 0)"
+
+
+def _peak_mb() -> float:
+    import resource
+    v = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return v / (1024.0 * 1024.0) if sys.platform == "darwin" else v / 1024.0
 
 
 def run(shadow: Path, nhl: Path, tape: Path, write_sealed=None) -> dict:
@@ -220,13 +229,15 @@ def run(shadow: Path, nhl: Path, tape: Path, write_sealed=None) -> dict:
         recs.extend(got)
         for k, v in sk.items():
             skips[k] += v
-        del rows
+        del rows, got
+        gc.collect()
+        sys.stderr.write("[net_read] %s done, peak RSS %.0f MB, records %d\n" % (sport, _peak_mb(), len(recs)))
     handle = write_sealed(recs) if write_sealed else None
     open_recs = [r for r in recs if not r[5]]
     res = summarise(open_recs)
     res.update({"schema": SCHEMA, "label": "BACKFILLED NET, every settled game, frozen populations sealed, theoretical, not execution evidence (GG-527)",
                 "floor": FLOOR.strftime("%Y-%m-%dT%H:%M:%SZ"), "rows_read": read, "skipped": dict(skips),
-                "min_games_for_interval": MIN_GAMES, "sealed_file": handle,
+                "min_games_for_interval": MIN_GAMES, "peak_rss_mb": round(_peak_mb()), "sealed_file": handle,
                 "sealed_rules": [(n, a, m, s.strftime("%Y-%m-%dT%H:%M:%SZ")) for n, a, m, s in sl.SEALS]})
     res["routing_words_by_arm"] = {k: survives(v) for k, v in res["by_arm"].items()}
     res["routing_words_by_family_arm"] = {k: survives(v) for k, v in res["by_family_arm"].items()}

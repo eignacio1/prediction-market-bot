@@ -4,6 +4,12 @@ Population: admissible games (tip before FLOOR = 2026-11-06T01:03Z, GG-2075) who
 (``quotes.quotes_at``, max_age 5400 s), a moneyline (>= 1 ticker), a main spread and a main total (two-sided) AND at least one held-out
 leg: a second spread / total line, or a team total. No outcome is read here.
 Run: PYTHONPATH=src python3 12_EXPLORATORY/board_anchor/coverage.py <PRICE_ARCHIVE dir> [--out json]
+
+W166.5: ``--sport nhl`` enumerates the NHL population instead (box only: the tips come from the NHL event store's schedule, ``tip_for``, not the old
+7 pm ET proxy). The population is every archived NHL event whose tip is before ``NHL_CAP`` (2026-12-14T00:00Z: H-POOLED-1's NHL_PUCK_LINE x MODEL_FADE
+positions start there, so no game that can be one of them is read) and that the schedule can time; a game with no tip is a counted skip, never a guess.
+The quote check (3 main lines + a held-out leg) runs inside ``acceptance.py`` for NHL (``admit_in_loop``), one archive day at a time, BEFORE any
+settlement is read, so the archive is walked once, not twice, under the box's 900 s limit.
 """
 import argparse, glob, json, os, re, sys
 from collections import Counter, defaultdict
@@ -17,6 +23,8 @@ from prediction_market_bot import io_jsonl
 from prediction_market_bot.board_draws import anchor as A, legs as L, quotes as Q
 
 FLOOR = "2026-11-06T01:03:00Z"
+NHL_CAP = "2026-12-14T00:00:00Z"
+NHL_SERIES = ("KXNHLGAME", "KXNHLSPREAD", "KXNHLTOTAL", "KXNHLTEAMTOTAL")       # the four the archive cron writes for NHL game lines; period / player series have no archived quotes to score against
 ET = ZoneInfo("America/New_York")
 ALIAS = {"GS": "GSW", "NY": "NYK", "NO": "NOP", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}
 MON = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
@@ -43,24 +51,68 @@ def nfl_games(repo):
     return out
 
 
-def event_tickers(root, lo, hi):
+def event_tickers(root, lo, hi, series=None):
     ev = defaultdict(set)
     for f in io_jsonl.glob_files(os.path.join(root, "prices_*.jsonl")):
         if not (lo <= f[-16:-6] <= hi):
             continue
         for line in io_jsonl.open_jsonl(f):
+            if series is not None and '"KXNHL' not in line:          # cheap substring first: most archive lines are other sports
+                continue
             m = re.match(r'\{"run_ts": "[^"]+", "series_ticker": "(KX(?:NBA|NFL|NHL)[A-Z]*)", "ticker": "([^"]+)"', line)
-            if m:
+            if m and (series is None or m.group(1) in series):
                 ev[m.group(2).split("-")[1]].add(m.group(2))
     return ev
 
 
-def main(argv=None):
+def nhl_games(events, tip_for):
+    """(games, skips): one dict per archived NHL event the schedule can time and that tips before ``NHL_CAP``. ``tip_for(Game) -> datetime | None``."""
+    from prediction_market_bot.board_draws import producers as PR
+    out, skips = [], Counter()
+    for sfx in sorted(events):
+        try:
+            g = PR.parse_game("nhl", sfx)
+        except PR.ProducerSkip as e:
+            skips[e.reason] += 1
+            continue
+        tip = tip_for(g)
+        if tip is None:
+            skips["no_tip"] += 1
+            continue
+        t = PR.utc(tip).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if t >= NHL_CAP:
+            skips["at_or_after_cap"] += 1
+            continue
+        out.append(dict(sport="nhl", suffix=sfx, tip=t))
+    return out, skips
+
+
+def main_nhl(a, nhl_tip_for):
+    """NHL enumeration (see the module docstring). Writes ``floor`` = the cap so ``acceptance.py``'s ``tip < floor`` assertion is the cap check."""
+    if nhl_tip_for is None:
+        from prediction_market_bot.board_draws.box_sources import NhlBoxSource
+        nhl_tip_for = NhlBoxSource().tip_for
+    ev = event_tickers(a.root, "2026-09-25", "2026-12-14", series=NHL_SERIES)
+    games, skips = nhl_games(ev, nhl_tip_for)
+    for g in games:
+        g["decision"] = (datetime.fromisoformat(g["tip"].replace("Z", "+00:00")) - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        g["tickers"] = sorted(ev[g["suffix"]])
+    games.sort(key=lambda g: g["decision"])
+    counts = {"nhl": {"archived_events": len(ev), "timed_before_cap": len(games), **{f"skipped_{k}": v for k, v in skips.items()}}}
+    print("nhl", counts["nhl"])
+    if a.out:
+        json.dump(dict(floor=NHL_CAP, admit_in_loop=True, counts=counts, games=games), open(safe_out(a.out), "w"), indent=1)
+
+
+def main(argv=None, nhl_tip_for=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--repo", default=os.path.join(os.path.dirname(__file__), "..", ".."))
     ap.add_argument("--out")
+    ap.add_argument("--sport", choices=["nhl"], help="nhl: the NHL population (box only); omitted: NBA + NFL as in W161.2")
     a = ap.parse_args(argv)
+    if a.sport == "nhl":
+        return main_nhl(a, nhl_tip_for)
     games = sorted((g for g in nba_games(a.repo) + nfl_games(a.repo) if g["tip"] < FLOOR), key=lambda g: g["tip"])   # W165.3: by day, so the day cache below can be dropped
     last_day = None
     ev = event_tickers(a.root, "2026-09-01", "2026-11-07")
