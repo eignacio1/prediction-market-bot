@@ -421,6 +421,30 @@ Green rule: net > 0 held out (operator 2026-10-19). Status keys are the map's ow
 
 ---
 
+### II.10 Program DESK — which deployment theses turn a price into money? (operator 2026-12-21; B-206; board https://claude.ai/artifact/E2NbuqVdaRpK22buus2toj)
+Operator 12-21 17:02 PT: "a quant / market research set-up ... built on exploring a multitude of different deployment hypothesis ... dynamic
+enough to iterate with progress as granularity becomes clearer but it should have enough shape that structurally the hypotheses hold enough
+weight to explore." The program stays inside this scaffold (I.1 five fields, I.2 nesting, I.7 growth), so it does not become a second system.
+- **Thesis = source x deployment axis x baseline.** Sources (branches): engine price, retail flow (props, parlays), market behaviour (news, line
+  moves), structure (pairs, ladders, favourite-longshot), liquidity and execution. Axes: What, When, How, How much (research only, kelly 0),
+  With what, Exit. Every thesis names its baseline policy, a mechanism and a measure net of fee and spread.
+- **Paired evaluation.** Every policy is replayed on the SAME logged opportunity set (challenger ledger v2 rows, priced whether bet or not)
+  against its baseline. The statistic is the per-opportunity difference, clustered by game: this isolates the deployment from the price.
+- **Three zones.** EXPLORE: historical replay with the execution backfill; many theses a round, a fixed budget, Benjamini-Hochberg at q = 0.10
+  across the round; the output is a ranked shortlist labelled EXPLORATORY, never a verdict. CONFIRM (gate 1: a mechanism, positive paired
+  net after costs at the shortlist's FDR): pre-registered here, held-out or forward, pooled and sequential (I.6). DEPLOY (gate 2: the
+  pre-registered boundary at judged n): a router arm or leaf on demo, measured on fills (E1-E3); real capital only at G6.
+- **Frozen populations stay sealed** (H-POOLED-1, H-EXEC-4, router-v2 / LEAF-MAP-FWD): EXPLORE computes nothing on them.
+
+| ID | Claim | Locus | Arm | Test | Status | Evidence | Consequence / reopen |
+|---|---|---|---|---|---|---|---|
+| DESK-HOW | A placement other than taker-at-touch nets more per opportunity on the same signals | all routed families | any | W167.6 harness, then an EXPLORE round | STATED | none yet | a placement rule per family x arm, or routed to taker |
+| DESK-WHEN | Timing (hours to start, line-move state, news windows) changes net per opportunity on the same signals | all routed families | any | EXPLORE round after DESK-HOW | STATED | none yet | a time gate per leaf |
+| DESK-WHAT | Retail-priced flow (props, parlays) nets more than headline lines at the same signal strength | props, combos vs game families | any | EXPLORE | STATED | none yet | which families an arm trades |
+| DESK-WITH | Combining legs (same-game, spread + total) beats single legs net of correlation | same-game combos | POT OF GOLD / RIDE | EXPLORE | STATED | none yet | combo policy per family |
+| DESK-EXIT | Trading out beats holding to settlement on some leaves | T4-EXIT band | any | EXPLORE | STATED | none yet | exit rule per leaf |
+| DESK-SIZE | A stake shape or correlated-leg cap improves risk-adjusted net (research only, kelly 0 until G6) | portfolio | n/a | EXPLORE + ADR-0048 ruin check | STATED | none yet | input to the G6 sizing ADR |
+
 ## Part III — Keeping it current
 1. Every block that writes a pre-registration or a result adds or updates its registry line in the same PR (ID, status, date, evidence).
 2. The strategic window reviews Part II at every wave close: statuses moved, reopen triggers fired, new branches stated.

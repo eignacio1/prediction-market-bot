@@ -658,6 +658,10 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fixed (#834):** DOCTRINE §7 carries his words verbatim; Waves 160-166 restored verbatim from git into the archive.
 - **Rule:** WINDOW_RULES 8 (his words into the canonical docs the same turn) and 9 (archive NOW before overwriting). No new rule.
 
+## W118 - 2026-12-22 01:10Z (SW-11) - the Visual Dashboard went untouched from 12-03 to 12-22 (the whole SW-11 window; narrative still at Wave 130); the operator had to ask
+- **Fixed (#835):** state, proven / unknown, wave history 131-167, desk and rules brought to Wave 167; the Live Terminal now shows every demo order stream.
+- **Rule:** WINDOW_RULES 9 (the close-out). Its list now includes the Visual Dashboard narrative (`04_EXECUTION/visual_dashboard/body.html` + `script.js`). No new rule.
+
 ## SW-11 OWN-IT LIST (close before this window ends; tick here, not from memory)
 - [~] Main green again: the Muse test fix landed in #833 (84df0c42, 12-22 00:35Z); main's own CI run is still to be read.
 - [x] W166 landed: #830 merged; #833 merged on green 12-22 00:35Z (I merged main in first); #828 #829 #831 #832 closed "Landed via #833".
