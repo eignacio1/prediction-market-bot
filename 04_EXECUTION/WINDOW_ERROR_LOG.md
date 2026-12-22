@@ -653,11 +653,16 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W116 - 2026-12-21 23:55Z (SW-11) - 3de573b (Muse refresh fails red without the token) broke main; I ran only the checker's tests, not the workflow's
 - **Rule:** after any change, run prepush_check (it finds the tests that name the changed file), never a hand-picked test file.
 
+## W117 - 2026-12-22 00:40Z (SW-11) - the operator's 12-16..12-18 rulings (no auditor; results first; few rules) never reached DOCTRINE or DECISION_LOG, and Waves 160-166 were overwritten in NOW without being archived
+- **What:** DOCTRINE §7 still ordered an auditor on every wave six days after he dropped it; ACTIVE_QUEUE_ARCHIVE stopped at Wave 159.
+- **Fixed (#834):** DOCTRINE §7 carries his words verbatim; Waves 160-166 restored verbatim from git into the archive.
+- **Rule:** WINDOW_RULES 8 (his words into the canonical docs the same turn) and 9 (archive NOW before overwriting). No new rule.
+
 ## SW-11 OWN-IT LIST (close before this window ends; tick here, not from memory)
-- [ ] Main green again: the terminal's fix for the two Muse workflow tests lands, and I verify.
-- [ ] W166 integration PR merged on green; #828-#832 closed as landed.
+- [~] Main green again: the Muse test fix landed in #833 (84df0c42, 12-22 00:35Z); main's own CI run is still to be read.
+- [x] W166 landed: #830 merged; #833 merged on green 12-22 00:35Z (I merged main in first); #828 #829 #831 #832 closed "Landed via #833".
 - [ ] 166 box steps verified with numbers: prop rows by shape, NHL rows / acceptance, backfill net, pot-of-gold RFQ answers + dry run, NBA props scorer.
-- [ ] NBA lineups intake: accept "confirmed" / "projected" (Muse sends game_id from Dec 23); the refused 12-17 / 12-19 / 12-21 files re-checked.
+- [~] In W167.3. NBA lineups intake: accept "confirmed" / "projected" (Muse sends game_id from Dec 23); the refused 12-17 / 12-19 / 12-21 files re-checked.
 - [ ] Muse Wednesday usage reading, then the rest of the week's heavy runs set.
-- [ ] Rules cleanup: Earl's yes / no, then done.
-- [ ] Wave 167 from the end-state map, including the readers for NFL inactives / practice / roles.
+- [~] Rules cleanup: Earl said yes 12-21 15:58 PT; #834 (10 rules, checks, archive verbatim) merges on green.
+- [x] Wave 167 set 12-22 00:45Z: NFL inactives reader in 167.3; practice only if its fields are stated. The roles reader goes in 168, once Muse's Wed/Thu roles files exist (no contract guessed before the data).
