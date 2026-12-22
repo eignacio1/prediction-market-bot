@@ -33,7 +33,7 @@ GOOD_HEADER = "**Dependencies:** none.\n**Rules:** Hard Rule 17; `04_EXECUTION/W
 
 
 def _blk(n, purpose="DEPTH - rows on the box", end=True):
-    return f"### W9.{n} - block\nPURPOSE: {purpose}\nwork\n" + ("END OF BLOCK\n" if end else "")
+    return f"### W9.{n} - block\nPURPOSE: {purpose}\nMETHODS: M1\nwork\n" + ("END OF BLOCK\n" if end else "")
 
 
 def test_well_formed_wave_passes(tmp_path, capsys):
@@ -58,7 +58,7 @@ def test_header_needs_dependencies_and_delivery(tmp_path, capsys):
 
 
 def test_ci_wait_and_future_time_lines_fail_unless_negated(tmp_path, capsys):
-    body = GOOD_HEADER + "### W9.1 - b\nPURPOSE: PROOF - n\nWait until the slate settles.\nDone when merged.\n" \
+    body = GOOD_HEADER + "### W9.1 - b\nPURPOSE: PROOF - n\nMETHODS: M4\nWait until the slate settles.\nDone when merged.\n" \
         "Never wait on CI.\nEND OF BLOCK\n"
     rc = _run(tmp_path, body)
     out = capsys.readouterr().out
@@ -71,3 +71,13 @@ def test_text_without_blocks_skips_structure(tmp_path, capsys):
 
 def test_new_switch_and_id_are_allowed(tmp_path, capsys):
     assert _run(tmp_path, "Add a new switch PM_BRAND_NEW_ZZ and a new hypothesis H-BRAND-NEW-ZZ-1.") == 0
+
+
+def test_operator_requested_plumbing_is_not_counted(tmp_path, capsys):
+    body = GOOD_HEADER + _blk(1, "PLUMBING - fix a") + _blk(2, "PLUMBING (OPERATOR-REQUESTED) - burn gaps") + _blk(3)
+    assert _run(tmp_path, body) == 0
+
+
+def test_block_without_methods_line_fails(tmp_path, capsys):
+    body = GOOD_HEADER + "### W9.1 - b\nPURPOSE: DEPTH - n\nwork\nEND OF BLOCK\n"
+    assert _run(tmp_path, body) == 1 and "METHODS" in capsys.readouterr().out

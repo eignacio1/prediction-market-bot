@@ -38,6 +38,7 @@ don't apply any of them. It's the same as almost having no rules." So:
    - Every file, function, switch, box key, test, ruling and number in a block traces to a fresh read.
    - Each block is sized at about 3 hours.
    - Every data pull is costed: 60 minutes at most in-session, longer as a resumable box key (W112).
+   - Every block names the best methods its domain offers: a `METHODS:` line pointing at `METHODS_LIBRARY.md` (operator 12-21 21:50 PT).
 
 5. **Blocks run the moment they are pasted and never wait on each other.**
    - No step needs future time or another block's result. The window holds time-bound work and writes it once its time has passed.
@@ -47,7 +48,8 @@ don't apply any of them. It's the same as almost having no rules." So:
 
 6. **Delivery is Hard Rule 17.** Terminals run `prepush_check`, push once, open the PR, hand off and end.
    - The window merges on green.
-   - Several PRs land as one integration branch with one CI run (W115).
+   - Several PRs land as one integration branch with one CI run (W115). After it merges, run
+     `scripts/generate_session_artifacts.py` on each handoff (terminals no longer do: /session-end, 12-22).
    - Any window commit that touches code or tests passes `prepush_check` first (W116).
 
 7. **Frozen tests are never changed, and only their own populations are sealed** (W113). These are H-POOLED-1, H-EXEC-4 and router-v2 /

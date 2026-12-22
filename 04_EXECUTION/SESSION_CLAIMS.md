@@ -1799,3 +1799,14 @@
 | 2026-12-22T05:13:08Z | W169.2 | W169.2 Program DESK EXPLORE->CONFIRM: Gate 1 audit, pre-registrations, forward scorer desk_confirm_read. PURPOSE: PROOF (P1/P3) |
 | 2026-12-22T05:14:51Z | TBD | W169.3 NBA producer: box 0-games fix, level correction, availability switch — PURPOSE: DEPTH |
 | 2026-12-22T05:24:08Z | W169.5 | W169.5 lean prints pull + backfill reads prints. PURPOSE: EXECUTION — resting decisions decided (was 0) |
+| 2026-12-22T05:29:45Z | TBD | W169.6 nine OPEN HIGH gaps, per-gap evidence close or fix. PURPOSE: PLUMBING (operator-requested) |
+| 2026-12-22T05:30:34Z | TBD | W169.7 sweep OPEN MEDIUM/LOW/UNSPECIFIED gaps to <100 OPEN. PURPOSE: PLUMBING (operator-requested) |
+| 2026-12-22T05:52:08Z | W169.6 | MERGED: NO — PR #848 awaiting window merge — 7 of 9 OPEN HIGH gaps closed with evidence; GG-2049 and GG-2054 stay open |
+| 2026-12-22T05:56:28Z | TBD | CLOSED — merge confirmed, HEAD (f51b669) is ancestor of origin/main — W169.7 gap sweep: OPEN 192 -> 95, PLUMBING (PR open) |
+| 2026-12-22T06:03:31Z | W169.2 | MERGED: NO — branch `session/20261222T051147Z-w169-2-desk-confirm` awaiting window merge, PR #849 (T-3521) |
+| 2026-12-22T06:04:08Z | W169.3 | CLOSED — merge confirmed, HEAD (c6687f3) is ancestor of origin/main — GG-2166 resolved; level correction and availability off; PR #850 awaiting window merge |
+| 2026-12-22T06:09:44Z | W169.1 | MERGED: NO — branch `session/20261222T051143Z-w169-1-combo-settle` awaiting window merge, PR #852 (HEAD daf463a) — combo settle: H-COMBO-FADE-1 parked for R&D, fade path not built; box keys not yet run |
+| 2026-12-22T17:15:16Z | W169.7 | MERGED: NO, PR #851 (HEAD d016028). Corrects the earlier "TBD ... CLOSED" row for W169.7, written from a main checkout before the PR landed. |
+| 2026-12-22T17:15:23Z | W169.4 | CLOSED — merge confirmed, HEAD (d98ffa5) is ancestor of origin/main — W169.4: engine-vs-market gap is a challenger tree split; 0 routes change today; runs added for every tip band (PR #853) |
+| 2026-12-22T17:19:07Z | W169.4 | CORRECTION of the 17:15Z W169.4 row: MERGED: NO, PR #853 open (branch session/20261222T051205Z-w169-4-engine-splits, 149ffee). That row checked a temporary main checkout, not the branch. |
+| 2026-12-22T17:21:28Z | W169.3 | MERGED: NO — branch session/20261222T051153Z-w169-3-nba-producer (PR #850, head 54e9d3c) awaiting window merge. CORRECTS the 06:04:08Z CLOSED row: its check ran from a main checkout, not the branch |
