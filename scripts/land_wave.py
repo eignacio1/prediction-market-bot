@@ -412,7 +412,9 @@ def resolve_head(repo, arg: str, allow_closed: bool) -> tuple[str, str, str]:
     """(label, sha, text used to find the wave number) for a PR number or a git ref."""
     if not arg.isdigit():
         return arg, git(repo, "rev-parse", "--verify", f"{arg}^{{commit}}").strip(), arg
-    info = json.loads(run(repo, "gh", "pr", "view", arg, "--json", "state,title,headRefName,headRefOid").stdout)
+    # REST, not `gh pr view` (GraphQL is unavailable from some sessions; SW-11 hit it on the first real run, 12-22)
+    raw = json.loads(run(repo, "gh", "api", f"repos/{{owner}}/{{repo}}/pulls/{arg}").stdout)
+    info = {"state": raw["state"].upper(), "title": raw["title"], "headRefName": raw["head"]["ref"], "headRefOid": raw["head"]["sha"]}
     if info["state"] != "OPEN" and not allow_closed:
         raise Stop(f"PR #{arg} is {info['state']}; only open PRs are landed (--no-push allows a replay)")
     git(repo, "fetch", "-q", "origin", f"pull/{arg}/head")
@@ -500,8 +502,9 @@ def main(argv=None) -> int:
         if not a.no_push:
             git(wt, "push", "-q", "-u", "origin", branch)
             title = f"Wave {wave} land-all: " + " ".join(h[0] for h in heads)
-            cmd = ["gh", "pr", "create", "--base", "main", "--head", branch, "--title", title, "--body-file", "-"]
-            print(run(wt, *cmd, *([] if clean else ["--draft"]), input=body).stdout.strip())
+            cmd = ["gh", "api", "repos/{owner}/{repo}/pulls", "-f", f"title={title}", "-f", f"head={branch}", "-f", "base=main",
+                   "-f", f"body={body}", "--jq", ".html_url"] + ([] if clean else ["-F", "draft=true"])
+            print(run(wt, *cmd).stdout.strip())
         return 0 if clean else 1
     except Stop as e:
         print(f"STOP (nothing pushed to main; no PR opened): {e}", file=sys.stderr)

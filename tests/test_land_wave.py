@@ -197,8 +197,10 @@ def test_push_path_opens_a_draft_pr_with_every_fail_line(repo, tmp_path):
     before = repo.git("ls-remote", "origin", "main")
     r = repo.land("p1", extra=(), env={**os.environ, "PATH": f"{gh.parent}{os.pathsep}{os.environ['PATH']}"})
     assert r.returncode == 1, r.stdout + r.stderr
-    argv, body = json.loads((tmp_path / "gh.json").read_text())
-    assert argv[:2] == ["pr", "create"] and "--draft" in argv
+    argv, _ = json.loads((tmp_path / "gh.json").read_text())
+    # the PR is opened through the REST API (gh api .../pulls), never GraphQL (`gh pr create`), and is a draft when prepush isn't clean
+    assert argv[:2] == ["api", "repos/{owner}/{repo}/pulls"] and "draft=true" in argv
+    body = next(a[len("body="):] for a in argv if a.startswith("body="))
     for line in ("FAIL  guard: b", "why b", "FAIL  tests/t.py::x", "PRE-EXISTING tests/t.py::y"):
         assert line in body
     assert "noise" not in body
