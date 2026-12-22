@@ -1768,3 +1768,4 @@
 | 2026-12-19T09:34:01Z | W166.2 | MERGED: NO — branch `session/20261219T064144Z-w166-2-nfl-rfq` awaiting merge — W166.2: NFL same-game dependence atlas (2025 + 2026 wk1-15) and versioned correction w166_2_nfl_a (marginals held fixed; held-out lift error better on 5 of 10 pairs, worse on 1); the box / RFQ half (item 1) NOT run because the runner is not on main (commit `see PR`) |
 | 2026-12-22T00:01:58Z | W166.LAND | CLOSED — Wave 166 landing: #830 merged; #828 #829 #831 #832 integrated into ONE PR #833 (CI green not yet seen); box steps NOT run (window runs them at 04:05Z); branch sweep deleted 8, kept 15. (commit `see main`) |
 | 2026-12-22T00:44:30Z | W167.3 | W167.3 NFL inactives into NFL engine (PIT, versioned input) + NBA lineup intake. PURPOSE: DEPTH D1 personnel/availability |
+| 2026-12-22T00:44:30Z | TBD | W167.1 engine-routed demo order stream (built off). PURPOSE: EXECUTION E1-E3 |
