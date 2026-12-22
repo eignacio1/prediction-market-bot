@@ -131,6 +131,11 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
   worked inside those blocks ANYWAY"; 12-18 13:28 PT: "if you're not going to do the strategic design well you have to at least be perfect
   with tactical design"; 12-18 20:54 PT, on a wave of four fix blocks: "lol you're using an entire wave for 4 separate fucking fixes and only
   1 for something actually directed at movie shit smfh cmon". Rule: `WINDOW_RULES.md` 3 and 4.
+- **Every block deploys the best its domain offers** (operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer for
+  resources --- the concept of: you're the most influential and knowleadgable Marine Biologist the world has ever known, oh and by the way
+  your brain is a supercomputer and your canvas is the world wide web"; 21:52 PT: "We built quick but we need the quality to match our
+  agility"). PDTP Category 02 (Knowledge Loading) applied per domain: `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md`. Every block carries a
+  `METHODS:` line, and the wave checker refuses one without it.
 - **A gap is OPEN only while it is consequential now** (operator 12-21 21:35 PT: "are you really telling me we have 189 gaps that are so
   consequential at this current stage ..."; yes 21:37 PT). A concrete defect on main today that affects something live or a test stays OPEN
   with a one-line reason. Superseded work, notes with no concrete defect, and duplicates close with that reason as the evidence (supersedes
