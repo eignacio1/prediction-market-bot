@@ -1,0 +1,7 @@
+# BEGIN W167.2 PROPS SHAPE ORDERS
+# H-PROPS-SHAPE-1 / W167.2 -- flat DEMO orders on player-prop rungs priced by the measured shape route (PREREG 12_EXPLORATORY/props_shape_orders/PREREG.md).
+# Install task `props_shape_orders_install` approved by the operator 2026-12-21 16:56 PT; the window runs it. DEMO host only, flat $1.00, kelly 0.
+# This line enables NO family: the runner does nothing while PM_PROPS_SHAPE_FAMILIES (deploy/demo_fill.env) is empty. Hourly at :53, reading challenger
+# rows of the last 65 minutes (one order per ticker per day). TURN OFF = empty the switch, or props_shape_orders_uninstall.
+53 * * * * ( flock -n 9 || { printf '{"ts":"\%s","runner":"props_shape_orders","event":"SKIP_LOCKED","reason":"previous run still holding /tmp/props_shape_orders.lock"}\n' "$(date -u +\%FT\%TZ)" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_props_shape_orders.py --window-min 65 >> logs/props_shape_orders.log 2>&1 ) 9>/tmp/props_shape_orders.lock
+# END W167.2 PROPS SHAPE ORDERS

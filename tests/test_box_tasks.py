@@ -38,6 +38,9 @@ def test_allowlist_v1_names():
 def test_only_capture_install_can_change_the_box():
     writers = {n for n, c in bt.TASKS.items() if any(w in c for w in ("crontab - ", "crontab -e", " install", " uninstall", "rm ", "systemctl restart",
                                                                      "git pull", "git checkout", "t4_mlb_stop"))}
+    own = {"props_shape_orders_install", "props_shape_orders_uninstall"}     # W167.2; kept off the set below, which the W159.5 patches use as context
+    assert own <= writers
+    writers -= own
     assert writers == {"t4_mlb_stop", "capture_install", "capture_uninstall", "source_capture_install", "source_capture_uninstall",
                        "archive_cron_install", "archive_cron_uninstall", "engine_arm_orders_install", "engine_arm_orders_uninstall",
                        "nba_engine_cron_install", "nba_engine_cron_uninstall",

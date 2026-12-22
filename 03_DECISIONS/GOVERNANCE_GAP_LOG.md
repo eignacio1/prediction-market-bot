@@ -3176,3 +3176,21 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Opened:** 2026-12-21 · W167.4 · **Pillar:** DEPTH (D6)
 **What:** `board_anchor/engine_draws.py` and `scripts/board_draws_produce.py` defaulted the NBA raw path to `data/raw/nba`; the schedule is in `exp_output/NBA_EVENTS/raw`.
 **Fix:** default changed in both.
+### GG-2164 — NFL draws key players by gsis id, the pricer looks them up by Kalshi code: every NFL player-prop rung misses
+**Status:** OPEN · **Severity:** HIGH (NFL prop engine price and the routed engine_rung shape never apply)
+**Opened:** 2026-12-21 · W167.2 · **Pillar:** EXECUTION / BREADTH
+**What:** `nfl_engine/draws_adapter.py` stores players under the gsis id (`inputs_stamp["player_codes"]` carries the map);
+`board_draws/price.py` `_player` and `prop_shapes._engine_rung_prices` look up (side, Kalshi code, stat). Every NFL prop row returns
+`player_not_in_draws`: `engine_p` is empty and `nfl REC` / `nfl RECYDS` fall back to a generic shape.
+**Fix:** resolve the Kalshi code to the draws key in one place, or key the draws by code.
+**Close when:** an NFL producer + challenger run shows `prop_shape_status == "ok"` on REC and RECYDS rungs.
+**Measure:** ok rungs / priced rungs for nfl REC + RECYDS (0 / 226 on the 12-21 snapshot).
+
+### GG-2165 — NFL draws carry no tip time: every NFL board prop row has band None
+**Status:** OPEN · **Severity:** HIGH (no NFL prop row can be ordered or horizon-routed)
+**Opened:** 2026-12-21 · W167.2 · **Pillar:** EXECUTION / BREADTH
+**What:** `board_draws/producers.py` adds `inputs_stamp["tip_utc"]` on its common path; `produce_nfl` does not pass through it, so
+`run_board_challenger.py` computes no band and NFL board rows route `NO_BET started_or_unparseable`.
+**Fix:** stamp `tip_utc` on NFL draws from the schedule.
+**Close when:** NFL challenger rows carry a band.
+**Measure:** NFL prop rows with a band (0 / 372 on the 12-21 snapshot).
