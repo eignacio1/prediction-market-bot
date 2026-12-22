@@ -1,3 +1,19 @@
+<!-- session-meta
+task_id: W169.3
+tier: STANDARD
+timestamp: 2026-12-22T05:56:00Z
+commit: 5669c5b
+one_line_summary: W169.3: GG-2166 resolved (NBA 3/3), props level correction and availability switch, both off; PR #850 open
+gg_touched: GG-2166
+adr_touched: none
+plan_deliverable_moved: no
+vision_pillar: DEPTH, BREADTH
+gap_measure: NBA games with draws on the box; NBA prop log loss on later dates
+gap_delta: 0/3 -> 3/3 (box 20261222T051905Z_board_draws_scratch_run); log loss .5002 -> .4857, mid .4699, not live
+pattern_sweep: producer defaults pointing at data/raw/nba parquet: none left (GG-2163 covered it)
+surface_delta: 0 (one box key and one switch, off; no cron or service)
+-->
+
 # W169.3 — NBA producer: GG-2166, level correction, availability (DEPTH)
 
 **vision_pillar:** DEPTH (BREADTH for GG-2166). **gap_measure:** NBA games with draws on the box; NBA prop log loss on later dates.
@@ -26,5 +42,14 @@ the producer does not apply it, and it corrects marginals only, not same-game jo
 
 ## Not verified
 - The availability path on the box or against a real current snapshot (tests use built rows).
-- The new box key on the box. - The GG-2166 cause (timing inference).
+- The new box key on the box.
+- The GG-2166 cause (timing inference).
 - The correction on any price after 12-20, or against fills.
+
+## Strategic decisions this session
+| Decision | Why |
+|---|---|
+| Level offsets recorded for the four prop stats only; game families not adopted; default "none" | families did not improve on later dates |
+
+**Bet count:** not re-checked. **One thing pending:** the window merges PR #850, then runs `nba_current_season_refresh`.
+**Resume:** `/session-start`, then read this file.

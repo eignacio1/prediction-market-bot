@@ -8,3 +8,8 @@ This moves the EXECUTION pillar's plumbing only; no measure has changed yet.
 
 **W168.2 (Proof).** The bot's own board prices can now be matched to what actually happened and scored against simpler methods and the market.
 Nothing is scored yet: the rows live on the server, and there may be few until the engine runner is scheduled. No money at risk, nothing for you to decide.
+
+## W169.3: NBA nightly pricing (DEPTH)
+The server can now build tonight's NBA games (3 of 3 in a test run). A fix for pricing "yes" too low improves player props on later games, but
+the market is still more accurate, so it stays switched off. The injury/lineup input is wired but has no live source to read. No change to any
+bet or route; no real money at risk. Waiting on merge of PR #850.

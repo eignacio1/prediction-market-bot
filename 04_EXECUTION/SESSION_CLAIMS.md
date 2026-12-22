@@ -1806,3 +1806,4 @@
 | 2026-12-22T04:09:27Z | W168.2 | MERGED: NO — branch `session/20261222T023723Z-w168-2-ledger-settle` awaiting merge — W168.2: board challenger rows can now be settled and scored forward; none settled or scored yet (ledger is box-only) (commit `17cb898`) |
 | 2026-12-22T05:24:08Z | W169.5 | W169.5 lean prints pull + backfill reads prints. PURPOSE: EXECUTION — resting decisions decided (was 0) |
 | 2026-12-22T05:29:45Z | TBD | W169.6 nine OPEN HIGH gaps, per-gap evidence close or fix. PURPOSE: PLUMBING (operator-requested) |
+| 2026-12-22T05:55:19Z | W169.3 | MERGED: NO — branch `session/20261222T051153Z-w169-3-nba-producer` awaiting merge — W169.3: GG-2166 resolved (NBA 3/3), props level correction and availability switch, both off; PR #850 open (commit `5669c5b`) |
