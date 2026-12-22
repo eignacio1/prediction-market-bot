@@ -384,7 +384,7 @@ class Landing:
         r = run(wt, sys.executable, "scripts/lib/gg_id_uniqueness_check.py", check=False)
         if r.returncode:
             raise Stop("gap id uniqueness check failed:\n" + r.stdout)
-        opened = len(re.findall(r"(?m)^\*\*Status:\*\* OPEN\b", Path(wt, GAP_LOG).read_text()))
+        opened = len(re.findall(r"(?m)^\*\*Status:\*\* OPEN\b", Path(wt, GAP_LOG).read_text()))  # ledger-read-ok: the committed markdown gap log, not a ledger
         self.resolutions.append(f"arm index regenerated; ids unique; OPEN gaps: {opened}")
         git(wt, "add", "--", GAP_LOG, GAP_ARCHIVE, ARM_INDEX)
         if git(wt, "diff", "--cached", "--name-only").strip():
