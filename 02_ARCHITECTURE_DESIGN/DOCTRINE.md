@@ -131,6 +131,10 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
   worked inside those blocks ANYWAY"; 12-18 13:28 PT: "if you're not going to do the strategic design well you have to at least be perfect
   with tactical design"; 12-18 20:54 PT, on a wave of four fix blocks: "lol you're using an entire wave for 4 separate fucking fixes and only
   1 for something actually directed at movie shit smfh cmon". Rule: `WINDOW_RULES.md` 3 and 4.
+- **A gap is OPEN only while it is consequential now** (operator 12-21 21:35 PT: "are you really telling me we have 189 gaps that are so
+  consequential at this current stage ..."; yes 21:37 PT). A concrete defect on main today that affects something live or a test stays OPEN
+  with a one-line reason. Superseded work, notes with no concrete defect, and duplicates close with that reason as the evidence (supersedes
+  D15's "close only with evidence of a fix", 12-06). Ideas that still matter go to the backlog, not the gap log.
 - **Few rules, the rest mechanized** (operator 12-18 22:46 PT: "The biggest issue is the more the rules list grows -- the higher likelihood
   you guys just don't apply any of them. It's the same as almost having no rules"; 12-21 15:58 PT: "proceed with rules cleanup. Don't fuck it
   up"). The window keeps at most ten judgment rules; every checkable rule lives in a script (`WINDOW_RULES.md`, table at the bottom).
