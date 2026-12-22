@@ -1,9 +1,9 @@
 <!-- session-meta
 task_id: W169.7
-tier: STANDARD
+tier: MICRO
 timestamp: 2026-12-22T06:01:00Z
 commit: 6b740c9
-one_line_summary: W169.7 gap sweep: OPEN governance gaps 192 -> 95; PR 851 open, not merged
+one_line_summary: W169.7 gap sweep: OPEN governance gaps 192 -> 95; in PR 851
 gg_touched: GG status tokens for 97 closures (archive)
 adr_touched: none
 plan_deliverable_moved: no
@@ -16,26 +16,23 @@ surface_delta: 0
 
 # W169.7 handoff (gap sweep, PLUMBING)
 
-**OPEN 192 -> 95.** Target was under 100.
+## RESULT
+OPEN gaps **192 -> 95** (`03_DECISIONS/GOVERNANCE_GAP_LOG.md`, commit d4a3f97): 47 artifact, 35 resolved, 11 superseded, 4 duplicate.
+25 closures reopened under the safety line. Audit list: `12_EXPLORATORY/gap_sweep/progress.md`.
 
-| Class | Closed |
-|---|---|
-| CLOSED-AS-ARTIFACT | 47 |
-| RESOLVED (already fixed, shown on main) | 35 |
-| CLOSED-AS-SUPERSEDED | 11 |
-| CLOSED-AS-DUPLICATE | 4 |
-| Quick-fixed in this block | 0 (CORRECTION: none this run) |
+## METHODS
+Eight read-only subagents, one writer, evidence per gap; unsure = keep open. No METHODS_LIBRARY section applied.
 
-Severity, titles and bodies untouched. Audit list of every ARTIFACT / SUPERSEDED closure with its reason:
-end of `12_EXPLORATORY/gap_sweep/progress.md`. Verdicts came from 8 read-only subagents, applied by one writer.
+## TO RUN
+Nothing. No installs, no box reads.
 
-The safety line arrived after six batches: 25 closures were reopened, GG-257 relabelled RESOLVED.
+## OPEN FOR THE WINDOW
+- GG-2084: `forward_test.py:157-171` scores strike N as "> N", live is ">= N"; frozen EXP-045, look 1 2027-01-12.
+- GG-2079: `router.py:194` a kept filter split re-arms a NO_BET leaf on live demo arms.
+- My first claim row on main says CLOSED before the PR landed (close script run from a main checkout). It is wrong until PR 851 lands.
+- 45 backlog tickets added to ROLLING_BACKLOG.json; triage script is under `scripts/` (isolation fence).
 
-## Look at these first
-- **GG-2084:** `forward_test.py:157-171` scores strike N as "> N" while live is ">= N". It touches frozen EXP-045 (look 1 2027-01-12). GG-2018 and GG-2152 closed as duplicates of it.
-- **GG-2079:** `router.py:194` a kept filter split re-arms a NO_BET leaf, on live demo arms.
-
-## Remaining 95, by blocker
+Remaining 95 by blocker:
 **HIGH, block 169.6's (not this block) plus excluded 2166:** 004 312 333 1010 2014 2046 2049 2054 2073 2166
 
 **Held only by the safety line** (not claimed consequential-now; closable only by a fix or code removal):
@@ -53,16 +50,5 @@ The safety line arrived after six batches: 25 closures were reopened, GG-257 rel
 - Engine and arms: 1897 2071 2078 2079 2083 2091 2155
 - Jobs, feeds, docs: 275 1231 1958 2024 2038 2052 2053 2056 2059 2065 2161
 
-## Other
-- 45 idea tickets added to `ROLLING_BACKLOG.json` (status LATER, source "W169.7 / GG-xxx"), as the rule change asks.
-- Triage script is `scripts/gap_sweep_triage.py`, not under `12_EXPLORATORY/` (isolation fence test).
-- Seen, not touched: the session scan shows doctrine freshness RED on 13 of 13 files and the CLAUDE.md Right-now block RED.
-- Box reads: none. Nothing to run or install.
-
-## Strategic decisions
-| Decision | Reference |
-|---|---|
-| Operator safety line on the gap rule, verbatim | DECISION_LOG 2026-12-22 |
-
-**One thing pending:** merge PR #851 (T-1753; the block said PR then end). Merging main can restart t4-mlb (GG-432).
-**Resume:** `gh pr view 851`
+## NOT VERIFIED
+2027, 2029, 2030 were in no slice. Safety-line keeps were not re-tested for consequence. Gaps added on main after the sweep began are not in these counts. Doctrine files and CLAUDE.md Right-now scan RED; untouched.
