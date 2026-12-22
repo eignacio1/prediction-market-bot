@@ -1776,4 +1776,4 @@
 | 2026-12-22T01:29:11Z | W167.5 | MERGED: NO — branch `session/20261222T004458Z-w167-5-nba-player-layer` handed off as PR #836 (Hard Rule 17: the window merges on green) — NBA player-layer correction w167_5_nba_a and re-score |
 | 2026-12-22T01:31:41Z | W167.2 | CLOSED — merge confirmed, HEAD (db6a925) is ancestor of origin/main — props shape order stream built-off, PR #837 open (awaiting merge); TO RUN: props_shape_orders_install / readback / read |
 | 2026-12-22T01:56:05Z | W167.3 | CLOSED — merge confirmed, HEAD (d02c68a) is ancestor of origin/main — PR #840 open, awaiting merge: NFL inactives into player layer (unwired) + NBA lineup intake |
-| 2026-12-22T02:14:23Z | W167.4 | CLOSED — merge confirmed, HEAD (72a01a6) is ancestor of origin/main — game-family route table, PR #841 open (not merged), branch session/20261222T004358Z-w167-4-game-routes |
+| 2026-12-22T02:14:23Z | W167.4 | MERGED: NO — PR #841 awaiting merge — game-family route table (the close script ran from a main checkout and first wrote 'merge confirmed', which was wrong), branch session/20261222T004358Z-w167-4-game-routes |
