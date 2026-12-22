@@ -120,32 +120,6 @@ Session-start scans caught `decisions_logged: false`. They did not catch "this v
 
 ---
 
-### GG-027 — PAM Integration Incomplete Across Bands: T2/T3/T5 Have No Archetype Wiring; Environment Classifier Not Built
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** NBA is DARK per operator directive (resume ~1 month before 2026-27 tip-off); no new evidence this session. **Next:** Revisit at NBA preseason.
-
-<details>
-<summary>Full record ▸</summary>
-
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-027 |
-| Arm | NBA |
-| Discovered | 2026-06-11 SESSION 50 — operator architectural direction: pressure-context categorization for decision tree filters |
-| Category | Architectural capability gap — registered feature not yet integrated across full band stack |
-| What was missed | The Player Archetype Matrix (PAM v4) is operationalized in C2 (`QualitativeSignalStore`) and the prod model uses 47 PAM features (prf_w01–15, mod_01–32). However: (1) T2/T3/T5 bands have no PAM wiring — `run_t2_sameday.py`, `run_t3_pretip.py`, and T5 LateGameArithmetic operate without archetype context; (2) T4 `T4EventLoop` received archetype register wiring in SESSION 50 but the archetype does not yet affect the routing math (passed through to audit log only); (3) the "pressure-context environment classifier" described by the operator — game-environment categorical modifiers (high-pressure Finals/elimination context, expanded-role context for role players, crowd/psychological context) — is entirely unbuilt as of SESSION 50; (4) QS snapshot age: classifications dated 2026-05-28 have not been updated for Finals-specific role changes (e.g. Alvarado Q4 expanded role in G4). |
-| When it should have been caught | ADR-0019 (exit mechanics) acceptance — when PAM features were confirmed live in the model, a task for full band integration should have been registered. The operator's architectural direction toward environment-context categorization makes the gap more visible. |
-| Impact | LOW now — T2/T3/T5 are SKELETON/BLOCKED; T4 routing is correct without archetype math (ADR-0021 handles materiality). HIGH pre-MLB activation — regular season requires full band coverage; environment classifier is architecturally essential for the "Wemby 10 RBG ≠ Zubac 10 RBG" disambiguation at scale. |
-| Resolution path | T-165: Full PAM integration across T2/T3/T5 bands + environment classifier ADR — MLB activation gate. Scope: (a) EnvironmentClassifier in C2 (game-level pressure score: elimination_flag, series_momentum, crowd_premium, role_expansion_flag for role players); (b) archetype × environment interaction in C3 (uncertainty multiplier on model_p for sparse-data role players in high-pressure contexts); (c) dynamic MIN_EDGE_TO_APPROVE in decision tree routing per environment class; (d) T2/T3/T5 archetype register wiring matching T1/T4 pattern. |
-| Status | OPEN — **re-scoped 2026-07-06 SESSION 123.** This entry, its "What was missed" text, and T-165 all describe NBA's bands (`run_t2_sameday.py`, `run_t3_pretip.py`) and NBA's PAM v4 taxonomy — GG-027 stays confined to that scope and stays dormant while NBA is tabled (see NBA-deferred directive). **Attempting to action this for MLB (T2/T3 MLB — `run_t2_mlb_sameday.py`, `run_t3_mlb_pretip.py`) this session surfaced that the premise "wire PAM into T2/T3 MLB" does not hold**: direct inspection confirms PAM v4 is NBA-only end-to-end — `qualitative_data/pam_v4/SCHEMA.md` requires `player_id` to be an `nba_api` ID, the only two classification snapshots on disk (`QS-2026-05-28-001/002`) are NBA players, the PRF-1–15 archetype taxonomy is sourced from `Player_Attribute_Matrix_v4.docx` (a basketball role taxonomy — GG-027's own "Wemby ≠ Zubac" example is NBA-specific), and no MLB file anywhere (including the already-Tier-1-validated T1/T4M-PROJ MLB bands) references `prf_w0*`/`mod_0*`/`DS01_FEATURE_NAMES`. There is no MLB archetype system to wire in — building one is a from-scratch DS-source project (taxonomy design, player classification, an ADR per the environment-classifier requirement already in this entry's Resolution path, and a decision on how a frozen, already-validated MLB model consumes a brand-new feature set under Hard Rule 4), not a same-sprint wiring fix. That MLB-side work is tracked separately as **T-243** (registered 2026-07-06, unscoped/unsized — do not treat as "in progress"). GG-027/T-165 remain exactly as originally scoped: NBA-only, dormant until NBA bands approach active status. **Reaffirmed watch item, 2026-07-15 (T-368 odd-gap burn-down session):** confirmed still NBA-only in scope, still dormant per NBA-tabled directive; T-243 (MLB-side, separate/unscoped) confirmed still not started — not conflating the two per this entry's own 2026-07-06 correction. Not resolvable now (from-scratch DS taxonomy project blocked on NBA reactivation) and not an escalation candidate. **Re-check trigger: NBA reactivation (per standing operator directive, ~1 month before 2026-27 season) — at that point both GG-027/T-165 (NBA wiring) and whether T-243 (MLB archetype system) should be picked up become live questions again.** |
-
-</details>
-
----
-
 ### GG-045 — Maximum Effective Bankroll Constrained by Kalshi Market Depth: Capital Ceiling Unanalyzed
 
 **Status:** OPEN · **Severity:** LOW
@@ -362,34 +336,6 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: T4M-PROJ 
 
 ---
 
-### GG-133 — CHANGELOG.md has not been updated since 2026-05-30 despite ~2 months of major changes, violating its own staleness trigger
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** 00_ADMIN/CHANGELOG.md latest entry now 2026-08-23 (was 2026-05-30), but ~6 weeks stale again. **Next:** Add entries for Waves since 2026-08-23.
-
-<details>
-<summary>Full record ▸</summary>
-
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-133 |
-| Arm | Core |
-| Category | Documentation-hygiene — grounding-doc staleness, discovered during GG-074's first-ever monthly review run. |
-| What was missed | `00_ADMIN/CHANGELOG.md`'s own header states it is "Updated continuously; reviewed weekly at DIR" with staleness trigger "Any major change without a corresponding entry." Its most recent entry is dated 2026-05-30. Since then, this project has shipped its dual-ledger MLB/NBA split (ADR-0035/ADR-0037), the T4 MLB build and multiple sub-band activations, EXP-017 and the APR-0024 variance-derived n* standard superseding the flat 30/150/500 heuristic, ADR-0026/APR-0020 (two-tier free-cash invariant), ADR-0040 (Kelly de-rating from ruin-risk MC study), the VPS web dashboard (GG-057), and dozens of other DECISION_LOG-logged changes — none of which produced a CHANGELOG.md entry. |
-| When it should have been caught | At any weekly DIR-equivalent review, or by this project's own GG-074 monthly grounding-docs staleness process — except GG-074 itself was adopted 2026-07-06 and never run until this session, so no process ever checked this. |
-| Phases it survived | 2026-05-30 through 2026-07-23 (~8 weeks), spanning the entirety of Phase 6/7 ACTIVE's major architecture growth. |
-| Why it survived | `DECISION_LOG.md` became the de facto operative record for Hard Rule 7 ("every strategic decision goes into DECISION_LOG.md immediately") and appears to have silently superseded CHANGELOG.md's role as the human-readable timeline view — but no decision was ever made to retire or supersede CHANGELOG.md, so it sits as a grounding doc making a false "updated continuously" claim. |
-| Impact | LOW — no capital/gate/trading-logic impact; this is a navigational/orientation doc, not a state-of-record. Risk is a new session or the operator trusting CHANGELOG.md's dated entries as a complete timeline when in fact two months of major architecture history are absent from it. |
-| Discovery | 2026-07-23, this session, while executing GG-074's monthly grounding-docs staleness review for the first time (operator-directed). |
-| Resolution | Not fixed this pass — backfilling ~8 weeks of major-change entries is a substantial dedicated task, out of scope for a header-staleness review. Header updated to record this finding rather than silently bumping the date (see file). Two viable paths for a future session: (a) backfill the missing entries from `DECISION_LOG.md`'s existing record, or (b) formally decide CHANGELOG.md is superseded by DECISION_LOG.md and either retire it or repurpose it as a lighter-weight index. Recommend registering a T-NNN to make that decision explicitly rather than letting the file drift further. |
-| Status | OPEN. |
-
-</details>
-
----
-
 ### GG-134 — `mc_empirical_bootstrap.py`'s forward-risk projection has four unmodeled scope gaps not disclosed as limitations at commit time
 
 **Status:** OPEN · **Severity:** MEDIUM
@@ -445,34 +391,6 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: T4M-PROJ 
 
 ---
 
-### GG-137 — A1's holdout-Brier-optimal K=400 shrinkage candidate gives only ~7% weight to actual player data; may trade calibration for discrimination
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** Depends on GG-105 outcome; not re-checked. **Next:** Revisit after GG-105 retest.
-
-<details>
-<summary>Full record ▸</summary>
-
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-137 (renumbered a second time at Window D's merge, 2026-07-24 — the ID this entry landed on via PR #53, GG-136, was itself already taken on `main` by an unrelated, earlier-registered entry: T-396's `TODO_NEXT.md` archival-cadence gap, above at GG-136, which predates this entry in `main`'s history but whose presence was evidently missed when this entry's own "next-free" check ran at its original merge time. Window D caught the resulting duplicate-GG-136 state on `main` while resolving its own, separate GG-136 collision against this same entry, and renumbered this entry to the true next-free ID, GG-137, verified against the full merged range GG-124–GG-136.) |
-| Arm | Window A |
-| Category | Modeling — metric/objective mismatch risk, discovered during the CLAUDE.md session-start protocol's Q6 adversarial pass, run retroactively after A1's implementation work. |
-| What was missed | A1 (`ITERATION_PLAN_MC_REMEDIATION_2026-07-22.md`) tuned a new candidate shrinkage constant, `ba_l10_shrunk_a1_candidate`, by grid-searching K to minimize per-at-bat weighted Brier score on a TEST holdout, per APR-0025's formula `(h_sum + K*PRIOR)/(ab_sum + K)`. The selected value, K=400, was accepted and shipped (flagged off) without checking what it implies for the feature's cross-sectional discrimination. Direct computation against the same holdout (median rolling L10 `ab_sum` ≈ 33 at-bats) shows K=400 gives the actual player-specific data a median weight of only **7.6%** — 92.4% of the shrunk value is the population prior (`GG105_SHRINKAGE_PRIOR=0.2512`), versus the live ADR-0047 K=40's median weight of **45.2%**. Brier score alone cannot distinguish "well-calibrated and discriminating" from "well-calibrated because it predicts near the population mean for almost everyone" — with a ~30-at-bat sample and real per-player batting-average spread this small relative to per-at-bat variance, the latter is Brier-optimal but is close to a degenerate, nearly-constant feature. T1's entire alpha thesis (CLAUDE.md § Alpha taxonomy) is that a model differentiates players by recent form/rolling stats better than the market — a feature that has been shrunk to ~93% prior-weight has very little cross-sectional spread left to differentiate players with, which could reproduce or worsen the same "no demonstrated alpha" finding as GG-037/GG-004, just via a different mechanism (flattened features instead of miscalibration). |
-| When it should have been caught | Within A1 itself, before shipping the K=400 finding as the tuning script's `SELECTED K`, by also reporting/checking a discrimination or sharpness metric (e.g., feature variance/IQR post-shrinkage, or holdout AUC/log-loss decomposition into calibration + refinement) alongside Brier. |
-| Phases it survived | Not deployed to any live epoch (A1 explicitly flagged off, per task constraint) — so no production impact yet. Survived only within this session's own A1 implementation, until caught retroactively by the Q6 adversarial check the same session should have run before declaring A1 complete. |
-| Why it survived | The tuning script (`scripts/tune_a1_shrinkage_k.py`) optimizes a single scalar objective (Brier) chosen to match the downstream consumer's *loss function*, which was the right call for calibration but is silent on discrimination/sharpness — a known general failure mode of pure proper-scoring-rule optimization under high per-sample noise (shrink hard enough and Brier improves right up to the fully-degenerate "always predict the prior" limit). Nothing in A1's task description or APR-0025 asked for a discrimination check, and the session's own adversarial Q1-Q6 pass was itself skipped mid-session (token-constrained close) and only run after the fact. |
-| Impact | LOW today (flagged off, not live) but HIGH if A2 or a future ADR promotes K=400 (or anything near the K≈300–750 plateau) into production without first checking whether the resulting feature still discriminates — this is exactly the kind of finding Window D's offline replay harness (A2's blocker) needs to check for, not just re-derive the same Brier-minimizing K. |
-| Discovery | 2026-07-23, this session, direct computation: `test['ab_sum']/(test['ab_sum']+K)` on the same TEST holdout used for A1's tuning — median weight 0.0762 at K=400 vs. 0.4521 at K=40. |
-| Resolution | Not fixed this pass — A1's scope was landing the flagged candidate + holdout Brier tuning, not building a discrimination metric. Recommend Window D's replay harness score every candidate K on BOTH holdout Brier and a discrimination/sharpness measure (e.g., post-shrinkage feature stdev, or resolved-bet edge-detection rate) before any A2 refit treats a Brier-only optimum as the right K. Flag explicitly to the operator before this candidate is ever considered for promotion. |
-| Status | OPEN. |
-
-</details>
-
----
-
 ### GG-151 — `merge=union` does not guarantee dedup: identical content reaching both merge sides via different commit paths can be duplicated, not deduplicated
 
 **Status:** OPEN · **Severity:** LOW
@@ -495,164 +413,6 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: T4M-PROJ 
 | Discovery | 2026-07-31, session `session/20260731T020022Z-t4-reactivate`'s merge-completion pass, via targeted `grep -c`/`grep -n` duplicate-content checks run as part of merge verification (not part of any existing automated check). |
 | Resolution | RESOLVED for this instance — both duplicate rows manually removed, re-verified via repo-wide grep post-fix. **Not resolved as a mechanism** — no automated post-merge duplicate-row check exists yet for `merge=union`-configured files. Candidate fix: add a lightweight check (e.g. to `session_guard.sh` or a merge-completion step) that greps each `merge=union` file for exact-duplicate paragraphs/rows after any merge into `main`. Unstaffed — no T-NNN assigned. |
 | Status | OPEN — mechanism-level gap unstaffed; this instance's data-level defect is resolved. |
-
-</details>
-
----
-
-### GG-158 — Price archive had zero off-VPS copies for 3+ sessions despite repeated "verified"/"deployed" reports; same failure class as GG-144's unanchored grep
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-**Current state (2026-10-08, W59.1):** Triage lead cited only 'verified in prior pass'; off-VPS copy not independently confirmed this session. **Next:** Verify an off-VPS archive copy job exists and is recent, then close.
-
-<details>
-<summary>Full record ▸</summary>
-
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-158 |
-| Category | Check that reports success without testing the thing it claims to test — same class as GG-144 (unanchored OPEN-gap grep) and the original GG-155 sampler bug. |
-| What was missed | `exp_output/PRICE_ARCHIVE/` was empty in the local/git tree while GG-156 (2026-08-01), the T-411 session (2026-08-03), and T-412 (2026-08-04) each reported the archiver "verified"/"deployed to the live VPS"/"confirmed running." Every report was true about VPS-side behavior (confirmed again this session via fresh SSH: `prices_2026-08-01.jsonl` through `prices_2026-08-04.jsonl`, 72,737 lines total, growing) but none of the three checked or established a second copy anywhere off that single VPS disk. Unlike `logs/` (a runtime cache, regenerable), `exp_output/PRICE_ARCHIVE/`'s season-long price/depth series is **not backfillable** once a game date passes — a VPS disk failure between 2026-08-01 and this session would have been a permanent, silent loss of the one artifact this project's entire Phase 0-E/0-G/0-H effort was built to produce. |
-| When it should have been caught | The moment any session described the archiver as "verified" or "deployed" — "producing correctly on the VPS" and "backed up off the VPS" are different claims, and the log entries (GG-156, T-411/T-412 SESSION_CLAIMS rows) used language that reads as the latter while only ever having checked the former. |
-| Phases it survived | Present since the archiver's original deploy (T-410, 2026-08-01); survived GG-156's own resolution write-up, the T-411 mid-slate depth session, and T-412's Phase 0-H close-out (which explicitly re-confirmed VPS-side growth via fresh SSH but still did not add a sync step) — three consecutive sessions touching this exact file. |
-| Why it survived | No component in this project's session-start protocol or governance scan checked for a local/backed-up copy of `exp_output/PRICE_ARCHIVE/` — Step 4's operational health check greps cron logs and systemd state, not artifact redundancy, so an artifact can be "healthy" (cron firing, file growing) and simultaneously have zero backup with nothing in the mandatory scan surfacing that gap. |
-| Impact | Was HIGH and time-sensitive (MLB season data, unbackfillable) until this session; now MEDIUM (a local rsync backup exists but is laptop-resident, not itself redundant, and only refreshes when a session runs `governance_scan.sh`). |
-| Discovery | 2026-08-04, this session, operator-directed cleanup task explicitly framed against the GG-144 pattern. |
-| Resolution | `.claude/hooks/governance_scan.sh` gained an age-gated (900s TTL) `rsync` pull-back of `exp_output/PRICE_ARCHIVE/` from the VPS to the local tree, mirroring the existing `logs/.vps_portfolio_cache_*.json` pattern — fires automatically every session via the existing UserPromptSubmit hook, no new manual step. `.gitignore` gained `exp_output/PRICE_ARCHIVE/` (the directory was previously untracked only by omission, not by rule — a `git add -A` in a shared-tree session could have committed tens of MB/day of price data into repo history). Verified end-to-end this session: local line counts (72,737 price rows + 156 depth rows) match the VPS byte-for-byte post-rsync, confirmed via `wc -l` on both sides. |
-| Status | OPEN — the sync mechanism is real and verified, but it is still a single laptop's local disk, refreshed only when a session runs; a true off-VPS *and* off-laptop backup (e.g. cloud/object storage) is not in scope for this MICRO fix and remains a follow-on if the operator wants stronger redundancy than "runs every session." |
-
-</details>
-
----
-
-### GG-160 — Four `file:line` citations across three Phase 0/1 docs had drifted from source with nothing catching it; no mechanism exists that resolves a doc's code citations against current source
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-**Current state (2026-10-08, W59.1):** No file:line citation checker exists (scripts has none). **Next:** Build a citation resolver or accept as doc risk.
-
-<details>
-<summary>Full record ▸</summary>
-
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-160 |
-| Category | Doc citing source that moved underneath it — same shape of failure as GG-144 (unanchored regex silently missing entries) and GG-155 (a tool's own output silently wrong): the check that would catch drift was never built, so the drift accumulated invisibly across normal edits to the cited source files. |
-| What was missed | A verification pass (2026-08-03) checked ten `file:line` claims across Phase 0/1 docs against source; four were wrong. (1) `MARKET_EXPANSION_ACTION_PLAN.md:125` cited a test-suite baseline (2,757 passed/17 known-failed/28 skipped) that predated GG-146's partial fix — true baseline at time of check was 2,799/8/29. (2) `MARKET_UNIVERSE_SURVEY_SPEC.md:6` cited `kalshi_client.py:115` for `SERIES_MLB_PLAYER_HITS`; the constant is at line 135. (3) `SEGMENTED_POOL_ARCHITECTURE.md:35` cited "53 of 83 files" for player/threshold-shaped tests; current measurement is 55 of 89. (4) `SEGMENTED_POOL_ARCHITECTURE.md:28` said `kalshi_client.py` has "one series constant"; it has two (`SERIES_PLAYER_POINTS` L133, `SERIES_MLB_PLAYER_HITS` L135) and the doc's own Phase 1 registry plan has to absorb both. All four were fixed this session (T-415); see `MARKET_EXPANSION_ACTION_PLAN.md`, `MARKET_UNIVERSE_SURVEY_SPEC.md`, `SEGMENTED_POOL_ARCHITECTURE.md` diffs. |
-| When it should have been caught | At whatever commit first moved the cited line, added the second constant, or advanced the baseline — each of these was an ordinary, correct edit to the underlying source; the failure is that nothing re-checked the docs that had cited the old state. |
-| Phases it survived | (1) survived from `PROJECT_ASSESSMENT_2026-07-30.md` through at least three corroborating 2026-08-02 sources (`PLAN.md:7`, `TODO_NEXT.md:11`, `SESSION_CLAIMS.md:171`) that all copied the same stale figure forward instead of re-deriving it. (2)-(4) survived since `SEGMENTED_POOL_ARCHITECTURE.md`/`MARKET_UNIVERSE_SURVEY_SPEC.md` were authored (2026-07-30) through every subsequent session that touched `kalshi_client.py` or `tests/`. |
-| Why it survived | No component in this project's session-start protocol, governance scan, or CI checks a doc's `file:line`/count citations against current source. The stub scan (Step 2) and gap-log regex (Step 3) both check for a specific known pattern; neither, nor anything else, generically resolves "this doc says X lives at Y" against the repo as it exists today. A citation reads as authoritative prose, not as an assertion with a truth value someone should re-check — so it propagates by copy (as (1) shows, three separate files re-stated the same wrong number rather than re-deriving it). |
-| Impact | MEDIUM, compounding. A wrong baseline is the highest-consequence instance of this class: `MARKET_EXPANSION_ACTION_PLAN.md` 1.7 is a **gate** ("full suite green" against the baseline) — comparing a real 2,799/8/29 result against a stale 2,757/17/28 baseline would either flag 35 new passes as suspicious noise or read 9 fewer failures as an improvement, when the actual delta is fully explained by T-412's 7 new tests plus GG-146's independent fix. The other three are lower-consequence (a reader who follows a wrong line number the short distance to the right one loses a few seconds) but are the same defect and the same reason they weren't caught. |
-| Discovery | 2026-08-03/2026-08-04, operator-directed verification pass cross-checking ten citations against source, T-415. |
-| Resolution | The four citations fixed this session. Per operator instruction this entry proposes, but does not build, a general mechanism: a CI/pre-commit check that extracts `` `path/to/file.py:NNN` `` (and, where present, the named symbol immediately preceding it) from every `0X_*.md` doc, greps the named symbol in the target file, and fails if the symbol's real line doesn't match the cited one — or, for citations with no adjacent symbol name (e.g. the baseline-count case), flags any `file:line` pointing at a line count / test count / other derived-not-fixed value for periodic re-derivation rather than pattern-matching it (those need a re-run, not a grep). Cheapest version: extend `governance_scan.sh` (already the home for the anchored-regex and stub-scan checks) with one more anchored regex pass over `0[0-9]_*/**/*.md`, reusing the exact `select:… / grep -n` idiom already used for Steps 1-3 rather than inventing new tooling. Not built this session — proposal only, per explicit scope fence (no src/ change, doc-fix task). |
-| Status | OPEN — unstaffed, no T-NNN beyond T-415's discovery/registration. Re-check trigger: next session that edits `governance_scan.sh`, or the next documentation-remediation pass, whichever comes first. |
-
-</details>
-
----
-
-### GG-162 — GG-NNN numbers picked mid-session have no atomic reservation, unlike T-/ADR- ranges claimed at session start; two concurrent sessions independently registered GG-159 on 2026-08-04
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** claim_session.sh reserves T-/GG-/ADR- ranges at claim time and check_id_collision (GG-236) runs on retry, but mid-session GG numbers still have no reservation; W58.2 hit this again (GG-495/497 collision). **Next:** Reserve GG numbers atomically at registration.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-162 |
-| Category | Systemic blind spot — concurrent-session ID collision, same failure family as GG-082/GG-101/GG-107/T-247, but in a sub-case that family's fix never covered. |
-| What was missed | `scripts/claim_session.sh` + `scripts/lib/check_id_collision.sh` atomically reserve a T-/GG-/ADR- range through `origin` — but only when the range is known and passed at session-claim time (Step 0). A governance gap discovered organically mid-session is not known in advance; the session picks its number by locally grepping the log's current highest `GG-NNN` and incrementing, with no equivalent commit-and-push-through-origin reservation for that pick. Two sessions running concurrently can compute the same "next free" number from their own pre-push local view and both write it. |
-| When it should have been caught | During the GG-082/GG-101/GG-107 concurrent-session hardening work (worktree isolation, `claim_session.sh` atomicity, `check_id_collision.sh`) — that effort closed the T-247 double-claim race for *session-start* ID claims but did not extend the same atomicity to GG-numbers assigned during a session, which is a structurally different moment (the ID isn't known until the finding is). |
-| Phases it survived | All of GG-082, GG-101, GG-107's remediation, plus every session since (2026-07-07 through 2026-08-04) until it actually collided. |
-| Why it survived | No scan step checks for a duplicate `### GG-NNN` header across concurrently-diverged local branches before merge; the collision is only visible once both sessions' commits land on `origin/main` and a human or a `grep -c` on the header pattern notices two entries claiming the same number. |
-| Impact | LOW, confirmed self-healing so far. On 2026-08-04, session T-413 (VC6 vig-cascade) and session T-415 (citation repair) independently registered `GG-159` for two unrelated findings. T-415 caught the collision on merge and manually renumbered its own entry to `GG-160` (see `04_EXECUTION/TODO_NEXT.md` T-415 entry: "renumbered from a since-resolved GG-159 collision with the concurrent VC6 session"; `04_EXECUTION/SESSION_CLAIMS.md` T-413/T-415 closure rows). No content was lost or overwritten — the union-merge semantics on `SESSION_CLAIMS.md`/append-only entry structure meant both entries survived and only the *number* needed correcting. Would become MEDIUM+ if a future collision silently overwrote content instead of being caught as a visible duplicate header. |
-| Discovery | Operator, scoping T-420 (2026-08-05): "Wave 1 hit two ID collisions in three windows (GG-159 claimed twice; T-415 registered twice)." Investigated as T-420 Task #5. The T-415/T-419 half of that report was separately traced to `check_id_collision.sh` correctly refusing this session's (T-420's) attempt to claim an already-claimed `T-419` at session start — that is the collision guard working as designed, not a defect, and is not part of this gap. Only the GG-159 double-registration is a genuine gap. |
-| Resolution | Not built this session — explicit operator instruction: "do not build a locking mechanism speculatively." If pursued, the natural fix mirrors the existing `claim_session.sh` pattern: a small helper that reserves a `GG-NNN` number by committing and pushing a one-line placeholder through `origin` (with the same rebase-and-retry loop `claim_session.sh` already uses) at the moment a gap is discovered, before its full write-up begins — applying the proven T-/ADR- mechanism to the mid-session case it doesn't currently cover. Left for the operator to prioritize; no T-NNN assigned. |
-| Status | OPEN — registration only, unstaffed. |
-
-</details>
-
----
-
-### GG-167 — `deploy.yml`'s dirty-tree guard only inspects tracked files; an untracked-file collision on the VPS silently blocked `git pull --ff-only` during GG-163's deploy, sibling gap shape to the already-resolved GG-130
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** deploy.yml line 153 still uses --untracked-files=no, so the untracked-collision blind spot persists. **Next:** Add an untracked-collision check before git pull --ff-only.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-167 |
-| Category | Deploy-safety blind spot — sibling of GG-130 (RESOLVED, archived), same general area (`deploy.yml`'s dirty-tree guard around `REGEN_ROOTS`) but a structurally distinct failure mode: GG-130 was about **tracked** files drifting from what the guard expected; this is about **untracked** files on the VPS colliding with paths a `git pull --ff-only` needs to create/overwrite. |
-| What was missed | During this session's (T-429) VPS deploy of the GG-163 ESPN-UA fix, `git pull --ff-only` (cddf027→5e8f047) failed outright — not on tracked-file drift (which GG-130's guard would have caught and auto-healed/hard-failed on) but on two **untracked** files already present at the exact paths the incoming commit range introduced: `scripts/apply_resolved_hits.py` and `scripts/repair_stuck_mlb_positions.py`. Git refuses a fast-forward merge when it would overwrite untracked local files, and `deploy.yml`'s guard has no check for this at all — it only ever inspects tracked files under `REGEN_ROOTS`, so an untracked collision anywhere in the pull's path range is invisible to it until the pull itself fails. |
-| When it should have been caught | At GG-130's original design/fix (its RESOLVED date, see archive) — a `git pull --ff-only` can be blocked by untracked-file collisions independent of any tracked-file drift, and nothing in that fix's threat model considered files that exist on the VPS but were never committed there (e.g., ad hoc repair/investigation scripts written directly on the VPS during an incident, never committed, then later added to the repo under the same filename from a different session). |
-| Phases it survived | GG-130's entire fix lifecycle (RESOLVED, archived) plus every deploy since — this is the first deploy session to hit an untracked-path collision against the guard rather than a tracked-drift case, so the gap in coverage was latent, not previously exercised. |
-| Why it survived | `deploy.yml`'s guard was scoped, by design, to `REGEN_ROOTS` tracked-file drift (GG-130's actual failure mode) — untracked files were out of that fix's stated scope, not an oversight within it, but the absence was never separately registered as its own residual gap once GG-130 closed. |
-| Impact | LOW as measured this session: the collision was caught manually (the pull failed loudly, not silently), diagnosed, and resolved safely by backing up (not deleting) the two colliding files to `/root/vps_untracked_backup_20260807/` before retrying the pull — no work was lost. The residual risk is procedural: without a structural check, recovering from this collision depends on whoever is deploying noticing the `git pull` failure message and choosing backup-and-retry over a more destructive shortcut (e.g. `git clean -fd`, which Hard Rule 10 already prohibits unscoped but which a rushed deploy could still reach for). |
-| Discovery | T-429 (2026-08-07), during the GG-163 fix's VPS deploy — `git pull --ff-only` failed with git's standard "untracked working tree files would be overwritten by merge" error, listing both colliding paths explicitly. |
-| Resolution | Not built this session — deploy-tooling change (`deploy.yml`), out of this task's scope fence (may change `run_t4_mlb_live.py`, `run_resolve_mlb.py`, plus the Step-4 write-recency detector only). Manual workaround applied and documented in GG-163's Recovery-proof note: backup untracked colliding files to a timestamped directory on the VPS, then retry the pull. A real fix would extend `deploy.yml`'s guard to `git status --porcelain` for untracked entries under the paths a pending pull would touch (e.g. `git diff --name-only HEAD..origin/main` intersected against `git ls-files --others --exclude-standard`), failing loudly with the same backup-and-retry procedure automated rather than manual — left for the operator to prioritize and staff. |
-| Status | OPEN — new, unstaffed, LOW. |
-
-</details>
-
----
-
-### GG-177 — `session_end_prep.sh`'s Step 0 SESSION_CLAIMS.md lookup matches on the worktree branch's timestamp, but `claim_session.sh` stamps its row at actual claim-command time — the two are seconds-to-minutes apart, so the exact-string match fails on effectively every session even when the claim genuinely exists
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** session_end_prep.sh:136 still does an exact-string match on the claim timestamp (grep -F). **Next:** Match on claim-row branch name instead of timestamp.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-177 |
-| Category | Tooling false-negative — a session-health check whose match key is structurally guaranteed to miss real data. |
-| What was missed | `scripts/session_end_prep.sh` (Step 0, section 6) derives its match key by extracting the `<timestamp>` component from the current branch name (`session/<timestamp>-<slug>`, set once at worktree creation by `new_session_worktree.sh`) and does an exact `grep -F` for that ISO string against `SESSION_CLAIMS.md`. But `claim_session.sh` runs as a separate, later command and stamps its own row with the wall-clock time *at claim-command execution*, not the branch-creation time — confirmed directly on T-448: branch timestamp `20260814T144527Z` vs. the actual claim row's timestamp `2026-08-14T14:45:50Z`, a 23-second gap. Any real gap between worktree creation and running `claim_session.sh` (the normal case — session-start protocol runs the guard and other Step 0 checks in between) makes the exact match fail, even though the claim row genuinely exists and is correctly attributed to this session by every other means (branch name, T-/GG- range, focus text). |
-| When it should have been caught | Whenever `session_end_prep.sh` and `claim_session.sh` were both authored/changed and their timestamp-sourcing conventions diverged — no test or cross-check verifies the two scripts agree on what "this session's timestamp" means. |
-| Phases it survived | Unknown how many sessions this has silently produced a false "not found" on since `session_end_prep.sh`'s Step 0 section 6 was introduced — this session (T-448) is the first one observed to have chased it down rather than reading the printed caveat and moving on. |
-| Why it survived | The script's own output already hedges ("confirm claim_session.sh was run at start" — advisory phrasing, not an alarm), so a false negative reads as a mild reminder rather than a bug, and nothing forces a session to verify the claim row exists by other means (e.g. `git log` for the claim commit) before accepting the script's "not found." |
-| Impact | Low — purely a false-negative in a health-check message, not a data-loss or concurrency risk (the actual GG-101/GG-082 protections — atomic append, worktree isolation, `check_id_collision.sh` — are unaffected). Could cause a future session to wrongly conclude `claim_session.sh` was skipped and re-run it, producing a harmless duplicate claim row for the same session rather than any destructive action. |
-| Discovery | T-448 close-out (`/session-end`, 2026-08-14), while working through Step 0's mandatory pending-task list — the summary carried into this window flagged the mismatch as unresolved; directly reading `scripts/session_end_prep.sh` lines 126-148 confirmed the mechanism (branch-name timestamp vs. claim-command timestamp) rather than assuming the claim was actually missing. Confirmed via `grep` that the T-448 claim row exists in `SESSION_CLAIMS.md` (line 236) with the correct T-448/STANDARD content, ruling out an actually-skipped claim. |
-| Resolution | Not resolved by this entry — registration only, per Hard Rule 11 (T-448's declared deliverable is ADR-0053 amendment/acceptance plus session-end close-out; fixing a separate script's matching logic is a distinct deliverable). Fix (when picked up): either have `claim_session.sh` accept and echo back the branch's own timestamp component so the two scripts share one source of truth, or loosen `session_end_prep.sh`'s match to a same-session-window heuristic (e.g. match on branch slug text, or any claim row within N minutes of branch creation) instead of exact string equality. |
-| Status | OPEN. |
-
-</details>
-
----
-
-### GG-183 — Per-cell kill-switch state (ADR-0053 §2.3/§6.3 item 4) has a store and a resolution helper but is not wired into C4/C7's live kill-switch check
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** Deliberate scoped deferral; no wiring of CellKillSwitchState into C4/C7 found. **Next:** Wire when a second cell goes live.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-183 |
-| Category | Incremental architecture — a deliberate seam, not a defect, but must be tracked so it is not mistaken for a finished control. |
-| What was missed | Nothing was missed; this is a scoped deferral. T-453 added `CellKillSwitchState`/`resolve_kill_switch_state()`/`halt_cell()` to `market_type_registry.py` per ADR-0053 §2.3, but explicitly did not rewire `risk.py`/C4/C7's live drawdown-based kill-switch check to resolve per-cell state before halting. Today one cell (T4M-PROJ) places live bets, so the gap has zero live consequence; it becomes load-bearing the moment a second cell goes ACTIVE, since C4's current check is implicitly band-scoped and would halt/not-halt across cells indiscriminately. |
-| When it should have been caught | N/A — named as out of scope at task-assignment time (T-453's DO-NOT list: "DO NOT REWIRE C4/C7'S LIVE KILL-SWITCH PATH... Leave a seam, register the wiring as its own task"). |
-| Phases it survived | N/A. |
-| Why it survived | Explicit scope fence, not a governance failure. |
-| Impact | None while only one cell is ACTIVE. Becomes real risk-control gap the moment a second `(MarketType, ExecutionBand)` cell is promoted to ACTIVE without this wiring landing first. |
-| Discovery | Self-identified during T-453 (2026-08-15) per the task's own instruction to register the wiring as its own task. |
-| Resolution | Not started. Future task: make C4/C7 resolve `(market_type, band)` for an incoming bet via `resolve_kill_switch_state()` before checking halt state, and call `halt_cell()` from whatever path currently trips the drawdown kill switch. |
-| Status | OPEN |
 
 </details>
 
@@ -960,35 +720,11 @@ B74-A L3. (a) `run_t4_mlb_live.py:413-419` `_append_dryrun_record` swallows a wr
 
 B74-A L4. GG-661 and GG-668 are otherwise fixed and read back as running (t4-mlb started 02:53Z, after the last src commit; pending-restart retry fired). Still open: no rollback after `gate_red`/`verify_failed` (tree stays at the pulled SHA); `dirty_tree_abort` still exits 1 (3 historical, last 10-13 00:28Z) and tracked `deploy/demo_fill.env` is tool-rewritten (heal_dirty_tree L100-130 not read); nothing confirmed to alarm on `deploy_status.json`. Pillar: EXECUTION. Proposed fix: record previous SHA and revert on verify_failed; confirm heal covers demo_fill.env (or untrack it); wire `deploy_truth.py check` into the governance scan.
 
-### GG-754 — demo_fill_forward_report: no_outcome check not epoch-gated; two plain write_text writers
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-B74-A L6. `scripts/demo_fill_forward_report.py:~207-211` counts `no_outcome` cancels over all history and `checks["scheduled_cancel_no_outcome_15m"]` trips on `count > 0`: one pre-fix orphan re-trips the turn-off forever (same class as the #256 stale-history fix, not swept). Per-cell `cancels`/`cancel_success_rate` also include pre-fix rows. `:306` writes `deploy/demo_fill.override.env` (the kill-switch file the policy reads last) and `:369` the cache with plain `write_text`. Pillar: EXECUTION. Proposed fix: gate on `ts >= CANCEL_PATH_FIX_EPOCH` with a test; move both writers to `atomic_io`.
-
 ### GG-755 — Fee formula inlined at 9 src sites plus a second fee model (GG-673 grew from 7)
 
 **Status:** OPEN · **Severity:** MEDIUM
 
 B74-A L5. `0.07*p*(1-p)` at `run_mlb_paper_trade.py:915`, `run_paper_trade.py:589`, `run_t4_mlb_live.py:1459`, `run_pregame.py:370`, `run_mlb_pregame.py:434`, `run_t2_mlb_sameday.py:450`, `run_t4_live.py:666`, `c5_execution/paper_trader.py:521,813`; `pregame_shadow/fees.py` is a separate source (`fee_kmult` uses an INFERRED 0.035 coefficient) imported only by the shadow runner and scoring. About 17 more copies in scripts. No devig helper exists in src. Pillar: EXECUTION (E2). Proposed fix: one `c5_execution/fees.py`, import everywhere, a test that fails on a new inline copy (Hard Rule 13 sweep).
-
-### GG-756 — NFL engine interface is not sport-agnostic and the code does not match INTERFACE.md
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-B74-A L5 (HEAD before W73.2 Part B merged). ADR-0073 point 6 calls NFL the template for all four sports, yet `GameSample` in INTERFACE.md §4 carries `td_h/td_a/fg_h/fg_a` and `12_EXPLORATORY/nfl_engine/engine.py:14-38` hard-codes TD/FG scoring; no `SportEngine` Protocol. `GameInputs`/`build_inputs` exist only in the doc; `engine.py:77` has a different `simulate` signature. The rating layer is the frozen ridge, so D4 is scaffold only. Pillar: DEPTH (D4). Proposed fix: split a sport-neutral `GameSample` core and add a Protocol before the NBA engine copies the shape; say "scaffold" in D4.
-
-### GG-759 — Stale comments that now state the wrong thing
-
-**Status:** OPEN · **Severity:** LOW
-
-B74-A L1. `c5_execution/market_type_registry.py:~945` says SHADOW = no orders, but shadow cells place demo orders when `SHADOW_FLAT_STAKE=on` (ADR-0072). `t4_fill_status.py:362` says BOT_ENV is blank in the VPS `.env`; it is `paper` (`.env:8`). `gg271_bound_t4_rejected_positions.py` near L83 is stale. Pillar: PLUMBING. Proposed fix: correct the three comments.
-
-### GG-760 — Type debt: mypy 162 errors on c4/c5/pregame_shadow, including unsound unions in kalshi_client and paper_trader
-
-**Status:** OPEN · **Severity:** LOW
-
-B74-A Part A, 2026-10-14 (`mypy --ignore-missing-imports`, 3.11). 162 lines: 90 type-arg, 17 arg-type, 15 no-any-return, 14 no-untyped-def, 13 no-untyped-call, 6 assignment, 3 operator, 2 return-value. Worth a look: `kalshi_client.py:954,1024,1045` (`PlayerMarket | GameMarket` appended/returned as one type), `paper_trader.py:129` (`str | None` key), `:672/:676` (`str | int | float | Any | None` passed where `str` is required, on the order path), `demo_fill_policy.py:215`. None triaged as a live bug. Pillar: PLUMBING. Proposed fix: fix the 5 order-path ones first, then add mypy on c4/c5 to CI at the current count as a ratchet.
 
 ### GG-763 — Data observations for PROOF: NFL ties scored y=0.5, thin T4M-PROJ cross-path coverage, legacy null outcomes
 
@@ -997,18 +733,6 @@ B74-A Part A, 2026-10-14 (`mypy --ignore-missing-imports`, 3.11). 162 lines: 90 
 B74-A L2 (106,012 rows across 81 files, 0 integrity violations). (a) NFL moneyline settled files carry y=0.5 (2 rows per file): confirm scoring and calibration treat 0.5 as a tie. (b) T4M-PROJ epoch-12 cross-path outcome check covers 187 of 2,080 rows, so "0 disagreement" is thin. (c) 317 legacy `paper_portfolio_t4` closed rows have outcome None. (d) GG-690/691 baseline unchanged: 3,495 null market_type in the MLB portfolio (plus 158 + 485 + 2,895 legacy) and 16 CANCELLED rows. Pillar: PROOF. Proposed fix: assert each in the ledger-invariants script with a stated expected count.
 
 **W75.5 part (a) done:** the pre-registration is explicit (moneyline tie = y=0.5) and the shadow settlement code matches; now covered by a test through `typed_join`. The paper path's tie refusal (GG-257) is a separate, intentional mechanism. Parts (b)-(d) remain OPEN.
-
-### GG-764 — Read-side holes: assert_ledger_invariants crashes on a corrupt file; validators reset state on decode error
-
-**Status:** OPEN · **Severity:** LOW
-
-B74-A L2. `scripts/assert_ledger_invariants.py:145` `load_json` has no try (one corrupt ledger crashes the scan, which is alarm-only). `validators.py:379` `_load_state` returns `{}` on JSONDecodeError, silently resetting the previous-row-count check. `run_t4_mlb_live.py:1175` fails open on a corrupt T1 portfolio. `demo_fill_policy.py` `append_log` swallows OSError (GG-675 still open; the 897-915 pagination was not re-read). Pillar: PROOF. Proposed fix: catch per file and report CORRUPT; alarm on state reset.
-
-### GG-766 — Golden-SHA test `test_default_output_unchanged` fails off the pinned pandas; suite is not env-proof
-
-**Status:** OPEN · **Severity:** LOW
-
-B74-A Part A, 2026-10-14: `tests/test_generate_mlb_features.py:540` (`TestPostseasonOptIn.test_default_output_unchanged`) failed its byte-level `_GOLDEN_DEFAULT_SHA` assertion (got 2103375a..., expected 7ea0e376...) in the audit venv, which resolved pandas 3.0.6 / numpy 2.4.6 against `pyproject.toml` pins `pandas>=2.2.0,<2.3`, `numpy<2.0`. Likely cause (UNVERIFIED): CSV float/quoting serialization differs off-pin. Not re-run on the pinned set, so it is not shown to be a product defect. Pillar risk: PLUMBING (a golden-hash test that depends on library serialization will false-alarm or, worse, be re-goldened blindly). Fix: re-run under the pinned pandas; if it passes, make the audit venv install honor the pins and note it in the audit runbook; if it fails, re-derive the golden from the pre-change script. Also caveat: every Part A number in HYGIENE_AUDIT_20261015 came from an off-pin env.
 
 ### GG-775 — No free receiver/defender alignment or routes-run denominator (slot vs wide, TE/RB role)
 
@@ -1074,12 +798,6 @@ W79.3 GAP-2. `officials` lists the crew for finished games; nothing says when th
 
 W79.3 GAP-3. `coaches` has no start/end dates; mid-season firings and interims are invisible and the point-in-time contract refuses the table (`season_static`). Pillar: DEPTH. Proposed fix: derive head coach per game from game-level sources if a free one exists, else snapshot from now.
 
-### GG-914 — NBA engine: PAM and structured qualitative factors not piped into the NBA engine
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W79.3 GAP-5 / N13. PAM (DS-01, NBA v4 port) exists but no NBA engine reads it; structured qualitative has no free historical feed. Operator directive 2026-10-14 pipes PAM into NFL and NBA engines first. Pillar: DEPTH (D2 qualitative count 0). Proposed fix: a PAM-to-engine adapter as a separate block; unaffected by this wave.
-
 ### GG-915 — SURFACE BUDGET counted import-blind "behind HEAD" hours (false RED on unrelated merges)
 
 **Status:** IN PROGRESS · **Severity:** MEDIUM
@@ -1091,24 +809,6 @@ W79.1 / W80P.1. `scripts/runtime_registry.py` `probe_local` counted every `src/`
 **Status:** IN PROGRESS · **Severity:** HIGH
 
 W80R.1, 2026-10-16. The budget probe (`runtime_registry.probe_local`) picked the running SHA with `git rev-list -1 --before=<ActiveEnterTimestamp> HEAD`, which selects commits *dated* before the start even when they were pulled after it. On the box at 15:56Z `deploy_truth` (exact SHA from `logs/vps_deploy_decisions.jsonl`) read **ALARM t4-mlb runs dc84fa6c; 2 imported files changed (demo_fill_policy.py, paper_trader.py), 11.0h old**, while the budget read t4-mlb 0.0h behind and GREEN. The W80P.1 capture was installed through the bridge on that false GREEN (Hard Rule 14 breach, unintended). Same defect class as GG-915 (two definitions of one fact); W80P.1's sweep unified "which files" but not "which SHA". Fix (W80R.1 PR): the probe uses `deploy_truth.sha_at` + `unapplied_changes`; `capture_uninstall` bridge task removes the capture until the red clears; regression test. Open item: the real red — t4-mlb running code 11h behind on two files it imports — needs an idle-window restart (standing authorization 2026-10-08) by the window; why GG-432's restart did not fire for those files is not yet diagnosed.
-
-### GG-1000 — PFR advanced passing is not capturable by a plain GET (Cloudflare 403); the source card says CAPTURABLE
-
-**Status:** OPEN · **Severity:** LOW
-
-W83.1 (2026-10-22). `https://www.pro-football-reference.com/years/2026/passing.htm` returns a Cloudflare 403 to an anonymous GET from both the operator's Mac and the box. The Muse source card's CAPTURABLE verdict (commented-out table in raw HTML) holds only for a browser fetch. Not captured; a headless browser on the box is outside W83.1's permissions. Action: Muse re-labels the card browser-only (TO_MUSE entry 2026-10-21 W83.1); close when a free non-browser route is found or the card is re-labelled and the one-off schedule is set.
-
-### GG-1001 — A newly registered cron is RED against the surface budget until its first write, so its own installer refuses to install it
-
-**Status:** OPEN · **Severity:** LOW
-
-W83.1 (2026-10-22). `source_capture_install.py` refused: the registry entry for the not-yet-installed cron reported `STALE ... no write found` (its log did not exist), and the installer gates on budget GREEN. Worked around legitimately by running the job once (`--log`) before the install. Same shape as the W82.1 passyds refusal. Fix: a first-run bootstrap step in the install protocol, or a registry `not_installed_yet` state that is not counted STALE. Pattern sweep: `thin_capture_install.py` and `passyds_install.py` have the same gate.
-
-### GG-1260 — NBA game-level Kalshi price history is not stored: the W88.3 pull of 1,228 games was kept only as aggregates, so no NBA factor's share priced can be measured
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W89.3, 2026-10-27. The unpriced-share screen (`12_EXPLORATORY/unpriced_screen/results_W89.md`) covered NFL only. NBA has no stored per-game close, and the pace/availability/lineup terms are not stored point-in-time either. Rebuild with `12_EXPLORATORY/market_history/fetch_game_hourly.py` (public GETs, free) and save the per-game table. Next undone part of W89.3.
 
 ### GG-1261 — NFL venue (N13) and weather (N14) have no out-of-sample per-game points term, so their share priced cannot be screened
 
@@ -1270,54 +970,6 @@ When a new governance process failure is discovered:
 
 </details>
 
-### GG-257 — `settle_position()`'s boolean win/loss model cannot express Kalshi's $0.50/$0.50 split payout for an NFL moneyline exact tie
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** paper_trader.py settle_position still computes boolean yes_won (l.912, 1009, 1101); no split-payout path. **Next:** Add a split-payout settlement path.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-257 |
-| Category | Settlement-primitive expressiveness gap — narrow and sport-agnostic in principle (would apply identically to a hypothetical MLB extra-innings-suspended tie), found while building the T-527 game-market settlement adapter. |
-| What was found | `paper_trader.py::settle_position()` (line ~915/954) computes `yes_won = actual_stat >= threshold` — a strict boolean win/loss payout. Kalshi's KXNFLGAME contract terms (`NFLGAME.pdf`, "Tie" provision — see below) state that a tied NFL game settles the moneyline market as a $0.50/$0.50 split payout on each side, not a single winner. A boolean `>=` model has no way to express a split payout: under `>=`, an exact tie (point margin == 0) would settle moneyline YES, which is wrong per Kalshi's actual rule. This is a genuine, narrow expressiveness gap in the settlement primitive itself, not something T-527 needed to fix to deliver its scope (a derivation module + NFL result fetcher + resolver script, all of which stop short of calling `settle_position()` on an ambiguous case). |
-| When it should have been caught | At the point `settle_position()`'s boolean model was first extended toward any categorical/game-winner market type (ADR-0058's T1 game-market cell definitions) rather than remaining scoped to stat-threshold markets (NBA points, MLB hits), where a tie is not a possible outcome and this gap cannot surface. |
-| Phases it survived | ADR-0058's nine T1 game-market cell definitions (`measurement_stake.py`) have existed unexercised the entire time (see GG-255) — this gap was latent and never triggered because nothing has ever called `settle_position()` for a moneyline-shaped market until this build's tests. |
-| Why it survived | `settle_position()` has worked correctly for every market type actually settled to date (NBA points props, MLB hit props) — both are stat-threshold shaped with no tie/push concept, so the boolean assumption was never falsified until a categorical moneyline settlement path was built and traced against a real tied game (DAL 40 - GB 40, 2025 season) during T-527. |
-| Impact | LOW — the gap is fully contained and does not silently mis-settle anything: `c5_execution/game_market_settlement.py::check_settlement_ambiguity()` (lines 206-215) detects the exact-tie case (`actual_stat == 0` for NFL_MONEYLINE) and raises `SettlementAmbiguityError` rather than allowing the resolver script to call `settle_position()` on it — see `scripts/apply_resolved_nfl_game_markets.py`'s REFUSED path, tested in `tests/test_apply_resolved_nfl_game_markets.py::test_main_moneyline_tie_refused_even_under_apply`. Impact would rise to HIGH only if a future caller invoked `settle_position()` directly on a tied moneyline position without going through this ambiguity check. |
-| Discovery | 2026-09-07, T-527 (this session), NFL game-market settlement build — confirmed via direct read of `paper_trader.py::settle_position()` (line ~915/954) and Kalshi's official `NFLGAME.pdf` contract-terms PDF, "Tie" provision (split $0.50/$0.50 payout on a tied game). Register-and-stop per Hard Rule 11 — T-527's scope explicitly excludes modifying `settle_position()` itself absent a genuine defect requiring a STOP-and-report; this is registered rather than fixed in-session for that reason. |
-| Resolution | Not started. Would require extending `settle_position()` (or adding a sibling primitive) to accept a non-boolean, split-payout outcome — a change to the ledger-mutation code under the GG-034 file-lock invariant, requiring its own scoped review rather than an incidental fix inside T-527. Until then, the correct behavior is exactly what T-527 built: detect and refuse (`check_settlement_ambiguity()`), never guess a side. An NFL regular-season tie is rare but real (~1/season), so this is a live, if infrequent, real-money-shaped gap once a live NFL portfolio exists (T-527 explicitly does not settle any real position; wiring to live data is task 21.1). |
-| Status | OPEN. |
-
-</details>
-
----
-
-### GG-261 — T-528's capture-fidelity "zero coverage gaps" verdict tested kickoff-instant coverage only, not pregame-window coverage; missed the day-3 (Wed UTC) NFL price-archive gap
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-**Current state (2026-10-08, W59.1):** deploy/cron.conf l.352-385 documents the NFL archiver and a Thu 0-3Z window added 2026-09-05 after a schedule audit; that audit checked kickoff instants only. No pregame-window coverage re-audit found. **Next:** Re-audit pregame-window coverage of the NFL archive against actual archive timestamps.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-261 |
-| Category | Audit-methodology gap — the underlying kickoff timestamp used was correct; the check's *definition of coverage* was too narrow for what the task actually needed. |
-| What was found | T-533 (this session) was tasked with verifying the day-of-week field of every NFL price-archive cron line in `deploy/cron.conf` against a 6-hour-pregame + 1-hour-post-kickoff capture requirement (kickoff-6h through kickoff+1h). The task brief itself assumed the opener's kickoff was 2026-09-10T00:20:00Z and that T-528's capture-fidelity audit (`04_EXECUTION/NFL_WEEK1_CAPTURE_FIDELITY_2026-09-08.md`) had computed its GO verdict from a *wrong* 03:20:00Z timestamp. Direct verification against a live source (re-queried `GET /trade-api/v2/markets?tickers=KXNFLGAME-26SEP09NESEA-NE`, the same `occurrence_datetime` field/method T-521 and T-528 both used) returned **2026-09-10T03:20:00Z**, confirming T-528's timestamp was correct all along and the task brief's own 00:20Z assumption was the error (most likely a 3-hour operator transcription slip: 20:20 Pacific written as 17:20 Pacific — 20:20 Pacific = 03:20 UTC Thursday exactly, and 20:20 minus 17:20 is exactly the 3-hour discrepancy the task flagged). So the real finding is not a wrong-clock audit: T-528's Deliverable 4 verdict ("32/32 events fall inside a scheduled window, zero coverage gaps found") is accurate on the narrower question it actually tested — does the kickoff instant fall inside some firing window — but that is not the same question as "is there full pregame price history before kickoff," which is what this task's 6-hour-pregame framing, and T-528's own stated task deadline framing ("before kickoff... the actual opener"), care about. Testing only the kickoff instant left a real, confirmed gap invisible: no day-3 (Wednesday UTC) cron line existed at all (`grep -n "KXNFL" deploy/cron.conf` before this session's edit showed day-of-week fields exactly 0,1,2,4,5 — no 3), so the Wed 21:20Z-23:59Z portion of the opener's pregame window (kickoff-6h through kickoff, i.e. 2026-09-09T21:20Z through 2026-09-10T03:20Z) was entirely uncaptured. |
-| Why it matters | This is exactly the un-backfillable-data failure mode both GG-245/T-521 and T-528 itself were built to prevent — once a day passes, its price history cannot be reconstructed. T-528 returned GO on 2026-09-08, one day before the affected window, and the gap would have run through the actual opener with nobody the wiser, because the audit's own "zero coverage gaps" language reads as if it answers the pregame-history question when it only answers the kickoff-instant question. A GO verdict whose scope is narrower than its own stated framing implies is a governance-audit-quality gap, not just a missed cron line. |
-| Discovery | 2026-09-09, T-533 (this session), Deliverable 1 — direct `grep -n "KXNFL" deploy/cron.conf` audit plus a fresh live Kalshi API query, cross-checked against both `deploy/cron.conf`'s own comment block (lines 374-377, already stated 03:20Z) and T-528's audit doc (which also independently derived and stated 03:20Z at its own Deliverable 4). All three sources agree; only the task brief's own framing and this session's own earlier (pre-compaction) WebSearch-based conclusion disagreed, and both were wrong. |
-| Resolution | This session (T-533) added a 6th NFL price-archive cron line, `5,25,45 17-23 * * 3` (Wed 17:00-23:59Z, comfortably spanning the required 21:20-23:59Z window with several bonus pregame hours), matching the four existing KXNFL series, `--out exp_output/PRICE_ARCHIVE`, and log target, with `--depth-sample-per-family 1` applied directly (consistent with this session's separate GG-259 depth-capture change). See `deploy/cron.conf`'s GG-261 addendum comment (immediately above the NFL cron lines) for the full evidentiary note. The Thu 04:00-04:20Z tail (kickoff+40m to +1h, also uncovered by the existing `0-3 * * 4` window) is assessed but deliberately NOT changed under this gap — recommend extending that window to `0-4` in a future session. |
-| Cross-references | [[GG-260]] (same-session, different drift condition — stale `ACTIVE_QUEUE.md`, not conflated with this). [[GG-259]] (NFL depth-sampling gap, closed same session — see its own entry for the `--depth-sample-per-family 1` verification). T-528's audit doc and GG-245/T-521 are cited as sources, not re-opened — their timestamp and series-coverage findings were correct; only the pregame-window scope of "coverage" was the gap. |
-| Status | OPEN — the day-3 line lands with this session's Deliverable 1 commit; OPEN reflects that the audit-methodology gap (narrow "coverage" definition) itself is not structurally fixed — a future capture-fidelity audit could repeat the same narrow framing on a different sport/window without a definitional correction to what "coverage" must mean for a pregame-history capture task. |
-
-</details>
-
 ### GG-275 — `lib_chain_archive.py` silently discards the prior "Last reviewed" line on every single-entry chain collapse (regression in the GG-176 fix)
 
 **Status:** OPEN · **Severity:** MEDIUM
@@ -1340,30 +992,6 @@ When a new governance process failure is discovered:
 | Resolution | Not fixed in this session — out of scope per Hard Rule 11 (register and stop; this session's deliverable is merge-conflict resolution, not tooling repair). This session's own merge-conflict resolution works around the defect manually: T-543's displaced line is being hand-appended (not via the generator) into `PLAN_ARCHIVE.md`/`TODO_NEXT_ARCHIVE.md`/`MEMORY_BANK_ARCHIVE.md` as part of resolving this merge, specifically to avoid repeating this exact loss on the very entry that exposed it. The underlying code defect in `lib_chain_archive.py` remains unfixed and will recur on every future single-entry collapse until a follow-up task changes `archive_chain()` to archive on `n_entries >= 1` (not `> 1`) while leaving the "no archive-file write needed" console messaging judgment to that fix, not this entry. |
 | Cross-references | GG-176 (RESOLVED, Severity LOW — the original staleness bug whose fix introduced this regression); ADR-0044 (Governance-Entry Splitting — the "nothing is deleted" / "lossless and verifiable" invariant this defect violates); T-538, T-541, T-543 (PLAN.md/TODO_NEXT.md/MEMORY_BANK.md "Last reviewed" entries confirmed missing from their respective archive files). |
 | Status | OPEN — registered 2026-09-11 (T-544 merge-conflict resolution session). Needs a follow-up T-NNN to fix `lib_chain_archive.py`'s `n_entries > 1` condition and to backfill the confirmed-missing T-538/T-541/T-543 lines (and any others found) into all three archive files from git history, verified complete against each nav file's full commit log. |
-
-</details>
-
----
-
-### GG-279 — A code fix landing (and even fully migrating on-disk state) in a long-running service's source is not activated in that service's own running memory until it is restarted; neither session-start nor session-close-out protocol checks process-level activation vs. mere code-landing
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-**Current state (2026-10-08, W59.1):** grep of .claude/commands/session-end.md finds no restart or ActiveEnterTimestamp activation check; protocol gap persists. **Next:** Add a process-activation check (service ActiveEnterTimestamp later than deploy commit time) to session-end.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-279 |
-| Category | Process/protocol gap — deploy-completeness blind spot, discovered while root-causing GG-271's stale "RESOLVED" disposition. |
-| What was found | GG-271's 2026-09-11 fix (`MAX_REJECTED_POSITIONS=2000` ring buffer in `PaperTrader._save()`) was committed, tested, and its live migration script was run successfully against the on-disk VPS file — all real, all correct. But `t4-mlb` is a long-running Python systemd service that does not hot-reload: it kept executing the pre-fix `PaperTrader` class already loaded into its process memory. The GG-271 close-out explicitly recorded "No service was restarted" as a *positive* fact (proof the migration needed no risky action), without recognizing that the same fact meant the running process's own subsequent `_save()` calls, from stale in-memory bytecode, would not enforce the newly-added cap at all. Consequence: `rejected_positions` silently regrew from the migrated 2,000 back to 7,654 entries (15.58MB) over the following ~77h — a full recurrence of the exact defect GG-271 believed it had closed, on the exact same file, discovered only by a later strategic-window pass (2026-09-15T00:24Z) noticing the live count didn't match the "RESOLVED" narrative. |
-| Why it matters | This is not specific to GG-271 — it is a structural gap in how "deployed" is verified across this project generally. Any future fix to code inside `t4-mlb`, `pmbot-web-dashboard.service`, or any other long-running process can land cleanly in git, pass all tests, even correctly migrate on-disk state, and still not be active in the running process — and nothing in the mandatory session-start protocol (Step 4's operational health check) or session-close-out currently distinguishes "code merged + on-disk state migrated" from "the live process is actually running this code." A close-out that reports RESOLVED on the former basis alone can be wrong about the latter for an arbitrarily long time, exactly as GG-271 was for ~77 hours here. |
-| Discovery | 2026-09-15T00:24Z, a strategic-window queue-management pass (`04_EXECUTION/ACTIVE_QUEUE.md` rewrite, commit `fff04d0`) noticed the live `rejected_positions` count (7,654) contradicted GG-271's RESOLVED narrative and flagged it into the session queue as this session's (T-548's) task. |
-| Resolution | Not fixed in this session — this session's scope (per its own claim/briefing) was to diagnose and correct GG-271's disposition, not to build new tooling; a structural fix (e.g., a Step 4 sub-check comparing each long-running service's `ActiveEnterTimestamp` against the git-commit-timestamp of its most recently merged source change, flagging any commit newer than the process's last start as "landed but not yet activated") is registered here and left for a future session to design and build. This session's own corrective action was narrowly scoped: verified (without itself restarting anything, since `t4-mlb` had already been incidentally restarted by T-542's own unrelated PR #129 close-out deploy at 2026-09-15T00:12:01Z) that the now-running process genuinely carries and enforces the GG-271 fix — via process-identity confirmation (`/proc/<PID>/cwd`+`cmdline` matching the checked-out source tree), a module re-import using the live process's own venv+cwd resolving to `MAX_REJECTED_POSITIONS=2000`, and a hold-through-a-write-cycle proof (5,680 real rejection events between 2026-09-15T00:12:42Z and 2026-09-15T04:00:08Z with `rejected_positions` held at exactly 2000 throughout) — plus took and verified a fresh backup (`paper_portfolio_mlb_t4.gg279_verify.20260915T045755Z.json.bak`). See GG-271's corrective Note for the full narrative of the incident this gap generalizes from. |
-| Cross-references | GG-271 (the specific incident this gap generalizes from — its RESOLVED status was corrected in-place with a Note pointing here). GG-163 (a related but distinct process-liveness blind spot — T4's cycle-log going stale while `systemctl is-active` reported healthy; that gap is about a process silently *stopping useful work* while still running, this one is about a process silently *running stale code* while still doing useful work — different failure shapes, same root theme of `systemctl is-active`/"code merged" being insufficient proxies for "is this fix actually live"). |
-| Status | OPEN — registered 2026-09-15 (T-548). Needs a follow-up T-NNN to design and build a structural Step 4 (or close-out) check comparing each long-running service's process start time against its source's most recent relevant commit, so a landed-but-not-activated fix is caught automatically rather than by chance during an unrelated queue-review pass. |
 
 </details>
 
@@ -1395,32 +1023,6 @@ When a new governance process failure is discovered:
 **Pickup (2026-09-17, T-556):** Floor A's branch (`origin/session/20260915T235119Z-why-no-bet-can-be-placed`, tip `73cd8eb`) merged to `origin/main` this session — `git merge-base --is-ancestor 73cd8eb origin/main` confirmed (exit 0) post-merge, and `min_bet_usd=1.0` re-confirmed via direct grep of both T1 game-market run scripts on `main` (`run_t1_nfl_game_market.py:430`, `run_t1_mlb_game_market.py:395`). A fresh live re-run against the real EXP-027 model on the VPS (see GG-274's matching Pickup addendum, same date) reproduced zero `min_bet_floor` rejections and opened 42 positions for the first time — independent confirmation, on a third data point (T-551's in-session run, then this session's post-merge run), that Floor A's fix holds on `main` as deployed, not just on the fix's own branch. Floor B's disposition (APR-0034, awaiting operator decision) is unchanged by this session — not touched, not decided.
 
 </details>
-
-### GG-289 — Auto-mode classifier's Self-Modification block on `.claude/commands/session-end.md` + `scripts/close_session_claim.sh` + `scripts/sweep_stray_branches.sh` is a structural, repeatable barrier — confirmed twice independently — and is the likely actual root cause of T-554's silent closure-row push failure, not mere git divergence
-
-**Status:** OPEN · **Severity:** LOW
-
-**W89.6 2026-10-26 (operator-approved disposition):** Operator disposition: apply the three self-modifying edits (`.claude/commands/session-end.md`, `scripts/close_session_claim.sh`, `scripts/sweep_stray_branches.sh`) by hand, once; no permission rule widened. Stays OPEN until the operator applies them. Severity UNSPECIFIED -> LOW.
-
-**Current state (2026-10-08, W59.1):** Commits 580e9c9 and 1e097e0 (session-end.md / close_session_claim.sh / sweep_stray_branches.sh) ARE ancestors of worktree HEAD, and later edits landed (4874db4, 2365cc7 GG-451), so the files are changeable in git; the classifier denial is a permission-layer behavior that git history cannot disprove, and GG-288's root-cause question is not shown fixed. **Next:** Operator to decide how classifier-flagged self-modifying scripts get approved (allowlist or operator-run cherry-pick); re-test one cherry-pick under current permissions.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-289 |
-| Category | Tooling/process — a hard permission-layer boundary, not a code defect, but one that invalidates a prior diagnostic hypothesis (GG-288) and blocks that gap's own remediation path as specified. |
-| What was found | `git cherry-pick 44b7fb5 580e9c9` (T-557, this session) was denied outright by the Claude Code auto-mode classifier, `Reason: [Self-Modification]`, before touching any file. This is the second independent occurrence against the identical commit pair: T-555's own branch recorded an earlier denial (`Self-Modification` + `Untrusted Code Integration`) for the same cherry-pick, logged in that branch's DECISION_LOG close-out addendum, predating this session. Both commits touch `.claude/commands/session-end.md` (a Claude Code command-configuration file) and introduce/modify `scripts/close_session_claim.sh` / `scripts/sweep_stray_branches.sh` (scripts that govern Claude Code's own session-close automation) — content squarely inside what "Self-Modification" plausibly targets, independent of which git verb (cherry-pick, and very plausibly push or merge too) is used to move it. |
-| Why this matters for GG-288 | GG-288's entering hypothesis for why T-554's closure-row push failed was git-mechanical: local `main` far behind `origin/main`, rebase-retry loop failing/timing out against a large divergence. Direct inspection this session of `close_session_claim.sh` as it exists on local `main` (`git show main:scripts/close_session_claim.sh`) shows the script's actual push call is a plain `git push --quiet origin HEAD:main` with a 5-attempt fetch+rebase retry loop on rejection — mechanically reasonable and does not obviously explain a full silent failure on its own. The closure-row commit it produced (`1431cdd`, parent `580e9c9`) sits directly on top of the two flagged commits in local `main`'s history; pushing that HEAD to `origin/main` necessarily carries `44b7fb5`/`580e9c9`'s content along with it. Given this session's confirmed, repeatable classifier denial on moving that exact content via `cherry-pick`, the better-evidenced hypothesis is that the T-554 session's push attempts were also denied by the same classifier (a permission-layer block, not a git-level rejection) — which the script's retry loop has no way to detect or distinguish from an ordinary transient rejection, so it would retry 5 times against a wall and exhaust its attempts, or the denial may have prevented the `Bash` push call from executing at all. This has NOT been confirmed by directly reproducing a push of that content (doing so risks the identical block for no new information, and was judged not worth attempting given two independent cherry-pick denials already establish the pattern for this exact content). |
-| Impact | Any script-level "harden the retry loop" fix to `close_session_claim.sh` (e.g., detached-ref push, pre-rebase before first attempt — the mechanics the operator task brief suggested) will not resolve the actual failure if the root cause is a content-based permission denial rather than a git-mechanical one: the fixed script would still carry the same flagged content and would plausibly still be denied. The deeper fix is either (a) operator adds a Bash permission rule authorizing this class of action, as the classifier's own denial message suggests, or (b) the flagged files are never allowed to accumulate on shared `main` outside of an operator-authorized push in the first place (a process constraint, not a script fix) — GG-101's worktree-isolation default already points this direction but does not by itself solve authorization. |
-| Discovery | 2026-09-18, T-557 (this session), while investigating GG-288/Deliverable 3. |
-| Resolution | Not resolved — requires an operator decision on how to authorize landing self-modifying session-tooling changes (Bash permission rule, manual operator-side apply, or an explicitly scoped one-time authorization). No fix has been attempted against `scripts/close_session_claim.sh` itself, since editing it is in the same flagged file class and would risk a third identical denial without operator direction first. |
-| Cross-references | GG-288 (the entry this corrects/supersedes the working hypothesis for), GG-101 (worktree isolation), T-555's branch DECISION_LOG close-out addendum (first occurrence of this exact denial, predating this session). |
-
-</details>
-
----
 
 ### GG-298 — `rejected_positions` field name implies risk-engine declines but actually holds post-approval exchange-side order-submission failures, making it unusable as a holdout/decline cohort under its documented name
 
@@ -1563,45 +1165,6 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 </details>
 
-### GG-331 — PRICE_ARCHIVE exists only in the shared main tree (gitignored); isolated worktrees cannot reproduce archive-based results without an absolute path
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** .gitignore l.111 ignores exp_output/PRICE_ARCHIVE/; archive therefore exists only in the shared main tree (verified this session). **Next:** Support a PRICE_ARCHIVE_DIR env var in archive-reading scripts and document it.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-331 |
-| Category | Reproducibility (EXP-031/032/033 inputs) |
-| What was found | `exp_output/PRICE_ARCHIVE/` (1.1G) is gitignored and present only under the main checkout. A worktree has none, so `market_efficiency_survey.py` needs `--archive <absolute main-tree path>`. |
-| Why it matters | Results are reproducible only on the one machine and only while the shared tree is intact; the archive is the sole copy of snapshot data that candles may not replace. |
-| Disposition | Register only. This block reads it read-only by absolute path. |
-
-</details>
-
-### GG-332 — Kalshi fee schedule PDF unreachable (HTTP 429) from every source tried; ADR-0016 divergence cannot be confirmed from the primary document
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-**Current state (2026-10-08, W59.1):** Re-probed this session: kalshi.com/regulatory/fee-schedule returns HTTP 429 and the S3 PDF URL returns 404. **Next:** Operator downloads the PDF by hand and commits it, or confirm via support.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-332 |
-| Category | Premise verification (D1c) |
-| What was found | `https://kalshi.com/docs/kalshi-fee-schedule.pdf` returned 429 via WebFetch and curl (with and without a browser UA, plus a web.archive.org copy) on 2026-10-02. Published API docs (openapi.yaml, 2026-10-02) state series carry `fee_type` (quadratic, quadratic_with_maker_fees, quadratic_with_combo_maker_fees, flat) and `fee_multiplier`, and that `quadratic` is described by the PDF's General Trading Fees Table. KXMLBTEAMTOTAL reports `quadratic`, multiplier 0.5. Fee Rounding doc (2026-10-02): trade fee is rounded UP to $0.000001; rounding fee and rebate align balances to $0.0001 (direct) or $0.01 (non-direct). |
-| Why it matters | ADR-0016 uses 0.07*P*(1-P) with no multiplier and no rounding. A 0.5 series multiplier would halve it for MLB series. The formula itself is unconfirmed. |
-| Disposition | Do not assert the venue formula until the PDF text is read. Carry both fee models with the series multiplier as a stated sensitivity. |
-| Update 2026-10-02 (W47.1, from EXP-035 D2(e)) | Series API (retrieved 2026-10-02): KXMLBHIT and KXMLBTEAMTOTAL `fee_type=quadratic`, `fee_multiplier=0.5`; KXMLBGAME `quadratic_with_maker_fees`, 0.5. Fee-rounding doc defers the model; get-series-fee-changes lists fee types with no formula; `getting_started/fee_schedule` is 404. Coefficient still NOT established. Re-score of published E at k=0.07 vs inferred 0.035 left both published NO verdicts unchanged (fee only subtracts). Policy (c) E not re-scored (maker/fill fee treatment unestablished). The divergence is carried here, not as a separate gap. |
-
-</details>
-
 ### GG-333 — EXP-035 Part 1 correctness gate FAILED (G2, G3, G4, G5, G7): hourly candles do not reproduce the archive's B/H; candle numbers VOID
 
 **Status:** OPEN · **Severity:** HIGH
@@ -1656,84 +1219,6 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 | What was found | EXP-034's quote file is gitignored; D1B_SAMPLE_MANIFEST.md carries only its sha256. Related to but distinct from GG-331, which is PRICE_ARCHIVE specifically. Source: EXP034_NONSPORTS_CONTROL_RESULTS_2026-10-02.md item 3. |
 | Why it matters | A reviewer cannot re-run a comparison from a clone; the hash proves a file existed, not what it contained. |
 | Disposition | Decide per experiment which raw stores are committed (small) vs hashed and archived elsewhere. Not decided here. |
-
-</details>
-
-### GG-342 — Remote branch hygiene: a stale pre-rebase branch, 33 unmerged remote branches, ~8 of them content-landed under other SHAs and unlandable by ancestry
-
-**Status:** OPEN · **Severity:** LOW
-
-**W89.6 2026-10-26 (operator-approved disposition):** Operator approved a diff-confirmed prune. `04_EXECUTION/GG342_branch_prune_list.md` lists 36 unmerged remote branches by patch-id check (`git cherry`): 16 content-landed (delete candidates), 20 carry unlanded commits (keep). Nothing deleted; awaiting the operator OK on list A.
-
-**Current state (2026-10-08, W59.1):** Counts changed: git branch -r shows 84 remote branches, 47 not merged into origin/main (this session); earlier entry said 33. **Next:** Triage the 47 unmerged branches; delete content-landed ones after confirming by diff.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-342 |
-| Category | Repository hygiene |
-| What was found | Remote branch session/...-kalshi-nonsports-control holds a stale pre-rebase line (0f5de4e); EXP-034 work was pushed to the -w46 branch instead of force-pushing (EXP034_NONSPORTS_CONTROL_RESULTS_2026-10-02.md item 5). 33 unmerged remote branches, ~8 landed under other SHAs and so read unlanded forever (WAVE45_land_the_record_results.md item 11). |
-| Why it matters | Merge-confirmation by ancestry (claim_session.sh) reports content-landed work as unlanded, so closure state is unreliable for those branches. |
-| Disposition | Needs a content-equivalence landed check and an operator-approved prune. No branch deleted here. |
-
-</details>
-
-### GG-353 — Claim rows with open-ended or TBD ID ranges give no collision protection and block later claims
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-**Current state (2026-10-08, W59.1):** SESSION_CLAIMS.md contains 66 lines mentioning TBD (grep -ci, this session). **Next:** Make claim_session.sh reject TBD/open-ended ranges.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-353 |
-| Category | Concurrent-session safety |
-| What was found | WAVE45_land_the_record_results.md item 9. Observed at this session: T-605's unclosed claim 'GG-334+' made claim_session.sh refuse a GG-334 claim, and concurrent T-607/T-608 claims landed while this block claimed, forcing a re-claim at T-615/GG-340. Related: GG-322, GG-162. |
-| Why it matters | TBD ranges do not reserve anything, and open-ended ranges reserve everything. |
-| Disposition | Require explicit closed ranges at claim time; not changed here. |
-
-</details>
-
-### GG-355 — Nothing checks that a closing session produced Q1-Q7 evidence
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-**Current state (2026-10-08, W59.1):** grep for Q1/Q7 in scripts/close_session_claim.sh and .claude/commands/session-end.md returns nothing; no closing-session evidence check exists. **Next:** Have close_session_claim.sh require a Q1-Q7 evidence file.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-355 |
-| Category | Protocol enforcement |
-| What was found | 46.2 closed without running or showing Q1-Q7; its own summary lists this. Source: W45_462_sync_and_diagnose_results.md item 10. |
-| Why it matters | Session-start protocol exists because model assertions of 'clean' are not evidence (GG-001); closure is not gated on it. |
-| Disposition | Register only. |
-
-</details>
-
-### GG-356 — Transient GitHub push failure ('unable to write file ...pack') with no retry guidance
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** claim_session.sh and close_session_claim.sh retry on rebase/push rejection only; no handling of 'unable to write file ... pack' errors. **Next:** Add a generic push retry with backoff and a gc hint.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-356 |
-| Category | Tooling |
-| What was found | Single transient occurrence. Source: WAVE45_land_the_record_results.md item 7. Not shown to be recurring. |
-| Why it matters | Low unless it recurs; a push that fails mid-close-out risks an unpushed handoff. |
-| Disposition | Observation only; registered because the item was listed, not because a defect is established. |
 
 </details>
 
@@ -1849,25 +1334,6 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 </details>
 
-### GG-410 — NFL/MLB shadow T1, T2 and T3 use identical features
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** NFL: pregame_shadow/nfl_forecaster.py:120 builds one row via builder.row(home,away,as_of,rest) with no band-specific inputs, so T1/T2/T3 differ only by as_of. MLB: mlb_forecaster.py docstring says confirmed starter differs T1 vs T3, so the entry's claim is only partly true for MLB. **Next:** Correct entry scope to NFL (and MLB where starter unconfirmed); treat bands as one evidence stream in scoring.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-410 |
-| Category | Model design |
-| What was found | Frozen model v1 uses the same feature vector at every band; bands differ only by window, so T1/T2/T3 rows are not independent evidence. |
-| Source | SESSION_HANDOFF_20261002_2357 (47.2) |
-| Disposition | Registered by 49.3 (registration only, no investigation). |
-
-</details>
-
 ### GG-415 — players_2026.json is stale
 
 **Status:** WATCH ITEM · **Severity:** LOW
@@ -1904,44 +1370,6 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 | Category | Interpretation risk |
 | What was found | Reading Gate 2 PASS 7/7 or G7 as broad price-equivalence overreaches; archive_market_prices.py docstring now bounds it but no check enforces the bound. |
 | Source | 47.1 DECISION_LOG 'Q6 concerns' (3) |
-| Disposition | Registered by 49.3 (registration only, no investigation). |
-
-</details>
-
-### GG-418 — VPS HEAD and branch SHAs recorded in handoffs drift between sessions
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** 2026-10-08: .claude/hooks/session_guard.sh checks local HEAD vs origin/main and the checkpoint SHA only; nothing re-verifies VPS HEAD or fly-branch SHAs quoted in a handoff. VPS HEAD now 417c9424. **Next:** Add a /session-start step that diffs handoff-quoted VPS/branch SHAs against `ssh ... git rev-parse HEAD` and warns on mismatch.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-418 |
-| Category | Process |
-| What was found | 48.1 found VPS HEAD f7959d6 where the 47.2 handoff said 1e097e0, and fly-branch tip be65872 where it said 574b85e. Handoff SHAs are not re-verified at session start. |
-| Source | SESSION_HANDOFF_20261003_0020 (48.1) |
-| Disposition | Registered by 49.3 (registration only, no investigation). |
-
-</details>
-
-### GG-421 — vps_job --rate-cap is recorded and cross-checked, not enforced by the runner
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-**Current state (2026-10-08, W59.1):** Verified from code: scripts/vps_job* check_command cross-checks only against the command's own --rate; --rate-cap is recorded but not enforced. **Next:** Enforce --rate-cap in check_command.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-421 |
-| Category | Safeguard |
-| What was found | A detached read-only VPS job can exceed its stated rate cap; the runner only cross-checks the cap against the command's own --rate. |
-| Source | SESSION_HANDOFF_20261003_W48_2 |
 | Disposition | Registered by 49.3 (registration only, no investigation). |
 
 </details>
@@ -2055,48 +1483,11 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 </details>
 
-### GG-570 — NBA shadow pregame cron lines are pinned credential-free (EXP-038), so SHADOW_FLAT_STAKE cannot reach NBA shadow cells without an operator decision
-
-**Status:** OPEN · **Severity:** LOW
-
-**W89.6 2026-10-26 (operator-approved disposition):** Read-back 2026-10-26 on the box: NBA pregame shadow files exist (15 cells, 416-7904 rows each) but `grep -c shadow_order` is 0 in every one, so the 10-21 read-back this entry waited on has NOT shown NBA shadow_order rows. Premise (W68.2 demo staking on the NBA lines) is not borne out by the rows. Stays OPEN; needs a separate look at why make_on_row does not stage NBA orders.
-
-**W73.1 2026-10-15T00:20Z:** premise stale. Since W68.2 (#228) the NBA game and player-points T1-T3 cron lines already load `deploy/demo_fill.env` with `BOT_ENV=paper` and stake demo-only through `make_on_row` (box crontab read over ssh); the guard test was changed to a demo-only guard. A second runner would double-place the same rows, so none was built (see DECISION_LOG W73.1). Stays OPEN until the 10-21 read-back shows NBA shadow_order rows.
-
-**Current state (2026-10-11, W67.2):** W67.2 wired `deploy/demo_fill.env` into the NFL and MLB shadow pregame cron lines only. The NBA lines (`run_nba_pregame_shadow.py --bands T1/T2/T3`) were left unchanged because `tests/test_nba_shadow_safety.py::test_cron_block_markers_and_scripts_only_nba` asserts they carry no `.env` and no kelly (the EXP-038 NBA shadow is deliberately credential-free). Loading demo_fill.env there would give those jobs order-placing credentials. NBA is also DARK/FROZEN per the standing directive, regular season starts ~2026-10-21. Operator decision needed: keep NBA shadow credential-free (no flat stakes on NBA shadow cells) or amend that guard by ADR/test change.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-570 |
-| Category | Coverage - shadow-cell stakes (E1/E2/E3 breadth) absent for NBA by design guard |
-| Evidence | Full-suite run on the first W67.2 attempt: 1 failed (test_nba_shadow_safety), caused by adding `.env` export to NBA lines; reverted. |
-| Disposition | Registered; NBA lines unchanged; operator decision. |
-| Source | W67.2 Part B step 4 |
-| Resolution | Not resolved. |
-| Cross-references | GG-564, ADR-0072, EXP-038 |
-
-</details>
-
-### GG-588 — KXNBATEAMTOTAL has never listed and the archive cannot date last season's KXNBAPTS listing, so 3 NBA_TEAM_TOTAL cells (and possibly the 10-20 player-points cells) may stay at zero rows
-
-**Status:** OPEN · **Severity:** LOW
-
-W69.2 Part A (2026-10-12): the Kalshi series list shows KXNBAGAME/SPREAD/TOTAL, but KXNBATEAMTOTAL has never listed in any archive. This season's preseason KXNBAPTS markets existed only 10-05 to 10-09 and are closed; the price archive holds no last-season KXNBAPTS data, so it cannot say when they listed. Runners handle an empty board without error, and NBA_TEAM_TOTAL cells only flip on a valid row (nba_cell_autoflip), so nothing is claimed that the data does not support. Action: read the 10-20/10-21 ledgers; if TEAM_TOTAL is still empty after ~2 weeks, mark those cells with a measured-date ruling via ADR rather than leave them NOT_IMPLEMENTED indefinitely.
-
 ### GG-620 — GG-610's "34% injury coverage" was a URL rename (2025-12-22), not missing data
 
 **Status:** OPEN · **Severity:** MEDIUM
 
 W70.2 (T-850), 2026-10-13. The NBA injury-report PDFs were renamed on 2025-12-22 (`..._{HH}_{MM}{AM|PM}.pdf`, 15-min grid); the old name 403s after that date. PR #241 fixes the live fetch (`url_for`) only. The EXP-040 study's coverage figure and code are untouched, so the injury-increment test is still run on 34% coverage. Next: re-fetch Jan-Apr 2026 with the new names and re-run the single pre-specified contrast over `minutes_box` (W69.3 "Next mechanism"). Preseason has no published reports (403), so preseason rows carry `inj_missing=1`.
-
-### GG-621 — VPS lacked 2025-26 NBA player box scores; EXP-039/EXP-040 would have logged nothing
-
-**Status:** OPEN · **Severity:** LOW
-
-W70.2 (T-850), 2026-10-13. `data/raw/nba/players_2026.json` was missing on the VPS; backfilled by hand (1231 box scores, `logs/nba_player_points_backfill_2026_w70.log`). The daily cron (`nba_player_box_backfill.py --seasons 2027`) never refreshes 2026, and the 2027 store is empty until games are played, so early-season rows depend on that static file. Not yet in deploy or any checklist; if the VPS is rebuilt the arm goes silent again.
 
 ### GG-624 — NFL shadow fills' settle-minus-price (+0.39) rests on ~4 correlated games; must not be cited as E2
 
@@ -2106,36 +1497,11 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: NFL shado
 
 W70.1 (T-853) audit: 0 of 231 fills after kickoff, so no timing artifact. But all fills are YES-side taker crosses on ladder rungs of totals/spreads that resolve together; first-fill-per-position +0.394 on 58 settled positions across 4 settled games (BUFLAR pending). Report E2 for NFL only with game-clustered CIs.
 
-### GG-670 — No log rotation or disk alarm on the VPS (logs 1.9G, exp_output 2.6G, journal 1.1G; disk 51%)
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W71.H1 L4. audit_mlb_t4.jsonl 700MB, edge_decisions 259MB, cycle_log 228MB, 8518 files in logs/; no app logrotate entry. Fix: logrotate copytruncate for *_cron.log, monthly archive for audit jsonl, 80% disk alarm; never rotate ledgers without epoch-aware tooling. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
-
-### GG-674 — Sport defaults and registry dependence: venue layer defaults to NBA, C7 drift baselines NBA/MLB only, NBA registry cells flip from a mutable data file at import
-
-**Status:** OPEN · **Severity:** MEDIUM
-See also GG-761 (merged here, W150.2)
-
-W71.H1 L5. venue_adapter.py:105,173,375,510 and venue_router.py:132 `sport='NBA'` default, Polymarket tag hardcoded 'nba'; monitor.py:17-18,80-83 default NBA Brier/ECE baselines for NFL/NHL; market_type_registry.py ~957-980 reads exp_output/PREGAME_SHADOW/nba_promotions.jsonl at import (non-hermetic; B1 undercounts until flip on 2026-10-20); c3_forecasting/nhl_pregame.py:43 imports pregame_shadow.contract (layering inverted). Fix: required sport, baselines keyed (sport, band), explicit dated promotion, move contract to c3. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
-
 ### GG-675 — demo_fill_policy swallows audit-row write errors and never retries a failed cancel
 
 **Status:** OPEN · **Severity:** MEDIUM
 
 W71.H1 L1. demo_fill_policy.py append_log `except OSError: pass` drops E1/E3 evidence rows silently; CANCEL_DONE_EVENTS includes cancel_failed so a failed cancel is not retried and the order may rest (GG-623 covers the 404 cause, not this design). kalshi_client.py:897-915 pagination returns a partial board as ok=True on a mid-page failure. Fix: stderr log plus counter alarm; bounded cancel retry; return ok=False on partial. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
-
-### GG-676 — deploy/cron.conf mirror drifts from the live crontab (run_mlb_pregame 22:45 live vs 18:45 mirror); crontab is installed by hand
-
-**Status:** OPEN · **Severity:** LOW
-
-W71.H1 L6. 69/70 lines match. Nothing applies the mirror, so drift is silent. Fix: cron-diff in governance_scan; correct the mirror. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
-
-### GG-677 — Hygiene/CI findings: /hygiene command stale, ruff F-class and swallow sites, unpinned deps, root-run services, legacy NBA run_t4_live cron outside restart policy
-
-**Status:** OPEN · **Severity:** LOW
-
-W71.H1 A+L4. /hygiene expects FeatureStore.FEATURE_VERSION (absent), baseline 329 tests, 5 bands (22 defined), models/prod_model.joblib (gitignored). requirements-base.txt unpinned (`nba_api>=1.5.0`) so pip-audit cannot run on it. Services run as root (t4-mlb no hardening); ufw inactive. Dead t4-mlb.timer. Legacy run_t4_live.py cron (BOT_C4_ACTIVE=true) outside the restart policy; verify GG-630 freeze. Swallow sites: scripts/nhl_shadow_eval.py:166, distance_to_optimum.py:47 (verdict/measure scripts), run_mlb_dashboard.py:199 (only bare except). Full list in report. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
 
 ### GG-680 — Remaining non-atomic state/cache writers in src/ and scripts/ (W72.2 follow-up audit)
 
@@ -2187,23 +1553,11 @@ W76.1, 2026-10-16. `T4-MLB kill switch armed` prints `t4_mlb_kill_switch.flag` a
 
 W77.3 sweep (2026-10-16, heuristic grep of json.load(s) inside try/except that continues/passes, 19 hits). Fixed in W77.3: `scripts/nba_cell_autoflip.py` (reads cell ledgers; torn row shrank the n deciding a flip). Already safe: `build_t4_resolved_ledger.py` (returns reason), `t4_fill_status.py` (logs warning). Remaining silent skips, none read a live ledger: `capture_settlements.py:108`, `kalshi_settlement_crosscheck.py:17`, `gg157_fill_haircut_analysis.py:54`, `t507_gg157_haircut_rerun.py:40` (price/depth archives; torn line = quietly smaller sample in a one-off analysis), `run_t4_budget_sim.py:92,197,279` (falls back to DEFAULT_BANKROLL on any error), plus dashboard/aggregator readers (`cron_log_aggregator.py`, `live_terminal.py`, `run_mlb_dashboard.py`, `project_ops.py`) not classified. Heuristic, not exhaustive. Pillar: PROOF. Fix: shared `read_jsonl_reporting()` helper that counts and prints torn lines; adopt per site.
 
-### GG-970 — Foundation-doc staleness review (GG-074 monthly cadence) lapsed; doc registry + alarm now exist, most LIVING docs still unverified
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W80.4, 2026-10-20. GG-074's monthly grounding-doc review ran once (2026-07-23) and lapsed. Five months of drift followed: the kill-switch runbook described `python -m bot.kill_switch`, which does not exist. W80.4 classified 77 files in `00_ADMIN/DOC_REGISTRY.toml`, rewrote RUNBOOK_kill-switch, ACCESS_CONTROL_MATRIX and VENDOR_RISK against code and box, archived two superseded docs, and wired `scripts/doc_registry.py check` (alarm-only) into the governance scan. **Remaining:** LIVING docs with blank `last_verified` (01_SPEC, 08_MODEL_RISK_GOVERNANCE, the bannered 06/10 docs) are registered, not verified. The gap agent owns the cadence. Close when every LIVING doc has a `last_verified` or is converted to a pointer.
-
 ### GG-971 — Security posture gaps recorded in ACCESS_CONTROL_MATRIX, unregistered until now
 
 **Status:** OPEN · **Severity:** MEDIUM
 
 W80.4, 2026-10-20. Services run as root on the box; a single shared root SSH key (`VPS_SSH_KEY`) serves deploy, the box bridge and sync workflows; no vault (OQ-009). Recorded in `09_SECURITY_PRIVACY_COMPLIANCE/ACCESS_CONTROL_MATRIX.md` § known gaps. Not fixed in W80.4 (docs-only block). No real capital is at risk (Hard Rule 2).
-
-### GG-985 — KXNBAPTS price history cannot be joined to absence announcement times (lineup cross part 5)
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W81.2, 2026-10-20. Of 100 candle-bearing KXNBAPTS markets (all 2025-26), 12 have a rule-defined single rotation-player absence; the 2-hourly injury-report snapshots observe the absent player in 2, and both reports precede market creation (markets open 1-20h before tip, mostly before the day's first 11:30 ET slot). No market has a before/after-news price, so the lineup-cross pricing share cannot be computed; the time was not approximated. Part 5 withheld, entry 2 stays interpreted. Fix: a prospective capture of KXNBAPTS prices around each report from the 2026-27 season (plumbing, not started). Evidence: `12_EXPLORATORY/20261020_nba_lineup_cross/results.md`, `price_join_markets.csv`.
 
 ### GG-990 — Installer gate treats any red reason that is not its own as a blocker, and the daily healthcheck line holds the budget RED for up to 24h after a transient fault
 
@@ -2222,12 +1576,6 @@ Pattern sweep to do (Hard Rule 13): `scripts/thin_capture_install.py` gates outr
 
 W83.3 GAP-1 (NHL-2). The event store has the starter only post-game (box_players). A pre-game confirmed starter is not in a free structured feed with timestamps; W52.D verdict was "cannot tell" (GG-401). Without it the goalie factor cannot be used point-in-time at the pre-game horizon. Pillar: DEPTH (D1/D5 NHL). Proposed fix: capture lines/probable-starter pages on a schedule from the free NHL endpoints and timestamp them (forward only; no history).
 
-### GG-1012 — NHL engine: officials, head coaches and scratches are free but not in the store
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W83.3 GAP-3 (NHL-9, NHL-10). `GET /v1/gamecenter/<id>/right-rail` exposes gameInfo.referees, linesmen, headCoach and scratches (verified on 2015-16 and 2024-25 games). Not fetched in W83.3: it needs a fourth fetch kind (~14.7k files, ~25 min). Pillar: DEPTH. Proposed fix: add the `rail` fetch kind to nhl_event_store, compile to a table, extend the point-in-time contract (T-1061).
-
 ### GG-1013 — NHL engine: no free injury or availability history
 
 **Status:** ACCEPTED UNCERTAINTY · **Severity:** MEDIUM
@@ -2236,12 +1584,6 @@ W83.3 GAP-3 (NHL-9, NHL-10). `GET /v1/gamecenter/<id>/right-rail` exposes gameIn
 
 W83.3 GAP-4 (NHL-11). Scratches are post-game only and there is no free structured injury history. Pillar: DEPTH. Proposed fix: forward-only daily snapshots of the public injury pages once a refresh job is registered; history cannot be backfilled for free.
 
-### GG-1014 — NHL engine: PAM-derived and structured qualitative factors not piped into the engine
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W83.3 GAP-5 (NHL-12). No free structured historical qualitative feed; PAM (DS-01) is not yet read by any NHL engine. Pillar: DEPTH (D2 qualitative count 0). Proposed fix: a PAM-to-engine adapter, separate block; NFL and NBA first per operator directive 2026-10-14.
-
 ### GG-1031 — NBA play-type frequencies have no definition or event-store labels, so Muse's play-type class is gradeable by ordering against proxies only
 
 **Status:** ACCEPTED UNCERTAINTY · **Severity:** LOW
@@ -2249,12 +1591,6 @@ W83.3 GAP-5 (NHL-12). No free structured historical qualitative feed; PAM (DS-01
 **Reason:** Registered data limit, free sources only (operator 11-17: "a factor only a paid source has is a registered gap"); stays in the live log as the data-gap inventory. Reopen if a free source appears. Window triage 03_DECISIONS/GG_WINDOW_TRIAGE_2026-11-18.md (SW-9, operator-directed).
 
 W83.2. pbp carries no play-type labels and NBA.com publishes no definitions; the grade (PARTIAL, 4 of 7 classes hold at Spearman >= 0.5 against fixed proxies) cannot test the frequencies themselves. Needs a labelled source or a derivation rule; free only.
-
-### GG-1032 — Python 3.9 on the operator's Mac cannot collect tests/test_seat_interface.py and scripts/render_seat.py (tomllib); /usr/local/bin/python3.11 works
-
-**Status:** OPEN · **Severity:** LOW
-
-W83.2. A stale NBA_SEAT.md render passed locally and failed in CI because the local default python lacks tomllib. Worked around with python3.11; the fix is a pinned local interpreter or a pre-push render check.
 
 ### GG-1060 — NBA PAM mass tier: archetypes and modifiers with no free signal at all stay UNSCORED
 
@@ -2285,12 +1621,6 @@ W84.2 Part A. PRF-14's volatility clause has no defined metric, and PRF-1's 40%-
 **Status:** OPEN · **Severity:** LOW
 
 W84.2 Muse grade. Of 21,249 graded GP records, play-type 2026 exact rate is 15.4% (Muse lower by 1–5, mean −2.29), tracking 2024 65.4%, 2025 92.6%; only play-type 2025 (99.1%) and tracking 2026 (99.3%) reach the 99% VERIFIED bar. Cause for 2026 play-type is likely snapshot timing, not proven. Muse values are used for season-end assignment only and kept out of the point-in-time table. Proposed fix: Muse refreshes or dates its snapshots (TO_MUSE.md entry).
-
-### GG-1064 — NBA player-points shadow rows cannot settle the PRF-1 cross: no outcome field and no 2026-27 games in the store
-
-**Status:** OPEN · **Severity:** LOW
-
-W84.2 Part B cross not run (n = 0): PREGAME_SHADOW NBA_PLAYER_POINTS rows (since ~2026-10-18) carry p_yes and the market mid but no actual points, and the store holds no 2026-27 games. Also `12_EXPLORATORY/CHARTER.md` rule 2 (no exploratory reads of PREGAME_SHADOW) conflicts with the block text that names them. Proposed fix: refresh the event store with 2026-27 games, then run the cross as a pre-registered read once a few hundred player-games settle; resolve the charter conflict explicitly.
 
 ### GG-1090 — No Kalshi candle history for NFL spread, total or team-total markets, nor for the 2026 season: the market-anchored test could only measure the anchor-timing gap on moneyline 2025
 
@@ -2352,12 +1682,6 @@ W88.1 Part B. The 500 figure was justified by book depth, which GG-155 showed is
 
 W88.2 Part 0. Four scheduled `MLB Games Cache Sync` failures (2026-10-25 05:17Z to 2026-10-26 18:52Z) were visible only in the Actions tab. The runner's own refusal ("refusing to log on stale data") goes to a log nobody reads. Silent-arm detection works but is the last line, after >12h of lost shadow rows. Candidate: have the silent-arm block print the cache stamp age and the last sync run status beside any arm that reads the games cache. Registered, not fixed in this block (Rule 11).
 
-### GG-1232 — Kalshi list payload has no usable quote time: market.updated_time is static, so shadow rows could not be checked for stale quotes
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W88.2 Part B. Three reads of `GET /markets?series_ticker=KXMLBGAME` 20s apart (2026-10-27 01:31Z) returned an unchanged `updated_time` (2026-10-20T03:41:00Z, the open time) on a live market whose bid/ask differed from `previous_yes_bid/ask`. W87.3's stale-quote check on NHL_GAME_TOTAL_T1 was NOT MEASURABLE for this reason. Fix shipped (PR for W88.2 Part B): rows now carry `quote_ts_utc` / `quote_age_s` / `quote_ts_source` from the list response's HTTP `Date` header (exchange clock; age includes skew + latency). **Limit, stated plainly:** this is when the book was read, not when the quote last changed; time-since-last-change still needs the orderbook or trades endpoint (last trade `created_time`, one extra request per market) and is not built. Stays OPEN until a box row is read back carrying the fields.
-
 ### GG-1241 — The exposure gate has no read-back that every book feeds: MLB_T4 absent from the state file and the settled-feed cache file does not exist
 
 **Status:** PARTIALLY RESOLVED · **Severity:** MEDIUM
@@ -2382,18 +1706,6 @@ W89.2, 2026-10-27. The archive covers MLB game-market families, KXMLBHIT and NFL
 
 W89.2, 2026-10-27. KXNFLGAME holds 415 of 862 tickers; EXP-035 candle numbers are VOID. Part B of W89.2 used ~20-min archive snapshots, which cannot see sub-snapshot overreaction.
 
-### GG-1252 — NFL tickers carry the date only, so a D0 first snapshot may be in-play
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W89.2, 2026-10-27. KXNFLTOTAL D0 5-10c NO passed BH and the net filter but is excluded as possibly contaminated by in-play prices. Fix: join NFL kickoff times (free schedule feed) and re-tier by hours to kickoff.
-
-### GG-1254 — The W89.2 survivors have no out-of-sample window
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W89.2, 2026-10-27. 11 cells survive BH + split-half sign + net-of-fee lower bound > 0, all in-sample over 2026-08-01 to 2026-10-26. No hold-out exists; pre-registration must fix price band, tier, side and a forward window before any further row is read.
-
 ### GG-1280 — KXNBAPTS mid-quote anchor can sit days before tip
 
 **Status:** OPEN · **Severity:** LOW
@@ -2412,12 +1724,6 @@ W89.5, 2026-10-27. dnp_rows=0 across 2,409 joined strikes; either Kalshi lists o
 
 W89.5, 2026-10-27. 14 players with KXNBAPTS strikes (e.g. Cameron Boozer, Kyrie Irving, Tyrese Haliburton) have no 2025-26 season-end PAM record, about 6.8% of usable strikes. Needs a 2026-27 season-to-date PAM refresh (free data) before roles cover the whole board.
 
-### GG-1283 — Two preseason KXNBAPTS events not joined
-
-**Status:** OPEN · **Severity:** LOW
-
-W89.5, 2026-10-27. KXNBAPTS-26OCT08PHIBKN and KXNBAPTS-26OCT05NYKPHI are preseason-dated and were excluded by the 2026-10-20 window; not investigated. GG-1064 (the sealed-store conflict) is superseded for this cross: W89.5 joined from public Kalshi and ESPN data and read no shadow file.
-
 ### GG-1284 — Other Kalshi candlestick callers not audited for the window-400 limit
 
 **Status:** OPEN · **Severity:** LOW
@@ -2429,29 +1735,6 @@ W89.5, 2026-10-27. A wide start_ts..end_ts at period_interval=1 returns HTTP 400
 
 W90.1, 2026-10-27. tests/test_exploratory_isolation.py polices builtin open() and a WRITE_ATTRS set, not `path.open("w"|"a")`. w89_7_backfill.py (schedule, events, markets, candles) and market_history/fetch_game_hourly.py write under exp_output/ that way and pass. CHARTER rule 3 says every write goes through safe_out(). Either the scan gains `.open` with a write mode (then these two move their cache inside 12_EXPLORATORY or into src/), or the charter gets a dated addendum naming an untracked-cache exemption. Not fixed in W90.1 (Hard Rule 11).
 
-### GG-1331 — News timing is not a measured routing condition
-
-**Status:** OPEN · **Severity:** LOW
-
-W90.2, 2026-10-27. No measurement of price reaction to news timing exists, so the router ignores it. A news-timestamp feed plus a pre-registered reaction study would be needed.
-
-### GG-1332 — No measured momentum transition table exists
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W90.2, 2026-10-27. MOMENTUM trees get zero traffic. W89.2 Part B found 0 survivors; Wave 90.3 owns the momentum measurement.
-
-### GG-1333 — FADE not replayed against shadow ledgers
-
-**Status:** OPEN · **Severity:** LOW
-
-W90.2, 2026-10-27. Ledgers are on the box and unsettled locally; FADE is gated to 0 by W88.3 skill regardless. Replay once any (sport, family) shows a positive CI lower bound.
-
-### GG-1300 — No archive of observed news-report timestamps; the W90.3 news/no-news split is a calendar proxy
-**Status:** OPEN · **Severity:** MEDIUM
-
-W90.3, 2026-10-27, T-1310. Strategy J's "news-driven vs unexplained" split needs the time a lineup, injury report, inactives list or practice report was actually published. None is archived (the NBA injury-report relay branch is recent-only; MLB lineup and NFL report times were never captured). 12_EXPLORATORY/momentum_j/core.py `news_intervals` substitutes scheduled windows (MLB start-4h..start-1.5h, NFL Wed-Fri 17:00-18:30 ET + inactives, NBA/NHL game-day windows), so 98% of MLB signals read as "quiet" and the one BH-positive cell (MLB news-window settle-fade, n=53/41 games) rests on the proxy. Needs a free source of real publish times captured going forward (MLB lineup posts from the stats API, NFL/NBA/NHL official reports) before any news-conditioned cell is pre-registered.
-
 ### GG-1302 — NBA and NHL pre-game history is one hourly-candle season-start window (n<=119 signals), too thin to carry a router decision
 **Status:** ACCEPTED UNCERTAINTY · **Severity:** LOW
 
@@ -2459,45 +1742,11 @@ W90.3, 2026-10-27, T-1310. Strategy J's "news-driven vs unexplained" split needs
 
 W90.3, 2026-10-27, T-1310. The follow/fade grid for NBA (91 signals) and NHL (117) comes from the 89.7 hourly game-market candles only; no spread, total or prop candles exist and the cadence (1 h) is coarser than the MLB/NFL archive (20 min). Their cells are mostly untestable (<30 games) and the NBA settle-follow cell that clears BH is a single marginal split. Re-run W90.3 when the shadow arms have logged a season of two-sided pre-game quotes.
 
-### GG-1292 — The ride hold-out scan is underpowered: 52-121 games per family, 1 of 1,850 discovery cells testable
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-**Update 2026-10-28 (W91.1):** the same limit recurred in the backward test (GG-1341); see also GG-1340.
-
-W90.1, 2026-10-27. The candle sample (4 strikes/event, 3-minute fetch budget per family) gives ~67 games per spread/total/team-total family; after the median split a cell cannot reach calib.MIN_EVENTS = 30. Result is "cannot detect", not "no edge" (results_W90_1.md). Fix: longer fetch per family (newest first, one sport at a time) and/or coarser buckets pre-registered before the next scan.
-
-### GG-1293 — W90.1 Part A undone items
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-**Update 2026-10-28 (W91.1):** item (2), the GG-1253 HHMM-as-ET check, is done and GG-1253 is RESOLVED; the other items remain.
-
-W90.1, 2026-10-27. Not done: (1) re-test of 89.2's three named MLB candidates after its window and on 2025 history (MLB PRICE_ARCHIVE is box-only); (2) GG-1253 MLB HHMM-as-ET check against the schedule; (3) prop-family candles; (4) one residual unmatched NFL event (LACDET, no_team_pair); (5) GG-1254 still open. Ride.py (Part B) not started.
-
-### GG-1341 — Kalshi public market-data rate limit (~4 req/s global, 429s) makes every-strike candle fetch infeasible in one block
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W91.1, 2026-10-28, T-1341. 8 parallel fetch processes shared ~4 req/s with frequent 429s; one family's every-strike window is tens of thousands of markets. The overlap sample was wall-clock-capped (~100-400 calls per family), so no cell reached 30 games; coverage is partial. Fix: a resumable low-rate background collector over several days, newest first, one sport at a time (also serves GG-1292).
-
 ### GG-1342 — Ride cells have no scored look until MLB resumes: forward looks start 2027-04
 
 **Status:** WATCH ITEM · **Severity:** LOW
 
 W91.1, 2026-10-28, T-1342. All 11 cells stay IN_SAMPLE (backward UNTESTED). MLB accrues nothing between the World Series and ~2027-03-25. Earliest full-effect looks: cell 6 ~2026-12-21 (NFL); 3 2027-04-11; 10 04-15; 5 04-28; 2 04-29; 4 05-06; 1 05-18; 9 06-07; 8 06-11; 7 06-17; 11 06-25. PASS needs the half-effect judged n (EXP-042 section 3). Reopens if a look date is reached or the operator changes the ride rule.
-
-### GG-1420 — NBA availability cannot be tested against a price: no 2026-27 event data and no pre-tip price history
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W93.1, 2026-10-28, T-1420. Known-at-tip availability is interpreted (B5/B6) but cannot be taken to applied. The event store ends at 2025-26, relay injury reports cover about 8 days, pre-game price capture (92.1) starts 2026-10-28 05:03Z, and public settled KXNBAGAME listings carry no pre-tip price (candlesticks are rate-limited, GG-1341). Fix for the flex lane, no new running component: refresh the 2026-27 PBP/lineup/player-box event data weekly and let the existing price capture and injury relay (GG-985, GG-1030) accrue; rerun `12_EXPLORATORY/nba_availability/run_w93_1.py` with the price join once about 100 games have both.
-
-### GG-1390 — NBA referee crew assignment has no timestamp in the archive and no verified free live-capture route, so the officials factor is a game-day-known upper bound, not a pre-game fact
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W93.2, 2026-10-28, T-1390. `raw/officials/` carries each past game's crew (2016-2026, free) but its manifest marks it post_game: assignment time is not recorded (the league posts crews about 9am on game day). Per-official rates in `nba_officials.py` use only earlier games (point-in-time), but a game's own crew is taken from the archive. Live route unverified: `official.nba.com/referee-assignments/` returned HTTP 403 to a plain curl; a follow-up probe of the same page and the free NBA/ESPN scoreboard JSON with a browser user-agent was refused by the permission classifier (reason: bot-check circumvention) and was not retried. Cheapest free route to verify (hand-back): a plain read of the NBA CDN scoreboard / ESPN scoreboard `officials` field on a game day after ~9am ET, logging the observed-at time per game; if absent, a daily capture of the official.nba.com page by an approved route. No paid source. Reopens on: the route confirmed and a capture timestamped per game.
 
 ### GG-1394 — W93.3 no NBA candles (89.7) to score the engine against
 
@@ -2517,18 +1766,6 @@ W93.3, 2026-10-28, T-1393. NBA archive has 3 snapshots (10-28 05:08-05:48Z), 33 
 
 W95.3, 2026-10-30, T-1480. `vps_deploy.sh` DOCS_ONLY_ROOTS omits `12_EXPLORATORY/`, so result-only commits there run the approval-path gate and serialize later deploys under flock (burst 10-29 00:26–01:43Z: 13–25 min lag; gate max 23 min). Not fixed (outside block scope). Alarm bound of 45 min sits above this.
 
-### GG-1470 — The frozen ride evidence (EXP-042 x11, EXP-043 x2) is not yet shown to reproduce on the full archive
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W95.2, 2026-10-30, T-1470. 94.Q's partial-archive re-run did not reproduce 89.2 KXMLBHIT cells 1-2 (n=0), KXMLBSPREAD 179 vs 186, F5TOTAL 84 vs 85, KXMLBF5 42 vs 44, or 91.2 HELD_OUT 202/324 vs 117. The box archive does hold 199,937 KXMLBHIT two-sided pre-start rows, so the n=0 is a local-coverage artifact. The full re-run is blocked on a settlement cache that is 2,334/5,907 events short (box SSH resets at ~780 s). Harness merged (PRs #377, #380). Close when `results_W95_2.md` classifies all 13 cells.
-
-### GG-1471 — `nfl_board_v2` JSONs from the GG-1460 defect are not regenerated; 93.4's result is unverified
-
-**Status:** OPEN · **Severity:** LOW
-
-W95.2, 2026-10-30, T-1471. Paths fixed (PR #381). Inputs live only on the box and the scripts write into the repo tree, so regeneration needs a deliberate, new allowlisted task that prints the JSON. Until then 93.4's held-out and Kalshi-comparison numbers are of unconfirmed provenance.
-
 ### GG-1472 — `frozen_settle_fetch*` box tasks write a derived cache file, so they are not strictly read-only
 
 **Status:** OPEN · **Severity:** LOW
@@ -2547,12 +1784,6 @@ W96.2, 2026-10-30, T-1521. `regen_nfl_board.py` failed on the box: `exp_output/N
 
 W96.2, 2026-10-30, T-1522. The first window run (exit 255) lost all output; the box process kept running with its stdout gone. The runner has no box-side output file to read back. The stderr heartbeat (#386) prevents idle drops for `repro.py` only.
 
-### GG-1580 — Picks sheet cannot say why: ledger rows hold `feature_row_sha256`, not the features
-
-**Status:** OPEN · **Severity:** LOW
-
-W97.3, 2026-11-03, T-1580. The picks sheet prints "no reasons available" for every pick because shadow ledger rows store a hash of the feature row, not the factors behind the probability. Fix: a separate, permissioned change to the runner rows (log the top factors), not made here (NOT: any model or live runner).
-
 ### GG-1720 — `proof_calendar_read` box task drops its ssh session (exit 255) on the long `--emit` run and sits at the 60 KB cap
 **Status:** OPEN · **Severity:** MEDIUM
 
@@ -2568,11 +1799,6 @@ W102.1, 2026-11-05. Each ~500 MB runner pays full load even when no event is in 
 
 W102.1, 2026-11-05. v3's wait-then-silent-exit lost games with no log line. Same pattern may exist in other cron lines in `deploy/cron.conf`; audit and add a timeout log line.
 
-### GG-1896 — Shadow rows cannot carry size_for: the pregame_shadow safety test forbids c4_risk_engine imports (W113.1)
-**Status:** OPEN · **Severity:** LOW
-
-W113.1, 2026-11-12. The brief asked for the size decision on every routed shadow row. `tests/test_pregame_shadow_safety.py::test_no_import_path_to_order_position_sizing_modules` forbids pregame_shadow from reaching c4_risk_engine (arm_sizing, risk); wiring `row_sizing` into `shadow_route.router_fields` failed it, the change was reverted, the test was not weakened. Layer-6 evidence now comes from the arm order log (order / would-order / skip events after the sizing point). Needs a decision: compute the row-level decision outside pregame_shadow (the writer), or amend the safety test by ADR.
-
 ### GG-1897 — Same-game cap has no joint draws: only same market and side merge until 113.3 (W113.1)
 **Status:** OPEN · **Severity:** MEDIUM
 
@@ -2583,52 +1809,10 @@ W113.1, 2026-11-12. `row_sizing.leg_draws` builds draws from identity (same tick
 
 W113.4, 2026-11-12. Recompute against the Muse archive (pinned cc7bf85) matched on shooting by distance, but MISMATCHED on NBA team turnovers per game (archive higher; likely team turnovers counted), home/road labeling for neutral-site games, and NHL penaltiesFor (neither committed nor drawn matches). Those items stay REPORTED, not VERIFIED. See 12_EXPLORATORY/archive_intake/GRADES.md.
 
-### GG-1933 — NFL layer 3 is 0 on the box: NflProviders snapshots are not on disk there (W114.2)
-**Status:** OPEN · **Severity:** MEDIUM
-
-W114.2, 2026-11-13. `d6_read` on the box (results/20261113T0044Z_d6_read.md) shows `sports_with_filter_data = ["nba"]`. `nfl_engine.providers.default_nfl_providers()` returns None when its snapshots (schedule, team-games, percentiles, matchup book) are missing, so every NFL row records `filters_unavailable` and the 13 NFL layer-3 cells never count. Locally they do. Needs the snapshot files named and a box job or deploy path that puts them there (surface add, Hard Rule 14). Operator approval is needed only for an install.
-
-### GG-1940 — NHL rows reach the arm path without a router block (W115.3 / W116.3)
-**Status:** OPEN · **Severity:** MEDIUM
-
-W116.3, 2026-11-17. Box trace, game 26NOV16VANUTA: NHL_PUCK_LINE T2/T3 rows carry no `router` (router 0 of rows), so the W115.3 `shadow_route.hook_for` NHL hook has not reached them. Re-running one row gives `filters_unavailable:nhl_game_not_in_store` and NO_BET `leaf_not_in_map`. Next: find which NHL writer emits these rows and attach the hook there.
-
-### GG-1951 — Layer 3 credits a cell from the split file, not from rows that fired a kept split (W116.3)
-**Status:** OPEN · **Severity:** MEDIUM
-
-W116.3, 2026-11-17. `coverage.d6_layers` layer 3 = the sport has filter data AND its series has a kept split in filter_splits.json. The box trace shows `L3_rows_with_kept_split = 0` in every cell traced, including the NBA cells counted wired. Run locally, the same NBA supply against the shipped splits fires 6 kept splits on KXNBATOTAL (their arms conflict, so the arm stands) and 1 on KXNBASPREAD (RIDE). Either the box rows lose `split_kept` (check the trace's field read and the router's paths that return before the split lookup) or the rule over-credits. Do not tighten the rule until the cause is known; a row-evidence rule may drop D6.
-
-W116.3 2026-11-18: PR #507 adds the window-wide `split_kept` count per cell to d6_trace_read. Trace tables: `04_EXECUTION/W116_3_D6_TRACE_TABLES.md`.
-
-### GG-1936 — No free NBA / NHL closing-line history to give router v2 a long-history prior (W116.1)
-**Status:** OPEN · **Severity:** MEDIUM
-
-W116.1, 2026-11-17. Router v2 (`decision_trees/evidence/`) takes a long-history prior per bin from nflverse for NFL only (`12_EXPLORATORY/evidence_design/prior_nflverse.json`, TRANSFER_SD 0.03). There is no free ($0) NBA or NHL source of historical closing lines with results, so NBA / NHL leaves start from the pooled root. That is why their power calendar runs later (`power_calendar.json`). Next: search free sources (archived odds dumps, Kalshi's own history, GG-1937). A paid-only source stays a registered gap (DOCTRINE §2). **Update 2026-11-18:** backlog B-099 (operator 11-17 16:07 PT) names free NHL 2025-26 consensus lines as the NHL prior. Once it lands, an NHL prior in `prior_nflverse.json` form can enter v2 under a new pre-registration. NBA stays open.
-
-### GG-1937 — Kalshi's own market history is not usable as a prior until its candles are parsed (W116.1)
-**Status:** OPEN · **Severity:** MEDIUM
-
-W116.1, 2026-11-17. A raw Kalshi history pull exists only in the operator's local checkout (`exp_output/KALSHI_HISTORY/raw/raw_2026-10-*.jsonl`, 792 MB, untracked; whether the box has a copy is not verified), and nothing parses it into (price bin, move bin, outcome) rows. Parsed, it would be a same-venue prior for every sport, with the venue's own fees, and better than nflverse's sportsbook lines. Next: a candle parser that fits the box's memory budget, then a prior per (sport, family, bin) in the same JSON form as `prior_nflverse.json`, read through a new pre-registration (v2's is frozen).
-
-### GG-1938 — Settled shadow rows carry no filter column, so router v2 cannot fit the filter level (W116.1)
-**Status:** OPEN · **Severity:** MEDIUM
-
-W116.1, 2026-11-17. The doctrine tree is market state > filters > arm (DOCTRINE §1). The settled W110.5 rows have no layer-2 filter value, so v2's pooled tree stops at the move level (sport > family > band > bin > move). Filters as splits (D6 layer 2) cannot be scored per leaf until settled rows record the filter value at decision time. Depends on W116.3's `row_decision` on every routed row (GG-1951..GG-1953). Once rows carry it, add a filter depth to the tree under a new pre-registration.
-
-### GG-1943 — rest_inside is cancelled at 60 s on the arm path but the model's rest_inside evidence is the never-cancelled ADR-0072 control (W116.2)
-**Status:** OPEN · **Severity:** MEDIUM
-
-W116.2, 2026-11-17. `arm_orders.act` schedules the 60 s cancel for every placement option. Arm orders have n = 0 at rest_inside, so `placement.model.option_table` marks it unsupported and the frozen table cannot choose it; ON is safe today. Before any table names rest_inside, either log arm orders at rest_inside (switch on, demo) or estimate it only from rows with the same cancel rule. Never pool the control's no-cancel fills into the arm estimate.
-
 ### GG-1958 — Live Terminal "Mac copy" row cannot see the Mac's LAST_RUN.json when the dashboard runs on the box (W121.4)
 **Status:** OPEN · **Severity:** LOW
 
 W121.4, 2026-11-20. `_box_health` reads `$EVIDENCE_DEST/LAST_RUN.json` (default `~/PredictionMarketEvidence`), which exists only on the Mac. The dashboard normally runs on the box, so the row reads "not visible from this host" and the weekly Mac copy has no on-page proof. Fix: ship LAST_RUN.json status to the box (or surface it in the weekly look), or serve a Mac-side dashboard. Window decision. Deadline: before the first Sunday run is relied on (2026-11-22).
-
-### GG-1959 — No box task deploys code: a newly merged box task fails until someone pulls over ssh (W121.1)
-**Status:** OPEN · **Severity:** MEDIUM
-
-W121.1, 2026-11-20. `evidence_weekly_run` was requested after merge and exited 2 (`scripts/run_evidence_weekly.py: No such file`) because the box had not pulled main; the window had to `git pull --ff-only` over ssh, which a cloud window cannot do. Fix: an allowlisted read-mostly `box_pull_main` task (ff-only, refuses a dirty tracked tree) or a documented auto-pull cadence in RUNTIME_REGISTRY. Deadline: before the next wave that adds a box task.
 
 ### GG-2008 — RIDE board demo caps (500 per event, 150 per day) are copies of real-money constants with no derivation of their own
 **Status:** OPEN · **Severity:** LOW
@@ -2636,19 +1820,6 @@ W121.1, 2026-11-20. `evidence_weekly_run` was requested after merge and exited 2
 SW-9, W125.1 Part C, 2026-11-24. `decision_trees/ride_orders.py:40-41` hard-codes `DEMO_BOOK_EVENT_CAP_USD = 500.00` and `DEMO_BOOK_DAY_CAP_USD = 150.00`; the comments say they were `risk._HARD_LIMITS` and notional x `MAX_DAILY_LOSS_PCT` "same value", and `tests/test_ride_orders.py:103` pins them. That is the GG-1935 pattern (a demo cap borrowing a real-money constant). Today it starves nothing: `RIDE_BOARD_ORDERS` is OFF by default and absent from `deploy/`. The arm-order book already has its own derivation (`c4_risk_engine/arm_sizing.py`, BASE 5/50/25 and RAISED 25/2500/1500). Fix when the ride board's orders are proposed on: derive the caps from orders per day at the flat stake, as W116.2 did, and re-pin the test. No number changed in this block.
 
 **Resolution (W127.1, 2026-11-25):** one cause. All 6,340 post-epoch ERROR rows were `KeyError('market_ticker')` on MODEL_FADE leaf rows (`LeafMap.row_for` built the row without the ticker and book that `retro_route.side_net` needs). Fixed by #503 (W116.3, merged 2026-11-17), regression test `tests/test_leaf_map_router.py`. Evidence it stopped: `router_error_read` 20261125T0039Z per_day, ERROR rows 11-12..11-18 = 478, 1,047, 1,134, 1,611, 961, 949, 160; zero on 11-19..11-25 (day totals of all skip rows now printed beside them, W126.1). NHL UNROUTED (5,573 rows) ended when the NHL router was wired (W118).
-
-
-### GG-2010 — NBA / NFL moneyline rows land on leaves the frozen v1 leaf map has never seen (`leaf_not_in_map`), so layer 4 stays empty
-**Status:** OPEN · **Severity:** MEDIUM
-
-SW-9, W127.1, 2026-11-25. `d6_trace_read` 20261125T0039Z: NBA_MONEYLINE T1 10 rows, all `leaf_not_in_map` (live leaves `NBA|NBA_MONEYLINE|T1|2|down / flat / up`). The frozen v1 `leaf_map.json` holds only 3 NBA ML T1 leaves, 10 at T2, 11 at T3 (NFL 3 / 9 / 10); the fit window did not see the rest. `leaf_map_v2.json` has all 20 per band and every one is NO_BET (`leaf_no_arm_earned_v2`), so v2 would change the reason, not the arm. D6 reads v1 for layers 2 and 4, so these six cells (NBA ML T1-T3, NFL ML T1-T3) cannot reach layer 4 until a map that covers their leaves is the one the router and D6 read. Not fixed here: v1 is frozen, and switching the router or D6 to v2 is a pre-registration / default change (PM_LEAF_MAP_VERSION), which is the operator's. Even then the cells stop at layer 4 as stumps (no earned arm), so D6 would not move without an arm order and a measured fill. Question for the window: promote v2 as the router default, or leave moneylines as NO_BET until 2027 power allows an earned arm.
-
-
-### GG-2011 — NBA_PLAYER_POINTS has no leaves in the frozen v1 map; its candidate leaves cannot reach D6 layers 6 and 7
-**Status:** OPEN · **Severity:** LOW
-
-SW-9, W127.1, 2026-11-25. `d6_read` 20261125T0039Z: NBA_PLAYER_POINTS T1-T3 miss layer 2 (market state), with model p present (`nba_player_points_v1`, 102 / 157 / 158 rows). The `nba_props` candidate map (`leaf_maps/nba_props_v2.json`, W121.2) does carry 12 points leaves per band, all thin NO_BET. D6 was not pointed at it: layer 6 reads arm-path rows with a `size_for` for a non-NO_BET arm and layer 7 reads arm orders with measured fills, and a candidate map logs beside v1 and never places an order ("orders follow v1"). Counting layer 2 from the candidate would raise a per-layer number for cells that cannot be wired, and changes the D6 definition. Registered, not routed. Revisit when a points leaf earns an arm in `nba_props` and a decision is made to let that candidate place flat demo orders.
-
 
 
 ### GG-2014 — Box has ~39 MB free memory and 20 OOM kills in 24 h, so five approved installs are blocked by the pre-check (W131.1)
@@ -2679,47 +1850,10 @@ SW-10 / W131.1, 2026-11-26T04:52Z. `box_memory_read` (result `20261126T0452Z_box
 
 **W134.6 install, 2026-12-01T00:44Z.** `mem_sample_install` approved by the operator ("proceed with recommendation", confirmed by name 11-30 16:4x PT). The filed box task ran at 00:40Z, before the box pulled #639 (exit 2, no change); run by hand over ssh at 00:44Z with the same installer once the box was at HEAD 2538cc61: SURFACE BUDGET GREEN, crontab backed up, 1 line appended, readback shows the block, first sample 00:45:03Z `105 MB avail, load 8.20, top run_nba_player_points_shadow.py 194 MB` (already under the 250 MB floor outside a slate peak). Registry entry flipped to live. Read after a full slate with `mem_sample_read`.
 
-### GG-2016 — NBA matchup class has no point-in-time shot-zone data; engine v4 uses box-score proxies and assumes orthogonality to v3 factors
-**Status:** OPEN · **Severity:** LOW
-
-W132.4, 2026-11-28. The only shot-zone table in the repo is a single 2025-26 snapshot (`12_EXPLORATORY/nba_depth_splits/profiles.json`), not as-of for any training season, so engine v4 (`nba_engine/engine_v4.py`) proxies zones by 3PA share and the 3P% / 2P% a team allows, from box scores. True zone mix needs per-season point-in-time zone tables (free sources first; a paid-only source stays a registered gap). Also unverified: v4's matchup shifts are fit on v2-core residuals because the v3 factor parquet is not rebuildable, so they assume orthogonality to the v3 availability factors (a joint refit would check it); the 2020 season is in training without a sensitivity test. Pre-registration: `12_EXPLORATORY/nba_matchup_engine/PREREG.md` section 3. Closes when a point-in-time zone table exists and a joint refit is run.
-
-### GG-2018 — forward_test.py documents Kalshi strike N as "> N"; live NFL tickers mean ">= N" (EXP-045 may be off by one)
-**Status:** OPEN · **Severity:** MEDIUM
-
-W133.4, 2026-11-29. `nfl_engine/forward_test.py` says "a strike suffix N means YES iff value > N, so the threshold is N itself". Live markets checked 2026-11-29 say otherwise: `KXNFLSPREAD-26NOV29NOCIN-CIN11` is "Cincinnati wins by over 10.5", `KXNFLTOTAL-26NOV29LVCLE-39` is "over 38.5", `KXNFLTEAMTOTAL-26NOV29NOCIN-CIN22` is "over 21.5" (`floor_strike` N-0.5, `strike_type` greater), i.e. YES iff value >= N. The new combo pricer (`nfl_engine/combo_price.py`) uses >= N. Not fixed here (scope, Hard Rule 11). To do: check `engine_prob` / `outcome` in forward_test.py against the same markets, and if EXP-045's threshold is N rather than N-0.5 re-score any look already read. Related unverified: the Kalshi tie rule for NFL moneyline legs (flag `ml_tie_rule_unverified`, rows with it are excluded from scored rows in EXP-NFLCOMBO-001).
-
-
-### GG-2019 — NFL PIT archetypes use a hit-or-sack pressure proxy; true pressure, coverage faced, snap share and formation / motion are not available point-in-time for 2026
-**Status:** OPEN · **Severity:** LOW
-
-W133.3, 2026-11-29. `pam/nfl_pit_archetype.py` is pbp-only so fit and 2026 use share one definition. nflverse participation (`was_pressure`, routes, coverage) ends at 2025 and has no 2026 file; FTN (formation / motion) starts 2022 and is partial; snap share is not in pbp. The QB hold-and-absorb archetype therefore rests on (QB hit or sack) per dropback, not true pressure, and the TE inline archetype cannot see blocking snaps. Positions come from the season roster, not a position-as-of feed (small leakage). Registered unbuilt: `true_pressure`, `coverage_faced`, `snap_share`, `formation_motion`. Closes when a free 2026 source exists or the factor is declared paid-only. No pillar number depends on it; H-DEPTH-PAM-6 does not read pressure.
-
-### GG-2020 — Fill-cause read cannot see venue queue position, per-fill latency, or full trade tape; book_at_submit missing on old orders
-**Status:** OPEN · **Severity:** LOW
-
-W133.2, 2026-11-29. `fill_cause_read` infers "market, no flow at our price" from the public trade tape sampled best-effort (unauthenticated GET /markets/trades, 40 unfilled orders per book, top 12 books). Not logged: the venue's queue position at rest (ledger holds only the book depth at submit), per-fill latency beyond the cancel/fill timestamps, and a complete trade tape. `book_at_submit` is absent on pre-W117.1 orders and on all 63 NFL orders (no_book 63/63), so NFL has no offset read. Effect: the cause verdict is descriptive and sampled; it licenses a pre-registered challenger, not a conclusion about queue priority. Closes when the order ledger records queue position and the tape is archived, or the read is declared sufficient by the first H-EXEC-5 look.
-
-### GG-2022 — D6 layer 5 missing on NBA_SPREAD|T1 and NHL_GAME_TOTAL|T1: their leaves are NO_BET or carry no held-out games in the frozen leaf map
-**Status:** OPEN · **Severity:** LOW
-
-W134.3, 2026-11-30. Both cells are exactly one layer short of D6 (layer 5, per-leaf held-out net per arm: a leaf with `test_n_games >= 10` in `decision_trees/leaf_map.json`). Wiring them means re-running retro_route on box data and changing the frozen, pre-registered leaf map the router reads, so it is not done here (Hard Rule 11; pre-registration changes are the operator's). Open question not verified: NHL_GAME_TOTAL leaf `4|na` shows `test_games` 14 in `12_EXPLORATORY/retro_route/results.json` but `test` None in `leaf_map.json`; if `export_leaf_map.py` drops it by mistake, that alone may lift the cell (a code fix, no re-run). Closes when the export is checked and, if needed, a new pre-registered leaf map is committed.
-
-### GG-2023 — D6 layer 7 missing on five NFL cells (GAME_TOTAL T1/T2, SPREAD T2, TEAM_TOTAL T1/T2): no placed arm orders, wiring needs arm_orders.py
-**Status:** OPEN · **Severity:** LOW
-
-W134.3, 2026-11-30. Each cell is one layer short (layer 7, execution with fills measured) because no post-epoch placed arm order exists for it. Producing orders needs changes to `arm_orders.py` / the router, which W134.3 may not edit. Registered and left. Closes when the arm-order writer places demo orders for these cells and the fill join measures them.
-
 ### GG-2024 — d6_trace_read still resolves fills with budget-capped per-order GETs (pattern sweep of the W134.3 layer-7 fix)
 **Status:** OPEN · **Severity:** LOW
 
 W134.3, 2026-11-30. `d6_read` now reads layer 7 from the complete fill join (`fill_join`), because per-order `lookup_fill` GETs returned "unretrievable" under the 420 s budget and a cell (NBA_TEAM_TOTAL|T2) fell out of D6 (18 -> 17 between the 11-26 and 11-29 reads). `scripts/d6_trace_read.py` still uses the per-order path, so its trace can disagree with `d6_read`. Fix: same `join_fills_for` swap, read-only. Not done in this session to keep the change to one reader.
-
-### GG-2026 — NHL PIT archetypes are fit on one season (2025-26) and lack rush / cycle, zone starts, PP / PK time and xG: registered gaps, never read as built
-**Status:** OPEN · **Severity:** LOW
-
-W136.2, 2026-11-30. `pam/nhl_pit_archetype.py` classifies skaters and goalies from the NHL event store, which holds 2025-26 and 2026-27 only; the fit has one training season (2015-2024 are fetchable at $0 and not fetched). Not derivable from the store: rush vs cycle share (no zone-entry tag), defensive-zone starts, PP / PK time on ice (`pp_att_share` is an attempt-share proxy), an expected-goals model (save % by danger band stands in), screens / traffic. Blocked-shot ownership is ambiguous, so blocked attempts count toward volume only. The H-DEPTH-PAM-8 goalie name -> NHL id match is untested at scale. Fix: backfill 2015-2024 from api-web, refit, re-run `scripts/pam_nhl_pit_build.py`; a refit is a new `VERSION`, not an edit.
-
 
 ### GG-2027 — Venue concentration: California sued Kalshi (2026-12-02); a ruling could geo-block sports contracts for the operator's account
 
@@ -2792,30 +1926,10 @@ W139.1, 2026-12-04. Box read 01:34Z, game kicked off 01:15Z. (1) `nfl_injury_sna
 
 W139.1, 2026-12-04. `run_t4_live.py` logs `ESPN game ID discovery failed: 403` every run (paper only). `run_paper_trade.py` (T1 paper, 18:00 / 01:30) calls the same scoreboard; its last-run line was not diagnosable from the inventory (`logs/paper_late_cron.log`). `nba_lineup_window_capture.py` catches the scoreboard failure silently (`sb = None`, no log line), so its 15-minute heartbeat reads healthy while it lacks tip times for its window: capture-only, per-slot loss, unrecoverable. No order or real-money path depends on any of these. Fix is a permitted source or an explicit log line; neither is built.
 
-### GG-2040 — The vendored NBA schedule is a snapshot: no refresh path, no amendment feed, scope limited to the regular season; tip source is an ESPN-derived feed on GitHub (W139.1)
-**Status:** OPEN (refresh built; awaiting deploy and a first upstream change) · **Severity:** MEDIUM
-
-W139.1, 2026-12-04. `data/reference/nba_schedule_2026_27.json`: 1,226 regular-season games, snapshot 2026-12-04T00:49Z, upstream release asset updated 2026-12-02T13:02:45Z, source `sportsdataverse-data` (MIT). The rows are ESPN's schedule republished on GitHub, which the box already reads (`nba_current_season`); the operator decided 12-03 16:33 PT for a vendored schedule, so it is listed here as a choice to confirm, not assumed. Limits: (1) a postponement or time change is applied only if someone adds an `amendments` row with its `known_at`; nothing watches for one, so a moved game is priced against its old tip until then (rows say `start_time_source = static_schedule_snapshot`); (2) NBA Cup knockout and playoff games are absent; (3) refreshing the file is a by-hand run of `scripts/vendor_nba_schedule.py`. No cron or service was added. If the operator wants a league-published file as the source instead, the builder is the only thing that changes.
-
-**W140.2 update (2026-12-04): refresh path built.** `nba_static_schedule.refresh_amendments`, called from `run_nba_engine_props_shadow.refresh` (existing :39 / :41 / 18:17 jobs; no new cron), re-reads the same GitHub release file at most every 6 h (conditional GET) and records added games (Cup knockout slots once teams are known, play-in / playoff rows if the file carries them), retimed games and removed / postponed games as amendments in `data/raw/nba_props/schedule_amendments.json`, each `known_at` = retrieval time; `tips_for` applies one only from its `known_at`. The repo file is never rewritten, past games are never amended, a truncated upstream (<90% of the vendored games) records no removals, errors never raise and retry next run. Still open: the source is still ESPN's schedule republished on GitHub (confirm line stands); upstream has not updated since 12-02 13:02Z, so the first real amendment waits on it. Not verified: a live amendment end to end on the box.
-
 ### GG-2046 — NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provider is wired (W141.1)
 **Status:** OPEN · **Severity:** HIGH
 
 W141.1, 2026-12-04. `filter_supply.default_supply()` passes `pam_inputs` (NHL only: `pam_inputs.py` returns None for NBA) and no `archive_inputs` at all, so with `PM_PAM_SPLITS` / `PM_ARCHIVE_SPLITS` / `PM_FILTER_LEAVES` on, every NBA row's PAM and archive leaf is `unknown` (probe, 270 of 270 leaf values over 90 routed NBA rows: 0 known). The flags start a record of `unknown` counts and nothing else; the six NBA PAM / archive splits cannot reach a judged n until a point-in-time rotation provider (expected minutes by team, opposing lineup for props) exists, and the power calendar (`scripts/w141_1_split_calendar.py`) reads "never" for each until then. The PREREGs say this in words (ARCH-1: "No box-side provider exists yet"); nothing alarmed on it. Fix: an NBA provider built from the box-score / lineup stores already on the box (W139.1 / W141.7 sources), point in time like `pam_inputs.py`'s NHL one, passed through `default_supply()`. Do not switch the NBA claim on in a measure ("splits logging") until the known share is reported. Closes when a real flag-on NBA row carries a known leaf and its known share is measured on the box.
-
-### GG-2047 — `run_nba_engine_props_shadow` (EXP-047 REB / AST / 3PT) loads no `deploy/demo_fill.env`, so the W141.1 switches never reach its rows (W141.1)
-**Status:** OPEN · **Severity:** LOW
-
-W141.1, 2026-12-04. Every other routing writer's cron line runs `export $(grep -sv '^#' deploy/demo_fill.env | xargs)` (NHL, NBA game, NBA player points); `deploy/cron.nba_engine_props_shadow` does not, and it routes through `pregame_shadow.runner` like the others. When `nba_engine_props_shadow_install` is approved, its rows will carry no PAM / archive leaves however the three lines are set. The cron is PAUSED today, so nothing is lost yet. Fix at install time: the same `export $(grep ...)` prefix, or an explicit `PM_*` pair on its line, with a registry note. Closes when the installed cron line carries the switches or the registry says why not.
-
-
-**W142.2 fix (2026-12-04, GG-2046 / GG-2047 stay OPEN until merged and measured on the box):** `decision_trees/nba_pam_inputs.py` builds the NBA expected rotation (last 10 games before tip, 4 h finished cutoff, current-season `players_<season>.json`) for PAM ids and archive names, wired through `default_supply()`, loaded only with the flags on. Replay of 40 real stored games (280 rows, local): 268 rows carry only known leaves; the 12 others are `pam_player_x_opp@player` (player not in the PAM records). Peak RSS local 28 -> 59 MB. EXPECTED rotations, not confirmed lineups. Not yet measured on the box. GG-2047: `run_nba_engine_props_shadow` now calls `load_logging_switches()` (only the three `PM_*` keys; the cron line is unchanged); the registry note is still owed at `nba_engine_props_shadow_install`.
-
-### GG-2048 — `ArchiveSplits` read every `arch_def_overall` leaf as `unknown`: the vendored table's `overall` rows are scraped a day before the other categories (W142.2)
-**Status:** OPEN · **Severity:** MEDIUM
-
-W142.2, 2026-12-04. `archive_splits.ArchiveSplits` keyed a snapshot as (asof, source_date) in one unit. The vendored 2025-26 file has `overall` at source_date 2026-10-28 and `2pt/3pt/gt15/lt10/lt6` at 10-29, so `table_as_of` returned the 10-29 snapshot and no player had `overall`: 0 of 580 players, so three of the six archive filters were `unknown` on every row whatever the provider supplied. Existing tests used one source date and could not see it. Fix (in the W142.2 PR): snapshot per `asof`, rows filtered by `source_date <= D` per row, which is the PREREG's own wording; test `test_overall_survives_a_one_day_scrape_gap_between_categories`. No flag-on row existed, so no logged leaf changes. Closes when merged and a box flag-on row carries a known `arch_def_overall` leaf.
 
 ### GG-2044 — The NFL matchup book is a one-off snapshot (data through 2026-11-10) with no refresh job: every NFL matchup input after week 9 is stale (W141.4)
 **Status:** OPEN · **Severity:** MEDIUM
@@ -2823,14 +1937,6 @@ W142.2, 2026-12-04. `archive_splits.ArchiveSplits` keyed a snapshot as (asof, so
 W141.4, 2026-12-04. `decision_trees/filter_data/nfl_team_games.csv` + `nfl_snapshot_meta.json` were built once by `scripts/nfl_build_snapshots.py` in W113.2 and nothing refreshes them (no cron, no registry entry; the script reads pbp 2022-now, which does not fit the 1 GB box). `NflProviders.terms()` / `MatchupBook` therefore see games through week 9 only. A week-13 game (12-06 slate) reads its current-season matchup from weeks 1-9 plus decayed prior seasons: point-in-time safe, three weeks stale. It feeds the existing NFL matchup filter leaves AND the W141.4 v3 challenger (every v3 row carries `matchup.weeks_missing`, 3 on the 12-06 slate replay). Not fixed here on purpose: rebuilding the snapshot changes the inputs of live router rows, and the NFL per-leaf withholding test (H-EXEC-4 Look 2, 12-08 10:00Z) must read a clean population. Next step: decide the refresh path (off-box build, committed snapshot, weekly) after Look 2, and log which leaves moved. Measure: `weeks_missing` on v3 rows and the snapshot's `data_through_utc` vs the last completed week.
 
 W142.3, 2026-12-04 (PARTIAL, stays OPEN): the v3 challenger no longer reads this snapshot. `data/nfl/matchup_book_v3/` (84 dated weeks through 2026 wk 12) is built weekly in the `nfl_event_store` workflow and read only by the v3 stage; the 12-06 slate replay's `weeks_missing` went 3 -> 0. The LIVE book (`nfl_team_games.csv`, router, arm orders) is untouched on purpose until H-EXEC-4 Look 2 (12-08 10:00Z); it stays stale until the operator switches it after Look 2. Found on the way: the snapshot's EPA columns differ from a rebuild (upstream pbp restated 11-17 and 11-28; see SESSION_HANDOFF_20261204_W142_3.md).
-
-### GG-2045 — `nfl_combo_shadow.py` reads its schedule from `exp_output/NFL_EVENTS/raw/schedules`, which does not exist on the box (W141.4)
-**Status:** OPEN · **Severity:** LOW
-
-W141.4, 2026-12-04. Found while locating a board_v2 library source for the v3 challenger: `ls exp_output/NFL_EVENTS/raw/schedules/` on the box returns "No such file or directory" (read-only check, 12-04), and the T1 cron's `schedule_extended.parquet` carries scores but no `spread_line` / `total_line`. `scripts/nfl_combo_shadow.py` `load_schedule()` (and its `Slate` main lines) needs both, so the combo shadow, paused and not installed today, exits "no schedule given" the moment it is un-paused on the box. No live harm now. The v3 challenger avoids the problem with a frozen committed library (`filter_data/nfl_board_library.csv`, `scripts/nfl_build_board_library.py`) and Kalshi-ladder main lines; the combo shadow can reuse both when it is resumed. Same pattern as GG-2041: a writer whose input is absent from the box and says nothing until it runs.
-
-**W142.1 (2026-12-04): fixed in code, not yet verified on the box.** `load_schedule` now defaults to `exp_output/NFL/cache_w47/schedule_extended.parquet` (the file the box has; box read 12-04 confirmed it and its missing `spread_line`/`total_line`). When the schedule has no lines, `Slate` takes the library from the frozen `nfl_board_library.csv` and main lines from the Kalshi KXNFLSPREAD/KXNFLTOTAL ladders (`line_source` on every row). Local live replay 12-04 17:00Z: 12 of 12 games got ladder lines and boards. Resolve after the first row written by the box cron (needs `nfl_combo_shadow_install`).
-
 
 ### GG-2049 — Box disk 74% and growing 0.5 %/day: the install budget gate now refuses every new install (projected 89-93% in 30 days vs 80%)
 
@@ -2855,12 +1961,6 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 
 **Resolution (W147.5, 2026-12-05):** Class C. (1) `silent_arms.py` `nhl_inplay_shadow` probe now excludes `pass_log.jsonl` (same form as the NFL probe); `tests/test_w143_3_nhl_t5.py::test_gg2050_nhl_inplay_probe_excludes_pass_log`. (2) The RUNTIME_REGISTRY entry `cron|*/2 17-23,0-6 * * *|scripts/nhl_inplay_shadow.py` already reads `status = "live"` (flipped W143.5, install result 20261204T184836Z). Takes effect on the box at the next deploy.
 
-
-### GG-2051 — The leaf-map reader cannot side POT_OF_GOLD: `LeafMap.decide` returns NO_BET `unknown_arm:POT_OF_GOLD` although ARM_TREE maps it (SW-10 doctrine audit)
-**Status:** OPEN · **Severity:** MEDIUM
-**Opened:** 2026-12-04 · SW-10 doctrine review audit
-**What:** `decision_trees/leaf_map.py` `decide()` has branches for RIDE / FADE / MODEL_FADE / MOMENTUM but none for POT_OF_GOLD, so a future leaf map that carries the pot-of-gold arm would silently place nothing (NO_BET `unknown_arm:POT_OF_GOLD`). DOCTRINE §6 makes the pot of gold an arm of the same tree now. Router v2 can route POT_OF_GOLD (W138.3) but no map today carries it, so nothing is lost yet.
-**Fix:** add the POT_OF_GOLD branch (longshot side, same side check as RIDE / FADE) with a test, before any map carries the arm. Backlog B-178.
 
 ### GG-2052 — OPERATOR_DIRECTIVES.md carries none of the operator's directives from 11-24 onward (last reviewed 11-11) (SW-10 doctrine audit)
 **Status:** OPEN · **Severity:** MEDIUM
@@ -2888,12 +1988,6 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **What:** the in-play pricer state file grows by every game ever seen (nhl_inplay_shadow.py ~198); read and rewritten every 2 minutes.
 **Fix:** prune to live / recent games; 146.3 keeps FLOW history out of it.
 
-### GG-2057 — Every candidate map's logged arm can be a live filter-split override, not the map's own arm (found by the W146.2 first box read)
-**Status:** OPEN · **Severity:** MEDIUM
-**Opened:** 2026-12-05 · W146.2 · **Pillar:** PROOF
-**What:** `shadow_route.candidate_fields` calls `router.route`, which lets the live `filter_splits.json` KEPT splits (`router.py` ~178-185) replace a leaf's arm via `LeafMap.decide(arm_override=...)`. The candidate block logs the post-override arm. On the first `leaf_map_v2_forward_read` (box 2026-12-05T17:03Z) the challenger map (all 900 leaves NO_BET, sha `c9817e45...`) logged `RIDE` on 90 and `MOMENTUM` on 3 of 1,052 forward rows: those are split overrides, not the map's arm. The same path applies to router_v2, nhl_v2, mlb_2027 and the other candidates, so their logged arm mixes map and split. `candidate_arms_read` and any reader of `router_candidates.<name>.arm` count them as the map's arm.
-**Fix (not done here):** log the map's own arm beside the post-split arm (e.g. `map_arm`), or call the candidate with splits off. W146.2's scorer reads the challenger's arm from the frozen artifact by leaf id and counts the overridden rows (`logged_arm_differs_from_map_arm_split_override`), so LEAF-MAP-V2-FWD is not affected; other candidate readers are. `shadow_route.py` / `router.py` are outside W146.2's files.
-
 ### GG-2058 — Closing-line value cannot be measured for the first earned leaf: every leaf row is its ticker's last shadow row (found by the W146.1 first box read)
 **Status:** OPEN · **Severity:** LOW
 **Opened:** 2026-12-05 · W146.1 · **Pillar:** PROOF
@@ -2904,41 +1998,6 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Status:** OPEN · **Severity:** MEDIUM
 
 W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by the newest `ts_utc` in `data/shadow/nfl_inplay/*.jsonl` except `pass_log.jsonl`. With `PM_NFL_INPLAY_SOURCE=apisports` the same directory also gets `apisports_capture.jsonl` (one row per live game per poll, from kickoff) and `_apisports_state.json` (not jsonl). Capture rows are written at every poll in Q1-Q4 whether or not a T5 price is made, so with the timer unit undeclared (stage 1 of the flip) the probe reads healthy while no `*_T5.jsonl` row exists, the exact failure the `pass_log.jsonl` exclusion was added to prevent (W140.1). Not fixed here: the block says rebase on #737 before touching `silent_arms.py` and #737 was still a draft at 12-05 14:30 PT. **Fix:** exclude `apisports_capture.jsonl` in the same list comprehension (and add it to its test), in the change that flips the source. **Closes when** a flag-on pass with captures and no T5 row reads SILENT or CLOCK_UNVERIFIED in the probe. Companion: B1H counts T5 cells by their exact `nfl_<family>_T5.jsonl` file, so it is not fooled by the capture file.
-
-### GG-2060 — demo_cancel_sweeper holds 107-142 MB through the evening NBA/NHL window; not touched before Look 2 (W148.2, 12-05)
-**Status:** OPEN · **Severity:** LOW · **Pillar:** PLUMBING
-**Opened:** 2026-12-05 · W148.2 (B-149) · **Source:** `mem_sample_read` 20261205T213216Z: top process in the dips at 17Z-21Z includes `demo_cancel_sweeper.py` 107-142 MB.
-**What:** the sweeper is a 10-second loop that is resident at the hourly minima under the 250 MB floor. It sets how long demo orders rest, which is Look 2's population (H-EXEC-4), so W148.2 did not read, change or profile it (block rule: no touch before 2026-12-08 10:00Z).
-**Fix (not done here):** after Look 2, measure its peak with tracemalloc on a box-sized `demo_fill_policy.jsonl`, then stream / bound whatever it holds. The window files that block.
-
-
-### GG-2061 — placement/join.py hard-codes cancel_rule "cancel_60s" on every arm order: crossed orders (20 s) and the earned-leaf taker orders are mislabelled (found by W148.1)
-**Status:** RESOLVED (W152.4, 2026-12-07; takes effect at merge, held until after Look 2) · **Severity:** LOW
-**Opened:** 2026-12-05 · W148.1 · **Pillar:** EXECUTION
-**What:** `c5_execution/placement/join.py` ~247 (`model_records`) writes `"cancel_rule": "cancel_60s"` for every record ("every record here is an arm order: arm_orders.act schedules the 60 s cancel", GG-1943). Since W144.3 a crossed order (`placement` `branch_cross`) is scheduled with the branch's 20 s lifetime, and W148.1's `earned_leaf_taker` orders will be too. The placement model would read both as 60 s orders. Nothing is wrong today: the taker is OFF and the A/B is OFF.
-**Fix (not done here):** `join.py` is in H-EXEC-4 Look 2's import closure (12-08 10:00Z); edit it after Look 2 is read: carry `taker_lifetime_s` / the branch's `lifetime_s` through `fill_join.SLIM_ORDER_KEYS` and label `cancel_<n>s` from it. Rule 11: W148.1 registers it and does not fix it.
-
-**Resolution (W152.4, 2026-12-07; PR held: READY FOR WINDOW MERGE AFTER LOOK 2):** `join.lifetime_of(row)` reads the order's own lifetime (`lifetime_s`, the taker's `taker_lifetime_s`, or a crossed order's `placement_branch.lifetime_s`; a rest option's None means the 60 s default); `join.records` stores it as `lifetime_s` on the record only when the order has one, so a 60 s rest order's record has exactly the keys it had; `join.cancel_rule_of` labels `cancel_<n>s` from it and `model_records` writes that in place of the hard-coded `cancel_60s`. `fill_join.load_placed` carries the lifetime as one scalar (not the nested branch dict), which is what the gap's `SLIM_ORDER_KEYS` route amounts to without growing the slim order. Evidence, `tests/test_w152_4_taker_readers.py`: `test_gg2061_cancel_rule_follows_the_orders_own_lifetime` (rest / branch_rest -> `cancel_60s`, branch_cross and taker -> `cancel_20s`, `same_cancel_rule` False for the 20 s ones), `test_gg2061_a_crossed_order_is_not_a_60s_rest_estimate` (before: a 20 s order entered the `rest_touch` option row, n 2; after: n 1), `test_gg2061_load_placed_carries_the_lifetime_as_one_scalar`, and `test_frozen_export_rows_do_not_see_the_new_record_key` (Look 2's exporter reads fixed columns, so its rows are unchanged). Not verified: a live crossed order (none exists before the flip; the A/B is OFF).
-
-### GG-2062 — Closing-line value AT THE FILL is built as a pure function but not wired to any reader (W148.1)
-**Status:** OPEN · **Severity:** LOW
-**Opened:** 2026-12-05 · W148.1 · **Pillar:** PROOF
-**What:** `closing_line` scores the shadow row's ask, not a fill. `earned_leaf_taker.clv_at_fill(fills, closes)` scores close minus the fill price actually paid (the side's own frame), from `fill_join` records joined by order_id and the archive closes `closing_line` already builds. It is tested on fixtures only. No box task runs it: `fill_join.run` needs authenticated demo GETs and a new task is a surface change (Hard Rule 14).
-**Fix (not done here):** when the first taker fill exists, add the call to `closing_line_read` (or a sibling read-only task), with the closes built by `closing_line`'s own loader. Descriptive only (PREREG s5: never a verdict).
-
-### GG-2063 — The NFL per-leaf withholding has no switch: SW-10 D3's "lift after Look 2" is a code change, and it lifts every NFL per-leaf leaf, not only the earned one (found by W148.1)
-**Status:** OPEN · **Severity:** MEDIUM
-**Opened:** 2026-12-05 · W148.1 · **Pillar:** EXECUTION
-**What:** `arm_orders.is_nfl_per_leaf` is unconditional code (W117.1 A3). W148.1's taker call sits after its return, as the block says, so switching `PM_EARNED_LEAF_TAKER` on places NOTHING until that return is changed. The qualification PREREG s2 prefers lifting for this leaf only; D3 as written lifts for all NFL per-leaf leaves, and every other leaf's orders would then be placed resting (adversely selected, not part of the test). The 12-08 flip therefore needs: (1) a code change to `is_nfl_per_leaf` (a switch, or "except the earned leaf"), (2) the taker switch, (3) a deploy.
-**Fix (not done here, the window's call):** make the lift leaf-scoped: `is_nfl_per_leaf` returns False only when `earned_leaf_taker.applies(...)` and the taker switch is on. One line, plus its test; it is the operator's option 2 in the PREREG s8 decision line.
-
-### GG-2064 — Readers that will pool earned-leaf taker fills into RIDE NFL cells after the 12-08 flip (GG-072 enumeration, W150.3)
-**Status:** RESOLVED (W152.4, 2026-12-07; takes effect at merge, held until after Look 2) · **Severity:** LOW
-**Opened:** 2026-12-06 · W150.3 · **Pillar:** EXECUTION
-**What:** after the flip (`PM_EARNED_LEAF_TAKER=on`, `PM_NFL_PER_LEAF_SCOPE=earned_leaf`) the demo log holds RIDE / NFL / `KXNFLSPREAD` orders with `placement = "earned_leaf_taker"` (crossed to the far touch, 20 s life, expected to fill because it crosses, paid price = the ask). Read in code, these consumers key a cell WITHOUT `placement` and so pool them with resting RIDE orders: (1) `placement.join.per_arm(recs)` (key `arm|epoch`) via `arm_orders_read.joined` ~258, `demo_fill_forward_report.py` ~670, and `props_arm_orders_read.py` ~38 / ~44 (props: no NFL taker order there, listed so the sweep is complete); (2) `placement.model.fill_table` / `selection_table` (`_group` by `arm`, `arm|sport`, `arm|leaf`) via `pm.summary` in `arm_orders_read.joined` ~268-270 (also `option_table`'s `no_place.n`); (3) `placement.fill_model.cell_key` (`arm|family|hours bucket`) via `fill_model.fill_model`, called from `placement_fill_read.model_read` ~67 (its input is `pj.model_records`, which keeps `placement` but `cell_key` ignores it). Not separated by design: `per_arm(by="option")` (key includes placement) and the option table's `rest_touch` / `rest_inside` / cross columns (filtered on placement). Not traced further: `fill_cause.py` ~188 (books keyed sport/family/arm/side; its `by_placement` split exists), `arm_funnel_read.py` ~280, `capacity_read.py` ~197-203 (family key, no placement filter seen). Effect once taker fills exist: the RIDE NFL spread cells' fill rate (E1), E2 and win-rate-on-fills (E3) read a different fill rate and price than the resting book, and the pooled `arm_pool`. Nothing is wrong today: no taker order exists before 2026-12-08T10:00Z, and every output above is unchanged until one does. **GG-2061 (join cancel label) stays OPEN, LOW: `model.same_cancel_rule` applies only inside the `rest_touch` / `rest_inside` filters (`model.py` ~199-222, ~297), taker orders are neither, so no reader's output changes today.**
-**Fix (not done here):** in Look 2's closure (`join.py`, `arm_orders_read.py`, `demo_fill_forward_report.py`), so after the Look 2 read: add `placement` to the cell key (or filter `earned_leaf_taker` out of the pooled tables and report it as its own row) in the readers listed in (1)-(3), with a byte-identical-output test on records that carry no taker order. Read the first taker fills with `per_arm(by="option")` until then. Rule 11: registered, not fixed.
-
-**Resolution (W152.4, 2026-12-07; PR held: READY FOR WINDOW MERGE AFTER LOOK 2):** the GG-072 trace found the list above was missing the main one: `fill_join.tables` keys `(sport, family, arm, side)` with no placement, and it is the source of `fill_join_read` -> `distance_to_optimum` E1 / E2 / E3 (and `fill_cause_read`'s `all`). Fixed everywhere an order's placement was not in the key, one predicate (`join.is_taker`, tag `earned_leaf_taker`, asserted equal to `earned_leaf_taker.PLACEMENT`): `fill_join.tables` (taker out of every book / sport / ALL; its own `earned_leaf_taker` rows, labelled "NFL spread earned-leaf taker", present only when one exists), `fill_join_read.render` (a `TAKER` line), `distance_to_optimum.parse_fill_join` / `execution` (E1-E3 print "OWN ROW, not in ALL"), (1) `join.per_arm` (row `<arm>|earned_leaf_taker|<epoch>`, covering `arm_orders_read.joined`, `demo_fill_forward_report`, `props_arm_orders_read`), (2) `model._group` / `cell_of` (the fill and selection tables give the taker its own cell; the option tables compare resting placements and drop it, so `no_place.n` is the resting count), (3) `fill_model.cell_key` (own cell, listed under `min_orders`, never partially pooled with the arm's resting cells), and the readers GG-2064 left untraced: `arm_orders_read.counts` / `fills_report`, `demo_fill_forward_report.arm_orders_report`, `fill_cause.analyse` (own book, outside the sport totals), `capacity_read.fills_table`, `arm_funnel_read.fills_by_cell` / `fill_games`, `placement_brief_read.build_rows` (a resting-placement brief: taker orders leave it, counted). Fee fallback in `fill_model.net_per_filled` is now the taker fee for `earned_leaf_taker` and `branch_cross` as well as `cross`. Traced and deliberately unchanged: `d6_read` / `coverage.order_evidence` (a boolean per cell: "a fill outcome was measured", no rate, and a taker order is a measured fill), `profit_bands.fill_mechanics` (cut 2026-11-20, never reads a post-flip fill), `exec_fills*` / `look_1_run` / `look_3_cut*` (read `records` only; D14 excludes the taker in `look_3_cut`), `placement/ab_read.py` (A/B halves; the taker is in neither, and `look_3_cut` drops it before Look 3). Evidence, `tests/test_w152_4_taker_readers.py` (mixed-placement fixture through the real `fill_join.run` against a fake venue): pooled `books / sports / all` are byte-identical to a taker-free run (`test_fill_join_pooled_tables_byte_identical_and_taker_on_its_own_row`), counts add up, and before -> after on the fixture is the RIDE NFL spread yes book 3 of 4 filled (0.75) pooled -> 1 of 2 (0.50) resting, with the taker's 3 of 3 on its own row (`test_fill_join_counts_add_up_and_before_after`); ALL 8 placed -> 5 + 3. Same shape for `per_arm`, the model tables, `fill_model`, `arm_orders_read`, the forward report, `fill_cause`, `capacity_read`, `arm_funnel_read`, `placement_brief_read`, and the E1-E3 print. Not verified: the first live taker rows (none exist before 2026-12-08T10:00Z; the window reads them after the flip).
 
 ### GG-2066 — `nhl_depth.starts_from_tables` raises NameError (`pd` is not imported at module level), so `default_store()` returns None on every run: the NHL goalie "store prior" has never worked since W129.1 (found by W152.1)
 **Status:** OPEN · **Severity:** MEDIUM
@@ -2958,13 +2017,6 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Opened:** 2026-12-09 · W153.2 · **Pillar:** EXECUTION
 **What:** `order_attribution_read` (box 20261209T0456Z): the observed cancel delay of non-fills was mostly (65,120] s with a tail over 120 s through 11-28, and (30,65] s on every day from 11-29 (11-28 15:48Z, W131.2, streamed `pending_cancels`; the sweeper before it re-read the whole log). 15-30% of orders per day were also already ended by the venue before our cancel to 11-28, 0 after. Look 2's 301 forward fills (11-20 on) therefore cover orders that rested about twice as long as the placement the PREREG describes, then orders that rested 60 s.
 **Fix (the window's call, not done here):** Look 3 splits its population at the order's own cancel time (counts both halves, scores neither before 12-15), or states the mix. No code change.
-
-### GG-2068 — `arm_orders_read` exceeds the 900 s box timeout (exit 124, 12-08 10:34Z), so the per-arm order read was dark during the fill stall
-**Status:** RESOLVED (W154.2, 2026-12-09; the box key is gone at merge + deploy) · **Severity:** LOW
-**Opened:** 2026-12-09 · W153.2 · **Pillar:** EXECUTION
-**What:** `arm_orders_read` ran 8,668 orders' venue joins with per-ticker market GETs and timed out. `order_attribution_read` (52 MB peak, seconds) is the standing replacement for the counts; `arm_orders_read` still owns the E1-E3 join.
-**Fix (not done here):** stream or budget `arm_orders_read` like `fill_join.make_market_of` (300 s budget); frozen-file rules do not apply (not a Look file), a later block.
-**Resolution (W154.2, per-gap evidence):** the allowlist key `arm_orders_read` is deleted from `scripts/box_tasks.py` (the duplicate `order_attribution_read` key is removed in the same edit), so the window can no longer file it: mem_sample_read 20261209T055741Z shows `arm_orders_read.py` at 609 MB RSS and the box at 27 MB free at 12-08 10:27Z, and the 12-08 10:18Z request exit-124'd. The module `scripts/arm_orders_read.py` is untouched (ten readers import it, among them frozen `look_3_cut.py` and `exec_fills_export.py`); `tests/test_w114_2_box_reads.py` now asserts the key is absent and the module present. Per-arm order counts are `order_attribution_read` (52 MB peak, seconds); the E1-E3 join stays with Look 3's own readers. Not done: streaming the module itself (no reader needs it as a task).
 
 ### GG-2070 — Muse's NBA lineups source (parlae.io) is gone: both 12-08 slots MISSED, and no NBA lineup or referee snapshot has a run-time reader (found by W153.5)
 **Status:** OPEN · **Severity:** MEDIUM
@@ -3000,19 +2052,6 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 
 **W156.1 / 156.1-A (2026-12-09; built, NOT run):** (a) mechanism answered from code and 154.1's result (`12_EXPLORATORY/demo_liquidity_why/ANSWER.md`): the limit is the production own-side best bid (unauthenticated `_get` -> production), the order is a plain GTC limit with no post-only flag, so a demo ask at or below that price crossed it; 191 of 225 fills 11-29..12-08 were taker, 99% on 11-29, all within 1 s, every one with an external print at its price. (b) withdrawal vs consumption stays OPEN: `demo_liquidity_read` has no result on main, and its box task runs TAPE only to 12-02 (script default) while fills fell off 12-02..12-03; added `demo_liquidity_read_tape_1208` (`--tape-to 2026-12-08`), TO RUN by the window. (c) no demo-priced-arm PREREG draft yet: Earl's condition (depleted, or crossing persists) is not established by 154.1 (taker fills 0-1 a day from 12-04). (d) `prod_counterfactual_fill_read --variants` (placement variants on production candles) built, TO RUN after Look 3: `12_EXPLORATORY/placement_counterfactual/INPUTS_POST_LOOK3.md`.
 **W157.3 (2026-12-10; built and fixture-tested, NOT run):** `scripts/e1_restated_read.py` (box task `e1_restated_read`, TO RUN after 04Z) restates E1 per book x day since 11-06 from the demo `/portfolio/orders` and `/portfolio/fills` endpoints (authenticated; each pull prints the oldest row the venue returns, so unmeasured days are named), with the LOCAL log's placed count beside it, and reports the earned leaf's taker orders and the demo book NOW against the PRODUCTION taker price. Published-number comparison table: `12_EXPLORATORY/e1_restated/E1_RESTATED.md`. Does not close GG-2073 (the cause of the withdrawal stays open).
-### GG-2072 — Muse daily snapshot files nothing reads: NHL `refs-*`, NBA `lineups-*` and `refs-*`; the xG family's real location was undocumented (found by W152.3)
-**Status:** OPEN · **Severity:** LOW
-**Opened:** 2026-12-08 · W152.3 · **Pillar:** DEPTH
-**What:** W152.3's registry audit by import path found that only the NHL goalie snapshots (`L3-snapshots/nhl/goalies-*.jsonl`, read by `filters/nhl_depth.py`) and the NBA referee register (`L3-split/nba/referees-2025-26`, read by `nba_depth.build_profiles`) have a reader. `scripts/nhl_muse_fetch.py` fetches NHL `refs-*.jsonl` but no code opens it; `Archive.snapshots()` (NBA `lineups-*`, `refs-*`) has no caller; the default depth supply passes no lineup or crew snapshot, so S3 / S5 leaves are `unknown`. No registry spoke maps to the snapshot files. Separately, `muse_nhl_xg_lines_edge_sources` had `files = []` and its card covers R-080 definitions: the game-level xG rows are chunks C-1378..C-1751 at `L3-split/nhl/splits/` (about 35 GB), now documented in `12_EXPLORATORY/archive_nhl_xg/COVERAGE.md`.
-**Fix (not done here):** give the snapshot files a registry spoke and either wire a supplier (S3 / S5, NHL officials@game) behind its own default-OFF key or stop fetching `refs-*` on the box. Muse's rows stay orphans until then (`muse_nhl_officials_coaches`).
-### GG-2074 — 19 built items have no evidence path, so they cannot count as running (found by W154.2)
-**Status:** OPEN · **Severity:** LOW
-**Opened:** 2026-12-09 · W154.2 · **Pillar:** PLUMBING (RUNNING R1 / R2, B-203)
-**What:** W153.3 found 33 built-and-on items with no readback; W153.5 added a 34th (the vendored NHL snapshots asset). W154.2 gave 15 an evidence path (`EVIDENCE_PATHS` in `scripts/running_inventory.py`) and lists the other 19 in R2 with gate `no_path` and the reason each has none (`NO_PATH`, same file): 5 CI / service installs (web dashboard service, `deploy.yml`, `docs_guard.yml`, `tests.yml`, `nba_ir_relay.yml`: the status lives on GitHub, or nothing is written), 3 order switches (`ARM_BOOK_CAPS`, `PM_NFL_PER_LEAF_SCOPE`, `PM_POT_OF_GOLD_ARM`: no order row names them), and 11 assets (NBA engine v1 and filters; 4 PAM sets and 3 data assets whose only consumers sit behind default-OFF keys; `filter_data`; the vendored NHL snapshots). `tests/test_running_inventory.py` fails on any built-and-on item that has neither a path nor a reason.
-**Update W155.5:** `ARM_BOOK_CAPS` got an evidence path (`arm_orders.act` sets `book_caps` on every order-log row that reaches the sizer; `book_caps == "raised"` shows the switch ON in the running process), so the list stands at **18**, still every one named with a reason. The other two order switches stay (`PM_NFL_PER_LEAF_SCOPE` writes only a refusal field before Look 2; `PM_POT_OF_GOLD_ARM` is written only inside the not-installed evidence_weekly cron). The 5 CI / service items and the 11 assets need a new logged field or a new box task, so they are not light and are not touched here. `t4-mlb.service` is no longer in any of these lists: it is paused (gate `season`).
-**Fix (the window's call, nothing built here):** a no_path item gets a path only from a new logged field or a new read-only box task (a localhost probe of the dashboard, a relay-run status); each is its own block. Until then R1 never counts them.
-
-
 ### GG-2075 — COMMON_RULES_W154 rule 3 and block 154.4 disagree on NBA / NHL rows before 2026-11-12, so the family CLV reader scores NFL and MLB only until the window rules (found by W154.4)
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-09 · W154.4 · **Pillar:** PROOF
@@ -3048,12 +2087,6 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** `TO RUN` (window): `activation_read` (W155.5; streams the NHL cron log) for `NHL_PRECOMPUTE_FALLBACK` lines and their reasons since 04:23Z on 12-09; then `mem_sample_read` after the next evening. If the reason is `stamp_mismatch` or `file_missing`, the window deploys edits to the three files before 13:29Z or runs the refresh after the deploy; a code change (stamp by a version constant, not file bytes) belongs to whoever owns `filter_supply.py`, not W157.4. W157.4 changed nothing in the NHL runner.
 **Measure:** PLUMBING (memory gate GG-2060: evening hourly minimum >= 280 MB).
 
-### GG-2082 — NHL-only multigame combos have no pricer: 3,950 open, none priceable end to end (found by W156.4's count)
-**Status:** OPEN · **Severity:** LOW
-**Opened:** 2026-12-09 · W156.4 · **Pillar:** BREADTH (B4)
-**What:** Count of 2026-12-09 22:23Z (floor, 100,000 combos seen of a longer list): 3,950 open NHL-only combos span 2+ games (median 6 legs), 37 show an ask. The NHL engine has a goal simulator and `price_board` but no leg parser, no per-game draws exposed to a combo pricer, and 68% of the legs are player props (goals 41%, points 19%, assists 6%, first goal 1%) it does not price. Team-level legs (moneyline / total / spread) are at most 32% of legs; the share of combos with EVERY leg team-level is unmeasured. W156.4 built NFL only. This is a build-size judgment, not the block's rule-4 cut (NFL's draws ARE exposed); the PREREG draft names NHL a declared, inactive third stratum.
-**Fix:** a NHL leg parser + per-game draws from `nhl_engine.goals`, a combo writer with the same rule as `nfl_multigame_combo_shadow.py`; first measure the all-team-legs share on a fresh count. Not before the NFL / NBA strata have a row.
-**Measure:** BREADTH B4 (NHL parlay family logging).
 ### GG-2080 — `nfl_inplay_install` appends a changed cron line beside the old one instead of replacing it, so setting an env value would run two in-play runners (found by W159.5)
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-16 · W159.5 · **Pillar:** PLUMBING (guards BREADTH B1H)
@@ -3085,30 +2118,6 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Close when:** the window rules fix-or-document and, if fixed, every consumer's golden tests are re-pinned.
 **Measure:** PLUMBING (one engine, one set of draws; ML sides sum to 1).
 
-### GG-2150 — NHL board draws key periods 1, 2, 3, "OT" but `legs.py` / `price.py` read "1P".."3P", so every NHL period leg prices as `period_not_in_draws` (found by W161.5)
-**Status:** OPEN · **Severity:** MEDIUM
-**Opened:** 2026-12-17 · W161.5 · **Pillar:** BREADTH (B1/B4: NHL period families, 8 series open 12-16) / PLUMBING
-**What:** `nhl_engine/board_draws_v1.split_periods` returns `{1: .., 2: .., 3: .., "OT": ..}`; the contract says period labels are the ones `legs.py` emits (`1P`, `2P`, `3P`), and `board_draws/price._scores` does `periods.get(leg.period)`. Pinned by `tests/test_w161_5_family_rules.py::test_nhl_period_keys_mismatch_is_real` (a draw set keyed 1..3 prices KXNHL1PTOTAL as unpriced). Separately the emitter's period shares are `uniform_unmeasured` unless supplied. So no NHL period family can be registered or priced today (W161.5 did not register them).
-**Fix:** none made (`nhl_engine` and `board_draws/price.py` are other blocks' files). Emit labelled keys (or map in `price._scores`), supply measured shares, and state the tied-period rule from the contract text; then register the period cells.
-**Close when:** a draw set built by `emit_game_draws` prices KXNHL1PTOTAL / KXNHL1PSPREAD / KXNHL1P, and a test says so.
-**Measure:** BREADTH B4 (NHL period families logging).
-
-### GG-2151 — The series survey's "registered" column is a text match on `market_type_registry.py`, so names in comments read as registered (found by W161.5)
-**Status:** OPEN · **Severity:** LOW
-**Opened:** 2026-12-17 · W161.5 · **Pillar:** PLUMBING (guards the B1 count)
-**What:** `scripts/board_draws_series_survey.py` line 81 does `re.findall(r"KX[A-Z0-9]+", registry_text)`. KXNHLTEAMTOTAL (only in a "no such series" comment, GG-217), KXNFL1QSPREAD and others were reported "registered: yes" on 12-16; only 8 NBA families were real cells. GG-217's premise (no live NHL team-total series) is also stale: 178 markets open 12-16; W161.5 registered NHL_TEAM_TOTAL.
-**Fix:** none made (not W161.5's file). Read `_SERIES_TICKER_BY_MARKET_TYPE` plus the alias map instead of the file text; re-run the survey; close GG-217 against NHL_TEAM_TOTAL.
-**Close when:** the survey's registered set equals `MARKET_TYPE_REGISTRY`'s series, by a test.
-**Measure:** PLUMBING (B1 registered denominator).
-
-### GG-2152 — Two files still state the strike rule as open or wrong after GG-2084's evidence (found by W161.5; pattern_sweep of GG-2084)
-**Status:** OPEN · **Severity:** LOW
-**Opened:** 2026-12-17 · W161.5 · **Pillar:** PROOF / PLUMBING
-**What:** W161.5 settled the rule from settled markets (`12_EXPLORATORY/anchored_delta/strike_rule_evidence.json`: YES iff value >= N in 33 series, 0 contradictions; PASSYDS undecided by data). Files that disagree or hedge: `nfl_engine/forward_test.py:6` ("YES iff value > N", wrong; GG-2084's own close condition, EXP-045 is frozen so the effect on its published look is a window question, nothing rescored) and `nfl_engine/combo_price.py:17` ("a separate open question", now answered). Files checked and already right: `nba_engine/live.py:6`, `nba_engine/ml_team_total.py:4`, `board_draws/legs.py`.
-**Fix:** none made (not W161.5's files; forward_test.py is frozen-test code). Correct the docstring and the note; read `score_exp045.py`'s comparison per GG-2084.
-**Close when:** both texts agree with `legs.STRIKE_RULE` and cite the evidence file.
-**Measure:** PROOF (EXP-045 scored on the right threshold).
-
 ### GG-2155 — NHL board draws carry the wrong sign and shape for home x away goals and for period pairs (found by W161.4's atlas)
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-17 · W161.4 · **Pillar:** DEPTH (D4 NHL board) / PROOF
@@ -3124,22 +2133,6 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** none made. A points-layer correction must be a reordering of the points split across draws (a copula on the multinomial's shares) so that the team total and each player's marginal stay identical.
 **Close when:** both pairs inside their realised interval on held-out games with points marginal Brier unchanged.
 **Measure:** DEPTH D6.
-
-### GG-2092 — NFL player legs are conditionally independent given the game draw: QB x receiver parlays are priced 4-5c too low; yardage legs are disabled (found by W161.4)
-**Status:** OPEN · **Severity:** MEDIUM
-**Opened:** 2026-12-17 · W161.4 · **Pillar:** DEPTH (D6) / BREADTH (B4 parlay families)
-**What:** 2022-25, 1,195 team-games on a proxy board: QB attempts x WR1 receptions realised +0.292 [+0.244, +0.337] vs layer +0.021; completions x receptions +0.348 vs +0.031; QB passing yards x WR1 receiving yards +0.381 vs +0.028 (the yardage stats are DISABLED in `models/nfl_player_layer_v1.json`, so those legs are unpriced today). A QB-plus-receiver same-game parlay is priced 4.3-5.0c below what the draws' dependence implies at realised (`flags: teammate_residual_correlation_unmodelled`). `w161_4_nfl_a` (one shared passing-volume factor, sd 0.30) fixes the held-out 2024-25 lift error (-4.90 [-6.53, -3.31]c -> +0.26 [-1.24, +1.86]c); QB-attempt marginal Brier +0.0019 (no interval computed), receiver receptions -0.0073.
-**Fix:** none in the pricer. The version and `factor_nodes()` are published in `nfl_engine/player_layer.py`; `PlayerPricer` / `combo_price.py` (not W161.4's files) must sum over the nodes for the dependence to reach a price. Re-run the atlas on the real `board_v2` and add an interval to the marginal Brier.
-**Close when:** the combo pricer integrates over `factor_nodes`, a QB x receiver parlay price moves as the atlas says, and the marginals have an interval.
-**Measure:** DEPTH D6; BREADTH B4.
-
-### GG-2093 — NBA draws carry no night-level scoring shift: totals of two games on one night correlate +0.045 (found by W161.4's stretch)
-**Status:** OPEN · **Severity:** LOW
-**Opened:** 2026-12-17 · W161.4 · **Pillar:** DEPTH
-**What:** 4,319 same-ET-date pairs of NBA games (154 dates): PIT correlation of the two games' totals +0.045 [+0.015, +0.077]; margins -0.012 [-0.039, +0.018]; NHL pairs all within +-0.03 of 0. A cross-game totals parlay priced as a product of per-game joints is about 0.7c light. Cause not read (a date-level mean error in the means, or genuine league-wide scoring nights).
-**Fix:** none made; multigame margin and NHL pricing stand.
-**Close when:** the cause is read and either a date term is added or the 0.7c is documented in the multigame price flags.
-**Measure:** DEPTH D6 (multigame).
 
 ### GG-2090 — The NHL board producer has no inputs on the box: no frozen engine fit and no upcoming-game feature row (found by W161.3)
 **Status:** PARTIALLY RESOLVED (W163.5, 2026-12-18; fix built and verified locally, NOT yet on the box: it closes only on the on-box line in Close when) · **Severity:** MEDIUM
@@ -3157,46 +2150,6 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** W165.3 made the measuring dry run (`--next-slate`) accept the newest rung up to 36 h old and stamp `ladder_age_s`; the live producer keeps 45 min. Not done here (165.4 owns `deploy/cron.conf`): add an NFL archive pull at 12-16Z on game days (and Sat 0-3Z), registered in `RUNTIME_REGISTRY.toml`, so the live producer has a fresh ladder.
 **Close when:** a live-producer run before 17Z on an NFL game day finds both ladders at 45 min or less, or the producer is scheduled after the first pull.
 **Measure:** BREADTH B1 / DEPTH D6 (NFL board draws built per game day).
-### GG-2156 — Kalshi's live batch candle endpoint answers EMPTY for markets settled before the historical cutoff (2026-10-21): "no quote" and "not served here" look identical; 162.2's NFL prop coverage is probably understated (found by W163.2, fixed at source by W164.3)
-**Status:** OPEN · **Severity:** MEDIUM
-**Opened:** 2026-12-18 · W164.3 · **Pillar:** PROOF (every prop sample) / BREADTH (B4 coverage)
-**What:** `/markets/candlesticks` returns a row with `candlesticks: []` (no error, no flag) for any market settled before `GET /historical/cutoff` `market_settled_ts` (2026-10-21T00:00:00Z on 12-18). Evidence, live read 12-18 on one pre-cutoff game (`25DEC01NYGNE`): batch alone returned candles for 0 of 18 KXNFLPASSYDS markets; with the per-ticker `/historical/markets/{t}/candlesticks` fallback 17 of 18 are quoted at tip − 1 h (same as 163.2's record) and 207 fallback calls recovered all 207 empty tickers across the game's 7 families. 163.2 found it first (44 of 44 Dec-2025 games had a quoted ladder vs 162.2's 35-40% NFL coverage). 162.2's `ppl.batch_candles` (`12_EXPLORATORY/props_parlays/ppl.py`, called from `props_parlays/run.py`) has no fallback, so its NFL (and any NBA / NHL pre-cutoff) coverage and every score built on it carry the defect. Callers of `props_candles.fetch_candles` in `src/`: none (tests only); `fetch_candles_one` callers (`props_parlays/run.py`, `quant_w108_props/fetch_props.py`) already read /historical.
-**Fix:** DONE in `quant/props_candles.py` (W164.3): `fetch_candles` and the new `fill_historical` re-read an empty ticker from /historical unless it is known to be settled on/after the cutoff; `historical_cutoff()` reads the endpoint. The copy in `12_EXPLORATORY/props_collect/ppl.py` uses it. NOT done: `props_parlays/ppl.py` still has the defect (a report-only folder; its numbers stand corrected only by the recount below).
-**Close when:** the box key `props_collect_nfl_2025` reports done and its `recount_162_2_population` (counts only, 162.2's pre-floor population) is pasted here with 162.2's 35-40% beside it; then `props_parlays` coverage is annotated as understated by that difference.
-**Measure:** PROOF (sample sizes) / BREADTH B4.
-
-### GG-2162 — the NFL board producer could not build a ladder from the price archive (found by W167.4)
-**Status:** RESOLVED (W167.4, 2026-12-21; verified on a local copy of the archive, not on the box) · **Severity:** MEDIUM
-**Opened:** 2026-12-21 · W167.4 · **Pillar:** BREADTH (B1 NFL game family)
-**What:** `board_draws/box_sources.NflBoxSource.ladders_at` read `yes_bid_dollars` / `yes_ask_dollars` / `floor_strike`; `archive_market_prices.py` writes `yes_bid` / `yes_ask` and no `floor_strike`. Every rung came out unpriced (72 of 72 games `no_ladder` in the acceptance run). Separate from GG-2161 (pull schedule).
-**Fix:** map the archive names and derive the strike from the ticker; test in `tests/test_w167_4_game_routes.py`.
-
-### GG-2163 — NBA engine draws defaulted to a raw directory without the schedule parquet (found by W167.4)
-**Status:** RESOLVED (W167.4, 2026-12-21; verified locally) · **Severity:** LOW
-**Opened:** 2026-12-21 · W167.4 · **Pillar:** DEPTH (D6)
-**What:** `board_anchor/engine_draws.py` and `scripts/board_draws_produce.py` defaulted the NBA raw path to `data/raw/nba`; the schedule is in `exp_output/NBA_EVENTS/raw`.
-**Fix:** default changed in both.
-### GG-2164 — NFL draws key players by gsis id, the pricer looks them up by Kalshi code: every NFL player-prop rung misses
-**Status:** RESOLVED (W168.1, 2026-12-21; verified locally, not on the box) · `producers._key_by_code` re-keys NFL players by Kalshi code, with a test; NFL run on 26DEC24HOUPHI shows `ok` on REC and RECYDS rungs · **Severity:** HIGH (NFL prop engine price and the routed engine_rung shape never applied)
-**Opened:** 2026-12-21 · W167.2 · **Pillar:** EXECUTION / BREADTH
-**What:** `nfl_engine/draws_adapter.py` stores players under the gsis id (`inputs_stamp["player_codes"]` carries the map);
-`board_draws/price.py` `_player` and `prop_shapes._engine_rung_prices` look up (side, Kalshi code, stat). Every NFL prop row returns
-`player_not_in_draws`: `engine_p` is empty and `nfl REC` / `nfl RECYDS` fall back to a generic shape.
-**Fix:** resolve the Kalshi code to the draws key in one place, or key the draws by code.
-**Close when:** an NFL producer + challenger run shows `prop_shape_status == "ok"` on REC and RECYDS rungs.
-**Measure:** ok rungs / priced rungs for nfl REC + RECYDS (0 / 226 on the 12-21 snapshot).
-
-### GG-2165 — NFL draws carry no tip time: every NFL board prop row has band None
-**Status:** RESOLVED (W168.1, 2026-12-21; verified locally, not on the box) · `finalize` stamps `tip_utc` for every sport, with a test; 192 of 192 NFL rows band T1 with the clock at 14 h before kickoff (at 70 h they are correctly outside every band) · **Severity:** HIGH (no NFL prop row could be ordered or horizon-routed)
-**Opened:** 2026-12-21 · W167.2 · **Pillar:** EXECUTION / BREADTH
-**What:** `board_draws/producers.py` adds `inputs_stamp["tip_utc"]` on its common path; `produce_nfl` does not pass through it, so
-`run_board_challenger.py` computes no band and NFL board rows route `NO_BET started_or_unparseable`.
-**Fix:** stamp `tip_utc` on NFL draws from the schedule.
-**Close when:** NFL challenger rows carry a band.
-**Measure:** NFL prop rows with a band (0 / 372 on the 12-21 snapshot).
-
----
-
 ### GG-2166 — NBA draws producer builds 0 games on the box: the raw files it loads are not there
 **Status:** OPEN · **Severity:** HIGH (the scheduled NBA step will fail every day until fixed)
 **Opened:** 2026-12-21 · W168.1 · **Pillar:** BREADTH

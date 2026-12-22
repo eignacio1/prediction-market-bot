@@ -203,6 +203,321 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 - **why:** W155.5 paused it 2026-12-09 (operator-approved 12-08 22:14 PT: 133 MB at the evening's lowest hour, MLB idle, memory is the gate in front of the NFL ARITH cells, NHL in-play install, props demo orders and Muse logging keys). Every restart path reads the paused status (deploy_restart_policy.t4_mlb_pause), so it stays down until the registry says live. Needs a start box task or the operator's hand; no start task exists yet. | W155.5.
 - **source:** W155.5
 
+### 207 · Depth-aware stake cap before capital scales
+
+- order 104 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-045
+
+### 208 · Retire 00_ADMIN/CHANGELOG.md in favour of DECISION_LOG
+
+- order 105 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-133
+
+### 209 · Duplicate-row check after union merges of ledgers
+
+- order 106 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-151
+
+### 210 · Off-laptop backup of the price archive
+
+- order 107 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-158
+
+### 211 · Doc file:line citation resolver
+
+- order 108 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-160
+
+### 212 · Back up t4_mlb_outcome_store.jsonl off-box
+
+- order 109 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-206
+
+### 213 · Route fee math through quant/money.py
+
+- order 110 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-755
+
+### 214 · mypy ratchet on c4/c5 in CI
+
+- order 111 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-760
+
+### 215 · Audit candlestick callers for over-wide windows
+
+- order 112 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-1284
+
+### 216 · Pre-register a news-timing price-reaction study
+
+- order 113 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-1331
+
+### 217 · Replay FADE once a sport-family shows a positive CI lower bound
+
+- order 114 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-1333
+
+### 218 · Archive observed injury-report publish times (MLB, NBA, NHL)
+
+- order 115 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-1300
+
+### 219 · Longer candle fetch before the next ride hold-out scan
+
+- order 116 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-1292
+
+### 220 · Prop-family candles and the unmatched LACDET event
+
+- order 117 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-1293
+
+### 221 · Resumable low-rate Kalshi candle collector
+
+- order 118 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-1341
+
+### 222 · Rerun NBA availability price join after about 100 games
+
+- order 119 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-1420
+
+### 224 · Widen MLB price-archive hours before 2027 opening day
+
+- order 120 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-326
+
+### 225 · Per-family clock gates for partial-game markets
+
+- order 121 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-327
+
+### 226 · Require lookback and no-data rules in pre-registrations
+
+- order 122 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-340
+
+### 227 · claim_session.sh rejects TBD or open-ended id ranges
+
+- order 123 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-353
+
+### 228 · Require Q1-Q7 evidence at session close
+
+- order 124 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-355
+
+### 229 · Treat T1/T2/T3 rows as one evidence stream
+
+- order 125 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-410
+
+### 230 · Re-verify handoff SHAs at session start
+
+- order 126 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-418
+
+### 231 · Enforce the vps_job rate cap at runtime
+
+- order 127 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-421
+
+### 232 · Check whether the EXP-040 contrast needs a re-run on re-fetched injury reports
+
+- order 128 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-620
+
+### 233 · Require sport arguments, key C7 baselines by sport, move the forecast contract to c3
+
+- order 129 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-674
+
+### 234 · Correct the run_mlb_pregame cron line before MLB 2027
+
+- order 130 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-676
+
+### 235 · Refresh /hygiene, retire the legacy run_t4_live cron, harden root-run services
+
+- order 131 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-677
+
+### B-236 · Backfill NHL events 2015-2024, refit PIT archetypes as a new version
+
+- order 132 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-2026
+
+### B-237 · Wire clv_at_fill into closing_line_read now that taker fills exist
+
+- order 133 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-2062
+
+### B-238 · Find free NBA closing-line history as a router v2 long-history prior
+
+- order 134 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-1936
+
+### B-239 · Parse Kalshi raw history candles into a memory-bounded same-venue prior
+
+- order 135 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-1937
+
+### B-240 · Record filter value on settled rows and pre-register a filter depth for the router tree
+
+- order 136 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-1938
+
+### B-242 · Revisit flat demo orders when an NBA points leaf earns an arm
+
+- order 137 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-2011
+
+### B-243 · Point-in-time NBA shot-zone tables then joint v4 refit
+
+- order 138 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-2016
+
+### B-244 · Free point-in-time 2026 NFL pressure, coverage, snap-share and formation source
+
+- order 139 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-2019
+
+### B-245 · Log queue position and archive trade tape if H-EXEC-5 needs them
+
+- order 140 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-2020
+
+### B-246 · Confirm arm orders reach the five NFL layer-7 cells
+
+- order 141 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-2023
+
+### B-247 · Give built items in the running inventory an evidence path
+
+- order 142 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-2074
+
+### B-248 · Build a pricer for NHL multigame combos
+
+- order 143 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-2082
+
+### B-249 · Derive registered from the registry in the board draws series survey
+
+- order 144 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-2151
+
+### B-250 · Price QB x receiver over factor nodes before any NFL parlay switch-on
+
+- order 145 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-2092
+
+### B-251 · Recount props and parlays coverage
+
+- order 146 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-2156
+
+### B-252 · Set last_verified on LIVING docs or convert them to pointers
+
+- order 147 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-970
+
+### B-253 · Add NHL head coaches and scratches from right-rail to the event store
+
+- order 148 · lane: quant · rank: execution
+- **measure:** PLUMBING: idea parked from the gap sweep; names its measure when it is scheduled
+- **why:** Operator rule 12-21 21:35 PT: a note or design idea is not an open gap
+- **source:** W169.7 / GG-1012
+
 ## PARKED — out of scope until the operator says otherwise
 
 ### B-001 · NBA engine v3 (EXP-044c): installed 11-04 03:30Z; log every game (5 of 11 missed on 11-04, OOM) and read its first week
