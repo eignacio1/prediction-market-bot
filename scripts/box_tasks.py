@@ -186,6 +186,8 @@ TASKS: dict[str, str] = {
     "nba_engine_props_shadow_readback": f"{PY} scripts/nba_engine_props_shadow_install.py readback",
     "nba_engine_props_shadow_uninstall": f"{PY} scripts/nba_engine_props_shadow_install.py uninstall",
     "props_arm_orders_install": f"{PY} scripts/props_arm_orders_install.py install",
+    "engine_orders_replay_read": f"systemd-run --scope -q -p MemoryMax=250M -p MemorySwapMax=0 env {PY} scripts/engine_orders_replay.py",  # W167.1, read-only, COUNTS ONLY (no outcome field): re-routes logged board challenger rows per sport x family x arm
+    "engine_arm_orders_read": f"systemd-run --scope -q -p MemoryMax=120M -p MemorySwapMax=0 env {PY} scripts/run_engine_arm_orders.py --readback",  # W167.1, read-only: event and skip-reason counts of logs/engine_arm_orders/orders.jsonl
     "props_arm_orders_readback": f"{PY} scripts/props_arm_orders_install.py readback",
     "props_arm_orders_uninstall": f"{PY} scripts/props_arm_orders_install.py uninstall",
     "props_arm_orders_counts_read": f"systemd-run --scope -q -p MemoryMax=120M -p MemorySwapMax=0 env {PY} scripts/props_arm_orders_read.py --counts",  # W156.5, read-only, COUNTS AND PRICES ONLY (rule 3; no settlement, no P&L): placed / filled / cancelled per day per prop cell since 12-04, taker share, price source. Streams the order and cancel logs, pages demo fills keeping only our ids; peak RSS printed. Run outside 16Z-04Z; filed by the window

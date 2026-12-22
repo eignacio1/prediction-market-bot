@@ -1778,3 +1778,17 @@ max_age_h = "26"
 schedule = "manual; proposed daily 21:50Z, 30 min after the producer"
 mirrors = []
 command = "cd $PROJ && PM_BOARD_CHALLENGER=on PYTHONPATH=$PYTHONPATH $PYTHON scripts/run_board_challenger.py --board --sport <nba|nfl> --draws-root exp_output/BOARD_DRAWS"
+
+[[component]]
+key = "cron|9,29,49 * * * *|scripts/run_engine_arm_orders.py"
+kind = "cron"
+source = "scripts/run_engine_arm_orders.py"
+status = "paused"
+reviewed = true
+purpose = "W167.1: engine-routed flat $1 DEMO order stream (H-ENGINE-ORDERS-1). BUILT OFF: never installed; PM_ENGINE_ORDER_FAMILIES is empty. The window installs it and names the families (167.4 route table), after board challenger rows exist."
+pillar = "EXECUTION"
+writes = ["logs/engine_arm_orders/orders.jsonl", "logs/engine_arm_orders.log"]
+alarm = "none: paused and unscheduled; when the window installs it, it gets a staleness alarm and a max_age_h in the same PR"
+schedule = "9,29,49 * * * *"
+mirrors = ["deploy/cron.engine_arm_orders"]
+command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"engine_arm_orders\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/engine_arm_orders.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_engine_arm_orders.py >> logs/engine_arm_orders.log 2>&1 ) 9>/tmp/engine_arm_orders.lock"
