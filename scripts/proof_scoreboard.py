@@ -216,7 +216,7 @@ def main(argv=None):
         n_by_id = counts(index, desk)
     else:
         note, n_by_id = "**No shadow ledgers here: n so far is not counted. Run the box key proof_scoreboard_read.**", {}
-    print(render(parse(DOCTRINE.read_text()), n_by_id, today, note))
+    print(render(parse(DOCTRINE.read_text()), n_by_id, today, note))  # ledger-read-ok: the doctrine markdown, not a ledger
     return 0
 
 
