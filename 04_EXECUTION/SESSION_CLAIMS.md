@@ -1801,3 +1801,4 @@
 | 2026-12-22T05:24:08Z | W169.5 | W169.5 lean prints pull + backfill reads prints. PURPOSE: EXECUTION — resting decisions decided (was 0) |
 | 2026-12-22T05:29:45Z | TBD | W169.6 nine OPEN HIGH gaps, per-gap evidence close or fix. PURPOSE: PLUMBING (operator-requested) |
 | 2026-12-22T05:30:34Z | TBD | W169.7 sweep OPEN MEDIUM/LOW/UNSPECIFIED gaps to <100 OPEN. PURPOSE: PLUMBING (operator-requested) |
+| 2026-12-22T06:00:40Z | W169.7 | MERGED: NO — branch `session/20261222T053010Z-w169-7-gap-sweep` awaiting merge — W169.7 gap sweep: OPEN governance gaps 192 -> 95; PR 851 open, not merged (commit `6b740c9`) |

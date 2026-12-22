@@ -38,3 +38,5 @@
 When to bet: 7 of 115 slices did better by waiting, mostly until under 2 hours before start. What to bet: no market group clearly beat the current mix (0 of 32).
 Longshots lost slightly while the rest made slightly money. These are leads to test, not proof. Zero real money at risk.
 The work is in PR #843, not yet merged.
+
+- W169.7 (plumbing): the open problem list went from 192 to 95. No money at risk, nothing installed. Two items worth your attention: a test script counts strike results differently from live, and one setting can switch a "no bet" case back on in demo. The work waits in PR 851 to be merged.

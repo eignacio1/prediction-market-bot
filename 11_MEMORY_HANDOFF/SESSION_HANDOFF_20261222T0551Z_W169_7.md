@@ -1,11 +1,18 @@
----
-block: W169.7
+<!-- session-meta
+task_id: W169.7
+tier: STANDARD
+timestamp: 2026-12-22T06:01:00Z
+commit: 6b740c9
+one_line_summary: W169.7 gap sweep: OPEN governance gaps 192 -> 95; PR 851 open, not merged
+gg_touched: GG status tokens for 97 closures (archive)
+adr_touched: none
+plan_deliverable_moved: no
 vision_pillar: PLUMBING
-gap_measure: OPEN entries in 03_DECISIONS/GOVERNANCE_GAP_LOG.md
-gap_delta: 192 -> 95 (97 net closed)
-pattern_sweep: not applicable (no code defect fixed; status tokens only). Gap index, backlog .md regenerated.
-surface_delta: 0 (no live component)
----
+gap_measure: PLUMBING
+gap_delta: none on pillar measures; OPEN gaps 192 -> 95 (GOVERNANCE_GAP_LOG.md)
+pattern_sweep: n/a (no defect fixed)
+surface_delta: 0
+-->
 
 # W169.7 handoff (gap sweep, PLUMBING)
 
@@ -51,3 +58,11 @@ The safety line arrived after six batches: 25 closures were reopened, GG-257 rel
 - Triage script is `scripts/gap_sweep_triage.py`, not under `12_EXPLORATORY/` (isolation fence test).
 - Seen, not touched: the session scan shows doctrine freshness RED on 13 of 13 files and the CLAUDE.md Right-now block RED.
 - Box reads: none. Nothing to run or install.
+
+## Strategic decisions
+| Decision | Reference |
+|---|---|
+| Operator safety line on the gap rule, verbatim | DECISION_LOG 2026-12-22 |
+
+**One thing pending:** merge PR #851 (T-1753; the block said PR then end). Merging main can restart t4-mlb (GG-432).
+**Resume:** `gh pr view 851`
