@@ -1,10 +1,21 @@
 # W167.3 handoff — DEPTH, NFL availability (2026-12-22 01:39Z)
 
+<!-- session-meta
+task_id: W167.3
+tier: STANDARD
+timestamp: 2026-12-22T01:39:00Z
+commit: 6194628
+one_line_summary: W167.3: NFL inactives enter player layer (PIT, unwired); teammate log loss worse, not a test. PR #840 open
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
 vision_pillar: DEPTH
 gap_measure: D1 (factor classes a pre-game model conditions on)
 gap_delta: NFL player layer can now condition on personnel/availability (inactives, point-in-time). Player props only; no live run reads it yet, so D6 is unchanged.
-surface_delta: none (no new cron, service, box key or PM_* switch)
 pattern_sweep: searched for "NO reader" / inactives notes. `snapshots.py` updated. `02_ARCHITECTURE_DESIGN/MUSE_CONSUMERS.toml` (nfl inactives, "No consumer planned") is now out of date and is not this block's file; it also says Muse stopped these files 11-23, but 12-17 and 12-20 files exist.
+surface_delta: none (no new cron, service, box key or PM_* switch)
+-->
+
 
 ## Built
 - `nfl_engine/player_layer.py`: versioned input `nfl_availability_w167_3` (`inactives_as_of`, `apply_inactives`). Frozen artifact unchanged.
@@ -27,3 +38,13 @@ Only a snapshot stamped strictly before the price time, at most 3 days old; late
 - No real Muse file in the new NBA lineup format has been seen.
 - Wiring into `board_draws` / `box_sources` is another block's file.
 - TO RUN: nothing.
+
+## Strategic decisions
+| Decision | Rationale | Reference | Owner |
+|---|---|---|---|
+| Redistribution stays unwired | Teammate log loss worse descriptively; rule not fitted | RESULT.md | window |
+| No `nfl:practice` family | Muse doc states no fields | MUSE_MONDAY_2026-12-21 | window |
+
+Paper bets vs G6: not re-checked (no betting path touched). Full test suite not run; prepush_check CLEAN (761 passed, 3 skipped).
+**One thing pending:** merge PR #840 (not merged: the block ends at PR, without waiting on CI).
+**Resume:** `gh pr view 840`.
