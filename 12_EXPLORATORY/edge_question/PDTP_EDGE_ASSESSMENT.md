@@ -163,3 +163,23 @@ Combo collateral and settlement lag; correlated nightly losses; adverse selectio
 ## 11. Self-assessment (PDTP 11)
 
 **Score 6/10.** Weakest point: T1 rests on one post-hoc cell and one preprint I read in part, both gross of what a quoter would face. **Residual risks:** combo markup not collectible; the blend nulls I cite are small-sample for NBA; 170.x results reorder T4-T6 or raise T5. **Would change my mind:** forward combo prints at fair (drop T1), a blend clearing costs on any family (T3 first), or a frozen pooled test passing (the taker book returns). **Next iteration:** fold in 170.1-170.4 and the 01-05 looks.
+
+## 12. Execution risks in the sequence (deliverable f)
+
+Sources: [window errors](../../04_EXECUTION/WINDOW_ERROR_LOG.md) W110-W120, [directives](../../04_EXECUTION/OPERATOR_DIRECTIVES.md).
+
+| Recurred pattern | Where it sinks this plan |
+|---|---|
+| Steps written from the plan, not the state of the thing (W110, W111; same class as W105, W107) | 171 and 174-176 lean on box stores, a trade tape and box keys that may not exist |
+| Data pulls never costed (W112) | Combo prints and tape history: a wave stalls in collection |
+| Sent on unlanded work (W119) | 171 ledger → 174 quoter → 177 adverse selection is one chain |
+| Fixes crowd out results (W114) | Recorder, ledger and quoter are all buildable without ever testing T1 |
+| Test-scoped limit applied to everything (W113) | Sealing for T1's preregistration could starve other arms |
+| Claims from memory or handoffs (D-24, "the most repeated window error") | A T1 or T2 verdict carried forward unread |
+
+One more, by design: waves 173, 177 and 179 wait on future dates, which D-28 forbids inside a block. The window writes each look only after its data exists.
+
+**Two operating changes** (checks, not new rules; the rule list is capped at ten):
+
+1. **An `Inputs:` line per block, enforced by `wave_preflight_check.py`:** where each store, file or box key is, its main SHA or row count read today, and pull cost (calls × rate). A missing line fails the draft. Today the script checks that names exist, not that data does.
+2. **One forward-look ledger**, read at every wave close: each look's date, required n, nights and rows captured so far, and capture job. A night with games and no rows is red. No look block is drafted below n, and a silently dead recorder costs one wave, not the whole window.
