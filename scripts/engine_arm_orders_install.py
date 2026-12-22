@@ -13,6 +13,7 @@ Exit code is 0 in every outcome except a crontab write that did not verify.
 from __future__ import annotations
 
 import sys
+from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -132,9 +133,13 @@ def readback() -> int:
         print("  %s  %d bytes  mtime %s" % (f.name, f.stat().st_size, datetime.fromtimestamp(f.stat().st_mtime, timezone.utc).strftime("%Y-%m-%dT%H:%MZ")))
     if not d.exists():
         print("  logs/engine_arm_orders: (none yet)")
-    print("\nLOG TAIL (logs/engine_arm_orders.log), error lines in last 500: %s" % (
-        sum(1 for l in LOG.read_text().splitlines()[-500:] if "Traceback" in l or "ERROR" in l) if LOG.exists() else "no log"))
-    print("\n".join(LOG.read_text().splitlines()[-6:]) if LOG.exists() else "  (no log yet)")
+    if LOG.exists():
+        with LOG.open(errors="replace") as fh:
+            tail = [l.rstrip("\n") for l in deque(fh, maxlen=500)]
+        print("\nLOG TAIL (logs/engine_arm_orders.log), error lines in last 500: %d" % sum(1 for l in tail if "Traceback" in l or "ERROR" in l))
+        print("\n".join(tail[-6:]))
+    else:
+        print("\nLOG TAIL: no log yet")
     return 0
 
 
