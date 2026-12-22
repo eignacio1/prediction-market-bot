@@ -691,3 +691,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** LOOK_DAY.md (W157.1, 12-10) listed 13 looks and the read-only task that prints them (`first_look_verdicts_read`). It was last filed on 11-03. The handoff also carried registry 129 (171 on main since 12-16), R2 140 from an inventory generated 12-19, and "65 / 72 running" from a 12-09 box read, all presented as handoff-time values.
 - **Fixed:** the task run (20261222T215033Z), verdicts recorded, registry rows E02-E04 / E07 / E08, the queue table with each value's own source date, RUNNING_INVENTORY.json regenerated (`--check` passes).
 - **Rule:** WINDOW_RULES 1. No new rule. The instrument is the forward-look ledger: a look whose manifest exists on the box and has no row in DECISION_LOG is red. A figure's date is the date of the box read under it, never the date the script printed it.
+
+## W123 - 2026-12-22 22:07Z (SW-12) - my first push to main broke one test: prepush was CLEAN, CI was not
+- **What:** 71e36660 moved E02 to its closed status; `tests/test_w170_2_proof_scoreboard.py` names E02 as a live row. Prepush picks tests by changed `.py` files, so an edit to HYPOTHESIS_DOCTRINE.md selected none. Same class as W97 and W106. Main was red for under half an hour; no terminal was running a wave.
+- **Fixed:** the test names E12 (runs to 2028); the test is now in prepush's invariant list, so a doctrine edit runs it.
+- **Rule:** none new (Hard Rule 17: a failure CI finds that prepush missed is added to prepush the same day).

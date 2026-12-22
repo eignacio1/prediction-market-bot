@@ -14,7 +14,7 @@ def test_every_live_doctrine_row_is_listed():
     rows = ps.parse(ps.DOCTRINE.read_text())
     out = ps.render(rows, {}, date(2026, 12, 22))
     ids = {r["id"][:-len(" prereg")] if r["id"].endswith(" prereg") else r["id"] for r in rows if ps.is_live(r["status"])}
-    assert {"H-POOLED-1", "H-DESK-LATE-1", "E02"} <= ids
+    assert {"H-POOLED-1", "H-DESK-LATE-1", "E12"} <= ids   # E12 (NHL, EXP-036) runs to 2028; E02 closed at its second look 12-22
     for i in ids:
         assert out.count("\n| %s |" % i) == 1, i
 
