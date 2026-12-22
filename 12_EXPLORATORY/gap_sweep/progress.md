@@ -6,3 +6,64 @@
 - batch 6: closed 18, OPEN now 90
 - batch 7: closed 10, OPEN now 105
 - batch 8: closed 10, OPEN now 95
+
+## Audit list: every ARTIFACT / SUPERSEDED closure (58). Reopen any that is wrong.
+
+- GG-027 CLOSED-AS-SUPERSEDED: src/prediction_market_bot/nba_engine/engine.py (ADR-0073); NBA modelling rebuilt on the game engine; old PAM wiring is not the NBA path
+- GG-133 CLOSED-AS-ARTIFACT: 00_ADMIN/CHANGELOG.md last dated 2026-05-30; stale document only; affects nothing live or tested; backlog B-208
+- GG-137 CLOSED-AS-ARTIFACT: c2_feature_store/mlb_features.py:69; unused candidate column, not used in live pricing
+- GG-160 CLOSED-AS-ARTIFACT: T-415 fixed the cited lines; tooling idea, no concrete defect; backlog B-211
+- GG-162 CLOSED-AS-SUPERSEDED: scripts/lib/gg_id_uniqueness_check.py (GG-199), docs_guard.yml; duplicate GG ids are detected in CI and the session scan
+- GG-167 CLOSED-AS-ARTIFACT: scripts/ops/vps_deploy.sh records pull_failed; an untracked collision fails loudly and is recoverable
+- GG-177 CLOSED-AS-ARTIFACT: scripts/session_end_prep.sh; false advisory message only; nothing live or tested affected
+- GG-756 CLOSED-AS-SUPERSEDED: src/prediction_market_bot/nba_engine/engine.py (ADR-0073); NBA shipped its own engine
+- GG-759 CLOSED-AS-ARTIFACT: src/prediction_market_bot/t4_fill_status.py BOT_ENV comment; stale comments only
+- GG-760 CLOSED-AS-ARTIFACT: no mypy step in .github/workflows; type debt with no shown bug; backlog B-214
+- GG-766 CLOSED-AS-ARTIFACT: seen only in an off-pin audit venv (pandas <2.3 pin); no product defect shown
+- GG-914 CLOSED-AS-SUPERSEDED: W130.4 H-DEPTH-PAM-5, scripts/run_nba_engine_props_shadow.py:263-272; PAM is piped into the NBA engine
+- GG-1000 CLOSED-AS-ARTIFACT: Cloudflare 403 is an external source limit; source-card note, no code defect
+- GG-289 CLOSED-AS-ARTIFACT: the commits are on main; harness permission behaviour, no repo defect
+- GG-331 CLOSED-AS-ARTIFACT: price archive is gitignored by design, --archive flag exists; worktree convenience, no defect
+- GG-342 CLOSED-AS-ARTIFACT: remote branch list only; hygiene chore, nothing live or tested affected
+- GG-353 CLOSED-AS-ARTIFACT: scripts/claim_session.sh:21; process hardening, not a live or tested defect; backlog B-227
+- GG-355 CLOSED-AS-ARTIFACT: scripts/close_session_claim.sh has no Q1-Q7 step; missing process check, no concrete defect; backlog B-228
+- GG-356 CLOSED-AS-ARTIFACT: claim and close scripts retry a rejected push; observation of one transient push error
+- GG-410 CLOSED-AS-ARTIFACT: nfl_forecaster.py:35, mlb_forecaster.py:159; frozen-model design observation; backlog B-229
+- GG-418 CLOSED-AS-ARTIFACT: no file or job named beyond handoffs; handoff process note; backlog B-230
+- GG-421 CLOSED-AS-ARTIFACT: scripts/vps_job.py:108-135; ad-hoc launcher limitation, no running job affected; backlog B-231
+- GG-674 CLOSED-AS-ARTIFACT: venue_adapter.py:105 NBA defaults; MLB runner passes MLB explicitly; layering smell, no wrong live behaviour; backlog B-233
+- GG-676 CLOSED-AS-ARTIFACT: deploy/cron.conf:126; MLB idle; nothing live affected; backlog B-234
+- GG-677 CLOSED-AS-ARTIFACT: .claude/commands/hygiene.md, deploy/cron.conf:110, deploy/t4-mlb.service:8; hygiene items with no shown effect on a live result or test; backlog B-235
+- GG-970 CLOSED-AS-ARTIFACT: scripts/doc_registry.py:73-80 alarms on staleness; ticket B-252; verification chore, no code defect
+- GG-1012 CLOSED-AS-ARTIFACT: scripts/data_offload.py:427 fetches right-rail officials; ticket B-253; depth idea, not a defect
+- GG-1014 CLOSED-AS-SUPERSEDED: W136.2; scripts/pam_nhl_pit_build.py and H-DEPTH-PAM-6/8 splits; NHL PAM rebuilt point-in-time
+- GG-1064 CLOSED-AS-SUPERSEDED: W89.5 12_EXPLORATORY/nba_pam_mass_tier/w89_join.py; cross run from public data instead
+- GG-1283 CLOSED-AS-ARTIFACT: two preseason events excluded by the study date window; no defect
+- GG-1331 CLOSED-AS-ARTIFACT: entry names no file or job; design idea, unmeasured routing condition; backlog B-216
+- GG-1332 CLOSED-AS-SUPERSEDED: W90.3 12_EXPLORATORY/momentum_j/results_W90.md; the wave it deferred to ran the measurement
+- GG-1333 CLOSED-AS-ARTIFACT: FADE gated by W88.3 skill, per the entry; deferred analysis, no defect; backlog B-217
+- GG-1300 CLOSED-AS-ARTIFACT: 12_EXPLORATORY/momentum_j/core.py proxy; deploy news crons; data wish, no live defect; backlog B-218
+- GG-1292 CLOSED-AS-ARTIFACT: one-off W90.1 scan; low-power observation, not a defect; backlog B-219
+- GG-1293 CLOSED-AS-ARTIFACT: W90.1 to-do list; item 5 keeps GG-1254; no concrete live defect; backlog B-220
+- GG-1341 CLOSED-AS-ARTIFACT: external Kalshi rate limit; constraint and collector idea; backlog B-221
+- GG-1420 CLOSED-AS-ARTIFACT: deploy/cron.conf:663 logs forward quotes; data wait, no defect; backlog B-222
+- GG-1390 CLOSED-AS-ARTIFACT: factors_applied.py:5; ROLLING_BACKLOG B-016; data-source limitation already ticketed
+- GG-1896 CLOSED-AS-SUPERSEDED: coverage.order_evidence reads layer 6 from the arm order log, sized by arm_orders.py via row_sizing; shadow-row size_for no longer needed
+- GG-1936 CLOSED-AS-ARTIFACT: data wish, no file defect; ticket B-238; not a defect
+- GG-1937 CLOSED-AS-ARTIFACT: design idea, nothing running is broken; ticket B-239; not a defect
+- GG-1938 CLOSED-AS-ARTIFACT: router v2 pre-registration is frozen without a filter depth; ticket B-240; design extension
+- GG-1959 CLOSED-AS-SUPERSEDED: scripts/ops/vps_deploy.sh cron every 5 min; RUNTIME_REGISTRY.toml:480-492; box pulls main automatically
+- GG-2010 CLOSED-AS-SUPERSEDED: B-152 leaf_map_v2 shadow challenger; missing v1 leaves are intended freeze behaviour
+- GG-2011 CLOSED-AS-ARTIFACT: leaf_maps/nba_props_v2.json supplies props layers 4-5; ticket B-242; coverage observation by design
+- GG-2016 CLOSED-AS-ARTIFACT: engine v4 is flag OFF (PM_NBA_V4); ticket B-243; data limitation
+- GG-2019 CLOSED-AS-ARTIFACT: pam/nfl_pit_archetype.py proxy is declared; ticket B-244; data limitation
+- GG-2020 CLOSED-AS-ARTIFACT: limits of a descriptive read, book_at_submit logged on current orders; ticket B-245; no concrete defect
+- GG-2022 CLOSED-AS-ARTIFACT: B-151 and B-152 took the actionable parts; frozen-map coverage, not a defect
+- GG-2023 CLOSED-AS-ARTIFACT: coverage observation on five NFL cells; ticket B-246; no concrete defect
+- GG-2026 CLOSED-AS-ARTIFACT: entry declares a registered data limitation, no defective path; ticket B-236; feature limitation, not a defect
+- GG-2062 CLOSED-AS-ARTIFACT: clv_at_fill at decision_trees/earned_leaf_taker.py:114 is an unread descriptive helper; ticket B-237; nothing wrong runs
+- GG-2074 CLOSED-AS-ARTIFACT: scripts/running_inventory.py NO_PATH reasons enforced by test; ticket B-247; telemetry bookkeeping, no defect
+- GG-2082 CLOSED-AS-ARTIFACT: unbuilt NHL combo pricer; ticket B-248; not a defect
+- GG-2151 CLOSED-AS-ARTIFACT: scripts/board_draws_series_survey.py:81 one-off report wording; ticket B-249; survey wording limit
+- GG-2092 CLOSED-AS-ARTIFACT: decision_trees/prop_shapes.py:342 qb_x_receiver wired=False, NFL combo jobs paused; ticket B-250; no live consumer
+- GG-2156 CLOSED-AS-SUPERSEDED: W164.3; quant/props_candles.py and 12_EXPLORATORY/props_collect; ticket B-251; historical fallback added
