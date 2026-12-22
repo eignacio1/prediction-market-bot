@@ -452,7 +452,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.mode == "history":
             if args.want:
-                want = {k: v[:2] for k, v in json.loads(args.want.read_text()).items()}
+                want = {k: v[:2] for k, v in json.loads(args.want.read_text()).items()}  # ledger-read-ok: a ticker list of a few MB, not a ledger
             else:
                 globs = args.ledger_glob or ["exp_output/PREGAME_SHADOW/settled/*.jsonl", "data/shadow/nhl/NHL_*.jsonl"]
                 streams = args.stream or [Path("logs/arm_orders/orders.jsonl"), Path("logs/props_arm_orders/orders.jsonl")]
