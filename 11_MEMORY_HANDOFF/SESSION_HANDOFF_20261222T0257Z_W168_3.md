@@ -41,3 +41,5 @@ Merge PR #843, then run the two box keys.
 
 ## Resume
 `gh pr view 843`
+
+Close-out incomplete: PR #843 not merged; generator and closure row skipped (the landed gate needs a clean prepush; 9 pre-existing failures block it).
