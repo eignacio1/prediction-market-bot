@@ -5,7 +5,7 @@ and no new ones are written. A wave adds only its block-ownership table, in its 
 apply as always. Anything a script enforces is not repeated here.
 
 1. **Delivery is Hard Rule 17.** Run `python3 scripts/prepush_check.py` until it says CLEAN. A failure that also fails on origin/main shows
-   as PRE-EXISTING. Then push ONCE, open the PR, write the handoff, and END. Never wait on CI.
+   as PRE-EXISTING. Then push ONCE, open the PR, write the handoff, and END. Never wait on CI. Close-out is `/session-end` (rewritten 12-22).
 2. **Box runs are yours.**
    - Commit `04_EXECUTION/BOX_TASKS/requests/<stem>.toml` straight to main (docs-only), one per push, outside 16Z-04Z, and read `results/`.
    - A key you need that is not on main yet goes in your PR; list it as TO RUN.
@@ -21,7 +21,7 @@ apply as always. Anything a script enforces is not repeated here.
    INTO your branch before the push. Never force-push, `git add -A` or `stash`.
 6. **Unchanged:** challenger only; Kelly 0; no real capital; the window installs; a new `PM_*` switch is classified in
    `scripts/running_inventory.py` (prepush_check fails otherwise).
-7. **Methods.** Every block's `METHODS:` line names sections of `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md` (PDTP Category 02).
+7. **Methods.** Every block's `METHODS:` line names sections of `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md`. It is light: not a PDTP run.
    - Load them before building, and work as the leading expert in your exact problem.
    - Search the web for current best practice on your specific question, 10 minutes at most.
    - In the handoff, name the method you used, why, and which of the section's failure modes you checked.

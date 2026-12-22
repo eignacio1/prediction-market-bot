@@ -134,7 +134,8 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
 - **Every block deploys the best its domain offers** (operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer for
   resources --- the concept of: you're the most influential and knowleadgable Marine Biologist the world has ever known, oh and by the way
   your brain is a supercomputer and your canvas is the world wide web"; 21:52 PT: "We built quick but we need the quality to match our
-  agility"). PDTP Category 02 (Knowledge Loading) applied per domain: `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md`. Every block carries a
+  agility"). The methods per domain live in `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md` (one idea from PDTP's Knowledge Loading). Full PDTP
+  stays a tool, never a per-block mandate (21:53 PT: "PDTP - and all it's structure -- is supposed to be a tool, not a mandate"). Every block carries a
   `METHODS:` line, and the wave checker refuses one without it.
 - **A gap is OPEN only while it is consequential now** (operator 12-21 21:35 PT: "are you really telling me we have 189 gaps that are so
   consequential at this current stage ..."; yes 21:37 PT). A concrete defect on main today that affects something live or a test stays OPEN
