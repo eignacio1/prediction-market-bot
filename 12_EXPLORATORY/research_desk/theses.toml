@@ -97,3 +97,17 @@ measure = "paired net per opportunity per contract after the exact fee and the s
 consequence = "input to the G6 sizing ADR"
 zone = "EXPLORE"
 status = "STATED"
+
+[[thesis]]
+id = "DESK-FLB"
+source = "structure"
+axis = "What"
+locus = "NFL team total, mid 0.9-1, before start"
+mechanism = "Favourite-longshot bias: takers overpay for longshots, so the near-certain YES rung is underpriced."
+arm = "RIDE"
+baseline = "no bet"
+candidates = ["buy_yes_mid_ge_090_30m", "buy_yes_mid_ge_090_2h"]
+measure = "net per contract at the touch after the exact taker fee, clustered by game"
+consequence = "pass on a forward test: ride arm for the leaf; else hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"

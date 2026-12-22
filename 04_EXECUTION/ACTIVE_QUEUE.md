@@ -87,7 +87,7 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 
 ---
 
-## ▶ NOW — WAVE 170 · SW-11 (last wave) · five blocks, 170.1-170.5 (operator 12-22 10:02 PT: "make it count ... 5 blocks")
+## ▶ NOW — WAVE 170 · SW-11 (last wave) · seven blocks, 170.1-170.7 (operator 12-22 10:02 PT: "make it count ... 5 blocks"; 170.6-170.7 added 11:39 PT: "take advantage of the fact that YOU have context within this window")
 
 **Wave 169 close (12-22 ~18:45Z, #855).**
 - **Gone:** parlays are not shown rich (169.1: demo's RFQ quote is a stub; public combo prices sit near their hit rates; H-COMBO-FADE-1
@@ -123,6 +123,8 @@ PREREG is the window's or SW-12's.
 | 170.3 | new `12_EXPLORATORY/info_arrival/` |
 | 170.4 | new `12_EXPLORATORY/line_moves/`, its DESK registry entries |
 | 170.5 | new `12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md` |
+| 170.6 | new `scripts/land_wave.py`, new `tests/test_land_wave.py` |
+| 170.7 | `scripts/distance_to_optimum.py` (R1 / R2 only), new `scripts/running_inventory_read.py`, new `tests/test_running_r1.py` |
 
 `scripts/box_tasks.py`: each block adds only its own read keys.
 
@@ -302,6 +304,89 @@ READ FIRST:
    2,500 words at most. Assumptions are marked.
 
 Handoff (/session-end): the top three theses and the first three waves of the sequence, in ten lines.
+END OF BLOCK
+```
+
+---
+
+### W170.6 — LANDING A WAVE BECOMES ONE SCRIPT (what the window did by hand five times, with its mistakes)
+
+```
+W170.6 - PLUMBING - MODEL: Sonnet - ~3 h
+PURPOSE: PLUMBING — every wave lands as one integration PR (WINDOW_RULES 6). SW-11 did this by hand for Waves 166-169 and erred almost
+every time:
+- duplicate gap ids across two PRs (W167: GG-2162 / 2163);
+- a gap log edited by two blocks that both ran the retire step (W169: merged by entry id);
+- `scripts/box_tasks.py` with both sides adding keys;
+- DECISION_LOG conflict markers committed;
+- a prepush FAIL missed by truncating output (W168);
+- window pushes to main re-conflicting the land-all PR (W119).
+
+Make landing one script that does the safe merges, refuses the unsafe ones, and reports.
+METHODS: M9 (scripted, idempotent, refuses rather than guesses). Work as the leading release engineer for a monorepo with many
+concurrent branches. Spend up to 10 minutes searching for how merge queues resolve append-only files.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M9; WINDOW_RULES 6; WINDOW_ERROR_LOG W115, W116, W119; DECISION_LOG rows for the 167-169 land-alls
+(each lists the conflicts met); `scripts/retire_resolved_gaps.py`, `scripts/generate_gap_arm_index.py`,
+`scripts/lib/gg_id_uniqueness_check.py`, `scripts/prepush_check.py`.
+
+1. **A new `scripts/land_wave.py <pr> [<pr> ...]`:**
+   - **setup:** makes a worktree from origin/main on branch `w<wave>-land-all` and merges each PR head in order;
+   - **append-only markdown** (DECISION_LOG, SESSION_CLAIMS, the PLAN / TODO_NEXT / MEMORY_BANK nav lines, ACTIVE_QUEUE_ARCHIVE):
+     keeps both sides, in order, markers removed;
+   - **gap log, archive and arm index:** merges by entry id. Base is ours; an entry changed only on theirs takes theirs; an entry changed
+     on both is a stop. Then it runs the retire step once, regenerates the arm index and runs the uniqueness check;
+   - **`box_tasks.py` TASKS, `RUNTIME_REGISTRY.toml` entries, `deploy/*.env` lines:** takes the union when both sides only ADD distinct
+     keys. The same key edited two ways is a stop;
+   - **new GG ids:** the same new id in two PRs gets renumbered in the later PR's files, and the report says so;
+   - **anything else:** a stop, listing the files;
+   - **the end:** runs `prepush_check.py` and prints EVERY FAIL line with its PRE-EXISTING classification. It opens the PR with a body
+     listing merges, resolutions, renumbers and the prepush verdict. It never merges to main.
+2. **Tests** (a new `tests/test_land_wave.py`) on throwaway fixture repos: append-only union; a gap-log by-id merge where both sides
+   retired entries; a box_tasks union; the same key edited two ways (stop); a duplicate new GG id (renumber); a non-append conflict
+   (stop).
+3. Replay it on the real Wave 169 PRs (#848-#854, heads still on origin), in a scratch worktree, never pushed. It must reproduce #855's
+   open-gap count (87) and key set.
+
+Handoff (/session-end): the replay result against #855, the test list, and what was not verified.
+END OF BLOCK
+```
+
+---
+
+### W170.7 — BUILT VS RUNNING (R1 / R2): THE NUMBER THAT WOULD HAVE CAUGHT "THE ENGINES WERE NEVER SCHEDULED"
+
+```
+W170.7 - BREADTH - MODEL: Sonnet - ~3 h
+PURPOSE: BREADTH — the operator defined R1 / R2 on 12-08 (CLAUDE.md, RUNNING): every built component counted as running green / built OFF
+/ installed-not-writing, and each OFF item with the gate it waits on and its age. It was "computed by B-203; reported n/a until then",
+and it never was. That is how the producer and board challenger sat "default OFF, never scheduled" until W168 found them. Compute it
+from box readbacks, never from registry status (GG-2013).
+METHODS: M9 (measure on the box; a status flag is not evidence), M1-style honesty about "unknown" (a component with no readback counts as
+unknown, never as running). Work as the leading SRE for a fleet of batch jobs.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M9; CLAUDE.md "RUNNING — built vs running"; `scripts/distance_to_optimum.py` (B1H row check,
+`B1H_LEDGER_ROOTS`); `02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml`; `scripts/running_inventory.py` (PM_* switches); `scripts/box_tasks.py`
+(`*_install` / `*_readback` keys).
+
+1. **Inventory.** Every built component by kind:
+   - cron / service / workflow (RUNTIME_REGISTRY);
+   - model / engine (the board producers per sport);
+   - order path (arm, props, engine, props-shape, combo streams);
+   - logging key;
+   - tree split behind a switch (default-OFF PM_*);
+   - box install (an `*_install` key).
+
+   Each gets the file or log it should write.
+2. **Box readback.** A new `scripts/running_inventory_read.py` plus box key `running_inventory_read` (read-only, MemoryMax 200M): per
+   component, the newest row timestamp it wrote and the row count in the last 48 h. No outcome is printed.
+3. **R1 / R2 in `scripts/distance_to_optimum.py`:** R1 = running green ÷ built, per kind, never pooled. R2 = each OFF item with its gate
+   (memory, approval by name, a look, a switch, a defect) and its age in days. A component without a readback counts as UNKNOWN, never
+   running. Tests on fixtures go in a new `tests/test_running_r1.py`.
+4. **Today's numbers:** run it on the box result if the key has run (window), else on a local fixture. In the handoff, list the five
+   oldest OFF items with their gates.
+
+Handoff (/session-end): R1 per kind, the R2 list, and what was not verified.
 END OF BLOCK
 ```
 

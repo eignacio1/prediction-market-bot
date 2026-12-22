@@ -17,6 +17,7 @@
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
 **Last reviewed:** 2026-12-22T20:25:00Z (W170.4 — W170.4: no follow-the-move rule survived; one fade cell beats ride but loses 5.6c after costs (EXPLORATORY).) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T2025Z_W170_4.md` for full session detail.
+**Last reviewed:** 2026-12-22T19:35:00Z (W170.1 — W170.1 market calibration: one thin net survivor (NFL team total 90-100c, 2h); CONFIRM prereg drafted, not frozen) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T1935Z_W170_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.

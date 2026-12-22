@@ -1832,3 +1832,15 @@
 | 2026-12-22T18:49:19Z | W170.3 | STANDARD — W170.3 info-arrival event study (12_EXPLORATORY/info_arrival/RESULT_W170_3.md) — FOR D3/PROOF (availability: timing edge vs pre-game prior) — price move before vs after Muse snapshot time |
 | 2026-12-22T18:49:26Z | TBD | W170.5 PDTP edge assessment (MODEL lane). PURPOSE: PROOF — where the edge comes from, ten-wave sequence; deliverable 12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md |
 | 2026-12-22T18:50:08Z | W170.4 | W170.4 DESK-MOVE momentum vs reversal, paired vs RIDE through desk harness. PURPOSE: EXECUTION (momentum arm net per contract by leaf) |
+| 2026-12-22T19:21:28Z | W170.2 | CLOSED — merge confirmed, HEAD (721f9e7) is ancestor of origin/main — Ladder consistency check: 1 net violation in 761 games, no arm; PR #857 open |
+| 2026-12-22T19:32:04Z | W170.1 | CLOSED — W170.1 market calibration: one thin net survivor (NFL team total 90-100c, 2h); CONFIRM prereg drafted, not frozen (commit `57247de`) |
+| 2026-12-22T19:23:37Z | W170.2-ADDON | W170.2 add-on: prints check on ladder violations; proof_scoreboard.py + box key. PURPOSE: PROOF P1/P2/P3 |
+| 2026-12-22T19:37:14Z | W170.3 | CLOSED — merge confirmed, HEAD (641b6ec) is ancestor of origin/main — availability news is a pre-game prior, not a timing edge; Muse schedule recommendation written; PR 858 open |
+| 2026-12-22T19:39:42Z | W170.1 | CLOSED — merge confirmed, HEAD (e5b26c9) is ancestor of origin/main — market calibration measured; thin net survivor; prereg drafted, not frozen; PR 859 open |
+| 2026-12-22T19:39:54Z | W170.1 | MERGED: NO — branch `session/20261222T184856Z-w170-1-market-calibration` awaiting merge (PR #859 open). Corrects the CLOSED row for W170.1 just above: its ancestor check ran from a detached origin/main checkout, not this branch. |
+| 2026-12-22T19:42:12Z | W170.2-ADDON | CLOSED — merge confirmed, HEAD (291e152) is ancestor of origin/main — W170.2 add-on: the one ladder violation never traded on the tape; PROOF scoreboard lists 74 hypotheses |
+| 2026-12-22T19:42:36Z | TBD | STANDARD — W170.7 running inventory R1/R2 from box readbacks — FOR BREADTH (R1/R2) |
+| 2026-12-22T19:43:33Z | TBD | W170.6 land_wave.py: one integration PR per wave by script, safe merges only. PURPOSE: PLUMBING |
+| 2026-12-22T20:09:17Z | W170.6 | CLOSED — merge confirmed, HEAD (16231f2) is ancestor of origin/main — PR #860: land_wave.py + tests; Wave 169 replay matches #855 (OPEN 87) |
+| 2026-12-22T20:13:11Z | W170.1 | CLOSED — merge confirmed, HEAD (0b2b310) is ancestor of origin/main — market calibration merged (PR 859); thin net survivor; prereg drafted, not frozen; flb_confirm_read TO RUN |
+| 2026-12-22T20:14:09Z | W170.6 | MERGED: NO — PR #860 open, branch `session/20261222T194324Z-w170-6-land-wave` (16af223) not on origin/main. CORRECTS the 20:09:17Z CLOSED row: it was written from an origin/main checkout, so it checked 16231f2, not this branch. |
