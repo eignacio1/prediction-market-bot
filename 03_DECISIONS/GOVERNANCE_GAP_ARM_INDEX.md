@@ -2,7 +2,7 @@
 
 Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 140 of 150 are auto and unreviewed.
 
-**Counts:** Core=103 (68 OPEN), MLB=18 (4 OPEN), NBA=17 (7 OPEN), NHL=12 (6 OPEN) — 150 live gaps.
+**Counts:** Core=103 (68 OPEN), MLB=18 (4 OPEN), NBA=17 (6 OPEN), NHL=12 (6 OPEN) — 150 live gaps.
 
 ## Core (103)
 
@@ -149,7 +149,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2070 — OPEN · MEDIUM _(auto)_: Muse's NBA lineups source (parlae.io) is gone: both 12-08 slots MISSED, and no NBA lineup or referee snapshot 
 - GG-2081 — OPEN · MEDIUM _(auto)_: Two pot-of-gold writers have no memory or disk bound the window can read: the NBA combo run line carries no RS
 - GG-2091 — OPEN · LOW _(auto)_: NBA player points over-link to the team total and teammates' points are too negative; the latent-scale route t
-- GG-2166 — OPEN · HIGH _(auto)_: NBA draws producer builds 0 games on the box: the raw files it loads are not there
+- GG-2166 — RESOLVED · HIGH _(auto)_: NBA draws producer builds 0 games on the box: the raw files it loads are not there
 
 ## NHL (12)
 

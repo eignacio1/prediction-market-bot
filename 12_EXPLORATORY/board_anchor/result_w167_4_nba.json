@@ -558,5 +558,179 @@
     0.0012620311670937068
    ]
   }
+ },
+ "w169_3_level_rescore": {
+  "moneyline": {
+   "offset_on_anchored": -0.0,
+   "dates": "after 2026-11-30 .. 2026-12-20",
+   "route": "generic",
+   "status": "routed",
+   "frozen_route": "generic",
+   "frozen_status": "routed",
+   "n": 224,
+   "games": 112,
+   "yes_rate": 0.5,
+   "logloss": {
+    "e": 0.65154,
+    "anchored": 0.65154,
+    "g": 0.6439,
+    "m": 0.66204
+   },
+   "mean_p": {
+    "e": 0.5,
+    "anchored": 0.5,
+    "g": 0.5,
+    "m": 0.5003
+   },
+   "e_minus_g": [
+    0.00763,
+    -0.01006,
+    0.0249
+   ],
+   "e_minus_m": [
+    -0.0105,
+    -0.02761,
+    0.0051
+   ],
+   "g_minus_m": [
+    -0.01814,
+    -0.04309,
+    0.00661
+   ],
+   "e_minus_anchored": [
+    -0.0,
+    -0.0,
+    0.0
+   ]
+  },
+  "spread": {
+   "offset_on_anchored": -0.0223,
+   "dates": "after 2026-11-30 .. 2026-12-20",
+   "route": "generic",
+   "status": "provisional",
+   "frozen_route": "generic",
+   "frozen_status": "routed",
+   "n": 1900,
+   "games": 60,
+   "yes_rate": 0.2121,
+   "logloss": {
+    "e": 0.45334,
+    "anchored": 0.45423,
+    "g": 0.44254,
+    "m": 0.45044
+   },
+   "mean_p": {
+    "e": 0.2501,
+    "anchored": 0.2535,
+    "g": 0.2311,
+    "m": 0.2476
+   },
+   "e_minus_g": [
+    0.01081,
+    -0.00082,
+    0.0215
+   ],
+   "e_minus_m": [
+    0.0029,
+    -0.00471,
+    0.00983
+   ],
+   "g_minus_m": [
+    -0.0079,
+    -0.02069,
+    0.0041
+   ],
+   "e_minus_anchored": [
+    -0.00089,
+    -0.00158,
+    -0.00015
+   ]
+  },
+  "total": {
+   "offset_on_anchored": -0.227,
+   "dates": "after 2026-11-30 .. 2026-12-20",
+   "route": "generic",
+   "status": "routed",
+   "frozen_route": "generic",
+   "frozen_status": "routed",
+   "n": 3136,
+   "games": 112,
+   "yes_rate": 0.5255,
+   "logloss": {
+    "e": 0.47383,
+    "anchored": 0.46869,
+    "g": 0.46621,
+    "m": 0.45822
+   },
+   "mean_p": {
+    "e": 0.4841,
+    "anchored": 0.5216,
+    "g": 0.5126,
+    "m": 0.5007
+   },
+   "e_minus_g": [
+    0.00762,
+    -0.00328,
+    0.01876
+   ],
+   "e_minus_m": [
+    0.0156,
+    0.00544,
+    0.02502
+   ],
+   "g_minus_m": [
+    0.00798,
+    -0.00769,
+    0.0226
+   ],
+   "e_minus_anchored": [
+    0.00514,
+    -0.00393,
+    0.01426
+   ]
+  },
+  "team_total": {
+   "offset_on_anchored": -0.1785,
+   "dates": "after 2026-11-30 .. 2026-12-20",
+   "route": "generic",
+   "status": "routed",
+   "frozen_route": "generic",
+   "frozen_status": "routed",
+   "n": 4256,
+   "games": 112,
+   "yes_rate": 0.5207,
+   "logloss": {
+    "e": 0.45963,
+    "anchored": 0.45644,
+    "g": 0.45032,
+    "m": 0.45022
+   },
+   "mean_p": {
+    "e": 0.4884,
+    "anchored": 0.5172,
+    "g": 0.5099,
+    "m": 0.5006
+   },
+   "e_minus_g": [
+    0.00932,
+    0.00172,
+    0.01657
+   ],
+   "e_minus_m": [
+    0.00941,
+    0.00359,
+    0.01531
+   ],
+   "g_minus_m": [
+    9e-05,
+    -0.00918,
+    0.00961
+   ],
+   "e_minus_anchored": [
+    0.00319,
+    -0.00215,
+    0.0087
+   ]
+  }
  }
 }
