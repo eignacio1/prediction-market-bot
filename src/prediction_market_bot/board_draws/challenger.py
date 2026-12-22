@@ -80,6 +80,16 @@ COMBO_FIELDS = {
 }
 
 
+# W168.2: the fields a SETTLED COPY of a logged row adds (scripts/board_ledger_settle.py). Kept out of FIELDS / COMBO_FIELDS on purpose: those pin what the
+# runner logs. A settled copy is every logged field unchanged plus these; the logged ledger is never rewritten.
+SETTLEMENT_FIELDS = {
+    "outcome": "the market's YES result, 1 or 0 (a combo ticker's own result on a combo row); absent until the market is settled, never inferred",
+    "settled_at": "UTC: the market's settlement_ts, else when this copy was written (see settled_at_basis)",
+    "settled_at_basis": "settlement_ts|written_at",
+    "settlement_source": "kalshi_result (pregame_shadow/kalshi_results.py, the ticker-keyed source the shadow settle steps use)",
+}
+
+
 def build_combo_row(*, ticker: str, collection: str, game_keys, legs, same_game: bool, ts: str, minutes_to_tip, band, shape: str, joint_version: str,
                     draws: Mapping, anchor: Mapping, engine: Mapping, anchored_engine: Mapping, anchored_standin: Mapping, quote: Mapping,
                     fee_at_ask, rule: Mapping, rfq: Mapping) -> dict:
