@@ -40,9 +40,10 @@ SUPPORTED, NOT_SUPPORTED, COLLECTING, UNDECIDED = "SUPPORTED", "NOT SUPPORTED", 
 
 def population_start(path: Path = PREREG):
     """The start the window writes into the PREREG at switch-on; None while it reads "not set"."""
-    for line in path.read_text().splitlines():
-        if line.startswith(START_LINE):
-            return parse_ts(line[len(START_LINE):].strip().split(" ")[0])
+    with path.open(encoding="utf-8") as fh:
+        for line in fh:
+            if line.startswith(START_LINE):
+                return parse_ts(line[len(START_LINE):].strip().split(" ")[0])
     return None
 
 
