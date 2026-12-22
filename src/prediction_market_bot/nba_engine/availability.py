@@ -11,9 +11,12 @@ player at a fair price, so his own price is conditional on playing. Rule fit: 12
 """
 from __future__ import annotations
 
+import json
+import os
 import re
 from dataclasses import replace
 from datetime import datetime
+from pathlib import Path
 from typing import Mapping, Optional, Sequence
 
 from prediction_market_bot.nba_engine.joint import STATS, JointRoster
@@ -22,6 +25,11 @@ VERSION = "nba_availability_w168_4"
 DEFAULT_VERSION = "none"
 VERSIONS = (DEFAULT_VERSION, VERSION)
 EPS = 1e-6
+SWITCH = "PM_NBA_AVAILABILITY"          # W169.3: default off; the lineup file read also needs PM_MUSE_SNAPSHOT_VENDOR + family nba:lineups
+# 12_EXPLORATORY/availability_pit/w168_4_nba.json, frozen: share of vacated volume, and P(plays) for the two uncertain statuses (the
+# observed rate over the scored snapshots, shrunk to the box-game prior with K = 20).
+LAMBDA = {"min": 0.113166, "points": 0.215594, "rebounds": 0.199270, "assists": 0.257023, "threes": 0.180727}
+RATES = {"projected": 0.99181, "day_to_day": 0.65241}
 _SCRATCH = re.compile(r"- (?P<name>.+?) \((?P<team>[A-Z]{2,4})\) ruled out")
 
 
@@ -97,3 +105,52 @@ def apply(roster: JointRoster, p: Sequence[Optional[float]], lam: Mapping[str, f
         return out
 
     return replace(roster, mpg=move(roster.mpg, "min"), mu={s: move(roster.mu[s], s) for s in STATS})
+
+
+def enabled() -> bool:
+    return os.environ.get(SWITCH, "").strip().lower() in ("on", "1", "true", "yes")
+
+
+def lineup_rows(date: str, root: Optional[Path] = None) -> Optional[list]:
+    """The date's vendored lineup rows; None while the vendored read is off or unverified, [] when there is no file for the date."""
+    from prediction_market_bot.archive_intake import snapshots as S
+    d = S.vendored_dir("nba", root=root, kind="lineups")
+    if d is None:
+        return None
+    f = d / f"lineups-{date}.jsonl"
+    if not f.is_file():
+        return []
+    with open(f) as fh:
+        return [json.loads(x) for x in fh if x.strip()]
+
+
+def game_snapshot(rows: Sequence[Mapping], away: str, home: str, date: str, as_of: datetime) -> Optional[Mapping]:
+    """Latest starters-format snapshot of (away, home, date) strictly before ``as_of``; team codes are Kalshi's. Rows without the
+    starters fields (markers; the status format announced from 12-23, whose fields are not specified) are never read."""
+    from prediction_market_bot.c1_signal_ingestion import nba_current_season as CS, nba_ingest as NI
+    mine = []
+    for r in rows:
+        m = re.match(r"(\w+)@(\w+)-(\d{4}-\d\d-\d\d)$", str(r.get("game_id") or ""))
+        if not m or m[3] != date or "home_starters" not in r:
+            continue
+        try:
+            a, h = (NI.kalshi_code(CS.ESPN_TO_NBA_ABBR.get(t, t)) for t in (m[1], m[2]))
+        except NI.UnknownTeam:
+            continue
+        if (a, h) == (away, home):
+            mine.append(r)
+    return max((r for r in mine if _ts(r["snapshot_at_utc"]) < as_of), key=lambda r: _ts(r["snapshot_at_utc"]), default=None)
+
+
+def adjust(roster: JointRoster, snap: Mapping, side: str, as_of: datetime, official_out: Sequence[str],
+           present_frac: Sequence[float]) -> JointRoster:
+    """``apply`` for one side. ``official_out``: names the props forecaster already zeroed and redistributed from the injury report,
+    so here they get no minutes and vacate nothing a second time."""
+    from prediction_market_bot.pregame_shadow.nba_player_points_forecaster import _initial, _norm_surname
+    code = lambda n: _initial(n) + _norm_surname(n)
+    st = {code(n): v for n, v in statuses(snap, side, as_of).items()}
+    codes = [code(n) for n in roster.players]
+    gone = {code(n) for n in official_out}
+    p = [0.0 if c in gone else None if codes.count(c) != 1 else play_probability(st.get(c), RATES) for c in codes]
+    frac = [0.0 if c in gone else f for c, f in zip(codes, present_frac)]
+    return apply(roster, p, LAMBDA, VERSION, frac)

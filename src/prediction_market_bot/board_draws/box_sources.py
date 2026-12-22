@@ -90,16 +90,40 @@ class NbaBoxSource:
                 raise ProducerSkip("no_roster", team)
             rosters[side] = J.JointRoster(tuple(n for _, n, _ in ros), [m for m, _, _ in ros], {s: list(mu[s]) for s in J.STATS}, 0.0)
             names[side] = tuple(n for _, n, _ in ros)
+        avail = self._availability(game, as_of, date, fc, rosters)
         done = c["tg"][c["tg"]["tip_latest"] + COMPLETION_BUFFER <= cut]
         through = utc(pd.Timestamp(done["tip_latest"].max()).to_pydatetime()) if len(done) else as_of    # the last game folded into the ratings
         box_ts = datetime.fromtimestamp((self.props_raw / "box.json").stat().st_mtime, timezone.utc)
         stamps = {"team_game_store": (f"{c['stamp_through'].name} + history", min(through, as_of)),
                   "v3_v4_frozen": (f"v3 {c['art']['sha256'][:12]} / v4 {c['art4']['sha256'][:12]}", FROZEN_THROUGH),
                   "rosters": ("props C2 forecaster over box.json", min(box_ts, as_of))}
+        if avail:
+            stamps["availability"] = avail
         inp = B.GameInputs(game.game_key, game.tip_utc or self.tip_for(game), as_of, B.MeansInput(row, {}, "no_pam_artifact"), rosters["home"], rosters["away"],
                            names["home"], names["away"], stamps)
         model = B.MeansModel(c["p"], c["centers"], None)
         return inp, model
+
+    def _availability(self, game: Game, as_of: datetime, date: str, fc, rosters: dict):
+        """W169.3, PM_NBA_AVAILABILITY (default off: None, rosters and stamps untouched). On: ``rosters`` is updated in place from the
+        last lineup snapshot before ``as_of``, and the stamp says which snapshot, or why nothing was applied."""
+        from prediction_market_bot.nba_engine import availability as AV
+        from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name
+        if not AV.enabled():
+            return None
+        rows = AV.lineup_rows(date)
+        if rows is None:
+            return ("availability not applied: vendored lineup read is off or unverified", as_of)
+        snap = AV.game_snapshot(rows, game.away, game.home, date, as_of)
+        if snap is None:
+            return ("availability not applied: no pre-game lineup snapshot", as_of)
+        for side, team in (("home", game.home), ("away", game.away)):
+            ros = rosters[side]
+            out = {norm_name(x) for x in (fc.out_lookup({"game_date": date, "home": game.home, "away": game.away, "team": team}, as_of) or ())}
+            last = sorted({d for (tm, _n), rs in fc.pl.items() if tm == team for d, _r in rs if d < date})[-10:]
+            frac = [sum(d in last for d, _r in fc.pl.get((team, n), ())) / len(last) if last else 1.0 for n in ros.players]
+            rosters[side] = AV.adjust(ros, snap, side, as_of, [n for n in ros.players if norm_name(n) in out], frac)
+        return (f"muse_lineups {AV.VERSION}", utc(snap["snapshot_at_utc"]))
 
     def _forecaster(self, now: datetime):
         if not hasattr(self, "_fc"):

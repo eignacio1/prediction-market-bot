@@ -3198,7 +3198,7 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 ---
 
 ### GG-2166 — NBA draws producer builds 0 games on the box: the raw files it loads are not there
-**Status:** OPEN · **Severity:** HIGH (the scheduled NBA step will fail every day until fixed)
+**Status:** RESOLVED · **Severity:** HIGH (the scheduled NBA step will fail every day until fixed)
 **Opened:** 2026-12-21 · W168.1 · **Pillar:** BREADTH
 **What:** box result `20261222T040659Z_board_draws_scratch_run`: NBA built 0 of 3, `ValueError: No objects to concatenate` on every game.
 Inferred cause (not verified on the box): `nba_engine/live.py` `load_history` finds no schedule / team_box parquet under `NBA_EVENTS/raw`.
@@ -3206,3 +3206,4 @@ GG-2163 pointed the default there, and the live `nba_engine` crons pass the same
 **Fix:** put the raw files the loader needs on the box, or point the loader at what the box holds.
 **Close when:** a box NBA producer run writes draws for its next slate.
 **Measure:** NBA games with draws on the box (0 / 3 on 12-22).
+**Resolved 2026-12-21 (W169.3):** box result `20261222T051905Z_board_draws_scratch_run`: NBA built 3 of 3 and wrote 3, peak RSS 220 MB. Cause (inferred from timing): the producer default `data/raw/nba` held no parquet until b339a26 (GG-2163, merged 04:05Z) moved it to `exp_output/NBA_EVENTS/raw`; the failing run at 04:07Z most likely ran before the box deployed it. On-demand refresh of the current-season table: box key `nba_current_season_refresh` (the 12:33Z and 15:46Z crons already run it).
