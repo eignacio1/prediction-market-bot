@@ -1781,3 +1781,4 @@
 | 2026-12-22T02:38:41Z | TBD | W168.1 board engine runner (NFL/NBA/NHL producer + challenger on a schedule, built not installed). PURPOSE: BREADTH D6 cells wired, rows per slate |
 | 2026-12-22T02:38:41Z | W168.3 | W168.3 DESK-WHEN + DESK-WHAT explore rounds. PURPOSE: EXECUTION (E2, paired deployment reads) |
 | 2026-12-22T02:38:57Z | TBD | W168.4 availability: NFL share redistribution + NBA playing probability. PURPOSE: DEPTH D1 |
+| 2026-12-22T02:39:06Z | W168.2 | W168.2 ledger v2 settlement + first forward score. PURPOSE: PROOF (P1/P2) |
