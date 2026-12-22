@@ -96,14 +96,15 @@ def replay_rows(rows: list, tape: Path, candidates: dict, baseline, acc: rp.Acc,
             "ticker": r["market_ticker"], "series": series, "side": dec["side"], "arm": dec["arm"], "ts": ts, "yb": float(r["yes_bid"]),
             "ya": float(r["yes_ask"]), "p_yes": r.get("p_yes"), "y": float(r["y"]), "game": rr.game_id(r),
             "family": "%s %s" % (r["sport"], r["market_type"]), "market_type": r["market_type"], "start": parse_ts(r["start_time_utc"])})
+    coverage = dd.load_coverage(tape)
     for day in sorted(by_day):
         opps = by_day[day]
-        want = {o["ticker"] for o in opps if o["ts"] >= TAPE_FROM and o["series"] in PRINT_SERIES}
+        want = {o["ticker"] for o in opps if o["ticker"] in coverage or (o["ts"] >= TAPE_FROM and o["series"] in PRINT_SERIES)}
         prints, alive = dd.load_prints(tape, want, dd.days_around(day, 0, 1)) if want else ({}, set())
         counts["opportunities"] += len(opps)
         counts["tape_window_opps"] += sum(1 for o in opps if o["ticker"] in want)
         rp.run(opps, candidates, lambda o: prints.get(o["ticker"]),
-               lambda o, s: o["ts"] >= TAPE_FROM and dd.tape_covered(o["ticker"], o["ts"], s, alive, PRINT_SERIES), acc, baseline)
+               lambda o, s: dd.covered(o["ticker"], o["ts"], s, alive, PRINT_SERIES, coverage, TAPE_FROM), acc, baseline)
 
 
 def run_round(thesis_id: str, shadow: Path = SHADOW, nhl: Path = NHL, tape: Path = TAPE) -> dict:

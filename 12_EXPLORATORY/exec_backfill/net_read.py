@@ -44,7 +44,7 @@ import backfill as bf  # noqa: E402
 import data as dd  # noqa: E402
 import sealed as sl  # noqa: E402
 
-NKEYS = ("taker_net", "taker_state", "rest_net", "rest_state")   # W166.3: a record keeps these four as a tuple (a dict per decision blew the box's 300 MB cap)
+NKEYS = ("taker_net", "taker_state", "rest_net", "rest_state", "touch_net")   # W166.3: a record keeps these as a tuple (a dict per decision blew the box's 300 MB cap)
 SCHEMA = "exec_backfill_net/1"
 JSON_TAG = "EBN_JSON: "
 FLOOR = datetime(2026, 11, 6, 1, 3, 0, tzinfo=timezone.utc)
@@ -89,7 +89,8 @@ def backfill_row(row: dict, arm: str, side: str, tape: Optional[list] = None, co
     won = y if side == "yes" else 1.0 - y
     take = bf.net_per_contract(won, t["taker_price"], t["fee"], 1) if t["taker_fill"] == bf.YES else None
     rest = bf.net_per_contract(won, r["resting_price"], r["resting_fee"], 1) if r["resting"] == bf.SURE else None
-    return {"taker_net": take, "taker_state": t["taker_fill"], "rest_net": rest, "rest_state": r["resting"], "ts": ts}
+    touch = bf.net_per_contract(won, r["resting_price"], r["resting_fee"], 1) if r["resting"] in (bf.SURE, bf.MAYBE) else None   # W169.5: the maybe reading
+    return {"taker_net": take, "taker_state": t["taker_fill"], "rest_net": rest, "rest_state": r["resting"], "touch_net": touch, "ts": ts}
 
 
 def _tape_for(day: str, tickers: set, tape: Path):
@@ -115,13 +116,15 @@ def collect(rows: List[dict], tape: Path, tape_from: float = 0.0) -> tuple:
     for r, dec in routed:
         by_day[r["ts_utc"][:10]].append((r, dec))
     out = []
+    coverage = dd.load_coverage(tape)
     for day in sorted(by_day):
         items = by_day[day]
-        want = {r["market_ticker"] for r, _ in items if parse_ts(r["ts_utc"]).timestamp() >= tape_from and r["market_ticker"].split("-")[0] in PRINT_SERIES}
+        want = {r["market_ticker"] for r, _ in items if r["market_ticker"] in coverage or
+                (parse_ts(r["ts_utc"]).timestamp() >= tape_from and r["market_ticker"].split("-")[0] in PRINT_SERIES)}
         prints, alive = _tape_for(day, want, tape) if want else ({}, set())
         for r, dec in items:
             ts = parse_ts(r["ts_utc"]).timestamp()
-            cov = ts >= tape_from and dd.tape_covered(r["market_ticker"], ts, bf.LIFE_S, alive, PRINT_SERIES)
+            cov = dd.covered(r["market_ticker"], ts, bf.LIFE_S, alive, PRINT_SERIES, coverage, tape_from)
             n = backfill_row(r, dec["arm"], dec["side"], prints.get(r["market_ticker"]), cov)
             start = parse_ts(r["start_time_utc"])
             seal = sl.seal_of(dec["arm"], r["market_type"], start)
@@ -163,6 +166,37 @@ def _cell(items: list) -> dict:
             "taker_states": dict(ts_), "rest_states": dict(rs_)}
 
 
+def _placement(items: list) -> dict:
+    """W169.5: net per PLACEMENT, resting at the touch against taking, on the same decisions (those whose resting state the tape decides and whose taker
+    cross is priced). An unfilled resting order is 0. ``sure`` counts only prints through the limit; ``maybe`` counts a print at it as filled."""
+    states: Dict[str, int] = defaultdict(int)
+    by: Dict[str, list] = defaultdict(list)
+    unknown = 0
+    for it in items:
+        n = it[6] if isinstance(it[6], dict) else dict(zip(NKEYS, it[6]))
+        st = n["rest_state"]
+        if st not in (bf.SURE, bf.MAYBE, bf.NO_FILL) or n["taker_net"] is None:
+            unknown += 1
+            continue
+        states[st] += 1
+        by[it[3]].append((n["taker_net"], n["rest_net"] if st == bf.SURE else 0.0, (n.get("touch_net") if n.get("touch_net") is not None else n["rest_net"]) if st != bf.NO_FILL else 0.0))
+    size = sum(len(v) for v in by.values())
+    out = {"decided": size, "unknown": unknown, "games": len(by), "states": dict(states)}
+    if not size:
+        return out
+
+    def stat(f) -> list:
+        vals = {g: [f(x) for x in v] for g, v in by.items()}
+        if len(vals) >= MIN_GAMES:
+            from prediction_market_bot.quant.inference import cluster_bootstrap
+            return [round(x, 4) for x in cluster_bootstrap(vals)]
+        return [round(sum(sum(v) for v in vals.values()) / size, 4), None, None]
+
+    out.update(taker=stat(lambda x: x[0]), rest_sure=stat(lambda x: x[1]), rest_maybe=stat(lambda x: x[2]),
+               diff_sure=stat(lambda x: x[1] - x[0]), diff_maybe=stat(lambda x: x[2] - x[0]))
+    return out
+
+
 def summarise(recs: list) -> dict:
     def group(keyf) -> dict:
         g: Dict[str, list] = defaultdict(list)
@@ -170,7 +204,8 @@ def summarise(recs: list) -> dict:
             g[keyf(it)].append(it)
         return {k: _cell(v) for k, v in sorted(g.items())}
     return {"by_arm": group(lambda i: i[0]), "by_arm_period": group(lambda i: "%s|%s" % (i[0], i[4])),
-            "by_family_arm": group(lambda i: "%s|%s" % (i[1], i[0])), "by_leaf_arm": group(lambda i: "%s|%s" % (i[2], i[0]))}
+            "by_family_arm": group(lambda i: "%s|%s" % (i[1], i[0])), "by_leaf_arm": group(lambda i: "%s|%s" % (i[2], i[0])),
+            "placement_by_arm": {a: _placement([i for i in recs if i[0] == a]) for a in sorted({i[0] for i in recs})}}
 
 
 def survives(cell: dict) -> str:
@@ -258,6 +293,10 @@ def render(res: dict) -> str:
             t, r, p = v["taker"], v["sure_rest"], v["taker_plus_sure_rest"]
             lines.append("  %-34s dec %-6d TAKER fills %-5d g %-4d net %s [%s,%s] | REST fills %-4d net %s | POOLED fills %-5d net %s -> %s" % (
                 k, v["decisions"], t["fills"], t["games"], t.get("net"), t.get("lo"), t.get("hi"), r["fills"], r.get("net"), p["fills"], p.get("net"), res[words][k]))
+    lines.append("NET PER PLACEMENT on the same decided decisions, $ per contract (unfilled = 0); [point, lo, hi]; diff = resting minus taker")
+    for k, v in res.get("placement_by_arm", {}).items():
+        lines.append("  %-12s decided %-6d unknown %-6d g %-4d %s | taker %s | rest sure %s maybe %s | diff sure %s maybe %s" % (
+            k, v["decided"], v["unknown"], v["games"], v["states"], v.get("taker"), v.get("rest_sure"), v.get("rest_maybe"), v.get("diff_sure"), v.get("diff_maybe")))
     lines.append("PRE / POST floor by arm and LEAVES: in the JSON lines (reported, never judged).")
     core = {k: v for k, v in res.items() if k not in ("by_leaf_arm",)}
     out = "\n".join(lines) + "\n" + JSON_TAG + json.dumps(core, sort_keys=True, default=str)
