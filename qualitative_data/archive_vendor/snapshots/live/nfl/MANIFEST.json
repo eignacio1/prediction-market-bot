@@ -1,9 +1,9 @@
 {
   "archive_newest_day": {
-    "inactives": "2026-12-20"
+    "inactives": "2026-12-21"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "4bb6a25bbbc78bdfe525ec4f7bb354b54863b849",
+  "archive_sha": "59a97793af9d93b7232650390242c753e2a7b3ed",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nfl:inactives"
@@ -72,18 +72,26 @@
       "sha256": "4d8e0a42ab8547dca526581aaab6bbd14d02a7069f9481956f10056f3f88e4b5",
       "snapshot_first": "2026-12-20T23:59:00Z",
       "snapshot_last": "2026-12-20T23:59:00Z"
+    },
+    {
+      "bytes": 1340,
+      "path": "inactives-2026-12-21.jsonl",
+      "rows": 1,
+      "sha256": "38b39524f12a33730d5a1e60e341323dbecc54aad6b62112117bdebc31f65f6c",
+      "snapshot_first": "2026-12-21T23:52:00Z",
+      "snapshot_last": "2026-12-21T23:52:00Z"
     }
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-21T23:41:02Z",
+  "refreshed_at_utc": "2026-12-22T03:28:48Z",
   "refused": [
     "nba/lineups-2026-12-17.jsonl: line 1: no game_id and status 'Expected' is not a known marker; line 2: no game_id and status 'Expected' is not a known marker; line 3: no game_id and status 'Expected' is not a known marker",
     "nba/lineups-2026-12-19.jsonl: line 1: no game_id and status 'Confirmed' is not a known marker; line 2: no game_id and status 'Confirmed' is not a known marker; line 3: no game_id and status 'Confirmed' is not a known marker",
     "nba/lineups-2026-12-21.jsonl: line 1: no game_id and status 'Expected' is not a known marker; line 2: no game_id and status 'Expected' is not a known marker; line 3: no game_id and status 'Expected' is not a known marker",
     "nfl/inactives-2026-12-19.jsonl: line 2: missing away_inactives"
   ],
-  "total_bytes": 37130,
+  "total_bytes": 38470,
   "w": "W160.6",
   "window_days": 45
 }

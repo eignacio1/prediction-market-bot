@@ -662,6 +662,11 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fixed (#835):** state, proven / unknown, wave history 131-167, desk and rules brought to Wave 167; the Live Terminal now shows every demo order stream.
 - **Rule:** WINDOW_RULES 9 (the close-out). Its list now includes the Visual Dashboard narrative (`04_EXECUTION/visual_dashboard/body.html` + `script.js`). No new rule.
 
+## W119 - 2026-12-22 04:06Z (SW-11) - Wave 168 went out while it depended on 167 code that was not on main; window pushes to main kept re-conflicting #842
+- **What:** the 168 terminals started from a main without 167's files; the operator had to paste a merge line into each terminal.
+- **Fixed:** #842 merged 04:05Z; terminals merged origin/w167-land-all.
+- **Rule:** WINDOW_RULES 5 already covers it (a block never needs another's unlanded result). In practice: land the previous wave BEFORE sending the next one, and make no window pushes to main while a land-all PR is in CI. No new rule.
+
 ## SW-11 OWN-IT LIST (close before this window ends; tick here, not from memory)
 - [~] Main green again: the Muse test fix landed in #833 (84df0c42, 12-22 00:35Z); main's own CI run is still to be read.
 - [x] W166 landed: #830 merged; #833 merged on green 12-22 00:35Z (I merged main in first); #828 #829 #831 #832 closed "Landed via #833".
