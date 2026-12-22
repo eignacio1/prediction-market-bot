@@ -441,11 +441,14 @@ weight to explore." The program stays inside this scaffold (I.1 five fields, I.2
 | ID | Claim | Locus | Arm | Test | Status | Evidence | Consequence / reopen |
 |---|---|---|---|---|---|---|---|
 | DESK-HOW | A placement other than taker-at-touch nets more per opportunity on the same signals | all routed families | any | W167.6 harness, then an EXPLORE round | STATED | 12-21: harness and FIELD_AUDIT built (12_EXPLORATORY/research_desk/); no round run on real rows yet (box key desk_explore_how_read) | a placement rule per family x arm, or routed to taker |
-| DESK-WHEN | Timing (hours to start, line-move state, news windows) changes net per opportunity on the same signals | all routed families | any | EXPLORE round after DESK-HOW | STATED | none yet | a time gate per leaf |
+| DESK-WHEN | Timing (hours to start, line-move state, news windows) changes net per opportunity on the same signals | all routed families | any | EXPLORE round after DESK-HOW; then H-DESK-LATE-1 / MID-1 / LATE-MLB-1 | CONFIRM | 12-22: 7 of 115 cells survive BH q=0.10 (waiting); all 7 pass gate 1 on paired net (desk_confirm/GATE1_AUDIT.md). News windows not explored | a time gate per leaf |
 | DESK-WHAT | Retail-priced flow (props, parlays) nets more than headline lines at the same signal strength | props, combos vs game families | any | EXPLORE | STATED | none yet | which families an arm trades |
 | DESK-WITH | Combining legs (same-game, spread + total) beats single legs net of correlation | same-game combos | POT OF GOLD / RIDE | EXPLORE | STATED | none yet | combo policy per family |
 | DESK-EXIT | Trading out beats holding to settlement on some leaves | T4-EXIT band | any | EXPLORE | STATED | none yet | exit rule per leaf |
 | DESK-SIZE | A stake shape or correlated-leg cap improves risk-adjusted net (research only, kelly 0 until G6) | portfolio | n/a | EXPLORE + ADR-0048 ruin check | STATED | none yet | input to the G6 sizing ADR |
+| H-DESK-LATE-1 | Waiting to 0-2 h before start lowers price plus fee on the side held | NFL team total RIDE, NBA team total FADE and RIDE | RIDE / FADE | paired, game-clustered, looks at 77 / 153 / 229 games (12_EXPLORATORY/desk_confirm/PREREG_H-DESK-LATE-1.md) | CONFIRM | pre-registered 12-21, forward from 12-23; key desk_confirm_read | pass: propose a time gate; else hypothesis closed, parked for R&D |
+| H-DESK-MID-1 | Waiting from over 24 h to 6-24 h lowers price plus fee | NFL team and game total RIDE | RIDE | paired, looks at 32 / 48 games (12_EXPLORATORY/desk_confirm/PREREG_H-DESK-MID-1.md) | CONFIRM | pre-registered 12-21, forward from 12-23 | same |
+| H-DESK-LATE-MLB-1 | Waiting to 0-2 h lowers price plus fee | MLB team total and run line RIDE | RIDE | paired, one look at 170 games (12_EXPLORATORY/desk_confirm/PREREG_H-DESK-LATE-MLB-1.md) | CONFIRM | pre-registered 12-21; accrues nothing until April 2027 | same |
 
 ## Part III — Keeping it current
 1. Every block that writes a pre-registration or a result adds or updates its registry line in the same PR (ID, status, date, evidence).
