@@ -434,16 +434,20 @@
     </div>
     <div class="card">
       <h3>The ones that bite</h3>
-      <div class="cap">OPEN CRITICAL and the HIGH gaps that touch the build now.</div>
+      <div class="cap">No OPEN CRITICAL. The ten OPEN HIGH gaps as of 12-22 (live gap log).</div>
       <div class="tscroll"><table class="gg"><tbody>
-        <tr><td class="k">GG-166</td><td><span class="chip crit"><i></i>CRITICAL</span></td><td>MLB resolver consumed a corrupted <span class="mono">game_date</span> (pre-Kalshi-settlement era).</td></tr>
-        <tr><td class="k">GG-170</td><td><span class="chip crit"><i></i>CRITICAL</span></td><td>MLB Stats API date label unstable in near-real-time.</td></tr>
-        <tr><td class="k">GG-320</td><td><span class="chip serious"><i></i>HIGH</span></td><td>T4M-PROJ fails C5 — shallow without being fast.</td></tr>
-        <tr><td class="k">GG-046</td><td><span class="chip serious"><i></i>HIGH</span></td><td>T4 commercial validation never registered as its own hypothesis.</td></tr>
-        <tr><td class="k">GG-038</td><td><span class="chip serious"><i></i>HIGH</span></td><td>60 s kill-switch SLA is 12× too slow for continuous T4.</td></tr>
+        <tr><td class="k">GG-2166</td><td><span class="chip serious"><i></i>HIGH</span></td><td>NBA producer builds 0 games on the box: its raw files aren't there (W169.3).</td></tr>
+        <tr><td class="k">GG-2014</td><td><span class="chip serious"><i></i>HIGH</span></td><td>Box memory: evening hours below the 250 MB floor (12-22: 167 MB at 01Z, 220 MB at 02Z).</td></tr>
+        <tr><td class="k">GG-2049</td><td><span class="chip serious"><i></i>HIGH</span></td><td>Box disk growth against the 80% install gate.</td></tr>
+        <tr><td class="k">GG-2046</td><td><span class="chip serious"><i></i>HIGH</span></td><td>NBA PAM / archive splits log only unknown: no rotation provider wired.</td></tr>
+        <tr><td class="k">GG-2073</td><td><span class="chip serious"><i></i>HIGH</span></td><td>Demo fill stall cause (production-priced orders on an emptied demo book; demo-book pricing ON 12-17).</td></tr>
+        <tr><td class="k">GG-1010</td><td><span class="chip serious"><i></i>HIGH</span></td><td>NHL confirmed starting goalie (Muse goalies now read by nhl_depth).</td></tr>
+        <tr><td class="k">GG-312</td><td><span class="chip serious"><i></i>HIGH</span></td><td>36 accepted ADRs with no approvals-register row.</td></tr>
+        <tr><td class="k">GG-333</td><td><span class="chip serious"><i></i>HIGH</span></td><td>EXP-035 candle numbers VOID.</td></tr>
+        <tr><td class="k">GG-004</td><td><span class="chip serious"><i></i>HIGH</span></td><td>EV benchmark wasn't the commercial question.</td></tr>
+        <tr><td class="k">GG-2054</td><td><span class="chip serious"><i></i>HIGH</span></td><td>Mac checkout far behind main (guard now refuses >200).</td></tr>
       </tbody></table></div>
-      <div class="note" style="margin-top:12px">Both CRITICALs concern the old statsapi resolution path. Since ADR-0071,
-      resolution comes from Kalshi's own settlement; whether either can still touch new rows has not been re-checked.</div>
+      <div class="note" style="margin-top:12px">Wave 169.6 burns nine of them; 169.3 owns GG-2166. 169.7 sweeps the MEDIUM / LOW entries toward the operator's target of under 100 OPEN (192 on 12-22). GG-166 and GG-170 (the old statsapi path) are RESOLVED in the archive.</div>
     </div>
   </div>
 

@@ -95,3 +95,47 @@ def test_script_end_to_end_skips_sealed_rows(tmp_path):
     assert res["counts"].get("opportunities", 0) + res["counts"].get("no_position", 0) == 1
     assert all(c["label"] == "EXPLORATORY" for c in res["cells"])
     assert all("EXPLORATORY" in ln for ln in de.render(res).splitlines() if ln and not ln.startswith("|---") and not ln.startswith("| label"))
+
+
+# W168.3: DESK-WHEN / DESK-WHAT
+def test_timing_policies_hold_the_side_and_act_on_the_later_quote():
+    from prediction_market_bot.research_desk import rounds as rd
+    o = _opp("g")                                        # decided 1 h before start
+    o["ts"] = PRE.timestamp() - 30 * 3600
+    o["later"] = [(PRE.timestamp() - 5 * 3600, 0.44, 0.46), (PRE.timestamp() - 3600, 0.60, 0.62)]
+    yes = lambda s: False  # noqa: E731
+    base = rp.value(rp.taker, o, None, yes)
+    wait = rp.value(rd.WHEN_CANDIDATES["wait_h2_6"], o, None, yes)
+    assert wait[0] - base[0] == pytest.approx((0.52 + rp.bf.fee_of("KXNBAGAME", 0.52, 1, "taker")) - (0.46 + rp.bf.fee_of("KXNBAGAME", 0.46, 1, "taker")))
+    assert rp.value(rd.WHEN_CANDIDATES["wait_h6_24"], o, None, yes) is None      # no quote in the bucket: unknown
+    assert rp.value(rd.WHEN_CANDIDATES["wait_h24_plus"], o, None, yes) is None   # already there: not a comparison
+    assert rd.WHEN_CANDIDATES["wait_move_5t"](o).quote == o["later"][0]
+    o["later"] = []
+    assert rp.value(rd.WHEN_CANDIDATES["wait_move_2t"], o, None, yes) == (0.0, 0.0)
+
+
+def test_subset_policies_are_tested_only_where_they_split():
+    from prediction_market_bot.research_desk import rounds as rd
+    opps = [_opp("g%02d" % i, y=0.0) for i in range(20)]
+    opps += [_opp("p%02d" % i, y=1.0, market_type="NBA_PLAYER_POINTS") for i in range(20)]
+    rows = rp.summarise(rp.run(opps, rd.WHAT_CANDIDATES, lambda o: None, lambda o, s: False), subsets=True)
+    by = {(r["candidate"], r["cell"]): r for r in rows}
+    pooled = by[("props_only", "ALL|ALL")]
+    assert (pooled["n"], pooled["taken"]) == (40, 20) and pooled["survivor"]     # dropping the losers beats trading all
+    assert "survivor" not in by[("props_only", "NBA NBA_MONEYLINE|RIDE")]        # empty subset
+    assert "survivor" not in by[("non_longshot_only", "ALL|ALL")]                # subset is everything
+
+
+def test_first_decision_per_ticker_is_the_baseline():
+    import desk_explore as de
+    early, late = _opp("g"), _opp("g")
+    early["ts"], late["ts"] = PRE.timestamp() - 7200, PRE.timestamp() - 3600
+    after = dict(_opp("h"), ts=PRE.timestamp() + 60)
+    assert de.first_decisions([late, early, after]) == [early]
+
+
+def test_shortlist_ranks_survivors_first():
+    import desk_explore as de
+    cell = lambda name, lo, s: {"candidate": name, "cell": "F|RIDE", "survivor": s, "sure": {"lo": lo, "diff": lo + 0.01}}  # noqa: E731
+    res = {"cells": [cell("a", 0.05, False), cell("b", 0.01, True), cell("c", -0.1, False), {"candidate": "untested"}]}
+    assert [c["candidate"] for c in de.shortlist(res)] == ["b", "a", "c"]

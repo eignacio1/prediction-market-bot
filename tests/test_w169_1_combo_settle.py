@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "12_EXPLORATORY" / "pot_of_gold"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import combo_box_settle as B  # noqa: E402
 import combo_public_settle as CP  # noqa: E402
 

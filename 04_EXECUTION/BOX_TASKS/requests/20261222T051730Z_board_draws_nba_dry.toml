@@ -1,0 +1,2 @@
+task = "board_draws_nba_dry"
+note = "W169.3 GG-2166: box HEAD 5b831292 has the raw-path fix; do NBA draws build for the next slate?"

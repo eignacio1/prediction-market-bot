@@ -17,9 +17,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-sys.path.insert(0, str(HERE))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "12_EXPLORATORY" / "pot_of_gold"))
 sys.path.insert(0, str(ROOT / "src"))
 import combo_public_settle as CP  # noqa: E402
 from prediction_market_bot.io_jsonl import iter_ledger_lines, iter_lines, ledger_files  # noqa: E402

@@ -67,6 +67,8 @@ All cuts, including price buckets, taker side and sport, are in `result_w169_1_p
 cents on a 3.3 cent price, about 0.7 cents to the other side after fee. It is one of many cuts looked at after the fact, so it is
 a lead, not a finding. The small NBA+NFL+NHL mix (n=146) also shows it and is weaker still.
 
+Code: the public sampler is in this folder; the box read is `scripts/combo_box_settle.py` (it reads ledgers, which this folder's charter forbids).
+
 ## Reopen
 
 Run `combo_public_engine_read` (engine against the public price on the same combos) and `combo_rfq_settle_read` (full RFQ set).

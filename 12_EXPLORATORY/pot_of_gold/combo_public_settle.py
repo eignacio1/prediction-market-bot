@@ -26,6 +26,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.quant.inference import cluster_bootstrap  # noqa: E402
 from prediction_market_bot.quant.money import fee_rate  # noqa: E402
 
@@ -206,7 +208,7 @@ def score() -> None:
         for k, s in out["tables"][name].items():
             print(f"{k:>12} n={s['n']:>6} nights={s['nights']:>3} price={s['mean_price']:.4f} hit={s['hit']:.4f} gap={s['gap_hit_minus_price']} "
                   f"brier={s['brier']} ll={s['log_loss']} other_side_net={s['other_side_net']}")
-    RESULT_JSON.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    safe_out(RESULT_JSON).write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     print(json.dumps(meta))
 
 

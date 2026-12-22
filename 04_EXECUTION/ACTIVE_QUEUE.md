@@ -87,7 +87,7 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 
 ---
 
-## ▶ NOW — WAVE 169 · SW-11 · five Sonnet blocks, 169.1-169.5 (operator 12-21 20:39 PT: "Send me 5 for the next wave")
+## ▶ NOW — WAVE 169 · SW-11 · seven Sonnet blocks, 169.1-169.7 (operator 12-21 20:39 PT: "Send me 5 for the next wave"; 169.6-169.7 gap burn added 21:24 PT)
 
 **Wave 168 close (12-22 ~05:00Z).** All four land as one PR, #847, merged before this wave was sent.
 - **168.1:** engine runner built (11:00Z, approved, not yet installed); GG-2164/2165 fixed; the NBA producer builds 0 games on the box
@@ -268,6 +268,95 @@ the box result 20261222T042642Z_exec_backfill_net_read.
    placement (resting vs taker) per arm. Then the operator can approve `archive_dense_install` on numbers.
 
 Handoff: the budget arithmetic, resting decisions decided and net per placement, keys TO RUN, and what was not verified.
+END OF BLOCK
+```
+
+---
+
+### W169.6 — BURN THE NINE OPEN HIGH GAPS (operator 12-21 21:24 PT: "The 9 high priority gaps will need to be addressed in one terminal block")
+
+```
+W169.6 - PLUMBING - MODEL: Sonnet - ~3 h
+PURPOSE: PLUMBING (OPERATOR-REQUESTED) — close or fix the nine OPEN HIGH gaps, each with its own evidence (D15: a gap closes only with per-gap evidence, never by
+archiving or regrouping). There are no OPEN CRITICAL gaps: GG-166 and GG-170 are already RESOLVED in the archive. GG-2166 (NBA on the box)
+is 169.3's, so leave it.
+
+You own exactly these entries in `03_DECISIONS/GOVERNANCE_GAP_LOG.md`: GG-004, GG-312, GG-333, GG-1010, GG-2014, GG-2046, GG-2049,
+GG-2054, GG-2073. Touch no other entry; 169.7 owns the rest.
+
+HOW TO CLOSE ONE: set its status line to `**Status:** RESOLVED (<date>, W169.6: <evidence>) · **Severity:** <unchanged>`. Evidence is a
+commit sha, a file:line, a test name, or a box result stem. CLOSED-AS-SUPERSEDED / CLOSED-AS-DUPLICATE (naming what supersedes it) are
+allowed where true. A gap whose fix is real work under about 45 minutes: do the fix, with a test. A gap that truly can't close now stays
+OPEN with one dated line saying what blocks it, and it isn't counted.
+
+THE NINE, AND WHERE TO START (verify each start; never assume):
+1. **GG-004** (EV benchmark wasn't the commercial question): APR-0024 (`clean_n ≥ n*`, variance-derived) and ADR-0076 (G6 per book,
+   sport) now define the commercial question. If they cover it, CLOSED-AS-SUPERSEDED.
+2. **GG-312** (36 accepted ADRs with no APPROVALS_REGISTER row): mechanical. Add the missing rows from each ADR's own header, then run
+   `scripts/check_register_parity.py` clean.
+3. **GG-333** (EXP-035 candle numbers VOID): find every consumer of those candle numbers (grep). If none, close with the VOID recorded in
+   HYPOTHESIS_DOCTRINE. If one remains, cut it.
+4. **GG-1010** (NHL confirmed starting goalie not free): Muse now supplies NHL goalies, read by
+   `src/prediction_market_bot/decision_trees/filters/nhl_depth.py` and the NHL producer. Evidence: vendored goalie files under
+   `qualitative_data/archive_vendor/snapshots/live/nhl/` plus the reader test.
+5. **GG-2014** (box ~39 MB free, 20 OOM kills in 24 h): today's read is box result 20261222T045740Z_mem_sample_read (lowest hours 167
+   and 220 MB, below the 250 MB floor; 346 MB at 03Z). File the OOM-kill count read (box key `box_memory_read`, outside 16Z-04Z). Restate
+   the gap with today's numbers, or close it if the 39 MB / 20-kill condition is gone and a separate current gap covers the evening floor.
+6. **GG-2046** (NBA PAM / archive splits log only `unknown`: no roster / rotation provider): Muse lineups now pass intake (W167.3) and
+   `src/prediction_market_bot/nba_engine/availability.py` reads them (W168.4). Wire those splits to that provider, with a test, or show
+   they already read it.
+7. **GG-2049** (box disk 74%, growing 0.5%/day): read the disk now (box key `disk_read`) and check what
+   disk_retention changed. Close it with the number if it's under the install gate's projection.
+8. **GG-2054** (the Mac checkout 1,105 commits behind): `.claude/hooks/session_guard.sh --session-start` now refuses a checkout more than
+   200 behind. Evidence: the guard and its test.
+9. **GG-2073** (demo fill stall had no named cause): the cause was named and fixed. Production-priced orders were crossing an emptied
+   demo book; DEMO_BOOK_PRICING has been ON since 12-17 (#808), and fills went 5/308, then 13/370 (demo_book_funnel results 12-18).
+
+After every change, run `python3 scripts/lib/gg_id_uniqueness_check.py`, then `python3 scripts/generate_gap_arm_index.py`, then
+`python3 scripts/retire_resolved_gaps.py --apply --out-src 03_DECISIONS/GOVERNANCE_GAP_LOG.md --out-archive
+03_DECISIONS/GOVERNANCE_GAP_LOG_ARCHIVE.md`.
+
+Handoff: per gap closed / fixed / still open, with its evidence, and the live OPEN count before and after (the anchored grep in CLAUDE.md
+Step 3).
+END OF BLOCK
+```
+
+---
+
+### W169.7 — WIDE SWEEP: OPEN GAPS UNDER 100 (operator 12-21 21:24 PT: "Arbitrary goal is to get it under 100")
+
+```
+W169.7 - PLUMBING - MODEL: Sonnet - ~3 h
+PURPOSE: PLUMBING (OPERATOR-REQUESTED) — 192 OPEN today; under 100 means at least 93 closed, each on its own evidence (D15). The operator expects most to be
+closable: "I'd be hard-pressed to believe that there are more than 100 that is so consequential or can't be addressed right now at this
+current state of the project".
+
+You own every OPEN MEDIUM, LOW and UNSPECIFIED entry in `03_DECISIONS/GOVERNANCE_GAP_LOG.md`. Not the nine HIGH ones (169.6), not
+GG-2166, and not any gap a 169 block opens tonight.
+
+WORK IN THIS ORDER (it front-loads the cheap closes):
+1. **Export the list.** Write a CSV (id, title, severity, opened, pillar) to a new `12_EXPLORATORY/gap_sweep/OPEN_20261222.csv`, oldest
+   first. The oldest are the likeliest to be superseded.
+2. **Superseded or already fixed.** For each gap, `git log -S '<key identifier>' --oneline` and grep the code it names. If the defect is
+   gone (renamed, deleted, retired, replaced by a later ADR / doctrine), close it with RESOLVED (commit / file evidence) or
+   CLOSED-AS-SUPERSEDED (name what replaced it). Most of the pre-November entries should fall here.
+3. **Duplicates.** Group by subject (the arm index helps). Keep the most specific, and mark the rest CLOSED-AS-DUPLICATE naming the
+   survivor.
+4. **Quick fixes.** A gap whose fix is under 15 minutes (a doc line, a missing test, a stale constant): fix it with a test where it's
+   code, then RESOLVED.
+5. **What's left** stays OPEN, untouched. Never downgrade severity, reword, or defer to make the count. In the handoff, list the
+   remaining ones grouped by what blocks them (season, data, operator decision, real work), so the next window can plan them.
+
+STATUS LINE FORMAT, unchanged except the token: `**Status:** RESOLVED (<date>, W169.7: <evidence>) · **Severity:** <unchanged>`.
+Resolved-class tokens (`scripts/retire_resolved_gaps.py`): RESOLVED, CLOSED-AS-ARTIFACT, CLOSED-AS-DUPLICATE, CLOSED-AS-SUPERSEDED.
+
+Commit in batches of about 20 gaps. After each batch run `python3 scripts/lib/gg_id_uniqueness_check.py`, then `python3
+scripts/generate_gap_arm_index.py`. At the end, retire: `python3 scripts/retire_resolved_gaps.py --apply --out-src
+03_DECISIONS/GOVERNANCE_GAP_LOG.md --out-archive 03_DECISIONS/GOVERNANCE_GAP_LOG_ARCHIVE.md`. Box reads only if a gap needs one: one per
+push, outside 16Z-04Z.
+
+Handoff: closed by class (fixed / superseded / duplicate / quick-fixed) with counts, the live OPEN count before and after, and the
+remaining list by blocker.
 END OF BLOCK
 ```
 

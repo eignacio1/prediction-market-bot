@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W169.3: box HEAD vs GG-2163 raw-path fix (b339a26)"
