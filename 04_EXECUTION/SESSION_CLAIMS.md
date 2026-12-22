@@ -1786,3 +1786,5 @@
 | 2026-12-22T02:38:41Z | W168.3 | W168.3 DESK-WHEN + DESK-WHAT explore rounds. PURPOSE: EXECUTION (E2, paired deployment reads) |
 | 2026-12-22T02:38:57Z | TBD | W168.4 availability: NFL share redistribution + NBA playing probability. PURPOSE: DEPTH D1 |
 | 2026-12-22T02:39:06Z | W168.2 | W168.2 ledger v2 settlement + first forward score. PURPOSE: PROOF (P1/P2) |
+| 2026-12-22T04:17:51Z | W168.1 | CLOSED — board engine runner + install path built, NOT installed (PR pending); resolves the 02:38:41Z TBD row; TO RUN: board_engines_install / readback / read |
+| 2026-12-22T04:35:44Z | W168.1 | MERGED: NO — branch `session/20261222T023719Z-w168-1-board-engines` awaiting merge — one daily runner for the NFL/NBA/NHL draws producer + board challenger, install path built and NOT installed; GG-2164/2165 fixed locally; NBA producer fails on the box (GG-2166). (commit `see PR`) |
