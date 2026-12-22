@@ -1808,3 +1808,4 @@
 | 2026-12-22T06:09:44Z | W169.1 | MERGED: NO — branch `session/20261222T051143Z-w169-1-combo-settle` awaiting window merge, PR #852 (HEAD daf463a) — combo settle: H-COMBO-FADE-1 parked for R&D, fade path not built; box keys not yet run |
 | 2026-12-22T17:15:16Z | W169.7 | MERGED: NO, PR #851 (HEAD d016028). Corrects the earlier "TBD ... CLOSED" row for W169.7, written from a main checkout before the PR landed. |
 | 2026-12-22T17:15:23Z | W169.4 | CLOSED — merge confirmed, HEAD (d98ffa5) is ancestor of origin/main — W169.4: engine-vs-market gap is a challenger tree split; 0 routes change today; runs added for every tip band (PR #853) |
+| 2026-12-22T17:19:07Z | W169.4 | CORRECTION of the 17:15Z W169.4 row: MERGED: NO, PR #853 open (branch session/20261222T051205Z-w169-4-engine-splits, 149ffee). That row checked a temporary main checkout, not the branch. |
