@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def make(sport, joint_version="base", *, archive_dir=None, n_draws=None, source=None):
     from prediction_market_bot.board_draws import box_sources as BS, producers as PR
     arch = archive_dir or str(ROOT / "exp_output" / "PRICE_ARCHIVE")
-    source = source or BS.build_source(sport, raw=str(ROOT / "data" / "raw" / "nba"), props_raw=str(ROOT / "data" / "raw" / "nba_props"), archive_dir=arch)
+    source = source or BS.build_source(sport, raw=str(ROOT / "exp_output" / "NBA_EVENTS" / "raw"), props_raw=str(ROOT / "data" / "raw" / "nba_props"), archive_dir=arch)
     skips = Counter()
 
     def fn(gm):

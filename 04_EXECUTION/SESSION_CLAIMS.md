@@ -1772,7 +1772,9 @@
 | 2026-12-22T00:45:17Z | W167.2 | W167.2 props shape order stream. PURPOSE: BREADTH B4 / E1-E3 props on routed (sport, stat) |
 | 2026-12-22T00:45:40Z | W167.4 | W167.4 game-family route table — PURPOSE: PROOF (families measured vs market) |
 | 2026-12-22T00:45:41Z | W167.5 | W167.5 NBA player layer: diagnose points/threes/assists miss, versioned correction, re-score. PURPOSE: DEPTH D5(b) |
+| 2026-12-22T01:05:57Z | W167.1 | CLOSED: engine-routed demo stream built off, handed off via PR (SESSION_HANDOFF_20261221_W167_1) |
 | 2026-12-22T01:12:26Z | W167.6 | W167.6 Program DESK replay harness + first DESK-HOW EXPLORE round. PURPOSE: PROOF (P1 paired deployment reads) |
+| 2026-12-22T01:40:00Z | W167.6 | CLOSED — W167.6: DESK replay harness, thesis registry, field audit and box key built; DESK-HOW round TO RUN (`desk_explore_how_read`) after merge (commit `see PR`) |
 | 2026-12-22T01:29:11Z | W167.5 | MERGED: NO — branch `session/20261222T004458Z-w167-5-nba-player-layer` handed off as PR #836 (Hard Rule 17: the window merges on green) — NBA player-layer correction w167_5_nba_a and re-score |
 | 2026-12-22T01:31:41Z | W167.2 | CLOSED — merge confirmed, HEAD (db6a925) is ancestor of origin/main — props shape order stream built-off, PR #837 open (awaiting merge); TO RUN: props_shape_orders_install / readback / read |
 | 2026-12-22T01:56:05Z | W167.3 | CLOSED — merge confirmed, HEAD (d02c68a) is ancestor of origin/main — PR #840 open, awaiting merge: NFL inactives into player layer (unwired) + NBA lineup intake |
@@ -1780,3 +1782,5 @@
 | 2026-12-22T02:22:43Z | W167.1 | MERGED: NO — branch `session/20261222T004355Z-w167-1-engine-orders` handed off as PR #839 (Hard Rule 17: the window merges) — engine-routed demo order stream built off, look scorer added; TO RUN: engine_orders_replay_read, engine_arm_orders_install / install_readback / read, engine_orders_score_read |
 | 2026-12-22T02:38:41Z | TBD | W168.1 board engine runner (NFL/NBA/NHL producer + challenger on a schedule, built not installed). PURPOSE: BREADTH D6 cells wired, rows per slate |
 | 2026-12-22T02:38:41Z | W168.3 | W168.3 DESK-WHEN + DESK-WHAT explore rounds. PURPOSE: EXECUTION (E2, paired deployment reads) |
+| 2026-12-22T02:20:40Z | W167.4 | MERGED: NO — branch `session/20261222T004358Z-w167-4-game-routes` awaiting merge — Game-family route table measured: engine earns (vs generic) on 5 of 12, beats the mid on none; NBA routes to generic on all four; NFL spread rides the market. (commit `see PR`) |
+| 2026-12-22T01:50:12Z | W167.3 | MERGED: NO — branch `session/20261222T004356Z-w167-3-availability` awaiting merge — W167.3: NFL inactives enter player layer (PIT, unwired); teammate log loss worse, not a test. PR #840 open (commit `6194628`) |
