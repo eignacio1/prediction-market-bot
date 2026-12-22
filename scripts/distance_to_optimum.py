@@ -1144,24 +1144,23 @@ def power(repo: Path, now: Optional[datetime] = None) -> list[dict]:
 # --------------------------------------------------------------------------- RUNNING R1 / R2 (W153.3)
 def running(repo: Path, now: Optional[datetime] = None) -> list[dict]:
     """R1 = running / built per phase x kind (never pooled), R2 = every off / not-writing item with its gate and age.
-    Source: scripts/running_inventory.py (committed inventory + readbacks). Cell runners read B1H's own check; where this checkout holds no ledgers
-    the other kinds print 'n/a' (the box computes them in distance_read), never 0."""
+    Source: the box readback (scripts/running_inventory_read.py, W170.7) over the committed inventory, the order streams, the board producers and
+    the ``*_install`` keys. A component with no readback is UNKNOWN, never running."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import running_inventory as ri
-    src = f"{ri.INVENTORY_REL} + readbacks (B1H row check, ledger / log evidence)"
+    src = f"{ri.INVENTORY_REL} + scripts/running_inventory_read.py (box row times, file times, crontab)"
     inv_p = Path(repo) / ri.INVENTORY_REL
     if not inv_p.exists():
         return [m_na("R1", f"{ri.INVENTORY_REL} missing (python3 scripts/running_inventory.py --write)", src),
                 m_na("R2", "no inventory", src)]
-    inv = json.loads(inv_p.read_text())  # ledger-read-ok: the committed inventory JSON (small), not a ledger
-    res = ri.evaluate(inv, Path(repo), now)
-    rows = ri.r1_table(res)
-    b = res["basis"]
-    r1 = m_ok("R1", " | ".join(f"{r['kind']}/{r['phase']} " + ("n/a" if r["na"] and not r["running"] else str(r["running"])) + f"/{r['built']}" for r in rows), src,
-              inv.get("generated") or _iso(), note="running / built per kind, never pooled; running = a readback shows a row inside B1H's grace window (GG-2013)")
-    r1["lines"] = [ri.r1_text(r) for r in rows] + [f"basis: {'box ledgers' if b['on_box'] else 'no ledgers here; cell runners from box result ' + str(b['b1h_result']) + ' ran ' + str(b['b1h_ran'])}"]
+    import running_inventory_read as rr
+    res, basis = rr.current(Path(repo), now)
+    lines = rr.r1_by_kind(res["items"])
+    r1 = m_ok("R1", " | ".join(" ".join(ln.split(" running ·")[0].split()[1:]) for ln in lines), src, _iso(),
+              note="running / built per kind, never pooled; running = a readback shows a row inside B1H's grace window (GG-2013)")
+    r1["lines"] = lines + [f"basis: {basis}"]
     r2rows = ri.r2_rows(res)
-    r2 = m_ok("R2", f"{len(r2rows)} off or not writing", src, inv.get("generated") or _iso())
+    r2 = m_ok("R2", f"{len(r2rows)} off or not writing", src, _iso())
     r2["lines"] = ri.r2_lines(r2rows, 10)
     return [r1, r2]
 
