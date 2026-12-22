@@ -442,7 +442,7 @@ def pr_body(land: Landing, clean: bool, lines: list[str]) -> str:
     text = (section("Merged, in order", land.merges) + section("Resolutions", land.resolutions)
             + section("Renumbered gap ids", land.renumbers)
             + f"## prepush_check: {'CLEAN' if clean else 'FIX FIRST'}\n```\n" + "\n".join(lines) + "\n```\n"
-            + "\nBuilt by scripts/land_wave.py. It never merges to main.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n")
+            + "\nBuilt by scripts/land_wave.py. It never merges to main.\n\n🤖 Generated with Claude Code\n")
     return text if len(text) < 60000 else text[:59000] + "\n\n(truncated: see land_wave_prepush.log)\n"
 
 
