@@ -1849,3 +1849,4 @@
 | 2026-12-22T20:26:41Z | W170.7 | MERGED: NO — PR #861, branch `session/20261222T194222Z-w170-7-running-r1` awaiting merge — R1/R2 readable from a box readback; key running_inventory_read TO RUN |
 | 2026-12-22T20:28:54Z | W170.4 | MERGED: NO — branch session/20261222T184903Z-w170-4-desk-move awaiting merge (PR #862). DESK-MOVE: no follow rule survived; one fade cell beats ride, nets -5.6c. |
 | 2026-12-22T19:45:04Z | W170.3 | MERGED: NO — branch `session/20261222T184904Z-w170-3-info-arrival` awaiting merge — W170.3: availability at Muse's timing is a pre-game prior, not a timing edge; 10/10 net tests below zero (commit `f8fd3ad`) |
+| 2026-12-22T20:24:58Z | W170.7 | MERGED: NO — branch `session/20261222T194222Z-w170-7-running-r1` awaiting merge — W170.7 R1/R2 now readable from a box readback (order streams, board producers, install keys added); not yet run on the box (commit `4b622dd`) |

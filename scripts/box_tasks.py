@@ -413,6 +413,8 @@ TASKS: dict[str, str] = {
         "echo '--- CORRUPT_READ counts'; grep -c CORRUPT_READ logs/nba_*.log 2>/dev/null; "
         f"echo '--- silent arms'; {PY} -m prediction_market_bot.pregame_shadow.silent_arms"
     ),
+    # W170.7: R1 / R2 readback -- newest row time and 48 h row count per built component, crontab read-only. Times and counts only, writes nothing.
+    "running_inventory_read": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 env {PY} scripts/running_inventory_read.py",
 }
 
 _REDACT = [

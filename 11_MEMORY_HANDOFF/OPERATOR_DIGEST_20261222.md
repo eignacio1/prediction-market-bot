@@ -63,3 +63,5 @@ Mostly no, on what we measured. One exception: very likely NFL team totals two h
 We wrote down what we expect from the three "wait to bet" tests before their first data: each should show a cheaper price, with about a 2 in 10 chance each of not. A cheaper price is not a profit. It only counts if PR #857 is merged before 4:00 PM today. No real money involved.
 - W170.3 (auto): W170.3: availability at Muse's timing is a pre-game prior, not a timing edge; 10/10 net tests below zero
 - W170.5 (auto): W170.5 PDTP: no durable edge demonstrated; aim at selling long combos (paper only), then late-entry timing, then thin-market fair value
+- W170.7 (auto): W170.7 R1/R2 now readable from a box readback (order streams, board producers, install keys added); not yet run on the box
+- W170.7: not mine, still unlanded: PRs #800 (5 days) and #824 (3 days), plus today's wave. Older closed branches not checked. Nothing merged.
