@@ -1770,3 +1770,4 @@
 | 2026-12-22T00:44:30Z | W167.3 | W167.3 NFL inactives into NFL engine (PIT, versioned input) + NBA lineup intake. PURPOSE: DEPTH D1 personnel/availability |
 | 2026-12-22T00:44:30Z | TBD | W167.1 engine-routed demo order stream (built off). PURPOSE: EXECUTION E1-E3 |
 | 2026-12-22T00:45:17Z | W167.2 | W167.2 props shape order stream. PURPOSE: BREADTH B4 / E1-E3 props on routed (sport, stat) |
+| 2026-12-22T00:45:40Z | W167.4 | W167.4 game-family route table — PURPOSE: PROOF (families measured vs market) |
