@@ -1,0 +1,70 @@
+{
+ "rows": 66357,
+ "team_games_with_absence": {
+  "carries": 2757,
+  "targets": 3506
+ },
+ "lambda_": {
+  "targets": {
+   "QB": {},
+   "RB": {
+    "QB": 0.002,
+    "RB": 0.306,
+    "TE": 0.04,
+    "WR": 0.092
+   },
+   "WR": {
+    "QB": 0.0,
+    "RB": 0.044,
+    "TE": 0.057,
+    "WR": 0.164
+   },
+   "TE": {
+    "QB": 0.002,
+    "RB": 0.042,
+    "TE": 0.192,
+    "WR": 0.194
+   }
+  },
+  "carries": {
+   "QB": {
+    "QB": 0.206,
+    "RB": 0.155,
+    "TE": 0.008,
+    "WR": 0.0
+   },
+   "RB": {
+    "QB": 0.013,
+    "RB": 0.369,
+    "TE": 0.0,
+    "WR": 0.018
+   },
+   "WR": {},
+   "TE": {}
+  }
+ },
+ "own_coef": {
+  "carries:QB": 0.911,
+  "carries:RB": 0.918,
+  "carries:TE": 1.018,
+  "carries:WR": 0.777,
+  "targets:QB": 0.052,
+  "targets:RB": 0.856,
+  "targets:TE": 0.919,
+  "targets:WR": 0.919
+ },
+ "holdout_2025_mse": {
+  "targets": {
+   "n": 4648,
+   "no_transfer": 4.373400339120055,
+   "fitted": 4.2900342601237655,
+   "all_same_position": 5.527739000488817
+  },
+  "carries": {
+   "n": 3562,
+   "no_transfer": 6.892842516456907,
+   "fitted": 6.165631527884035,
+   "all_same_position": 7.327040717739837
+  }
+ }
+}

@@ -1,0 +1,246 @@
+"""W168.1: the board engines on a schedule. Sport by sport (NFL, NBA, NHL): the producer for the next slate, then the board challenger on that slate.
+
+Orders nothing, sizes nothing (Kelly 0). Every step is its own process: it takes the shared big_lock before any heavy import, waits (bounded) until
+the box has MEM_FLOOR_MB free, and runs under its own MemoryMax (``systemd-run --scope``, where there is one). One JSON line per step goes to
+stdout and to exp_output/BOARD_ENGINES/RUNS.jsonl: status, rows written, peak memory, seconds. A sport whose step fails is skipped for this run
+and counted; nothing is retried.
+
+Before each producer, ``quotes``: one pass of the price archiver over that sport's game and player series (needs .env's venue key, like its cron). At the
+scheduled hour NFL has no quote inside the anchor's 45 minutes and the NBA / NHL crons do not archive at all (player props never before 17Z), so without
+it those rows carry no anchor. A failed pass is counted and the sport goes on with whatever the archive holds.
+
+The challenger runs with PM_BOARD_PROP_SHAPES=on (W166.1 logging key: fills the prop_shape* columns; Kelly 0, no orders).
+
+Usage: python3 scripts/run_board_engines.py [--sports nfl,nba,nhl] [--draws-root DIR] [--quote-root DIR] [--ledger PATH] [--log PATH]
+       python3 scripts/run_board_engines.py --read [--log PATH] [--days 3]     # rows per sport per slate, from the run log
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import resource
+import runpy
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from prediction_market_bot import big_lock, io_jsonl  # noqa: E402  (both stdlib only)
+
+SPORTS = ("nfl", "nba", "nhl")
+LOG = "exp_output/BOARD_ENGINES/RUNS.jsonl"
+MEMORY_MAX_MB = {"quotes": 150, "produce": 300, "challenge": 200}   # measured peaks 47 / 226 / 84 MB (W168.1, macOS); produce has headroom for Linux
+MEM_FLOOR_MB = 250             # box_tasks.MEM_FLOOR_MB (the W134.6 slate-peak figure): a step does not start into less than this
+MEM_WAIT_S = 600
+STEP_TIMEOUT_S = 900
+QUOTE_SERIES = {"nfl": ("KXNFLGAME", "KXNFLSPREAD", "KXNFLTOTAL", "KXNFLTEAMTOTAL", "KXNFLPASSYDS", "KXNFLRSHYDS", "KXNFLRECYDS", "KXNFLREC", "KXNFLTD",
+                        "KXNFLPASSTDS", "KXNFLPASSATT", "KXNFLPASSCOMP", "KXNFLRSHATT", "KXNFLRRYDS"),
+                "nba": ("KXNBAGAME", "KXNBASPREAD", "KXNBATOTAL", "KXNBATEAMTOTAL", "KXNBAPTS", "KXNBAREB", "KXNBAAST", "KXNBA3PT", "KXNBASTL",
+                        "KXNBABLK", "KXNBAPRA"),
+                "nhl": ("KXNHLGAME", "KXNHLSPREAD", "KXNHLTOTAL", "KXNHLTEAMTOTAL", "KXNHLPTS", "KXNHLGOAL", "KXNHLAST", "KXNHLSAVES")}
+EXIT_NO_ROOM = 75
+
+
+def _peak_mb() -> float:
+    """This process's own peak resident set. VmHWM on Linux (ru_maxrss there carries the parent's peak through fork+exec)."""
+    try:
+        with open("/proc/self/status") as f:
+            for line in f:
+                if line.startswith("VmHWM:"):
+                    return round(int(line.split()[1]) / 1024.0, 1)
+    except (OSError, ValueError):
+        pass
+    r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return round(r / 1e6 if sys.platform == "darwin" else r / 1e3, 1)
+
+
+def wait_for_room(floor_mb: float = MEM_FLOOR_MB, max_wait_s: float = MEM_WAIT_S, poll_s: float = 10.0, available=big_lock._mem_available_mb,
+                  sleep=time.sleep) -> bool:
+    """True once MemAvailable >= floor (at once where /proc/meminfo does not exist); False when the bound is hit first."""
+    waited = 0.0
+    while True:
+        free = available()
+        if free is None or free >= floor_mb:
+            return True
+        if waited >= max_wait_s:
+            return False
+        sleep(poll_s)
+        waited += poll_s
+
+
+def child(step: str, script: str, args: list) -> int:
+    """Inside the step's process: lock, room, then the script as ``__main__``. Its last stdout line is the step's memory."""
+    big_lock.acquire(f"board_engines_{step}")          # held until this process exits
+    if not wait_for_room():
+        print(json.dumps({"event": "BOARD_ENGINES_NO_ROOM", "step": step, "floor_mb": MEM_FLOOR_MB}))
+        return EXIT_NO_ROOM
+    sys.argv = [script, *args]
+    sys.path.insert(0, str(Path(script).parent))
+    code = 0
+    try:
+        runpy.run_path(script, run_name="__main__")
+    except SystemExit as e:
+        code = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
+    finally:
+        sys.stdout.flush()
+        print(json.dumps({"event": "BOARD_ENGINES_PEAK", "peak_mb": _peak_mb()}))
+    return code
+
+
+def step_command(step: str, script: str, args: list) -> list:
+    cmd = [sys.executable, str(Path(__file__).resolve()), "--child", step, script, *args]
+    if shutil.which("systemd-run"):
+        cmd = ["systemd-run", "--scope", "-q", "-p", f"MemoryMax={MEMORY_MAX_MB[step]}M", "-p", "MemorySwapMax=0", *cmd]
+    return cmd
+
+
+def _json_lines(text: str) -> list:
+    out = []
+    for line in (text or "").splitlines():
+        if line.startswith("{"):
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                pass
+    return out
+
+
+def run_step(sport: str, step: str, script: str, args: list, env: dict, runner=subprocess.run) -> dict:
+    """One step, never retried. {"status": "ok" | "failed:<why>", "seconds", "peak_mb", "out": the script's summary line or None}."""
+    t0 = time.time()
+    peak, summary, stderr = None, None, ""
+    try:
+        r = runner(step_command(step, script, args), capture_output=True, text=True, timeout=STEP_TIMEOUT_S, env=env, cwd=str(ROOT))
+        for d in _json_lines(r.stdout):
+            if d.get("event") == "BOARD_ENGINES_PEAK":
+                peak = d.get("peak_mb")
+            elif str(d.get("event", "")).startswith("BOARD_"):
+                summary = d
+        stderr = (r.stderr or "")[-400:]
+        status = ("ok" if r.returncode == 0 else "failed:no_memory_room" if r.returncode == EXIT_NO_ROOM
+                  else "failed:killed_memory_max" if r.returncode in (-9, 137) else f"failed:exit_{r.returncode}")
+    except subprocess.TimeoutExpired:
+        status = "failed:timeout"
+    except OSError as e:
+        status = f"failed:{type(e).__name__}"
+    rec = {"sport": sport, "step": step, "status": status, "seconds": round(time.time() - t0, 1), "peak_mb": peak, "out": summary}
+    if status != "ok":
+        rec["stderr_tail"] = stderr
+    return rec
+
+
+def slate_view(draws_root: str, sport: str, dates: list, into: str) -> int:
+    """Link only this slate's draws into ``into/<sport>/``: the store keeps 3 days, and the challenger reads every file it is shown."""
+    src, dst = Path(draws_root) / sport, Path(into) / sport
+    dst.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for p in sorted(src.glob("*.npz")):
+        if not p.name.endswith(".tmp.npz") and p.name[:7] in dates:     # <DDMMMYY><AWAY><HOME>.npz
+            os.symlink(p.resolve(), dst / p.name)
+            n += 1
+    return n
+
+
+def run_sport(sport: str, a, env: dict, emit, runner=subprocess.run) -> str:
+    """"ok" | "no_slate" | "failed". The first failed step ends the sport for this run."""
+    if sport in QUOTE_SERIES:
+        rec = run_step(sport, "quotes", str(ROOT / "scripts" / "archive_market_prices.py"),
+                       ["--series", *QUOTE_SERIES[sport], "--out", a.quote_root], env, runner)
+        emit(rec)          # a failed quote pass is counted, and the sport goes on: the producer reads the newest archive rows there are
+    rec = run_step(sport, "produce", str(ROOT / "scripts" / "board_draws_produce.py"),
+                   ["--sport", sport, "--next-slate", "--prune", "--root", a.draws_root, "--archive-dir", a.quote_root], env, runner)
+    out = rec.get("out") or {}
+    if rec["status"] == "ok" and not out:
+        rec["status"] = "failed:no_summary_line"
+    rows, dates = out.get("written") or 0, out.get("slate_dates") or []
+    rec.update(rows=rows, slate_dates=dates, games=out.get("games"), skipped=out.get("skipped"), first_errors=out.get("first_errors"))
+    if rec["status"] == "ok" and not rows and (out.get("games") or any(k.startswith("error") or k == "no_tip" for k in (out.get("skipped") or {}))):
+        rec["status"] = "failed:nothing_written"      # games on the slate (or a feed with no tips) and no draws: not the same as no slate
+    emit(rec)
+    if rec["status"] != "ok":
+        return "failed"
+    if not rows:
+        return "no_slate"
+    with tempfile.TemporaryDirectory(prefix="board_engines_") as view:
+        slate_view(a.draws_root, sport, dates, view)
+        rec = run_step(sport, "challenge", str(ROOT / "scripts" / "run_board_challenger.py"),
+                       ["--board", "--sport", sport, "--draws-root", view, "--quote-root", a.quote_root, "--out", a.ledger], env, runner)
+    out = rec.get("out") or {}
+    rec.update(rows=out.get("rows") or 0, slate_dates=dates, engine_priced=out.get("engine_priced"), anchored=out.get("anchored"),
+               prop_status=out.get("prop_status"), errors=out.get("errors"))
+    if rec["status"] == "ok" and not rec["rows"]:
+        rec["status"] = "failed:no_rows"
+    emit(rec)
+    return "ok" if rec["status"] == "ok" else "failed"
+
+
+def read(log: str, days: float = 3.0) -> list:
+    """Rows per sport per slate from the run log's tail: the latest run of each (run day, sport, slate, step)."""
+    if not os.path.exists(log):
+        return []
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    keep: dict = {}
+    for line in io_jsonl.ledger_tail_lines(log, 2000):
+        for d in _json_lines(line):
+            if d.get("run_at", "") >= since and d.get("step") in ("produce", "challenge"):
+                keep[(d["run_at"][:10], d.get("sport"), ",".join(d.get("slate_dates") or []), d["step"])] = d
+    return [{"run_day": k[0], "sport": k[1], "slate": k[2], "step": k[3], "status": v.get("status"), "rows": v.get("rows"),
+             "engine_priced": v.get("engine_priced"), "anchored": v.get("anchored"), "peak_mb": v.get("peak_mb"), "seconds": v.get("seconds"),
+             "skipped": v.get("skipped")} for k, v in sorted(keep.items())]
+
+
+def main(argv=None, runner=subprocess.run) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["--child"]:
+        return child(argv[1], argv[2], argv[3:])
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sports", default=",".join(SPORTS))
+    ap.add_argument("--draws-root", default=str(ROOT / "exp_output" / "BOARD_DRAWS"))
+    ap.add_argument("--quote-root", default=str(ROOT / "exp_output" / "PRICE_ARCHIVE"))
+    ap.add_argument("--ledger", default=str(ROOT / "exp_output" / "BOARD_CHALLENGER" / "BOARD_CHALLENGER.jsonl"))
+    ap.add_argument("--log", default=str(ROOT / LOG))
+    ap.add_argument("--read", action="store_true", help="print rows per sport per slate from the run log; runs nothing")
+    ap.add_argument("--days", type=float, default=3.0)
+    a = ap.parse_args(argv)
+    if a.read:
+        rows = read(a.log, a.days)
+        for r in rows:
+            print(json.dumps(r, sort_keys=True))
+        print(json.dumps({"event": "BOARD_ENGINES_READ", "lines": len(rows), "days": a.days}))
+        return 0
+    sports = [s for s in a.sports.split(",") if s]
+    if set(sports) - set(SPORTS):
+        ap.error(f"--sports takes {','.join(SPORTS)}")
+    run_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    env = dict(os.environ, PM_BOARD_CHALLENGER="on", PM_BOARD_PROP_SHAPES="on")   # this runner IS their schedule; installing it is the switch
+    env["PYTHONPATH"] = os.pathsep.join(p for p in (str(ROOT / "src"), str(ROOT), env.get("PYTHONPATH")) if p)
+
+    def emit(rec):
+        line = json.dumps(dict(rec, event="BOARD_ENGINES_STEP", run_at=run_at), sort_keys=True, default=str)
+        print(line, flush=True)
+        os.makedirs(os.path.dirname(a.log), exist_ok=True)
+        with open(a.log, "a") as f:
+            f.write(line + "\n")
+
+    t0 = time.time()
+    results = {}
+    for sport in sports:
+        try:
+            results[sport] = run_sport(sport, a, env, emit, runner)
+        except Exception as e:  # noqa: BLE001  (one sport never stops the next)
+            emit({"sport": sport, "step": "runner", "status": f"failed:{type(e).__name__}", "stderr_tail": str(e)[:400]})
+            results[sport] = "failed"
+    print(json.dumps({"event": "BOARD_ENGINES_RUN", "run_at": run_at, "sports": results, "failed": sum(v == "failed" for v in results.values()),
+                      "seconds": round(time.time() - t0, 1)}, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

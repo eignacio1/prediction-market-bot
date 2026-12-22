@@ -34,6 +34,7 @@ UNKNOWN = "unknown"
 class Order(NamedTuple):
     limit: Optional[float]   # own-side dollars; None = cross at the far touch
     lifetime: int = 60
+    quote: Optional[tuple] = None   # (ts, yes_bid, yes_ask) to act on instead of the decision's own (W168.3 timing)
 
 
 Policy = Callable[[dict], object]   # -> Order | None (no order) | UNKNOWN
@@ -86,9 +87,10 @@ def value(policy: Policy, o: dict, prints: Optional[list], covered: Callable[[in
         return None
     if order is None:
         return (0.0, 0.0)
-    d = bf.Decision(o["ticker"], o["side"], order.limit, o["arm"], o["ts"], order.lifetime, 1)
+    ts, yb, ya = order.quote or (o["ts"], o["yb"], o["ya"])
+    d = bf.Decision(o["ticker"], o["side"], order.limit, o["arm"], ts, order.lifetime, 1)
     cov = order.limit is not None and covered(order.lifetime)
-    res = bf.backfill(d, [(o["ts"], o["yb"], o["ya"])], [], prints or [], tape_covered=cov)
+    res = bf.backfill(d, [(ts, yb, ya)], [], prints or [], tape_covered=cov)
     won = float(o["y"]) if o["side"] == "yes" else 1.0 - float(o["y"])
     if order.limit is None:
         if res["taker_fill"] != bf.YES:
@@ -111,7 +113,8 @@ class Acc:
         self.cells: Dict[tuple, dict] = {}
 
     def add(self, key: tuple, game: str, cand, base) -> None:
-        c = self.cells.setdefault(key, {"g": defaultdict(lambda: [0, 0.0, 0.0]), "n": 0, "dropped": 0, "cand": [0.0, 0.0], "base": 0.0})
+        c = self.cells.setdefault(key, {"g": defaultdict(lambda: [0, 0.0, 0.0]), "n": 0, "dropped": 0, "cand": [0.0, 0.0], "base": 0.0,
+                                        "taken": 0})
         if cand is None or base is None:
             c["dropped"] += 1
             return
@@ -123,6 +126,9 @@ class Acc:
         c["cand"][0] += cand[0]
         c["cand"][1] += cand[1]
         c["base"] += base[0]
+
+    def took(self, key: tuple) -> None:
+        self.cells[key]["taken"] += 1
 
 
 def run(opps, candidates: Dict[str, Policy], prints_of: Callable[[dict], Optional[list]], covered_of: Callable[[dict, int], bool],
@@ -137,8 +143,11 @@ def run(opps, candidates: Dict[str, Policy], prints_of: Callable[[dict], Optiona
         base = value(baseline, o, prints, cov)
         for name, pol in candidates.items():
             v = value(pol, o, prints, cov)
+            order = pol(o)
             for cell in ("%s|%s" % (o["family"], o["arm"]), "ALL|%s" % o["arm"], "ALL|ALL"):
                 acc.add((name, cell), o["game"], v, base)
+                if v is not None and base is not None and order is not None:
+                    acc.took((name, cell))
     return acc
 
 
@@ -153,13 +162,16 @@ def _p_value(games: list, i: int) -> float:
     return 2 * (1 - NormalDist().cdf(abs(m) / se))
 
 
-def summarise(acc: Acc, q: float = Q) -> List[dict]:
+def summarise(acc: Acc, q: float = Q, subsets: bool = False) -> List[dict]:
     """One row per candidate x cell. BH at ``q`` runs over every family x arm cell with >= MIN_GAMES games, per reading; ALL rows are
-    description only. ``survivor`` needs a BH rejection and a positive difference under BOTH readings."""
+    description only. ``survivor`` needs a BH rejection and a positive difference under BOTH readings.
+    ``subsets`` (W168.3 DESK-WHAT: a candidate trades a subset): pooled ALL cells are tested too (a family-level subset only exists
+    there), and a cell where the subset is empty or is everything is not a comparison and is not tested."""
     rows = []
     for (name, cell), c in sorted(acc.cells.items()):
         games = list(c["g"].values())
-        r = {"label": LABEL, "candidate": name, "cell": cell, "n": c["n"], "games": len(games), "dropped_unknown": c["dropped"]}
+        r = {"label": LABEL, "candidate": name, "cell": cell, "n": c["n"], "games": len(games), "dropped_unknown": c["dropped"],
+             "taken": c["taken"]}
         if c["n"]:
             r["baseline_net"] = round(c["base"] / c["n"], 4)
             for i, reading in enumerate(READINGS):
@@ -170,7 +182,8 @@ def summarise(acc: Acc, q: float = Q) -> List[dict]:
                     d.update(lo=round(lo, 4), hi=round(hi, 4), p=_p_value(games, i + 1))
                 r[reading] = d
         rows.append(r)
-    tested = [r for r in rows if not r["cell"].startswith("ALL|") and r["games"] >= MIN_GAMES]
+    tested = [r for r in rows if r["games"] >= MIN_GAMES
+              and (0 < r["taken"] < r["n"] if subsets else not r["cell"].startswith("ALL|"))]
     for reading in READINGS:
         for r, rej in zip(tested, benjamini_hochberg([r[reading]["p"] for r in tested], q)):
             r[reading]["bh_reject"] = bool(rej)
