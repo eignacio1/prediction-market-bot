@@ -1,6 +1,6 @@
 # Prediction Market Trading Bot — read this first
 
-**Last reviewed:** 2026-12-07 (SW-10 handoff to SW-11; lean rewrite 2026-11-11, operator 2026-11-10 22:28 PT). **Binding strategy:** `02_ARCHITECTURE_DESIGN/DOCTRINE.md` —
+**Last reviewed:** 2026-12-21 (SW-11 rules cleanup: Hard Rule 15, Rules row) · 2026-12-07 (SW-10 handoff to SW-11; lean rewrite 2026-11-11, operator 2026-11-10 22:28 PT). **Binding strategy:** `02_ARCHITECTURE_DESIGN/DOCTRINE.md` —
 where anything disagrees with it, this file included, DOCTRINE.md wins.
 
 **What this file is.** Claude Code loads it into every session before anything else. So it holds four things only: what is true **right
@@ -142,6 +142,7 @@ When the operator asks for the vision, the scale or the bar, read it back in his
 | Venues | Kalshi only. **No Polymarket build work** (operator 10-27). `arb/` is reference only (ADR-0002). DFS pick'em needs its own ADR. |
 | Decisions, gaps, errors | `03_DECISIONS/DECISION_LOG/DECISION_LOG.md` · ADRs `03_DECISIONS/ADR-*.md` · `03_DECISIONS/GOVERNANCE_GAP_LOG.md` (archive alongside) · window mistakes `04_EXECUTION/WINDOW_ERROR_LOG.md` |
 | Queue, backlog, handoffs | `04_EXECUTION/ACTIVE_QUEUE.md` (sitrep, blocks, needs-your-decision) · `ROLLING_BACKLOG.json` · `11_MEMORY_HANDOFF/SESSION_HANDOFF_*.md` · `MEMORY_BANK.md` (module index; its state snapshot is dated — the sitrep wins) |
+| Rules | Terminals: these Hard Rules + `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md` (standing; a wave adds only its ownership table). Window: `04_EXECUTION/WINDOW_RULES.md` (ten, plus the checks that enforce the rest). Earlier rule files, verbatim: `00_ADMIN/RULES_ARCHIVE_2026-12-21/`. |
 | Hypotheses | `02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md` — the scaffold (how a hypothesis is stated, tested, judged, parked) and the registry of every hypothesis, live or parked for R&D. Update its line in the same PR as any pre-registration or result. |
 | Experiments | `05_RESEARCH_EXPERIMENTS/` (pre-registered) · `12_EXPLORATORY/` (research, challengers) |
 | Hand-run health probes | `04_EXECUTION/HEALTH_PROBES.md` (MLB probes are March–October) |
@@ -240,10 +241,10 @@ re-verified against that day's logs — skipping it once lost a betting day irre
 14. **Everything running is owned; surface grows only on green** (ADR-0074): every cron / service / workflow has a
     `RUNTIME_REGISTRY.toml` entry (CI enforces); no block adds a live component while health signals are red unless the same wave fixes
     the red first; every block reports `surface_delta:`.
-15. **The strategic window is accountable** (ADR-0074): it logs its mistakes in `WINDOW_ERROR_LOG.md` the moment it learns them, searches
-    memory, project docs and the repo before asking the operator anything, and every wave carries Pushback, Surface and Dependencies lines.
-    It drafts the next wave only when the operator asks, after the current wave finishes, and runs an independent read-only auditor
-    (strategy and tactics) on every wave and every doctrine update before sending it (DOCTRINE §7, WINDOW_RULES 26).
+15. **The strategic window is accountable** (ADR-0074): it obeys the ten rules in `04_EXECUTION/WINDOW_RULES.md` (every rule a script can
+    check lives in that script, listed there), logs its mistakes in `WINDOW_ERROR_LOG.md` the moment it learns them and fixes them in its own
+    window, and drafts the next wave only when the operator asks, after the current one finishes. No separate auditor agent (operator 12-16:
+    "Just do your work brother. I'm sick of having to give you training wheels with each wave. I'd prefer to let you fly"; DOCTRINE §7).
 16. **Doctrine is one dated file, and stale is red** (operator 11-10 21:45 PT: "This CANNOT keep fucking happening"). DOCTRINE.md wins;
     every file in its Doctrine stack carries "Last reviewed" (RED after 14 days, `scripts/doctrine_freshness.py`); this file's Right-now
     block is checked against the code every session (`scripts/claude_md_now.py`). When the operator states doctrine, it goes into

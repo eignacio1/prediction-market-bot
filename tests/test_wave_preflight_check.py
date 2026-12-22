@@ -26,3 +26,48 @@ def test_missing_script_and_switch_fail(tmp_path, capsys):
 
 def test_new_files_are_allowed(tmp_path, capsys):
     assert _run(tmp_path, "Build a new `scripts/brand_new_zz.py` + tests.") == 0
+
+
+# --- wave structure (rules cleanup 2026-12-21: checkable rules live in the checker, not in prose) ---
+GOOD_HEADER = "**Dependencies:** none.\n**Rules:** Hard Rule 17; `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`.\n"
+
+
+def _blk(n, purpose="DEPTH - rows on the box", end=True):
+    return f"### W9.{n} - block\nPURPOSE: {purpose}\nwork\n" + ("END OF BLOCK\n" if end else "")
+
+
+def test_well_formed_wave_passes(tmp_path, capsys):
+    assert _run(tmp_path, GOOD_HEADER + _blk(1) + _blk(2, "PLUMBING - land the PRs")) == 0
+
+
+def test_two_plumbing_blocks_fail(tmp_path, capsys):
+    rc = _run(tmp_path, GOOD_HEADER + _blk(1, "PLUMBING - fix a") + _blk(2, "PLUMBING - fix b") + _blk(3))
+    assert rc == 1 and "2 PLUMBING blocks" in capsys.readouterr().out
+
+
+def test_purpose_without_kind_and_missing_end_fail(tmp_path, capsys):
+    rc = _run(tmp_path, GOOD_HEADER + _blk(1, "four built results sit unmerged", end=False))
+    out = capsys.readouterr().out
+    assert rc == 1 and "does not open with its kind" in out and "END OF BLOCK" in out
+
+
+def test_header_needs_dependencies_and_delivery(tmp_path, capsys):
+    rc = _run(tmp_path, "five Opus blocks\n" + _blk(1))
+    out = capsys.readouterr().out
+    assert rc == 1 and "Dependencies" in out and "Hard Rule 17" in out and "Opus" in out
+
+
+def test_ci_wait_and_future_time_lines_fail_unless_negated(tmp_path, capsys):
+    body = GOOD_HEADER + "### W9.1 - b\nPURPOSE: PROOF - n\nWait until the slate settles.\nDone when merged.\n" \
+        "Never wait on CI.\nEND OF BLOCK\n"
+    rc = _run(tmp_path, body)
+    out = capsys.readouterr().out
+    assert rc == 1 and "future time" in out and "waits on CI" in out and "Never wait on CI" not in out
+
+
+def test_text_without_blocks_skips_structure(tmp_path, capsys):
+    assert _run(tmp_path, "Read `scripts/box_tasks.py`.") == 0
+
+
+def test_new_switch_and_id_are_allowed(tmp_path, capsys):
+    assert _run(tmp_path, "Add a new switch PM_BRAND_NEW_ZZ and a new hypothesis H-BRAND-NEW-ZZ-1.") == 0
