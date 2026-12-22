@@ -148,7 +148,7 @@ Session-start scans caught `decisions_logged: false`. They did not catch "this v
 
 ### GG-045 — Maximum Effective Bankroll Constrained by Kalshi Market Depth: Capital Ceiling Unanalyzed
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: 00_ADMIN/APPROVALS_REGISTER.md APR-0029; sizing design note; flat demo stake, no live defect; backlog B-207) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** CLAUDE.md now says depth is volatile (GG-155/T-411, 10-100x intraday); no fixed ceiling can be documented. Operator-blocked. **Next:** Operator decision on a live-depth sizing gate.
 **Blocked-On-Operator:** YES
@@ -392,7 +392,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: T4M-PROJ 
 
 ### GG-134 — `mc_empirical_bootstrap.py`'s forward-risk projection has four unmodeled scope gaps not disclosed as limitations at commit time
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/mc_empirical_bootstrap.py has no cron or CI consumer; disclosure note on a one-off analysis report) · **Severity:** MEDIUM
+**Status:** OPEN · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** Four MC scope gaps not re-checked. **Next:** Add limitations section to the MC report.
 
@@ -475,7 +475,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: T4M-PROJ 
 
 ### GG-151 — `merge=union` does not guarantee dedup: identical content reaching both merge sides via different commit paths can be duplicated, not deduplicated
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: .gitattributes merge=union; ledger tidiness only; backlog B-209) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** merge=union still applies to SESSION_CLAIMS.md (.gitattributes); dedup guarantee not added. **Next:** Add a post-merge duplicate-row check.
 
@@ -741,7 +741,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: T4M-PROJ 
 
 ### GG-187 — T2's gross-edge formula is known but epoch-conditional; unsafe to backfill into assert_ledger_invariants.py's flat multiplier
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/assert_ledger_invariants.py:109; no active T2 cell; the missing formula is inert) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** assert_ledger_invariants.py:109 still has only T1 and T4M-PROJ in GROSS_EDGE_VIG_MULTIPLIER; T2 reports NO_FORMULA. **Next:** Add epoch-conditional T2 formula.
 
@@ -790,7 +790,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: T4M-PROJ 
 
 ### GG-192 — C4 tracks exposure at exactly two granularities (single bet-evaluation, whole portfolio) with nothing in between; a per-game correlation-group cap is a new grouping dimension, not a reuse of existing plumbing
 
-**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: c4_risk_engine/arm_sizing.py cluster cap; correlated same-game legs are sized as one exposure) · **Severity:** MEDIUM
+**Status:** OPEN · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** Per-game correlation-group cap still unbuilt (ADR-0054 s5.1 governs). **Next:** Build per-game exposure granularity in C4.
 
@@ -852,7 +852,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: T4M-PROJ 
 
 ### GG-206 — `t4_mlb_totals_outcome_store.jsonl` (and its sibling `t4_mlb_outcome_store.jsonl`) are gitignored under a rule documented for CAT-04 audit logs, but the files are CAT-03 resolution data with no backup/sync path — single-laptop-copy risk for an irreplaceable, StatsAPI-cost dataset
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: t4_mlb_outcome_store.jsonl is offline-only now; MLB season over, only offline checks read it; backlog B-212) · **Severity:** MEDIUM
+**Status:** OPEN · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** outcome_store files still caught by .gitignore (lines 96/151); no backup path found. **Next:** Add off-box backup or un-ignore the stores.
 
@@ -968,7 +968,7 @@ B74-A L6. `scripts/demo_fill_forward_report.py:~207-211` counts `no_outcome` can
 
 ### GG-755 — Fee formula inlined at 9 src sites plus a second fee model (GG-673 grew from 7)
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: c5_execution/paper_trader.py:555; same fee formula everywhere, no wrong value; backlog B-213) · **Severity:** MEDIUM
+**Status:** OPEN · **Severity:** MEDIUM
 
 B74-A L5. `0.07*p*(1-p)` at `run_mlb_paper_trade.py:915`, `run_paper_trade.py:589`, `run_t4_mlb_live.py:1459`, `run_pregame.py:370`, `run_mlb_pregame.py:434`, `run_t2_mlb_sameday.py:450`, `run_t4_live.py:666`, `c5_execution/paper_trader.py:521,813`; `pregame_shadow/fees.py` is a separate source (`fee_kmult` uses an INFERRED 0.035 coefficient) imported only by the shadow runner and scoring. About 17 more copies in scripts. No devig helper exists in src. Pillar: EXECUTION (E2). Proposed fix: one `c5_execution/fees.py`, import everywhere, a test that fails on a new inline copy (Hard Rule 13 sweep).
 
@@ -992,7 +992,7 @@ B74-A Part A, 2026-10-14 (`mypy --ignore-missing-imports`, 3.11). 162 lines: 90 
 
 ### GG-763 — Data observations for PROOF: NFL ties scored y=0.5, thin T4M-PROJ cross-path coverage, legacy null outcomes
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: commit 7ab0c75 tested part (a); remaining parts are observations naming no defective code) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 B74-A L2 (106,012 rows across 81 files, 0 integrity violations). (a) NFL moneyline settled files carry y=0.5 (2 rows per file): confirm scoring and calibration treat 0.5 as a tie. (b) T4M-PROJ epoch-12 cross-path outcome check covers 187 of 2,080 rows, so "0 disagreement" is thin. (c) 317 legacy `paper_portfolio_t4` closed rows have outcome None. (d) GG-690/691 baseline unchanged: 3,495 null market_type in the MLB portfolio (plus 158 + 485 + 2,895 legacy) and 16 CANCELLED rows. Pillar: PROOF. Proposed fix: assert each in the ledger-invariants script with a stated expected count.
 
@@ -1272,7 +1272,7 @@ When a new governance process failure is discovered:
 
 ### GG-257 — `settle_position()`'s boolean win/loss model cannot express Kalshi's $0.50/$0.50 split payout for an NFL moneyline exact tie
 
-**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: ADR-0071, c5_execution/paper_trader.py:1142; split payout settles at venue value) · **Severity:** LOW
+**Status:** RESOLVED (2026-12-22, W169.7: c5_execution/paper_trader.py:1142 settle_position_from_venue books scalar results at Kalshi settlement value, used by position_sweep.py:77; split payout expressible) · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** paper_trader.py settle_position still computes boolean yes_won (l.912, 1009, 1101); no split-payout path. **Next:** Add a split-payout settlement path.
 
@@ -1424,7 +1424,7 @@ When a new governance process failure is discovered:
 
 ### GG-298 — `rejected_positions` field name implies risk-engine declines but actually holds post-approval exchange-side order-submission failures, making it unusable as a holdout/decline cohort under its documented name
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: field name only; data path works, t4-mlb paused; naming note; backlog B-223) · **Severity:** MEDIUM
+**Status:** OPEN · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** Verified: paper_trader.py still names the field rejected_positions (l.205, 217) while its own comments (l.20, 76) say it holds post-approval exchange rejections; live VPS T4 portfolio holds 2000 rejected_positions (ring-buffer ceiling). **Next:** Rename or alias the field (e.g. exchange_rejected_positions) with a migration.
 
@@ -1449,7 +1449,7 @@ When a new governance process failure is discovered:
 
 ### GG-299 — ADR-0046's ECE baseline (0.0680, n=261) drifts +22% relative (to 0.0832) when its own exact methodology is re-applied to a later live pull of its own source file (n=468); Brier holds steady (0.2190→0.2200) over the same re-pull
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: one-off ECE re-measurement note; no code defect) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** Not re-derived this session; ADR-0046 constants unchanged and no fixed-snapshot re-derivation found; the claim is a historical measurement (n=261 to n=468 re-pull, ECE 0.0680 to 0.0832). **Next:** Re-derive ECE with ADR-0046 methodology on a frozen snapshot of the current ledger and bootstrap CI to separate binning noise from drift.
 
@@ -1500,7 +1500,7 @@ When a new governance process failure is discovered:
 
 ### GG-326 — The price archive has a 6-12h-to-close capture hole and ~20-minute resolution; policy (c) fill evidence and the 6-12h cost cells depend on it
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: deploy/cron.conf:348-349; MLB off-season; nothing affected now; backlog B-224) · **Severity:** MEDIUM
+**Status:** OPEN · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** EXP-032 results line 93 confirms 6-12h capture hole (HIT 1,717 vs 44,926 snapshots at 12-24h) with fix owned by 44.3; archive still writing (prices_2026-10-08.jsonl on VPS). Did not verify whether 44.3 changed capture cadence or whether the hole persists in recent days. **Next:** Count snapshots per hours-to-close bucket for the last 7 days of PRICE_ARCHIVE to see whether the hole is closed; resolve if so.
 
@@ -1521,7 +1521,7 @@ When a new governance process failure is discovered:
 
 ### GG-327 — EXP-032 clock sanity gate range [2.0, 4.5]h is mis-sized for partial-game families; F3/F5/F5SPREAD/F5TOTAL could not be re-priced by hours-to-start
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: frozen EXP-032 reports those families UNMEASURED; design idea; backlog B-225) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** EXP-032 results gate table confirms F3/F5/F5SPREAD/F5TOTAL FAIL the frozen [2.0,4.5]h clock gate (close 1.0-1.7h after start), policy (b)/drift UNMEASURED; no follow-up experiment with a per-family gate found in 05_RESEARCH_EXPERIMENTS. **Next:** Pre-register a new experiment with per-family clock gates for the four partial-game families.
 
@@ -1623,7 +1623,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-340 — Frozen gate pre-registrations can leave a lookback/window unspecified, so a 'none exists' outcome is implementable as a window artifact
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: EXP-034 process suggestion; no file defect; backlog B-226) · **Severity:** MEDIUM
+**Status:** OPEN · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** No pre-registration template in 05_RESEARCH_EXPERIMENTS or 08_MODEL_RISK_GOVERNANCE requires a lookback/no-data rule; DECISION_LOG 2026-10 retains it as an open concern (item 4). Disposition is a process rule, not yet encoded. **Next:** Add mandatory lookback bounds and no-data rule field to the pre-registration template/checklist.
 
@@ -1642,7 +1642,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-341 — exp_output raw stores are gitignored, so experiment quote/candle files are not reproducible from git (hash in manifest only)
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: raw stores gitignored by design, sha256 in manifests; reproducibility note) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** .gitignore l.101-111 ignores exp_output CSVs, exp_output/MLB/ and PRICE_ARCHIVE/; only selected results JSONs are un-ignored (l.126-135). **Next:** Commit manifest hashes for every experiment input store.
 
@@ -1739,7 +1739,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-402 — Shadow runner hardcodes fee_multiplier=1
 
-**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: W92.2 quant/kalshi_fees.json and fee_multiplier in quant/money.py:52; hardcoded multiplier replaced by sourced per-series values) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** Verified: pregame_shadow/fees.py l.4 states the fee coefficient is INFERRED (0.07*0.5*q*(1-q)), not sourced from the venue schedule. **Next:** Pull the Kalshi fee schedule and replace the inferred coefficient or cite it.
 
@@ -1813,7 +1813,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-408 — EXP-027 NFL incumbent has no persisted artifact and is moneyline-only: no head-to-head possible
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: models/nfl_pregame_v1_heldout_vs_market_w87.json scores against the market; comparison limitation, no concrete defect) · **Severity:** MEDIUM
+**Status:** OPEN · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** exp_output/NFL/exp027_hyp012_result.json and exp027_epa_splits_candidate_result.json are tracked (result JSONs only); src nfl_exp027_adapter.py and scripts/exp027_hyp012_nfl_moneyline_backtest.py exist, but no persisted model artifact found (models/ has nfl_pregame_v1*.json only, which is the ADR-0070 candidate). Moneyline-only scope unchanged. Not exhaustively checked for an incumbent artifact. **Next:** Decide: persist incumbent artifact via adapter refit, or drop head-to-head claim in ADR-0070.
 
@@ -1832,7 +1832,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-409 — EXP-037 brief's five-branch list was not recoverable from session context
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: entry is about a past session brief; no code or job defect) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** Process finding about a past brief; nothing in code to verify. No evidence of a brief-template change requiring explicit branch lists was found. **Next:** Add explicit branch list requirement to the brief template, then close.
 
@@ -1891,7 +1891,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-416 — Gate 2 / G7 passed on one family and by a floating-point margin on a 0.005 tick grid
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/kalshi_history_build.py:14; interpretation caution already stated in code) · **Severity:** MEDIUM
+**Status:** OPEN · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** archive_market_prices.py docstring (lines ~20-30) now bounds Gate 2 PASS 7/7 to KXMLBTOTAL only; no script enforcing the bound found (only board_survey_sports_gate2.py exists). Float-margin/tick-grid claim not re-run. **Next:** Add a check or assertion that rejects equivalence claims for series other than KXMLBTOTAL.
 
@@ -2088,7 +2088,7 @@ W69.2 Part A (2026-10-12): the Kalshi series list shows KXNBAGAME/SPREAD/TOTAL, 
 
 ### GG-620 — GG-610's "34% injury coverage" was a URL rename (2025-12-22), not missing data
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: c1_signal_ingestion/nba_injury_reports.py:62 (PR #241); live fetch fixed, only a historical question left; backlog B-232) · **Severity:** MEDIUM
+**Status:** OPEN · **Severity:** MEDIUM
 
 W70.2 (T-850), 2026-10-13. The NBA injury-report PDFs were renamed on 2025-12-22 (`..._{HH}_{MM}{AM|PM}.pdf`, 15-min grid); the old name 403s after that date. PR #241 fixes the live fetch (`url_for`) only. The EXP-040 study's coverage figure and code are untouched, so the injury-increment test is still run on 34% coverage. Next: re-fetch Jan-Apr 2026 with the new names and re-run the single pre-specified contrast over `minutes_box` (W69.3 "Next mechanism"). Preseason has no published reports (403), so preseason rows carry `inj_missing=1`.
 
@@ -2420,7 +2420,7 @@ W89.5, 2026-10-27. KXNBAPTS-26OCT08PHIBKN and KXNBAPTS-26OCT05NYKPHI are preseas
 
 ### GG-1284 — Other Kalshi candlestick callers not audited for the window-400 limit
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/thin_market_depth_capture.py:63; audit note naming no failing caller; backlog B-215) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 W89.5, 2026-10-27. A wide start_ts..end_ts at period_interval=1 returns HTTP 400 (candle-count limit); w89_join.py caps its window at 6h. Nine other callers (listed in the W89.5 handoff pattern_sweep) were not checked for the same span problem.
 
@@ -2501,13 +2501,13 @@ W93.2, 2026-10-28, T-1390. `raw/officials/` carries each past game's crew (2016-
 
 ### GG-1394 — W93.3 no NBA candles (89.7) to score the engine against
 
-**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: EXP-044 forward logging, nba_engine/live.py; forward quote pairing replaces candle scoring) · **Severity:** MEDIUM
+**Status:** OPEN · **Severity:** MEDIUM
 
 W93.3, 2026-10-28, T-1393. The box's `KALSHI_HISTORY/markets` holds only `KXNFLGAME`; no NBA candles since 10-01. Paired Brier vs Kalshi has no price history beyond the 3 archive snapshots. Fix: extend the 89.7 candle fetch to KXNBAGAME/SPREAD/TOTAL/TEAMTOTAL (public GETs).
 
 ### GG-1395 — W93.3 too few archive snapshots and zero settlements for engine-vs-market scoring
 
-**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: EXP-044/044b, nba_engine/live_scoring.py; archive-snapshot study replaced by forward test) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 W93.3, 2026-10-28, T-1393. NBA archive has 3 snapshots (10-28 05:08-05:48Z), 33 games; public GETs show 0 settled markets. Paired Brier and the market-anchored skill weight `w` are n=0. Re-run `study_b.py` once settled games accumulate; do not read edge from the descriptive implied-distribution comparison.
 
@@ -2531,7 +2531,7 @@ W95.2, 2026-10-30, T-1471. Paths fixed (PR #381). Inputs live only on the box an
 
 ### GG-1472 — `frozen_settle_fetch*` box tasks write a derived cache file, so they are not strictly read-only
 
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/box_tasks.py:371-381; cache write is documented behaviour) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 W95.2, 2026-10-30, T-1470. The tasks write only under `12_EXPLORATORY/frozen_evidence_check/_cache/` (gitignored, through `safe_out`), but the block called them READ-ONLY. The writer set in `tests/test_box_tasks.py` is unchanged because the tasks have no install/rm/redirect tokens.
 
@@ -2579,7 +2579,7 @@ W113.1, 2026-11-12. The brief asked for the size decision on every routed shadow
 W113.1, 2026-11-12. `row_sizing.leg_draws` builds draws from identity (same ticker+side = one event, opposite side = complement, other market = independent). A home moneyline and a home spread in one game are correlated but are NOT merged. Closes when 113.3's joint is set as `row_sizing.DRAWS_PROVIDER`. Also: arm_orders and arm_sizing use different arm vocabularies (MOMENTUM / MODEL_FADE vs MOMENTUM_FOLLOW / MOMENTUM_FADE / no MODEL_FADE); mapped in `row_sizing.sizing_arm`, `size_arm` logged.
 
 ### GG-1930 — Archive vs bot definitional mismatches: NBA turnovers, neutral-site home/road, NHL penaltiesFor (W113.4)
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: 12_EXPLORATORY/archive_intake/GRADES.md:14-26 records mismatches as REPORTED; grading observation, no live code defect) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 W113.4, 2026-11-12. Recompute against the Muse archive (pinned cc7bf85) matched on shooting by distance, but MISMATCHED on NBA team turnovers per game (archive higher; likely team turnovers counted), home/road labeling for neutral-site games, and NHL penaltiesFor (neither committed nor drawn matches). Those items stay REPORTED, not VERIFIED. See 12_EXPLORATORY/archive_intake/GRADES.md.
 
@@ -2631,7 +2631,7 @@ W121.4, 2026-11-20. `_box_health` reads `$EVIDENCE_DEST/LAST_RUN.json` (default 
 W121.1, 2026-11-20. `evidence_weekly_run` was requested after merge and exited 2 (`scripts/run_evidence_weekly.py: No such file`) because the box had not pulled main; the window had to `git pull --ff-only` over ssh, which a cloud window cannot do. Fix: an allowlisted read-mostly `box_pull_main` task (ff-only, refuses a dirty tracked tree) or a documented auto-pull cadence in RUNTIME_REGISTRY. Deadline: before the next wave that adds a box task.
 
 ### GG-2008 — RIDE board demo caps (500 per event, 150 per day) are copies of real-money constants with no derivation of their own
-**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: decision_trees/ride_orders.py:40-41 RIDE_BOARD_ORDERS off, not set in deploy/; ticket B-241; nothing live affected) · **Severity:** LOW
+**Status:** OPEN · **Severity:** LOW
 
 SW-9, W125.1 Part C, 2026-11-24. `decision_trees/ride_orders.py:40-41` hard-codes `DEMO_BOOK_EVENT_CAP_USD = 500.00` and `DEMO_BOOK_DAY_CAP_USD = 150.00`; the comments say they were `risk._HARD_LIMITS` and notional x `MAX_DAILY_LOSS_PCT` "same value", and `tests/test_ride_orders.py:103` pins them. That is the GG-1935 pattern (a demo cap borrowing a real-money constant). Today it starves nothing: `RIDE_BOARD_ORDERS` is OFF by default and absent from `deploy/`. The arm-order book already has its own derivation (`c4_risk_engine/arm_sizing.py`, BASE 5/50/25 and RAISED 25/2500/1500). Fix when the ride board's orders are proposed on: derive the caps from orders per day at the flat stake, as W116.2 did, and re-pin the test. No number changed in this block.
 
