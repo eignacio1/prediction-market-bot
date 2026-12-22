@@ -1778,3 +1778,4 @@
 | 2026-12-22T01:56:05Z | W167.3 | CLOSED — merge confirmed, HEAD (d02c68a) is ancestor of origin/main — PR #840 open, awaiting merge: NFL inactives into player layer (unwired) + NBA lineup intake |
 | 2026-12-22T02:14:23Z | W167.4 | MERGED: NO — PR #841 awaiting merge — game-family route table (the close script ran from a main checkout and first wrote 'merge confirmed', which was wrong), branch session/20261222T004358Z-w167-4-game-routes |
 | 2026-12-22T02:22:43Z | W167.1 | MERGED: NO — branch `session/20261222T004355Z-w167-1-engine-orders` handed off as PR #839 (Hard Rule 17: the window merges) — engine-routed demo order stream built off, look scorer added; TO RUN: engine_orders_replay_read, engine_arm_orders_install / install_readback / read, engine_orders_score_read |
+| 2026-12-22T02:38:41Z | TBD | W168.1 board engine runner (NFL/NBA/NHL producer + challenger on a schedule, built not installed). PURPOSE: BREADTH D6 cells wired, rows per slate |
