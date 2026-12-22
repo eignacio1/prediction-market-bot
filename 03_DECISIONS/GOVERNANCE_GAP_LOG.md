@@ -2569,7 +2569,7 @@ W102.1, 2026-11-05. Each ~500 MB runner pays full load even when no event is in 
 W102.1, 2026-11-05. v3's wait-then-silent-exit lost games with no log line. Same pattern may exist in other cron lines in `deploy/cron.conf`; audit and add a timeout log line.
 
 ### GG-1896 — Shadow rows cannot carry size_for: the pregame_shadow safety test forbids c4_risk_engine imports (W113.1)
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: coverage.order_evidence reads layer 6 from the arm order log, sized by arm_orders.py via row_sizing; shadow-row size_for no longer needed) · **Severity:** LOW
 
 W113.1, 2026-11-12. The brief asked for the size decision on every routed shadow row. `tests/test_pregame_shadow_safety.py::test_no_import_path_to_order_position_sizing_modules` forbids pregame_shadow from reaching c4_risk_engine (arm_sizing, risk); wiring `row_sizing` into `shadow_route.router_fields` failed it, the change was reverted, the test was not weakened. Layer-6 evidence now comes from the arm order log (order / would-order / skip events after the sizing point). Needs a decision: compute the row-level decision outside pregame_shadow (the writer), or amend the safety test by ADR.
 
@@ -2579,44 +2579,44 @@ W113.1, 2026-11-12. The brief asked for the size decision on every routed shadow
 W113.1, 2026-11-12. `row_sizing.leg_draws` builds draws from identity (same ticker+side = one event, opposite side = complement, other market = independent). A home moneyline and a home spread in one game are correlated but are NOT merged. Closes when 113.3's joint is set as `row_sizing.DRAWS_PROVIDER`. Also: arm_orders and arm_sizing use different arm vocabularies (MOMENTUM / MODEL_FADE vs MOMENTUM_FOLLOW / MOMENTUM_FADE / no MODEL_FADE); mapped in `row_sizing.sizing_arm`, `size_arm` logged.
 
 ### GG-1930 — Archive vs bot definitional mismatches: NBA turnovers, neutral-site home/road, NHL penaltiesFor (W113.4)
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: 12_EXPLORATORY/archive_intake/GRADES.md:14-26 records mismatches as REPORTED; grading observation, no live code defect) · **Severity:** LOW
 
 W113.4, 2026-11-12. Recompute against the Muse archive (pinned cc7bf85) matched on shooting by distance, but MISMATCHED on NBA team turnovers per game (archive higher; likely team turnovers counted), home/road labeling for neutral-site games, and NHL penaltiesFor (neither committed nor drawn matches). Those items stay REPORTED, not VERIFIED. See 12_EXPLORATORY/archive_intake/GRADES.md.
 
 ### GG-1933 — NFL layer 3 is 0 on the box: NflProviders snapshots are not on disk there (W114.2)
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: b8e0750, 9b3e25a; decision_trees/filter_data/nfl_schedule.csv and nfl_team_games.csv committed; box gets snapshots by git) · **Severity:** MEDIUM
 
 W114.2, 2026-11-13. `d6_read` on the box (results/20261113T0044Z_d6_read.md) shows `sports_with_filter_data = ["nba"]`. `nfl_engine.providers.default_nfl_providers()` returns None when its snapshots (schedule, team-games, percentiles, matchup book) are missing, so every NFL row records `filters_unavailable` and the 13 NFL layer-3 cells never count. Locally they do. Needs the snapshot files named and a box job or deploy path that puts them there (surface add, Hard Rule 14). Operator approval is needed only for an install.
 
 ### GG-1940 — NHL rows reach the arm path without a router block (W115.3 / W116.3)
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: b8e0750; scripts/run_nhl_shadow_staked.py:33-37,75 passes router_hook; NHL writer attaches router block) · **Severity:** MEDIUM
 
 W116.3, 2026-11-17. Box trace, game 26NOV16VANUTA: NHL_PUCK_LINE T2/T3 rows carry no `router` (router 0 of rows), so the W115.3 `shadow_route.hook_for` NHL hook has not reached them. Re-running one row gives `filters_unavailable:nhl_game_not_in_store` and NO_BET `leaf_not_in_map`. Next: find which NHL writer emits these rows and attach the hook there.
 
 ### GG-1951 — Layer 3 credits a cell from the split file, not from rows that fired a kept split (W116.3)
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: 246ee06; decision_trees/coverage.py:167-181 reads split_kept and split_logged_only; layer 3 credit from row evidence) · **Severity:** MEDIUM
 
 W116.3, 2026-11-17. `coverage.d6_layers` layer 3 = the sport has filter data AND its series has a kept split in filter_splits.json. The box trace shows `L3_rows_with_kept_split = 0` in every cell traced, including the NBA cells counted wired. Run locally, the same NBA supply against the shipped splits fires 6 kept splits on KXNBATOTAL (their arms conflict, so the arm stands) and 1 on KXNBASPREAD (RIDE). Either the box rows lose `split_kept` (check the trace's field read and the router's paths that return before the split lookup) or the rule over-credits. Do not tighten the rule until the cause is known; a row-evidence rule may drop D6.
 
 W116.3 2026-11-18: PR #507 adds the window-wide `split_kept` count per cell to d6_trace_read. Trace tables: `04_EXECUTION/W116_3_D6_TRACE_TABLES.md`.
 
 ### GG-1936 — No free NBA / NHL closing-line history to give router v2 a long-history prior (W116.1)
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: data wish, no file defect; ticket B-238; not a defect) · **Severity:** MEDIUM
 
 W116.1, 2026-11-17. Router v2 (`decision_trees/evidence/`) takes a long-history prior per bin from nflverse for NFL only (`12_EXPLORATORY/evidence_design/prior_nflverse.json`, TRANSFER_SD 0.03). There is no free ($0) NBA or NHL source of historical closing lines with results, so NBA / NHL leaves start from the pooled root. That is why their power calendar runs later (`power_calendar.json`). Next: search free sources (archived odds dumps, Kalshi's own history, GG-1937). A paid-only source stays a registered gap (DOCTRINE §2). **Update 2026-11-18:** backlog B-099 (operator 11-17 16:07 PT) names free NHL 2025-26 consensus lines as the NHL prior. Once it lands, an NHL prior in `prior_nflverse.json` form can enter v2 under a new pre-registration. NBA stays open.
 
 ### GG-1937 — Kalshi's own market history is not usable as a prior until its candles are parsed (W116.1)
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: design idea, nothing running is broken; ticket B-239; not a defect) · **Severity:** MEDIUM
 
 W116.1, 2026-11-17. A raw Kalshi history pull exists only in the operator's local checkout (`exp_output/KALSHI_HISTORY/raw/raw_2026-10-*.jsonl`, 792 MB, untracked; whether the box has a copy is not verified), and nothing parses it into (price bin, move bin, outcome) rows. Parsed, it would be a same-venue prior for every sport, with the venue's own fees, and better than nflverse's sportsbook lines. Next: a candle parser that fits the box's memory budget, then a prior per (sport, family, bin) in the same JSON form as `prior_nflverse.json`, read through a new pre-registration (v2's is frozen).
 
 ### GG-1938 — Settled shadow rows carry no filter column, so router v2 cannot fit the filter level (W116.1)
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: router v2 pre-registration is frozen without a filter depth; ticket B-240; design extension) · **Severity:** MEDIUM
 
 W116.1, 2026-11-17. The doctrine tree is market state > filters > arm (DOCTRINE §1). The settled W110.5 rows have no layer-2 filter value, so v2's pooled tree stops at the move level (sport > family > band > bin > move). Filters as splits (D6 layer 2) cannot be scored per leaf until settled rows record the filter value at decision time. Depends on W116.3's `row_decision` on every routed row (GG-1951..GG-1953). Once rows carry it, add a filter depth to the tree under a new pre-registration.
 
 ### GG-1943 — rest_inside is cancelled at 60 s on the arm path but the model's rest_inside evidence is the never-cancelled ADR-0072 control (W116.2)
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: c5_execution/placement/model.py:212-214 same_cancel_rule; join.py:278-292 cancel_rule_of; cancel rules no longer pooled) · **Severity:** MEDIUM
 
 W116.2, 2026-11-17. `arm_orders.act` schedules the 60 s cancel for every placement option. Arm orders have n = 0 at rest_inside, so `placement.model.option_table` marks it unsupported and the frozen table cannot choose it; ON is safe today. Before any table names rest_inside, either log arm orders at rest_inside (switch on, demo) or estimate it only from rows with the same cancel rule. Never pool the control's no-cancel fills into the arm estimate.
 
@@ -2626,12 +2626,12 @@ W116.2, 2026-11-17. `arm_orders.act` schedules the 60 s cancel for every placeme
 W121.4, 2026-11-20. `_box_health` reads `$EVIDENCE_DEST/LAST_RUN.json` (default `~/PredictionMarketEvidence`), which exists only on the Mac. The dashboard normally runs on the box, so the row reads "not visible from this host" and the weekly Mac copy has no on-page proof. Fix: ship LAST_RUN.json status to the box (or surface it in the weekly look), or serve a Mac-side dashboard. Window decision. Deadline: before the first Sunday run is relied on (2026-11-22).
 
 ### GG-1959 — No box task deploys code: a newly merged box task fails until someone pulls over ssh (W121.1)
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: scripts/ops/vps_deploy.sh cron every 5 min; RUNTIME_REGISTRY.toml:480-492; box pulls main automatically) · **Severity:** MEDIUM
 
 W121.1, 2026-11-20. `evidence_weekly_run` was requested after merge and exited 2 (`scripts/run_evidence_weekly.py: No such file`) because the box had not pulled main; the window had to `git pull --ff-only` over ssh, which a cloud window cannot do. Fix: an allowlisted read-mostly `box_pull_main` task (ff-only, refuses a dirty tracked tree) or a documented auto-pull cadence in RUNTIME_REGISTRY. Deadline: before the next wave that adds a box task.
 
 ### GG-2008 — RIDE board demo caps (500 per event, 150 per day) are copies of real-money constants with no derivation of their own
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: decision_trees/ride_orders.py:40-41 RIDE_BOARD_ORDERS off, not set in deploy/; ticket B-241; nothing live affected) · **Severity:** LOW
 
 SW-9, W125.1 Part C, 2026-11-24. `decision_trees/ride_orders.py:40-41` hard-codes `DEMO_BOOK_EVENT_CAP_USD = 500.00` and `DEMO_BOOK_DAY_CAP_USD = 150.00`; the comments say they were `risk._HARD_LIMITS` and notional x `MAX_DAILY_LOSS_PCT` "same value", and `tests/test_ride_orders.py:103` pins them. That is the GG-1935 pattern (a demo cap borrowing a real-money constant). Today it starves nothing: `RIDE_BOARD_ORDERS` is OFF by default and absent from `deploy/`. The arm-order book already has its own derivation (`c4_risk_engine/arm_sizing.py`, BASE 5/50/25 and RAISED 25/2500/1500). Fix when the ride board's orders are proposed on: derive the caps from orders per day at the flat stake, as W116.2 did, and re-pin the test. No number changed in this block.
 
@@ -2639,13 +2639,13 @@ SW-9, W125.1 Part C, 2026-11-24. `decision_trees/ride_orders.py:40-41` hard-code
 
 
 ### GG-2010 — NBA / NFL moneyline rows land on leaves the frozen v1 leaf map has never seen (`leaf_not_in_map`), so layer 4 stays empty
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: B-152 leaf_map_v2 shadow challenger; missing v1 leaves are intended freeze behaviour) · **Severity:** MEDIUM
 
 SW-9, W127.1, 2026-11-25. `d6_trace_read` 20261125T0039Z: NBA_MONEYLINE T1 10 rows, all `leaf_not_in_map` (live leaves `NBA|NBA_MONEYLINE|T1|2|down / flat / up`). The frozen v1 `leaf_map.json` holds only 3 NBA ML T1 leaves, 10 at T2, 11 at T3 (NFL 3 / 9 / 10); the fit window did not see the rest. `leaf_map_v2.json` has all 20 per band and every one is NO_BET (`leaf_no_arm_earned_v2`), so v2 would change the reason, not the arm. D6 reads v1 for layers 2 and 4, so these six cells (NBA ML T1-T3, NFL ML T1-T3) cannot reach layer 4 until a map that covers their leaves is the one the router and D6 read. Not fixed here: v1 is frozen, and switching the router or D6 to v2 is a pre-registration / default change (PM_LEAF_MAP_VERSION), which is the operator's. Even then the cells stop at layer 4 as stumps (no earned arm), so D6 would not move without an arm order and a measured fill. Question for the window: promote v2 as the router default, or leave moneylines as NO_BET until 2027 power allows an earned arm.
 
 
 ### GG-2011 — NBA_PLAYER_POINTS has no leaves in the frozen v1 map; its candidate leaves cannot reach D6 layers 6 and 7
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: leaf_maps/nba_props_v2.json supplies props layers 4-5; ticket B-242; coverage observation by design) · **Severity:** LOW
 
 SW-9, W127.1, 2026-11-25. `d6_read` 20261125T0039Z: NBA_PLAYER_POINTS T1-T3 miss layer 2 (market state), with model p present (`nba_player_points_v1`, 102 / 157 / 158 rows). The `nba_props` candidate map (`leaf_maps/nba_props_v2.json`, W121.2) does carry 12 points leaves per band, all thin NO_BET. D6 was not pointed at it: layer 6 reads arm-path rows with a `size_for` for a non-NO_BET arm and layer 7 reads arm orders with measured fills, and a candidate map logs beside v1 and never places an order ("orders follow v1"). Counting layer 2 from the candidate would raise a per-layer number for cells that cannot be wired, and changes the D6 definition. Registered, not routed. Revisit when a points leaf earns an arm in `nba_props` and a decision is made to let that candidate place flat demo orders.
 
@@ -2680,7 +2680,7 @@ SW-10 / W131.1, 2026-11-26T04:52Z. `box_memory_read` (result `20261126T0452Z_box
 **W134.6 install, 2026-12-01T00:44Z.** `mem_sample_install` approved by the operator ("proceed with recommendation", confirmed by name 11-30 16:4x PT). The filed box task ran at 00:40Z, before the box pulled #639 (exit 2, no change); run by hand over ssh at 00:44Z with the same installer once the box was at HEAD 2538cc61: SURFACE BUDGET GREEN, crontab backed up, 1 line appended, readback shows the block, first sample 00:45:03Z `105 MB avail, load 8.20, top run_nba_player_points_shadow.py 194 MB` (already under the 250 MB floor outside a slate peak). Registry entry flipped to live. Read after a full slate with `mem_sample_read`.
 
 ### GG-2016 — NBA matchup class has no point-in-time shot-zone data; engine v4 uses box-score proxies and assumes orthogonality to v3 factors
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: engine v4 is flag OFF (PM_NBA_V4); ticket B-243; data limitation) · **Severity:** LOW
 
 W132.4, 2026-11-28. The only shot-zone table in the repo is a single 2025-26 snapshot (`12_EXPLORATORY/nba_depth_splits/profiles.json`), not as-of for any training season, so engine v4 (`nba_engine/engine_v4.py`) proxies zones by 3PA share and the 3P% / 2P% a team allows, from box scores. True zone mix needs per-season point-in-time zone tables (free sources first; a paid-only source stays a registered gap). Also unverified: v4's matchup shifts are fit on v2-core residuals because the v3 factor parquet is not rebuildable, so they assume orthogonality to the v3 availability factors (a joint refit would check it); the 2020 season is in training without a sensitivity test. Pre-registration: `12_EXPLORATORY/nba_matchup_engine/PREREG.md` section 3. Closes when a point-in-time zone table exists and a joint refit is run.
 
@@ -2691,22 +2691,22 @@ W133.4, 2026-11-29. `nfl_engine/forward_test.py` says "a strike suffix N means Y
 
 
 ### GG-2019 — NFL PIT archetypes use a hit-or-sack pressure proxy; true pressure, coverage faced, snap share and formation / motion are not available point-in-time for 2026
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: pam/nfl_pit_archetype.py proxy is declared; ticket B-244; data limitation) · **Severity:** LOW
 
 W133.3, 2026-11-29. `pam/nfl_pit_archetype.py` is pbp-only so fit and 2026 use share one definition. nflverse participation (`was_pressure`, routes, coverage) ends at 2025 and has no 2026 file; FTN (formation / motion) starts 2022 and is partial; snap share is not in pbp. The QB hold-and-absorb archetype therefore rests on (QB hit or sack) per dropback, not true pressure, and the TE inline archetype cannot see blocking snaps. Positions come from the season roster, not a position-as-of feed (small leakage). Registered unbuilt: `true_pressure`, `coverage_faced`, `snap_share`, `formation_motion`. Closes when a free 2026 source exists or the factor is declared paid-only. No pillar number depends on it; H-DEPTH-PAM-6 does not read pressure.
 
 ### GG-2020 — Fill-cause read cannot see venue queue position, per-fill latency, or full trade tape; book_at_submit missing on old orders
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: limits of a descriptive read, book_at_submit logged on current orders; ticket B-245; no concrete defect) · **Severity:** LOW
 
 W133.2, 2026-11-29. `fill_cause_read` infers "market, no flow at our price" from the public trade tape sampled best-effort (unauthenticated GET /markets/trades, 40 unfilled orders per book, top 12 books). Not logged: the venue's queue position at rest (ledger holds only the book depth at submit), per-fill latency beyond the cancel/fill timestamps, and a complete trade tape. `book_at_submit` is absent on pre-W117.1 orders and on all 63 NFL orders (no_book 63/63), so NFL has no offset read. Effect: the cause verdict is descriptive and sampled; it licenses a pre-registered challenger, not a conclusion about queue priority. Closes when the order ledger records queue position and the tape is archived, or the read is declared sufficient by the first H-EXEC-5 look.
 
 ### GG-2022 — D6 layer 5 missing on NBA_SPREAD|T1 and NHL_GAME_TOTAL|T1: their leaves are NO_BET or carry no held-out games in the frozen leaf map
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: B-151 and B-152 took the actionable parts; frozen-map coverage, not a defect) · **Severity:** LOW
 
 W134.3, 2026-11-30. Both cells are exactly one layer short of D6 (layer 5, per-leaf held-out net per arm: a leaf with `test_n_games >= 10` in `decision_trees/leaf_map.json`). Wiring them means re-running retro_route on box data and changing the frozen, pre-registered leaf map the router reads, so it is not done here (Hard Rule 11; pre-registration changes are the operator's). Open question not verified: NHL_GAME_TOTAL leaf `4|na` shows `test_games` 14 in `12_EXPLORATORY/retro_route/results.json` but `test` None in `leaf_map.json`; if `export_leaf_map.py` drops it by mistake, that alone may lift the cell (a code fix, no re-run). Closes when the export is checked and, if needed, a new pre-registered leaf map is committed.
 
 ### GG-2023 — D6 layer 7 missing on five NFL cells (GAME_TOTAL T1/T2, SPREAD T2, TEAM_TOTAL T1/T2): no placed arm orders, wiring needs arm_orders.py
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: coverage observation on five NFL cells; ticket B-246; no concrete defect) · **Severity:** LOW
 
 W134.3, 2026-11-30. Each cell is one layer short (layer 7, execution with fills measured) because no post-epoch placed arm order exists for it. Producing orders needs changes to `arm_orders.py` / the router, which W134.3 may not edit. Registered and left. Closes when the arm-order writer places demo orders for these cells and the fill join measures them.
 
