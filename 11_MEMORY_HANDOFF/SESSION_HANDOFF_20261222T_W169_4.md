@@ -1,44 +1,42 @@
-# W169.4 handoff: engine-vs-market gap as a tree split (DEPTH)
+# Session Handoff — 2026-12-22 (W169.4)
 
+<!-- session-meta
+task_id: W169.4
+tier: STANDARD
+timestamp: 2026-12-22T17:09:38Z
+commit: 9642b58
+one_line_summary: W169.4: engine-vs-market gap is a challenger tree split; 0 routes change today; runs added for every tip band
+gg_touched: none
+adr_touched: none
+plan_deliverable_moved: no
 vision_pillar: DEPTH
-gap_measure: D5(b) applied splits; D6
-gap_delta: D5(b) +1 split written and logged for the engine gap (it changes 0 routes today); D6 unchanged.
-surface_delta: +2 cron lines for the board-engine runner (07:05Z, 14:30Z), registered paused; nothing installed.
-pattern_sweep: `situation_from_row` passed lower-case sport to an upper-case leaf map, so every board row read leaf_not_in_map. Fixed
-there. Other Situation builders (`decision_trees/shadow_route.py`, `scripts/run_ride_board.py`) were read, not changed; NHL casing from
-the pregame shadow runner is not confirmed.
+gap_measure: D5(b), D6
+gap_delta: D5(b) +1 applied split written (changes 0 routes today); D6 none (12_EXPLORATORY/engine_split/RESULT_W169_4.md)
+pattern_sweep: lower-case sport into the upper-case leaf map (board rows read leaf_not_in_map); fixed in situation_from_row; read decision_trees/shadow_route.py and scripts/run_ride_board.py, not changed
+surface_delta: +2 (cron 07:05Z and 14:30Z run_board_engines.py, registered paused)
+-->
 
-## Built
-1. Gap split: `board_draws/challenger.py` (`gap_route`), `leaf_maps/engine_gap_w169.json`. Serving path unchanged.
-2. Bands for every tip: `--part-slate` on the producer, plus 07:05Z and 14:30Z runs.
-3. `PM_NFL_AVAILABILITY` (default off): inactives redistribution into the NFL draws, point-in-time checked.
-4. Replay and counts: `12_EXPLORATORY/engine_split/RESULT_W169_4.md`. 0 routes changed; serving and challenger net 0.
+## RESULT
+Routes changed: 0 in all five families (RESULT_W169_4.md; 13,203 rows). Serving net 0, challenger net 0 (both place no bets). One split
+kept: NHL team total T3, engine 2-5c below market, RIDE, held out +0.092/contract on 10 games; no team-total leaf exists, so it cannot
+act. NHL arm nets per leaf are in the result file (descriptive). Also built: `--part-slate` with 07:05Z and 14:30Z runs, and
+`PM_NFL_AVAILABILITY` (off).
 
-## Schedule arithmetic
-- Bands: T1 [12,48) h, T2 [4,8) h, T3 [0.25,1.0) h before tip.
-- 11:00Z covers tips 15-19Z (T2) and 23Z on (T1). 07:05Z covers ~11:15-15:05Z (T2) and ~19:15Z on (T1). 14:30Z covers
-  ~18:50-22:30Z (T2). Tips ~22:31-22:59Z get no T2 price; they still get the 07:05Z T1 price.
-- Evening gate (>= 280 MB free, 00Z-07Z): both added runs start after 07:00Z, so they add nothing inside it.
-- Largest measured produce step (NHL, 11 games): 47 s, 166 MB peak. Hour 14Z minimum free over 12-04..12-21 was 338 MB
-  (median 488), leaving 172 MB; against the 300 MB unit cap, 38 MB. Hour 07Z minimum 329 MB, median 453.
-- The runner waits for 250 MB free (up to 600 s) before a step.
+Schedule: 07:05Z covers tips ~11:15-15:05Z (T2) and 19:15Z on (T1); 14:30Z covers ~18:50-22:30Z (T2); 22:31-22:59Z has no T2 price.
+Memory: largest measured produce step 166 MB; hour-14Z minimum free 338 MB (box result 20261222T045740Z_mem_sample_read), leaving
+172 MB. Added runs start after 07:00Z, outside the evening gate.
 
-## Not verified
-- NFL and NBA produce memory on the box (NHL only was measured).
-- The new runs on the box; `board_engines_install` shows no box result, so the runner may not be installed yet.
-- Whether the ledger settle step dedupes repeated ticker x band rows now that there are three runs a day.
-- **NFL inactives timing:** vendored snapshots are mostly stamped after kickoff (2026-12-20: all 12 rows at 23:59Z, kickoffs from
-  17:00Z), and no scheduled run falls after inactives post. With the switch on, scheduled runs would mostly stamp
-  `not_applied:no_snapshot_before_as_of`. It needs earlier capture and a near-kickoff pass before it does anything.
+## METHODS
+The router's own per-leaf rule (fit on earliest 70% of games, >=60 rows and >=20 games; >=10 held-out games, net after fee > 0). The
+block named no METHODS line and the library was not loaded. Selection: 61 cells, 3 fitted, no multiplicity correction, so the kept split needs forward rows.
 
-## For the window
-- After merge: `board_engines_install` re-run picks up three cron lines (installs need the operator's approval by name).
-- `PM_NFL_AVAILABILITY` stays off.
+## TO RUN
+1. `board_engines_install` (install: needs the operator's approval by name) picks up the three cron lines.
 
-## PARKED 2026-12-21 (operator closing the laptop)
-**Built and committed locally; NOT pushed, no PR.**
-- Branch `session/20261222T051205Z-w169-4-engine-splits`, with origin/main merged in.
-- Tests on the merged branch: 1351 passed, 3 skipped (wave 16x, leaf map, delta, router, runtime registry, inventory, isolation).
-- `scripts/prepush_check.py` was started and stopped before it reported. Its result is unknown.
+## OPEN FOR THE WINDOW
+- Whether to add a team-total leaf; serving-route switch stays the operator's call.
+- NFL inactives are mostly captured after kickoff (2026-12-20: all rows 23:59Z), so the switch needs earlier capture and a near-kickoff pass.
 
-To finish: `git fetch` and merge origin/main, run `prepush_check.py` until CLEAN, push once, open the PR against main.
+## NOT VERIFIED
+NFL/NBA produce memory on the box; the new runs on the box; whether settle dedupes repeated ticker x band rows with three runs a day;
+T1/T2 replay uses mid and tip-1h engine probability (mild look-ahead); paper costs, not fills.
