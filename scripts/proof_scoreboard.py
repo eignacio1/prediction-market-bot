@@ -78,10 +78,10 @@ FACTS = {
     "LEAF-KEY-FAV-FWD": ("2026-12-05", "15 position-games per leaf and arm", "at judged n", NA),
     "LEAF-MAP-V2-FWD": ("2026-12-04", "15 games per leaf", "at judged n", NA),
     "LEAF-MAP-V2-FWD / POT": ("2026-12-05", "15 games per leaf", "at judged n", NA),
-    "DESK-WHEN": ("2026-12-23", "see the three H-DESK rows", "2027-01-05", NOMODAL),
-    "H-DESK-LATE-1": ("2026-12-23", "77 / 153 / 229 games", "2027-01-05 (then 01-19, 01-26)", NOMODAL),
-    "H-DESK-MID-1": ("2026-12-23", "32 / 48 games", "2027-01-05 (then 01-19)", NOMODAL),
-    "H-DESK-LATE-MLB-1": ("2027 season", "170 games", "2027-04-27 (if logging restarts)", NOMODAL),
+    "DESK-WHEN": ("2026-12-23", "see the three H-DESK rows", "2027-01-05", "pass on price saving in each (see the three H-DESK rows)"),
+    "H-DESK-LATE-1": ("2026-12-23", "77 / 153 / 229 games", "2027-01-05 (then 01-19, 01-26)", "pass at look 2 (~4 in 10); no pass ~2 in 10"),
+    "H-DESK-MID-1": ("2026-12-23", "32 / 48 games", "2027-01-05 (then 01-19)", "pass at look 1 (~5 in 10); no pass ~2 in 10"),
+    "H-DESK-LATE-MLB-1": ("2027 season", "170 games", "2027-04-27 (if logging restarts)", "pass at the one look (~8 in 10)"),
 }
 
 ALL = ("NFL", "NBA", "NHL")
