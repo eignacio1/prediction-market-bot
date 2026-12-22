@@ -1,6 +1,5 @@
 {
- "generated": "2026-12-09T17:26:06Z",
- "generated": "2026-12-09T16:50:14Z",
+ "generated": "2026-12-19T06:49:18Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -8,9 +7,11 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 45,
+ "pm_keys_found": 53,
  "unclassified_pm_keys": [],
  "excluded_keys": {
+  "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
+  "PM_BIG_LOCK_PATH": "path selector for the shared memory lock file (big_lock.py, default /tmp/pm_big.lock; W163.4)",
   "PM_CANDIDATE_ARMS": "default-ON kill switch (shadow_route.py: on unless 'off')",
   "PM_LEAF_MAP_VERSION": "version selector (v1 default)",
   "PM_NBA_BOX_SOURCE": "data-source selector (espn / apisports), not on/off; set to apisports 12-04",
@@ -1376,6 +1377,26 @@
    "cfg": "on"
   },
   {
+   "id": "install:cron|41 0,17,20 * * 0,1,2,5,6|scripts/nfl_multigame_combo_shadow.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "41 0,17,20 * * 0,1,2,5,6",
+   "built_on": "2026-12-15",
+   "source": "deploy/cron.nfl_multigame_combo_shadow",
+   "evidence": {
+    "type": "log",
+    "path": "logs/nfl_multigame_combo_shadow.log",
+    "max_age_h": "30"
+   },
+   "cfg": "off",
+   "gate": "switch",
+   "text": "W156.4 pot-of-gold combo arm, NFL multi-game (EXP-NFLMULTI-001 DRAFT): prices open Kalshi NFL-only combos spanning 2+ games as the product of each game's exact "
+  },
+  {
    "id": "install:cron|41 11 * * *|scripts/run_pregame_shadow_settle.py --sport mlb",
    "kind": "box_install",
    "phase": "post_incident",
@@ -1866,6 +1887,86 @@
    "cfg": "on"
   },
   {
+   "id": "install:cron|manual (default OFF, never scheduled)|scripts/board_draws_produce.py",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "manual; proposed daily 21:20Z (pre-slate, before the 00Z-07Z memory-gate hours and outside the 02Z-04Z blackout), one sport per evening until its memory line is green",
+   "built_on": "2026-12-18",
+   "source": "scripts/board_draws_produce.py",
+   "evidence": {
+    "type": "log",
+    "path": "exp_output/BOARD_DRAWS/",
+    "max_age_h": "26"
+   },
+   "cfg": "off",
+   "gate": "switch",
+   "text": "W161.3: the evening GameDraws producer. For each in-season sport (NBA, NFL; NHL once its inputs are built; MLB skips 'idle') emits one GameDraws per game of the"
+  },
+  {
+   "id": "install:cron|manual (default OFF, never scheduled)|scripts/run_board_challenger.py",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "manual",
+   "built_on": "2026-12-16",
+   "source": "scripts/run_board_challenger.py",
+   "evidence": {
+    "type": "log",
+    "path": "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl",
+    "max_age_h": null
+   },
+   "cfg": "off",
+   "gate": "switch",
+   "text": "W160.1: the ONE engine-price challenger runner. Reads shadow rows + each sport's GameDraws store, records the router's arm on the serving p beside the engine p "
+  },
+  {
+   "id": "install:cron|manual (default OFF, never scheduled)|scripts/run_board_challenger.py --board",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "manual; proposed daily 21:50Z, 30 min after the producer",
+   "built_on": "2026-12-16",
+   "source": "scripts/run_board_challenger.py",
+   "evidence": {
+    "type": "log",
+    "path": "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl",
+    "max_age_h": "26"
+   },
+   "cfg": "off",
+   "gate": "switch",
+   "text": "W161.3: the board-mode run of the one challenger runner: a row for every open ticker of the slate that the ticker grammar prices, serving_p None, engine route o"
+  },
+  {
+   "id": "install:cron|manual (default OFF, never scheduled)|scripts/run_pot_of_gold.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "manual; proposed daily 21:41Z (after board_draws_produce 21:20Z; before the 00Z-07Z memory-gate hours and outside the 02Z-04Z blackout), --rfq only on the NBA evening",
+   "built_on": "2026-12-18",
+   "source": "scripts/run_pot_of_gold.py",
+   "evidence": {
+    "type": "log",
+    "path": "exp_output/POT_OF_GOLD/",
+    "max_age_h": "26"
+   },
+   "cfg": "off",
+   "gate": "switch",
+   "text": "W163.1: the ONE pot-of-gold runner on the shared board. For each open Kalshi combo whose games have draws in the store: anchors the draws on the game's main lin"
+  },
+  {
    "id": "install:systemd|pmbot-web-dashboard.service",
    "kind": "box_install",
    "phase": "preparation",
@@ -2012,6 +2113,24 @@
     "sport": "MLB",
     "max_age_h": 36,
     "why": "the workflow scp's it to the box (REMOTE in the workflow file)"
+   },
+   "cfg": "on"
+  },
+  {
+   "id": "install:workflow|muse_live_refresh.yml",
+   "kind": "box_install",
+   "phase": "preparation",
+   "pillar": "DEPTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "live",
+   "schedule": "37 22 * * *",
+   "built_on": "2026-12-16",
+   "source": ".github/workflows/muse_live_refresh.yml",
+   "evidence": {
+    "type": "log",
+    "path": "qualitative_data/archive_vendor/snapshots/live/",
+    "max_age_h": null
    },
    "cfg": "on"
   },
@@ -3617,6 +3736,24 @@
    }
   },
   {
+   "id": "switch:PM_NFL_MULTIGAME_COMBO",
+   "kind": "engine_model",
+   "phase": "incident",
+   "sport": "NFL",
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/COMBO_SHADOW",
+    "glob": "NFL_MULTIGAME_COMBO.jsonl",
+    "sport": "NFL"
+   },
+   "built_on": "2026-12-15",
+   "cfg": "off",
+   "source": "scripts/nfl_multigame_combo_shadow.py",
+   "config_line": "PM_NFL_MULTIGAME_COMBO unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "approval",
+   "text": "W156.4: NFL multigame combo shadow OFF until the window approves PREREG_DRAFT_MULTIGAME_POOLED.md by name and installs the cron line after the box is GREEN"
+  },
+  {
    "id": "switch:PM_NHL_INPLAY_FLOW",
    "kind": "engine_model",
    "phase": "incident",
@@ -3628,6 +3765,63 @@
    "config_line": "PM_NHL_INPLAY_FLOW unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W145.4 pre-committed (T4NHL-FLOW); OFF until the window turns it on"
+  },
+  {
+   "id": "switch:PM_POT_OF_GOLD",
+   "kind": "engine_model",
+   "phase": "incident",
+   "sport": "NBA",
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/POT_OF_GOLD",
+    "glob": "POT_OF_GOLD.jsonl",
+    "sport": "NBA"
+   },
+   "built_on": "2026-12-18",
+   "cfg": "off",
+   "source": "scripts/run_pot_of_gold.py",
+   "config_line": "PM_POT_OF_GOLD unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "approval",
+   "text": "W163.1: one pot-of-gold runner (store draws, anchor, price_combo, entry rule evaluated and not placed); OFF unless set, registered PAUSED, no cron line until the window approves its install by name (run_pot_of_gold.py)"
+  },
+  {
+   "id": "switch:PM_ARM_COST_TABLE",
+   "kind": "logging_key",
+   "phase": "post_incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": null,
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/arm_costs/__init__.py",
+   "config_line": "PM_ARM_COST_TABLE unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W166.3 default OFF: attaches the frozen arm-cost row (backfilled taker cost, fill share, evidence id) to the Route; annotation only, no tree / side / size change; table is empty until exec_backfill_net_read has run"
+  },
+  {
+   "id": "switch:PM_BOARD_CHALLENGER",
+   "kind": "logging_key",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-16",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/board_draws/challenger.py",
+   "config_line": "PM_BOARD_CHALLENGER unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W160.1 pre-committed; OFF until the window turns it on (engine price routed beside the serving price, Kelly 0, no orders)"
+  },
+  {
+   "id": "switch:PM_BOARD_PLAYER_RUNGS",
+   "kind": "logging_key",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-16",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/board_draws/challenger.py",
+   "config_line": "PM_BOARD_PLAYER_RUNGS unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W164.2 default OFF (challenger only): anchors each quoted player's main rung too; OFF is the game-lines-only anchor byte for byte; Kelly 0, no orders"
   },
   {
    "id": "switch:PM_FILTER_LEAVES",
@@ -4028,7 +4222,7 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NFL",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-09",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
    "evidence": null,
    "cfg": "off",
@@ -4056,7 +4250,7 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NFL",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-09",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
    "evidence": null,
    "cfg": "off",
@@ -4112,7 +4306,7 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NFL",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-09",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
    "evidence": null,
    "cfg": "off",
@@ -4196,7 +4390,7 @@
    "kind": "muse_intake",
    "phase": "preparation",
    "sport": "NHL",
-   "built_on": "2026-11-03",
+   "built_on": "2026-12-09",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
    "evidence": null,
    "cfg": "off",
@@ -4543,7 +4737,7 @@
    "kind": "tree_split",
    "phase": "incident",
    "sport": "NHL",
-   "built_on": "2026-12-09",
+   "built_on": "2026-12-16",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
    "evidence": {
     "type": "none",
@@ -4604,6 +4798,19 @@
    "config_line": "PM_ARCHIVE_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "memory",
    "text": "OFF until the window turns it on after a GREEN box memory read (deploy/demo_fill.env comment)"
+  },
+  {
+   "id": "switch:PM_MUSE_SNAPSHOT_FAMILIES",
+   "kind": "tree_split",
+   "phase": "preparation",
+   "sport": "NBA",
+   "evidence": null,
+   "built_on": "2026-12-08",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/archive_intake/snapshots.py",
+   "config_line": "PM_MUSE_SNAPSHOT_FAMILIES unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "approval",
+   "text": "W159.3: BUILT OFF; opts a Muse snapshot family added after W153.5 (nba:refs) into vendored reads, on top of PM_MUSE_SNAPSHOT_VENDOR; unset = none (archive_intake/snapshots.py, nba_refs.py)"
   },
   {
    "id": "switch:PM_MUSE_SNAPSHOT_VENDOR",

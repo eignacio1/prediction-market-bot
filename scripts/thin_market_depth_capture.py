@@ -32,6 +32,10 @@ Usage:  python3 scripts/thin_market_depth_capture.py [--store DIR] [--pause S]
 """
 from __future__ import annotations
 
+if __name__ == "__main__":   # W165.4: ~150 MB at the :51 hourly run; one big job at a time on the 1 GB box. 90 s, not 240: the book is a point-in-time snapshot
+    from prediction_market_bot.big_lock import acquire as _big_lock
+    _big_lock("thin_market_depth_capture", wait_s=90)
+
 import argparse
 import fcntl
 import json

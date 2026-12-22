@@ -256,6 +256,64 @@ def player_leg_prob(layer: PlayerLayer, rec: dict, stat: str, k: int, own_pts: n
     return nb_sf(k, mu, sm.alpha)
 
 
+# ---------------------------------------------------------------- W166.2 versioned dependence (w166_2_nfl_a)
+# Same idea as w161_4_nfl_a, three changes: (1) every factor is MEAN-ONE, the stat's loadings are capped so their log-variance never exceeds ln(1+alpha), and alpha is shrunk to (1+alpha)/exp(s^2)-1: the leg's MARGINAL mean and variance are kept (dependence is added, marginals are not inflated; REC, alpha 0.10, can carry little); (2) a per-PLAYER factor shared by one receiver's REC and RECYDS (same-player dependence, the largest unmodelled pair in
+# 12_EXPLORATORY/nfl_joint_structure/RESULT_W166_2.md); (3) a game-script term tying rushing / receiving / TD stats to the board's own margin / total (centred on the board mean, so a
+# favourite's level is untouched). Fitted on 2025 weeks, checked on 2026 weeks (RESULT_W166_2.md). ``version="base"`` / ``spec=None`` = today's output, bit-identical.
+# A leg is P(leg | game point, team node zt, player node zp). A combo pricer must integrate over the team node (shared by every leg) and one player node PER PLAYER; a leg of a
+# player-factor stat priced with zp = 1 and zt = 1 is the base leg (the factors are mean one). NOT wired into any pricer by this change; default unchanged.
+JOINT_V2_TEAM_STATS = ("PASSATT", "PASSCOMP", "PASSYDS", "REC", "RECYDS", "RRYDS")
+JOINT_V2_PLAYER_STATS = ("REC", "RECYDS")
+JOINT_V2_SPECS: dict = {
+    "base": None,
+    "w166_2_nfl_a": dict(s_team=0.5, s_player=1.0, g_margin={"RSHYDS": 0.2}, g_total={"RECYDS": 0.5, "TD": 0.2}),   # fit on 2025, checked on 2026: 12_EXPLORATORY/nfl_joint_structure/RESULT_W166_2.md
+}
+
+
+def joint_v2_spec(version: str) -> Optional[dict]:
+    if version not in JOINT_V2_SPECS:
+        raise KeyError(f"unknown joint_version {version!r}; known: {sorted(JOINT_V2_SPECS)}")
+    return JOINT_V2_SPECS[version]
+
+
+def joint_v2_nodes(sd: float, n_nodes: int = 9) -> tuple:
+    """(z, w) Gauss-Hermite nodes of a mean-one log-normal factor with log-sd ``sd`` (sd 0 -> one node, z = 1)."""
+    if sd <= 0:
+        return np.ones(1), np.ones(1)
+    x, wt = np.polynomial.hermite_e.hermegauss(n_nodes)
+    return np.exp(sd * x - 0.5 * sd * sd), wt / wt.sum()
+
+
+def joint_v2_mu_alpha(layer: PlayerLayer, stat: str, rate: float, own_pts: np.ndarray, opp_pts: np.ndarray, spec: Optional[dict],
+                      zt: float = 1.0, zp: float = 1.0, ctr: Optional[tuple] = None) -> tuple:
+    """(mu, alpha) of the stat's NegBin given the game point and the factor nodes. ``ctr`` = (board mean margin, board mean total) for the script terms (None = script terms off)."""
+    sm = layer.stats[stat]
+    mu = sm.mu(rate, own_pts, opp_pts)
+    if spec is None:
+        return mu, sm.alpha
+    # log-variance each factor adds to this stat; the total may not exceed the stat's own overdispersion ln(1+alpha) (the factors REPLACE part of the NegBin mixing,
+    # they do not add to it), so every loading is scaled by sqrt(min(1, ln(1+alpha) / total)): marginal mean and variance stay the base layer's.
+    st = spec["s_team"] if stat in JOINT_V2_TEAM_STATS else 0.0
+    sp = spec["s_player"] if stat in JOINT_V2_PLAYER_STATS else 0.0
+    gm = spec["g_margin"].get(stat, 0.0) if ctr is not None else 0.0
+    gt = spec["g_total"].get(stat, 0.0) if ctr is not None else 0.0
+    tot = st * st + sp * sp + gm * gm + gt * gt
+    if tot <= 0:
+        return mu, sm.alpha
+    k = math.sqrt(min(1.0, math.log1p(sm.alpha) / tot))
+    st, sp, gm, gt = st * k, sp * k, gm * k, gt * k
+    if st > 0:
+        mu = mu * np.exp(st * (np.log(np.asarray(zt, float)) / spec["s_team"] + 0.5 * spec["s_team"]) - 0.5 * st * st)      # zt = exp(s_team N - s_team^2/2): recover N
+    if sp > 0:
+        mu = mu * np.exp(sp * (np.log(np.asarray(zp, float)) / spec["s_player"] + 0.5 * spec["s_player"]) - 0.5 * sp * sp)
+    if gm:
+        mu = mu * np.exp(gm * ((own_pts - opp_pts) - ctr[0]) / 13.5 - 0.5 * gm * gm)
+    if gt:
+        mu = mu * np.exp(gt * ((own_pts + opp_pts) - ctr[1]) / 13.0 - 0.5 * gt * gt)
+    s2 = st * st + sp * sp + gm * gm + gt * gt
+    return mu, max((1.0 + sm.alpha) / math.exp(s2) - 1.0, 1e-4)      # floor: a fully used budget is a Poisson leg (NegBin needs alpha > 0)
+
+
 PLAYER_FLAGS = ("teammate_residual_correlation_unmodelled", "same_player_cross_stat_unmodelled", "availability_unchecked",
                 "opponent_defense_unmodelled")
 
