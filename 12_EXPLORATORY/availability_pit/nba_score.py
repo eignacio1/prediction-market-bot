@@ -17,6 +17,7 @@ EX, REPO = HERE.parent, HERE.parent.parent
 sys.path[:0] = [str(REPO / "src"), str(EX / "nba_board"), str(EX)]
 import study_a as SA  # noqa: E402
 from _fence import safe_out  # noqa: E402
+from prediction_market_bot import io_jsonl  # noqa: E402
 from prediction_market_bot.board_draws import legs as L  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion import nba_current_season as CS, nba_ingest as NI  # noqa: E402
 from prediction_market_bot.nba_engine import availability as AV, board_draws_nba as B, engine_v2 as V, engine_v4 as V4, engine_v4_pam as VP, joint as J  # noqa: E402
@@ -128,10 +129,9 @@ def parse_ts(s):
 def quotes(archive, wanted):
     """wanted: {suffix: decision time}. Latest quote at or before it, at most 6 h old."""
     best = {}
-    for f in sorted(archive.glob("prices_2026-11-*")):
-        op = gzip.open if f.suffix == ".gz" else open
-        with op(f, "rt") as h:
-            for line in h:
+    for f in io_jsonl.glob_files(str(archive / "prices_2026-11-*")):   # io_jsonl: plain or compressed days (test_w119_4_readers)
+        if True:
+            for line in io_jsonl.iter_lines(f):
                 if "KXNBA" not in line:
                     continue
                 d = json.loads(line)
