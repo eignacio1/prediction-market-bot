@@ -1,6 +1,6 @@
 <!-- session-meta
 task_id: W167.2
-tier: MICRO
+tier: STANDARD
 timestamp: 2026-12-22T01:30:00Z
 commit: see PR
 one_line_summary: props shape order stream (props_shape_v1) built-off, H-PROPS-SHAPE-1 pre-registered; 0 would-orders as the code stands (two NFL defects, GG-2162/2163), 150 with a scratch-only patch.
@@ -54,3 +54,11 @@ NFL, 1 game (26DEC21NEKC), 372 prop rows.
 - Demo listing, demo book and 0.05 mid-gap gates: no demo key on this machine. The 150 uses the production best bid; the real count is lower.
 - Install script never run on the box. NHL slate not measured.
 - NFL orders stay at zero until GG-2162 and GG-2163 are fixed.
+
+## Strategic decisions
+None (implementation only; the install approval was already logged).
+
+## Close-out
+- Paper bet count not re-checked. Nav files (TODO_NEXT, MEMORY_BANK, PLAN) not edited: shared, outside this block's files.
+- Stray branches on origin (not merged, not touched): W160.3, W165.4, W166.2-4, W166.5, W167.1/.3/.5/.6, w153-5-pin-bump, w141-6, w120-2, w1475, w150-1, w152-3, rescue/mac-w120-2, data/nba-injury-reports.
+- Resume: merge #837, then "run the W167.2 keys" from this handoff.
