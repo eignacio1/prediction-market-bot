@@ -155,7 +155,7 @@ def run_sport(sport: str, a, env: dict, emit, runner=subprocess.run) -> str:
                        ["--series", *QUOTE_SERIES[sport], "--out", a.quote_root], env, runner)
         emit(rec)          # a failed quote pass is counted, and the sport goes on: the producer reads the newest archive rows there are
     rec = run_step(sport, "produce", str(ROOT / "scripts" / "board_draws_produce.py"),
-                   ["--sport", sport, "--next-slate", "--prune", "--root", a.draws_root, "--archive-dir", a.quote_root], env, runner)
+                   ["--sport", sport, "--next-slate", "--part-slate", "--prune", "--root", a.draws_root, "--archive-dir", a.quote_root], env, runner)
     out = rec.get("out") or {}
     if rec["status"] == "ok" and not out:
         rec["status"] = "failed:no_summary_line"

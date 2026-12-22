@@ -9,8 +9,8 @@ Slate: Kalshi's public open events of the sport's game series (``KXNBAGAME`` ...
 tip (the sport's schedule feed, via the source) is after ``--as-of`` and within ``--horizon-h``. ``--dry-run`` builds every game and measures its
 bytes in a scratch directory, writes nothing to the store. Prints ONE JSON line: games, written, skipped by reason, seconds, peak RSS, bytes.
 ``--next-slate`` (W165.3): the dry-run keys run outside the 16Z-04Z window, so a slate is chosen by DATE, not by a horizon: as_of is now, and the games are
-those of the earliest ticker date whose every known tip is after as_of (a date already part-tipped is passed over). The live producer never sets it:
-its schedule stays pre-slate, horizon-bound, under the shared lock. The memory discipline is one game in hand at a time (built, saved, released). Exit 0 unless the run itself fails to start; a game that fails is a
+those of the earliest ticker date whose every known tip is after as_of (a date already part-tipped is passed over). The scheduled runner (run_board_engines.py) sets it with
+``--part-slate``, which keeps a part-tipped date's untipped games instead of passing it over. The memory discipline is one game in hand at a time (built, saved, released). Exit 0 unless the run itself fails to start; a game that fails is a
 counted skip, never a stop.
 """
 from __future__ import annotations
@@ -63,12 +63,12 @@ def open_events(sport: str, http_get=None) -> list:
     return sorted(set(out))
 
 
-def slate(sport: str, events: list, source, as_of: datetime, horizon_h: float, skipped: Counter, next_slate: bool = False) -> list:
+def slate(sport: str, events: list, source, as_of: datetime, horizon_h: float, skipped: Counter, next_slate: bool = False, part_slate: bool = False) -> list:
     """Games of ``events`` that tip after ``as_of`` and within ``horizon_h``. A game with no tip in the feed is a counted skip.
     ``next_slate``: no horizon; the games of the earliest ticker date none of whose games has tipped yet (see the module docstring)."""
     games = []
     if next_slate:
-        return _next_slate(sport, events, source, as_of, skipped)
+        return _next_slate(sport, events, source, as_of, skipped, part_slate)
     if getattr(source, "blocked", None):                      # the sport's input build is a registered gap: say so once, per game, not "no_tip"
         skipped[source.blocked] += len(events)
         return []
@@ -89,7 +89,7 @@ def slate(sport: str, events: list, source, as_of: datetime, horizon_h: float, s
     return sorted(games, key=lambda g: (g.tip_utc, g.event))
 
 
-def _next_slate(sport: str, events: list, source, as_of: datetime, skipped: Counter) -> list:
+def _next_slate(sport: str, events: list, source, as_of: datetime, skipped: Counter, part_slate: bool = False) -> list:
     if getattr(source, "blocked", None):
         skipped[source.blocked] += len(events)
         return []
@@ -107,19 +107,22 @@ def _next_slate(sport: str, events: list, source, as_of: datetime, skipped: Coun
         by_date.setdefault(g.event[:7], []).append(PR.Game(g.sport, g.event, g.away, g.home, tip))
     # ticker dates sort by (year, month, day) not as strings ("26DEC19" < "26JAN02" alphabetically): order by the first tip of each date
     for _d, gs in sorted(by_date.items(), key=lambda kv: min(g.tip_utc for g in kv[1])):
-        if all(g.tip_utc > as_of for g in gs):
+        live = [g for g in gs if g.tip_utc > as_of]
+        if live and (part_slate or len(live) == len(gs)):
             skipped["outside_next_slate"] += sum(len(v) for k, v in by_date.items() if v is not gs)
-            return sorted(gs, key=lambda g: (g.tip_utc, g.event))
+            if len(gs) > len(live):
+                skipped["already_tipped"] += len(gs) - len(live)
+            return sorted(live, key=lambda g: (g.tip_utc, g.event))
     skipped["no_untipped_date"] += len(by_date)
     return []
 
 
 def run(sport: str, as_of: datetime, events: list, source, root: str, *, dry_run: bool = False, horizon_h: float = 30.0,
-        n_draws=None, joint_version: str = "base", prune: bool = False, clock=time.time, next_slate: bool = False) -> dict:
+        n_draws=None, joint_version: str = "base", prune: bool = False, clock=time.time, next_slate: bool = False, part_slate: bool = False) -> dict:
     t0 = clock()
     skipped: Counter = Counter()
     errors: list = []
-    games = slate(sport, events, source, as_of, horizon_h, skipped, next_slate)
+    games = slate(sport, events, source, as_of, horizon_h, skipped, next_slate, part_slate)
     scratch = tempfile.mkdtemp(prefix="board_draws_dry_") if dry_run else None
     target = scratch or root
     written, nbytes, per_game = 0, 0, []
@@ -164,6 +167,7 @@ def main(argv=None) -> int:
     ap.add_argument("--draws", type=int, default=None)
     ap.add_argument("--joint-version", default="base")
     ap.add_argument("--next-slate", action="store_true", help="the next calendar slate (earliest ticker date with no game tipped yet), as_of now; for the dry-run keys outside 16Z-04Z")
+    ap.add_argument("--part-slate", action="store_true", help="with --next-slate: keep the untipped games of a part-tipped date (W169.4, the scheduled runner's daytime pass)")
     ap.add_argument("--prune", action="store_true", help=f"after writing, delete draws files older than {store.RETENTION_DAYS} days")
     ap.add_argument("--nba-raw", default=str(ROOT / "exp_output" / "NBA_EVENTS" / "raw"))
     ap.add_argument("--props-raw", default=str(ROOT / "data" / "raw" / "nba_props"),

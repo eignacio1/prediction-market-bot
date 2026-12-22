@@ -25,7 +25,7 @@ CRON_CONF = ROOT / "deploy" / "cron.board_engines"
 BEGIN = "# BEGIN W168.1 BOARD ENGINES LINE"
 END = "# END W168.1 BOARD ENGINES LINE"
 MARKERS = ("scripts/run_board_engines.py",)
-OWN_KEYS = ("cron|0 11 * * *|scripts/run_board_engines.py",)
+OWN_KEYS = tuple(f"cron|{t}|scripts/run_board_engines.py" for t in ("0 11 * * *", "5 7 * * *", "30 14 * * *"))
 LOG = ROOT / "logs" / "board_engines.log"
 STORES = ("exp_output/BOARD_ENGINES", "exp_output/BOARD_CHALLENGER")
 
@@ -51,14 +51,15 @@ def merged_crontab(current: str, add: list[tuple[str, str]]) -> str:
 
 
 def without_block(current: str) -> tuple[str, bool]:
-    lines = current.splitlines()
-    if BEGIN not in (l.strip() for l in lines):
+    kept, changed = current.splitlines(), False
+    while BEGIN in (l.strip() for l in kept):          # every block: a later install appends the lines an earlier one lacked (W169.4)
+        i = next(k for k, l in enumerate(kept) if l.strip() == BEGIN)
+        j = next((k for k, l in enumerate(kept) if l.strip() == END and k > i), None)
+        if j is None:
+            raise SystemExit("crontab has the BEGIN marker without END; refusing to edit")
+        kept, changed = kept[:i] + kept[j + 1:], True
+    if not changed:
         return current, False
-    i = next(k for k, l in enumerate(lines) if l.strip() == BEGIN)
-    j = next((k for k, l in enumerate(lines) if l.strip() == END and k > i), None)
-    if j is None:
-        raise SystemExit("crontab has the BEGIN marker without END; refusing to edit")
-    kept = lines[:i] + lines[j + 1:]
     return ("\n".join(kept) + "\n") if kept else "", True
 
 
