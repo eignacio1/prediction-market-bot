@@ -183,7 +183,8 @@ class BoardDrawsCache:
         r = lambda x: [list(map(float, v)) if not isinstance(v, str) else v for v in x]
         body = dict(m=dict(inp.means.row or {}), x=dict(inp.means.x_pam), why=inp.means.pam_missing,
                     ros=[[ros.players, list(map(float, ros.mpg)), {s: list(map(float, v)) for s, v in ros.mu.items()},
-                          None if ros.usage is None else list(map(float, ros.usage))] for ros in (inp.home_roster, inp.away_roster)],
+                          None if ros.usage is None else list(map(float, ros.usage))]
+                         + ([] if ros.p_play is None else [list(map(float, ros.p_play))]) for ros in (inp.home_roster, inp.away_roster)],
                     st={k: [v[0], v[1].isoformat()] for k, v in inp.stamps.items()}, tip=inp.tip_utc.isoformat())
         return hashlib.sha256(json.dumps(body, sort_keys=True, default=float).encode()).hexdigest()
 
