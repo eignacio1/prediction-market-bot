@@ -1826,3 +1826,4 @@
 | 2026-12-22T17:19:07Z | W169.4 | CORRECTION of the 17:15Z W169.4 row: MERGED: NO, PR #853 open (branch session/20261222T051205Z-w169-4-engine-splits, 149ffee). That row checked a temporary main checkout, not the branch. |
 | 2026-12-22T17:21:28Z | W169.3 | MERGED: NO — branch session/20261222T051153Z-w169-3-nba-producer (PR #850, head 54e9d3c) awaiting window merge. CORRECTS the 06:04:08Z CLOSED row: its check ran from a main checkout, not the branch |
 | 2026-12-22T17:51:17Z | W169.5 | CLOSED — merge confirmed, HEAD (a2ef7f2) is ancestor of origin/main — PR #854: prints pull feeds the backfill; resting mostly decidable, rarely fills, does not beat taking |
+| 2026-12-22T17:54:32Z | W169.5 | MERGED: NO — branch `w169-5-exec-prints` awaiting merge — W169.5: prints pull feeds the backfill; resting is mostly decidable, rarely fills, and does not beat taking. (commit `1ea1187`) |
