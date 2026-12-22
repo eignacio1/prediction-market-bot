@@ -1780,3 +1780,4 @@
 | 2026-12-22T02:22:43Z | W167.1 | MERGED: NO — branch `session/20261222T004355Z-w167-1-engine-orders` handed off as PR #839 (Hard Rule 17: the window merges) — engine-routed demo order stream built off, look scorer added; TO RUN: engine_orders_replay_read, engine_arm_orders_install / install_readback / read, engine_orders_score_read |
 | 2026-12-22T02:38:41Z | TBD | W168.1 board engine runner (NFL/NBA/NHL producer + challenger on a schedule, built not installed). PURPOSE: BREADTH D6 cells wired, rows per slate |
 | 2026-12-22T02:38:41Z | W168.3 | W168.3 DESK-WHEN + DESK-WHAT explore rounds. PURPOSE: EXECUTION (E2, paired deployment reads) |
+| 2026-12-22T02:38:57Z | TBD | W168.4 availability: NFL share redistribution + NBA playing probability. PURPOSE: DEPTH D1 |
