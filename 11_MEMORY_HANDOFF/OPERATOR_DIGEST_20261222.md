@@ -20,3 +20,8 @@
 **Your decision:** none needed.
 
 **Worth knowing:** the first real run will rest on a very small stretch of data (about two days of trade records).
+
+**W168.3 (desk rounds, moves EXECUTION):** I replayed two questions on past results, at quoted prices with no real fills.
+When to bet: 7 of 115 slices did better by waiting, mostly until under 2 hours before start. What to bet: no market group clearly beat the current mix (0 of 32).
+Longshots lost slightly while the rest made slightly money. These are leads to test, not proof. Zero real money at risk.
+The work is in PR #843, not yet merged.
