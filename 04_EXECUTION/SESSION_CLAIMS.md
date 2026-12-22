@@ -1787,3 +1787,4 @@
 | 2026-12-22T02:38:57Z | TBD | W168.4 availability: NFL share redistribution + NBA playing probability. PURPOSE: DEPTH D1 |
 | 2026-12-22T02:39:06Z | W168.2 | W168.2 ledger v2 settlement + first forward score. PURPOSE: PROOF (P1/P2) |
 | 2026-12-22T05:12:20Z | GG TBD | W169.4 engine gap as tree split (challenger), runner bands, NFL availability switch. PURPOSE: DEPTH D5(b)/D6 |
+| 2026-12-22T05:13:04Z | H-COMBO-FADE-1 | W169.1 settle RFQ combo quotes vs engine vs result. PURPOSE: PROOF (P1/P2) |
