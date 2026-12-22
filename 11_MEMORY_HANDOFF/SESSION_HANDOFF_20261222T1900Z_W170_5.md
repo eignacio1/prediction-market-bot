@@ -1,8 +1,8 @@
 <!-- session-meta
 task_id: W170.5
 tier: MICRO
-timestamp: 2026-12-22T19:00:00Z
-commit: 1ef6f1b
+timestamp: 2026-12-22T19:42:00Z
+commit: c7b978b
 one_line_summary: W170.5 PDTP: no durable edge demonstrated; aim at selling long combos (paper only), then late-entry timing, then thin-market fair value
 gg_touched: none
 adr_touched: none
@@ -16,9 +16,8 @@ surface_delta: 0
 
 # W170.5 handoff (PDTP edge assessment)
 
-Block asked for Opus; this ran on Sonnet 5.6.
-
-## Top three theses and first three waves
+## RESULT
+No durable edge is demonstrated (`12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md`; no new measurement). Block asked for Opus; this ran on Sonnet 5.6. Top three theses and first three waves:
 1. T1: sell long (8+ leg) combos to retail; test: forward ledger of public prints; dies if markup is under fee plus collateral.
 2. T2: late entry and placement; looks 01-05, 01-19 (MLB 04-27); a cost saving, not a source.
 3. T3: market-anchored fair value on thin markets; test: held-out blend; prior is against (NBA, MLB, NHL blends added nothing).
@@ -27,10 +26,19 @@ Block asked for Opus; this ran on Sonnet 5.6.
 6. Wave 172: T3 blend test on uncovered families; route 170.1-170.4.
 7. Wave 173: T2 01-05 looks; put a passing rule in the tree; correlation into the combo pricer.
 
-## Strategic decisions this session
-None. Operator decisions pending are in section 10 of the assessment.
+Add-on: section 12 lists the execution risks. The operator approved its two changes ("All good with the operating changes.").
 
-## Not verified
-170.1-170.4 results were not on main. The two outside papers were read in part.
+## METHODS
+PDTP, all eleven categories, with subproblem log, claim graph and adversarial pass.
 
-**One thing pending:** SW-12 takes the assessment. **Resume:** read `12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md`.
+## TO RUN
+No box keys, no installs.
+
+## OPEN FOR THE WINDOW
+- SW-12 takes the assessment.
+- Build before the next wave is drafted: an `Inputs:` line enforced by `wave_preflight_check.py`, and a forward-look ledger.
+- Operator has not answered section 10's three questions.
+- The main folder sits on `w120-2-candidate-arms` with uncommitted work; sessions started there read November's rules.
+
+## NOT VERIFIED
+170.1-170.4 results were not on main when the assessment was written. Two outside papers were read in part. CI result on PR #856.
