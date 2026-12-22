@@ -58,3 +58,4 @@ We can now tell how most resting orders would have gone: 51,420 decided, up from
 ## W170.1 — is Kalshi's price systematically wrong? (PROOF)
 Mostly no, on what we measured. One exception: very likely NFL team totals two hours before kickoff, about 3 cents a contract on only 33 games, probably luck of which games had quotes. The earlier NFL spread pattern has lost money since it was checked. No real money involved.
 - W170.7 (auto): W170.7 R1/R2 now readable from a box readback (order streams, board producers, install keys added); not yet run on the box
+- W170.7: not mine, still unlanded: PRs #800 (5 days) and #824 (3 days), plus today's wave. Older closed branches not checked. Nothing merged.

@@ -45,3 +45,6 @@ None — implementation-only session.
 
 ## Next / resume
 After merge, window commits the box request outside 16Z-04Z, reads results/. Resume: `/session-start`.
+
+## Others' unlanded branches (not merged by me)
+Open PRs: #800 (5d), #824 (3d), #856-858, #860, #862 (today). Others read NOT LANDED but their PRs are closed (#848-#854 landed as #855; rest not checked), up to 14d.
