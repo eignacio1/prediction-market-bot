@@ -1828,3 +1828,4 @@
 | 2026-12-22T17:51:17Z | W169.5 | CLOSED — merge confirmed, HEAD (a2ef7f2) is ancestor of origin/main — PR #854: prints pull feeds the backfill; resting mostly decidable, rarely fills, does not beat taking |
 | 2026-12-22T17:54:32Z | W169.5 | MERGED: NO — branch `w169-5-exec-prints` awaiting merge — W169.5: prints pull feeds the backfill; resting is mostly decidable, rarely fills, and does not beat taking. (commit `1ea1187`) |
 | 2026-12-22T18:49:12Z | W170.2 | W170.2 structural consistency of game ladders (no prediction). PURPOSE: PROOF, P1/P2 |
+| 2026-12-22T18:49:15Z | none | W170.1 market calibration by price bucket (PURPOSE: PROOF — P2 verdicts) |
