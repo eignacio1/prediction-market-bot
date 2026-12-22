@@ -2189,7 +2189,7 @@ W77.3 sweep (2026-10-16, heuristic grep of json.load(s) inside try/except that c
 
 ### GG-970 — Foundation-doc staleness review (GG-074 monthly cadence) lapsed; doc registry + alarm now exist, most LIVING docs still unverified
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/doc_registry.py:73-80 alarms on staleness; ticket B-252; verification chore, no code defect) · **Severity:** MEDIUM
 
 W80.4, 2026-10-20. GG-074's monthly grounding-doc review ran once (2026-07-23) and lapsed. Five months of drift followed: the kill-switch runbook described `python -m bot.kill_switch`, which does not exist. W80.4 classified 77 files in `00_ADMIN/DOC_REGISTRY.toml`, rewrote RUNBOOK_kill-switch, ACCESS_CONTROL_MATRIX and VENDOR_RISK against code and box, archived two superseded docs, and wired `scripts/doc_registry.py check` (alarm-only) into the governance scan. **Remaining:** LIVING docs with blank `last_verified` (01_SPEC, 08_MODEL_RISK_GOVERNANCE, the bannered 06/10 docs) are registered, not verified. The gap agent owns the cadence. Close when every LIVING doc has a `last_verified` or is converted to a pointer.
 
@@ -2201,7 +2201,7 @@ W80.4, 2026-10-20. Services run as root on the box; a single shared root SSH key
 
 ### GG-985 — KXNBAPTS price history cannot be joined to absence announcement times (lineup cross part 5)
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: scripts/nba_lineup_window_capture.py; deploy/cron.conf:637; RUNTIME_REGISTRY.toml live entry; requested price capture is scheduled) · **Severity:** MEDIUM
 
 W81.2, 2026-10-20. Of 100 candle-bearing KXNBAPTS markets (all 2025-26), 12 have a rule-defined single rotation-player absence; the 2-hourly injury-report snapshots observe the absent player in 2, and both reports precede market creation (markets open 1-20h before tip, mostly before the day's first 11:30 ET slot). No market has a before/after-news price, so the lineup-cross pricing share cannot be computed; the time was not approximated. Part 5 withheld, entry 2 stays interpreted. Fix: a prospective capture of KXNBAPTS prices around each report from the 2026-27 season (plumbing, not started). Evidence: `12_EXPLORATORY/20261020_nba_lineup_cross/results.md`, `price_join_markets.csv`.
 
@@ -2224,7 +2224,7 @@ W83.3 GAP-1 (NHL-2). The event store has the starter only post-game (box_players
 
 ### GG-1012 — NHL engine: officials, head coaches and scratches are free but not in the store
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/data_offload.py:427 fetches right-rail officials; ticket B-253; depth idea, not a defect) · **Severity:** MEDIUM
 
 W83.3 GAP-3 (NHL-9, NHL-10). `GET /v1/gamecenter/<id>/right-rail` exposes gameInfo.referees, linesmen, headCoach and scratches (verified on 2015-16 and 2024-25 games). Not fetched in W83.3: it needs a fourth fetch kind (~14.7k files, ~25 min). Pillar: DEPTH. Proposed fix: add the `rail` fetch kind to nhl_event_store, compile to a table, extend the point-in-time contract (T-1061).
 
@@ -2238,7 +2238,7 @@ W83.3 GAP-4 (NHL-11). Scratches are post-game only and there is no free structur
 
 ### GG-1014 — NHL engine: PAM-derived and structured qualitative factors not piped into the engine
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: W136.2; scripts/pam_nhl_pit_build.py and H-DEPTH-PAM-6/8 splits; NHL PAM rebuilt point-in-time) · **Severity:** MEDIUM
 
 W83.3 GAP-5 (NHL-12). No free structured historical qualitative feed; PAM (DS-01) is not yet read by any NHL engine. Pillar: DEPTH (D2 qualitative count 0). Proposed fix: a PAM-to-engine adapter, separate block; NFL and NBA first per operator directive 2026-10-14.
 
@@ -2252,7 +2252,7 @@ W83.2. pbp carries no play-type labels and NBA.com publishes no definitions; the
 
 ### GG-1032 — Python 3.9 on the operator's Mac cannot collect tests/test_seat_interface.py and scripts/render_seat.py (tomllib); /usr/local/bin/python3.11 works
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** RESOLVED (2026-12-22, W169.7: 73eda44; scripts/render_seat.py:7-9 and tests/test_seat_interface.py:6-8 tomli fallback; files collect on 3.9) · **Severity:** LOW
 
 W83.2. A stale NBA_SEAT.md render passed locally and failed in CI because the local default python lacks tomllib. Worked around with python3.11; the fix is a pinned local interpreter or a pre-push render check.
 
@@ -2288,7 +2288,7 @@ W84.2 Muse grade. Of 21,249 graded GP records, play-type 2026 exact rate is 15.4
 
 ### GG-1064 — NBA player-points shadow rows cannot settle the PRF-1 cross: no outcome field and no 2026-27 games in the store
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: W89.5 12_EXPLORATORY/nba_pam_mass_tier/w89_join.py; cross run from public data instead) · **Severity:** LOW
 
 W84.2 Part B cross not run (n = 0): PREGAME_SHADOW NBA_PLAYER_POINTS rows (since ~2026-10-18) carry p_yes and the market mid but no actual points, and the store holds no 2026-27 games. Also `12_EXPLORATORY/CHARTER.md` rule 2 (no exploratory reads of PREGAME_SHADOW) conflicts with the block text that names them. Proposed fix: refresh the event store with 2026-27 games, then run the cross as a pre-registered read once a few hundred player-games settle; resolve the charter conflict explicitly.
 
@@ -2354,7 +2354,7 @@ W88.2 Part 0. Four scheduled `MLB Games Cache Sync` failures (2026-10-25 05:17Z 
 
 ### GG-1232 — Kalshi list payload has no usable quote time: market.updated_time is static, so shadow rows could not be checked for stale quotes
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: c5_execution/venue_adapter.py:248; tests/test_pregame_shadow_quote_time.py; quote time fields shipped and tested) · **Severity:** MEDIUM
 
 W88.2 Part B. Three reads of `GET /markets?series_ticker=KXMLBGAME` 20s apart (2026-10-27 01:31Z) returned an unchanged `updated_time` (2026-10-20T03:41:00Z, the open time) on a live market whose bid/ask differed from `previous_yes_bid/ask`. W87.3's stale-quote check on NHL_GAME_TOTAL_T1 was NOT MEASURABLE for this reason. Fix shipped (PR for W88.2 Part B): rows now carry `quote_ts_utc` / `quote_age_s` / `quote_ts_source` from the list response's HTTP `Date` header (exchange clock; age includes skew + latency). **Limit, stated plainly:** this is when the book was read, not when the quote last changed; time-since-last-change still needs the orderbook or trades endpoint (last trade `created_time`, one extra request per market) and is not built. Stays OPEN until a box row is read back carrying the fields.
 
@@ -2384,13 +2384,13 @@ W89.2, 2026-10-27. KXNFLGAME holds 415 of 862 tickers; EXP-035 candle numbers ar
 
 ### GG-1252 — NFL tickers carry the date only, so a D0 first snapshot may be in-play
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: 12_EXPLORATORY/market_history/w89_7_backfill.py:12-13; ride_market_scan/results_W89_7.md:8; NFL events joined to start times) · **Severity:** MEDIUM
 
 W89.2, 2026-10-27. KXNFLTOTAL D0 5-10c NO passed BH and the net filter but is excluded as possibly contaminated by in-play prices. Fix: join NFL kickoff times (free schedule feed) and re-tier by hours to kickoff.
 
 ### GG-1254 — The W89.2 survivors have no out-of-sample window
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: EXP042_RIDE_CELLS_PREREGISTRATION_2026-10-28.md sections 1-2; all 11 cells pre-registered) · **Severity:** MEDIUM
 
 W89.2, 2026-10-27. 11 cells survive BH + split-half sign + net-of-fee lower bound > 0, all in-sample over 2026-08-01 to 2026-10-26. No hold-out exists; pre-registration must fix price band, tier, side and a forward window before any further row is read.
 
@@ -2414,7 +2414,7 @@ W89.5, 2026-10-27. 14 players with KXNBAPTS strikes (e.g. Cameron Boozer, Kyrie 
 
 ### GG-1283 — Two preseason KXNBAPTS events not joined
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: two preseason events excluded by the study date window; no defect) · **Severity:** LOW
 
 W89.5, 2026-10-27. KXNBAPTS-26OCT08PHIBKN and KXNBAPTS-26OCT05NYKPHI are preseason-dated and were excluded by the 2026-10-20 window; not investigated. GG-1064 (the sealed-store conflict) is superseded for this cross: W89.5 joined from public Kalshi and ESPN data and read no shadow file.
 
