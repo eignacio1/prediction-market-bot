@@ -1839,3 +1839,5 @@
 | 2026-12-22T19:39:42Z | W170.1 | CLOSED — merge confirmed, HEAD (e5b26c9) is ancestor of origin/main — market calibration measured; thin net survivor; prereg drafted, not frozen; PR 859 open |
 | 2026-12-22T19:39:54Z | W170.1 | MERGED: NO — branch `session/20261222T184856Z-w170-1-market-calibration` awaiting merge (PR #859 open). Corrects the CLOSED row for W170.1 just above: its ancestor check ran from a detached origin/main checkout, not this branch. |
 | 2026-12-22T19:42:12Z | W170.2-ADDON | CLOSED — merge confirmed, HEAD (291e152) is ancestor of origin/main — W170.2 add-on: the one ladder violation never traded on the tape; PROOF scoreboard lists 74 hypotheses |
+| 2026-12-22T19:42:36Z | TBD | STANDARD — W170.7 running inventory R1/R2 from box readbacks — FOR BREADTH (R1/R2) |
+| 2026-12-22T19:43:33Z | TBD | W170.6 land_wave.py: one integration PR per wave by script, safe merges only. PURPOSE: PLUMBING |
