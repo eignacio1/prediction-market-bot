@@ -5,9 +5,9 @@ the box has MEM_FLOOR_MB free, and runs under its own MemoryMax (``systemd-run -
 stdout and to exp_output/BOARD_ENGINES/RUNS.jsonl: status, rows written, peak memory, seconds. A sport whose step fails is skipped for this run
 and counted; nothing is retried.
 
-NFL has one step before the producer, ``quotes``: the NFL families are archived only inside game windows and evenings, so at a morning run there is no
-quote inside the anchor's 45 minutes; one pass of the price archiver (needs .env's venue key, like its cron) writes them. NBA and NHL game families are
-already archived hourly from 12Z (their player props are not: a morning run prices them without an anchor).
+Before each producer, ``quotes``: one pass of the price archiver over that sport's game and player series (needs .env's venue key, like its cron). At the
+scheduled hour NFL has no quote inside the anchor's 45 minutes and the NBA / NHL crons do not archive at all (player props never before 17Z), so without
+it those rows carry no anchor. A failed pass is counted and the sport goes on with whatever the archive holds.
 
 The challenger runs with PM_BOARD_PROP_SHAPES=on (W166.1 logging key: fills the prop_shape* columns; Kelly 0, no orders).
 
@@ -36,12 +36,15 @@ from prediction_market_bot import big_lock, io_jsonl  # noqa: E402  (both stdlib
 
 SPORTS = ("nfl", "nba", "nhl")
 LOG = "exp_output/BOARD_ENGINES/RUNS.jsonl"
-MEMORY_MAX_MB = {"quotes": 150, "produce": 250, "challenge": 200}   # produce / challenge: the caps of the box's board_draws_* and challenger keys
+MEMORY_MAX_MB = {"quotes": 150, "produce": 300, "challenge": 200}   # measured peaks 47 / 226 / 84 MB (W168.1, macOS); produce has headroom for Linux
 MEM_FLOOR_MB = 250             # box_tasks.MEM_FLOOR_MB (the W134.6 slate-peak figure): a step does not start into less than this
 MEM_WAIT_S = 600
 STEP_TIMEOUT_S = 900
 QUOTE_SERIES = {"nfl": ("KXNFLGAME", "KXNFLSPREAD", "KXNFLTOTAL", "KXNFLTEAMTOTAL", "KXNFLPASSYDS", "KXNFLRSHYDS", "KXNFLRECYDS", "KXNFLREC", "KXNFLTD",
-                        "KXNFLPASSTDS", "KXNFLPASSATT", "KXNFLPASSCOMP", "KXNFLRSHATT", "KXNFLRRYDS")}
+                        "KXNFLPASSTDS", "KXNFLPASSATT", "KXNFLPASSCOMP", "KXNFLRSHATT", "KXNFLRRYDS"),
+                "nba": ("KXNBAGAME", "KXNBASPREAD", "KXNBATOTAL", "KXNBATEAMTOTAL", "KXNBAPTS", "KXNBAREB", "KXNBAAST", "KXNBA3PT", "KXNBASTL",
+                        "KXNBABLK", "KXNBAPRA"),
+                "nhl": ("KXNHLGAME", "KXNHLSPREAD", "KXNHLTOTAL", "KXNHLTEAMTOTAL", "KXNHLPTS", "KXNHLGOAL", "KXNHLAST", "KXNHLSAVES")}
 EXIT_NO_ROOM = 75
 
 

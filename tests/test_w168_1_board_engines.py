@@ -74,7 +74,7 @@ class FakeRunner:
 
         i = cmd.index("--child")
         step, args = cmd[i + 1], cmd[i + 3:]
-        sport = "nfl" if step == "quotes" else args[args.index("--sport") + 1]
+        sport = args[args.index("--series") + 1][2:5].lower() if step == "quotes" else args[args.index("--sport") + 1]
         self.calls.append((sport, step, kw["env"]))
         code, summary = self.script[(sport, step)]
         lines = [json.dumps(summary)] if summary else []
@@ -91,10 +91,12 @@ def test_runner_counts_a_failed_sport_runs_the_next_and_never_retries(tmp_path, 
     empty = {"event": "BOARD_DRAWS_PRODUCE", "written": 0, "games": 0, "slate_dates": [], "skipped": {}}
     priced = {"event": "BOARD_CHALLENGER_RUN", "rows": 40, "engine_priced": 30, "anchored": 20}
     fake = FakeRunner({("nfl", "quotes"): (1, None), ("nfl", "produce"): (137, None), ("nba", "produce"): (0, made),
-                       ("nba", "challenge"): (0, priced), ("nhl", "produce"): (0, empty)})
+                       ("nba", "challenge"): (0, priced), ("nhl", "produce"): (0, empty),
+                       ("nba", "quotes"): (0, None), ("nhl", "quotes"): (0, None)})
     log = tmp_path / "RUNS.jsonl"
     assert R.main(["--log", str(log), "--draws-root", str(tmp_path / "d"), "--ledger", str(tmp_path / "l.jsonl")], runner=fake) == 0
-    assert [(s, st) for s, st, _ in fake.calls] == [("nfl", "quotes"), ("nfl", "produce"), ("nba", "produce"), ("nba", "challenge"), ("nhl", "produce")]
+    assert [(s, st) for s, st, _ in fake.calls] == [("nfl", "quotes"), ("nfl", "produce"), ("nba", "quotes"), ("nba", "produce"), ("nba", "challenge"),
+                                                ("nhl", "quotes"), ("nhl", "produce")]
     assert fake.calls[0][2]["PM_BOARD_PROP_SHAPES"] == "on"
     out = capsys.readouterr().out.strip().splitlines()
     assert json.loads(out[-1])["sports"] == {"nfl": "failed", "nba": "ok", "nhl": "no_slate"}
@@ -111,3 +113,20 @@ def test_wait_for_room_is_bounded():
     assert R.wait_for_room(250, 30, 10, available=lambda: 100.0, sleep=slept.append) is False
     assert sum(slept) == 30
     assert R.wait_for_room(250, 30, 10, available=lambda: None, sleep=slept.append) is True
+
+
+def test_install_adds_one_line_once_and_uninstall_restores():
+    """The cron mirror, the installer's key and the registry entry name the same line."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import board_engines_install as inst
+
+    conf = inst.CRON_CONF.read_text()
+    body = [l for l in conf.splitlines() if l and not l.startswith("#")]
+    lines = [inst.aci._rr()._cron_key(l) for l in body]
+    assert [k for k, _ in lines] == [inst.OWN_KEYS[0]]
+    before = "0 1 * * * echo keep\n"
+    after = inst.merged_crontab(before, lines)
+    assert after.startswith(before) and after.count("scripts/run_board_engines.py") == 1
+    assert inst.without_block(after) == (before, True)

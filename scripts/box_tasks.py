@@ -203,6 +203,10 @@ TASKS: dict[str, str] = {
     "props_arm_orders_counts_read": f"systemd-run --scope -q -p MemoryMax=120M -p MemorySwapMax=0 env {PY} scripts/props_arm_orders_read.py --counts",  # W156.5, read-only, COUNTS AND PRICES ONLY (rule 3; no settlement, no P&L): placed / filled / cancelled per day per prop cell since 12-04, taker share, price source. Streams the order and cancel logs, pages demo fills keeping only our ids; peak RSS printed. Run outside 16Z-04Z; filed by the window
     "props_arm_orders_dry": "export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && PROPS_ARM_ORDERS=dry " + f"{PY} scripts/run_props_arm_orders.py",
     # W127.3 Part C (B-024): NBA same-game combo shadow cron. NOT RUN until the operator approves nba_combo_shadow_install by name.
+    # W168.1: the daily producer + challenger line. The window runs the install (operator approved board_engines_install 12-21 18:36 PT).
+    "board_engines_install": f"{PY} scripts/board_engines_install.py install",
+    "board_engines_install_readback": f"{PY} scripts/board_engines_install.py readback",
+    "board_engines_read": f"{PY} scripts/run_board_engines.py --read",  # rows per sport per slate per step from the run log; reads no outcome
     "nba_combo_shadow_install": f"{PY} scripts/nba_combo_shadow_install.py install",
     "nba_combo_shadow_readback": f"{PY} scripts/nba_combo_shadow_install.py readback",
     "nba_combo_shadow_uninstall": f"{PY} scripts/nba_combo_shadow_install.py uninstall",

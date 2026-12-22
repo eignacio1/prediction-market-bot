@@ -1,0 +1,7 @@
+# BEGIN W168.1 BOARD ENGINES
+# W168.1 -- producer + board challenger for NFL, NBA, NHL, once a day. Orders nothing, sizes nothing (Kelly 0). PAUSED in the registry until
+# board_engines_install runs. 11:00Z: outside 16Z-04Z and the 00Z-07Z memory-gate hours; a tip at or after 23:00Z is then 12h+ out (band T1),
+# and the run is done before demo_fill_forward_report (~11:25Z, the 11Z-hour memory dip: 268-325 MB over 12-04..12-18, 20261219T041441Z_mem_sample_read).
+# .env is exported because each sport's quote pass needs the venue key, like the archive lines.
+0 11 * * * ( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_board_engines.py >> logs/board_engines.log 2>&1 ) 9>/tmp/board_engines.lock
+# END W168.1 BOARD ENGINES
