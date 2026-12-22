@@ -1,0 +1,8 @@
+- batch 1: closed 20, OPEN now 172
+- batch 2: closed 16, OPEN now 156
+- batch 3: closed 20, OPEN now 136
+- batch 4: closed 18, OPEN now 118
+- batch 5: closed 10, OPEN now 108
+- batch 6: closed 18, OPEN now 90
+- batch 7: closed 10, OPEN now 105
+- batch 8: closed 10, OPEN now 95
