@@ -2,7 +2,10 @@
 
 **Last reviewed:** 2026-12-22 (SW-11). Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
-wide web." This file is PDTP Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`), applied to this project's domains. For each
+wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
+domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
+12-21 21:53 PT: "PDTP - and all it's structure -- is supposed to be a tool, not a mandate"); the operator or the window calls it, in its own
+session. A block's METHODS line is a few names and a short search. For each
 domain it gives the primary discipline, the methods to reach for, the evidence standard, the reference class and the classic failure modes.
 PDTP names the anti-pattern this file exists to stop: "'Domain expertise' written as generic ('statistics') with no method choice."
 
