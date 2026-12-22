@@ -1833,3 +1833,4 @@
 | 2026-12-22T18:49:26Z | TBD | W170.5 PDTP edge assessment (MODEL lane). PURPOSE: PROOF — where the edge comes from, ten-wave sequence; deliverable 12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md |
 | 2026-12-22T18:58:48Z | W170.5 | CLOSED — W170.5 PDTP: no durable edge demonstrated; aim at selling long combos (paper only), then late-entry timing, then thin-market fair value (commit `1ef6f1b`) |
 | 2026-12-22T18:50:08Z | W170.4 | W170.4 DESK-MOVE momentum vs reversal, paired vs RIDE through desk harness. PURPOSE: EXECUTION (momentum arm net per contract by leaf) |
+| 2026-12-22T19:21:28Z | W170.2 | CLOSED — merge confirmed, HEAD (721f9e7) is ancestor of origin/main — Ladder consistency check: 1 net violation in 761 games, no arm; PR #857 open |
