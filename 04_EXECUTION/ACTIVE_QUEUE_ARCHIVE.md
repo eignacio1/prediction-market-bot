@@ -35465,3 +35465,154 @@ https://claude.ai/artifact/E2NbuqVdaRpK22buus2toj; `src/prediction_market_bot/bo
 Handoff: the field audit, the registry entries, the round's table (or TO RUN with the key), and what was not verified.
 END OF BLOCK
 ```
+
+---
+
+<!-- Wave 168 archived verbatim 2026-12-22 by SW-11 at its close -->
+## ▶ NOW — WAVE 168 · SW-11 · four Sonnet blocks, 168.1-168.4 (operator 12-21 18:26 PT: "Give me 4 for the next wave")
+
+**Wave 167 close (12-22 ~02:45Z).** All six land as one PR, #842, which the window merges on green.
+- **167.4, route table:** the engine beats the generic models on NFL moneyline and total, and on NHL moneyline, puck line and team
+  total. None beats the market's mid. All four NBA families are generic, and NFL spread stays with the market.
+- **167.1 and 167.2:** engine and prop-shape order streams, built OFF.
+- **167.3:** NFL inactives make teammate props worse (log loss 0.4549 → 0.4602, 27 games): the share redistribution overshoots.
+- **167.5:** the NBA player-mean fix improves points and threes, but no stat beats the mid.
+- **167.6:** the DESK harness is built; its first round is a box key the window runs.
+
+**The finding this wave acts on.** `board_draws_produce.py` and `run_board_challenger.py` are "default OFF, never scheduled"
+(RUNTIME_REGISTRY). The engines have never priced a slate on the box by themselves. Every engine price so far came from a manual run, so:
+- the engine order stream can't place;
+- the router never sees an engine price live;
+- nothing piles up to score, because ledger v2 rows carry no settlement (167.6).
+
+168 makes the engines run every slate and gets their rows settled and scored. It then explores deployment on settled rows, and fixes
+availability at its cause.
+
+**Pillars:** BREADTH B1 / D6 (168.1) · PROOF P1-P3 (168.2) · EXECUTION E2 (168.3) · DEPTH D1 (168.4). No PLUMBING block.
+
+**Dependencies:** none. 168.1 schedules, 168.2 settles whatever rows exist (manual runs included), 168.3 runs on settled shadow rows that
+exist today, and 168.4 is local. Each block runs on today's data.
+
+**Rules:** Hard Rule 17 and `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`. Box keys you add are TO RUN in your handoff. The window runs them,
+and runs installs only with the operator's approval by name.
+
+| Block | Owns |
+|---|---|
+| 168.1 | new `scripts/run_board_engines.py`, the RUNTIME_REGISTRY entries for the producer and challenger, the NFL draws adapter's player id mapping (GG-2164) and start time (GG-2165), its box keys |
+| 168.2 | `src/prediction_market_bot/board_draws/challenger.py` (settlement fields only), new `scripts/board_ledger_settle.py`, new `12_EXPLORATORY/board_forward/` |
+| 168.3 | `src/prediction_market_bot/research_desk/`, `scripts/desk_explore.py`, `12_EXPLORATORY/research_desk/` |
+| 168.4 | `src/prediction_market_bot/nfl_engine/player_layer.py` (availability redistribution), `12_EXPLORATORY/availability_pit/`, new `src/prediction_market_bot/nba_engine/availability.py` |
+
+`scripts/box_tasks.py`, `deploy/demo_fill.env` and `RUNTIME_REGISTRY.toml` are shared: each block adds only its own entries. Merge main
+in before the push.
+
+---
+
+### W168.1 — THE ENGINES PRICE EVERY SLATE ON THE BOX, ON THEIR OWN
+
+```
+W168.1 - BREADTH - MODEL: Sonnet - ~3 h
+PURPOSE: BREADTH — the producer and board challenger run on a schedule for NFL, NBA and NHL. Every slate gets engine-priced rows without
+anyone running them, and the engine order stream (167.1) and the router get something to read. Measured as D6 cells wired and rows per
+slate per sport.
+
+READ FIRST: COMMON_RULES.md; `scripts/board_draws_produce.py` (--next-slate); `scripts/run_board_challenger.py`;
+`02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml` (their two "never scheduled" entries); `scripts/box_tasks.py` (big_lock, the memory-room
+wait, MemoryMax); the gap log entries GG-2164 and GG-2165; the 166.5 NHL producer numbers (9 of 9 games, 168 MB, 26 s).
+
+1. **Fix the two defects that leave NFL rows dead.** GG-2164: draws key players by gsis id but the pricer looks them up by Kalshi code.
+   Map them with a test, so every NFL prop rung finds its player. GG-2165: NFL draws carry no start time, so give every row its band.
+2. **One runner.** Add a new `scripts/run_board_engines.py`. Sport by sport, it runs the producer for the next slate, then the challenger
+   on that slate's shadow rows. Each step runs under the shared big_lock, waits for memory room, and has its own MemoryMax. Each step
+   logs rows written, peak memory and seconds; a sport that fails is skipped and counted, never retried in a loop.
+3. **Measure before scheduling.** On your machine, run it on the next slate of each sport. Report peak memory and time per step. Pick a
+   schedule outside 16Z-04Z that gives pre-game prices for every slate. Justify it from those numbers against the box's evening gate
+   (≥280 MB free each hour 00Z-07Z).
+4. **Install path, not installed.** Add RUNTIME_REGISTRY entries for the runner (status paused) and three box keys:
+   new `board_engines_install`, `board_engines_install_readback` and `board_engines_read` (rows per sport per slate). The window runs the
+   install only with the operator's approval of `board_engines_install` by name.
+
+Handoff: rows per sport on your slate run, peak memory and time per step, the chosen schedule with its arithmetic, keys TO RUN, and
+what was not verified.
+END OF BLOCK
+```
+
+---
+
+### W168.2 — ENGINE ROWS GET SETTLED, AND THE ROUTE TABLE GETS ITS FIRST FORWARD SCORE
+
+```
+W168.2 - PROOF - MODEL: Sonnet - ~3 h
+PURPOSE: PROOF — ledger v2 rows (engine prices, whether bet or not) carry no settlement, so nothing the engines priced can be scored
+(167.6). Join the settlement, settle every existing row, and score 167.4's route table on rows the bot logged itself.
+
+READ FIRST: COMMON_RULES.md; `src/prediction_market_bot/board_draws/challenger.py` (the ledger v2 row);
+`12_EXPLORATORY/board_anchor/RESULT_W167_4.md` and `src/prediction_market_bot/board_draws/game_routes.py`; how the shadow ledger is
+settled today (find its settlement source and reuse it, no second source); HYPOTHESIS_DOCTRINE (frozen populations).
+
+1. **Settlement fields on ledger v2:** outcome, settled_at and settlement source, joined by market ticker from the source the shadow
+   ledger already uses. Add them as new fields and never rewrite a logged price. A row whose market hasn't settled stays unsettled; it
+   is never guessed.
+2. **Settle what exists.** Add a new `scripts/board_ledger_settle.py` (idempotent; it appends a settled copy and never edits the
+   original) and a new box key `board_ledger_settle_read` (counts settled / unsettled per sport and family; no outcome printed).
+3. **First forward score.** On settled rows, per sport × family: engine vs best generic vs the market's mid at the logged horizon. Report
+   log loss, Brier, game-clustered intervals and n. Rows in a frozen test's population are dropped (SEALS), with a test proving it.
+   Write it to a new `12_EXPLORATORY/board_forward/RESULT_W168_2.md`, labelled descriptive below each family's judged n.
+
+Handoff: settled / unsettled counts, the forward table per family with its n, how it compares with 167.4's table, keys TO RUN, and
+what was not verified.
+END OF BLOCK
+```
+
+---
+
+### W168.3 — THE DESK'S NEXT ROUNDS: WHEN AND WHAT, ON SETTLED ROWS
+
+```
+W168.3 - EXECUTION - MODEL: Sonnet - ~3 h
+PURPOSE: EXECUTION — Program DESK (HYPOTHESIS_DOCTRINE II.10) runs exploration rounds on the theses whose fields exist: timing
+(DESK-WHEN) and market selection (DESK-WHAT), each paired against its baseline on the same settled opportunities. Ends in two ranked
+shortlists labelled EXPLORATORY.
+
+READ FIRST: COMMON_RULES.md; HYPOTHESIS_DOCTRINE II.10; `12_EXPLORATORY/research_desk/FIELD_AUDIT.md` (which axes have their fields);
+`src/prediction_market_bot/research_desk/` (registry, replay, SEALS); `scripts/desk_explore.py`.
+
+1. **Rounds only on axes the field audit supports.** An axis without its fields is reported, never faked.
+2. **DESK-WHEN.** Baseline: the logged decision time. Candidates: hours-to-start buckets (24+, 6-24, 2-6, under 2), and "after a line
+   move of at least k ticks" vs "before it". Per family × arm: paired net per opportunity, game-clustered interval, n, and
+   Benjamini-Hochberg survivors at q = 0.10.
+3. **DESK-WHAT.** Baseline: every routed family. Candidates: props only, game lines only, the longshot tier (price ≤ 0.20) vs the rest,
+   liquidity tier by book depth. Same report.
+4. Add both rounds' registry entries and results. Update DESK-WHEN and DESK-WHAT in HYPOTHESIS_DOCTRINE II.10 (STATED → explored, with
+   the evidence column filled), and nothing else in that file.
+
+Handoff: both shortlists (or the missing-field report), the survivors, and what was not verified.
+END OF BLOCK
+```
+
+---
+
+### W168.4 — AVAILABILITY DONE AT ITS CAUSE: NFL SHARE REDISTRIBUTION, NBA PLAYING PROBABILITY
+
+```
+W168.4 - DEPTH - MODEL: Sonnet - ~3 h
+PURPOSE: DEPTH — availability (D1) helps the engine only if an absent player's share goes to the right teammates. 167.3's
+redistribution overshoots (teammate log loss 0.4549 without, 0.4602 with). 167.5 found the NBA engine has no live input that sets a
+player's chance of playing. Fix both at the cause, scored with vs without on the same games.
+
+READ FIRST: COMMON_RULES.md; `12_EXPLORATORY/availability_pit/RESULT.md` and `measure.py`;
+`src/prediction_market_bot/nfl_engine/player_layer.py` (the versioned availability input); `12_EXPLORATORY/nba_props_shape/RESULT_W167_5.md`;
+`src/prediction_market_bot/archive_intake/snapshots.py` (nba:lineups, statuses confirmed / projected / out).
+
+1. **NFL: redistribute by measured share.** When a player is inactive, move his targets, carries and snaps to teammates in proportion to
+   each teammate's own share in past games, by position. Fit that rule on games before the scored set only. Re-score the 27 games plus
+   every admissible game since, with vs without vs the market: log loss, n, game-clustered intervals.
+2. **NBA: a playing-probability input.** Add a new `src/prediction_market_bot/nba_engine/availability.py` built from Muse lineups,
+   stamped point-in-time: out → 0, confirmed starter → 1, projected → the measured rate. It feeds the engine's minutes as a versioned
+   input; the default stays unchanged. Score it on the games covered by the accepted lineup files (Nov 10 - Dec 16): engine with vs
+   without vs the mid on points, rebounds, assists and threes.
+3. Both are challenger only. Do not edit `prop_shapes.py`: the window applies any route change.
+
+Handoff: both with vs without tables and their n, the rule as fit, and what was not verified.
+END OF BLOCK
+```

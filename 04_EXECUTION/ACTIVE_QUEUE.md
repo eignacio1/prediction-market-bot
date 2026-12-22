@@ -87,155 +87,194 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 
 ---
 
-## ▶ NOW — WAVE 168 · SW-11 · four Sonnet blocks, 168.1-168.4 (operator 12-21 18:26 PT: "Give me 4 for the next wave")
+## ▶ NOW — WAVE 169 · SW-11 · five Sonnet blocks, 169.1-169.5 (operator 12-21 20:39 PT: "Send me 5 for the next wave")
 
-**Wave 167 close (12-22 ~02:45Z).** All six land as one PR, #842, which the window merges on green.
-- **167.4, route table:** the engine beats the generic models on NFL moneyline and total, and on NHL moneyline, puck line and team
-  total. None beats the market's mid. All four NBA families are generic, and NFL spread stays with the market.
-- **167.1 and 167.2:** engine and prop-shape order streams, built OFF.
-- **167.3:** NFL inactives make teammate props worse (log loss 0.4549 → 0.4602, 27 games): the share redistribution overshoots.
-- **167.5:** the NBA player-mean fix improves points and threes, but no stat beats the mid.
-- **167.6:** the DESK harness is built; its first round is a box key the window runs.
+**Wave 168 close (12-22 ~05:00Z).** All four land as one PR, #847, merged before this wave was sent.
+- **168.1:** engine runner built (11:00Z, approved, not yet installed); GG-2164/2165 fixed; the NBA producer builds 0 games on the box
+  (GG-2166).
+- **168.2:** ledger v2 settlement built; 0 rows settled until its box key runs.
+- **168.3:** DESK-WHEN, 7 of 115 cells survive false-discovery control, mostly RIDE acted 0-2 h before start; DESK-WHAT, 0 of 32.
+- **168.4:** NFL share-based redistribution beats base (−0.0079 [−0.0247, +0.0033]); the NBA playing probability helps
+  (−0.0072 [−0.0100, −0.0045]), mostly by correcting a level bias (the engine prices yes at 0.359 against 0.417 observed). Both are behind
+  the mid.
 
-**The finding this wave acts on.** `board_draws_produce.py` and `run_board_challenger.py` are "default OFF, never scheduled"
-(RUNTIME_REGISTRY). The engines have never priced a slate on the box by themselves. Every engine price so far came from a manual run, so:
-- the engine order stream can't place;
-- the router never sees an engine price live;
-- nothing piles up to score, because ledger v2 rows carry no settlement (167.6).
+**Box reads tonight (window, 12-22 04Z):**
+- NHL engine on the box: 11 games, 330 rows, all anchored, 0 errors.
+- Backfill, taker net per contract: RIDE +0.0076 [−0.0036, +0.0183] (31,054 fills), FADE +0.0068 (12,616), MOMENTUM +0.0121 (10,156); every
+  interval spans 0. **NHL puck line RIDE +0.0575 [+0.0056, +0.1048]** (286 fills, 166 games) is the one cell that clears costs. Every
+  resting decision is "unknown_tape": no trade prints, so no resting fill can be decided.
+- Parlay RFQs: demo answers 92.7% (229 of 247, 25 nights, median 4.9 s); **the quoted YES sits a median 0.19 above the engine's price for
+  the same combo.**
 
-168 makes the engines run every slate and gets their rows settled and scored. It then explores deployment on settled rows, and fixes
-availability at its cause.
+**What 169 does with two waves left.** It turns the first evidence into tests and live inputs, not more one-off measurements:
+- the other side of the pot of gold: are parlays priced rich (169.1);
+- the first theses through gate 1, pre-registered and counted forward (169.2);
+- the NBA engine running on the box at the right level (169.3);
+- engine prices as live tree splits where they earn (169.4);
+- the trade tape that makes resting fills decidable (169.5).
 
-**Pillars:** BREADTH B1 / D6 (168.1) · PROOF P1-P3 (168.2) · EXECUTION E2 (168.3) · DEPTH D1 (168.4). No PLUMBING block.
+**Pillars:** PROOF (169.1, 169.2) · DEPTH D5(b) / D6 (169.3, 169.4) · EXECUTION E2 / E3 (169.5). No PLUMBING block.
 
-**Dependencies:** none. 168.1 schedules, 168.2 settles whatever rows exist (manual runs included), 168.3 runs on settled shadow rows that
-exist today, and 168.4 is local. Each block runs on today's data.
+**Dependencies:** none. Everything a block reads is in #847 (Wave 168) or in a box result named in it. **First step in every block:**
+`git fetch origin && git merge --no-edit origin/w168-land-all` brings in 168's code whether or not #847 has merged yet (once it has,
+the merge is a no-op).
 
-**Rules:** Hard Rule 17 and `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`. Box keys you add are TO RUN in your handoff. The window runs them,
-and runs installs only with the operator's approval by name.
+**Rules:** Hard Rule 17 and `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`. Frozen populations stay sealed. A route change to the serving path
+is the operator's call (router-v2 / LEAF-MAP-FWD), so anything that changes routing is challenger-only. Box keys you add are TO RUN.
 
 | Block | Owns |
 |---|---|
-| 168.1 | new `scripts/run_board_engines.py`, the RUNTIME_REGISTRY entries for the producer and challenger, the NFL draws adapter's player id mapping (GG-2164) and start time (GG-2165), its box keys |
-| 168.2 | `src/prediction_market_bot/board_draws/challenger.py` (settlement fields only), new `scripts/board_ledger_settle.py`, new `12_EXPLORATORY/board_forward/` |
-| 168.3 | `src/prediction_market_bot/research_desk/`, `scripts/desk_explore.py`, `12_EXPLORATORY/research_desk/` |
-| 168.4 | `src/prediction_market_bot/nfl_engine/player_layer.py` (availability redistribution), `12_EXPLORATORY/availability_pit/`, new `src/prediction_market_bot/nba_engine/availability.py` |
-
-`scripts/box_tasks.py`, `deploy/demo_fill.env` and `RUNTIME_REGISTRY.toml` are shared: each block adds only its own entries. Merge main
-in before the push.
+| 169.1 | `12_EXPLORATORY/pot_of_gold/`, `scripts/pot_of_gold_rfq_answers_read.py`, new `src/prediction_market_bot/decision_trees/combo_fade_orders.py`, its keys |
+| 169.2 | new `12_EXPLORATORY/desk_confirm/`, its own new lines in HYPOTHESIS_DOCTRINE (II.10 DESK rows and new PREREG rows) |
+| 169.3 | `src/prediction_market_bot/nba_engine/`, the NBA section of `scripts/board_draws_produce.py`, its keys |
+| 169.4 | `src/prediction_market_bot/decision_trees/router.py` (challenger split only), `scripts/run_board_engines.py` (schedule), the NFL availability wiring in `src/prediction_market_bot/nfl_engine/` |
+| 169.5 | `scripts/archive_dense_capture.py`, `12_EXPLORATORY/exec_backfill/`, its keys |
 
 ---
 
-### W168.1 — THE ENGINES PRICE EVERY SLATE ON THE BOX, ON THEIR OWN
+### W169.1 — ARE PARLAYS PRICED RICH? THE OTHER SIDE OF THE POT OF GOLD
 
 ```
-W168.1 - BREADTH - MODEL: Sonnet - ~3 h
-PURPOSE: BREADTH — the producer and board challenger run on a schedule for NFL, NBA and NHL. Every slate gets engine-priced rows without
-anyone running them, and the engine order stream (167.1) and the router get something to read. Measured as D6 cells wired and rows per
-slate per sport.
+W169.1 - PROOF - MODEL: Sonnet - ~3 h
+PURPOSE: PROOF — demo's RFQ answers price a combo's YES a median 0.19 above the engine. If the engine is the better-calibrated price, the
+retail parlay is rich, and the arm is its other side ("beating buddy off his phone placing parlays, that's the first step"). Settle the
+quoted combos and find out.
 
-READ FIRST: COMMON_RULES.md; `scripts/board_draws_produce.py` (--next-slate); `scripts/run_board_challenger.py`;
-`02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml` (their two "never scheduled" entries); `scripts/box_tasks.py` (big_lock, the memory-room
-wait, MemoryMax); the gap log entries GG-2164 and GG-2165; the 166.5 NHL producer numbers (9 of 9 games, 168 MB, 26 s).
+READ FIRST: COMMON_RULES.md; `scripts/pot_of_gold_rfq_answers_read.py` and `scripts/run_pot_of_gold.py`; box result
+20261222T043724Z_pot_of_gold_rfq_answers_read (answered 229 of 247, 25 nights); the same-game correlation correction w166_2_nfl_a
+(`12_EXPLORATORY/` 166.2 result); HYPOTHESIS_DOCTRINE II.5 (pot of gold).
 
-1. **Fix the two defects that leave NFL rows dead.** GG-2164: draws key players by gsis id but the pricer looks them up by Kalshi code.
-   Map them with a test, so every NFL prop rung finds its player. GG-2165: NFL draws carry no start time, so give every row its band.
-2. **One runner.** Add a new `scripts/run_board_engines.py`. Sport by sport, it runs the producer for the next slate, then the challenger
-   on that slate's shadow rows. Each step runs under the shared big_lock, waits for memory room, and has its own MemoryMax. Each step
-   logs rows written, peak memory and seconds; a sport that fails is skipped and counted, never retried in a loop.
-3. **Measure before scheduling.** On your machine, run it on the next slate of each sport. Report peak memory and time per step. Pick a
-   schedule outside 16Z-04Z that gives pre-game prices for every slate. Justify it from those numbers against the box's evening gate
-   (≥280 MB free each hour 00Z-07Z).
-4. **Install path, not installed.** Add RUNTIME_REGISTRY entries for the runner (status paused) and three box keys:
-   new `board_engines_install`, `board_engines_install_readback` and `board_engines_read` (rows per sport per slate). The window runs the
-   install only with the operator's approval of `board_engines_install` by name.
+1. **Settle every answered combo** from Kalshi results by leg. Per combo: quoted YES, engine price (with w166_2_nfl_a for NFL), and the
+   result. Report log loss and Brier of quote vs engine vs result, hit rate vs each price by leg count, game-clustered intervals and n. At
+   this n it is descriptive: say so.
+2. **If the quote is rich** (the engine calibrates better and the hit rate sits below the quote): build the other side as a demo path
+   through RFQ, built OFF. New `src/prediction_market_bot/decision_trees/combo_fade_orders.py`, a new switch `PM_COMBO_FADE` (default
+   off), a new PREREG H-COMBO-FADE-1 with its HYPOTHESIS_DOCTRINE row, and caps with their own derivation. Kelly 0. **If it isn't**,
+   report it as a routing result and park the thesis for R&D.
+3. Add a new box key `combo_rfq_settle_read` that re-settles nightly so n grows.
 
-Handoff: rows per sport on your slate run, peak memory and time per step, the chosen schedule with its arithmetic, keys TO RUN, and
-what was not verified.
+Handoff: the settled table, the verdict as a routing result, the PREREG path if built, keys TO RUN, and what was not verified.
 END OF BLOCK
 ```
 
 ---
 
-### W168.2 — ENGINE ROWS GET SETTLED, AND THE ROUTE TABLE GETS ITS FIRST FORWARD SCORE
+### W169.2 — CONFIRM ZONE: THE FIRST THESES THROUGH GATE 1, PRE-REGISTERED AND COUNTED FORWARD
 
 ```
-W168.2 - PROOF - MODEL: Sonnet - ~3 h
-PURPOSE: PROOF — ledger v2 rows (engine prices, whether bet or not) carry no settlement, so nothing the engines priced can be scored
-(167.6). Join the settlement, settle every existing row, and score 167.4's route table on rows the bot logged itself.
+W169.2 - PROOF - MODEL: Sonnet - ~3 h
+PURPOSE: PROOF — Program DESK's first candidates move from EXPLORE to CONFIRM (HYPOTHESIS_DOCTRINE II.10). Each is pre-registered, with a
+forward scorer counting it from now. This is how an exploratory number becomes something that can earn a leaf.
 
-READ FIRST: COMMON_RULES.md; `src/prediction_market_bot/board_draws/challenger.py` (the ledger v2 row);
-`12_EXPLORATORY/board_anchor/RESULT_W167_4.md` and `src/prediction_market_bot/board_draws/game_routes.py`; how the shadow ledger is
-settled today (find its settlement source and reuse it, no second source); HYPOTHESIS_DOCTRINE (frozen populations).
+READ FIRST: COMMON_RULES.md; HYPOTHESIS_DOCTRINE II.10 and I.4-I.6; `12_EXPLORATORY/research_desk/rounds/20261222_DESK-WHEN.md` (7
+survivors); box result 20261222T042642Z_exec_backfill_net_read (NHL puck line RIDE as taker +0.0575 [+0.0056, +0.1048], 286 fills, 166
+games); `12_EXPLORATORY/exec_backfill/` (SEALS).
 
-1. **Settlement fields on ledger v2:** outcome, settled_at and settlement source, joined by market ticker from the source the shadow
-   ledger already uses. Add them as new fields and never rewrite a logged price. A row whose market hasn't settled stays unsettled; it
-   is never guessed.
-2. **Settle what exists.** Add a new `scripts/board_ledger_settle.py` (idempotent; it appends a settled copy and never edits the
-   original) and a new box key `board_ledger_settle_read` (counts settled / unsettled per sport and family; no outcome printed).
-3. **First forward score.** On settled rows, per sport × family: engine vs best generic vs the market's mid at the logged horizon. Report
-   log loss, Brier, game-clustered intervals and n. Rows in a frozen test's population are dropped (SEALS), with a test proving it.
-   Write it to a new `12_EXPLORATORY/board_forward/RESULT_W168_2.md`, labelled descriptive below each family's judged n.
+1. **Gate 1 audit, per candidate:**
+   - a mechanism written down;
+   - survival under false-discovery control across ITS OWN round. Re-run the backfill's per-cell results under BH: NHL puck line RIDE
+     is one cell of many;
+   - net after fee and spread;
+   - no sealed rows.
 
-Handoff: settled / unsettled counts, the forward table per family with its n, how it compares with 167.4's table, keys TO RUN, and
-what was not verified.
+   A candidate that fails is reported with its reason, and stays parked for R&D.
+2. **For each that passes, a pre-registration** in a new `12_EXPLORATORY/desk_confirm/PREREG_<id>.md`:
+   - effect size, and n at 80% power;
+   - pooled where leaves share a mechanism; sequential looks;
+   - its own population, disjoint from every frozen test's.
+
+   Add a forward scorer that reads logged rows and arm orders, with no router change, and a new box key `desk_confirm_read`. Each
+   candidate's line in II.10 moves to CONFIRM. The window freezes the pre-registrations (delegated).
+3. **Calendar.** From current volume, each test's first look date. MLB candidates accrue nothing until April 2027: say so, and rank the
+   in-season ones first.
+
+Handoff: per candidate pass / fail with reason, the PREREGs, look dates, keys TO RUN, and what was not verified.
 END OF BLOCK
 ```
 
 ---
 
-### W168.3 — THE DESK'S NEXT ROUNDS: WHEN AND WHAT, ON SETTLED ROWS
+### W169.3 — THE NBA ENGINE RUNS ON THE BOX, AT THE RIGHT LEVEL, WITH AVAILABILITY
 
 ```
-W168.3 - EXECUTION - MODEL: Sonnet - ~3 h
-PURPOSE: EXECUTION — Program DESK (HYPOTHESIS_DOCTRINE II.10) runs exploration rounds on the theses whose fields exist: timing
-(DESK-WHEN) and market selection (DESK-WHAT), each paired against its baseline on the same settled opportunities. Ends in two ranked
-shortlists labelled EXPLORATORY.
+W169.3 - DEPTH - MODEL: Sonnet - ~3 h
+PURPOSE: DEPTH — NBA has the biggest slate and the weakest engine. On the box it builds 0 games (GG-2166). It prices yes too low across
+the board (0.359 against 0.417 observed, 168.4). Its playing-probability input isn't wired. Fix all three so that the scheduled runner
+(168.1) prices NBA every night.
 
-READ FIRST: COMMON_RULES.md; HYPOTHESIS_DOCTRINE II.10; `12_EXPLORATORY/research_desk/FIELD_AUDIT.md` (which axes have their fields);
-`src/prediction_market_bot/research_desk/` (registry, replay, SEALS); `scripts/desk_explore.py`.
+READ FIRST: COMMON_RULES.md; gap log GG-2166; box result 20261222T040659Z_board_draws_scratch_run; `scripts/board_draws_produce.py` (NBA
+section); `src/prediction_market_bot/nba_engine/availability.py` and the 168.4 result in `12_EXPLORATORY/availability_pit/`;
+`02_ARCHITECTURE_DESIGN/DATA_SOURCES.toml`.
 
-1. **Rounds only on axes the field audit supports.** An axis without its fields is reported, never faked.
-2. **DESK-WHEN.** Baseline: the logged decision time. Candidates: hours-to-start buckets (24+, 6-24, 2-6, under 2), and "after a line
-   move of at least k ticks" vs "before it". Per family × arm: paired net per opportunity, game-clustered interval, n, and
-   Benjamini-Hochberg survivors at q = 0.10.
-3. **DESK-WHAT.** Baseline: every routed family. Candidates: props only, game lines only, the longshot tier (price ≤ 0.20) vs the rest,
-   liquidity tier by book depth. Same report.
-4. Add both rounds' registry entries and results. Update DESK-WHEN and DESK-WHAT in HYPOTHESIS_DOCTRINE II.10 (STATED → explored, with
-   the evidence column filled), and nothing else in that file.
+1. **GG-2166.** Find exactly which raw files the NBA producer loads, and how the box gets current-season data from a permitted free
+   source in DATA_SOURCES.toml. Never route around a site that blocks the box: a blocked source is a registered gap. Add the refresh as
+   a box key, and a new key `board_draws_nba_dry` that proves tonight's games build.
+2. **Level.** Fit a versioned level correction on earlier dates and score it on later ones: props and the four game families. Report
+   engine with vs without vs the mid: log loss, intervals, n. The default stays unchanged.
+3. **Availability live.** Wire availability.py's playing probability into the NBA producer as a versioned input behind a new switch
+   `PM_NBA_AVAILABILITY` (new, default off), stamped point-in-time from Muse's lineups.
 
-Handoff: both shortlists (or the missing-field report), the survivors, and what was not verified.
+Handoff: GG-2166 cause and fix, the level table, the wiring, keys TO RUN, and what was not verified.
 END OF BLOCK
 ```
 
 ---
 
-### W168.4 — AVAILABILITY DONE AT ITS CAUSE: NFL SHARE REDISTRIBUTION, NBA PLAYING PROBABILITY
+### W169.4 — ENGINE PRICES BECOME LIVE TREE SPLITS FOR THE FIVE FAMILIES THEY EARN
 
 ```
-W168.4 - DEPTH - MODEL: Sonnet - ~3 h
-PURPOSE: DEPTH — availability (D1) helps the engine only if an absent player's share goes to the right teammates. 167.3's
-redistribution overshoots (teammate log loss 0.4549 without, 0.4602 with). 167.5 found the NBA engine has no live input that sets a
-player's chance of playing. Fix both at the cause, scored with vs without on the same games.
+W169.4 - DEPTH - MODEL: Sonnet - ~3 h
+PURPOSE: DEPTH — the engine earns over the generic models on NFL moneyline and total, and on NHL moneyline, puck line and team total
+(167.4, `game_routes.py`). Today its price only fills a logged record (`router.route_dual`). Make the engine-vs-market gap a split the
+trees use for those five families: challenger route logged, serving path unchanged. Measured as D5(b) applied splits and D6.
 
-READ FIRST: COMMON_RULES.md; `12_EXPLORATORY/availability_pit/RESULT.md` and `measure.py`;
-`src/prediction_market_bot/nfl_engine/player_layer.py` (the versioned availability input); `12_EXPLORATORY/nba_props_shape/RESULT_W167_5.md`;
-`src/prediction_market_bot/archive_intake/snapshots.py` (nba:lineups, statuses confirmed / projected / out).
+READ FIRST: COMMON_RULES.md; `src/prediction_market_bot/decision_trees/router.py` (route_dual, the tree's split inputs);
+`src/prediction_market_bot/board_draws/game_routes.py`; `scripts/run_board_engines.py` (168.1, schedule 11:00Z; tips before 15Z and
+19-23Z get no band); the 168.4 NFL share rule; HYPOTHESIS_DOCTRINE (router-v2 / LEAF-MAP-FWD population).
 
-1. **NFL: redistribute by measured share.** When a player is inactive, move his targets, carries and snaps to teammates in proportion to
-   each teammate's own share in past games, by position. Fit that rule on games before the scored set only. Re-score the 27 games plus
-   every admissible game since, with vs without vs the market: log loss, n, game-clustered intervals.
-2. **NBA: a playing-probability input.** Add a new `src/prediction_market_bot/nba_engine/availability.py` built from Muse lineups,
-   stamped point-in-time: out → 0, confirmed starter → 1, projected → the measured rate. It feeds the engine's minutes as a versioned
-   input; the default stays unchanged. Score it on the games covered by the accepted lineup files (Nov 10 - Dec 16): engine with vs
-   without vs the mid on points, rebounds, assists and threes.
-3. Both are challenger only. Do not edit `prop_shapes.py`: the window applies any route change.
+1. **The split.** For rows whose family routes to the engine, the gap (engine minus anchored market, in its horizon band) enters the
+   per-cell tree as a split candidate. Leaves are judged by the router's own per-leaf rule on net after costs. The challenger route is
+   logged beside the serving one, and the serving path is unchanged: switching it is the operator's call.
+2. **Every tip gets a band.** Add producer runs to the runner's schedule so that tips before 15Z and 19-23Z get pre-game prices. Show the
+   memory and time arithmetic against the evening gate (≥280 MB free 00Z-07Z), from 168.1's measured steps.
+3. **NFL availability live.** Wire 168.4's share-based redistribution into the NFL draws as a versioned input behind a new switch
+   `PM_NFL_AVAILABILITY` (new, default off).
+4. **The number.** Replay on logged rows with engine prices (manual runs, NHL tonight). Per family: how many routes the split changes,
+   and the challenger vs serving net where the rows are settled.
 
-Handoff: both with vs without tables and their n, the rule as fit, and what was not verified.
+Handoff: the split as built, the replay counts, the schedule arithmetic, and what was not verified.
+END OF BLOCK
+```
+
+---
+
+### W169.5 — THE TRADE TAPE: RESTING FILLS BECOME DECIDABLE
+
+```
+W169.5 - EXECUTION - MODEL: Sonnet - ~3 h
+PURPOSE: EXECUTION — every resting decision in the backfill is "unknown_tape" (12-22 net read), so how resting orders would have done is
+unknown. That is the axis that matters most on a thin demo book. The capture exists (`scripts/archive_dense_capture.py`, prints mode),
+paused until the operator approves `archive_dense_install` by name. Make it lean, measure its budget, and make the backfill read it.
+
+READ FIRST: COMMON_RULES.md; `scripts/archive_dense_capture.py` (prints, W127.4 cut); its RUNTIME_REGISTRY entry (paused; gates: disk
+under 80% after 30 days, request rate under half the documented limit); `12_EXPLORATORY/exec_backfill/` (the resting rule, sure / maybe);
+the box result 20261222T042642Z_exec_backfill_net_read.
+
+1. **Lean capture.** Prints only for markets in our order streams and challenger rows, from listing to settlement, at a measured request
+   rate and disk per day. Prove both install gates with arithmetic from the measurements.
+2. **The backfill reads prints.** Resting fills are decided as sure or maybe where prints exist, with tests on fixtures. Decisions without
+   prints stay unknown and are counted.
+3. **The number now.** On the prints already archived (3 h pre-start windows since 11-10): resting decisions decided, and net per
+   placement (resting vs taker) per arm. Then the operator can approve `archive_dense_install` on numbers.
+
+Handoff: the budget arithmetic, resting decisions decided and net per placement, keys TO RUN, and what was not verified.
 END OF BLOCK
 ```
 
 ## Needs your decision
+
+> **APPROVED 2026-12-21 21:09 PT (operator: "Yes I approve"):** `archive_dense_install`, run by the window only after 169.5 shows that disk
+> use and request rate fit the install's gates (disk under 80% after 30 days, request rate under half the documented limit).
 
 > **APPROVED 2026-12-21 18:36 PT (operator: "Yes I approve the install"):** `board_engines_install` (168.1), demo only, kelly 0. The window
 > runs it after 168.1 lands, with its memory numbers clearing the evening gate.
