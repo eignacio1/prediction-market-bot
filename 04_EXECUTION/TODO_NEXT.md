@@ -11,11 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-22T20:19:00Z (W170.2-ADDON — W170.2: modal outcome lines added to the three H-DESK pre-registrations before the first row; PR 857 awaits merge) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T2019Z_W170_2_MODAL.md` for full session detail.
-**Last reviewed:** 2026-12-22T19:14:39Z (W170.3 — W170.3: availability at Muse's timing is a pre-game prior, not a timing edge; 10/10 net tests below zero) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T1914Z_W170_3.md` for full session detail.
-**Last reviewed:** 2026-12-22T20:25:00Z (W170.4 — W170.4: no follow-the-move rule survived; one fade cell beats ride but loses 5.6c after costs (EXPLORATORY).) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T2025Z_W170_4.md` for full session detail.
-**Last reviewed:** 2026-12-22T19:00:00Z (W170.5 — W170.5 PDTP: no durable edge demonstrated; aim at selling long combos (paper only), then late-entry timing, then thin-market fair value) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T1900Z_W170_5.md` for full session detail.
-**Last reviewed:** 2026-12-22T20:20:00Z (W170.7 — W170.7 R1/R2 now readable from a box readback (order streams, board producers, install keys added); not yet run on the box) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T2020Z_W170_7.md` for full session detail.
+**Last reviewed:** 2026-12-22T19:35:00Z (W170.1 — W170.1 market calibration: one thin net survivor (NFL team total 90-100c, 2h); CONFIRM prereg drafted, not frozen) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T1935Z_W170_1.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.

@@ -61,22 +61,20 @@
 <!-- ============================================================ STATE -->
 <section id="state">
   <div class="hero">
-    <div class="eyebrow">State of the system · 2026-12-22 · Wave 166 closed, Wave 167 issued · SW-11</div>
-    <h2>Every sport has an engine pricing its board, and in Wave 167 those prices start making decisions: engine-routed demo orders, props priced by their measured shape, and Muse's availability files feeding the engines.</h2>
-    <p><strong>NFL, NBA and NHL are in season</strong>; MLB is idle until 2027. The engines price our cells (NFL and NBA producers; NHL
-    built 9 of 9 games on the box at 168 MB, 12-19), but <strong>until now no engine price chose an arm</strong>: the router only logged the
-    engine's route beside the serving one, and every board row routed no bet until #833 fixed its missing start time. Wave 167 changes
-    that on demo. <strong>Props</strong> have a measured route table (166.1): NFL receiving yards and receptions on the engine, rushing yards on a
-    hurdle, the rest generic; NBA rebounds on the engine (84 games). <strong>Demo fills</strong> stay thin: 5 of 308 and 13 of 370 orders on the first
-    two nights of demo-book pricing (12-17, 12-18), so execution is measured from history too (the backfill). <strong>Muse</strong> runs on a
-    hard-capped plan (31 runs Dec 23–28) and its live feed reaches the bot again since 12-21. A null is a routing result, never a verdict on
-    a sport. <strong>$0 real capital.</strong></p>
+    <div class="eyebrow">State of the system · 2026-12-22 · Wave 170 closed (SW-11's last) · SW-12 writes Wave 171</div>
+    <h2>Twenty waves built a wide, engine-priced board and ran every open edge question to a number: no durable edge is demonstrated yet, and the next ten waves aim at the three places one could still be.</h2>
+    <p><strong>NFL, NBA and NHL are in season</strong>; MLB is idle until 2027. The W170.5 assessment: on the evidence in hand the taker book
+    does not clear its costs. Every arm's backfill net interval spans zero, resting orders never beat taking (51,420 decided), and the
+    engine split changed 0 routes. Waves 169-170 closed the combo-fade, structure, news-lag, follow-the-move and price-band questions after
+    costs. <strong>Alive:</strong> selling long combos (price-setting, untested), late-entry timing (frozen; first look <strong>01-05</strong>), and fair
+    value on thin markets. <strong>Built but not running:</strong> 140 components (59 need only a switch), the cheapest progress available.
+    Box memory is not green. A null is a routing result, never a verdict on a sport. <strong>$0 real capital.</strong></p>
     <div class="meta">
       <span class="chip good"><i></i>77 / 171 cells logging</span>
       <span class="chip info"><i></i>Engines price NFL · NBA · NHL boards</span>
-      <span class="chip warn"><i></i>Engine prices decide: from Wave 167</span>
-      <span class="chip warn"><i></i>Demo fills 1.6% → 3.5%</span>
-      <span class="chip info"><i></i>H-POOLED-1 counting since 12-14</span>
+      <span class="chip warn"><i></i>No durable edge shown yet (PDTP 12-22)</span>
+      <span class="chip warn"><i></i>140 built, not running</span>
+      <span class="chip info"><i></i>Timing confirms: first look 01-05</span>
       <span class="chip mute"><i></i>$0 real capital · kelly 0.0</span>
     </div>
   </div>
@@ -434,20 +432,12 @@
     </div>
     <div class="card">
       <h3>The ones that bite</h3>
-      <div class="cap">No OPEN CRITICAL. The ten OPEN HIGH gaps as of 12-22 (live gap log).</div>
+      <div class="cap">No OPEN CRITICAL. The two OPEN HIGH gaps at the SW-11 handoff, 12-22 (live gap log).</div>
       <div class="tscroll"><table class="gg"><tbody>
-        <tr><td class="k">GG-2166</td><td><span class="chip serious"><i></i>HIGH</span></td><td>NBA producer builds 0 games on the box: its raw files aren't there (W169.3).</td></tr>
-        <tr><td class="k">GG-2014</td><td><span class="chip serious"><i></i>HIGH</span></td><td>Box memory: evening hours below the 250 MB floor (12-22: 167 MB at 01Z, 220 MB at 02Z).</td></tr>
-        <tr><td class="k">GG-2049</td><td><span class="chip serious"><i></i>HIGH</span></td><td>Box disk growth against the 80% install gate.</td></tr>
-        <tr><td class="k">GG-2046</td><td><span class="chip serious"><i></i>HIGH</span></td><td>NBA PAM / archive splits log only unknown: no rotation provider wired.</td></tr>
-        <tr><td class="k">GG-2073</td><td><span class="chip serious"><i></i>HIGH</span></td><td>Demo fill stall cause (production-priced orders on an emptied demo book; demo-book pricing ON 12-17).</td></tr>
-        <tr><td class="k">GG-1010</td><td><span class="chip serious"><i></i>HIGH</span></td><td>NHL confirmed starting goalie (Muse goalies now read by nhl_depth).</td></tr>
-        <tr><td class="k">GG-312</td><td><span class="chip serious"><i></i>HIGH</span></td><td>36 accepted ADRs with no approvals-register row.</td></tr>
-        <tr><td class="k">GG-333</td><td><span class="chip serious"><i></i>HIGH</span></td><td>EXP-035 candle numbers VOID.</td></tr>
-        <tr><td class="k">GG-004</td><td><span class="chip serious"><i></i>HIGH</span></td><td>EV benchmark wasn't the commercial question.</td></tr>
+        <tr><td class="k">GG-2049</td><td><span class="chip serious"><i></i>HIGH</span></td><td>Box disk growing (77% on 12-22): the install budget gate refuses new installs past 80%.</td></tr>
         <tr><td class="k">GG-2054</td><td><span class="chip serious"><i></i>HIGH</span></td><td>Mac checkout far behind main (guard now refuses >200).</td></tr>
       </tbody></table></div>
-      <div class="note" style="margin-top:12px">Wave 169.6 burns nine of them; 169.3 owns GG-2166. 169.7 sweeps the MEDIUM / LOW entries toward the operator's target of under 100 OPEN (192 on 12-22). GG-166 and GG-170 (the old statsapi path) are RESOLVED in the archive.</div>
+      <div class="note" style="margin-top:12px">OPEN went from 192 to 87 in Wave 169 (169.6 burned nine HIGH, 169.7 swept the rest). The rule since 12-21: a gap stays OPEN only while it is consequential now.</div>
     </div>
   </div>
 

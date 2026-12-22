@@ -28,19 +28,21 @@ Generated 2026-12-22 by `scripts/claude_md_now.py --write` from the code at that
   - NHL: 15 shadow · 9 not built
 - Not shadow, not unbuilt: mlb_player_prop_hits / T4M-ARITH - blocked; mlb_player_prop_hits / T4M-FLOW - blocked; mlb_player_prop_hits / T4M-PROJ - active; nba_player_points / T4 - dark.
 - Kelly (execution_bands.py): 0.0 on T1, T2, T3, T4-CORR, T4-EXIT, T4M-PROJ, T4NFL-ARITH, T4NFL-FLOW, T4NHL-ARITH, T4NHL-FLOW. Non-zero on a band with an ACTIVE cell: none. Provisional non-zero values on 12 bands with no ACTIVE cell; no real capital anywhere (Hard Rule 2).
-- Open governance gaps: 191 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
+- Open governance gaps: 87 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
-**Window-maintained (as of 2026-12-22 01:30Z, SW-11 Wave 167 issue; RED in the session scan after 7 days):**
-- **In season:** NFL, NBA, NHL. Game families log as SHADOW arms and place ADR-0072 demo arm orders (flat stakes, `kelly_fraction` 0;
-  demo-book pricing ON since 12-17: fills 5/308, then 13/370). NBA props place demo orders (EXP-NBAPROPS-002). **MLB is idle** until 2027.
-- **Last wave closed:** 166 (landed in #830 and #833, 12-22). Engines price the NFL / NBA / NHL boards (board_draws), but engine prices
-  decide nothing yet: `router.route_dual` is a logged record only, and board rows routed NO_BET until #833's horizon fix. **Wave 167**
-  (issued 12-22) puts engine prices into demo orders, props priced by shape into demo orders, Muse's NFL inactives into the engine, a
-  game-family route table and the NBA engine beyond rebounds. 166's box steps: the window runs them from 04:05Z. Frozen: H-POOLED-1 (from
-  12-14), H-EXEC-4, router-v2 / LEAF-MAP-FWD. Rules: `04_EXECUTION/WINDOW_RULES.md` (ten, 12-21).
-- **Muse:** credit-limited; Earl's message sets each week (Dec 23-28: 31 of 32 runs, `04_EXECUTION/MUSE_PLAN.json`). The live feed reaches
-  the bot through `muse_live_refresh.yml` (secret ARCHIVE_READ_TOKEN, since 12-21). The window checks it with `scripts/muse_check.py`.
+**Window-maintained (as of 2026-12-22 21:40Z, SW-11 handoff to SW-12; RED in the session scan after 7 days):**
+- **In season:** NFL, NBA, NHL. Game families log as SHADOW arms and place ADR-0072 demo arm orders (flat stakes, `kelly_fraction` 0).
+  NBA props place demo orders. **MLB is idle** until 2027 (t4-mlb paused since 12-09). Box memory is NOT green (12-22 evening lows
+  167 / 220 MB from live services alone); disk 77%.
+- **Last wave closed:** 170 (landed as #863, 12-22; SW-11's last). The PDTP answer (`12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md`)
+  is that no durable edge is demonstrated: every arm's backfill net interval spans 0, resting never beat taking, the engine split changed 0
+  routes. What is alive: T1 sell long combos (untested), T2 late-entry timing (frozen H-DESK-LATE-1 / MID-1, first look **01-05**), T3
+  thin-market fair value. `distance_to_optimum.py` R2: **140 built components off or not writing**. Frozen: H-POOLED-1, H-EXEC-4,
+  router-v2 / LEAF-MAP-FWD, the three H-DESK confirms. Rules: `04_EXECUTION/WINDOW_RULES.md` (ten); land waves with `scripts/land_wave.py`.
+  **Wave 171 is SW-12's**, from `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md`.
+- **Muse:** credit-limited; Earl's Monday message sets each week (Dec 23-28: 31 of 32 runs, `04_EXECUTION/MUSE_PLAN.json`; NBA lineup v2
+  re-emits Wed 12-23). The live feed reaches the bot through `muse_live_refresh.yml`; the window checks it with `scripts/muse_check.py`.
 
 ---
 

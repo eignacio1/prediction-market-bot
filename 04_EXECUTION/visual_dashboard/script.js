@@ -190,13 +190,19 @@ const WAVES = [
    d:"board_draws: one pricing core and contract for every sport; engines anchored to the market's main lines and each player's main rung. Prop shape measured per stat (NFL, NHL, NBA). <b>Demo-book pricing ON 12-17</b>: fills 1.6% then 3.5%. Execution backfill from archived books. Terminals stop waiting on CI (Hard Rule 17)."},
   {w:"166", k:"hit", t:"Built to run on the box.",
    d:"Props route table frozen (10 stats + 11 combo families); NFL same-game correlation correction; NBA rebounds holds on 84 games; NHL producer 9 of 9 on the box; the board's missing start time fixed (every board row had routed no bet)."},
-  {w:"167", k:"now", t:"Engine prices start to decide.",
-   d:"Engine-routed demo orders on game families; props priced by shape place orders; Muse's NFL inactives into the engine point-in-time; a per-sport game-family route table; the NBA engine beyond rebounds."},
+  {w:"167", k:"hit", t:"Engine prices start to decide.",
+   d:"Engine-routed demo orders on game families; props priced by shape place orders; Muse's NFL inactives into the engine point-in-time; a per-sport game-family route table; the NBA engine beyond rebounds. Rules cut to ten; research desk set up."},
+  {w:"168", k:"hit", t:"The board runner and the desk's first round.",
+   d:"run_board_engines.py (11:00Z plus part-slate runs); NBA scoring onto io_jsonl; the desk's explore pass on timing, combos and resting."},
+  {w:"169", k:"hit", t:"Every open question run to a number.",
+   d:"Combos are not rich (H-COMBO-FADE-1 parked); resting never beats taking (51,420 decided); the engine split changes 0 routes; NBA builds on the box 3 of 3. Timing confirms frozen (H-DESK-LATE-1, MID-1, LATE-MLB-1). OPEN gaps 192 → 87."},
+  {w:"170", k:"now", t:"The last mining pass and the PDTP answer.",
+   d:"Price bands, structure, news lag and follow-the-move: all routed after costs. PDTP: no durable edge demonstrated; aim at selling long combos, late timing and thin-market fair value. land_wave.py, the proof scoreboard and the running inventory (140 built, not running). SW-12 writes Wave 171."},
 ];
 
 const DESK = [
-  {a:"var(--warn)", t:"Installs that will need your yes by name", c:"After Wave 167 lands",
-   d:"engine_arm_orders_install (engine-routed demo orders, 167.1) · props_shape_orders_install (props priced by shape, 167.2). Both ship OFF; demo only, kelly 0. Still listed from before: nhl_inplay_install · data_offload_install (accepts MoneyPuck's terms) · archive_dense_install · mlb_board_install (by 2027-03-18)."},
+  {a:"var(--warn)", t:"Installs approved by name, not yet run", c:"SW-12 runs them when memory clears",
+   d:"board_engines_install (168.1) · engine_arm_orders_install (167.1) · props_shape_orders_install (167.2) · archive_dense_install (gated on disk under 80%). All demo only, kelly 0; box memory is not green. Still listed from before: nhl_inplay_install · data_offload_install (accepts MoneyPuck's terms) · archive_dense_install · mlb_board_install (by 2027-03-18)."},
   {a:"var(--warn)", t:"Anchored pre-registration (H-ANCHOR-CMP-1)", c:"Waiting on you",
    d:"The final draft is 12_EXPLORATORY/anchored_delta/PREREG_FINAL_H-ANCHOR-CMP-1.md: accept or change."},
   {a:"var(--warn)", t:"Muse usage, Wednesday", c:"Your screenshot",

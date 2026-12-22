@@ -1850,3 +1850,12 @@
 | 2026-12-22T20:28:54Z | W170.4 | MERGED: NO — branch session/20261222T184903Z-w170-4-desk-move awaiting merge (PR #862). DESK-MOVE: no follow rule survived; one fade cell beats ride, nets -5.6c. |
 | 2026-12-22T19:45:04Z | W170.3 | MERGED: NO — branch `session/20261222T184904Z-w170-3-info-arrival` awaiting merge — W170.3: availability at Muse's timing is a pre-game prior, not a timing edge; 10/10 net tests below zero (commit `f8fd3ad`) |
 | 2026-12-22T20:24:58Z | W170.7 | MERGED: NO — branch `session/20261222T194222Z-w170-7-running-r1` awaiting merge — W170.7 R1/R2 now readable from a box readback (order streams, board producers, install keys added); not yet run on the box (commit `4b622dd`) |
+| 2026-12-22T21:21:00Z | W170.5 | CLOSED — W170.5 PDTP: no durable edge demonstrated; aim at selling long combos (paper only), then late-entry timing, then thin-market fair value (commit `c7b978b`) |
+| 2026-12-22T21:21:01Z | W170.3 | CLOSED — W170.3: availability at Muse's timing is a pre-game prior, not a timing edge; 10/10 net tests below zero (commit `f8fd3ad`) |
+| 2026-12-22T21:21:02Z | W170.2 | CLOSED — W170.2: after fees Kalshi ladders gave 1 contradiction in 761 games, gone next snapshot; no arm (commit `d8670b0`) |
+| 2026-12-22T21:21:03Z | W170.2 | CLOSED — W170.2 add-on: the one ladder violation never traded on the tape; PROOF scoreboard lists 74 hypotheses (commit `5da4fdf`) |
+| 2026-12-22T21:21:04Z | W170.6 | CLOSED — W170.6: land_wave.py builds a wave's integration PR; Wave 169 replay matches #855 (87 open, same keys) (commit `ee3144f`) |
+| 2026-12-22T21:21:05Z | W170.2-ADDON | CLOSED — W170.2: modal outcome lines added to the three H-DESK pre-registrations before the first row; PR 857 awaits merge (commit `8f266c5`) |
+| 2026-12-22T21:21:06Z | W170.7 | CLOSED — W170.7 R1/R2 now readable from a box readback (order streams, board producers, install keys added); not yet run on the box (commit `4b622dd`) |
+| 2026-12-22T21:21:07Z | W170.4 | CLOSED — W170.4: no follow-the-move rule survived; one fade cell beats ride but loses 5.6c after costs (EXPLORATORY). (commit `721f9e7`) |
+| 2026-12-22T21:21:07Z | W170.1 | CLOSED — W170.1 market calibration: one thin net survivor (NFL team total 90-100c, 2h); CONFIRM prereg drafted, not frozen (commit `57247de`) |

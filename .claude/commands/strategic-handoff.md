@@ -16,9 +16,10 @@ A window hands off only after its last wave is **verified**, never when the wave
    and updates the pattern tally.
 
 0a. **Read `04_EXECUTION/WINDOW_RULES.md`** — what the window obeys (one list merged from the error log and the protocol files). In
-   particular rule 26: the next wave is drafted only when the operator asks, after the current wave has finished, and an independent
-   read-only auditor (strategy and tactics) runs before it is sent; doctrine updates get the same audit. Rule 8: wave size is his ask;
-   at most one PLUMBING block per wave unless a live arm is down (W81).
+   It has ten rules and an "Enforced by a check" table (rewritten 2026-12-21; old text in `00_ADMIN/RULES_ARCHIVE_2026-12-21/`).
+   The next wave is drafted only when the operator asks, after the current wave has landed. The wave auditor was retired 2026-12-16
+   (DOCTRINE §7): tactics are made perfect by the window and by `scripts/wave_preflight_check.py`. Wave size is his ask; at most one
+   PLUMBING block per wave unless it is marked "(OPERATOR-REQUESTED)".
 
 0b. **Read `04_EXECUTION/ROLLING_BACKLOG.json`** (operator 2026-10-30: the rolling backlog, every piece of work in scope in one
    ordered list, shown on the Visual Dashboard). The window owns it: at every wave close it moves tickets (NOW / NEXT / LATER /
@@ -58,11 +59,15 @@ A window hands off only after its last wave is **verified**, never when the wave
    after the expansion directive). Fix each in place; note it in the DECISION_LOG entry.
 5b. **Tension-register review** (ADR-0075): read `02_ARCHITECTURE_DESIGN/TENSIONS/{nfl,nba}.toml` (rules in `TENSIONS/README.md`). Add tensions this wave exposed, mark relieved ones with evidence, flag any relief deferred across two waves. A tension that needs an ADR-0075 definition changed goes to the operator.
 6. **DECISION_LOG** entry for the handoff; docs-only commit; push to main.
-6b. **Audit the window and the handoff (operator 2026-12-07: "translate the conceptual premise of the wave auditor to do a
-   comprehensive audit of your strategic window, set up the handoff for the next window (audit that)").** Run an independent
-   read-only auditor over the whole window (strategy, tactics, operator service, open risks, grades) and save it as
-   `04_EXECUTION/SW<n>_WINDOW_AUDIT.md`; then a second auditor over the carry-forward and paste-in; apply its must-fixes. The
-   carry-forward carries a dedicated **Muse block** (§10) for the incoming window. Give Earl a plain-English review in the chat.
+6b. **Review the window and check the handoff.** The independent auditor was retired 2026-12-16 (DOCTRINE §7; SW-11's handoff,
+   12-22, is the first without one; run one only if Earl asks). Instead: §7 of the carry-forward is the window's frank review, cross-
+   referenced to its WINDOW_ERROR_LOG rows. Every §4 figure is re-derived by command at write time, and every path the paste-in names
+   is checked to exist on main. The carry-forward carries a dedicated **Muse block** (§10) for the incoming window. Give Earl a
+   plain-English review in the chat.
+6c. **Land the last wave with `scripts/land_wave.py`** (one integration PR; GitHub calls through REST: GraphQL is blocked from Claude
+   Code sessions). Merge on green CI, not on a clean local prepush. Close the wave PRs "Landed via #N". Run
+   `scripts/generate_session_artifacts.py` on each landed handoff. Cancel or hand over by name any scheduled task this window owns,
+   because tasks fire into the session that made them.
 7. **Deliver, in the chat, without being asked:** `SendUserFile` with the carry-forward, the paste-in and
    `ACTIVE_QUEUE.md` (three file cards), then the paste-in text inside a code fence in the reply so he can copy it
    directly. One-paragraph sitrep. No commands for him to run.
@@ -78,7 +83,7 @@ Every Monday before the operator's Muse reset (~20:50 PT) the window sweeps the 
 
 
 ## Doctrine freshness (operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening") - added 2026-11-11, SW-9
-**Last reviewed:** 2026-12-04 (SW-10 doctrine review: step 0a reads WINDOW_RULES — cadence, independent audit, drift cap). Previously 2026-11-24 (SW-9)
+**Last reviewed:** 2026-12-22 (SW-11 handoff: ten-rule WINDOW_RULES, auditor retired, land_wave). Previously 2026-12-04 (SW-10)
 1. The incoming window reads `02_ARCHITECTURE_DESIGN/DOCTRINE.md` right after CLAUDE.md and before writing anything; the outgoing window
    names in its handoff the doctrine changes it made and the DOCTRINE.md date.
 2. At every wave close: re-read DOCTRINE.md against what the operator said this wave; anything he stated as doctrine is written into it

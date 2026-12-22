@@ -672,11 +672,17 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fixed:** the operator's rule (DOCTRINE §7, DECISION_LOG 12-22), applied by W169.7.
 - **Rule:** none new. WINDOW_RULES 1 (truth from a fresh read) applies to the gap count too: a number nobody can act on is not a measure.
 
+## W121 - 2026-12-22 21:30Z (SW-11) - the distance-to-optimum table was not recomputed after the W151 close, and the queue banner said "Wave 153" until the handoff
+**What:** the RUNNING SITREP's table stayed at its 12-08 values through Waves 152-170 (19 closes). The banner line under the queue title read "Wave 153 out 12-08" until the handoff rewrote it. Earl read the distance only through ad hoc sitreps. The handoff found both while writing §0, where they rolled up with W117 and W118 into one pattern: the close checklist was done from memory and only partly.
+**Rule:** the wave-close checklist (carry-forward §2, "At every wave close") is run as a list at every close. The distance table and the banner are rewritten from that day's box reads, or the sitrep says plainly that it is stale and why.
+
 ## SW-11 OWN-IT LIST (close before this window ends; tick here, not from memory)
-- [~] Main green again: the Muse test fix landed in #833 (84df0c42, 12-22 00:35Z); main's own CI run is still to be read.
+- [x] (12-22: #863 merged on green) Main green again: the Muse test fix landed in #833 (84df0c42, 12-22 00:35Z); main's own CI run is still to be read.
 - [x] W166 landed: #830 merged; #833 merged on green 12-22 00:35Z (I merged main in first); #828 #829 #831 #832 closed "Landed via #833".
-- [ ] 166 box steps verified with numbers: prop rows by shape, NHL rows / acceptance, backfill net, pot-of-gold RFQ answers + dry run, NBA props scorer.
-- [~] In W167.3. NBA lineups intake: accept "confirmed" / "projected" (Muse sends game_id from Dec 23); the refused 12-17 / 12-19 / 12-21 files re-checked.
-- [ ] Muse Wednesday usage reading, then the rest of the week's heavy runs set.
-- [~] Rules cleanup: Earl said yes 12-21 15:58 PT; #834 (10 rules, checks, archive verbatim) merges on green.
+- [~] (12-22 04Z box reads: NHL 330 rows engine-priced, backfill net per arm, RFQ 92.7% (a stub), NHL acceptance 143/331; pot_of_gold_dry timed out, props_collect_nba refused by the blackout: those two go to SW-12) 166 box steps verified with numbers: prop rows by shape, NHL rows / acceptance, backfill net, pot-of-gold RFQ answers + dry run, NBA props scorer.
+- [x] (167 landed as #842; the v2 re-emits arrive Wed 12-23, SW-12 counts them) In W167.3. NBA lineups intake: accept "confirmed" / "projected" (Muse sends game_id from Dec 23); the refused 12-17 / 12-19 / 12-21 files re-checked.
+- [ ] (handed to SW-12, carry-forward §10) Muse Wednesday usage reading, then the rest of the week's heavy runs set.
+- [x] (#834 merged) Rules cleanup: Earl said yes 12-21 15:58 PT; #834 (10 rules, checks, archive verbatim) merges on green.
 - [x] Wave 167 set 12-22 00:45Z: NFL inactives reader in 167.3; practice only if its fields are stated. The roles reader goes in 168, once Muse's Wed/Thu roles files exist (no contract guessed before the data).
+- [x] Handoff 12-22 (SW-11 → SW-12): Wave 170 landed as #863 (merged on green before the 12-23T00:00Z PREREG deadline; land_wave.py fixed on its first real run). Carry-forward, paste-in, register, queue close, W121 written.
+- [ ] Not closed by SW-11, handed to SW-12 by name (carry-forward §4 / §9): the 169 + 170 TO RUN box keys (SW-11's 04:10Z task covers the 169 list and board_engines_install); `running_inventory.py --check` red on main; the Muse Wednesday usage reading; the distance table recomputed from the box.

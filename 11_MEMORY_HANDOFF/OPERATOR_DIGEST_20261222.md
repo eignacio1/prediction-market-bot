@@ -65,3 +65,10 @@ We wrote down what we expect from the three "wait to bet" tests before their fir
 - W170.5 (auto): W170.5 PDTP: no durable edge demonstrated; aim at selling long combos (paper only), then late-entry timing, then thin-market fair value
 - W170.7 (auto): W170.7 R1/R2 now readable from a box readback (order streams, board producers, install keys added); not yet run on the box
 - W170.7: not mine, still unlanded: PRs #800 (5 days) and #824 (3 days), plus today's wave. Older closed branches not checked. Nothing merged.
+- W170.5 (auto): W170.5 PDTP: no durable edge demonstrated; aim at selling long combos (paper only), then late-entry timing, then thin-market fair value
+- W170.3 (auto): W170.3: availability at Muse's timing is a pre-game prior, not a timing edge; 10/10 net tests below zero
+- W170.2 (auto): W170.2: after fees Kalshi ladders gave 1 contradiction in 761 games, gone next snapshot; no arm
+- W170.2 (auto): W170.2 add-on: the one ladder violation never traded on the tape; PROOF scoreboard lists 74 hypotheses
+- W170.6 (auto): W170.6: land_wave.py builds a wave's integration PR; Wave 169 replay matches #855 (87 open, same keys)
+- W170.7 (auto): W170.7 R1/R2 now readable from a box readback (order streams, board producers, install keys added); not yet run on the box
+- W170.4 (auto): W170.4: no follow-the-move rule survived; one fade cell beats ride but loses 5.6c after costs (EXPLORATORY).

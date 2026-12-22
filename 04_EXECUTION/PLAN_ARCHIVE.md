@@ -9,6 +9,15 @@
 
 
 
+
+<!-- archived from PLAN.md, 5 entries -->
+**Last reviewed:** 2026-12-22T20:19:00Z (W170.2-ADDON — W170.2: modal outcome lines added to the three H-DESK pre-registrations before the first row; PR 857 awaits merge) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T2019Z_W170_2_MODAL.md` for full session detail.
+**Last reviewed:** 2026-12-22T19:14:39Z (W170.3 — W170.3: availability at Muse's timing is a pre-game prior, not a timing edge; 10/10 net tests below zero) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T1914Z_W170_3.md` for full session detail.
+**Last reviewed:** 2026-12-22T20:25:00Z (W170.4 — W170.4: no follow-the-move rule survived; one fade cell beats ride but loses 5.6c after costs (EXPLORATORY).) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T2025Z_W170_4.md` for full session detail.
+**Last reviewed:** 2026-12-22T19:00:00Z (W170.5 — W170.5 PDTP: no durable edge demonstrated; aim at selling long combos (paper only), then late-entry timing, then thin-market fair value) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T1900Z_W170_5.md` for full session detail.
+**Last reviewed:** 2026-12-22T20:20:00Z (W170.7 — W170.7 R1/R2 now readable from a box readback (order streams, board producers, install keys added); not yet run on the box) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T2020Z_W170_7.md` for full session detail.
+**Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
+
 <!-- archived from PLAN.md, 4 entries -->
 **Last reviewed:** 2026-12-22T05:37:38Z (W169.6 — W169.6: nine OPEN HIGH gaps worked: seven closed with per-gap evidence, two stay open (GG-2049, GG-2054); OPEN 192 to 185) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T0537Z_W169_6.md` for full session detail.
 **Last reviewed:** 2026-12-22T05:55:00Z (W169.2 — W169.2: 3 DESK timing tests pre-registered (PR #849, awaiting window merge); backfill add-on found no survivor) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T0530Z_W169_2.md` for full session detail.
