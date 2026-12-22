@@ -1,0 +1,3199 @@
+{
+ "meta": {
+  "rho": 0.08,
+  "rho_rows": 5409,
+  "nights": {
+   "NBA": 21,
+   "NFL": 11,
+   "NHL": 22
+  }
+ },
+ "unfilled": {
+  "KXMLBF3|ladder|liquid": 95,
+  "KXMLBF3|ladder|thin": 6,
+  "KXMLBF5|ladder|liquid": 114,
+  "KXMLBF5|ladder|thin": 3,
+  "KXMLBF5SPREAD|ladder|liquid": 141,
+  "KXMLBF5SPREAD|ladder|thin": 5,
+  "KXMLBF5TOTAL|ladder|liquid": 8,
+  "KXMLBF7|ladder|liquid": 85,
+  "KXMLBF7|ladder|thin": 9,
+  "KXMLBGAME|ladder|liquid": 89,
+  "KXMLBHIT|ladder|liquid": 884,
+  "KXMLBHIT|ladder|thin": 58,
+  "KXMLBSPREAD|ladder|liquid": 160,
+  "KXMLBTEAMTOTAL|ladder|thin": 6,
+  "KXMLBTEAMTOTAL|ladder|liquid": 18,
+  "KXMLBTOTAL|ladder|liquid": 2,
+  "KXMLBTOTAL|ladder|thin": 1,
+  "KXNBA2D|ladder|liquid": 4617,
+  "KXNBA2D|ladder|thin": 1365,
+  "KXNBA3D|ladder|liquid": 1748,
+  "KXNBA3D|ladder|thin": 41,
+  "KXNBA3PT|ladder|liquid": 5059,
+  "KXNBA3PT|ladder|thin": 2280,
+  "KXNBAAST|ladder|liquid": 10262,
+  "KXNBAAST|ladder|thin": 1930,
+  "KXNBAGAME|ladder|liquid": 2491,
+  "KXNBAPRA|ladder|liquid": 12185,
+  "KXNBAPRA|ladder|thin": 3210,
+  "KXNBAPTS|ladder|liquid": 11350,
+  "KXNBAPTS|ladder|thin": 1809,
+  "KXNBAREB|ladder|thin": 2604,
+  "KXNBAREB|ladder|liquid": 8172,
+  "KXNBASPREAD|ladder|thin": 2373,
+  "KXNBASPREAD|ladder|liquid": 192,
+  "KXNBASTL|ladder|thin": 3461,
+  "KXNBASTL|ladder|liquid": 7437,
+  "KXNBATEAMTOTAL|ladder|thin": 5027,
+  "KXNBATEAMTOTAL|ladder|liquid": 281,
+  "KXNBATOTAL|ladder|thin": 2548,
+  "KXNBATOTAL|ladder|liquid": 101,
+  "KXNFLGAME|ladder|liquid": 454,
+  "KXNFLPASSATT|ladder|liquid": 782,
+  "KXNFLPASSATT|ladder|thin": 114,
+  "KXNFLPASSCOMP|ladder|liquid": 717,
+  "KXNFLPASSCOMP|ladder|thin": 198,
+  "KXNFLPASSTDS|ladder|liquid": 407,
+  "KXNFLPASSTDS|ladder|thin": 32,
+  "KXNFLPASSYDS|ladder|thin": 109,
+  "KXNFLPASSYDS|ladder|liquid": 118,
+  "KXNFLREC|ladder|liquid": 1925,
+  "KXNFLREC|ladder|thin": 1250,
+  "KXNFLRECYDS|ladder|liquid": 685,
+  "KXNFLRECYDS|ladder|thin": 1380,
+  "KXNFLRRYDS|ladder|liquid": 999,
+  "KXNFLRRYDS|ladder|thin": 270,
+  "KXNFLRSHATT|ladder|liquid": 1431,
+  "KXNFLRSHATT|ladder|thin": 224,
+  "KXNFLRSHYDS|ladder|liquid": 448,
+  "KXNFLRSHYDS|ladder|thin": 469,
+  "KXNFLSPREAD|ladder|liquid": 2,
+  "KXNFLTD|ladder|liquid": 7938,
+  "KXNFLTD|ladder|thin": 12,
+  "KXNFLTEAMTOTAL|ladder|liquid": 64,
+  "KXNFLTEAMTOTAL|ladder|thin": 55,
+  "KXNHLAST|ladder|liquid": 16853,
+  "KXNHLAST|ladder|thin": 1620,
+  "KXNHLGAME|ladder|liquid": 2643,
+  "KXNHLGOAL|ladder|liquid": 35794,
+  "KXNHLGOAL|ladder|thin": 445,
+  "KXNHLSPREAD|ladder|liquid": 4020,
+  "KXNHLSPREAD|ladder|thin": 79,
+  "KXNHLTEAMTOTAL|ladder|thin": 1953,
+  "KXNHLTEAMTOTAL|ladder|liquid": 607,
+  "KXNHLTOTAL|ladder|thin": 108,
+  "KXNHLTOTAL|ladder|liquid": 197,
+  "KXMLBTEAMTOTAL|tt_cross|thin": 4,
+  "KXNBATEAMTOTAL|tt_cross|thin": 3162,
+  "KXNBATEAMTOTAL|tt_cross|liquid": 6952,
+  "KXNFLTEAMTOTAL|tt_cross|liquid": 883,
+  "KXNFLTEAMTOTAL|tt_cross|thin": 3,
+  "KXNHLTEAMTOTAL|tt_cross|thin": 1343,
+  "KXNHLTEAMTOTAL|tt_cross|liquid": 1784,
+  "KXNBAPRA|pra_parts|thin": 2746,
+  "KXNBAPRA|pra_parts|liquid": 2875
+ },
+ "thin_total": {
+  "KXMLBF3": 6,
+  "KXMLBF5": 3,
+  "KXMLBF5SPREAD": 5,
+  "KXMLBF5TOTAL": 1,
+  "KXMLBF7": 9,
+  "KXMLBHIT": 59,
+  "KXMLBTEAMTOTAL": 8,
+  "KXMLBTOTAL": 1,
+  "KXNBA2D": 1365,
+  "KXNBA3D": 41,
+  "KXNBA3PT": 2636,
+  "KXNBAAST": 2121,
+  "KXNBAPRA": 3264,
+  "KXNBAPTS": 1904,
+  "KXNBAREB": 2909,
+  "KXNBASPREAD": 2894,
+  "KXNBASTL": 3478,
+  "KXNBATEAMTOTAL": 6982,
+  "KXNBATOTAL": 3420,
+  "KXNFLPASSATT": 114,
+  "KXNFLPASSCOMP": 198,
+  "KXNFLPASSTDS": 37,
+  "KXNFLPASSYDS": 168,
+  "KXNFLREC": 1509,
+  "KXNFLRECYDS": 2074,
+  "KXNFLRRYDS": 272,
+  "KXNFLRSHATT": 225,
+  "KXNFLRSHYDS": 784,
+  "KXNFLSPREAD": 3,
+  "KXNFLTD": 14,
+  "KXNFLTEAMTOTAL": 247,
+  "KXNFLTOTAL": 21,
+  "KXNHLAST": 1620,
+  "KXNHLGOAL": 458,
+  "KXNHLSPREAD": 79,
+  "KXNHLTEAMTOTAL": 1971,
+  "KXNHLTOTAL": 159
+ },
+ "views": {
+  "all": {
+   "tested": 17,
+   "cells": {
+    "KXMLBF5TOTAL|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXMLBHIT|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXMLBTEAMTOTAL|ladder": {
+     "blend": {
+      "train_n": 2,
+      "train_games": 2,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 2,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXMLBTEAMTOTAL|tt_cross": {
+     "blend": {
+      "train_n": 4,
+      "train_games": 4,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 4,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXNBA3PT|ladder": {
+     "blend": {
+      "train_n": 274,
+      "train_games": 83,
+      "judge_n": 82,
+      "judge_games": 46,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 35,
+      "games": 28,
+      "per_night": 1.7,
+      "yes_share": 0.49,
+      "net": [
+       0.018954314285714296,
+       -0.09272543138392857,
+       0.12541414667682918
+      ],
+      "net_mid": [
+       0.05842857142857143,
+       -0.054839198435972625,
+       0.1663487145682267
+      ]
+     },
+     "filled": 356,
+     "how": {
+      "interp": 52,
+      "extrap": 30
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAAST|ladder": {
+     "blend": {
+      "train_n": 131,
+      "train_games": 73,
+      "judge_n": 60,
+      "judge_games": 41,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 25,
+      "games": 22,
+      "per_night": 1.2,
+      "yes_share": 0.72,
+      "net": [
+       0.07647616000000003,
+       -0.04341415900000001,
+       0.19988184928774927
+      ],
+      "net_mid": [
+       0.11260000000000002,
+       -0.007784722222222215,
+       0.23596153846153842
+      ]
+     },
+     "filled": 191,
+     "how": {
+      "extrap": 35,
+      "interp": 25
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAPRA|ladder": {
+     "blend": {
+      "train_n": 33,
+      "train_games": 26,
+      "judge_n": 21,
+      "judge_games": 18,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 1,
+      "games": 1,
+      "per_night": 0.0,
+      "yes_share": 0.0,
+      "net": [
+       -0.2112,
+       -0.2112,
+       -0.2112
+      ],
+      "net_mid": [
+       -0.17500000000000004,
+       -0.17500000000000004,
+       -0.17500000000000004
+      ]
+     },
+     "filled": 54,
+     "how": {
+      "extrap": 14,
+      "interp": 7
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAPRA|pra_parts": {
+     "blend": {
+      "train_n": 410,
+      "train_games": 108,
+      "judge_n": 108,
+      "judge_games": 44,
+      "w": 0.21,
+      "gain": 0.0030438990706221605,
+      "lo": -0.00018186318224564608,
+      "hi": 0.006117729280045432,
+      "p": 0.06269373062693731
+     },
+     "money": {
+      "trades": 14,
+      "games": 11,
+      "per_night": 0.7,
+      "yes_share": 0.0,
+      "net": [
+       0.09558142857142858,
+       -0.10504468076923078,
+       0.2961384843749999
+      ],
+      "net_mid": [
+       0.1367857142857143,
+       -0.06501923076923076,
+       0.33868645833333305
+      ]
+     },
+     "filled": 518,
+     "how": {
+      "parts": 108
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAPTS|ladder": {
+     "blend": {
+      "train_n": 66,
+      "train_games": 45,
+      "judge_n": 29,
+      "judge_games": 23,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 7,
+      "games": 7,
+      "per_night": 0.3,
+      "yes_share": 0.57,
+      "net": [
+       -0.19722028571428574,
+       -0.2746395714285714,
+       -0.10309414285714287
+      ],
+      "net_mid": [
+       -0.15928571428571428,
+       -0.23499999999999996,
+       -0.06714285714285714
+      ]
+     },
+     "filled": 95,
+     "how": {
+      "extrap": 18,
+      "interp": 11
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAREB|ladder": {
+     "blend": {
+      "train_n": 224,
+      "train_games": 91,
+      "judge_n": 81,
+      "judge_games": 43,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 21,
+      "games": 16,
+      "per_night": 1.0,
+      "yes_share": 0.38,
+      "net": [
+       -0.06474638095238096,
+       -0.16056966111111112,
+       0.028449050649350615
+      ],
+      "net_mid": [
+       -0.024047619047619033,
+       -0.11789705882352938,
+       0.06797248641304345
+      ]
+     },
+     "filled": 305,
+     "how": {
+      "extrap": 62,
+      "interp": 19
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBASPREAD|ladder": {
+     "blend": {
+      "train_n": 318,
+      "train_games": 46,
+      "judge_n": 203,
+      "judge_games": 25,
+      "w": 0.9,
+      "gain": 0.01821005634779397,
+      "lo": 0.0015017725157009667,
+      "hi": 0.03173478143088565,
+      "p": 0.0372962703729627
+     },
+     "money": {
+      "trades": 37,
+      "games": 11,
+      "per_night": 1.8,
+      "yes_share": 0.0,
+      "net": [
+       0.00958245945945947,
+       -0.08800595833333331,
+       0.06173189836956521
+      ],
+      "net_mid": [
+       0.06067567567567568,
+       -0.03824324324324323,
+       0.11528613445378151
+      ]
+     },
+     "filled": 521,
+     "how": {
+      "extrap": 182,
+      "interp": 21
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBASTL|ladder": {
+     "blend": {
+      "train_n": 9,
+      "train_games": 7,
+      "judge_n": 8,
+      "judge_games": 7
+     },
+     "money": {
+      "trades": 4,
+      "games": 4,
+      "per_night": 0.2,
+      "yes_share": 1.0,
+      "net": [
+       -0.28889850000000006,
+       -0.314616,
+       -0.2682825
+      ],
+      "net_mid": [
+       -0.25,
+       -0.27499999999999997,
+       -0.22999999999999998
+      ]
+     },
+     "filled": 17,
+     "how": {
+      "interp": 8
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBATEAMTOTAL|ladder": {
+     "blend": {
+      "train_n": 1703,
+      "train_games": 146,
+      "judge_n": 252,
+      "judge_games": 54,
+      "w": 0.1,
+      "gain": 0.0002020351499764523,
+      "lo": -7.908158511361606e-05,
+      "hi": 0.0004671951187537505,
+      "p": 0.11778822117788221
+     },
+     "money": {
+      "trades": 1,
+      "games": 1,
+      "per_night": 0.0,
+      "yes_share": 0.0,
+      "net": [
+       0.04667500000000004,
+       0.04667500000000004,
+       0.04667500000000004
+      ],
+      "net_mid": [
+       0.07499999999999996,
+       0.07499999999999996,
+       0.07499999999999996
+      ]
+     },
+     "filled": 1955,
+     "how": {
+      "extrap": 188,
+      "interp": 64
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBATEAMTOTAL|tt_cross": {
+     "blend": {
+      "train_n": 3073,
+      "train_games": 151,
+      "judge_n": 747,
+      "judge_games": 54,
+      "w": 0.93,
+      "gain": 0.003047736635058728,
+      "lo": -0.00112672272806278,
+      "hi": 0.007554612033303649,
+      "p": 0.130986901309869
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 3820,
+     "how": {
+      "cross": 747
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBATOTAL|ladder": {
+     "blend": {
+      "train_n": 384,
+      "train_games": 43,
+      "judge_n": 488,
+      "judge_games": 52,
+      "w": 0.9,
+      "gain": 0.003999229101338099,
+      "lo": -0.0003548460456866978,
+      "hi": 0.008377099839640714,
+      "p": 0.0665933406659334
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 872,
+     "how": {
+      "extrap": 388,
+      "interp": 100
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLPASSTDS|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 4,
+      "judge_games": 4
+     },
+     "money": {
+      "trades": 1,
+      "games": 1,
+      "per_night": 0.1,
+      "yes_share": 0.0,
+      "net": [
+       0.00930700000000001,
+       0.00930700000000001,
+       0.00930700000000001
+      ],
+      "net_mid": [
+       0.050000000000000044,
+       0.050000000000000044,
+       0.050000000000000044
+      ]
+     },
+     "filled": 5,
+     "how": {
+      "extrap": 3,
+      "interp": 1
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLPASSYDS|ladder": {
+     "blend": {
+      "train_n": 25,
+      "train_games": 15,
+      "judge_n": 34,
+      "judge_games": 19,
+      "w": 1.0,
+      "gain": -0.005730985267072761,
+      "lo": -0.01367237389657277,
+      "hi": 0.004622264236809716,
+      "p": 0.8362163783621638
+     },
+     "money": {
+      "trades": 1,
+      "games": 1,
+      "per_night": 0.1,
+      "yes_share": 1.0,
+      "net": [
+       -0.263125,
+       -0.263125,
+       -0.263125
+      ],
+      "net_mid": [
+       -0.225,
+       -0.225,
+       -0.225
+      ]
+     },
+     "filled": 59,
+     "how": {
+      "extrap": 25,
+      "interp": 9
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLREC|ladder": {
+     "blend": {
+      "train_n": 77,
+      "train_games": 36,
+      "judge_n": 182,
+      "judge_games": 37,
+      "w": 0.72,
+      "gain": -0.00736183155975027,
+      "lo": -0.01896250439125927,
+      "hi": 0.003802802515168762,
+      "p": 0.8473152684731526
+     },
+     "money": {
+      "trades": 41,
+      "games": 27,
+      "per_night": 3.7,
+      "yes_share": 0.05,
+      "net": [
+       -0.050398024390243906,
+       -0.09561801375000001,
+       -0.015409040904761905
+      ],
+      "net_mid": [
+       -0.022195121951219487,
+       -0.06744781622234824,
+       0.012500000000000027
+      ]
+     },
+     "filled": 259,
+     "how": {
+      "extrap": 146,
+      "interp": 36
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRECYDS|ladder": {
+     "blend": {
+      "train_n": 255,
+      "train_games": 39,
+      "judge_n": 439,
+      "judge_games": 42,
+      "w": 1.0,
+      "gain": -0.018653753638201737,
+      "lo": -0.03807690261247083,
+      "hi": -0.0005112438294702311,
+      "p": 0.9554044595540446
+     },
+     "money": {
+      "trades": 112,
+      "games": 32,
+      "per_night": 10.2,
+      "yes_share": 0.05,
+      "net": [
+       0.0014960000000000093,
+       -0.049368974415769144,
+       0.045251907621951214
+      ],
+      "net_mid": [
+       0.03468750000000002,
+       -0.016068591617933697,
+       0.07829088785046728
+      ]
+     },
+     "filled": 694,
+     "how": {
+      "extrap": 373,
+      "interp": 66
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRRYDS|ladder": {
+     "blend": {
+      "train_n": 2,
+      "train_games": 2,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 2,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRSHATT|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRSHYDS|ladder": {
+     "blend": {
+      "train_n": 124,
+      "train_games": 31,
+      "judge_n": 191,
+      "judge_games": 36,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 67,
+      "games": 21,
+      "per_night": 6.1,
+      "yes_share": 0.09,
+      "net": [
+       -0.03686577611940297,
+       -0.13791763392857137,
+       0.03883939687876353
+      ],
+      "net_mid": [
+       -0.004850746268656704,
+       -0.10650047169811319,
+       0.07134630647130646
+      ]
+     },
+     "filled": 315,
+     "how": {
+      "extrap": 167,
+      "interp": 24
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLSPREAD|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 2,
+      "judge_games": 2
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 3,
+     "how": {
+      "extrap": 1,
+      "interp": 1
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLTD|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 1,
+      "judge_games": 1
+     },
+     "money": {
+      "trades": 1,
+      "games": 1,
+      "per_night": 0.1,
+      "yes_share": 1.0,
+      "net": [
+       -0.095733,
+       -0.095733,
+       -0.095733
+      ],
+      "net_mid": [
+       -0.065,
+       -0.065,
+       -0.065
+      ]
+     },
+     "filled": 2,
+     "how": {
+      "interp": 1
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLTEAMTOTAL|ladder": {
+     "blend": {
+      "train_n": 120,
+      "train_games": 32,
+      "judge_n": 72,
+      "judge_games": 24,
+      "w": 1.0,
+      "gain": 0.012304484114994275,
+      "lo": 0.00045549640958600634,
+      "hi": 0.02824942777370704,
+      "p": 0.041995800419958006
+     },
+     "money": {
+      "trades": 2,
+      "games": 2,
+      "per_night": 0.2,
+      "yes_share": 0.0,
+      "net": [
+       0.00930700000000001,
+       0.00930700000000001,
+       0.00930700000000001
+      ],
+      "net_mid": [
+       0.03500000000000003,
+       0.03500000000000003,
+       0.03500000000000003
+      ]
+     },
+     "filled": 192,
+     "how": {
+      "extrap": 53,
+      "interp": 19
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLTEAMTOTAL|tt_cross": {
+     "blend": {
+      "train_n": 156,
+      "train_games": 33,
+      "judge_n": 88,
+      "judge_games": 21,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 3,
+      "games": 3,
+      "per_night": 0.3,
+      "yes_share": 0.67,
+      "net": [
+       0.09082633333333334,
+       0.043591333333333336,
+       0.13806133333333334
+      ],
+      "net_mid": [
+       0.125,
+       0.0766666666666667,
+       0.1733333333333333
+      ]
+     },
+     "filled": 244,
+     "how": {
+      "cross": 88
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLTOTAL|ladder": {
+     "blend": {
+      "train_n": 8,
+      "train_games": 7,
+      "judge_n": 13,
+      "judge_games": 8
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 21,
+     "how": {
+      "extrap": 10,
+      "interp": 3
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNHLGOAL|ladder": {
+     "blend": {
+      "train_n": 8,
+      "train_games": 5,
+      "judge_n": 5,
+      "judge_games": 5
+     },
+     "money": {
+      "trades": 5,
+      "games": 5,
+      "per_night": 0.2,
+      "yes_share": 1.0,
+      "net": [
+       -0.07878940000000001,
+       -0.08726260000000001,
+       -0.07031340000000001
+      ],
+      "net_mid": [
+       -0.049,
+       -0.056999999999999995,
+       -0.041
+      ]
+     },
+     "filled": 13,
+     "how": {
+      "interp": 5
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNHLTEAMTOTAL|ladder": {
+     "blend": {
+      "train_n": 13,
+      "train_games": 10,
+      "judge_n": 5,
+      "judge_games": 4
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 18,
+     "how": {
+      "interp": 5
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNHLTEAMTOTAL|tt_cross": {
+     "blend": {
+      "train_n": 330,
+      "train_games": 85,
+      "judge_n": 298,
+      "judge_games": 38,
+      "w": 1.0,
+      "gain": 0.002308052991046652,
+      "lo": -0.0011891495239585777,
+      "hi": 0.005771040709152006,
+      "p": 0.13998600139986
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 628,
+     "how": {
+      "cross": 298
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNHLTOTAL|ladder": {
+     "blend": {
+      "train_n": 36,
+      "train_games": 23,
+      "judge_n": 15,
+      "judge_games": 13
+     },
+     "money": {
+      "trades": 2,
+      "games": 2,
+      "per_night": 0.1,
+      "yes_share": 0.5,
+      "net": [
+       0.009571499999999983,
+       -0.07455700000000001,
+       0.09369999999999998
+      ],
+      "net_mid": [
+       0.04249999999999998,
+       -0.040000000000000036,
+       0.125
+      ]
+     },
+     "filled": 51,
+     "how": {
+      "interp": 8,
+      "extrap": 7
+     },
+     "bh": false,
+     "survives": false
+    }
+   },
+   "control": {
+    "KXMLBF5TOTAL|ladder": {
+     "train_n": 242,
+     "train_games": 23,
+     "judge_n": 0,
+     "judge_games": 0
+    },
+    "KXMLBHIT|ladder": {
+     "train_n": 283,
+     "train_games": 22,
+     "judge_n": 0,
+     "judge_games": 0
+    },
+    "KXMLBSPREAD|ladder": {
+     "train_n": 78,
+     "train_games": 23,
+     "judge_n": 0,
+     "judge_games": 0
+    },
+    "KXMLBTEAMTOTAL|ladder": {
+     "train_n": 425,
+     "train_games": 22,
+     "judge_n": 0,
+     "judge_games": 0
+    },
+    "KXMLBTEAMTOTAL|tt_cross": {
+     "train_n": 443,
+     "train_games": 23,
+     "judge_n": 0,
+     "judge_games": 0
+    },
+    "KXMLBTOTAL|ladder": {
+     "train_n": 399,
+     "train_games": 23,
+     "judge_n": 0,
+     "judge_games": 0
+    },
+    "KXNBA3PT|ladder": {
+     "train_n": 11210,
+     "train_games": 140,
+     "judge_n": 16693,
+     "judge_games": 139,
+     "w": 0.17,
+     "gain": -0.00039016879397923184,
+     "lo": -0.0006095572488213805,
+     "hi": -0.00016555941802686187,
+     "p": 0.998000199980002
+    },
+    "KXNBAAST|ladder": {
+     "train_n": 5412,
+     "train_games": 139,
+     "judge_n": 8529,
+     "judge_games": 139,
+     "w": 0.2,
+     "gain": 8.083608227504628e-05,
+     "lo": -0.0003429630409786342,
+     "hi": 0.0005197414554834602,
+     "p": 0.3758624137586241
+    },
+    "KXNBAPRA|ladder": {
+     "train_n": 1660,
+     "train_games": 132,
+     "judge_n": 4894,
+     "judge_games": 138,
+     "w": 0.0,
+     "gain": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0
+    },
+    "KXNBAPRA|pra_parts": {
+     "train_n": 5409,
+     "train_games": 140,
+     "judge_n": 10455,
+     "judge_games": 139,
+     "w": 0.1,
+     "gain": 5.5788555424430456e-05,
+     "lo": -7.050482074099864e-05,
+     "hi": 0.00018203502063127334,
+     "p": 0.23767623237676233
+    },
+    "KXNBAPTS|ladder": {
+     "train_n": 7884,
+     "train_games": 140,
+     "judge_n": 11393,
+     "judge_games": 139,
+     "w": 0.06,
+     "gain": -5.766857839846679e-05,
+     "lo": -0.000123824830773922,
+     "hi": 7.961477410137428e-06,
+     "p": 0.9238076192380762
+    },
+    "KXNBAREB|ladder": {
+     "train_n": 8840,
+     "train_games": 140,
+     "judge_n": 14950,
+     "judge_games": 139,
+     "w": 0.04,
+     "gain": 1.6209592438089547e-06,
+     "lo": -5.942389528259751e-05,
+     "hi": 6.586231678090472e-05,
+     "p": 0.4804519548045195
+    },
+    "KXNBASPREAD|ladder": {
+     "train_n": 14589,
+     "train_games": 175,
+     "judge_n": 5632,
+     "judge_games": 72,
+     "w": 0.55,
+     "gain": 3.7009676107703987e-05,
+     "lo": -0.00016655483683915512,
+     "hi": 0.00024247245089485884,
+     "p": 0.37606239376062395
+    },
+    "KXNBASTL|ladder": {
+     "train_n": 232,
+     "train_games": 73,
+     "judge_n": 959,
+     "judge_games": 122,
+     "w": 0.54,
+     "gain": -0.002835143099463134,
+     "lo": -0.005312122991218167,
+     "hi": -0.00029396879696885346,
+     "p": 0.9652034796520348
+    },
+    "KXNBATEAMTOTAL|ladder": {
+     "train_n": 11501,
+     "train_games": 174,
+     "judge_n": 12989,
+     "judge_games": 139,
+     "w": 0.87,
+     "gain": 6.294433413250792e-06,
+     "lo": -9.46904564848133e-05,
+     "hi": 0.00010943199448136698,
+     "p": 0.46515348465153483
+    },
+    "KXNBATEAMTOTAL|tt_cross": {
+     "train_n": 11740,
+     "train_games": 175,
+     "judge_n": 6079,
+     "judge_games": 72,
+     "w": 0.59,
+     "gain": -0.0003518672565762884,
+     "lo": -0.0012181495078651787,
+     "hi": 0.00048405043162467586,
+     "p": 0.7461253874612539
+    },
+    "KXNBATOTAL|ladder": {
+     "train_n": 11640,
+     "train_games": 175,
+     "judge_n": 9665,
+     "judge_games": 139,
+     "w": 0.36,
+     "gain": 8.41670561853399e-05,
+     "lo": 8.248768461256656e-06,
+     "hi": 0.00016336182741906132,
+     "p": 0.0344965503449655
+    },
+    "KXNFLPASSATT|ladder": {
+     "train_n": 105,
+     "train_games": 38,
+     "judge_n": 118,
+     "judge_games": 38,
+     "w": 0.0,
+     "gain": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0
+    },
+    "KXNFLPASSCOMP|ladder": {
+     "train_n": 85,
+     "train_games": 33,
+     "judge_n": 76,
+     "judge_games": 36,
+     "w": 0.18,
+     "gain": 0.0002999556775723171,
+     "lo": -0.0030895289738086125,
+     "hi": 0.003898551433068494,
+     "p": 0.45955404459554045
+    },
+    "KXNFLPASSTDS|ladder": {
+     "train_n": 534,
+     "train_games": 40,
+     "judge_n": 570,
+     "judge_games": 45,
+     "w": 0.79,
+     "gain": 6.604106599305947e-05,
+     "lo": -0.006247778853001847,
+     "hi": 0.0063960782353946755,
+     "p": 0.48495150484951505
+    },
+    "KXNFLPASSYDS|ladder": {
+     "train_n": 1376,
+     "train_games": 40,
+     "judge_n": 1715,
+     "judge_games": 46,
+     "w": 1.0,
+     "gain": 0.0002619663871847085,
+     "lo": -0.0013578187169313951,
+     "hi": 0.0019051194906991357,
+     "p": 0.40245975402459755
+    },
+    "KXNFLREC|ladder": {
+     "train_n": 4384,
+     "train_games": 41,
+     "judge_n": 5859,
+     "judge_games": 46,
+     "w": 0.26,
+     "gain": -0.00010435946585390292,
+     "lo": -0.0005775535628184838,
+     "hi": 0.0003710693678844856,
+     "p": 0.6368363163683631
+    },
+    "KXNFLRECYDS|ladder": {
+     "train_n": 9081,
+     "train_games": 41,
+     "judge_n": 10813,
+     "judge_games": 46,
+     "w": 0.01,
+     "gain": -3.7606471099575717e-06,
+     "lo": -1.6367985019266654e-05,
+     "hi": 8.300744721692012e-06,
+     "p": 0.6918308169183082
+    },
+    "KXNFLRRYDS|ladder": {
+     "train_n": 135,
+     "train_games": 33,
+     "judge_n": 145,
+     "judge_games": 40,
+     "w": 1.0,
+     "gain": -0.0030605205521804625,
+     "lo": -0.0104668448033813,
+     "hi": 0.004640440256278412,
+     "p": 0.7437256274372562
+    },
+    "KXNFLRSHATT|ladder": {
+     "train_n": 199,
+     "train_games": 37,
+     "judge_n": 169,
+     "judge_games": 43,
+     "w": 0.0,
+     "gain": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0
+    },
+    "KXNFLRSHYDS|ladder": {
+     "train_n": 3899,
+     "train_games": 41,
+     "judge_n": 4560,
+     "judge_games": 46,
+     "w": 0.44,
+     "gain": -0.0006151732624954484,
+     "lo": -0.0017549250983822549,
+     "hi": 0.0004927635267402078,
+     "p": 0.821017898210179
+    },
+    "KXNFLSPREAD|ladder": {
+     "train_n": 3133,
+     "train_games": 54,
+     "judge_n": 1570,
+     "judge_games": 28,
+     "w": 0.0,
+     "gain": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0
+    },
+    "KXNFLTD|ladder": {
+     "train_n": 314,
+     "train_games": 41,
+     "judge_n": 307,
+     "judge_games": 45,
+     "w": 1.0,
+     "gain": -0.005745808608348282,
+     "lo": -0.018094806562913363,
+     "hi": 0.007125330778549413,
+     "p": 0.7822217778222178
+    },
+    "KXNFLTEAMTOTAL|ladder": {
+     "train_n": 2440,
+     "train_games": 54,
+     "judge_n": 2108,
+     "judge_games": 46,
+     "w": 0.63,
+     "gain": -0.00022252493941427948,
+     "lo": -0.0008909108935920989,
+     "hi": 0.00046267592553109904,
+     "p": 0.7131286871312869
+    },
+    "KXNFLTEAMTOTAL|tt_cross": {
+     "train_n": 2475,
+     "train_games": 54,
+     "judge_n": 1254,
+     "judge_games": 28,
+     "w": 0.45,
+     "gain": 0.00022368074449442187,
+     "lo": -0.0015712142096620605,
+     "hi": 0.002294902390865972,
+     "p": 0.4350564943505649
+    },
+    "KXNFLTOTAL|ladder": {
+     "train_n": 2238,
+     "train_games": 54,
+     "judge_n": 1867,
+     "judge_games": 46,
+     "w": 0.0,
+     "gain": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0
+    },
+    "KXNHLAST|ladder": {
+     "train_n": 23,
+     "train_games": 17,
+     "judge_n": 327,
+     "judge_games": 97,
+     "w": 1.0,
+     "gain": -0.001821106308130253,
+     "lo": -0.012498156437459773,
+     "hi": 0.00996359762049892,
+     "p": 0.6147385261473852
+    },
+    "KXNHLGOAL|ladder": {
+     "train_n": 359,
+     "train_games": 94,
+     "judge_n": 624,
+     "judge_games": 133,
+     "w": 0.0,
+     "gain": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0
+    },
+    "KXNHLTEAMTOTAL|ladder": {
+     "train_n": 4249,
+     "train_games": 180,
+     "judge_n": 4396,
+     "judge_games": 159,
+     "w": 0.11,
+     "gain": -1.4001817836572133e-05,
+     "lo": -0.00012249758081407837,
+     "hi": 9.017425528445032e-05,
+     "p": 0.5885411458854115
+    },
+    "KXNHLTEAMTOTAL|tt_cross": {
+     "train_n": 4714,
+     "train_games": 180,
+     "judge_n": 2754,
+     "judge_games": 98,
+     "w": 0.57,
+     "gain": -0.0005989248250515937,
+     "lo": -0.0017492550507471254,
+     "hi": 0.0005461276794383408,
+     "p": 0.8032196780321967
+    },
+    "KXNHLTOTAL|ladder": {
+     "train_n": 5296,
+     "train_games": 180,
+     "judge_n": 4777,
+     "judge_games": 159,
+     "w": 0.16,
+     "gain": -0.00014438446488074648,
+     "lo": -0.0005897288284299498,
+     "hi": 0.0003261681374608423,
+     "p": 0.7115288471152885
+    }
+   }
+  },
+  "fresh": {
+   "tested": 3,
+   "cells": {
+    "KXNBASPREAD|ladder": {
+     "blend": {
+      "train_n": 147,
+      "train_games": 17,
+      "judge_n": 60,
+      "judge_games": 8
+     },
+     "money": {
+      "trades": 17,
+      "games": 5,
+      "per_night": 0.8,
+      "yes_share": 0.0,
+      "net": [
+       0.0633988823529412,
+       0.058438250000000025,
+       0.06563518181818183
+      ],
+      "net_mid": [
+       0.10411764705882354,
+       0.09136363636363636,
+       0.10966666666666668
+      ]
+     },
+     "filled": 207,
+     "how": {
+      "extrap": 54,
+      "interp": 6
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBATEAMTOTAL|ladder": {
+     "blend": {
+      "train_n": 560,
+      "train_games": 82,
+      "judge_n": 52,
+      "judge_games": 16,
+      "w": 1.0,
+      "gain": 0.0015012866297915818,
+      "lo": -0.0007361873727476657,
+      "hi": 0.0037916823149793215,
+      "p": 0.12198780121987801
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 612,
+     "how": {
+      "extrap": 42,
+      "interp": 10
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBATEAMTOTAL|tt_cross": {
+     "blend": {
+      "train_n": 869,
+      "train_games": 86,
+      "judge_n": 197,
+      "judge_games": 18,
+      "w": 0.34,
+      "gain": -6.704657188485902e-05,
+      "lo": -0.0023208409025376017,
+      "hi": 0.001876582372770419,
+      "p": 0.5016498350164984
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1066,
+     "how": {
+      "cross": 197
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBATOTAL|ladder": {
+     "blend": {
+      "train_n": 130,
+      "train_games": 16,
+      "judge_n": 124,
+      "judge_games": 19,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 254,
+     "how": {
+      "extrap": 99,
+      "interp": 25
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLPASSYDS|ladder": {
+     "blend": {
+      "train_n": 3,
+      "train_games": 3,
+      "judge_n": 4,
+      "judge_games": 2
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 7,
+     "how": {
+      "extrap": 4
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLREC|ladder": {
+     "blend": {
+      "train_n": 14,
+      "train_games": 5,
+      "judge_n": 9,
+      "judge_games": 4
+     },
+     "money": {
+      "trades": 4,
+      "games": 2,
+      "per_night": 0.4,
+      "yes_share": 0.0,
+      "net": [
+       -0.01990274999999999,
+       -0.053772999999999994,
+       0.013967500000000015
+      ],
+      "net_mid": [
+       0.008750000000000036,
+       -0.022499999999999964,
+       0.040000000000000036
+      ]
+     },
+     "filled": 23,
+     "how": {
+      "extrap": 5,
+      "interp": 4
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRECYDS|ladder": {
+     "blend": {
+      "train_n": 40,
+      "train_games": 5,
+      "judge_n": 49,
+      "judge_games": 5
+     },
+     "money": {
+      "trades": 15,
+      "games": 4,
+      "per_night": 1.4,
+      "yes_share": 0.07,
+      "net": [
+       -0.15885266666666667,
+       -0.26590347999999997,
+       -0.001745642857142853
+      ],
+      "net_mid": [
+       -0.12666666666666662,
+       -0.23219999999999996,
+       0.027500000000000017
+      ]
+     },
+     "filled": 89,
+     "how": {
+      "extrap": 42,
+      "interp": 7
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRSHYDS|ladder": {
+     "blend": {
+      "train_n": 27,
+      "train_games": 4,
+      "judge_n": 27,
+      "judge_games": 5
+     },
+     "money": {
+      "trades": 10,
+      "games": 3,
+      "per_night": 0.9,
+      "yes_share": 0.1,
+      "net": [
+       -0.046133099999999996,
+       -0.06472476470588234,
+       0.05921966666666665
+      ],
+      "net_mid": [
+       -0.014000000000000002,
+       -0.032058823529411765,
+       0.08833333333333333
+      ]
+     },
+     "filled": 54,
+     "how": {
+      "extrap": 25,
+      "interp": 2
+     },
+     "bh": false,
+     "survives": false
+    }
+   },
+   "control": {
+    "KXNBASPREAD|ladder": {
+     "train_n": 6236,
+     "train_games": 175,
+     "judge_n": 2451,
+     "judge_games": 72,
+     "w": 0.47,
+     "gain": 3.15568722071124e-05,
+     "lo": -0.000159768056740233,
+     "hi": 0.00022207731807083217,
+     "p": 0.38406159384061594
+    },
+    "KXNBATEAMTOTAL|ladder": {
+     "train_n": 5171,
+     "train_games": 174,
+     "judge_n": 5568,
+     "judge_games": 139,
+     "w": 1.0,
+     "gain": 2.7242109716233932e-05,
+     "lo": -0.0001319383421075339,
+     "hi": 0.00018843111811379148,
+     "p": 0.39266073392660733
+    },
+    "KXNBATEAMTOTAL|tt_cross": {
+     "train_n": 5172,
+     "train_games": 174,
+     "judge_n": 2738,
+     "judge_games": 72,
+     "w": 0.81,
+     "gain": -0.00047223128616289393,
+     "lo": -0.0016854518953088701,
+     "hi": 0.0007582323185172488,
+     "p": 0.7326267373262674
+    },
+    "KXNBATOTAL|ladder": {
+     "train_n": 5144,
+     "train_games": 175,
+     "judge_n": 4010,
+     "judge_games": 139,
+     "w": 0.58,
+     "gain": 2.7511198677676553e-05,
+     "lo": -0.00010967660997600127,
+     "hi": 0.00016481917324792048,
+     "p": 0.36806319368063195
+    },
+    "KXNFLPASSATT|ladder": {
+     "train_n": 16,
+     "train_games": 5,
+     "judge_n": 24,
+     "judge_games": 6
+    },
+    "KXNFLPASSCOMP|ladder": {
+     "train_n": 12,
+     "train_games": 5,
+     "judge_n": 10,
+     "judge_games": 6
+    },
+    "KXNFLPASSTDS|ladder": {
+     "train_n": 64,
+     "train_games": 5,
+     "judge_n": 96,
+     "judge_games": 6
+    },
+    "KXNFLPASSYDS|ladder": {
+     "train_n": 166,
+     "train_games": 4,
+     "judge_n": 271,
+     "judge_games": 6
+    },
+    "KXNFLREC|ladder": {
+     "train_n": 544,
+     "train_games": 5,
+     "judge_n": 849,
+     "judge_games": 6
+    },
+    "KXNFLRECYDS|ladder": {
+     "train_n": 1187,
+     "train_games": 5,
+     "judge_n": 1508,
+     "judge_games": 6
+    },
+    "KXNFLRRYDS|ladder": {
+     "train_n": 19,
+     "train_games": 5,
+     "judge_n": 23,
+     "judge_games": 6
+    },
+    "KXNFLRSHATT|ladder": {
+     "train_n": 36,
+     "train_games": 5,
+     "judge_n": 31,
+     "judge_games": 6
+    },
+    "KXNFLRSHYDS|ladder": {
+     "train_n": 587,
+     "train_games": 5,
+     "judge_n": 642,
+     "judge_games": 6
+    },
+    "KXNFLSPREAD|ladder": {
+     "train_n": 877,
+     "train_games": 34,
+     "judge_n": 430,
+     "judge_games": 17,
+     "w": 0.0,
+     "gain": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0
+    },
+    "KXNFLTD|ladder": {
+     "train_n": 43,
+     "train_games": 5,
+     "judge_n": 46,
+     "judge_games": 6
+    },
+    "KXNFLTEAMTOTAL|ladder": {
+     "train_n": 855,
+     "train_games": 34,
+     "judge_n": 722,
+     "judge_games": 28,
+     "w": 0.0,
+     "gain": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0
+    },
+    "KXNFLTEAMTOTAL|tt_cross": {
+     "train_n": 858,
+     "train_games": 34,
+     "judge_n": 439,
+     "judge_games": 17,
+     "w": 1.0,
+     "gain": 0.005735654447678992,
+     "lo": 0.0008577380542978693,
+     "hi": 0.011118769046015603,
+     "p": 0.022397760223977603
+    },
+    "KXNFLTOTAL|ladder": {
+     "train_n": 643,
+     "train_games": 34,
+     "judge_n": 532,
+     "judge_games": 28,
+     "w": 0.0,
+     "gain": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0
+    }
+   }
+  },
+  "h2_30": {
+   "tested": 7,
+   "cells": {
+    "KXMLBF5TOTAL|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXMLBHIT|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXMLBTEAMTOTAL|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXMLBTEAMTOTAL|tt_cross": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXNBA3PT|ladder": {
+     "blend": {
+      "train_n": 134,
+      "train_games": 62,
+      "judge_n": 38,
+      "judge_games": 26,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 19,
+      "games": 16,
+      "per_night": 0.9,
+      "yes_share": 0.42,
+      "net": [
+       0.031363894736842104,
+       -0.11458976433823531,
+       0.16258083458333325
+      ],
+      "net_mid": [
+       0.06947368421052631,
+       -0.07812499999999999,
+       0.2023695652173913
+      ]
+     },
+     "filled": 172,
+     "how": {
+      "interp": 22,
+      "extrap": 16
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAAST|ladder": {
+     "blend": {
+      "train_n": 96,
+      "train_games": 56,
+      "judge_n": 34,
+      "judge_games": 24,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 16,
+      "games": 15,
+      "per_night": 0.8,
+      "yes_share": 0.75,
+      "net": [
+       0.17514612499999999,
+       0.0008692647058823525,
+       0.36717490499999994
+      ],
+      "net_mid": [
+       0.211875,
+       0.037796875000000014,
+       0.4043333333333334
+      ]
+     },
+     "filled": 130,
+     "how": {
+      "extrap": 19,
+      "interp": 15
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAPRA|ladder": {
+     "blend": {
+      "train_n": 29,
+      "train_games": 22,
+      "judge_n": 10,
+      "judge_games": 9
+     },
+     "money": {
+      "trades": 1,
+      "games": 1,
+      "per_night": 0.0,
+      "yes_share": 0.0,
+      "net": [
+       -0.2112,
+       -0.2112,
+       -0.2112
+      ],
+      "net_mid": [
+       -0.17500000000000004,
+       -0.17500000000000004,
+       -0.17500000000000004
+      ]
+     },
+     "filled": 39,
+     "how": {
+      "extrap": 7,
+      "interp": 3
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAPRA|pra_parts": {
+     "blend": {
+      "train_n": 295,
+      "train_games": 91,
+      "judge_n": 71,
+      "judge_games": 36,
+      "w": 0.67,
+      "gain": 0.008266429795545042,
+      "lo": -0.0032220165133018393,
+      "hi": 0.01856526524607384,
+      "p": 0.11748825117488251
+     },
+     "money": {
+      "trades": 13,
+      "games": 10,
+      "per_night": 0.6,
+      "yes_share": 0.0,
+      "net": [
+       0.09134984615384616,
+       -0.12263934545454545,
+       0.2982973491071424
+      ],
+      "net_mid": [
+       0.13192307692307692,
+       -0.08318344155844157,
+       0.33964508928571424
+      ]
+     },
+     "filled": 366,
+     "how": {
+      "parts": 71
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAPTS|ladder": {
+     "blend": {
+      "train_n": 42,
+      "train_games": 32,
+      "judge_n": 9,
+      "judge_games": 9
+     },
+     "money": {
+      "trades": 5,
+      "games": 5,
+      "per_night": 0.2,
+      "yes_share": 0.6,
+      "net": [
+       -0.19998680000000002,
+       -0.3064228,
+       -0.07015280000000002
+      ],
+      "net_mid": [
+       -0.16099999999999998,
+       -0.26499999999999996,
+       -0.03499999999999999
+      ]
+     },
+     "filled": 51,
+     "how": {
+      "extrap": 6,
+      "interp": 3
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAREB|ladder": {
+     "blend": {
+      "train_n": 164,
+      "train_games": 80,
+      "judge_n": 59,
+      "judge_games": 34,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 14,
+      "games": 11,
+      "per_night": 0.7,
+      "yes_share": 0.43,
+      "net": [
+       -0.01908642857142856,
+       -0.15907986071428568,
+       0.11487535606617641
+      ],
+      "net_mid": [
+       0.021428571428571453,
+       -0.11808216783216781,
+       0.155
+      ]
+     },
+     "filled": 223,
+     "how": {
+      "extrap": 45,
+      "interp": 14
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBASPREAD|ladder": {
+     "blend": {
+      "train_n": 8,
+      "train_games": 5,
+      "judge_n": 1,
+      "judge_games": 1
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 9,
+     "how": {
+      "interp": 1
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBASTL|ladder": {
+     "blend": {
+      "train_n": 9,
+      "train_games": 7,
+      "judge_n": 5,
+      "judge_games": 4
+     },
+     "money": {
+      "trades": 3,
+      "games": 3,
+      "per_night": 0.1,
+      "yes_share": 1.0,
+      "net": [
+       -0.27345400000000003,
+       -0.283797,
+       -0.263111
+      ],
+      "net_mid": [
+       -0.235,
+       -0.245,
+       -0.22499999999999998
+      ]
+     },
+     "filled": 14,
+     "how": {
+      "interp": 5
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBATEAMTOTAL|ladder": {
+     "blend": {
+      "train_n": 762,
+      "train_games": 86,
+      "judge_n": 41,
+      "judge_games": 17,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 803,
+     "how": {
+      "extrap": 36,
+      "interp": 5
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBATEAMTOTAL|tt_cross": {
+     "blend": {
+      "train_n": 962,
+      "train_games": 86,
+      "judge_n": 40,
+      "judge_games": 16,
+      "w": 0.37,
+      "gain": 0.0025080598869169904,
+      "lo": 0.0016438633553980321,
+      "hi": 0.0032462171031925552,
+      "p": 0.00029997000299970003
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1002,
+     "how": {
+      "cross": 40
+     },
+     "bh": true,
+     "survives": false
+    },
+    "KXNBATOTAL|ladder": {
+     "blend": {
+      "train_n": 9,
+      "train_games": 7,
+      "judge_n": 42,
+      "judge_games": 17
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 51,
+     "how": {
+      "extrap": 31,
+      "interp": 11
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLPASSTDS|ladder": {
+     "blend": {
+      "train_n": 0,
+      "train_games": 0,
+      "judge_n": 2,
+      "judge_games": 2
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 2,
+     "how": {
+      "interp": 1,
+      "extrap": 1
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLPASSYDS|ladder": {
+     "blend": {
+      "train_n": 2,
+      "train_games": 2,
+      "judge_n": 7,
+      "judge_games": 7
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 9,
+     "how": {
+      "extrap": 6,
+      "interp": 1
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLREC|ladder": {
+     "blend": {
+      "train_n": 14,
+      "train_games": 12,
+      "judge_n": 36,
+      "judge_games": 20
+     },
+     "money": {
+      "trades": 12,
+      "games": 11,
+      "per_night": 1.1,
+      "yes_share": 0.0,
+      "net": [
+       -0.005764416666666657,
+       -0.026232727272727265,
+       0.011001727272727285
+      ],
+      "net_mid": [
+       0.021666666666666695,
+       0.00181818181818184,
+       0.0379166666666667
+      ]
+     },
+     "filled": 50,
+     "how": {
+      "extrap": 33,
+      "interp": 3
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRECYDS|ladder": {
+     "blend": {
+      "train_n": 38,
+      "train_games": 19,
+      "judge_n": 71,
+      "judge_games": 26,
+      "w": 1.0,
+      "gain": -0.007313994701850132,
+      "lo": -0.03696161034463531,
+      "hi": 0.01450603453456038,
+      "p": 0.6758324167583242
+     },
+     "money": {
+      "trades": 15,
+      "games": 9,
+      "per_night": 1.4,
+      "yes_share": 0.07,
+      "net": [
+       0.013393000000000014,
+       -0.03433721428571427,
+       0.04101616666666669
+      ],
+      "net_mid": [
+       0.04600000000000002,
+       -0.0009090909090908897,
+       0.07264705882352943
+      ]
+     },
+     "filled": 109,
+     "how": {
+      "extrap": 61,
+      "interp": 10
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRRYDS|ladder": {
+     "blend": {
+      "train_n": 2,
+      "train_games": 2,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 2,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRSHYDS|ladder": {
+     "blend": {
+      "train_n": 28,
+      "train_games": 12,
+      "judge_n": 42,
+      "judge_games": 22
+     },
+     "money": {
+      "trades": 3,
+      "games": 3,
+      "per_night": 0.3,
+      "yes_share": 0.0,
+      "net": [
+       -0.30536566666666665,
+       -0.6418153333333333,
+       0.03108400000000003
+      ],
+      "net_mid": [
+       -0.27666666666666667,
+       -0.6133333333333333,
+       0.05999999999999998
+      ]
+     },
+     "filled": 70,
+     "how": {
+      "extrap": 37,
+      "interp": 5
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLTD|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXNHLGOAL|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXNHLTEAMTOTAL|ladder": {
+     "blend": {
+      "train_n": 7,
+      "train_games": 5,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 7,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXNHLTEAMTOTAL|tt_cross": {
+     "blend": {
+      "train_n": 10,
+      "train_games": 6,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 10,
+     "how": {},
+     "bh": false,
+     "survives": false
+    }
+   },
+   "control": {}
+  },
+  "cap10": {
+   "tested": 17,
+   "cells": {
+    "KXMLBF5TOTAL|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXMLBHIT|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXMLBTEAMTOTAL|ladder": {
+     "blend": {
+      "train_n": 2,
+      "train_games": 2,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 2,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXMLBTEAMTOTAL|tt_cross": {
+     "blend": {
+      "train_n": 4,
+      "train_games": 4,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 4,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXNBA3PT|ladder": {
+     "blend": {
+      "train_n": 263,
+      "train_games": 82,
+      "judge_n": 79,
+      "judge_games": 45,
+      "w": 0.1,
+      "gain": 0.00034453173192927774,
+      "lo": -0.001487078440566616,
+      "hi": 0.002235759293222889,
+      "p": 0.39006099390060994
+     },
+     "money": {
+      "trades": 34,
+      "games": 28,
+      "per_night": 1.6,
+      "yes_share": 0.47,
+      "net": [
+       0.004140852941176466,
+       -0.11176609032258064,
+       0.11576461065476186
+      ],
+      "net_mid": [
+       0.04088235294117648,
+       -0.0758371212121212,
+       0.1536312499999999
+      ]
+     },
+     "filled": 342,
+     "how": {
+      "interp": 50,
+      "extrap": 29
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAAST|ladder": {
+     "blend": {
+      "train_n": 109,
+      "train_games": 63,
+      "judge_n": 50,
+      "judge_games": 37,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 24,
+      "games": 21,
+      "per_night": 1.1,
+      "yes_share": 0.71,
+      "net": [
+       0.07732716666666668,
+       -0.04582953428853755,
+       0.20573607234782604
+      ],
+      "net_mid": [
+       0.11208333333333335,
+       -0.011086956521739121,
+       0.24041666666666664
+      ]
+     },
+     "filled": 159,
+     "how": {
+      "interp": 25,
+      "extrap": 25
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAPRA|ladder": {
+     "blend": {
+      "train_n": 33,
+      "train_games": 26,
+      "judge_n": 21,
+      "judge_games": 18,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 1,
+      "games": 1,
+      "per_night": 0.0,
+      "yes_share": 0.0,
+      "net": [
+       -0.2112,
+       -0.2112,
+       -0.2112
+      ],
+      "net_mid": [
+       -0.17500000000000004,
+       -0.17500000000000004,
+       -0.17500000000000004
+      ]
+     },
+     "filled": 54,
+     "how": {
+      "extrap": 14,
+      "interp": 7
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAPRA|pra_parts": {
+     "blend": {
+      "train_n": 391,
+      "train_games": 108,
+      "judge_n": 108,
+      "judge_games": 44,
+      "w": 0.05,
+      "gain": 0.0007489144050112614,
+      "lo": -2.6960204177599926e-05,
+      "hi": 0.00149007387063089,
+      "p": 0.057694230576942306
+     },
+     "money": {
+      "trades": 14,
+      "games": 11,
+      "per_night": 0.7,
+      "yes_share": 0.0,
+      "net": [
+       0.09558142857142858,
+       -0.10504468076923078,
+       0.2961384843749999
+      ],
+      "net_mid": [
+       0.1367857142857143,
+       -0.06501923076923076,
+       0.33868645833333305
+      ]
+     },
+     "filled": 499,
+     "how": {
+      "parts": 108
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAPTS|ladder": {
+     "blend": {
+      "train_n": 62,
+      "train_games": 43,
+      "judge_n": 27,
+      "judge_games": 22,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 7,
+      "games": 7,
+      "per_night": 0.3,
+      "yes_share": 0.57,
+      "net": [
+       -0.19722028571428574,
+       -0.2746395714285714,
+       -0.10309414285714287
+      ],
+      "net_mid": [
+       -0.15928571428571428,
+       -0.23499999999999996,
+       -0.06714285714285714
+      ]
+     },
+     "filled": 89,
+     "how": {
+      "extrap": 18,
+      "interp": 9
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBAREB|ladder": {
+     "blend": {
+      "train_n": 190,
+      "train_games": 87,
+      "judge_n": 75,
+      "judge_games": 41,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 20,
+      "games": 15,
+      "per_night": 1.0,
+      "yes_share": 0.4,
+      "net": [
+       -0.05482745,
+       -0.15250121875,
+       0.04460501662679416
+      ],
+      "net_mid": [
+       -0.015749999999999997,
+       -0.11249999999999999,
+       0.08308484162895918
+      ]
+     },
+     "filled": 265,
+     "how": {
+      "extrap": 56,
+      "interp": 19
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBASPREAD|ladder": {
+     "blend": {
+      "train_n": 261,
+      "train_games": 46,
+      "judge_n": 159,
+      "judge_games": 25,
+      "w": 0.34,
+      "gain": 0.0038935693310911358,
+      "lo": -0.0024194597592966114,
+      "hi": 0.008860906966914658,
+      "p": 0.1416858314168583
+     },
+     "money": {
+      "trades": 29,
+      "games": 10,
+      "per_night": 1.4,
+      "yes_share": 0.0,
+      "net": [
+       0.0006086551724138094,
+       -0.12796818749999997,
+       0.06665687797619047
+      ],
+      "net_mid": [
+       0.042931034482758625,
+       -0.08632142857142858,
+       0.10923076923076924
+      ]
+     },
+     "filled": 420,
+     "how": {
+      "extrap": 138,
+      "interp": 21
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBASTL|ladder": {
+     "blend": {
+      "train_n": 9,
+      "train_games": 7,
+      "judge_n": 7,
+      "judge_games": 6
+     },
+     "money": {
+      "trades": 4,
+      "games": 4,
+      "per_night": 0.2,
+      "yes_share": 1.0,
+      "net": [
+       -0.28889850000000006,
+       -0.314616,
+       -0.2682825
+      ],
+      "net_mid": [
+       -0.25,
+       -0.27499999999999997,
+       -0.22999999999999998
+      ]
+     },
+     "filled": 16,
+     "how": {
+      "interp": 7
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBATEAMTOTAL|ladder": {
+     "blend": {
+      "train_n": 1598,
+      "train_games": 146,
+      "judge_n": 252,
+      "judge_games": 54,
+      "w": 0.11,
+      "gain": 0.000222066195986685,
+      "lo": -8.716644686751959e-05,
+      "hi": 0.0005137297573806323,
+      "p": 0.11828817118288171
+     },
+     "money": {
+      "trades": 1,
+      "games": 1,
+      "per_night": 0.0,
+      "yes_share": 0.0,
+      "net": [
+       0.04667500000000004,
+       0.04667500000000004,
+       0.04667500000000004
+      ],
+      "net_mid": [
+       0.07499999999999996,
+       0.07499999999999996,
+       0.07499999999999996
+      ]
+     },
+     "filled": 1850,
+     "how": {
+      "extrap": 188,
+      "interp": 64
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBATEAMTOTAL|tt_cross": {
+     "blend": {
+      "train_n": 2669,
+      "train_games": 151,
+      "judge_n": 630,
+      "judge_games": 54,
+      "w": 0.31,
+      "gain": 0.00039630278627345435,
+      "lo": -0.0005373101590408452,
+      "hi": 0.0012786136069605557,
+      "p": 0.23637636236376364
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 3299,
+     "how": {
+      "cross": 630
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNBATOTAL|ladder": {
+     "blend": {
+      "train_n": 361,
+      "train_games": 43,
+      "judge_n": 432,
+      "judge_games": 52,
+      "w": 1.0,
+      "gain": 0.0021393850637014527,
+      "lo": -0.001846315141994664,
+      "hi": 0.006230707744739217,
+      "p": 0.205979402059794
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 793,
+     "how": {
+      "extrap": 333,
+      "interp": 99
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLPASSTDS|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 4,
+      "judge_games": 4
+     },
+     "money": {
+      "trades": 1,
+      "games": 1,
+      "per_night": 0.1,
+      "yes_share": 0.0,
+      "net": [
+       0.00930700000000001,
+       0.00930700000000001,
+       0.00930700000000001
+      ],
+      "net_mid": [
+       0.050000000000000044,
+       0.050000000000000044,
+       0.050000000000000044
+      ]
+     },
+     "filled": 5,
+     "how": {
+      "extrap": 3,
+      "interp": 1
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLPASSYDS|ladder": {
+     "blend": {
+      "train_n": 25,
+      "train_games": 15,
+      "judge_n": 33,
+      "judge_games": 18,
+      "w": 1.0,
+      "gain": -0.005089149868958548,
+      "lo": -0.013220757578600417,
+      "hi": 0.005814396882308903,
+      "p": 0.8006199380061993
+     },
+     "money": {
+      "trades": 1,
+      "games": 1,
+      "per_night": 0.1,
+      "yes_share": 1.0,
+      "net": [
+       -0.263125,
+       -0.263125,
+       -0.263125
+      ],
+      "net_mid": [
+       -0.225,
+       -0.225,
+       -0.225
+      ]
+     },
+     "filled": 58,
+     "how": {
+      "extrap": 24,
+      "interp": 9
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLREC|ladder": {
+     "blend": {
+      "train_n": 77,
+      "train_games": 36,
+      "judge_n": 182,
+      "judge_games": 37,
+      "w": 0.72,
+      "gain": -0.00736183155975027,
+      "lo": -0.01896250439125927,
+      "hi": 0.003802802515168762,
+      "p": 0.8473152684731526
+     },
+     "money": {
+      "trades": 41,
+      "games": 27,
+      "per_night": 3.7,
+      "yes_share": 0.05,
+      "net": [
+       -0.050398024390243906,
+       -0.09561801375000001,
+       -0.015409040904761905
+      ],
+      "net_mid": [
+       -0.022195121951219487,
+       -0.06744781622234824,
+       0.012500000000000027
+      ]
+     },
+     "filled": 259,
+     "how": {
+      "extrap": 146,
+      "interp": 36
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRECYDS|ladder": {
+     "blend": {
+      "train_n": 255,
+      "train_games": 39,
+      "judge_n": 438,
+      "judge_games": 42,
+      "w": 1.0,
+      "gain": -0.01861606321848999,
+      "lo": -0.038085558825611175,
+      "hi": -0.00046671716893446343,
+      "p": 0.9546045395460454
+     },
+     "money": {
+      "trades": 112,
+      "games": 32,
+      "per_night": 10.2,
+      "yes_share": 0.05,
+      "net": [
+       0.0014960000000000093,
+       -0.049368974415769144,
+       0.045251907621951214
+      ],
+      "net_mid": [
+       0.03468750000000002,
+       -0.016068591617933697,
+       0.07829088785046728
+      ]
+     },
+     "filled": 693,
+     "how": {
+      "extrap": 372,
+      "interp": 66
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRRYDS|ladder": {
+     "blend": {
+      "train_n": 2,
+      "train_games": 2,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 2,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRSHATT|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 0,
+      "judge_games": 0
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 1,
+     "how": {},
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLRSHYDS|ladder": {
+     "blend": {
+      "train_n": 124,
+      "train_games": 31,
+      "judge_n": 191,
+      "judge_games": 36,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 67,
+      "games": 21,
+      "per_night": 6.1,
+      "yes_share": 0.09,
+      "net": [
+       -0.03686577611940297,
+       -0.13791763392857137,
+       0.03883939687876353
+      ],
+      "net_mid": [
+       -0.004850746268656704,
+       -0.10650047169811319,
+       0.07134630647130646
+      ]
+     },
+     "filled": 315,
+     "how": {
+      "extrap": 167,
+      "interp": 24
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLSPREAD|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 2,
+      "judge_games": 2
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 3,
+     "how": {
+      "extrap": 1,
+      "interp": 1
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLTD|ladder": {
+     "blend": {
+      "train_n": 1,
+      "train_games": 1,
+      "judge_n": 1,
+      "judge_games": 1
+     },
+     "money": {
+      "trades": 1,
+      "games": 1,
+      "per_night": 0.1,
+      "yes_share": 1.0,
+      "net": [
+       -0.095733,
+       -0.095733,
+       -0.095733
+      ],
+      "net_mid": [
+       -0.065,
+       -0.065,
+       -0.065
+      ]
+     },
+     "filled": 2,
+     "how": {
+      "interp": 1
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLTEAMTOTAL|ladder": {
+     "blend": {
+      "train_n": 120,
+      "train_games": 32,
+      "judge_n": 72,
+      "judge_games": 24,
+      "w": 1.0,
+      "gain": 0.012304484114994275,
+      "lo": 0.00045549640958600634,
+      "hi": 0.02824942777370704,
+      "p": 0.041995800419958006
+     },
+     "money": {
+      "trades": 2,
+      "games": 2,
+      "per_night": 0.2,
+      "yes_share": 0.0,
+      "net": [
+       0.00930700000000001,
+       0.00930700000000001,
+       0.00930700000000001
+      ],
+      "net_mid": [
+       0.03500000000000003,
+       0.03500000000000003,
+       0.03500000000000003
+      ]
+     },
+     "filled": 192,
+     "how": {
+      "extrap": 53,
+      "interp": 19
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLTEAMTOTAL|tt_cross": {
+     "blend": {
+      "train_n": 156,
+      "train_games": 33,
+      "judge_n": 88,
+      "judge_games": 21,
+      "w": 0.0,
+      "gain": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0
+     },
+     "money": {
+      "trades": 3,
+      "games": 3,
+      "per_night": 0.3,
+      "yes_share": 0.67,
+      "net": [
+       0.09082633333333334,
+       0.043591333333333336,
+       0.13806133333333334
+      ],
+      "net_mid": [
+       0.125,
+       0.0766666666666667,
+       0.1733333333333333
+      ]
+     },
+     "filled": 244,
+     "how": {
+      "cross": 88
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNFLTOTAL|ladder": {
+     "blend": {
+      "train_n": 8,
+      "train_games": 7,
+      "judge_n": 13,
+      "judge_games": 8
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 21,
+     "how": {
+      "extrap": 10,
+      "interp": 3
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNHLGOAL|ladder": {
+     "blend": {
+      "train_n": 8,
+      "train_games": 5,
+      "judge_n": 5,
+      "judge_games": 5
+     },
+     "money": {
+      "trades": 5,
+      "games": 5,
+      "per_night": 0.2,
+      "yes_share": 1.0,
+      "net": [
+       -0.07878940000000001,
+       -0.08726260000000001,
+       -0.07031340000000001
+      ],
+      "net_mid": [
+       -0.049,
+       -0.056999999999999995,
+       -0.041
+      ]
+     },
+     "filled": 13,
+     "how": {
+      "interp": 5
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNHLTEAMTOTAL|ladder": {
+     "blend": {
+      "train_n": 13,
+      "train_games": 10,
+      "judge_n": 5,
+      "judge_games": 4
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 18,
+     "how": {
+      "interp": 5
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNHLTEAMTOTAL|tt_cross": {
+     "blend": {
+      "train_n": 321,
+      "train_games": 85,
+      "judge_n": 287,
+      "judge_games": 38,
+      "w": 1.0,
+      "gain": 0.001330020073705674,
+      "lo": -0.0019989612295302937,
+      "hi": 0.004676288860863609,
+      "p": 0.2575742425757424
+     },
+     "money": {
+      "trades": 0
+     },
+     "filled": 608,
+     "how": {
+      "cross": 287
+     },
+     "bh": false,
+     "survives": false
+    },
+    "KXNHLTOTAL|ladder": {
+     "blend": {
+      "train_n": 26,
+      "train_games": 23,
+      "judge_n": 15,
+      "judge_games": 13
+     },
+     "money": {
+      "trades": 2,
+      "games": 2,
+      "per_night": 0.1,
+      "yes_share": 0.5,
+      "net": [
+       0.009571499999999983,
+       -0.07455700000000001,
+       0.09369999999999998
+      ],
+      "net_mid": [
+       0.04249999999999998,
+       -0.040000000000000036,
+       0.125
+      ]
+     },
+     "filled": 41,
+     "how": {
+      "interp": 8,
+      "extrap": 7
+     },
+     "bh": false,
+     "survives": false
+    }
+   },
+   "control": {}
+  }
+ }
+}
