@@ -1861,3 +1861,4 @@
 | 2026-12-22T21:21:07Z | W170.1 | CLOSED — W170.1 market calibration: one thin net survivor (NFL team total 90-100c, 2h); CONFIRM prereg drafted, not frozen (commit `57247de`) |
 | 2026-12-22T22:42:28Z | W171.2 | W171.2 PURPOSE: PROOF (P2) three kill tests on PDTP T1 (sell long combos); exploratory, nothing quoted or sent |
 | 2026-12-22T22:42:28Z | W171.1 | STANDARD — W171.1 forward look ledger: one outcome-blind read that turns unread and passed looks red — PURPOSE: PROOF (P3, P1) |
+| 2026-12-22T22:42:37Z | W171.4 | W171.4 thin-book fair value from liquid rungs (thesis T3). PURPOSE: PROOF |
