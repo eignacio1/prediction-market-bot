@@ -371,9 +371,9 @@ def run_history(fetch: Fetch, now: datetime, out: Path, want: dict, *, window: b
     now_s = int(now.timestamp())
     todo = []
     for tk, (a, b) in sorted(want.items(), key=lambda kv: kv[1][0]):
-        need_lo, need_hi = a - HISTORY_LEAD_S, min(b + HISTORY_TAIL_S, now_s)
+        need_lo, need_hi = int(a - HISTORY_LEAD_S), int(min(b + HISTORY_TAIL_S, now_s))   # the manifest holds whole seconds
         if not any(f <= need_lo and t >= need_hi for f, t in have.get(tk, [])):
-            todo.append((tk, int(need_lo), int(need_hi)))
+            todo.append((tk, need_lo, need_hi))
 
     def one(item):
         tk, lo, hi = item

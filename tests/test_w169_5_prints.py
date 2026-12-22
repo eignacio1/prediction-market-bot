@@ -59,6 +59,7 @@ def test_history_pull_pages_covers_resumes_and_leaves_failures_unknown(tmp_path)
     cov = dd.load_coverage(tmp_path / "TRADE_PRINTS")
     assert set(cov) == {TK, "EMPTY"} and cov[TK] == [(T0 - 60.0, T0 + 420.0)]
     api.calls.clear()
+    want[TK] = [T0 + 0.9, T0 + 60.9]                                             # fractional times still count as covered
     assert adc.run_history(api, NOW, tmp_path, want)["already"] == 2
     assert {t for _, t in api.calls} == {"BAD"}
 
