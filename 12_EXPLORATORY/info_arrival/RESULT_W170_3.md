@@ -5,7 +5,7 @@ takeable-net tests are below zero after BH (q=0.05). Hypothesis closed (EXP-W170
 
 Events (team-game): NHL 113 (goalie confirmed who is not the season starts leader), NBA 67 (current starter listed out), NFL 51 (inactive
 who is a current starter); 2026-11-10 to 12-21. Cents per contract, signed toward the news, 95% intervals from a bootstrap by game.
-Full output: `RUN_OUTPUT_W170_3.txt`. Code: `run_w170_3.py`.
+Full output: `RUN_OUTPUT_W170_3.txt`. Code: `run_w170_3.py`. Muse run timing: `MUSE_SCHEDULE_RECOMMENDATION.md`.
 
 ## Price path (snapshot−6 h → start) and what was takeable
 

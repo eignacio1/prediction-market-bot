@@ -334,7 +334,7 @@ def measure(e, fam, ticker, sign, q, drop: Counter):
         drop["%s:%s:no_tight_quote_at_snap-6h_or_start" % (e["sport"], fam)] += 1
         return None
     row = {"sport": e["sport"], "news": e["news"], "family": fam, "ticker": ticker, "game": "%s|%s|%s|%s" % (e["sport"], e["day"], e["away"], e["home"]),
-           "who": e["who"], "late": e["snap"] + ENTRY_LAG_S >= start, "lead_min": (e["start"] - e["snap"]) / 60, "total": sign * (m1 - m0) * 100}
+           "who": e["who"], "sign": sign, "start": e["start"], "snap": e["snap"], "src": e["src"], "late": e["snap"] + ENTRY_LAG_S >= start, "lead_min": (e["start"] - e["snap"]) / 60, "total": sign * (m1 - m0) * 100}
     ms = mid(q, min(e["snap"], start))
     if ms is not None:
         row["before"], row["after"] = sign * (ms - m0) * 100, sign * (m1 - ms) * 100

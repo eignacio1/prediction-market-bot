@@ -27,6 +27,8 @@ faster Muse slot alone does not pay; NFL nothing to catch. Full: `12_EXPLORATORY
 M7 event study on Kalshi 1-minute candles; M2 starter filters from earlier games only; M4 game bootstrap and BH over 10 tests. Failure
 modes checked: look-ahead, both-teams-news games, survivor cells, a mapping bug that dropped 52 snapshot rows (fixed). Web search ≤10 min.
 
+**Add-on (Muse schedule):** `12_EXPLORATORY/info_arrival/MUSE_SCHEDULE_RECOMMENDATION.md`. Keep current run counts; availability feeds priors. NBA game-line move is mostly done by 6 h before tip (77% still ahead at 8 h). Optional 2-week 8 AM PT NBA injury-report test (untested, not a trade).
+
 ## TO RUN
 Nothing.
 
