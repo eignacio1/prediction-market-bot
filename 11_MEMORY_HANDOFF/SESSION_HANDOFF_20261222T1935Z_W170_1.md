@@ -44,3 +44,8 @@ Window/SW-12: freeze or drop PREREG_H-FLB-TT-1. TO RUN after merge: flb_confirm_
 
 ## Resume
 /session-start, read this file.
+
+## Follow-up (same day)
+CI `test` failed on PR 859: `rows.parquet` was ignored by `*.parquet`, so it was never committed. Fixed with a folder negation.
+`flb_confirm_read` is TO RUN outside 16Z-04Z.
+Unlanded branches seen, not touched: data/nba-injury-reports; sessions w150-1, w152-3, w160-3, w165-4, w166-2/3/4, w167-1/2/3/4/5, w1676.
