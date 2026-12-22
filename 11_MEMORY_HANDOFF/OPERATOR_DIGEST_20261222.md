@@ -54,6 +54,7 @@ The work is in PR #843, not yet merged.
 ## W169.5 — would resting orders have done better? (EXECUTION)
 We can now tell how most resting orders would have gone: 51,420 decided, up from none. They rarely fill within a minute (about 2 in 100 at best), and they do no better than just taking the price; pooled, about 1 cent worse. These are estimates from trade records, not real fills. The always-on capture you approved should stay off: the box disk is already on course to pass its limit without it. A pull we run on demand replaces it. Still to do: merge the change and run it on the box. No real money at risk.
 28 other or in-flight branches on origin are still unmerged; the window decides on them.
+- W170.4 (auto): W170.4: no follow-the-move rule survived; one fade cell beats ride but loses 5.6c after costs (EXPLORATORY).
 
 ## W170.1 — is Kalshi's price systematically wrong? (PROOF)
 Mostly no, on what we measured. One exception: very likely NFL team totals two hours before kickoff, about 3 cents a contract on only 33 games, probably luck of which games had quotes. The earlier NFL spread pattern has lost money since it was checked. No real money involved.

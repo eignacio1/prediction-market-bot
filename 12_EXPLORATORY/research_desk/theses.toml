@@ -29,6 +29,20 @@ zone = "EXPLORE"
 status = "EXPLORED"
 
 [[thesis]]
+id = "DESK-MOVE"
+source = "market behaviour"
+axis = "When"
+locus = "all routed families with an archived price path"
+mechanism = "After a line move the price under-reacts (the move continues) or over-reacts (it reverses), and which one depends on family, move size, window and hours to start."
+arm = "RIDE / MOMENTUM / FADE"
+baseline = "ride the favourite side at the move snapshot"
+candidates = ["follow", "fade", "no_bet"]
+measure = "paired net per opportunity per contract after the exact fee and the spread, clustered by game"
+consequence = "a move rule per family, or routed to ride / no bet in these leaves"
+zone = "EXPLORE"
+status = "EXPLORED"
+
+[[thesis]]
 id = "DESK-WHAT"
 source = "retail flow"
 axis = "What"
