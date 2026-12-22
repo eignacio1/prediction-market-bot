@@ -22,8 +22,8 @@ The one open question is an NBA morning injury-report run.
 ## Optional: one test, 7 extra runs a week
 An **NBA official injury report run at 8:00 AM PT daily** for two weeks (14 runs). It answers one thing not measured here: does the 8 AM report
 already list the starters who are later out? If it does, the bot's prior and resting orders could use it 8 hours early. It is **not** a trade
-on its own: the move still ahead then is +1.2¢ against about 2 to 3¢ of cost. Without a stall in Muse's budget it is cheap; snapshots already
-scheduled come first.
+on its own: the move still ahead then is +1.2¢ against about 2 to 3¢ of cost. Last week Muse used 26% of its weekly limit; the snapshots already
+scheduled still come first.
 
 ## Move still ahead, by minutes before start
 Cents per contract toward the news, moneyline, spread and total pooled, measured from the price 12 h before start. Intervals are 95%, resampled by game.
