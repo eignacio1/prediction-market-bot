@@ -41,7 +41,7 @@ Generated 2026-12-22 by `scripts/claude_md_now.py --write` from the code at that
   thin-market fair value. `distance_to_optimum.py` R2: **150 built components off or not writing** (35 are Muse files with no reader).
   Second looks read 12-22: the frozen pre-game models' hypothesis is closed (parked for R&D) on 9 more NFL / NBA cells, unresolved on 4. Frozen: H-POOLED-1, H-EXEC-4,
   router-v2 / LEAF-MAP-FWD, the three H-DESK confirms. Rules: `04_EXECUTION/WINDOW_RULES.md` (ten); land waves with `scripts/land_wave.py`.
-  **Wave 171 is SW-12's**, from `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md`.
+  **Wave 171 is out** (12-22, five blocks in the queue). Engine work aimed only at beating the mid is paused for Waves 171-180 (DOCTRINE §7).
 - **Muse:** credit-limited; Earl's Monday message sets each week (Dec 23-28: 31 of 32 runs, `04_EXECUTION/MUSE_PLAN.json`; NBA lineup v2
   re-emits Wed 12-23). The live feed reaches the bot through `muse_live_refresh.yml`; the window checks it with `scripts/muse_check.py`.
 
@@ -228,8 +228,8 @@ re-verified against that day's logs — skipping it once lost a betting day irre
 6. The kill switch halts every component within 60 seconds (NFR-03).
 7. Every strategic decision goes into DECISION_LOG.md immediately, verbatim where it is the operator's.
 8. At ~60% context: stop, run `/session-end` (budget ≤10% context, ≤10 min; append-only to DECISION_LOG — read that file's budget section).
-9. Bands are computed by the model, not pre-decided thresholds. (The day-1 "hundreds of evaluations per game" target was retired 2026-11-30
-   as stale; see DOCTRINE §8. Whether this band clause still fits ADR-0068's horizon bands is open: the operator's call.)
+9. A band is defined by its decision horizon (ADR-0068); which band's tree a bet routes to is computed by the model, never a pre-decided
+   threshold. (Reworded 2026-12-22, operator 14:25 PT. The day-1 "hundreds of evaluations per game" target was retired 2026-11-30, DOCTRINE §8.)
 10. Concurrent sessions isolate in worktrees, claim atomically, re-read shared files before writing, and never run blanket git ops.
 11. One session, one deliverable, declared at claim. A defect outside scope gets a GG / T number and nothing else; if a task is bigger than
     one session, say so and propose the split.

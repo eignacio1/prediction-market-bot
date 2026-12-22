@@ -1,6 +1,6 @@
 # DOCTRINE — the binding strategy, in one place
 
-**Last reviewed:** 2026-12-21 (SW-11 rules cleanup: §7 auditor retired 12-16, results first, few rules) · 2026-12-09 (SW-11: §1 unit of testing, operator 12-08 19:44 PT; §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+**Last reviewed:** 2026-12-22 (SW-12: §7 main-line engine pause, operator 14:25 PT) · 2026-12-21 (SW-11 rules cleanup: §7 auditor retired 12-16, results first, few rules) · 2026-12-09 (SW-11: §1 unit of testing, operator 12-08 19:44 PT; §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
 Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
 
 *Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
@@ -102,6 +102,10 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
 - Ranking (operator 10-27): 1 market-anchored, 2 one engine per sport, 3 granularity, 4 quant, 5 architecture, 6 PAM, 7 Muse, 8 expansion.
   PAM's place in the ranking is not its weight (operator 11-24 22:55 PT): "it's so valuable like unbelievably valuable that's the literal
   inception of my "granularity index" idea" and "it's not even 1/4 built out yet".
+- **Main-line engine depth is paused for Waves 171-180** (operator 2026-12-22 14:25 PT: "Proceed with recommendations for those tactical matters
+  that require operating decisions", on the window's recommendation "yes, narrowly"). Paused: engine work whose only goal is to beat the market's
+  mid on main lines. Not paused: engines running as tree inputs, every frozen test, and PAM and factor splits tested as routes. DEPTH stays a
+  pillar; the pause ends at Wave 180 or when he says.
 - Wave size is the operator's ask each wave (WINDOW_RULES 5); which blocks fill it is the window's call (11-05); the build continues on
   every lane (11-09). Nothing time-dependent goes in a block (operator 11-28: "no point of having anything in the wave block if its time
   dependent"): the window does timed steps itself.

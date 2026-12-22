@@ -36360,3 +36360,42 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 
 ---
 
+---
+
+## SW-12, 2026-12-22 15:00 PT (verbatim: the Wave 170 close NOW section and the six decisions before they were ruled)
+
+## ▶ NOW — WAVE 171 · **SW-12 writes it, when Earl asks** (SW-11 closed Wave 170 on 12-22; landed as #863)
+
+Wave 170 is archived verbatim in `ACTIVE_QUEUE_ARCHIVE.md`. Results, one line each (sources: each block's PR and handoff):
+
+| Block | PR | Result |
+|---|---|---|
+| 170.1 FLB / price bands | #859 | 501,335 rows; one net BH survivor (NFL team total 0.9-1, 2h, YES; n=148, 33 games, +0.031 [+0.017, +0.039]), suspected game selection. SW-10's earned NFL spread leaf: -0.083 [-0.224, +0.058] on 18 games since its look. H-FLB-TT-1 drafted, not frozen (~1,050 games needed). |
+| 170.2 structure (ladder/arb consistency) | #857 → #863 | 1 violation after fees in 761 games, never on the tape: hypothesis closed (parked for R&D). New `scripts/proof_scoreboard.py`. Modal outcomes added to the three frozen H-DESK PREREGs (operator, verbatim in DECISION_LOG; additive, before the first row; merged 21:2xZ, before 12-23T00:00Z). |
+| 170.3 news lag | #858 → #863 | availability news is a pre-game prior, not a timing edge: all 10 tests below zero after BH; closed. Muse: keep run counts (optional 8 AM PT NBA injury run). |
+| 170.4 follow-the-move | #862 → #863 | no rule survives; KXMLBF3 fade beats ride by 3.0c and loses 5.6c after costs. Two PREREG drafts, not frozen. |
+| 170.5 PDTP edge assessment | #856 → #863 | "No durable edge is demonstrated." T1 sell long combos, T2 late timing, T3 thin-market fair value; ten-wave sequence 171-180. Two operating changes approved by Earl, **not built**. |
+| 170.6 land_wave.py | #860 → #863 | one-PR landing tool; SW-11 fixed it to use REST and a URL-free footer on its first real run. |
+| 170.7 running inventory | #861 → #863 | `running_inventory_read.py`, R1/R2 in `distance_to_optimum.py`: **140 built components off or not writing** (switch 59, no path 50). `running_inventory.py --check` fails on main. |
+
+**SW-12: start from `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md` §9.** Box keys TO RUN are listed in its §4.
+
+---
+
+## Needs your decision
+
+*Pruned by SW-12, 2026-12-22. Everything removed is verbatim in ACTIVE_QUEUE_ARCHIVE.md.*
+
+**Open, each with the window's recommendation:**
+
+1. **Pause new main-line engine depth for ten waves?** Recommended: **yes, narrowly.** Stop engine work whose only goal is to beat the mid. Keep engines running as inputs, keep every frozen test, and keep PAM and factor splits, because they are tested as routes, not as forecasts (none has been shown to change a route yet). It narrows your DEPTH pillar, so nothing changes until you say so.
+2. **Combo ledger or trade tape first, for box memory and disk?** Recommended: **combo ledger.** It is light, and it can kill the "sell long combos" idea in about 14 nights if there is no volume.
+3. **Drop `archive_dense_install`?** Recommended: **yes, shelve it.** Its gate needs disk under 80% after 30 days; today's rate gives about 92%.
+4. **Closing-line rule for the earned NFL spread leaf (W147.3, open since 12-05, missing from SW-11's list).** Measure it against the last archived mid before kickoff. Recommended: **yes**, as a dated amendment; the frozen definition can never be measured for this leaf.
+5. **Hard Rule 9 wording against ADR-0068.** Recommended: **close it.** The ADR already says both stand: the band is set by horizon, and the model decides which band's tree a bet uses. One sentence in the rule fixes it.
+6. **Move the stale Mac checkout (GG-2054).** Recommended: **yes.** It is 1,873+ commits behind and has already swallowed two blocks. The window does it; nothing is deleted.
+
+**Coming, nothing to decide now:** if selling combos survives Wave 179, whether to build a G6 path for a very small real quoting test.
+
+**Housekeeping:** Muse's GitHub token expires about 2027-02-28.
+
