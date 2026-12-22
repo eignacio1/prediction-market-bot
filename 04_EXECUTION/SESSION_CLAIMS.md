@@ -1842,3 +1842,4 @@
 | 2026-12-22T19:42:36Z | TBD | STANDARD — W170.7 running inventory R1/R2 from box readbacks — FOR BREADTH (R1/R2) |
 | 2026-12-22T19:43:33Z | TBD | W170.6 land_wave.py: one integration PR per wave by script, safe merges only. PURPOSE: PLUMBING |
 | 2026-12-22T20:09:17Z | W170.6 | CLOSED — merge confirmed, HEAD (16231f2) is ancestor of origin/main — PR #860: land_wave.py + tests; Wave 169 replay matches #855 (OPEN 87) |
+| 2026-12-22T20:13:11Z | W170.1 | CLOSED — merge confirmed, HEAD (0b2b310) is ancestor of origin/main — market calibration merged (PR 859); thin net survivor; prereg drafted, not frozen; flb_confirm_read TO RUN |
