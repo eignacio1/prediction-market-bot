@@ -3202,6 +3202,7 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Opened:** 2026-12-21 · W168.1 · **Pillar:** BREADTH
 **What:** box result `20261222T040659Z_board_draws_scratch_run`: NBA built 0 of 3, `ValueError: No objects to concatenate` on every game.
 Inferred cause (not verified on the box): `nba_engine/live.py` `load_history` finds no schedule / team_box parquet under `NBA_EVENTS/raw`.
+GG-2163 pointed the default there, and the live `nba_engine` crons pass the same `--raw`; what that directory holds on the box was not listed.
 **Fix:** put the raw files the loader needs on the box, or point the loader at what the box holds.
 **Close when:** a box NBA producer run writes draws for its next slate.
 **Measure:** NBA games with draws on the box (0 / 3 on 12-22).
