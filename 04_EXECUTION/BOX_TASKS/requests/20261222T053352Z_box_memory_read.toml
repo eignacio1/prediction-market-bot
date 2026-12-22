@@ -1,0 +1,2 @@
+task = "box_memory_read"
+note = "W169.6 GG-2014: OOM kills and free memory, last 24 h"
