@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "12_EXPLORATORY"))
 from _fence import safe_out  # noqa: E402
+from prediction_market_bot import io_jsonl  # noqa: E402
 from prediction_market_bot.nfl_engine import board_v2 as B2, combo_price as CP, player_layer as PL  # noqa: E402
 from prediction_market_bot.nfl_engine.draws_adapter import roster_asof  # noqa: E402
 from prediction_market_bot.pregame_shadow.nfl_schedule_index import kalshi_to_nflverse as to_nfl  # noqa: E402
@@ -45,12 +46,11 @@ def quotes(archive: Path, games: list) -> dict:
     index = {(g["date"], g["away"], g["home"]): g for g in games}
     for day in sorted(by_day):
         p = archive / f"prices_{day}.jsonl"
-        p = p if p.exists() else p.with_name(p.name + ".gz")
-        if not p.exists():
+        if not (p.exists() or p.with_name(p.name + ".gz").exists()):
             print("MISSING price archive", day)
             continue
-        with (gzip.open if p.suffix == ".gz" else open)(p, "rt") as fh:   # ledger-read-ok: offline measurement, streamed
-            for line in fh:
+        if True:   # io_jsonl reads plain or compressed days (test_w119_4_readers)
+            for line in io_jsonl.iter_lines(p):
                 if '"KXNFL' not in line:
                     continue
                 r = json.loads(line)
