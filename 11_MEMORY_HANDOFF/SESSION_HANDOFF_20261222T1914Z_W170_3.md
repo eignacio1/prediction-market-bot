@@ -40,3 +40,8 @@ Nothing.
 ## NOT VERIFIED
 NFL player props (none measurable); Kalshi settlement for a player who does not play; fill depth; trade prints (end 11-08, unused);
 "not the season starter" is not the market's expectation. Spread paths include games from 12-14; no H-POOLED-1 arm P&L computed.
+
+## CLOSE-OUT NOTE
+- Strategic decisions: none. Claimed STANDARD, closed MICRO (no src/, no decision, no GG/ADR).
+- The 19:37Z W170.3 "CLOSED" claim row on main is wrong: PR #858 was still open. It came from running close_session_claim.sh in a clean main worktree, where HEAD is trivially on main. The later "MERGED: NO" row is the true state.
+- Resume: `gh pr view 858`
