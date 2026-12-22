@@ -1784,3 +1784,5 @@
 | 2026-12-22T02:38:41Z | W168.3 | W168.3 DESK-WHEN + DESK-WHAT explore rounds. PURPOSE: EXECUTION (E2, paired deployment reads) |
 | 2026-12-22T02:20:40Z | W167.4 | MERGED: NO — branch `session/20261222T004358Z-w167-4-game-routes` awaiting merge — Game-family route table measured: engine earns (vs generic) on 5 of 12, beats the mid on none; NBA routes to generic on all four; NFL spread rides the market. (commit `see PR`) |
 | 2026-12-22T01:50:12Z | W167.3 | MERGED: NO — branch `session/20261222T004356Z-w167-3-availability` awaiting merge — W167.3: NFL inactives enter player layer (PIT, unwired); teammate log loss worse, not a test. PR #840 open (commit `6194628`) |
+| 2026-12-22T02:38:57Z | TBD | W168.4 availability: NFL share redistribution + NBA playing probability. PURPOSE: DEPTH D1 |
+| 2026-12-22T02:39:06Z | W168.2 | W168.2 ledger v2 settlement + first forward score. PURPOSE: PROOF (P1/P2) |
