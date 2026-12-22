@@ -667,6 +667,11 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fixed:** #842 merged 04:05Z; terminals merged origin/w167-land-all.
 - **Rule:** WINDOW_RULES 5 already covers it (a block never needs another's unlanded result). In practice: land the previous wave BEFORE sending the next one, and make no window pushes to main while a land-all PR is in CI. No new rule.
 
+## W120 - 2026-12-22 05:40Z (SW-11, and every window before it) - the gap log had an entry rule ("everything noticed") and only one exit (proof of a fix), so it could only grow; burners reordered it; the operator made the catch
+- **What:** 192 OPEN, 181 MEDIUM / LOW, 127 older than GG-2000, 78 naming no file. No window asked whether an entry was still consequential.
+- **Fixed:** the operator's rule (DOCTRINE §7, DECISION_LOG 12-22), applied by W169.7.
+- **Rule:** none new. WINDOW_RULES 1 (truth from a fresh read) applies to the gap count too: a number nobody can act on is not a measure.
+
 ## SW-11 OWN-IT LIST (close before this window ends; tick here, not from memory)
 - [~] Main green again: the Muse test fix landed in #833 (84df0c42, 12-22 00:35Z); main's own CI run is still to be read.
 - [x] W166 landed: #830 merged; #833 merged on green 12-22 00:35Z (I merged main in first); #828 #829 #831 #832 closed "Landed via #833".

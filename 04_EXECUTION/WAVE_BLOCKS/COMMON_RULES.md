@@ -21,3 +21,7 @@ apply as always. Anything a script enforces is not repeated here.
    INTO your branch before the push. Never force-push, `git add -A` or `stash`.
 6. **Unchanged:** challenger only; Kelly 0; no real capital; the window installs; a new `PM_*` switch is classified in
    `scripts/running_inventory.py` (prepush_check fails otherwise).
+7. **Methods.** Every block's `METHODS:` line names sections of `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md`. It is light: not a PDTP run.
+   - Load them before building, and work as the leading expert in your exact problem.
+   - Search the web for current best practice on your specific question, 10 minutes at most.
+   - In the handoff, name the method you used, why, and which of the section's failure modes you checked.

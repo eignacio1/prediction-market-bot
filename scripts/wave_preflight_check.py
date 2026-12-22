@@ -65,6 +65,8 @@ def structure_findings(body: str) -> list[str]:
                 out.append(f"BLOCK {name} PURPOSE does not open with its kind: BREADTH / DEPTH / EXECUTION / PROOF / PLUMBING (WINDOW_RULES 3)")
             elif km.group(1) == "PLUMBING" and "OPERATOR-REQUESTED" not in pm.group(1):
                 fix_blocks.append(name)   # a block the operator asked for by name is his call, not window padding
+        if not re.search(r"^METHODS:.*\bM[1-9]\b", blk, re.M):
+            out.append(f"BLOCK {name} has no 'METHODS:' line naming a METHODS_LIBRARY section (M1-M9; operator 12-21 21:50 PT)")
         if "END OF BLOCK" not in blk:
             out.append(f"BLOCK {name} has no 'END OF BLOCK' line")
     if len(fix_blocks) > 1:
