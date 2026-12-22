@@ -1834,3 +1834,5 @@
 | 2026-12-22T18:58:48Z | W170.5 | CLOSED — W170.5 PDTP: no durable edge demonstrated; aim at selling long combos (paper only), then late-entry timing, then thin-market fair value (commit `1ef6f1b`) |
 | 2026-12-22T18:50:08Z | W170.4 | W170.4 DESK-MOVE momentum vs reversal, paired vs RIDE through desk harness. PURPOSE: EXECUTION (momentum arm net per contract by leaf) |
 | 2026-12-22T19:21:28Z | W170.2 | CLOSED — merge confirmed, HEAD (721f9e7) is ancestor of origin/main — Ladder consistency check: 1 net violation in 761 games, no arm; PR #857 open |
+| 2026-12-22T19:23:37Z | W170.2-ADDON | W170.2 add-on: prints check on ladder violations; proof_scoreboard.py + box key. PURPOSE: PROOF P1/P2/P3 |
+| 2026-12-22T19:37:14Z | W170.3 | CLOSED — merge confirmed, HEAD (641b6ec) is ancestor of origin/main — availability news is a pre-game prior, not a timing edge; Muse schedule recommendation written; PR 858 open |
