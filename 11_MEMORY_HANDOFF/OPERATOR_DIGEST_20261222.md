@@ -9,3 +9,14 @@
 - With both faults patched in a throwaway copy, one NFL game would get about 150 orders.
 - North star: breadth. Nothing moves until those two faults are fixed.
 - W167.5 (auto): NBA props engine was losing mostly on the player's mean; fix gains on points and threes, still behind the market, routes unchanged
+---
+
+## W167.6 (testing how we place orders)
+
+**What changed:** built the tool that compares order-placing methods on the same past opportunities. It has not run on real data yet, so there is no answer yet.
+
+**Your money:** no change, still zero real money at risk.
+
+**Your decision:** none needed.
+
+**Worth knowing:** the first real run will rest on a very small stretch of data (about two days of trade records).

@@ -4019,3 +4019,5 @@ nhl_inplay_install, data_offload_install (this also accepts MoneyPuck's terms), 
 
 | 2026-12-21 | W167.3 | NFL inactives enter the player layer as a versioned point-in-time input but stay unwired: the pro-rata redistribution made teammate log loss worse (descriptive, 27 games, not a test). No `nfl:practice` family: Muse states no fields. |
 | 2026-12-22 | W167.5 | NBA player layer correction `w167_5_nba_a` (challenger, default unchanged): the loss to the mid on points / threes / assists is mostly the player mean; corrected engine beats uncorrected on points and threes (90 games, 2026-04-02..04-13), no stat beats the mid; routed to ride unchanged. `12_EXPLORATORY/nba_props_shape/RESULT_W167_5.md`. |
+
+| 2026-12-21 | W167.6 | Judgment call, not operator doctrine: the first DESK-HOW round reads settled shadow rows routed by router v1, not the challenger ledger v2 rows II.10 names, because ledger v2 rows carry no settlement and no local ledger exists. Frozen (SEALS) rows are dropped before routing. The window may overrule. |

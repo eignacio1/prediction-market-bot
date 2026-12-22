@@ -440,7 +440,7 @@ weight to explore." The program stays inside this scaffold (I.1 five fields, I.2
 
 | ID | Claim | Locus | Arm | Test | Status | Evidence | Consequence / reopen |
 |---|---|---|---|---|---|---|---|
-| DESK-HOW | A placement other than taker-at-touch nets more per opportunity on the same signals | all routed families | any | W167.6 harness, then an EXPLORE round | STATED | none yet | a placement rule per family x arm, or routed to taker |
+| DESK-HOW | A placement other than taker-at-touch nets more per opportunity on the same signals | all routed families | any | W167.6 harness, then an EXPLORE round | STATED | 12-21: harness and FIELD_AUDIT built (12_EXPLORATORY/research_desk/); no round run on real rows yet (box key desk_explore_how_read) | a placement rule per family x arm, or routed to taker |
 | DESK-WHEN | Timing (hours to start, line-move state, news windows) changes net per opportunity on the same signals | all routed families | any | EXPLORE round after DESK-HOW | STATED | none yet | a time gate per leaf |
 | DESK-WHAT | Retail-priced flow (props, parlays) nets more than headline lines at the same signal strength | props, combos vs game families | any | EXPLORE | STATED | none yet | which families an arm trades |
 | DESK-WITH | Combining legs (same-game, spread + total) beats single legs net of correlation | same-game combos | POT OF GOLD / RIDE | EXPLORE | STATED | none yet | combo policy per family |
