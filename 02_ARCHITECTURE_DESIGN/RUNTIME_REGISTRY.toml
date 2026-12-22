@@ -1485,6 +1485,20 @@ schedule = "47 * * * *"
 mirrors = ["deploy/cron.props_arm_orders"]
 command = "( flock -n 9 || { exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PROPS_ARM_ORDERS=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_props_arm_orders.py >> logs/props_arm_orders.log 2>&1 ) 9>/tmp/props_arm_orders.lock"
 [[component]]
+key = "cron|53 * * * *|scripts/run_props_shape_orders.py --window-min 65"
+kind = "cron"
+source = "deploy/cron.props_shape_orders"
+status = "paused"
+reviewed = true
+purpose = "H-PROPS-SHAPE-1 / W167.2: flat $1 DEMO orders on player-prop rungs whose (sport, stat) shape route is routed (ADR-0072 placement, kelly 0, demo host only, caps $139 per event / $3616 per day, every skip counted). BUILT-OFF: not installed, and PM_PROPS_SHAPE_FAMILIES is empty. Install approved 2026-12-21 16:56 PT (props_shape_orders_install); the window runs it and flips this to live."
+pillar = "EXECUTION"
+writes = ["logs/props_shape_orders.log", "logs/props_shape_orders/orders.jsonl"]
+alarm = "none while paused. On install: staleness on logs/props_shape_orders.log older than 3h; every skip reason is a counted number in run_props_shape_orders.py --read"
+max_age_h = "3"
+schedule = "53 * * * *"
+mirrors = ["deploy/cron.props_shape_orders"]
+command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"props_shape_orders\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/props_shape_orders.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_props_shape_orders.py --window-min 65 >> logs/props_shape_orders.log 2>&1 ) 9>/tmp/props_shape_orders.lock"
+[[component]]
 key = "cron|29 13 * * *|scripts/run_nhl_event_store_refresh.py"
 kind = "cron"
 source = "deploy/cron.nhl_event_store"

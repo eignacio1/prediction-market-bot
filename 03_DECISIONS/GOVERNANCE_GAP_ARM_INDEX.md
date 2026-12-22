@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 244 of 256 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 246 of 258 are auto and unreviewed.
 
-**Counts:** Core=183 (145 OPEN), MLB=21 (7 OPEN), NBA=30 (20 OPEN), NHL=22 (16 OPEN) — 256 live gaps.
+**Counts:** Core=185 (147 OPEN), MLB=21 (7 OPEN), NBA=30 (20 OPEN), NHL=22 (16 OPEN) — 258 live gaps.
 
-## Core (183)
+## Core (185)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -189,6 +189,8 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2092 — OPEN · MEDIUM _(auto)_: NFL player legs are conditionally independent given the game draw: QB x receiver parlays are priced 4-5c too l
 - GG-2161 — OPEN · MEDIUM _(auto)_: the NFL price archiver has no pre-slate pull: a game's newest ladder rung is up to ~25 h old when the board-dr
 - GG-2156 — OPEN · MEDIUM _(auto)_: Kalshi's live batch candle endpoint answers EMPTY for markets settled before the historical cutoff (2026-10-21
+- GG-2162 — OPEN · HIGH _(auto)_: NFL draws key players by gsis id, the pricer looks them up by Kalshi code: every NFL player-prop rung misses
+- GG-2163 — OPEN · HIGH _(auto)_: NFL draws carry no tip time: every NFL board prop row has band None
 
 ## MLB (21)
 
