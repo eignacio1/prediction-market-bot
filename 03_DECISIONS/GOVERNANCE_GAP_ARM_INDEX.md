@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 237 of 248 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 236 of 247 are auto and unreviewed.
 
-**Counts:** Core=176 (141 OPEN), MLB=20 (6 OPEN), NBA=31 (21 OPEN), NHL=21 (15 OPEN) — 248 live gaps.
+**Counts:** Core=176 (141 OPEN), MLB=20 (6 OPEN), NBA=30 (20 OPEN), NHL=21 (15 OPEN) — 247 live gaps.
 
 ## Core (176)
 
@@ -206,7 +206,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2065 — OPEN · LOW _(auto)_: visual_tree_data parses fill_join_read with its own regex that lists only ALL / NBA / NFL / NHL / MLB, so the 
 - GG-2075 — OPEN · MEDIUM _(auto)_: COMMON_RULES_W154 rule 3 and block 154.4 disagree on NBA / NHL rows before 2026-11-12, so the family CLV reade
 
-## NBA (31)
+## NBA (30)
 
 - GG-027 — OPEN · LOW: PAM Integration Incomplete Across Bands: T2/T3/T5 Have No Archetype Wiring; Environment Classifier Not Built
 - GG-056 — PLAN ACCEPTED · MEDIUM: NBA Main Pool Dormant at 24.9% Drawdown; No Reactivation Plan Before October Resume
@@ -233,7 +233,6 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2016 — OPEN · LOW _(auto)_: NBA matchup class has no point-in-time shot-zone data; engine v4 uses box-score proxies and assumes orthogonal
 - GG-2038 — OPEN · LOW _(auto)_: Legacy NBA paper paths and the lineup-window capture hit the ESPN 403 and say nothing (W139.1)
 - GG-2040 — OPEN · MEDIUM _(auto)_: The vendored NBA schedule is a snapshot: no refresh path, no amendment feed, scope limited to the regular seas
-- GG-2046 — OPEN · HIGH _(auto)_: NBA PAM (H-DEPTH-PAM-7) and archive (H-DEPTH-ARCH-1) splits log only `unknown`: no NBA roster / rotation provi
 - GG-2070 — OPEN · MEDIUM _(auto)_: Muse's NBA lineups source (parlae.io) is gone: both 12-08 slots MISSED, and no NBA lineup or referee snapshot 
 - GG-2081 — OPEN · MEDIUM _(auto)_: Two pot-of-gold writers have no memory or disk bound the window can read: the NBA combo run line carries no RS
 - GG-2091 — OPEN · LOW _(auto)_: NBA player points over-link to the team total and teammates' points are too negative; the latent-scale route t
