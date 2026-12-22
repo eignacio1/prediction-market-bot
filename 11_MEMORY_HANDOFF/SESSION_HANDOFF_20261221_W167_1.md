@@ -44,6 +44,13 @@ looks 53/105/158/210. NFL cannot pass look 1 this season. Look scorer: `scripts/
 5. Families: set `PM_ENGINE_ORDER_FAMILIES` (series tickers or market types) from 167.4's route table, e.g. a line in
    `deploy/demo_fill.env`. Until then, and until the board challenger is scheduled, the installed line places nothing.
 
+## Close-out
+- Strategic decisions: none new (the W167.1 DECISION_LOG row stands).
+- Merge: **MERGED: NO**, PR #839 is the window's to merge (Hard Rule 17). Pre-push CLEAN, 1190 passed.
+- TODO_NEXT / MEMORY_BANK / PLAN not touched (not this block's files). G6 bet count not re-checked.
+- Pending first: merge #839, run `engine_orders_replay_read`.
+- Resume: `git checkout session/20261222T004355Z-w167-1-engine-orders`, read this file and the PREREG.
+
 ## Limits to know
 - d6_read does not count engine orders (separate log). The Live Terminal on main already reads this log (`ORDER_STREAMS` in `scripts/web_dashboard.py`).
 - The other-stream skip is one-way: the game-arm or props cron can still order a market after this stream did.
