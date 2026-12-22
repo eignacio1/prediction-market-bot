@@ -1794,3 +1794,7 @@
 | 2026-12-22T01:50:12Z | W167.3 | MERGED: NO — branch `session/20261222T004356Z-w167-3-availability` awaiting merge — W167.3: NFL inactives enter player layer (PIT, unwired); teammate log loss worse, not a test. PR #840 open (commit `6194628`) |
 | 2026-12-22T02:50:00Z | W168.2 | MERGED: NO — branch `session/20261222T023723Z-w168-2-ledger-settle` awaiting merge (stacked on #842) — ledger v2 settlement + forward scorer built; 0 rows settled (ledger is box-only); keys TO RUN: board_ledger_settle_run, board_ledger_settle_read, board_forward_score_read. (commit `see PR`) |
 | 2026-12-22T04:09:27Z | W168.2 | MERGED: NO — branch `session/20261222T023723Z-w168-2-ledger-settle` awaiting merge — W168.2: board challenger rows can now be settled and scored forward; none settled or scored yet (ledger is box-only) (commit `17cb898`) |
+| 2026-12-22T05:12:20Z | GG TBD | W169.4 engine gap as tree split (challenger), runner bands, NFL availability switch. PURPOSE: DEPTH D5(b)/D6 |
+| 2026-12-22T05:13:04Z | H-COMBO-FADE-1 | W169.1 settle RFQ combo quotes vs engine vs result. PURPOSE: PROOF (P1/P2) |
+| 2026-12-22T05:13:08Z | W169.2 | W169.2 Program DESK EXPLORE->CONFIRM: Gate 1 audit, pre-registrations, forward scorer desk_confirm_read. PURPOSE: PROOF (P1/P3) |
+| 2026-12-22T05:14:51Z | TBD | W169.3 NBA producer: box 0-games fix, level correction, availability switch — PURPOSE: DEPTH |
