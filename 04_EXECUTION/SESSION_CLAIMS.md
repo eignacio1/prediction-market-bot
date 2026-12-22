@@ -1863,3 +1863,4 @@
 | 2026-12-22T22:42:28Z | W171.1 | STANDARD — W171.1 forward look ledger: one outcome-blind read that turns unread and passed looks red — PURPOSE: PROOF (P3, P1) |
 | 2026-12-22T22:42:37Z | W171.4 | W171.4 thin-book fair value from liquid rungs (thesis T3). PURPOSE: PROOF |
 | 2026-12-22T22:42:29Z | W171.3 | STANDARD — W171.3 box memory (combo writer <150 MB) + disk (ride-board log, idle MLB logs) + switch order — FOR PLUMBING (R1/R2) |
+| 2026-12-22T22:42:41Z | W171.5 | W171.5 pooled NBA depth (PAM + rest) routing vs market-state routing. PURPOSE: DEPTH D5(b) |
