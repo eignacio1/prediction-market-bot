@@ -68,7 +68,8 @@ don't apply any of them. It's the same as almost having no rules." So:
    - The next wave is drafted only when he asks, after the current one finishes, and sent within about 15 minutes. No separate auditor
      agent (operator 12-16: "Just do your work brother. I'm sick of having to give you training wheels with each wave. I'd prefer to let
      you fly"). "DONT WASTE TOKENS."
-   - At each close, from fresh box reads: the distance table, box memory, `claude_md_now.py --write` and CLAUDE.md's window lines.
+   - At each close, from fresh box reads: the distance table, box memory, `claude_md_now.py --write`, CLAUDE.md's window lines and the
+     Visual Dashboard narrative (`04_EXECUTION/visual_dashboard/`, W118).
    - The closed NOW goes verbatim to `ACTIVE_QUEUE_ARCHIVE.md` before it is overwritten.
    - Heavy reads run one at a time, outside 16Z-04Z.
    - The queue reaches him as a file card whenever it changes.

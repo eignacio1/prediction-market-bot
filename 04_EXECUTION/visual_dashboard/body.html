@@ -61,22 +61,22 @@
 <!-- ============================================================ STATE -->
 <section id="state">
   <div class="hero">
-    <div class="eyebrow">State of the system · 2026-11-26 · Wave 130 closed · SW-9 → SW-10</div>
-    <h2>Every market gets an arm from the router, 18 cells are wired end to end, and the order paths now reach the retail flow the doctrine names first: props and parlays.</h2>
-    <p><strong>NFL, NBA and NHL are in season</strong>; MLB is idle with its 2027 board frozen before its first row. The <strong>router
-    places demo orders</strong> in all three sports (ADR-0072, flat demo stakes, real fills, kelly 0): since the 11-06 epoch NBA 1,686,
-    NFL 18 and NHL 316 YES-side orders. <strong>Parlays</strong> now go through Kalshi's RFQ in demo every day (installed 11-26), and the
-    <strong>14 kept NBA props leaves</strong> have a demo order path waiting on your approval. The edge-location program found where edge is
-    not: gross effects appear and <strong>fall below one round cost on the most-watched lines</strong>. <strong>No arm clears zero after
-    real costs yet</strong>, so execution is the weakest pillar. Depth moved: C2, PAM-3 and EXP-047-S all SUPPORTED on NBA props inputs,
-    and <strong>469 NBA players have a point-in-time PAM archetype</strong> — PAM is "not even 1/4 built out yet" (you, 11-24). A null is a
-    routing result, never a verdict on a sport. <strong>$0 real capital.</strong></p>
+    <div class="eyebrow">State of the system · 2026-12-22 · Wave 166 closed, Wave 167 issued · SW-11</div>
+    <h2>Every sport has an engine pricing its board, and in Wave 167 those prices start making decisions: engine-routed demo orders, props priced by their measured shape, and Muse's availability files feeding the engines.</h2>
+    <p><strong>NFL, NBA and NHL are in season</strong>; MLB is idle until 2027. The engines price our cells (NFL and NBA producers; NHL
+    built 9 of 9 games on the box at 168 MB, 12-19), but <strong>until now no engine price chose an arm</strong>: the router only logged the
+    engine's route beside the serving one, and every board row routed no bet until #833 fixed its missing start time. Wave 167 changes
+    that on demo. <strong>Props</strong> have a measured route table (166.1): NFL receiving yards and receptions on the engine, rushing yards on a
+    hurdle, the rest generic; NBA rebounds on the engine (84 games). <strong>Demo fills</strong> stay thin: 5 of 308 and 13 of 370 orders on the first
+    two nights of demo-book pricing (12-17, 12-18), so execution is measured from history too (the backfill). <strong>Muse</strong> runs on a
+    hard-capped plan (31 runs Dec 23–28) and its live feed reaches the bot again since 12-21. A null is a routing result, never a verdict on
+    a sport. <strong>$0 real capital.</strong></p>
     <div class="meta">
-      <span class="chip good"><i></i>72 / 129 cells logging</span>
-      <span class="chip info"><i></i>D6 18 / 129 wired · NBA 7 · NHL 7 · NFL 4</span>
-      <span class="chip info"><i></i>Parlays via RFQ live · props orders built</span>
-      <span class="chip warn"><i></i>0 arms net of costs yet</span>
-      <span class="chip warn"><i></i>H-EXEC-4 first look 12-01</span>
+      <span class="chip good"><i></i>77 / 171 cells logging</span>
+      <span class="chip info"><i></i>Engines price NFL · NBA · NHL boards</span>
+      <span class="chip warn"><i></i>Engine prices decide: from Wave 167</span>
+      <span class="chip warn"><i></i>Demo fills 1.6% → 3.5%</span>
+      <span class="chip info"><i></i>H-POOLED-1 counting since 12-14</span>
       <span class="chip mute"><i></i>$0 real capital · kelly 0.0</span>
     </div>
   </div>
@@ -84,23 +84,23 @@
   <div class="grid g4">
     <div class="tile" style="--accent:var(--s1)">
       <div class="k">Breadth · cells logging</div>
-      <div class="v">72<small> / 129</small></div>
-      <div class="n">71 shadow + 1 active. +8 NFL in-play cells (installed 11-26). Props: 5 families; parlays 0 → 1 (combo shadow installed 11-26). 4 of 5 bands (no T5).</div>
+      <div class="v">77<small> / 171</small></div>
+      <div class="n">76 shadow + 1 active; 91 registered, not built (registry, read from the code 12-22). Props route table: 10 (sport, stat) rows + 11 combo families (166.1).</div>
     </div>
     <div class="tile" style="--accent:var(--warn)">
-      <div class="k">Depth · wired end to end (D6)</div>
-      <div class="v">18<small> / 129</small></div>
-      <div class="n">NBA 7/28 · NHL 7/21 · NFL 4/32 · MLB 0/42 · multi 0/6 (box 11-26 03:15Z). D5(b) applied: NFL 18 of 26, NBA 11 of 17, NHL 8 of 12.</div>
+      <div class="k">Depth · engines on the board</div>
+      <div class="v">3<small> sports</small></div>
+      <div class="n">NFL, NBA, NHL producers. Engine beats the best generic on NFL rec yds / receptions and NBA rebounds; NHL props generic. D6 not recomputed since 12-09: the window's 04Z box read refreshes it.</div>
     </div>
     <div class="tile" style="--accent:var(--crit)">
       <div class="k">Execution · demo fills</div>
-      <div class="v">44<small> looked up</small></div>
-      <div class="n">41 NBA (+1.0¢ a contract before fees) · 3 NFL · 0 of 316 NHL looked up · 2 combos settled. The lookup ran out of budget, so fills are understated.</div>
+      <div class="v">3.5<small>%</small></div>
+      <div class="n">13 of 370 on night 2 of demo-book pricing (5 of 308 on night 1). Backfill calibration: 22 of 13,677 orders decidable so far; the net per arm runs on the box tonight.</div>
     </div>
     <div class="tile" style="--accent:var(--ink-3)">
-      <div class="k">Proof · next look</div>
-      <div class="v">12-01</div>
-      <div class="n">H-EXEC-4 first look (frozen). 25 / 49 cells at a scored look; 25+ verdicts routed. EXP-045 reads 2027-01-12.</div>
+      <div class="k">Proof · frozen tests</div>
+      <div class="v">3<small> frozen</small></div>
+      <div class="n">H-POOLED-1 (MODEL_FADE pooled, n_max 587, from 12-14) · H-EXEC-4 (demo fills from 11-20) · router-v2 / LEAF-MAP-FWD. Wave 167 adds H-ENGINE-ORDERS-1 and H-PROPS-SHAPE-1.</div>
     </div>
   </div>
 
@@ -109,7 +109,9 @@
       <h3>What is proven</h3>
       <div class="cap">Claims that survived a pre-registered test or a direct measurement.</div>
       <ul style="margin:0; padding-left:17px; font-size:12.6px; color:var(--ink-2); line-height:1.75">
-        <li><b>The router routes and orders</b>: arm orders reach Kalshi's demo venue in three sports; 18 cells pass all seven D6 layers on the box.</li>
+        <li><b>The router routes and orders</b>: arm orders reach Kalshi's demo venue in three sports; 18 cells passed all seven D6 layers on the box (11-26 read).</li>
+        <li><b>Prop shape is measured per stat</b> (163.2, 164.4, 165.4, 166.4): the engine beats the best generic family on NFL receiving yards and receptions and on NBA rebounds; NHL props and the other NBA stats price best generic. Frozen as a route table (166.1).</li>
+        <li><b>The NHL engine runs on the box</b>: 9 of 9 games built, 168 MB, 26 s (12-19).</li>
         <li><b>NBA props inputs improve out of sample</b>: C2 usage shift (2023-24), PAM-3 stability shrinkage (2023-25), EXP-047-S (2025-26) — all SUPPORTED, 4 of 4 stats. Calibration, not money yet.</li>
         <li><b>Gross effects die at the cost line</b> on the most-watched markets (H1–H4, H-EDGE-5): the reason the build turned to retail flow.</li>
         <li><b>The NFL live feed works from the box</b> (rtt 0.2 s); a scoring play takes a median 120 s to move Kalshi 3¢.</li>
@@ -131,11 +133,11 @@
       <h3>What is unknown</h3>
       <div class="cap">Being built or measured now — not assumed either way.</div>
       <ul style="margin:0; padding-left:17px; font-size:12.6px; color:var(--ink-2); line-height:1.75">
-        <li>Whether any arm clears zero on <b>real fills</b> — the first answers come from the props and parlay demo orders.</li>
-        <li>What <b>H-EXEC-4</b> says on 12-01 (frozen).</li>
-        <li>Whether <b>PAM archetype × opponent archetype</b> (H-DEPTH-PAM-5) beats EXP-047-S on forward rows.</li>
-        <li>The NFL in-play <b>live feed lag</b> on a real slate (11-26).</li>
-        <li>Whether <b>NHL depth</b> (goalie, referee, availability) changes any leaf at ~370 games.</li>
+        <li>Whether engine-routed demo orders net above zero per filled contract (H-ENGINE-ORDERS-1, Wave 167.1).</li>
+        <li>Which game families the engine prices better than the market, per sport (167.4); the engine trades only those.</li>
+        <li>Whether Muse's NFL inactives move engine prices enough to matter (167.3).</li>
+        <li>What each arm costs after fees and spread, from the execution backfill (net per arm runs on the box tonight).</li>
+        <li>Whether the NBA engine can beat the generic families beyond rebounds (167.5).</li>
       </ul>
     </div>
   </div>
@@ -615,7 +617,9 @@
       <h3>Operating</h3>
       <ul style="margin:0; padding-left:17px; font-size:12.5px; color:var(--ink-2); line-height:1.8">
         <li><b>Purpose before work</b> (Hard Rule 12): name the measure a block moves, report what moved.</li>
-        <li>Three blocks a wave (four when catching up), each three parts, ~130 minutes (the 10-30 rule); Sonnet by default, Haiku for mechanical work.</li>
+        <li>Wave size is your ask; one question per block ending in rows or a number, ~3 h, at most one fix block; Sonnet. Checked by <code>wave_preflight_check.py</code>.</li>
+        <li><b>Terminals never wait on CI</b> (Hard Rule 17): one clean prepush check, one push, PR, handoff, end; the window merges on green.</li>
+        <li>The window keeps ten judgment rules (WINDOW_RULES.md, 12-21); every rule a script can check lives in the script.</li>
         <li>Merge ≠ deploy ≠ activation — fixed means the running process has it.</li>
         <li>Check every premise against logs and data before building on it.</li>
         <li>t4-mlb restarts only when its code changed and no game is live.</li>

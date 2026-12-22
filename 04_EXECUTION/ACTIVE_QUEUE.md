@@ -87,7 +87,7 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 
 ---
 
-## ▶ NOW — WAVE 167 · SW-11 · five Sonnet blocks, 167.1-167.5 (operator 12-21 16:06 PT: "Give me 5 to send for the next wave")
+## ▶ NOW — WAVE 167 · SW-11 · six Sonnet blocks, 167.1-167.6 (operator 12-21 16:06 PT: "Give me 5 to send for the next wave"; 167.6 added 17:05 PT: "give me a separate block so another term can build out the code")
 
 **Wave 166 close (12-22 ~00:30Z).** All five landed: #830 merged; #828, #829, #831 and #832 land as one PR, #833, which also carries the
 Muse test fix. Built, measured locally, and **not yet run on the box**: prop rows by shape (166.1), NFL same-game correction w166_2_nfl_a
@@ -105,9 +105,10 @@ demo, where it is measured, and finds where the engine earns that right.
 - props priced by the measured shape place demo orders (167.2);
 - Muse's availability files become engine inputs, point-in-time (167.3);
 - where the engine earns at the market's level, per sport and game family (167.4);
-- the NBA engine earns beyond rebounds (167.5).
+- the NBA engine earns beyond rebounds (167.5);
+- the research desk: a thesis registry and a paired policy replay harness, then its first round (167.6).
 
-**Pillars:** EXECUTION E1-E3 (167.1, 167.2) · BREADTH B4 (167.2) · DEPTH D1 / D5(b) / D6 (167.3, 167.5) · PROOF (167.4).
+**Pillars:** EXECUTION E1-E3 (167.1, 167.2) · BREADTH B4 (167.2) · DEPTH D1 / D5(b) / D6 (167.3, 167.5) · PROOF (167.4, 167.6).
 
 **Dependencies:** none. 167.1 and 167.2 read their allowed families from a switch, and the window sets it from 167.4's route table
 after landing. No block waits on another.
@@ -123,6 +124,7 @@ of the anchor acceptance, the props score and the backfill net all died on memor
 | 167.3 | `src/prediction_market_bot/archive_intake/snapshots.py` (nba:lineups contract, new nfl:practice family), `src/prediction_market_bot/nfl_engine/player_layer.py` (availability input, versioned), new `12_EXPLORATORY/availability_pit/` |
 | 167.4 | new `src/prediction_market_bot/board_draws/game_routes.py`, `12_EXPLORATORY/board_anchor/` (local runs and results) |
 | 167.5 | the NBA engine's player layer (new versioned correction only), `12_EXPLORATORY/nba_props_shape/` |
+| 167.6 | new `src/prediction_market_bot/research_desk/`, new `scripts/desk_explore.py`, new `12_EXPLORATORY/research_desk/`, their tests and box key |
 
 `scripts/box_tasks.py` and `deploy/demo_fill.env` are shared: each block adds only its own keys and lines and keeps everyone else's. Merge
 main in before the push.
@@ -273,6 +275,47 @@ model.
    intervals and n. Update the route row in your result file. Do not edit `prop_shapes.py`, the frozen table; the window applies it.
 
 Handoff: the cause per stat with its share, the correction, re-scored rows, and what was not verified.
+END OF BLOCK
+```
+
+---
+
+### W167.6 — THE RESEARCH DESK: THESIS REGISTRY + PAIRED POLICY REPLAY, FIRST ROUND (DESK-HOW)
+
+```
+W167.6 - PROOF - MODEL: Sonnet - ~3 h
+PURPOSE: PROOF — Program DESK (HYPOTHESIS_DOCTRINE II.10, operator 12-21) gets its engine. Every deployment thesis is replayed on the SAME
+logged opportunities as its baseline, so the result measures the deployment choice, not the price. Ends in the first EXPLORE round's paired
+numbers for DESK-HOW (placement).
+
+READ FIRST: COMMON_RULES.md; HYPOTHESIS_DOCTRINE II.10 (sources, axes, zones, gates, BH q = 0.10); the board
+https://claude.ai/artifact/E2NbuqVdaRpK22buus2toj; `src/prediction_market_bot/board_draws/challenger.py` (ledger v2 rows);
+`12_EXPLORATORY/exec_backfill/` (backfill, `sealed.py` SEALS); `src/prediction_market_bot/decision_trees/arm_orders.py` (placement).
+
+1. **Field audit first.** For each axis (What, When, How, How much, With what, Exit), check which fields the ledger v2 rows and the
+   backfill carry: price at decision, book top and depth, time to start, line move, fee, settlement. Write the result as a table
+   in a new `12_EXPLORATORY/research_desk/FIELD_AUDIT.md`. An axis that lacks its fields is reported as missing, never faked.
+2. **Thesis registry.** A new `src/prediction_market_bot/research_desk/theses.py`: a `Thesis` dataclass with id, source, axis, locus,
+   mechanism, arm, baseline policy, candidate policies, measure, consequence, zone and status.
+   It loads from a new `12_EXPLORATORY/research_desk/theses.toml`. A test fails if any DESK row in II.10 has no entry, or if an entry has no mechanism or no
+   baseline.
+3. **Paired replay harness.** A new `src/prediction_market_bot/research_desk/replay.py`:
+   - a policy is a function (opportunity, book state) → order or none;
+   - fills and costs come from the execution backfill: taker fills exact, resting fills as a sure / maybe range, reported both ways;
+   - it returns the per-opportunity difference versus the baseline policy, with a game-clustered 95% interval and n;
+   - rows in the frozen tests' populations (SEALS) are excluded, with a test that proves it.
+4. **EXPLORE runner.** A new `scripts/desk_explore.py <thesis-id>` runs every candidate against the baseline and applies
+   Benjamini-Hochberg at q = 0.10 across the round. It writes `12_EXPLORATORY/research_desk/rounds/<date>_<id>.json` and `.md`, every line
+   labelled EXPLORATORY.
+5. **First round, DESK-HOW (the number).** Baseline: taker at the touch. Candidates:
+   - rest at the touch for 20, 60 and 300 s;
+   - one tick inside for 60 s;
+   - cross only when the edge after the spread is above zero.
+
+   Report per family × arm: paired net per opportunity, interval, n and BH survivors. Run it on your machine where the backfill data is
+   local, 60 minutes at most. Otherwise add a new box key `desk_explore_how_read` (read-only, MemoryMax 300M) and list it TO RUN.
+
+Handoff: the field audit, the registry entries, the round's table (or TO RUN with the key), and what was not verified.
 END OF BLOCK
 ```
 

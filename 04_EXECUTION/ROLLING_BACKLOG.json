@@ -1277,6 +1277,18 @@
       "why": "W155.5 paused it 2026-12-09 (operator-approved 12-08 22:14 PT: 133 MB at the evening's lowest hour, MLB idle, memory is the gate in front of the NFL ARITH cells, NHL in-play install, props demo orders and Muse logging keys). Every restart path reads the paused status (deploy_restart_policy.t4_mlb_pause), so it stays down until the registry says live. Needs a start box task or the operator's hand; no start task exists yet. | W155.5.",
       "source": "W155.5",
       "order": 102
+    },
+    {
+      "id": "B-206",
+      "order": 103,
+      "status": "NOW",
+      "lane": "quant",
+      "rank": "execution",
+      "wave": "167",
+      "title": "Research desk: Program DESK (deployment theses tested in explore / confirm / deploy zones, paired against a baseline on the same logged opportunities). W167.6 builds the thesis registry and the policy replay harness; later waves explore How / When first, then What / With what, then How much (research only)",
+      "measure": "PROOF P1-P3 (theses at a scored look) and EXECUTION E2 (net per contract by policy); DEPTH D3 (challengers ready per arm)",
+      "why": "Operator 12-21 17:02 PT: a quant / market research set-up 'built on exploring a multitude of different deployment hypothesis', 'dynamic enough to iterate with progress as granularity becomes clearer but ... enough shape that structurally the hypotheses hold enough weight to explore'. Whiteboard: https://claude.ai/artifact/E2NbuqVdaRpK22buus2toj",
+      "source": "operator 2026-12-21 17:02 / 17:05 PT; HYPOTHESIS_DOCTRINE II.10"
     }
   ]
 }

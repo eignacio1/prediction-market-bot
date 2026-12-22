@@ -467,12 +467,24 @@ def _router_arm(r: dict) -> str | None:
     return str(a).upper() if a else None
 
 
+# (stream label, directory under logs/) for every demo order stream that writes the arm_orders event schema
+# (arm_order / arm_would_order / arm_skip). A stream whose log does not exist yet adds nothing.
+ORDER_STREAMS = (("arm", "arm_orders"), ("props", "props_arm_orders"), ("engine", "engine_arm_orders"),
+                 ("props_shape", "props_shape_orders"))
+
+
 def _arm_orders(d: Path) -> dict:
     """D6 layer 7 (W112.3): the router's arm driving demo orders - logs/arm_orders/orders.jsonl. The switch state comes
     from the code that reads it (off / dry / on); every row is kept so a skip is as visible as an order."""
     keep = ("ts", "event", "reason", "sport", "ticker", "market_type", "band", "arm", "leaf_id", "side", "price_yes",
             "stake_usd", "ok", "error", "adr0072_assignment", "mode")
-    rows = [{k: r.get(k) for k in keep} for r in _load_jsonl(d / "arm_orders" / "orders.jsonl", tail=3000)]
+    rows = []
+    for stream, sub in ORDER_STREAMS:  # 2026-12-22: every demo order stream, not only the router's game markets
+        for r in _load_jsonl(d / sub / "orders.jsonl", tail=3000):
+            x = {k: r.get(k) for k in keep}
+            x["stream"] = stream
+            rows.append(x)
+    rows.sort(key=lambda r: str(r.get("ts") or ""))
     for r in rows:
         r["arm"] = ARM_NAMES.get(str(r.get("arm") or "").upper(), r.get("arm"))
     mode = None
@@ -484,7 +496,7 @@ def _arm_orders(d: Path) -> dict:
         mode = None
     per: dict = {}
     for r in rows:
-        a = str(r.get("arm") or "?")
+        a = str(r.get("arm") or "?") if r.get("stream") == "arm" else f'{r.get("stream")}:{r.get("arm") or "?"}'
         x = per.setdefault(a, {"orders": 0, "would": 0, "skips": 0, "refused": 0})
         ev = r.get("event")
         if ev == "arm_order":
@@ -2514,9 +2526,9 @@ function fillArmOrders(d,sport,wrap,nEl,noteEl){
   if($(noteEl)) $(noteEl).innerHTML=md+' · demo only · kelly 0';
   const placed=rows.filter(r=>r.event==='arm_order'&&r.ok).length, would=rows.filter(r=>r.event==='arm_would_order').length;
   if($(nEl)) $(nEl).textContent=rows.length?`${placed} placed · ${would} would · ${rows.length-placed-would} skipped`:'—';
-  w.innerHTML=!rows.length?AW((sport?sport+' ':'')+'arm orders (logs/arm_orders/orders.jsonl) — none yet'):`<table><thead><tr><th>TIME</th>${sport?'':'<th>SPORT</th>'}<th>TICKER</th><th>ARM</th><th>LEAF</th><th>SIDE</th><th>PRICE</th><th>STAKE</th><th>RESULT</th></tr></thead><tbody>`+
+  w.innerHTML=!rows.length?AW((sport?sport+' ':'')+'demo orders (arm, props, engine, props-shape streams) — none yet'):`<table><thead><tr><th>TIME</th>${sport?'':'<th>SPORT</th>'}<th>TICKER</th><th>ARM</th><th>LEAF</th><th>SIDE</th><th>PRICE</th><th>STAKE</th><th>RESULT</th></tr></thead><tbody>`+
     rows.slice(0,150).map(r=>{const res=r.event==='arm_order'?(r.ok?'<span class="pos">placed</span>':'<span class="neg">'+esc(String(r.error||'refused').slice(0,36))+'</span>'):r.event==='arm_would_order'?'<span class="amb">would place</span>':'<span class="dim">'+esc(String(r.reason||'skip').slice(0,36))+'</span>';
-      return `<tr><td>${esc(String(r.ts||'').slice(5,16).replace('T',' '))}</td>${sport?'':`<td>${esc(r.sport||'—')}</td>`}<td class="dim">${esc(r.ticker||'—')}</td><td class="${armCls(r.arm||'')}">${esc(r.arm||'—')}</td><td class="dim">${esc(String(r.leaf_id||'—').slice(0,24))}</td>`+
+      return `<tr><td>${esc(String(r.ts||'').slice(5,16).replace('T',' '))}</td>${sport?'':`<td>${esc(r.sport||'—')}</td>`}<td class="dim">${esc(r.ticker||'—')}</td><td class="${armCls(r.arm||'')}">${esc(r.arm||'—')}${r.stream&&r.stream!=='arm'?' <span class="dim">· '+esc(r.stream)+'</span>':''}</td><td class="dim">${esc(String(r.leaf_id||'—').slice(0,24))}</td>`+
         `<td>${esc(r.side||'—')}</td><td class="r">${r.price_yes==null?'—':f4(r.price_yes)}</td><td class="r">${r.stake_usd==null?'—':'$'+(+r.stake_usd).toFixed(2)}</td><td>${res}</td></tr>`}).join('')+`</tbody></table>`; }
 function fillRouter(d){
   const rw=$('#rtWrap'); if(rw){ const rt=(d.shadow&&d.shadow.router_today)||{}, sp=Object.keys(rt).sort();
