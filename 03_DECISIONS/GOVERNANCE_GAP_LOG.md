@@ -3164,3 +3164,15 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** DONE in `quant/props_candles.py` (W164.3): `fetch_candles` and the new `fill_historical` re-read an empty ticker from /historical unless it is known to be settled on/after the cutoff; `historical_cutoff()` reads the endpoint. The copy in `12_EXPLORATORY/props_collect/ppl.py` uses it. NOT done: `props_parlays/ppl.py` still has the defect (a report-only folder; its numbers stand corrected only by the recount below).
 **Close when:** the box key `props_collect_nfl_2025` reports done and its `recount_162_2_population` (counts only, 162.2's pre-floor population) is pasted here with 162.2's 35-40% beside it; then `props_parlays` coverage is annotated as understated by that difference.
 **Measure:** PROOF (sample sizes) / BREADTH B4.
+
+### GG-2162 — the NFL board producer could not build a ladder from the price archive (found by W167.4)
+**Status:** RESOLVED (W167.4, 2026-12-21; verified on a local copy of the archive, not on the box) · **Severity:** MEDIUM
+**Opened:** 2026-12-21 · W167.4 · **Pillar:** BREADTH (B1 NFL game family)
+**What:** `board_draws/box_sources.NflBoxSource.ladders_at` read `yes_bid_dollars` / `yes_ask_dollars` / `floor_strike`; `archive_market_prices.py` writes `yes_bid` / `yes_ask` and no `floor_strike`. Every rung came out unpriced (72 of 72 games `no_ladder` in the acceptance run). Separate from GG-2161 (pull schedule).
+**Fix:** map the archive names and derive the strike from the ticker; test in `tests/test_w167_4_game_routes.py`.
+
+### GG-2163 — NBA engine draws defaulted to a raw directory without the schedule parquet (found by W167.4)
+**Status:** RESOLVED (W167.4, 2026-12-21; verified locally) · **Severity:** LOW
+**Opened:** 2026-12-21 · W167.4 · **Pillar:** DEPTH (D6)
+**What:** `board_anchor/engine_draws.py` and `scripts/board_draws_produce.py` defaulted the NBA raw path to `data/raw/nba`; the schedule is in `exp_output/NBA_EVENTS/raw`.
+**Fix:** default changed in both.

@@ -65,9 +65,16 @@ def standin(game):
     return GameDraws(h, a, {}, sport=sp, game_id=f"{sp}:{game['suffix']}", model_id="standin_generic_shape", as_of=game["decision"])
 
 
-def settle_one(g, cache, fetch):
+def _sealed_spread(g, spread_cap):
+    """W167.4: True when this game's handicap line is sealed (H-POOLED-1, tips at or after ``spread_cap``): no settlement read, no leg scored."""
+    return bool(spread_cap) and g["tip"] >= spread_cap
+
+
+def settle_one(g, cache, fetch, spread_cap=None):
     """Fill ``cache`` with Kalshi's own settlement of every game-line event of ``g`` (already-cached events are not fetched again)."""
     for fam in SERIES[g["sport"]]:
+        if fam == "SPREAD" and _sealed_spread(g, spread_cap):
+            continue
         ev = f"KX{g['sport'].upper()}{fam}-{g['suffix']}"
         if ev in cache:
             continue
@@ -78,11 +85,11 @@ def settle_one(g, cache, fetch):
         cache[ev] = got or None
 
 
-def settlements(games, cache_path):
+def settlements(games, cache_path, spread_cap=None):
     cache = json.load(open(cache_path)) if cache_path and os.path.exists(cache_path) else {}
     fetch = make_fetch(sleep=0.25)
     for g in games:
-        settle_one(g, cache, fetch)
+        settle_one(g, cache, fetch, spread_cap)
     if cache_path:
         json.dump(cache, open(safe_out(cache_path), "w"))
     return cache
@@ -141,6 +148,8 @@ def main(argv=None, source=None):
     ap.add_argument("--alt", choices=["standin"], help="a second column: the generic-shape stand-in anchored to the same main lines (anchored_standin); with --draws engine this is engine vs stand-in")
     ap.add_argument("--rows-cache", help="W166.5: JSONL checkpoint of one record per game (resumable; settlements are fetched lazily, per admitted game, and saved as they come)")
     ap.add_argument("--deadline-s", type=float, default=0.0, help="stop starting new games after this many seconds and print STATUS: INCOMPLETE (a rerun resumes from --rows-cache)")
+    ap.add_argument("--spread-cap", help="W167.4: games tipping at or after this ISO time have no spread / puck-line settlement read and no spread leg scored (H-POOLED-1)")
+    ap.add_argument("--ml-holdout", action="store_true", help="W167.4: also score the moneyline legs, with every column anchored on the main spread and total ONLY")
     a = ap.parse_args(argv)
     if a.corr and a.alt:
         ap.error("--corr and --alt are two different second columns; give one")
@@ -170,8 +179,8 @@ def main(argv=None, source=None):
         cache = json.load(open(a.cache)) if a.cache and os.path.exists(a.cache) else {}
         fetch = make_fetch(sleep=0.25)
     else:
-        cache = settlements(games, a.cache)
-    tag = code_tag()
+        cache = settlements(games, a.cache, *([a.spread_cap] if a.spread_cap else []))
+    tag = code_tag() + (f"|cap={a.spread_cap}|ml={a.ml_holdout}" if a.spread_cap or a.ml_holdout else "")
     recs = load_records(a.rows_cache, tag) if lazy else {}
     if lazy and not recs:                                    # a new (or other-code) checkpoint: start the file with its tag
         with open(safe_out(a.rows_cache), "w") as fh:
@@ -215,7 +224,7 @@ def main(argv=None, source=None):
                 rec["outcome"] = "not_admissible:no_held_out_leg"
         if rec["outcome"] == "scored":
             if lazy:
-                settle_one(gm, cache, fetch)
+                settle_one(gm, cache, fetch, *([a.spread_cap] if a.spread_cap else []))
                 if a.cache and len(recs) % 10 == 0:
                     json.dump(cache, open(safe_out(a.cache), "w"))
             res = {}
@@ -242,19 +251,31 @@ def main(argv=None, source=None):
                     rc = A.anchor(gc, main_list, decision_ts=gm["decision"], ess_floor=1.0, max_age_s=Q.DEFAULT_MAX_AGE_S)
                     wc = rc.w if (rc.status == "ok" and rc.ess >= A.default_ess_floor(gc.n)) else None
                     rec["alt_status"] = rc.status
+                w_ml = wc_ml = None
+                if a.ml_holdout:                              # W167.4: the moneyline is held out; anchor on the other main lines only
+                    other = main_q["spread"] + main_q["total"]
+                    rm = A.anchor(g, other, decision_ts=gm["decision"], ess_floor=1.0, max_age_s=Q.DEFAULT_MAX_AGE_S)
+                    w_ml = rm.w if (rm.status == "ok" and rm.ess >= floor) else None
+                    if gc is not None:
+                        rmc = A.anchor(gc, other, decision_ts=gm["decision"], ess_floor=1.0, max_age_s=Q.DEFAULT_MAX_AGE_S)
+                        wc_ml = rmc.w if (rmc.status == "ok" and rmc.ess >= A.default_ess_floor(gc.n)) else None
                 for q in qs:
-                    if q.ticker in main_t or not Q.two_sided(q) or res.get(q.ticker) not in ("yes", "no"):
+                    if not Q.two_sided(q) or res.get(q.ticker) not in ("yes", "no"):
                         continue
                     l = L.parse_ticker(q.ticker)
-                    if l.period is not None or l.kind not in ("spread", "total", "team_total"):
+                    ml = a.ml_holdout and l.kind == "ml"
+                    if l.period is not None or (not ml and (q.ticker in main_t or l.kind not in ("spread", "total", "team_total"))):
                         continue
+                    if l.kind == "spread" and _sealed_spread(gm, a.spread_cap):
+                        continue
+                    wa, wb = (w_ml, wc_ml) if ml else (w, wc)
                     y = 1.0 if res[q.ticker] == "yes" else 0.0
                     pr = P.price_leg(g, l)["p"]
-                    pa = P.price_leg(g, l, w)["p"] if w is not None else pr
+                    pa = P.price_leg(g, l, wa)["p"] if wa is not None else pr
                     mid = (q.yes_bid + q.yes_ask) / 2
-                    row = dict(game=gm["suffix"], sport=sp, kind=l.kind, ticker=q.ticker, y=y, anchored=pa, raw=pr, mid=mid, anchored_used=w is not None)
+                    row = dict(game=gm["suffix"], sport=sp, kind=l.kind, ticker=q.ticker, y=y, anchored=pa, raw=pr, mid=mid, anchored_used=wa is not None)
                     if gc is not None:
-                        row[alt_name] = P.price_leg(gc, l, wc)["p"] if wc is not None else P.price_leg(gc, l)["p"]
+                        row[alt_name] = P.price_leg(gc, l, wb)["p"] if wb is not None else P.price_leg(gc, l)["p"]
                     rec["rows"].append(row)
         recs[gm["suffix"]] = rec
         if lazy:
@@ -292,7 +313,7 @@ def main(argv=None, source=None):
                ess_share={sp: {q: float(np.quantile(v, q)) for q in (0.05, 0.25, 0.5, 0.75, 0.95)} for sp, v in esss.items()},
                fallback_share_by_floor={sp: {str(f): float(np.mean([e < f for e in v])) for f in FLOORS} for sp, v in esss.items()}, tables={})
     for key in ["all"] + sorted({r["sport"] for r in rows}):
-        for kind in ["all", "spread", "total", "team_total"]:
+        for kind in ["all", "spread", "total", "team_total"] + (["ml"] if a.ml_holdout else []):
             rs = [r for r in rows if (key == "all" or r["sport"] == key) and (kind == "all" or r["kind"] == kind)]
             if not rs:
                 continue
