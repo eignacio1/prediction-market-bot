@@ -117,3 +117,27 @@ def test_seals_this_check_computes_no_frozen_population():
         src = (REPO / "12_EXPLORATORY" / "structural_consistency" / f).read_text()
         for word in ("shadow_ledger", "SHADOW_LEDGER", "settled", "settlement_value", "decision_trees", "leaf_map"):
             assert word not in src.split('"""', 2)[2], (f, word)
+
+
+def test_print_check_needs_both_legs_traded_at_whole_size():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "12_EXPLORATORY/structural_consistency/print_check.py"
+    spec = importlib.util.spec_from_file_location("w170_print_check", path)
+    pc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pc)
+
+    def row(ticker, side, sec, price, count):
+        return {"ticker": ticker, "taker_side": side, "created_time": f"2026-11-22T19:05:{sec:08.5f}Z",
+                side + "_price_dollars": str(price), "count_fp": str(count)}
+
+    at = pc.epoch("2026-11-22T19:05:30Z")
+    rows = [row("A", "yes", 30, 0.70, 5), row("B", "no", 31, 0.26, 0.01), row("B", "no", 45, 0.24, 100),
+            row("B", "yes", 30, 0.10, 100)]
+    a, b = pc.leg_prints(rows, "A", "yes", at, 900), pc.leg_prints(rows, "B", "no", at, 900)
+    assert len(b) == 2                                   # the other side's trade is not a way to buy this leg
+    free = lambda _p: 0.0
+    assert pc.closest(a, b, free, free, 0.0)[0] == 1.0   # a fraction of a contract
+    assert pc.closest(a, b, free, free, 1.0)[0] == 15.0  # whole contracts on both legs
+    assert pc.closest(a, b, lambda _p: 0.5, free) is None

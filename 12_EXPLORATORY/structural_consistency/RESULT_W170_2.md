@@ -14,6 +14,19 @@ Before fees the books do contradict each other, but only by about 1c, almost all
 and cost 96c, 98.8c with fees (a second portfolio of the same pair also cleared). Depth at that stamp: not sampled. Re-priced on the next
 snapshot: -4.7c.
 
+## Trade prints (add-on, 2026-12-22)
+**The one violation could not be traded on the tape.** Public prints for both tickers, 15 minutes either side of the stamp
+(`print_check.py`; a print counts only if a taker bought that leg's side at that price):
+
+- **At the stamp (within 10 s):** the moneyline traded at 0.75, not the quoted 0.70, and the spread had no trade.
+- **Both legs, at least one contract each, paying after fees:** the closest two prints are **15.5 s apart** (0.71 and 0.24, +2.3c),
+  both before the stamp, while the moneyline was swinging between 0.69 and 0.77.
+- **Closer than that:** one pair 1.8 s apart, but its spread print was 0.01 contracts (+0.15c).
+
+So the snapshot caught a moving market. No survivor: **no CONFIRM pre-registration and no forward key.** Prints cannot show what a
+resting quote would have filled, so this is evidence that nobody did trade the pair, not proof that nobody could. The 1c gross
+overlaps were not checked on prints: fees already remove them.
+
 ## Per family pair
 "gross" = before fees, "net" = after. Cells are violating game-snapshots / games. "placebo" = share of game-snapshots with a violation when
 each leg's quote is taken from the previous or next snapshot instead of the same one.
@@ -85,6 +98,7 @@ Rerun: `python3 12_EXPLORATORY/structural_consistency/ladder_run.py --data <tree
 
 ## Not verified
 - **Simultaneity inside one run:** series are fetched one after another under one `run_ts`; the skew is not recorded.
+- **Prints:** fetched for the violating pair only (26,317 prints, 2 tickers).
 - **Depth:** unknown for the violation (and for every gross one): the depth file samples 1 to 2 markets per family.
 - **Between snapshots:** a contradiction that opens and closes inside about 20 minutes is invisible. "Longest" is a floor.
 - **NFL coverage is thin** (2,045 game-snapshots, the archive runs on selected days and hours), so NFL says less than NBA or NHL.
