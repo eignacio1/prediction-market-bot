@@ -8,3 +8,4 @@
 - Today it would place no orders: two faults in the NFL simulation (players filed under the wrong ID, no kickoff time) block every one.
 - With both faults patched in a throwaway copy, one NFL game would get about 150 orders.
 - North star: breadth. Nothing moves until those two faults are fixed.
+- W167.5 (auto): NBA props engine was losing mostly on the player's mean; fix gains on points and threes, still behind the market, routes unchanged
