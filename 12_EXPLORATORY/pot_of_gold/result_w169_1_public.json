@@ -1,0 +1,563 @@
+{
+ "meta": {
+  "combo_tickers_sampled": 49364,
+  "dropped": {
+   "a_leg_outside_nba_nfl_nhl": 28564,
+   "in_game_or_too_close": 6759,
+   "not_settled_yes_no:active": 2,
+   "not_settled_yes_no:scalar": 162
+  },
+  "end": "2026-12-20",
+  "hours_utc": [
+   15,
+   17,
+   19,
+   21,
+   22
+  ],
+  "lead_h": 4.0,
+  "meta": true,
+  "rows": 13877,
+  "start": "2026-11-07",
+  "window_s": 300,
+  "windows": 220
+ },
+ "tables": {
+  "all": {
+   "all": {
+    "brier": 0.0696,
+    "gap_hit_minus_price": [
+     -0.0041,
+     -0.0157,
+     0.0092
+    ],
+    "hit": 0.1015,
+    "log_loss": 0.2301,
+    "mean_price": 0.1056,
+    "n": 13877,
+    "nights": 45,
+    "other_side_net": [
+     -0.001,
+     -0.0143,
+     0.0107
+    ]
+   }
+  },
+  "games_taker_yes": {
+   "multi_game": {
+    "brier": 0.0625,
+    "gap_hit_minus_price": [
+     -0.0043,
+     -0.0165,
+     0.0088
+    ],
+    "hit": 0.0895,
+    "log_loss": 0.2083,
+    "mean_price": 0.0938,
+    "n": 10258,
+    "nights": 44,
+    "other_side_net": [
+     -0.0003,
+     -0.0136,
+     0.0119
+    ]
+   },
+   "same_game": {
+    "brier": 0.0875,
+    "gap_hit_minus_price": [
+     -0.0054,
+     -0.03,
+     0.0217
+    ],
+    "hit": 0.1322,
+    "log_loss": 0.2868,
+    "mean_price": 0.1376,
+    "n": 3403,
+    "nights": 45,
+    "other_side_net": [
+     -0.0011,
+     -0.0285,
+     0.0235
+    ]
+   }
+  },
+  "legs": {
+   "2": {
+    "brier": 0.1684,
+    "gap_hit_minus_price": [
+     -0.005,
+     -0.0307,
+     0.0199
+    ],
+    "hit": 0.2876,
+    "log_loss": 0.5017,
+    "mean_price": 0.2926,
+    "n": 1422,
+    "nights": 44,
+    "other_side_net": [
+     -0.0067,
+     -0.0317,
+     0.0191
+    ]
+   },
+   "3": {
+    "brier": 0.1284,
+    "gap_hit_minus_price": [
+     -0.0014,
+     -0.0274,
+     0.0253
+    ],
+    "hit": 0.2099,
+    "log_loss": 0.3972,
+    "mean_price": 0.2113,
+    "n": 1477,
+    "nights": 44,
+    "other_side_net": [
+     -0.0082,
+     -0.0349,
+     0.0179
+    ]
+   },
+   "4": {
+    "brier": 0.112,
+    "gap_hit_minus_price": [
+     0.0037,
+     -0.0209,
+     0.031
+    ],
+    "hit": 0.1602,
+    "log_loss": 0.3535,
+    "mean_price": 0.1564,
+    "n": 1442,
+    "nights": 45,
+    "other_side_net": [
+     -0.0115,
+     -0.0388,
+     0.0132
+    ]
+   },
+   "5-7": {
+    "brier": 0.0758,
+    "gap_hit_minus_price": [
+     0.0018,
+     -0.0162,
+     0.0189
+    ],
+    "hit": 0.0962,
+    "log_loss": 0.2625,
+    "mean_price": 0.0945,
+    "n": 3169,
+    "nights": 45,
+    "other_side_net": [
+     -0.007,
+     -0.0242,
+     0.011
+    ]
+   },
+   "8+": {
+    "brier": 0.0212,
+    "gap_hit_minus_price": [
+     -0.0092,
+     -0.0148,
+     -0.003
+    ],
+    "hit": 0.0242,
+    "log_loss": 0.0866,
+    "mean_price": 0.0334,
+    "n": 6367,
+    "nights": 44,
+    "other_side_net": [
+     0.0073,
+     0.0011,
+     0.0128
+    ]
+   }
+  },
+  "legs_taker_yes": {
+   "2": {
+    "brier": 0.1678,
+    "gap_hit_minus_price": [
+     -0.007,
+     -0.0326,
+     0.0184
+    ],
+    "hit": 0.2867,
+    "log_loss": 0.5005,
+    "mean_price": 0.2936,
+    "n": 1357,
+    "nights": 44,
+    "other_side_net": [
+     -0.0047,
+     -0.0302,
+     0.021
+    ]
+   },
+   "3": {
+    "brier": 0.1286,
+    "gap_hit_minus_price": [
+     -0.001,
+     -0.0274,
+     0.0264
+    ],
+    "hit": 0.2111,
+    "log_loss": 0.3977,
+    "mean_price": 0.2121,
+    "n": 1440,
+    "nights": 44,
+    "other_side_net": [
+     -0.0087,
+     -0.0361,
+     0.0178
+    ]
+   },
+   "4": {
+    "brier": 0.1114,
+    "gap_hit_minus_price": [
+     0.0025,
+     -0.0225,
+     0.0302
+    ],
+    "hit": 0.1585,
+    "log_loss": 0.3522,
+    "mean_price": 0.156,
+    "n": 1420,
+    "nights": 45,
+    "other_side_net": [
+     -0.0102,
+     -0.038,
+     0.0148
+    ]
+   },
+   "5-7": {
+    "brier": 0.0751,
+    "gap_hit_minus_price": [
+     0.0012,
+     -0.0167,
+     0.019
+    ],
+    "hit": 0.0953,
+    "log_loss": 0.2605,
+    "mean_price": 0.094,
+    "n": 3128,
+    "nights": 45,
+    "other_side_net": [
+     -0.0064,
+     -0.024,
+     0.0115
+    ]
+   },
+   "8+": {
+    "brier": 0.0211,
+    "gap_hit_minus_price": [
+     -0.0093,
+     -0.0149,
+     -0.0031
+    ],
+    "hit": 0.0241,
+    "log_loss": 0.0864,
+    "mean_price": 0.0334,
+    "n": 6316,
+    "nights": 44,
+    "other_side_net": [
+     0.0073,
+     0.0011,
+     0.0128
+    ]
+   }
+  },
+  "price_taker_yes": {
+   "<=0.05": {
+    "brier": 0.0118,
+    "gap_hit_minus_price": [
+     -0.0019,
+     -0.0056,
+     0.002
+    ],
+    "hit": 0.0122,
+    "log_loss": 0.0582,
+    "mean_price": 0.014,
+    "n": 7566,
+    "nights": 45,
+    "other_side_net": [
+     0.0009,
+     -0.003,
+     0.0046
+    ]
+   },
+   "<=0.1": {
+    "brier": 0.063,
+    "gap_hit_minus_price": [
+     -0.0057,
+     -0.0187,
+     0.0078
+    ],
+    "hit": 0.0679,
+    "log_loss": 0.2458,
+    "mean_price": 0.0736,
+    "n": 1841,
+    "nights": 44,
+    "other_side_net": [
+     0.0009,
+     -0.0126,
+     0.0139
+    ]
+   },
+   "<=0.2": {
+    "brier": 0.108,
+    "gap_hit_minus_price": [
+     -0.0221,
+     -0.0453,
+     0.0022
+    ],
+    "hit": 0.1231,
+    "log_loss": 0.3729,
+    "mean_price": 0.1452,
+    "n": 1682,
+    "nights": 44,
+    "other_side_net": [
+     0.0135,
+     -0.0108,
+     0.0366
+    ]
+   },
+   "<=0.35": {
+    "brier": 0.1882,
+    "gap_hit_minus_price": [
+     -0.011,
+     -0.0462,
+     0.0303
+    ],
+    "hit": 0.2554,
+    "log_loss": 0.5632,
+    "mean_price": 0.2664,
+    "n": 1343,
+    "nights": 44,
+    "other_side_net": [
+     -0.0025,
+     -0.0439,
+     0.0327
+    ]
+   },
+   "<=0.5": {
+    "brier": 0.2472,
+    "gap_hit_minus_price": [
+     0.0141,
+     -0.0367,
+     0.0669
+    ],
+    "hit": 0.4401,
+    "log_loss": 0.6877,
+    "mean_price": 0.426,
+    "n": 852,
+    "nights": 45,
+    "other_side_net": [
+     -0.0311,
+     -0.0838,
+     0.0198
+    ]
+   },
+   "<=0.75": {
+    "brier": 0.2399,
+    "gap_hit_minus_price": [
+     0.0097,
+     -0.0612,
+     0.0799
+    ],
+    "hit": 0.5857,
+    "log_loss": 0.6729,
+    "mean_price": 0.576,
+    "n": 350,
+    "nights": 43,
+    "other_side_net": [
+     -0.0266,
+     -0.0968,
+     0.0443
+    ]
+   },
+   "<=1.0": {
+    "brier": 0.18,
+    "gap_hit_minus_price": [
+     -0.0427,
+     -0.2062,
+     0.0967
+    ],
+    "hit": 0.7778,
+    "log_loss": 0.5492,
+    "mean_price": 0.8205,
+    "n": 27,
+    "nights": 20,
+    "other_side_net": [
+     0.0326,
+     -0.1068,
+     0.1961
+    ]
+   }
+  },
+  "sport_taker_yes": {
+   "NBA": {
+    "brier": 0.0661,
+    "gap_hit_minus_price": [
+     -0.0098,
+     -0.0216,
+     0.0046
+    ],
+    "hit": 0.1003,
+    "log_loss": 0.2143,
+    "mean_price": 0.11,
+    "n": 5525,
+    "nights": 42,
+    "other_side_net": [
+     0.0046,
+     -0.0099,
+     0.0166
+    ]
+   },
+   "NBA+NFL": {
+    "brier": 0.0668,
+    "gap_hit_minus_price": [
+     0.004,
+     -0.0211,
+     0.0325
+    ],
+    "hit": 0.0937,
+    "log_loss": 0.2245,
+    "mean_price": 0.0897,
+    "n": 907,
+    "nights": 43,
+    "other_side_net": [
+     -0.0085,
+     -0.037,
+     0.0168
+    ]
+   },
+   "NBA+NFL+NHL": {
+    "brier": 0.021,
+    "gap_hit_minus_price": [
+     -0.0292,
+     -0.0543,
+     -0.0051
+    ],
+    "hit": 0.0205,
+    "log_loss": 0.0788,
+    "mean_price": 0.0497,
+    "n": 146,
+    "nights": 29,
+    "other_side_net": [
+     0.0265,
+     0.0026,
+     0.0511
+    ]
+   },
+   "NBA+NHL": {
+    "brier": 0.0803,
+    "gap_hit_minus_price": [
+     0.0038,
+     -0.0361,
+     0.0407
+    ],
+    "hit": 0.1155,
+    "log_loss": 0.2591,
+    "mean_price": 0.1117,
+    "n": 277,
+    "nights": 40,
+    "other_side_net": [
+     -0.0094,
+     -0.0462,
+     0.0307
+    ]
+   },
+   "NFL": {
+    "brier": 0.0704,
+    "gap_hit_minus_price": [
+     -0.0005,
+     -0.0199,
+     0.0183
+    ],
+    "hit": 0.1005,
+    "log_loss": 0.2379,
+    "mean_price": 0.101,
+    "n": 6148,
+    "nights": 23,
+    "other_side_net": [
+     -0.0045,
+     -0.0233,
+     0.0147
+    ]
+   },
+   "NFL+NHL": {
+    "brier": 0.0762,
+    "gap_hit_minus_price": [
+     -0.0618,
+     -0.1164,
+     0.0154
+    ],
+    "hit": 0.0789,
+    "log_loss": 0.2483,
+    "mean_price": 0.1407,
+    "n": 38,
+    "nights": 16,
+    "other_side_net": [
+     0.0548,
+     -0.0235,
+     0.1099
+    ]
+   },
+   "NHL": {
+    "brier": 0.0852,
+    "gap_hit_minus_price": [
+     -0.0054,
+     -0.032,
+     0.0244
+    ],
+    "hit": 0.1177,
+    "log_loss": 0.2735,
+    "mean_price": 0.1232,
+    "n": 620,
+    "nights": 42,
+    "other_side_net": [
+     -0.0006,
+     -0.03,
+     0.026
+    ]
+   }
+  },
+  "taker_side": {
+   "taker_no": {
+    "brier": 0.1228,
+    "gap_hit_minus_price": [
+     0.0253,
+     -0.0295,
+     0.0765
+    ],
+    "hit": 0.1898,
+    "log_loss": 0.3729,
+    "mean_price": 0.1645,
+    "n": 216,
+    "nights": 40,
+    "other_side_net": [
+     -0.0329,
+     -0.0836,
+     0.0218
+    ]
+   },
+   "taker_yes": {
+    "brier": 0.0688,
+    "gap_hit_minus_price": [
+     -0.0046,
+     -0.0164,
+     0.0087
+    ],
+    "hit": 0.1001,
+    "log_loss": 0.2278,
+    "mean_price": 0.1047,
+    "n": 13661,
+    "nights": 45,
+    "other_side_net": [
+     -0.0005,
+     -0.0138,
+     0.0114
+    ]
+   }
+  }
+ }
+}
