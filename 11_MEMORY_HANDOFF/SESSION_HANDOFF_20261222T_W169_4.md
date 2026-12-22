@@ -34,3 +34,11 @@ the pregame shadow runner is not confirmed.
 ## For the window
 - After merge: `board_engines_install` re-run picks up three cron lines (installs need the operator's approval by name).
 - `PM_NFL_AVAILABILITY` stays off.
+
+## PARKED 2026-12-21 (operator closing the laptop)
+**Built and committed locally; NOT pushed, no PR.**
+- Branch `session/20261222T051205Z-w169-4-engine-splits`, with origin/main merged in.
+- Tests on the merged branch: 1351 passed, 3 skipped (wave 16x, leaf map, delta, router, runtime registry, inventory, isolation).
+- `scripts/prepush_check.py` was started and stopped before it reported. Its result is unknown.
+
+To finish: `git fetch` and merge origin/main, run `prepush_check.py` until CLEAN, push once, open the PR against main.
