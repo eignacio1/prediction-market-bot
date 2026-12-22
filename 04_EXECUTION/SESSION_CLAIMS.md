@@ -1775,3 +1775,4 @@
 | 2026-12-22T01:12:26Z | W167.6 | W167.6 Program DESK replay harness + first DESK-HOW EXPLORE round. PURPOSE: PROOF (P1 paired deployment reads) |
 | 2026-12-22T01:29:11Z | W167.5 | MERGED: NO — branch `session/20261222T004458Z-w167-5-nba-player-layer` handed off as PR #836 (Hard Rule 17: the window merges on green) — NBA player-layer correction w167_5_nba_a and re-score |
 | 2026-12-22T01:31:41Z | W167.2 | CLOSED — merge confirmed, HEAD (db6a925) is ancestor of origin/main — props shape order stream built-off, PR #837 open (awaiting merge); TO RUN: props_shape_orders_install / readback / read |
+| 2026-12-22T01:50:12Z | W167.3 | MERGED: NO — branch `session/20261222T004356Z-w167-3-availability` awaiting merge — W167.3: NFL inactives enter player layer (PIT, unwired); teammate log loss worse, not a test. PR #840 open (commit `6194628`) |
