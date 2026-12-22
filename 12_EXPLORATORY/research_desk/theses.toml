@@ -22,11 +22,11 @@ locus = "all routed families"
 mechanism = "Spread, depth and the information already in the price change as the start approaches and after news, so the same signal costs and pays differently by hour."
 arm = "any"
 baseline = "act at the first logged decision"
-candidates = []
+candidates = ["wait_h24_plus", "wait_h6_24", "wait_h2_6", "wait_h0_2", "wait_move_2t", "wait_move_5t"]
 measure = "paired net per opportunity per contract after the exact fee and the spread, clustered by game"
 consequence = "a time gate per leaf"
 zone = "EXPLORE"
-status = "STATED"
+status = "EXPLORED"
 
 [[thesis]]
 id = "DESK-WHAT"
@@ -35,12 +35,12 @@ axis = "What"
 locus = "props, combos vs game families"
 mechanism = "Retail-priced flow is set with less institutional attention than headline lines, so the same signal strength may clear costs more often there."
 arm = "any"
-baseline = "headline game lines at matched signal strength"
-candidates = []
+baseline = "every routed family, taker at the touch"
+candidates = ["props_only", "game_lines_only", "longshot_only", "non_longshot_only"]
 measure = "paired net per opportunity per contract after the exact fee and the spread, clustered by game"
 consequence = "which families an arm trades"
 zone = "EXPLORE"
-status = "STATED"
+status = "EXPLORED"
 
 [[thesis]]
 id = "DESK-WITH"
