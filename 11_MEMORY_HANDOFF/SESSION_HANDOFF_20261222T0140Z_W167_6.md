@@ -50,3 +50,12 @@ Box key `desk_explore_how_read` (read-only, MemoryMax 300M, prints to stdout). N
 - "One tick inside" is implemented literally; the live placement policy's `rest_inside` works from the mid.
 - The "maybe" resting-fill reading is not an upper bound. A 300 s rest running past game start is not checked.
 - Ledger v2 rows on the box were not opened. The DESK board artifact was not used.
+
+## Strategic decisions
+No operator decision. One window-visible judgment call: the first round uses router v1 shadow rows (DECISION_LOG, 12-21).
+
+## State at close
+PR #838 open, not merged: the window merges on green (Hard Rule 17). CI result not seen. Nav files (TODO_NEXT, MEMORY_BANK, PLAN) and
+the checkpoint pointer deliberately not touched: outside this block's files.
+One thing pending: merge #838, then run `desk_explore_how_read` (04Z-16Z).
+Resume: read this file, then `results/` for that key.
