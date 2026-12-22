@@ -1,0 +1,188 @@
+# DOCTRINE — the binding strategy, in one place
+
+**Last reviewed:** 2026-12-09 (SW-11: §1 unit of testing, operator 12-08 19:44 PT; §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
+
+*Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
+bc of some shit you/another window reads thats 20 waves stale." This file is the answer: one short, dated statement of what is binding,
+with sources. Where any other document disagrees with this file, THIS FILE WINS and the other document is stale - fix it or register it.
+State (numbers, what is running) never lives here: it is the RUNNING SITREP at the top of `04_EXECUTION/ACTIVE_QUEUE.md`.*
+
+## 1. What the bot is (operator 2026-11-10 21:35 / 21:41 PT; 10-26; 11-05; ADR-0077)
+Layered decision trees that optimize every route. For every market the tree picks the ARM: **ride the market, fade it, momentum, pot of
+gold, or no bet.**
+- Layer 1 market state: price, move, ladder gap, book, time to start.
+- Layer 2 filters built from the depth factors: matchup, lineup / usage, rest / travel, refs, weather, PAM, qualitative.
+- Layer 3 a tree per cell that chooses the arm, depth set by horizon (ADR-0068).
+- Then risk / sizing (Kelly 0 until G6, ADR-0048 / ADR-0076) and execution (fills that are not picked off, ADR-0072).
+- The engine's simulated probability is one input to the tree, never the bet by itself.
+- **A test that says "this pattern does not beat the market" is a ROUTING result** ("routes it to the correct path so that loss still
+  WINS"), never a stop. Frozen tests judge cells and leaves; they never gate building (operator 11-09 21:29 PT).
+- **A factor is APPLIED when it is a tested split in the tree**, scored per leaf: net after costs, held out, per arm. "Model Brier vs
+  market" may be reported; it is never the verdict.
+- `model_p > market + vig` is the FADE arm's entry rule, nothing more.
+- **The unit of testing (operator 2026-12-08 19:44 PT, B-198: "Proceed with recommendations for those decisions").** New forward tests judge a
+  split or mechanism pooled across its leaves, with sequential monitoring, and state their detectable effect and decision date this season
+  up front; no new leaf-level forward test is judged at an n too small to see its stated effect at 80% power (e.g. 15 games). Fill-based execution tests follow once the demo fill path is restored.
+  Leaves still route (that is the architecture); what changed is the unit a verdict is issued on. Why: a leaf judged at ~15 games can only
+  see about +-19c a contract, 1 BH pass in 83 leaf looks rests on an sd set by one or two losses (STEPBACK_W150_1), and the one earned leaf did not replicate on independent
+  data (W152.2, -0.4c on 196 games). Frozen tests run to their own looks unchanged (HYPOTHESIS_DOCTRINE I.6).
+- Worked example (operator 11-10): simulations say the favourite wins 39 of 40; at 90c ride (+7.5c, small fee); at 97c no bet (+0.5c,
+  one upset costs ~32 wins). The tree checks the simulation AND the price.
+
+## 1a. Three phases around every decision: preparation, incident, post-incident (operator 2026-12-08 16:13 / 16:16 PT)
+> "I'm thinking about the decision tree as preparation, incident, post incident" ... "this structure was always assumed given my rigorous
+> back and forth on how I wanted this to be a decision tree router not a "i think the 9ers will win so we bet $200 on the ML" bot but it's
+> good to get it documented so we can layer accordingly"
+
+The layers in §1 say WHAT the tree uses; the bands in §5 say WHEN it decides; the phases say WHERE in a decision's life each piece works.
+Every component belongs to exactly one phase, and each phase is built, run and measured in its own right.
+- **Preparation** (before the decision): everything that turns the world into inputs. Data and its intake (box feeds, Muse's archive),
+  the per-sport engines and their simulated probability, PAM, the depth factors and their point-in-time features, market-state tracking
+  (price, move, ladder, book, time to start), pre-registrations.
+- **Incident** (the decision and its execution): the tree, at its band, reads the prepared inputs and picks the arm per leaf; risk / sizing
+  (Kelly 0 until G6); the order is placed and fills or does not. Each (cell, band) decision is its own incident; in-play bands decide repeatedly.
+- **Post-incident** (what happened, and what it teaches): settlement; per-order attribution - filled or not and why, price after the fill
+  (markout), closing-line value, the model and the market each against the result; scored looks; and the routing change a pre-registered
+  look allows, made as a reviewed, versioned change (never an automated refit in production; models stay frozen, Hard Rule 4; changes to
+  frozen tests are the operator's). It is the phase that closes the loop.
+- **Two clocks.** The bet's clock (prepare -> decide and fill -> settle and learn) and the game's clock. A goal, an injury or a lead change
+  starts a new decision on the game's clock: the in-play bands run their own preparation, incident and post-incident. The momentum arm can
+  trade on either clock (pre-start and in play).
+- **Layer accordingly.** A component is reported with its phase, and the built-vs-running measure (R1 / R2, CLAUDE.md north star) is
+  reported per phase, by component kind (n/a until B-203). A thin phase is flagged and gets a block alongside the build, never instead of it
+  (the build continues on every lane, operator 11-09; ranking 10-27). As of 2026-12-08
+  preparation is the deepest phase and post-incident the thinnest (the forward fill sample stalled for five days: flagged 12-06 but not verified, then confirmed at H-EXEC-4 Look 2 on 2026-12-08).
+- This is not a betting bot that backs a pick ("I think the 9ers will win, $200 on the moneyline"). The tree routes; the phases make sure
+  what it routes on is prepared, executed and then learned from.
+
+## 1b. Where we are, and the words we use (operator 2026-11-10 21:56 PT)
+> "I literally do not want a single fucking chance of you or any window coming up to me talking about "no edge" bc we can't beat the
+> fucking market we are SO FAR AWAY from anything that will be ready to beat the market - for fucks sake we can't even tell which PG's
+> shoot better in the mid range with 2 minutes left when their lineup is filled with defensive players against a team ranked #4 in
+> defensive rating but #22 in perimeter shooting + #16 in clutch defensive rating. WE ARE SO FAR AWAY."
+- The project is at the start of the depth it needs. A cell, pattern or factor that loses to the market today is reported as a ROUTING
+  result ("routed to ride / no bet in these leaves"), never as "no edge", "blocked", "ruled out" or a reason to stop.
+- In words, RULED_OUT is reserved for a market that cannot be traded at all (no book, no liquidity, no data); it never means "our model
+  lost".
+- **What a losing look closes (operator 2026-11-11 16:51 PT):** "a cell being closed isn't just closing the "fade arm" - it's closing THAT SPECIFIC HYPOTHESIS, for future research and development that we'll circle back. ... a cell closing shouldn't mean anything is being closed but a test." A pre-registered look that loses closes THAT TEST - this
+  hypothesis (this model, this cell, this comparison, this look) - and parks it for future research and development we will circle back
+  to. It closes no cell, no market and no arm: the cell keeps logging, and every arm (fade included) stays open to a new hypothesis - a
+  different model, filter, leaf or horizon. Human-facing text says "hypothesis closed (<EXP-id>, parked for R&D)", never "ruled out",
+  "fade arm closed" or "cell closed". (Supersedes the 11-10 21:59 PT reading "fade arm closed (routed)"; W112.2 moves the code from
+  closed arms to closed hypotheses.) The operator: "This isn't a cop out - this is a complete understanding that despite the 8+ months of
+  work - we haven't come close to building out the bot in the substantive fashion (regarding wired execution) that I had anticipated."
+- Reports lead with what was built and which arm each leaf goes to; a model-vs-market number, if given at all, comes last.
+
+## 2. The scale (ADR-0073, operator 10-13)
+One deep engine per sport at Syndicate32-level granularity or deeper, every factor class built once point-in-time, one joint simulation
+pricing the whole board (moneyline, spread, totals, team totals, props, parlays). Free data first; a paid-only factor is a registered gap.
+
+## 3. The betting architecture (ADR-0075, operator 10-14 "EDGE")
+Aggregation > interpretation > application. The eight components per sport: decision trees, filtering mechanisms, cluster designs,
+cross-reference compatibility, momentum looping, temporal evolution, structural tensions, seat interface. The granularity index
+(`GRANULARITY_INDEX.md`): the split, its rank vs history at the same point of a season, the matchup cross, the market map, the application.
+
+## 4. Pricing (operator 10-21)
+Start from the market's own probability plus out-of-sample-tested factor adjustments; a real bet gate; one pooled test per sport.
+
+## 5. Horizon (ADR-0068)
+Tree depth is governed by decision horizon: the longer the horizon the deeper the tree; a shallow tree must be paid for in measured speed.
+Pre-game first, then carry the granularity inward.
+
+## 6. Market classes (operator 09-25, 10-16, 11-05)
+The pot of gold (big hitters, longshots, parlays) is an ARM of the same tree now, not a phase after the standard board: "we should have
+the pot of gold decision trees routed in too" (11-05). It is built alongside the standard board (W110.4 built the same-game correlation
+it needs). Retail-priced flow (props, parlays, thin markets) before institutionally priced headline lines: "beating buddy off his phone
+placing parlays, that's the first step" (10-16). Accumulation across every arm, "every damn cent", with the pot of gold one of the arms.
+*(Superseded 2026-11-11: "Standard board first" / pot of gold "after the standard board is built", operator 09-25 - stale since 11-05.)*
+
+## 7. How work is chosen
+- Four pillars and the distance table (CLAUDE.md § "What winning looks like"); every block names the measure it moves.
+- Ranking (operator 10-27): 1 market-anchored, 2 one engine per sport, 3 granularity, 4 quant, 5 architecture, 6 PAM, 7 Muse, 8 expansion.
+  PAM's place in the ranking is not its weight (operator 11-24 22:55 PT): "it's so valuable like unbelievably valuable that's the literal
+  inception of my "granularity index" idea" and "it's not even 1/4 built out yet".
+- Wave size is the operator's ask each wave (WINDOW_RULES 8); which blocks fill it is the window's call (11-05); the build continues on
+  every lane (11-09). Nothing time-dependent goes in a block (operator 11-28: "no point of having anything in the wave block if its time
+  dependent"): the window does timed steps itself.
+- Build blocks, not administrative ones: "Unless there's something red alert - no need to send an administrative block ... Let's build
+  out the bot" (11-20). An operator side-project note goes to the backlog, not into a wave, unless he pulls it in (11-23 16:22 PT).
+- Doctrine check at every wave close (W48): the premise and its strongest counter-evidence; something said but not built.
+
+- **Progress is counted by profit, never by activity** (operator 2026-12-04 08:39 PT: "Always count by profit (theoretic at this point since
+  we're shadow logging)"). A cell passes D6 layer 5 (per-leaf held-out net per arm) only on measured net after costs per leaf, not on
+  games logged. While a leaf is shadow-only, that net is theoretical: scored from its logged rows at the price it would have paid. It is
+  labelled theoretical until fills replace it. As built (W143.1, `coverage.py`): a non-NO_BET leaf of the frozen v1 map with >= 10
+  held-out games and a held-out mean net > 0; the 90% lower bound is reported beside it. That is **interim**: the operator rejected the
+  point-estimate-vs-lower-bound choice (12-04 15:35 PT: "Profit needs to be regression backed against quant mechanics based on the type of
+  bet that's being made, market, size etc etc. I'm not going to give  abasic answer for that"). Profit is a regression-backed estimate of
+  net after costs per bet, conditioned on its mechanics (arm, market family, band, price, size, placement, fees, spread), game-clustered,
+  held out (SW-10 D8, backlog B-179). **Acceptance is banded** (operator 12-04 15:39 PT: "our ACCEPTANCE for "profitability" can be
+  banded. We don't have enough here yet to definitively base it on one metric - so we can proceed with a range"): a leaf is reported in
+  the band its evidence reaches, from a positive estimate (loose) to a held-out lower bound above zero at judged n (strict), and D6 is a
+  range, not one number (SW-10 D10). Each band edge is pre-registered with its derivation, never picked by hand. Interim, before B-179:
+  14 cells at the loose end, 1 at the strict end (12-04).
+- **Waves are drafted when the operator says, after the current wave finishes, and audited before they are sent** (operator 2026-12-04,
+  SW-10 chat: "No -- we'll still proceed with normal operations. So you'll draft and audit the next wave when I say - not before the
+  current wave finishes. This is how to ensure quality -- with my eyes watching over it"). The audit is an independent, read-only agent
+  that reports to the window, not to him (operator 11-30 23:15 PT: "This needs to be an internal scaffolding for YOU not me"). It checks
+  the wave's strategy (drift from this file and the directives, what the vision needs that the wave leaves out) as well as its tactics
+  (premises, files, conflicts); his hope (12-04) is that it "eventually grows into a strategic auditor not just tactical". Doctrine
+  updates are audited the same way. Rule: `WINDOW_RULES.md` 26.
+- **Drift** (operator 2026-12-03: "Too much drift again - realign yourself pls"): the window's rule after error W81 is at most one
+  PLUMBING block per wave unless a live arm is down (WINDOW_RULES 8). Two consecutive waves that move no pillar is drift, flagged
+  unprompted (CLAUDE.md).
+- **The backlog is the conceptual roadmap** (operator 2026-12-05 00:18 PT: "I fear I'd be disappointed if they weren't already positioned in
+  some fashion within our backlog. I mean --- the backlog is our conceptual roadmap"). What a mature desk runs that the bot does not
+  (portfolio risk, capacity, edge decay, closing-line value, research throughput) is held there as tickets, not only in chat.
+- **Root cause, not symptoms** (operator 2026-12-02: "Why the fuck wasn't fix 1 implemented already? How many fucking blocks have we sent
+  trying to fix the box"; error W79): a recurring box problem gets its root-cause fix into NOW with a burn-down measure, not another
+  incident patch.
+- **Search before saying "no source"** (operator 2026-12-03 23:00 PT: "What is ESPN the only source for NBA box scores? Be fucking real";
+  error W82): the window checks free alternatives itself before telling him something has no source.
+
+## 8. Guardrails
+No real capital; Kelly 0; pre-registration before a cell's first row; no score read below judged n; installs only on the operator's
+named approval; demo / paper actions are plumbing.
+
+**Every closed cell is provisional (operator 2026-11-10 22:03 PT):** "every single "closed" cell will get reopened once I feel the project
+is at a suitable state. We're clearly not even close to that yet lol". A cell whose test lost keeps logging, is never
+deleted or treated as final, and its closed hypothesis is revisited when the operator says the project is ready - his call, not a
+window's. No window or block applies a new RULED_OUT to the registry for a model that lost (operator 2026-11-10 22:10 PT; 11-11 16:51 PT:
+only the test closes).
+
+**Money follows proof (operator, 2026-11-28 17:23 PT):** "No I'm not buying a bigger fucking server you know how much money I
+spent into this project AND WE AREN'T EVEN CLOSE TO WHAT I'D LIKE YET???? When I see multiple cells green I'll give the project
+as much money as it fucking likes - right now absolutely not." $0 on infrastructure until multiple cells are green; capacity
+problems (the 1 GB box, GG-2014) are solved in code. The 80% disk ceiling on installs is not raised (operator 11-24 18:33 PT, "Approved on
+rec for both"; GG-2049).
+
+**Data sources (SW-10 D1, D5; operator 2026-12-03, 12-04):** free first. A source that blocks the box is **never routed around**: no other
+host of the same site and no way around the block (D1: "do NOT switch to another ESPN host or route around the block"). It is replaced by
+a different, permitted source on its free plan (API-Sports, nflverse, Kalshi's own `result`), or registered as a gap. Terms are recorded
+in DATA_SOURCES.toml, not a gate (operator 12-04: "Who fucking cares about the fucking terms"). Whether the vendored NBA schedule
+(sportsdataverse, which republishes ESPN's) fits D1 is the operator's open W139.1 confirm. Every external feed, and the arms that would go blind without it, is
+registered in `02_ARCHITECTURE_DESIGN/DATA_SOURCES.toml`. Keys live on the box env only, never in chat or git (NFR-05).
+
+**Retired: the day-1 throughput target (operator, 2026-11-30 16:44 PT):** "that was a doctrine that was made on day 1 lol it's clearly stale". "Design for hundreds to ~1,000 evaluations per
+game, routed per bet" is no longer doctrine and nothing is built or judged against it. It was removed from CLAUDE.md, ARCHITECTURE_OVERVIEW.md,
+EXECUTION_BANDS.md and code comments the same turn. ADRs 0022 / 0023 / 0025 / 0026 / 0034 cite it in their June rationale; they are immutable
+history, and their capital-sizing rules are inert under kelly 0. They are re-derived at G6 without it.
+
+## Doctrine stack — every file below carries a "Last reviewed" line and defers to this file
+| File | What it holds | Last reviewed |
+|---|---|---|
+| `CLAUDE.md` | read first by every session: Right now (generated block checked against code, `scripts/claude_md_now.py`), architecture, north star, rules | 2026-11-26 |
+| `02_ARCHITECTURE_DESIGN/DOCTRINE.md` | this file | 2026-12-04 |
+| `03_DECISIONS/ADR-0077_multi-arm-routing-doctrine.md` | the multi-arm routing rule | 2026-11-24 (decision text unchanged) |
+| `02_ARCHITECTURE_DESIGN/STRATEGY_OVERVIEW.md` | strategy history and the strategies A-J | 2026-12-04 (body rewritten 2026-11-18, W120.4) |
+| `02_ARCHITECTURE_DESIGN/ARCHITECTURE_OVERVIEW.md` | system components | 2026-12-04 (body rewritten 2026-11-18, W120.4) |
+| `02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md` | how hypotheses are stated, tested, judged, parked and revisited; the registry of every hypothesis | 2026-12-04 (new 2026-11-20, operator 10:10 PT) |
+| `02_ARCHITECTURE_DESIGN/DECISION_ROUTING.md` | the router | 2026-12-04 (body rewritten to the router as built) |
+| `02_ARCHITECTURE_DESIGN/COVERAGE_TARGET_MATRIX.md` | the coverage target | 2026-11-24 |
+| `02_ARCHITECTURE_DESIGN/EXECUTION_BANDS.md` | bands, live registry | 2026-12-04 (Live Registry points at the code) |
+| `02_ARCHITECTURE_DESIGN/GRANULARITY_INDEX.md` | the granularity index | 2026-11-24 |
+| `01_SPEC/PREGAME_FEATURE_ARCHITECTURE.md` | pre-game feature classes | 2026-11-24 |
+| `00_ADMIN/README.md` | navigation hub | 2026-12-04 |
+| `.claude/commands/strategic-handoff.md` | the window's protocol | 2026-11-24 |
+| `.claude/commands/status.md` | the status command | 2026-11-24 |

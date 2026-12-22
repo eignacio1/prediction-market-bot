@@ -1,6 +1,6 @@
 # DOCTRINE — the binding strategy, in one place
 
-**Last reviewed:** 2026-12-09 (SW-11: §1 unit of testing, operator 12-08 19:44 PT; §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+**Last reviewed:** 2026-12-21 (SW-11 rules cleanup: §7 auditor retired 12-16, results first, few rules) · 2026-12-09 (SW-11: §1 unit of testing, operator 12-08 19:44 PT; §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
 Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
 
 *Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
@@ -102,7 +102,7 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
 - Ranking (operator 10-27): 1 market-anchored, 2 one engine per sport, 3 granularity, 4 quant, 5 architecture, 6 PAM, 7 Muse, 8 expansion.
   PAM's place in the ranking is not its weight (operator 11-24 22:55 PT): "it's so valuable like unbelievably valuable that's the literal
   inception of my "granularity index" idea" and "it's not even 1/4 built out yet".
-- Wave size is the operator's ask each wave (WINDOW_RULES 8); which blocks fill it is the window's call (11-05); the build continues on
+- Wave size is the operator's ask each wave (WINDOW_RULES 5); which blocks fill it is the window's call (11-05); the build continues on
   every lane (11-09). Nothing time-dependent goes in a block (operator 11-28: "no point of having anything in the wave block if its time
   dependent"): the window does timed steps itself.
 - Build blocks, not administrative ones: "Unless there's something red alert - no need to send an administrative block ... Let's build
@@ -122,15 +122,20 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
   the band its evidence reaches, from a positive estimate (loose) to a held-out lower bound above zero at judged n (strict), and D6 is a
   range, not one number (SW-10 D10). Each band edge is pre-registered with its derivation, never picked by hand. Interim, before B-179:
   14 cells at the loose end, 1 at the strict end (12-04).
-- **Waves are drafted when the operator says, after the current wave finishes, and audited before they are sent** (operator 2026-12-04,
-  SW-10 chat: "No -- we'll still proceed with normal operations. So you'll draft and audit the next wave when I say - not before the
-  current wave finishes. This is how to ensure quality -- with my eyes watching over it"). The audit is an independent, read-only agent
-  that reports to the window, not to him (operator 11-30 23:15 PT: "This needs to be an internal scaffolding for YOU not me"). It checks
-  the wave's strategy (drift from this file and the directives, what the vision needs that the wave leaves out) as well as its tactics
-  (premises, files, conflicts); his hope (12-04) is that it "eventually grows into a strategic auditor not just tactical". Doctrine
-  updates are audited the same way. Rule: `WINDOW_RULES.md` 26.
+- **Waves are drafted when the operator says, after the current wave finishes** (operator 2026-12-04, SW-10 chat: "you'll draft and audit
+  the next wave when I say - not before the current wave finishes"). **No separate auditor agent since 2026-12-16** (operator: "Just do your
+  work brother. I'm sick of having to give you training wheels with each wave. I'd prefer to let you fly"); the window checks every fact
+  itself while writing. The 11-30 / 12-04 auditor text is archived verbatim in `00_ADMIN/RULES_ARCHIVE_2026-12-21/DOCTRINE_until_2026-12-21.md`.
+- **Results first, tactics perfect** (operator, SW-11 chat 12-16 .. 12-18): "small fixes that end up needing to be 'fixed' or 'reworked'
+  again later because we lacked vision or strategy is useless"; "the better aligned you are with strategic design - the tactical fixes get
+  worked inside those blocks ANYWAY"; 12-18 13:28 PT: "if you're not going to do the strategic design well you have to at least be perfect
+  with tactical design"; 12-18 20:54 PT, on a wave of four fix blocks: "lol you're using an entire wave for 4 separate fucking fixes and only
+  1 for something actually directed at movie shit smfh cmon". Rule: `WINDOW_RULES.md` 3 and 4.
+- **Few rules, the rest mechanized** (operator 12-18 22:46 PT: "The biggest issue is the more the rules list grows -- the higher likelihood
+  you guys just don't apply any of them. It's the same as almost having no rules"; 12-21 15:58 PT: "proceed with rules cleanup. Don't fuck it
+  up"). The window keeps at most ten judgment rules; every checkable rule lives in a script (`WINDOW_RULES.md`, table at the bottom).
 - **Drift** (operator 2026-12-03: "Too much drift again - realign yourself pls"): the window's rule after error W81 is at most one
-  PLUMBING block per wave unless a live arm is down (WINDOW_RULES 8). Two consecutive waves that move no pillar is drift, flagged
+  PLUMBING block per wave unless a live arm is down (WINDOW_RULES 3; `wave_preflight_check.py` counts them). Two consecutive waves that move no pillar is drift, flagged
   unprompted (CLAUDE.md).
 - **The backlog is the conceptual roadmap** (operator 2026-12-05 00:18 PT: "I fear I'd be disappointed if they weren't already positioned in
   some fashion within our backlog. I mean --- the backlog is our conceptual roadmap"). What a mature desk runs that the bot does not

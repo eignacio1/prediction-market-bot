@@ -1,0 +1,23 @@
+# Common rules: every wave block (standing)
+
+**Last reviewed:** 2026-12-21 (SW-11 rules cleanup). This file replaces the per-wave `COMMON_RULES_W<n>.md` copies. Those stay as history
+and no new ones are written. A wave adds only its block-ownership table, in its own header in `ACTIVE_QUEUE.md`. CLAUDE.md's Hard Rules
+apply as always. Anything a script enforces is not repeated here.
+
+1. **Delivery is Hard Rule 17.** Run `python3 scripts/prepush_check.py` until it says CLEAN. A failure that also fails on origin/main shows
+   as PRE-EXISTING. Then push ONCE, open the PR, write the handoff, and END. Never wait on CI.
+2. **Box runs are yours.**
+   - Commit `04_EXECUTION/BOX_TASKS/requests/<stem>.toml` straight to main (docs-only), one per push, outside 16Z-04Z, and read `results/`.
+   - A key you need that is not on main yet goes in your PR; list it as TO RUN.
+   - If the time window closes, hand off as TO RUN.
+3. **Admissibility.** Games after Nov 6 are usable. Only the frozen tests' own populations stay sealed until their looks:
+   - H-POOLED-1: MODEL_FADE × NFL_SPREAD / NBA_SPREAD / NHL_PUCK_LINE from 12-14;
+   - H-EXEC-4: demo fills from 11-20;
+   - router-v2 / LEAF-MAP-FWD: arms from 11-06.
+
+   Verify these in `HYPOTHESIS_DOCTRINE.md`. A frozen test is never changed.
+4. **Data pulls:** 60 minutes at most in-session. Anything longer runs as a resumable box key.
+5. **Files:** edit only the files your block owns (the wave header's table). On a shared file, keep the other blocks' parts. Merge main
+   INTO your branch before the push. Never force-push, `git add -A` or `stash`.
+6. **Unchanged:** challenger only; Kelly 0; no real capital; the window installs; a new `PM_*` switch is classified in
+   `scripts/running_inventory.py` (prepush_check fails otherwise).

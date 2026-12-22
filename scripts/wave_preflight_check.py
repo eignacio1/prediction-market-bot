@@ -26,6 +26,56 @@ TASK_RE = re.compile(r"\b([a-z0-9_]+_(?:read|install|stop|readback))\b")
 NEW_HINT = re.compile(r"\bnew\b|DRAFT|draft|_W1\d\d|PREFLIGHT_W|COMMON_RULES_W", re.I)
 
 
+# Wave structure (rules cleanup 2026-12-21, operator 12-18 22:46 PT: "the more the rules list grows -- the higher likelihood you guys just
+# don't apply any of them"). Every rule a script can check lives here, not in prose. Applies only when the text has "### W<n>.<k>" blocks.
+BLOCK_RE = re.compile(r"^### W?(\d+)\.(\d+)\b.*$", re.M)
+PURPOSE_RE = re.compile(r"^PURPOSE:\s*(.*)$", re.M)
+KIND_RE = re.compile(r"(BREADTH|DEPTH|EXECUTION|PROOF|PLUMBING)\b")
+NEGATED_RE = re.compile(r"\b(never|not|no|don't|do not|without)\b", re.I)
+CI_WAIT_RE = re.compile(r"done when merged|wait (?:for|on) CI|until CI (?:is )?green|gh pr checks --watch|gh run watch", re.I)
+TIME_DEP_RE = re.compile(r"\b(?:wait until|paste (?:it |this )?after|(?:do not|don't) start until)\b", re.I)
+MODEL_RE = re.compile(r"\b(Opus|Fable)\b")
+
+
+def structure_findings(body: str) -> list[str]:
+    """WINDOW_RULES 3 / 5 / 6, Hard Rules 12 and 17, D-34. Empty list when the text has no blocks."""
+    heads = list(BLOCK_RE.finditer(body))
+    if not heads:
+        return []
+    out: list[str] = []
+    header = body[: heads[0].start()]
+    if not re.search(r"^\W*Dependencies:", header, re.M | re.I):
+        out.append("WAVE has no Dependencies line in its header (WINDOW_RULES 5)")
+    if "Hard Rule 17" not in header and "COMMON_RULES.md" not in header:
+        out.append("WAVE header cites neither Hard Rule 17 nor COMMON_RULES.md for delivery (WINDOW_RULES 6)")
+    m = MODEL_RE.search(header)
+    if m and not NEGATED_RE.search(header[max(0, m.start() - 40): m.end() + 10]):
+        out.append(f"WAVE names {m.group(1)} for terminals; Sonnet is the ceiling unless the operator says otherwise (D-34)")
+    fix_blocks = []
+    for i, h in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(body)
+        blk = body[h.start(): end]
+        name = f"W{h.group(1)}.{h.group(2)}"
+        pm = PURPOSE_RE.search(blk)
+        if not pm:
+            out.append(f"BLOCK {name} has no 'PURPOSE:' line (Hard Rule 12)")
+        else:
+            km = KIND_RE.match(pm.group(1).strip())
+            if not km:
+                out.append(f"BLOCK {name} PURPOSE does not open with its kind: BREADTH / DEPTH / EXECUTION / PROOF / PLUMBING (WINDOW_RULES 3)")
+            elif km.group(1) == "PLUMBING":
+                fix_blocks.append(name)
+        if "END OF BLOCK" not in blk:
+            out.append(f"BLOCK {name} has no 'END OF BLOCK' line")
+    if len(fix_blocks) > 1:
+        out.append(f"WAVE has {len(fix_blocks)} PLUMBING blocks (fixes, landings, infrastructure) ({', '.join(fix_blocks)}); at most one (WINDOW_RULES 3, W114)")
+    for ln in body.splitlines():
+        for rx, label in ((CI_WAIT_RE, "waits on CI (Hard Rule 17)"), (TIME_DEP_RE, "waits on future time (WINDOW_RULES 5)")):
+            if rx.search(ln) and not NEGATED_RE.search(ln):
+                out.append(f"LINE {label}: {ln.strip()[:140]}")
+    return out
+
+
 def now_section(text: str) -> str:
     i = text.find("## ▶ NOW")
     j = text.find("## Needs your decision", i)
@@ -90,6 +140,8 @@ def main(argv=None) -> int:
     for t in sorted(set(TASK_RE.findall(body))):
         if f'"{t}"' not in tasks_src and not NEW_HINT.search(line_of(t)):
             findings.append(f"BOX TASK not in the allowlist: {t}  | {line_of(t)}")
+
+    findings.extend(structure_findings(body))
 
     print(f"wave_preflight_check: {src.name}, {len(seen)} paths, {len(set(SWITCH_RE.findall(body)))} switches, "
           f"{len(set(ID_RE.findall(body)))} ids, {len(set(TASK_RE.findall(body)))} task names checked")
