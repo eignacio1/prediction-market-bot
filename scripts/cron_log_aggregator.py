@@ -27,7 +27,7 @@ import subprocess
 import sys
 
 REMOTE_SCRIPT = r'''
-import json, sys, collections
+import gzip, json, os, sys, collections
 from datetime import datetime, timezone, timedelta
 
 days_limit = int(sys.argv[1]) if len(sys.argv) > 1 else 3
@@ -38,11 +38,15 @@ keep_dates = {str(today - timedelta(days=i)) for i in range(days_limit)}
 # production invocation (main(), over ssh) never passes it, so the real path applies.
 LOG_DIR = sys.argv[2] if len(sys.argv) > 2 else "/opt/prediction-market-bot/logs"
 
+def ledger(path):
+    # disk_retention gzips idle MLB logs (W171.3); a plain file, when present, wins
+    return open(path) if os.path.exists(path) or not os.path.exists(path + ".gz") else gzip.open(path + ".gz", "rt")
+
 # --- 1. T4 cycle rows/games per day (t4_mlb_cycle_log.jsonl) ---
 cycle_rows = collections.Counter()
 cycle_games = collections.defaultdict(set)
 lines_read = 0
-with open(f"{LOG_DIR}/t4_mlb_cycle_log.jsonl") as f:
+with ledger(f"{LOG_DIR}/t4_mlb_cycle_log.jsonl") as f:
     for line in f:
         lines_read += 1
         try:
@@ -61,7 +65,7 @@ with open(f"{LOG_DIR}/t4_mlb_cycle_log.jsonl") as f:
 # --- 2. T4 edge decisions / fires per day (audit_mlb_t4_edge_decisions.jsonl) ---
 fire_counts = collections.Counter()
 total_decisions = collections.Counter()
-with open(f"{LOG_DIR}/audit_mlb_t4_edge_decisions.jsonl") as f:
+with ledger(f"{LOG_DIR}/audit_mlb_t4_edge_decisions.jsonl") as f:
     for line in f:
         try:
             d = json.loads(line)
@@ -79,7 +83,7 @@ with open(f"{LOG_DIR}/audit_mlb_t4_edge_decisions.jsonl") as f:
 # counter never resets mid-session, so only a recency-windowed count is a live signal.
 halt_counts = collections.Counter()
 recency_tail = collections.deque(maxlen=500)
-with open(f"{LOG_DIR}/audit_mlb_t4.jsonl") as f:
+with ledger(f"{LOG_DIR}/audit_mlb_t4.jsonl") as f:
     for line in f:
         recency_tail.append(line)
         try:

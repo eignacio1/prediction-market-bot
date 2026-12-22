@@ -77,6 +77,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from prediction_market_bot.io_jsonl import exists, open_jsonl
+
 _SRC_ROOT = Path(__file__).resolve().parents[2]
 if str(_SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(_SRC_ROOT))
@@ -144,10 +146,10 @@ _PIPE_LOG_FILES: dict[str, list[str]] = {
 def read_audit_log(log_path: str | Path) -> list[dict[str, Any]]:
     """Read all entries from a C6 audit log (JSONL). Returns [] if missing."""
     path = Path(log_path)
-    if not path.exists():
+    if not exists(path):
         return []
     entries: list[dict[str, Any]] = []
-    with open(path) as f:
+    with open_jsonl(path) as f:
         for line in f:
             line = line.strip()
             if not line:
@@ -680,11 +682,11 @@ def read_jsonl_generic(path: str | Path) -> list[dict[str, Any]]:
     way.
     """
     p = Path(path)
-    if not p.exists():
+    if not exists(p):
         return []
     entries: list[dict[str, Any]] = []
     try:
-        with open(p) as f:
+        with open_jsonl(p) as f:
             for line in f:
                 line = line.strip()
                 if not line:

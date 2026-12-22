@@ -55,6 +55,7 @@ os.environ.setdefault("BOT_ENV", "paper")  # import-time gate in run_resolve_mlb
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO_ROOT / "src"))
 
+from prediction_market_bot.io_jsonl import open_jsonl  # noqa: E402
 from prediction_market_bot.c5_execution.market_type_registry import (  # noqa: E402
     TickerDateParseError,
     derive_game_date,
@@ -85,17 +86,20 @@ def ticker_game_date(ticker: str) -> str | None:
 
 def pull_vps_cycle_log(dest: Path) -> None:
     tmp = dest.with_suffix(dest.suffix + ".tmp")
-    subprocess.run(
-        ["scp", "-q", f"{_VPS_ALIAS}:{_VPS_CYCLE_LOG_PATH}", str(tmp)],
-        check=True,
-        timeout=120,
-    )
+    # W171.3: the box may hold the log compressed (plus a newer plain file after MLB resumes); .gz rows are the older ones
+    with open(tmp, "wb") as out:
+        subprocess.run(
+            ["ssh", _VPS_ALIAS, f"zcat -f {_VPS_CYCLE_LOG_PATH}.gz {_VPS_CYCLE_LOG_PATH} 2>/dev/null; true"],
+            check=True,
+            timeout=600,
+            stdout=out,
+        )
     tmp.replace(dest)
 
 
 def load_cycle_log(path: Path) -> list[dict]:
     rows = []
-    with open(path) as f:
+    with open_jsonl(path) as f:
         for line in f:
             line = line.strip()
             if not line:
@@ -147,7 +151,7 @@ def load_store(path: Path) -> dict[str, dict]:
     if not path.exists():
         return {}
     store: dict[str, dict] = {}
-    with open(path) as f:
+    with open_jsonl(path) as f:
         for line in f:
             line = line.strip()
             if not line:

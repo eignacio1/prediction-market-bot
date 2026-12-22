@@ -24,7 +24,7 @@ def test_every_decision_logged_incl_no_bet(tmp_path):
     mkts = {"KXNBAGAME": [mk("A", "0.40", "0.44"), mk("B", None, None), mk("C", "0.01", "0.99")]}
     now = 1794000000.0
     counts = rr.run(mkts, now, ev, tier, tmp_path, archive_dir=tmp_path / "none", place=False)
-    rows = [json.loads(l) for l in (tmp_path / "decisions.jsonl").read_text().splitlines()]
+    rows = _rows(tmp_path)
     assert len(rows) == 3 and sum(counts.values()) == 3
     assert {"route", "why", "cell_status", "yes_bid", "yes_ask", "tier", "ticker"} <= set(rows[0])
     assert any(r["route"] == "NO_BET" for r in rows)
@@ -54,8 +54,7 @@ def test_ride_board_install_wanted_line_is_registry_live():
 
 # ---- W119.3 Part A: the log is compact and a repeated NO_BET row is not re-logged ----
 def _rows(d):
-    p = d / "decisions.jsonl"
-    return [json.loads(l) for l in p.read_text().splitlines()] if p.exists() else []
+    return [json.loads(l) for p in sorted(d.glob("decisions_*.jsonl")) for l in p.read_text().splitlines()]
 
 
 def _cycle(tmp_path, mkts, now):

@@ -172,7 +172,7 @@ def should_log(row: dict, state: dict, now_ts: float) -> bool:
 
 def append_decision(row: dict, log_dir: Path) -> None:
     log_dir.mkdir(parents=True, exist_ok=True)
-    with open(log_dir / "decisions.jsonl", "a") as fh:
+    with open(log_dir / ("decisions_%s.jsonl" % row["ts"][:10]), "a") as fh:   # W171.3: one file per UTC day (disk_retention gzips closed days)
         fh.write(json.dumps(compact_row(row), sort_keys=True, separators=(",", ":")) + "\n")
 
 

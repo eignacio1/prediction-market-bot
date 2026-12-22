@@ -411,7 +411,7 @@ if [ -f "$CACHE_T4CYCLE" ]; then
 fi
 if [ "$fetch_needed" -eq 1 ]; then
     if ssh -o ConnectTimeout=3 -o BatchMode=yes prediction-market-vps \
-         "tail -1 /opt/prediction-market-bot/logs/t4_mlb_cycle_log.jsonl" > "$CACHE_T4CYCLE.tmp" 2>/dev/null; then
+         "zcat -f /opt/prediction-market-bot/logs/t4_mlb_cycle_log.jsonl.gz /opt/prediction-market-bot/logs/t4_mlb_cycle_log.jsonl 2>/dev/null | tail -1" > "$CACHE_T4CYCLE.tmp" 2>/dev/null; then
         mv "$CACHE_T4CYCLE.tmp" "$CACHE_T4CYCLE"
     else
         rm -f "$CACHE_T4CYCLE.tmp"
