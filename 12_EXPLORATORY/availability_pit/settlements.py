@@ -1,6 +1,6 @@
 """W168.4: Kalshi's own settlement per prop market (public read, no key): {ticker: [result, settlement_value_dollars, status]} per series.
 
-    python3 12_EXPLORATORY/availability_pit/settlements.py --out <dir> KXNBAPTS KXNFLREC ...
+    python3 12_EXPLORATORY/availability_pit/settlements.py KXNBAPTS > <dir>/KXNBAPTS.json      (one series per call)
 
 ``result`` is yes / no / scalar (fair price: the player never took the field) / "" (not settled)."""
 import argparse
@@ -9,7 +9,6 @@ import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
-from pathlib import Path
 
 BASE = "https://api.elections.kalshi.com/trade-api/v2/markets"
 SINCE = int(datetime(2026, 11, 9, tzinfo=timezone.utc).timestamp())
@@ -40,11 +39,5 @@ def fetch(series: str) -> dict:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("series", nargs="+")
-    a = ap.parse_args()
-    a.out.mkdir(parents=True, exist_ok=True)
-    for s in a.series:
-        d = fetch(s)
-        (a.out / f"{s}.json").write_text(json.dumps(d))
-        print(s, len(d), flush=True)
+    ap.add_argument("series")
+    print(json.dumps(fetch(ap.parse_args().series)))
