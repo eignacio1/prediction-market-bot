@@ -81,3 +81,19 @@ result, $0 spend until multiple cells are green, no real capital before G6, Kell
 2. The build sequence for the next ten waves aimed at the top theses, with what stops, what continues, and what is parked.
 3. The measures that tell, within two weeks, whether the aim is right.
 4. Where this pack's belief (section 5) is wrong.
+
+## Addendum: Wave 169 results (12-22, #855)
+- **Parlays: not shown rich** (169.1, `12_EXPLORATORY/pot_of_gold/RESULT_W169_1.md`). Demo's RFQ quote is a stub, so the "+0.19 over the
+  engine" reading in section 3 does not hold. Public combo prices sit near their hit rates, except a post-hoc 8+ leg cell. H-COMBO-FADE-1
+  is parked for R&D.
+- **NHL puck line RIDE fails BH:** p 0.023 against 0.0028 needed. No cell of the 12-22 backfill net read passes q = 0.10 (169.2).
+- **Timing moves to CONFIRM.** All 7 DESK-WHEN survivors pass gate 1 on paired net (3 still have negative own net). The PREREGs are
+  H-DESK-LATE-1 (looks 01-05 / 01-19 / 01-26), H-DESK-MID-1 (01-05 / 01-19) and H-DESK-LATE-MLB-1 (04-27). Forward from 12-23 (169.2).
+- **Resting never beats taking,** for any arm, across 51,420 decided resting decisions (55 sure fills, 1,092 maybe). DESK-HOW now has
+  51,759 opportunities and no survivors (169.5).
+- **Engine split:** the engine-vs-market gap as a challenger split changes 0 routes (169.4).
+- **NBA builds on the box:** 3 of 3 games, 220 MB (169.3, GG-2166 resolved). The NBA level correction is fit but not applied. The Muse
+  lineup source is down (GG-2070).
+- **OPEN gaps: 192 → 87** (169.6, 169.7, under the consequential-now rule).
+- **Section 3's three money signals:** parlays and NHL puck line RIDE are gone; timing is in CONFIRM. Section 5's belief is weaker for
+  it. The PDTP run should weigh that.
