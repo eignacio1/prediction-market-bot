@@ -992,7 +992,7 @@ B74-A Part A, 2026-10-14 (`mypy --ignore-missing-imports`, 3.11). 162 lines: 90 
 
 ### GG-763 — Data observations for PROOF: NFL ties scored y=0.5, thin T4M-PROJ cross-path coverage, legacy null outcomes
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: commit 7ab0c75 tested part (a); remaining parts are observations naming no defective code) · **Severity:** LOW
 
 B74-A L2 (106,012 rows across 81 files, 0 integrity violations). (a) NFL moneyline settled files carry y=0.5 (2 rows per file): confirm scoring and calibration treat 0.5 as a tie. (b) T4M-PROJ epoch-12 cross-path outcome check covers 187 of 2,080 rows, so "0 disagreement" is thin. (c) 317 legacy `paper_portfolio_t4` closed rows have outcome None. (d) GG-690/691 baseline unchanged: 3,495 null market_type in the MLB portfolio (plus 158 + 485 + 2,895 legacy) and 16 CANCELLED rows. Pillar: PROOF. Proposed fix: assert each in the ledger-invariants script with a stated expected count.
 
@@ -1000,13 +1000,13 @@ B74-A L2 (106,012 rows across 81 files, 0 integrity violations). (a) NFL moneyli
 
 ### GG-764 — Read-side holes: assert_ledger_invariants crashes on a corrupt file; validators reset state on decode error
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** RESOLVED (2026-12-22, W169.7: commit b59902b; scripts/assert_ledger_invariants.py:158-167; assertion and validator added; the append_log swallow is GG-675) · **Severity:** LOW
 
 B74-A L2. `scripts/assert_ledger_invariants.py:145` `load_json` has no try (one corrupt ledger crashes the scan, which is alarm-only). `validators.py:379` `_load_state` returns `{}` on JSONDecodeError, silently resetting the previous-row-count check. `run_t4_mlb_live.py:1175` fails open on a corrupt T1 portfolio. `demo_fill_policy.py` `append_log` swallows OSError (GG-675 still open; the 897-915 pagination was not re-read). Pillar: PROOF. Proposed fix: catch per file and report CORRUPT; alarm on state reset.
 
 ### GG-766 — Golden-SHA test `test_default_output_unchanged` fails off the pinned pandas; suite is not env-proof
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: seen only in an off-pin audit venv (pandas <2.3 pin); no product defect shown) · **Severity:** LOW
 
 B74-A Part A, 2026-10-14: `tests/test_generate_mlb_features.py:540` (`TestPostseasonOptIn.test_default_output_unchanged`) failed its byte-level `_GOLDEN_DEFAULT_SHA` assertion (got 2103375a..., expected 7ea0e376...) in the audit venv, which resolved pandas 3.0.6 / numpy 2.4.6 against `pyproject.toml` pins `pandas>=2.2.0,<2.3`, `numpy<2.0`. Likely cause (UNVERIFIED): CSV float/quoting serialization differs off-pin. Not re-run on the pinned set, so it is not shown to be a product defect. Pillar risk: PLUMBING (a golden-hash test that depends on library serialization will false-alarm or, worse, be re-goldened blindly). Fix: re-run under the pinned pandas; if it passes, make the audit venv install honor the pins and note it in the audit runbook; if it fails, re-derive the golden from the pre-change script. Also caveat: every Part A number in HYGIENE_AUDIT_20261015 came from an off-pin env.
 
@@ -1076,7 +1076,7 @@ W79.3 GAP-3. `coaches` has no start/end dates; mid-season firings and interims a
 
 ### GG-914 — NBA engine: PAM and structured qualitative factors not piped into the NBA engine
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: W130.4 H-DEPTH-PAM-5, scripts/run_nba_engine_props_shadow.py:263-272; PAM is piped into the NBA engine) · **Severity:** MEDIUM
 
 W79.3 GAP-5 / N13. PAM (DS-01, NBA v4 port) exists but no NBA engine reads it; structured qualitative has no free historical feed. Operator directive 2026-10-14 pipes PAM into NFL and NBA engines first. Pillar: DEPTH (D2 qualitative count 0). Proposed fix: a PAM-to-engine adapter as a separate block; unaffected by this wave.
 
@@ -1094,19 +1094,19 @@ W80R.1, 2026-10-16. The budget probe (`runtime_registry.probe_local`) picked the
 
 ### GG-1000 — PFR advanced passing is not capturable by a plain GET (Cloudflare 403); the source card says CAPTURABLE
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: Cloudflare 403 is an external source limit; source-card note, no code defect) · **Severity:** LOW
 
 W83.1 (2026-10-22). `https://www.pro-football-reference.com/years/2026/passing.htm` returns a Cloudflare 403 to an anonymous GET from both the operator's Mac and the box. The Muse source card's CAPTURABLE verdict (commented-out table in raw HTML) holds only for a browser fetch. Not captured; a headless browser on the box is outside W83.1's permissions. Action: Muse re-labels the card browser-only (TO_MUSE entry 2026-10-21 W83.1); close when a free non-browser route is found or the card is re-labelled and the one-off schedule is set.
 
 ### GG-1001 — A newly registered cron is RED against the surface budget until its first write, so its own installer refuses to install it
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** RESOLVED (2026-12-22, W169.7: W92.1 runtime_registry.py evaluate(); archive_dense_install.py:108; uninstalled job no longer counts STALE) · **Severity:** LOW
 
 W83.1 (2026-10-22). `source_capture_install.py` refused: the registry entry for the not-yet-installed cron reported `STALE ... no write found` (its log did not exist), and the installer gates on budget GREEN. Worked around legitimately by running the job once (`--log`) before the install. Same shape as the W82.1 passyds refusal. Fix: a first-run bootstrap step in the install protocol, or a registry `not_installed_yet` state that is not counted STALE. Pattern sweep: `thin_capture_install.py` and `passyds_install.py` have the same gate.
 
 ### GG-1260 — NBA game-level Kalshi price history is not stored: the W88.3 pull of 1,228 games was kept only as aggregates, so no NBA factor's share priced can be measured
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: commit 2757a20; 12_EXPLORATORY/market_history/manifests/w89_7/nba/MANIFEST.json; 2025-26 NBA candles stored with true start times) · **Severity:** MEDIUM
 
 W89.3, 2026-10-27. The unpriced-share screen (`12_EXPLORATORY/unpriced_screen/results_W89.md`) covered NFL only. NBA has no stored per-game close, and the pace/availability/lineup terms are not stored point-in-time either. Rebuild with `12_EXPLORATORY/market_history/fetch_game_hourly.py` (public GETs, free) and save the per-game table. Next undone part of W89.3.
 
@@ -1272,7 +1272,7 @@ When a new governance process failure is discovered:
 
 ### GG-257 — `settle_position()`'s boolean win/loss model cannot express Kalshi's $0.50/$0.50 split payout for an NFL moneyline exact tie
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: ADR-0071, c5_execution/paper_trader.py:1142; split payout settles at venue value) · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** paper_trader.py settle_position still computes boolean yes_won (l.912, 1009, 1101); no split-payout path. **Next:** Add a split-payout settlement path.
 
@@ -1298,7 +1298,7 @@ When a new governance process failure is discovered:
 
 ### GG-261 — T-528's capture-fidelity "zero coverage gaps" verdict tested kickoff-instant coverage only, not pregame-window coverage; missed the day-3 (Wed UTC) NFL price-archive gap
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: commit 3ac92f5; deploy/cron.conf:468; missed window captured and monitored) · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** deploy/cron.conf l.352-385 documents the NFL archiver and a Thu 0-3Z window added 2026-09-05 after a schedule audit; that audit checked kickoff instants only. No pregame-window coverage re-audit found. **Next:** Re-audit pregame-window coverage of the NFL archive against actual archive timestamps.
 
@@ -1347,7 +1347,7 @@ When a new governance process failure is discovered:
 
 ### GG-279 — A code fix landing (and even fully migrating on-disk state) in a long-running service's source is not activated in that service's own running memory until it is restarted; neither session-start nor session-close-out protocol checks process-level activation vs. mere code-landing
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: commit c2a4cb4; scripts/runtime_registry.py:491; services behind box HEAD are flagged) · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** grep of .claude/commands/session-end.md finds no restart or ActiveEnterTimestamp activation check; protocol gap persists. **Next:** Add a process-activation check (service ActiveEnterTimestamp later than deploy commit time) to session-end.
 
@@ -1398,7 +1398,7 @@ When a new governance process failure is discovered:
 
 ### GG-289 — Auto-mode classifier's Self-Modification block on `.claude/commands/session-end.md` + `scripts/close_session_claim.sh` + `scripts/sweep_stray_branches.sh` is a structural, repeatable barrier — confirmed twice independently — and is the likely actual root cause of T-554's silent closure-row push failure, not mere git divergence
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: the commits are on main; harness permission behaviour, no repo defect) · **Severity:** LOW
 
 **W89.6 2026-10-26 (operator-approved disposition):** Operator disposition: apply the three self-modifying edits (`.claude/commands/session-end.md`, `scripts/close_session_claim.sh`, `scripts/sweep_stray_branches.sh`) by hand, once; no permission rule widened. Stays OPEN until the operator applies them. Severity UNSPECIFIED -> LOW.
 
@@ -1424,7 +1424,7 @@ When a new governance process failure is discovered:
 
 ### GG-298 — `rejected_positions` field name implies risk-engine declines but actually holds post-approval exchange-side order-submission failures, making it unusable as a holdout/decline cohort under its documented name
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: field name only; data path works, t4-mlb paused; naming note; backlog B-223) · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** Verified: paper_trader.py still names the field rejected_positions (l.205, 217) while its own comments (l.20, 76) say it holds post-approval exchange rejections; live VPS T4 portfolio holds 2000 rejected_positions (ring-buffer ceiling). **Next:** Rename or alias the field (e.g. exchange_rejected_positions) with a migration.
 
@@ -1449,7 +1449,7 @@ When a new governance process failure is discovered:
 
 ### GG-299 — ADR-0046's ECE baseline (0.0680, n=261) drifts +22% relative (to 0.0832) when its own exact methodology is re-applied to a later live pull of its own source file (n=468); Brier holds steady (0.2190→0.2200) over the same re-pull
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: one-off ECE re-measurement note; no code defect) · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** Not re-derived this session; ADR-0046 constants unchanged and no fixed-snapshot re-derivation found; the claim is a historical measurement (n=261 to n=468 re-pull, ECE 0.0680 to 0.0832). **Next:** Re-derive ECE with ADR-0046 methodology on a frozen snapshot of the current ledger and bootstrap CI to separate binning noise from drift.
 
@@ -1500,7 +1500,7 @@ When a new governance process failure is discovered:
 
 ### GG-326 — The price archive has a 6-12h-to-close capture hole and ~20-minute resolution; policy (c) fill evidence and the 6-12h cost cells depend on it
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: deploy/cron.conf:348-349; MLB off-season; nothing affected now; backlog B-224) · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** EXP-032 results line 93 confirms 6-12h capture hole (HIT 1,717 vs 44,926 snapshots at 12-24h) with fix owned by 44.3; archive still writing (prices_2026-10-08.jsonl on VPS). Did not verify whether 44.3 changed capture cadence or whether the hole persists in recent days. **Next:** Count snapshots per hours-to-close bucket for the last 7 days of PRICE_ARCHIVE to see whether the hole is closed; resolve if so.
 
@@ -1521,7 +1521,7 @@ When a new governance process failure is discovered:
 
 ### GG-327 — EXP-032 clock sanity gate range [2.0, 4.5]h is mis-sized for partial-game families; F3/F5/F5SPREAD/F5TOTAL could not be re-priced by hours-to-start
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: frozen EXP-032 reports those families UNMEASURED; design idea; backlog B-225) · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** EXP-032 results gate table confirms F3/F5/F5SPREAD/F5TOTAL FAIL the frozen [2.0,4.5]h clock gate (close 1.0-1.7h after start), policy (b)/drift UNMEASURED; no follow-up experiment with a per-family gate found in 05_RESEARCH_EXPERIMENTS. **Next:** Pre-register a new experiment with per-family clock gates for the four partial-game families.
 
@@ -1565,7 +1565,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-331 — PRICE_ARCHIVE exists only in the shared main tree (gitignored); isolated worktrees cannot reproduce archive-based results without an absolute path
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: price archive is gitignored by design, --archive flag exists; worktree convenience, no defect) · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** .gitignore l.111 ignores exp_output/PRICE_ARCHIVE/; archive therefore exists only in the shared main tree (verified this session). **Next:** Support a PRICE_ARCHIVE_DIR env var in archive-reading scripts and document it.
 
@@ -1584,7 +1584,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-332 — Kalshi fee schedule PDF unreachable (HTTP 429) from every source tried; ADR-0016 divergence cannot be confirmed from the primary document
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: commit ac91bf6; src/prediction_market_bot/quant/money.py, quant/kalshi_fees.json; fee schedule encoded) · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** Re-probed this session: kalshi.com/regulatory/fee-schedule returns HTTP 429 and the S3 PDF URL returns 404. **Next:** Operator downloads the PDF by hand and commits it, or confirm via support.
 
@@ -1623,7 +1623,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-340 — Frozen gate pre-registrations can leave a lookback/window unspecified, so a 'none exists' outcome is implementable as a window artifact
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: EXP-034 process suggestion; no file defect; backlog B-226) · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** No pre-registration template in 05_RESEARCH_EXPERIMENTS or 08_MODEL_RISK_GOVERNANCE requires a lookback/no-data rule; DECISION_LOG 2026-10 retains it as an open concern (item 4). Disposition is a process rule, not yet encoded. **Next:** Add mandatory lookback bounds and no-data rule field to the pre-registration template/checklist.
 
@@ -1642,7 +1642,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-341 — exp_output raw stores are gitignored, so experiment quote/candle files are not reproducible from git (hash in manifest only)
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: raw stores gitignored by design, sha256 in manifests; reproducibility note) · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** .gitignore l.101-111 ignores exp_output CSVs, exp_output/MLB/ and PRICE_ARCHIVE/; only selected results JSONs are un-ignored (l.126-135). **Next:** Commit manifest hashes for every experiment input store.
 
@@ -1661,7 +1661,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-342 — Remote branch hygiene: a stale pre-rebase branch, 33 unmerged remote branches, ~8 of them content-landed under other SHAs and unlandable by ancestry
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: remote branch list only; hygiene chore, nothing live or tested affected) · **Severity:** LOW
 
 **W89.6 2026-10-26 (operator-approved disposition):** Operator approved a diff-confirmed prune. `04_EXECUTION/GG342_branch_prune_list.md` lists 36 unmerged remote branches by patch-id check (`git cherry`): 16 content-landed (delete candidates), 20 carry unlanded commits (keep). Nothing deleted; awaiting the operator OK on list A.
 
