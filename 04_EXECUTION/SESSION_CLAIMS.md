@@ -1788,6 +1788,12 @@
 | 2026-12-22T01:50:12Z | W167.3 | MERGED: NO — branch `session/20261222T004356Z-w167-3-availability` awaiting merge — W167.3: NFL inactives enter player layer (PIT, unwired); teammate log loss worse, not a test. PR #840 open (commit `6194628`) |
 | 2026-12-22T02:38:57Z | TBD | W168.4 availability: NFL share redistribution + NBA playing probability. PURPOSE: DEPTH D1 |
 | 2026-12-22T02:39:06Z | W168.2 | W168.2 ledger v2 settlement + first forward score. PURPOSE: PROOF (P1/P2) |
+| 2026-12-22T04:17:51Z | W168.1 | CLOSED — board engine runner + install path built, NOT installed (PR pending); resolves the 02:38:41Z TBD row; TO RUN: board_engines_install / readback / read |
+| 2026-12-22T04:35:44Z | W168.1 | MERGED: NO — branch `session/20261222T023719Z-w168-1-board-engines` awaiting merge — one daily runner for the NFL/NBA/NHL draws producer + board challenger, install path built and NOT installed; GG-2164/2165 fixed locally; NBA producer fails on the box (GG-2166). (commit `see PR`) |
+| 2026-12-22T02:20:40Z | W167.4 | MERGED: NO — branch `session/20261222T004358Z-w167-4-game-routes` awaiting merge — Game-family route table measured: engine earns (vs generic) on 5 of 12, beats the mid on none; NBA routes to generic on all four; NFL spread rides the market. (commit `see PR`) |
+| 2026-12-22T01:50:12Z | W167.3 | MERGED: NO — branch `session/20261222T004356Z-w167-3-availability` awaiting merge — W167.3: NFL inactives enter player layer (PIT, unwired); teammate log loss worse, not a test. PR #840 open (commit `6194628`) |
+| 2026-12-22T02:50:00Z | W168.2 | MERGED: NO — branch `session/20261222T023723Z-w168-2-ledger-settle` awaiting merge (stacked on #842) — ledger v2 settlement + forward scorer built; 0 rows settled (ledger is box-only); keys TO RUN: board_ledger_settle_run, board_ledger_settle_read, board_forward_score_read. (commit `see PR`) |
+| 2026-12-22T04:09:27Z | W168.2 | MERGED: NO — branch `session/20261222T023723Z-w168-2-ledger-settle` awaiting merge — W168.2: board challenger rows can now be settled and scored forward; none settled or scored yet (ledger is box-only) (commit `17cb898`) |
 | 2026-12-22T05:12:20Z | GG TBD | W169.4 engine gap as tree split (challenger), runner bands, NFL availability switch. PURPOSE: DEPTH D5(b)/D6 |
 | 2026-12-22T05:13:04Z | H-COMBO-FADE-1 | W169.1 settle RFQ combo quotes vs engine vs result. PURPOSE: PROOF (P1/P2) |
 | 2026-12-22T05:13:08Z | W169.2 | W169.2 Program DESK EXPLORE->CONFIRM: Gate 1 audit, pre-registrations, forward scorer desk_confirm_read. PURPOSE: PROOF (P1/P3) |
@@ -1798,3 +1804,5 @@
 | 2026-12-22T01:50:12Z | W167.3 | MERGED: NO — branch `session/20261222T004356Z-w167-3-availability` awaiting merge — W167.3: NFL inactives enter player layer (PIT, unwired); teammate log loss worse, not a test. PR #840 open (commit `6194628`) |
 | 2026-12-22T02:50:00Z | W168.2 | MERGED: NO — branch `session/20261222T023723Z-w168-2-ledger-settle` awaiting merge (stacked on #842) — ledger v2 settlement + forward scorer built; 0 rows settled (ledger is box-only); keys TO RUN: board_ledger_settle_run, board_ledger_settle_read, board_forward_score_read. (commit `see PR`) |
 | 2026-12-22T04:09:27Z | W168.2 | MERGED: NO — branch `session/20261222T023723Z-w168-2-ledger-settle` awaiting merge — W168.2: board challenger rows can now be settled and scored forward; none settled or scored yet (ledger is box-only) (commit `17cb898`) |
+| 2026-12-22T05:24:08Z | W169.5 | W169.5 lean prints pull + backfill reads prints. PURPOSE: EXECUTION — resting decisions decided (was 0) |
+| 2026-12-22T05:29:45Z | TBD | W169.6 nine OPEN HIGH gaps, per-gap evidence close or fix. PURPOSE: PLUMBING (operator-requested) |

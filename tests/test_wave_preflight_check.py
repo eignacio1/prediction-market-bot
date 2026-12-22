@@ -71,3 +71,8 @@ def test_text_without_blocks_skips_structure(tmp_path, capsys):
 
 def test_new_switch_and_id_are_allowed(tmp_path, capsys):
     assert _run(tmp_path, "Add a new switch PM_BRAND_NEW_ZZ and a new hypothesis H-BRAND-NEW-ZZ-1.") == 0
+
+
+def test_operator_requested_plumbing_is_not_counted(tmp_path, capsys):
+    body = GOOD_HEADER + _blk(1, "PLUMBING - fix a") + _blk(2, "PLUMBING (OPERATOR-REQUESTED) - burn gaps") + _blk(3)
+    assert _run(tmp_path, body) == 0

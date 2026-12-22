@@ -77,7 +77,7 @@ def quotes(archive, decisions):
 
 
 def prop_rows(a, games):
-    cache = Path(a.cache)
+    cache = safe_out(a.cache)  # must lie inside 12_EXPLORATORY/
     if cache.exists():
         return [json.loads(l) for l in cache.read_text().splitlines()]
     res = settled(a.settled)

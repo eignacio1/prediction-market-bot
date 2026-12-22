@@ -3,7 +3,7 @@
 **vision_pillar:** DEPTH (BREADTH for GG-2166). **gap_measure:** NBA games with draws on the box; NBA prop log loss on later dates.
 **gap_delta:** 0/3 → 3/3 (box `20261222T051905Z_board_draws_scratch_run`); prop log loss .5002 → .4857 with the correction (mid .4699; not live).
 **surface_delta:** one box key, one switch (off), no cron or service. **pattern_sweep:** no other producer default points at `data/raw/nba` parquet (GG-2163 covered it).
-**Stacked on PR #847** (`w168-land-all`, merged into this branch): merge that first.
+Built on PR #847 (W168), merged to main 2026-12-22T05:20Z.
 
 ## GG-2166 — resolved
 Raw files: `nba_engine.live.load_history` reads schedule / team_box parquet under `exp_output/NBA_EVENTS/raw`; `NbaBoxSource` adds

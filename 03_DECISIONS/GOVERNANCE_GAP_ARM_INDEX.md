@@ -2,7 +2,7 @@
 
 Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 249 of 261 are auto and unreviewed.
 
-**Counts:** Core=186 (145 OPEN), MLB=21 (7 OPEN), NBA=32 (21 OPEN), NHL=22 (16 OPEN) — 261 live gaps.
+**Counts:** Core=186 (145 OPEN), MLB=21 (7 OPEN), NBA=32 (20 OPEN), NHL=22 (16 OPEN) — 261 live gaps.
 
 ## Core (186)
 
@@ -250,7 +250,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2091 — OPEN · LOW _(auto)_: NBA player points over-link to the team total and teammates' points are too negative; the latent-scale route t
 - GG-2093 — OPEN · LOW _(auto)_: NBA draws carry no night-level scoring shift: totals of two games on one night correlate +0.045 (found by W161
 - GG-2163 — RESOLVED · LOW _(auto)_: NBA engine draws defaulted to a raw directory without the schedule parquet (found by W167.4)
-- GG-2166 — OPEN · HIGH _(auto)_: NBA draws producer builds 0 games on the box: the raw files it loads are not there
+- GG-2166 — RESOLVED · HIGH _(auto)_: NBA draws producer builds 0 games on the box: the raw files it loads are not there
 
 ## NHL (22)
 
