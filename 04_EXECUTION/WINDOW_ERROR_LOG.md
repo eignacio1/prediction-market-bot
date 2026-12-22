@@ -646,3 +646,18 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Why:** I wrote one block per defect instead of folding the fixes into one block and spending the rest on results.
 - **Fix:** the five run as sent. The forward blocks are 165.6 (NBA props engine test) and 165.7 (NFL same-game parlay correlations), for the first free terminals.
 - **Rule:** at most ONE block per wave is fixes / landing (priority-ordered inside it). Every other block must move a pillar result. Checked before the card is sent, never after.
+
+## W115 - 2026-12-21 23:55Z (SW-11) - the Wave 166 merge paste serialized five PRs on CI (~70 min); one integration PR (as #827 did) takes one CI run
+- **Rule:** landing several PRs always means one integration branch, one prepush, one push, one CI run. Never one-at-a-time on CI.
+
+## W116 - 2026-12-21 23:55Z (SW-11) - 3de573b (Muse refresh fails red without the token) broke main; I ran only the checker's tests, not the workflow's
+- **Rule:** after any change, run prepush_check (it finds the tests that name the changed file), never a hand-picked test file.
+
+## SW-11 OWN-IT LIST (close before this window ends; tick here, not from memory)
+- [ ] Main green again: the terminal's fix for the two Muse workflow tests lands, and I verify.
+- [ ] W166 integration PR merged on green; #828-#832 closed as landed.
+- [ ] 166 box steps verified with numbers: prop rows by shape, NHL rows / acceptance, backfill net, pot-of-gold RFQ answers + dry run, NBA props scorer.
+- [ ] NBA lineups intake: accept "confirmed" / "projected" (Muse sends game_id from Dec 23); the refused 12-17 / 12-19 / 12-21 files re-checked.
+- [ ] Muse Wednesday usage reading, then the rest of the week's heavy runs set.
+- [ ] Rules cleanup: Earl's yes / no, then done.
+- [ ] Wave 167 from the end-state map, including the readers for NFL inactives / practice / roles.
