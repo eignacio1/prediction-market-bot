@@ -10,10 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-22T05:37:38Z (W169.6 — W169.6: nine OPEN HIGH gaps worked: seven closed with per-gap evidence, two stay open (GG-2049, GG-2054); OPEN 192 to 185) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T0537Z_W169_6.md` for full session detail.
-**Last reviewed:** 2026-12-22T05:55:00Z (W169.2 — W169.2: 3 DESK timing tests pre-registered (PR #849, awaiting window merge); backfill add-on found no survivor) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T0530Z_W169_2.md` for full session detail.
-**Last reviewed:** 2026-12-22T05:56:00Z (W169.3 — W169.3: GG-2166 resolved (NBA 3/3), props level correction and availability switch, both off; PR #850 open) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261221T_W169_3.md` for full session detail.
-**Last reviewed:** 2026-12-22T17:50:00Z (W169.5 — W169.5: prints pull feeds the backfill; resting is mostly decidable, rarely fills, and does not beat taking.) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T1750Z_W169_5.md` for full session detail.
+**Last reviewed:** 2026-12-22T19:00:00Z (W170.5 — W170.5 PDTP: no durable edge demonstrated; aim at selling long combos (paper only), then late-entry timing, then thin-market fair value) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T1900Z_W170_5.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
