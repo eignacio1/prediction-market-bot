@@ -233,7 +233,7 @@ def game_starts(repo, sport, now):
 
 def read_looks(path):
     try:
-        data = json.loads(Path(path).read_text())
+        data = json.loads(Path(path).read_text())  # ledger-read-ok: repo-side list of looks, one short line per released look
     except (OSError, ValueError):
         return []
     return data.get("looks", [])
@@ -267,7 +267,7 @@ def installed(repo, job_tokens, crontab, registry):
 def registry_live(repo):
     """The keys and commands of RUNTIME_REGISTRY entries whose status is live (tomllib is absent below Python 3.11)."""
     try:
-        text = (Path(repo) / "02_ARCHITECTURE_DESIGN" / "RUNTIME_REGISTRY.toml").read_text()
+        text = (Path(repo) / "02_ARCHITECTURE_DESIGN" / "RUNTIME_REGISTRY.toml").read_text()  # ledger-read-ok: repo TOML, hand-written
     except OSError:
         return ""
     return "\n".join(b for b in re.split(r"^\[\[", text, flags=re.M) if re.search(r'^status\s*=\s*"live"', b, re.M))
