@@ -1287,6 +1287,51 @@ for _mt in _NBA_GAME_FAMILIES:
             promote_cell_status(_mt, _bd, CellStatus.SHADOW, superseding_reference="EXP-038")
 
 
+# --- W171.1: the second looks read on the box 2026-12-22 (EXP-037 NFL, EXP-038 NBA), recorded the W112.2 way. ---
+# Source: 04_EXECUTION/BOX_TASKS/results/20261222T215033Z_first_look_verdicts_read.md (engine file engine_20261222T135556Z.json). The engine's
+# frozen label stays RULED_OUT; here each losing look closes ONE HYPOTHESIS (model vs market mid, Brier), parked for R&D. No arm is closed and
+# the cell stays SHADOW and keeps logging. NFL_GAME_TOTAL T1 / T2 keep the record of their n=60 look above. measured_date = the day it was read.
+_W171_1_READ = date(2026, 12, 22)
+for _mt, _bd, _n, _delta, _ci in (
+    ("NFL_SPREAD", "T1_MULTI_DAY", 150, "-0.0116", "[-0.0210, -0.0021]"),
+    ("NFL_SPREAD", "T2_SAME_DAY", 150, "-0.0112", "[-0.0202, -0.0016]"),
+    ("NFL_SPREAD", "T3_PRE_TIP", 150, "-0.0117", "[-0.0206, -0.0028]"),
+    ("NFL_TEAM_TOTAL", "T1_MULTI_DAY", 150, "-0.0083", "[-0.0140, -0.0022]"),
+    ("NFL_TEAM_TOTAL", "T2_SAME_DAY", 150, "-0.0089", "[-0.0148, -0.0033]"),
+    ("NFL_TEAM_TOTAL", "T3_PRE_TIP", 150, "-0.0095", "[-0.0154, -0.0035]"),
+    ("NFL_GAME_TOTAL", "T3_PRE_TIP", 150, "-0.0140", "[-0.0243, -0.0038]"),
+    ("NBA_MONEYLINE", "T1_MULTI_DAY", 400, "-0.0194", "[-0.0298, -0.0080]"),
+    ("NBA_MONEYLINE", "T2_SAME_DAY", 400, "-0.0186", "[-0.0287, -0.0084]"),
+    ("NBA_MONEYLINE", "T3_PRE_TIP", 150, "-0.0274", "[-0.0483, -0.0075]"),
+    ("NBA_SPREAD", "T1_MULTI_DAY", 400, "-0.0123", "[-0.0182, -0.0066]"),
+    ("NBA_SPREAD", "T2_SAME_DAY", 400, "-0.0142", "[-0.0200, -0.0086]"),
+    ("NBA_SPREAD", "T3_PRE_TIP", 150, "-0.0155", "[-0.0260, -0.0047]"),
+    ("NBA_GAME_TOTAL", "T1_MULTI_DAY", 400, "-0.0064", "[-0.0116, -0.0011]"),
+    ("NBA_GAME_TOTAL", "T2_SAME_DAY", 150, "-0.0113", "[-0.0194, -0.0035]"),
+    ("NBA_GAME_TOTAL", "T3_PRE_TIP", 150, "-0.0140", "[-0.0238, -0.0042]"),
+    ("NBA_TEAM_TOTAL", "T1_MULTI_DAY", 400, "-0.0063", "[-0.0103, -0.0023]"),
+    ("NBA_TEAM_TOTAL", "T2_SAME_DAY", 150, "-0.0111", "[-0.0173, -0.0047]"),
+    ("NBA_TEAM_TOTAL", "T3_PRE_TIP", 150, "-0.0126", "[-0.0211, -0.0038]"),
+):
+    _exp = "EXP-037" if _mt.startswith("NFL") else "EXP-038"
+    promote_cell_status(
+        MarketType[_mt], ExecutionBand[_bd], CellStatus.SHADOW,
+        superseding_reference=_W112_2_CITATION,
+        reason=(f"{_exp} look at n={_n} settled games: delta Brier vs market {_delta} {_ci} (game-cluster 95% CI upper bound < 0). "
+                f"Hypothesis closed ({_exp}, parked for R&D); every arm stays open; cell keeps logging"),
+        measured_date=_W171_1_READ,
+        closed_arms=(),
+        closed_hypotheses=(ClosedHypothesis(
+            exp_id=_exp,
+            model=f"{_mt[:3]} engine probability for {_mt[4:].lower().replace('_', ' ')} (pre-game, this band)",
+            comparison=f"Brier of the model vs Brier of the market mid; delta {_delta} {_ci}, n={_n} settled games",
+            look=f"{_exp} look at n={_n} (first_look_verdicts_read 20261222T215033Z, engine_20261222T135556Z)",
+            frozen_label="RULED_OUT",
+            measured_date=_W171_1_READ,
+            citing_decision=_W112_2_CITATION),),
+    )
+
+
 # ---------------------------------------------------------------------------
 # Per-cell measurement state (ADR-0053 §2.2 / §6.3 item 3)
 # ---------------------------------------------------------------------------
