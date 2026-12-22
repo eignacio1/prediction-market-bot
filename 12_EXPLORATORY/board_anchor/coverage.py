@@ -65,7 +65,7 @@ def event_tickers(root, lo, hi, series=None):
     return ev
 
 
-def nhl_games(events, tip_for):
+def nhl_games(events, tip_for, cap=NHL_CAP):
     """(games, skips): one dict per archived NHL event the schedule can time and that tips before ``NHL_CAP``. ``tip_for(Game) -> datetime | None``."""
     from prediction_market_bot.board_draws import producers as PR
     out, skips = [], Counter()
@@ -80,7 +80,7 @@ def nhl_games(events, tip_for):
             skips["no_tip"] += 1
             continue
         t = PR.utc(tip).strftime("%Y-%m-%dT%H:%M:%SZ")
-        if t >= NHL_CAP:
+        if t >= cap:
             skips["at_or_after_cap"] += 1
             continue
         out.append(dict(sport="nhl", suffix=sfx, tip=t))
@@ -92,8 +92,9 @@ def main_nhl(a, nhl_tip_for):
     if nhl_tip_for is None:
         from prediction_market_bot.board_draws.box_sources import NhlBoxSource
         nhl_tip_for = NhlBoxSource().tip_for
-    ev = event_tickers(a.root, "2026-09-25", "2026-12-14", series=NHL_SERIES)
-    games, skips = nhl_games(ev, nhl_tip_for)
+    cap = a.hi or NHL_CAP
+    ev = event_tickers(a.root, "2026-09-25", cap[:10], series=NHL_SERIES)
+    games, skips = nhl_games(ev, nhl_tip_for, cap)
     for g in games:
         g["decision"] = (datetime.fromisoformat(g["tip"].replace("Z", "+00:00")) - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
         g["tickers"] = sorted(ev[g["suffix"]])
@@ -101,7 +102,7 @@ def main_nhl(a, nhl_tip_for):
     counts = {"nhl": {"archived_events": len(ev), "timed_before_cap": len(games), **{f"skipped_{k}": v for k, v in skips.items()}}}
     print("nhl", counts["nhl"])
     if a.out:
-        json.dump(dict(floor=NHL_CAP, admit_in_loop=True, counts=counts, games=games), open(safe_out(a.out), "w"), indent=1)
+        json.dump(dict(floor=cap, admit_in_loop=True, counts=counts, games=games), open(safe_out(a.out), "w"), indent=1)
 
 
 def main(argv=None, nhl_tip_for=None):
@@ -110,12 +111,14 @@ def main(argv=None, nhl_tip_for=None):
     ap.add_argument("--repo", default=os.path.join(os.path.dirname(__file__), "..", ".."))
     ap.add_argument("--out")
     ap.add_argument("--sport", choices=["nhl"], help="nhl: the NHL population (box only); omitted: NBA + NFL as in W161.2")
+    ap.add_argument("--hi", help="W167.4: admit games tipping before this ISO time (default: the pre-floor population). The caller seals frozen-test families with acceptance.py --spread-cap")
     a = ap.parse_args(argv)
     if a.sport == "nhl":
         return main_nhl(a, nhl_tip_for)
-    games = sorted((g for g in nba_games(a.repo) + nfl_games(a.repo) if g["tip"] < FLOOR), key=lambda g: g["tip"])   # W165.3: by day, so the day cache below can be dropped
+    hi = a.hi or FLOOR
+    games = sorted((g for g in nba_games(a.repo) + nfl_games(a.repo) if g["tip"] < hi), key=lambda g: g["tip"])   # W165.3: by day, so the day cache below can be dropped
     last_day = None
-    ev = event_tickers(a.root, "2026-09-01", "2026-11-07")
+    ev = event_tickers(a.root, "2026-09-01", hi[:10] if a.hi else "2026-11-07")
     res = defaultdict(lambda: Counter())
     admitted = []
     for g in games:
@@ -147,7 +150,7 @@ def main(argv=None, nhl_tip_for=None):
     for s, c in res.items():
         print(s, dict(c))
     if a.out:
-        json.dump(dict(floor=FLOOR, counts={s: dict(c) for s, c in res.items()}, games=admitted), open(safe_out(a.out), "w"), indent=1)
+        json.dump(dict(floor=hi, counts={s: dict(c) for s, c in res.items()}, games=admitted), open(safe_out(a.out), "w"), indent=1)
 
 
 

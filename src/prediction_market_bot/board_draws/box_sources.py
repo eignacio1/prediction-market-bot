@@ -133,6 +133,7 @@ class NflBoxSource:
         """{series: [market dict]} for the game's KXNFLSPREAD / KXNFLTOTAL rungs: the latest archive row of each ticker at or before ``as_of`` and
         not older than MAX_QUOTE_AGE_S. Rows carry floor_strike and yes_bid/yes_ask dollars as the archiver wrote them."""
         from prediction_market_bot.io_jsonl import glob_files, open_jsonl
+        from prediction_market_bot.pregame_shadow.nfl_schedule_index import parse_market_ticker
         out: dict = {"KXNFLSPREAD": [], "KXNFLTOTAL": []}
         best: dict = {}
         days = {(as_of - timedelta(seconds=s)).strftime("%Y-%m-%d") for s in range(0, int(self.max_quote_age_s) + 86400, 86400)} | {as_of.strftime("%Y-%m-%d")}
@@ -156,8 +157,12 @@ class NflBoxSource:
                             best[r["ticker"]] = (ts, r)
         newest = None
         for _tk, (ts, r) in best.items():
-            out[r["series_ticker"]].append({"ticker": r["ticker"], "event_ticker": r["ticker"].rsplit("-", 1)[0], "floor_strike": r.get("floor_strike"),
-                                            "yes_bid_dollars": r.get("yes_bid_dollars"), "yes_ask_dollars": r.get("yes_ask_dollars")})
+            # W167.4: the archiver stores ``yes_bid`` / ``yes_ask`` and no ``floor_strike`` (archive_market_prices.SNAPSHOT_FIELDS); the challenger
+            # reads the API names, so map them here. The strike comes from the ticker (strike N = n - 0.5, nfl_schedule_index).
+            pm = parse_market_ticker(r["ticker"])
+            out[r["series_ticker"]].append({"ticker": r["ticker"], "event_ticker": r["ticker"].rsplit("-", 1)[0],
+                                            "floor_strike": r.get("floor_strike", pm["strike"] if pm else None),
+                                            "yes_bid_dollars": r.get("yes_bid_dollars", r.get("yes_bid")), "yes_ask_dollars": r.get("yes_ask_dollars", r.get("yes_ask"))})
             newest = ts if newest is None or ts > newest else newest
         out["_newest"] = newest
         return out

@@ -165,7 +165,7 @@ def main(argv=None) -> int:
     ap.add_argument("--joint-version", default="base")
     ap.add_argument("--next-slate", action="store_true", help="the next calendar slate (earliest ticker date with no game tipped yet), as_of now; for the dry-run keys outside 16Z-04Z")
     ap.add_argument("--prune", action="store_true", help=f"after writing, delete draws files older than {store.RETENTION_DAYS} days")
-    ap.add_argument("--nba-raw", default=str(ROOT / "data" / "raw" / "nba"))
+    ap.add_argument("--nba-raw", default=str(ROOT / "exp_output" / "NBA_EVENTS" / "raw"))
     ap.add_argument("--props-raw", default=str(ROOT / "data" / "raw" / "nba_props"),
                     help="the props runner's store (box.json / tips.json): data/raw/nba_props, the dir run_nba_engine_props_shadow and nba_combo_shadow write")
     ap.add_argument("--archive-dir", default=str(ROOT / "exp_output" / "PRICE_ARCHIVE"))
