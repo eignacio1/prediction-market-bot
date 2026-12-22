@@ -11,7 +11,7 @@
 
 **Purpose:** The immediate action list for the current work session. Only contains tasks executable in the next 1–3 sessions. Longer-horizon tasks belong in PLAN.md.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-22T04:17:00Z (W168.1 — one daily runner for the NFL/NBA/NHL draws producer + board challenger, install path built and NOT installed; GG-2164/2165 fixed locally; NBA producer fails on the box (GG-2166).) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T0417Z_W168_1.md` for full session detail.
+**Last reviewed:** 2026-12-22T05:37:38Z (W169.6 — W169.6: nine OPEN HIGH gaps worked: seven closed with per-gap evidence, two stay open (GG-2049, GG-2054); OPEN 192 to 185) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261222T0537Z_W169_6.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/TODO_NEXT_ARCHIVE.md` § Last Reviewed Chain Archive.

@@ -1802,3 +1802,4 @@
 | 2026-12-22T05:29:45Z | TBD | W169.6 nine OPEN HIGH gaps, per-gap evidence close or fix. PURPOSE: PLUMBING (operator-requested) |
 | 2026-12-22T05:30:34Z | TBD | W169.7 sweep OPEN MEDIUM/LOW/UNSPECIFIED gaps to <100 OPEN. PURPOSE: PLUMBING (operator-requested) |
 | 2026-12-22T05:52:08Z | W169.6 | MERGED: NO — PR #848 awaiting window merge — 7 of 9 OPEN HIGH gaps closed with evidence; GG-2049 and GG-2054 stay open |
+| 2026-12-22T06:02:03Z | W169.6 | MERGED: NO — branch `session/20261222T052925Z-w169-6-high-gaps` awaiting merge — W169.6: nine OPEN HIGH gaps worked: seven closed with per-gap evidence, two stay open (GG-2049, GG-2054); OPEN 192 to 185 (commit `365e5db`) |
