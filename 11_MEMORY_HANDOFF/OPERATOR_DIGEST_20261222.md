@@ -40,3 +40,14 @@ Longshots lost slightly while the rest made slightly money. These are leads to t
 The work is in PR #843, not yet merged.
 
 - W169.7 (plumbing): the open problem list went from 192 to 95. No money at risk, nothing installed. Two items worth your attention: a test script counts strike results differently from live, and one setting can switch a "no bet" case back on in demo. The work waits in PR 851 to be merged.
+## W169.6 (the nine high-priority open problems)
+
+**What changed:** seven are closed with evidence, two stay open (PR #848, not merged yet).
+
+**Your money:** no change, zero real money at risk.
+
+**Your decision:** may we back up your Mac's Prediction Markets folder and move it to the current version?
+
+**Worth knowing:** the server disk reaches 90% around January 16, and it still runs low on memory in the evenings.
+
+**North star:** plumbing.

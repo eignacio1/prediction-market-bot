@@ -310,3 +310,20 @@ def test_live_36_have_docs_and_no_forward_finding_even_without_exemptions(monkey
         or "no register accountability" in f
     ]
     assert forward == [], forward
+
+
+def test_addendum_status_is_not_compared_with_the_parent_row(tmp_path, monkeypatch):
+    """GG-312 / W169.6: a draft addendum under an accepted ADR is not a mismatch; a draft parent still is."""
+    register = "| ADR-0001 | subject | Operator | **ACCEPTED 2026-01-01** | evidence |\n"
+    (tmp_path / "00_ADMIN").mkdir()
+    (tmp_path / "03_DECISIONS").mkdir()
+    (tmp_path / "00_ADMIN" / "APPROVALS_REGISTER.md").write_text(register)
+    adrs = tmp_path / "03_DECISIONS"
+    (adrs / "ADR-0001_parent.md").write_text("**Status:** ACCEPTED\n")
+    (adrs / "ADR-0001_ADDENDUM_x.md").write_text("**Status:** DRAFT\n")
+    monkeypatch.setattr(crp, "ROOT", tmp_path)
+    monkeypatch.setattr(crp, "REGISTER", tmp_path / "00_ADMIN" / "APPROVALS_REGISTER.md")
+    assert not [f for f in crp.collect_findings()[0] if "doc status is still" in f]
+
+    (adrs / "ADR-0001_parent.md").write_text("**Status:** DRAFT\n")
+    assert [f for f in crp.collect_findings()[0] if "doc status is still" in f]
