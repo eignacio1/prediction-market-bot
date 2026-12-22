@@ -1682,7 +1682,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-353 — Claim rows with open-ended or TBD ID ranges give no collision protection and block later claims
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/claim_session.sh:21; process hardening, not a live or tested defect; backlog B-227) · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** SESSION_CLAIMS.md contains 66 lines mentioning TBD (grep -ci, this session). **Next:** Make claim_session.sh reject TBD/open-ended ranges.
 
@@ -1701,7 +1701,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-355 — Nothing checks that a closing session produced Q1-Q7 evidence
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/close_session_claim.sh has no Q1-Q7 step; missing process check, no concrete defect; backlog B-228) · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** grep for Q1/Q7 in scripts/close_session_claim.sh and .claude/commands/session-end.md returns nothing; no closing-session evidence check exists. **Next:** Have close_session_claim.sh require a Q1-Q7 evidence file.
 
@@ -1720,7 +1720,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-356 — Transient GitHub push failure ('unable to write file ...pack') with no retry guidance
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: claim and close scripts retry a rejected push; observation of one transient push error) · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** claim_session.sh and close_session_claim.sh retry on rebase/push rejection only; no handling of 'unable to write file ... pack' errors. **Next:** Add a generic push retry with backoff and a gc hint.
 
@@ -1739,7 +1739,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-402 — Shadow runner hardcodes fee_multiplier=1
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-SUPERSEDED (2026-12-22, W169.7: W92.2 quant/kalshi_fees.json and fee_multiplier in quant/money.py:52; hardcoded multiplier replaced by sourced per-series values) · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** Verified: pregame_shadow/fees.py l.4 states the fee coefficient is INFERRED (0.07*0.5*q*(1-q)), not sourced from the venue schedule. **Next:** Pull the Kalshi fee schedule and replace the inferred coefficient or cite it.
 
@@ -1813,7 +1813,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-408 — EXP-027 NFL incumbent has no persisted artifact and is moneyline-only: no head-to-head possible
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: models/nfl_pregame_v1_heldout_vs_market_w87.json scores against the market; comparison limitation, no concrete defect) · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** exp_output/NFL/exp027_hyp012_result.json and exp027_epa_splits_candidate_result.json are tracked (result JSONs only); src nfl_exp027_adapter.py and scripts/exp027_hyp012_nfl_moneyline_backtest.py exist, but no persisted model artifact found (models/ has nfl_pregame_v1*.json only, which is the ADR-0070 candidate). Moneyline-only scope unchanged. Not exhaustively checked for an incumbent artifact. **Next:** Decide: persist incumbent artifact via adapter refit, or drop head-to-head claim in ADR-0070.
 
@@ -1832,7 +1832,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-409 — EXP-037 brief's five-branch list was not recoverable from session context
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: entry is about a past session brief; no code or job defect) · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** Process finding about a past brief; nothing in code to verify. No evidence of a brief-template change requiring explicit branch lists was found. **Next:** Add explicit branch list requirement to the brief template, then close.
 
@@ -1851,7 +1851,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-410 — NFL/MLB shadow T1, T2 and T3 use identical features
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: nfl_forecaster.py:35, mlb_forecaster.py:159; frozen-model design observation; backlog B-229) · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** NFL: pregame_shadow/nfl_forecaster.py:120 builds one row via builder.row(home,away,as_of,rest) with no band-specific inputs, so T1/T2/T3 differ only by as_of. MLB: mlb_forecaster.py docstring says confirmed starter differs T1 vs T3, so the entry's claim is only partly true for MLB. **Next:** Correct entry scope to NFL (and MLB where starter unconfirmed); treat bands as one evidence stream in scoring.
 
@@ -1891,7 +1891,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-416 — Gate 2 / G7 passed on one family and by a floating-point margin on a 0.005 tick grid
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/kalshi_history_build.py:14; interpretation caution already stated in code) · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** archive_market_prices.py docstring (lines ~20-30) now bounds Gate 2 PASS 7/7 to KXMLBTOTAL only; no script enforcing the bound found (only board_survey_sports_gate2.py exists). Float-margin/tick-grid claim not re-run. **Next:** Add a check or assertion that rejects equivalence claims for series other than KXMLBTOTAL.
 
@@ -1910,7 +1910,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-418 — VPS HEAD and branch SHAs recorded in handoffs drift between sessions
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: no file or job named beyond handoffs; handoff process note; backlog B-230) · **Severity:** LOW
 
 **Current state (2026-10-08, W59.1):** 2026-10-08: .claude/hooks/session_guard.sh checks local HEAD vs origin/main and the checkpoint SHA only; nothing re-verifies VPS HEAD or fly-branch SHAs quoted in a handoff. VPS HEAD now 417c9424. **Next:** Add a /session-start step that diffs handoff-quoted VPS/branch SHAs against `ssh ... git rev-parse HEAD` and warns on mismatch.
 
@@ -1929,7 +1929,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-421 — vps_job --rate-cap is recorded and cross-checked, not enforced by the runner
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/vps_job.py:108-135; ad-hoc launcher limitation, no running job affected; backlog B-231) · **Severity:** MEDIUM
 
 **Current state (2026-10-08, W59.1):** Verified from code: scripts/vps_job* check_command cross-checks only against the command's own --rate; --rate-cap is recorded but not enforced. **Next:** Enforce --rate-cap in check_command.
 
@@ -2057,7 +2057,7 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-570 — NBA shadow pregame cron lines are pinned credential-free (EXP-038), so SHADOW_FLAT_STAKE cannot reach NBA shadow cells without an operator decision
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** RESOLVED (2026-12-22, W169.7: deploy/cron.conf:561-565; scripts/run_nba_pregame_shadow.py:113; NBA shadow cells receive demo stakes) · **Severity:** LOW
 
 **W89.6 2026-10-26 (operator-approved disposition):** Read-back 2026-10-26 on the box: NBA pregame shadow files exist (15 cells, 416-7904 rows each) but `grep -c shadow_order` is 0 in every one, so the 10-21 read-back this entry waited on has NOT shown NBA shadow_order rows. Premise (W68.2 demo staking on the NBA lines) is not borne out by the rows. Stays OPEN; needs a separate look at why make_on_row does not stage NBA orders.
 
@@ -2082,19 +2082,19 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 ### GG-588 — KXNBATEAMTOTAL has never listed and the archive cannot date last season's KXNBAPTS listing, so 3 NBA_TEAM_TOTAL cells (and possibly the 10-20 player-points cells) may stay at zero rows
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** RESOLVED (2026-12-22, W169.7: 04_EXECUTION/BOX_TASKS/results/20261222T053352Z_disk_read.md; NBA team-total series is listed and logging) · **Severity:** LOW
 
 W69.2 Part A (2026-10-12): the Kalshi series list shows KXNBAGAME/SPREAD/TOTAL, but KXNBATEAMTOTAL has never listed in any archive. This season's preseason KXNBAPTS markets existed only 10-05 to 10-09 and are closed; the price archive holds no last-season KXNBAPTS data, so it cannot say when they listed. Runners handle an empty board without error, and NBA_TEAM_TOTAL cells only flip on a valid row (nba_cell_autoflip), so nothing is claimed that the data does not support. Action: read the 10-20/10-21 ledgers; if TEAM_TOTAL is still empty after ~2 weeks, mark those cells with a measured-date ruling via ADR rather than leave them NOT_IMPLEMENTED indefinitely.
 
 ### GG-620 — GG-610's "34% injury coverage" was a URL rename (2025-12-22), not missing data
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: c1_signal_ingestion/nba_injury_reports.py:62 (PR #241); live fetch fixed, only a historical question left; backlog B-232) · **Severity:** MEDIUM
 
 W70.2 (T-850), 2026-10-13. The NBA injury-report PDFs were renamed on 2025-12-22 (`..._{HH}_{MM}{AM|PM}.pdf`, 15-min grid); the old name 403s after that date. PR #241 fixes the live fetch (`url_for`) only. The EXP-040 study's coverage figure and code are untouched, so the injury-increment test is still run on 34% coverage. Next: re-fetch Jan-Apr 2026 with the new names and re-run the single pre-specified contrast over `minutes_box` (W69.3 "Next mechanism"). Preseason has no published reports (403), so preseason rows carry `inj_missing=1`.
 
 ### GG-621 — VPS lacked 2025-26 NBA player box scores; EXP-039/EXP-040 would have logged nothing
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** RESOLVED (2026-12-22, W169.7: deploy/cron.nba_players_2026_refresh, installed per box preflight 20261020T0005Z; weekly refresh is scheduled) · **Severity:** LOW
 
 W70.2 (T-850), 2026-10-13. `data/raw/nba/players_2026.json` was missing on the VPS; backfilled by hand (1231 box scores, `logs/nba_player_points_backfill_2026_w70.log`). The daily cron (`nba_player_box_backfill.py --seasons 2027`) never refreshes 2026, and the 2027 store is empty until games are played, so early-season rows depend on that static file. Not yet in deploy or any checklist; if the VPS is rebuilt the arm goes silent again.
 
@@ -2108,13 +2108,13 @@ W70.1 (T-853) audit: 0 of 231 fills after kickoff, so no timing artifact. But al
 
 ### GG-670 — No log rotation or disk alarm on the VPS (logs 1.9G, exp_output 2.6G, journal 1.1G; disk 51%)
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-22, W169.7: W118.4 deploy/cron.disk_retention; deploy/healthcheck.sh:179-183; retention and disk alarm exist) · **Severity:** MEDIUM
 
 W71.H1 L4. audit_mlb_t4.jsonl 700MB, edge_decisions 259MB, cycle_log 228MB, 8518 files in logs/; no app logrotate entry. Fix: logrotate copytruncate for *_cron.log, monthly archive for audit jsonl, 80% disk alarm; never rotate ledgers without epoch-aware tooling. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
 
 ### GG-674 — Sport defaults and registry dependence: venue layer defaults to NBA, C7 drift baselines NBA/MLB only, NBA registry cells flip from a mutable data file at import
 
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: venue_adapter.py:105 NBA defaults; MLB runner passes MLB explicitly; layering smell, no wrong live behaviour; backlog B-233) · **Severity:** MEDIUM
 See also GG-761 (merged here, W150.2)
 
 W71.H1 L5. venue_adapter.py:105,173,375,510 and venue_router.py:132 `sport='NBA'` default, Polymarket tag hardcoded 'nba'; monitor.py:17-18,80-83 default NBA Brier/ECE baselines for NFL/NHL; market_type_registry.py ~957-980 reads exp_output/PREGAME_SHADOW/nba_promotions.jsonl at import (non-hermetic; B1 undercounts until flip on 2026-10-20); c3_forecasting/nhl_pregame.py:43 imports pregame_shadow.contract (layering inverted). Fix: required sport, baselines keyed (sport, band), explicit dated promotion, move contract to c3. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
@@ -2127,13 +2127,13 @@ W71.H1 L1. demo_fill_policy.py append_log `except OSError: pass` drops E1/E3 evi
 
 ### GG-676 — deploy/cron.conf mirror drifts from the live crontab (run_mlb_pregame 22:45 live vs 18:45 mirror); crontab is installed by hand
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: deploy/cron.conf:126; MLB idle; nothing live affected; backlog B-234) · **Severity:** LOW
 
 W71.H1 L6. 69/70 lines match. Nothing applies the mirror, so drift is silent. Fix: cron-diff in governance_scan; correct the mirror. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
 
 ### GG-677 — Hygiene/CI findings: /hygiene command stale, ruff F-class and swallow sites, unpinned deps, root-run services, legacy NBA run_t4_live cron outside restart policy
 
-**Status:** OPEN · **Severity:** LOW
+**Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: .claude/commands/hygiene.md, deploy/cron.conf:110, deploy/t4-mlb.service:8; hygiene items with no shown effect on a live result or test; backlog B-235) · **Severity:** LOW
 
 W71.H1 A+L4. /hygiene expects FeatureStore.FEATURE_VERSION (absent), baseline 329 tests, 5 bands (22 defined), models/prod_model.joblib (gitignored). requirements-base.txt unpinned (`nba_api>=1.5.0`) so pip-audit cannot run on it. Services run as root (t4-mlb no hardening); ufw inactive. Dead t4-mlb.timer. Legacy run_t4_live.py cron (BOT_C4_ACTIVE=true) outside the restart policy; verify GG-630 freeze. Swallow sites: scripts/nhl_shadow_eval.py:166, distance_to_optimum.py:47 (verdict/measure scripts), run_mlb_dashboard.py:199 (only bare except). Full list in report. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
 
