@@ -53,6 +53,13 @@ class JointParams:
     # player's (points, rebounds), (points, assists), (rebounds, assists). Each player's rebound and assist draws are REORDERED across draws to follow a latent with that
     # correlation (Iman-Conover): every marginal is exactly unchanged, points / threes / team scores are never touched.
     cop: tuple | None = None
+    # W167.5 level corrections, all off by default (off = no random number consumed, output bit-identical).
+    # blow_center: the blowout minutes factor (and the rest bucket's) is divided by its own mean over the draws, so expected minutes equal the caller's trailing minutes,
+    # which already contain the average blowout. avail: the points split draws each teammate in or out with ``JointRoster.p_play``; a player's own draws are always
+    # conditional on playing. three_floor: threes are Binomial(points // 3, q), so q is rescaled by mean(points / 3) / mean(points // 3) to keep the player's three rate.
+    blow_center: bool = False
+    avail: bool = False
+    three_floor: bool = False
 
 
 @dataclass(frozen=True)
@@ -63,6 +70,7 @@ class JointRoster:
     mu: Mapping[str, Sequence[float]]      # per-game means for points / rebounds / assists / threes
     team_mean_pts: float
     usage: Sequence[float] | None = None   # multiplicative tilt on a player's scoring weight (a lineup / usage-shift factor); 1 = none
+    p_play: Sequence[float] | None = None  # pre-game probability each player plays (``play_probability``); read only when JointParams.avail
 
 
 @dataclass(frozen=True)
@@ -117,6 +125,9 @@ def simulate_team(team_pts: np.ndarray, margin_abs: np.ndarray, roster: JointRos
     blow = np.clip((np.asarray(margin_abs, float) - p.blow_thresh) / 15.0, 0.0, 1.0)            # (n,)
     starter = np.clip((mpg - 20.0) / 12.0, -1.0, 1.0)                                          # +1 starter, -1 deep bench
     fac = 1.0 - p.blow_k * blow[:, None] * starter[None, :]                                    # (n, k)
+    rest_fac = 1.0 + 2.0 * p.blow_k * blow
+    if p.blow_center:
+        fac, rest_fac = fac / fac.mean(axis=0), rest_fac / rest_fac.mean()
     e = rng.standard_normal((n, k))
     u = rng.standard_normal((n, k))
     z_min = rng.standard_normal((n, 1))
@@ -125,12 +136,28 @@ def simulate_team(team_pts: np.ndarray, margin_abs: np.ndarray, roster: JointRos
                       0.0, p.max_min)
     tilt = np.ones(k) if roster.usage is None else np.asarray(roster.usage, float)
     w_pts = (rate["points"] * tilt)[None, :] * minutes * np.exp(p.s_use * u - 0.5 * p.s_use ** 2)
-    uncovered = max(roster.team_mean_pts - float((rate["points"] * mpg).sum()), p.rest_floor * roster.team_mean_pts)
-    w_rest = uncovered * (1.0 + 2.0 * p.blow_k * blow) * np.exp(p.s_pool * z_pool - 0.5 * p.s_pool ** 2)   # bench soaks up blowouts; team-level pool shock
-    parts = _split(T, np.hstack([w_pts, w_rest[:, None]]), rng)
-    pts, rest = parts[:, :k], parts[:, k]
+    pp = None if not p.avail or roster.p_play is None else np.clip(np.asarray(roster.p_play, float), 0.0, 1.0)
+    named = rate["points"] * mpg if pp is None else rate["points"] * mpg * pp
+    uncovered = max(roster.team_mean_pts - float(named.sum()), p.rest_floor * roster.team_mean_pts)
+    w_rest = uncovered * rest_fac * np.exp(p.s_pool * z_pool - 0.5 * p.s_pool ** 2)           # bench soaks up blowouts; team-level pool shock
+    if pp is None:
+        parts = _split(T, np.hstack([w_pts, w_rest[:, None]]), rng)
+        pts, rest = parts[:, :k], parts[:, k]
+    else:
+        arng = np.random.default_rng([int(T.sum()) & 0xFFFFFFFF, 167])
+        here = arng.random((n, k)) < pp[None, :]
+        w_here = w_pts * here
+        parts = _split(T, np.hstack([w_here, w_rest[:, None]]), rng)
+        pts, rest = parts[:, :k], parts[:, k]
+        # a player's own marginal is conditional on his playing: where he was drawn out, draw his share against the teammates who are in
+        denom = w_here.sum(axis=1) + w_rest
+        alone = arng.binomial(T[:, None], w_pts / (w_pts + denom[:, None]))
+        pts = np.where(here, pts, alone)
     q = np.clip(3.0 * rate["threes"] / np.maximum(rate["points"], 1e-6), 0.0, 0.9)             # share of a player's points from threes
     q_n = np.clip(q[None, :] * np.exp(p.s_three * u - 0.5 * p.s_three ** 2), 0.0, 0.95)
+    if p.three_floor:
+        lift = (pts / 3.0).mean(axis=0) / np.maximum((pts // 3).mean(axis=0), 1e-9)
+        q_n = np.clip(q_n * lift[None, :], 0.0, 0.95)
     threes = rng.binomial(pts // 3, q_n)
     miss = np.ones((n, 1))
     if opp_pts is not None and p.gamma_reb:
@@ -202,8 +229,19 @@ def with_params(**kw) -> JointParams:
 VERSIONS: dict = {
     "base": JointParams(),
     "w161_4_nba_a": JointParams(cop=(0.2728, 0.1653, 0.2066)),
+    # W167.5: the three level corrections, selected on tips before 2026-04-02; needs JointRoster.p_play (12_EXPLORATORY/nba_props_shape/RESULT_W167_5.md)
+    "w167_5_nba_a": JointParams(blow_center=True, avail=True, three_floor=True),
 }
 DEFAULT_VERSION = "base"
+
+
+# W167.5: P(a rotation player plays | consecutive team games he has just missed: 0, 1, 2, 3 or more). Fitted on 2025-26 games before 2026-03-20
+# (12_EXPLORATORY/nba_props_shape/w167_5.py fit). A box-score stand-in for an injury report: no point-in-time report is stored for 2025-26.
+PLAY_RATE_BY_MISSED: tuple = (0.9165, 0.5323, 0.3367, 0.1494)
+
+
+def play_probability(missed_streak: int) -> float:
+    return PLAY_RATE_BY_MISSED[min(max(int(missed_streak), 0), len(PLAY_RATE_BY_MISSED) - 1)]
 
 
 def params_for(version: str = DEFAULT_VERSION) -> JointParams:

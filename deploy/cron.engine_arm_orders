@@ -1,0 +1,6 @@
+# BEGIN W167.1 ENGINE ARM ORDERS LINE
+# H-ENGINE-ORDERS-1 (12_EXPLORATORY/engine_orders/PREREG.md). NOT INSTALLED: built off, paused in RUNTIME_REGISTRY.toml. DEMO host only
+# (the code refuses any other), flat $1.00 stake, kelly 0. With PM_ENGINE_ORDER_FAMILIES unset the runner does nothing; this file sets
+# no families. It needs board challenger rows (scripts/run_board_challenger.py, itself unscheduled).
+9,29,49 * * * * ( flock -n 9 || { printf '{"ts":"\%s","runner":"engine_arm_orders","event":"SKIP_LOCKED","reason":"previous run still holding /tmp/engine_arm_orders.lock"}\n' "$(date -u +\%FT\%TZ)" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_engine_arm_orders.py >> logs/engine_arm_orders.log 2>&1 ) 9>/tmp/engine_arm_orders.lock
+# END W167.1 ENGINE ARM ORDERS LINE
