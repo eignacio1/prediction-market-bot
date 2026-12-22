@@ -87,276 +87,221 @@ ACTIVE_QUEUE_ARCHIVE.md; it was not recomputed at closes 135-150 (SW-10 audit). 
 
 ---
 
-## ▶ NOW — WAVE 169 · SW-11 · seven Sonnet blocks, 169.1-169.7 (operator 12-21 20:39 PT: "Send me 5 for the next wave"; 169.6-169.7 gap burn added 21:24 PT)
+## ▶ NOW — WAVE 170 · SW-11 (last wave) · five blocks, 170.1-170.5 (operator 12-22 10:02 PT: "make it count ... 5 blocks")
 
-**Wave 168 close (12-22 ~05:00Z).** All four land as one PR, #847, merged before this wave was sent.
-- **168.1:** engine runner built (11:00Z, approved, not yet installed); GG-2164/2165 fixed; the NBA producer builds 0 games on the box
-  (GG-2166).
-- **168.2:** ledger v2 settlement built; 0 rows settled until its box key runs.
-- **168.3:** DESK-WHEN, 7 of 115 cells survive false-discovery control, mostly RIDE acted 0-2 h before start; DESK-WHAT, 0 of 32.
-- **168.4:** NFL share-based redistribution beats base (−0.0079 [−0.0247, +0.0033]); the NBA playing probability helps
-  (−0.0072 [−0.0100, −0.0045]), mostly by correcting a level bias (the engine prices yes at 0.359 against 0.417 observed). Both are behind
-  the mid.
+**Wave 169 close (12-22 ~18:45Z, #855).**
+- **Gone:** parlays are not shown rich (169.1: demo's RFQ quote is a stub; public combo prices sit near their hit rates; H-COMBO-FADE-1
+  parked). NHL puck line RIDE fails BH (p 0.023 against 0.0028), and no backfill cell survives (169.2). Resting never beats taking for any
+  arm, across 51,420 decided resting decisions (169.5). The engine split changes 0 routes (169.4).
+- **Alive:** the 7 DESK timing cells, pre-registered (H-DESK-LATE-1, H-DESK-MID-1, H-DESK-LATE-MLB-1; forward from 12-23); SW-10's
+  earned NFL spread leaf, whose edge came at settlement.
+- **Running:** NBA builds on the box (3 of 3, 220 MB, GG-2166 resolved). OPEN gaps 192 → 87.
 
-**Box reads tonight (window, 12-22 04Z):**
-- NHL engine on the box: 11 games, 330 rows, all anchored, 0 errors.
-- Backfill, taker net per contract: RIDE +0.0076 [−0.0036, +0.0183] (31,054 fills), FADE +0.0068 (12,616), MOMENTUM +0.0121 (10,156); every
-  interval spans 0. **NHL puck line RIDE +0.0575 [+0.0056, +0.1048]** (286 fills, 166 games) is the one cell that clears costs. Every
-  resting decision is "unknown_tape": no trade prints, so no resting fill can be decided.
-- Parlay RFQs: demo answers 92.7% (229 of 247, 25 nights, median 4.9 s); **the quoted YES sits a median 0.19 above the engine's price for
-  the same combo.**
+**What 170 is for.** After 169 waves, prediction hasn't beaten the market anywhere, and the deployment edges tested so far are gone. This
+wave tests four theses that need no better engine, each decided by data already held. A fifth block runs the full PDTP assessment, so
+SW-12 starts from a reasoned answer, not from this window's summary.
+- **The market's own price as the signal:** a favourite-longshot bias by family, price and horizon (170.1).
+- **Structural consistency inside a game's markets** (170.2).
+- **Whether news reaches us before the price moves** (170.3).
+- **What a line move predicts** (170.4).
+- **The PDTP run** (170.5).
 
-**What 169 does with two waves left.** It turns the first evidence into tests and live inputs, not more one-off measurements:
-- the other side of the pot of gold: are parlays priced rich (169.1);
-- the first theses through gate 1, pre-registered and counted forward (169.2);
-- the NBA engine running on the box at the right level (169.3);
-- engine prices as live tree splits where they earn (169.4);
-- the trade tape that makes resting fills decidable (169.5).
+**Pillars:** PROOF (170.1-170.3, 170.5) · EXECUTION E2 (170.4). No PLUMBING block.
 
-**Pillars:** PROOF (169.1, 169.2) · DEPTH D5(b) / D6 (169.3, 169.4) · EXECUTION E2 / E3 (169.5). No PLUMBING block.
+**Dependencies:** none. Each block reads data that exists today; 170.5 reads the evidence pack and whatever 170.1-170.4 have pushed
+when it runs, and doesn't wait for them.
 
-**Dependencies:** none. Everything a block reads is in #847 (Wave 168) or in a box result named in it. **First step in every block:**
-`git fetch origin && git merge --no-edit origin/w168-land-all` brings in 168's code whether or not #847 has merged yet (once it has,
-the merge is a no-op).
-
-**Rules:** Hard Rule 17 and `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`. Frozen populations stay sealed. A route change to the serving path
-is the operator's call (router-v2 / LEAF-MAP-FWD), so anything that changes routing is challenger-only. Box keys you add are TO RUN.
+**Rules:** Hard Rule 17, `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md` (methods: rule 7) and `/session-end` (rewritten 12-22). Frozen
+populations are excluded with `12_EXPLORATORY/exec_backfill/` SEALS and a test, and every block uses the backfill's own fee function (no
+re-derived fee). Exploratory results are labelled EXPLORATORY. A survivor gets a DESK registry entry (HYPOTHESIS_DOCTRINE II.10), and its
+PREREG is the window's or SW-12's.
 
 | Block | Owns |
 |---|---|
-| 169.1 | `12_EXPLORATORY/pot_of_gold/`, `scripts/pot_of_gold_rfq_answers_read.py`, new `src/prediction_market_bot/decision_trees/combo_fade_orders.py`, its keys |
-| 169.2 | new `12_EXPLORATORY/desk_confirm/`, its own new lines in HYPOTHESIS_DOCTRINE (II.10 DESK rows and new PREREG rows) |
-| 169.3 | `src/prediction_market_bot/nba_engine/`, the NBA section of `scripts/board_draws_produce.py`, its keys |
-| 169.4 | `src/prediction_market_bot/decision_trees/router.py` (challenger split only), `scripts/run_board_engines.py` (schedule), the NFL availability wiring in `src/prediction_market_bot/nfl_engine/` |
-| 169.5 | `scripts/archive_dense_capture.py`, `12_EXPLORATORY/exec_backfill/`, its keys |
+| 170.1 | new `12_EXPLORATORY/market_calibration/` |
+| 170.2 | new `12_EXPLORATORY/structural_consistency/` |
+| 170.3 | new `12_EXPLORATORY/info_arrival/` |
+| 170.4 | new `12_EXPLORATORY/line_moves/`, its DESK registry entries |
+| 170.5 | new `12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md` |
+
+`scripts/box_tasks.py`: each block adds only its own read keys.
 
 ---
 
-### W169.1 — ARE PARLAYS PRICED RICH? THE OTHER SIDE OF THE POT OF GOLD
+### W170.1 — IS THE MARKET'S OWN PRICE MISCALIBRATED? (favourite-longshot bias by family, price and horizon)
 
 ```
-W169.1 - PROOF - MODEL: Sonnet - ~3 h
-PURPOSE: PROOF — demo's RFQ answers price a combo's YES a median 0.19 above the engine. If the engine is the better-calibrated price, the
-retail parlay is rich, and the arm is its other side ("beating buddy off his phone placing parlays, that's the first step"). Settle the
-quoted combos and find out.
+W170.1 - PROOF - MODEL: Sonnet - ~3 h
+PURPOSE: PROOF — if Kalshi's own price is systematically wrong somewhere (longshots overpriced, favourites underpriced, or the reverse),
+the arm is ride or fade by price bucket, with no engine needed. SW-10's earned NFL spread leaf made its money at settlement, not from line
+movement, which hints at exactly this. Measure the market's calibration on every settled market since Nov 6.
+METHODS: M1 (reliability by bucket, Murphy decomposition), M7 (favourite-longshot bias; Snowberg & Wolfers), M4 (BH across cells;
+cluster by game). Work as the leading expert in betting-market efficiency. Spend up to 10 minutes searching for current work on
+favourite-longshot bias in exchange and prediction markets.
 
-READ FIRST: COMMON_RULES.md; `scripts/pot_of_gold_rfq_answers_read.py` and `scripts/run_pot_of_gold.py`; box result
-20261222T043724Z_pot_of_gold_rfq_answers_read (answered 229 of 247, 25 nights); the same-game correlation correction w166_2_nfl_a
-(`12_EXPLORATORY/` 166.2 result); HYPOTHESIS_DOCTRINE II.5 (pot of gold).
+READ FIRST: COMMON_RULES.md; `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md` M1 / M4 / M7; the price archive (`PRICE_ARCHIVE`, daily
+`prices_YYYY-MM-DD.jsonl[.gz]`, read ONLY through `src/prediction_market_bot/io_jsonl.py`); how settled outcomes are read (reuse the source
+`scripts/board_ledger_settle.py` uses, 168.2); `12_EXPLORATORY/exec_backfill/` (fee function, SEALS).
 
-1. **Settle every answered combo** from Kalshi results by leg. Per combo: quoted YES, engine price (with w166_2_nfl_a for NFL), and the
-   result. Report log loss and Brier of quote vs engine vs result, hit rate vs each price by leg count, game-clustered intervals and n. At
-   this n it is descriptive: say so.
-2. **If the quote is rich** (the engine calibrates better and the hit rate sits below the quote): build the other side as a demo path
-   through RFQ, built OFF. New `src/prediction_market_bot/decision_trees/combo_fade_orders.py`, a new switch `PM_COMBO_FADE` (default
-   off), a new PREREG H-COMBO-FADE-1 with its HYPOTHESIS_DOCTRINE row, and caps with their own derivation. Kelly 0. **If it isn't**,
-   report it as a routing result and park the thesis for R&D.
-3. Add a new box key `combo_rfq_settle_read` that re-settles nightly so n grows.
+1. **Build the set (~40 min).** Take every NFL / NBA / NHL game-family and prop market settled since 2026-11-06 (plus MLB 2026
+   postseason as a separate cell). Take its mid at fixed horizons before start (24 h, 6 h, 2 h, 30 min, from the archive) and its outcome.
+   Drop sealed rows. Stream day by day, never loading a month at once. Write a parquet of rows (ticker, family, sport, horizon, mid,
+   spread, outcome) to the new `12_EXPLORATORY/market_calibration/rows.parquet` (gitignored if over 20 MB; then commit a sample and the
+   builder).
+2. **Measure (~60 min).** Per family × price bucket (0-0.1, 0.1-0.25, 0.25-0.4, 0.4-0.6, 0.6-0.75, 0.75-0.9, 0.9-1) × horizon:
+   - realized rate vs mean mid, with game-clustered bootstrap intervals and n;
+   - Brier reliability and resolution;
+   - the net per contract of buying YES / NO at the touch (the mid plus half the spread) after the backfill's fee.
 
-Handoff: the settled table, the verdict as a routing result, the PREREG path if built, keys TO RUN, and what was not verified.
+   Apply BH at q = 0.10 across all cells.
+3. **Robustness (~30 min).** For each survivor: split by month and by sport, and check that it holds with the touch price instead of the
+   mid. A survivor that only exists at the mid is not an edge.
+4. **Output.** A new `12_EXPLORATORY/market_calibration/RESULT_W170_1.md` (EXPLORATORY), with a reliability chart (png) per family. Add a
+   DESK registry entry per survivor (thesis, mechanism, baseline = no bet).
+
+Handoff (/session-end): the survivor table with n and intervals, the robustness checks, METHODS used, and what was not verified.
 END OF BLOCK
 ```
 
 ---
 
-### W169.2 — CONFIRM ZONE: THE FIRST THESES THROUGH GATE 1, PRE-REGISTERED AND COUNTED FORWARD
+### W170.2 — DO A GAME'S MARKETS AGREE WITH EACH OTHER? (structural consistency, no prediction)
 
 ```
-W169.2 - PROOF - MODEL: Sonnet - ~3 h
-PURPOSE: PROOF — Program DESK's first candidates move from EXPLORE to CONFIRM (HYPOTHESIS_DOCTRINE II.10). Each is pre-registered, with a
-forward scorer counting it from now. This is how an exploratory number becomes something that can earn a leaf.
+W170.2 - PROOF - MODEL: Sonnet - ~3 h
+PURPOSE: PROOF — a game's spread ladder, total ladder, moneyline and team totals all imply one joint distribution of the score. Where
+Kalshi's prices contradict each other beyond fees and spread, the trade needs no prediction: the market disagrees with itself. Find out
+how often, how large, and whether it's takeable at the touch.
+METHODS: M6 (implied distributions; dependence between margin and total), M3 (touch prices, depth, a fill counts only if both legs
+exist), M4 (BH; cluster by game). Work as the leading expert in derivatives no-arbitrage pricing applied to sports ladders. Spend up to
+10 minutes searching for how exchange-traded sports ladders are checked for consistency.
 
-READ FIRST: COMMON_RULES.md; HYPOTHESIS_DOCTRINE II.10 and I.4-I.6; `12_EXPLORATORY/research_desk/rounds/20261222_DESK-WHEN.md` (7
-survivors); box result 20261222T042642Z_exec_backfill_net_read (NHL puck line RIDE as taker +0.0575 [+0.0056, +0.1048], 286 fills, 166
-games); `12_EXPLORATORY/exec_backfill/` (SEALS).
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M3 / M4 / M6; the price archive via io_jsonl (books with best bid / ask per ticker); Kalshi
+ticker families for spreads, totals, moneylines and team totals (see `src/prediction_market_bot/board_draws/` adapters for the mapping); the
+backfill's fee function and SEALS.
 
-1. **Gate 1 audit, per candidate:**
-   - a mechanism written down;
-   - survival under false-discovery control across ITS OWN round. Re-run the backfill's per-cell results under BH: NHL puck line RIDE
-     is one cell of many;
-   - net after fee and spread;
-   - no sealed rows.
+1. **Checks per game snapshot (every archived snapshot from 24 h to start, since 11-06):**
+   - **monotonicity:** P(margin > k) must fall as k rises, and P(total > t) must fall as t rises;
+   - **exclusive sets** (moneyline both sides; a ladder's adjacent rungs) sum within fees and spread;
+   - **cross-family:** the moneyline vs P(margin > 0) from the spread ladder; team totals vs game total plus spread.
+2. **Size it.** For every violation, the profit per contract at the touch on every leg after the backfill's fee, and whether the book
+   depth covers one contract. Report per family pair: count, size distribution, how long violations last between snapshots, and the
+   share still present at the next snapshot.
+3. **Decide.** BH across family pairs. A takeable violation that recurs is a candidate arm: STRUCTURE, a new DESK thesis with its
+   mechanism and a baseline of no bet. If none survives, it's a routing result, said plainly.
+4. **Output:** a new `12_EXPLORATORY/structural_consistency/RESULT_W170_2.md` (EXPLORATORY), plus the checker as a module with tests on
+   fixtures.
 
-   A candidate that fails is reported with its reason, and stays parked for R&D.
-2. **For each that passes, a pre-registration** in a new `12_EXPLORATORY/desk_confirm/PREREG_<id>.md`:
-   - effect size, and n at 80% power;
-   - pooled where leaves share a mechanism; sequential looks;
-   - its own population, disjoint from every frozen test's.
-
-   Add a forward scorer that reads logged rows and arm orders, with no router change, and a new box key `desk_confirm_read`. Each
-   candidate's line in II.10 moves to CONFIRM. The window freezes the pre-registrations (delegated).
-3. **Calendar.** From current volume, each test's first look date. MLB candidates accrue nothing until April 2027: say so, and rank the
-   in-season ones first.
-
-Handoff: per candidate pass / fail with reason, the PREREGs, look dates, keys TO RUN, and what was not verified.
+Handoff (/session-end): violations per family pair with takeable net, persistence, METHODS used, and what was not verified.
 END OF BLOCK
 ```
 
 ---
 
-### W169.3 — THE NBA ENGINE RUNS ON THE BOX, AT THE RIGHT LEVEL, WITH AVAILABILITY
+### W170.3 — DOES NEWS REACH US BEFORE THE PRICE MOVES? (information-arrival event study)
 
 ```
-W169.3 - DEPTH - MODEL: Sonnet - ~3 h
-PURPOSE: DEPTH — NBA has the biggest slate and the weakest engine. On the box it builds 0 games (GG-2166). It prices yes too low across
-the board (0.359 against 0.417 observed, 168.4). Its playing-probability input isn't wired. Fix all three so that the scheduled runner
-(168.1) prices NBA every night.
+W170.3 - PROOF - MODEL: Sonnet - ~3 h
+PURPOSE: PROOF — availability (goalies, lineups, inactives) is the factor class Muse feeds the engines. It can only make a timing edge if
+we hold the news before the market has priced it. Measure, per news type, how far the price moves before vs after Muse's snapshot time.
+That decides whether availability is a timing edge or only a pre-game prior.
+METHODS: M7 (event studies around information arrival), M2 (which availability events matter by sport), M4 (clustered intervals; BH
+across news types × sport). Work as the leading expert in market microstructure event studies. Spend up to 10 minutes searching for
+how sports-market prices react to lineup and injury news.
 
-READ FIRST: COMMON_RULES.md; gap log GG-2166; box result 20261222T040659Z_board_draws_scratch_run; `scripts/board_draws_produce.py` (NBA
-section); `src/prediction_market_bot/nba_engine/availability.py` and the 168.4 result in `12_EXPLORATORY/availability_pit/`;
-`02_ARCHITECTURE_DESIGN/DATA_SOURCES.toml`.
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M2 / M4 / M7; Muse snapshots `qualitative_data/archive_vendor/snapshots/live/` (nhl goalies,
+nba lineups, nfl inactives; `snapshot_at_utc` is the time we hold it); `src/prediction_market_bot/archive_intake/snapshots.py`; the price
+archive via io_jsonl; the 169.5 public trade prints (`12_EXPLORATORY/exec_backfill/`); gap log GG-2070 (Muse lineup source down).
 
-1. **GG-2166.** Find exactly which raw files the NBA producer loads, and how the box gets current-season data from a permitted free
-   source in DATA_SOURCES.toml. Never route around a site that blocks the box: a blocked source is a registered gap. Add the refresh as
-   a box key, and a new key `board_draws_nba_dry` that proves tonight's games build.
-2. **Level.** Fit a versioned level correction on earlier dates and score it on later ones: props and the four game families. Report
-   engine with vs without vs the mid: log loss, intervals, n. The default stays unchanged.
-3. **Availability live.** Wire availability.py's playing probability into the NBA producer as a versioned input behind a new switch
-   `PM_NBA_AVAILABILITY` (new, default off), stamped point-in-time from Muse's lineups.
+1. **Events.** Each snapshot record that changes something versus the prior expectation:
+   - a goalie confirmed who is not the season starter;
+   - an NBA starter listed out;
+   - an NFL inactive who is a starter.
 
-Handoff: GG-2166 cause and fix, the level table, the wiring, keys TO RUN, and what was not verified.
+   For each event take snapshot_at_utc and the affected markets (moneyline, spread, total, the player's props).
+2. **Price path.** The mid from 6 h before to 30 min after snapshot_at_utc, from the archive and prints. Measure the share of the total
+   move (snapshot−6 h → start) that happened before snapshot_at_utc, per news type × sport, with intervals.
+3. **What's takeable.** The net per contract of trading at the touch at snapshot_at_utc + 2 min in the news direction, held to start,
+   after the backfill's fee. Apply BH.
+4. **Latency.** Per news type: the typical gap between the market's move and our snapshot. Say how early a snapshot would have to arrive
+   to capture the move, so the Muse schedule can be judged on it.
+5. **Output:** a new `12_EXPLORATORY/info_arrival/RESULT_W170_3.md` (EXPLORATORY). Survivors go into the DESK registry.
+
+Handoff (/session-end): share-of-move-before-snapshot per news type, the takeable net, the latency needed, METHODS used, and what was not
+verified.
 END OF BLOCK
 ```
 
 ---
 
-### W169.4 — ENGINE PRICES BECOME LIVE TREE SPLITS FOR THE FIVE FAMILIES THEY EARN
+### W170.4 — WHAT DOES A LINE MOVE PREDICT? (continuation vs reversal, by horizon and size)
 
 ```
-W169.4 - DEPTH - MODEL: Sonnet - ~3 h
-PURPOSE: DEPTH — the engine earns over the generic models on NFL moneyline and total, and on NHL moneyline, puck line and team total
-(167.4, `game_routes.py`). Today its price only fills a logged record (`router.route_dual`). Make the engine-vs-market gap a split the
-trees use for those five families: challenger route logged, serving path unchanged. Measured as D5(b) applied splits and D6.
+W170.4 - EXECUTION - MODEL: Sonnet - ~3 h
+PURPOSE: EXECUTION — the MOMENTUM arm nets +0.0121 per contract as a taker, with an interval spanning 0 (12-22 backfill). It is one
+pooled number over very different situations. Find where a move continues (momentum) and where it reverses (fade the move). Paired
+against RIDE on the same opportunities, through the DESK harness.
+METHODS: M7 (overreaction / underreaction by horizon), M5 (paired replay; the logging policy's selection), M4 (BH; e-values for the
+forward follow-up). Work as the leading expert in short-horizon return predictability. Spend up to 10 minutes searching for momentum
+vs reversal in betting-exchange prices.
 
-READ FIRST: COMMON_RULES.md; `src/prediction_market_bot/decision_trees/router.py` (route_dual, the tree's split inputs);
-`src/prediction_market_bot/board_draws/game_routes.py`; `scripts/run_board_engines.py` (168.1, schedule 11:00Z; tips before 15Z and
-19-23Z get no band); the 168.4 NFL share rule; HYPOTHESIS_DOCTRINE (router-v2 / LEAF-MAP-FWD population).
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M4 / M5 / M7; `src/prediction_market_bot/research_desk/` (registry, replay, SEALS) and
+`scripts/desk_explore.py`; HYPOTHESIS_DOCTRINE II.10; the price archive and 169.5 prints; the 12-22 backfill net read
+(20261222T042642Z_exec_backfill_net_read).
 
-1. **The split.** For rows whose family routes to the engine, the gap (engine minus anchored market, in its horizon band) enters the
-   per-cell tree as a split candidate. Leaves are judged by the router's own per-leaf rule on net after costs. The challenger route is
-   logged beside the serving one, and the serving path is unchanged: switching it is the operator's call.
-2. **Every tip gets a band.** Add producer runs to the runner's schedule so that tips before 15Z and 19-23Z get pre-game prices. Show the
-   memory and time arithmetic against the evening gate (≥280 MB free 00Z-07Z), from 168.1's measured steps.
-3. **NFL availability live.** Wire 168.4's share-based redistribution into the NFL draws as a versioned input behind a new switch
-   `PM_NFL_AVAILABILITY` (new, default off).
-4. **The number.** Replay on logged rows with engine prices (manual runs, NHL tonight). Per family: how many routes the split changes,
-   and the challenger vs serving net where the rows are settled.
+1. **Opportunities.** Every archived snapshot where the mid moved at least k ticks (k = 2, 4, 8) in the preceding window w (15 min,
+   1 h, 6 h), by family and hours to start.
+2. **Policies (paired, through the harness).**
+   - Baseline: RIDE (back the current price).
+   - Candidates: follow the move, fade the move, and no bet.
 
-Handoff: the split as built, the replay counts, the schedule arithmetic, and what was not verified.
+   Report per family × k × w × horizon bucket: paired net per opportunity after the fee, game-clustered interval, n, and BH survivors at
+   q = 0.10.
+3. **Mechanism check.** For each survivor, does the move coincide with a news event (170.3's event list if pushed, otherwise Muse
+   snapshot times)? A move with news that continues is information; a move without news that reverses is overreaction. Name which.
+4. Add registry entries and the round file. Update II.10 (a new DESK-MOVE row: STATED → explored), and nothing else in that file.
+
+Handoff (/session-end): the shortlist with mechanism labels, the survivors, METHODS used, and what was not verified.
 END OF BLOCK
 ```
 
 ---
 
-### W169.5 — THE TRADE TAPE: RESTING FILLS BECOME DECIDABLE
+### W170.5 — THE PDTP ASSESSMENT: WHERE THIS BOT'S EDGE COMES FROM (Opus, its own session)
 
 ```
-W169.5 - EXECUTION - MODEL: Sonnet - ~3 h
-PURPOSE: EXECUTION — every resting decision in the backfill is "unknown_tape" (12-22 net read), so how resting orders would have done is
-unknown. That is the axis that matters most on a thin demo book. The capture exists (`scripts/archive_dense_capture.py`, prints mode),
-paused until the operator approves `archive_dense_install` by name. Make it lean, measure its budget, and make the backfill read it.
+W170.5 - PROOF - MODEL: Opus (operator 12-21 22:01 PT) - ~3 h
+PURPOSE: PROOF — run the Princeton Deep Thinking Protocol (`00_ADMIN/Princeton Protocol.txt`, every category, in order) on one question.
+The answer is SW-12's starting point.
 
-READ FIRST: COMMON_RULES.md; `scripts/archive_dense_capture.py` (prints, W127.4 cut); its RUNTIME_REGISTRY entry (paused; gates: disk
-under 80% after 30 days, request rate under half the documented limit); `12_EXPLORATORY/exec_backfill/` (the resting rule, sure / maybe);
-the box result 20261222T042642Z_exec_backfill_net_read.
+THE QUESTION: after 169 waves, the engines out-price the generic models but not the market, and the deployment edges tested so far are
+gone. Where is this bot's edge actually going to come from? What does the build look like if every wave is aimed at it?
 
-1. **Lean capture.** Prints only for markets in our order streams and challenger rows, from listing to settlement, at a measured request
-   rate and disk per day. Prove both install gates with arithmetic from the measurements.
-2. **The backfill reads prints.** Resting fills are decided as sure or maybe where prints exist, with tests on fixtures. Decisions without
-   prints stay unknown and are counted.
-3. **The number now.** On the prints already archived (3 h pre-start windows since 11-10): resting decisions decided, and net per
-   placement (resting vs taker) per arm. Then the operator can approve `archive_dense_install` on numbers.
+METHODS: PDTP in full. Its Knowledge Loading uses `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md` M1-M9 as a floor and searches the web for
+better. Work as the leading quant researcher in sports and event-contract markets. This block is not light: PDTP is the tool here.
 
-Handoff: the budget arithmetic, resting decisions decided and net per placement, keys TO RUN, and what was not verified.
-END OF BLOCK
-```
+READ FIRST:
+- `12_EXPLORATORY/edge_question/EVIDENCE_PACK_SW11.md` (the evidence, with sources; its section 5 is a belief to test, not to inherit);
+- its 169 addendum at the bottom;
+- DOCTRINE.md;
+- HYPOTHESIS_DOCTRINE.md;
+- CLAUDE.md's north star;
+- whatever 170.1-170.4 have pushed by the time you reach Category 06 (read their RESULT files if present; don't wait for them).
 
----
+1. **Run PDTP category by category,** with its required artifacts: the Subproblem Log, the claim graph and the adversarial pass. Ground
+   every claim in the evidence pack, the repo or a cited source. Mark anything unsupported as an assumption.
+2. **The adversarial pass must argue both:** the case that no durable edge exists at this scale with free data and Kalshi fees, and the
+   case for the strongest edge thesis. The answer says which wins and why.
+3. **Deliverable:** a new `12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md` with:
+   - (a) ranked edge theses, each with its mechanism, the cheapest decisive test, and what would kill it;
+   - (b) the ten-wave build sequence aimed at the top theses: what stops, what continues, what is parked;
+   - (c) measures that tell within two weeks whether the aim is right;
+   - (d) where the evidence pack's beliefs are wrong;
+   - (e) what the operator must decide.
 
-### W169.6 — BURN THE NINE OPEN HIGH GAPS (operator 12-21 21:24 PT: "The 9 high priority gaps will need to be addressed in one terminal block")
+   2,500 words at most. Assumptions are marked.
 
-```
-W169.6 - PLUMBING - MODEL: Sonnet - ~3 h
-PURPOSE: PLUMBING (OPERATOR-REQUESTED) — close or fix the nine OPEN HIGH gaps, each with its own evidence (D15: a gap closes only with per-gap evidence, never by
-archiving or regrouping). There are no OPEN CRITICAL gaps: GG-166 and GG-170 are already RESOLVED in the archive. GG-2166 (NBA on the box)
-is 169.3's, so leave it.
-
-You own exactly these entries in `03_DECISIONS/GOVERNANCE_GAP_LOG.md`: GG-004, GG-312, GG-333, GG-1010, GG-2014, GG-2046, GG-2049,
-GG-2054, GG-2073. Touch no other entry; 169.7 owns the rest.
-
-HOW TO CLOSE ONE: set its status line to `**Status:** RESOLVED (<date>, W169.6: <evidence>) · **Severity:** <unchanged>`. Evidence is a
-commit sha, a file:line, a test name, or a box result stem. CLOSED-AS-SUPERSEDED / CLOSED-AS-DUPLICATE (naming what supersedes it) are
-allowed where true. A gap whose fix is real work under about 45 minutes: do the fix, with a test. A gap that truly can't close now stays
-OPEN with one dated line saying what blocks it, and it isn't counted.
-
-THE NINE, AND WHERE TO START (verify each start; never assume):
-1. **GG-004** (EV benchmark wasn't the commercial question): APR-0024 (`clean_n ≥ n*`, variance-derived) and ADR-0076 (G6 per book,
-   sport) now define the commercial question. If they cover it, CLOSED-AS-SUPERSEDED.
-2. **GG-312** (36 accepted ADRs with no APPROVALS_REGISTER row): mechanical. Add the missing rows from each ADR's own header, then run
-   `scripts/check_register_parity.py` clean.
-3. **GG-333** (EXP-035 candle numbers VOID): find every consumer of those candle numbers (grep). If none, close with the VOID recorded in
-   HYPOTHESIS_DOCTRINE. If one remains, cut it.
-4. **GG-1010** (NHL confirmed starting goalie not free): Muse now supplies NHL goalies, read by
-   `src/prediction_market_bot/decision_trees/filters/nhl_depth.py` and the NHL producer. Evidence: vendored goalie files under
-   `qualitative_data/archive_vendor/snapshots/live/nhl/` plus the reader test.
-5. **GG-2014** (box ~39 MB free, 20 OOM kills in 24 h): today's read is box result 20261222T045740Z_mem_sample_read (lowest hours 167
-   and 220 MB, below the 250 MB floor; 346 MB at 03Z). File the OOM-kill count read (box key `box_memory_read`, outside 16Z-04Z). Restate
-   the gap with today's numbers, or close it if the 39 MB / 20-kill condition is gone and a separate current gap covers the evening floor.
-6. **GG-2046** (NBA PAM / archive splits log only `unknown`: no roster / rotation provider): Muse lineups now pass intake (W167.3) and
-   `src/prediction_market_bot/nba_engine/availability.py` reads them (W168.4). Wire those splits to that provider, with a test, or show
-   they already read it.
-7. **GG-2049** (box disk 74%, growing 0.5%/day): read the disk now (box key `disk_read`) and check what
-   disk_retention changed. Close it with the number if it's under the install gate's projection.
-8. **GG-2054** (the Mac checkout 1,105 commits behind): `.claude/hooks/session_guard.sh --session-start` now refuses a checkout more than
-   200 behind. Evidence: the guard and its test.
-9. **GG-2073** (demo fill stall had no named cause): the cause was named and fixed. Production-priced orders were crossing an emptied
-   demo book; DEMO_BOOK_PRICING has been ON since 12-17 (#808), and fills went 5/308, then 13/370 (demo_book_funnel results 12-18).
-
-After every change, run `python3 scripts/lib/gg_id_uniqueness_check.py`, then `python3 scripts/generate_gap_arm_index.py`, then
-`python3 scripts/retire_resolved_gaps.py --apply --out-src 03_DECISIONS/GOVERNANCE_GAP_LOG.md --out-archive
-03_DECISIONS/GOVERNANCE_GAP_LOG_ARCHIVE.md`.
-
-Handoff: per gap closed / fixed / still open, with its evidence, and the live OPEN count before and after (the anchored grep in CLAUDE.md
-Step 3).
-END OF BLOCK
-```
-
----
-
-### W169.7 — WIDE SWEEP: OPEN GAPS UNDER 100 (operator 12-21 21:24 PT: "Arbitrary goal is to get it under 100")
-
-```
-W169.7 - PLUMBING - MODEL: Sonnet - ~3 h
-PURPOSE: PLUMBING (OPERATOR-REQUESTED) — 192 OPEN today; under 100 means at least 93 closed, each on its own evidence (D15). The operator expects most to be
-closable: "I'd be hard-pressed to believe that there are more than 100 that is so consequential or can't be addressed right now at this
-current state of the project".
-
-You own every OPEN MEDIUM, LOW and UNSPECIFIED entry in `03_DECISIONS/GOVERNANCE_GAP_LOG.md`. Not the nine HIGH ones (169.6), not
-GG-2166, and not any gap a 169 block opens tonight.
-
-WORK IN THIS ORDER (it front-loads the cheap closes):
-1. **Export the list.** Write a CSV (id, title, severity, opened, pillar) to a new `12_EXPLORATORY/gap_sweep/OPEN_20261222.csv`, oldest
-   first. The oldest are the likeliest to be superseded.
-2. **Superseded or already fixed.** For each gap, `git log -S '<key identifier>' --oneline` and grep the code it names. If the defect is
-   gone (renamed, deleted, retired, replaced by a later ADR / doctrine), close it with RESOLVED (commit / file evidence) or
-   CLOSED-AS-SUPERSEDED (name what replaced it). Most of the pre-November entries should fall here.
-3. **Duplicates.** Group by subject (the arm index helps). Keep the most specific, and mark the rest CLOSED-AS-DUPLICATE naming the
-   survivor.
-4. **Quick fixes.** A gap whose fix is under 15 minutes (a doc line, a missing test, a stale constant): fix it with a test where it's
-   code, then RESOLVED.
-5. **What's left** stays OPEN, untouched. Never downgrade severity, reword, or defer to make the count. In the handoff, list the
-   remaining ones grouped by what blocks them (season, data, operator decision, real work), so the next window can plan them.
-
-STATUS LINE FORMAT, unchanged except the token: `**Status:** RESOLVED (<date>, W169.7: <evidence>) · **Severity:** <unchanged>`.
-Resolved-class tokens (`scripts/retire_resolved_gaps.py`): RESOLVED, CLOSED-AS-ARTIFACT, CLOSED-AS-DUPLICATE, CLOSED-AS-SUPERSEDED.
-
-Commit in batches of about 20 gaps. After each batch run `python3 scripts/lib/gg_id_uniqueness_check.py`, then `python3
-scripts/generate_gap_arm_index.py`. At the end, retire: `python3 scripts/retire_resolved_gaps.py --apply --out-src
-03_DECISIONS/GOVERNANCE_GAP_LOG.md --out-archive 03_DECISIONS/GOVERNANCE_GAP_LOG_ARCHIVE.md`. Box reads only if a gap needs one: one per
-push, outside 16Z-04Z.
-
-Handoff: closed by class (fixed / superseded / duplicate / quick-fixed) with counts, the live OPEN count before and after, and the
-remaining list by blocker.
+Handoff (/session-end): the top three theses and the first three waves of the sequence, in ten lines.
 END OF BLOCK
 ```
 

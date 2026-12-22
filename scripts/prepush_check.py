@@ -30,6 +30,7 @@ INVARIANT_TESTS = [
     "tests/test_market_type_registry.py",
     "tests/test_running_inventory.py",   # every new PM_* switch must be classified (missed 3x in Waves 163-165)
     "tests/test_w119_4_readers.py",   # every PRICE_ARCHIVE reader goes through io_jsonl (missed by W167.3 and W168.4)
+    "tests/test_w165_5_prop_shapes.py",   # reads HYPOTHESIS_DOCTRINE; CI caught it on #855, prepush did not (Hard Rule 17)
 ]
 
 

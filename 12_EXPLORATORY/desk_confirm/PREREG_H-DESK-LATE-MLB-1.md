@@ -1,6 +1,6 @@
 # PREREG H-DESK-LATE-MLB-1 — wait to 0-2 h before start (MLB; accrues nothing until April 2027)
 
-**Status:** drafted 2026-12-21 (W169.2), for the window to freeze before the first row. **Stage:** CONFIRM (HYPOTHESIS_DOCTRINE II.10).
+**Status:** FROZEN 2026-12-22 ~19:30Z by the window (delegated 2026-12-08), before the first row (2026-12-23T00:00Z). Window rulings: gate 1 read as paired net; the row overlap with LEAF-MAP-FWD is accepted as disjoint for this test because d uses no outcome. A change after the first row is a new pre-registration. **Stage:** CONFIRM (HYPOTHESIS_DOCTRINE II.10).
 
 ## Mechanism
 Markets quote wide when first listed and tighten as start approaches: more quoters and more flow arrive in the last two hours. A taker who waits pays less spread for the same side. It could fail if late news moves the price against the held side by more than the spread saved.

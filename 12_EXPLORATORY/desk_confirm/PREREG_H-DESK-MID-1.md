@@ -1,6 +1,6 @@
 # PREREG H-DESK-MID-1 — wait from more than 24 h to 6-24 h before start (NFL)
 
-**Status:** drafted 2026-12-21 (W169.2), for the window to freeze before the first row. **Stage:** CONFIRM (HYPOTHESIS_DOCTRINE II.10).
+**Status:** FROZEN 2026-12-22 ~19:30Z by the window (delegated 2026-12-08), before the first row (2026-12-23T00:00Z). Window rulings: gate 1 read as paired net; the row overlap with LEAF-MAP-FWD is accepted as disjoint for this test because d uses no outcome. A change after the first row is a new pre-registration. **Stage:** CONFIRM (HYPOTHESIS_DOCTRINE II.10).
 
 ## Mechanism
 NFL lines open days ahead with thin, wide quotes; inside the last day the books fill in. Same spread mechanism as H-DESK-LATE-1, at the NFL's longer horizon.
