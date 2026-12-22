@@ -83,7 +83,7 @@ def nb_sf(k: np.ndarray, mu: np.ndarray, alpha: float) -> np.ndarray:
 
 
 # ---------------------------------------------------------------- features (point-in-time, shared by the fit and the runtime)
-RUNTIME_COLS = tuple(sorted({"player_id", "player_name", "player_display_name", "position_group", "season", "week", "season_type", "team"}
+RUNTIME_COLS = tuple(sorted({"player_id", "player_name", "player_display_name", "position_group", "season", "week", "season_type", "team", "targets"}
                             | {c for spec in STATS.values() for c in spec["cols"]}))
 
 
@@ -95,10 +95,10 @@ def load_week_stats(cache: Path, seasons: range, columns: Optional[tuple] = None
         p = Path(cache) / f"w{y}.parquet"
         if p.exists():
             cols = list(columns) if columns else None
-            if cols and "player_display_name" in cols:                  # optional: only used to match inactives by full name
+            if cols:                                                    # optional: inactives name match / share redistribution
                 import pyarrow.parquet as pq
-                if "player_display_name" not in pq.read_schema(p).names:
-                    cols.remove("player_display_name")
+                have = set(pq.read_schema(p).names)
+                cols = [c for c in cols if c in have or c not in ("player_display_name", "targets")]
             d = pd.read_parquet(p, columns=cols)
             d = d[d["season_type"] == "REG"]
             parts.append(d)
@@ -145,6 +145,30 @@ def add_rates(d: pd.DataFrame, priors: dict) -> pd.DataFrame:
         d["rate_" + st] = out[st]
         d["post_" + st] = post[st]
     d["n_prior"] = nprior
+    return d
+
+
+# unshrunk recency-weighted usage (W168.4): the quantities the share redistribution is fit and applied in
+USAGE = {"targets": ("targets",), "carries": ("carries",), "receptions": ("receptions",), "receiving_yards": ("receiving_yards",),
+         "rushing_yards": ("rushing_yards",), "tds": ("rushing_tds", "receiving_tds")}
+
+
+def add_usage(d: pd.DataFrame) -> pd.DataFrame:
+    """Per player, chronologically: ``pre_<u>`` (before the row's game) and ``post_u_<u>`` (after it), same HALFLIFE as the rates, no shrink."""
+    d = d.sort_values(["player_id", "season", "week"]).reset_index(drop=True)
+    decay = 0.5 ** (1.0 / HALFLIFE)
+    pid = d["player_id"].to_numpy()
+    vals = np.column_stack([d[list(c)].fillna(0).sum(axis=1).clip(lower=0).to_numpy(float) for c in USAGE.values()])
+    pre, post = np.zeros_like(vals), np.zeros_like(vals)
+    s, w, prev = np.zeros(vals.shape[1]), 0.0, None
+    for i in range(len(d)):
+        if pid[i] != prev:
+            s, w, prev = np.zeros(vals.shape[1]), 0.0, pid[i]
+        pre[i] = s / w if w else 0.0
+        s, w = decay * s + vals[i], decay * w + 1.0
+        post[i] = s / w
+    for j, u in enumerate(USAGE):
+        d["pre_" + u], d["post_u_" + u] = pre[:, j], post[:, j]
     return d
 
 
@@ -211,13 +235,20 @@ class Roster:
         self.layer = layer
         self.out: set = set()          # (team, code) listed inactive (apply_inactives); empty = base
         d = add_rates(d, layer.priors)
+        use = "targets" in d.columns                    # W168.4 share redistribution needs usage; without targets it is refused
+        if use:
+            d = add_usage(d)
+        team_weeks = {t: set(zip(g["season"], g["week"])) for t, g in d.groupby("team")}
         self.by_key: dict = {}
         self.now_idx = int(d["season"].max()) * 18 + int(d[d["season"] == d["season"].max()]["week"].max())
         last = d.sort_values(["player_id", "season", "week"]).groupby("player_id").tail(1)
         for _, r in last.iterrows():
-            self.by_key.setdefault((r["team"], r["code"]), []).append(
-                dict(name=str(r.get("player_display_name") or ""), pid=r["player_id"], n=int(r["n_prior"]) + 1, last=(int(r["season"]), int(r["week"])),
-                     rates={st: float(r["post_" + st]) for st in STATS}))
+            rec = dict(name=str(r.get("player_display_name") or ""), pid=r["player_id"], n=int(r["n_prior"]) + 1, last=(int(r["season"]), int(r["week"])),
+                       rates={st: float(r["post_" + st]) for st in STATS})
+            if use:
+                rec.update(pos=str(r.get("position_group") or "NA"), usage={u: float(r["post_u_" + u]) for u in USAGE},
+                           missed=sum(w > rec["last"] for w in team_weeks.get(r["team"], ())))
+            self.by_key.setdefault((r["team"], r["code"]), []).append(rec)
 
     def lookup(self, nfl_team: str, code: str) -> tuple:
         """-> (record | None, reason | None)."""
@@ -333,6 +364,45 @@ PLAYER_FLAGS = ("teammate_residual_correlation_unmodelled", "same_player_cross_s
 # the roster's per-player rates change, so both the analytic layer and v3_players' draws (team_slots reads roster.by_key) see it. Not fitted and not held out.
 AVAILABILITY_VERSION = "nfl_availability_w167_3"
 _SUFFIX = re.compile(r"\s+(jr|sr|ii|iii|iv|v)\.?$", re.IGNORECASE)
+# ``nfl_availability_w168_4`` (W168.4): a listed player's recent targets / carries, discounted by the games he has already missed
+# (those are already in the teammates' own recent usage), move to priced teammates by position: SHARE_LAMBDA[kind][absent pos][teammate pos]
+# of the vacated volume, split within the teammate position by each teammate's own recent share. Fit on 2019-2025 + 2026 weeks 1-9
+# (12_EXPLORATORY/availability_pit/fit_shares.py). Passing keeps the w167_3 backup rule. A listed player is UNPRICED, not zero: Kalshi
+# settles a player who never takes the field at a fair price, not No.
+SHARE_VERSION = "nfl_availability_w168_4"
+AVAILABILITY_VERSIONS = (AVAILABILITY_VERSION, SHARE_VERSION)
+FRESH_DECAY = 0.5 ** (1.0 / HALFLIFE)
+SHARE_LAMBDA: dict = {
+    "targets": {"RB": {"QB": 0.002, "RB": 0.306, "TE": 0.04, "WR": 0.092}, "WR": {"RB": 0.044, "TE": 0.057, "WR": 0.164}, "TE": {"QB": 0.002, "RB": 0.042, "TE": 0.192, "WR": 0.194}},
+    "carries": {"QB": {"QB": 0.206, "RB": 0.155, "TE": 0.008}, "RB": {"QB": 0.013, "RB": 0.369, "WR": 0.018}},
+}
+
+
+def _share_transfer(vacating: list, left: list, lam: dict) -> None:
+    """Add each teammate's share of the vacated targets / carries to the rates of the non-passing stats, at his own per-touch efficiency."""
+    gain = {r["pid"]: {"targets": 0.0, "carries": 0.0} for r in left}
+    for kind in ("targets", "carries"):
+        vacated: dict = {}
+        for r in vacating:
+            vacated[r["pos"]] = vacated.get(r["pos"], 0.0) + r["usage"][kind] * FRESH_DECAY ** r["missed"]
+        group: dict = {}
+        for r in left:
+            group[r["pos"]] = group.get(r["pos"], 0.0) + r["usage"][kind]
+        for r in left:
+            if group[r["pos"]] <= 0:
+                continue
+            share = r["usage"][kind] / group[r["pos"]]
+            gain[r["pid"]][kind] = share * sum(lam[kind].get(p, {}).get(r["pos"], 0.0) * v for p, v in vacated.items())
+    for r in left:
+        u, dt, dc = r["usage"], gain[r["pid"]]["targets"], gain[r["pid"]]["carries"]
+        per = lambda num, den: u[num] / u[den] if u[den] > 0 else 0.0
+        rec_yds, rush_yds = dt * per("receiving_yards", "targets"), dc * per("rushing_yards", "carries")
+        add = {"REC": dt * per("receptions", "targets"), "RECYDS": rec_yds, "RSHATT": dc, "RSHYDS": rush_yds, "RRYDS": rec_yds + rush_yds,
+               "TD": u["tds"] * (dt + dc) / (u["targets"] + u["carries"]) if u["targets"] + u["carries"] > 0 else 0.0}
+        for stat, x in add.items():
+            r["rates"][stat] += x
+
+
 TEAM_CODES = {
     "Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL", "Buffalo Bills": "BUF", "Carolina Panthers": "CAR", "Chicago Bears": "CHI",
     "Cincinnati Bengals": "CIN", "Cleveland Browns": "CLE", "Dallas Cowboys": "DAL", "Denver Broncos": "DEN", "Detroit Lions": "DET", "Green Bay Packers": "GB",
@@ -368,14 +438,20 @@ def inactives_as_of(directory, price_time: datetime, home: str, away: str) -> tu
     return out, f"muse_nfl_inactives@{best[1]['snapshot_at_utc']}"
 
 
-def apply_inactives(roster: "Roster", inactives: dict) -> tuple:
+def apply_inactives(roster: "Roster", inactives: dict, version: str = AVAILABILITY_VERSION) -> tuple:
     """(new Roster, report). ``inactives`` = {nflverse team: [player names]}; ``roster`` is not modified. Names match on team by full name
     (suffixes dropped); only a roster with no display names falls back to a unique first initial + last name. A listed player the layer would not price has no rate to vacate (``unmatched``
-    or ``nothing_to_vacate``). The new roster's ``out`` = {(team, code)} prices as zero snaps."""
+    or ``nothing_to_vacate``). The new roster's ``out`` = {(team, code)} prices as zero snaps under w167_3 and is unpriced under w168_4."""
+    if version not in AVAILABILITY_VERSIONS:
+        raise KeyError(f"unknown availability version {version!r}; known: {AVAILABILITY_VERSIONS}")
+    shares = version == SHARE_VERSION
+    if shares and not all("usage" in r for v in roster.by_key.values() for r in v):
+        raise ValueError(f"{version} needs a roster built from week stats with a targets column")
     new = copy.copy(roster)
+    new.out_unpriced = shares
     new.by_key = {k: [dict(r, rates=dict(r["rates"])) for r in v] for k, v in roster.by_key.items()}
     new.out = set(roster.out)
-    report = {"version": AVAILABILITY_VERSION, "matched": [], "unmatched": [], "nothing_to_vacate": []}
+    report = {"version": version, "matched": [], "unmatched": [], "nothing_to_vacate": []}
 
     def priced(r):
         return r["n"] >= MIN_PRIOR and new.now_idx - (r["last"][0] * 18 + r["last"][1]) <= MAX_WEEKS_STALE
@@ -406,7 +482,11 @@ def apply_inactives(roster: "Roster", inactives: dict) -> tuple:
         left = [r for code, r in mine if r["pid"] not in out_ids and priced(r) and len(new.by_key[(team, code)]) == 1]
         before = {r["pid"]: dict(r["rates"]) for r in left}
         passers = [r for r in vacating if r["rates"]["PASSATT"] >= 5.0]
+        if shares:
+            _share_transfer(vacating, left, SHARE_LAMBDA)
         for stat, spec in STATS.items():
+            if shares and not stat.startswith("PASS"):
+                continue
             pool = [r for r in (passers if stat.startswith("PASS") else vacating)]
             vacated = sum(r["rates"][stat] for r in pool)
             top = sorted(left, key=lambda r: -before[r["pid"]]["PASSATT" if stat.startswith("PASS") else stat])[:spec["topk"]]
@@ -450,6 +530,8 @@ class PlayerPricer:
             return None, "player_unparseable"
         team, code, _jersey = pt
         if (to_nfl(team), code) in getattr(self.roster, "out", ()):           # W167.3: listed inactive before the price time = zero snaps
+            if getattr(self.roster, "out_unpriced", False):                   # W168.4: it settles at a fair price, so no P(YES) is claimed
+                return None, "player_listed_out_settles_fair"
             return np.zeros(len(board.t)), None
         rec, why = self.roster.lookup(to_nfl(team), code)
         if rec is None:

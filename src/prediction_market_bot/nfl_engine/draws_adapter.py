@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from typing import Optional
 
 import numpy as np
+import pandas as pd
 
 from prediction_market_bot.nfl_engine import board_v3 as B3
 from prediction_market_bot.nfl_engine import player_layer as PL
@@ -91,7 +92,25 @@ def nfl_game_draws(cond: "B3.GameConditions", line: float, total: float, home: s
                model_id=MODEL_ID, sport="nfl", game_id=game_id, as_of=as_of.astimezone(timezone.utc), inputs_stamp=stamp)
 
 
+ROSTER_CHUNKS = 16
+
+
 def roster_asof(layer: "PL.PlayerLayer", week_stats, season: int, week: int) -> "PL.Roster":
     """Roster from player-weeks strictly before (season, week): the rates a pre-game price may use. ``week_stats`` = load_week_stats()."""
     d = week_stats[(week_stats["season"] < season) | ((week_stats["season"] == season) & (week_stats["week"] < week))]
-    return PL.Roster(layer, d)
+    # W168.1: built in chunks of players. A player's rates use only that player's own rows, so the result is the same, and the peak over the
+    # loaded week stats falls from ~180 MB to ~5 MB (the box has 961 MB; 153k rows were copied twice with 54 columns).
+    part = pd.factorize(d["player_id"])[0] % ROSTER_CHUNKS
+    out = None
+    for i in range(ROSTER_CHUNKS):
+        rows = d[part == i]
+        if not len(rows):
+            continue
+        r = PL.Roster(layer, rows)
+        if out is None:
+            out = r
+            continue
+        for key, recs in r.by_key.items():
+            out.by_key.setdefault(key, []).extend(recs)
+        out.now_idx = max(out.now_idx, r.now_idx)
+    return out if out is not None else PL.Roster(layer, d)

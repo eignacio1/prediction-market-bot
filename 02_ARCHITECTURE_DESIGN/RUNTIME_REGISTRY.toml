@@ -1735,6 +1735,21 @@ mirrors = ["deploy/cron.mem_sample"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python scripts/mem_sample.py >> logs/mem_sample.err 2>&1 ) 9>/tmp/mem_sample.lock"
 
 [[component]]
+key = "cron|0 11 * * *|scripts/run_board_engines.py"
+kind = "cron"
+source = "deploy/cron.board_engines"
+status = "paused"
+reviewed = true
+purpose = "W168.1: the schedule for scripts/board_draws_produce.py and scripts/run_board_challenger.py (NFL, NBA, NHL next slate), one step per process under big_lock, a memory floor and its own MemoryMax. Sets PM_BOARD_CHALLENGER=on and PM_BOARD_PROP_SHAPES=on for its own steps. Each sport gets one price-archive pass first (venue key from .env). Challenger only: no order, sizing or kelly. PAUSED until board_engines_install runs (operator approved by name 12-21 18:36 PT)."
+pillar = "BREADTH"
+writes = ["logs/board_engines.log", "exp_output/BOARD_ENGINES/RUNS.jsonl", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl", "exp_output/PRICE_ARCHIVE/"]
+alarm = "staleness: SURFACE BUDGET goes RED if logs/board_engines.log is older than 26h once installed; a failed sport is a status=failed:* line in RUNS.jsonl, read with board_engines_read"
+max_age_h = "26"
+schedule = "0 11 * * *"
+mirrors = ["deploy/cron.board_engines"]
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_board_engines.py >> logs/board_engines.log 2>&1 ) 9>/tmp/board_engines.lock"
+
+[[component]]
 key = "cron|manual (default OFF, never scheduled)|scripts/run_board_challenger.py"
 kind = "cron"
 source = "scripts/run_board_challenger.py"
@@ -1743,7 +1758,7 @@ reviewed = true
 purpose = "W160.1: the ONE engine-price challenger runner. Reads shadow rows + each sport's GameDraws store, records the router's arm on the serving p beside the engine p (Kelly 0, no orders). Default OFF (PM_BOARD_CHALLENGER); the window switches it on, one sport at a time."
 pillar = "DEPTH"
 writes = ["exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl"]
-alarm = "none: paused and unscheduled; when the window installs it, it gets an alarm and a max_age_h in the same PR"
+alarm = "none here: its schedule, alarm and max_age_h are on the run_board_engines.py entry (W168.1); this entry is the hand-run form"
 schedule = "manual"
 mirrors = []
 command = "cd $PROJ && PM_BOARD_CHALLENGER=on PYTHONPATH=$PYTHONPATH $PYTHON scripts/run_board_challenger.py --rows <shadow ledger> --draws-root <draws store>"
@@ -1757,9 +1772,9 @@ reviewed = true
 purpose = "W161.3: the evening GameDraws producer. For each in-season sport (NBA, NFL; NHL once its inputs are built; MLB skips 'idle') emits one GameDraws per game of the slate as of decision time and saves it to the draws store the board challenger reads. Challenger only: no order, no sizing."
 pillar = "DEPTH"
 writes = ["exp_output/BOARD_DRAWS/"]
-alarm = "none until installed. Proposed with the install: alarm when the run summary line is absent or `written` is 0 on a day the sport had games; max_age_h 26 on the newest file under exp_output/BOARD_DRAWS/<sport>/"
+alarm = "none here: scheduled through run_board_engines.py (W168.1), which logs failed:nothing_written when a slate has games and no draws"
 max_age_h = "26"
-schedule = "manual; proposed daily 21:20Z (pre-slate, before the 00Z-07Z memory-gate hours and outside the 02Z-04Z blackout), one sport per evening until its memory line is green"
+schedule = "manual; scheduled form is run_board_engines.py at 11:00Z"
 mirrors = []
 command = "cd $PROJ && PYTHONPATH=$PYTHONPATH $PYTHON scripts/board_draws_produce.py --sport <nba|nfl> --prune"
 

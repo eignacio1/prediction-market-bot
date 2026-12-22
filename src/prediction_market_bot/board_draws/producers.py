@@ -128,6 +128,10 @@ def finalize(g: GameDraws, game: Game, as_of: datetime, *, joint_version: str = 
         periods = {(NHL_PERIOD_LABELS.get(k, k) if game.sport == "nhl" else k): (shrink(v[0]), shrink(v[1])) for k, v in g.periods.items()}
     stamp = dict(g.inputs_stamp)
     stamp["joint_version"] = joint_version
+    # W166.5 / GG-2165: the scheduled tip rides in every sport's stamp (a plain ISO string: no " @ ", so the point-in-time check ignores it, and a schedule
+    # fact is known pre-game), so board mode can give every row its horizon; without it every board row routed NO_BET "started_or_unparseable".
+    if game.tip_utc is not None:
+        stamp["tip_utc"] = iso_z(game.tip_utc)
     return replace(g, home=shrink(g.home), away=shrink(g.away), players={k: shrink(v) for k, v in g.players.items()}, periods=periods,
                    sport=game.sport, game_id=game.game_key, as_of=iso_z(as_of), inputs_stamp=stamp, n=None)
 
@@ -204,10 +208,19 @@ def produce_nhl(game: Game, as_of, *, joint_version: str = "base", source=None, 
             raise
     elif joint_version != "base":
         raise UnsupportedJointVersion("nhl", joint_version)
-    g = finalize(g, game, as_of, joint_version=joint_version)
-    # W166.5: the scheduled tip rides in the stamp (a plain ISO string: no " @ ", so the point-in-time check ignores it, and a schedule fact is known pre-game),
-    # so board mode can give every row its horizon; without it every board row routed NO_BET "started_or_unparseable".
-    return replace(g, inputs_stamp={**g.inputs_stamp, "tip_utc": iso_z(game.tip_utc)})
+    return finalize(g, game, as_of, joint_version=joint_version)
+
+
+def _key_by_code(g):
+    """GG-2164: ``nfl_game_draws`` keys players by gsis id (its research readers depend on that); ``price._player`` looks a leg up by the Kalshi code
+    (``<INITIAL><SURNAME>``), as the NBA and MLB stores are keyed. Re-keyed here, on the one path that feeds the board. ``player_codes`` in the
+    stamp ("side:pid=code;...") is the map, and codes are unique within a team (``v3_players.eligible`` drops ambiguous ones)."""
+    codes = {}
+    for kv in str(g.inputs_stamp.get("player_codes", "")).split(";"):
+        if "=" in kv:
+            who, code = kv.rsplit("=", 1)
+            codes[tuple(who.split(":", 1))] = code
+    return replace(g, players={(side, codes.get((side, pid), pid), stat): v for (side, pid, stat), v in g.players.items()})
 
 
 def produce_nfl(game: Game, as_of, *, joint_version: str = "base", source=None, n_draws: Optional[int] = None) -> GameDraws:
@@ -219,7 +232,7 @@ def produce_nfl(game: Game, as_of, *, joint_version: str = "base", source=None, 
         raise UnsupportedJointVersion("nfl", joint_version)  # nfl_game_draws takes no joint_version yet (161.4 owns player_layer)
     g = A.nfl_game_draws(spec["cond"], spec["line"], spec["total"], spec["home"], spec["away"], spec.get("roster"), game.game_key, as_of,
                          n=n_draws or N_DRAWS["nfl"], seed=derive_seed(game.game_key, as_of, "nfl"), stamps=spec.get("stamps"))
-    return finalize(g, game, as_of, joint_version=joint_version)
+    return finalize(_key_by_code(g), game, as_of, joint_version=joint_version)
 
 
 def produce_mlb(game: Game, as_of, *, joint_version: str = "base", source=None, n_draws: Optional[int] = None) -> GameDraws:
