@@ -195,3 +195,17 @@ measure = "paired all-in price per intent under best and worst queue bounds, clu
 consequence = "explored 12-22 (W173.4): 5 of 8 cells beat take-at-6h under the worst bound; draft forward test with demo orders"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-NBA-REFIT"
+source = "information"
+axis = "What"
+locus = "NBA winner, spread, total, team total; pre-game, 24 h to 30 min"
+mechanism = "A tree fit on a full season has the sample to find leaves and factor splits that beat costs."
+arm = "any"
+baseline = "serving leaf map"
+candidates = ["refit_state_tree", "factor_splits"]
+measure = "net per contract at the touch after the taker fee, clustered by game, held-out later games"
+consequence = "explored 12-23 (W173.1): no leaf armed, no factor split cleared; hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"

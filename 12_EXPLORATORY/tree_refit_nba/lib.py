@@ -97,7 +97,7 @@ def nearest(cands, targets):
         if not left:
             break
         best = min(left, key=lambda c: (abs(c[1] - t), c[1], c[0]))
-        left.remove(best)
+        del left[left.index(best)]
         out.append(best)
     return out
 
