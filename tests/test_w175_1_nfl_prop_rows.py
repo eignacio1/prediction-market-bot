@@ -89,3 +89,14 @@ def test_value_cache_keeps_the_value_across_runs(tmp_path):
     assert S.paid_value(first.get(TD)) == 0.07
     again = S.ValueCache(tmp_path / "v.jsonl", fetch=lambda t: 1 / 0, sleep=lambda s: None)
     assert S.paid_value(again.get(TD)) == 0.07
+
+
+def test_no_player_rates_still_draws_the_game():
+    """roster None used to raise AttributeError in team_slots, losing the game lines with the props."""
+    from datetime import datetime, timezone
+
+    from prediction_market_bot.nfl_engine import board_v3 as B3
+    from prediction_market_bot.nfl_engine import draws_adapter as A
+    from prediction_market_bot.nfl_engine.weather_factor import WeatherContext
+    g = A.nfl_game_draws(B3.GameConditions(WeatherContext(source="none")), 2.5, 44.5, "PHI", "HOU", None, "nfl:26DEC24HOUPHI", datetime(2026, 12, 23, tzinfo=timezone.utc), n=400)
+    assert g.players == {} and len(g.home) == 400 and g.inputs_stamp["player_rates"] == "none"

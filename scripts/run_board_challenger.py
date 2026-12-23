@@ -126,6 +126,25 @@ def prop_report(out: list) -> dict:
     return {"prop_rows": dict(sorted(rows.items())), "prop_status": dict(sorted(st.items()))}
 
 
+def player_report(out: list) -> dict:
+    """W175.1: player rows by stat (rows, engine priced, shape priced) and the players the engine missed, by name and reason."""
+    from collections import Counter
+    by: dict = {}
+    missed: dict = {}
+    for r in out:
+        lg = r.get("leg") or {}
+        if r.get("error") or lg.get("kind") != "player":
+            continue
+        c = by.setdefault(str(lg.get("stat")), Counter())
+        c["rows"] += 1
+        c["engine_priced"] += r.get("engine_p") is not None
+        c["shape_priced"] += r.get("prop_shape_p") is not None
+        if r.get("engine_p") is None:
+            missed.setdefault(str(r.get("engine_unpriced_reason")), {}).setdefault(str(lg.get("player")), Counter())[str(lg.get("stat"))] += 1
+    return {"player_stats": {k: dict(v) for k, v in sorted(by.items())},
+            "players_missed": {k: {n: dict(c) for n, c in sorted(v.items())} for k, v in sorted(missed.items())}}
+
+
 def _rss_mb() -> float:
     r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return round(r / 1e6 if sys.platform == "darwin" else r / 1e3, 1)
@@ -166,7 +185,14 @@ def main(argv=None) -> int:
         sdir = os.path.join(a.draws_root, a.sport)
         keys = {f"{a.sport}:{f[:-4]}" for f in (os.listdir(sdir) if os.path.isdir(sdir) else []) if f.endswith(".npz") and not f.endswith(".tmp.npz")}
         mk = json.load(open(a.markets)) if a.markets else fetch_board_markets(a.sport, keys)  # ledger-read-ok: saved open-market list (a few thousand compact dicts), not a ledger
-        mk = [m for m in mk if C.L.parse_ticker(m.get("ticker") or m.get("market_ticker")).game_key in keys]
+        seen, kept, no_draws = len(mk), [], {}              # W175.1: a market of a game with no draws is a counted reason, not a silent drop
+        for m in mk:
+            gk = C.L.parse_ticker(m.get("ticker") or m.get("market_ticker")).game_key
+            if gk in keys:
+                kept.append(m)
+            else:
+                no_draws[str(gk)] = no_draws.get(str(gk), 0) + 1
+        mk = kept
         hz = {}                                              # W166.5: horizon from the tip the producer stamped in the draws (None when a sport does not stamp one)
         now_dt = datetime.now(timezone.utc)
         for gk in sorted(keys):
@@ -180,6 +206,7 @@ def main(argv=None) -> int:
             if gk in hz and m.get("horizon_hours_to_start") is None:
                 m["horizon_hours_to_start"] = hz[gk]
         rows, stats = C.board_rows(mk, max_rows=a.max_rows)
+        stats.update(markets_seen=seen, no_draws_markets=sum(no_draws.values()), no_draws_games=dict(sorted(no_draws.items())))
         if anchor_fn is not None:
             for r in rows:
                 anchor_fn.tickers_by_game.setdefault(C.L.parse_ticker(r["market_ticker"]).game_key, []).append(r["market_ticker"])
@@ -201,7 +228,7 @@ def main(argv=None) -> int:
                       "engine_priced": sum(1 for r in ok if r.get("engine_p") is not None),
                       "anchored": sum(1 for r in ok if r.get("anchored_p") is not None), "raw_engine_route": sum(1 for r in ok if r.get("engine_route_basis") == "raw_engine"),
                       "anchor": "none" if anchor_fn is None else "board_draws.anchor", "board": stats,
-                      "prop_shapes": "on" if prop_shape_fn is not None else "off", **prop_report(out), "seconds": round(time.time() - t0, 1),
+                      "prop_shapes": "on" if prop_shape_fn is not None else "off", **prop_report(out), **player_report(out), "seconds": round(time.time() - t0, 1),
                       "peak_rss_mb": _rss_mb()}, sort_keys=True, default=str))
     return 0
 
