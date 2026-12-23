@@ -1938,3 +1938,4 @@
 | 2026-12-23T22:21:30Z | W176.2 | W176.2 NBA rest-of-game engine and period draws — PURPOSE: DEPTH D4 (one engine prices the whole board) |
 | 2026-12-23T22:21:46Z | W176.4 | W176.4 NBA props: who is out + player type on every prop row (switch default OFF), teammate-out price test. PURPOSE: DEPTH D6 (SW-12 goal 3) |
 | 2026-12-23T22:22:25Z | GG-2037 | STANDARD — W176.1 Kalshi live-state reader, NFL in-play back on it, NBA in-game recorder — FOR B1H/R1 — one deliverable: RESULT_W176_1.md |
+| 2026-12-23T22:22:36Z | TBD | STANDARD — W176.3 who is on the floor: lineup/PAM floor table + one in-game T4-LINEUP leaf tested at a tradeable price — FOR DEPTH (D5b) |
