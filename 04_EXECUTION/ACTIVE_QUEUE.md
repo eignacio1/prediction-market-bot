@@ -4,6 +4,22 @@
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
+## SW-12 goals (set 12-22, plan is to finish at Wave 180; operator 17:54 PT rejected a Jan 19 end)
+
+The last five windows ran 20, 20, 30, 20 and 20 waves. SW-12 plans nine more and is ready to hand off at any wave close.
+
+| # | Goal | Done when | Gate |
+|---|---|---|---|
+| 1 | Find who overpays, and why they would pay us | 3 new ideas through a first real test; each names the payer, the dollars and what kills it | one by 173, three by 177 |
+| 2 | Spend games on few questions | every live test has a reachable date or is parked; 1-2 pooled questions chosen | 173 |
+| 3 | One NBA path end to end (data, decision, fill, lesson) | a row is traced through all seven layers and its result changes or confirms a route | 178 |
+| 4 | Execution truth without real money | posted prices replayed on historical trades with best / worst fill bounds; one-page case to the operator | replay 176, page 180 |
+| 5 | MLB questions ready before opening day | 2-3 questions drafted with sample sizes | 179 |
+
+**Every wave:** at least 3 of 5 blocks serve goals 1, 2 or 4. Every close states which goal moved and by what number; two closes with none = the plan
+changes, unprompted. **Early handoff:** SW-12 repeats a mistake already in its log, or the operator has to make the same strategic catch twice.
+**After 180:** the 01-05 and 01-19 late-entry looks belong to SW-13 and are handed over with the exact read rule and what each result does.
+
 ## 🔥 GAP BURNER — standing block, always here (paste into its own terminal any time, alongside any wave)
 
 Status: OPEN gaps **87 on 2026-12-22 (192 on 12-21; 214 peak 12-05) — under 100 reached.** A gap stays OPEN only while it is consequential now (operator 12-21 21:35 / 21:37 PT); closures carry evidence or a retirement reason (D15) (operator 12-05 00:23 PT: "I want to get it to less than 100 eventually since we're in
