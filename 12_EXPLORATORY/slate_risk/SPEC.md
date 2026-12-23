@@ -1,5 +1,14 @@
 # W173.5 SPEC - same-night tail risk (EXPLORATORY, committed before any simulation)
 
+## Expert sheet (added 2026-12-22, after the first simulation; no realised outcome has been read)
+1. Discipline: portfolio risk for binary event contracts (M8, M6, M9). "1-in-100 loss" = 99% quantile (VaR); ES = mean loss in that worst 1%; unmodelled = treated as independent.
+2. Method: latent-factor Gaussian copula per game, marginals pinned to price. Rejected: phi from settled rows (reads outcomes, thin per pair).
+3. Evidence: 20,000 draws a night, a night-factor stress, known-answer tests. Reference class: same-game parlay books, which never multiply legs.
+4. Likely failures here: quantile-only tails on a lumpy ladder book; a sizing cut credited for what is only betting less; props counted as independent.
+5. Data: have price ladders and corr(margin, total); lack size at the touch and order logs; proxy the favourites' night correlation with NBA totals' 0.045.
+6. Search (10 min cap): [ParlayMarket](https://arxiv.org/html/2603.22596) reports CVaR (= ES) for correlated binaries; [simultaneous Kelly](https://arxiv.org/pdf/2604.24723) takes independent bets. Nothing better found for dependence.
+7. Review: rejected first = a tail with no ES, and a cut not compared with a pro-rata haircut. Both added (es.py); the headline definition is unchanged.
+
 **Question.** How much does sizing each bet as independent understate a bad night, and can one game be fixed?
 **Data.** `market_calibration/rows.parquet`, column `y` never loaded. NBA, NHL, NFL; `game` rows only (moneyline, spread, total, team total). No pull from anywhere. No real outcome is read.
 
