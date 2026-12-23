@@ -1926,3 +1926,4 @@
 | 2026-12-23T18:25:08Z | W174.2 | MERGED: NO — PR #893, branch `session/20261223T170225Z-w174-2-scorer-props` awaiting merge (HEAD f74adc2 not on origin/main) — scorer YES -1.75c at the ask on 2,016 contracts, +1.48c at the mid only; closed at the touch, parked for R&D. |
 | 2026-12-23T18:38:26Z | W174.3 | MERGED: NO — PR #894, branch `session/20261223T170337Z-w174-3-exclusive-boards` awaiting merge — first-scorer boards are not exclusive; board seller at the ask not clear of zero (36 judge boards); parked |
 | 2026-12-23T19:05:58Z | TBD | W175.1 NFL prop cells: TD route, row writer arm, settlement, registry patch. PURPOSE: BREADTH B1/B4 |
+| 2026-12-23T19:06:08Z | TBD | STANDARD — W175.3 server memory: remove job pile-ups, fit table — FOR RUNNING R1, R2 (PLUMBING) — one deliverable: MEMORY_FIT_W175_3.md |
