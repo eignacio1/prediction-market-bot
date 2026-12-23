@@ -140,3 +140,10 @@ paired entry-schedule study on prediction markets.
 
 A DRAFT pre-registration: post-then-take against take-at-6h on the five winning cells, forward, outcome-free, with real demo orders so
 queue position is measured rather than bounded, the router re-run before the fallback take, and a take-at-fallback-time control arm.
+
+## Window check at landing (SW-12, 2026-12-23)
+
+The savings were recomputed from `intents_scored.csv` with separate code and match. The missing control (posting against waiting and taking) was
+run on the same judge half, worst queue bound, 90% game-clustered (`quant/inference.py` `cluster_bootstrap`): post at 6 h saves 0.28c [0.18, 0.38]
+over taking at 2 h and 0.28c [0.16, 0.41] over taking at the last minute; post at 2 h saves 0.29c over each. So resting itself is worth about
+0.28c a contract; the rest is waiting. Run after the judge look, so it is a description, not a second test.

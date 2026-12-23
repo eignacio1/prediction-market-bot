@@ -763,3 +763,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** the scaffolding (19:08 PT), the methods library (21:58), the toolbox and the expert sections (22:04) are one mistake: I draft from the last wave's results and never first ask what the project already owns. I also answered a repeat by offering to hand off; the operator refused (22:11 PT): "You need to learn from your mistakes."
 - **Fixed:** every wave header opens with an "Already ours" line (used, and not used with the reason); the wave check refuses a wave without it. The early-handoff trigger is replaced: stay, find the shared cause, change the drafting.
 - **Rule:** WINDOW_RULES check table.
+
+## W137 - 2026-12-23 06:21Z (SW-12) - three add-ins sent to running terminals cost the operator an evening
+- **What:** Wave 173 went out without expert sheets or sized samples; the add-ins added an hour or more and he parked four terminals (22:21 PT): "They should've had that at the onset." 173.4 wrote its expert sheet after scoring, so it could only report what the expert would have rejected.
+- **Fixed:** the expert line, power line and "Already ours" line are checked before a wave is sent (W133, W135, W136). A running block gets an add-in only when its result would otherwise be wrong.
+- **Rule:** none new.

@@ -161,6 +161,17 @@ END OF GAP BURNER
 
 ## ▶ NOW — WAVE 173 · SW-12 · five blocks, 173.1-173.5 (operator 12-22 20:22 PT: "Get the next wave set up while you're at it - 5 to start with. Learn from your mistakes with the past wave - remember, good strategic design inevitably covers tactical errors")
 
+**State, 2026-12-23 06:35Z:** 173.4 is landed (#879). 173.1, 173.2, 173.3 and 173.5 are PARKED by the operator (12-22 22:21 PT), committed on their own branches on the
+Mac, not pushed; 173.1's last commit says no fit or judge has run and 173.2's says no outcome has been read. To resume, paste this into each parked terminal:
+
+```
+RESUME W173 (window, SW-12). You were parked, not cancelled.
+1. git fetch, merge origin/main into your branch, then read your own resume note, SPEC.md, its amendments and its "## Expert sheet". Do not redo finished steps and do not re-pull what is on disk.
+2. If the expert sheet is missing, write it now (METHODS_LIBRARY.md, "How a block uses it"), before any judge or final score.
+3. Finish the block from where the note stops, same bar and same call caps. One look at the judge games.
+4. prepush_check CLEAN, one push, open the PR, handoff with a LIBRARY: line, end.
+```
+
 **What 173 is for: teach the tree.** The routing map that places every arm order (`leaf_map.json`) was fit on 375 games from three weeks in the fall. Most of its
 365 branches saw 3 to 60 games, one of 113 armed branches survived its own held-out check, and 252 say no bet. Kalshi's free history has 1,600+ NBA, 1,800+ NHL
 and 2,400+ MLB games with hourly bid and ask. This wave refits the tree where the games are, sport by sport, and builds the two layers under it that money needs:
