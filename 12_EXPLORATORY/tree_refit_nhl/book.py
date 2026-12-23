@@ -1,5 +1,6 @@
 """W173.2: one snapshot of resting size on the NO side of low-priced NHL total and goal markets open now. Read only, <= 45 calls."""
 import json
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -7,6 +8,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
+
 B = "https://api.elections.kalshi.com/trade-api/v2"
 CAP = 45
 calls = 0
@@ -43,5 +47,5 @@ for i in range(min(len(cand), CAP - calls)):
                            "touch_contracts": sum(q for p, q in yes if p >= top - 1e-9),
                            "within2c_no_dollars": sum(q * (1 - p) for p, q in yes if p >= top - 0.02 - 1e-9)})
 out["calls"] = calls
-(HERE / "book.json").write_text(json.dumps(out, indent=1))
+safe_out(HERE / "book.json").write_text(json.dumps(out, indent=1))
 print({k: v for k, v in out.items() if k != "markets"}, len(out["markets"]))
