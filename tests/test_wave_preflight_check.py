@@ -29,14 +29,14 @@ def test_new_files_are_allowed(tmp_path, capsys):
 
 
 # --- wave structure (rules cleanup 2026-12-21: checkable rules live in the checker, not in prose) ---
-GOOD_HEADER = "**Dependencies:** none.\n**Already ours:** used: the rows file. Not used: the box, no need.\n**Rules:** Hard Rule 17; `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`.\n"
+GOOD_HEADER = "**Dependencies:** none.\n**Already ours:** used: the rows file. Not used: the box, no need.\n**Audit:** two findings, both fixed before sending.\n**Rules:** Hard Rule 17; `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`.\n"
 
 
 INPUTS = "Inputs:\n- the rows file in the repo. Repo read, no pull.\n"
 
 
 def _blk(n, purpose="DEPTH - rows on the box", end=True, inputs=INPUTS):
-    return f"### W9.{n} - block\nPURPOSE: {purpose}\nEXPERT: a specialist in rows, who would reject a stale one.\nMETHODS: M1\n{inputs}\nwork\n" + ("END OF BLOCK\n" if end else "")
+    return f"### W9.{n} - block\nPURPOSE: {purpose}\nEXPERT: a specialist in rows, who would reject a stale one.\nIF IT WORKS: the leaf places orders. If it fails: the leaf is turned off.\nMETHODS: M1\n{inputs}\nwork\n" + ("END OF BLOCK\n" if end else "")
 
 
 def test_well_formed_wave_passes(tmp_path, capsys):
@@ -144,3 +144,10 @@ def test_block_without_an_expert_line_fails(tmp_path, capsys):
 def test_wave_must_say_what_it_already_owns(tmp_path, capsys):
     body = GOOD_HEADER.replace("**Already ours:** used: the rows file. Not used: the box, no need.\n", "") + _blk(1)
     assert _run(tmp_path, body) == 1 and "Already ours" in capsys.readouterr().out
+
+
+def test_a_wave_needs_an_audit_line_and_each_block_a_consequence(tmp_path, capsys):
+    body = GOOD_HEADER.replace("**Audit:** two findings, both fixed before sending.\n", "") + _blk(1).replace("IF IT WORKS:", "Maybe:")
+    assert _run(tmp_path, body) == 1
+    out = capsys.readouterr().out
+    assert "**Audit:**" in out and "IF IT WORKS:" in out

@@ -1,6 +1,6 @@
 # Prediction Market Trading Bot — read this first
 
-**Last reviewed:** 2026-12-21 (SW-11 rules cleanup: Hard Rule 15, Rules row) · 2026-12-07 (SW-10 handoff to SW-11; lean rewrite 2026-11-11, operator 2026-11-10 22:28 PT). **Binding strategy:** `02_ARCHITECTURE_DESIGN/DOCTRINE.md` —
+**Last reviewed:** 2026-12-23 (SW-12: Hard Rule 15, auditor back on) · 2026-12-21 (SW-11 rules cleanup: Hard Rule 15, Rules row) · 2026-12-07 (SW-10 handoff to SW-11; lean rewrite 2026-11-11, operator 2026-11-10 22:28 PT). **Binding strategy:** `02_ARCHITECTURE_DESIGN/DOCTRINE.md` —
 where anything disagrees with it, this file included, DOCTRINE.md wins.
 
 **What this file is.** Claude Code loads it into every session before anything else. So it holds four things only: what is true **right
@@ -41,8 +41,8 @@ Generated 2026-12-23 by `scripts/claude_md_now.py --write` from the code at that
   R2: **150 built components off or not writing** (35 are Muse files with no reader; switch order `04_EXECUTION/SWITCH_ORDER_W171_3.md`).
   Frozen: H-POOLED-1, H-EXEC-4, router-v2 / LEAF-MAP-FWD, the three H-DESK confirms. Rules: `04_EXECUTION/WINDOW_RULES.md` (ten).
   **Wave 173:** the serving `leaf_map.json` cannot be told from luck (a fair market arms 124 leaves, the map arms 113; W173.7) and lost 1.8c a bet on the 2025
-  NFL season (W173.6); NBA and MLB refits arm nothing; the MLB engine adds nothing to the price; about 462 bets a night act like 81. The map stays on in demo
-  because H-EXEC-4 and LEAF-MAP-FWD are frozen. H-POOLED-1 counts NHL since Amendment 1; Look 1 (12-23): -4.35c [-8.66, -0.14] on 118 games, not passed, continues. **Wave 174 is out** (12-23): one tree
+  NFL season (W173.6); NBA and MLB refits arm nothing; the MLB engine adds nothing to the price; about 462 bets a night act like 81. The map still places NBA and NHL demo
+  orders although LEAF-MAP-FWD was read 12-05 (one leaf passed, NFL); `PM_MAP_ORDERS_OFF` is built, OFF, awaiting the operator (H-EXEC-4 reads those fills). H-POOLED-1 counts NHL since Amendment 1; Look 1 (12-23): -4.35c [-8.66, -0.14] on 118 games, not passed, continues. **Wave 174 is out** (12-23): one tree
   on four sports plus an evidence gate, scorer props, exclusive boards, a resting seller in live NHL, the build order by dollars, hygiene. SW-12's
   goals and phases to Wave 190 are in the queue. Engine work aimed only at beating the mid is paused for Waves 171-180 (DOCTRINE §7).
 - **Muse:** credit-limited; Earl's Monday message sets each week (Dec 23-28: 31 of 32 runs, `04_EXECUTION/MUSE_PLAN.json`; NBA lineup v2
@@ -246,8 +246,9 @@ re-verified against that day's logs — skipping it once lost a betting day irre
     the red first; every block reports `surface_delta:`.
 15. **The strategic window is accountable** (ADR-0074): it obeys the ten rules in `04_EXECUTION/WINDOW_RULES.md` (every rule a script can
     check lives in that script, listed there), logs its mistakes in `WINDOW_ERROR_LOG.md` the moment it learns them and fixes them in its own
-    window, and drafts the next wave only when the operator asks, after the current one finishes. No separate auditor agent (operator 12-16:
-    "Just do your work brother. I'm sick of having to give you training wheels with each wave. I'd prefer to let you fly"; DOCTRINE §7).
+    window, and drafts the next wave only when the operator asks, after the current one finishes. One
+    read-only audit agent reads every wave draft before it is sent (operator 12-23: "turn it back on"; `04_EXECUTION/AUDITOR_BRIEF.md`), and
+    every block says what the bot does differently if it works and if it fails (DOCTRINE §7).
 16. **Doctrine is one dated file, and stale is red** (operator 11-10 21:45 PT: "This CANNOT keep fucking happening"). DOCTRINE.md wins;
     every file in its Doctrine stack carries "Last reviewed" (RED after 14 days, `scripts/doctrine_freshness.py`); this file's Right-now
     block is checked against the code every session (`scripts/claude_md_now.py`). When the operator states doctrine, it goes into
