@@ -1,5 +1,9 @@
 """W175.3: the memory fixes keep each job's output identical."""
 import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # the w175_3 fixture modules beside this file
 
 from prediction_market_bot.c4_risk_engine import exposure_gate as xg
 
@@ -39,3 +43,60 @@ def test_weekly_by_market_type_writes_the_same_files_as_one_load(tmp_path, monke
     for n in names:
         assert (tmp_path / "split" / n).read_bytes() == (tmp_path / "whole" / n).read_bytes(), n
     assert rep["rows_loaded"] > 0 and len(rep["series"]) >= 8 and rep["earned"]
+
+
+def _forward(monkeypatch, root, out, extra=()):
+    import importlib.util
+    import shutil
+    from datetime import datetime
+
+    import w175_3_forward_fixture as F
+    from prediction_market_bot.c5_execution import kalshi_client, shadow_flat_stake
+
+    spec = importlib.util.spec_from_file_location(
+        "fwd175", Path(__file__).resolve().parents[1] / "scripts" / "demo_fill_forward_report.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+
+    class Frozen(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return F.NOW
+    monkeypatch.setattr(m, "datetime", Frozen)
+    monkeypatch.setattr(m, "MARKOUT_DIR", root / "mk")
+    monkeypatch.setattr(kalshi_client.KalshiMarketClient, "from_env", classmethod(lambda c: F.StubClient()))
+    monkeypatch.setattr(shadow_flat_stake, "demo_host_ok", lambda *a: True)
+    shutil.copytree(root / "out", out)
+    args = ["--log", str(root / "policy.jsonl"), "--out", str(out / "r.json"), "--env-file", str(root / "env"), "--no-act", *extra]
+    return m, args
+
+
+def test_forward_report_packed_cache_and_streamed_sides_write_the_same_files(tmp_path, monkeypatch):
+    import w175_3_forward_fixture as F
+
+    monkeypatch.setenv("BOT_ENV", "paper")
+    F.build(tmp_path, orders=300, skips=900, arm_orders=150, arm_skips=300)
+    for extra in ((), ("--rescore-cache",)):
+        tag = "r" if extra else "n"
+        m, args = _forward(monkeypatch, tmp_path, tmp_path / f"new{tag}", extra)
+        m.main(args)
+        m, args = _forward(monkeypatch, tmp_path, tmp_path / f"old{tag}", extra)
+        # the old reading: plain dict entries, every policy row kept, sides taken from the held rows
+        monkeypatch.setattr(m, "_load_cache", lambda p: json.loads(p.read_text()))
+
+        def keep_all(sides, floor, m=m):
+            compact = m.make_compact_policy_event()
+
+            def keep(r):
+                sides.update(m.intended_sides((r,)))
+                return compact(r)
+            return keep
+        monkeypatch.setattr(m, "policy_keep", keep_all)
+        monkeypatch.setattr(m, "_cache_chunks", lambda c: json.JSONEncoder().iterencode(c))
+        m.main(args)
+        names = sorted(p.name for p in (tmp_path / f"new{tag}").iterdir())
+        assert names == sorted(p.name for p in (tmp_path / f"old{tag}").iterdir()) and len(names) == 2
+        for n in names:
+            assert (tmp_path / f"new{tag}" / n).read_bytes() == (tmp_path / f"old{tag}" / n).read_bytes(), (tag, n)
+    cells = json.loads((tmp_path / "newn" / "r.json").read_text())["cells"]
+    assert sum(c["fills"] for c in cells) > 0
