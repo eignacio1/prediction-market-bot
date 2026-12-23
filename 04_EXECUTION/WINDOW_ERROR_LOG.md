@@ -801,3 +801,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
   this one without saying so.
 - **Fixed:** the ledger row is gone; prepush always runs both readers of the hypothesis list, and says when it cuts tests.
 - **Rule:** none new (WINDOW_RULES 6).
+
+## W144 - 2026-12-23 19:16Z (SW-12) - asked the operator to approve an install without checking that it could go in
+- **What:** I asked for a ruling on memory hours and got it; the installer then refused, because the health check was RED over an old `.env` copy left on the box on 12-09. One health read before asking would have shown it. It cost him a second approval.
+- **Fixed:** copy compared and removed, health GREEN, both lines installed and read back.
+- **Rule:** none new. Before asking for an install by name, run `health_rerun` and name every gate that would refuse it.
