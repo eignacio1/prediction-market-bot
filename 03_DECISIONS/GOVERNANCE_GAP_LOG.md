@@ -1866,7 +1866,7 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix:** pause the schedule until the 2027 season (or make the guard exit 0 with a log line when MLB is out of season), and register the pause in RUNTIME_REGISTRY. Touches a workflow, so a PR; not a gap-burner fix.
 
 ### GG-2054 — The Mac's root checkout sat on branch w120-2-candidate-arms, 1,105 commits behind main: two "vanished" blocks (W139.2, W142.5) committed there and never reached main (SW-10, 12-05)
-**Status:** OPEN · **Severity:** HIGH
+**Status:** RESOLVED (2026-12-22, SW-12: folder moved from w120-2-candidate-arms, 1,930 behind, to main at 13ca67e, 0 behind; index equals target; old HEAD on branch backup/local-w120-2-20261222, 23 files in _local_backup_20261222; the guard has been on main since e7d1457; the refresh is now step 6d of /strategic-handoff) · **Severity:** HIGH
 
 **2026-12-22 (W169.6), still OPEN:** the guard is on main (e7d1457; .claude/commands/session-start.md and scripts/new_session_worktree.sh call --session-start; tests/test_w146_4_plumbing.py passes) but does not protect the root checkout, which is still on w120-2-candidate-arms, 1,873 commits behind, running an old session_guard.sh with no such check. Blocked by: the operator's OK to move that checkout.
 **Opened:** 2026-12-05 · SW-10, from W145.1's note ("your checkout was 1,089 commits behind main")

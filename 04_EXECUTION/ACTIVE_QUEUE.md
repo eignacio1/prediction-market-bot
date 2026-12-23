@@ -51,7 +51,7 @@ END OF GAP BURNER
 |---|---|---|
 | Wave 170 | #863 merged 21:20Z (before 12-23T00:00Z); #856-#862 closed or merged | GitHub REST 12-22 |
 | Highest GG / ADR / EXP | GG-2166 · ADR-0079 · EXP-047 (never pre-assigned here) | SW-11 handoff 12-22 |
-| Gap log | **87 OPEN** | live grep 12-22 |
+| Gap log | **86 OPEN** | live grep 12-22 23Z |
 | Registry | **171 cells: 76 shadow · 1 active · 2 blocked · 1 dark · 91 not built** | registry code 12-22 |
 | Box code | HEAD = origin/main | `deploy_truth_read` 20261222T051520Z |
 | Capital | **$0 real.** Kelly 0 on every live band; flat demo stakes only | code 12-22 |
