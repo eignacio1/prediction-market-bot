@@ -319,9 +319,12 @@ class NhlBoxSource:
             raise ProducerSkip(str(e).split(":")[0], str(e)) from e
         date = suffix_date(game.event)
         home, away = self._code(game.home), self._code(game.away)
+        from prediction_market_bot.nhl_engine.player_layer_v1 import box_player_layer      # W174.5: None unless PM_NHL_PLAYER_DRAWS=1
+        layer = box_player_layer(rows.root, rows.seasons, season=int(m["season"]), team_ids={"home": int(m["home_team_id"]), "away": int(m["away_team_id"])},
+                                 row=row, as_of=as_of)
         return {"fit": frozen.fit, "row": row, "features_as_of": feat_as_of, "snapshot_rows": self._muse_rows(date),
                 "snapshot_key": f"{home}-{away}-{date}", "gsax_by_goalie": rows.goalie_gsax(as_of), "period_shares": frozen.period_shares,
-                "period_shares_source": f"frozen_fit:{frozen.fit_id}", "fit_id": frozen.fit_id, "player_layer": None}
+                "period_shares_source": f"frozen_fit:{frozen.fit_id}", "fit_id": frozen.fit_id, "player_layer": layer}
 
 
 def build_source(sport: str, *, raw: str = "", props_raw: str = "", archive_dir: str = "", tips: Optional[dict] = None, next_slate: bool = False):
