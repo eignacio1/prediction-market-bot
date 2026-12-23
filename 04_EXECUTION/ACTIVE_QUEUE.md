@@ -201,6 +201,8 @@ Inputs:
 - `12_EXPLORATORY/market_calibration/seal.py` (sealed(series, start): excludes H-POOLED-1's spread games) and `builder.py` beside it. Repo read.
 - `src/prediction_market_bot/quant/money.py` `fee(series, price, contracts, side)`. Repo read.
 
+Known limits: (added after sending, covered by the fee addendum) `kalshi_fees.json` is out of date and GG-2167 is open; use the addendum's fees.
+
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M3 / M4 / M7; `12_EXPLORATORY/market_calibration/RESULT_W170_1.md` (it priced mids, not who traded; do not
 repeat it); the pull rule and API facts in the wave header.
 
@@ -238,6 +240,8 @@ Inputs:
 - `src/prediction_market_bot/quant/money.py` `fee(series, price, contracts, side="maker")`. Repo read.
 - `12_EXPLORATORY/market_calibration/seal.py`. Repo read.
 
+Known limits: (added after sending, covered by the fee addendum) `kalshi_fees.json` is out of date and GG-2167 is open; use the addendum's fees.
+
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M3 / M5; `12_EXPLORATORY/edge_location/h4_execution/RESULT.md` (H-EDGE-4 tested quoting on snapshots 19-30
 minutes apart and says trades between them and queue position were not tested: that is this block); the pull rule and API facts in the wave header.
 
@@ -274,6 +278,8 @@ METHODS: M7 (overreaction), M1 (calibration after a move), M4 (one pooled primar
 Inputs:
 - Kalshi one-minute candles for game-winner markets, endpoints in the wave header. One market per game, one call. Cap 2,800 calls at 1.2 s, about 60 minutes.
 - `src/prediction_market_bot/quant/money.py` `fee`. Repo read.
+
+Known limits: (added after sending, covered by the fee addendum) `kalshi_fees.json` is out of date and GG-2167 is open; use the addendum's fees.
 
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M1 / M4 / M7; `12_EXPLORATORY/momentum_j/results_W90.md`; the EXP-NHLINPLAY-003 row in HYPOTHESIS_DOCTRINE (a
 forward test with no rows yet; do not touch it); the pull rule and API facts in the wave header.
@@ -352,6 +358,9 @@ Inputs:
 - `12_EXPLORATORY/market_calibration/rows.parquet`: NBA mids and spreads by horizon, 2026-10 to 12-22. DROP the outcome column `y` on load; routes are
   counted here, nothing is scored, so no sealed result is read. No pull in this block.
 
+Known limits: (added after sending, for the record) a kept filter split can re-arm a NO_BET leaf (GG-2079), so a filter counted here as "changes a route" may do it
+that way; the NHL precomputed-filter stamp (GG-2078) does not touch NBA.
+
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M5; `12_EXPLORATORY/engine_split/RESULT_W169_4.md` and `replay_w169_4.py` beside it (how rows become
 Situations); `12_EXPLORATORY/nba_depth_pool/RESULT_W171_5.md`; DOCTRINE section 1.
 
@@ -402,6 +411,8 @@ Inputs:
   `quadratic_with_combo_maker_fees` on KXMVECROSSCATEGORY and KXMVESPORTSMULTIGAMEEXTENDED; plain `quadratic` on KXMVENBASINGLEGAME.
 - `src/prediction_market_bot/quant/money.py`, `src/prediction_market_bot/quant/kalshi_fees.json`, `tests/test_w92_2_fees.py`. Repo read.
 - Gap log entries GG-2167, GG-755, GG-402, GG-675, GG-2024, GG-2065. Repo read.
+
+Known limits: `kalshi_fees.json` is out of date; replacing it is this block.
 
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M3 / M9; those six gaps in full; the frozen-test list in HYPOTHESIS_DOCTRINE.
 
