@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "before env_bak_check"
