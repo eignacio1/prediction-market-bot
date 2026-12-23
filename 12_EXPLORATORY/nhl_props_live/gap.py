@@ -21,6 +21,8 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from prediction_market_bot.board_draws import box_sources as BS, legs as L, price as PR, producers as P  # noqa: E402
@@ -158,7 +160,7 @@ def main(store: str) -> None:
                               after=round(float(np.mean([x["after"] for x in res])), 4))
         out["fams"][fam] = f
     (HERE / "out").mkdir(exist_ok=True)
-    (HERE / "out" / "gap.json").write_text(json.dumps(out, indent=1))
+    safe_out(HERE / "out" / "gap.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 

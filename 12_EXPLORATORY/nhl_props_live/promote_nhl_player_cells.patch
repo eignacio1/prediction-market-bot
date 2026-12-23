@@ -1,0 +1,20 @@
+--- a/src/prediction_market_bot/c5_execution/market_type_registry.py	2026-12-23 12:58:03
++++ b/src/prediction_market_bot/c5_execution/market_type_registry.py	2026-12-23 12:58:03
+@@ -1467,3 +1467,8 @@
+ 
+ SERIES_PLAYER_POINTS: str = series_ticker_for(MarketType.NBA_PLAYER_POINTS)
+ SERIES_MLB_PLAYER_HITS: str = series_ticker_for(MarketType.MLB_PLAYER_PROP_HITS)
++
++# W175.2 promotion (the window applies it with PM_NHL_PLAYER_DRAWS): NHL player points / goals / assists log as SHADOW. Kelly stays 0.
++for _mt in (MarketType.NHL_PLAYER_POINTS, MarketType.NHL_PLAYER_GOALS, MarketType.NHL_PLAYER_ASSISTS):
++    for _bd in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY, ExecutionBand.T3_PRE_TIP):
++        promote_cell_status(_mt, _bd, CellStatus.SHADOW, superseding_reference="W175.2")
+--- a/tests/test_w161_5_family_rules.py	2026-12-23 12:58:03
++++ b/tests/test_w161_5_family_rules.py	2026-12-23 12:58:03
+@@ -154,4 +154,5 @@
+         assert R.market_type_for_series_ticker(R.series_ticker_for(mt)) is mt
+         assert R.sport_for(mt) == L.SPORT_PREFIX[R.series_ticker_for(mt)[:5]]
+         for b in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY, ExecutionBand.T3_PRE_TIP):
+-            assert R.get_cell(mt, b).status is R.CellStatus.NOT_IMPLEMENTED
++            want = R.CellStatus.SHADOW if mt in NHL_PLAYERS else R.CellStatus.NOT_IMPLEMENTED   # W175.2 promotion
++            assert R.get_cell(mt, b).status is want

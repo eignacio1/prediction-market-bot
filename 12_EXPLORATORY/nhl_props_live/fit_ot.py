@@ -15,6 +15,8 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from prediction_market_bot.nhl_engine import player_layer_v1 as PL  # noqa: E402
@@ -101,7 +103,7 @@ def main(store: str) -> None:
     nt = np.array([len(o["assisters"]) for o in test])
     out["ot_assist_split_test"] = [round(float((nt == k).mean()), 4) for k in (0, 1, 2)]
     (HERE / "out").mkdir(exist_ok=True)
-    (HERE / "out" / "fit_ot.json").write_text(json.dumps(out, indent=1))
+    safe_out(HERE / "out" / "fit_ot.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out))
 
 

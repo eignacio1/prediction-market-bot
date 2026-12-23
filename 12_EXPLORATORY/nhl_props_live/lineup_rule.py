@@ -12,6 +12,8 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 SEASONS = (2022, 2023, 2024, 2025)
 FIT, TEST = (2023, 2024), (2025,)
 RULES = [(mg, rec, same) for mg in (1, 3) for rec in (1, 2, 3, 5, 10) for same in (False, True)]
@@ -55,7 +57,7 @@ def main(store: str) -> None:
     current = next(x for x in rows if (x["min_games"], x["recent"], x["same_team"]) == (3, 10, False))
     out = dict(chosen=best, current=current, rules=rows)
     (HERE / "out").mkdir(exist_ok=True)
-    (HERE / "out" / "lineup_rule.json").write_text(json.dumps(out, indent=1))
+    safe_out(HERE / "out" / "lineup_rule.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(dict(chosen=best, current=current), indent=1))
     for x in sorted(rows, key=lambda x: -x["fit"]["f1"])[:6]:
         print(x["min_games"], x["recent"], x["same_team"], x["fit"]["f1"], x["test"]["f1"])

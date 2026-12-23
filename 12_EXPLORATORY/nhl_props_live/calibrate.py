@@ -16,6 +16,8 @@ import pandas as pd
 from gap import PL, REAL_TEAM_INPUTS, w174_inputs
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 SEASON, EVERY, K = 2025, 4, 2000
 PP_SHARE = 0.2                  # both variants use the same power-play share; only the lineup and overtime differ
 
@@ -66,7 +68,7 @@ def main(store: str) -> None:
         a = np.array(rows)
         out["table"][f"{v}_{grp}"] = dict(n=len(a), exp_goals=round(a[:, 1].mean(), 4), goals=round(a[:, 2].mean(), 4),
                                           exp_points=round(a[:, 3].mean(), 4), points=round(a[:, 4].mean(), 4))
-    (HERE / "out" / "calibrate.json").write_text(json.dumps(out, indent=1))
+    safe_out(HERE / "out" / "calibrate.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 

@@ -148,7 +148,7 @@ PRICEABLE_NOW = {
     "nba": ("KXNBAWINMARGIN", "KXNBAPRA"),      # team draws; points + rebounds + assists on one draw index
     "nfl": ("KXNFLWINMARGIN", "KXNFLPASSTDS", "KXNFLPASSATT", "KXNFLPASSCOMP", "KXNFLPASSINT", "KXNFLRECYDS", "KXNFLREC", "KXNFLRSHYDS",
             "KXNFLRSHATT", "KXNFLRRYDS", "KXNFLTD"),   # board_v3 team draws + v3_players.player_arrays
-    "nhl": ("KXNHLTEAMTOTAL",),                  # team goals
+    "nhl": ("KXNHLTEAMTOTAL", "KXNHLPTS", "KXNHLGOAL", "KXNHLAST"),   # team goals; players need PM_NHL_PLAYER_DRAWS (W175.2)
 }
 _MISSING = (
     (r"^KXNFL(?:FIRSTTD|TEAMFIRSTTD|FIRSTTDTEAM|1HTD|1HFT|DSTTD|LONGESTTD)$", "first / longest scorer is not drawn (board_v3 draws totals, margins and per-player counts, not the order of scores)"),
@@ -162,7 +162,7 @@ _MISSING = (
     (r"^KXNBA(?:OT|1H|2H|1Q|2Q|3Q|4Q|2HSPREAD|2HTOTAL|1HSPREAD|1HTOTAL|1HTEAMTOTAL|[1-4]Q(?:SPREAD|TOTAL))$", "period score draws: nba_engine.board_draws_nba emits periods=None (no half / quarter model)"),
     (r"^KXNFL(?:1H|2H|[1-4]Q)(?:SPREAD|TOTAL|TEAMTOTAL)?$", "period score draws: nfl_engine.draws_adapter emits periods=None (no half / quarter model)"),
     (r"^KXNHL[1-3]P(?:SPREAD|TOTAL)?$", "period draws: nhl board_draws_v1 keys periods 1, 2, 3, 'OT' (legs / price read '1P'..'3P') and its shares are uniform_unmeasured unless supplied"),
-    (r"^KXNHL(?:GOAL|AST|PTS|SAVE)$", "player draws: nhl_engine.board_draws_v1 emits players={} (the player layer is not on the draw index)"),
+    (r"^KXNHLSAVE$", "saves rule: the player layer draws saves independently of the drawn goals, and no saves family is registered"),
     (r"^KX(?:NBA|NFL|NHL|MLB)OT$|^KXNHLOT$|^KXNFLOT$|^KXNFLTIE$|^KXNHLF10G$", "special market (overtime / tie / first-ten-minutes): not drawn"),
     (r"^KX(?:NBA|NFL|NHL|MLB)(?:GAME|SPREAD|TOTAL|TEAMTOTAL)$|^KXNBA(?:PTS|REB|AST|3PT)$", "registered before W161.5 (priced by its serving model; the draws price it too)"),
     (r"^KXNFLPASSYDS$", "already registered (NFL_PLAYER_PASS_YDS, EXP-037 serving price); its challenge is a follow-up, not a new family"),
