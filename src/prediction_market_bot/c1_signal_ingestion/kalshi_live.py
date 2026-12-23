@@ -285,6 +285,28 @@ def on_floor(payload: dict) -> Optional[tuple[list[str], list[str]]]:
     return None
 
 
+SCRIMMAGE = ("rush", "pass", "sack")
+
+
+def flow_input(plays: list[Play], period: int, secs_left_period: float, home_id: str, away_id: str,
+               window_s: float = 300.0) -> dict[str, Any]:
+    """NFL flow input, in words: points and scrimmage plays (rush, pass, sack) by each side in the last `window_s` seconds of
+    game clock, read from the play list. A logged input only: no price uses it."""
+    def elapsed(n: int, clock: float) -> float:
+        return (n - 1) * 900.0 + (900.0 - clock)
+
+    now_s = elapsed(period, secs_left_period)
+    past = [p for p in plays if elapsed(p.period, p.clock_s) <= now_s]
+    before = [p for p in past if elapsed(p.period, p.clock_s) < now_s - window_s]
+    inside = past[len(before):]
+    base_h, base_a = max([p.home_score for p in before] + [0]), max([p.away_score for p in before] + [0])
+    snaps = [p.possession_team_id for p in inside if p.play_type in SCRIMMAGE]
+    return {"flow_window_s": window_s,
+            "flow_pts_home": max([p.home_score for p in past] + [0]) - base_h,
+            "flow_pts_away": max([p.away_score for p in past] + [0]) - base_a,
+            "flow_plays_home": snaps.count(home_id), "flow_plays_away": snaps.count(away_id)}
+
+
 # ------------------------------------------------------------------ quotes and the pre-game line
 def quote(m: dict) -> Optional[tuple[float, float]]:
     """(yes_bid, yes_ask) of a two-sided book, else None."""
