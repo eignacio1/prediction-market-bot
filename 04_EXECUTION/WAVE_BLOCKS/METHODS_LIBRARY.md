@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 173.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 174.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -61,6 +61,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - pooling rungs of one player or game as independent (cluster by game);
   - Brier differences that look small but don't net after costs;
   - calibrating to a closing price that the bet could never get.
+- **Learned here:** when a game holds many offsetting strikes, the floor sqrt(q(1-q)/games) halves the power: report the clustered error beside it (W174.1).
 - **Learned here:** a normal curve fits prop counts badly at the ends (NFL receptions), and interpolating across wide strike gaps
   invents value (NBA assists) (W171.4). A leaf where every favourite happened to win needs a floor on its standard error (W173.1).
   An engine run on as-played lineups looks clever before lineups post: read it at 2 h, not 6 h (W173.3).
@@ -158,6 +159,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - multiplying leg probabilities (independence) for same-game legs;
   - judging calibration on a few hundred skewed outcomes without intervals;
   - mistaking a market maker's margin for a mispricing that can be taken.
+- **Learned here:** first-scorer boards are not exclusive in settlement: sum the settlement values, not the yes results (W174.3).
 - **Learned here:** a check for inconsistent prices fires falsely when the quotes come from different moments; use one snapshot (W170.2).
 
 ## M7 Market efficiency and behaviour
@@ -172,6 +174,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - **CLV mistaken for profit:** the verdict is net after costs, per arm;
   - **regime drift:** early-season vs late-season;
   - **narrative patterns with no mechanism:** log them, never promote them.
+- **Learned here:** a gap at the mid can vanish at the ask, and early-season books can be one-sided: check both before counting games (W174.2). A zero from Kalshi's older MLB events means unmeasured (W174.5).
 - **Learned here:** to ask who pays, score both sides of every print: gross must sum to zero, then fees decide (W172.1). Price a reaction
   test at a quote taken AFTER the jump (W172.3). Always reread the result without its best three games (W172.1).
   A gain makers had on small in-game prints does not carry to a taker before the game (W173.2).
@@ -184,6 +187,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - drawdown-constrained sizing;
   - empirical bootstrap of the realized P&L path.
 - **Failure modes:** sizing on point estimates; ignoring correlation across same-slate bets; any positive Kelly before G6.
+- **Learned here:** a half with no disaster game gives a tight, happy interval: show the other half and the uncapped loss beside it (W174.4).
 - **Learned here:** report the average of the worst 1% beside the 1-in-100 night, and compare any sizing cut with simply betting less by the same
   amount (W173.5).
 
@@ -234,6 +238,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - a checklist signed from documents, not from the running system;
   - limits inherited from an older system;
   - two documents that disagree and nobody ranks them.
+- **Learned here:** a "Last reviewed" date claims a check was done; do not refresh it without one (W174.6).
 
 ## M12 Reliability and operations (folder 10, with M9)
 - **Discipline:** site reliability engineering. **Evidence standard:** the output row exists and is fresh, not "service active".
