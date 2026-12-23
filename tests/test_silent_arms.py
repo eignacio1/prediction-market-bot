@@ -254,3 +254,19 @@ def test_mlb_arms_idle_in_winter_with_a_written_reason():
 def test_mlb_regular_season_game_with_no_rows_still_alarms():
     for key, ago in (("mlb_shadow", 5), ("t1_mlb", 20), ("t4_mlb", 2)):
         assert evaluate_arm(_arm(key, starts=[H(ago)], last=H(ago + 20)), NOW)["status"] == "silent"
+
+
+def test_w172_7_inplay_capture_and_pass_rows_do_not_read_as_priced(tmp_path):
+    # GG-2059: with the recorder on and no price (flip stage 1) the NFL in-play probe read healthy on capture rows alone
+    from prediction_market_bot.pregame_shadow import silent_arms as sa
+    d = tmp_path / "data" / "shadow" / "nfl_inplay"
+    d.mkdir(parents=True)
+    for name in sa.NFL_INPLAY_NOT_PRICES:
+        (d / name).write_text('{"ts_utc": "2026-12-06T18:00:00+00:00"}\n')
+
+    def last():
+        return {i.spec.key: i for i in sa.load_inputs(tmp_path)}["nfl_inplay_shadow"].last_row_ts
+
+    assert last() is None
+    (d / "nfl_moneyline_T5.jsonl").write_text('{"ts_utc": "2026-12-06T18:05:00+00:00"}\n')
+    assert last().minute == 5

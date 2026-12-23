@@ -268,7 +268,25 @@ def build_real_forecaster(now):
     model, sha = load_model()
     cur = now.year - (1 if now.month < 8 else 0)
     sched = ni.load_schedule(cur) + ni.load_schedule(cur - 1)
-    return NhlPregameForecaster(model, sha, NhlFeatureStore(ni.load_games()), sched)
+    return LazyForecaster(lambda: NhlPregameForecaster(model, sha, NhlFeatureStore(ni.load_games()), sched))
+
+
+class LazyForecaster:
+    """W172.7 (GG-1773 / GG-2030): the boxscore store is read on the first forecast, so a run with no game in a band window
+    never reads it. ``evaluate`` only calls forecast() for an in-band quoted market; the rows are the same."""
+    sport = "NHL"
+
+    def __init__(self, build):
+        self._build, self._real = build, None
+
+    def forecast(self, market_ticker, as_of_utc):
+        if self._real is None:
+            self._real = self._build()
+        return self._real.forecast(market_ticker, as_of_utc)
+
+    @property
+    def last_abstain(self):
+        return getattr(self._real, "last_abstain", None)
 
 
 def main(argv=None, on_row=None, extra_for=None) -> int:

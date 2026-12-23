@@ -134,11 +134,17 @@ def event_ts(m: dict) -> float:
     return 0.0
 
 
-def _list_open(client: bs.Client, series: str, **flt) -> list[dict]:
+TOP_KEYS = ("yes_bid", "yes_ask", "no_bid", "no_ask", "last_price", "volume", "volume_24h", "open_interest", "liquidity",
+            "yes_bid_dollars", "yes_ask_dollars")
+KEEP_KEYS = ("ticker", "event_ticker", "close_time", "open_time", "occurrence_datetime", "expected_expiration_time", *TOP_KEYS)
+
+
+def _list_open(client: bs.Client, series: str, keep, **flt) -> list[dict]:
+    """W172.7 (GG-2030): each page is filtered and cut to KEEP_KEYS as it arrives, so the run never holds every listed market."""
     out, cursor = [], None
     while True:
         j, _ = client.get("/markets", series_ticker=series, status="open", limit=1000, cursor=cursor, **flt)
-        out += j.get("markets") or []
+        out += [{k: m[k] for k in KEEP_KEYS if k in m} for m in j.get("markets") or [] if keep(m)]
         cursor = j.get("cursor") or None
         if not cursor or not j.get("markets"):
             break
@@ -152,12 +158,12 @@ def in_window(m: dict, now: float) -> bool:
 def open_markets(client: bs.Client, series: str, now: float) -> list[dict]:
     # the server-side close filter is only a coarse bound (close_time trails the event by ~45 h); the 48 h
     # window on the event time is enforced here
-    out = _list_open(client, series, min_close_ts=int(now), max_close_ts=int(now + WINDOW_S + CLOSE_LAG_S))
-    return [m for m in out if in_window(m, now)]
+    return _list_open(client, series, lambda m: in_window(m, now),
+                      min_close_ts=int(now), max_close_ts=int(now + WINDOW_S + CLOSE_LAG_S))
 
 
 def unfiltered_in_window(client: bs.Client, series: str, now: float) -> list[dict]:
-    return [m for m in _list_open(client, series) if in_window(m, now)]
+    return _list_open(client, series, lambda m: in_window(m, now))
 
 
 def due(m: dict, rec: dict | None, now: float) -> bool:
@@ -210,9 +216,7 @@ def snapshot_books(client, w: Writer, st: dict, now: float, series_list=SERIES) 
         rec = st["tickers"].setdefault(t, {"series": s, "n_snaps": 0})
         rec.update(close_time=m["close_time"], open_time=m.get("open_time"), event_ticker=m.get("event_ticker"),
                    event_time=_iso(event_ts(m)))
-        top = {k: m.get(k) for k in ("yes_bid", "yes_ask", "no_bid", "no_ask", "last_price", "volume", "volume_24h",
-                                     "open_interest", "liquidity", "yes_bid_dollars", "yes_ask_dollars")
-               if m.get(k) is not None}
+        top = {k: m.get(k) for k in TOP_KEYS if m.get(k) is not None}
         row = {"kind": "orderbook", "ticker": t, "series": s, "event_ticker": m.get("event_ticker"),
                "close_time": m["close_time"], "secs_to_close": int(bs.iso_ts(m["close_time"]) - now),
                "event_time": _iso(event_ts(m)), "secs_to_event": int(event_ts(m) - now),

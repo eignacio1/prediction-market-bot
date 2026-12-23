@@ -293,6 +293,7 @@ TASKS: dict[str, str] = {
     "nhl_inplay_uninstall": f"{PY} scripts/nhl_inplay_install.py uninstall",
     "nfl_inplay_install": f"{PY} scripts/nfl_inplay_install.py install",   # W130.1: approved by name only (done 2026-11-26; registry entry now live)
     "nfl_inplay_readback": f"{PY} scripts/nfl_inplay_install.py readback",
+    "nfl_inplay_switch_install": f"{PY} scripts/nfl_inplay_install.py install",   # W159.5: the in-play env flip (cron.nfl_inplay vs the installed block: REPLACES, never duplicates); approved by THIS name only, each stage
     "nfl_inplay_rows_read": f"{PY} scripts/nfl_inplay_rows_read.py",  # W159.5 GG-2037, read-only, streams: T4NFL / T5 rows per cell per game day by source, capture timers, pass recency, API-Sports calls. Counts only, no score
     "nfl_inplay_uninstall": f"{PY} scripts/nfl_inplay_install.py uninstall",
     # W98.3 / GG-1581: T3 runners get a per-runner flock + skip row (install backs up the crontab first); read-only memory probe

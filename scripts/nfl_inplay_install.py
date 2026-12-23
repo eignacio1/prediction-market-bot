@@ -63,6 +63,18 @@ def without_block(current: str) -> tuple[str, bool]:
     return ("\n".join(kept) + "\n") if kept else "", True
 
 
+def block_lines(current: str):
+    """Stripped lines strictly between BEGIN and END, or None when the block is absent (W159.5)."""
+    lines = current.splitlines()
+    i = next((k for k, l in enumerate(lines) if l.strip() == BEGIN), None)
+    if i is None:
+        return None
+    j = next((k for k, l in enumerate(lines) if l.strip() == END and k > i), None)
+    if j is None:
+        raise SystemExit("crontab has the BEGIN marker without END; refusing to edit")
+    return [l.strip() for l in lines[i + 1:j]]
+
+
 def install(live_fn=None, read=aci._crontab_read, write=aci._crontab_write, backup=aci._backup,
             conf_text=None, reg=None) -> int:
     rr = aci._rr()
@@ -73,8 +85,13 @@ def install(live_fn=None, read=aci._crontab_read, write=aci._crontab_write, back
         print("REFUSED: SURFACE BUDGET could not be read (%s); nothing installed" % ev["error"])
         return 0
     cur = read()
-    add = aci.missing_lines(cur, wanted_lines(conf_text, reg))
-    blocking, exempt = aci.gate(ev, {k for k, _ in add})
+    wanted = wanted_lines(conf_text, reg)
+    have = block_lines(cur)
+    # W159.5: the installed block differs from deploy/cron.nfl_inplay (an env value was added). missing_lines() matches whole lines, so
+    # without this the new line would be appended BESIDE the old one: two runners, and the old (ESPN, blind) one can win the flock.
+    replacing = have is not None and bool(wanted) and sorted(have) != sorted(l for _, l in wanted)
+    add = wanted if replacing else aci.missing_lines(cur, wanted)
+    blocking, exempt = aci.gate(ev, set() if replacing else {k for k, _ in add})
     print("SURFACE BUDGET: %s (box HEAD %s, as of %s)" % (ev.get("budget"), ev.get("head"), ev.get("as_of")))
     for r in exempt:
         print("  exempt (own first-run state): %s" % r)
@@ -91,6 +108,18 @@ def install(live_fn=None, read=aci._crontab_read, write=aci._crontab_write, back
         print("ABORTED: crontab backup missing or unreadable; nothing written")
         return 0
     print("BACKUP: %s" % b)
+    if replacing:
+        old_lines = set(have)
+        write(merged_crontab(without_block(cur)[0], add))
+        after = read().splitlines()
+        kept = [l for l in cur.splitlines() if l.strip() not in old_lines and l.strip() not in (BEGIN, END)]
+        ok = (all(l in after for l in kept) and all(l in after for _, l in add) and not any(h in after for h in old_lines)
+              and sum(1 for l in after if "scripts/run_nfl_inplay_shadow.py" in l) == len(add))
+        for k, l in add:
+            print("  + %s" % l[:120])
+        print("REPLACED: the in-play block now matches deploy/cron.nfl_inplay (%d line); every other crontab line preserved" % len(add)
+              if ok else "ERROR: crontab write did not verify")
+        return 0 if ok else 1
     write(merged_crontab(cur, add))
     after = read().splitlines()
     ok = all(l in after for l in cur.splitlines()) and all(l in after for _, l in add)
