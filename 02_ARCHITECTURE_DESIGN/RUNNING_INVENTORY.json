@@ -3993,7 +3993,7 @@
    "source": "src/prediction_market_bot/decision_trees/logging_switches.py",
    "config_line": "PM_LEAF_MAP_NEXT unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
-   "text": "W146.2 pre-committed: the next leaf map logged beside v1; OFF until the window turns it on"
+   "text": "DEAD (W174.6): nothing reads it (logging_switches.DEAD_KEYS); W146.2 wired no next map to it"
   },
   {
    "id": "switch:PM_MULTIGAME_COMBO",
@@ -4071,7 +4071,7 @@
    "source": "src/prediction_market_bot/decision_trees/logging_switches.py",
    "config_line": "PM_SLATE_COVERAGE unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
-   "text": "W144.2 pre-committed; OFF until the window turns it on (logging_switches.py)"
+   "text": "DEAD (W174.6): nothing reads it (logging_switches.DEAD_KEYS); W144.2 built no live use"
   },
   {
    "id": "switch:PM_SPLIT_NET",
