@@ -1,4 +1,4 @@
-# Muse consumer map (W154.3, 2026-12-09). Last reviewed: 2026-12-09
+# Muse consumer map (W154.3, 2026-12-09). Last reviewed: 2026-12-23 (two rows, W175.5)
 #
 # MAPPING COUNT, NOT A RUNNING COUNT. One row per Muse archive group (the 39 `muse_group` assets in ASSET_REGISTRY.toml). Each row says what the
 # group holds, whether its rows are point-in-time, which seat it fills, the split it would be tested as, and its path: "consumer exists",
@@ -20,9 +20,9 @@ archive_sha = "e2035c421e563f6bd1d3f31b1664aee3d3515cd5"
 mapped = "2026-12-09"
 kind = "mapping count, not a running count"
 groups = 39
-consumer_exists = 5
+consumer_exists = 6
 reader_built_off = 0
-rd = 34
+rd = 33
 
 [[group]]
 id = "muse_nfl_pam_67_position_archetypes"
@@ -155,9 +155,9 @@ point_in_time = "yes (inactives snapshots); n/a (cards)"
 pit_note = "inactives files carry stamps, but Muse stopped them 11-23"
 seat = "N10 (injuries / availability, applied; the box has its own nfl_injury_snapshot cron every 30 min)"
 split = "none"
-status = "R&D"
-reader = "none"
-note = "No consumer planned: redundant with the box's own source for the QB gate (passyds_model.fields reads nfl_injury_snapshot). W159.3 timing: at the planned one run a day only 6 of 27 past games (11-12..11-23) had inactives before kickoff; on a 12-game Sunday 1. Stop recommended for Muse credit."
+status = "consumer exists"
+reader = "nfl_engine/player_layer.inactives_as_of reads inactives-*.jsonl (behind PM_NFL_AVAILABILITY, OFF); decision_trees/props_context reuses it (W175.5, not wired)"
+note = "W175.5: availability leaf known on 54 of 82 NFL team-games (66%); the rest were written after kickoff. The line and injury-report source cards still have no reader."
 
 [[group]]
 id = "muse_nfl_market_flow_forward_lines_splits_polymarket"
@@ -321,8 +321,8 @@ pit_note = "snapshots stamp source_time but the source (parlae.io) is gone: both
 seat = "B7 (lineup / on-off); S3 logged-only"
 split = "confirmed-lineup leaf @ side (nba_depth S3): no data after 12-08"
 status = "R&D"
-reader = "none at run time: nba_depth.lineup_leaf exists but filter_supply passes no snapshot (GG-2070)"
-note = "Blocked on a replacement Muse source (GG-2070), not on bot code."
+reader = "not wired: decision_trees/props_context._nba_mate_out reads lineups-*.jsonl (W175.5), run so far only by 12_EXPLORATORY/props_context/coverage.py (211 of 214 team-games known); nba_depth.lineup_leaf still gets no snapshot (GG-2070)"
+note = "W175.5: availability leaf for props rows, coverage 99%. Counts as a consumer once PM_PROPS_CONTEXT has a caller."
 
 [[group]]
 id = "muse_nba_player_team_advanced_clutch"
