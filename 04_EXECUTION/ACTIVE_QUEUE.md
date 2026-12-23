@@ -196,7 +196,7 @@ the compact table the score needs, under 5 MB.
 **API facts, tested 12-23 from the operator's Mac.** Base `https://api.elections.kalshi.com/trade-api/v2`, no login. Old markets: `/historical/markets?series_ticker=S&limit=1000&cursor=`
 then `/historical/markets/T/candlesticks?start_ts=&end_ts=&period_interval=60`, one call per market, fields `yes_bid.close`, `yes_ask.close`, `volume`. The whole-game and
 batch endpoints return nothing for old games: do not use them. Settled on or after 2026-11-02: `/series/S/markets/T/candlesticks`, fields `yes_bid.close_dollars`,
-`volume_fp`. `volume_fp` in the market list picks rungs before you spend a call on them.
+`volume_fp`. **Never pick rungs by `volume_fp`**: it is lifetime volume and includes in-game trading, so it leaks the result (corrected 12-23; 173.1-173.3 each caught it in their SPEC and use pre-game rules).
 **Start times:** NEVER expected expiration minus 3 hours (wrong by an hour or more on 99 of 465 NBA games, W172.4). Use the sport's own store; MLB start is in the ticker,
 Eastern time. Drop a game with no start and count it.
 
@@ -225,6 +225,7 @@ look. State the smallest effect it can see BEFORE looking. Then its paired diffe
 W173.1 - PROOF - MODEL: Sonnet - ~3 h
 PURPOSE: PROOF — SW-12 goals 1 and 3. The NBA branches of the serving map saw 6 to 86 games each. Refit them on 2025-26 and let lineup, rest and matchup factors compete
 for splits on a sample that could let one win.
+EXPERT: an econometrician of policy trees; would reject a leaf armed on a handful of games, or any factor stamped after the quote.
 METHODS: M5 (policy learning from logged prices), M1 (shrinkage across leaves), M4 (one primary test). Work as the leading expert in policy trees for markets.
 Inputs:
 - Kalshi hourly candles for KXNBASPREAD, KXNBATOTAL, KXNBATEAMTOTAL and KXNBAGAME, 2025-26 season. Cap 3,600 calls at 1 a second, about 70 minutes.
@@ -236,12 +237,15 @@ Inputs:
 Known limits: `leaf_map.json` is the thing under test, not a benchmark of truth. Pooled PAM + rest already closed (H-DEPTH-NBAPOOL-1): do not re-run it as a headline; it enters
 only as candidate splits. `money.py` reads the fee table rebuilt from Kalshi on 12-23. `kalshi_fees_w92.json` is the old, wrong table kept only for frozen tests: never select it.
 
+Power: about 480 judge games, detects 3c a contract; expected 1c at best after fees.
+UNDERPOWERED ON PURPOSE: the saved candles set the sample; the tree against the serving map (paired) is the sharper read, and a null here means "nothing above 3c".
+
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M1 / M4 / M5; the tree method, start-time and pull rules in the wave header; `12_EXPLORATORY/nba_depth_pool/RESULT_W171_5.md`;
 `12_EXPLORATORY/route_ablation/RESULT_W172_5.md`.
 
 1. SPEC first (~20 min). Commit a new SPEC.md in your folder before any outcome is joined: fit games before 2026-03-01, judge games 03-01 to the end of the playoffs, the leaf
    grid, the shrinkage, the candidate splits (at most eight, named), the primary test and its detectable effect.
-2. Data (~75 min, the pull runs while you build). Per game the three highest-volume spread rungs, three totals, two team totals a side, one winner. Sample games evenly by month,
+2. Data (~75 min, the pull runs while you build). Per game three spread rungs chosen from pre-game information, three totals, two team totals a side, one winner. Sample games evenly by month,
    seed 1731. Check 20 games by hand: is the last quote really before the tip?
 3. The state tree (~35 min). Fit, freeze, judge once. Report arms by family and time, and how often it disagrees with the serving map.
 4. Factor splits (~35 min). Within the frozen tree, may a factor flip the arm of a leaf? Lineup out or projected, rest and travel, pace, shot-zone matchup, rotation. Judge the tree
@@ -262,6 +266,7 @@ END OF BLOCK
 W173.2 - PROOF - MODEL: Sonnet - ~3 h
 PURPOSE: PROOF — SW-12 goal 1. Wave 172 found one group losing money on fit and on judge: small bettors in NHL totals, mainly buying overs (makers +4.2c a contract, about $6,600 a night
 across all makers). Refit the NHL tree on 2025-26 and ask first whether WE can be on the other side of that trade by simply taking the under or the no.
+EXPERT: a researcher of longshot and overs bias in low-scoring sports; would reject a gap measured at the mid that nobody can trade.
 METHODS: M5, M1, M4, M7 (who pays). Work as the leading expert in retail bias in low-scoring sports.
 Inputs:
 - Kalshi hourly candles for KXNHLTOTAL, KXNHLSPREAD, KXNHLGAME and KXNHLGOAL, 2025-26 season. Cap 3,600 calls at 1 a second, about 70 minutes.
@@ -271,6 +276,10 @@ Inputs:
 
 Known limits: W172.1's pool is mostly in-game prints under $10, and a posted order cannot choose who takes it. This block asks a different question: is the pre-game price of those overs
 too high for a taker of the other side? `leaf_map.json` is the thing under test. `kalshi_fees_w92.json` is the old, wrong table kept only for frozen tests: never select it.
+
+Power: with the add-in below, about 650 judge games for the OVERS test, detects 2.5c; expected 2.9c (W172.1: 2.9 to 4.2c). Without it: 200 games, 4 to 5c.
+ADD-IN (12-23): if no judge outcome is joined yet, amend the SPEC so the OVERS judge sample is every game from 2026-02-01 on; pull totals 7.5 and 8.5 and one 1+ and one 2+ goal
+market for the missing games, extra cap 1,800 calls at 1 a second, 30 minutes. The tree test keeps its original games.
 
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M1 / M4 / M5 / M7; the tree method, start-time and pull rules in the wave header; the W172.1 result.
 
@@ -296,6 +305,7 @@ END OF BLOCK
 W173.3 - PROOF - MODEL: Sonnet - ~3 h
 PURPOSE: PROOF — SW-12 goal 5. MLB is our biggest pool of games and is idle until March. The engine priced all 2,429 games of 2026 and was never set against Kalshi's prices for them. Do
 that now, so the 2027 questions are chosen from evidence.
+EXPERT: a baseball market modeller; would reject an engine judged on lineups the price had not seen, or corrected on the games that judge it.
 METHODS: M5, M1 (recalibration held out), M4. Work as the leading expert in baseball market modelling.
 Inputs:
 - Kalshi hourly candles for KXMLBTOTAL, KXMLBTEAMTOTAL, KXMLBSPREAD and KXMLBGAME, March to October 2026. Cap 3,600 calls at 1 a second, about 70 minutes.
@@ -305,6 +315,11 @@ Inputs:
 
 Known limits: the engine is off as built (2026 totals about 7 points low, batter props about 3 points high, W160.3). Correct that on fit games only, and report raw and corrected. L01, L02,
 R03 and R04 were found on 2026 data: they are not confirmed here, only described. The fee was half from 2026-08-07 to 12-14; score at today's full fee. `kalshi_fees_w92.json` is the old, wrong table kept only for frozen tests: never select it.
+
+Power: with the add-in below, about 785 judge games for MODEL FADE, detects 3c; expected 1c at best.
+UNDERPOWERED ON PURPOSE: the question "does the price move toward the engine" is far better powered than the money test and is the one that sets 2027.
+ADD-IN (12-23): if no judge outcome is joined yet, amend the SPEC to add 600 judge games (seed 1733), two contracts each (total over 8.5, home winner), for test (a) and the engine
+questions; extra cap 1,200 calls at 1 a second, 20 minutes. The tree test keeps its original games.
 
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M1 / M4 / M5; the tree method, start-time and pull rules in the wave header; the W160.3 result; the MLB 2027 section of
 `12_EXPLORATORY/evidence_budget/RESULT_W172_4.md`.
@@ -331,6 +346,7 @@ END OF BLOCK
 W173.4 - EXECUTION - MODEL: Sonnet - ~3 h
 PURPOSE: EXECUTION — SW-12 goal 4. Wave 172 gave two halves: waiting saves about 4c in NBA between 6 h and start, and posting beats taking by about 2c but gets picked off. Nobody has put
 them together on the trades our router actually picks. The result is an entry schedule the execution layer can follow.
+EXPERT: an execution researcher; would reject any saving that assumes a resting order filled without a print.
 METHODS: M3 (markouts, queue bounds, cost against arrival price), M5 (paired policies on the same intents), M4. Work as the leading expert in trade execution.
 Inputs:
 - Kalshi one-minute candles and trades for this season's NBA, NHL and NFL spreads, totals and team totals. Cap 2,400 calls at 1 a second, about 50 minutes, two calls a market.
@@ -366,6 +382,7 @@ END OF BLOCK
 W173.5 - EXECUTION - MODEL: Sonnet - ~3 h
 PURPOSE: EXECUTION — SW-12 goal 4, the risk half of any real-money page. The bot can hold dozens of bets a night and sizes a moneyline and a spread on the same game as if they were unrelated.
 Measure how much really loses together, then connect it to sizing.
+EXPERT: a portfolio risk manager for event contracts; would reject a tail number built on independent legs of one game.
 METHODS: M8 (dependence and tail loss), M6 (joint outcomes in one game), M9. Work as the leading expert in portfolio risk for event contracts.
 Inputs:
 - `src/prediction_market_bot/decision_trees/row_sizing.py` (DRAWS_PROVIDER = None, nothing sets it), `src/prediction_market_bot/c4_risk_engine/arm_sizing.py`, `risk.py` in the same
