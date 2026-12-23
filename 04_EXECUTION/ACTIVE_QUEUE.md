@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **Wave 174 is out (SW-12, 2026-12-23): six blocks below, 174.1-174.6. Wave 173 is landed (#886). One decision is waiting on Earl (H-POOLED-1, by 12-28). Box memory NOT green.**
+> **Wave 174 is out (SW-12, 2026-12-23): six blocks below, 174.1-174.6. Wave 173 is landed (#886). One decision is waiting on Earl (stop the NBA and NHL map orders). Box memory NOT green.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -183,8 +183,9 @@ time: no block uses demo fills. `volume_fp` leaks the result: never used to pick
 
 **Whole-project view, rows moved:** PROOF (174.1-174.4), BREADTH (174.5, due by Wave 175), EXECUTION (174.4), all scaffolding folders (174.6). **Left on purpose:** DEPTH engines (aiming them at the mid is
 paused to Wave 180, and W173.3 found the MLB engine adds nothing to the price); RUNNING (evening memory is still under the gate); Muse readers (its first new files are checked 12-23 afternoon);
-switching the serving map off (H-EXEC-4 and LEAF-MAP-FWD are frozen and still need its orders and rows).
+switching the serving map off (corrected 12-23: LEAF-MAP-FWD was read 12-05 and needs no orders; H-EXEC-4 reads the fills, see "Needs your decision").
 
+**Audit:** run after sending (12-23, auditor back on): 174.4's detectable effect was three times too small (W141); 174.1 is wired to nothing, 174.2 cannot close the mid lead from a null at the touch.
 **Already ours:** used: the four refits' saved rows (about 3,100 games), `bet_rules.py`, the who-pays accounting, the posted-price fill scorer, `slate_exposure.py`, the event stores, the series survey of
 12-16. Not used, on purpose: the engines, PAM, Muse feeds, the box, demo fills (reasons above).
 
@@ -461,10 +462,10 @@ END OF BLOCK
 
 ## Needs your decision
 
-**OPEN, needed by Monday 12-28 (the first look could open Tuesday 12-29, 2 AM PT): should H-POOLED-1 count hockey?** This frozen test asks whether betting our model against
-the market pays on NFL spreads, NBA spreads and NHL puck lines, pooled. Its scorer reads a folder that NHL rows are never written to, so hockey counts for nothing today (GG-2169). No
-result has been read. **A (recommended):** point the scorer at the hockey rows. The test's stated question, sample size and dates all assumed them. **B:** drop hockey by a dated
-amendment; the test then covers two sports and finishes about two months later. The window changes nothing in a frozen test without a ruling; with no ruling, Look 1 is held.
+> **Ruled 2026-12-23 09:12 PT: "Yes count hockey."** H-POOLED-1 Amendment 1, written before any look (GG-2169). Look 1 READ 2026-12-23 (due since 12-22 10:00Z once hockey counted, Amendment 1): -0.0435 net per contract [-0.0866, -0.0014], 118 games, z -1.70 against 4.23, not crossed, UNDECIDED, the test continues; Look 2 at 235 games (`looks/LOOK_1.json`).
+
+**OPEN 12-23: stop demo orders from the leaf map in NBA and NHL, and park H-EXEC-4?** Recommended: yes to both. The map was judged 12-05: one leaf passed (NFL); NHL pooled -2.65c [-4.46, -0.90], NBA -1.14c
+[-2.54, +0.20]. Its rule sends the rest to no bet. H-EXEC-4 needs 310 fills in its lead window and had 98 at Look 3 (12-17). Switch `PM_MAP_ORDERS_OFF`, built, OFF. Shadow rows and H-POOLED-1 are unaffected.
 
 Ruled 2026-12-22 14:25 PT (operator: "Proceed with recommendations for those tactical matters that require operating decisions"), as recommended:
 

@@ -778,3 +778,14 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** at 16:22Z I read the failure on #881, #883 and #884 (the desk registry test) and built #886 anyway. #886 failed on it. About 15 minutes of the operator's wait. Cause: the reader's pattern allowed no hyphen in a desk id. Prepush said CLEAN because the test reaches `theses.toml` through a module, which W131's fix did not follow.
 - **Fixed:** the pattern; prepush now runs the tests of any module that reads a changed data file; test added.
 - **Rule:** none new (WINDOW_RULES 6). A red check on a part is fixed before the parts are combined.
+
+## W140 - 2026-12-23 18:00Z (SW-12) - told Earl a finished test was the reason to keep a losing map on
+- **What:** I wrote that the serving map stays on "because H-EXEC-4 and LEAF-MAP-FWD are frozen" (CLAUDE.md, the queue, DECISION_LOG). LEAF-MAP-FWD was read on 12-05: of the leaves scored, one passed, and its rule sends the
+  rest to no bet or another arm. It scores shadow rows, never orders. Only H-EXEC-4 reads the orders, and its PREREG does not say a losing leaf must keep trading. NFL was withheld on 11-17; NBA and NHL kept ordering for 18 days.
+- **Fixed:** wording corrected; `PM_MAP_ORDERS_OFF` built (OFF, operator's ruling). The auditor found the same thing independently.
+- **Rule:** none new. "Frozen" is never given as a reason without opening the PREREG and naming the line.
+
+## W141 - 2026-12-23 18:00Z (SW-12) - 174.4 was sent with a detectable effect about three times too small
+- **What:** the block says 300 games detect 1.2c. A 7c contract pays 0 or 100, so its spread is about 25c: 300 games detect about 3.7c and the 150 judge games about 5c. Result: judge +6.1c, fit -15.7c, which is noise.
+- **Fixed:** auditor question 3 recomputes the figure from price and games: 248.6 x sqrt(p(1-p) / games) cents, one independent bet a game.
+- **Rule:** none new (W133's check reads that a figure is there, not that it is right).
