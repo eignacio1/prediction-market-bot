@@ -1,3 +1,5 @@
+> NOT SENT. Replaced 2026-12-23 13:17 PT by MUSE_2026-12-23_COST_TEST.md: measure cost per job first, then set the schedule.
+
 Muse, from Earl. Good work on the v2 files: all four passed the bot's intake. You have used 3% of the week, so I'm adding work. The Dec 23-28 schedule stands, except the inactives timing in Job C. These 23 runs are on top of it, so the cap goes from 32 to 55. Section 1 formats from my Dec 22 message still apply to everything unless a job below says otherwise.
 
 JOB A. NHL GOALIE HISTORY (8 runs, start today, about 15 dates per run)
