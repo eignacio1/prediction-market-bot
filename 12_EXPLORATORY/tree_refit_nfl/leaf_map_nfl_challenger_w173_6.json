@@ -1,0 +1,999 @@
+{
+ "key": "sport|market_type|band|favprice_bin|move_bin[|split value]",
+ "splits": {},
+ "barred": [
+  [
+   "NFL_GAME_TOTAL",
+   "RIDE"
+  ]
+ ],
+ "fit_games": 284,
+ "detectable_c_on_judge": 4.5,
+ "judge_games_available": 106,
+ "note": "W173.6 challenger, fit on 2025 only. Not served.",
+ "split_checks": [],
+ "leaves": {
+  "NFL|NFL_GAME_TOTAL|T1|2|na": {
+   "arm": "NO_BET",
+   "fit_rows": 851,
+   "fit_games": 284,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     -0.00923,
+     851
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T1|3|na": {
+   "arm": "NO_BET",
+   "fit_rows": 1,
+   "fit_games": 1,
+   "thin": true,
+   "fit": {},
+   "pooled": {},
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T1|4|na": {
+   "arm": "NO_BET",
+   "fit_rows": 159,
+   "fit_games": 159,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     0.00774,
+     159
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T2|2|down": {
+   "arm": "NO_BET",
+   "fit_rows": 307,
+   "fit_games": 175,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     0.00735,
+     307
+    ],
+    "MOMENTUM": [
+     -0.05978,
+     307
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ],
+    "MOMENTUM": [
+     -0.03878,
+     -0.0533
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T2|2|flat": {
+   "arm": "NO_BET",
+   "fit_rows": 225,
+   "fit_games": 160,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     0.01162,
+     225
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T2|2|up": {
+   "arm": "NO_BET",
+   "fit_rows": 315,
+   "fit_games": 166,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     -0.06498,
+     315
+    ],
+    "MOMENTUM": [
+     -0.01942,
+     315
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ],
+    "MOMENTUM": [
+     -0.03878,
+     -0.0533
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T2|3|down": {
+   "arm": "NO_BET",
+   "fit_rows": 7,
+   "fit_games": 7,
+   "thin": true,
+   "fit": {},
+   "pooled": {},
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T2|3|up": {
+   "arm": "NO_BET",
+   "fit_rows": 16,
+   "fit_games": 16,
+   "thin": true,
+   "fit": {},
+   "pooled": {},
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T2|4|down": {
+   "arm": "NO_BET",
+   "fit_rows": 53,
+   "fit_games": 53,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     -0.02822,
+     53
+    ],
+    "MOMENTUM": [
+     -0.01439,
+     53
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ],
+    "MOMENTUM": [
+     -0.03878,
+     -0.0533
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T2|4|flat": {
+   "arm": "NO_BET",
+   "fit_rows": 41,
+   "fit_games": 41,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     0.01619,
+     41
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T2|4|up": {
+   "arm": "NO_BET",
+   "fit_rows": 46,
+   "fit_games": 46,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     0.04402,
+     46
+    ],
+    "MOMENTUM": [
+     -0.05157,
+     46
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ],
+    "MOMENTUM": [
+     -0.03878,
+     -0.0533
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T3|2|down": {
+   "arm": "NO_BET",
+   "fit_rows": 348,
+   "fit_games": 163,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     -0.01969,
+     348
+    ],
+    "MOMENTUM": [
+     -0.04436,
+     348
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ],
+    "MOMENTUM": [
+     -0.03878,
+     -0.0533
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T3|2|flat": {
+   "arm": "NO_BET",
+   "fit_rows": 176,
+   "fit_games": 122,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     -0.00566,
+     176
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T3|2|na": {
+   "arm": "NO_BET",
+   "fit_rows": 1,
+   "fit_games": 1,
+   "thin": true,
+   "fit": {},
+   "pooled": {},
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T3|2|up": {
+   "arm": "NO_BET",
+   "fit_rows": 316,
+   "fit_games": 145,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     -0.02569,
+     316
+    ],
+    "MOMENTUM": [
+     -0.02745,
+     316
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ],
+    "MOMENTUM": [
+     -0.03878,
+     -0.0533
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T3|3|down": {
+   "arm": "NO_BET",
+   "fit_rows": 15,
+   "fit_games": 14,
+   "thin": true,
+   "fit": {},
+   "pooled": {},
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T3|3|up": {
+   "arm": "NO_BET",
+   "fit_rows": 18,
+   "fit_games": 18,
+   "thin": true,
+   "fit": {},
+   "pooled": {},
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T3|4|down": {
+   "arm": "NO_BET",
+   "fit_rows": 63,
+   "fit_games": 63,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     0.10843,
+     63
+    ],
+    "MOMENTUM": [
+     -0.03758,
+     63
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ],
+    "MOMENTUM": [
+     -0.03878,
+     -0.0533
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T3|4|flat": {
+   "arm": "NO_BET",
+   "fit_rows": 28,
+   "fit_games": 28,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     -0.08806,
+     28
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_GAME_TOTAL|T3|4|up": {
+   "arm": "NO_BET",
+   "fit_rows": 44,
+   "fit_games": 44,
+   "thin": false,
+   "fit": {
+    "FADE": [
+     -0.05256,
+     44
+    ],
+    "MOMENTUM": [
+     -0.06383,
+     44
+    ]
+   },
+   "pooled": {
+    "FADE": [
+     -0.00816,
+     -0.01792
+    ],
+    "MOMENTUM": [
+     -0.03878,
+     -0.0533
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T1|2|na": {
+   "arm": "RIDE",
+   "fit_rows": 832,
+   "fit_games": 280,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     -0.00638,
+     832
+    ],
+    "FADE": [
+     -0.04556,
+     832
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T1|3|na": {
+   "arm": "NO_BET",
+   "fit_rows": 8,
+   "fit_games": 5,
+   "thin": true,
+   "fit": {},
+   "pooled": {},
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T1|4|na": {
+   "arm": "RIDE",
+   "fit_rows": 208,
+   "fit_games": 208,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     0.01585,
+     208
+    ],
+    "FADE": [
+     -0.07385,
+     208
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T2|2|down": {
+   "arm": "RIDE",
+   "fit_rows": 298,
+   "fit_games": 176,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     -0.03564,
+     298
+    ],
+    "FADE": [
+     -0.0137,
+     298
+    ],
+    "MOMENTUM": [
+     0.02021,
+     298
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ],
+    "MOMENTUM": [
+     0.00588,
+     -0.01892
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T2|2|flat": {
+   "arm": "RIDE",
+   "fit_rows": 193,
+   "fit_games": 139,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     0.01331,
+     193
+    ],
+    "FADE": [
+     -0.06328,
+     193
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T2|2|up": {
+   "arm": "RIDE",
+   "fit_rows": 339,
+   "fit_games": 187,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     -0.00181,
+     339
+    ],
+    "FADE": [
+     -0.04773,
+     339
+    ],
+    "MOMENTUM": [
+     -0.01948,
+     339
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ],
+    "MOMENTUM": [
+     -0.01568,
+     -0.03987
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T2|3|down": {
+   "arm": "NO_BET",
+   "fit_rows": 5,
+   "fit_games": 5,
+   "thin": true,
+   "fit": {},
+   "pooled": {},
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T2|3|flat": {
+   "arm": "NO_BET",
+   "fit_rows": 1,
+   "fit_games": 1,
+   "thin": true,
+   "fit": {},
+   "pooled": {},
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T2|3|up": {
+   "arm": "RIDE",
+   "fit_rows": 34,
+   "fit_games": 34,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     -0.13328,
+     34
+    ],
+    "FADE": [
+     0.07654,
+     34
+    ],
+    "MOMENTUM": [
+     0.07039,
+     34
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ],
+    "MOMENTUM": [
+     0.00546,
+     -0.02835
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T2|4|down": {
+   "arm": "RIDE",
+   "fit_rows": 64,
+   "fit_games": 64,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     0.03361,
+     64
+    ],
+    "FADE": [
+     -0.08571,
+     64
+    ],
+    "MOMENTUM": [
+     0.01654,
+     64
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ],
+    "MOMENTUM": [
+     0.00069,
+     -0.02743
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T2|4|flat": {
+   "arm": "RIDE",
+   "fit_rows": 54,
+   "fit_games": 54,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     -0.01646,
+     54
+    ],
+    "FADE": [
+     -0.03993,
+     54
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T2|4|up": {
+   "arm": "RIDE",
+   "fit_rows": 60,
+   "fit_games": 60,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     0.11691,
+     60
+    ],
+    "FADE": [
+     -0.17353,
+     60
+    ],
+    "MOMENTUM": [
+     -0.15664,
+     60
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ],
+    "MOMENTUM": [
+     -0.06411,
+     -0.09374
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T3|2|down": {
+   "arm": "RIDE",
+   "fit_rows": 344,
+   "fit_games": 188,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     0.01113,
+     344
+    ],
+    "FADE": [
+     -0.05941,
+     344
+    ],
+    "MOMENTUM": [
+     0.00407,
+     344
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ],
+    "MOMENTUM": [
+     -0.00252,
+     -0.02674
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T3|2|flat": {
+   "arm": "RIDE",
+   "fit_rows": 166,
+   "fit_games": 118,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     0.00481,
+     166
+    ],
+    "FADE": [
+     -0.05143,
+     166
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T3|2|up": {
+   "arm": "RIDE",
+   "fit_rows": 312,
+   "fit_games": 176,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     -0.00958,
+     312
+    ],
+    "FADE": [
+     -0.03856,
+     312
+    ],
+    "MOMENTUM": [
+     -0.03758,
+     312
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ],
+    "MOMENTUM": [
+     -0.02482,
+     -0.05009
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T3|3|down": {
+   "arm": "NO_BET",
+   "fit_rows": 14,
+   "fit_games": 14,
+   "thin": true,
+   "fit": {},
+   "pooled": {},
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T3|3|flat": {
+   "arm": "NO_BET",
+   "fit_rows": 12,
+   "fit_games": 12,
+   "thin": true,
+   "fit": {},
+   "pooled": {},
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T3|3|up": {
+   "arm": "RIDE",
+   "fit_rows": 22,
+   "fit_games": 21,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     -0.01615,
+     22
+    ],
+    "FADE": [
+     -0.03298,
+     22
+    ],
+    "MOMENTUM": [
+     -0.00433,
+     22
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ],
+    "MOMENTUM": [
+     -0.00985,
+     -0.04478
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T3|4|down": {
+   "arm": "MOMENTUM",
+   "fit_rows": 78,
+   "fit_games": 78,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     0.08292,
+     78
+    ],
+    "FADE": [
+     -0.12918,
+     78
+    ],
+    "MOMENTUM": [
+     0.07804,
+     78
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ],
+    "MOMENTUM": [
+     0.03274,
+     0.00655
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T3|4|flat": {
+   "arm": "RIDE",
+   "fit_rows": 38,
+   "fit_games": 38,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     -0.00559,
+     38
+    ],
+    "FADE": [
+     -0.04373,
+     38
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ]
+   },
+   "test": null,
+   "bh": false
+  },
+  "NFL|NFL_SPREAD|T3|4|up": {
+   "arm": "RIDE",
+   "fit_rows": 60,
+   "fit_games": 60,
+   "thin": false,
+   "fit": {
+    "RIDE": [
+     0.03295,
+     60
+    ],
+    "FADE": [
+     -0.08271,
+     60
+    ],
+    "MOMENTUM": [
+     -0.08431,
+     60
+    ]
+   },
+   "pooled": {
+    "RIDE": [
+     0.01091,
+     0.00232
+    ],
+    "FADE": [
+     -0.06075,
+     -0.06963
+    ],
+    "MOMENTUM": [
+     -0.03637,
+     -0.06647
+    ]
+   },
+   "test": null,
+   "bh": false
+  }
+ }
+}
