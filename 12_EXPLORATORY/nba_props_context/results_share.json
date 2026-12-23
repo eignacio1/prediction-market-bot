@@ -1,0 +1,153 @@
+{
+ "judge_season": "2025-26",
+ "stats": {
+  "assists": {
+   "bias_base": 0.308,
+   "bias_c2": 0.133,
+   "bias_c2d": 0.183,
+   "bias_new": 0.012,
+   "bias_pooled": 0.024,
+   "bias_role_only": 0.02,
+   "games": 616,
+   "mse_base": 4.134,
+   "mse_c2": 4.043,
+   "mse_c2d": 4.058,
+   "mse_new": 3.996,
+   "mse_pooled": 4.07,
+   "mse_role_only": 3.998,
+   "new_minus_c2": [
+    -0.047,
+    -0.093,
+    -0.003
+   ],
+   "new_minus_c2d": [
+    -0.062,
+    -0.111,
+    -0.016
+   ],
+   "new_minus_pooled": [
+    -0.074,
+    -0.12,
+    -0.029
+   ],
+   "new_minus_role_only": [
+    -0.003,
+    -0.017,
+    0.012
+   ],
+   "rows": 7196,
+   "team_games": 740
+  },
+  "points": {
+   "bias_base": 1.329,
+   "bias_c2": -1.254,
+   "bias_c2d": -0.977,
+   "bias_new": 0.06,
+   "bias_pooled": 0.074,
+   "bias_role_only": 0.057,
+   "games": 616,
+   "mse_base": 42.666,
+   "mse_c2": 45.798,
+   "mse_c2d": 45.179,
+   "mse_new": 40.378,
+   "mse_pooled": 41.88,
+   "mse_role_only": 40.361,
+   "new_minus_c2": [
+    -5.42,
+    -6.286,
+    -4.574
+   ],
+   "new_minus_c2d": [
+    -4.802,
+    -5.617,
+    -4.013
+   ],
+   "new_minus_pooled": [
+    -1.502,
+    -1.93,
+    -1.094
+   ],
+   "new_minus_role_only": [
+    0.017,
+    -0.095,
+    0.15
+   ],
+   "rows": 7196,
+   "team_games": 740
+  },
+  "rebounds": {
+   "bias_base": 0.403,
+   "bias_c2": 0.233,
+   "bias_c2d": 0.309,
+   "bias_new": 0.076,
+   "bias_pooled": 0.083,
+   "bias_role_only": 0.081,
+   "games": 616,
+   "mse_base": 7.176,
+   "mse_c2": 7.06,
+   "mse_c2d": 7.101,
+   "mse_new": 6.84,
+   "mse_pooled": 7.067,
+   "mse_role_only": 6.812,
+   "new_minus_c2": [
+    -0.22,
+    -0.299,
+    -0.15
+   ],
+   "new_minus_c2d": [
+    -0.261,
+    -0.344,
+    -0.185
+   ],
+   "new_minus_pooled": [
+    -0.227,
+    -0.293,
+    -0.165
+   ],
+   "new_minus_role_only": [
+    0.028,
+    -0.003,
+    0.061
+   ],
+   "rows": 7196,
+   "team_games": 740
+  },
+  "threes": {
+   "bias_base": 0.108,
+   "bias_c2": 0.044,
+   "bias_c2d": 0.067,
+   "bias_new": -0.018,
+   "bias_pooled": -0.015,
+   "bias_role_only": -0.019,
+   "games": 616,
+   "mse_base": 1.748,
+   "mse_c2": 1.752,
+   "mse_c2d": 1.754,
+   "mse_new": 1.745,
+   "mse_pooled": 1.781,
+   "mse_role_only": 1.745,
+   "new_minus_c2": [
+    -0.007,
+    -0.021,
+    0.006
+   ],
+   "new_minus_c2d": [
+    -0.009,
+    -0.024,
+    0.004
+   ],
+   "new_minus_pooled": [
+    -0.036,
+    -0.049,
+    -0.024
+   ],
+   "new_minus_role_only": [
+    0.0,
+    -0.004,
+    0.005
+   ],
+   "rows": 7196,
+   "team_games": 740
+  }
+ }
+}

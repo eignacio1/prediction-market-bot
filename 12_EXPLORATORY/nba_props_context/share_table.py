@@ -147,10 +147,7 @@ def rows(season: int, fam):
                        "x": t[stat] * gone / active}
 
 
-def fit() -> None:
-    recs = records_2025()
-    df = pd.DataFrame(rows(2025, lambda pid, d: family_2025(recs, pid, d)))
-    df["r"] = df["y"] - df["base"]
+def fit_cells(df: pd.DataFrame) -> dict:
     out = {"version": "w176.4-v1", "fit_season": "2024-25", "star_usg": STAR_USG, "star_min": STAR_MIN, "stats": {}}
     for stat in STATS:
         d = df[df["stat"] == stat]
@@ -167,6 +164,14 @@ def fit() -> None:
                                   "n_no_out": int(len(cn))}
         out["stats"][stat] = {"k": round(k_all, 3), "drift": round(drift_all, 3), "cells": cells, "n_out": int(len(o)),
                               "n_no_out": int(len(n))}
+    return out
+
+
+def fit() -> None:
+    recs = records_2025()
+    df = pd.DataFrame(rows(2025, lambda pid, d: family_2025(recs, pid, d)))
+    df["r"] = df["y"] - df["base"]
+    out = fit_cells(df)
     # negative-binomial dispersion for points: Var = mu + mu^2 / r, by moments on the fit season
     d = df[df["stat"] == "points"].copy()
     d["mu"] = predict(out, d).clip(lower=0.5)
@@ -199,14 +204,21 @@ def judge() -> None:
     df["c2"] = df["base"] + df["stat"].map(C2) * df["x"]
     drift = df["stat"].map({s: table["stats"][s]["drift"] for s in STATS})
     df["c2d"] = (df["c2"] + drift).clip(lower=0.0)
+    pooled = df["stat"].map({s: table["stats"][s]["k"] for s in STATS})   # added after the first look: what the cells add
+    df["pooled"] = (df["base"] + drift + pooled * df["x"]).clip(lower=0.0)
+    one = lambda pid, d: "all"                                             # also after the first look: role without PAM
+    ft = pd.DataFrame(rows(2025, one))
+    ft["r"] = ft["y"] - ft["base"]
+    rl = df.assign(fam="all")
+    df["role_only"] = predict(fit_cells(ft), rl)
     res = {"judge_season": "2025-26", "stats": {}}
     for stat in STATS:
         o = df[(df["stat"] == stat) & df["out"]].copy()
         entry = {"rows": int(len(o)), "games": int(o["gid"].nunique()), "team_games": int(o[["gid", "team"]].drop_duplicates().shape[0])}
-        for col in ("base", "c2", "c2d", "new"):
+        for col in ("base", "c2", "c2d", "pooled", "role_only", "new"):
             entry[f"mse_{col}"] = round(float(((o[col] - o["y"]) ** 2).mean()), 3)
             entry[f"bias_{col}"] = round(float((o["y"] - o[col]).mean()), 3)
-        for other in ("c2", "c2d"):
+        for other in ("c2", "c2d", "pooled", "role_only"):
             diff = (o["new"] - o["y"]) ** 2 - (o[other] - o["y"]) ** 2
             by = defaultdict(list)
             for g, v in zip(o["gid"], diff):
