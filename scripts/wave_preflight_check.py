@@ -167,8 +167,10 @@ def structure_findings(body: str) -> list[str]:
             pf = power_finding(blk)
             if pf:
                 out.append(f"BLOCK {name} {pf} (W133)")
-        if not re.search(r"^METHODS:.*\bM[1-9]\b", blk, re.M):
-            out.append(f"BLOCK {name} has no 'METHODS:' line naming a METHODS_LIBRARY section (M1-M9; operator 12-21 21:50 PT)")
+        if not re.search(r"^EXPERT:.{20,}\breject", blk, re.M | re.I):
+            out.append(f"BLOCK {name} has no 'EXPERT:' line naming the specialist and what they would reject (operator 12-22 22:04 PT)")
+        if not re.search(r"^METHODS:.*\bM\d{1,2}\b", blk, re.M):
+            out.append(f"BLOCK {name} has no 'METHODS:' line naming a METHODS_LIBRARY section (M1-M14; operator 12-21 21:50 PT)")
         entries = input_entries(blk)
         if not entries:
             out.append(f"BLOCK {name} has no 'Inputs:' line followed by at least one '- ' entry (W171.1)")

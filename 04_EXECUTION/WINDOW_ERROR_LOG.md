@@ -753,3 +753,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** SW-11 handed over one job with METHODS_LIBRARY: add what each wave's terminals learn. Waves 171 and 172 closed without it, and the library never listed the project's own tested tools, so blocks rewrote bootstrap, Benjamini-Hochberg and fee code. Found when the operator asked (21:58 PT).
 - **Fixed:** toolbox table and lessons from Waves 170-173 added; handoffs end METHODS with a `LIBRARY:` line; `wave_preflight_check.py` refuses a wave until the last one's lessons are in.
 - **Rule:** WINDOW_RULES check table, `library_finding`.
+
+## W135 - 2026-12-23 06:20Z (SW-12) - the operator had to raise expert loading again
+- **What:** he settled it with SW-11 (12-21), named the full scaffolding to this window (12-22 19:08 PT), and still had to raise it at 21:58 and 22:04 PT. The library covered nine quant areas and none of governance, testing, security, operations or data contracts. This is the same strategic catch as 19:08 PT (the material was given and not used), so it counts as one of the early-handoff triggers in the queue; reported to him as such.
+- **Fixed:** M10-M14, `EXPERT:` line, expert sheet gate, doctrine. Mechanical, so it does not depend on this window remembering.
+- **Rule:** WINDOW_RULES check table (`structure_findings`, `expert_findings`).

@@ -225,6 +225,7 @@ look. State the smallest effect it can see BEFORE looking. Then its paired diffe
 W173.1 - PROOF - MODEL: Sonnet - ~3 h
 PURPOSE: PROOF — SW-12 goals 1 and 3. The NBA branches of the serving map saw 6 to 86 games each. Refit them on 2025-26 and let lineup, rest and matchup factors compete
 for splits on a sample that could let one win.
+EXPERT: an econometrician of policy trees; would reject a leaf armed on a handful of games, or any factor stamped after the quote.
 METHODS: M5 (policy learning from logged prices), M1 (shrinkage across leaves), M4 (one primary test). Work as the leading expert in policy trees for markets.
 Inputs:
 - Kalshi hourly candles for KXNBASPREAD, KXNBATOTAL, KXNBATEAMTOTAL and KXNBAGAME, 2025-26 season. Cap 3,600 calls at 1 a second, about 70 minutes.
@@ -265,6 +266,7 @@ END OF BLOCK
 W173.2 - PROOF - MODEL: Sonnet - ~3 h
 PURPOSE: PROOF — SW-12 goal 1. Wave 172 found one group losing money on fit and on judge: small bettors in NHL totals, mainly buying overs (makers +4.2c a contract, about $6,600 a night
 across all makers). Refit the NHL tree on 2025-26 and ask first whether WE can be on the other side of that trade by simply taking the under or the no.
+EXPERT: a researcher of longshot and overs bias in low-scoring sports; would reject a gap measured at the mid that nobody can trade.
 METHODS: M5, M1, M4, M7 (who pays). Work as the leading expert in retail bias in low-scoring sports.
 Inputs:
 - Kalshi hourly candles for KXNHLTOTAL, KXNHLSPREAD, KXNHLGAME and KXNHLGOAL, 2025-26 season. Cap 3,600 calls at 1 a second, about 70 minutes.
@@ -303,6 +305,7 @@ END OF BLOCK
 W173.3 - PROOF - MODEL: Sonnet - ~3 h
 PURPOSE: PROOF — SW-12 goal 5. MLB is our biggest pool of games and is idle until March. The engine priced all 2,429 games of 2026 and was never set against Kalshi's prices for them. Do
 that now, so the 2027 questions are chosen from evidence.
+EXPERT: a baseball market modeller; would reject an engine judged on lineups the price had not seen, or corrected on the games that judge it.
 METHODS: M5, M1 (recalibration held out), M4. Work as the leading expert in baseball market modelling.
 Inputs:
 - Kalshi hourly candles for KXMLBTOTAL, KXMLBTEAMTOTAL, KXMLBSPREAD and KXMLBGAME, March to October 2026. Cap 3,600 calls at 1 a second, about 70 minutes.
@@ -343,6 +346,7 @@ END OF BLOCK
 W173.4 - EXECUTION - MODEL: Sonnet - ~3 h
 PURPOSE: EXECUTION — SW-12 goal 4. Wave 172 gave two halves: waiting saves about 4c in NBA between 6 h and start, and posting beats taking by about 2c but gets picked off. Nobody has put
 them together on the trades our router actually picks. The result is an entry schedule the execution layer can follow.
+EXPERT: an execution researcher; would reject any saving that assumes a resting order filled without a print.
 METHODS: M3 (markouts, queue bounds, cost against arrival price), M5 (paired policies on the same intents), M4. Work as the leading expert in trade execution.
 Inputs:
 - Kalshi one-minute candles and trades for this season's NBA, NHL and NFL spreads, totals and team totals. Cap 2,400 calls at 1 a second, about 50 minutes, two calls a market.
@@ -378,6 +382,7 @@ END OF BLOCK
 W173.5 - EXECUTION - MODEL: Sonnet - ~3 h
 PURPOSE: EXECUTION — SW-12 goal 4, the risk half of any real-money page. The bot can hold dozens of bets a night and sizes a moneyline and a spread on the same game as if they were unrelated.
 Measure how much really loses together, then connect it to sizing.
+EXPERT: a portfolio risk manager for event contracts; would reject a tail number built on independent legs of one game.
 METHODS: M8 (dependence and tail loss), M6 (joint outcomes in one game), M9. Work as the leading expert in portfolio risk for event contracts.
 Inputs:
 - `src/prediction_market_bot/decision_trees/row_sizing.py` (DRAWS_PROVIDER = None, nothing sets it), `src/prediction_market_bot/c4_risk_engine/arm_sizing.py`, `risk.py` in the same

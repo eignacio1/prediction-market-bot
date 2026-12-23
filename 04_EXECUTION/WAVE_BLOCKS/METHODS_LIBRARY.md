@@ -9,11 +9,16 @@ session. A block's METHODS line is a few names and a short search. For each
 domain it gives the primary discipline, the methods to reach for, the evidence standard, the reference class and the classic failure modes.
 PDTP names the anti-pattern this file exists to stop: "'Domain expertise' written as generic ('statistics') with no method choice."
 
-**How a block uses it.** Every block carries a `METHODS:` line that names one or more sections below (the wave checker refuses a block
+**Nothing is built until the expert is loaded** (operator 12-22 22:04 PT: "I don't want anything being done on terminals until we load the best
+expert for whatever it is that terminal is executing on").
+
+**How a block uses it.** Every block carries an `EXPERT:` line naming the exact specialist and what that person would reject on sight. Every block carries a `METHODS:` line that names one or more sections below (the wave checker refuses a block
 without one). The terminal:
-1. **Loads those sections before building.** It works as the leading expert in that exact problem.
+1. **Loads those sections and commits an expert sheet before any code, pull or score.** The sheet is a `## Expert sheet` section at the top
+   of the block's SPEC.md (or a new EXPERT.md), ten lines at most: discipline; terms that must be defined; the method chosen and one
+   rejected, with why; evidence standard; reference class; the three failure modes most likely HERE; data we have, lack, or proxy.
 2. **Searches the web for current best practice on its specific question**, 10 minutes at most, for a method newer or better suited than
-   the ones listed.
+   the ones listed. The sheet names what it found, with links, or says nothing better was found.
 3. **Uses the toolbox below** before writing its own statistics, fee or replay code.
 4. **States in its handoff which method it used and why**, and which failure modes it checked, and ends that section with one line,
    `LIBRARY: <section> - <what the next terminal should know>`, or `LIBRARY: nothing new`. The window copies it here at landing.
@@ -120,6 +125,8 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
     placed;
   - **self-normalized IPW** for stability;
   - **clipping**, with the bias it adds reported.
+  - **policy trees:** learn a shallow tree of actions directly from per-arm rewards (Athey & Wager 2021; the policytree package). On logged prices
+    every arm's payoff is known, so no propensity model is needed; the sample size and the tree's size set the error.
 - **Reference class:** the baseline policy on the same rows. Never a different period.
 - **Failure modes:**
   - **selection bias:** evaluating a policy only on opportunities the old policy chose to bet;
@@ -185,3 +192,63 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here:** no readback means UNKNOWN, never green; alert on missing output rows, not on a heartbeat (W170.7). Label every Mac
   memory figure as not the box (W171.3, W172.7). Start times come from the sport's own store, never expected expiration minus 3 h
   (W130). Kalshi history: one call a market, one request a second.
+
+## M10 Backtest validity, testing and reproducibility (folders 05, 06, 07)
+- **Discipline:** quantitative research validation and software verification. **Evidence standard:** a second person gets the same number from a
+  clean checkout, and the result survives a count of everything that was tried.
+- **Methods:**
+  - probability of backtest overfitting by combinatorially symmetric cross-validation (Bailey, Borwein, López de Prado, Zhu);
+  - purging and an embargo between fit and judge when information overlaps; deflated performance for the number of trials;
+  - tests that can fail: break the code on purpose and confirm the test goes red (mutation testing);
+  - property tests on money code (gross sums to zero, fees never negative); golden files for frozen scorers;
+  - pinned inputs: data hash, seed, commit and command beside every result.
+- **Reference class:** the repo's own frozen scorers and `07_TEST_VALIDATION_EVIDENCE/VALIDATION_PLAN.md`.
+- **Failure modes:**
+  - a test asserting what is always true (four found in W172.8);
+  - variants tried but not reported;
+  - a cached file nobody can rebuild;
+  - two engines giving two numbers and only one shown.
+
+## M11 Model risk and governance (folders 03, 08)
+- **Discipline:** model risk management. **Evidence standard:** effective challenge: someone able to say no has tried to break it, in writing.
+- **Methods:**
+  - US interagency guidance of 2026-04-17 (SR 26-2 / OCC 2026-13), which replaced SR 11-7: rigor in proportion to what the model can cost.
+    It is written for large banks; we borrow the discipline, it does not bind us;
+  - inventory by materiality, with an owner, a purpose and limits of use for each model;
+  - outcomes analysis against realized results; drift triggers set before launch;
+  - one decision, one record; superseded records say so.
+- **Reference class:** a small trading desk's go-live file: `08_MODEL_RISK_GOVERNANCE/G6_GATE_CHECKLIST.md`.
+- **Failure modes:**
+  - a checklist signed from documents, not from the running system;
+  - limits inherited from an older system;
+  - two documents that disagree and nobody ranks them.
+
+## M12 Reliability and operations (folder 10, with M9)
+- **Discipline:** site reliability engineering. **Evidence standard:** the output row exists and is fresh, not "service active".
+- **Methods:**
+  - alert on missing or late output; error budgets; blameless write-ups that end in a mechanical fix;
+  - a kill switch and a restore drilled end to end on a clock (NFR-03: 60 seconds);
+  - staged rollout with a named rollback; capacity planned from measured peaks.
+- **Reference class:** one 1 GB server with no on-call person: simple beats clever.
+- **Failure modes:** a runbook never executed; an alarm nobody reads; a fix that lives only on the box.
+
+## M13 Security, privacy and compliance (folder 09 security)
+- **Discipline:** application and supply-chain security. **Evidence standard:** the control was tested, not only documented.
+- **Methods:**
+  - threat model first: this repo is public and its box holds a trading key;
+  - NIST SSDF (SP 800-218 v1.1; v1.2 is a draft); least-privilege tokens; a `permissions:` block in every workflow;
+  - GitHub Actions pinned to a full commit SHA (GitHub's own guidance); ours use version tags today, all GitHub-owned;
+  - secret scanning over the full history; key rotation that has been rehearsed; the exchange's rules read at source.
+- **Reference class:** public repositories that hold deploy access.
+- **Failure modes:** a secret printed in a log or a results file; text from a pull request run as a command; a site's block routed around.
+
+## M14 Data contracts, integration and evidence from text (folders 01, 09 integration, 11, and Muse)
+- **Discipline:** data engineering and information extraction. **Evidence standard:** a producer's file passes the consumer's own reader before
+  anyone calls it delivered.
+- **Methods:**
+  - schema and allowed values checked at intake, bad rows counted and kept aside; one id rule written with an example;
+  - event time and time-known stored apart, so point-in-time joins are possible;
+  - extraction from text scored against a hand-labelled sample (precision and recall); every claim keeps its source and date;
+  - each requirement traced from spec to code to test.
+- **Reference class:** the five Muse feeds that failed intake in December (W126, W127).
+- **Failure modes:** "delivered" with no reader (35 Muse files); an id left open; a summary replacing the record it came from.

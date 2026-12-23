@@ -36,7 +36,7 @@ INPUTS = "Inputs:\n- the rows file in the repo. Repo read, no pull.\n"
 
 
 def _blk(n, purpose="DEPTH - rows on the box", end=True, inputs=INPUTS):
-    return f"### W9.{n} - block\nPURPOSE: {purpose}\nMETHODS: M1\n{inputs}\nwork\n" + ("END OF BLOCK\n" if end else "")
+    return f"### W9.{n} - block\nPURPOSE: {purpose}\nEXPERT: a specialist in rows, who would reject a stale one.\nMETHODS: M1\n{inputs}\nwork\n" + ("END OF BLOCK\n" if end else "")
 
 
 def test_well_formed_wave_passes(tmp_path, capsys):
@@ -134,3 +134,8 @@ def test_the_last_waves_lessons_must_be_in_the_library():
     assert library_finding("### W173.1 - x", lib) is None
     assert "Wave 173" in library_finding("### W174.1 - x", lib)
     assert library_finding("### W174.1 - x", "") and library_finding("no blocks", "") is None
+
+
+def test_block_without_an_expert_line_fails(tmp_path, capsys):
+    body = GOOD_HEADER + _blk(1).replace("EXPERT: a specialist in rows, who would reject a stale one.\n", "")
+    assert _run(tmp_path, body) == 1 and "EXPERT" in capsys.readouterr().out
