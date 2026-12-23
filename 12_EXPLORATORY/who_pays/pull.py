@@ -185,7 +185,7 @@ def block(cl, ticker, lo, hi, cap, rng, depth=0):
     if complete:
         return [(1.0, rows)]
     if depth >= 2 or hi - lo < 10:
-        return [(1.0, rows)]  # counted in the log as truncated
+        return [(1.0, rows)]  # truncated; needs thousands of prints inside a few seconds
     step = max(1, math.ceil((hi - lo) / 10))
     cuts = [(a, min(a + step, hi)) for a in range(lo, hi, step)]
     out = []

@@ -125,3 +125,17 @@ measure = "held-out log-loss gain over the thin mid and net per contract at the 
 consequence = "explored 12-22 (W171.4): 0 of 17 cells pass; hypothesis closed, parked for R&D"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-PAY"
+source = "retail flow"
+axis = "What"
+locus = "sports winners, ladders and player props, takers against makers"
+mechanism = "Takers who cross the spread lose more than the maker fee in some cells, so a price-setter could collect without out-predicting anyone."
+arm = "RIDE"
+baseline = "no bet"
+candidates = []
+measure = "maker net per contract after the fee on public prints, clustered by game"
+consequence = "forward resting-order test on NHL total 0-10c, fills measured; nothing routes before it"
+zone = "EXPLORE"
+status = "EXPLORED"

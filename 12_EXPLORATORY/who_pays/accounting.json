@@ -1,0 +1,266 @@
+{
+ "prints scored": 806106,
+ "contracts scored": 132048038.16999997,
+ "scalar markets": 1,
+ "games sampled": 1042,
+ "fee checks against exact decimal": 1720,
+ "fee mismatches": 0,
+ "largest |taker gross + maker gross| on a print": 1.4551915228366852e-11,
+ "sampled": {
+  "KXNBAGAME": [
+   9,
+   18
+  ],
+  "KXNBATOTAL": [
+   27,
+   58
+  ],
+  "KXNBATEAMTOTAL": [
+   27,
+   59
+  ],
+  "KXNBAPTS": [
+   27,
+   59
+  ],
+  "KXNBAREB": [
+   27,
+   59
+  ],
+  "KXNBA3PT": [
+   27,
+   59
+  ],
+  "KXNFLGAME": [
+   9,
+   18
+  ],
+  "KXNFLTOTAL": [
+   27,
+   49
+  ],
+  "KXNFLTEAMTOTAL": [
+   27,
+   49
+  ],
+  "KXNFLTD": [
+   27,
+   49
+  ],
+  "KXNHLGAME": [
+   9,
+   18
+  ],
+  "KXNHLTOTAL": [
+   27,
+   58
+  ],
+  "KXNHLTEAMTOTAL": [
+   27,
+   58
+  ],
+  "KXNHLGOAL": [
+   27,
+   58
+  ],
+  "KXMLBGAME": [
+   7,
+   0
+  ],
+  "KXMLBTOTAL": [
+   14,
+   0
+  ],
+  "KXMLBTEAMTOTAL": [
+   14,
+   0
+  ],
+  "KXMLBHIT": [
+   14,
+   0
+  ]
+ },
+ "frame": {
+  "KXNBAGAME": {
+   "fit": {
+    "games": 190,
+    "days": 30
+   },
+   "judge": {
+    "games": 312,
+    "days": 44
+   }
+  },
+  "KXNBATOTAL": {
+   "fit": {
+    "games": 190,
+    "days": 30
+   },
+   "judge": {
+    "games": 312,
+    "days": 44
+   }
+  },
+  "KXNBATEAMTOTAL": {
+   "fit": {
+    "games": 123,
+    "days": 16
+   },
+   "judge": {
+    "games": 312,
+    "days": 44
+   }
+  },
+  "KXNBAPTS": {
+   "fit": {
+    "games": 126,
+    "days": 18
+   },
+   "judge": {
+    "games": 314,
+    "days": 45
+   }
+  },
+  "KXNBAREB": {
+   "fit": {
+    "games": 123,
+    "days": 16
+   },
+   "judge": {
+    "games": 314,
+    "days": 45
+   }
+  },
+  "KXNBA3PT": {
+   "fit": {
+    "games": 123,
+    "days": 16
+   },
+   "judge": {
+    "games": 314,
+    "days": 45
+   }
+  },
+  "KXNFLGAME": {
+   "fit": {
+    "games": 122,
+    "days": 26
+   },
+   "judge": {
+    "games": 102,
+    "days": 23
+   }
+  },
+  "KXNFLTOTAL": {
+   "fit": {
+    "games": 122,
+    "days": 26
+   },
+   "judge": {
+    "games": 102,
+    "days": 23
+   }
+  },
+  "KXNFLTEAMTOTAL": {
+   "fit": {
+    "games": 122,
+    "days": 26
+   },
+   "judge": {
+    "games": 102,
+    "days": 23
+   }
+  },
+  "KXNFLTD": {
+   "fit": {
+    "games": 122,
+    "days": 26
+   },
+   "judge": {
+    "games": 102,
+    "days": 23
+   }
+  },
+  "KXNHLGAME": {
+   "fit": {
+    "games": 320,
+    "days": 46
+   },
+   "judge": {
+    "games": 328,
+    "days": 44
+   }
+  },
+  "KXNHLTOTAL": {
+   "fit": {
+    "games": 320,
+    "days": 46
+   },
+   "judge": {
+    "games": 328,
+    "days": 44
+   }
+  },
+  "KXNHLTEAMTOTAL": {
+   "fit": {
+    "games": 261,
+    "days": 38
+   },
+   "judge": {
+    "games": 335,
+    "days": 45
+   }
+  },
+  "KXNHLGOAL": {
+   "fit": {
+    "games": 261,
+    "days": 38
+   },
+   "judge": {
+    "games": 330,
+    "days": 45
+   }
+  },
+  "KXMLBGAME": {
+   "fit": {
+    "games": 401,
+    "days": 50
+   },
+   "judge": {
+    "games": 0,
+    "days": 0
+   }
+  },
+  "KXMLBTOTAL": {
+   "fit": {
+    "games": 401,
+    "days": 50
+   },
+   "judge": {
+    "games": 0,
+    "days": 0
+   }
+  },
+  "KXMLBTEAMTOTAL": {
+   "fit": {
+    "games": 401,
+    "days": 50
+   },
+   "judge": {
+    "games": 0,
+    "days": 0
+   }
+  },
+  "KXMLBHIT": {
+   "fit": {
+    "games": 401,
+    "days": 50
+   },
+   "judge": {
+    "games": 0,
+    "days": 0
+   }
+  }
+ },
+ "api calls": 2900
+}
