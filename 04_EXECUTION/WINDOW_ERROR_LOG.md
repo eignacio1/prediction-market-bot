@@ -696,3 +696,20 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** 71e36660 moved E02 to its closed status; `tests/test_w170_2_proof_scoreboard.py` names E02 as a live row. Prepush picks tests by changed `.py` files, so an edit to HYPOTHESIS_DOCTRINE.md selected none. Same class as W97 and W106. Main was red for under half an hour; no terminal was running a wave.
 - **Fixed:** the test names E12 (runs to 2028); the test is now in prepush's invariant list, so a doctrine edit runs it.
 - **Rule:** none new (Hard Rule 17: a failure CI finds that prepush missed is added to prepush the same day).
+
+## W124 - 2026-12-22 23:05Z (SW-11's handoff, not caught by SW-12 until the operator raised it) - his Mac folder was never refreshed at the window handoff
+- **What:** the operator ruled 2026-10-27 that the window fast-forwards his folder at every window-to-window handoff. SW-11 did not, and listed it as an open decision (GG-2054). SW-12 repeated it as a decision, then put it on hold. The folder was on a November branch, 1,930 commits behind main.
+- **Why:** the ruling lived in DECISION_LOG and memory; `/strategic-handoff` never carried the step.
+- **Fixed:** folder at main, 0 behind; GG-2054 resolved; step 6d added to `/strategic-handoff` with its proof line.
+- **Rule:** none new. WINDOW_RULES 8 (search before asking him): a standing ruling is never offered back to him as a decision.
+
+## W125 - 2026-12-23 01:02Z (SW-12) - two misses in Wave 171: blocks that cross on one file name, and a push onto a branch its terminal had reopened
+- **What:** 171.3 renames the ride-board log to one file per day; 171.1's new ledger reads the old name. Both were written by this window in one draft, and the ownership table compares files a block edits, not files it reads. Landed as written, the ledger would have lost every new ride-board row and undercounted five tests (it also reads arm_orders, so they would not all have gone silent). Separately, the window pushed fixes to #864 while the 171.1 terminal was committing the same one-line fix.
+- **Fixed:** the ledger reads old, daily and compressed names, with a test; the duplicate line was made identical so the branches merge cleanly.
+- **Rule:** none new. Before a wave goes out, grep every renamed or moved path across the other blocks' inputs. Before pushing to a wave branch, read the terminal's local branch, not only the remote.
+
+## W126 - 2026-12-23 01:35Z (SW-12) - Muse's week was called ready without running its files through the bot's intake
+- **What:** the Dec 23-28 plan added NFL practice and receiving-roles jobs (7 of 31 runs) with no field list and no intake, so all 7 would have been ignored. A `-v2` file name was ignored too. A lineup status written "Out" would have been refused, and one missing key had already cost the good SEA@PHI inactives row. The refresh fired at 22:37Z, before the new 23:30Z / 23:45Z files, and had failed red three times in a row (12-21 23:40Z to 12-22 12:03Z) unread by this window.
+- **Fixed:** intake takes `-v2`, both new NFL families, case-insensitive statuses and NOT_POSTED; refresh moved to 23:52Z; the exact formats are in `MUSE_2026-12-22_FORMAT_FIX.md`. Practice and roles are stored and checked; **no reader exists yet**.
+- **Not fixed:** GitHub starts the refresh 1 to 8 hours late, so it is not a pre-game feed.
+- **Rule:** none new. A Muse plan is not ready until one sample file per job passes `validate_rows` (Monday checklist item 10).

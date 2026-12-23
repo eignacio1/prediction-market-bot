@@ -39,7 +39,7 @@ HEARTBEAT_FILE = "HEARTBEAT.json"     # live/HEARTBEAT.json: when Muse's snapsho
 LIVE_DAYS = 45                        # live keeps this many days per family (older stay in git history and in the archive)
 MANIFEST = "MANIFEST.json"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
-NAME_RE = re.compile(r"^(?P<kind>[a-z]+)-(?P<day>\d{4}-\d{2}-\d{2})\.jsonl$")
+NAME_RE = re.compile(r"^(?P<kind>[a-z]+)-(?P<day>\d{4}-\d{2}-\d{2})(?:-v(?P<ver>[2-9]))?\.jsonl$")  # -v2 = a corrected re-emit; it replaces the day's earlier file (SW-12)
 MAX_FILE_BYTES = 1_000_000
 MAX_TOTAL_BYTES = 8_000_000
 SPORT_DIRS = ("nba", "nhl", "nfl")
@@ -65,6 +65,8 @@ FAMILIES = {
     ("nba", "lineups"): Family("nba", "lineups", ("16:00", "18:45"), None, "confirmed lineups; nba_depth S3 is logged-only and filter_supply never passes a snapshot (unknown)"),
     ("nfl", "inactives"): Family("nfl", "inactives", ("game days",), "nfl_engine.player_layer.inactives_as_of (W167.3)",
                                  "availability input to the player layer (player props only; spread / total are market-anchored); not wired into a live run"),
+    ("nfl", "practice"): Family("nfl", "practice", ("game weeks",), None, "practice / game-status report, one row per player; stored and checked from 2026-12-23, no reader yet"),
+    ("nfl", "roles"): Family("nfl", "roles", ("game weeks",), None, "receiving depth chart / role changes, one row per player; stored and checked from 2026-12-23, no reader yet"),
 }
 
 
@@ -127,7 +129,9 @@ def wanted(listing: list, sport: str, kinds: tuple) -> list:
     out = []
     for e in listing:
         p = parse_name(e.get("name", ""))
-        if e.get("type") == "file" and p and p[0] in kinds and (sport, p[0]) in FAMILIES:
+        if e.get("type") == "file" and p and p[0] in kinds and (sport, p[0]) in FAMILIES and not any(
+                (q := NAME_RE.match(o.get("name", ""))) and q.group("kind", "day") == p and int(q["ver"] or 1) > int(NAME_RE.match(e["name"])["ver"] or 1)
+                for o in listing):  # a later version of the same day is in the listing: this one is superseded
             out.append(e)
     return sorted(out, key=lambda e: e["name"])
 
@@ -214,11 +218,13 @@ FAMILY_FIELDS = {
     ("nba", "refs"): ("crew_chief", "referee", "umpire"),
     ("nba", "lineups"): ("tipoff_utc", "home_starters", "away_starters"),
     ("nfl", "inactives"): ("announced_at_utc", "home_inactives", "away_inactives"),
+    ("nfl", "practice"): ("team", "player", "position", "injury", "practice_status", "game_status", "posted_at_utc"),
+    ("nfl", "roles"): ("team", "player", "position", "depth_rank", "role_change"),
 }
 # W167.3: from 2026-12-23 Muse writes NBA lineups with ``status`` confirmed / projected / out and a ``game_id``. Such a row needs only those two beyond the stamp
 # (its other fields are not specified anywhere yet); a row without that status is the older starters format above and is checked as before.
 NBA_LINEUP_STATUSES = frozenset({"confirmed", "projected", "out"})
-MARKER_STATUSES = frozenset({"MISSED", "NO_GAMES", "PARTIAL", "COMPLETE"})
+MARKER_STATUSES = frozenset({"MISSED", "NO_GAMES", "PARTIAL", "COMPLETE", "NOT_POSTED"})
 _UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$")
 
 
@@ -242,12 +248,12 @@ def validate_rows(sport: str, kind: str, body: bytes) -> list:
         if not _UTC_RE.match(str(r.get("snapshot_at_utc") or "")):
             bad.append(f"line {i}: snapshot_at_utc missing or not a UTC instant")
         if not r.get("game_id"):  # a marker row
-            if r.get("status") not in MARKER_STATUSES:
+            if str(r.get("status")).upper() not in MARKER_STATUSES:
                 bad.append(f"line {i}: no game_id and status {r.get('status')!r} is not a known marker")
             elif not (r.get("source") or r.get("source_url")):
                 bad.append(f"line {i}: {r['status']} marker has no source")
             continue
-        if (sport, kind) == ("nba", "lineups") and str(r.get("status")) in NBA_LINEUP_STATUSES:
+        if (sport, kind) == ("nba", "lineups") and str(r.get("status")).lower() in NBA_LINEUP_STATUSES:
             continue  # game_id and snapshot_at_utc are already checked
         missing = [f for f in COMMON_FIELDS if r.get(f) in (None, "")] + [f for f in FAMILY_FIELDS[(sport, kind)] if f not in r]
         if missing:
