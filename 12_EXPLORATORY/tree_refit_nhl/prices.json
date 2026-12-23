@@ -1,0 +1,29 @@
+{
+ "counts": {
+  "games_pulled": 764,
+  "markets": 4617,
+  "markets_no_last_quote": 868
+ },
+ "games_fit": 241,
+ "games_judge": 523,
+ "overs_fit": {
+  "rows": 109,
+  "games": 104,
+  "mde": 0.09780166223663611,
+  "half_spread_plus_fee": 0.03575504587155965,
+  "by_family": {
+   "total": 100,
+   "goal": 9
+  }
+ },
+ "overs_judge": {
+  "rows": 806,
+  "games": 469,
+  "mde": 0.0406184070469101,
+  "half_spread_plus_fee": 0.02247456575682383,
+  "by_family": {
+   "total": 667,
+   "goal": 139
+  }
+ }
+}
