@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from collections import Counter
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -22,6 +23,8 @@ BAND = {"24h": ("T1", 24.0), "6h": ("T2", 6.0), "30m": ("T3", 0.5)}
 ALL_ON = {"PM_PAM_SPLITS": "on", "PM_ARCHIVE_SPLITS": "on", "PM_LEAF_MAP_VERSION": "v1+nba_depth",
           "PM_NBA_AVAILABILITY": "on", "PM_MUSE_SNAPSHOT_VENDOR": "on", "PM_MUSE_SNAPSHOT_FAMILIES": "nba:refs,nba:lineups"}
 MOVE_C, ENGINE_C = 0.15, 0.05
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 
 
 def load_rows(families=FAMILIES):
@@ -185,7 +188,7 @@ def main():
         result["inputs"][f"{kind}:ALL_REMOVED"] = {"none": count_changes(sits, ev, base, lambda s, attr=attr: replace(s, **{attr: None}))}
     result["kept_split_names"] = {"filter": sorted(filter_names), "depth": sorted(depth_names)}
 
-    (HERE / f"ablation_{mode}.json").write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
+    safe_out(HERE / f"ablation_{mode}.json").write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
     print(json.dumps({k: result[k] for k in ("rows", "games", "arms", "no_bet_reasons")}, indent=1))
     for name, per in result["inputs"].items():
         print(name, {k: v["total"] for k, v in per.items()})

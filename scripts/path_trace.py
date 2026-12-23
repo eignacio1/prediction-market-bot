@@ -203,7 +203,7 @@ def main(argv=None) -> int:
     ap.add_argument("--fills", action="store_true")
     a = ap.parse_args(argv)
     if a.row_file:
-        rows = [json.loads(Path(a.row_file).read_text())]
+        rows = [json.loads(Path(a.row_file).read_text())]  # ledger-read-ok: one row in a hand-made file
     else:
         rows = pick_rows(Path(a.ledger_dir), a.sport, a.last, a.ticker)
     if a.order_log:
@@ -213,7 +213,7 @@ def main(argv=None) -> int:
         log = order_log_path()
     events = order_events(log, rows)
     fills, note = (None, "not requested") if not a.fills else demo_fills(events)
-    leaves = json.loads(LEAF_MAP.read_text())["leaves"]
+    leaves = json.loads(LEAF_MAP.read_text())["leaves"]  # ledger-read-ok: frozen leaf map committed to git
     print(f"rows {len(rows)} | order log {log} | fills: {note}")
     absent: dict = {}
     for row in rows:
