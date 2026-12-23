@@ -1906,3 +1906,4 @@
 | 2026-12-23T05:24:25Z | W173.4 | STANDARD — W173.4 entry schedule for router-picked trades (6 policies, price paid + price moves, no outcomes) — FOR EXECUTION (SW-12 goal 4) — one deliverable: RESULT_W173_4.md |
 | 2026-12-23T06:33:56Z | W173.4 | CLOSED — W173.4 entry schedule: post-then-take beats take-at-6h in 5 of 8 cells, pooled +0.50c worst bound (exploratory) (commit `5feee33`) |
 | 2026-12-23T15:12:50Z | W173.6 | STANDARD: W173.6 NFL serving map tested on 2025 held-out season, then refit — one deliverable: RESULT_W173_6.md. PURPOSE: PROOF (SW-12 goal 1) |
+| 2026-12-23T15:13:00Z | W173.7 | W173.7 luck test: false-arm rate of leaf_map route, evidence bar + bets-per-game limit. PURPOSE: PROOF (SW-12 goal 1) |
