@@ -1891,4 +1891,16 @@
 | 2026-12-23T04:12:28Z | W172.3 | MERGED: NO — PR #876, branch `session/20261223T021651Z-w172-3-inplay-overshoot` awaiting merge (HEAD 4701812) — W172.3 in-game overshoot: fade -1.46c, follow -2.56c net on 4,266 jumps; 0 of 96 cells pass |
 | 2026-12-23T04:13:29Z | W172.5 | MERGED: NO — PR #874, branch `session/20261223T021708Z-w172-5-route-ablation` (HEAD ce6319b) awaiting the window — NBA route ablation, path_trace, split_net (default OFF); path_trace_read TO RUN |
 | 2026-12-23T04:16:57Z | W172.6 | MERGED: NO — PR #877, branch `session/20261223T024030Z-w172-6-fees-orderlog` (HEAD 33ce61e) — Kalshi fees dated from the exchange, one fee in src/, order-log failures loud; 6 gaps resolved |
+| 2026-12-23T05:14:35Z | W172.7 | CLOSED — W172.7: smaller box jobs, lock lines, in-play traps, MLB W160.3 landed; 280 MB bar projected not met (commit `ec6ed1c`) |
+| 2026-12-23T05:14:35Z | W172.1 | CLOSED — W172.1 who pays: one pool passes (NHL game total takers, under $10 and 0-10c); pooled takers did not lose. (commit `22b9787`) |
+| 2026-12-23T05:14:36Z | W172.4 | CLOSED — W172.4: 64 live tests sorted (28 reach, 1 history, 27 need our rows, 8 park); late-entry saving is spread narrowing (commit `01e6ce3`) |
+| 2026-12-23T05:14:37Z | W172.2 | CLOSED — W172.2 posted-price replay on real prints: undecided, 0 survivors; join about 0 a fill, about 2c better than taking (commit `b9c91d4`) |
+| 2026-12-23T05:14:37Z | W172.8 | CLOSED — W172.8 hygiene: 8 missing test rows added, 10 stale files re-reviewed, ranked list for the window (commit `91f9769`) |
+| 2026-12-23T05:14:38Z | W172.3 | CLOSED — W172.3 in-game overshoot: fade -1.46c, follow -2.56c net on 4,266 jumps; 0 of 96 cells pass (commit `e5a6dde`) |
+| 2026-12-23T05:14:39Z | W172.5 | CLOSED — W172.5: price move, filters, engine prob can move NBA routes; engine_delta cannot; path_trace + split_net (OFF), PR 874 (commit `52aa628`) |
+| 2026-12-23T05:14:39Z | W172.6 | CLOSED — W172.6: Kalshi fees dated from the exchange, one fee in src/, order-log failures loud; 6 gaps resolved (commit `aa9c5ba`) |
 | 2026-12-23T05:23:12Z | TBD | W173.3 MLB engine vs Kalshi prices 2026 — PURPOSE: PROOF (SW-12 goal 5) |
+| 2026-12-23T05:23:19Z | W173.5, GG-192, B-184 | W173.5 same-night tail risk: measure joint loss, connect to sizing (default OFF). PURPOSE: EXECUTION (SW-12 goal 4) |
+| 2026-12-23T05:23:13Z | TBD | W173.1 NBA state tree refit on 2025-26 + factor splits. PURPOSE: PROOF (SW-12 goals 1,3) |
+| 2026-12-23T05:24:21Z | W173.2 | W173.2 NHL tree refit + overs test. PURPOSE: PROOF (SW-12 goal 1) |
+| 2026-12-23T05:24:25Z | W173.4 | STANDARD — W173.4 entry schedule for router-picked trades (6 policies, price paid + price moves, no outcomes) — FOR EXECUTION (SW-12 goal 4) — one deliverable: RESULT_W173_4.md |
