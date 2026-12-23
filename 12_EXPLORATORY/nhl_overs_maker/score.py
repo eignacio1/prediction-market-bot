@@ -15,6 +15,7 @@ sys.path[:0] = [str(HERE), str(HERE.parents[1] / "src")]
 from prediction_market_bot.quant.inference import cluster_bootstrap  # noqa: E402
 from prediction_market_bot.quant.money import fee_rate  # noqa: E402
 from pull import PERIOD_OFF, quote_at  # noqa: E402
+from _fence import safe_out  # noqa: E402
 
 EPS, SEED, RISK, PULL = 1e-9, 1744, 5.0, 60
 # variant -> (reaction seconds or None = never pulls, seconds every onset is moved later)
@@ -247,9 +248,9 @@ def main(store):
                 if split == "both":
                     pnls += [{"event": g["event"], "variant": name, "bound": bound, "split": g["split"], "day": g["day"],
                               "usd": round(v, 4)} for g, v in zip(part, pnl)]
-    pd.DataFrame(all_fills).to_parquet(HERE / "fills.parquet", compression="zstd", index=False)
-    pd.DataFrame(pnls).to_csv(HERE / "games.csv", index=False)
-    (HERE / "results.json").write_text(json.dumps(res, indent=1))
+    pd.DataFrame(all_fills).to_parquet(safe_out(HERE / "fills.parquet"), compression="zstd", index=False)
+    pd.DataFrame(pnls).to_csv(safe_out(HERE / "games.csv"), index=False)
+    safe_out(HERE / "results.json").write_text(json.dumps(res, indent=1))
     print({k: res[k] for k in res if k != "cells"})
     for k, c in res["cells"].items():
         print(f"{k:28s} fills {c['fills']:5d} c/contract {c['cents_by_game']} $/game {c['usd_per_game']:+.4f} "

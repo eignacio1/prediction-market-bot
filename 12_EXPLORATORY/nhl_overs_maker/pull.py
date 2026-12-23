@@ -14,6 +14,9 @@ from pathlib import Path
 
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / "cache"
 B = "https://api.elections.kalshi.com/trade-api/v2"
@@ -39,7 +42,7 @@ class Client:
             time.sleep(max(0.0, self.last + GAP - time.time()))
             self.last = time.time()
             self.n += 1
-            self.f.write_text(str(self.n))
+            safe_out(self.f).write_text(str(self.n))
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "research-client"})
                 return json.load(urllib.request.urlopen(req, timeout=60))
@@ -68,7 +71,7 @@ def listing(cl):
         cur = d.get("cursor") or ""
         if not cur or not d["markets"]:
             break
-    f.write_text(json.dumps(out))
+    safe_out(f).write_text(json.dumps(out))
     return out
 
 
@@ -114,7 +117,7 @@ def sample(markets, store):
     for rows in months.values():
         for g, _, _ in rows:
             nights[g.game_date_et] += 1
-    (CACHE / "frame.json").write_text(json.dumps(
+    safe_out(CACHE / "frame.json").write_text(json.dumps(
         {"months": {m: len(r) for m, r in months.items()}, "nights": nights, "unmatched": unmatched,
          "excluded": out_excluded}))
     return order
