@@ -437,3 +437,16 @@ class KalshiLive:
 
     def markets(self, event_ticker: str) -> list[dict]:
         return self.get("/markets", [("event_ticker", event_ticker), ("status", "open"), ("limit", 200)]).get("markets", [])
+
+    def series_markets(self, series: str, max_pages: int = 6) -> list[dict]:
+        """Every open market of one series (all games), following the cursor."""
+        out: list[dict] = []
+        cursor = ""
+        for _ in range(max_pages):
+            params = [("series_ticker", series), ("status", "open"), ("limit", 1000)]
+            js = self.get("/markets", params + ([("cursor", cursor)] if cursor else []))
+            out.extend(js.get("markets", []))
+            cursor = js.get("cursor") or ""
+            if not cursor:
+                return out
+        raise LiveError("too_many_pages", series)

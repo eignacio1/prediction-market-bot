@@ -1865,3 +1865,18 @@ alarm = "none: paused and unscheduled; when the window installs it, it gets a st
 schedule = "9,29,49 * * * *"
 mirrors = ["deploy/cron.engine_arm_orders"]
 command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"engine_arm_orders\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/engine_arm_orders.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_engine_arm_orders.py >> logs/engine_arm_orders.log 2>&1 ) 9>/tmp/engine_arm_orders.lock"
+
+[[component]]
+key = "cron|* 0-7,17-23 * * *|scripts/run_nba_inplay_shadow.py"
+kind = "cron"
+source = "deploy/cron.nba_inplay"
+status = "paused"
+reviewed = true
+purpose = "W176.1: NBA in-game recorder on Kalshi live data (state, five on the floor, bid/ask, frozen W103.3 price), one row per rung per minute. Records only, no order. BUILT-OFF: not installed; the window installs it on a green memory read."
+pillar = "BREADTH"
+writes = ["logs/nba_inplay.log", "data/shadow/nba_inplay/pass_log.jsonl", "data/shadow/nba_inplay/rows_*.jsonl"]
+alarm = "none while paused. On install: run_nba_inplay_shadow.py --health (FAIL / STALE / BLIND are non-zero)"
+max_age_h = "30"
+schedule = "* 0-7,17-23 * * *"
+mirrors = ["deploy/cron.nba_inplay"]
+command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"nba_inplay_shadow\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/nba_inplay_shadow.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && PM_NBA_INPLAY=1 BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
