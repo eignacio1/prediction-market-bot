@@ -30,3 +30,9 @@ def test_the_expert_is_loaded_before_the_code():
 def test_a_data_file_read_through_a_module_selects_that_modules_tests():
     """W139: theses.toml is named only in research_desk/theses.py, whose test is test_w167_6_desk.py."""
     assert "tests/test_w167_6_desk.py" in prepush_check.tests_for(["12_EXPLORATORY/research_desk/theses.toml"], 500)
+
+
+def test_a_changed_hypothesis_list_always_selects_the_ledger_and_scoreboard_tests():
+    """Both sit past the 40-reader cut; CI on main caught the first (12-23, W143)."""
+    got = pc.tests_for(["02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md"], 400)
+    assert {"tests/test_w171_1_forward_look_ledger.py", "tests/test_w170_2_proof_scoreboard.py"} <= set(got)

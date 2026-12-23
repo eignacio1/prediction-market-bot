@@ -70,7 +70,6 @@ RECORDERS = {
     "H-POOLED-1": games(ALL3, ("NFL_SPREAD", "NBA_SPREAD", "NHL_PUCK_LINE"), "2026-12-14", 587),
     "EXP-W117.1": rec(ALL3, FWD, ("run_ride_board.py",), since="2026-11-18"),
     "EXP-W119.3": rec(ALL3, FWD, ("run_ride_board.py",), since="2026-11-18"),
-    "H-EXEC-4": rec(ALL3, FWD, ("run_ride_board.py",), since="2026-11-20"),
     "H-EXEC-5": rec(ALL3, wait="the H-EXEC-5 challenger (OFF)"),
     "H-DEPTH-NBA-S1..S5": games(("NBA",), None, "2026-11-10", 238, "2027-05-22"),
     "H-DEPTH-NBA-S6": games(("NBA",), None, "2026-12-04", None, "2027-01-15"),
