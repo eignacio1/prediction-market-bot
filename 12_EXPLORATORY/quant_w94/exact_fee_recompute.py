@@ -26,7 +26,7 @@ for sub in ("", "longshot_bias", "momentum_j", "ride_ladder"):
     sys.path.insert(0, os.path.join(EXP, sub))
 sys.path.insert(0, os.path.join(EXP, "..", "src"))
 from prediction_market_bot.quant.inference import cluster_bootstrap, pooled_cluster_test  # noqa: E402
-from prediction_market_bot.quant.money import fee_k007, fee_rate  # noqa: E402
+from prediction_market_bot.quant.money import W92, fee_k007, fee_rate  # noqa: E402
 
 PHASE = "prelive"
 
@@ -36,7 +36,7 @@ def series_of(ticker: str) -> str:
 
 
 def fee_x(series: str, q: float) -> float:
-    return fee_rate(series, q, "taker", PHASE)
+    return fee_rate(series, q, "taker", PHASE, version=W92)  # W172.6: committed W94.Q results
 
 
 def leg_net(side: str, y: float, bid: float, ask: float, fee) -> float:

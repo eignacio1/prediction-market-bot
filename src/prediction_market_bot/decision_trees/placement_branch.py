@@ -19,8 +19,8 @@ THE RULE (all numbers derived, none borrowed from a real-money constant, GG-1935
              cross_net = own_p - own_ask - fee_taker = (own_p - own_mid) - half_spread - fee_taker
          so "the leaf's expected edge exceeds the taker fee plus half the spread" and "the taker net clears zero" are one test.
          Fee = ``quant.money.fee_rate(series, own_ask, "taker")`` = M * 0.07 * P * (1 - P) per contract, M from
-         ``quant/kalshi_fees.json`` (Kalshi fee schedule: PDF effective 2026-07-07, web page read 2026-10-27); a series the schedule
-         does not list takes M = 1 (the file's own default), which is the larger of the two fees and so the conservative direction.
+         ``quant/kalshi_fees.json`` (rebuilt from Kalshi's ``/series`` endpoints by ``scripts/refresh_kalshi_fees.py``, W172.6); a series
+         not in the table is counted UNLISTED and takes the standard M = 1.
          RIDE, MOMENTUM and POT_OF_GOLD never cross: they enter on tree state, no model edge exists to pay a spread with.
   skip   (a) the book is not two-sided / not strictly inside (0, 1), where the incumbent path also refuses; or (b) a MEASURED rule
          (config/placement_rules.json: >= 20 games and a written reason, W125.1) names ``no_place`` for this arm / family / hours /

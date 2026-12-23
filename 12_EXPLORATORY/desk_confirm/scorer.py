@@ -38,7 +38,7 @@ def _ts(s: str) -> float:
 
 def _cost(series: str, side: str, yes_bid: float, yes_ask: float):
     px = bf.far_touch(side, yes_bid, yes_ask)
-    fee = bf.fee_of(series, px, 1, "taker")
+    fee = bf.fee_of(series, px, 1, "taker", version="w92")  # W172.6: frozen test, fee table as registered
     return None if fee is None else px + fee
 
 

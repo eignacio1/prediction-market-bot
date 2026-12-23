@@ -22,6 +22,7 @@ the fill's own maker / taker flag, summed and divided by the filled count.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Dict, Iterable, List, Optional
 
@@ -92,6 +93,19 @@ def fill_count(f: dict) -> float:
     return _f(f.get("count_fp")) or _f(f.get("count")) or 0.0
 
 
+_PINNED: List[str] = []
+
+
+@contextmanager
+def fee_version(version: str):
+    """W172.6: price fills that carry no fee of their own with a pinned fee table (H-EXEC-4's export uses "w92")."""
+    _PINNED.append(version)
+    try:
+        yield
+    finally:
+        _PINNED.pop()
+
+
 def fee_of_fill(f: dict, series: str, price: float, n: float) -> float:
     """The fill's own fee when the API reports one, else the exact schedule fee for its maker / taker side."""
     for k in ("fee_cost_dollars", "fee_cost"):
@@ -100,7 +114,8 @@ def fee_of_fill(f: dict, series: str, price: float, n: float) -> float:
             return v
     side = "taker" if f.get("is_taker") else "maker"
     try:
-        return money.fee(series, min(max(price, 0.01), 0.99), max(1, int(round(n))), side)
+        return money.fee(series, min(max(price, 0.01), 0.99), max(1, int(round(n))), side,
+                         at=f.get("created_time") or None, version=_PINNED[-1] if _PINNED else None)
     except Exception:  # noqa: BLE001 - an unknown series is reported as fee None by the caller
         return float("nan")
 

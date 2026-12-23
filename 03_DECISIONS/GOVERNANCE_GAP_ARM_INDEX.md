@@ -2,7 +2,7 @@
 
 Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 140 of 150 are auto and unreviewed.
 
-**Counts:** Core=104 (69 OPEN), MLB=18 (4 OPEN), NBA=16 (6 OPEN), NHL=12 (6 OPEN) — 150 live gaps.
+**Counts:** Core=104 (64 OPEN), MLB=18 (3 OPEN), NBA=16 (6 OPEN), NHL=12 (6 OPEN) — 150 live gaps.
 
 ## Core (104)
 
@@ -27,7 +27,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-734 — ACCEPTED UNCERTAINTY · LOW _(auto)_: No free historical weather FORECAST archive confirmed; stored temp/wind are at-game values
 - GG-749 — OPEN · MEDIUM _(auto)_: Measurement-path failures are swallowed or counted but never alarmed
 - GG-752 — OPEN · MEDIUM _(auto)_: vps_deploy.sh has no rollback; deploy_status.json alarm and heal_dirty_tree coverage unverified
-- GG-755 — OPEN · MEDIUM _(auto)_: Fee formula inlined at 9 src sites plus a second fee model (GG-673 grew from 7)
+- GG-755 — RESOLVED · MEDIUM _(auto)_: Fee formula inlined at 9 src sites plus a second fee model (GG-673 grew from 7)
 - GG-775 — ACCEPTED UNCERTAINTY · LOW _(auto)_: No free receiver/defender alignment or routes-run denominator (slot vs wide, TE/RB role)
 - GG-776 — ACCEPTED UNCERTAINTY · LOW _(auto)_: No free OL block-level win rates or blocker attribution
 - GG-777 — ACCEPTED UNCERTAINTY · LOW _(auto)_: No free defender coverage assignment (who covered whom, man vs zone per defender)
@@ -46,7 +46,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-328 — WATCH ITEM · LOW _(auto)_: Archive books are exactly complementary (no_ask = 1 - yes_bid); YES/NO cost asymmetry exists only in availabil
 - GG-340 — OPEN · MEDIUM _(auto)_: Frozen gate pre-registrations can leave a lookback/window unspecified, so a 'none exists' outcome is implement
 - GG-341 — OPEN · LOW _(auto)_: exp_output raw stores are gitignored, so experiment quote/candle files are not reproducible from git (hash in 
-- GG-402 — OPEN · LOW _(auto)_: Shadow runner hardcodes fee_multiplier=1
+- GG-402 — RESOLVED · LOW _(auto)_: Shadow runner hardcodes fee_multiplier=1
 - GG-404 — OPEN · MEDIUM _(auto)_: Live Kalshi quotes can be very wide; shadow scoring must filter on half_spread
 - GG-408 — OPEN · MEDIUM _(auto)_: EXP-027 NFL incumbent has no persisted artifact and is moneyline-only: no head-to-head possible
 - GG-409 — OPEN · LOW _(auto)_: EXP-037 brief's five-branch list was not recoverable from session context
@@ -57,7 +57,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-560 — PARTIALLY RESOLVED · MEDIUM _(auto)_: Kalshi DEMO order writes return HTTP 404 not_found for every order (bot and canary alike) as of 2026-10-11; W6
 - GG-620 — OPEN · MEDIUM _(auto)_: GG-610's "34% injury coverage" was a URL rename (2025-12-22), not missing data
 - GG-624 — WATCH ITEM · LOW _(auto)_: NFL shadow fills' settle-minus-price (+0.39) rests on ~4 correlated games; must not be cited as E2
-- GG-675 — OPEN · MEDIUM _(auto)_: demo_fill_policy swallows audit-row write errors and never retries a failed cancel
+- GG-675 — RESOLVED · MEDIUM _(auto)_: demo_fill_policy swallows audit-row write errors and never retries a failed cancel
 - GG-680 — PARTIALLY RESOLVED · MEDIUM _(auto)_: Remaining non-atomic state/cache writers in src/ and scripts/ (W72.2 follow-up audit)
 - GG-800 — ACCEPTED UNCERTAINTY · MEDIUM _(auto)_: No free field holds pre-snap motion DIRECTION or boundary side (F6 granularity gap)
 - GG-801 — ACCEPTED UNCERTAINTY · LOW _(auto)_: Coverage shell is known on only 55-61% of scrimmage plays, and motion on none before 2022
@@ -91,7 +91,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1897 — OPEN · MEDIUM _(auto)_: Same-game cap has no joint draws: only same market and side merge until 113.3 (W113.1)
 - GG-1958 — OPEN · LOW _(auto)_: Live Terminal "Mac copy" row cannot see the Mac's LAST_RUN.json when the dashboard runs on the box (W121.4)
 - GG-2008 — OPEN · LOW _(auto)_: RIDE board demo caps (500 per event, 150 per day) are copies of real-money constants with no derivation of the
-- GG-2024 — OPEN · LOW _(auto)_: d6_trace_read still resolves fills with budget-capped per-order GETs (pattern sweep of the W134.3 layer-7 fix)
+- GG-2024 — RESOLVED · LOW _(auto)_: d6_trace_read still resolves fills with budget-capped per-order GETs (pattern sweep of the W134.3 layer-7 fix)
 - GG-2034 — OPEN · LOW _(auto)_: The whole-file-read detector cannot see a reader whose path is a parameter (W139.3)
 - GG-2037 — OPEN · MEDIUM _(auto)_: NFL paths that need ESPN fail from 12-04 01:15Z (first game since the block): injury snapshot, in-play pricer,
 - GG-2044 — OPEN · MEDIUM _(auto)_: The NFL matchup book is a one-off snapshot (data through 2026-11-10) with no refresh job: every NFL matchup in
@@ -108,7 +108,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2084 — OPEN · MEDIUM _(auto)_: Two statements of what a Kalshi strike suffix N means: `nfl_engine/forward_test.py` says "YES iff value > N", 
 - GG-2083 — OPEN · LOW _(auto)_: `engine_v2.simulate` documents "ties are broken by a coin flip" but leaves about half of tied draws tied, so h
 - GG-2161 — OPEN · MEDIUM _(auto)_: the NFL price archiver has no pre-slate pull: a game's newest ladder rung is up to ~25 h old when the board-dr
-- GG-2167 — OPEN · LOW _(auto)_: the maker fee lookup returns 0 for a full combo ticker
+- GG-2167 — RESOLVED · LOW _(auto)_: the maker fee lookup returns 0 for a full combo ticker
 - GG-2168 — OPEN · MEDIUM _(auto)_: the W169.1 combo sample drops combos that settled `scalar`, so it understates what a seller paid
 
 ## MLB (18)
@@ -129,7 +129,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-842 — WATCH ITEM · LOW _(auto)_: t4-mlb armed message names only the legacy flag path
 - GG-1342 — WATCH ITEM · LOW _(auto)_: Ride cells have no scored look until MLB resumes: forward looks start 2027-04
 - GG-2053 — OPEN · LOW _(auto)_: `MLB Games Cache Sync` fails every scheduled run in the offseason (`cache last Final 2026-10-28 is >21d behind
-- GG-2065 — OPEN · LOW _(auto)_: visual_tree_data parses fill_join_read with its own regex that lists only ALL / NBA / NFL / NHL / MLB, so the 
+- GG-2065 — RESOLVED · LOW _(auto)_: visual_tree_data parses fill_join_read with its own regex that lists only ALL / NBA / NFL / NHL / MLB, so the 
 - GG-2075 — OPEN · MEDIUM _(auto)_: COMMON_RULES_W154 rule 3 and block 154.4 disagree on NBA / NHL rows before 2026-11-12, so the family CLV reade
 
 ## NBA (16)

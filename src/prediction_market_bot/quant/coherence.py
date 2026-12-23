@@ -9,11 +9,13 @@ test) and does not model fills, queue position, or leg-in risk: a 'net>0' count 
 """
 from __future__ import annotations
 
+from prediction_market_bot.quant import money
 from prediction_market_bot.quant.ladder import parse_ticker
 
 
 def fee(p: float) -> float:
-    return 0.07 * p * (1.0 - p)
+    """The standard per-contract fee (quant.money); legs with a ticker are priced by their series in the basket sum."""
+    return money.fee_k007(p)
 
 
 def _ok_ask(a):
@@ -26,7 +28,7 @@ def _ok_bid(b):
 
 def violation(vtype, event, legs, gross):
     """Attach fee-adjusted net to a gross locked-in credit. legs: list[(ticker, side, price)]."""
-    f = sum(fee(p) for _, _, p in legs)
+    f = sum(money.taker_rate(t, p) for t, _, p in legs)
     return {"type": vtype, "event": event, "legs": tuple((t, s) for t, s, _ in legs), "gross": gross,
             "fees": f, "net": gross - f}
 

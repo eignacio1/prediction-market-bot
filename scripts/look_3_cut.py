@@ -33,7 +33,8 @@ def pull():
     if client is None:
         return None, ab, given, why
     orders, _ = fj.load_placed(ee.LOG)
-    return fj.run(orders, client._get), ab, given, None
+    with fj.pj.fee_version("w92"):  # H-EXEC-4 is frozen: its fee table stays as registered (W172.6)
+        return fj.run(orders, client._get), ab, given, None
 
 
 def cut_rows(res, ab, given):

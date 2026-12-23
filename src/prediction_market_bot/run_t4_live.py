@@ -52,6 +52,7 @@ from typing import Any, Optional
 
 import requests
 
+from prediction_market_bot.quant import money
 from prediction_market_bot.c1_signal_ingestion.ds02_nba_live import (
     LivePlayerState,
     kill_switch_armed,
@@ -663,7 +664,7 @@ def _run_cycle(
                 engine = engine_t4
 
             gross_edge = edge
-            kalshi_fee = 0.07 * mip * (1.0 - mip)  # ADR-0016 taker fee
+            kalshi_fee = money.taker_rate(ticker, mip)  # ADR-0016 taker fee
             net_edge = gross_edge - kalshi_fee
 
             fc_record = {

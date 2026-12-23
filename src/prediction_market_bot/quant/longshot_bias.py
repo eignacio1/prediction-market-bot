@@ -20,10 +20,12 @@ from statistics import NormalDist
 from typing import Iterable, Optional, Sequence
 
 from prediction_market_bot.quant.inference import cluster_bootstrap
-from prediction_market_bot.quant.money import fee_rate
+from prediction_market_bot.quant.money import W92, fee_rate
 
 FADE_LONGSHOT, TAKE_FAVOURITE, BUY_LONGSHOT = "FADE_LONGSHOT", "TAKE_FAVOURITE", "BUY_LONGSHOT"
 ROUTES = (FADE_LONGSHOT, TAKE_FAVOURITE, BUY_LONGSHOT)
+# W172.6: pinned to the table the registered pot-of-gold tests (W122.2, POT-OF-GOLD-W125) were run under.
+FEE_VERSION = W92
 LOW_BUCKETS = ("1-5c", "5-10c", "10-15c")
 HIGH_BUCKETS = ("85-90c", "90-95c", "95-99c")
 BUCKETS = LOW_BUCKETS + HIGH_BUCKETS
@@ -59,9 +61,9 @@ def net_per_contract(series: str, side: str, y: float, yes_bid: float, yes_ask: 
     """Realised net P&L per contract for one entry at the quote: YES at the ask, NO at 1 - bid, minus the exact taker
     fee for `series` (pre-live phase). y is the YES outcome (1/0). The spread is paid by entering at the quote."""
     if side == "yes":
-        return y - yes_ask - fee_rate(series, yes_ask)
+        return y - yes_ask - fee_rate(series, yes_ask, version=FEE_VERSION)
     q = 1.0 - yes_bid
-    return (1.0 - y) - q - fee_rate(series, q)
+    return (1.0 - y) - q - fee_rate(series, q, version=FEE_VERSION)
 
 
 def split_games(game_dates: dict, frac: float = 0.7) -> set:

@@ -81,6 +81,7 @@ _SRC_ROOT = Path(__file__).resolve().parents[2]
 if str(_SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(_SRC_ROOT))
 
+from prediction_market_bot.quant import money
 from prediction_market_bot.c4_risk_engine.risk import RiskEngine
 from prediction_market_bot.c4_risk_engine.staged_order_store import StagedOrderStore
 from prediction_market_bot.c5_execution import kill_switch_state as _ksw  # GG-745
@@ -1466,7 +1467,7 @@ def _run_cycle(
             )
 
             gross_edge = p_t4 - mip - vig
-            kalshi_fee = 0.07 * mip * (1.0 - mip)
+            kalshi_fee = money.taker_rate(ticker, mip)
             net_edge   = gross_edge - kalshi_fee
 
             # GG-067 (SESSION 110): raw per-cycle context, independent of dry_run/fired

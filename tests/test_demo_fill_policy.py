@@ -137,7 +137,7 @@ def test_cancel_failure_is_logged_not_raised(tmp_path):
     c = _client()
     c.cancel_order.side_effect = RuntimeError("net")
     assert pol.cancel_now(c, "O", "P", "T", "unfilled_after_N") is False
-    assert _events(tmp_path)[-1]["event"] == "cancel_failed"
+    assert _events(tmp_path)[-1]["event"] == "cancel_failed_retry"  # GG-675: not final until CANCEL_MAX_ATTEMPTS
 
 
 def test_sweep_overdue_finishes_orphaned_cancels(monkeypatch, tmp_path):
@@ -254,7 +254,7 @@ def test_sweeper_waits_until_due_and_records_failure(tmp_path):
     c.cancel_order.return_value = (False, {"error": "filled"})
     assert pol.sweep_overdue(c) == 0
     assert pol.sweep_overdue(c, now_ts=time.time() + 700) == 1
-    assert _events(tmp_path)[-1]["event"] == "cancel_failed"
+    assert _events(tmp_path)[-1]["event"] == "cancel_failed_retry"
 
 
 def test_sweeper_overdue_pending_detects_work(tmp_path):
@@ -451,7 +451,7 @@ def test_cancel_404_but_still_resting_or_get_failed_stays_failure(tmp_path, monk
     assert pol.cancel_now(c, "O2", "P", "T", "x") is False
     c.cancel_order.return_value = (False, {"error": "HTTP 500", "body": ""})
     assert pol.cancel_now(c, "O3", "P", "T", "x") is False
-    assert [e["event"] for e in _events(tmp_path)] == ["cancel_failed"] * 3
+    assert [e["event"] for e in _events(tmp_path)] == ["cancel_failed_retry", "cancel_failed_retry", "cancel_failed"]
 
 
 # ---- W77.1 / GG-841: cancel_now retries exchange 5xx; transient failures stay pending ----
@@ -478,7 +478,7 @@ def test_cancel_now_does_not_retry_code_side_failure(tmp_path, monkeypatch):
     assert pol.cancel_now(c, "o1", "p1", "T", "r") is False
     assert c.cancel_order.call_count == 1
     last = json.loads((tmp_path / "l.jsonl").read_text().splitlines()[-1])
-    assert last["event"] == "cancel_failed" and "venue_transient" not in last
+    assert last["event"] == "cancel_failed_retry" and "venue_transient" not in last  # GG-675: sweeper tries again
 
 
 def test_exhausted_5xx_stays_pending_for_next_sweep_until_cap(tmp_path, monkeypatch):

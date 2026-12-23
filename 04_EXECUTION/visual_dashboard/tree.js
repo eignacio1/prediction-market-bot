@@ -288,7 +288,7 @@ function cardLimb(Lm){
   h+='<div style="margin-bottom:4px"><span class="pill'+(L.sap==='silent'?' bad':'')+'">'+esc(sapWord)+'</span></div>';
   h+='<h4>Cells by status</h4><div>'+['active','logging','blocked','dark','bud'].filter(function(k){ return cn[k]; }).map(function(k){ return '<span class="pill">'+esc(k)+' '+cn[k]+'</span>'; }).join('')+(cn.degraded?'<span class="pill warn">an arm silent '+cn.degraded+'</span>':'')+(cn.silent?'<span class="pill bad">silent '+cn.silent+'</span>':'')+(cn.fruit?'<span class="pill" style="border-color:var(--good)">fruit '+cn.fruit+'</span>':'<span class="pill">fruit 0</span>')+'</div>'+srcTag('registry');
   if(L.arms.length){ h+='<h4>Arms</h4><div>'+L.arms.map(armState).join('')+'</div>'+srcTag('silent'); }
-  if(L.fills){ var q=L.fills; h+='<h4>Demo orders since the epoch</h4><div>'+esc(q.placed)+' placed · '+esc(q.filled)+' filled · per filled contract '+esc(q.e2_gross)+' before fees, '+esc(q.e2_net)+' after (n '+esc(q.e2_n)+')</div><div class="sub">far below any judged n; not a verdict</div>'+srcTag('fills'); }
+  if(L.fills){ var q=L.fills, line=function(r){ return esc(r.placed)+' placed · '+esc(r.filled)+' filled · per filled contract '+esc(r.e2_gross)+' before fees, '+esc(r.e2_net)+' after (n '+esc(r.e2_n)+')'; }; h+='<h4>Demo orders since the epoch</h4>'; if(q.placed!==undefined){ h+='<div>'+line(q)+'</div>'; } (q.taker||[]).forEach(function(t){ h+='<div>Taker, its own row ('+esc(t.name)+'): '+line(t)+'</div>'; }); h+='<div class="sub">far below any judged n; not a verdict</div>'+srcTag('fills'); }
   h+='<h4>Families</h4><div>'+Lm.branches.map(function(b){ return goLink('branch:'+b.id,b.data.label); }).join(' · ')+'</div>';
   return h;
 }

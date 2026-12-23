@@ -28,11 +28,14 @@ def test_exact_tie_not_pushed_up():
     assert fee("KXNFLGAME", 0.50, 100) == 1.75  # no float-noise bump to 1.7501
 
 
-def test_mlb_prelive_half_live_full():
-    assert fee_multiplier("KXMLBTOTAL-26OCT01", "taker", "prelive") == 0.5
-    assert fee_multiplier("KXMLBTOTAL", "taker", "live") == 1.0
-    assert fee_rate("KXMLBTOTAL", 0.5, "taker", "prelive") == pytest.approx(0.5 * fee_k007(0.5))
-    assert fee_rate("KXMLBTOTAL", 0.5, "taker", "live") == pytest.approx(fee_k007(0.5))
+HALF = "2026-10-01T00:00:00Z"  # inside MLB's half-fee window (2026-08-07 to 2026-12-14)
+
+
+def test_mlb_prelive_half_live_full_on_the_half_fee_dates():
+    assert fee_multiplier("KXMLBTOTAL-26OCT01", "taker", "prelive", at=HALF) == 0.5
+    assert fee_multiplier("KXMLBTOTAL", "taker", "live", at=HALF) == 1.0
+    assert fee_rate("KXMLBTOTAL", 0.5, "taker", "prelive", at=HALF) == pytest.approx(0.5 * fee_k007(0.5))
+    assert fee_multiplier("KXMLBTOTAL", "taker", "prelive") == 1.0  # today
 
 
 def test_nfl_taker_equals_k007():
@@ -42,10 +45,11 @@ def test_nfl_taker_equals_k007():
 
 def test_maker_defaults_and_overrides():
     assert fee("KXMLBTOTAL", 0.5, 100, "maker") == 0.0       # taker-only on the web page
-    assert fee("KXUNLISTED", 0.5, 100, "maker") == 0.0       # unlisted: maker 0
+    assert fee("KXUNLISTED", 0.5, 100, "maker") == pytest.approx(0.4375)  # unlisted: standard maker, counted, never zero
     assert fee("KXUNLISTED", 0.5, 100, "taker") == pytest.approx(1.75)
     assert fee("KXMVE-X", 0.5, 100, "maker") == pytest.approx(0.875)  # M=2
-    assert fee("KXMLBGAME", 0.5, 100, "maker", "prelive") == pytest.approx(0.2188)
+    assert fee("KXMLBGAME", 0.5, 100, "maker", "prelive", at=HALF) == pytest.approx(0.2188)
+    assert fee("KXMLBGAME", 0.5, 100, "maker") == pytest.approx(0.4375)
 
 
 def test_zero_fee_series():

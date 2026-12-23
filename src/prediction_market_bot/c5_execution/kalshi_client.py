@@ -927,9 +927,8 @@ class KalshiMarketClient:
 
             ok, data = self._get("/markets", params=params)
             if not ok:
-                if not all_raw:
-                    return False, DS02Snapshot(fetched_at=_utc_now(), markets=[])
-                break
+                _count_failed_read(series_ticker, len(all_raw), data)
+                return False, DS02Snapshot(fetched_at=_utc_now(), markets=[])
 
             page = data.get("markets", [])
             all_raw.extend(page)
@@ -997,9 +996,8 @@ class KalshiMarketClient:
 
             ok, data = self._get("/markets", params=params)
             if not ok:
-                if not all_raw:
-                    return False, GameMarketSnapshot(fetched_at=_utc_now(), markets=[])
-                break
+                _count_failed_read(series_ticker, len(all_raw), data)
+                return False, GameMarketSnapshot(fetched_at=_utc_now(), markets=[])
 
             page = data.get("markets", [])
             all_raw.extend(page)
@@ -1308,6 +1306,19 @@ class KalshiMarketClient:
     def get_order(self, order_id: str) -> tuple[bool, Any]:
         """Authenticated GET of one order (status / fill counts)."""
         return self._get(f"/portfolio/orders/{order_id}", authenticated=True)
+
+
+PARTIAL_READS = 0  # GG-675: market lists this process threw away because a later page failed
+
+
+def _count_failed_read(series_ticker: str, rows_read: int, data: Any) -> None:
+    """GG-675: a market list whose pagination failed is not a market list. The caller gets ok=False; a failure after
+    the first page is also counted, because it used to be returned as the complete board."""
+    global PARTIAL_READS
+    if rows_read:
+        PARTIAL_READS += 1
+    logger.error("GG-675: %s market read FAILED after %d rows (partial reads this process: %d): %s",
+                 series_ticker, rows_read, PARTIAL_READS, data)
 
 
 def _utc_now() -> str:
