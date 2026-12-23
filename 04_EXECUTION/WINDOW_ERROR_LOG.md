@@ -729,3 +729,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** 172.1-172.4 were told to use `quant/money.py`. Its table gives zero maker fee on NBA game / spread / total, NFL spread / total and NHL game, and half fees on MLB (raised back to full 12-14). The file's own note says the maker gap exists; the window read the function, not the note. 172.1 and 172.2 judge maker net, so the error went straight at their verdicts.
 - **Fixed:** an addendum with the endpoint's fees for the four blocks, the same hour; 172.6 rebuilds the table from the endpoint and makes an unlisted series loud.
 - **Now enforced** (operator 18:42 PT: "that needs to be wired shut prior to me sending any blocks to the terms"): `wave_preflight_check.py` reads every code and data file under a block's Inputs, and the data files a module loads. A file that warns about itself, or that an OPEN gap names, fails the wave until the block answers it in `Known limits:`. Run on Wave 172 it flags this fee table in all three blocks that listed it.
+
+## W131 - 2026-12-23 04:48Z (SW-12) - Wave 172 pushed on a CLEAN prepush that could not see the failure; one CI round lost
+- **What:** CI failed 1 of 9,252 tests on #878 (a registry note compared with its October copy). Prepush picked tests only for changed code, never for changed data files, and dropped matches past 60 without saying so. Four earlier misses were patched one test at a time.
+- **Fixed:** `scripts/prepush_check.py` now selects tests by the name of every changed data or doc file and prints what its cap leaves out. Test: `tests/test_prepush_selects_data_tests.py`.
+- **Rule:** none new. A second one-off patch to the same check means fix the check.

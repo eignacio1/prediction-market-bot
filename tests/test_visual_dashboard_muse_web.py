@@ -31,6 +31,13 @@ def test_bad_state_is_rejected_not_drawn(tmp_path, monkeypatch):
     assert bvd.muse_web()["ok"] is False
 
 
+# Notes corrected since the move, old text -> new text. A note changes here on purpose or the test fails.
+AMENDED = {  # W172.6 (2026-12-23): the fee table was rebuilt from Kalshi; the old one is kept for pinned scorers
+    "R-068 is in the bot's code: quant/kalshi_fees.json - every net is after the exact fee":
+        "R-068 is in the bot's code: quant/kalshi_fees_w92.json (pinned scorers); current fees come from Kalshi's endpoint",
+}
+
+
 def test_registry_web_matches_the_superseded_json():
     """The move was lossless: same 39 spokes, same states and notes as the history file."""
     old = json.loads(OLD.read_text())
@@ -42,7 +49,7 @@ def test_registry_web_matches_the_superseded_json():
     for sp in old["spokes"]:
         n = by[key(sp)]
         assert n["states"] == sp["states"] and n["tickets"] == sp["tickets"] and n["taxonomy"] == sp.get("taxonomy")
-        assert n["notes"] == sp.get("notes", [""] * len(old["rings"]))
+        assert n["notes"] == [AMENDED.get(x, x) for x in sp.get("notes", [""] * len(old["rings"]))]
     assert new["rings"] == old["rings"] and new["about"] == old["about"]
 
 
