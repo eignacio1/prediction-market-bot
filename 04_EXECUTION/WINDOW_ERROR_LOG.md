@@ -719,3 +719,13 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fixed:** correction drafted for Earl to send before Wed 3:30 PM PT; intake now refuses a goalie id the reader cannot join; a -v2 file is stored under the plain day name.
 - **Also:** the NBA lineup reader (`nba_engine/availability.py`, built, switched off) reads one row per game; Muse writes one row per player. The window told Earl no lineup reader existed. It now converts, tested on all 30 teams.
 - **Rule:** none new. A format message names the exact id per family, taken from the reader's join.
+
+## W128 - 2026-12-23 02:28Z (SW-12) - pushed to main with a failed prepush check
+- **What:** commit, prepush and push ran as one chained command, so the push went out although `rolling_backlog.py --check` had failed (the generated ROLLING_BACKLOG.md was stale). Main's guard was red until the next push.
+- **Fixed:** the file is regenerated; the push now runs only when prepush exits 0.
+- **Rule:** none new (WINDOW_RULES 6). Chain with `&&`, never `;`, between prepush and push.
+
+## W129 - 2026-12-23 02:45Z (SW-12) - Wave 172 sent four blocks to a fee table nobody had checked against Kalshi
+- **What:** 172.1-172.4 were told to use `quant/money.py`. Its table gives zero maker fee on NBA game / spread / total, NFL spread / total and NHL game, and half fees on MLB (raised back to full 12-14). The file's own note says the maker gap exists; the window read the function, not the note. 172.1 and 172.2 judge maker net, so the error went straight at their verdicts.
+- **Fixed:** an addendum with the endpoint's fees for the four blocks, the same hour; 172.6 rebuilds the table from the endpoint and makes an unlisted series loud.
+- **Now enforced** (operator 18:42 PT: "that needs to be wired shut prior to me sending any blocks to the terms"): `wave_preflight_check.py` reads every code and data file under a block's Inputs, and the data files a module loads. A file that warns about itself, or that an OPEN gap names, fails the wave until the block answers it in `Known limits:`. Run on Wave 172 it flags this fee table in all three blocks that listed it.
