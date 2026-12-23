@@ -10157,3 +10157,72 @@ GG-2163 pointed the default there, and the live `nba_engine` crons pass the same
 **Measure:** NBA games with draws on the box (0 / 3 on 12-22).
 **Resolved 2026-12-21 (W169.3):** box result `20261222T051905Z_board_draws_scratch_run`: NBA built 3 of 3 and wrote 3, peak RSS 220 MB. Cause (inferred from timing): the producer default `data/raw/nba` held no parquet until b339a26 (GG-2163, merged 04:05Z) moved it to `exp_output/NBA_EVENTS/raw`; the failing run at 04:07Z most likely ran before the box deployed it. On-demand refresh of the current-season table: box key `nba_current_season_refresh` (the 12:33Z and 15:46Z crons already run it).
 
+### GG-755 — Fee formula inlined at 9 src sites plus a second fee model (GG-673 grew from 7)
+
+**Status:** RESOLVED (W172.6, 2026-12-22) · **Severity:** MEDIUM
+**Resolution (W172.6):** All `src/` sites take the fee from `quant/money.py`; an AST test fails on a new hand-written one. `fee_kmult` stays as a registered EXP-037 candidate, not the charged fee. About 20 hand-written copies remain in `scripts/` (mostly one-off studies), outside this gap's `src/` scope. No devig helper was built. Evidence: `12_EXPLORATORY/fees_exact/RESULT_W172_6.md`.
+
+B74-A L5. `0.07*p*(1-p)` at `run_mlb_paper_trade.py:915`, `run_paper_trade.py:589`, `run_t4_mlb_live.py:1459`, `run_pregame.py:370`, `run_mlb_pregame.py:434`, `run_t2_mlb_sameday.py:450`, `run_t4_live.py:666`, `c5_execution/paper_trader.py:521,813`; `pregame_shadow/fees.py` is a separate source (`fee_kmult` uses an INFERRED 0.035 coefficient) imported only by the shadow runner and scoring. About 17 more copies in scripts. No devig helper exists in src. Pillar: EXECUTION (E2). Proposed fix: one `c5_execution/fees.py`, import everywhere, a test that fails on a new inline copy (Hard Rule 13 sweep).
+
+### GG-402 — Shadow runner hardcodes fee_multiplier=1
+
+**Status:** RESOLVED (W172.6, 2026-12-22) · **Severity:** LOW
+**Resolution (W172.6):** Multipliers now come from Kalshi's `/series` endpoints (`scripts/refresh_kalshi_fees.py`): NBA / NFL / NHL taker multiplier is 1, and 0.5 applied only to MLB, 08-07 to 12-14. `fee_kmult`'s 0.035 is labelled as a registered candidate, not a fee. Evidence: `12_EXPLORATORY/fees_exact/RESULT_W172_6.md`.
+
+**Current state (2026-10-08, W59.1):** Verified: pregame_shadow/fees.py l.4 states the fee coefficient is INFERRED (0.07*0.5*q*(1-q)), not sourced from the venue schedule. **Next:** Pull the Kalshi fee schedule and replace the inferred coefficient or cite it.
+
+<details>
+<summary>Full record ▸</summary>
+
+| Field | Detail |
+|---|---|
+| Gap ID | GG-402 |
+| Category | Correctness |
+| What was found | fee_multiplier=1 was verified 2026-10-02 but is hardcoded; must be re-read from the series endpoint before any CANDIDATE call. |
+| Source | EXP036 results GAP 4 |
+| Disposition | Registered by 49.3 (registration only, no investigation). |
+
+</details>
+
+### GG-675 — demo_fill_policy swallows audit-row write errors and never retries a failed cancel
+
+**Status:** RESOLVED (W172.6, 2026-12-22) · **Severity:** MEDIUM
+**Resolution (W172.6):** A failed audit write is printed and counted, a failed cancel is retried up to 3 times then recorded `cancel_failed`, a partial market read returns ok=False; `tests/test_w172_6_order_log.py`. Not yet seen on the box. Evidence: `12_EXPLORATORY/fees_exact/RESULT_W172_6.md`.
+
+W71.H1 L1. demo_fill_policy.py append_log `except OSError: pass` drops E1/E3 evidence rows silently; CANCEL_DONE_EVENTS includes cancel_failed so a failed cancel is not retried and the order may rest (GG-623 covers the 404 cause, not this design). kalshi_client.py:897-915 pagination returns a partial board as ok=True on a mid-page failure. Fix: stderr log plus counter alarm; bounded cancel retry; return ok=False on partial. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
+
+### GG-1773 — `live.run()` loads history and calibrates before checking for pending events, so every cron fire pays full memory
+**Status:** RESOLVED · **Severity:** MEDIUM
+
+W102.1, 2026-11-05. Each ~500 MB runner pays full load even when no event is in its tip-60 window; on the 961 MB box that feeds the OOM burst. Not changed (frozen runner logic). Catch-up process only runs stale arms; the root cost remains.
+
+**Resolved (W172.7, 2026-12-22):** the three `nba_engine` live arms load history and calibrate only when a chosen event has a quote; the NHL staked and NFL pregame runners build their forecaster on first use. `tests/test_w172_7_lazy_load.py` proves a pass with nothing due loads nothing. A due pass is unchanged. Box peak not yet measured (tracked under GG-2030).
+
+### GG-2024 — d6_trace_read still resolves fills with budget-capped per-order GETs (pattern sweep of the W134.3 layer-7 fix)
+**Status:** RESOLVED (W172.6, 2026-12-22) · **Severity:** LOW
+**Resolution (W172.6):** `d6_trace_read.py` counts fills from the complete fill join (`d6_read.join_fills_for`); `tests/test_w172_6_readers.py`. Evidence: `12_EXPLORATORY/fees_exact/RESULT_W172_6.md`.
+
+W134.3, 2026-11-30. `d6_read` now reads layer 7 from the complete fill join (`fill_join`), because per-order `lookup_fill` GETs returned "unretrievable" under the 420 s budget and a cell (NBA_TEAM_TOTAL|T2) fell out of D6 (18 -> 17 between the 11-26 and 11-29 reads). `scripts/d6_trace_read.py` still uses the per-order path, so its trace can disagree with `d6_read`. Fix: same `join_fills_for` swap, read-only. Not done in this session to keep the change to one reader.
+
+### GG-2059 — The NFL in-play silent-arm probe would read OK on `apisports_capture.jsonl` alone: it excludes only `pass_log.jsonl` (W148.5)
+**Status:** RESOLVED · **Severity:** MEDIUM
+
+W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by the newest `ts_utc` in `data/shadow/nfl_inplay/*.jsonl` except `pass_log.jsonl`. With `PM_NFL_INPLAY_SOURCE=apisports` the same directory also gets `apisports_capture.jsonl` (one row per live game per poll, from kickoff) and `_apisports_state.json` (not jsonl). Capture rows are written at every poll in Q1-Q4 whether or not a T5 price is made, so with the timer unit undeclared (stage 1 of the flip) the probe reads healthy while no `*_T5.jsonl` row exists, the exact failure the `pass_log.jsonl` exclusion was added to prevent (W140.1). Not fixed here: the block says rebase on #737 before touching `silent_arms.py` and #737 was still a draft at 12-05 14:30 PT. **Fix:** exclude `apisports_capture.jsonl` in the same list comprehension (and add it to its test), in the change that flips the source. **Closes when** a flag-on pass with captures and no T5 row reads SILENT or CLOCK_UNVERIFIED in the probe. Companion: B1H counts T5 cells by their exact `nfl_<family>_T5.jsonl` file, so it is not fooled by the capture file.
+
+**Resolved (W172.7, 2026-12-22):** the `nfl_inplay_shadow` arm now excludes `apisports_capture.jsonl` as well as `pass_log.jsonl` (`silent_arms.NFL_INPLAY_NOT_PRICES`); `tests/test_silent_arms.py::test_w172_7_inplay_capture_and_pass_rows_do_not_read_as_priced`. NHL in-play writes no capture file.
+
+### GG-2065 — visual_tree_data parses fill_join_read with its own regex that lists only ALL / NBA / NFL / NHL / MLB, so the earned-leaf taker row never reaches the visual tree page (found by W152.4)
+**Status:** RESOLVED (W172.6, 2026-12-22) · **Severity:** LOW
+**Resolution (W172.6):** `visual_tree_data._parse_fill_join` uses `distance_to_optimum.parse_fill_join`, so every row including TAKER rows is read; `tests/test_w172_6_readers.py`. Evidence: `12_EXPLORATORY/fees_exact/RESULT_W172_6.md`.
+**Opened:** 2026-12-07 · W152.4 · **Pillar:** EXECUTION
+**What:** `scripts/visual_tree_data.py` `_parse_fill_join` (~143-150) reads the fill_join_read box result with `^(ALL|NBA|NFL|NHL|MLB)\s+...`. After W152.4 the taker's `TAKER NFL spread earned-leaf taker ...` line does not match, which is the safe direction (the NFL line no longer holds taker fills), but the page therefore shows no taker row at all: E1-E3 are honest there, and the earned leaf's own fills are invisible on that page. Nothing is wrong before the 12-08 flip.
+**Fix (not done here):** outside 152.4's ownership list; parse the `TAKER` line (same shape as `distance_to_optimum._FJ_TAKER_RE`) and show it as its own row.
+
+### GG-2167 — the maker fee lookup returns 0 for a full combo ticker
+**Status:** RESOLVED (W172.6, 2026-12-22) · **Severity:** LOW (no live `src/` caller passing combo tickers found by grep)
+**Resolution (W172.6):** `fee_multiplier` prices a full combo ticker and its shards as their own series from Kalshi's endpoint (maker charged on KXMVECROSSCATEGORY and the multi-game combo, free on KXMVENBASINGLEGAME); test `test_combo_ticker_and_shard_priced_as_their_series`. The combo maker formula is not yet checked against a real maker fill. Evidence: `12_EXPLORATORY/fees_exact/RESULT_W172_6.md`.
+**Opened:** 2026-12-22 · W171.2 · **Pillar:** PROOF
+**What:** `quant/money.py` `fee_multiplier` keys on `series.split("-")[0]`. The fee table has `KXMVE`; combo tickers begin `KXMVECROSSCATEGORY-...` (and siblings), which are unlisted, so `fee_rate(..., side="maker")` returns 0.0 where `KXMVE` returns 0.0016625 at 5c.
+**Fix:** map the combo series prefixes to `KXMVE`, with a test; first confirm the multiplier against a real combo maker fill or the fee schedule.
+**Close when:** `fee_rate` on a full combo ticker equals `fee_rate("KXMVE", ...)` or the schedule shows combos are free for makers.
+
