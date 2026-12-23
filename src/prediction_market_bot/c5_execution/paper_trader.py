@@ -59,6 +59,7 @@ except ImportError:  # pragma: no cover - non-POSIX fallback
 
 import pandas as pd
 
+from prediction_market_bot.quant import money
 from prediction_market_bot.atomic_io import (
     LedgerCorruptError, LedgerWriteError, alarm, atomic_write_json, quarantine,
 )
@@ -552,7 +553,7 @@ class PaperTrader:
             # ADR-0016: approval["gross_edge"] is pre-fee; "edge" is net-of-fee.
             # Prefer explicit gross_edge key; fall back to edge for backward compat.
             gross_edge = float(approval.get("gross_edge", approval.get("edge", 0.0)))
-            fee_per_contract = round(0.07 * mid_price * (1.0 - mid_price), 6)
+            fee_per_contract = round(money.taker_rate(kalshi_ticker, mid_price), 6)
             # gross_edge is stored signed YES-direction (ADR-0016); NO bets have
             # negative gross_edge, so it must be flipped before applying the fee
             # to get the bet's true, direction-effective edge. GG-077: this flip
@@ -855,7 +856,7 @@ class PaperTrader:
             pnl = round(exit_proceeds - size, 4)
 
             # Exit taker fee (notional in paper mode — not deducted from P&L per T-151)
-            exit_fee_per_contract = round(0.07 * exit_mip * (1.0 - exit_mip), 6)
+            exit_fee_per_contract = round(money.taker_rate(pos.get("kalshi_ticker"), exit_mip), 6)
 
             # Remove from open positions
             self._state["open_positions"] = [

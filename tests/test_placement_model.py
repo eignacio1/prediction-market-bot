@@ -39,10 +39,10 @@ def test_no_selection_when_fills_are_a_random_subset():
 
 
 def test_option_choice_rest_touch_wins_when_fills_are_good_and_crossing_pays_the_spread():
-    # price 0.5, every order wins 55% -> rest_touch per order = P(fill) * (0.55 - 0.5 - 0 maker fee) = 0.5 * 0.05 = 0.025
+    # price 0.5, every order wins 55% -> rest_touch per order = P(fill) * (0.55 - 0.5 - 0.0044 maker fee on NBA game lines, W172.6) = 0.0228
     rs = [_rec("RIDE", i % 2 == 0, (i // 2) % 20 < 11) for i in range(400)]
     o = pm.option_table(rs)["RIDE"]
-    assert math.isclose(o["rest_touch"]["net"], 0.025, abs_tol=1e-4)
+    assert math.isclose(o["rest_touch"]["net"], 0.0228, abs_tol=1e-4)
     # cross buys at 0.52 and pays the taker fee: 0.55 - 0.52 - fee_rate(0.52, taker)
     from prediction_market_bot.quant import money
     assert math.isclose(o["cross"]["net"], 0.55 - 0.52 - money.fee_rate("KXNBAGAME", 0.52, "taker"), abs_tol=1e-4)

@@ -23,6 +23,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import sys
 import threading
 import time
 from collections import Counter
@@ -195,15 +196,22 @@ def _utcnow() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+LOG_WRITE_FAILURES = 0  # GG-675: audit rows this process could not write
+
+
 def append_log(event: dict[str, Any]) -> None:
-    """Best-effort append; a logging failure must never block or alter an order."""
+    """Append one audit row. A logging failure never blocks or alters an order, but it is printed to stderr with the
+    row itself (so the journal keeps it) and counted in LOG_WRITE_FAILURES."""
     try:
         p = log_path()
         p.parent.mkdir(parents=True, exist_ok=True)
         with open(p, "a") as fh:
             fh.write(json.dumps({"ts": _utcnow(), **event}, default=str) + "\n")
-    except OSError:
-        pass
+    except OSError as e:
+        global LOG_WRITE_FAILURES
+        LOG_WRITE_FAILURES += 1
+        print(f"DEMO_FILL_LOG_WRITE_FAILED count={LOG_WRITE_FAILURES} error={e!r} row={json.dumps(event, default=str)}",
+              file=sys.stderr, flush=True)
 
 
 def assigned(position_id: str) -> bool:
@@ -366,6 +374,7 @@ CANCEL_5XX_BACKOFF_ENV = "DEMO_CANCEL_5XX_BACKOFF_S"
 DEFAULT_CANCEL_5XX_RETRIES = 3
 DEFAULT_CANCEL_5XX_BACKOFF_S = 1.0
 SWEEP_MAX_TRANSIENT = 6  # venue-transient cancel failures per order after which the sweeper stops re-trying it
+CANCEL_MAX_ATTEMPTS = 3  # GG-675: tries per order for a non-venue cancel failure before it is final
 _TRANSIENT_EXC_NAMES = frozenset({"Timeout", "ReadTimeout", "ConnectTimeout", "ConnectionError", "ChunkedEncodingError"})
 
 
@@ -381,10 +390,12 @@ def is_venue_transient(data: Any) -> bool:
     return err in _TRANSIENT_EXC_NAMES or err.startswith("transient error")
 
 
-def cancel_now(client: Any, order_id: str, position_id: str, ticker: str, reason: str) -> bool:
+def cancel_now(client: Any, order_id: str, position_id: str, ticker: str, reason: str, prior_failures: int = 0) -> bool:
     """Cancel one order. GG-841: an exchange 5xx / network blip is retried with exponential backoff
     (DEMO_CANCEL_5XX_RETRIES extra attempts); if it still fails, the cancel_failed row carries
-    ``venue_transient: true`` so sweep_overdue keeps the order open and the report counts it apart."""
+    ``venue_transient: true`` so sweep_overdue keeps the order open and the report counts it apart.
+    GG-675: any other failure is written as ``cancel_failed_retry`` (still pending, so the sweeper tries again)
+    until CANCEL_MAX_ATTEMPTS, when it is written as the final ``cancel_failed``."""
     retries = int(_float_env(CANCEL_5XX_RETRIES_ENV, DEFAULT_CANCEL_5XX_RETRIES))
     backoff = _float_env(CANCEL_5XX_BACKOFF_ENV, DEFAULT_CANCEL_5XX_BACKOFF_S)
     attempt = 0
@@ -409,6 +420,13 @@ def cancel_now(client: Any, order_id: str, position_id: str, ticker: str, reason
            "position_id": position_id, "ticker": ticker, "reason": reason, "response": data}
     if not ok and is_venue_transient(data):
         row["venue_transient"] = True
+    elif not ok:
+        row["attempt"] = prior_failures + 1
+        if prior_failures + 1 < CANCEL_MAX_ATTEMPTS:
+            row["event"] = "cancel_failed_retry"
+    if not ok:
+        print(f"DEMO_FILL_CANCEL_FAILED event={row['event']} order_id={order_id} ticker={ticker} response={data}",
+              file=sys.stderr, flush=True)
     append_log(row)
     return ok
 
@@ -422,6 +440,7 @@ def pending_cancels(p: Optional[Path] = None) -> dict[str, dict]:
     sched: dict[str, dict] = {}
     done: set[str] = set()
     transient: Counter = Counter()
+    failed: Counter = Counter()  # GG-675: cancel_failed_retry rows per order
     # W131.2 / GG-2014: stream the log (the sweeper calls this every 10 s). W153.1 / GG-2060: hold only what is still pending.
     # The old loop kept the full cancel_scheduled record of EVERY order ever logged and filtered at the end (121 MB heap on a
     # 116 MB log of 88k orders). Now a record is dropped the moment its order is done, and a scheduled row for an order already
@@ -446,9 +465,14 @@ def pending_cancels(p: Optional[Path] = None) -> dict[str, dict]:
                 if transient[oid] >= SWEEP_MAX_TRANSIENT:
                     done.add(oid)
                     sched.pop(oid, None)
+            elif ev == "cancel_failed_retry":
+                failed[oid] += 1
             elif ev in CANCEL_DONE_EVENTS:
                 done.add(oid)
                 sched.pop(oid, None)
+    for oid, k in failed.items():
+        if oid in sched:
+            sched[oid]["failures"] = k
     return sched
 
 
@@ -459,6 +483,7 @@ def sweep_overdue(client: Any, now_ts: Optional[float] = None) -> int:
     n = 0
     for oid, r in pending_cancels().items():
         if r.get("due_ts", 0) <= now_ts:
-            cancel_now(client, oid, r.get("position_id", ""), r.get("ticker", ""), "sweep_overdue")
+            cancel_now(client, oid, r.get("position_id", ""), r.get("ticker", ""), "sweep_overdue",
+                       prior_failures=r.get("failures", 0))
             n += 1
     return n

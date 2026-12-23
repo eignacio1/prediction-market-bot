@@ -141,13 +141,28 @@ def _parse_silent(text):
 
 
 def _parse_fill_join(text):
-    out = {}
-    for line in _fenced(text).splitlines():
-        m = re.match(r"^(ALL|NBA|NFL|NHL|MLB)\s+(?:all\s+)?placed\s+(\d+).*?filled\s+(\d+).*?E2 (\S+)/(\S+) \(n([\d.]+)\)", line)
-        if m:
-            out[m.group(1)] = {"placed": int(m.group(2)), "filled": int(m.group(3)), "e2_gross": m.group(4), "e2_net": m.group(5),
-                               "e2_n": float(m.group(6))}
-    return out or None
+    """GG-2065: every row of the fill join (ALL, sports, books, the earned-leaf TAKER row), through the one parser distance_to_optimum
+    uses, so the two readers cannot drift. A taker row is nested under its sport as its own row, never added into the sport's numbers."""
+    here = str(pathlib.Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import distance_to_optimum as dto
+    r = dto.parse_fill_join(text)
+    if r is None:
+        return None
+
+    def row(x):
+        return {"placed": x["placed"], "filled": x["filled"], "e2_gross": "-" if x["E2_before_fees"] is None else str(x["E2_before_fees"]),
+                "e2_net": "-" if x["E2_after_fees"] is None else str(x["E2_after_fees"]), "e2_n": x["E2_contracts"]}
+
+    out = {"ALL": row(r["all"])}
+    out.update({sport: row(x) for sport, x in r["sports"].items()})
+    for x in r["taker"]:
+        sport = x["book"].split()[0]
+        out.setdefault(sport, {}).setdefault("taker", []).append(dict(row(x), name=x["book"]))
+    if r["books"]:
+        out["books"] = [dict(row(x), name=x["book"]) for x in r["books"]]
+    return out
 
 
 def _parse_mem(text):

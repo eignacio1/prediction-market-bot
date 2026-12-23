@@ -61,6 +61,7 @@ os.environ["BOT_C4_ACTIVE"] = "true"
 
 from collections import defaultdict
 
+from prediction_market_bot.quant import money
 from prediction_market_bot.c1_signal_ingestion.ingestion import (
     NBAIngestionClient,
     SEASON_TYPE_REGULAR,
@@ -586,7 +587,7 @@ def main() -> None:
             mid  = mkt.mid_price
             half = mkt.half_spread
             gross_edge = p_threshold - mid - half
-            kalshi_fee = 0.07 * mid * (1.0 - mid)  # ADR-0016 taker fee
+            kalshi_fee = money.taker_rate(mkt.ticker, mid)  # ADR-0016 taker fee
             edge = gross_edge - kalshi_fee           # net-of-fee edge (T1 base)
             t1_edge   = edge
             t3_signal = t3_signals.get(mkt.ticker, "NEUTRAL")

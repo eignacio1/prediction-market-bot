@@ -653,11 +653,11 @@ layer = "none"
 reaches_tree = false
 updated = "2026-12-09"
 cadence_days = 0
-notes = "Muse archive group: Kalshi venue data (all four sports). No bot code reads its records. W154.3 correction by import path: the fee multipliers in quant/kalshi_fees.json were copied from this group's R-068 fee cards (sources/kalshi-fees/) and are read at run time by quant/money.py (fee) and decision_trees/placement_branch.py. A copy of constants, not a read of the archive's files; the other Kalshi cards (depth history, open interest, trade prints) have no reader. A cost input, not a tree split: left unlisted as a consumer so the reaching-a-tree count is not moved (asset_registry.py ties any declared consumer in decision_trees/ to reaches_tree). The mapping counts it in MUSE_CONSUMERS.toml."
+notes = "Muse archive group: Kalshi venue data (all four sports). No bot code reads its records. W154.3 correction by import path: the fee multipliers in quant/kalshi_fees_w92.json were copied from this group's R-068 fee cards (sources/kalshi-fees/) and are read by quant/money.py only for scorers pinned to version w92 (W172.6: the current quant/kalshi_fees.json comes from Kalshi's /series endpoints). A copy of constants, not a read of the archive's files; the other Kalshi cards (depth history, open interest, trade prints) have no reader. A cost input, not a tree split: left unlisted as a consumer so the reaching-a-tree count is not moved (asset_registry.py ties any declared consumer in decision_trees/ to reaches_tree). The mapping counts it in MUSE_CONSUMERS.toml."
 web_name = "Kalshi venue data (all four sports)"
 web_tickets = "R-068 · R-072 · R-073 · R-074 · R-075 · R-076 · R-108 · R-109"
 web_states = ["built", "future", "future", "built", "built"]
-web_notes = ["CLOSED: R-068 fees verbatim, R-072 full trade tape, R-073 no published rate limit, R-074 liquidity programs. Queued: R-075 combos, R-076 in-game halts, R-108 open interest, R-109 depth history", "", "", "The bot fetches Kalshi itself; R-072 / R-073 unblocked its history pulls", "R-068 is in the bot's code: quant/kalshi_fees.json - every net is after the exact fee"]
+web_notes = ["CLOSED: R-068 fees verbatim, R-072 full trade tape, R-073 no published rate limit, R-074 liquidity programs. Queued: R-075 combos, R-076 in-game halts, R-108 open interest, R-109 depth history", "", "", "The bot fetches Kalshi itself; R-072 / R-073 unblocked its history pulls", "R-068 is in the bot's code: quant/kalshi_fees_w92.json (pinned scorers); current fees come from Kalshi's endpoint"]
 
 [[asset]]
 id = "muse_nfl_compound_splits_the_conceptual_layer"

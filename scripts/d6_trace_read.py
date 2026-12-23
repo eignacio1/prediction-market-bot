@@ -9,7 +9,7 @@ d6_read counts cells; it cannot show where a row stops. This picks, per sport (N
   4 tree arm       router branch / reason                          (router block)
   5 held-out net   the leaf's held-out games                       (repo leaf_map.json: NOT a box row)
   6 sizing         size_for decisions on the game's arm-path rows  (logs/arm_orders/orders.jsonl)
-  7 fills          the game's ok arm orders and their fill lookups (order log + demo GET, capped)
+  7 fills          the game's ok arm orders against the complete fill join (as d6_read; listing capped, counts not)
 next to what coverage.d6_layers says for the same cell, so a rule the rows cannot satisfy shows up as a disagreement.
 Also host facts (filter data, NFL providers, NHL store) and, for one ERROR row per sport, the exception re-raised with its
 message. Writes nothing; prints one JSON document. Box Python is 3.9: timestamps go through arm_orders_read.parse_ts.
@@ -120,21 +120,25 @@ def order_layers(orders: List[dict], fills_for, budget: List[int]) -> dict:
     ev = Counter((o.get("event"), str(o.get("reason") or "").split(":")[0], o.get("arm")) for o in orders)
     ok = [o for o in orders if o.get("event") == "arm_order" and o.get("ok") and o.get("order_id")]
     post = [o for o in ok if str(o.get("ts", "")) >= "2026-11-06T01:03:42Z"]
-    looks = []
-    for o in post:
-        if fills_for is None or budget[0] <= 0:
+    looks, seen = [], Counter()
+    for o in post:  # GG-2024: the join is in memory, so every order is counted; the budget only caps the orders listed
+        if fills_for is None:
             break
-        budget[0] -= 1
         try:
             f = fills_for(o["order_id"], o.get("ticker"))
         except Exception as e:  # noqa: BLE001
             f = {"error": type(e).__name__}
+        n = f.get("fills") if isinstance(f, dict) else None
+        seen["unresolved" if n is None else "filled" if n else "unfilled"] += 1
+        if budget[0] <= 0:
+            continue
+        budget[0] -= 1
         looks.append({"ticker": o.get("ticker"), "side": o.get("side"), "stake_usd": o.get("stake_usd"), "ts": o.get("ts"),
                       "fills": (f or {}).get("fills") if isinstance(f, dict) else None,
                       "lookup": {k: v for k, v in (f or {}).items() if k in ("error", "status", "note")} if isinstance(f, dict) else str(f)})
     return {"arm_path_rows": len(orders), "L6_rows_with_size_for": sum(isinstance(o.get("size_for"), dict) for o in orders),
             "events": {"|".join(map(str, k)): v for k, v in ev.most_common(8)},
-            "L7_ok_orders": len(ok), "L7_ok_orders_post_epoch": len(post), "L7_fill_lookups": looks}
+            "L7_ok_orders": len(ok), "L7_ok_orders_post_epoch": len(post), "L7_fill_lookups": looks, "L7_orders_by_fill": dict(seen)}
 
 
 def reraise(row: dict) -> dict:
@@ -259,6 +263,23 @@ def build(rows: List[dict], orders: List[dict], fills_for, now: datetime, leaf_d
     return out
 
 
+def fill_source(log: Path, no_fills: bool):
+    """GG-2024: layer 7 from the complete fill join, as d6_read does (W134.3); no per-order GETs. (fills_for or None, note)."""
+    if no_fills:
+        return None, "fills skipped: --no-fills"
+    client, why = aor.demo_client()
+    if client is None:
+        return None, why
+    try:
+        import d6_read
+        fills_for, info = d6_read.join_fills_for(log, client._get)
+    except Exception as e:  # noqa: BLE001 - the counts must still print
+        return None, "fills skipped: join " + type(e).__name__
+    if not info["fills_complete"]:
+        return fills_for, "fills pull incomplete: " + str(info["fills_error"])
+    return fills_for, "ok"
+
+
 def main(argv: Optional[list] = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=float, default=3.0)
@@ -272,7 +293,7 @@ def main(argv: Optional[list] = None) -> int:
     for f in files:
         rows += tail_rows(f, since)
     orders = [o for o in aor.load_rows(Path(a.log)) if (aor.parse_ts(o.get("ts")) or now) >= since]
-    fills_for, note = (None, "fills skipped: --no-fills") if a.no_fills else aor.make_fills_for(orders)
+    fills_for, note = fill_source(Path(a.log), a.no_fills)
     from prediction_market_bot.decision_trees import coverage
     d6 = coverage.d6_layers(orders=orders, fills_for=None)
     doc = build(rows, orders, fills_for, now, d6_cells=d6)

@@ -1,14 +1,15 @@
 """Fee candidates for E_net at entry (EXP-037). Per-contract, taker, on entry price q.
 
 k007  : 0.07 * q * (1-q)           (ADR-0016)
-kmult : 0.07 * 0.5 * q * (1-q)     (series API fee_multiplier=0.5; coefficient INFERRED,
-                                    not established from accessible docs -- EXP-035 D2(e), GG-332)
+kmult : 0.07 * 0.5 * q * (1-q)     (the EXP-037 second candidate, kept as registered. W172.6: Kalshi's series endpoint shows
+                                    multiplier 0.5 only on MLB series, 2026-08-07 to 2026-12-14; NBA / NFL / NHL taker is 1.
+                                    The charged fee is quant.money.fee_rate, from quant/kalshi_fees.json, not this candidate.)
 """
 from __future__ import annotations
 
 from prediction_market_bot.quant import money as _Q  # noqa: E402
 
-K007 = 0.07
+K007 = _Q.K007
 KMULT = 0.035
 
 

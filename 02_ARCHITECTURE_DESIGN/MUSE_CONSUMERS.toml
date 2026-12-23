@@ -216,7 +216,7 @@ pit_note = "constants with effective dates (fee schedule: pdf 2026-07-07, web 20
 seat = "cost layer, not a factor seat"
 split = "n/a: venue cost, not a split"
 status = "consumer exists"
-reader = "src/prediction_market_bot/quant/kalshi_fees.json (fee multipliers copied from the R-068 cards), read at run time by quant/money.py fee and placement_branch.py"
+reader = "src/prediction_market_bot/quant/kalshi_fees_w92.json (fee multipliers copied from the R-068 cards), read by quant/money.py only for scorers pinned to version w92; the current table kalshi_fees.json comes from Kalshi's /series endpoints (W172.6)"
 note = "A copy, not a file read. Registry listed no consumer; corrected. The other cards (depth, OI history) have no reader; the bot captures its own book and candles."
 
 [[group]]
