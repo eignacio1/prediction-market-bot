@@ -13,6 +13,9 @@ from pathlib import Path
 
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
+
 B = "https://api.elections.kalshi.com/trade-api/v2"
 CAP, SEED, PER_STRATUM = 3600, 1733, 73
 SERIES = ("KXMLBGAME", "KXMLBTOTAL", "KXMLBSPREAD", "KXMLBTEAMTOTAL")
@@ -32,7 +35,7 @@ def get(url):
             raise SystemExit(f"call cap {CAP} reached")
         time.sleep(gap * (2 if time.time() < slow_until else 1))
         calls += 1
-        calls_file.write_text(str(calls))
+        safe_out(calls_file).write_text(str(calls))
         try:
             with urllib.request.urlopen(url, timeout=30) as r:
                 return json.load(r)
@@ -72,7 +75,7 @@ def listing(series):
         oldest = min((p[0] for p in (parse(m["event_ticker"]) for m in ms) if p), default=None)
         if not cur or not ms or (oldest and oldest < datetime(2026, 3, 20, tzinfo=timezone.utc)):
             break
-    f.write_text(json.dumps(out))
+    safe_out(f).write_text(json.dumps(out))
     return out
 
 
@@ -117,7 +120,7 @@ def extra():
             pool.append(x)
     pool.sort(key=lambda x: x["game_pk"])
     draw = random.Random(SEED).sample(pool, min(600, len(pool)))
-    (RAW / "extra_games.json").write_text(json.dumps([x["game_pk"] for x in draw]))
+    safe_out(RAW / "extra_games.json").write_text(json.dumps([x["game_pk"] for x in draw]))
     print("pool", len(pool), "drawn", len(draw), flush=True)
     out = RAW / "candles_extra.jsonl"
     done = {json.loads(l)["ticker"] for l in out.open()} if out.exists() else set()
@@ -136,7 +139,7 @@ def pull_one(x, t, out):
         print("no candles", t, d, flush=True)
         return
     cs = [[c["end_period_ts"], c["yes_bid"].get("close"), c["yes_ask"].get("close"), c.get("volume")] for c in d["candlesticks"]]
-    with out.open("a") as fh:
+    with safe_out(out).open("a") as fh:
         fh.write(json.dumps({"ticker": t, "c": cs}) + "\n")
 
 
@@ -188,7 +191,7 @@ def main():
     for k in sorted(by):
         rng.shuffle(by[k])
     order = [by[k][i] for i in range(max(map(len, by.values()))) for k in sorted(by) if i < len(by[k])]
-    (RAW / "games.json").write_text(json.dumps({"matched": len(games), "store": len(g), "dropped": dropped, "order": order}))
+    safe_out(RAW / "games.json").write_text(json.dumps({"matched": len(games), "store": len(g), "dropped": dropped, "order": order}))
     print("matched", len(games), "of", len(g), dict(dropped), "listing calls", calls, flush=True)
     out = RAW / "candles.jsonl"
     done = {json.loads(l)["ticker"] for l in out.open()} if out.exists() else set()

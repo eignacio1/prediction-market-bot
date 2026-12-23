@@ -29,7 +29,7 @@ def test_new_files_are_allowed(tmp_path, capsys):
 
 
 # --- wave structure (rules cleanup 2026-12-21: checkable rules live in the checker, not in prose) ---
-GOOD_HEADER = "**Dependencies:** none.\n**Rules:** Hard Rule 17; `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`.\n"
+GOOD_HEADER = "**Dependencies:** none.\n**Already ours:** used: the rows file. Not used: the box, no need.\n**Rules:** Hard Rule 17; `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`.\n"
 
 
 INPUTS = "Inputs:\n- the rows file in the repo. Repo read, no pull.\n"
@@ -139,3 +139,8 @@ def test_the_last_waves_lessons_must_be_in_the_library():
 def test_block_without_an_expert_line_fails(tmp_path, capsys):
     body = GOOD_HEADER + _blk(1).replace("EXPERT: a specialist in rows, who would reject a stale one.\n", "")
     assert _run(tmp_path, body) == 1 and "EXPERT" in capsys.readouterr().out
+
+
+def test_wave_must_say_what_it_already_owns(tmp_path, capsys):
+    body = GOOD_HEADER.replace("**Already ours:** used: the rows file. Not used: the box, no need.\n", "") + _blk(1)
+    assert _run(tmp_path, body) == 1 and "Already ours" in capsys.readouterr().out

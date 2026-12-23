@@ -183,6 +183,20 @@ zone = "EXPLORE"
 status = "EXPLORED"
 
 [[thesis]]
+id = "DESK-ENTRY"
+source = "liquidity and execution"
+axis = "How"
+locus = "NBA, NHL, NFL spread, total, team total; trades the router picks at 6 h"
+mechanism = "Posting saves spread and fee, and waiting meets a tighter book, but both can give up a move the price is making in our favour."
+arm = "any"
+baseline = "take at 6 h"
+candidates = ["take2", "last", "tight", "post6", "post2"]
+measure = "paired all-in price per intent under best and worst queue bounds, clustered by game; no outcome"
+consequence = "explored 12-22 (W173.4): 5 of 8 cells beat take-at-6h under the worst bound; draft forward test with demo orders"
+zone = "EXPLORE"
+status = "EXPLORED"
+
+[[thesis]]
 id = "DESK-MLB-ENGINE"
 source = "model"
 axis = "What"

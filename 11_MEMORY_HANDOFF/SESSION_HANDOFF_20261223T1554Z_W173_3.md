@@ -33,6 +33,7 @@ LIBRARY: M1 - an engine run on as-played lineups makes a price-move test from be
 Nothing. No box work, no install, no switch.
 
 ## 4. OPEN FOR THE WINDOW
+- The queue lists 173.3 as PARKED (12-22 22:21 PT). The operator then said "Continue" in this terminal on 12-23 and the block is finished.
 - The three 2027 questions are DRAFT; question 3 needs lineup post times recorded from Opening Day.
 - `money.fee` fails on this Mac's system Python 3.9 (used a 3.11 environment; code not touched).
 
