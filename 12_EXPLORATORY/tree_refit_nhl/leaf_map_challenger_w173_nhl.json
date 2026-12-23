@@ -1,0 +1,835 @@
+{
+ "source": "12_EXPLORATORY/tree_refit_nhl/RESULT_W173_2.md (EXP-W173.2, EXPLORATORY challenger, never serving)",
+ "key": "family|hours_to_start|favprice_bin|favoured_side_move",
+ "fit_games": 241,
+ "test_games": 221,
+ "note": "arm chosen on games before 2026-02-01 only",
+ "leaves": {
+  "goal|0|60-75|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "goal|0|60-75|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 2,
+   "fit_rows": 2
+  },
+  "goal|0|60-75|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "goal|0|75-85|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "goal|0|75-85|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "goal|0|85-92|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 2,
+   "fit_rows": 2
+  },
+  "goal|0|85-92|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 3,
+   "fit_rows": 3
+  },
+  "goal|0|85-92|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "goal|0|92-98|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "goal|0|92-98|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "goal|2|60-75|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 4,
+   "fit_rows": 4
+  },
+  "goal|2|75-85|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 4,
+   "fit_rows": 4
+  },
+  "goal|2|85-92|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 3,
+   "fit_rows": 3
+  },
+  "goal|2|92-98|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "spread|0|50-60|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "spread|0|50-60|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 40,
+   "fit_rows": 40
+  },
+  "spread|0|50-60|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "spread|0|60-75|down": {
+   "arm": "FOLLOW",
+   "pooled": 0.0883512406947891,
+   "sd": 0.04810235754280784,
+   "fit_games": 12,
+   "fit_rows": 12
+  },
+  "spread|0|60-75|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 186,
+   "fit_rows": 277
+  },
+  "spread|0|60-75|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "spread|0|60-75|up": {
+   "arm": "FOLLOW",
+   "pooled": 0.11578245192307694,
+   "sd": 0.045332675982066487,
+   "fit_games": 14,
+   "fit_rows": 14
+  },
+  "spread|0|75-85|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 2,
+   "fit_rows": 2
+  },
+  "spread|0|75-85|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 89,
+   "fit_rows": 89
+  },
+  "spread|0|75-85|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "spread|0|75-85|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 19,
+   "fit_rows": 19
+  },
+  "spread|0|85-92|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 8,
+   "fit_rows": 8
+  },
+  "spread|0|85-92|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 2,
+   "fit_rows": 2
+  },
+  "spread|2|50-60|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 2,
+   "fit_rows": 2
+  },
+  "spread|2|50-60|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 43,
+   "fit_rows": 43
+  },
+  "spread|2|60-75|down": {
+   "arm": "FOLLOW",
+   "pooled": 0.10384552332912991,
+   "sd": 0.04788603437961819,
+   "fit_games": 11,
+   "fit_rows": 11
+  },
+  "spread|2|60-75|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 187,
+   "fit_rows": 294
+  },
+  "spread|2|60-75|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 6,
+   "fit_rows": 7
+  },
+  "spread|2|60-75|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 7,
+   "fit_rows": 7
+  },
+  "spread|2|75-85|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 2,
+   "fit_rows": 2
+  },
+  "spread|2|75-85|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 90,
+   "fit_rows": 90
+  },
+  "spread|2|75-85|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 5,
+   "fit_rows": 5
+  },
+  "spread|2|75-85|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 6,
+   "fit_rows": 6
+  },
+  "spread|2|85-92|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 7,
+   "fit_rows": 7
+  },
+  "spread|6|50-60|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 3,
+   "fit_rows": 3
+  },
+  "spread|6|50-60|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 18,
+   "fit_rows": 18
+  },
+  "spread|6|50-60|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 14,
+   "fit_rows": 14
+  },
+  "spread|6|50-60|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 11,
+   "fit_rows": 11
+  },
+  "spread|6|60-75|down": {
+   "arm": "FOLLOW",
+   "pooled": 0.10128630393996249,
+   "sd": 0.04483523502481419,
+   "fit_games": 32,
+   "fit_rows": 32
+  },
+  "spread|6|60-75|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 114,
+   "fit_rows": 156
+  },
+  "spread|6|60-75|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 57,
+   "fit_rows": 76
+  },
+  "spread|6|60-75|up": {
+   "arm": "FOLLOW",
+   "pooled": 0.08362132478632481,
+   "sd": 0.04044287726426627,
+   "fit_games": 50,
+   "fit_rows": 54
+  },
+  "spread|6|75-85|down": {
+   "arm": "RIDE",
+   "pooled": 0.03157367178276267,
+   "sd": 0.03611024183580035,
+   "fit_games": 16,
+   "fit_rows": 16
+  },
+  "spread|6|75-85|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 31,
+   "fit_rows": 31
+  },
+  "spread|6|75-85|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 33,
+   "fit_rows": 33
+  },
+  "spread|6|75-85|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 13,
+   "fit_rows": 13
+  },
+  "spread|6|85-92|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "spread|6|85-92|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 4,
+   "fit_rows": 4
+  },
+  "spread|6|85-92|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 2,
+   "fit_rows": 2
+  },
+  "spread|24|50-60|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 36,
+   "fit_rows": 36
+  },
+  "spread|24|60-75|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 151,
+   "fit_rows": 219
+  },
+  "spread|24|75-85|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 78,
+   "fit_rows": 78
+  },
+  "spread|24|85-92|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 6,
+   "fit_rows": 6
+  },
+  "total|0|50-60|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 31,
+   "fit_rows": 32
+  },
+  "total|0|50-60|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 207,
+   "fit_rows": 320
+  },
+  "total|0|50-60|up": {
+   "arm": "FADE",
+   "pooled": 0.03845989485981308,
+   "sd": 0.039653643957809195,
+   "fit_games": 30,
+   "fit_rows": 30
+  },
+  "total|0|60-75|down": {
+   "arm": "FOLLOW",
+   "pooled": 0.0503986026394588,
+   "sd": 0.047979315909020076,
+   "fit_games": 21,
+   "fit_rows": 21
+  },
+  "total|0|60-75|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 125,
+   "fit_rows": 155
+  },
+  "total|0|60-75|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 2,
+   "fit_rows": 2
+  },
+  "total|0|60-75|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 27,
+   "fit_rows": 28
+  },
+  "total|0|75-85|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 4,
+   "fit_rows": 4
+  },
+  "total|0|75-85|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 74,
+   "fit_rows": 74
+  },
+  "total|0|75-85|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 6,
+   "fit_rows": 6
+  },
+  "total|0|75-85|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 16,
+   "fit_rows": 16
+  },
+  "total|2|50-60|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 12,
+   "fit_rows": 12
+  },
+  "total|2|50-60|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 218,
+   "fit_rows": 366
+  },
+  "total|2|50-60|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 7,
+   "fit_rows": 8
+  },
+  "total|2|50-60|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 20,
+   "fit_rows": 20
+  },
+  "total|2|60-75|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 5,
+   "fit_rows": 5
+  },
+  "total|2|60-75|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 122,
+   "fit_rows": 156
+  },
+  "total|2|60-75|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 6,
+   "fit_rows": 7
+  },
+  "total|2|60-75|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 17,
+   "fit_rows": 17
+  },
+  "total|2|75-85|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "total|2|75-85|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 87,
+   "fit_rows": 87
+  },
+  "total|2|75-85|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 3,
+   "fit_rows": 3
+  },
+  "total|2|75-85|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 5,
+   "fit_rows": 5
+  },
+  "total|6|50-60|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 35,
+   "fit_rows": 35
+  },
+  "total|6|50-60|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 130,
+   "fit_rows": 191
+  },
+  "total|6|50-60|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 78,
+   "fit_rows": 120
+  },
+  "total|6|50-60|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 60,
+   "fit_rows": 61
+  },
+  "total|6|60-75|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 21,
+   "fit_rows": 21
+  },
+  "total|6|60-75|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 45,
+   "fit_rows": 50
+  },
+  "total|6|60-75|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 49,
+   "fit_rows": 61
+  },
+  "total|6|60-75|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 35,
+   "fit_rows": 35
+  },
+  "total|6|75-85|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "total|6|75-85|flat": {
+   "arm": "FADE",
+   "pooled": 0.04871295721187026,
+   "sd": 0.04225053364224078,
+   "fit_games": 34,
+   "fit_rows": 34
+  },
+  "total|6|75-85|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 42,
+   "fit_rows": 42
+  },
+  "total|6|75-85|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 21,
+   "fit_rows": 21
+  },
+  "total|24|50-60|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 178,
+   "fit_rows": 303
+  },
+  "total|24|60-75|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 79,
+   "fit_rows": 96
+  },
+  "total|24|75-85|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 51,
+   "fit_rows": 51
+  },
+  "winner|0|50-60|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 2,
+   "fit_rows": 2
+  },
+  "winner|0|50-60|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 158,
+   "fit_rows": 158
+  },
+  "winner|0|50-60|up": {
+   "arm": "FOLLOW",
+   "pooled": 0.07301794717887154,
+   "sd": 0.04995958109235443,
+   "fit_games": 18,
+   "fit_rows": 18
+  },
+  "winner|0|60-75|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 4,
+   "fit_rows": 4
+  },
+  "winner|0|60-75|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 53,
+   "fit_rows": 53
+  },
+  "winner|0|60-75|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 4,
+   "fit_rows": 4
+  },
+  "winner|0|75-85|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 2,
+   "fit_rows": 2
+  },
+  "winner|2|50-60|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 6,
+   "fit_rows": 6
+  },
+  "winner|2|50-60|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 171,
+   "fit_rows": 171
+  },
+  "winner|2|50-60|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 5,
+   "fit_rows": 5
+  },
+  "winner|2|60-75|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 56,
+   "fit_rows": 56
+  },
+  "winner|2|60-75|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  },
+  "winner|2|75-85|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 2,
+   "fit_rows": 2
+  },
+  "winner|6|50-60|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 37,
+   "fit_rows": 37
+  },
+  "winner|6|50-60|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 114,
+   "fit_rows": 114
+  },
+  "winner|6|50-60|up": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 30,
+   "fit_rows": 30
+  },
+  "winner|6|60-75|down": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 9,
+   "fit_rows": 9
+  },
+  "winner|6|60-75|flat": {
+   "arm": "FADE",
+   "pooled": 0.05066573393631051,
+   "sd": 0.04929021025035531,
+   "fit_games": 37,
+   "fit_rows": 37
+  },
+  "winner|6|60-75|up": {
+   "arm": "FOLLOW",
+   "pooled": 0.11940430107526881,
+   "sd": 0.07960320258810805,
+   "fit_games": 12,
+   "fit_rows": 12
+  },
+  "winner|6|75-85|flat": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 2,
+   "fit_rows": 2
+  },
+  "winner|24|50-60|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 172,
+   "fit_rows": 172
+  },
+  "winner|24|60-75|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 68,
+   "fit_rows": 68
+  },
+  "winner|24|75-85|na": {
+   "arm": "NO_BET",
+   "pooled": null,
+   "sd": null,
+   "fit_games": 1,
+   "fit_rows": 1
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "correction": {
+  "total": {
+   "shift": 0.3269,
+   "games": 1444,
+   "mean_engine": 0.415,
+   "mean_real": 0.4931
+  },
+  "team": {
+   "shift": 0.1546,
+   "games": 1444,
+   "mean_engine": 0.5144,
+   "mean_real": 0.5523
+  },
+  "spread": {
+   "shift": 0.0789,
+   "games": 1444,
+   "mean_engine": 0.3503,
+   "mean_real": 0.3681
+  },
+  "winner": {
+   "shift": 0.0929,
+   "games": 1444,
+   "mean_engine": 0.4994,
+   "mean_real": 0.5222
+  }
+ },
+ "fit_games": 246,
+ "judge_games": 186,
+ "fit_rows": 6816,
+ "leaves": 153,
+ "arms_kept": {
+  "NO_BET": 153
+ },
+ "fit_routed_rows": 0,
+ "fit_per_game_sd": null,
+ "mde_tree_before_judge": null
+}

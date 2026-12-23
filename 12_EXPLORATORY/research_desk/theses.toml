@@ -195,3 +195,59 @@ measure = "paired all-in price per intent under best and worst queue bounds, clu
 consequence = "explored 12-22 (W173.4): 5 of 8 cells beat take-at-6h under the worst bound; draft forward test with demo orders"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-NBA-REFIT"
+source = "information"
+axis = "What"
+locus = "NBA winner, spread, total, team total; pre-game, 24 h to 30 min"
+mechanism = "A tree fit on a full season has the sample to find leaves and factor splits that beat costs."
+arm = "any"
+baseline = "serving leaf map"
+candidates = ["refit_state_tree", "factor_splits"]
+measure = "net per contract at the touch after the taker fee, clustered by game, held-out later games"
+consequence = "explored 12-23 (W173.1): no leaf armed, no factor split cleared; hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-NHL-OVERS"
+source = "literature"
+axis = "What"
+locus = "NHL total rungs 2-25c and goal-scorer rungs 2-20c, last quote before start"
+mechanism = "Retail bettors overpay for overs and longshots in a low-scoring sport."
+arm = "FADE"
+baseline = "no bet"
+candidates = ["buy_no_cheap_overs", "routed_tree"]
+measure = "net per contract at the touch after the taker fee, clustered by game"
+consequence = "explored 12-23 (W173.2): buy NO -3.3c on judge, routed tree -3.2c; hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-MLB-ENGINE"
+source = "model"
+axis = "What"
+locus = "MLB total, team total, run line, winner, pre-game"
+mechanism = "The simulation prices something the market misses."
+arm = "MODEL"
+baseline = "no bet"
+candidates = []
+measure = "net per contract of the engine side after spread and full fee, and its weight once the price is in, clustered by game"
+consequence = "explored 12-23 (W173.3): engine side -2.5c a game, no weight beside the price, tree routes no leaf; hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-NFL-MAP"
+source = "out-of-sample replay"
+axis = "How"
+locus = "NFL spread and total, pre-game T1 / T2 / T3, 2025 season and 2026 September-October"
+mechanism = "Leaf nets fit on a few weeks overstate what the same rules make on games they never saw."
+arm = "any"
+baseline = "serving leaf_map.json"
+candidates = ["serving_map_on_2025", "refit_on_2025"]
+measure = "net per contract at the touch after the taker fee, clustered by game; paired refit minus serving"
+consequence = "explored 12-23 (W173.6): serving map -1.77c on 2025 against +3.19c claimed; refit did not beat it on 2026; refit hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"

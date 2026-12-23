@@ -1,0 +1,618 @@
+{
+ "fit_games": 241,
+ "judge_games": 221,
+ "fit_rows": 5231,
+ "judge_rows": 6171,
+ "leaves_seen": 118,
+ "leaves_routed": 12,
+ "judge_mde_price_only": 0.060589169579786384,
+ "primary": {
+  "n": 353,
+  "games": 195,
+  "mean": -0.03214475920679886,
+  "lo": -0.07555348860398858,
+  "hi": 0.009428627370256463,
+  "se": 0.0253667791151745,
+  "p_le0": 0.8955
+ },
+ "by_family": {
+  "spread": {
+   "n": 117,
+   "games": 92,
+   "mean": -0.05179572649572649,
+   "lo": -0.11993550813008129,
+   "hi": 0.018372766286001572,
+   "se": 0.04207505993878839,
+   "p_le0": 0.889
+  },
+  "total": {
+   "n": 168,
+   "games": 129,
+   "mean": 0.006178571428571433,
+   "lo": -0.058603185526917796,
+   "hi": 0.0684277398940979,
+   "se": 0.038432238283653455,
+   "p_le0": 0.429
+  },
+  "winner": {
+   "n": 68,
+   "games": 68,
+   "mean": -0.09301470588235292,
+   "lo": -0.18369485294117646,
+   "hi": -0.0028594852941176596,
+   "se": 0.05510857495723695,
+   "p_le0": 0.9575
+  }
+ },
+ "by_arm": {
+  "FADE": {
+   "n": 194,
+   "games": 136,
+   "mean": -0.0222319587628866,
+   "lo": -0.07812243242574259,
+   "hi": 0.03373630952380952,
+   "se": 0.0343111399270538,
+   "p_le0": 0.7515
+  },
+  "FOLLOW": {
+   "n": 146,
+   "games": 107,
+   "mean": -0.031007534246575336,
+   "lo": -0.09379054208723862,
+   "hi": 0.03361302233737485,
+   "se": 0.0395982957485819,
+   "p_le0": 0.7745
+  },
+  "RIDE": {
+   "n": 13,
+   "games": 13,
+   "mean": -0.19284615384615386,
+   "lo": -0.42139269230769233,
+   "hi": 0.03126961538461535,
+   "se": 0.13146735451256308,
+   "p_le0": 0.9285
+  }
+ },
+ "serving_why": {
+  "leaf_no_arm_positive_in_fit": 2035,
+  "no serving cell": 1798,
+  "MOMENTUM": 681,
+  "RIDE": 577,
+  "FADE": 209,
+  "leaf_thin": 357,
+  "model_fade_needs_model_p": 514
+ },
+ "serving": {
+  "n": 1467,
+  "games": 221,
+  "mean": -0.014601022494887522,
+  "lo": -0.036713853519668736,
+  "hi": 0.005932516114947632,
+  "se": 0.012883534075949221,
+  "p_le0": 0.871
+ },
+ "paired_tree_minus_serving": {
+  "n": 1584,
+  "games": 221,
+  "mean": 0.006358964646464647,
+  "lo": -0.014865818435717573,
+  "hi": 0.029625563533001834,
+  "se": 0.013550124436277351,
+  "p_le0": 0.3295
+ },
+ "leaf_tests": 10,
+ "leaves_pass_bh": [],
+ "routed_leaves": [
+  {
+   "leaf": "spread|0|60-75|down",
+   "arm": "FOLLOW",
+   "pooled": 0.0883512406947891,
+   "sd": 0.04810235754280784,
+   "fit_games": 12,
+   "fit_rows": 12,
+   "judge": {
+    "n": 11,
+    "games": 11,
+    "mean": -0.005963636363636352,
+    "lo": -0.26206363636363633,
+    "hi": 0.24834590909090895,
+    "se": 0.14261183040780473,
+    "p_le0": 0.557
+   }
+  },
+  {
+   "leaf": "spread|0|60-75|up",
+   "arm": "FOLLOW",
+   "pooled": 0.11578245192307694,
+   "sd": 0.045332675982066487,
+   "fit_games": 14,
+   "fit_rows": 14,
+   "judge": {
+    "n": 7,
+    "games": 7,
+    "mean": -0.017042857142857137,
+    "lo": -0.29726785714285714,
+    "hi": 0.25894285714285714,
+    "se": 0.16124918947084632,
+    "p_le0": 0.6265
+   }
+  },
+  {
+   "leaf": "spread|2|60-75|down",
+   "arm": "FOLLOW",
+   "pooled": 0.10384552332912991,
+   "sd": 0.04788603437961819,
+   "fit_games": 11,
+   "fit_rows": 11,
+   "judge": {
+    "n": 7,
+    "games": 7,
+    "mean": -0.04948571428571429,
+    "lo": -0.31911428571428563,
+    "hi": 0.22748571428571426,
+    "se": 0.16172455521987145,
+    "p_le0": 0.68
+   }
+  },
+  {
+   "leaf": "spread|6|60-75|down",
+   "arm": "FOLLOW",
+   "pooled": 0.10128630393996249,
+   "sd": 0.04483523502481419,
+   "fit_games": 32,
+   "fit_rows": 32,
+   "judge": {
+    "n": 41,
+    "games": 40,
+    "mean": -0.05525121951219512,
+    "lo": -0.17195212499999998,
+    "hi": 0.0615287921022067,
+    "se": 0.07125534666690994,
+    "p_le0": 0.788
+   }
+  },
+  {
+   "leaf": "spread|6|60-75|up",
+   "arm": "FOLLOW",
+   "pooled": 0.08362132478632481,
+   "sd": 0.04044287726426627,
+   "fit_games": 50,
+   "fit_rows": 54,
+   "judge": {
+    "n": 38,
+    "games": 36,
+    "mean": -0.01990789473684208,
+    "lo": -0.13776948717948717,
+    "hi": 0.09494078309078309,
+    "se": 0.07103844631301649,
+    "p_le0": 0.593
+   }
+  },
+  {
+   "leaf": "spread|6|75-85|down",
+   "arm": "RIDE",
+   "pooled": 0.03157367178276267,
+   "sd": 0.03611024183580035,
+   "fit_games": 16,
+   "fit_rows": 16,
+   "judge": {
+    "n": 13,
+    "games": 13,
+    "mean": -0.19284615384615386,
+    "lo": -0.42139269230769233,
+    "hi": 0.03126961538461535,
+    "se": 0.13146735451256308,
+    "p_le0": 0.9285
+   }
+  },
+  {
+   "leaf": "total|0|50-60|up",
+   "arm": "FADE",
+   "pooled": 0.03845989485981308,
+   "sd": 0.039653643957809195,
+   "fit_games": 30,
+   "fit_rows": 30,
+   "judge": {
+    "n": 11,
+    "games": 11,
+    "mean": 0.1608181818181818,
+    "lo": -0.10100863636363636,
+    "hi": 0.42440954545454546,
+    "se": 0.1430225807686168,
+    "p_le0": 0.159
+   }
+  },
+  {
+   "leaf": "total|0|60-75|down",
+   "arm": "FOLLOW",
+   "pooled": 0.0503986026394588,
+   "sd": 0.047979315909020076,
+   "fit_games": 21,
+   "fit_rows": 21,
+   "judge": {
+    "n": 16,
+    "games": 16,
+    "mean": -0.02270000000000001,
+    "lo": -0.215314375,
+    "hi": 0.174468125,
+    "se": 0.12036667738195075,
+    "p_le0": 0.597
+   }
+  },
+  {
+   "leaf": "total|6|75-85|flat",
+   "arm": "FADE",
+   "pooled": 0.04871295721187026,
+   "sd": 0.04225053364224078,
+   "fit_games": 34,
+   "fit_rows": 34,
+   "judge": {
+    "n": 141,
+    "games": 112,
+    "mean": -0.002608510638297865,
+    "lo": -0.067448,
+    "hi": 0.06211833333333334,
+    "se": 0.039179119486086704,
+    "p_le0": 0.551
+   }
+  },
+  {
+   "leaf": "winner|0|50-60|up",
+   "arm": "FOLLOW",
+   "pooled": 0.07301794717887154,
+   "sd": 0.04995958109235443,
+   "fit_games": 18,
+   "fit_rows": 18,
+   "judge": {
+    "n": 11,
+    "games": 11,
+    "mean": 0.06000909090909091,
+    "lo": -0.20368227272727274,
+    "hi": 0.2535545454545455,
+    "se": 0.14346146281722755,
+    "p_le0": 0.368
+   }
+  },
+  {
+   "leaf": "winner|6|60-75|flat",
+   "arm": "FADE",
+   "pooled": 0.05066573393631051,
+   "sd": 0.04929021025035531,
+   "fit_games": 37,
+   "fit_rows": 37,
+   "judge": {
+    "n": 42,
+    "games": 42,
+    "mean": -0.13605238095238098,
+    "lo": -0.237375,
+    "hi": -0.031322738095238147,
+    "se": 0.0639905590260546,
+    "p_le0": 0.9795
+   }
+  },
+  {
+   "leaf": "winner|6|60-75|up",
+   "arm": "FOLLOW",
+   "pooled": 0.11940430107526881,
+   "sd": 0.07960320258810805,
+   "fit_games": 12,
+   "fit_rows": 12,
+   "judge": {
+    "n": 15,
+    "games": 15,
+    "mean": -0.08472666666666666,
+    "lo": -0.28610633333333335,
+    "hi": 0.11529766666666666,
+    "se": 0.12309643549915521,
+    "p_le0": 0.7995
+   }
+  }
+ ],
+ "flips": {
+  "tried": 136,
+  "flips": 25,
+  "agree": 8,
+  "list": [
+   {
+    "cell": "spread|0|60-75|down",
+    "factor": "spread",
+    "level": "tight",
+    "from": "FOLLOW",
+    "to": "NO_BET",
+    "scored_arm": "FOLLOW",
+    "fit_net": 0.023899999999999984,
+    "judge_net": -0.005963636363636352,
+    "judge_games": 11,
+    "agrees": false
+   },
+   {
+    "cell": "spread|0|60-75|down",
+    "factor": "volume",
+    "level": "high",
+    "from": "FOLLOW",
+    "to": "NO_BET",
+    "scored_arm": "FOLLOW",
+    "fit_net": -0.006890909090909114,
+    "judge_net": -0.005963636363636352,
+    "judge_games": 11,
+    "agrees": true
+   },
+   {
+    "cell": "spread|6|60-75|down",
+    "factor": "back_to_back",
+    "level": "no",
+    "from": "FOLLOW",
+    "to": "FADE",
+    "scored_arm": "FADE",
+    "fit_net": 0.1456058823529412,
+    "judge_net": -0.06038709677419356,
+    "judge_games": 31,
+    "agrees": false
+   },
+   {
+    "cell": "spread|6|60-75|down",
+    "factor": "xg_form",
+    "level": "fav worse",
+    "from": "FOLLOW",
+    "to": "FADE",
+    "scored_arm": "FADE",
+    "fit_net": 0.10644,
+    "judge_net": -0.08341363636363636,
+    "judge_games": 22,
+    "agrees": false
+   },
+   {
+    "cell": "spread|6|60-75|down",
+    "factor": "spread",
+    "level": "tight",
+    "from": "FOLLOW",
+    "to": "FADE",
+    "scored_arm": "FADE",
+    "fit_net": 0.0313076923076923,
+    "judge_net": -0.06732307692307692,
+    "judge_games": 38,
+    "agrees": false
+   },
+   {
+    "cell": "spread|6|60-75|down",
+    "factor": "volume",
+    "level": "high",
+    "from": "FOLLOW",
+    "to": "FADE",
+    "scored_arm": "FADE",
+    "fit_net": 0.045320000000000006,
+    "judge_net": -0.069953125,
+    "judge_games": 32,
+    "agrees": false
+   },
+   {
+    "cell": "spread|6|60-75|up",
+    "factor": "back_to_back",
+    "level": "no",
+    "from": "FOLLOW",
+    "to": "NO_BET",
+    "scored_arm": "FOLLOW",
+    "fit_net": -0.015033333333333282,
+    "judge_net": 0.012408000000000028,
+    "judge_games": 23,
+    "agrees": false
+   },
+   {
+    "cell": "spread|6|60-75|up",
+    "factor": "back_to_back",
+    "level": "yes",
+    "from": "FOLLOW",
+    "to": "RIDE",
+    "scored_arm": "RIDE",
+    "fit_net": 0.20172380952380953,
+    "judge_net": -0.08205384615384616,
+    "judge_games": 13,
+    "agrees": false
+   },
+   {
+    "cell": "spread|6|60-75|up",
+    "factor": "xg_form",
+    "level": "fav better",
+    "from": "FOLLOW",
+    "to": "RIDE",
+    "scored_arm": "RIDE",
+    "fit_net": 0.05364333333333338,
+    "judge_net": 0.023273333333333368,
+    "judge_games": 15,
+    "agrees": true
+   },
+   {
+    "cell": "spread|6|60-75|up",
+    "factor": "xg_form",
+    "level": "fav worse",
+    "from": "FOLLOW",
+    "to": "RIDE",
+    "scored_arm": "RIDE",
+    "fit_net": 0.08878333333333337,
+    "judge_net": -0.04806956521739128,
+    "judge_games": 23,
+    "agrees": false
+   },
+   {
+    "cell": "spread|6|60-75|up",
+    "factor": "spread",
+    "level": "tight",
+    "from": "FOLLOW",
+    "to": "RIDE",
+    "scored_arm": "RIDE",
+    "fit_net": 0.04311860465116284,
+    "judge_net": -0.02632702702702699,
+    "judge_games": 35,
+    "agrees": false
+   },
+   {
+    "cell": "spread|6|60-75|up",
+    "factor": "volume",
+    "level": "high",
+    "from": "FOLLOW",
+    "to": "RIDE",
+    "scored_arm": "RIDE",
+    "fit_net": 0.059415151515151574,
+    "judge_net": -0.10814230769230766,
+    "judge_games": 25,
+    "agrees": false
+   },
+   {
+    "cell": "spread|6|60-75|up",
+    "factor": "volume",
+    "level": "low",
+    "from": "FOLLOW",
+    "to": "RIDE",
+    "scored_arm": "RIDE",
+    "fit_net": 0.08473333333333337,
+    "judge_net": 0.17126666666666668,
+    "judge_games": 11,
+    "agrees": true
+   },
+   {
+    "cell": "total|0|60-75|down",
+    "factor": "back_to_back",
+    "level": "no",
+    "from": "FOLLOW",
+    "to": "FADE",
+    "scored_arm": "FADE",
+    "fit_net": 0.2373210526315789,
+    "judge_net": 0.0007250000000000034,
+    "judge_games": 12,
+    "agrees": true
+   },
+   {
+    "cell": "total|0|60-75|down",
+    "factor": "xg_form",
+    "level": "high",
+    "from": "FOLLOW",
+    "to": "FADE",
+    "scored_arm": "FADE",
+    "fit_net": 0.22309285714285712,
+    "judge_net": -0.029079999999999995,
+    "judge_games": 10,
+    "agrees": false
+   },
+   {
+    "cell": "total|0|60-75|down",
+    "factor": "spread",
+    "level": "tight",
+    "from": "FOLLOW",
+    "to": "FADE",
+    "scored_arm": "FADE",
+    "fit_net": 0.23994999999999997,
+    "judge_net": -0.04435714285714291,
+    "judge_games": 14,
+    "agrees": false
+   },
+   {
+    "cell": "total|0|60-75|down",
+    "factor": "volume",
+    "level": "high",
+    "from": "FOLLOW",
+    "to": "FADE",
+    "scored_arm": "FADE",
+    "fit_net": 0.12467333333333334,
+    "judge_net": -0.02270000000000001,
+    "judge_games": 16,
+    "agrees": false
+   },
+   {
+    "cell": "winner|0|50-60|up",
+    "factor": "spread",
+    "level": "tight",
+    "from": "FOLLOW",
+    "to": "RIDE",
+    "scored_arm": "RIDE",
+    "fit_net": 0.25995555555555555,
+    "judge_net": 0.06000909090909091,
+    "judge_games": 11,
+    "agrees": true
+   },
+   {
+    "cell": "winner|0|50-60|up",
+    "factor": "volume",
+    "level": "high",
+    "from": "FOLLOW",
+    "to": "RIDE",
+    "scored_arm": "RIDE",
+    "fit_net": 0.22607333333333332,
+    "judge_net": 0.06000909090909091,
+    "judge_games": 11,
+    "agrees": true
+   },
+   {
+    "cell": "winner|6|60-75|up",
+    "factor": "xg_form",
+    "level": "fav better",
+    "from": "FOLLOW",
+    "to": "NO_BET",
+    "scored_arm": "FOLLOW",
+    "fit_net": 0.07471818181818182,
+    "judge_net": -0.026849999999999968,
+    "judge_games": 12,
+    "agrees": false
+   },
+   {
+    "cell": "winner|6|60-75|up",
+    "factor": "spread",
+    "level": "tight",
+    "from": "FOLLOW",
+    "to": "NO_BET",
+    "scored_arm": "FOLLOW",
+    "fit_net": 0.0947,
+    "judge_net": -0.08472666666666666,
+    "judge_games": 15,
+    "agrees": false
+   },
+   {
+    "cell": "total|75-85",
+    "factor": "xg_form",
+    "level": "high",
+    "from": "NO_BET",
+    "to": "FADE",
+    "scored_arm": "FADE",
+    "fit_net": 0.11110909090909091,
+    "judge_net": -0.0123191304347826,
+    "judge_games": 107,
+    "agrees": false
+   },
+   {
+    "cell": "winner|50-60",
+    "factor": "backup_goalie",
+    "level": "yes",
+    "from": "NO_BET",
+    "to": "FOLLOW",
+    "scored_arm": "FOLLOW",
+    "fit_net": 0.18748695652173908,
+    "judge_net": 0.0421857142857143,
+    "judge_games": 20,
+    "agrees": true
+   },
+   {
+    "cell": "winner|50-60",
+    "factor": "volume",
+    "level": "high",
+    "from": "NO_BET",
+    "to": "FOLLOW",
+    "scored_arm": "FOLLOW",
+    "fit_net": 0.06486610169491526,
+    "judge_net": -0.01533529411764707,
+    "judge_games": 45,
+    "agrees": false
+   },
+   {
+    "cell": "winner|60-75",
+    "factor": "back_to_back",
+    "level": "yes",
+    "from": "FOLLOW",
+    "to": "NO_BET",
+    "scored_arm": "FOLLOW",
+    "fit_net": -0.12744000000000003,
+    "judge_net": -0.0904047619047619,
+    "judge_games": 18,
+    "agrees": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "judge_games": 421,
+ "rows": 10711,
+ "rows_not_in_map": 322,
+ "primary": {
+  "games": 0,
+  "mean": null
+ },
+ "per_opportunity": {
+  "games": 421,
+  "mean": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "se": 0.0,
+  "p": 1.0
+ },
+ "bet_share": 0.0,
+ "bets": 0,
+ "every_row_one_arm": {
+  "RIDE": {
+   "games": 421,
+   "mean": -0.026869962841938193,
+   "lo": -0.039963498800305766,
+   "hi": -0.014257813326088843,
+   "se": 0.007762088235425377,
+   "p": 0.9997500624843789
+  },
+  "FADE": {
+   "games": 421,
+   "mean": -0.02575639781533003,
+   "lo": -0.03837212965503117,
+   "hi": -0.012664132547917675,
+   "se": 0.007767875345189935,
+   "p": 0.9997500624843789
+  },
+  "FOLLOW": {
+   "games": 421,
+   "mean": -0.01205441282746161,
+   "lo": -0.02560149643765657,
+   "hi": 0.0016948934430506362,
+   "se": 0.008325517906179244,
+   "p": 0.926018495376156
+  }
+ },
+ "by_family_time": {
+  "spread|H2": {
+   "rows": 1245,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "spread|T1": {
+   "rows": 67,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "spread|T2": {
+   "rows": 1236,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "spread|T3": {
+   "rows": 1246,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "teamtotal|H2": {
+   "rows": 572,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "teamtotal|T1": {
+   "rows": 46,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "teamtotal|T2": {
+   "rows": 396,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "teamtotal|T3": {
+   "rows": 648,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "total|H2": {
+   "rows": 1250,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "total|T1": {
+   "rows": 41,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "total|T2": {
+   "rows": 1242,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "total|T3": {
+   "rows": 1251,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "winner|H2": {
+   "rows": 418,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "winner|T1": {
+   "rows": 217,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "winner|T2": {
+   "rows": 418,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "winner|T3": {
+   "rows": 418,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  }
+ },
+ "by_bin": {
+  "2": {
+   "rows": 3697,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "3": {
+   "rows": 4546,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "4": {
+   "rows": 1453,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "5": {
+   "rows": 872,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  },
+  "6": {
+   "rows": 143,
+   "bets": 0,
+   "arms": {},
+   "games": 0,
+   "mean": null
+  }
+ },
+ "vs_serving": {
+  "rows": 7226,
+  "tree_bets": 0,
+  "serving_bets": 1736,
+  "disagree": 0.2402435649045115,
+  "both_bet_opposite": 0,
+  "serving_reasons": {
+   "leaf_thin": 3455,
+   "leaf_no_arm_positive_in_fit": 1392,
+   "model_fade_needs_model_p": 506,
+   "leaf_arm:FADE": 536,
+   "leaf_arm:RIDE": 376,
+   "leaf_arm:MOMENTUM": 824,
+   "leaf_not_in_map": 137
+  },
+  "serving_per_contract": {
+   "games": 419,
+   "mean": -0.0008684464285714366,
+   "lo": -0.02222088975954811,
+   "hi": 0.02009569620411423,
+   "se": 0.012845941644808486,
+   "p": 0.5313671582104474
+  },
+  "serving_per_opportunity": {
+   "games": 421,
+   "mean": -0.00020863866592859312,
+   "lo": -0.005324814708793271,
+   "hi": 0.0048242662936995384,
+   "se": 0.0030854331006598067,
+   "p": 0.5313671582104474
+  },
+  "tree_minus_serving_per_opportunity": {
+   "games": 421,
+   "mean": 0.00020863866592859312,
+   "lo": -0.0048242662936995384,
+   "hi": 0.005324814708793271,
+   "se": 0.0030854331006598067,
+   "p": 0.4688827793051737
+  }
+ },
+ "leaves": [],
+ "splits": {
+  "rules": 0,
+  "rules_by_factor": {},
+  "judge_rows_changed": 0,
+  "bet_share": 0.0,
+  "per_contract": {
+   "games": 0,
+   "mean": null
+  },
+  "with_minus_without_per_opportunity": {
+   "games": 421,
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "se": 0.0,
+   "p": 1.0
+  },
+  "changed_rows_net": null
+ },
+ "bets_per_game_day": {
+  "judge_rows_bet_per_game": 0.0,
+  "games_per_day": 4.952941176470588
+ }
+}
