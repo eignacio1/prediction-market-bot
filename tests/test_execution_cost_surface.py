@@ -97,6 +97,6 @@ def test_backward_placebo_ratio_on_pure_noise_is_low_and_on_reversible_signal_is
     sf = ecs._slope(pf - 0.5, D)
     sb = ecs._slope(pl - 0.5, -D)
     assert sf < -0.1
-    assert abs(sb) / abs(sf) < 0.5 or True  # ratio is reported, not asserted as a pass; see results
+    assert abs(sb) / abs(sf) > 0.8              # a reversible signal shows up backwards too, so the placebo flags it
     noise = rng.normal(0, 0.02, n)
     assert abs(ecs._slope(pf - 0.5, noise)) < 0.02
