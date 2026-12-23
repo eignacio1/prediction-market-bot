@@ -2,6 +2,17 @@
 
 **Last reviewed:** 2026-12-23. **Status:** EXPLORATORY, written before any price was pulled or scored. No outcome is read.
 
+## Expert sheet
+Added after both judge and code (W173 add-in arrived late); it changed no code, number or bar.
+- Discipline: execution research. Terms: intent; all-in = price + fee at fill; arrival = take6; BEST/WORST = touch / trade-through of our bid.
+- Method: paired shortfall on the same intents, every one ending filled. Rejected: scoring filled posts only (drops the clean-up cost).
+- Evidence: judge-half 90% game-clustered interval above 0 under WORST. Reference class: retail-size one-contract orders on Kalshi spreads and totals.
+- Likeliest failures here: a fill assumed without a print (guarded); stale one-minute quotes at the fallback; post saving mixed up with waiting.
+- Data: candles and prints (have); queue position and quote size (lack); proxy = the two queue bounds.
+- Web (12-22): no direct test of post-then-take against delayed take found; the fill-probability work says price clean-up cost with non-fill
+  ([arXiv 1409.1442](https://arxiv.org/pdf/1409.1442), [arXiv 2502.18625](https://arxiv.org/pdf/2502.18625v2)). Nothing better adopted.
+- First rejection: no "take at start-30/10 min, never post" control, so the post saving cannot be split between resting and waiting.
+
 ## Question
 For a side the router picks 6 h before start, which of six entry policies pays the least, all-in?
 
