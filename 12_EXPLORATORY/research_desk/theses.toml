@@ -251,3 +251,17 @@ measure = "net per contract at the touch after the taker fee, clustered by game;
 consequence = "explored 12-23 (W173.6): serving map -1.77c on 2025 against +3.19c claimed; refit did not beat it on 2026; refit hypothesis closed, parked for R&D"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-POOLED-STATE"
+source = "pooled look-back"
+axis = "How"
+locus = "NBA, MLB and NFL game lines, pre-game 24 h / 6 h / last hour"
+mechanism = "A favoured-price band is mispriced the same way in every sport, visible only with all games pooled."
+arm = "any"
+baseline = "one arm on every row"
+candidates = ["ride", "fade", "follow"]
+measure = "net per contract at the touch, at a resting price and at the mid, clustered by game, false discovery at 10%"
+consequence = "explored 12-23 (W174.1): no leaf passes at any price; state-only taker hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"
