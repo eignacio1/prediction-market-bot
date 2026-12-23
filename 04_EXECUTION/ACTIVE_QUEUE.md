@@ -48,6 +48,21 @@
 | **Risk and sizing** | Kelly 0; correlated exposure across a slate not measured (B-184) | needed before any real-money page: Confirm phase; **was missing** | none in SW-12 |
 | **MLB** | engine built, 0 factors applied, idle to March | questions pre-tested on 2026 history; factor work in the Test phase | none in SW-12 |
 
+**The scaffolding itself (last commit per area, 12-23; added after operator 19:08 PT named all of it).** A wave draws on these; it is not only the pillars above.
+
+| Area | Last touched | Why SW-12 needs it |
+|---|---|---|
+| 00 admin, 02 architecture, 03 decisions, 04 execution, 11 handoff, 12 exploratory | 12-22 | in daily use |
+| 05 pre-registered experiments | 12-06 | survivors of the Test phase are registered here before they run forward |
+| 01 spec | 12-04 | says what each layer must do; 172.8 checks the code against it |
+| 08 model risk and governance | **11-18** | `G6_GATE_CHECKLIST.md` and `MODEL_CARD.md` must be current before the real-money page (188) |
+| 10 infrastructure and operations | **10-30** | the box has changed since; runbooks are read when something breaks |
+| 06 code, execution, reproducibility | **10-27** | a result we act on must be re-runnable by someone else |
+| 07 test, validation, evidence | **10-19** | where a confirmed idea's proof belongs |
+| 09 security, privacy, compliance | **10-19** | the repo is public and holds the path to a trading account; must be re-checked before real money |
+
+172.8 reports what is stale in them; the window places the work across the Test and Confirm phases, not at the end.
+
 **How it is used.** A wave is designed from this table down: which rows it moves, which it leaves on purpose, and why. A row untouched for three waves gets a block
 or a stated reason. A close reports the rows that moved, with the number.
 
