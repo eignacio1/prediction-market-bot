@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T01:28:19Z",
+ "generated": "2026-12-23T02:13:52Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
