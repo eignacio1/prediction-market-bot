@@ -118,7 +118,7 @@ END OF GAP BURNER
 | Wave 172 | #878 merged 12-23; #870-#877 closed; #800 and #824 closed | GitHub REST 12-23 |
 | Wave 171 | #869 merged 12-23 02:20Z; #864-#868 closed | GitHub REST 12-23 |
 | Wave 170 | #863 merged 21:20Z (before 12-23T00:00Z); #856-#862 closed or merged | GitHub REST 12-22 |
-| Highest GG / ADR / EXP | GG-9002 · ADR-0079 · EXP-047 (never pre-assigned here) | SW-11 handoff 12-22 |
+| Highest GG / ADR / EXP | GG-2168 · ADR-0079 · EXP-047 (never pre-assigned here) | gap log at the Wave 172 landing |
 | Gap log | **81 OPEN** | live count at the Wave 172 landing |
 | Registry | **171 cells: 76 shadow · 1 active · 2 blocked · 1 dark · 91 not built** | registry code 12-22 |
 | Box code | HEAD = origin/main | `deploy_truth_read` 20261222T051520Z |
