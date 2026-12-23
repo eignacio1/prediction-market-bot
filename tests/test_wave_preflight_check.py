@@ -126,3 +126,11 @@ def test_a_proof_block_must_be_able_to_see_what_it_looks_for():
     assert "add games" in power_finding(small)
     assert power_finding(small + "UNDERPOWERED ON PURPOSE: a first look, sets the next sample.\n") is None
     assert power_finding("Power: 650 judge games, detects 2.5c; expected 3c.\n") is None
+
+
+def test_the_last_waves_lessons_must_be_in_the_library():
+    from scripts.wave_preflight_check import library_finding
+    lib = "**Lessons harvested through: Wave 172.**"
+    assert library_finding("### W173.1 - x", lib) is None
+    assert "Wave 173" in library_finding("### W174.1 - x", lib)
+    assert library_finding("### W174.1 - x", "") and library_finding("no blocks", "") is None

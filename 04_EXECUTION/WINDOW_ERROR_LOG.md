@@ -748,3 +748,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** (1) the wave header told three blocks to pick rungs by `volume_fp`. That is lifetime volume, in-game trading included, so it leaks the result. All three terminals refused it in their SPEC. (2) 173.2 could detect 4 to 5c while looking for 2.9 to 4.2c, and 173.3 only 5 to 6c, with more free games unused.
 - **Fixed:** header corrected; add-ins for 173.2 and 173.3 sent to the operator to paste (no judge outcome joined as of the last push seen). `wave_preflight_check.py` now refuses a PROOF block without a `Power:` line or whose sample cannot see what it expects.
 - **Rule:** WINDOW_RULES check table, `power_finding`. Also: read every SPEC within 30 minutes of launch.
+
+## W134 - 2026-12-23 06:05Z (SW-12) - the methods library was used but never fed
+- **What:** SW-11 handed over one job with METHODS_LIBRARY: add what each wave's terminals learn. Waves 171 and 172 closed without it, and the library never listed the project's own tested tools, so blocks rewrote bootstrap, Benjamini-Hochberg and fee code. Found when the operator asked (21:58 PT).
+- **Fixed:** toolbox table and lessons from Waves 170-173 added; handoffs end METHODS with a `LIBRARY:` line; `wave_preflight_check.py` refuses a wave until the last one's lessons are in.
+- **Rule:** WINDOW_RULES check table, `library_finding`.

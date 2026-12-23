@@ -125,6 +125,16 @@ def power_finding(blk: str) -> str | None:
     return None
 
 
+def library_finding(body: str, library: str) -> str | None:
+    """W134: the wave before this one has been read back into METHODS_LIBRARY.md."""
+    wave = re.search(r"^###\s+W(\d+)\.\d+", body, re.M)
+    done = re.search(r"Lessons harvested through: Wave (\d+)", library)
+    if wave and (not done or int(done.group(1)) < int(wave.group(1)) - 1):
+        return (f"METHODS_LIBRARY has lessons through Wave {done.group(1) if done else 'none'}; add Wave {int(wave.group(1)) - 1}'s "
+                f"LIBRARY lines before sending Wave {wave.group(1)} (W134)")
+    return None
+
+
 def structure_findings(body: str) -> list[str]:
     """WINDOW_RULES 3 / 5 / 6, Hard Rules 12 and 17, D-34. Empty list when the text has no blocks."""
     heads = list(BLOCK_RE.finditer(body))
@@ -242,6 +252,10 @@ def main(argv=None) -> int:
             findings.append(f"BOX TASK not in the allowlist: {t}  | {line_of(t)}")
 
     findings.extend(structure_findings(body))
+    lib = ROOT / "04_EXECUTION" / "WAVE_BLOCKS" / "METHODS_LIBRARY.md"
+    lf = library_finding(body, lib.read_text() if lib.is_file() else "")
+    if lf:
+        findings.append(lf)
     gap_path = ROOT / GAP_LOG
     gaps = open_gaps(gap_path.read_text()) if gap_path.is_file() else {}  # ledger-read-ok: the gap log, one markdown file
     heads = list(BLOCK_RE.finditer(body))
