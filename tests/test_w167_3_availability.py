@@ -91,3 +91,48 @@ def test_sw12_v2_file_replaces_the_day_and_new_nfl_families():
     # a list not posted yet is a null key, never a missing one
     assert ok("nfl", "inactives", announced_at_utc=None, home_inactives=["x"], away_inactives=None, status="not_posted")
     assert not ok("nfl", "inactives", announced_at_utc=None, home_inactives=["x"], status="not_posted")
+
+
+def test_sw12_goalie_id_must_be_the_one_the_reader_joins_on():
+    from prediction_market_bot.archive_intake import snapshots as sn
+    from prediction_market_bot.decision_trees.filters.nhl_depth import _same_game
+    row = {"snapshot_at_utc": "2026-12-23T23:30:00Z", "home_team": "New York Rangers", "away_team": "New Jersey Devils", "source_url": "u",
+           "home_goalie": "a", "away_goalie": "b", "home_confirmed": True, "away_confirmed": False}
+    good, wrong = "NYR-NJD-2026-12-23", "2026-12-23_New-Jersey-Devils-at-New-York-Rangers"
+    assert _same_game(good, "NJDNYR") and not _same_game(wrong, "NJDNYR")
+    assert sn.validate_rows("nhl", "goalies", json.dumps({**row, "game_id": good}).encode()) == []
+    assert sn.validate_rows("nhl", "goalies", json.dumps({**row, "game_id": wrong}).encode())
+
+
+def test_sw12_v2_is_stored_under_the_plain_day_name(tmp_path):
+    from datetime import datetime, timezone
+    from scripts.muse_snapshot_vendor import live_refresh
+    body = json.dumps({"snapshot_at_utc": "2026-12-19T23:27:00Z", "game_id": "g", "status": "out"}).encode()
+
+    def fetch(path, raw=False):
+        if "HEARTBEAT" in path:
+            return b""
+        if raw:
+            assert "-v2" in path
+            return body
+        return json.dumps([{"name": n, "type": "file", "path": n, "size": len(body), "sha": "x"}
+                           for n in ("lineups-2026-12-19.jsonl", "lineups-2026-12-19-v2.jsonl")]).encode()
+    r = live_refresh(["nba:lineups"], tmp_path, datetime(2026, 12, 23, tzinfo=timezone.utc), head="a" * 40, fetch=fetch)
+    assert r["refused"] == [] and [f.name for f in (tmp_path / "nba").glob("*.jsonl")] == ["lineups-2026-12-19.jsonl"]
+
+
+def test_sw12_player_rows_reach_the_nba_lineup_reader_for_every_team():
+    from datetime import datetime
+    from prediction_market_bot.archive_intake.nba_refs import TEAM_CODE
+    from prediction_market_bot.nba_engine import availability as AV
+    names = sorted(TEAM_CODE)
+    as_of = datetime.fromisoformat("2026-12-24T00:00:00+00:00")
+    for a, h in zip(names, names[1:] + names[:1]):
+        if TEAM_CODE[a] == TEAM_CODE[h]:
+            continue  # two spellings of one team
+        base = {"snapshot_at_utc": "2026-12-23T23:45:00Z", "game_id": f"2026-12-23_{a}-at-{h}".replace(" ", "-"), "away_team": a, "home_team": h}
+        rows = [{**base, "team": TEAM_CODE[a], "player": "A One", "status": "confirmed"}, {**base, "team": TEAM_CODE[h], "player": "H One", "status": "projected"},
+                {**base, "team": TEAM_CODE[h], "player": "H Two", "status": "Out"}]
+        s = AV.game_snapshot(AV.games_from_player_rows(rows, "2026-12-23"), TEAM_CODE[a], TEAM_CODE[h], "2026-12-23", as_of)
+        assert s, (a, h)
+        assert AV.statuses(s, "away", as_of) == {"A One": "confirmed"} and AV.statuses(s, "home", as_of) == {"H One": "projected", "H Two": "out"}

@@ -30,3 +30,11 @@ Muse, from Earl. Good audit. The Dec 23-28 schedule stands: 31 of 32 runs, same 
 - After tomorrow's last run, write one STATUS line headed "Muse Wednesday usage": runs done, runs skipped, and which run types used the most page reads. I'll read the percentage myself.
 
 After the 8:00 AM run, add one STATUS line with the four v2 file names, their row counts, and how many rows have a null game_id (it should be 0). If a job can't follow any of this, say which one and why. Otherwise carry on.
+
+---
+Second message (12-22 evening, corrects reading 2):
+
+Muse, from Earl. Readings 1 and 3 are right. Reading 2 needs one correction before tomorrow's goalies run: the refs-style game_id does not apply to NHL goalies.
+- NHL goalies (every goalie job): keep the id you used through today, HOME-AWAY-date with team codes, home team first. Example from your 12-22 file: NYR-NJD-2026-12-22. The bot reads the two team codes out of that id, so any other format matches no game.
+- NBA lineups, NBA refs, NFL inactives, NFL practice and NFL roles: the refs-style id is fine. Leave them as you have them.
+Update the goalie jobs only. No test runs, no schedule changes. Reply with how many goalie jobs you updated and one sample goalie game_id.

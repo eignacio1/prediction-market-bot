@@ -713,3 +713,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fixed:** intake takes `-v2`, both new NFL families, case-insensitive statuses and NOT_POSTED; refresh moved to 23:52Z; the exact formats are in `MUSE_2026-12-22_FORMAT_FIX.md`. Practice and roles are stored and checked; **no reader exists yet**.
 - **Not fixed:** GitHub starts the refresh 1 to 8 hours late, so it is not a pre-game feed.
 - **Rule:** none new. A Muse plan is not ready until one sample file per job passes `validate_rows` (Monday checklist item 10).
+
+## W127 - 2026-12-23 01:40Z (SW-12) - my Muse format message left game_id open for the other families
+- **What:** it gave the refs-style game_id for lineups only. Muse read it as every file and said so. `nhl_depth` joins goalies on the id's first two parts (HOME-AWAY-date), so every goalie row would have matched no game, silently. My "-v2" note was also wrong for goalies and refs, whose readers open the plain day name.
+- **Fixed:** correction drafted for Earl to send before Wed 3:30 PM PT; intake now refuses a goalie id the reader cannot join; a -v2 file is stored under the plain day name.
+- **Also:** the NBA lineup reader (`nba_engine/availability.py`, built, switched off) reads one row per game; Muse writes one row per player. The window told Earl no lineup reader existed. It now converts, tested on all 30 teams.
+- **Rule:** none new. A format message names the exact id per family, taken from the reader's join.

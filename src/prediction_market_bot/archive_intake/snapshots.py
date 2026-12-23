@@ -225,6 +225,7 @@ FAMILY_FIELDS = {
 # (its other fields are not specified anywhere yet); a row without that status is the older starters format above and is checked as before.
 NBA_LINEUP_STATUSES = frozenset({"confirmed", "projected", "out"})
 MARKER_STATUSES = frozenset({"MISSED", "NO_GAMES", "PARTIAL", "COMPLETE", "NOT_POSTED"})
+_GOALIE_ID_RE = re.compile(r"^[A-Z]{2,3}-[A-Z]{2,3}-\d{4}-\d{2}-\d{2}$")  # any other id matches no game in nhl_depth, silently (SW-12); older files (two odd rows, pinned) stand
 _UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$")
 
 
@@ -258,6 +259,8 @@ def validate_rows(sport: str, kind: str, body: bytes) -> list:
         missing = [f for f in COMMON_FIELDS if r.get(f) in (None, "")] + [f for f in FAMILY_FIELDS[(sport, kind)] if f not in r]
         if missing:
             bad.append(f"line {i}: missing {','.join(missing)}")
+        if (sport, kind) == ("nhl", "goalies") and str(r.get("snapshot_at_utc")) >= "2026-12-23" and not _GOALIE_ID_RE.match(str(r["game_id"])):
+            bad.append(f"line {i}: game_id {r['game_id']!r} is not HOME-AWAY-YYYY-MM-DD (nhl_depth joins on those team codes)")
     if n == 0:
         bad.append("empty file")
     return bad

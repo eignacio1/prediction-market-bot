@@ -81,9 +81,10 @@ def live_refresh(families: list, out_root: Path, now: datetime, days: int = sn.L
         for e in sn.live_window(listing, sport, kinds, today, days):
             kind, day = sn.parse_name(e["name"])
             newest[kind] = max(newest.get(kind, ""), day)
-            local = d / e["name"]
+            name = f"{kind}-{day}.jsonl"  # a -v2 re-emit is stored under the day's plain name: readers open that exact name
+            local = d / name
             if local.is_file() and sn.git_blob_sha(local.read_bytes()) == e["sha"]:  # ledger-read-ok: repo-tracked snapshot file, capped at 1 MB by snapshots.MAX_FILE_BYTES
-                files[e["name"]] = local.read_bytes()  # ledger-read-ok: repo-tracked snapshot file, capped at 1 MB by snapshots.MAX_FILE_BYTES
+                files[name] = local.read_bytes()  # ledger-read-ok: repo-tracked snapshot file, capped at 1 MB by snapshots.MAX_FILE_BYTES
                 continue
             if e["size"] > sn.MAX_FILE_BYTES:
                 raise SystemExit(f"over the byte cap at {e['name']}")
@@ -94,9 +95,9 @@ def live_refresh(families: list, out_root: Path, now: datetime, days: int = sn.L
             if bad:
                 result["refused"].append(f"{sport}/{e['name']}: {'; '.join(bad[:3])}")
                 if local.is_file():
-                    files[e["name"]] = local.read_bytes()  # the previous good copy stays  # ledger-read-ok: repo-tracked snapshot file, capped at 1 MB by snapshots.MAX_FILE_BYTES
+                    files[name] = local.read_bytes()  # the previous good copy stays  # ledger-read-ok: repo-tracked snapshot file, capped at 1 MB by snapshots.MAX_FILE_BYTES
                 continue
-            files[e["name"]] = body
+            files[name] = body
         if not files:
             result["skipped_sports"].append(f"{sport}: no file in the last {days} days")
             continue

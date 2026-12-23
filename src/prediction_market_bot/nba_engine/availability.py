@@ -121,7 +121,39 @@ def lineup_rows(date: str, root: Optional[Path] = None) -> Optional[list]:
     if not f.is_file():
         return []
     with open(f) as fh:
-        return [json.loads(x) for x in fh if x.strip()]
+        return games_from_player_rows([json.loads(x) for x in fh if x.strip()], date)
+
+
+def games_from_player_rows(rows: Sequence[Mapping], date: str) -> list:
+    """Muse's format from 2026-12-23 (one row per player: team, player, status confirmed / projected / out, full team names) as the one row per game
+    the rest of this module reads. Other rows pass through. A side counts as confirmed only when all its listed starters are; a player whose team
+    is neither side is dropped, never guessed."""
+    from prediction_market_bot.archive_intake.nba_refs import TEAM_CODE
+    from prediction_market_bot.c1_signal_ingestion import nba_current_season as CS, nba_ingest as NI
+    out, games = [], {}
+    for r in rows:
+        away, home = TEAM_CODE.get(r.get("away_team")), TEAM_CODE.get(r.get("home_team"))
+        if not (r.get("player") and r.get("team") and away and home):
+            out.append(r)
+            continue
+        try:
+            code = NI.kalshi_code(CS.ESPN_TO_NBA_ABBR.get(r["team"], r["team"]))
+        except NI.UnknownTeam:
+            continue
+        side = {away: "away", home: "home"}.get(code)
+        status = str(r.get("status")).lower()
+        if side is None or status not in ("confirmed", "projected", "out"):
+            continue
+        g = games.setdefault((r["snapshot_at_utc"], away, home), {
+            "snapshot_at_utc": r["snapshot_at_utc"], "game_id": f"{away}@{home}-{date}", "away_starters": [], "home_starters": [],
+            "away_status": "Confirmed", "home_status": "Confirmed", "out_list": {"away": [], "home": []}})
+        if status == "out":
+            g["out_list"][side].append(r["player"])
+        else:
+            g[f"{side}_starters"].append(r["player"])
+            if status != "confirmed":
+                g[f"{side}_status"] = "Expected"
+    return out + list(games.values())
 
 
 def game_snapshot(rows: Sequence[Mapping], away: str, home: str, date: str, as_of: datetime) -> Optional[Mapping]:
