@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **Wave 172 is out (SW-12, 2026-12-23 UTC): seven blocks below, 172.1-172.7, and one fee addendum. Wave 171 is landed (#869). No decision is waiting on Earl. Box memory NOT green.**
+> **Wave 172 is out (SW-12, 2026-12-23 UTC): eight blocks below, 172.1-172.8, and one fee addendum. Wave 171 is landed (#869). No decision is waiting on Earl. Box memory NOT green.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -142,7 +142,7 @@ END OF GAP BURNER
 
 ---
 
-## ▶ NOW — WAVE 172 · SW-12 · seven blocks, 172.1-172.7 (operator 12-22 18:03 PT: "Once you've answered - give me the next wave, send 5")
+## ▶ NOW — WAVE 172 · SW-12 · eight blocks, 172.1-172.8 (operator 12-22 18:03 PT: "Once you've answered - give me the next wave, send 5")
 
 **What 172 is for.** Stop asking whether we predict better and find out who overpays. Kalshi's free history holds every trade with the side that
 crossed the spread, and one-minute quotes, back to April 2025. Checked from the operator's Mac 12-23 02:10Z: at least 4,000 MLB, 1,605 NBA and
@@ -156,7 +156,7 @@ crossed the spread, and one-minute quotes, back to April 2025. Checked from the 
 - **172.6 and 172.7** were added 12-22 18:36 PT (operator: "Send me 2 more blocks for this wave -- let's close out the residuals so the next wave can run
   clean on execution"): the fee table and order log, then box memory and the stranded MLB engine PR.
 
-**Pillars:** PROOF (172.1, 172.3, 172.4) · EXECUTION (172.2) · DEPTH (172.5) · EXECUTION (172.6) · PLUMBING (172.7, the one allowed).
+**Pillars:** PROOF (172.1, 172.3, 172.4) · EXECUTION (172.2) · DEPTH (172.5) · EXECUTION (172.6) · PLUMBING (172.7, the one allowed; 172.8, asked for by the operator 19:02 PT).
 
 **Dependencies:** none. Wave 171 is on main (#869). No block needs the box to finish or another block's result.
 
@@ -182,6 +182,7 @@ Eastern time. Check that rule against `start_ts` in `12_EXPLORATORY/market_calib
 | 172.4 | new `12_EXPLORATORY/evidence_budget/` |
 | 172.6 | `src/prediction_market_bot/quant/money.py`, `kalshi_fees.json` and `costs.py` beside it, the inlined fee sites, new `scripts/refresh_kalshi_fees.py`, `demo_fill_policy.py`, `kalshi_client.py`, `scripts/d6_trace_read.py`, new `12_EXPLORATORY/fees_exact/RESULT_W172_6.md` |
 | 172.7 | the shadow runners it slims, `src/prediction_market_bot/nba_engine/` live arms, `scripts/web_dashboard.py` (memory only), `deploy/cron.conf`, `scripts/nfl_inplay_install.py`, `silent_arms.py`, `src/prediction_market_bot/mlb_engine/`, `src/prediction_market_bot/board_draws/adapters.py` |
+| 172.8 | new `04_EXECUTION/HYGIENE_W172_8.md`, the 11 stale doctrine files, `04_EXECUTION/LOOK_DAY.md`, `04_EXECUTION/TODO_NEXT.md`, registry rows for the 8 unregistered files, new guards |
 | 172.5 | new `12_EXPLORATORY/route_ablation/`, new `scripts/path_trace.py`, new `tests/test_w172_5_path_trace.py` |
 
 Shared: `scripts/box_tasks.py` (172.5 only); `02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md` and `12_EXPLORATORY/research_desk/theses.toml` (each block
@@ -475,6 +476,59 @@ Output: code and tests, `04_EXECUTION/MEMORY_W172_7.md` (new), five gaps resolve
 
 Handoff (/session-end): before and after by process, projected hourly minimum, lock lines changed, what #800 added, TO RUN `mem_sample_read` a day after
 deploy, what was not verified. No install and no switch turned on.
+END OF BLOCK
+```
+
+### W172.8 — HYGIENE SWEEP: STRUCTURE AND CONCEPTS, ACROSS THE WHOLE PROJECT
+
+```
+W172.8 - PLUMBING - MODEL: Sonnet - ~3 h
+PURPOSE: PLUMBING (OPERATOR-REQUESTED) — "strictly for a hygiene check. Across the board sweep with the project -- both structural and conceptual. Give it tools
+to address what can be addressed in its window -- everything else comes to you for the next wave." Fix what is safe now; hand the window a ranked list of the rest.
+METHODS: M9 (scripted scans before opinions), M4 (a finding counts only with its evidence). Work as the leading expert in auditing large research codebases.
+Inputs:
+- `scripts/doctrine_freshness.py`: 11 files past 14 days. `scripts/hypothesis_registry_check.py`: 8 of 126 pre-registration files have no registry row.
+- `scripts/doc_registry.py`, `scripts/gap_sweep_triage.py`, `scripts/runtime_registry.py`, `scripts/running_inventory.py`, `scripts/proof_scoreboard.py`,
+  `scripts/forward_look_ledger.py`, `scripts/check_register_parity.py`. Repo read.
+- The window's scan of 12-23 03:05Z: 56 dead file references in 19 live docs (LOOK_DAY.md 13, TODO_NEXT.md 9); 20 `src/` modules and 101 of 416 scripts that no
+  other code or deploy file names; TODO_NEXT.md at 299 KB although its own header says it is no longer the live list. No pull from any site in this block.
+
+Known limits: `runtime_registry.py` status can say "paused" for something that is installed (GG-2013), so status alone never proves what runs;
+`running_inventory.py` maps its probes from the repo and was never fully checked against the box. Treat both as leads. The window reads the box.
+
+READ FIRST: COMMON_RULES.md; `CLAUDE.md`; `02_ARCHITECTURE_DESIGN/DOCTRINE.md` in full; "Whole-project view" in `04_EXECUTION/ACTIVE_QUEUE.md`. You are judging
+the project against those three.
+
+HOW TO WORK. Scan with scripts first, read second. You may run up to four read-only helper agents in parallel, one per part below; you are the only writer.
+Every finding is one row: what, evidence (file and line, or command output), why it matters, FIXED or FOR THE WINDOW, and its cost if left alone.
+
+1. Structure (~50 min).
+   - Dead ends: for each of the 20 modules and 101 scripts, is it run by hand, by a box key, by a test only, or by nothing? Classify; delete nothing.
+   - Dead references in live docs, stale counts, two files stating the same fact differently, a generated file edited by hand.
+   - Switches, cells, box keys and registry entries that point at something that no longer exists.
+   - Tests that cannot fail: no assertion, always skipped, or skipped on every machine we run.
+2. Concepts (~60 min). This is the part no script does.
+   - Does the code do what DOCTRINE says? Take its ten strongest claims (arms, layers, three phases, unit of testing, horizon, Kelly 0, frozen tests) and find the
+     code that carries out each. Say: built, partly, or only written down.
+   - Contradictions between DOCTRINE, CLAUDE.md, ADRs, the frozen addenda and code. Known: two frozen addenda say a RULED_OUT look closes the FADE arm; DOCTRINE
+     says no arm closes. Quote both sides of each one.
+   - Retired ideas still steering code or live docs: the evaluations-per-game target, Polymarket work, "beat the market" as the goal, "no edge" as a verdict.
+     Dated quotes and archives are history and stay.
+   - Parts that do not feed each other: something produced that nothing reads (engines, PAM, Muse, qualitative data, edge map, capacity, risk). Name the missing link.
+3. Tests and evidence (~25 min). Add a registry row for each of the 8 unregistered files, stating its true status. Three are committed, not drafts:
+   EXP-NHLINPLAY-002, the EXP-NFLINPLAY-003 addendum and EXP-MLBENGINE-SPLIT-2027 (it may sit under another name). Say whether any was collecting or due a
+   look that nobody was tracking. Change no test.
+4. Fix (~35 min). Fix now: dead references, wrong counts, missing rows, stale generated files, mislabelled status, a guard for any class of error found three times
+   or more. Re-review the 11 stale files against DOCTRINE; correct what is wrong before changing a date. Never re-date a file you did not read.
+
+DO NOT: delete or move files; edit DOCTRINE.md, CLAUDE.md, ACTIVE_QUEUE.md, the backlog, ADRs, frozen tests or scoring code; touch files owned by 172.1-172.7; change
+what is ordered, priced or routed; open a gap for something that is not consequential now. Those go on the list for the window.
+
+The bar: every finding has evidence, every fix is in the PR, and the window's list is ranked by what it costs us, ten items at most in the top tier.
+
+Output: the new `04_EXECUTION/HYGIENE_W172_8.md` (three parts: fixed, for the window ranked, looked at and clean), the fixes, any new guard with its test.
+
+Handoff (/session-end): counts found, fixed and handed over; the three findings that matter most in plain words; what you did not get to; what was not verified.
 END OF BLOCK
 ```
 
