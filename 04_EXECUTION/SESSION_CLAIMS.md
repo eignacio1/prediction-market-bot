@@ -1934,3 +1934,4 @@
 | 2026-12-23T21:13:01Z | W175.3 | MERGED: NO — PR #897, branch `session/20261223T190551Z-w175-3-mem-fit` awaiting merge (HEAD 7c43889) — three memory-heavy jobs shrunk and a what-fits table; bar not met, evening hours stay under 280 MB |
 | 2026-12-23T21:33:38Z | W175.1 | MERGED: NO — PR #898, branch `session/20261223T190540Z-w175-1-nfl-props` awaiting merge (HEAD 09898ca) — NFL prop rows carry price, quote, NO_BET arm and settle on value paid; 12 cells await first box rows |
 | 2026-12-23T21:44:37Z | W175.4 | MERGED: NO — PR #900, branch `session/20261223T190558Z-w175-4-scorer-rest` (HEAD f6e0942) awaiting merge — cheap-scorer resting bid built (OFF); replay worst-place net -0.5c, share 12.9%, not answered |
+| 2026-12-23T21:49:45Z | W175.2 | MERGED: NO — PR #901, branch `session/20261223T190541Z-w175-2-nhl-players` (HEAD 90a73f6) awaiting merge — NHL player price within 1.5c (goals +0.08c, points -1.05c), combo guard, 9 cells registered, switch off |
