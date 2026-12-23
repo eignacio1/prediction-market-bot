@@ -773,3 +773,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** I landed 171.1's forward look ledger on its tests alone. Its fixtures put every sport in one folder; the box does not. Its first box read showed nine silent tests: eight were the ledger looking in the wrong place, one (H-INPLAY-NFL-1) is known.
 - **Fixed:** the ledger reads all three folders, with a test that uses the real paths. The same sweep found H-POOLED-1's scorer has the same hole (GG-2169), before any look.
 - **Rule:** none new. A new reader is not done until its first real box output has been read.
+
+## W139 - 2026-12-23 16:39Z (SW-12) - landed six PRs together after seeing the same test fail on three of them
+- **What:** at 16:22Z I read the failure on #881, #883 and #884 (the desk registry test) and built #886 anyway. #886 failed on it. About 15 minutes of the operator's wait. Cause: the reader's pattern allowed no hyphen in a desk id. Prepush said CLEAN because the test reaches `theses.toml` through a module, which W131's fix did not follow.
+- **Fixed:** the pattern; prepush now runs the tests of any module that reads a changed data file; test added.
+- **Rule:** none new (WINDOW_RULES 6). A red check on a part is fixed before the parts are combined.
