@@ -55,11 +55,23 @@ class Counts:
         return fams
 
 
-def stream(shadow_dir, c):
+def nhl_settled_rows(nhl_dir):
+    """NHL game rows settle beside their own ledger, with the result under `outcome` (GG-2169). Given back in the shape of every other settled row."""
+    d = Path(nhl_dir) / "settled"
+    for f in sorted({str(p) for p in io_jsonl.ledger_files(d, "NHL_*.jsonl")} | set(io_jsonl.jsonl_files(d, "NHL_*.jsonl"))):
+        for r in io_jsonl.iter_ledger_rows(f):
+            if isinstance(r, dict):
+                tick = r.get("event_ticker") or "-".join(str(r.get("market_ticker") or "").split("-")[:2])
+                yield {"sport": "NHL", "market_type": r.get("market_type"), "start_time_utc": r.get("start_time_utc"), "event_ticker": tick, "y": r.get("outcome")}
+
+
+def stream(shadow_dir, c, nhl_dir=None):
     settled = Path(shadow_dir) / "settled"
     for f in sorted({str(p) for p in io_jsonl.ledger_files(settled, "*.jsonl")} | set(io_jsonl.jsonl_files(settled, "*.jsonl"))):
         for r in io_jsonl.iter_ledger_rows(f):
             c.add(r)
+    for r in nhl_settled_rows(nhl_dir) if nhl_dir else ():
+        c.add(r)
     return c
 
 
@@ -75,10 +87,11 @@ def _rss_mb():
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--shadow", default=os.environ.get("PM_SHADOW_DIR", str(REPO / "exp_output" / "PREGAME_SHADOW")))
+    ap.add_argument("--nhl", default=str(REPO / "data" / "shadow" / "nhl"))
     ap.add_argument("--now", default=None, help="test hook: ISO UTC")
     a = ap.parse_args(argv)
     now = parse_ts(a.now) if a.now else datetime.now(timezone.utc)
-    c = stream(a.shadow, Counts(now))
+    c = stream(a.shadow, Counts(now), a.nhl)
     print(json.dumps({"asof": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "mode": "counts_only", "forward_starts": list(FORWARD_STARTS), "families": c.result(), "peak_rss_mb": _rss_mb()}, sort_keys=True))
     return 0
 

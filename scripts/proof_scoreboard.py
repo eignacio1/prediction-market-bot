@@ -184,15 +184,18 @@ def row_facts(row, n_by_id):
     return tuple(_join(c) for c in zip(*cols))
 
 
-def game_index(shadow):
+def game_index(shadow, nhl=None):
     """(sport, market_type, game hash, start date) of every settled shadow row. `y` is tested for presence only."""
     from prediction_market_bot import io_jsonl
     from prediction_market_bot.timeparse import parse_ts
     settled = Path(shadow) / "settled"
     out = set()
     files = {str(p) for p in io_jsonl.ledger_files(settled, "*.jsonl")} | {str(p) for p in io_jsonl.jsonl_files(settled, "*.jsonl")}
-    for f in sorted(files):
-        for r in io_jsonl.iter_ledger_rows(f):
+    sys.path.insert(0, str(REPO / "scripts"))
+    from forward_counts_read import nhl_settled_rows
+    streams = [io_jsonl.iter_ledger_rows(f) for f in sorted(files)] + ([nhl_settled_rows(nhl)] if nhl else [])
+    for rows in streams:
+        for r in rows:
             t = parse_ts(r.get("start_time_utc"))
             ev = r.get("event_ticker")
             if t is None or r.get("y") is None or not ev or r.get("sport") not in ALL:
@@ -247,12 +250,13 @@ def render(rows, n_by_id, today, note=""):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--shadow", type=Path, default=REPO / "exp_output" / "PREGAME_SHADOW")
+    ap.add_argument("--nhl", type=Path, default=REPO / "data" / "shadow" / "nhl")   # NHL settles beside its own ledger (GG-2169)
     ap.add_argument("--today", type=date.fromisoformat, default=None)
     a = ap.parse_args(argv)
     today = a.today or datetime.now(timezone.utc).date()
     note, desk, index = "", {}, set()
     if (a.shadow / "settled").is_dir():
-        index = game_index(a.shadow)
+        index = game_index(a.shadow, a.nhl)
         sys.path.insert(0, str(REPO / "scripts"))
         import desk_confirm_read   # sets its own sys.path for the desk scorer
         tests = desk_confirm_read.forward(a.shadow)["tests"]
