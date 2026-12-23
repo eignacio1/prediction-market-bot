@@ -117,3 +117,12 @@ def test_an_input_that_warns_about_itself_must_be_answered(tmp_path):
     assert len(out) == 2 and "fees.json" in out[0] + out[1] and "GG-1" in out[0] + out[1]
     ok = blk + "\nKnown limits: fees.json has maker 0 on game lines (GG-1); use the endpoint's rate.\n"
     assert input_warnings(ok, files, gaps, tmp_path) == []
+
+
+def test_a_proof_block_must_be_able_to_see_what_it_looks_for():
+    from scripts.wave_preflight_check import power_finding
+    assert "no 'Power:" in power_finding("PURPOSE: PROOF - x\n")
+    small = "Power: 200 judge games, detects 4.5c; expected 3c (W172.1).\n"   # the W133 case
+    assert "add games" in power_finding(small)
+    assert power_finding(small + "UNDERPOWERED ON PURPOSE: a first look, sets the next sample.\n") is None
+    assert power_finding("Power: 650 judge games, detects 2.5c; expected 3c.\n") is None

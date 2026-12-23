@@ -743,3 +743,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W132 - 2026-12-23 05:23Z (SW-12) - Wave 173 took an hour to set up
 - **What:** asked 20:22 PT, blocks on main 21:13 PT. The material was already in Wave 172's results. Nothing was drafted until he asked, and eight finished PRs were held for one combined landing. Operator 21:23 PT: "Is that acceptable from you?" No.
 - **Fixed:** (1) land each PR on its own as soon as it is green, not as one batch at the end; a combined landing only when PRs conflict. (2) While a wave runs, keep the next wave's facts current (results, inputs, known limits, API checks), so his ask starts the writing, not the research. (3) Target 15 minutes from ask to blocks; if it will miss, say so in the first reply, not when he asks.
+
+## W133 - 2026-12-23 05:57Z (SW-12) - two design errors in Wave 173, found while it runs
+- **What:** (1) the wave header told three blocks to pick rungs by `volume_fp`. That is lifetime volume, in-game trading included, so it leaks the result. All three terminals refused it in their SPEC. (2) 173.2 could detect 4 to 5c while looking for 2.9 to 4.2c, and 173.3 only 5 to 6c, with more free games unused.
+- **Fixed:** header corrected; add-ins for 173.2 and 173.3 sent to the operator to paste (no judge outcome joined as of the last push seen). `wave_preflight_check.py` now refuses a PROOF block without a `Power:` line or whose sample cannot see what it expects.
+- **Rule:** WINDOW_RULES check table, `power_finding`. Also: read every SPEC within 30 minutes of launch.

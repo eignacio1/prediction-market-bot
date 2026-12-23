@@ -92,6 +92,7 @@ don't apply any of them. It's the same as almost having no rules." So:
 | Every name a wave cites exists: files, scripts, switches, gap / hypothesis ids, box keys | `scripts/wave_preflight_check.py` |
 | Wave structure: a Dependencies line, Hard Rule 17 cited, `PURPOSE:` opening with its kind, END OF BLOCK, at most one PLUMBING block, no line that waits on CI or future time, no Opus / Fable for terminals | `scripts/wave_preflight_check.py` (`structure_findings`) |
 | A block's inputs are sound: a code or data file that warns about itself, or that an OPEN gap names, is answered in the block's `Known limits:` (W129) | `scripts/wave_preflight_check.py` (`input_warnings`) |
+| A PROOF block states what its sample can detect and what it expects, and the sample is big enough (W133) | `scripts/wave_preflight_check.py` (`power_finding`) |
 | Every new `PM_*` switch is classified | `tests/test_running_inventory.py` (inside `prepush_check`) |
 | Everything running is registered | `scripts/runtime_registry.py check` (Docs Guard, inside `prepush_check`) |
 | Box requests are argument-free and allowlisted | `scripts/box_tasks.py` + `tests/test_box_tasks.py` |

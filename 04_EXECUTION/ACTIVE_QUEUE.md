@@ -196,7 +196,7 @@ the compact table the score needs, under 5 MB.
 **API facts, tested 12-23 from the operator's Mac.** Base `https://api.elections.kalshi.com/trade-api/v2`, no login. Old markets: `/historical/markets?series_ticker=S&limit=1000&cursor=`
 then `/historical/markets/T/candlesticks?start_ts=&end_ts=&period_interval=60`, one call per market, fields `yes_bid.close`, `yes_ask.close`, `volume`. The whole-game and
 batch endpoints return nothing for old games: do not use them. Settled on or after 2026-11-02: `/series/S/markets/T/candlesticks`, fields `yes_bid.close_dollars`,
-`volume_fp`. `volume_fp` in the market list picks rungs before you spend a call on them.
+`volume_fp`. **Never pick rungs by `volume_fp`**: it is lifetime volume and includes in-game trading, so it leaks the result (corrected 12-23; 173.1-173.3 each caught it in their SPEC and use pre-game rules).
 **Start times:** NEVER expected expiration minus 3 hours (wrong by an hour or more on 99 of 465 NBA games, W172.4). Use the sport's own store; MLB start is in the ticker,
 Eastern time. Drop a game with no start and count it.
 
@@ -236,12 +236,15 @@ Inputs:
 Known limits: `leaf_map.json` is the thing under test, not a benchmark of truth. Pooled PAM + rest already closed (H-DEPTH-NBAPOOL-1): do not re-run it as a headline; it enters
 only as candidate splits. `money.py` reads the fee table rebuilt from Kalshi on 12-23. `kalshi_fees_w92.json` is the old, wrong table kept only for frozen tests: never select it.
 
+Power: about 480 judge games, detects 3c a contract; expected 1c at best after fees.
+UNDERPOWERED ON PURPOSE: the saved candles set the sample; the tree against the serving map (paired) is the sharper read, and a null here means "nothing above 3c".
+
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M1 / M4 / M5; the tree method, start-time and pull rules in the wave header; `12_EXPLORATORY/nba_depth_pool/RESULT_W171_5.md`;
 `12_EXPLORATORY/route_ablation/RESULT_W172_5.md`.
 
 1. SPEC first (~20 min). Commit a new SPEC.md in your folder before any outcome is joined: fit games before 2026-03-01, judge games 03-01 to the end of the playoffs, the leaf
    grid, the shrinkage, the candidate splits (at most eight, named), the primary test and its detectable effect.
-2. Data (~75 min, the pull runs while you build). Per game the three highest-volume spread rungs, three totals, two team totals a side, one winner. Sample games evenly by month,
+2. Data (~75 min, the pull runs while you build). Per game three spread rungs chosen from pre-game information, three totals, two team totals a side, one winner. Sample games evenly by month,
    seed 1731. Check 20 games by hand: is the last quote really before the tip?
 3. The state tree (~35 min). Fit, freeze, judge once. Report arms by family and time, and how often it disagrees with the serving map.
 4. Factor splits (~35 min). Within the frozen tree, may a factor flip the arm of a leaf? Lineup out or projected, rest and travel, pace, shot-zone matchup, rotation. Judge the tree
@@ -271,6 +274,10 @@ Inputs:
 
 Known limits: W172.1's pool is mostly in-game prints under $10, and a posted order cannot choose who takes it. This block asks a different question: is the pre-game price of those overs
 too high for a taker of the other side? `leaf_map.json` is the thing under test. `kalshi_fees_w92.json` is the old, wrong table kept only for frozen tests: never select it.
+
+Power: with the add-in below, about 650 judge games for the OVERS test, detects 2.5c; expected 2.9c (W172.1: 2.9 to 4.2c). Without it: 200 games, 4 to 5c.
+ADD-IN (12-23): if no judge outcome is joined yet, amend the SPEC so the OVERS judge sample is every game from 2026-02-01 on; pull totals 7.5 and 8.5 and one 1+ and one 2+ goal
+market for the missing games, extra cap 1,800 calls at 1 a second, 30 minutes. The tree test keeps its original games.
 
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M1 / M4 / M5 / M7; the tree method, start-time and pull rules in the wave header; the W172.1 result.
 
@@ -305,6 +312,11 @@ Inputs:
 
 Known limits: the engine is off as built (2026 totals about 7 points low, batter props about 3 points high, W160.3). Correct that on fit games only, and report raw and corrected. L01, L02,
 R03 and R04 were found on 2026 data: they are not confirmed here, only described. The fee was half from 2026-08-07 to 12-14; score at today's full fee. `kalshi_fees_w92.json` is the old, wrong table kept only for frozen tests: never select it.
+
+Power: with the add-in below, about 785 judge games for MODEL FADE, detects 3c; expected 1c at best.
+UNDERPOWERED ON PURPOSE: the question "does the price move toward the engine" is far better powered than the money test and is the one that sets 2027.
+ADD-IN (12-23): if no judge outcome is joined yet, amend the SPEC to add 600 judge games (seed 1733), two contracts each (total over 8.5, home winner), for test (a) and the engine
+questions; extra cap 1,200 calls at 1 a second, 20 minutes. The tree test keeps its original games.
 
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M1 / M4 / M5; the tree method, start-time and pull rules in the wave header; the W160.3 result; the MLB 2027 section of
 `12_EXPLORATORY/evidence_budget/RESULT_W172_4.md`.

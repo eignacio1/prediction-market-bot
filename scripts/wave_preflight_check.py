@@ -111,6 +111,20 @@ def input_warnings(blk: str, files: list[str], gaps: dict[str, str], root: Path)
     return out
 
 
+POWER_RE = re.compile(r"^Power:.*?detects\s+([\d.]+)c.*?expected\s+([\d.]+)c", re.M | re.I)
+
+
+def power_finding(blk: str) -> str | None:
+    """W133: a PROOF block says what its sample can detect and what it expects to find, and the first is not the larger."""
+    m = POWER_RE.search(blk)
+    if not m:
+        return "is PROOF with no 'Power: ... detects Xc ... expected Yc' line"
+    detects, expected = float(m.group(1)), float(m.group(2))
+    if detects > expected and "UNDERPOWERED ON PURPOSE:" not in blk:
+        return f"can only detect {detects:g}c and expects {expected:g}c: add games, or say 'UNDERPOWERED ON PURPOSE:' and why"
+    return None
+
+
 def structure_findings(body: str) -> list[str]:
     """WINDOW_RULES 3 / 5 / 6, Hard Rules 12 and 17, D-34. Empty list when the text has no blocks."""
     heads = list(BLOCK_RE.finditer(body))
@@ -139,6 +153,10 @@ def structure_findings(body: str) -> list[str]:
                 out.append(f"BLOCK {name} PURPOSE does not open with its kind: BREADTH / DEPTH / EXECUTION / PROOF / PLUMBING (WINDOW_RULES 3)")
             elif km.group(1) == "PLUMBING" and "OPERATOR-REQUESTED" not in pm.group(1):
                 fix_blocks.append(name)   # a block the operator asked for by name is his call, not window padding
+        if pm and pm.group(1).strip().startswith("PROOF"):
+            pf = power_finding(blk)
+            if pf:
+                out.append(f"BLOCK {name} {pf} (W133)")
         if not re.search(r"^METHODS:.*\bM[1-9]\b", blk, re.M):
             out.append(f"BLOCK {name} has no 'METHODS:' line naming a METHODS_LIBRARY section (M1-M9; operator 12-21 21:50 PT)")
         entries = input_entries(blk)
