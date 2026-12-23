@@ -1916,3 +1916,6 @@
 | 2026-12-23T17:02:40Z | TBD | STANDARD — W174.2 scorer props replication: buy-YES longshot lead on NHL goal + NFL anytime TD — FOR PROOF (P2) — SPEC, pull, one look, DESK row |
 | 2026-12-23T17:03:15Z | W174.6 | STANDARD — W174.6 hygiene: bring seven scaffolding folders up to date — PLUMBING (OPERATOR-REQUESTED) — deliverable: HYGIENE_W174_6.md + fixes |
 | 2026-12-23T17:03:32Z | W174.1 | STANDARD — W174.1 pooled game-line price test + evidence gate — FOR PROOF (SW-12 goal 1) — one deliverable: RESULT_W174_1.md |
+| 2026-12-23T17:03:53Z | TBD | W174.3 STANDARD: exclusive-outcome boards — does a seller of every line collect the overround (RESULT_W174_3.md). FOR PROOF (SW-12 goal 1) |
+| 2026-12-23T17:04:11Z | W174.5 | STANDARD — W174.5 rank the 91 unbuilt cells by dollars + connect NHL player layer (default OFF) — FOR B1/B4 (BREADTH) — BREADTH_W174_5.md |
+| 2026-12-23T17:04:42Z | W174.4 | W174.4 NHL live overs resting-seller replay. PURPOSE: PROOF SW-12 goals 1,4 |
