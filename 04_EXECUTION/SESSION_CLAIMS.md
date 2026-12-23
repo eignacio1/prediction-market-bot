@@ -1881,3 +1881,9 @@
 | 2026-12-23T02:18:35Z | TBD | W172.4 evidence budget: sort 64 live tests + late entry on history. PURPOSE: PROOF |
 | 2026-12-23T02:18:40Z | TBD | STANDARD — W172.5 which router inputs can change a bet; path_trace one NBA path + wire default OFF — FOR DEPTH (D5b/D6) — route ablation |
 | 2026-12-23T02:40:51Z | GG-2167,GG-755,GG-402,GG-675,GG-2024,GG-2065 | W172.6 fees table from Kalshi endpoint + loud order log — PURPOSE: EXECUTION (SW-12 goal 4) |
+| 2026-12-23T02:40:52Z | GG-1773 GG-1774 GG-2030 GG-2059 GG-2080 | W172.7 box clean: evening memory, silent lock loss, two install traps, land PR #800 — PURPOSE: PLUMBING (RUNNING R1/R2, D4 MLB) |
+| 2026-12-23T03:07:48Z | W172.8 | W172.8 hygiene sweep: structure + concepts, fix safe items, rank the rest — PURPOSE: PLUMBING (OPERATOR-REQUESTED) |
+| 2026-12-23T03:34:21Z | W172.4 | MERGED: NO — PR #870, branch `session/20261223T021705Z-w172-4-evidence-budget` awaiting the window's landing — 64 live tests sorted (28 reach, 1 history, 27 need our rows, 8 park); late-entry saving is spread narrowing |
+| 2026-12-23T03:42:12Z | W172.1 | MERGED: NO — PR #871, branch `session/20261223T021645Z-w172-1-who-pays` (HEAD eca424f) awaiting merge — W172.1 who pays: one pool passes (NHL game total takers); exploratory |
+| 2026-12-23T03:42:21Z | W172.2 | CLOSED — merge confirmed, HEAD (39542c1) is ancestor of origin/main — W172.2 posted-price replay on real prints: undecided, 0 survivors; join about 0 a fill, about 2c better than taking. PR #872 |
+| 2026-12-23T03:51:14Z | W172.7 | MERGED: NO — PR #873, branch `session/20261223T024037Z-w172-7-box-clean` (HEAD b336b58) awaiting merge — smaller box jobs, lock lines, in-play traps, MLB W160.3; 280 MB bar projected not met |
