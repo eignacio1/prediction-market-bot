@@ -57,3 +57,11 @@ Judged once: tree with splits minus tree without, per game, on judge games.
 ## Data budget
 Cap 3,600 calls, one at a time, 1.0 s apart, 5 s wait and double gap for a minute on 429; stop at 60 minutes of pulling. Order: the judge playoffs'
 winner and team totals (not cached), then fit spread and total games, round-robin by month, shuffled with seed 1731.
+
+## Amendment 1 (still before any outcome is joined)
+- **SE floor.** A node's standard error is at least sqrt(q(1-q)/G), q = mean price paid, G = games. Without it a 95c leaf where every favourite happened
+  to win reads as certain.
+- **Winner rows are seen from the favourite's side** (price, move), as the serving map does, so keys mean the same thing.
+- **Factors at a row use only games that tipped 4 h or more before the row time**, so a 24 h row does not see last night's unfinished game.
+- **Team totals:** the "favoured side" factors take the ticker's team.
+- The map and the flip rules are written to disk and committed before the judge games are scored.
