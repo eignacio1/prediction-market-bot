@@ -1,0 +1,334 @@
+{
+ "chosen": {
+  "min_games": 1,
+  "recent": 1,
+  "same_team": true,
+  "fit": {
+   "listed_that_dressed": 0.9421,
+   "dressed_that_were_listed": 0.9411,
+   "f1": 0.9416
+  },
+  "test": {
+   "listed_that_dressed": 0.9387,
+   "dressed_that_were_listed": 0.938,
+   "f1": 0.9384
+  }
+ },
+ "current": {
+  "min_games": 3,
+  "recent": 10,
+  "same_team": false,
+  "fit": {
+   "listed_that_dressed": 0.8593,
+   "dressed_that_were_listed": 0.8595,
+   "f1": 0.8594
+  },
+  "test": {
+   "listed_that_dressed": 0.8589,
+   "dressed_that_were_listed": 0.859,
+   "f1": 0.859
+  }
+ },
+ "rules": [
+  {
+   "min_games": 1,
+   "recent": 1,
+   "same_team": false,
+   "fit": {
+    "listed_that_dressed": 0.9411,
+    "dressed_that_were_listed": 0.9411,
+    "f1": 0.9411
+   },
+   "test": {
+    "listed_that_dressed": 0.938,
+    "dressed_that_were_listed": 0.938,
+    "f1": 0.938
+   }
+  },
+  {
+   "min_games": 1,
+   "recent": 1,
+   "same_team": true,
+   "fit": {
+    "listed_that_dressed": 0.9421,
+    "dressed_that_were_listed": 0.9411,
+    "f1": 0.9416
+   },
+   "test": {
+    "listed_that_dressed": 0.9387,
+    "dressed_that_were_listed": 0.938,
+    "f1": 0.9384
+   }
+  },
+  {
+   "min_games": 1,
+   "recent": 2,
+   "same_team": false,
+   "fit": {
+    "listed_that_dressed": 0.9211,
+    "dressed_that_were_listed": 0.9213,
+    "f1": 0.9212
+   },
+   "test": {
+    "listed_that_dressed": 0.9172,
+    "dressed_that_were_listed": 0.9172,
+    "f1": 0.9172
+   }
+  },
+  {
+   "min_games": 1,
+   "recent": 2,
+   "same_team": true,
+   "fit": {
+    "listed_that_dressed": 0.9234,
+    "dressed_that_were_listed": 0.9229,
+    "f1": 0.9231
+   },
+   "test": {
+    "listed_that_dressed": 0.9185,
+    "dressed_that_were_listed": 0.9182,
+    "f1": 0.9183
+   }
+  },
+  {
+   "min_games": 1,
+   "recent": 3,
+   "same_team": false,
+   "fit": {
+    "listed_that_dressed": 0.9053,
+    "dressed_that_were_listed": 0.9055,
+    "f1": 0.9054
+   },
+   "test": {
+    "listed_that_dressed": 0.9017,
+    "dressed_that_were_listed": 0.9017,
+    "f1": 0.9017
+   }
+  },
+  {
+   "min_games": 1,
+   "recent": 3,
+   "same_team": true,
+   "fit": {
+    "listed_that_dressed": 0.909,
+    "dressed_that_were_listed": 0.9087,
+    "f1": 0.9089
+   },
+   "test": {
+    "listed_that_dressed": 0.904,
+    "dressed_that_were_listed": 0.9039,
+    "f1": 0.9039
+   }
+  },
+  {
+   "min_games": 1,
+   "recent": 5,
+   "same_team": false,
+   "fit": {
+    "listed_that_dressed": 0.8813,
+    "dressed_that_were_listed": 0.8815,
+    "f1": 0.8814
+   },
+   "test": {
+    "listed_that_dressed": 0.878,
+    "dressed_that_were_listed": 0.878,
+    "f1": 0.878
+   }
+  },
+  {
+   "min_games": 1,
+   "recent": 5,
+   "same_team": true,
+   "fit": {
+    "listed_that_dressed": 0.8883,
+    "dressed_that_were_listed": 0.8882,
+    "f1": 0.8883
+   },
+   "test": {
+    "listed_that_dressed": 0.8827,
+    "dressed_that_were_listed": 0.8827,
+    "f1": 0.8827
+   }
+  },
+  {
+   "min_games": 1,
+   "recent": 10,
+   "same_team": false,
+   "fit": {
+    "listed_that_dressed": 0.8444,
+    "dressed_that_were_listed": 0.8446,
+    "f1": 0.8445
+   },
+   "test": {
+    "listed_that_dressed": 0.8422,
+    "dressed_that_were_listed": 0.8422,
+    "f1": 0.8422
+   }
+  },
+  {
+   "min_games": 1,
+   "recent": 10,
+   "same_team": true,
+   "fit": {
+    "listed_that_dressed": 0.8596,
+    "dressed_that_were_listed": 0.8596,
+    "f1": 0.8596
+   },
+   "test": {
+    "listed_that_dressed": 0.8529,
+    "dressed_that_were_listed": 0.8529,
+    "f1": 0.8529
+   }
+  },
+  {
+   "min_games": 3,
+   "recent": 1,
+   "same_team": false,
+   "fit": {
+    "listed_that_dressed": 0.9457,
+    "dressed_that_were_listed": 0.9101,
+    "f1": 0.9275
+   },
+   "test": {
+    "listed_that_dressed": 0.9432,
+    "dressed_that_were_listed": 0.9065,
+    "f1": 0.9245
+   }
+  },
+  {
+   "min_games": 3,
+   "recent": 1,
+   "same_team": true,
+   "fit": {
+    "listed_that_dressed": 0.9468,
+    "dressed_that_were_listed": 0.9101,
+    "f1": 0.928
+   },
+   "test": {
+    "listed_that_dressed": 0.9439,
+    "dressed_that_were_listed": 0.9065,
+    "f1": 0.9248
+   }
+  },
+  {
+   "min_games": 3,
+   "recent": 2,
+   "same_team": false,
+   "fit": {
+    "listed_that_dressed": 0.9205,
+    "dressed_that_were_listed": 0.9095,
+    "f1": 0.915
+   },
+   "test": {
+    "listed_that_dressed": 0.9171,
+    "dressed_that_were_listed": 0.9062,
+    "f1": 0.9116
+   }
+  },
+  {
+   "min_games": 3,
+   "recent": 2,
+   "same_team": true,
+   "fit": {
+    "listed_that_dressed": 0.9232,
+    "dressed_that_were_listed": 0.9099,
+    "f1": 0.9165
+   },
+   "test": {
+    "listed_that_dressed": 0.9187,
+    "dressed_that_were_listed": 0.9066,
+    "f1": 0.9126
+   }
+  },
+  {
+   "min_games": 3,
+   "recent": 3,
+   "same_team": false,
+   "fit": {
+    "listed_that_dressed": 0.9032,
+    "dressed_that_were_listed": 0.9021,
+    "f1": 0.9027
+   },
+   "test": {
+    "listed_that_dressed": 0.8999,
+    "dressed_that_were_listed": 0.8987,
+    "f1": 0.8993
+   }
+  },
+  {
+   "min_games": 3,
+   "recent": 3,
+   "same_team": true,
+   "fit": {
+    "listed_that_dressed": 0.9079,
+    "dressed_that_were_listed": 0.9033,
+    "f1": 0.9056
+   },
+   "test": {
+    "listed_that_dressed": 0.9029,
+    "dressed_that_were_listed": 0.8999,
+    "f1": 0.9014
+   }
+  },
+  {
+   "min_games": 3,
+   "recent": 5,
+   "same_team": false,
+   "fit": {
+    "listed_that_dressed": 0.881,
+    "dressed_that_were_listed": 0.8811,
+    "f1": 0.8811
+   },
+   "test": {
+    "listed_that_dressed": 0.8789,
+    "dressed_that_were_listed": 0.8789,
+    "f1": 0.8789
+   }
+  },
+  {
+   "min_games": 3,
+   "recent": 5,
+   "same_team": true,
+   "fit": {
+    "listed_that_dressed": 0.8889,
+    "dressed_that_were_listed": 0.8863,
+    "f1": 0.8876
+   },
+   "test": {
+    "listed_that_dressed": 0.8842,
+    "dressed_that_were_listed": 0.883,
+    "f1": 0.8836
+   }
+  },
+  {
+   "min_games": 3,
+   "recent": 10,
+   "same_team": false,
+   "fit": {
+    "listed_that_dressed": 0.8593,
+    "dressed_that_were_listed": 0.8595,
+    "f1": 0.8594
+   },
+   "test": {
+    "listed_that_dressed": 0.8589,
+    "dressed_that_were_listed": 0.859,
+    "f1": 0.859
+   }
+  },
+  {
+   "min_games": 3,
+   "recent": 10,
+   "same_team": true,
+   "fit": {
+    "listed_that_dressed": 0.872,
+    "dressed_that_were_listed": 0.8701,
+    "f1": 0.8711
+   },
+   "test": {
+    "listed_that_dressed": 0.8678,
+    "dressed_that_were_listed": 0.8668,
+    "f1": 0.8673
+   }
+  }
+ ]
+}

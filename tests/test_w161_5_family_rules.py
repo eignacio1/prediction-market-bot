@@ -93,6 +93,13 @@ def _nhl_draws(n=2000):
     return GameDraws(rng.poisson(3, n), rng.poisson(3, n), {}, game_id="nhl:26DEC17CARUTA", sport="nhl")
 
 
+def _nhl_player_draws(n=2000):
+    g = _nhl_draws(n)
+    rng = np.random.default_rng(4)
+    p = {("home", "JDOE", s): rng.poisson(m, n) for s, m in (("points", 0.7), ("goals", 0.3), ("assists", 0.4))}
+    return GameDraws(g.home, g.away, p, game_id=g.game_id, sport="nhl")
+
+
 SAMPLES = {
     "KXNBAWINMARGIN": ("nba", _nba_draws, "KXNBAWINMARGIN-26DEC16BOSWAS-WAS1TO5"),
     "KXNBAPRA": ("nba", _nba_draws, "KXNBAPRA-26DEC16BOSWAS-WASJTATUM0-20"),
@@ -101,6 +108,7 @@ SAMPLES = {
        (("PASSTDS", 2), ("PASSATT", 30), ("PASSCOMP", 20), ("PASSINT", 1), ("RECYDS", 50), ("REC", 4), ("RSHYDS", 30), ("RSHATT", 8),
         ("RRYDS", 60), ("TD", 1))},
     "KXNHLTEAMTOTAL": ("nhl", _nhl_draws, "KXNHLTEAMTOTAL-26DEC17CARUTA-UTA3"),
+    **{f"KXNHL{s}": ("nhl", _nhl_player_draws, f"KXNHL{s}-26DEC17CARUTA-UTAJDOE9-1") for s in ("PTS", "GOAL", "AST")},
 }
 
 
@@ -117,7 +125,7 @@ def test_missing_families_really_are_unpriced():
     """The claim 'cannot price yet' is tested against real draws, not asserted: each one comes back unpriced."""
     cases = [(_nba_draws(), "KXNBA1HTOTAL-26DEC16BOSWAS-110"), (_nba_draws(), "KXNBASTL-26DEC16BOSWAS-WASJTATUM0-2"),
              (_nba_draws(), "KXNBA2D-26DEC16BOSWAS-WASJTATUM0"), (_nfl_draws(), "KXNFL1HTOTAL-26DEC21NEKC-22"),
-             (_nhl_draws(), "KXNHLGOAL-26DEC17CARUTA-UTAJDOE9-1")]
+             (_nhl_draws(), "KXNHLSAVE-26DEC17CARUTA-UTAJDOE9-20")]
     for g, tk in cases:
         r = PR.price_leg(g, L.parse_ticker(tk))
         assert r["p"] is None, tk
@@ -133,13 +141,16 @@ def test_nhl_period_keys_mismatch_is_real():
     assert r["p"] is None and r["reason"] == "period_not_in_draws"
 
 
+NHL_PLAYERS = (R.MarketType.NHL_PLAYER_POINTS, R.MarketType.NHL_PLAYER_GOALS, R.MarketType.NHL_PLAYER_ASSISTS)   # W175.2: 171 -> 180 cells
+
+
 NEW = [R.MarketType.NBA_WIN_MARGIN, R.MarketType.NBA_PLAYER_PRA, R.MarketType.NFL_WIN_MARGIN, R.MarketType.NHL_TEAM_TOTAL]
 
 
 def test_registry_matches_priceable_now_and_is_not_logging():
-    reg = {R.series_ticker_for(m) for m in R._W161_5_BOARD_FAMILIES}
+    reg = {R.series_ticker_for(m) for m in (*R._W161_5_BOARD_FAMILIES, *NHL_PLAYERS)}
     assert reg == {s for v in L.PRICEABLE_NOW.values() for s in v}
-    for mt in R._W161_5_BOARD_FAMILIES:
+    for mt in (*R._W161_5_BOARD_FAMILIES, *NHL_PLAYERS):
         assert R.market_type_for_series_ticker(R.series_ticker_for(mt)) is mt
         assert R.sport_for(mt) == L.SPORT_PREFIX[R.series_ticker_for(mt)[:5]]
         for b in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY, ExecutionBand.T3_PRE_TIP):

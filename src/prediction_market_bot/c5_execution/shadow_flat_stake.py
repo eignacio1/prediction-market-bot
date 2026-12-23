@@ -143,7 +143,7 @@ def feed_exposure_gate() -> None:
     order log) to the exposure gate. Never raises; a failure marks the book failed (orders refused)."""
     from prediction_market_bot.c4_risk_engine import exposure_gate as xg
     try:
-        xg.record_book("SHADOW", xg.shadow_state(pol.log_path()), xg.load_settled()[0])
+        xg.record_book("SHADOW", xg.shadow_state(pol.log_path(), lazy=True), xg.load_settled()[0])
     except Exception as e:  # noqa: BLE001
         try:
             xg.mark_feed_failed("SHADOW", repr(e)[:200])

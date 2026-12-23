@@ -1,0 +1,151 @@
+diff --git a/02_ARCHITECTURE_DESIGN/SEATS/NFL_SEAT.md b/02_ARCHITECTURE_DESIGN/SEATS/NFL_SEAT.md
+index de76a42..0910605 100644
+--- a/02_ARCHITECTURE_DESIGN/SEATS/NFL_SEAT.md
++++ b/02_ARCHITECTURE_DESIGN/SEATS/NFL_SEAT.md
+@@ -87,14 +87,14 @@ Source of truth: `02_ARCHITECTURE_DESIGN/SEATS/nfl.toml`. This file is generated
+ | nfl_player_pass_int | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+ | nfl_player_pass_int | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+ | nfl_player_pass_int | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+-| nfl_player_rec_yds | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+-| nfl_player_rec_yds | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
++| nfl_player_rec_yds | T1 | shadow | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
++| nfl_player_rec_yds | T2 | shadow | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+ | nfl_player_rec_yds | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+-| nfl_player_receptions | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+-| nfl_player_receptions | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
++| nfl_player_receptions | T1 | shadow | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
++| nfl_player_receptions | T2 | shadow | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+ | nfl_player_receptions | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+-| nfl_player_rush_yds | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+-| nfl_player_rush_yds | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
++| nfl_player_rush_yds | T1 | shadow | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
++| nfl_player_rush_yds | T2 | shadow | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+ | nfl_player_rush_yds | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+ | nfl_player_rush_att | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+ | nfl_player_rush_att | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+@@ -102,6 +102,6 @@ Source of truth: `02_ARCHITECTURE_DESIGN/SEATS/nfl.toml`. This file is generated
+ | nfl_player_rush_rec_yds | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+ | nfl_player_rush_rec_yds | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+ | nfl_player_rush_rec_yds | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+-| nfl_player_anytime_td | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+-| nfl_player_anytime_td | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
++| nfl_player_anytime_td | T1 | shadow | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
++| nfl_player_anytime_td | T2 | shadow | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+ | nfl_player_anytime_td | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+diff --git a/02_ARCHITECTURE_DESIGN/SEATS/nfl.toml b/02_ARCHITECTURE_DESIGN/SEATS/nfl.toml
+index b839b27..729d8cd 100644
+--- a/02_ARCHITECTURE_DESIGN/SEATS/nfl.toml
++++ b/02_ARCHITECTURE_DESIGN/SEATS/nfl.toml
+@@ -648,7 +648,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+ [[cell]]
+ market = "nfl_player_rec_yds"
+ band = "T1"
+-status = "not_implemented"
++status = "shadow"
+ serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+ factors = []
+ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+@@ -656,7 +656,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+ [[cell]]
+ market = "nfl_player_rec_yds"
+ band = "T2"
+-status = "not_implemented"
++status = "shadow"
+ serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+ factors = []
+ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+@@ -672,7 +672,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+ [[cell]]
+ market = "nfl_player_receptions"
+ band = "T1"
+-status = "not_implemented"
++status = "shadow"
+ serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+ factors = []
+ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+@@ -680,7 +680,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+ [[cell]]
+ market = "nfl_player_receptions"
+ band = "T2"
+-status = "not_implemented"
++status = "shadow"
+ serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+ factors = []
+ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+@@ -696,7 +696,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+ [[cell]]
+ market = "nfl_player_rush_yds"
+ band = "T1"
+-status = "not_implemented"
++status = "shadow"
+ serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+ factors = []
+ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+@@ -704,7 +704,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+ [[cell]]
+ market = "nfl_player_rush_yds"
+ band = "T2"
+-status = "not_implemented"
++status = "shadow"
+ serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+ factors = []
+ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+@@ -768,7 +768,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+ [[cell]]
+ market = "nfl_player_anytime_td"
+ band = "T1"
+-status = "not_implemented"
++status = "shadow"
+ serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+ factors = []
+ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+@@ -776,7 +776,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+ [[cell]]
+ market = "nfl_player_anytime_td"
+ band = "T2"
+-status = "not_implemented"
++status = "shadow"
+ serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
+ factors = []
+ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+diff --git a/src/prediction_market_bot/c5_execution/market_type_registry.py b/src/prediction_market_bot/c5_execution/market_type_registry.py
+index 6b118c3..ef3b363 100644
+--- a/src/prediction_market_bot/c5_execution/market_type_registry.py
++++ b/src/prediction_market_bot/c5_execution/market_type_registry.py
+@@ -994,6 +994,14 @@ for _market_type in _W161_5_BOARD_FAMILIES:
+                                      notes="W161.5: registered, not logging. Price source: anchored draws (raw-engine fallback flagged)."))
+ 
+ 
++# --- W175.1: NFL player props logging on the board chain (board_draws.challenger writes the row, arm NO_BET; no order, kelly_fraction untouched) ---
++_W175_1_NFL_PROPS = (MarketType.NFL_PLAYER_ANYTIME_TD, MarketType.NFL_PLAYER_REC_YDS, MarketType.NFL_PLAYER_RECEPTIONS,
++                     MarketType.NFL_PLAYER_RUSH_YDS)
++_W175_1_BANDS = (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY)
++_cells = [MarketTypeCell(c.market_type, c.band, CellStatus.SHADOW,
++                         notes="W175.1: board chain logs rows, arm NO_BET (no tested rule). Draft H-PROPS-NFL-ARM-1.")
++          if c.market_type in _W175_1_NFL_PROPS and c.band in _W175_1_BANDS else c for c in _cells]
++
+ MARKET_TYPE_REGISTRY: dict[CellKey, MarketTypeCell] = {
+     (cell.market_type, cell.band): cell for cell in _cells
+ }
+diff --git a/tests/test_pregame_shadow_framework.py b/tests/test_pregame_shadow_framework.py
+index 3a82a99..ecb7b73 100644
+--- a/tests/test_pregame_shadow_framework.py
++++ b/tests/test_pregame_shadow_framework.py
+@@ -276,5 +276,5 @@ def test_registry_shadow_total_is_72_with_two_fade_arms_closed():
+     """3 MLB player-hits + 10 NFL + 9 NHL (W54.1) + 12 MLB game markets (W63.1) + 3 NBA player-points (W65.1) + 9 NBA engine props (W109.3)
+     = 46 SHADOW, plus the 2 NFL game-total cells whose FADE arm closed at the EXP-037 first look = 48 (W111.1: SHADOW, not RULED_OUT), plus 12 NBA game cells (W119.2: SHADOW in code, as on the box since W69.2) = 60, plus 3 NHL T4NHL-ARITH in-play cells (W129.7, EXP-NHLINPLAY-001) = 63, plus 8 NFL T4NFL-ARITH/FLOW in-play cells (W130.1, EXP-NFLINPLAY-001) = 71, plus NFL passing yards T1 (W142.1, THIN-MARKET-2026-10-20) = 72."""
+     from prediction_market_bot.c5_execution.market_type_registry import CellStatus, cells_by_status
+-    assert len(cells_by_status(CellStatus.SHADOW)) == 76  # SW-10 12-05: +3 NHL T5 (EXP-NHLINPLAY-002, first rows on the box). W143.2: +1 NBA same-game combo T3 (shared pin with W143.3: sum on rebase). W142.1: +1 NFL passing yards T1. W130.1: +8 NFL T4NFL-ARITH/FLOW in-play cells (W129.7: +3 NHL)
++    assert len(cells_by_status(CellStatus.SHADOW)) == 84  # SW-10 12-05: +3 NHL T5 (EXP-NHLINPLAY-002, first rows on the box). W143.2: +1 NBA same-game combo T3 (shared pin with W143.3: sum on rebase). W142.1: +1 NFL passing yards T1. W130.1: +8 NFL T4NFL-ARITH/FLOW in-play cells (W129.7: +3 NHL)
+     assert len(cells_by_status(CellStatus.RULED_OUT)) == 0
+diff --git a/tests/test_w161_5_family_rules.py b/tests/test_w161_5_family_rules.py
+index 9730734..15bc790 100644
+--- a/tests/test_w161_5_family_rules.py
++++ b/tests/test_w161_5_family_rules.py
+@@ -143,4 +143,5 @@ def test_registry_matches_priceable_now_and_is_not_logging():
+         assert R.market_type_for_series_ticker(R.series_ticker_for(mt)) is mt
+         assert R.sport_for(mt) == L.SPORT_PREFIX[R.series_ticker_for(mt)[:5]]
+         for b in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY, ExecutionBand.T3_PRE_TIP):
+-            assert R.get_cell(mt, b).status is R.CellStatus.NOT_IMPLEMENTED
++            lit = mt in R._W175_1_NFL_PROPS and b in R._W175_1_BANDS  # W175.1: logging on the board chain
++            assert R.get_cell(mt, b).status is (R.CellStatus.SHADOW if lit else R.CellStatus.NOT_IMPLEMENTED)

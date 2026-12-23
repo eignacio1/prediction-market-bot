@@ -153,6 +153,13 @@ class MarketType(Enum):
     NHL_TEAM_TOTAL = "nhl_team_total"   # KXNHLTEAMTOTAL lists live (178 open 2026-12-16): GG-217's "no live series" premise no longer holds
 
 
+    # W175.2: NHL player ladders, priced by nhl_engine.player_layer_v1 behind PM_NHL_PLAYER_DRAWS (default OFF). Ticker:
+    # KXNHL{PTS,GOAL,AST}-<YYMMMDD><AWAY><HOME>-<TEAM><INITIAL><SURNAME><JERSEY>-<N>; YES iff the player's count is N or more.
+    NHL_PLAYER_POINTS = "nhl_player_points"
+    NHL_PLAYER_GOALS = "nhl_player_goals"
+    NHL_PLAYER_ASSISTS = "nhl_player_assists"
+
+
 # Series ticker is a property of the market family, not of (family, band) — the
 # same series is evaluated by whichever band's decision tree fires on it.
 _SERIES_TICKER_BY_MARKET_TYPE: dict[MarketType, str] = {
@@ -208,6 +215,10 @@ _SERIES_TICKER_BY_MARKET_TYPE: dict[MarketType, str] = {
     MarketType.NFL_PLAYER_RUSH_REC_YDS: "KXNFLRRYDS",
     MarketType.NFL_PLAYER_ANYTIME_TD: "KXNFLTD",
     MarketType.NHL_TEAM_TOTAL: "KXNHLTEAMTOTAL",
+    # W175.2
+    MarketType.NHL_PLAYER_POINTS: "KXNHLPTS",
+    MarketType.NHL_PLAYER_GOALS: "KXNHLGOAL",
+    MarketType.NHL_PLAYER_ASSISTS: "KXNHLAST",
 }
 
 
@@ -265,6 +276,9 @@ _SPORT_BY_MARKET_TYPE: dict[MarketType, str] = {
     MarketType.NFL_PLAYER_RUSH_REC_YDS: "nfl",
     MarketType.NFL_PLAYER_ANYTIME_TD: "nfl",
     MarketType.NHL_TEAM_TOTAL: "nhl",
+    MarketType.NHL_PLAYER_POINTS: "nhl",
+    MarketType.NHL_PLAYER_GOALS: "nhl",
+    MarketType.NHL_PLAYER_ASSISTS: "nhl",
 }
 
 # Fail-closed enforcement (ADR-0056 §2's enforcement clause): a MarketType
@@ -992,6 +1006,18 @@ for _market_type in _W161_5_BOARD_FAMILIES:
     for _band in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY, ExecutionBand.T3_PRE_TIP):
         _cells.append(MarketTypeCell(_market_type, _band, CellStatus.NOT_IMPLEMENTED,
                                      notes="W161.5: registered, not logging. Price source: anchored draws (raw-engine fallback flagged)."))
+
+# --- W175.2: NHL player points / goals / assists (9 cells), registered NOT LOGGING ---
+# Settlement (Kalshi NHL player-stat terms, NHLPLAYERSTAT): officially credited goals / assists / points in regulation AND overtime; shootout
+# goals never count; YES iff the count is N or more; a listed player who never enters the game resolves at Kalshi's last fair price, not NO
+# (a resolver must not score that row as a loss). No player leg may be priced in a combo with another leg of its game (GG-2155,
+# board_draws.price.refused_together). Assists carries no measured shape and no assist gap was measured.
+for _market_type in (MarketType.NHL_PLAYER_POINTS, MarketType.NHL_PLAYER_GOALS, MarketType.NHL_PLAYER_ASSISTS):
+    for _band in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY, ExecutionBand.T3_PRE_TIP):
+        _cells.append(MarketTypeCell(
+            _market_type, _band, CellStatus.NOT_IMPLEMENTED,
+            notes=("W175.2: registered, not logging (player draws behind PM_NHL_PLAYER_DRAWS). Settles on official count incl. overtime, "
+                   "never shootout; YES iff >= N; a player who never enters resolves at last fair price.")))
 
 
 MARKET_TYPE_REGISTRY: dict[CellKey, MarketTypeCell] = {

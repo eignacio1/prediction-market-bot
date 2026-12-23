@@ -99,3 +99,19 @@ def test_codes_cover_both_accent_spellings():
     assert PL.kalshi_codes("Michael", "Brandsegg-Nygard") == ("MBRANDSEGGNYGARD",)
     assert PL.kalshi_codes("J.T.", "Miller") == ("JMILLER",)
     assert PL.kalshi_codes("", "Miller") == ()
+
+
+def test_lineup_is_the_last_games_skaters_still_with_the_team():
+    """W175.2: a skater who sat the team's last game, or has dressed elsewhere since, is not listed however much they played before."""
+    start = pd.date_range("2026-10-01", periods=5, freq="D", tz="UTC")
+    rows = []
+    for g in range(4):                                    # team 1 plays games 0..3
+        for p in range(1, 17):
+            if not (p == 15 and g == 3):                  # skater 15 sits the last one
+                rows.append(dict(game_id=g, start=start[g], team_id=1, player_id=p, group="forwards", toi_s=900, goals=0, assists=0, sog=1,
+                                 saves=0, shots_against=0, starter=False))
+        rows.append(dict(game_id=g, start=start[g], team_id=1, player_id=99, group="goalies", toi_s=3600, goals=0, assists=0, sog=0,
+                         saves=27, shots_against=30, starter=True))
+    rows.append(dict(rows[0], game_id=4, start=start[4], team_id=2, player_id=16))             # skater 16 has since dressed for team 2
+    skaters, _g, counts = PL.team_inputs(pd.DataFrame(rows), {}, 1)
+    assert {int(s.pid) for s in skaters} == set(range(1, 15)) and counts == {"skaters_seen": 16, "skaters_listed": 14}

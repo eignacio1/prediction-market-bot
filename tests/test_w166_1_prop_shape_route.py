@@ -173,7 +173,8 @@ def test_reproduces_165_4_nba_rebounds_engine_rung_column_on_two_games(nba_repro
 
 def test_full_nba_reproduction_result_is_checked_in_and_matches_the_165_4_json():
     d = json.load(open(os.path.join(ROOT, "12_EXPLORATORY", "prop_shapes", "result_w166_1_nba_reproduce.json")))
-    assert d["table_digest"] == PS.table_digest()
+    from test_w165_5_prop_shapes import digest_before_w175_1
+    assert d["table_digest"] == digest_before_w175_1()
     reb = d["rebounds_engine_rung"]
     assert (reb["rows"], reb["games"], reb["priced"]) == (486, 42, 486) and reb["max_abs_diff"] < 1e-9 and reb["n_over_1e_5"] == 0
     assert reb["logloss_selector"] == pytest.approx(reb["json_165_4"]["logloss_engine_rung"], abs=1e-9)

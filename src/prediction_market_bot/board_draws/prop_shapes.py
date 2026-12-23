@@ -14,6 +14,7 @@ to the lower line; the family's mean is solved so that P(stat >= main line) equa
   poisson           the plain count family, untuned.              nb             zero-inflated negative binomial; ``alpha`` (var = mu + alpha mu^2) or
                                                                                  ``cv`` (162.2's stand-in: var = max(mu, (cv mu)^2)).
   normal            162.2's truncated normal on yards with a fixed CV.
+  engine_raw        the engine's own player draws, uniform weights, no quote used (NFL anytime TD: one rung per player, W175.1).
 
 Frozen. A row of ``ROUTES`` is never edited: changing one means a NEW evidence id (a test pins every row's id and params to this file's digest).
 A (sport, stat) with no row is ``unmeasured``: the generic at market level (``DEFAULT``), flagged, with the next measurement it needs in ``NEXT_MEASUREMENT``.
@@ -35,7 +36,7 @@ from prediction_market_bot.board_draws import quotes as Q
 
 SWITCH = "PM_BOARD_PROP_SHAPES"        # "on" = the challenger prices prop rows by their route and fills the shape columns. Default OFF.
 CLIP = 0.005                          # 163.2's clip on the level probability, and the scoring clip
-SHAPES = ("engine_rung", "hurdle_lognormal", "hurdle_gamma", "poisson", "nb", "normal")
+SHAPES = ("engine_rung", "hurdle_lognormal", "hurdle_gamma", "poisson", "nb", "normal", "engine_raw")
 YARDS_SHAPES = ("hurdle_lognormal", "hurdle_gamma", "normal")
 COUNT_SHAPES = ("poisson", "nb")
 
@@ -64,6 +65,14 @@ ROUTES: Dict[tuple, dict] = {
         evidence=dict(id="W163.2", games=30, rows=445, logloss="gamma .5021 / mid .5132; gamma - mid -0.011 [-0.055, +0.029]; everything within noise"),
         vs_mid=dict(delta=-0.011, lo=-0.055, hi=0.029),
         routing="the generic shape suffices (all columns within noise of the mid; k = 7 is the selection grid's edge)"),
+    # --- NFL anytime TD, W175.1 (133 judge games of 2025, alternate games fit/judge; 12_EXPLORATORY/nfl_props_live/td_score.py, td_score.json) ------
+    # One rung per player, so there is no main rung to take a level from without handing back the TD mid: the row is the engine's own P(x >= line),
+    # never tilted to any quote. It loses to the mid. Provisional = never ordered by H-PROPS-SHAPE-1.
+    ("nfl", "TD"): dict(
+        shape="engine_raw", params={}, fallback=None, status="provisional",
+        evidence=dict(id="W175.1", games=133, rows=274, logloss="engine raw .5389 / anchored to game lines .5391 / two-number calibrations .5421-.5437 / mid .5085; raw - mid +0.0305 [+0.0060, +0.0535]"),
+        vs_mid=dict(delta=0.0305, lo=0.0060, hi=0.0535),
+        routing="the engine's own touchdown probability, logged beside the mid; it is worse than the mid, so it routes to no bet"),
     # --- NHL, W164.4 (227 scoring games 2026-11-18 .. 12-18; parameters picked on the first 224; RESULT_W164_4.md) ---------------------------------
     ("nhl", "goals"): dict(
         shape="poisson", params={}, fallback=None, status="routed",
@@ -114,7 +123,7 @@ DEFAULT_EVIDENCE_ID = "unmeasured"
 NEXT_MEASUREMENT = {
     ("nba", "*"): "162.2's engine columns on the box (engine vs stand-in vs mid, engine_rung) for points / rebounds / assists / threes; then the same table for steals, blocks, "
                   "FTM and the derived PRA / PR / PA / RA / stocks (a sum of dependent draws is not Poisson; score them before trusting a default)",
-    ("nfl", "*"): "163.2's TO RUN collection (244 games: Oct-Nov 2025 and 2026 pre-floor) for the four measured stats; PASSTDS / PASSATT / PASSCOMP / PASSINT / RSHATT / RRYDS / TD "
+    ("nfl", "*"): "163.2's TO RUN collection (244 games: Oct-Nov 2025 and 2026 pre-floor) for the four measured stats; PASSTDS / PASSATT / PASSCOMP / PASSINT / RSHATT / RRYDS "
                   "have no ladder collected yet: collect.py on those series, then shape.select on weeks before the scoring window",
     ("nhl", "*"): "164.4's TO RUN collection (1,014 games, 2025-26 and 2026-09-30..10-14) with KXNHLAST (assists) and KXNHLSAVE (saves) added; shots on goal has no Kalshi series",
     ("mlb", "*"): "no MLB player-prop shape measurement exists; MLB is idle until 2027 and its 2026 rows are the look-back corpus: one 163.2-style shape run on KXMLBHIT / KXMLBKS / KXMLBTB / HR / RBI",
@@ -304,6 +313,15 @@ def price_prop_ladder(g_or_none, sport: str, stat: str, rungs: Iterable[str], qu
         return {**base, "shape": None, "status": "not_a_player_ladder_rung"}
     if len({(l.game_key, l.side, l.player, l.stat) for l in legs}) != 1:
         return {**base, "shape": None, "status": "rungs_not_one_ladder"}
+    if route["shape"] == "engine_raw":                                    # no main rung and no quote: the draws' own probability
+        if g_or_none is None:
+            return {**base, "shape": None, "status": "engine_unavailable:no_draws"}
+        from prediction_market_bot.board_draws import price as P
+        w = np.full(g_or_none.n, 1.0 / g_or_none.n)
+        prices = {l.ticker: P.price_leg(g_or_none, l, w)["p"] for l in legs}
+        if any(v is None for v in prices.values()):
+            return {**base, "shape": None, "status": "engine_unavailable:player_not_in_draws"}
+        return {**base, "shape": "engine_raw", "status": "ok", "prices": prices}
     main = pick_main(_ladder_of(quotes, legs[0]))
     if main is None:
         return {**base, "shape": None, "status": "no_two_sided_main_rung"}

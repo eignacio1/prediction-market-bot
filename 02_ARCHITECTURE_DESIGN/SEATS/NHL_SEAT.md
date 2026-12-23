@@ -49,3 +49,12 @@ Source of truth: `02_ARCHITECTURE_DESIGN/SEATS/nhl.toml`. This file is generated
 | nhl_team_total | T1 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
 | nhl_team_total | T2 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
 | nhl_team_total | T3 | not_implemented | none (anchored draws, raw-engine fallback flagged; no runner yet) | — |
+| nhl_player_points | T1 | not_implemented | none (player-layer draws, PM_NHL_PLAYER_DRAWS off) | — |
+| nhl_player_points | T2 | not_implemented | none (player-layer draws, PM_NHL_PLAYER_DRAWS off) | — |
+| nhl_player_points | T3 | not_implemented | none (player-layer draws, PM_NHL_PLAYER_DRAWS off) | — |
+| nhl_player_goals | T1 | not_implemented | none (player-layer draws, PM_NHL_PLAYER_DRAWS off) | — |
+| nhl_player_goals | T2 | not_implemented | none (player-layer draws, PM_NHL_PLAYER_DRAWS off) | — |
+| nhl_player_goals | T3 | not_implemented | none (player-layer draws, PM_NHL_PLAYER_DRAWS off) | — |
+| nhl_player_assists | T1 | not_implemented | none (player-layer draws, PM_NHL_PLAYER_DRAWS off) | — |
+| nhl_player_assists | T2 | not_implemented | none (player-layer draws, PM_NHL_PLAYER_DRAWS off) | — |
+| nhl_player_assists | T3 | not_implemented | none (player-layer draws, PM_NHL_PLAYER_DRAWS off) | — |

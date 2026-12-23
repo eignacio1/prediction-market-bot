@@ -1,0 +1,35 @@
+{
+ "season": 2025,
+ "games": 328,
+ "p_shootout": 0.28413284132841327,
+ "table": {
+  "before_top9": {
+   "n": 5723,
+   "exp_goals": 0.2009,
+   "goals": 0.2132,
+   "exp_points": 0.5509,
+   "points": 0.606
+  },
+  "before_rest": {
+   "n": 4415,
+   "exp_goals": 0.136,
+   "goals": 0.1459,
+   "exp_points": 0.3476,
+   "points": 0.3615
+  },
+  "after_top9": {
+   "n": 5708,
+   "exp_goals": 0.2139,
+   "goals": 0.2118,
+   "exp_points": 0.5879,
+   "points": 0.6006
+  },
+  "after_rest": {
+   "n": 5336,
+   "exp_goals": 0.1332,
+   "goals": 0.1351,
+   "exp_points": 0.3416,
+   "points": 0.3343
+  }
+ }
+}

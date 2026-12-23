@@ -52,6 +52,9 @@ FIELDS = {
     "engine_mc_se": "Monte Carlo se of engine_p", "engine_resolved": ">=5 hits and misses in the draws",
     "draws": "model_id, seed, n, as_of, inputs_stamp of the GameDraws read", "dual": "router.DualRoute.record() (serving + engine route)",
     "yes_bid": "book at build time", "yes_ask": "book at build time", "orders": "always false", "kelly_fraction": "always 0",
+    "mid": "mid of a two-sided book (NFL player rows, W175.1; else None)", "arm": "NFL player rows: NO_BET (no rule is tested); else None",
+    "arm_reason": "why that arm", "candidate_arms": "ride | fade | model | rest -> side and the price it would pay; logged, never ordered",
+    "band_reason": "why band is None: no_tip | started | outside_band_windows",
     # --- v2 ---
     "anchored_p": "engine P(yes) with the draws re-weighted to the market's quotes (None until an anchor_fn is given, or status != ok)",
     "anchored_mc_se": "Monte Carlo se of anchored_p (effective sample size)", "anchor_status": "ok | fallback_raw | infeasible | no_quotes | error:<T> | pricer_unweighted",
@@ -92,10 +95,10 @@ COMBO_FIELDS = {
 # W168.2: the fields a SETTLED COPY of a logged row adds (scripts/board_ledger_settle.py). Kept out of FIELDS / COMBO_FIELDS on purpose: those pin what the
 # runner logs. A settled copy is every logged field unchanged plus these; the logged ledger is never rewritten.
 SETTLEMENT_FIELDS = {
-    "outcome": "the market's YES result, 1 or 0 (a combo ticker's own result on a combo row); absent until the market is settled, never inferred",
+    "outcome": "the market's YES result, 1 or 0 (a combo ticker's own result on a combo row); on a player row what a YES paid, so a did-not-play row is a fraction (W175.1); absent until the market is settled, never inferred",
     "settled_at": "UTC: the market's settlement_ts, else when this copy was written (see settled_at_basis)",
     "settled_at_basis": "settlement_ts|written_at",
-    "settlement_source": "kalshi_result (pregame_shadow/kalshi_results.py, the ticker-keyed source the shadow settle steps use)",
+    "settlement_source": "kalshi_result (pregame_shadow/kalshi_results.py, the ticker-keyed source the shadow settle steps use) | kalshi_settlement_value (a player row, W175.1)",
 }
 
 
@@ -119,7 +122,51 @@ def build_combo_row(*, ticker: str, collection: str, game_keys, legs, same_game:
 
 
 PROP_SHAPE_KEYS = ("prop_shape", "prop_shape_evidence", "prop_shape_route", "prop_shape_p", "prop_shape_status")
-V2_ONLY = ("anchored_p", "anchored_mc_se", "anchor_status", "anchor_ess", "anchor_on", "quote_ts", "row_source", "engine_route_basis", "gap_route") + PROP_SHAPE_KEYS
+# W175.1: what an NFL player-prop row carries about its own decision (None on every other row)
+DECISION_KEYS = ("mid", "arm", "arm_reason", "candidate_arms", "band_reason")
+ARM_SPORTS = ("nfl",)
+V2_ONLY = DECISION_KEYS + ("anchored_p", "anchored_mc_se", "anchor_status", "anchor_ess", "anchor_on", "quote_ts", "row_source", "engine_route_basis", "gap_route") + PROP_SHAPE_KEYS
+
+
+def quote_mid(bid, ask) -> Optional[float]:
+    """The mid of a two-sided book, else None (an empty side is 0 or 1 on Kalshi, or missing)."""
+    if bid is None or ask is None or not 0 < bid <= ask < 1:
+        return None
+    return round((bid + ask) / 2, 4)
+
+
+def prop_decision(row: Mapping, leg, p: Optional[float]) -> dict:
+    """The decision fields of an NFL player-prop row (W175.1 SPEC). The arm is NO_BET: no rule is tested on NFL props. The candidate arms are logged
+    beside it with the price each would pay, so a later frozen test can score them; none is an order. ``p`` is the shape price, P(YES)."""
+    out = dict.fromkeys(DECISION_KEYS)
+    if leg.sport not in ARM_SPORTS or leg.kind != "player":
+        return out
+    bid, ask = row.get("yes_bid"), row.get("yes_ask")
+    mid = quote_mid(bid, ask)
+    h = row.get("horizon_hours_to_start")
+    band_reason = None
+    if not row.get("band"):
+        band_reason = "no_tip" if h is None else ("started" if h <= 0 else "outside_band_windows")
+
+    def take(side):
+        return {"side": side, "price": ask if side == "YES" else round(1 - bid, 4)}
+
+    def rest(side):
+        return {"side": side, "price": bid if side == "YES" else round(1 - ask, 4), "fill": "not_assumed"}
+
+    def none(why):
+        return {"side": None, "price": None, "reason": why}
+    if mid is None:
+        cands = {k: none("no_two_sided_quote") for k in ("ride", "fade", "model", "rest")}
+    else:
+        fav = None if mid == 0.5 else ("YES" if mid > 0.5 else "NO")
+        other = {"YES": "NO", "NO": "YES"}
+        model = None if p is None or p == mid else ("YES" if p > mid else "NO")
+        why = "no_shape_price" if p is None else "price_equals_mid"
+        cands = {"ride": take(fav) if fav else none("mid_is_half"), "fade": take(other[fav]) if fav else none("mid_is_half"),
+                 "model": take(model) if model else none(why), "rest": rest(model) if model else none(why)}
+    out.update(mid=mid, arm="NO_BET", arm_reason="no_tested_rule", candidate_arms=cands, band_reason=band_reason)
+    return out
 
 
 def enabled() -> bool:
@@ -266,7 +313,7 @@ def build_row(row: Mapping, draws, ev: Evidence, *, tier: Optional[str], now_iso
             "anchored_p": ap, "anchored_mc_se": ase, "anchor_status": astatus,
             "anchor_ess": None if anchored is None else float(getattr(anchored, "ess", 0.0)),
             "anchor_on": None if anchored is None else list(getattr(anchored, "anchored_on", ())), "quote_ts": quote_ts,
-            "row_source": row_source, "engine_route_basis": basis, **psh,
+            "row_source": row_source, "engine_route_basis": basis, **psh, **prop_decision(row, leg, psh["prop_shape_p"]),
             "gap_route": gap_route(s, ev, leg, route_p=route_p, engine_p=pe, anchored_p=ap)}
 
 
