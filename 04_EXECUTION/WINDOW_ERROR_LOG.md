@@ -734,3 +734,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** CI failed 1 of 9,252 tests on #878 (a registry note compared with its October copy). Prepush picked tests only for changed code, never for changed data files, and dropped matches past 60 without saying so. Four earlier misses were patched one test at a time.
 - **Fixed:** `scripts/prepush_check.py` now selects tests by the name of every changed data or doc file and prints what its cap leaves out. Test: `tests/test_prepush_selects_data_tests.py`.
 - **Rule:** none new. A second one-off patch to the same check means fix the check.
+
+## W130 - 2026-12-23 04:25Z (SW-12) - the wave header gave four blocks a wrong start-time rule
+- **What:** "start = expected expiration minus 3 hours" was checked on one NHL game. W172.4 found it an hour or more off on 99 of 465 NBA games. 172.1 and 172.2 used it to split pre-game from in-game; their headline answers (one pool, undecided) do not rest on it, but some of their autumn NBA rows are misfiled.
+- **Fixed:** Wave 173 names the official store per sport and drops a game with no start. API facts in a header are now tested on the oldest and newest games of each sport before sending.
+- **Rule:** none new (WINDOW_RULES 4). One example is not a check.
