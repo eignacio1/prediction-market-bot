@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-22 (SW-11). Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 172.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -9,14 +9,39 @@ session. A block's METHODS line is a few names and a short search. For each
 domain it gives the primary discipline, the methods to reach for, the evidence standard, the reference class and the classic failure modes.
 PDTP names the anti-pattern this file exists to stop: "'Domain expertise' written as generic ('statistics') with no method choice."
 
-**How a block uses it.** Every block carries a `METHODS:` line that names one or more sections below (the wave checker refuses a block
+**Nothing is built until the expert is loaded** (operator 12-22 22:04 PT: "I don't want anything being done on terminals until we load the best
+expert for whatever it is that terminal is executing on").
+
+**How a block uses it.** Every block carries an `EXPERT:` line naming the exact specialist and what that person would reject on sight. Every block carries a `METHODS:` line that names one or more sections below (the wave checker refuses a block
 without one). The terminal:
-1. **Loads those sections before building.** It works as the leading expert in that exact problem.
+1. **Loads those sections and commits an expert sheet before any code, pull or score.** The sheet is a `## Expert sheet` section at the top
+   of the block's SPEC.md (or a new EXPERT.md), ten lines at most: discipline; terms that must be defined; the method chosen and one
+   rejected, with why; evidence standard; reference class; the three failure modes most likely HERE; data we have, lack, or proxy.
 2. **Searches the web for current best practice on its specific question**, 10 minutes at most, for a method newer or better suited than
-   the ones listed.
-3. **States in its handoff which method it used and why**, and which failure modes it checked.
+   the ones listed. The sheet names what it found, with links, or says nothing better was found.
+3. **Uses the toolbox below** before writing its own statistics, fee or replay code.
+4. **States in its handoff which method it used and why**, and which failure modes it checked, and ends that section with one line,
+   `LIBRARY: <section> - <what the next terminal should know>`, or `LIBRARY: nothing new`. The window copies it here at landing.
 
 A method named here is a floor, not a ceiling.
+
+## Toolbox: already built and tested, use before writing your own
+
+Paths are under `src/prediction_market_bot/` unless they start with another folder.
+
+| You need | Use |
+|---|---|
+| Interval on rows clustered by game | `quant/inference.py` `cluster_bootstrap`, or `quant/variance.py` `clustered_mean` (no resampling) |
+| Smallest effect a sample can see, games needed | `quant/variance.py` `mde_clustered`, `games_needed` (in games, with within-game correlation) |
+| Many cells at once | `quant/inference.py` `benjamini_hochberg`; `quant/multiplicity.py` `holm`, look-spending |
+| Shrink leaves toward their family | `quant/variance.py` `partial_pool` |
+| One pooled test over families | `quant/inference.py` `pooled_cluster_test` |
+| Compare two policies on the same rows | `quant/variance.py` `paired_within_cluster` |
+| Fee, taker or maker, by date | `quant/money.py` `fee`, `fee_rate` (never the `_w92` table) |
+| Rows to routes under the serving map | `12_EXPLORATORY/engine_split/replay_w169_4.py` |
+| Would a resting order have filled | `12_EXPLORATORY/posted_price/score.py` (best and worst queue place) |
+| Is this row part of a frozen test | `12_EXPLORATORY/market_calibration/seal.py` `sealed` |
+| Read the archive or a ledger | `io_jsonl.py` `iter_lines`, `iter_ledger_rows` |
 
 ---
 
@@ -34,6 +59,8 @@ A method named here is a floor, not a ceiling.
   - pooling rungs of one player or game as independent (cluster by game);
   - Brier differences that look small but don't net after costs;
   - calibrating to a closing price that the bet could never get.
+- **Learned here:** a normal curve fits prop counts badly at the ends (NFL receptions), and interpolating across wide strike gaps
+  invents value (NBA assists) (W171.4). A leaf where every favourite happened to win needs a floor on its standard error (W173.1).
 
 ## M2 Sports modelling (engines, player layers, availability)
 - **Discipline:** sports analytics and statistics. **Evidence standard:** out-of-sample log loss against the market, game-clustered.
@@ -52,6 +79,8 @@ A method named here is a floor, not a ceiling.
   - **double counting:** a factor counted in both the minutes and the rate;
   - **unregularized player means** on small samples;
   - **redistribution** to teammates in equal shares instead of measured shares.
+- **Learned here:** use only games that started 4 hours or more before the quote, or last night's unfinished game leaks in (W171.5).
+  NBA line moves are mostly over by 6 h before tip (W170.3).
 
 ## M3 Market microstructure and execution
 - **Discipline:** market microstructure. **Evidence standard:** net per filled contract after fee and spread, plus markouts.
@@ -67,6 +96,9 @@ A method named here is a floor, not a ceiling.
   - deciding resting fills without trade prints;
   - production-tape conclusions applied to demo (GG-2073);
   - ignoring that fill and outcome are correlated.
+- **Learned here:** posting beats taking by about 2c but gets picked off from the back of the line, so always report best and worst queue
+  place (W172.2). Waiting saves about 4c in NBA from 6 h to start and 0.3c in MLB: it is the spread narrowing, not the price (W172.4).
+  A series missing from the fee table is counted, never charged zero (W172.6).
 
 ## M4 Multiple testing and sequential evidence
 - **Discipline:** statistical inference. **Evidence standard:** error control stated before the data.
@@ -81,6 +113,8 @@ A method named here is a floor, not a ceiling.
   - repeated peeking with a fixed-n test;
   - treating rungs or legs of one game as independent;
   - one survivor among many cells reported without its family's count.
+- **Learned here:** size the sample against the effect you expect BEFORE the pull; more games with fewer contracts each beat more contracts
+  per game (W133). Fix the fit, freeze it on disk, then look at the judge games once (W171.5, W172.3).
 
 ## M5 Off-policy evaluation (Program DESK)
 - **Discipline:** causal inference and contextual bandits. **Evidence standard:** paired comparison on the same logged opportunities,
@@ -91,11 +125,16 @@ A method named here is a floor, not a ceiling.
     placed;
   - **self-normalized IPW** for stability;
   - **clipping**, with the bias it adds reported.
+  - **policy trees:** learn a shallow tree of actions directly from per-arm rewards (Athey & Wager 2021; the policytree package). On logged prices
+    every arm's payoff is known, so no propensity model is needed; the sample size and the tree's size set the error.
 - **Reference class:** the baseline policy on the same rows. Never a different period.
 - **Failure modes:**
   - **selection bias:** evaluating a policy only on opportunities the old policy chose to bet;
   - **ignored support:** the candidate acts where the logs never did;
   - **frozen rows leaking in:** sealed populations replayed (SEALS).
+- **Learned here:** never choose markets by lifetime volume (`volume_fp`): it includes in-game trading and leaks the result. Choose from
+  pre-game information (W173.1-3). Games quoted 24 h out are a selected set (W172.4). A route replay with the mid as the model price
+  cannot test the engine's own arm (W172.5).
 
 ## M6 Correlated outcomes, parlays and the pot of gold
 - **Discipline:** probability (dependence modelling) and betting-market economics. **Evidence standard:** combo calibration on settled
@@ -111,6 +150,7 @@ A method named here is a floor, not a ceiling.
   - multiplying leg probabilities (independence) for same-game legs;
   - judging calibration on a few hundred skewed outcomes without intervals;
   - mistaking a market maker's margin for a mispricing that can be taken.
+- **Learned here:** a check for inconsistent prices fires falsely when the quotes come from different moments; use one snapshot (W170.2).
 
 ## M7 Market efficiency and behaviour
 - **Discipline:** behavioural finance applied to betting markets. **Evidence standard:** the effect survives costs and held-out time.
@@ -124,6 +164,8 @@ A method named here is a floor, not a ceiling.
   - **CLV mistaken for profit:** the verdict is net after costs, per arm;
   - **regime drift:** early-season vs late-season;
   - **narrative patterns with no mechanism:** log them, never promote them.
+- **Learned here:** to ask who pays, score both sides of every print: gross must sum to zero, then fees decide (W172.1). Price a reaction
+  test at a quote taken AFTER the jump (W172.3). Always reread the result without its best three games (W172.1).
 
 ## M8 Sizing and risk (research only; Kelly 0 until G6)
 - **Discipline:** decision theory and risk. **Evidence standard:** ruin probability by bootstrap (ADR-0048).
@@ -147,3 +189,66 @@ A method named here is a floor, not a ceiling.
   - two heavy jobs at once;
   - reading the price archive without io_jsonl (breaks on compressed days);
   - a cap borrowed from a real-money constant (GG-1935).
+- **Learned here:** no readback means UNKNOWN, never green; alert on missing output rows, not on a heartbeat (W170.7). Label every Mac
+  memory figure as not the box (W171.3, W172.7). Start times come from the sport's own store, never expected expiration minus 3 h
+  (W130). Kalshi history: one call a market, one request a second.
+
+## M10 Backtest validity, testing and reproducibility (folders 05, 06, 07)
+- **Discipline:** quantitative research validation and software verification. **Evidence standard:** a second person gets the same number from a
+  clean checkout, and the result survives a count of everything that was tried.
+- **Methods:**
+  - probability of backtest overfitting by combinatorially symmetric cross-validation (Bailey, Borwein, López de Prado, Zhu);
+  - purging and an embargo between fit and judge when information overlaps; deflated performance for the number of trials;
+  - tests that can fail: break the code on purpose and confirm the test goes red (mutation testing);
+  - property tests on money code (gross sums to zero, fees never negative); golden files for frozen scorers;
+  - pinned inputs: data hash, seed, commit and command beside every result.
+- **Reference class:** the repo's own frozen scorers and `07_TEST_VALIDATION_EVIDENCE/VALIDATION_PLAN.md`.
+- **Failure modes:**
+  - a test asserting what is always true (four found in W172.8);
+  - variants tried but not reported;
+  - a cached file nobody can rebuild;
+  - two engines giving two numbers and only one shown.
+
+## M11 Model risk and governance (folders 03, 08)
+- **Discipline:** model risk management. **Evidence standard:** effective challenge: someone able to say no has tried to break it, in writing.
+- **Methods:**
+  - US interagency guidance of 2026-04-17 (SR 26-2 / OCC 2026-13), which replaced SR 11-7: rigor in proportion to what the model can cost.
+    It is written for large banks; we borrow the discipline, it does not bind us;
+  - inventory by materiality, with an owner, a purpose and limits of use for each model;
+  - outcomes analysis against realized results; drift triggers set before launch;
+  - one decision, one record; superseded records say so.
+- **Reference class:** a small trading desk's go-live file: `08_MODEL_RISK_GOVERNANCE/G6_GATE_CHECKLIST.md`.
+- **Failure modes:**
+  - a checklist signed from documents, not from the running system;
+  - limits inherited from an older system;
+  - two documents that disagree and nobody ranks them.
+
+## M12 Reliability and operations (folder 10, with M9)
+- **Discipline:** site reliability engineering. **Evidence standard:** the output row exists and is fresh, not "service active".
+- **Methods:**
+  - alert on missing or late output; error budgets; blameless write-ups that end in a mechanical fix;
+  - a kill switch and a restore drilled end to end on a clock (NFR-03: 60 seconds);
+  - staged rollout with a named rollback; capacity planned from measured peaks.
+- **Reference class:** one 1 GB server with no on-call person: simple beats clever.
+- **Failure modes:** a runbook never executed; an alarm nobody reads; a fix that lives only on the box.
+
+## M13 Security, privacy and compliance (folder 09 security)
+- **Discipline:** application and supply-chain security. **Evidence standard:** the control was tested, not only documented.
+- **Methods:**
+  - threat model first: this repo is public and its box holds a trading key;
+  - NIST SSDF (SP 800-218 v1.1; v1.2 is a draft); least-privilege tokens; a `permissions:` block in every workflow;
+  - GitHub Actions pinned to a full commit SHA (GitHub's own guidance); ours use version tags today, all GitHub-owned;
+  - secret scanning over the full history; key rotation that has been rehearsed; the exchange's rules read at source.
+- **Reference class:** public repositories that hold deploy access.
+- **Failure modes:** a secret printed in a log or a results file; text from a pull request run as a command; a site's block routed around.
+
+## M14 Data contracts, integration and evidence from text (folders 01, 09 integration, 11, and Muse)
+- **Discipline:** data engineering and information extraction. **Evidence standard:** a producer's file passes the consumer's own reader before
+  anyone calls it delivered.
+- **Methods:**
+  - schema and allowed values checked at intake, bad rows counted and kept aside; one id rule written with an example;
+  - event time and time-known stored apart, so point-in-time joins are possible;
+  - extraction from text scored against a hand-labelled sample (precision and recall); every claim keeps its source and date;
+  - each requirement traced from spec to code to test.
+- **Reference class:** the five Muse feeds that failed intake in December (W126, W127).
+- **Failure modes:** "delivered" with no reader (35 Muse files); an id left open; a summary replacing the record it came from.

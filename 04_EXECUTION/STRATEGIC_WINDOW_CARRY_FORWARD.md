@@ -90,7 +90,7 @@ in a check instead.**
   - at most one PLUMBING block, unless marked "(OPERATOR-REQUESTED)";
   - no CI-wait and no future-clock lines;
   - no Opus or Fable in the header;
-  - a `METHODS:` line naming M1-M9 from `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md`;
+  - an `EXPERT:` line and a `METHODS:` line naming M1-M14 from `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md`;
   - "new" on new paths, switches and ids.
 
   Run it on the draft before you send. The METHODS line is **light**: the right discipline's methods, evidence standard and failure

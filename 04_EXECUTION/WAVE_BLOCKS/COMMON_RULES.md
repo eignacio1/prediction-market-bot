@@ -22,6 +22,9 @@ apply as always. Anything a script enforces is not repeated here.
 6. **Unchanged:** challenger only; Kelly 0; no real capital; the window installs; a new `PM_*` switch is classified in
    `scripts/running_inventory.py` (prepush_check fails otherwise).
 7. **Methods.** Every block's `METHODS:` line names sections of `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md`. It is light: not a PDTP run.
-   - Load them before building, and work as the leading expert in your exact problem.
+   - **Load the expert first.** Commit a `## Expert sheet` (what goes in it: the library's "How a block uses it") before any code, pull or
+     score. `prepush_check` refuses a handoff without one, or with one committed after the code.
    - Search the web for current best practice on your specific question, 10 minutes at most.
+   - Use the library's Toolbox before writing your own bootstrap, fee, shrinkage or replay code.
    - In the handoff, name the method you used, why, and which of the section's failure modes you checked.
+     End with one line: `LIBRARY: <section> - <what the next terminal should know>`, or `LIBRARY: nothing new`.

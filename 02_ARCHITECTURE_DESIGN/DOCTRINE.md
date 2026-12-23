@@ -141,6 +141,10 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
   agility"). The methods per domain live in `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md` (one idea from PDTP's Knowledge Loading). Full PDTP
   stays a tool, never a per-block mandate (21:53 PT: "PDTP - and all it's structure -- is supposed to be a tool, not a mandate"). Every block carries a
   `METHODS:` line, and the wave checker refuses one without it.
+- **No terminal builds until its expert is loaded** (operator 12-22 22:04 PT: "We're at a stage where I don't want anything being done on
+  terminals until we load the best expert for whatever it is that terminal is executing on"). Each block has an `EXPERT:` line; the terminal
+  commits a ten-line expert sheet before any code, pull or score; the library covers every scaffolding folder (M1-M14), not only the quant
+  ones. Enforced by `wave_preflight_check.py` and `prepush_check.py`. It is a sheet, not a PDTP run.
 - **A gap is OPEN only while it is consequential now** (operator 12-21 21:35 PT: "are you really telling me we have 189 gaps that are so
   consequential at this current stage ..."; yes 21:37 PT). A concrete defect on main today that affects something live or a test stays OPEN
   with a one-line reason. Superseded work, notes with no concrete defect, and duplicates close with that reason as the evidence (supersedes
