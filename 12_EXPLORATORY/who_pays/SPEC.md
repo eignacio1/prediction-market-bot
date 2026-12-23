@@ -16,13 +16,13 @@ A pool is what **all** makers earned together, not what a new maker would earn.
 ## Sample (seed 172)
 - Unit = (series, split, game). Games drawn uniformly without replacement.
 - Within a game, **one market**, drawn with probability proportional to its volume (every print of it then carries weight game-family volume / market volume).
-- Quotas per series, fit / judge: NBA and NHL ladders 30 / 65; NFL ladders 30 / 55; NBA, NFL, NHL winners 15 / 30; MLB 15 per series, 8 for the winner.
+- Quotas per series, fit / judge: NBA and NHL ladders 30 / 65; NFL ladders 30 / 55; NBA, NFL, NHL winners 10 / 20; MLB 15 per series, 8 for the winner.
 - Units are pulled in order of the fraction of their quota already filled, so a stop at the call cap leaves every family at about the same fraction. Cap 2,900 calls in total at 1.2 s.
-- Trades of a sampled market: winners, and any market over 100,000 contracts, or any market whose first page does not hold all its trades, are time-sliced:
+- Trades of a sampled market: the whole history when it fits 5 pages (5,000 prints) and the market is under 1,000,000 contracts and is not a game winner; otherwise time-sliced:
   - in game: 5 random 5-minute slices, weight = blocks / slices;
-  - last 3 h before start: whole (up to 4 pages; see note);
+  - last 3 h before start: whole (up to 4 pages);
   - 3-6 h before: one random 30-minute slice of six;
-  - 6-24 h before: two random 1-hour slices of eighteen;
+  - 6-24 h before: one random 1-hour slice of eighteen;
   - over 24 h before: one random 6-hour slice.
   Note: if a slice or the 3 h window does not fit its page cap, it is re-cut into ten equal parts, two drawn, weight 5. The three strata before 3 h are an addition to the block's design, so that the "over 6 h" cell exists for winners.
 
