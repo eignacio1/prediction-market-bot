@@ -206,3 +206,10 @@ def test_push_path_opens_a_draft_pr_with_every_fail_line(repo, tmp_path):
     assert "noise" not in body
     assert "w9-land-all" in repo.git("ls-remote", "origin")
     assert repo.git("ls-remote", "origin", "main") == before
+
+
+def test_two_theses_added_on_two_branches_both_survive():
+    from scripts import land_wave as lw
+    t = lambda *ids: "# desk\n\n" + "".join(f'[[thesis]]\nid = "{i}"\nzone = "EXPLORE"\n\n' for i in ids)
+    text, added = lw.merge_structured(lw.THESES, lw.splitter_for(lw.THESES), t("A"), t("A", "B"), t("A", "C"))
+    assert [text.count(f'id = "{i}"') for i in "ABC"] == [1, 1, 1] and added == ['"C"']

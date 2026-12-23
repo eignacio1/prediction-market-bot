@@ -29,10 +29,12 @@ try:
 except ModuleNotFoundError:  # python < 3.11
     import tomli as tomllib  # type: ignore
 
+THESES = "12_EXPLORATORY/research_desk/theses.toml"
 GAP_LOG = "03_DECISIONS/GOVERNANCE_GAP_LOG.md"
 GAP_ARCHIVE = "03_DECISIONS/GOVERNANCE_GAP_LOG_ARCHIVE.md"
 ARM_INDEX = "03_DECISIONS/GOVERNANCE_GAP_ARM_INDEX.md"
-LOGS = {"03_DECISIONS/DECISION_LOG/DECISION_LOG.md", "04_EXECUTION/SESSION_CLAIMS.md", "04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md"}
+LOGS = {"03_DECISIONS/DECISION_LOG/DECISION_LOG.md", "04_EXECUTION/SESSION_CLAIMS.md", "04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md",
+        "02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md"}  # the registry: added rows from both sides stay; an edited row in a conflict stops (SW-12)
 NAV = {"04_EXECUTION/PLAN.md", "04_EXECUTION/TODO_NEXT.md", "11_MEMORY_HANDOFF/MEMORY_BANK.md"}
 BOX_TASKS = "scripts/box_tasks.py"
 REGISTRY = "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml"
@@ -160,6 +162,18 @@ def split_registry(text: str) -> tuple[str, str, dict[str, str]]:
     return parts[0], "", chunks
 
 
+def split_theses(text: str) -> tuple[str, str, dict[str, str]]:
+    """The research desk's theses, keyed by id (SW-12: five blocks each added one and every pair conflicted)."""
+    parts = re.split(r"(?m)^(?=\[\[thesis\]\])", text)
+    chunks = {}
+    for p in parts[1:]:
+        m = re.search(r'(?m)^id\s*=\s*(.+)$', p)
+        if not m or m.group(1) in chunks or re.search(r"(?m)^\[(?!\[thesis\]\])", p):
+            raise Stop(f"{THESES}: thesis without a unique id, or another table between theses")
+        chunks[m.group(1)] = p.rstrip("\n") + "\n\n"
+    return parts[0], "", chunks
+
+
 def split_env(text: str) -> tuple[str, str, dict[str, str]]:
     chunks, pending = {}, []
     for line in text.splitlines(keepends=True):
@@ -188,7 +202,7 @@ def merge_structured(path: str, split, base: str, ours: str, theirs: str) -> tup
     if clash:
         raise Stop("; ".join(clash))
     text = skeleton[0] + "".join(chunks.values()) + skeleton[1]
-    if split is split_registry:
+    if split in (split_registry, split_theses):
         text = text.rstrip("\n") + "\n"
         tomllib.loads(text)
     elif split is split_box_tasks:
@@ -202,6 +216,8 @@ def splitter_for(path: str):
         return split_box_tasks
     if path == REGISTRY:
         return split_registry
+    if path == THESES:
+        return split_theses
     return split_env if ENV_RE.match(path) else None
 
 
