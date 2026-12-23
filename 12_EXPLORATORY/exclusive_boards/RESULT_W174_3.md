@@ -119,7 +119,8 @@ Cy Young boards and the AFC East had no open event.
 - Hourly candles: a "2 h quote" can be up to 6 h old, and bids from one hour are not all live at one instant.
 - The "bid or worse" size rule in the SPEC was run as sales at the bid **or better for the seller** (price at or above the bid).
 - `money.fee` has no row for KXNHLFIRSTGOAL and charges it a maker fee; the venue's series record says it has none. Both are
-  shown. GG-2170 filed; the frozen table was not edited.
+  shown. No fee table was edited; the missing row is
+  in the handoff for the window.
 - The NFL schedule (nflverse `games.csv`) and the NHL schedule (`exp_output/NHL_EVENTS/`) are local inputs, not committed, as are
   the raw pulls in `cache/`.
 - "Nights" for the NFL are game dates.
