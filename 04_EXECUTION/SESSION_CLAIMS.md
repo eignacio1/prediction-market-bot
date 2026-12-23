@@ -1893,3 +1893,4 @@
 | 2026-12-23T04:16:57Z | W172.6 | MERGED: NO — PR #877, branch `session/20261223T024030Z-w172-6-fees-orderlog` (HEAD 33ce61e) — Kalshi fees dated from the exchange, one fee in src/, order-log failures loud; 6 gaps resolved |
 | 2026-12-23T05:23:12Z | TBD | W173.3 MLB engine vs Kalshi prices 2026 — PURPOSE: PROOF (SW-12 goal 5) |
 | 2026-12-23T05:23:19Z | W173.5, GG-192, B-184 | W173.5 same-night tail risk: measure joint loss, connect to sizing (default OFF). PURPOSE: EXECUTION (SW-12 goal 4) |
+| 2026-12-23T05:23:13Z | TBD | W173.1 NBA state tree refit on 2025-26 + factor splits. PURPOSE: PROOF (SW-12 goals 1,3) |
