@@ -1894,3 +1894,4 @@
 | 2026-12-23T05:23:12Z | TBD | W173.3 MLB engine vs Kalshi prices 2026 — PURPOSE: PROOF (SW-12 goal 5) |
 | 2026-12-23T05:23:19Z | W173.5, GG-192, B-184 | W173.5 same-night tail risk: measure joint loss, connect to sizing (default OFF). PURPOSE: EXECUTION (SW-12 goal 4) |
 | 2026-12-23T05:23:13Z | TBD | W173.1 NBA state tree refit on 2025-26 + factor splits. PURPOSE: PROOF (SW-12 goals 1,3) |
+| 2026-12-23T05:24:21Z | W173.2 | W173.2 NHL tree refit + overs test. PURPOSE: PROOF (SW-12 goal 1) |
