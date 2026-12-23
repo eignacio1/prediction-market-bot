@@ -336,6 +336,12 @@ def route_row(row: dict, series: str, prev_mid: Optional[float] = None, filters:
            "split_path": (d.leaf_id + (" > " + " > ".join(sp["kept"]) if sp and sp["kept"] else "")) if d else None,
            **_depth_fields(depth, r.depth_split),
            "move_source": move_src if prev_mid is not None else f"na:{move_src}"}
+    # W172.5: the held-out net of the arm a kept split chose. Flag PM_SPLIT_NET, default OFF: the key is absent and the row is unchanged.
+    from prediction_market_bot.decision_trees import split_net as _sn
+    if _sn.enabled() and r.filter_overrode:
+        sn = _sn.fields(s.sport.upper(), s.family, out["split_kept"])
+        if sn:
+            out["split_net"] = sn
     # W135.3: the placement branch (rest / cross / skip) is LOGGED on every routed row, switch on or off; it places nothing.
     out["placement_branch"] = _pb.fields(row, series, out["arm"], out["side"])
     # W138.2: the PAM / archive candidate leaf VALUES (unknown kept) so router v2's pooling can read them (weekly.split_leaves_of).
