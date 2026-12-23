@@ -11,6 +11,8 @@ from scipy.stats import norm
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "src"))
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.quant import blend, money  # noqa: E402
 from prediction_market_bot.quant.ladder import fit_normal  # noqa: E402
 
@@ -239,7 +241,7 @@ def main():
             c["survives"] = bool(c["bh"] and b.get("lo", -1) > 0 and "net" in mo and mo["net"][0] > 0 and mo["net"][1] > 0)
         res["views"][vname] = {"tested": m, "cells": cells, "control": control}
         print(vname, "tested", m, "bh", len(passed), "survive", [k for k, c in cells.items() if c["survives"]], flush=True)
-    (HERE / "results.json").write_text(json.dumps(res, indent=1, default=float))
+    safe_out(HERE / "results.json").write_text(json.dumps(res, indent=1, default=float))
 
 
 def hand(cell, n=20):
