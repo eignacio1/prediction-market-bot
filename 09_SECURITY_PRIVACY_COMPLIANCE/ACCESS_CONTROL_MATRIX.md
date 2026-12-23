@@ -1,6 +1,7 @@
 # Access Control Matrix — Prediction Market Trading Bot
 
 **Class:** LIVING (registered in `00_ADMIN/DOC_REGISTRY.toml`)
+**Last reviewed:** 2026-12-23 (W174.6: workflow, secret and install-task counts against the repo; box users not read)  
 **Last verified:** 2026-10-20 against `.github/workflows/*.yml`, `deploy/*.service`, `deploy/env.template`, `scripts/pmbot-web-dashboard.service`, `scripts/box_tasks.py`, `src/` (credential reads), `06_CODE_EXECUTION_REPRODUCIBILITY/SECRETS_HANDLING.md`, and DECISION_LOG 2026-10-11 / 2026-10-15.
 **Owner (role):** Risk and Compliance Owner (RCO) + Director/Sponsor (DS)
 **Must match:** the credential list the code and workflows actually read. A new secret name in `src/`, `deploy/`, or `.github/workflows/` makes this file stale.
@@ -19,8 +20,8 @@ Non-human actors that now act on the system, and are the real access question:
 |---|---|
 | Claude Code sessions (local worktrees) | Read/write the repo. `ssh` to the box as root when the operator's ssh config is present. No venue key. |
 | Claude cloud sessions | Read/write the repo. **No ssh client**; reach the box only through the box bridge. Outbound network is restricted; Kalshi returned `CONNECT 403` from the cloud container. |
-| Box bridge (`box_tasks.yml`) | Runs only allowlisted tasks from `scripts/box_tasks.py` on the box, from a request file in `04_EXECUTION/BOX_TASKS/requests/`. Allowlist: `budget_read`, `silent_arms_read`, `deploy_truth_read`, `capture_install`, `capture_readback`, `capture_uninstall`, `thin_depth_stats`, `nba_opening_preflight`. **No kill-switch task, no order task.** |
-| GitHub Actions | Eight workflows (below). One secret. |
+| Box bridge (`box_tasks.yml`) | Runs only allowlisted tasks from `scripts/box_tasks.py` on the box, from a request file in `04_EXECUTION/BOX_TASKS/requests/`. Allowlist: 248 task names on 2026-12-23, 29 of them `*_install` (installs need the operator's approval by name, a rule of process, not enforced by GitHub). **No kill-switch task, no order task.** |
+| GitHub Actions | Eleven workflows. Two secrets: `VPS_SSH_KEY`, `ARCHIVE_READ_TOKEN` (`muse_live_refresh.yml`). |
 | Muse (sports-intel archive writer) | Pushes to a separate private repo. The bot reads that archive only. |
 
 ## Credential inventory (names only)

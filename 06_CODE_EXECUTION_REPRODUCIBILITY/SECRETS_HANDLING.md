@@ -1,8 +1,10 @@
 # Secrets Handling — Prediction Market Trading Bot
 
+> **KEY ROTATION LOOKS OVERDUE: the last Kalshi key rotation found in the record is 2026-09-15 (T-547), so the 90-day rule below fell due 2026-12-14. Box not read.** (W174.6, 2026-12-23)
+
 **Purpose:** Define how all credentials, API keys, and sensitive configuration are managed. Zero-tolerance policy for plaintext secrets.  
 **Owner (role):** Architecture Owner (AO) + Risk and Compliance Owner (RCO)  
-**Last reviewed:** 2026-07-21 (T-352, Window B — rotation cadence defined; Secret Types/Vault sections realigned to the already-decided live architecture per THREAT_MODEL.md TH-02/GG-093, which found this file's "Vault TBD, no live credentials exist" language stale ~6 weeks after G5 closed and the real credential went live under ADR-0008)  
+**Last reviewed:** 2026-12-23 (W174.6: added the two GitHub Actions secrets). Earlier:  2026-07-21 (T-352, Window B — rotation cadence defined; Secret Types/Vault sections realigned to the already-decided live architecture per THREAT_MODEL.md TH-02/GG-093, which found this file's "Vault TBD, no live credentials exist" language stale ~6 weeks after G5 closed and the real credential went live under ADR-0008)  
 **Next review:** G6 gate, or on any new credential type created  
 **Staleness triggers:** New credential created; live environment activated; credential rotation; formal vault adoption (if ever revisited — currently not planned, see Vault Solution section below)  
 **Upstream links:** ENVIRONMENTS.md, 09_SECURITY_PRIVACY_COMPLIANCE/  
@@ -32,6 +34,8 @@
 | Venue API key | Phase 5+ (ACC-0002) — **live since ADR-0008, 2026-05-31** | `.env` file (untracked, gitignored) loaded via systemd `EnvironmentFile=` on the VPS; env vars at runtime locally — see below | Plaintext file committed to VCS, env file in VCS, code |
 | Venue API secret | Phase 8 (G6+) — **paper-trading equivalent live since ADR-0008** | Same as above | Plaintext file committed to VCS, env file in VCS, code |
 | Data source credentials | Phase 3+ (if needed) | OS keychain, or `.env`/env var if the source has no keychain-compatible client | Plaintext file, code |
+| `VPS_SSH_KEY` (root ssh to the box) | 2026 | GitHub Actions secret | Repo files, logs |
+| `ARCHIVE_READ_TOKEN` (Muse relay read) | 2026-12 | GitHub Actions secret | Repo files, logs |
 | Database passwords | TBD | `.env`/env var, consistent with the above | Plaintext file, code |
 
 ---

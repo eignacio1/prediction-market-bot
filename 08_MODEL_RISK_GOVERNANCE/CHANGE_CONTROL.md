@@ -1,8 +1,10 @@
 # Change Control — Prediction Market Trading Bot
 
+> **Where this page keys a change class to Phase 5-8, the live-capital rule is now ADR-0076 and the wave rules are DOCTRINE section 7.** (W174.6, 2026-12-23)
+
 **Purpose:** Define what changes require formal approval (ADR) versus lightweight documentation. Prevents silent changes to model, risk limits, or strategy from undermining governance.  
 **Owner (role):** Director/Sponsor (DS) + Risk and Compliance Owner (RCO)  
-**Last reviewed:** 2026-07-23 — GG-074 monthly staleness review: verified current, no drift found. This is a process/policy document (change classification, band-assignment governance, conditional-language rules, decisions-logged requirement) rather than a system-state snapshot, so it doesn't decay the way status documents do. Cross-checked its Session-Start Enforcement grep command (lines 161-167) against CLAUDE.md's own Step 1 protocol — verbatim match, still wired in and enforced.  
+**Last reviewed:** 2026-12-23 (W174.6: phase keys checked). Earlier:  2026-07-23 — GG-074 monthly staleness review: verified current, no drift found. This is a process/policy document (change classification, band-assignment governance, conditional-language rules, decisions-logged requirement) rather than a system-state snapshot, so it doesn't decay the way status documents do. Cross-checked its Session-Start Enforcement grep command (lines 161-167) against CLAUDE.md's own Step 1 protocol — verbatim match, still wired in and enforced.  
 **Next review:** G2; update when new component or major change type identified  
 **Staleness triggers:** New change type encountered; ADR process revised  
 **Upstream links:** ADR-0001, RISK_APPETITE_CONSTRAINTS.md  

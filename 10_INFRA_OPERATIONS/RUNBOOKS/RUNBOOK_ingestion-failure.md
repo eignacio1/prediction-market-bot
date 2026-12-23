@@ -1,8 +1,10 @@
 # Runbook: Ingestion Failure (FM-01, C1)
 
+> **MLB ONLY (MLB idle until 2027). There is no NFL, NBA or NHL version.** (W174.6, 2026-12-23)
+
 **Purpose:** Diagnose and recover from C1 data-ingestion failures — MLB Stats API unavailability, Kalshi market-fetch gaps, schema/contract violations, and the "0 players matched" false-floor pattern (GG-110).
 **Owner (role):** Infrastructure Operator (IO)
-**Last reviewed:** 2026-07-12
+**Last reviewed:** 2026-12-23 (W174.6: source paths exist; box logs not read). Earlier:  2026-07-12
 **Next review:** After next real FM-01 incident, or if PIPE-05/PIPE-05.5/run_mlb_pregame.py retry/contract constants change
 **Staleness triggers:** MLB Stats API contract change; Kalshi market-publish timing shift; `MLB_FEATURE_CSV_CONTRACT` schema change; PIPE-05 retry constants change
 **Upstream links:** `02_ARCHITECTURE_DESIGN/RESILIENCE_FAILURE_MODES.md` (FM-01), `03_DECISIONS/GOVERNANCE_GAP_LOG.md` (GG-092, GG-110, GG-059)

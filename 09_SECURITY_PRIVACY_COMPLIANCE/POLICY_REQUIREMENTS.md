@@ -1,8 +1,10 @@
 # Policy Requirements — Prediction Market Trading Bot
 
+> **DESIGN TEXT of 2026-05-22, not a description of the running system (it predates Kalshi as venue and the `.env` storage in use). For what runs, see `ACCESS_CONTROL_MATRIX.md`.** (W174.6, 2026-12-23)
+
 **Purpose:** Define the policy obligations the system must comply with, their source, and how compliance is demonstrated. Covers regulatory, platform terms-of-service, and internal policy requirements.  
 **Owner (role):** Risk and Compliance Owner (RCO)  
-**Last reviewed:** 2026-05-22  
+**Last reviewed:** 2026-12-23 (W174.6: checked: design text, bannered). Earlier:  2026-05-22  
 **Next review:** G3 (venue selected — TOS confirmed); G5 (pre-live compliance audit); update when venue or jurisdiction changes  
 **Staleness triggers:** Venue selected (OQ-006); jurisdiction confirmed (OQ-003); regulatory change; new policy obligation identified  
 **Upstream links:** RISK_APPETITE_CONSTRAINTS.md, ADR-0003 (venue TBD), SCOPE_IN_OUT.md  

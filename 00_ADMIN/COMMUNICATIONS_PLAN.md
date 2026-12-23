@@ -1,8 +1,10 @@
 # Communications Plan — Prediction Market Trading Bot
 
+> **SUPERSEDED: waves run as in `02_ARCHITECTURE_DESIGN/DOCTRINE.md` section 7 and `04_EXECUTION/ACTIVE_QUEUE.md`. The meeting cadences below are not practised.** (W174.6, 2026-12-23)
+
 **Purpose:** Define cadences, channels, escalation paths, and severity definitions for all project communications.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-07-23 — GG-074 monthly staleness review: verified current, no drift found. Cadence/escalation structure still matches practice; "Solo build" confidence note already covers the gap between the documented multi-role cadence and actual solo-operator execution.  
+**Last reviewed:** 2026-12-23 (W174.6: checked, superseded). Earlier:  2026-07-23 — GG-074 monthly staleness review: verified current, no drift found. Cadence/escalation structure still matches practice; "Solo build" confidence note already covers the gap between the documented multi-role cadence and actual solo-operator execution.  
 **Next review:** 2026-08-23  
 **Staleness triggers:** New stakeholder added; cadence changed; channel deprecated; escalation path revised  
 **Upstream links:** STAKEHOLDERS_RACI.md, PROJECT_CHARTER.md  
