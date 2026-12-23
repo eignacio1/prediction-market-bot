@@ -19,6 +19,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "12_EXPLORATORY"))
+from _fence import safe_out  # noqa: E402
 QUOTES = ROOT / "12_EXPLORATORY/nhl_props_shape/out/collected_nhl_props.jsonl.gz"
 GAMES = ["26OCT17EDMUTA", "26OCT24", "26OCT31PITMTL", "26OCT31CGYCOL", "26OCT31TORVAN"]   # "26OCT24": first game that day
 
@@ -53,8 +55,7 @@ def run(mode: str, store: str) -> None:
         print(mode, rec["suffix"], out["player_rows"], f"{out['seconds']}s", flush=True)
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     peak_mb = peak / (1024 * 1024 if sys.platform == "darwin" else 1024)
-    (HERE / "out").mkdir(exist_ok=True)
-    (HERE / "out" / f"dryrun_{mode}.json").write_text(json.dumps(dict(mode=mode, peak_mb=round(peak_mb, 1), games=games), separators=(",", ":")))
+    safe_out(HERE / "out" / f"dryrun_{mode}.json").write_text(json.dumps(dict(mode=mode, peak_mb=round(peak_mb, 1), games=games), separators=(",", ":")))
     print(mode, "peak MB", round(peak_mb, 1))
 
 

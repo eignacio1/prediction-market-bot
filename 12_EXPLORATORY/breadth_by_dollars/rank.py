@@ -15,6 +15,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "src"))
 
+sys.path.insert(0, os.path.join(HERE, ".."))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.board_draws import legs  # noqa: E402
 from prediction_market_bot.c5_execution import market_type_registry as reg  # noqa: E402
 from prediction_market_bot.quant import money  # noqa: E402
@@ -151,7 +153,7 @@ def main():
     cols = ["rank"] + [k for k in rows[0] if k != "rank"]
     for r in rows:
         cols += [k for k in r if k not in cols]
-    with open(os.path.join(HERE, "ranking.csv"), "w", newline="") as fh:
+    with open(safe_out(os.path.join(HERE, "ranking.csv")), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, restval="")
         w.writeheader()
         w.writerows(rows)

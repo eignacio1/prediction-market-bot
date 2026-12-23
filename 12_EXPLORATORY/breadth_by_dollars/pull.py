@@ -1,7 +1,7 @@
 """W174.5 pull: volumes, prices, spreads and combo tape from Kalshi's public API.
 
 Reads prices and volumes only, no result field is kept. Raw responses are cached under
---cache (outside the repo); the reduced families.json goes to out/.
+--cache (inside 12_EXPLORATORY, not committed); the reduced families.json goes to out/.
 
     python3 pull.py --cache DIR
 """
@@ -14,6 +14,9 @@ import re
 import sys
 import time
 import urllib.request
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from _fence import safe_out  # noqa: E402
 
 BASE = "https://api.elections.kalshi.com/trade-api/v2"
 CALL_CAP = 850          # block cap is 900; ~40 were spent probing the API
@@ -68,7 +71,7 @@ def get(path, key):
             if attempt == 2:
                 raise
             time.sleep(5)
-    with open(fn, "w") as fh:
+    with open(safe_out(fn), "w") as fh:  # so --cache must lie inside 12_EXPLORATORY
         json.dump(doc, fh)
     return doc
 
@@ -298,8 +301,7 @@ def main():
                                        if LEAGUE_RE.match(s["ticker"]).group(1) == lg) for lg in WINDOWS},
                lifetime_unqueried=sum(float(s.get("volume_fp") or 0) for s in ours if s["ticker"] not in set(want)),
                families=fams, tape=tp)
-    os.makedirs(os.path.join(here, "out"), exist_ok=True)
-    with open(os.path.join(here, "out", "families.json"), "w") as fh:
+    with open(safe_out(os.path.join(here, "out", "families.json")), "w") as fh:
         json.dump(out, fh, separators=(",", ":"))
     print("done, calls", calls, file=sys.stderr)
 
