@@ -1740,7 +1740,7 @@ kind = "cron"
 source = "deploy/cron.board_engines"
 status = "paused"
 reviewed = true
-purpose = "W168.1: the schedule for scripts/board_draws_produce.py and scripts/run_board_challenger.py (NFL, NBA, NHL next slate), one step per process under big_lock, a memory floor and its own MemoryMax. Sets PM_BOARD_CHALLENGER=on and PM_BOARD_PROP_SHAPES=on for its own steps. Each sport gets one price-archive pass first (venue key from .env). Challenger only: no order, sizing or kelly. PAUSED until board_engines_install runs (operator approved by name 12-21 18:36 PT)."
+purpose = "W168.1: the schedule for scripts/board_draws_produce.py and scripts/run_board_challenger.py (NFL, NBA, NHL next slate), one step per process under big_lock, a memory floor and its own MemoryMax. Sets PM_BOARD_CHALLENGER=on and PM_BOARD_PROP_SHAPES=on for its own steps. Each sport gets one price-archive pass first (venue key from .env). Challenger only: no order, sizing or kelly. HELD 12-23: not installed with the other two lines (memory clash at 11:25Z), waits for W175.3. PAUSED until board_engines_install runs (operator approved by name 12-21 18:36 PT)."
 pillar = "BREADTH"
 writes = ["logs/board_engines.log", "exp_output/BOARD_ENGINES/RUNS.jsonl", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl", "exp_output/PRICE_ARCHIVE/"]
 alarm = "staleness: SURFACE BUDGET goes RED if logs/board_engines.log is older than 26h once installed; a failed sport is a status=failed:* line in RUNS.jsonl, read with board_engines_read"
