@@ -66,6 +66,51 @@ def unpriced_pull(entry: str) -> bool:
     return not (MINUTES_RE.search(entry) or (CALLS_RE.search(entry) and RATE_RE.search(entry)))
 
 
+# W129 (operator 12-22 18:42 PT: "that needs to be wired shut prior to me sending any blocks to the terms"): Wave 172 sent four blocks to a fee
+# table whose own note said it was wrong. An input that warns about itself, or that an OPEN gap names, must be answered in the block.
+WARN_RE = re.compile(r"known gap|undated|\bunderstates?\b|\boverstates?\b|out of date|\bINFERRED\b|not verified|\bunverified\b|do not use|deprecated", re.I)
+FILE_RE = re.compile(r"`([A-Za-z0-9_./-]+\.(?:py|json|toml))`")
+GAP_LOG = "03_DECISIONS/GOVERNANCE_GAP_LOG.md"
+
+
+def open_gaps(text: str) -> dict[str, str]:
+    """{gap id: its full entry} for entries whose own status line is OPEN."""
+    out = {}
+    for b in re.split(r"(?m)^(?=### GG-\d)", text)[1:]:
+        if re.search(r"^\*\*Status:\*\* OPEN\b", b, re.M):
+            out[re.match(r"### (GG-\d+)", b).group(1)] = b
+    return out
+
+
+def input_warnings(blk: str, files: list[str], gaps: dict[str, str], root: Path) -> list[str]:
+    """Self-declared warnings and OPEN gaps on the code and data files under Inputs (and the data files beside a module that it names).
+    Answered by the gap id, or by the file's name inside a 'Known limits:' paragraph of the block."""
+    m = re.search(r"^Known limits:.*?(?=\n\s*\n|\Z)", blk, re.M | re.S)
+    limits = m.group(0) if m else ""
+    todo: list[str] = []
+    for e in input_entries(blk) or []:
+        for tok in FILE_RE.findall(e):
+            hit = [f for f in files if f == tok] or ([f for f in files if Path(f).name == tok] if "/" not in tok else [])
+            todo += hit[:1]
+    out, seen = [], set()
+    while todo:
+        f = todo.pop(0)
+        path = root / f
+        if f in seen or not path.is_file() or path.stat().st_size > 2_000_000:
+            continue
+        seen.add(f)
+        text, name = path.read_text(errors="replace"), Path(f).name  # ledger-read-ok: source and small data files, capped at 2 MB
+        if f.endswith(".py"):
+            todo += [g for g in files if str(Path(g).parent) == str(Path(f).parent) and g.endswith((".json", ".toml")) and Path(g).name in text]
+        w = WARN_RE.search(text)
+        if w and name not in limits:
+            out.append(f"INPUT warns about itself: {f}: ...{' '.join(text[max(0, w.start() - 60): w.end() + 160].split())}...")
+        for gid, body in gaps.items():
+            if re.search(r"(?<![\w/])(?:[\w./-]*/)?" + re.escape(name) + r"\b", body) and gid not in blk:
+                out.append(f"INPUT has an OPEN gap the block does not name: {f}: {gid} {body.splitlines()[0][:110]}")
+    return out
+
+
 def structure_findings(body: str) -> list[str]:
     """WINDOW_RULES 3 / 5 / 6, Hard Rules 12 and 17, D-34. Empty list when the text has no blocks."""
     heads = list(BLOCK_RE.finditer(body))
@@ -179,6 +224,12 @@ def main(argv=None) -> int:
             findings.append(f"BOX TASK not in the allowlist: {t}  | {line_of(t)}")
 
     findings.extend(structure_findings(body))
+    gap_path = ROOT / GAP_LOG
+    gaps = open_gaps(gap_path.read_text()) if gap_path.is_file() else {}  # ledger-read-ok: the gap log, one markdown file
+    heads = list(BLOCK_RE.finditer(body))
+    for i, h in enumerate(heads):
+        blk = body[h.start(): heads[i + 1].start() if i + 1 < len(heads) else len(body)]
+        findings.extend(f"W{h.group(1)}.{h.group(2)} {w}" for w in input_warnings(blk, files, gaps, ROOT))
 
     print(f"wave_preflight_check: {src.name}, {len(seen)} paths, {len(set(SWITCH_RE.findall(body)))} switches, "
           f"{len(set(ID_RE.findall(body)))} ids, {len(set(TASK_RE.findall(body)))} task names checked")
