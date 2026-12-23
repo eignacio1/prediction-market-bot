@@ -1,0 +1,32 @@
+{
+ "independent": {
+  "loss100": 108.33242776870729,
+  "es100": 117.37564407130944,
+  "staked_per_night": 461.54347826086956,
+  "es100_per_unit_staked": 0.2712078295175735
+ },
+ "same_game_night": {
+  "loss100": 181.5872971047526,
+  "es100": 194.5315246585141,
+  "staked_per_night": 461.54347826086956,
+  "es100_per_unit_staked": 0.4279197655512114
+ },
+ "fixed_same_game_night": {
+  "loss100": 71.5378048759958,
+  "es100": 76.4632334214708,
+  "staked_per_night": 234.82882173913043,
+  "es100_per_unit_staked": 0.3369099451395438
+ },
+ "haircut_same_game_night": {
+  "loss100": 92.38984630999545,
+  "es100": 98.97574308450247,
+  "staked_per_night": 234.82882173913046,
+  "es100_per_unit_staked": 0.4279197655512115
+ },
+ "fixed_independent": {
+  "loss100": 55.714673104471935,
+  "es100": 60.459794551230004,
+  "staked_per_night": 234.82882173913043,
+  "es100_per_unit_staked": 0.2747637754158996
+ }
+}

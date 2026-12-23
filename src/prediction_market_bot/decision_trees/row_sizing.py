@@ -13,16 +13,22 @@ joint draws, so today a leg's draws are built from its identity: the same market
 exposure), the opposite side is its complement, a different market is independent. That is a floor, not the joint: a home
 moneyline and a home spread are correlated and are NOT merged until ``DRAWS_PROVIDER`` is set to the 113.3 joint
 (``provider(leg) -> bool ndarray`` over shared draws). Declared here so nobody reads "correlated legs are capped" as more than it is.
+
+W173.5: ``PM_SAME_GAME_DRAWS=on`` (default OFF) gives game-line legs the measured same-game draws of ``slate_exposure`` and cuts an arm
+order so it adds no more variance to the night than an unrelated flat bet. Off = the behaviour above, unchanged.
 """
 from __future__ import annotations
 
 import zlib
 from datetime import datetime, timezone
+from dataclasses import replace
 from typing import Any, Callable, Dict, Iterable, List, Optional
 
 import numpy as np
 
 from prediction_market_bot.c4_risk_engine import arm_sizing as asz
+from prediction_market_bot.c4_risk_engine import slate_exposure as sx
+from prediction_market_bot.c5_execution.demo_fill_policy import switch_value
 
 N_DRAWS = 2000
 # 113.3 plugs the NBA joint in here: leg dict {ticker, event_ticker, side, price_yes, market_type} -> bool array or None.
@@ -83,12 +89,20 @@ def game_key(event_ticker: Optional[str]) -> str:
     return e.split("-", 1)[1] if "-" in e else e
 
 
+def same_game_on() -> bool:
+    return sx.enabled(switch_value(sx.SWITCH_ENV))
+
+
 def leg_draws(leg: dict) -> Optional[np.ndarray]:
     """Boolean 'this leg wins' draws. The provider (113.3 joint) when set, else identity draws (see module doc)."""
     if DRAWS_PROVIDER is not None:
         d = DRAWS_PROVIDER(leg)
         if d is not None:
             return np.asarray(d, bool)
+    if same_game_on():
+        d = sx.draws(leg, N_DRAWS)
+        if d is not None:
+            return d
     t = leg.get("ticker")
     if not t:
         return None
@@ -134,7 +148,24 @@ def order_decision(row: dict, router: dict, side: str, flat_stake_usd: float, pl
                             new_leg_draws=leg_draws(new), same_game_open=tuple(open_legs),
                             event_cap_usd=caps.event_usd, day_cap_usd=caps.day_usd,
                             default_arm_budget_usd=caps.arm_budget_usd)
-    return asz.size_for(arm, cell_for(row), ctx)
+    d = asz.size_for(arm, cell_for(row), ctx)
+    return _same_game_cut(d, ctx, ex["legs"], new) if same_game_on() else d
+
+
+def _same_game_cut(d: asz.SizeDecision, ctx: asz.SizingContext, legs: List[dict], new: dict) -> asz.SizeDecision:
+    """Cut (never raise) the stake by what the open legs of this game already risk in the same direction."""
+    def paid(o: dict) -> Optional[float]:
+        p = o.get("price_yes")
+        return None if p is None else float(p) if o.get("side") == "yes" else 1.0 - float(p)
+
+    if d.stake_usd <= 0 or ctx.price is None or ctx.new_leg_draws is None:
+        return d
+    held = [(float(o.get("stake_usd") or 0), paid(o), o_leg.draws) for o, o_leg in zip(legs, ctx.same_game_open)
+            if paid(o) is not None and o_leg.draws is not None]
+    s = sx.variance_neutral_stake(ctx.flat_stake_usd, ctx.price, ctx.new_leg_draws, held)
+    if s >= d.stake_usd:
+        return d
+    return replace(d, stake_usd=round(s, 4), binding_caps=tuple(d.binding_caps) + ("same_game_variance",))
 
 
 def row_decision(row: dict, router: dict) -> Optional[dict]:

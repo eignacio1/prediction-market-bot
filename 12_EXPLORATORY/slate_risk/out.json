@@ -1,0 +1,594 @@
+{
+ "router_rows": {
+  "rows_T1": 26786,
+  "rows_T2": 37743,
+  "side_disagrees": 13,
+  "rows_T3": 44511,
+  "repeat_same_ticker_side": 6064,
+  "repeat_nfl_per_leaf": 1764
+ },
+ "ordered_today": {
+  "shape": {
+   "bets": 21231,
+   "nights": 46,
+   "bets_per_night": {
+    "mean": 461.54347826086956,
+    "median": 398.0,
+    "max": 1297,
+    "max_date": "2026-12-10"
+   },
+   "games_with_bets": 653,
+   "bets_per_game_mean": 32.51301684532925,
+   "bets_per_game_max": 109,
+   "events_over_5_bets": 1192,
+   "events": 1566,
+   "by_sport": {
+    "NBA": 17661,
+    "NHL": 3570
+   },
+   "by_arm": {
+    "FADE": 6918,
+    "MOMENTUM": 8613,
+    "RIDE": 5700
+   },
+   "by_side": {
+    "yes": 10755,
+    "no": 10476
+   },
+   "by_family": {
+    "SPREAD": 5734,
+    "TEAMTOTAL": 5422,
+    "TOTAL": 9961,
+    "GAME": 114
+   },
+   "by_family_side": {
+    "GAME:no": 56,
+    "GAME:yes": 58,
+    "SPREAD:no": 334,
+    "SPREAD:yes": 5400,
+    "TEAMTOTAL:no": 3573,
+    "TEAMTOTAL:yes": 1849,
+    "TOTAL:no": 6513,
+    "TOTAL:yes": 3448
+   },
+   "same_game_pairs": 619374,
+   "phi_mean": 0.0800245031919687,
+   "phi_abs_mean": 0.2909528609313009,
+   "phi_share_ge_090": 0.00901071081446751,
+   "phi_share_ge_050": 0.14334796100578973,
+   "phi_share_le_neg050": 0.06188506459748068
+  },
+  "fix_counts": {
+   "full": 5463,
+   "cut": 14752,
+   "skipped_same_bet": 1016
+  },
+  "sim": {
+   "independent": {
+    "loss20_mean_night": 89.4942048440809,
+    "loss100_mean_night": 108.33242776870729,
+    "loss20_pooled": 118.71473350524901,
+    "loss100_pooled": 165.4983853149414,
+    "loss100_worst_night": 257.04610565185544,
+    "loss100_per_unit_staked": 0.24935628305912377,
+    "sd_mean_night": 33.55080624005687,
+    "expected_per_night": -37.0855829826627,
+    "staked_per_night": 461.54347826086956,
+    "season_drawdown_p95": 7661.0286268204445,
+    "season_mean": -6672.592321604668
+   },
+   "same_game": {
+    "loss20_mean_night": 148.68914478654443,
+    "loss100_mean_night": 178.83251469529188,
+    "loss20_pooled": 191.90222015380857,
+    "loss100_pooled": 275.52020385742185,
+    "loss100_worst_night": 423.5583724975586,
+    "loss100_per_unit_staked": 0.3951392042150245,
+    "sd_mean_night": 78.85102598410234,
+    "expected_per_night": -37.04641852043249,
+    "staked_per_night": 461.54347826086956,
+    "season_drawdown_p95": 8652.030573390424,
+    "season_mean": -6682.119165437623
+   },
+   "same_game_night": {
+    "loss20_mean_night": 151.27157867680427,
+    "loss100_mean_night": 181.5872971047526,
+    "loss20_pooled": 196.29296569824217,
+    "loss100_pooled": 281.6272674560547,
+    "loss100_worst_night": 428.2508822631836,
+    "loss100_per_unit_staked": 0.3995433619208673,
+    "sd_mean_night": 81.20817566152951,
+    "expected_per_night": -37.05207519459104,
+    "staked_per_night": 461.54347826086956,
+    "season_drawdown_p95": 8794.026815384626,
+    "season_mean": -6694.2197007148325
+   },
+   "stress": {
+    "loss20_mean_night": 156.99831327770065,
+    "loss100_mean_night": 187.21510432160417,
+    "loss20_pooled": 207.968399810791,
+    "loss100_pooled": 296.0113238525391,
+    "loss100_worst_night": 445.48772369384767,
+    "loss100_per_unit_staked": 0.4084896027004295,
+    "sd_mean_night": 88.0036311696358,
+    "expected_per_night": -37.040035672056696,
+    "staked_per_night": 461.54347826086956,
+    "season_drawdown_p95": 9079.672119885683,
+    "season_mean": -6698.119294409112
+   },
+   "fixed_same_game": {
+    "loss20_mean_night": 59.651405373863554,
+    "loss100_mean_night": 71.17344739229783,
+    "loss20_pooled": 73.86713752746581,
+    "loss100_pooled": 102.23928504943848,
+    "loss100_worst_night": 159.8618962097168,
+    "loss100_per_unit_staked": 0.31292785354476804,
+    "sd_mean_night": 30.01163774198753,
+    "expected_per_night": -17.169361788085595,
+    "staked_per_night": 234.82882173913043,
+    "season_drawdown_p95": 3847.154006147384,
+    "season_mean": -3097.743113268138
+   },
+   "fixed_same_game_night": {
+    "loss20_mean_night": 59.89973345165668,
+    "loss100_mean_night": 71.5378048759958,
+    "loss20_pooled": 74.26944160461426,
+    "loss100_pooled": 102.67511352539063,
+    "loss100_worst_night": 160.75116806030275,
+    "loss100_per_unit_staked": 0.31454612643263813,
+    "sd_mean_night": 30.29757864277994,
+    "expected_per_night": -17.178752172217756,
+    "staked_per_night": 234.82882173913043,
+    "season_drawdown_p95": 3867.5914238363503,
+    "season_mean": -3101.6974051286084
+   },
+   "effective_bets": {
+    "same_game_mean_night": 85.54081002071332,
+    "same_game_night_mean_night": 81.14772762579784,
+    "bets_mean_night": 461.54347826086956
+   }
+  },
+  "by_sport_sim": {
+   "NBA": {
+    "independent": {
+     "loss20_mean_night": 86.90199922773573,
+     "loss100_mean_night": 105.25018010160656,
+     "loss20_pooled": 115.74796295166016,
+     "loss100_pooled": 161.06226348876953,
+     "loss100_worst_night": 248.0492250061035,
+     "loss100_per_unit_staked": 0.3086447586984217,
+     "sd_mean_night": 33.19566860156916,
+     "expected_per_night": -35.369426177593624,
+     "staked_per_night": 392.46666666666664,
+     "season_drawdown_p95": 7327.845418477058,
+     "season_mean": -6372.650281583199
+    },
+    "same_game": {
+     "loss20_mean_night": 148.28914001252917,
+     "loss100_mean_night": 178.1142199825711,
+     "loss20_pooled": 190.4986129760742,
+     "loss100_pooled": 273.32853729248046,
+     "loss100_worst_night": 424.83769470214844,
+     "loss100_per_unit_staked": 0.4996711425291296,
+     "sd_mean_night": 80.02813385169921,
+     "expected_per_night": -35.43147892551306,
+     "staked_per_night": 392.46666666666664,
+     "season_drawdown_p95": 8487.406598582118,
+     "season_mean": -6375.208068465915
+    },
+    "same_game_night": {
+     "loss20_mean_night": 151.097569003635,
+     "loss100_mean_night": 181.03184384240043,
+     "loss20_pooled": 195.20381774902344,
+     "loss100_pooled": 280.3066455078125,
+     "loss100_worst_night": 426.6539376831055,
+     "loss100_per_unit_staked": 0.5050047869921305,
+     "sd_mean_night": 82.52690803680744,
+     "expected_per_night": -35.45365466873846,
+     "staked_per_night": 392.46666666666664,
+     "season_drawdown_p95": 8541.607755351066,
+     "season_mean": -6385.045753922714
+    },
+    "stress": {
+     "loss20_mean_night": 157.16472361246747,
+     "loss100_mean_night": 187.01197325812447,
+     "loss20_pooled": 207.47990646362302,
+     "loss100_pooled": 294.9648440551758,
+     "loss100_worst_night": 443.16411743164065,
+     "loss100_per_unit_staked": 0.5161391935903534,
+     "sd_mean_night": 89.65749279837598,
+     "expected_per_night": -35.43337035158714,
+     "staked_per_night": 392.46666666666664,
+     "season_drawdown_p95": 8778.311838656664,
+     "season_mean": -6380.63613111881
+    },
+    "effective_bets": {
+     "same_game_mean_night": 68.01073238482248,
+     "same_game_night_mean_night": 63.96997817377901,
+     "bets_mean_night": 392.46666666666664
+    }
+   },
+   "NHL": {
+    "independent": {
+     "loss20_mean_night": 14.142988079388937,
+     "loss100_mean_night": 18.534109615008038,
+     "loss20_pooled": 16.10341110229492,
+     "loss100_pooled": 23.617763481140138,
+     "loss100_worst_night": 31.86817138671875,
+     "loss100_per_unit_staked": 0.26796950320193,
+     "sd_mean_night": 7.32162444851175,
+     "expected_per_night": -2.507544098009691,
+     "staked_per_night": 79.33333333333333,
+     "season_drawdown_p95": 636.646607107669,
+     "season_mean": -449.76203213791734
+    },
+    "same_game": {
+     "loss20_mean_night": 14.573519362343681,
+     "loss100_mean_night": 19.062292348225913,
+     "loss20_pooled": 16.529833126068116,
+     "loss100_pooled": 24.427641010284425,
+     "loss100_worst_night": 33.26558395385742,
+     "loss100_per_unit_staked": 0.27327744414911564,
+     "sd_mean_night": 7.538172450226888,
+     "expected_per_night": -2.489702411141313,
+     "staked_per_night": 79.33333333333333,
+     "season_drawdown_p95": 636.3081981688736,
+     "season_mean": -448.70982777325065
+    },
+    "same_game_night": {
+     "loss20_mean_night": 14.750271569887797,
+     "loss100_mean_night": 19.33303850894504,
+     "loss20_pooled": 16.781931114196777,
+     "loss100_pooled": 24.81929862976074,
+     "loss100_worst_night": 34.26517227172852,
+     "loss100_per_unit_staked": 0.2763558307852943,
+     "sd_mean_night": 7.649946239006445,
+     "expected_per_night": -2.493113698050148,
+     "staked_per_night": 79.33333333333333,
+     "season_drawdown_p95": 639.922249828279,
+     "season_mean": -449.78316463661196
+    },
+    "stress": {
+     "loss20_mean_night": 15.193805001576743,
+     "loss100_mean_night": 19.95161518881056,
+     "loss20_pooled": 17.322386932373046,
+     "loss100_pooled": 25.836478576660156,
+     "loss100_worst_night": 37.47596767425537,
+     "loss100_per_unit_staked": 0.28416534312696123,
+     "sd_mean_night": 7.9207513375785075,
+     "expected_per_night": -2.4967990700032314,
+     "staked_per_night": 79.33333333333333,
+     "season_drawdown_p95": 654.6443901509045,
+     "season_mean": -450.55620296224953
+    },
+    "effective_bets": {
+     "same_game_mean_night": 76.81555225336602,
+     "same_game_night_mean_night": 74.58985194265786,
+     "bets_mean_night": 79.33333333333333
+    }
+   }
+  }
+ },
+ "with_nfl_per_leaf": {
+  "shape": {
+   "bets": 26617,
+   "nights": 47,
+   "bets_per_night": {
+    "mean": 566.3191489361702,
+    "median": 489.0,
+    "max": 1371,
+    "max_date": "2026-12-06"
+   },
+   "games_with_bets": 752,
+   "bets_per_game_mean": 35.39494680851064,
+   "bets_per_game_max": 109,
+   "events_over_5_bets": 1472,
+   "events": 1846,
+   "by_sport": {
+    "NFL": 5386,
+    "NBA": 17661,
+    "NHL": 3570
+   },
+   "by_arm": {
+    "RIDE": 9723,
+    "FADE": 7963,
+    "MOMENTUM": 8931
+   },
+   "by_side": {
+    "no": 13631,
+    "yes": 12986
+   },
+   "by_family": {
+    "SPREAD": 7233,
+    "TEAMTOTAL": 7411,
+    "TOTAL": 11859,
+    "GAME": 114
+   },
+   "by_family_side": {
+    "GAME:no": 56,
+    "GAME:yes": 58,
+    "SPREAD:no": 1576,
+    "SPREAD:yes": 5657,
+    "TEAMTOTAL:no": 4607,
+    "TEAMTOTAL:yes": 2804,
+    "TOTAL:no": 7392,
+    "TOTAL:yes": 4467
+   },
+   "same_game_pairs": 767666,
+   "phi_mean": 0.0735449556983731,
+   "phi_abs_mean": 0.284592834264271,
+   "phi_share_ge_090": 0.009029968762456589,
+   "phi_share_ge_050": 0.1312641174677529,
+   "phi_share_le_neg050": 0.05871173140402206
+  },
+  "fix_counts": {
+   "full": 6917,
+   "cut": 18191,
+   "skipped_same_bet": 1509
+  },
+  "sim": {
+   "independent": {
+    "loss20_mean_night": 93.56640709613234,
+    "loss100_mean_night": 113.14126732684197,
+    "loss20_pooled": 124.4807689666748,
+    "loss100_pooled": 170.78219604492188,
+    "loss100_worst_night": 258.4037319946289,
+    "loss100_per_unit_staked": 0.22311733937191894,
+    "sd_mean_night": 34.228805523283036,
+    "expected_per_night": -39.97020735844453,
+    "staked_per_night": 566.3191489361702,
+    "season_drawdown_p95": 8197.47972587943,
+    "season_mean": -7205.078261708384
+   },
+   "same_game": {
+    "loss20_mean_night": 151.5315804664125,
+    "loss100_mean_night": 182.33093599157132,
+    "loss20_pooled": 196.34887084960937,
+    "loss100_pooled": 280.10492736816406,
+    "loss100_worst_night": 428.96651641845705,
+    "loss100_per_unit_staked": 0.3476747107471774,
+    "sd_mean_night": 78.27478606033003,
+    "expected_per_night": -40.10648052373422,
+    "staked_per_night": 566.3191489361702,
+    "season_drawdown_p95": 9289.19590871334,
+    "season_mean": -7223.463293724001
+   },
+   "same_game_night": {
+    "loss20_mean_night": 153.9118747954673,
+    "loss100_mean_night": 184.7145475249595,
+    "loss20_pooled": 200.24512939453126,
+    "loss100_pooled": 285.49044921875003,
+    "loss100_worst_night": 432.75216796875,
+    "loss100_per_unit_staked": 0.35096984755636784,
+    "sd_mean_night": 80.49138497334579,
+    "expected_per_night": -40.101236539556766,
+    "staked_per_night": 566.3191489361702,
+    "season_drawdown_p95": 9342.167112213374,
+    "season_mean": -7222.956909021534
+   },
+   "stress": {
+    "loss20_mean_night": 159.2746967731638,
+    "loss100_mean_night": 190.02915156912292,
+    "loss20_pooled": 211.64361801147462,
+    "loss100_pooled": 299.22225189208984,
+    "loss100_worst_night": 446.4869332885742,
+    "loss100_per_unit_staked": 0.35829386997067575,
+    "sd_mean_night": 86.95010004119212,
+    "expected_per_night": -40.063569346214514,
+    "staked_per_night": 566.3191489361702,
+    "season_drawdown_p95": 9501.785354602336,
+    "season_mean": -7222.962374221289
+   },
+   "fixed_same_game": {
+    "loss20_mean_night": 61.99669501375643,
+    "loss100_mean_night": 74.03332161517854,
+    "loss20_pooled": 77.80022506713867,
+    "loss100_pooled": 105.82166358947754,
+    "loss100_worst_night": 160.42161895751954,
+    "loss100_per_unit_staked": 0.27677658265486665,
+    "sd_mean_night": 30.142944880093943,
+    "expected_per_night": -19.064328947024265,
+    "staked_per_night": 291.2755744680851,
+    "season_drawdown_p95": 4202.510812303423,
+    "season_mean": -3433.7133517683687
+   },
+   "fixed_same_game_night": {
+    "loss20_mean_night": 62.257655570862134,
+    "loss100_mean_night": 74.32006020221303,
+    "loss20_pooled": 78.08299827575684,
+    "loss100_pooled": 106.12051986694335,
+    "loss100_worst_night": 162.14853164672851,
+    "loss100_per_unit_staked": 0.2776941411325141,
+    "sd_mean_night": 30.41936395762701,
+    "expected_per_night": -19.060412163790254,
+    "staked_per_night": 291.2755744680851,
+    "season_drawdown_p95": 4207.391259130183,
+    "season_mean": -3431.100788834462
+   },
+   "effective_bets": {
+    "same_game_mean_night": 118.56055964966146,
+    "same_game_night_mean_night": 113.38239821041188,
+    "bets_mean_night": 566.3191489361702
+   }
+  },
+  "by_sport_sim": {
+   "NBA": {
+    "independent": {
+     "loss20_mean_night": 86.90199922773573,
+     "loss100_mean_night": 105.25018010160656,
+     "loss20_pooled": 115.74796295166016,
+     "loss100_pooled": 161.06226348876953,
+     "loss100_worst_night": 248.0492250061035,
+     "loss100_per_unit_staked": 0.3086447586984217,
+     "sd_mean_night": 33.19566860156916,
+     "expected_per_night": -35.369426177593624,
+     "staked_per_night": 392.46666666666664,
+     "season_drawdown_p95": 7327.845418477058,
+     "season_mean": -6372.650281583199
+    },
+    "same_game": {
+     "loss20_mean_night": 148.28914001252917,
+     "loss100_mean_night": 178.1142199825711,
+     "loss20_pooled": 190.4986129760742,
+     "loss100_pooled": 273.32853729248046,
+     "loss100_worst_night": 424.83769470214844,
+     "loss100_per_unit_staked": 0.4996711425291296,
+     "sd_mean_night": 80.02813385169921,
+     "expected_per_night": -35.43147892551306,
+     "staked_per_night": 392.46666666666664,
+     "season_drawdown_p95": 8487.406598582118,
+     "season_mean": -6375.208068465915
+    },
+    "same_game_night": {
+     "loss20_mean_night": 151.097569003635,
+     "loss100_mean_night": 181.03184384240043,
+     "loss20_pooled": 195.20381774902344,
+     "loss100_pooled": 280.3066455078125,
+     "loss100_worst_night": 426.6539376831055,
+     "loss100_per_unit_staked": 0.5050047869921305,
+     "sd_mean_night": 82.52690803680744,
+     "expected_per_night": -35.45365466873846,
+     "staked_per_night": 392.46666666666664,
+     "season_drawdown_p95": 8541.607755351066,
+     "season_mean": -6385.045753922714
+    },
+    "stress": {
+     "loss20_mean_night": 157.16472361246747,
+     "loss100_mean_night": 187.01197325812447,
+     "loss20_pooled": 207.47990646362302,
+     "loss100_pooled": 294.9648440551758,
+     "loss100_worst_night": 443.16411743164065,
+     "loss100_per_unit_staked": 0.5161391935903534,
+     "sd_mean_night": 89.65749279837598,
+     "expected_per_night": -35.43337035158714,
+     "staked_per_night": 392.46666666666664,
+     "season_drawdown_p95": 8778.311838656664,
+     "season_mean": -6380.63613111881
+    },
+    "effective_bets": {
+     "same_game_mean_night": 68.01073238482248,
+     "same_game_night_mean_night": 63.96997817377901,
+     "bets_mean_night": 392.46666666666664
+    }
+   },
+   "NFL": {
+    "independent": {
+     "loss20_mean_night": 24.536028830901436,
+     "loss100_mean_night": 30.934259369476987,
+     "loss20_pooled": 41.526831436157224,
+     "loss100_pooled": 58.84795513153076,
+     "loss100_worst_night": 72.66598571777344,
+     "loss100_per_unit_staked": 0.22504739613210695,
+     "sd_mean_night": 10.772406879922322,
+     "expected_per_night": -7.631845575913366,
+     "staked_per_night": 234.17391304347825,
+     "season_drawdown_p95": 1744.4413984686134,
+     "season_mean": -1377.5934885929562
+    },
+    "same_game": {
+     "loss20_mean_night": 28.515286001951797,
+     "loss100_mean_night": 36.61221889661706,
+     "loss20_pooled": 45.57963809967041,
+     "loss100_pooled": 66.57318695068359,
+     "loss100_worst_night": 82.23211738586426,
+     "loss100_per_unit_staked": 0.27212752520034234,
+     "sd_mean_night": 13.197210311697512,
+     "expected_per_night": -7.594724491583297,
+     "staked_per_night": 234.17391304347825,
+     "season_drawdown_p95": 1784.0799683868886,
+     "season_mean": -1367.4381801363677
+    },
+    "same_game_night": {
+     "loss20_mean_night": 28.643581962585447,
+     "loss100_mean_night": 36.92753843722136,
+     "loss20_pooled": 45.624182510375974,
+     "loss100_pooled": 67.21872360229492,
+     "loss100_worst_night": 83.41537475585938,
+     "loss100_per_unit_staked": 0.2742719943758665,
+     "sd_mean_night": 13.239879430453621,
+     "expected_per_night": -7.597283220612064,
+     "staked_per_night": 234.17391304347825,
+     "season_drawdown_p95": 1779.2242203593253,
+     "season_mean": -1366.7876848092228
+    },
+    "stress": {
+     "loss20_mean_night": 29.139243092744245,
+     "loss100_mean_night": 38.25275964239369,
+     "loss20_pooled": 45.93037796020508,
+     "loss100_pooled": 69.35357475280762,
+     "loss100_worst_night": 89.2738483428955,
+     "loss100_per_unit_staked": 0.2764483231143567,
+     "sd_mean_night": 13.439240187773173,
+     "expected_per_night": -7.609941161687834,
+     "staked_per_night": 234.17391304347825,
+     "season_drawdown_p95": 1792.244648838043,
+     "season_mean": -1365.60995710022
+    },
+    "effective_bets": {
+     "same_game_mean_night": 164.65446632049125,
+     "same_game_night_mean_night": 162.92641492956852,
+     "bets_mean_night": 234.17391304347825
+    }
+   },
+   "NHL": {
+    "independent": {
+     "loss20_mean_night": 14.142988079388937,
+     "loss100_mean_night": 18.534109615008038,
+     "loss20_pooled": 16.10341110229492,
+     "loss100_pooled": 23.617763481140138,
+     "loss100_worst_night": 31.86817138671875,
+     "loss100_per_unit_staked": 0.26796950320193,
+     "sd_mean_night": 7.32162444851175,
+     "expected_per_night": -2.507544098009691,
+     "staked_per_night": 79.33333333333333,
+     "season_drawdown_p95": 636.646607107669,
+     "season_mean": -449.76203213791734
+    },
+    "same_game": {
+     "loss20_mean_night": 14.573519362343681,
+     "loss100_mean_night": 19.062292348225913,
+     "loss20_pooled": 16.529833126068116,
+     "loss100_pooled": 24.427641010284425,
+     "loss100_worst_night": 33.26558395385742,
+     "loss100_per_unit_staked": 0.27327744414911564,
+     "sd_mean_night": 7.538172450226888,
+     "expected_per_night": -2.489702411141313,
+     "staked_per_night": 79.33333333333333,
+     "season_drawdown_p95": 636.3081981688736,
+     "season_mean": -448.70982777325065
+    },
+    "same_game_night": {
+     "loss20_mean_night": 14.750271569887797,
+     "loss100_mean_night": 19.33303850894504,
+     "loss20_pooled": 16.781931114196777,
+     "loss100_pooled": 24.81929862976074,
+     "loss100_worst_night": 34.26517227172852,
+     "loss100_per_unit_staked": 0.2763558307852943,
+     "sd_mean_night": 7.649946239006445,
+     "expected_per_night": -2.493113698050148,
+     "staked_per_night": 79.33333333333333,
+     "season_drawdown_p95": 639.922249828279,
+     "season_mean": -449.78316463661196
+    },
+    "stress": {
+     "loss20_mean_night": 15.193805001576743,
+     "loss100_mean_night": 19.95161518881056,
+     "loss20_pooled": 17.322386932373046,
+     "loss100_pooled": 25.836478576660156,
+     "loss100_worst_night": 37.47596767425537,
+     "loss100_per_unit_staked": 0.28416534312696123,
+     "sd_mean_night": 7.9207513375785075,
+     "expected_per_night": -2.4967990700032314,
+     "staked_per_night": 79.33333333333333,
+     "season_drawdown_p95": 654.6443901509045,
+     "season_mean": -450.55620296224953
+    },
+    "effective_bets": {
+     "same_game_mean_night": 76.81555225336602,
+     "same_game_night_mean_night": 74.58985194265786,
+     "bets_mean_night": 79.33333333333333
+    }
+   }
+  }
+ }
+}
