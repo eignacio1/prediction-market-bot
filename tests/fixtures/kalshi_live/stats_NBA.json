@@ -1,0 +1,486 @@
+{
+ "pbp": {
+  "periods": [
+   {
+    "events": [
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 96,
+      "clock": "0:14",
+      "description": "Defensive rebound by N.Reid.",
+      "event_type": "rebound",
+      "home_points": 107,
+      "play_id": "txodds:1260",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 1565,
+      "type": "basketball_play",
+      "wall_clock": 1797906602
+     },
+     {
+      "attribution": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "away_points": 96,
+      "clock": "0:17",
+      "description": "PHI misses a three-point shot.",
+      "event_type": "threepointmiss",
+      "home_points": 107,
+      "play_id": "txodds:1259",
+      "possession": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "sequence": 1564,
+      "type": "basketball_play",
+      "wall_clock": 1797906601
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 96,
+      "clock": "0:27",
+      "description": "C.White makes a two-point shot.",
+      "event_type": "twopointmade",
+      "home_points": 107,
+      "play_id": "txodds:1257",
+      "possession": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "sequence": 1561,
+      "type": "basketball_play",
+      "wall_clock": 1797906591
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 74,
+      "clock": "11:06",
+      "description": "B.Miller turnover, stolen by K.Caldwell-Pope.",
+      "event_type": "turnover",
+      "home_points": 87,
+      "play_id": "txodds:990",
+      "possession": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "sequence": 1214,
+      "type": "basketball_play",
+      "wall_clock": 1797904574
+     },
+     {
+      "attribution": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "away_points": 74,
+      "clock": "11:26",
+      "description": "L.James makes a three-point shot (V.Edgecombe assists).",
+      "event_type": "threepointmade",
+      "home_points": 87,
+      "play_id": "txodds:987",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 1210,
+      "type": "basketball_play",
+      "wall_clock": 1797904556
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 71,
+      "clock": "11:39",
+      "description": "B.Miller turnover (out of bounds).",
+      "event_type": "turnover",
+      "home_points": 87,
+      "play_id": "txodds:985",
+      "possession": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "sequence": 1207,
+      "type": "basketball_play",
+      "wall_clock": 1797904530
+     }
+    ],
+    "period_number": 4,
+    "period_type": "quarter",
+    "rotations": [
+     {
+      "away": [
+       "Anfernee Simons",
+       "Dean Wade",
+       "LeBron James",
+       "Tyrese Maxey",
+       "VJ Edgecombe"
+      ],
+      "clock": "0:46",
+      "home": [
+       "Brandon Miller",
+       "Coby White",
+       "Grayson Allen",
+       "Naz Reid",
+       "Ryan Kalkbrenner"
+      ]
+     },
+     {
+      "away": [
+       "Dean Wade",
+       "Jaylen Brown",
+       "LeBron James",
+       "Tyrese Maxey",
+       "VJ Edgecombe"
+      ],
+      "clock": "1:31",
+      "home": [
+       "Brandon Miller",
+       "Coby White",
+       "Grayson Allen",
+       "Naz Reid",
+       "Ryan Kalkbrenner"
+      ]
+     }
+    ]
+   },
+   {
+    "events": [
+     {
+      "attribution": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "away_points": 71,
+      "clock": "0:00",
+      "description": "Defensive rebound by A.Bona.",
+      "event_type": "rebound",
+      "home_points": 87,
+      "play_id": "txodds:973",
+      "possession": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "sequence": 1192,
+      "type": "basketball_play",
+      "wall_clock": 1797904341
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 71,
+      "clock": "0:02",
+      "description": "CHA misses free throw 2 of 2.",
+      "event_type": "freethrowmiss",
+      "home_points": 87,
+      "play_id": "txodds:971",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 1190,
+      "type": "basketball_play",
+      "wall_clock": 1797904339
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 71,
+      "clock": "0:02",
+      "description": "C.Anderson makes free throw.",
+      "event_type": "freethrowmade",
+      "home_points": 87,
+      "play_id": "txodds:967",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 1185,
+      "type": "basketball_play",
+      "wall_clock": 1797904323
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 57,
+      "clock": "11:31",
+      "description": "Offensive rebound by N.Reid.",
+      "event_type": "rebound",
+      "home_points": 61,
+      "play_id": "txodds:714",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 858,
+      "type": "basketball_play",
+      "wall_clock": 1797902785
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 57,
+      "clock": "11:33",
+      "description": "CHA misses a two-point shot.",
+      "event_type": "twopointmiss",
+      "home_points": 61,
+      "play_id": "txodds:713",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 857,
+      "type": "basketball_play",
+      "wall_clock": 1797902783
+     },
+     {
+      "attribution": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "away_points": 57,
+      "clock": "11:52",
+      "description": "T.Maxey makes a two-point shot (L.James assists).",
+      "event_type": "twopointmade",
+      "home_points": 61,
+      "play_id": "txodds:711",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 854,
+      "type": "basketball_play",
+      "wall_clock": 1797902766
+     }
+    ],
+    "period_number": 3,
+    "period_type": "quarter",
+    "rotations": [
+     {
+      "away": [
+       "Adem Bona",
+       "Anfernee Simons",
+       "Dominick Barlow",
+       "Kentavious Caldwell-Pope",
+       "VJ Edgecombe"
+      ],
+      "clock": "0:02",
+      "home": [
+       "Brandon Miller",
+       "Christian Anderson",
+       "Grant Williams",
+       "Sion James",
+       "Tidjane Salaun"
+      ]
+     },
+     {
+      "away": [
+       "Adem Bona",
+       "Anfernee Simons",
+       "Dominick Barlow",
+       "Kentavious Caldwell-Pope",
+       "VJ Edgecombe"
+      ],
+      "clock": "0:02",
+      "home": [
+       "Brandon Miller",
+       "Christian Anderson",
+       "Coby White",
+       "Grant Williams",
+       "Tidjane Salaun"
+      ]
+     }
+    ]
+   },
+   {
+    "events": [
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 55,
+      "clock": "0:00",
+      "description": "Team offensive rebound.",
+      "event_type": "rebound",
+      "home_points": 61,
+      "play_id": "txodds:669",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 817,
+      "type": "basketball_play",
+      "wall_clock": 1797901836
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 55,
+      "clock": "0:01",
+      "description": "CHA misses a three-point shot.",
+      "event_type": "threepointmiss",
+      "home_points": 61,
+      "play_id": "txodds:666",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 816,
+      "type": "basketball_play",
+      "wall_clock": 1797901835
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 55,
+      "clock": "0:05",
+      "description": "Defensive rebound by R.Kalkbrenner.",
+      "event_type": "rebound",
+      "home_points": 61,
+      "play_id": "txodds:661",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 808,
+      "type": "basketball_play",
+      "wall_clock": 1797901806
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 33,
+      "clock": "11:24",
+      "description": "Offensive rebound by M.Diabate.",
+      "event_type": "rebound",
+      "home_points": 27,
+      "play_id": "txodds:310",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 371,
+      "type": "basketball_play",
+      "wall_clock": 1797899945
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 33,
+      "clock": "11:27",
+      "description": "CHA misses a three-point shot.",
+      "event_type": "threepointmiss",
+      "home_points": 27,
+      "play_id": "txodds:309",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 370,
+      "type": "basketball_play",
+      "wall_clock": 1797899944
+     },
+     {
+      "attribution": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "away_points": 33,
+      "clock": "11:45",
+      "description": "A.Simons makes a three-point shot.",
+      "event_type": "threepointmade",
+      "home_points": 27,
+      "play_id": "txodds:306",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 366,
+      "type": "basketball_play",
+      "wall_clock": 1797899928
+     }
+    ],
+    "period_number": 2,
+    "period_type": "quarter",
+    "rotations": [
+     {
+      "away": [
+       "Jabari Walker",
+       "Jaylen Brown",
+       "LeBron James",
+       "Tyrese Maxey",
+       "VJ Edgecombe"
+      ],
+      "clock": "1:12",
+      "home": [
+       "Brandon Miller",
+       "Dennis Schroder",
+       "Grayson Allen",
+       "Naz Reid",
+       "Ryan Kalkbrenner"
+      ]
+     },
+     {
+      "away": [
+       "Anfernee Simons",
+       "Jabari Walker",
+       "Jaylen Brown",
+       "LeBron James",
+       "VJ Edgecombe"
+      ],
+      "clock": "1:12",
+      "home": [
+       "Brandon Miller",
+       "Dennis Schroder",
+       "Grayson Allen",
+       "Naz Reid",
+       "Ryan Kalkbrenner"
+      ]
+     }
+    ]
+   },
+   {
+    "events": [
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 30,
+      "clock": "0:00",
+      "description": "Offensive rebound.",
+      "event_type": "rebound",
+      "home_points": 27,
+      "play_id": "txodds:295",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 354,
+      "type": "basketball_play",
+      "wall_clock": 1797899750
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 30,
+      "clock": "0:00",
+      "description": "CHA misses a three-point shot.",
+      "event_type": "threepointmiss",
+      "home_points": 27,
+      "play_id": "txodds:294",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 353,
+      "type": "basketball_play",
+      "wall_clock": 1797899749
+     },
+     {
+      "attribution": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "away_points": 30,
+      "clock": "0:00",
+      "description": "Offensive rebound.",
+      "event_type": "rebound",
+      "home_points": 27,
+      "play_id": "txodds:292",
+      "possession": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "sequence": 349,
+      "type": "basketball_play",
+      "wall_clock": 1797899730
+     },
+     {
+      "attribution": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "away_points": 3,
+      "clock": "11:25",
+      "description": "L.James makes a three-point shot (J.Brown assists).",
+      "event_type": "threepointmade",
+      "home_points": 2,
+      "play_id": "txodds:45",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 26,
+      "type": "basketball_play",
+      "wall_clock": 1797898257
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 0,
+      "clock": "11:47",
+      "description": "B.Miller makes a two-point shot (M.Diabate assists).",
+      "event_type": "twopointmade",
+      "home_points": 2,
+      "play_id": "txodds:42",
+      "possession": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "sequence": 21,
+      "type": "basketball_play",
+      "wall_clock": 1797898235
+     },
+     {
+      "attribution": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "away_points": 0,
+      "clock": "12:00",
+      "description": "M.Diabate wins the tip-off.",
+      "event_type": "opentip",
+      "home_points": 0,
+      "play_id": "txodds:38",
+      "possession": "7c980c51-fa76-4571-b165-242b2a00f3a1",
+      "sequence": 15,
+      "type": "basketball_play",
+      "wall_clock": 1797898221
+     }
+    ],
+    "period_number": 1,
+    "period_type": "quarter",
+    "rotations": [
+     {
+      "away": [
+       "Anfernee Simons",
+       "Dean Wade",
+       "Jabari Walker",
+       "Kentavious Caldwell-Pope",
+       "VJ Edgecombe"
+      ],
+      "clock": "0:39",
+      "home": [
+       "Christian Anderson",
+       "Dennis Schroder",
+       "Grant Williams",
+       "Grayson Allen",
+       "Ryan Kalkbrenner"
+      ]
+     },
+     {
+      "away": [
+       "Anfernee Simons",
+       "Dean Wade",
+       "Jabari Walker",
+       "Kentavious Caldwell-Pope",
+       "Tyrese Maxey"
+      ],
+      "clock": "1:28",
+      "home": [
+       "Christian Anderson",
+       "Dennis Schroder",
+       "Grant Williams",
+       "Grayson Allen",
+       "Ryan Kalkbrenner"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

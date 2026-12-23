@@ -1,0 +1,39 @@
+{
+ "live_data": {
+  "details": {
+   "away_points": 23,
+   "away_timeouts_remaining": null,
+   "clock": "00:00",
+   "home_points": 20,
+   "home_timeouts_remaining": null,
+   "is_under_review": false,
+   "last_play": {
+    "description": "68 yard field goal attempt by Justin Tucker is NO GOOD. Holder: M.Araiza.",
+    "occurence_ts": 1797913425,
+    "occurence_ts_source": "first_seen",
+    "play_id": "statsperform:2978745:223.0",
+    "source_description": "68 yard field goal attempt by Justin Tucker is NO GOOD. Holder: Matt Araiza."
+   },
+   "last_updated_ts": 1797915915,
+   "pending_try": false,
+   "provider": "statsperform",
+   "quarter": 4,
+   "quarter_end_stability_required": true,
+   "result_pending": false,
+   "situation": {
+    "down": null,
+    "goal_to_go": null,
+    "possession_team_id": null,
+    "side_team_id": null,
+    "yardline": null,
+    "yfd": null
+   },
+   "statsperform_play_cursor": 223,
+   "status": "closed",
+   "widget_status": "finished",
+   "winner": "d1d64188-5cd5-4feb-97ff-8542c9dbeb43"
+  },
+  "milestone_id": "4fdc6cf5-addc-4ff7-8645-c5b3347543aa",
+  "type": "football_game"
+ }
+}

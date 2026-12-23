@@ -1,0 +1,347 @@
+{
+ "pbp": {
+  "periods": [
+   {
+    "away_score": 4,
+    "away_team_id": "253e2161-4b9b-4580-88e7-a25b9f6cf8af",
+    "events": [
+     {
+      "attribution": "",
+      "away_points": 4,
+      "clock": "00:00",
+      "description": "End of Game",
+      "home_points": 3,
+      "play_id": "nhl:2999318:1385.0",
+      "sequence": 282,
+      "strength": "",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "",
+      "away_points": 4,
+      "clock": "00:00",
+      "description": "End of Period",
+      "home_points": 3,
+      "play_id": "nhl:2999318:1382.0",
+      "sequence": 281,
+      "strength": "",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "253e2161-4b9b-4580-88e7-a25b9f6cf8af",
+      "away_points": 4,
+      "clock": "2:42",
+      "description": "Adam Fantilli scores a goal assisted by Valeri Nichushkin",
+      "home_points": 3,
+      "is_goal": true,
+      "play_id": "nhl:2999318:1379.0",
+      "sequence": 280,
+      "shot_on_goal": {
+       "goal": true,
+       "id": "nhl:2999318:1379.0",
+       "shooter_id": "1431616",
+       "shooter_name": "Adam Fantilli",
+       "x": 190,
+       "y": 58
+      },
+      "strength": "Even",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "24770a4a-6bb0-4ecc-a40b-ad77bcbe403f",
+      "away_points": 3,
+      "clock": "4:33",
+      "description": "Jamie Drysdale has a shot on goal",
+      "home_points": 3,
+      "play_id": "nhl:2999318:1364.50",
+      "sequence": 278,
+      "shot_on_goal": {
+       "goal": false,
+       "id": "nhl:2999318:1364.50",
+       "shooter_id": "1207492",
+       "shooter_name": "Jamie Drysdale",
+       "x": 159,
+       "y": 62
+      },
+      "strength": "Even",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "253e2161-4b9b-4580-88e7-a25b9f6cf8af",
+      "away_points": 3,
+      "clock": "5:00",
+      "description": "Sean Monahan wins a faceoff against Noah Cates",
+      "home_points": 3,
+      "play_id": "nhl:2999318:1361.0",
+      "sequence": 277,
+      "strength": "Even",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "",
+      "away_points": 3,
+      "clock": "5:00",
+      "description": "Start of Period",
+      "home_points": 3,
+      "play_id": "nhl:2999318:1357.0",
+      "sequence": 276,
+      "strength": "",
+      "type": "hockey_play"
+     }
+    ],
+    "home_score": 3,
+    "home_team_id": "24770a4a-6bb0-4ecc-a40b-ad77bcbe403f",
+    "period_name": "OT",
+    "period_number": 4,
+    "period_type": "overtime"
+   },
+   {
+    "away_score": 3,
+    "away_team_id": "253e2161-4b9b-4580-88e7-a25b9f6cf8af",
+    "events": [
+     {
+      "attribution": "",
+      "away_points": 3,
+      "clock": "00:00",
+      "description": "End of Period",
+      "home_points": 3,
+      "play_id": "nhl:2999318:1354.0",
+      "sequence": 275,
+      "strength": "",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "253e2161-4b9b-4580-88e7-a25b9f6cf8af",
+      "away_points": 3,
+      "clock": "00:37",
+      "description": "Isac Lundestrom wins a faceoff against Christian Dvorak",
+      "home_points": 3,
+      "play_id": "nhl:2999318:1344.0",
+      "sequence": 274,
+      "strength": "Even",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "253e2161-4b9b-4580-88e7-a25b9f6cf8af",
+      "away_points": 3,
+      "clock": "00:37",
+      "description": "Goalie, Cam Talbot, back on ice",
+      "home_points": 3,
+      "play_id": "nhl:2999318:1341.0",
+      "sequence": 273,
+      "strength": "Even",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "24770a4a-6bb0-4ecc-a40b-ad77bcbe403f",
+      "away_points": 1,
+      "clock": "19:24",
+      "description": "Travis Sanheim has a takeaway",
+      "home_points": 3,
+      "play_id": "nhl:2999318:952.50",
+      "sequence": 197,
+      "strength": "Short-Handed",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "253e2161-4b9b-4580-88e7-a25b9f6cf8af",
+      "away_points": 1,
+      "clock": "20:00",
+      "description": "Luca Del Bel Belluz wins a faceoff against Noel Acciari",
+      "home_points": 3,
+      "play_id": "nhl:2999318:946.0",
+      "sequence": 196,
+      "strength": "Power-Play",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "",
+      "away_points": 1,
+      "clock": "20:00",
+      "description": "Start of Period",
+      "home_points": 3,
+      "play_id": "nhl:2999318:942.0",
+      "sequence": 195,
+      "strength": "",
+      "type": "hockey_play"
+     }
+    ],
+    "home_score": 3,
+    "home_team_id": "24770a4a-6bb0-4ecc-a40b-ad77bcbe403f",
+    "period_name": "3rd Period",
+    "period_number": 3,
+    "period_type": "period"
+   },
+   {
+    "away_score": 1,
+    "away_team_id": "253e2161-4b9b-4580-88e7-a25b9f6cf8af",
+    "events": [
+     {
+      "attribution": "",
+      "away_points": 1,
+      "clock": "00:00",
+      "description": "End of Period",
+      "home_points": 3,
+      "play_id": "nhl:2999318:921.0",
+      "sequence": 194,
+      "strength": "",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "253e2161-4b9b-4580-88e7-a25b9f6cf8af",
+      "away_points": 1,
+      "clock": "00:21",
+      "description": "Zach Werenski has a shot on goal",
+      "home_points": 3,
+      "play_id": "nhl:2999318:918.50",
+      "sequence": 193,
+      "shot_on_goal": {
+       "goal": false,
+       "id": "nhl:2999318:918.50",
+       "shooter_id": "878039",
+       "shooter_name": "Zach Werenski",
+       "x": 173,
+       "y": 43
+      },
+      "strength": "Power-Play",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "24770a4a-6bb0-4ecc-a40b-ad77bcbe403f",
+      "away_points": 1,
+      "clock": "00:39",
+      "description": "Sean Couturier wins a faceoff against Charlie Coyle",
+      "home_points": 3,
+      "play_id": "nhl:2999318:916.0",
+      "sequence": 192,
+      "strength": "Short-Handed",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "24770a4a-6bb0-4ecc-a40b-ad77bcbe403f",
+      "away_points": 0,
+      "clock": "19:47",
+      "description": "Jamie Drysdale commits a giveaway",
+      "home_points": 1,
+      "play_id": "nhl:2999318:375.50",
+      "sequence": 80,
+      "strength": "Even",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "253e2161-4b9b-4580-88e7-a25b9f6cf8af",
+      "away_points": 0,
+      "clock": "20:00",
+      "description": "Charlie Coyle wins a faceoff against Sean Couturier",
+      "home_points": 1,
+      "play_id": "nhl:2999318:373.0",
+      "sequence": 79,
+      "strength": "Even",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "",
+      "away_points": 0,
+      "clock": "20:00",
+      "description": "Start of Period",
+      "home_points": 1,
+      "play_id": "nhl:2999318:370.0",
+      "sequence": 78,
+      "strength": "",
+      "type": "hockey_play"
+     }
+    ],
+    "home_score": 3,
+    "home_team_id": "24770a4a-6bb0-4ecc-a40b-ad77bcbe403f",
+    "period_name": "2nd Period",
+    "period_number": 2,
+    "period_type": "period"
+   },
+   {
+    "away_score": 0,
+    "away_team_id": "253e2161-4b9b-4580-88e7-a25b9f6cf8af",
+    "events": [
+     {
+      "attribution": "",
+      "away_points": 0,
+      "clock": "00:00",
+      "description": "End of Period",
+      "home_points": 1,
+      "play_id": "nhl:2999318:356.0",
+      "sequence": 77,
+      "strength": "",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "253e2161-4b9b-4580-88e7-a25b9f6cf8af",
+      "away_points": 0,
+      "clock": "00:01",
+      "description": "Ivan Provorov blocks the shot",
+      "home_points": 1,
+      "play_id": "nhl:2999318:355.50",
+      "sequence": 76,
+      "strength": "Even",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "24770a4a-6bb0-4ecc-a40b-ad77bcbe403f",
+      "away_points": 0,
+      "clock": "00:37",
+      "description": "Cole Knuble misses a shot",
+      "home_points": 1,
+      "play_id": "nhl:2999318:351.0",
+      "sequence": 75,
+      "strength": "Even",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "24770a4a-6bb0-4ecc-a40b-ad77bcbe403f",
+      "away_points": 0,
+      "clock": "18:57",
+      "description": "Travis Sanheim has a shot on goal",
+      "home_points": 0,
+      "play_id": "nhl:2999318:15.50",
+      "sequence": 3,
+      "shot_on_goal": {
+       "goal": false,
+       "id": "nhl:2999318:15.50",
+       "shooter_id": "831082",
+       "shooter_name": "Travis Sanheim",
+       "x": 174,
+       "y": 22
+      },
+      "strength": "Even",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "24770a4a-6bb0-4ecc-a40b-ad77bcbe403f",
+      "away_points": 0,
+      "clock": "20:00",
+      "description": "Noel Acciari wins a faceoff against Sean Monahan",
+      "home_points": 0,
+      "play_id": "nhl:2999318:8.0",
+      "sequence": 2,
+      "strength": "Even",
+      "type": "hockey_play"
+     },
+     {
+      "attribution": "",
+      "away_points": 0,
+      "clock": "20:00",
+      "description": "Start of Period",
+      "home_points": 0,
+      "play_id": "nhl:2999318:4.0",
+      "sequence": 1,
+      "strength": "",
+      "type": "hockey_play"
+     }
+    ],
+    "home_score": 1,
+    "home_team_id": "24770a4a-6bb0-4ecc-a40b-ad77bcbe403f",
+    "period_name": "1st Period",
+    "period_number": 1,
+    "period_type": "period"
+   }
+  ]
+ }
+}
