@@ -1,0 +1,249 @@
+{
+ "all": {
+  "challenger": {
+   "n": 1250,
+   "games": 105,
+   "net_c": -1.94,
+   "lo90_c": -4.87,
+   "hi90_c": 1.18,
+   "p_gt0": 0.8571
+  },
+  "serving": {
+   "n": 1515,
+   "games": 106,
+   "net_c": -0.14,
+   "lo90_c": -2.18,
+   "hi90_c": 2.03,
+   "p_gt0": 0.5157
+  },
+  "NFL_SPREAD": {
+   "challenger": {
+    "n": 1250,
+    "games": 105,
+    "net_c": -1.94,
+    "lo90_c": -4.87,
+    "hi90_c": 1.18,
+    "p_gt0": 0.8571
+   },
+   "serving": {
+    "n": 761,
+    "games": 105,
+    "net_c": -1.02,
+    "lo90_c": -4.09,
+    "hi90_c": 2.0,
+    "p_gt0": 0.6902
+   }
+  },
+  "NFL_GAME_TOTAL": {
+   "challenger": {
+    "n": 0,
+    "games": 0,
+    "net_c": null
+   },
+   "serving": {
+    "n": 754,
+    "games": 106,
+    "net_c": 0.75,
+    "lo90_c": -2.0,
+    "hi90_c": 3.66,
+    "p_gt0": 0.3228
+   }
+  },
+  "paired_new_minus_serving_c": {
+   "mean": -0.87,
+   "lo90": -2.58,
+   "hi90": 0.83,
+   "rows": 2532,
+   "games": 106
+  }
+ },
+ "september": {
+  "challenger": {
+   "n": 547,
+   "games": 46,
+   "net_c": -1.04,
+   "lo90_c": -5.77,
+   "hi90_c": 3.73,
+   "p_gt0": 0.6457
+  },
+  "serving": {
+   "n": 665,
+   "games": 47,
+   "net_c": -3.14,
+   "lo90_c": -6.33,
+   "hi90_c": 0.12,
+   "p_gt0": 0.947
+  },
+  "NFL_SPREAD": {
+   "challenger": {
+    "n": 547,
+    "games": 46,
+    "net_c": -1.04,
+    "lo90_c": -5.77,
+    "hi90_c": 3.73,
+    "p_gt0": 0.6457
+   },
+   "serving": {
+    "n": 325,
+    "games": 46,
+    "net_c": -3.55,
+    "lo90_c": -8.86,
+    "hi90_c": 1.85,
+    "p_gt0": 0.8656
+   }
+  },
+  "NFL_GAME_TOTAL": {
+   "challenger": {
+    "n": 0,
+    "games": 0,
+    "net_c": null
+   },
+   "serving": {
+    "n": 340,
+    "games": 47,
+    "net_c": -2.75,
+    "lo90_c": -6.34,
+    "hi90_c": 0.98,
+    "p_gt0": 0.8951
+   }
+  },
+  "paired_new_minus_serving_c": {
+   "mean": 1.36,
+   "lo90": -0.97,
+   "hi90": 3.69,
+   "rows": 1116,
+   "games": 47
+  }
+ },
+ "leaves": {
+  "NFL|NFL_SPREAD|T1|2|na|RIDE": {
+   "n": 315,
+   "games": 105,
+   "net_c": -2.31,
+   "lo90_c": -5.76,
+   "hi90_c": 1.23,
+   "p_gt0": 0.8626
+  },
+  "NFL|NFL_SPREAD|T2|2|flat|RIDE": {
+   "n": 177,
+   "games": 87,
+   "net_c": -2.48,
+   "lo90_c": -7.91,
+   "hi90_c": 3.05,
+   "p_gt0": 0.7766
+  },
+  "NFL|NFL_SPREAD|T3|2|up|RIDE": {
+   "n": 67,
+   "games": 40,
+   "net_c": -11.3,
+   "lo90_c": -21.0,
+   "hi90_c": -2.61,
+   "p_gt0": 0.985
+  },
+  "NFL|NFL_SPREAD|T2|2|up|RIDE": {
+   "n": 58,
+   "games": 42,
+   "net_c": -3.51,
+   "lo90_c": -13.51,
+   "hi90_c": 7.13,
+   "p_gt0": 0.6922
+  },
+  "NFL|NFL_SPREAD|T1|4|na|RIDE": {
+   "n": 105,
+   "games": 105,
+   "net_c": -0.67,
+   "lo90_c": -6.56,
+   "hi90_c": 5.13,
+   "p_gt0": 0.5412
+  },
+  "NFL|NFL_SPREAD|T2|4|flat|RIDE": {
+   "n": 53,
+   "games": 53,
+   "net_c": 1.27,
+   "lo90_c": -6.76,
+   "hi90_c": 8.98,
+   "p_gt0": 0.4043
+  },
+  "NFL|NFL_SPREAD|T3|4|flat|RIDE": {
+   "n": 60,
+   "games": 60,
+   "net_c": 1.31,
+   "lo90_c": -6.93,
+   "hi90_c": 8.14,
+   "p_gt0": 0.4088
+  },
+  "NFL|NFL_SPREAD|T3|2|down|RIDE": {
+   "n": 86,
+   "games": 48,
+   "net_c": 3.69,
+   "lo90_c": -4.65,
+   "hi90_c": 11.85,
+   "p_gt0": 0.2204
+  },
+  "NFL|NFL_SPREAD|T3|2|flat|RIDE": {
+   "n": 162,
+   "games": 82,
+   "net_c": -1.49,
+   "lo90_c": -7.12,
+   "hi90_c": 4.29,
+   "p_gt0": 0.6867
+  },
+  "NFL|NFL_SPREAD|T2|2|down|RIDE": {
+   "n": 80,
+   "games": 48,
+   "net_c": -1.2,
+   "lo90_c": -10.51,
+   "hi90_c": 8.2,
+   "p_gt0": 0.5937
+  },
+  "NFL|NFL_SPREAD|T2|4|down|RIDE": {
+   "n": 25,
+   "games": 25,
+   "net_c": -0.34,
+   "lo90_c": -12.56,
+   "hi90_c": 11.7,
+   "p_gt0": 0.5542
+  },
+  "NFL|NFL_SPREAD|T3|4|up|RIDE": {
+   "n": 21,
+   "games": 21,
+   "net_c": -11.75,
+   "lo90_c": -26.58,
+   "hi90_c": 2.72,
+   "p_gt0": 0.8746
+  },
+  "NFL|NFL_SPREAD|T2|4|up|RIDE": {
+   "n": 18,
+   "games": 18,
+   "net_c": -10.87,
+   "lo90_c": -27.85,
+   "hi90_c": 6.01,
+   "p_gt0": 0.7861
+  },
+  "NFL|NFL_SPREAD|T3|3|up|RIDE": {
+   "n": 6,
+   "games": 6,
+   "net_c": 2.85,
+   "lo90_c": -30.64,
+   "hi90_c": 19.83,
+   "p_gt0": 0.2544
+  },
+  "NFL|NFL_SPREAD|T3|4|down|MOMENTUM": {
+   "n": 10,
+   "games": 10,
+   "net_c": -4.66,
+   "lo90_c": -25.89,
+   "hi90_c": 16.1,
+   "p_gt0": 0.6232
+  },
+  "NFL|NFL_SPREAD|T2|3|up|RIDE": {
+   "n": 7,
+   "games": 7,
+   "net_c": 19.01,
+   "lo90_c": 18.61,
+   "hi90_c": 19.42,
+   "p_gt0": 0.0005
+  }
+ },
+ "bh_q10_pass": []
+}

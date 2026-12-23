@@ -1,0 +1,42 @@
+{
+ "calls": 3000,
+ "stats": {
+  "2025|SPREAD": {
+   "games": 285,
+   "no_event": 1,
+   "no_start": 0,
+   "left_out": 4,
+   "deep": 208,
+   "no_deep": 72,
+   "cap": 0,
+   "under_three_quoted": 4
+  },
+  "2025|TOTAL": {
+   "games": 285,
+   "no_event": 1,
+   "no_start": 0,
+   "left_out": 0,
+   "deep": 159,
+   "no_deep": 125,
+   "cap": 0
+  },
+  "2026|TOTAL": {
+   "games": 108,
+   "no_event": 0,
+   "no_start": 0,
+   "left_out": 0,
+   "deep": 106,
+   "no_deep": 0,
+   "cap": 2
+  },
+  "2026|SPREAD": {
+   "games": 108,
+   "no_event": 0,
+   "no_start": 0,
+   "left_out": 0,
+   "deep": 105,
+   "no_deep": 0,
+   "cap": 3
+  }
+ }
+}

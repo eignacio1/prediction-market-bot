@@ -1,0 +1,347 @@
+{
+ "rows": 6172,
+ "games": 284,
+ "not_bet": {
+  "leaf_no_arm_positive_in_fit": 2898,
+  "model_fade_needs_model_p": 96,
+  "leaf_not_in_map": 1
+ },
+ "all": {
+  "n": 3177,
+  "games": 284,
+  "net_c": -1.77,
+  "lo90_c": -3.34,
+  "hi90_c": -0.28,
+  "p_gt0": 0.9755
+ },
+ "NFL_SPREAD": {
+  "n": 1463,
+  "games": 276,
+  "net_c": 0.35,
+  "lo90_c": -1.89,
+  "hi90_c": 2.51,
+  "p_gt0": 0.4108
+ },
+ "NFL_SPREAD_claimed_c": 3.44,
+ "NFL_GAME_TOTAL": {
+  "n": 1714,
+  "games": 284,
+  "net_c": -3.58,
+  "lo90_c": -5.81,
+  "hi90_c": -1.49,
+  "p_gt0": 0.9975
+ },
+ "NFL_GAME_TOTAL_claimed_c": 2.98,
+ "claimed_c": 3.19,
+ "by_arm": {
+  "NFL_SPREAD|RIDE": {
+   "n": 994,
+   "games": 267,
+   "net_c": 1.85,
+   "lo90_c": -0.97,
+   "hi90_c": 4.69,
+   "p_gt0": 0.1449
+  },
+  "NFL_SPREAD|FADE": {
+   "n": 469,
+   "games": 211,
+   "net_c": -2.83,
+   "lo90_c": -6.73,
+   "hi90_c": 1.12,
+   "p_gt0": 0.8711
+  },
+  "NFL_GAME_TOTAL|RIDE": {
+   "n": 727,
+   "games": 257,
+   "net_c": -6.63,
+   "lo90_c": -9.74,
+   "hi90_c": -3.42,
+   "p_gt0": 1.0
+  },
+  "NFL_GAME_TOTAL|FADE": {
+   "n": 608,
+   "games": 244,
+   "net_c": -0.34,
+   "lo90_c": -3.52,
+   "hi90_c": 2.92,
+   "p_gt0": 0.5737
+  },
+  "NFL_GAME_TOTAL|MOMENTUM": {
+   "n": 379,
+   "games": 189,
+   "net_c": -2.91,
+   "lo90_c": -8.75,
+   "hi90_c": 3.19,
+   "p_gt0": 0.8036
+  }
+ },
+ "ride_every_row": {
+  "NFL_SPREAD": {
+   "n": 3142,
+   "games": 280,
+   "net_c": 0.08,
+   "lo90_c": -1.7,
+   "hi90_c": 1.87,
+   "p_gt0": 0.4403
+  },
+  "NFL_GAME_TOTAL": {
+   "n": 3030,
+   "games": 284,
+   "net_c": -5.01,
+   "lo90_c": -6.92,
+   "hi90_c": -3.13,
+   "p_gt0": 1.0
+  }
+ },
+ "armed_leaves": 28,
+ "armed_leaves_no_row": [
+  "NFL|NFL_GAME_TOTAL|T2|3|flat",
+  "NFL|NFL_GAME_TOTAL|T2|4|up",
+  "NFL|NFL_GAME_TOTAL|T3|4|flat",
+  "NFL|NFL_SPREAD|T3|3|up"
+ ],
+ "leaves": [
+  {
+   "leaf": "NFL|NFL_GAME_TOTAL|T1|3|na",
+   "arm": "FADE",
+   "claimed_c": 1.01,
+   "made_c": -37.62,
+   "games": 1,
+   "bets": 1,
+   "pooled_lb80_c": null,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_GAME_TOTAL|T1|4|na",
+   "arm": "RIDE",
+   "claimed_c": 0.91,
+   "made_c": -6.43,
+   "games": 159,
+   "bets": 159,
+   "pooled_lb80_c": -7.66,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_GAME_TOTAL|T2|2|down",
+   "arm": "RIDE",
+   "claimed_c": 2.96,
+   "made_c": -6.46,
+   "games": 175,
+   "bets": 307,
+   "pooled_lb80_c": -7.66,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_GAME_TOTAL|T2|2|flat",
+   "arm": "FADE",
+   "claimed_c": 0.82,
+   "made_c": 1.16,
+   "games": 160,
+   "bets": 225,
+   "pooled_lb80_c": -2.76,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_GAME_TOTAL|T2|3|up",
+   "arm": "FADE",
+   "claimed_c": 0.15,
+   "made_c": 4.24,
+   "games": 16,
+   "bets": 16,
+   "pooled_lb80_c": null,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_GAME_TOTAL|T2|4|flat",
+   "arm": "RIDE",
+   "claimed_c": 2.04,
+   "made_c": -7.03,
+   "games": 41,
+   "bets": 41,
+   "pooled_lb80_c": -7.66,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_GAME_TOTAL|T3|2|down",
+   "arm": "FADE",
+   "claimed_c": 0.12,
+   "made_c": -1.97,
+   "games": 163,
+   "bets": 348,
+   "pooled_lb80_c": -2.76,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_GAME_TOTAL|T3|2|flat",
+   "arm": "RIDE",
+   "claimed_c": 2.48,
+   "made_c": -8.88,
+   "games": 122,
+   "bets": 176,
+   "pooled_lb80_c": -7.66,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_GAME_TOTAL|T3|2|up",
+   "arm": "MOMENTUM",
+   "claimed_c": 9.51,
+   "made_c": -2.75,
+   "games": 145,
+   "bets": 316,
+   "pooled_lb80_c": -5.96,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_GAME_TOTAL|T3|3|up",
+   "arm": "FADE",
+   "claimed_c": 3.71,
+   "made_c": 10.3,
+   "games": 18,
+   "bets": 18,
+   "pooled_lb80_c": null,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_GAME_TOTAL|T3|4|down",
+   "arm": "MOMENTUM",
+   "claimed_c": 2.12,
+   "made_c": -3.76,
+   "games": 63,
+   "bets": 63,
+   "pooled_lb80_c": -5.96,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_GAME_TOTAL|T3|4|up",
+   "arm": "RIDE",
+   "claimed_c": 2.19,
+   "made_c": 0.75,
+   "games": 44,
+   "bets": 44,
+   "pooled_lb80_c": -7.66,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_SPREAD|T1|4|na",
+   "arm": "RIDE",
+   "claimed_c": 2.28,
+   "made_c": 1.59,
+   "games": 208,
+   "bets": 208,
+   "pooled_lb80_c": 0.89,
+   "still_bet": true
+  },
+  {
+   "leaf": "NFL|NFL_SPREAD|T2|2|down",
+   "arm": "FADE",
+   "claimed_c": 2.37,
+   "made_c": -1.37,
+   "games": 176,
+   "bets": 298,
+   "pooled_lb80_c": -5.33,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_SPREAD|T2|2|flat",
+   "arm": "RIDE",
+   "claimed_c": 0.03,
+   "made_c": 1.33,
+   "games": 139,
+   "bets": 193,
+   "pooled_lb80_c": 0.89,
+   "still_bet": true
+  },
+  {
+   "leaf": "NFL|NFL_SPREAD|T2|3|down",
+   "arm": "FADE",
+   "claimed_c": 3.21,
+   "made_c": -12.7,
+   "games": 5,
+   "bets": 5,
+   "pooled_lb80_c": null,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_SPREAD|T2|3|flat",
+   "arm": "RIDE",
+   "claimed_c": 2.72,
+   "made_c": 23.68,
+   "games": 1,
+   "bets": 1,
+   "pooled_lb80_c": null,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_SPREAD|T2|4|down",
+   "arm": "RIDE",
+   "claimed_c": 4.1,
+   "made_c": 3.36,
+   "games": 64,
+   "bets": 64,
+   "pooled_lb80_c": 0.89,
+   "still_bet": true
+  },
+  {
+   "leaf": "NFL|NFL_SPREAD|T2|4|flat",
+   "arm": "RIDE",
+   "claimed_c": 3.47,
+   "made_c": -1.65,
+   "games": 54,
+   "bets": 54,
+   "pooled_lb80_c": 0.89,
+   "still_bet": true
+  },
+  {
+   "leaf": "NFL|NFL_SPREAD|T3|2|down",
+   "arm": "RIDE",
+   "claimed_c": 7.82,
+   "made_c": 1.11,
+   "games": 188,
+   "bets": 344,
+   "pooled_lb80_c": 0.89,
+   "still_bet": true
+  },
+  {
+   "leaf": "NFL|NFL_SPREAD|T3|2|flat",
+   "arm": "FADE",
+   "claimed_c": 1.65,
+   "made_c": -5.14,
+   "games": 118,
+   "bets": 166,
+   "pooled_lb80_c": -5.33,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_SPREAD|T3|3|down",
+   "arm": "RIDE",
+   "claimed_c": 3.29,
+   "made_c": 6.63,
+   "games": 14,
+   "bets": 14,
+   "pooled_lb80_c": null,
+   "still_bet": false
+  },
+  {
+   "leaf": "NFL|NFL_SPREAD|T3|4|down",
+   "arm": "RIDE",
+   "claimed_c": 3.33,
+   "made_c": 8.29,
+   "games": 78,
+   "bets": 78,
+   "pooled_lb80_c": 0.89,
+   "still_bet": true
+  },
+  {
+   "leaf": "NFL|NFL_SPREAD|T3|4|flat",
+   "arm": "RIDE",
+   "claimed_c": 2.79,
+   "made_c": -0.56,
+   "games": 38,
+   "bets": 38,
+   "pooled_lb80_c": 0.89,
+   "still_bet": true
+  }
+ ],
+ "leaves_positive": 11,
+ "mean_claim_gap_c": 4.12
+}
