@@ -36,6 +36,9 @@ from pathlib import Path
 
 locale.setlocale(locale.LC_ALL, "")
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from prediction_market_bot.io_jsonl import exists, open_jsonl  # noqa: E402
+
 # ─────────────────────────────────────────────────────────────────────────────
 # ANSI constants
 # ─────────────────────────────────────────────────────────────────────────────
@@ -215,11 +218,11 @@ def _load_json(p: Path) -> dict:
 
 
 def _load_jsonl(p: Path, tail: int = 200) -> list[dict]:
-    if not p.exists():
+    if not exists(p):
         return []
     entries: list[dict] = []
     try:
-        with open(p) as f:
+        with open_jsonl(p) as f:
             for line in f:
                 line = line.strip()
                 if line:
@@ -309,7 +312,7 @@ def _fetch_worker(args: argparse.Namespace, state: _FetchState,
 _SSH_CTL = "/tmp/pmbot-mlb-ssh-ctl"
 
 _REMOTE_SCRIPT = r"""
-import json, sys, os
+import gzip, json, sys, os
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -323,7 +326,7 @@ def rj(p):
 def rjl(p, tail=200):
     e = []
     try:
-        with open(p) as f:
+        with (open(p) if os.path.exists(p) else gzip.open(str(p) + '.gz', 'rt')) as f:
             for line in f:
                 line = line.strip()
                 if line:

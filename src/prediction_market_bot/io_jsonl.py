@@ -59,6 +59,41 @@ def resolve(path) -> str:
     raise FileNotFoundError(p)
 
 
+def exists(path) -> bool:
+    """True when the ledger is on disk, plain or compressed."""
+    p = str(path)
+    return os.path.exists(p) or os.path.exists(p + GZ)
+
+
+_TAILS: dict = {}
+
+
+def gz_tail_lines(path, n: int = 0, nbytes: int = 0) -> list:
+    """W171.3: the trailing lines of a compressed ledger (``path`` with or without '.gz'): the last ``n`` non-blank lines, or the
+    complete lines inside the last ``nbytes``. A .gz has no seek-from-end, so the stream is decompressed once holding only the tail;
+    the result is cached per (file, mtime, size) because a long-lived dashboard asks on every request."""
+    real = resolve(path)
+    st = os.stat(real)
+    key = (real, st.st_mtime_ns, st.st_size, n, nbytes)
+    if key not in _TAILS:
+        keep: deque = deque(maxlen=n or None)
+        held = 0
+        with gzip.open(real, "rb") as fh:
+            for raw in fh:
+                ln = raw.rstrip(b"\r\n")
+                if n and not ln.strip():
+                    continue
+                keep.append(ln)
+                if nbytes:
+                    held += len(ln) + 1
+                    while keep and held > nbytes:
+                        held -= len(keep.popleft()) + 1
+        if len(_TAILS) >= 32:
+            _TAILS.clear()
+        _TAILS[key] = [x.decode("utf-8", "replace") for x in keep]
+    return list(_TAILS[key])
+
+
 def open_jsonl(path, mode: str = "r", encoding: str = "utf-8"):
     """Open ``path`` or ``path.gz`` for reading. ``mode`` is 'r' (text) or 'rb'. Passing a '.gz' path directly also works."""
     if mode not in ("r", "rt", "rb"):

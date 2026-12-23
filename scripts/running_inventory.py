@@ -20,6 +20,7 @@ tests/test_running_inventory.py, so a new switch cannot be built without being c
 
 States: running | not_writing (installed, no row in the window) | off (built, switched / paused / gated) | unverifiable (no readback defined)
 | n/a (this checkout holds no ledgers: the box computes it) | out_of_season (MLB, not counted) | identity_copy (NFL FLOW, not counted).
+Gate "no_reader" (W171.3): a delivered file no code reads; there is nothing to switch on.
 Gate "season" (W155.5): paused for the sport's off-season on purpose (t4-mlb); counted built-OFF, not out of season.
 R1 = running / built per phase x kind, never pooled. R2 = every off and not_writing item with its gate and its age.
 
@@ -45,7 +46,7 @@ DEMO_ENV_REL = "deploy/demo_fill.env"
 
 KINDS = ("cell_runner", "engine_model", "tree_split", "logging_key", "order_path", "box_install", "muse_intake")
 PHASES = ("preparation", "incident", "post_incident")
-GATES = ("memory", "approval", "look", "switch", "defect", "no_path", "season")
+GATES = ("memory", "approval", "look", "switch", "defect", "no_path", "season", "no_reader")
 PILLAR_PHASE = {"BREADTH": "incident", "EXECUTION": "incident", "DEPTH": "preparation", "PROOF": "post_incident", "PLUMBING": "preparation"}
 MAX_FILES = 12            # newest files read per ledger evidence (bounded, streaming tails only)
 TAIL_BYTES = 262144
@@ -336,7 +337,7 @@ def _asset_items(repo: Path) -> list[dict]:
             it: dict[str, Any] = dict(id=f"asset:{a['id']}", kind="muse_intake", phase="preparation", sport=a.get("sport"), built_on=a.get("updated"),
                                       source=ASSET_REL, evidence=None, cfg="on" if consumers else "off", registry_status=a["status"], consumers=len(consumers))
             if not consumers:
-                it.update(gate="switch", text="delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)")
+                it.update(gate="no_reader", text="delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)")
             items.append(it)
         elif k in ("engine", "pam"):
             items.append(dict(id=f"asset:{a['id']}", kind="engine_model", phase="preparation", sport=a.get("sport"), built_on=a.get("updated"), source=ASSET_REL,

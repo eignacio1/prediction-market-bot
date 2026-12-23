@@ -29,6 +29,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator, Optional
 
+try:
+    import tomllib
+except ImportError:      # Python < 3.11 (developer Macs)
+    import tomli as tomllib
+
 GZ = ".gz"
 SAMPLE_BYTES = 4 * 1024 * 1024
 JOURNAL_CAP = "200M"
@@ -54,6 +59,23 @@ class Target:
     min_age_days: float
     readers_verified: bool
     note: str
+    season_gate: str = ""      # RUNTIME_REGISTRY.toml component key that must say status = "paused" (W171.3)
+
+
+REGISTRY = "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml"
+_T4 = "systemd|t4-mlb.service"
+_T4_NOTE = ("W171.3: only while RUNTIME_REGISTRY.toml says t4-mlb is paused and the file is 7 days unchanged; every src/ + scripts/ reader "
+            "reads plain or .gz (tests/test_w171_3_disk.py); appenders open in append mode and start a new plain file")
+
+
+def season_paused(root: Path, key: str) -> bool:
+    """True only when the registry says ``key`` is paused. Unreadable registry or unknown key = False (nothing is compressed)."""
+    try:
+        with open(root / REGISTRY, "rb") as fh:
+            comps = tomllib.load(fh).get("component", [])
+    except (OSError, ValueError):
+        return False
+    return any(c.get("key") == key and c.get("status") == "paused" for c in comps)
 
 
 POLICY = (
@@ -74,6 +96,13 @@ POLICY = (
            "W143.5 (GG-2049): one file per UTC day, closed after its day; readers = depth_stats.py (io_jsonl) and the capture's own byte cap (counts *.jsonl*); ~14% of plain size"),
     Target("thin_capture_candles", "exp_output/KALSHI_HISTORY/thin_capture/candles_????-??-??.jsonl", 3, True,
            "W143.5 (GG-2049): same store and readers as thin_capture_books; ~4% of plain size"),
+    Target("ride_board_decisions", "logs/ride_board/decisions*.jsonl", 3, True,
+           "W171.3: one file per UTC day (+ the closed pre-W171.3 decisions.jsonl); readers = state_of_the_bot and silent_arms, both plain or .gz"),
+    Target("mlb_t4_audit", "logs/audit_mlb_t4.jsonl", 7, True, _T4_NOTE, _T4),
+    Target("mlb_t4_edge_decisions", "logs/audit_mlb_t4_edge_decisions.jsonl", 7, True, _T4_NOTE, _T4),
+    Target("mlb_t4_cycle_log", "logs/t4_mlb_cycle_log.jsonl", 7, True, _T4_NOTE, _T4),
+    Target("mlb_t4_cron_log", "logs/t4_mlb_live_cron.log", 7, True, _T4_NOTE, _T4),
+    Target("mlb_audit", "logs/audit_mlb.jsonl", 7, True, _T4_NOTE, _T4),
     Target("kalshi_history_rebuilt", "exp_output/KALSHI_HISTORY/rebuilt_*/candles/*.jsonl", 14, False,
            "HELD: analytics/kalshi_history.py reads these by byte offset (seek)"),
     Target("pregame_shadow_ledgers", "exp_output/PREGAME_SHADOW*/*.jsonl", 30, False,
@@ -108,14 +137,16 @@ def estimate_saved(path: str) -> int:
 def candidates(root: Path, now: datetime, targets=POLICY) -> list:
     """[(Target, path, size, age_days)] for every plain file matching a target that is old enough, sorted by size."""
     out = []
+    seen = set()               # the first target that claims a file owns it (the MLB targets overlap two HELD globs)
     ts = now.timestamp()
     for t in targets:
         for p in glob.glob(str(root / t.pattern)):
-            if os.path.islink(p) or not os.path.isfile(p):
+            if p in seen or os.path.islink(p) or not os.path.isfile(p):
                 continue
             st = os.stat(p)
             age = (ts - st.st_mtime) / 86400.0
             if age >= t.min_age_days:
+                seen.add(p)
                 out.append((t, p, st.st_size, age))
     out.sort(key=lambda r: -r[2])
     return out
@@ -128,6 +159,8 @@ def compress_verified(path: str, free_margin: int = 200 * 1024 * 1024) -> tuple:
     if free < size // 2 + free_margin:
         return False, "skipped: only %d MB free to stage the .gz" % (free >> 20), 0
     tmp, dst = path + ".gz.tmp", path + GZ
+    if os.path.exists(dst):    # W171.3: an appender restarted a plain file; replacing the .gz would destroy the archived rows
+        return False, "skipped: %s already exists; original kept" % os.path.basename(dst), 0
     mtime = os.stat(path).st_mtime
     try:
         with open(path, "rb") as src, open(tmp, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=6, mtime=0) as gz:
@@ -172,7 +205,9 @@ def plan(root: Path, now: datetime, targets=POLICY) -> dict:
     comp, held = [], []
     for t, p, size, age in candidates(root, now, targets):
         row = {"target": t.name, "path": os.path.relpath(p, root), "bytes": size, "age_days": round(age, 1), "saved": estimate_saved(p)}
-        (comp if t.readers_verified else held).append(row | {"note": t.note})
+        gate = not t.season_gate or season_paused(root, t.season_gate)
+        note = t.note if gate else "HELD: season gate closed (%s is not paused in the registry)" % t.season_gate
+        (comp if t.readers_verified and gate else held).append(row | {"note": note})
     ju = journal_usage_bytes()
     cap = parse_size(JOURNAL_CAP)
     j = {"usage": ju, "cap": cap, "saved": max(0, ju - cap) if ju else 0}
@@ -199,7 +234,7 @@ def apply(root: Path, now: datetime, targets=POLICY) -> list:
     """Compress every verified-reader candidate, one file at a time, oldest-largest first. Returns [(path, ok, msg, freed)]."""
     res = []
     for t, p, _size, _age in candidates(root, now, targets):
-        if not t.readers_verified:
+        if not t.readers_verified or (t.season_gate and not season_paused(root, t.season_gate)):
             continue
         ok, msg, freed = compress_verified(p)
         res.append((os.path.relpath(p, root), ok, msg, freed))

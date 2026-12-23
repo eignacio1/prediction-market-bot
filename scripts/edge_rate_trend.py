@@ -60,6 +60,7 @@ from typing import Any
 _SRC_ROOT = Path(__file__).resolve().parent.parent / "src"
 sys.path.insert(0, str(_SRC_ROOT))
 from prediction_market_bot.c4_risk_engine.risk import STATUS_APPROVED  # noqa: E402
+from prediction_market_bot.io_jsonl import exists, open_jsonl  # noqa: E402
 
 DEFAULT_SINKS = {
     "T1": Path("logs/audit_mlb_edge_decisions.jsonl"),
@@ -74,10 +75,10 @@ def _load_entries(path: Path) -> list[dict[str, Any]]:
     """Read a JSONL edge-decision sink, skipping any malformed lines rather
     than crashing — this is monitoring tooling reading a live-appended file,
     a torn last line (mid-write) is expected, not exceptional."""
-    if not path.exists():
+    if not exists(path):
         return []
     entries: list[dict[str, Any]] = []
-    with open(path, encoding="utf-8") as fh:
+    with open_jsonl(path) as fh:
         for line in fh:
             line = line.strip()
             if not line:
@@ -198,7 +199,7 @@ def build_report(
         daily = daily_edge_stats(entries, days, reference_date)
         report[band] = {
             "sink_path": str(path),
-            "sink_exists": path.exists(),
+            "sink_exists": exists(path),
             "daily": daily,
             "sustained_zero_edge_streaks": detect_sustained_zero_edge(daily),
             "missing_days": detect_missing_days(daily),

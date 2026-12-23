@@ -69,6 +69,7 @@ from typing import Any, Callable
 _src = Path(__file__).parent.parent / "src"
 if str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
+from prediction_market_bot.io_jsonl import exists, gz_tail_lines, resolve  # noqa: E402
 from prediction_market_bot.pregame_shadow.settled_schema import settled_y as _settled_y  # noqa: E402
 from prediction_market_bot.decision_trees.candidate_arm import reader_arm  # noqa: E402
 try:
@@ -257,6 +258,8 @@ def _read_tail_lines(p: Path, n: int, chunk_size: int = 1 << 16) -> list[str]:
     enough newlines are seen touches only the tail actually needed,
     regardless of how large the rest of the file grows.
     """
+    if not p.exists():          # W171.3: compressed by disk_retention
+        return gz_tail_lines(p, n=n)
     with open(p, "rb") as f:
         f.seek(0, os.SEEK_END)
         pos = f.tell()
@@ -276,7 +279,7 @@ def _read_tail_lines(p: Path, n: int, chunk_size: int = 1 << 16) -> list[str]:
 
 
 def _load_jsonl(p: Path, tail: int = 500) -> list[dict]:
-    if not p.exists():
+    if not exists(p):
         return []
     try:
         lines = _read_tail_lines(p, tail)
@@ -292,7 +295,7 @@ def _load_jsonl(p: Path, tail: int = 500) -> list[dict]:
 
 
 def _load_tail(p: Path, n: int = 40) -> list[str]:
-    if not p.exists():
+    if not exists(p):
         return []
     try:
         return _read_tail_lines(p, n)
@@ -409,7 +412,7 @@ def _rejected_counts(d: Path) -> dict[str, int | None]:
 
 def _load_cycle_tail(d: Path, n: int = CYCLE_TAIL_ROWS) -> list[dict]:
     for name in _CYCLE_LOG_NAMES:
-        if (d / name).exists():
+        if exists(d / name):
             return _load_jsonl(d / name, tail=n)
     return []
 
@@ -633,13 +636,13 @@ def _season_state(now: datetime) -> dict:
 
 def _file_age(p: Path, now_ts: float) -> float | None:
     try:
-        return max(0.0, now_ts - p.stat().st_mtime)
+        return max(0.0, now_ts - os.stat(resolve(p)).st_mtime)
     except Exception:
         return None
 
 
 def _last_row_ts(p: Path) -> float | None:
-    rows = _load_jsonl(p, tail=1) if p.exists() else []
+    rows = _load_jsonl(p, tail=1)
     if not rows:
         return None
     r = rows[-1]
@@ -651,7 +654,7 @@ def _freshness(d: Path, now: datetime) -> dict:
     season = _season_state(now)
     def cyc() -> float | None:
         for name in _CYCLE_LOG_NAMES:
-            if (d / name).exists():
+            if exists(d / name):
                 t = _last_row_ts(d / name)
                 return None if t is None else max(0.0, now_ts - t)
         return None
@@ -1113,7 +1116,7 @@ def _mlb_postseason(d: Path, now: datetime, t1_port: dict, t4_port: dict) -> dic
     now_ts = now.timestamp()
     ca = None
     for name in _CYCLE_LOG_NAMES:
-        if (d / name).exists():
+        if exists(d / name):
             t = _last_row_ts(d / name)
             ca = None if t is None else round(max(0.0, now_ts - t), 1)
             break

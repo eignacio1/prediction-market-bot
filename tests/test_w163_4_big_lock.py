@@ -56,7 +56,7 @@ def test_big_jobs_take_the_lock_before_their_heavy_imports():
 def test_combo_builds_the_forecaster_after_the_page_fetch():
     s = (ROOT / "scripts" / "nba_combo_shadow.py").read_text()
     main = s[s.index("def main("):s.index("def _run_multigame")]
-    assert main.index("fetch_open_combos(") < main.index("make_forecaster(raw, now)") < main.index("build_rows(fetched")
+    assert main.index("fetch_open_combos(") < main.index("make_forecaster(raw, now)") < main.index("price_by_game(combos")
 
 
 def test_w165_4_timeout_with_no_room_keeps_waiting_then_takes_the_lock(tmp_path):

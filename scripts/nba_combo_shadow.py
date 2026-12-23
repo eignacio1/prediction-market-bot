@@ -23,6 +23,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -32,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from prediction_market_bot.memory_guard import peak_rss_mb  # noqa: E402
 from prediction_market_bot.nba_engine import combo_price as CP  # noqa: E402
 from prediction_market_bot.nba_engine import joint as J  # noqa: E402
 from prediction_market_bot.nba_engine.sgp_price import GameDraws  # noqa: E402
@@ -117,14 +119,45 @@ def same_game(m: dict):
     return suf.pop() if len(suf) == 1 else None
 
 
+def store_games(path: Path):
+    """(event id, game) one at a time from box.json (one object, ~9 MB and growing), so the parsed tree of the whole season is never resident."""
+    text = path.read_text()  # ledger-read-ok: W171.3 one string of the box store (parsed a game at a time, never as one tree)
+    dec, gap = json.JSONDecoder(), re.compile(r"[\s,:]*")
+    i = gap.match(text, text.index("{") + 1).end()
+    while text[i] != "}":
+        key, i = dec.raw_decode(text, i)
+        game, i = dec.raw_decode(text, gap.match(text, i).end())
+        yield key, game
+        i = gap.match(text, i).end()
+
+
+def make_tip_for(raw: Path):
+    """suffix -> tip datetime|None, from tips.json alone (the same lookup the forecaster uses), without loading the box store."""
+    from run_nba_engine_props_shadow import load_tips
+    from prediction_market_bot.pregame_shadow.nba_engine_props_forecaster import NBAEngineProps
+    cal = NBAEngineProps({}, {}, load_tips(raw / "tips.json"))
+
+    def tip_for(suf):
+        t = cal.kickoff_for_event("KXNBAPTS-" + suf)
+        return t[0] if t else None
+
+    return tip_for
+
+
 def make_forecaster(raw: Path, now: datetime):
     """W128.2: the C2 props forecaster (stat-specific usage shift, Out lists from the injury store): ONE source of player means for props and combo legs."""
     from run_nba_engine_props_shadow import _c1_out_lookup, load_tips
     from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2
     from prediction_market_bot.pregame_shadow import nba_engine_props_forecaster as F
-    box = json.loads((raw / "box.json").read_text())
-    games, pl = F.parse_box(box)
-    fc = C2.NBAEnginePropsC2(games, pl, load_tips(raw / "tips.json"), None, C2.parse_attempts(box))
+    games, pl, att = {}, defaultdict(list), defaultdict(list)
+    for key, game in store_games(raw / "box.json"):
+        g1, p1 = F.parse_box({key: game})
+        games.update(g1)
+        for k, v in p1.items():
+            pl[k] += v
+        for k, v in C2.parse_attempts({key: game}).items():
+            att[k] += v
+    fc = C2.NBAEnginePropsC2(games, pl, load_tips(raw / "tips.json"), None, att)
     fc.out_lookup = _c1_out_lookup(fc)
     return fc
 
@@ -163,6 +196,19 @@ def _f(m: dict, k: str) -> float:
         return 0.0
 
 
+def row_minutes(m: dict, suf: str, tip_for, now: datetime):
+    """Minutes to tip when this same-game combo gets a row this run (tip known, inside the window, quoted / traded or in the hash sample), else None."""
+    tip = tip_for(suf)
+    if tip is None:
+        return None
+    mins = (tip - now).total_seconds() / 60.0
+    if not WINDOW_MIN[0] <= mins <= WINDOW_MIN[1]:
+        return None
+    if not _quoted(m) and int(hashlib.sha256(m["ticker"].encode()).hexdigest()[:6], 16) / 0xFFFFFF >= UNQUOTED_SAMPLE:
+        return None
+    return mins
+
+
 def build_rows(combos: list, draws_for, tip_for, now: datetime, run_id: str) -> list:
     """Pure core (tested). draws_for(suffix) -> GameDraws|None; tip_for(suffix) -> tip datetime|None."""
     rows = []
@@ -170,19 +216,12 @@ def build_rows(combos: list, draws_for, tip_for, now: datetime, run_id: str) -> 
         suf = same_game(m)
         if suf is None:
             continue
-        tip = tip_for(suf)
-        if tip is None:
-            continue
-        mins = (tip - now).total_seconds() / 60.0
-        if not WINDOW_MIN[0] <= mins <= WINDOW_MIN[1]:
+        mins = row_minutes(m, suf, tip_for, now)
+        if mins is None:
             continue
         bid, ask = _f(m, "yes_bid_dollars"), _f(m, "yes_ask_dollars")
         has_ask = 0 < ask < 1 and _f(m, "yes_ask_size_fp") > 0
         has_bid = bid > 0 and _f(m, "yes_bid_size_fp") > 0
-        traded = _f(m, "volume_fp") > 0
-        if not (has_ask or has_bid or traded):
-            if int(hashlib.sha256(m["ticker"].encode()).hexdigest()[:6], 16) / 0xFFFFFF >= UNQUOTED_SAMPLE:
-                continue
         g = draws_for(suf)
         legs = [(l["market_ticker"], l["side"]) for l in m["mve_selected_legs"]]
         r = CP.price_kalshi_combo(g, legs) if g is not None else dict(
@@ -244,10 +283,35 @@ def multigame_project(m: dict, now: datetime):
         return None
     if not _quoted(m) and int(hashlib.sha256(("mg|" + m["ticker"]).encode()).hexdigest()[:6], 16) / 0xFFFFFF >= MULTI_UNQUOTED_SAMPLE:
         return None
-    keys = ("ticker", "mve_collection_ticker", "yes_bid_dollars", "yes_bid_size_fp", "yes_ask_dollars", "yes_ask_size_fp", "last_price_dollars", "volume_fp")
-    out = {k: m.get(k) for k in keys}
-    out["mve_selected_legs"] = [{k: l.get(k) for k in ("event_ticker", "market_ticker", "side")} for l in m["mve_selected_legs"]]
+    return _compact(m)
+
+
+_KEEP = ("ticker", "mve_collection_ticker", "yes_bid_dollars", "yes_bid_size_fp", "yes_ask_dollars", "yes_ask_size_fp", "last_price_dollars", "volume_fp")
+
+
+def _compact(m: dict) -> dict:
+    """Only what pricing and the row read (a whole market dict is ~5 kB of titles and rules). Strings are interned: legs repeat across combos."""
+    out = {k: m.get(k) for k in _KEEP}
+    out["mve_selected_legs"] = [{k: sys.intern(l[k]) if isinstance(l.get(k), str) else l.get(k) for k in ("event_ticker", "market_ticker", "side")}
+                                for l in m["mve_selected_legs"]]
     return out
+
+
+def price_by_game(combos: list, draw_game, release, tip_for, now: datetime, run_id: str) -> tuple[list, int]:
+    """(ledger lines in ``combos`` order, games drawn): one game is simulated, its combos priced and serialised, then ``release()`` frees its
+    draws before the next game. Lines are what ``build_rows`` over the whole list would give (test). Consumes ``combos``."""
+    groups: dict = {}
+    for i, m in enumerate(combos):
+        groups.setdefault(same_game(m), []).append(i)
+    lines: list = [None] * len(combos)
+    for suf, idx in groups.items():
+        g = draw_game(suf)
+        for i in idx:
+            lines[i] = json.dumps(build_rows([combos[i]], lambda _s: g, tip_for, now, run_id)[0]) + "\n"
+            combos[i] = None
+        g = None
+        release()
+    return lines, len(groups)
 
 
 def price_multigame(draws_by_game: dict, legs: list) -> dict:
@@ -368,35 +432,60 @@ def main(argv=None) -> int:
     raw = Path(a.raw)
     if not a.no_refresh:
         refresh(raw / "box.json", raw / "tips.json", now)
-    cache: dict = {}
-
-    def draws_for(suf):
-        if suf not in cache:
-            cache[suf] = game_draws(fc, suf, a.draws, now)[0]
-        return cache[suf]
-
-    def tip_for(suf):
-        return fc.kickoff_for_event("KXNBAPTS-" + suf) and fc.kickoff_for_event("KXNBAPTS-" + suf)[0]
-
     run_id = now.strftime("%Y%m%dT%H%M%SZ")
+    tip_for = make_tip_for(raw)   # W171.3: tips come from tips.json alone, so combos are filtered while paging, before the box store is loaded
     multi = multigame_enabled()
-    if multi:   # one paging pass keeps both populations: the same-game combos whole, the multi-game ones compact
-        fetched = fetch_open_combos(project=lambda m: m if same_game(m) else multigame_project(m, now))
-    else:       # OFF: byte-for-byte the pre-W144.4 call
-        fetched = fetch_open_combos(keep=same_game)
+    multis: list = []
+    n_same = [0]
+
+    def project(m):   # keeps a compact copy of the same-game combos that get a row this run; multi-game ones go to their own list
+        suf = same_game(m)
+        if suf is None:
+            if multi:
+                x = multigame_project(m, now)
+                if x is not None:
+                    multis.append(x)
+            return None
+        n_same[0] += 1
+        return None if row_minutes(m, suf, tip_for, now) is None else _compact(m)
+
+    combos = fetch_open_combos(project=project)
     import gc
     gc.collect()   # W163.4: the page parse garbage is gone before the forecaster (box.json, grows all season) is loaded: they are no longer resident together
-    fc = make_forecaster(raw, now)
-    rows = build_rows(fetched, draws_for, tip_for, now, run_id)
+    peak = {"pages": peak_rss_mb()}
+    cache: dict = {}
+    n_rows, n_games = 0, 0
+    if combos or multis:
+        fc = make_forecaster(raw, now)
+        gc.collect()
+        peak["box_store"] = peak_rss_mb()
+
+        def draw_game(suf):
+            g = game_draws(fc, suf, a.draws, now)[0]
+            if multi:   # the multi-game pass prices from these; OFF, nothing keeps them
+                cache[suf] = g
+            return g
+
+        def release():
+            if not multi:
+                fc._draws.clear()
+
+        lines, n_games = price_by_game(combos, draw_game, release, tip_for, now, run_id)
+        n_rows = len(lines)
+    else:
+        lines, fc = [], None
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "NBA_SAME_GAME_COMBO.jsonl", "a") as f:
-        for r in rows:
-            f.write(json.dumps(r) + "\n")
-    ev = {"event": "COMBO_SHADOW_RUN", "rows": len(rows), "games": len(cache), "ts": now.isoformat()}
+        f.writelines(lines)
+    peak["rows"] = peak_rss_mb()
+    ev = {"event": "COMBO_SHADOW_RUN", "rows": n_rows, "games": n_games, "ts": now.isoformat(), "peak_rss_mb": peak}
     if multi:
         try:
-            ev["multigame"] = _run_multigame(fetched, cache, fc, now, run_id, out)
+            st = _run_multigame(multis, cache, fc, now, run_id, out) if fc is not None else {"rows": 0, "seen": 0, "not_member": 0}
+            st["seen"] += n_same[0]           # the same-game combos of the pass, counted as before (never members)
+            st["not_member"] += n_same[0]
+            ev["multigame"] = st
         except Exception as e:  # noqa: BLE001  (the multi-game side never takes the same-game run down)
             ev["multigame"] = {"error": repr(e)[:200]}
     print(json.dumps(ev))

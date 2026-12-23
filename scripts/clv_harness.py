@@ -55,12 +55,16 @@ import argparse
 import json
 import math
 import random
+import sys
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Literal, Sequence
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+from prediction_market_bot.io_jsonl import open_jsonl  # noqa: E402
 
 Side = Literal["YES", "NO"]
 
@@ -148,7 +152,7 @@ def load_ticker_series(cycle_log_path: str | Path) -> dict[str, TickerSeries]:
     alongside the series map, per pre-reg §1.
     """
     raw: dict[str, list[dict]] = defaultdict(list)
-    with open(cycle_log_path) as f:
+    with open_jsonl(cycle_log_path) as f:
         for line in f:
             line = line.strip()
             if not line:

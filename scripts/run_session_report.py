@@ -78,7 +78,7 @@ def _portfolio_summary(path: str, label: str) -> dict:
 
 
 def _log_tail_errors(log_file: str, lines: int = 50) -> list[str]:
-    raw = ssh(f"tail -{lines} {VPS_BASE}/logs/{log_file} 2>/dev/null")
+    raw = ssh(f"zcat -f {VPS_BASE}/logs/{log_file}.gz {VPS_BASE}/logs/{log_file} 2>/dev/null | tail -{lines}")
     if not raw:
         return []
     errors = []
@@ -89,7 +89,7 @@ def _log_tail_errors(log_file: str, lines: int = 50) -> list[str]:
 
 
 def _log_recent_bets(log_file: str, label: str, lines: int = 100) -> list[str]:
-    raw = ssh(f"tail -{lines} {VPS_BASE}/logs/{log_file} 2>/dev/null")
+    raw = ssh(f"zcat -f {VPS_BASE}/logs/{log_file}.gz {VPS_BASE}/logs/{log_file} 2>/dev/null | tail -{lines}")
     bets = []
     for line in raw.splitlines() if raw else []:
         if "FIRED" in line or "OPEN" in line or "paper_bet_placed" in line:
@@ -101,11 +101,10 @@ def _t4_throughput(days: int = 1) -> dict:
     result = {"evaluated": 0, "fired": 0, "cycles": 0}
     for i in range(days):
         d = (date.today() - timedelta(days=i)).strftime("%Y%m%d")
-        raw = ssh(f"grep -c 'evaluated=' {VPS_BASE}/logs/t4_mlb_live_cron.log 2>/dev/null || echo 0")
         # Look for summary lines with total_evaluated
         summary = ssh(
-            f"grep 'total_evaluated\\|T4-MLB session complete\\|evaluated=' "
-            f"{VPS_BASE}/logs/t4_mlb_live_cron.log 2>/dev/null | tail -20"
+            f"zcat -f {VPS_BASE}/logs/t4_mlb_live_cron.log.gz {VPS_BASE}/logs/t4_mlb_live_cron.log 2>/dev/null "
+            f"| grep 'total_evaluated\\|T4-MLB session complete\\|evaluated=' | tail -20"
         )
         for line in (summary or "").splitlines():
             if "total_evaluated" in line or "evaluated=" in line:

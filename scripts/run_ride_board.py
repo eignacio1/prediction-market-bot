@@ -3,7 +3,7 @@
 
 Reads the live NBA / NHL / NFL game books, builds a Situation per market (mid, spread, last 1h move from the price
 archive), asks decision_trees.router.route(), logs EVERY decision (NO_BET included) to
-logs/ride_board/decisions.jsonl, and hands RIDE / FADE / MOMENTUM_* decisions to ride_orders.act(): a flat DEMO order
+logs/ride_board/decisions_<UTC date>.jsonl, and hands RIDE / FADE / MOMENTUM_* decisions to ride_orders.act(): a flat DEMO order
 (book RIDE_BOARD, kelly 0) on a HELD_OUT / FORWARD_PASSED cell, a paper-only row on an IN_SAMPLE one.
 ride_cells.toml is read at run time, so new cells appear on their own. Orders need RIDE_BOARD_ORDERS=on; default OFF.
 
@@ -122,8 +122,8 @@ def decide_market(m: dict, series: str, now_ts: float, ev: Evidence, hist: list,
             "yes_bid": yb, "yes_ask": ya, "mid": mid, "half_spread": hs, "move_1h": s.move_1h, "book": depth}
 
 
-# W119.3 / Part A: decisions.jsonl grew 1.0 GB in a week. No code reads it (checked src/ scripts/ tests/ deploy/ .claude/
-# 12_EXPLORATORY/: only tests/test_run_ride_board.py), so the log keeps what a human or a join needs and drops the rest.
+# W119.3 / Part A: decisions.jsonl grew 1.0 GB in a week. Its readers only count rows and read timestamps (state_of_the_bot,
+# silent_arms), so the log keeps what a human or a join needs and drops the rest.
 # KEPT: decision_id (join key to ride_board/orders.jsonl), ts, ticker, family, tier, route, side, why, cell_status, yes_bid,
 # yes_ask, move_1h. DROPPED (derivable or not a decision): event_ticker, sport (from family), mid / half_spread (from bid / ask),
 # agreed, cell {tier,bucket,book,kind,net_lo} (from cell_status + the ride_cells table), book depth (volume / OI / liquidity;
@@ -172,7 +172,7 @@ def should_log(row: dict, state: dict, now_ts: float) -> bool:
 
 def append_decision(row: dict, log_dir: Path) -> None:
     log_dir.mkdir(parents=True, exist_ok=True)
-    with open(log_dir / "decisions.jsonl", "a") as fh:
+    with open(log_dir / ("decisions_%s.jsonl" % row["ts"][:10]), "a") as fh:   # W171.3: one file per UTC day (disk_retention gzips closed days)
         fh.write(json.dumps(compact_row(row), sort_keys=True, separators=(",", ":")) + "\n")
 
 

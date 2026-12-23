@@ -88,6 +88,6 @@ def test_runner_logs_pot_of_gold_and_gates_orders(tmp_path):
         d = tmp_path / st
         rr.run({"KXMLBTOTAL": [mk]}, now, ev(lcell(status=st)), lambda e, n: "T2-6h", d,
                archive_dir=tmp_path / "none", place=False)
-        row = json.loads((d / "decisions.jsonl").read_text().splitlines()[0])
+        row = json.loads(next(d.glob("decisions_*.jsonl")).read_text().splitlines()[0])
         assert (row["route"] == POT_OF_GOLD) is (st == "HELD_OUT")
         assert row["cell_status"] == expect_cell
