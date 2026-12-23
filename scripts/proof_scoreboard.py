@@ -91,16 +91,32 @@ COUNTERS = {
     "H-DEPTH-NBA-S1..S5": (("NBA",), None, "2026-11-10"),
     "H-DEPTH-NBA-S6": (("NBA",), None, "2026-12-04"),
     "H-DEPTH-PAM-5": (("NBA",), None, "2026-11-28"),
-    "H-DEPTH-PAM-7": (("NFL",), None, "2026-12-01"),
-    "H-DEPTH-PAM-8": (("NFL",), None, "2026-11-30"),
+    "H-DEPTH-PAM-7": (("NBA",), None, "2026-12-01"),
+    "H-DEPTH-PAM-8": (("NHL",), None, "2026-11-30"),
     "H-DEPTH-NFL-COV-1": (("NFL",), None, "2026-12-04"),
     "H-DEPTH-PAM-WR-1": (("NFL",), None, "2026-12-05"),
-    "H-DEPTH-ARCH-1": (("NFL",), None, "2026-12-01"),
+    "H-DEPTH-ARCH-1": (("NBA",), None, "2026-12-01"),
     "LEAF-KEY-FAV-FWD": (ALL, None, "2026-12-05"),
     "LEAF-MAP-V2-FWD": (ALL, None, "2026-12-04"),
     "EXP-041": (("NFL",), None, "2026-10-22"),
 }
 DESK = ("H-DESK-LATE-1", "H-DESK-MID-1", "H-DESK-LATE-MLB-1")
+# W171.1: ids the doctrine lists twice (an II.9 edge-map row, or an umbrella row, beside the hypothesis's own row) -> the row(s) that carry it.
+# The alias's dates and n are joined onto that row, never dropped.
+MERGE = {
+    "EXP-036 / 037 / 038": ("EXP-038 (+W111.1 addendum)",),
+    "EXP-039 / 040": ("EXP-040",),
+    "EXP-042 / 043": ("EXP-043",),
+    "EXP-044 / 044b / 044c": ("EXP-044b", "EXP-044c"),
+    "E05": ("EXP-045",),
+    "E07": ("EXP-044b",),
+    "E08": ("EXP-044c",),
+}
+
+
+def row_sports(text):
+    """The sports a row's id / claim / locus name; a row naming none is every in-season sport's."""
+    return tuple(sorted(set(re.findall(r"\b(NFL|NBA|NHL|MLB)", text)))) or tuple(sorted(ALL))
 
 
 def parse(text):
@@ -118,7 +134,8 @@ def parse(text):
         if set("".join(cells)) <= set("-: ") or "status" not in header:
             continue
         d = dict(zip(header, cells))
-        out.append({"id": cells[0].replace("*", ""), "status": d.get("status", "").replace("*", ""), "n": d.get("n", ""), "next": d.get("next look", "")})
+        out.append({"id": cells[0].replace("*", ""), "status": d.get("status", "").replace("*", ""), "n": d.get("n", ""), "next": d.get("next look", ""),
+                    "text": " | ".join(cells[:3]).replace("*", "")})
     return out
 
 
@@ -127,14 +144,42 @@ def is_live(status):
 
 
 def live_rows(rows):
-    """Live rows, one per hypothesis: a "<id> prereg" row or a repeated id is the same hypothesis."""
+    """Live rows, one per hypothesis: a "<id> prereg" row, a repeated id or a MERGE alias is the same hypothesis ("also" holds the aliases)."""
     seen, out = set(), []
     for r in rows:
         key = r["id"][:-len(" prereg")] if r["id"].endswith(" prereg") else r["id"]
         if is_live(r["status"]) and key not in seen:
             seen.add(key)
-            out.append(dict(r, id=key))
-    return out
+            out.append(dict(r, id=key, also=[]))
+    by_id = {r["id"]: r for r in out}
+    merged = set()
+    for alias, targets in MERGE.items():
+        if alias in by_id and all(t in by_id for t in targets):    # never drop an alias whose own row is not listed
+            for t in targets:
+                by_id[t]["also"].append(by_id[alias])
+            merged.add(alias)
+    return [r for r in out if r["id"] not in merged]
+
+
+def _join(values):
+    """Distinct non-empty values, in order, so a merged row keeps every date and n."""
+    out = []
+    for v in values:
+        if v and v != NA and v not in out:
+            out.append(v)
+    return " / ".join(out) or NA
+
+
+def row_facts(row, n_by_id):
+    """(population start, n so far, n needed, next look, modal outcome) of a live row and its aliases."""
+    cols = []
+    for r in [row] + row.get("also", []):
+        start, need, nxt, mod = FACTS.get(r["id"], (NA, NA, NA, NA))
+        n = n_by_id.get(r["id"]) or r["n"] or NA
+        if n.startswith("judged n"):   # II.9 sometimes writes the bar in its n column
+            need, n = (need if need != NA else n), NA
+        cols.append((start, n, need, r["next"] if r["next"] not in ("", NA) else nxt, mod))
+    return tuple(_join(c) for c in zip(*cols))
 
 
 def game_index(shadow):
@@ -176,15 +221,12 @@ def render(rows, n_by_id, today, note=""):
     live = live_rows(rows)
     body, dated, modal, counted = [], 0, 0, 0
     for r in live:
-        start, need, nxt, mod = FACTS.get(r["id"], (NA, NA, NA, NA))
-        n = n_by_id.get(r["id"]) or r["n"] or NA
-        if n.startswith("judged n"):   # II.9 sometimes writes the bar in its n column
-            need, n = n, NA
-        nxt = r["next"] or nxt
+        start, n, need, nxt, mod = row_facts(r, n_by_id)
+        rid = r["id"] + (" (also %s)" % ", ".join(a["id"] for a in r["also"]) if r["also"] else "")
         counted += n != NA
         dated += bool(re.search(r"\d{4}-\d{2}-\d{2}", nxt))
         modal += mod not in (NA, NOMODAL)
-        body.append("| " + " | ".join(str(c).replace("|", "/") for c in (r["id"], r["status"].split(" (")[0].split(";")[0].split(":")[0][:24], start, n, need, due(nxt, today), mod)) + " |")
+        body.append("| " + " | ".join(str(c).replace("|", "/") for c in (rid, r["status"].split(" (")[0].split(";")[0].split(":")[0][:24], start, n, need, due(nxt, today), mod)) + " |")
     other = {}
     for r in rows:
         if not is_live(r["status"]):
