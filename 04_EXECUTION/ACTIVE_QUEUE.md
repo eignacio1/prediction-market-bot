@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **Wave 172 is out (SW-12, 2026-12-23 UTC): five blocks below, 172.1-172.5. Wave 171 is landed (#869). No decision is waiting on Earl. Box memory NOT green.**
+> **Wave 172 is out (SW-12, 2026-12-23 UTC): seven blocks below, 172.1-172.7, and one fee addendum. Wave 171 is landed (#869). No decision is waiting on Earl. Box memory NOT green.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -142,7 +142,7 @@ END OF GAP BURNER
 
 ---
 
-## ▶ NOW — WAVE 172 · SW-12 · five blocks, 172.1-172.5 (operator 12-22 18:03 PT: "Once you've answered - give me the next wave, send 5")
+## ▶ NOW — WAVE 172 · SW-12 · seven blocks, 172.1-172.7 (operator 12-22 18:03 PT: "Once you've answered - give me the next wave, send 5")
 
 **What 172 is for.** Stop asking whether we predict better and find out who overpays. Kalshi's free history holds every trade with the side that
 crossed the spread, and one-minute quotes, back to April 2025. Checked from the operator's Mac 12-23 02:10Z: at least 4,000 MLB, 1,605 NBA and
@@ -153,8 +153,10 @@ crossed the spread, and one-minute quotes, back to April 2025. Checked from the 
 - **172.3** tests whether prices overshoot after sudden in-game moves. Only pre-game moves were ever tested.
 - **172.4** sorts all 64 live tests and answers what history can answer now, starting with late entry.
 - **172.5** finds which inputs can change a bet at all, and builds the missing wire on one NBA path.
+- **172.6 and 172.7** were added 12-22 18:36 PT (operator: "Send me 2 more blocks for this wave -- let's close out the residuals so the next wave can run
+  clean on execution"): the fee table and order log, then box memory and the stranded MLB engine PR.
 
-**Pillars:** PROOF (172.1, 172.3, 172.4) · EXECUTION (172.2) · DEPTH (172.5). SW-12 goals 1, 1, 2, 4 and 3.
+**Pillars:** PROOF (172.1, 172.3, 172.4) · EXECUTION (172.2) · DEPTH (172.5) · EXECUTION (172.6) · PLUMBING (172.7, the one allowed).
 
 **Dependencies:** none. Wave 171 is on main (#869). No block needs the box to finish or another block's result.
 
@@ -178,6 +180,8 @@ Eastern time. Check that rule against `start_ts` in `12_EXPLORATORY/market_calib
 | 172.2 | new `12_EXPLORATORY/posted_price/` |
 | 172.3 | new `12_EXPLORATORY/inplay_overshoot/` |
 | 172.4 | new `12_EXPLORATORY/evidence_budget/` |
+| 172.6 | `src/prediction_market_bot/quant/money.py`, `kalshi_fees.json` and `costs.py` beside it, the inlined fee sites, new `scripts/refresh_kalshi_fees.py`, `demo_fill_policy.py`, `kalshi_client.py`, `scripts/d6_trace_read.py`, new `12_EXPLORATORY/fees_exact/RESULT_W172_6.md` |
+| 172.7 | the shadow runners it slims, `src/prediction_market_bot/nba_engine/` live arms, `scripts/web_dashboard.py` (memory only), `deploy/cron.conf`, `scripts/nfl_inplay_install.py`, `silent_arms.py`, `src/prediction_market_bot/mlb_engine/`, `src/prediction_market_bot/board_draws/adapters.py` |
 | 172.5 | new `12_EXPLORATORY/route_ablation/`, new `scripts/path_trace.py`, new `tests/test_w172_5_path_trace.py` |
 
 Shared: `scripts/box_tasks.py` (172.5 only); `02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md` and `12_EXPLORATORY/research_desk/theses.toml` (each block
@@ -371,6 +375,95 @@ Output: `12_EXPLORATORY/route_ablation/RESULT_W172_5.md`, the script, the wire a
 
 Handoff (/session-end): inputs by answer, the count of routes each can move, the wire built, which layers are MISSING on the chosen path, TO RUN
 `path_trace_read`, what was not verified.
+END OF BLOCK
+```
+
+### ADDENDUM TO 172.1, 172.2, 172.3 AND 172.4 — THE FEE TABLE IS WRONG (12-23 02:45Z; paste into those four terminals)
+
+```
+ADDENDUM - FEES. src/prediction_market_bot/quant/kalshi_fees.json is out of date. Read from Kalshi's series endpoint 12-23. Use these in your block instead of
+money.fee(), and rescore anything already scored:
+- Taker, every NBA, NFL, NHL and MLB series: 0.07 x p x (1-p) a contract. MLB is back to full fee since 12-14; the table still says half.
+- Maker: 0.0175 x p x (1-p) on KXNBAGAME, KXNBASPREAD, KXNBATOTAL, KXNFLGAME, KXNFLSPREAD, KXNFLTOTAL, KXNHLGAME, KXMLBGAME. Zero on team totals,
+  props, NHL spread and total, MLB spread and total.
+Do not edit money.py or kalshi_fees.json: block 172.6 owns them. State the fees you used in your RESULT. Everything else in your block stands.
+```
+
+### W172.6 — ONE FEE, READ FROM KALSHI, AND AN ORDER LOG THAT NEVER LOSES A ROW
+
+```
+W172.6 - EXECUTION - MODEL: Sonnet - ~3 h
+PURPOSE: EXECUTION — SW-12 goal 4. Every execution number rests on two things: the fee we charge ourselves and the order log we read back. Both are wrong today.
+The fee table shows no maker fee on NBA game lines and half the MLB fee. Fix both at the root so the next wave can measure execution without asterisks.
+METHODS: M3 (cost accounting), M9 (append-only logs, loud failure). Work as the leading expert in trade cost and order reconciliation.
+Inputs:
+- Kalshi `/series/<S>` (fee_type, fee_multiplier) and `/series/fee_changes?show_historical=true` (dated changes), base URL in the wave header, no login. A pull of
+  about 80 calls at 1.2 s, 2 minutes. Read 12-23: `quadratic` = taker only; `quadratic_with_maker_fees` = taker plus maker;
+  `quadratic_with_combo_maker_fees` on KXMVECROSSCATEGORY and KXMVESPORTSMULTIGAMEEXTENDED; plain `quadratic` on KXMVENBASINGLEGAME.
+- `src/prediction_market_bot/quant/money.py`, `src/prediction_market_bot/quant/kalshi_fees.json`, `tests/test_w92_2_fees.py`. Repo read.
+- Gap log entries GG-2167, GG-755, GG-402, GG-675, GG-2024, GG-2065. Repo read.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M3 / M9; those six gaps in full; the frozen-test list in HYPOTHESIS_DOCTRINE.
+
+1. The table (~45 min). New `scripts/refresh_kalshi_fees.py` rebuilds `kalshi_fees.json` from the endpoint for every series our code names, with fetch time and
+   effective dates, so a past trade gets the fee of its day and a new one today's. Cover combo prefixes and shards (GG-2167). A series that is not in the
+   table must raise or print UNLISTED and be counted, never silently cost zero. No new cron: it is run by hand and by the wave close.
+2. Blast radius BEFORE switching (~35 min). List every caller of fee, fee_rate, fee_multiplier and `costs.py`, and every committed result that used a wrong fee:
+   which series, which side, cents a contract, and whether the conclusion could change. Name the frozen tests (H-POOLED-1, H-EXEC-4, router-v2 / LEAF-MAP-FWD, the
+   three H-DESK) and prove each one's scorer gives the same numbers on a fixture. If any would change, keep its old fee pinned by version and report it to the
+   window. Never alter a frozen test.
+3. One fee in the code (~35 min). Point the inlined copies in `src/` (GG-755 lists them; `paper_trader.py`, the `run_*` runners, `coherence.py`,
+   `pregame_shadow/fees.py`) at `money.py`, with a test per site that the number is unchanged where the multiplier is 1. A test fails if a new inline copy appears
+   in `src/`. Leave frozen scoring code alone and say so.
+4. The order log (~40 min, GG-675). `demo_fill_policy.py` drops an audit row when the write fails, never retries a failed cancel, and `kalshi_client.py` returns a
+   partial page as if it were complete. Make each one loud and counted: failed write to stderr plus a counter, a bounded cancel retry, ok=False on a partial read.
+   Test each failure. No change to what is ordered, its price or its size.
+5. The readers (~20 min). GG-2024: `scripts/d6_trace_read.py` uses the complete fill join, as `d6_read` does. GG-2065: the dashboard parser reads every row of the
+   fill join, the earned-leaf row included.
+
+The bar: `fee_multiplier` matches Kalshi's endpoint for every series in our code, and no lost write, failed cancel or partial read can pass silently.
+
+Output: the code and tests, `12_EXPLORATORY/fees_exact/RESULT_W172_6.md` with the blast-radius table, the six gaps resolved or updated with evidence.
+
+Handoff (/session-end): series whose fee changed and by how much, results that need restating, frozen tests proven unchanged, gaps closed, TO RUN
+`fill_join_read` and `d6_read` (the window runs them), what was not verified.
+END OF BLOCK
+```
+
+### W172.7 — CLEAR THE BOX AND LAND THE STRANDED MLB ENGINE
+
+```
+W172.7 - PLUMBING - MODEL: Sonnet - ~3 h
+PURPOSE: PLUMBING — the wave's one. RUNNING R1 / R2, and D4 for MLB. Approved installs wait on evening memory; two installers and a silence alarm would misfire
+the day we use them; and finished MLB engine work has sat in an open PR since 12-17. Close all three so the next wave starts on a clean box.
+METHODS: M9 (peak memory, streaming, lock behaviour). Work as the leading expert in small-server reliability.
+Inputs:
+- `04_EXECUTION/BOX_TASKS/results/20261222T045740Z_mem_sample_read.md` (hourly minimum and the top two processes). Repo read.
+- `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261223T0136Z_W171_3.md` (the combo writer is already cut; do not redo it). Repo read.
+- PR #800, branch `session/20261216T032137Z-w160-3-mlb-board-draws`: new `board_draws_v1.py` and `bullpen.py`, park factors, a 2,429-game backtest. Repo read.
+- Gap log entries GG-1773, GG-1774, GG-2030, GG-2059, GG-2080. Repo read. No pull from any site in this block.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M9; those five gaps in full; ADR-0074 (surface grows only on green).
+
+1. The evening overlap (~70 min). The gate is 280 MB free at every hour 00Z-07Z; 12-22 read 216 / 167 / 220 MB at 00Z / 01Z / 02Z. In the hours under the floor the
+   big ones are `run_pregame_shadow.py` (150-185 MB), the `nba_engine` live arms (about 145), `thin_market_depth_capture.py` (up to 230),
+   `run_nhl_shadow_staked.py` (139) and `scripts/web_dashboard.py` (136). For each: does it load everything before asking whether a game is due (GG-1773)? Ask
+   first and exit early. Then stream or project columns. Then, only if still needed, move cron minutes so two never peak together, keeping every pre-start read a
+   test depends on. Fixture peak before and after, rows byte-identical, projected minimum hour by hour.
+2. No silent lock loss (~15 min, GG-1774). Every `flock -w` line in `deploy/` writes one line when it gives up. Audit all lanes and list them.
+3. Two traps (~30 min). GG-2080: `scripts/nfl_inplay_install.py` must replace its cron block, not add a second one; apply the prepared patch in
+   `12_EXPLORATORY/nfl_inplay_switch/patches/flip_1_capture.patch` for the installer only and turn nothing on. GG-2059: the in-play silence probe must not read
+   healthy on capture rows alone. Then say in one paragraph what it takes to un-blind H-INPLAY-NFL-1, whose recorder has written nothing since 12-04.
+4. Land #800's work (~50 min). New branch from main, bring its code, tests and result over by hand (its gap and log files conflict; keep main's and add its
+   lines). Check that nothing on main replaced it since, that every new behaviour is default OFF, and that the MLB forecasts running today are byte-identical.
+   Carry over its finding in plain words: the engine prices 2026 totals about 7 points low and batter props about 3 points high.
+
+The bar: a projected minimum of 280 MB or more at every hour 00Z-07Z, or the exact hours that still fail and what is left in them.
+
+Output: code and tests, `04_EXECUTION/MEMORY_W172_7.md` (new), five gaps resolved or updated with evidence, #800's work in this block's PR.
+
+Handoff (/session-end): before and after by process, projected hourly minimum, lock lines changed, what #800 added, TO RUN `mem_sample_read` a day after
+deploy, what was not verified. No install and no switch turned on.
 END OF BLOCK
 ```
 

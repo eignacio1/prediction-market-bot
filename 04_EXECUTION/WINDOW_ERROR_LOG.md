@@ -724,3 +724,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** commit, prepush and push ran as one chained command, so the push went out although `rolling_backlog.py --check` had failed (the generated ROLLING_BACKLOG.md was stale). Main's guard was red until the next push.
 - **Fixed:** the file is regenerated; the push now runs only when prepush exits 0.
 - **Rule:** none new (WINDOW_RULES 6). Chain with `&&`, never `;`, between prepush and push.
+
+## W129 - 2026-12-23 02:45Z (SW-12) - Wave 172 sent four blocks to a fee table nobody had checked against Kalshi
+- **What:** 172.1-172.4 were told to use `quant/money.py`. Its table gives zero maker fee on NBA game / spread / total, NFL spread / total and NHL game, and half fees on MLB (raised back to full 12-14). The file's own note says the maker gap exists; the window read the function, not the note. 172.1 and 172.2 judge maker net, so the error went straight at their verdicts.
+- **Fixed:** an addendum with the endpoint's fees for the four blocks, the same hour; 172.6 rebuilds the table from the endpoint and makes an unlisted series loud.
+- **Rule:** none new (WINDOW_RULES 4: every number in a block traces to a fresh read). A cost input counts as a number.
