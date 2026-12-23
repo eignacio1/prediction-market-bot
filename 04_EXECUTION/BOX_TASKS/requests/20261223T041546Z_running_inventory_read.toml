@@ -1,0 +1,2 @@
+task = "running_inventory_read"
+note = "SW-12: R1/R2 readback after Wave 171"
