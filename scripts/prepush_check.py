@@ -75,6 +75,10 @@ def tests_for(changed: list[str], cap: int) -> list[str]:
             if stem not in ("__init__", "__main__") and len(stem) > 3:
                 readers.update(sh(f"grep -rlw --include='test_*.py' {stem} tests").stdout.split())
     tests.update(readers if len(readers) <= 40 else sorted(readers)[:40])
+    if len(readers) > 40:   # the cut is never silent: it hid the ledger test when H-EXEC-4 was parked (W143)
+        print(f"note: {len(readers) - 40} tests of modules that read a changed file were cut")
+    if any(f.endswith("HYPOTHESIS_DOCTRINE.md") for f in changed):   # every reader of the hypothesis list must agree with it
+        tests.update(t for t in ("tests/test_w171_1_forward_look_ledger.py", "tests/test_w170_2_proof_scoreboard.py") if (ROOT / t).exists())
     if len(tests) > cap:
         print(f"note: {len(tests) - cap} of {len(tests)} matching test files NOT run (--max-tests {cap}); first dropped: "
               f"{sorted(tests)[cap]}. CI runs them.")
