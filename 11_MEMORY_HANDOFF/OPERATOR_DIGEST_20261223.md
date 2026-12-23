@@ -7,3 +7,4 @@
 - W172.4 (auto): W172.4: 64 live tests sorted (28 reach, 1 history, 27 need our rows, 8 park); late-entry saving is spread narrowing
 - W172.2 (auto): W172.2 posted-price replay on real prints: undecided, 0 survivors; join about 0 a fill, about 2c better than taking
 - W172.3 (auto): W172.3 in-game overshoot: fade -1.46c, follow -2.56c net on 4,266 jumps; 0 of 96 cells pass
+- W173.4 (auto): W173.4 entry schedule: post-then-take beats take-at-6h in 5 of 8 cells, pooled +0.50c worst bound (exploratory)

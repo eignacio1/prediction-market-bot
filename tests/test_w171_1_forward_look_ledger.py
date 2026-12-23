@@ -144,3 +144,16 @@ def test_the_ride_board_log_is_found_under_both_names(tmp_path):
     names = {Path(p).name for p in fl.ledger_paths(tmp_path, fl.FWD)}
     assert {"decisions.jsonl", "decisions_2026-12-22.jsonl"} <= names
     assert any(n.startswith("decisions_2026-12-18.jsonl") for n in names), names
+
+
+def test_nhl_minutes_and_engine_props_rows_are_seen_where_they_are_written(tmp_path, monkeypatch):
+    """GG-2169: NHL logs to data/shadow/nhl, the minutes model to PREGAME_SHADOW_EXP040, and engine props label rows NBAENG."""
+    repo = _repo(tmp_path, [_row("NBA", 1)])
+    for d, name, rows in (("data/shadow/nhl", "NHL_MONEYLINE_T3.jsonl", [_row("NHL", 1)]),
+                          ("exp_output/PREGAME_SHADOW_EXP040", "NBAMIN_NBA_PLAYER_POINTS_T3.jsonl", [dict(_row("NBA", 1), sport="NBAMIN")]),
+                          ("exp_output/PREGAME_SHADOW_EXP047", "NBAENG_NBA_PLAYER_POINTS_T3.jsonl", [dict(_row("NBA", 1), sport="NBAENG")])):
+        (repo / d).mkdir(parents=True)
+        (repo / d / name).write_text("".join(json.dumps(r) + "\n" for r in rows))
+    out = _run(repo, monkeypatch)
+    for hid in ("H-DEPTH-NHL-1", "EXP-040", "EXP-047"):
+        assert out[hid]["n"] == 1 and out[hid]["state"] != "RED-SILENT", (hid, out[hid])

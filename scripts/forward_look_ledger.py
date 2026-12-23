@@ -41,7 +41,8 @@ SEASONS = {"NFL": (date(2026, 9, 10), date(2027, 1, 10), 272, 13), "NBA": (date(
            "NHL": (date(2026, 10, 6), date(2027, 4, 17), 1312, 105), "MLB": (date(2027, 3, 25), date(2027, 9, 30), 2430, 53)}
 
 # Ledgers: (directory, file pattern); the directory's settled/ child is read too.
-GAMES = (("exp_output/PREGAME_SHADOW", "*_T*.jsonl"),)
+GAMES = (("exp_output/PREGAME_SHADOW", "*_T*.jsonl"), ("data/shadow/nhl", "NHL_*.jsonl"))   # NHL writes to its own folder (GG-2169)
+SPORT_LABELS = {"NBAENG": "NBA", "NBAMIN": "NBA"}   # writers that label rows by engine, not sport
 NFL_JOB, NBA_JOB, NHL_JOB = "run_pregame_shadow.py", "run_nba_pregame_shadow.py", "run_nhl_shadow_staked.py"
 MLB_JOB = "run_mlb_pregame_shadow.py"
 GAME_JOBS = {"NFL": NFL_JOB, "NBA": NBA_JOB, "NHL": NHL_JOB, "MLB": MLB_JOB}
@@ -106,7 +107,7 @@ RECORDERS = {
     "MLB-2027": games(("MLB",)),
     "EXP-MLBENGINE-SPLIT-2027": games(("MLB",), since="2027-03-01", look="2027-04-13"),
     "EXP-038 (+W111.1 addendum)": games(("NFL", "NBA"), None, "2026-10-02"),
-    "EXP-040": rec(("NBA",), (("exp_output/PREGAME_SHADOW", "NBAMIN_*.jsonl"),), ("run_nba_pregame_shadow.py",), since="2026-10-12"),
+    "EXP-040": rec(("NBA",), (("exp_output/PREGAME_SHADOW_EXP040", "NBAMIN_*.jsonl"),), ("run_nba_pregame_shadow.py",), since="2026-10-12"),
     "EXP-043": games(ALL3, since="2026-10-28", look="2027-01-31"),
     "EXP-044b": rec(("NBA",), (("exp_output/NBA_ENGINE_LIVE_V2", "rows.jsonl"),), ("nba_engine.live_v2",), since="2026-10-28", need=1200,
                     look="2027-01-31"),
@@ -192,7 +193,7 @@ def scan_file(path):
         if newest is None or t > newest:
             newest = t
         night, played = t.astimezone(ET).date(), (start or t).astimezone(ET).date()
-        sport = r.get("sport") or ticker_sport(r.get("ticker") or r.get("event_ticker") or r.get("market_ticker"))
+        sport = SPORT_LABELS.get(r.get("sport"), r.get("sport")) or ticker_sport(r.get("ticker") or r.get("event_ticker") or r.get("market_ticker"))
         for g in row_games(r):
             seen.add((sport, r.get("market_type"), g, night, played))
     return seen, newest

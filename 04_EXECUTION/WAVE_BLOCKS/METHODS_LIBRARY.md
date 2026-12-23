@@ -98,7 +98,9 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - ignoring that fill and outcome are correlated.
 - **Learned here:** posting beats taking by about 2c but gets picked off from the back of the line, so always report best and worst queue
   place (W172.2). Waiting saves about 4c in NBA from 6 h to start and 0.3c in MLB: it is the spread narrowing, not the price (W172.4).
-  A series missing from the fee table is counted, never charged zero (W172.6).
+  A series missing from the fee table is counted, never charged zero (W172.6). Any post-then-take result needs a plain "wait and take" control:
+  in W173.4 waiting alone saved 0.21c and posting added 0.28c on top (worst queue place). Re-run the route before the late take: by the last
+  minute only 30 to 43% of 6 h picks are still the same bet.
 
 ## M4 Multiple testing and sequential evidence
 - **Discipline:** statistical inference. **Evidence standard:** error control stated before the data.
