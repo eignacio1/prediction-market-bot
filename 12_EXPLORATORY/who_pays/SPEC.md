@@ -49,3 +49,7 @@ A pool is what **all** makers earned together, not what a new maker would earn.
 ## Bar
 A pool counts only if maker net > 0 on fit AND on judge, with the judge interval clear of zero and the cell passing BH. If none does, the result says so first.
 The five largest pools that pass (by judge dollars per night, overlapping cuts of one family counted once) get a named payer.
+
+## Fee addendum (12-23, applied before any result was read)
+
+Fees come from the Wave 172 addendum, not `money.fee()` / `kalshi_fees.json`: taker 0.07 p(1-p) a contract on every series (MLB full since 12-14); maker 0.0175 p(1-p) on KXNBAGAME, KXNBATOTAL, KXNFLGAME, KXNFLTOTAL, KXNHLGAME, KXMLBGAME, zero on every other series here. Same $0.0001 round-up per order. `money.py` and the table are not edited (block 172.6 owns them).
