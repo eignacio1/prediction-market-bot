@@ -107,6 +107,7 @@ ENV_SWITCHES: dict[str, dict] = {
     "ARM_PLACEMENT_POLICY": dict(kind="order_path", phase="incident", gate="approval", text="frozen per-arm placement table, operator approved 2026-11-17", defined_in="src/prediction_market_bot/c5_execution/demo_fill_policy.py", evidence=None),
     "SHADOW_FLAT_STAKE": dict(kind="order_path", phase="incident", gate="approval", text="ADR-0072 flat demo stake", defined_in="src/prediction_market_bot/c5_execution/shadow_flat_stake.py", evidence=None),
     "PM_NFL_PER_LEAF_SCOPE": dict(kind="order_path", phase="incident", gate="look", text="W149.2: how far the NFL per-leaf withholding lifts; value earned_leaf counts as ON; before Look 2 (2026-12-08T10:00Z) behaves as withhold_all", defined_in="src/prediction_market_bot/decision_trees/arm_orders.py", evidence=None, sport="NFL", off_values=("", "withhold_all")),
+    "PM_MAP_ORDERS_OFF": dict(kind="order_path", phase="incident", gate="approval", text="SW-12 12-23: stops demo orders from the judged leaf map per sport (nhl,nba); shadow rows keep logging; operator ruling, it thins H-EXEC-4", defined_in="src/prediction_market_bot/decision_trees/arm_orders.py", evidence=None),
 }
 # Keys found in the code that are NOT default-OFF on/off switches: why each is not an inventory item.
 EXCLUDED: dict[str, str] = {
@@ -182,6 +183,7 @@ NO_PATH: dict[str, str] = {
     "asset:muse_nhl_goalie_starts_workload": "read by nhl_depth behind NHL_MUSE_DIR (shadow tag, split_applied False); a goalie leaf count in shadow rows is a TO RUN read, not a field this probe checks",
     "asset:muse_nba_referees": "profiles loaded by filter_supply; the S5 ref_crew leaf is logged only and unknown in production (GG-2070); no row field names it",
     "switch:PM_NFL_PER_LEAF_SCOPE": "scope switch; the order row names no scope, only the orders it lets through",
+    "switch:PM_MAP_ORDERS_OFF": "stops orders; its evidence is the skip reason in the order log, not a new row",
     "switch:PM_POT_OF_GOLD_ARM": "arm in the evidence pipeline; its state is written only inside the evidence_weekly cron (not installed)",
 }
 

@@ -1919,3 +1919,5 @@
 | 2026-12-23T17:03:53Z | TBD | W174.3 STANDARD: exclusive-outcome boards — does a seller of every line collect the overround (RESULT_W174_3.md). FOR PROOF (SW-12 goal 1) |
 | 2026-12-23T17:04:11Z | W174.5 | STANDARD — W174.5 rank the 91 unbuilt cells by dollars + connect NHL player layer (default OFF) — FOR B1/B4 (BREADTH) — BREADTH_W174_5.md |
 | 2026-12-23T17:04:42Z | W174.4 | W174.4 NHL live overs resting-seller replay. PURPOSE: PROOF SW-12 goals 1,4 |
+| 2026-12-23T17:37:42Z | W174.6 | MERGED: NO — PR #887, branch `session/20261223T170255Z-w174-6-hygiene` awaiting merge (HEAD 2bd5c86) — W174.6 hygiene: 127 pages inventoried, 37 wrong or superseded now fixed or marked; G6 not met; ADR-0080 proposed |
+| 2026-12-23T17:48:22Z | W174.1 | MERGED: NO — PR #888, branch `session/20261223T170220Z-w174-1-pooled-gate` awaiting merge — Pooled 3-sport game lines: no leaf passes at touch, resting or mid; evidence gate written, unwired |
