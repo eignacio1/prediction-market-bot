@@ -1,0 +1,2 @@
+task = "mlb_board_healthcheck"
+note = "which fault blocks the install"
