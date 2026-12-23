@@ -34,7 +34,7 @@ Nothing. No box key, no install, no switch.
 
 ## OPEN FOR THE WINDOW
 - Refit trees (173.x) should pass this bar and report armed counts against a fair-market run of their own builder. `bet_rules.py` is reusable.
-- The serving map is indistinguishable from luck on its fit numbers. Whether it keeps placing demo orders is a route decision; this block changed nothing.
+- The serving map is indistinguishable from luck on its fit numbers. It still places demo orders; this block changed nothing. **Operator 12-23: "Not an issue - bring it forward for proper analysis in the SW."** For the SW to analyse.
 - 365 leaves over 535 games cannot find 2c: fewer leaves or a history prior.
 
 ## NOT VERIFIED
