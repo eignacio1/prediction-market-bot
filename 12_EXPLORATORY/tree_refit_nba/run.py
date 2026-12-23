@@ -4,7 +4,7 @@
   run.py fit     fit games only: tree and flip rules -> leaf_map_w173_1.json, plus the detectable effect
   run.py judge   judge games only, with the committed map -> result_w173_1.json (one look)
 EXPLORATORY."""
-import csv, dataclasses, gzip, json, sys
+import csv, dataclasses, json, sys
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
@@ -203,9 +203,7 @@ def build_rows():
                              bid=round(b, 4), ask=round(a, 4), move=None if move is None else round(move, 4), y=y,
                              **F.row(fam, g, ts, team)))
     df = pd.DataFrame(rows)
-    text = df.to_csv(index=False)
-    with gzip.GzipFile(lib.safe_out(ROWS), "wb", mtime=0) as f:
-        f.write(text.encode())
+    df.to_csv(lib.safe_out(ROWS), index=False, compression={"method": "gzip", "mtime": 0})
     print(json.dumps(dict(sorted(funnel.items())), indent=1))
     print("rows", len(df), "games", df.game.nunique(), df.groupby(["family", df.date < lib.FIT_END]).game.nunique().to_dict())
 
