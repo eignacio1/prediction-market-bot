@@ -12,8 +12,9 @@ Does a one-contract posted bid, filled against real prints, earn more than zero 
 - Fit: games starting before 2026-11-06T00Z (2026-27 season to date; MLB 2026). Judge: 2026-11-06 to 2026-12-22. MLB has no judge games,
   so no MLB cell can survive.
 - Sample, seed 1722: by game, one random market per game per cell, so markets in a cell are independent. Target 80 judge and 45 fit
-  markets per sport x family (MLB 60 fit). Judge candidates: markets in `market_calibration/rows.parquet` (had a two-sided pre-game
-  quote). Fit candidates: settled markets with volume > 0 (selects on trading, not outcome). Cells are pulled round-robin so the
+  markets per sport x family (MLB 60 fit). Candidates, fit and judge alike: settled markets from the API with volume > 0 (selects on
+  trading, not outcome; `scalar` settlements kept). A market with no two-sided quote at any post time is replaced by another game.
+  (Amended before any pull: the first commit named `rows.parquet` for judge, which had dropped `scalar` results, e.g. scratched players.) Cells are pulled round-robin so the
   2,900-call cap truncates them evenly.
 - Start time: Kalshi milestone `start_date` (the W170.1 rule), not expiration minus 3 h.
 
@@ -30,8 +31,9 @@ Prints where the taker sold into our side (`taker_side` = the other outcome), st
 Both are always reported. Opposite signs = undecided. They are never averaged.
 
 ## Measures
-- Net per fill: settlement value of our side - price - `money.fee(series, price, 1, "maker")`. `scalar` settlements use
-  `settlement_value_dollars`.
+- Net per fill: settlement value of our side - price - maker fee. `scalar` settlements use `settlement_value_dollars`.
+- Fees (operator addendum 12-22, before any score; `money.fee()`'s table is stale): taker 0.07 p(1-p); maker 0.0175 p(1-p) on KXNBAGAME,
+  KXNBASPREAD, KXNBATOTAL, KXNFLGAME, KXNFLSPREAD, KXNFLTOTAL, KXNHLGAME, KXMLBGAME, zero on every other series. Unrounded.
 - Move: mid of our side at +1 / +5 / +30 min after the fill minus our price; also from T for filled and unfilled posts.
 - Picked-off cost: net (held to settlement, at our posted price) of filled posts minus that of unfilled posts.
 - Taking: same side, same T, at the touch, taker fee. Per post: posting EV (0 when unfilled) minus taking EV. Paired.
