@@ -15,8 +15,9 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parent
-sys.path[:0] = [str(EXP.parent / "src"), str(EXP / "bet_selectivity")]
+sys.path[:0] = [str(EXP.parent / "src"), str(EXP / "bet_selectivity"), str(EXP)]
 import bet_rules as br  # noqa: E402
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.quant import money  # noqa: E402
 from prediction_market_bot.quant.inference import benjamini_hochberg  # noqa: E402
 from prediction_market_bot.quant.variance import clustered_mean  # noqa: E402
@@ -198,7 +199,7 @@ def main():
         hashes[s] = hashlib.sha256(SOURCES[s].read_bytes()).hexdigest()[:16]
     d = split(score(add_moves(pd.concat(frames, ignore_index=True))))
     keep = ["sport", "game", "date", "part", "ticker", "time", "bid", "ask", "mid", "y", "move", "leaf"]
-    d[keep].to_csv(HERE / "pooled.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+    d[keep].to_csv(safe_out(HERE / "pooled.csv.gz"), index=False, compression={"method": "gzip", "mtime": 0})
     leaves = [f"{n}|{t}" for t in TIMES for _, n in BINS]
     fit, judge = d[d.part == "fit"], d[d.part == "judge"]
     out = {"seed": SEED, "input_sha256_16": hashes, "funnel": funnels,
@@ -247,7 +248,7 @@ def main():
                 s = stat(fit[fit.leaf == lf], f"touch_{a}", a, floor)
                 if usable(s):
                     out[tag][f"{lf}|{a}"] = (Z(1 - 0.10 / 12) + Z(0.80)) * s["se"]
-    (HERE / "results.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    safe_out(HERE / "results.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     print(json.dumps({"funnel": funnels, "games": out["games"]}))
     report(out, leaves)
 
