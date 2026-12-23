@@ -62,3 +62,10 @@ stage 2 the next green evening (T5 rows from Sat 12-19 22:00Z / Sun 12-20); stag
 ## Not verified (carried from the dry run; see DRYRUN_W159_5.md)
 The timer unit; API-Sports' lag and live body; the box's RSS and memory in the 17-21Z window with ARITH polling from kickoff (the Mac replay is 64 MB peak); that `API_SPORTS_KEY` is still in the box `.env` and valid;
 the box's disk room for ~54 MB per Sunday at the upper bound; the patch chain applied to a main that has moved since 12-16 (the test fails loudly if it no longer applies: regenerate it, do not hand-edit).
+
+## W176.1 (2026-12-23): the Kalshi source, an alternative to the API-Sports chain
+`patches/flip_k_kalshi.patch`: `+ PM_NFL_INPLAY_SOURCE=kalshi` on the cron line and its registry mirror, the four NFL T5 cells to SHADOW
+(EXP-NFLINPLAY-004), pin +4. No timer declaration, no API-Sports calls. Apply **instead of** stages 1-3 (same steps 1-6 above; also run
+`tests/test_w176_1_nfl_kalshi_pass.py tests/test_w176_1_kalshi_live.py`, and `python3 scripts/claude_md_now.py --write`). Register the EXP-NFLINPLAY-004
+draft first. Rows: ARITH and FLOW Q1-Q4, T5 in Q4, in the same files, `source = kalshi`. `nfl_inplay_rows_read` splits rows as `apisports` vs other, so
+read Kalshi rows from the "other" column. **Install before 17:00Z on a game day**: the pre-game line is read only before kickoff. Rollback is unchanged.
