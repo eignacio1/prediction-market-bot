@@ -179,12 +179,36 @@ class Pool:
                 "games_without_position": len(self.games) - len(pos), "per_family": per, "rows": dict(sorted(self.stats.items()))}
 
 
-def stream(shadow_dir, pool: Pool) -> Pool:
+def _nhl_key(r) -> bytes:
+    return hashlib.blake2b(("%s\x1f%s" % (r.get("market_ticker"), r.get("run_id"))).encode(), digest_size=8).digest()
+
+
+def _files(d, pattern):
+    return sorted({str(p) for p in io_jsonl.ledger_files(Path(d), pattern)} | set(io_jsonl.jsonl_files(Path(d), pattern)))
+
+
+def stream_nhl(nhl_dir, pool: Pool) -> Pool:
+    """Amendment 1 (GG-2169): NHL quotes live in ``data/shadow/nhl`` and results beside them in ``settled/`` as ``outcome``, joined here on
+    (market_ticker, run_id). A quote with no result goes in without ``y``, so the 48 h rule treats it like any other unsettled row."""
+    y = {}
+    for f in _files(Path(nhl_dir) / "settled", "NHL_PUCK_LINE*.jsonl"):
+        for r in io_jsonl.iter_ledger_rows(f):
+            t = parse_ts(r.get("start_time_utc")) if isinstance(r, dict) else None
+            if t is not None and t >= F and r.get("outcome") is not None:
+                y.setdefault(_nhl_key(r), r["outcome"])
+    for f in _files(nhl_dir, "NHL_PUCK_LINE*.jsonl"):
+        for r in io_jsonl.iter_ledger_rows(f):
+            t = parse_ts(r.get("start_time_utc")) if isinstance(r, dict) else None
+            pool.add({**r, "y": y.get(_nhl_key(r))} if t is not None and t >= F else r)
+    return pool
+
+
+def stream(shadow_dir, pool: Pool, nhl_dir=None) -> Pool:
     settled = Path(shadow_dir) / "settled"
     for f in sorted({str(p) for p in io_jsonl.ledger_files(settled, "*.jsonl")} | set(io_jsonl.jsonl_files(settled, "*.jsonl"))):
         for r in io_jsonl.iter_ledger_rows(f):
             pool.add(r)
-    return pool
+    return stream_nhl(nhl_dir, pool) if nhl_dir else pool
 
 
 # ---------------------------------------------------------------------------------------------------------------- looks
@@ -235,7 +259,7 @@ def statistic(game_means):
             "smallest_net_80pct_power": 2.485 * sd / math.sqrt(n) if sd == sd else None}
 
 
-def do_look(shadow_dir, looks_dir, k, now: datetime, n_looks=N_LOOKS, boundaries=BOUNDARIES):
+def do_look(shadow_dir, looks_dir, k, now: datetime, n_looks=N_LOOKS, boundaries=BOUNDARIES, *, nhl_dir=None):
     written = looks_written(looks_dir)
     if k is not None and k in written:                                   # once-guard BEFORE any ledger is opened
         raise AlreadyRead("look %d is already written (%s); a look is read once" % (k, look_path(looks_dir, k)))
@@ -245,7 +269,7 @@ def do_look(shadow_dir, looks_dir, k, now: datetime, n_looks=N_LOOKS, boundaries
             raise AlreadyRead("all %d looks are written" % len(n_looks))
     if k > 1 and (k - 1) not in written:
         raise Refusal("look %d needs look %d read first (looks are read in order)" % (k, k - 1))
-    pool = stream(shadow_dir, Pool(with_outcome=True, now=now))
+    pool = stream(shadow_dir, Pool(with_outcome=True, now=now), nhl_dir)
     pos = pool.positioned()
     opens = gate(k, pos, now, written, n_looks)
     n = n_looks[k - 1]
@@ -270,8 +294,8 @@ def do_look(shadow_dir, looks_dir, k, now: datetime, n_looks=N_LOOKS, boundaries
     return doc
 
 
-def do_counts(shadow_dir, now: datetime, looks_dir=LOOKS_DIR, n_looks=N_LOOKS):
-    pool = stream(shadow_dir, Pool(with_outcome=False, now=now))
+def do_counts(shadow_dir, now: datetime, looks_dir=LOOKS_DIR, n_looks=N_LOOKS, *, nhl_dir=None):
+    pool = stream(shadow_dir, Pool(with_outcome=False, now=now), nhl_dir)
     pos = pool.positioned()
     return {"mode": "counts_only", "hypothesis": "H-POOLED-1", "F_utc": F.strftime("%Y-%m-%dT%H:%M:%SZ"), "now_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "looks_written": looks_written(looks_dir), "schedule": schedule(pos, n_looks), **pool.counts(),
@@ -290,6 +314,7 @@ def _rss_mb():
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--shadow", default=os.environ.get("PM_SHADOW_DIR", str(REPO / "exp_output" / "PREGAME_SHADOW")))
+    ap.add_argument("--nhl", default=str(REPO / "data" / "shadow" / "nhl"), help="NHL quotes, with settled/ beside them (Amendment 1)")
     ap.add_argument("--looks-dir", default=str(REPO / LOOKS_DIR))
     ap.add_argument("--counts", action="store_true", help="counts only (safe any time)")
     ap.add_argument("--look", nargs="?", const=0, type=int, default=None, help="the look (window task, look day only); no number = the next unread look")
@@ -300,9 +325,9 @@ def main(argv=None) -> int:
     now = parse_ts(a.now) if a.now else datetime.now(timezone.utc)
     try:
         if a.counts:
-            out = do_counts(a.shadow, now, a.looks_dir)
+            out = do_counts(a.shadow, now, a.looks_dir, nhl_dir=a.nhl)
         else:
-            out = do_look(a.shadow, a.looks_dir, a.look or None, now)
+            out = do_look(a.shadow, a.looks_dir, a.look or None, now, nhl_dir=a.nhl)
     except Refusal as e:
         print(json.dumps({"refused": str(e)}))
         return 2

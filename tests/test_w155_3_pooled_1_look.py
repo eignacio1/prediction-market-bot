@@ -264,3 +264,41 @@ def test_only_pre_game_rows_and_unsettled_games_wait_48h():
             pool.add(r)
         assert [p[1] for p in pool.positioned()] == expect
         assert pool.stats["not_pre_game_or_ts_unparseable"] == 2
+
+
+# ----------------------------------------------------------------------------------------------------------- Amendment 1: hockey (GG-2169)
+def _nhl(tmp_path, rows, outcomes):
+    d = tmp_path / "nhl"
+    (d / "settled").mkdir(parents=True)
+    quotes = [{k: v for k, v in r.items() if k != "y"} for r in rows]
+    (d / "NHL_PUCK_LINE_T3.jsonl").write_text("".join(json.dumps(r) + "\n" for r in quotes))
+    settled = [{"run_id": r["run_id"], "market_ticker": r["market_ticker"], "market_type": r["market_type"], "outcome": o,
+                "start_time_utc": r["start_time_utc"]} for r, o in zip(rows, outcomes) if o is not None]
+    (d / "settled" / "NHL_PUCK_LINE_T3.jsonl").write_text("".join(json.dumps(r) + "\n" for r in settled))
+    return str(d)
+
+
+def test_hockey_rows_enter_with_their_joined_result(tmp_path):
+    start = "2026-12-15T00:00:00Z"
+    rows = [row("H1", start, sport="NHL", ticker="KXNHLSPREAD-H1-A"), row("H2", start, sport="NHL", ticker="KXNHLSPREAD-H2-A")]
+    nhl = _nhl(tmp_path, rows, [1, 0])
+    base = write(tmp_path, [row("B1", start, y=1.0)])
+    got = {g: net for _, g, _, _, net in pl.stream(base, pl.Pool(True, now=utc("2026-12-20T00:00:00Z")), nhl).positioned()}
+    assert len(got) == 3
+    want = {rr.game_id(r): rr.side_net({**r, "y": y}, "YES") for r, y in zip(rows, (1, 0))}
+    assert all(got[g] == pytest.approx(v) for g, v in want.items())
+    assert pl.do_counts(base, utc("2026-12-20T00:00:00Z"), nhl_dir=nhl)["per_family"]["NHL"]["games_with_position"] == 2
+
+
+def test_a_hockey_game_with_no_result_waits_like_any_other(tmp_path):
+    rows = [row("H1", "2026-12-15T00:00:00Z", sport="NHL", ticker="KXNHLSPREAD-H1-A"),
+            row("H1", "2026-12-15T00:00:00Z", sport="NHL", ticker="KXNHLSPREAD-H1-B")]
+    nhl, base = _nhl(tmp_path, rows, [1, None]), write(tmp_path, [])
+    assert len(pl.stream(base, pl.Pool(True, now=utc("2026-12-16T00:00:00Z")), nhl).positioned()) == 0
+    assert len(pl.stream(base, pl.Pool(True, now=utc("2026-12-18T00:00:00Z")), nhl).positioned()) == 1
+
+
+def test_hockey_before_f_is_never_joined_or_scored(tmp_path):
+    rows = [row("H0", "2026-12-13T23:59:00Z", sport="NHL", ticker="KXNHLSPREAD-H0-A")]
+    pool = pl.stream(write(tmp_path, []), pl.Pool(True, now=utc("2026-12-20T00:00:00Z")), _nhl(tmp_path, rows, [1]))
+    assert pool.positioned() == [] and pool.stats["before_F_dropped_unread"] == 1
