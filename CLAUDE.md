@@ -35,15 +35,15 @@ Generated 2026-12-23 by `scripts/claude_md_now.py --write` from the code at that
 - **In season:** NFL, NBA, NHL. Game families log as SHADOW arms and place ADR-0072 demo arm orders (flat stakes, `kelly_fraction` 0).
   NBA props place demo orders. **MLB is idle** until 2027 (t4-mlb paused since 12-09). Box memory is NOT green (low of 185 MB in the
   00Z hour on 12-23, then 335 or more; the gate is 280 every hour); disk 77%.
-- **Last wave closed:** 173 (landed as #886, 12-23). No durable edge is demonstrated (`12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md`). Of its three
+- **Last wave closed:** 174 (12-23). No durable edge is demonstrated (`12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md`). Of its three
   theses: T1 (sell long combos) parked, T3 (thin-market fair value) hypothesis closed, T2 (late entry) in forward test, first look **01-05**. PAM + rest
   pooled: hypothesis closed, parked for R&D. The serving routes are still moved by market state, not by the engines (171.5, W169.4). `distance_to_optimum.py`
   R2: **150 built components off or not writing** (35 are Muse files with no reader; switch order `04_EXECUTION/SWITCH_ORDER_W171_3.md`).
   Frozen: H-POOLED-1, router-v2 / LEAF-MAP-FWD, the three H-DESK confirms. Rules: `04_EXECUTION/WINDOW_RULES.md` (ten).
   **Wave 173:** the serving `leaf_map.json` cannot be told from luck (a fair market arms 124 leaves, the map arms 113; W173.7) and lost 1.8c a bet on the 2025
   NFL season (W173.6); NBA and MLB refits arm nothing; the MLB engine adds nothing to the price; about 462 bets a night act like 81. NBA and NHL map demo orders are
-  stopped (`PM_MAP_ORDERS_OFF=nhl,nba`, operator 12-23 10:00 PT) and H-EXEC-4 is parked; shadow rows keep logging. H-POOLED-1 counts NHL since Amendment 1; Look 1 (12-23): -4.35c [-8.66, -0.14] on 118 games, not passed, continues. **Wave 174 is out** (12-23): one tree
-  on four sports plus an evidence gate, scorer props, exclusive boards, a resting seller in live NHL, the build order by dollars, hygiene. SW-12's
+  stopped (`PM_MAP_ORDERS_OFF=nhl,nba`, operator 12-23 10:00 PT) and H-EXEC-4 is parked; shadow rows keep logging. H-POOLED-1 counts NHL since Amendment 1; Look 1 (12-23): -4.35c [-8.66, -0.14] on 118 games, not passed, continues. **Wave 174 closed** (12-23, #891, #895): no wide leaf on game lines
+  pays; scorers lose 1.75c at the ask with a lead below 20c for resting bids. **Wave 175 is out** (12-23): NFL and NHL player props, server memory, a resting bid, PAM and Muse on props. SW-12's
   goals and phases to Wave 190 are in the queue. Engine work aimed only at beating the mid is paused for Waves 171-180 (DOCTRINE §7).
 - **Muse:** credit-limited; Earl's Monday message sets each week (Dec 23-28: 31 of 32 runs, `04_EXECUTION/MUSE_PLAN.json`; NBA lineup v2
   re-emits Wed 12-23). The live feed reaches the bot through `muse_live_refresh.yml`; the window checks it with `scripts/muse_check.py`.
