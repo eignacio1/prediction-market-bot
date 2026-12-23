@@ -68,7 +68,8 @@ or a stated reason. A close reports the rows that moved, with the number.
 
 **Every wave:** at least 3 of 5 blocks serve goals 1, 2 or 4. Contents come from the last wave's results, never drafted ahead. **Every close:** which goal moved
 and by what number; two closes with none = the plan changes, unprompted. **Rot check at 180 and 185:** mistakes per wave from the error log against the
-first five waves. **Early handoff:** a logged mistake repeats, or the operator makes the same strategic catch twice.
+first five waves. **When a mistake repeats** (operator 12-22 22:11 PT: "You need to learn
+from your mistakes"): the window stays, finds the shared cause of the repeats, and changes how it drafts. Handing off is not a fix.
 
 ## 🔥 GAP BURNER — standing block, always here (paste into its own terminal any time, alongside any wave)
 
@@ -179,6 +180,9 @@ Demo orders: 15,078 placed, 515 filled, about 60 since 12-03, so no block uses d
 **Whole-project view, rows moved:** DEPTH and PROOF (173.1-173.3), MLB (173.3), EXECUTION (173.4), risk and sizing (173.5, untouched until now). **Left on purpose:** BREADTH
 (which unbuilt cells to build comes out of these trees; due by Wave 175), RUNNING (172.7's memory cuts deploy first, then a fresh evening read), Muse readers (its new
 files start 12-23).
+
+**Already ours:** used: leaf_map and its replay, the NBA depth pool and NHL event stores, W160.3 engine draws, the posted-price scorer, joint-structure results. Not used, on purpose: Muse feeds (first files 12-23),
+the box (memory), PAM as a headline (closed pooled). Missed: the quant toolbox and the non-quant expert sections (W134, W135).
 
 **Pillars:** PROOF (173.1, 173.2, 173.3) · EXECUTION (173.4, 173.5). SW-12 goals 1 and 3, 1, 5, 4, 4.
 
