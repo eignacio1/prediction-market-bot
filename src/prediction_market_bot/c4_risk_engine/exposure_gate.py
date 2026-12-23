@@ -260,10 +260,8 @@ def mark_feed_failed(name: str, why: str, logs_dir: Optional[Path] = None) -> No
         _persist(_recompute(books, gate_mode(), logs_dir), gate_mode(), logs_dir)
 
 
-def shadow_state(log_path: Path, notional: float = SHADOW_NOTIONAL_USD, order_event: str = "shadow_order") -> dict:
-    """Portfolio-shaped state for the ledger-less SHADOW book: every placed shadow order whose
-    market has not settled counts as open stake. Realized P&L is not tracked here (GG-1175)."""
-    pos = []
+def _order_positions(log_path: Path, order_event: str):
+    """One open-position dict per placed order, read from the log one line at a time."""
     try:
         with log_path.open() as fh:  # streamed: the logs are 100+ MB (W133.1)
             for line in fh:
@@ -272,11 +270,20 @@ def shadow_state(log_path: Path, notional: float = SHADOW_NOTIONAL_USD, order_ev
                 except ValueError:
                     continue
                 if e.get("event") == order_event and e.get("ok") and e.get("order_id"):
-                    pos.append({"kalshi_ticker": e.get("ticker"), "size_usd": float(e.get("stake_usd") or 0.0),
-                                "status": "OPEN"})
+                    yield {"kalshi_ticker": e.get("ticker"), "size_usd": float(e.get("stake_usd") or 0.0), "status": "OPEN"}
     except FileNotFoundError:
-        pass
-    return {"initial_bankroll_usd": notional, "total_realized_pnl": 0.0, "open_positions": pos}
+        return
+
+
+def shadow_state(log_path: Path, notional: float = SHADOW_NOTIONAL_USD, order_event: str = "shadow_order",
+                 lazy: bool = False) -> dict:
+    """Portfolio-shaped state for the ledger-less SHADOW book: every placed shadow order whose
+    market has not settled counts as open stake. Realized P&L is not tracked here (GG-1175).
+
+    ``lazy`` (W175.3): ``open_positions`` is a one-pass generator, so the history of every order ever placed is never
+    held at once. Only for a caller that hands the state straight to ``record_book``; the sums are the same."""
+    pos = _order_positions(log_path, order_event)
+    return {"initial_bankroll_usd": notional, "total_realized_pnl": 0.0, "open_positions": pos if lazy else list(pos)}
 
 
 def load_settled(logs_dir: Optional[Path] = None) -> tuple[set[str], float]:

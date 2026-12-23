@@ -29,6 +29,9 @@ from typing import Any, Callable, Optional
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
+if __name__ == "__main__" and not {"--print-json"} & set(sys.argv):   # W175.3: one big job at a time; the cached print is tiny
+    from prediction_market_bot.big_lock import acquire as _big_lock
+    _big_lock("demo_fill_report", wait_s=900)
 from prediction_market_bot.atomic_io import atomic_write_text  # noqa: E402  GG-754
 from prediction_market_bot.c5_execution.demo_fill_policy import is_venue_transient  # noqa: E402  GG-841
 from prediction_market_bot.timeparse import parse_ts  # noqa: E402  GG-1934 (box is Python 3.9)
@@ -225,6 +228,53 @@ def _cache_pairs(pairs: list) -> dict:
     return d
 
 
+class _Entry(tuple):
+    """W175.3: one cache entry as (shape, value, ...) - ``shape`` maps key -> index and is shared by every entry with the same keys, so
+    an entry costs a tuple instead of a 10-key dict. Read through ``get`` / ``[]`` / ``in`` like the dict it replaces; never mutated."""
+    __slots__ = ()
+
+    def get(self, k, default=None):
+        i = tuple.__getitem__(self, 0).get(k)
+        return default if i is None else tuple.__getitem__(self, i)
+
+    def __getitem__(self, k):
+        return tuple.__getitem__(self, tuple.__getitem__(self, 0)[k])
+
+    def __contains__(self, k):
+        return k in tuple.__getitem__(self, 0)
+
+    def as_dict(self) -> dict:
+        return {k: tuple.__getitem__(self, i) for k, i in tuple.__getitem__(self, 0).items()}
+
+
+def _load_cache(path: Path) -> dict:
+    """The forward cache with its entries packed (``_Entry``). An unreadable or absent file is an empty cache, as before."""
+    shapes: dict = {}
+
+    def pairs_hook(pairs: list):
+        if pairs and pairs[0][1].__class__ is _Entry:
+            return dict(pairs)  # the top-level order_id -> entry object
+        d = _cache_pairs(pairs)
+        shape = shapes.setdefault(tuple(d), {k: i for i, k in enumerate(d, 1)})
+        return _Entry((shape, *d.values()))
+
+    try:  # W157.4: read before the event log (its text is freed before the rows exist) and without a second whole-file string
+        with open(path) as fh:
+            cache = json.load(fh, object_pairs_hook=pairs_hook)  # ledger-read-ok: NOT tiny - the 31 MB forward cache (state_sizes_read 12-08), one pre-existing whole-file read moved off read_text() (was allowlisted); streamed from a handle, packed entries (W175.3)
+    except (OSError, ValueError):
+        return {}
+    return cache if isinstance(cache, dict) else {}
+
+
+def _cache_chunks(cache: dict):
+    """The text ``json.dumps(cache)`` would return with every entry a plain dict, one entry at a time."""
+    sep = "{"
+    for k, v in cache.items():
+        yield sep + json.dumps(k) + ": " + json.dumps(v.as_dict() if v.__class__ is _Entry else v)
+        sep = ", "
+    yield "{}" if sep == "{" else "}"
+
+
 def _write_json_atomic(path: Path, obj: Any) -> None:
     """``atomic_write_text(path, json.dumps(obj))`` without building the whole text (the forward cache is ~30 MB of JSON and the string
     was a third copy at the run's peak). ``iterencode`` yields the same text ``dumps`` returns; same tmp + fsync + replace discipline."""
@@ -233,7 +283,7 @@ def _write_json_atomic(path: Path, obj: Any) -> None:
     tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     try:
         with open(tmp, "w") as fh:
-            for chunk in json.JSONEncoder().iterencode(obj):
+            for chunk in _cache_chunks(obj):
                 fh.write(chunk)
             fh.flush()
             os.fsync(fh.fileno())
@@ -247,7 +297,18 @@ def _write_json_atomic(path: Path, obj: Any) -> None:
     _fsync_dir(path.parent)
 
 
-def load_events(path: Path, keep: Optional[Callable[[dict], dict]] = None) -> list[dict]:
+def policy_keep(sides: dict, floor: datetime) -> Callable[[dict], Optional["_PolicyRow"]]:
+    """W175.3: ``intended_sides`` filled while the log streams, and only the rows at or after ``floor`` kept - build_report drops the
+    older ones anyway (``epoch_floor``), so holding them bought nothing."""
+    compact = make_compact_policy_event()
+
+    def keep(r: dict) -> Optional[_PolicyRow]:
+        sides.update(intended_sides((r,)))
+        return compact(r) if _ts(r) >= floor else None
+    return keep
+
+
+def load_events(path: Path, keep: Optional[Callable[[dict], Optional[dict]]] = None) -> list[dict]:
     out: list[dict] = []
     try:
         fh = io_jsonl.open_jsonl(path)
@@ -260,7 +321,9 @@ def load_events(path: Path, keep: Optional[Callable[[dict], dict]] = None) -> li
             except ValueError:
                 continue
             if isinstance(r, dict) and _ts(r) is not None:
-                out.append(keep(r) if keep else r)
+                row = keep(r) if keep else r
+                if row is not None:
+                    out.append(row)
     return out
 
 
@@ -886,16 +949,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     now = datetime.now(timezone.utc)
     outp = Path(a.out)
     cache_p = outp.with_name("demo_fill_forward_cache.json")
-    cache: dict = {}
-    try:  # W157.4: read before the event log (its text is freed before the rows exist) and without a second whole-file string
-        with open(cache_p) as cfh:
-            cache = json.load(cfh, object_pairs_hook=_cache_pairs)  # ledger-read-ok: NOT tiny - the 31 MB forward cache (state_sizes_read 12-08), one pre-existing whole-file read moved off read_text() (was allowlisted); streamed from a handle, no second string, interned rows (W157.4)
-    except (OSError, ValueError):
-        pass
-    events = load_events(Path(a.log) if a.log else REPO / pol.DEFAULT_LOG, make_compact_policy_event())
-    sides = intended_sides(events)
+    cache = _load_cache(cache_p)
+    sides: dict[str, str] = {}
+    events = load_events(Path(a.log) if a.log else REPO / pol.DEFAULT_LOG, policy_keep(sides, GG1771_EPOCH))
     if a.rescore_cache:
-        new, st = rescore_cache(cache, sides)
+        new, st = rescore_cache({k: v.as_dict() if v.__class__ is _Entry else v for k, v in cache.items()}, sides)
         atomic_write_text(cache_p.with_name("demo_fill_forward_cache_rescored.json"), json.dumps(new))
         print(json.dumps(st))
         return 0
