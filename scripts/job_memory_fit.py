@@ -91,7 +91,9 @@ def parse(paths) -> dict:
     """{(month-day, hour): (lowest MB seen, {process: largest RSS MB at that low})} across every sampler result."""
     out: dict = {}
     for p in sorted(paths):
-        for line in Path(p).read_text().splitlines():
+        with open(p, encoding="utf-8") as f:
+            lines = [ln.rstrip("\n") for ln in f if LINE.match(ln.rstrip("\n"))]
+        for line in lines:
             m = LINE.match(line)
             if not m:
                 continue
