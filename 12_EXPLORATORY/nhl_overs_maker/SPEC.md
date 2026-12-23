@@ -12,11 +12,11 @@ EXPLORATORY look-back. No capital, Kelly 0, no order. Nothing here is execution 
 
 ## Population
 - KXNHLTOTAL games dated 2025-10 to 2026-06 (2025-26) and 2026-10, matched to `exp_output/NHL_EVENTS`. September 2026 preseason and November-December 2026 are out.
-- Excluded: every NHL game in W172.1's `games.parquet` (85 games, any NHL series).
+- Excluded: every NHL game in W172.1's `games.parquet` (85 per series; 241 games across its four NHL series, 58 of them inside this window; all are excluded). Count corrected 12-23 during the pull, before any score.
 - Sample (seed 1744): 300 games, spread evenly over the months (a short month gives all it has); within a month, shuffled, alternately fit and judge. Pulled in an order that keeps months and halves level, so a stop at the call cap leaves a balanced sample. Cap 3,600 calls at 1 a second.
 
 ## Clock
-- Live from scheduled start + 8 min to market close. Period starts for strike choice: scheduled + 8, + 47, + 85 min (assumed, not observed).
+- Live from scheduled start + 8 min to market close. Period starts for strike choice: scheduled + 8, + 62, + 116 min (assumed, not observed). Amended 12-23 before any score: the first text said +47 and +85, which leaves out the intermissions; the 40 games pulled under it were discarded and pulled again.
 - Strikes: at each period start, the two over strikes whose mid is nearest 5c and 12c (never by volume). They are quoted for that period.
 - Goal wall time (proxy): the K goals of the store (shootout excluded) are placed, in order, on the K one-minute steps with the largest summed upward mid moves across the pulled strikes, subject to wall gap >= game-clock gap, the intermissions, and a window of predicted time -10 / +35 min. Inside that minute the onset is the first YES-taker print at least 2c above the previous minute's ask; if none, the END of the minute. Error cannot be measured against a true clock. It is reported as: share of goals with a jump print, and the result with every onset moved 30 s and 60 s later.
 
