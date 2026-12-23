@@ -795,3 +795,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
   connector block, and none was checked against OPERATOR_DIRECTIVES.md in writing. I took the carry-forward's "the auditor was retired" as settled. The operator had to ask.
 - **Fixed:** auditor on; Pushback, Connector and Directives lines are required by the preflight check; the auditor also looks for tools the window has stopped using; D-35 to D-37 added.
 - **Rule:** WINDOW_RULES 9: nothing he built is retired without his explicit words.
+
+## W143 - 2026-12-23 18:42Z (SW-12) - turned main red by parking a test in one list and not the other
+- **What:** parking H-EXEC-4 took it off the live hypothesis list, but `forward_look_ledger.py` still named it, so main's test run failed at 18:28Z. Prepush had said CLEAN: it keeps 40 tests of modules that read a changed file and dropped
+  this one without saying so.
+- **Fixed:** the ledger row is gone; prepush always runs both readers of the hypothesis list, and says when it cuts tests.
+- **Rule:** none new (WINDOW_RULES 6).

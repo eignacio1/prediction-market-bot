@@ -15,6 +15,7 @@ Usage: python3 scripts/prepush_check.py [--base origin/main] [--max-tests 60]
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shlex
 import subprocess
@@ -75,10 +76,38 @@ def tests_for(changed: list[str], cap: int) -> list[str]:
             if stem not in ("__init__", "__main__") and len(stem) > 3:
                 readers.update(sh(f"grep -rlw --include='test_*.py' {stem} tests").stdout.split())
     tests.update(readers if len(readers) <= 40 else sorted(readers)[:40])
+    if len(readers) > 40:   # the cut is never silent: it hid the ledger test when H-EXEC-4 was parked (W143)
+        print(f"note: {len(readers) - 40} tests of modules that read a changed file were cut")
+    if any(f.endswith("HYPOTHESIS_DOCTRINE.md") for f in changed):   # every reader of the hypothesis list must agree with it
+        tests.update(t for t in ("tests/test_w171_1_forward_look_ledger.py", "tests/test_w170_2_proof_scoreboard.py") if (ROOT / t).exists())
     if len(tests) > cap:
         print(f"note: {len(tests) - cap} of {len(tests)} matching test files NOT run (--max-tests {cap}); first dropped: "
               f"{sorted(tests)[cap]}. CI runs them.")
     return sorted(tests)[:cap]
+
+
+def parse_findings(names: list[str], read) -> list[str]:
+    """A changed .toml / .json that does not parse, or a file with leftover merge markers. A hand merge broke theses.toml under a CLEAN (W143)."""
+    try:
+        import tomllib
+    except ImportError:             # Python 3.9 / 3.10: json and markers only
+        tomllib = None
+    out = []
+    for f in names:
+        ext = Path(f).suffix
+        if ext not in (".toml", ".json", ".md", ".py", ".env"):
+            continue
+        text = read(f)
+        if re.search(r"^(<{7}|>{7}) ", text, re.M):
+            out.append(f"{f}: leftover merge markers")
+        try:
+            if ext == ".json":
+                json.loads(text)
+            elif ext == ".toml" and tomllib:
+                tomllib.loads(text)
+        except ValueError as e:
+            out.append(f"{f} does not parse: {str(e)[:120]}")
+    return out
 
 
 def expert_findings(names: list[str], read, first_commit) -> list[str]:
@@ -126,6 +155,9 @@ def main() -> int:
     changed = changed_files(a.base)
     for f in expert_findings(changed, lambda p: (ROOT / p).read_text(errors="replace"), branch_first_commit(a.base)):
         print("FAIL  expert: " + f)
+        bad.append(f)
+    for f in parse_findings(changed, lambda p: (ROOT / p).read_text(errors="replace")):
+        print("FAIL  parse: " + f)
         bad.append(f)
     tests = sorted(set(t for t in INVARIANT_TESTS if (ROOT / t).exists()) | set(tests_for(changed, a.max_tests)))
     print(f"tests: {len(tests)} files ({len(changed)} changed files vs {a.base})")

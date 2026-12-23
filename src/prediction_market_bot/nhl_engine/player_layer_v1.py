@@ -15,7 +15,8 @@ The allocation never changes a team's goals: the sum of a side's skater ``goals`
 them is not read (Not verified, see the PREREG). Keys: ``(side, player_id, stat)`` with stat in goals / assists / points for skaters and saves / started
 for goalies; a goalie who did not start has saves = 0 and started = 0 (price conditional on started, ``price_players``).
 
-All player inputs are supplied by the caller, point-in-time (counts through earlier games, the lineup as known at ``as_of``); nothing is read here.
+``add_player_layer`` reads nothing: every player input is supplied by the caller, point-in-time (counts through earlier games, the lineup as known at
+``as_of``). ``box_player_layer`` (W174.5, bottom of this file, default OFF behind ``PM_NHL_PLAYER_DRAWS``) is the caller that reads them from the event store.
 League rates are REQUIRED (``LeagueRates``), never defaulted: they are measured on earlier seasons by the caller. Applies to regular-season games;
 does not apply to in-play, nor to skaters who do not dress (the draws assume everyone listed plays; a late scratch is a new emission).
 Independence caveats (flagged, not hidden): saves are independent of the goals drawn given the rates, so a high-goal draw does not carry more saves; a goalie
@@ -24,7 +25,13 @@ is never pulled mid-game; assists are not conditioned on who is on ice with the 
 from __future__ import annotations
 
 import dataclasses
+import hashlib
+import os
+import re
+import unicodedata
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Mapping, Optional, Sequence
 
 import numpy as np
@@ -252,3 +259,141 @@ def price_players(d: GameDraws, specs: Sequence[tuple]) -> dict:
         else:
             out[(side, pid, stat, k)] = float(np.mean(x >= k))
     return out
+
+
+# ------------------------------------------------------------------------------------------------ W174.5: the box inputs (default OFF)
+PLAYER_FLAG = "PM_NHL_PLAYER_DRAWS"
+LAST_GAMES = 10                  # the expected lineup is read from the team's last 10 finished games (the W161.4 / W164.4 recipe)
+MIN_GAMES, MAX_SKATERS, MIN_SKATERS = 3, 18, 12
+FINAL_AFTER = timedelta(hours=4)  # a game counts once start + 4 h is at or before as_of
+_BOX_COLS = ["game_id", "season", "team_id", "player_id", "group", "toi_s", "goals", "assists", "sog", "pp_goals", "shots_against", "saves", "starter"]
+
+
+def kalshi_codes(first: str, last: str) -> tuple:
+    """Kalshi's player code(s) inside a prop ticker: first initial + surname, letters only ('Ryan', 'Nugent-Hopkins' -> 'RNUGENTHOPKINS'). Kalshi writes
+    an accented letter both ways (observed: LAFRENIERE folded, SLAFKOVSK dropped), so a name with one has two codes."""
+    def codes(x):
+        x = str(x or "")
+        folded = unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode()
+        return [re.sub(r"[^A-Z]", "", v.upper()) for v in (folded, x.encode("ascii", "ignore").decode())]
+    out = [f[:1] + l for f, l in zip(codes(first), codes(last)) if f and l]
+    return tuple(dict.fromkeys(out))
+
+
+def read_store(root, seasons, as_of: datetime):
+    """(box rows of games finished by ``as_of``, with ``start``; {player_id: (first, last)} from those games' rosters). Column-pruned."""
+    import pandas as pd
+    root = Path(root)
+    gl, bx, ro = [], [], []
+    for s in seasons:
+        g, b, r = (root / f"{k}_{s}.parquet" for k in ("games", "box_players", "rosters"))
+        if not (g.exists() and b.exists() and r.exists()):
+            continue
+        gl.append(pd.read_parquet(g, columns=["game_id", "start_time_utc", "game_state"]))  # ledger-read-ok: one season's games table
+        bx.append(pd.read_parquet(b, columns=_BOX_COLS))                                   # ledger-read-ok: one season, 13 columns
+        ro.append(pd.read_parquet(r, columns=["game_id", "player_id", "first", "last"]))   # ledger-read-ok: one season's names
+    if not gl:
+        raise FileNotFoundError(f"no games/box_players/rosters parquet for {list(seasons)} under {root}")
+    g = pd.concat(gl, ignore_index=True)
+    g = g[g["game_state"].isin(["OFF", "FINAL"])]
+    start = pd.to_datetime(g["start_time_utc"], utc=True)
+    g = g.assign(start=start)[start + FINAL_AFTER <= pd.Timestamp(as_of)]
+    start_of = dict(zip(g["game_id"].astype("int64"), g["start"]))
+    box = pd.concat(bx, ignore_index=True)
+    box = box.assign(start=box["game_id"].astype("int64").map(start_of)).dropna(subset=["start"])
+    ros = pd.concat(ro, ignore_index=True)
+    ros = ros.assign(start=ros["game_id"].astype("int64").map(start_of)).dropna(subset=["start"]).sort_values("start")
+    ros = ros.drop_duplicates("player_id", keep="last")
+    return box, {int(p): (f, l) for p, f, l in zip(ros["player_id"], ros["first"], ros["last"])}
+
+
+def league_rates(box, season: int) -> LeagueRates:
+    """League rates from the seasons BEFORE ``season`` in the store (the box keeps one)."""
+    b = box[box["season"] < season]
+    sk, gl = b[b["group"] != "goalies"], b[b["group"] == "goalies"]
+    goals, shots, minutes = float(sk["goals"].sum()), float(sk["sog"].sum()), float(sk["toi_s"].sum()) / 60.0
+    if not (goals and shots and minutes and float(gl["shots_against"].sum())):
+        raise LookupError(f"no_prior_season_rates:{season}")
+    p0 = 0.10                                                   # share of unassisted goals (the W164.4 split)
+    p2 = float(np.clip(float(sk["assists"].sum()) / goals - (1 - p0), 0.0, 1 - p0))
+    return LeagueRates(shooting_pct=goals / shots, shots_per_min=shots / minutes, assists_per_min=float(sk["assists"].sum()) / minutes,
+                       assist_split=(p0, 1 - p0 - p2, p2), save_pct=float(gl["saves"].sum()) / float(gl["shots_against"].sum()),
+                       p_unconfirmed_starts=0.8, pp_goal_share=float(sk["pp_goals"].sum()) / goals)
+
+
+def team_inputs(box, names: Mapping, team_id: int) -> tuple:
+    """(skaters, goalies, counts) of one team from its last ``LAST_GAMES`` finished games. Counts are through every finished game in the store.
+    A player with no box line in those games, or fewer than ``MIN_GAMES`` of them, is not in the draws: counted, never invented."""
+    team = box[box["team_id"] == team_id]
+    order = team.drop_duplicates("game_id").sort_values("start")["game_id"].tolist()[-LAST_GAMES:]
+    recent = team[team["game_id"].isin(order)]
+    rsk, rgl = recent[recent["group"] != "goalies"], recent[recent["group"] == "goalies"]
+    agg = rsk.groupby("player_id")["toi_s"].agg(["size", "mean"])
+    seen = len(agg)
+    agg = agg[agg["size"] >= MIN_GAMES].sort_values("mean", ascending=False).head(MAX_SKATERS)
+    if len(agg) < MIN_SKATERS or rgl.empty:
+        raise LookupError(f"lineup_too_thin:{team_id}:{len(agg)}_skaters")
+    tot = box[box["player_id"].isin(recent["player_id"].unique())].groupby("player_id")[["goals", "sog", "assists", "toi_s", "saves", "shots_against"]].sum()
+    ppw = agg["mean"] ** 2 * (agg["mean"].rank(ascending=False, method="first") <= 12)
+    ppw, evw = ppw / ppw.sum(), agg["mean"] / agg["mean"].sum()
+    skaters = [Skater(str(int(p)), float(evw[p]), float(ppw[p]), float(tot.loc[p, "goals"]), float(tot.loc[p, "sog"]), float(tot.loc[p, "assists"]),
+                      float(tot.loc[p, "toi_s"]) / 60.0) for p in agg.index]
+    goalies = []
+    for p, gg in rgl.groupby("player_id"):
+        first, last = names.get(int(p), ("", ""))
+        goalies.append(Goalie(str(int(p)), f"{first} {last}".strip(), float(tot.loc[p, "saves"]), float(tot.loc[p, "shots_against"]),
+                              float((gg["starter"] == True).sum())))  # noqa: E712
+    return skaters, goalies, {"skaters_seen": int(seen), "skaters_listed": len(skaters)}
+
+
+def key_by_code(players: dict, names: Mapping) -> tuple:
+    """(players re-keyed (side, Kalshi code, stat), {side: players with no code of their own}). A code two players of one side share is dropped for both."""
+    codes_of = {(side, pid): kalshi_codes(*names.get(int(pid), ("", ""))) for side, pid, _stat in players}
+    shared = {side: [c for (s, _p), cs in codes_of.items() if s == side for c in cs] for side in ("home", "away")}
+    keys = {(s, p): [c for c in cs if shared[s].count(c) == 1] for (s, p), cs in codes_of.items()}
+    out = {(s, c, stat): v for (s, p, stat), v in players.items() for c in keys[(s, p)]}
+    return out, {side: sum(1 for (s, _p), cs in keys.items() if s == side and not cs) for side in shared}
+
+
+def box_player_layer(store_root, seasons, *, season: int, team_ids: Mapping[str, int], row, as_of: datetime, env: Optional[Mapping] = None):
+    """The ``player_layer`` callable ``board_draws.producers.produce_nhl`` applies, or None when ``PM_NHL_PLAYER_DRAWS`` is not "1" (draws unchanged).
+
+    Output keys are Kalshi's (side, player code, stat) with stat goals / assists / points / saves. ``saves`` is the goalie's count GIVEN that he plays
+    (Kalshi resolves a goalie who never enters at a fair price, and ``board_draws.price`` does not condition on ``started``), so it is drawn for every
+    draw. Each prop is priced ALONE: the team draws' home / away goal correlation has the wrong sign (GG-2155), so no combination of these is to be read.
+    A missing input keeps the team draws and stamps the reason; it never drops the game."""
+    if (env if env is not None else os.environ).get(PLAYER_FLAG, "0") != "1":
+        return None
+    as_of = as_of if as_of.tzinfo else as_of.replace(tzinfo=timezone.utc)
+
+    def layer(d: GameDraws, joint_version: str = DEFAULT_VERSION) -> GameDraws:
+        layer_params(joint_version)                             # unknown id: KeyError, the producer's counted skip
+        try:
+            box, names = read_store(store_root, seasons, as_of)
+            league = league_rates(box, season)
+            sides = {s: team_inputs(box, names, int(t)) for s, t in team_ids.items()}
+            seed = int(hashlib.sha256(f"nhl_players|{d.game_id}|{as_of.isoformat()}".encode()).hexdigest()[:8], 16)
+            rates = d.inputs_stamp["rates"]
+            lam = {"home": float(rates["lam_h"]), "away": float(rates["lam_a"])}
+            r = row.iloc[0] if hasattr(row, "iloc") else row
+            out = add_player_layer(d, skaters={s: v[0] for s, v in sides.items()}, goalies={s: v[1] for s, v in sides.items()}, league=league, lam=lam,
+                                   pp_goal_share={"home": pp_share_from_row(r, "h"), "away": pp_share_from_row(r, "a")}, seed=seed,
+                                   joint_version=joint_version)
+        except (FileNotFoundError, LookupError, ValueError) as e:
+            stamp = dict(d.inputs_stamp)
+            stamp["player_layer"] = {"source": MODEL_ID, "skipped": f"{type(e).__name__}: {e}"[:200]}
+            return dataclasses.replace(d, inputs_stamp=stamp)
+        rng = np.random.default_rng(seed + 1)
+        players = {k: v for k, v in out.players.items() if k[2] in ("goals", "assists", "points")}
+        for side, opp in (("home", "away"), ("away", "home")):
+            for g in sides[side][1]:
+                sv = _shrunk(g.saves, g.shots_against, league.m_save, league.save_pct)
+                players[(side, g.pid, "saves")] = rng.poisson(lam[opp] * sv / (1.0 - sv), size=d.n)
+        players, unkeyed = key_by_code(players, names)
+        stamp = dict(out.inputs_stamp)
+        through = box["start"].max()
+        stamp["player_layer"] = dict(stamp["player_layer"], timestamp=through.strftime("%Y-%m-%dT%H:%M:%SZ"), priced="each prop alone (GG-2155)",
+                                     lineup={s: v[2] for s, v in sides.items()}, players_without_a_unique_code=unkeyed)
+        return dataclasses.replace(out, players=players, inputs_stamp=stamp)
+
+    return layer
