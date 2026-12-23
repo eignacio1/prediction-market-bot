@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T04:57:45Z",
+ "generated": "2026-12-23T16:30:18Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 60,
+ "pm_keys_found": 61,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
@@ -4821,6 +4821,19 @@
    "config_line": "PM_PROPS_SHAPE_FAMILIES unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W167.2 (H-PROPS-SHAPE-1): sport:stat list whose routed shape places demo props orders; empty until the window sets it (install approved 12-21)"
+  },
+  {
+   "id": "switch:PM_SAME_GAME_DRAWS",
+   "kind": "order_path",
+   "phase": "post_incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-22",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/c4_risk_engine/slate_exposure.py",
+   "config_line": "PM_SAME_GAME_DRAWS unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W173.5 default OFF: same-game draws for game-line legs and a variance-neutral cut of the arm-order stake (never raises it); Kelly 0, no limit changed"
   },
   {
    "id": "switch:SHADOW_FLAT_STAKE",

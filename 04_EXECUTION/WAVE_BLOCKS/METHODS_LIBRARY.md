@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 172.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 173.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -41,6 +41,8 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 | Rows to routes under the serving map | `12_EXPLORATORY/engine_split/replay_w169_4.py` |
 | Would a resting order have filled | `12_EXPLORATORY/posted_price/score.py` (best and worst queue place) |
 | Is this row part of a frozen test | `12_EXPLORATORY/market_calibration/seal.py` `sealed` |
+| How strong must the evidence be to arm a leaf | `12_EXPLORATORY/bet_selectivity/bet_rules.py` |
+| How much do tonight's bets lose together | `c4_risk_engine/slate_exposure.py` `report` |
 | Read the archive or a ledger | `io_jsonl.py` `iter_lines`, `iter_ledger_rows` |
 
 ---
@@ -61,6 +63,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - calibrating to a closing price that the bet could never get.
 - **Learned here:** a normal curve fits prop counts badly at the ends (NFL receptions), and interpolating across wide strike gaps
   invents value (NBA assists) (W171.4). A leaf where every favourite happened to win needs a floor on its standard error (W173.1).
+  An engine run on as-played lineups looks clever before lineups post: read it at 2 h, not 6 h (W173.3).
 
 ## M2 Sports modelling (engines, player layers, availability)
 - **Discipline:** sports analytics and statistics. **Evidence standard:** out-of-sample log loss against the market, game-clustered.
@@ -117,6 +120,8 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - one survivor among many cells reported without its family's count.
 - **Learned here:** size the sample against the effect you expect BEFORE the pull; more games with fewer contracts each beat more contracts
   per game (W133). Fix the fit, freeze it on disk, then look at the judge games once (W171.5, W172.3).
+  Simulate the map builder on a fair market before trusting a count of armed leaves: "mean above zero" arms about 124 of 365 by luck. A leaf
+  tested alone needs about 1,100 games to show a true 2c, 4,700 inside a big tree (W173.7).
 
 ## M5 Off-policy evaluation (Program DESK)
 - **Discipline:** causal inference and contextual bandits. **Evidence standard:** paired comparison on the same logged opportunities,
@@ -136,7 +141,8 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - **frozen rows leaking in:** sealed populations replayed (SEALS).
 - **Learned here:** never choose markets by lifetime volume (`volume_fp`): it includes in-game trading and leaks the result. Choose from
   pre-game information (W173.1-3). Games quoted 24 h out are a selected set (W172.4). A route replay with the mid as the model price
-  cannot test the engine's own arm (W172.5).
+  cannot test the engine's own arm (W172.5). A tree that bets nowhere has no detectable effect: also pre-state one arm on
+  every row as the yardstick (W173.1).
 
 ## M6 Correlated outcomes, parlays and the pot of gold
 - **Discipline:** probability (dependence modelling) and betting-market economics. **Evidence standard:** combo calibration on settled
@@ -168,6 +174,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - **narrative patterns with no mechanism:** log them, never promote them.
 - **Learned here:** to ask who pays, score both sides of every print: gross must sum to zero, then fees decide (W172.1). Price a reaction
   test at a quote taken AFTER the jump (W172.3). Always reread the result without its best three games (W172.1).
+  A gain makers had on small in-game prints does not carry to a taker before the game (W173.2).
 
 ## M8 Sizing and risk (research only; Kelly 0 until G6)
 - **Discipline:** decision theory and risk. **Evidence standard:** ruin probability by bootstrap (ADR-0048).
@@ -177,6 +184,8 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - drawdown-constrained sizing;
   - empirical bootstrap of the realized P&L path.
 - **Failure modes:** sizing on point estimates; ignoring correlation across same-slate bets; any positive Kelly before G6.
+- **Learned here:** report the average of the worst 1% beside the 1-in-100 night, and compare any sizing cut with simply betting less by the same
+  amount (W173.5).
 
 ## M9 Data engineering on a 1 GB box
 - **Discipline:** systems engineering. **Evidence standard:** measured peak memory and time, on the box, per step.
@@ -210,6 +219,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - variants tried but not reported;
   - a cached file nobody can rebuild;
   - two engines giving two numbers and only one shown.
+- **Learned here:** report a map's claimed net beside what it made on games it never saw: +3.2c claimed, -1.8c made (W173.6).
 
 ## M11 Model risk and governance (folders 03, 08)
 - **Discipline:** model risk management. **Evidence standard:** effective challenge: someone able to say no has tried to break it, in writing.
