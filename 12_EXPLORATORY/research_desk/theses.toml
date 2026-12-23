@@ -139,3 +139,17 @@ measure = "paired price plus fee by hours to start, 90% game-clustered; outcomes
 consequence = "explored 12-22 (W172.4): 6 h to last saves 4.02c NBA, 0.31c MLB; spread-gate question drafted for the window"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-PAY"
+source = "retail flow"
+axis = "What"
+locus = "sports winners, ladders and player props, takers against makers"
+mechanism = "Takers who cross the spread lose more than the maker fee in some cells, so a price-setter could collect without out-predicting anyone."
+arm = "RIDE"
+baseline = "no bet"
+candidates = []
+measure = "maker net per contract after the fee on public prints, clustered by game"
+consequence = "forward resting-order test on NHL total 0-10c, fills measured; nothing routes before it"
+zone = "EXPLORE"
+status = "EXPLORED"
