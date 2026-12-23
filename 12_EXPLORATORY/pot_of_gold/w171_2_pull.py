@@ -46,7 +46,7 @@ def lock() -> None:
     own = sorted(r["ticker"] for r in rows if group(r) == "own")
     shared = sorted(r["ticker"] for r in rows if group(r) == "shared")
     pick = sorted(random.Random(SEED).sample(shared, N_SHARED))
-    LOCK.write_text(json.dumps({"seed": SEED, "own_n": len(own), "shared_pop": len(shared), "own": own, "shared": pick}, indent=0) + "\n")
+    cps.safe_out(LOCK).write_text(json.dumps({"seed": SEED, "own_n": len(own), "shared_pop": len(shared), "own": own, "shared": pick}, indent=0) + "\n")
     print(len(own), len(shared), len(pick))
 
 
