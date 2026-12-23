@@ -1928,3 +1928,4 @@
 | 2026-12-23T19:05:58Z | TBD | W175.1 NFL prop cells: TD route, row writer arm, settlement, registry patch. PURPOSE: BREADTH B1/B4 |
 | 2026-12-23T19:06:08Z | TBD | STANDARD — W175.3 server memory: remove job pile-ups, fit table — FOR RUNNING R1, R2 (PLUMBING) — one deliverable: MEMORY_FIT_W175_3.md |
 | 2026-12-23T19:06:18Z | W175.4 | W175.4 resting bid on cheap scorers: replay on real prints + demo stream + real-market twin — one deliverable: RESULT_W175_4.md. PURPOSE: EXECUTION (E1, E2, E3) |
+| 2026-12-23T19:06:58Z | W175.2 | STANDARD — W175.2 NHL player points/goals/assists: price fix (overtime), combo guard, 9 cells registered, end-to-end proof; RESULT_W175_2.md — FOR BREADTH B1, B4 |
