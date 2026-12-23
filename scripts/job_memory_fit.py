@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""W175.3: does a job fit in the hours it runs?  fits = lowest free memory seen in that UTC hour over the last 7 days - its size >= 200 MB.
+
+Reads only the sampler results already in the repo (04_EXECUTION/BOX_TASKS/results/*mem_sample_read*.md); no box access.
+Two kinds of piece. A new process needs its whole peak. A switch inside a job that already runs is already in the recorded low
+as far as the job goes, so it needs only what the switch adds; where that was never measured the answer is the room left, not a yes.
+
+Usage: python3 scripts/job_memory_fit.py                      # table of every memory / switch gated piece
+       python3 scripts/job_memory_fit.py --peak 150 --hours 7,11,14
+       python3 scripts/job_memory_fit.py --replay             # lowest free MB per hour, before and after the W175.3 sizes (estimate)
+       python3 scripts/job_memory_fit.py --pairs              # hours under 280 MB since 12-15 and the job pairs in them
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import re
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "04_EXECUTION" / "BOX_TASKS" / "results"
+SPARE_MB = 200
+GATE_MB = 280
+DAYS = 7
+ALL = tuple(range(24))
+BOARD = (7, 14)  # installed 2026-12-23: 07:05Z and 14:30Z
+NBA_LIVE = (0, 1, 2, 3, 4, 16, 17, 18, 19, 20, 21, 22, 23)
+NHL_LIVE = (0, 1, 2, 3, 4, 5, 6, 17, 18, 19, 20, 21, 22, 23)
+
+LINE = re.compile(r"\s+(\d\d)-(\d\d) (\d\d): (\d+) MB at \d\d:\d\d  (.*?)(?:\s+<floor)?\s*$")
+
+# The replay: what one process of this name is expected to be after W175.3. Estimates from Mac fixtures applied to box sizes.
+AFTER = {
+    "run_evidence_weekly.py": lambda rss: min(rss, 150.0),          # Mac 719 -> 149
+    "demo_fill_forward_report.py": lambda rss: rss * 155 / 235,     # Mac 235 -> 155
+    "run_pregame_shadow.py": lambda rss: max(rss - 31.0, 0.0),      # Mac: the order list it no longer holds, 90k rows
+}
+
+# (inventory id, kind, MB, where the MB comes from, UTC hours it runs in).  kind: "new" process | "inside" a running job |
+# "off" = not sized (the reason is in the MB-source column).  W171.3 order first, then holds, then the memory-gated switches.
+ITEMS = [
+    ("install:cron|manual (default OFF, never scheduled)|scripts/board_draws_produce.py", "new", 168, "box, NHL dry run", BOARD),
+    ("install:cron|manual (default OFF, never scheduled)|scripts/run_board_challenger.py", "new", 84, "Mac", BOARD),
+    ("switch:PM_BOARD_CHALLENGER", "new", 84, "Mac, the challenge step", BOARD),
+    ("switch:PM_PROPS_SHAPE_FAMILIES", "inside", None, "props_shape_orders, hourly", ALL),
+    ("switch:PM_BOARD_PROP_SHAPES", "inside", None, "board challenger", BOARD),
+    ("install:cron|9,29,49 * * * *|scripts/run_engine_arm_orders.py", "new", 149, "box proxy: run_props_arm_orders", ALL),
+    ("switch:PM_ENGINE_ORDER_FAMILIES", "new", 149, "box proxy: run_props_arm_orders", ALL),
+    ("switch:PM_NHL_INPLAY_FLOW", "inside", None, "nhl_inplay_shadow (box 187)", NHL_LIVE),
+    ("switch:PM_MULTIGAME_COMBO", "inside", 21, "Mac", ALL),
+    ("switch:PM_FILTER_LEAVES", "inside", None, "pregame runners", ALL),
+    ("switch:PM_ARCHIVE_SPLITS", "inside", None, "pregame runners", ALL),
+    ("switch:PM_PAM_SPLITS", "inside", None, "pregame runners", ALL),
+    ("switch:PM_NFL_V3_SPLITS", "inside", None, "run_pregame_shadow", ALL),
+    ("switch:PM_NBA_V4", "inside", None, "nba_engine.live_v3 (box 169)", NBA_LIVE),
+    ("switch:PM_NBA_V4_PAM", "inside", None, "nba_engine.live_v3 (box 169)", NBA_LIVE),
+    ("install:cron|manual (default OFF, never scheduled)|scripts/run_board_challenger.py --board", "new", 84, "Mac", (21,)),
+    ("install:cron|manual (default OFF, never scheduled)|scripts/run_pot_of_gold.py", "new", None, "never measured", (21,)),
+    ("install:cron|41 0,17,20 * * 0,1,2,5,6|scripts/nfl_multigame_combo_shadow.py", "new", None, "never measured", (0, 17, 20)),
+    ("install:cron|7 */6 * * *|scripts/run_mlb_pregame_shadow.py --bands T1 --refresh", "new", None, "never measured; MLB idle", (0, 6, 12, 18)),
+    ("switch:PM_NHL_PLAYER_DRAWS", "inside", None, "board engines (W174.5, after W171.3)", BOARD),
+    ("switch:PM_NBA_AVAILABILITY", "inside", None, "board engines", BOARD),
+    ("switch:PM_NFL_AVAILABILITY", "inside", None, "board engines", BOARD),
+    ("switch:PM_BOARD_PLAYER_RUNGS", "inside", None, "board challenger", BOARD),
+    ("switch:PM_ARM_COST_TABLE", "inside", None, "shadow runners", ALL),
+    ("switch:PM_LEAF_MAP_NEXT", "inside", None, "shadow runners", ALL),
+    ("switch:PM_PLACEMENT_BRANCH", "inside", None, "shadow runners", ALL),
+    ("switch:PM_SAME_GAME_DRAWS", "inside", None, "shadow runners", ALL),
+    ("switch:PM_SPLIT_NET", "inside", None, "shadow runners", ALL),
+    ("switch:PM_SPLIT_POOLING", "inside", None, "weekly evidence run", (10,)),
+    ("switch:PM_PAM_NFL_LOG", "inside", None, "run_pregame_shadow", ALL),
+    ("switch:PM_NBA_ARCHIVE_ZONES", "inside", None, "NBA pregame runner", ALL),
+    ("switch:PM_NFL_COVERAGE_SPLITS", "inside", None, "run_pregame_shadow", ALL),
+    ("switch:PM_NFL_PAM_WR_SPLITS", "inside", None, "run_pregame_shadow", ALL),
+    ("install:systemd|t4-mlb.timer", "off", None, "retire (W171.3): not memory", ()),
+    ("install:workflow|post_game_resolve.yml", "off", None, "retire (W171.3): runs on GitHub", ()),
+    ("install:workflow|nhl_goalie_probe.yml", "off", None, "runs on GitHub: no box memory", ()),
+    ("switch:PM_SLATE_COVERAGE", "off", None, "retire (W171.3)", ()),
+    ("switch:PM_PROPS_C1", "off", None, "retire (W171.3)", ()),
+    ("switch:PM_NHL_ARCHIVE_XG", "off", None, "retire (W171.3)", ()),
+]
+
+# the scheduled form of rows 1-2, at the three times the block asks about (11:00Z is no longer scheduled)
+RUNNER = [(f"run_board_engines.py {t}Z", "new", 241, "Mac: NFL produce 226 + the parent", (h,))
+          for t, h in (("07:05", 7), ("11:00", 11), ("14:30", 14))]
+
+
+def parse(paths) -> dict:
+    """{(month-day, hour): (lowest MB seen, {process: largest RSS MB at that low})} across every sampler result."""
+    out: dict = {}
+    for p in sorted(paths):
+        for line in Path(p).read_text().splitlines():
+            m = LINE.match(line)
+            if not m:
+                continue
+            key, mb = (f"{m[1]}-{m[2]}", int(m[3])), int(m[4])
+            if key in out and out[key][0] <= mb:
+                continue
+            procs: list = []
+            for part in m[5].split("  + "):
+                name, _, rss = part.removesuffix(" MB").rpartition(" ") if part.endswith(" MB") else ("", "", "")
+                if name:
+                    procs.append((name.strip(), float(rss)))
+            out[key] = (mb, procs)
+    return out
+
+
+def window(samples: dict, days: int = DAYS) -> dict:
+    """The last ``days`` calendar days of the record. A December-to-January record sorts by the year each month-day belongs to."""
+    def day(k):
+        mo, d = map(int, k[0].split("-"))
+        return date(2027 if mo < 6 else 2026, mo, d)
+
+    if not samples:
+        return {}
+    first = max(map(day, samples)) - timedelta(days=days - 1)
+    return {k: v for k, v in samples.items() if day(k) >= first}
+
+
+def lows(samples: dict) -> dict:
+    """{hour: (lowest MB, month-day, processes)}"""
+    out: dict = {}
+    for (day, hour), (mb, procs) in sorted(samples.items()):
+        if hour not in out or mb < out[hour][0]:
+            out[hour] = (mb, day, procs)
+    return out
+
+
+def replay(samples: dict) -> dict:
+    """The record with the W175.3 sizes: each sample gains what its two named processes no longer hold. An upper bound on the
+    gain: the sampler keeps two processes, and a different minute may become the hour's low."""
+    out = {}
+    for k, (mb, procs) in samples.items():
+        new = [(n, AFTER[n](r) if n in AFTER else r) for n, r in procs]
+        out[k] = (int(round(mb + sum(a[1] - b[1] for a, b in zip(procs, new)))), new)
+    return out
+
+
+def span(hours) -> str:
+    """(0,1,2,7) -> '00-02, 07'"""
+    runs: list = []
+    for h in sorted(hours):
+        if runs and h == runs[-1][1] + 1:
+            runs[-1][1] = h
+        else:
+            runs.append([h, h])
+    return ", ".join(f"{a:02d}" if a == b else f"{a:02d}-{b:02d}" for a, b in runs) + "Z" if runs else "none"
+
+
+def fit(low: dict, hours, need) -> tuple:
+    """(verdict, hours that fit, most MB that may be added in the fitting hours). ``need`` None = size unknown: room only."""
+    seen = [h for h in hours if h in low]
+    ok = [h for h in seen if low[h][0] - (need or 0) >= SPARE_MB]
+    room = min((low[h][0] - SPARE_MB for h in ok), default=0)
+    if not seen:
+        return "no record", [], 0
+    if not ok:
+        return "does not fit", ok, room
+    if need is None:
+        return "size needed", ok, room
+    return ("fits" if len(ok) == len(seen) else "fits some hours"), ok, room
+
+
+def cell(low: dict, kind: str, mb, hours) -> str:
+    if kind == "off":
+        return "-"
+    if kind == "new" and mb is None:
+        verdict, ok, room = fit(low, hours, None)
+        return "does not fit" if not ok else f"size needed: room {room} MB at {span(ok)}"
+    verdict, ok, room = fit(low, hours, mb)
+    if verdict == "size needed":
+        rooms = [low[h][0] - SPARE_MB for h in ok]
+        no = [h for h in hours if h in low and h not in ok]
+        return (f"does not fit {span(no)}; " if no else "") + f"{span(ok)} only if it adds <= {min(rooms)}-{max(rooms)} MB"
+    return verdict if verdict in ("fits", "does not fit", "no record") else f"fits {span(ok)} only"
+
+
+def table(samples: dict, items=None) -> str:
+    before, after = lows(window(samples)), lows(window(replay(samples)))
+    rows = ["| piece | MB (source) | runs | fits, measured | fits, after W175.3 (estimate) |", "|---|---|---|---|---|"]
+    for ident, kind, mb, source, hours in (items if items is not None else ITEMS + RUNNER):
+        name = ident.split("|")[-1].replace("scripts/", "").replace("switch:", "")
+        size = f"{mb if mb is not None else '?'} ({source})" if kind != "off" else source
+        rows.append(f"| {name} | {size} | {'all hours' if len(hours) == 24 else span(hours)} | {cell(before, kind, mb, hours)} "
+                    f"| {cell(after, kind, mb, hours)} |")
+    return "\n".join(rows)
+
+
+def replay_table(samples: dict) -> str:
+    before, after = lows(window(samples)), lows(window(replay(samples)))
+    rows = ["| hour Z | low before | low after (estimate) | who is there after |", "|---|---|---|---|"]
+    for h in sorted(before):
+        who = " + ".join(f"{n.replace('prediction_market_bot.', '')} {r:.0f}" for n, r in after[h][2]) or "not named"
+        rows.append(f"| {h:02d} | {before[h][0]} ({before[h][1]}) | {after[h][0]} | {who if after[h][0] < GATE_MB else '-'} |")
+    return "\n".join(rows)
+
+
+def under_gate(samples: dict, since: str = "12-15") -> list:
+    """[((month-day, hour), (MB, processes))] for every hourly low under the gate since ``since`` (December dates)."""
+    return sorted((k, v) for k, v in samples.items() if k[0] >= since and v[0] < GATE_MB)
+
+
+def pairs(samples: dict, since: str = "12-15") -> list:
+    under = [v for _, v in under_gate(samples, since)]
+    c = collections.Counter(" + ".join(sorted(n for n, _ in procs)) for _, procs in under)
+    jobs = collections.Counter(n for _, procs in under for n in {n for n, _ in procs})
+    return [len(under), jobs.most_common(10), c.most_common(10)]
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--results", type=Path, default=RESULTS)
+    ap.add_argument("--peak", type=float, help="ask about one job: its peak MB (needs --hours)")
+    ap.add_argument("--hours", help="UTC hours, comma separated")
+    ap.add_argument("--replay", action="store_true")
+    ap.add_argument("--pairs", action="store_true")
+    a = ap.parse_args(argv)
+    samples = parse(a.results.glob("*mem_sample_read*.md"))
+    if not samples:
+        print(f"no sampler results under {a.results}", file=sys.stderr)
+        return 2
+    if a.peak is not None:
+        if not a.hours:
+            ap.error("--peak needs --hours")
+        verdict, ok, _ = fit(lows(window(samples)), [int(h) for h in a.hours.split(",")], a.peak)
+        print(f"{verdict}: {span(ok)}")
+    elif a.replay:
+        print(replay_table(samples))
+    elif a.pairs:
+        total, jobs, both = pairs(samples)
+        print(f"hours under {GATE_MB} MB since 12-15: {total}")
+        for title, rows in (("job", jobs), ("pair", both)):
+            for k, n in rows:
+                print(f"{title}\t{n}\t{k}")
+        for (day, hour), (mb, procs) in under_gate(samples):
+            print(f"low\t{day} {hour:02d}Z\t{mb}\t" + " + ".join(f"{n} {r:.0f}" for n, r in procs))
+    else:
+        print(table(samples))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
