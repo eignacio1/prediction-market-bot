@@ -21,3 +21,21 @@ def test_lazy_shadow_state_gives_the_same_book(tmp_path):
 
 def test_lazy_shadow_state_missing_log_is_empty(tmp_path):
     assert xg.book_exposure(xg.shadow_state(tmp_path / "none.jsonl", lazy=True))["open_stake_usd"] == 0.0
+
+
+def test_weekly_by_market_type_writes_the_same_files_as_one_load(tmp_path, monkeypatch):
+    import w175_3_weekly_fixture as F
+    from prediction_market_bot.decision_trees.evidence import weekly as W
+
+    sh, nh = F.build(tmp_path, weeks=8, per_week=20)
+    groups = W.sport_groups(sh, nh)
+    assert sorted(groups) == ["MLB", "NBA", "NFL", "NHL"] and len(groups["NBA"]) == 2
+    rep = W.run(sh, nh, str(tmp_path / "split"), now=F.NOW)
+    # one group holding every ledger is the old single load of everything
+    monkeypatch.setattr(W, "sport_groups", lambda a, b: {"ALL": [W._sources(a, b)]})
+    W.run(sh, nh, str(tmp_path / "whole"), now=F.NOW)
+    names = sorted(p.name for p in (tmp_path / "split").iterdir())
+    assert names == sorted(p.name for p in (tmp_path / "whole").iterdir()) and len(names) == 3
+    for n in names:
+        assert (tmp_path / "split" / n).read_bytes() == (tmp_path / "whole" / n).read_bytes(), n
+    assert rep["rows_loaded"] > 0 and len(rep["series"]) >= 8 and rep["earned"]
