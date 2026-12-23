@@ -1925,3 +1925,8 @@
 | 2026-12-23T18:19:19Z | W174.5 | MERGED: NO — PR #892, branch `session/20261223T170305Z-w174-5-breadth` awaiting merge (HEAD c0027a9 not on origin/main) — W174.5 ranked 234 Kalshi families by dollars; NHL player props 0 to 565 rows in dry run, switch OFF. |
 | 2026-12-23T18:25:08Z | W174.2 | MERGED: NO — PR #893, branch `session/20261223T170225Z-w174-2-scorer-props` awaiting merge (HEAD f74adc2 not on origin/main) — scorer YES -1.75c at the ask on 2,016 contracts, +1.48c at the mid only; closed at the touch, parked for R&D. |
 | 2026-12-23T18:38:26Z | W174.3 | MERGED: NO — PR #894, branch `session/20261223T170337Z-w174-3-exclusive-boards` awaiting merge — first-scorer boards are not exclusive; board seller at the ask not clear of zero (36 judge boards); parked |
+| 2026-12-23T19:05:58Z | TBD | W175.1 NFL prop cells: TD route, row writer arm, settlement, registry patch. PURPOSE: BREADTH B1/B4 |
+| 2026-12-23T19:06:08Z | TBD | STANDARD — W175.3 server memory: remove job pile-ups, fit table — FOR RUNNING R1, R2 (PLUMBING) — one deliverable: MEMORY_FIT_W175_3.md |
+| 2026-12-23T19:06:18Z | W175.4 | W175.4 resting bid on cheap scorers: replay on real prints + demo stream + real-market twin — one deliverable: RESULT_W175_4.md. PURPOSE: EXECUTION (E1, E2, E3) |
+| 2026-12-23T19:06:58Z | W175.2 | STANDARD — W175.2 NHL player points/goals/assists: price fix (overtime), combo guard, 9 cells registered, end-to-end proof; RESULT_W175_2.md — FOR BREADTH B1, B4 |
+| 2026-12-23T19:07:18Z | TBD | STANDARD — W175.5 props context leaves (props_context.py + RESULT_W175_5) — FOR DEPTH D5(b)/D6 layer 3 — logged only, no wiring |
