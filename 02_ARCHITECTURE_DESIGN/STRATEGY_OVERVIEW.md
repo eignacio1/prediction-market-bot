@@ -4,7 +4,7 @@
 > strategies of this project fit the doctrine; it does not restate it. State (numbers, what is running) lives in the RUNNING SITREP at
 > the top of `04_EXECUTION/ACTIVE_QUEUE.md`, never here.
 
-**Owner (role):** Director/Sponsor (DS) · **Last reviewed:** 2026-12-04 (SW-10 doctrine review: §3 pot of gold as built, §5 guardrails to DOCTRINE §8, §6 profit and the hypothesis scaffold); body rewritten 2026-11-18 (W120.4)
+**Owner (role):** Director/Sponsor (DS) · **Last reviewed:** 2026-12-22 (W172.8 hygiene: read in full, matches DOCTRINE). Previously 2026-12-04 (SW-10 doctrine review: §3 pot of gold as built, §5 guardrails to DOCTRINE §8, §6 profit and the hypothesis scaffold); body rewritten 2026-11-18 (W120.4)
 **Next review:** every wave close, with the Doctrine stack (RED after 14 days, `scripts/doctrine_freshness.py`)
 **Upstream:** `DOCTRINE.md` · `03_DECISIONS/ADR-0077_multi-arm-routing-doctrine.md` · `03_DECISIONS/ADR-0075_betting-architecture-doctrine.md`
 **Downstream:** `DECISION_ROUTING.md` (the router) · `EXECUTION_BANDS.md` (bands, live registry) · `COVERAGE_TARGET_MATRIX.md`

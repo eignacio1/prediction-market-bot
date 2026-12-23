@@ -4,6 +4,8 @@
 
 ## The 13 looks (12-09 to 12-30, from the calendar as it lists them)
 
+> **2026-12-22: all 13 looks below have been read** (`04_EXECUTION/LOOKS_READ.json`; result `20261222T215033Z_first_look_verdicts_read` in `BOX_TASKS/results/`). The table is history, kept as written; do not queue these again. Manifests are box-written under `exp_output/CALIBRATION/release_manifests/`. The next look for each cell is what `scripts/forward_look_ledger.py` prints.
+
 | Date (projected) | Cell | Policy | Rows / judged at 12-05 | Look at judged n | 80% window | Frozen manifest the engine writes |
 |---|---|---|---|---|---|---|
 | 2026-12-15 | `NFL_NFL_MONEYLINE_T1` | NFL, EXP-037 | 1540 rows / 131 judged | 150 (19 left) | 2026-12-13 to 2026-12-17 | `release_manifests/NFL_NFL_MONEYLINE_T1.look150.json` |

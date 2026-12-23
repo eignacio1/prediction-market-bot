@@ -1,13 +1,13 @@
 # Architecture Overview — Prediction Market Trading Bot
 
 > **Binding text: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.** Where this file disagrees with it, DOCTRINE.md wins. This file maps the system
-> components onto the doctrine; it does not restate it. State (numbers, what is running) lives in the RUNNING SITREP at the top of
+> components onto the doctrine; it does not restate it. State (numbers, what is running) lives in the RUNNING SITREP in
 > `04_EXECUTION/ACTIVE_QUEUE.md`; what runs on the box is `RUNTIME_REGISTRY.toml` → `RUNTIME_MAP.md`.
 
 **Purpose:** the map of the system's components, what each is responsible for, and where the router sits among them.
 **Owner (role):** Architecture Owner (AO)
 **Status:** CANONICAL since the G2 Architecture Gate (2026-05-22); changes need an ADR or a formal Change Class A/B record.
-**Last reviewed:** 2026-12-04 (SW-10 doctrine review: C1 data sources, router row to the leaf map / router v2, C5 arm orders, C7 silent-arm probes, §5 the box, §6 guardrails to DOCTRINE §8); body rewritten 2026-11-18 (W120.4)
+**Last reviewed:** 2026-12-22 (W172.8 hygiene: read in full, matches DOCTRINE). Previously 2026-12-04 (SW-10 doctrine review: C1 data sources, router row to the leaf map / router v2, C5 arm orders, C7 silent-arm probes, §5 the box, §6 guardrails to DOCTRINE §8); body rewritten 2026-11-18 (W120.4)
 **Next review:** every wave close, with the Doctrine stack (RED after 14 days)
 **Upstream links:** `DOCTRINE.md`, `STRATEGY_OVERVIEW.md`, `01_SPEC/REQUIREMENTS.md`, `01_SPEC/NON_FUNCTIONAL_REQUIREMENTS.md`
 **Downstream links:** `DECISION_ROUTING.md`, `DATA_FLOWS_LINEAGE.md`, `INTERFACES_CONTRACTS.md`, `EXECUTION_ARCHITECTURE.md`,
