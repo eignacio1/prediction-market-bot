@@ -1,3 +1,4 @@
+# NOT A COMPLETE LOCK (W174.6, 2026-12-23): see README.md in this folder before building from this file.
 # requirements-base.txt
 # Base runtime dependencies — pinned for ENV-01 (Research), ENV-02 (Paper), ENV-03 (Live)
 # Generated: 2026-05-22 (Phase 1 — preliminary lock); updated 2026-05-23 (Phase 3 entry — nba_api added)

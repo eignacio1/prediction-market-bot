@@ -1,8 +1,10 @@
 # Runbook: Polymarket US API Activation (T-077 / ACC-0003)
 
+> **SUPERSEDED: do not run. No Polymarket build work (operator 10-27); the venue is Kalshi only.** (W174.6, 2026-12-23)
+
 **Purpose:** Step-by-step procedure to provision Polymarket US API access and activate VenueRouter best_price mode for Strategy E (line shopping) and Strategy C (complement lock scanning).  
 **Owner:** Infrastructure Owner (IO) / Director/Sponsor (DS)  
-**Last reviewed:** 2026-05-29 (initial draft — T-077)  
+**Last reviewed:** 2026-12-23 (W174.6: checked, superseded). Earlier:  2026-05-29 (initial draft — T-077)  
 **Prerequisites:** ADR-0003 ACCEPTED (Polymarket US as Phase 6+ secondary venue); T-078 VenueRouter skeleton complete  
 **Governance:** ACC-0003 entry in ACCESS_REQUESTS.md must be updated to GRANTED after key is provisioned  
 

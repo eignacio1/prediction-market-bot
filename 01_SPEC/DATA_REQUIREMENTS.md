@@ -1,8 +1,10 @@
 # Data Requirements — Prediction Market Trading Bot
 
+> **SUPERSEDED: current sources are `02_ARCHITECTURE_DESIGN/DATA_SOURCES.toml`. The list below is the NBA-era plan.** (W174.6, 2026-12-23)
+
 **Purpose:** Define all data sources, quality thresholds, lineage expectations, retention constraints, and access requirements.  
 **Owner (role):** Research Lead (RL) / Architecture Owner (AO)  
-**Last reviewed:** 2026-07-02 (documentation-remediation pass — DS-02/DS-03 below had sat marked "Pending" since 2026-05-21 despite venue confirmation (ADR-0003, 2026-05-23) and months of live resolution data since)  
+**Last reviewed:** 2026-12-23 (W174.6: checked, superseded). Earlier:  2026-07-02 (documentation-remediation pass — DS-02/DS-03 below had sat marked "Pending" since 2026-05-21 despite venue confirmation (ADR-0003, 2026-05-23) and months of live resolution data since)  
 **Next review:** On any new data source addition (staleness trigger below fired at least twice since last review — MLB C1 source, ESPN as primary outcome source — without being acted on; treat this document as under-reviewed relative to its own trigger list)  
 **Staleness triggers:** New data source approved; venue confirmed (adds market data feed); Player_Attribute_Matrix schema changes; retention policy change; external data contract change  
 **Upstream links:** SCOPE_IN_OUT.md, REQUIREMENTS.md (FR-01)  

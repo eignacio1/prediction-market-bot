@@ -1,8 +1,32 @@
 # Model Card — Prediction Market Trading Bot
 
+**Last reviewed:** 2026-12-23 (W174.6: status table added; body not re-derived)
+
+## Status on 2026-12-23: this card does not cover what runs
+
+It describes the NBA pre-game prop model only. There is no model card for the MLB, NFL or NHL engines, the decision trees or `leaf_map.json`.
+
+| Line a model card must answer | Verdict | Evidence |
+|---|---|---|
+| Every running model is identified | **Not met** | NBA only below; 171 registry cells across four sports (`CLAUDE.md` Right now) |
+| Deployed version identified | Not met (not verified) | Card names `v2-065b9510`; an earlier session record says `v1-28483b21` was deployed. Box not read |
+| Intended use and limits of use | Partly, so **not met** | Says NBA is dark; NBA is in season, shadow and demo orders |
+| Training data and features | Met for the NBA prop model as of July | Sections below; not re-derived |
+| Performance, held out | **Not met** for current use | Old NBA figures only; no durable edge shown (`PDTP_EDGE_ASSESSMENT.md`); `leaf_map.json` cannot be told from luck (W173.7) and lost 1.8c a bet on 2025 NFL (W173.6) |
+| Limitations stated | **Not met** | Misses the two findings above |
+| Monitoring and drift | **Not met** | `MONITORING_DRIFT_PLAN.md` is NBA scope, three levels; this card says L4 |
+| Kill switch and risk limits | Met | `RUNBOOK_kill-switch.md`, `risk.py`; capital gate is ADR-0076 |
+| Sign-off for live capital | Not met | APR-0008, APR-0009 PENDING |
+| Automated retraining off | Met | Hard Rule 4, frozen models |
+
+---
+
+*Everything below is the earlier record, text unchanged.*
+
+
 **Purpose:** Document the model's purpose, design, performance, limitations, and risk profile. Required for G4 Evidence Gate. Updated at each model version promotion.  
 **Owner (role):** Methodology Validator (MV) + Model Owner (MO)  
-**Last reviewed:** 2026-07-23 — GG-074 monthly staleness review: verified the 2026-07-02 addendum's claims below against `DECISION_LOG.md` and `MEMORY_BANK.md`. `v2-065b9510` is confirmed still the latest-trained NBA model (unchanged since SESSION 73/ADR-0031, no newer retrain since). One nuance the addendum's "Current production model" phrasing glosses over, worth flagging explicitly: **`v2-065b9510` is trained but was NOT actually deployed to the VPS as of the last confirming log** (SESSION 76, 2026-06-23: "Model v1-28483b21 still deployed — expected, v2 deploy deferred to October per Phase 4"). `v1-28483b21` remains the artifact actually running in production. This is moot for live behavior right now since NBA itself is DARK/FROZEN per operator directive (see `project_nba_deferred.md`) — no NBA inference is running at all — but if NBA work resumes ahead of the 2026-27 season, confirm the v2 deploy (ADR-0031/T-185 runbook, 8-step + DS witness) has actually executed before trusting this card's "production model" language as describing what the VPS is running, not just what was last trained. No other drift found.  
+**Earlier review:** 2026-07-23 — GG-074 monthly staleness review: verified the 2026-07-02 addendum's claims below against `DECISION_LOG.md` and `MEMORY_BANK.md`. `v2-065b9510` is confirmed still the latest-trained NBA model (unchanged since SESSION 73/ADR-0031, no newer retrain since). One nuance the addendum's "Current production model" phrasing glosses over, worth flagging explicitly: **`v2-065b9510` is trained but was NOT actually deployed to the VPS as of the last confirming log** (SESSION 76, 2026-06-23: "Model v1-28483b21 still deployed — expected, v2 deploy deferred to October per Phase 4"). `v1-28483b21` remains the artifact actually running in production. This is moot for live behavior right now since NBA itself is DARK/FROZEN per operator directive (see `project_nba_deferred.md`) — no NBA inference is running at all — but if NBA work resumes ahead of the 2026-27 season, confirm the v2 deploy (ADR-0031/T-185 runbook, 8-step + DS witness) has actually executed before trusting this card's "production model" language as describing what the VPS is running, not just what was last trained. No other drift found.  
 **Next review:** After EXP-004 (HYP-003) resolves vig survival; at each model version promotion  
 **Staleness triggers:** New model version; new experiment results; new failure mode identified; paper/live performance data  
 **Upstream links:** HYPOTHESES.md, EXPERIMENT_LOG/, VALIDATION_PLAN.md, METHODOLOGY.md  

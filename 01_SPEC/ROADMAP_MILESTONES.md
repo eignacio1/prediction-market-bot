@@ -1,8 +1,10 @@
 # Roadmap and Milestones — Prediction Market Trading Bot
 
+> **SUPERSEDED: current order of work is `04_EXECUTION/ACTIVE_QUEUE.md`. The MLB-only and NBA-frozen framing below is not current.** (W174.6, 2026-12-23)
+
 **Purpose:** Map the phase gate sequence to calendar targets and artifact deliverables. Living document — updated at each gate.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-07-02 (documentation-remediation pass) — corrects a violation of this document's own "monthly review" cadence commitment: it had not been touched since 2026-05-28 despite G5 closing that same week and Phase 6/7 running live for over a month since. See DECISION_LOG.md 2026-07-02 entry.  
+**Last reviewed:** 2026-12-23 (W174.6: checked, superseded). Earlier:  2026-07-02 (documentation-remediation pass) — corrects a violation of this document's own "monthly review" cadence commitment: it had not been touched since 2026-05-28 despite G5 closing that same week and Phase 6/7 running live for over a month since. See DECISION_LOG.md 2026-07-02 entry.  
 **Next review:** G6 gate passage (EXP-017 CONFIRMED_POSITIVE + DS sign-off); monthly review in the interim — treat a missed monthly review as a staleness incident, not a formality  
 **Staleness triggers:** Phase gate passed; milestone slipped >1 week; major dependency change; scope change  
 **Upstream links:** PROJECT_CHARTER.md, SCOPE_IN_OUT.md, REQUIREMENTS.md  

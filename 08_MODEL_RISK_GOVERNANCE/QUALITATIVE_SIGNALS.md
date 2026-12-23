@@ -1,9 +1,11 @@
 # Qualitative Signal Governance — Prediction Market Trading Bot
 
+> **NBA PHASE 3-5 SCOPE: MLB, NFL, NHL and the decision trees are not covered here. Current: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`, `HYPOTHESIS_DOCTRINE.md` and `12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md` (no durable edge demonstrated).** (W174.6, 2026-12-23)
+
 **Purpose:** Define what qualitative signals are, how they enter the pipeline, how they are versioned, and what temporal integrity rules govern their use in model training and inference.  
 **Owner (role):** Research Lead (RL) + Architecture Owner (AO)  
 **Status:** CANONICAL — 2026-05-28 (updated after EXP-007 positive signal; three-layer amplification principle added)  
-**Last reviewed:** 2026-07-23 — GG-074 monthly staleness review: verified current, no new drift found. Re-checked both points in the 2026-07-06 correction note below against live state: FEATURE_VERSION is still 1.4.0 (`c2_feature_store/features.py:120`); GG-094 (MLB has no qualitative/PRF-analogue layer) is still OPEN per `GOVERNANCE_GAP_LOG.md`. Also confirmed Section 7's Layer 3 status ("🔲 SKELETON") is still accurate — OQ-021 (L3 amplification needs non-linear model or more data) remains open per `MEMORY_BANK.md`'s M2 open-question table, no QualitativeAmplifier experiment has run since.  
+**Last reviewed:** 2026-12-23 (W174.6: scope checked, bannered; body not re-derived). Earlier:  2026-07-23 — GG-074 monthly staleness review: verified current, no new drift found. Re-checked both points in the 2026-07-06 correction note below against live state: FEATURE_VERSION is still 1.4.0 (`c2_feature_store/features.py:120`); GG-094 (MLB has no qualitative/PRF-analogue layer) is still OPEN per `GOVERNANCE_GAP_LOG.md`. Also confirmed Section 7's Layer 3 status ("🔲 SKELETON") is still accurate — OQ-021 (L3 amplification needs non-linear model or more data) remains open per `MEMORY_BANK.md`'s M2 open-question table, no QualitativeAmplifier experiment has run since.  
 **Next review:** After EXP-008 (PRF one-hot); after QualitativeAmplifier first experiment  
 **Staleness triggers:** New qualitative source registered; operationalization of an existing source completed; temporal integrity protocol revised  
 **Upstream links:** DATA_FLOWS_LINEAGE.md, INTERFACES_CONTRACTS.md (IF-DS-Q-C2)  
