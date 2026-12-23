@@ -789,3 +789,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** the block says 300 games detect 1.2c. A 7c contract pays 0 or 100, so its spread is about 25c: 300 games detect about 3.7c and the 150 judge games about 5c. Result: judge +6.1c, fit -15.7c, which is noise.
 - **Fixed:** auditor question 3 recomputes the figure from price and games: 248.6 x sqrt(p(1-p) / games) cents, one independent bet a game.
 - **Rule:** none new (W133's check reads that a figure is there, not that it is right).
+
+## W142 - 2026-12-23 18:05Z (SW-12) - inherited a rules cleanup that dropped things the operator built, and did not notice for four waves
+- **What:** the 12-21 cleanup (SW-11) retired the auditor on a misreading, dropped the wave's Pushback line because "it served the auditor", and folded the one-connector-block-per-wave rule into half a sentence. Waves 171-174 (mine) had no
+  connector block, and none was checked against OPERATOR_DIRECTIVES.md in writing. I took the carry-forward's "the auditor was retired" as settled. The operator had to ask.
+- **Fixed:** auditor on; Pushback, Connector and Directives lines are required by the preflight check; the auditor also looks for tools the window has stopped using; D-35 to D-37 added.
+- **Rule:** WINDOW_RULES 9: nothing he built is retired without his explicit words.

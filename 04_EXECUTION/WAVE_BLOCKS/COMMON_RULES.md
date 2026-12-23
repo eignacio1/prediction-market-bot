@@ -12,7 +12,7 @@ apply as always. Anything a script enforces is not repeated here.
    - If the time window closes, hand off as TO RUN.
 3. **Admissibility.** Games after Nov 6 are usable. Only the frozen tests' own populations stay sealed until their looks:
    - H-POOLED-1: MODEL_FADE × NFL_SPREAD / NBA_SPREAD / NHL_PUCK_LINE from 12-14;
-   - H-EXEC-4: demo fills from 11-20;
+   - H-EXEC-4 (parked 12-23, still sealed): demo fills from 11-20;
    - router-v2 / LEAF-MAP-FWD: arms from 11-06.
 
    Verify these in `HYPOTHESIS_DOCTRINE.md`. A frozen test is never changed.

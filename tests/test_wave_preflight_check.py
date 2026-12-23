@@ -29,7 +29,7 @@ def test_new_files_are_allowed(tmp_path, capsys):
 
 
 # --- wave structure (rules cleanup 2026-12-21: checkable rules live in the checker, not in prose) ---
-GOOD_HEADER = "**Dependencies:** none.\n**Already ours:** used: the rows file. Not used: the box, no need.\n**Audit:** two findings, both fixed before sending.\n**Rules:** Hard Rule 17; `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`.\n"
+GOOD_HEADER = "**Dependencies:** none.\n**Already ours:** used: the rows file. Not used: the box, no need.\n**Audit:** two findings, both fixed before sending.\n**Pushback:** these blocks move rows; nothing else was ready.\n**Connector:** block 1 wires the rows into the tree.\n**Directives:** D-01, D-02, D-22 read and met.\n**Rules:** Hard Rule 17; `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`.\n"
 
 
 INPUTS = "Inputs:\n- the rows file in the repo. Repo read, no pull.\n"
@@ -151,3 +151,10 @@ def test_a_wave_needs_an_audit_line_and_each_block_a_consequence(tmp_path, capsy
     assert _run(tmp_path, body) == 1
     out = capsys.readouterr().out
     assert "**Audit:**" in out and "IF IT WORKS:" in out
+
+
+def test_the_lines_the_december_cleanup_dropped_are_required(tmp_path, capsys):
+    body = "\n".join(ln for ln in GOOD_HEADER.splitlines() if not ln.startswith(("**Pushback", "**Connector", "**Directives"))) + "\n" + _blk(1)
+    assert _run(tmp_path, body) == 1
+    out = capsys.readouterr().out
+    assert all(f"**{x}:**" in out for x in ("Pushback", "Connector", "Directives"))

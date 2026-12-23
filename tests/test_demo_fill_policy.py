@@ -280,6 +280,7 @@ def test_repo_mirrored_config_carries_registered_parameters():
     cfg.pop("PM_NFL_PER_LEAF_SCOPE", None)  # D13 flip: scope earned_leaf, same
     cfg.pop("PM_NFL_ENGINE_V3", None)  # W141.4 shadow-only challenger switch (ships off), not an ADR-0072 parameter
     cfg.pop("DEMO_BOOK_PRICING", None)  # W157.2 / #788 approved switch (operator 12-16 20:57 PT): demo-book pricing, not an ADR-0072 parameter
+    assert cfg.pop("PM_MAP_ORDERS_OFF", None) == "nhl,nba"  # operator 12-23 10:00 PT: stops map orders; not an ADR-0072 parameter
     assert cfg == {"DEMO_FILL_PLACEMENT_RULE": "book_anchor_cancel", "SHADOW_FLAT_STAKE": "on",
                    "DEMO_FILL_CANCEL_AFTER_S": "60", "DEMO_FILL_MAX_MID_GAP": "0.05",
                    "DEMO_FILL_ASSIGN_SHARE": "0.5", "DEMO_FILL_SEED": "w64-2",

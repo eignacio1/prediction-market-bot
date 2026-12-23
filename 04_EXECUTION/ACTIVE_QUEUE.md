@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **Wave 174 is out (SW-12, 2026-12-23): six blocks below, 174.1-174.6. Wave 173 is landed (#886). One decision is waiting on Earl (stop the NBA and NHL map orders). Box memory NOT green.**
+> **Wave 174 is out (SW-12, 2026-12-23): six blocks below, 174.1-174.6. Wave 173 is landed (#886). No decision is waiting on Earl. Box memory NOT green.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -464,10 +464,9 @@ END OF BLOCK
 
 > **Ruled 2026-12-23 09:12 PT: "Yes count hockey."** H-POOLED-1 Amendment 1, written before any look (GG-2169). Look 1 READ 2026-12-23 (due since 12-22 10:00Z once hockey counted, Amendment 1): -0.0435 net per contract [-0.0866, -0.0014], 118 games, z -1.70 against 4.23, not crossed, UNDECIDED, the test continues; Look 2 at 235 games (`looks/LOOK_1.json`).
 
-**OPEN 12-23: stop demo orders from the leaf map in NBA and NHL, and park H-EXEC-4?** Recommended: yes to both. The map was judged 12-05: one leaf passed (NFL); NHL pooled -2.65c [-4.46, -0.90], NBA -1.14c
-[-2.54, +0.20]. Its rule sends the rest to no bet. H-EXEC-4 needs 310 fills in its lead window and had 98 at Look 3 (12-17). Switch `PM_MAP_ORDERS_OFF`, built, OFF. Shadow rows and H-POOLED-1 are unaffected.
+> **Ruled 2026-12-23 10:00 PT: "Yes proceed with recommendations."** NBA and NHL map demo orders stopped (`PM_MAP_ORDERS_OFF=nhl,nba`); H-EXEC-4 parked, undecided.
 
-Ruled 2026-12-22 14:25 PT (operator: "Proceed with recommendations for those tactical matters that require operating decisions"), as recommended:
+**Nothing open.** Ruled 2026-12-22 14:25 PT (operator: "Proceed with recommendations for those tactical matters that require operating decisions"), as recommended:
 
 1. **Main-line engine depth paused for Waves 171-180**, only for work whose sole goal is to beat the mid. Engines keep running, frozen tests keep running, PAM and factor splits continue. DOCTRINE §7.
 2. **Combo work before trade tape** for box memory and disk.

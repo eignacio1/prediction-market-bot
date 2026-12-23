@@ -148,6 +148,11 @@ def structure_findings(body: str) -> list[str]:
         out.append("WAVE header has no '**Already ours:**' line: what we own that this wave uses, and what it does not use and why (W136)")
     if not re.search(r"^\*\*Audit:\*\*\s*\S.{20,}", body, re.M):
         out.append("WAVE has no '**Audit:**' line: what the audit agent found and what changed (operator 12-23 09:41 PT; AUDITOR_BRIEF.md)")
+    for label, why in (("Pushback", "why these blocks, what is left out and why (retired in error 12-21)"),
+                       ("Connector", "the block that wires something we own into a tree, or the reason there is none (operator 10-09, 11-10, 11-30)"),
+                       ("Directives", "the OPERATOR_DIRECTIVES.md ids this wave was checked against")):
+        if not re.search(r"^\*\*%s:\*\*\s*\S.{15,}" % label, body, re.M):
+            out.append(f"WAVE has no '**{label}:**' line: {why} (W142)")
     if "Hard Rule 17" not in header and "COMMON_RULES.md" not in header:
         out.append("WAVE header cites neither Hard Rule 17 nor COMMON_RULES.md for delivery (WINDOW_RULES 6)")
     m = MODEL_RE.search(header)
