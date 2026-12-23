@@ -1889,3 +1889,4 @@
 | 2026-12-23T03:51:14Z | W172.7 | MERGED: NO — PR #873, branch `session/20261223T024037Z-w172-7-box-clean` (HEAD b336b58) awaiting merge — smaller box jobs, lock lines, in-play traps, MLB W160.3; 280 MB bar projected not met |
 | 2026-12-23T04:10:00Z | W172.8 | CLOSED — merge confirmed, HEAD (3db7583) is ancestor of origin/main — Hygiene sweep PR #875 open (not merged): registry rows, stale docs, dead refs, test env leak; ranked list for window |
 | 2026-12-23T04:12:28Z | W172.3 | MERGED: NO — PR #876, branch `session/20261223T021651Z-w172-3-inplay-overshoot` awaiting merge (HEAD 4701812) — W172.3 in-game overshoot: fade -1.46c, follow -2.56c net on 4,266 jumps; 0 of 96 cells pass |
+| 2026-12-23T04:13:29Z | W172.5 | MERGED: NO — PR #874, branch `session/20261223T021708Z-w172-5-route-ablation` (HEAD ce6319b) awaiting the window — NBA route ablation, path_trace, split_net (default OFF); path_trace_read TO RUN |
