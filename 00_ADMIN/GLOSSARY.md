@@ -2,7 +2,7 @@
 
 **Purpose:** Define project-specific terminology, prediction market mechanics terms, and governance vocabulary. Prevents semantic drift across artifacts.  
 **Owner (role):** Directory Steward (DS) / Research Lead (RL)  
-**Last reviewed:** 2026-07-23 — GG-074 monthly staleness review: fixed genuine drift (venue-selection row said "not yet selected," but ADR-0003 was ACCEPTED 2026-05-23, Kalshi primary/Polymarket US secondary); all other terms verified current, no further drift found.  
+**Last reviewed:** 2026-12-23 (W174.6: Wave and Block rows, from WINDOW_RULES.md). Earlier:  2026-07-23 — GG-074 monthly staleness review: fixed genuine drift (venue-selection row said "not yet selected," but ADR-0003 was ACCEPTED 2026-05-23, Kalshi primary/Polymarket US secondary); all other terms verified current, no further drift found.  
 **Next review:** 2026-08-23  
 **Staleness triggers:** New strategy class adopted; venue confirmed (venue may introduce its own terminology); new signal source added; term used inconsistently across two or more artifacts  
 **Upstream links:** PROJECT_CHARTER.md  
@@ -17,8 +17,8 @@
 
 | Term | Project-Specific Meaning | Notes | Owner | Last Reviewed |
 |------|--------------------------|-------|-------|---------------|
-| Wave | One round of work: three blocks written by the strategic window into `04_EXECUTION/ACTIVE_QUEUE.md`, run in parallel by terminals, then verified against GitHub and closed | Numbered (Wave 61, 62 ...); outcomes kept in the queue's Sequencing track | Strategic window | 2026-10-09 |
-| Block | One paste-in prompt for one terminal session; MEDIUM size = two parts, ~60 min target, 90 min hard ceiling, each part pushed before the next | Ends with an END OF BLOCK line so a truncated paste is caught | Strategic window | 2026-10-09 |
+| Wave | One round of work: numbered blocks (at most one of them PLUMBING) written by the strategic window into `04_EXECUTION/ACTIVE_QUEUE.md`, run in parallel by terminals, then verified against GitHub and closed | Numbered (Wave 61, 62 ...); outcomes kept in the queue's Sequencing track | Strategic window | 2026-10-09 |
+| Block | One paste-in prompt for one terminal session; sized at about 3 hours (`04_EXECUTION/WINDOW_RULES.md`), pushed once | Ends with an END OF BLOCK line so a truncated paste is caught | Strategic window | 2026-10-09 |
 | Strategic window | The directing Claude session: derives state from GitHub, writes waves, verifies results, routes decisions to the operator; never executes blocks itself | Its operating doc is `04_EXECUTION/STRATEGIC_WINDOW_CARRY_FORWARD.md`; hands off via `/strategic-handoff` | Operator | 2026-10-09 |
 | RUNNING SITREP | The forest view at the top of ACTIVE_QUEUE.md: bottom line, pillar scoreboard, calendar, operator's open calls | Updated at every wave close; the first place to look for where the project is | Strategic window | 2026-10-09 |
 | Pillars (BREADTH / DEPTH / EXECUTION / PROOF) | The operator's north star, canonical in CLAUDE.md § "What winning looks like". Every block and session names the pillar it moved; PLUMBING is necessary but not a pillar | Two consecutive waves with no pillar moved = drift, flagged to the operator | Operator | 2026-10-09 |

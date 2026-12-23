@@ -1,8 +1,10 @@
 # Runbook: Order Duplication / Double Submission (FM-05, C5)
 
+> **MLB ONLY (MLB idle until 2027). There is no NFL, NBA or NHL version.** (W174.6, 2026-12-23)
+
 **Purpose:** Diagnose and recover from duplicate order placement — the same market bet twice, doubling exposure. Grounded in the real 2026-06-12 incident (GG-028, $402.49 of $1,003.38 deployed on duplicated tickers) and the current, real (not aspirational) idempotency mechanisms.
 **Owner (role):** Infrastructure Operator (IO) + Risk Owner
-**Last reviewed:** 2026-07-12
+**Last reviewed:** 2026-12-23 (W174.6: source paths exist; box logs not read). Earlier:  2026-07-12
 **Next review:** After next real duplication incident, or if `client_order_id` becomes venue-verified before retry (would materially change this runbook)
 **Staleness triggers:** Kalshi order API version change; execution engine (C5) refactor; new band added without its own dedup guard
 **Upstream links:** `02_ARCHITECTURE_DESIGN/RESILIENCE_FAILURE_MODES.md` (FM-05), `03_DECISIONS/GOVERNANCE_GAP_LOG.md` (GG-028, GG-092)

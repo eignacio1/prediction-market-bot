@@ -1,8 +1,10 @@
 # Runbook: Audit Log Corruption / Loss (FM-07, C6)
 
+> **MLB ONLY (MLB idle until 2027). There is no NFL, NBA or NHL version.** (W174.6, 2026-12-23)
+
 **Purpose:** Diagnose and recover from missing, corrupted, or unwritten audit log entries. C6 is the traceability backbone — every C1-C5/C7 decision is supposed to be reconstructable from these logs.
 **Owner (role):** Infrastructure Operator (IO)
-**Last reviewed:** 2026-07-12
+**Last reviewed:** 2026-12-23 (W174.6: source paths exist; box logs not read). Earlier:  2026-07-12
 **Next review:** If `AuditLogger` gains cross-process locking, or if the kill-switch-on-write-failure contract is ever actually wired up (see the gap documented below)
 **Staleness triggers:** New audit log file added for a new band/pipeline; logrotate config change; `AuditLogger` class signature change
 **Upstream links:** `02_ARCHITECTURE_DESIGN/RESILIENCE_FAILURE_MODES.md` (FM-07), `03_DECISIONS/GOVERNANCE_GAP_LOG.md` (GG-092)

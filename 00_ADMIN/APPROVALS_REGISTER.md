@@ -2,9 +2,9 @@
 
 **Purpose:** Track all formal approvals required for phase gate passages, capital deployment, and major changes. Every approval must link to evidence artifacts.  
 **Owner (role):** Risk/Control Owner (RCO)  
-**Last reviewed:** 2026-07-23 (Cowork session — ran `scripts/check_register_parity.py` directly, found one live GG-126-class miss: ADR-0035 (ACCEPTED 2026-06-30) had no register row. Row added retroactively this pass. Re-run the checker after adding to confirm parity-clean.)  
+**Last reviewed:** 2026-12-23 (W174.6: next-review trigger; APR-0008/0009 still PENDING). Earlier:  2026-07-23 (Cowork session — ran `scripts/check_register_parity.py` directly, found one live GG-126-class miss: ADR-0035 (ACCEPTED 2026-06-30) had no register row. Row added retroactively this pass. Re-run the checker after adding to confirm parity-clean.)  
 **Last reviewed (prior):** 2026-07-17 (Terminal B write-back, GG-126 recurrence — five completed decisions found missing from this register: APR-0025, APR-0026, APR-0028, ADR-0047, and APR-0023 (surfaced by the new check, missing since 2026-06-27); rows added retroactively. Register-parity check added to `.claude/hooks/governance_scan.sh` same session so this class of drift is flagged automatically at every session start.)  
-**Next review:** G6 Release Gate (APR-0008/0009) — after model data refresh (2024-26 seasons) and VPS provisioning  
+**Next review:** G6 Release Gate (APR-0008/0009) — when a book qualifies under ADR-0076 (none does; the VPS is provisioned)  
 **Staleness triggers:** Gate passed; approval expired; approver role changed; new approval category required  
 **Upstream links:** PROJECT_CHARTER.md, 03_DECISIONS/DECISION_LOG/  
 **Downstream links:** 09_SECURITY_PRIVACY_COMPLIANCE/CONTROL_MAPPING.md  

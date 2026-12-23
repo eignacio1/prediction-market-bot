@@ -1,8 +1,10 @@
 # Validation Plan — Prediction Market Trading Bot
 
+> **SUPERSEDED: live capital is judged by ADR-0076; tests are stated in `02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md`.** (W174.6, 2026-12-23)
+
 **Purpose:** Map every requirement (FR and NFR) to its validation method, evidence location, and gate. This is the definitive answer to "how do we know the system works?"  
 **Owner (role):** Evidence Owner (EO) + Methodology Validator (MV)  
-**Last reviewed:** 2026-07-02 (documentation-remediation pass — every row's Status column read "🔴 Pending" despite G4 and G5 both closing months ago and Phase 6/7 running live; corrected below. Same underlying issue as 01_SPEC/ACCEPTANCE_CRITERIA.md — the `EVIDENCE/` subfolders this plan points to are genuinely empty, verified by direct listing, so "operationally demonstrated" is the honest status, not "PENDING" and not "COMPLETE.") Prior substantive review: 2026-05-22  
+**Last reviewed:** 2026-12-23 (W174.6: checked, superseded). Earlier:  2026-07-02 (documentation-remediation pass — every row's Status column read "🔴 Pending" despite G4 and G5 both closing months ago and Phase 6/7 running live; corrected below. Same underlying issue as 01_SPEC/ACCEPTANCE_CRITERIA.md — the `EVIDENCE/` subfolders this plan points to are genuinely empty, verified by direct listing, so "operationally demonstrated" is the honest status, not "PENDING" and not "COMPLETE.") Prior substantive review: 2026-05-22  
 **Next review:** Update when requirements or acceptance criteria change, or same-session as any gate passage — the G4/G5 closures should have triggered this update and did not for over a month  
 **Staleness triggers:** Requirements change; acceptance criteria updated; new component added; gate passed  
 **Upstream links:** ACCEPTANCE_CRITERIA.md, REQUIREMENTS.md, TEST_STRATEGY.md  

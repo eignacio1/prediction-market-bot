@@ -1,8 +1,10 @@
 # Data Provenance — Prediction Market Trading Bot
 
+> **NBA PHASE 3-5 SCOPE: MLB, NFL, NHL and the decision trees are not covered here. Current: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`, `HYPOTHESIS_DOCTRINE.md` and `12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md` (no durable edge demonstrated).** (W174.6, 2026-12-23)
+
 **Purpose:** Document the origin, transformation history, and custody chain for all data used in model training and evaluation. Required for audit and reproducibility.  
 **Owner (role):** Research Lead (RL)  
-**Last reviewed:** 2026-07-23 — GG-074 monthly staleness review: verified the 2026-07-06 correction notes on DS-02/DS-03 remain accurate (KXNBAPTS/KXMLBHIT feeds and ESPN/MLB Stats API outcome resolution both still live, cross-checked against VENUE_REGISTRY.md). DS-01 (PRF framework provenance) is a fixed historical artifact, not a status claim — unaffected by time. No new drift found.  
+**Last reviewed:** 2026-12-23 (W174.6: scope checked, bannered; body not re-derived). Earlier:  2026-07-23 — GG-074 monthly staleness review: verified the 2026-07-06 correction notes on DS-02/DS-03 remain accurate (KXNBAPTS/KXMLBHIT feeds and ESPN/MLB Stats API outcome resolution both still live, cross-checked against VENUE_REGISTRY.md). DS-01 (PRF framework provenance) is a fixed historical artifact, not a status claim — unaffected by time. No new drift found.  
 **Next review:** G3 (DS-01 schema validation + snapshot registration); update when any data source changes  
 **Staleness triggers:** New data source confirmed; snapshot registered; schema validation completed  
 **Upstream links:** DATA_REQUIREMENTS.md, DATA_FLOWS_LINEAGE.md, DATA_SNAPSHOTS_INDEX.md  

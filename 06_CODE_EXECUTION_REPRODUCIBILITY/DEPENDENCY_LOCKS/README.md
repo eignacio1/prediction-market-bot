@@ -1,8 +1,10 @@
 # Dependency Locks
 
+> **NOT A COMPLETE LOCK: the files here omit `requests` and `pypdf`, which `pyproject.toml` declares, and leave `nba_api` and `cryptography` unpinned. Do not rebuild the box from them.** (W174.6, 2026-12-23)
+
 **Purpose:** Pinned dependency files for all environments. Lock files are the authoritative record of what runs in each environment. Any experiment record must cite the lock file version or hash used.  
 **Owner (role):** Architecture Owner (AO)  
-**Last reviewed:** 2026-05-22  
+**Last reviewed:** 2026-12-23 (W174.6: checked against pyproject.toml; lock is incomplete, not regenerated). Earlier:  2026-05-22  
 **Next review:** Phase 3 entry (re-lock with confirmed stack); on any dependency change  
 **Staleness triggers:** New dependency added; version bump; security vulnerability patch  
 **Upstream links:** 02_ARCHITECTURE_DESIGN/DEPENDENCIES.md  
