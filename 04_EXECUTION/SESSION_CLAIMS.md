@@ -1891,3 +1891,4 @@
 | 2026-12-23T04:12:28Z | W172.3 | MERGED: NO — PR #876, branch `session/20261223T021651Z-w172-3-inplay-overshoot` awaiting merge (HEAD 4701812) — W172.3 in-game overshoot: fade -1.46c, follow -2.56c net on 4,266 jumps; 0 of 96 cells pass |
 | 2026-12-23T04:13:29Z | W172.5 | MERGED: NO — PR #874, branch `session/20261223T021708Z-w172-5-route-ablation` (HEAD ce6319b) awaiting the window — NBA route ablation, path_trace, split_net (default OFF); path_trace_read TO RUN |
 | 2026-12-23T04:16:57Z | W172.6 | MERGED: NO — PR #877, branch `session/20261223T024030Z-w172-6-fees-orderlog` (HEAD 33ce61e) — Kalshi fees dated from the exchange, one fee in src/, order-log failures loud; 6 gaps resolved |
+| 2026-12-23T05:23:12Z | TBD | W173.3 MLB engine vs Kalshi prices 2026 — PURPOSE: PROOF (SW-12 goal 5) |
