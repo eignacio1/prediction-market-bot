@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-23T01:36:00Z (W171.3 — W171.3: combo writer 316->~99 MB on Mac fixture; ~2.7 GB log compression; 280 MB gate still not met by this alone) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261223T0136Z_W171_3.md` for full session detail.
+**Last reviewed:** 2026-12-23T04:06:00Z (W172.6 — W172.6: Kalshi fees dated from the exchange, one fee in src/, order-log failures loud; 6 gaps resolved) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261223T0406Z_W172_6.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
