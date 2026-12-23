@@ -121,7 +121,8 @@ def same_game(m: dict):
 
 def store_games(path: Path):
     """(event id, game) one at a time from box.json (one object, ~9 MB and growing), so the parsed tree of the whole season is never resident."""
-    text, dec, gap = path.read_text(), json.JSONDecoder(), re.compile(r"[\s,:]*")
+    text = path.read_text()  # ledger-read-ok: W171.3 one string of the box store (parsed a game at a time, never as one tree)
+    dec, gap = json.JSONDecoder(), re.compile(r"[\s,:]*")
     i = gap.match(text, text.index("{") + 1).end()
     while text[i] != "}":
         key, i = dec.raw_decode(text, i)

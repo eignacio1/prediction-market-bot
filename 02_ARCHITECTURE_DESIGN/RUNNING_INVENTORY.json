@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T21:48:38Z",
+ "generated": "2026-12-23T01:15:30Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -4097,7 +4097,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4111,7 +4111,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4125,7 +4125,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4139,7 +4139,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4153,7 +4153,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4167,7 +4167,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4181,7 +4181,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4195,7 +4195,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4209,7 +4209,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4223,7 +4223,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4253,7 +4253,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4267,7 +4267,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4281,7 +4281,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4295,7 +4295,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4309,7 +4309,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4323,7 +4323,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4353,7 +4353,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4367,7 +4367,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4381,7 +4381,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4395,7 +4395,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4409,7 +4409,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4423,7 +4423,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4437,7 +4437,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4451,7 +4451,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4465,7 +4465,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4479,7 +4479,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4493,7 +4493,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4507,7 +4507,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4521,7 +4521,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4535,7 +4535,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4549,7 +4549,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4563,7 +4563,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4593,7 +4593,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4607,7 +4607,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
@@ -4621,7 +4621,7 @@
    "cfg": "off",
    "registry_status": "static",
    "consumers": 0,
-   "gate": "switch",
+   "gate": "no_reader",
    "text": "delivered into the repo/archive, no code reads it (no consumer in ASSET_REGISTRY)"
   },
   {
