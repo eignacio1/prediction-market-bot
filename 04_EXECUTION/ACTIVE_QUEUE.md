@@ -24,6 +24,33 @@
 | **Confirm** | 182-187 | survivors run forward on the box; the NBA path runs in shadow; the 01-05 and 01-19 looks are read if they have landed |
 | **Decide** | 188-190 | the real-money page, MLB drafts, audit and handoff |
 
+### 🌲 Whole-project view (SW-12; read BEFORE drafting a wave, rewritten at every close)
+
+> Operator, 12-22 18:29 PT: "you have to ensure you're also keeping it aligned with "distance to optimum", my north star, and the rest of the structural
+> components of the project so you're not just putting on blinders and keeping the full project in scope. ... Other waves have done well tactically ...
+> They've done very bad with strategic design -- which if done well, will LEAD TO GREAT TACTICAL DECISIONS IN THE WAVE BLOCKS."
+
+**How the money question feeds the whole bot.** Each answer decides what gets built, in what order, everywhere else:
+- **where money is lost (172.1)** orders the 91 unbuilt cells by dollars, not by sport;
+- **posted prices (172.2)** decides whether the tree gets a new arm and a different execution layer;
+- **in-game overshoot (172.3)** decides how much the in-play bands (T4 / T5) are worth, 35 of the 91 unbuilt cells;
+- **what can change a bet (172.5)** decides which engine, PAM and Muse inputs get wired next and which wait.
+
+| Part of the project | Now (12-23) | What SW-12 does with it | Last wave that moved it |
+|---|---|---|---|
+| **BREADTH** | 77 of 171 cells logging · 22 of 40 families · 5 of 5 bands | rank the 91 by 172.1's pools, build from the top; **was missing from SW-12's goals** | 159-160 (12-16) |
+| **DEPTH** engines, factors | applied: NFL 18 of 27, NBA 11 of 17, NHL 8 of 12, MLB 0 | wire what 172.5 shows can move a bet; main-line work paused to Wave 180 | 171 (pooled test, no split added) |
+| **DEPTH** PAM | tested pooled: no gain shown; no route changed | give it a decision it can change, props first, before more records | 171.5 |
+| **DEPTH** Muse, qualitative | 35 files with no reader · 0 qualitative factors in any model | a reader for each job we pay for, or the job stops | intake only, 12-22 |
+| **EXECUTION** | fills 6.5%, +4.9c a filled contract, 451 settled orders (box, 12-03: stale) | fresh read this week; 172.2 | none since 12-03 |
+| **PROOF** | 64 live tests, 8 cannot reach their n | 172.4 | 171.1 |
+| **RUNNING** | 150 components off or not writing | memory first, then the six groups worth turning on; **was only half in the goals** | 171.3 |
+| **Risk and sizing** | Kelly 0; correlated exposure across a slate not measured (B-184) | needed before any real-money page: Confirm phase; **was missing** | none in SW-12 |
+| **MLB** | engine built, 0 factors applied, idle to March | questions pre-tested on 2026 history; factor work in the Test phase | none in SW-12 |
+
+**How it is used.** A wave is designed from this table down: which rows it moves, which it leaves on purpose, and why. A row untouched for three waves gets a block
+or a stated reason. A close reports the rows that moved, with the number.
+
 **Every wave:** at least 3 of 5 blocks serve goals 1, 2 or 4. Contents come from the last wave's results, never drafted ahead. **Every close:** which goal moved
 and by what number; two closes with none = the plan changes, unprompted. **Rot check at 180 and 185:** mistakes per wave from the error log against the
 first five waves. **Early handoff:** a logged mistake repeats, or the operator makes the same strategic catch twice.
