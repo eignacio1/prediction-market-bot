@@ -144,6 +144,8 @@ def structure_findings(body: str) -> list[str]:
     header = body[: heads[0].start()]
     if not re.search(r"^\W*Dependencies:", header, re.M | re.I):
         out.append("WAVE has no Dependencies line in its header (WINDOW_RULES 5)")
+    if not re.search(r"^\*\*Already ours:\*\*.*?used.*?not used", body, re.M | re.I | re.S):
+        out.append("WAVE header has no '**Already ours:**' line: what we own that this wave uses, and what it does not use and why (W136)")
     if "Hard Rule 17" not in header and "COMMON_RULES.md" not in header:
         out.append("WAVE header cites neither Hard Rule 17 nor COMMON_RULES.md for delivery (WINDOW_RULES 6)")
     m = MODEL_RE.search(header)

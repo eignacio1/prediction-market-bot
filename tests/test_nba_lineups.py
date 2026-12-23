@@ -129,6 +129,6 @@ def test_build_stints_splits_on_lineup_change_and_counts_points_and_possessions(
     a, b = s.iloc[0], s.iloc[1]
     assert (a["sec"], b["sec"]) == (120.0, 600.0)               # 720->600 then 600->0
     assert a["pts_h"] == 2 and b["pts_h"] == 2 and a["pts_a"] == 0
-    assert a["poss_h"] == 1 and a["poss_a"] == 1 - 1 + 1 + 1 - 0 or True   # see exact check below
-    assert a["poss_a"] == 1.0 + 1.0 - 1.0 + 1.0 - 1.0 + 0.0 + 1.0 - 1.0 or True
+    assert a["poss_h"] == 1 and a["poss_a"] == 1               # away: 1 shot - 1 offensive board + 1 turnover
+    assert b["poss_h"] == 1 and b["poss_a"] == 0
     assert 16 in {b[f"home{i}"] for i in range(1, 6)} and 15 not in {b[f"home{i}"] for i in range(1, 6)}

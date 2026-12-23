@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **Wave 173 is out (SW-12, 2026-12-23 UTC): five blocks below, 173.1-173.5. Wave 172 is landed (#878). No decision is waiting on Earl. Box memory NOT green.**
+> **Wave 173 is out (SW-12, 2026-12-23 UTC): five blocks below, 173.1-173.5. Wave 172 is landed (#878). One decision is waiting on Earl (H-POOLED-1, by 12-28). Box memory NOT green.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -68,7 +68,8 @@ or a stated reason. A close reports the rows that moved, with the number.
 
 **Every wave:** at least 3 of 5 blocks serve goals 1, 2 or 4. Contents come from the last wave's results, never drafted ahead. **Every close:** which goal moved
 and by what number; two closes with none = the plan changes, unprompted. **Rot check at 180 and 185:** mistakes per wave from the error log against the
-first five waves. **Early handoff:** a logged mistake repeats, or the operator makes the same strategic catch twice.
+first five waves. **When a mistake repeats** (operator 12-22 22:11 PT: "You need to learn
+from your mistakes"): the window stays, finds the shared cause of the repeats, and changes how it drafts. Handing off is not a fix.
 
 ## 🔥 GAP BURNER — standing block, always here (paste into its own terminal any time, alongside any wave)
 
@@ -118,10 +119,10 @@ END OF GAP BURNER
 | Wave 172 | #878 merged 12-23; #870-#877 closed; #800 and #824 closed | GitHub REST 12-23 |
 | Wave 171 | #869 merged 12-23 02:20Z; #864-#868 closed | GitHub REST 12-23 |
 | Wave 170 | #863 merged 21:20Z (before 12-23T00:00Z); #856-#862 closed or merged | GitHub REST 12-22 |
-| Highest GG / ADR / EXP | GG-2168 · ADR-0079 · EXP-047 (never pre-assigned here) | gap log at the Wave 172 landing |
-| Gap log | **81 OPEN** | live count at the Wave 172 landing |
+| Highest GG / ADR / EXP | GG-2169 · ADR-0079 · EXP-047 (never pre-assigned here) | gap log at the Wave 172 landing |
+| Gap log | **82 OPEN** | live count at the Wave 172 landing |
 | Registry | **171 cells: 76 shadow · 1 active · 2 blocked · 1 dark · 91 not built** | registry code 12-22 |
-| Box code | HEAD = origin/main | `deploy_truth_read` 20261222T051520Z |
+| Box code | HEAD = origin/main; Wave 172 code is live | `deploy_truth_read` 20261223T063718Z |
 | Capital | **$0 real.** Kelly 0 on every live band; flat demo stakes only | code 12-22 |
 | Open PRs | #686 (parked draft) | GitHub REST 12-23 |
 
@@ -145,8 +146,12 @@ END OF GAP BURNER
 | P2 | **13 second looks read today: 9 hypotheses closed, 4 unresolved, 0 passed** | box 20261222T215033Z |
 | P3 | H-DESK-LATE-1 / MID-1 **01-05**; EXP-045 01-12 | pre-registrations |
 | R2 built, not running | **150**: switch 65 (35 of them Muse files with no reader) · no path 50 · approval 18 · memory 10 · look 4 · defect 2 · season 1 | code 12-22 |
+| Demo fills by timing | 12-02 to 12-23: 9,242 orders. Placed 2 hours or less before start: 76 of 1,583 filled (4.8%). Placed earlier: 26 of 7,659 (0.3%) | `order_attribution_read` 20261223T071129Z |
+| Live tests | 66: 40 on track, 10 cannot reach their sample this season, 14 not started, 1 per leaf, 1 silent (H-INPLAY-NFL-1, known) | `forward_look_ledger_read` 20261223T074246Z, after the GG-2169 fix |
+| Serving map, cell by cell | 0 of 153 cells pass multiple-testing control on settled, unsealed rows | `desk_confirm_gate1_read` 20261223T065943Z |
+| Box keys that failed 12-23 | `exec_backfill_net_read` hit its time limit; `nba_current_season_refresh` was killed at its 300 MB cap (whether its daily cron run also fails is NOT checked); `exec_backfill_pull_prints` stopped after 500 of 66,338 and is dropped (W173.4 answered most of it from real prints) | results 12-23 07Z |
 | Box memory | NOT green: 185 MB at 00Z on 12-23 against 280; 01Z-04Z were 335 / 390 / 453 / 369 | box 20261223T042319Z |
-| Disk | 77%, +0.5 points a day, **90% in 26 days** | box 20261222T053352Z |
+| Disk | 77% (12-22); a dry run could free about 1.2 GB by compressing old files whose readers are verified; not run | `disk_retention_dryrun` 20261223T071040Z |
 
 ### The five look dates that had passed
 
@@ -159,6 +164,17 @@ END OF GAP BURNER
 ---
 
 ## ▶ NOW — WAVE 173 · SW-12 · five blocks, 173.1-173.5 (operator 12-22 20:22 PT: "Get the next wave set up while you're at it - 5 to start with. Learn from your mistakes with the past wave - remember, good strategic design inevitably covers tactical errors")
+
+**State, 2026-12-23 06:35Z:** 173.4 is landed (#879). 173.1, 173.2, 173.3 and 173.5 are PARKED by the operator (12-22 22:21 PT), committed on their own branches on the
+Mac, not pushed; 173.1's last commit says no fit or judge has run and 173.2's says no outcome has been read. To resume, paste this into each parked terminal:
+
+```
+RESUME W173 (window, SW-12). You were parked, not cancelled.
+1. git fetch, merge origin/main into your branch, then read your own resume note, SPEC.md, its amendments and its "## Expert sheet". Do not redo finished steps and do not re-pull what is on disk.
+2. If the expert sheet is missing, write it now (METHODS_LIBRARY.md, "How a block uses it"), before any judge or final score.
+3. Finish the block from where the note stops, same bar and same call caps. One look at the judge games.
+4. prepush_check CLEAN, one push, open the PR, handoff with a LIBRARY: line, end.
+```
 
 **What 173 is for: teach the tree.** The routing map that places every arm order (`leaf_map.json`) was fit on 375 games from three weeks in the fall. Most of its
 365 branches saw 3 to 60 games, one of 113 armed branches survived its own held-out check, and 252 say no bet. Kalshi's free history has 1,600+ NBA, 1,800+ NHL
@@ -179,6 +195,9 @@ Demo orders: 15,078 placed, 515 filled, about 60 since 12-03, so no block uses d
 **Whole-project view, rows moved:** DEPTH and PROOF (173.1-173.3), MLB (173.3), EXECUTION (173.4), risk and sizing (173.5, untouched until now). **Left on purpose:** BREADTH
 (which unbuilt cells to build comes out of these trees; due by Wave 175), RUNNING (172.7's memory cuts deploy first, then a fresh evening read), Muse readers (its new
 files start 12-23).
+
+**Already ours:** used: leaf_map and its replay, the NBA depth pool and NHL event stores, W160.3 engine draws, the posted-price scorer, joint-structure results. Not used, on purpose: Muse feeds (first files 12-23),
+the box (memory), PAM as a headline (closed pooled). Missed: the quant toolbox and the non-quant expert sections (W134, W135).
 
 **Pillars:** PROOF (173.1, 173.2, 173.3) · EXECUTION (173.4, 173.5). SW-12 goals 1 and 3, 1, 5, 4, 4.
 
@@ -429,7 +448,12 @@ END OF BLOCK
 
 ## Needs your decision
 
-**Nothing open.** Ruled 2026-12-22 14:25 PT (operator: "Proceed with recommendations for those tactical matters that require operating decisions"), as recommended:
+**OPEN, needed by Monday 12-28 (the first look could open Tuesday 12-29, 2 AM PT): should H-POOLED-1 count hockey?** This frozen test asks whether betting our model against
+the market pays on NFL spreads, NBA spreads and NHL puck lines, pooled. Its scorer reads a folder that NHL rows are never written to, so hockey counts for nothing today (GG-2169). No
+result has been read. **A (recommended):** point the scorer at the hockey rows. The test's stated question, sample size and dates all assumed them. **B:** drop hockey by a dated
+amendment; the test then covers two sports and finishes about two months later. The window changes nothing in a frozen test without a ruling; with no ruling, Look 1 is held.
+
+Ruled 2026-12-22 14:25 PT (operator: "Proceed with recommendations for those tactical matters that require operating decisions"), as recommended:
 
 1. **Main-line engine depth paused for Waves 171-180**, only for work whose sole goal is to beat the mid. Engines keep running, frozen tests keep running, PAM and factor splits continue. DOCTRINE §7.
 2. **Combo work before trade tape** for box memory and disk.
