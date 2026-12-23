@@ -1933,3 +1933,4 @@
 | 2026-12-23T20:53:41Z | W175.5 | MERGED: NO — PR #896, branch `session/20261223T190605Z-w175-5-props-context` (HEAD c20fc51) awaiting merge — W175.5: props rows can carry player context leaves; none separates on 2,016 scorer rows; availability unscored |
 | 2026-12-23T21:13:01Z | W175.3 | MERGED: NO — PR #897, branch `session/20261223T190551Z-w175-3-mem-fit` awaiting merge (HEAD 7c43889) — three memory-heavy jobs shrunk and a what-fits table; bar not met, evening hours stay under 280 MB |
 | 2026-12-23T21:33:38Z | W175.1 | MERGED: NO — PR #898, branch `session/20261223T190540Z-w175-1-nfl-props` awaiting merge (HEAD 09898ca) — NFL prop rows carry price, quote, NO_BET arm and settle on value paid; 12 cells await first box rows |
+| 2026-12-23T21:44:37Z | W175.4 | MERGED: NO — PR #900, branch `session/20261223T190558Z-w175-4-scorer-rest` (HEAD f6e0942) awaiting merge — cheap-scorer resting bid built (OFF); replay worst-place net -0.5c, share 12.9%, not answered |
