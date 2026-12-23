@@ -1992,3 +1992,10 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix:** not applied. Candidates, untested: refit league rates on the most recent season window, a home-field term, a pinch-hit / early-exit PA cap. Any fix is a new frozen-rate fit before a held-out look, not a tune on 2026.
 **Close when:** a re-fit engine's 2026-held-out bias per family is inside its MDE on a season it was not fit on, or the bias is shown to be a lineup artifact.
 **Measure:** DEPTH D4 (engine calibrated before it feeds layer 1; H-MLB-BOARD-1 depends on it).
+
+### GG-2170 — a flexed NFL game keeps its old date in the local schedule, so its player markets get no draws
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-23 · W175.1 · **Pillar:** BREADTH (B1, B4)
+**What:** on a slate saved 12-23, two flexed games on stale schedule dates lost 935 open markets to `no_draws` (run on the Mac, `12_EXPLORATORY/nfl_props_live/RESULT_W175_1.md`). The props chain is installed on the box; the box copy of the schedule was not checked.
+**Fix:** not applied. Refresh the schedule before the producer step, or match a game by teams and week when the date misses.
+**Close when:** a box run shows both games of a flexed week drawn, or the loss is shown not to happen there.

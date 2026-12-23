@@ -72,7 +72,8 @@ def nfl_game_draws(cond: "B3.GameConditions", line: float, total: float, home: s
     if as_of.tzinfo is None:
         raise ValueError("as_of must be timezone-aware UTC")
     cls = contract_cls or _contract()
-    sl = slots or (VP.team_slots(roster, home), VP.team_slots(roster, away))
+    # W175.1: with no player rates (roster None) the game still gets team draws; before this the whole game, game lines included, raised.
+    sl = slots or tuple(VP.TeamSlots(team=t) if roster is None else VP.team_slots(roster, t) for t in (home, away))
     hn, an = B3.simulate(cond, n, seed, neutral=True)
     hc, ac, tap = VP.simulate_with_players(cond, sl, n, seed)
     w, a, b = anchor_weights(hn, an, hc, ac, line, total)
