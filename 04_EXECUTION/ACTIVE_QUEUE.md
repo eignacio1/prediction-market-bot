@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **Wave 174 is out (SW-12, 2026-12-23): six blocks below, 174.1-174.6. Wave 173 is landed (#886). One decision is waiting on Earl (H-POOLED-1, by 12-28). Box memory NOT green.**
+> **Wave 174 is out (SW-12, 2026-12-23): six blocks below, 174.1-174.6. Wave 173 is landed (#886). No decision is waiting on Earl. Box memory NOT green.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -461,12 +461,9 @@ END OF BLOCK
 
 ## Needs your decision
 
-**OPEN, needed by Monday 12-28 (the first look could open Tuesday 12-29, 2 AM PT): should H-POOLED-1 count hockey?** This frozen test asks whether betting our model against
-the market pays on NFL spreads, NBA spreads and NHL puck lines, pooled. Its scorer reads a folder that NHL rows are never written to, so hockey counts for nothing today (GG-2169). No
-result has been read. **A (recommended):** point the scorer at the hockey rows. The test's stated question, sample size and dates all assumed them. **B:** drop hockey by a dated
-amendment; the test then covers two sports and finishes about two months later. The window changes nothing in a frozen test without a ruling; with no ruling, Look 1 is held.
+> **Ruled 2026-12-23 09:12 PT: "Yes count hockey."** H-POOLED-1 Amendment 1, written before any look (GG-2169).
 
-Ruled 2026-12-22 14:25 PT (operator: "Proceed with recommendations for those tactical matters that require operating decisions"), as recommended:
+**Nothing open.** Ruled 2026-12-22 14:25 PT (operator: "Proceed with recommendations for those tactical matters that require operating decisions"), as recommended:
 
 1. **Main-line engine depth paused for Waves 171-180**, only for work whose sole goal is to beat the mid. Engines keep running, frozen tests keep running, PAM and factor splits continue. DOCTRINE §7.
 2. **Combo work before trade tape** for box memory and disk.

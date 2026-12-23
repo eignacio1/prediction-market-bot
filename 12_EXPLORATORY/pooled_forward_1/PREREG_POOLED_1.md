@@ -91,4 +91,13 @@ A CLV that disagrees in sign with the net is reported, not acted on.
 - **Not verified at freeze:** the scorer has run on fixtures only; whether every shadow row of the three families carries `p_yes` and a pre-game `ts_utc`; real games per week; the equal-weight sd.
 
 ## Amendments
-(none)
+
+### Amendment 1, 2026-12-23: hockey is counted (operator ruling 09:12 PT, verbatim: "Yes count hockey.")
+- **What was wrong (GG-2169):** section 2 names three families and one folder, `PREGAME_SHADOW/settled`. NHL rows are never written there: quotes go to `data/shadow/nhl/NHL_PUCK_LINE_*.jsonl` and
+  results to `settled/` beside them as `outcome`, with no quote. The scorer therefore counted no NHL game.
+- **The change:** the scorer also reads those two files and joins them on (market_ticker, run_id). `y` is the logged `outcome`. Everything else is unchanged: F, families, looks, boundaries, dates,
+  pre-game rule, dedupe, position rule, unit, 48 h rule, interval, the MODEL_FADE-only print rule.
+- **Blind:** written before any look. No look file exists, and no net of this test, pooled or by family, was read by the window or shown to the operator before the ruling. Known beforehand and not hidden: the
+  earlier NHL puck-line result in section 1 (-0.0353, LEAF-MAP-FWD, 12-05), which argues against the choice made here, not for it; and game counts (`forward_look_ledger_read` 12-23: 95 games without NHL,
+  168 with).
+- **Effect on dates:** with hockey the 118th game may already have started, so Look 1 may open at once. The rule in section 3 stands: exactly the first 118 games in start order, read once.
