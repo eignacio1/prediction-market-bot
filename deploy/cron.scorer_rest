@@ -1,0 +1,7 @@
+# BEGIN W175.4 SCORER REST
+# W175.4 -- one resting $1 DEMO bid per cheap anytime scorer (NHL goal, NFL TD), and its real-market twin (12_EXPLORATORY/scorer_rest/SPEC.md).
+# NOT installed: needs the operator's approval of `scorer_rest_install` by name. DEMO host only, kelly 0. The line turns nothing on:
+# PM_SCORER_REST (deploy/demo_fill.env) is OFF by default. TURN OFF = comment the switch (the next run cancels what rests), or scorer_rest_uninstall.
+# demo_fill.env is loaded from the box's .env exports; the switch is read the same way as the other order streams.
+*/5 * * * * ( flock -n 9 || { printf '{"ts":"\%s","runner":"scorer_rest","event":"SKIP_LOCKED","reason":"previous run still holding /tmp/scorer_rest.lock"}\n' "$(date -u +\%FT\%TZ)" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_scorer_rest_orders.py >> logs/scorer_rest.log 2>&1 ) 9>/tmp/scorer_rest.lock
+# END W175.4 SCORER REST

@@ -1499,6 +1499,20 @@ schedule = "53 * * * *"
 mirrors = ["deploy/cron.props_shape_orders"]
 command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"props_shape_orders\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/props_shape_orders.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_props_shape_orders.py --window-min 65 >> logs/props_shape_orders.log 2>&1 ) 9>/tmp/props_shape_orders.lock"
 [[component]]
+key = "cron|*/5 * * * *|scripts/run_scorer_rest_orders.py"
+kind = "cron"
+source = "deploy/cron.scorer_rest"
+status = "paused"
+reviewed = true
+purpose = "W175.4: one resting $1 DEMO YES bid per cheap anytime scorer (NHL goal 1+, NFL TD 1+, mid 3c-20c) posted 6h before the start and cancelled before it, plus a read-only twin on public trades. kelly 0, demo host only, caps $25 per event / $400 per day, every skip counted. BUILT-OFF: not installed and PM_SCORER_REST is off; needs operator approval of scorer_rest_install."
+pillar = "EXECUTION"
+writes = ["logs/scorer_rest.log", "logs/scorer_rest/orders.jsonl", "logs/scorer_rest/twin.jsonl"]
+alarm = "none while paused. On install: staleness on logs/scorer_rest.log older than 1h; every skip reason is a counted number in run_scorer_rest_orders.py --read"
+max_age_h = "1"
+schedule = "*/5 * * * *"
+mirrors = ["deploy/cron.scorer_rest"]
+command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"scorer_rest\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/scorer_rest.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_scorer_rest_orders.py >> logs/scorer_rest.log 2>&1 ) 9>/tmp/scorer_rest.lock"
+[[component]]
 key = "cron|29 13 * * *|scripts/run_nhl_event_store_refresh.py"
 kind = "cron"
 source = "deploy/cron.nhl_event_store"
