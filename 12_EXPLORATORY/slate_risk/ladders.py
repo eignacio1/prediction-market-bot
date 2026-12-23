@@ -11,6 +11,14 @@ COLS = ["ticker", "series", "sport", "family", "game", "horizon", "mid", "spread
 FAMILIES = ["GAME", "SPREAD", "TOTAL", "TEAMTOTAL"]
 
 
+def safe_out(path):  # local copy of 12_EXPLORATORY/_fence.safe_out; writes only inside this folder
+    p, root = Path(path).resolve(), Path(__file__).resolve().parent
+    if root != p and root not in p.parents:
+        raise PermissionError(f"refusing to write outside {root}: {p}")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
+
+
 def load() -> pd.DataFrame:
     d = pd.read_parquet(ROWS, columns=COLS)
     return d[d.sport.str.upper().isin(["NBA", "NHL", "NFL"]) & d.family.isin(FAMILIES)].copy()

@@ -10,6 +10,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import ladders  # noqa: E402
+from ladders import safe_out  # noqa: E402
 import run  # noqa: E402
 
 from prediction_market_bot.c4_risk_engine import slate_exposure as sx  # noqa: E402
@@ -52,7 +53,7 @@ def main():
                               "expected_night": float(p.mean()), "loss20": float(-np.quantile(p, 0.05, axis=1).mean()),
                               "loss100": float(-np.quantile(p, 0.01, axis=1).mean()), "loss100_busiest": float((-np.quantile(p, 0.01, axis=1)).max()),
                               "season_drawdown_p95": dd, "season_mean": total}
-    (Path(__file__).parent / "dollars.json").write_text(json.dumps(out, indent=1))
+    safe_out(Path(__file__).parent / "dollars.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 

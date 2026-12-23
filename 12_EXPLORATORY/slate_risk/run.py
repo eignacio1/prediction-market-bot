@@ -10,6 +10,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import ladders  # noqa: E402
+from ladders import safe_out  # noqa: E402
 
 from prediction_market_bot.c4_risk_engine import arm_sizing as asz  # noqa: E402
 from prediction_market_bot.c4_risk_engine import slate_exposure as sx  # noqa: E402
@@ -179,5 +180,5 @@ if __name__ == "__main__":
             one = [b for b in sel if b["sport"] == sport]
             p, s, _ = simulate(one)
             out[label].setdefault("by_sport_sim", {})[sport] = summarise(p, s)
-    (Path(__file__).parent / "out.json").write_text(json.dumps(out, indent=1))
+    safe_out(Path(__file__).parent / "out.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))

@@ -175,4 +175,4 @@ if __name__ == "__main__":  # python -m ...slate_exposure bets.json  ([{ticker, 
     import sys
 
     with open(sys.argv[1]) as fh:
-        print(json.dumps(report(json.load(fh)), indent=2))
+        print(json.dumps(report(json.load(fh)), indent=2))  # ledger-read-ok: one night's bets file, passed by hand
