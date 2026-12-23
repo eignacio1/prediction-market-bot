@@ -1,5 +1,6 @@
 """W165.5: the frozen prop-shape route table, the selector, and the challenger's shape columns."""
 import glob
+import hashlib
 import json
 import os
 import sys
@@ -32,11 +33,11 @@ def _ladder(series, code, rungs):
 
 # ---------------------------------------------------------------------------------------------------------------- the frozen table
 def test_every_route_row_has_a_measured_evidence_id_and_a_known_shape():
-    assert set(PS.ROUTES) == {("nfl", "RECYDS"), ("nfl", "REC"), ("nfl", "RSHYDS"), ("nfl", "PASSYDS"), ("nhl", "goals"), ("nhl", "points"),
+    assert set(PS.ROUTES) == {("nfl", "TD"), ("nfl", "RECYDS"), ("nfl", "REC"), ("nfl", "RSHYDS"), ("nfl", "PASSYDS"), ("nhl", "goals"), ("nhl", "points"),
                               ("nba", "points"), ("nba", "rebounds"), ("nba", "assists"), ("nba", "threes")}
     for (sport, stat), r in PS.ROUTES.items():
         assert r["shape"] in PS.SHAPES and r["measured"] is True
-        assert r["evidence"]["id"] in ("W163.2", "W164.4", "W165.4") and r["evidence"]["games"] > 0 and r["evidence"]["logloss"]
+        assert r["evidence"]["id"] in ("W163.2", "W164.4", "W165.4", "W175.1") and r["evidence"]["games"] > 0 and r["evidence"]["logloss"]
         assert r["routing"] and r["status"] in PS.STATUSES and r["status"] != "unmeasured"
         v = r["vs_mid"]
         assert v["lo"] <= v["delta"] <= v["hi"], (sport, stat)                                            # the stored point sits inside its own interval
@@ -63,7 +64,7 @@ def test_the_measured_routes_are_the_ones_the_waves_found():
 def test_status_rule_routed_means_a_separated_win_or_a_large_matching_generic():
     """The STATUS RULE in prop_shapes: ROUTED = interval off zero vs the best alternative, or the market-matching generic on >= 100 games; else PROVISIONAL."""
     got = {k: r["status"] for k, r in PS.ROUTES.items()}
-    assert got == {("nfl", "RECYDS"): "routed", ("nfl", "REC"): "routed", ("nfl", "RSHYDS"): "provisional", ("nfl", "PASSYDS"): "provisional",
+    assert got == {("nfl", "TD"): "provisional", ("nfl", "RECYDS"): "routed", ("nfl", "REC"): "routed", ("nfl", "RSHYDS"): "provisional", ("nfl", "PASSYDS"): "provisional",
                    ("nhl", "goals"): "routed", ("nhl", "points"): "routed", ("nba", "points"): "provisional", ("nba", "rebounds"): "provisional",
                    ("nba", "assists"): "provisional", ("nba", "threes"): "provisional"}
     for k, r in PS.ROUTES.items():
@@ -74,7 +75,44 @@ def test_status_rule_routed_means_a_separated_win_or_a_large_matching_generic():
 
 def test_the_table_is_frozen_a_changed_row_changes_the_digest():
     """Pin. Editing any row (shape, params, evidence) changes this digest: update it only together with a NEW evidence id on the row."""
-    assert PS.table_digest() == "ae0b419814419ec3055e56836e062d5c659f9fc2bfe84829c77993eca51d338d"
+    assert PS.table_digest() == "9ba0c2c49568b477a72d923dcd48db3f71f4d3aac414137be772ffd7acbc7fd6"
+
+
+ROWS_BEFORE_W175_1 = {
+    "nba|assists": "af648f967c51fec5",
+    "nba|points": "02793fb92701ea7f",
+    "nba|rebounds": "367acfa9a566e031",
+    "nba|threes": "6f4116804c58b489",
+    "nfl|PASSYDS": "251405581f023c8f",
+    "nfl|REC": "a9f0e9872e418a79",
+    "nfl|RECYDS": "6d8c1647c6c641e3",
+    "nfl|RSHYDS": "4f6115aa8d6c047a",
+    "nhl|goals": "590d606692fccd7a",
+    "nhl|points": "ce471cf34a0ab316",
+}
+
+
+def digest_before_w175_1():
+    """``table_digest`` over the rows that existed before ("nfl", "TD"): what the checked-in reproduction runs recorded."""
+    old = {f"{k[0]}|{k[1]}": v for k, v in sorted(PS.ROUTES.items()) if k != ("nfl", "TD")}
+    return hashlib.sha256(json.dumps(old, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def test_every_row_that_existed_before_the_td_row_hashes_the_same():
+    """W175.1 added ("nfl", "TD") only. H-PROPS-SHAPE-1 is frozen on the earlier rows."""
+    now = {f"{k[0]}|{k[1]}": hashlib.sha256(json.dumps(v, sort_keys=True, default=str).encode()).hexdigest()[:16] for k, v in PS.ROUTES.items()}
+    assert {k: now[k] for k in ROWS_BEFORE_W175_1} == ROWS_BEFORE_W175_1 and set(now) - set(ROWS_BEFORE_W175_1) == {"nfl|TD"}
+
+
+def test_td_is_the_engines_own_probability_and_needs_no_quote():
+    tk = _tk("KXNFLTD", "PHIABROWN11", 1)
+    leg = L.parse_ticker(tk)
+    x = np.array([0, 1, 2, 0])
+    g = GameDraws(game_id=f"nfl:{GAME}", sport="nfl", model_id="t", as_of=TS, n=4, home=np.zeros(4, int), away=np.zeros(4, int), players={(leg.side, leg.player, "TD"): x})
+    r = PS.price_prop_ladder(g, "nfl", "TD", [tk], [_q(tk, 0.90, 0.92)], decision_ts=TS)
+    assert (r["shape"], r["status"], r["route_status"], r["prices"][tk]) == ("engine_raw", "ok", "provisional", 0.5)
+    none = PS.price_prop_ladder(None, "nfl", "TD", [tk], [], decision_ts=TS)
+    assert none["prices"][tk] is None and none["status"] == "engine_unavailable:no_draws"
 
 
 def test_unmeasured_pair_defaults_to_the_generic_and_says_so():
@@ -272,7 +310,7 @@ def test_reproduces_163_2_recyds_engine_rung_column_on_three_games(repro):
 def test_full_reproduction_result_is_checked_in_and_matches_the_163_2_json():
     p = os.path.join(ROOT, "12_EXPLORATORY", "prop_shapes", "result_w165_5_reproduce.json")
     d = json.load(open(p))
-    assert d["table_digest"] == PS.table_digest()
+    assert d["table_digest"] == digest_before_w175_1()
     assert d["RSHYDS_hurdle"]["max_abs_diff"] < 1e-9 and d["RSHYDS_hurdle"]["rows"] == d["RSHYDS_hurdle"]["json_163_2"]["rows"] == 633
     e = d["RECYDS_engine_rung"]
     assert e["max_abs_diff"] < 1e-6 and e["n_over_1e_5"] == 0
