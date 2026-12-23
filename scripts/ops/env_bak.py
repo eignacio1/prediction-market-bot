@@ -15,7 +15,7 @@ NAME = ".env.bak_w153_5"          # this file only, by name: never a pattern
 
 def settings(path: Path) -> dict:
     out = {}
-    for line in path.read_text().splitlines():
+    for line in path.read_text().splitlines():  # ledger-read-ok: a small settings file, not a ledger
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             k, v = line.split("=", 1)
