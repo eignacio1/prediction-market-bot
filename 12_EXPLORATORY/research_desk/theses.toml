@@ -111,3 +111,17 @@ measure = "net per contract at the touch after the exact taker fee, clustered by
 consequence = "pass on a forward test: ride arm for the leaf; else hypothesis closed, parked for R&D"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-THIN"
+source = "structure"
+axis = "What"
+locus = "props and team totals, rungs with spread 5c or more"
+mechanism = "A wide-spread rung is mispriced against the fair value built from the tight rungs beside it."
+arm = "any"
+baseline = "no bet"
+candidates = []
+measure = "held-out log-loss gain over the thin mid and net per contract at the touch, clustered by game"
+consequence = "explored 12-22 (W171.4): 0 of 17 cells pass; hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"

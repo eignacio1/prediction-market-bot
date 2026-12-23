@@ -12,9 +12,11 @@ Each builder takes (repo, now, run) and returns a section dict:
 """
 from __future__ import annotations
 
+import gzip
 import json
 import subprocess
 import sys
+from collections import deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -79,6 +81,8 @@ def _iso(dt: datetime | None) -> str | None:
 
 def _mtime(p: Path) -> datetime | None:
     try:
+        if not p.exists():                      # W171.3: compressed by disk_retention (the .gz keeps the mtime)
+            p = p.with_name(p.name + ".gz")
         return datetime.fromtimestamp(p.stat().st_mtime, tz=timezone.utc)
     except OSError:
         return None
@@ -117,6 +121,10 @@ def _worst(states: list[str]) -> str:
 
 def _tail(p: Path, n: int = 60) -> list[str] | None:
     try:
+        gz = p.with_name(p.name + ".gz")
+        if not p.exists() and gz.exists():
+            with gzip.open(gz, "rt", errors="replace") as f:
+                return [ln.rstrip("\n") for ln in deque(f, maxlen=n)]
         with p.open("rb") as f:
             f.seek(0, 2)
             size = f.tell()

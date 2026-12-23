@@ -35,11 +35,11 @@ ALARM_THRESHOLD = 0.90  # fraction of approvals that failed to execute
 def count_events(date_str: str) -> tuple[int, int, bool]:
     """Returns (approved_count, failed_count, vps_reachable)."""
     remote_script = (
-        "import json\n"
+        "import gzip, json, os\n"
         "approved = 0\n"
         "failed = 0\n"
         "try:\n"
-        f"    with open({AUDIT_LOG!r}) as f:\n"
+        f"    with (open({AUDIT_LOG!r}) if os.path.exists({AUDIT_LOG!r}) else gzip.open({AUDIT_LOG + '.gz'!r}, 'rt')) as f:\n"
         "        for line in f:\n"
         f"            if {date_str!r} not in line:\n"
         "                continue\n"

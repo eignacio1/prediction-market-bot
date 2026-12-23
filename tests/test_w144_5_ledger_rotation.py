@@ -327,6 +327,7 @@ AUDITED = {  # file -> proof it goes through io_jsonl's union readers (or does n
     "scripts/combo_box_settle.py": "iter_ledger_lines",              # W169.1: leg p_yes before each public trade, streamed
     "scripts/run_props_arm_orders.py": "ledger_tail_lines", "scripts/d6_read.py": "iter_ledger_lines", "scripts/props_c2_read.py": "iter_ledger_lines",
     "scripts/state_of_the_bot.py": "iter_ledger_lines", "scripts/espn_block_inventory.py": "ledger_tail_lines",
+    "scripts/forward_look_ledger.py": "iter_ledger_lines",          # W171.1: finds them with ledger_files; row times and games only
     "src/prediction_market_bot/pregame_shadow/silent_arms.py": "ledger_tail_lines_bytes",
     "scripts/distance_to_optimum.py": "ledger_files",                 # W146.3 B1H: locates the ledger with ledger_files, reads the tail via silent_arms._tail_lines (segment-aware)
     "scripts/running_inventory.py": "ledger_files",                   # W154.2: the props-shadow ledger is one of the 33 items' evidence; ledger_files + silent_arms._tail_lines (segment-aware), row times only

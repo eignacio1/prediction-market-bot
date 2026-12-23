@@ -134,3 +134,10 @@ def test_ledger_equals_and_file_evidence(tmp_path):
 def test_nfl_arith_cells_are_named_with_the_memory_gate():
     assert set(ri.CELL_GATES) == {f"cell:NFL_{m}/T4NFL-ARITH" for m in ("MONEYLINE", "SPREAD", "GAME_TOTAL", "TEAM_TOTAL")}
     assert all(g == "memory" for g, _ in ri.CELL_GATES.values())
+
+
+def test_w171_3_a_file_nothing_reads_is_gated_no_reader_not_switch():
+    cur = json.loads((REPO / ri.INVENTORY_REL).read_text())
+    muse_off = [i for i in cur["items"] if i["kind"] == "muse_intake" and i["cfg"] == "off"]
+    assert muse_off and all(i["gate"] == ("no_reader" if not i["consumers"] else i["gate"]) for i in muse_off)
+    assert not [i["id"] for i in muse_off if not i["consumers"] and i["gate"] == "switch"]

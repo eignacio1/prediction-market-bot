@@ -32,8 +32,11 @@ def test_new_files_are_allowed(tmp_path, capsys):
 GOOD_HEADER = "**Dependencies:** none.\n**Rules:** Hard Rule 17; `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`.\n"
 
 
-def _blk(n, purpose="DEPTH - rows on the box", end=True):
-    return f"### W9.{n} - block\nPURPOSE: {purpose}\nMETHODS: M1\nwork\n" + ("END OF BLOCK\n" if end else "")
+INPUTS = "Inputs:\n- the rows file in the repo. Repo read, no pull.\n"
+
+
+def _blk(n, purpose="DEPTH - rows on the box", end=True, inputs=INPUTS):
+    return f"### W9.{n} - block\nPURPOSE: {purpose}\nMETHODS: M1\n{inputs}\nwork\n" + ("END OF BLOCK\n" if end else "")
 
 
 def test_well_formed_wave_passes(tmp_path, capsys):
@@ -81,3 +84,22 @@ def test_operator_requested_plumbing_is_not_counted(tmp_path, capsys):
 def test_block_without_methods_line_fails(tmp_path, capsys):
     body = GOOD_HEADER + "### W9.1 - b\nPURPOSE: DEPTH - n\nwork\nEND OF BLOCK\n"
     assert _run(tmp_path, body) == 1 and "METHODS" in capsys.readouterr().out
+
+
+def test_block_without_inputs_or_with_an_empty_list_fails(tmp_path, capsys):
+    for inputs in ("", "Inputs:\n"):
+        rc = _run(tmp_path, GOOD_HEADER + _blk(1, inputs=inputs))
+        assert rc == 1 and "'Inputs:'" in capsys.readouterr().out
+
+
+def test_a_pull_without_a_cost_fails(tmp_path, capsys):
+    for entry in ("- pull the season tape.", "- pull the season tape, 4,000 calls.", "- pulls at 8 req/s.",
+                  "- no pull for the rows; then pull the tape."):
+        rc = _run(tmp_path, GOOD_HEADER + _blk(1, inputs=f"Inputs:\n{entry}\n"))
+        assert rc == 1 and "mentions a pull" in capsys.readouterr().out, entry
+
+
+def test_a_priced_pull_and_a_no_pull_entry_pass(tmp_path, capsys):
+    inputs = ("Inputs:\n- pull the tape: 4,000 calls at\n  8 req/s.\n- pull the schedule, about 20 min.\n"
+              "- No data pull in this block.\n- the open pull request on this branch.\n")
+    assert _run(tmp_path, GOOD_HEADER + _blk(1, inputs=inputs)) == 0

@@ -77,6 +77,8 @@ if str(_SRC_ROOT / "src") not in sys.path:
 if str(_SRC_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(_SRC_ROOT / "scripts"))
 
+from prediction_market_bot.io_jsonl import exists, open_jsonl  # noqa: E402
+
 from reconstruct_mlb_score_diff import load_score_diff_lookup, parse_mlb_ticker, score_diff_for_cycle
 from run_exp_arith_mlb_01 import (  # generic EV/tier/monotonicity/resolution machinery — not ARITH-specific
     ADR_0024_P_THRESHOLD,
@@ -134,9 +136,9 @@ class FlowCycle(NamedTuple):
 def load_cycle_log(path: Path) -> list[FlowCycle]:
     """Parse the GG-067 raw per-cycle JSONL. Malformed lines are skipped."""
     cycles: list[FlowCycle] = []
-    if not path.exists():
+    if not exists(path):
         return cycles
-    with open(path) as fh:
+    with open_jsonl(path) as fh:
         for line in fh:
             line = line.strip()
             if not line:

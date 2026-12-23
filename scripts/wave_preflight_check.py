@@ -35,6 +35,35 @@ NEGATED_RE = re.compile(r"\b(never|not|no|don't|do not|without)\b", re.I)
 CI_WAIT_RE = re.compile(r"done when merged|wait (?:for|on) CI|until CI (?:is )?green|gh pr checks --watch|gh run watch", re.I)
 TIME_DEP_RE = re.compile(r"\b(?:wait until|paste (?:it |this )?after|(?:do not|don't) start until)\b", re.I)
 MODEL_RE = re.compile(r"\b(Opus|Fable)\b")
+# W171.1: every block lists what it reads; a pull states its cost (calls and rate, or minutes) before a terminal starts it.
+PULL_RE = re.compile(r"\bpull(?:s|ed|ing)?\b(?![ -]requests?\b)", re.I)
+NO_PULL_RE = re.compile(r"\b(?:no|not|never|without)\b[^.;:]{0,20}$", re.I)
+MINUTES_RE = re.compile(r"\d\s*(?:min|mins|minutes?)\b", re.I)
+CALLS_RE = re.compile(r"\d[\d,]*k?\s+(?:\w+\s+)?(?:calls?|requests?)\b", re.I)
+RATE_RE = re.compile(r"(?:req|reqs|requests?|calls?)\s*(?:/\s*|per\s+)(?:s|sec|second|min|minute)\b|\d\s*/\s*s\b", re.I)
+
+
+def input_entries(blk: str) -> list[str] | None:
+    """The bullet entries under a block's 'Inputs:' line, wrapped lines joined; None when there is no such line."""
+    lines = blk.splitlines()
+    i = next((n for n, ln in enumerate(lines) if ln.startswith("Inputs:")), None)
+    if i is None:
+        return None
+    out: list[str] = []
+    for ln in lines[i + 1:]:
+        if ln.startswith("- "):
+            out.append(ln[2:].strip())
+        elif out and ln.startswith((" ", "\t")) and ln.strip():
+            out[-1] += " " + ln.strip()
+        else:
+            break
+    return out
+
+
+def unpriced_pull(entry: str) -> bool:
+    if not any(not NO_PULL_RE.search(entry[: m.start()]) for m in PULL_RE.finditer(entry)):
+        return False
+    return not (MINUTES_RE.search(entry) or (CALLS_RE.search(entry) and RATE_RE.search(entry)))
 
 
 def structure_findings(body: str) -> list[str]:
@@ -67,6 +96,12 @@ def structure_findings(body: str) -> list[str]:
                 fix_blocks.append(name)   # a block the operator asked for by name is his call, not window padding
         if not re.search(r"^METHODS:.*\bM[1-9]\b", blk, re.M):
             out.append(f"BLOCK {name} has no 'METHODS:' line naming a METHODS_LIBRARY section (M1-M9; operator 12-21 21:50 PT)")
+        entries = input_entries(blk)
+        if not entries:
+            out.append(f"BLOCK {name} has no 'Inputs:' line followed by at least one '- ' entry (W171.1)")
+        for e in entries or []:
+            if unpriced_pull(e):
+                out.append(f"BLOCK {name} Inputs entry mentions a pull without calls and rate, or minutes: {e[:120]}")
         if "END OF BLOCK" not in blk:
             out.append(f"BLOCK {name} has no 'END OF BLOCK' line")
     if len(fix_blocks) > 1:

@@ -71,15 +71,18 @@ class TestRegistryStartingState:
         assert cell.market_type is MarketType.MLB_PLAYER_PROP_HITS
         assert cell.band is ExecutionBand.T4M_PROJ
 
-    def test_no_cell_is_ruled_out_and_two_have_a_closed_hypothesis_and_no_closed_arm(self):
+    def test_no_cell_is_ruled_out_and_no_arm_is_closed_by_a_losing_look(self):
         """W112.2 (ADR-0077/0078; operator 2026-11-11 16:51 PT): a losing look closes a HYPOTHESIS, not an arm or a cell.
-        The two EXP-037 first-look cells are SHADOW with EXP-037 parked for R&D; every arm stays open."""
+        Cells that lost a look are SHADOW with the hypothesis parked for R&D; every arm stays open. W171.1: 9 EXP-037 NFL cells (all but
+        moneyline) and all 12 EXP-038 NBA game cells."""
         assert cells_by_status(CellStatus.RULED_OUT) == []
         assert not [c for c in MARKET_TYPE_REGISTRY.values() if c.closed_arms]
         closed = {(c.market_type, c.band) for c in MARKET_TYPE_REGISTRY.values() if c.closed_hypotheses}
         assert closed == {
-            (MarketType.NFL_GAME_TOTAL, ExecutionBand.T1_MULTI_DAY),
-            (MarketType.NFL_GAME_TOTAL, ExecutionBand.T2_SAME_DAY),
+            (mt, bd)
+            for mt in (MarketType.NFL_SPREAD, MarketType.NFL_GAME_TOTAL, MarketType.NFL_TEAM_TOTAL, MarketType.NBA_MONEYLINE,
+                       MarketType.NBA_SPREAD, MarketType.NBA_GAME_TOTAL, MarketType.NBA_TEAM_TOTAL)
+            for bd in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY, ExecutionBand.T3_PRE_TIP)
         }
 
     def test_a_losing_look_leaves_every_arm_open(self):

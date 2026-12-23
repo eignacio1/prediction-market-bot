@@ -21,6 +21,8 @@ from pathlib import Path
 from typing import Callable, Optional
 from zoneinfo import ZoneInfo
 
+from prediction_market_bot.io_jsonl import exists, gz_tail_lines
+
 _NOT_STARTED = ("postponed", "cancel", "suspend")
 
 
@@ -131,7 +133,7 @@ SPECS = {
                                      "it died with C2 and S on 12-02 16:39Z (truncated box.json, GG-2035) and no alarm named it"),
     "ride_board": ArmSpec("ride_board", "Ride/fade board (decisions)", 12, 1,
                           "W130.5: cron every 5 min through the NBA/NHL/NFL windows logs a decision row per routed market; a game that "
-                          "started in 12h with no decisions row (logs/ride_board/decisions.jsonl) means the board is dead"),
+                          "started in 12h with no decisions row (logs/ride_board/decisions_<day>.jsonl) means the board is dead"),
     "arm_orders": ArmSpec("arm_orders", "Arm orders (demo forward test)", 12, 1,
                           "W130.5: the router writes an arm_order / arm_would_order / arm_skip row for each routed forecast "
                           "(logs/arm_orders/orders.jsonl); a game that started in 12h with no row of any kind means the order path is dead"),
@@ -386,6 +388,8 @@ def _tail_lines(p: Path, nbytes: int) -> list[str]:
         # by rotation still reports its real last row instead of looking silent
         from prediction_market_bot.io_jsonl import ledger_tail_lines_bytes
         return ledger_tail_lines_bytes(p, nbytes)
+    if not p.exists():          # W171.3: compressed by disk_retention
+        return gz_tail_lines(p, nbytes=nbytes)
     with p.open("rb") as f:
         f.seek(0, os.SEEK_END)
         size = f.tell()
@@ -401,7 +405,7 @@ def last_ts_in_files(files: list[Path], keys=("ts_utc", "ts", "timestamp"), nbyt
     """Newest row timestamp at or before ``until`` (default: no bound; the bound makes as-of replays honest)."""
     best = None
     for p in files:
-        if not p.exists():
+        if not exists(p):
             continue
         for ln in reversed(_tail_lines(p, nbytes)):
             try:
@@ -546,6 +550,9 @@ def _all_sport_starts(repo: Path, now: datetime, fns: Optional[tuple] = None) ->
 def _iter_tail_lines(p: Path, nbytes: int):
     """W157.4: the lines ``_tail_lines`` returns, one at a time (the last ``nbytes`` of the file, the first line dropped when the file
     is longer than that). Same text for any ledger whose rows are separated by ``\n`` / ``\r\n`` (json.dumps rows hold no other separator)."""
+    if not p.exists():
+        yield from gz_tail_lines(p, nbytes=nbytes)
+        return
     with p.open("rb") as f:
         f.seek(0, os.SEEK_END)
         size = f.tell()
@@ -560,7 +567,7 @@ def _iter_tail_lines(p: Path, nbytes: int):
 
 def _t1_last(logs: Path, until: datetime) -> Optional[datetime]:
     p = logs / "audit_mlb.jsonl"
-    if not p.exists():
+    if not exists(p):
         return None
     best = None
     for ln in _iter_tail_lines(p, 12_000_000):   # ~2-3 days of audit rows; PT-/PG- sessions are the T1 pipeline
@@ -751,7 +758,7 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
               (lambda d=d: last_ts_in_files(dir_files(d, "NBAENG_*.jsonl"), until=now)))
           for k, d in props.items()],
         arm("ride_board", lambda: all_s(),
-            lambda: last_ts_in_files([logs / "ride_board" / "decisions.jsonl"], until=now)),
+            lambda: last_ts_in_files(sorted((logs / "ride_board").glob("decisions*.jsonl")), until=now)),
         arm("arm_orders", lambda: all_s(),
             lambda: last_ts_in_files([logs / "arm_orders" / "orders.jsonl"], until=now)),
         arm("nba_combo_shadow", when_installed(combo, lambda: nba_eng_s()),

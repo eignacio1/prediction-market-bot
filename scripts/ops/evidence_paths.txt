@@ -19,8 +19,10 @@ logs/t4_mlb_totals_outcome_store.jsonl
 logs/t4_mlb_fill_status.jsonl
 logs/t1_mlb_fill_status.jsonl
 logs/t4_mlb_cycle_log.jsonl
+logs/t4_mlb_cycle_log.jsonl.gz
 logs/t4_position_trajectories.jsonl
 logs/audit*.jsonl
+logs/audit*.jsonl.gz
 logs/demo_fill_policy.jsonl
 logs/spread_observations.jsonl
 logs/paper_portfolio*.json

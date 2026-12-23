@@ -94,7 +94,6 @@ scripts/mlb_engine_manifest.py::build::pd.read_parquet = 1 one-off
 scripts/mlb_opening_day_preflight.py::preflight::pd.read_parquet = 1 one-off
 scripts/multileg_coherence.py::cmd_measure::json.load = 2 one-off
 scripts/multileg_coherence.py::load_meta::json.load = 1 one-off
-scripts/nba_combo_shadow.py::make_forecaster::read_text = 1 recurring
 scripts/nba_engine_coverage_read.py::read_jsonl::read_text = 1 one-off
 scripts/nba_factors_first_read.py::load::pd.read_parquet = 1 one-off
 scripts/nba_lineup_window_capture.py::load_state::read_text = 1 recurring

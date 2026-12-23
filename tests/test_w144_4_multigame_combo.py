@@ -160,6 +160,7 @@ def test_day_budget_resets_on_a_new_utc_date():
 # ---- main(): OFF writes nothing new; ON writes the own ledger only ----
 class _FC:
     games = {"1": {"date": "2026-11-23"}}
+    _draws: dict = {}
     def kickoff_for_event(self, ev):
         suf = ev.split("-", 1)[1]
         return (NOW + timedelta(minutes={A: 30, B: 100}[suf]), "x") if suf in (A, B) else None
@@ -180,14 +181,15 @@ def _run_main(monkeypatch, tmp_path, env):
         return [m for m in page if keep(m)]
     monkeypatch.setattr(W, "fetch_open_combos", fake_fetch)
     monkeypatch.setattr(W, "make_forecaster", lambda raw, now: _FC())
+    monkeypatch.setattr(W, "make_tip_for", lambda raw: lambda suf: (t := _FC().kickoff_for_event("KXNBAPTS-" + suf)) and t[0])
     monkeypatch.setattr(W, "game_draws", lambda fc, suf, n, now=None: (_g(5), None))
     assert W.main(["--no-refresh", "--out", str(tmp_path), "--now", NOW.isoformat()]) == 0
     return calls
 
 
-def test_main_off_uses_the_old_fetch_call_and_writes_no_multigame_ledger(monkeypatch, tmp_path):
+def test_main_off_compacts_while_paging_and_writes_no_multigame_ledger(monkeypatch, tmp_path):
     calls = _run_main(monkeypatch, tmp_path, {"PM_MULTIGAME_COMBO": None})
-    assert calls == [{"keep": True, "project": False}]
+    assert calls == [{"keep": False, "project": True}]
     assert (tmp_path / "NBA_SAME_GAME_COMBO.jsonl").exists() and not (tmp_path / W.MULTI_LEDGER).exists()
 
 

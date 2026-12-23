@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(HERE))
-from prediction_market_bot.io_jsonl import glob_ledger_files, iter_ledger_lines  # noqa: E402
+from prediction_market_bot.io_jsonl import glob_ledger_files, iter_ledger_lines, resolve  # noqa: E402
 
 SPORTS = ("NBA", "NFL", "NHL", "MLB")
 OUT_REL = "04_EXECUTION/STATE_OF_THE_BOT.md"
@@ -71,7 +71,7 @@ ARM_GLOBS = {
     "combo_rfq_demo": ["exp_output/COMBO_RFQ_DEMO/*.jsonl"],
     "nhl_inplay_shadow": ["data/shadow/nhl_inplay/*.jsonl"],
     "nfl_inplay_shadow": ["data/shadow/nfl_inplay/*.jsonl"],
-    "ride_board": ["logs/ride_board/decisions.jsonl"],
+    "ride_board": ["logs/ride_board/decisions*.jsonl"],
 }
 TS_KEYS = ("ts_utc", "ts", "timestamp", "logged_at")
 
@@ -93,7 +93,7 @@ def count_rows(files: Iterable[Path], now: datetime) -> dict:
     lo24, lo7 = now - timedelta(hours=24), now - timedelta(days=7)
     for p in files:
         try:
-            if datetime.fromtimestamp(p.stat().st_mtime, timezone.utc) < lo7:
+            if datetime.fromtimestamp(os.stat(resolve(p)).st_mtime, timezone.utc) < lo7:   # plain or .gz (W171.3)
                 continue
             # W144.5: segments (rotated EXP-047 days) then the live file; an unrotated file reads exactly as before
             for line in iter_ledger_lines(p):

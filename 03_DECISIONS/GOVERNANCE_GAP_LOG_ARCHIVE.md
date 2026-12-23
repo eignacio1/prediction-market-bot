@@ -8170,6 +8170,7 @@ W131.2, 2026-11-28. CI `test` on PR #609 failed `tests/test_tensions.py::test_ev
 W133.1, 2026-11-29. W132.1 read the box as "behind origin/main, but no file a service uses differs" and concluded the box would not pull a cron-only change (#617). Reading `scripts/ops/vps_deploy.sh` in full shows that conclusion was wrong: the box pulls on ANY change outside its docs-only roots (`03_DECISIONS/ 04_EXECUTION/ 11_MEMORY_HANDOFF/ 00_ADMIN/ 02_ARCHITECTURE_DESIGN/ 05_RESEARCH_EXPERIMENTS/ 07_TEST_VALIDATION_EVIDENCE/ 08_MODEL_RISK_GOVERNANCE/ 01_SPEC/`); #617 was on the box within one 5-minute tick. The defect was the reader: `deploy_truth.head_lag` counted only files a service uses, so a cron-only script change could sit behind origin/main with no alarm.
 
 **RESOLVED W133.1, 2026-11-29.** `head_lag` now counts every changed file outside the same docs-only roots (a test pins the list to the array in `vps_deploy.sh`) and alarms after 45 min; docs-only differences read BEHIND_UNRELATED. Tests: `tests/test_deploy_truth.py` (17 pass with the arm_orders test).
+
 ### GG-2021 — mlb_board_arm_date raised a false FAIL in the off-season: opening_day() returned the 2026 opening day on 2026-11-29
 **Status:** RESOLVED · **Severity:** LOW
 
@@ -8199,6 +8200,7 @@ W138.1, 2026-12-03, from the Q1 sweep (`daily_breaker`, `MAX_DAILY_LOSS_PCT` in 
 W138.3c, 2026-12-03. `site.api.espn.com` scoreboard and summary return 403 from the box for any user agent (`cdn.nba.com` too). `run_nba_engine_props_shadow.refresh` therefore writes `tips.json` = `{}`, so the NBA combo shadow logs `rows 0, games 0` hourly and the props shadows skip every market as `no_kickoff` (`written: {}`); box scores stopped refreshing. This is what holds the SURFACE BUDGET RED (silent arm "NBA combo pot-of-gold shadow", 25.5 h at the 05:08Z read) and blocked `evidence_weekly_install`. The refresh also re-requests every date since 2026-10-20 on each hourly run (~45 scoreboard calls) from three crons; unconfirmed as the trigger. Probe: `site.web.api.espn.com` answers 200 with the same scoreboard / summary schema. **Proposed fix (not applied: the auto-mode classifier twice refused the edit):** `_get` tries the second host after the first fails (`ESPN_HOSTS`), with three tests; and fetch only dates from today-3 instead of the whole season. Needs the operator to allow that edit. Related: GG-163 (earlier ESPN block on the box).
 
 **W139.1 update (2026-12-04, supersedes the proposed fix above; the operator decided 12-03 16:33 PT: no routing around the block).** Tip times: restored from a vendored schedule (`data/reference/nba_schedule_2026_27.json`, PR #672) and `refresh()` now ends its ESPN pass at the first 403 instead of retrying ~45 dates (no second host). Box read 12-04 01:34Z: probes `site.api.espn.com` NBA and NFL scoreboard 403, `cdn.nba.com` 403, `sports.core.api.espn.com` 200 (not used). Still open under this entry: box scores and every other ESPN consumer, split into GG-2036 (NBA box scores), GG-2037 (NFL), GG-2038 (legacy NBA paper, lineup window), GG-2039 (MLB, March), GG-2040 (the vendored schedule's limits); the C2 / S / PAM5 silence was a separate cause, GG-2035. **Close when** ESPN lets the box back in, or each of GG-2036..2039 has a permitted source or an accepted stale limit.
+
 ### GG-2035 — EXP-047-C2 / S / PAM5 died on a truncated `box.json`: three crons rewrite it non-atomically and the :39 run re-read it once per challenger (W139.1)
 **Status:** RESOLVED · **Severity:** HIGH
 
@@ -9905,6 +9907,7 @@ W141.4, 2026-12-04. Found while locating a board_v2 library source for the v3 ch
 **Opened:** 2026-12-08 · W152.3 · **Pillar:** DEPTH
 **What:** W152.3's registry audit by import path found that only the NHL goalie snapshots (`L3-snapshots/nhl/goalies-*.jsonl`, read by `filters/nhl_depth.py`) and the NBA referee register (`L3-split/nba/referees-2025-26`, read by `nba_depth.build_profiles`) have a reader. `scripts/nhl_muse_fetch.py` fetches NHL `refs-*.jsonl` but no code opens it; `Archive.snapshots()` (NBA `lineups-*`, `refs-*`) has no caller; the default depth supply passes no lineup or crew snapshot, so S3 / S5 leaves are `unknown`. No registry spoke maps to the snapshot files. Separately, `muse_nhl_xg_lines_edge_sources` had `files = []` and its card covers R-080 definitions: the game-level xG rows are chunks C-1378..C-1751 at `L3-split/nhl/splits/` (about 35 GB), now documented in `12_EXPLORATORY/archive_nhl_xg/COVERAGE.md`.
 **Fix (not done here):** give the snapshot files a registry spoke and either wire a supplier (S3 / S5, NHL officials@game) behind its own default-OFF key or stop fetching `refs-*` on the box. Muse's rows stay orphans until then (`muse_nhl_officials_coaches`).
+
 ### GG-2074 — 19 built items have no evidence path, so they cannot count as running (found by W154.2)
 **Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/running_inventory.py NO_PATH reasons enforced by test; ticket B-247; telemetry bookkeeping, no defect) · **Severity:** LOW
 **Opened:** 2026-12-09 · W154.2 · **Pillar:** PLUMBING (RUNNING R1 / R2, B-203)
@@ -9919,6 +9922,7 @@ W141.4, 2026-12-04. Found while locating a board_v2 library source for the v3 ch
 **What:** Count of 2026-12-09 22:23Z (floor, 100,000 combos seen of a longer list): 3,950 open NHL-only combos span 2+ games (median 6 legs), 37 show an ask. The NHL engine has a goal simulator and `price_board` but no leg parser, no per-game draws exposed to a combo pricer, and 68% of the legs are player props (goals 41%, points 19%, assists 6%, first goal 1%) it does not price. Team-level legs (moneyline / total / spread) are at most 32% of legs; the share of combos with EVERY leg team-level is unmeasured. W156.4 built NFL only. This is a build-size judgment, not the block's rule-4 cut (NFL's draws ARE exposed); the PREREG draft names NHL a declared, inactive third stratum.
 **Fix:** a NHL leg parser + per-game draws from `nhl_engine.goals`, a combo writer with the same rule as `nfl_multigame_combo_shadow.py`; first measure the all-team-legs share on a fresh count. Not before the NFL / NBA strata have a row.
 **Measure:** BREADTH B4 (NHL parlay family logging).
+
 ### GG-2150 — NHL board draws key periods 1, 2, 3, "OT" but `legs.py` / `price.py` read "1P".."3P", so every NHL period leg prices as `period_not_in_draws` (found by W161.5)
 **Status:** RESOLVED (2026-12-22, W169.7: 31e0154; board_draws/producers.py:36,128; tests/test_w161_3_board_producer.py; period keys fixed) · **Severity:** MEDIUM
 **Opened:** 2026-12-17 · W161.5 · **Pillar:** BREADTH (B1/B4: NHL period families, 8 series open 12-16) / PLUMBING
@@ -9978,6 +9982,7 @@ W141.4, 2026-12-04. Found while locating a board_v2 library source for the v3 ch
 **Opened:** 2026-12-21 · W167.4 · **Pillar:** DEPTH (D6)
 **What:** `board_anchor/engine_draws.py` and `scripts/board_draws_produce.py` defaulted the NBA raw path to `data/raw/nba`; the schedule is in `exp_output/NBA_EVENTS/raw`.
 **Fix:** default changed in both.
+
 ### GG-2164 — NFL draws key players by gsis id, the pricer looks them up by Kalshi code: every NFL player-prop rung misses
 **Status:** RESOLVED (W168.1, 2026-12-21; verified locally, not on the box) · `producers._key_by_code` re-keys NFL players by Kalshi code, with a test; NFL run on 26DEC24HOUPHI shows `ok` on REC and RECYDS rungs · **Severity:** HIGH (NFL prop engine price and the routed engine_rung shape never applied)
 **Opened:** 2026-12-21 · W167.2 · **Pillar:** EXECUTION / BREADTH
@@ -10131,3 +10136,24 @@ W141.1, 2026-12-04. `filter_supply.default_supply()` passes `pam_inputs` (NHL on
 
 **W156.1 / 156.1-A (2026-12-09; built, NOT run):** (a) mechanism answered from code and 154.1's result (`12_EXPLORATORY/demo_liquidity_why/ANSWER.md`): the limit is the production own-side best bid (unauthenticated `_get` -> production), the order is a plain GTC limit with no post-only flag, so a demo ask at or below that price crossed it; 191 of 225 fills 11-29..12-08 were taker, 99% on 11-29, all within 1 s, every one with an external print at its price. (b) withdrawal vs consumption stays OPEN: `demo_liquidity_read` has no result on main, and its box task runs TAPE only to 12-02 (script default) while fills fell off 12-02..12-03; added `demo_liquidity_read_tape_1208` (`--tape-to 2026-12-08`), TO RUN by the window. (c) no demo-priced-arm PREREG draft yet: Earl's condition (depleted, or crossing persists) is not established by 154.1 (taker fills 0-1 a day from 12-04). (d) `prod_counterfactual_fill_read --variants` (placement variants on production candles) built, TO RUN after Look 3: `12_EXPLORATORY/placement_counterfactual/INPUTS_POST_LOOK3.md`.
 **W157.3 (2026-12-10; built and fixture-tested, NOT run):** `scripts/e1_restated_read.py` (box task `e1_restated_read`, TO RUN after 04Z) restates E1 per book x day since 11-06 from the demo `/portfolio/orders` and `/portfolio/fills` endpoints (authenticated; each pull prints the oldest row the venue returns, so unmeasured days are named), with the LOCAL log's placed count beside it, and reports the earned leaf's taker orders and the demo book NOW against the PRODUCTION taker price. Published-number comparison table: `12_EXPLORATORY/e1_restated/E1_RESTATED.md`. Does not close GG-2073 (the cause of the withdrawal stays open).
+
+### GG-2054 — The Mac's root checkout sat on branch w120-2-candidate-arms, 1,105 commits behind main: two "vanished" blocks (W139.2, W142.5) committed there and never reached main (SW-10, 12-05)
+**Status:** RESOLVED (2026-12-22, SW-12: folder moved from w120-2-candidate-arms, 1,930 behind, to main at 13ca67e, 0 behind; index equals target; old HEAD on branch backup/local-w120-2-20261222, 23 files in _local_backup_20261222; the guard has been on main since e7d1457; the refresh is now step 6d of /strategic-handoff) · **Severity:** HIGH
+
+**2026-12-22 (W169.6), still OPEN:** the guard is on main (e7d1457; .claude/commands/session-start.md and scripts/new_session_worktree.sh call --session-start; tests/test_w146_4_plumbing.py passes) but does not protect the root checkout, which is still on w120-2-candidate-arms, 1,873 commits behind, running an old session_guard.sh with no such check. Blocked by: the operator's OK to move that checkout.
+**Opened:** 2026-12-05 · SW-10, from W145.1's note ("your checkout was 1,089 commits behind main")
+**What:** `~/Documents/Claude/Projects/Prediction Markets` is on `w120-2-candidate-arms` (base 30a48ca), 1,105 behind origin/main, with 5 local commits (W125.1 close, W139.2 x2, W142.5 x2) and 23 uncommitted files from older sessions. A terminal that skips Step 0's worktree commits onto it and its push never lands; that is how W139.2 and W142.5 "vanished". Rescue copy: branch `rescue/mac-w120-2-20261205` (patches + uncommitted files; never merged). The Mac also holds ~15 prunable stale worktrees.
+**Update (GA stray sweep, 2026-12-05):** stray-worktree / branch part DONE: worktrees 308 -> 151 (157 removed: clean, HEAD in origin/main, 24 h old, no ignored data), local branches 701 -> 491 (210 `git branch -d`), remote 13 -> 12; nothing forced. Kept lists: `03_DECISIONS/STRAY_KEPT_2026-12-05.md`. The root-checkout part stays OPEN for the operator.
+**Fix:** move the root checkout onto main (needs the operator's OK: it changes files on his Mac); prune the stale worktrees; session_guard.sh refuses to run a block from a checkout not at origin/main.
+
+### GG-2166 — NBA draws producer builds 0 games on the box: the raw files it loads are not there
+**Status:** RESOLVED · **Severity:** HIGH (the scheduled NBA step will fail every day until fixed)
+**Opened:** 2026-12-21 · W168.1 · **Pillar:** BREADTH
+**What:** box result `20261222T040659Z_board_draws_scratch_run`: NBA built 0 of 3, `ValueError: No objects to concatenate` on every game.
+Inferred cause (not verified on the box): `nba_engine/live.py` `load_history` finds no schedule / team_box parquet under `NBA_EVENTS/raw`.
+GG-2163 pointed the default there, and the live `nba_engine` crons pass the same `--raw`; what that directory holds on the box was not listed.
+**Fix:** put the raw files the loader needs on the box, or point the loader at what the box holds.
+**Close when:** a box NBA producer run writes draws for its next slate.
+**Measure:** NBA games with draws on the box (0 / 3 on 12-22).
+**Resolved 2026-12-21 (W169.3):** box result `20261222T051905Z_board_draws_scratch_run`: NBA built 3 of 3 and wrote 3, peak RSS 220 MB. Cause (inferred from timing): the producer default `data/raw/nba` held no parquet until b339a26 (GG-2163, merged 04:05Z) moved it to `exp_output/NBA_EVENTS/raw`; the failing run at 04:07Z most likely ran before the box deployed it. On-demand refresh of the current-season table: box key `nba_current_season_refresh` (the 12:33Z and 15:46Z crons already run it).
+

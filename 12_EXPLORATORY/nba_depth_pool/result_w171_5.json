@@ -1,0 +1,315 @@
+{
+ "funnel": {
+  "moneyline_markets": 397,
+  "rot_players": 10380,
+  "rot_players_mapped": 10380,
+  "games": 519,
+  "games_no_schedule_match": 0,
+  "games_tip_differs_2h": 0,
+  "spread_markets": 8309,
+  "spread_noquote": 490,
+  "spread_outband": 4154,
+  "spread_badquote": 29,
+  "total_markets": 5930,
+  "total_noquote": 226,
+  "total_outband": 1583,
+  "total_badquote": 1
+ },
+ "coverage": {
+  "all": {
+   "games": 519,
+   "pam_side": 1.0,
+   "pam_total": 1.0,
+   "rest_side": 1.0,
+   "rest_total": 1.0
+  },
+  "fit": {
+   "games": 225,
+   "pam_side": 1.0,
+   "pam_total": 1.0,
+   "rest_side": 1.0,
+   "rest_total": 1.0
+  },
+  "judge": {
+   "games": 294,
+   "pam_side": 1.0,
+   "pam_total": 1.0,
+   "rest_side": 1.0,
+   "rest_total": 1.0
+  },
+  "leaf_games_judge": {
+   "pam_side": {
+    "creator>wing": 44,
+    "wing>wing": 38,
+    "big>creator": 36,
+    "wing>creator": 35,
+    "creator>creator": 32,
+    "wing>big": 31,
+    "big>wing": 30,
+    "creator>big": 27,
+    "big>big": 20,
+    "mixed>big": 1
+   },
+   "pam_total": {
+    "wing": 121,
+    "creator": 94,
+    "big": 79
+   },
+   "rest_side": {
+    "neither_b2b": 233,
+    "home_b2b_only": 26,
+    "away_b2b_only": 23,
+    "both_b2b": 12
+   },
+   "rest_total": {
+    "normal_density": 183,
+    "home_dense": 51,
+    "away_dense": 41,
+    "both_dense": 19
+   }
+  }
+ },
+ "ml_outcome_mismatch": [
+  0,
+  397
+ ],
+ "base_arms": {
+  "moneyline T1": {
+   "arm": "no_bet",
+   "ride": -0.0405,
+   "fade": -0.0051,
+   "fit_games": 45
+  },
+  "moneyline T2": {
+   "arm": "ride",
+   "ride": 0.0181,
+   "fade": -0.0596,
+   "fit_games": 76
+  },
+  "moneyline T3": {
+   "arm": "ride",
+   "ride": 0.0589,
+   "fade": -0.088,
+   "fit_games": 80
+  },
+  "spread T1": {
+   "arm": "no_bet",
+   "ride": -0.0433,
+   "fade": -0.0058,
+   "fit_games": 225
+  },
+  "spread T2": {
+   "arm": "no_bet",
+   "ride": -0.0355,
+   "fade": -0.0202,
+   "fit_games": 225
+  },
+  "spread T3": {
+   "arm": "ride",
+   "ride": 0.0782,
+   "fade": -0.1311,
+   "fit_games": 48
+  },
+  "total T1": {
+   "arm": "no_bet",
+   "ride": -0.013,
+   "fade": -0.0371,
+   "fit_games": 225
+  },
+  "total T2": {
+   "arm": "no_bet",
+   "ride": -0.0171,
+   "fade": -0.0371,
+   "fit_games": 225
+  },
+  "total T3": {
+   "arm": "no_bet",
+   "ride": -0.0519,
+   "fade": -0.0076,
+   "fit_games": 33
+  }
+ },
+ "base_net": {
+  "games": 294,
+  "mean": 0.009149777416045784,
+  "lo": -8.178510625678777e-05,
+  "hi": 0.01847059034224801,
+  "sd": 0.08207757806013974,
+  "detectable": 0.013403212371386525
+ },
+ "base_bet_share": 0.18289089445301931,
+ "fit_games": 225,
+ "judge_games": 294,
+ "judge_rows": 4394,
+ "depth": {
+  "diff": {
+   "games": 294,
+   "mean": -0.005701288938986766,
+   "lo": -0.013248141936921747,
+   "hi": 0.0020617017325572254,
+   "sd": 0.06726783167146755,
+   "detectable": 0.01098479091323501
+  },
+  "net": {
+   "games": 294,
+   "mean": 0.0034484884770590177,
+   "lo": -0.007656640800783453,
+   "hi": 0.014378126671057898,
+   "sd": 0.09602284672817177,
+   "detectable": 0.015680465208899864
+  },
+  "bet_share": 0.4390900356886751,
+  "splits_with_nonzero_spread": 14,
+  "split_tests": 24,
+  "combos": 182,
+  "combos_changed": 29,
+  "combos_changed_to_bet": 25,
+  "moves": {
+   "ride->no_bet": 4,
+   "ride->fade": 2,
+   "no_bet->fade": 16,
+   "no_bet->ride": 7
+  },
+  "judge_rows_changed": 1514,
+  "games_with_changed_value": 275,
+  "diff_by_family": {
+   "moneyline": {
+    "games": 196,
+    "mean": -0.0022926275510204083,
+    "lo": -0.020916028826530614,
+    "hi": 0.01920766275510205,
+    "sd": 0.14367766985725128,
+    "detectable": 0.028735533971450254
+   },
+   "spread": {
+    "games": 294,
+    "mean": -0.003002701727989726,
+    "lo": -0.009176496488695061,
+    "hi": 0.0028962177742905856,
+    "sd": 0.052673027757975964,
+    "detectable": 0.008601469414299715
+   },
+   "total": {
+    "games": 294,
+    "mean": -0.008280200118777675,
+    "lo": -0.021963234489390998,
+    "hi": 0.004638261505945631,
+    "sd": 0.11829263621414465,
+    "detectable": 0.01931710660355528
+   }
+  }
+ },
+ "pam_alone": {
+  "diff": {
+   "games": 294,
+   "mean": -0.005179751691749655,
+   "lo": -0.01246442548007877,
+   "hi": 0.002259023869397627,
+   "sd": 0.06466433269274514,
+   "detectable": 0.010559641310319876
+  },
+  "net": {
+   "games": 294,
+   "mean": 0.003970025724296129,
+   "lo": -0.006772470431993107,
+   "hi": 0.014926017818535154,
+   "sd": 0.09401353423060418,
+   "detectable": 0.015352345852044006
+  },
+  "bet_share": 0.40526677500467007,
+  "splits_with_nonzero_spread": 10,
+  "split_tests": 12,
+  "combos": 182,
+  "combos_changed": 24,
+  "combos_changed_to_bet": 20,
+  "moves": {
+   "ride->no_bet": 4,
+   "ride->fade": 2,
+   "no_bet->ride": 8,
+   "no_bet->fade": 10
+  },
+  "judge_rows_changed": 1345,
+  "games_with_changed_value": 244,
+  "diff_by_family": {
+   "moneyline": {
+    "games": 196,
+    "mean": -0.0022926275510204083,
+    "lo": -0.020916028826530614,
+    "hi": 0.01920766275510205,
+    "sd": 0.14367766985725128,
+    "detectable": 0.028735533971450254
+   },
+   "spread": {
+    "games": 294,
+    "mean": -0.001357366732489699,
+    "lo": -0.006110751198127144,
+    "hi": 0.0035414457383915136,
+    "sd": 0.041826948421446526,
+    "detectable": 0.006830312075350287
+   },
+   "total": {
+    "games": 294,
+    "mean": -0.008280200118777675,
+    "lo": -0.021963234489390998,
+    "hi": 0.004638261505945631,
+    "sd": 0.11829263621414465,
+    "detectable": 0.01931710660355528
+   }
+  }
+ },
+ "rest_alone": {
+  "diff": {
+   "games": 294,
+   "mean": -0.0010940587652109046,
+   "lo": -0.004247813769855237,
+   "hi": 0.0017791657963025,
+   "sd": 0.025794040878587953,
+   "detectable": 0.004212149237135412
+  },
+  "net": {
+   "games": 294,
+   "mean": 0.008055718650834879,
+   "lo": -0.0016915800087493006,
+   "hi": 0.01767503966584089,
+   "sd": 0.08599835265205419,
+   "detectable": 0.014043472181163814
+  },
+  "bet_share": 0.2952278469385312,
+  "splits_with_nonzero_spread": 4,
+  "split_tests": 12,
+  "combos": 182,
+  "combos_changed": 10,
+  "combos_changed_to_bet": 10,
+  "moves": {
+   "no_bet->fade": 10
+  },
+  "judge_rows_changed": 548,
+  "games_with_changed_value": 233,
+  "diff_by_family": {
+   "moneyline": {
+    "games": 196,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "sd": 0.0,
+    "detectable": 0.0
+   },
+   "spread": {
+    "games": 294,
+    "mean": -0.003091388589162766,
+    "lo": -0.010704365684453722,
+    "hi": 0.003929247842090367,
+    "sd": 0.06264283055061333,
+    "detectable": 0.010229531392842136
+   },
+   "total": {
+    "games": 294,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "sd": 0.0,
+    "detectable": 0.0
+   }
+  }
+ }
+}

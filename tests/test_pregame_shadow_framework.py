@@ -251,7 +251,11 @@ def test_nfl_pregame_cells_shadow_and_inplay_untouched():
                 # W112.2: EXP-037 first look (rule 5.1): SHADOW, hypothesis closed (no arm), still logging.
                 assert c.status is CellStatus.SHADOW and c.closed_hypothesis_ids == ("EXP-037",) and not c.closed_arm_names and c.measured_date and c.reason, (mt, b)
                 continue
-            assert c.status is CellStatus.SHADOW and c.citing_decision == "EXP-037", (mt, b)
+            if mt is not MarketType.NFL_MONEYLINE:
+                # W171.1: the n=150 look, read 2026-12-22: same W112.2 reading for spread, team total and game total T3.
+                assert c.status is CellStatus.SHADOW and c.closed_hypothesis_ids == ("EXP-037",) and not c.closed_arm_names and c.measured_date and c.reason, (mt, b)
+                continue
+            assert c.status is CellStatus.SHADOW and c.citing_decision == "EXP-037" and not c.closed_hypotheses, (mt, b)
         # W130.1: T4NFL-ARITH / T4NFL-FLOW promoted to SHADOW (EXP-NFLINPLAY-001), no orders
         for tb in (ExecutionBand.T4NFL_ARITH, ExecutionBand.T4NFL_FLOW):
             assert get_cell(mt, tb).status is CellStatus.SHADOW and get_cell(mt, tb).citing_decision == "EXP-NFLINPLAY-001"
