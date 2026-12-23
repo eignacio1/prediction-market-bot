@@ -1,10 +1,56 @@
 # G6 Gate Checklist — Release to Live Capital
 
+**Last reviewed:** 2026-12-23 (W174.6: status table added against ADR-0076, repo only)
+
+## Status on 2026-12-23: live capital is NOT cleared
+
+**The gate is now ADR-0076 (accepted 10-27): one (book, sport) at a time.** The tiers below are the NBA Finals 2026 design and no longer decide G6.
+No box was read for this table; evidence is the repo.
+
+| ADR-0076 line | Verdict | Evidence |
+|---|---|---|
+| A (book, sport) cell WINS at its pre-registered judged n, demo fills only | **Not met** | ADR-0076 table: no book qualifies (MLB T4M-PROJ 177 fills, -$0.21; MLB T1 85 fills, -$1.50; others not assessable). No durable edge shown (`12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md`) |
+| 3.1 Exposure gate enforcing on every order path | **Met in code** | `c4_risk_engine/exposure_gate.py` `GATE_MODE = "enforce"`; GG-1082 RESOLVED, GG-441 RESOLVED |
+| 3.2 Tail fits exist for the book, or the limit is blank with a reason | **Not met** | No qualifying book; shadow books have no fill-priced per-game P&L (GG-1191 OPEN) |
+| 3.3 DS sign-off and operator acceptance of the limit table | **Not met for any book** | No book has been presented (APR-0008, APR-0009 PENDING) |
+| Per-game cap | **Not met** | Blank in ADR-0076 |
+| Per-event cap $500 | **Met, flagged** | `risk.py` `_HARD_LIMITS`; its depth rationale is stale (GG-1192 OPEN) |
+| Daily loss 15%, drawdown 20%, deployment 60% | **Met in code** | `risk.py` |
+| Kelly stays 0 | **Met for live arm paths** | `execution_bands.py`; non-zero provisional values only on bands with no ACTIVE cell |
+
+| Old line (below) | Verdict | Evidence |
+|---|---|---|
+| I-1 to I-7 invariants | Not applicable | Rules for scoring the NBA Finals book |
+| T0-A EXP-017 Part B positive EV | Not met | Never confirmed; GG-004 closed as superseded (12-22, ADR-0076 and APR-0024) |
+| T0-B production price discovery in paper mode | **Met** | `tests/test_kalshi_client.py` passes (62 tests, 12-23) |
+| Floors: T1 >= 66, T4 >= 50, 5 game nights | Not applicable | Replaced by the judged n of each pre-registration |
+| T1-A pipeline error rate <= 5% | Not met (not measured) | No current measurement; GG-014 PARTIALLY RESOLVED |
+| T1-B no duplicate client_order_id | Not met (not measured) | Key exists in `kalshi_client.py`; no venue-side readback |
+| T1-C resolution >= 85% | Not met (not measured) | No current measurement |
+| T1-D audit completeness | Not met (not measured) | No current measurement |
+| T2-A to T2-D (T1) | Not applicable | NBA Finals book |
+| T2-A to T2-D (T4) | Not applicable | Was already marked "not G6" |
+| T3-A per bet <= $500 | Met in code; not measured on a book | exposure gate, `risk.py` |
+| T3-B drawdown < 15% | Not met (not measured) | No qualifying book; code kills at 20% |
+| T3-C rejection rate 20-80% | Not applicable | NBA Finals pipeline |
+| T3-E deployed <= cash | Met in code; not measured on a book | ADR-0026 |
+| T-AGG-A, T-AGG-B | Not applicable | Was already marked "not G6" |
+| T-117 Kalshi document reads | Not met (no record found) | GG-003 RESOLVED by another path |
+| GG-014 | Not met | PARTIALLY RESOLVED |
+| GG-020 | Not applicable | ACCEPTED UNCERTAINTY |
+| GG-033 | **Met** | RESOLVED (the summary below still says OPEN) |
+| ADR-0005 DS sign-off; APR-0008; APR-0009 | Not met | PENDING in `00_ADMIN/APPROVALS_REGISTER.md` |
+
+---
+
+*Everything below is the earlier record, text unchanged.*
+
+
 **Purpose:** Mechanical, per-criterion evidence checklist for the G6 promotion decision.  
 **Gate:** G6 Release (live capital authorization)  
 **Formal approval required:** APR-0008 (final validation report) + APR-0009 (live capital authorization)  
 **Evidence standard:** APR-0017 (2026-06-01) as amended by APR-0019 (2026-06-09) + ADR-0028 (PENDING DS sign-off)  
-**Last reviewed:** 2026-06-15 SESSION 63 (baseline RATIFIED at true figure — see ratification block at end)  
+**Earlier review:** 2026-06-15 SESSION 63 (baseline RATIFIED at true figure — see ratification block at end)  
 **Owner:** DS — Earl Ignacio  
 
 **Sequential rule:** Tier 0 must pass before any other tier evidence counts. Failure in any tier halts G6 regardless of results in subsequent tiers.
