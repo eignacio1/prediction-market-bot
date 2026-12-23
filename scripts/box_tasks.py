@@ -154,6 +154,9 @@ TASKS: dict[str, str] = {
     "d6_trace_read": f"{PY} scripts/d6_trace_read.py",  # W115.3 B-091, read-only: one game per sport through the seven layers
     # SW-9 2026-11-18: the last healthcheck run's FAIL / WARN lines (read-only). A RED budget refused an approved install (Hard
     # Rule 14) and no read task showed which check failed.
+    # SW-12 12-23: the leftover .env copy that keeps the health check RED. check prints names only; remove deletes that one file, only if .env holds all of it.
+    "env_bak_check": f"{PY} scripts/ops/env_bak.py check",
+    "env_bak_remove": f"{PY} scripts/ops/env_bak.py remove",
     "health_read": "awk '/^=== VPS Health Check/{buf=\"\"} {buf=buf $0 \"\\n\"} END{printf \"%s\", buf}' logs/health.log | grep -E '^(=== |\\[FAIL\\]|\\[WARN\\])'",
     # W117.3: run the healthcheck exactly as its cron line does (same env export, appends to logs/health.log), then print the run's lines.
     # Not read-only in the strict sense: it appends one run to logs/health.log, which is what the cron does every day.
