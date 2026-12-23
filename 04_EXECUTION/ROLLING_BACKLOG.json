@@ -1,6 +1,6 @@
 {
   "about": "The rolling backlog: every piece of work in scope, in one ordered list (operator 2026-10-30 08:26 PT: \"a rolling backlog of tickets ... so you (as well as any future windows) have a birds eye view of what needs to be addressed and we can move tickets up or back accordingly dependent on my mandates or what the project needs ... it puts all blocks in scope at once\"). Maintained ONLY by the strategic window, at every wave close and whenever the operator moves a ticket. Terminals never edit it; they report in their handoff and the window moves the ticket. A wave's blocks are drawn from the top of NOW and NEXT by lane. Shown on the Visual Dashboard (/visual).",
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-23",
   "ranking": [
     "1 market-anchored pricing (10-21)",
     "2 one engine per sport (10-13)",
@@ -1284,10 +1284,10 @@
       "status": "NOW",
       "lane": "quant",
       "rank": "execution",
-      "wave": "167",
+      "wave": "172",
       "title": "Research desk: Program DESK (deployment theses tested in explore / confirm / deploy zones, paired against a baseline on the same logged opportunities). W167.6 builds the thesis registry and the policy replay harness; later waves explore How / When first, then What / With what, then How much (research only)",
       "measure": "PROOF P1-P3 (theses at a scored look) and EXECUTION E2 (net per contract by policy); DEPTH D3 (challengers ready per arm)",
-      "why": "Operator 12-21 17:02 PT: a quant / market research set-up 'built on exploring a multitude of different deployment hypothesis', 'dynamic enough to iterate with progress as granularity becomes clearer but ... enough shape that structurally the hypotheses hold enough weight to explore'. Whiteboard: https://claude.ai/artifact/E2NbuqVdaRpK22buus2toj",
+      "why": "Operator 12-21 17:02 PT: a quant / market research set-up 'built on exploring a multitude of different deployment hypothesis', 'dynamic enough to iterate with progress as granularity becomes clearer but ... enough shape that structurally the hypotheses hold enough weight to explore'. Whiteboard: https://claude.ai/artifact/E2NbuqVdaRpK22buus2toj | SW-12 12-23: Waves 172-175 map who overpays (taker and maker results), posted prices and in-game overshoot on free history; ideas from it enter the desk.",
       "source": "operator 2026-12-21 17:02 / 17:05 PT; HYPOTHESIS_DOCTRINE II.10"
     },
     {

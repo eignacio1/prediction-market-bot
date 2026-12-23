@@ -103,3 +103,17 @@ def test_a_priced_pull_and_a_no_pull_entry_pass(tmp_path, capsys):
     inputs = ("Inputs:\n- pull the tape: 4,000 calls at\n  8 req/s.\n- pull the schedule, about 20 min.\n"
               "- No data pull in this block.\n- the open pull request on this branch.\n")
     assert _run(tmp_path, GOOD_HEADER + _blk(1, inputs=inputs)) == 0
+
+
+def test_an_input_that_warns_about_itself_must_be_answered(tmp_path):
+    from scripts.wave_preflight_check import input_warnings, open_gaps
+    (tmp_path / "q").mkdir()
+    (tmp_path / "q" / "money.py").write_text("TABLE = 'fees.json'\n")
+    (tmp_path / "q" / "fees.json").write_text('{"_about": "Known gap: maker 0 understates the fee"}')
+    files = ["q/money.py", "q/fees.json"]
+    gaps = open_gaps("### GG-1 - fee lookup\n**Status:** OPEN\n`money.py` returns 0\n### GG-2 - old\n**Status:** RESOLVED\n`money.py`\n")
+    blk = "Inputs:\n- `q/money.py` fee(). Repo read.\n\nwork\n"
+    out = input_warnings(blk, files, gaps, tmp_path)   # the W129 case: the module is clean, the table it loads is not
+    assert len(out) == 2 and "fees.json" in out[0] + out[1] and "GG-1" in out[0] + out[1]
+    ok = blk + "\nKnown limits: fees.json has maker 0 on game lines (GG-1); use the endpoint's rate.\n"
+    assert input_warnings(ok, files, gaps, tmp_path) == []

@@ -19,7 +19,7 @@ surface_delta: 0
 ## RESULT
 Source: `12_EXPLORATORY/who_pays/RESULT_W172_1.md`, `cells.csv`, commit 22b9787. 806,106 prints, 1,042 games, 2,900 calls (cap).
 
-2 of 190 testable cells pass (fit and judge above zero, BH q 0.10). Both are NHL game total, so one pool. All makers together, judge:
+2 of 190 testable cells pass (fit and judge above zero, BH q 0.10). Both NHL game total: one pool. All makers together, judge:
 
 | Cell | games | ¢/contract (90%) | $/night |
 |---|---|---|---|
@@ -28,13 +28,13 @@ Source: `12_EXPLORATORY/who_pays/RESULT_W172_1.md`, `cells.csv`, commit 22b9787.
 
 Payer: small in-game over buyers (median order $1.32). NHL totals as a family: +0.6¢, spans zero. Pooled NBA+NFL+NHL makers: -7.4¢ (-12.3, -2.5), carried by game winners on 18 games a sport.
 
-Held on fit, failed judge: 82 cells (largest: pooled taker NO, favourite, 60-75¢; KXNFLTD in game). Table in the RESULT.
+Held on fit, failed judge: 82 cells (largest: pooled taker NO, favourite, 60-75¢; KXNFLTD in game).
 
 ## METHODS
-M7, M3, M4: the question is a transfer between two sides of one trade, so no forecast. Checked: gross sums to zero on every print; fee vector against decimal (1,720, 0 mismatches); taker side convention (+1.0¢); weights against listed volume; leave-best-3-out; equal-game weighting; sealed H-POOLED-1 games excluded. Fees: the W172 addendum, not `money.fee()`.
+M7, M3, M4: a transfer between two sides of one trade, no forecast. Checked: gross sums to zero on every print; fee vector against decimal (1,720, 0 mismatches); taker side convention (+1.0¢); weights against listed volume; leave-best-3-out; equal-game weighting; sealed H-POOLED-1 games excluded. Fees: the W172 addendum, not `money.fee()`.
 
 ## TO RUN
-Nothing on the box. No install, no switch.
+Nothing on the box.
 
 ## OPEN FOR THE WINDOW
 - A forward, pre-registered test of resting on NHL-total 0-10¢ (games after 12-22, fills measured) is the next step, if wanted.
