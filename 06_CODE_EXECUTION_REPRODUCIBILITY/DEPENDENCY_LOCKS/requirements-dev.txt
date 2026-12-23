@@ -1,3 +1,4 @@
+# NOT A COMPLETE LOCK (W174.6, 2026-12-23): see README.md in this folder before building from this file.
 # requirements-dev.txt
 # Development and test dependencies — ENV-01 only (never deployed to ENV-02 or ENV-03)
 # Generated: 2026-05-22 (Phase 1 — preliminary lock; re-lock at Phase 3 entry)

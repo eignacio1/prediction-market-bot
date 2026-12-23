@@ -1,5 +1,7 @@
 # Requirements — Prediction Market Trading Bot
 
+> **Note, 2026-12-23 (W174.6):** the `TEST_CASES/TC-FR-01..09` files cited below do not exist. Evidence is in `07_TEST_VALIDATION_EVIDENCE/EVIDENCE/FR-*/`. The frozen requirement text is unchanged.
+
 **Purpose:** Define all functional and non-functional requirements in testable form. Every requirement links to an acceptance test and evidence location.  
 **Owner (role):** Product/Problem Owner (PO)  
 **Status:** **FROZEN — G1 Spec Gate 2026-05-22** — Changes require a new ADR or formal Change Class A/B record in CHANGE_CONTROL.md  

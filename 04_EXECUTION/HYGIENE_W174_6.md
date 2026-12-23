@@ -146,3 +146,47 @@ Before: 127 tracked files: 22 true, 28 wrong, 9 superseded, 68 history.
 | `10_INFRA_OPERATIONS/RUNBOOKS/RUNBOOK_order-duplication.md` | wrong until re-checked (07-12, MLB-only scope) |
 | `10_INFRA_OPERATIONS/RUNBOOKS/RUNBOOK_polymarket-activation.md` | superseded (no Polymarket build work since 10-27) |
 | `10_INFRA_OPERATIONS/SLA_SLO_SLI.md` | history (design text, bannered 10-20) |
+
+## After
+
+| | Before | After |
+|---|---|---|
+| Files in the inventory | 127 | 127 |
+| Wrong or superseded, unmarked | 37 | 0 |
+| History, left as written | 68 | 68 |
+
+- 42 of the 127 were changed: fixed from code or a dated record, or bannered. Pages that were not checked keep their old date.
+- `doc_registry.py check`: 7 STALE before, none after.
+- Outside the folders: `README.md` and `MEMORY_BANK.md` got a front door; two dead switch names are marked, with a test; ADR-0080 is PROPOSED.
+- Mac files: 73 untracked. 53 exact copies of bytes git has held and 7 fragments whose every line is in a tracked file moved to
+  `Claude outputs/_dupes_2026-12-23/` (MANIFEST.txt there gives each original path). Nothing deleted, nothing committed.
+- Left in place, for the operator: `.claude/commands/gap.md` (copy of an archived file, but it is the live `/gap` command);
+  `exp_output/KALSHI_HISTORY/raw/.lock`; `12_EXPLORATORY/12_EXPLORATORY/fees_exact/out/settle_cache.json` (4.9 MB, a doubled path);
+  `Visual Dashboard.html`; `_strategic_sync.bundle`; `_rescue_20261205/rescue_w120.bundle` and `uncommitted.tgz`;
+  `_local_backup_20261222/` FILES.txt, TARGET.txt and uncommitted_edits.patch; three queue drafts in `Claude outputs/`
+  (W131_WAVE_ACTIVE_QUEUE-1, W134_WAVE_ACTIVE_QUEUE and -1: 7 to 53 of their lines are in no tracked queue or log file).
+
+## G6 (detail: `08_MODEL_RISK_GOVERNANCE/G6_GATE_CHECKLIST.md`)
+
+Live capital is not cleared. Met in code: exposure gate enforcing, daily loss / drawdown / deployment limits, per-event cap (GG-1192), Kelly 0.
+Not met: a cell that WINS at its judged n, tail fits (GG-1191), DS sign-off, per-game cap, a current model card.
+
+## For the window, ranked by what they cost us
+
+1. `main` is unprotected and the box pulls it every 5 minutes as root: whoever can push can run code there. Needs an operator decision
+   (window claim commits push to `main` directly, so a rule has to allow that).
+2. Kalshi key rotation looks overdue (last record 2026-09-15, T-547; due 12-14). Confirm or rotate.
+3. Secret scanning, push protection and Dependabot updates are off on a public repo. All are free for public repos. Operator switches them on.
+4. Engines, PAM and depth factors mostly do not reach a bet (`HYGIENE_W172_8.md` item 1). Still the largest gap between built and running.
+5. G6 has no qualifying book, and `row_sizing.py` `DRAWS_PROVIDER = None` still sizes same-game legs as independent.
+6. No model card covers the running models: intended use, held-out performance, limits and sign-off are all not met.
+7. Root SSH key in five workflows, host key not pinned, actions pinned to tags, six workflows without `permissions:`.
+8. The dependency lock omits packages the project declares; the box cannot be rebuilt from it.
+9. Accept or reject ADR-0080 so ADR-0078 stops contradicting DOCTRINE.
+10. Lines proposed for DOCTRINE: drop the "Last reviewed" column of the Doctrine stack table (it disagrees with the files). CLAUDE.md: no change.
+
+## Not verified
+
+No box readback and no ssh: runbook commands, box users, file modes and `.env` were not checked. Dated records were classed, not re-proved.
+The dependency lock files were not regenerated. `TEST_STRATEGY.md`, `PREGAME_FEATURE_ARCHITECTURE.md` and `NON_FUNCTIONAL_REQUIREMENTS.md`
+were not re-checked line by line.
