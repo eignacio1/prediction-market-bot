@@ -1,0 +1,2 @@
+task = "board_ledger_settle_read"
+note = "SW-12 overnight read"

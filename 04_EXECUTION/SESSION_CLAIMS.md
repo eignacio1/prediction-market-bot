@@ -1904,3 +1904,4 @@
 | 2026-12-23T05:23:13Z | TBD | W173.1 NBA state tree refit on 2025-26 + factor splits. PURPOSE: PROOF (SW-12 goals 1,3) |
 | 2026-12-23T05:24:21Z | W173.2 | W173.2 NHL tree refit + overs test. PURPOSE: PROOF (SW-12 goal 1) |
 | 2026-12-23T05:24:25Z | W173.4 | STANDARD — W173.4 entry schedule for router-picked trades (6 policies, price paid + price moves, no outcomes) — FOR EXECUTION (SW-12 goal 4) — one deliverable: RESULT_W173_4.md |
+| 2026-12-23T06:33:56Z | W173.4 | CLOSED — W173.4 entry schedule: post-then-take beats take-at-6h in 5 of 8 cells, pooled +0.50c worst bound (exploratory) (commit `5feee33`) |

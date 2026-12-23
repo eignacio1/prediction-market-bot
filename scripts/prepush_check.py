@@ -33,6 +33,7 @@ INVARIANT_TESTS = [
     "tests/test_w119_4_readers.py",   # every PRICE_ARCHIVE reader goes through io_jsonl (missed by W167.3 and W168.4)
     "tests/test_w165_5_prop_shapes.py",   # reads HYPOTHESIS_DOCTRINE; CI caught it on #855, prepush did not (Hard Rule 17)
     "tests/test_w144_5_ledger_rotation.py",   # a new reader of an audited ledger; CI caught it on #864, prepush did not
+    "tests/test_no_always_true_asserts.py",
     "tests/test_w170_2_proof_scoreboard.py",   # reads HYPOTHESIS_DOCTRINE; CI caught it on 71e36660, prepush did not (W123)
 ]
 

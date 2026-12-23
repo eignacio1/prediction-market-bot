@@ -281,5 +281,5 @@ def test_reader_only_reads_and_the_licence_table_matches_the_committed_h_meas_1_
     for suffix, cells in cfr.MEAS1_CELLS.items():
         for sport in ("NFL", "NBA", "NHL", "MLB"):
             for c in cells:
-                assert "%s|%s" % (sport, c) in doc["families"] or sport in ("NHL", "MLB") or c.startswith("spread") or True
+                assert "%s|%s" % (sport, c) in doc["families"]
     assert [k for k, v in doc["families"].items() if v["verdict"] == "LICENSED"] == ["MLB|period_f3"]     # the premise printed in the reader's docstring

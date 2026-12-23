@@ -63,7 +63,7 @@ def test_weighted_se_and_resolved_use_ess():
     leg = L.parse_ticker(f"KXNBAGAME-{EV}-WAS")
     w = np.zeros(n); w[:3] = 0.3; w[3:] = 0.1 / (n - 3)
     r = P.price_leg(g, leg, w)
-    assert r["p"] == pytest.approx(0.9) and not P.price_leg(g, leg)["resolved"] or True
+    assert r["p"] == pytest.approx(0.9) and not P.price_leg(g, leg)["resolved"]
     x = (h - a) >= 1
     assert r["mc_se"] == pytest.approx(np.sqrt((w ** 2 * (x - 0.9) ** 2).sum()))
     assert r["ess"] < 4 and not r["resolved"]
