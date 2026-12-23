@@ -23,10 +23,10 @@ surface_delta: 0
 - **Missing from registry:** second combo series, first-half and quarter lines, NHL player props, champion futures, first scorer, PROT variants.
 - **NHL fix:** rows 0 to 565 on five October games; team draws unchanged; peak memory 149 to 226 MB (Mac). Switch `PM_NHL_PLAYER_DRAWS`, default OFF. Model minus mid: goals -0.008, points -0.035.
 
-- **What the bot does differently:** switch ON, NHL player prices are logged (no orders); if the fix fails, nothing changes.
+- **Bot change:** switch ON logs NHL player prices, no orders; failure changes nothing.
 
 ## METHODS
-M7 (dollars = contracts x price; buyer measured only where W172.1 sampled), M2 (W160.4 skater layer, no tuning), M9 (nothing after as_of; unmatched counted), M14 (price found under the leg's own key). Checked: contracts vs dollars, window stated, dropped names, off-path identity, Mac vs box memory.
+M7 (dollars = contracts x price; buyer measured only where W172.1 sampled), M2 (W160.4 skater layer, no tuning), M9 (nothing after as_of; unmatched counted), M14 (price found under the leg's own key). Checked: dollars, window, dropped names, off-path identity, memory.
 
 LIBRARY: M7 - Kalshi /events returns most older settled MLB markets empty, so a zero there means unmeasured; combo dollars exist only on the trade tape.
 
@@ -36,7 +36,7 @@ Nothing. No box key, no install.
 ## OPEN FOR THE WINDOW
 1. NFL prop builds pay off only if built early: regular season ends early January.
 2. Before `PM_NHL_PLAYER_DRAWS` goes on, stop `price.py` pricing combos with NHL player legs (GG-2155).
-3. PDTP assessment stops breadth builds serving neither T1 nor T3; the build order is coverage, not a profit claim.
+3. PDTP stops builds serving neither T1 nor T3; this order is coverage, not profit.
 4. Edited outside the ownership table: `board_draws/box_sources.py`, `scripts/running_inventory.py`. `board_draws/legs.py` still says `players={}`.
 
 ## NOT VERIFIED
