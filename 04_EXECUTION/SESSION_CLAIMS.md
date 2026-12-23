@@ -1887,3 +1887,4 @@
 | 2026-12-23T03:42:12Z | W172.1 | MERGED: NO — PR #871, branch `session/20261223T021645Z-w172-1-who-pays` (HEAD eca424f) awaiting merge — W172.1 who pays: one pool passes (NHL game total takers); exploratory |
 | 2026-12-23T03:42:21Z | W172.2 | CLOSED — merge confirmed, HEAD (39542c1) is ancestor of origin/main — W172.2 posted-price replay on real prints: undecided, 0 survivors; join about 0 a fill, about 2c better than taking. PR #872 |
 | 2026-12-23T03:51:14Z | W172.7 | MERGED: NO — PR #873, branch `session/20261223T024037Z-w172-7-box-clean` (HEAD b336b58) awaiting merge — smaller box jobs, lock lines, in-play traps, MLB W160.3; 280 MB bar projected not met |
+| 2026-12-23T04:10:00Z | W172.8 | CLOSED — merge confirmed, HEAD (3db7583) is ancestor of origin/main — Hygiene sweep PR #875 open (not merged): registry rows, stale docs, dead refs, test env leak; ranked list for window |
