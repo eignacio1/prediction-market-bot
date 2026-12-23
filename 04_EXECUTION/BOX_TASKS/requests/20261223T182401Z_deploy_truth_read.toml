@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "PM_MAP_ORDERS_OFF deploy check"
