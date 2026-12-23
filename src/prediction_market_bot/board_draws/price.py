@@ -10,7 +10,7 @@ tie pays neither side, a period leg reads ``GameDraws.periods[period]``, a combi
 draw index). Does not apply: a leg whose period / player / stat the draws do not carry, a leg of another game, a leg kind with no
 verified tail (``btts``): each comes back unpriced with a reason and makes ``p_all`` None; ``p_priced_subset`` (the joint of what
 priced) is then only an upper bound. Fair value only: no fee, spread or fill is applied here (``quant/money.py`` / ``costs.py``).
-Cross-game combos multiply the per-game joints, which ASSUMES independence between games (stated, flagged ``games_independent``).
+NHL player legs price alone only: see ``refused_together``. Cross-game combos multiply the per-game joints, which ASSUMES independence between games (stated, flagged ``games_independent``).
 
 Weights (W161.2). Every pricer takes optional per-draw weights (``board_draws.anchor.AnchoredDraws.w``: >= 0, sum 1, same draw index).
 ``w=None`` runs the original code path untouched, so the output is identical to the unweighted pricer to 1e-12 (golden test). With
@@ -99,11 +99,23 @@ def price_leg(g: GameDraws, leg: Leg, w=None) -> dict:
     return dict(ticker=leg.ticker, p=p, mc_se=S.mc_se(p, g.n), resolved=bool(S.resolved(p, g.n)), n_draws=g.n, reason=None)
 
 
+NHL_PLAYER_COMBO = "nhl_player_combo_gg2155"
+
+
+def refused_together(legs: Sequence[Leg]) -> Optional[str]:
+    """Why these legs of ONE game may not be priced together, or None. NHL: the team draws' home / away goal correlation has the wrong sign (GG-2155)
+    and goalie saves are drawn apart from the goals, so two or more legs with a player leg among them are refused. Remove only with GG-2155."""
+    if len(legs) > 1 and any(l.sport == "nhl" and l.kind == "player" for l in legs):
+        return NHL_PLAYER_COMBO
+    return None
+
+
 def price_joint(g: GameDraws, legs: Sequence[Leg], w=None) -> dict:
     """Joint of ``legs`` of ONE game from its draws; bookkeeping mirrors ``nba_engine.combo_price.price_kalshi_combo``."""
     arrays, priced, unpriced, flags = [], [], [], []
+    refused = refused_together(legs)
     for l in legs:
-        a, why = leg_array(g, l)
+        a, why = (None, refused) if refused else leg_array(g, l)
         if a is None:
             unpriced.append({"ticker": l.ticker, "side": "yes" if l.yes else "no", "reason": why})
         else:
