@@ -696,3 +696,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** 71e36660 moved E02 to its closed status; `tests/test_w170_2_proof_scoreboard.py` names E02 as a live row. Prepush picks tests by changed `.py` files, so an edit to HYPOTHESIS_DOCTRINE.md selected none. Same class as W97 and W106. Main was red for under half an hour; no terminal was running a wave.
 - **Fixed:** the test names E12 (runs to 2028); the test is now in prepush's invariant list, so a doctrine edit runs it.
 - **Rule:** none new (Hard Rule 17: a failure CI finds that prepush missed is added to prepush the same day).
+
+## W124 - 2026-12-22 23:05Z (SW-11's handoff, not caught by SW-12 until the operator raised it) - his Mac folder was never refreshed at the window handoff
+- **What:** the operator ruled 2026-10-27 that the window fast-forwards his folder at every window-to-window handoff. SW-11 did not, and listed it as an open decision (GG-2054). SW-12 repeated it as a decision, then put it on hold. The folder was on a November branch, 1,930 commits behind main.
+- **Why:** the ruling lived in DECISION_LOG and memory; `/strategic-handoff` never carried the step.
+- **Fixed:** folder at main, 0 behind; GG-2054 resolved; step 6d added to `/strategic-handoff` with its proof line.
+- **Rule:** none new. WINDOW_RULES 8 (search before asking him): a standing ruling is never offered back to him as a decision.
