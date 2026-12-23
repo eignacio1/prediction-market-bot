@@ -12,6 +12,8 @@ bound, the saving is **+0.50¢ a contract** pooled (90% interval 0.35 to 0.64); 
 
 Five of eight sport × family cells have a policy that beats take-at-6h under the worst bound. Three do not.
 
+Not separated: no policy takes at the fallback time without posting first, so part of this saving may be waiting, not posting.
+
 The catch: these policies keep the side chosen at 6 h. Re-run later, the router often says something else (see "Route changes").
 
 ## Data
@@ -88,7 +90,7 @@ So yes: on the trades the price agreed with, waiting gave up the move, and posti
 of what a straight wait did. The gain comes from the other trades. This split uses what happened after 6 h, so it is a description, not a
 rule that could be followed.
 
-**All intents:** drift averages near zero (-0.22 to +0.04¢). The saving from posting is spread (0.15–0.52¢) plus fee (about 0.2¢), under
+**All intents:** drift averages near zero (-0.22 to +0.04¢). The saving of the post-then-take policies is spread (0.15–0.52¢) plus fee (about 0.2¢), under
 the worst bound. This agrees with W172.4 that the clock matters through the book, not the price.
 
 ## Route changes (same market, router re-run)
@@ -120,6 +122,9 @@ game-clustered bootstrap), M4 (choose on one half, judge once, BH across cells).
 - Not execution evidence: replayed prints and candle quotes, no orders (GG-527). Candle quotes carry no size, so taker fills assume
   enough depth, and our own order's effect on the book is ignored.
 - Queue position is unknown; only the two bounds are reported.
+- Missing control (found in the expert review, after the judge half was read, so not added): take at start-30 min / start-10 min with no
+  post. Without it the post saving cannot be split between resting and waiting. Plain waiting to 2 h or the last minute saved 0.21¢
+  pooled, against about 0.5¢ for posting; that is indirect, the times differ.
 - `leaf_map.json` supplies the intents, right or wrong; its fit dates may overlap these games. The engine probability was not supplied,
   so model-fade leaves became no bet.
 - One season, under seven weeks, one look. No forward test of this schedule.
@@ -134,4 +139,4 @@ paired entry-schedule study on prediction markets.
 ## Next (for the window, nothing changed here)
 
 A DRAFT pre-registration: post-then-take against take-at-6h on the five winning cells, forward, outcome-free, with real demo orders so
-queue position is measured rather than bounded, and with the router re-run before the fallback take.
+queue position is measured rather than bounded, the router re-run before the fallback take, and a take-at-fallback-time control arm.
