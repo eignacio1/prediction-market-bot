@@ -6,7 +6,10 @@ shadow settle steps use) and APPEND a settled copy (every logged field unchanged
 The logged ledger is opened read-only. Idempotent on (ticker, ts, row_source). A market with no yes/no result yet (open, void, unreachable, over the call
 cap) gets no copy and is retried on the next run: an outcome is never guessed.
 
-``--counts`` (default): logged / settled / unsettled / sealed per sport and family. No outcome is read into the output.
+W175.1: a player row settles on the market's settlement VALUE (``outcome`` = what a YES paid, 0..1; source ``kalshi_settlement_value``), so a player who
+did not play settles at the fair price Kalshi paid instead of never settling (``classify`` answers only yes / no, and is unchanged for every other row).
+
+``--counts`` (default): logged / settled / unsettled / sealed per sport and family, and per player stat and band. No outcome is read into the output.
 
 SEALS: H-POOLED-1 (12_EXPLORATORY/exec_backfill/sealed.py) covers NFL / NBA / NHL spread and puck line games starting at or after its date: their result
 is never requested and never attached here (period spreads too, on the safe side). A combo with one such leg is sealed. Orders nothing, Kelly 0.
@@ -31,6 +34,8 @@ from prediction_market_bot.board_draws import challenger as C  # noqa: E402
 from prediction_market_bot.pregame_shadow import kalshi_results as K  # noqa: E402
 
 SOURCE = "kalshi_result"
+VALUE_SOURCE = "kalshi_settlement_value"
+VALUES_CACHE = K.DEFAULT_CACHE.with_name("kalshi_settled_values.jsonl")   # its own file: the shared result cache keeps no settlement value
 _SPREAD = re.compile(r"^KX(NFL|NBA|NHL)(?:[1-4][HQP]|2H)?SPREAD-(\d{2}[A-Z]{3}\d{2})")
 _POOLED = next(s for s in sealed.SEALS if s[0] == "H-POOLED-1")
 _SEAL_FROM = _POOLED[3]
@@ -100,6 +105,46 @@ def rows_of(path: Path):
             yield r
 
 
+def is_player(row: dict) -> bool:
+    return row.get("row_source") != C.COMBO_SOURCE and (row.get("leg") or {}).get("kind") == "player"
+
+
+def paid_value(market: dict) -> float | None:
+    """What a YES of a settled market paid (0..1), else None (open, unreachable, over the cap, or no value published)."""
+    if not market or market.get("status") not in K.SETTLED_STATUSES:
+        return None
+    try:
+        v = float(market.get("settlement_value_dollars"))
+    except (TypeError, ValueError):
+        return None
+    return v if 0.0 <= v <= 1.0 else None
+
+
+class ValueCache(K.ResultCache):
+    """``ResultCache`` that also keeps ``settlement_value_dollars`` of a terminal market, in ``VALUES_CACHE``."""
+
+    def __init__(self, path: Path | None = None, **kw) -> None:
+        super().__init__(path or VALUES_CACHE, **kw)
+        if self.path.exists():
+            with self.path.open() as fh:  # ledger-read-ok: the value cache, one short line per market, streamed
+                for line in fh:
+                    try:
+                        d = json.loads(line)
+                    except ValueError:
+                        continue
+                    if d.get("ticker") in self._mem and d.get("settlement_value_dollars") is not None:
+                        self._mem[d["ticker"]]["settlement_value_dollars"] = d["settlement_value_dollars"]
+
+    def get(self, ticker: str) -> dict:
+        m = super().get(ticker)
+        v = m.get("settlement_value_dollars")
+        if v is not None and ticker in self._mem and "settlement_value_dollars" not in self._mem[ticker]:
+            self._mem[ticker]["settlement_value_dollars"] = v
+            with self.path.open("a") as fh:
+                fh.write(json.dumps({"ticker": ticker, **self._mem[ticker]}, sort_keys=True) + "\n")
+        return m
+
+
 def run(ledger: Path, cache: "K.ResultCache", now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     out = settled_path(ledger)
@@ -119,13 +164,19 @@ def run(ledger: Path, cache: "K.ResultCache", now: datetime | None = None) -> di
             n["not_started"] += 1
             continue
         market = cache.get(row["ticker"])
-        y = K.classify(market)
+        y, source = K.classify(market), SOURCE
+        if is_player(row):
+            v = paid_value(market)
+            if v is not None:
+                y, source = (int(v) if v in (0.0, 1.0) else v), VALUE_SOURCE
+        elif y is not None:
+            y = int(y)
         if y is None:
             n["unsettled"] += 1
             continue
         stamped = market.get("settlement_ts")
-        append({**row, "outcome": int(y), "settled_at": stamped or now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "settled_at_basis": "settlement_ts" if stamped else "written_at", "settlement_source": SOURCE})
+        append({**row, "outcome": int(y) if y in (0, 1) else y, "settled_at": stamped or now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "settled_at_basis": "settlement_ts" if stamped else "written_at", "settlement_source": source})
         done.add(k)
         n["newly_settled"] += 1
     return {**{k: n[k] for k in ("newly_settled", "already_settled", "unsettled", "not_started", "sealed")},
@@ -136,12 +187,19 @@ def counts(ledger: Path) -> dict:
     """{sport|family: logged, settled, unsettled, sealed}; settled + unsettled + sealed = logged. Reads keys only from the settled file."""
     done = {key_of(r) for r in rows_of(settled_path(ledger))}
     fam: dict = {}
+    props: dict = {}
     for row in rows_of(ledger):
         c = fam.setdefault("|".join(family_of(row)), Counter())
         c["logged"] += 1
-        c["sealed" if is_sealed(row) else ("settled" if key_of(row) in done else "unsettled")] += 1
+        state = "sealed" if is_sealed(row) else ("settled" if key_of(row) in done else "unsettled")
+        c[state] += 1
+        if is_player(row):
+            pc = props.setdefault("|".join((row.get("sport") or "?", str((row.get("leg") or {}).get("stat")), row.get("band") or "no_band")), Counter())
+            pc["logged"] += 1
+            pc[state] += 1
     keys = ("logged", "settled", "unsettled", "sealed")
     return {"families": {f: {k: c[k] for k in keys} for f, c in sorted(fam.items())},
+            "player_stat_band": {f: {k: c[k] for k in keys} for f, c in sorted(props.items())},
             "total": {k: sum(c[k] for c in fam.values()) for k in keys}}
 
 
@@ -157,7 +215,7 @@ def main(argv=None) -> int:
     if not ledger.exists() and not io_jsonl.has_segments(ledger):
         print(json.dumps({"error": "ledger_missing", "ledger": str(ledger)}))
         return 0
-    res = run(ledger, K.ResultCache(max_calls=a.max_calls)) if a.run else counts(ledger)
+    res = run(ledger, ValueCache(max_calls=a.max_calls)) if a.run else counts(ledger)
     print(json.dumps({"event": "BOARD_LEDGER_SETTLE" if a.run else "BOARD_LEDGER_SETTLE_COUNTS", "ledger": str(ledger), **res}, indent=1))
     return 0
 
