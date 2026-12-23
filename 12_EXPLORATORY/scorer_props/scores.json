@@ -1,0 +1,1658 @@
+{
+ "PRIMARY": {
+  "n_rows": 2016,
+  "games": 677,
+  "cents": -1.75,
+  "lo": -3.13,
+  "hi": -0.37,
+  "se": 0.84,
+  "paid": 19.38,
+  "mid": 17.9,
+  "ask": 20.08,
+  "spread": 4.36
+ },
+ "bootstrap90": [
+  -1.75,
+  -3.15,
+  -0.34
+ ],
+ "without_best_3": {
+  "n_rows": 2007,
+  "games": 674,
+  "cents": -2.1,
+  "lo": -3.45,
+  "hi": -0.75,
+  "se": 0.818,
+  "paid": 19.02,
+  "mid": 17.89,
+  "ask": 20.07,
+  "spread": 4.37
+ },
+ "cells": {
+  "all": {
+   "touch": {
+    "n_rows": 2016,
+    "games": 677,
+    "cents": -1.75,
+    "lo": -3.13,
+    "hi": -0.37,
+    "se": 0.84,
+    "paid": 19.38,
+    "mid": 17.9,
+    "ask": 20.08,
+    "spread": 4.36
+   },
+   "mid, no fee": {
+    "n_rows": 2016,
+    "games": 677,
+    "cents": 1.48,
+    "lo": 0.1,
+    "hi": 2.86,
+    "se": 0.839,
+    "paid": 19.38,
+    "mid": 17.9,
+    "ask": 20.08,
+    "spread": 4.36
+   },
+   "mid + taker fee": {
+    "n_rows": 2016,
+    "games": 677,
+    "cents": 0.52,
+    "lo": -0.86,
+    "hi": 1.9,
+    "se": 0.839,
+    "paid": 19.38,
+    "mid": 17.9,
+    "ask": 20.08,
+    "spread": 4.36
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 2016,
+    "games": 677,
+    "cents": 2.95,
+    "lo": 1.56,
+    "hi": 4.34,
+    "se": 0.846,
+    "paid": 19.38,
+    "mid": 17.9,
+    "ask": 20.08,
+    "spread": 4.36
+   },
+   "NO at touch": {
+    "n_rows": 2016,
+    "games": 677,
+    "cents": -4.51,
+    "lo": -5.91,
+    "hi": -3.12,
+    "se": 0.847,
+    "paid": 19.38,
+    "mid": 17.9,
+    "ask": 20.08,
+    "spread": 4.36
+   }
+  },
+  "NHL": {
+   "touch": {
+    "n_rows": 846,
+    "games": 287,
+    "cents": -2.42,
+    "lo": -4.63,
+    "hi": -0.2,
+    "se": 1.345,
+    "paid": 19.09,
+    "mid": 17.88,
+    "ask": 20.43,
+    "spread": 5.11
+   },
+   "mid, no fee": {
+    "n_rows": 846,
+    "games": 287,
+    "cents": 1.21,
+    "lo": -1.0,
+    "hi": 3.43,
+    "se": 1.345,
+    "paid": 19.09,
+    "mid": 17.88,
+    "ask": 20.43,
+    "spread": 5.11
+   },
+   "mid + taker fee": {
+    "n_rows": 846,
+    "games": 287,
+    "cents": 0.25,
+    "lo": -1.97,
+    "hi": 2.46,
+    "se": 1.346,
+    "paid": 19.09,
+    "mid": 17.88,
+    "ask": 20.43,
+    "spread": 5.11
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 846,
+    "games": 287,
+    "cents": 3.04,
+    "lo": 0.81,
+    "hi": 5.26,
+    "se": 1.352,
+    "paid": 19.09,
+    "mid": 17.88,
+    "ask": 20.43,
+    "spread": 5.11
+   },
+   "NO at touch": {
+    "n_rows": 846,
+    "games": 287,
+    "cents": -4.62,
+    "lo": -6.84,
+    "hi": -2.39,
+    "se": 1.354,
+    "paid": 19.09,
+    "mid": 17.88,
+    "ask": 20.43,
+    "spread": 5.11
+   }
+  },
+  "NFL": {
+   "touch": {
+    "n_rows": 1170,
+    "games": 390,
+    "cents": -1.27,
+    "lo": -3.03,
+    "hi": 0.49,
+    "se": 1.072,
+    "paid": 19.59,
+    "mid": 17.92,
+    "ask": 19.83,
+    "spread": 3.82
+   },
+   "mid, no fee": {
+    "n_rows": 1170,
+    "games": 390,
+    "cents": 1.67,
+    "lo": -0.1,
+    "hi": 3.43,
+    "se": 1.072,
+    "paid": 19.59,
+    "mid": 17.92,
+    "ask": 19.83,
+    "spread": 3.82
+   },
+   "mid + taker fee": {
+    "n_rows": 1170,
+    "games": 390,
+    "cents": 0.71,
+    "lo": -1.05,
+    "hi": 2.47,
+    "se": 1.071,
+    "paid": 19.59,
+    "mid": 17.92,
+    "ask": 19.83,
+    "spread": 3.82
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 1170,
+    "games": 390,
+    "cents": 2.88,
+    "lo": 1.1,
+    "hi": 4.66,
+    "se": 1.082,
+    "paid": 19.59,
+    "mid": 17.92,
+    "ask": 19.83,
+    "spread": 3.82
+   },
+   "NO at touch": {
+    "n_rows": 1170,
+    "games": 390,
+    "cents": -4.44,
+    "lo": -6.23,
+    "hi": -2.66,
+    "se": 1.085,
+    "paid": 19.59,
+    "mid": 17.92,
+    "ask": 19.83,
+    "spread": 3.82
+   }
+  },
+  "NHL 2025": {
+   "touch": {
+    "n_rows": 567,
+    "games": 194,
+    "cents": -2.18,
+    "lo": -5.04,
+    "hi": 0.69,
+    "se": 1.743,
+    "paid": 21.69,
+    "mid": 19.28,
+    "ask": 22.7,
+    "spread": 6.84
+   },
+   "mid, no fee": {
+    "n_rows": 567,
+    "games": 194,
+    "cents": 2.41,
+    "lo": -0.44,
+    "hi": 5.27,
+    "se": 1.736,
+    "paid": 21.69,
+    "mid": 19.28,
+    "ask": 22.7,
+    "spread": 6.84
+   },
+   "mid + taker fee": {
+    "n_rows": 567,
+    "games": 194,
+    "cents": 1.38,
+    "lo": -1.48,
+    "hi": 4.24,
+    "se": 1.738,
+    "paid": 21.69,
+    "mid": 19.28,
+    "ask": 22.7,
+    "spread": 6.84
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 567,
+    "games": 194,
+    "cents": 4.91,
+    "lo": 2.05,
+    "hi": 7.77,
+    "se": 1.739,
+    "paid": 21.69,
+    "mid": 19.28,
+    "ask": 22.7,
+    "spread": 6.84
+   },
+   "NO at touch": {
+    "n_rows": 567,
+    "games": 194,
+    "cents": -6.7,
+    "lo": -9.55,
+    "hi": -3.84,
+    "se": 1.737,
+    "paid": 21.69,
+    "mid": 19.28,
+    "ask": 22.7,
+    "spread": 6.84
+   }
+  },
+  "NHL 2026": {
+   "touch": {
+    "n_rows": 279,
+    "games": 93,
+    "cents": -2.9,
+    "lo": -6.25,
+    "hi": 0.44,
+    "se": 2.034,
+    "paid": 13.81,
+    "mid": 15.03,
+    "ask": 15.83,
+    "spread": 1.6
+   },
+   "mid, no fee": {
+    "n_rows": 279,
+    "games": 93,
+    "cents": -1.22,
+    "lo": -4.56,
+    "hi": 2.13,
+    "se": 2.035,
+    "paid": 13.81,
+    "mid": 15.03,
+    "ask": 15.83,
+    "spread": 1.6
+   },
+   "mid + taker fee": {
+    "n_rows": 279,
+    "games": 93,
+    "cents": -2.06,
+    "lo": -5.41,
+    "hi": 1.29,
+    "se": 2.036,
+    "paid": 13.81,
+    "mid": 15.03,
+    "ask": 15.83,
+    "spread": 1.6
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 279,
+    "games": 93,
+    "cents": -0.77,
+    "lo": -4.12,
+    "hi": 2.57,
+    "se": 2.034,
+    "paid": 13.81,
+    "mid": 15.03,
+    "ask": 15.83,
+    "spread": 1.6
+   },
+   "NO at touch": {
+    "n_rows": 279,
+    "games": 93,
+    "cents": -0.39,
+    "lo": -3.74,
+    "hi": 2.96,
+    "se": 2.037,
+    "paid": 13.81,
+    "mid": 15.03,
+    "ask": 15.83,
+    "spread": 1.6
+   }
+  },
+  "NFL 2025": {
+   "touch": {
+    "n_rows": 846,
+    "games": 282,
+    "cents": -1.57,
+    "lo": -3.65,
+    "hi": 0.5,
+    "se": 1.264,
+    "paid": 20.89,
+    "mid": 18.94,
+    "ask": 21.38,
+    "spread": 4.88
+   },
+   "mid, no fee": {
+    "n_rows": 846,
+    "games": 282,
+    "cents": 1.95,
+    "lo": -0.13,
+    "hi": 4.03,
+    "se": 1.265,
+    "paid": 20.89,
+    "mid": 18.94,
+    "ask": 21.38,
+    "spread": 4.88
+   },
+   "mid + taker fee": {
+    "n_rows": 846,
+    "games": 282,
+    "cents": 0.95,
+    "lo": -1.13,
+    "hi": 3.03,
+    "se": 1.263,
+    "paid": 20.89,
+    "mid": 18.94,
+    "ask": 21.38,
+    "spread": 4.88
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 846,
+    "games": 282,
+    "cents": 3.45,
+    "lo": 1.34,
+    "hi": 5.55,
+    "se": 1.28,
+    "paid": 20.89,
+    "mid": 18.94,
+    "ask": 21.38,
+    "spread": 4.88
+   },
+   "NO at touch": {
+    "n_rows": 846,
+    "games": 282,
+    "cents": -5.28,
+    "lo": -7.39,
+    "hi": -3.17,
+    "se": 1.283,
+    "paid": 20.89,
+    "mid": 18.94,
+    "ask": 21.38,
+    "spread": 4.88
+   }
+  },
+  "NFL 2026": {
+   "touch": {
+    "n_rows": 324,
+    "games": 108,
+    "cents": -0.47,
+    "lo": -3.81,
+    "hi": 2.87,
+    "se": 2.029,
+    "paid": 16.19,
+    "mid": 15.27,
+    "ask": 15.79,
+    "spread": 1.04
+   },
+   "mid, no fee": {
+    "n_rows": 324,
+    "games": 108,
+    "cents": 0.92,
+    "lo": -2.42,
+    "hi": 4.26,
+    "se": 2.028,
+    "paid": 16.19,
+    "mid": 15.27,
+    "ask": 15.79,
+    "spread": 1.04
+   },
+   "mid + taker fee": {
+    "n_rows": 324,
+    "games": 108,
+    "cents": 0.08,
+    "lo": -3.26,
+    "hi": 3.42,
+    "se": 2.028,
+    "paid": 16.19,
+    "mid": 15.27,
+    "ask": 15.79,
+    "spread": 1.04
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 324,
+    "games": 108,
+    "cents": 1.4,
+    "lo": -1.93,
+    "hi": 4.74,
+    "se": 2.029,
+    "paid": 16.19,
+    "mid": 15.27,
+    "ask": 15.79,
+    "spread": 1.04
+   },
+   "NO at touch": {
+    "n_rows": 324,
+    "games": 108,
+    "cents": -2.26,
+    "lo": -5.59,
+    "hi": 1.08,
+    "se": 2.027,
+    "paid": 16.19,
+    "mid": 15.27,
+    "ask": 15.79,
+    "spread": 1.04
+   }
+  },
+  "all mid 3-10c": {
+   "touch": {
+    "n_rows": 547,
+    "games": 388,
+    "cents": -0.67,
+    "lo": -2.51,
+    "hi": 1.16,
+    "se": 1.116,
+    "paid": 8.12,
+    "mid": 6.61,
+    "ask": 8.27,
+    "spread": 3.31
+   },
+   "mid, no fee": {
+    "n_rows": 547,
+    "games": 388,
+    "cents": 1.51,
+    "lo": -0.34,
+    "hi": 3.36,
+    "se": 1.128,
+    "paid": 8.12,
+    "mid": 6.61,
+    "ask": 8.27,
+    "spread": 3.31
+   },
+   "mid + taker fee": {
+    "n_rows": 547,
+    "games": 388,
+    "cents": 1.08,
+    "lo": -0.77,
+    "hi": 2.94,
+    "se": 1.128,
+    "paid": 8.12,
+    "mid": 6.61,
+    "ask": 8.27,
+    "spread": 3.31
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 547,
+    "games": 388,
+    "cents": 2.57,
+    "lo": 0.69,
+    "hi": 4.44,
+    "se": 1.14,
+    "paid": 8.12,
+    "mid": 6.61,
+    "ask": 8.27,
+    "spread": 3.31
+   },
+   "NO at touch": {
+    "n_rows": 547,
+    "games": 388,
+    "cents": -3.49,
+    "lo": -5.37,
+    "hi": -1.61,
+    "se": 1.142,
+    "paid": 8.12,
+    "mid": 6.61,
+    "ask": 8.27,
+    "spread": 3.31
+   }
+  },
+  "NHL mid 3-10c": {
+   "touch": {
+    "n_rows": 204,
+    "games": 136,
+    "cents": 0.38,
+    "lo": -2.93,
+    "hi": 3.69,
+    "se": 2.011,
+    "paid": 9.71,
+    "mid": 6.6,
+    "ask": 8.77,
+    "spread": 4.36
+   },
+   "mid, no fee": {
+    "n_rows": 204,
+    "games": 136,
+    "cents": 3.12,
+    "lo": -0.26,
+    "hi": 6.49,
+    "se": 2.054,
+    "paid": 9.71,
+    "mid": 6.6,
+    "ask": 8.77,
+    "spread": 4.36
+   },
+   "mid + taker fee": {
+    "n_rows": 204,
+    "games": 136,
+    "cents": 2.69,
+    "lo": -0.69,
+    "hi": 6.07,
+    "se": 2.055,
+    "paid": 9.71,
+    "mid": 6.6,
+    "ask": 8.77,
+    "spread": 4.36
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 204,
+    "games": 136,
+    "cents": 4.58,
+    "lo": 1.14,
+    "hi": 8.03,
+    "se": 2.093,
+    "paid": 9.71,
+    "mid": 6.6,
+    "ask": 8.77,
+    "spread": 4.36
+   },
+   "NO at touch": {
+    "n_rows": 204,
+    "games": 136,
+    "cents": -5.59,
+    "lo": -9.04,
+    "hi": -2.13,
+    "se": 2.1,
+    "paid": 9.71,
+    "mid": 6.6,
+    "ask": 8.77,
+    "spread": 4.36
+   }
+  },
+  "NFL mid 3-10c": {
+   "touch": {
+    "n_rows": 343,
+    "games": 252,
+    "cents": -1.3,
+    "lo": -3.47,
+    "hi": 0.87,
+    "se": 1.317,
+    "paid": 7.17,
+    "mid": 6.62,
+    "ask": 7.96,
+    "spread": 2.69
+   },
+   "mid, no fee": {
+    "n_rows": 343,
+    "games": 252,
+    "cents": 0.56,
+    "lo": -1.61,
+    "hi": 2.72,
+    "se": 1.314,
+    "paid": 7.17,
+    "mid": 6.62,
+    "ask": 7.96,
+    "spread": 2.69
+   },
+   "mid + taker fee": {
+    "n_rows": 343,
+    "games": 252,
+    "cents": 0.13,
+    "lo": -2.04,
+    "hi": 2.29,
+    "se": 1.314,
+    "paid": 7.17,
+    "mid": 6.62,
+    "ask": 7.96,
+    "spread": 2.69
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 343,
+    "games": 252,
+    "cents": 1.37,
+    "lo": -0.8,
+    "hi": 3.53,
+    "se": 1.316,
+    "paid": 7.17,
+    "mid": 6.62,
+    "ask": 7.96,
+    "spread": 2.69
+   },
+   "NO at touch": {
+    "n_rows": 343,
+    "games": 252,
+    "cents": -2.25,
+    "lo": -4.41,
+    "hi": -0.08,
+    "se": 1.316,
+    "paid": 7.17,
+    "mid": 6.62,
+    "ask": 7.96,
+    "spread": 2.69
+   }
+  },
+  "all mid 10-20c": {
+   "touch": {
+    "n_rows": 675,
+    "games": 467,
+    "cents": -0.11,
+    "lo": -2.54,
+    "hi": 2.33,
+    "se": 1.481,
+    "paid": 18.13,
+    "mid": 14.84,
+    "ask": 17.25,
+    "spread": 4.83
+   },
+   "mid, no fee": {
+    "n_rows": 675,
+    "games": 467,
+    "cents": 3.29,
+    "lo": 0.87,
+    "hi": 5.72,
+    "se": 1.473,
+    "paid": 18.13,
+    "mid": 14.84,
+    "ask": 17.25,
+    "spread": 4.83
+   },
+   "mid + taker fee": {
+    "n_rows": 675,
+    "games": 467,
+    "cents": 2.41,
+    "lo": -0.01,
+    "hi": 4.84,
+    "se": 1.473,
+    "paid": 18.13,
+    "mid": 14.84,
+    "ask": 17.25,
+    "spread": 4.83
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 675,
+    "games": 467,
+    "cents": 5.01,
+    "lo": 2.58,
+    "hi": 7.43,
+    "se": 1.475,
+    "paid": 18.13,
+    "mid": 14.84,
+    "ask": 17.25,
+    "spread": 4.83
+   },
+   "NO at touch": {
+    "n_rows": 675,
+    "games": 467,
+    "cents": -6.46,
+    "lo": -8.88,
+    "hi": -4.03,
+    "se": 1.476,
+    "paid": 18.13,
+    "mid": 14.84,
+    "ask": 17.25,
+    "spread": 4.83
+   }
+  },
+  "NHL mid 10-20c": {
+   "touch": {
+    "n_rows": 311,
+    "games": 206,
+    "cents": -0.86,
+    "lo": -4.45,
+    "hi": 2.72,
+    "se": 2.181,
+    "paid": 18.09,
+    "mid": 15.08,
+    "ask": 17.93,
+    "spread": 5.71
+   },
+   "mid, no fee": {
+    "n_rows": 311,
+    "games": 206,
+    "cents": 3.01,
+    "lo": -0.55,
+    "hi": 6.57,
+    "se": 2.165,
+    "paid": 18.09,
+    "mid": 15.08,
+    "ask": 17.93,
+    "spread": 5.71
+   },
+   "mid + taker fee": {
+    "n_rows": 311,
+    "games": 206,
+    "cents": 2.12,
+    "lo": -1.44,
+    "hi": 5.68,
+    "se": 2.166,
+    "paid": 18.09,
+    "mid": 15.08,
+    "ask": 17.93,
+    "spread": 5.71
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 311,
+    "games": 206,
+    "cents": 5.15,
+    "lo": 1.59,
+    "hi": 8.72,
+    "se": 2.167,
+    "paid": 18.09,
+    "mid": 15.08,
+    "ask": 17.93,
+    "spread": 5.71
+   },
+   "NO at touch": {
+    "n_rows": 311,
+    "games": 206,
+    "cents": -6.61,
+    "lo": -10.17,
+    "hi": -3.04,
+    "se": 2.166,
+    "paid": 18.09,
+    "mid": 15.08,
+    "ask": 17.93,
+    "spread": 5.71
+   }
+  },
+  "NFL mid 10-20c": {
+   "touch": {
+    "n_rows": 364,
+    "games": 261,
+    "cents": 0.54,
+    "lo": -2.78,
+    "hi": 3.86,
+    "se": 2.021,
+    "paid": 18.17,
+    "mid": 14.64,
+    "ask": 16.67,
+    "spread": 4.07
+   },
+   "mid, no fee": {
+    "n_rows": 364,
+    "games": 261,
+    "cents": 3.53,
+    "lo": 0.22,
+    "hi": 6.85,
+    "se": 2.013,
+    "paid": 18.17,
+    "mid": 14.64,
+    "ask": 16.67,
+    "spread": 4.07
+   },
+   "mid + taker fee": {
+    "n_rows": 364,
+    "games": 261,
+    "cents": 2.67,
+    "lo": -0.65,
+    "hi": 5.98,
+    "se": 2.013,
+    "paid": 18.17,
+    "mid": 14.64,
+    "ask": 16.67,
+    "spread": 4.07
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 364,
+    "games": 261,
+    "cents": 4.88,
+    "lo": 1.56,
+    "hi": 8.2,
+    "se": 2.017,
+    "paid": 18.17,
+    "mid": 14.64,
+    "ask": 16.67,
+    "spread": 4.07
+   },
+   "NO at touch": {
+    "n_rows": 364,
+    "games": 261,
+    "cents": -6.33,
+    "lo": -9.65,
+    "hi": -3.01,
+    "se": 2.02,
+    "paid": 18.17,
+    "mid": 14.64,
+    "ask": 16.67,
+    "spread": 4.07
+   }
+  },
+  "all mid 20-40c": {
+   "touch": {
+    "n_rows": 794,
+    "games": 507,
+    "cents": -3.89,
+    "lo": -6.43,
+    "hi": -1.35,
+    "se": 1.544,
+    "paid": 28.2,
+    "mid": 28.29,
+    "ask": 30.63,
+    "spread": 4.69
+   },
+   "mid, no fee": {
+    "n_rows": 794,
+    "games": 507,
+    "cents": -0.09,
+    "lo": -2.63,
+    "hi": 2.46,
+    "se": 1.547,
+    "paid": 28.2,
+    "mid": 28.29,
+    "ask": 30.63,
+    "spread": 4.69
+   },
+   "mid + taker fee": {
+    "n_rows": 794,
+    "games": 507,
+    "cents": -1.49,
+    "lo": -4.03,
+    "hi": 1.06,
+    "se": 1.547,
+    "paid": 28.2,
+    "mid": 28.29,
+    "ask": 30.63,
+    "spread": 4.69
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 794,
+    "games": 507,
+    "cents": 1.46,
+    "lo": -1.11,
+    "hi": 4.02,
+    "se": 1.561,
+    "paid": 28.2,
+    "mid": 28.29,
+    "ask": 30.63,
+    "spread": 4.69
+   },
+   "NO at touch": {
+    "n_rows": 794,
+    "games": 507,
+    "cents": -3.57,
+    "lo": -6.14,
+    "hi": -1.0,
+    "se": 1.563,
+    "paid": 28.2,
+    "mid": 28.29,
+    "ask": 30.63,
+    "spread": 4.69
+   }
+  },
+  "NHL mid 20-40c": {
+   "touch": {
+    "n_rows": 331,
+    "games": 212,
+    "cents": -5.6,
+    "lo": -9.56,
+    "hi": -1.63,
+    "se": 2.412,
+    "paid": 25.82,
+    "mid": 27.47,
+    "ask": 29.97,
+    "spread": 5.01
+   },
+   "mid, no fee": {
+    "n_rows": 331,
+    "games": 212,
+    "cents": -1.64,
+    "lo": -5.62,
+    "hi": 2.33,
+    "se": 2.418,
+    "paid": 25.82,
+    "mid": 27.47,
+    "ask": 29.97,
+    "spread": 5.01
+   },
+   "mid + taker fee": {
+    "n_rows": 331,
+    "games": 212,
+    "cents": -3.02,
+    "lo": -7.0,
+    "hi": 0.96,
+    "se": 2.418,
+    "paid": 25.82,
+    "mid": 27.47,
+    "ask": 29.97,
+    "spread": 5.01
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 331,
+    "games": 212,
+    "cents": 0.1,
+    "lo": -3.89,
+    "hi": 4.09,
+    "se": 2.427,
+    "paid": 25.82,
+    "mid": 27.47,
+    "ask": 29.97,
+    "spread": 5.01
+   },
+   "NO at touch": {
+    "n_rows": 331,
+    "games": 212,
+    "cents": -2.15,
+    "lo": -6.15,
+    "hi": 1.85,
+    "se": 2.431,
+    "paid": 25.82,
+    "mid": 27.47,
+    "ask": 29.97,
+    "spread": 5.01
+   }
+  },
+  "NFL mid 20-40c": {
+   "touch": {
+    "n_rows": 463,
+    "games": 295,
+    "cents": -2.67,
+    "lo": -5.97,
+    "hi": 0.63,
+    "se": 2.007,
+    "paid": 29.9,
+    "mid": 28.88,
+    "ask": 31.11,
+    "spread": 4.45
+   },
+   "mid, no fee": {
+    "n_rows": 463,
+    "games": 295,
+    "cents": 1.02,
+    "lo": -2.29,
+    "hi": 4.33,
+    "se": 2.012,
+    "paid": 29.9,
+    "mid": 28.88,
+    "ask": 31.11,
+    "spread": 4.45
+   },
+   "mid + taker fee": {
+    "n_rows": 463,
+    "games": 295,
+    "cents": -0.39,
+    "lo": -3.7,
+    "hi": 2.92,
+    "se": 2.012,
+    "paid": 29.9,
+    "mid": 28.88,
+    "ask": 31.11,
+    "spread": 4.45
+   },
+   "bid+1c, maker fee": {
+    "n_rows": 463,
+    "games": 295,
+    "cents": 2.43,
+    "lo": -0.92,
+    "hi": 5.78,
+    "se": 2.039,
+    "paid": 29.9,
+    "mid": 28.88,
+    "ask": 31.11,
+    "spread": 4.45
+   },
+   "NO at touch": {
+    "n_rows": 463,
+    "games": 295,
+    "cents": -4.58,
+    "lo": -7.94,
+    "hi": -1.22,
+    "se": 2.04,
+    "paid": 29.9,
+    "mid": 28.88,
+    "ask": 31.11,
+    "spread": 4.45
+   }
+  }
+ },
+ "cuts": {
+  "all played": {
+   "touch": {
+    "n_rows": 1967,
+    "games": 677,
+    "cents": -1.66,
+    "lo": -3.07,
+    "hi": -0.25,
+    "se": 0.859,
+    "paid": 19.58,
+    "mid": 18.06,
+    "ask": 20.19,
+    "spread": 4.26
+   },
+   "mid, no fee": {
+    "n_rows": 1967,
+    "games": 677,
+    "cents": 1.52,
+    "lo": 0.11,
+    "hi": 2.94,
+    "se": 0.86,
+    "paid": 19.58,
+    "mid": 18.06,
+    "ask": 20.19,
+    "spread": 4.26
+   }
+  },
+  "all did not play": {
+   "touch": {
+    "n_rows": 49,
+    "games": 46,
+    "cents": -5.33,
+    "lo": -8.47,
+    "hi": -2.18,
+    "se": 1.911,
+    "paid": 11.31,
+    "mid": 11.71,
+    "ask": 15.86,
+    "spread": 8.29
+   },
+   "mid, no fee": {
+    "n_rows": 49,
+    "games": 46,
+    "cents": -0.41,
+    "lo": -2.27,
+    "hi": 1.46,
+    "se": 1.135,
+    "paid": 11.31,
+    "mid": 11.71,
+    "ask": 15.86,
+    "spread": 8.29
+   }
+  },
+  "all spread<=10c": {
+   "touch": {
+    "n_rows": 1867,
+    "games": 667,
+    "cents": -1.33,
+    "lo": -2.77,
+    "hi": 0.1,
+    "se": 0.874,
+    "paid": 19.18,
+    "mid": 17.89,
+    "ask": 19.49,
+    "spread": 3.21
+   },
+   "mid, no fee": {
+    "n_rows": 1867,
+    "games": 667,
+    "cents": 1.3,
+    "lo": -0.14,
+    "hi": 2.74,
+    "se": 0.875,
+    "paid": 19.18,
+    "mid": 17.89,
+    "ask": 19.49,
+    "spread": 3.21
+   }
+  },
+  "all star (share > 0.15)": {
+   "touch": {
+    "n_rows": 709,
+    "games": 411,
+    "cents": -3.74,
+    "lo": -6.26,
+    "hi": -1.22,
+    "se": 1.532,
+    "paid": 23.64,
+    "mid": 23.7,
+    "ask": 26.08,
+    "spread": 4.75
+   },
+   "mid, no fee": {
+    "n_rows": 709,
+    "games": 411,
+    "cents": -0.07,
+    "lo": -2.59,
+    "hi": 2.46,
+    "se": 1.536,
+    "paid": 23.64,
+    "mid": 23.7,
+    "ask": 26.08,
+    "spread": 4.75
+   }
+  },
+  "all depth": {
+   "touch": {
+    "n_rows": 713,
+    "games": 403,
+    "cents": -0.22,
+    "lo": -2.4,
+    "hi": 1.96,
+    "se": 1.326,
+    "paid": 16.16,
+    "mid": 13.16,
+    "ask": 15.52,
+    "spread": 4.71
+   },
+   "mid, no fee": {
+    "n_rows": 713,
+    "games": 403,
+    "cents": 3.0,
+    "lo": 0.82,
+    "hi": 5.17,
+    "se": 1.323,
+    "paid": 16.16,
+    "mid": 13.16,
+    "ask": 15.52,
+    "spread": 4.71
+   }
+  },
+  "all favourite team": {
+   "touch": {
+    "n_rows": 941,
+    "games": 565,
+    "cents": -2.56,
+    "lo": -4.56,
+    "hi": -0.56,
+    "se": 1.216,
+    "paid": 19.31,
+    "mid": 18.69,
+    "ask": 20.8,
+    "spread": 4.22
+   },
+   "mid, no fee": {
+    "n_rows": 941,
+    "games": 565,
+    "cents": 0.63,
+    "lo": -1.37,
+    "hi": 2.63,
+    "se": 1.216,
+    "paid": 19.31,
+    "mid": 18.69,
+    "ask": 20.8,
+    "spread": 4.22
+   }
+  },
+  "all underdog team": {
+   "touch": {
+    "n_rows": 944,
+    "games": 570,
+    "cents": -0.66,
+    "lo": -2.75,
+    "hi": 1.43,
+    "se": 1.27,
+    "paid": 20.23,
+    "mid": 17.45,
+    "ask": 19.85,
+    "spread": 4.8
+   },
+   "mid, no fee": {
+    "n_rows": 944,
+    "games": 570,
+    "cents": 2.78,
+    "lo": 0.7,
+    "hi": 4.86,
+    "se": 1.263,
+    "paid": 20.23,
+    "mid": 17.45,
+    "ask": 19.85,
+    "spread": 4.8
+   }
+  },
+  "all first quote": {
+   "touch": {
+    "n_rows": 2016,
+    "games": 677,
+    "cents": -5.27,
+    "lo": -6.81,
+    "hi": -3.72,
+    "se": 0.941,
+    "paid": 19.38,
+    "mid": 18.33,
+    "ask": 23.57,
+    "spread": 10.49
+   },
+   "mid, no fee": {
+    "n_rows": 2016,
+    "games": 677,
+    "cents": 1.05,
+    "lo": -0.36,
+    "hi": 2.47,
+    "se": 0.859,
+    "paid": 19.38,
+    "mid": 18.33,
+    "ask": 23.57,
+    "spread": 10.49
+   }
+  },
+  "NHL played": {
+   "touch": {
+    "n_rows": 833,
+    "games": 287,
+    "cents": -2.39,
+    "lo": -4.64,
+    "hi": -0.15,
+    "se": 1.365,
+    "paid": 19.22,
+    "mid": 17.98,
+    "ask": 20.53,
+    "spread": 5.12
+   },
+   "mid, no fee": {
+    "n_rows": 833,
+    "games": 287,
+    "cents": 1.24,
+    "lo": -1.0,
+    "hi": 3.49,
+    "se": 1.364,
+    "paid": 19.22,
+    "mid": 17.98,
+    "ask": 20.53,
+    "spread": 5.12
+   }
+  },
+  "NHL did not play": {
+   "touch": {
+    "n_rows": 13,
+    "games": 12,
+    "cents": -3.8,
+    "lo": -7.92,
+    "hi": 0.32,
+    "se": 2.505,
+    "paid": 11.15,
+    "mid": 11.77,
+    "ask": 14.15,
+    "spread": 4.77
+   },
+   "mid, no fee": {
+    "n_rows": 13,
+    "games": 12,
+    "cents": -0.62,
+    "lo": -4.83,
+    "hi": 3.6,
+    "se": 2.562,
+    "paid": 11.15,
+    "mid": 11.77,
+    "ask": 14.15,
+    "spread": 4.77
+   }
+  },
+  "NHL spread<=10c": {
+   "touch": {
+    "n_rows": 778,
+    "games": 280,
+    "cents": -2.29,
+    "lo": -4.62,
+    "hi": 0.03,
+    "se": 1.415,
+    "paid": 18.95,
+    "mid": 18.07,
+    "ask": 20.18,
+    "spread": 4.22
+   },
+   "mid, no fee": {
+    "n_rows": 778,
+    "games": 280,
+    "cents": 0.88,
+    "lo": -1.45,
+    "hi": 3.21,
+    "se": 1.415,
+    "paid": 18.95,
+    "mid": 18.07,
+    "ask": 20.18,
+    "spread": 4.22
+   }
+  },
+  "NHL star (share > 0.17)": {
+   "touch": {
+    "n_rows": 364,
+    "games": 214,
+    "cents": -5.74,
+    "lo": -9.49,
+    "hi": -1.99,
+    "se": 2.279,
+    "paid": 22.83,
+    "mid": 24.4,
+    "ask": 27.22,
+    "spread": 5.64
+   },
+   "mid, no fee": {
+    "n_rows": 364,
+    "games": 214,
+    "cents": -1.58,
+    "lo": -5.34,
+    "hi": 2.18,
+    "se": 2.286,
+    "paid": 22.83,
+    "mid": 24.4,
+    "ask": 27.22,
+    "spread": 5.64
+   }
+  },
+  "NHL depth": {
+   "touch": {
+    "n_rows": 366,
+    "games": 209,
+    "cents": 1.9,
+    "lo": -1.4,
+    "hi": 5.19,
+    "se": 2.004,
+    "paid": 18.03,
+    "mid": 12.42,
+    "ask": 15.27,
+    "spread": 5.68
+   },
+   "mid, no fee": {
+    "n_rows": 366,
+    "games": 209,
+    "cents": 5.61,
+    "lo": 2.33,
+    "hi": 8.89,
+    "se": 1.996,
+    "paid": 18.03,
+    "mid": 12.42,
+    "ask": 15.27,
+    "spread": 5.68
+   }
+  },
+  "NHL favourite team": {
+   "touch": {
+    "n_rows": 363,
+    "games": 215,
+    "cents": -2.93,
+    "lo": -6.27,
+    "hi": 0.41,
+    "se": 2.032,
+    "paid": 20.04,
+    "mid": 19.16,
+    "ask": 21.85,
+    "spread": 5.36
+   },
+   "mid, no fee": {
+    "n_rows": 363,
+    "games": 215,
+    "cents": 0.88,
+    "lo": -2.45,
+    "hi": 4.2,
+    "se": 2.022,
+    "paid": 20.04,
+    "mid": 19.16,
+    "ask": 21.85,
+    "spread": 5.36
+   }
+  },
+  "NHL underdog team": {
+   "touch": {
+    "n_rows": 352,
+    "games": 212,
+    "cents": -1.36,
+    "lo": -5.11,
+    "hi": 2.39,
+    "se": 2.278,
+    "paid": 20.1,
+    "mid": 17.41,
+    "ask": 20.38,
+    "spread": 5.93
+   },
+   "mid, no fee": {
+    "n_rows": 352,
+    "games": 212,
+    "cents": 2.68,
+    "lo": -1.05,
+    "hi": 6.42,
+    "se": 2.271,
+    "paid": 20.1,
+    "mid": 17.41,
+    "ask": 20.38,
+    "spread": 5.93
+   }
+  },
+  "NHL first quote": {
+   "touch": {
+    "n_rows": 846,
+    "games": 287,
+    "cents": -5.07,
+    "lo": -7.36,
+    "hi": -2.77,
+    "se": 1.394,
+    "paid": 19.09,
+    "mid": 18.18,
+    "ask": 23.04,
+    "spread": 9.74
+   },
+   "mid, no fee": {
+    "n_rows": 846,
+    "games": 287,
+    "cents": 0.92,
+    "lo": -1.29,
+    "hi": 3.13,
+    "se": 1.344,
+    "paid": 19.09,
+    "mid": 18.18,
+    "ask": 23.04,
+    "spread": 9.74
+   }
+  },
+  "NFL played": {
+   "touch": {
+    "n_rows": 1134,
+    "games": 390,
+    "cents": -1.12,
+    "lo": -2.94,
+    "hi": 0.69,
+    "se": 1.104,
+    "paid": 19.85,
+    "mid": 18.12,
+    "ask": 19.94,
+    "spread": 3.63
+   },
+   "mid, no fee": {
+    "n_rows": 1134,
+    "games": 390,
+    "cents": 1.73,
+    "lo": -0.09,
+    "hi": 3.55,
+    "se": 1.106,
+    "paid": 19.85,
+    "mid": 18.12,
+    "ask": 19.94,
+    "spread": 3.63
+   }
+  },
+  "NFL did not play": {
+   "touch": {
+    "n_rows": 36,
+    "games": 34,
+    "cents": -5.88,
+    "lo": -9.92,
+    "hi": -1.84,
+    "se": 2.455,
+    "paid": 11.36,
+    "mid": 11.69,
+    "ask": 16.47,
+    "spread": 9.56
+   },
+   "mid, no fee": {
+    "n_rows": 36,
+    "games": 34,
+    "cents": -0.33,
+    "lo": -2.41,
+    "hi": 1.75,
+    "se": 1.264,
+    "paid": 11.36,
+    "mid": 11.69,
+    "ask": 16.47,
+    "spread": 9.56
+   }
+  },
+  "NFL spread<=10c": {
+   "touch": {
+    "n_rows": 1089,
+    "games": 387,
+    "cents": -0.65,
+    "lo": -2.47,
+    "hi": 1.17,
+    "se": 1.107,
+    "paid": 19.35,
+    "mid": 17.75,
+    "ask": 18.99,
+    "spread": 2.48
+   },
+   "mid, no fee": {
+    "n_rows": 1089,
+    "games": 387,
+    "cents": 1.6,
+    "lo": -0.23,
+    "hi": 3.42,
+    "se": 1.11,
+    "paid": 19.35,
+    "mid": 17.75,
+    "ask": 18.99,
+    "spread": 2.48
+   }
+  },
+  "NFL star (share > 0.12)": {
+   "touch": {
+    "n_rows": 325,
+    "games": 192,
+    "cents": -1.62,
+    "lo": -5.11,
+    "hi": 1.87,
+    "se": 2.124,
+    "paid": 25.38,
+    "mid": 23.99,
+    "ask": 25.74,
+    "spread": 3.49
+   },
+   "mid, no fee": {
+    "n_rows": 325,
+    "games": 192,
+    "cents": 1.4,
+    "lo": -2.12,
+    "hi": 4.91,
+    "se": 2.138,
+    "paid": 25.38,
+    "mid": 23.99,
+    "ask": 25.74,
+    "spread": 3.49
+   }
+  },
+  "NFL depth": {
+   "touch": {
+    "n_rows": 367,
+    "games": 205,
+    "cents": -2.41,
+    "lo": -5.18,
+    "hi": 0.35,
+    "se": 1.681,
+    "paid": 13.96,
+    "mid": 13.53,
+    "ask": 15.52,
+    "spread": 3.99
+   },
+   "mid, no fee": {
+    "n_rows": 367,
+    "games": 205,
+    "cents": 0.43,
+    "lo": -2.3,
+    "hi": 3.16,
+    "se": 1.661,
+    "paid": 13.96,
+    "mid": 13.53,
+    "ask": 15.52,
+    "spread": 3.99
+   }
+  },
+  "NFL favourite team": {
+   "touch": {
+    "n_rows": 578,
+    "games": 350,
+    "cents": -2.32,
+    "lo": -4.81,
+    "hi": 0.17,
+    "se": 1.515,
+    "paid": 18.86,
+    "mid": 18.39,
+    "ask": 20.14,
+    "spread": 3.5
+   },
+   "mid, no fee": {
+    "n_rows": 578,
+    "games": 350,
+    "cents": 0.47,
+    "lo": -2.03,
+    "hi": 2.97,
+    "se": 1.521,
+    "paid": 18.86,
+    "mid": 18.39,
+    "ask": 20.14,
+    "spread": 3.5
+   }
+  },
+  "NFL underdog team": {
+   "touch": {
+    "n_rows": 592,
+    "games": 358,
+    "cents": -0.24,
+    "lo": -2.72,
+    "hi": 2.24,
+    "se": 1.508,
+    "paid": 20.3,
+    "mid": 17.47,
+    "ask": 19.53,
+    "spread": 4.12
+   },
+   "mid, no fee": {
+    "n_rows": 592,
+    "games": 358,
+    "cents": 2.84,
+    "lo": 0.37,
+    "hi": 5.3,
+    "se": 1.497,
+    "paid": 20.3,
+    "mid": 17.47,
+    "ask": 19.53,
+    "spread": 4.12
+   }
+  },
+  "NFL first quote": {
+   "touch": {
+    "n_rows": 1170,
+    "games": 390,
+    "cents": -5.41,
+    "lo": -7.5,
+    "hi": -3.32,
+    "se": 1.272,
+    "paid": 19.59,
+    "mid": 18.44,
+    "ask": 23.95,
+    "spread": 11.04
+   },
+   "mid, no fee": {
+    "n_rows": 1170,
+    "games": 390,
+    "cents": 1.15,
+    "lo": -0.68,
+    "hi": 2.99,
+    "se": 1.117,
+    "paid": 19.59,
+    "mid": 18.44,
+    "ask": 23.95,
+    "spread": 11.04
+   }
+  }
+ },
+ "dnp_settlement": {
+  "rows": 49,
+  "settled_0": 3,
+  "settled_1": 0,
+  "settled_at_price": 46
+ },
+ "non_binary_settlement_rows": 48
+}

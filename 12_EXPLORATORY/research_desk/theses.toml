@@ -251,3 +251,17 @@ measure = "net per contract at the touch after the taker fee, clustered by game;
 consequence = "explored 12-23 (W173.6): serving map -1.77c on 2025 against +3.19c claimed; refit did not beat it on 2026; refit hypothesis closed, parked for R&D"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-SCORER"
+source = "W173.2 lead"
+axis = "What"
+locus = "NHL anytime goal and NFL anytime touchdown, players quoted 3-40c, last quote before start, before 2026-11-01"
+mechanism = "Scorer props are fan-driven, so longshot YES may be priced too low."
+arm = "RIDE"
+baseline = "no bet"
+candidates = []
+measure = "net per YES contract at the ask after the taker fee, held to settlement, clustered by game"
+consequence = "explored 12-23 (W174.2): -1.75c at the ask (-3.13 to -0.37) on 2,016 contracts / 677 games, +1.48c at the mid; buying at the touch hypothesis closed, parked for R&D; mid gap is a resting-order lead with no fill evidence"
+zone = "EXPLORE"
+status = "EXPLORED"
