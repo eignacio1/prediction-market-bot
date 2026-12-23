@@ -1970,6 +1970,13 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Close when:** a live-producer run before 17Z on an NFL game day finds both ladders at 45 min or less, or the producer is scheduled after the first pull.
 **Measure:** BREADTH B1 / DEPTH D6 (NFL board draws built per game day).
 
+### GG-2170 — the fee table has no row for KXNHLFIRSTGOAL, so `money.fee` charges it a maker fee the venue does not
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-23 · W174.3 · **Pillar:** PROOF
+**What:** `money.fee` logs "UNLISTED fee series KXNHLFIRSTGOAL" and applies the standard fee. The venue's series record says `fee_type` quadratic (no maker fee); KXNFLFIRSTTD says quadratic with maker fees. NHL maker nets come out low (W174.3 shows both).
+**Fix:** add the series to the current fee table with its source and date; check the other unlisted series the same way. Not the frozen `kalshi_fees_w92.json`.
+**Close when:** `money.fee` prices KXNHLFIRSTGOAL from a listed row.
+
 ### GG-2169 — readers that look only in `PREGAME_SHADOW` never see NHL, and the frozen H-POOLED-1 scorer is one of them
 **Status:** OPEN · **Severity:** HIGH
 **Opened:** 2026-12-23 · SW-12 overnight read · **Pillar:** PROOF
