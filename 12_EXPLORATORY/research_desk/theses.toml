@@ -153,3 +153,17 @@ measure = "maker net per contract after the fee on public prints, clustered by g
 consequence = "forward resting-order test on NHL total 0-10c, fills measured; nothing routes before it"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-POST"
+source = "liquidity and execution"
+axis = "How"
+locus = "NBA / NHL winner, total, team total, points; NFL and MLB total, team total"
+mechanism = "A posted bid saves the spread and most of the fee, but the fills it gets may be the ones we do not want (H-POST-1)."
+arm = "any"
+baseline = "taker at the touch"
+candidates = []
+measure = "net per fill held to settlement under best and worst queue position, and markouts, clustered by game"
+consequence = "explored 12-22 (W172.2): undecided, 0 survivors; post against take on arm-wanted trades goes to DESK-HOW"
+zone = "EXPLORE"
+status = "EXPLORED"
