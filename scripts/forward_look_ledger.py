@@ -79,6 +79,8 @@ RECORDERS = {
     "H-INPLAY-NHL-1": rec(("NHL",), NHL_INPLAY, ("nhl_inplay_shadow.py",), need=40),
     "EXP-NHLINPLAY-003": rec(("NHL",), wait="PM_NHL_INPLAY_FLOW (OFF)", need=40),
     "H-INPLAY-NFL-1": rec(("NFL",), NFL_INPLAY, ("run_nfl_inplay_shadow.py",), need=40, look="2026-12-15", since="2026-11-06"),
+    "EXP-NHLINPLAY-002": rec(("NHL",), (("data/shadow/nhl_inplay", "*_T5.jsonl"),), ("nhl_inplay_shadow.py",), need=40, since="2026-12-05"),
+    "EXP-NFLINPLAY-003": rec(("NFL",), wait="PM_NFL_INPLAY_ARITH_SOURCE=apisports (OFF)", need=40),
     "H-INPLAY-NFL-2": rec(("NFL",), wait="PM_NFL_INPLAY_SOURCE=apisports / PM_NFL_INPLAY_TIMER", need=40),
     "EXP-NFLCOMBO-001": rec(("NFL",), ((COMBO, "NFL_SAME_GAME_COMBO*.jsonl"),), ("nfl_combo_shadow.py",), need=40),
     "EXP-NFLCOMBO-002": rec(("NFL",), ((COMBO, "NFL_SAME_GAME_COMBO*.jsonl"),), ("nfl_combo_shadow.py",), need=40),

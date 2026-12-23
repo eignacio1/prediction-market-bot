@@ -144,4 +144,4 @@ Audit logs are append-only by design; there is no "rollback" of a corrupted log 
 - `src/prediction_market_bot/c6_audit_logger/audit_logger.py` — full implementation
 - `src/prediction_market_bot/c7_monitoring/monitor.py` — real kill-switch mechanism (`is_kill_switch_active`, `KILL_SWITCH_SLA_MS`), currently unwired to C6 write failures
 - `deploy/setup.sh:55-74` — logrotate configuration (`copytruncate`, `rotate 30`)
-- `08_MODEL_RISK_GOVERNANCE/DATA_RETENTION_DELETION.md` — CAT-04 retention requirements
+- `09_SECURITY_PRIVACY_COMPLIANCE/DATA_RETENTION_DELETION.md` — CAT-04 retention requirements

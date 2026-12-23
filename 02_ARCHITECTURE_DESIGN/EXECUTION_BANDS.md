@@ -6,9 +6,9 @@
 **Purpose:** Define the five execution time-horizon bands (T1–T5) and their model complexity, execution quality, and Kelly sizing requirements. The authoritative design document for multi-band trading strategy implementation.
 **Owner (role):** Architecture Owner (AO)
 **Status:** CANONICAL (2026-05-29)
-**Last reviewed:** 2026-12-04 (SW-10 doctrine review: Live Registry rewritten to point at the code and the generated CLAUDE.md block; stale 07-02 / 07-19 / 10-09 sections archived; design text below kept, its 2026-05 status labels marked as history). Previously 2026-11-24 (SW-9 spot-check). Previously: 2026-10-09 (Live Registry inventory regenerated from `MARKET_TYPE_REGISTRY`; strategic window forest pass) · **previously** 2026-07-19 (CLAUDE.md lean-up pass — added the "Live Registry" section below as this document's own current band-status inventory, moved verbatim from CLAUDE.md § "Execution timing (T1–T5 bands)". Prior to this pass, that section told readers to go check CLAUDE.md for the live registry — CLAUDE.md had, over many sessions, become the de facto live registry by default, which is exactly why it had ballooned with decaying state. This document is the correct permanent home for band status; CLAUDE.md now points here instead of the reverse.)
+**Last reviewed:** 2026-12-22 (W172.8 hygiene: review pointer, T1 history note, what validate() actually does). Previously 2026-12-04 (SW-10 doctrine review: Live Registry rewritten to point at the code and the generated CLAUDE.md block; stale 07-02 / 07-19 / 10-09 sections archived; design text below kept, its 2026-05 status labels marked as history). Previously 2026-11-24 (SW-9 spot-check). Previously: 2026-10-09 (Live Registry inventory regenerated from `MARKET_TYPE_REGISTRY`; strategic window forest pass) · **previously** 2026-07-19 (CLAUDE.md lean-up pass — added the "Live Registry" section below as this document's own current band-status inventory, moved verbatim from CLAUDE.md § "Execution timing (T1–T5 bands)". Prior to this pass, that section told readers to go check CLAUDE.md for the live registry — CLAUDE.md had, over many sessions, become the de facto live registry by default, which is exactly why it had ballooned with decaying state. This document is the correct permanent home for band status; CLAUDE.md now points here instead of the reverse.)
 **Last reviewed (prior):** 2026-05-31 (T-106: T2 activation gate corrected — FEATURE_VERSION 1.3.0 removed; gate now requires DS-04 operational + EXP validation. EXP-012 falsified injury signal at current N.)
-**Next review:** On any band activation; on Phase 8 real-time infrastructure scope; monthly grounding-docs staleness review (TODO_NEXT.md Standing Items)
+**Next review:** On any band activation; on Phase 8 real-time infrastructure scope; doctrine freshness (`scripts/doctrine_freshness.py`, 14 days)
 **Staleness triggers:** New band activated; Kelly fraction adjusted by ADR; execution SLA changed; new pipeline deployed
 **Upstream links:** STRATEGY_OVERVIEW.md (strategy context); PIPELINES_JOBS.md (pipeline registry); METHODOLOGY.md (model classes)
 **Downstream links:** execution_bands.py (implementation); PIPELINES_JOBS.md (PIPE-02/05/06/07/08); cron.conf (schedules)
@@ -110,7 +110,7 @@ that granularity at **every** arm.
 | Phase | Phase 6 ACTIVE |
 | Confidence | 7/10 (backtested; paper trading in progress) |
 
-T1 is the primary revenue strategy (Strategy A). All other bands are supplements or enhancements.
+T1 is the primary revenue strategy (Strategy A). All other bands are supplements or enhancements. *(2026-05 design text, history: DOCTRINE.md ranks no band as the revenue strategy.)*
 
 ---
 
@@ -337,7 +337,7 @@ A strategy passes C1–C2 (feasibility) before C3–C4 (evidence). A strategy ma
 | **SKELETON** | C1–C2 pass; C3–C4 pending evidence | Signals logged; bet sizing blocked |
 | **BLOCKED** | C1–C2 fail OR gate condition unmet | No execution; no signals |
 
-`band_status` is machine-enforced, not a documentation label. `BandRegistry.validate()` runs at bot startup and logs violations as WARNINGS.
+`BandRegistry.validate()` is called by `run_pregame.py`, `run_paper_trade.py` and `run_mlb_paper_trade.py` at startup and logs violations as WARNINGS. It blocks nothing.
 
 ### Adding a New Strategy
 

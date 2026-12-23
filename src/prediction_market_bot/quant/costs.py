@@ -1,7 +1,7 @@
 """W106.2 (B-057) cost-wall helpers. NEW functions only; money.py is untouched.
 
 All amounts are dollars per ONE contract on a $1 payout. Fee rule and table come from money.fee / kalshi_fees.json
-(Kalshi fee schedule: PDF 2026-07-07 and web page read 2026-10-27, undated).
+(built from Kalshi's /series and /series/fee_changes endpoints by scripts/refresh_kalshi_fees.py, W172.6).
 
 When it applies: pricing a single round of crossing the book (taker) or resting (maker) on a binary contract.
 When it does not: it is not a model of fill probability, queue position or size impact; markout is passed in, not predicted.

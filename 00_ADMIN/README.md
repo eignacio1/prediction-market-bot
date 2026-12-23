@@ -5,7 +5,7 @@
 
 **Purpose:** Navigation hub and canonical entry point for the Prediction Market Trading Bot project. Start here.
 **Owner (role):** Directory Steward (DS)
-**Last reviewed:** 2026-12-04 (SW-10 doctrine review: the queue row no longer fixes wave size at three blocks; banner 2026-11-11; body predates DOCTRINE.md - DOCTRINE.md wins). Previously 2026-11-24 (SW-9 spot-check). Previously: 2026-10-09 (strategic window "forest" pass — test: if somebody picked this up, would they know where we're at? Found this hub 82 days stale despite the 14-day staleness alert it describes below)
+**Last reviewed:** 2026-12-22 (W172.8 hygiene: demo-order, queue and index lines corrected; cadence table marked). Previously 2026-12-04 (SW-10 doctrine review: the queue row no longer fixes wave size at three blocks; banner 2026-11-11; body predates DOCTRINE.md - DOCTRINE.md wins). Previously 2026-11-24 (SW-9 spot-check). Previously: 2026-10-09 (strategic window "forest" pass — test: if somebody picked this up, would they know where we're at? Found this hub 82 days stale despite the 14-day staleness alert it describes below)
 **Last reviewed (prior):** 2026-07-19 (revival pass, Cowork session — see Compass Health section below for why this was needed)
 **Last reviewed (prior):** 2026-05-21 (baseline instantiation) — this file went **~7 weeks (2026-05-21 to 2026-07-19) without a single update**, despite the project moving from Phase 0 (all gates Not Started) to Phase 6/7 ACTIVE with MLB paper trading live and G6 in progress. See Compass Health below.
 **Next review:** Weekly (Directory Integrity Review cadence, per Update Cadence table below) — this cadence is aspirational until it is actually enforced; a staleness check was added to `.claude/hooks/governance_scan.sh` on 2026-07-19 (GG-127) so this file cannot silently drift unnoticed again.
@@ -21,7 +21,7 @@
 
 An automated prediction market trading bot, built from scratch with institutional governance, designed to progress from a research-only forecasting engine to a live-capital trading system. The bot ingests signals, generates calibrated probabilistic forecasts, and — once promoted through formal gates — executes positions on prediction market venues. Full framing (vision, alpha taxonomy, market efficiency thesis) lives in `CLAUDE.md` — read that for *why*, this document for *where*.
 
-**Current phase:** Phase 6 paper trading (G0–G5 closed, G6 not cleared). Four sports log pre-registered shadow forecasts (MLB, NFL, NHL, NBA); one cell trades flat demo measurement stakes (MLB player hits, T4M-PROJ); $0 real capital. **For where the project is right now, read the RUNNING SITREP at the top of [04_EXECUTION/ACTIVE_QUEUE.md](../04_EXECUTION/ACTIVE_QUEUE.md) — never this line.** The operator's north star is [CLAUDE.md](../CLAUDE.md) § "What winning looks like".
+**Current phase:** Phase 6 paper trading (G0–G5 closed, G6 not cleared). Four sports log pre-registered shadow forecasts (MLB, NFL, NHL, NBA); NBA props and the game-family arm orders place flat-stake demo orders (MLB idle until 2027); $0 real capital. **For where the project is right now, read the RUNNING SITREP in [04_EXECUTION/ACTIVE_QUEUE.md](../04_EXECUTION/ACTIVE_QUEUE.md) — never this line.** The operator's north star is [CLAUDE.md](../CLAUDE.md) § "What winning looks like".
 **Capital status:** Research/paper-only. No real capital authorized. Live capital requires G6, qualified per (book, sport) under ADR-0076 (supersedes the 30-paper-bet rule; paper rows do not qualify, GG-527).
 
 ---
@@ -30,7 +30,7 @@ An automated prediction market trading bot, built from scratch with institutiona
 
 | Need | Go to |
 |------|-------|
-| **Where we are right now** (bottom line, pillar scoreboard, calendar, operator's open calls) | [04_EXECUTION/ACTIVE_QUEUE.md](../04_EXECUTION/ACTIVE_QUEUE.md) — RUNNING SITREP at the top |
+| **Where we are right now** (bottom line, pillar scoreboard, calendar, operator's open calls) | [04_EXECUTION/ACTIVE_QUEUE.md](../04_EXECUTION/ACTIVE_QUEUE.md) — the RUNNING SITREP section |
 | **How far we are from optimum** (the numbers, per pillar) | [04_EXECUTION/ACTIVE_QUEUE.md](../04_EXECUTION/ACTIVE_QUEUE.md) — DISTANCE TO OPTIMUM table, top of the sitrep; measures defined in CLAUDE.md |
 | **What winning looks like** (the operator's north star — BREADTH / DEPTH / EXECUTION / PROOF) | [CLAUDE.md](../CLAUDE.md) § "What winning looks like" |
 | What the system does and why (vision, alpha taxonomy, hard rules, session protocol) | [CLAUDE.md](../CLAUDE.md) |
@@ -76,7 +76,7 @@ This project adopted the Compass OS workflow (`00_ADMIN/Project Directory Compas
 
 **Fixed 2026-07-19 (GG-127):** `.claude/hooks/governance_scan.sh` now parses this file's `Last reviewed` date on every session start and prints an ALERT if it exceeds 14 days (double the nominal weekly DIR cadence). This makes the failure mode visible again; it does not by itself restore the weekly cadence — that requires someone actually running a DIR pass on schedule. See `GOVERNANCE_GAP_LOG.md` GG-127 for the full write-up and remediation options.
 
-**Known related gap:** `02_ARCHITECTURE_DESIGN/EXECUTION_BANDS.md` (Last reviewed 2026-05-31, revived 2026-07-19 alongside this file) had the same failure pattern — its own stale-content caveat told readers to check `CLAUDE.md` for live band status instead, which is how CLAUDE.md ended up carrying state it was never meant to hold. Both documents are current as of 2026-07-19; watch for recurrence.
+**Known related gap:** `02_ARCHITECTURE_DESIGN/EXECUTION_BANDS.md` (Last reviewed 2026-05-31, revived 2026-07-19 alongside this file) had the same failure pattern — its own stale-content caveat told readers to check `CLAUDE.md` for live band status instead, which is how CLAUDE.md ended up carrying state it was never meant to hold. Both were current on 2026-07-19; `scripts/doctrine_freshness.py` watches them now.
 
 ---
 
@@ -98,7 +98,7 @@ For the live per-band `clean_n`/`n*` numbers behind G6's current status, do not 
 
 ## Canonical Artifacts
 
-**This section previously maintained a manually-curated table of canonical artifacts (last touched 2026-05-21, 6 entries).** It was dropped in the 2026-07-19 revival rather than refreshed, because a second hand-maintained index is exactly the kind of artifact that silently rots (see Compass Health above — this file's own staleness is the proof). `11_MEMORY_HANDOFF/MEMORY_BANK.md` already serves this function and is updated every session by convention (Hard Rule 7) — treat it as the single canonical-status index rather than duplicating it here.
+**This section previously maintained a manually-curated table of canonical artifacts (last touched 2026-05-21, 6 entries).** It was dropped in the 2026-07-19 revival rather than refreshed, because a second hand-maintained index is exactly the kind of artifact that silently rots (see Compass Health above — this file's own staleness is the proof). `11_MEMORY_HANDOFF/MEMORY_BANK.md` is the module index (its state snapshot is dated; the RUNNING SITREP wins) — do not duplicate it here.
 
 ---
 
@@ -106,7 +106,7 @@ For the live per-band `clean_n`/`n*` numbers behind G6's current status, do not 
 
 | Cadence | Activity | Owner |
 |---------|----------|-------|
-| Daily | TODO_NEXT + RID_LOG review | Execution Lead |
+| Daily | TODO_NEXT + RID_LOG review (not running: TODO_NEXT is no longer the live list) | Execution Lead |
 | Weekly | Directory Integrity Review (DIR) | Directory Steward |
 | Weekly | Cross-Cutting Concerns Council (C4) | Architecture / Risk Owner |
 | Biweekly | Integration Review | Architecture Owner |
@@ -114,7 +114,7 @@ For the live per-band `clean_n`/`n*` numbers behind G6's current status, do not 
 | Monthly | Grounding-docs staleness review (GG-074, adopted 2026-07-06) | Directory Steward |
 | Quarterly | Retrieval Drill + Workflow Retrospective | Directory Steward |
 
-**As of 2026-07-19, only the Daily and Monthly (grounding-docs) items above have evidence of actually running on cadence** (via CLAUDE.md's session-start protocol and TODO_NEXT.md's Standing Items). The Weekly DIR, Weekly C4, Biweekly Integration Review, and Quarterly Retrieval Drill are documented intent, not confirmed practice — see Compass Health above.
+**On 2026-07-19, only the Daily and Monthly (grounding-docs) items above have evidence of actually running on cadence** (via CLAUDE.md's session-start protocol and TODO_NEXT.md's Standing Items). The Weekly DIR, Weekly C4, Biweekly Integration Review, and Quarterly Retrieval Drill are documented intent, not confirmed practice — see Compass Health above.
 
 ---
 

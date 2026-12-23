@@ -1,0 +1,1344 @@
+{
+ "arms": {
+  "GAME|T1|NO_BET": 628,
+  "GAME|T2|NO_BET": 624,
+  "GAME|T3|NO_BET": 628,
+  "SPREAD|T1|NO_BET": 3144,
+  "SPREAD|T1|RIDE": 681,
+  "SPREAD|T2|FADE": 887,
+  "SPREAD|T2|MOMENTUM_FOLLOW": 1368,
+  "SPREAD|T2|NO_BET": 5044,
+  "SPREAD|T2|RIDE": 679,
+  "SPREAD|T3|FADE": 1672,
+  "SPREAD|T3|MOMENTUM_FOLLOW": 1654,
+  "SPREAD|T3|NO_BET": 3340,
+  "SPREAD|T3|RIDE": 1427,
+  "TEAMTOTAL|T1|NO_BET": 4132,
+  "TEAMTOTAL|T2|FADE": 1025,
+  "TEAMTOTAL|T2|MOMENTUM_FOLLOW": 962,
+  "TEAMTOTAL|T2|NO_BET": 9003,
+  "TEAMTOTAL|T2|RIDE": 865,
+  "TEAMTOTAL|T3|MOMENTUM_FOLLOW": 2414,
+  "TEAMTOTAL|T3|NO_BET": 9174,
+  "TEAMTOTAL|T3|RIDE": 343,
+  "TOTAL|T1|NO_BET": 4081,
+  "TOTAL|T2|FADE": 586,
+  "TOTAL|T2|MOMENTUM_FOLLOW": 915,
+  "TOTAL|T2|NO_BET": 7090,
+  "TOTAL|T2|RIDE": 457,
+  "TOTAL|T3|FADE": 466,
+  "TOTAL|T3|MOMENTUM_FOLLOW": 2430,
+  "TOTAL|T3|NO_BET": 5875,
+  "TOTAL|T3|RIDE": 335
+ },
+ "depth_supplied": {
+  "density@total": {
+   "away_dense": 9303,
+   "both_dense": 5201,
+   "home_dense": 9277,
+   "normal_density": 48148
+  },
+  "home_road_gap@side": {
+   "away_edge": 19740,
+   "home_edge": 15634,
+   "neutral": 36555
+  },
+  "net_rating@side": {
+   "away_edge": 19811,
+   "home_edge": 16320,
+   "neutral": 35798
+  },
+  "pace_prod@total": {
+   "high": 16680,
+   "low": 14446,
+   "mid": 40803
+  },
+  "rest@side": {
+   "away_b2b_only": 7694,
+   "both_b2b": 2814,
+   "home_b2b_only": 6581,
+   "neither_b2b": 54840
+  },
+  "rotation_out@side": {
+   "unknown": 71929
+  },
+  "rotation_out@total": {
+   "unknown": 71929
+  },
+  "shotzone_matchup@side": {
+   "away_edge": 22765,
+   "home_edge": 25829,
+   "neutral": 23335
+  },
+  "shotzone_matchup@total": {
+   "high": 22725,
+   "low": 23108,
+   "mid": 26096
+  }
+ },
+ "filters_supplied": {
+  "above_break_three_make_rate@side": {
+   "away_edge": 16181,
+   "home_edge": 15146,
+   "neutral": 40602
+  },
+  "above_break_three_make_rate@total": {
+   "high": 17894,
+   "low": 13944,
+   "mid": 40091
+  },
+  "arch_def_overall@side": {
+   "unknown>unknown": 21776
+  },
+  "arch_def_overall@total": {
+   "unknown": 50153
+  },
+  "arch_def_rim@side": {
+   "unknown>unknown": 21776
+  },
+  "arch_def_rim@total": {
+   "unknown": 50153
+  },
+  "clutch_defence_ppp@side": {
+   "away_edge": 13997,
+   "home_edge": 17584,
+   "neutral": 40348
+  },
+  "clutch_defence_ppp@total": {
+   "high": 20350,
+   "low": 15006,
+   "mid": 36573
+  },
+  "clutch_offence_ppp@side": {
+   "away_edge": 18549,
+   "home_edge": 14872,
+   "neutral": 38508
+  },
+  "clutch_offence_ppp@total": {
+   "high": 16647,
+   "low": 11557,
+   "mid": 43725
+  },
+  "corner_three_make_rate@side": {
+   "away_edge": 21303,
+   "home_edge": 14542,
+   "neutral": 36084
+  },
+  "corner_three_make_rate@total": {
+   "high": 18948,
+   "low": 13800,
+   "mid": 39181
+  },
+  "defensive_lineup_defence_ppp@side": {
+   "away_edge": 5209,
+   "home_edge": 3214,
+   "neutral": 6145,
+   "unknown": 57361
+  },
+  "defensive_lineup_defence_ppp@total": {
+   "high": 5017,
+   "low": 2283,
+   "mid": 7268,
+   "unknown": 57361
+  },
+  "first_four_minutes_ppp@side": {
+   "away_edge": 19119,
+   "home_edge": 15951,
+   "neutral": 36859
+  },
+  "first_four_minutes_ppp@total": {
+   "high": 17315,
+   "low": 13355,
+   "mid": 41259
+  },
+  "free_throw_rate@side": {
+   "away_edge": 16114,
+   "home_edge": 15482,
+   "neutral": 40333
+  },
+  "free_throw_rate@total": {
+   "high": 18110,
+   "low": 13845,
+   "mid": 39974
+  },
+  "leading_big_q4_defence_ppp@side": {
+   "away_edge": 20717,
+   "home_edge": 16064,
+   "neutral": 35148
+  },
+  "leading_big_q4_defence_ppp@total": {
+   "high": 18003,
+   "low": 10834,
+   "mid": 43092
+  },
+  "midrange_make_rate@side": {
+   "away_edge": 17873,
+   "home_edge": 15913,
+   "neutral": 38143
+  },
+  "midrange_make_rate@total": {
+   "high": 16151,
+   "low": 11907,
+   "mid": 43871
+  },
+  "opp_fg_pct_10_14@side": {
+   "away_edge": 17077,
+   "home_edge": 16149,
+   "neutral": 38703
+  },
+  "opp_fg_pct_10_14@total": {
+   "high": 17938,
+   "low": 12507,
+   "mid": 41484
+  },
+  "opp_fg_pct_15_19@side": {
+   "away_edge": 15654,
+   "home_edge": 17387,
+   "neutral": 38888
+  },
+  "opp_fg_pct_15_19@total": {
+   "high": 18661,
+   "low": 13527,
+   "mid": 39741
+  },
+  "opp_fg_pct_20_24@side": {
+   "away_edge": 16432,
+   "home_edge": 17251,
+   "neutral": 38246
+  },
+  "opp_fg_pct_20_24@total": {
+   "high": 16623,
+   "low": 13087,
+   "mid": 42219
+  },
+  "opp_fg_pct_25plus@side": {
+   "away_edge": 17674,
+   "home_edge": 17531,
+   "neutral": 36724
+  },
+  "opp_fg_pct_25plus@total": {
+   "high": 19364,
+   "low": 12058,
+   "mid": 40507
+  },
+  "opp_fg_pct_5_9@side": {
+   "away_edge": 17944,
+   "home_edge": 15897,
+   "neutral": 38088
+  },
+  "opp_fg_pct_5_9@total": {
+   "high": 18414,
+   "low": 15123,
+   "mid": 38392
+  },
+  "opp_fg_pct_lt5@side": {
+   "away_edge": 15603,
+   "home_edge": 17996,
+   "neutral": 38330
+  },
+  "opp_fg_pct_lt5@total": {
+   "high": 17225,
+   "low": 13075,
+   "mid": 41629
+  },
+  "opp_fga_share_10_14@side": {
+   "away_edge": 16429,
+   "home_edge": 18734,
+   "neutral": 36766
+  },
+  "opp_fga_share_10_14@total": {
+   "high": 16271,
+   "low": 12466,
+   "mid": 43192
+  },
+  "opp_fga_share_15_19@side": {
+   "away_edge": 17096,
+   "home_edge": 20106,
+   "neutral": 34727
+  },
+  "opp_fga_share_15_19@total": {
+   "high": 16926,
+   "low": 13554,
+   "mid": 41449
+  },
+  "opp_fga_share_20_24@side": {
+   "away_edge": 16568,
+   "home_edge": 17416,
+   "neutral": 37945
+  },
+  "opp_fga_share_20_24@total": {
+   "high": 17660,
+   "low": 12362,
+   "mid": 41907
+  },
+  "opp_fga_share_25plus@side": {
+   "away_edge": 15982,
+   "home_edge": 14857,
+   "neutral": 41090
+  },
+  "opp_fga_share_25plus@total": {
+   "high": 16211,
+   "low": 13243,
+   "mid": 42475
+  },
+  "opp_fga_share_5_9@side": {
+   "away_edge": 17083,
+   "home_edge": 17581,
+   "neutral": 37265
+  },
+  "opp_fga_share_5_9@total": {
+   "high": 17244,
+   "low": 12671,
+   "mid": 42014
+  },
+  "opp_fga_share_lt5@side": {
+   "away_edge": 17776,
+   "home_edge": 15197,
+   "neutral": 38956
+  },
+  "opp_fga_share_lt5@total": {
+   "high": 17032,
+   "low": 12351,
+   "mid": 42546
+  },
+  "pace_after_made_shot@side": {
+   "away_edge": 16932,
+   "home_edge": 15939,
+   "neutral": 39058
+  },
+  "pace_after_made_shot@total": {
+   "high": 17106,
+   "low": 15710,
+   "mid": 39113
+  },
+  "pace_after_missed_shot@side": {
+   "away_edge": 15747,
+   "home_edge": 18986,
+   "neutral": 37196
+  },
+  "pace_after_missed_shot@total": {
+   "high": 18108,
+   "low": 15415,
+   "mid": 38406
+  },
+  "pace_seconds_per_possession@side": {
+   "away_edge": 15511,
+   "home_edge": 16301,
+   "neutral": 40117
+  },
+  "pace_seconds_per_possession@total": {
+   "high": 18809,
+   "low": 13509,
+   "mid": 39611
+  },
+  "pam_lineup_mix@side": {
+   "unknown>unknown": 21776
+  },
+  "pam_lineup_mix@total": {
+   "unknown": 50153
+  },
+  "ppp_after_live_ball_turnover@side": {
+   "away_edge": 17085,
+   "home_edge": 17563,
+   "neutral": 37281
+  },
+  "ppp_after_live_ball_turnover@total": {
+   "high": 17230,
+   "low": 13757,
+   "mid": 40942
+  },
+  "rim_fg_allowed@side": {
+   "away_edge": 16532,
+   "home_edge": 18106,
+   "neutral": 37291
+  },
+  "rim_fg_allowed@total": {
+   "high": 17719,
+   "low": 12934,
+   "mid": 41276
+  },
+  "second_chance_ppp@side": {
+   "away_edge": 19243,
+   "home_edge": 15517,
+   "neutral": 37169
+  },
+  "second_chance_ppp@total": {
+   "high": 18068,
+   "low": 12647,
+   "mid": 41214
+  },
+  "shooters_vs_defenders_offence_ppp@side": {
+   "away_edge": 3923,
+   "home_edge": 2245,
+   "neutral": 6366,
+   "unknown": 59395
+  },
+  "shooters_vs_defenders_offence_ppp@total": {
+   "high": 4121,
+   "low": 1326,
+   "mid": 7087,
+   "unknown": 59395
+  },
+  "shooting_lineup_offence_ppp@side": {
+   "away_edge": 6675,
+   "home_edge": 7251,
+   "neutral": 16772,
+   "unknown": 41231
+  },
+  "shooting_lineup_offence_ppp@total": {
+   "high": 8452,
+   "low": 6401,
+   "mid": 15845,
+   "unknown": 41231
+  },
+  "three_attempt_rate@side": {
+   "away_edge": 17795,
+   "home_edge": 15524,
+   "neutral": 38610
+  },
+  "three_attempt_rate@total": {
+   "high": 18497,
+   "low": 14434,
+   "mid": 38998
+  },
+  "three_attempt_rate_allowed@side": {
+   "away_edge": 16645,
+   "home_edge": 19732,
+   "neutral": 35552
+  },
+  "three_attempt_rate_allowed@total": {
+   "high": 18023,
+   "low": 11906,
+   "mid": 42000
+  },
+  "trailing_big_q4_offence_ppp@side": {
+   "away_edge": 16467,
+   "home_edge": 15358,
+   "neutral": 40104
+  },
+  "trailing_big_q4_offence_ppp@total": {
+   "high": 19842,
+   "low": 13878,
+   "mid": 38209
+  },
+  "turnover_rate@side": {
+   "away_edge": 19311,
+   "home_edge": 16458,
+   "neutral": 36160
+  },
+  "turnover_rate@total": {
+   "high": 15718,
+   "low": 12746,
+   "mid": 43465
+  },
+  "turnovers_forced_rate@side": {
+   "away_edge": 14971,
+   "home_edge": 17264,
+   "neutral": 39694
+  },
+  "turnovers_forced_rate@total": {
+   "high": 16328,
+   "low": 13009,
+   "mid": 42592
+  }
+ },
+ "games": 314,
+ "inputs": {
+  "depth:ALL_REMOVED": {
+   "none": {
+    "by_family": {
+     "SPREAD": 1377,
+     "TOTAL": 357
+    },
+    "total": 1734
+   }
+  },
+  "depth:home_road_gap@side": {
+   "home_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "neutral": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "depth:net_rating@side": {
+   "away_edge": {
+    "by_family": {
+     "SPREAD": 1310
+    },
+    "total": 1310
+   },
+   "home_edge": {
+    "by_family": {
+     "SPREAD": 1310
+    },
+    "total": 1310
+   },
+   "neutral": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "depth:pace_prod@total": {
+   "mid": {
+    "by_family": {
+     "TOTAL": 101
+    },
+    "total": 101
+   }
+  },
+  "depth:shotzone_matchup@side": {
+   "home_edge": {
+    "by_family": {
+     "SPREAD": 1340
+    },
+    "total": 1340
+   },
+   "neutral": {
+    "by_family": {
+     "SPREAD": 969
+    },
+    "total": 969
+   }
+  },
+  "depth:shotzone_matchup@total": {
+   "mid": {
+    "by_family": {
+     "TOTAL": 150
+    },
+    "total": 150
+   }
+  },
+  "engine_delta": {
+   "+0.30": {
+    "by_family": {},
+    "total": 0
+   },
+   "-0.30": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "engine_prob": {
+   "+5c": {
+    "by_family": {
+     "SPREAD": 1968,
+     "TEAMTOTAL": 469,
+     "TOTAL": 8257
+    },
+    "total": 10694
+   },
+   "-5c": {
+    "by_family": {
+     "SPREAD": 1990,
+     "TEAMTOTAL": 469,
+     "TOTAL": 8271
+    },
+    "total": 10730
+   },
+   "absent": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:ALL_REMOVED": {
+   "none": {
+    "by_family": {
+     "SPREAD": 4962,
+     "TOTAL": 4505
+    },
+    "total": 9467
+   }
+  },
+  "filter:clutch_defence_ppp@side": {
+   "away_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "home_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "neutral": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:clutch_offence_ppp@side": {
+   "away_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "home_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "neutral": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:defensive_lineup_defence_ppp@side": {
+   "away_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "home_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "neutral": {
+    "by_family": {},
+    "total": 0
+   },
+   "unknown": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:defensive_lineup_defence_ppp@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   },
+   "unknown": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:first_four_minutes_ppp@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:free_throw_rate@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:leading_big_q4_defence_ppp@side": {
+   "away_edge": {
+    "by_family": {
+     "SPREAD": 8344
+    },
+    "total": 8344
+   },
+   "home_edge": {
+    "by_family": {
+     "SPREAD": 3586
+    },
+    "total": 3586
+   },
+   "neutral": {
+    "by_family": {
+     "SPREAD": 3586
+    },
+    "total": 3586
+   }
+  },
+  "filter:leading_big_q4_defence_ppp@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fg_pct_10_14@side": {
+   "away_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "home_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "neutral": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fg_pct_10_14@total": {
+   "high": {
+    "by_family": {
+     "TOTAL": 835
+    },
+    "total": 835
+   },
+   "low": {
+    "by_family": {
+     "TOTAL": 402
+    },
+    "total": 402
+   },
+   "mid": {
+    "by_family": {
+     "TOTAL": 402
+    },
+    "total": 402
+   }
+  },
+  "filter:opp_fg_pct_15_19@side": {
+   "away_edge": {
+    "by_family": {
+     "SPREAD": 1947
+    },
+    "total": 1947
+   },
+   "home_edge": {
+    "by_family": {
+     "SPREAD": 6482
+    },
+    "total": 6482
+   },
+   "neutral": {
+    "by_family": {
+     "SPREAD": 1947
+    },
+    "total": 1947
+   }
+  },
+  "filter:opp_fg_pct_15_19@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fg_pct_20_24@side": {
+   "away_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "home_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "neutral": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fg_pct_20_24@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fg_pct_25plus@side": {
+   "away_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "home_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "neutral": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fg_pct_25plus@total": {
+   "high": {
+    "by_family": {
+     "TOTAL": 1507
+    },
+    "total": 1507
+   },
+   "low": {
+    "by_family": {
+     "TOTAL": 1507
+    },
+    "total": 1507
+   },
+   "mid": {
+    "by_family": {
+     "TOTAL": 835
+    },
+    "total": 835
+   }
+  },
+  "filter:opp_fg_pct_5_9@side": {
+   "away_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "home_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "neutral": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fg_pct_5_9@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fg_pct_lt5@side": {
+   "away_edge": {
+    "by_family": {
+     "SPREAD": 7348
+    },
+    "total": 7348
+   },
+   "home_edge": {
+    "by_family": {
+     "SPREAD": 2260
+    },
+    "total": 2260
+   },
+   "neutral": {
+    "by_family": {
+     "SPREAD": 2260
+    },
+    "total": 2260
+   }
+  },
+  "filter:opp_fg_pct_lt5@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fga_share_10_14@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fga_share_15_19@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fga_share_20_24@total": {
+   "high": {
+    "by_family": {
+     "TOTAL": 4018
+    },
+    "total": 4018
+   },
+   "low": {
+    "by_family": {
+     "TOTAL": 1835
+    },
+    "total": 1835
+   },
+   "mid": {
+    "by_family": {
+     "TOTAL": 1835
+    },
+    "total": 1835
+   }
+  },
+  "filter:opp_fga_share_25plus@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fga_share_5_9@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:opp_fga_share_lt5@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:pace_after_made_shot@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:pace_after_missed_shot@total": {
+   "high": {
+    "by_family": {
+     "TOTAL": 4018
+    },
+    "total": 4018
+   },
+   "low": {
+    "by_family": {
+     "TOTAL": 640
+    },
+    "total": 640
+   },
+   "mid": {
+    "by_family": {
+     "TOTAL": 640
+    },
+    "total": 640
+   }
+  },
+  "filter:pace_seconds_per_possession@total": {
+   "high": {
+    "by_family": {
+     "TOTAL": 4018
+    },
+    "total": 4018
+   },
+   "low": {
+    "by_family": {
+     "TOTAL": 644
+    },
+    "total": 644
+   },
+   "mid": {
+    "by_family": {
+     "TOTAL": 644
+    },
+    "total": 644
+   }
+  },
+  "filter:ppp_after_live_ball_turnover@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:rim_fg_allowed@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:second_chance_ppp@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:shooters_vs_defenders_offence_ppp@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   },
+   "unknown": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:shooting_lineup_offence_ppp@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   },
+   "unknown": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:three_attempt_rate@total": {
+   "high": {
+    "by_family": {
+     "TOTAL": 332
+    },
+    "total": 332
+   },
+   "low": {
+    "by_family": {
+     "TOTAL": 835
+    },
+    "total": 835
+   },
+   "mid": {
+    "by_family": {
+     "TOTAL": 332
+    },
+    "total": 332
+   }
+  },
+  "filter:trailing_big_q4_offence_ppp@side": {
+   "away_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "home_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "neutral": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:trailing_big_q4_offence_ppp@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:turnover_rate@total": {
+   "high": {
+    "by_family": {},
+    "total": 0
+   },
+   "low": {
+    "by_family": {},
+    "total": 0
+   },
+   "mid": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:turnovers_forced_rate@side": {
+   "away_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "home_edge": {
+    "by_family": {},
+    "total": 0
+   },
+   "neutral": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "filter:turnovers_forced_rate@total": {
+   "high": {
+    "by_family": {
+     "TOTAL": 835
+    },
+    "total": 835
+   },
+   "low": {
+    "by_family": {
+     "TOTAL": 223
+    },
+    "total": 223
+   },
+   "mid": {
+    "by_family": {
+     "TOTAL": 223
+    },
+    "total": 223
+   }
+  },
+  "half_spread_field_only": {
+   "p99": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "move_1h": {
+   "+0.15": {
+    "by_family": {},
+    "total": 0
+   },
+   "-0.15": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "move_prev_mid": {
+   "down": {
+    "by_family": {
+     "SPREAD": 7321,
+     "TEAMTOTAL": 11620,
+     "TOTAL": 7126
+    },
+    "total": 26067
+   },
+   "none": {
+    "by_family": {
+     "SPREAD": 7687,
+     "TEAMTOTAL": 5609,
+     "TOTAL": 5189
+    },
+    "total": 18485
+   },
+   "up": {
+    "by_family": {
+     "SPREAD": 8250,
+     "TEAMTOTAL": 7371,
+     "TOTAL": 6343
+    },
+    "total": 21964
+   }
+  },
+  "spread_book": {
+   "wide_p99": {
+    "by_family": {
+     "SPREAD": 3866,
+     "TEAMTOTAL": 1862,
+     "TOTAL": 2083
+    },
+    "total": 7811
+   },
+   "zero": {
+    "by_family": {
+     "SPREAD": 222,
+     "TEAMTOTAL": 72,
+     "TOTAL": 116
+    },
+    "total": 410
+   }
+  },
+  "t3": {
+   "FADE": {
+    "by_family": {},
+    "total": 0
+   }
+  },
+  "tier": {
+   "T0-2h": {
+    "by_family": {},
+    "total": 0
+   },
+   "T>24h": {
+    "by_family": {},
+    "total": 0
+   }
+  }
+ },
+ "kept_split_names": {
+  "depth": [
+   "home_road_gap@side",
+   "net_rating@side",
+   "pace_prod@total",
+   "shotzone_matchup@side",
+   "shotzone_matchup@total"
+  ],
+  "filter": [
+   "clutch_defence_ppp@side",
+   "clutch_offence_ppp@side",
+   "defensive_lineup_defence_ppp@side",
+   "defensive_lineup_defence_ppp@total",
+   "first_four_minutes_ppp@total",
+   "free_throw_rate@total",
+   "leading_big_q4_defence_ppp@side",
+   "leading_big_q4_defence_ppp@total",
+   "opp_fg_pct_10_14@side",
+   "opp_fg_pct_10_14@total",
+   "opp_fg_pct_15_19@side",
+   "opp_fg_pct_15_19@total",
+   "opp_fg_pct_20_24@side",
+   "opp_fg_pct_20_24@total",
+   "opp_fg_pct_25plus@side",
+   "opp_fg_pct_25plus@total",
+   "opp_fg_pct_5_9@side",
+   "opp_fg_pct_5_9@total",
+   "opp_fg_pct_lt5@side",
+   "opp_fg_pct_lt5@total",
+   "opp_fga_share_10_14@total",
+   "opp_fga_share_15_19@total",
+   "opp_fga_share_20_24@total",
+   "opp_fga_share_25plus@total",
+   "opp_fga_share_5_9@total",
+   "opp_fga_share_lt5@total",
+   "pace_after_made_shot@total",
+   "pace_after_missed_shot@total",
+   "pace_seconds_per_possession@total",
+   "ppp_after_live_ball_turnover@total",
+   "rim_fg_allowed@total",
+   "second_chance_ppp@total",
+   "shooters_vs_defenders_offence_ppp@total",
+   "shooting_lineup_offence_ppp@total",
+   "three_attempt_rate@total",
+   "trailing_big_q4_offence_ppp@side",
+   "trailing_big_q4_offence_ppp@total",
+   "turnover_rate@total",
+   "turnovers_forced_rate@side",
+   "turnovers_forced_rate@total"
+  ]
+ },
+ "map_version": "v1+nba_depth",
+ "mode": "all_on",
+ "no_bet_reasons": {
+  "GAME|leaf_not_in_map": 2,
+  "GAME|leaf_thin": 1878,
+  "SPREAD|depth_arm:MODEL_FADE;model_fade_no_net_edge_now": 1038,
+  "SPREAD|depth_arm:MOMENTUM;momentum_needs_a_move": 195,
+  "SPREAD|leaf_no_arm_positive_in_fit": 3740,
+  "SPREAD|leaf_not_in_map": 33,
+  "SPREAD|leaf_thin": 4277,
+  "SPREAD|model_fade_no_net_edge_now": 99,
+  "SPREAD|split_arm:MODEL_FADE;model_fade_no_net_edge_now": 1095,
+  "SPREAD|split_arm:MOMENTUM;momentum_needs_a_move": 1051,
+  "TEAMTOTAL|leaf_no_arm_positive_in_fit": 13968,
+  "TEAMTOTAL|leaf_thin": 7872,
+  "TEAMTOTAL|model_fade_no_net_edge_now": 469,
+  "TOTAL|depth_arm:MODEL_FADE;model_fade_no_net_edge_now": 4636,
+  "TOTAL|leaf_no_arm_positive_in_fit": 1964,
+  "TOTAL|leaf_thin": 5123,
+  "TOTAL|model_fade_no_net_edge_now": 1895,
+  "TOTAL|split_arm:MODEL_FADE;model_fade_no_net_edge_now": 2890,
+  "TOTAL|split_arm:MOMENTUM;momentum_needs_a_move": 538
+ },
+ "p99_half_spread": 0.18,
+ "rows": 71929
+}

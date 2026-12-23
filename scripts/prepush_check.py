@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -63,13 +64,19 @@ def tests_for(changed: list[str], cap: int) -> list[str]:
     for s in sorted(stems):
         r = sh(f"grep -rlw --include='test_*.py' {s} tests")
         tests.update(r.stdout.split())
+    # A changed data or doc file selects the tests that read it by name (CI caught ASSET_REGISTRY.toml on #878, W131).
+    for name in sorted({Path(f).name for f in changed if Path(f).suffix in (".toml", ".json", ".md", ".html", ".csv")}):
+        tests.update(sh(f"grep -rlF --include='test_*.py' -- {shlex.quote(name)} tests").stdout.split())
+    if len(tests) > cap:
+        print(f"note: {len(tests) - cap} of {len(tests)} matching test files NOT run (--max-tests {cap}); first dropped: "
+              f"{sorted(tests)[cap]}. CI runs them.")
     return sorted(tests)[:cap]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="origin/main")
-    ap.add_argument("--max-tests", type=int, default=60)
+    ap.add_argument("--max-tests", type=int, default=150)
     a = ap.parse_args()
     t0 = time.time()
     bad = []

@@ -48,7 +48,7 @@ def test_join_counts_and_prices_known_answer():
     assert set(recs) == {"a", "b", "c", "d", "e"}  # pre-epoch NO dropped, skip row ignored
     a = recs["a"]
     assert a["filled"] and a["contracts"] == 4.0 and a["fill_price"] == 0.51  # (3*.50 + 1*.54)/4
-    assert a["fee_per_contract"] == round(money.fee("KXNBAGAME", 0.54, 1, "taker") / 4, 6)
+    assert a["fee_per_contract"] == round((money.fee("KXNBAGAME", 0.54, 1, "taker") + money.fee("KXNBAGAME", 0.50, 3, "maker")) / 4, 6)
     assert a["maker_share"] == 0.75 and a["won"] is True and a["outcome"] == "resolved"
     assert a["markout"]["h1"] == 0.0 and a["markout"]["h5"] == 0.04 and a["markout"]["settle"] == 0.49
     assert recs["b"]["filled"] is False and recs["b"]["won"] is True  # counterfactual for an unfilled order

@@ -90,6 +90,20 @@ def _run_v3_stage(ad, frozen_ledger_dir: Path, run_id: str, raw_filter, kickoff_
         print(f"v3 challenger FAILED: {type(e).__name__}: {e}", file=sys.stderr)
 
 
+class LazyForecaster:
+    """W172.7 (GG-1773 / GG-2030): team stats and the feature builder are built on the first forecast, so a run with no game
+    in a band window never reads them. run_once only calls forecast() for an in-band quoted market; the rows are the same."""
+    sport = "NFL"
+
+    def __init__(self, build):
+        self._build, self._real = build, None
+
+    def forecast(self, market_ticker, as_of_utc):
+        if self._real is None:
+            self._real = self._build()
+        return self._real.forecast(market_ticker, as_of_utc)
+
+
 def make_adapter():
     from prediction_market_bot.c5_execution.kalshi_client import KalshiMarketClient
     from prediction_market_bot.c5_execution.venue_adapter import KalshiVenueAdapter
@@ -118,10 +132,10 @@ def main(argv=None) -> int:
     if not sp.exists():
         raise SystemExit(f"{sp} missing -- run with --refresh")
     sched = pd.read_parquet(sp)
-    stats = pd.read_parquet(CACHE / "team_stats.parquet")
     model = NFLPregameModel.load(a.model)           # sha256 verified on load
     index = NFLScheduleIndex(sched)
-    fc = NFLForecaster(model, NFLPregameFeatureBuilder(stats, sched), index)
+    fc = LazyForecaster(lambda: NFLForecaster(
+        model, NFLPregameFeatureBuilder(pd.read_parquet(CACHE / "team_stats.parquet"), sched), index))
     ad = make_adapter()
     ledger_dir = Path(a.ledger_dir)
     if a.dry_run:

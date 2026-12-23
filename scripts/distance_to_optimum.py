@@ -30,7 +30,7 @@ REPO = Path(__file__).resolve().parent.parent
 MANIFEST_REL = "scripts/distance_to_optimum_d1_manifest.json"
 REGISTRY_SRC = "src/prediction_market_bot/c5_execution/market_type_registry.py"
 LOGGING = {"active", "shadow"}
-# W111.1: the NFL game-total T1/T2 cells are now SHADOW with a closed FADE arm, so they count as logging on their own.
+# W111.1: the NFL game-total T1/T2 cells are now SHADOW (no arm is closed, DOCTRINE §1), so they count as logging on their own.
 # The RULED_OUT branch below remains only so a cell that really cannot be traded is not miscounted as a gap.
 # W100.2 (B-039): a RULED_OUT cell is a verdict, not a stop. The registry records that the ruled-out NFL game-total arms
 # keep evaluating and logging (market_type_registry.py, EXP-037 first look: "nothing in the registry gates the shadow cron"),

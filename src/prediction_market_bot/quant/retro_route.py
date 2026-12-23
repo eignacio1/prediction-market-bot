@@ -6,8 +6,12 @@ import random
 from collections import defaultdict
 from typing import Iterable
 
-from prediction_market_bot.quant.money import fee
+from prediction_market_bot.quant.money import W92, fee
 
+# W172.6: the fee table is pinned to the one the frozen forward tests (leaf_map_forward, leaf_map_v2_forward, pooled_1) were registered on.
+# NBA / NFL / NHL taker fees are the same in both tables; MLB rows here are priced at 0.5 (the exchange charges 1.0 since 2026-12-14).
+# Unpin needs a window decision before the first 2027 MLB forward row.
+FEE_VERSION = W92
 ARMS = ("RIDE", "FADE", "MODEL_FADE", "MOMENTUM")
 MIN_FIT_ROWS, MIN_FIT_GAMES = 60, 20
 MIN_TEST_GAMES, DRAFT_TEST_GAMES = 10, 15
@@ -28,9 +32,9 @@ def side_net(row: dict, side: str) -> float:
     s = _series(row["market_ticker"])
     if side == "YES":
         q = float(row["yes_ask"])
-        return y - q - fee(s, q, 1)
+        return y - q - fee(s, q, 1, version=FEE_VERSION)
     q = 1.0 - float(row["yes_bid"])
-    return (1.0 - y) - q - fee(s, q, 1)
+    return (1.0 - y) - q - fee(s, q, 1, version=FEE_VERSION)
 
 
 def game_id(row: dict) -> str:

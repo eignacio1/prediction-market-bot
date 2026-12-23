@@ -125,3 +125,59 @@ measure = "held-out log-loss gain over the thin mid and net per contract at the 
 consequence = "explored 12-22 (W171.4): 0 of 17 cells pass; hypothesis closed, parked for R&D"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-BUDGET"
+source = "structure"
+axis = "When"
+locus = "NBA and MLB team totals, two rungs near 50c"
+mechanism = "Entry cost before the game falls mainly because the book tightens, not because the price drifts."
+arm = "any"
+baseline = "take at 6 h before start"
+candidates = []
+measure = "paired price plus fee by hours to start, 90% game-clustered; outcomes not read"
+consequence = "explored 12-22 (W172.4): 6 h to last saves 4.02c NBA, 0.31c MLB; spread-gate question drafted for the window"
+zone = "EXPLORE"
+status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-PAY"
+source = "retail flow"
+axis = "What"
+locus = "sports winners, ladders and player props, takers against makers"
+mechanism = "Takers who cross the spread lose more than the maker fee in some cells, so a price-setter could collect without out-predicting anyone."
+arm = "RIDE"
+baseline = "no bet"
+candidates = []
+measure = "maker net per contract after the fee on public prints, clustered by game"
+consequence = "forward resting-order test on NHL total 0-10c, fills measured; nothing routes before it"
+zone = "EXPLORE"
+status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-POST"
+source = "liquidity and execution"
+axis = "How"
+locus = "NBA / NHL winner, total, team total, points; NFL and MLB total, team total"
+mechanism = "A posted bid saves the spread and most of the fee, but the fills it gets may be the ones we do not want (H-POST-1)."
+arm = "any"
+baseline = "taker at the touch"
+candidates = []
+measure = "net per fill held to settlement under best and worst queue position, and markouts, clustered by game"
+consequence = "explored 12-22 (W172.2): undecided, 0 survivors; post against take on arm-wanted trades goes to DESK-HOW"
+zone = "EXPLORE"
+status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-JUMP"
+source = "structure"
+axis = "When"
+locus = "game winner, in play, mid moves 8c or more within 3 minutes"
+mechanism = "A goal or a run makes bettors rush and push the price too far."
+arm = "FADE"
+baseline = "no bet"
+candidates = ["fade_next_minute", "follow_next_minute"]
+measure = "net per contract at the touch after the taker fee, clustered by game"
+consequence = "explored 12-22 (W172.3): fade and follow both negative, 0 of 96 cells pass; hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"

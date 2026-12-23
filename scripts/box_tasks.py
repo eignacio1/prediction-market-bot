@@ -293,6 +293,7 @@ TASKS: dict[str, str] = {
     "nhl_inplay_uninstall": f"{PY} scripts/nhl_inplay_install.py uninstall",
     "nfl_inplay_install": f"{PY} scripts/nfl_inplay_install.py install",   # W130.1: approved by name only (done 2026-11-26; registry entry now live)
     "nfl_inplay_readback": f"{PY} scripts/nfl_inplay_install.py readback",
+    "nfl_inplay_switch_install": f"{PY} scripts/nfl_inplay_install.py install",   # W159.5: the in-play env flip (cron.nfl_inplay vs the installed block: REPLACES, never duplicates); approved by THIS name only, each stage
     "nfl_inplay_rows_read": f"{PY} scripts/nfl_inplay_rows_read.py",  # W159.5 GG-2037, read-only, streams: T4NFL / T5 rows per cell per game day by source, capture timers, pass recency, API-Sports calls. Counts only, no score
     "nfl_inplay_uninstall": f"{PY} scripts/nfl_inplay_install.py uninstall",
     # W98.3 / GG-1581: T3 runners get a per-runner flock + skip row (install backs up the crontab first); read-only memory probe
@@ -416,6 +417,7 @@ TASKS: dict[str, str] = {
     ),
     # W170.7: R1 / R2 readback -- newest row time and 48 h row count per built component, crontab read-only. Times and counts only, writes nothing.
     "running_inventory_read": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 env {PY} scripts/running_inventory_read.py",
+    "path_trace_read": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 env {PY} scripts/path_trace.py --last 20 --fills",  # W172.5, read-only, TO RUN outside 16Z-04Z: the newest 20 settled NBA shadow decisions, one line per DOCTRINE section 1 layer (MISSING names the file); authenticated GET /portfolio/fills joined on order_id; the result line is SEALED for every frozen test's own population (exec_backfill/sealed.py), no P&L; writes nothing
 }
 
 _REDACT = [

@@ -304,15 +304,31 @@ def write_coverage(out_dir: Path, misses: list, now: datetime) -> int:
     return len(new)
 
 
+def status_params(out_dir: Path, fresh: Optional[dict], keys: tuple) -> dict:
+    """The model fields of status.json. A run with no game due loads no history (W172.7), so it repeats the last run's and says so."""
+    if fresh is not None:
+        return fresh
+    try:
+        last = json.loads((Path(out_dir) / "status.json").read_text())   # ledger-read-ok: the arm's own status.json, a few hundred bytes
+    except (OSError, ValueError):
+        last = {}
+    return dict({k: last.get(k) for k in keys}, params_carried=True)
+
+
 def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Optional[datetime] = None,
         out_dir: Path = OUT_DIR, archive_dir: Path = ARCHIVE_DIR) -> dict:
     """Log rows for every game whose tip - 60 min has passed and that is not yet logged. Idempotent per event."""
     now = now or datetime.now(timezone.utc)
-    hist = load_history(raw, min_season=CAL_SEASON - 1)   # W148.2: calibrate() reads CAL_SEASON with CAL_SEASON-1 as prior; team_rating reads SEASON-1 = CAL_SEASON
-    tg = pd.concat([hist, current_tg[current_tg["season_type"] == "regular-season"]], ignore_index=True)
-    cal = calibrate(hist)
-    pid = frozen_params_hash(cal)
-    abbr_id = abbr_id_map(raw)
+    ctx: dict = {}
+
+    def load() -> dict:   # W172.7 (GG-1773): history is read only once a game is due and quoted
+        if not ctx:
+            hist = load_history(raw, min_season=CAL_SEASON - 1)   # W148.2: calibrate() reads CAL_SEASON with CAL_SEASON-1 as prior; team_rating reads SEASON-1 = CAL_SEASON
+            cal = calibrate(hist)
+            ctx.update(tg=pd.concat([hist, current_tg[current_tg["season_type"] == "regular-season"]], ignore_index=True),
+                       cal=cal, pid=frozen_params_hash(cal), abbr_id=abbr_id_map(raw))
+        return ctx
+
     tips = tip_index(espn_schedule)
     out_dir.mkdir(parents=True, exist_ok=True)
     f_out = out_dir / "rows.jsonl"
@@ -325,9 +341,10 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
             if not q:
                 skipped.append((ev, "no_quote_at_tip_minus_60"))
                 continue
-            rows = price_event_rows(q, parsed, tg, abbr_id, cal, tip, now, seed=int(hashlib.sha256(ev.encode()).hexdigest()[:6], 16))
+            c = load()
+            rows = price_event_rows(q, parsed, c["tg"], c["abbr_id"], c["cal"], tip, now, seed=int(hashlib.sha256(ev.encode()).hexdigest()[:6], 16))
             for r in rows:
-                r["params_hash"] = pid
+                r["params_hash"] = c["pid"]
             with open(f_out, "a") as fh:
                 for r in rows:
                     fh.write(json.dumps(r) + "\n")
@@ -335,8 +352,8 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
             logged += len(rows)
     misses = coverage_misses(seen, tips, done, now)
     write_coverage(out_dir, misses, now)
-    status = dict(as_of=now.isoformat(), rows_logged_this_run=logged, events_logged_total=len(done), skipped=skipped, params_hash=pid,
-                  unlogged_past_tip=len(misses))
+    status = dict(as_of=now.isoformat(), rows_logged_this_run=logged, events_logged_total=len(done), skipped=skipped,
+                  unlogged_past_tip=len(misses), **status_params(out_dir, {"params_hash": ctx["pid"]} if ctx else None, ("params_hash",)))
     (out_dir / "status.json").write_text(json.dumps(status, indent=2) + "\n")
     return status
 

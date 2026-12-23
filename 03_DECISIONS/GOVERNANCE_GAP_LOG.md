@@ -693,12 +693,6 @@ B74-A L3. (a) `run_t4_mlb_live.py:413-419` `_append_dryrun_record` swallows a wr
 
 B74-A L4. GG-661 and GG-668 are otherwise fixed and read back as running (t4-mlb started 02:53Z, after the last src commit; pending-restart retry fired). Still open: no rollback after `gate_red`/`verify_failed` (tree stays at the pulled SHA); `dirty_tree_abort` still exits 1 (3 historical, last 10-13 00:28Z) and tracked `deploy/demo_fill.env` is tool-rewritten (heal_dirty_tree L100-130 not read); nothing confirmed to alarm on `deploy_status.json`. Pillar: EXECUTION. Proposed fix: record previous SHA and revert on verify_failed; confirm heal covers demo_fill.env (or untrack it); wire `deploy_truth.py check` into the governance scan.
 
-### GG-755 — Fee formula inlined at 9 src sites plus a second fee model (GG-673 grew from 7)
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-B74-A L5. `0.07*p*(1-p)` at `run_mlb_paper_trade.py:915`, `run_paper_trade.py:589`, `run_t4_mlb_live.py:1459`, `run_pregame.py:370`, `run_mlb_pregame.py:434`, `run_t2_mlb_sameday.py:450`, `run_t4_live.py:666`, `c5_execution/paper_trader.py:521,813`; `pregame_shadow/fees.py` is a separate source (`fee_kmult` uses an INFERRED 0.035 coefficient) imported only by the shadow runner and scoring. About 17 more copies in scripts. No devig helper exists in src. Pillar: EXECUTION (E2). Proposed fix: one `c5_execution/fees.py`, import everywhere, a test that fails on a new inline copy (Hard Rule 13 sweep).
-
 ### GG-763 — Data observations for PROOF: NFL ties scored y=0.5, thin T4M-PROJ cross-path coverage, legacy null outcomes
 
 **Status:** OPEN · **Severity:** LOW
@@ -1149,25 +1143,6 @@ Re-filed 2026-10-21 under the operator's observation rule. Reopens if: the archi
 
 </details>
 
-### GG-402 — Shadow runner hardcodes fee_multiplier=1
-
-**Status:** OPEN · **Severity:** LOW
-
-**Current state (2026-10-08, W59.1):** Verified: pregame_shadow/fees.py l.4 states the fee coefficient is INFERRED (0.07*0.5*q*(1-q)), not sourced from the venue schedule. **Next:** Pull the Kalshi fee schedule and replace the inferred coefficient or cite it.
-
-<details>
-<summary>Full record ▸</summary>
-
-| Field | Detail |
-|---|---|
-| Gap ID | GG-402 |
-| Category | Correctness |
-| What was found | fee_multiplier=1 was verified 2026-10-02 but is hardcoded; must be re-read from the series endpoint before any CANDIDATE call. |
-| Source | EXP036 results GAP 4 |
-| Disposition | Registered by 49.3 (registration only, no investigation). |
-
-</details>
-
 ### GG-403 — NHL Kalshi OT/SO settlement treatment and TEAM_ALIASES unverified
 
 **Status:** PARTIALLY RESOLVED (2026-10-03, 51.2: VERIFIED — Kalshi uses SJ/TB/LA/NJ; aliases + 2/3-letter parser + tests fixed on branch session/20261003T201919Z-w51-nhl-team-codes, NOT merged/deployed; close on deploy. OT/SO half: scoring uses Kalshi result, no change needed.) · **Severity:** MEDIUM
@@ -1423,12 +1398,6 @@ W70.2 (T-850), 2026-10-13. The NBA injury-report PDFs were renamed on 2025-12-22
 Re-filed 2026-10-21 under the operator's observation rule. Reopens if: NFL shadow fills span enough independent games to report E2 with game-clustered CIs.
 
 W70.1 (T-853) audit: 0 of 231 fills after kickoff, so no timing artifact. But all fills are YES-side taker crosses on ladder rungs of totals/spreads that resolve together; first-fill-per-position +0.394 on 58 settled positions across 4 settled games (BUFLAR pending). Report E2 for NFL only with game-clustered CIs.
-
-### GG-675 — demo_fill_policy swallows audit-row write errors and never retries a failed cancel
-
-**Status:** OPEN · **Severity:** MEDIUM
-
-W71.H1 L1. demo_fill_policy.py append_log `except OSError: pass` drops E1/E3 evidence rows silently; CANCEL_DONE_EVENTS includes cancel_failed so a failed cancel is not retried and the order may rest (GG-623 covers the 404 cause, not this design). kalshi_client.py:897-915 pagination returns a partial board as ok=True on a mid-page failure. Fix: stderr log plus counter alarm; bounded cancel retry; return ok=False on partial. Evidence and context: `05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/HYGIENE_AUDIT_20261013.md`.
 
 ### GG-680 — Remaining non-atomic state/cache writers in src/ and scripts/ (W72.2 follow-up audit)
 
@@ -1710,15 +1679,12 @@ W96.2, 2026-10-30, T-1522. The first window run (exit 255) lost all output; the 
 
 Found in W100.2 (2026-11-05). `proof_calendar_read` (`scripts/proof_calendar.py --emit`) ran ~11 minutes and succeeded once (50,856 bytes, old code) and then failed three times in a row (retries b, c, d) with ssh exit 255 ("Connection reset by peer" / "Broken pipe"). Its output is already ~50 KB of the 60 KB cap and grew with the new looks/verdict fields. Effect: `04_EXECUTION/PROOF_CALENDAR.md` cannot be regenerated with the second-look and closed columns from a box read; the committed calendar is the pre-100.2 render. Fix directions (not done in-session, Hard Rule 11): emit per-cell chunks or a trimmed blob, or run the emit on the box in the background and read the result file. Also noted, unregistered: pre-existing collection errors in `tests/test_seat_interface.py` and `tests/test_tensions.py` when the whole tests dir is collected.
 
-### GG-1773 — `live.run()` loads history and calibrates before checking for pending events, so every cron fire pays full memory
-**Status:** OPEN · **Severity:** MEDIUM
-
-W102.1, 2026-11-05. Each ~500 MB runner pays full load even when no event is in its tip-60 window; on the 961 MB box that feeds the OOM burst. Not changed (frozen runner logic). Catch-up process only runs stale arms; the root cost remains.
-
 ### GG-1774 — `flock -w 240` cron lines exit silently on lock timeout (v3 confirmed; other lanes not audited)
 **Status:** OPEN · **Severity:** MEDIUM
 
 W102.1, 2026-11-05. v3's wait-then-silent-exit lost games with no log line. Same pattern may exist in other cron lines in `deploy/cron.conf`; audit and add a timeout log line.
+
+**W172.7 update (2026-12-22), stays OPEN:** `deploy/` has two `flock -w` lines (`nba_engine_v3`, `nba_engine_catchup`); both now log `SKIP_LOCKED` to `logs/t3_skips.jsonl`, and a test covers any new one. The box still runs the old lines: each needs uninstall then install (install alone would append a duplicate), approved by name. Close when the box's two lines are the new ones.
 
 ### GG-1897 — Same-game cap has no joint draws: only same market and side merge until 113.3 (W113.1)
 **Status:** OPEN · **Severity:** MEDIUM
@@ -1742,11 +1708,6 @@ SW-9, W125.1 Part C, 2026-11-24. `decision_trees/ride_orders.py:40-41` hard-code
 
 **Resolution (W127.1, 2026-11-25):** one cause. All 6,340 post-epoch ERROR rows were `KeyError('market_ticker')` on MODEL_FADE leaf rows (`LeafMap.row_for` built the row without the ticker and book that `retro_route.side_net` needs). Fixed by #503 (W116.3, merged 2026-11-17), regression test `tests/test_leaf_map_router.py`. Evidence it stopped: `router_error_read` 20261125T0039Z per_day, ERROR rows 11-12..11-18 = 478, 1,047, 1,134, 1,611, 961, 949, 160; zero on 11-19..11-25 (day totals of all skip rows now printed beside them, W126.1). NHL UNROUTED (5,573 rows) ended when the NHL router was wired (W118).
 
-
-### GG-2024 — d6_trace_read still resolves fills with budget-capped per-order GETs (pattern sweep of the W134.3 layer-7 fix)
-**Status:** OPEN · **Severity:** LOW
-
-W134.3, 2026-11-30. `d6_read` now reads layer 7 from the complete fill join (`fill_join`), because per-order `lookup_fill` GETs returned "unretrievable" under the 420 s budget and a cell (NBA_TEAM_TOTAL|T2) fell out of D6 (18 -> 17 between the 11-26 and 11-29 reads). `scripts/d6_trace_read.py` still uses the per-order path, so its trace can disagree with `d6_read`. Fix: same `join_fills_for` swap, read-only. Not done in this session to keep the change to one reader.
 
 ### GG-2027 — Venue concentration: California sued Kalshi (2026-12-02); a ruling could geo-block sports contracts for the operator's account
 
@@ -1789,6 +1750,8 @@ enumerated here (flagged, not verified).
 - 12-03 04Z minimum 373 MB at 04:00 predates the deploy; no post-deploy slate hour exists yet.
 
 **W139.3 update (2026-12-04):** read `20261204T0048Z_w139_3_mem_sample_read`: after 12-03 05:12Z the hourly minima under 250 MB are 12-03 13Z (`calibration_engine.py` 365 MB), 16-21Z and 23Z and 12-04 00Z (unnamed `python` 276-491 MB). Fixed on fixtures, not yet on the box: `mem_sample.py` names `-m` modules and logs the second process; `calibration_engine.py` streams its ledgers (fixture peak 750 -> 147 MB); `nba_engine` live / live_v2 / live_v3 stream the price archive and project parquet columns (fixture 1,179 -> 127 MB), outputs byte-identical. The `python` hours are matched to the NBA engine crons in `deploy/cron.conf` (a match, not a reading). Stays OPEN: a read after the deploy must show every hour at or above 250 MB with the `-m` job named. See `12_EXPLORATORY/box_memory/BURN_DOWN.md`.
+
+**W172.7 update (2026-12-22), stays OPEN:** lazy loads (NBA live, NHL staked, NFL pregame), page filtering in thin capture, streamed read in the dashboard. Projection, not a box measurement: 00Z (game due), 01Z, 02Z and 04Z on the 12-22 evening still fall under 280 MB. By process and hour: `04_EXECUTION/MEMORY_W172_7.md`.
 
 ### GG-2034 — The whole-file-read detector cannot see a reader whose path is a parameter (W139.3)
 
@@ -1878,23 +1841,12 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **What:** `earned_leaf_read` (box 12-05T17:25Z) found 116 of 116 leaf rows (`L|NFL|NFL_SPREAD|T3|4|down`) have no later shadow row on the same ticker, so closing-line value (the fastest early sign beside the decay watch) scores nothing. The shadow runner's last poll before kickoff is the T3 row itself.
 **Fix (not done here):** a later pre-start quote source for NFL spread tickers (the depth archive's NFL ladder, or one more poll close to kickoff), registered as a new capture so it is a surface change under Hard Rule 14. Until then the PREREG's CLV section reports "not measurable".
 
-### GG-2059 — The NFL in-play silent-arm probe would read OK on `apisports_capture.jsonl` alone: it excludes only `pass_log.jsonl` (W148.5)
-**Status:** OPEN · **Severity:** MEDIUM
-
-W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by the newest `ts_utc` in `data/shadow/nfl_inplay/*.jsonl` except `pass_log.jsonl`. With `PM_NFL_INPLAY_SOURCE=apisports` the same directory also gets `apisports_capture.jsonl` (one row per live game per poll, from kickoff) and `_apisports_state.json` (not jsonl). Capture rows are written at every poll in Q1-Q4 whether or not a T5 price is made, so with the timer unit undeclared (stage 1 of the flip) the probe reads healthy while no `*_T5.jsonl` row exists, the exact failure the `pass_log.jsonl` exclusion was added to prevent (W140.1). Not fixed here: the block says rebase on #737 before touching `silent_arms.py` and #737 was still a draft at 12-05 14:30 PT. **Fix:** exclude `apisports_capture.jsonl` in the same list comprehension (and add it to its test), in the change that flips the source. **Closes when** a flag-on pass with captures and no T5 row reads SILENT or CLOCK_UNVERIFIED in the probe. Companion: B1H counts T5 cells by their exact `nfl_<family>_T5.jsonl` file, so it is not fooled by the capture file.
-
 ### GG-2066 — `nhl_depth.starts_from_tables` raises NameError (`pd` is not imported at module level), so `default_store()` returns None on every run: the NHL goalie "store prior" has never worked since W129.1 (found by W152.1)
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-08 · W152.1 · **Pillar:** DEPTH
 **What:** `filters/nhl_depth.py` `starts_from_tables` calls `pd.to_numeric`; `pd` is imported only inside `default_store`, not at module level. The NameError is swallowed by `default_store`'s `except Exception` (a broken store abstains), so `default_store()` returns None. Reproduced on the box-sized fixture (`tests/fixtures/mem_w151_1`, kind box): `default_store(store)` is None and `starts_from_tables(...)` raises `NameError: name 'pd' is not defined`. Effect: `depth_for_row` never has `store` (`source` is "muse" only, `n_prior` and the expected starter come from Muse-confirmed starts alone), and every runner process still imported pandas + pyarrow and read three parquet tables for nothing. The goalie depth leaves logged on NHL shadow rows (H-DEPTH-NHL-1's forward rows) therefore reflect Muse only.
 **Not fixed here, deliberately:** fixing it changes the depth fields logged on rows a pre-registered forward test reads (no-peeking rule 3, B-198 freeze). W152.1 made the runner skip the dead read by carrying whatever `default_store` returns in the precomputed file (`depth` key; today null), so behaviour is byte-identical; when the import is fixed the next refresh stores the real starter store and `nhl_depth.py`'s bytes in the file's stamp invalidate the old file.
 **Fix (the window's call, with the H-DEPTH-NHL-1 owner):** add `import pandas as pd` inside `starts_from_tables`, decide whether H-DEPTH-NHL-1's rows before/after the fix are one population, then re-run `mem_sample_read` (the store read is ~3 tables per process again unless the precomputed file carries it, which it will).
-
-### GG-2065 — visual_tree_data parses fill_join_read with its own regex that lists only ALL / NBA / NFL / NHL / MLB, so the earned-leaf taker row never reaches the visual tree page (found by W152.4)
-**Status:** OPEN · **Severity:** LOW
-**Opened:** 2026-12-07 · W152.4 · **Pillar:** EXECUTION
-**What:** `scripts/visual_tree_data.py` `_parse_fill_join` (~143-150) reads the fill_join_read box result with `^(ALL|NBA|NFL|NHL|MLB)\s+...`. After W152.4 the taker's `TAKER NFL spread earned-leaf taker ...` line does not match, which is the safe direction (the NFL line no longer holds taker fills), but the page therefore shows no taker row at all: E1-E3 are honest there, and the earned leaf's own fills are invisible on that page. Nothing is wrong before the 12-08 flip.
-**Fix (not done here):** outside 152.4's ownership list; parse the `TAKER` line (same shape as `distance_to_optimum._FJ_TAKER_RE`) and show it as its own row.
 
 ### GG-2067 — H-EXEC-4's forward fill population mixes two order lifetimes: cancels landed 65-120 s+ (11-18..11-28) and ~60 s from 11-29
 **Status:** OPEN · **Severity:** MEDIUM
@@ -1959,6 +1911,8 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Close when:** stage 1 is applied, the task has run on the box, and `nfl_inplay_readback` shows exactly one line running `run_nfl_inplay_shadow.py` with the new token.
 **Measure:** PLUMBING (the flip cannot double-run).
 
+**W172.7 update (2026-12-22), stays OPEN:** the installer half landed: `install` replaces the block, under the new allowlisted task `nfl_inplay_switch_install`; the stage-1 patch now holds only the registry and cron lines. No switch turned on, task not run.
+
 ### GG-2081 — Two pot-of-gold writers have no memory or disk bound the window can read: the NBA combo run line carries no RSS, and the NFL same-game ledger has no per-day cap (found by W159.4)
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-15 · W159.4 · **Pillar:** BREADTH (B4) / PLUMBING
@@ -2016,16 +1970,17 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Close when:** a live-producer run before 17Z on an NFL game day finds both ladders at 45 min or less, or the producer is scheduled after the first pull.
 **Measure:** BREADTH B1 / DEPTH D6 (NFL board draws built per game day).
 
-### GG-2167 — the maker fee lookup returns 0 for a full combo ticker
-**Status:** OPEN · **Severity:** LOW (no live `src/` caller passing combo tickers found by grep)
-**Opened:** 2026-12-22 · W171.2 · **Pillar:** PROOF
-**What:** `quant/money.py` `fee_multiplier` keys on `series.split("-")[0]`. The fee table has `KXMVE`; combo tickers begin `KXMVECROSSCATEGORY-...` (and siblings), which are unlisted, so `fee_rate(..., side="maker")` returns 0.0 where `KXMVE` returns 0.0016625 at 5c.
-**Fix:** map the combo series prefixes to `KXMVE`, with a test; first confirm the multiplier against a real combo maker fill or the fee schedule.
-**Close when:** `fee_rate` on a full combo ticker equals `fee_rate("KXMVE", ...)` or the schedule shows combos are free for makers.
-
 ### GG-2168 — the W169.1 combo sample drops combos that settled `scalar`, so it understates what a seller paid
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-22 · W171.2 · **Pillar:** PROOF
 **What:** `combo_public_settle.py` keeps only `yes` / `no` results. 130 pre-game combos settled at a fraction were dropped (`not_settled_yes_no:scalar`). On 8+ legs, adding them raises payouts from $39,189 to $45,269 on the same sample and cuts the seller's gain per contract from 0.34c to 0.28c. The window's volume read, the PDTP T1 numbers and the H-COMBO-FADE-1 descriptive rest on the short sample.
 **Fix:** `w171_2_scalar.py` recovers the rows and `w171_2_score.py` includes them. Still to do: restate the other readers of `w169_1_public_combos.jsonl.gz` or mark them.
 **Close when:** every number quoted from that sample includes the scalar rows or says it does not.
+
+### GG-2085 — The MLB engine is mis-calibrated on 2026: runs under-priced 4 to 7 points, batter hits / total bases / strikeouts over-priced about 3 points (found by W160.3)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-16 · W160.3 · **Pillar:** DEPTH (D4 / D6) / PROOF
+**What:** `12_EXPLORATORY/mlb_engine/RESULT_W160_3.md`: 2,429 held-out 2026 games, base engine bias (mean p minus realised) game total -0.068, first five -0.063, team total -0.042, batter hits +0.030, total bases +0.030, batter K +0.033 (each beyond its 80%-power MDE of 0.005 to 0.019). Park factors and bullpen fatigue do not fix it (park total -0.065; fatigue shift about zero).
+**Fix:** not applied. Candidates, untested: refit league rates on the most recent season window, a home-field term, a pinch-hit / early-exit PA cap. Any fix is a new frozen-rate fit before a held-out look, not a tune on 2026.
+**Close when:** a re-fit engine's 2026-held-out bias per family is inside its MDE on a season it was not fit on, or the bias is shown to be a lineup artifact.
+**Measure:** DEPTH D4 (engine calibrated before it feeds layer 1; H-MLB-BOARD-1 depends on it).

@@ -10,14 +10,13 @@ def test_taker_fee_published_example():
 
 
 def test_maker_fee_quarter_of_taker_where_listed():
-    # KXNFLGAME maker is not in the table (known gap) -> use a series with a maker multiplier
-    from prediction_market_bot.quant.money import fee_multiplier
-    s = next(x for x in ("KXMLBGAME", "KXMLBTOTAL", "KXMLBHIT") if fee_multiplier(x, "maker", "live") > 0)
+    s = "KXNFLGAME"
     assert C.fee_per_contract(s, 0.5, "maker", "live") == pytest.approx(C.fee_per_contract(s, 0.5, "taker", "live") / 4, rel=1e-6)
 
 
 def test_mlb_prelive_half_of_nfl_at_same_price():
-    assert C.fee_per_contract("KXMLBTOTAL", 0.40) == pytest.approx(0.5 * C.fee_per_contract("KXNFLTOTAL", 0.40))
+    # MLB pre-game was half from 2026-08-07 to 2026-12-14; costs.py prices at today's fee, which is full.
+    assert C.fee_per_contract("KXMLBTOTAL", 0.40) == pytest.approx(C.fee_per_contract("KXNFLTOTAL", 0.40))
 
 
 def test_taker_entry_cost_known_answer():
@@ -35,6 +34,6 @@ def test_maker_entry_cost_adds_markout():
     assert C.maker_entry_cost("KXNFLGAME", 0.5, 0.0123) == pytest.approx(C.fee_per_contract("KXNFLGAME", 0.5, "maker") + 0.0123)
 
 
-def test_k007_overstates_mlb_prelive_by_half():
-    assert C.k007_overstatement("KXMLBTOTAL", 0.5) == pytest.approx(0.5 * 0.0175)
+def test_k007_no_longer_overstates_mlb():
+    assert C.k007_overstatement("KXMLBTOTAL", 0.5) == pytest.approx(0.0, abs=1e-9)
     assert C.k007_overstatement("KXNFLTOTAL", 0.5) == pytest.approx(0.0, abs=1e-9)

@@ -55,7 +55,8 @@ def main() -> int:
         print(json.dumps({"error": why}))
         return 1
     orders, _ = fj.load_placed(LOG)
-    res = fj.run(orders, client._get)
+    with fj.pj.fee_version("w92"):  # H-EXEC-4 is frozen: its fee table stays as registered (W172.6)
+        res = fj.run(orders, client._get)
     head, rows = export_rows(res["records"])
     head["read_utc"], head["horizon"] = res["read_utc"], res["horizon"]
     lines = [json.dumps(r, separators=(",", ":"), default=str) for r in rows]

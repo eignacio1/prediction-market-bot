@@ -60,6 +60,7 @@ _SRC_ROOT = Path(__file__).parent.parent.parent
 if str(_SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(_SRC_ROOT))
 
+from prediction_market_bot.quant import money
 from prediction_market_bot.c1_signal_ingestion.data_contracts import MLB_FEATURE_CSV_CONTRACT
 from prediction_market_bot.c1_signal_ingestion.mlb_ingestion import MLBIngestionClient
 from prediction_market_bot.c1_signal_ingestion.mlb_pitcher_stats_store import (
@@ -431,7 +432,7 @@ def main() -> None:
             mid   = mkt.mid_price
             half  = mkt.half_spread
             gross_edge = p_calibrated - mid - half
-            kalshi_fee = 0.07 * mid * (1.0 - mid)
+            kalshi_fee = money.taker_rate(mkt.ticker, mid)
             edge       = gross_edge - kalshi_fee
 
             direction = ("YES" if edge > EDGE_YES else "NO" if edge < EDGE_NO else "PASS")

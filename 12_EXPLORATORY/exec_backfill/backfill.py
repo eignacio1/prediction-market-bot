@@ -104,11 +104,11 @@ def _series(d: Decision) -> str:
     return d.series or d.ticker.split("-")[0]
 
 
-def fee_of(series: str, price: float, contracts: int, kind: str) -> Optional[float]:
-    """Exact schedule fee (quant.money.fee) in dollars; None when the series or price cannot be priced (counted by the caller, never zero)."""
+def fee_of(series: str, price: float, contracts: int, kind: str, at=None, version: Optional[str] = None) -> Optional[float]:
+    """Exact schedule fee (quant.money.fee, the fee in force at ``at``) in dollars; None when the series or price cannot be priced (counted by the caller, never zero)."""
     try:
         from prediction_market_bot.quant import money
-        return float(money.fee(series, min(max(price, 0.01), 0.99), max(1, int(contracts)), kind))
+        return float(money.fee(series, min(max(price, 0.01), 0.99), max(1, int(contracts)), kind, at=at, version=version))
     except Exception:  # noqa: BLE001
         return None
 
@@ -162,8 +162,8 @@ def backfill(d: Decision, books: Sequence[Book], depths: Sequence[dict] = (), pr
     out.update(taker(d, books, depths, book_max_age_s=book_max_age_s, depth_max_age_s=depth_max_age_s))
     out.update(resting(d, prints, tape_covered))
     sr = _series(d)
-    out["fee"] = fee_of(sr, out["taker_price"], d.contracts, "taker") if out["taker_price"] is not None else None
-    out["resting_fee"] = fee_of(sr, d.limit, d.contracts, "maker") if out["resting_price"] is not None else None
+    out["fee"] = fee_of(sr, out["taker_price"], d.contracts, "taker", at=d.ts) if out["taker_price"] is not None else None
+    out["resting_fee"] = fee_of(sr, d.limit, d.contracts, "maker", at=d.ts) if out["resting_price"] is not None else None
     return out
 
 

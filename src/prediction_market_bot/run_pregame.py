@@ -39,6 +39,7 @@ if __name__ == "__main__":   # W163.4: one big job at a time on the 1 GB box; ta
     _big_lock("run_pregame")
 
 import json
+from prediction_market_bot.quant import money
 from prediction_market_bot.atomic_io import atomic_write_text
 import os
 import sys
@@ -371,7 +372,7 @@ def main() -> None:
             adj_lam = opp_adjusted_lambda(pts_mean, mkt.ticker, team_store, GAME_DATE_ISO)
             p_threshold = 1.0 - _poisson_cdf(thresh_int - 1, adj_lam)
             gross_edge = p_threshold - mid - half
-            kalshi_fee = round(0.07 * mid * (1.0 - mid), 6)  # ADR-0016 taker fee
+            kalshi_fee = round(money.taker_rate(mkt.ticker, mid), 6)  # ADR-0016 taker fee
             edge = gross_edge - kalshi_fee                     # net-of-fee edge
             direction = ("YES" if edge > EDGE_YES else "NO" if edge < EDGE_NO else "PASS")
 

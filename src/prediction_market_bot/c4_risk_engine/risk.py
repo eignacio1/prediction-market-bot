@@ -59,8 +59,8 @@ Audit events emitted:
 T-213 (GG-060) — C4 Edge Accounting:
   evaluate_forecast() optionally emits one 'edge_decision' record per call
   to a secondary sink (edge_logger), independent of approval outcome. This
-  is a per-market-EVALUATION log, not a per-bet log — at ~1,000 evals/game
-  (CLAUDE.md hard rule #9), it is the only place that distinguishes three
+  is a per-market-EVALUATION log, not a per-bet log — at T4 volume (many evals
+  per game), it is the only place that distinguishes three
   zero-bet states that are otherwise indistinguishable from bet count alone:
   pipeline broken (0 evaluations reached C4), no edge (evaluations happened,
   none cleared MIN_EDGE_TO_APPROVE), and risk-rejected (edge found, every
@@ -974,7 +974,7 @@ def summarize_edge_run(
     Read an edge-decision JSONL sink (written by RiskEngine.evaluate_forecast()
     when edge_logger is set) and produce a run-level report.
 
-    GG-060's core problem: at ~1,000 evals/game, "0 bets placed" is ambiguous.
+    GG-060's core problem: at T4 volume, "0 bets placed" is ambiguous.
     It can mean the pipeline never reached C4 (upstream break — C1/C2/C3
     failure), the market was quiet (no edge found in any evaluation — a
     legitimate outcome), or C4's own checks rejected every edge signal found

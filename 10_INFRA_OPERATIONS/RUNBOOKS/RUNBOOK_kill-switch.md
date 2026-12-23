@@ -1,7 +1,7 @@
 # Runbook: Kill Switch — Prediction Market Trading Bot
 
 **Class:** LIVING (registered in `00_ADMIN/DOC_REGISTRY.toml`)
-**Last verified:** 2026-10-20 against `src/prediction_market_bot/c5_execution/kill_switch_state.py`, `c7_monitoring/monitor.py`, `c5_execution/kalshi_client.py`, `scripts/run_t4_mlb_live.py`, and the W76.1 drill record (`05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/W75_4_kill_switch.md`).
+**Last verified:** 2026-10-20 against `src/prediction_market_bot/c5_execution/kill_switch_state.py`, `c7_monitoring/monitor.py`, `c5_execution/kalshi_client.py`, `src/prediction_market_bot/run_t4_mlb_live.py`, and the W76.1 drill record (`05_RESEARCH_EXPERIMENTS/RESULTS_SUMMARIES/W75_4_kill_switch.md`).
 **Owner (role):** Infrastructure Operator (IO) + Risk & Compliance Officer (RCO)
 **Must match:** the flag-file contract in `kill_switch_state.py` and the C7 trigger/reset API in `monitor.py`. If either changes, this file is stale.
 **Replaces:** the 2026-05-22 version, which described `python -m bot.kill_switch`, `bot.status` and a SIGTERM/`pkill` procedure. None of those exist. The superseded text is in git history.

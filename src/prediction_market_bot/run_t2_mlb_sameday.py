@@ -60,6 +60,7 @@ if os.environ.get("BOT_ENV", "").lower() != "paper":
 
 os.environ["BOT_C4_ACTIVE"] = "true"
 
+from prediction_market_bot.quant import money
 from prediction_market_bot.c1_signal_ingestion.mlb_ingestion import MLBIngestionClient
 from prediction_market_bot.c3_forecasting.calibration import calibrate_probability
 from prediction_market_bot.c4_risk_engine.risk import RiskEngine
@@ -447,7 +448,7 @@ def main() -> None:
         # itself is kept (unused in this computation) only because it is
         # still passed to open_position() below for recordkeeping.
         gross_edge = p_calibrated - mid - half_spread
-        kalshi_fee = 0.07 * mid * (1.0 - mid)
+        kalshi_fee = money.taker_rate(ticker, mid)
         net_edge   = gross_edge - kalshi_fee
 
         direction = "YES" if net_edge > EDGE_YES else "PASS"

@@ -84,6 +84,7 @@ if os.environ.get("BOT_ENV", "").lower() != "paper":
 # Activate C4 in-process (paper trading; verified ENV-02 above)
 os.environ["BOT_C4_ACTIVE"] = "true"
 
+from prediction_market_bot.quant import money
 from prediction_market_bot.c1_signal_ingestion.data_contracts import MLB_FEATURE_CSV_CONTRACT
 from prediction_market_bot.c1_signal_ingestion.mlb_ingestion import MLBIngestionClient
 from prediction_market_bot.c1_signal_ingestion.mlb_pitcher_stats_store import (
@@ -923,7 +924,7 @@ def main() -> None:
             mid   = mkt.mid_price
             half  = mkt.half_spread
             gross_edge = p_calibrated - mid - half
-            kalshi_fee = 0.07 * mid * (1.0 - mid)
+            kalshi_fee = money.taker_rate(mkt.ticker, mid)
             # Direction is decided off the raw YES-frame quantity against
             # symmetric +/-0.02 thresholds — this step is unaffected by GG-077.
             edge       = gross_edge - kalshi_fee
