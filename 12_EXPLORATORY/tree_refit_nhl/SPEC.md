@@ -55,3 +55,15 @@ sign with fit on >= 10 judge games, and is reported with the number of flips tri
 
 ## Not covered
 No order book history, so size at the price is read separately from a live book snapshot. In-game prices are out of scope.
+
+## Amendment 1 (window add-in, committed before any outcome is joined)
+No judge or fit outcome had been joined to a price when this was written.
+- **OVERS judge sample:** every 2025-26 game from 2026-02-01 on that has a start time (and a total market), not only the drawn ones.
+  Same prices, fees, price ranges and bar. The OVERS fit sample stays the drawn games before 02-01.
+- **Extra pull, after the main one:** for each judge game not drawn, totals 7.5 and 8.5 and the same seeded "1+ goals" and "2+ goals"
+  markets. Cap 1,800 calls, 1 a second. Games are taken in the seeded order; if the cap stops it, the missing count is reported.
+- **What differs for the extra games:** 5.5 and 6.5 totals are not pulled. They rarely price at 25c or less; how many such rows the drawn
+  games have is reported beside the primary.
+- **TREE:** unchanged, the originally drawn games only. No weighting by hand; clustered by game as before.
+- **Detectable effect, restated:** about 520 judge games in place of about 200 scales the a priori 4-5c by sqrt(200/520), to
+  **about 2.5 to 3c**. The price-only figure from the pulled quotes is computed and written into the result before outcomes are joined.
