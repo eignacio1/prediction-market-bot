@@ -8,12 +8,16 @@ import json
 import os
 import random
 import re
+import sys
 import time
 import urllib.error
 import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from _fence import safe_out  # noqa: E402
 
 BASE = "https://api.elections.kalshi.com/trade-api/v2"
 RAW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw")
@@ -98,7 +102,7 @@ def list_markets(cli: Client) -> list:
                 if not cursor or not d.get("markets"):
                     break
     rows = list(events.values())
-    with open(path, "w") as fh:
+    with open(safe_out(path), "w") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)
     print("listed events", len(rows), "dropped", dict(dropped), flush=True)
     return rows
@@ -137,7 +141,7 @@ def main() -> None:
     used = (cli.calls if fresh else 40) + len(done)
     by_sport = Counter(d["sport"] for d in done)
     print("listing calls", cli.calls, "resume", len(done), flush=True)
-    with open(out, "a") as fh:
+    with open(safe_out(out), "a") as fh:
         for r in current + old:
             if used >= CAP:
                 break

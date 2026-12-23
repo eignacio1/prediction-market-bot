@@ -15,6 +15,8 @@ from statistics import NormalDist
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "src"))
+sys.path.insert(0, os.path.join(HERE, ".."))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.quant.inference import benjamini_hochberg, cluster_bootstrap  # noqa: E402
 
 
@@ -221,13 +223,13 @@ def main() -> None:
         counts = json.load(open(os.path.join(HERE, "results.json")))["counts"]
     else:
         rows, counts = build_table()
-        with open(table, "w", newline="") as fh:
+        with open(safe_out(table), "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
     out = score(rows)
     out["counts"], out["jumps"] = counts, len(rows)
-    with open(os.path.join(HERE, "results.json"), "w") as fh:
+    with open(safe_out(os.path.join(HERE, "results.json")), "w") as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
 
     def fmt(s):
