@@ -67,9 +67,9 @@ don't apply any of them. It's the same as almost having no rules." So:
    - Search memory, the project docs and the repo before asking him anything. Push back once with the reason, then do what he decides.
 
 9. **Cadence and cost.**
-   - The next wave is drafted only when he asks, after the current one finishes, and sent within about 15 minutes. No separate auditor
-     agent (operator 12-16: "Just do your work brother. I'm sick of having to give you training wheels with each wave. I'd prefer to let
-     you fly"). "DONT WASTE TOKENS."
+   - The next wave is drafted only when he asks, after the current one finishes, and sent within about 15 minutes. One
+     read-only audit agent reads every draft before it is sent (operator 12-23: "turn it back on"; `AUDITOR_BRIEF.md`); the wave carries an
+     `**Audit:**` line with what it changed and an `**If it works / if it fails:**` line per block. "DONT WASTE TOKENS."
    - At each close, from fresh box reads: the distance table, box memory, `claude_md_now.py --write`, CLAUDE.md's window lines and the
      Visual Dashboard narrative (`04_EXECUTION/visual_dashboard/`, W118).
    - The closed NOW goes verbatim to `ACTIVE_QUEUE_ARCHIVE.md` before it is overwritten.

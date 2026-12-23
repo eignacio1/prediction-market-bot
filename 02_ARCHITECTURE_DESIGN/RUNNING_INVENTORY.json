@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T16:30:18Z",
+ "generated": "2026-12-23T17:49:36Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 61,
+ "pm_keys_found": 62,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
@@ -4757,6 +4757,19 @@
     "class": "look",
     "text": "W148.1: taker orders for the earned leaf; code refuses before 2026-12-08T10:00Z (Look 2); ON in demo_fill.env but places nothing until PM_NFL_PER_LEAF_SCOPE lifts the withholding"
    }
+  },
+  {
+   "id": "switch:PM_MAP_ORDERS_OFF",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-11-11",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/arm_orders.py",
+   "config_line": "PM_MAP_ORDERS_OFF unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "approval",
+   "text": "SW-12 12-23: stops demo orders from the judged leaf map per sport (nhl,nba); shadow rows keep logging; operator ruling, it thins H-EXEC-4"
   },
   {
    "id": "switch:PM_NFL_PER_LEAF_SCOPE",

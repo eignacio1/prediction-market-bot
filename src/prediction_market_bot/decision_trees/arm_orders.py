@@ -246,6 +246,20 @@ def nfl_per_leaf_withheld(row: dict, router: dict, arm: Optional[str], now: date
     return (scope != SCOPE_LIFT_ALL), {}
 
 
+# SW-12 12-23: LEAF-MAP-FWD judged the map's leaves on 12-05 and, by its own rule, a leaf that did not pass goes to no bet. NFL was withheld on 11-17;
+# NBA and NHL never were. ORDER switch, comma list of sports (e.g. "nhl,nba"); unset = nothing withheld, byte-identical. Demo orders only: the router, the
+# map file and the shadow rows are untouched and keep logging. By sport, not by leaf, because a kept filter split can re-arm a NO_BET leaf.
+MAP_OFF_ENV = "PM_MAP_ORDERS_OFF"
+MAP_OFF_REASON = "hypothesis closed (LEAF-MAP-FWD, parked for R&D)"
+MAP_OFF_SPORTS = ("nba", "nhl")
+
+
+def map_orders_off(row: dict, value: Optional[str] = None) -> bool:
+    raw = pol.switch_value(MAP_OFF_ENV) if value is None else value
+    off = {x.strip().lower() for x in str(raw or "").split(",")} & set(MAP_OFF_SPORTS)
+    return str(row.get("sport") or "").strip().lower() in off
+
+
 def is_routed(row: dict) -> bool:
     """True when the row carries a usable router decision (so the arm, not the old rule, owns it when ON)."""
     r = row.get("router")
@@ -295,6 +309,9 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
         if held:
             base["arm_pre_nfl_rule"], base["arm"] = arm, "NO_BET"
             return out(SKIP_EVENT, NFL_PER_LEAF_REASON, **extra)
+    if map_orders_off(row):
+        base["arm_pre_map_off"], base["arm"] = arm, "NO_BET"
+        return out(SKIP_EVENT, MAP_OFF_REASON)
     side = side_for(arm, row, router)
     if side is None:
         return out(SKIP_EVENT, "side_unavailable_or_disagrees", router_side=router.get("side"))

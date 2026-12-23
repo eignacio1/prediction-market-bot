@@ -146,6 +146,8 @@ def structure_findings(body: str) -> list[str]:
         out.append("WAVE has no Dependencies line in its header (WINDOW_RULES 5)")
     if not re.search(r"^\*\*Already ours:\*\*.*?used.*?not used", body, re.M | re.I | re.S):
         out.append("WAVE header has no '**Already ours:**' line: what we own that this wave uses, and what it does not use and why (W136)")
+    if not re.search(r"^\*\*Audit:\*\*\s*\S.{20,}", body, re.M):
+        out.append("WAVE has no '**Audit:**' line: what the audit agent found and what changed (operator 12-23 09:41 PT; AUDITOR_BRIEF.md)")
     if "Hard Rule 17" not in header and "COMMON_RULES.md" not in header:
         out.append("WAVE header cites neither Hard Rule 17 nor COMMON_RULES.md for delivery (WINDOW_RULES 6)")
     m = MODEL_RE.search(header)
@@ -171,6 +173,8 @@ def structure_findings(body: str) -> list[str]:
                 out.append(f"BLOCK {name} {pf} (W133)")
         if not re.search(r"^EXPERT:.{20,}\breject", blk, re.M | re.I):
             out.append(f"BLOCK {name} has no 'EXPERT:' line naming the specialist and what they would reject (operator 12-22 22:04 PT)")
+        if pm and not pm.group(1).strip().startswith("PLUMBING") and not re.search(r"^IF IT WORKS:\s*\S.{15,}", blk, re.M):
+            out.append(f"BLOCK {name} has no 'IF IT WORKS:' line: what the bot does differently if it works, and if it fails (DOCTRINE 7)")
         if not re.search(r"^METHODS:.*\bM\d{1,2}\b", blk, re.M):
             out.append(f"BLOCK {name} has no 'METHODS:' line naming a METHODS_LIBRARY section (M1-M14; operator 12-21 21:50 PT)")
         entries = input_entries(blk)

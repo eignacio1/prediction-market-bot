@@ -1,6 +1,6 @@
 # DOCTRINE — the binding strategy, in one place
 
-**Last reviewed:** 2026-12-22 (SW-12: §7 main-line engine pause, operator 14:25 PT) · 2026-12-21 (SW-11 rules cleanup: §7 auditor retired 12-16, results first, few rules) · 2026-12-09 (SW-11: §1 unit of testing, operator 12-08 19:44 PT; §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+**Last reviewed:** 2026-12-23 (SW-12: §7 auditor back on, a test must change what the bot does, operator 09:41 PT) · 2026-12-22 (SW-12: §7 main-line engine pause, operator 14:25 PT) · 2026-12-21 (SW-11 rules cleanup: §7 auditor retired 12-16, results first, few rules) · 2026-12-09 (SW-11: §1 unit of testing, operator 12-08 19:44 PT; §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
 Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
 
 *Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
@@ -127,9 +127,12 @@ placing parlays, that's the first step" (10-16). Accumulation across every arm, 
   range, not one number (SW-10 D10). Each band edge is pre-registered with its derivation, never picked by hand. Interim, before B-179:
   14 cells at the loose end, 1 at the strict end (12-04).
 - **Waves are drafted when the operator says, after the current wave finishes** (operator 2026-12-04, SW-10 chat: "you'll draft and audit
-  the next wave when I say - not before the current wave finishes"). **No separate auditor agent since 2026-12-16** (operator: "Just do your
-  work brother. I'm sick of having to give you training wheels with each wave. I'd prefer to let you fly"); the window checks every fact
-  itself while writing. The 11-30 / 12-04 auditor text is archived verbatim in `00_ADMIN/RULES_ARCHIVE_2026-12-21/DOCTRINE_until_2026-12-21.md`.
+  the next wave when I say - not before the current wave finishes"). **The wave auditor is back on since 2026-12-23** (operator 09:41 PT: "Yes I'd PREFER to let you guys fly but I CAN'T BECAUSE YOU CAN'T BE TRUSTED TO DO IT YET ... So turn it back on"): one read-only
+  agent audits every wave draft before it is sent (`04_EXECUTION/AUDITOR_BRIEF.md`), while the window lands the previous one. The 12-16
+  retirement was a misreading of "I'd prefer to let you fly". The window still checks every fact itself while writing.
+- **A test must change what the bot does** (operator 2026-12-23 09:41 PT: "you just keep spinning deployment into terminals so everybody could
+  dick around with dog shit models and say "not beating the market no edge" a million times - as if you're actually doing something about
+  it"). Every block states what the bot does differently if it works and if it fails; a block that can only add another losing verdict is not sent. The 11-30 / 12-04 auditor text is archived verbatim in `00_ADMIN/RULES_ARCHIVE_2026-12-21/DOCTRINE_until_2026-12-21.md`.
 - **Results first, tactics perfect** (operator, SW-11 chat 12-16 .. 12-18): "small fixes that end up needing to be 'fixed' or 'reworked'
   again later because we lacked vision or strategy is useless"; "the better aligned you are with strategic design - the tactical fixes get
   worked inside those blocks ANYWAY"; 12-18 13:28 PT: "if you're not going to do the strategic design well you have to at least be perfect
