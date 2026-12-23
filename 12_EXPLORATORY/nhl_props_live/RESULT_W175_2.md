@@ -51,7 +51,7 @@ Assists: the file has no assists quotes, so coverage is unmeasured (358 player a
 ## Switch-on order for the window
 1. Merge this PR. Nothing changes on the box while the switch is unset.
 2. Check box memory: producer peak rose 109 MB on the Mac for one game. The box gate is 280 MB free every hour and has been missed this week.
-3. Apply `12_EXPLORATORY/nhl_props_live/promote_nhl_player_cells.patch` (nine cells to SHADOW, with its test line).
+3. Apply `12_EXPLORATORY/nhl_props_live/promote_nhl_player_cells.patch` (nine cells to SHADOW, seat rows, and the shadow-count pins 76 -> 85 and 15 -> 24).
 4. Set `PM_NHL_PLAYER_DRAWS=1` for the board-draws producer only, before 12-27.
 5. Read back after the first slate: player rows by stat, `no_quote` / `player_not_in_draws` counts, producer peak memory, no NHL player combo row.
 
