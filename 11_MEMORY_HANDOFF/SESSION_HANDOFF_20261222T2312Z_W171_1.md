@@ -45,4 +45,6 @@ Web search: blinded monitoring reports pooled enrolment only; nothing specific f
 - Scan shows 13 doctrine files and CLAUDE.md Right-now RED from the primary tree (old branch); not this block's files.
 
 ## NOT VERIFIED
-The box run; peak memory on the box; CI. prepush_check CLEAN (1230 passed) at 5bf0994, before this docs-only commit.
+The box run; peak memory on the box; CI on the final head (not waited on). CI's first run on PR #864 failed 1 of 9167 tests
+(EXP-047 reader audit: the new script was not listed); fixed by adding it to tests/test_w144_5_ledger_rotation.py AUDITED. prepush_check
+does not select that test for these files, so CLEAN did not predict it. prepush_check CLEAN (1230 passed) at 2d72dee, before this docs-only edit.
