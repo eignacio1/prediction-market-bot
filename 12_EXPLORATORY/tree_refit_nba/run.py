@@ -27,7 +27,7 @@ BINS = (0.5, 0.65, 0.8, 0.85, 0.92)          # fav price -> 2..6 (2, 3 = serving
 MTYPE = {"winner": "NBA_MONEYLINE", "spread": "NBA_SPREAD", "total": "NBA_GAME_TOTAL", "teamtotal": "NBA_TEAM_TOTAL"}
 ARMS = ("RIDE", "FADE", "FOLLOW")
 FACTORS = ("lineup_out", "rest", "venue", "pace", "three", "rotation", "pam")
-MIN_LEAF, MIN_FLIP, Z = 10, 20, 1.2816
+MIN_LEAF, MIN_JUDGE, MIN_FLIP, Z = 20, 10, 20, 1.2816
 ROWS, MAP = lib.HERE / "rows_w173_1.csv.gz", lib.HERE / "leaf_map_w173_1.json"
 
 
@@ -476,7 +476,7 @@ def judge():
 
     tests = []
     for leaf, t in df[bet].groupby("leaf"):
-        if t.game.nunique() >= MIN_LEAF:
+        if t.game.nunique() >= MIN_JUDGE:
             b = boot(t.game, net[t.index], np.ones(len(t)))
             tests.append(dict(leaf=leaf, arm=tree[leaf], bets=len(t), **b))
     tests.sort(key=lambda r: r["p"])

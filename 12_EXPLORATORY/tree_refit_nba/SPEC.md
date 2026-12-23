@@ -1,5 +1,13 @@
 # W173.1 SPEC: the NBA tree refit on 2025-26 (EXPLORATORY; committed before any outcome is joined)
 
+## Expert sheet
+1. Discipline: econometrics of policy trees on logged prices. Terms: arm, leaf, pooled lower bound, judge game, winner's curse.
+2. Chosen: fixed leaf grid with hierarchical shrinkage (M1), held-out later games, one primary (M4), paired replay (M5; every arm's payoff is known, no propensity). Rejected: a searched tree (Athey & Wager, arxiv.org/pdf/1702.02896): at ~700 fit games the search adds winner's curse.
+3. Evidence: 90% game-clustered interval, one look; detectable effect stated first. Reference: the serving map on the same rows, and NO BET.
+4. Likely failures here: a leaf armed on a handful of games; a factor stamped after the quote; many leaves x 3 arms picked in sample (arxiv.org/abs/2602.08892).
+5. Data: hourly and 1-minute touch prices, box scores, schedule, PAM records. Lacking: injury report as of the quote, shot zones, fills. Proxy: missed last game.
+6. Search (10 min): nothing better for this question than a held-out, time-ordered score of a shrunk fixed grid.
+
 ## Games
 2025-26 season, preseason excluded (from 2025-10-21) to the end of the playoffs. **Fit:** games dated before 2026-03-01. **Judge:** 2026-03-01 onward.
 Start time: the Kalshi milestone store (`starts.json`), checked against the official tip in the sportsdataverse player box. No start = dropped and counted.
@@ -65,3 +73,8 @@ winner and team totals (not cached), then fit spread and total games, round-robi
 - **Factors at a row use only games that tipped 4 h or more before the row time**, so a 24 h row does not see last night's unfinished game.
 - **Team totals:** the "favoured side" factors take the ticker's team.
 - The map and the flip rules are written to disk and committed before the judge games are scored.
+
+## Amendment 2 (expert review; before the fit or any judge outcome was run)
+- A leaf keeps an arm only with **20 or more fit games** (was 10). The leaf tests on judge games still need 10.
+- Factor timing checked: box factors use games tipped 4 h or more before the row; every PAM record's basis ends on or before its effective date.
+- Known limit, not fixed (the pull is chosen): rung selection uses games through start minus 4 h, so for a 24 h row it can include a game after that quote.
