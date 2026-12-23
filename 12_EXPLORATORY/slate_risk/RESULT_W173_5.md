@@ -9,7 +9,22 @@ EXPLORATORY. No outcome was read, no order placed, no switch turned on, no limit
 - **The night's swing is 2.35 times wider** than assumed (standard deviation 33.6 units assumed, 78.9 with same-game dependence).
 - **About 462 bets a night are worth about 81 independent ones** (86 with same-game only).
 - **The switch `PM_SAME_GAME_DRAWS` (default OFF) fixes the within-game part.** With it on, the night's swing is 30.0 units, below the 33.6 that
-  today's sizing believes it is carrying. It does this by staking about half as much.
+  today's sizing believes it is carrying on the flat book. It does this by staking about half as much.
+- **It does not make the legs independent.** At its own smaller stakes, the switched book's 1-in-100 night is still 1.28 times what independent
+  bets of those sizes would give (72 units against 56). It beats simply betting less by about 23% (72 against 92).
+
+## Worst 1% on average, and the cut against betting less
+
+Units at 1 a bet, mean of the 46 nights, night factor included (`es.py` -> `es.json`). Added after an expert review of my own method: a
+1-in-100 point says nothing about how bad the nights beyond it are (expected shortfall does).
+
+| Book | Staked a night | 1-in-100 night | Average of the worst 1% |
+|---|---|---|---|
+| Today, as sizing assumes (independent) | 462 | 108 | 117 |
+| Today, with dependence | 462 | 182 | 195 (1.66 times) |
+| Every stake cut by the same share | 235 | 92 | 99 |
+| Switch on | 235 | 72 | 76 |
+| Switch on, if its bets were independent | 235 | 56 | 60 |
 
 ## What was rebuilt
 
@@ -108,6 +123,9 @@ M6 (joint outcomes in one game: two latent normal factors, margin and total, wit
 - The switch in a live order run. It is tested on hand-built cases and replayed on rebuilt nights only.
 
 ## Sources
+
+- [ParlayMarket](https://arxiv.org/html/2603.22596)
+- [Simultaneous Kelly](https://arxiv.org/pdf/2604.24723)
 
 - [Gaussian copula box scores](https://arxiv.org/pdf/2611.10152)
 - [Tail dependence of the Gaussian copula revisited](https://arxiv.org/pdf/1607.04736)

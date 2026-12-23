@@ -20,12 +20,14 @@ surface_delta: 0 (one default-OFF switch, no cron, service or workflow)
 `12_EXPLORATORY/slate_risk/RESULT_W173_5.md` (from `out.json`, `dollars.json`; EXPLORATORY, no outcome read).
 - 462 armed bets a night (NBA, NHL game lines, 46 nights) are worth about 81 independent ones.
 - 1-in-100 night at 1 unit: 108 assumed, 182 measured (1.68x). Swing 2.35x.
-- Switch on: swing 30.0 against 33.6 assumed, on about half the stake.
+- Average of the worst 1%: 117 assumed, 195 measured (1.66x).
+- Switch on (half the stake): 1-in-100 of 72 against 92 for a flat haircut; still 1.28x its own independent case (56).
 - phi is 0.90 or more on 0.90% of same-game pairs, so `MERGE_PHI` rarely binds.
 - At $20 a bet the largest game is $2,227 ($1,065 on), over the $1,000 per-game cap.
 
 ## METHODS
-M6, M8, M9: two latent normal factors a game fitted to price ladders, 20,000 draws a night. Checked: marginals stay the market's; no tail dependence in a Gaussian copula (stress case 187 units); ladder fit is in-sample.
+M6, M8, M9: two latent factors a game fitted to price ladders, 20,000 draws a night. Checked: marginals stay the market's; no tail dependence (stress 187 units); ladder fit in-sample. Expert review added expected shortfall and the haircut comparison, after simulation output was seen, no outcome read.
+LIBRARY: M8 - report expected shortfall with the quantile, and compare any sizing cut with a flat haircut of the same stake.
 
 ## TO RUN
 Nothing. No box key, no install.
@@ -37,12 +39,8 @@ Nothing. No box key, no install.
 - Props are unmodelled, so props risk is understated.
 
 ## NOT VERIFIED
-- Order logs: the figures are what today's router arms, not what was ordered.
+- Order logs: figures are what the router arms, not what was ordered.
 - Whether one ticker is ordered twice at two times (6,064 repeats armed; I found no per-ticker check).
 - Live demo cap setting and NFL per-leaf scope on the box.
 - The switch in a live run.
 - Market depth.
-
-## PARKED 2026-12-22 (operator closed the laptop; delete this section when resumed)
-Not pushed, no PR, claim open. Expert sheet committed. Left: (1) `PYTHONPATH=src python3 12_EXPLORATORY/slate_risk/es.py` (stopped before it wrote es.json); (2) add ES and the pro-rata haircut to RESULT; add the METHODS review and `LIBRARY: M8 - ...` lines here; (3) fetch and merge origin/main, prepush_check, push once, PR, session_landed_check, close claim.
-
