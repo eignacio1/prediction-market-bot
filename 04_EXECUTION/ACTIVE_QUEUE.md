@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **Wave 175 is out (SW-12, 2026-12-23): five blocks below, 175.1-175.5. Wave 174 is landed. One decision is waiting on Earl: which hours the memory gate covers (first item under "Needs your decision"). Box memory NOT green.**
+> **Wave 175 is out (SW-12, 2026-12-23): five blocks below, 175.1-175.5. Wave 174 is landed. No decision is waiting on Earl. Box memory NOT green.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -424,11 +424,9 @@ END OF BLOCK
 
 > **Ruled 2026-12-23 10:00 PT: "Yes proceed with recommendations."** NBA and NHL map demo orders stopped (`PM_MAP_ORDERS_OFF=nhl,nba`); H-EXEC-4 parked, undecided.
 
-**OPEN 12-23: turn on the props chain now?** `board_engines_install` was approved 12-21 ("Yes I approve the install") with its memory numbers clearing the evening gate. It runs at 07:05Z, 11:00Z and 14:30Z, never in the evening. Lowest free
-memory in those hours, 12-16 to 12-22: 362, 217 and 338 MB; largest step measured on the box 222 MB, and each step waits for 250 MB free. Recommended: install the 07:05Z and 14:30Z lines now, and hold 11:00Z until 175.3 fixes the job it
-collides with. Logs rows only: no orders, Kelly 0.
+> **Ruled 2026-12-23 11:05 PT: "Yes proceed with the install."** `board_engines_install`: the 07:05Z and 14:30Z lines, judged on free memory in the hours they run; 11:00Z is held until 175.3. Rows only, no orders, Kelly 0. **Installed 20:19Z** (box readback), after the leftover `.env.bak_w153_5` was compared (11 of 11 settings match) and deleted on his 12:00 PT approval; it had kept the health check RED and refused the install at 19:16Z. First run 12-24 07:05Z: rows not yet seen.
 
-Ruled 2026-12-22 14:25 PT (operator: "Proceed with recommendations for those tactical matters that require operating decisions"), as recommended:
+**Nothing open.** Ruled 2026-12-22 14:25 PT (operator: "Proceed with recommendations for those tactical matters that require operating decisions"), as recommended:
 
 1. **Main-line engine depth paused for Waves 171-180**, only for work whose sole goal is to beat the mid. Engines keep running, frozen tests keep running, PAM and factor splits continue. DOCTRINE §7.
 2. **Combo work before trade tape** for box memory and disk.

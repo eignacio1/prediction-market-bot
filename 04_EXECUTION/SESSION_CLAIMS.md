@@ -1929,3 +1929,6 @@
 | 2026-12-23T19:06:08Z | TBD | STANDARD — W175.3 server memory: remove job pile-ups, fit table — FOR RUNNING R1, R2 (PLUMBING) — one deliverable: MEMORY_FIT_W175_3.md |
 | 2026-12-23T19:06:18Z | W175.4 | W175.4 resting bid on cheap scorers: replay on real prints + demo stream + real-market twin — one deliverable: RESULT_W175_4.md. PURPOSE: EXECUTION (E1, E2, E3) |
 | 2026-12-23T19:06:58Z | W175.2 | STANDARD — W175.2 NHL player points/goals/assists: price fix (overtime), combo guard, 9 cells registered, end-to-end proof; RESULT_W175_2.md — FOR BREADTH B1, B4 |
+| 2026-12-23T19:07:18Z | TBD | STANDARD — W175.5 props context leaves (props_context.py + RESULT_W175_5) — FOR DEPTH D5(b)/D6 layer 3 — logged only, no wiring |
+| 2026-12-23T20:53:41Z | W175.5 | MERGED: NO — PR #896, branch `session/20261223T190605Z-w175-5-props-context` (HEAD c20fc51) awaiting merge — W175.5: props rows can carry player context leaves; none separates on 2,016 scorer rows; availability unscored |
+| 2026-12-23T21:13:01Z | W175.3 | MERGED: NO — PR #897, branch `session/20261223T190551Z-w175-3-mem-fit` awaiting merge (HEAD 7c43889) — three memory-heavy jobs shrunk and a what-fits table; bar not met, evening hours stay under 280 MB |

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T18:14:07Z",
+ "generated": "2026-12-23T20:20:37Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 62,
+ "pm_keys_found": 63,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
@@ -1170,7 +1170,7 @@
    "pillar": "BREADTH",
    "phase_basis": "pillar default (the phase is not stated in the registry)",
    "sport": null,
-   "registry_status": "paused",
+   "registry_status": "live",
    "schedule": "30 14 * * *",
    "built_on": "2026-12-21",
    "source": "deploy/cron.board_engines",
@@ -1179,9 +1179,7 @@
     "path": "logs/board_engines.log",
     "max_age_h": "26"
    },
-   "cfg": "off",
-   "gate": "approval",
-   "text": "install task board_engines_install approved by name (from deploy/cron.board_engines)"
+   "cfg": "on"
   },
   {
    "id": "install:cron|30 19 * * *|src/prediction_market_bot/run_t2_mlb_sameday.py",
@@ -1606,7 +1604,7 @@
    "pillar": "BREADTH",
    "phase_basis": "pillar default (the phase is not stated in the registry)",
    "sport": null,
-   "registry_status": "paused",
+   "registry_status": "live",
    "schedule": "5 7 * * *",
    "built_on": "2026-12-21",
    "source": "deploy/cron.board_engines",
@@ -1615,9 +1613,7 @@
     "path": "logs/board_engines.log",
     "max_age_h": "26"
    },
-   "cfg": "off",
-   "gate": "approval",
-   "text": "install task board_engines_install approved by name (from deploy/cron.board_engines)"
+   "cfg": "on"
   },
   {
    "id": "install:cron|5,25,45 0-3 * * 1|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNFLGAME",
@@ -4033,6 +4029,19 @@
    "config_line": "PM_NFL_AVAILABILITY unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W169.4 default OFF (challenger only): listed-inactive NFL players' usage moves to teammates by the W168.4 measured shares in the board draws; Kelly 0, no orders"
+  },
+  {
+   "id": "switch:PM_NHL_PLAYER_DRAWS",
+   "kind": "logging_key",
+   "phase": "incident",
+   "sport": "NHL",
+   "evidence": null,
+   "built_on": "2026-12-15",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/nhl_engine/player_layer_v1.py",
+   "config_line": "PM_NHL_PLAYER_DRAWS unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W174.5 default OFF (challenger only): NHL board draws also carry goals / assists / points / saves per player, each prop priced alone (GG-2155); Kelly 0, no orders"
   },
   {
    "id": "switch:PM_PAM_NFL_LOG",
