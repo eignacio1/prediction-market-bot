@@ -65,7 +65,6 @@ ITEMS = [
     ("switch:PM_NFL_AVAILABILITY", "inside", None, "board engines", BOARD),
     ("switch:PM_BOARD_PLAYER_RUNGS", "inside", None, "board challenger", BOARD),
     ("switch:PM_ARM_COST_TABLE", "inside", None, "shadow runners", ALL),
-    ("switch:PM_LEAF_MAP_NEXT", "inside", None, "shadow runners", ALL),
     ("switch:PM_PLACEMENT_BRANCH", "inside", None, "shadow runners", ALL),
     ("switch:PM_SAME_GAME_DRAWS", "inside", None, "shadow runners", ALL),
     ("switch:PM_SPLIT_NET", "inside", None, "shadow runners", ALL),
@@ -77,7 +76,6 @@ ITEMS = [
     ("install:systemd|t4-mlb.timer", "off", None, "retire (W171.3): not memory", ()),
     ("install:workflow|post_game_resolve.yml", "off", None, "retire (W171.3): runs on GitHub", ()),
     ("install:workflow|nhl_goalie_probe.yml", "off", None, "runs on GitHub: no box memory", ()),
-    ("switch:PM_SLATE_COVERAGE", "off", None, "retire (W171.3)", ()),
     ("switch:PM_PROPS_C1", "off", None, "retire (W171.3)", ()),
     ("switch:PM_NHL_ARCHIVE_XG", "off", None, "retire (W171.3)", ()),
 ]

@@ -51,7 +51,8 @@ def test_every_off_piece_gated_on_memory_or_switch_has_an_answer():
              if str(i.get("gate", "")).startswith(("memory", "switch")) or i["id"].startswith(("switch:", "install:"))
              and i.get("gate") in ("memory", "switch")}
     assert gated, "the inventory's gate names changed"
-    missing = gated - {row[0] for row in jm.ITEMS}
+    from prediction_market_bot.decision_trees.logging_switches import DEAD_KEYS   # W174.6 removed these: no reader, so no size
+    missing = gated - {row[0] for row in jm.ITEMS} - {f"switch:{k}" for k in DEAD_KEYS}
     assert not missing, sorted(missing)
 
 
