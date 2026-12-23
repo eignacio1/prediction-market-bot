@@ -811,3 +811,20 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** last week 18 runs cost 26%. I carried SW-11's 32-run plan, about 45% at that rate, and wrote "nothing added" on 12-22. The plan itself said to add heavy runs at a Wednesday reading of 50% or less; the operator read 3% and had to raise it.
 - **Fixed:** 23 runs added (`MUSE_2026-12-23_ADDON.md`), intake contracts for two new file types, a Friday reading for 8 more.
 - **Rule:** none new. Price each week from last week's cost per run and plan to about 80%.
+
+## W146 - 2026-12-23 21:55Z (SW-12; the search dates from SW-10 and SW-11) - "no permitted source" for live game state, while the venue we trade on publishes it
+- **What:** NFL in-play went blind 12-04 (GG-2037). Source searches on 12-04 and 12-09 recorded NFL possession and down as a registered gap. I repeated it this morning ("needs another free source; coming wave").
+  Kalshi's public API carries score, clock, down, distance, possession and plays for NFL, NBA and NHL (`/live_data/milestone/{id}`, `/game_stats`), and W103.3 had stopped at n = 0 for want of timed plays.
+- **Found:** reading the venue's API index while designing Wave 176.
+- **Fixed:** checked on real games in three sports and across the 2025-26 NBA season; 176.1-176.3 are built on it.
+- **Rule:** none new. A source search starts with the venue's own documentation; a "no source" row names the index that was read.
+
+## W147 - 2026-12-23 21:48Z (SW-12) - #899 failed CI on a test prepush did not run
+- **What:** 174.6 retired two switches and its test fails any file naming them; 175.3's table named both. Prepush said CLEAN because it did not select that test.
+- **Fixed:** rows dropped, the test is in prepush's always-run list.
+- **Rule:** none new (Hard Rule 17).
+
+## W148 - 2026-12-23 22:02Z (SW-12, caught by the audit before sending) - Wave 176's draft judged a fill by a measure that removes the gain it is looking for
+- **What:** 176.5 scored scorer bids at the last pre-game mid. The lead is that scorers settle ABOVE that mid, so the measure could only find the loss, and the draft would then have closed the stream. 176.2 to 176.4 also claimed two to three times more precision than an in-game price allows.
+- **Fixed:** the verdict uses give-up plus gap; every sample claim recomputed from W103.3's own scores.
+- **Rule:** none new. Before swapping a noisy measure for a sharp one, write down what the sharp one leaves out.

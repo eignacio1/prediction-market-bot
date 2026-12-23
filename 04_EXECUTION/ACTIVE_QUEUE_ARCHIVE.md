@@ -37738,3 +37738,248 @@ END OF BLOCK
 | 173.5 | 462 bets a night act like 81; a 1-in-100 night is 1.68 times worse than sizing assumes. Switch `PM_SAME_GAME_DRAWS` built, OFF. |
 | 173.6 | The map on 2025 football: claimed +3.2c, made -1.8c [-3.3, -0.3] on 284 games. Totals -3.6c, spreads +0.4c. The refit did no better. |
 | 173.7 | **A fair market would arm 124 leaves by luck; the map arms 113.** None passes 10% false-discovery control. A leaf needs about 1,100 games. |
+
+---
+
+## Wave 175 as sent (archived 2026-12-23, SW-12, verbatim)
+
+## ▶ NOW — WAVE 175 · SW-12 · five blocks, 175.1-175.5 (operator 12-23 10:52 PT: "I need more from you. Give me 5 to send for the next wave.")
+
+**What 175 is for: get player props running.** Not one more test of the headline lines. Our engines already price NFL, NBA and NHL player props. The chain that logs them (`scripts/run_board_engines.py`, W168.1) is built, its
+known code gaps are fixed, and the operator approved its install on 12-21. It has been held by an evening memory gate although it runs at 07:05Z, 11:00Z and 14:30Z. NFL has never produced a row on the box, and a missing tip time can still drop a game. This wave finishes what that chain needs at both ends, so that when it
+is switched on it writes rows that count, picks an arm, and places orders where we have a reason to.
+
+- **175.1** NFL player props, end to end: touchdowns, receiving yards, receptions, rushing yards. About $5.6M a day trade, 12 cells, no runner. Regular season ends 01-10.
+- **175.2** NHL player props: points, goals, assists. The layer exists (174.5) but prices low and could misprice combos. Fix both and register the cells.
+- **175.3** the server: afternoons are worse than evenings (123 MB at 22Z on 12-21). Fix the pile-ups and show which switched-off pieces fit today, hour by hour.
+- **175.4** the one lead Wave 174 left: scorer contracts lose 1.75c at the ask but sit about 3c cheap below 20c. Build the resting order that tries to collect it, and the check that says whether it would really have filled.
+- **175.5** the connector: PAM and Muse wired into the props rows as splits a tree can use.
+
+**Whole-project view, rows moved:** BREADTH (175.1, 175.2: first since Wave 160), EXECUTION (175.4), DEPTH PAM and Muse (175.5), RUNNING (175.3).
+
+**Pushback:** I left out first-half lines ($2.6M a day: needs new period draws, 6+ hours), cross-game combos (no pricer for them, T1 parked), another pass at game lines (174.1 answered it), and MLB (idle). NBA props already run,
+so NBA gets nothing new here. The one thing I would argue against myself: NFL has about 2.5 weeks of regular season left, so 175.1's tests will finish on 2027 games. The rows and the runner carry over; a verdict does not come this season.
+**Connector:** 175.5 (PAM archetypes and Muse inactives into props rows). First connector block since Wave 170.
+**Directives:** checked against D-01 and D-02 (every row gets an arm or no bet, a loss reroutes), D-07 (one engine, whole board), D-08 and D-09 (retail flow first), D-20 (no commands to the operator), D-28 (nothing waits), D-33, D-35 to D-37.
+**Audit:** read-only audit agent, 12-23 10:57 PT, before sending: all five came back FIX, none REJECT, and every fix is in. The three that mattered: 175.1's touchdown test was circular (one rung per player, so any shape anchored to it returns the
+market's own price); 175.4 had no price at the 6-hour mark and would have picked contracts with a later quote; 175.3 was over 3 hours. It also found that three pinned tests and two extra files belong in the ownership table.
+**Already ours:** used: the board chain, `prop_shapes.ROUTES`, the NFL and NHL player layers, W163.2's 2025 NFL prop pulls, W174.2's 2,016 scorer rows, the props-shape order path, the evidence gate (174.1), the PAM stores, Muse's live files,
+the memory sampler. Not used, on purpose: the game-line leaf map (its orders stopped 12-23), the MLB engine (idle), RFQ combos (no pricer).
+
+**Pillars:** BREADTH (175.1, 175.2) · EXECUTION (175.4) · DEPTH (175.5) · PLUMBING (175.3).
+
+**Dependencies:** none between blocks. Each runs on files already on main.
+
+**Rules:** Hard Rule 17, `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md` and `/session-end`. Expert sheet before any code. Everything ships OFF: no install, no switch on, no order, Kelly 0. The window installs and flips, on the operator's
+approvals. A pre-registration is a DRAFT and the window freezes it. The leaf map is not edited.
+
+**Seals.** No outcome of a game on or after 2026-11-01 is read by any block. H-PROPS-SHAPE-1 is frozen: its PREREG, its order log and `ROUTES` rows already in the table are not changed (new rows only, by 175.1).
+
+**Shared files, by section.** `market_type_registry.py`: 175.1 edits NFL player cells only, 175.2 adds NHL player types only. `RUNTIME_REGISTRY.toml`, `running_inventory.py`, `box_tasks.py`, `HYPOTHESIS_DOCTRINE.md`: add your own rows only.
+
+| Block | Owns |
+|---|---|
+| 175.1 | `src/prediction_market_bot/board_draws/prop_shapes.py`, `src/prediction_market_bot/board_draws/challenger.py`, `scripts/run_board_challenger.py`, `scripts/board_ledger_settle.py`, `tests/test_w165_5_prop_shapes.py`, new `12_EXPLORATORY/nfl_props_live/` |
+| 175.2 | `src/prediction_market_bot/nhl_engine/player_layer_v1.py`, `src/prediction_market_bot/board_draws/price.py`, `src/prediction_market_bot/board_draws/legs.py`, `tests/test_w161_5_family_rules.py`, new `12_EXPLORATORY/nhl_props_live/` |
+| 175.3 | `src/prediction_market_bot/big_lock.py`, the cron lines and entry files of the three jobs it fixes, new `scripts/job_memory_fit.py`, new `04_EXECUTION/MEMORY_FIT_W175_3.md` |
+| 175.4 | new `src/prediction_market_bot/decision_trees/scorer_rest_orders.py`, new `scripts/run_scorer_rest_orders.py`, new `scripts/scorer_rest_install.py`, new `deploy/cron.scorer_rest`, new `12_EXPLORATORY/scorer_rest/` |
+| 175.5 | new `src/prediction_market_bot/decision_trees/props_context.py`, `02_ARCHITECTURE_DESIGN/MUSE_CONSUMERS.toml`, new `12_EXPLORATORY/props_context/` |
+
+---
+
+### W175.1 — NFL PLAYER PROPS, FROM PRICE TO SETTLED ROW
+
+```
+W175.1 - BREADTH - MODEL: Sonnet - ~2.5 h
+PURPOSE: BREADTH B1, B4. Twelve NFL player cells (anytime TD, receiving yards, receptions, rushing yards x T1, T2, T3) are registered and have never written a row. The engine prices them and the board chain can log them.
+Finish everything between the price and a settled, scored row, so the first run of the chain lights the cells.
+EXPERT: a player-prop trader at a sportsbook; would reject a cell called live because it has a price, with no arm, no settlement and no count of the players it missed.
+IF IT WORKS: the next chain run writes NFL prop rows with an arm on each, and the window moves the 12 cells to SHADOW. If a stat cannot be priced: that stat is logged as no bet with the reason, and its cells stay unbuilt.
+METHODS: M2 (player models), M1 (calibration, shape scoring), M7 (who pays), M14 (what reads it). Work as the leading expert in player-prop pricing.
+Inputs:
+- `src/prediction_market_bot/board_draws/prop_shapes.py`: ROUTES has nfl REC, RECYDS (routed), RSHYDS, PASSYDS (provisional). TD has no row, so it is priced by the unmeasured default. Repo read.
+- `12_EXPLORATORY/scorer_props/rows.csv`: 1,170 NFL touchdown contracts, 392 games, with bid, ask and settled value. Repo read.
+- `12_EXPLORATORY/nfl_props_shape/` (RESULT_W163_2.md, engine.py, ppl.py, score.py): how the four stats were measured on 30 games of 2025. Repo read.
+- `scripts/run_board_challenger.py`, `scripts/board_ledger_settle.py`, `src/prediction_market_bot/board_draws/challenger.py`: the row writer and the settle step. Repo read. No pull from any site except one saved list of open NFL markets (public API, no key, under 60 calls, 1 a second).
+
+Known limits: the chain's NFL player draws come from `src/prediction_market_bot/nfl_engine/v3_players.py` (`player_arrays`); return touchdowns and players it does not carry are counted, never guessed. A contract whose player does not play
+settles at a fair price, not at zero (W174.3), and today such a row never settles: `kalshi_results.classify` returns nothing for it. `challenger.py` marks a settlement field absent until the market settles: keep that. NFL has never logged a row on the box; its dry run lost games to missing tips and missing ladders. `rows.csv` was scored once, at the ask: this block uses it only to measure the SHAPE of the TD price, never to pick an arm.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2, M7, M14; RESULT_W163_2.md; RESULT_W174_2.md; the W168.1 handoff in `11_MEMORY_HANDOFF/`; the props_shape_orders PREREG (frozen, do not edit).
+
+1. Expert sheet and SPEC first (~20 min), before any code.
+2. Price touchdowns properly (~45 min). For the 2025 games in `rows.csv`, build the engine's TD probability point in time and compare three things by log loss, clustered by game: the raw engine, the engine anchored on the
+   GAME lines only, and the mid. Never tilt to the TD contract's own mid: there is one rung per player, so that only hands back the market's price. Alternate games into fit and judge. Add one TD row to ROUTES with its evidence id, status
+   provisional. You own the pinned test: every existing row must hash the same before and after.
+3. The row carries its own decision (~40 min). The band code exists (`challenger.py`): verify it on NFL kickoffs, and find why games drop as `no_tip` or `no_ladder` (GG-2161). Every NFL prop row gets bid, ask and mid at decision time, the
+   shape price, and an arm. The arm rule is written
+   in SPEC before code: no bet unless a tested rule allows it. Today no rule is tested on NFL props, so the arm is NO_BET with candidate arms (ride, fade, model side, rest a bid) logged beside it, each with the price it would pay.
+4. Settle and score (~25 min). `board_ledger_settle.py` reads the settlement VALUE for player rows, so a did-not-play row settles at what it paid; do not change the shared `classify`. Print counts per stat and band. Outcomes on or after 2026-11-01 are counted, never read.
+5. Light the cells (~20 min). Draft the pre-registration (one pooled question per arm across the four stats, clustered by game, its sample and the date it can answer) and the 12 registry promotions as a ready patch file under
+   `12_EXPLORATORY/nfl_props_live/`, not applied: the window applies it when the first rows exist.
+6. Prove it end to end (~15 min). Run the chain's challenger step on this Mac on one saved slate of open markets: rows by stat, players priced, players missed by name, peak memory (it must stay under 200 MB).
+
+The bar: one command turns a saved NFL slate into rows with band, quote, price, arm and candidate arms for all four stats, and every open contract is either a row or a counted reason.
+
+Output: RESULT_W175_1.md, SPEC, the ROUTES row with its test, the writer and settle changes with tests, the pre-registration draft, the registry patch.
+
+Handoff (/session-end): contracts seen / priced / missed by stat, how the TD price scored against the mid, peak memory, what the window must do to turn it on, what was not verified, and the LIBRARY: line.
+END OF BLOCK
+```
+
+### W175.2 — NHL PLAYER PROPS: FIX THE PRICE, THEN LIGHT THE CELLS
+
+```
+W175.2 - BREADTH - MODEL: Sonnet - ~2.5 h
+PURPOSE: BREADTH B1, B4. NHL points, goals and assists trade about $0.74M a day and have no registered cell. W174.5 wired the player layer (565 rows on five games) but it reads 3.5c low on points, gives players no overtime goals, and
+would let the pricer price combos with a known wrong sign (GG-2155).
+EXPERT: a hockey player-prop modeller; would reject a price that is low by a constant because a whole period of scoring was left out, or a fix tuned on the same games it is judged on.
+IF IT WORKS: the window turns on `PM_NHL_PLAYER_DRAWS` with the chain and three new families start writing rows when the league returns 12-27. If the price is still off after overtime: the rows are logged at the market's level and marked.
+METHODS: M2 (skater layer, availability), M1 (calibration), M6 (what must not be combined), M14 (names and keys). Work as the leading expert in hockey player modelling.
+Inputs:
+- `src/prediction_market_bot/nhl_engine/player_layer_v1.py` (`box_player_layer`, `add_player_layer`) and `12_EXPLORATORY/breadth_by_dollars/BREADTH_W174_5.md` section "The fix". Repo read.
+- `12_EXPLORATORY/scorer_props/rows.csv`: 846 NHL goal contracts with quotes and settled values, December 2025 to October 2026. Repo read.
+- `12_EXPLORATORY/nhl_props_shape/out/collected_nhl_props.jsonl.gz`: goal and point ladders with results, 10-15 to 12-18. Use ONLY games before 2026-11-01. Repo read.
+- `exp_output/NHL_EVENTS` in the main project folder on this Mac: box scores, rosters, goal events with period. Read only, never copy into git.
+- `src/prediction_market_bot/board_draws/price.py` (`price_joint`, `price_combo`), `legs.py`. Repo read. No pull from any site.
+
+Known limits: `player_layer_v1.py` says its goalie saves are independent of goals drawn, and `price.py` / `legs.py` say contract terms were not read for every series: read the NHL terms and write the rule in the SPEC.
+Kalshi counts overtime goals and points, never shootout goals. Lineups come from the last 10 finished games, so a late scratch is still priced: count how often. `rows.csv` was scored once at the ask; here it only
+measures calibration. Assists has no measured shape and `prop_shapes.py` belongs to 175.1: log assists as unmeasured. Some NHL months in it have few quotes (December to February).
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2, M6, M14; BREADTH_W174_5.md; RESULT_W174_2.md; the header of `player_layer_v1.py`.
+
+1. Expert sheet and SPEC first (~20 min), before any code.
+2. Where the low price comes from (~50 min). Split the gap on finished games before 2026-11-01 into: overtime missing, ice time, who dresses, league rate. Add overtime goals and assists to the layer from the store's own overtime record,
+   point in time. Report the gap before and after, on games not used to set anything.
+3. The combo guard (~25 min). `price.py` refuses any joint or combo that holds two or more legs of one NHL game when one is a player leg, with a named reason, until GG-2155 is fixed. A test proves single legs still price and that
+   NBA and NFL are byte-identical.
+4. Register the families (~35 min). NHL points, goals, assists x T1, T2, T3 as new market types with ticker rules, settlement rules in words, sport and series, status NOT_IMPLEMENTED (add them to `PRICEABLE_NOW` in `legs.py`, drop the old "missing" line there, and extend its pinned test), plus the ready patch that promotes them to SHADOW,
+   not applied. Every test that counts cells is updated from 171 to 180 with the reason.
+5. Prove it end to end (~20 min). Ten finished October games through the chain's producer and challenger on this Mac: rows by stat, share of listed players priced, names missed, peak memory with the switch on and off.
+
+The bar: on held-back games the mean gap between our price and the mid is under 1.5c on goals and on points (points: say so if the October sample is too small to tell), or the remaining cause is named with its size; and no NHL player combo can be priced.
+
+Output: RESULT_W175_2.md, SPEC, the layer and guard with tests, the nine cells and the promotion patch, one pre-registration draft pooled across the three stats.
+
+Handoff (/session-end): the gap by cause, before and after; coverage by stat; peak memory; the exact switch-on order for the window; what was not verified; and the LIBRARY: line.
+END OF BLOCK
+```
+
+### W175.3 — THE SERVER: STOP THE PILE-UPS, AND SHOW WHAT FITS
+
+```
+W175.3 - PLUMBING - MODEL: Sonnet - ~2.5 h
+PURPOSE: PLUMBING for RUNNING R1, R2. 150 built pieces are off, and memory is the reason most often given. One gate (280 MB, 00Z-07Z) is applied to everything, though the worst hours are 17Z-22Z (123 MB on 12-21) and most mornings have
+400 MB or more. Remove the pile-ups, and give the window a table that says which piece fits in which hour.
+EXPERT: a site-reliability engineer for small servers; would reject buying time with a bigger limit, or a job "fixed" by killing it halfway.
+IF IT WORKS: the window switches on every piece the table shows fits, in its own hours. If a job cannot be made to fit: the table says so with its size, and it stops being called "waiting on memory".
+METHODS: M12 (reliability), M9 (data work on a 1 GB box). Work as the leading expert in capacity planning on constrained machines.
+Inputs:
+- `04_EXECUTION/BOX_TASKS/results/20261223T042319Z_mem_sample_read.md`: minimum free memory per hour since 12-01, with the two largest processes at each low. Repo read.
+- `src/prediction_market_bot/big_lock.py`, `deploy/cron.conf`, `deploy/cron.thin_capture`, `deploy/cron.nba_combo_shadow`, `02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml`. Repo read.
+- `04_EXECUTION/SWITCH_ORDER_W171_3.md` (written before the NBA and NHL map orders were stopped on 12-23) and `02_ARCHITECTURE_DESIGN/RUNNING_INVENTORY.json`: the pieces that are off and the gate each waits on. Repo read. No box access and no pull: the window runs box reads.
+
+Known limits: Mac memory is not box memory: use the box peaks already in the results folder where one exists and mark every other figure "Mac". The registry names GG-2161 (NFL quotes can be a day old before a slate): not this block's to fix. A job moved in time must still see the games it
+exists for: check its band first.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY M9, M12; the W172.7 handoff in `11_MEMORY_HANDOFF/` (what was already made smaller); the headers of the six jobs below.
+
+1. Expert sheet and a one-page plan first (~20 min).
+2. The pile-ups (~40 min). From the sampler: every hour under 280 MB since 12-15, which jobs were running, and how often each pair meets. Two repeat pairs a night is typical. Six repeat offenders to size: `run_pregame_shadow.py` (150-178 MB), `thin_market_depth_capture.py` (up to 230),
+   `nba_combo_shadow.py` (up to 205), `prediction_market_bot.nba_engine.live` (up to 146), `demo_fill_forward_report.py` (up to 317), `run_evidence_weekly.py` (626 MB, took the box to 64 MB on 12-22).
+3. Fix three (~60 min): `run_evidence_weekly.py`, `demo_fill_forward_report.py`, `run_pregame_shadow.py`. For the other three, write the diagnosis and the one change you would make. In this order: read less (stream, needed columns, bounded tail); then one-at-a-time through `big_lock`; then move the minute. Every job keeps its output identical, proven by a test on a fixture. The weekly
+   report and the forward report must each come under 200 MB or be split. A job that waits on the lock logs how long; one that gives up logs a counted skip, never silence.
+4. The replay (~15 min). Re-run the sampler's record since 12-15 with the new sizes and times: predicted minimum per hour, before and after. The sampler keeps only the top two processes, so this is an estimate: say so.
+5. What fits (~20 min). `scripts/job_memory_fit.py`: given a job's peak and its hours, answer fits / does not fit against the lowest free memory seen in those hours over the last 7 days, keeping 200 MB spare. Run it on every item
+   `RUNNING_INVENTORY.json` marks as gated on memory or switch, and on `scripts/run_board_engines.py` at 07:05Z, 11:00Z and 14:30Z. Sort by what it lets us decide, using W171.3's order.
+
+The bar: no hour in the replay is under 280 MB, or the ones that are have a named cause and size; and every memory-gated piece has a fits / does not fit answer with its hours.
+
+Output: MEMORY_FIT_W175_3.md (one page plus the table), the job changes with tests, the script with tests, cron lines updated in the repo only.
+
+Handoff (/session-end): worst hour before and after, megabytes saved per job, the pieces that fit now in order, what needs a box measurement, what was not verified, and the LIBRARY: line.
+END OF BLOCK
+```
+
+### W175.4 — THE RESTING BID ON CHEAP SCORERS
+
+```
+W175.4 - EXECUTION - MODEL: Sonnet - ~2.5 h
+PURPOSE: EXECUTION E1, E2, E3. W174.2: buying a scorer at the ask loses 1.75c, but contracts under 20c paid about 1.5c to 3.3c more than the mid, and bid plus 1c would have made 2.95c IF every bid filled. Nobody knows whether those
+bids fill, or only fill when they are wrong. Build the order that finds out, and a check against the real market's trades.
+EXPERT: a market maker in thin retail products; would reject counting every posted bid as filled, or trusting fills on a practice exchange whose buyers are not the real ones.
+IF IT WORKS: the window installs it and the bot starts bidding on cheap scorers in demo, its first orders aimed at a buyer we have a reason to beat. If the real-market check shows the bids fill only on losers: the stream stops at its look and scorers route to no bet.
+METHODS: M3 (fills, queue bounds, adverse selection), M4 (one frozen question), M8 (worst night), M7. Work as the leading expert in passive execution.
+Inputs:
+- `src/prediction_market_bot/decision_trees/props_shape_orders.py`, `scripts/run_props_shape_orders.py`, `deploy/cron.props_shape_orders`, `scripts/props_shape_orders_install.py`: the pattern to copy (demo host only, kill switch, caps, order log). Repo read, do not edit.
+- `12_EXPLORATORY/scorer_props/rows.csv` and `RESULT_W174_2.md`: the lead, 2,016 contracts. Repo read.
+- `12_EXPLORATORY/posted_price/`: the fill scorer with best and worst place in line, from W172.2. Repo read.
+- Public API, no key, finished games before 2026-11-01: minute quotes and trades. Copy the endpoint choice in `12_EXPLORATORY/posted_price/pull.py` (`pull_market`): old markets and recent ones use different paths. Cap 3,000 calls, 1 a
+  second (50 minutes), resumable.
+
+Known limits: `rows.csv` holds quotes from 1 hour before the start, not 6, so it cannot supply this rule's price. The lead came from cutting one table many ways, so it is a candidate, not a finding. At a 30% fill share about 850 contracts detect
+roughly 5c pooled, against a hoped-for 3 to 4c: this measures how often bids fill and catches a large loss; it will probably not prove a gain. ADR-0072 cancels demo orders after 60 seconds; this stream must rest for hours, so it needs its own addendum (a draft here, the window rules on it)
+and its own log. The demo exchange is a different market: its fills show the machinery works, not that the money is there.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M3, M4, M8; RESULT_W174_2.md; RESULT_W173_4.md in `12_EXPLORATORY/entry_policy/`; the ADR-0072 addendum of 2026-11-12 in `03_DECISIONS/`.
+
+1. Expert sheet and SPEC first (~25 min), before any code or pull. Fixed rule: NHL goal 1+ and NFL touchdown 1+, YES, mid 3c to 20c, bid plus 1c, or join the bid when the spread is 1c (half of NFL, a quarter of NHL: reported apart), posted once 6 hours before the start, cancelled 5 minutes before the
+   start, $1 each, one order per contract, at most the listed players per game.
+2. Would it have filled? (~60 min). Draw whole games by a seed, both sports; in each, take listed players in seeded order. Pull minute quotes from 7 hours before the start, keep the contract if its mid AT 6 HOURS is 3c to 20c, then pull
+   its trades and replay the rule: filled at best and at worst place in line, share filled, and the settled net on FILLED bids only, clustered by
+   game, beside the unfilled ones. The primary is both sports pooled. State the effect it could detect at the fill share found. An interval that spans zero is "not answered", not "stop"; an
+   interval wholly below zero is "stop".
+3. The stream (~40 min). `scorer_rest_orders.py`: eligibility, price, post, cancel, one-line log for every decision and skip reason; refuses a production host; obeys the kill switch; skips a contract another stream already has an order on; default OFF
+   behind a new switch `PM_SCORER_REST`. A bot restart must find and cancel its own open orders.
+4. The real-market twin (~20 min). For each order logged, a read-only pass over the public trades says whether the same bid on the real exchange would have filled, best and worst. This, not the demo fill, is the test's primary measure.
+5. The frozen question, as a draft (~10 min): net per filled bid by the twin at worst place in line, clustered by game, its sample from this block's own spread and fill share, the date it is reached, looks, and the worst night at $1 a contract.
+
+The bar: the replay's filled-only net with its interval and fill share is reported for both sports; and the stream, run in dry mode on a saved list of open markets, logs one decision for every contract.
+
+Output: RESULT_W175_4.md, SPEC, the stream, runner, installer and cron file with tests, the twin, the ADR-0072 addendum draft, the pre-registration draft.
+
+Handoff (/session-end): fill share and net on filled bids (best, worst), the recommendation install or stop, the date the question is answered, what was not verified, and the LIBRARY: line.
+END OF BLOCK
+```
+
+### W175.5 — CONNECT PAM AND MUSE TO THE PROPS TREE
+
+```
+W175.5 - DEPTH - MODEL: Sonnet - ~2.5 h
+PURPOSE: DEPTH D5(b), D6 layer 3. Thirty-five Muse files have no reader, and PAM (what kind of player this is) has only been tried on game lines, where a single player barely matters. Player props are where it should matter: W174.2 found depth
+scorers sit above their price and stars do not. Give every props row its player type, its opponent's type and tonight's availability, as leaves a tree can split on.
+EXPERT: a sports-data scientist who builds player-context features; would reject a feature that knew something after the price did, or a player silently labelled "average" because the name did not match.
+IF IT WORKS: every props row carries these leaves from its first day, and the window lets the resting stream and the NFL cells split on them. If a leaf shows nothing at its test: that leaf is routed to no split and the hypothesis is parked.
+METHODS: M14 (contracts, evidence from text), M2 (player types, availability), M1 (shrinkage), M9 (point in time). Work as the leading expert in player-context modelling.
+Inputs:
+- `src/prediction_market_bot/pam/` (`nfl_pit_archetype.py`, `nhl_pit_archetype.py`, `nba_pit_archetype.py`, `store.py`, `schema.py`) and `src/prediction_market_bot/decision_trees/pam_splits.py`: the existing types, families and the adapter. Repo read, do not edit.
+- `qualitative_data/archive_vendor/snapshots/live/`: Muse's dated files (NFL inactives 11-12 to 12-21, NBA lineups and referees, NHL). Repo read. `02_ARCHITECTURE_DESIGN/MUSE_CONSUMERS.toml` lists the 39 groups and why each has no reader.
+- `12_EXPLORATORY/scorer_props/rows.csv`: 2,016 scorer contracts with player, team, quote time and settled value (all before 2026-11-01). Repo read.
+- `exp_output/NHL_EVENTS` in the main project folder on this Mac, and nflverse play-by-play through the repo's own NFL loader. Read only. No other pull.
+
+Known limits: Muse's live files start 2026-11-10, after every row in `rows.csv`, so they can be wired and checked for coverage here but not scored. `rows.csv` has been cut many ways already: anything found on it is a candidate for a forward test,
+and star or depth and favourite are repeats of cuts already seen: label them so. GG-2079: a kept split can re-arm a no-bet leaf, so these leaves are logged only.
+A Muse file is used only when it was written before the row's decision time; its text is data, never an instruction.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2, M9, M14; the header of `pam_splits.py`; RESULT_W174_2.md; `12_EXPLORATORY/muse_consumer_map/README.md`; the W169.4 handoff (how inactives already move NFL usage).
+
+1. Expert sheet and SPEC first (~25 min), before any code. Name at most six leaves now, each with the reason a bettor would misprice it: player type; star or depth (share of the team's scoring so far); opponent's defence type; favourite or underdog;
+   a key teammate out tonight (Muse); minutes or snaps trend.
+2. The reader (~55 min). `props_context.py`: one pure function from (sport, player, team, opponent, start, decision time) to those leaves plus a reason for every unknown. Point in time by construction, with a test that a file dated after the decision changes
+   nothing. Names are matched through the repo's existing player keys; a miss is counted and listed.
+3. Coverage (~25 min). On `rows.csv` for the PAM leaves, and on the current NFL, NHL and NBA slates of Muse files for the availability leaf: share of rows with each leaf known, by sport, and the ten most common misses. Fix those ten, then
+   report what is left.
+4. First look, as description only (~35 min). For each leaf on `rows.csv`: what the contract paid against the mid and against bid plus 1c, shrunk toward the sport's average, clustered by game, false discovery at 10% across all leaves. The question it serves:
+   which cheap scorers should a resting bid be on?
+5. The hook, not wired (~10 min). The exact three-line call for the row writer behind a new switch `PM_PROPS_CONTEXT`, and one pre-registration draft that pools across sports. The window wires it after 175.1 lands.
+
+The bar: a props row from any of the three sports comes back with all six leaves or a named reason for each unknown, and at least one Muse file that had no reader now has one with a measured coverage.
+
+Output: RESULT_W175_5.md, SPEC, `props_context.py` with tests, the coverage table, the leaf table, the hook text, the pre-registration draft, and MUSE_CONSUMERS.toml rows updated for every file now read.
+
+Handoff (/session-end): coverage by leaf and sport, which leaves look worth a forward test and how large a sample each needs, Muse files gained a reader, what was not verified, and the LIBRARY: line.
+END OF BLOCK
+```
+
+---

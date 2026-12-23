@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 174.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 175.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -85,6 +85,8 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - **redistribution** to teammates in equal shares instead of measured shares.
 - **Learned here:** use only games that started 4 hours or more before the quote, or last night's unfinished game leaks in (W171.5).
   NBA line moves are mostly over by 6 h before tip (W170.3).
+- **Learned here:** with one rung per player, tilting to the contract's own mid only hands the market's price back: score against the mid unanchored (W175.1). "Dressed in
+  the team's latest game" lists who plays far better than "3 of the last 10"; a stale list dilutes every player's price (W175.2).
 
 ## M3 Market microstructure and execution
 - **Discipline:** market microstructure. **Evidence standard:** net per filled contract after fee and spread, plus markouts.
@@ -105,6 +107,8 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   A series missing from the fee table is counted, never charged zero (W172.6). Any post-then-take result needs a plain "wait and take" control:
   in W173.4 waiting alone saved 0.21c and posting added 0.28c on top (worst queue place). Re-run the route before the late take: by the last
   minute only 30 to 43% of 6 h picks are still the same bet.
+- **Learned here:** score a resting bid on filled and unfilled rows side by side: in W175.4 the whole all-bids gain sat in the unfilled ones. A later mid is a sharper judge
+  than settlement, but it deletes any gap between the mid and the truth: report both parts (Wave 176 audit). Take the gap and the move from different quotes.
 
 ## M4 Multiple testing and sequential evidence
 - **Discipline:** statistical inference. **Evidence standard:** error control stated before the data.
@@ -248,6 +252,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - staged rollout with a named rollback; capacity planned from measured peaks.
 - **Reference class:** one 1 GB server with no on-call person: simple beats clever.
 - **Failure modes:** a runbook never executed; an alarm nobody reads; a fix that lives only on the box.
+- **Learned here:** a `big_lock` waiter that times out runs anyway, so a shared lock alone does not keep two big jobs apart: count BIG_LOCK_TIMEOUT first (W175.3).
 
 ## M13 Security, privacy and compliance (folder 09 security)
 - **Discipline:** application and supply-chain security. **Evidence standard:** the control was tested, not only documented.

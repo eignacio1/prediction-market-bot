@@ -25,3 +25,11 @@ AFTER EACH JOB, reply in this chat with exactly this, then wait for "next":
 - Rows written, rows with a null
 - The part you are least sure about
 - Commit link
+
+## What was actually sent and what it cost (12-23)
+- Usage: 3% before; 5% after Jobs 1 and 2 (about 1% a job).
+- **Job 1** goalie finals, 50 dates: 113 games, 226 goalies; two pages checked against the source, clean. **Job 2** NBA lineup file rebuild: 449 rows, contract clean.
+- **Job 3** (rewritten before sending: six fixed layers, no interpretation, `diagnostics/nfl/week-2026-12-17/`): six layers in about 4 minutes, 0 failed pages, 16 games, 63 players labelled once, no duplicates. Box-score numbers NOT checked against the source. At least part of the injury list came from a third-party site.
+- **Jobs 4-6 (one paste, back to back):** 4 = all goalie history, about 250 dates, `backfill/nhl/goalies/`; 5 = NFL injury and inactive history before 12-17, `backfill/nfl/availability/`; 6 = NBA injury history to 12-22, `backfill/nba/injuries/`. Estimated 35-45%. Job 4 running: eight batches committed by 22:04Z.
+- **Next:** the usage reading after 4-6 sets the autos (`MUSE_PLAN.json`), at about 80% a week.
+
