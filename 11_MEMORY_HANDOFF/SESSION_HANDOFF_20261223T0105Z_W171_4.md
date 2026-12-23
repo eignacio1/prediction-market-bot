@@ -36,7 +36,7 @@ None.
 
 ## OPEN FOR THE WINDOW
 - Possible reopen: count-shaped ladder fit, new SPEC, games after 12-22.
-- Session scan shows doctrine freshness RED and an old Right-now block in the stale checkout this session started from; re-check on main.
+- Doctrine freshness is RED on main (10 files, scripts/doctrine_freshness.py); outside this block.
 
 ## NOT VERIFIED
 Queue position, fill, depth; player status; count-shaped fit. NFL spread judge games stop 12-13 (sealed rows).
