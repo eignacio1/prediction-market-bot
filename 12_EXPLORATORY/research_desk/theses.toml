@@ -293,3 +293,17 @@ measure = "net per YES contract at the ask after the taker fee, held to settleme
 consequence = "explored 12-23 (W174.2): -1.75c at the ask (-3.13 to -0.37) on 2,016 contracts / 677 games, +1.48c at the mid; buying at the touch hypothesis closed, parked for R&D; mid gap is a resting-order lead with no fill evidence"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-EXCL-BOARDS"
+source = "market structure"
+axis = "With what"
+locus = "NFL first-touchdown and NHL first-goal boards, pre-game"
+mechanism = "The asks on a one-winner board add to more than one dollar, so a seller of every line may collect the surplus."
+arm = "FADE (sell the board)"
+baseline = "the price paid: no forecast"
+candidates = ["rest_at_ask_2h", "hit_every_bid"]
+measure = "net per dollar sold on judge boards after fees, worst place in line, clustered by board"
+consequence = "explored 12-23 (W174.3): payout can exceed one dollar; seller at the ask +10.5c [-35, +52] on 36 boards, hitting bids -35c; not shown at this sample, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"
