@@ -2,7 +2,7 @@
 
 **Purpose:** Define how Jupyter notebooks (or equivalent) may be used in this project. Notebooks are a common source of reproducibility failure and must be governed explicitly.  
 **Owner (role):** Research Lead (RL)  
-**Last reviewed:** 2026-05-22  
+**Last reviewed:** 2026-12-23 (W174.6: read; the policy holds, its pipeline ids and gate dates are from May). Earlier:  2026-05-22  
 **Next review:** G2 Architecture Gate  
 **Staleness triggers:** Notebook framework decision; any notebook committed to version control  
 **Decision references:** ADR-0001, NFR-01  

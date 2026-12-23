@@ -1,8 +1,10 @@
 # Runbook: Data Contamination / Look-Ahead Bias (FM-02, C1/C2) — CRITICAL
 
+> **MLB ONLY (MLB idle until 2027). There is no NFL, NBA or NHL version.** (W174.6, 2026-12-23)
+
 **Purpose:** Diagnose and respond to look-ahead bias / training-data contamination — future data leaking into features used to train or validate the model. Rated CRITICAL in `RESILIENCE_FAILURE_MODES.md`: "silently destroys validity of all downstream validation."
 **Owner (role):** Model Owner (MO)
-**Last reviewed:** 2026-07-12
+**Last reviewed:** 2026-12-23 (W174.6: source paths exist; box logs not read). Earlier:  2026-07-12
 **Next review:** Before any C3 model retrain; before any new feature is added to `c2_feature_store/mlb_features.py`
 **Staleness triggers:** New feature added to the feature store; rolling-window computation changed; any backtesting framework change
 **Upstream links:** `02_ARCHITECTURE_DESIGN/RESILIENCE_FAILURE_MODES.md` (FM-02), `03_DECISIONS/GOVERNANCE_GAP_LOG.md` (GG-092)

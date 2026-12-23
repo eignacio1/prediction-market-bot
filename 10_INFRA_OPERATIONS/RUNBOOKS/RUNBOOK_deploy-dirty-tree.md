@@ -2,7 +2,7 @@
 
 **Purpose:** Diagnose and resolve `.github/workflows/deploy.yml` "deploy" job failures caused by the pre-pull dirty-tree guard, and explain the GG-130 (2026-07-22) structural fix that should make this failure class rare going forward.
 **Owner (role):** Infrastructure Operator (IO)
-**Last reviewed:** 2026-07-22
+**Last reviewed:** 2026-12-23 (W174.6: deploy.yml confirmed manual-only). Earlier:  2026-07-22
 **Next review:** If the `deploy` job fails again for a reason not covered here, or if `deploy/cron.conf` adds a scheduled job that writes into a tracked path outside `exp_output/`, `data/`, `logs/`, `models/`
 **Staleness triggers:** `deploy.yml`'s Deploy step changes; a new cron job is added that writes to a git-tracked path; `REGEN_ROOTS` in the guard needs to grow
 **Upstream links:** `.github/workflows/deploy.yml`, `deploy/cron.conf`, `03_DECISIONS/GOVERNANCE_GAP_LOG.md` (GG-073, GG-102, GG-104, GG-117, GG-130)

@@ -1,8 +1,10 @@
 # Runbook: Model Drift Response — Prediction Market Trading Bot
 
+> **DO NOT FOLLOW: `python -m bot.status` and `bot.execution` do not exist. To stop trading use `RUNBOOK_kill-switch.md`. No current drift runbook.** (W174.6, 2026-12-23)
+
 **Purpose:** Step-by-step procedure for responding to detected model drift. Covers each level of the drift response ladder from L1 Watch through L4 Kill.  
 **Owner (role):** Model Owner (MO) + Risk and Compliance Owner (RCO)  
-**Last reviewed:** 2026-05-22  
+**Last reviewed:** 2026-12-23 (W174.6: checked, commands missing). Earlier:  2026-05-22  
 **Next review:** After first live drift event; after G5 (monitoring wired in); update if thresholds revised  
 **Staleness triggers:** Drift thresholds revised at G4; drift event reveals procedure gap; new drift metric added  
 **Upstream links:** MONITORING_DRIFT_PLAN.md, MODEL_CARD.md, RUNBOOK_kill-switch.md  
