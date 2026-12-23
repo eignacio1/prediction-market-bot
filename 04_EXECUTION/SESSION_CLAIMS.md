@@ -1907,3 +1907,5 @@
 | 2026-12-23T06:33:56Z | W173.4 | CLOSED — W173.4 entry schedule: post-then-take beats take-at-6h in 5 of 8 cells, pooled +0.50c worst bound (exploratory) (commit `5feee33`) |
 | 2026-12-23T15:12:50Z | W173.6 | STANDARD: W173.6 NFL serving map tested on 2025 held-out season, then refit — one deliverable: RESULT_W173_6.md. PURPOSE: PROOF (SW-12 goal 1) |
 | 2026-12-23T15:13:00Z | W173.7 | W173.7 luck test: false-arm rate of leaf_map route, evidence bar + bets-per-game limit. PURPOSE: PROOF (SW-12 goal 1) |
+| 2026-12-23T15:31:36Z | W173.5 | MERGED: NO — PR #880, branch `session/20261223T052252Z-w173-5-tail-risk` (HEAD 5974205) awaiting merge — slate risk: 1-in-100 night 1.68x the independent assumption; switch PM_SAME_GAME_DRAWS built, default OFF |
+| 2026-12-23T15:35:37Z | W173.1 | MERGED: NO — PR #881, branch `session/20261223T052240Z-w173-1-nba-state-tree` — NBA tree refit on 2025-26 arms no leaf; 0 bets on 421 held-out games; no factor split cleared |
