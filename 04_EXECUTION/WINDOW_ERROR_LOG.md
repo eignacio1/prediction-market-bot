@@ -739,3 +739,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** "start = expected expiration minus 3 hours" was checked on one NHL game. W172.4 found it an hour or more off on 99 of 465 NBA games. 172.1 and 172.2 used it to split pre-game from in-game; their headline answers (one pool, undecided) do not rest on it, but some of their autumn NBA rows are misfiled.
 - **Fixed:** Wave 173 names the official store per sport and drops a game with no start. API facts in a header are now tested on the oldest and newest games of each sport before sending.
 - **Rule:** none new (WINDOW_RULES 4). One example is not a check.
+
+## W132 - 2026-12-23 05:23Z (SW-12) - Wave 173 took an hour to set up
+- **What:** asked 20:22 PT, blocks on main 21:13 PT. The material was already in Wave 172's results. Nothing was drafted until he asked, and eight finished PRs were held for one combined landing. Operator 21:23 PT: "Is that acceptable from you?" No.
+- **Fixed:** (1) land each PR on its own as soon as it is green, not as one batch at the end; a combined landing only when PRs conflict. (2) While a wave runs, keep the next wave's facts current (results, inputs, known limits, API checks), so his ask starts the writing, not the research. (3) Target 15 minutes from ask to blocks; if it will miss, say so in the first reply, not when he asks.
