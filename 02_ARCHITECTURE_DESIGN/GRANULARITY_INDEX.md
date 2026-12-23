@@ -2,7 +2,7 @@
 
 > **DOCTRINE NOTICE (2026-11-11, SW-9):** the binding strategy is `02_ARCHITECTURE_DESIGN/DOCTRINE.md`; where this file disagrees with it, DOCTRINE.md wins. In particular: the bot is layered multi-arm trees (ride / fade / momentum / pot of gold / no bet, ADR-0077); "does the model beat the market" is never the verdict - a factor is applied when it is a tested split in the tree, scored per leaf on net after costs per arm. State lives in the RUNNING SITREP (`04_EXECUTION/ACTIVE_QUEUE.md`), not here.
 
-**Last reviewed:** 2026-12-04 (SW-10 doctrine review: the worked example now ends in the tree's arm choice, not a model-vs-market threshold; the pot of gold is one of the arms, DOCTRINE §1, §6). Previously 2026-11-24 (SW-9 spot-check)
+**Last reviewed:** 2026-12-22 (W172.8 hygiene: dead cross-references corrected). Previously 2026-12-04 (SW-10 doctrine review: the worked example now ends in the tree's arm choice, not a model-vs-market threshold; the pot of gold is one of the arms, DOCTRINE §1, §6). Previously 2026-11-24 (SW-9 spot-check)
 
 
 **Origin — PAM (operator, 2026-11-24 23:00 PT, verbatim):** "what'd I say about the PAM and the use case for it ...... it's so valuable like
@@ -14,8 +14,8 @@ a price that ignores that is the gap. H-DEPTH-PAM-3 (stat shrinkage) is one smal
 **Status:** standing doctrine, recorded by the strategic window 2026-10-16 at the operator's request ("please log in the project
 accordingly so the granularity index that we're gonna continue to arm our decision trees + filtering mechs + betting architecture
 are being built with the right intent"). It implements ADR-0075 (accepted 2026-10-14) at the level of a single fact; it does not
-amend it. Cross-referenced from CLAUDE.md § "What winning looks like" → "How this binds work" (edge bullet) and from the project doc
-`claude/NORTH_STAR_AND_DISTANCE_TO_OPTIMUM.md`.
+amend it. Read with CLAUDE.md § "The scale and what edge means". (An older project doc,
+`claude/NORTH_STAR_AND_DISTANCE_TO_OPTIMUM.md`, is not in this repository.)
 
 ## In the operator's words (2026-10-16, verbatim)
 

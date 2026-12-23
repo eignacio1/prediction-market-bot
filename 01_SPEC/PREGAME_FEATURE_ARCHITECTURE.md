@@ -2,7 +2,7 @@
 
 > **DOCTRINE NOTICE (2026-11-11, SW-9):** the binding strategy is `02_ARCHITECTURE_DESIGN/DOCTRINE.md`; where this file disagrees with it, DOCTRINE.md wins. In particular: the bot is layered multi-arm trees (ride / fade / momentum / pot of gold / no bet, ADR-0077); "does the model beat the market" is never the verdict - a factor is applied when it is a tested split in the tree, scored per leaf on net after costs per arm. State lives in the RUNNING SITREP (`04_EXECUTION/ACTIVE_QUEUE.md`), not here.
 
-**Last reviewed:** 2026-12-04 (SW-10 doctrine review: §1 marked a dated 2026-09-30 snapshot; its present-tense lines are history). Previously 2026-11-24 (SW-9 spot-check)
+**Last reviewed:** 2026-12-22 (W172.8 hygiene: entry rule corrected; §3 marked as history). Previously 2026-12-04 (SW-10 doctrine review: §1 marked a dated 2026-09-30 snapshot; its present-tense lines are history). Previously 2026-11-24 (SW-9 spot-check)
 
 
 **Status:** SPEC — PROPOSES, does not authorize. Nothing here builds, trains, wires, schedules or sizes anything.
@@ -70,7 +70,7 @@ Real pre-game consumption today: **NFL moneyline 6 features (not on cron); MLB h
 
 ## 2. Target architecture by factor class
 
-Common entry rule for all classes (keeps the existing math; no parallel scheme; since 2026-11-11 every class ALSO enters the multi-arm tree as a tested split, scored per leaf on net after costs per arm - ADR-0077 - and that, not the LR column's Brier, is its verdict): a class contributes either (a) additional columns in the LR design matrix for the family it targets, each entered as **home-minus-away difference** (moneyline/spread) or **sum** (totals) to control feature count, then Platt-recalibrated exactly as ADR-0004; or (b) a pre-model adjustment to an expected-margin/expected-total that feeds a distributional probability. The edge test is unchanged: `model_p > market_implied_probability + vig`. **Market-derived fields (spread_line, total_line, moneyline odds) are never features** (circular; T-586 exclusion). A line may be used only as the *threshold* when converting a predicted margin/total to P(cover)/P(over). Sizing is outside this spec (ADR-0048 zeroed `kelly_fraction`; untouched).
+Common entry rule for all classes (keeps the existing math; no parallel scheme; since 2026-11-11 every class ALSO enters the multi-arm tree as a tested split, scored per leaf on net after costs per arm - ADR-0077 - and that, not the LR column's Brier, is its verdict): a class contributes either (a) additional columns in the LR design matrix for the family it targets, each entered as **home-minus-away difference** (moneyline/spread) or **sum** (totals) to control feature count, then Platt-recalibrated exactly as ADR-0004; or (b) a pre-model adjustment to an expected-margin/expected-total that feeds a distributional probability. `model_p > market_implied_probability + vig` is only the fade arm's entry rule (DOCTRINE §1), not the test of a factor. **Market-derived fields (spread_line, total_line, moneyline odds) are never features** (circular; T-586 exclusion). A line may be used only as the *threshold* when converting a predicted margin/total to P(cover)/P(over). Sizing is outside this spec (ADR-0048 zeroed `kelly_fraction`; untouched).
 
 Point-in-time rule (all classes): a feature may enter only if its value was publicly available before the decision time for that row (T1 = 12–48h pre-start); backfills must be built from as-of data, not final data. Injuries and inactive lists are the highest leakage risk.
 
@@ -113,6 +113,8 @@ Costs use T-586's tiers verbatim: *Payload field* < *Accessor on existing store*
 ---
 
 ## 3. Build order
+
+> **2026-12-22 (W172.8):** this order was set on 2026-09-30 and is history; the live order is the queue and backlog.
 
 ### 3.1 Ranking method (stated before applying)
 `score = information-gain rating / integration-cost points`.

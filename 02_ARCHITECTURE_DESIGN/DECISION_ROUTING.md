@@ -1,10 +1,10 @@
 # Decision Routing — how the router picks the arm for each leaf
 
 > **Binding text: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.** Where this file disagrees with it, DOCTRINE.md wins. This file describes the
-> router as built; it does not restate the doctrine. State (counts, what is running) lives in the RUNNING SITREP at the top of
+> router as built; it does not restate the doctrine. State (counts, what is running) lives in the RUNNING SITREP in
 > `04_EXECUTION/ACTIVE_QUEUE.md` and the CLAUDE.md Right-now block, never here.
 
-**Last reviewed:** 2026-12-04 (SW-10 doctrine review: body rewritten to the router as built — leaf map, router v2, pot of gold arm, arm orders)
+**Last reviewed:** 2026-12-22 (W172.8 hygiene: POT_OF_GOLD reader and NFL withholding rows corrected to the code). Previously 2026-12-04 (SW-10 doctrine review: body rewritten to the router as built — leaf map, router v2, pot of gold arm, arm orders)
 **Owner:** the strategic window · **Pillar:** DEPTH — D5(a) `decision_trees` and `filtering_mechanisms`; D6 layers 2–5 and 7
 **Code:** `src/prediction_market_bot/decision_trees/` · **Doctrine:** DOCTRINE.md §1, §1b, §7; ADR-0077
 **Operator, 2026-10-26 22:08 PT:** "that's the meaning of having filtering mechs appropriately identifying the correct decision trees and
@@ -47,7 +47,7 @@ change an arm**. A split marked `kept: true` (not thin, arm not NO_BET, >= 10 he
 |---|---|---|---|
 | **Leaf map v1** (`leaf_map.json`, `leaf_map.py`) | One arm per leaf, fixed on the fit window only (earliest 70% of games). Thin leaves (fit rows < 60 or fit games < 20) and unseen leaves are NO_BET, with the reason. | The frozen forward test (LEAF-MAP-FWD). Its arm sides the demo arm orders. Not replaced before its judged n (SW-10 D2). | W110.5, W111.3 |
 | **Router v2** (`evidence/`) | Weekly looks → a pooled posterior plus an always-valid e-process per node per arm. A leaf takes arm *a* only when P(net of *a* > 0) ≥ 0.90 **and** the e-processes on the leaf's path, averaged, reach 1/alpha (Ville: P(ever reached \| net ≤ 0) ≤ alpha, at any number of looks). | The arm logged beside v1 on pregame shadow rows comes from the committed `leaf_maps/leaf_map_v2.json` (W115.1, rows through 11-11; all 900 leaves NO_BET today), not from each weekly look. Orders follow v1 (operator approval, W120.2). | W116.1, GG-1954 |
-| **POT_OF_GOLD in router v2** (`evidence/betting.py`) | The same two keys, with a betting-martingale e-process built for a bounded, heavily skewed payoff (mostly zeros, rare large wins), where the Gaussian one is near-powerless. Routes only at a node with ≥ 30 games and ≥ 5 winners. | Behind `PM_POT_OF_GOLD_ARM`, ON in the weekly look: `evidence_weekly_install` ran 12-04 23:30Z (SW-10 D4; first run Tue 12-08 10:00Z). The leaf-map reader cannot side POT_OF_GOLD yet (`LeafMap.decide` returns NO_BET `unknown_arm:POT_OF_GOLD`; GG-2051). | W138.3, EXP-POTEVID-001 |
+| **POT_OF_GOLD in router v2** (`evidence/betting.py`) | The same two keys, with a betting-martingale e-process built for a bounded, heavily skewed payoff (mostly zeros, rare large wins), where the Gaussian one is near-powerless. Routes only at a node with ≥ 30 games and ≥ 5 winners. | Behind `PM_POT_OF_GOLD_ARM`, ON in the weekly look: `evidence_weekly_install` ran 12-04 23:30Z (SW-10 D4; first run Tue 12-08 10:00Z). The leaf-map reader sides POT_OF_GOLD since 12-22 (W169.7; GG-2051 resolved). | W138.3, EXP-POTEVID-001 |
 | **Leaf map challenger** (`leaf_challenger_w141`) | Router v2's arm on v2 leaves; a row the map did not decide is NO_BET. | Pre-registered shadow challenger to v1 (LEAF-MAP-V2-FWD). It routes only after LEAF-MAP-FWD reads out, T-E finds an earned pair, and the operator approves in DECISION_LOG (`leaf_map_v2/PREREG.md`). 724 of its 900 leaves are thin. | W141.2, SW-10 D2 |
 
 **The fallback.** `router.route()` (W90.2) still runs underneath. Where the leaf map applies, the leaf decides. Where it does not (for
@@ -66,8 +66,8 @@ FADE reaches a row only through a leaf map, chosen on net. Removing that gate fr
 only**: flat demo stake, `kelly_fraction` 0, real fills measured (operator 2026-11-11 16:51 PT, ADR-0072-ADDENDUM-W112-3). For RIDE and
 FADE the side is derived from the row and must equal the router's side, or the order is skipped and counted. NO_BET places nothing.
 Three things beyond v1 change an order's side or stop it: a kept filter split (§2), the props orders following the `nba_props`
-candidate's kept prop leaves rather than v1 (`props_arm_orders.py`), and the NFL per-leaf withholding, which forces NO_BET until H-EXEC-4
-Look 2 is read (`arm_orders.py` ~260, SW-10 D3). No real-money order exists before G6 (ADR-0076).
+candidate's kept prop leaves rather than v1 (`props_arm_orders.py`), and the NFL per-leaf withholding, which forces NO_BET by default
+(`arm_orders.py` ~220, SW-10 D3; its scope switch cannot lift it before H-EXEC-4 Look 2's NOT_BEFORE, 2026-12-08T10:00Z). No real-money order exists before G6 (ADR-0076).
 
 ## 5. How an arm earns a leaf (the verdict)
 

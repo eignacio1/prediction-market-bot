@@ -442,7 +442,7 @@ class CorrAdjustmentRecord:
 
 
 # ---------------------------------------------------------------------------
-# T4 Bayesian math helpers (all O(1) analytic — safe at ~1,000 evals/game)
+# T4 Bayesian math helpers (all O(1) analytic — safe at many evals per game)
 # ---------------------------------------------------------------------------
 
 

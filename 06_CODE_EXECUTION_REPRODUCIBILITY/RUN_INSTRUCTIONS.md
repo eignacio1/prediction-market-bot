@@ -206,7 +206,7 @@ print(f"Kill switch ID: {result.kill_switch_id}")
 - `kill_switch_triggered` + `kill_switch_drill_result` + `kill_switch_reset` entries in audit log
 - Kill switch clears after drill (system operational)
 
-After passing: record halt_time_ms and drill timestamp in `07_TEST_VALIDATION_EVIDENCE/VALIDATION_SIGNOFF.md` (TC-007 row). Get DS sign-off. This clears the G5 kill switch blocker.
+After passing: record halt_time_ms and drill timestamp in `08_MODEL_RISK_GOVERNANCE/VALIDATION_SIGNOFF.md` (TC-007 row). Get DS sign-off. This clears the G5 kill switch blocker.
 
 ---
 
