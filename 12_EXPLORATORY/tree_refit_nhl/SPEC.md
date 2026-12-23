@@ -2,6 +2,15 @@
 
 Committed before any outcome is joined to a price. PURPOSE: PROOF (SW-12 goal 1). No orders, Kelly 0, no serving file changes.
 
+## Expert sheet (committed before any outcome is read)
+1. Discipline: longshot / overs bias in low-scoring sports. Terms: touch = price a taker pays now; net = payoff minus price minus fee; game = cluster.
+2. Method: realised net per arm at the touch, clustered by game. Rejected: calibration gap at the mid (nobody can trade it).
+3. Evidence: judge-only 90% lower bound above 0, after fees. Reference class: favourite-longshot bias on Kalshi (Burgi, Deng, Whelan: cheap contracts win less than priced, takers worse) https://www.ifo.de/en/cesifo/publications/2026/working-paper/makers-and-takers-economics-kalshi-prediction-market ; NHL totals studies disagree (under bias 2010; largely efficient 2018). No better method found for this question.
+4. Failure modes here: the quoted touch may not be fillable; a few games carry the result; judge (playoffs, post-break) is a different regime from fit.
+5. Data: have hourly bid/ask, hour volume, results. Lack book depth. Proxy: a quote at most 1 h old with volume in that hour.
+6. First thing I would reject: a touch with no proof of tradability. Fix: the OVERS test is also reported on that proxy, and without its best three games. Primary unchanged.
+7. Tree: a leaf's standard error gets a floor of sqrt(mean p(1-p) / games), p = quoted mid, so an all-winners leaf cannot arm itself.
+
 ## Sample
 2025-26 NHL, regular season and playoffs, `exp_output/NHL_EVENTS/` (official `start_time_utc`; a game with no start is dropped and counted).
 Games drawn with seed 1732, round-robin across calendar months, so a stopped pull stays even by month. About 380 games (cap 3,600 calls).
