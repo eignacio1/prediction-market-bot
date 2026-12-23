@@ -125,3 +125,17 @@ measure = "held-out log-loss gain over the thin mid and net per contract at the 
 consequence = "explored 12-22 (W171.4): 0 of 17 cells pass; hypothesis closed, parked for R&D"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-BUDGET"
+source = "structure"
+axis = "When"
+locus = "NBA and MLB team totals, two rungs near 50c"
+mechanism = "Entry cost before the game falls mainly because the book tightens, not because the price drifts."
+arm = "any"
+baseline = "take at 6 h before start"
+candidates = []
+measure = "paired price plus fee by hours to start, 90% game-clustered; outcomes not read"
+consequence = "explored 12-22 (W172.4): 6 h to last saves 4.02c NBA, 0.31c MLB; spread-gate question drafted for the window"
+zone = "EXPLORE"
+status = "EXPLORED"

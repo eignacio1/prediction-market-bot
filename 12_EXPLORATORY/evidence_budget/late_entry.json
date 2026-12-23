@@ -1,0 +1,298 @@
+{
+ "NBA": {
+  "games_with_a_quote": 465,
+  "rungs": 930,
+  "games_by_start_source": {
+   "milestone": 465,
+   "rule": 0
+  },
+  "games_rule_start_off_by_1h_or_more": 99,
+  "first_mid_quartiles": [
+   0.455,
+   0.5,
+   0.54
+  ],
+  "rungs_quoted_at": {
+   "24": 268,
+   "6": 880,
+   "2": 895,
+   "last": 930
+  },
+  "median_spread_cents_at": {
+   "24": 11.0,
+   "6": 4.0,
+   "2": 3.0,
+   "last": 3.0
+  },
+  "pairs": {
+   "24>6 favoured": {
+    "games": 139,
+    "saving_cents": 8.676,
+    "ci90_cents": [
+     7.15,
+     10.202
+    ],
+    "from_price_drift": 0.604,
+    "from_spread_narrowing": 8.306,
+    "from_fee": -0.234,
+    "game_sd_cents": 10.87
+   },
+   "24>6 other": {
+    "games": 139,
+    "saving_cents": 7.596,
+    "ci90_cents": [
+     6.174,
+     9.017
+    ],
+    "from_price_drift": -0.604,
+    "from_spread_narrowing": 8.306,
+    "from_fee": -0.106,
+    "game_sd_cents": 10.12
+   },
+   "6>2 favoured": {
+    "games": 444,
+    "saving_cents": 2.363,
+    "ci90_cents": [
+     1.693,
+     3.033
+    ],
+    "from_price_drift": 0.338,
+    "from_spread_narrowing": 2.088,
+    "from_fee": -0.064,
+    "game_sd_cents": 8.56
+   },
+   "6>2 other": {
+    "games": 444,
+    "saving_cents": 1.712,
+    "ci90_cents": [
+     1.045,
+     2.378
+    ],
+    "from_price_drift": -0.338,
+    "from_spread_narrowing": 2.088,
+    "from_fee": -0.038,
+    "game_sd_cents": 8.52
+   },
+   "2>last favoured": {
+    "games": 452,
+    "saving_cents": 1.702,
+    "ci90_cents": [
+     1.194,
+     2.209
+    ],
+    "from_price_drift": 0.001,
+    "from_spread_narrowing": 1.746,
+    "from_fee": -0.045,
+    "game_sd_cents": 6.55
+   },
+   "2>last other": {
+    "games": 452,
+    "saving_cents": 1.718,
+    "ci90_cents": [
+     1.166,
+     2.269
+    ],
+    "from_price_drift": -0.001,
+    "from_spread_narrowing": 1.746,
+    "from_fee": -0.028,
+    "game_sd_cents": 7.12
+   },
+   "24>last favoured": {
+    "games": 141,
+    "saving_cents": 10.459,
+    "ci90_cents": [
+     8.818,
+     12.101
+    ],
+    "from_price_drift": 0.686,
+    "from_spread_narrowing": 10.059,
+    "from_fee": -0.285,
+    "game_sd_cents": 11.77
+   },
+   "24>last other": {
+    "games": 141,
+    "saving_cents": 9.254,
+    "ci90_cents": [
+     7.666,
+     10.841
+    ],
+    "from_price_drift": -0.686,
+    "from_spread_narrowing": 10.059,
+    "from_fee": -0.119,
+    "game_sd_cents": 11.39
+   },
+   "6>last favoured": {
+    "games": 454,
+    "saving_cents": 4.016,
+    "ci90_cents": [
+     3.296,
+     4.737
+    ],
+    "from_price_drift": 0.265,
+    "from_spread_narrowing": 3.858,
+    "from_fee": -0.107,
+    "game_sd_cents": 9.32
+   },
+   "6>last other": {
+    "games": 454,
+    "saving_cents": 3.52,
+    "ci90_cents": [
+     2.758,
+     4.282
+    ],
+    "from_price_drift": -0.265,
+    "from_spread_narrowing": 3.858,
+    "from_fee": -0.074,
+    "game_sd_cents": 9.85
+   }
+  }
+ },
+ "MLB": {
+  "games_with_a_quote": 470,
+  "rungs": 938,
+  "games_by_start_source": {
+   "milestone": 468,
+   "rule": 2
+  },
+  "games_rule_start_off_by_1h_or_more": 7,
+  "first_mid_quartiles": [
+   0.435,
+   0.495,
+   0.53
+  ],
+  "rungs_quoted_at": {
+   "24": 455,
+   "6": 856,
+   "2": 909,
+   "last": 938
+  },
+  "median_spread_cents_at": {
+   "24": 9.0,
+   "6": 2.0,
+   "2": 1.0,
+   "last": 1.0
+  },
+  "pairs": {
+   "24>6 favoured": {
+    "games": 235,
+    "saving_cents": 14.901,
+    "ci90_cents": [
+     13.171,
+     16.63
+    ],
+    "from_price_drift": 0.682,
+    "from_spread_narrowing": 14.61,
+    "from_fee": -0.391,
+    "game_sd_cents": 16.05
+   },
+   "24>6 other": {
+    "games": 235,
+    "saving_cents": 13.692,
+    "ci90_cents": [
+     12.147,
+     15.237
+    ],
+    "from_price_drift": -0.682,
+    "from_spread_narrowing": 14.61,
+    "from_fee": -0.236,
+    "game_sd_cents": 14.34
+   },
+   "6>2 favoured": {
+    "games": 441,
+    "saving_cents": 0.328,
+    "ci90_cents": [
+     0.174,
+     0.483
+    ],
+    "from_price_drift": 0.067,
+    "from_spread_narrowing": 0.264,
+    "from_fee": -0.003,
+    "game_sd_cents": 1.97
+   },
+   "6>2 other": {
+    "games": 441,
+    "saving_cents": 0.197,
+    "ci90_cents": [
+     0.047,
+     0.347
+    ],
+    "from_price_drift": -0.067,
+    "from_spread_narrowing": 0.264,
+    "from_fee": 0.001,
+    "game_sd_cents": 1.91
+   },
+   "2>last favoured": {
+    "games": 461,
+    "saving_cents": 0.121,
+    "ci90_cents": [
+     -0.007,
+     0.25
+    ],
+    "from_price_drift": -0.026,
+    "from_spread_narrowing": 0.149,
+    "from_fee": -0.001,
+    "game_sd_cents": 1.68
+   },
+   "2>last other": {
+    "games": 461,
+    "saving_cents": 0.177,
+    "ci90_cents": [
+     0.101,
+     0.254
+    ],
+    "from_price_drift": 0.026,
+    "from_spread_narrowing": 0.149,
+    "from_fee": 0.003,
+    "game_sd_cents": 0.99
+   },
+   "24>last favoured": {
+    "games": 242,
+    "saving_cents": 15.338,
+    "ci90_cents": [
+     13.595,
+     17.082
+    ],
+    "from_price_drift": 0.821,
+    "from_spread_narrowing": 14.918,
+    "from_fee": -0.401,
+    "game_sd_cents": 16.43
+   },
+   "24>last other": {
+    "games": 242,
+    "saving_cents": 13.86,
+    "ci90_cents": [
+     12.325,
+     15.396
+    ],
+    "from_price_drift": -0.821,
+    "from_spread_narrowing": 14.918,
+    "from_fee": -0.237,
+    "game_sd_cents": 14.46
+   },
+   "6>last favoured": {
+    "games": 447,
+    "saving_cents": 0.311,
+    "ci90_cents": [
+     0.142,
+     0.48
+    ],
+    "from_price_drift": -0.019,
+    "from_spread_narrowing": 0.331,
+    "from_fee": -0.001,
+    "game_sd_cents": 2.17
+   },
+   "6>last other": {
+    "games": 447,
+    "saving_cents": 0.354,
+    "ci90_cents": [
+     0.201,
+     0.507
+    ],
+    "from_price_drift": 0.019,
+    "from_spread_narrowing": 0.331,
+    "from_fee": 0.004,
+    "game_sd_cents": 1.96
+   }
+  }
+ }
+}

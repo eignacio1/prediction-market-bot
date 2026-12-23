@@ -39,3 +39,15 @@ A row the sources do not settle says so.
 - Outcomes are never read: the settlement fields of the market lists are dropped on read.
 - This is a proxy for H-DESK-LATE-1 / LATE-MLB-1 / MID-1. It does not replace their looks: their baseline is our
   first routed decision, not a fixed hour, and their rows are forward.
+
+## Dated note, 2026-12-22, written before the scored run
+
+The first smoke test (partial pull, rule start only) showed NBA "last" quotes that had already resolved. Cause: the pull
+took the header's rule (expected expiration minus 3 h) and that rule is 3 h late on markets whose expected expiration is
+start + 3 h rather than start + 6 h. This SPEC already names the milestone `start_date` first; the scored run uses it,
+and the rule only where a game has no milestone. Nothing else changes. The smoke-test numbers are discarded.
+
+
+Second dated note, same day, also before the scored run: the wave's fee addendum replaces `quant/money.fee_rate` with a
+taker fee of 0.07 x p x (1-p) a contract on every series used here (the repo table still says half for MLB, which has been
+full again since 12-14). `money.py` and the table are block 172.6's and are not edited.
