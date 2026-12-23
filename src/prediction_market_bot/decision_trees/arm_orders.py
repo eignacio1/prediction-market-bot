@@ -155,7 +155,8 @@ def submit_context(row: dict, side: str, meta: Optional[dict], now: datetime) ->
 
 def feed_exposure_gate(path: Optional[Path] = None) -> None:
     try:
-        xg.record_book(BOOK, xg.shadow_state(path or order_log_path(), NOTIONAL_USD, ORDER_EVENT), xg.load_settled()[0])
+        xg.record_book(BOOK, xg.shadow_state(path or order_log_path(), NOTIONAL_USD, ORDER_EVENT, lazy=True),
+                       xg.load_settled()[0])
     except Exception as e:  # noqa: BLE001
         try:
             xg.mark_feed_failed(BOOK, repr(e)[:200])

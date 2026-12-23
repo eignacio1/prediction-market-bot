@@ -68,6 +68,7 @@ def look_index(start_time_utc: str) -> int:
 
 @dataclass(frozen=True)
 class Obs:
+    __slots__ = ("key", "game", "look", "nets")   # W175.3: millions of these in the weekly run; nets dicts are shared, never mutated
     key: Key
     game: str
     look: int

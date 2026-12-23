@@ -175,7 +175,9 @@ class NflBoxSource:
             sys.path.insert(0, str(ROOT / "scripts"))
             import nfl_combo_shadow as N
             from prediction_market_bot.nfl_engine.forward_test import games_from_schedule
-            self.tips = {k: utc(g["ko"]) for k, g in games_from_schedule(N.load_schedule(None), N.SEASON).items()}
+            sched = N.load_schedule(None).assign(game_type="REG")      # W175.1: games_from_schedule keeps REG only; a playoff game was ``no_tip``
+            sched = sched.replace({"home_team": {"JAX": "JAC"}, "away_team": {"JAX": "JAC"}})     # W175.1: Kalshi says JAC; every Jacksonville game was ``no_tip``
+            self.tips = {k: utc(g["ko"]) for k, g in games_from_schedule(sched, N.SEASON).items()}
         return self.tips.get(game.event)
 
     def ladders_at(self, game: Game, as_of: datetime) -> dict:

@@ -20,6 +20,7 @@ import json
 import math
 import os
 import re
+import sys
 from datetime import datetime, timedelta, timezone
 from typing import Dict, Iterable, List, Optional, Tuple
 
@@ -108,11 +109,21 @@ _KEEP = ("market_ticker", "run_id", "ts_utc", "sport", "market_type", "band", "e
 EXCLUDED_OWN_ARM: collections.Counter = collections.Counter()
 
 
+_ARM_RECS: Dict[object, dict] = {}   # W175.3: one shared, never-mutated {"arm": a} per arm instead of one per row and map
+
+
+def _arm_rec(a) -> dict:
+    rec = _ARM_RECS.get(a)
+    if rec is None:
+        rec = _ARM_RECS[a] = {"arm": a}
+    return rec
+
+
 def _slim(r: dict) -> dict:
-    out = {k: r[k] for k in _KEEP if k in r}
+    out = {k: (sys.intern(v) if type(v) is str else v) for k in _KEEP if k in r for v in (r[k],)}
     rt = r.get("router")
     if rt is not None:
-        out["router"] = {"arm": rt.get("arm")} if isinstance(rt, dict) else rt
+        out["router"] = _arm_rec(rt.get("arm")) if isinstance(rt, dict) else rt
     cands = r.get("router_candidates")
     if cands is not None:  # W147.2 / W149.3 (GG-2057): each candidate's own arm (map_arm), not the post-split arm
         if isinstance(cands, dict):
@@ -124,21 +135,43 @@ def _slim(r: dict) -> dict:
                 a, st = reader_arm(n, c)  # None = a legacy row whose own arm is unknown: no observation, counted below
                 if a is None:
                     EXCLUDED_OWN_ARM[f"{str(r.get('sport')).upper()}|{n}|{st}"] += 1
-                slim_c[n] = {"arm": a}
+                slim_c[sys.intern(n)] = _arm_rec(a)
             out["router_candidates"] = slim_c
         else:
             out["router_candidates"] = cands
     return out
 
 
-def load_rows(shadow_dir: str, nhl_dir: str) -> List[dict]:
+def _sources(shadow_dir: str, nhl_dir: str) -> List[Tuple[str, bool]]:
+    """(ledger path, needs the NHL outcome join), in the order the rows are read."""
+    return ([(p, False) for p in sorted(glob.glob(os.path.join(shadow_dir, "settled", "*.jsonl")))]
+            + [(p, True) for p in sorted(glob.glob(os.path.join(nhl_dir, "NHL_*.jsonl")))])
+
+
+def sport_groups(shadow_dir: str, nhl_dir: str) -> Dict[str, List[List[Tuple[str, bool]]]]:
+    """W175.3: the ledgers by sport, then by market type (a ledger file holds one of each, read from its first row), so the
+    weekly run holds one market type's rows at a time: the dedupe and the price move never cross a market type. A file with
+    no readable row is left out: it has nothing to load."""
+    groups: Dict[str, Dict[object, List[Tuple[str, bool]]]] = collections.defaultdict(lambda: collections.defaultdict(list))
+    for p, join in _sources(shadow_dir, nhl_dir):
+        first = next((r for r in _jl(p) if r.get("sport") is not None), None)
+        if first is not None:
+            groups[str(first["sport"]).upper()][first.get("market_type")].append((p, join))
+    return {sport: list(by_type.values()) for sport, by_type in groups.items()}
+
+
+def load_rows(shadow_dir: str, nhl_dir: str, sources: Optional[List[Tuple[str, bool]]] = None) -> List[dict]:
     """Settled rows. NFL / NBA / MLB: <shadow_dir>/settled/*.jsonl (already carry `y`). NHL: raw <nhl_dir>/NHL_*.jsonl joined to
-    <nhl_dir>/settled/ on (market_ticker, run_id) via `outcome`."""
+    <nhl_dir>/settled/ on (market_ticker, run_id) via `outcome`. `sources` (from sport_groups) loads only those ledgers and
+    leaves the excluded-row counts to accumulate."""
     rows: List[dict] = []
-    EXCLUDED_OWN_ARM.clear()
-    for p in sorted(glob.glob(os.path.join(shadow_dir, "settled", "*.jsonl"))):
-        rows += [_slim(r) for r in _jl(p)]
-    for p in sorted(glob.glob(os.path.join(nhl_dir, "NHL_*.jsonl"))):
+    if sources is None:
+        EXCLUDED_OWN_ARM.clear()
+        sources = _sources(shadow_dir, nhl_dir)
+    for p, join in sources:
+        if not join:
+            rows += [_slim(r) for r in _jl(p)]
+            continue
         out = {}
         for q in glob.glob(os.path.join(nhl_dir, "settled", os.path.basename(p))):
             for r in _jl(q):
@@ -151,6 +184,13 @@ def load_rows(shadow_dir: str, nhl_dir: str) -> List[dict]:
     rows = rr.dedupe(rows)
     rr.add_moves(rows)
     return rows
+
+
+def _drain(rows: list):
+    """Yield the rows in order, dropping each from the list as it goes, so rows and observations are not both held whole."""
+    rows.reverse()
+    while rows:
+        yield rows.pop()
 
 
 def _only(nets: dict, arm: Optional[str]) -> dict:
@@ -172,6 +212,7 @@ def series_of(rows: Iterable[dict], split_pooling: Optional[bool] = None, pot_ar
     on = split_pooling_on() if split_pooling is None else split_pooling
     pot = P.pot_arm_on() if pot_arm is None else pot_arm
     out: Dict[str, List[P.Obs]] = collections.defaultdict(list)
+    keys: Dict[tuple, tuple] = {}   # W175.3: one tuple per distinct leaf key
     for r in rows:
         try:
             k, g, lk, nets = rr.leaf_key(r), rr.game_id(r), P.look_index(r["start_time_utc"]), rr.arm_nets(r)
@@ -182,16 +223,25 @@ def series_of(rows: Iterable[dict], split_pooling: Optional[bool] = None, pot_ar
                 nets = dict(nets, **{P.POT: rr.extra_nets(r)[P.POT]})
             except (KeyError, ValueError, TypeError):
                 nets = dict(nets, **{P.POT: None})
+        k, g = keys.setdefault(k, k), sys.intern(g)
+        by_arm: Dict[object, dict] = {}
+
+        def only(arm, nets=nets, by_arm=by_arm):   # W175.3: maps that chose the same arm on a row share one dict
+            d = by_arm.get(arm)
+            if d is None:
+                d = by_arm[arm] = _only(nets, arm)
+            return d
+
         sp = str(r["sport"]).upper()
         out[f"{sp}|{BOARD}"].append(P.Obs(k, g, lk, nets))
         v1 = (r.get("router") or {}).get("arm")
         if v1 is not None:
-            out[f"{sp}|{V1}"].append(P.Obs(k, g, lk, _only(nets, v1)))
+            out[f"{sp}|{V1}"].append(P.Obs(k, g, lk, only(v1)))
         cands = r.get("router_candidates")
         if isinstance(cands, dict):
             for name, rec in cands.items():
                 if isinstance(rec, dict) and rec.get("arm") is not None:
-                    out[f"{sp}|{name}"].append(P.Obs(k, g, lk, _only(nets, rec["arm"])))
+                    out[f"{sp}|{name}"].append(P.Obs(k, g, lk, only(rec["arm"])))
         if on:
             for f, v in sorted(split_leaves_of(r).items()):
                 out[f"{sp}|{SPLIT_PREFIX}{f}"].append(P.Obs(k if v == "unknown" else k + (f"{f}={v}",), g, lk, nets))
@@ -323,35 +373,48 @@ def run(shadow_dir: str, nhl_dir: str, out_dir: str, now: Optional[datetime] = N
     if prev_last is not None and prev_last >= upto - 1:
         return {"schema": SCHEMA, "cut_utc": cut.strftime("%Y-%m-%dT%H:%M:%SZ"), "skipped": "look already taken for this cut",
                 "last_look": prev_last}
-    rows = load_rows(shadow_dir, nhl_dir)
-    all_series = series_of(rows)
-    looks_present = sorted({o.look for s in all_series.values() for o in s if o.look < upto and (prev_last is None or o.look > prev_last)})
-    expected = list(range((prev_last + 1) if prev_last is not None else (looks_present[0] if looks_present else upto), upto))
-    missed = [k for k in expected if k not in looks_present]  # a week with no settled rows at all: reported, never filled
     report = {"schema": SCHEMA, "cut_utc": cut.strftime("%Y-%m-%dT%H:%M:%SZ"), "cut_look": upto, "previous_last_look": prev_last,
-              "looks_scored": looks_present, "missed_looks": missed,
               "catch_up": prev_last is not None and (upto - prev_last) > 1,
               "prior": f"root N(0, {cfg.root_sd}^2); no sportsbook prior; bar {cfg.bar}; alpha {cfg.alpha}; min_inc_games {cfg.min_inc_games}",
-              "rows_loaded": len(rows), "series": {}, "earned": [], "lost": []}
-    if EXCLUDED_OWN_ARM:  # W149.3: only when non-empty, so a corpus with no excluded legacy rows reports byte-identically to before
-        report["candidate_rows_excluded_own_arm_unknown"] = dict(sorted(EXCLUDED_OWN_ARM.items()))
+              "rows_loaded": 0, "series": {}, "earned": [], "lost": []}
     prev_routes = top.get("routes", {})
     if P.POT in cfg.arms:  # EXP-POTEVID-001: forward-only; the first cut at which the arm is on fixes the first scored look, once
         top.setdefault("pot_first_look", upto)
         report["pot_first_look"] = top["pot_first_look"]
-    for name in sorted(all_series):
-        meta = top.setdefault("rows_taken", {})
-        sj, rep, routes, meta[name] = look_series(name, top["series"].get(name), all_series[name], upto, cfg, prev_last, meta.get(name),
-                                                  top.get("pot_first_look"))
-        top["series"][name] = sj
-        report["series"][name] = rep
-        for leaf, arm in routes.items():
-            before = prev_routes.get(f"{name}#{leaf}", "NO_BET")
-            if before == "NO_BET" and arm != "NO_BET":
-                report["earned"].append({"series": name, "leaf": leaf, "arm": arm})
-            elif before != "NO_BET" and arm == "NO_BET":
-                report["lost"].append({"series": name, "leaf": leaf, "was": before})
-            prev_routes[f"{name}#{leaf}"] = arm
+    EXCLUDED_OWN_ARM.clear()
+    looks_seen: set = set()
+    groups = sport_groups(shadow_dir, nhl_dir)
+    for sport in sorted(groups):   # W175.3: one sport's observations at a time; series names start with the sport, so the order is unchanged
+        all_series: Dict[str, List[P.Obs]] = collections.defaultdict(list)
+        for sources in groups[sport]:
+            rows = load_rows(shadow_dir, nhl_dir, sources)
+            report["rows_loaded"] += len(rows)
+            for name, obs in series_of(_drain(rows)).items():
+                all_series[name] += obs
+        looks_seen.update(o.look for s in all_series.values() for o in s
+                          if o.look < upto and (prev_last is None or o.look > prev_last))
+        for name in sorted(all_series):
+            if name in report["series"]:   # a mixed-sport ledger would score a series twice: stop before the state is saved
+                raise RuntimeError(f"series {name} appears under two sports' ledgers")
+            meta = top.setdefault("rows_taken", {})
+            sj, rep, routes, meta[name] = look_series(name, top["series"].get(name), all_series[name], upto, cfg, prev_last, meta.get(name),
+                                                      top.get("pot_first_look"))
+            top["series"][name] = sj
+            report["series"][name] = rep
+            for leaf, arm in routes.items():
+                before = prev_routes.get(f"{name}#{leaf}", "NO_BET")
+                if before == "NO_BET" and arm != "NO_BET":
+                    report["earned"].append({"series": name, "leaf": leaf, "arm": arm})
+                elif before != "NO_BET" and arm == "NO_BET":
+                    report["lost"].append({"series": name, "leaf": leaf, "was": before})
+                prev_routes[f"{name}#{leaf}"] = arm
+        del all_series
+    looks_present = sorted(looks_seen)
+    expected = list(range((prev_last + 1) if prev_last is not None else (looks_present[0] if looks_present else upto), upto))
+    report["looks_scored"] = looks_present
+    report["missed_looks"] = [k for k in expected if k not in looks_present]  # a week with no settled rows: reported, never filled
+    if EXCLUDED_OWN_ARM:  # W149.3: only when non-empty, so a corpus with no excluded legacy rows reports byte-identically to before
+        report["candidate_rows_excluded_own_arm_unknown"] = dict(sorted(EXCLUDED_OWN_ARM.items()))
     top["routes"] = prev_routes
     top["last_look"] = upto - 1  # every complete week up to the cut was taken (a week with no rows is reported in missed_looks)
     report["leaders"] = sorted((dict(e, series=n) for n, r in report["series"].items() for e in r["e_leaders"]),

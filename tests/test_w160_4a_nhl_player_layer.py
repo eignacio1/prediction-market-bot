@@ -1,4 +1,5 @@
 """W160.4-A: skater / goalie layer on the NHL goal draws. Team goals unchanged by allocation; known-answer shares; goalie start source."""
+import dataclasses
 from datetime import datetime, timezone
 
 import numpy as np
@@ -147,3 +148,26 @@ def test_league_rates_validation_and_needs_draws_with_ot_credit():
     import dataclasses
     with pytest.raises(ValueError):
         _lay(dataclasses.replace(d, periods=None))
+
+
+def test_overtime_goal_is_allocated_only_when_the_shootout_share_is_known():
+    d = _draws()
+    plain = _lay(d)
+    lam = {"home": d.inputs_stamp["rates"]["lam_h"], "away": d.inputs_stamp["rates"]["lam_a"]}
+    with_ot = P.add_player_layer(d, skaters={s: _sk((2, 1, 1, 0.0001), s[0]) for s in ("home", "away")}, goalies={"home": _gl("h"), "away": _gl("a")},
+                                 league=dataclasses.replace(LG, p_shootout=0.3), lam=lam, pp_goal_share={"home": 0.0, "away": 0.0}, seed=11)
+    ot_draws = d.periods["OT"][0] + d.periods["OT"][1]
+    extra_total = 0
+    for side, idx in (("home", 0), ("away", 1)):
+        extra = sum(with_ot.players[(side, f"{side[0]}{i}", "goals")] - plain.players[(side, f"{side[0]}{i}", "goals")] for i in range(4))
+        assert set(np.unique(extra)) <= {0, 1} and np.all(extra <= d.periods["OT"][idx])      # one goal at most, only to the tie-break winner
+        extra_total += extra.sum()
+    assert abs(extra_total / ot_draws.sum() - 0.7) < 0.02                                     # the rest of the tie-breaks are shootouts
+    assert np.array_equal(with_ot.home, d.home) and np.array_equal(with_ot.away, d.away)
+
+
+def test_shootout_share_reads_only_earlier_seasons(tmp_path):
+    for s, kinds in ((2025, ["REG", "OT", "OT", "OT", "SO"]), (2026, ["SO", "SO"])):
+        pd.DataFrame({"game_type": 2, "last_period_type": kinds}).to_parquet(tmp_path / f"games_{s}.parquet")
+    assert P.shootout_share(tmp_path, [2025, 2026], 2026) == 0.25
+    assert P.shootout_share(tmp_path, [2026], 2026) is None
