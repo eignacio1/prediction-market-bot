@@ -52,3 +52,10 @@ FIT games, so the NFL sport cell cannot be chosen; it is reported as description
 ## Not covered
 Depth at the touch (candles carry no size), fills, latency inside a minute, game clock and score, markets other than game winner.
 A survivor is a candidate for a forward pre-registration (DRAFT only), not evidence for an order.
+
+## Addendum, 12-23: fees (operator, during the pull; before any jump was computed or any settlement joined)
+
+`quant/kalshi_fees.json` is out of date, so the fee line above is replaced. Taker fee for every NBA, NFL, NHL and MLB series is
+`0.07 x p x (1-p)` a contract, MLB included (full fee again since 12-14, where the table still says half). No per-order rounding.
+This study uses taker fills only, so maker fees do not enter. `money.py` and the table are not edited (block 172.6 owns them).
+Nothing else changes.
