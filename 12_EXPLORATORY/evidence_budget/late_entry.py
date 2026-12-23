@@ -15,6 +15,8 @@ from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 
 def taker_fee(price):
     """W172 addendum 12-23: every NBA and MLB series takes 0.07 p (1-p); quant/kalshi_fees.json is stale."""
@@ -22,7 +24,7 @@ def taker_fee(price):
 
 HORIZONS = ("24", "6", "2", "last")
 PAIRS = (("24", "6"), ("6", "2"), ("2", "last"), ("24", "last"), ("6", "last"))
-QUOTES = HERE / "quotes.csv"
+QUOTES = safe_out(HERE / "quotes.csv")
 
 
 def two_sided(bid, ask):
@@ -120,7 +122,7 @@ def score():
                     "game_sd_cents": round(100 * statistics.stdev(cols[0]), 2) if len(per_game) > 1 else None,
                 }
         out[sport] = res
-    (HERE / "late_entry.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(HERE / "late_entry.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 
