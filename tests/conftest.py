@@ -59,3 +59,14 @@ import pytest as _pytest_w754  # noqa: E402
 @_pytest_w754.fixture(autouse=True)
 def _isolated_kill_switch_dir(tmp_path_factory, monkeypatch):
     monkeypatch.setenv("PMBOT_KILL_SWITCH_DIR", str(tmp_path_factory.mktemp("kill_switch")))
+
+
+# W172.8: modules set BOT_* at import and some tests pop them in cleanup, so later files saw
+# C4 switched off (20 failures only in a combined run). Every test gets the BOT_* vars back.
+@_pytest_w754.fixture(autouse=True)
+def _restore_bot_env():
+    before = {k: v for k, v in os.environ.items() if k.startswith("BOT_")}
+    yield
+    for k in [k for k in os.environ if k.startswith("BOT_") and k not in before]:
+        del os.environ[k]
+    os.environ.update(before)

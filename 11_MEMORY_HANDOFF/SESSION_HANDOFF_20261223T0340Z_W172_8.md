@@ -21,6 +21,7 @@ Full list: `04_EXECUTION/HYGIENE_W172_8.md`.
 - Pre-registration files without a registry row: 8 to 0 of 126 (`hypothesis_registry_check.py`).
 - Doctrine stack: 10 RED to 1 (ADR-0077; ADRs not edited) (`doctrine_freshness.py`).
 - Fixed: 24 broken handoff links, a few other paths, `LOOK_DAY.md` (13 looks shown as due were already read), stale comments.
+- Fixed a test leak: 20 tests failed only in a combined run (also on origin/main). `tests/conftest.py` now restores `BOT_*` after every test.
 - Handed over: 10 top-tier items plus a lower tier.
 
 Three that matter most:
@@ -38,4 +39,4 @@ No box keys.
 Superseding ADR and addendum for the FADE-arm wording; ADR-0068 is still PROPOSED; ADR-0077 review date; the rest is ranked in the file.
 
 ## NOT VERIFIED
-No box read. Full test suite not run here (numpy / pyarrow mismatch). `gap_sweep_triage.py` not run. No full prose-count sweep. The block's 20 / 101 dead-module counts did not reproduce.
+No box read. Full test suite not run here (numpy / pyarrow mismatch). `gap_sweep_triage.py` not run. No full prose-count sweep. The block's 20 / 101 dead-module counts did not reproduce. One Hypothesis too-slow failure appeared once in a run on origin/main and in no run on this branch.

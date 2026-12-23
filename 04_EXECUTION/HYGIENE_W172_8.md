@@ -17,6 +17,7 @@ deleted or moved. "Box" claims below are repo claims only. Rows marked (helper) 
 | `LOOK_DAY.md` listed 13 looks as upcoming; all 13 are read | `LOOKS_READ.json` | A window could queue them again |
 | Comments still citing the ~1,000 evals/game target | `risk.py`, `t4_execution_engine.py` (comments only) | Retired idea steering readers of the sizing code |
 | New guard `tests/test_w172_8_hygiene_guards.py` | dead refs in live docs; new `assert ... or True` | Both classes found 3+ times |
+| `tests/conftest.py` restores `BOT_*` env vars after every test | 20 tests in three `test_run_t1_*` / `test_run_t4_mlb_live.py` files failed only in a combined run, also on origin/main; bisected to `test_golden_replay.py` popping `BOT_C4_ACTIVE`; after fix 1154 passed, 16 skipped | A combined run reported C4 failures that were not real |
 
 ## 2. For the window, ranked by what it costs us
 
@@ -51,6 +52,7 @@ deleted or moved. "Box" claims below are repo claims only. Rows marked (helper) 
 - H-INPLAY-NFL-1 is past its look date and short of n; the ledger shows it RED-PAST (already in the queue).
 - 27 modules and scripts named by nothing (helper), including `run_exp004.py`, `run_exp019a/b/c*`, `train_nba_pregame.py`, one-off `t4xx_` / `gg` scripts, `gap_sweep_triage.py`. Retire in one pass or label as records.
 - Dead-module counts did not reproduce the window's 20 / 101: matching rules give anywhere from 9 / 55 to 57 / 122 (helper). 32 of the unnamed modules are imported by studies.
+- `prepush_check.py` rechecks only the failing test ids on origin/main, so an order-dependent failure is reported as new rather than PRE-EXISTING.
 
 ## 3. Looked at and clean
 
