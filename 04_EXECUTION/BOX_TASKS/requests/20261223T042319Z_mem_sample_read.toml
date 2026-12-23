@@ -1,0 +1,2 @@
+task = "mem_sample_read"
+note = "SW-12: 00Z-04Z memory gate, before any heavy read"
