@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 133 of 143 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 134 of 144 are auto and unreviewed.
 
-**Counts:** Core=97 (62 OPEN), MLB=18 (4 OPEN), NBA=16 (6 OPEN), NHL=12 (6 OPEN) — 143 live gaps.
+**Counts:** Core=97 (62 OPEN), MLB=18 (4 OPEN), NBA=16 (6 OPEN), NHL=13 (7 OPEN) — 144 live gaps.
 
 ## Core (97)
 
@@ -144,7 +144,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2081 — OPEN · MEDIUM _(auto)_: Two pot-of-gold writers have no memory or disk bound the window can read: the NBA combo run line carries no RS
 - GG-2091 — OPEN · LOW _(auto)_: NBA player points over-link to the team total and teammates' points are too negative; the latent-scale route t
 
-## NHL (12)
+## NHL (13)
 
 - GG-403 — PARTIALLY RESOLVED · MEDIUM _(auto)_: NHL Kalshi OT/SO settlement treatment and TEAM_ALIASES unverified
 - GG-405 — OPEN · LOW _(auto)_: NHL shadow: T1 abstentions uninvestigated, T3 cron-window coverage and 2026 schedule match unverified, travel 
@@ -158,3 +158,4 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2078 — OPEN · MEDIUM _(auto)_: The NHL precomputed-filters file is stamped with the bytes of three code files, so a deploy of any of them sen
 - GG-2155 — OPEN · MEDIUM _(auto)_: NHL board draws carry the wrong sign and shape for home x away goals and for period pairs (found by W161.4's a
 - GG-2090 — PARTIALLY RESOLVED · MEDIUM _(auto)_: The NHL board producer has no inputs on the box: no frozen engine fit and no upcoming-game feature row (found 
+- GG-2169 — OPEN · HIGH _(auto)_: readers that look only in `PREGAME_SHADOW` never see NHL, and the frozen H-POOLED-1 scorer is one of them
