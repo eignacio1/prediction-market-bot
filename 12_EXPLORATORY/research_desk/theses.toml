@@ -223,3 +223,17 @@ measure = "net per contract at the touch after the taker fee, clustered by game"
 consequence = "explored 12-23 (W173.2): buy NO -3.3c on judge, routed tree -3.2c; hypothesis closed, parked for R&D"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-MLB-ENGINE"
+source = "model"
+axis = "What"
+locus = "MLB total, team total, run line, winner, pre-game"
+mechanism = "The simulation prices something the market misses."
+arm = "MODEL"
+baseline = "no bet"
+candidates = []
+measure = "net per contract of the engine side after spread and full fee, and its weight once the price is in, clustered by game"
+consequence = "explored 12-23 (W173.3): engine side -2.5c a game, no weight beside the price, tree routes no leaf; hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"
