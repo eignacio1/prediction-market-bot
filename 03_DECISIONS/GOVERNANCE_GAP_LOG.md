@@ -1974,6 +1974,7 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Status:** OPEN · **Severity:** HIGH
 **Opened:** 2026-12-23 · SW-12 overnight read · **Pillar:** PROOF
 **What:** NHL game rows are written to `data/shadow/nhl` (settled rows beside them carry `outcome`, not `y`, and no quote). `scripts/pooled_1_look.py` reads only `PREGAME_SHADOW/settled`, so the NHL puck line, one of H-POOLED-1's three registered families, contributes nothing. PREREG_POOLED_1 section 2 names both that folder and the NHL family, which contradict. No look has been read. Same blind spot: `forward_look_ledger.py` (fixed 12-23; it also missed the NBA minutes and engine-props rows), `proof_scoreboard.py`, `forward_counts_read.py`, `earned_leaf_stress_read.py`, `pooled_1_sd_read.py`. `desk_confirm_read.py` is not affected: its tests are NFL, NBA and MLB.
+**Update 12-23:** ruled "Yes count hockey" (09:12 PT); H-POOLED-1 fixed by PREREG Amendment 1 before any look. The four other readers remain.
 **Fix:** operator ruling on H-POOLED-1 (queue, "Needs your decision"), then the scorer or an amendment, committed before Look 1. The other four readers: add the NHL folder.
 **Close when:** the ruling is applied before Look 1 and every listed reader counts NHL rows or says it does not.
 
