@@ -1881,3 +1881,4 @@
 | 2026-12-23T02:18:35Z | TBD | W172.4 evidence budget: sort 64 live tests + late entry on history. PURPOSE: PROOF |
 | 2026-12-23T02:18:40Z | TBD | STANDARD — W172.5 which router inputs can change a bet; path_trace one NBA path + wire default OFF — FOR DEPTH (D5b/D6) — route ablation |
 | 2026-12-23T02:40:51Z | GG-2167,GG-755,GG-402,GG-675,GG-2024,GG-2065 | W172.6 fees table from Kalshi endpoint + loud order log — PURPOSE: EXECUTION (SW-12 goal 4) |
+| 2026-12-23T02:40:52Z | GG-1773 GG-1774 GG-2030 GG-2059 GG-2080 | W172.7 box clean: evening memory, silent lock loss, two install traps, land PR #800 — PURPOSE: PLUMBING (RUNNING R1/R2, D4 MLB) |
