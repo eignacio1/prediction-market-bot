@@ -1,0 +1,541 @@
+{
+ "order": [
+  "BH10",
+  "C90",
+  "P95",
+  "P90",
+  "P80G50",
+  "G100",
+  "P80",
+  "G50",
+  "TODAY"
+ ],
+ "scale": 0.02051384518041194,
+ "real_slate_bets": 22521.375,
+ "caps": {
+  "fair|BH10|all": {
+   "bets_a_night": 0.8352212065204723,
+   "mean_net": -0.012125315403699813,
+   "p01_net": -1.1587657983582262,
+   "nights": 23000
+  },
+  "fair|BH10|game1": {
+   "bets_a_night": 0.5718695652173914,
+   "mean_net": -0.009391217391304345,
+   "p01_net": -1.0250519999999999,
+   "nights": 23000
+  },
+  "fair|BH10|family1": {
+   "bets_a_night": 0.6025652173913044,
+   "mean_net": -0.009995439130434783,
+   "p01_net": -1.1322199999999998,
+   "nights": 23000
+  },
+  "fair|BH10|game2": {
+   "bets_a_night": 1.0529565217391306,
+   "mean_net": -0.0171148652173913,
+   "p01_net": -1.7652999999999999,
+   "nights": 23000
+  },
+  "fair|C90|all": {
+   "bets_a_night": 61.77666523469369,
+   "mean_net": -1.204891923898963,
+   "p01_net": -10.643757358775826,
+   "nights": 23000
+  },
+  "fair|C90|game1": {
+   "bets_a_night": 14.639304347826085,
+   "mean_net": -0.2707419347826087,
+   "p01_net": -4.261551,
+   "nights": 23000
+  },
+  "fair|C90|family1": {
+   "bets_a_night": 28.178565217391306,
+   "mean_net": -0.5334475608695654,
+   "p01_net": -6.144005000000001,
+   "nights": 23000
+  },
+  "fair|C90|game2": {
+   "bets_a_night": 27.985695652173913,
+   "mean_net": -0.5213137608695653,
+   "p01_net": -6.859202000000001,
+   "nights": 23000
+  },
+  "plus2|BH10|all": {
+   "bets_a_night": 2.3565689927901823,
+   "mean_net": 0.019382709705779513,
+   "p01_net": -1.5434601318081156,
+   "nights": 23000
+  },
+  "plus2|BH10|game1": {
+   "bets_a_night": 1.3377391304347825,
+   "mean_net": 0.005101117391304349,
+   "p01_net": -1.503102,
+   "nights": 23000
+  },
+  "plus2|BH10|family1": {
+   "bets_a_night": 1.4296521739130434,
+   "mean_net": 0.004268017391304348,
+   "p01_net": -1.5782089999999998,
+   "nights": 23000
+  },
+  "plus2|BH10|game2": {
+   "bets_a_night": 2.553695652173913,
+   "mean_net": 0.014782843478260876,
+   "p01_net": -2.24852,
+   "nights": 23000
+  },
+  "plus2|C90|all": {
+   "bets_a_night": 81.67960810563297,
+   "mean_net": -0.6276546580481882,
+   "p01_net": -10.2827284945968,
+   "nights": 23000
+  },
+  "plus2|C90|game1": {
+   "bets_a_night": 15.466739130434783,
+   "mean_net": -0.12010852173913047,
+   "p01_net": -4.107824,
+   "nights": 23000
+  },
+  "plus2|C90|family1": {
+   "bets_a_night": 32.77434782608696,
+   "mean_net": -0.28287938695652187,
+   "p01_net": -6.172476,
+   "nights": 23000
+  },
+  "plus2|C90|game2": {
+   "bets_a_night": 30.36726086956522,
+   "mean_net": -0.1953554043478262,
+   "p01_net": -6.351849,
+   "nights": 23000
+  }
+ },
+ "applied": {
+  "TODAY": {
+   "tested": 176,
+   "z_alpha": 1.2816,
+   "real_113": 113,
+   "pass": 113,
+   "pass_among_113": 113,
+   "bets_a_night": 462.00000000000006,
+   "leaves": [
+    "MLB|MLB_GAME_TOTAL|T1|2|na RIDE",
+    "MLB|MLB_GAME_TOTAL|T1|3|na FADE",
+    "MLB|MLB_GAME_TOTAL|T1|4|na RIDE",
+    "MLB|MLB_RUN_LINE|T1|3|na RIDE",
+    "MLB|MLB_TEAM_TOTAL|T1|2|na RIDE",
+    "MLB|MLB_TEAM_TOTAL|T1|3|na RIDE",
+    "NBA|NBA_GAME_TOTAL|T1|4|na MODEL_FADE",
+    "NBA|NBA_GAME_TOTAL|T2|2|down MOMENTUM",
+    "NBA|NBA_GAME_TOTAL|T2|3|down MOMENTUM",
+    "NBA|NBA_GAME_TOTAL|T2|3|up FADE",
+    "NBA|NBA_GAME_TOTAL|T2|4|down RIDE",
+    "NBA|NBA_GAME_TOTAL|T2|4|flat MODEL_FADE",
+    "NBA|NBA_GAME_TOTAL|T2|4|up FADE",
+    "NBA|NBA_GAME_TOTAL|T3|2|down MOMENTUM",
+    "NBA|NBA_GAME_TOTAL|T3|2|flat RIDE",
+    "NBA|NBA_GAME_TOTAL|T3|2|up MODEL_FADE",
+    "NBA|NBA_GAME_TOTAL|T3|3|down MOMENTUM",
+    "NBA|NBA_GAME_TOTAL|T3|3|flat RIDE",
+    "NBA|NBA_GAME_TOTAL|T3|3|up FADE",
+    "NBA|NBA_GAME_TOTAL|T3|4|down MOMENTUM",
+    "NBA|NBA_GAME_TOTAL|T3|4|flat MODEL_FADE",
+    "NBA|NBA_SPREAD|T2|2|flat FADE",
+    "NBA|NBA_SPREAD|T2|2|up MOMENTUM",
+    "NBA|NBA_SPREAD|T2|3|down FADE",
+    "NBA|NBA_SPREAD|T2|3|up MOMENTUM",
+    "NBA|NBA_SPREAD|T2|4|down FADE",
+    "NBA|NBA_SPREAD|T2|4|up MOMENTUM",
+    "NBA|NBA_SPREAD|T3|2|flat MODEL_FADE",
+    "NBA|NBA_SPREAD|T3|3|down FADE",
+    "NBA|NBA_SPREAD|T3|3|up MOMENTUM",
+    "NBA|NBA_SPREAD|T3|4|flat FADE",
+    "NBA|NBA_TEAM_TOTAL|T2|2|down MOMENTUM",
+    "NBA|NBA_TEAM_TOTAL|T2|3|down MOMENTUM",
+    "NBA|NBA_TEAM_TOTAL|T2|4|down RIDE",
+    "NBA|NBA_TEAM_TOTAL|T2|4|up FADE",
+    "NBA|NBA_TEAM_TOTAL|T3|2|down MOMENTUM",
+    "NBA|NBA_TEAM_TOTAL|T3|2|flat RIDE",
+    "NBA|NBA_TEAM_TOTAL|T3|2|up MOMENTUM",
+    "NBA|NBA_TEAM_TOTAL|T3|3|flat MODEL_FADE",
+    "NFL|NFL_GAME_TOTAL|T1|3|na FADE",
+    "NFL|NFL_GAME_TOTAL|T1|4|na RIDE",
+    "NFL|NFL_GAME_TOTAL|T2|2|down RIDE",
+    "NFL|NFL_GAME_TOTAL|T2|2|flat FADE",
+    "NFL|NFL_GAME_TOTAL|T2|3|flat FADE",
+    "NFL|NFL_GAME_TOTAL|T2|3|up FADE",
+    "NFL|NFL_GAME_TOTAL|T2|4|flat RIDE",
+    "NFL|NFL_GAME_TOTAL|T2|4|up MODEL_FADE",
+    "NFL|NFL_GAME_TOTAL|T3|2|down FADE",
+    "NFL|NFL_GAME_TOTAL|T3|2|flat RIDE",
+    "NFL|NFL_GAME_TOTAL|T3|2|up MOMENTUM",
+    "NFL|NFL_GAME_TOTAL|T3|3|up FADE",
+    "NFL|NFL_GAME_TOTAL|T3|4|down MOMENTUM",
+    "NFL|NFL_GAME_TOTAL|T3|4|flat MODEL_FADE",
+    "NFL|NFL_GAME_TOTAL|T3|4|up RIDE",
+    "NFL|NFL_SPREAD|T1|4|na RIDE",
+    "NFL|NFL_SPREAD|T2|2|down FADE",
+    "NFL|NFL_SPREAD|T2|2|flat RIDE",
+    "NFL|NFL_SPREAD|T2|3|down FADE",
+    "NFL|NFL_SPREAD|T2|3|flat RIDE",
+    "NFL|NFL_SPREAD|T2|4|down RIDE",
+    "NFL|NFL_SPREAD|T2|4|flat RIDE",
+    "NFL|NFL_SPREAD|T3|2|down RIDE",
+    "NFL|NFL_SPREAD|T3|2|flat FADE",
+    "NFL|NFL_SPREAD|T3|3|down RIDE",
+    "NFL|NFL_SPREAD|T3|3|up MODEL_FADE",
+    "NFL|NFL_SPREAD|T3|4|down RIDE",
+    "NFL|NFL_SPREAD|T3|4|flat RIDE",
+    "NFL|NFL_TEAM_TOTAL|T1|4|na RIDE",
+    "NFL|NFL_TEAM_TOTAL|T2|2|down MOMENTUM",
+    "NFL|NFL_TEAM_TOTAL|T2|2|flat RIDE",
+    "NFL|NFL_TEAM_TOTAL|T2|2|up MOMENTUM",
+    "NFL|NFL_TEAM_TOTAL|T2|3|down MOMENTUM",
+    "NFL|NFL_TEAM_TOTAL|T2|3|flat RIDE",
+    "NFL|NFL_TEAM_TOTAL|T2|3|up FADE",
+    "NFL|NFL_TEAM_TOTAL|T2|4|down RIDE",
+    "NFL|NFL_TEAM_TOTAL|T2|4|flat RIDE",
+    "NFL|NFL_TEAM_TOTAL|T3|2|down RIDE",
+    "NFL|NFL_TEAM_TOTAL|T3|2|flat RIDE",
+    "NFL|NFL_TEAM_TOTAL|T3|2|up FADE",
+    "NFL|NFL_TEAM_TOTAL|T3|3|up MODEL_FADE",
+    "NFL|NFL_TEAM_TOTAL|T3|4|down RIDE",
+    "NFL|NFL_TEAM_TOTAL|T3|4|flat RIDE",
+    "NFL|NFL_TEAM_TOTAL|T3|4|up MODEL_FADE",
+    "NHL|NHL_GAME_TOTAL|T1|4|na MODEL_FADE",
+    "NHL|NHL_GAME_TOTAL|T2|2|down MOMENTUM",
+    "NHL|NHL_GAME_TOTAL|T2|2|flat RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|2|up MOMENTUM",
+    "NHL|NHL_GAME_TOTAL|T2|3|flat FADE",
+    "NHL|NHL_GAME_TOTAL|T2|3|up RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|4|down RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|4|flat RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|4|up RIDE",
+    "NHL|NHL_GAME_TOTAL|T3|3|down FADE",
+    "NHL|NHL_GAME_TOTAL|T3|3|up MOMENTUM",
+    "NHL|NHL_GAME_TOTAL|T3|4|down RIDE",
+    "NHL|NHL_GAME_TOTAL|T3|4|flat RIDE",
+    "NHL|NHL_GAME_TOTAL|T3|4|up MODEL_FADE",
+    "NHL|NHL_MONEYLINE|T2|2|down MODEL_FADE",
+    "NHL|NHL_MONEYLINE|T2|2|flat RIDE",
+    "NHL|NHL_MONEYLINE|T2|2|up MODEL_FADE",
+    "NHL|NHL_MONEYLINE|T2|3|flat RIDE",
+    "NHL|NHL_MONEYLINE|T3|2|flat MODEL_FADE",
+    "NHL|NHL_MONEYLINE|T3|3|flat MODEL_FADE",
+    "NHL|NHL_PUCK_LINE|T1|4|na MODEL_FADE",
+    "NHL|NHL_PUCK_LINE|T2|2|down FADE",
+    "NHL|NHL_PUCK_LINE|T2|2|flat FADE",
+    "NHL|NHL_PUCK_LINE|T2|3|down RIDE",
+    "NHL|NHL_PUCK_LINE|T2|3|up MOMENTUM",
+    "NHL|NHL_PUCK_LINE|T2|4|down MODEL_FADE",
+    "NHL|NHL_PUCK_LINE|T3|2|flat FADE",
+    "NHL|NHL_PUCK_LINE|T3|3|up MOMENTUM",
+    "NHL|NHL_PUCK_LINE|T3|4|down FADE",
+    "NHL|NHL_PUCK_LINE|T3|4|flat MODEL_FADE"
+   ],
+   "games_needed_median": 1103.2495943337967,
+   "games_needed_p25_p75": [
+    666.1172506158115,
+    1582.9396830436958
+   ],
+   "games_needed_by_sport": {
+    "MLB": 708.9037738582306,
+    "NBA": 1186.968660314494,
+    "NFL": 981.9539349186523,
+    "NHL": 1528.9711150133667
+   },
+   "games_have_median": 58.0,
+   "leaves_with_enough": 0
+  },
+  "G50": {
+   "tested": 119,
+   "z_alpha": 1.2816,
+   "real_113": 113,
+   "pass": 70,
+   "pass_among_113": 70,
+   "bets_a_night": 379.01636778393856,
+   "leaves": [
+    "NBA|NBA_GAME_TOTAL|T1|4|na MODEL_FADE",
+    "NBA|NBA_GAME_TOTAL|T2|2|down MOMENTUM",
+    "NBA|NBA_GAME_TOTAL|T2|3|down MOMENTUM",
+    "NBA|NBA_GAME_TOTAL|T2|3|up FADE",
+    "NBA|NBA_GAME_TOTAL|T2|4|down RIDE",
+    "NBA|NBA_GAME_TOTAL|T2|4|up FADE",
+    "NBA|NBA_GAME_TOTAL|T3|2|down MOMENTUM",
+    "NBA|NBA_GAME_TOTAL|T3|3|down MOMENTUM",
+    "NBA|NBA_GAME_TOTAL|T3|4|down MOMENTUM",
+    "NBA|NBA_GAME_TOTAL|T3|4|flat MODEL_FADE",
+    "NBA|NBA_SPREAD|T2|2|up MOMENTUM",
+    "NBA|NBA_SPREAD|T2|3|down FADE",
+    "NBA|NBA_SPREAD|T2|3|up MOMENTUM",
+    "NBA|NBA_SPREAD|T2|4|down FADE",
+    "NBA|NBA_SPREAD|T2|4|up MOMENTUM",
+    "NBA|NBA_SPREAD|T3|2|flat MODEL_FADE",
+    "NBA|NBA_SPREAD|T3|3|down FADE",
+    "NBA|NBA_SPREAD|T3|3|up MOMENTUM",
+    "NBA|NBA_SPREAD|T3|4|flat FADE",
+    "NBA|NBA_TEAM_TOTAL|T2|2|down MOMENTUM",
+    "NBA|NBA_TEAM_TOTAL|T2|3|down MOMENTUM",
+    "NBA|NBA_TEAM_TOTAL|T2|4|down RIDE",
+    "NBA|NBA_TEAM_TOTAL|T2|4|up FADE",
+    "NBA|NBA_TEAM_TOTAL|T3|2|down MOMENTUM",
+    "NBA|NBA_TEAM_TOTAL|T3|2|up MOMENTUM",
+    "NBA|NBA_TEAM_TOTAL|T3|3|flat MODEL_FADE",
+    "NFL|NFL_GAME_TOTAL|T1|3|na FADE",
+    "NFL|NFL_GAME_TOTAL|T1|4|na RIDE",
+    "NFL|NFL_GAME_TOTAL|T2|4|flat RIDE",
+    "NFL|NFL_GAME_TOTAL|T3|4|flat MODEL_FADE",
+    "NFL|NFL_SPREAD|T1|4|na RIDE",
+    "NFL|NFL_SPREAD|T2|3|flat RIDE",
+    "NFL|NFL_SPREAD|T2|4|down RIDE",
+    "NFL|NFL_SPREAD|T2|4|flat RIDE",
+    "NFL|NFL_SPREAD|T3|4|flat RIDE",
+    "NFL|NFL_TEAM_TOTAL|T1|4|na RIDE",
+    "NFL|NFL_TEAM_TOTAL|T2|4|down RIDE",
+    "NFL|NFL_TEAM_TOTAL|T2|4|flat RIDE",
+    "NFL|NFL_TEAM_TOTAL|T3|2|flat RIDE",
+    "NFL|NFL_TEAM_TOTAL|T3|4|down RIDE",
+    "NFL|NFL_TEAM_TOTAL|T3|4|flat RIDE",
+    "NFL|NFL_TEAM_TOTAL|T3|4|up MODEL_FADE",
+    "NHL|NHL_GAME_TOTAL|T1|4|na MODEL_FADE",
+    "NHL|NHL_GAME_TOTAL|T2|2|down MOMENTUM",
+    "NHL|NHL_GAME_TOTAL|T2|2|flat RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|2|up MOMENTUM",
+    "NHL|NHL_GAME_TOTAL|T2|3|flat FADE",
+    "NHL|NHL_GAME_TOTAL|T2|3|up RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|4|down RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|4|flat RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|4|up RIDE",
+    "NHL|NHL_GAME_TOTAL|T3|3|down FADE",
+    "NHL|NHL_GAME_TOTAL|T3|3|up MOMENTUM",
+    "NHL|NHL_GAME_TOTAL|T3|4|down RIDE",
+    "NHL|NHL_GAME_TOTAL|T3|4|flat RIDE",
+    "NHL|NHL_GAME_TOTAL|T3|4|up MODEL_FADE",
+    "NHL|NHL_MONEYLINE|T2|2|down MODEL_FADE",
+    "NHL|NHL_MONEYLINE|T2|2|flat RIDE",
+    "NHL|NHL_MONEYLINE|T2|2|up MODEL_FADE",
+    "NHL|NHL_MONEYLINE|T3|2|flat MODEL_FADE",
+    "NHL|NHL_PUCK_LINE|T1|4|na MODEL_FADE",
+    "NHL|NHL_PUCK_LINE|T2|2|down FADE",
+    "NHL|NHL_PUCK_LINE|T2|2|flat FADE",
+    "NHL|NHL_PUCK_LINE|T2|3|down RIDE",
+    "NHL|NHL_PUCK_LINE|T2|3|up MOMENTUM",
+    "NHL|NHL_PUCK_LINE|T2|4|down MODEL_FADE",
+    "NHL|NHL_PUCK_LINE|T3|2|flat FADE",
+    "NHL|NHL_PUCK_LINE|T3|3|up MOMENTUM",
+    "NHL|NHL_PUCK_LINE|T3|4|down FADE",
+    "NHL|NHL_PUCK_LINE|T3|4|flat MODEL_FADE"
+   ],
+   "games_needed_median": 1103.2495943337967,
+   "games_needed_p25_p75": [
+    666.1172506158115,
+    1582.9396830436958
+   ],
+   "games_needed_by_sport": {
+    "MLB": 708.9037738582306,
+    "NBA": 1186.968660314494,
+    "NFL": 981.9539349186523,
+    "NHL": 1528.9711150133667
+   },
+   "games_have_median": 58.0,
+   "leaves_with_enough": 0
+  },
+  "G100": {
+   "tested": 32,
+   "z_alpha": 1.2816,
+   "real_113": 113,
+   "pass": 21,
+   "pass_among_113": 21,
+   "bets_a_night": 141.7286178130776,
+   "leaves": [
+    "NHL|NHL_GAME_TOTAL|T1|4|na MODEL_FADE",
+    "NHL|NHL_GAME_TOTAL|T2|2|down MOMENTUM",
+    "NHL|NHL_GAME_TOTAL|T2|2|flat RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|2|up MOMENTUM",
+    "NHL|NHL_GAME_TOTAL|T2|3|flat FADE",
+    "NHL|NHL_GAME_TOTAL|T2|3|up RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|4|down RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|4|flat RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|4|up RIDE",
+    "NHL|NHL_GAME_TOTAL|T3|3|up MOMENTUM",
+    "NHL|NHL_GAME_TOTAL|T3|4|down RIDE",
+    "NHL|NHL_GAME_TOTAL|T3|4|flat RIDE",
+    "NHL|NHL_GAME_TOTAL|T3|4|up MODEL_FADE",
+    "NHL|NHL_MONEYLINE|T2|2|flat RIDE",
+    "NHL|NHL_MONEYLINE|T3|2|flat MODEL_FADE",
+    "NHL|NHL_PUCK_LINE|T1|4|na MODEL_FADE",
+    "NHL|NHL_PUCK_LINE|T2|3|down RIDE",
+    "NHL|NHL_PUCK_LINE|T2|3|up MOMENTUM",
+    "NHL|NHL_PUCK_LINE|T2|4|down MODEL_FADE",
+    "NHL|NHL_PUCK_LINE|T3|2|flat FADE",
+    "NHL|NHL_PUCK_LINE|T3|4|flat MODEL_FADE"
+   ],
+   "games_needed_median": 1103.2495943337967,
+   "games_needed_p25_p75": [
+    666.1172506158115,
+    1582.9396830436958
+   ],
+   "games_needed_by_sport": {
+    "MLB": 708.9037738582306,
+    "NBA": 1186.968660314494,
+    "NFL": 981.9539349186523,
+    "NHL": 1528.9711150133667
+   },
+   "games_have_median": 58.0,
+   "leaves_with_enough": 0
+  },
+  "P80": {
+   "tested": 176,
+   "z_alpha": 0.8416212335729144,
+   "real_113": 113,
+   "pass": 2,
+   "pass_among_113": 2,
+   "bets_a_night": 7.107534508883228,
+   "leaves": [
+    "MLB|MLB_RUN_LINE|T1|3|na RIDE",
+    "NBA|NBA_GAME_TOTAL|T2|4|up FADE"
+   ],
+   "games_needed_median": 693.388505688064,
+   "games_needed_p25_p75": [
+    418.6523588041262,
+    994.872046232469
+   ],
+   "games_needed_by_sport": {
+    "MLB": 445.54353879369444,
+    "NBA": 746.0056454142834,
+    "NFL": 617.1546086077732,
+    "NHL": 960.952990261031
+   },
+   "games_have_median": 58.0,
+   "leaves_with_enough": 0
+  },
+  "P90": {
+   "tested": 176,
+   "z_alpha": 1.2815515655446008,
+   "real_113": 113,
+   "pass": 0,
+   "pass_among_113": 0,
+   "bets_a_night": 0.0,
+   "leaves": [],
+   "games_needed_median": 1103.199260734124,
+   "games_needed_p25_p75": [
+    666.0868603222642,
+    1582.8674645242222
+   ],
+   "games_needed_by_sport": {
+    "MLB": 708.8714315134489,
+    "NBA": 1186.9145071965781,
+    "NFL": 981.9091351956238,
+    "NHL": 1528.9013587039967
+   },
+   "games_have_median": 58.0,
+   "leaves_with_enough": 0
+  },
+  "P95": {
+   "tested": 176,
+   "z_alpha": 1.6448536269514715,
+   "real_113": 113,
+   "pass": 0,
+   "pass_among_113": 0,
+   "bets_a_night": 0.0,
+   "leaves": [],
+   "games_needed_median": 1513.0435350185965,
+   "games_needed_p25_p75": [
+    913.5416000014217,
+    2170.9109761331183
+   ],
+   "games_needed_by_sport": {
+    "MLB": 972.2208623463646,
+    "NBA": 1627.8594317934155,
+    "NFL": 1346.6934957831645,
+    "NHL": 2096.8961807759456
+   },
+   "games_have_median": 58.0,
+   "leaves_with_enough": 0
+  },
+  "P80G50": {
+   "tested": 119,
+   "z_alpha": 0.8416212335729144,
+   "real_113": 113,
+   "pass": 9,
+   "pass_among_113": 5,
+   "bets_a_night": 43.973478528731036,
+   "leaves": [
+    "NBA|NBA_GAME_TOTAL|T2|4|up FADE",
+    "NFL|NFL_SPREAD|T1|2|na RIDE",
+    "NFL|NFL_SPREAD|T1|3|na RIDE",
+    "NFL|NFL_SPREAD|T1|4|na RIDE",
+    "NFL|NFL_SPREAD|T2|3|flat RIDE",
+    "NFL|NFL_SPREAD|T2|4|down MOMENTUM",
+    "NFL|NFL_SPREAD|T2|4|flat RIDE",
+    "NFL|NFL_SPREAD|T3|3|flat RIDE",
+    "NFL|NFL_SPREAD|T3|4|flat RIDE"
+   ],
+   "games_needed_median": 693.388505688064,
+   "games_needed_p25_p75": [
+    418.6523588041262,
+    994.872046232469
+   ],
+   "games_needed_by_sport": {
+    "MLB": 445.54353879369444,
+    "NBA": 746.0056454142834,
+    "NFL": 617.1546086077732,
+    "NHL": 960.952990261031
+   },
+   "games_have_median": 58.0,
+   "leaves_with_enough": 0
+  },
+  "C90": {
+   "tested": 176,
+   "z_alpha": 1.2815515655446008,
+   "real_113": 113,
+   "pass": 7,
+   "pass_among_113": 6,
+   "bets_a_night": 23.931451787468575,
+   "leaves": [
+    "NBA|NBA_GAME_TOTAL|T2|4|flat MODEL_FADE",
+    "NBA|NBA_GAME_TOTAL|T2|4|up FADE",
+    "NFL|NFL_SPREAD|T3|2|down RIDE",
+    "NHL|NHL_GAME_TOTAL|T2|2|up RIDE",
+    "NHL|NHL_GAME_TOTAL|T3|3|down FADE",
+    "NHL|NHL_PUCK_LINE|T2|3|down RIDE",
+    "NHL|NHL_PUCK_LINE|T2|4|down MODEL_FADE"
+   ],
+   "games_needed_median": 1103.199260734124,
+   "games_needed_p25_p75": [
+    666.0868603222642,
+    1582.8674645242222
+   ],
+   "games_needed_by_sport": {
+    "MLB": 708.8714315134489,
+    "NBA": 1186.9145071965781,
+    "NFL": 981.9091351956238,
+    "NHL": 1528.9013587039967
+   },
+   "games_have_median": 58.0,
+   "leaves_with_enough": 0
+  },
+  "BH10": {
+   "tested": 176,
+   "z_alpha": 3.554437951632502,
+   "real_113": 113,
+   "pass": 0,
+   "pass_among_113": 0,
+   "bets_a_night": 0.0,
+   "leaves": [],
+   "games_needed_median": 4729.446755440157,
+   "games_needed_p25_p75": [
+    2855.533404088885,
+    6785.798051935108
+   ],
+   "games_needed_by_sport": {
+    "MLB": 3038.952083383861,
+    "NBA": 5088.336409245092,
+    "NFL": 4209.472521308362,
+    "NHL": 6554.443814165441
+   },
+   "games_have_median": 58.0,
+   "leaves_with_enough": 0
+  }
+ }
+}
