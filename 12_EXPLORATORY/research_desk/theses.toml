@@ -195,3 +195,17 @@ measure = "paired all-in price per intent under best and worst queue bounds, clu
 consequence = "explored 12-22 (W173.4): 5 of 8 cells beat take-at-6h under the worst bound; draft forward test with demo orders"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-NHL-OVERS"
+source = "literature"
+axis = "What"
+locus = "NHL total rungs 2-25c and goal-scorer rungs 2-20c, last quote before start"
+mechanism = "Retail bettors overpay for overs and longshots in a low-scoring sport."
+arm = "FADE"
+baseline = "no bet"
+candidates = ["buy_no_cheap_overs", "routed_tree"]
+measure = "net per contract at the touch after the taker fee, clustered by game"
+consequence = "explored 12-23 (W173.2): buy NO -3.3c on judge, routed tree -3.2c; hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"
