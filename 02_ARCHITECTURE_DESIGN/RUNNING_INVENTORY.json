@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T21:48:38Z",
+ "generated": "2026-12-23T01:16:10Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -2225,7 +2225,7 @@
    "phase_basis": "pillar default (the phase is not stated in the registry)",
    "sport": null,
    "registry_status": "live",
-   "schedule": "37 22 * * *",
+   "schedule": "52 23 * * *",
    "built_on": "2026-12-16",
    "source": ".github/workflows/muse_live_refresh.yml",
    "evidence": {

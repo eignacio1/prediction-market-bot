@@ -4,13 +4,14 @@ name: Muse Live Refresh
 # scripts/ops/vps_deploy.sh). Reads the PRIVATE archive eignacio1/sports-intel-archive read-only through the contents API with the
 # secret ARCHIVE_READ_TOKEN (fine-grained, that repo only, Contents: Read; created by Earl, never in code), writes ONLY
 # qualitative_data/archive_vendor/snapshots/live/, and commits data-only to main. Pins under snapshots/pinned/ are never touched.
-# Muse's goalie run lands about 22:00Z; this fires at 22:37Z (off :00/:30, GG-477) and again at 04:37Z to catch the late-slate files.
+# From 2026-12-23 Muse's goalies land about 23:30Z and NBA lineups about 23:45Z; this fires at 23:52Z (off :00/:30, GG-477; it was 22:37Z,
+# before both) and again at 04:37Z for the late files. GitHub starts these late (1 to 8 h seen 12-21 / 12-22), so do not rely on it pre-game.
 # No secret -> one line saying so, exit 0. Nothing reads live/ on the box until its family is in PM_MUSE_SNAPSHOT_FAMILIES.
 # Registry: RUNTIME_REGISTRY.toml "workflow|muse_live_refresh.yml". Alarm: scripts/muse_freshness.py (governance scan).
 
 on:
   schedule:
-    - cron: '37 22 * * *'
+    - cron: '52 23 * * *'
     - cron: '37 4 * * *'
   workflow_dispatch:
     inputs:

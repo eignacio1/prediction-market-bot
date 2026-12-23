@@ -74,3 +74,20 @@ def test_dec23_nba_lineup_rows_pass_intake_and_the_old_shape_still_does():
     assert sn.validate_rows("nba", "lineups", body(new + [old])) == []
     assert sn.validate_rows("nba", "lineups", body([{**new[0], "status": "maybe"}]))           # unknown status, no starters
     assert sn.validate_rows("nba", "lineups", body([{**new[0], "game_id": ""}]))               # no game_id
+
+
+def test_sw12_v2_file_replaces_the_day_and_new_nfl_families():
+    from prediction_market_bot.archive_intake import snapshots as sn
+    ls = [{"name": n, "type": "file"} for n in ("lineups-2026-12-19.jsonl", "lineups-2026-12-19-v2.jsonl", "lineups-2026-12-20.jsonl")]
+    assert [e["name"] for e in sn.wanted(ls, "nba", ("lineups",))] == ["lineups-2026-12-19-v2.jsonl", "lineups-2026-12-20.jsonl"]
+    base = {"snapshot_at_utc": "2026-12-23T23:45:00Z", "game_id": "g", "home_team": "h", "away_team": "a", "source_url": "u"}
+
+    def ok(sport, kind, **kw):
+        return sn.validate_rows(sport, kind, json.dumps({**base, **kw}).encode()) == []
+    assert ok("nba", "lineups", status="Out") and not ok("nba", "lineups", status="Questionable")
+    nfl = dict(team="KC", player="p", position="WR")
+    assert ok("nfl", "practice", **nfl, injury="knee", practice_status="DNP", game_status=None, posted_at_utc=None)
+    assert ok("nfl", "roles", **nfl, depth_rank=1, role_change=None) and not ok("nfl", "roles", **nfl)
+    # a list not posted yet is a null key, never a missing one
+    assert ok("nfl", "inactives", announced_at_utc=None, home_inactives=["x"], away_inactives=None, status="not_posted")
+    assert not ok("nfl", "inactives", announced_at_utc=None, home_inactives=["x"], status="not_posted")

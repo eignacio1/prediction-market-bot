@@ -68,6 +68,13 @@ A window hands off only after its last wave is **verified**, never when the wave
    Code sessions). Merge on green CI, not on a clean local prepush. Close the wave PRs "Landed via #N". Run
    `scripts/generate_session_artifacts.py` on each landed handoff. Cancel or hand over by name any scheduled task this window owns,
    because tasks fire into the session that made them.
+6d. **Refresh Earl's Mac folder** (operator 2026-10-27 21:46 PT; missed at SW-11's handoff, W124). It is his offline reading copy:
+   `~/Documents/Claude/Projects/Prediction Markets`. Runs after the handoff commit is on main, through the device bridge.
+   - Copy every locally edited, clashing and unpushed file into `_local_backup_<date>/` there and branch the old HEAD as `backup/...`.
+   - Ask once for delete permission on that folder (git swaps files by unlinking), saying it is not deleting the project.
+   - Check out origin/main's files in batches of about 350 (each bridge call stops at 180 s), then point the folder's `main` at it.
+   - Never run `git worktree prune`, `gc` or `clean` there: the terminals' worktrees sit outside the mount and look prunable.
+   - Proof goes in the carry-forward §4: folder HEAD = origin/main SHA, branch main, no lock file. No proof, no handoff.
 7. **Deliver, in the chat, without being asked:** `SendUserFile` with the carry-forward, the paste-in and
    `ACTIVE_QUEUE.md` (three file cards), then the paste-in text inside a code fence in the reply so he can copy it
    directly. One-paragraph sitrep. No commands for him to run.
