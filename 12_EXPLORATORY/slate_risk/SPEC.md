@@ -25,3 +25,10 @@ Phi between same-game pairs and the share at or above `MERGE_PHI` 0.90.
 **Fix under test (switch default OFF).** A new bet may add no more variance of dollars lost to the night than an unrelated flat bet would:
 s = f (sqrt(b^2+1) - b), b = sum_j s_j sd_j rho_j / (f sd_new) over open same-game bets, never above f. No new constant. Reported: tail before and after,
 and units staked. Changes no limit; Kelly 0.
+
+## Amendment 2026-12-22 (before any simulation ran)
+
+The fix's `sd` is per DOLLAR staked, `sqrt((1-q)/q)` for a bet bought at price q, not the per-contract `sqrt(q(1-q))` written above: stakes are dollars
+spent, so a longshot dollar swings further than a favourite dollar. Ladder sds measured (price ladders at 2h, no outcome): NBA margin 12.6, total 17.4;
+NFL 11.8, 12.6; NHL total 2.35, NHL margin taken as 2.46 (two rungs a side is too few to fit; 2.35 widened by the measured home/away correlation -0.047).
+corr(margin, total): NBA 0.029, NFL 0, NHL 0.
