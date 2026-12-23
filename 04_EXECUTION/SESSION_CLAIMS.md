@@ -1910,3 +1910,4 @@
 | 2026-12-23T15:31:36Z | W173.5 | MERGED: NO — PR #880, branch `session/20261223T052252Z-w173-5-tail-risk` (HEAD 5974205) awaiting merge — slate risk: 1-in-100 night 1.68x the independent assumption; switch PM_SAME_GAME_DRAWS built, default OFF |
 | 2026-12-23T15:35:37Z | W173.1 | MERGED: NO — PR #881, branch `session/20261223T052240Z-w173-1-nba-state-tree` — NBA tree refit on 2025-26 arms no leaf; 0 bets on 421 held-out games; no factor split cleared |
 | 2026-12-23T15:48:32Z | W173.7 | MERGED: NO — PR #882, branch `session/20261223T151249Z-w173-7-luck-test` (HEAD a2292e3) awaiting the window — a fair market arms 123.5 leaves vs the map's 113; 0 of 113 pass the recommended BH10 bar |
+| 2026-12-23T16:04:59Z | W173.2 | MERGED: NO — PR #883, branch `session/20261223T052246Z-w173-2-nhl-tree` (HEAD 50d182e) — NHL: buying NO on cheap overs -3.3c, routed tree -3.2c; both hypotheses closed, parked for R&D |
