@@ -1,0 +1,3925 @@
+{
+ "scalar_added": {
+  "n": 52,
+  "weight": 0.1524,
+  "contracts": 7533,
+  "seller_paid_usd": 5809,
+  "premium_usd": 564
+ },
+ "n_locked": {
+  "own": 1415,
+  "shared": 652
+ },
+ "drops": {
+  "strict": {
+   "own:missing": {
+    "n": 314,
+    "price_minus_y_cw": [
+     0.00458,
+     0.00303,
+     0.00666
+    ]
+   },
+   "own:wide": {
+    "n": 1,
+    "price_minus_y_cw": [
+     0.0086,
+     0.0086,
+     0.0086
+    ]
+   },
+   "shared:missing": {
+    "n": 500,
+    "price_minus_y_cw": [
+     0.00329,
+     0.001,
+     0.00531
+    ]
+   },
+   "shared:wide": {
+    "n": 55,
+    "price_minus_y_cw": [
+     -0.02926,
+     -0.10731,
+     0.0127
+    ]
+   }
+  },
+  "carried": {
+   "own:wide": {
+    "n": 5,
+    "price_minus_y_cw": [
+     0.00665,
+     0.00239,
+     0.02641
+    ]
+   },
+   "shared:missing": {
+    "n": 1,
+    "price_minus_y_cw": [
+     0.066,
+     0.066,
+     0.066
+    ]
+   },
+   "shared:wide": {
+    "n": 138,
+    "price_minus_y_cw": [
+     -0.00111,
+     -0.01703,
+     0.00835
+    ]
+   }
+  }
+ },
+ "leg_result_missing": 1315,
+ "combo_vs_legs": {
+  "checked": 12145,
+  "disagree": 2
+ },
+ "lift_top": {
+  "price": [
+   {
+    "type": "opp_team | KXNBAPTS:yes | KXNBAPTS:yes",
+    "pairs": 1112,
+    "both": 750,
+    "expected": 702.5,
+    "lift": 1.066
+   },
+   {
+    "type": "same_team | KXNBAPTS:yes | KXNBAPTS:yes",
+    "pairs": 787,
+    "both": 540,
+    "expected": 488.6,
+    "lift": 1.101
+   },
+   {
+    "type": "opp_team | KXNBAPTS:yes | KXNBAREB:yes",
+    "pairs": 577,
+    "both": 416,
+    "expected": 400.6,
+    "lift": 1.037
+   },
+   {
+    "type": "same_team | KXNBAPTS:yes | KXNBAREB:yes",
+    "pairs": 487,
+    "both": 353,
+    "expected": 335.0,
+    "lift": 1.051
+   },
+   {
+    "type": "opp_team | KXNBAPTS:no | KXNBAPTS:no",
+    "pairs": 483,
+    "both": 372,
+    "expected": 352.3,
+    "lift": 1.053
+   },
+   {
+    "type": "opp_team | KXNBAPTS:no | KXNBAREB:no",
+    "pairs": 438,
+    "both": 369,
+    "expected": 343.4,
+    "lift": 1.07
+   },
+   {
+    "type": "same_team | KXNBAPTS:no | KXNBAREB:no",
+    "pairs": 399,
+    "both": 326,
+    "expected": 311.7,
+    "lift": 1.043
+   },
+   {
+    "type": "same_team | KXNBAPTS:no | KXNBAPTS:no",
+    "pairs": 393,
+    "both": 298,
+    "expected": 288.8,
+    "lift": 1.03
+   },
+   {
+    "type": "opp_team | KXNBA3PT:yes | KXNBAPTS:yes",
+    "pairs": 384,
+    "both": 264,
+    "expected": 258.3,
+    "lift": 1.021
+   },
+   {
+    "type": "opp_team | KXNBAAST:yes | KXNBAPTS:yes",
+    "pairs": 384,
+    "both": 283,
+    "expected": 268.6,
+    "lift": 1.05
+   },
+   {
+    "type": "opp_team | KXNBA3PT:no | KXNBAPTS:no",
+    "pairs": 358,
+    "both": 293,
+    "expected": 286.7,
+    "lift": 1.02
+   },
+   {
+    "type": "opp_team | KXNBAAST:no | KXNBAPTS:no",
+    "pairs": 337,
+    "both": 286,
+    "expected": 269.8,
+    "lift": 1.056
+   },
+   {
+    "type": "same_team | KXNBA3PT:no | KXNBAPTS:no",
+    "pairs": 304,
+    "both": 246,
+    "expected": 241.9,
+    "lift": 1.015
+   },
+   {
+    "type": "same_team | KXNBA3PT:yes | KXNBAPTS:yes",
+    "pairs": 302,
+    "both": 188,
+    "expected": 196.6,
+    "lift": 0.96
+   },
+   {
+    "type": "same_team | KXNBAAST:yes | KXNBAPTS:yes",
+    "pairs": 300,
+    "both": 210,
+    "expected": 205.1,
+    "lift": 1.022
+   }
+  ],
+  "results": [
+   {
+    "type": "opp_team | KXNBAPTS:yes | KXNBAPTS:yes",
+    "pairs": 6866,
+    "both": 4065,
+    "expected": 3552.2,
+    "lift": 1.144
+   },
+   {
+    "type": "opp_team | KXNBAPTS:yes | KXNBAREB:yes",
+    "pairs": 5876,
+    "both": 3899,
+    "expected": 3313.2,
+    "lift": 1.176
+   },
+   {
+    "type": "same_team | KXNBAPTS:yes | KXNBAPTS:yes",
+    "pairs": 5311,
+    "both": 3041,
+    "expected": 2787.4,
+    "lift": 1.09
+   },
+   {
+    "type": "same_team | KXNBAPTS:yes | KXNBAREB:yes",
+    "pairs": 5187,
+    "both": 3408,
+    "expected": 2913.6,
+    "lift": 1.169
+   },
+   {
+    "type": "opp_team | KXNBAAST:yes | KXNBAPTS:yes",
+    "pairs": 4128,
+    "both": 2765,
+    "expected": 2287.4,
+    "lift": 1.207
+   },
+   {
+    "type": "opp_team | KXNBA3PT:yes | KXNBAPTS:yes",
+    "pairs": 3388,
+    "both": 2186,
+    "expected": 1876.0,
+    "lift": 1.164
+   },
+   {
+    "type": "same_team | KXNBAAST:yes | KXNBAPTS:yes",
+    "pairs": 3355,
+    "both": 2161,
+    "expected": 1868.9,
+    "lift": 1.155
+   },
+   {
+    "type": "opp_team | KXNBAPTS:no | KXNBAPTS:no",
+    "pairs": 3207,
+    "both": 2390,
+    "expected": 2189.5,
+    "lift": 1.091
+   },
+   {
+    "type": "opp_team | KXNBAAST:yes | KXNBAREB:yes",
+    "pairs": 3179,
+    "both": 2269,
+    "expected": 1967.1,
+    "lift": 1.152
+   },
+   {
+    "type": "opp_team | KXNFLRECYDS:yes | KXNFLRECYDS:yes",
+    "pairs": 2966,
+    "both": 1461,
+    "expected": 1373.8,
+    "lift": 1.063
+   },
+   {
+    "type": "same_team | KXNFLRECYDS:yes | KXNFLRSHYDS:yes",
+    "pairs": 2847,
+    "both": 1360,
+    "expected": 1237.3,
+    "lift": 1.098
+   },
+   {
+    "type": "same_team | KXNBA3PT:yes | KXNBAPTS:yes",
+    "pairs": 2843,
+    "both": 1763,
+    "expected": 1574.5,
+    "lift": 1.118
+   },
+   {
+    "type": "same_team | KXNBAAST:yes | KXNBAREB:yes",
+    "pairs": 2808,
+    "both": 1995,
+    "expected": 1732.4,
+    "lift": 1.15
+   },
+   {
+    "type": "same_team | KXNBAPTS:no | KXNBAPTS:no",
+    "pairs": 2801,
+    "both": 2055,
+    "expected": 1912.6,
+    "lift": 1.074
+   },
+   {
+    "type": "opp_team | KXNFLRECYDS:yes | KXNFLRSHYDS:yes",
+    "pairs": 2790,
+    "both": 1328,
+    "expected": 1219.1,
+    "lift": 1.088
+   }
+  ]
+ },
+ "single_leg_hit_minus_mid": [
+  0.00665,
+  -0.00037,
+  0.01334
+ ],
+ "strict": {
+  "markup": {
+   "own:all": {
+    "n": 1100,
+    "median": 0.0007,
+    "mean_cw": [
+     0.00077,
+     0.00056,
+     0.00105
+    ],
+    "mean_eq": [
+     0.00173,
+     0.00133,
+     0.00215
+    ],
+    "price": [
+     0.00637,
+     0.0045,
+     0.0086
+    ],
+    "P": [
+     0.0056,
+     0.00387,
+     0.00765
+    ],
+    "hit": [
+     0.00551,
+     0.00064,
+     0.01231
+    ]
+   },
+   "own:8-9": {
+    "n": 415,
+    "median": 0.00131,
+    "mean_cw": [
+     0.00102,
+     0.00074,
+     0.00142
+    ],
+    "mean_eq": [
+     0.00302,
+     0.00198,
+     0.00422
+    ],
+    "price": [
+     0.01592,
+     0.00971,
+     0.02544
+    ],
+    "P": [
+     0.0149,
+     0.00894,
+     0.02399
+    ],
+    "hit": [
+     0.00397,
+     0.00068,
+     0.00946
+    ]
+   },
+   "own:10-11": {
+    "n": 342,
+    "median": 0.00064,
+    "mean_cw": [
+     0.00078,
+     0.00056,
+     0.00098
+    ],
+    "mean_eq": [
+     0.0011,
+     0.00088,
+     0.00136
+    ],
+    "price": [
+     0.00563,
+     0.00436,
+     0.0077
+    ],
+    "P": [
+     0.00485,
+     0.00359,
+     0.00691
+    ],
+    "hit": [
+     0.00797,
+     0.00066,
+     0.0189
+    ]
+   },
+   "own:12+": {
+    "n": 343,
+    "median": 0.00043,
+    "mean_cw": [
+     0.00068,
+     0.00035,
+     0.00115
+    ],
+    "mean_eq": [
+     0.0008,
+     0.00062,
+     0.001
+    ],
+    "price": [
+     0.00336,
+     0.00137,
+     0.00624
+    ],
+    "P": [
+     0.00268,
+     0.00101,
+     0.00511
+    ],
+    "hit": [
+     0.00476,
+     0.0,
+     0.01353
+    ]
+   },
+   "shared:all": {
+    "n": 97,
+    "median": 0.00385,
+    "mean_cw": [
+     0.00226,
+     0.00154,
+     0.00355
+    ],
+    "mean_eq": [
+     0.00761,
+     0.00582,
+     0.00951
+    ],
+    "price": [
+     0.00902,
+     0.00572,
+     0.01488
+    ],
+    "P": [
+     0.00676,
+     0.00412,
+     0.01146
+    ],
+    "hit": [
+     0.00307,
+     0.00063,
+     0.00777
+    ]
+   },
+   "shared:8-9": {
+    "n": 35,
+    "median": 0.00408,
+    "mean_cw": [
+     0.00405,
+     0.00268,
+     0.00589
+    ],
+    "mean_eq": [
+     0.00683,
+     0.00451,
+     0.00981
+    ],
+    "price": [
+     0.0186,
+     0.01072,
+     0.02729
+    ],
+    "P": [
+     0.01455,
+     0.00793,
+     0.02152
+    ],
+    "hit": [
+     0.00093,
+     0.00015,
+     0.0027
+    ]
+   },
+   "shared:10-11": {
+    "n": 21,
+    "median": 0.00217,
+    "mean_cw": [
+     0.00091,
+     -0.00025,
+     0.00235
+    ],
+    "mean_eq": [
+     0.00628,
+     0.00313,
+     0.00999
+    ],
+    "price": [
+     0.00706,
+     0.00384,
+     0.01475
+    ],
+    "P": [
+     0.00615,
+     0.00313,
+     0.01346
+    ],
+    "hit": [
+     0.00908,
+     0.0,
+     0.03075
+    ]
+   },
+   "shared:12+": {
+    "n": 41,
+    "median": 0.00385,
+    "mean_cw": [
+     0.00229,
+     0.00129,
+     0.00506
+    ],
+    "mean_eq": [
+     0.009,
+     0.00597,
+     0.01234
+    ],
+    "price": [
+     0.00656,
+     0.00321,
+     0.01473
+    ],
+    "P": [
+     0.00427,
+     0.00191,
+     0.00994
+    ],
+    "hit": [
+     0.00088,
+     8e-05,
+     0.00292
+    ]
+   }
+  },
+  "corr": {
+   "own": {
+    "n": 1100,
+    "yes": 20.0,
+    "cw:P": {
+     "level": 0.0056,
+     "realised_minus": [
+      -9e-05,
+      -0.00542,
+      0.007
+     ],
+     "price_minus": [
+      0.00077,
+      0.00056,
+      0.00105
+     ]
+    },
+    "cw:J_price": {
+     "level": 0.0056,
+     "realised_minus": [
+      -9e-05,
+      -0.00542,
+      0.007
+     ],
+     "price_minus": [
+      0.00077,
+      0.00056,
+      0.00105
+     ]
+    },
+    "cw:J_results": {
+     "level": 0.0056,
+     "realised_minus": [
+      -9e-05,
+      -0.00542,
+      0.007
+     ],
+     "price_minus": [
+      0.00077,
+      0.00056,
+      0.00105
+     ]
+    },
+    "cw:J_allpairs": {
+     "level": 0.0056,
+     "realised_minus": [
+      -9e-05,
+      -0.00542,
+      0.007
+     ],
+     "price_minus": [
+      0.00077,
+      0.00056,
+      0.00105
+     ]
+    },
+    "cw:price_minus_realised": [
+     0.00086,
+     -0.0063,
+     0.00627
+    ],
+    "eq:P": {
+     "level": 0.01711,
+     "realised_minus": [
+      0.00108,
+      -0.0141,
+      0.01911
+     ],
+     "price_minus": [
+      0.00173,
+      0.00133,
+      0.00215
+     ]
+    },
+    "eq:J_price": {
+     "level": 0.01711,
+     "realised_minus": [
+      0.00108,
+      -0.0141,
+      0.01911
+     ],
+     "price_minus": [
+      0.00173,
+      0.00133,
+      0.00215
+     ]
+    },
+    "eq:J_results": {
+     "level": 0.01711,
+     "realised_minus": [
+      0.00108,
+      -0.0141,
+      0.01911
+     ],
+     "price_minus": [
+      0.00173,
+      0.00133,
+      0.00215
+     ]
+    },
+    "eq:J_allpairs": {
+     "level": 0.01711,
+     "realised_minus": [
+      0.00108,
+      -0.0141,
+      0.01911
+     ],
+     "price_minus": [
+      0.00173,
+      0.00133,
+      0.00215
+     ]
+    },
+    "eq:price_minus_realised": [
+     0.00065,
+     -0.01737,
+     0.01592
+    ]
+   },
+   "shared": {
+    "n": 97,
+    "yes": 4.78,
+    "cw:P": {
+     "level": 0.00676,
+     "realised_minus": [
+      -0.00368,
+      -0.00807,
+      0.00029
+     ],
+     "price_minus": [
+      0.00226,
+      0.00154,
+      0.00355
+     ]
+    },
+    "cw:J_price": {
+     "level": 0.00808,
+     "realised_minus": [
+      -0.005,
+      -0.0098,
+      -0.00088
+     ],
+     "price_minus": [
+      0.00094,
+      0.00044,
+      0.00171
+     ]
+    },
+    "cw:J_results": {
+     "level": 0.01138,
+     "realised_minus": [
+      -0.0083,
+      -0.01513,
+      -0.00369
+     ],
+     "price_minus": [
+      -0.00236,
+      -0.00448,
+      -0.00119
+     ]
+    },
+    "cw:J_allpairs": {
+     "level": 0.01575,
+     "realised_minus": [
+      -0.01268,
+      -0.02935,
+      -0.00387
+     ],
+     "price_minus": [
+      -0.00673,
+      -0.02076,
+      -0.00022
+     ]
+    },
+    "cw:price_minus_realised": [
+     0.00594,
+     0.00179,
+     0.01125
+    ],
+    "eq:P": {
+     "level": 0.03525,
+     "realised_minus": [
+      0.01677,
+      -0.01595,
+      0.05968
+     ],
+     "price_minus": [
+      0.00761,
+      0.00582,
+      0.00951
+     ]
+    },
+    "eq:J_price": {
+     "level": 0.03842,
+     "realised_minus": [
+      0.0136,
+      -0.01856,
+      0.05566
+     ],
+     "price_minus": [
+      0.00444,
+      0.00155,
+      0.008
+     ]
+    },
+    "eq:J_results": {
+     "level": 0.05427,
+     "realised_minus": [
+      -0.00224,
+      -0.03636,
+      0.04151
+     ],
+     "price_minus": [
+      -0.0114,
+      -0.01778,
+      -0.00647
+     ]
+    },
+    "eq:J_allpairs": {
+     "level": 0.05512,
+     "realised_minus": [
+      -0.0031,
+      -0.03941,
+      0.03969
+     ],
+     "price_minus": [
+      -0.01226,
+      -0.02982,
+      0.00114
+     ]
+    },
+    "eq:price_minus_realised": [
+     -0.00916,
+     -0.0518,
+     0.02378
+    ]
+   }
+  },
+  "curse": {
+   "own:0.25c:any:P": {
+    "won_n": 152,
+    "lost_n": 948,
+    "eq:won": [
+     0.02013,
+     -0.04,
+     0.06686
+    ],
+    "eq:not_won": [
+     -0.00232,
+     -0.02058,
+     0.00991
+    ],
+    "eq:won_minus_not": 0.02245,
+    "eq:won_hit_minus_base": [
+     -0.0196,
+     -0.06653,
+     0.04076
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00439,
+     -0.00785,
+     0.02266
+    ],
+    "cw:won": [
+     0.0314,
+     0.00871,
+     0.09658
+    ],
+    "cw:not_won": [
+     0.00012,
+     -0.00715,
+     0.00527
+    ],
+    "cw:won_minus_not": 0.03128,
+    "cw:won_hit_minus_base": [
+     -0.03018,
+     -0.09705,
+     -0.00757
+    ],
+    "cw:not_won_hit_minus_base": [
+     0.00218,
+     -0.00297,
+     0.00945
+    ],
+    "eq:not_won_at_traded": [
+     -0.00402,
+     -0.02225,
+     0.0082
+    ]
+   },
+   "own:0.25c:any:J_price": {
+    "won_n": 152,
+    "lost_n": 948,
+    "eq:won": [
+     0.02013,
+     -0.04,
+     0.06686
+    ],
+    "eq:not_won": [
+     -0.00232,
+     -0.02058,
+     0.00991
+    ],
+    "eq:won_minus_not": 0.02245,
+    "eq:won_hit_minus_base": [
+     -0.0196,
+     -0.06653,
+     0.04076
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00439,
+     -0.00785,
+     0.02266
+    ],
+    "cw:won": [
+     0.0314,
+     0.00871,
+     0.09658
+    ],
+    "cw:not_won": [
+     0.00012,
+     -0.00715,
+     0.00527
+    ],
+    "cw:won_minus_not": 0.03128,
+    "cw:won_hit_minus_base": [
+     -0.03018,
+     -0.09705,
+     -0.00757
+    ],
+    "cw:not_won_hit_minus_base": [
+     0.00218,
+     -0.00297,
+     0.00945
+    ],
+    "eq:not_won_at_traded": [
+     -0.00402,
+     -0.02225,
+     0.0082
+    ]
+   },
+   "own:0.25c:taker_yes:P": {
+    "won_n": 152,
+    "lost_n": 927,
+    "eq:won": [
+     0.02013,
+     -0.04,
+     0.06686
+    ],
+    "eq:not_won": [
+     -0.00191,
+     -0.02039,
+     0.0103
+    ],
+    "eq:won_minus_not": 0.02204,
+    "eq:won_hit_minus_base": [
+     -0.0196,
+     -0.06653,
+     0.04076
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00399,
+     -0.00824,
+     0.02245
+    ],
+    "cw:won": [
+     0.0314,
+     0.00871,
+     0.09658
+    ],
+    "cw:not_won": [
+     0.00015,
+     -0.00717,
+     0.00535
+    ],
+    "cw:won_minus_not": 0.03125,
+    "cw:won_hit_minus_base": [
+     -0.03018,
+     -0.09705,
+     -0.00757
+    ],
+    "cw:not_won_hit_minus_base": [
+     0.00215,
+     -0.00304,
+     0.00948
+    ],
+    "eq:not_won_at_traded": [
+     -0.00357,
+     -0.022,
+     0.00869
+    ]
+   },
+   "own:0.25c:taker_yes:J_price": {
+    "won_n": 152,
+    "lost_n": 927,
+    "eq:won": [
+     0.02013,
+     -0.04,
+     0.06686
+    ],
+    "eq:not_won": [
+     -0.00191,
+     -0.02039,
+     0.0103
+    ],
+    "eq:won_minus_not": 0.02204,
+    "eq:won_hit_minus_base": [
+     -0.0196,
+     -0.06653,
+     0.04076
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00399,
+     -0.00824,
+     0.02245
+    ],
+    "cw:won": [
+     0.0314,
+     0.00871,
+     0.09658
+    ],
+    "cw:not_won": [
+     0.00015,
+     -0.00717,
+     0.00535
+    ],
+    "cw:won_minus_not": 0.03125,
+    "cw:won_hit_minus_base": [
+     -0.03018,
+     -0.09705,
+     -0.00757
+    ],
+    "cw:not_won_hit_minus_base": [
+     0.00215,
+     -0.00304,
+     0.00948
+    ],
+    "eq:not_won_at_traded": [
+     -0.00357,
+     -0.022,
+     0.00869
+    ]
+   },
+   "own:0.5c:any:P": {
+    "won_n": 42,
+    "lost_n": 1058,
+    "eq:won": [
+     0.04658,
+     -0.03463,
+     0.11121
+    ],
+    "eq:not_won": [
+     0.00147,
+     -0.01575,
+     0.01529
+    ],
+    "eq:won_minus_not": 0.04511,
+    "eq:won_hit_minus_base": [
+     -0.04456,
+     -0.10964,
+     0.0371
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00289,
+     -0.01093,
+     0.0201
+    ],
+    "cw:won": [
+     0.11953,
+     0.02237,
+     0.16799
+    ],
+    "cw:not_won": [
+     0.00367,
+     -0.00297,
+     0.00857
+    ],
+    "cw:won_minus_not": 0.11586,
+    "cw:won_hit_minus_base": [
+     -0.11859,
+     -0.16786,
+     -0.01996
+    ],
+    "cw:not_won_hit_minus_base": [
+     0.001,
+     -0.00391,
+     0.00767
+    ],
+    "eq:not_won_at_traded": [
+     -0.00236,
+     -0.01963,
+     0.01143
+    ]
+   },
+   "own:0.5c:any:J_price": {
+    "won_n": 42,
+    "lost_n": 1058,
+    "eq:won": [
+     0.04658,
+     -0.03463,
+     0.11121
+    ],
+    "eq:not_won": [
+     0.00147,
+     -0.01575,
+     0.01529
+    ],
+    "eq:won_minus_not": 0.04511,
+    "eq:won_hit_minus_base": [
+     -0.04456,
+     -0.10964,
+     0.0371
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00289,
+     -0.01093,
+     0.0201
+    ],
+    "cw:won": [
+     0.11953,
+     0.02237,
+     0.16799
+    ],
+    "cw:not_won": [
+     0.00367,
+     -0.00297,
+     0.00857
+    ],
+    "cw:won_minus_not": 0.11586,
+    "cw:won_hit_minus_base": [
+     -0.11859,
+     -0.16786,
+     -0.01996
+    ],
+    "cw:not_won_hit_minus_base": [
+     0.001,
+     -0.00391,
+     0.00767
+    ],
+    "eq:not_won_at_traded": [
+     -0.00236,
+     -0.01963,
+     0.01143
+    ]
+   },
+   "own:0.5c:taker_yes:P": {
+    "won_n": 42,
+    "lost_n": 1037,
+    "eq:won": [
+     0.04658,
+     -0.03463,
+     0.11121
+    ],
+    "eq:not_won": [
+     0.00187,
+     -0.01588,
+     0.01581
+    ],
+    "eq:won_minus_not": 0.04471,
+    "eq:won_hit_minus_base": [
+     -0.04456,
+     -0.10964,
+     0.0371
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.0025,
+     -0.01143,
+     0.02021
+    ],
+    "cw:won": [
+     0.11953,
+     0.02237,
+     0.16799
+    ],
+    "cw:not_won": [
+     0.00372,
+     -0.00301,
+     0.00873
+    ],
+    "cw:won_minus_not": 0.11581,
+    "cw:won_hit_minus_base": [
+     -0.11859,
+     -0.16786,
+     -0.01996
+    ],
+    "cw:not_won_hit_minus_base": [
+     0.00096,
+     -0.00406,
+     0.00772
+    ],
+    "eq:not_won_at_traded": [
+     -0.00192,
+     -0.01966,
+     0.01195
+    ]
+   },
+   "own:0.5c:taker_yes:J_price": {
+    "won_n": 42,
+    "lost_n": 1037,
+    "eq:won": [
+     0.04658,
+     -0.03463,
+     0.11121
+    ],
+    "eq:not_won": [
+     0.00187,
+     -0.01588,
+     0.01581
+    ],
+    "eq:won_minus_not": 0.04471,
+    "eq:won_hit_minus_base": [
+     -0.04456,
+     -0.10964,
+     0.0371
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.0025,
+     -0.01143,
+     0.02021
+    ],
+    "cw:won": [
+     0.11953,
+     0.02237,
+     0.16799
+    ],
+    "cw:not_won": [
+     0.00372,
+     -0.00301,
+     0.00873
+    ],
+    "cw:won_minus_not": 0.11581,
+    "cw:won_hit_minus_base": [
+     -0.11859,
+     -0.16786,
+     -0.01996
+    ],
+    "cw:not_won_hit_minus_base": [
+     0.00096,
+     -0.00406,
+     0.00772
+    ],
+    "eq:not_won_at_traded": [
+     -0.00192,
+     -0.01966,
+     0.01195
+    ]
+   },
+   "own:1c:any:P": {
+    "won_n": 7,
+    "lost_n": 1093,
+    "eq:won": [
+     0.06569,
+     0.03637,
+     0.10452
+    ],
+    "eq:not_won": [
+     0.00766,
+     -0.01041,
+     0.02286
+    ],
+    "eq:won_minus_not": 0.05803,
+    "eq:won_hit_minus_base": [
+     -0.05779,
+     -0.09774,
+     -0.02759
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00145,
+     -0.01376,
+     0.01953
+    ],
+    "cw:won": [
+     0.03245,
+     0.01658,
+     0.09647
+    ],
+    "cw:not_won": [
+     0.00956,
+     0.00248,
+     0.01487
+    ],
+    "cw:won_minus_not": 0.02289,
+    "cw:won_hit_minus_base": [
+     -0.02351,
+     -0.08944,
+     -0.00717
+    ],
+    "cw:not_won_hit_minus_base": [
+     -8e-05,
+     -0.00542,
+     0.007
+    ],
+    "eq:not_won_at_traded": [
+     -0.00083,
+     -0.01887,
+     0.01433
+    ]
+   },
+   "own:1c:any:J_price": {
+    "won_n": 7,
+    "lost_n": 1093,
+    "eq:won": [
+     0.06569,
+     0.03637,
+     0.10452
+    ],
+    "eq:not_won": [
+     0.00766,
+     -0.01041,
+     0.02286
+    ],
+    "eq:won_minus_not": 0.05803,
+    "eq:won_hit_minus_base": [
+     -0.05779,
+     -0.09774,
+     -0.02759
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00145,
+     -0.01376,
+     0.01953
+    ],
+    "cw:won": [
+     0.03245,
+     0.01658,
+     0.09647
+    ],
+    "cw:not_won": [
+     0.00956,
+     0.00248,
+     0.01487
+    ],
+    "cw:won_minus_not": 0.02289,
+    "cw:won_hit_minus_base": [
+     -0.02351,
+     -0.08944,
+     -0.00717
+    ],
+    "cw:not_won_hit_minus_base": [
+     -8e-05,
+     -0.00542,
+     0.007
+    ],
+    "eq:not_won_at_traded": [
+     -0.00083,
+     -0.01887,
+     0.01433
+    ]
+   },
+   "own:1c:taker_yes:P": {
+    "won_n": 7,
+    "lost_n": 1072,
+    "eq:won": [
+     0.06569,
+     0.03637,
+     0.10452
+    ],
+    "eq:not_won": [
+     0.00807,
+     -0.01028,
+     0.02344
+    ],
+    "eq:won_minus_not": 0.05762,
+    "eq:won_hit_minus_base": [
+     -0.05779,
+     -0.09774,
+     -0.02759
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00105,
+     -0.0143,
+     0.01938
+    ],
+    "cw:won": [
+     0.03245,
+     0.01658,
+     0.09647
+    ],
+    "cw:not_won": [
+     0.00962,
+     0.00251,
+     0.01493
+    ],
+    "cw:won_minus_not": 0.02283,
+    "cw:won_hit_minus_base": [
+     -0.02351,
+     -0.08944,
+     -0.00717
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00015,
+     -0.00547,
+     0.007
+    ],
+    "eq:not_won_at_traded": [
+     -0.00038,
+     -0.01866,
+     0.01493
+    ]
+   },
+   "own:1c:taker_yes:J_price": {
+    "won_n": 7,
+    "lost_n": 1072,
+    "eq:won": [
+     0.06569,
+     0.03637,
+     0.10452
+    ],
+    "eq:not_won": [
+     0.00807,
+     -0.01028,
+     0.02344
+    ],
+    "eq:won_minus_not": 0.05762,
+    "eq:won_hit_minus_base": [
+     -0.05779,
+     -0.09774,
+     -0.02759
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00105,
+     -0.0143,
+     0.01938
+    ],
+    "cw:won": [
+     0.03245,
+     0.01658,
+     0.09647
+    ],
+    "cw:not_won": [
+     0.00962,
+     0.00251,
+     0.01493
+    ],
+    "cw:won_minus_not": 0.02283,
+    "cw:won_hit_minus_base": [
+     -0.02351,
+     -0.08944,
+     -0.00717
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00015,
+     -0.00547,
+     0.007
+    ],
+    "eq:not_won_at_traded": [
+     -0.00038,
+     -0.01866,
+     0.01493
+    ]
+   },
+   "shared:0.25c:any:P": {
+    "won_n": 55,
+    "lost_n": 42,
+    "eq:won": [
+     -0.03275,
+     -0.10625,
+     0.02539
+    ],
+    "eq:not_won": [
+     0.00688,
+     -0.00403,
+     0.02177
+    ],
+    "eq:won_minus_not": -0.03963,
+    "eq:won_hit_minus_base": [
+     0.0336,
+     -0.02479,
+     0.10726
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00478,
+     -0.01998,
+     0.00629
+    ],
+    "cw:won": [
+     0.0112,
+     -0.00429,
+     0.02265
+    ],
+    "cw:not_won": [
+     0.0039,
+     0.00284,
+     0.00595
+    ],
+    "cw:won_minus_not": 0.0073,
+    "cw:won_hit_minus_base": [
+     -0.00943,
+     -0.02103,
+     0.00609
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00155,
+     -0.00367,
+     -0.00047
+    ],
+    "eq:not_won_at_traded": [
+     0.0052,
+     -0.00556,
+     0.01947
+    ]
+   },
+   "shared:0.25c:any:J_price": {
+    "won_n": 33,
+    "lost_n": 64,
+    "eq:won": [
+     -0.06681,
+     -0.18221,
+     0.02204
+    ],
+    "eq:not_won": [
+     0.01698,
+     0.00502,
+     0.03265
+    ],
+    "eq:won_minus_not": -0.08379,
+    "eq:won_hit_minus_base": [
+     0.06743,
+     -0.02198,
+     0.18293
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.01536,
+     -0.03142,
+     -0.00318
+    ],
+    "cw:won": [
+     0.00983,
+     -0.02623,
+     0.02996
+    ],
+    "cw:not_won": [
+     0.0067,
+     0.00469,
+     0.00997
+    ],
+    "cw:won_minus_not": 0.00313,
+    "cw:won_hit_minus_base": [
+     -0.0083,
+     -0.02871,
+     0.0278
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00444,
+     -0.00783,
+     -0.00237
+    ],
+    "eq:not_won_at_traded": [
+     0.01294,
+     0.00173,
+     0.0277
+    ]
+   },
+   "shared:0.25c:taker_yes:P": {
+    "won_n": 55,
+    "lost_n": 42,
+    "eq:won": [
+     -0.03275,
+     -0.10625,
+     0.02539
+    ],
+    "eq:not_won": [
+     0.00688,
+     -0.00403,
+     0.02177
+    ],
+    "eq:won_minus_not": -0.03963,
+    "eq:won_hit_minus_base": [
+     0.0336,
+     -0.02479,
+     0.10726
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00478,
+     -0.01998,
+     0.00629
+    ],
+    "cw:won": [
+     0.0112,
+     -0.00429,
+     0.02265
+    ],
+    "cw:not_won": [
+     0.0039,
+     0.00284,
+     0.00595
+    ],
+    "cw:won_minus_not": 0.0073,
+    "cw:won_hit_minus_base": [
+     -0.00943,
+     -0.02103,
+     0.00609
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00155,
+     -0.00367,
+     -0.00047
+    ],
+    "eq:not_won_at_traded": [
+     0.0052,
+     -0.00556,
+     0.01947
+    ]
+   },
+   "shared:0.25c:taker_yes:J_price": {
+    "won_n": 33,
+    "lost_n": 64,
+    "eq:won": [
+     -0.06681,
+     -0.18221,
+     0.02204
+    ],
+    "eq:not_won": [
+     0.01698,
+     0.00502,
+     0.03265
+    ],
+    "eq:won_minus_not": -0.08379,
+    "eq:won_hit_minus_base": [
+     0.06743,
+     -0.02198,
+     0.18293
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.01536,
+     -0.03142,
+     -0.00318
+    ],
+    "cw:won": [
+     0.00983,
+     -0.02623,
+     0.02996
+    ],
+    "cw:not_won": [
+     0.0067,
+     0.00469,
+     0.00997
+    ],
+    "cw:won_minus_not": 0.00313,
+    "cw:won_hit_minus_base": [
+     -0.0083,
+     -0.02871,
+     0.0278
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00444,
+     -0.00783,
+     -0.00237
+    ],
+    "eq:not_won_at_traded": [
+     0.01294,
+     0.00173,
+     0.0277
+    ]
+   },
+   "shared:0.5c:any:P": {
+    "won_n": 39,
+    "lost_n": 58,
+    "eq:won": [
+     -0.02319,
+     -0.10833,
+     0.05084
+    ],
+    "eq:not_won": [
+     -0.00647,
+     -0.0438,
+     0.01714
+    ],
+    "eq:won_minus_not": -0.01672,
+    "eq:won_hit_minus_base": [
+     0.02595,
+     -0.04856,
+     0.11132
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.01096,
+     -0.01284,
+     0.04829
+    ],
+    "cw:won": [
+     0.01199,
+     -0.01515,
+     0.03756
+    ],
+    "cw:not_won": [
+     0.00765,
+     0.00623,
+     0.01019
+    ],
+    "cw:won_minus_not": 0.00434,
+    "cw:won_hit_minus_base": [
+     -0.008,
+     -0.03404,
+     0.01892
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00294,
+     -0.00557,
+     -0.00146
+    ],
+    "eq:not_won_at_traded": [
+     -0.00975,
+     -0.04696,
+     0.01357
+    ]
+   },
+   "shared:0.5c:any:J_price": {
+    "won_n": 21,
+    "lost_n": 76,
+    "eq:won": [
+     -0.06697,
+     -0.22704,
+     0.05733
+    ],
+    "eq:not_won": [
+     0.00612,
+     -0.01977,
+     0.02877
+    ],
+    "eq:won_minus_not": -0.07309,
+    "eq:won_hit_minus_base": [
+     0.06934,
+     -0.0557,
+     0.22962
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00205,
+     -0.02493,
+     0.02413
+    ],
+    "cw:won": [
+     0.00891,
+     -0.07995,
+     0.05757
+    ],
+    "cw:not_won": [
+     0.0096,
+     0.00746,
+     0.01317
+    ],
+    "cw:won_minus_not": -0.00069,
+    "cw:won_hit_minus_base": [
+     -0.00555,
+     -0.05464,
+     0.08331
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00497,
+     -0.00869,
+     -0.00276
+    ],
+    "eq:not_won_at_traded": [
+     0.00046,
+     -0.02523,
+     0.02261
+    ]
+   },
+   "shared:0.5c:taker_yes:P": {
+    "won_n": 39,
+    "lost_n": 58,
+    "eq:won": [
+     -0.02319,
+     -0.10833,
+     0.05084
+    ],
+    "eq:not_won": [
+     -0.00647,
+     -0.0438,
+     0.01714
+    ],
+    "eq:won_minus_not": -0.01672,
+    "eq:won_hit_minus_base": [
+     0.02595,
+     -0.04856,
+     0.11132
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.01096,
+     -0.01284,
+     0.04829
+    ],
+    "cw:won": [
+     0.01199,
+     -0.01515,
+     0.03756
+    ],
+    "cw:not_won": [
+     0.00765,
+     0.00623,
+     0.01019
+    ],
+    "cw:won_minus_not": 0.00434,
+    "cw:won_hit_minus_base": [
+     -0.008,
+     -0.03404,
+     0.01892
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00294,
+     -0.00557,
+     -0.00146
+    ],
+    "eq:not_won_at_traded": [
+     -0.00975,
+     -0.04696,
+     0.01357
+    ]
+   },
+   "shared:0.5c:taker_yes:J_price": {
+    "won_n": 21,
+    "lost_n": 76,
+    "eq:won": [
+     -0.06697,
+     -0.22704,
+     0.05733
+    ],
+    "eq:not_won": [
+     0.00612,
+     -0.01977,
+     0.02877
+    ],
+    "eq:won_minus_not": -0.07309,
+    "eq:won_hit_minus_base": [
+     0.06934,
+     -0.0557,
+     0.22962
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00205,
+     -0.02493,
+     0.02413
+    ],
+    "cw:won": [
+     0.00891,
+     -0.07995,
+     0.05757
+    ],
+    "cw:not_won": [
+     0.0096,
+     0.00746,
+     0.01317
+    ],
+    "cw:won_minus_not": -0.00069,
+    "cw:won_hit_minus_base": [
+     -0.00555,
+     -0.05464,
+     0.08331
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00497,
+     -0.00869,
+     -0.00276
+    ],
+    "eq:not_won_at_traded": [
+     0.00046,
+     -0.02523,
+     0.02261
+    ]
+   },
+   "shared:1c:any:P": {
+    "won_n": 24,
+    "lost_n": 73,
+    "eq:won": [
+     -0.01218,
+     -0.13145,
+     0.09216
+    ],
+    "eq:not_won": [
+     -0.00693,
+     -0.04341,
+     0.02111
+    ],
+    "eq:won_minus_not": -0.00525,
+    "eq:won_hit_minus_base": [
+     0.01904,
+     -0.08563,
+     0.13865
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.01612,
+     -0.01194,
+     0.0526
+    ],
+    "cw:won": [
+     0.01622,
+     -0.08316,
+     0.06777
+    ],
+    "cw:not_won": [
+     0.01297,
+     0.01154,
+     0.01555
+    ],
+    "cw:won_minus_not": 0.00325,
+    "cw:won_hit_minus_base": [
+     -0.00818,
+     -0.06004,
+     0.09137
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00347,
+     -0.00614,
+     -0.00199
+    ],
+    "eq:not_won_at_traded": [
+     -0.0139,
+     -0.0503,
+     0.01423
+    ]
+   },
+   "shared:1c:any:J_price": {
+    "won_n": 12,
+    "lost_n": 85,
+    "eq:won": [
+     -0.06199,
+     -0.30133,
+     0.13311
+    ],
+    "eq:not_won": [
+     0.0028,
+     -0.03141,
+     0.02962
+    ],
+    "eq:won_minus_not": -0.06479,
+    "eq:won_hit_minus_base": [
+     0.06832,
+     -0.12716,
+     0.30782
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00605,
+     -0.02099,
+     0.04033
+    ],
+    "cw:won": [
+     -0.0493,
+     -0.3831,
+     0.11449
+    ],
+    "cw:not_won": [
+     0.01521,
+     0.01304,
+     0.0193
+    ],
+    "cw:won_minus_not": -0.06451,
+    "cw:won_hit_minus_base": [
+     0.05618,
+     -0.10819,
+     0.39058
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00579,
+     -0.01001,
+     -0.00353
+    ],
+    "eq:not_won_at_traded": [
+     -0.00686,
+     -0.04111,
+     0.01956
+    ]
+   },
+   "shared:1c:taker_yes:P": {
+    "won_n": 24,
+    "lost_n": 73,
+    "eq:won": [
+     -0.01218,
+     -0.13145,
+     0.09216
+    ],
+    "eq:not_won": [
+     -0.00693,
+     -0.04341,
+     0.02111
+    ],
+    "eq:won_minus_not": -0.00525,
+    "eq:won_hit_minus_base": [
+     0.01904,
+     -0.08563,
+     0.13865
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.01612,
+     -0.01194,
+     0.0526
+    ],
+    "cw:won": [
+     0.01622,
+     -0.08316,
+     0.06777
+    ],
+    "cw:not_won": [
+     0.01297,
+     0.01154,
+     0.01555
+    ],
+    "cw:won_minus_not": 0.00325,
+    "cw:won_hit_minus_base": [
+     -0.00818,
+     -0.06004,
+     0.09137
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00347,
+     -0.00614,
+     -0.00199
+    ],
+    "eq:not_won_at_traded": [
+     -0.0139,
+     -0.0503,
+     0.01423
+    ]
+   },
+   "shared:1c:taker_yes:J_price": {
+    "won_n": 12,
+    "lost_n": 85,
+    "eq:won": [
+     -0.06199,
+     -0.30133,
+     0.13311
+    ],
+    "eq:not_won": [
+     0.0028,
+     -0.03141,
+     0.02962
+    ],
+    "eq:won_minus_not": -0.06479,
+    "eq:won_hit_minus_base": [
+     0.06832,
+     -0.12716,
+     0.30782
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00605,
+     -0.02099,
+     0.04033
+    ],
+    "cw:won": [
+     -0.0493,
+     -0.3831,
+     0.11449
+    ],
+    "cw:not_won": [
+     0.01521,
+     0.01304,
+     0.0193
+    ],
+    "cw:won_minus_not": -0.06451,
+    "cw:won_hit_minus_base": [
+     0.05618,
+     -0.10819,
+     0.39058
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00579,
+     -0.01001,
+     -0.00353
+    ],
+    "eq:not_won_at_traded": [
+     -0.00686,
+     -0.04111,
+     0.01956
+    ]
+   }
+  },
+  "night": {
+   "own:P": {
+    "won": 7,
+    "nights": 6,
+    "nights_lost": 0,
+    "total_net": 0.46,
+    "collateral": 6.5,
+    "coll_per_dollar": 14.2,
+    "mean_night_coll": 1.1,
+    "worst_night": "2026-12-16",
+    "worst_pnl": 0.015,
+    "worst_n": 1,
+    "worst_losers": 0,
+    "worst_gross_loss": 0,
+    "best_night": 0.166
+   },
+   "own:J_price": {
+    "won": 7,
+    "nights": 6,
+    "nights_lost": 0,
+    "total_net": 0.46,
+    "collateral": 6.5,
+    "coll_per_dollar": 14.2,
+    "mean_night_coll": 1.1,
+    "worst_night": "2026-12-16",
+    "worst_pnl": 0.015,
+    "worst_n": 1,
+    "worst_losers": 0,
+    "worst_gross_loss": 0,
+    "best_night": 0.166
+   },
+   "shared:P": {
+    "won": 24,
+    "nights": 14,
+    "nights_lost": 3,
+    "total_net": -0.251,
+    "collateral": 18.2,
+    "coll_per_dollar": null,
+    "mean_night_coll": 1.3,
+    "worst_night": "2026-11-09",
+    "worst_pnl": -0.872,
+    "worst_n": 2,
+    "worst_losers": 1,
+    "worst_gross_loss": 0.959,
+    "best_night": 0.498,
+    "top_leg": "KXNBA3PT-26NOV09LALATL-LALLDONCIC77-3 yes",
+    "top_leg_losers": 1,
+    "top_leg_share": 1.0,
+    "top_leg_in_n": 1
+   },
+   "shared:J_price": {
+    "won": 12,
+    "nights": 11,
+    "nights_lost": 3,
+    "total_net": -0.691,
+    "collateral": 9.7,
+    "coll_per_dollar": null,
+    "mean_night_coll": 0.9,
+    "worst_night": "2026-11-09",
+    "worst_pnl": -0.95,
+    "worst_n": 1,
+    "worst_losers": 1,
+    "worst_gross_loss": 0.95,
+    "best_night": 0.338,
+    "top_leg": "KXNBA3PT-26NOV09LALATL-LALLDONCIC77-3 yes",
+    "top_leg_losers": 1,
+    "top_leg_share": 1.0,
+    "top_leg_in_n": 1
+   },
+   "both:P": {
+    "won": 31,
+    "nights": 17,
+    "nights_lost": 3,
+    "total_net": 0.209,
+    "collateral": 24.8,
+    "coll_per_dollar": 118.6,
+    "mean_night_coll": 1.5,
+    "worst_night": "2026-11-09",
+    "worst_pnl": -0.872,
+    "worst_n": 2,
+    "worst_losers": 1,
+    "worst_gross_loss": 0.959,
+    "best_night": 0.498,
+    "top_leg": "KXNBA3PT-26NOV09LALATL-LALLDONCIC77-3 yes",
+    "top_leg_losers": 1,
+    "top_leg_share": 1.0,
+    "top_leg_in_n": 1
+   },
+   "both:J_price": {
+    "won": 19,
+    "nights": 14,
+    "nights_lost": 3,
+    "total_net": -0.231,
+    "collateral": 16.2,
+    "coll_per_dollar": null,
+    "mean_night_coll": 1.2,
+    "worst_night": "2026-11-09",
+    "worst_pnl": -0.95,
+    "worst_n": 1,
+    "worst_losers": 1,
+    "worst_gross_loss": 0.95,
+    "best_night": 0.338,
+    "top_leg": "KXNBA3PT-26NOV09LALATL-LALLDONCIC77-3 yes",
+    "top_leg_losers": 1,
+    "top_leg_share": 1.0,
+    "top_leg_in_n": 1
+   }
+  }
+ },
+ "carried": {
+  "markup": {
+   "own:all": {
+    "n": 1410,
+    "median": 0.00074,
+    "mean_cw": [
+     0.00081,
+     0.00062,
+     0.00104
+    ],
+    "mean_eq": [
+     0.00179,
+     0.00143,
+     0.00216
+    ],
+    "price": [
+     0.00625,
+     0.00463,
+     0.00801
+    ],
+    "P": [
+     0.00543,
+     0.00394,
+     0.00703
+    ],
+    "hit": [
+     0.0046,
+     0.00069,
+     0.00971
+    ]
+   },
+   "own:8-9": {
+    "n": 502,
+    "median": 0.00129,
+    "mean_cw": [
+     0.00097,
+     0.00072,
+     0.0013
+    ],
+    "mean_eq": [
+     0.00285,
+     0.00194,
+     0.00391
+    ],
+    "price": [
+     0.01549,
+     0.01022,
+     0.02285
+    ],
+    "P": [
+     0.01452,
+     0.00946,
+     0.02155
+    ],
+    "hit": [
+     0.00397,
+     0.00079,
+     0.00864
+    ]
+   },
+   "own:10-11": {
+    "n": 420,
+    "median": 0.00069,
+    "mean_cw": [
+     0.00081,
+     0.0006,
+     0.00101
+    ],
+    "mean_eq": [
+     0.00131,
+     0.00106,
+     0.0016
+    ],
+    "price": [
+     0.00604,
+     0.00474,
+     0.00803
+    ],
+    "P": [
+     0.00522,
+     0.00394,
+     0.00714
+    ],
+    "hit": [
+     0.00692,
+     0.00058,
+     0.01609
+    ]
+   },
+   "own:12+": {
+    "n": 488,
+    "median": 0.00052,
+    "mean_cw": [
+     0.00076,
+     0.00046,
+     0.00113
+    ],
+    "mean_eq": [
+     0.00111,
+     0.00083,
+     0.00145
+    ],
+    "price": [
+     0.00331,
+     0.0017,
+     0.0055
+    ],
+    "P": [
+     0.00255,
+     0.00122,
+     0.0044
+    ],
+    "hit": [
+     0.00374,
+     0.00014,
+     0.01042
+    ]
+   },
+   "shared:all": {
+    "n": 513,
+    "median": 0.00297,
+    "mean_cw": [
+     0.00162,
+     0.00106,
+     0.00222
+    ],
+    "mean_eq": [
+     0.00703,
+     0.006,
+     0.00806
+    ],
+    "price": [
+     0.00712,
+     0.00584,
+     0.00852
+    ],
+    "P": [
+     0.0055,
+     0.00413,
+     0.00693
+    ],
+    "hit": [
+     0.00371,
+     0.00174,
+     0.00651
+    ]
+   },
+   "shared:8-9": {
+    "n": 89,
+    "median": 0.00557,
+    "mean_cw": [
+     0.00325,
+     0.0022,
+     0.00539
+    ],
+    "mean_eq": [
+     0.0097,
+     0.00731,
+     0.01247
+    ],
+    "price": [
+     0.01406,
+     0.00879,
+     0.02516
+    ],
+    "P": [
+     0.01081,
+     0.00654,
+     0.01974
+    ],
+    "hit": [
+     0.01175,
+     0.00237,
+     0.03238
+    ]
+   },
+   "shared:10-11": {
+    "n": 69,
+    "median": 0.00375,
+    "mean_cw": [
+     0.00175,
+     0.00121,
+     0.00252
+    ],
+    "mean_eq": [
+     0.01093,
+     0.00851,
+     0.01432
+    ],
+    "price": [
+     0.01018,
+     0.00687,
+     0.01517
+    ],
+    "P": [
+     0.00842,
+     0.00547,
+     0.01293
+    ],
+    "hit": [
+     0.00951,
+     0.00194,
+     0.02124
+    ]
+   },
+   "shared:12+": {
+    "n": 355,
+    "median": 0.00256,
+    "mean_cw": [
+     0.0014,
+     0.00079,
+     0.00212
+    ],
+    "mean_eq": [
+     0.00563,
+     0.00454,
+     0.0068
+    ],
+    "price": [
+     0.00594,
+     0.00454,
+     0.00736
+    ],
+    "P": [
+     0.00454,
+     0.0029,
+     0.0062
+    ],
+    "hit": [
+     0.00213,
+     0.00053,
+     0.00465
+    ]
+   }
+  },
+  "corr": {
+   "own": {
+    "n": 1410,
+    "yes": 29.0,
+    "cw:P": {
+     "level": 0.00543,
+     "realised_minus": [
+      -0.00083,
+      -0.00501,
+      0.00459
+     ],
+     "price_minus": [
+      0.00081,
+      0.00062,
+      0.00104
+     ]
+    },
+    "cw:J_price": {
+     "level": 0.00543,
+     "realised_minus": [
+      -0.00083,
+      -0.00501,
+      0.00459
+     ],
+     "price_minus": [
+      0.00081,
+      0.00062,
+      0.00104
+     ]
+    },
+    "cw:J_results": {
+     "level": 0.00543,
+     "realised_minus": [
+      -0.00083,
+      -0.00501,
+      0.00459
+     ],
+     "price_minus": [
+      0.00081,
+      0.00062,
+      0.00104
+     ]
+    },
+    "cw:J_allpairs": {
+     "level": 0.00543,
+     "realised_minus": [
+      -0.00083,
+      -0.00501,
+      0.00459
+     ],
+     "price_minus": [
+      0.00081,
+      0.00062,
+      0.00104
+     ]
+    },
+    "cw:price_minus_realised": [
+     0.00165,
+     -0.00382,
+     0.00592
+    ],
+    "eq:P": {
+     "level": 0.02006,
+     "realised_minus": [
+      0.0005,
+      -0.01324,
+      0.01631
+     ],
+     "price_minus": [
+      0.00179,
+      0.00143,
+      0.00216
+     ]
+    },
+    "eq:J_price": {
+     "level": 0.02006,
+     "realised_minus": [
+      0.0005,
+      -0.01324,
+      0.01631
+     ],
+     "price_minus": [
+      0.00179,
+      0.00143,
+      0.00216
+     ]
+    },
+    "eq:J_results": {
+     "level": 0.02006,
+     "realised_minus": [
+      0.0005,
+      -0.01324,
+      0.01631
+     ],
+     "price_minus": [
+      0.00179,
+      0.00143,
+      0.00216
+     ]
+    },
+    "eq:J_allpairs": {
+     "level": 0.02006,
+     "realised_minus": [
+      0.0005,
+      -0.01324,
+      0.01631
+     ],
+     "price_minus": [
+      0.00179,
+      0.00143,
+      0.00216
+     ]
+    },
+    "eq:price_minus_realised": [
+     0.00129,
+     -0.01448,
+     0.015
+    ]
+   },
+   "shared": {
+    "n": 513,
+    "yes": 18.07,
+    "cw:P": {
+     "level": 0.0055,
+     "realised_minus": [
+      -0.00179,
+      -0.00419,
+      0.00133
+     ],
+     "price_minus": [
+      0.00162,
+      0.00106,
+      0.00222
+     ]
+    },
+    "cw:J_price": {
+     "level": 0.00665,
+     "realised_minus": [
+      -0.00294,
+      -0.00541,
+      0.00011
+     ],
+     "price_minus": [
+      0.00046,
+      1e-05,
+      0.00091
+     ]
+    },
+    "cw:J_results": {
+     "level": 0.01168,
+     "realised_minus": [
+      -0.00797,
+      -0.01165,
+      -0.00454
+     ],
+     "price_minus": [
+      -0.00457,
+      -0.00725,
+      -0.00275
+     ]
+    },
+    "cw:J_allpairs": {
+     "level": 0.04657,
+     "realised_minus": [
+      -0.04286,
+      -0.06648,
+      -0.02432
+     ],
+     "price_minus": [
+      -0.03946,
+      -0.06305,
+      -0.0208
+     ]
+    },
+    "cw:price_minus_realised": [
+     0.00341,
+     0.00056,
+     0.00562
+    ],
+    "eq:P": {
+     "level": 0.02904,
+     "realised_minus": [
+      0.00822,
+      -0.00438,
+      0.02276
+     ],
+     "price_minus": [
+      0.00703,
+      0.006,
+      0.00806
+     ]
+    },
+    "eq:J_price": {
+     "level": 0.03336,
+     "realised_minus": [
+      0.00391,
+      -0.00871,
+      0.01834
+     ],
+     "price_minus": [
+      0.00271,
+      0.00109,
+      0.0044
+     ]
+    },
+    "eq:J_results": {
+     "level": 0.05106,
+     "realised_minus": [
+      -0.01379,
+      -0.02736,
+      0.00119
+     ],
+     "price_minus": [
+      -0.01498,
+      -0.01879,
+      -0.01177
+     ]
+    },
+    "eq:J_allpairs": {
+     "level": 0.09485,
+     "realised_minus": [
+      -0.05758,
+      -0.07899,
+      -0.03697
+     ],
+     "price_minus": [
+      -0.05878,
+      -0.07755,
+      -0.04207
+     ]
+    },
+    "eq:price_minus_realised": [
+     -0.00119,
+     -0.01561,
+     0.01123
+    ]
+   }
+  },
+  "curse": {
+   "own:0.25c:any:P": {
+    "won_n": 216,
+    "lost_n": 1194,
+    "eq:won": [
+     0.00602,
+     -0.05614,
+     0.05867
+    ],
+    "eq:not_won": [
+     0.00045,
+     -0.01318,
+     0.01024
+    ],
+    "eq:won_minus_not": 0.00557,
+    "eq:won_hit_minus_base": [
+     -0.00552,
+     -0.05829,
+     0.05674
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00159,
+     -0.00821,
+     0.01522
+    ],
+    "cw:won": [
+     0.02737,
+     0.00621,
+     0.06409
+    ],
+    "cw:not_won": [
+     0.00125,
+     -0.0042,
+     0.00528
+    ],
+    "cw:won_minus_not": 0.02612,
+    "cw:won_hit_minus_base": [
+     -0.02607,
+     -0.06373,
+     -0.00488
+    ],
+    "cw:not_won_hit_minus_base": [
+     0.00105,
+     -0.00298,
+     0.0065
+    ],
+    "eq:not_won_at_traded": [
+     -0.0013,
+     -0.01496,
+     0.00847
+    ]
+   },
+   "own:0.25c:any:J_price": {
+    "won_n": 216,
+    "lost_n": 1194,
+    "eq:won": [
+     0.00602,
+     -0.05614,
+     0.05867
+    ],
+    "eq:not_won": [
+     0.00045,
+     -0.01318,
+     0.01024
+    ],
+    "eq:won_minus_not": 0.00557,
+    "eq:won_hit_minus_base": [
+     -0.00552,
+     -0.05829,
+     0.05674
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00159,
+     -0.00821,
+     0.01522
+    ],
+    "cw:won": [
+     0.02737,
+     0.00621,
+     0.06409
+    ],
+    "cw:not_won": [
+     0.00125,
+     -0.0042,
+     0.00528
+    ],
+    "cw:won_minus_not": 0.02612,
+    "cw:won_hit_minus_base": [
+     -0.02607,
+     -0.06373,
+     -0.00488
+    ],
+    "cw:not_won_hit_minus_base": [
+     0.00105,
+     -0.00298,
+     0.0065
+    ],
+    "eq:not_won_at_traded": [
+     -0.0013,
+     -0.01496,
+     0.00847
+    ]
+   },
+   "own:0.25c:taker_yes:P": {
+    "won_n": 216,
+    "lost_n": 1169,
+    "eq:won": [
+     0.00602,
+     -0.05614,
+     0.05867
+    ],
+    "eq:not_won": [
+     0.00075,
+     -0.01337,
+     0.01053
+    ],
+    "eq:won_minus_not": 0.00527,
+    "eq:won_hit_minus_base": [
+     -0.00552,
+     -0.05829,
+     0.05674
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00131,
+     -0.00847,
+     0.0154
+    ],
+    "cw:won": [
+     0.02737,
+     0.00621,
+     0.06409
+    ],
+    "cw:not_won": [
+     0.00127,
+     -0.00425,
+     0.00534
+    ],
+    "cw:won_minus_not": 0.0261,
+    "cw:won_hit_minus_base": [
+     -0.02607,
+     -0.06373,
+     -0.00488
+    ],
+    "cw:not_won_hit_minus_base": [
+     0.00104,
+     -0.00303,
+     0.00655
+    ],
+    "eq:not_won_at_traded": [
+     -0.00097,
+     -0.01508,
+     0.00876
+    ]
+   },
+   "own:0.25c:taker_yes:J_price": {
+    "won_n": 216,
+    "lost_n": 1169,
+    "eq:won": [
+     0.00602,
+     -0.05614,
+     0.05867
+    ],
+    "eq:not_won": [
+     0.00075,
+     -0.01337,
+     0.01053
+    ],
+    "eq:won_minus_not": 0.00527,
+    "eq:won_hit_minus_base": [
+     -0.00552,
+     -0.05829,
+     0.05674
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00131,
+     -0.00847,
+     0.0154
+    ],
+    "cw:won": [
+     0.02737,
+     0.00621,
+     0.06409
+    ],
+    "cw:not_won": [
+     0.00127,
+     -0.00425,
+     0.00534
+    ],
+    "cw:won_minus_not": 0.0261,
+    "cw:won_hit_minus_base": [
+     -0.02607,
+     -0.06373,
+     -0.00488
+    ],
+    "cw:not_won_hit_minus_base": [
+     0.00104,
+     -0.00303,
+     0.00655
+    ],
+    "eq:not_won_at_traded": [
+     -0.00097,
+     -0.01508,
+     0.00876
+    ]
+   },
+   "own:0.5c:any:P": {
+    "won_n": 70,
+    "lost_n": 1340,
+    "eq:won": [
+     -0.01049,
+     -0.10919,
+     0.09279
+    ],
+    "eq:not_won": [
+     0.00446,
+     -0.00939,
+     0.01518
+    ],
+    "eq:won_minus_not": -0.01495,
+    "eq:won_hit_minus_base": [
+     0.01227,
+     -0.09129,
+     0.11116
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00011,
+     -0.01083,
+     0.01371
+    ],
+    "cw:won": [
+     0.08333,
+     -0.00125,
+     0.13696
+    ],
+    "cw:not_won": [
+     0.00469,
+     -0.00067,
+     0.00857
+    ],
+    "cw:won_minus_not": 0.07864,
+    "cw:won_hit_minus_base": [
+     -0.08177,
+     -0.13612,
+     0.00395
+    ],
+    "cw:not_won_hit_minus_base": [
+     -1e-05,
+     -0.0039,
+     0.00537
+    ],
+    "eq:not_won_at_traded": [
+     0.00059,
+     -0.01321,
+     0.0113
+    ]
+   },
+   "own:0.5c:any:J_price": {
+    "won_n": 70,
+    "lost_n": 1340,
+    "eq:won": [
+     -0.01049,
+     -0.10919,
+     0.09279
+    ],
+    "eq:not_won": [
+     0.00446,
+     -0.00939,
+     0.01518
+    ],
+    "eq:won_minus_not": -0.01495,
+    "eq:won_hit_minus_base": [
+     0.01227,
+     -0.09129,
+     0.11116
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00011,
+     -0.01083,
+     0.01371
+    ],
+    "cw:won": [
+     0.08333,
+     -0.00125,
+     0.13696
+    ],
+    "cw:not_won": [
+     0.00469,
+     -0.00067,
+     0.00857
+    ],
+    "cw:won_minus_not": 0.07864,
+    "cw:won_hit_minus_base": [
+     -0.08177,
+     -0.13612,
+     0.00395
+    ],
+    "cw:not_won_hit_minus_base": [
+     -1e-05,
+     -0.0039,
+     0.00537
+    ],
+    "eq:not_won_at_traded": [
+     0.00059,
+     -0.01321,
+     0.0113
+    ]
+   },
+   "own:0.5c:taker_yes:P": {
+    "won_n": 70,
+    "lost_n": 1315,
+    "eq:won": [
+     -0.01049,
+     -0.10919,
+     0.09279
+    ],
+    "eq:not_won": [
+     0.00476,
+     -0.00919,
+     0.01582
+    ],
+    "eq:won_minus_not": -0.01525,
+    "eq:won_hit_minus_base": [
+     0.01227,
+     -0.09129,
+     0.11116
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.0004,
+     -0.01145,
+     0.01352
+    ],
+    "cw:won": [
+     0.08333,
+     -0.00125,
+     0.13696
+    ],
+    "cw:not_won": [
+     0.00472,
+     -0.0007,
+     0.00867
+    ],
+    "cw:won_minus_not": 0.07861,
+    "cw:won_hit_minus_base": [
+     -0.08177,
+     -0.13612,
+     0.00395
+    ],
+    "cw:not_won_hit_minus_base": [
+     -3e-05,
+     -0.00399,
+     0.0054
+    ],
+    "eq:not_won_at_traded": [
+     0.00093,
+     -0.01302,
+     0.01198
+    ]
+   },
+   "own:0.5c:taker_yes:J_price": {
+    "won_n": 70,
+    "lost_n": 1315,
+    "eq:won": [
+     -0.01049,
+     -0.10919,
+     0.09279
+    ],
+    "eq:not_won": [
+     0.00476,
+     -0.00919,
+     0.01582
+    ],
+    "eq:won_minus_not": -0.01525,
+    "eq:won_hit_minus_base": [
+     0.01227,
+     -0.09129,
+     0.11116
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.0004,
+     -0.01145,
+     0.01352
+    ],
+    "cw:won": [
+     0.08333,
+     -0.00125,
+     0.13696
+    ],
+    "cw:not_won": [
+     0.00472,
+     -0.0007,
+     0.00867
+    ],
+    "cw:won_minus_not": 0.07861,
+    "cw:won_hit_minus_base": [
+     -0.08177,
+     -0.13612,
+     0.00395
+    ],
+    "cw:not_won_hit_minus_base": [
+     -3e-05,
+     -0.00399,
+     0.0054
+    ],
+    "eq:not_won_at_traded": [
+     0.00093,
+     -0.01302,
+     0.01198
+    ]
+   },
+   "own:1c:any:P": {
+    "won_n": 20,
+    "lost_n": 1390,
+    "eq:won": [
+     -0.08505,
+     -0.24764,
+     0.09705
+    ],
+    "eq:not_won": [
+     0.0099,
+     -0.00509,
+     0.0221
+    ],
+    "eq:won_minus_not": -0.09495,
+    "eq:won_hit_minus_base": [
+     0.09134,
+     -0.09034,
+     0.25385
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.0008,
+     -0.013,
+     0.01417
+    ],
+    "cw:won": [
+     -0.02222,
+     -0.13347,
+     0.03647
+    ],
+    "cw:not_won": [
+     0.01037,
+     0.00501,
+     0.0145
+    ],
+    "cw:won_minus_not": -0.03259,
+    "cw:won_hit_minus_base": [
+     0.03068,
+     -0.0284,
+     0.14002
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00089,
+     -0.00503,
+     0.00448
+    ],
+    "eq:not_won_at_traded": [
+     0.0014,
+     -0.01353,
+     0.01357
+    ]
+   },
+   "own:1c:any:J_price": {
+    "won_n": 20,
+    "lost_n": 1390,
+    "eq:won": [
+     -0.08505,
+     -0.24764,
+     0.09705
+    ],
+    "eq:not_won": [
+     0.0099,
+     -0.00509,
+     0.0221
+    ],
+    "eq:won_minus_not": -0.09495,
+    "eq:won_hit_minus_base": [
+     0.09134,
+     -0.09034,
+     0.25385
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.0008,
+     -0.013,
+     0.01417
+    ],
+    "cw:won": [
+     -0.02222,
+     -0.13347,
+     0.03647
+    ],
+    "cw:not_won": [
+     0.01037,
+     0.00501,
+     0.0145
+    ],
+    "cw:won_minus_not": -0.03259,
+    "cw:won_hit_minus_base": [
+     0.03068,
+     -0.0284,
+     0.14002
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00089,
+     -0.00503,
+     0.00448
+    ],
+    "eq:not_won_at_traded": [
+     0.0014,
+     -0.01353,
+     0.01357
+    ]
+   },
+   "own:1c:taker_yes:P": {
+    "won_n": 20,
+    "lost_n": 1365,
+    "eq:won": [
+     -0.08505,
+     -0.24764,
+     0.09705
+    ],
+    "eq:not_won": [
+     0.0102,
+     -0.00478,
+     0.02255
+    ],
+    "eq:won_minus_not": -0.09525,
+    "eq:won_hit_minus_base": [
+     0.09134,
+     -0.09034,
+     0.25385
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00109,
+     -0.01346,
+     0.01389
+    ],
+    "cw:won": [
+     -0.02222,
+     -0.13347,
+     0.03647
+    ],
+    "cw:not_won": [
+     0.01041,
+     0.00502,
+     0.0146
+    ],
+    "cw:won_minus_not": -0.03263,
+    "cw:won_hit_minus_base": [
+     0.03068,
+     -0.0284,
+     0.14002
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00093,
+     -0.00513,
+     0.00447
+    ],
+    "eq:not_won_at_traded": [
+     0.00174,
+     -0.01322,
+     0.01409
+    ]
+   },
+   "own:1c:taker_yes:J_price": {
+    "won_n": 20,
+    "lost_n": 1365,
+    "eq:won": [
+     -0.08505,
+     -0.24764,
+     0.09705
+    ],
+    "eq:not_won": [
+     0.0102,
+     -0.00478,
+     0.02255
+    ],
+    "eq:won_minus_not": -0.09525,
+    "eq:won_hit_minus_base": [
+     0.09134,
+     -0.09034,
+     0.25385
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00109,
+     -0.01346,
+     0.01389
+    ],
+    "cw:won": [
+     -0.02222,
+     -0.13347,
+     0.03647
+    ],
+    "cw:not_won": [
+     0.01041,
+     0.00502,
+     0.0146
+    ],
+    "cw:won_minus_not": -0.03263,
+    "cw:won_hit_minus_base": [
+     0.03068,
+     -0.0284,
+     0.14002
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00093,
+     -0.00513,
+     0.00447
+    ],
+    "eq:not_won_at_traded": [
+     0.00174,
+     -0.01322,
+     0.01409
+    ]
+   },
+   "shared:0.25c:any:P": {
+    "won_n": 280,
+    "lost_n": 233,
+    "eq:won": [
+     -0.02068,
+     -0.04718,
+     0.00227
+    ],
+    "eq:not_won": [
+     0.00897,
+     0.00508,
+     0.01361
+    ],
+    "eq:won_minus_not": -0.02965,
+    "eq:won_hit_minus_base": [
+     0.02174,
+     -0.00125,
+     0.04823
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00681,
+     -0.01155,
+     -0.00285
+    ],
+    "cw:won": [
+     0.00046,
+     -0.01099,
+     0.00977
+    ],
+    "cw:not_won": [
+     0.00491,
+     0.0029,
+     0.00681
+    ],
+    "cw:won_minus_not": -0.00445,
+    "cw:won_hit_minus_base": [
+     0.00146,
+     -0.00791,
+     0.01296
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00261,
+     -0.00456,
+     -0.00053
+    ],
+    "eq:not_won_at_traded": [
+     0.00699,
+     0.00329,
+     0.01127
+    ]
+   },
+   "shared:0.25c:any:J_price": {
+    "won_n": 160,
+    "lost_n": 353,
+    "eq:won": [
+     -0.01969,
+     -0.05714,
+     0.0117
+    ],
+    "eq:not_won": [
+     0.00548,
+     -0.00336,
+     0.01364
+    ],
+    "eq:won_minus_not": -0.02517,
+    "eq:won_hit_minus_base": [
+     0.02062,
+     -0.01088,
+     0.05813
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00381,
+     -0.01195,
+     0.00505
+    ],
+    "cw:won": [
+     -0.00144,
+     -0.02224,
+     0.01399
+    ],
+    "cw:not_won": [
+     0.00584,
+     0.00368,
+     0.00777
+    ],
+    "cw:won_minus_not": -0.00728,
+    "cw:won_hit_minus_base": [
+     0.00324,
+     -0.01221,
+     0.02402
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.0036,
+     -0.00558,
+     -0.00139
+    ],
+    "eq:not_won_at_traded": [
+     0.00053,
+     -0.00823,
+     0.00845
+    ]
+   },
+   "shared:0.25c:taker_yes:P": {
+    "won_n": 279,
+    "lost_n": 232,
+    "eq:won": [
+     -0.01776,
+     -0.04457,
+     0.00524
+    ],
+    "eq:not_won": [
+     0.00898,
+     0.00508,
+     0.01364
+    ],
+    "eq:won_minus_not": -0.02674,
+    "eq:won_hit_minus_base": [
+     0.01884,
+     -0.00417,
+     0.04559
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00683,
+     -0.01158,
+     -0.00285
+    ],
+    "cw:won": [
+     0.00048,
+     -0.01097,
+     0.00979
+    ],
+    "cw:not_won": [
+     0.00491,
+     0.0029,
+     0.00681
+    ],
+    "cw:won_minus_not": -0.00443,
+    "cw:won_hit_minus_base": [
+     0.00145,
+     -0.00792,
+     0.01295
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00261,
+     -0.00456,
+     -0.00053
+    ],
+    "eq:not_won_at_traded": [
+     0.00701,
+     0.00329,
+     0.01129
+    ]
+   },
+   "shared:0.25c:taker_yes:J_price": {
+    "won_n": 159,
+    "lost_n": 352,
+    "eq:won": [
+     -0.0148,
+     -0.05065,
+     0.01596
+    ],
+    "eq:not_won": [
+     0.00549,
+     -0.00339,
+     0.01366
+    ],
+    "eq:won_minus_not": -0.02029,
+    "eq:won_hit_minus_base": [
+     0.01576,
+     -0.01511,
+     0.05168
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00382,
+     -0.012,
+     0.00505
+    ],
+    "cw:won": [
+     -0.00141,
+     -0.02215,
+     0.01404
+    ],
+    "cw:not_won": [
+     0.00584,
+     0.00368,
+     0.00777
+    ],
+    "cw:won_minus_not": -0.00725,
+    "cw:won_hit_minus_base": [
+     0.00321,
+     -0.01227,
+     0.02397
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.0036,
+     -0.00558,
+     -0.00139
+    ],
+    "eq:not_won_at_traded": [
+     0.00053,
+     -0.00824,
+     0.00848
+    ]
+   },
+   "shared:0.5c:any:P": {
+    "won_n": 196,
+    "lost_n": 317,
+    "eq:won": [
+     -0.01975,
+     -0.05651,
+     0.01326
+    ],
+    "eq:not_won": [
+     0.00458,
+     -0.0039,
+     0.01161
+    ],
+    "eq:won_minus_not": -0.02433,
+    "eq:won_hit_minus_base": [
+     0.02278,
+     -0.01026,
+     0.05952
+    ],
+    "eq:not_won_hit_minus_base": [
+     -5e-05,
+     -0.00709,
+     0.00845
+    ],
+    "cw:won": [
+     -0.00445,
+     -0.03208,
+     0.01626
+    ],
+    "cw:not_won": [
+     0.00742,
+     0.00556,
+     0.00919
+    ],
+    "cw:won_minus_not": -0.01187,
+    "cw:won_hit_minus_base": [
+     0.00845,
+     -0.01225,
+     0.03612
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00271,
+     -0.00453,
+     -0.00082
+    ],
+    "eq:not_won_at_traded": [
+     0.00095,
+     -0.00758,
+     0.00782
+    ]
+   },
+   "shared:0.5c:any:J_price": {
+    "won_n": 103,
+    "lost_n": 410,
+    "eq:won": [
+     -0.02807,
+     -0.08105,
+     0.01917
+    ],
+    "eq:not_won": [
+     0.00696,
+     -0.00186,
+     0.0149
+    ],
+    "eq:won_minus_not": -0.03503,
+    "eq:won_hit_minus_base": [
+     0.0309,
+     -0.01639,
+     0.08396
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00285,
+     -0.01081,
+     0.00596
+    ],
+    "cw:won": [
+     -0.01777,
+     -0.06285,
+     0.02022
+    ],
+    "cw:not_won": [
+     0.00856,
+     0.00656,
+     0.01037
+    ],
+    "cw:won_minus_not": -0.02633,
+    "cw:won_hit_minus_base": [
+     0.02162,
+     -0.01643,
+     0.06667
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00392,
+     -0.00578,
+     -0.00188
+    ],
+    "eq:not_won_at_traded": [
+     0.00042,
+     -0.00845,
+     0.00825
+    ]
+   },
+   "shared:0.5c:taker_yes:P": {
+    "won_n": 195,
+    "lost_n": 316,
+    "eq:won": [
+     -0.0155,
+     -0.05226,
+     0.01731
+    ],
+    "eq:not_won": [
+     0.00457,
+     -0.00398,
+     0.01162
+    ],
+    "eq:won_minus_not": -0.02007,
+    "eq:won_hit_minus_base": [
+     0.01856,
+     -0.0143,
+     0.0554
+    ],
+    "eq:not_won_hit_minus_base": [
+     -4e-05,
+     -0.0071,
+     0.00849
+    ],
+    "cw:won": [
+     -0.00442,
+     -0.03205,
+     0.01626
+    ],
+    "cw:not_won": [
+     0.00742,
+     0.00556,
+     0.00919
+    ],
+    "cw:won_minus_not": -0.01184,
+    "cw:won_hit_minus_base": [
+     0.00842,
+     -0.01226,
+     0.03607
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00271,
+     -0.00453,
+     -0.00082
+    ],
+    "eq:not_won_at_traded": [
+     0.00095,
+     -0.00761,
+     0.00784
+    ]
+   },
+   "shared:0.5c:taker_yes:J_price": {
+    "won_n": 102,
+    "lost_n": 409,
+    "eq:won": [
+     -0.02044,
+     -0.07281,
+     0.02552
+    ],
+    "eq:not_won": [
+     0.00696,
+     -0.00186,
+     0.01493
+    ],
+    "eq:won_minus_not": -0.0274,
+    "eq:won_hit_minus_base": [
+     0.02331,
+     -0.02274,
+     0.07573
+    ],
+    "eq:not_won_hit_minus_base": [
+     -0.00285,
+     -0.01084,
+     0.00599
+    ],
+    "cw:won": [
+     -0.0177,
+     -0.06276,
+     0.0203
+    ],
+    "cw:not_won": [
+     0.00856,
+     0.00656,
+     0.01037
+    ],
+    "cw:won_minus_not": -0.02626,
+    "cw:won_hit_minus_base": [
+     0.02155,
+     -0.01651,
+     0.06663
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00392,
+     -0.00578,
+     -0.00188
+    ],
+    "eq:not_won_at_traded": [
+     0.00042,
+     -0.00845,
+     0.00825
+    ]
+   },
+   "shared:1c:any:P": {
+    "won_n": 125,
+    "lost_n": 388,
+    "eq:won": [
+     -0.02824,
+     -0.0807,
+     0.01825
+    ],
+    "eq:not_won": [
+     0.00879,
+     -0.00022,
+     0.0168
+    ],
+    "eq:won_minus_not": -0.03703,
+    "eq:won_hit_minus_base": [
+     0.03561,
+     -0.01089,
+     0.08821
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00045,
+     -0.00759,
+     0.00945
+    ],
+    "cw:won": [
+     -0.02063,
+     -0.08837,
+     0.02735
+    ],
+    "cw:not_won": [
+     0.01242,
+     0.01069,
+     0.01412
+    ],
+    "cw:won_minus_not": -0.03305,
+    "cw:won_hit_minus_base": [
+     0.02897,
+     -0.01907,
+     0.09672
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.0029,
+     -0.00464,
+     -0.00114
+    ],
+    "eq:not_won_at_traded": [
+     0.00134,
+     -0.00759,
+     0.00927
+    ]
+   },
+   "shared:1c:any:J_price": {
+    "won_n": 58,
+    "lost_n": 455,
+    "eq:won": [
+     -0.02183,
+     -0.10079,
+     0.04408
+    ],
+    "eq:not_won": [
+     0.00811,
+     -0.00514,
+     0.01921
+    ],
+    "eq:won_minus_not": -0.02994,
+    "eq:won_hit_minus_base": [
+     0.02892,
+     -0.03697,
+     0.10786
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00079,
+     -0.01036,
+     0.01394
+    ],
+    "cw:won": [
+     -0.08436,
+     -0.2351,
+     0.04092
+    ],
+    "cw:not_won": [
+     0.01341,
+     0.01131,
+     0.0153
+    ],
+    "cw:won_minus_not": -0.09777,
+    "cw:won_hit_minus_base": [
+     0.09214,
+     -0.03331,
+     0.24298
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00395,
+     -0.00589,
+     -0.00184
+    ],
+    "eq:not_won_at_traded": [
+     -0.00242,
+     -0.01553,
+     0.00858
+    ]
+   },
+   "shared:1c:taker_yes:P": {
+    "won_n": 124,
+    "lost_n": 387,
+    "eq:won": [
+     -0.02138,
+     -0.0742,
+     0.02498
+    ],
+    "eq:not_won": [
+     0.00878,
+     -0.00024,
+     0.0168
+    ],
+    "eq:won_minus_not": -0.03016,
+    "eq:won_hit_minus_base": [
+     0.02879,
+     -0.01769,
+     0.08154
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.00046,
+     -0.00761,
+     0.00948
+    ],
+    "cw:won": [
+     -0.02056,
+     -0.08827,
+     0.02748
+    ],
+    "cw:not_won": [
+     0.01242,
+     0.01069,
+     0.01412
+    ],
+    "cw:won_minus_not": -0.03298,
+    "cw:won_hit_minus_base": [
+     0.02889,
+     -0.01915,
+     0.09657
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.0029,
+     -0.00464,
+     -0.00114
+    ],
+    "eq:not_won_at_traded": [
+     0.00134,
+     -0.00761,
+     0.00927
+    ]
+   },
+   "shared:1c:taker_yes:J_price": {
+    "won_n": 57,
+    "lost_n": 454,
+    "eq:won": [
+     -0.00791,
+     -0.08404,
+     0.05599
+    ],
+    "eq:not_won": [
+     0.0081,
+     -0.00514,
+     0.01923
+    ],
+    "eq:won_minus_not": -0.01601,
+    "eq:won_hit_minus_base": [
+     0.01506,
+     -0.04894,
+     0.09107
+    ],
+    "eq:not_won_hit_minus_base": [
+     0.0008,
+     -0.01039,
+     0.01397
+    ],
+    "cw:won": [
+     -0.08413,
+     -0.23494,
+     0.0413
+    ],
+    "cw:not_won": [
+     0.01341,
+     0.01131,
+     0.0153
+    ],
+    "cw:won_minus_not": -0.09754,
+    "cw:won_hit_minus_base": [
+     0.09192,
+     -0.03374,
+     0.24282
+    ],
+    "cw:not_won_hit_minus_base": [
+     -0.00395,
+     -0.00589,
+     -0.00184
+    ],
+    "eq:not_won_at_traded": [
+     -0.00243,
+     -0.01557,
+     0.0086
+    ]
+   }
+  },
+  "night": {
+   "own:P": {
+    "won": 20,
+    "nights": 15,
+    "nights_lost": 3,
+    "total_net": -1.701,
+    "collateral": 16.6,
+    "coll_per_dollar": null,
+    "mean_night_coll": 1.1,
+    "worst_night": "2026-11-15",
+    "worst_pnl": -2.134,
+    "worst_n": 4,
+    "worst_losers": 3,
+    "worst_gross_loss": 2.157,
+    "best_night": 0.371,
+    "top_leg": "KXNFLGAME-26NOV15BUFNYJ-BUF yes",
+    "top_leg_losers": 1,
+    "top_leg_share": 0.37,
+    "top_leg_in_n": 2
+   },
+   "own:J_price": {
+    "won": 20,
+    "nights": 15,
+    "nights_lost": 3,
+    "total_net": -1.701,
+    "collateral": 16.6,
+    "coll_per_dollar": null,
+    "mean_night_coll": 1.1,
+    "worst_night": "2026-11-15",
+    "worst_pnl": -2.134,
+    "worst_n": 4,
+    "worst_losers": 3,
+    "worst_gross_loss": 2.157,
+    "best_night": 0.371,
+    "top_leg": "KXNFLGAME-26NOV15BUFNYJ-BUF yes",
+    "top_leg_losers": 1,
+    "top_leg_share": 0.37,
+    "top_leg_in_n": 2
+   },
+   "shared:P": {
+    "won": 125,
+    "nights": 38,
+    "nights_lost": 14,
+    "total_net": -3.027,
+    "collateral": 97.2,
+    "coll_per_dollar": null,
+    "mean_night_coll": 2.6,
+    "worst_night": "2026-11-09",
+    "worst_pnl": -1.698,
+    "worst_n": 4,
+    "worst_losers": 2,
+    "worst_gross_loss": 1.831,
+    "best_night": 0.656,
+    "top_leg": "KXNBAGAME-26NOV09NOPGSW-GSW yes",
+    "top_leg_losers": 1,
+    "top_leg_share": 0.48,
+    "top_leg_in_n": 3
+   },
+   "shared:J_price": {
+    "won": 58,
+    "nights": 29,
+    "nights_lost": 9,
+    "total_net": -1.174,
+    "collateral": 48.1,
+    "coll_per_dollar": null,
+    "mean_night_coll": 1.7,
+    "worst_night": "2026-11-29",
+    "worst_pnl": -0.97,
+    "worst_n": 1,
+    "worst_losers": 1,
+    "worst_gross_loss": 0.97,
+    "best_night": 0.619,
+    "top_leg": "KXNFLGAME-26NOV29ATLMIN-MIN yes",
+    "top_leg_losers": 1,
+    "top_leg_share": 1.0,
+    "top_leg_in_n": 1
+   },
+   "both:P": {
+    "won": 145,
+    "nights": 39,
+    "nights_lost": 14,
+    "total_net": -4.728,
+    "collateral": 113.8,
+    "coll_per_dollar": null,
+    "mean_night_coll": 2.9,
+    "worst_night": "2026-11-15",
+    "worst_pnl": -2.703,
+    "worst_n": 11,
+    "worst_losers": 4,
+    "worst_gross_loss": 3.086,
+    "best_night": 0.793,
+    "top_leg": "KXNFLGAME-26NOV15BUFNYJ-BUF yes",
+    "top_leg_losers": 2,
+    "top_leg_share": 0.56,
+    "top_leg_in_n": 4
+   },
+   "both:J_price": {
+    "won": 78,
+    "nights": 33,
+    "nights_lost": 9,
+    "total_net": -2.875,
+    "collateral": 64.7,
+    "coll_per_dollar": null,
+    "mean_night_coll": 2.0,
+    "worst_night": "2026-11-15",
+    "worst_pnl": -2.879,
+    "worst_n": 8,
+    "worst_losers": 4,
+    "worst_gross_loss": 3.086,
+    "best_night": 0.692,
+    "top_leg": "KXNFLGAME-26NOV15BUFNYJ-BUF yes",
+    "top_leg_losers": 2,
+    "top_leg_share": 0.56,
+    "top_leg_in_n": 3
+   }
+  }
+ }
+}

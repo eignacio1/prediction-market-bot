@@ -1838,6 +1838,7 @@ existing growth is cut. Needed: which directories grow (logs, ledgers, raw cache
 the biggest, without losing an append-only ledger row. mlb_board_install must run by 2027-03-18.
 
 W143.5 progress (2026-12-04, PR #709): rate by writer measured (`scripts/writer_rate_read.py`): NBA shadow ledgers ~120 of ~160 MB/day, thin_capture ~40, rest small. Cut: thin_capture closed days compress, NBA settle alarm spam collapsed (~41 MB/day, ~0.17 pct/day). STILL OPEN: gate-basis rate ~0.33 projected vs the 0.2 needed; remaining lever is segmenting the NBA ledgers (every reader must read the union; not before Look 2 12-08 10:00Z). The gate itself reads a 7-day df slope, so a one-time cut flatters it for a week.
+
 ### GG-2050 — nhl_inplay_shadow probe reads pass_log.jsonl, so it can never go SILENT; RUNTIME_REGISTRY still says the NHL in-play cron is "paused"
 
 **Status:** RESOLVED (W147.5, 2026-12-05)
@@ -1966,6 +1967,7 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** prepared, not applied: `12_EXPLORATORY/nfl_inplay_switch/patches/flip_1_capture.patch` makes `install` REPLACE the block when its content differs from the mirror (same GREEN-budget gate, backup first, no other line touched, idempotent), under a new task name `nfl_inplay_switch_install`. Class: the patch lands with the window's stage 1.
 **Close when:** stage 1 is applied, the task has run on the box, and `nfl_inplay_readback` shows exactly one line running `run_nfl_inplay_shadow.py` with the new token.
 **Measure:** PLUMBING (the flip cannot double-run).
+
 ### GG-2081 — Two pot-of-gold writers have no memory or disk bound the window can read: the NBA combo run line carries no RSS, and the NFL same-game ledger has no per-day cap (found by W159.4)
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-15 · W159.4 · **Pillar:** BREADTH (B4) / PLUMBING
@@ -2022,6 +2024,7 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** W165.3 made the measuring dry run (`--next-slate`) accept the newest rung up to 36 h old and stamp `ladder_age_s`; the live producer keeps 45 min. Not done here (165.4 owns `deploy/cron.conf`): add an NFL archive pull at 12-16Z on game days (and Sat 0-3Z), registered in `RUNTIME_REGISTRY.toml`, so the live producer has a fresh ladder.
 **Close when:** a live-producer run before 17Z on an NFL game day finds both ladders at 45 min or less, or the producer is scheduled after the first pull.
 **Measure:** BREADTH B1 / DEPTH D6 (NFL board draws built per game day).
+
 ### GG-2166 — NBA draws producer builds 0 games on the box: the raw files it loads are not there
 **Status:** RESOLVED · **Severity:** HIGH (the scheduled NBA step will fail every day until fixed)
 **Opened:** 2026-12-21 · W168.1 · **Pillar:** BREADTH
@@ -2032,3 +2035,17 @@ GG-2163 pointed the default there, and the live `nba_engine` crons pass the same
 **Close when:** a box NBA producer run writes draws for its next slate.
 **Measure:** NBA games with draws on the box (0 / 3 on 12-22).
 **Resolved 2026-12-21 (W169.3):** box result `20261222T051905Z_board_draws_scratch_run`: NBA built 3 of 3 and wrote 3, peak RSS 220 MB. Cause (inferred from timing): the producer default `data/raw/nba` held no parquet until b339a26 (GG-2163, merged 04:05Z) moved it to `exp_output/NBA_EVENTS/raw`; the failing run at 04:07Z most likely ran before the box deployed it. On-demand refresh of the current-season table: box key `nba_current_season_refresh` (the 12:33Z and 15:46Z crons already run it).
+
+### GG-2167 — the maker fee lookup returns 0 for a full combo ticker
+**Status:** OPEN · **Severity:** LOW (no live `src/` caller passing combo tickers found by grep)
+**Opened:** 2026-12-22 · W171.2 · **Pillar:** PROOF
+**What:** `quant/money.py` `fee_multiplier` keys on `series.split("-")[0]`. The fee table has `KXMVE`; combo tickers begin `KXMVECROSSCATEGORY-...` (and siblings), which are unlisted, so `fee_rate(..., side="maker")` returns 0.0 where `KXMVE` returns 0.0016625 at 5c.
+**Fix:** map the combo series prefixes to `KXMVE`, with a test; first confirm the multiplier against a real combo maker fill or the fee schedule.
+**Close when:** `fee_rate` on a full combo ticker equals `fee_rate("KXMVE", ...)` or the schedule shows combos are free for makers.
+
+### GG-2168 — the W169.1 combo sample drops combos that settled `scalar`, so it understates what a seller paid
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-22 · W171.2 · **Pillar:** PROOF
+**What:** `combo_public_settle.py` keeps only `yes` / `no` results. 130 pre-game combos settled at a fraction were dropped (`not_settled_yes_no:scalar`). On 8+ legs, adding them raises payouts from $39,189 to $45,269 on the same sample and cuts the seller's gain per contract from 0.34c to 0.28c. The window's volume read, the PDTP T1 numbers and the H-COMBO-FADE-1 descriptive rest on the short sample.
+**Fix:** `w171_2_scalar.py` recovers the rows and `w171_2_score.py` includes them. Still to do: restate the other readers of `w169_1_public_combos.jsonl.gz` or mark them.
+**Close when:** every number quoted from that sample includes the scalar rows or says it does not.

@@ -8170,6 +8170,7 @@ W131.2, 2026-11-28. CI `test` on PR #609 failed `tests/test_tensions.py::test_ev
 W133.1, 2026-11-29. W132.1 read the box as "behind origin/main, but no file a service uses differs" and concluded the box would not pull a cron-only change (#617). Reading `scripts/ops/vps_deploy.sh` in full shows that conclusion was wrong: the box pulls on ANY change outside its docs-only roots (`03_DECISIONS/ 04_EXECUTION/ 11_MEMORY_HANDOFF/ 00_ADMIN/ 02_ARCHITECTURE_DESIGN/ 05_RESEARCH_EXPERIMENTS/ 07_TEST_VALIDATION_EVIDENCE/ 08_MODEL_RISK_GOVERNANCE/ 01_SPEC/`); #617 was on the box within one 5-minute tick. The defect was the reader: `deploy_truth.head_lag` counted only files a service uses, so a cron-only script change could sit behind origin/main with no alarm.
 
 **RESOLVED W133.1, 2026-11-29.** `head_lag` now counts every changed file outside the same docs-only roots (a test pins the list to the array in `vps_deploy.sh`) and alarms after 45 min; docs-only differences read BEHIND_UNRELATED. Tests: `tests/test_deploy_truth.py` (17 pass with the arm_orders test).
+
 ### GG-2021 — mlb_board_arm_date raised a false FAIL in the off-season: opening_day() returned the 2026 opening day on 2026-11-29
 **Status:** RESOLVED · **Severity:** LOW
 
@@ -8199,6 +8200,7 @@ W138.1, 2026-12-03, from the Q1 sweep (`daily_breaker`, `MAX_DAILY_LOSS_PCT` in 
 W138.3c, 2026-12-03. `site.api.espn.com` scoreboard and summary return 403 from the box for any user agent (`cdn.nba.com` too). `run_nba_engine_props_shadow.refresh` therefore writes `tips.json` = `{}`, so the NBA combo shadow logs `rows 0, games 0` hourly and the props shadows skip every market as `no_kickoff` (`written: {}`); box scores stopped refreshing. This is what holds the SURFACE BUDGET RED (silent arm "NBA combo pot-of-gold shadow", 25.5 h at the 05:08Z read) and blocked `evidence_weekly_install`. The refresh also re-requests every date since 2026-10-20 on each hourly run (~45 scoreboard calls) from three crons; unconfirmed as the trigger. Probe: `site.web.api.espn.com` answers 200 with the same scoreboard / summary schema. **Proposed fix (not applied: the auto-mode classifier twice refused the edit):** `_get` tries the second host after the first fails (`ESPN_HOSTS`), with three tests; and fetch only dates from today-3 instead of the whole season. Needs the operator to allow that edit. Related: GG-163 (earlier ESPN block on the box).
 
 **W139.1 update (2026-12-04, supersedes the proposed fix above; the operator decided 12-03 16:33 PT: no routing around the block).** Tip times: restored from a vendored schedule (`data/reference/nba_schedule_2026_27.json`, PR #672) and `refresh()` now ends its ESPN pass at the first 403 instead of retrying ~45 dates (no second host). Box read 12-04 01:34Z: probes `site.api.espn.com` NBA and NFL scoreboard 403, `cdn.nba.com` 403, `sports.core.api.espn.com` 200 (not used). Still open under this entry: box scores and every other ESPN consumer, split into GG-2036 (NBA box scores), GG-2037 (NFL), GG-2038 (legacy NBA paper, lineup window), GG-2039 (MLB, March), GG-2040 (the vendored schedule's limits); the C2 / S / PAM5 silence was a separate cause, GG-2035. **Close when** ESPN lets the box back in, or each of GG-2036..2039 has a permitted source or an accepted stale limit.
+
 ### GG-2035 — EXP-047-C2 / S / PAM5 died on a truncated `box.json`: three crons rewrite it non-atomically and the :39 run re-read it once per challenger (W139.1)
 **Status:** RESOLVED · **Severity:** HIGH
 
@@ -9905,6 +9907,7 @@ W141.4, 2026-12-04. Found while locating a board_v2 library source for the v3 ch
 **Opened:** 2026-12-08 · W152.3 · **Pillar:** DEPTH
 **What:** W152.3's registry audit by import path found that only the NHL goalie snapshots (`L3-snapshots/nhl/goalies-*.jsonl`, read by `filters/nhl_depth.py`) and the NBA referee register (`L3-split/nba/referees-2025-26`, read by `nba_depth.build_profiles`) have a reader. `scripts/nhl_muse_fetch.py` fetches NHL `refs-*.jsonl` but no code opens it; `Archive.snapshots()` (NBA `lineups-*`, `refs-*`) has no caller; the default depth supply passes no lineup or crew snapshot, so S3 / S5 leaves are `unknown`. No registry spoke maps to the snapshot files. Separately, `muse_nhl_xg_lines_edge_sources` had `files = []` and its card covers R-080 definitions: the game-level xG rows are chunks C-1378..C-1751 at `L3-split/nhl/splits/` (about 35 GB), now documented in `12_EXPLORATORY/archive_nhl_xg/COVERAGE.md`.
 **Fix (not done here):** give the snapshot files a registry spoke and either wire a supplier (S3 / S5, NHL officials@game) behind its own default-OFF key or stop fetching `refs-*` on the box. Muse's rows stay orphans until then (`muse_nhl_officials_coaches`).
+
 ### GG-2074 — 19 built items have no evidence path, so they cannot count as running (found by W154.2)
 **Status:** CLOSED-AS-ARTIFACT (2026-12-22, W169.7: scripts/running_inventory.py NO_PATH reasons enforced by test; ticket B-247; telemetry bookkeeping, no defect) · **Severity:** LOW
 **Opened:** 2026-12-09 · W154.2 · **Pillar:** PLUMBING (RUNNING R1 / R2, B-203)
@@ -9919,6 +9922,7 @@ W141.4, 2026-12-04. Found while locating a board_v2 library source for the v3 ch
 **What:** Count of 2026-12-09 22:23Z (floor, 100,000 combos seen of a longer list): 3,950 open NHL-only combos span 2+ games (median 6 legs), 37 show an ask. The NHL engine has a goal simulator and `price_board` but no leg parser, no per-game draws exposed to a combo pricer, and 68% of the legs are player props (goals 41%, points 19%, assists 6%, first goal 1%) it does not price. Team-level legs (moneyline / total / spread) are at most 32% of legs; the share of combos with EVERY leg team-level is unmeasured. W156.4 built NFL only. This is a build-size judgment, not the block's rule-4 cut (NFL's draws ARE exposed); the PREREG draft names NHL a declared, inactive third stratum.
 **Fix:** a NHL leg parser + per-game draws from `nhl_engine.goals`, a combo writer with the same rule as `nfl_multigame_combo_shadow.py`; first measure the all-team-legs share on a fresh count. Not before the NFL / NBA strata have a row.
 **Measure:** BREADTH B4 (NHL parlay family logging).
+
 ### GG-2150 — NHL board draws key periods 1, 2, 3, "OT" but `legs.py` / `price.py` read "1P".."3P", so every NHL period leg prices as `period_not_in_draws` (found by W161.5)
 **Status:** RESOLVED (2026-12-22, W169.7: 31e0154; board_draws/producers.py:36,128; tests/test_w161_3_board_producer.py; period keys fixed) · **Severity:** MEDIUM
 **Opened:** 2026-12-17 · W161.5 · **Pillar:** BREADTH (B1/B4: NHL period families, 8 series open 12-16) / PLUMBING
@@ -9978,6 +9982,7 @@ W141.4, 2026-12-04. Found while locating a board_v2 library source for the v3 ch
 **Opened:** 2026-12-21 · W167.4 · **Pillar:** DEPTH (D6)
 **What:** `board_anchor/engine_draws.py` and `scripts/board_draws_produce.py` defaulted the NBA raw path to `data/raw/nba`; the schedule is in `exp_output/NBA_EVENTS/raw`.
 **Fix:** default changed in both.
+
 ### GG-2164 — NFL draws key players by gsis id, the pricer looks them up by Kalshi code: every NFL player-prop rung misses
 **Status:** RESOLVED (W168.1, 2026-12-21; verified locally, not on the box) · `producers._key_by_code` re-keys NFL players by Kalshi code, with a test; NFL run on 26DEC24HOUPHI shows `ok` on REC and RECYDS rungs · **Severity:** HIGH (NFL prop engine price and the routed engine_rung shape never applied)
 **Opened:** 2026-12-21 · W167.2 · **Pillar:** EXECUTION / BREADTH
