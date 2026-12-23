@@ -251,3 +251,17 @@ measure = "net per contract at the touch after the taker fee, clustered by game;
 consequence = "explored 12-23 (W173.6): serving map -1.77c on 2025 against +3.19c claimed; refit did not beat it on 2026; refit hypothesis closed, parked for R&D"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-NHL-OVERS-MAKER"
+source = "who-pays cell (W172.1)"
+axis = "How"
+locus = "KXNHLTOTAL live over strikes offered at 2-15c, 2025-26 and October 2026"
+mechanism = "In-game retail buyers overpay for one more goal; a resting seller collects it."
+arm = "any"
+baseline = "no quote"
+candidates = ["sell_yes_at_best_ask_pull_after_goal"]
+measure = "net per contract and dollars per game at 5 dollars of risk, best and worst queue bound, 10 s and 60 s reaction"
+consequence = "explored 12-23 (W174.4): judge +6.1c but p 0.42, fit -15.7c, both -4.9c; hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"
