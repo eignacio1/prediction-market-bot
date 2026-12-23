@@ -1,8 +1,10 @@
 # Data Retention and Deletion — Prediction Market Trading Bot
 
+> **DESIGN TEXT of 2026-05-22, not a description of the running system (it predates Kalshi as venue and the `.env` storage in use). For what runs, see `ACCESS_CONTROL_MATRIX.md`.** (W174.6, 2026-12-23)
+
 **Purpose:** Define how long each data category is retained, under what conditions it is deleted, and what the deletion procedure is. Required for compliance with data minimization principles and for managing storage and audit obligations.  
 **Owner (role):** Risk and Compliance Owner (RCO)  
-**Last reviewed:** 2026-05-22  
+**Last reviewed:** 2026-12-23 (W174.6: checked: design text, bannered). Earlier:  2026-05-22  
 **Next review:** G1 (DS-01 provenance confirmed); G5 (pre-live review); update when venue confirmed (outcome data obligations)  
 **Staleness triggers:** New data category added; retention period changed (requires ADR or RCO sign-off); venue TOS retention requirements confirmed  
 **Upstream links:** DATA_PROVENANCE.md, DATA_FLOWS_LINEAGE.md, POLICY_REQUIREMENTS.md (POL-002)  

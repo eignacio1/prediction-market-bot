@@ -2,7 +2,7 @@
 
 **Purpose:** Define all hard limits, prohibited behaviors, and risk boundaries. These are enforced programmatically in Phase 6+ and govern research-phase decisions immediately.  
 **Owner (role):** Risk/Control Owner (RCO)  
-**Last reviewed:** 2026-07-02 (documentation-remediation pass — the Hard Limits table below still read "TBD at G4 — Placeholder" for all three primary limits despite this same document's own footer, dated 2026-06-02, stating the real confirmed values. Table body and footer had drifted apart; this pass reconciles them against the live-enforced values in `risk.py`.)  
+**Last reviewed:** 2026-12-23 (W174.6: four hard limits match `risk.py`; Kelly line fixed; live capital is judged by ADR-0076). Earlier:  2026-07-02 (documentation-remediation pass — the Hard Limits table below still read "TBD at G4 — Placeholder" for all three primary limits despite this same document's own footer, dated 2026-06-02, stating the real confirmed values. Table body and footer had drifted apart; this pass reconciles them against the live-enforced values in `risk.py`.)  
 **Next review:** Quarterly at minimum, or on any `_HARD_LIMITS` change in `risk.py` (should be logged here same-session per Hard Rule 7, not left to the quarterly cadence)  
 **Staleness triggers:** Capital amount changes; venue confirmed (venue rules may impose stricter limits); strategy class changes; live capital authorization (G6)  
 **Upstream links:** PROJECT_CHARTER.md, VISION_OUTCOMES.md  
@@ -84,7 +84,7 @@
 The bot will use **fractional Kelly** sizing (not full Kelly) to limit volatility:
 
 - **Kelly formula:** f* = (bp - q) / b, where b = odds received, p = P(win), q = 1-p
-- **Fractional Kelly:** Bet size = f* × fraction (`DEFAULT_KELLY_FRACTION = 0.25` — confirmed unchanged from the original starting assumption; live in `risk.py`)
+- **Fractional Kelly:** Bet size = f* × fraction (sizing reads `kelly_fraction` per band in `execution_bands.py`; `DEFAULT_KELLY_FRACTION = 0.25` in `risk.py` is inert)
 - **Rationale:** Full Kelly maximizes long-run growth but produces extreme drawdowns and requires perfectly calibrated probabilities. Fractional Kelly is more robust to miscalibration.
 - **Constraint:** Kelly output is always subject to max single-event position hard limit above.
 

@@ -5,7 +5,7 @@
 One read-only agent reads every wave draft before it is sent. It runs while the window lands the previous wave. It writes nothing, pushes nothing, and starts no other agent.
 Limit: 10 minutes. Its target is the wave's DESIGN; format is already checked by `scripts/wave_preflight_check.py`.
 
-## Six questions, in this order
+## Seven questions, in this order
 1. **Does it DO something?** For each block: if it works, what does the bot do differently the next night (an order, a price, a size, a leaf turned off)? If it fails, what gets routed differently? A block whose only
    output is another "does not beat the market" is a REJECT unless a named decision is waiting on that answer.
 2. **Have we already answered it?** Search HYPOTHESIS_DOCTRINE.md, 12_EXPLORATORY and the last three waves' handoffs. Name the file.
@@ -13,7 +13,9 @@ Limit: 10 minutes. Its target is the wave's DESIGN; format is already checked by
    Say if it cannot.
 4. **Can it cheat?** Selection on volume or result, in-game data in a pre-game test, rows reused from the lead, a frozen population touched.
 5. **Are the inputs real?** Open every named file, key and function. A wrong path is a finding.
-6. **What is missing?** The one thing that would move the operator's goals more than the weakest block here.
+6. **Is it his project?** Check the wave against DOCTRINE.md and every OPERATOR_DIRECTIVES.md row. Name any directive it ignores, any asset we built that still reaches no tree (ASSET_REGISTRY.toml), any claim with no box
+   read or commit behind it, and any rule or tool the window has stopped using. (Restored from SW-10's auditor, operator 11-30.)
+7. **What is missing?** The one thing that would move the operator's goals more than the weakest block here.
 
 ## Output (one page)
 SEND / FIX / REJECT per block, with file and line for each claim; then the single most important change. Separate what was opened and checked from what is judgment. "No findings" must list what was tried.

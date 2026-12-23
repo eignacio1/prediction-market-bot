@@ -1,8 +1,10 @@
 # Changelog — Prediction Market Trading Bot
 
+> **SUPERSEDED: the record of changes is `03_DECISIONS/DECISION_LOG/DECISION_LOG.md` and `11_MEMORY_HANDOFF/SESSION_HANDOFF_*`. No entry here after 2026-05-30.** (W174.6, 2026-12-23)
+
 **Purpose:** Record all significant project-level changes in reverse-chronological order. NOT a git commit log — this tracks architectural, governance, and scope changes.  
 **Owner (role):** Directory Steward (DS)  
-**Last reviewed:** 2026-07-23 — GG-074 monthly staleness review: found genuine drift — no entries since 2026-05-29 despite ~8 weeks of major changes (dual-ledger split, T4 MLB build, EXP-017/APR-0024, ADR-0026/ADR-0040, VPS maturation). Full backfill out of scope for this pass; registered as **GG-133** (OPEN) rather than silently bumping this date. See GG-133 for remediation options.  
+**Last reviewed:** 2026-12-23 (W174.6: checked, superseded). Earlier:  2026-07-23 — GG-074 monthly staleness review: found genuine drift — no entries since 2026-05-29 despite ~8 weeks of major changes (dual-ledger split, T4 MLB build, EXP-017/APR-0024, ADR-0026/ADR-0040, VPS maturation). Full backfill out of scope for this pass; registered as **GG-133** (OPEN) rather than silently bumping this date. See GG-133 for remediation options.  
 **Next review:** 2026-08-23, or sooner if GG-133 is resolved  
 **Staleness triggers:** Any major change without a corresponding entry  
 **Upstream links:** 03_DECISIONS/DECISION_LOG/ (ADRs are the decision record; this is the timeline view)  

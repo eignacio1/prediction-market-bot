@@ -52,8 +52,8 @@ don't apply any of them. It's the same as almost having no rules." So:
      `scripts/generate_session_artifacts.py` on each handoff (terminals no longer do: /session-end, 12-22).
    - Any window commit that touches code or tests passes `prepush_check` first (W116).
 
-7. **Frozen tests are never changed, and only their own populations are sealed** (W113). These are H-POOLED-1, H-EXEC-4 and router-v2 /
-   LEAF-MAP-FWD, as `HYPOTHESIS_DOCTRINE.md` lists them. Every other game after Nov 6 is usable.
+7. **Frozen tests are never changed, and only their own populations are sealed** (W113). These are H-POOLED-1 and router-v2 /
+   LEAF-MAP-FWD (H-EXEC-4 is parked since 12-23, its fills still sealed), as `HYPOTHESIS_DOCTRINE.md` lists them. Every other game after Nov 6 is usable.
    - Every block uses the doctrine's words. "Does not beat the market" is a routing result. A losing look closes only that hypothesis,
      which is parked for R&D. Never write "no edge".
    - Guardrails are in CLAUDE.md and DOCTRINE §8.
@@ -67,6 +67,7 @@ don't apply any of them. It's the same as almost having no rules." So:
    - Search memory, the project docs and the repo before asking him anything. Push back once with the reason, then do what he decides.
 
 9. **Cadence and cost.**
+   - Nothing the operator built is retired without his explicit words saying so, quoted beside the change (12-23 10:00 PT; W142).
    - The next wave is drafted only when he asks, after the current one finishes, and sent within about 15 minutes. One
      read-only audit agent reads every draft before it is sent (operator 12-23: "turn it back on"; `AUDITOR_BRIEF.md`); the wave carries an
      `**Audit:**` line with what it changed and an `**If it works / if it fails:**` line per block. "DONT WASTE TOKENS."

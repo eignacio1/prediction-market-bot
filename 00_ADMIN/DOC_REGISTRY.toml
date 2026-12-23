@@ -20,7 +20,7 @@ class = "LIVING"
 owner = "Director/Sponsor (DS)"
 must_match = "the vision in CLAUDE.md and accepted ADRs"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "01_SPEC/NON_FUNCTIONAL_REQUIREMENTS.md"
@@ -52,7 +52,7 @@ class = "LIVING"
 owner = "Director/Sponsor (DS)"
 must_match = "the vision in CLAUDE.md and accepted ADRs"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "01_SPEC/ROADMAP_MILESTONES.md"
@@ -60,7 +60,7 @@ class = "LIVING"
 owner = "Director/Sponsor (DS)"
 must_match = "the vision in CLAUDE.md and accepted ADRs"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "01_SPEC/SCOPE_IN_OUT.md"
@@ -68,7 +68,7 @@ class = "LIVING"
 owner = "Director/Sponsor (DS)"
 must_match = "the vision in CLAUDE.md and accepted ADRs"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "01_SPEC/VISION_OUTCOMES.md"
@@ -100,7 +100,7 @@ class = "LIVING"
 owner = "Infrastructure Operator (IO)"
 must_match = "the box and repo as run (venv, .env contract, cron/systemd units)"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "06_CODE_EXECUTION_REPRODUCIBILITY/DEPENDENCY_LOCKS/requirements-base.txt"
@@ -132,7 +132,7 @@ class = "LIVING"
 owner = "Infrastructure Operator (IO)"
 must_match = "the box and repo as run (venv, .env contract, cron/systemd units)"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "06_CODE_EXECUTION_REPRODUCIBILITY/PIPELINES_JOBS.md"
@@ -154,7 +154,7 @@ class = "LIVING"
 owner = "Infrastructure Operator (IO)"
 must_match = "the box and repo as run (venv, .env contract, cron/systemd units)"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "07_TEST_VALIDATION_EVIDENCE/BENCHMARKS/SENSITIVITY_STRESS_TESTS.md"
@@ -278,7 +278,7 @@ class = "LIVING"
 owner = "Model Validator (MV)"
 must_match = "tests/ and CI as they exist"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "07_TEST_VALIDATION_EVIDENCE/VALIDATION_REPORTS/G4_VALIDATION_REPORT.md"
@@ -292,7 +292,7 @@ class = "LIVING"
 owner = "Model Owner (MO)"
 must_match = "the model and gates as built; ADRs"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "08_MODEL_RISK_GOVERNANCE/CHANGE_CONTROL.md"
@@ -300,7 +300,7 @@ class = "LIVING"
 owner = "Model Owner (MO)"
 must_match = "the model and gates as built; ADRs"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "08_MODEL_RISK_GOVERNANCE/DATA_PROVENANCE.md"
@@ -308,7 +308,7 @@ class = "LIVING"
 owner = "Model Owner (MO)"
 must_match = "the model and gates as built; ADRs"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "08_MODEL_RISK_GOVERNANCE/G6_GATE_CHECKLIST.md"
@@ -324,7 +324,7 @@ class = "LIVING"
 owner = "Model Owner (MO)"
 must_match = "the model and gates as built; ADRs"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "08_MODEL_RISK_GOVERNANCE/MODEL_CARD.md"
@@ -340,7 +340,7 @@ class = "LIVING"
 owner = "Model Owner (MO)"
 must_match = "the model and gates as built; ADRs"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "08_MODEL_RISK_GOVERNANCE/PERFORMANCE_METRICS.md"
@@ -348,7 +348,7 @@ class = "LIVING"
 owner = "Model Owner (MO)"
 must_match = "the model and gates as built; ADRs"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "08_MODEL_RISK_GOVERNANCE/QUALITATIVE_SIGNALS.md"
@@ -356,7 +356,7 @@ class = "LIVING"
 owner = "Model Owner (MO)"
 must_match = "the model and gates as built; ADRs"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "08_MODEL_RISK_GOVERNANCE/SENSITIVITY_STRESS_TESTS.md"
@@ -372,7 +372,7 @@ class = "LIVING"
 owner = "Model Owner (MO)"
 must_match = "the model and gates as built; ADRs"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "09_INTEGRATION_PATCHES/SEMANTIC_CONTRACTS_INTEGRATION.md"
@@ -386,7 +386,7 @@ class = "LIVING"
 owner = "Risk and Compliance Owner (RCO)"
 must_match = "workflows, deploy units, src credential reads"
 max_age_days = 90
-last_verified = "2026-10-20"
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "09_SECURITY_PRIVACY_COMPLIANCE/AUDIT_EVIDENCE/.gitkeep"
@@ -400,7 +400,7 @@ class = "LIVING"
 owner = "Risk and Compliance Owner (RCO)"
 must_match = "credentials and hosts actually used"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "09_SECURITY_PRIVACY_COMPLIANCE/DATA_RETENTION_DELETION.md"
@@ -408,7 +408,7 @@ class = "LIVING"
 owner = "Risk and Compliance Owner (RCO)"
 must_match = "credentials and hosts actually used"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "09_SECURITY_PRIVACY_COMPLIANCE/POLICY_REQUIREMENTS.md"
@@ -416,7 +416,7 @@ class = "LIVING"
 owner = "Risk and Compliance Owner (RCO)"
 must_match = "credentials and hosts actually used"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "09_SECURITY_PRIVACY_COMPLIANCE/VENDOR_RISK.md"
@@ -468,7 +468,7 @@ class = "LIVING"
 owner = "Infrastructure Operator (IO)"
 must_match = "deploy/ units, RUNTIME_REGISTRY.toml, and the box"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "10_INFRA_OPERATIONS/RUNBOOKS/RUNBOOK_data-contamination.md"
@@ -476,7 +476,7 @@ class = "LIVING"
 owner = "Infrastructure Operator (IO)"
 must_match = "deploy/ units, RUNTIME_REGISTRY.toml, and the box"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "10_INFRA_OPERATIONS/RUNBOOKS/RUNBOOK_deploy-dirty-tree.md"
@@ -484,7 +484,7 @@ class = "LIVING"
 owner = "Infrastructure Operator (IO)"
 must_match = "deploy/ units, RUNTIME_REGISTRY.toml, and the box"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "10_INFRA_OPERATIONS/RUNBOOKS/RUNBOOK_ingestion-failure.md"
@@ -492,7 +492,7 @@ class = "LIVING"
 owner = "Infrastructure Operator (IO)"
 must_match = "deploy/ units, RUNTIME_REGISTRY.toml, and the box"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "10_INFRA_OPERATIONS/RUNBOOKS/RUNBOOK_kill-switch.md"
@@ -508,7 +508,7 @@ class = "LIVING"
 owner = "Infrastructure Operator (IO)"
 must_match = "deploy/ units, RUNTIME_REGISTRY.toml, and the box"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "10_INFRA_OPERATIONS/RUNBOOKS/RUNBOOK_order-duplication.md"
@@ -516,7 +516,7 @@ class = "LIVING"
 owner = "Infrastructure Operator (IO)"
 must_match = "deploy/ units, RUNTIME_REGISTRY.toml, and the box"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "10_INFRA_OPERATIONS/RUNBOOKS/RUNBOOK_polymarket-activation.md"
@@ -524,7 +524,7 @@ class = "LIVING"
 owner = "Infrastructure Operator (IO)"
 must_match = "deploy/ units, RUNTIME_REGISTRY.toml, and the box"
 max_age_days = 180
-last_verified = ""
+last_verified = "2026-12-23"
 
 [[doc]]
 path = "10_INFRA_OPERATIONS/SLA_SLO_SLI.md"

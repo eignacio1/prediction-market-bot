@@ -253,6 +253,7 @@ zone = "EXPLORE"
 status = "EXPLORED"
 
 [[thesis]]
+<<<<<<< HEAD
 id = "DESK-EXCL-BOARDS"
 source = "market structure"
 axis = "With what"
@@ -263,5 +264,17 @@ baseline = "the price paid: no forecast"
 candidates = ["rest_at_ask_2h", "hit_every_bid"]
 measure = "net per dollar sold on judge boards after fees, worst place in line, clustered by board"
 consequence = "explored 12-23 (W174.3): payout can exceed one dollar; seller at the ask +10.5c [-35, +52] on 36 boards, hitting bids -35c; not shown at this sample, parked for R&D"
+=======
+id = "DESK-POOLED-STATE"
+source = "pooled look-back"
+axis = "How"
+locus = "NBA, MLB and NFL game lines, pre-game 24 h / 6 h / last hour"
+mechanism = "A favoured-price band is mispriced the same way in every sport, visible only with all games pooled."
+arm = "any"
+baseline = "one arm on every row"
+candidates = ["ride", "fade", "follow"]
+measure = "net per contract at the touch, at a resting price and at the mid, clustered by game, false discovery at 10%"
+consequence = "explored 12-23 (W174.1): no leaf passes at any price; state-only taker hypothesis closed, parked for R&D"
+>>>>>>> origin/main
 zone = "EXPLORE"
 status = "EXPLORED"

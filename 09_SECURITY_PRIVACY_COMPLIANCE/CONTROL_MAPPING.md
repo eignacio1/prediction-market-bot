@@ -1,8 +1,10 @@
 # Control Mapping — Prediction Market Trading Bot
 
+> **DESIGN TEXT of 2026-05-22, not a description of the running system (it predates Kalshi as venue and the `.env` storage in use). For what runs, see `ACCESS_CONTROL_MATRIX.md`.** (W174.6, 2026-12-23)
+
 **Purpose:** Map security and compliance controls to NFRs, threat model entries, and governance requirements. Provides a single view of what controls exist, where they're implemented, and their current status.  
 **Owner (role):** Risk and Compliance Owner (RCO)  
-**Last reviewed:** 2026-05-22  
+**Last reviewed:** 2026-12-23 (W174.6: checked: design text, bannered). Earlier:  2026-05-22  
 **Next review:** G2 (architecture confirmed); G5 (pre-live audit); update when new threat identified  
 **Staleness triggers:** New threat added to THREAT_MODEL.md; NFR changed; control implementation completed or failed; new phase gate cleared  
 **Upstream links:** THREAT_MODEL.md, NON_FUNCTIONAL_REQUIREMENTS.md, RISK_APPETITE_CONSTRAINTS.md  
