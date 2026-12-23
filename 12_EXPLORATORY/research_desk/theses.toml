@@ -277,6 +277,10 @@ baseline = "no quote"
 candidates = ["sell_yes_at_best_ask_pull_after_goal"]
 measure = "net per contract and dollars per game at 5 dollars of risk, best and worst queue bound, 10 s and 60 s reaction"
 consequence = "explored 12-23 (W174.4): judge +6.1c but p 0.42, fit -15.7c, both -4.9c; hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"
+
+[[thesis]]
 id = "DESK-SCORER"
 source = "W173.2 lead"
 axis = "What"

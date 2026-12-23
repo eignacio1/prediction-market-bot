@@ -15,6 +15,7 @@ Usage: python3 scripts/prepush_check.py [--base origin/main] [--max-tests 60]
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shlex
 import subprocess
@@ -85,6 +86,30 @@ def tests_for(changed: list[str], cap: int) -> list[str]:
     return sorted(tests)[:cap]
 
 
+def parse_findings(names: list[str], read) -> list[str]:
+    """A changed .toml / .json that does not parse, or a file with leftover merge markers. A hand merge broke theses.toml under a CLEAN (W143)."""
+    try:
+        import tomllib
+    except ImportError:             # Python 3.9 / 3.10: json and markers only
+        tomllib = None
+    out = []
+    for f in names:
+        ext = Path(f).suffix
+        if ext not in (".toml", ".json", ".md", ".py", ".env"):
+            continue
+        text = read(f)
+        if re.search(r"^(<{7}|>{7}) ", text, re.M):
+            out.append(f"{f}: leftover merge markers")
+        try:
+            if ext == ".json":
+                json.loads(text)
+            elif ext == ".toml" and tomllib:
+                tomllib.loads(text)
+        except ValueError as e:
+            out.append(f"{f} does not parse: {str(e)[:120]}")
+    return out
+
+
 def expert_findings(names: list[str], read, first_commit) -> list[str]:
     """Operator 12-22 22:04 PT: no terminal builds before its expert is loaded. For one block's handoff (Wave 174 on): the branch
     adds an '## Expert sheet', committed no later than its first code file, and the handoff ends METHODS with a LIBRARY: line."""
@@ -130,6 +155,9 @@ def main() -> int:
     changed = changed_files(a.base)
     for f in expert_findings(changed, lambda p: (ROOT / p).read_text(errors="replace"), branch_first_commit(a.base)):
         print("FAIL  expert: " + f)
+        bad.append(f)
+    for f in parse_findings(changed, lambda p: (ROOT / p).read_text(errors="replace")):
+        print("FAIL  parse: " + f)
         bad.append(f)
     tests = sorted(set(t for t in INVARIANT_TESTS if (ROOT / t).exists()) | set(tests_for(changed, a.max_tests)))
     print(f"tests: {len(tests)} files ({len(changed)} changed files vs {a.base})")
