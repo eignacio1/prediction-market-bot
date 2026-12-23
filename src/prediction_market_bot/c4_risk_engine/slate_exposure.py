@@ -152,15 +152,17 @@ def pnl_per_dollar(bets: Sequence[dict], w: np.ndarray, cost: Optional[Sequence[
 
 
 def report(bets: Sequence[dict], n: int = 20000, night_corr: float = NIGHT_CORR, seed: int = 0) -> dict:
-    """Tonight's open bets (ticker, side, price_yes, stake_usd) -> effective independent bets and the 1-in-20 / 1-in-100 loss in dollars."""
+    """Tonight's open bets (ticker, side, price_yes, stake_usd) -> effective independent bets and the 1-in-20 / 1-in-100 loss and the
+    1% expected shortfall in dollars."""
     bets = [b for b in bets if b.get("price_yes") is not None]
     if not bets:
         return {"n_bets": 0, "effective_bets": 0.0, "staked_usd": 0.0, "loss_1_in_20_usd": 0.0, "loss_1_in_100_usd": 0.0,
-                "loss_1_in_100_independent_usd": 0.0, "n_unmodelled": 0, "night_corr": night_corr}
+                "loss_1_in_100_independent_usd": 0.0, "expected_shortfall_1pct_usd": 0.0, "n_unmodelled": 0, "night_corr": night_corr}
     stake = np.asarray([float(b.get("stake_usd", 1.0)) for b in bets])
     dep = stake @ pnl_per_dollar(bets, win_matrix(bets, n, night_corr, True, seed))
     ind = stake @ pnl_per_dollar(bets, win_matrix(bets, n, night_corr, False, seed))
-    return {"n_bets": len(bets), "effective_bets": float(len(bets) * ind.var() / dep.var()) if dep.var() else float(len(bets)),
+    worst = np.sort(dep)[:max(int(n * 0.01), 1)]  # expected shortfall: mean loss in the worst 1%
+    return {"n_bets": len(bets), "expected_shortfall_1pct_usd": float(-worst.mean()), "effective_bets": float(len(bets) * ind.var() / dep.var()) if dep.var() else float(len(bets)),
             "staked_usd": float(stake.sum()), "loss_1_in_20_usd": float(-np.quantile(dep, 0.05)),
             "loss_1_in_100_usd": float(-np.quantile(dep, 0.01)), "loss_1_in_100_independent_usd": float(-np.quantile(ind, 0.01)),
             "n_unmodelled": sum(parse(b.get("ticker")) is None for b in bets), "night_corr": night_corr}

@@ -42,3 +42,7 @@ Nothing. No box key, no install.
 - Live demo cap setting and NFL per-leaf scope on the box.
 - The switch in a live run.
 - Market depth.
+
+## PARKED 2026-12-22 (operator closed the laptop; delete this section when resumed)
+Not pushed, no PR, claim open. Expert sheet committed. Left: (1) `PYTHONPATH=src python3 12_EXPLORATORY/slate_risk/es.py` (stopped before it wrote es.json); (2) add ES and the pro-rata haircut to RESULT; add the METHODS review and `LIBRARY: M8 - ...` lines here; (3) fetch and merge origin/main, prepush_check, push once, PR, session_landed_check, close claim.
+

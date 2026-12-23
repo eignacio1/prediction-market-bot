@@ -95,3 +95,8 @@ def test_switch_on_cuts_the_second_leg_of_one_game_only(monkeypatch):
     # priced like the moneyline the spread is the same bet: phi >= MERGE_PHI, the existing cluster cap now binds and nothing more is staked
     same = _decide([_order(ML)], mid=0.5)
     assert same.stake_usd == 0.0 and "same_game_cluster" in same.binding_caps
+
+
+def test_expected_shortfall_of_one_bet_is_the_stake():
+    r = sx.report([{"ticker": "KXNBAGAME-26DEC01BOSNYK-NYK", "side": "yes", "price_yes": 0.5, "stake_usd": 10.0}], n=5000)
+    assert abs(r["expected_shortfall_1pct_usd"] - 10.0) < 1e-9  # the worst 1% of one coin flip loses the whole stake
