@@ -1,0 +1,15 @@
+{
+ "games_pulled": 1038,
+ "doubleheader_dropped": 6,
+ "no_engine": 0,
+ "no_result": 0,
+ "settle_disagree": 0,
+ "contracts": 4633,
+ "quotes_missing": 1775,
+ "dropped_at_match": {
+  "unknown_teams": 1,
+  "unparsed_ticker": 2218,
+  "ambiguous_game": 41
+ },
+ "matched_games": 2394
+}
