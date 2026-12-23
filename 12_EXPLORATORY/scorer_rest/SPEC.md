@@ -1,0 +1,44 @@
+# W175.4 SPEC: do cheap scorer bids fill, and do they fill only when wrong?
+
+Written 2026-12-23 before any code or pull. Challenger. Demo orders only, Kelly 0. Block: W175.4. Lead: `12_EXPLORATORY/scorer_props/RESULT_W174_2.md`.
+
+## Expert sheet
+
+1. Discipline: passive execution in a thin retail binary; adverse selection (Glosten-Milgrom); METHODS M3, M4, M8, M7.
+2. Terms: best place = first NO-taker print at or below our bid fills us; worst place = only a print strictly below it does. Net = settle - bid - maker fee, per contract. Markout = mid 1/5/30 min after the fill minus our bid.
+3. Method: trade-print replay with both queue bounds, game-cluster bootstrap. Rejected: queue-position simulation from book depth (no historical depth; [PredictionMarketBench](https://arxiv.org/html/2602.00133) needs it).
+4. Evidence: filled-only net with its interval and fill share, unfilled and take-at-ask beside it. A posted bid is never counted as filled.
+5. Reference class: Kalshi makers earn more than takers on YES overbetting, but single-name markets carry larger informed impact ([Bartlett & O'Hara](https://law.stanford.edu/publications/adverse-selection-in-prediction-markets-evidence-from-kalshi/), [NBER copy](https://conference.nber.org/conf_papers/f243677.pdf)). W172.2: posted bids earned ~0, picked off from the back.
+6. Failures: (a) fills come when a lineup or injury kills the player, so filled loses while unfilled wins; (b) the same games produced the lead, so a gain repeats it rather than confirms it; (c) demo fills read as real money (GG-2073).
+7. Have: minute quotes, trade prints, settlements, NHL store and nflverse starts. Lack: queue position, our own market impact. Proxy: the two bounds.
+
+## Fixed rule (not tuned after the pull)
+
+- Contracts: NHL goal 1+ (`KXNHLGOAL`, floor 0.5) and NFL touchdown 1+ (`KXNFLANYTD`, `KXNFLTD`; "no touchdown" and defense rows excluded). YES.
+- T0 = start - 6 h. Mid at T0 = last minute quote at or before T0, no older than 1 h, 0 < bid < ask < 1. Keep 3c <= mid <= 20c.
+- Price: bid + 1c; bid itself when the spread at T0 is 1c or less (reported apart).
+- Rest from T0 to start - 5 min. $1, one order per contract.
+- "At most the listed players per game" is read as: one order for each listed player that passes the price rule, and no one else.
+
+## Replay
+
+- Universe: the games in `scorer_props/rows.csv` (all before 2026-11-01). Seed 20261223 shuffles games; sports alternate.
+- Each game: list every market of the event, shuffle players by the seed, probe at most 10. rows.csv's players are not reused (chosen on 1 h quotes).
+- Candles: start - 7 h to start, 1 call. Trades: T0 to start - 5 min, only for eligible contracts.
+- Cap 3,000 calls, 1 a second, resumable; endpoints as `posted_price/pull.py` (historical paths). No key.
+- A contract without a 0/1 settlement is counted and dropped.
+
+## Scoring (decided now)
+
+- Primary: both sports pooled, WORST place, net per filled contract, filled bids only, 90% game-cluster bootstrap (`quant/inference.cluster_bootstrap`). One binary-fill row per bid; the share of fills with printed size >= our size is reported.
+- Beside it: best place; each sport; 1c-spread group; unfilled bids' net; filled minus unfilled; take-at-ask-at-T0 control; markouts 1/5/30 min.
+- Detectable effect at 80% power, two-sided 5%, from the clustered standard error at the fill share found.
+- Verdict: interval wholly below zero = **stop**. Spanning zero = **not answered** (install to measure). Wholly above zero = still a candidate, same games as the lead (install).
+
+## Stream (`scorer_rest_orders.py`, switch `PM_SCORER_REST`, default OFF)
+
+- Demo host only; kill switch; one log line per contract per decision with its skip reason; own log `logs/scorer_rest/orders.jsonl`.
+- Start time: Kalshi `/milestones` `start_date` for the event (official scheduled start). No milestone = skip `no_start_time`; `occurrence_datetime` is about game end and is not used.
+- Price from the production book. Posts once, when start - now is in (5 h 45 m, 6 h]; cancels when now >= start - 5 min (cron every 5 min cancels from start - 10 min).
+- Skips a contract another order already exists on. Intent is logged with a deterministic client order id before submit; a restart lists resting orders and cancels its own by that id.
+- Real-market twin: for every contract that passed the price rule (also ones demo could not take), public prints decide best and worst fill. That is the test's measure, not the demo fill.
