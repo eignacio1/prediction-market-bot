@@ -1866,3 +1866,4 @@
 | 2026-12-22T22:42:41Z | W171.5 | W171.5 pooled NBA depth (PAM + rest) routing vs market-state routing. PURPOSE: DEPTH D5(b) |
 | 2026-12-23T01:03:09Z | W171.1 | MERGED: NO — PR #864, branch `session/20261222T224118Z-w171-1-forward-look-ledger` awaiting merge (HEAD f83fa7c); forward-look ledger built, box run TO RUN |
 | 2026-12-23T01:13:40Z | W171.4 | MERGED: NO — PR #865, branch `session/20261222T224132Z-w171-4-thin-fair` (HEAD 619c34c) awaiting merge — W171.4 thin-book fair value from liquid rungs: 0 of 17 cells pass; T3 hypothesis closed, parked for R&D |
+| 2026-12-23T01:16:15Z | W171.5 | MERGED: NO — PR #866, branch `session/20261222T224131Z-w171-5-nba-depth-pool` awaiting merge (HEAD ab14240); pooled PAM+rest routing -0.57c/game [-1.32,+0.21], parked |
