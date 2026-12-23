@@ -1899,3 +1899,8 @@
 | 2026-12-23T05:14:38Z | W172.3 | CLOSED — W172.3 in-game overshoot: fade -1.46c, follow -2.56c net on 4,266 jumps; 0 of 96 cells pass (commit `e5a6dde`) |
 | 2026-12-23T05:14:39Z | W172.5 | CLOSED — W172.5: price move, filters, engine prob can move NBA routes; engine_delta cannot; path_trace + split_net (OFF), PR 874 (commit `52aa628`) |
 | 2026-12-23T05:14:39Z | W172.6 | CLOSED — W172.6: Kalshi fees dated from the exchange, one fee in src/, order-log failures loud; 6 gaps resolved (commit `aa9c5ba`) |
+| 2026-12-23T05:23:12Z | TBD | W173.3 MLB engine vs Kalshi prices 2026 — PURPOSE: PROOF (SW-12 goal 5) |
+| 2026-12-23T05:23:19Z | W173.5, GG-192, B-184 | W173.5 same-night tail risk: measure joint loss, connect to sizing (default OFF). PURPOSE: EXECUTION (SW-12 goal 4) |
+| 2026-12-23T05:23:13Z | TBD | W173.1 NBA state tree refit on 2025-26 + factor splits. PURPOSE: PROOF (SW-12 goals 1,3) |
+| 2026-12-23T05:24:21Z | W173.2 | W173.2 NHL tree refit + overs test. PURPOSE: PROOF (SW-12 goal 1) |
+| 2026-12-23T05:24:25Z | W173.4 | STANDARD — W173.4 entry schedule for router-picked trades (6 policies, price paid + price moves, no outcomes) — FOR EXECUTION (SW-12 goal 4) — one deliverable: RESULT_W173_4.md |
