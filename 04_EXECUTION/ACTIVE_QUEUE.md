@@ -2,7 +2,7 @@
 
 > **Wave 176 is out (SW-12, 2026-12-23): six blocks below, 176.1-176.6. Wave 175 is landed (#896, #899). No decision is waiting on Earl. Box memory NOT green.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
-> Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
+> **What Earl asked for and where it stands: `04_EXECUTION/EARLS_LIST.md`** · Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
 ## SW-12 goals (set 12-22; the window finishes at about Wave 190, operator 18:03 PT)
 
@@ -66,7 +66,7 @@
 **How it is used.** A wave is designed from this table down: which rows it moves, which it leaves on purpose, and why. A row untouched for three waves gets a block
 or a stated reason. A close reports the rows that moved, with the number.
 
-**Every wave:** at least 3 of 5 blocks serve goals 1, 2 or 4. Contents come from the last wave's results, never drafted ahead. **Every close:** which goal moved
+**Every wave** starts from `EARLS_LIST.md`; at least 3 of 5 blocks serve goals 1, 2 or 4. Contents come from the last wave's results, never drafted ahead. **Every close:** which goal moved
 and by what number; two closes with none = the plan changes, unprompted. **Rot check at 180 and 185:** mistakes per wave from the error log against the
 first five waves. **When a mistake repeats** (operator 12-22 22:11 PT: "You need to learn
 from your mistakes"): the window stays, finds the shared cause of the repeats, and changes how it drafts. Handing off is not a fix.
@@ -190,6 +190,7 @@ logged beside a price since 12-04: the window reads its count this week and scor
 left (to June), the deepest PAM, and the largest in-game pool; NFL has under three weeks of regular season. The in-game engine pause (DOCTRINE §7) covers main lines before the game; halves and in-game prices are board we have never priced.
 **Connector:** 176.3 (PAM and lineups to an in-game leaf), 176.4 (PAM, injury reports and Muse lineups to props rows).
 **Directives:** D-01, D-04, D-06 (granularity that reaches a bet), D-07 (one engine, whole board), D-08, D-09, D-11 (pre-game first, then carried inward: this is the inward step), D-28, D-34 to D-37.
+**Earl's list:** EL-03, EL-07 (176.1-176.3), EL-04 in part (176.3), EL-06 (176.3, 176.4), EL-10 (176.3, 176.4, 176.6). Not moved: EL-01, EL-02, EL-08, EL-11, EL-13.
 **Audit:** read-only audit agent, 12-23 14:02 PT, before sending: shape right, no REJECT, all six FIX, every fix is in. The ones that mattered: 176.5 judged a fill at the last mid, which deletes the gain it is looking for; 176.4 wired the wrong writer and its sample was three times too small for its claim; 176.2 and 176.3 understated how much an in-game price swings (19c to Q3, 17c a window in Q4);
 176.6 missed two order paths and one frozen test. One finding answered, not taken: a single shared call budget of 2 seconds (its refusals came while the window was pulling from the same address; Wave 173 ran four pulls at one a second from the Mac).
 **Already ours:** used: the in-play NBA and NFL pricers (`inplay_nba.py`, `inplay_nfl.py`), the NBA event store builder, `nba_lineups.py`, `situation_splits.py`, the PAM stores, `usage_redistribution.py`, `props_context.py` (175.5), the injury-report parser, the scorer replay and stream (175.4), the evidence gate (174.1), `slate_exposure.py`

@@ -828,3 +828,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** 176.5 scored scorer bids at the last pre-game mid. The lead is that scorers settle ABOVE that mid, so the measure could only find the loss, and the draft would then have closed the stream. 176.2 to 176.4 also claimed two to three times more precision than an in-game price allows.
 - **Fixed:** the verdict uses give-up plus gap; every sample claim recomputed from W103.3's own scores.
 - **Rule:** none new. Before swapping a noisy measure for a sharp one, write down what the sharp one leaves out.
+
+## W149 - 2026-12-23 22:27Z (every window from SW-7 on, SW-12 included) - his ideas got smaller on the way into a block, and nobody kept the original
+- **What:** on 10-30 he asked for conviction picks; the ticket became "every game the bot looks at, one line". "A filter out of" every bucket (06-09) lives only in the retired engine. Neither is in OPERATOR_DIRECTIVES (37 rows, mostly how to work). He has been carrying the difference in his head and told us so.
+- **Fixed:** `EARLS_LIST.md` with SHRUNK as a status, required by the wave checker and read first by the auditor.
+- **Rule:** none new; it is a check, not prose.
+
