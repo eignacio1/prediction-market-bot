@@ -167,3 +167,17 @@ measure = "net per fill held to settlement under best and worst queue position, 
 consequence = "explored 12-22 (W172.2): undecided, 0 survivors; post against take on arm-wanted trades goes to DESK-HOW"
 zone = "EXPLORE"
 status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-JUMP"
+source = "structure"
+axis = "When"
+locus = "game winner, in play, mid moves 8c or more within 3 minutes"
+mechanism = "A goal or a run makes bettors rush and push the price too far."
+arm = "FADE"
+baseline = "no bet"
+candidates = ["fade_next_minute", "follow_next_minute"]
+measure = "net per contract at the touch after the taker fee, clustered by game"
+consequence = "explored 12-22 (W172.3): fade and follow both negative, 0 of 96 cells pass; hypothesis closed, parked for R&D"
+zone = "EXPLORE"
+status = "EXPLORED"
