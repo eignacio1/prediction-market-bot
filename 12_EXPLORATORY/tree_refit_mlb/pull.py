@@ -102,6 +102,44 @@ def pick(mk, away, home):
     return [(k, v[0], v[1]) for k, v in out if v]
 
 
+def extra():
+    """Amendment 1: 600 judge games outside the main draw, two contracts each, own cap of 1,200 calls."""
+    global calls, calls_file, CAP
+    calls_file = RAW / "calls_extra.txt"
+    calls, CAP = (int(calls_file.read_text()) if calls_file.exists() else 0), 1200
+    order = json.loads((RAW / "games.json").read_text())["order"]
+    n, pool = defaultdict(int), []
+    for x in order:
+        k = max(int(x["date"][5:7]), 4)
+        if n[k] < PER_STRATUM:
+            n[k] += 1
+        elif x["date"] > "2026-07-15" and not re.search(r"G\d$", x["suffix"]):
+            pool.append(x)
+    pool.sort(key=lambda x: x["game_pk"])
+    draw = random.Random(SEED).sample(pool, min(600, len(pool)))
+    (RAW / "extra_games.json").write_text(json.dumps([x["game_pk"] for x in draw]))
+    print("pool", len(pool), "drawn", len(draw), flush=True)
+    out = RAW / "candles_extra.jsonl"
+    done = {json.loads(l)["ticker"] for l in out.open()} if out.exists() else set()
+    for i, x in enumerate(draw):
+        for kind, t, _res in x["contracts"]:
+            if kind in ("winner", "total_9") and t not in done:
+                pull_one(x, t, out)
+        if i % 50 == 49:
+            print("extra games", i + 1, "calls", calls, flush=True)
+    print("done extra calls", calls)
+
+
+def pull_one(x, t, out):
+    d = get(f"{B}/historical/markets/{t}/candlesticks?start_ts={x['start'] - 28 * 3600}&end_ts={x['start']}&period_interval=60")
+    if "candlesticks" not in d:
+        print("no candles", t, d, flush=True)
+        return
+    cs = [[c["end_period_ts"], c["yes_bid"].get("close"), c["yes_ask"].get("close"), c.get("volume")] for c in d["candlesticks"]]
+    with out.open("a") as fh:
+        fh.write(json.dumps({"ticker": t, "c": cs}) + "\n")
+
+
 def main():
     lists = {s: listing(s) for s in SERIES}
     ev = defaultdict(lambda: defaultdict(list))
@@ -164,17 +202,11 @@ def main():
             break
         n[k] += 1
         for _, t, _res in need:
-            d = get(f"{B}/historical/markets/{t}/candlesticks?start_ts={x['start'] - 28 * 3600}&end_ts={x['start']}&period_interval=60")
-            if "candlesticks" not in d:
-                print("no candles", t, d, flush=True)
-                continue
-            cs = [[c["end_period_ts"], c["yes_bid"].get("close"), c["yes_ask"].get("close"), c.get("volume")] for c in d["candlesticks"]]
-            with out.open("a") as fh:
-                fh.write(json.dumps({"ticker": t, "c": cs}) + "\n")
+            pull_one(x, t, out)
         if sum(n.values()) % 25 == 0:
             print("games", sum(n.values()), "calls", calls, flush=True)
     print("done games", dict(n), "calls", calls)
 
 
 if __name__ == "__main__":
-    main()
+    extra() if sys.argv[2:] == ["extra"] else main()

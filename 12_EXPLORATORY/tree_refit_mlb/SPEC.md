@@ -6,7 +6,9 @@
 - Draw: six strata (Mar+Apr, May, Jun, Jul, Aug, Sep), 73 games each, seed 1733, pulled round-robin so a truncated pull stays even.
 - Eight contracts a game, at FIXED strikes: total over 7.5 / 8.5 / 9.5, each team total over 3.5, each side wins by over 1.5, home team wins.
   `volume_fp` is not used to pick rungs: lifetime volume includes in-game trading and so depends on how the game went.
-- Start = the ticker's Eastern date and time. A doubleheader's G1 / G2 = lower / higher `game_pk`. Unmatched games are dropped and counted.
+- Start = the ticker's Eastern date and time. Unmatched games are dropped and counted.
+  **Amended before any scoring:** every doubleheader game is dropped. The settlement check showed `game_pk` order is not play order and the
+  store has no start time, so a G1 / G2 ticker cannot be joined without using the result.
 - Quotes: hourly candle closing at or before 24 h, 6 h, 2 h, and the last one before start, at most 3 h stale, two-sided and uncrossed.
 - Outcome: Kalshi's `result`. Fee: today's full taker fee, `money.fee(series, price, 100, at=now)/100`.
 
@@ -40,3 +42,16 @@ within-game correlation 0.25 to 0.5). One-sided 0.05, 80% power: **about 5 to 6c
 seen here. The fit-sample figure is recorded in the frozen fit file before the judge look.
 
 L01, L02, R03, R04 were found on 2026 data: described only, never confirmed here. `kalshi_fees_w92.json` is never selected.
+
+## Amendment 1 (window add-in, SW-12; committed before any judge score)
+**State when written:** no judge outcome had been scored against a price or an engine number. A code test had joined results to the
+partial pull in a scratch file and **shuffled them before computing anything**; the settlement check printed ticker, result and box
+score for ten contracts (no price, no engine number).
+- **600 added judge games** (after 07-15), seed 1733, drawn from matched non-doubleheader games not in the original draw. Two contracts
+  each: total over 8.5 and home team wins. Separate cap of 1,200 calls, one a second, after the main pull.
+- **Test (a)** stays one pooled look, clustered by game, over original plus added. The original draw alone is printed as a description.
+- **The two engine questions** (price move, encompassing) use the same pooled judge games, original alone printed beside. Corrections and
+  the encompassing coefficients are still fit on fit games only. The price-move slope is read on judge games.
+- **Test (b), the tree**, keeps the original games and eight contracts, as do the serving-map comparison and the described tables.
+- **Smallest detectable effect, test (a):** about 785 judge games (185 + 600), per-game sd about 0.38: **about 3.4c a contract** (was 5
+  to 6c). The added games carry two contracts, so the pooled sample leans to totals and the winner; families are printed separately.
