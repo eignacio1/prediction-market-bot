@@ -1869,3 +1869,4 @@
 | 2026-12-23T01:16:15Z | W171.5 | MERGED: NO — PR #866, branch `session/20261222T224131Z-w171-5-nba-depth-pool` awaiting merge (HEAD ab14240); pooled PAM+rest routing -0.57c/game [-1.32,+0.21], parked |
 | 2026-12-23T01:34:19Z | W171.2 | MERGED: NO — PR #867, branch `session/20261222T224117Z-w171-2-combo-sell` (HEAD 42b3ad6) — Kill rule does not fire (7 trades); draft prereg, park recommended; GG-2167/2168 |
 | 2026-12-23T01:43:59Z | W171.3 | CLOSED — merge confirmed, HEAD (260d304) is ancestor of origin/main — W171.3: combo writer 316->~99 MB on Mac fixture; ~2.7 GB log compression; 280 MB gate still not met by this alone (PR #868) |
+| 2026-12-23T01:44:12Z | W171.3 | MERGED: NO — PR #868, branch `session/20261222T224124Z-w171-3-box-memory-disk` (HEAD f925509) awaiting merge; corrects the CLOSED row at 01:43:59Z — combo writer 316->~99 MB on Mac fixture, box not measured; 280 MB gate still not met |
