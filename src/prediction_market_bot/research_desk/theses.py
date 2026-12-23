@@ -52,4 +52,4 @@ def load(path: Path = REGISTRY) -> Dict[str, Thesis]:
 
 def doctrine_desk_ids(path: Path = DOCTRINE) -> list:
     # ledger-read-ok: the doctrine markdown, a small hand-edited doc
-    return re.findall(r"^\| (DESK-[A-Z]+) \|", path.read_text(encoding="utf-8"), re.M)
+    return re.findall(r"^\| (DESK-[A-Z0-9-]+) \|", path.read_text(encoding="utf-8"), re.M)

@@ -25,3 +25,8 @@ def test_the_expert_is_loaded_before_the_code():
     assert "no '## Expert sheet'" in run({C: 0}, (H, C))[0]
     old = H.replace("W174", "W173")
     assert prepush_check.expert_findings([old, C], lambda f: "", {}.get) == []
+
+
+def test_a_data_file_read_through_a_module_selects_that_modules_tests():
+    """W139: theses.toml is named only in research_desk/theses.py, whose test is test_w167_6_desk.py."""
+    assert "tests/test_w167_6_desk.py" in prepush_check.tests_for(["12_EXPLORATORY/research_desk/theses.toml"], 500)

@@ -65,9 +65,16 @@ def tests_for(changed: list[str], cap: int) -> list[str]:
     for s in sorted(stems):
         r = sh(f"grep -rlw --include='test_*.py' {s} tests")
         tests.update(r.stdout.split())
+    readers: set[str] = set()
     # A changed data or doc file selects the tests that read it by name (CI caught ASSET_REGISTRY.toml on #878, W131).
     for name in sorted({Path(f).name for f in changed if Path(f).suffix in (".toml", ".json", ".md", ".html", ".csv")}):
         tests.update(sh(f"grep -rlF --include='test_*.py' -- {shlex.quote(name)} tests").stdout.split())
+        # ... and the tests of any module that reads it (theses.toml is only named in theses.py; CI caught it on #886, W139).
+        for mod in sh(f"grep -rlF --include='*.py' -- {shlex.quote(name)} src scripts").stdout.split():
+            stem = Path(mod).stem
+            if stem not in ("__init__", "__main__") and len(stem) > 3:
+                readers.update(sh(f"grep -rlw --include='test_*.py' {stem} tests").stdout.split())
+    tests.update(readers if len(readers) <= 40 else sorted(readers)[:40])
     if len(tests) > cap:
         print(f"note: {len(tests) - cap} of {len(tests)} matching test files NOT run (--max-tests {cap}); first dropped: "
               f"{sorted(tests)[cap]}. CI runs them.")
