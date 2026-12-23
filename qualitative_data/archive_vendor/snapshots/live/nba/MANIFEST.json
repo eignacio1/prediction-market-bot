@@ -1,10 +1,10 @@
 {
   "archive_newest_day": {
     "lineups": "2026-12-21",
-    "refs": "2026-12-20"
+    "refs": "2026-12-23"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "ffbd8701fdc7ebdeeb1793c0951770c0e29bbd38",
+  "archive_sha": "2b4fae0cbfafbf73b75f33a46b2860d69cd0cbe1",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nba:lineups",
@@ -146,6 +146,30 @@
       "sha256": "4ba42fc3f823353962c2ae2515075c395809c068655f9e5f279d86c2493ff93f",
       "snapshot_first": "2026-12-15T23:59:11Z",
       "snapshot_last": "2026-12-15T23:59:11Z"
+    },
+    {
+      "bytes": 19898,
+      "path": "lineups-2026-12-17.jsonl",
+      "rows": 55,
+      "sha256": "28236275a1013d40a6e14bd62dd2218d78c887484b88e437ed9ef25ed6ca811c",
+      "snapshot_first": "2026-12-17T23:27:00Z",
+      "snapshot_last": "2026-12-17T23:27:00Z"
+    },
+    {
+      "bytes": 22953,
+      "path": "lineups-2026-12-19.jsonl",
+      "rows": 64,
+      "sha256": "78ff8e000d1f502f8f76314bad95477a0138b15e9206cd2ec0a528b9f6b5f211",
+      "snapshot_first": "2026-12-19T23:27:00Z",
+      "snapshot_last": "2026-12-19T23:27:00Z"
+    },
+    {
+      "bytes": 56957,
+      "path": "lineups-2026-12-21.jsonl",
+      "rows": 158,
+      "sha256": "b996594ca0d0c7fc621a060817569b4debf51749bf089c48703f5b8d6484b1c3",
+      "snapshot_first": "2026-12-21T23:29:00Z",
+      "snapshot_last": "2026-12-21T23:29:00Z"
     },
     {
       "bytes": 3760,
@@ -314,17 +338,21 @@
       "sha256": "a7ea43d7b286548840e11ad2571a240317face31d90dc5787a529ece7f0752bb",
       "snapshot_first": "2026-12-20T17:55:00Z",
       "snapshot_last": "2026-12-20T17:55:00Z"
+    },
+    {
+      "bytes": 4789,
+      "path": "refs-2026-12-23.jsonl",
+      "rows": 15,
+      "sha256": "b0c6ede164b85f7267488eef00e1992759aed47ae043d7d4dc789243595cbac4",
+      "snapshot_first": "2026-12-23T17:59:00Z",
+      "snapshot_last": "2026-12-23T17:59:00Z"
     }
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-23T11:48:39Z",
-  "refused": [
-    "nba/lineups-2026-12-17.jsonl: line 1: no game_id and status 'Expected' is not a known marker; line 2: no game_id and status 'Expected' is not a known marker; line 3: no game_id and status 'Expected' is not a known marker",
-    "nba/lineups-2026-12-19.jsonl: line 1: no game_id and status 'Confirmed' is not a known marker; line 2: no game_id and status 'Confirmed' is not a known marker; line 3: no game_id and status 'Confirmed' is not a known marker",
-    "nba/lineups-2026-12-21.jsonl: line 1: no game_id and status 'Expected' is not a known marker; line 2: no game_id and status 'Expected' is not a known marker; line 3: no game_id and status 'Expected' is not a known marker"
-  ],
-  "total_bytes": 2211031,
+  "refreshed_at_utc": "2026-12-23T21:01:23Z",
+  "refused": [],
+  "total_bytes": 2315628,
   "w": "W160.6",
   "window_days": 45
 }
