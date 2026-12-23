@@ -702,3 +702,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Why:** the ruling lived in DECISION_LOG and memory; `/strategic-handoff` never carried the step.
 - **Fixed:** folder at main, 0 behind; GG-2054 resolved; step 6d added to `/strategic-handoff` with its proof line.
 - **Rule:** none new. WINDOW_RULES 8 (search before asking him): a standing ruling is never offered back to him as a decision.
+
+## W125 - 2026-12-23 01:02Z (SW-12) - two misses in Wave 171: blocks that cross on one file name, and a push onto a branch its terminal had reopened
+- **What:** 171.3 renames the ride-board log to one file per day; 171.1's new ledger reads the old name. Both were written by this window in one draft, and the ownership table compares files a block edits, not files it reads. Landed as written, the ledger would have lost every new ride-board row and undercounted five tests (it also reads arm_orders, so they would not all have gone silent). Separately, the window pushed fixes to #864 while the 171.1 terminal was committing the same one-line fix.
+- **Fixed:** the ledger reads old, daily and compressed names, with a test; the duplicate line was made identical so the branches merge cleanly.
+- **Rule:** none new. Before a wave goes out, grep every renamed or moved path across the other blocks' inputs. Before pushing to a wave branch, read the terminal's local branch, not only the remote.
