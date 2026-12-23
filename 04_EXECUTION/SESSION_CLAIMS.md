@@ -1876,3 +1876,10 @@
 | 2026-12-23T02:11:25Z | W171.2 | CLOSED — W171.2: combo-sell kill rule does not fire (7 own-game trades); draft prereg written, park recommended (commit `c6ded69`) |
 | 2026-12-23T02:11:25Z | W171.3 | CLOSED — W171.3: combo writer 316->~99 MB on Mac fixture; ~2.7 GB log compression; 280 MB gate still not met by this alone (commit `c294818`) |
 | 2026-12-23T02:18:18Z | H-EDGE id TBD; DESK row | STANDARD — W172.2 posted-price replay on real trades — FOR EXECUTION (E1/E2/E3) |
+| 2026-12-23T02:18:22Z | W172.3 | W172.3 in-game overshoot event study. PURPOSE: PROOF (P1, P2 - SW-12 goal 1) |
+| 2026-12-23T02:18:19Z | TBD | STANDARD — W172.1 who loses money on Kalshi: settle every sampled trade, taker vs maker by cell — FOR PROOF (SW-12 goal 1) |
+| 2026-12-23T02:18:35Z | TBD | W172.4 evidence budget: sort 64 live tests + late entry on history. PURPOSE: PROOF |
+| 2026-12-23T02:18:40Z | TBD | STANDARD — W172.5 which router inputs can change a bet; path_trace one NBA path + wire default OFF — FOR DEPTH (D5b/D6) — route ablation |
+| 2026-12-23T02:40:51Z | GG-2167,GG-755,GG-402,GG-675,GG-2024,GG-2065 | W172.6 fees table from Kalshi endpoint + loud order log — PURPOSE: EXECUTION (SW-12 goal 4) |
+| 2026-12-23T02:40:52Z | GG-1773 GG-1774 GG-2030 GG-2059 GG-2080 | W172.7 box clean: evening memory, silent lock loss, two install traps, land PR #800 — PURPOSE: PLUMBING (RUNNING R1/R2, D4 MLB) |
+| 2026-12-23T03:07:48Z | W172.8 | W172.8 hygiene sweep: structure + concepts, fix safe items, rank the rest — PURPOSE: PLUMBING (OPERATOR-REQUESTED) |

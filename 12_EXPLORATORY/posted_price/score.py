@@ -12,6 +12,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from pull import POSTS, quote_at  # noqa: E402
+from _fence import safe_out  # noqa: E402
 
 EPS, DRAWS, SEED = 1e-9, 4000, 1722
 # Fees from the 172.2 addendum (Kalshi series endpoint, 2026-12-23), per contract, unrounded. money.fee()'s table is stale
@@ -141,7 +142,7 @@ def main():
             if not m.get("unquoted"):
                 rows += posts_for(m)
         d = pd.DataFrame(rows)
-        d.to_parquet(HERE / "posts.parquet", compression="zstd", index=False)
+        d.to_parquet(safe_out(HERE / "posts.parquet"), compression="zstd", index=False)
     res = {"cells": {}, "breakdowns": {}}
     for (pol, sp, kind, split), c in d.groupby(["policy", "sport", "kind", "split"]):
         res["cells"][f"{pol}|{sp}-{kind}|{split}"] = summarize(c)
@@ -157,7 +158,7 @@ def main():
         res[f"bh_{bound}"] = {"judged": sorted(judged), "pass": sorted(bh(judged))}
     res["survivors"] = [k for k in res["bh_worst"]["pass"]
                         if (res["cells"].get(k + "|fit", {}).get("worst", {}).get("net_per_fill") or {}).get("mean", -1) > 0]
-    (HERE / "results.json").write_text(json.dumps(res, indent=1))
+    safe_out(HERE / "results.json").write_text(json.dumps(res, indent=1))
     print("posts", len(d), "survivors", res["survivors"], "BH best", res["bh_best"]["pass"])
     f = lambda x: "   -   " if not x else f"{100 * x['mean']:+6.2f} [{100 * x['lo']:+6.2f},{100 * x['hi']:+6.2f}]"
     for group in ("cells", "breakdowns"):

@@ -12,7 +12,8 @@ from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent / "market_calibration")]
+sys.path[:0] = [str(HERE.parent / "market_calibration"), str(HERE.parent)]
+from _fence import safe_out  # noqa: E402
 from seal import sealed  # noqa: E402
 
 B = "https://api.elections.kalshi.com/trade-api/v2"
@@ -43,7 +44,7 @@ def get(path, params):
         time.sleep(max(0.0, state["last"] + gap - now))
         state["last"] = time.time()
         state["calls"] += 1
-        (CACHE / "calls.txt").write_text(str(state["calls"]))
+        safe_out(CACHE / "calls.txt").write_text(str(state["calls"]))
         try:
             req = urllib.request.Request(B + path + "?" + urllib.parse.urlencode(params),
                                          headers={"User-Agent": "research-client"})
@@ -65,7 +66,7 @@ def cached(name, fn):
     if f.exists():
         return json.loads(f.read_text())
     out = fn()
-    f.write_text(json.dumps(out))
+    safe_out(f).write_text(json.dumps(out))
     return out
 
 
