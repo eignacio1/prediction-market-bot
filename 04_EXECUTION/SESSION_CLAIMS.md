@@ -1878,3 +1878,4 @@
 | 2026-12-23T02:18:18Z | H-EDGE id TBD; DESK row | STANDARD — W172.2 posted-price replay on real trades — FOR EXECUTION (E1/E2/E3) |
 | 2026-12-23T02:18:22Z | W172.3 | W172.3 in-game overshoot event study. PURPOSE: PROOF (P1, P2 - SW-12 goal 1) |
 | 2026-12-23T02:18:19Z | TBD | STANDARD — W172.1 who loses money on Kalshi: settle every sampled trade, taker vs maker by cell — FOR PROOF (SW-12 goal 1) |
+| 2026-12-23T02:18:35Z | TBD | W172.4 evidence budget: sort 64 live tests + late entry on history. PURPOSE: PROOF |
