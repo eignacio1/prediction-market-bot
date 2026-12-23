@@ -1906,3 +1906,9 @@
 | 2026-12-23T05:24:25Z | W173.4 | STANDARD — W173.4 entry schedule for router-picked trades (6 policies, price paid + price moves, no outcomes) — FOR EXECUTION (SW-12 goal 4) — one deliverable: RESULT_W173_4.md |
 | 2026-12-23T06:33:56Z | W173.4 | CLOSED — W173.4 entry schedule: post-then-take beats take-at-6h in 5 of 8 cells, pooled +0.50c worst bound (exploratory) (commit `5feee33`) |
 | 2026-12-23T15:12:50Z | W173.6 | STANDARD: W173.6 NFL serving map tested on 2025 held-out season, then refit — one deliverable: RESULT_W173_6.md. PURPOSE: PROOF (SW-12 goal 1) |
+| 2026-12-23T15:13:00Z | W173.7 | W173.7 luck test: false-arm rate of leaf_map route, evidence bar + bets-per-game limit. PURPOSE: PROOF (SW-12 goal 1) |
+| 2026-12-23T15:31:36Z | W173.5 | MERGED: NO — PR #880, branch `session/20261223T052252Z-w173-5-tail-risk` (HEAD 5974205) awaiting merge — slate risk: 1-in-100 night 1.68x the independent assumption; switch PM_SAME_GAME_DRAWS built, default OFF |
+| 2026-12-23T15:35:37Z | W173.1 | MERGED: NO — PR #881, branch `session/20261223T052240Z-w173-1-nba-state-tree` — NBA tree refit on 2025-26 arms no leaf; 0 bets on 421 held-out games; no factor split cleared |
+| 2026-12-23T15:48:32Z | W173.7 | MERGED: NO — PR #882, branch `session/20261223T151249Z-w173-7-luck-test` (HEAD a2292e3) awaiting the window — a fair market arms 123.5 leaves vs the map's 113; 0 of 113 pass the recommended BH10 bar |
+| 2026-12-23T16:04:59Z | W173.2 | MERGED: NO — PR #883, branch `session/20261223T052246Z-w173-2-nhl-tree` (HEAD 50d182e) — NHL: buying NO on cheap overs -3.3c, routed tree -3.2c; both hypotheses closed, parked for R&D |
+| 2026-12-23T16:09:07Z | W173.3 | MERGED: NO — PR #884, branch `session/20261223T052242Z-w173-3-mlb-engine-vs-kalshi` (HEAD dd49b53) awaiting the window — MLB engine adds nothing detectable to Kalshi's 2026 price; model side -2.5c a game; tree routes no leaf |
