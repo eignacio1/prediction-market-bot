@@ -1,9 +1,13 @@
 """W175.4: the resting cheap-scorer demo bid. Fake venue and fake public data; no network."""
 import json
+import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from prediction_market_bot.decision_trees import scorer_rest_orders as sr
 import run_scorer_rest_orders as run
