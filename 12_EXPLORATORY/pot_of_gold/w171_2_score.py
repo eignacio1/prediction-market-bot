@@ -1,6 +1,10 @@
 """W171.2 (EXPLORATORY): score the locked set. Reads only the committed gz files. Night-clustered 90% bootstrap (seed 171).
 
-  python3 12_EXPLORATORY/pot_of_gold/w171_2_score.py      # writes w171_2_result.json and prints the tables
+  python3 12_EXPLORATORY/pot_of_gold/w171_2_score.py      # writes w171_2_result.json
+  ... w171_2_score.py --no-scalar                         # the sample as W169.1 published it: w171_2_result_noscalar.json
+
+The 8+ shared-game 'scalar' combos (w171_2_scalar.py) enter at weight w = 600 / shared population, the locked set's sampling rate.
+No own-game 8+ combo settled scalar.
 
 Pair lift = (both hit + K) / (expected + K), K=20 (shrunk to 1), leave-the-combo's-night-out, pair types with >= 50 distinct market pairs.
   price-based (primary): expected = sum of the two leg mids (controls for the line), from the priced combos' same-game pairs.
@@ -35,8 +39,8 @@ def ratio(rows, num, den=lambda r: 1.0):
     """[mean, lo, hi]: sum(num)/sum(den), nights resampled whole."""
     by = collections.defaultdict(lambda: [0.0, 0.0])
     for r in rows:
-        by[r["night"]][0] += num(r)
-        by[r["night"]][1] += den(r)
+        by[r["night"]][0] += r.get("w", 1.0) * num(r)
+        by[r["night"]][1] += r.get("w", 1.0) * den(r)
     if not by:
         return None
     a = np.array(list(by.values()))
@@ -106,14 +110,23 @@ def joint(r, probs, lift, freq, all_pairs):
     return min(p * mult, min(probs))
 
 
-def main():
+def main(with_scalar=True):
     rows = sample()
     res = {x["ticker"]: x.get("result") for x in jl(LEGS)}
     quotes = {x["ticker"]: x["q"] for x in jl(QUOTES)}
     lk = json.loads(LOCK.read_text())
     want = {**{t: "own" for t in lk["own"]}, **{t: "shared" for t in lk["shared"]}}
     locked = sorted((r for r in rows if r["ticker"] in want), key=lambda r: (r["ts"], r["ticker"]))
-    out = {"n_locked": collections.Counter(want.values()), "drops": {}, "leg_result_missing": sum(v not in ("yes", "no") for v in res.values())}
+    scal = [r for r in jl(HERE / "w171_2_scalar.jsonl.gz") if "q" in r] if with_scalar else []
+    for r in scal:
+        quotes[r["ticker"]] = r["q"]
+        res.update({t: v for t, v in r["r"].items() if t not in res})
+        want[r["ticker"]] = "shared"
+    w = lk["shared"].__len__() / lk["shared_pop"]
+    locked = sorted(locked + [{**r, "w": w} for r in scal], key=lambda r: (r["ts"], r["ticker"]))
+    out = {"scalar_added": {"n": len(scal), "weight": round(w, 4), "contracts": round(sum(r["contracts"] for r in scal)),
+                            "seller_paid_usd": round(sum(r["contracts"] * r["y"] for r in scal)), "premium_usd": round(sum(r["contracts"] * r["price"] for r in scal))},
+           "n_locked": collections.Counter(want.values()), "drops": {}, "leg_result_missing": sum(v not in ("yes", "no") for v in res.values())}
     # combo result against its legs
     chk = [(r["y"], int(all(res.get(t) == s for t, s in r["legs"]))) for r in rows if all(res.get(t) in ("yes", "no") for t, _ in r["legs"])]
     out["combo_vs_legs"] = {"checked": len(chk), "disagree": sum(a != b for a, b in chk)}
@@ -192,7 +205,7 @@ def main():
                 v["markup"][f"{g}:{b}"] = {"n": len(s), "median": round(float(np.median([r["price"] - r["P"] for r in s])), 5),
                                            "mean_cw": cw(s, lambda r: r["price"] - r["P"]), "mean_eq": ratio(s, lambda r: r["price"] - r["P"]),
                                            "price": cw(s, lambda r: r["price"]), "P": cw(s, lambda r: r["P"]), "hit": cw(s, lambda r: r["y"])}
-            c = v["corr"][g] = {"n": len(gr), "yes": sum(r["y"] for r in gr)}
+            c = v["corr"][g] = {"n": len(gr), "yes": round(sum(r.get("w", 1.0) * r["y"] for r in gr), 2)}
             for w, fn in (("cw", cw), ("eq", ratio)):
                 for k in ("P", "J_price", "J_results", "J_allpairs"):
                     c[f"{w}:{k}"] = {"level": fn(gr, lambda r: r[k])[0], "realised_minus": fn(gr, lambda r: r["y"] - r[k]),
@@ -212,6 +225,7 @@ def main():
                             d[f"{w}:won_minus_not"] = None if not (won and lost) else round(d[f"{w}:won"][0] - d[f"{w}:not_won"][0], 5)
                             d[f"{w}:won_hit_minus_base"] = fn(won, lambda r: r["y"] - r[base])
                             d[f"{w}:not_won_hit_minus_base"] = fn(lost, lambda r: r["y"] - r[base])
+                        d["eq:not_won_at_traded"] = ratio(lost, lambda r: r["price"] - r["y"] - fee_rate("KXMVE", r["price"], side="maker"))
                         v["curse"][f"{g}:{m * 100:g}c:{tk}:{base}"] = d
         for g in ("own", "shared", "both"):
             for base in ("P", "J_price"):
@@ -222,25 +236,25 @@ def main():
                 nights = collections.defaultdict(list)
                 for r in won:
                     nights[r["night"]].append(r)
-                pnl = {n: sum(r["net"] for r in s) for n, s in nights.items()}
+                pnl = {n: sum(r.get("w", 1.0) * r["net"] for r in s) for n, s in nights.items()}
                 worst = min(pnl, key=pnl.get)
-                losers = [r for r in nights[worst] if r["y"]]
-                gross = sum(-r["net"] for r in losers)
+                losers = [r for r in nights[worst] if r["net"] < 0]
+                gross = sum(-r.get("w", 1.0) * r["net"] for r in losers)
                 top = collections.Counter((t, s) for r in losers for t, s in r["legs"]).most_common(1)
                 total = sum(pnl.values())
                 d = {"won": len(won), "nights": len(pnl), "nights_lost": sum(x < 0 for x in pnl.values()), "total_net": round(total, 3),
-                     "collateral": round(sum(r["coll"] for r in won), 1), "coll_per_dollar": round(sum(r["coll"] for r in won) / total, 1) if total > 0 else None,
-                     "mean_night_coll": round(sum(r["coll"] for r in won) / len(pnl), 1), "worst_night": worst, "worst_pnl": round(pnl[worst], 3),
+                     "collateral": round(sum(r.get("w", 1.0) * r["coll"] for r in won), 1), "coll_per_dollar": round(sum(r.get("w", 1.0) * r["coll"] for r in won) / total, 1) if total > 0 else None,
+                     "mean_night_coll": round(sum(r.get("w", 1.0) * r["coll"] for r in won) / len(pnl), 1), "worst_night": worst, "worst_pnl": round(pnl[worst], 3),
                      "worst_n": len(nights[worst]), "worst_losers": len(losers), "worst_gross_loss": round(gross, 3), "best_night": round(max(pnl.values()), 3)}
                 if top:
                     leg = top[0][0]
                     hit = [r for r in losers if list(leg) in r["legs"]]
-                    d.update(top_leg=" ".join(leg), top_leg_losers=len(hit), top_leg_share=round(sum(-r["net"] for r in hit) / gross, 2),
+                    d.update(top_leg=" ".join(leg), top_leg_losers=len(hit), top_leg_share=round(sum(-r.get("w", 1.0) * r["net"] for r in hit) / gross, 2),
                              top_leg_in_n=sum(list(leg) in r["legs"] for r in nights[worst]))
                 v["night"][f"{g}:{base}"] = d
-    cps.safe_out(HERE / "w171_2_result.json").write_text(json.dumps(out, indent=1) + "\n")
+    cps.safe_out(HERE / ("w171_2_result.json" if with_scalar else "w171_2_result_noscalar.json")).write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, separators=(",", ":"))[:300])
 
 
 if __name__ == "__main__":
-    main()
+    main("--no-scalar" not in sys.argv[1:])
