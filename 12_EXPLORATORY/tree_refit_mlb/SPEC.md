@@ -1,6 +1,16 @@
 # W173.3 SPEC: the MLB engine and tree against Kalshi's 2026 prices (EXPLORATORY)
 **Last reviewed:** 2026-12-22. Committed before any price is joined to an outcome.
 
+## Expert sheet
+1. **Discipline:** baseball market modelling (forecast scoring and market-efficiency testing). Rejects on sight: lineups the price had not seen; correction fit on judge games.
+2. **Terms:** encompassing = does the engine add anything once the price is in; price move = mid at the last quote less mid earlier; net = after spread and full fee.
+3. **Method:** encompassing logit on the price, plus net of MODEL FADE. **Rejected:** engine-vs-mid Brier or log loss alone (says who is closer, not whether the engine adds or pays).
+4. **Evidence:** one look, held out by date, 90% game-clustered interval, detectable effect stated first. **Reference:** the Kalshi mid at the same time.
+5. **Likely failures here:** lineup leak (6 h, 24 h); eight contracts of one game treated as independent; a level bias (totals 7 points low) read as a signal or hiding one.
+6. **Data:** have hourly bid / ask candles, results, 2,000-draw engine. Lack lineup post times and book depth. Proxy: lineups public from about 2 h.
+7. **Search (Fair-Shiller / Chong-Hendry encompassing is the standard; nothing better found, nothing MLB-on-Kalshi):**
+   https://ideas.repec.org/a/eee/intfor/v26yi3p606-621.html ; https://arxiv.org/abs/2604.17194 ; https://nfldraftbuzz.com/article/8461-When-an-NFL-Betting-Model-Disagrees-With-the-Market-Start-With-Why (check injury / lineup timing first).
+
 ## Games and contracts
 - Regular season 2026 (store: 2026-03-25 to 09-27) with a Kalshi market and an engine row. **Fit:** game date <= 07-15. **Judge:** after.
 - Draw: six strata (Mar+Apr, May, Jun, Jul, Aug, Sep), 73 games each, seed 1733, pulled round-robin so a truncated pull stays even.
@@ -55,3 +65,10 @@ score for ten contracts (no price, no engine number).
 - **Test (b), the tree**, keeps the original games and eight contracts, as do the serving-map comparison and the described tables.
 - **Smallest detectable effect, test (a):** about 785 judge games (185 + 600), per-game sd about 0.38: **about 3.4c a contract** (was 5
   to 6c). The added games carry two contracts, so the pooled sample leans to totals and the winner; families are printed separately.
+
+## Amendment 2 (expert review; committed before fit and before any judge outcome or price-move number was read)
+- **Rejected first:** the 6 h to last slope. The engine holds as-played lineups and the 6 h price does not, so a positive slope can be lineup news alone.
+- **Fix:** the price-move reading that counts is **2 h to last**. The 6 h and 24 h slopes are printed and labelled lineup-contaminated: they are not evidence that
+  the engine knows something. A slope at or below zero there still counts against it, since the leak favours the engine.
+- The last quote's age is now recorded and reported, because a stale "last" price could predate the lineups.
+- Remaining limit: the lineup post time is not in the data, so "public at 2 h" is an assumption.
