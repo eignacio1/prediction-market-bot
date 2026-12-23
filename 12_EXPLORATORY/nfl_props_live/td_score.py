@@ -17,6 +17,14 @@ N, SEED = 5000, 20261223
 HERE = Path(__file__).parent
 
 
+
+def safe_out(path):  # local copy of 12_EXPLORATORY/_fence.safe_out; writes only inside this folder
+    p, root = Path(path).resolve(), Path(__file__).resolve().parent
+    if root != p and root not in p.parents:
+        raise PermissionError(f"refusing to write outside {root}: {p}")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
+
 def price_rows(cache: Path):
     rows = [r for r in csv.DictReader(open(ROOT / "12_EXPLORATORY/scorer_props/rows.csv")) if r["sport"] == "NFL" and r["season"] == "2025"]
     sch = pd.read_parquet(cache / "games.parquet").set_index("game_id")
@@ -78,7 +86,7 @@ def loss(p, y):
 def main():
     rows, out, miss = price_rows(Path(sys.argv[1]))
     d = pd.DataFrame(out)
-    d.to_csv(HERE / "td_priced.csv", index=False)
+    d.to_csv(safe_out(HERE / "td_priced.csv"), index=False)
     order = {g: i for i, g in enumerate(dict.fromkeys(d.game))}
     d["split"] = ["fit" if order[g] % 2 == 0 else "judge" for g in d.game]
     fit, judge = d[(d.split == "fit") & (d.played == 1)], d[(d.split == "judge") & (d.played == 1)]
@@ -100,7 +108,7 @@ def main():
             res["vs_mid"][k] = cluster_bootstrap(by)
     res["base_rate"] = round(float(y.mean()), 4)
     res["peak_rss_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 * 1024 if sys.platform == "darwin" else 1024), 1)
-    (HERE / "td_score.json").write_text(json.dumps(res, indent=1, default=float))
+    safe_out(HERE / "td_score.json").write_text(json.dumps(res, indent=1, default=float))
     print(json.dumps(res, default=float))
 
 

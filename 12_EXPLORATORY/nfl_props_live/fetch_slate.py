@@ -1,6 +1,6 @@
 """W175.1: save the open NFL markets of the priced series once (public API, no key, 1 call a second, at most 59 calls).
 
-python3 12_EXPLORATORY/nfl_props_live/fetch_slate.py OUT.json
+python3 12_EXPLORATORY/nfl_props_live/fetch_slate.py OUT.json   (OUT inside this folder)
 """
 import json
 import sys
@@ -17,6 +17,14 @@ from run_board_challenger import KALSHI, board_series  # noqa: E402
 
 KEEP = ("ticker", "event_ticker", "yes_bid_dollars", "yes_ask_dollars", "floor_strike", "status")
 CAP = 59
+
+
+def safe_out(path):  # local copy of 12_EXPLORATORY/_fence.safe_out; writes only inside this folder
+    p, root = Path(path).resolve(), Path(__file__).resolve().parent
+    if root != p and root not in p.parents:
+        raise PermissionError(f"refusing to write outside {root}: {p}")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
 
 out, calls, short = [], 0, {}
 # the four stats, TD and the game ladders first, so a cap hit costs only period markets
@@ -42,5 +50,5 @@ for ser in series:
         if not cur:
             break
 saved = {"saved_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "calls": calls, "incomplete_series": short, "markets": out}
-Path(sys.argv[1]).write_text(json.dumps(saved, separators=(",", ":")))
+safe_out(sys.argv[1]).write_text(json.dumps(saved, separators=(",", ":")))
 print(json.dumps({"calls": calls, "markets": len(out), "incomplete_series": short}))

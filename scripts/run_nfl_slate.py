@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """W175.1 step 6: one command, a saved NFL slate -> board-ledger rows. Runs the chain's own two steps (producer, then challenger) on the list
 saved by fetch_slate.py. No network: the slate is rewritten as a PRICE_ARCHIVE day file in a temp directory and read from there.
-Usage: python3 12_EXPLORATORY/nfl_props_live/run_slate.py 12_EXPLORATORY/nfl_props_live/slate.json --out OUTDIR [--max-rows N]"""
+Usage: python3 scripts/run_nfl_slate.py 12_EXPLORATORY/nfl_props_live/slate.json --out OUTDIR [--max-rows N]"""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 
