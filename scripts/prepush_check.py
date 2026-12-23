@@ -73,6 +73,34 @@ def tests_for(changed: list[str], cap: int) -> list[str]:
     return sorted(tests)[:cap]
 
 
+def expert_findings(names: list[str], read, first_commit) -> list[str]:
+    """Operator 12-22 22:04 PT: no terminal builds before its expert is loaded. For one block's handoff (Wave 174 on): the branch
+    adds an '## Expert sheet', committed no later than its first code file, and the handoff ends METHODS with a LIBRARY: line."""
+    hand = [f for f in names if re.search(r"SESSION_HANDOFF_.*_W(\d+)_\d+", f)]
+    if len(hand) != 1 or int(re.search(r"_W(\d+)_", hand[0]).group(1)) < 174:
+        return []
+    out = []
+    if not re.search(r"\bLIBRARY:", read(hand[0])):
+        out.append("handoff METHODS has no 'LIBRARY:' line")
+    sheets = [f for f in names if f.endswith(".md") and f != hand[0] and "## Expert sheet" in read(f)
+              and "METHODS_LIBRARY" not in f and "COMMON_RULES" not in f]
+    if not sheets:
+        return out + ["no '## Expert sheet' in this branch (COMMON_RULES 7)"]
+    code = [first_commit(f) for f in names if f.endswith((".py", ".sh"))]
+    if code and min(first_commit(f) for f in sheets) > min(code):
+        out.append("the expert sheet was committed after the code")
+    return out
+
+
+def branch_first_commit(base: str):
+    order = {h: i for i, h in enumerate(sh(f"git rev-list --reverse {base}..HEAD").stdout.split())}
+
+    def first(f: str) -> int:
+        hs = sh(f"git log --reverse --format=%H {base}..HEAD -- {shlex.quote(f)}").stdout.split()
+        return order.get(hs[0], len(order)) if hs else len(order)
+    return first
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="origin/main")
@@ -88,6 +116,9 @@ def main() -> int:
             bad.append(step)
             print("      " + (r.stdout + r.stderr).strip().splitlines()[-1][:200] if (r.stdout + r.stderr).strip() else "")
     changed = changed_files(a.base)
+    for f in expert_findings(changed, lambda p: (ROOT / p).read_text(errors="replace"), branch_first_commit(a.base)):
+        print("FAIL  expert: " + f)
+        bad.append(f)
     tests = sorted(set(t for t in INVARIANT_TESTS if (ROOT / t).exists()) | set(tests_for(changed, a.max_tests)))
     print(f"tests: {len(tests)} files ({len(changed)} changed files vs {a.base})")
     if tests:

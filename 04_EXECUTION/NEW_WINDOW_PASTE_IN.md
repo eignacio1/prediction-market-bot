@@ -21,7 +21,7 @@ READ FIRST, IN THIS ORDER
 5. 12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md - the 12-22 answer to "where is the edge" and its ten-wave sequence.
 
 PROTOCOLS - DO NOT GET THESE WRONG
-- Blocks: inside ACTIVE_QUEUE.md NOW, one fenced paste each, MODEL: Sonnet, PURPOSE, METHODS (M1-M9, light - not PDTP), Dependencies,
+- Blocks: inside ACTIVE_QUEUE.md NOW, one fenced paste each, MODEL: Sonnet, PURPOSE, EXPERT (who, and what they would reject), METHODS (M1-M14, light - not PDTP), Dependencies,
   END OF BLOCK. Run scripts/wave_preflight_check.py on the draft. Full specificity - files, keys, measure, expected output - so
   terminals move fast; no light blocks, no hour-plus pulls (60 min cap, longer runs become box keys). I send at night.
 - Hard Rule 17: terminals never wait on CI; you merge on green. Land the previous wave BEFORE sending the next, and never push to
