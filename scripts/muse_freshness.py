@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from prediction_market_bot.archive_intake import snapshots as sn  # noqa: E402
 
 STALE_HOURS = 36
-GAME_DAY_ONLY = frozenset({("nfl", "inactives")})  # written on game days only; staleness is never RED
+GAME_DAY_ONLY = frozenset({("nfl", "inactives"), ("nfl", "practice"), ("nfl", "roles")})  # written on game days only; staleness is never RED
 
 
 def _t(s):
