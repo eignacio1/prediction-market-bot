@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **Wave 173 is out (SW-12, 2026-12-23 UTC): five blocks below, 173.1-173.5. Wave 172 is landed (#878). No decision is waiting on Earl. Box memory NOT green.**
+> **Wave 173 is out (SW-12, 2026-12-23 UTC): five blocks below, 173.1-173.5. Wave 172 is landed (#878). One decision is waiting on Earl (H-POOLED-1, by 12-28). Box memory NOT green.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -119,8 +119,8 @@ END OF GAP BURNER
 | Wave 172 | #878 merged 12-23; #870-#877 closed; #800 and #824 closed | GitHub REST 12-23 |
 | Wave 171 | #869 merged 12-23 02:20Z; #864-#868 closed | GitHub REST 12-23 |
 | Wave 170 | #863 merged 21:20Z (before 12-23T00:00Z); #856-#862 closed or merged | GitHub REST 12-22 |
-| Highest GG / ADR / EXP | GG-2168 · ADR-0079 · EXP-047 (never pre-assigned here) | gap log at the Wave 172 landing |
-| Gap log | **81 OPEN** | live count at the Wave 172 landing |
+| Highest GG / ADR / EXP | GG-2169 · ADR-0079 · EXP-047 (never pre-assigned here) | gap log at the Wave 172 landing |
+| Gap log | **82 OPEN** | live count at the Wave 172 landing |
 | Registry | **171 cells: 76 shadow · 1 active · 2 blocked · 1 dark · 91 not built** | registry code 12-22 |
 | Box code | HEAD = origin/main | `deploy_truth_read` 20261222T051520Z |
 | Capital | **$0 real.** Kelly 0 on every live band; flat demo stakes only | code 12-22 |
@@ -444,7 +444,12 @@ END OF BLOCK
 
 ## Needs your decision
 
-**Nothing open.** Ruled 2026-12-22 14:25 PT (operator: "Proceed with recommendations for those tactical matters that require operating decisions"), as recommended:
+**OPEN, needed by Monday 12-28 (the first look could open Tuesday 12-29, 2 AM PT): should H-POOLED-1 count hockey?** This frozen test asks whether betting our model against
+the market pays on NFL spreads, NBA spreads and NHL puck lines, pooled. Its scorer reads a folder that NHL rows are never written to, so hockey counts for nothing today (GG-2169). No
+result has been read. **A (recommended):** point the scorer at the hockey rows. The test's stated question, sample size and dates all assumed them. **B:** drop hockey by a dated
+amendment; the test then covers two sports and finishes about two months later. The window changes nothing in a frozen test without a ruling; with no ruling, Look 1 is held.
+
+Ruled 2026-12-22 14:25 PT (operator: "Proceed with recommendations for those tactical matters that require operating decisions"), as recommended:
 
 1. **Main-line engine depth paused for Waves 171-180**, only for work whose sole goal is to beat the mid. Engines keep running, frozen tests keep running, PAM and factor splits continue. DOCTRINE §7.
 2. **Combo work before trade tape** for box memory and disk.

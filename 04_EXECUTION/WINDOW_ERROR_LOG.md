@@ -768,3 +768,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** Wave 173 went out without expert sheets or sized samples; the add-ins added an hour or more and he parked four terminals (22:21 PT): "They should've had that at the onset." 173.4 wrote its expert sheet after scoring, so it could only report what the expert would have rejected.
 - **Fixed:** the expert line, power line and "Already ours" line are checked before a wave is sent (W133, W135, W136). A running block gets an add-in only when its result would otherwise be wrong.
 - **Rule:** none new.
+
+## W138 - 2026-12-23 07:20Z (SW-12) - landed a ledger that could not see hockey
+- **What:** I landed 171.1's forward look ledger on its tests alone. Its fixtures put every sport in one folder; the box does not. Its first box read showed nine silent tests: eight were the ledger looking in the wrong place, one (H-INPLAY-NFL-1) is known.
+- **Fixed:** the ledger reads all three folders, with a test that uses the real paths. The same sweep found H-POOLED-1's scorer has the same hole (GG-2169), before any look.
+- **Rule:** none new. A new reader is not done until its first real box output has been read.
