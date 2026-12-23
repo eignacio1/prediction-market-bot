@@ -253,18 +253,6 @@ zone = "EXPLORE"
 status = "EXPLORED"
 
 [[thesis]]
-<<<<<<< HEAD
-id = "DESK-EXCL-BOARDS"
-source = "market structure"
-axis = "With what"
-locus = "NFL first-touchdown and NHL first-goal boards, pre-game"
-mechanism = "The asks on a one-winner board add to more than one dollar, so a seller of every line may collect the surplus."
-arm = "FADE (sell the board)"
-baseline = "the price paid: no forecast"
-candidates = ["rest_at_ask_2h", "hit_every_bid"]
-measure = "net per dollar sold on judge boards after fees, worst place in line, clustered by board"
-consequence = "explored 12-23 (W174.3): payout can exceed one dollar; seller at the ask +10.5c [-35, +52] on 36 boards, hitting bids -35c; not shown at this sample, parked for R&D"
-=======
 id = "DESK-POOLED-STATE"
 source = "pooled look-back"
 axis = "How"
@@ -275,6 +263,19 @@ baseline = "one arm on every row"
 candidates = ["ride", "fade", "follow"]
 measure = "net per contract at the touch, at a resting price and at the mid, clustered by game, false discovery at 10%"
 consequence = "explored 12-23 (W174.1): no leaf passes at any price; state-only taker hypothesis closed, parked for R&D"
->>>>>>> origin/main
+zone = "EXPLORE"
+status = "EXPLORED"
+
+[[thesis]]
+id = "DESK-EXCL-BOARDS"
+source = "market structure"
+axis = "With what"
+locus = "NFL first-touchdown and NHL first-goal boards, pre-game"
+mechanism = "The asks on a one-winner board add to more than one dollar, so a seller of every line may collect the surplus."
+arm = "FADE (sell the board)"
+baseline = "the price paid: no forecast"
+candidates = ["rest_at_ask_2h", "hit_every_bid"]
+measure = "net per dollar sold on judge boards after fees, worst place in line, clustered by board"
+consequence = "explored 12-23 (W174.3): payout can exceed one dollar; seller at the ask +10.5c [-35, +52] on 36 boards, hitting bids -35c; not shown at this sample, parked for R&D"
 zone = "EXPLORE"
 status = "EXPLORED"
