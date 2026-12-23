@@ -66,6 +66,8 @@ FAMILIES = {
     ("nfl", "inactives"): Family("nfl", "inactives", ("game days",), "nfl_engine.player_layer.inactives_as_of (W167.3)",
                                  "availability input to the player layer (player props only; spread / total are market-anchored); not wired into a live run"),
     ("nfl", "practice"): Family("nfl", "practice", ("game weeks",), None, "practice / game-status report, one row per player; stored and checked from 2026-12-23, no reader yet"),
+    ("nba", "injuries"): Family("nba", "injuries", ("11:00", "15:00"), None, "official NBA injury report, one row per player, two reads a day; stored and checked from 2026-12-23, no reader yet (props_context mate_out)"),
+    ("nhl", "injuries"): Family("nhl", "injuries", ("13:00",), None, "skater and goalie injuries for the day's teams; stored and checked from 2026-12-23, no reader yet (props_context mate_out)"),
     ("nfl", "roles"): Family("nfl", "roles", ("game weeks",), None, "receiving depth chart / role changes, one row per player; stored and checked from 2026-12-23, no reader yet"),
 }
 
@@ -219,6 +221,8 @@ FAMILY_FIELDS = {
     ("nba", "lineups"): ("tipoff_utc", "home_starters", "away_starters"),
     ("nfl", "inactives"): ("announced_at_utc", "home_inactives", "away_inactives"),
     ("nfl", "practice"): ("team", "player", "position", "injury", "practice_status", "game_status", "posted_at_utc"),
+    ("nba", "injuries"): ("team", "player", "status", "reason", "report_at_utc"),
+    ("nhl", "injuries"): ("team", "player", "status", "reason", "report_at_utc"),
     ("nfl", "roles"): ("team", "player", "position", "depth_rank", "role_change"),
 }
 # W167.3: from 2026-12-23 Muse writes NBA lineups with ``status`` confirmed / projected / out and a ``game_id``. Such a row needs only those two beyond the stamp

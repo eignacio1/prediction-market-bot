@@ -125,9 +125,11 @@ def test_install_adds_each_pass_once_and_uninstall_restores():
     conf = inst.CRON_CONF.read_text()
     body = [l for l in conf.splitlines() if l and not l.startswith("#")]
     lines = [inst.aci._rr()._cron_key(l) for l in body]
-    assert [k for k, _ in lines] == list(inst.OWN_KEYS)
+    held = "cron|0 11 * * *|scripts/run_board_engines.py"            # operator 12-23: two passes now, 11:00Z after W175.3
+    assert held in inst.OWN_KEYS and [k for k, _ in lines] == [k for k in inst.OWN_KEYS if k != held]
+    assert [k for k, _ in inst.wanted_lines(conf, inst.aci._rr().load())] == [k for k, _ in lines]   # the installer adds exactly these
     before = "0 1 * * * echo keep\n"
     after = inst.merged_crontab(before, lines)
-    assert after.startswith(before) and after.count("scripts/run_board_engines.py") == 3
+    assert after.startswith(before) and after.count("scripts/run_board_engines.py") == 2
     assert inst.without_block(after) == (before, True)
     assert inst.without_block(inst.merged_crontab(inst.merged_crontab(before, lines[:1]), lines[1:])) == (before, True)

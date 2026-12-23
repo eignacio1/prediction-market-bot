@@ -847,6 +847,9 @@ WRITER_COVERAGE: dict = {
     "run_resolve_mlb.py": ("exempt", "settles existing rows"),
     "run_schedule_validator_mlb.py": ("exempt", "validator"),
     "run_evidence_weekly.py": ("exempt", "weekly read"),
+    # SW-12 12-23: twice a day, so a 12h window would read SILENT on a healthy job. The SURFACE BUDGET goes RED on a log older than 26h, and
+    # board_engines_read prints rows and failures per sport. A per-sport probe (NFL writing nothing while NBA writes) follows its first box rows.
+    "run_board_engines.py": ("exempt", "board draws + challenger rows at 07:05Z and 14:30Z (no orders); log staleness 26h, rows per sport via board_engines_read"),
     "mlb_board_daily.py": ("exempt", "board pricing to exp_output/MLB_BOARD (no orders); paused today"),
     "team_game_2027.parquet": ("exempt", "NBA event store refresh"),
     "pmbot-web-dashboard.service": ("exempt", "dashboard"),
