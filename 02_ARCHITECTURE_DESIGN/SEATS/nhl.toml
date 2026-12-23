@@ -307,3 +307,77 @@ status = "not_implemented"
 serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
 factors = []
 evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
+
+# W175.2: NHL player points / goals / assists (player layer behind PM_NHL_PLAYER_DRAWS); registered, not logging.
+
+[[cell]]
+market = "nhl_player_points"
+band = "T1"
+status = "not_implemented"
+serving_model = "none (player-layer draws, PM_NHL_PLAYER_DRAWS off)"
+factors = []
+evidence = "12_EXPLORATORY/nhl_props_live/RESULT_W175_2.md"
+
+[[cell]]
+market = "nhl_player_points"
+band = "T2"
+status = "not_implemented"
+serving_model = "none (player-layer draws, PM_NHL_PLAYER_DRAWS off)"
+factors = []
+evidence = "12_EXPLORATORY/nhl_props_live/RESULT_W175_2.md"
+
+[[cell]]
+market = "nhl_player_points"
+band = "T3"
+status = "not_implemented"
+serving_model = "none (player-layer draws, PM_NHL_PLAYER_DRAWS off)"
+factors = []
+evidence = "12_EXPLORATORY/nhl_props_live/RESULT_W175_2.md"
+
+[[cell]]
+market = "nhl_player_goals"
+band = "T1"
+status = "not_implemented"
+serving_model = "none (player-layer draws, PM_NHL_PLAYER_DRAWS off)"
+factors = []
+evidence = "12_EXPLORATORY/nhl_props_live/RESULT_W175_2.md"
+
+[[cell]]
+market = "nhl_player_goals"
+band = "T2"
+status = "not_implemented"
+serving_model = "none (player-layer draws, PM_NHL_PLAYER_DRAWS off)"
+factors = []
+evidence = "12_EXPLORATORY/nhl_props_live/RESULT_W175_2.md"
+
+[[cell]]
+market = "nhl_player_goals"
+band = "T3"
+status = "not_implemented"
+serving_model = "none (player-layer draws, PM_NHL_PLAYER_DRAWS off)"
+factors = []
+evidence = "12_EXPLORATORY/nhl_props_live/RESULT_W175_2.md"
+
+[[cell]]
+market = "nhl_player_assists"
+band = "T1"
+status = "not_implemented"
+serving_model = "none (player-layer draws, PM_NHL_PLAYER_DRAWS off)"
+factors = []
+evidence = "12_EXPLORATORY/nhl_props_live/RESULT_W175_2.md"
+
+[[cell]]
+market = "nhl_player_assists"
+band = "T2"
+status = "not_implemented"
+serving_model = "none (player-layer draws, PM_NHL_PLAYER_DRAWS off)"
+factors = []
+evidence = "12_EXPLORATORY/nhl_props_live/RESULT_W175_2.md"
+
+[[cell]]
+market = "nhl_player_assists"
+band = "T3"
+status = "not_implemented"
+serving_model = "none (player-layer draws, PM_NHL_PLAYER_DRAWS off)"
+factors = []
+evidence = "12_EXPLORATORY/nhl_props_live/RESULT_W175_2.md"

@@ -1,0 +1,30 @@
+{
+ "n_fit": 384,
+ "n_test": 207,
+ "goal": {
+  "gamma": 3.75,
+  "test_gain_per_goal_vs_regulation_weight": 0.1122,
+  "ci90": [
+   0.0586,
+   0.1629
+  ]
+ },
+ "assist": {
+  "gamma": 4.25,
+  "test_gain_per_goal_vs_regulation_weight": 0.3531,
+  "ci90": [
+   0.2779,
+   0.4285
+  ]
+ },
+ "ot_assist_split": [
+  0.0781,
+  0.2578,
+  0.6641
+ ],
+ "ot_assist_split_test": [
+  0.0676,
+  0.2367,
+  0.6957
+ ]
+}

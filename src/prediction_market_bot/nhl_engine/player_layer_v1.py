@@ -10,9 +10,12 @@ What it does, per draw and per side:
   * the goalie: which goalie starts is drawn per draw (the snapshot's named starter, confirmed -> 1, unconfirmed -> ``p_unconfirmed_starts``, none named
     -> the roster's ``start_weight``); his saves are Poisson with mean  lam_opp * sv / (1 - sv)  (goals mean = shots x (1 - sv)), sv shrunk to the league.
 
-The allocation never changes a team's goals: the sum of a side's skater ``goals`` equals its regulation goals in every draw (tested). The tie-break goal
-(``periods["OT"]``, an OT goal or a shootout winner) is NOT allocated to a scorer: the draw cannot tell the two apart and Kalshi's player-goal rule for
-them is not read (Not verified, see the PREREG). Keys: ``(side, player_id, stat)`` with stat in goals / assists / points for skaters and saves / started
+Overtime (W175.2): Kalshi counts OT goals and assists and never shootout ones (NHLPLAYERSTAT.pdf). The tie-break goal (``periods["OT"]``) is an OT goal
+in a share 1 - ``p_shootout`` of the draws that carry one (the share is measured on earlier seasons) and only then is allocated, with weights
+ice share ** ``OT_GAMMA_*`` x the same multiplier: 3-on-3 goes to the top of the lineup far more than regulation does. ``p_shootout`` None = not allocated.
+
+The allocation never changes a team's goals: the sum of a side's skater ``goals`` equals its regulation goals plus its allocated OT goal in every draw
+(tested). Keys: ``(side, player_id, stat)`` with stat in goals / assists / points for skaters and saves / started
 for goalies; a goalie who did not start has saves = 0 and started = 0 (price conditional on started, ``price_players``).
 
 ``add_player_layer`` reads nothing: every player input is supplied by the caller, point-in-time (counts through earlier games, the lineup as known at
@@ -49,6 +52,12 @@ MODEL_ID = "nhl_engine_player_layer_v1"
 LAYER_VERSIONS: dict = {"base": {"s_share": 0.0}}
 DEFAULT_VERSION = "base"
 
+# W175.2: fitted on the 384 overtime goals of 2023-24 + 2024-25, held out on 2025-26's 207 (gain per goal against the regulation weight: scorer +0.112
+# [+0.059, +0.163], assisters +0.353 [+0.278, +0.429]). 12_EXPLORATORY/nhl_props_live/fit_ot.py.
+OT_GAMMA_GOAL = 3.75
+OT_GAMMA_ASSIST = 4.25
+OT_ASSIST_SPLIT = (0.078, 0.258, 0.664)
+
 
 def layer_params(version: str = DEFAULT_VERSION) -> dict:
     if version not in LAYER_VERSIONS:
@@ -70,6 +79,7 @@ class LeagueRates:
     m_volume: float = 600.0      # prior weight, in minutes
     m_assist: float = 600.0      # prior weight, in minutes
     m_save: float = 1000.0       # prior weight, in shots against
+    p_shootout: Optional[float] = None   # share of tie-break games settled by a shootout (earlier seasons); None = no OT allocation
 
     def __post_init__(self):
         s = tuple(self.assist_split)
@@ -179,6 +189,31 @@ def allocate_side(goals: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates,
     return {s.pid: {"goals": g_out[:, i], "assists": a_out[:, i]} for i, s in enumerate(skaters)}
 
 
+def allocate_ot(ot_goal: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates, rng) -> dict:
+    """{pid: {'goals': (n,), 'assists': (n,)}} for one side's overtime goal. ``ot_goal``: (n,) 0/1, the draws in which this side scores in OT."""
+    n, K = len(ot_goal), len(skaters)
+    mult = np.array([multipliers(s, lg) for s in skaters])
+    share = np.array([s.ev_share for s in skaters])
+    share = share / share.max()
+    g_out, a_out = np.zeros((n, K), dtype=np.int64), np.zeros((n, K), dtype=np.int64)
+    rows = np.where(ot_goal > 0)[0]
+    if len(rows):
+        m = len(rows)
+        sc = _pick(rng, np.tile(share ** OT_GAMMA_GOAL * mult[:, 0], (m, 1)))
+        g_out[rows, sc] = 1
+        A = np.tile(share ** OT_GAMMA_ASSIST * mult[:, 1], (m, 1))
+        A[np.arange(m), sc] = 0.0
+        p0, p1, _p2 = OT_ASSIST_SPLIT
+        u = rng.random(m)
+        n_ast = np.where(u < p0, 0, np.where(u < p0 + p1, 1, 2))
+        for need in (1, 2):
+            pick = _pick(rng, A)
+            ok = (n_ast >= need) & (pick >= 0)
+            a_out[rows[ok], pick[ok]] += 1
+            A[np.where(ok)[0], pick[ok]] = 0.0
+    return {s.pid: {"goals": g_out[:, i], "assists": a_out[:, i]} for i, s in enumerate(skaters)}
+
+
 def goalie_draws(lam_opp: float, goalies: Sequence[Goalie], snap_side: Optional[dict], lg: LeagueRates, n: int, rng) -> dict:
     """{pid: {'started': (n,), 'saves': (n,)}}; one goalie starts per draw."""
     from prediction_market_bot.decision_trees.filters.nhl_depth import norm_name
@@ -225,11 +260,18 @@ def add_player_layer(d: GameDraws, *, skaters: Mapping[str, Sequence[Skater]], g
     rng = np.random.default_rng(seed)
     players, stamp = {}, {}
     snap = d.inputs_stamp.get("goalie", {})
+    ot_rng = np.random.default_rng([seed, 175])          # its own stream: the regulation allocation and the goalie draws do not move
+    went_ot = None
+    if league.p_shootout is not None:
+        went_ot = ot_rng.random(d.n) >= league.p_shootout
     for side, opp, idx in (("home", "away", 0), ("away", "home", 1)):
         team = np.asarray(d.home if idx == 0 else d.away)
         reg = team - np.asarray(d.periods["OT"][idx])
         ppg = (pp_goal_share or {}).get(side, league.pp_goal_share)
         alloc = allocate_side(reg, skaters[side], league, float(ppg), rng, layer_params(joint_version)["s_share"])
+        if went_ot is not None:
+            ot = allocate_ot(np.asarray(d.periods["OT"][idx]) * went_ot, skaters[side], league, ot_rng)
+            alloc = {pid: {k: a[k] + ot[pid][k] for k in a} for pid, a in alloc.items()}
         for pid, a in alloc.items():
             players[(side, pid, "goals")] = a["goals"]
             players[(side, pid, "assists")] = a["assists"]
@@ -241,7 +283,8 @@ def add_player_layer(d: GameDraws, *, skaters: Mapping[str, Sequence[Skater]], g
         stamp[side] = {"skaters": len(skaters[side]), "goalies": len(goalies[side]), "pp_goal_share": float(ppg), "goalie_start_source": src}
     new_stamp = dict(d.inputs_stamp)
     new_stamp["player_layer"] = {"source": MODEL_ID, "league": dataclasses.asdict(league), "sides": stamp,
-                                 "note": "skater / goalie counts and lineup are caller-supplied, point-in-time; tie-break goal not allocated"}
+                                 "note": "skater / goalie counts and lineup are caller-supplied, point-in-time; "
+                                         + ("OT goal allocated, shootout not" if league.p_shootout is not None else "tie-break goal not allocated")}
     if joint_version != DEFAULT_VERSION:
         new_stamp["player_layer"]["joint_version"] = joint_version
     return dataclasses.replace(d, players=players, inputs_stamp=new_stamp)
@@ -264,7 +307,7 @@ def price_players(d: GameDraws, specs: Sequence[tuple]) -> dict:
 # ------------------------------------------------------------------------------------------------ W174.5: the box inputs (default OFF)
 PLAYER_FLAG = "PM_NHL_PLAYER_DRAWS"
 LAST_GAMES = 10                  # the expected lineup is read from the team's last 10 finished games (the W161.4 / W164.4 recipe)
-MIN_GAMES, MAX_SKATERS, MIN_SKATERS = 3, 18, 12
+MAX_SKATERS, MIN_SKATERS = 18, 12
 FINAL_AFTER = timedelta(hours=4)  # a game counts once start + 4 h is at or before as_of
 _BOX_COLS = ["game_id", "season", "team_id", "player_id", "group", "toi_s", "goals", "assists", "sog", "pp_goals", "shots_against", "saves", "starter"]
 
@@ -321,16 +364,37 @@ def league_rates(box, season: int) -> LeagueRates:
                        p_unconfirmed_starts=0.8, pp_goal_share=float(sk["pp_goals"].sum()) / goals)
 
 
+def shootout_share(root, seasons, season: int) -> Optional[float]:
+    """Share of regular-season games tied after 60 minutes that went to a shootout, over the store's seasons BEFORE ``season``. None: not in the store."""
+    import pandas as pd
+    so = ot = 0
+    for s in seasons:
+        f = Path(root) / f"games_{s}.parquet"
+        if s >= season or not f.exists():
+            continue
+        try:
+            g = pd.read_parquet(f, columns=["game_type", "last_period_type"])  # ledger-read-ok: one season's games table
+        except (ValueError, KeyError):
+            continue
+        g = g[g["game_type"] == 2]
+        so, ot = so + int((g["last_period_type"] == "SO").sum()), ot + int((g["last_period_type"] == "OT").sum())
+    return so / (so + ot) if so + ot else None
+
+
 def team_inputs(box, names: Mapping, team_id: int) -> tuple:
     """(skaters, goalies, counts) of one team from its last ``LAST_GAMES`` finished games. Counts are through every finished game in the store.
-    A player with no box line in those games, or fewer than ``MIN_GAMES`` of them, is not in the draws: counted, never invented."""
+    A skater is listed if they dressed in the team's latest game and have not dressed for another team since (W175.2: on 2025-26 this lists 93.9% skaters who
+    play, against 85.9% for "3+ of the last 10"; 12_EXPLORATORY/nhl_props_live/lineup_rule.py). Anyone else is not in the draws: counted, never invented."""
     team = box[box["team_id"] == team_id]
     order = team.drop_duplicates("game_id").sort_values("start")["game_id"].tolist()[-LAST_GAMES:]
     recent = team[team["game_id"].isin(order)]
     rsk, rgl = recent[recent["group"] != "goalies"], recent[recent["group"] == "goalies"]
     agg = rsk.groupby("player_id")["toi_s"].agg(["size", "mean"])
     seen = len(agg)
-    agg = agg[agg["size"] >= MIN_GAMES].sort_values("mean", ascending=False).head(MAX_SKATERS)
+    mine = box[box["player_id"].isin(rsk["player_id"].unique())]
+    latest = mine.sort_values("start", kind="stable").drop_duplicates("player_id", keep="last").set_index("player_id")["team_id"]
+    dressed = [p for p in rsk.loc[rsk["game_id"].isin(order[-1:]), "player_id"] if latest[p] == team_id]
+    agg = agg[agg.index.isin(dressed)].sort_values("mean", ascending=False).head(MAX_SKATERS)
     if len(agg) < MIN_SKATERS or rgl.empty:
         raise LookupError(f"lineup_too_thin:{team_id}:{len(agg)}_skaters")
     tot = box[box["player_id"].isin(recent["player_id"].unique())].groupby("player_id")[["goals", "sog", "assists", "toi_s", "saves", "shots_against"]].sum()
@@ -370,7 +434,7 @@ def box_player_layer(store_root, seasons, *, season: int, team_ids: Mapping[str,
         layer_params(joint_version)                             # unknown id: KeyError, the producer's counted skip
         try:
             box, names = read_store(store_root, seasons, as_of)
-            league = league_rates(box, season)
+            league = dataclasses.replace(league_rates(box, season), p_shootout=shootout_share(store_root, seasons, season))
             sides = {s: team_inputs(box, names, int(t)) for s, t in team_ids.items()}
             seed = int(hashlib.sha256(f"nhl_players|{d.game_id}|{as_of.isoformat()}".encode()).hexdigest()[:8], 16)
             rates = d.inputs_stamp["rates"]
