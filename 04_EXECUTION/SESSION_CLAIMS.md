@@ -1936,3 +1936,4 @@
 | 2026-12-23T21:44:37Z | W175.4 | MERGED: NO — PR #900, branch `session/20261223T190558Z-w175-4-scorer-rest` (HEAD f6e0942) awaiting merge — cheap-scorer resting bid built (OFF); replay worst-place net -0.5c, share 12.9%, not answered |
 | 2026-12-23T21:49:45Z | W175.2 | MERGED: NO — PR #901, branch `session/20261223T190541Z-w175-2-nhl-players` (HEAD 90a73f6) awaiting merge — NHL player price within 1.5c (goals +0.08c, points -1.05c), combo guard, 9 cells registered, switch off |
 | 2026-12-23T22:21:30Z | W176.2 | W176.2 NBA rest-of-game engine and period draws — PURPOSE: DEPTH D4 (one engine prices the whole board) |
+| 2026-12-23T22:21:46Z | W176.4 | W176.4 NBA props: who is out + player type on every prop row (switch default OFF), teammate-out price test. PURPOSE: DEPTH D6 (SW-12 goal 3) |
