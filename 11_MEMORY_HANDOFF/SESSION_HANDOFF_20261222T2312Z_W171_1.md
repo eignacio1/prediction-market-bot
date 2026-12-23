@@ -18,7 +18,7 @@ surface_delta: 0 running components; +1 read-only box key forward_look_ledger_re
 
 ## RESULT
 Repo-side, `forward_look_ledger.py --today 2026-12-22`: RED-UNREAD 0, RED-SILENT 0, RED-PAST 1 (H-INPLAY-NFL-1, look 12-15, n=0 of 40),
-NO-RECORDER 13, UNREACHABLE 8, OK 42, total 64. Silence is unchecked for 42 rows because the schedule is unreadable off the box. Every state
+NO-RECORDER 13, UNREACHABLE 8, PER-LEAF 1, OK 41, total 64. Silence is unchecked for 41 rows because the schedule is unreadable off the box. Every state
 is covered by fixtures in tests/test_w171_1_forward_look_ledger.py. Peak RSS 73.7 MB locally.
 
 NO-RECORDER: EXP-MLBSIM-001, EXP-NBAMATCHUP-001, EXP-NBAMULTI-001, EXP-NFLCOMBO-001/-002/-003, EXP-NFLD1-001, EXP-NHLINPLAY-003,
@@ -30,6 +30,8 @@ H-DEPTH-PAM-5 1060/1100, H-DEPTH-PAM-7 1039/1073, H-DEPTH-PAM-8 1046/1073, H-DEP
 Also: scoreboard merged EXP-036/037/038, 039/040, 042/043, 044/044b/044c, E05, E07, E08. Registry: 19 cells got a ClosedHypothesis
 (NFL_SPREAD T1-T3, NFL_TEAM_TOTAL T1-T3, NFL_GAME_TOTAL T3; NBA moneyline, spread, game total, team total T1-T3). SHADOW, no closed arms;
 their citing_decision is now the W112.2 string. NFL_GAME_TOTAL T1/T2 keep their n=60 record. preflight: every block needs Inputs:.
+
+PER-LEAF (need is per leaf, ledger counts all games) and daily ride-board files came from window commit a256620 on this branch.
 
 ## METHODS
 M4, M9 (streaming ledger reads, capped box key). Checked: no outcome read (test), games not rows as n, peak memory measured locally only.
@@ -48,3 +50,4 @@ Web search: blinded monitoring reports pooled enrolment only; nothing specific f
 The box run; peak memory on the box; CI on the final head (not waited on). CI's first run on PR #864 failed 1 of 9167 tests
 (EXP-047 reader audit: the new script was not listed); fixed by adding it to tests/test_w144_5_ledger_rotation.py AUDITED. prepush_check
 does not select that test for these files, so CLEAN did not predict it. prepush_check CLEAN (1230 passed) at 2d72dee, before this docs-only edit.
+After merging the window's commits: CLEAN (1247 passed) at 67c31e5.
