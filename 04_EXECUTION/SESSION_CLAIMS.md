@@ -1883,3 +1883,4 @@
 | 2026-12-23T02:40:51Z | GG-2167,GG-755,GG-402,GG-675,GG-2024,GG-2065 | W172.6 fees table from Kalshi endpoint + loud order log — PURPOSE: EXECUTION (SW-12 goal 4) |
 | 2026-12-23T02:40:52Z | GG-1773 GG-1774 GG-2030 GG-2059 GG-2080 | W172.7 box clean: evening memory, silent lock loss, two install traps, land PR #800 — PURPOSE: PLUMBING (RUNNING R1/R2, D4 MLB) |
 | 2026-12-23T03:07:48Z | W172.8 | W172.8 hygiene sweep: structure + concepts, fix safe items, rank the rest — PURPOSE: PLUMBING (OPERATOR-REQUESTED) |
+| 2026-12-23T03:34:21Z | W172.4 | MERGED: NO — PR #870, branch `session/20261223T021705Z-w172-4-evidence-budget` awaiting the window's landing — 64 live tests sorted (28 reach, 1 history, 27 need our rows, 8 park); late-entry saving is spread narrowing |
