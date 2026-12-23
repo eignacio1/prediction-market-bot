@@ -121,3 +121,26 @@ def test_every_released_ruled_out_cell_carries_a_closed_hypothesis_and_no_arm_cl
         assert cell.status is CellStatus.SHADOW and cell.closed_arms == ()
         exp = "EXP-037" if family.startswith("NFL") else "EXP-038"
         assert [(h.exp_id, h.frozen_label) for h in cell.closed_hypotheses] == [(exp, "RULED_OUT")], (family, band)
+
+
+def test_a_per_leaf_need_is_never_ok_from_total_games(tmp_path, monkeypatch):
+    """All games is a ceiling on one leaf's games: enough of them overall does not show the leaf reaches its need."""
+    rows = [_row("NBA", d, i) for d in range(1, 30) for i in range(12)]
+    row = _run(_repo(tmp_path, rows), monkeypatch)["H-DEPTH-NBA-S1..S5"]
+    assert row["state"] == "PER-LEAF" and "in one" in row["why"], row
+    assert fl.PER_LEAF <= set(fl.RECORDERS)
+
+
+def test_the_ride_board_log_is_found_under_both_names(tmp_path):
+    """W171.3 moves the log to one file per UTC day; the ledger must see old, daily and compressed files."""
+    import gzip
+    d = tmp_path / "logs" / "ride_board"
+    d.mkdir(parents=True)
+    line = json.dumps({"ts": "2026-12-22T01:00:00+00:00", "ticker": "KXNBAGAME-26DEC21AAABBB-AAA"}) + "\n"
+    (d / "decisions.jsonl").write_text(line)
+    (d / "decisions_2026-12-22.jsonl").write_text(line)
+    with gzip.open(d / "decisions_2026-12-18.jsonl.gz", "wt") as fh:
+        fh.write(line)
+    names = {Path(p).name for p in fl.ledger_paths(tmp_path, fl.FWD)}
+    assert {"decisions.jsonl", "decisions_2026-12-22.jsonl"} <= names
+    assert any(n.startswith("decisions_2026-12-18.jsonl") for n in names), names

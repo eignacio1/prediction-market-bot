@@ -5,7 +5,8 @@ probability, outcome or score: a row contributes its timestamps, market type and
 
 States, first match wins: RED-UNREAD (a release manifest whose cell and look are not in 04_EXECUTION/LOOKS_READ.json) · NO-RECORDER
 (nothing installed writes its rows) · RED-SILENT (games in the last 3 days, no row) · RED-PAST (look date passed, n short) ·
-UNREACHABLE (projected n at season end under n needed) · OK.
+UNREACHABLE (projected n at season end under n needed) · PER-LEAF (the need is games in ONE leaf, and this file counts only all games:
+enough games overall does not show the leaf gets there) · OK.
 
 Streaming: every ledger is read one line at a time. Python 3.9-safe.
 
@@ -32,7 +33,7 @@ from prediction_market_bot.pregame_shadow import silent_arms as sa  # noqa: E402
 from prediction_market_bot.timeparse import parse_ts  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
-STATES = ("RED-UNREAD", "RED-SILENT", "RED-PAST", "NO-RECORDER", "UNREACHABLE", "OK")
+STATES = ("RED-UNREAD", "RED-SILENT", "RED-PAST", "NO-RECORDER", "UNREACHABLE", "PER-LEAF", "OK")
 SILENT_DAYS = 3
 RATE_DAYS, MIN_RATE_DAYS = 14, 7
 # Regular season: (first day, last day, total games, playoff games at most). The ceiling is used only where no ledger rate exists.
@@ -57,7 +58,7 @@ def games(sports, types=None, since=None, need=None, look=None):
 
 
 ALL3 = ("NFL", "NBA", "NHL")
-FWD = (("logs/ride_board", "decisions.jsonl"), ("logs/arm_orders", "orders.jsonl"))
+FWD = (("logs/ride_board", "decisions*.jsonl"), ("logs/arm_orders", "orders.jsonl"))   # decisions.jsonl, or one file per UTC day (W171.3)
 NFL_INPLAY = (("data/shadow/nfl_inplay", "[!p]*.jsonl"),)
 NHL_INPLAY = (("data/shadow/nhl_inplay", "*.jsonl"),)
 COMBO = "exp_output/COMBO_SHADOW"
@@ -132,6 +133,10 @@ RECORDERS = {
     "H-DESK-MID-1": games(ALL3, None, "2026-12-23", 48, "2027-01-05"),
     "H-DESK-LATE-MLB-1": games(("MLB",), None, "2027-03-25", 170, "2027-04-27"),
 }
+
+# The pre-registration states these needs per leaf. All games is a ceiling on a leaf's games, so it can prove UNREACHABLE but never OK.
+PER_LEAF = {"H-DEPTH-NBA-S1..S5", "EXP-NBAMATCHUP-001", "EXP-NFLD1-001", "H-DEPTH-PAM-7", "H-DEPTH-PAM-8", "H-DEPTH-NFL-COV-1", "H-DEPTH-PAM-WR-1",
+            "H-DEPTH-ARCH-1"}
 
 
 # ── reading ────────────────────────────────────────────────────────────────
@@ -347,6 +352,8 @@ def judge(hid, spec, facts, reader, starts, unread, today, is_installed):
         row["state"], row["why"] = "RED-PAST", "look %s passed, n=%d, needed %s" % (look_d, len(games_), need if need is not None else "unknown")
     elif need is not None and row["projected"] < need:
         row["state"], row["why"] = "UNREACHABLE", "projected %d (%s) < needed %d" % (row["projected"], row["projected_by"], need)
+    elif hid in PER_LEAF:
+        row["state"], row["why"] = "PER-LEAF", "projected %s games over ALL leaves; needs %s in one" % (row["projected"], need)
     else:
         row["state"] = "OK"
     if unknown and row["state"] == "OK":

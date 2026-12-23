@@ -324,6 +324,7 @@ def test_install_readback_names_the_segments(tmp_path, capsys, monkeypatch):
 
 # ---- static audit: every file that names an EXP-047 ledger dir reads it through the union helpers ------------------------
 AUDITED = {  # file -> proof it goes through io_jsonl's union readers (or does not read rows at all)
+    "scripts/forward_look_ledger.py": "iter_ledger_lines",           # W171.1: row times and game ids only, streamed; files from ledger_files / jsonl_files
     "scripts/combo_box_settle.py": "iter_ledger_lines",              # W169.1: leg p_yes before each public trade, streamed
     "scripts/run_props_arm_orders.py": "ledger_tail_lines", "scripts/d6_read.py": "iter_ledger_lines", "scripts/props_c2_read.py": "iter_ledger_lines",
     "scripts/state_of_the_bot.py": "iter_ledger_lines", "scripts/espn_block_inventory.py": "ledger_tail_lines",
