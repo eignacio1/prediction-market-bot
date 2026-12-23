@@ -417,6 +417,7 @@ TASKS: dict[str, str] = {
     ),
     # W170.7: R1 / R2 readback -- newest row time and 48 h row count per built component, crontab read-only. Times and counts only, writes nothing.
     "running_inventory_read": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 env {PY} scripts/running_inventory_read.py",
+    "path_trace_read": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 env {PY} scripts/path_trace.py --last 20 --fills",  # W172.5, read-only, TO RUN outside 16Z-04Z: the newest 20 settled NBA shadow decisions, one line per DOCTRINE section 1 layer (MISSING names the file); authenticated GET /portfolio/fills joined on order_id; the result line is SEALED for every frozen test's own population (exec_backfill/sealed.py), no P&L; writes nothing
 }
 
 _REDACT = [
