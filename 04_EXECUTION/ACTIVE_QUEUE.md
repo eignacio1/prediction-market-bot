@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **Wave 173 is out (SW-12, 2026-12-23 UTC): five blocks below, 173.1-173.5. Wave 172 is landed (#878). One decision is waiting on Earl (H-POOLED-1, by 12-28). Box memory NOT green.**
+> **Wave 173 is out (SW-12, 2026-12-23 UTC): seven blocks below, 173.1-173.7. Wave 172 is landed (#878). One decision is waiting on Earl (H-POOLED-1, by 12-28). Box memory NOT green.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -163,9 +163,9 @@ END OF GAP BURNER
 
 ---
 
-## ▶ NOW — WAVE 173 · SW-12 · five blocks, 173.1-173.5 (operator 12-22 20:22 PT: "Get the next wave set up while you're at it - 5 to start with. Learn from your mistakes with the past wave - remember, good strategic design inevitably covers tactical errors")
+## ▶ NOW — WAVE 173 · SW-12 · seven blocks, 173.1-173.7 (operator 12-22 20:22 PT: "Get the next wave set up while you're at it - 5 to start with. Learn from your mistakes with the past wave - remember, good strategic design inevitably covers tactical errors")
 
-**State, 2026-12-23 06:35Z:** 173.4 is landed (#879). 173.1, 173.2, 173.3 and 173.5 are PARKED by the operator (12-22 22:21 PT), committed on their own branches on the
+**State, 2026-12-23 06:35Z:** 173.4 is landed (#879). 173.1, 173.2, 173.3 and 173.5 were PARKED by the operator (12-22 22:21 PT), committed on their own branches on the
 Mac, not pushed; 173.1's last commit says no fit or judge has run and 173.2's says no outcome has been read. To resume, paste this into each parked terminal:
 
 ```
@@ -186,6 +186,8 @@ how to enter, and how much can go wrong at once.
 - **173.3** refits the MLB tree on 2026 and gives our engine its first real test against real prices.
 - **173.4** finds the cheapest way to enter a bet we already want: take, wait, or post and then take.
 - **173.5** measures what one bad night costs when many bets lose together, and connects same-game correlation to sizing.
+- **173.6** (added 12-23) runs the serving map on the 2025 NFL season it never saw, then refits football, the one sport this wave had left out.
+- **173.7** (added 12-23) asks how many of the map's 113 armed leaves luck alone would arm, and sets the evidence bar and bets-per-game limit for every tree.
 
 **What Wave 172 taught, and where it went.** In-game overshoot: closed. Winners markets: priced well, so no block leans on them. Posting beats taking by about 2c but gets
 picked off at the back of the line: 173.4 tests it only on bets we want. Waiting saves 1.7-2.4c a step in NBA and almost nothing in MLB after 6 h: every tree here
@@ -199,14 +201,14 @@ files start 12-23).
 **Already ours:** used: leaf_map and its replay, the NBA depth pool and NHL event stores, W160.3 engine draws, the posted-price scorer, joint-structure results. Not used, on purpose: Muse feeds (first files 12-23),
 the box (memory), PAM as a headline (closed pooled). Missed: the quant toolbox and the non-quant expert sections (W134, W135).
 
-**Pillars:** PROOF (173.1, 173.2, 173.3) · EXECUTION (173.4, 173.5). SW-12 goals 1 and 3, 1, 5, 4, 4.
+**Pillars:** PROOF (173.1, 173.2, 173.3, 173.6, 173.7) · EXECUTION (173.4, 173.5). SW-12 goals 1 and 3, 1, 5, 4, 4, 1, 1.
 
 **Dependencies:** none. Wave 172 is on main. No block needs the box or another block's result.
 
 **Rules:** Hard Rule 17, `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md` and `/session-end`. Challenger only, Kelly 0, no order, no install, no switch turned on, the serving map
 is not edited. EXPLORATORY look-backs; a pre-registration is a DRAFT and the window freezes it.
 
-**Seals.** 173.1-173.3 use only games before 2026-11-01, so no frozen forward population is touched. 173.4 uses this season's prices and reads no outcome.
+**Seals.** 173.1-173.3 and 173.6 use only games before 2026-11-01, so no frozen forward population is touched. 173.4, 173.5 and 173.7 use this season's prices and read no outcome.
 
 **Shared pull rule (173.1-173.4 pull at the same time from one address).** One request at a time, 1.0 second between requests. On a 429, wait 5 seconds and double the gap for
 the next minute. Append each response as it arrives so a restart resumes. Stop at the block's call cap and score what you have. Raw pulls stay out of git; commit
@@ -226,10 +228,12 @@ Eastern time. Drop a game with no start and count it.
 | 173.3 | new `12_EXPLORATORY/tree_refit_mlb/` |
 | 173.4 | new `12_EXPLORATORY/entry_policy/` |
 | 173.5 | new `12_EXPLORATORY/slate_risk/`, `src/prediction_market_bot/decision_trees/row_sizing.py`, new `src/prediction_market_bot/c4_risk_engine/slate_exposure.py` |
+| 173.6 | new `12_EXPLORATORY/tree_refit_nfl/` |
+| 173.7 | new `12_EXPLORATORY/bet_selectivity/` |
 
 Shared: `02_ARCHITECTURE_DESIGN/HYPOTHESIS_DOCTRINE.md` and `12_EXPLORATORY/research_desk/theses.toml` (each block adds only its own DESK row, in BOTH files).
 
-**The tree method, the same in 173.1-173.3 so the three can be pooled later.** Unit: one game. Market state: favoured-side price, hours to start (24, 6, 2, last hourly quote before
+**The tree method, the same in 173.1-173.3 and 173.6 so the three can be pooled later.** Unit: one game. Market state: favoured-side price, hours to start (24, 6, 2, last hourly quote before
 start), move since the previous time, spread, volume. Arms, each priced at the touch with `fee(series, price, contracts, at=<now>)`, so the answer is what the arm pays
 today: RIDE (the favoured side), FADE (the other side), FOLLOW the last move, and NO BET. Use separate price bins at 85-92c and 92-98c: there RIDE is selling the longshot
 and FADE is the pot of gold, and the report names them so. Fit with partial pooling across neighbouring leaves; a leaf keeps an
@@ -430,6 +434,90 @@ The bar: one number for how much today's sizing understates a bad night, and a t
 Output: a new RESULT_W173_5.md with the operator table, the provider, `slate_exposure.py`, tests. No DESK row unless a hypothesis was tested.
 
 Handoff (/session-end): bets a night, effective independent bets, the understatement, the operator table, what the limits would need, switches added, what was not verified.
+END OF BLOCK
+```
+
+### W173.6 — FOOTBALL: DOES THE MAP HOLD ON A SEASON IT NEVER SAW, AND WHAT REPLACES IT?
+
+```
+W173.6 - PROOF - MODEL: Sonnet - ~3 h
+PURPOSE: PROOF — SW-12 goal 1. Football holds 44 of the serving map's 113 armed leaves, more than any sport, and is the one sport Wave 173 had not refit. On spreads and totals the map
+claimed +1.9 to +2.8c a contract on fit and made -2.2 to -5.4c on its own held-out games. The whole 2025 season is history it never saw: test the map there, then refit.
+EXPERT: an NFL market modeller; would reject a map judged on games it was fit on, or eight strikes of one game counted as eight results.
+METHODS: M10 (held-out replay, one look), M5 (policy trees on logged prices), M1 (shrinkage), M4. Work as the leading expert in NFL side and total markets.
+Inputs:
+- Kalshi candles for KXNFLSPREAD and KXNFLTOTAL, 2025 regular season and playoffs (285 games) and September-October 2026 (108 games). Cap 3,000 calls at 1 a second, about 55 minutes.
+- Already saved on this Mac, use first: 2025 spread one-minute candles and start times in worktree `20261208T052632Z-w152-2-leaf-replication`, folder earned_leaf/replication/data, or
+  `20261209T034535Z-w153-4-pam-nfl-spreads`, folder pam_nfl_spreads_2025/data. Read only. If gone, spend calls from the cap.
+- `src/prediction_market_bot/quant/retro_route.py` (dedupe, add_moves, leaf_key, arm_nets) and `src/prediction_market_bot/decision_trees/leaf_map.json`. Import, do not rewrite. Repo read.
+- `12_EXPLORATORY/earned_leaf/replication/RESULT_W152_2.md`: the snapshot grid and the start-time source that already worked. Repo read.
+- nflverse 2025 and 2026 schedules (kickoff, rest days, roof, wind, starting quarterback). Free, no key.
+
+Known limits: `leaf_map.json` is the thing under test. 2025 spreads are not fully blind: one leaf (T3, 80c+, down) was tested there and made -0.4c, and riding every spread made -2.3c. Totals were
+never routed on 2025. Report spreads and totals apart as well as together. Team totals started in December 2025 and were barely quoted: leave them out and say so. MODEL_FADE leaves need an
+engine probability that does not exist here: score them no bet and count them. `retro_route.py` prices with the fee it was built with: charge `money.fee` at today's table instead.
+`kalshi_fees_w92.json` is the old, wrong table kept only for frozen tests: never select it.
+
+Power: 285 games, detects 2.9c a contract (from W153.4's spread rows); expected 2.3c if the map's own claim is true.
+UNDERPOWERED ON PURPOSE: this is every NFL game that exists outside the map's own window. If the truth is the -2 to -5c its held-out check showed, the test sees it easily.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY "How a block uses it", Toolbox, M1 / M4 / M5 / M10; the tree method and pull rules in the wave header.
+
+1. Expert sheet and SPEC first (~25 min), committed before any code, pull or outcome. Rungs from pre-game information only: three spread and three total strikes nearest the last 24 h line, plus
+   one deep favourite rung (80c or more) on each. Times: T1 start-24 h, T2 start-465 min, T3 start-55 min, as the bot logs them.
+2. Data (~60 min, the pull runs while you build). 2025 first, all games; then 2026 September and October.
+3. The map on 2025 (~35 min). One look: net per contract over everything the serving map would have bet on 285 games, spreads and totals pooled, 90% game-clustered. Then by family, by arm, and
+   the calibration line that matters: each leaf's claimed net against what it made.
+4. The refit (~40 min). Fit a new NFL tree on 2025 with the header's tree method, a leaf needing at least 20 games; freeze it on disk and commit; judge once on 2026 September-October, paired
+   against the serving map. Candidate splits, at most five, all known before kickoff: wind and roof on totals, quarterback change, rest or bye, division game, spread width.
+   Detectable effect on 108 games stated before looking; expect it to be 5c or more, so read direction, not a verdict.
+5. What it means (~15 min). Which of the 28 spread and total leaves would you still bet tomorrow, and how many bets a week that is.
+
+The bar: the 2025 number with its interval, whichever way it falls. If the map loses, say plainly which arms lose and route them to no bet in the challenger file.
+
+Output: a new RESULT_W173_6.md, a challenger NFL map JSON in your folder only (same key format as the serving map), SPEC, code, one DESK row (doctrine and theses.toml).
+
+Handoff (/session-end): the map's net on 2025, claimed against realised, leaves that survive, the refit's paired difference, calls used, what was not verified, and the LIBRARY: line.
+END OF BLOCK
+```
+
+### W173.7 — HOW PICKY SHOULD THE BOT BE?
+
+```
+W173.7 - PROOF - MODEL: Sonnet - ~3 h
+PURPOSE: PROOF — SW-12 goal 1. W173.5's first result: the map arms about 462 bets a night that act like 81 separate ones. How many of those armed leaves would a fair market have handed us by luck?
+Answer that, then set the evidence bar and the bets-per-game limit every refit tree must pass.
+EXPERT: a statistician of selection and false discovery; would reject any rule tuned on the same results it is praised for, or a false-alarm rate that ignores same-game dependence.
+METHODS: M4 (false discovery), M10 (backtest overfitting), M6 (joint outcomes in one game), M1 (shrinkage). Work as the leading expert in selective inference.
+Inputs:
+- `src/prediction_market_bot/quant/retro_route.py`: `route`, the exact procedure that built the serving map, and `12_EXPLORATORY/retro_route/results.json` (its fit and held-out numbers per leaf). Repo read.
+- `src/prediction_market_bot/decision_trees/leaf_map.json`: 365 leaves, 113 armed. Repo read.
+- `12_EXPLORATORY/market_calibration/rows.parquet`: real nights, games, strikes, mids and spreads this season. DROP the outcome column `y` on load. Repo read.
+- `12_EXPLORATORY/joint_structure/RESULT_W161_4.md` and `12_EXPLORATORY/nfl_joint_structure/RESULT_W166_2.md`: measured same-game dependence. Repo read.
+- `src/prediction_market_bot/quant/variance.py`, `inference.py`, `multiplicity.py` in the same package, and `money.py`. Use them. Repo read. No pull from any site in this block.
+
+Known limits: every outcome here is SIMULATED from market prices; no real result is read, so no judge sample is spent. `leaf_map.json` and `results.json` supply counts and stored statistics only.
+A simulation is as good as its dependence model: run the main answer at half and double the measured same-game correlation. `retro_route.py` uses the fee of its day: charge `money.fee` today.
+`kalshi_fees_w92.json` is the old, wrong table kept only for frozen tests: never select it. `leaf_map.json` was built from the bot's own logged rows, so match its games per sport, leaves and rows.
+
+Power: 2,000 simulated maps per rule, detects 0.2c; expected 2c (the planted advantage).
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY "How a block uses it", Toolbox, M1 / M4 / M6 / M10; `12_EXPLORATORY/retro_route/SPEC.md`.
+
+1. Expert sheet and SPEC first (~25 min), committed before any code or simulation: the simulator, the rules compared, the score, and the one number that answers the block.
+2. The luck test (~50 min). Simulate a market that is exactly right, on slates shaped like the map's own fit sample. Run the real map-building procedure 2,000 times. How many leaves does luck arm,
+   and what net do they claim on fit? Put the real 113 and their claimed net next to that spread.
+3. Plant real advantages (~40 min). Give 5% of leaves a true +2c after costs, then +4c. For each rule: how many true ones it finds, how many false ones it arms, and the true net per bet.
+   Rules, at most twelve, named in the SPEC: today's rule; the header's pooled 80% bound; bounds of 90 and 95%; minimum games of 20, 50 and 100; false-discovery control at 10%.
+4. Bets per game (~30 min). With the best two rules: all bets, at most one per game, one per market family, two per game. Net a night, and the 1-in-100 night, at $1 a bet.
+5. Apply it (~20 min). Using stored fit statistics only, which of the 113 armed leaves pass the recommended rule, how many bets a night remain, and how many games a leaf needs before a true 2c
+   can be told from luck. That last number goes to every future tree.
+
+The bar: one recommended rule with its false-arm rate, its hit rate at +2c, and the bets per night it leaves, chosen by the score fixed in the SPEC.
+
+Output: a new RESULT_W173_7.md with a one-page table for the operator, a small reusable module `bet_rules.py` in your folder with tests on hand-built cases, SPEC. No DESK row: no market hypothesis is tested.
+
+Handoff (/session-end): leaves armed by luck against 113, the recommended rule, its hit and false-arm rates, bets a night after it, games a leaf needs, what was not verified, and the LIBRARY: line.
 END OF BLOCK
 ```
 
