@@ -1915,3 +1915,4 @@
 | 2026-12-23T16:19:52Z | W173.6 | MERGED: NO — PR #885, branch `session/20261223T151156Z-w173-6-nfl-map-2025` (HEAD e727ac0) awaiting the window — serving NFL map -1.77c on unseen 2025 (claimed +3.19c); 2025 refit did not beat it on 2026 (-0.87c [-2.58, +0.83]) |
 | 2026-12-23T17:02:40Z | TBD | STANDARD — W174.2 scorer props replication: buy-YES longshot lead on NHL goal + NFL anytime TD — FOR PROOF (P2) — SPEC, pull, one look, DESK row |
 | 2026-12-23T17:03:15Z | W174.6 | STANDARD — W174.6 hygiene: bring seven scaffolding folders up to date — PLUMBING (OPERATOR-REQUESTED) — deliverable: HYGIENE_W174_6.md + fixes |
+| 2026-12-23T17:03:32Z | W174.1 | STANDARD — W174.1 pooled game-line price test + evidence gate — FOR PROOF (SW-12 goal 1) — one deliverable: RESULT_W174_1.md |
