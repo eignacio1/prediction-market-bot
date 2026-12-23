@@ -15,7 +15,8 @@ import pandas as pd
 from scipy import stats
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE)]
+sys.path[:0] = [str(HERE), str(HERE.parent)]
+from _fence import safe_out  # noqa: E402
 from pull import SERIES, ts  # noqa: E402
 
 CACHE = HERE / "cache"
@@ -107,14 +108,14 @@ def build():
         d["series"], d["split"], d["cluster"] = s, r["split"], s[2:5] + ":" + r["event"].split("-", 1)[1]
         out.append(d)
     g = pd.concat(out, ignore_index=True)[KEY + SUMS]
-    g.to_parquet(HERE / "games.parquet", index=False, compression="zstd")
+    g.to_parquet(safe_out(HERE / "games.parquet"), index=False, compression="zstd")
     acc.update({"games sampled": len(recs), "fee checks against exact decimal": fee_checked, "fee mismatches": int(fee_bad)})
     info = dict(acc)
     info["largest |taker gross + maker gross| on a print"] = worst
     info["sampled"] = {s: [sampled[(s, "fit")], sampled[(s, "judge")]] for s in SERIES}
     info["frame"] = frame
     info["api calls"] = int((CACHE / "calls.txt").read_text())
-    (HERE / "accounting.json").write_text(json.dumps(info, indent=1))
+    safe_out(HERE / "accounting.json").write_text(json.dumps(info, indent=1))
     print(json.dumps({k: v for k, v in info.items() if k != "frame"}, indent=1))
 
 
@@ -204,7 +205,7 @@ def cells():
     c["fit_pos"] = c["fit_maker_c"] > 0
     c["passes"] = c["testable"] & c["fit_pos"] & (c["judge_maker_c"] > 0) & (c["judge_lo_c"] > 0) & c["bh"]
     c.drop(columns=[x for x in ("fit_w_contracts", "judge_w_contracts") if x in c]).to_csv(
-        HERE / "cells.csv", index=False, float_format="%.6g")
+        safe_out(HERE / "cells.csv"), index=False, float_format="%.6g")
     print("cells", len(c), "testable", m, "BH cut p", cut_p, "pass", int(c["passes"].sum()))
     cols = ["scope", "cut", "value", "fit_games", "judge_games", "fit_maker_c", "judge_maker_c", "judge_lo_c",
             "judge_hi_c", "judge_p", "judge_night", "judge_night_lo", "judge_night_hi", "judge_share"]

@@ -16,7 +16,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent / "market_calibration")]
+sys.path[:0] = [str(HERE.parent / "market_calibration"), str(HERE.parent)]
+from _fence import safe_out  # noqa: E402
 from seal import sealed  # noqa: E402
 
 B = "https://api.elections.kalshi.com/trade-api/v2"
@@ -57,7 +58,7 @@ class Client:
             time.sleep(max(0.0, self.last + gap - time.time()))
             self.last = time.time()
             self.n += 1
-            self.f.write_text(str(self.n))
+            safe_out(self.f).write_text(str(self.n))
             if self.n % 200 == 0:
                 self.on_200()
             try:
@@ -117,7 +118,7 @@ def list_series(cl, series):
             cur = d.get("cursor") or ""
             if not cur or not rows or (path.startswith("/hist") and max(m["close_time"] for m in rows) < "2026-09-01"):
                 break
-    f.write_text(json.dumps(list(out.values())))
+    safe_out(f).write_text(json.dumps(list(out.values())))
     return list(out.values())
 
 
@@ -232,7 +233,7 @@ def main():
     todo = units(frames)
     meta = {s: {sp: {"games": len(frames[s][sp]), "days": len({g["day"] for g in frames[s][sp].values()})}
                 for sp in ("fit", "judge")} for s in SERIES}
-    (CACHE / "frame.json").write_text(json.dumps(meta))
+    safe_out(CACHE / "frame.json").write_text(json.dumps(meta))
     out = CACHE / "trades.jsonl"
     done, games, prints = set(), Counter(), Counter()
     if out.exists():
