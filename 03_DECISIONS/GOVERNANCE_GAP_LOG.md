@@ -1711,14 +1711,18 @@ W96.2, 2026-10-30, T-1522. The first window run (exit 255) lost all output; the 
 Found in W100.2 (2026-11-05). `proof_calendar_read` (`scripts/proof_calendar.py --emit`) ran ~11 minutes and succeeded once (50,856 bytes, old code) and then failed three times in a row (retries b, c, d) with ssh exit 255 ("Connection reset by peer" / "Broken pipe"). Its output is already ~50 KB of the 60 KB cap and grew with the new looks/verdict fields. Effect: `04_EXECUTION/PROOF_CALENDAR.md` cannot be regenerated with the second-look and closed columns from a box read; the committed calendar is the pre-100.2 render. Fix directions (not done in-session, Hard Rule 11): emit per-cell chunks or a trimmed blob, or run the emit on the box in the background and read the result file. Also noted, unregistered: pre-existing collection errors in `tests/test_seat_interface.py` and `tests/test_tensions.py` when the whole tests dir is collected.
 
 ### GG-1773 — `live.run()` loads history and calibrates before checking for pending events, so every cron fire pays full memory
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED · **Severity:** MEDIUM
 
 W102.1, 2026-11-05. Each ~500 MB runner pays full load even when no event is in its tip-60 window; on the 961 MB box that feeds the OOM burst. Not changed (frozen runner logic). Catch-up process only runs stale arms; the root cost remains.
+
+**Resolved (W172.7, 2026-12-22):** the three `nba_engine` live arms load history and calibrate only when a chosen event has a quote; the NHL staked and NFL pregame runners build their forecaster on first use. `tests/test_w172_7_lazy_load.py` proves a pass with nothing due loads nothing. A due pass is unchanged. Box peak not yet measured (tracked under GG-2030).
 
 ### GG-1774 — `flock -w 240` cron lines exit silently on lock timeout (v3 confirmed; other lanes not audited)
 **Status:** OPEN · **Severity:** MEDIUM
 
 W102.1, 2026-11-05. v3's wait-then-silent-exit lost games with no log line. Same pattern may exist in other cron lines in `deploy/cron.conf`; audit and add a timeout log line.
+
+**W172.7 update (2026-12-22), stays OPEN:** `deploy/` has two `flock -w` lines (`nba_engine_v3`, `nba_engine_catchup`); both now log `SKIP_LOCKED` to `logs/t3_skips.jsonl`, and a test covers any new one. The box still runs the old lines: each needs uninstall then install (install alone would append a duplicate), approved by name. Close when the box's two lines are the new ones.
 
 ### GG-1897 — Same-game cap has no joint draws: only same market and side merge until 113.3 (W113.1)
 **Status:** OPEN · **Severity:** MEDIUM
@@ -1789,6 +1793,8 @@ enumerated here (flagged, not verified).
 - 12-03 04Z minimum 373 MB at 04:00 predates the deploy; no post-deploy slate hour exists yet.
 
 **W139.3 update (2026-12-04):** read `20261204T0048Z_w139_3_mem_sample_read`: after 12-03 05:12Z the hourly minima under 250 MB are 12-03 13Z (`calibration_engine.py` 365 MB), 16-21Z and 23Z and 12-04 00Z (unnamed `python` 276-491 MB). Fixed on fixtures, not yet on the box: `mem_sample.py` names `-m` modules and logs the second process; `calibration_engine.py` streams its ledgers (fixture peak 750 -> 147 MB); `nba_engine` live / live_v2 / live_v3 stream the price archive and project parquet columns (fixture 1,179 -> 127 MB), outputs byte-identical. The `python` hours are matched to the NBA engine crons in `deploy/cron.conf` (a match, not a reading). Stays OPEN: a read after the deploy must show every hour at or above 250 MB with the `-m` job named. See `12_EXPLORATORY/box_memory/BURN_DOWN.md`.
+
+**W172.7 update (2026-12-22), stays OPEN:** lazy loads (NBA live, NHL staked, NFL pregame), page filtering in thin capture, streamed read in the dashboard. Projection, not a box measurement: 00Z (game due), 01Z, 02Z and 04Z on the 12-22 evening still fall under 280 MB. By process and hour: `04_EXECUTION/MEMORY_W172_7.md`.
 
 ### GG-2034 — The whole-file-read detector cannot see a reader whose path is a parameter (W139.3)
 
@@ -1879,9 +1885,11 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix (not done here):** a later pre-start quote source for NFL spread tickers (the depth archive's NFL ladder, or one more poll close to kickoff), registered as a new capture so it is a surface change under Hard Rule 14. Until then the PREREG's CLV section reports "not measurable".
 
 ### GG-2059 — The NFL in-play silent-arm probe would read OK on `apisports_capture.jsonl` alone: it excludes only `pass_log.jsonl` (W148.5)
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED · **Severity:** MEDIUM
 
 W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by the newest `ts_utc` in `data/shadow/nfl_inplay/*.jsonl` except `pass_log.jsonl`. With `PM_NFL_INPLAY_SOURCE=apisports` the same directory also gets `apisports_capture.jsonl` (one row per live game per poll, from kickoff) and `_apisports_state.json` (not jsonl). Capture rows are written at every poll in Q1-Q4 whether or not a T5 price is made, so with the timer unit undeclared (stage 1 of the flip) the probe reads healthy while no `*_T5.jsonl` row exists, the exact failure the `pass_log.jsonl` exclusion was added to prevent (W140.1). Not fixed here: the block says rebase on #737 before touching `silent_arms.py` and #737 was still a draft at 12-05 14:30 PT. **Fix:** exclude `apisports_capture.jsonl` in the same list comprehension (and add it to its test), in the change that flips the source. **Closes when** a flag-on pass with captures and no T5 row reads SILENT or CLOCK_UNVERIFIED in the probe. Companion: B1H counts T5 cells by their exact `nfl_<family>_T5.jsonl` file, so it is not fooled by the capture file.
+
+**Resolved (W172.7, 2026-12-22):** the `nfl_inplay_shadow` arm now excludes `apisports_capture.jsonl` as well as `pass_log.jsonl` (`silent_arms.NFL_INPLAY_NOT_PRICES`); `tests/test_silent_arms.py::test_w172_7_inplay_capture_and_pass_rows_do_not_read_as_priced`. NHL in-play writes no capture file.
 
 ### GG-2066 — `nhl_depth.starts_from_tables` raises NameError (`pd` is not imported at module level), so `default_store()` returns None on every run: the NHL goalie "store prior" has never worked since W129.1 (found by W152.1)
 **Status:** OPEN · **Severity:** MEDIUM
@@ -1959,6 +1967,8 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Close when:** stage 1 is applied, the task has run on the box, and `nfl_inplay_readback` shows exactly one line running `run_nfl_inplay_shadow.py` with the new token.
 **Measure:** PLUMBING (the flip cannot double-run).
 
+**W172.7 update (2026-12-22), stays OPEN:** the installer half landed: `install` replaces the block, under the new allowlisted task `nfl_inplay_switch_install`; the stage-1 patch now holds only the registry and cron lines. No switch turned on, task not run.
+
 ### GG-2081 — Two pot-of-gold writers have no memory or disk bound the window can read: the NBA combo run line carries no RSS, and the NFL same-game ledger has no per-day cap (found by W159.4)
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-15 · W159.4 · **Pillar:** BREADTH (B4) / PLUMBING
@@ -2029,3 +2039,11 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **What:** `combo_public_settle.py` keeps only `yes` / `no` results. 130 pre-game combos settled at a fraction were dropped (`not_settled_yes_no:scalar`). On 8+ legs, adding them raises payouts from $39,189 to $45,269 on the same sample and cuts the seller's gain per contract from 0.34c to 0.28c. The window's volume read, the PDTP T1 numbers and the H-COMBO-FADE-1 descriptive rest on the short sample.
 **Fix:** `w171_2_scalar.py` recovers the rows and `w171_2_score.py` includes them. Still to do: restate the other readers of `w169_1_public_combos.jsonl.gz` or mark them.
 **Close when:** every number quoted from that sample includes the scalar rows or says it does not.
+
+### GG-2085 — The MLB engine is mis-calibrated on 2026: runs under-priced 4 to 7 points, batter hits / total bases / strikeouts over-priced about 3 points (found by W160.3)
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-16 · W160.3 · **Pillar:** DEPTH (D4 / D6) / PROOF
+**What:** `12_EXPLORATORY/mlb_engine/RESULT_W160_3.md`: 2,429 held-out 2026 games, base engine bias (mean p minus realised) game total -0.068, first five -0.063, team total -0.042, batter hits +0.030, total bases +0.030, batter K +0.033 (each beyond its 80%-power MDE of 0.005 to 0.019). Park factors and bullpen fatigue do not fix it (park total -0.065; fatigue shift about zero).
+**Fix:** not applied. Candidates, untested: refit league rates on the most recent season window, a home-field term, a pinch-hit / early-exit PA cap. Any fix is a new frozen-rate fit before a held-out look, not a tune on 2026.
+**Close when:** a re-fit engine's 2026-held-out bias per family is inside its MDE on a season it was not fit on, or the bias is shown to be a lineup artifact.
+**Measure:** DEPTH D4 (engine calibrated before it feeds layer 1; H-MLB-BOARD-1 depends on it).

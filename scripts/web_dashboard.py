@@ -233,8 +233,12 @@ def _load_json_dropping_key(p: Path, key: str) -> dict:
     byte-identical to a plain _load_json call.
     """
     try:
+        return json.loads(_read_without_array(p, key))     # W172.7: the array's lines are never held
+    except Exception:
+        pass
+    try:
         with open(p) as f:
-            text = f.read()
+            text = f.read()   # ledger-read-ok: fallback for a layout the line reader does not know (compact JSON)
     except Exception:
         return {}
     text = _strip_json_array_key(text, key)
@@ -242,6 +246,33 @@ def _load_json_dropping_key(p: Path, key: str) -> dict:
         return json.loads(text)
     except Exception:
         return {}
+
+
+def _read_without_array(p: Path, key: str) -> str:
+    """The file's text with `"<key>": [...]` emptied, read line by line. Relies on the writer's indent=2 layout: a
+    non-empty array opens at the end of its key line and closes on a line with the same indent, and a JSON string holds
+    no raw newline. ValueError when the key line is not in that layout or the array never closes."""
+    head = f'"{key}": ['
+    out: list[str] = []
+    closer = None
+    found = False
+    with open(p) as f:
+        for line in f:
+            if closer is not None:
+                if line.startswith(closer):
+                    out.append("]" + line[len(closer):])
+                    closer = None
+                continue
+            body = line.rstrip()
+            if not found and body.lstrip().startswith(head) and body.endswith(head):
+                closer = " " * (len(body) - len(body.lstrip())) + "]"
+                found = True
+                out.append(body)
+                continue
+            out.append(line)
+    if not found or closer is not None:
+        raise ValueError(f"{key}: not the indent=2 layout")
+    return "".join(out)
 
 
 def _read_tail_lines(p: Path, n: int, chunk_size: int = 1 << 16) -> list[str]:

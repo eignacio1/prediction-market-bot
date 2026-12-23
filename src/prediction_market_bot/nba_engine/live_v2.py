@@ -209,12 +209,17 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
         out_dir: Path = OUT_DIR, archive_dir: Path = L.ARCHIVE_DIR) -> dict:
     """Log rows for every game whose tip - 60 min has passed and that is not yet logged. Idempotent per event."""
     now = now or datetime.now(timezone.utc)
-    p = frozen_params(raw)   # W152.1: the persisted fit (refitted only when the store or the code changed)
-    # team_rating reads season - 1 and season only, so the table the prices read starts there (the fit above reads its own, wider window)
-    hist = window_history(raw)   # W153.1: persisted window table (same frame as L.load_history(raw, min_season=SEASON - 1))
-    tg = pd.concat([hist, current_tg[current_tg["season_type"] == "regular-season"]], ignore_index=True)
-    pid = params_hash(p)
-    abbr_id = L.abbr_id_map(raw)
+    ctx: dict = {}
+
+    def load() -> dict:   # W172.7 (GG-1773): fit and history are read only once a game is due and quoted
+        if not ctx:
+            p = frozen_params(raw)   # W152.1: the persisted fit (refitted only when the store or the code changed)
+            # team_rating reads season - 1 and season only, so the table the prices read starts there (the fit above reads its own, wider window)
+            hist = window_history(raw)   # W153.1: persisted window table (same frame as L.load_history(raw, min_season=SEASON - 1))
+            ctx.update(p=p, pid=params_hash(p), abbr_id=L.abbr_id_map(raw),
+                       tg=pd.concat([hist, current_tg[current_tg["season_type"] == "regular-season"]], ignore_index=True))
+        return ctx
+
     tips = L.tip_index(espn_schedule)
     out_dir.mkdir(parents=True, exist_ok=True)
     f_out = out_dir / "rows.jsonl"
@@ -227,7 +232,8 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
             if not q:
                 skipped.append((ev, "no_quote_at_tip_minus_60"))
                 continue
-            rows = price_event_rows(q, parsed, tg, abbr_id, p, tip, now, pid)
+            c = load()
+            rows = price_event_rows(q, parsed, c["tg"], c["abbr_id"], c["p"], tip, now, c["pid"])
             with open(f_out, "a") as fh:
                 for r in rows:
                     fh.write(json.dumps(r) + "\n")
@@ -236,7 +242,9 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
     misses = L.coverage_misses(seen, tips, done, now)
     L.write_coverage(out_dir, misses, now)
     status = dict(as_of=now.isoformat(), rows_logged_this_run=logged, events_logged_total=len(done), skipped=skipped,
-                  unlogged_past_tip=len(misses), params_hash=pid, rho=round(p.rho, 4), hca=round(p.hca, 3))
+                  unlogged_past_tip=len(misses), **L.status_params(
+                      out_dir, dict(params_hash=ctx["pid"], rho=round(ctx["p"].rho, 4), hca=round(ctx["p"].hca, 3)) if ctx else None,
+                      ("params_hash", "rho", "hca")))
     (out_dir / "status.json").write_text(json.dumps(status, indent=2) + "\n")
     return status
 

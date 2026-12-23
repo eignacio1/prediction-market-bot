@@ -1,7 +1,8 @@
 """W159.5 (GG-2037): the PREPARED, NEVER-APPLIED flip patches in 12_EXPLORATORY/nfl_inplay_switch/patches/ stay applicable and safe.
 
 The patches are the window's switch-on for the NFL in-play cells (EXP-NFLINPLAY-002 T5, EXP-NFLINPLAY-003 ARITH), one per green evening:
-  flip_1_capture.patch            PM_NFL_INPLAY_SOURCE=apisports (captures only, no price) + the installer's REPLACE path + the named task
+  flip_1_capture.patch            PM_NFL_INPLAY_SOURCE=apisports (captures only, no price)
+                                  (the installer's REPLACE path and the named task landed on their own in W172.7, GG-2080)
   flip_2_timer_<unit>.patch       PM_NFL_INPLAY_TIMER=<unit> + the 4 T5 cells SHADOW (+ the pin that counts them)
   flip_3_arith_<unit>.patch       PM_NFL_INPLAY_ARITH_SOURCE=apisports
 This test copies the CURRENT versions of every file the patches touch into a temp dir, applies the chain, and checks what would run:
@@ -221,16 +222,3 @@ def test_installer_replaces_the_block_never_duplicates(tree, capsys):
     # the install path with no block at all is unchanged (first install)
     box["tab"] = "\n".join(other) + "\n"
     assert run(new_conf) == 0 and "INSTALLED: 1 in-play line(s) appended" in capsys.readouterr().out
-
-
-def test_the_unpatched_installer_would_have_duplicated_the_line():
-    """The reason flip_1 carries the replace path: the pre-W159.5 installer compares whole lines, so a changed line is appended beside the old one."""
-    if STAGE >= 1:
-        pytest.skip("the replace path has landed")
-    import archive_cron_install as aci
-    rr = pytest.importorskip("runtime_registry")
-    inst = _load("nfl_inplay_install_today", ROOT / "scripts" / "nfl_inplay_install.py")
-    conf = (ROOT / CRON).read_text()
-    changed = conf.replace("PM_NFL_INPLAY=1 BOT_ENV=paper", "PM_NFL_INPLAY=1 PM_NFL_INPLAY_SOURCE=apisports BOT_ENV=paper")
-    tab = "\n".join([inst.BEGIN, _repo_line(), inst.END]) + "\n"
-    assert len(aci.missing_lines(tab, inst.wanted_lines(changed, rr.load()))) == 1                    # one more line -> two runners

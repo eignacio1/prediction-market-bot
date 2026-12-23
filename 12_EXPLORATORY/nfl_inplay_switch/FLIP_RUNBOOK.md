@@ -12,16 +12,16 @@ The in-play runner reads its switches from the **crontab command line**, not an 
 ## The chain (each patch is one stage; apply in order, one per evening)
 | Stage | Patch | The cron-line change (one token) | What it does | Rows? |
 |---|---|---|---|---|
-| 1 | `flip_1_capture.patch` | `+ PM_NFL_INPLAY_SOURCE=apisports` | API-Sports scoreboard replaces ESPN; **captures only**, no price (timer undeclared). Also carries the installer fix and the named task (below). | none; `apisports_capture.jsonl` + pass log |
+| 1 | `flip_1_capture.patch` | `+ PM_NFL_INPLAY_SOURCE=apisports` | API-Sports scoreboard replaces ESPN; **captures only**, no price (timer undeclared). The installer fix and the named task it needs landed in W172.7 (below). | none; `apisports_capture.jsonl` + pass log |
 | 2 | `flip_2_timer_remaining.patch` **or** `flip_2_timer_elapsed.patch` | `+ PM_NFL_INPLAY_TIMER=<unit>` | prices Q4 (T5); promotes the 4 T5 cells to SHADOW in the registry; moves the SHADOW pin 76 -> 80 | T5, 4 cells |
 | 3 | `flip_3_arith_<unit>.patch` (same unit as stage 2) | `+ PM_NFL_INPLAY_ARITH_SOURCE=apisports` | ARITH Q1-Q4 on the same `live=all` call, one call per 6 min | T4NFL-ARITH, 4 cells |
 `<unit>` is read from the captures, not guessed: **stage 1 first**, then read the raw timers of one game (Q4 polls are 6 min apart: two readings in one quarter show the direction: counting down = `remaining`,
 up = `elapsed`) and pick the patch. EXP-NFLINPLAY-002 / -003: a unit contradicted by captures voids the rows. The "declare up front" shortcut W148.5 mentioned is a deviation; shadow only, no money; not recommended.
 FLOW (4 cells) is **not** switched by any of this: no permitted source has down / distance / possession (GG-2037, W156.3). B1H stays 0 of 4 for FLOW.
 
-## The installer would have duplicated the line (found here; fixed in stage 1)
+## The installer would have duplicated the line (found here; fixed by W172.7, GG-2080)
 `scripts/nfl_inplay_install.py install` matches whole lines. After the cron line changes, "install" saw the new line as missing and **appended it beside the old one**: two runners, one lock; the old line (ESPN, blind)
-can win the flock. `flip_1` makes `install` REPLACE the block when its content differs from `deploy/cron.nfl_inplay` (still gated on a GREEN SURFACE BUDGET, still backs the crontab up first, still touches no
+can win the flock. W172.7 made `install` REPLACE the block when its content differs from `deploy/cron.nfl_inplay` (still gated on a GREEN SURFACE BUDGET, still backs the crontab up first, still touches no
 other line, idempotent: "ALREADY INSTALLED" on re-run). `tests/test_w159_5_flip_patches.py` proves all of that on a fake crontab, plus a RED budget still refusing it.
 The box task is a **new name, same command**: `nfl_inplay_switch_install`. `nfl_inplay_install` was approved by name on 11-25 for the ESPN line; a different effect gets a different name to approve.
 **Whether the 12-08 22:14 PT delegation covers `nfl_inplay_switch_install` or it needs Earl's yes by that name is the window's call** (CLAUDE.md: `*_install` tasks run only on the operator's approval of that exact task by name).

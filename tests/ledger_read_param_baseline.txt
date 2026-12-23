@@ -198,7 +198,6 @@ scripts/w63_3_fill_markouts.py::build::json.load = 1 one-off
 scripts/w63_3_fill_markouts.py::main::json.load = 2 one-off
 scripts/web_dashboard.py::_checkout_head::read_text = 1 one-off
 scripts/web_dashboard.py::_load_json::json.load = 1 one-off
-scripts/web_dashboard.py::_load_json_dropping_key::read = 1 one-off
 scripts/what_if_harness.py::load_overrides::json.load = 1 one-off
 src/prediction_market_bot/analytics/clean_dataset.py::build_dataset::read_text = 1 one-off
 src/prediction_market_bot/archive_intake/closing_lines.py::load_nhl_closing::read_bytes = 1 one-off

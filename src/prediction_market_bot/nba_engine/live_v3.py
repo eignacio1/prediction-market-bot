@@ -205,16 +205,24 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
     art = load_frozen(frozen)
     p, centers = build_model(art)
     pid = art["sha256"][:16]
-    hist = L.load_history(raw)
-    tg = pd.concat([hist, current_tg[current_tg["season_type"] == "regular-season"]], ignore_index=True)
-    v4_ctx = None
+    art4 = None
     if v4:   # W132.4: only reached with the flag on; the v3 path above and below is unchanged
         art4 = V4.load_frozen(v4_frozen, art)
         p, centers = V4.build_model(art, art4)
         pid = art4["sha256"][:16]
-        tg = V4.game_stats(tg)
-        v4_ctx = dict(league_ref=V4.league_ref(tg, L.SEASON))
-    abbr_id = L.abbr_id_map(raw)
+    ctx: dict = {}
+
+    def load() -> dict:   # W172.7 (GG-1773): history is read only once a game is due and quoted
+        if not ctx:
+            hist = L.load_history(raw)
+            tg = pd.concat([hist, current_tg[current_tg["season_type"] == "regular-season"]], ignore_index=True)
+            v4_ctx = None
+            if art4 is not None:
+                tg = V4.game_stats(tg)
+                v4_ctx = dict(league_ref=V4.league_ref(tg, L.SEASON))
+            ctx.update(tg=tg, v4=v4_ctx, abbr_id=L.abbr_id_map(raw))
+        return ctx
+
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     snap_path = out_dir / "injury_snapshots.jsonl"
@@ -231,7 +239,8 @@ def run(raw: str, espn_schedule: pd.DataFrame, current_tg: pd.DataFrame, now: Op
             if not q:
                 skipped.append((ev, "no_quote_at_tip_minus_60"))
                 continue
-            rows = price_event_rows(q, parsed, tg, abbr_id, art, p, centers, snaps, tip, now, pid, v4_ctx)
+            c = load()
+            rows = price_event_rows(q, parsed, c["tg"], c["abbr_id"], art, p, centers, snaps, tip, now, pid, c["v4"])
             with open(f_out, "a") as fh:
                 for r in rows:
                     fh.write(json.dumps(r) + "\n")

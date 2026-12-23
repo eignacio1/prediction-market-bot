@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 140 of 150 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 141 of 151 are auto and unreviewed.
 
-**Counts:** Core=104 (69 OPEN), MLB=18 (4 OPEN), NBA=16 (6 OPEN), NHL=12 (6 OPEN) — 150 live gaps.
+**Counts:** Core=104 (67 OPEN), MLB=19 (5 OPEN), NBA=16 (6 OPEN), NHL=12 (6 OPEN) — 151 live gaps.
 
 ## Core (104)
 
@@ -86,7 +86,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-1521 — OPEN · MEDIUM _(auto)_: EXP-045's pinned schedules parquet is on neither the box nor the local checkout
 - GG-1522 — OPEN · LOW _(auto)_: Box-task output is lost when the bridge ssh link drops
 - GG-1720 — OPEN · MEDIUM _(auto)_: `proof_calendar_read` box task drops its ssh session (exit 255) on the long `--emit` run and sits at the 60 KB
-- GG-1773 — OPEN · MEDIUM _(auto)_: `live.run()` loads history and calibrates before checking for pending events, so every cron fire pays full mem
+- GG-1773 — RESOLVED · MEDIUM _(auto)_: `live.run()` loads history and calibrates before checking for pending events, so every cron fire pays full mem
 - GG-1774 — OPEN · MEDIUM _(auto)_: `flock -w 240` cron lines exit silently on lock timeout (v3 confirmed; other lanes not audited)
 - GG-1897 — OPEN · MEDIUM _(auto)_: Same-game cap has no joint draws: only same market and side merge until 113.3 (W113.1)
 - GG-1958 — OPEN · LOW _(auto)_: Live Terminal "Mac copy" row cannot see the Mac's LAST_RUN.json when the dashboard runs on the box (W121.4)
@@ -99,7 +99,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2052 — OPEN · MEDIUM _(auto)_: OPERATOR_DIRECTIVES.md carries none of the operator's directives from 11-24 onward (last reviewed 11-11) (SW-1
 - GG-2056 — OPEN · LOW _(auto)_: nhl_inplay_shadow.py merges _last_state.json forever ({**prev_all, **new_state}) and never prunes (W146 audit)
 - GG-2058 — OPEN · LOW _(auto)_: Closing-line value cannot be measured for the first earned leaf: every leaf row is its ticker's last shadow ro
-- GG-2059 — OPEN · MEDIUM _(auto)_: The NFL in-play silent-arm probe would read OK on `apisports_capture.jsonl` alone: it excludes only `pass_log.
+- GG-2059 — RESOLVED · MEDIUM _(auto)_: The NFL in-play silent-arm probe would read OK on `apisports_capture.jsonl` alone: it excludes only `pass_log.
 - GG-2067 — OPEN · MEDIUM _(auto)_: H-EXEC-4's forward fill population mixes two order lifetimes: cancels landed 65-120 s+ (11-18..11-28) and ~60 
 - GG-2076 — OPEN · LOW _(auto)_: H-POOLED-1's power rests on a row-pooled sd (0.287); the equal-weight per-game sd of the frozen statistic is n
 - GG-2077 — OPEN · MEDIUM _(auto)_: The per-sport admissibility cut for a backward table is not settled: the ADR-0072 arm-order epoch (2026-11-06)
@@ -111,7 +111,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2167 — OPEN · LOW _(auto)_: the maker fee lookup returns 0 for a full combo ticker
 - GG-2168 — OPEN · MEDIUM _(auto)_: the W169.1 combo sample drops combos that settled `scalar`, so it understates what a seller paid
 
-## MLB (18)
+## MLB (19)
 
 - GG-060 — IN PROGRESS · MEDIUM: Silent Success Indistinguishability: Zero Bets from "No Edge" Looks Identical to Zero Bets from Pipeline Failu
 - GG-064 — LIKELY RESOLVED · UNSPECIFIED: Kalshi DEMO Market `open_time` Lags LIVE for Same Ticker (Discovered During GG-063 Verification, Unconfirmed a
@@ -131,6 +131,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2053 — OPEN · LOW _(auto)_: `MLB Games Cache Sync` fails every scheduled run in the offseason (`cache last Final 2026-10-28 is >21d behind
 - GG-2065 — OPEN · LOW _(auto)_: visual_tree_data parses fill_join_read with its own regex that lists only ALL / NBA / NFL / NHL / MLB, so the 
 - GG-2075 — OPEN · MEDIUM _(auto)_: COMMON_RULES_W154 rule 3 and block 154.4 disagree on NBA / NHL rows before 2026-11-12, so the family CLV reade
+- GG-2085 — OPEN · MEDIUM _(auto)_: The MLB engine is mis-calibrated on 2026: runs under-priced 4 to 7 points, batter hits / total bases / strikeo
 
 ## NBA (16)
 

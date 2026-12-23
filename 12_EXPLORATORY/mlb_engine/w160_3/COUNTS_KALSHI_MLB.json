@@ -1,0 +1,125 @@
+{
+ "window_utc": [
+  "2026-03-20",
+  "2026-10-01"
+ ],
+ "series": {
+  "KXMLBGAME": {
+   "in_window": 4906,
+   "by_close_month": {
+    "2026-03": 138,
+    "2026-04": 808,
+    "2026-05": 848,
+    "2026-06": 772,
+    "2026-07": 746,
+    "2026-08": 838,
+    "2026-09": 756
+   },
+   "by_source": {
+    "historical": {
+     "markets_seen": 9372,
+     "pages": 10
+    },
+    "live_settled": {
+     "markets_seen": 32,
+     "pages": 1
+    }
+   },
+   "complete": true,
+   "error": null
+  },
+  "KXMLBTOTAL": {
+   "in_window": 29822,
+   "by_close_month": {
+    "2026-03": 694,
+    "2026-04": 4875,
+    "2026-05": 5156,
+    "2026-06": 4773,
+    "2026-07": 4579,
+    "2026-08": 5091,
+    "2026-09": 4654
+   },
+   "by_source": {
+    "historical": {
+     "markets_seen": 30590,
+     "pages": 31
+    },
+    "live_settled": {
+     "markets_seen": 182,
+     "pages": 1
+    }
+   },
+   "complete": true,
+   "error": null
+  },
+  "KXMLBSPREAD": {
+   "in_window": 20987,
+   "by_close_month": {
+    "2026-03": 399,
+    "2026-04": 3385,
+    "2026-05": 3668,
+    "2026-06": 3382,
+    "2026-07": 3311,
+    "2026-08": 3545,
+    "2026-09": 3297
+   },
+   "by_source": {
+    "historical": {
+     "markets_seen": 21418,
+     "pages": 22
+    },
+    "live_settled": {
+     "markets_seen": 124,
+     "pages": 1
+    }
+   },
+   "complete": true,
+   "error": null
+  },
+  "KXMLBTEAMTOTAL": {
+   "in_window": 33376,
+   "by_close_month": {
+    "2026-04": 5656,
+    "2026-05": 5936,
+    "2026-06": 5404,
+    "2026-07": 5222,
+    "2026-08": 5866,
+    "2026-09": 5292
+   },
+   "by_source": {
+    "historical": {
+     "markets_seen": 33740,
+     "pages": 34
+    },
+    "live_settled": {
+     "markets_seen": 224,
+     "pages": 1
+    }
+   },
+   "complete": true,
+   "error": null
+  },
+  "KXMLBHIT": {
+   "in_window": 78596,
+   "by_close_month": {
+    "2026-06": 11628,
+    "2026-07": 21216,
+    "2026-08": 23962,
+    "2026-09": 21790
+   },
+   "by_source": {
+    "historical": {
+     "markets_seen": 80000,
+     "pages": 80
+    },
+    "live_settled": {
+     "markets_seen": 878,
+     "pages": 1
+    }
+   },
+   "complete": false,
+   "error": null
+  }
+ },
+ "note": "live /markets keeps only recent settled markets (postseason); /historical/markets holds the rest (cutoff read from /historical/cutoff)"
+}

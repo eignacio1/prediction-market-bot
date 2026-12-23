@@ -1342,7 +1342,7 @@ writes = ["exp_output/NBA_ENGINE_LIVE_V3/rows.jsonl", "exp_output/NBA_ENGINE_LIV
 alarm = "silent-arm alarm nba_engine_v3 (no rows for an NBA game that tipped in the last 12h); runner errors in logs/nba_engine_live_cron.log"
 schedule = "3,13,23,33,43,53 16-23,0-4 * * *"
 mirrors = ["deploy/cron.conf"]
-command = "cd /opt/prediction-market-bot && flock -w 240 /tmp/nba_engine_live.lock env PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python -m prediction_market_bot.nba_engine.live_v3 --raw exp_output/NBA_EVENTS/raw --no-refresh >> logs/nba_engine_live_cron.log 2>&1"
+command = "cd /opt/prediction-market-bot && ( flock -w 240 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"nba_engine_v3\",\"event\":\"SKIP_LOCKED\",\"reason\":\"gave up after waiting 240 s for /tmp/nba_engine_live.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; env PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python -m prediction_market_bot.nba_engine.live_v3 --no-refresh --raw exp_output/NBA_EVENTS/raw ) 9>/tmp/nba_engine_live.lock >> logs/nba_engine_live_cron.log 2>&1"
 
 [[component]]
 key = "cron|7,17,27,37,47,57 16-23,0-4 * * *|--raw exp_output/NBA_EVENTS/raw"
@@ -1356,7 +1356,7 @@ writes = ["exp_output/NBA_ENGINE_LIVE/attempts.jsonl", "exp_output/NBA_ENGINE_LI
 alarm = "silent-arm alarm nba_engine_v1/v2/v3 (no rows for an NBA game that tipped in the last 12h); a start with no end in attempts.jsonl = a killed run"
 schedule = "7,17,27,37,47,57 16-23,0-4 * * *"
 mirrors = ["deploy/cron.conf"]
-command = "cd /opt/prediction-market-bot && flock -w 240 /tmp/nba_engine_live.lock env PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python -m prediction_market_bot.nba_engine.catchup --raw exp_output/NBA_EVENTS/raw >> logs/nba_engine_live_cron.log 2>&1"
+command = "cd /opt/prediction-market-bot && ( flock -w 240 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"nba_engine_catchup\",\"event\":\"SKIP_LOCKED\",\"reason\":\"gave up after waiting 240 s for /tmp/nba_engine_live.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; env PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python -m prediction_market_bot.nba_engine.catchup --raw exp_output/NBA_EVENTS/raw ) 9>/tmp/nba_engine_live.lock >> logs/nba_engine_live_cron.log 2>&1"
 
 [[component]]
 key = "cron|37 5,22 * * *|scripts/build_picks_sheet.py"

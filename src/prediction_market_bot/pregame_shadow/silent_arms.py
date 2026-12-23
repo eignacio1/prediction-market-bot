@@ -160,11 +160,16 @@ SPECS = {
     "nfl_inplay_shadow": ArmSpec("nfl_inplay_shadow", "NFL in-play shadow pricer (W130.1, probe added W140.1)", 3, 0,
                                  "installed 2026-11-26; polls every 2 min while a game is live, so an NFL game started 3h ago with no market "
                                  "row is dead. pass_log.jsonl is EXCLUDED: it is written every pass (IDLE / BLIND included), so it proves "
-                                 "the cron ran, not that a game was priced. Expected to read SILENT while the ESPN scoreboard 403s the box (GG-2037). "
+                                 "the cron ran, not that a game was priced. apisports_capture.jsonl is EXCLUDED too (W172.7, GG-2059): it is the recorder "
+                                 "writing scoreboard rows, not a priced market. Expected to read SILENT while the ESPN scoreboard 403s the box (GG-2037). "
                                  "W142.4: run_gated, the poller only runs 17-06Z, so a game that started before its first run of the day is not a miss",
                                  run_gated=True),
 }
 
+
+# W172.7 / GG-2059: files in data/shadow/nfl_inplay that are written whether or not a market was priced. The pass log is
+# written every pass; the API-Sports capture every poll of a live game (from kickoff, with or without a T5 price).
+NFL_INPLAY_NOT_PRICES = ("pass_log.jsonl", "apisports_capture.jsonl")
 
 # W142.4 / GG-2042: which deploy/cron* line(s) carry each probe's job: (tokens, exclude). tests/test_silent_arm_windows.py pins every
 # probe to either a binding here or a stated reason it has none, and fails when a window is shorter than the longest wait between
@@ -771,7 +776,7 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
         arm("nhl_inplay_t5_shadow", when_installed(inplay, lambda: nhl_s()),
             lambda: last_ts_in_files(dir_files(inplay, "*_T5.jsonl"), until=now)),
         arm("nfl_inplay_shadow", when_installed(nfl_inplay, lambda: nfl_s()),
-            lambda: last_ts_in_files([f for f in dir_files(nfl_inplay, "*.jsonl") if f.name != "pass_log.jsonl"], until=now)),
+            lambda: last_ts_in_files([f for f in dir_files(nfl_inplay, "*.jsonl") if f.name not in NFL_INPLAY_NOT_PRICES], until=now)),
     ]
 
 
