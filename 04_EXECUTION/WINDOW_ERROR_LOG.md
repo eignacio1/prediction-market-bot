@@ -719,3 +719,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fixed:** correction drafted for Earl to send before Wed 3:30 PM PT; intake now refuses a goalie id the reader cannot join; a -v2 file is stored under the plain day name.
 - **Also:** the NBA lineup reader (`nba_engine/availability.py`, built, switched off) reads one row per game; Muse writes one row per player. The window told Earl no lineup reader existed. It now converts, tested on all 30 teams.
 - **Rule:** none new. A format message names the exact id per family, taken from the reader's join.
+
+## W128 - 2026-12-23 02:28Z (SW-12) - pushed to main with a failed prepush check
+- **What:** commit, prepush and push ran as one chained command, so the push went out although `rolling_backlog.py --check` had failed (the generated ROLLING_BACKLOG.md was stale). Main's guard was red until the next push.
+- **Fixed:** the file is regenerated; the push now runs only when prepush exits 0.
+- **Rule:** none new (WINDOW_RULES 6). Chain with `&&`, never `;`, between prepush and push.
