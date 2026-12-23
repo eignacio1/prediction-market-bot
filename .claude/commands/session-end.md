@@ -51,7 +51,7 @@ Create `11_MEMORY_HANDOFF/SESSION_HANDOFF_<YYYYMMDD>T<HHMM>Z_W<wave>_<n>.md` fro
 1. **RESULT.** The number(s) your block ended on, each with its source (result file, box result stem, commit, test). If the number is
    still TO RUN, say so here.
 2. **METHODS.** The method you used and why, and which failure modes from your `METHODS_LIBRARY.md` sections you checked (COMMON_RULES
-   7).
+   7). Last line: `LIBRARY: <section> - <what the next terminal should know>`, or `LIBRARY: nothing new`.
 3. **TO RUN.** Box keys in the order the window should run them, each with what it proves. Installs are named; they run only with the
    operator's approval by name.
 4. **OPEN FOR THE WINDOW.** Anything that needs a decision: a route change, a frozen-test question, an approval, a conflict you saw

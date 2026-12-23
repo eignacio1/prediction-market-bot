@@ -125,6 +125,16 @@ def power_finding(blk: str) -> str | None:
     return None
 
 
+def library_finding(body: str, library: str) -> str | None:
+    """W134: the wave before this one has been read back into METHODS_LIBRARY.md."""
+    wave = re.search(r"^###\s+W(\d+)\.\d+", body, re.M)
+    done = re.search(r"Lessons harvested through: Wave (\d+)", library)
+    if wave and (not done or int(done.group(1)) < int(wave.group(1)) - 1):
+        return (f"METHODS_LIBRARY has lessons through Wave {done.group(1) if done else 'none'}; add Wave {int(wave.group(1)) - 1}'s "
+                f"LIBRARY lines before sending Wave {wave.group(1)} (W134)")
+    return None
+
+
 def structure_findings(body: str) -> list[str]:
     """WINDOW_RULES 3 / 5 / 6, Hard Rules 12 and 17, D-34. Empty list when the text has no blocks."""
     heads = list(BLOCK_RE.finditer(body))
@@ -157,8 +167,10 @@ def structure_findings(body: str) -> list[str]:
             pf = power_finding(blk)
             if pf:
                 out.append(f"BLOCK {name} {pf} (W133)")
-        if not re.search(r"^METHODS:.*\bM[1-9]\b", blk, re.M):
-            out.append(f"BLOCK {name} has no 'METHODS:' line naming a METHODS_LIBRARY section (M1-M9; operator 12-21 21:50 PT)")
+        if not re.search(r"^EXPERT:.{20,}\breject", blk, re.M | re.I):
+            out.append(f"BLOCK {name} has no 'EXPERT:' line naming the specialist and what they would reject (operator 12-22 22:04 PT)")
+        if not re.search(r"^METHODS:.*\bM\d{1,2}\b", blk, re.M):
+            out.append(f"BLOCK {name} has no 'METHODS:' line naming a METHODS_LIBRARY section (M1-M14; operator 12-21 21:50 PT)")
         entries = input_entries(blk)
         if not entries:
             out.append(f"BLOCK {name} has no 'Inputs:' line followed by at least one '- ' entry (W171.1)")
@@ -242,6 +254,10 @@ def main(argv=None) -> int:
             findings.append(f"BOX TASK not in the allowlist: {t}  | {line_of(t)}")
 
     findings.extend(structure_findings(body))
+    lib = ROOT / "04_EXECUTION" / "WAVE_BLOCKS" / "METHODS_LIBRARY.md"
+    lf = library_finding(body, lib.read_text() if lib.is_file() else "")
+    if lf:
+        findings.append(lf)
     gap_path = ROOT / GAP_LOG
     gaps = open_gaps(gap_path.read_text()) if gap_path.is_file() else {}  # ledger-read-ok: the gap log, one markdown file
     heads = list(BLOCK_RE.finditer(body))
