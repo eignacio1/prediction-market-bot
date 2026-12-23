@@ -5,6 +5,9 @@ import csv, json, os, sys, time, urllib.error, urllib.request, zlib
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from _fence import safe_out  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 B = "https://api.elections.kalshi.com/trade-api/v2"
@@ -60,7 +63,7 @@ def market_list(series):
             cur = d.get("cursor") or ""
             if not cur or not d["markets"]:
                 break
-        with open(path, "w") as f:
+        with open(safe_out(path), "w") as f:
             f.writelines(json.dumps(m) + "\n" for m in out)
     events = {}
     for line in open(path):
@@ -110,7 +113,7 @@ def candles(ticker, start):
             return []
         c = sorted([k["end_period_ts"], k["yes_bid"].get("close"), k["yes_ask"].get("close")] for k in d.get("candlesticks", []))
         cache[ticker] = c
-        with open(os.path.join(DATA, "raw.jsonl"), "a") as f:
+        with open(safe_out(os.path.join(DATA, "raw.jsonl")), "a") as f:
             f.write(json.dumps({"ticker": ticker, "c": c}) + "\n")
     return cache[ticker]
 
@@ -207,7 +210,7 @@ def main(saved):
     late = sorted((g for g in games if g["season"] == "2026"), key=lambda g: zlib.crc32(g["game_id"].encode()))
     order = sorted(order, key=lambda x: x[1] != "SPREAD")  # 2025 spreads first: saved, no calls
     order += [(g, f) for g in late for f in ("TOTAL", "SPREAD")]
-    out = open(os.path.join(DATA, "quotes.jsonl"), "w")
+    out = open(safe_out(os.path.join(DATA, "quotes.jsonl")), "w")
     stats = {}
     for n, (g, fam) in enumerate(order):
         key = f"{g['season']}|{fam}"
@@ -267,7 +270,7 @@ def main(saved):
         out.flush()
         if n % 50 == 0:
             print(n, len(order), "calls", calls, flush=True)
-    json.dump({"calls": calls, "stats": stats}, open(os.path.join(DATA, "pull_stats.json"), "w"), indent=1)
+    json.dump({"calls": calls, "stats": stats}, open(safe_out(os.path.join(DATA, "pull_stats.json")), "w"), indent=1)
     print("done calls", calls, json.dumps(stats), flush=True)
 
 

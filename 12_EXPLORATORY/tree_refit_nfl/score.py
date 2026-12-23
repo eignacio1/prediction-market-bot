@@ -4,6 +4,9 @@ fit: challenger on 2025, frozen to leaf_map_nfl_challenger_w173_6.json (2026 out
 import collections, csv, gzip, json, math, os, sys, zlib
 from datetime import date
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from _fence import safe_out  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "src"))
 from prediction_market_bot.decision_trees.leaf_map import LeafMap, DEFAULT_MAP
@@ -156,7 +159,7 @@ def part1():
     pos = [x["claimed_c"] - x["made_c"] for x in leaves]
     res["leaves_positive"] = sum(x["made_c"] > 0 for x in leaves)
     res["mean_claim_gap_c"] = round(sum(pos) / len(pos), 2)
-    json.dump(res, open(os.path.join(HERE, "part1.json"), "w"), indent=1)
+    json.dump(res, open(safe_out(os.path.join(HERE, "part1.json")), "w"), indent=1)
     print(json.dumps(res, indent=1))
 
 
@@ -292,7 +295,7 @@ def fit():
     doc = {"key": "sport|market_type|band|favprice_bin|move_bin[|split value]", "splits": splits, "barred": barred, "fit_games": len({r["game_id"] for r in rows}),
            "detectable_c_on_judge": mde, "judge_games_available": n26, "note": "W173.6 challenger, fit on 2025 only. Not served.",
            "split_checks": scored, "leaves": leaves}
-    json.dump(doc, open(FROZEN, "w"), indent=1)
+    json.dump(doc, open(safe_out(FROZEN), "w"), indent=1)
     print("barred", barred, "\nsplits", scored, "\narmed", {k: v["arm"] for k, v in leaves.items() if v["arm"] != "NO_BET"}, "\ndetectable_c", mde, "n26", n26)
 
 
@@ -334,7 +337,7 @@ def judge():
     pv = {k: c["p_gt0"] for k, c in lv.items() if c["games"] >= 15}
     res["leaves"] = lv
     res["bh_q10_pass"] = sorted(rr.bh_reject(pv)) if pv else []
-    json.dump(res, open(os.path.join(HERE, "judge.json"), "w"), indent=1)
+    json.dump(res, open(safe_out(os.path.join(HERE, "judge.json")), "w"), indent=1)
     print(json.dumps(res, indent=1))
 
 
