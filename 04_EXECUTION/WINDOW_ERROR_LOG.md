@@ -806,3 +806,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** I asked for a ruling on memory hours and got it; the installer then refused, because the health check was RED over an old `.env` copy left on the box on 12-09. One health read before asking would have shown it. It cost him a second approval.
 - **Fixed:** copy compared and removed, health GREEN, both lines installed and read back.
 - **Rule:** none new. Before asking for an install by name, run `health_rerun` and name every gate that would refuse it.
+
+## W145 - 2026-12-23 21:15Z (SW-12) - left about half of Muse's week unused
+- **What:** last week 18 runs cost 26%. I carried SW-11's 32-run plan, about 45% at that rate, and wrote "nothing added" on 12-22. The plan itself said to add heavy runs at a Wednesday reading of 50% or less; the operator read 3% and had to raise it.
+- **Fixed:** 23 runs added (`MUSE_2026-12-23_ADDON.md`), intake contracts for two new file types, a Friday reading for 8 more.
+- **Rule:** none new. Price each week from last week's cost per run and plan to about 80%.
