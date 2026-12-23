@@ -1876,3 +1876,4 @@
 | 2026-12-23T02:11:25Z | W171.2 | CLOSED — W171.2: combo-sell kill rule does not fire (7 own-game trades); draft prereg written, park recommended (commit `c6ded69`) |
 | 2026-12-23T02:11:25Z | W171.3 | CLOSED — W171.3: combo writer 316->~99 MB on Mac fixture; ~2.7 GB log compression; 280 MB gate still not met by this alone (commit `c294818`) |
 | 2026-12-23T02:18:18Z | H-EDGE id TBD; DESK row | STANDARD — W172.2 posted-price replay on real trades — FOR EXECUTION (E1/E2/E3) |
+| 2026-12-23T02:18:22Z | W172.3 | W172.3 in-game overshoot event study. PURPOSE: PROOF (P1, P2 - SW-12 goal 1) |
