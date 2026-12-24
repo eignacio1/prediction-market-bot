@@ -41,7 +41,7 @@ Session-start scans caught `decisions_logged: false`. They did not catch "this v
 > signal — no severity was invented. See DECISION_LOG.md 2026-08-05 for the full
 > rationale and the pre/post OPEN-count assertion that gated this merge.
 
-### GG-2171 — NBA injury and box sources leave the props context thin: official reports refused for Jan-Apr 2026, API-NBA box rows have no free throws or turnovers
+### GG-2174 — NBA injury and box sources leave the props context thin: official reports refused for Jan-Apr 2026, API-NBA box rows have no free throws or turnovers
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-23 · W176.4 · **Pillar:** DEPTH (D6)
 **What:** all 520 fetches of the official NBA injury PDFs for Jan-Apr 2026 failed at the host (SSL EOF from ak-static.cms.nba.com), so the teammate-out price test covers 2025-10-21 to 12-21 only. Box games appended from `nba_apisports` carry no free-throw or turnover fields, so usage on the row falls back to a shots-only basis (`usg_basis: shots`; it finds 91% of the same star outs, `12_EXPLORATORY/nba_props_path/results_usg_basis.json`). Not checked: whether the box itself can fetch the reports.

@@ -6,7 +6,7 @@ tier: STANDARD
 timestamp: 2026-12-24T01:30:00Z
 commit: 3187839
 one_line_summary: W176.4: NBA prop rows carry type, role, who is out; teammate price test not cleared, so NO_BET logged.
-gg_touched: GG-2171
+gg_touched: GG-2174
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: DEPTH
@@ -50,7 +50,7 @@ LIBRARY: M7 - early-season KXNBAPTS lists about 1-5 players a game, so count quo
 ## NOT VERIFIED
 - NFL and NHL context loaders on real stores. The box's cached injury reports.
 - `star_out` does not separate tonight's news from a weeks-old absence.
-- Jan-Apr 2026 prices and reports (GG-2171).
+- Jan-Apr 2026 prices and reports (GG-2174).
 - Kalshi calls were 1.0 s apart, not 1.5 s (about 350); cache is in this worktree's `exp_output/`.
 - The 12-21 lineup rows for BKN list Trey Murphy III; not checked against a roster.
 - Two tests fail here and on a clean origin/main checkout: `test_prepush_selects_data_tests.py::test_a_broken_data_file_or_a_leftover_marker_is_refused`

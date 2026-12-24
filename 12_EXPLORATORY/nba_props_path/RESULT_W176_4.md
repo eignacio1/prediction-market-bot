@@ -34,7 +34,7 @@ control in 24 games). One rung per player, quoted 60 and 70 minutes after the in
 table's side for model and rest). Nothing reads them to order. No pre-registration draft was earned.
 
 **Coverage.** Of the 854 sampled, 377 had no market, 315 no event, 66 no quote and 34 were empty. Early in 2025-26 Kalshi listed points
-props for only about 1-5 players a game. January-April 2026 is missing: the official injury reports could not be fetched (GG-2171).
+props for only about 1-5 players a game. January-April 2026 is missing: the official injury reports could not be fetched (GG-2174).
 
 ## 3. One contract through the seven layers
 `trace.py` -> `trace.json`. The pick is by rule: the tightest quote among the price test's teammate-out rows.
