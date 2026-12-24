@@ -44,22 +44,22 @@ Source of truth: `02_ARCHITECTURE_DESIGN/SEATS/nfl.toml`. This file is generated
 | nfl_moneyline | T2 | shadow | src/prediction_market_bot/pregame_shadow/nfl_model.py | N1, N2, N3 |
 | nfl_moneyline | T3 | shadow | src/prediction_market_bot/pregame_shadow/nfl_model.py | N1, N2, N3 |
 | nfl_moneyline | T4 | not_implemented | none | — |
-| nfl_moneyline | T5 | not_implemented | none | — |
+| nfl_moneyline | T5 | shadow | none | — |
 | nfl_spread | T1 | shadow | src/prediction_market_bot/pregame_shadow/nfl_model.py | N1, N2, N3 |
 | nfl_spread | T2 | shadow | src/prediction_market_bot/pregame_shadow/nfl_model.py | N1, N2, N3 |
 | nfl_spread | T3 | shadow | src/prediction_market_bot/pregame_shadow/nfl_model.py | N1, N2, N3 |
 | nfl_spread | T4 | not_implemented | none | — |
-| nfl_spread | T5 | not_implemented | none | — |
+| nfl_spread | T5 | shadow | none | — |
 | nfl_game_total | T1 | shadow | src/prediction_market_bot/pregame_shadow/nfl_model.py | N1, N2, N3 |
 | nfl_game_total | T2 | shadow | src/prediction_market_bot/pregame_shadow/nfl_model.py | N1, N2, N3 |
 | nfl_game_total | T3 | shadow | src/prediction_market_bot/pregame_shadow/nfl_model.py | N1, N2, N3 |
 | nfl_game_total | T4 | not_implemented | none | — |
-| nfl_game_total | T5 | not_implemented | none | — |
+| nfl_game_total | T5 | shadow | none | — |
 | nfl_team_total | T1 | shadow | src/prediction_market_bot/pregame_shadow/nfl_model.py | N1, N2, N3 |
 | nfl_team_total | T2 | shadow | src/prediction_market_bot/pregame_shadow/nfl_model.py | N1, N2, N3 |
 | nfl_team_total | T3 | shadow | src/prediction_market_bot/pregame_shadow/nfl_model.py | N1, N2, N3 |
 | nfl_team_total | T4 | not_implemented | none | — |
-| nfl_team_total | T5 | not_implemented | none | — |
+| nfl_team_total | T5 | shadow | none | — |
 | nfl_moneyline | T4NFL-ARITH | shadow | none | — |
 | nfl_moneyline | T4NFL-FLOW | shadow | none | — |
 | nfl_spread | T4NFL-ARITH | shadow | none | — |
