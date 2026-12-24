@@ -6,13 +6,13 @@ tier: STANDARD
 timestamp: 2026-12-24T02:05:00Z
 commit: 361a127
 one_line_summary: W176.1: Kalshi live reader, NFL source and NBA in-game recorder built OFF; scores match 60/60; feed speed not shown
-gg_touched: GG-2037 (updated, open), GG-2171 (opened)
+gg_touched: GG-2037 (updated, open), GG-2173 (opened)
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: BREADTH
 gap_measure: B1, R1
 gap_delta: none (everything is built OFF)
-pattern_sweep: span-only clock test fixed in its one place (kalshi_live.clock_usable); LAR/LA, JAC/JAX code mismatch in the ESPN and API-Sports paths registered as GG-2171, not fixed
+pattern_sweep: span-only clock test fixed in its one place (kalshi_live.clock_usable); LAR/LA, JAC/JAX code mismatch in the ESPN and API-Sports paths registered as GG-2173, not fixed
 surface_delta: +1 registry entry (cron.nba_inplay, paused); 0 running
 -->
 

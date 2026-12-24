@@ -76,8 +76,8 @@ Raw probes: `delay_nba.jsonl.gz`, `delay_ncaaf.jsonl.gz`; `python3 analyze_probe
 NBA: separate. Needs an installer first; then `PM_NBA_INPLAY=1` by approval.
 
 ## Other
-- GG-2171: the ESPN and API-Sports paths can never price a Rams or Jaguars market. Registered, not fixed.
-- `pattern_sweep:` the span-only clock test was in one place (`kalshi_live.clock_usable`); the team-code mismatch is GG-2171.
+- GG-2173: the ESPN and API-Sports paths can never price a Rams or Jaguars market. Registered, not fixed.
+- `pattern_sweep:` the span-only clock test was in one place (`kalshi_live.clock_usable`); the team-code mismatch is GG-2173.
 - `surface_delta:` +1 registry entry (NBA recorder, paused), 0 running.
 - LIBRARY: M14 - finished-game `first_seen` stamps from a venue feed are not event time; test the largest gap, not only span and order.
 - Sources (web search for a delay method): https://developers.statsperform.com/low-latency-sports-data-for-in-play-markets ,

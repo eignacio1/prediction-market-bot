@@ -104,7 +104,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2161 — OPEN · MEDIUM _(auto)_: the NFL price archiver has no pre-slate pull: a game's newest ladder rung is up to ~25 h old when the board-dr
 - GG-2168 — OPEN · MEDIUM _(auto)_: the W169.1 combo sample drops combos that settled `scalar`, so it understates what a seller paid
 - GG-2170 — OPEN · MEDIUM _(auto)_: a flexed NFL game keeps its old date in the local schedule, so its player markets get no draws
-- GG-2171 — OPEN · LOW _(auto)_: the ESPN and API-Sports in-play paths can never price a Rams or Jaguars market
+- GG-2173 — OPEN · LOW _(auto)_: the ESPN and API-Sports in-play paths can never price a Rams or Jaguars market
 
 ## MLB (18)
 

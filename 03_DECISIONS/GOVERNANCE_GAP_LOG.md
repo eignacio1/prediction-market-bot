@@ -2004,7 +2004,7 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix:** not applied. Refresh the schedule before the producer step, or match a game by teams and week when the date misses.
 **Close when:** a box run shows both games of a flexed week drawn, or the loss is shown not to happen there.
 
-### GG-2171 — the ESPN and API-Sports in-play paths can never price a Rams or Jaguars market
+### GG-2173 — the ESPN and API-Sports in-play paths can never price a Rams or Jaguars market
 **Status:** OPEN · **Severity:** LOW
 **Opened:** 2026-12-23 · W176.1 · **Pillar:** BREADTH (B4)
 **What:** `scripts/run_nfl_inplay_shadow.py` maps game codes through `KALSHI_CODE` (LAR to LA, JAC to JAX) and compares them with the raw team code in the Kalshi ticker, which is LAR and JAC (`KXNFLGAME-26SEP27LARDEN`, `...26OCT04JACCIN`). `event_ticker()` would also build LA / JAX tickers Kalshi does not have. Read from code and real tickers; not seen in box rows. The new kalshi path maps both sides and is not affected.
