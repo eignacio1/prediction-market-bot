@@ -33,3 +33,5 @@ PM_NBA_SHOT_MATCHUP, default OFF, inside team_means; new model id when on; off r
 
 ## Amendments (before any 2025-26 score)
 - 2026-12-24: type was to be the PAM primary archetype; PAM point-in-time records start 2025-11-01, so they cannot type a player in the fit seasons. Replaced by the shot-diet rule. Situation scope written out as above.
+
+Added after the fit and before the 2025-26 score: the fitted weight on the points and threes moves is 0, so the primary equals today's mean by construction. Diagnostic only (never the primary): the same moves at weight 1.

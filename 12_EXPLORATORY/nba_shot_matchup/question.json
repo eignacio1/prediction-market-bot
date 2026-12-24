@@ -1,0 +1,1331 @@
+{
+ "command": "run.py question",
+ "seed": 0,
+ "commit": "813a590",
+ "data_sha256": "c13e7fbd16cc923c",
+ "question": "mid-range make rate: road, 2-4 minutes left, margin <=5, primary guard out, zone-like defence",
+ "players": 82,
+ "league_midrange": 0.43263251935676,
+ "league_effect_as_conditions_add": {
+  "on the road": -0.0035,
+  "2-4 minutes left, Q4 or OT": -0.0025,
+  "margin 5 or less": 0.0178,
+  "primary guard out": -0.0093,
+  "vs a zone-like defence (proxy)": 0.0437
+ },
+ "exact_league_attempts": 71,
+ "ranking": [
+  {
+   "player": "Kevin Durant",
+   "position": "F",
+   "value": 0.5677643964227763,
+   "lo": 0.5565553139001536,
+   "hi": 0.5789581193471107,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 2503,
+   "from": {
+    "this player, all mid-range": 0.651,
+    "same type and position": 0.05,
+    "league": 0.002,
+    "situation (this player)": 0.297
+   }
+  },
+  {
+   "player": "Shai Gilgeous-Alexander",
+   "position": "G",
+   "value": 0.5524992984104788,
+   "lo": 0.5412927056619455,
+   "hi": 0.5637466923116149,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 2684,
+   "from": {
+    "this player, all mid-range": 0.637,
+    "same type and position": 0.046,
+    "league": 0.001,
+    "situation (this player)": 0.316
+   }
+  },
+  {
+   "player": "Devin Booker",
+   "position": "G",
+   "value": 0.5520819901958438,
+   "lo": 0.5408718662567961,
+   "hi": 0.5633304251874228,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 2146,
+   "from": {
+    "this player, all mid-range": 0.663,
+    "same type and position": 0.06,
+    "league": 0.002,
+    "situation (this player)": 0.276
+   }
+  },
+  {
+   "player": "T.J. McConnell",
+   "position": "G",
+   "value": 0.5430059918628234,
+   "lo": 0.5318026081440037,
+   "hi": 0.5542691547758531,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1001,
+   "from": {
+    "this player, all mid-range": 0.716,
+    "same type and position": 0.139,
+    "league": 0.004,
+    "situation (this player)": 0.141
+   }
+  },
+  {
+   "player": "Luke Kennard",
+   "position": "G",
+   "value": 0.5421498557404845,
+   "lo": 0.5309499891595779,
+   "hi": 0.5534182715805123,
+   "exact_attempts": 1,
+   "exact_made": 0,
+   "all_midrange_attempts": 346,
+   "from": {
+    "this player, all mid-range": 0.598,
+    "same type and position": 0.336,
+    "league": 0.01,
+    "situation (this player)": 0.056
+   }
+  },
+  {
+   "player": "Khris Middleton",
+   "position": "F",
+   "value": 0.5364799188878926,
+   "lo": 0.5252700639486442,
+   "hi": 0.5477535163216762,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 851,
+   "from": {
+    "this player, all mid-range": 0.705,
+    "same type and position": 0.158,
+    "league": 0.008,
+    "situation (this player)": 0.129
+   }
+  },
+  {
+   "player": "Naji Marshall",
+   "position": "F",
+   "value": 0.5353460130523144,
+   "lo": 0.5241318935217013,
+   "hi": 0.546618770228332,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 454,
+   "from": {
+    "this player, all mid-range": 0.636,
+    "same type and position": 0.267,
+    "league": 0.013,
+    "situation (this player)": 0.083
+   }
+  },
+  {
+   "player": "Kawhi Leonard",
+   "position": "F",
+   "value": 0.532218614938963,
+   "lo": 0.5209965785317521,
+   "hi": 0.5434840734961701,
+   "exact_attempts": 3,
+   "exact_made": 0,
+   "all_midrange_attempts": 1625,
+   "from": {
+    "this player, all mid-range": 0.695,
+    "same type and position": 0.081,
+    "league": 0.004,
+    "situation (this player)": 0.22
+   }
+  },
+  {
+   "player": "Jalen Brunson",
+   "position": "G",
+   "value": 0.5247325396594852,
+   "lo": 0.513506704656027,
+   "hi": 0.5360257690435543,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 2366,
+   "from": {
+    "this player, all mid-range": 0.64,
+    "same type and position": 0.052,
+    "league": 0.002,
+    "situation (this player)": 0.306
+   }
+  },
+  {
+   "player": "Joel Embiid",
+   "position": "C",
+   "value": 0.5225796734283706,
+   "lo": 0.5113674564868184,
+   "hi": 0.5338781349598927,
+   "exact_attempts": 1,
+   "exact_made": 0,
+   "all_midrange_attempts": 1551,
+   "from": {
+    "this player, all mid-range": 0.71,
+    "same type and position": 0.079,
+    "league": 0.013,
+    "situation (this player)": 0.198
+   }
+  },
+  {
+   "player": "Kentavious Caldwell-Pope",
+   "position": "G",
+   "value": 0.5219218665443389,
+   "lo": 0.5107139710463295,
+   "hi": 0.533222541269478,
+   "exact_attempts": 2,
+   "exact_made": 1,
+   "all_midrange_attempts": 571,
+   "from": {
+    "this player, all mid-range": 0.671,
+    "same type and position": 0.228,
+    "league": 0.007,
+    "situation (this player)": 0.095
+   }
+  },
+  {
+   "player": "DeMar DeRozan",
+   "position": "F",
+   "value": 0.5211470072499236,
+   "lo": 0.5099493368970186,
+   "hi": 0.5324427690448237,
+   "exact_attempts": 6,
+   "exact_made": 1,
+   "all_midrange_attempts": 3012,
+   "from": {
+    "this player, all mid-range": 0.606,
+    "same type and position": 0.038,
+    "league": 0.002,
+    "situation (this player)": 0.354
+   }
+  },
+  {
+   "player": "De'Andre Hunter",
+   "position": "F",
+   "value": 0.5207019482912802,
+   "lo": 0.5094935302287976,
+   "hi": 0.5320116257015942,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 784,
+   "from": {
+    "this player, all mid-range": 0.706,
+    "same type and position": 0.172,
+    "league": 0.008,
+    "situation (this player)": 0.114
+   }
+  },
+  {
+   "player": "Rui Hachimura",
+   "position": "F",
+   "value": 0.5197908708422354,
+   "lo": 0.5085835272380944,
+   "hi": 0.5311020451940607,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 675,
+   "from": {
+    "this player, all mid-range": 0.698,
+    "same type and position": 0.197,
+    "league": 0.01,
+    "situation (this player)": 0.095
+   }
+  },
+  {
+   "player": "Darius Garland",
+   "position": "G",
+   "value": 0.5187016366472159,
+   "lo": 0.5074970268508486,
+   "hi": 0.5300083173079554,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1041,
+   "from": {
+    "this player, all mid-range": 0.718,
+    "same type and position": 0.134,
+    "league": 0.004,
+    "situation (this player)": 0.145
+   }
+  },
+  {
+   "player": "Tyler Herro",
+   "position": "G",
+   "value": 0.5183928544339823,
+   "lo": 0.5071872963546311,
+   "hi": 0.529700067862734,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1048,
+   "from": {
+    "this player, all mid-range": 0.7,
+    "same type and position": 0.13,
+    "league": 0.004,
+    "situation (this player)": 0.166
+   }
+  },
+  {
+   "player": "Cam Spencer",
+   "position": "G",
+   "value": 0.5181925461553869,
+   "lo": 0.5069868805732076,
+   "hi": 0.5295001023108574,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 165,
+   "from": {
+    "this player, all mid-range": 0.44,
+    "same type and position": 0.518,
+    "league": 0.016,
+    "situation (this player)": 0.026
+   }
+  },
+  {
+   "player": "Donovan Mitchell",
+   "position": "G",
+   "value": 0.5166602117617962,
+   "lo": 0.5054597579561712,
+   "hi": 0.5279715881176815,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1331,
+   "from": {
+    "this player, all mid-range": 0.709,
+    "same type and position": 0.103,
+    "league": 0.003,
+    "situation (this player)": 0.184
+   }
+  },
+  {
+   "player": "Jalen Williams",
+   "position": "F",
+   "value": 0.5136342147584276,
+   "lo": 0.5024316343036502,
+   "hi": 0.524953188397037,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1070,
+   "from": {
+    "this player, all mid-range": 0.715,
+    "same type and position": 0.127,
+    "league": 0.006,
+    "situation (this player)": 0.151
+   }
+  },
+  {
+   "player": "De'Aaron Fox",
+   "position": "G",
+   "value": 0.5130706767103026,
+   "lo": 0.5018746030325058,
+   "hi": 0.5243895197854166,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1731,
+   "from": {
+    "this player, all mid-range": 0.687,
+    "same type and position": 0.077,
+    "league": 0.002,
+    "situation (this player)": 0.234
+   }
+  },
+  {
+   "player": "Deandre Ayton",
+   "position": "C",
+   "value": 0.5127893779449788,
+   "lo": 0.501600717443639,
+   "hi": 0.5241041204542569,
+   "exact_attempts": 2,
+   "exact_made": 1,
+   "all_midrange_attempts": 1045,
+   "from": {
+    "this player, all mid-range": 0.72,
+    "same type and position": 0.119,
+    "league": 0.019,
+    "situation (this player)": 0.142
+   }
+  },
+  {
+   "player": "Luka Don\u010di\u0107",
+   "position": "G",
+   "value": 0.5125866792334473,
+   "lo": 0.5013974056493576,
+   "hi": 0.5239049290803597,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1702,
+   "from": {
+    "this player, all mid-range": 0.697,
+    "same type and position": 0.079,
+    "league": 0.002,
+    "situation (this player)": 0.221
+   }
+  },
+  {
+   "player": "Brandon Ingram",
+   "position": "F",
+   "value": 0.5112091031107837,
+   "lo": 0.5000149505729717,
+   "hi": 0.522527605413034,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1796,
+   "from": {
+    "this player, all mid-range": 0.692,
+    "same type and position": 0.073,
+    "league": 0.004,
+    "situation (this player)": 0.231
+   }
+  },
+  {
+   "player": "Bub Carrington",
+   "position": "G",
+   "value": 0.5103919767627005,
+   "lo": 0.4992002759354593,
+   "hi": 0.5217109065099599,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 425,
+   "from": {
+    "this player, all mid-range": 0.638,
+    "same type and position": 0.291,
+    "league": 0.009,
+    "situation (this player)": 0.062
+   }
+  },
+  {
+   "player": "Cade Cunningham",
+   "position": "G",
+   "value": 0.5072919211012719,
+   "lo": 0.4961066654550615,
+   "hi": 0.5186174313430926,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1173,
+   "from": {
+    "this player, all mid-range": 0.708,
+    "same type and position": 0.117,
+    "league": 0.004,
+    "situation (this player)": 0.172
+   }
+  },
+  {
+   "player": "Andrew Nembhard",
+   "position": "G",
+   "value": 0.5057556369163846,
+   "lo": 0.49457391854056115,
+   "hi": 0.5170855683003173,
+   "exact_attempts": 1,
+   "exact_made": 1,
+   "all_midrange_attempts": 934,
+   "from": {
+    "this player, all mid-range": 0.71,
+    "same type and position": 0.148,
+    "league": 0.005,
+    "situation (this player)": 0.138
+   }
+  },
+  {
+   "player": "Devin Vassell",
+   "position": "G",
+   "value": 0.5051149380181957,
+   "lo": 0.49393116231399314,
+   "hi": 0.5164478247562596,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1096,
+   "from": {
+    "this player, all mid-range": 0.719,
+    "same type and position": 0.127,
+    "league": 0.004,
+    "situation (this player)": 0.149
+   }
+  },
+  {
+   "player": "Mikal Bridges",
+   "position": "G",
+   "value": 0.504798009632472,
+   "lo": 0.4936099400673699,
+   "hi": 0.5161285044021138,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1556,
+   "from": {
+    "this player, all mid-range": 0.709,
+    "same type and position": 0.088,
+    "league": 0.003,
+    "situation (this player)": 0.2
+   }
+  },
+  {
+   "player": "Tobias Harris",
+   "position": "F",
+   "value": 0.5032446662436659,
+   "lo": 0.4920581886330396,
+   "hi": 0.5145708418911391,
+   "exact_attempts": 2,
+   "exact_made": 2,
+   "all_midrange_attempts": 923,
+   "from": {
+    "this player, all mid-range": 0.699,
+    "same type and position": 0.144,
+    "league": 0.007,
+    "situation (this player)": 0.15
+   }
+  },
+  {
+   "player": "CJ McCollum",
+   "position": "G",
+   "value": 0.5029440343016723,
+   "lo": 0.4917549269258371,
+   "hi": 0.5142743645344209,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1249,
+   "from": {
+    "this player, all mid-range": 0.707,
+    "same type and position": 0.11,
+    "league": 0.003,
+    "situation (this player)": 0.179
+   }
+  },
+  {
+   "player": "Kevin Porter Jr.",
+   "position": "G",
+   "value": 0.5017325361101488,
+   "lo": 0.4905356586499673,
+   "hi": 0.5130612906890425,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 606,
+   "from": {
+    "this player, all mid-range": 0.684,
+    "same type and position": 0.219,
+    "league": 0.007,
+    "situation (this player)": 0.09
+   }
+  },
+  {
+   "player": "Pat Spencer",
+   "position": "G",
+   "value": 0.5004160262389707,
+   "lo": 0.4892167603557052,
+   "hi": 0.5117456665925885,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 140,
+   "from": {
+    "this player, all mid-range": 0.401,
+    "same type and position": 0.556,
+    "league": 0.017,
+    "situation (this player)": 0.027
+   }
+  },
+  {
+   "player": "Jaden McDaniels",
+   "position": "F",
+   "value": 0.5004103330213445,
+   "lo": 0.4892110490219748,
+   "hi": 0.5117400268352419,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 686,
+   "from": {
+    "this player, all mid-range": 0.692,
+    "same type and position": 0.192,
+    "league": 0.009,
+    "situation (this player)": 0.106
+   }
+  },
+  {
+   "player": "Kristaps Porzi\u0146\u0123is",
+   "position": "C",
+   "value": 0.4998873433386528,
+   "lo": 0.4886879979581682,
+   "hi": 0.5112164540351598,
+   "exact_attempts": 1,
+   "exact_made": 0,
+   "all_midrange_attempts": 726,
+   "from": {
+    "this player, all mid-range": 0.695,
+    "same type and position": 0.165,
+    "league": 0.026,
+    "situation (this player)": 0.113
+   }
+  },
+  {
+   "player": "Tre Johnson",
+   "position": "G",
+   "value": 0.4986281974676661,
+   "lo": 0.4874334555425746,
+   "hi": 0.5099584157453959,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 195,
+   "from": {
+    "this player, all mid-range": 0.479,
+    "same type and position": 0.477,
+    "league": 0.015,
+    "situation (this player)": 0.029
+   }
+  },
+  {
+   "player": "Jaylen Brown",
+   "position": "F",
+   "value": 0.49810756894096275,
+   "lo": 0.4869160309413987,
+   "hi": 0.5094357037208705,
+   "exact_attempts": 1,
+   "exact_made": 0,
+   "all_midrange_attempts": 1634,
+   "from": {
+    "this player, all mid-range": 0.706,
+    "same type and position": 0.082,
+    "league": 0.004,
+    "situation (this player)": 0.208
+   }
+  },
+  {
+   "player": "Jamal Murray",
+   "position": "G",
+   "value": 0.49730016118955117,
+   "lo": 0.4861082228883736,
+   "hi": 0.5086285095604175,
+   "exact_attempts": 1,
+   "exact_made": 1,
+   "all_midrange_attempts": 1759,
+   "from": {
+    "this player, all mid-range": 0.683,
+    "same type and position": 0.075,
+    "league": 0.002,
+    "situation (this player)": 0.239
+   }
+  },
+  {
+   "player": "Jaren Jackson Jr.",
+   "position": "F",
+   "value": 0.4969060735928675,
+   "lo": 0.4857154151513418,
+   "hi": 0.5082355663319019,
+   "exact_attempts": 1,
+   "exact_made": 0,
+   "all_midrange_attempts": 697,
+   "from": {
+    "this player, all mid-range": 0.692,
+    "same type and position": 0.189,
+    "league": 0.009,
+    "situation (this player)": 0.109
+   }
+  },
+  {
+   "player": "Maxime Raynaud",
+   "position": "C",
+   "value": 0.496880955188897,
+   "lo": 0.48568863403036544,
+   "hi": 0.5082122691711519,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 162,
+   "from": {
+    "this player, all mid-range": 0.438,
+    "same type and position": 0.466,
+    "league": 0.075,
+    "situation (this player)": 0.021
+   }
+  },
+  {
+   "player": "Bobby Portis",
+   "position": "F",
+   "value": 0.496390844341046,
+   "lo": 0.4852006660549322,
+   "hi": 0.5077231070678148,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1098,
+   "from": {
+    "this player, all mid-range": 0.726,
+    "same type and position": 0.126,
+    "league": 0.006,
+    "situation (this player)": 0.142
+   }
+  },
+  {
+   "player": "Ryan Rollins",
+   "position": "G",
+   "value": 0.49630966095885154,
+   "lo": 0.4851199263400372,
+   "hi": 0.5076419821881878,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 289,
+   "from": {
+    "this player, all mid-range": 0.568,
+    "same type and position": 0.381,
+    "league": 0.012,
+    "situation (this player)": 0.04
+   }
+  },
+  {
+   "player": "Ousmane Dieng",
+   "position": "F",
+   "value": 0.4930755947219269,
+   "lo": 0.4818933410937029,
+   "hi": 0.5044086322236223,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 147,
+   "from": {
+    "this player, all mid-range": 0.414,
+    "same type and position": 0.537,
+    "league": 0.026,
+    "situation (this player)": 0.022
+   }
+  },
+  {
+   "player": "Jonas Valan\u010di\u016bnas",
+   "position": "C",
+   "value": 0.492918463024507,
+   "lo": 0.48173587793569306,
+   "hi": 0.504252294502969,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 595,
+   "from": {
+    "this player, all mid-range": 0.683,
+    "same type and position": 0.198,
+    "league": 0.032,
+    "situation (this player)": 0.087
+   }
+  },
+  {
+   "player": "Cam Thomas",
+   "position": "G",
+   "value": 0.49246666793890415,
+   "lo": 0.481283000707383,
+   "hi": 0.5038028520368254,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 899,
+   "from": {
+    "this player, all mid-range": 0.709,
+    "same type and position": 0.153,
+    "league": 0.005,
+    "situation (this player)": 0.133
+   }
+  },
+  {
+   "player": "Anfernee Simons",
+   "position": "G",
+   "value": 0.491455761349074,
+   "lo": 0.4802706563400494,
+   "hi": 0.5027872626481888,
+   "exact_attempts": 1,
+   "exact_made": 1,
+   "all_midrange_attempts": 757,
+   "from": {
+    "this player, all mid-range": 0.696,
+    "same type and position": 0.179,
+    "league": 0.005,
+    "situation (this player)": 0.12
+   }
+  },
+  {
+   "player": "Julius Randle",
+   "position": "F",
+   "value": 0.48810491214535384,
+   "lo": 0.4769056945968493,
+   "hi": 0.4994388049642889,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1084,
+   "from": {
+    "this player, all mid-range": 0.705,
+    "same type and position": 0.124,
+    "league": 0.006,
+    "situation (this player)": 0.165
+   }
+  },
+  {
+   "player": "Ja Morant",
+   "position": "G",
+   "value": 0.4879508622061609,
+   "lo": 0.47675434619442536,
+   "hi": 0.49928112554910836,
+   "exact_attempts": 2,
+   "exact_made": 2,
+   "all_midrange_attempts": 633,
+   "from": {
+    "this player, all mid-range": 0.684,
+    "same type and position": 0.21,
+    "league": 0.006,
+    "situation (this player)": 0.1
+   }
+  },
+  {
+   "player": "Immanuel Quickley",
+   "position": "G",
+   "value": 0.48733039256582394,
+   "lo": 0.4761298662277586,
+   "hi": 0.4986563901878294,
+   "exact_attempts": 2,
+   "exact_made": 1,
+   "all_midrange_attempts": 737,
+   "from": {
+    "this player, all mid-range": 0.693,
+    "same type and position": 0.182,
+    "league": 0.006,
+    "situation (this player)": 0.119
+   }
+  },
+  {
+   "player": "Jordan Clarkson",
+   "position": "G",
+   "value": 0.48611711020772413,
+   "lo": 0.4749101652486789,
+   "hi": 0.4974438865107443,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 607,
+   "from": {
+    "this player, all mid-range": 0.688,
+    "same type and position": 0.22,
+    "league": 0.007,
+    "situation (this player)": 0.085
+   }
+  },
+  {
+   "player": "Malik Monk",
+   "position": "G",
+   "value": 0.4838239998405103,
+   "lo": 0.4726142586676927,
+   "hi": 0.4951451894758058,
+   "exact_attempts": 2,
+   "exact_made": 0,
+   "all_midrange_attempts": 596,
+   "from": {
+    "this player, all mid-range": 0.676,
+    "same type and position": 0.22,
+    "league": 0.007,
+    "situation (this player)": 0.097
+   }
+  },
+  {
+   "player": "Paul George",
+   "position": "F",
+   "value": 0.4836279127389703,
+   "lo": 0.47241388050581223,
+   "hi": 0.49495262633846326,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1079,
+   "from": {
+    "this player, all mid-range": 0.714,
+    "same type and position": 0.126,
+    "league": 0.006,
+    "situation (this player)": 0.154
+   }
+  },
+  {
+   "player": "VJ Edgecombe",
+   "position": "G",
+   "value": 0.4831598197116854,
+   "lo": 0.47194946688754424,
+   "hi": 0.4944840864847368,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 267,
+   "from": {
+    "this player, all mid-range": 0.547,
+    "same type and position": 0.397,
+    "league": 0.012,
+    "situation (this player)": 0.044
+   }
+  },
+  {
+   "player": "Collin Sexton",
+   "position": "G",
+   "value": 0.4822101589130128,
+   "lo": 0.47100176348536277,
+   "hi": 0.4935341501402457,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 603,
+   "from": {
+    "this player, all mid-range": 0.684,
+    "same type and position": 0.22,
+    "league": 0.007,
+    "situation (this player)": 0.09
+   }
+  },
+  {
+   "player": "Dillon Brooks",
+   "position": "F",
+   "value": 0.47815703977496166,
+   "lo": 0.46696404167016986,
+   "hi": 0.4894762156738346,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1004,
+   "from": {
+    "this player, all mid-range": 0.721,
+    "same type and position": 0.137,
+    "league": 0.007,
+    "situation (this player)": 0.135
+   }
+  },
+  {
+   "player": "Dennis Schr\u00f6der",
+   "position": "G",
+   "value": 0.47758506966684844,
+   "lo": 0.4663905651830764,
+   "hi": 0.4889043261812831,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 881,
+   "from": {
+    "this player, all mid-range": 0.704,
+    "same type and position": 0.155,
+    "league": 0.005,
+    "situation (this player)": 0.136
+   }
+  },
+  {
+   "player": "Bam Adebayo",
+   "position": "C",
+   "value": 0.47725453001155754,
+   "lo": 0.46606127644462436,
+   "hi": 0.48857115209924834,
+   "exact_attempts": 1,
+   "exact_made": 0,
+   "all_midrange_attempts": 1791,
+   "from": {
+    "this player, all mid-range": 0.672,
+    "same type and position": 0.065,
+    "league": 0.01,
+    "situation (this player)": 0.253
+   }
+  },
+  {
+   "player": "Daniss Jenkins",
+   "position": "G",
+   "value": 0.4742327789429838,
+   "lo": 0.46304669865747,
+   "hi": 0.4855528390149994,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 160,
+   "from": {
+    "this player, all mid-range": 0.435,
+    "same type and position": 0.528,
+    "league": 0.016,
+    "situation (this player)": 0.021
+   }
+  },
+  {
+   "player": "Keyonte George",
+   "position": "G",
+   "value": 0.47239143108848153,
+   "lo": 0.4612119933176619,
+   "hi": 0.4837095612901167,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 548,
+   "from": {
+    "this player, all mid-range": 0.678,
+    "same type and position": 0.24,
+    "league": 0.007,
+    "situation (this player)": 0.075
+   }
+  },
+  {
+   "player": "Pascal Siakam",
+   "position": "F",
+   "value": 0.4715009091053534,
+   "lo": 0.46032494091184634,
+   "hi": 0.48282290784072573,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1675,
+   "from": {
+    "this player, all mid-range": 0.691,
+    "same type and position": 0.079,
+    "league": 0.004,
+    "situation (this player)": 0.227
+   }
+  },
+  {
+   "player": "Scottie Barnes",
+   "position": "F",
+   "value": 0.47050320994575556,
+   "lo": 0.4593274856348431,
+   "hi": 0.4818215180046791,
+   "exact_attempts": 1,
+   "exact_made": 1,
+   "all_midrange_attempts": 1097,
+   "from": {
+    "this player, all mid-range": 0.716,
+    "same type and position": 0.124,
+    "league": 0.006,
+    "situation (this player)": 0.154
+   }
+  },
+  {
+   "player": "Jabari Smith Jr.",
+   "position": "F",
+   "value": 0.4697329981965065,
+   "lo": 0.45855616055309284,
+   "hi": 0.48104709647212696,
+   "exact_attempts": 1,
+   "exact_made": 0,
+   "all_midrange_attempts": 824,
+   "from": {
+    "this player, all mid-range": 0.705,
+    "same type and position": 0.163,
+    "league": 0.008,
+    "situation (this player)": 0.124
+   }
+  },
+  {
+   "player": "Ryan Nembhard",
+   "position": "G",
+   "value": 0.4697181929184993,
+   "lo": 0.4585396299644465,
+   "hi": 0.4810339831788215,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 168,
+   "from": {
+    "this player, all mid-range": 0.443,
+    "same type and position": 0.512,
+    "league": 0.016,
+    "situation (this player)": 0.029
+   }
+  },
+  {
+   "player": "Keegan Murray",
+   "position": "F",
+   "value": 0.4690996238535382,
+   "lo": 0.4579222643965667,
+   "hi": 0.48041379000091694,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 521,
+   "from": {
+    "this player, all mid-range": 0.667,
+    "same type and position": 0.244,
+    "league": 0.012,
+    "situation (this player)": 0.077
+   }
+  },
+  {
+   "player": "Ace Bailey",
+   "position": "G",
+   "value": 0.4663082360031329,
+   "lo": 0.45515043743576555,
+   "hi": 0.4776180499222173,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 247,
+   "from": {
+    "this player, all mid-range": 0.53,
+    "same type and position": 0.417,
+    "league": 0.013,
+    "situation (this player)": 0.04
+   }
+  },
+  {
+   "player": "Jalen Johnson",
+   "position": "F",
+   "value": 0.46608367541319123,
+   "lo": 0.45492856724291747,
+   "hi": 0.4773914505211223,
+   "exact_attempts": 1,
+   "exact_made": 1,
+   "all_midrange_attempts": 543,
+   "from": {
+    "this player, all mid-range": 0.67,
+    "same type and position": 0.235,
+    "league": 0.012,
+    "situation (this player)": 0.084
+   }
+  },
+  {
+   "player": "Alperen Sengun",
+   "position": "C",
+   "value": 0.4659140310236889,
+   "lo": 0.4547575380910915,
+   "hi": 0.4772233423960925,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 900,
+   "from": {
+    "this player, all mid-range": 0.712,
+    "same type and position": 0.136,
+    "league": 0.022,
+    "situation (this player)": 0.129
+   }
+  },
+  {
+   "player": "Anthony Davis",
+   "position": "C",
+   "value": 0.4658655298537221,
+   "lo": 0.45471214726910714,
+   "hi": 0.47717194006767694,
+   "exact_attempts": 2,
+   "exact_made": 0,
+   "all_midrange_attempts": 1162,
+   "from": {
+    "this player, all mid-range": 0.708,
+    "same type and position": 0.105,
+    "league": 0.017,
+    "situation (this player)": 0.17
+   }
+  },
+  {
+   "player": "Reed Sheppard",
+   "position": "G",
+   "value": 0.4646711978133415,
+   "lo": 0.4535184563946387,
+   "hi": 0.4759832362921906,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 271,
+   "from": {
+    "this player, all mid-range": 0.55,
+    "same type and position": 0.394,
+    "league": 0.012,
+    "situation (this player)": 0.044
+   }
+  },
+  {
+   "player": "Klay Thompson",
+   "position": "G",
+   "value": 0.4639867289269876,
+   "lo": 0.4528321360089132,
+   "hi": 0.4752983767773717,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 997,
+   "from": {
+    "this player, all mid-range": 0.717,
+    "same type and position": 0.139,
+    "league": 0.004,
+    "situation (this player)": 0.14
+   }
+  },
+  {
+   "player": "Nique Clifford",
+   "position": "G",
+   "value": 0.4600071601927386,
+   "lo": 0.4488592846827525,
+   "hi": 0.47131510856492326,
+   "exact_attempts": 1,
+   "exact_made": 0,
+   "all_midrange_attempts": 144,
+   "from": {
+    "this player, all mid-range": 0.407,
+    "same type and position": 0.548,
+    "league": 0.017,
+    "situation (this player)": 0.028
+   }
+  },
+  {
+   "player": "Shaedon Sharpe",
+   "position": "G",
+   "value": 0.4571093055460754,
+   "lo": 0.4459583482341425,
+   "hi": 0.4684149478797863,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 665,
+   "from": {
+    "this player, all mid-range": 0.693,
+    "same type and position": 0.202,
+    "league": 0.006,
+    "situation (this player)": 0.099
+   }
+  },
+  {
+   "player": "Cooper Flagg",
+   "position": "F",
+   "value": 0.45262864319153684,
+   "lo": 0.4414834117688904,
+   "hi": 0.46393637453453945,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 372,
+   "from": {
+    "this player, all mid-range": 0.608,
+    "same type and position": 0.312,
+    "league": 0.015,
+    "situation (this player)": 0.065
+   }
+  },
+  {
+   "player": "Bennedict Mathurin",
+   "position": "F",
+   "value": 0.45213127631700895,
+   "lo": 0.4409904481811805,
+   "hi": 0.46343872983568174,
+   "exact_attempts": 1,
+   "exact_made": 0,
+   "all_midrange_attempts": 600,
+   "from": {
+    "this player, all mid-range": 0.69,
+    "same type and position": 0.219,
+    "league": 0.011,
+    "situation (this player)": 0.08
+   }
+  },
+  {
+   "player": "Paolo Banchero",
+   "position": "F",
+   "value": 0.45073171648948657,
+   "lo": 0.4395898190352334,
+   "hi": 0.46203486019330264,
+   "exact_attempts": 1,
+   "exact_made": 0,
+   "all_midrange_attempts": 1496,
+   "from": {
+    "this player, all mid-range": 0.689,
+    "same type and position": 0.088,
+    "league": 0.004,
+    "situation (this player)": 0.219
+   }
+  },
+  {
+   "player": "LeBron James",
+   "position": "F",
+   "value": 0.4503199651273939,
+   "lo": 0.439179243977472,
+   "hi": 0.46162262016437317,
+   "exact_attempts": 1,
+   "exact_made": 0,
+   "all_midrange_attempts": 1134,
+   "from": {
+    "this player, all mid-range": 0.707,
+    "same type and position": 0.119,
+    "league": 0.006,
+    "situation (this player)": 0.168
+   }
+  },
+  {
+   "player": "Derik Queen",
+   "position": "C",
+   "value": 0.45006513251325,
+   "lo": 0.43892635227662313,
+   "hi": 0.46137238692795485,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 152,
+   "from": {
+    "this player, all mid-range": 0.422,
+    "same type and position": 0.479,
+    "league": 0.077,
+    "situation (this player)": 0.023
+   }
+  },
+  {
+   "player": "Brandin Podziemski",
+   "position": "G",
+   "value": 0.44947001797714636,
+   "lo": 0.4383341593761704,
+   "hi": 0.46077567056956087,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 454,
+   "from": {
+    "this player, all mid-range": 0.644,
+    "same type and position": 0.275,
+    "league": 0.008,
+    "situation (this player)": 0.073
+   }
+  },
+  {
+   "player": "Anthony Edwards",
+   "position": "G",
+   "value": 0.44772149647211795,
+   "lo": 0.436595257635414,
+   "hi": 0.4590193177407545,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 1555,
+   "from": {
+    "this player, all mid-range": 0.682,
+    "same type and position": 0.085,
+    "league": 0.003,
+    "situation (this player)": 0.23
+   }
+  },
+  {
+   "player": "Jalen Green",
+   "position": "G",
+   "value": 0.4474253085568357,
+   "lo": 0.43630338154684367,
+   "hi": 0.45871920244105935,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 934,
+   "from": {
+    "this player, all mid-range": 0.718,
+    "same type and position": 0.149,
+    "league": 0.005,
+    "situation (this player)": 0.128
+   }
+  },
+  {
+   "player": "Amen Thompson",
+   "position": "G",
+   "value": 0.4456034859893162,
+   "lo": 0.43448819103699615,
+   "hi": 0.456891958971215,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 454,
+   "from": {
+    "this player, all mid-range": 0.645,
+    "same type and position": 0.276,
+    "league": 0.008,
+    "situation (this player)": 0.071
+   }
+  },
+  {
+   "player": "Victor Wembanyama",
+   "position": "C",
+   "value": 0.4366621037961351,
+   "lo": 0.4255628172404981,
+   "hi": 0.44789257009786737,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 735,
+   "from": {
+    "this player, all mid-range": 0.699,
+    "same type and position": 0.164,
+    "league": 0.026,
+    "situation (this player)": 0.11
+   }
+  },
+  {
+   "player": "Giannis Antetokounmpo",
+   "position": "F",
+   "value": 0.4286876680497066,
+   "lo": 0.41760995048710575,
+   "hi": 0.43988620061488565,
+   "exact_attempts": 0,
+   "exact_made": 0,
+   "all_midrange_attempts": 963,
+   "from": {
+    "this player, all mid-range": 0.717,
+    "same type and position": 0.142,
+    "league": 0.007,
+    "situation (this player)": 0.134
+   }
+  }
+ ]
+}
