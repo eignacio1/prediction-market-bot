@@ -35,3 +35,5 @@ PM_NBA_SHOT_MATCHUP, default OFF, inside team_means; new model id when on; off r
 - 2026-12-24: type was to be the PAM primary archetype; PAM point-in-time records start 2025-11-01, so they cannot type a player in the fit seasons. Replaced by the shot-diet rule. Situation scope written out as above.
 
 Added after the fit and before the 2025-26 score: the fitted weight on the points and threes moves is 0, so the primary equals today's mean by construction. Diagnostic only (never the primary): the same moves at weight 1.
+
+Amendment 2 (after a void 2025-26 score): the first judge counted every rotation player who did not play, traded players included, as Out. Today's mean averaged 18.5 points against 14.1 actual, so that score and the weights fitted on the same baseline are void. Fixed to the box rule: Out only when the last injury report 4 hours or more before tip says Out (a cut-off surname matches when unique in the rotation). Weights and error spreads refitted on the fit seasons; the borrowing strengths do not use the baseline and are unchanged.

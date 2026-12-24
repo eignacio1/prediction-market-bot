@@ -20,7 +20,11 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(HERE.parent))
 
+sys.path.insert(0, str(HERE.parent / "nba_availability"))
+import run_w93_1 as W  # noqa: E402
 from _fence import safe_out  # noqa: E402
+from prediction_market_bot.c1_signal_ingestion import nba_availability as A  # noqa: E402
+from prediction_market_bot.c1_signal_ingestion.nba_point_in_time import tip_table  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name  # noqa: E402
 from prediction_market_bot.nba_engine import shot_matchup as SM  # noqa: E402
 from prediction_market_bot.nba_engine.player_means import c2_means  # noqa: E402
@@ -28,6 +32,7 @@ from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster 
 from prediction_market_bot.quant.variance import clustered_mean  # noqa: E402
 
 FIT_SEASONS, JUDGE = (2023, 2024, 2025), 2026
+LEAD_MIN = 240.0
 TYPES = {"regular-season", "playoffs", "play-in", "nba-cup"}
 KS = (25, 50, 100, 200, 400, 800, 1600, 3200, 6400)
 Z = list(SM.ZONES)
@@ -371,7 +376,39 @@ def question(shots, box, k, k_sit, names) -> dict:
 
 # ------------------------------------------------------------------ player-games, today's means and the adjustment
 
-def player_games(box, shots, sch, codes, k, season: int) -> list:
+def pretip_outs(store: Path) -> dict:
+    """{game_id: names listed Out on the last injury report at least ``R.LEAD_MIN`` before tip} (EXP-047-C2's rule).
+    A game with no usable report is absent, which means nobody Out, as on the box."""
+    rd = lambda k_: pd.concat([pd.read_parquet(f) for f in sorted((store / k_).glob("*.parquet"))], ignore_index=True)
+    sched = rd("schedule")
+    sched["game_id"] = sched.game_id.astype(str)
+    tips = tip_table(sched, rd("espn_schedule"))
+    if "game_id" in tips.columns:
+        tips = tips.drop_duplicates("game_id").set_index("game_id")
+    inj, out = W.load_inj(), {}
+    for gid, tip in tips.tip_earliest.items():
+        day = tip.tz_convert(A.ET).date()
+        ts, rep = A.last_report_before_tip(inj.get(day, {}), day, tip.to_pydatetime(), LEAD_MIN)
+        if ts is not None:
+            out[str(gid)] = frozenset(n for n, st in rep.items() if st == "Out")
+    return out
+
+
+def listed_out(name: str, outs, rotation_names) -> bool:
+    """Exact normalised name, or the start of it when only one rotation name starts that way: the study's report
+    parser drops some surnames."""
+    n = norm_name(name)
+    if n in outs:
+        return True
+    toks = n.split()
+    for size in range(1, len(toks)):
+        head = toks[:size]
+        if " ".join(head) in outs and sum(norm_name(x).split()[:size] == head for x in rotation_names) == 1:
+            return True
+    return False
+
+
+def player_games(box, shots, sch, codes, k, season: int, outs: dict) -> list:
     """One record per team-game: today's means (C2 rule over prior games this season), attempts, both deltas."""
     ro_prev = roles(box, f"{season - 1}-09-01")
     prev = shots[shots.season == season - 1]
@@ -384,6 +421,7 @@ def player_games(box, shots, sch, codes, k, season: int) -> list:
     home = dict(zip(sch.game_id, sch.home_team_id))
     away = dict(zip(sch.game_id, sch.away_team_id))
     recs = []
+    last_name = box.drop_duplicates("person_id", keep="last").set_index("person_id").name.to_dict()
     print("player games", season, flush=True)
     for date, day in cur.groupby("date", sort=True):
         past = shots[(shots.season.isin((season - 1, season))) & (shots.date < date)]
@@ -401,7 +439,9 @@ def player_games(box, shots, sch, codes, k, season: int) -> list:
                 opp = away[gid] if home[gid] == team else home[gid]
                 mean = lambda p, c: float(np.mean([r[c] for r in h[p]]))
                 base = {s: [mean(p, s) for p in ros] for s in ("points", "rebounds", "assists", "threes")}
-                pp = [1.0 if p in actual else 0.0 for p in ros]
+                ros_names = [last_name[p] for p in ros]
+                game_outs = outs.get(str(gid), frozenset())
+                pp = [0.0 if listed_out(n, game_outs, ros_names) else 1.0 for n in ros_names]
                 mu = base if all(pp) else c2_means(base, pp, [mean(p, "tpa") for p in ros], C2.LAMBDA)
                 att = [(mean(p, "tpa2"), mean(p, "tpa")) for p in ros]
                 if opp not in ent_full:
@@ -485,8 +525,8 @@ def arrays(recs, ver, w=None):
     return pd.DataFrame(rows)
 
 
-def fit_w(shots, box, sch, codes, k) -> dict:
-    frames = [arrays(player_games(box, shots, sch, codes, k, s), "box") for s in (2024, 2025)]
+def fit_w(shots, box, sch, codes, k, outs) -> dict:
+    frames = [arrays(player_games(box, shots, sch, codes, k, s, outs), "box") for s in (2024, 2025)]
     d = pd.concat(frames, ignore_index=True)
     w = {}
     for s in ("points", "threes", "rebounds"):
@@ -534,8 +574,8 @@ def score(d: pd.DataFrame, stat: str, new: np.ndarray, r: float) -> dict:
     return out
 
 
-def judge(shots, box, sch, codes, fit) -> dict:
-    recs = player_games(box, shots, sch, codes, fit["k"], JUDGE)
+def judge(shots, box, sch, codes, fit, outs) -> dict:
+    recs = player_games(box, shots, sch, codes, fit["k"], JUDGE, outs)
     out = {"season": "2025-26", "versions": {}}
     for ver in ("box", "full"):
         d = arrays(recs, ver, fit["w"])
@@ -587,7 +627,7 @@ def build_table(shots, box, sch, codes, fit, season: int) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["fit", "question", "judge", "table"])
+    ap.add_argument("step", choices=["fit", "weights", "question", "judge", "table"])
     ap.add_argument("--store", required=True)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args(argv)
@@ -606,12 +646,18 @@ def main(argv=None) -> int:
         print("situation", flush=True)
         k_sit = fit_k_situation(shots, fk["k"])
         print("weights", flush=True)
-        fw = fit_w(shots, box, sch, codes, fk["k"])
+        fw = fit_w(shots, box, sch, codes, fk["k"], pretip_outs(Path(a.store)))
         write("FIT.json", {**stamp, "k": fk["k"], "k_situation": k_sit["k"], "w": fw["w"], "nb_r": fw["nb_r"],
                            "w_fit_rows": fw["rows"], "k_detail": fk["detail"], "k_situation_detail": k_sit})
         print(fw["w"], k_sit["k"])
         return 0
     fit = json.loads(fit_path.read_text())
+    if a.step == "weights":                      # weights and error spreads only, at the frozen borrowing strengths
+        fw = fit_w(shots, box, sch, codes, fit["k"], pretip_outs(Path(a.store)))
+        write("FIT.json", {**fit, "w": fw["w"], "nb_r": fw["nb_r"], "w_fit_rows": fw["rows"],
+                           "weights_commit": stamp["commit"]})
+        print(fw)
+        return 0
     names = box.drop_duplicates("person_id", keep="last").set_index("person_id").name.to_dict()
     if a.step == "question":
         out = question(shots, box, fit["k"], fit["k_situation"], names)
@@ -620,7 +666,7 @@ def main(argv=None) -> int:
             print(f"{r['player']:28s} {r['value']:.3f} [{r['lo']:.3f},{r['hi']:.3f}] exact {r['exact_made']}/{r['exact_attempts']} all {r['all_midrange_attempts']} {r['from']}")
         print(out["exact_league_attempts"], out["league_midrange"], out["league_effect_as_conditions_add"])
     elif a.step == "judge":
-        out = judge(shots, box, sch, codes, fit)
+        out = judge(shots, box, sch, codes, fit, pretip_outs(Path(a.store)))
         write("judge.json", {**stamp, **out})
         for ver, res in out["versions"].items():
             for k_, v in res.items():
