@@ -29,6 +29,7 @@ from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_na
 from prediction_market_bot.nba_engine import shot_matchup as SM  # noqa: E402
 from prediction_market_bot.nba_engine.player_means import c2_means  # noqa: E402
 from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2  # noqa: E402
+from prediction_market_bot.pregame_shadow import nba_engine_props_forecaster as F  # noqa: E402
 from prediction_market_bot.quant.variance import clustered_mean  # noqa: E402
 
 FIT_SEASONS, JUDGE = (2023, 2024, 2025), 2026
@@ -423,6 +424,7 @@ def player_games(box, shots, sch, codes, k, season: int, outs: dict) -> list:
     recs = []
     last_name = box.drop_duplicates("person_id", keep="last").set_index("person_id").name.to_dict()
     print("player games", season, flush=True)
+    scored, allowed = collections.defaultdict(list), collections.defaultdict(list)
     for date, day in cur.groupby("date", sort=True):
         past = shots[(shots.season.isin((season - 1, season))) & (shots.date < date)]
         ro = roles(box, date)
@@ -444,6 +446,7 @@ def player_games(box, shots, sch, codes, k, season: int, outs: dict) -> list:
                 pp = [0.0 if listed_out(n, game_outs, ros_names) else 1.0 for n in ros_names]
                 mu = base if all(pp) else c2_means(base, pp, [mean(p, "tpa") for p in ros], C2.LAMBDA)
                 att = [(mean(p, "tpa2"), mean(p, "tpa")) for p in ros]
+                mu = {**mu, "points": priced_points(mu["points"], scored[team], allowed[opp], home[gid] == team)}
                 if opp not in ent_full:
                     ent_full[opp] = de_full.entry(opp)
                 deltas = {}
@@ -471,12 +474,23 @@ def player_games(box, shots, sch, codes, k, season: int, outs: dict) -> list:
                                  actual={p: (actual[p].points, actual[p].rebounds_total, actual[p].three_pointers_made,
                                              actual[p].min) for p in ros if p in actual},
                                  guard_out=primary is not None and primary not in actual, primary=primary))
+        for (gid, team), v in day.groupby(["game_id", "team_id"]).points.sum().items():
+            scored[team].append(float(v))
+            allowed[away[gid] if home[gid] == team else home[gid]].append(float(v))
         for r in day.itertuples():
             hist[r.team_id][r.person_id].append(
                 {"min": r.min, "points": float(r.points), "rebounds": float(r.rebounds_total), "assists": float(r.assists),
                  "threes": float(r.three_pointers_made), "tpa": float(r.three_pointers_attempted),
                  "tpa2": float(r.field_goals_attempted - r.three_pointers_attempted)})
     return recs
+
+
+def priced_points(weights, scored, allowed, at_home) -> list:
+    """What the props stream prices: the engine's expected team points (its own shrunk ratings) split by the weights."""
+    sh = lambda v: (sum(v) + F.PRIOR_GAMES * F.LEAGUE) / (len(v) + F.PRIOR_GAMES)
+    team = (sh(scored) + sh(allowed)) / 2 + (0.5 if at_home else -0.5) * F.PARAMS.hca
+    total = float(sum(weights))
+    return [float(team * w / total) if total > 0 else 0.0 for w in weights]
 
 
 _REB: dict = {}
