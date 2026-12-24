@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "SW-12: board fix deployed?"
