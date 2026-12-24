@@ -101,3 +101,16 @@ update by more than our measured reaction time (the T4 thesis; a stripped in-pla
 - **Applied:** not yet. One split pre-registered (H-DEPTH-PAM-8: starting-goalie archetype pair x game shot-danger tercile, KXNHLTOTAL), unjudged,
   forward 2026-27 rows only; the router does not read it.
 - **Registered gaps (GG-2026):** rush vs cycle, defensive-zone starts, PP / PK time, expected goals, pre-2025 seasons.
+
+## Entry — NBA player shot zone x defence by position (W177.6, 2026-12-24)
+
+- **The split:** a player's mix and make rate in five zones (rim, paint, mid-range, corner 3, above-break 3), against what a defence allows
+  in that zone to the shooter's position (G / F / C). Situations (road, 2-4 minutes left, close, primary guard out, zone-like) are read on
+  demand.
+- **Rank against history:** shrunk player -> shot-diet type x position -> league, strengths fit 2022-23..2024-25. A player's own situation split
+  carries almost nothing (prior 3200 shots).
+- **Matchup cross:** expected attempts x (make and mix against this defence - against average). Rebounds: opponent's missed-shot factor.
+- **Market map:** player points, threes, rebounds.
+- **Application:** tested on projection error 2025-26, not against a market price. Points and threes: fitted weight 0 (hypothesis closed,
+  H-DEPTH-SHOT-1, parked for R&D). Rebounds: squared error 7.227 -> 7.214, resolved and small. Behind `PM_NBA_SHOT_MATCHUP` (OFF), logged only.
+- **Registered gaps:** no coverage-scheme label (zone is a proxy); no shot locations in the live box store for 2026-27.

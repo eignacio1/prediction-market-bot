@@ -162,6 +162,15 @@ stage = "interpreted"
 evidence = "12_EXPLORATORY/nba_floor/RESULT_W176_3.md"
 # W176.3: held-out 2025-26 possessions beat team season averages (MSE gain 0.00153 [0.00121, 0.00184]). Leaf T4-LINEUP: winner mid toward the gap 0.00c [-0.37, +0.37], 160 games. Hypothesis closed, parked for R&D; no bet, no arm.
 
+[[factor]]
+id = "B15"
+factor_class = "NBA-2"
+name = "Player shot zones x defence by shooter position (rebounds move; points and threes weight 0)"
+source = "NBA play-by-play shot locations, box score"
+engine_slot = "player rating"
+stage = "interpreted"
+evidence = "12_EXPLORATORY/nba_shot_matchup/RESULT_W177_6.md"
+
 [[cell]]
 market = "nba_player_points"
 band = "T4"

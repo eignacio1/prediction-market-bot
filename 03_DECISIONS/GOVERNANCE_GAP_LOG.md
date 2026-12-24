@@ -2033,3 +2033,12 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **What:** `scripts/run_nfl_inplay_shadow.py` maps game codes through `KALSHI_CODE` (LAR to LA, JAC to JAX) and compares them with the raw team code in the Kalshi ticker, which is LAR and JAC (`KXNFLGAME-26SEP27LARDEN`, `...26OCT04JACCIN`). `event_ticker()` would also build LA / JAX tickers Kalshi does not have. Read from code and real tickers; not seen in box rows. The new kalshi path maps both sides and is not affected.
 **Fix:** not applied (outside W176.1: the ESPN and API-Sports paths stay byte-identical).
 **Close when:** a Rams and a Jaguars game produce priced rows on whichever of those paths is kept, or both paths are removed.
+
+### GG-2176 — the study injury-report parser cuts some surnames
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-24 · W177.6 · **Pillar:** DEPTH (D5)
+**What:** `12_EXPLORATORY/20261012_nba_points_minutes/injury_parse.py` output carries some names without their surname ("giannis", "franz",
+"lauri"). About 28-30% of 2025-26 Out entries match no box name; some of those are players absent all season. Studies that match Out names
+exactly miss the cut ones. Whether the box's own reader has the same fault was not checked.
+**Fix:** not applied. The W177.6 judge matches a cut name only when unique on the roster.
+**Close when:** the parsed names match the box roster for every Out entry of a player who is on it, or each study's use is shown unaffected.
