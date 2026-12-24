@@ -496,7 +496,7 @@ END OF BLOCK
 
 **Coming, nothing to decide now:** if selling combos survives 171.2 and its forward test, whether to build a G6 path for a very small real quoting test.
 
-**Housekeeping:** Muse's GitHub token expires about 2027-02-28.
+**Housekeeping:** Muse's GitHub token (`muse-archive`) expires about 2026-12-30; Earl renews it.
 
 **Standing approvals not yet run (verbatim):**
 
