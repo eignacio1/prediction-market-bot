@@ -55,7 +55,8 @@ class Game:
 
 @dc.dataclass(frozen=True)
 class Line:
-    """One player's game: ``scored`` = goals or touchdowns, ``usage`` = NHL ice seconds / NFL share of team targets + carries."""
+    """One player's game: ``scored`` = goals, touchdowns or NBA points; ``usage`` = NHL ice seconds, NFL share of team targets +
+    carries, or NBA minutes."""
     gid: str
     team: str
     pid: str
@@ -250,7 +251,7 @@ def props_context(player: str, team: str, opponent: str, start: dt.datetime, dec
     pid, why_no_pid = find_player(data, player, team_pids)
 
     out = {"player_type": _player_type(data, pid, why_no_pid, decided_at.astimezone(dt.timezone.utc).date())}
-    if data.sport == "nba":
+    if data.sport == "nba" and not data.games:  # no box store handed in: the game-log leaves have nothing to read
         no_log = (UNKNOWN, "no_game_log")
         out.update(role=no_log, opp_defence=no_log, fav=no_log, usage_trend=no_log)
         out["mate_out"] = (_nba_mate_out(data, player, team, decided_at) if data.muse_dir
@@ -265,7 +266,10 @@ def props_context(player: str, team: str, opponent: str, start: dt.datetime, dec
             out["usage_trend"] = _usage_trend(data, games, team, pid)
         out["opp_defence"] = _opp_defence(data, opponent, season, cutoff)
         out["fav"] = _fav(data, team, opponent, season, cutoff)
-        if data.sport == "nhl":
+        if data.sport == "nba":  # W176.4: ``usage`` is minutes; a caller with injury reports overrides mate_out (props_context_data)
+            out["mate_out"] = (_nba_mate_out(data, player, team, decided_at) if data.muse_dir
+                               else (UNKNOWN, "no_muse_directory"))
+        elif data.sport == "nhl":
             out["mate_out"] = (UNKNOWN, "no_muse_skater_availability")
         elif data.muse_dir is None:
             out["mate_out"] = (UNKNOWN, "no_muse_directory")

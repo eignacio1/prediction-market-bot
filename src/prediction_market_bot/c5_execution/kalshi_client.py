@@ -1073,6 +1073,7 @@ class KalshiMarketClient:
         mid_price: float,
         client_order_id: str | None = None,
         band: str | None = None,
+        expiration_time: int | None = None,
     ) -> KalshiOrder:
         """
         Submit a limit order to Kalshi (ADR-0008).
@@ -1088,6 +1089,8 @@ class KalshiMarketClient:
         size_usd:        Kelly-approved bet size in USD
         mid_price:       Market mid price (0.00–1.00) — used as limit price
         client_order_id: Optional idempotency key; auto-generated if None
+        expiration_time:  Optional Unix seconds; the venue cancels a resting order then
+                          (CreateOrderV2Request). Left out of the body when None.
 
         Returns KalshiOrder with ok=True on success, ok=False on any failure.
         """
@@ -1154,6 +1157,8 @@ class KalshiMarketClient:
             "time_in_force": "good_till_canceled",
             "self_trade_prevention_type": "taker_at_cross",
         }
+        if expiration_time is not None:
+            body["expiration_time"] = int(expiration_time)
 
         ok, data = self._post("/portfolio/events/orders", body)
 

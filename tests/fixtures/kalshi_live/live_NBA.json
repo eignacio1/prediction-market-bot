@@ -1,0 +1,27 @@
+{
+ "live_data": {
+  "details": {
+   "away_points": 96,
+   "home_points": 107,
+   "last_event_created_ts": 1797906602,
+   "last_event_is_timeout": false,
+   "last_play": "Defensive rebound by N.Reid.",
+   "last_updated_ts": 1797906913,
+   "live_data_delayed": false,
+   "period": 4,
+   "period_remaining_time": "0:00",
+   "period_type": "quarter",
+   "possession": "home",
+   "provider": "txodds",
+   "score_last_updated_ts": 1797906591,
+   "statsperform_play_cursor": 0,
+   "status": "closed",
+   "txodds_last_play_id": 1260,
+   "txodds_seq": 1573,
+   "widget_status": "finished",
+   "winner": "7c980c51-fa76-4571-b165-242b2a00f3a1"
+  },
+  "milestone_id": "7fcc2055-3185-50bb-b7f6-0a27d75d471d",
+  "type": "basketball_game"
+ }
+}

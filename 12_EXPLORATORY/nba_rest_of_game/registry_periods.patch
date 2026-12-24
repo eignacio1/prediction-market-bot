@@ -1,0 +1,145 @@
+--- a/src/prediction_market_bot/c5_execution/market_type_registry.py	2026-12-23 17:06:16
++++ b/src/prediction_market_bot/c5_execution/market_type_registry.py	2026-12-23 17:06:16
+@@ -158,6 +158,26 @@
+     NHL_PLAYER_POINTS = "nhl_player_points"
+     NHL_PLAYER_GOALS = "nhl_player_goals"
+     NHL_PLAYER_ASSISTS = "nhl_player_assists"
++    # W176.2: NBA half / quarter game lines, priced by nba_engine.rest_of_game behind PM_NBA_PERIODS (default OFF). Periods never include overtime.
++    NBA_1H_WINNER = "nba_1h_winner"
++    NBA_1H_SPREAD = "nba_1h_spread"
++    NBA_1H_TOTAL = "nba_1h_total"
++    NBA_2H_WINNER = "nba_2h_winner"
++    NBA_2H_SPREAD = "nba_2h_spread"
++    NBA_2H_TOTAL = "nba_2h_total"
++    NBA_1Q_WINNER = "nba_1q_winner"
++    NBA_1Q_SPREAD = "nba_1q_spread"
++    NBA_1Q_TOTAL = "nba_1q_total"
++    NBA_2Q_WINNER = "nba_2q_winner"
++    NBA_2Q_SPREAD = "nba_2q_spread"
++    NBA_2Q_TOTAL = "nba_2q_total"
++    NBA_3Q_WINNER = "nba_3q_winner"
++    NBA_3Q_SPREAD = "nba_3q_spread"
++    NBA_3Q_TOTAL = "nba_3q_total"
++    NBA_4Q_WINNER = "nba_4q_winner"
++    NBA_4Q_SPREAD = "nba_4q_spread"
++    NBA_4Q_TOTAL = "nba_4q_total"
++    NBA_1H_TEAM_TOTAL = "nba_1h_team_total"
+ 
+ 
+ # Series ticker is a property of the market family, not of (family, band) — the
+@@ -219,6 +239,26 @@
+     MarketType.NHL_PLAYER_POINTS: "KXNHLPTS",
+     MarketType.NHL_PLAYER_GOALS: "KXNHLGOAL",
+     MarketType.NHL_PLAYER_ASSISTS: "KXNHLAST",
++    # W176.2
++    MarketType.NBA_1H_WINNER: "KXNBA1H",
++    MarketType.NBA_1H_SPREAD: "KXNBA1HSPREAD",
++    MarketType.NBA_1H_TOTAL: "KXNBA1HTOTAL",
++    MarketType.NBA_2H_WINNER: "KXNBA2H",
++    MarketType.NBA_2H_SPREAD: "KXNBA2HSPREAD",
++    MarketType.NBA_2H_TOTAL: "KXNBA2HTOTAL",
++    MarketType.NBA_1Q_WINNER: "KXNBA1Q",
++    MarketType.NBA_1Q_SPREAD: "KXNBA1QSPREAD",
++    MarketType.NBA_1Q_TOTAL: "KXNBA1QTOTAL",
++    MarketType.NBA_2Q_WINNER: "KXNBA2Q",
++    MarketType.NBA_2Q_SPREAD: "KXNBA2QSPREAD",
++    MarketType.NBA_2Q_TOTAL: "KXNBA2QTOTAL",
++    MarketType.NBA_3Q_WINNER: "KXNBA3Q",
++    MarketType.NBA_3Q_SPREAD: "KXNBA3QSPREAD",
++    MarketType.NBA_3Q_TOTAL: "KXNBA3QTOTAL",
++    MarketType.NBA_4Q_WINNER: "KXNBA4Q",
++    MarketType.NBA_4Q_SPREAD: "KXNBA4QSPREAD",
++    MarketType.NBA_4Q_TOTAL: "KXNBA4QTOTAL",
++    MarketType.NBA_1H_TEAM_TOTAL: "KXNBA1HTEAMTOTAL",
+ }
+ 
+ 
+@@ -279,6 +319,26 @@
+     MarketType.NHL_PLAYER_POINTS: "nhl",
+     MarketType.NHL_PLAYER_GOALS: "nhl",
+     MarketType.NHL_PLAYER_ASSISTS: "nhl",
++    # W176.2
++    MarketType.NBA_1H_WINNER: "nba",
++    MarketType.NBA_1H_SPREAD: "nba",
++    MarketType.NBA_1H_TOTAL: "nba",
++    MarketType.NBA_2H_WINNER: "nba",
++    MarketType.NBA_2H_SPREAD: "nba",
++    MarketType.NBA_2H_TOTAL: "nba",
++    MarketType.NBA_1Q_WINNER: "nba",
++    MarketType.NBA_1Q_SPREAD: "nba",
++    MarketType.NBA_1Q_TOTAL: "nba",
++    MarketType.NBA_2Q_WINNER: "nba",
++    MarketType.NBA_2Q_SPREAD: "nba",
++    MarketType.NBA_2Q_TOTAL: "nba",
++    MarketType.NBA_3Q_WINNER: "nba",
++    MarketType.NBA_3Q_SPREAD: "nba",
++    MarketType.NBA_3Q_TOTAL: "nba",
++    MarketType.NBA_4Q_WINNER: "nba",
++    MarketType.NBA_4Q_SPREAD: "nba",
++    MarketType.NBA_4Q_TOTAL: "nba",
++    MarketType.NBA_1H_TEAM_TOTAL: "nba",
+ }
+ 
+ # Fail-closed enforcement (ADR-0056 §2's enforcement clause): a MarketType
+@@ -487,6 +547,26 @@
+     MarketType.NBA_SPREAD: _NBA_GRAMMAR,
+     MarketType.NBA_GAME_TOTAL: _NBA_GRAMMAR,
+     MarketType.NBA_TEAM_TOTAL: _NBA_GRAMMAR,
++    # W176.2
++    MarketType.NBA_1H_WINNER: _NBA_GRAMMAR,
++    MarketType.NBA_1H_SPREAD: _NBA_GRAMMAR,
++    MarketType.NBA_1H_TOTAL: _NBA_GRAMMAR,
++    MarketType.NBA_2H_WINNER: _NBA_GRAMMAR,
++    MarketType.NBA_2H_SPREAD: _NBA_GRAMMAR,
++    MarketType.NBA_2H_TOTAL: _NBA_GRAMMAR,
++    MarketType.NBA_1Q_WINNER: _NBA_GRAMMAR,
++    MarketType.NBA_1Q_SPREAD: _NBA_GRAMMAR,
++    MarketType.NBA_1Q_TOTAL: _NBA_GRAMMAR,
++    MarketType.NBA_2Q_WINNER: _NBA_GRAMMAR,
++    MarketType.NBA_2Q_SPREAD: _NBA_GRAMMAR,
++    MarketType.NBA_2Q_TOTAL: _NBA_GRAMMAR,
++    MarketType.NBA_3Q_WINNER: _NBA_GRAMMAR,
++    MarketType.NBA_3Q_SPREAD: _NBA_GRAMMAR,
++    MarketType.NBA_3Q_TOTAL: _NBA_GRAMMAR,
++    MarketType.NBA_4Q_WINNER: _NBA_GRAMMAR,
++    MarketType.NBA_4Q_SPREAD: _NBA_GRAMMAR,
++    MarketType.NBA_4Q_TOTAL: _NBA_GRAMMAR,
++    MarketType.NBA_1H_TEAM_TOTAL: _NBA_GRAMMAR,
+ }
+ 
+ 
+@@ -1020,6 +1100,34 @@
+                    "never shootout; YES iff >= N; a player who never enters resolves at last fair price.")))
+ 
+ 
++# --- W176.2: NBA half / quarter game lines (19 families), registered NOT LOGGING ---
++# Price source: period draws from nba_engine.rest_of_game (PM_NBA_PERIODS, default OFF). Held-out 2025-26 (W176.2): no price shown to beat the mid.
++for _market_type in (
++    MarketType.NBA_1H_WINNER,
++    MarketType.NBA_1H_SPREAD,
++    MarketType.NBA_1H_TOTAL,
++    MarketType.NBA_2H_WINNER,
++    MarketType.NBA_2H_SPREAD,
++    MarketType.NBA_2H_TOTAL,
++    MarketType.NBA_1Q_WINNER,
++    MarketType.NBA_1Q_SPREAD,
++    MarketType.NBA_1Q_TOTAL,
++    MarketType.NBA_2Q_WINNER,
++    MarketType.NBA_2Q_SPREAD,
++    MarketType.NBA_2Q_TOTAL,
++    MarketType.NBA_3Q_WINNER,
++    MarketType.NBA_3Q_SPREAD,
++    MarketType.NBA_3Q_TOTAL,
++    MarketType.NBA_4Q_WINNER,
++    MarketType.NBA_4Q_SPREAD,
++    MarketType.NBA_4Q_TOTAL,
++    MarketType.NBA_1H_TEAM_TOTAL,
++):
++    for _band in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY, ExecutionBand.T3_PRE_TIP):
++        _cells.append(MarketTypeCell(_market_type, _band, CellStatus.NOT_IMPLEMENTED,
++                                     notes="W176.2: registered, not logging (period draws behind PM_NBA_PERIODS)."))
++
++
+ MARKET_TYPE_REGISTRY: dict[CellKey, MarketTypeCell] = {
+     (cell.market_type, cell.band): cell for cell in _cells
+ }

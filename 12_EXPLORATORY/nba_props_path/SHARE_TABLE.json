@@ -1,0 +1,461 @@
+{
+ "fit_season": "2024-25",
+ "points_r": 6.31,
+ "star_min": 24.0,
+ "star_usg": 24.0,
+ "stats": {
+  "assists": {
+   "cells": {
+    "big|bench": {
+     "drift": -0.02,
+     "k": 0.952,
+     "k_raw": 1.114,
+     "n_no_out": 895,
+     "n_out": 444
+    },
+    "big|rotation": {
+     "drift": -0.102,
+     "k": 0.524,
+     "k_raw": 0.5,
+     "n_no_out": 1052,
+     "n_out": 570
+    },
+    "big|starter": {
+     "drift": 0.02,
+     "k": 0.19,
+     "k_raw": -0.014,
+     "n_no_out": 1075,
+     "n_out": 392
+    },
+    "creator|bench": {
+     "drift": -0.054,
+     "k": 0.599,
+     "k_raw": 0.633,
+     "n_no_out": 67,
+     "n_out": 39
+    },
+    "creator|rotation": {
+     "drift": -0.104,
+     "k": 0.496,
+     "k_raw": 0.382,
+     "n_no_out": 394,
+     "n_out": 169
+    },
+    "creator|starter": {
+     "drift": -0.1,
+     "k": 0.224,
+     "k_raw": 0.109,
+     "n_no_out": 2221,
+     "n_out": 640
+    },
+    "role|bench": {
+     "drift": -0.099,
+     "k": 1.13,
+     "k_raw": 2.41,
+     "n_no_out": 122,
+     "n_out": 84
+    },
+    "role|rotation": {
+     "drift": -0.107,
+     "k": 0.675,
+     "k_raw": 0.799,
+     "n_no_out": 181,
+     "n_out": 133
+    },
+    "role|starter": {
+     "drift": -0.1,
+     "k": 0.607,
+     "k_raw": 0.705,
+     "n_no_out": 129,
+     "n_out": 30
+    },
+    "unknown|bench": {
+     "drift": 0.025,
+     "k": 1.35,
+     "k_raw": 1.465,
+     "n_no_out": 2617,
+     "n_out": 1318
+    },
+    "unknown|rotation": {
+     "drift": -0.061,
+     "k": 0.549,
+     "k_raw": 0.537,
+     "n_no_out": 1610,
+     "n_out": 757
+    },
+    "unknown|starter": {
+     "drift": 0.008,
+     "k": 0.457,
+     "k_raw": 0.399,
+     "n_no_out": 1658,
+     "n_out": 464
+    },
+    "wing|bench": {
+     "drift": 0.001,
+     "k": 1.077,
+     "k_raw": 1.245,
+     "n_no_out": 1143,
+     "n_out": 576
+    },
+    "wing|rotation": {
+     "drift": -0.111,
+     "k": 0.823,
+     "k_raw": 0.869,
+     "n_no_out": 1997,
+     "n_out": 1012
+    },
+    "wing|starter": {
+     "drift": -0.134,
+     "k": 0.54,
+     "k_raw": 0.515,
+     "n_no_out": 935,
+     "n_out": 419
+    }
+   },
+   "drift": -0.05,
+   "k": 0.592,
+   "n_no_out": 16096,
+   "n_out": 7047
+  },
+  "points": {
+   "cells": {
+    "big|bench": {
+     "drift": 0.036,
+     "k": 0.957,
+     "k_raw": 1.121,
+     "n_no_out": 895,
+     "n_out": 444
+    },
+    "big|rotation": {
+     "drift": -0.376,
+     "k": 0.392,
+     "k_raw": 0.321,
+     "n_no_out": 1052,
+     "n_out": 570
+    },
+    "big|starter": {
+     "drift": -0.385,
+     "k": 0.321,
+     "k_raw": 0.182,
+     "n_no_out": 1075,
+     "n_out": 392
+    },
+    "creator|bench": {
+     "drift": -0.371,
+     "k": 0.76,
+     "k_raw": 1.619,
+     "n_no_out": 67,
+     "n_out": 39
+    },
+    "creator|rotation": {
+     "drift": -0.17,
+     "k": 0.587,
+     "k_raw": 0.579,
+     "n_no_out": 394,
+     "n_out": 169
+    },
+    "creator|starter": {
+     "drift": -0.494,
+     "k": 0.372,
+     "k_raw": 0.303,
+     "n_no_out": 2221,
+     "n_out": 640
+    },
+    "role|bench": {
+     "drift": -0.063,
+     "k": 0.855,
+     "k_raw": 1.478,
+     "n_no_out": 122,
+     "n_out": 84
+    },
+    "role|rotation": {
+     "drift": 0.042,
+     "k": 0.517,
+     "k_raw": 0.402,
+     "n_no_out": 181,
+     "n_out": 133
+    },
+    "role|starter": {
+     "drift": -0.665,
+     "k": 0.646,
+     "k_raw": 1.003,
+     "n_no_out": 129,
+     "n_out": 30
+    },
+    "unknown|bench": {
+     "drift": 0.164,
+     "k": 1.253,
+     "k_raw": 1.353,
+     "n_no_out": 2617,
+     "n_out": 1318
+    },
+    "unknown|rotation": {
+     "drift": -0.094,
+     "k": 0.463,
+     "k_raw": 0.428,
+     "n_no_out": 1610,
+     "n_out": 757
+    },
+    "unknown|starter": {
+     "drift": -0.536,
+     "k": 0.433,
+     "k_raw": 0.365,
+     "n_no_out": 1658,
+     "n_out": 464
+    },
+    "wing|bench": {
+     "drift": -0.021,
+     "k": 1.314,
+     "k_raw": 1.564,
+     "n_no_out": 1143,
+     "n_out": 576
+    },
+    "wing|rotation": {
+     "drift": -0.551,
+     "k": 0.72,
+     "k_raw": 0.745,
+     "n_no_out": 1997,
+     "n_out": 1012
+    },
+    "wing|starter": {
+     "drift": -0.715,
+     "k": 0.398,
+     "k_raw": 0.305,
+     "n_no_out": 935,
+     "n_out": 419
+    }
+   },
+   "drift": -0.277,
+   "k": 0.593,
+   "n_no_out": 16096,
+   "n_out": 7047
+  },
+  "rebounds": {
+   "cells": {
+    "big|bench": {
+     "drift": -0.04,
+     "k": 1.101,
+     "k_raw": 1.325,
+     "n_no_out": 895,
+     "n_out": 444
+    },
+    "big|rotation": {
+     "drift": -0.212,
+     "k": 0.314,
+     "k_raw": 0.211,
+     "n_no_out": 1052,
+     "n_out": 570
+    },
+    "big|starter": {
+     "drift": -0.212,
+     "k": 0.295,
+     "k_raw": 0.137,
+     "n_no_out": 1075,
+     "n_out": 392
+    },
+    "creator|bench": {
+     "drift": -0.035,
+     "k": 0.868,
+     "k_raw": 2.214,
+     "n_no_out": 67,
+     "n_out": 39
+    },
+    "creator|rotation": {
+     "drift": 0.032,
+     "k": 0.407,
+     "k_raw": 0.172,
+     "n_no_out": 394,
+     "n_out": 169
+    },
+    "creator|starter": {
+     "drift": -0.118,
+     "k": 0.283,
+     "k_raw": 0.183,
+     "n_no_out": 2221,
+     "n_out": 640
+    },
+    "role|bench": {
+     "drift": -0.031,
+     "k": 0.895,
+     "k_raw": 1.585,
+     "n_no_out": 122,
+     "n_out": 84
+    },
+    "role|rotation": {
+     "drift": -0.061,
+     "k": 0.536,
+     "k_raw": 0.432,
+     "n_no_out": 181,
+     "n_out": 133
+    },
+    "role|starter": {
+     "drift": -0.015,
+     "k": 0.486,
+     "k_raw": -0.312,
+     "n_no_out": 129,
+     "n_out": 30
+    },
+    "unknown|bench": {
+     "drift": 0.031,
+     "k": 1.646,
+     "k_raw": 1.804,
+     "n_no_out": 2617,
+     "n_out": 1318
+    },
+    "unknown|rotation": {
+     "drift": 0.044,
+     "k": 0.438,
+     "k_raw": 0.393,
+     "n_no_out": 1610,
+     "n_out": 757
+    },
+    "unknown|starter": {
+     "drift": -0.106,
+     "k": 0.193,
+     "k_raw": 0.015,
+     "n_no_out": 1658,
+     "n_out": 464
+    },
+    "wing|bench": {
+     "drift": -0.022,
+     "k": 1.609,
+     "k_raw": 1.957,
+     "n_no_out": 1143,
+     "n_out": 576
+    },
+    "wing|rotation": {
+     "drift": -0.125,
+     "k": 0.724,
+     "k_raw": 0.747,
+     "n_no_out": 1997,
+     "n_out": 1012
+    },
+    "wing|starter": {
+     "drift": -0.2,
+     "k": 0.297,
+     "k_raw": 0.149,
+     "n_no_out": 935,
+     "n_out": 419
+    }
+   },
+   "drift": -0.076,
+   "k": 0.606,
+   "n_no_out": 16096,
+   "n_out": 7047
+  },
+  "threes": {
+   "cells": {
+    "big|bench": {
+     "drift": 0.006,
+     "k": 1.389,
+     "k_raw": 1.738,
+     "n_no_out": 895,
+     "n_out": 444
+    },
+    "big|rotation": {
+     "drift": -0.042,
+     "k": 0.491,
+     "k_raw": 0.448,
+     "n_no_out": 1052,
+     "n_out": 570
+    },
+    "big|starter": {
+     "drift": -0.024,
+     "k": 0.487,
+     "k_raw": 0.422,
+     "n_no_out": 1075,
+     "n_out": 392
+    },
+    "creator|bench": {
+     "drift": -0.02,
+     "k": 0.912,
+     "k_raw": 2.437,
+     "n_no_out": 67,
+     "n_out": 39
+    },
+    "creator|rotation": {
+     "drift": -0.033,
+     "k": 0.583,
+     "k_raw": 0.545,
+     "n_no_out": 394,
+     "n_out": 169
+    },
+    "creator|starter": {
+     "drift": -0.041,
+     "k": 0.252,
+     "k_raw": 0.139,
+     "n_no_out": 2221,
+     "n_out": 640
+    },
+    "role|bench": {
+     "drift": -0.038,
+     "k": 0.928,
+     "k_raw": 1.673,
+     "n_no_out": 122,
+     "n_out": 84
+    },
+    "role|rotation": {
+     "drift": 0.074,
+     "k": 0.337,
+     "k_raw": -0.08,
+     "n_no_out": 181,
+     "n_out": 133
+    },
+    "role|starter": {
+     "drift": -0.119,
+     "k": 0.79,
+     "k_raw": 1.954,
+     "n_no_out": 129,
+     "n_out": 30
+    },
+    "unknown|bench": {
+     "drift": 0.048,
+     "k": 1.093,
+     "k_raw": 1.165,
+     "n_no_out": 2617,
+     "n_out": 1318
+    },
+    "unknown|rotation": {
+     "drift": -0.006,
+     "k": 0.488,
+     "k_raw": 0.455,
+     "n_no_out": 1610,
+     "n_out": 757
+    },
+    "unknown|starter": {
+     "drift": -0.057,
+     "k": 0.479,
+     "k_raw": 0.421,
+     "n_no_out": 1658,
+     "n_out": 464
+    },
+    "wing|bench": {
+     "drift": 0.007,
+     "k": 1.569,
+     "k_raw": 1.901,
+     "n_no_out": 1143,
+     "n_out": 576
+    },
+    "wing|rotation": {
+     "drift": -0.089,
+     "k": 0.707,
+     "k_raw": 0.725,
+     "n_no_out": 1997,
+     "n_out": 1012
+    },
+    "wing|starter": {
+     "drift": -0.09,
+     "k": 0.208,
+     "k_raw": 0.014,
+     "n_no_out": 935,
+     "n_out": 419
+    }
+   },
+   "drift": -0.026,
+   "k": 0.615,
+   "n_no_out": 16096,
+   "n_out": 7047
+  }
+ },
+ "version": "w176.4-v1"
+}

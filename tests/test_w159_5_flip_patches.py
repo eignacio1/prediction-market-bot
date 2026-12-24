@@ -5,6 +5,8 @@ The patches are the window's switch-on for the NFL in-play cells (EXP-NFLINPLAY-
                                   (the installer's REPLACE path and the named task landed on their own in W172.7, GG-2080)
   flip_2_timer_<unit>.patch       PM_NFL_INPLAY_TIMER=<unit> + the 4 T5 cells SHADOW (+ the pin that counts them)
   flip_3_arith_<unit>.patch       PM_NFL_INPLAY_ARITH_SOURCE=apisports
+  flip_k_kalshi.patch             PM_NFL_INPLAY_SOURCE=kalshi + the 4 T5 cells SHADOW (W176.1, EXP-NFLINPLAY-004): an ALTERNATIVE to
+                                  the API-Sports chain, not a stage of it; once it has landed the chain tests are skipped.
 This test copies the CURRENT versions of every file the patches touch into a temp dir, applies the chain, and checks what would run:
 the env the runner would read, the registry mirror, and the installer on a fake crontab (replace, never duplicate). It fails if main drifts
 under a patch (regenerate it) -- that failure is the point. Nothing here touches the repo's files, the box or the crontab.
@@ -85,6 +87,8 @@ def _repo_line() -> str:
 
 
 STAGE = _stage_of(_env(_repo_line()))
+if _env(_repo_line()).get("PM_NFL_INPLAY_SOURCE") == "kalshi":
+    STAGE = 9                                # the Kalshi source landed: no API-Sports patch is left to apply
 
 
 def _need(name: str) -> Path:
@@ -111,9 +115,9 @@ def tree(tmp_path):
 def test_the_patch_set_is_a_subset_of_the_chain():
     names = {p.name for p in PATCHES.glob("*.patch")}
     assert names <= {"flip_1_capture.patch", "flip_2_timer_elapsed.patch", "flip_2_timer_remaining.patch",
-                     "flip_3_arith_elapsed.patch", "flip_3_arith_remaining.patch"}
+                     "flip_3_arith_elapsed.patch", "flip_3_arith_remaining.patch", "flip_k_kalshi.patch"}
     if STAGE == 0:
-        assert names == {"flip_1_capture.patch", "flip_2_timer_elapsed.patch", "flip_2_timer_remaining.patch",
+        assert names == {"flip_k_kalshi.patch", "flip_1_capture.patch", "flip_2_timer_elapsed.patch", "flip_2_timer_remaining.patch",
                          "flip_3_arith_elapsed.patch", "flip_3_arith_remaining.patch"}
 
 
@@ -180,6 +184,8 @@ def test_stage_2_promotes_the_four_t5_cells_and_moves_the_pin(tree):
 
 
 def test_the_named_task_runs_the_installer_and_is_listed_as_install_class(tree):
+    if STAGE == 9:
+        pytest.skip("the Kalshi source landed")
     _to_stage1(tree)
     bt = _load("box_tasks_w159_5", tree / "scripts" / "box_tasks.py")
     assert bt.TASKS["nfl_inplay_switch_install"] == bt.TASKS["nfl_inplay_install"]       # same code, a different NAME to approve
@@ -188,6 +194,8 @@ def test_the_named_task_runs_the_installer_and_is_listed_as_install_class(tree):
 
 def test_installer_replaces_the_block_never_duplicates(tree, capsys):
     rr = pytest.importorskip("runtime_registry")
+    if STAGE == 9:
+        pytest.skip("the Kalshi source landed")
     _to_stage1(tree)
     inst = _load("nfl_inplay_install_w159_5", tree / "scripts" / "nfl_inplay_install.py")
     new_conf = (tree / CRON).read_text()
@@ -222,3 +230,17 @@ def test_installer_replaces_the_block_never_duplicates(tree, capsys):
     # the install path with no block at all is unchanged (first install)
     box["tab"] = "\n".join(other) + "\n"
     assert run(new_conf) == 0 and "INSTALLED: 1 in-play line(s) appended" in capsys.readouterr().out
+
+
+def test_the_kalshi_patch_is_one_token_and_the_runner_reads_it(tree):
+    if STAGE != 0:
+        pytest.skip("a source has already landed")
+    runner = _load("run_nfl_inplay_shadow_w176_1", ROOT / "scripts" / "run_nfl_inplay_shadow.py")
+    prev = _cron_line(tree)
+    _apply(tree, _need("flip_k_kalshi.patch"))
+    line = _cron_line(tree)
+    assert line.count("PM_NFL_INPLAY_SOURCE=kalshi ") == 1 and line.replace("PM_NFL_INPLAY_SOURCE=kalshi ", "", 1) == prev
+    c = _cmd(line)
+    assert _registry_command(tree) == c[:c.index(CUT) + len(CUT)]
+    env = _env(line)
+    assert runner.enabled(env) and runner.source(env) == "kalshi" and not runner.arith_on(env)

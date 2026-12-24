@@ -1,0 +1,85 @@
+# W176.6: the registered tests that may order without a proven leaf, and the per-game limit. Spec: 12_EXPLORATORY/order_permit/SPEC.md.
+# Demo only (ADR-0072). A permit ends at `ends` or after `max_games` distinct games, whichever comes first. Games are counted from the
+# permit log, which starts when the switch is first set, so the count runs behind a test's own; the date then governs.
+# `cap_exempt = true` = the per-game limit is not applied, so the test keeps every order it would have had.
+# Order matters: the first live matching entry names the permit, so the narrow tests come before LEAF-MAP-FWD.
+
+# Smallest exposure unit already approved ($5 demo base per event), applied to the game. Not measured against any outcome.
+game_limit_usd = 5.00
+
+[[test]]
+id = "H-PROPS-SHAPE-1"
+streams = ["props_shape"]
+starts = 2026-12-21
+ends = 2027-09-30
+max_games = 184
+cap_exempt = true
+note = "12_EXPLORATORY/props_shape_orders/PREREG.md n* 184 games; may run into the 2027 season."
+
+[[test]]
+id = "EXP-NBAPROPS-002"
+streams = ["props_arm"]
+sports = ["nba"]
+starts = 2026-11-01
+ends = 2027-04-30
+cap_exempt = true
+note = "No documented end or sample found: end of the NBA regular season is this file's choice."
+
+[[test]]
+id = "EARNED-NFL-LEAF"
+streams = ["arm"]
+leaf_ids = ["NFL|NFL_SPREAD|T3|4|down"]
+arms = ["RIDE"]
+starts = 2026-12-08
+ends = 2027-03-31
+cap_exempt = true
+
+[[test]]
+id = "H-POOLED-1"
+streams = ["arm"]
+market_types = ["NFL_SPREAD", "NBA_SPREAD", "NHL_PUCK_LINE"]
+arms = ["MODEL_FADE"]
+starts = 2026-12-14
+ends = 2027-09-30
+max_games = 235
+cap_exempt = true
+
+[[test]]
+id = "H-DESK-LATE-1"
+streams = ["arm"]
+market_types = ["NFL_TEAM_TOTAL", "NBA_TEAM_TOTAL"]
+arms = ["RIDE", "FADE", "MODEL_FADE"]
+starts = 2026-11-01
+ends = 2027-06-30
+max_games = 229
+cap_exempt = true
+
+[[test]]
+id = "H-DESK-MID-1"
+streams = ["arm"]
+market_types = ["NFL_TEAM_TOTAL", "NFL_GAME_TOTAL"]
+arms = ["RIDE"]
+starts = 2026-11-01
+ends = 2027-09-30
+max_games = 48
+cap_exempt = true
+
+[[test]]
+id = "H-DESK-LATE-MLB-1"
+streams = ["arm"]
+market_types = ["MLB_TEAM_TOTAL", "MLB_RUN_LINE"]
+arms = ["RIDE"]
+starts = 2026-11-01
+ends = 2027-05-31
+max_games = 170
+cap_exempt = true
+
+# Every order the serving map routes. While this entry is cap_exempt the per-game limit changes no order of the arm stream.
+# LEAF-MAP-FWD is scored on forward SHADOW rows, not orders, so the window may set cap_exempt = false without touching its data.
+# No documented end date: 2027-02-15 is a review date set here; after it, routed arm orders need another permit.
+[[test]]
+id = "LEAF-MAP-FWD"
+streams = ["arm"]
+starts = 2026-11-06
+ends = 2027-02-15
+cap_exempt = true

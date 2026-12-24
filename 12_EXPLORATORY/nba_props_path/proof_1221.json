@@ -1,0 +1,59 @@
+{
+ "slate": "26DEC21",
+ "archive": "prices_2026-12-21.jsonl",
+ "rows_by_stat": {
+  "threes": 567,
+  "assists": 428,
+  "points": 518,
+  "rebounds": 566
+ },
+ "rows": 2079,
+ "no_quote_before_tip": 0,
+ "leaves": {
+  "player_type": {
+   "known": 1928,
+   "unknown: no_pam_record": 120,
+   "unknown: name_not_matched": 31
+  },
+  "role": {
+   "known": 2048,
+   "unknown: name_not_matched": 31
+  },
+  "opp_defence": {
+   "known": 2079
+  },
+  "fav": {
+   "known": 2079
+  },
+  "mate_out": {
+   "known": 1956,
+   "unknown: team_not_in_report_or_lineups": 123
+  },
+  "usage_trend": {
+   "known": 1944,
+   "unknown: fewer_than_6_games": 104,
+   "unknown: name_not_matched": 31
+  },
+  "minutes_role": {
+   "known": 1966,
+   "unknown: no_value": 113
+  },
+  "out_list": {
+   "known": 1956,
+   "unknown": 123
+  },
+  "star_out": {
+   "False": 1003,
+   "True": 953,
+   "None": 123
+  },
+  "arm": {
+   "none (no star or key teammate out)": 943,
+   "NO_BET": 1136
+  },
+  "usg_basis": {
+   "full": 2079
+  }
+ },
+ "peak_rss_mb": 189.5
+}

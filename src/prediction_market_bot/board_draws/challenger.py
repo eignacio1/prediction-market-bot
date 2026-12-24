@@ -53,7 +53,7 @@ FIELDS = {
     "draws": "model_id, seed, n, as_of, inputs_stamp of the GameDraws read", "dual": "router.DualRoute.record() (serving + engine route)",
     "yes_bid": "book at build time", "yes_ask": "book at build time", "orders": "always false", "kelly_fraction": "always 0",
     "mid": "mid of a two-sided book (NFL player rows, W175.1; else None)", "arm": "NFL player rows: NO_BET (no rule is tested); else None",
-    "arm_reason": "why that arm", "candidate_arms": "ride | fade | model | rest -> side and the price it would pay; logged, never ordered",
+    "arm_reason": "why that arm", "context": "W176.4 player-prop context (player type, role, who is out); None unless PM_PROPS_CONTEXT is on; logged only", "candidate_arms": "ride | fade | model | rest -> side and the price it would pay; logged, never ordered",
     "band_reason": "why band is None: no_tip | started | outside_band_windows",
     # --- v2 ---
     "anchored_p": "engine P(yes) with the draws re-weighted to the market's quotes (None until an anchor_fn is given, or status != ok)",
@@ -125,7 +125,7 @@ PROP_SHAPE_KEYS = ("prop_shape", "prop_shape_evidence", "prop_shape_route", "pro
 # W175.1: what an NFL player-prop row carries about its own decision (None on every other row)
 DECISION_KEYS = ("mid", "arm", "arm_reason", "candidate_arms", "band_reason")
 ARM_SPORTS = ("nfl",)
-V2_ONLY = DECISION_KEYS + ("anchored_p", "anchored_mc_se", "anchor_status", "anchor_ess", "anchor_on", "quote_ts", "row_source", "engine_route_basis", "gap_route") + PROP_SHAPE_KEYS
+V2_ONLY = DECISION_KEYS + ("anchored_p", "anchored_mc_se", "anchor_status", "anchor_ess", "anchor_on", "quote_ts", "row_source", "engine_route_basis", "gap_route") + PROP_SHAPE_KEYS + ("context",)
 
 
 def quote_mid(bid, ask) -> Optional[float]:
@@ -314,7 +314,7 @@ def build_row(row: Mapping, draws, ev: Evidence, *, tier: Optional[str], now_iso
             "anchor_ess": None if anchored is None else float(getattr(anchored, "ess", 0.0)),
             "anchor_on": None if anchored is None else list(getattr(anchored, "anchored_on", ())), "quote_ts": quote_ts,
             "row_source": row_source, "engine_route_basis": basis, **psh, **prop_decision(row, leg, psh["prop_shape_p"]),
-            "gap_route": gap_route(s, ev, leg, route_p=route_p, engine_p=pe, anchored_p=ap)}
+            "gap_route": gap_route(s, ev, leg, route_p=route_p, engine_p=pe, anchored_p=ap), "context": None}
 
 
 def normalize_row(r: Mapping) -> dict:
@@ -369,7 +369,8 @@ def board_rows(markets: Iterable[Mapping], *, max_rows: int = MAX_BOARD_ROWS, ti
 
 def run(rows: Iterable[Mapping], draws_for: Callable[[str], object], ev: Evidence, *, tier_for: Callable[[Mapping], Optional[str]],
         now_iso: str, append: Callable[[dict], None], prev_mid_for: Callable[[Mapping], Optional[float]] = lambda r: None,
-        force: bool = False, anchor_fn: Optional[Callable] = None, row_source: str = "shadow", prop_shape_fn: Optional[Callable] = None) -> list:
+        force: bool = False, anchor_fn: Optional[Callable] = None, row_source: str = "shadow", prop_shape_fn: Optional[Callable] = None,
+        context_fn: Optional[Callable] = None) -> list:
     """Pure core. ``draws_for(game_key)`` returns that game's GameDraws or None (a sport's adapter, cached by the caller; this never
     simulates). OFF (the default) returns [] before reading a row. A malformed row records an ERROR row, never stops the batch.
     ``anchor_fn(draws, game_key, decision_ts) -> AnchoredDraws`` (161.2's ``quotes_at`` + ``anchor``), called once per game: with it the v2 anchor
@@ -379,6 +380,9 @@ def run(rows: Iterable[Mapping], draws_for: Callable[[str], object], ev: Evidenc
     row by its (sport, stat) route; None (the default, and the function's own OFF answer) leaves them None and the route unchanged."""
     if not (enabled() or force):
         return []
+    if context_fn is None:  # W176.4: None again unless PM_PROPS_CONTEXT is on; logged only
+        from ..decision_trees.props_context_data import context_fn as _props_context_fn
+        context_fn = _props_context_fn()
     out = []
     anch: dict = {}                                            # one game's anchor in hand at a time, like the draws
     for r in rows:
@@ -400,8 +404,14 @@ def run(rows: Iterable[Mapping], draws_for: Callable[[str], object], ev: Evidenc
                     ps = prop_shape_fn(d, leg, now_iso)
                 except Exception as e:  # noqa: BLE001  (a shape failure is a status on the row, not a lost row)
                     ps = {"shape": None, "evidence_id": None, "route_status": None, "p": None, "status": f"error:{type(e).__name__}"}
-            out.append(build_row(r, d, ev, tier=tier_for(r), now_iso=now_iso, prev_mid=prev_mid_for(r), anchored=a, anchor_error=aerr,
-                                 row_source=row_source, prop_shape=ps))
+            row = build_row(r, d, ev, tier=tier_for(r), now_iso=now_iso, prev_mid=prev_mid_for(r), anchored=a, anchor_error=aerr,
+                            row_source=row_source, prop_shape=ps)
+            if context_fn is not None and leg.kind == "player":
+                try:
+                    row["context"] = context_fn(r["market_ticker"], now_iso)
+                except Exception as e:  # noqa: BLE001  (context never costs the row)
+                    row["context"] = {"error": type(e).__name__}
+            out.append(row)
         except Exception as e:  # noqa: BLE001  (logged as data; one bad row must not drop the rest)
             out.append({"schema": SCHEMA, "ts": now_iso, "ticker": r.get("market_ticker"), "error": f"{type(e).__name__}: {e}"[:200],
                         "row_source": row_source, "orders": False, "kelly_fraction": 0})

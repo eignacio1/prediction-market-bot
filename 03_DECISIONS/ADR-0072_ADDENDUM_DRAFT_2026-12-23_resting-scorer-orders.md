@@ -21,13 +21,15 @@ ADR-0072 and its 2026-11-12 addendum cancel a demo order after `DEMO_FILL_CANCEL
 | Overlap | Skips a contract any other order already exists on. |
 | Cancel on restart | Intent is logged with the client order id before submit. Each run lists resting orders, cancels its own that are due, and cancels orphans matched to a logged intent. It never cancels another stream's order. |
 | Switch off / uninstall | `off` cancels everything this stream has resting on the next run; uninstall runs `--cancel-all` before removing the cron line. |
-| Kill switch | Global or shadow-band halt stops new orders. |
+| Kill switch | Global or shadow-band halt stops new orders, and the next run (every 5 min) cancels everything this stream has resting (W176.5). |
+| Venue-side expiry | Each order carries `expiration_time` = start - 5 min (W176.5), so it leaves the book if the box or cron stops. |
 | Host | `demo_host_ok()`; any other host is refused. |
 
 ## Known exposure
 
-- If the box or the cron stops, resting demo orders stay until the venue closes the market. Demo money only. The stream sets no venue-side expiry: the adapter's `submit_order` was not changed.
-- A kill-switch halt stops posting; it does not by itself cancel what already rests (the `off` switch or `--cancel-all` does). **Window ruling needed:** whether a halt must also cancel (NFR-03 says every component halts in 60 s; this component's next run is up to 5 minutes later).
+- A halt cancels on the stream's next run, up to 5 minutes later, not inside NFR-03's 60 seconds. **Window ruling needed** on whether that is enough for a $1 demo bid.
+- `expiration_time` is in Kalshi's published V2 request schema (`CreateOrderV2Request`, docs.kalshi.com/openapi.yaml, read 2026-12-23) and is tested against a fake venue only. No demo order has been sent with it: the first placed order's readback is the check.
+- The adapter change is an optional argument; with it absent the request body is unchanged, so no other stream's order differs.
 
 ## Not changed
 

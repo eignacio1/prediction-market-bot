@@ -152,6 +152,16 @@ evidence = "12_EXPLORATORY/nba_applied_w110/RESULT_W110_2.md"
 # Granularity index: split = crew FTA/foul deviation decile; rank = shrunk crew rate vs league mean before that date; matchup cross = crew x team FT-drawing style (not built);
 # market map = total (FTA channel) only; application = none (live crew route unverified, GG-1390; Kalshi NBA rows underpowered).
 
+[[factor]]
+id = "B14"
+factor_class = "NBA-14"
+name = "Floor value: the ten players on the court (shrunk player off / def ratings plus role counts); logged only"
+source = "src/prediction_market_bot/nba_engine/floor_state.py (book built by 12_EXPLORATORY/nba_floor/floor.py from the free NBA event store)"
+engine_slot = "in-game floor state"
+stage = "interpreted"
+evidence = "12_EXPLORATORY/nba_floor/RESULT_W176_3.md"
+# W176.3: held-out 2025-26 possessions beat team season averages (MSE gain 0.00153 [0.00121, 0.00184]). Leaf T4-LINEUP: winner mid toward the gap 0.00c [-0.37, +0.37], 160 games. Hypothesis closed, parked for R&D; no bet, no arm.
+
 [[cell]]
 market = "nba_player_points"
 band = "T4"

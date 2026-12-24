@@ -41,6 +41,13 @@ Session-start scans caught `decisions_logged: false`. They did not catch "this v
 > signal — no severity was invented. See DECISION_LOG.md 2026-08-05 for the full
 > rationale and the pre/post OPEN-count assertion that gated this merge.
 
+### GG-2174 — NBA injury and box sources leave the props context thin: official reports refused for Jan-Apr 2026, API-NBA box rows have no free throws or turnovers
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-23 · W176.4 · **Pillar:** DEPTH (D6)
+**What:** all 520 fetches of the official NBA injury PDFs for Jan-Apr 2026 failed at the host (SSL EOF from ak-static.cms.nba.com), so the teammate-out price test covers 2025-10-21 to 12-21 only. Box games appended from `nba_apisports` carry no free-throw or turnover fields, so usage on the row falls back to a shots-only basis (`usg_basis: shots`; it finds 91% of the same star outs, `12_EXPLORATORY/nba_props_path/results_usg_basis.json`). Not checked: whether the box itself can fetch the reports.
+**Fix:** not applied. A refusing host is not routed around (DOCTRINE §8). Use the box's own cached reports and the Muse injury family going forward; register a permitted free source for the history if one exists.
+**Close when:** a box readback shows injury reports cached for a game day, and the share of rows on `usg_basis: shots` is reported.
+
 ### GG-014 — Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 
 **Status:** PARTIALLY RESOLVED · **Severity:** UNSPECIFIED
@@ -1779,6 +1786,7 @@ W139.1, 2026-12-04. Box read 01:34Z, game kicked off 01:15Z. (1) `nfl_injury_sna
 
 **SW-12 update (2026-12-23), status stays OPEN.** A permitted source exists and is the venue: Kalshi's public `/live_data/milestone/{id}` (score, clock, down, distance, yard line, possession) and `/game_stats` (plays). Read on finished NFL, NBA and NHL games; no live game read yet. W176.1 builds the reader and the switch. "FLOW source search: none found" above is superseded.
 
+**W176.1 update (2026-12-23), status stays OPEN; nothing switched on, nothing installed.** A permitted source exists: Kalshi's own live data carries score, clock, down, distance, possession and plays (`kalshi_live.py`). `PM_NFL_INPLAY_SOURCE=kalshi` is built and default unchanged; the flip is prepared, not applied (`12_EXPLORATORY/nfl_inplay_switch/patches/flip_k_kalshi.patch`, addendum EXP-NFLINPLAY-004 draft). Period scores matched an independent source on 30 of 30 NFL games. Finished games stamped `first_seen` have unusable play clocks (20 of 30). Live NFL delay not measured: no NFL game while the block ran. Close when: a live game has produced rows from the chosen source.
 
 ### GG-2038 — Legacy NBA paper paths and the lineup-window capture hit the ESPN 403 and say nothing (W139.1)
 **Status:** OPEN · **Severity:** LOW
@@ -2011,3 +2019,16 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix:** not applied. EXP-044c stays frozen and untouched. Build a separate arm: this season's rotation from the box's player file, plus tonight's injury report, feeding the board engine that prices games, props and the trees.
 **Close when:** a live NBA price moves because of tonight's injury report using this season's rotation, on a box row.
 
+### GG-2171 — two demo order paths have no permit and no per-game limit
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-23 · W176.6 · **Pillar:** EXECUTION (E2)
+**What:** `c5_execution/shadow_flat_stake.maybe_place` submits its own order when arm orders are off, and for unrouted rows when they are on; `c5_execution/paper_trader.py` submits for the paper runners (crons `live` in RUNTIME_REGISTRY; whether they place orders now was not checked). Neither calls `order_permit_io.check`, so under `PM_ORDER_PERMIT=on` both still order. Shadow orders are counted against a game's limit; paper_trader orders are not (they are in no log the permit reads). `scorer_rest_orders.py` (176.5's file) has a permit entry and no call yet. Neither ungated path can be part of a real-money case.
+**Fix:** not applied: none of the three files is W176.6's. The calls are in `12_EXPLORATORY/order_permit/RESULT_W176_6.md`.
+**Close when:** every `submit_order` call in the table calls the permit or is removed.
+
+### GG-2173 — the ESPN and API-Sports in-play paths can never price a Rams or Jaguars market
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-23 · W176.1 · **Pillar:** BREADTH (B4)
+**What:** `scripts/run_nfl_inplay_shadow.py` maps game codes through `KALSHI_CODE` (LAR to LA, JAC to JAX) and compares them with the raw team code in the Kalshi ticker, which is LAR and JAC (`KXNFLGAME-26SEP27LARDEN`, `...26OCT04JACCIN`). `event_ticker()` would also build LA / JAX tickers Kalshi does not have. Read from code and real tickers; not seen in box rows. The new kalshi path maps both sides and is not affected.
+**Fix:** not applied (outside W176.1: the ESPN and API-Sports paths stay byte-identical).
+**Close when:** a Rams and a Jaguars game produce priced rows on whichever of those paths is kept, or both paths are removed.

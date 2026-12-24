@@ -1,0 +1,22 @@
+{
+ "live_data": {
+  "details": {
+   "away_points": 124,
+   "home_points": 125,
+   "last_event_created_ts": 1761101989,
+   "last_event_is_timeout": false,
+   "last_play": "End of 2nd OT.",
+   "last_updated_ts": 1771574689,
+   "period": 6,
+   "period_remaining_time": "00:00",
+   "period_type": "quarter",
+   "possession": "",
+   "score_last_updated_ts": 1761101810,
+   "status": "closed",
+   "widget_status": "finished",
+   "winner": "583ecfff-fb46-11e1-82cb-f4ce4684ea4c"
+  },
+  "milestone_id": "2df2342a-337c-41ef-ab69-b6c19d4679e4",
+  "type": "basketball_game"
+ }
+}

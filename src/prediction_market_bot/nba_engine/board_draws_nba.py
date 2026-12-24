@@ -15,12 +15,16 @@ Point in time. Every input is stamped ``name -> (source, timestamp)``; ``build_g
 after ``as_of`` or ``as_of`` is not before the tip. The result's ``inputs_stamp`` is the contract's ``{name: "source @ timestamp"}``.
 
 Draws are the engine's raw distribution (no Platt: v4's recipe fits none), team scores from ``engine_v2.simulate`` with the ties it
-leaves behind broken here (v2 adds +1 to home only when its flip says so; 1.5% of draws stay tied and home ML + away ML sum to 0.985, GG-2083). v2 is not edited. Places no order, reads no ledger, does no I/O.
+leaves behind broken here (v2 adds +1 to home only when its flip says so; 1.5% of draws stay tied and home ML + away ML sum to 0.985, GG-2083). v2 is not edited. Places no order, reads no ledger.
+
+Periods (W176.2). With ``PM_NBA_PERIODS=1`` (default OFF) the regulation part of the same draws is split into quarters and halves by
+``rest_of_game.periods_from_final`` (reads its committed segment table); no full-game or player draw moves. OFF, the board does no I/O.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 from dataclasses import dataclass, field, replace
 from datetime import datetime
 from typing import Mapping, Optional
@@ -29,7 +33,7 @@ import numpy as np
 
 from prediction_market_bot.board_draws.adapters import from_nba
 from prediction_market_bot.board_draws.contract import GameDraws
-from prediction_market_bot.nba_engine import engine_v2 as V, engine_v3 as V3, engine_v4 as V4, engine_v4_pam as VP, joint as J
+from prediction_market_bot.nba_engine import engine_v2 as V, engine_v3 as V3, engine_v4 as V4, engine_v4_pam as VP, joint as J, rest_of_game as R
 
 MODEL_ID = "nba_board_v4_pam_w160_2a"
 DEFAULT_DRAWS = 4000
@@ -153,6 +157,9 @@ def build_game_draws(inp: GameInputs, model: MeansModel, joint_version: str = J.
     m, t, source, why = team_means(model, inp.means)
     seed = _seed(inp)
     h, a = V.simulate(model.params, m, t, model.n_draws, seed=seed)
+    periods = None
+    if os.environ.get("PM_NBA_PERIODS", "") == "1":                     # split BEFORE ties are broken: halves and quarters exclude OT
+        periods = R.periods_from_final(R.load_table(), h, a, m, t, seed=seed + 3)
     h, a = _break_ties(h, a, np.random.default_rng(seed + 2))
     margin_abs = np.abs(h - a)
     rng = np.random.default_rng(seed + 1)
@@ -168,8 +175,10 @@ def build_game_draws(inp: GameInputs, model: MeansModel, joint_version: str = J.
     if joint_version != J.DEFAULT_VERSION:
         stamp["joint_version"] = joint_version
     stamp["mean_margin_total"] = f"{m:.4f} / {t:.4f}"
+    if periods is not None:
+        stamp["periods"] = f"{R.MODEL_ID} table {R.table_id(R.load_table())}"
     return from_nba(h, a, {"home": (inp.home_names, jd["home"]), "away": (inp.away_names, jd["away"])}, seed=seed, model_id=MODEL_ID,
-                    game_id=inp.game_id, as_of=inp.as_of.isoformat(), inputs_stamp=stamp)
+                    game_id=inp.game_id, as_of=inp.as_of.isoformat(), inputs_stamp=stamp, periods=periods)
 
 
 class BoardDrawsCache:
@@ -227,6 +236,7 @@ def coverage(g: GameDraws, player: Optional[str] = None) -> dict:
     return out
 
 
+# The three period families are missing only while PM_NBA_PERIODS is OFF; ``coverage`` tests the draws it is given either way.
 MISSING_STAT = {"player_steals": "steals", "player_blocks": "blocks", "player_stocks": "steals + blocks", "player_free_throws": "free throws made",
                 "1H_spread": "first-half score (period draws)", "1H_total": "first-half score (period draws)",
                 "1Q_total": "first-quarter score (period draws)"}
