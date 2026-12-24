@@ -18,6 +18,7 @@ BASE = "https://api.elections.kalshi.com/trade-api/v2"
 STALE_PLAY_S = 300.0
 STALE_FETCH_S = 90.0
 CLOCK_MIN_S, CLOCK_MAX_S = 2 * 3600, 5 * 3600
+CLOCK_MAX_GAP_S = 2700.0
 
 SPORTS: dict[str, dict[str, Any]] = {
     "NFL": {"milestone": "football_game", "type": "football_game", "league": "NFL", "periods": 4, "period_s": 900,
@@ -268,11 +269,13 @@ def period_scores(plays: list[Play]) -> list[tuple[int, int]]:
 
 
 def clock_usable(plays: list[Play]) -> bool:
-    """A game's wall clock is usable only if first-to-last play is 2 to 5 hours and it never runs backwards."""
+    """A game's wall clock is usable only if first-to-last play is 2 to 5 hours, it never runs backwards and no two
+    consecutive plays are more than CLOCK_MAX_GAP_S apart (finished games stamped `first_seen` pack most plays into under an
+    hour and jump hours to the last ones, which passes a span-only test)."""
     ts = [p.wall_clock for p in plays if p.wall_clock is not None]
     if len(ts) < 2 or len(ts) < 0.9 * len(plays):
         return False
-    return CLOCK_MIN_S <= ts[-1] - ts[0] <= CLOCK_MAX_S and all(b >= a for a, b in zip(ts, ts[1:]))
+    return CLOCK_MIN_S <= ts[-1] - ts[0] <= CLOCK_MAX_S and all(0 <= b - a <= CLOCK_MAX_GAP_S for a, b in zip(ts, ts[1:]))
 
 
 def on_floor(payload: dict) -> Optional[tuple[list[str], list[str]]]:

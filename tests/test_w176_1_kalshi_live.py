@@ -92,10 +92,11 @@ def test_blank_row_is_counted_and_any_other_clockless_row_fails():
 def test_clock_usable_needs_two_to_five_hours_and_never_backwards():
     def plays(*stamps):
         return [kl.Play(1, 0, 0, 0, "", s, "x", "", "", 0, 0, "", i) for i, s in enumerate(stamps)]
-    assert kl.clock_usable(plays(0.0, 4000.0, 9000.0))
+    assert kl.clock_usable(plays(0.0, 2500.0, 5000.0, 7500.0))
     assert not kl.clock_usable(plays(0.0, 1000.0, 2600.0))                 # under two hours
     assert not kl.clock_usable(plays(0.0, 9000.0, 8999.0))                 # backwards
     assert not kl.clock_usable(plays(0.0, 9000.0, None, None))             # too few stamped
+    assert not kl.clock_usable(plays(0.0, 1500.0, 3000.0, 13000.0))         # one jump of hours
 
 
 def test_pregame_line_from_the_ladder():

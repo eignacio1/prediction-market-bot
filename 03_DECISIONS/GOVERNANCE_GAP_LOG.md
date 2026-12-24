@@ -1779,6 +1779,7 @@ W139.1, 2026-12-04. Box read 01:34Z, game kicked off 01:15Z. (1) `nfl_injury_sna
 
 **SW-12 update (2026-12-23), status stays OPEN.** A permitted source exists and is the venue: Kalshi's public `/live_data/milestone/{id}` (score, clock, down, distance, yard line, possession) and `/game_stats` (plays). Read on finished NFL, NBA and NHL games; no live game read yet. W176.1 builds the reader and the switch. "FLOW source search: none found" above is superseded.
 
+**W176.1 update (2026-12-23), status stays OPEN; nothing switched on, nothing installed.** A permitted source exists: Kalshi's own live data carries score, clock, down, distance, possession and plays (`kalshi_live.py`). `PM_NFL_INPLAY_SOURCE=kalshi` is built and default unchanged; the flip is prepared, not applied (`12_EXPLORATORY/nfl_inplay_switch/patches/flip_k_kalshi.patch`, addendum EXP-NFLINPLAY-004 draft). Period scores matched an independent source on 30 of 30 NFL games. Finished games stamped `first_seen` have unusable play clocks (20 of 30). Live NFL delay not measured: no NFL game while the block ran. Close when: a live game has produced rows from the chosen source.
 
 ### GG-2038 — Legacy NBA paper paths and the lineup-window capture hit the ESPN 403 and say nothing (W139.1)
 **Status:** OPEN · **Severity:** LOW
@@ -2002,3 +2003,10 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **What:** on a slate saved 12-23, two flexed games on stale schedule dates lost 935 open markets to `no_draws` (run on the Mac, `12_EXPLORATORY/nfl_props_live/RESULT_W175_1.md`). The props chain is installed on the box; the box copy of the schedule was not checked.
 **Fix:** not applied. Refresh the schedule before the producer step, or match a game by teams and week when the date misses.
 **Close when:** a box run shows both games of a flexed week drawn, or the loss is shown not to happen there.
+
+### GG-2171 — the ESPN and API-Sports in-play paths can never price a Rams or Jaguars market
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-23 · W176.1 · **Pillar:** BREADTH (B4)
+**What:** `scripts/run_nfl_inplay_shadow.py` maps game codes through `KALSHI_CODE` (LAR to LA, JAC to JAX) and compares them with the raw team code in the Kalshi ticker, which is LAR and JAC (`KXNFLGAME-26SEP27LARDEN`, `...26OCT04JACCIN`). `event_ticker()` would also build LA / JAX tickers Kalshi does not have. Read from code and real tickers; not seen in box rows. The new kalshi path maps both sides and is not affected.
+**Fix:** not applied (outside W176.1: the ESPN and API-Sports paths stay byte-identical).
+**Close when:** a Rams and a Jaguars game produce priced rows on whichever of those paths is kept, or both paths are removed.

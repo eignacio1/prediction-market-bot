@@ -1,0 +1,21 @@
+{
+ "polls": 600,
+ "state_errors": 0,
+ "minutes": 30.0,
+ "new_plays": 17,
+ "stamp_sources": {
+  "first_seen": 17
+ },
+ "seen_lag_s": {
+  "p50": 3.4,
+  "p90": 7.6,
+  "max": 8.4,
+  "min": 1.2
+ },
+ "score_changes": 2,
+ "score_changes_with_3c_move": 1,
+ "move_vs_seen_s": [
+  -28.2
+ ],
+ "move_vs_seen_median_s": -28.2
+}

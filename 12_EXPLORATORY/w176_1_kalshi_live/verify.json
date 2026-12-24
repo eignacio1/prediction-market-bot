@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-23T22:34:52.719863Z",
+ "run_utc": "2026-12-24T01:03:20.374678Z",
  "NFL": [
   {
    "event": "KXNFLGAME-26SEP09NESEA",
@@ -870,7 +870,7 @@
    },
    "wall_clock_source": [],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 3.86
   },
   {
@@ -938,7 +938,7 @@
     "first_seen"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 3.57
   },
   {
@@ -1006,7 +1006,7 @@
     "first_seen"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 4.22
   },
   {
@@ -1074,7 +1074,7 @@
     "first_seen"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 3.61
   },
   {
@@ -1141,7 +1141,7 @@
     "first_seen"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 3.68
   },
   {
@@ -1209,7 +1209,7 @@
     "first_seen"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 3.31
   },
   {
@@ -1285,7 +1285,7 @@
     "first_seen"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 4.07
   },
   {
@@ -1352,7 +1352,7 @@
     "first_seen"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 3.54
   },
   {
@@ -1420,7 +1420,7 @@
     "first_seen"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 3.63
   },
   {
@@ -1496,7 +1496,7 @@
     "first_seen"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 3.63
   },
   {
@@ -1564,7 +1564,7 @@
     "provider"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 3.26
   },
   {
@@ -1633,7 +1633,7 @@
     "provider"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 3.79
   },
   {
@@ -1701,7 +1701,7 @@
     "provider"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 2.98
   },
   {
@@ -1768,7 +1768,7 @@
     "first_seen"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 3.39
   },
   {
@@ -1902,7 +1902,7 @@
     "first_seen"
    ],
    "plays_without_stamp": 0,
-   "clock_usable": true,
+   "clock_usable": false,
    "span_h": 3.65
   },
   {
@@ -4247,7 +4247,7 @@
   "final_match": 30,
   "ref_events": 4469,
   "missing": 19,
-  "clock_usable": 25,
+  "clock_usable": 10,
   "providers": {
    "null": 10,
    "statsperform": 20
