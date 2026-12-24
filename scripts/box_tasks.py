@@ -432,6 +432,7 @@ TASKS: dict[str, str] = {
     "running_inventory_read": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 env {PY} scripts/running_inventory_read.py",
     "path_trace_read": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 env {PY} scripts/path_trace.py --last 20 --fills",  # W172.5, read-only, TO RUN outside 16Z-04Z: the newest 20 settled NBA shadow decisions, one line per DOCTRINE section 1 layer (MISSING names the file); authenticated GET /portfolio/fills joined on order_id; the result line is SEALED for every frozen test's own population (exec_backfill/sealed.py), no P&L; writes nothing
     "order_permit_replay_read": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 env {PY} 12_EXPLORATORY/order_permit/replay.py --days 7",  # W176.6, read-only, TO RUN outside 16Z-04Z: the last 7 days of demo orders by stream / permit / test and each night's worst 1% before and after the permit; counts and dollars at risk only, no fill / settlement / outcome field; writes nothing
+    "exit_manager_log_read": "tail -n 5 logs/exit_manager.log 2>&1; tail -n 80 logs/exit_manager/decisions.jsonl 2>&1; tail -n 20 logs/exit_manager/closes.jsonl 2>&1",  # W177.3, read-only
 }
 
 _REDACT = [
