@@ -2065,3 +2065,12 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Reach:** every caller of `lineup_rows`: `board_draws/box_sources.py` (the board engine's lineup) and, on the box, whatever else reads it. Not checked on the box.
 **Fix:** not applied to the shared reader (not W177.5's file; fixing it changes what the board engine prices). The in-play recorder translates the names itself (`run_nba_inplay_shadow.read_lineups`), with a test.
 **Close when:** `lineup_rows` returns the games of a real vendored file, with a test built from that file's format, and a box row shows it.
+
+### GG-2182 — the study injury-report parser cuts some surnames
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-24 · W177.6 · **Pillar:** DEPTH (D5)
+**What:** `12_EXPLORATORY/20261012_nba_points_minutes/injury_parse.py` output carries some names without their surname ("giannis", "franz",
+"lauri"). About 28-30% of 2025-26 Out entries match no box name; some of those are players absent all season. Studies that match Out names
+exactly miss the cut ones. Whether the box's own reader has the same fault was not checked.
+**Fix:** not applied. The W177.6 judge matches a cut name only when unique on the roster.
+**Close when:** the parsed names match the box roster for every Out entry of a player who is on it, or each study's use is shown unaffected.

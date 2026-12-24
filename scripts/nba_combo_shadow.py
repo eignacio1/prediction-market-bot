@@ -60,7 +60,7 @@ _MON = {m: i for i, m in enumerate(["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "J
 
 def _c2_sha() -> str:
     from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2
-    return C2.MODEL_SHA256
+    return C2.means_sha256()
 
 
 PLAYER_MEANS_SHA256 = _c2_sha()
@@ -149,14 +149,17 @@ def make_forecaster(raw: Path, now: datetime):
     from run_nba_engine_props_shadow import _c1_out_lookup, load_tips
     from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2
     from prediction_market_bot.pregame_shadow import nba_engine_props_forecaster as F
-    games, pl, att = {}, defaultdict(list), defaultdict(list)
+    games, pl, att = {}, defaultdict(list), C2.Attempts()
     for key, game in store_games(raw / "box.json"):
         g1, p1 = F.parse_box({key: game})
         games.update(g1)
         for k, v in p1.items():
             pl[k] += v
-        for k, v in C2.parse_attempts({key: game}).items():
+        one = C2.parse_attempts({key: game})
+        for k, v in one.items():
             att[k] += v
+        for k, v in one.fg.items():          # W177.6: (2PA, 3PA) rows for the shot matchup switch
+            att.fg.setdefault(k, []).extend(v)
     fc = C2.NBAEnginePropsC2(games, pl, load_tips(raw / "tips.json"), None, att)
     fc.out_lookup = _c1_out_lookup(fc)
     return fc
