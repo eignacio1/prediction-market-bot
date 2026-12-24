@@ -1950,3 +1950,4 @@
 | 2026-12-24T02:25:22Z | W176.4 | MERGED: NO — PR #907, branch `session/20261223T222123Z-w176-4-nba-props-context` awaiting merge (HEAD ea32a61) — W176.4: NBA prop rows carry type, role, who is out; teammate price test not cleared, so NO_BET logged. |
 | 2026-12-24T15:03:16Z | W177.2 | W177.2 combined reason score (router layer PM_REASON_SCORE, default OFF). PURPOSE: DEPTH D5(b) + D6 layers 3-4 |
 | 2026-12-24T15:04:11Z | W177.1, GG-2172, GG-2174 | W177.1 NBA who-plays: availability factors + late re-price. PURPOSE: DEPTH D4/D5(b), GG-2172 |
+| 2026-12-24T15:04:28Z | W177.3 | STANDARD: W177.3 exit rules + exit manager (T4-EXIT) — one deliverable: RESULT_W177_3.md. PURPOSE: EXECUTION (EL-02) |
