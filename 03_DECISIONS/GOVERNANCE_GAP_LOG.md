@@ -47,6 +47,7 @@ Session-start scans caught `decisions_logged: false`. They did not catch "this v
 **What:** all 520 fetches of the official NBA injury PDFs for Jan-Apr 2026 failed at the host (SSL EOF from ak-static.cms.nba.com), so the teammate-out price test covers 2025-10-21 to 12-21 only. Box games appended from `nba_apisports` carry no free-throw or turnover fields, so usage on the row falls back to a shots-only basis (`usg_basis: shots`; it finds 91% of the same star outs, `12_EXPLORATORY/nba_props_path/results_usg_basis.json`). Not checked: whether the box itself can fetch the reports.
 **Fix:** not applied. A refusing host is not routed around (DOCTRINE §8). Use the box's own cached reports and the Muse injury family going forward; register a permitted free source for the history if one exists.
 **Close when:** a box readback shows injury reports cached for a game day, and the share of rows on `usg_basis: shots` is reported.
+**Update 12-24 (SW-12, wave auditor):** the January to April 2026 reports are in git: `12_EXPLORATORY/20261013_nba_games_availability/inj2026/` (114 day files, 2025-12-22 to 2026-04-14). W176.4's `price.py` read only the older folder. Its price test (62 quoted player-games) can be rerun on the full season. Still open: the missing free throws and turnovers.
 
 ### GG-014 — Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 

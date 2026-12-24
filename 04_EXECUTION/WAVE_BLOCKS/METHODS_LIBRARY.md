@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 175.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 176.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -109,6 +109,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   minute only 30 to 43% of 6 h picks are still the same bet.
 - **Learned here:** score a resting bid on filled and unfilled rows side by side: in W175.4 the whole all-bids gain sat in the unfilled ones. A later mid is a sharper judge
   than settlement, but it deletes any gap between the mid and the truth: report both parts (Wave 176 audit). Take the gap and the move from different quotes.
+- **Learned here (W176):** size the detectable effect from the fit half's per-game sd before the look (0.6c here, not the 2c guessed); score a pull rule per bid PLACED, not per fill: both rules that improved the fills lost value through the fills they removed.
 
 ## M4 Multiple testing and sequential evidence
 - **Discipline:** statistical inference. **Evidence standard:** error control stated before the data.
@@ -182,6 +183,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here:** to ask who pays, score both sides of every print: gross must sum to zero, then fees decide (W172.1). Price a reaction
   test at a quote taken AFTER the jump (W172.3). Always reread the result without its best three games (W172.1).
   A gain makers had on small in-game prints does not carry to a taker before the game (W173.2).
+- **Learned here (W176):** at NBA half time the winner mid did not move toward a score-and-clock price, so a gap there needs information the market lacks. Early-season KXNBAPTS lists 1 to 5 players a game: count quoted rows before sizing a props news test (62 of 854).
 
 ## M8 Sizing and risk (research only; Kelly 0 until G6)
 - **Discipline:** decision theory and risk. **Evidence standard:** ruin probability by bootstrap (ADR-0048).
@@ -194,6 +196,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here:** a half with no disaster game gives a tight, happy interval: show the other half and the uncapped loss beside it (W174.4).
 - **Learned here:** report the average of the worst 1% beside the 1-in-100 night, and compare any sizing cut with simply betting less by the same
   amount (W173.5).
+- **Learned here (W176):** a ticket-count limit misses same-game links; cap the game's simulated worst 1%.
 
 ## M9 Data engineering on a 1 GB box
 - **Discipline:** systems engineering. **Evidence standard:** measured peak memory and time, on the box, per step.
@@ -274,3 +277,4 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - each requirement traced from spec to code to test.
 - **Reference class:** the five Muse feeds that failed intake in December (W126, W127).
 - **Failure modes:** "delivered" with no reader (35 Muse files); an id left open; a summary replacing the record it came from.
+- **Learned here (W176):** a venue's finished-game `first_seen` stamps are not event time; test the largest gap, not only span and order.

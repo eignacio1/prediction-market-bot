@@ -846,3 +846,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Found:** 281 NBA winner bets in "2 games" on the output, before anything was reported.
 - **Fixed:** the game comes from the ticker; a test uses the box's label shape; rerun. Void result named in the README.
 - **Rule:** none new. A box reader's fixture copies a real box row.
+
+## W152 - 2026-12-24 14:47Z (SW-12) - the Wave 177 draft would have judged the engine on its own training season
+- **What:** 177.1 told the terminal to score 2025-26 with coefficients fitted on 2024-2026, and called them "proven on unseen games". It also repeated W176.4's claim that the 2026 injury reports were missing; they are in git. Four more design faults across 177.2, 177.3, 177.5 (list in the wave's Audit line), and no owner for joining the six pieces.
+- **Found:** the wave auditor, before sending.
+- **Fixed:** all in the sent wave; the joined run is the window's step at the landing.
+- **Rule:** none new (rule 4: a claim traces to a fresh read). The train_seasons field was one line away.
