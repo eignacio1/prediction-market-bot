@@ -24,9 +24,11 @@ WAVE146_KEYS = ("PM_LEAF_MAP_NEXT", "PM_NBA_SETTLE_KALSHI_FALLBACK")   # SW-10: 
 WAVE148_KEYS = ("PM_NFL_V3_SPLITS",)   # W148.3: NFL v3 weather / matchup inputs + priced shift as logged-only router-row leaves (OFF until the window turns it on)
 # W176.4: the player-prop context column (props_context_data). Logged only.
 WAVE176_KEYS = ("PM_PROPS_CONTEXT",)
+# W177.6: shot matchup on the logged C2 player means (the demo-order stream is EXP-047 and never reads it).
+WAVE177_KEYS = ("PM_NBA_SHOT_MATCHUP",)
 # W174.6: DEAD names. No code reads them; turning one on does nothing. Kept so nothing is deleted. A build that wires one removes it from here.
 DEAD_KEYS = ("PM_SLATE_COVERAGE", "PM_LEAF_MAP_NEXT")
-LOGGING_KEYS = SPLIT_KEYS + (BOX_SOURCE_KEY,) + WAVE144_KEYS + WAVE145_KEYS + WAVE146_KEYS + WAVE148_KEYS + WAVE176_KEYS
+LOGGING_KEYS = SPLIT_KEYS + (BOX_SOURCE_KEY,) + WAVE144_KEYS + WAVE145_KEYS + WAVE146_KEYS + WAVE148_KEYS + WAVE176_KEYS + WAVE177_KEYS
 DEFAULT_PATH = Path(__file__).resolve().parents[3] / "deploy" / "demo_fill.env"
 _LINE = re.compile(r"^([A-Z0-9_]+)=(\S+)\s*$")
 

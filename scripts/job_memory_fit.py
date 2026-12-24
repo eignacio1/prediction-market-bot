@@ -41,6 +41,8 @@ AFTER = {
 # (inventory id, kind, MB, where the MB comes from, UTC hours it runs in).  kind: "new" process | "inside" a running job |
 # "off" = not sized (the reason is in the MB-source column).  W171.3 order first, then holds, then the memory-gated switches.
 ITEMS = [
+    ("install:cron|* 0-7,17-23 * * *|scripts/run_nba_inplay_shadow.py", "new", 131, "Mac, one-game replay (W177.5); every minute",
+     tuple(range(0, 8)) + tuple(range(17, 24))),
     ("install:cron|manual (default OFF, never scheduled)|scripts/board_draws_produce.py", "new", 168, "box, NHL dry run", BOARD),
     ("install:cron|manual (default OFF, never scheduled)|scripts/run_board_challenger.py", "new", 84, "Mac", BOARD),
     ("switch:PM_BOARD_CHALLENGER", "new", 84, "Mac, the challenge step", BOARD),
@@ -68,6 +70,7 @@ ITEMS = [
     ("switch:PM_PLACEMENT_BRANCH", "inside", None, "shadow runners", ALL),
     ("switch:PM_SAME_GAME_DRAWS", "inside", None, "shadow runners", ALL),
     ("switch:PM_SPLIT_NET", "inside", None, "shadow runners", ALL),
+    ("switch:PM_PAPER_STAKE", "inside", None, "shadow runners", ALL),
     ("switch:PM_SPLIT_POOLING", "inside", None, "weekly evidence run", (10,)),
     ("switch:PM_PAM_NFL_LOG", "inside", None, "run_pregame_shadow", ALL),
     ("switch:PM_NBA_ARCHIVE_ZONES", "inside", None, "NBA pregame runner", ALL),
@@ -80,6 +83,8 @@ ITEMS = [
     ("switch:PM_NHL_ARCHIVE_XG", "off", None, "retire (W171.3)", ()),
     ("switch:PM_ORDER_PERMIT", "inside", None, "order jobs (W176.6); never measured", ALL),
     ("switch:PM_SCORER_REST", "inside", None, "scorer_rest_orders; never measured", ALL),
+    ("switch:PM_EXIT_STREAMS", "inside", None, "exit_manager (W177.3); never measured", ALL),
+    ("switch:PM_EXIT_MODE", "inside", None, "exit_manager (W177.3); never measured", ALL),
 ]
 
 # the scheduled form of rows 1-2, at the three times the block asks about (11:00Z is no longer scheduled)

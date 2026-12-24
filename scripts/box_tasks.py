@@ -230,6 +230,8 @@ TASKS: dict[str, str] = {
     # W168.1: the daily producer + challenger line. The window runs the install (operator approved board_engines_install 12-21 18:36 PT).
     "board_engines_install": f"{PY} scripts/board_engines_install.py install",
     "board_engines_install_readback": f"{PY} scripts/board_engines_install.py readback",
+    # W177.1: one by-hand late pass with the switch on. Needs draws built with PM_NBA_WHO_PLAYS=on (else it prints no_inputs_file). No orders.
+    "board_nba_late_reprice_run": f"systemd-run --scope -q -p MemoryMax=150M -p MemorySwapMax=0 env PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on {PY} scripts/run_nba_late_reprice.py",
     "board_engines_read": f"{PY} scripts/run_board_engines.py --read",  # rows per sport per slate per step from the run log; reads no outcome
     "nba_combo_shadow_install": f"{PY} scripts/nba_combo_shadow_install.py install",
     "nba_combo_shadow_readback": f"{PY} scripts/nba_combo_shadow_install.py readback",
@@ -430,6 +432,12 @@ TASKS: dict[str, str] = {
     "running_inventory_read": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 env {PY} scripts/running_inventory_read.py",
     "path_trace_read": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 env {PY} scripts/path_trace.py --last 20 --fills",  # W172.5, read-only, TO RUN outside 16Z-04Z: the newest 20 settled NBA shadow decisions, one line per DOCTRINE section 1 layer (MISSING names the file); authenticated GET /portfolio/fills joined on order_id; the result line is SEALED for every frozen test's own population (exec_backfill/sealed.py), no P&L; writes nothing
     "order_permit_replay_read": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 env {PY} 12_EXPLORATORY/order_permit/replay.py --days 7",  # W176.6, read-only, TO RUN outside 16Z-04Z: the last 7 days of demo orders by stream / permit / test and each night's worst 1% before and after the permit; counts and dollars at risk only, no fill / settlement / outcome field; writes nothing
+    "exit_manager_log_read": "tail -n 5 logs/exit_manager.log 2>&1; tail -n 80 logs/exit_manager/decisions.jsonl 2>&1; tail -n 20 logs/exit_manager/closes.jsonl 2>&1",  # W177.3, read-only
+    # W177.5: NBA in-game recorder cron line (rows only, no order). Budget-gated, backs up the crontab first. NOT run without the operator's named approval.
+    "nba_inplay_install": f"{PY} scripts/nba_inplay_install.py install",
+    "nba_inplay_lineups_install": f"{PY} scripts/nba_inplay_install.py install-lineups",  # also turns on the vendored nba:lineups read for that one process
+    "nba_inplay_readback": f"{PY} scripts/nba_inplay_install.py readback",
+    "nba_inplay_uninstall": f"{PY} scripts/nba_inplay_install.py uninstall",
 }
 
 _REDACT = [

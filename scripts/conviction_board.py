@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The conviction board (EL-01): do our strongest opinions pay better than our weak ones, and on which part of the board?
 
-  python scripts/conviction_board.py --history   # results already in the repo (MLB 2026 game lines, NBA 2026 winners)
+  python scripts/conviction_board.py --history   # results already in the repo (MLB 2026 game lines, NBA 2026 winners), ranked on the gap,
+                                                 # then NBA game contracts ranked on the reason score (W177.2, out of sample)
   python scripts/conviction_board.py --box       # settled shadow rows on the box; a row a frozen test could own is dropped before it is read (sealed.py)
   add --json PATH to keep the numbers.
 
@@ -45,6 +46,26 @@ def history(hours: str = "6") -> list:
         out.append(cv.Candidate(r["date"], "NBA", "winner", r["game_id"], "KXNBAGAME-" + r["game_id"], float(r["p_t3"]), float(r["bid"]), float(r["ask"]),
                                 float(r["y"])))
     return out
+
+
+def reason_history(band: str = "T3") -> list:
+    """NBA game contracts with their out-of-sample reason score (12_EXPLORATORY/reason_score/oof_scores.csv.gz)."""
+    path = LAB / "reason_score" / "oof_scores.csv.gz"
+    out = []
+    for r in _csv_gz(path) if path.exists() else ():
+        if r["band"] == band:
+            out.append(cv.Candidate(r["date"], "NBA", r["family"], r["game"], r["ticker"], (float(r["bid"]) + float(r["ask"])) / 2,
+                                    float(r["bid"]), float(r["ask"]), float(r["y"]), float(r["score"])))
+    return out
+
+
+def report_score(cands: list, out: io.StringIO) -> dict:
+    s = cv.slices(cv.score_board(cands))
+    print(f"### Ranked by the reason score (NBA game contracts 60 min before tip, {len({c.game for c in cands})} games, out of sample)\n\n{HEAD}", file=out)
+    for k, v in s.items():
+        print(_line(k, v), file=out)
+    print("\nThis score failed its held-out test (W177.2): the rank is shown to be read, not to be followed.\n", file=out)
+    return s
 
 
 def box(shadow: Path, nhl: Path, counts: Counter) -> list:
@@ -163,6 +184,9 @@ def main(argv=None) -> int:
         print(out.getvalue())
         return 1
     res = report(cands, out)
+    scored = reason_history() if a.history else []
+    if scored:
+        res["reason score"] = report_score(scored, out)
     print(out.getvalue())
     if a.json:
         Path(a.json).write_text(json.dumps(res, indent=1, sort_keys=True))

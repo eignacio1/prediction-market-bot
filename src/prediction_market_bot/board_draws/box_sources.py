@@ -19,10 +19,12 @@ from __future__ import annotations
 
 import json
 import os
+from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
+from prediction_market_bot.atomic_io import atomic_write_text
 from prediction_market_bot.board_draws.producers import Game, ProducerSkip, utc
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -50,6 +52,7 @@ class NbaBoxSource:
     def __init__(self, raw: str, props_raw: str, current_dir: Optional[str] = None) -> None:
         self.raw, self.props_raw, self.current_dir = Path(raw), Path(props_raw), current_dir
         self._ctx: Optional[dict] = None
+        self.late: dict = {}          # W177.1: game_key -> the inputs record ``save_late`` writes
 
     def _load(self) -> dict:
         if self._ctx is None:
@@ -88,6 +91,11 @@ class NbaBoxSource:
         fc = self._forecaster(as_of)
         date = suffix_date(game.event)
         parsed = {"game_date": date, "home": game.home, "away": game.away}
+        from prediction_market_bot.nba_engine import who_plays as WP
+        if WP.enabled():
+            built = self._who_plays(game, as_of, date, fc, c, row)
+            if built is not None:
+                return built
         rosters, names = {}, {}
         for side, team in (("home", game.home), ("away", game.away)):
             ros, mu = fc.team_means(team, date, parsed, as_of)
@@ -108,6 +116,66 @@ class NbaBoxSource:
                            names["home"], names["away"], stamps)
         model = B.MeansModel(c["p"], c["centers"], None)
         return inp, model
+
+    def _who_plays(self, game: Game, as_of: datetime, date: str, fc, c: dict, row: dict):
+        """W177.1, PM_NBA_WHO_PLAYS. (GameInputs, MeansModel) with tonight's absences in both the team means and the player layer, or
+        None (stale box, no rotation, no report): the caller then builds exactly the switch-off draws. Either way the game's inputs are
+        kept in ``self.late[game_key]`` for the late pass, which ``save_late`` writes beside the draws."""
+        from run_nba_engine_props_shadow import SEASON_START
+        from prediction_market_bot.c1_signal_ingestion.nba_ingest import kalshi_code
+        from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import InjurySnapshots, norm_name
+        from prediction_market_bot.c1_signal_ingestion.nba_point_in_time import COMPLETION_BUFFER
+        from prediction_market_bot.nba_engine import joint as J, who_plays as WP
+        import pandas as pd
+        prior, table = WP.load_prior(), WP.load_share_table()
+        if not hasattr(self, "_box"):
+            self._box = json.loads((self.props_raw / "box.json").read_text())  # ledger-read-ok: the props box store, loaded whole by _forecaster too
+        parsed = {"game_date": date, "home": game.home, "away": game.away}
+        tip = game.tip_utc or self.tip_for(game)
+        if tip is None:                                              # no tip time, no report slot to read: the switch-off draws
+            return None
+        look, fc.out_lookup = fc.out_lookup, lambda *_a: ()          # the NO-ABSENCE means: absences are applied once, in compose
+        try:
+            means = {s: fc.team_means(getattr(game, s), date, parsed, as_of) for s in ("home", "away")}
+        finally:
+            fc.out_lookup = look
+        rec = dict(game_key=game.game_key, away=game.away, home=game.home, date=date, tip=tip.isoformat(), row=dict(row),
+                   params=asdict(c["p"]), centers=dict(c["centers"].mean), base={}, weights={}, through={}, why={}, redistribute={}, star={})
+        for side, team in (("home", game.home), ("away", game.away)):
+            ros, mu = means[side]
+            if not ros:
+                raise ProducerSkip("no_roster", team)
+            gone = WP.moved_on(fc.pl, team, date)                    # the forecaster's roster keeps a traded player on the old team
+            keep = [i for i, (_m, n, _r) in enumerate(ros) if norm_name(n) not in gone]
+            names = [ros[i][1] for i in keep]
+            rec["base"][side] = {"players": names, "mpg": [float(ros[i][0]) for i in keep], "mu": {s: [float(mu[s][i]) for i in keep] for s in J.STATS}}
+            got, rec["why"][side] = WP.side_rotation(team, date, fc.pl, prior, SEASON_START)
+            rec["weights"][side], rec["through"][side] = got if got else (None, None)
+            rec["redistribute"][side] = sorted(WP.recently_played(fc.pl, team, date))
+            rec["star"][side] = sorted(WP.stars(names, WP.usage(self._box, team, date, kalshi_code), table))
+        if None in rec["weights"].values():
+            return None
+        done = c["tg"][c["tg"]["tip_latest"] + COMPLETION_BUFFER <= pd.Timestamp(as_of)]
+        through = utc(done["tip_latest"].max().to_pydatetime()) if len(done) else as_of
+        box_ts = datetime.fromtimestamp((self.props_raw / "box.json").stat().st_mtime, timezone.utc)
+        rec["stamps"] = {"team_game_store": [f"{c['stamp_through'].name} + history", min(through, as_of).isoformat()],
+                         "v3_v4_frozen": [f"v3 {c['art']['sha256'][:12]} / v4 {c['art4']['sha256'][:12]}", FROZEN_THROUGH.isoformat()],
+                         "rosters": ["props C2 forecaster over box.json", min(box_ts, as_of).isoformat()]}
+        tonight = WP.news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
+        inp, model, meta = WP.compose(rec, prior, tonight, as_of, table)
+        rec["p"] = meta.get("p")                                       # None: no report yet, so any report re-prices the game
+        self.late[game.game_key] = rec
+        return None if inp is None else (inp, model)
+
+    def save_late(self, draws_path, draws) -> None:
+        """Write the inputs file the late pass reads beside a game's draws (only games built with the switch on)."""
+        rec = self.late.pop(draws.game_id, None)
+        fp = Path(draws_path).with_suffix(".inputs.json")
+        if rec is None:
+            fp.unlink(missing_ok=True)          # never leave an older build's inputs beside newer draws
+            return
+        rec.update(seed=draws.seed, n=draws.n, joint_version=draws.inputs_stamp.get("joint_version", "base"))
+        atomic_write_text(fp, json.dumps(rec, sort_keys=True))
 
     def _availability(self, game: Game, as_of: datetime, date: str, fc, rosters: dict):
         """W169.3, PM_NBA_AVAILABILITY (default off: None, rosters and stamps untouched). On: ``rosters`` is updated in place from the

@@ -1149,6 +1149,7 @@ alarm = "none: on-demand only (runs when a request is pushed); a request with no
 schedule = ""
 mirrors = []
 command = "box_tasks.yml"
+
 [[component]]
 key = "cron|2,22,42 * * * *|scripts/passyds_prekickoff_snapshot.py"
 kind = "cron"
@@ -1178,6 +1179,7 @@ alarm = "none (retired 2026-12-08: SW-10 D11, cron line removed by demo_fill_mar
 schedule = "4-54/10 * * * *"
 mirrors = ["deploy/cron.demo_fill_markout"]
 command = "cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python scripts/demo_fill_markout_collector.py >> logs/demo_fill_markout.log 2>&1"
+
 [[component]]
 key = "cron|3,18,33,48 * * * *|scripts/nba_lineup_window_capture.py"
 kind = "cron"
@@ -1192,6 +1194,7 @@ max_age_h = "2"
 schedule = "3,18,33,48 * * * *"
 mirrors = ["deploy/cron.conf", "deploy/cron.nba_lineup_window"]
 command = "cd /opt/prediction-market-bot && flock -n /tmp/nba_lineup_window.lock env PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python scripts/nba_lineup_window_capture.py >> logs/nba_lineup_window_cron.log 2>&1"
+
 [[component]]
 key = "cron|41 21 * * 2,3|scripts/source_capture_nfl.py"
 kind = "cron"
@@ -1206,6 +1209,7 @@ max_age_h = "200"
 schedule = "41 21 * * 2,3"
 mirrors = ["deploy/cron.conf", "deploy/cron.source_capture"]
 command = "cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python scripts/source_capture_nfl.py >> logs/source_capture_cron.log 2>&1"
+
 [[component]]
 key = "workflow|nba_ir_relay.yml"
 kind = "workflow"
@@ -1219,6 +1223,7 @@ alarm = "capture heartbeat in exp_output/NBA/LINEUP_WINDOW/checks.jsonl shows re
 schedule = "1-59/15 14-23,0-4 UTC"
 mirrors = []
 command = "nba_ir_relay.yml"
+
 [[component]]
 key = "cron|11,31,51 0-5 * * *|scripts/archive_market_prices.py --depth-sample-per-family 1 --out exp_output/PRICE_ARCHIVE --series KXNHLGAME"
 kind = "cron"
@@ -1302,6 +1307,7 @@ alarm = "no new NBA rows in exp_output/PRICE_ARCHIVE for >36h while NBA had game
 schedule = "8,28,48 17-23 * * *"
 mirrors = ["deploy/cron.conf"]
 command = "cd $PROJ && export $(grep -v '^#' .env | xargs) && PYTHONPATH=$PYTHONPATH $PYTHON scripts/archive_market_prices.py --series KXNBAGAME KXNBASPREAD KXNBATOTAL KXNBATEAMTOTAL --out exp_output/PRICE_ARCHIVE --depth-sample-per-family 1 >> logs/price_archive_cron.log 2>&1"
+
 [[component]]
 key = "cron|2,12,22,32,42,52 16-23,0-4 * * *|--no-refresh --no-refresh --raw exp_output/NBA_EVENTS/raw --raw exp_output/NBA_EVENTS/raw"
 kind = "cron"
@@ -1386,6 +1392,7 @@ alarm = "exp_output/NBA_EVENTS/current/status.json last game date more than 1 da
 schedule = "46 15 * * *"
 mirrors = ["deploy/cron.conf"]
 command = "cd /opt/prediction-market-bot && flock -n /tmp/nba_engine_live.lock env PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python -m prediction_market_bot.c1_signal_ingestion.nba_current_season >> logs/nba_engine_live_cron.log 2>&1"
+
 [[component]]
 key = "cron|3-58/5 0-5,17-23 * * *|scripts/run_ride_board.py"
 kind = "cron"
@@ -1400,6 +1407,7 @@ max_age_h = "14"
 schedule = "3-58/5 0-5,17-23 * * *"
 mirrors = ["deploy/cron.ride_board"]
 command = "cd /opt/prediction-market-bot && flock -n /tmp/ride_board.lock env PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_ride_board.py >> logs/ride_board_cron.log 2>&1"
+
 [[component]]
 
 key = "cron|55 21,22,23 * * *|scripts/news_burst_capture.py --interval 20 --minutes 30"
@@ -1456,6 +1464,7 @@ alarm = "no new NFL prop rows (series_ticker KXNFL*) in exp_output/PRICE_ARCHIVE
 schedule = "23,53 0-3,17-23 * * *"
 mirrors = ["deploy/cron.conf"]
 command = "cd $PROJ && export $(grep -v '^#' .env | xargs) && PYTHONPATH=$PYTHONPATH $PYTHON scripts/archive_market_prices.py --series KXNFLPASSYDS KXNFLRSHYDS KXNFLRECYDS KXNFLREC KXNFLTD KXNFLPASSTDS KXNFLPASSATT KXNFLPASSCOMP KXNFLRSHATT KXNFLRRYDS --out exp_output/PRICE_ARCHIVE >> logs/price_archive_cron.log 2>&1"
+
 [[component]]
 key = "cron|39 * * * *|scripts/run_nba_engine_props_shadow.py"
 kind = "cron"
@@ -1470,6 +1479,7 @@ max_age_h = "3"
 schedule = "39 * * * *"
 mirrors = ["deploy/cron.nba_engine_props_shadow"]
 command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"nba_engine_props_shadow\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/nba_engine_props_shadow.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
+
 [[component]]
 key = "cron|47 * * * *|scripts/run_props_arm_orders.py"
 kind = "cron"
@@ -1484,6 +1494,7 @@ max_age_h = "3"
 schedule = "47 * * * *"
 mirrors = ["deploy/cron.props_arm_orders"]
 command = "( flock -n 9 || { exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PROPS_ARM_ORDERS=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_props_arm_orders.py >> logs/props_arm_orders.log 2>&1 ) 9>/tmp/props_arm_orders.lock"
+
 [[component]]
 key = "cron|53 * * * *|scripts/run_props_shape_orders.py --window-min 65"
 kind = "cron"
@@ -1498,6 +1509,7 @@ max_age_h = "3"
 schedule = "53 * * * *"
 mirrors = ["deploy/cron.props_shape_orders"]
 command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"props_shape_orders\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/props_shape_orders.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_props_shape_orders.py --window-min 65 >> logs/props_shape_orders.log 2>&1 ) 9>/tmp/props_shape_orders.lock"
+
 [[component]]
 key = "cron|*/5 * * * *|scripts/run_scorer_rest_orders.py"
 kind = "cron"
@@ -1512,6 +1524,7 @@ max_age_h = "1"
 schedule = "*/5 * * * *"
 mirrors = ["deploy/cron.scorer_rest"]
 command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"scorer_rest\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/scorer_rest.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_scorer_rest_orders.py >> logs/scorer_rest.log 2>&1 ) 9>/tmp/scorer_rest.lock"
+
 [[component]]
 key = "cron|29 13 * * *|scripts/run_nhl_event_store_refresh.py"
 kind = "cron"
@@ -1526,6 +1539,7 @@ max_age_h = "30"
 schedule = "29 13 * * *"
 mirrors = ["deploy/cron.nhl_event_store"]
 command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"nhl_event_store_refresh\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/nhl_event_store_refresh.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
+
 [[component]]
 key = "cron|17 14 * * *|scripts/run_disk_retention.py"
 kind = "cron"
@@ -1540,6 +1554,7 @@ max_age_h = "30"
 schedule = "17 14 * * *"
 mirrors = ["deploy/cron.disk_retention"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 15 ionice -c3"
+
 [[component]]
 key = "cron|2,22,42 6-16 * * *|scripts/archive_dense_capture.py --mode props"
 kind = "cron"
@@ -1554,6 +1569,7 @@ max_age_h = "2"
 schedule = "2,22,42 6-16 * * *"
 mirrors = ["deploy/cron.archive_dense"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
+
 [[component]]
 key = "cron|3-58/5 * * * *|scripts/archive_dense_capture.py --mode games"
 kind = "cron"
@@ -1568,6 +1584,7 @@ max_age_h = "2"
 schedule = "3-58/5 * * * *"
 mirrors = ["deploy/cron.archive_dense"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
+
 [[component]]
 key = "cron|1-56/5 * * * *|scripts/archive_dense_capture.py --mode prints"
 kind = "cron"
@@ -1582,6 +1599,7 @@ max_age_h = "2"
 schedule = "1-56/5 * * * *"
 mirrors = ["deploy/cron.archive_dense"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
+
 [[component]]
 key = "workflow|docs_guard.yml"
 kind = "workflow"
@@ -1612,6 +1630,7 @@ max_age_h = "200"
 schedule = "0 10 * * 2"
 mirrors = ["deploy/cron.evidence_weekly"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PM_POT_OF_GOLD_ARM=1 PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 15"
+
 [[component]]
 key = "cron|41 * * * *|scripts/nba_combo_shadow.py"
 kind = "cron"
@@ -1626,6 +1645,7 @@ max_age_h = "3"
 schedule = "41 * * * *"
 mirrors = ["deploy/cron.nba_combo_shadow"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && BOT_ENV=paper PM_COMBO_SHADOW=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
+
 [[component]]
 key = "cron|17 18 * * *|scripts/combo_rfq_demo.py"
 kind = "cron"
@@ -1872,7 +1892,7 @@ kind = "cron"
 source = "deploy/cron.nba_inplay"
 status = "paused"
 reviewed = true
-purpose = "W176.1: NBA in-game recorder on Kalshi live data (state, five on the floor, bid/ask, frozen W103.3 price), one row per rung per minute. Records only, no order. BUILT-OFF: not installed; the window installs it on a green memory read."
+purpose = "W176.1 + W177.5: NBA in-game recorder on Kalshi live data: state, five on the floor, who is missing, bid/ask, the rest-of-game price (p_yes), the same with the floor logged beside it (p_floor) and the frozen W103.3 price, one row per rung per minute. Records only, no order. BUILT-OFF: not installed; box tasks nba_inplay_install or nba_inplay_lineups_install, run only on the operator's approval by name, on a green memory read."
 pillar = "BREADTH"
 writes = ["logs/nba_inplay.log", "data/shadow/nba_inplay/pass_log.jsonl", "data/shadow/nba_inplay/rows_*.jsonl"]
 alarm = "none while paused. On install: run_nba_inplay_shadow.py --health (FAIL / STALE / BLIND are non-zero)"
@@ -1880,3 +1900,48 @@ max_age_h = "30"
 schedule = "* 0-7,17-23 * * *"
 mirrors = ["deploy/cron.nba_inplay"]
 command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"nba_inplay_shadow\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/nba_inplay_shadow.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && PM_NBA_INPLAY=1 BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
+
+[[component]]
+key = "cron|*/15 17-23 * * *|scripts/run_nba_late_reprice.py"
+kind = "cron"
+source = "deploy/cron.nba_late_reprice"
+status = "paused"
+reviewed = true
+purpose = "W177.1: every 15 minutes from 17Z to 03Z, re-price an NBA game whose report changed (PM_NBA_WHO_PLAYS). Shares the board engines lock. Challenger only: no order, sizing or kelly. PAUSED: not installed."
+pillar = "DEPTH"
+writes = ["logs/nba_late_reprice.log", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl"]
+alarm = "staleness: SURFACE BUDGET goes RED if logs/nba_late_reprice.log is older than 26h once installed; each pass prints one JSON line with a status per game"
+max_age_h = "26"
+schedule = "*/15 17-23 * * *"
+mirrors = ["deploy/cron.nba_late_reprice"]
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_nba_late_reprice.py >> logs/nba_late_reprice.log 2>&1 ) 9>/tmp/board_engines.lock"
+
+[[component]]
+key = "cron|*/15 0-3 * * *|scripts/run_nba_late_reprice.py"
+kind = "cron"
+source = "deploy/cron.nba_late_reprice"
+status = "paused"
+reviewed = true
+purpose = "W177.1: every 15 minutes from 17Z to 03Z, re-price an NBA game whose report changed (PM_NBA_WHO_PLAYS). Shares the board engines lock. Challenger only: no order, sizing or kelly. PAUSED: not installed."
+pillar = "DEPTH"
+writes = ["logs/nba_late_reprice.log", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl"]
+alarm = "staleness: SURFACE BUDGET goes RED if logs/nba_late_reprice.log is older than 26h once installed; each pass prints one JSON line with a status per game"
+max_age_h = "26"
+schedule = "*/15 0-3 * * *"
+mirrors = ["deploy/cron.nba_late_reprice"]
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_nba_late_reprice.py >> logs/nba_late_reprice.log 2>&1 ) 9>/tmp/board_engines.lock"
+
+[[component]]
+key = "cron|*/5 * * * *|scripts/run_exit_manager.py"
+kind = "cron"
+source = "deploy/cron.exit_manager"
+status = "paused"
+reviewed = true
+purpose = "W177.3 / EL-02: one recorded decision (hold, trim, out, pull) per open demo bet of the streams named in PM_EXIT_STREAMS; in PM_EXIT_MODE=on it cancels dead resting orders and sends reduce-only closes. Demo host only, kelly 0, never the arm-order stream. BUILT-OFF: not installed, both switches unset, no install task."
+pillar = "EXECUTION"
+writes = ["logs/exit_manager.log", "logs/exit_manager/decisions.jsonl", "logs/exit_manager/closes.jsonl", "logs/exit_manager/done.jsonl"]
+alarm = "none while paused. On install: staleness on logs/exit_manager.log older than 1h"
+max_age_h = "1"
+schedule = "*/5 * * * *"
+mirrors = ["deploy/cron.exit_manager"]
+command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"exit_manager\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/exit_manager.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_exit_manager.py >> logs/exit_manager.log 2>&1 ) 9>/tmp/exit_manager.lock"

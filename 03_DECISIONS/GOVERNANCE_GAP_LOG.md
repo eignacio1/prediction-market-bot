@@ -56,6 +56,7 @@ Session-start scans caught `decisions_logged: false`. They did not catch "this v
 **Fix:** not applied. A refusing host is not routed around (DOCTRINE §8). Use the box's own cached reports and the Muse injury family going forward; register a permitted free source for the history if one exists.
 **Close when:** a box readback shows injury reports cached for a game day, and the share of rows on `usg_basis: shots` is reported.
 **Update 12-24 (SW-12, wave auditor):** the January to April 2026 reports are in git: `12_EXPLORATORY/20261013_nba_games_availability/inj2026/` (114 day files, 2025-12-22 to 2026-04-14). W176.4's `price.py` read only the older folder. Its price test (62 quoted player-games) can be rerun on the full season. Still open: the missing free throws and turnovers.
+W177.1 12-24: `12_EXPLORATORY/nba_who_plays/reproduce.py` reads those files. The missing-reports half is closed.
 
 ### GG-014 — Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 
@@ -2027,6 +2028,7 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Reach:** availability and lineup factors in `NBA_ENGINE_LIVE_V3` rows, so EXP-044c is measuring a weaker engine than the one tested. The new board engine builds its rotation from this season's games, but its availability switch (`PM_NBA_AVAILABILITY`) is off, so it does not know who is out tonight.
 **Fix:** not applied. EXP-044c stays frozen and untouched. Build a separate arm: this season's rotation from the box's player file, plus tonight's injury report, feeding the board engine that prices games, props and the trees.
 **Close when:** a live NBA price moves because of tonight's injury report using this season's rotation, on a box row.
+**Update 12-24 (W177.1):** the separate arm is built behind `PM_NBA_WHO_PLAYS`, OFF; nothing on the box yet (`12_EXPLORATORY/nba_who_plays/RESULT_W177_1.md`).
 
 ### GG-2171 — two demo order paths have no permit and no per-game limit
 **Status:** OPEN · **Severity:** MEDIUM
@@ -2041,3 +2043,41 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **What:** `scripts/run_nfl_inplay_shadow.py` maps game codes through `KALSHI_CODE` (LAR to LA, JAC to JAX) and compares them with the raw team code in the Kalshi ticker, which is LAR and JAC (`KXNFLGAME-26SEP27LARDEN`, `...26OCT04JACCIN`). `event_ticker()` would also build LA / JAX tickers Kalshi does not have. Read from code and real tickers; not seen in box rows. The new kalshi path maps both sides and is not affected.
 **Fix:** not applied (outside W176.1: the ESPN and API-Sports paths stay byte-identical).
 **Close when:** a Rams and a Jaguars game produce priced rows on whichever of those paths is kept, or both paths are removed.
+
+### GG-2181 — the NBA props roster keeps traded and long-gone players on a team
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-24 · W177.1 · **Pillar:** DEPTH (D6)
+**What:** `pregame_shadow/nba_engine_props_forecaster.py` `roster()` takes any player with enough earlier games for the team, so a traded player stays on the old team (Harden on LAC in March 2026) and a player absent for months stays listed (Anthony Davis on DAL). Their shots and points are shared with them. W177.1 drops both, only under `PM_NBA_WHO_PLAYS`.
+**Fix:** not applied to the live props path (not W177.1's file).
+**Close when:** the roster drops a player whose latest game was for another team, with a test.
+
+### GG-2180 — the v3 lineup rating was fitted knowing who did not play
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-24 · W177.1 · **Pillar:** DEPTH (D4)
+**What:** `nba_lineups.player_asof_ratings` returns rows only for players in that game's stint table, and `team_lineup_features` fills the rest with 0.0, so in the study a rotation player who sat counted as zero. Live rates everyone. About 0.0009 of the study's 0.0094 spread Brier gain (`12_EXPLORATORY/nba_who_plays/RESULT_W177_1.md`, rungs L1/L2). The live engine carries the coefficient (`d_lineup_net` 3.79).
+**Fix:** not applied: EXP-044c is frozen.
+**Close when:** the next NBA fit rates every rotation player as of the date, or the term is dropped.
+
+### GG-2176 — the NBA lineup reader drops every row of Muse's current file
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-24 · W177.5 · **Pillar:** DEPTH (D6 layer 1)
+**What:** `nba_engine/availability.games_from_player_rows` (line 140) looks the row's `team` up as an abbreviation; Muse writes full names, so `lineup_rows('2026-12-23')` returned `[]` from a 239-line file with the two switches on. With the team translated first the same file gives 15 rows with five starters a side. `tests/test_w167_3_availability.py` passed anyway; its rows were not checked against the file.
+**Reach:** every caller of `lineup_rows`: `board_draws/box_sources.py` (the board engine's lineup) and, on the box, whatever else reads it. Not checked on the box.
+**Fix:** not applied to the shared reader (not W177.5's file; fixing it changes what the board engine prices). The in-play recorder translates the names itself (`run_nba_inplay_shadow.read_lineups`), with a test.
+**Close when:** `lineup_rows` returns the games of a real vendored file, with a test built from that file's format, and a box row shows it.
+
+### GG-2182 — the study injury-report parser cuts some surnames
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-24 · W177.6 · **Pillar:** DEPTH (D5)
+**What:** `12_EXPLORATORY/20261012_nba_points_minutes/injury_parse.py` output carries some names without their surname ("giannis", "franz",
+"lauri"). About 28-30% of 2025-26 Out entries match no box name; some of those are players absent all season. Studies that match Out names
+exactly miss the cut ones. Whether the box's own reader has the same fault was not checked.
+**Fix:** not applied. The W177.6 judge matches a cut name only when unique on the roster.
+**Close when:** the parsed names match the box roster for every Out entry of a player who is on it, or each study's use is shown unaffected.
+
+### GG-2183 — prepush calls pre-existing failures new when the branch also has a failing new test
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-24 · W177.2 · **Pillar:** PLUMBING
+**What:** `scripts/prepush_check.py` re-runs every failed test id on the base in one pytest call. An id that does not exist on the base (a parametrised case for a new file) makes pytest stop before running anything, so nothing is marked PRE-EXISTING. Seen 12-24: two machine failures (a `/project` page build over its 30 s timeout; a TOML case on Python 3.9) printed as FAIL until this branch's own failures were fixed.
+**Fix:** not applied (outside W177.2).
+**Close when:** the base comparison drops ids the base does not have, or runs them one file at a time.
