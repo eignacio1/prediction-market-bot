@@ -1246,3 +1246,19 @@ reaches_tree = true
 updated = "2026-12-08"
 cadence_days = 0
 notes = "W152.3: 2025-26 MoneyPuck game-by-game team rows (5on5 and all situations; goals, xG, high-danger xG, shot attempts, ice time) reduced from Muse chunks C-1378..C-1409 at SHA feab5346 (every file blob-SHA verified; 5,248 rows). Read by filters/nhl_archive_xg.py (xg_luck@side, xg_trend@side; H-DEPTH-NHL-XG-1) behind PM_NHL_ARCHIVE_XG (default OFF, built OFF: no router call, nothing on the box; the table on the box is Earl's call, B-134). MoneyPuck.com data: non-commercial, credit MoneyPuck; research use only."
+
+[[asset]]
+id = "reason_weights"
+kind = "tree_table"
+sport = "NBA"
+status = "shadow"
+producer = "12_EXPLORATORY/reason_score/fit.py"
+files = ["src/prediction_market_bot/decision_trees/reason_weights.json"]
+match = ["reason_weights"]
+consumers = ["src/prediction_market_bot/decision_trees/reasons.py"]
+display_only = []
+layer = "2"
+reaches_tree = true
+updated = "2026-12-24"
+cadence_days = 0
+notes = "W177.2: ridge weights of the one reason score (13 reasons, price as offset). held_out_passes false: recorded behind PM_REASON_SCORE (default OFF), changes no arm (H-REASON-1 closed, parked for R&D)."
