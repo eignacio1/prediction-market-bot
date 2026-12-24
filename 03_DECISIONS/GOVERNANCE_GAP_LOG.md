@@ -2002,3 +2002,12 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **What:** on a slate saved 12-23, two flexed games on stale schedule dates lost 935 open markets to `no_draws` (run on the Mac, `12_EXPLORATORY/nfl_props_live/RESULT_W175_1.md`). The props chain is installed on the box; the box copy of the schedule was not checked.
 **Fix:** not applied. Refresh the schedule before the producer step, or match a game by teams and week when the date misses.
 **Close when:** a box run shows both games of a flexed week drawn, or the loss is shown not to happen there.
+
+### GG-2172 — the live NBA engine asks "who is out?" about last season's rosters
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-24 · SW-12 · **Pillar:** DEPTH (D6 layer 1; EL-10, EL-11)
+**What:** `live_v3.game_factors` reads `art["rotation"]`, each team's last ten games of 2025-26, frozen 10-30. The study it was tested on used the rotation as of each game. EXP-044c's pre-registration disclosed this (limitation 2: no 2026-27 player rows existed); nobody came back once they did (the box holds 437 games of them). Against Muse's lineups of 12-21 and 12-23, 103 of 163 listed starters (63%) are in the engine's rotation for their team; Brooklyn 1 of 8. LeBron James counts for the Lakers and plays for Philadelphia. Team ratings do update.
+**Reach:** availability and lineup factors in `NBA_ENGINE_LIVE_V3` rows, so EXP-044c is measuring a weaker engine than the one tested. The new board engine builds its rotation from this season's games, but its availability switch (`PM_NBA_AVAILABILITY`) is off, so it does not know who is out tonight.
+**Fix:** not applied. EXP-044c stays frozen and untouched. Build a separate arm: this season's rotation from the box's player file, plus tonight's injury report, feeding the board engine that prices games, props and the trees.
+**Close when:** a live NBA price moves because of tonight's injury report using this season's rotation, on a box row.
+

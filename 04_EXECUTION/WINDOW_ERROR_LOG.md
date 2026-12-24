@@ -840,3 +840,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Found:** reading the router and the results folder after he told me to stop asking him for the finish line.
 - **Fixed:** corrected to him the same turn; the parser now reads past the `[mem-wait]` line; D6 shows built and wired apart.
 - **Rule:** none new. A claim about what the router can do comes from `router.py`, not from the map file it loads.
+
+## W151 - 2026-12-24 04:50Z (SW-12) - the conviction board's first box run counted months as games
+- **What:** a dated `game_key` was cut at its first dash, so NBA, NFL and MLB collapsed to 1 or 2 "games" and the nightly list was nearly all NHL. The test fixture used another label shape, so it passed.
+- **Found:** 281 NBA winner bets in "2 games" on the output, before anything was reported.
+- **Fixed:** the game comes from the ticker; a test uses the box's label shape; rerun. Void result named in the README.
+- **Rule:** none new. A box reader's fixture copies a real box row.
