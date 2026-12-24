@@ -1,0 +1,159 @@
+{
+ "segments": [
+  {
+   "segment": "Q1",
+   "minutes": 12.0,
+   "points_per_min": 4.759853461344114,
+   "margin_sd": 8.382402880996096,
+   "walk_margin_sd": 7.617409028528599,
+   "total_sd": 8.216940453242927,
+   "walk_total_sd": 9.010572509002886,
+   "margin_pull": 0.0,
+   "total_pull": 0.0
+  },
+  {
+   "segment": "Q2",
+   "minutes": 12.0,
+   "points_per_min": 4.74692605693111,
+   "margin_sd": 8.221168867024515,
+   "walk_margin_sd": 7.617409028528599,
+   "total_sd": 8.339026068069918,
+   "walk_total_sd": 9.010572509002886,
+   "margin_pull": -0.08789113118555947,
+   "total_pull": 0.06852535610539573
+  },
+  {
+   "segment": "Q3",
+   "minutes": 12.0,
+   "points_per_min": 4.793603671888159,
+   "margin_sd": 8.488245805044201,
+   "walk_margin_sd": 7.617409028528599,
+   "total_sd": 8.274932638052816,
+   "walk_total_sd": 9.010572509002886,
+   "margin_pull": -0.10489890432920869,
+   "total_pull": 0.03638026772251307
+  },
+  {
+   "segment": "Q4 12:00-6:00",
+   "minutes": 6.0,
+   "points_per_min": 4.398433552299141,
+   "margin_sd": 5.843984831698851,
+   "walk_margin_sd": 5.386321579144204,
+   "total_sd": 5.534719794313614,
+   "walk_total_sd": 6.371436923489024,
+   "margin_pull": -0.038204774089753535,
+   "total_pull": 0.01558471854803444
+  },
+  {
+   "segment": "Q4 6:00-2:00",
+   "minutes": 4.0,
+   "points_per_min": 4.448395654370894,
+   "margin_sd": 4.748374059824696,
+   "walk_margin_sd": 4.3979131531484725,
+   "total_sd": 4.682255675528479,
+   "walk_total_sd": 5.202256463625457,
+   "margin_pull": -0.03501625860919336,
+   "total_pull": 0.02090547996158829
+  },
+  {
+   "segment": "Q4 last 2:00",
+   "minutes": 2.0,
+   "points_per_min": 5.294593228903486,
+   "margin_sd": 3.5618838567026896,
+   "walk_margin_sd": 3.109794213660796,
+   "total_sd": 4.703191147730572,
+   "walk_total_sd": 3.678550822901109,
+   "margin_pull": -0.055433295117559914,
+   "total_pull": -0.0009361135683657098
+  }
+ ],
+ "late": [
+  {
+   "from_clock": "6:00",
+   "margin": "0-5",
+   "games": 1167,
+   "points_per_min": 4.7696372465009995,
+   "margin_sd": 5.582670597885402,
+   "walk_margin_sd": 5.386321579144204,
+   "total_sd": 6.735975425468775,
+   "walk_total_sd": 6.371436923489024,
+   "lead_change_mean": -0.17823479005998286
+  },
+  {
+   "from_clock": "6:00",
+   "margin": "6-14",
+   "games": 1481,
+   "points_per_min": 4.783592167454422,
+   "margin_sd": 5.7730313859251625,
+   "walk_margin_sd": 5.386321579144204,
+   "total_sd": 6.5714125145211515,
+   "walk_total_sd": 6.371436923489024,
+   "lead_change_mean": -1.0391627278865632
+  },
+  {
+   "from_clock": "6:00",
+   "margin": "15+",
+   "games": 1310,
+   "points_per_min": 4.635496183206107,
+   "margin_sd": 6.190838128768261,
+   "walk_margin_sd": 5.386321579144204,
+   "total_sd": 6.615854605873861,
+   "walk_total_sd": 6.371436923489024,
+   "lead_change_mean": -1.5931297709923664
+  },
+  {
+   "from_clock": "2:00",
+   "margin": "0",
+   "games": 111,
+   "points_per_min": 5.572072072072072,
+   "margin_sd": 3.8440840380262067,
+   "walk_margin_sd": 3.109794213660796,
+   "total_sd": 4.68598195911055,
+   "walk_total_sd": 3.678550822901109,
+   "lead_change_mean": 0.0
+  },
+  {
+   "from_clock": "2:00",
+   "margin": "1-3",
+   "games": 702,
+   "points_per_min": 5.658831908831909,
+   "margin_sd": 3.5899466042813617,
+   "walk_margin_sd": 3.109794213660796,
+   "total_sd": 4.4899910957113525,
+   "walk_total_sd": 3.678550822901109,
+   "lead_change_mean": 0.01282051282051282
+  },
+  {
+   "from_clock": "2:00",
+   "margin": "4-8",
+   "games": 936,
+   "points_per_min": 6.162393162393163,
+   "margin_sd": 3.4847821495982854,
+   "walk_margin_sd": 3.109794213660796,
+   "total_sd": 5.019435249036299,
+   "walk_total_sd": 3.678550822901109,
+   "lead_change_mean": -0.05555555555555555
+  },
+  {
+   "from_clock": "2:00",
+   "margin": "9+",
+   "games": 2209,
+   "points_per_min": 4.797193300135808,
+   "margin_sd": 3.5921824465130556,
+   "walk_margin_sd": 3.109794213660796,
+   "total_sd": 4.355676907116631,
+   "walk_total_sd": 3.678550822901109,
+   "lead_change_mean": -1.0194658216387507
+  }
+ ],
+ "carry": {
+  "margin": {
+   "slope": -0.21349473280346584,
+   "corr": -0.2183582986321201
+  },
+  "total": {
+   "slope": 0.03988254005161319,
+   "corr": 0.03817625634868227
+  }
+ }
+}
