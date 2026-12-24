@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+from collections import deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,7 +141,11 @@ def readback() -> int:
     r = subprocess.run([sys.executable, str(ROOT / SCRIPT), "--health"], capture_output=True, text=True, cwd=str(ROOT))
     print("\nHEALTH (exit %d):\n%s" % (r.returncode, (r.stdout + r.stderr)[-2000:].strip()))
     print("\nLOG TAIL (logs/nba_inplay.log):")
-    print("\n".join(LOG.read_text().splitlines()[-6:]) if LOG.exists() else "  (no log yet)")
+    if LOG.exists():
+        with open(LOG, errors="replace") as fh:
+            print("".join(deque(fh, maxlen=6)).rstrip())
+    else:
+        print("  (no log yet)")
     return 0
 
 

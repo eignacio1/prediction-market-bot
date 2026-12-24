@@ -103,7 +103,8 @@ def read_lineups(date: str, root: Optional[Path] = None) -> Optional[list]:
     f = d / f"lineups-{date}.jsonl"
     if not f.is_file():
         return []
-    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+    with open(f) as fh:
+        rows = [json.loads(x) for x in fh if x.strip()]
     return games_from_player_rows([{**r, "team": TEAM_CODE[r["team"]]} if r.get("team") in TEAM_CODE else r for r in rows], date)
 
 
