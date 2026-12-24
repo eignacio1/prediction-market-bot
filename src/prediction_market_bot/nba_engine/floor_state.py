@@ -118,8 +118,9 @@ def gap(book: Mapping, history: Sequence[tuple], now: float, trail: float = TRAI
 
 def feed_floors(payload: Mapping, home_id: str, away_id: str) -> tuple:
     """(source, rows) from Kalshi ``live_data`` game_stats. 2025-26 carries ``lineupchange`` events (one team's new five,
-    with wall clock and score); autumn 2026 carries ``rotations`` per period instead (names and game clock, no wall
-    clock). Rows: {period, clock, wall, side, names, home_points, away_points}, in game order."""
+    with wall clock and score); autumn 2026 carries ``rotations`` per period instead, each entry ``{clock, home: [five
+    names], away: [five names]}``, unordered, with no wall clock and no score (shape read 2026-12-23 on one game, which
+    listed no entry at a period's start: the opening five has to come from elsewhere). Rows: {period, clock, wall, side, names, home_points, away_points}, in game order."""
     pbp = payload.get("pbp", payload)
     rows, source = [], None
     for k, period in enumerate(sorted(pbp.get("periods", []), key=_period_no)):
@@ -133,13 +134,12 @@ def feed_floors(payload: Mapping, home_id: str, away_id: str) -> tuple:
                 source = "lineupchange"
                 rows.append({"period": num, "clock": e["clock"], "wall": e.get("wall_clock"), "side": side, "names": names,
                              "home_points": e.get("home_points"), "away_points": e.get("away_points")})
-        for r in period.get("rotations", []):
-            side = r.get("side") or ("home" if r.get("team_id") == home_id else "away" if r.get("team_id") == away_id else None)
-            names = [p if isinstance(p, str) else p.get("name", "") for p in r.get("players", r.get("names", []))]
-            if side and names and r.get("clock"):
-                source = "rotations"
-                rows.append({"period": num, "clock": r["clock"], "wall": None, "side": side, "names": names,
-                             "home_points": None, "away_points": None})
+        for r in period.get("rotations", []):                  # autumn 2026: both fives at a game clock
+            for side in ("home", "away"):
+                if r.get(side) and r.get("clock"):
+                    source = "rotations"
+                    rows.append({"period": num, "clock": r["clock"], "wall": None, "side": side, "names": list(r[side]),
+                                 "home_points": None, "away_points": None})
     rows.sort(key=lambda r: (game_seconds(r["period"], r["clock"]), r["wall"] or 0))
     return source, rows
 

@@ -83,3 +83,11 @@ def test_widen_reports_no_ranking_when_the_sample_is_thin():
                           "date": ["2026-01-01", "2026-01-01"]})
     out = widen(plays, [("asked", pd.Series([True, True]))])
     assert out[0]["attempts"] == 2 and out[0]["can_rank"] is False and out[0]["rankable"] == 0
+
+
+def test_feed_rotations_give_both_fives_in_game_order():
+    entry = lambda clock: {"clock": clock, "home": HOME, "away": AWAY}
+    payload = {"pbp": {"periods": [{"period_number": 1, "events": [], "rotations": [entry("2:32"), entry("6:57")]}]}}
+    source, rows = fs.feed_floors(payload, "h", "v")
+    assert source == "rotations" and [r["clock"] for r in rows] == ["6:57", "6:57", "2:32", "2:32"]
+    assert [r["side"] for r in rows[:2]] == ["home", "away"] and rows[0]["names"] == HOME and rows[0]["wall"] is None
