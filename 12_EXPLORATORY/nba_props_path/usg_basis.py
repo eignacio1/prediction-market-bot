@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import share_table as S
+from _fence import safe_out  # noqa: E402  (share_table puts its folder on the path)
 
 
 def stars(box):
@@ -20,5 +21,5 @@ if __name__ == "__main__":
     both = len(full & shots)
     out = {"season": "2024-25", "full_basis_outs": len(full), "shots_only_outs": len(shots), "both": both,
            "share_of_full_found": round(both / len(full), 3), "share_of_shots_only_right": round(both / len(shots), 3)}
-    (S.HERE / "results_usg_basis.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(S.HERE / "results_usg_basis.json").write_text(json.dumps(out, indent=1) + "\n")
     print(out)

@@ -53,3 +53,5 @@ LIBRARY: M7 - early-season KXNBAPTS lists about 1-5 players a game, so count quo
 - Jan-Apr 2026 prices and reports (GG-2171).
 - Kalshi calls were 1.0 s apart, not 1.5 s (about 350); cache is in this worktree's `exp_output/`.
 - The 12-21 lineup rows for BKN list Trey Murphy III; not checked against a roster.
+- Two tests fail here and on a clean origin/main checkout: `test_prepush_selects_data_tests.py::test_a_broken_data_file_or_a_leftover_marker_is_refused`
+  and `test_generate_project_state.py::TestProjectRoute` (socket timeout). Close-out ran past its 10-minute budget on prepush.

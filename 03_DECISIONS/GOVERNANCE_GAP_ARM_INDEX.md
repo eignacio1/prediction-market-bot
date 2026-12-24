@@ -1,8 +1,8 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 135 of 145 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 136 of 146 are auto and unreviewed.
 
-**Counts:** Core=98 (63 OPEN), MLB=18 (4 OPEN), NBA=16 (6 OPEN), NHL=13 (7 OPEN) — 145 live gaps.
+**Counts:** Core=98 (63 OPEN), MLB=18 (4 OPEN), NBA=17 (7 OPEN), NHL=13 (7 OPEN) — 146 live gaps.
 
 ## Core (98)
 
@@ -126,8 +126,9 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2075 — OPEN · MEDIUM _(auto)_: COMMON_RULES_W154 rule 3 and block 154.4 disagree on NBA / NHL rows before 2026-11-12, so the family CLV reade
 - GG-2085 — OPEN · MEDIUM _(auto)_: The MLB engine is mis-calibrated on 2026: runs under-priced 4 to 7 points, batter hits / total bases / strikeo
 
-## NBA (16)
+## NBA (17)
 
+- GG-2171 — OPEN · MEDIUM _(auto)_: NBA injury and box sources leave the props context thin: official reports refused for Jan-Apr 2026, API-NBA bo
 - GG-056 — PLAN ACCEPTED · MEDIUM: NBA Main Pool Dormant at 24.9% Drawdown; No Reactivation Plan Before October Resume
 - GG-910 — ACCEPTED UNCERTAINTY · MEDIUM _(auto)_: NBA engine: no point-in-time injury history before 2026-09-08
 - GG-911 — ACCEPTED UNCERTAINTY · LOW _(auto)_: NBA engine: officials crew has no assignment timestamp

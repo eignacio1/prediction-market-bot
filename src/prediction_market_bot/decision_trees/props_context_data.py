@@ -80,7 +80,7 @@ class NbaContext:
         raw = json.loads(store.read_text())  # ledger-read-ok: the props runner's box store, the file it parses whole every run
         self.tips = {}
         tp = store.with_name("tips.json")
-        for k, v in (json.loads(tp.read_text()) if tp.exists() else {}).items():
+        for k, v in (json.loads(tp.read_text()) if tp.exists() else {}).items():  # ledger-read-ok: the box store's tip times, a small file
             ds, a, b = k.split("|")
             self.tips[(ds, frozenset((a, b)))] = P._stamp(v)
         self.muse = root / "qualitative_data" / "archive_vendor" / "snapshots" / "live" / "nba"

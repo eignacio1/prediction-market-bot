@@ -198,7 +198,7 @@ class Kalshi:
             time.sleep(max(0.0, self.last + 1.0 - time.time()))
             self.last = time.time()
             self.calls += 1
-            (OUT / "calls.txt").write_text(str(self.calls))
+            atomic_write_text(OUT / "calls.txt", str(self.calls))
             try:
                 req = urllib.request.Request(API + path + "?" + urllib.parse.urlencode(params),
                                              headers={"User-Agent": "research-client"})

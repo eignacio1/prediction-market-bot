@@ -17,6 +17,8 @@ from prediction_market_bot.pam.store import PamStore, resolve_as_of
 from prediction_market_bot.quant.inference import cluster_bootstrap
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 REPO = HERE.parents[1]
 RAW = REPO / "exp_output/NBA_EVENTS/raw"
 TABLE = HERE / "SHARE_TABLE.json"
@@ -177,7 +179,7 @@ def fit() -> None:
     d["mu"] = predict(out, d).clip(lower=0.5)
     excess = float((((d["y"] - d["mu"]) ** 2) - d["mu"]).sum())
     out["points_r"] = round(float((d["mu"] ** 2).sum()) / excess, 2) if excess > 0 else 1e6
-    TABLE.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    safe_out(TABLE).write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     for stat in STATS:
         s = out["stats"][stat]
         print(stat, "pooled k", s["k"], "drift", s["drift"], "n_out", s["n_out"], "n_no_out", s["n_no_out"])
@@ -227,7 +229,7 @@ def judge() -> None:
             entry[f"new_minus_{other}"] = [round(m, 3), round(lo, 3), round(hi, 3)]
         res["stats"][stat] = entry
         print(stat, entry)
-    (HERE / "results_share.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+    safe_out(HERE / "results_share.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

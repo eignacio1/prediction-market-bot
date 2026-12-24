@@ -7,6 +7,8 @@ import resource
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.decision_trees import props_context_data as D
 
 archive, day, root = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
@@ -53,5 +55,5 @@ peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
 out = {"slate": day, "archive": archive.name, "rows_by_stat": dict(rows), "rows": sum(rows.values()),
        "no_quote_before_tip": no_quote_before_tip, "leaves": {k: dict(v) for k, v in leaves.items()},
        "peak_rss_mb": round(peak / (1 if sys.platform != "darwin" else 1024) / 1024, 1)}
-(Path(__file__).parent / "proof.json").write_text(json.dumps(out, indent=1) + "\n")
+safe_out(Path(__file__).resolve().parent / "proof.json").write_text(json.dumps(out, indent=1) + "\n")
 print(json.dumps(out, indent=1))

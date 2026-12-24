@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import price as PR
 import share_table as S
+from _fence import safe_out
 
 from prediction_market_bot.board_draws import legs as L
 from prediction_market_bot.decision_trees import props_context_data as D
@@ -48,10 +49,10 @@ def build_root(root: Path, meta: dict, slots: dict) -> None:
     raw = root / "data" / "raw"
     (raw / "nba_props").mkdir(parents=True)
     (raw / "nba_injury").mkdir()
-    (raw / "nba_props" / "box.json").write_text(json.dumps(games))
-    (raw / "nba_props" / "tips.json").write_text(json.dumps(tips))
+    safe_out(raw / "nba_props" / "box.json").write_text(json.dumps(games))
+    safe_out(raw / "nba_props" / "tips.json").write_text(json.dumps(tips))
     for key, snap in slots.items():
-        (raw / "nba_injury" / f"inj_{meta['date']}_{key.replace(':', '')}.json").write_text(json.dumps(snap))
+        safe_out(raw / "nba_injury" / f"inj_{meta['date']}_{key.replace(':', '')}.json").write_text(json.dumps(snap))
     (root / "qualitative_data").symlink_to(S.REPO / "qualitative_data")
 
 
@@ -59,7 +60,7 @@ def agreement(rows: list) -> dict:
     """Over every teammate-out row of the price test: what the hook itself says at the same minute."""
     sample = {g["gid"]: g for g in json.loads((PR.OUT / "sample.json").read_text())}
     got, roots = {}, {}
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(dir=HERE) as tmp:
         for x in (r for r in rows if r.get("group") == "out" and not r.get("miss")):
             meta = sample[x["gid"]]
             if x["gid"] not in roots:
@@ -81,7 +82,7 @@ def main() -> None:
     slots = json.loads((PR.INJ / f"{meta['date']}.json").read_text())
     decided = dt.datetime.fromtimestamp(meta["S"] + 4200, dt.timezone.utc)
     leg = L.parse_ticker(pick["ticker"])
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(dir=HERE) as tmp:
         build_root(Path(tmp), meta, slots)
         ctx = D.context_fn(Path(tmp), force=True)(pick["ticker"], decided)
     r = json.loads(S.TABLE.read_text())["points_r"]
@@ -104,7 +105,7 @@ def main() -> None:
            "7_order_fill": {"order": None, "would_have_cost": round(cost + fee_k007(cost), 4), "from": "quant.money.fee_k007"},
            "hook_on_all_teammate_out_rows": agreement(rows),
            "settled": {"result": pick["result"], "yes_value": pick["value"], "from": "Kalshi market settlement_value (price.pull)"}}
-    (HERE / "trace.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
+    safe_out(HERE / "trace.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
     print(json.dumps(out, indent=1, default=str))
 
 
