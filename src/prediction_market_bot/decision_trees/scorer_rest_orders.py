@@ -25,6 +25,7 @@ from typing import Any, Iterable, Optional
 from prediction_market_bot.c5_execution import demo_fill_policy as pol
 from prediction_market_bot.c5_execution import kill_switch_state as ksw
 from prediction_market_bot.c5_execution.shadow_flat_stake import SHADOW_KILL_BAND, demo_host_ok
+from prediction_market_bot.decision_trees import order_permit_io as opm
 from prediction_market_bot.quant.money import fee_rate
 
 BOOK = "SCORER_REST"
@@ -306,6 +307,9 @@ def act(market: dict, start: Optional[float], client: Any, now: datetime, log: P
             return out(SKIP_EVENT, "would_cross_demo", demo_ask=book.get("yes_ask"))
     if mode != ON:
         return out(WOULD_EVENT, "dry_run_no_order", demo_checked=client is not None)
+    send, permit_why = opm.check("scorer_rest", {**base, "ticker": ticker, "side": "yes", "price_yes": price, "stake_usd": STAKE_USD}, now)  # W176.6: PM_ORDER_PERMIT, default off
+    if not send:
+        return out(SKIP_EVENT, "permit_none", permit_reason=permit_why)
     cid = client_order_id(ticker)
     rows.append(append({"event": INTENT_EVENT, "client_order_id": cid, **base}, log, now))  # before the submit, for a restart
     order = client.submit_order(ticker=ticker, side="yes", size_usd=STAKE_USD, mid_price=price, client_order_id=cid, band=KILL_BAND,

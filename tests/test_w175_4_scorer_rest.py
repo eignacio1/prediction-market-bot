@@ -190,3 +190,9 @@ def test_a_cancel_the_venue_refuses_for_an_expired_order_is_closed(env):
 def test_installer_line_matches_its_own_key():
     lines = inst.wanted_lines(inst.CRON_CONF.read_text(), inst.aci._rr().load())
     assert [k for k, _ in lines] == [inst.OWN_KEY]
+
+
+def test_a_withheld_permit_places_nothing(env, monkeypatch):
+    monkeypatch.setattr(sr.opm, "check", lambda stream, order, now: (False, "no_named_test") if stream == "scorer_rest" else (True, ""))
+    res = go(env)
+    assert res["reason"] == "permit_none" and res["permit_reason"] == "no_named_test" and not env.client.submitted
