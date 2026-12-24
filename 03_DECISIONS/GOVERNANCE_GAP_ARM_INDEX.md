@@ -106,7 +106,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2170 — OPEN · MEDIUM _(auto)_: a flexed NFL game keeps its old date in the local schedule, so its player markets get no draws
 - GG-2171 — OPEN · MEDIUM _(auto)_: two demo order paths have no permit and no per-game limit
 - GG-2173 — OPEN · LOW _(auto)_: the ESPN and API-Sports in-play paths can never price a Rams or Jaguars market
-- GG-2176 — OPEN · LOW _(auto)_: prepush calls pre-existing failures new when the branch also has a failing new test
+- GG-2183 — OPEN · LOW _(auto)_: prepush calls pre-existing failures new when the branch also has a failing new test
 
 ## MLB (18)
 

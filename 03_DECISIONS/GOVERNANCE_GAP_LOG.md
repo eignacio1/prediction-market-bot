@@ -2042,7 +2042,7 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix:** not applied (outside W176.1: the ESPN and API-Sports paths stay byte-identical).
 **Close when:** a Rams and a Jaguars game produce priced rows on whichever of those paths is kept, or both paths are removed.
 
-### GG-2176 — prepush calls pre-existing failures new when the branch also has a failing new test
+### GG-2183 — prepush calls pre-existing failures new when the branch also has a failing new test
 **Status:** OPEN · **Severity:** LOW
 **Opened:** 2026-12-24 · W177.2 · **Pillar:** PLUMBING
 **What:** `scripts/prepush_check.py` re-runs every failed test id on the base in one pytest call. An id that does not exist on the base (a parametrised case for a new file) makes pytest stop before running anything, so nothing is marked PRE-EXISTING. Seen 12-24: two machine failures (a `/project` page build over its 30 s timeout; a TOML case on Python 3.9) printed as FAIL until this branch's own failures were fixed.

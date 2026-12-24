@@ -6,7 +6,7 @@ tier: STANDARD
 timestamp: 2026-12-24T17:45:00Z
 commit: 491aa24
 one_line_summary: W177.2: one score from 13 reasons failed held out (-3.97c, placebo p 0.97); built OFF, no route changes
-gg_touched: GG-2176 (opened)
+gg_touched: GG-2183 (opened)
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: DEPTH
@@ -36,7 +36,7 @@ No box keys. Nothing to install.
 - `PREREG_DRAFT_REASON_1.md` is not frozen. Recommendation: do not freeze it.
 - Rest weights run against intuition; do not read a card's rest words as support.
 - ADR-0077 is RED on doctrine freshness (20 days).
-- GG-2176: prepush mislabels pre-existing failures.
+- GG-2183: prepush mislabels pre-existing failures.
 
 ## NOT VERIFIED
 - Nothing run on the box; no live facts feed, so the layer has never seen a live row.
