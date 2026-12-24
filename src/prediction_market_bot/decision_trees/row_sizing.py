@@ -16,10 +16,16 @@ moneyline and a home spread are correlated and are NOT merged until ``DRAWS_PROV
 
 W173.5: ``PM_SAME_GAME_DRAWS=on`` (default OFF) gives game-line legs the measured same-game draws of ``slate_exposure`` and cuts an arm
 order so it adds no more variance to the night than an unrelated flat bet. Off = the behaviour above, unchanged.
+
+W177.4: ``PM_PAPER_STAKE=on`` (default OFF) adds ``paper_stake_usd`` / ``paper_stake_why`` / ``paper_evidence_step`` to the row decision:
+the stake ``c4_risk_engine.paper_stake`` would size by evidence, BEFORE the game and night limits. Paper only: no order reads it.
 """
 from __future__ import annotations
 
+import json
 import zlib
+from functools import lru_cache
+from pathlib import Path
 from datetime import datetime, timezone
 from dataclasses import replace
 from typing import Any, Callable, Dict, Iterable, List, Optional
@@ -27,8 +33,11 @@ from typing import Any, Callable, Dict, Iterable, List, Optional
 import numpy as np
 
 from prediction_market_bot.c4_risk_engine import arm_sizing as asz
+from prediction_market_bot.c4_risk_engine import paper_stake as ps
 from prediction_market_bot.c4_risk_engine import slate_exposure as sx
 from prediction_market_bot.c5_execution.demo_fill_policy import switch_value
+from prediction_market_bot.decision_trees.evidence import profit_bands as pbands
+from prediction_market_bot.quant import money
 
 N_DRAWS = 2000
 # 113.3 plugs the NBA joint in here: leg dict {ticker, event_ticker, side, price_yes, market_type} -> bool array or None.
@@ -36,6 +45,7 @@ DRAWS_PROVIDER: Optional[Callable[[dict], Any]] = None
 
 _MOMENTUM = ("MOMENTUM_FOLLOW", "MOMENTUM_FADE")
 _REG: Dict[tuple, Any] = {}
+LOOKS_PATH = Path(__file__).resolve().parents[3] / pbands.FORWARD_LOOKS
 
 
 def sizing_arm(router: Optional[dict]) -> Optional[str]:
@@ -168,6 +178,46 @@ def _same_game_cut(d: asz.SizeDecision, ctx: asz.SizingContext, legs: List[dict]
     return replace(d, stake_usd=round(s, 4), binding_caps=tuple(d.binding_caps) + ("same_game_variance",))
 
 
+@lru_cache(maxsize=4)
+def _looks(path: str) -> tuple:
+    """(every LEAF-MAP-FWD look, the leaves that earned their arm); both empty when the file is unreadable (rows then read MEASURING)."""
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            doc = json.load(fh)  # ledger-read-ok: the looks file, at most 116 small entries
+    except (OSError, ValueError):
+        return {}, {}
+    return doc.get("looks", doc), pbands.forward_earned(doc)
+
+
+def leaf_record(leaf_id: Optional[str], arm: Optional[str], path: Optional[str] = None) -> Optional[ps.Record]:
+    """What the forward look says about this leaf's arm on games it was not chosen on, or None. ``leaf_map.json`` edges are not read."""
+    looks, earned = _looks(str(path or LOOKS_PATH))
+    v = looks.get(f"L|{leaf_id}")
+    if not v or v.get("kind") != "leaf" or not v.get("scored") or v.get("arm") != arm:
+        return None
+    lo, hi, mean, games = v.get("lo90"), v.get("hi90"), v.get("mean"), v.get("games_with_position") or v.get("games")
+    if lo is None or hi is None or mean is None or not games:
+        return None
+    return ps.Record(float(mean), int(games), (float(hi) - float(lo)) / (2 * ps.Z90), str(leaf_id) in earned)
+
+
+def _paper_fields(row: dict, router: dict, arm: str) -> dict:
+    side = (router.get("side") or "").lower() or None
+    price = _price(row, side)
+    ask = row.get("yes_ask") if side == "yes" else None
+    if side == "no" and row.get("yes_bid") is not None:
+        ask = 1.0 - float(row["yes_bid"])
+    paid = float(ask) if ask is not None else price  # the touch when the row has it, else the mid
+    cost = None
+    if paid is not None and 0.0 < paid < 1.0:
+        series = str(row.get("market_ticker") or "").split("-")[0]
+        cost = paid + money.fee(series, paid, 100) / 100
+    r = ps.size(arm != "NO_BET", leaf_record(router.get("leaf_id"), router.get("arm") or router.get("branch")), cost, side,
+                row.get("reasons"))
+    return {"paper_stake_usd": r.usd, "paper_stake_why": r.why, "paper_evidence_step": r.step, "paper_side": side,
+            "paper_price_yes": None if row.get("mid") is None else float(row["mid"])}
+
+
 def row_decision(row: dict, router: dict) -> Optional[dict]:
     """``{'size_for': {...}}`` for a routed shadow row (layer-6 evidence), or None when the row is unrouted / errored."""
     arm = sizing_arm(router)
@@ -179,4 +229,9 @@ def row_decision(row: dict, router: dict) -> Optional[dict]:
     out["size_for"]["context"] = "row_level_empty_book"
     if arm != (router.get("arm") or router.get("branch")):
         out["size_for"]["router_arm"] = router.get("arm") or router.get("branch")
+    if sx.enabled(switch_value(ps.SWITCH_ENV)):
+        try:
+            out.update(_paper_fields(row, router, arm))
+        except Exception as e:  # noqa: BLE001 - paper sizing never costs the row its size_for or its order
+            out["paper_stake_error"] = (type(e).__name__ + ":" + str(e))[:160]
     return out

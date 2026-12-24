@@ -68,6 +68,7 @@ ITEMS = [
     ("switch:PM_PLACEMENT_BRANCH", "inside", None, "shadow runners", ALL),
     ("switch:PM_SAME_GAME_DRAWS", "inside", None, "shadow runners", ALL),
     ("switch:PM_SPLIT_NET", "inside", None, "shadow runners", ALL),
+    ("switch:PM_PAPER_STAKE", "inside", None, "shadow runners", ALL),
     ("switch:PM_SPLIT_POOLING", "inside", None, "weekly evidence run", (10,)),
     ("switch:PM_PAM_NFL_LOG", "inside", None, "run_pregame_shadow", ALL),
     ("switch:PM_NBA_ARCHIVE_ZONES", "inside", None, "NBA pregame runner", ALL),
