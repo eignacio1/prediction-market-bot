@@ -289,7 +289,8 @@ def boot_mean(a: list, n=4000, seed=SEED):
 def score() -> None:
     table = json.loads(S.TABLE.read_text())
     r = table["points_r"]
-    rows = [json.loads(x) for x in (OUT / "rows.jsonl").read_text().splitlines()]
+    src = OUT / "rows.jsonl" if (OUT / "rows.jsonl").exists() else S.HERE / "price_rows.jsonl"     # the committed copy re-runs the score
+    rows = [json.loads(x) for x in src.read_text().splitlines()]
     miss = defaultdict(int)
     per = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))   # group -> metric -> game -> values
     for x in rows:
