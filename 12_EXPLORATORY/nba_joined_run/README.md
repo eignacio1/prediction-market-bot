@@ -16,15 +16,15 @@ an hour before tip, 896 and 750 games). It still does not pay to bet its disagre
 The teams Kalshi marks down and we do not: Milwaukee, Memphis, Washington, Sacramento, Dallas, Brooklyn, Utah. Up: Cleveland, Houston, Orlando, San Antonio.
 Why: `ratings.add_ratings` weighs every game of a season the same and has no idea a team has quit or changed.
 
-**Pilot on seasons not used to find this** (`pilot.py`, each season judged with weights from the others, games after a team's 50th): carrying forward how
-far a team has beaten the engine in its last 25 games lowers squared error in all three seasons, -1.86 [-3.81, +0.05] on 1,380 games. A crude "bottom eight, under
+**Pilot on 2022-23 to 2024-25** (`pilot.py`; the gap was found on 2025-26, about eight versions compared here; each season judged with weights from the others): carrying forward how
+far a team has beaten the engine in its last 25 games lowers squared error by 1.37 [0.33, 2.47] on all 3,642 games, and -1.86 [-3.81, +0.05] on the 1,380 after a team's 50th. A crude "bottom eight, under
 .420" flag is worth +0.8, -1.6, -3.2 and -5.0 points in 2023 to 2026: real lately, growing, and too crude to help held out.
 
 **One night** (`ONE_NIGHT.md`): 11 games, every new layer on, no bet. The reason score that would have placed one failed its test (177.2).
 
 | File | What |
 |---|---|
-| `season_table.csv.gz` | **the shared yardstick**: 4,855 games, four seasons, `eng_margin` / `eng_total` (each season priced by coefficients from other seasons, no look-ahead), result, Kalshi's margin for 896 games |
+| `season_table.csv.gz` | **the shared yardstick**: 4,855 games, four seasons, `eng_margin` / `eng_total` (cross-season fit: each season priced by coefficients from the other seasons, so 2022-23 uses later ones; ratings and absences as of the date), result, Kalshi's margin for 896 games |
 | `engine_vs_kalshi.py`, `.json` | the engine at Kalshi's own strikes: four line types, four times |
 | `gap_anatomy.py`, `.json` | where the gap is, by month and team |
 | `pilot.py` | the test above |

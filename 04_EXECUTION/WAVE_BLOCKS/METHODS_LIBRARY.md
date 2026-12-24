@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 176.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 177.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -65,6 +65,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here:** a normal curve fits prop counts badly at the ends (NFL receptions), and interpolating across wide strike gaps
   invents value (NBA assists) (W171.4). A leaf where every favourite happened to win needs a floor on its standard error (W173.1).
   An engine run on as-played lineups looks clever before lineups post: read it at 2 h, not 6 h (W173.3).
+- **Learned here (W177):** report in-sample beside held-out: one reason score read +4.7c in sample and -4.0c held out.
 
 ## M2 Sports modelling (engines, player layers, availability)
 - **Discipline:** sports analytics and statistics. **Evidence standard:** out-of-sample log loss against the market, game-clustered.
@@ -87,6 +88,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   NBA line moves are mostly over by 6 h before tip (W170.3).
 - **Learned here:** with one rung per player, tilting to the contract's own mid only hands the market's price back: score against the mid unanchored (W175.1). "Dressed in
   the team's latest game" lists who plays far better than "3 of the last 10"; a stale list dilutes every player's price (W175.2).
+- **Learned here (W177):** who is playing closed 40% of the NBA engine's gap to Kalshi; the five on the floor in-game did not (the difference from the usual rotation is gone within 5 minutes). Cut the gap by month and by team before choosing what to build next.
 
 ## M3 Market microstructure and execution
 - **Discipline:** market microstructure. **Evidence standard:** net per filled contract after fee and spread, plus markouts.
@@ -197,6 +199,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here:** report the average of the worst 1% beside the 1-in-100 night, and compare any sizing cut with simply betting less by the same
   amount (W173.5).
 - **Learned here (W176):** a ticket-count limit misses same-game links; cap the game's simulated worst 1%.
+- **Learned here (W177):** judge a risk-cutting rule (stop, exit) against a smaller stake with the same worst night: rules that looked protective lost to it. A $1 floor on unproven picks can swamp a sizing rule; report its cost apart.
 
 ## M9 Data engineering on a 1 GB box
 - **Discipline:** systems engineering. **Evidence standard:** measured peak memory and time, on the box, per step.
@@ -231,6 +234,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - a cached file nobody can rebuild;
   - two engines giving two numbers and only one shown.
 - **Learned here:** report a map's claimed net beside what it made on games it never saw: +3.2c claimed, -1.8c made (W173.6).
+- **Learned here (W177):** check which players a study's as-of table contained: a missing row filled with zero is look-ahead. Check the baseline's mean against actuals before reading a difference. A test fixture copies a real server row, label included (GG-2175: props orders placed none for three weeks).
 
 ## M11 Model risk and governance (folders 03, 08)
 - **Discipline:** model risk management. **Evidence standard:** effective challenge: someone able to say no has tried to break it, in writing.

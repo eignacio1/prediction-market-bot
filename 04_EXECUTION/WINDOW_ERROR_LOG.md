@@ -868,3 +868,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** said the next NFL game was Sunday 12-27 (it is tonight, 12-25 01:15Z) and that data stopped 12-04 (last rows are the 11-30 game). The replacement source he approved 12-06 was never switched on by SW-10, SW-11 or me, and the daily BLIND warning never reached him. The queue also said Muse's GitHub token expires 2027-02-28; GitHub's email says about 12-30.
 - **Fixed:** source switched 12-24; token date corrected.
 - **Rule:** none new (rule 4).
+
+## W156 - 2026-12-24 19:32Z (SW-12) - the Wave 178 draft gave 178.1 a live interface that could not work, and three wrong facts
+- **What:** the shared interface had no record of what the engine expected of past games, so team form would have returned zero on the server; the power line used the late games only; the gap on the worst teams was written as 10 to 15 points (it is 5 to 8, 12 at most); earlier injury reports were called missing and are in git (the same mistake as W152).
+- **Found:** the wave auditor, before sending. **Fixed:** all in the sent wave.
+- **Rule:** none new (rule 4).
+

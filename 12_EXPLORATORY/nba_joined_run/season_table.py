@@ -43,7 +43,8 @@ def main(root, cache):
             rows.append(dict(game_id=g, season=s, date=meta.day.isoformat(), home=club[str(sid.home_team_id)], away=club[str(sid.away_team_id)],
                              eng_margin=round(m, 3), eng_total=round(t, 3), margin=int(r.home_pts - r.away_pts), total=int(r.home_pts + r.away_pts)))
     d = pd.DataFrame(rows).sort_values(["date", "game_id"])
-    j = pd.read_pickle("/tmp/joined.pkl")
+    j = pd.read_csv(HERE.parent / "reason_score" / "oof_scores.csv.gz")
+    j["mid"] = (j.bid + j.ask) / 2
     w = j[(j.family == "winner") & (j.band == "T3")]
     from scipy.stats import norm
     mid = {k: (m if y == k[-3:] else 1 - m) for k, y, m in zip(w.game, w.yes, w.mid)}
