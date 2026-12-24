@@ -1,0 +1,20 @@
+{
+ "source": "12_EXPLORATORY/reason_score/fit.py",
+ "fit_on": "1305 NBA games, 2025-10-21..2026-06-13",
+ "held_out_passes": false,
+ "weights": {
+  "absence_team": 0.0125,
+  "absence_points": -0.0053,
+  "rest_team": -0.0499,
+  "rest_points": -0.0595,
+  "pace_points": 0.0305,
+  "three_points": -0.0145,
+  "three_team": -0.0559,
+  "type_wing_big": 0.0169,
+  "type_wing_creator": -0.0006,
+  "type_creator_big": -0.0266,
+  "engine_gap": 0.0331,
+  "line_move": 0.0555,
+  "book_width": -0.0224
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "rows": 24108,
+ "games": 1305,
+ "oof_rows": 20172,
+ "oof_games": 1006,
+ "primary": {
+  "diff_c": -3.968,
+  "top_c": -3.327,
+  "bottom_c": 0.641,
+  "lo90": -7.671,
+  "hi90": -0.348
+ },
+ "score_abs_c": {
+  "50": 0.62,
+  "90": 2.2,
+  "99": 4.21
+ },
+ "placebo": {
+  "n": 200,
+  "p": 0.9652,
+  "q50": -0.006,
+  "q95": 3.772
+ },
+ "passes": false,
+ "weights": {
+  "absence_team": {
+   "w": 0.0125,
+   "lo90": -0.069,
+   "hi90": 0.0961,
+   "rows_known": 9109,
+   "c_at_50": 0.31
+  },
+  "absence_points": {
+   "w": -0.0053,
+   "lo90": -0.0563,
+   "hi90": 0.0437,
+   "rows_known": 6591,
+   "c_at_50": -0.13
+  },
+  "rest_team": {
+   "w": -0.0499,
+   "lo90": -0.149,
+   "hi90": 0.0526,
+   "rows_known": 14650,
+   "c_at_50": -1.25
+  },
+  "rest_points": {
+   "w": -0.0595,
+   "lo90": -0.1135,
+   "hi90": -0.0106,
+   "rows_known": 10440,
+   "c_at_50": -1.49
+  },
+  "pace_points": {
+   "w": 0.0305,
+   "lo90": -0.0335,
+   "hi90": 0.0926,
+   "rows_known": 10440,
+   "c_at_50": 0.76
+  },
+  "three_points": {
+   "w": -0.0145,
+   "lo90": -0.0784,
+   "hi90": 0.0475,
+   "rows_known": 10440,
+   "c_at_50": -0.36
+  },
+  "three_team": {
+   "w": -0.0559,
+   "lo90": -0.1467,
+   "hi90": 0.0353,
+   "rows_known": 14650,
+   "c_at_50": -1.4
+  },
+  "type_wing_big": {
+   "w": 0.0169,
+   "lo90": -0.0727,
+   "hi90": 0.1064,
+   "rows_known": 12680,
+   "c_at_50": 0.42
+  },
+  "type_wing_creator": {
+   "w": -0.0006,
+   "lo90": -0.0967,
+   "hi90": 0.0974,
+   "rows_known": 12680,
+   "c_at_50": -0.01
+  },
+  "type_creator_big": {
+   "w": -0.0266,
+   "lo90": -0.1159,
+   "hi90": 0.0609,
+   "rows_known": 12680,
+   "c_at_50": -0.67
+  },
+  "engine_gap": {
+   "w": 0.0331,
+   "lo90": -0.0156,
+   "hi90": 0.0845,
+   "rows_known": 4056,
+   "c_at_50": 0.83
+  },
+  "line_move": {
+   "w": 0.0555,
+   "lo90": 0.0171,
+   "hi90": 0.0932,
+   "rows_known": 17090,
+   "c_at_50": 1.39
+  },
+  "book_width": {
+   "w": -0.0224,
+   "lo90": -0.0696,
+   "hi90": 0.031,
+   "rows_known": 24108,
+   "c_at_50": -0.56
+  }
+ },
+ "spread_share": {
+  "absence_team": 0.031,
+  "absence_points": 0.011,
+  "rest_team": 0.26,
+  "rest_points": 0.009,
+  "pace_points": 0.024,
+  "three_points": 0.006,
+  "three_team": 0.198,
+  "type_wing_big": 0.136,
+  "type_wing_creator": 0.081,
+  "type_creator_big": 0.012,
+  "engine_gap": 0.114,
+  "line_move": 0.035,
+  "book_width": 0.085
+ },
+ "without_strongest": {
+  "reason": "rest_team",
+  "diff_c": -4.087,
+  "top_c": -3.242,
+  "bottom_c": 0.845,
+  "lo90": -7.841,
+  "hi90": -0.533
+ },
+ "by_band": {
+  "H2": {
+   "games": 1006,
+   "diff_c": -3.971,
+   "top_c": -3.187,
+   "bottom_c": 0.784,
+   "lo90": -8.023,
+   "hi90": 0.043
+  },
+  "T1": {
+   "games": 340,
+   "diff_c": -4.478,
+   "top_c": -2.293,
+   "bottom_c": 2.186,
+   "lo90": -12.64,
+   "hi90": 3.984
+  },
+  "T2": {
+   "games": 1006,
+   "diff_c": -2.945,
+   "top_c": -3.385,
+   "bottom_c": -0.44,
+   "lo90": -6.988,
+   "hi90": 1.146
+  },
+  "T3": {
+   "games": 1006,
+   "diff_c": -5.202,
+   "top_c": -3.541,
+   "bottom_c": 1.661,
+   "lo90": -9.187,
+   "hi90": -1.214
+  }
+ },
+ "by_family": {
+  "spread": {
+   "games": 836,
+   "diff_c": -6.257,
+   "top_c": -2.254,
+   "bottom_c": 4.002,
+   "lo90": -11.341,
+   "hi90": -1.183
+  },
+  "teamtotal": {
+   "games": 374,
+   "diff_c": -3.926,
+   "top_c": 0.128,
+   "bottom_c": 4.054,
+   "lo90": -9.949,
+   "hi90": 1.937
+  },
+  "total": {
+   "games": 838,
+   "diff_c": -1.78,
+   "top_c": -1.258,
+   "bottom_c": 0.522,
+   "lo90": -5.624,
+   "hi90": 2.218
+  },
+  "winner": {
+   "games": 982,
+   "diff_c": -5.684,
+   "top_c": -8.66,
+   "bottom_c": -2.976,
+   "lo90": -14.815,
+   "hi90": 3.11
+  }
+ },
+ "money": {
+  "score_side": {
+   "n": 335,
+   "net_c": -7.66,
+   "lo90": -11.37,
+   "hi90": -3.86
+  },
+  "ride_favourite": {
+   "n": 335,
+   "net_c": -3.0,
+   "lo90": -6.91,
+   "hi90": 0.81
+  },
+  "fade_underdog": {
+   "n": 335,
+   "net_c": -3.94,
+   "lo90": -7.7,
+   "hi90": -0.1
+  },
+  "mean_price": 0.379
+ }
+}

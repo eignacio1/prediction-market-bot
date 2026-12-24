@@ -1,0 +1,14 @@
+{
+ "band": "T3",
+ "games_seen": 1006,
+ "games_with_an_order": 271,
+ "mean_price": 0.407,
+ "net_c": -7.94,
+ "lo90": -12.64,
+ "hi90": -3.44,
+ "sd_c": 46.0,
+ "arms": {
+  "RIDE": 54,
+  "FADE": 217
+ }
+}

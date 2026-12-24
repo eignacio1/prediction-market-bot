@@ -47,6 +47,7 @@ class Situation:
     depth: Optional[Mapping] = None  # W119.2: NBA depth leaves; routes only when PM_LEAF_MAP_VERSION carries +nba_depth
     props: Optional[Mapping] = None  # W121.2: NBA prop split leaves (minutes_trend / zone_defence / pace / rest); candidate only
     engine_delta: Optional[float] = None  # W162.4: RAW engine p minus devigged market p (YES side); None = not supplied (today). Routes only when Evidence.delta_splits is set
+    facts: Optional[Mapping] = None  # W177.2: the row's reason facts as of its time; read only when PM_REASON_SCORE is on
 
     @property
     def mid(self) -> Optional[float]:
@@ -104,6 +105,7 @@ class Route:
     arm_after_depth: Optional[str] = None  # after the depth split
     filter_overrode: bool = False  # True when the live filter split replaced the arm
     arm_cost: Optional[dict] = None  # W166.3: the frozen arm-cost row (taker cost, fill share, evidence id) for (tree, family); set only when PM_ARM_COST_TABLE is on and the pair was measured. Annotation only: never changes tree, side or size
+    reason: Optional[dict] = None  # W177.2: the reason-score record (PM_REASON_SCORE); None when the switch is off or the row is not covered
 
 
 def book_classes(s: Situation) -> tuple:
@@ -238,7 +240,10 @@ def _route_leaf(s: Situation, ev: Evidence) -> Route:
 
 def route(s: Situation, ev: Evidence) -> Route:
     r = _route_core(s, ev)
-    from prediction_market_bot.decision_trees import arm_costs
+    from prediction_market_bot.decision_trees import arm_costs, reasons
+
+    if reasons.enabled():  # W177.2: after every split; its NO_BET wins. Switch absent: the core result, untouched
+        r = reasons.apply(s, r)
 
     if not arm_costs.enabled() or r.tree == NO_BET:  # switch absent: the core result, untouched
         return r
@@ -282,7 +287,7 @@ def route_record(r: Route) -> dict:
     return {"tree": r.tree, "side": r.side, "reasons": [str(x) for x in r.reasons], "leaf_id": d.leaf_id if d else None,
             "leaf_arm": d.arm if d else None, "thin": d.thin if d else None, "known": d.known if d else None,
             "heldout": d.heldout if d else None, "arm_map": r.arm_map, "arm_after_filter": r.arm_after_filter,
-            "arm_after_depth": r.arm_after_depth}
+            "arm_after_depth": r.arm_after_depth, **({"reason": r.reason} if r.reason is not None else {})}
 
 
 @dataclass(frozen=True)
