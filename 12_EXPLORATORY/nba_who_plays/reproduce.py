@@ -18,6 +18,8 @@ HERE = Path(__file__).resolve().parent
 EXP = HERE.parent
 for d in ("nba_engine_v3", "nba_availability", "nba_board", "nba_engine_live", "."):
     sys.path.insert(0, str(EXP / d))
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import build_frozen_v3 as BF  # noqa: E402
 import study_a as SA  # noqa: E402
 import study_v2 as S2  # noqa: E402
@@ -38,7 +40,7 @@ def cached(path: Path, make):
     if path.exists():
         return pickle.loads(path.read_bytes())
     v = make()
-    path.write_bytes(pickle.dumps(v))
+    safe_out(path).write_bytes(pickle.dumps(v))
     return v
 
 
@@ -211,7 +213,7 @@ def as_x(frame, cols):
 
 
 def main(root: Path, cache: Path):
-    cache.mkdir(parents=True, exist_ok=True)
+    cache = safe_out(cache)      # the fence: the cache lives inside 12_EXPLORATORY
     b = cached(cache / "build.pkl", lambda: BF.build(root, 60.0))
     F, rates, _rdf, names = cached(cache / "factors.pkl", lambda: BF.factor_frame(b, 60.0))
     F = F[F.season >= 2023].dropna(subset=SV.COLS)
@@ -228,7 +230,7 @@ def main(root: Path, cache: Path):
     from run_w93_1 import load_inj
     ratings_asof = cached(cache / "ratings.pkl", lambda: L.player_asof_ratings(b["pg"], b["tg_t"], b["gm"]))
     ports, cov, prior = port_frames(b, names, rates, load_inj(), games, ratings_asof)
-    (cache / "prior_test.json").write_text(json.dumps(prior, separators=(",", ":"), sort_keys=True))  # 2024-25, for this test only
+    safe_out(cache / "prior_test.json").write_text(json.dumps(prior, separators=(",", ":"), sort_keys=True))  # 2024-25, for this test only
     print("port ready", cov, flush=True)
 
     v1["plain"] = price(v1, gt, plain, c_plain, {})
@@ -287,7 +289,7 @@ def main(root: Path, cache: Path):
     out["fold_shifts"] = {"margin": full.shift_margin, "total": full.shift_total}
     out["refit_honest_shifts"] = {"margin": refit.shift_margin, "total": refit.shift_total}
     out["v4_shifts_pre2026"] = {"margin": p4.shift_margin, "total": p4.shift_total}
-    (HERE / "reproduce.json").write_text(json.dumps(out, indent=1, default=float))
+    safe_out(HERE / "reproduce.json").write_text(json.dumps(out, indent=1, default=float))
     for fam in FAMS:
         print(fam, {k: (round(v, 6) if isinstance(v, float) else round(v["delta"], 5)) for k, v in out["families"][fam].items()}, flush=True)
 

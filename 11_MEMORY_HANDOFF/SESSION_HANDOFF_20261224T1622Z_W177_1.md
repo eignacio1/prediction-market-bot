@@ -42,3 +42,6 @@ LIBRARY: M10 - check which players a study's as-of table contained; a missing ro
 ## NOT VERIFIED
 Nothing on the box. Linux memory. Producer memory with the switch on. Late pass against a real changed report. Teammate point gains with
 several outs (Edwards 22.8 to 32.9) against results. Live v3 (EXP-044c) untouched.
+Two prepush tests fail here and also on a clean copy of origin/main (pre-existing, not from this block):
+`test_generate_project_state::test_project_served_with_back_link_and_cached` and
+`test_prepush_selects_data_tests::test_a_broken_data_file_or_a_leftover_marker_is_refused`.

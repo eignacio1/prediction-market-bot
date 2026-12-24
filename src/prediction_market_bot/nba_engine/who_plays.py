@@ -40,7 +40,7 @@ def enabled() -> bool:
 def load_prior(path: Path = PRIOR_PATH) -> dict:
     """{"rotation": {team: {name: w}}, "ratings": {name: [rel_net, team]}, "rates": {status: p}, "family": {name: family}} from last
     season's event store (``build_prior.py``)."""
-    return json.loads(Path(path).read_text())
+    return json.loads(Path(path).read_text())  # ledger-read-ok: one small versioned table in git
 
 
 def shares(games: Sequence[Mapping[str, float]]) -> Dict[str, float]:
@@ -312,7 +312,7 @@ _SHOTS, _FREES = "fieldGoalsMade-fieldGoalsAttempted", "freeThrowsMade-freeThrow
 
 
 def load_share_table(path: Path = SHARE_PATH) -> dict:
-    return json.loads(Path(path).read_text())
+    return json.loads(Path(path).read_text())  # ledger-read-ok: one small versioned table in git
 
 
 def _att(v) -> Optional[float]:

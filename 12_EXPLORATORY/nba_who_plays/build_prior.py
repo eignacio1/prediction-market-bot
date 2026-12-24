@@ -12,6 +12,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import reproduce as R  # noqa: E402
 from prediction_market_bot.decision_trees.pam_splits import MIN_TOP, NBA_FAMILIES  # noqa: E402
 
@@ -44,7 +46,7 @@ def main(cache: Path):
     _F, rates, _rdf, names = pickle.loads((cache / "factors.pkl").read_bytes())
     prior = R.make_prior(b, names, rates, R.T + 1)
     prior["family"] = families(prior["ratings"])
-    (HERE / "prior_2026.json").write_text(json.dumps(prior, separators=(",", ":"), sort_keys=True) + "\n")
+    safe_out(HERE / "prior_2026.json").write_text(json.dumps(prior, separators=(",", ":"), sort_keys=True) + "\n")
     print("teams", len(prior["rotation"]), "ratings", len(prior["ratings"]), "families", len(prior["family"]), "rates", prior["rates"])
 
 

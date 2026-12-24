@@ -19,6 +19,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import reproduce as R  # noqa: E402
 import build_prior  # noqa: E402
 from run_w93_1 import load_inj  # noqa: E402
@@ -159,7 +161,7 @@ def main(root: Path, cache: Path, candles: Path):
               "  player with equal minutes count the same. That is how the study fitted it and how the live engine carries it.",
               "- The live player layer already drops some listed-out players by itself, so live teammate changes will be smaller than these.",
               "- These are raw draws (no calibration step).", ""]
-    (HERE / "FIVE_GAMES.md").write_text("\n".join(lines))
+    safe_out(HERE / "FIVE_GAMES.md").write_text("\n".join(lines))
     print("\n".join(lines))
     print("candidates", len(found))
 
