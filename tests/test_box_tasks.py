@@ -39,7 +39,8 @@ def test_only_capture_install_can_change_the_box():
     writers = {n for n, c in bt.TASKS.items() if any(w in c for w in ("crontab - ", "crontab -e", " install", " uninstall", "rm ", "systemctl restart",
                                                                      "git pull", "git checkout", "t4_mlb_stop"))}
     own = {"props_shape_orders_install", "props_shape_orders_uninstall", "board_engines_install",     # W167.2, W168.1; kept off the set below, which the W159.5 patches use as context
-           "scorer_rest_install", "scorer_rest_uninstall"}                                           # W175.4
+           "scorer_rest_install", "scorer_rest_uninstall",
+           "nba_inplay_install", "nba_inplay_lineups_install", "nba_inplay_uninstall"}                                           # W175.4
     assert own <= writers
     writers -= own
     assert writers == {"t4_mlb_stop", "capture_install", "capture_uninstall", "source_capture_install", "source_capture_uninstall",

@@ -80,6 +80,8 @@ ITEMS = [
     ("switch:PM_NHL_ARCHIVE_XG", "off", None, "retire (W171.3)", ()),
     ("switch:PM_ORDER_PERMIT", "inside", None, "order jobs (W176.6); never measured", ALL),
     ("switch:PM_SCORER_REST", "inside", None, "scorer_rest_orders; never measured", ALL),
+    ("install:cron|* 0-7,17-23 * * *|scripts/run_nba_inplay_shadow.py", "new", 131, "Mac, one-game replay (W177.5); every minute",
+     tuple(range(0, 8)) + tuple(range(17, 24))),
 ]
 
 # the scheduled form of rows 1-2, at the three times the block asks about (11:00Z is no longer scheduled)

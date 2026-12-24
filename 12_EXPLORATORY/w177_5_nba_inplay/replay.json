@@ -1,0 +1,84 @@
+{
+ "finished": {
+  "compute_s_max": 0.212,
+  "compute_s_median": 0.116,
+  "event": "KXNBAGAME-26MAR13MEMDET",
+  "kalshi_calls_max_per_pass": 23,
+  "learned_milestones": 1,
+  "line": {
+   "53dde224-110b-4e6b-99f5-9add6ad881e1": {
+    "margin": 16.364,
+    "seen_utc": "2026-03-13T23:20:00+00:00",
+    "total": 234.0
+   }
+  },
+  "mean_abs_floor_minus_base": 0.0144,
+  "minutes_both_fives": 124,
+  "minutes_with_rows": 130,
+  "notes": {
+   "rest_of_game": 3019
+  },
+  "peak_rss_mb_mac": 130.8,
+  "rows": 3019,
+  "rows_by_segment": {
+   "1H": 185,
+   "full": 2834
+  },
+  "rows_with_p_floor": 3019,
+  "rows_with_p_w103": 1559,
+  "rows_with_p_yes": 3019,
+  "run": "finished",
+  "skips": {
+   "one_sided_book": 2761,
+   "rung_decided": 70
+  },
+  "ticks": 132,
+  "usual_games_learned": {
+   "DET": 10,
+   "MEM": 10
+  }
+ },
+ "saved": {
+  "compute_s_max": 0.614,
+  "compute_s_median": 0.173,
+  "event": "KXNBAGAME-26DEC23CHAORL",
+  "kalshi_calls_max_per_pass": 23,
+  "learned_milestones": 0,
+  "line": {
+   "2afe02d1-7d2b-5892-b31d-6d3f92c43c1a": {
+    "margin": 3.643,
+    "seen_utc": "2026-12-23T23:50:00+00:00",
+    "total": 208.5
+   }
+  },
+  "mean_abs_floor_minus_base": null,
+  "minutes_both_fives": 22,
+  "minutes_with_rows": 22,
+  "notes": {
+   "period_in_progress_or_over": 324,
+   "rest_of_game": 2963
+  },
+  "peak_rss_mb_mac": 185.9,
+  "rows": 3287,
+  "rows_by_segment": {
+   "1H": 58,
+   "1Q": 26,
+   "2H": 838,
+   "2Q": 89,
+   "3Q": 601,
+   "4Q": 591,
+   "full": 1084
+  },
+  "rows_with_p_floor": 0,
+  "rows_with_p_w103": 622,
+  "rows_with_p_yes": 2963,
+  "run": "saved",
+  "skips": {
+   "one_sided_book": 2518,
+   "rung_decided": 91,
+   "stale_newest_play_old": 1
+  },
+  "ticks": 24,
+  "usual_games_learned": {}
+ }
+}

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -108,3 +109,30 @@ def test_recorder_writes_floor_and_period_rows_once_usual_is_known(tmp_path):
     assert full["p_yes"] == (full["p_floor"] if r.FLOOR_IN_PRICE else full["p_base"])
     half = {x["team"]: x for x in rows if x["segment"] == "2H"}
     assert half["ORL"]["p_note"] == "period_in_progress_or_over" and half["ORL"]["p_yes"] is None
+
+
+def test_installer_dry_run_on_a_fake_crontab(tmp_path):
+    """Install, the lineup variant and uninstall against an in-memory crontab: one line, nothing else touched."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import nba_inplay_install as ins
+    tab = {"t": "1 * * * * other-job\n"}
+    kw = dict(read=lambda: tab["t"], write=lambda s: tab.update(t=s), backup=lambda s: tmp_path / "bak")
+    run = lambda **more: ins.install(live_fn=lambda: {"budget": "GREEN"}, **kw, **more)
+    lines = lambda: [l for l in tab["t"].splitlines() if "run_nba_inplay_shadow.py" in l and not l.startswith("#")]
+    assert run() == 0 and len(lines()) == 1 and "PM_MUSE_SNAPSHOT_VENDOR" not in lines()[0]
+    assert run() == 0 and len(lines()) == 1
+    assert run(lineups=True) == 0 and len(lines()) == 1 and "PM_MUSE_SNAPSHOT_FAMILIES=nba:lineups" in lines()[0]
+    assert ins.uninstall(**kw) == 0 and tab["t"] == "1 * * * * other-job\n"
+    assert ins.install(live_fn=lambda: {"budget": "RED", "reasons": ["disk full"]}, **kw) == 0 and not lines()
+
+
+def test_lineup_rows_in_full_team_names_are_read(tmp_path, monkeypatch):
+    """The vendored file names teams in full (GG-2176)."""
+    from prediction_market_bot.archive_intake import snapshots as S
+    base = {"snapshot_at_utc": "2026-12-23T23:26:00Z", "home_team": "Atlanta Hawks", "away_team": "Detroit Pistons"}
+    rows = [{**base, "team": "Detroit Pistons", "player": "Daniss Jenkins", "status": "projected"},
+            {**base, "team": "Atlanta Hawks", "player": "A Player", "status": "out"}]
+    (tmp_path / "lineups-2026-12-23.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    monkeypatch.setattr(S, "vendored_dir", lambda *a, **k: tmp_path)
+    (g,) = _load("nba_inplay_rec", ROOT / "scripts" / "run_nba_inplay_shadow.py").read_lineups("2026-12-23")
+    assert g["away_starters"] == ["Daniss Jenkins"] and g["out_list"]["home"] == ["A Player"]

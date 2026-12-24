@@ -1,6 +1,6 @@
 # BEGIN W176.1 NBA INPLAY SHADOW
-# W176.1 -- NBA in-game recorder (Kalshi live data): state, five on the floor, bid/ask and the frozen W103.3 price, one row per rung per minute.
-# NOT installed: the window installs it. Records only: writes data/shadow/nba_inplay/ and logs/nba_inplay.log. No order, position, fill, stake or kelly.
+# W176.1 -- NBA in-game recorder (Kalshi live data): state, five on the floor, bid/ask, the rest-of-game price, the floor value beside it and the frozen W103.3 price, one row per rung per minute.
+# NOT installed: scripts/nba_inplay_install.py installs it (box task nba_inplay_install, approved by name). Records only: writes data/shadow/nba_inplay/ and logs/nba_inplay.log. No order, position, fill, stake or kelly.
 # Every minute 17:00-07:59 UTC; a pass with no game near ends after the schedule read. Gated by PM_NBA_INPLAY=1.
 * 0-7,17-23 * * * ( flock -n 9 || { printf '{"ts":"\%s","runner":"nba_inplay_shadow","event":"SKIP_LOCKED","reason":"previous run still holding /tmp/nba_inplay_shadow.lock"}\n' "$(date -u +\%FT\%TZ)" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && PM_NBA_INPLAY=1 BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_nba_inplay_shadow.py >> logs/nba_inplay.log 2>&1 ) 9>/tmp/nba_inplay_shadow.lock
 # END W176.1 NBA INPLAY SHADOW

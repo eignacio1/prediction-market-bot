@@ -2041,3 +2041,11 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **What:** `scripts/run_nfl_inplay_shadow.py` maps game codes through `KALSHI_CODE` (LAR to LA, JAC to JAX) and compares them with the raw team code in the Kalshi ticker, which is LAR and JAC (`KXNFLGAME-26SEP27LARDEN`, `...26OCT04JACCIN`). `event_ticker()` would also build LA / JAX tickers Kalshi does not have. Read from code and real tickers; not seen in box rows. The new kalshi path maps both sides and is not affected.
 **Fix:** not applied (outside W176.1: the ESPN and API-Sports paths stay byte-identical).
 **Close when:** a Rams and a Jaguars game produce priced rows on whichever of those paths is kept, or both paths are removed.
+
+### GG-2176 — the NBA lineup reader drops every row of Muse's current file
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-24 · W177.5 · **Pillar:** DEPTH (D6 layer 1)
+**What:** `nba_engine/availability.games_from_player_rows` (line 140) looks the row's `team` up as an abbreviation; Muse writes full names, so `lineup_rows('2026-12-23')` returned `[]` from a 239-line file with the two switches on. With the team translated first the same file gives 15 rows with five starters a side. `tests/test_w167_3_availability.py` passed anyway; its rows were not checked against the file.
+**Reach:** every caller of `lineup_rows`: `board_draws/box_sources.py` (the board engine's lineup) and, on the box, whatever else reads it. Not checked on the box.
+**Fix:** not applied to the shared reader (not W177.5's file; fixing it changes what the board engine prices). The in-play recorder translates the names itself (`run_nba_inplay_shadow.read_lineups`), with a test.
+**Close when:** `lineup_rows` returns the games of a real vendored file, with a test built from that file's format, and a box row shows it.

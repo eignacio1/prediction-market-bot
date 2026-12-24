@@ -206,6 +206,11 @@ TASKS: dict[str, str] = {
     "nba_engine_props_shadow_install": f"{PY} scripts/nba_engine_props_shadow_install.py install",
     "nba_engine_props_shadow_readback": f"{PY} scripts/nba_engine_props_shadow_install.py readback",
     "nba_engine_props_shadow_uninstall": f"{PY} scripts/nba_engine_props_shadow_install.py uninstall",
+    # W177.5: NBA in-game recorder cron line (rows only, no order). Budget-gated, backs up the crontab first. NOT run without the operator's named approval.
+    "nba_inplay_install": f"{PY} scripts/nba_inplay_install.py install",
+    "nba_inplay_lineups_install": f"{PY} scripts/nba_inplay_install.py install-lineups",  # also turns on the vendored nba:lineups read for that one process
+    "nba_inplay_readback": f"{PY} scripts/nba_inplay_install.py readback",
+    "nba_inplay_uninstall": f"{PY} scripts/nba_inplay_install.py uninstall",
     "props_arm_orders_install": f"{PY} scripts/props_arm_orders_install.py install",
     "engine_orders_replay_read": f"systemd-run --scope -q -p MemoryMax=250M -p MemorySwapMax=0 env {PY} scripts/engine_orders_replay.py",  # W167.1, read-only, COUNTS ONLY (no outcome field): re-routes logged board challenger rows per sport x family x arm
     "engine_arm_orders_install": f"{PY} scripts/engine_arm_orders_install.py install",  # W167.1, operator approved by name (DECISION_LOG 2026-12-22); the window runs it

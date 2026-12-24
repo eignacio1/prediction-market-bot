@@ -88,8 +88,23 @@ class Io:
 
     def lineups(self, date: str) -> Optional[list]:
         """The date's vendored lineup rows; None while the Muse switches are off."""
-        from prediction_market_bot.nba_engine.availability import lineup_rows
-        return lineup_rows(date)
+        return read_lineups(date)
+
+
+def read_lineups(date: str, root: Optional[Path] = None) -> Optional[list]:
+    """``availability.lineup_rows``, with the player rows' full team names turned into codes first: the shared reader looks the team up as an
+    abbreviation and drops every row of Muse's 2026-12-23 file (GG-2176). Rows already in codes pass through, so a fix there changes nothing here."""
+    from prediction_market_bot.archive_intake import snapshots as S
+    from prediction_market_bot.archive_intake.nba_refs import TEAM_CODE
+    from prediction_market_bot.nba_engine.availability import games_from_player_rows
+    d = S.vendored_dir("nba", root=root, kind="lineups")
+    if d is None:
+        return None
+    f = d / f"lineups-{date}.jsonl"
+    if not f.is_file():
+        return []
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+    return games_from_player_rows([{**r, "team": TEAM_CODE[r["team"]]} if r.get("team") in TEAM_CODE else r for r in rows], date)
 
 
 def price(series: str, team: str, strike: Optional[float], s: Any, M: float) -> tuple[Optional[float], str]:
