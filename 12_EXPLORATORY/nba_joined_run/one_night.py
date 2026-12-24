@@ -8,9 +8,13 @@ import pandas as pd
 from prediction_market_bot.c4_risk_engine import paper_stake as ps
 from prediction_market_bot.decision_trees import exit_rules as ex, reasons as R
 
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
+
 night = sys.argv[1] if len(sys.argv) > 1 else "2026-03-10"
-g = pickle.load(open("/tmp/joined_games.pkl", "rb"))
-d = pd.read_pickle("/tmp/joined.pkl")
+g = pickle.loads((HERE / "_games.pkl").read_bytes())
+d = pd.read_pickle(HERE / "_rows.pkl")
 d = d[(d.date == night) & (d.band == "T3")]
 L = [f"# One night through every layer: {night}, an hour before tip", "",
      "Home team's chance to win: engine today, engine knowing who plays, Kalshi. Then the strongest pick the reason score found, what the",
@@ -28,5 +32,5 @@ for ev, e in d.groupby("game"):
     won = (t.y == 1) == (side == "yes")
     L.append(f"| {q['away']} at {q['home']} | {f(w.p_today):.2f} | {f(w.p_who):.2f} | {f(w.mid):.2f} | {t.ticker.split('-', 1)[0][5:].lower()} {t.ticker.rsplit('-', 1)[1]} {side} at {100 * cost:.0f}c "
              f"({'won' if won else 'lost'}) | {arm} | ${getattr(s, 'stake_usd', getattr(s, 'usd', 0)):.0f} | hold | {q['aws']:.0f}-{q['hs']:.0f} |")
-Path("ONE_NIGHT.md").write_text("\n".join(L) + "\n")
+safe_out(HERE / "ONE_NIGHT.md").write_text("\n".join(L) + "\n")
 print("\n".join(L))

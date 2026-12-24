@@ -14,6 +14,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "nba_who_plays"))
 sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import reproduce as R  # noqa: E402
 from run_w93_1 import load_inj  # noqa: E402
 from prediction_market_bot.quant.money import fee_rate  # noqa: E402
@@ -93,9 +94,9 @@ def main(root, cache):
             r["who_gap_slope"] = round(float((g * (e.y - e.mid)).sum() / (g * g).sum()), 3)
             r["change_slope"] = round(float(((e.p_who - e.p_today) * (e.y - e.mid)).sum() / ((e.p_who - e.p_today) ** 2).sum()), 3)
             lines[f"{band} {fam}"] = r
-    (HERE / "engine_vs_kalshi.json").write_text(json.dumps(lines, indent=1))
-    d.to_pickle("/tmp/joined.pkl")
-    pickle.dump(games, open("/tmp/joined_games.pkl", "wb"))
+    safe_out(HERE / "engine_vs_kalshi.json").write_text(json.dumps(lines, indent=1))
+    d.to_pickle(safe_out(HERE / "_rows.pkl"))
+    safe_out(HERE / "_games.pkl").write_bytes(pickle.dumps(games))
     for k, v in lines.items():
         print(k, v)
 

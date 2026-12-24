@@ -1,14 +1,19 @@
 """SW-12: where the engine and Kalshi still disagree on the home margin (2025-26, an hour before tip). Descriptive."""
 import json
 import pickle
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-g = pickle.load(open("/tmp/joined_games.pkl", "rb"))
-d = pd.read_pickle("/tmp/joined.pkl")
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
+
+g = pickle.loads((HERE / "_games.pkl").read_bytes())      # written by engine_vs_kalshi.py
+d = pd.read_pickle(HERE / "_rows.pkl")
 w = d[(d.family == "winner") & (d.band == "T3")].copy()
 w["home"] = [g[x]["home"] for x in w.game]
 w["away"] = [g[x]["away"] for x in w.game]
@@ -55,7 +60,7 @@ def fit(cols):
     p = A[n:] @ c
     return round(float(np.sqrt(((w.act.to_numpy()[n:] - p) ** 2).mean())), 3), [round(float(v), 3) for v in c]
 o["held_out_second_half_rmse"] = {k: fit(v) for k, v in dict(who=["who"], who_plus_lag=["who", "lag"], kalshi=["mk"], kalshi_plus_who=["mk", "who"]).items()}
-Path("gap_anatomy.json").write_text(json.dumps(o, indent=1, default=float))
+safe_out(HERE / "gap_anatomy.json").write_text(json.dumps(o, indent=1, default=float))
 print(json.dumps(o, default=float))
 w["ad"] = w["diff"].abs()
 print(w.sort_values("ad", ascending=False)[["game", "today", "who", "mk", "act"]].head(14).round(1).to_string())

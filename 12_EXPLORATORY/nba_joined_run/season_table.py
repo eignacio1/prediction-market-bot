@@ -12,7 +12,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from engine_vs_kalshi import R  # noqa: E402
+from engine_vs_kalshi import R, safe_out  # noqa: E402
 
 
 def main(root, cache):
@@ -50,7 +50,7 @@ def main(root, cache):
     mid = {k: (m if y == k[-3:] else 1 - m) for k, y, m in zip(w.game, w.yes, w.mid)}
     ev = pd.to_datetime(d.date).dt.strftime("%y%b%d").str.upper() + d.away + d.home
     d["kalshi_margin"] = [round(float(norm.ppf(mid[e])) * 13.5, 2) if e in mid else np.nan for e in ev]
-    d.to_csv(HERE / "season_table.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+    d.to_csv(safe_out(HERE / "season_table.csv.gz"), index=False, compression={"method": "gzip", "mtime": 0})
     print(d.groupby("season").agg(n=("margin", "size"), k=("kalshi_margin", "count")).T)
 
 
