@@ -1213,6 +1213,9 @@ for _mt in _NFL_FAMILIES:
 # window sets PM_NFL_INPLAY_SOURCE=apisports and PM_NFL_INPLAY_TIMER on the box. The promotion below goes in the same change as that
 # flip (a cell says SHADOW only when rows can be written; tests/test_w142_6_nfl_apisports.py pins the row shape):
 #     for _mt in _NFL_FAMILIES: promote_cell_status(_mt, ExecutionBand.T5_LATE_GAME, CellStatus.SHADOW, superseding_reference="EXP-NFLINPLAY-002")
+# W176.1 / EXP-NFLINPLAY-004: the Kalshi clock needs no timer declaration, so its T5 rows exist from the first pass.
+for _mt in _NFL_FAMILIES:
+    promote_cell_status(_mt, ExecutionBand.T5_LATE_GAME, CellStatus.SHADOW, superseding_reference="EXP-NFLINPLAY-004")
 
 # --- EXP-037 / T-608 / W63.1 (T-763): MLB pre-game game-market SHADOW cells ---
 # Records reality, not a promotion: cron (run_mlb_pregame_shadow.py, T1 7 */6, T2 12 *, T3 3,13,..)

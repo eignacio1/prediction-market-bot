@@ -87,8 +87,9 @@ def _repo_line() -> str:
 
 
 STAGE = _stage_of(_env(_repo_line()))
-if _env(_repo_line()).get("PM_NFL_INPLAY_SOURCE") == "kalshi":
-    STAGE = 9                                # the Kalshi source landed: no API-Sports patch is left to apply
+KALSHI_LANDED = _env(_repo_line()).get("PM_NFL_INPLAY_SOURCE") == "kalshi"
+if KALSHI_LANDED:
+    STAGE = 0                                # 12-24: the fixture reverses that patch, so every test still runs on the pre-switch files
 
 
 def _need(name: str) -> Path:
@@ -109,6 +110,10 @@ def tree(tmp_path):
         dst = tmp_path / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / rel, dst)
+    if KALSHI_LANDED:
+        r = subprocess.run(["git", "apply", "-R", "--whitespace=nowarn", str(PATCHES / "flip_k_kalshi.patch")], cwd=tmp_path,
+                           capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
     return tmp_path
 
 
@@ -184,8 +189,6 @@ def test_stage_2_promotes_the_four_t5_cells_and_moves_the_pin(tree):
 
 
 def test_the_named_task_runs_the_installer_and_is_listed_as_install_class(tree):
-    if STAGE == 9:
-        pytest.skip("the Kalshi source landed")
     _to_stage1(tree)
     bt = _load("box_tasks_w159_5", tree / "scripts" / "box_tasks.py")
     assert bt.TASKS["nfl_inplay_switch_install"] == bt.TASKS["nfl_inplay_install"]       # same code, a different NAME to approve
@@ -194,8 +197,6 @@ def test_the_named_task_runs_the_installer_and_is_listed_as_install_class(tree):
 
 def test_installer_replaces_the_block_never_duplicates(tree, capsys):
     rr = pytest.importorskip("runtime_registry")
-    if STAGE == 9:
-        pytest.skip("the Kalshi source landed")
     _to_stage1(tree)
     inst = _load("nfl_inplay_install_w159_5", tree / "scripts" / "nfl_inplay_install.py")
     new_conf = (tree / CRON).read_text()
@@ -244,3 +245,11 @@ def test_the_kalshi_patch_is_one_token_and_the_runner_reads_it(tree):
     assert _registry_command(tree) == c[:c.index(CUT) + len(CUT)]
     env = _env(line)
     assert runner.enabled(env) and runner.source(env) == "kalshi" and not runner.arith_on(env)
+
+
+def test_the_landed_line_is_the_kalshi_line_and_its_registry_mirror():
+    if not KALSHI_LANDED:
+        assert "PM_NFL_INPLAY_SOURCE" not in _repo_line() or STAGE >= 1
+        return
+    c = _cmd(_repo_line())
+    assert c.count("PM_NFL_INPLAY_SOURCE=kalshi ") == 1 and _registry_command(ROOT) == c[:c.index(CUT) + len(CUT)]

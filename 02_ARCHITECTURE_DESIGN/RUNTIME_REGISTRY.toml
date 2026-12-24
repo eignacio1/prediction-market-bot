@@ -1731,7 +1731,7 @@ alarm = "write recency: deploy/healthcheck.sh item 14 FAILs when a live NFL game
 max_age_h = "30"
 schedule = "*/2 17-23,0-6 * * *"
 mirrors = ["deploy/cron.nfl_inplay"]
-command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"nfl_inplay_shadow\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/nfl_inplay_shadow.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && PM_NFL_INPLAY=1 BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
+command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"nfl_inplay_shadow\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/nfl_inplay_shadow.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && PM_NFL_INPLAY=1 PM_NFL_INPLAY_SOURCE=kalshi BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
 
 [[component]]
 key = "cron|* * * * *|scripts/mem_sample.py"
