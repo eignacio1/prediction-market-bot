@@ -30,7 +30,7 @@ then read 166 of 219 minutes stale. The rule now also refuses a gap over 45 minu
 | NFL BUF at HOU 9/13 | 194 | 173 | 21 (20 break, 1 one-sided book) | 0 | 14,205 | 59 MB |
 | NBA MEM at DET 3/13 | 130 | 130 | 0 | 0 | 2,834 | 37 MB |
 
-One command: `PYTHONPATH=src python3 12_EXPLORATORY/w176_1_kalshi_live/replay.py --cache DIR --out DIR`.
+One command: `PYTHONPATH=src python3 12_EXPLORATORY/w176_1_kalshi_live/replay.py --cache 12_EXPLORATORY/w176_1_kalshi_live/_out/cache --out 12_EXPLORATORY/w176_1_kalshi_live/_out/replay`.
 Limits: quotes are minute candles; the finished NFL play list has no yard line, so the drive term is off in replay; delay is not measurable.
 
 ## Delay, measured live

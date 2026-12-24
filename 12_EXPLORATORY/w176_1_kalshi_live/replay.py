@@ -7,15 +7,15 @@ rows or as counted reasons. Each sport runs in its own process so peak memory is
 DELAY IS NOT MEASURABLE ON A REPLAY: in these rows feed_lag_s is the age of the newest play at the tick, not the feed's delay. Delay is
 measured live only (delay_probe.py). The NFL game is BUF at HOU 9/13: finished games from 9/27 on carry compressed `first_seen` stamps. The NFL play list carries no yard line, so the drive term is off in replay (it is on live).
 
-  PYTHONPATH=src python3 12_EXPLORATORY/w176_1_kalshi_live/replay.py --cache DIR --out DIR"""
+  PYTHONPATH=src python3 12_EXPLORATORY/w176_1_kalshi_live/replay.py --cache 12_EXPLORATORY/w176_1_kalshi_live/_out/cache --out 12_EXPLORATORY/w176_1_kalshi_live/_out/replay"""
 from __future__ import annotations
 
 import argparse
 import collections
 import importlib.util
 import json
+import multiprocessing
 import resource
-import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -30,6 +30,15 @@ SERIES = {"NFL": ("KXNFLGAME", "KXNFLSPREAD", "KXNFLTOTAL"), "NBA": ("KXNBAGAME"
 RUNNER = {"NFL": "run_nfl_inplay_shadow", "NBA": "run_nba_inplay_shadow"}
 
 
+def safe_out(path) -> Path:   # local copy of 12_EXPLORATORY/_fence.safe_out; writes only inside this folder
+    here = Path(__file__).resolve().parent
+    p = Path(path).resolve()
+    if here != p and here not in p.parents:
+        raise PermissionError(f"EXPLORATORY fence: refusing to write outside {here}: {p}")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
+
+
 def load(name: str):
     spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
     m = importlib.util.module_from_spec(spec)
@@ -42,7 +51,7 @@ def cached(cache: Path, name: str, fetch):
     if p.exists():
         return json.loads(p.read_text())
     js = fetch()
-    p.write_text(json.dumps(js))
+    safe_out(p).write_text(json.dumps(js))
     return js
 
 
@@ -144,7 +153,7 @@ def replay(sport: str, cache: Path, out: Path) -> dict:
     runner, tape = load(RUNNER[sport]), Tape(sport, GAMES[sport], cache)
     root = out / sport.lower()
     for f in root.glob("*"):
-        f.unlink()
+        safe_out(f).unlink()
     run = runner.run_pass_kalshi if sport == "NFL" else runner.run_pass
     io = ReplayIo(tape)
     pre = min(tape.game.start.timestamp(), tape.first) - 600
@@ -179,21 +188,18 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--sport", choices=("NFL", "NBA"))
     a = ap.parse_args()
-    a.cache.mkdir(parents=True, exist_ok=True)
-    a.out.mkdir(parents=True, exist_ok=True)
+    a.cache, a.out = safe_out(a.cache), safe_out(a.out)   # both must sit inside this folder
+    a.cache.mkdir(exist_ok=True)
+    a.out.mkdir(exist_ok=True)
     if a.sport:
         print(json.dumps(replay(a.sport, a.cache, a.out)))
         return 0
     summary = {}
     for sport in ("NFL", "NBA"):
-        p = subprocess.run([sys.executable, __file__, "--cache", str(a.cache), "--out", str(a.out), "--sport", sport],
-                           capture_output=True, text=True)
-        if p.returncode:
-            print(p.stderr[-3000:])
-            return 1
-        summary[sport] = json.loads(p.stdout.strip().splitlines()[-1])
+        with multiprocessing.get_context("spawn").Pool(1) as pool:   # a fresh process: its own peak memory
+            summary[sport] = pool.apply(replay, (sport, a.cache, a.out))
         print(json.dumps(summary[sport], indent=1))
-    (a.out / "replay_summary.json").write_text(json.dumps(summary, indent=1))
+    safe_out(a.out / "replay_summary.json").write_text(json.dumps(summary, indent=1))
     return 0
 
 

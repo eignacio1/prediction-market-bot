@@ -1,7 +1,7 @@
 """W176.1 step 3: does the Kalshi feed's score by period match an independent source, and which plays are missing?
 
 Independent: NFL = nflverse play-by-play (2026); NBA = the repo's 2025-26 NBA play-by-play. Neither comes from Kalshi.
-Usage: PYTHONPATH=src python3 verify.py --nfl-pbp F --nba-pbp F --nba-sched F --cache DIR --out verify.json"""
+Usage: PYTHONPATH=src python3 verify.py --nfl-pbp F --nba-pbp F --nba-sched F --cache _out/vcache --out verify.json  (run from this folder)"""
 from __future__ import annotations
 
 import argparse
@@ -20,12 +20,21 @@ MON = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 KALSHI_TO_NFLVERSE = {"WSH": "WAS", "LAR": "LA", "JAC": "JAX", "ARZ": "ARI"}
 
 
+def safe_out(path) -> Path:   # local copy of 12_EXPLORATORY/_fence.safe_out; writes only inside this folder
+    here = Path(__file__).resolve().parent
+    p = Path(path).resolve()
+    if here != p and here not in p.parents:
+        raise PermissionError(f"EXPLORATORY fence: refusing to write outside {here}: {p}")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
+
+
 def cached(cache: Path, name: str, fetch):
     p = cache / f"{name}.json"
     if p.exists():
         return json.loads(p.read_text())
     js = fetch()
-    p.write_text(json.dumps(js))
+    safe_out(p).write_text(json.dumps(js))
     return js
 
 
@@ -164,8 +173,8 @@ def main() -> int:
     for a in ("nfl-pbp", "nba-pbp", "nba-sched", "cache", "out"):
         ap.add_argument("--" + a, required=True)
     a = ap.parse_args()
-    cache = Path(a.cache)
-    cache.mkdir(parents=True, exist_ok=True)
+    cache = safe_out(a.cache)   # inside this folder, e.g. _out/vcache
+    cache.mkdir(exist_ok=True)
     cli = kl.KalshiLive(min_gap_s=1.2)
     out = {"run_utc": datetime.utcnow().isoformat() + "Z",
            "NFL": run("NFL", cli, cache, nfl_games(cli, cache, a.nfl_pbp, 30), 30),
@@ -180,7 +189,7 @@ def main() -> int:
                                "providers": dict(collections.Counter(x.get("provider") for x in r)),
                                "types": dict(sum((collections.Counter(x.get("types", {})) for x in r), collections.Counter()))}
         print(s, json.dumps(out[f"{s}_summary"]))
-    Path(a.out).write_text(json.dumps(out, indent=1))
+    safe_out(a.out).write_text(json.dumps(out, indent=1))
     return 0
 
 
