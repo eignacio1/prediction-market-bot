@@ -19,6 +19,7 @@ from typing import Callable, Optional
 
 from ..archive_intake.nba_refs import TEAM_CODE
 from ..board_draws import legs as L
+from ..c1_signal_ingestion import nba_injury_reports as I
 from ..c1_signal_ingestion.nba_injury_reports import InjurySnapshots, norm_name
 from ..c1_signal_ingestion.nba_ingest import kalshi_code
 from ..pam.store import PamStore, resolve_as_of
@@ -51,6 +52,16 @@ def _season(day: dt.date) -> int:
 def _made_att(s) -> tuple:
     a, b = str(s).split("-")
     return float(a), float(b)
+
+
+def _no_bet(shift: Optional[float], stat: str) -> dict:
+    """The teammate-out leaf's arm (12_EXPLORATORY/nba_props_path/RESULT_W176_4.md): no side. The candidates are logged by name
+    against the row's own quote; nothing reads them to order."""
+    model = None if shift is None or shift == 0 else "yes" if shift > 0 else "no"
+    why = ("teammate-out price test did not clear zero after spread and fee" if stat == "points"
+           else "teammate-out price test not run for this stat")
+    return {"arm": "NO_BET", "arm_reason": f"{why} (W176.4)",
+            "candidate_arms": {"ride": "priced_side", "fade": "other_side", "model": model, "rest": model}}
 
 
 def _total(played: list, key: str):
@@ -148,7 +159,7 @@ class NbaContext:
     def _listed_out(self, team: str, day: str, tip: dt.datetime, decided_at: dt.datetime, roster: set) -> tuple:
         """(set of team-mate pids listed Out, None) from sources written before ``decided_at``, or (None, reason)."""
         out, covered = set(), False
-        snap = self.injuries.snapshot(tip, decided_at)[0]
+        snap = self._report(tip, decided_at)
         if snap:
             hit = {n: s for n, s in snap.items() if n in roster}
             covered |= bool(hit)  # the report carries no team: a team counts as reported only when one of its players is on it
@@ -179,6 +190,18 @@ class NbaContext:
             return None, "team_not_in_report_or_lineups"
         return out, None
 
+    def _report(self, tip: dt.datetime, decided_at: dt.datetime) -> Optional[dict]:
+        """The latest cached official report on the game's ET date whose slot is at or before the decision and the tip. Not
+        ``InjurySnapshots.snapshot``, which stops 4 hours before tip for the engine: a log of what was public needs late news."""
+        d, limit = I.et_date(tip), min(decided_at, tip)
+        for h, ap in reversed(I.SLOTS):
+            hh, mm = I.slot_key(h, ap).split(":")
+            if I.et_midnight_utc(d) + dt.timedelta(hours=int(hh), minutes=int(mm)) <= limit:
+                snap = self.injuries._slot(d, h, ap)
+                if snap is not None:
+                    return snap
+        return None
+
     def context(self, leg, decided_at: dt.datetime) -> dict:
         day = L_date(leg.game_key)
         tip = self.tips.get((day.isoformat(), frozenset((leg.away, leg.home))))
@@ -195,7 +218,7 @@ class NbaContext:
         mine = trail.get(pid)
         got["minutes_role"] = _minutes_role(mine["min"]) if mine else None
         listed, why = self._listed_out(team, day.isoformat(), tip, decided_at, roster)
-        got["out"], got["vacated_points"], got["table_shift"] = None, None, None
+        got["out"], got["vacated_points"], got["table_shift"], got["star_out"] = None, None, None, None
         got["usg_basis"] = (None if not trail else "shots" if any(t["usg_basis"] != "full" for t in trail.values()) else "full")
         if listed is None:
             got["mate_out"] = P.UNKNOWN
@@ -214,6 +237,9 @@ class NbaContext:
             got["why"]["mate_out"] = "no_team_history"
         got["vacated_points"] = round(sum(trail[p]["points"] for p in listed if p in trail), 2)
         got["table_shift"] = self._shift(leg.stat, pid, mine, got["minutes_role"], trail, listed, day)
+        got["star_out"] = any((trail[p]["usg"] or 0) >= STAR_USG and trail[p]["min"] >= STAR_MIN for p in listed if p in trail)
+        if got["mate_out"] == "key_out" or got["star_out"]:  # the price test's definition is star_out; the leaf's is key_out
+            got.update(_no_bet(got["table_shift"], leg.stat))
         return got
 
     def _shift(self, stat, pid, mine, role, trail: dict, listed: set, day: dt.date) -> Optional[float]:

@@ -55,6 +55,18 @@ def test_who_is_out_and_the_expected_change(tmp_path, keys, basis):
     assert out["out"] == ["Jayson Star"] and out["mate_out"] == "key_out" and out["usg_basis"] == basis
     assert out["role"] != "unknown" and out["minutes_role"] == "starter"
     assert out["vacated_points"] == 28.0 and out["table_shift"] > 0
+    assert out["star_out"] and out["arm"] == "NO_BET" and out["candidate_arms"]["model"] == "yes"
+
+
+def test_a_cached_official_report_inside_four_hours_of_tip_is_read(tmp_path):
+    _store(tmp_path, FULL)
+    cache = tmp_path / "data" / "raw" / "nba_injury"
+    cache.mkdir(parents=True)
+    (cache / "inj_2026-12-23_1730.json").write_text(json.dumps({"sam wing": "Out"}))  # 17:30 ET; tip is 19:00 ET
+    out = D.context_fn(tmp_path, force=True)(TICKER, "2026-12-23T22:45:00Z")
+    assert "Sam Wing" in out["out"]
+    early = D.context_fn(tmp_path, force=True)(TICKER, "2026-12-23T22:00:00Z")  # 17:00 ET: not yet published
+    assert "Sam Wing" not in (early["out"] or [])
 
 
 def test_news_after_the_decision_is_not_used(tmp_path):
