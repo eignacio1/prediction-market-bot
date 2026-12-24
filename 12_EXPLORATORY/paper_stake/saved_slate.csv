@@ -1,0 +1,100 @@
+date,ticker,side,price_yes,step,stake_usd,why,after_limits_usd,cut_by
+2026-03-25,KXNBATEAMTOTAL-26MAR25OKCBOS-BOS117,,0.24,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25OKCBOS-OKC118,,0.25,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25LALIND-234,yes,0.645,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25DALDEN-242,yes,0.565,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25CHIPHI-221,no,0.84,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBATOTAL-26MAR25TORLAC-236,yes,0.31,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBATOTAL-26MAR25MIACLE-254,yes,0.27,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBATOTAL-26MAR25DALDEN-257,yes,0.255,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25TORLAC-221,yes,0.64,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBASPREAD-26MAR25MIACLE-CLE1,no,0.545,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBASPREAD-26MAR25TORLAC-LAC4,yes,0.48,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBATOTAL-26MAR25TORLAC-239,yes,0.25,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBAGAME-26MAR25DALDEN-DEN,no,0.845,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25TORLAC-LAC13,,0.225,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25CHIPHI-PHI4,no,0.58,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBAGAME-26MAR25MIACLE-CLE,no,0.575,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBASPREAD-26MAR25TORLAC-LAC1,no,0.595,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBASPREAD-26MAR25HOUMIN-MIN14,no,0.115,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25ATLDET-232,no,0.445,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBAGAME-26MAR25SASMEM-MEM,,0.925,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25BKNGSW-GSW123,,0.24,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25ATLDET-217,yes,0.765,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25ATLDET-ATL105,,0.75,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25BKNGSW-224,yes,0.335,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBAGAME-26MAR25LALIND-IND,no,0.785,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBAGAME-26MAR25CHIPHI-PHI,no,0.695,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBATOTAL-26MAR25WASUTA-255,no,0.2,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25ATLDET-DET3,yes,0.455,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25WASUTA-240,yes,0.475,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25MIACLE-227,no,0.8,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBASPREAD-26MAR25DALDEN-DEN11,yes,0.475,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25WASUTA-225,yes,0.775,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25BKNGSW-209,,0.685,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25DALDEN-DEN2,,0.795,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25WASUTA-WAS127,,0.215,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25WASUTA-WAS109,,0.75,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25CHIPHI-236,yes,0.575,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBASPREAD-26MAR25WASUTA-UTA8,,0.32,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25MIACLE-CLE13,,0.185,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25ATLDET-DET6,,0.35,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25WASUTA-UTA2,no,0.53,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25DALDEN-DEN20,,0.235,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25MIACLE-239,yes,0.585,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBASPREAD-26MAR25WASUTA-UTA17,,0.12,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25DALDEN-230,,0.785,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBAGAME-26MAR25TORLAC-LAC,no,0.615,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBASPREAD-26MAR25ATLDET-DET9,,0.26,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25HOUMIN-MIN2,no,0.395,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25ATLDET-241,yes,0.245,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25MILPOR-POR12,no,0.565,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25OKCBOS-203,,0.845,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBAGAME-26MAR25HOUMIN-MIN,no,0.535,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25MILPOR-POR3,,0.81,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25LALIND-249,,0.305,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25OKCBOS-BOS99,,0.785,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25LALIND-LAL17,,0.235,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25OKCBOS-OKC5,yes,0.365,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25LALIND-LAL2,,0.725,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBAGAME-26MAR25BKNGSW-GSW,no,0.845,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25OKCBOS-OKC2,yes,0.485,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25MILPOR-211,,0.765,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25BKNGSW-GSW6,,0.69,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25LALIND-LAL8,no,0.505,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25OKCBOS-OKC11,,0.21,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25BKNGSW-230,,0.225,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25CHIPHI-251,yes,0.28,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBAGAME-26MAR25MILPOR-POR,,0.885,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25LALIND-222,yes,0.845,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25BKNGSW-BKN100,,0.54,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25MILPOR-226,no,0.47,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25MILPOR-241,,0.215,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25BKNGSW-GSW3,,0.77,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25CHIPHI-PHI1,,0.66,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25OKCBOS-218,no,0.565,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25HOUMIN-238,no,0.2,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25BKNGSW-BKN112,,0.17,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25SASMEM-238,no,0.38,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25HOUMIN-MIN5,,0.295,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25HOUMIN-HOU103,,0.77,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25SASMEM-223,,0.715,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25HOUMIN-HOU121,,0.22,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25SASMEM-SAS116,,0.755,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25SASMEM-MEM105,,0.57,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25HOUMIN-MIN107,,0.58,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25SASMEM-SAS9,,0.755,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBATOTAL-26MAR25SASMEM-250,no,0.17,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25CHIPHI-PHI10,yes,0.365,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBASPREAD-26MAR25SASMEM-SAS3,,0.875,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBASPREAD-26MAR25MIACLE-CLE4,no,0.425,measuring,1.0,measuring: floor stake (no positive result on unseen games),0.8333333333333334,game
+2026-03-25,KXNBATOTAL-26MAR25HOUMIN-211,yes,0.755,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25SASMEM-SAS18,no,0.445,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25MILPOR-POR21,,0.29,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBAGAME-26MAR25OKCBOS-BOS,yes,0.565,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25HOUMIN-226,no,0.42,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBASPREAD-26MAR25BKNGSW-GSW15,no,0.4,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATOTAL-26MAR25OKCBOS-233,yes,0.26,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBATEAMTOTAL-26MAR25BKNGSW-GSW105,,0.785,none,0.0,no routed arm: no stake,0.0,
+2026-03-25,KXNBAGAME-26MAR25ATLDET-DET,no,0.565,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
+2026-03-25,KXNBAGAME-26MAR25WASUTA-UTA,no,0.595,measuring,1.0,measuring: floor stake (no positive result on unseen games),1.0,
