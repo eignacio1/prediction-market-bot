@@ -834,3 +834,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fixed:** `EARLS_LIST.md` with SHRUNK as a status, required by the wave checker and read first by the auditor.
 - **Rule:** none new; it is a check, not prose.
 
+
+## W150 - 2026-12-24 01:40Z (SW-12) - told Earl two wrong things about his own architecture in one evening
+- **What:** (1) "no player, matchup, injury or lineup" can change an arm. The base map is price only, but `router.py` line 192 lets a kept matchup split replace the arm, and the box logs kept splits on 24 cells. PAM, injuries and lineups are the parts that cannot. (2) quoted D6 from 12-04 while a 12-23 read sat in the results folder.
+- **Found:** reading the router and the results folder after he told me to stop asking him for the finish line.
+- **Fixed:** corrected to him the same turn; the parser now reads past the `[mem-wait]` line; D6 shows built and wired apart.
+- **Rule:** none new. A claim about what the router can do comes from `router.py`, not from the map file it loads.

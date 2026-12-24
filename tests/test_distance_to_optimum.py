@@ -463,3 +463,20 @@ def test_other_rows_are_unchanged_by_the_prize_row(tmp_path):
             want.append(d.m_err(fn.__name__, f"{type(e).__name__}: {e}", fn.__name__))
     assert json.dumps(got, sort_keys=True) == json.dumps(want, sort_keys=True)
     assert [m["id"] for m in got].count("PRIZE") == 0
+
+
+def test_d6_reads_past_a_mem_wait_line_and_counts_built_apart_from_winning():
+    import json as _j, importlib.util, pathlib
+    sp = importlib.util.spec_from_file_location("dto_built", pathlib.Path(__file__).resolve().parents[1] / "scripts" / "distance_to_optimum.py")
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    doc = {"d6": {"wired": 2, "registered": 10}, "missing_exactly_one_layer": [{"missing": "5 held-out net"}, {"missing": "7 fills"}]}
+    text = "- ran: 2026-12-23T06:56:12Z on x\n- exit code: 0\n\n```\n[mem-wait] waited 0s; MemAvailable=496MB\n" + _j.dumps(doc) + "\n\n```\n"
+    r = m.parse_box_d6(text)
+    assert r and r["summary"]["built"] == 3 and r["summary"]["wired"] == 2
+
+
+def test_a_finished_cell_that_loses_is_built_not_wired():
+    from prediction_market_bot.decision_trees import coverage
+    cell = {"market_type": "X", "band": "T3", "sport": "nba", "layers": [True, True, True, True, False, True, True], "wired": False, "l5": {}}
+    s = coverage.d6_summary([cell])
+    assert (s["built"], s["wired"]) == (1, 0)

@@ -777,12 +777,15 @@ def parse_box_d6(text: str) -> Optional[dict]:
     ran, ex = _RAN_RE.search(text), _EXIT_RE.search(text)
     if not ran or not ex or ex.group(1) != "0":
         return None
-    fence = re.search(r"```[a-z]*\n(\{.*\})\s*\n```", text, re.S)
+    # the box may print a "[mem-wait] ..." line before the JSON (12-23: that line hid two fresh reads and D6 stayed at 12-04)
+    fence = re.search(r"```[a-z]*\n(?:\[[^\n]*\n)*(\{.*\})\s*\n```", text, re.S)
     if not fence:
         return None
     try:
         doc = json.loads(fence.group(1))
         d6doc = doc["d6"]
+        if "built" not in d6doc and "missing_exactly_one_layer" in doc:  # a read from before 12-23: wired + the cells that lack only layer 5
+            d6doc["built"] = d6doc["wired"] + sum(m["missing"].startswith("5 ") for m in doc["missing_exactly_one_layer"])
         int(d6doc["wired"]), int(d6doc["registered"])
         datetime.strptime(ran.group(1), "%Y-%m-%dT%H:%M:%SZ")
     except (ValueError, KeyError, TypeError):
@@ -807,6 +810,11 @@ def newest_box_d6(repo: Path) -> Optional[tuple[str, dict]]:
 def _d6_parts(sm: dict) -> str:
     return " · ".join(f"{s} {d['wired']}/{d['registered']} (layers 1-7: {'/'.join(map(str, d['per_layer']))})"
                       for s, d in sorted(sm["by_sport"].items()))
+
+
+def _d6_built(sm: dict) -> str:
+    """Built (every layer but the net one) reported apart from winning (operator 12-23 17:26 PT: judged at optimum, not before)."""
+    return f"BUILT {sm['built']} / {sm['registered']} (six layers present, profit not asked) · of those with a positive held-out net: " if "built" in sm else ""
 
 
 def _l5_basis(sm: dict) -> str:
@@ -846,7 +854,7 @@ def d6(repo: Path, now: Optional[datetime] = None) -> list[dict]:
             side += f"; REGISTRY MISMATCH box {sm['registered']} vs repo {static['registered']} (box checkout is behind or ahead of this commit)"
     else:
         side = f"repo-static UNAVAILABLE ({static_err})"
-    return [m_ok("D6", stale_prefix(r["ran"], now) + f"{sm['wired']} / {sm['registered']} cells wired ({note}) · " + _d6_parts(sm) + _l5_basis(sm) + f" | {side}", rel, r["ran"])]
+    return [m_ok("D6", stale_prefix(r["ran"], now) + _d6_built(sm) + f"{sm['wired']} / {sm['registered']} cells wired ({note}) · " + _d6_parts(sm) + _l5_basis(sm) + f" | {side}", rel, r["ran"])]
 
 
 # --------------------------------------------------------------------------- PRIZE (W137.6)
@@ -863,7 +871,7 @@ def parse_capacity(text: str) -> Optional[dict]:
         datetime.strptime(ran.group(1), "%Y-%m-%dT%H:%M:%SZ")
     except ValueError:
         return None
-    m = re.search(r"```\n(\{.*\})\s*```", text, re.S)  # the box wraps stdout as ```\n<json>\n\n```
+    m = re.search(r"```\n(?:\[[^\n]*\n)*(\{.*\})\s*```", text, re.S)  # the box wraps stdout as ```\n<json>\n\n```
     if not m:
         return None
     try:

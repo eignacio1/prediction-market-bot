@@ -359,7 +359,11 @@ def d6_summary(cells: List[dict]) -> dict:
         d["l5_profitable"] += bool(l5.get("profitable"))
         for i, h in enumerate(c["layers"]):
             d["per_layer"][i] += h
-    out = {"wired": sum(d["wired"] for d in sports.values()), "registered": len(cells), "by_sport": sports,
+    # built = every layer except 5 (the net). Counted apart from winning: a finished cell that loses is built, not missing (operator 12-23 17:26 PT).
+    built = [c for c in cells if all(h for i, h in enumerate(c["layers"]) if i != 4)]
+    for c in built:
+        sports[c["sport"]]["built"] = sports[c["sport"]].get("built", 0) + 1
+    out = {"built": len(built), "wired": sum(d["wired"] for d in sports.values()), "registered": len(cells), "by_sport": sports,
            "layer5_basis": L5_BASIS,
            "layer5_cells": {k: sum(d["l5_" + k] for d in sports.values()) for k in ("games", "scored", "profitable")}}
     if any("l5_band" in c for c in cells):
