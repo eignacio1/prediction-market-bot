@@ -78,6 +78,7 @@ def counts_from_log(path: Path, since: str) -> tuple:
             c["would_order"] += 1
         elif ev == "arm_skip":
             c["skipped"] += 1
+            c["why:" + str(r.get("reason"))] += 1   # SW-12 12-24: 98,000 skips and 0 orders since 12-04, with no reason in this read
     return cells, orders
 
 
@@ -133,7 +134,13 @@ def counts_report(cells: dict, orders: dict, cancels: dict, fills: dict) -> dict
                      "taker_share": round(tk / n, 4) if n else None, "cancels": dict(cc)})
     taker_orders = sum(1 for o, g in fills.items() if o in orders and g[1] > 0)
     placed = len(orders)
-    return {"price_source": PRICE_SOURCE, "per_day_cell": rows,
+    why: dict = {}
+    for (_day_, _mt, band), c in cells.items():
+        for k, n in c.items():
+            if str(k).startswith("why:"):
+                why.setdefault(k[4:], Counter())[str(band)] += n
+    skips = {k: {"total": sum(v.values()), **dict(v)} for k, v in sorted(why.items(), key=lambda kv: -sum(kv[1].values()))}
+    return {"skip_reasons": skips, "price_source": PRICE_SOURCE, "per_day_cell": rows,
             "totals": {"placed": placed, "orders_filled": sum(1 for o in orders if fills.get(o, [0])[0] > 0), "orders_with_taker_fill": taker_orders,
                        "fill_contracts": sum(g[0] for o, g in fills.items() if o in orders), "taker_contracts": sum(g[1] for o, g in fills.items() if o in orders)}}
 
