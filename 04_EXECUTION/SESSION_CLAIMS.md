@@ -1955,3 +1955,4 @@
 | 2026-12-24T15:04:39Z | W177.5 | STANDARD: W177.5 join rest-of-game price + floor value + minute recorder into one live NBA price, install-ready — FOR BREADTH B1H (and D4) — one deliverable: RESULT_W177_5.md |
 | 2026-12-24T15:04:40Z | W177.6 | W177.6 shot matchup — player shot-zone x defence projection with borrowing (PM_NBA_SHOT_MATCHUP, default OFF). PURPOSE: DEPTH D5(b) EL-04/EL-06 |
 | 2026-12-24T17:06:03Z | W177.4 | CLOSED — merge confirmed, HEAD (394c59c) is ancestor of origin/main — W177.4 paper stake by evidence built, default OFF, PR #910 open (not merged); passes its rule but loses in every planted world (floor) |
+| 2026-12-24T17:12:10Z | W177.3 | MERGED: NO — PR #911, branch `session/20261224T150305Z-w177-3-exit` (HEAD 1deaf8f) awaiting the window — no exit rule beat betting less (550 NBA games); HOLD per kind; exit manager built OFF, close_position added. |
