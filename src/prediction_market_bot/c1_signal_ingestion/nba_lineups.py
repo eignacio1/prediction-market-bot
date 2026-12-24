@@ -52,7 +52,7 @@ def build_stints(pbp: pd.DataFrame, lineups: pd.DataFrame, schedule: pd.DataFram
     events with the same ten players in the same period. The lineup table lags a substitution by up to two events at the
     same clock reading, so the seconds mis-attributed are measured against box-score minutes (``validate_minutes``).
     """
-    lu = attach_order_index(lineups, pbp)
+    lu = attach_order_index(lineups.drop(columns=["order_index"], errors="ignore"), pbp)   # a fresh store already carries the column (SW-12, 12-24)
     cols = ["game_id", "order_index", "period", "seconds_remaining", "team_id", "event_type", "is_field_goal",
             "is_free_throw", "is_rebound", "is_turnover", "shot_result", "score_home", "score_away"]
     ev = pbp[cols].merge(lu.drop(columns=[c for c in ("action_number", "period", "season", "_source", "_as_of") if c in lu]),
