@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 140 of 150 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 141 of 151 are auto and unreviewed.
 
-**Counts:** Core=100 (65 OPEN), MLB=18 (4 OPEN), NBA=19 (9 OPEN), NHL=13 (7 OPEN) — 150 live gaps.
+**Counts:** Core=101 (66 OPEN), MLB=18 (4 OPEN), NBA=19 (9 OPEN), NHL=13 (7 OPEN) — 151 live gaps.
 
-## Core (100)
+## Core (101)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -106,6 +106,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2170 — OPEN · MEDIUM _(auto)_: a flexed NFL game keeps its old date in the local schedule, so its player markets get no draws
 - GG-2171 — OPEN · MEDIUM _(auto)_: two demo order paths have no permit and no per-game limit
 - GG-2173 — OPEN · LOW _(auto)_: the ESPN and API-Sports in-play paths can never price a Rams or Jaguars market
+- GG-2176 — OPEN · LOW _(auto)_: the study injury-report parser cuts some surnames
 
 ## MLB (18)
 

@@ -43,7 +43,7 @@ def shot_matchup_on() -> bool:
 
 def shot_table() -> tuple:
     """(table, sha256 of the file). Read on each new forecaster, only when the switch is on."""
-    raw = SHOT_TABLE.read_bytes()
+    raw = SHOT_TABLE.read_bytes()   # ledger-read-ok: a committed table of about 150 KB, rebuilt once a season
     return json.loads(raw), hashlib.sha256(raw).hexdigest()
 
 

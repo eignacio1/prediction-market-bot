@@ -8,7 +8,6 @@ import collections
 import hashlib
 import json
 import math
-import subprocess
 import sys
 from pathlib import Path
 
@@ -644,11 +643,12 @@ def main(argv=None) -> int:
     ap.add_argument("step", choices=["fit", "weights", "question", "judge", "table"])
     ap.add_argument("--store", required=True)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--commit", default="", help="git rev-parse --short HEAD, stamped on the outputs")
     a = ap.parse_args(argv)
     shots, box, sch, codes = load(Path(a.store))
     shots = add_situations(shots, box, sch)
     stamp = {"command": "run.py " + a.step, "seed": 0,
-             "commit": subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip(),
+             "commit": a.commit,
              "data_sha256": hashlib.sha256(pd.util.hash_pandas_object(shots[["game_id", "person_id", "zone", "make"]], index=False).values.tobytes()).hexdigest()[:16]}
     fit_path = HERE / "FIT.json"
 
@@ -689,7 +689,8 @@ def main(argv=None) -> int:
                       "ll", round(v["logloss_diff"]["mean"], 6))
     else:
         t = build_table(shots, box, sch, codes, fit, JUDGE)
-        p = ROOT / "data" / "reference" / "nba_shot_matchup_2025_26.json"
+        # written beside the study (isolation fence); the box copy is data/reference/nba_shot_matchup_2025_26.json, copied by hand
+        p = safe_out(HERE / "nba_shot_matchup_2025_26.json")
         p.write_text(json.dumps(t, separators=(",", ":"), sort_keys=True) + "\n")
         print(p, p.stat().st_size, len(t["players"]), len(t["defences"]))
     return 0
