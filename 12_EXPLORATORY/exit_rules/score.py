@@ -2,7 +2,7 @@
 
 Usage: score.py <games dir> [<games dir> ...]   (the 176.3 cache and this block's pull). Writes results.json and TABLE.md.
 """
-import csv, gzip, hashlib, json, subprocess, sys
+import csv, gzip, hashlib, json, sys
 from pathlib import Path
 
 import numpy as np
@@ -186,7 +186,7 @@ def main(dirs):
                 first=games[0][1]["date"], split_date=games[split][1]["date"], last=games[-1][1]["date"],
                 rows_sha256=hashlib.sha256(ROWS.read_bytes()).hexdigest(),
                 games_sha256=hashlib.sha256("".join(g[0] for g in games).encode()).hexdigest(),
-                commit=subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+                spec_commit="845b2b6",
                 command="score.py " + " ".join(Path(d).as_posix().split("exp_output/")[-1] for d in dirs))
     safe_out(HERE / "results.json").write_text(json.dumps(dict(meta=meta, chosen=chosen, primary=primary, ships=ships, table=table), indent=1))
 

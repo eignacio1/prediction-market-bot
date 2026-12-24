@@ -10,7 +10,7 @@
   "last": "2026-06-10",
   "rows_sha256": "9ea06a2f513f80ffc02af4285e08d93576abfb4503fed00da0533214a1eeba02",
   "games_sha256": "b61cfb8aaa64854fae2c20f58147429b7c936ae0eaf3ce731634c84b27c658c0",
-  "commit": "845b2b6aa8c169bf52a6fda1cd7365efa889ce1d",
+  "spec_commit": "845b2b6",
   "command": "score.py NBA_FLOOR/kalshi/games EXIT_RULES_W177_3/games"
  },
  "chosen": {
