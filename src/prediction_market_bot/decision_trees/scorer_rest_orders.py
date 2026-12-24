@@ -308,7 +308,8 @@ def act(market: dict, start: Optional[float], client: Any, now: datetime, log: P
         return out(WOULD_EVENT, "dry_run_no_order", demo_checked=client is not None)
     cid = client_order_id(ticker)
     rows.append(append({"event": INTENT_EVENT, "client_order_id": cid, **base}, log, now))  # before the submit, for a restart
-    order = client.submit_order(ticker=ticker, side="yes", size_usd=STAKE_USD, mid_price=price, client_order_id=cid, band=KILL_BAND)
+    order = client.submit_order(ticker=ticker, side="yes", size_usd=STAKE_USD, mid_price=price, client_order_id=cid, band=KILL_BAND,
+                                expiration_time=int(start - CANCEL_LEAD_S))  # the venue drops it if no run cancels it
     return out(ORDER_EVENT, "ok" if order.ok else "submit_rejected", ok=order.ok, order_id=order.order_id, error=order.error,
                contracts=order.contracts, client_order_id=cid)
 
@@ -322,13 +323,13 @@ def open_orders(rows: list) -> list:
 
 
 def _cancel(client: Any, order_id: str, ticker: str, why: str, log: Path, rows: list, now: datetime) -> dict:
-    filled = None
+    filled = status = None
     ok_get, data = client.get_order(order_id)
     if ok_get:
         o = data.get("order", data)
-        filled = o.get("fill_count_fp", o.get("fill_count"))
+        filled, status = o.get("fill_count_fp", o.get("fill_count")), o.get("status")
     ok, resp = client.cancel_order(order_id, market_ticker=ticker)
-    gone = not ok and (resp or {}).get("error") == "HTTP 404"  # already filled or already cancelled
+    gone = not ok and ((resp or {}).get("error") == "HTTP 404" or status in ("canceled", "executed"))  # nothing left to cancel
     r = append({"event": CANCEL_EVENT, "order_id": order_id, "ticker": ticker, "reason": why, "ok": bool(ok or gone),
                 "gone": gone, "demo_filled_before_cancel": filled, "error": None if ok or gone else (resp or {}).get("error")},
                log, now)
