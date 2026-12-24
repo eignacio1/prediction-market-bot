@@ -33,3 +33,11 @@ AFTER EACH JOB, reply in this chat with exactly this, then wait for "next":
 - **Jobs 4-6 (one paste, back to back):** 4 = all goalie history, about 250 dates, `backfill/nhl/goalies/`; 5 = NFL injury and inactive history before 12-17, `backfill/nfl/availability/`; 6 = NBA injury history to 12-22, `backfill/nba/injuries/`. Estimated 35-45%. Job 4 running: eight batches committed by 22:04Z.
 - **Next:** the usage reading after 4-6 sets the autos (`MUSE_PLAN.json`), at about 80% a week.
 
+
+## Jobs 4-6 finished, graded by SW-12 (2026-12-23 17:20 PT)
+- **Job 4, goalies** (277 files, 3,822 team rows): **2026-27 is good:** 12 dates by seed against the NHL's box scores, 159 of 159 confirmed starters right. **2025-26 must NOT be used:** 23 of 119 confirmed starters wrong on 12 dates.
+  Cause is the source, not Muse: Daily Faceoff re-renders last season's pages with today's rosters (Merzlikins shown for Toronto in December 2025; Columbus started him). No repo code reads this backfill yet. The NHL's own box scores give 2025-26 starters, without the time they were announced.
+- **Job 5, NFL availability** (14 weeks): four weeks opened, 1,082 rows, no duplicates or bad lines, every row from NFL.com, `report_source_type` official. Not checked against box scores.
+- **Job 6, NBA injuries** (61 files, 10-20 to 12-22): four dates opened, 235 rows, all from the league's own report PDFs, no nulls. Not checked line by line.
+- About 5 pm PT all six jobs were done. The usage reading is still to come; the autos wait for it.
+- **For the next job:** a history page is checked against a second source BEFORE the bulk run (Job 1's two pages were both this season, so the fault did not show).
