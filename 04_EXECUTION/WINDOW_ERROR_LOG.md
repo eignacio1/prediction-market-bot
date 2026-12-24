@@ -863,3 +863,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** `prepush | tail && git push` tests tail's exit code, not prepush's, so 4c3d3842 went out with the gap index stale.
 - **Fixed:** index regenerated in the next push; pushes use `set -o pipefail`.
 - **Rule:** none new.
+
+## W155 - 2026-12-24 15:55Z (SW-12) - told Earl the wrong dates, and left an approved switch off for 18 days
+- **What:** said the next NFL game was Sunday 12-27 (it is tonight, 12-25 01:15Z) and that data stopped 12-04 (last rows are the 11-30 game). The replacement source he approved 12-06 was never switched on by SW-10, SW-11 or me, and the daily BLIND warning never reached him. The queue also said Muse's GitHub token expires 2027-02-28; GitHub's email says about 12-30.
+- **Fixed:** source switched 12-24; token date corrected.
+- **Rule:** none new (rule 4).
