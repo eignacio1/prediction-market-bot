@@ -1953,3 +1953,4 @@
 | 2026-12-24T15:04:28Z | W177.3 | STANDARD: W177.3 exit rules + exit manager (T4-EXIT) — one deliverable: RESULT_W177_3.md. PURPOSE: EXECUTION (EL-02) |
 | 2026-12-24T15:04:31Z | W177.4 | STANDARD: W177.4 paper stake sized by evidence (paper_stake.py, world sims, row fields behind PM_PAPER_STAKE default OFF) — one deliverable: RESULT_W177_4.md. FOR D6 layer 6 (EL-12, EL-13) |
 | 2026-12-24T15:04:39Z | W177.5 | STANDARD: W177.5 join rest-of-game price + floor value + minute recorder into one live NBA price, install-ready — FOR BREADTH B1H (and D4) — one deliverable: RESULT_W177_5.md |
+| 2026-12-24T15:04:40Z | W177.6 | W177.6 shot matchup — player shot-zone x defence projection with borrowing (PM_NBA_SHOT_MATCHUP, default OFF). PURPOSE: DEPTH D5(b) EL-04/EL-06 |
