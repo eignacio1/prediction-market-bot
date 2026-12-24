@@ -1936,3 +1936,10 @@
 | 2026-12-23T21:44:37Z | W175.4 | MERGED: NO — PR #900, branch `session/20261223T190558Z-w175-4-scorer-rest` (HEAD f6e0942) awaiting merge — cheap-scorer resting bid built (OFF); replay worst-place net -0.5c, share 12.9%, not answered |
 | 2026-12-23T21:49:45Z | W175.2 | MERGED: NO — PR #901, branch `session/20261223T190541Z-w175-2-nhl-players` (HEAD 90a73f6) awaiting merge — NHL player price within 1.5c (goals +0.08c, points -1.05c), combo guard, 9 cells registered, switch off |
 | 2026-12-23T22:21:30Z | W176.2 | W176.2 NBA rest-of-game engine and period draws — PURPOSE: DEPTH D4 (one engine prices the whole board) |
+| 2026-12-23T22:21:46Z | W176.4 | W176.4 NBA props: who is out + player type on every prop row (switch default OFF), teammate-out price test. PURPOSE: DEPTH D6 (SW-12 goal 3) |
+| 2026-12-23T22:22:25Z | GG-2037 | STANDARD — W176.1 Kalshi live-state reader, NFL in-play back on it, NBA in-game recorder — FOR B1H/R1 — one deliverable: RESULT_W176_1.md |
+| 2026-12-23T22:22:36Z | TBD | STANDARD — W176.3 who is on the floor: lineup/PAM floor table + one in-game T4-LINEUP leaf tested at a tradeable price — FOR DEPTH (D5b) |
+| 2026-12-23T22:22:50Z | GG-192, W176.6 | STANDARD: W176.6 order permit — one deliverable: RESULT_W176_6.md. FOR EXECUTION E2 / risk layer (C4) |
+| 2026-12-23T22:22:56Z | TBD | W176.5 scorer resting bid: give-up vs gap, pull rules. PURPOSE: EXECUTION E2/E3 + pot-of-gold arm |
+| 2026-12-24T01:25:09Z | W176.6 | MERGED: NO — PR #902, branch `session/20261223T222132Z-w176-6-order-permit` (HEAD 224554e) awaiting merge — one permit per demo order behind PM_ORDER_PERMIT (default off), props in exposure model, box replay |
+| 2026-12-24T01:33:54Z | W176.5 | MERGED: NO — branch `session/20261223T222143Z-w176-5-scorer-pull` awaiting merge (PR #903, HEAD 32f9577) — W176.5: scorer resting bid: give-up -0.33c, gap +2.1c (new games -2.7c); no pull rule beat none; stream stays OFF |

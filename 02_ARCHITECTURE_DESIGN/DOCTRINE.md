@@ -74,6 +74,12 @@ Every component belongs to exactly one phase, and each phase is built, run and m
   work - we haven't come close to building out the bot in the substantive fashion (regarding wired execution) that I had anticipated."
 - Reports lead with what was built and which arm each leaf goes to; a model-vs-market number, if given at all, comes last.
 
+- **The project is judged at optimum, not before** (operator 2026-12-23 17:26 PT): "The question is this: once we HIT OPTIMUM, my north star, running clean green and on auto --- and we STILL lose
+  EVERYWHERE (assuming we did the research and tested the quants/quals in the interim) -- then we can have a realistic convo about where to position this project. But until then -- what you (and every
+  other window) is doing is essentially like asking a toddler to manage a long/short portfolio sleeve and you get pissed when it can't grab beta correctly, let alone alpha."
+  Window's reading: until then a losing number says which piece to wire or fix next, never whether the bot works. Research and testing go on. Built-and-running is reported apart from winning.
+  Unchanged: no real capital, Kelly 0, frozen tests, and profit as the score of a leaf.
+
 ## 2. The scale (ADR-0073, operator 10-13)
 One deep engine per sport at Syndicate32-level granularity or deeper, every factor class built once point-in-time, one joint simulation
 pricing the whole board (moneyline, spread, totals, team totals, props, parlays). Free data first; a paid-only factor is a registered gap.

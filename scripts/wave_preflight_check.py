@@ -135,6 +135,29 @@ def library_finding(body: str, library: str) -> str | None:
     return None
 
 
+EARLS_LIST = Path(__file__).resolve().parents[1] / "04_EXECUTION" / "EARLS_LIST.md"
+
+
+def earls_list_status(text: str) -> dict[str, str]:
+    """{'EL-01': 'SHRUNK', ...} from the table in EARLS_LIST.md (last cell of each row)."""
+    return {m.group(1): m.group(2).strip() for m in re.finditer(r"^\| (EL-\d+) \|.*\| ([^|]+) \|\s*$", text, re.M)}
+
+
+def earls_list_finding(body: str, text: str | None = None) -> str | None:
+    """A wave names the rows of his list it moves, at least one not already finished (operator 12-23 14:27 PT)."""
+    m = re.search(r"^\*\*Earl's list:\*\*(.*)$", body, re.M)
+    if not m:
+        return "WAVE has no '**Earl's list:**' line: which rows of 04_EXECUTION/EARLS_LIST.md it moves (operator 12-23 14:27 PT)"
+    st = earls_list_status(EARLS_LIST.read_text() if text is None else text)  # ledger-read-ok: one short markdown table
+    ids = re.findall(r"EL-\d+", m.group(1))
+    bad = [i for i in ids if i not in st]
+    if bad:
+        return f"WAVE's Earl's list line names rows that do not exist: {', '.join(bad)}"
+    if not any(st[i].startswith(("UNTOUCHED", "SHRUNK", "MOVING")) for i in ids):
+        return "WAVE's Earl's list line moves no row that is UNTOUCHED, SHRUNK or MOVING"
+    return None
+
+
 def structure_findings(body: str) -> list[str]:
     """WINDOW_RULES 3 / 5 / 6, Hard Rules 12 and 17, D-34. Empty list when the text has no blocks."""
     heads = list(BLOCK_RE.finditer(body))
@@ -153,6 +176,9 @@ def structure_findings(body: str) -> list[str]:
                        ("Directives", "the OPERATOR_DIRECTIVES.md ids this wave was checked against")):
         if not re.search(r"^\*\*%s:\*\*\s*\S.{15,}" % label, body, re.M):
             out.append(f"WAVE has no '**{label}:**' line: {why} (W142)")
+    lf = earls_list_finding(body)
+    if lf:
+        out.append(lf)
     if "Hard Rule 17" not in header and "COMMON_RULES.md" not in header:
         out.append("WAVE header cites neither Hard Rule 17 nor COMMON_RULES.md for delivery (WINDOW_RULES 6)")
     m = MODEL_RE.search(header)
