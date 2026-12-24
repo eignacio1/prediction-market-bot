@@ -302,7 +302,7 @@ evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
 [[cell]]
 market = "nfl_moneyline"
 band = "T5"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none"
 factors = []
 evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
@@ -342,7 +342,7 @@ evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
 [[cell]]
 market = "nfl_spread"
 band = "T5"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none"
 factors = []
 evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
@@ -382,7 +382,7 @@ evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
 [[cell]]
 market = "nfl_game_total"
 band = "T5"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none"
 factors = []
 evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
@@ -422,7 +422,7 @@ evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
 [[cell]]
 market = "nfl_team_total"
 band = "T5"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none"
 factors = []
 evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
