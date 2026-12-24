@@ -1951,3 +1951,4 @@
 | 2026-12-24T15:03:16Z | W177.2 | W177.2 combined reason score (router layer PM_REASON_SCORE, default OFF). PURPOSE: DEPTH D5(b) + D6 layers 3-4 |
 | 2026-12-24T15:04:11Z | W177.1, GG-2172, GG-2174 | W177.1 NBA who-plays: availability factors + late re-price. PURPOSE: DEPTH D4/D5(b), GG-2172 |
 | 2026-12-24T15:04:28Z | W177.3 | STANDARD: W177.3 exit rules + exit manager (T4-EXIT) — one deliverable: RESULT_W177_3.md. PURPOSE: EXECUTION (EL-02) |
+| 2026-12-24T15:04:31Z | W177.4 | STANDARD: W177.4 paper stake sized by evidence (paper_stake.py, world sims, row fields behind PM_PAPER_STAKE default OFF) — one deliverable: RESULT_W177_4.md. FOR D6 layer 6 (EL-12, EL-13) |
