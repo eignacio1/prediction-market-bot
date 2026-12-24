@@ -156,6 +156,17 @@ def _props_supply(games, pl):
         return None
 
 
+def _context_extra(now):
+    """W176.4: ``row_extra_for`` adding the props context to each row; None (rows unchanged) unless PM_PROPS_CONTEXT is on."""
+    try:
+        from prediction_market_bot.decision_trees.props_context_data import context_fn
+        fn = context_fn(ROOT)
+    except Exception as e:  # noqa: BLE001  (context never costs a run)
+        print(f"props_context: unavailable ({type(e).__name__})", flush=True)
+        return None
+    return None if fn is None else (lambda ticker: {"context": fn(ticker, now)})
+
+
 def _c1_out_lookup(fc):
     """W125.4: names listed Out at the latest pre-tip report slot (<= min(now, tip - 4h)); empty when no report is readable."""
     from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import InjurySnapshots
@@ -203,13 +214,14 @@ def main(argv=None) -> int:
         ledger_dir = Path(tempfile.mkdtemp(prefix="nba_engprops_dry_"))
     ad = make_adapter()
     run_id = now.strftime("%Y%m%dT%H%M%SZ")
+    row_extra = _context_extra(now)
 
     res = run_once(forecaster=fc, cells=CELLS, list_markets=ad.list_series_markets_raw,
                    kickoff_for=lambda ev: fc.kickoff_for_event(ev), ledger_dir=ledger_dir, run_id=run_id,
                    now_utc=now, code_sha=code_sha(),
                    raw_filter=lambda m: F.parse_market_ticker(m.get("ticker", "")) is not None,
                    only_bands=({b.strip() for b in a.bands.split(",") if b.strip()} or None), on_row=None,
-                   props_for=_props_supply(games, pl))
+                   props_for=_props_supply(games, pl), row_extra_for=row_extra)
     print(f"run_id={run_id} ledger_dir={ledger_dir}")
     print("written:", dict(res["written"]))
     print("skipped:", dict(res["skipped"]))
@@ -225,7 +237,7 @@ def main(argv=None) -> int:
                       now_utc=now, code_sha=code_sha(),
                       raw_filter=lambda m: F.parse_market_ticker(m.get("ticker", "")) is not None,
                       only_bands=({b.strip() for b in a.bands.split(",") if b.strip()} or None), on_row=None,
-                      props_for=_props_supply(games, pl))
+                      props_for=_props_supply(games, pl), row_extra_for=row_extra)
         print(f"C1 ledger_dir={c1_dir} written:", dict(r1["written"]))
     def _run_c2():      # default ON (W127.1, shadow logging only); PM_PROPS_C2=off is the off-switch
         if not (a.c2 or os.environ.get("PM_PROPS_C2", "on").lower() != "off"):
@@ -239,7 +251,7 @@ def main(argv=None) -> int:
                       now_utc=now, code_sha=code_sha(),
                       raw_filter=lambda m: F.parse_market_ticker(m.get("ticker", "")) is not None,
                       only_bands=({b.strip() for b in a.bands.split(",") if b.strip()} or None), on_row=None,
-                      props_for=_props_supply(games, pl))
+                      props_for=_props_supply(games, pl), row_extra_for=row_extra)
         print(f"C2 ledger_dir={c2_dir} written:", dict(r2["written"]))
     def _run_s():      # default ON (W129.2, shadow logging only); PM_PROPS_SHRUNK=off is the off-switch
         if not (os.environ.get("PM_PROPS_SHRUNK", "on").lower() != "off"):
@@ -258,7 +270,7 @@ def main(argv=None) -> int:
                       now_utc=now, code_sha=code_sha(),
                       raw_filter=lambda m: F.parse_market_ticker(m.get("ticker", "")) is not None,
                       only_bands=({b.strip() for b in a.bands.split(",") if b.strip()} or None), on_row=None,
-                      props_for=_props_supply(games, pl))
+                      props_for=_props_supply(games, pl), row_extra_for=row_extra)
         print(f"S ledger_dir={s_dir} written:", dict(rs["written"]))
     def _run_pam5():      # W130.4 H-DEPTH-PAM-5 forward arm: S's p_yes + archetype cell in reasons; PM_PROPS_PAM5=off is the off-switch
         if not (os.environ.get("PM_PROPS_PAM5", "on").lower() != "off"):
@@ -281,7 +293,7 @@ def main(argv=None) -> int:
                       now_utc=now, code_sha=code_sha(),
                       raw_filter=lambda m: F.parse_market_ticker(m.get("ticker", "")) is not None,
                       only_bands=({b.strip() for b in a.bands.split(",") if b.strip()} or None), on_row=None,
-                      props_for=_props_supply(games, pl))
+                      props_for=_props_supply(games, pl), row_extra_for=row_extra)
         print(f"PAM5 ledger_dir={a_dir} written:", dict(ra["written"]))
         pc = fca.row_counts
         n_rows = pc["player_classified"] + pc["player_unclassified"]

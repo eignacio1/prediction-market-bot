@@ -35,3 +35,5 @@ https://fantasyteamadvice.com/nba/usage-rate · https://www.actionnetwork.com/ed
 
 ## Step 4
 `decision_trees/props_context_data.py` (box paths, bounded memory), switch `PM_PROPS_CONTEXT` default OFF, logged only (GG-2079), never drops a row. H-PROPS-SHAPE-1 files and EXP-NBAPROPS-002 eligibility, side, size and price are not touched.
+
+**Added at step 4 (2026-12-23):** the box's API-NBA games keep no free throws or turnovers, so a trailing window containing one uses a shots-only usage rate (`usg_basis: "shots"`). On 2024-25 it finds 91% of the same outs and 95% of its picks are right (`usg_basis.py`, `results_usg_basis.json`). The share table itself is not refit.
