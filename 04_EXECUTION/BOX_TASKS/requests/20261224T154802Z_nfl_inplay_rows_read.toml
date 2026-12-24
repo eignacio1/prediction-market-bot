@@ -1,0 +1,2 @@
+task = "nfl_inplay_rows_read"
+note = "SW-12: fact check for Earl, NFL in-play rows by day"

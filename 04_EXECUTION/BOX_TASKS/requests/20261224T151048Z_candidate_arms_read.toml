@@ -1,0 +1,2 @@
+task = "candidate_arms_read"
+note = "SW-12: do props rows still carry the nba_props pick"
