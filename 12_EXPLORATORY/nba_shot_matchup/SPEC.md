@@ -10,10 +10,11 @@
 - Have: located shots, possessions, player box 2022-23..2025-26. Lack: 2026-27 locations, tracking. Proxy: who did not play stands in for the injury report.
 
 ## Levels
-- Make rate, player x zone x situation: player-in-situation -> player all situations -> type+role in zone -> league zone. Type = PAM primary archetype in force on the date; role = listed position G/F/C.
+- Make rate, player x zone x situation: player-in-situation -> player all situations -> type+role in zone -> league zone. Type = a shot-diet rule on the player's past shots only (`diet_type`: midrange / spacer / rim / balanced); role = listed position G/F/C from earlier starts.
 - Zone mix (share of 2PA among rim/paint/mid, of 3PA among corner/above): player -> type+role -> league.
 - Defence side: make rate allowed and share of attempts allowed, by zone and shooter position G/F/C, over the previous season plus this season's prior days, shrunk to league. Never a single month.
 - Situations allowed in the reader: road, rest, expected close game (pre-game margin estimate from prior scores), late and close, primary guard out (the team's top-minutes guard did not play), defence zone-heavy (opponent forces few rim attempts; the store has no zone-scheme label, so "plays zone" is a proxy and is said so).
+- Situations stay in the reader and do not move the projection: a shift common to a team's players cancels in the share split, and player-specific splits are thin (the fitted situation prior strength is the evidence). Reader columns built: road, late, close, primary guard out, zone-like defence. Rest and expected-close are not built.
 - Prior strengths are fit on 2022-23..2024-25 (predict a player's next 30 days from before) and frozen in the table file.
 
 ## Projection
@@ -29,3 +30,6 @@ w per stat is fit on 2023-24 and 2024-25 (w = 0 allowed), never on 2025-26.
 
 ## Switch and scope
 PM_NBA_SHOT_MATCHUP, default OFF, inside team_means; new model id when on; off rows byte-identical. Challenger only, logged, Kelly 0. Means only (GG-2091). Not repeated: EXP-NBAMATCHUP-001 (team game means), H-DEPTH-ARCH-2 (team zone tree leaf).
+
+## Amendments (before any 2025-26 score)
+- 2026-12-24: type was to be the PAM primary archetype; PAM point-in-time records start 2025-11-01, so they cannot type a player in the fit seasons. Replaced by the shot-diet rule. Situation scope written out as above.
