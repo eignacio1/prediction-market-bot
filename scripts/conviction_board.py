@@ -75,10 +75,11 @@ def box(shadow: Path, nhl: Path, counts: Counter) -> list:
                     continue
                 sport = str(r["sport"]).upper()
                 fam = str(r["market_type"]).lower().replace(sport.lower() + "_", "", 1).replace("_", " ")
-                game = str(r.get("game_key") or r.get("event_ticker") or t).split("-", 1)[-1].split("-")[0]
+                counts["priced by " + str(r.get("model_id")).split("@")[0]] += 1
+                game = t.split("-")[1]   # KXNBATOTAL-26NOV05AAABBB-200 -> 26NOV05AAABBB; game_key is a dated string whose first dash cut it to the month
                 first[t] = (ts, cv.Candidate(start.strftime("%Y-%m-%d"), sport, fam, game, t, float(r["p_yes"]), float(r["yes_bid"]),
                                              float(r["yes_ask"]), float(y)))
-            except (KeyError, TypeError, ValueError):
+            except (KeyError, TypeError, ValueError, IndexError):
                 counts["row missing a field"] += 1
     return [c for _, c in first.values()]
 
@@ -128,6 +129,14 @@ def report(cands: list, out: io.StringIO) -> dict:
         res[title] = {k: v for (k, _), v in m.items()}
     m = cv.matrix(allb, cv.by_market, cv.by_price)
     names = [b[2] for b in cv.PRICE_BANDS]
+    p("### Are we too timid? YES side, one row a contract: the market's price, ours, and how often it happened\n\n| | contracts | games | market | we said | happened |\n|---|---|---|---|---|---|")
+    for sp in sorted({c.sport for c in cands}):
+        for lo, hi, nm in cv.PRICE_BANDS:
+            d = [c for c in cands if c.sport == sp and cv.valid(c) and lo <= (c.bid + c.ask) / 2 < hi]
+            g = len({c.game for c in d})
+            if g >= cv.MIN_GAMES:
+                p(f"| {sp} {nm.split(' (')[0]} | {len(d)} | {g} | {sum((c.bid + c.ask) / 2 for c in d) / len(d):.0%} | {sum(c.p_yes for c in d) / len(d):.0%} | {sum(c.y for c in d) / len(d):.0%} |")
+    p("")
     p("### The matrix: market by price, made per contract (games)\n\n| | " + " | ".join(names) + " |\n|" + "---|" * (len(names) + 1))
     for mk in sorted({a for a, _ in m}):
         cell = [m.get((mk, b)) for b in names]

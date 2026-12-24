@@ -74,3 +74,14 @@ def test_history_runs_and_prints_the_matrix(capsys):
     assert cb.main(["--history"]) == 0
     out = capsys.readouterr().out
     assert "The matrix: market by price" in out and "Track record" in out and "EXPLORATORY" in out
+
+
+def test_box_reader_keeps_games_apart_when_game_key_is_a_date(tmp_path):
+    """12-23 box run: 281 NBA winner contracts in "2 games", because a dated game_key was cut to its month."""
+    s = tmp_path / "shadow" / "settled"
+    s.mkdir(parents=True)
+    base = {"sport": "NBA", "market_type": "NBA_MONEYLINE", "p_yes": 0.6, "yes_bid": 0.49, "yes_ask": 0.51, "y": 1.0, "run_id": "r"}
+    rows = [dict(base, market_ticker=f"KXNBAGAME-26NOV0{d}{g}-AAA", ts_utc=f"2026-11-0{d}T20:00:00Z", start_time_utc=f"2026-11-0{d}T23:00:00Z",
+                 game_key=f"2026-11-0{d}-{g}") for d in (5, 6) for g in ("AAABBB", "CCCDDD")]
+    (s / "NBA_x.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    assert len({c.game for c in cb.box(tmp_path / "shadow", tmp_path / "nhl", Counter())}) == 4
