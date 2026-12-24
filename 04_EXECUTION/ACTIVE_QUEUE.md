@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **Wave 177 is out (SW-12, 2026-12-24): six blocks below, 177.1-177.6. Wave 176 is landed (#908). Waiting on Earl: two installs by name (below). Box memory NOT green.**
+> **Wave 177 is out (SW-12, 2026-12-24): six blocks below, 177.1-177.6. Wave 176 is landed (#908). Waiting on Earl: one install by name, `nfl_inplay_switch_install` (NFL in-play on Kalshi's feed, EXP-NFLINPLAY-004, records only; before Sunday 12-27 09:00 PT). Box memory NOT green.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > **What Earl asked for and where it stands: `04_EXECUTION/EARLS_LIST.md`** · Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
