@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 
 import facts as F
+from _fence import safe_out
 import fit as W
 from prediction_market_bot.decision_trees import reasons as R
 from prediction_market_bot.quant.money import fee_rate
@@ -38,8 +39,8 @@ def scores() -> None:
     d["score"] = np.round(W.out_of_fold(X, off, y, sw, month), 5)
     d["yes"] = d.yes.fillna("")
     d.dropna(subset=["score"])[["date", "game", "family", "band", "ticker", "strike", "yes", "bid", "ask", "y", "score"]].to_csv(
-        SCORES, index=False, compression={"method": "gzip", "mtime": 0})
-    FOLDS.write_text(json.dumps(folds, indent=1) + "\n")
+        safe_out(SCORES), index=False, compression={"method": "gzip", "mtime": 0})
+    safe_out(FOLDS).write_text(json.dumps(folds, indent=1) + "\n")
 
 
 def weights_for(night: str) -> tuple:
@@ -127,7 +128,7 @@ def replay(band: str = "T3") -> dict:
                net_c=round(100 * float(v.mean()), 2), lo90=round(100 * float(np.quantile(draws, 0.05)), 2),
                hi90=round(100 * float(np.quantile(draws, 0.95)), 2), sd_c=round(100 * float(v.std(ddof=1)), 1),
                arms={a: sum(b[3] == a for b in best.values()) for a in ("RIDE", "FADE")})
-    (F.HERE / "replay.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(F.HERE / "replay.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
 
 
@@ -147,11 +148,11 @@ def main(argv=None) -> None:
     if not rows:
         sys.exit(f"no saved rows for {a.night}")
     if a.rows:
-        open(a.rows, "w").write("".join(json.dumps(x) + "\n" for x in rows))
+        safe_out(Path(a.rows).resolve()).write_text("".join(json.dumps(x) + "\n" for x in rows))
     text = card(a.night, a.band, rows, note)
     print(text)
     if a.out:
-        open(a.out, "w").write(text)
+        safe_out(Path(a.out).resolve()).write_text(text)
 
 
 if __name__ == "__main__":

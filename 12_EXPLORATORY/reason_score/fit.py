@@ -1,6 +1,9 @@
 """W177.2: weigh the reasons and judge the one score, exactly as SPEC.md has it.
 
-  PYTHONPATH=src python3 fit.py      writes result.json and decision_trees/reason_weights.json
+  PYTHONPATH=src python3 fit.py      writes result.json and reason_weights.json here
+
+A research script writes only inside 12_EXPLORATORY/, so the router's copy (decision_trees/reason_weights.json) is updated by
+copying this folder's file over it, in a reviewed commit. A test fails if the two differ.
 """
 from __future__ import annotations
 
@@ -10,6 +13,7 @@ from collections import defaultdict
 import numpy as np
 
 import facts as F
+from _fence import safe_out
 from prediction_market_bot.decision_trees import reasons as R
 from prediction_market_bot.quant.money import fee_rate
 
@@ -180,8 +184,8 @@ def main():
             res[f"by_{col}"][v] = dict(games=len(set(game[k])), **primary(*cut(k), boot=2000, rng=rng))
     res["money"] = money(score[oof], d[oof].reset_index(drop=True), names, game[oof], rng)
 
-    (F.HERE / "result.json").write_text(json.dumps(res, indent=1) + "\n")
-    R.WEIGHTS_PATH.write_text(json.dumps(
+    safe_out(F.HERE / "result.json").write_text(json.dumps(res, indent=1) + "\n")
+    safe_out(F.HERE / "reason_weights.json").write_text(json.dumps(
         dict(source="12_EXPLORATORY/reason_score/fit.py", fit_on=f"{n_games} NBA games, {d.date.min()}..{d.date.max()}",
              held_out_passes=res["passes"], weights={n: round(float(v), 4) for n, v in zip(R.NAMES, w)}), indent=1) + "\n")
     print(json.dumps(res, indent=1))

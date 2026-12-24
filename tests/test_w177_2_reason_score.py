@@ -104,3 +104,9 @@ def test_the_score_ranking_takes_one_pick_a_game_by_the_size_of_the_push():
     c = lambda game, t, score: cv.Candidate("2026-03-10", "NBA", "winner", game, t, 0.5, 0.49, 0.51, 1.0, score)
     got = cv.score_board([c("g", "KXNBAGAME-g-1", 0.02), c("g", "KXNBAGAME-g-2", -0.09), c("h", "KXNBAGAME-h", 0.05), c("i", "KXNBAGAME-i", 0.0)])
     assert [(r, k.c.ticker, k.side) for r, k in got] == [(1, "KXNBAGAME-g-2", "no"), (2, "KXNBAGAME-h", "yes")]
+
+
+def test_router_weights_are_the_fit_script_output():
+    root = Path(__file__).resolve().parents[1]
+    fitted = root / "12_EXPLORATORY" / "reason_score" / "reason_weights.json"
+    assert R.WEIGHTS_PATH.read_bytes() == fitted.read_bytes()

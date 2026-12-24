@@ -214,12 +214,12 @@ def reasons(facts: Mapping) -> list:
 
 # ------------------------------------------------------------------------------------------------ score and rule ----
 def load_weights(path: Path = WEIGHTS_PATH) -> Mapping[str, float]:
-    return json.loads(Path(path).read_text())["weights"]
+    return json.loads(Path(path).read_text())["weights"]  # ledger-read-ok: one committed weights file of 13 numbers, never a ledger
 
 
 def armed(path: Path = WEIGHTS_PATH) -> bool:
     """True only if the saved fit passed its held-out test. A score that failed it may describe a row but not choose for it."""
-    return bool(json.loads(Path(path).read_text()).get("held_out_passes"))
+    return bool(json.loads(Path(path).read_text()).get("held_out_passes"))  # ledger-read-ok: one committed weights file of 13 numbers, never a ledger
 
 
 FAILED = "the score failed its held-out test (W177.2): reasons recorded, no bet"

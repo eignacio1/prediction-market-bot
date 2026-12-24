@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 EXP = HERE.parent
 sys.path.insert(0, str(EXP / "tree_refit_nba"))
 import lib  # noqa: E402
+from _fence import safe_out  # noqa: E402
 import run as W173  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name  # noqa: E402
 from prediction_market_bot.decision_trees import reasons as R  # noqa: E402
@@ -45,7 +46,7 @@ def write_engine(schedule_parquet: str) -> None:
     m = e.merge(s[["game_id", "game_date", "home_team_abbreviation", "away_team_abbreviation"]].astype(str), on="game_id")
     m["game"] = [f"{pd.Timestamp(d):%y%b%d}".upper() + a + h for d, a, h in
                  zip(m.game_date, m.away_team_abbreviation, m.home_team_abbreviation)]
-    m[["game", "v3_all"]].rename(columns={"v3_all": "p_home"}).sort_values("game").to_csv(ENGINE_T3, index=False)
+    m[["game", "v3_all"]].rename(columns={"v3_all": "p_home"}).sort_values("game").to_csv(safe_out(ENGINE_T3), index=False)
     print(len(e), "engine games,", len(m), "joined to teams")
 
 
