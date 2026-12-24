@@ -17,6 +17,7 @@ from typing import Optional
 from prediction_market_bot.decision_trees import leaf_map as lm
 from prediction_market_bot.decision_trees import ride
 from prediction_market_bot.decision_trees.coverage import DEPTH
+from prediction_market_bot.decision_trees.props_move import sport_of
 from prediction_market_bot.decision_trees import placement_branch as _pb
 from prediction_market_bot.decision_trees.router import Evidence, Situation, route
 
@@ -79,9 +80,12 @@ def previous_mid(row: dict, ledger_path: Optional[str] = None) -> tuple:
 _NEUTRAL = ("unknown", "neutral", "mid", "calm", "")
 
 
+_UNSET = object()  # GG-2175: "the caller did not say" differs from "no quote 6 to 18 hours ago"
+
+
 def router_fields(row: dict, series: str, prev_mid: Optional[float] = None, filters: Optional[dict] = None,
                   filters_note: Optional[str] = None, ledger_path: Optional[str] = None,
-                  depth: Optional[dict] = None, props: Optional[dict] = None) -> dict:
+                  depth: Optional[dict] = None, props: Optional[dict] = None, props_prev_mid=_UNSET) -> dict:
     """{'router': {...}} for a shadow row; never raises (a failure is recorded as branch ERROR).
 
     filters: optional {filter_name: leaf_or_bool} from nfl_engine.filters / the NBA granularity filter, computed by a
@@ -94,7 +98,7 @@ def router_fields(row: dict, series: str, prev_mid: Optional[float] = None, filt
             cand_prev = prev_mid if prev_mid is not None else previous_mid(row, ledger_path)[0]
         out = {"router": route_row(row, series, prev_mid, filters, filters_note, ledger_path, depth)}
         if candidate_arms_on():  # W120.2: shadow only; the v1 block above is what orders read and is never altered
-            out["router_candidates"] = candidate_fields(row, series, cand_prev, filters, ledger_path, depth, props)
+            out["router_candidates"] = candidate_fields(row, series, cand_prev, filters, ledger_path, depth, props, props_prev_mid)
         return out
     except Exception as e:  # noqa: BLE001
         # W115.3 (GG-1939): the type name alone hid the cause of 5,390 ERROR rows on the box; the message rides along.
@@ -159,13 +163,18 @@ def _cand_ev(version: str, depth_on: bool):
 
 
 def candidate_fields(row: dict, series: str, prev_mid: Optional[float], filters: Optional[dict],
-                     ledger_path: Optional[str], depth: Optional[dict], props: Optional[dict] = None) -> dict:
+                     ledger_path: Optional[str], depth: Optional[dict], props: Optional[dict] = None,
+                     props_prev_mid=_UNSET) -> dict:
     """{name: {arm, branch, side, leaf_id, reason, map, map_version, map_sha256}} for each candidate that applies to the
     row's sport. A candidate that errors logs ERROR with its message; it never blocks the row or touches v1's block."""
     out: dict = {}
     sport = str(row.get("sport", "")).upper()
     for name, (version, sports, dep) in CANDIDATES.items():
-        if sports is not None and sport not in sports:
+        # GG-2175: the props engine labels its rows NBAENG; the props map is keyed NBA. Only this candidate reads the real sport,
+        # so every other block keeps the label it has always logged.
+        c_sport = sport_of(sport) if name == "nba_props" else row.get("sport", "")
+        c_prev = prev_mid if name != "nba_props" or props_prev_mid is _UNSET else props_prev_mid
+        if sports is not None and str(c_sport).upper() not in sports:
             continue
         if name == "nba_props" and not str(row.get("market_type", "")).startswith("NBA_PLAYER_"):
             continue
@@ -179,10 +188,10 @@ def candidate_fields(row: dict, series: str, prev_mid: Optional[float], filters:
         try:
             ev, fname, sha = _cand_ev(version, dep)
             rec.update(map=fname, map_sha256=sha)
-            s = Situation(sport=row.get("sport", ""), family=series, ticker=row["market_ticker"], event=row["event_ticker"],
+            s = Situation(sport=c_sport, family=series, ticker=row["market_ticker"], event=row["event_ticker"],
                           tier=tier_for_hours(row.get("horizon_hours_to_start")), yes_bid=row["yes_bid"],
                           yes_ask=row["yes_ask"], half_spread=row.get("half_spread"), model_p=row.get("p_yes"),
-                          market_type=row.get("market_type"), band=row.get("band"), prev_mid=prev_mid,
+                          market_type=row.get("market_type"), band=row.get("band"), prev_mid=c_prev,
                           filters=filters or None, depth=(depth or {}).get("leaves") or None,
                           props=(props if name == "nba_props" else None) or None)
             r = route(s, ev)

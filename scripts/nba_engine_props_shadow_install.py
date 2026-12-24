@@ -120,6 +120,25 @@ def uninstall(read=aci._crontab_read, write=aci._crontab_write, backup=aci._back
     return 0 if ok else 1
 
 
+def pick_check() -> None:
+    """GG-2175: the newest rows of each ledger, counted by whether they carry the props pick and which move bin it saw."""
+    import json
+    from collections import Counter
+    from prediction_market_bot.io_jsonl import ledger_tail_lines
+    print("PROPS PICK on the last 150 rows of each ledger (GG-2175):")
+    for p in sorted(LEDGERS.glob("NBAENG_*_T[123].jsonl")):
+        c, last = Counter(), None
+        for line in ledger_tail_lines(p, 150):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            rec = (r.get("router_candidates") or {}).get("nba_props")
+            last = r.get("run_id") or last
+            c["none" if not rec else "%s move=%s" % (rec.get("arm"), str(rec.get("leaf_id")).rsplit("|", 1)[-1])] += 1
+        print("  %s  last run %s  %s" % (p.name, last, dict(c)))
+
+
 def readback() -> int:
     lines = aci._crontab_read().splitlines()
     if BEGIN in (l.strip() for l in lines):
@@ -139,6 +158,7 @@ def readback() -> int:
         print("  %s  %d bytes  mtime %s" % (f.name, f.stat().st_size, datetime.fromtimestamp(f.stat().st_mtime, timezone.utc).strftime("%Y-%m-%dT%H:%MZ")))
     if not d.exists():
         print("  exp_output/PREGAME_SHADOW_EXP047: (none yet)")
+    pick_check()
     print("\nLOG TAIL (logs/nba_engine_props_shadow.log), error lines in last 500: %s" % (
         sum(1 for l in LOG.read_text().splitlines()[-500:] if "Traceback" in l or "ERROR" in l) if LOG.exists() else "no log"))
     print("\n".join(LOG.read_text().splitlines()[-6:]) if LOG.exists() else "  (no log yet)")

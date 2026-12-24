@@ -28,12 +28,12 @@ Generated 2026-12-24 by `scripts/claude_md_now.py --write` from the code at that
   - NHL: 15 shadow · 18 not built
 - Not shadow, not unbuilt: mlb_player_prop_hits / T4M-ARITH - blocked; mlb_player_prop_hits / T4M-FLOW - blocked; mlb_player_prop_hits / T4M-PROJ - active; nba_player_points / T4 - dark.
 - Kelly (execution_bands.py): 0.0 on T1, T2, T3, T4-CORR, T4-EXIT, T4M-PROJ, T4NFL-ARITH, T4NFL-FLOW, T4NHL-ARITH, T4NHL-FLOW. Non-zero on a band with an ACTIVE cell: none. Provisional non-zero values on 12 bands with no ACTIVE cell; no real capital anywhere (Hard Rule 2).
-- Open governance gaps: 87 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
+- Open governance gaps: 88 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
 **Window-maintained (as of 2026-12-24 15:10Z, SW-12; RED in the session scan after 7 days):**
 - **In season:** NFL, NBA, NHL. Game families log as SHADOW arms and place ADR-0072 demo arm orders (flat stakes, `kelly_fraction` 0).
-  NBA props place demo orders. **MLB is idle** until 2027 (t4-mlb paused since 12-09). Box memory is NOT green (low of 185 MB in the
+  NBA props demo orders are installed but have placed 0 since 12-04 (GG-2175; fixed in code 12-24, first order not yet seen). **MLB is idle** until 2027 (t4-mlb paused since 12-09). Box memory is NOT green (low of 185 MB in the
   00Z hour on 12-23, then 335 or more; the gate is 280 every hour); disk 77%.
 - **Last wave closed:** 176 (12-24). No durable edge is demonstrated (`12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md`). Of its three
   theses: T1 (sell long combos) parked, T3 (thin-market fair value) hypothesis closed, T2 (late entry) in forward test, first look **01-05**. PAM + rest
