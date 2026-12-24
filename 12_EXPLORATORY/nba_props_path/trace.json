@@ -1,0 +1,89 @@
+{
+ "ticker": "KXNBAPTS-25DEC19PHINYK-PHITMAXEY0-30",
+ "game_date": "2025-12-19",
+ "decided_at_utc": "2025-12-19T19:40:00+00:00",
+ "news_slot_utc": "2025-12-19T18:30:00+00:00",
+ "leg": {
+  "team": "PHI",
+  "player": "TMAXEY",
+  "stat": "points",
+  "line": 30.0
+ },
+ "1_price": {
+  "mu_table": 31.72,
+  "p_table": 0.5118,
+  "mu_c2": 35.78,
+  "p_c2": 0.6161,
+  "from": "price.predictions / price.p_over"
+ },
+ "2_market": {
+  "yes_bid": 0.57,
+  "yes_ask": 0.6,
+  "from": "price.quote_at over cached Kalshi 1-minute candles"
+ },
+ "3_factors": {
+  "player_type": "creator",
+  "role": "star",
+  "opp_defence": "neutral",
+  "fav": "underdog",
+  "mate_out": "full",
+  "usage_trend": "flat",
+  "why": {},
+  "minutes_role": "starter",
+  "out": [
+   "joel embiid",
+   "trendon watford"
+  ],
+  "vacated_points": 22.1,
+  "table_shift": 1.617,
+  "star_out": true,
+  "usg_basis": "full",
+  "arm": "NO_BET",
+  "arm_reason": "teammate-out price test did not clear zero after spread and fee (W176.4)",
+  "candidate_arms": {
+   "ride": "priced_side",
+   "fade": "other_side",
+   "model": "yes",
+   "rest": "yes"
+  },
+  "from": "props_context_data.NbaContext.context"
+ },
+ "4_arm": {
+  "arm": "NO_BET",
+  "candidate_arms": {
+   "ride": "priced_side",
+   "fade": "other_side",
+   "model": "yes",
+   "rest": "yes"
+  },
+  "table_side": "no",
+  "from": "props_context_data._no_bet"
+ },
+ "5_leaf_net": {
+  "teammate_out_net_per_contract": [
+   -0.18023,
+   -0.42309,
+   0.05104
+  ],
+  "from": "results_price.json (price.score): mean, 2.5%, 97.5%, by game"
+ },
+ "6_size": {
+  "contracts": 0,
+  "kelly_fraction": 0,
+  "from": "arm NO_BET; CLAUDE.md Hard Rule 2"
+ },
+ "7_order_fill": {
+  "order": null,
+  "would_have_cost": 0.4472,
+  "from": "quant.money.fee_k007"
+ },
+ "hook_on_all_teammate_out_rows": {
+  "key_out=False,star_out=True": 10,
+  "key_out=True,star_out=True": 9
+ },
+ "settled": {
+  "result": "yes",
+  "yes_value": 1.0,
+  "from": "Kalshi market settlement_value (price.pull)"
+ }
+}
