@@ -852,3 +852,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Found:** the wave auditor, before sending.
 - **Fixed:** all in the sent wave; the joined run is the window's step at the landing.
 - **Rule:** none new (rule 4: a claim traces to a fresh read). The train_seasons field was one line away.
+
+## W153 - 2026-12-24 15:09Z (SW-12) - told Earl NBA props were placing demo orders; they never have
+- **What:** CLAUDE.md said "NBA props place demo orders" and I repeated it on 12-23 when his NBA and NHL map orders were stopped. The stream has placed 0 orders since its 12-04 install (GG-2175). Three weeks of fills lost.
+- **Found:** the health read's "0 demo orders in 24h", followed to the skip reasons.
+- **Fixed:** label and last-move faults fixed and tested with the real row; the counts read now prints skip reasons; CLAUDE.md corrected.
+- **Rule:** none new (rule 4). An install is proved by the first order, not by the service running.
