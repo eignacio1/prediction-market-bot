@@ -28,7 +28,7 @@ MAX_OT = 12
 
 @lru_cache(maxsize=4)
 def load_table(path: str = str(DEFAULT_TABLE)) -> dict:
-    return json.loads(Path(path).read_text())
+    return json.loads(Path(path).read_text())  # ledger-read-ok: the static fit table (~100 kB)
 
 
 def table_id(table: dict) -> str:

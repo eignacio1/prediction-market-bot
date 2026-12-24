@@ -112,4 +112,6 @@ has a registry cell, so no order path exists for them.
 
 ## Re-run
 `PYTHONPATH=src python3 12_EXPLORATORY/nba_rest_of_game/score_walk.py` needs the event store (`pull.py`); `price.py score` runs from the
-committed `price_games.csv`. Kalshi calls used: about 1,190 of 1,500.
+committed `price_games.csv`. After the run, the
+scripts' writes were routed through `_fence.safe_out`, so a re-run keeps its cache and game table inside this folder (git-ignored); the
+raw cache from this run is in the main checkout's `exp_output/NBA_REST_W176_2/`. Kalshi calls used: about 1,190 of 1,500.

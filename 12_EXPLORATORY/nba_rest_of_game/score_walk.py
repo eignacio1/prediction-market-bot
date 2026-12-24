@@ -8,6 +8,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.nba_engine import rest_of_game as R  # noqa: E402
 from prediction_market_bot.quant import inplay_nba as q  # noqa: E402
 from prediction_market_bot.quant.inference import cluster_bootstrap  # noqa: E402
@@ -78,7 +80,7 @@ def main() -> None:
                           for k, row in cal.iterrows()]
     gap = cal.assign(e=lambda c: c.n * (c.mean_p - c.rate).abs()).groupby(level=[0, 1]).agg({"e": "sum", "n": "sum"})
     out["mean_calibration_gap"] = {f"{m} {k}": float(v.e / v.n) for (m, k), v in gap.iterrows()}
-    (HERE / "score_walk.json").write_text(json.dumps(out, indent=1))
+    safe_out(HERE / "score_walk.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != "calibration"}, indent=1))
 
 

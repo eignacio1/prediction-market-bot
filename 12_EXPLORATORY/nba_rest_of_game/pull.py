@@ -15,6 +15,9 @@ from datetime import date, datetime
 from pathlib import Path
 from statistics import NormalDist, median
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402  (cache_dir must sit inside 12_EXPLORATORY; this folder's cache/ is git-ignored)
+
 BASE = "https://api.elections.kalshi.com/trade-api/v2"
 CAP, GAP_S, N_GAMES, SEED = 1500, 1.5, 190, 1762
 FIRST, LAST = date(2025, 10, 1), date(2026, 6, 30)
@@ -24,7 +27,7 @@ SD_MARGIN, SD_TOTAL = 13.5, 19.0  # only used to pick rungs and invert one mid; 
 class Puller:
     def __init__(self, root: Path):
         self.root = root
-        root.mkdir(parents=True, exist_ok=True)
+        safe_out(root).mkdir(exist_ok=True)
         self.count_file = root / "calls.txt"
         self.calls = int(self.count_file.read_text()) if self.count_file.exists() else 0
         self.last = 0.0
@@ -41,7 +44,7 @@ class Puller:
             time.sleep(max(0.0, self.last + GAP_S - time.time()))
             self.last = time.time()
             self.calls += 1
-            self.count_file.write_text(str(self.calls))
+            safe_out(self.count_file).write_text(str(self.calls))
             try:
                 with urllib.request.urlopen(url, timeout=30) as r:
                     d = json.load(r)
@@ -59,7 +62,7 @@ class Puller:
             back *= 2
         if keep:
             d = keep(d)
-        f.write_text(json.dumps(d))
+        safe_out(f).write_text(json.dumps(d))
         return d
 
 
@@ -151,7 +154,7 @@ def main() -> None:
     lists = {s: listing(p, s) for s in ("KXNBA1HSPREAD", "KXNBA1HTOTAL", "KXNBATOTAL")}
     frame = sorted(set(lists["KXNBA1HSPREAD"]) & set(lists["KXNBA1HTOTAL"]) & set(lists["KXNBATOTAL"]))
     sample = random.Random(SEED).sample(frame, min(N_GAMES, len(frame)))
-    (p.root / "sample.json").write_text(json.dumps({"frame": len(frame), "seed": SEED, "keys": sample}))
+    safe_out(p.root / "sample.json").write_text(json.dumps({"frame": len(frame), "seed": SEED, "keys": sample}))
     print(f"frame {len(frame)} games, sample {len(sample)}, calls so far {p.calls}", flush=True)
     for i, key in enumerate(sample):
         one_game(p, key, lists)

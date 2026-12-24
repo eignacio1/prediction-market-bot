@@ -19,6 +19,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(HERE))
 from prediction_market_bot.nba_engine import rest_of_game as R  # noqa: E402
 from prediction_market_bot.quant import inplay_nba as q  # noqa: E402
@@ -110,7 +112,7 @@ def build(cache: Path) -> None:
                 row[f"{kind}_bid"], row[f"{kind}_ask"] = v[0], v[1]
         rows.append(row)
     d = pd.DataFrame(rows)
-    d.to_csv(TABLE_CSV, index=False)
+    d.to_csv(safe_out(TABLE_CSV), index=False)
     print(f"sample {len(keys)}, joined {len(d)}, dropped {dropped}")
     for kind in ("spread", "total"):
         ok = d[f"{kind}_result"].isin(["yes", "no"])
@@ -210,7 +212,7 @@ def score() -> None:
     for m in ("new", "engine_mode"):
         b[f"{m}_minus_walk"] = dict(toward=ci(toward[m] - toward["walk"]), bet_at_ask_net=ci(pnl[m] - pnl["walk"]))
     out["b_half_time"] = b
-    (HERE / "score_price.json").write_text(json.dumps(out, indent=1))
+    safe_out(HERE / "score_price.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 

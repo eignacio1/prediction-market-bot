@@ -13,6 +13,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.nba_engine import rest_of_game as R  # noqa: E402
 
 FIT, TEST, K = (2023, 2024, 2025), 2026, 0.04
@@ -152,13 +154,13 @@ def measure(g: pd.DataFrame, table: dict) -> dict:
 def main() -> None:
     store, out = Path(sys.argv[1]), Path(sys.argv[2])
     g = games(store)
-    g.to_parquet(out)
+    g.to_parquet(safe_out(out))
     fit = g[g.season.isin(FIT)].reset_index(drop=True)
     table = fit_table(fit)
     table["data_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()[:16]
                             for p in sorted(store.glob("raw/pbp/*.parquet"))}
-    (HERE / "segment_table.json").write_text(json.dumps(table, separators=(",", ":")))
-    (HERE / "segments.json").write_text(json.dumps(measure(fit, table), indent=1))
+    safe_out(HERE / "segment_table.json").write_text(json.dumps(table, separators=(",", ":")))
+    safe_out(HERE / "segments.json").write_text(json.dumps(measure(fit, table), indent=1))
     print(g.groupby("season").size().to_dict())
     print(json.dumps(measure(fit, table), indent=1))
     print({k: table[k] for k in ("p_ot", "ot_points", "walk", "mean_total")})
