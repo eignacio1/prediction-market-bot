@@ -48,6 +48,7 @@ Session-start scans caught `decisions_logged: false`. They did not catch "this v
 **Fix:** not applied. A refusing host is not routed around (DOCTRINE §8). Use the box's own cached reports and the Muse injury family going forward; register a permitted free source for the history if one exists.
 **Close when:** a box readback shows injury reports cached for a game day, and the share of rows on `usg_basis: shots` is reported.
 **Update 12-24 (SW-12, wave auditor):** the January to April 2026 reports are in git: `12_EXPLORATORY/20261013_nba_games_availability/inj2026/` (114 day files, 2025-12-22 to 2026-04-14). W176.4's `price.py` read only the older folder. Its price test (62 quoted player-games) can be rerun on the full season. Still open: the missing free throws and turnovers.
+W177.1 12-24: `12_EXPLORATORY/nba_who_plays/reproduce.py` reads those files. The missing-reports half is closed.
 
 ### GG-014 — Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 
@@ -2012,6 +2013,20 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix:** not applied. Refresh the schedule before the producer step, or match a game by teams and week when the date misses.
 **Close when:** a box run shows both games of a flexed week drawn, or the loss is shown not to happen there.
 
+### GG-2181 — the NBA props roster keeps traded and long-gone players on a team
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-24 · W177.1 · **Pillar:** DEPTH (D6)
+**What:** `pregame_shadow/nba_engine_props_forecaster.py` `roster()` takes any player with enough earlier games for the team, so a traded player stays on the old team (Harden on LAC in March 2026) and a player absent for months stays listed (Anthony Davis on DAL). Their shots and points are shared with them. W177.1 drops both, only under `PM_NBA_WHO_PLAYS`.
+**Fix:** not applied to the live props path (not W177.1's file).
+**Close when:** the roster drops a player whose latest game was for another team, with a test.
+
+### GG-2180 — the v3 lineup rating was fitted knowing who did not play
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-24 · W177.1 · **Pillar:** DEPTH (D4)
+**What:** `nba_lineups.player_asof_ratings` returns rows only for players in that game's stint table, and `team_lineup_features` fills the rest with 0.0, so in the study a rotation player who sat counted as zero. Live rates everyone. About 0.0009 of the study's 0.0094 spread Brier gain (`12_EXPLORATORY/nba_who_plays/RESULT_W177_1.md`, rungs L1/L2). The live engine carries the coefficient (`d_lineup_net` 3.79).
+**Fix:** not applied: EXP-044c is frozen.
+**Close when:** the next NBA fit rates every rotation player as of the date, or the term is dropped.
+
 ### GG-2172 — the live NBA engine asks "who is out?" about last season's rosters
 **Status:** OPEN · **Severity:** HIGH
 **Opened:** 2026-12-24 · SW-12 · **Pillar:** DEPTH (D6 layer 1; EL-10, EL-11)
@@ -2019,6 +2034,7 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Reach:** availability and lineup factors in `NBA_ENGINE_LIVE_V3` rows, so EXP-044c is measuring a weaker engine than the one tested. The new board engine builds its rotation from this season's games, but its availability switch (`PM_NBA_AVAILABILITY`) is off, so it does not know who is out tonight.
 **Fix:** not applied. EXP-044c stays frozen and untouched. Build a separate arm: this season's rotation from the box's player file, plus tonight's injury report, feeding the board engine that prices games, props and the trees.
 **Close when:** a live NBA price moves because of tonight's injury report using this season's rotation, on a box row.
+**Update 12-24 (W177.1):** the separate arm is built behind `PM_NBA_WHO_PLAYS`, OFF; nothing on the box yet (`12_EXPLORATORY/nba_who_plays/RESULT_W177_1.md`).
 
 ### GG-2171 — two demo order paths have no permit and no per-game limit
 **Status:** OPEN · **Severity:** MEDIUM

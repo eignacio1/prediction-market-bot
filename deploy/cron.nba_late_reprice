@@ -1,0 +1,6 @@
+# BEGIN W177.1 NBA LATE REPRICE
+# W177.1 -- every 15 minutes 17Z-03Z: re-price an NBA game whose report changed. Orders nothing, sizes nothing (Kelly 0). NOT INSTALLED.
+# Install only after the box has memory for it in the 00Z-04Z hours and the 07:05Z / 14:30Z runs build with PM_NBA_WHO_PLAYS=on.
+*/15 17-23 * * * ( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_nba_late_reprice.py >> logs/nba_late_reprice.log 2>&1 ) 9>/tmp/board_engines.lock
+*/15 0-3 * * * ( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_nba_late_reprice.py >> logs/nba_late_reprice.log 2>&1 ) 9>/tmp/board_engines.lock
+# END W177.1 NBA LATE REPRICE

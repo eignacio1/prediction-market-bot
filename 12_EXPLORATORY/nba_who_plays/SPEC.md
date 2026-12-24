@@ -21,7 +21,8 @@ https://www.actionnetwork.com/nba/how-paul-george-and-joel-embiid-injuries-chang
 
 ## Rotation rule
 - Weight = share of floor time over the team's last 10 completed games of this season, before the as-of time.
-- With n < 10 games: (n/10) x this season + (1 - n/10) x the team's last 10 of last season, renormalised. A player already seen on another team this season is dropped from the old part.
+- With n < 10 games: (n/10) x this season + (1 - n/10) x the team's last 10 of last season, renormalised. A player whose latest game was for another team is dropped.
+- Changed 2026-12-24, after step 2 had been read: the drop applied to last season's part only, and the five-game table showed a traded player still collecting points for the old team. It now applies to both parts and to the player layer's roster. Step 2 was re-run; the pass rule is unchanged. Also 2026-12-24, player layer only (step 2 does not score it): a roster name with no rotation minutes who is on neither feed tonight is dropped and shared with nobody.
 
 ## Status -> chance of playing
 - Study / official report labels: the rates fitted on 2023-24, including "Unreported" for a listed-nowhere player.
