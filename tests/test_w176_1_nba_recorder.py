@@ -50,10 +50,13 @@ class Fake(r.Io):
                                    None if pre else f - self.play_age, None if pre else "last_event_created", f)}, {}
 
     def series(self, series):
-        return MARKETS[series]
+        return MARKETS.get(series, [])
+
+    def lineups(self, date):
+        return None
 
     def stats(self, milestone_id):
-        return {"pbp": {"periods": [{"period_number": 3, "rotations": [{"home": list("abcde"), "away": list("fghij")}]}]}}
+        return {"pbp": {"periods": [{"period_number": 3, "rotations": [{"clock": "6:00", "home": list("abcde"), "away": list("fghij")}]}]}}
 
 
 def rows(root):
@@ -69,7 +72,7 @@ def test_line_before_the_start_then_one_row_per_rung_per_minute(tmp_path):
     got = {x["market_ticker"].rsplit("-", 1)[1]: x for x in rows(tmp_path)}
     assert got["ORL"]["home"] == "ORL" and got["ORL"]["floor_home"] == list("abcde") and got["ORL"]["feed_lag_s"] == 5.0
     assert abs(got["ORL"]["p_yes"] + got["CHA"]["p_yes"] - 1.0) < 1e-3 and got["ORL"]["p_yes"] > 0.5
-    assert got["ORL2"]["p_yes"] > got["ORL5"]["p_yes"] and got["220"]["p_yes"] is None
+    assert got["ORL2"]["p_yes"] > got["ORL5"]["p_yes"] and 0 < got["220"]["p_yes"] < 0.2 and got["220"]["p_w103"] is None
     again = r.run_pass(tmp_path, Fake(t + timedelta(seconds=20)))
     assert again["rows"] == 0 and again["skips"]["already_this_minute"] == 1
 

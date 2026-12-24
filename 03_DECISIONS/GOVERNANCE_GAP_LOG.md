@@ -2058,3 +2058,10 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix:** not applied: EXP-044c is frozen.
 **Close when:** the next NBA fit rates every rotation player as of the date, or the term is dropped.
 
+### GG-2176 — the NBA lineup reader drops every row of Muse's current file
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-24 · W177.5 · **Pillar:** DEPTH (D6 layer 1)
+**What:** `nba_engine/availability.games_from_player_rows` (line 140) looks the row's `team` up as an abbreviation; Muse writes full names, so `lineup_rows('2026-12-23')` returned `[]` from a 239-line file with the two switches on. With the team translated first the same file gives 15 rows with five starters a side. `tests/test_w167_3_availability.py` passed anyway; its rows were not checked against the file.
+**Reach:** every caller of `lineup_rows`: `board_draws/box_sources.py` (the board engine's lineup) and, on the box, whatever else reads it. Not checked on the box.
+**Fix:** not applied to the shared reader (not W177.5's file; fixing it changes what the board engine prices). The in-play recorder translates the names itself (`run_nba_inplay_shadow.read_lineups`), with a test.
+**Close when:** `lineup_rows` returns the games of a real vendored file, with a test built from that file's format, and a box row shows it.

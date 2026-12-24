@@ -41,6 +41,8 @@ AFTER = {
 # (inventory id, kind, MB, where the MB comes from, UTC hours it runs in).  kind: "new" process | "inside" a running job |
 # "off" = not sized (the reason is in the MB-source column).  W171.3 order first, then holds, then the memory-gated switches.
 ITEMS = [
+    ("install:cron|* 0-7,17-23 * * *|scripts/run_nba_inplay_shadow.py", "new", 131, "Mac, one-game replay (W177.5); every minute",
+     tuple(range(0, 8)) + tuple(range(17, 24))),
     ("install:cron|manual (default OFF, never scheduled)|scripts/board_draws_produce.py", "new", 168, "box, NHL dry run", BOARD),
     ("install:cron|manual (default OFF, never scheduled)|scripts/run_board_challenger.py", "new", 84, "Mac", BOARD),
     ("switch:PM_BOARD_CHALLENGER", "new", 84, "Mac, the challenge step", BOARD),
