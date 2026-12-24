@@ -64,3 +64,5 @@ One payload read for shape on 2026-12-23: each period has `rotations: [{clock, h
 M2 (ridge shrinkage to player and role), M3 (price move at a quote a full minute after the change), M4 (one primary), M7 (the in-game fan as the slow side). Failure modes checked: look-ahead (dated ratings, date guard), score in disguise (placebo matched on score and clock), stale stamps (60 s wait, pre-quote move).
 
 LIBRARY: M3 - size the detectable effect from the fit half's per-game sd before the look; here it was 0.6c, not the 2c guessed from per-window price swings.
+
+Rerun: the scripts keep their cache in `12_EXPLORATORY/nba_floor/raw/` (ignored by git). Copy `exp_output/NBA_FLOOR` there to avoid a new pull. After the path change, floor.py, leaf.py build and example.py reproduced the committed outputs.

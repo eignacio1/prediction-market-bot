@@ -4,10 +4,12 @@ import gzip, json, random, sys, time, urllib.request, urllib.error
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(HERE.parent / "tree_refit_nba"))
 import lib  # noqa: E402  (W173.1: 2025-26 market lists, point-in-time expected points)
 
-OUT = Path.home() / "Documents/Claude/Projects/Prediction Markets/exp_output/NBA_FLOOR/kalshi"
+OUT = HERE / "raw" / "kalshi"
 API = "https://api.elections.kalshi.com/trade-api/v2/"
 CAP, ALREADY, GAMES, SEED = 1400, 8, 350, 20261223   # 8 = shape probes made by hand before this script
 calls, last = ALREADY, 0.0
@@ -35,8 +37,8 @@ def get(path):
 
 
 def save(path, obj):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
+    path = safe_out(path)
+    tmp = safe_out(path.with_suffix(".tmp"))
     with gzip.open(tmp, "wt") as f:
         json.dump(obj, f)
     tmp.rename(path)

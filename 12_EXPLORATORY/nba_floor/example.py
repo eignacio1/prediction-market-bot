@@ -8,6 +8,8 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 from floor import OFF, SEASONS, read  # noqa: E402
@@ -88,7 +90,7 @@ def main():
     out = dict(guards=len(guards), defensive_players=len(good),
                opponents={str(s): int(sum(1 for k in prof if k[0] == s)) for s in SEASONS},
                levels=rows, asked_every_guard=sorted(leaders, key=lambda x: -x["attempts"]))
-    json.dump(out, open(HERE / "example.json", "w"), indent=1)
+    json.dump(out, open(safe_out(HERE / "example.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
 
 

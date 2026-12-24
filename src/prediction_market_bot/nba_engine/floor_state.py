@@ -21,7 +21,7 @@ TRAIL_SECS = 360          # "the five the price has been living with": the previ
 
 def load_book(path) -> dict:
     with gzip.open(path, "rt") as f:
-        return json.load(f)
+        return json.load(f)  # ledger-read-ok: one dated floor book, under 1 MB
 
 
 def game_seconds(period: int, clock: str) -> float:

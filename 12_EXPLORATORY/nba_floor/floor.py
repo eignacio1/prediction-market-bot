@@ -8,12 +8,14 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name  # noqa: E402
 from prediction_market_bot.nba_engine.floor_state import ROLES  # noqa: E402
 from prediction_market_bot.quant.variance import clustered_mean  # noqa: E402
 
-DATA = Path.home() / "Documents/Claude/Projects/Prediction Markets/exp_output/NBA_FLOOR"
+DATA = HERE / "raw"   # untracked cache, inside the exploratory fence
 RAW = DATA / "events/raw"
 SEASONS = (2023, 2024, 2025, 2026)      # end years; the 2027 files are never opened (seal)
 LAMBDAS = (1000, 2000, 4000, 8000)
@@ -230,13 +232,13 @@ def main(asof=None):
     net = 100 * (beta[1] + ov[h].sum(1) + dv[a].sum(1) - ov[a].sum(1) - dv[h].sum(1))
     book = to_book(asof or "2026-07-01", final, [str(i) for i in ids], names, [round(float(v), 3) for v in np.quantile(net, np.linspace(0, 1, 101))])
     (HERE / "data").mkdir(exist_ok=True)
-    with gzip.open(DATA / f"book_{asof}.json.gz" if asof else HERE / "data/book_2026-07-01.json.gz", "wt") as f:
+    with gzip.open(safe_out(DATA / f"book_{asof}.json.gz" if asof else HERE / "data/book_2026-07-01.json.gz"), "wt") as f:
         json.dump(book, f, separators=(",", ":"))
     if asof:
         return
     pred = pd.concat(preds, ignore_index=True)
-    pred.to_parquet(DATA / "pred_2026.parquet")
-    with open(DATA / "books_2026.pkl", "wb") as f:
+    pred.to_parquet(safe_out(DATA / "pred_2026.parquet"))
+    with open(safe_out(DATA / "books_2026.pkl"), "wb") as f:
         pickle.dump(dict(ids=[str(i) for i in ids], lam=lam, books=books), f)
 
     last4 = (pred.period >= 4) & (pred.secs <= 300) & (pred.margin.abs() <= 5)
@@ -253,7 +255,7 @@ def main(asof=None):
         out["cuts"][name] = dict(rows=int(len(d)), games=int(c["n_clusters"]), mse_gain=c["mean"], lo=c["lo"], hi=c["hi"],
                                  gain_pct=100 * c["mean"] / float(((d.y - d.base) ** 2).mean()), slope=slope,
                                  sd_of_disagreement_pts100=float(100 * x.std()))
-    json.dump(out, open(HERE / "floor_eval.json", "w"), indent=1)
+    json.dump(out, open(safe_out(HERE / "floor_eval.json"), "w"), indent=1)
     print(json.dumps(out["cuts"], indent=1), f"\nminutes {(time.time() - t0) / 60:.1f}")
 
 

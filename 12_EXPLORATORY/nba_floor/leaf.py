@@ -7,6 +7,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "src")]
 from floor import DATA, to_book  # noqa: E402
 from prediction_market_bot.nba_engine.floor_state import feed_floors, game_seconds, gap, resolve  # noqa: E402
@@ -169,7 +171,7 @@ def build():
         wr.writerows(rows)
     info = dict(counts=dict(count), rows=len(rows), missed_slots=sum(missed.values()), missed_names=dict(missed.most_common()),
                 median_wait_to_quote_s=sorted(r["t0"] - r["wall"] for r in rows)[len(rows) // 2])
-    json.dump(info, open(HERE / "build.json", "w"), indent=1)
+    json.dump(info, open(safe_out(HERE / "build.json"), "w"), indent=1)
     print(json.dumps(info, indent=1)[:3000])
 
 
@@ -217,7 +219,7 @@ def fit():
     n = sum(1 for v in judge.values() if windows(v, thr))
     out = dict(min_gap=thr, fit=res, judge_games=n, judge_windows=sum(len(windows(v, thr)) for v in judge.values()),
                detectable_c=mde_paired(res[thr]["sd_c"], n))
-    json.dump(out, open(FIT, "w"), indent=1)
+    json.dump(out, open(safe_out(FIT), "w"), indent=1)
     print(json.dumps(out, indent=1))
 
 
@@ -266,7 +268,7 @@ def judge():
         out["verdict"] = "pass: arm candidate" if pri["mean_c"] >= 2 else "pass under one round cost: feature for W176.2, no arm"
     else:
         out["verdict"] = "hypothesis closed (W176.3 T4-LINEUP, parked for R&D); leaf = no bet"
-    json.dump(out, open(HERE / "judge.json", "w"), indent=1)
+    json.dump(out, open(safe_out(HERE / "judge.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
 
 
