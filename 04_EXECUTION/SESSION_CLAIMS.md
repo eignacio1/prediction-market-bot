@@ -1941,3 +1941,5 @@
 | 2026-12-23T22:22:36Z | TBD | STANDARD — W176.3 who is on the floor: lineup/PAM floor table + one in-game T4-LINEUP leaf tested at a tradeable price — FOR DEPTH (D5b) |
 | 2026-12-23T22:22:50Z | GG-192, W176.6 | STANDARD: W176.6 order permit — one deliverable: RESULT_W176_6.md. FOR EXECUTION E2 / risk layer (C4) |
 | 2026-12-23T22:22:56Z | TBD | W176.5 scorer resting bid: give-up vs gap, pull rules. PURPOSE: EXECUTION E2/E3 + pot-of-gold arm |
+| 2026-12-24T01:25:09Z | W176.6 | MERGED: NO — PR #902, branch `session/20261223T222132Z-w176-6-order-permit` (HEAD 224554e) awaiting merge — one permit per demo order behind PM_ORDER_PERMIT (default off), props in exposure model, box replay |
+| 2026-12-24T01:33:54Z | W176.5 | MERGED: NO — branch `session/20261223T222143Z-w176-5-scorer-pull` awaiting merge (PR #903, HEAD 32f9577) — W176.5: scorer resting bid: give-up -0.33c, gap +2.1c (new games -2.7c); no pull rule beat none; stream stays OFF |
