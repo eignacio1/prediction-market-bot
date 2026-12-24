@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""W176.1 (B1H / R1): the NBA in-game recorder. One pass: every open winner, spread and total rung of every NBA game being played gets
-one row (at most one per minute): game state, the five on the floor, bid, ask, the frozen W103.3 in-game price, and the feed delay.
+"""W176.1 / W177.5 (B1H / R1, D4): the NBA in-game recorder. One pass: every open winner, spread and total rung (full game, halves,
+quarters) of every NBA game being played gets one row (at most one per minute): game state, the five on the floor, who has left, bid,
+ask, the in-game price with and without the floor, the frozen W103.3 price, and the feed delay.
 
 Records only. No order, position, fill, stake or kelly. No pre-registration: these rows judge nothing until one is written.
 Source: Kalshi public live data (c1_signal_ingestion/kalshi_live.py), no key. OFF unless PM_NBA_INPLAY=1.
 
-Price: quant/inplay_nba.py, imported, never edited. Margin variance 4.83 per minute (W103.3). The pre-game margin is the one implied by the
-last Kalshi spread mids seen BEFORE the start. Totals carry p_yes = null (no frozen total variance); overtime carries p_yes = null.
+Price: nba_engine/rest_of_game.draw_rest from the pre-game margin and total implied by the last Kalshi mids seen BEFORE the start
+(p_base); the same draw with nba_engine/floor_path added when a team's usual rotation is known (p_floor); FLOOR_IN_PRICE picks p_yes, from
+the 2025-26 judge (RESULT_W177_5.md). p_w103 is the frozen quant/inplay_nba.py price, imported, never edited. Overtime is p_yes = null.
+Lineup rows need the Muse switches (PM_MUSE_SNAPSHOT_VENDOR, family nba:lineups); without them the opening five and the listed outs are
+unknown. A team's usual rotation is learned from games this recorder has seen finish; under 3 of them the floor adds nothing.
+Kalshi calls are time-budgeted: a game whose feed was not refreshed this pass uses its stored five for 120 s; period series take turns.
 Every live game is a row or a counted reason. An unreadable feed is BLIND, an old one STALE; neither is IDLE.
 
   run_nba_inplay_shadow.py             one pass (cron)
@@ -21,6 +26,7 @@ import resource
 import subprocess
 import sys
 import uuid
+import zlib
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -30,12 +36,24 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from prediction_market_bot.c1_signal_ingestion import kalshi_live as kx  # noqa: E402
+from prediction_market_bot.nba_engine import floor_live as L  # noqa: E402
+from prediction_market_bot.nba_engine import floor_path as F  # noqa: E402
+from prediction_market_bot.nba_engine import floor_state as FS  # noqa: E402
+from prediction_market_bot.nba_engine import rest_of_game as R  # noqa: E402
 from prediction_market_bot.quant import inplay_nba as q  # noqa: E402
 
 ENABLE_ENV = "PM_NBA_INPLAY"
 OUT = ROOT / "data" / "shadow" / "nba_inplay"
 PASS_LOG, STATE_FILE = "pass_log.jsonl", "_state.json"
 SERIES = {"KXNBAGAME": "moneyline", "KXNBASPREAD": "spread", "KXNBATOTAL": "game_total"}
+PERIOD_SERIES = {f"KXNBA{seg}{kind}": (seg, fam) for seg in ("1H", "2H", "1Q", "2Q", "3Q", "4Q")
+                 for kind, fam in (("", "moneyline"), ("SPREAD", "spread"), ("TOTAL", "game_total"))}
+BOOK = ROOT / "12_EXPLORATORY" / "nba_floor" / "data" / "book_2026-07-01.json.gz"
+FLOOR_IN_PRICE = False             # 2025-26 judge (w177_5_nba_inplay/judge.json): floor failed the SPEC.md pass rule; logged beside as p_floor
+TOTAL_IF_UNSEEN = 225.0            # winner / spread only, noted on the row; totals are then null
+STATS_DEADLINE_S, PERIOD_DEADLINE_S = 9.0, 12.0     # seconds into the pass after which no more of these calls start
+FLOOR_KEEP_S = 120.0
+N_DRAWS = 20000
 SIGMA2_MARGIN_PM = 4.83            # W103.3
 PREGAME_AHEAD_H = 4.0
 GAME_S = 4 * 3600                  # a game is "possibly being played" for this long after its start
@@ -68,6 +86,11 @@ class Io:
     def stats(self, milestone_id: str) -> dict:
         return self.kl.game_stats(milestone_id)
 
+    def lineups(self, date: str) -> Optional[list]:
+        """The date's vendored lineup rows; None while the Muse switches are off."""
+        from prediction_market_bot.nba_engine.availability import lineup_rows
+        return lineup_rows(date)
+
 
 def price(series: str, team: str, strike: Optional[float], s: Any, M: float) -> tuple[Optional[float], str]:
     """(p_yes, note) of one rung from the live state and the pre-game home margin M."""
@@ -86,6 +109,72 @@ def price(series: str, team: str, strike: Optional[float], s: Any, M: float) -> 
     if home:
         return q.p_margin_gt(x, t, M, SIGMA2_MARGIN_PM, strike), "w103_3"
     return 1.0 - q.p_margin_gt(x, t, M, SIGMA2_MARGIN_PM, -strike), "w103_3"
+
+
+def price_draws(series_segment: str, family: str, team: str, strike: Optional[float], s: Any, d: Any) -> tuple[Optional[float], str]:
+    """(p_yes, note) of one rung from drawn scores. Halves and quarters are points in that period; the second half includes overtime."""
+    if series_segment == "full":
+        h, a = d.home, d.away
+    elif series_segment == "2H":
+        if "2H" not in d.periods or "1H" not in d.periods:
+            return None, "period_in_progress_or_over"
+        h, a = d.home - d.periods["1H"][0], d.away - d.periods["1H"][1]
+    elif series_segment in d.periods:
+        h, a = d.periods[series_segment]
+    else:
+        return None, "period_in_progress_or_over"
+    if family == "game_total":
+        return (None, "no_strike") if strike is None else (float(((h + a) > strike).mean()), "rest_of_game")
+    if family == "moneyline" and team == "TIE":
+        return float((h == a).mean()), "rest_of_game"
+    if team not in (s.home, s.away):
+        return None, "unknown_team"
+    diff = h - a if team == s.home else a - h
+    if family == "moneyline":
+        return float((diff > 0).mean()), "rest_of_game"
+    return (None, "no_strike") if strike is None else (float((diff > strike).mean()), "rest_of_game")
+
+
+def _digest(payload: dict, g: Any, elapsed: float, now: datetime) -> dict:
+    """What a game's feed says about its floor, small enough to keep in the state file."""
+    hist, names = L.history(payload, g.home_team_id, g.away_team_id)
+    counted, unmatched = L.fouls(payload, set(names))
+    return {"at": now.isoformat(), "elapsed": elapsed, "names": names, "fouls": counted, "unmatched": unmatched,
+            "hist": {side: [[t, p, sorted(five)] for t, p, five in rows] for side, rows in hist.items()}}
+
+
+def _starters(snap: Optional[dict], side: str) -> tuple[list, list]:
+    if snap is None:
+        return [], []
+    return ([L.norm_name(n) for n in snap.get(f"{side}_starters", [])],
+            [L.norm_name(n) for n in (snap.get("out_list") or {}).get(side, [])])
+
+
+def floor_of(lineups: dict, book: dict, values: dict, s: Any, feed: Optional[dict], snap: Optional[dict], usual_games: dict,
+             total: float, now: datetime) -> tuple[Optional[F.FloorPath], dict]:
+    """(the floor's path over the time left, or None when neither team's usual rotation is known; what the row says about the floor)."""
+    elapsed = 2880.0 - s.secs_left_reg
+    age = None if feed is None else (now - datetime.fromisoformat(feed["at"])).total_seconds()
+    fresh = age is not None and age <= FLOOR_KEEP_S
+    feed = feed or {"hist": {"home": [], "away": []}, "names": {}, "fouls": {}, "unmatched": 0, "elapsed": elapsed}
+    sides, row = {}, {"floor_age_s": None if age is None else round(age, 1), "fouls_unmatched": feed["unmatched"],
+                      "floor_book": book["asof"], "lineup_snapshot_utc": None if snap is None else snap["snapshot_at_utc"]}
+    for side, team in (("home", s.home), ("away", s.away)):
+        opening, listed = _starters(snap, side)
+        games = usual_games.get(team, [])
+        st = L.side_state(lineups, book, values, team, [(t, p, frozenset(k)) for t, p, k in feed["hist"][side]], L.usual(games),
+                          len(games), opening, listed, feed["fouls"], elapsed if fresh else feed["elapsed"], s.period, s.status, fresh)
+        sides[side] = st
+        row.update({f"floor_{side}": None if st["five"] is None else sorted(feed["names"].get(k, k) for k in st["five"]),
+                    f"five_how_{side}": st["how"], f"gone_{side}": st["gone"], f"cut_{side}": st["cut"],
+                    f"unknown_{side}": len(st["unknown"]), f"usual_games_{side}": st["games_seen"]})
+    row["five_stale"] = any(sides[x]["five"] is None for x in sides)
+    if not any(sides[x]["games_seen"] >= L.MIN_GAMES for x in sides):
+        return None, row
+    path = F.FloorPath(lineups, book["intercept"], total, s.secs_left_reg, s.home_score - s.away_score, sides["home"], sides["away"])
+    m, t = path.add(s.secs_left_reg, 0.0)
+    row.update(floor_margin_pts=round(m, 3), floor_total_pts=round(t, 3))
+    return path, row
 
 
 def _sha() -> str:
@@ -114,6 +203,7 @@ def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
     except Exception:
         st = {}
     lines, codes, minutes = dict(st.get("lines", {})), dict(st.get("codes", {})), dict(st.get("minutes", {}))
+    feeds, usual_games, learned = dict(st.get("feeds", {})), dict(st.get("usual", {})), list(st.get("learned", []))
     summary: dict = {"run_id": run_id, "ts_utc": now.isoformat(), "live_games": None, "rows": 0, "skips": {}}
 
     def skip(k: str, n: int = 1) -> None:
@@ -122,7 +212,8 @@ def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
     def finish(status: str, detail: str) -> dict:
         summary.update(recency=status, recency_detail=detail, peak_rss_mb=peak_mb())
         tmp = stp.with_suffix(".tmp")
-        tmp.write_text(json.dumps({**st, "lines": lines, "codes": codes, "minutes": minutes}, sort_keys=True))
+        tmp.write_text(json.dumps({**st, "lines": lines, "codes": codes, "minutes": minutes, "feeds": feeds, "usual": usual_games,
+                                   "learned": learned[-200:]}, sort_keys=True))
         os.replace(tmp, stp)
         with (root / PASS_LOG).open("a") as f:
             f.write(json.dumps(summary, sort_keys=True) + "\n")
@@ -152,7 +243,26 @@ def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
     def of(series: str, g: Any) -> list:
         return markets.get(series, {}).get(f"{series}-{body(g)}", [])
 
-    live, sha, rows, stale = [], _sha(), [], 0
+    def spent() -> float:
+        return (io.now() - now).total_seconds()
+
+    lineup_days: dict[str, Optional[list]] = {}
+
+    def snapshot(g: Any, s: Any) -> Optional[dict]:
+        try:
+            date = datetime.strptime(body(g)[:7], "%y%b%d").strftime("%Y-%m-%d")
+            if date not in lineup_days:
+                lineup_days[date] = io.lineups(date)
+            if lineup_days[date] is None:
+                skip("lineups_off")
+                return None
+            from prediction_market_bot.nba_engine.availability import game_snapshot
+            return game_snapshot(lineup_days[date], s.away, s.home, date, now)
+        except Exception as e:                      # a bad lineup file costs the starters, never the price
+            skip(f"lineups_error_{type(e).__name__}")
+            return None
+
+    live, finals, due, sha, rows, stale = [], [], [], _sha(), [], 0
     for g in games:
         if g.milestone_id in blind:
             skip(f"blind_{blind[g.milestone_id]}")
@@ -177,6 +287,8 @@ def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
                 else:
                     lines[g.milestone_id] = {"margin": round(M, 3), "total": None if T is None else round(T, 3),
                                              "seen_utc": now.isoformat()}
+        if s.status == "final" and hc is not None and g.milestone_id not in learned:
+            finals.append((g, s))
         if s.status not in ("live", "break"):
             continue
         live.append(g)
@@ -188,29 +300,88 @@ def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
             stale += 1
             skip(f"stale_{why}")
             continue
-        minute = now.strftime("%Y%m%dT%H%M")
-        if minutes.get(g.milestone_id) == minute:
+        if minutes.get(g.milestone_id) == now.strftime("%Y%m%dT%H%M"):
             skip("already_this_minute")
             continue
-        five = None
+        due.append((g, s))
+
+    # feeds, longest unread first; at least one a pass
+    fetched = 0
+    for g, s in sorted(due, key=lambda x: (feeds.get(x[0].milestone_id) or {}).get("at", "")):
+        if fetched and spent() > STATS_DEADLINE_S:
+            skip("stats_over_budget")
+            continue
+        fetched += 1
         try:
-            five = kx.on_floor(io.stats(g.milestone_id))
+            feeds[g.milestone_id] = _digest(io.stats(g.milestone_id), g, 2880.0 - s.secs_left_reg, io.now())
         except kx.LiveError as e:
             skip(f"no_floor_{e.kind}")
-        ln = lines.get(g.milestone_id)
+    for g, s in finals:                              # learn each team's usual rotation
+        if spent() > STATS_DEADLINE_S:
+            skip("learn_over_budget")
+            break
+        try:
+            hist, _ = L.history(io.stats(g.milestone_id), g.home_team_id, g.away_team_id)
+        except kx.LiveError as e:
+            skip(f"learn_{e.kind}")
+            continue
+        snap = snapshot(g, s)
+        for side, team in (("home", s.home), ("away", s.away)):
+            sh = L.shares(hist[side], _starters(snap, side)[0])
+            if sh is None:
+                skip("learn_too_few_rotations")
+                continue
+            usual_games[team] = (usual_games.get(team, []) + [{"gid": g.milestone_id, "shares": sh}])[-L.KEEP_GAMES:]
+        learned.append(g.milestone_id)
+        feeds.pop(g.milestone_id, None)
+
+    # half and quarter ladders take turns in what is left of the pass
+    if due:
+        names, nxt, got = list(PERIOD_SERIES), int(st.get("period_next", 0)), 0
+        while got < len(names) and (not got or spent() < PERIOD_DEADLINE_S):
+            series = names[(nxt + got) % len(names)]
+            got += 1
+            try:
+                for m in io.series(series):
+                    markets.setdefault(series, {}).setdefault(m["event_ticker"], []).append(m)
+            except kx.LiveError as e:
+                skip(f"markets_{series}_{e.kind}")
+        st["period_next"] = (nxt + got) % len(names)
+        if got < len(names):
+            skip("period_series_not_fetched", len(names) - got)
+
+    if due:
+        table, lineups, book = R.load_table(), F.load_lineups(), FS.load_book(BOOK)
+        values = F.player_values(book)
+    for g, s in due:
+        ln, minute = lines.get(g.milestone_id), now.strftime("%Y%m%dT%H%M")
+        total = None if ln is None else ln["total"]
+        base_d = floor_d = path = None
+        floor_row: dict = {"floor_home": None, "floor_away": None}
+        try:
+            path, floor_row = floor_of(lineups, book, values, s, feeds.get(g.milestone_id), snapshot(g, s), usual_games,
+                                       total or TOTAL_IF_UNSEEN, io.now())
+        except Exception as e:                      # the floor failing costs the floor, never the row
+            skip(f"floor_error_{type(e).__name__}")
+        if ln is not None and s.period <= 4:
+            kw = {"n": N_DRAWS, "seed": zlib.crc32(f"{g.milestone_id}:{minute}".encode())}
+            a_ = (table, ln["margin"], total or TOTAL_IF_UNSEEN, s.home_score, s.away_score, s.secs_left_reg)
+            base_d = R.draw_rest(*a_, **kw)
+            if path is not None:
+                floor_d = R.draw_rest(*a_, path=path, **kw)
         base = {"run_id": run_id, "ts_utc": now.isoformat(), "sport": "NBA", "source": "kalshi", "milestone_id": g.milestone_id,
                 "home": s.home, "away": s.away, "status": s.status, "period": s.period, "secs_left_period": s.secs_left_period,
                 "secs_left_reg": s.secs_left_reg, "score_h": s.home_score, "score_a": s.away_score, "possession": s.possession,
-                "floor_home": None if five is None else five[0], "floor_away": None if five is None else five[1],
                 "provider": s.provider, "wall_clock_source": s.wall_clock_source, "play_wallclock_utc": _iso(s.provider_time),
                 "state_fetched_at_utc": _iso(s.fetch_time), "quote_fetched_at_utc": quote_ts.isoformat(),
                 "feed_lag_s": None if s.provider_time is None else round(s.fetch_time - s.provider_time, 1),
-                "pregame_margin": None if ln is None else ln["margin"], "pregame_total": None if ln is None else ln["total"],
-                "code_sha": sha}
+                "pregame_margin": None if ln is None else ln["margin"], "pregame_total": total, "code_sha": sha, **floor_row}
         n = 0
-        for series, family in SERIES.items():
+        ladders = [(series, "full", family) for series, family in SERIES.items()]
+        ladders += [(series, seg, family) for series, (seg, family) in PERIOD_SERIES.items() if series in markets]
+        for series, segment, family in ladders:
             mks = of(series, g)
-            if not mks:
+            if not mks and segment == "full":
                 skip(f"no_open_{family}_market")
             for m in mks:
                 qt = kx.quote(m)
@@ -221,10 +392,26 @@ def run_pass(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
                     skip("rung_decided")
                     continue
                 team, strike = kx.market_info(m)
-                p, note = (None, "no_pregame_line") if ln is None else price(series, team, strike, s, ln["margin"])
-                rows.append({**base, "market_type": family, "event_ticker": m["event_ticker"], "market_ticker": m["ticker"],
-                             "team": team, "strike": strike, "yes_bid": qt[0], "yes_ask": qt[1],
-                             "p_yes": None if p is None else round(p, 4), "p_note": note})
+                p_base = p_floor = p_w103 = None
+                if ln is None:
+                    note = "no_pregame_line"
+                elif s.period > 4:
+                    note = "overtime_unpriced"
+                elif family == "game_total" and total is None:
+                    note = "no_pregame_total"
+                else:
+                    p_base, note = price_draws(segment, family, team, strike, s, base_d)
+                    if floor_d is not None:
+                        p_floor, _ = price_draws(segment, family, team, strike, s, floor_d)
+                    if p_base is not None and total is None:
+                        note = "total_assumed"
+                if ln is not None and segment == "full":
+                    p_w103, _ = price(series, team, strike, s, ln["margin"])
+                p = p_floor if FLOOR_IN_PRICE and p_floor is not None else p_base
+                r4 = lambda v: None if v is None else round(v, 4)  # noqa: E731
+                rows.append({**base, "market_type": family, "segment": segment, "event_ticker": m["event_ticker"],
+                             "market_ticker": m["ticker"], "team": team, "strike": strike, "yes_bid": qt[0], "yes_ask": qt[1],
+                             "p_yes": r4(p), "p_base": r4(p_base), "p_floor": r4(p_floor), "p_w103": r4(p_w103), "p_note": note})
                 n += 1
         if n:
             minutes[g.milestone_id] = minute

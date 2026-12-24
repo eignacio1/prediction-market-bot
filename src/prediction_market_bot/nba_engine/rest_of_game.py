@@ -3,7 +3,8 @@
 The segment table (``12_EXPLORATORY/nba_rest_of_game/segment_table.json``, fitted 2022-23..2024-25 by ``fit.py``) holds, per block
 of regulation: the share of the scoring, the pull of the current margin and total surprise, and the spread of each block's margin and
 total. The last two blocks (from 6:00 and 2:00) are resampled from games with a similar margin, which carries fouling and benches.
-Halves and quarters exclude overtime. Team scores only: there is no in-play player layer.
+Halves and quarters exclude overtime. Team scores only, unless the caller passes ``path`` (W177.5, ``floor_path.py``): the points the
+players on the floor add over each stretch of the time left, relative to the rotation the pre-game means already assume.
 
 At tip the board keeps the engine's own final draws and calls ``periods_from_final``, so switching periods on moves no full-game price.
 """
@@ -47,7 +48,7 @@ def _round(x: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     return np.floor(x + rng.random(x.shape))            # unbiased integer points
 
 
-def _regulation(table, m, t, home, away, seconds_left, n, seed, k_m=1.0, k_t=1.0, state_late=True):
+def _regulation(table, m, t, home, away, seconds_left, n, seed, k_m=1.0, k_t=1.0, state_late=True, path=None):
     """Regulation scores at the end and at each quarter break still ahead: (h, a, {seconds_left_mark: (h, a)})."""
     rng = np.random.default_rng(seed)
     h, a = np.full(n, float(home)), np.full(n, float(away))
@@ -77,6 +78,9 @@ def _regulation(table, m, t, home, away, seconds_left, n, seed, k_m=1.0, k_t=1.0
             dm = b["beta"] * f * (x - _elapsed_share(w, now) * m) + z[:, 0]
             dt = b["gamma"] * f * (s - _elapsed_share(u, now) * t) + z[:, 1]
         dm, dt = dm + b["w"] * f * m, dt + b["u"] * f * t
+        if path is not None:                            # expected floor value in this stretch (nba_engine/floor_path.py)
+            pm, pt = path.add(now, end)
+            dm, dt = dm + pm, dt + pt
         h = h + np.maximum(_round((dt + dm) / 2.0, rng), 0.0)
         a = a + np.maximum(_round((dt - dm) / 2.0, rng), 0.0)
         marks[end] = (h.copy(), a.copy())
@@ -123,7 +127,7 @@ def _scales(table, sd_margin: float, sd_total: float, state_late: bool) -> tuple
 
 def draw_rest(table: dict, margin_mean: float, total_mean: float, home_score: int, away_score: int, seconds_left: float, *,
               n: int = 20000, seed: int = 0, sd_margin: Optional[float] = None, sd_total: Optional[float] = None,
-              state_late: bool = True, game_id: str = "", as_of: str = "") -> GameDraws:
+              state_late: bool = True, game_id: str = "", as_of: str = "", path=None) -> GameDraws:
     """Draw the rest of one game. ``margin_mean`` / ``total_mean`` are the PRE-GAME means (home minus away, both teams).
 
     ``seconds_left`` is regulation time left (2880 = tip, 1440 = half). With ``sd_margin`` and ``sd_total`` the spread is scaled to the
@@ -137,7 +141,7 @@ def draw_rest(table: dict, margin_mean: float, total_mean: float, home_score: in
         k_m, k_t, c_m, off_t = _scales(table, sd_margin, sd_total, state_late)
     # regulation is scored a little under the full-game total: overtime adds the rest
     t_reg = total_mean + off_t - table["p_ot"] * table["ot_points"]
-    h, a, marks = _regulation(table, margin_mean * c_m, t_reg, home_score, away_score, seconds_left, n, seed, k_m, k_t, state_late)
+    h, a, marks = _regulation(table, margin_mean * c_m, t_reg, home_score, away_score, seconds_left, n, seed, k_m, k_t, state_late, path)
     periods = {}
     zero = (np.zeros(n), np.zeros(n))
 
