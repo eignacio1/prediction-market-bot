@@ -131,6 +131,8 @@ def test_the_registry_mirrors_the_cron_line_at_every_stage(tree):
 @pytest.mark.parametrize("unit", ["remaining", "elapsed"])
 def test_each_stage_changes_exactly_one_token_run_in_the_expected_order(tree, unit):
     runner = _load("run_nfl_inplay_shadow_w159_5", ROOT / "scripts" / "run_nfl_inplay_shadow.py")
+    if _env(_repo_line()).get("PM_NFL_INPLAY_SOURCE") == "kalshi":
+        pytest.skip("the Kalshi source replaced the API-Sports chain (EXP-NFLINPLAY-004)")
     if STAGE >= 2 and _env(_repo_line())["PM_NFL_INPLAY_TIMER"] != unit:
         pytest.skip("the repo already declared the other unit")
     chain = [(1, "flip_1_capture.patch", {"PM_NFL_INPLAY_SOURCE": "apisports"}, "PM_NFL_INPLAY_SOURCE=apisports "),
