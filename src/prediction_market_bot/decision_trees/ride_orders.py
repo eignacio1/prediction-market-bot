@@ -26,6 +26,7 @@ from typing import Any, Callable, Optional
 
 from prediction_market_bot.c4_risk_engine import exposure_gate as xg
 from prediction_market_bot.c5_execution import demo_fill_policy as pol
+from prediction_market_bot.decision_trees import order_permit_io as opm
 from prediction_market_bot.c5_execution import kill_switch_state as ksw
 from prediction_market_bot.c5_execution.shadow_flat_stake import demo_host_ok
 from prediction_market_bot.decision_trees import ride
@@ -159,6 +160,9 @@ def act(d: dict, client: Any, stake_fn: Optional[Callable[[float], float]] = Non
     why = pol.listing_skip_reason(client, ticker) or pol.cash_skip_reason(client, stake)
     if why:
         return out(SKIP, why, stake_usd=stake)
+    ok_permit, why_permit = opm.check("ride", {**base, "side": side, "price_yes": price_yes, "stake_usd": stake}, now)  # W176.6
+    if not ok_permit:
+        return out(SKIP, "permit_none", permit_reason=why_permit, stake_usd=stake)
     order = client.submit_order(ticker=ticker, side=side, size_usd=stake, mid_price=price_yes, band=KILL_BAND,
                                 client_order_id=str(uuid.uuid5(uuid.NAMESPACE_URL, f"ride-board/{rid}")))
     row = {"event": ORDER_EVENT, "ok": order.ok, "order_id": order.order_id, "stake_usd": stake,

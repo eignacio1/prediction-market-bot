@@ -2002,3 +2002,10 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **What:** on a slate saved 12-23, two flexed games on stale schedule dates lost 935 open markets to `no_draws` (run on the Mac, `12_EXPLORATORY/nfl_props_live/RESULT_W175_1.md`). The props chain is installed on the box; the box copy of the schedule was not checked.
 **Fix:** not applied. Refresh the schedule before the producer step, or match a game by teams and week when the date misses.
 **Close when:** a box run shows both games of a flexed week drawn, or the loss is shown not to happen there.
+
+### GG-2171 — two demo order paths have no permit and no per-game limit
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-23 · W176.6 · **Pillar:** EXECUTION (E2)
+**What:** `c5_execution/shadow_flat_stake.maybe_place` submits its own order when arm orders are off, and for unrouted rows when they are on; `c5_execution/paper_trader.py` submits for the paper runners (crons `live` in RUNTIME_REGISTRY; whether they place orders now was not checked). Neither calls `order_permit_io.check`, so under `PM_ORDER_PERMIT=on` both still order. Shadow orders are counted against a game's limit; paper_trader orders are not (they are in no log the permit reads). `scorer_rest_orders.py` (176.5's file) has a permit entry and no call yet. Neither ungated path can be part of a real-money case.
+**Fix:** not applied: none of the three files is W176.6's. The calls are in `12_EXPLORATORY/order_permit/RESULT_W176_6.md`.
+**Close when:** every `submit_order` call in the table calls the permit or is removed.

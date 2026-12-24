@@ -22,7 +22,7 @@ def row(status="HELD_OUT", side="no", yes_bid=0.40, yes_ask=0.44, event="EV1", r
 
 @pytest.fixture
 def env(tmp_path, monkeypatch):
-    monkeypatch.setattr(ro.pol, "switch_value", lambda name: "on")
+    monkeypatch.setattr(ro.pol, "switch_value", lambda name: "" if name == "PM_ORDER_PERMIT" else "on")
     monkeypatch.setattr(ro, "demo_host_ok", lambda: True)
     monkeypatch.setattr(ro.ksw, "halt_reason", lambda band_name=None: None)
     monkeypatch.setattr(ro.pol, "listing_skip_reason", lambda c, t: None)

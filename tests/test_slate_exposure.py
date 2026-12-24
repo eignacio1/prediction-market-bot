@@ -55,7 +55,7 @@ def test_report_effective_bets():
     assert same["n_bets"] == 2 and same["effective_bets"] == pytest.approx(1.0, abs=0.05)
     apart = sx.report([leg(ML), leg(OTHER)], night_corr=0.0)
     assert apart["effective_bets"] == pytest.approx(2.0, abs=0.1)
-    hundred = [leg(f"KXNBAGAME-26DEC02G{i:02d}SAS-SAS") for i in range(1)] + [leg("KXNBAPTS-26DEC02TORSAS-SASX1-10")]
+    hundred = [leg(f"KXNBAGAME-26DEC02G{i:02d}SAS-SAS") for i in range(1)] + [leg("KXNBABLK-26DEC02TORSAS-SASX1-2")]
     assert sx.report(hundred)["n_unmodelled"] == 1
     assert sx.report([])["n_bets"] == 0
 
