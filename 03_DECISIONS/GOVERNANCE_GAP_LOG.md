@@ -2074,3 +2074,10 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 exactly miss the cut ones. Whether the box's own reader has the same fault was not checked.
 **Fix:** not applied. The W177.6 judge matches a cut name only when unique on the roster.
 **Close when:** the parsed names match the box roster for every Out entry of a player who is on it, or each study's use is shown unaffected.
+
+### GG-2183 — prepush calls pre-existing failures new when the branch also has a failing new test
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-24 · W177.2 · **Pillar:** PLUMBING
+**What:** `scripts/prepush_check.py` re-runs every failed test id on the base in one pytest call. An id that does not exist on the base (a parametrised case for a new file) makes pytest stop before running anything, so nothing is marked PRE-EXISTING. Seen 12-24: two machine failures (a `/project` page build over its 30 s timeout; a TOML case on Python 3.9) printed as FAIL until this branch's own failures were fixed.
+**Fix:** not applied (outside W177.2).
+**Close when:** the base comparison drops ids the base does not have, or runs them one file at a time.

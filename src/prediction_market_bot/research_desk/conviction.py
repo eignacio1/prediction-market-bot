@@ -7,6 +7,7 @@ touch after the exact taker fee. Two rankings of the same candidates:
   raw      our gap as the engine states it;
   trusted  p = mid + w * (p_engine - mid), where w is how much of our gap came true in that (sport, family) on EARLIER nights only, pulled toward 0
            until there is evidence (PRIOR_GAMES). A market where our gap never paid ranks last however big the gap is.
+A third ranking, beside the gap (W177.2): ``score_board`` ranks on the reason score (decision_trees/reasons.py), a logit nudge on the mid.
 Only a positive gap after the fee gets on the list, so a night can have none. One bet a game: the best candidate of each game competes, so ten strikes of one opinion cannot fill the list.
 """
 from __future__ import annotations
@@ -37,6 +38,7 @@ class Candidate:
     bid: float
     ask: float
     y: float               # settled value of YES, 0..1
+    score: float = 0.0     # the reason score toward YES, in logit (0 = no score on this row)
 
 
 @dataclass(frozen=True)
@@ -68,6 +70,27 @@ def best_side(c: Candidate, w: float = 1.0) -> Pick:
         fee = fee_rate(series, price)
         out.append(Pick(c, side, price, prob, prob - price - fee, won - price - fee, w))
     return max(out, key=lambda k: k.edge)
+
+
+def score_side(c: Candidate) -> Pick:
+    """The side the reason score points to. Its ``p`` is the mid nudged by the score; ``edge`` may be at or below zero."""
+    mid = (c.bid + c.ask) / 2
+    p_yes = 1 / (1 + math.exp(-(math.log(mid / (1 - mid)) + c.score)))
+    side, price, p, won = ("yes", c.ask, p_yes, c.y) if c.score > 0 else ("no", 1 - c.bid, 1 - p_yes, 1 - c.y)
+    fee = fee_rate(c.ticker.split("-")[0], price)
+    return Pick(c, side, price, p, p - price - fee, won - price - fee, 1.0)
+
+
+def score_board(cands: Sequence[Candidate]) -> List[Tuple[int, Pick]]:
+    """[(rank, pick)]: one pick a game, ranked by how hard the reasons push. A ranking test, so no price gate: every scored game is on it."""
+    nights: Dict[str, Dict[tuple, Candidate]] = defaultdict(dict)
+    for c in cands:
+        if valid(c) and c.score:
+            best = nights[c.night].get((c.sport, c.game))
+            if best is None or (abs(c.score), c.ticker) > (abs(best.score), best.ticker):
+                nights[c.night][(c.sport, c.game)] = c
+    return [(i, score_side(c)) for night in sorted(nights)
+            for i, c in enumerate(sorted(nights[night].values(), key=lambda c: (-abs(c.score), c.ticker)), 1)]
 
 
 class Trust:
