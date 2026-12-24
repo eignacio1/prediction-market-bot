@@ -194,7 +194,7 @@ def widen(plays: pd.DataFrame, levels: Sequence[tuple], metric: str = "make", un
             d = d.merge(games, on=["season", unit, "date", "game_id"])
             n = d.groupby(["season", unit]).size()
             row.update(player_seasons=int(len(n)), rankable=int((n >= min_n).sum()), most_attempts=int(n.max()))
-            st = gi.stability(d, spec, "x", games=10_000, min_half_n=min_n // 2)
+            st = gi.stability(d, spec, "x", games=10_000, min_half_n=min_n // 2) if row["rankable"] >= 2 else {}
             row["r_half"] = st.get("r_half")
             row["can_rank"] = bool(row["rankable"] >= min_units and st.get("ok") and st["r_half"] >= min_r)
         out.append(row)

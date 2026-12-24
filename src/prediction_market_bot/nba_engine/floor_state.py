@@ -10,6 +10,7 @@ from __future__ import annotations
 import gzip
 import json
 from bisect import bisect_left
+from datetime import date as _date
 from typing import Mapping, Optional, Sequence
 
 from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name
@@ -75,7 +76,20 @@ def floor_value(book: Mapping, home: Sequence, away: Sequence, home_team: Option
         "sample": {"player_possessions": [[book["players"][p]["poss"] for p in s] for s in ids],
                    "five_possessions": [book["fives"].get("-".join(sorted(s, key=int)), 0) for s in ids]},
         "moves": {"net": ["winner", "spread"], "total": ["total"]},
+        "stage": "leaf T4-LINEUP closed (W176.3): no bet; logged only",
     }
+
+
+def value_on(book: Mapping, date: str, home: Sequence, away: Sequence, home_team: Optional[str] = None,
+             away_team: Optional[str] = None) -> dict:
+    """Ten names and a date -> the floor's value from a book of games before that date, or a named unknown. A book dated
+    after the game would be look-ahead. ``stale_days`` says how old the ratings are."""
+    if date < book["asof"]:
+        return {"unknown": [f"book is as of {book['asof']}, after {date}: build one with floor.py {date}"]}
+    out = floor_value(book, home, away, home_team, away_team)
+    if "unknown" not in out:
+        out["stale_days"] = (_date.fromisoformat(date) - _date.fromisoformat(book["asof"])).days
+    return out
 
 
 def gap(book: Mapping, history: Sequence[tuple], now: float, trail: float = TRAIL_SECS) -> dict:

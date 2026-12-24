@@ -97,7 +97,9 @@ def to_book(asof, raw, ids, names_all, quantiles=None):
                 fives={k: int(v) for k, v in raw["fives"].items()}, net_quantiles=quantiles or [0.0] * 101)
 
 
-def main():
+def main(asof=None):
+    """No argument: the held-out test and the committed book. ``asof`` (YYYY-MM-DD): write only the book of that date,
+    from games before it, to exp_output (floor_state.value_on reads it)."""
     t0 = time.time()
     p, box = load()
     total = len(p)
@@ -139,6 +141,9 @@ def main():
     for i0, i1 in zip(starts_of, ends):
         day, s = days[i0], int(season[i0])
         sl = slice(i0, i1)
+        if asof and str(day)[:10] >= asof:
+            p, io, idf, home = p.iloc[:i0], io[:i0], idf[:i0], home[:i0]
+            break
         if s != cur_season:
             if cur_season is not None:
                 A *= DECAY; b *= DECAY; counts *= DECAY
@@ -212,6 +217,7 @@ def main():
 
     # the committed book: everything through 2025-26, with the spread of floors seen before it for the rank
     roles = roles_from(counts, n)
+    lam = lam or (min(sse, key=sse.get) if any(sse.values()) else 2000)
     beta = solve(A, b, lam)
     final = dict(intercept=float(beta[0]), home=float(beta[1]), role_off=beta[2:5].tolist(), role_def=beta[5:8].tolist(),
                  off=beta[NFIX:NFIX + n], dfn=beta[NFIX + n:], roles=roles, poss=counts[:, 0] + counts[:, 1],
@@ -222,10 +228,12 @@ def main():
     h = np.where(home[:, None] == 1, io, idf)               # home five and away five of every possession seen
     a = np.where(home[:, None] == 1, idf, io)
     net = 100 * (beta[1] + ov[h].sum(1) + dv[a].sum(1) - ov[a].sum(1) - dv[h].sum(1))
-    book = to_book("2026-07-01", final, [str(i) for i in ids], names, [round(float(v), 3) for v in np.quantile(net, np.linspace(0, 1, 101))])
+    book = to_book(asof or "2026-07-01", final, [str(i) for i in ids], names, [round(float(v), 3) for v in np.quantile(net, np.linspace(0, 1, 101))])
     (HERE / "data").mkdir(exist_ok=True)
-    with gzip.open(HERE / "data/book_2026-07-01.json.gz", "wt") as f:
+    with gzip.open(DATA / f"book_{asof}.json.gz" if asof else HERE / "data/book_2026-07-01.json.gz", "wt") as f:
         json.dump(book, f, separators=(",", ":"))
+    if asof:
+        return
     pred = pd.concat(preds, ignore_index=True)
     pred.to_parquet(DATA / "pred_2026.parquet")
     with open(DATA / "books_2026.pkl", "wb") as f:
@@ -250,4 +258,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
