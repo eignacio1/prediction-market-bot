@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **Wave 176 is out (SW-12, 2026-12-23): six blocks below, 176.1-176.6. Wave 175 is landed (#896, #899). No decision is waiting on Earl. Box memory NOT green.**
+> **Wave 177 is out (SW-12, 2026-12-24): six blocks below, 177.1-177.6. Wave 176 is landed (#908). Waiting on Earl: two installs by name (below). Box memory NOT green.**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > **What Earl asked for and where it stands: `04_EXECUTION/EARLS_LIST.md`** · Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -441,6 +441,17 @@ END OF BLOCK
 ```
 
 ---
+
+## ✅ Wave 176, closed 2026-12-24 (landed as #908)
+
+| Block | Result |
+|---|---|
+| 176.1 | One Kalshi live reader for NFL, NBA, NHL; period scores match on 60 of 60 finished games. NFL source and NBA recorder built, OFF. Speed of the feed not shown |
+| 176.2 | The NBA engine prices the rest of a game, halves and quarters; beats the plain walk at all five checkpoints on 1,321 unseen games; not ahead of Kalshi's price |
+| 176.3 | Any ten players get a value; better than team averages on unseen possessions, small. The in-game bet on it: hypothesis closed (T4-LINEUP, parked for R&D) |
+| 176.4 | Who takes a missing star's points: error 40.4 against 45.8 for the old rule. Price test underpowered (H-PROPS-OUT-1, parked for R&D); can be rerun, the reports it lacked are in git |
+| 176.5 | Scorer bid stays OFF: filled bids lose, unfilled ones ran up; no pull rule helped |
+| 176.6 | One permit for every routed order, default off; the scorer stream was connected at the landing. Two older paths are outside it (GG-2171) |
 
 ## ✅ Wave 175, closed 2026-12-23 (landed as #896 and #899)
 
