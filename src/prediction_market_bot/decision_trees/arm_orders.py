@@ -43,6 +43,7 @@ from prediction_market_bot.c4_risk_engine import exposure_gate as xg
 from prediction_market_bot.c4_risk_engine import arm_sizing as asz
 from prediction_market_bot.decision_trees import row_sizing as rs
 from prediction_market_bot.c5_execution import demo_fill_policy as pol
+from prediction_market_bot.decision_trees import order_permit_io as opm
 from prediction_market_bot.c5_execution.placement import policy as plc
 from prediction_market_bot.decision_trees import placement_branch as pb
 from prediction_market_bot.decision_trees import earned_leaf_taker as elt
@@ -408,6 +409,9 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
     if m == DRY:
         return out(WOULD_EVENT, "dry_run_no_order", side=side, stake_usd=stake, price_yes=price_yes, entry_price=entry,
                    placement=placement)
+    ok_permit, why_permit = opm.check("arm", {**base, "ticker": ticker, "side": side, "price_yes": price_yes, "stake_usd": stake}, now)  # W176.6: PM_ORDER_PERMIT, default off
+    if not ok_permit:
+        return out(SKIP_EVENT, "permit_none", permit_reason=why_permit, stake_usd=stake)
     order = client.submit_order(ticker=ticker, side=side, size_usd=stake, mid_price=price_yes, band=KILL_BAND,
                                 client_order_id=str(uuid.uuid5(uuid.NAMESPACE_URL, f"arm-orders/{rid}")))
     r = {"event": ORDER_EVENT, "ok": order.ok, "order_id": order.order_id, "stake_usd": stake, "side": side,

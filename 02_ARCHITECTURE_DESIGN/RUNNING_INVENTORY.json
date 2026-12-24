@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T20:20:37Z",
+ "generated": "2026-12-23T22:43:05Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 63,
+ "pm_keys_found": 65,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
@@ -138,6 +138,26 @@
     "max_age_h": "18"
    },
    "cfg": "on"
+  },
+  {
+   "id": "install:cron|*/5 * * * *|scripts/run_scorer_rest_orders.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "*/5 * * * *",
+   "built_on": "2026-12-23",
+   "source": "deploy/cron.scorer_rest",
+   "evidence": {
+    "type": "log",
+    "path": "logs/scorer_rest.log",
+    "max_age_h": "1"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task scorer_rest_install approved by name (from deploy/cron.scorer_rest)"
   },
   {
    "id": "install:cron|0 10 * * 2|scripts/run_evidence_weekly.py",
@@ -4806,6 +4826,19 @@
    }
   },
   {
+   "id": "switch:PM_ORDER_PERMIT",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": null,
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/order_permit_io.py",
+   "config_line": "PM_ORDER_PERMIT unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W176.6: one pre-trade permit per demo order (PROVEN / MEASURING(test) / NONE) and a per-game worst-case dollar limit; off | log | on; log first; on withholds unnamed and unproven orders"
+  },
+  {
    "id": "switch:PM_PLACEMENT_BRANCH",
    "kind": "order_path",
    "phase": "incident",
@@ -4862,6 +4895,19 @@
    "config_line": "PM_SAME_GAME_DRAWS unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W173.5 default OFF: same-game draws for game-line legs and a variance-neutral cut of the arm-order stake (never raises it); Kelly 0, no limit changed"
+  },
+  {
+   "id": "switch:PM_SCORER_REST",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-23",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/scorer_rest_orders.py",
+   "config_line": "PM_SCORER_REST unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W175.4: one resting demo bid per cheap anytime scorer, with a real-market twin; OFF until the window sets it after scorer_rest_install"
   },
   {
    "id": "switch:SHADOW_FLAT_STAKE",

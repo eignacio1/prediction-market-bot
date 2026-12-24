@@ -2011,3 +2011,9 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix:** not applied. EXP-044c stays frozen and untouched. Build a separate arm: this season's rotation from the box's player file, plus tonight's injury report, feeding the board engine that prices games, props and the trees.
 **Close when:** a live NBA price moves because of tonight's injury report using this season's rotation, on a box row.
 
+### GG-2171 — two demo order paths have no permit and no per-game limit
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-23 · W176.6 · **Pillar:** EXECUTION (E2)
+**What:** `c5_execution/shadow_flat_stake.maybe_place` submits its own order when arm orders are off, and for unrouted rows when they are on; `c5_execution/paper_trader.py` submits for the paper runners (crons `live` in RUNTIME_REGISTRY; whether they place orders now was not checked). Neither calls `order_permit_io.check`, so under `PM_ORDER_PERMIT=on` both still order. Shadow orders are counted against a game's limit; paper_trader orders are not (they are in no log the permit reads). `scorer_rest_orders.py` (176.5's file) has a permit entry and no call yet. Neither ungated path can be part of a real-money case.
+**Fix:** not applied: none of the three files is W176.6's. The calls are in `12_EXPLORATORY/order_permit/RESULT_W176_6.md`.
+**Close when:** every `submit_order` call in the table calls the permit or is removed.

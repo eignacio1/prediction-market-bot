@@ -25,6 +25,7 @@ from typing import Any, Optional
 from prediction_market_bot.board_draws import prop_shapes as PS
 from prediction_market_bot.c4_risk_engine import arm_sizing as asz
 from prediction_market_bot.c5_execution import demo_fill_policy as pol
+from prediction_market_bot.decision_trees import order_permit_io as opm
 from prediction_market_bot.c5_execution import kill_switch_state as ksw
 from prediction_market_bot.c5_execution.shadow_flat_stake import SHADOW_KILL_BAND, demo_host_ok
 from prediction_market_bot.decision_trees import arm_orders as ao
@@ -210,6 +211,9 @@ def act(row: dict, client: Any, now: Optional[datetime] = None, log: Optional[Pa
         return out(SKIP_EVENT, "shape_below_price_plus_fee", **priced)
     if m == DRY:
         return out(WOULD_EVENT, "dry_run_no_order", **priced)
+    ok_permit, why_permit = opm.check("props_shape", {**base, "ticker": ticker, "side": side, "price_yes": price_yes, "stake_usd": stake}, now)  # W176.6: PM_ORDER_PERMIT, default off
+    if not ok_permit:
+        return out(SKIP_EVENT, "permit_none", permit_reason=why_permit, stake_usd=stake)
     order = client.submit_order(ticker=ticker, side=side, size_usd=stake, mid_price=price_yes, band=KILL_BAND,
                                 client_order_id=str(uuid.uuid5(uuid.NAMESPACE_URL, f"props-shape-orders/{key}")))
     r = {"event": ORDER_EVENT, "ok": order.ok, "order_id": order.order_id, "error": order.error, **priced,
