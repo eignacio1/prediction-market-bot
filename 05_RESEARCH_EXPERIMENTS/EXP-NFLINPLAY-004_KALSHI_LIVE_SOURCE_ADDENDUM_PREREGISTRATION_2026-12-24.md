@@ -1,6 +1,6 @@
-# EXP-NFLINPLAY-004 — NFL in-play price from Kalshi's own live data, dated addendum to EXP-NFLINPLAY-001 (DRAFT)
+# EXP-NFLINPLAY-004 — NFL in-play price from Kalshi's own live data, dated addendum to EXP-NFLINPLAY-001
 
-**Last reviewed:** 2026-12-23 (W176.1). **DRAFT: not registered.** The window registers it (rename, sha-pin) before the first row, or not at all.
+**Last reviewed:** 2026-12-24 (SW-12). **REGISTERED 2026-12-24, before the first row.**
 No row exists and no box env is set. Shadow only: no order, stake, fill; kelly 0; no kelly import.
 
 ## Relation to EXP-NFLINPLAY-001, -002 and -003

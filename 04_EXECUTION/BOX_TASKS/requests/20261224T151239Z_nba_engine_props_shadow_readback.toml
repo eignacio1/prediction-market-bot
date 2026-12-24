@@ -1,0 +1,2 @@
+task = "nba_engine_props_shadow_readback"
+note = "SW-12: props shadow run log tail"
