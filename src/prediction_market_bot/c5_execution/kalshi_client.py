@@ -1312,6 +1312,39 @@ class KalshiMarketClient:
         """Authenticated GET of one order (status / fill counts)."""
         return self._get(f"/portfolio/orders/{order_id}", authenticated=True)
 
+    def close_position(self, ticker: str, side: str, contracts: int, bid: float,
+                       client_order_id: str | None = None, band: str = "T4-EXIT") -> KalshiOrder:
+        """W177.3: sell out of an exact number of held contracts. `side` is the side HELD ("yes"/"no") and `bid` is that
+        side's own bid in dollars. Selling is buying the other side: the order is immediate-or-cancel and `reduce_only`,
+        so the venue caps it at the position and it can never open one. It only reduces risk, so no exposure gate applies;
+        the kill switch still stops it. The returned `contracts` is the number filled."""
+        cid = client_order_id or str(uuid.uuid4())
+
+        def refused(why: str, yes_cents: int = 0) -> KalshiOrder:
+            return KalshiOrder(False, "", cid, ticker, side, 0, yes_cents, 0.0, "refused", why)
+
+        from prediction_market_bot.c5_execution import kill_switch_state as _ksw
+        halt = _ksw.halt_reason(band_name=band)
+        if halt:
+            return refused(f"kill_switch: {halt}")
+        if side not in ("yes", "no") or int(contracts) != contracts or contracts < 1:
+            return refused("bad_close_request")
+        cents = int(round(float(bid) * 100))
+        if not 1 <= cents <= 99:
+            return refused("no_bid")
+        if self._private_key is None:
+            return refused("no_private_key")
+        yes_cents = cents if side == "yes" else 100 - cents
+        ok, data = self._post("/portfolio/events/orders", {
+            "ticker": ticker, "client_order_id": cid, "side": "ask" if side == "yes" else "bid",
+            "count": f"{int(contracts)}.00", "price": f"{yes_cents / 100:.2f}", "time_in_force": "immediate_or_cancel",
+            "self_trade_prevention_type": "taker_at_cross", "reduce_only": True})
+        if not ok or not data.get("order_id"):
+            return refused(str(data.get("error") or data)[:300], yes_cents)
+        filled = int(float(data.get("fill_count") or 0))
+        return KalshiOrder(True, data["order_id"], cid, ticker, side, filled, yes_cents, filled * cents / 100.0,
+                           "executed" if filled >= contracts else "partial" if filled else "unfilled")
+
 
 PARTIAL_READS = 0  # GG-675: market lists this process threw away because a later page failed
 

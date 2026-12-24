@@ -80,6 +80,8 @@ ITEMS = [
     ("switch:PM_NHL_ARCHIVE_XG", "off", None, "retire (W171.3)", ()),
     ("switch:PM_ORDER_PERMIT", "inside", None, "order jobs (W176.6); never measured", ALL),
     ("switch:PM_SCORER_REST", "inside", None, "scorer_rest_orders; never measured", ALL),
+    ("switch:PM_EXIT_STREAMS", "inside", None, "exit_manager (W177.3); never measured", ALL),
+    ("switch:PM_EXIT_MODE", "inside", None, "exit_manager (W177.3); never measured", ALL),
 ]
 
 # the scheduled form of rows 1-2, at the three times the block asks about (11:00Z is no longer scheduled)

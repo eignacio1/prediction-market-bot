@@ -224,6 +224,7 @@ TASKS: dict[str, str] = {
     "scorer_rest_readback": f"{PY} scripts/scorer_rest_install.py readback",
     "scorer_rest_uninstall": f"{PY} scripts/scorer_rest_install.py uninstall",
     "scorer_rest_read": f"{PY} scripts/run_scorer_rest_orders.py --read",
+    "exit_manager_log_read": "tail -n 5 logs/exit_manager.log 2>&1; tail -n 80 logs/exit_manager/decisions.jsonl 2>&1; tail -n 20 logs/exit_manager/closes.jsonl 2>&1",  # W177.3, read-only
     "props_arm_orders_counts_read": f"systemd-run --scope -q -p MemoryMax=120M -p MemorySwapMax=0 env {PY} scripts/props_arm_orders_read.py --counts",  # W156.5, read-only, COUNTS AND PRICES ONLY (rule 3; no settlement, no P&L): placed / filled / cancelled per day per prop cell since 12-04, taker share, price source. Streams the order and cancel logs, pages demo fills keeping only our ids; peak RSS printed. Run outside 16Z-04Z; filed by the window
     "props_arm_orders_dry": "export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && PROPS_ARM_ORDERS=dry " + f"{PY} scripts/run_props_arm_orders.py",
     # W127.3 Part C (B-024): NBA same-game combo shadow cron. NOT RUN until the operator approves nba_combo_shadow_install by name.

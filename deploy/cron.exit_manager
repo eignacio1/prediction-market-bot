@@ -1,0 +1,7 @@
+# BEGIN W177.3 EXIT MANAGER
+# W177.3 -- one decision per open DEMO bet every 5 minutes (12_EXPLORATORY/exit_rules/SPEC.md, scripts/run_exit_manager.py).
+# NOT installed: there is no install task; installing needs one plus the operator's approval of it by name. DEMO host only, kelly 0.
+# The line turns nothing on: PM_EXIT_STREAMS is empty and PM_EXIT_MODE is off unless deploy/demo_fill.env sets them.
+# log writes decisions only; on also cancels and sends reduce-only closes. TURN OFF = comment either switch.
+*/5 * * * * ( flock -n 9 || { printf '{"ts":"\%s","runner":"exit_manager","event":"SKIP_LOCKED","reason":"previous run still holding /tmp/exit_manager.lock"}\n' "$(date -u +\%FT\%TZ)" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_exit_manager.py >> logs/exit_manager.log 2>&1 ) 9>/tmp/exit_manager.lock
+# END W177.3 EXIT MANAGER

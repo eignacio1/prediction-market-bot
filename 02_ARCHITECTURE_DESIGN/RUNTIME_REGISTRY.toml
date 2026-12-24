@@ -1880,3 +1880,17 @@ max_age_h = "30"
 schedule = "* 0-7,17-23 * * *"
 mirrors = ["deploy/cron.nba_inplay"]
 command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"nba_inplay_shadow\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/nba_inplay_shadow.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && PM_NBA_INPLAY=1 BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
+[[component]]
+key = "cron|*/5 * * * *|scripts/run_exit_manager.py"
+kind = "cron"
+source = "deploy/cron.exit_manager"
+status = "paused"
+reviewed = true
+purpose = "W177.3 / EL-02: one recorded decision (hold, trim, out, pull) per open demo bet of the streams named in PM_EXIT_STREAMS; in PM_EXIT_MODE=on it cancels dead resting orders and sends reduce-only closes. Demo host only, kelly 0, never the arm-order stream. BUILT-OFF: not installed, both switches unset, no install task."
+pillar = "EXECUTION"
+writes = ["logs/exit_manager.log", "logs/exit_manager/decisions.jsonl", "logs/exit_manager/closes.jsonl", "logs/exit_manager/done.jsonl"]
+alarm = "none while paused. On install: staleness on logs/exit_manager.log older than 1h"
+max_age_h = "1"
+schedule = "*/5 * * * *"
+mirrors = ["deploy/cron.exit_manager"]
+command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"exit_manager\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/exit_manager.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_exit_manager.py >> logs/exit_manager.log 2>&1 ) 9>/tmp/exit_manager.lock"
