@@ -1,0 +1,2 @@
+task = "nba_box_staleness_read"
+note = "SW-12: are current-season NBA player and team files fresh"
