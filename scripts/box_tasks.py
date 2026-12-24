@@ -230,6 +230,8 @@ TASKS: dict[str, str] = {
     # W168.1: the daily producer + challenger line. The window runs the install (operator approved board_engines_install 12-21 18:36 PT).
     "board_engines_install": f"{PY} scripts/board_engines_install.py install",
     "board_engines_install_readback": f"{PY} scripts/board_engines_install.py readback",
+    # W177.1: one by-hand late pass with the switch on. Needs draws built with PM_NBA_WHO_PLAYS=on (else it prints no_inputs_file). No orders.
+    "board_nba_late_reprice_run": f"systemd-run --scope -q -p MemoryMax=150M -p MemorySwapMax=0 env PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on {PY} scripts/run_nba_late_reprice.py",
     "board_engines_read": f"{PY} scripts/run_board_engines.py --read",  # rows per sport per slate per step from the run log; reads no outcome
     "nba_combo_shadow_install": f"{PY} scripts/nba_combo_shadow_install.py install",
     "nba_combo_shadow_readback": f"{PY} scripts/nba_combo_shadow_install.py readback",

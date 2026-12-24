@@ -1880,3 +1880,33 @@ max_age_h = "30"
 schedule = "* 0-7,17-23 * * *"
 mirrors = ["deploy/cron.nba_inplay"]
 command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"nba_inplay_shadow\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/nba_inplay_shadow.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && PM_NBA_INPLAY=1 BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10"
+
+[[component]]
+key = "cron|*/15 17-23 * * *|scripts/run_nba_late_reprice.py"
+kind = "cron"
+source = "deploy/cron.nba_late_reprice"
+status = "paused"
+reviewed = true
+purpose = "W177.1: every 15 minutes from 17Z to 03Z, re-price an NBA game whose report changed (PM_NBA_WHO_PLAYS). Shares the board engines lock. Challenger only: no order, sizing or kelly. PAUSED: not installed."
+pillar = "DEPTH"
+writes = ["logs/nba_late_reprice.log", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl"]
+alarm = "staleness: SURFACE BUDGET goes RED if logs/nba_late_reprice.log is older than 26h once installed; each pass prints one JSON line with a status per game"
+max_age_h = "26"
+schedule = "*/15 17-23 * * *"
+mirrors = ["deploy/cron.nba_late_reprice"]
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_nba_late_reprice.py >> logs/nba_late_reprice.log 2>&1 ) 9>/tmp/board_engines.lock"
+
+[[component]]
+key = "cron|*/15 0-3 * * *|scripts/run_nba_late_reprice.py"
+kind = "cron"
+source = "deploy/cron.nba_late_reprice"
+status = "paused"
+reviewed = true
+purpose = "W177.1: every 15 minutes from 17Z to 03Z, re-price an NBA game whose report changed (PM_NBA_WHO_PLAYS). Shares the board engines lock. Challenger only: no order, sizing or kelly. PAUSED: not installed."
+pillar = "DEPTH"
+writes = ["logs/nba_late_reprice.log", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl"]
+alarm = "staleness: SURFACE BUDGET goes RED if logs/nba_late_reprice.log is older than 26h once installed; each pass prints one JSON line with a status per game"
+max_age_h = "26"
+schedule = "*/15 0-3 * * *"
+mirrors = ["deploy/cron.nba_late_reprice"]
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_nba_late_reprice.py >> logs/nba_late_reprice.log 2>&1 ) 9>/tmp/board_engines.lock"

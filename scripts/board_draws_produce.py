@@ -131,6 +131,8 @@ def run(sport: str, as_of: datetime, events: list, source, root: str, *, dry_run
             try:
                 g = PR.produce(game, as_of, joint_version=joint_version, source=source, n_draws=n_draws)
                 p = store.save(target, g)
+                if hasattr(source, "save_late"):           # W177.1: NBA only, and only with PM_NBA_WHO_PLAYS on
+                    source.save_late(p, g)
                 import os
                 b = os.path.getsize(p)
                 written += 1

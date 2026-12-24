@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 140 of 150 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 142 of 152 are auto and unreviewed.
 
-**Counts:** Core=100 (65 OPEN), MLB=18 (4 OPEN), NBA=19 (9 OPEN), NHL=13 (7 OPEN) — 150 live gaps.
+**Counts:** Core=101 (66 OPEN), MLB=18 (4 OPEN), NBA=20 (10 OPEN), NHL=13 (7 OPEN) — 152 live gaps.
 
-## Core (100)
+## Core (101)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -104,6 +104,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2161 — OPEN · MEDIUM _(auto)_: the NFL price archiver has no pre-slate pull: a game's newest ladder rung is up to ~25 h old when the board-dr
 - GG-2168 — OPEN · MEDIUM _(auto)_: the W169.1 combo sample drops combos that settled `scalar`, so it understates what a seller paid
 - GG-2170 — OPEN · MEDIUM _(auto)_: a flexed NFL game keeps its old date in the local schedule, so its player markets get no draws
+- GG-2180 — OPEN · MEDIUM _(auto)_: the v3 lineup rating was fitted knowing who did not play
 - GG-2171 — OPEN · MEDIUM _(auto)_: two demo order paths have no permit and no per-game limit
 - GG-2173 — OPEN · LOW _(auto)_: the ESPN and API-Sports in-play paths can never price a Rams or Jaguars market
 
@@ -128,7 +129,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2075 — OPEN · MEDIUM _(auto)_: COMMON_RULES_W154 rule 3 and block 154.4 disagree on NBA / NHL rows before 2026-11-12, so the family CLV reade
 - GG-2085 — OPEN · MEDIUM _(auto)_: The MLB engine is mis-calibrated on 2026: runs under-priced 4 to 7 points, batter hits / total bases / strikeo
 
-## NBA (19)
+## NBA (20)
 
 - GG-2175 — OPEN · HIGH _(auto)_: the NBA props demo orders never placed one: the engine's rows are labelled NBAENG and the pick accepts only NB
 - GG-2174 — OPEN · MEDIUM _(auto)_: NBA injury and box sources leave the props context thin: official reports refused for Jan-Apr 2026, API-NBA bo
@@ -148,6 +149,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2070 — OPEN · MEDIUM _(auto)_: Muse's NBA lineups source (parlae.io) is gone: both 12-08 slots MISSED, and no NBA lineup or referee snapshot 
 - GG-2081 — OPEN · MEDIUM _(auto)_: Two pot-of-gold writers have no memory or disk bound the window can read: the NBA combo run line carries no RS
 - GG-2091 — OPEN · LOW _(auto)_: NBA player points over-link to the team total and teammates' points are too negative; the latent-scale route t
+- GG-2181 — OPEN · MEDIUM _(auto)_: the NBA props roster keeps traded and long-gone players on a team
 - GG-2172 — OPEN · HIGH _(auto)_: the live NBA engine asks "who is out?" about last season's rosters
 
 ## NHL (13)

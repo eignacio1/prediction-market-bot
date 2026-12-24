@@ -33,7 +33,7 @@ import numpy as np
 
 from prediction_market_bot.board_draws.adapters import from_nba
 from prediction_market_bot.board_draws.contract import GameDraws
-from prediction_market_bot.nba_engine import engine_v2 as V, engine_v3 as V3, engine_v4 as V4, engine_v4_pam as VP, joint as J, rest_of_game as R
+from prediction_market_bot.nba_engine import engine_v2 as V, engine_v3 as V3, engine_v4_pam as VP, joint as J, rest_of_game as R
 
 MODEL_ID = "nba_board_v4_pam_w160_2a"
 DEFAULT_DRAWS = 4000
@@ -86,6 +86,7 @@ class GameInputs:
     home_names: tuple                     # display names, same order as the roster (Kalshi codes derive from them)
     away_names: tuple
     stamps: Mapping[str, tuple]           # input name -> (source, datetime the input was observed through)
+    seed: Optional[int] = None            # W177.1: the late re-price keeps the first build's seed, so only the news moves the price
 
 
 def team_means(model: MeansModel, inp: MeansInput):
@@ -93,7 +94,7 @@ def team_means(model: MeansModel, inp: MeansInput):
     if inp.row is None:
         raise MissingInput("v4 matchup inputs missing (mu_poss / ppp / matchup factors): no price")
     row = dict(inp.row)
-    need = ("mu_poss", "ppp_h", "ppp_a") + tuple(V4.NAMES)
+    need = ("mu_poss", "ppp_h", "ppp_a") + VP.V4_NAMES
     bad = [k for k in need if k not in row or not np.isfinite(row[k])]
     if bad:
         raise MissingInput(f"v4 matchup inputs missing: {bad}")
@@ -155,7 +156,7 @@ def build_game_draws(inp: GameInputs, model: MeansModel, joint_version: str = J.
         model = replace(model, joint=J.params_for(joint_version))
     _check_point_in_time(inp)
     m, t, source, why = team_means(model, inp.means)
-    seed = _seed(inp)
+    seed = _seed(inp) if inp.seed is None else inp.seed
     h, a = V.simulate(model.params, m, t, model.n_draws, seed=seed)
     periods = None
     if os.environ.get("PM_NBA_PERIODS", "") == "1":                     # split BEFORE ties are broken: halves and quarters exclude OT

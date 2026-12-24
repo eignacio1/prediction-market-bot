@@ -27,7 +27,11 @@ import numpy as np
 
 from prediction_market_bot.decision_trees import nba_pam_inputs as npi
 from prediction_market_bot.decision_trees import pam_splits as ps
-from prediction_market_bot.nba_engine import engine_v2 as V, engine_v3 as V3, engine_v4 as V4   # v4 imported, never edited
+from prediction_market_bot.nba_engine import who_plays as WP
+from prediction_market_bot.nba_engine import engine_v2 as V, engine_v3 as V3
+
+# v4 is imported inside ``v4_params`` only: it pulls pandas, and the NBA late re-price (W177.1) runs on the small box without it.
+V4_NAMES = ("d_mix", "s_mix", "d_perim", "s_perim", "d_int", "s_int", "s_pace")   # == engine_v4.NAMES (tested)
 
 FLAG = "PM_NBA_V4_PAM"
 FAMILIES = ("creator", "wing", "big")      # the fourth family, "role", is the remainder
@@ -113,9 +117,10 @@ def shift_means(art: Mapping, x: Mapping[str, float]) -> Tuple[float, float]:
     return float(dm), float(dt)
 
 
-def v4_params(frame, v4_cols: Iterable[str] = V4.NAMES) -> Tuple[V.V2Params, V3.Centers]:
+def v4_params(frame, v4_cols: Iterable[str] = V4_NAMES) -> Tuple[V.V2Params, V3.Centers]:
     """v4's matchup recipe refit on a TRAINING frame (``engine_v4.training_frame`` output, already cut): hca / tbias / SDs and the seven
     matchup shifts. The frozen artifact is not used because it was fitted through 2026-04-13, i.e. on the games this block scores."""
+    from prediction_market_bot.nba_engine import engine_v4 as V4   # v4 imported, never edited
     V4.assert_training_frame(frame)
     names = list(v4_cols)
     cols = {f: frame[f].to_numpy(float) for f in names}
@@ -131,7 +136,10 @@ def v4_params(frame, v4_cols: Iterable[str] = V4.NAMES) -> Tuple[V.V2Params, V3.
 def means(p: V.V2Params, cen: V3.Centers, row: Mapping, art: Optional[Mapping] = None, x_pam: Optional[Mapping[str, float]] = None) -> Tuple[float, float]:
     """(mean margin, mean total) of one game: v4's, plus the PAM shift when ``art`` and ``x_pam`` are given."""
     mu_h, mu_a = row["mu_poss"] * row["ppp_h"] / 100.0, row["mu_poss"] * row["ppp_a"] / 100.0
-    m, t = V3.game_means(p, cen, mu_h, mu_a, {f: row[f] for f in V4.NAMES})
+    # W177.1: who_plays' four player factors travel on the row when known; a factor that is absent adds no shift.
+    x = {f: row[f] for f in V4_NAMES}
+    x.update({f: row[f] for f in WP.FACTORS if f in row})
+    m, t = V3.game_means(p, cen, mu_h, mu_a, x)
     if art is not None:
         dm, dt = shift_means(art, x_pam or {})
         m, t = m + dm, t + dt
