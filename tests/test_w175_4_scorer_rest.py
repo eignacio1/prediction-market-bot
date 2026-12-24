@@ -162,6 +162,31 @@ def test_switch_off_places_nothing_and_cancels(env, monkeypatch, capsys):
     assert json.loads(capsys.readouterr().out)["cancelled"] == 1 and len(env.client.submitted) == 1
 
 
+def test_the_order_carries_a_venue_side_expiry_before_the_start(env):
+    go(env)
+    assert env.client.submitted[0]["expiration_time"] == int(START - sr.CANCEL_LEAD_S)
+
+
+def test_a_kill_switch_halt_cancels_the_resting_bid_in_one_run(env, monkeypatch, capsys):
+    go(env)
+    monkeypatch.setattr(sr, "switch_on", lambda: True)
+    monkeypatch.setattr(sr.ksw, "halt_reason", lambda band_name=None: "halted")
+    public = SimpleNamespace(get=lambda *a, **k: {})
+    run.main(["--log", str(env.log), "--now", NOW.isoformat()], client=env.client, public=public)
+    assert env.client.cancelled == [("oid-1", TICKER)] and len(env.client.submitted) == 1
+    cancels = [r for r in sr.read_log(env.log) if r["event"] == sr.CANCEL_EVENT]
+    assert cancels[0]["reason"] == "kill_switch_halted"
+
+
+def test_a_cancel_the_venue_refuses_for_an_expired_order_is_closed(env):
+    go(env)
+    env.client.get_order = lambda oid: (True, {"order": {"status": "canceled", "fill_count_fp": "0"}})
+    env.client.cancel_order = lambda oid, market_ticker=None: (False, {"error": "HTTP 400"})
+    late = datetime.fromtimestamp(START - 60, timezone.utc)
+    assert sr.cancel_pass(env.client, env.log, sr.read_log(env.log), late)[0]["gone"]
+    assert sr.open_orders(sr.read_log(env.log)) == []
+
+
 def test_installer_line_matches_its_own_key():
     lines = inst.wanted_lines(inst.CRON_CONF.read_text(), inst.aci._rr().load())
     assert [k for k, _ in lines] == [inst.OWN_KEY]

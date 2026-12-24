@@ -42,6 +42,15 @@ def test_no_order_posts_yes_frame_price_so_no_cost_is_one_minus_mid():
     assert order.actual_cost_usd == pytest.approx(order.contracts * (1.0 - posted_yes), abs=1e-3)
 
 
+def test_expiry_is_sent_only_when_asked_for():
+    """W176.5: other streams' bodies do not change."""
+    client, sent = _client_capturing()
+    client.submit_order("KXNHLGAME-26NOV03ANAVAN-VAN", "yes", 1.0, 0.10)
+    assert "expiration_time" not in sent
+    client.submit_order("KXNHLGAME-26NOV03ANAVAN-VAN", "yes", 1.0, 0.10, expiration_time=1800000000)
+    assert sent["expiration_time"] == 1800000000 and sent["time_in_force"] == "good_till_canceled"
+
+
 def test_yes_order_posts_mid_unchanged():
     client, sent = _client_capturing()
     client.submit_order("KXNHLGAME-26NOV03ANAVAN-VAN", "yes", 10.0, 0.395)

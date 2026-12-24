@@ -1,0 +1,66 @@
+{
+ "fills": 112,
+ "minutes_after_post_quartiles": [
+  90,
+  203,
+  278
+ ],
+ "minutes_before_start_quartiles": [
+  81,
+  156,
+  269
+ ],
+ "calls": 1273,
+ "moves_30min_before_fill": {
+  "own": {
+   "n": 110,
+   "mean_cents": -0.027272727272727195,
+   "share_down_1c": 0.10909090909090909,
+   "share_up_1c": 0.06363636363636363
+  },
+  "next_rung": {
+   "n": 12,
+   "mean_cents": -0.12500000000000003,
+   "share_down_1c": 0.08333333333333333,
+   "share_up_1c": 0.0
+  },
+  "others": {
+   "n": 111,
+   "mean_cents": 0.05085800085800089,
+   "share_down_1c": 0.009009009009009009,
+   "share_up_1c": 0.02702702702702703
+  },
+  "total": {
+   "n": 112,
+   "mean_cents": 0.004464285714285817,
+   "share_down_1c": 0.05357142857142857,
+   "share_up_1c": 0.08928571428571429
+  }
+ },
+ "moves_random_30min": {
+  "own": {
+   "n": 111,
+   "mean_cents": -0.08558558558558561,
+   "share_down_1c": 0.07207207207207207,
+   "share_up_1c": 0.036036036036036036
+  },
+  "next_rung": {
+   "n": 10,
+   "mean_cents": 0.0,
+   "share_down_1c": 0.0,
+   "share_up_1c": 0.0
+  },
+  "others": {
+   "n": 111,
+   "mean_cents": -0.01587301587301588,
+   "share_down_1c": 0.036036036036036036,
+   "share_up_1c": 0.009009009009009009
+  },
+  "total": {
+   "n": 112,
+   "mean_cents": 0.04017857142857141,
+   "share_down_1c": 0.03571428571428571,
+   "share_up_1c": 0.0625
+  }
+ }
+}

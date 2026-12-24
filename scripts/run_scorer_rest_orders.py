@@ -62,7 +62,9 @@ def main(argv=None, client=None, public=None) -> int:
     if client is None:
         summ["no_demo_client"] = why
     elif not a.dry:  # cancels run whatever the switch says
+        halted = sr.ksw.halt_reason(band_name=sr.KILL_BAND)  # a halt takes every resting bid off, not only new posts
         summ["cancelled"] = len(sr.cancel_pass(client, log, rows, now, "cancel_all" if a.cancel_all else
+                                               "kill_switch_halted" if halted else
                                                ("switch_off" if mode == sr.OFF else None)))
     if a.cancel_all or (mode == sr.OFF and not a.markets):
         summ["note"] = f"{sr.SWITCH_ENV} is off or --cancel-all: nothing placed"
