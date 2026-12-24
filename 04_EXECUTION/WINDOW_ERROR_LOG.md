@@ -859,7 +859,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fixed:** label and last-move faults fixed and tested with the real row; the counts read now prints skip reasons; CLAUDE.md corrected.
 - **Rule:** none new (rule 4). An install is proved by the first order, not by the service running.
 
-## W154 - 2026-12-24 16:00Z (SW-12) - pushed to main with prepush saying FIX FIRST
+## W154 - 2026-12-24 15:27Z (SW-12) - pushed to main with prepush saying FIX FIRST
 - **What:** `prepush | tail && git push` tests tail's exit code, not prepush's, so 4c3d3842 went out with the gap index stale.
 - **Fixed:** index regenerated in the next push; pushes use `set -o pipefail`.
 - **Rule:** none new.
