@@ -1957,3 +1957,4 @@
 | 2026-12-24T17:06:03Z | W177.4 | CLOSED — merge confirmed, HEAD (394c59c) is ancestor of origin/main — W177.4 paper stake by evidence built, default OFF, PR #910 open (not merged); passes its rule but loses in every planted world (floor) |
 | 2026-12-24T17:12:10Z | W177.3 | MERGED: NO — PR #911, branch `session/20261224T150305Z-w177-3-exit` (HEAD 1deaf8f) awaiting the window — no exit rule beat betting less (550 NBA games); HOLD per kind; exit manager built OFF, close_position added. |
 | 2026-12-24T17:13:02Z | W177.1 | MERGED: NO — PR #912, branch `session/20261224T150238Z-w177-1-nba-who-plays` awaiting merge — NBA who-plays built OFF; recovers 83% spread and 88% team-total of the study gain on 2025-26 |
+| 2026-12-24T17:34:32Z | W177.5 | CLOSED — merge confirmed, HEAD (d144ce8) is ancestor of origin/main — W177.5: NBA in-play price and recorder ready, not installed; floor added nothing on 1,321 games, logged beside it |
