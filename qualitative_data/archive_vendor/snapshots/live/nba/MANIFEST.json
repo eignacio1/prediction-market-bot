@@ -1,12 +1,13 @@
 {
   "archive_newest_day": {
-    "lineups": "2026-12-21",
+    "lineups": "2026-12-23",
     "refs": "2026-12-23"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "2b4fae0cbfafbf73b75f33a46b2860d69cd0cbe1",
+  "archive_sha": "01d533b441db735c02dce0de6c84d26a999f65b8",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
+    "nba:injuries",
     "nba:lineups",
     "nba:refs"
   ],
@@ -170,6 +171,14 @@
       "sha256": "b996594ca0d0c7fc621a060817569b4debf51749bf089c48703f5b8d6484b1c3",
       "snapshot_first": "2026-12-21T23:29:00Z",
       "snapshot_last": "2026-12-21T23:29:00Z"
+    },
+    {
+      "bytes": 86195,
+      "path": "lineups-2026-12-23.jsonl",
+      "rows": 239,
+      "sha256": "5939c25b88410e6552855da606b4db77f4feadde5fef18bd2c10c4e6f5b99112",
+      "snapshot_first": "2026-12-23T23:26:00Z",
+      "snapshot_last": "2026-12-23T23:26:00Z"
     },
     {
       "bytes": 3760,
@@ -350,9 +359,9 @@
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-23T21:01:23Z",
+  "refreshed_at_utc": "2026-12-24T03:44:21Z",
   "refused": [],
-  "total_bytes": 2315628,
+  "total_bytes": 2401823,
   "w": "W160.6",
   "window_days": 45
 }
