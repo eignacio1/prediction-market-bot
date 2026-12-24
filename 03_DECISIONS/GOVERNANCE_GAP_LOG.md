@@ -2042,7 +2042,7 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix:** not applied (outside W176.1: the ESPN and API-Sports paths stay byte-identical).
 **Close when:** a Rams and a Jaguars game produce priced rows on whichever of those paths is kept, or both paths are removed.
 
-### GG-2176 — the study injury-report parser cuts some surnames
+### GG-2182 — the study injury-report parser cuts some surnames
 **Status:** OPEN · **Severity:** LOW
 **Opened:** 2026-12-24 · W177.6 · **Pillar:** DEPTH (D5)
 **What:** `12_EXPLORATORY/20261012_nba_points_minutes/injury_parse.py` output carries some names without their surname ("giannis", "franz",

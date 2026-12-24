@@ -6,13 +6,13 @@ tier: STANDARD
 timestamp: 2026-12-24T17:26:00Z
 commit: d3e1eb4
 one_line_summary: W177.6 shot matchup: points and threes do not move (fitted weight 0); rebounds gain 0.2%; switch ships OFF
-gg_touched: GG-2176
+gg_touched: GG-2182
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: DEPTH
 gap_measure: D5(b)
 gap_delta: +1 NBA seat row B15 at stage "interpreted" (02_ARCHITECTURE_DESIGN/SEATS/nba.toml); applied count unchanged
-pattern_sweep: n/a (no defect on main fixed; the study injury-parser fault is registered as GG-2176, not swept)
+pattern_sweep: n/a (no defect on main fixed; the study injury-parser fault is registered as GG-2182, not swept)
 surface_delta: 0 (one default-OFF switch and one committed table; no cron, service or workflow)
 -->
 

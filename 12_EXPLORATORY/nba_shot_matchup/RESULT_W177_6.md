@@ -86,6 +86,6 @@ after diagnostic means were looked at and before the valid score). Weights refit
 ## Not verified
 - Nothing run on the box: the switch has not been turned on there, and 2026-27 rows do not exist.
 - No market prices: this is projection error only, no net after costs on any line.
-- The injury-report parser cuts some surnames (GG-2176); the judge matches a cut name only when unique on the roster.
+- The injury-report parser cuts some surnames (GG-2182); the judge matches a cut name only when unique on the roster.
 - Rest and expected-close situations are not built. "Zone-like" and player type are proxies defined here.
 - The table maps players by name; a player without 2025-26 shots keeps today's points and threes.
