@@ -1946,3 +1946,4 @@
 | 2026-12-24T01:56:52Z | W176.2 | MERGED: NO — PR #904, branch `session/20261223T222111Z-w176-2-nba-rest` (HEAD 3ac2bbd) — W176.2: NBA rest-of-game draws beat the walk at 5 of 5 checkpoints, not the price; PM_NBA_PERIODS default OFF. |
 | 2026-12-24T02:09:07Z | W176.3 | CLOSED — merge confirmed, HEAD (b5da42b) is ancestor of origin/main — W176.3 floor table built; in-game floor leaf closed (mid move toward the gap 0.00c [-0.37,+0.37]); no bet |
 | 2026-12-24T02:09:17Z | W176.3 | MERGED: NO — PR #905, branch session/20261223T222110Z-w176-3-depth. Corrects the CLOSED row of 2026-12-24T02:09:07Z: it was written from an origin/main checkout; the work is handed off and not yet on main. |
+| 2026-12-24T02:17:16Z | W176.1 | MERGED: NO — branch `session/20261223T222103Z-w176-1-kalshi-live` awaiting merge (HEAD f397d17 not on origin/main) — W176.1: Kalshi live reader, NFL source and NBA in-game recorder built OFF; scores match 60/60; feed speed not shown (PR #906) |
