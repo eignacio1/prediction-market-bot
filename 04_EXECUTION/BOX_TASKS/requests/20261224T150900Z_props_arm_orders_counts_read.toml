@@ -1,0 +1,2 @@
+task = "props_arm_orders_counts_read"
+note = "SW-12: skip reasons since 12-04"
