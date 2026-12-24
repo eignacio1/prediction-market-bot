@@ -1,0 +1,159 @@
+{
+ "guards": 74,
+ "defensive_players": 209,
+ "opponents": {
+  "2023": 0,
+  "2024": 0,
+  "2025": 1,
+  "2026": 1
+ },
+ "levels": [
+  {
+   "level": "asked: 2025-26, last 2 minutes, defensive five, that opponent",
+   "attempts": 13,
+   "rate": 0.23076923076923078,
+   "player_seasons": 11,
+   "rankable": 0,
+   "most_attempts": 2,
+   "r_half": null,
+   "can_rank": false
+  },
+  {
+   "level": "2025-26, last 5 minutes within 5",
+   "attempts": 18,
+   "rate": 0.3333333333333333,
+   "player_seasons": 12,
+   "rankable": 0,
+   "most_attempts": 3,
+   "r_half": null,
+   "can_rank": false
+  },
+  {
+   "level": "2025-26, fourth quarter and later",
+   "attempts": 71,
+   "rate": 0.4507042253521127,
+   "player_seasons": 29,
+   "rankable": 0,
+   "most_attempts": 7,
+   "r_half": null,
+   "can_rank": false
+  },
+  {
+   "level": "2025-26, whole game",
+   "attempts": 299,
+   "rate": 0.44481605351170567,
+   "player_seasons": 44,
+   "rankable": 4,
+   "most_attempts": 32,
+   "r_half": null,
+   "can_rank": false
+  },
+  {
+   "level": "four seasons, whole game",
+   "attempts": 519,
+   "rate": 0.44701348747591524,
+   "player_seasons": 87,
+   "rankable": 5,
+   "most_attempts": 32,
+   "r_half": null,
+   "can_rank": false
+  },
+  {
+   "level": "four seasons, defensive five, any opponent",
+   "attempts": 28244,
+   "rate": 0.45043195014870413,
+   "player_seasons": 233,
+   "rankable": 194,
+   "most_attempts": 765,
+   "r_half": 0.1455619027823559,
+   "can_rank": false
+  },
+  {
+   "level": "four seasons, any five, any opponent",
+   "attempts": 48104,
+   "rate": 0.44817478795942123,
+   "player_seasons": 238,
+   "rankable": 227,
+   "most_attempts": 807,
+   "r_half": 0.2908674025583454,
+   "can_rank": false
+  },
+  {
+   "level": "four seasons, any five, last 2 minutes",
+   "attempts": 1854,
+   "rate": 0.4190938511326861,
+   "player_seasons": 222,
+   "rankable": 20,
+   "most_attempts": 50,
+   "r_half": 0.08105569622217852,
+   "can_rank": false
+  },
+  {
+   "level": "four seasons, any zone, any five, any opponent",
+   "attempts": 207228,
+   "rate": 0.4547261953017932,
+   "player_seasons": 240,
+   "rankable": 237,
+   "most_attempts": 2184,
+   "r_half": 0.525848956286818,
+   "can_rank": true
+  }
+ ],
+ "asked_every_guard": [
+  {
+   "player": "devin booker",
+   "made": 1,
+   "attempts": 2
+  },
+  {
+   "player": "pat spencer",
+   "made": 0,
+   "attempts": 2
+  },
+  {
+   "player": "d angelo russell",
+   "made": 1,
+   "attempts": 1
+  },
+  {
+   "player": "donovan mitchell",
+   "made": 0,
+   "attempts": 1
+  },
+  {
+   "player": "jalen brunson",
+   "made": 1,
+   "attempts": 1
+  },
+  {
+   "player": "anthony edwards",
+   "made": 0,
+   "attempts": 1
+  },
+  {
+   "player": "payton pritchard",
+   "made": 0,
+   "attempts": 1
+  },
+  {
+   "player": "jalen green",
+   "made": 0,
+   "attempts": 1
+  },
+  {
+   "player": "keyonte george",
+   "made": 0,
+   "attempts": 1
+  },
+  {
+   "player": "brandin podziemski",
+   "made": 0,
+   "attempts": 1
+  },
+  {
+   "player": "ryan nembhard",
+   "made": 0,
+   "attempts": 1
+  }
+ ]
+}

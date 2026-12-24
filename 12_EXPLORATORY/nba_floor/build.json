@@ -1,0 +1,24 @@
+{
+ "counts": {
+  "games": 350,
+  "source lineupchange": 350,
+  "name slots": 78675,
+  "floor states": 11363,
+  "change without a gap (under a minute of earlier floor)": 353,
+  "changes": 10883,
+  "change without a usable quote pair": 1657,
+  "floor states with an unmapped side": 105
+ },
+ "rows": 9226,
+ "missed_slots": 65,
+ "missed_names": {
+  "Yang Hansen": 24,
+  "Tyler Burton": 13,
+  "Adama Bal": 12,
+  "Hayden Gray": 7,
+  "Keshon Gilbert": 6,
+  "Chris Manon": 2,
+  "LJ Cryer": 1
+ },
+ "median_wait_to_quote_s": 90
+}

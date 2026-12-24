@@ -175,3 +175,27 @@ def shot_frame(shots: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:
     d["dfn_week"] = wk.reindex(list(zip(d.game_id, d.dfn))).to_numpy()
     d["season"] = d["season"].astype(int)
     return d.drop(columns=["home_team_id", "away_team_id"])
+
+
+def widen(plays: pd.DataFrame, levels: Sequence[tuple], metric: str = "make", unit: str = "person_id", min_n: int = 20,
+          min_units: int = 20, min_r: float = 0.3) -> list:
+    """How thin is a player split, and where does it stop being thin (W176.3). ``levels``: [(name, mask)] from the exact
+    question outward; ``plays`` needs season, date, game_id, ``unit`` and ``metric``. A level can rank players when at
+    least ``min_units`` player-seasons have ``min_n`` attempts and their split-half correlation is ``min_r`` or more."""
+    spec = gi.SplitSpec(unit=unit, by="_cut", metric=metric, min_n=min_n)
+    out = []
+    for name, mask in levels:
+        d = plays[mask].assign(_cut="x")
+        row = {"level": name, "attempts": int(len(d)), "rate": float(d[metric].mean()) if len(d) else None,
+               "player_seasons": 0, "rankable": 0, "most_attempts": 0, "r_half": None, "can_rank": False}
+        if len(d):
+            games = d[["season", unit, "date", "game_id"]].drop_duplicates().sort_values(["season", unit, "date", "game_id"])
+            games["week"] = games.groupby(["season", unit]).cumcount() + 1
+            d = d.merge(games, on=["season", unit, "date", "game_id"])
+            n = d.groupby(["season", unit]).size()
+            row.update(player_seasons=int(len(n)), rankable=int((n >= min_n).sum()), most_attempts=int(n.max()))
+            st = gi.stability(d, spec, "x", games=10_000, min_half_n=min_n // 2) if row["rankable"] >= 2 else {}
+            row["r_half"] = st.get("r_half")
+            row["can_rank"] = bool(row["rankable"] >= min_units and st.get("ok") and st["r_half"] >= min_r)
+        out.append(row)
+    return out
