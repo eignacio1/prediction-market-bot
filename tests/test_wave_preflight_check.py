@@ -29,7 +29,7 @@ def test_new_files_are_allowed(tmp_path, capsys):
 
 
 # --- wave structure (rules cleanup 2026-12-21: checkable rules live in the checker, not in prose) ---
-GOOD_HEADER = "**Dependencies:** none.\n**Already ours:** used: the rows file. Not used: the box, no need.\n**Audit:** two findings, both fixed before sending.\n**Pushback:** these blocks move rows; nothing else was ready.\n**Connector:** block 1 wires the rows into the tree.\n**Directives:** D-01, D-02, D-22 read and met.\n**Rules:** Hard Rule 17; `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`.\n"
+GOOD_HEADER = "**Dependencies:** none.\n**Already ours:** used: the rows file. Not used: the box, no need.\n**Audit:** two findings, both fixed before sending.\n**Pushback:** these blocks move rows; nothing else was ready.\n**Connector:** block 1 wires the rows into the tree.\n**Directives:** D-01, D-02, D-22 read and met.\n**Earl's list:** EL-01.\n**Rules:** Hard Rule 17; `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`.\n"
 
 
 INPUTS = "Inputs:\n- the rows file in the repo. Repo read, no pull.\n"
@@ -158,3 +158,13 @@ def test_the_lines_the_december_cleanup_dropped_are_required(tmp_path, capsys):
     assert _run(tmp_path, body) == 1
     out = capsys.readouterr().out
     assert all(f"**{x}:**" in out for x in ("Pushback", "Connector", "Directives"))
+
+
+def test_a_wave_must_move_a_row_of_earls_list():
+    from scripts.wave_preflight_check import EARLS_LIST, earls_list_finding, earls_list_status
+    t = "| EL-01 | a | b | c | SHRUNK |\n| EL-02 | a | b | c | DONE |\n"
+    assert earls_list_finding("nothing", t) and earls_list_finding("**Earl's list:** EL-02 only", t)
+    assert "EL-99" in earls_list_finding("**Earl's list:** EL-99", t)
+    assert earls_list_finding("**Earl's list:** EL-01 (rank them)", t) is None
+    real = earls_list_status(EARLS_LIST.read_text())
+    assert len(real) >= 15 and all(v.startswith(("UNTOUCHED", "SHRUNK", "BUILT, NOT USED", "MOVING", "DONE", "OPEN GOAL")) for v in real.values())

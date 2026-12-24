@@ -13,7 +13,7 @@ Limit: 10 minutes. Its target is the wave's DESIGN; format is already checked by
    Say if it cannot.
 4. **Can it cheat?** Selection on volume or result, in-game data in a pre-game test, rows reused from the lead, a frozen population touched.
 5. **Are the inputs real?** Open every named file, key and function. A wrong path is a finding.
-6. **Is it his project?** Check the wave against DOCTRINE.md and every OPERATOR_DIRECTIVES.md row. Name any directive it ignores, any asset we built that still reaches no tree (ASSET_REGISTRY.toml), any claim with no box
+6. **Is it his project?** Open `EARLS_LIST.md` first: which rows does the wave move, which has waited longest, and is any block a smaller version of what he asked for? Then check the wave against DOCTRINE.md and every OPERATOR_DIRECTIVES.md row. Name any directive it ignores, any asset we built that still reaches no tree (ASSET_REGISTRY.toml), any claim with no box
    read or commit behind it, and any rule or tool the window has stopped using. (Restored from SW-10's auditor, operator 11-30.)
 7. **What is missing?** The one thing that would move the operator's goals more than the weakest block here.
 
