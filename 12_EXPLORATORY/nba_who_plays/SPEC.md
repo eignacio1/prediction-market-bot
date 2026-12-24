@@ -42,3 +42,17 @@ Last rating on file (end of the previous season), x0.5 if the player changed tea
 - **Switch recommended** only if it also does not hurt today's v4: point estimate of (v4 + factors) - v4 <= 0 on both. Printed with intervals either way.
 - **Fail:** the switch stays off, the board logs who is out as a reason only, and the result names the input.
 - No variant is chosen on 2025-26 scores. Every ladder rung is reported.
+
+## Addition 2026-12-24, written BEFORE any score of this block
+
+Read from code, not yet sized: the study's `lineup_net` looks ahead. `nba_lineups.player_asof_ratings` returns a row only for a
+player who appears in that game's stint table, and `team_lineup_features` fills every other rotation player with 0. So a rotation
+player who sat out contributes nothing to a factor labelled "pre-tip". The live path gives every rotation player a rating whatever
+happens later, and `who_plays.py` will too. The fold's `d_lineup_net` coefficient was fitted on the factor with the look-ahead.
+
+Added to the rungs, all reported:
+- **L1** the study's rotation and statuses, with a rating for every rotation player (look-ahead removed), fold coefficients.
+- **L2** beside-diagnostic only: the fold's four player shifts refit on 2023-25 on the honest factors, then scored on 2025-26.
+
+The pass rule above is unchanged. Neither rung can turn a fail into a pass. `v3_avail` alone (no `lineup_net`) is the clean
+reference: -0.0050 spread, -0.0019 team total on the 2026 fold.
