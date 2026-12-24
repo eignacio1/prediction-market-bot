@@ -1,0 +1,4320 @@
+{
+ "run_utc": "2026-12-24T01:03:20.374678Z",
+ "NFL": [
+  {
+   "event": "KXNFLGAME-26SEP09NESEA",
+   "milestone_id": "2f9887cd-6f5d-4ceb-9916-79a70793e8fe",
+   "provider": null,
+   "status": "final",
+   "n_plays": 168,
+   "periods_feed": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "periods_ref": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 135,
+   "missing": 2,
+   "types": {
+    "kickoff": 7,
+    "rush": 56,
+    "pass": 65,
+    "penalty": 8,
+    "punt": 10,
+    "": 17,
+    "extra_point": 2,
+    "field_goal": 3
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 3.03
+  },
+  {
+   "event": "KXNFLGAME-26SEP13BUFHOU",
+   "milestone_id": "5b287f6a-8103-496e-842e-cf673999878d",
+   "provider": null,
+   "status": "final",
+   "n_plays": 183,
+   "periods_feed": [
+    [
+     7,
+     3
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     10,
+     9
+    ]
+   ],
+   "periods_ref": [
+    [
+     7,
+     3
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     10,
+     9
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 156,
+   "missing": 2,
+   "types": {
+    "kickoff": 14,
+    "rush": 53,
+    "pass": 82,
+    "penalty": 3,
+    "field_goal": 4,
+    "extra_point": 7,
+    "": 13,
+    "punt": 6,
+    "conversion": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 3.23
+  },
+  {
+   "event": "KXNFLGAME-26SEP13CLEJAC",
+   "milestone_id": "b3579fe3-cee7-45c8-9f98-6bd6c67ceffa",
+   "provider": null,
+   "status": "final",
+   "n_plays": 150,
+   "periods_feed": [
+    [
+     14,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     0,
+     7
+    ]
+   ],
+   "periods_ref": [
+    [
+     14,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     0,
+     7
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 125,
+   "missing": 0,
+   "types": {
+    "kickoff": 10,
+    "pass": 52,
+    "rush": 56,
+    "extra_point": 5,
+    "punt": 5,
+    "penalty": 9,
+    "": 10,
+    "field_goal": 3
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 2.69
+  },
+  {
+   "event": "KXNFLGAME-26SEP13GBMIN",
+   "milestone_id": "04330529-9237-4e65-8d1e-605c46f2f465",
+   "provider": null,
+   "status": "final",
+   "n_plays": 179,
+   "periods_feed": [
+    [
+     3,
+     9
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     22,
+     0
+    ]
+   ],
+   "periods_ref": [
+    [
+     3,
+     9
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     22,
+     0
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 156,
+   "missing": 4,
+   "types": {
+    "kickoff": 13,
+    "rush": 56,
+    "pass": 76,
+    "penalty": 5,
+    "field_goal": 5,
+    "punt": 7,
+    "extra_point": 6,
+    "": 10,
+    "conversion": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 3.29
+  },
+  {
+   "event": "KXNFLGAME-26SEP13DALNYG",
+   "milestone_id": "865af141-0b0d-489d-8f57-28657f7bdbc9",
+   "provider": null,
+   "status": "final",
+   "n_plays": 171,
+   "periods_feed": [
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "periods_ref": [
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 136,
+   "missing": 0,
+   "types": {
+    "kickoff": 9,
+    "rush": 57,
+    "pass": 70,
+    "penalty": 7,
+    "punt": 3,
+    "": 18,
+    "extra_point": 7
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 3.06
+  },
+  {
+   "event": "KXNFLGAME-26SEP20NOBAL",
+   "milestone_id": "45841a98-2d15-4486-b100-2be70ea1680a",
+   "provider": null,
+   "status": "final",
+   "n_plays": 162,
+   "periods_feed": [
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     0,
+     15
+    ]
+   ],
+   "periods_ref": [
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     0,
+     15
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 142,
+   "missing": 5,
+   "types": {
+    "kickoff": 9,
+    "rush": 49,
+    "pass": 75,
+    "punt": 6,
+    "extra_point": 3,
+    "penalty": 3,
+    "": 10,
+    "field_goal": 5,
+    "conversion": 2
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 2.86
+  },
+  {
+   "event": "KXNFLGAME-26SEP20CARATL",
+   "milestone_id": "6ec3a846-835d-4f78-b157-bfd4d5418e7d",
+   "provider": null,
+   "status": "final",
+   "n_plays": 171,
+   "periods_feed": [
+    [
+     0,
+     10
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     0,
+     14
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "periods_ref": [
+    [
+     0,
+     10
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     0,
+     14
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 150,
+   "missing": 1,
+   "types": {
+    "kickoff": 9,
+    "rush": 60,
+    "pass": 75,
+    "penalty": 3,
+    "": 10,
+    "extra_point": 3,
+    "punt": 7,
+    "field_goal": 4
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 3.07
+  },
+  {
+   "event": "KXNFLGAME-26SEP20LVLAC",
+   "milestone_id": "529168e3-8255-4329-ac8a-2809cc3e8eec",
+   "provider": null,
+   "status": "final",
+   "n_plays": 178,
+   "periods_feed": [
+    [
+     0,
+     0
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     0,
+     9
+    ]
+   ],
+   "periods_ref": [
+    [
+     0,
+     0
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     0,
+     9
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 146,
+   "missing": 1,
+   "types": {
+    "kickoff": 9,
+    "rush": 65,
+    "pass": 65,
+    "field_goal": 2,
+    "punt": 11,
+    "": 15,
+    "penalty": 6,
+    "extra_point": 5
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 3.07
+  },
+  {
+   "event": "KXNFLGAME-26SEP20SEAARI",
+   "milestone_id": "6845a684-57a6-4d94-9478-81a51adfd384",
+   "provider": null,
+   "status": "final",
+   "n_plays": 157,
+   "periods_feed": [
+    [
+     0,
+     7
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     14
+    ]
+   ],
+   "periods_ref": [
+    [
+     0,
+     7
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     14
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 137,
+   "missing": 1,
+   "types": {
+    "kickoff": 8,
+    "pass": 62,
+    "rush": 58,
+    "punt": 9,
+    "extra_point": 5,
+    "": 12,
+    "penalty": 2,
+    "field_goal": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 2.92
+  },
+  {
+   "event": "KXNFLGAME-26SEP24ATLGB",
+   "milestone_id": "ba9ee15d-6a20-479c-a99d-9d3208600a78",
+   "provider": null,
+   "status": "final",
+   "n_plays": 175,
+   "periods_feed": [
+    [
+     7,
+     7
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     7,
+     11
+    ]
+   ],
+   "periods_ref": [
+    [
+     7,
+     7
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     7,
+     11
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 153,
+   "missing": 0,
+   "types": {
+    "kickoff": 10,
+    "rush": 52,
+    "pass": 84,
+    "penalty": 2,
+    "punt": 7,
+    "": 11,
+    "extra_point": 5,
+    "field_goal": 3,
+    "conversion": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 3.03
+  },
+  {
+   "event": "KXNFLGAME-26SEP27KCMIA",
+   "milestone_id": "7527a01a-2545-45f9-8b2e-516a557ce148",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 155,
+   "periods_feed": [
+    [
+     7,
+     7
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     10
+    ]
+   ],
+   "periods_ref": [
+    [
+     7,
+     7
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     10
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 134,
+   "missing": 0,
+   "types": {
+    "kickoff": 6,
+    "pass": 59,
+    "rush": 53,
+    "extra_point": 4,
+    "penalty": 16,
+    "offense_time_out": 3,
+    "defensive_time_out": 6,
+    "fumble": 1,
+    "two_minute_warning": 2,
+    "punt": 2,
+    "field_goal": 3
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.3
+  },
+  {
+   "event": "KXNFLGAME-26SEP27HOUIND",
+   "milestone_id": "e41337b3-0a30-42da-87c6-dc75929629ee",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 163,
+   "periods_feed": [
+    [
+     3,
+     0
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     10
+    ]
+   ],
+   "periods_ref": [
+    [
+     3,
+     0
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     10
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 146,
+   "missing": 0,
+   "types": {
+    "kickoff": 10,
+    "rush": 50,
+    "pass": 62,
+    "sack": 5,
+    "punt": 6,
+    "fumble": 3,
+    "offense_time_out": 2,
+    "penalty": 8,
+    "field_goal": 5,
+    "extra_point": 3,
+    "two_minute_warning": 2,
+    "defensive_time_out": 7
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 4.32
+  },
+  {
+   "event": "KXNFLGAME-26SEP27MINTB",
+   "milestone_id": "f23e5a68-abfe-45a9-8a5a-a9584817eaa4",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 177,
+   "periods_feed": [
+    [
+     7,
+     10
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "periods_ref": [
+    [
+     7,
+     10
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 156,
+   "missing": 0,
+   "types": {
+    "kickoff": 9,
+    "pass": 64,
+    "rush": 43,
+    "penalty": 17,
+    "field_goal": 6,
+    "extra_point": 3,
+    "offense_time_out": 4,
+    "punt": 16,
+    "sack": 9,
+    "defensive_time_out": 4,
+    "two_minute_warning": 2
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.73
+  },
+  {
+   "event": "KXNFLGAME-26SEP27LARDEN",
+   "milestone_id": "50bb4456-6cca-482b-8366-84acc66d3431",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 200,
+   "periods_feed": [
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     14,
+     10
+    ]
+   ],
+   "periods_ref": [
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     14,
+     10
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 171,
+   "missing": 0,
+   "types": {
+    "kickoff": 11,
+    "pass": 88,
+    "rush": 47,
+    "sack": 5,
+    "punt": 9,
+    "defensive_time_out": 4,
+    "offense_time_out": 5,
+    "extra_point": 3,
+    "penalty": 18,
+    "field_goal": 5,
+    "two_minute_warning": 2,
+    "two_point_conversion": 2,
+    "fumble": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.86
+  },
+  {
+   "event": "KXNFLGAME-26OCT04JACCIN",
+   "milestone_id": "2686165b-9c0d-4953-9c91-789c3f87f348",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 174,
+   "periods_feed": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "periods_ref": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 146,
+   "missing": 0,
+   "types": {
+    "penalty": 24,
+    "rush": 36,
+    "pass": 75,
+    "punt": 4,
+    "sack": 6,
+    "defensive_time_out": 8,
+    "field_goal": 4,
+    "kickoff": 8,
+    "two_minute_warning": 2,
+    "extra_point": 3,
+    "fumble": 2,
+    "offense_time_out": 1,
+    "missed_two_point_conversion": 1
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.57
+  },
+  {
+   "event": "KXNFLGAME-26OCT04NEBUF",
+   "milestone_id": "9a260ccd-0dff-4d09-a9e7-7be354d96a8c",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 169,
+   "periods_feed": [
+    [
+     0,
+     7
+    ],
+    [
+     17,
+     7
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "periods_ref": [
+    [
+     0,
+     7
+    ],
+    [
+     17,
+     7
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 153,
+   "missing": 0,
+   "types": {
+    "kickoff": 10,
+    "rush": 52,
+    "pass": 69,
+    "punt": 7,
+    "extra_point": 5,
+    "sack": 1,
+    "fumble": 4,
+    "defensive_time_out": 5,
+    "penalty": 10,
+    "two_minute_warning": 2,
+    "field_goal": 2,
+    "missed_two_point_conversion": 1,
+    "two_point_conversion": 1
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 4.22
+  },
+  {
+   "event": "KXNFLGAME-26OCT04DALHOU",
+   "milestone_id": "dbcf7000-e13b-498d-a6de-bfec0f087046",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 182,
+   "periods_feed": [
+    [
+     10,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     14
+    ],
+    [
+     7,
+     14
+    ]
+   ],
+   "periods_ref": [
+    [
+     10,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     14
+    ],
+    [
+     7,
+     14
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 156,
+   "missing": 0,
+   "types": {
+    "penalty": 19,
+    "pass": 73,
+    "rush": 43,
+    "extra_point": 6,
+    "kickoff": 10,
+    "sack": 5,
+    "field_goal": 6,
+    "punt": 6,
+    "offense_time_out": 2,
+    "blocked_field_goal": 1,
+    "two_minute_warning": 2,
+    "defensive_time_out": 8,
+    "lateral": 1
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.61
+  },
+  {
+   "event": "KXNFLGAME-26OCT04LACSEA",
+   "milestone_id": "f0a0e3d6-518a-4d73-890e-f30bba655e4e",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 184,
+   "periods_feed": [
+    [
+     7,
+     3
+    ],
+    [
+     13,
+     3
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     0,
+     10
+    ]
+   ],
+   "periods_ref": [
+    [
+     7,
+     3
+    ],
+    [
+     13,
+     3
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     0,
+     10
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 158,
+   "missing": 0,
+   "types": {
+    "kickoff": 7,
+    "pass": 49,
+    "rush": 60,
+    "offense_time_out": 4,
+    "penalty": 30,
+    "field_goal": 4,
+    "fumble": 3,
+    "extra_point": 6,
+    "punt": 9,
+    "defensive_time_out": 5,
+    "sack": 5,
+    "two_minute_warning": 2
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.68
+  },
+  {
+   "event": "KXNFLGAME-26OCT08TBDAL",
+   "milestone_id": "86e22826-33ee-4da5-9b78-0affd18b8a8e",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 169,
+   "periods_feed": [
+    [
+     7,
+     0
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     0,
+     17
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "periods_ref": [
+    [
+     7,
+     0
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     0,
+     17
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 141,
+   "missing": 0,
+   "types": {
+    "kickoff": 7,
+    "pass": 67,
+    "rush": 51,
+    "penalty": 21,
+    "extra_point": 4,
+    "defensive_time_out": 4,
+    "punt": 6,
+    "offense_time_out": 2,
+    "two_minute_warning": 2,
+    "field_goal": 2,
+    "fumble": 1,
+    "sack": 1,
+    "missed_two_point_conversion": 1
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.31
+  },
+  {
+   "event": "KXNFLGAME-26OCT11NYGWAS",
+   "milestone_id": "6e507a71-d688-4d1d-9c4d-5f055a6ad9d6",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 207,
+   "periods_feed": [
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "periods_ref": [
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 176,
+   "missing": 0,
+   "types": {
+    "kickoff": 13,
+    "pass": 77,
+    "rush": 56,
+    "extra_point": 5,
+    "penalty": 16,
+    "field_goal": 7,
+    "sack": 6,
+    "punt": 8,
+    "defensive_time_out": 6,
+    "fumble": 3,
+    "two_minute_warning": 3,
+    "offense_time_out": 6,
+    "two_point_conversion": 1
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 4.07
+  },
+  {
+   "event": "KXNFLGAME-26OCT11INDPIT",
+   "milestone_id": "dfcbb9a3-48df-47e3-aa87-f69138c8a5e8",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 173,
+   "periods_feed": [
+    [
+     7,
+     6
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     10,
+     3
+    ]
+   ],
+   "periods_ref": [
+    [
+     7,
+     6
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     10,
+     3
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 151,
+   "missing": 0,
+   "types": {
+    "kickoff": 12,
+    "pass": 74,
+    "penalty": 15,
+    "fumble": 1,
+    "rush": 46,
+    "offense_time_out": 4,
+    "field_goal": 7,
+    "extra_point": 5,
+    "punt": 2,
+    "two_minute_warning": 2,
+    "sack": 2,
+    "defensive_time_out": 3
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.54
+  },
+  {
+   "event": "KXNFLGAME-26OCT11SFSEA",
+   "milestone_id": "da3ef6f3-e429-43df-aa0f-826b6995e285",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 166,
+   "periods_feed": [
+    [
+     7,
+     7
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "periods_ref": [
+    [
+     7,
+     7
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 148,
+   "missing": 0,
+   "types": {
+    "kickoff": 13,
+    "rush": 46,
+    "pass": 54,
+    "punt": 6,
+    "sack": 8,
+    "extra_point": 5,
+    "fumble": 5,
+    "penalty": 13,
+    "field_goal": 7,
+    "two_minute_warning": 2,
+    "defensive_time_out": 4,
+    "offense_time_out": 2,
+    "two_point_conversion": 1
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.63
+  },
+  {
+   "event": "KXNFLGAME-26OCT15SEADEN",
+   "milestone_id": "6bb552cf-2cca-4521-b2c1-a6810501b0ff",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 185,
+   "periods_feed": [
+    [
+     0,
+     3
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "periods_ref": [
+    [
+     0,
+     3
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 164,
+   "missing": 0,
+   "types": {
+    "kickoff": 5,
+    "pass": 76,
+    "rush": 53,
+    "sack": 7,
+    "punt": 11,
+    "penalty": 15,
+    "offense_time_out": 2,
+    "field_goal": 4,
+    "extra_point": 2,
+    "fumble": 3,
+    "two_minute_warning": 2,
+    "defensive_time_out": 4,
+    "two_point_conversion": 1
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.63
+  },
+  {
+   "event": "KXNFLGAME-26OCT18BALCLE",
+   "milestone_id": "443f2052-895f-4c01-ad13-623ab9c4fca9",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 167,
+   "periods_feed": [
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "periods_ref": [
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 144,
+   "missing": 0,
+   "types": {
+    "kickoff": 6,
+    "rush": 50,
+    "pass": 56,
+    "offense_time_out": 4,
+    "extra_point": 2,
+    "sack": 8,
+    "punt": 14,
+    "penalty": 12,
+    "field_goal": 5,
+    "two_minute_warning": 2,
+    "defensive_time_out": 6,
+    "fumble": 2
+   },
+   "wall_clock_source": [
+    "first_seen",
+    "provider"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.26
+  },
+  {
+   "event": "KXNFLGAME-26OCT18CHIATL",
+   "milestone_id": "e20694b6-4ce6-4c1a-b284-e5692d965019",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 173,
+   "periods_feed": [
+    [
+     0,
+     14
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     16,
+     3
+    ]
+   ],
+   "periods_ref": [
+    [
+     0,
+     14
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     16,
+     3
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 150,
+   "missing": 2,
+   "types": {
+    "kickoff": 8,
+    "pass": 67,
+    "rush": 42,
+    "penalty": 16,
+    "lateral": 1,
+    "extra_point": 5,
+    "punt": 7,
+    "fumble": 6,
+    "field_goal": 2,
+    "two_minute_warning": 2,
+    "defensive_time_out": 8,
+    "sack": 7,
+    "two_point_conversion": 2
+   },
+   "wall_clock_source": [
+    "first_seen",
+    "provider"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.79
+  },
+  {
+   "event": "KXNFLGAME-26OCT18LACKC",
+   "milestone_id": "ef91117b-268b-4e6d-96fa-29f19923748b",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 163,
+   "periods_feed": [
+    [
+     9,
+     3
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "periods_ref": [
+    [
+     9,
+     3
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 142,
+   "missing": 1,
+   "types": {
+    "kickoff": 8,
+    "penalty": 15,
+    "pass": 64,
+    "rush": 48,
+    "field_goal": 6,
+    "punt": 6,
+    "offense_time_out": 4,
+    "extra_point": 2,
+    "two_minute_warning": 2,
+    "defensive_time_out": 2,
+    "sack": 4,
+    "fumble": 2
+   },
+   "wall_clock_source": [
+    "first_seen",
+    "provider"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.98
+  },
+  {
+   "event": "KXNFLGAME-26OCT22NECHI",
+   "milestone_id": "3570d735-088f-4558-ae0d-d824944cec35",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 168,
+   "periods_feed": [
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "periods_ref": [
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 142,
+   "missing": 0,
+   "types": {
+    "kickoff": 9,
+    "pass": 63,
+    "penalty": 19,
+    "rush": 44,
+    "sack": 5,
+    "field_goal": 5,
+    "punt": 6,
+    "offense_time_out": 5,
+    "extra_point": 6,
+    "two_minute_warning": 2,
+    "defensive_time_out": 3,
+    "onside_kickoff": 1
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.39
+  },
+  {
+   "event": "KXNFLGAME-26OCT25CLETEN",
+   "milestone_id": "227ae15c-fee8-4e84-a119-fe7aa5633ff8",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 170,
+   "periods_feed": [
+    [
+     14,
+     7
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     10
+    ]
+   ],
+   "periods_ref": [
+    [
+     14,
+     7
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     10
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 153,
+   "missing": 0,
+   "types": {
+    "kickoff": 9,
+    "rush": 57,
+    "penalty": 13,
+    "pass": 65,
+    "extra_point": 6,
+    "offense_time_out": 5,
+    "punt": 5,
+    "sack": 2,
+    "fumble": 2,
+    "two_minute_warning": 2,
+    "field_goal": 4
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 0.82
+  },
+  {
+   "event": "KXNFLGAME-26OCT25SFATL",
+   "milestone_id": "c5dfd566-8d47-44c5-ae0a-bf883bb93b8d",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 171,
+   "periods_feed": [
+    [
+     3,
+     7
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     10,
+     6
+    ]
+   ],
+   "periods_ref": [
+    [
+     3,
+     7
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     10,
+     6
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 146,
+   "missing": 0,
+   "types": {
+    "kickoff": 10,
+    "penalty": 12,
+    "rush": 48,
+    "pass": 71,
+    "offense_time_out": 4,
+    "extra_point": 6,
+    "field_goal": 3,
+    "sack": 2,
+    "punt": 4,
+    "fumble": 4,
+    "two_minute_warning": 2,
+    "defensive_time_out": 4,
+    "lateral": 1
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.65
+  },
+  {
+   "event": "KXNFLGAME-26OCT25LARLV",
+   "milestone_id": "dc32ec92-4e3b-4084-a8c3-f768a9672f86",
+   "provider": "statsperform",
+   "status": "final",
+   "n_plays": 181,
+   "periods_feed": [
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     21
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     15,
+     7
+    ]
+   ],
+   "periods_ref": [
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     21
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     15,
+     7
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 156,
+   "missing": 0,
+   "types": {
+    "kickoff": 10,
+    "rush": 52,
+    "pass": 72,
+    "punt": 5,
+    "sack": 3,
+    "penalty": 13,
+    "field_goal": 4,
+    "offense_time_out": 6,
+    "extra_point": 5,
+    "two_minute_warning": 2,
+    "defensive_time_out": 5,
+    "fumble": 1,
+    "missed_two_point_conversion": 2,
+    "onside_kickoff": 1
+   },
+   "wall_clock_source": [
+    "first_seen"
+   ],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 0.86
+  }
+ ],
+ "NBA": [
+  {
+   "event": "KXNBAGAME-25OCT21HOUOKC",
+   "milestone_id": "2df2342a-337c-41ef-ab69-b6c19d4679e4",
+   "provider": null,
+   "status": "final",
+   "n_plays": 605,
+   "periods_feed": [
+    [
+     27,
+     30
+    ],
+    [
+     24,
+     27
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     29,
+     25
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     10,
+     9
+    ]
+   ],
+   "periods_ref": [
+    [
+     27,
+     30
+    ],
+    [
+     24,
+     27
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     29,
+     25
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     10,
+     9
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 611,
+   "missing": 0,
+   "types": {
+    "lineupchange": 70,
+    "startperiod": 6,
+    "opentip": 3,
+    "stoppage": 18,
+    "threepointmiss": 67,
+    "rebound": 122,
+    "twopointmade": 65,
+    "shootingfoul": 27,
+    "freethrowmade": 47,
+    "kickball": 3,
+    "twopointmiss": 45,
+    "turnover": 37,
+    "threepointmade": 24,
+    "teamtimeout": 19,
+    "review": 6,
+    "personalfoul": 21,
+    "challengetimeout": 2,
+    "freethrowmiss": 9,
+    "offensivefoul": 5,
+    "endperiod": 6,
+    "heave": 1,
+    "jumpball": 2
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.27
+  },
+  {
+   "event": "KXNBAGAME-25OCT23OKCIND",
+   "milestone_id": "adafaca6-0649-48d3-9302-0a5f9c7ecf8c",
+   "provider": null,
+   "status": "final",
+   "n_plays": 633,
+   "periods_feed": [
+    [
+     25,
+     22
+    ],
+    [
+     22,
+     32
+    ],
+    [
+     31,
+     27
+    ],
+    [
+     35,
+     32
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     11,
+     17
+    ]
+   ],
+   "periods_ref": [
+    [
+     25,
+     22
+    ],
+    [
+     22,
+     32
+    ],
+    [
+     31,
+     27
+    ],
+    [
+     35,
+     32
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     11,
+     17
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 649,
+   "missing": 0,
+   "types": {
+    "lineupchange": 67,
+    "startperiod": 6,
+    "opentip": 3,
+    "threepointmiss": 55,
+    "rebound": 129,
+    "stoppage": 7,
+    "offensivefoul": 7,
+    "turnover": 28,
+    "shootingfoul": 43,
+    "freethrowmade": 75,
+    "freethrowmiss": 16,
+    "twopointmiss": 56,
+    "twopointmade": 66,
+    "threepointmade": 23,
+    "personalfoul": 20,
+    "teamtimeout": 17,
+    "heave": 2,
+    "endperiod": 6,
+    "technicalfoul": 1,
+    "review": 3,
+    "kickball": 1,
+    "jumpball": 1,
+    "defensivegoaltending": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 3.21
+  },
+  {
+   "event": "KXNBAGAME-25OCT25OKCATL",
+   "milestone_id": "1288b44d-f117-4b49-93d7-7e2dcefa2faf",
+   "provider": null,
+   "status": "final",
+   "n_plays": 474,
+   "periods_feed": [
+    [
+     26,
+     31
+    ],
+    [
+     29,
+     29
+    ],
+    [
+     25,
+     39
+    ],
+    [
+     20,
+     18
+    ]
+   ],
+   "periods_ref": [
+    [
+     26,
+     31
+    ],
+    [
+     29,
+     29
+    ],
+    [
+     25,
+     39
+    ],
+    [
+     20,
+     18
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 504,
+   "missing": 0,
+   "types": {
+    "lineupchange": 43,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmiss": 54,
+    "rebound": 109,
+    "threepointmiss": 46,
+    "threepointmade": 30,
+    "twopointmade": 48,
+    "turnover": 30,
+    "personalfoul": 23,
+    "shootingfoul": 15,
+    "freethrowmade": 31,
+    "teamtimeout": 9,
+    "stoppage": 10,
+    "offensivefoul": 4,
+    "endperiod": 4,
+    "freethrowmiss": 9,
+    "review": 2,
+    "challengetimeout": 1,
+    "technicalfoulnonunsportsmanlike": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.21
+  },
+  {
+   "event": "KXNBAGAME-25OCT27BOSNOP",
+   "milestone_id": "35567a2f-48df-4950-a6b7-3ac6f9ce4cd6",
+   "provider": null,
+   "status": "final",
+   "n_plays": 490,
+   "periods_feed": [
+    [
+     26,
+     34
+    ],
+    [
+     28,
+     31
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     12,
+     35
+    ]
+   ],
+   "periods_ref": [
+    [
+     26,
+     34
+    ],
+    [
+     28,
+     31
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     12,
+     35
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 507,
+   "missing": 0,
+   "types": {
+    "lineupchange": 52,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmade": 47,
+    "threepointmade": 27,
+    "twopointmiss": 43,
+    "rebound": 112,
+    "stoppage": 12,
+    "threepointmiss": 62,
+    "turnover": 26,
+    "teamtimeout": 9,
+    "personalfoul": 20,
+    "shootingfoul": 17,
+    "freethrowmiss": 6,
+    "freethrowmade": 37,
+    "technicalfoulnonunsportsmanlike": 1,
+    "endperiod": 4,
+    "offensivefoul": 6,
+    "review": 1,
+    "technicalfoul": 2,
+    "heave": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 2.24
+  },
+  {
+   "event": "KXNBAGAME-25OCT29HOUTOR",
+   "milestone_id": "7c6d0ec5-c23f-440c-b27b-d06d336b3993",
+   "provider": null,
+   "status": "final",
+   "n_plays": 469,
+   "periods_feed": [
+    [
+     30,
+     39
+    ],
+    [
+     33,
+     31
+    ],
+    [
+     28,
+     36
+    ],
+    [
+     30,
+     33
+    ]
+   ],
+   "periods_ref": [
+    [
+     30,
+     39
+    ],
+    [
+     33,
+     31
+    ],
+    [
+     28,
+     36
+    ],
+    [
+     30,
+     33
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 495,
+   "missing": 0,
+   "types": {
+    "lineupchange": 46,
+    "startperiod": 4,
+    "opentip": 1,
+    "threepointmiss": 36,
+    "rebound": 93,
+    "shootingfoul": 21,
+    "freethrowmiss": 13,
+    "freethrowmade": 40,
+    "kickball": 1,
+    "twopointmiss": 43,
+    "twopointmade": 59,
+    "threepointmade": 34,
+    "teamtimeout": 11,
+    "turnover": 27,
+    "personalfoul": 19,
+    "stoppage": 11,
+    "review": 2,
+    "endperiod": 4,
+    "offensivefoul": 2,
+    "heave": 1,
+    "delay": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.26
+  },
+  {
+   "event": "KXNBAGAME-25OCT31ATLIND",
+   "milestone_id": "5f674195-7c88-4c07-ae22-870bce5c94a9",
+   "provider": null,
+   "status": "final",
+   "n_plays": 511,
+   "periods_feed": [
+    [
+     29,
+     32
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     17,
+     34
+    ],
+    [
+     32,
+     31
+    ]
+   ],
+   "periods_ref": [
+    [
+     29,
+     32
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     17,
+     34
+    ],
+    [
+     32,
+     31
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 530,
+   "missing": 0,
+   "types": {
+    "lineupchange": 42,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmade": 63,
+    "twopointmiss": 53,
+    "rebound": 119,
+    "turnover": 22,
+    "threepointmade": 23,
+    "threepointmiss": 54,
+    "shootingfoul": 24,
+    "freethrowmade": 41,
+    "personalfoul": 14,
+    "stoppage": 15,
+    "kickball": 1,
+    "teamtimeout": 10,
+    "freethrowmiss": 12,
+    "review": 5,
+    "endperiod": 4,
+    "offensivefoul": 1,
+    "challengetimeout": 2,
+    "delay": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.31
+  },
+  {
+   "event": "KXNBAGAME-25NOV02UTACHA",
+   "milestone_id": "ac5d5300-5b48-4912-98ad-3fb67b0dd3d5",
+   "provider": null,
+   "status": "final",
+   "n_plays": 486,
+   "periods_feed": [
+    [
+     39,
+     25
+    ],
+    [
+     32,
+     23
+    ],
+    [
+     33,
+     38
+    ],
+    [
+     22,
+     17
+    ]
+   ],
+   "periods_ref": [
+    [
+     39,
+     25
+    ],
+    [
+     32,
+     23
+    ],
+    [
+     33,
+     38
+    ],
+    [
+     22,
+     17
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 512,
+   "missing": 0,
+   "types": {
+    "lineupchange": 41,
+    "startperiod": 4,
+    "opentip": 1,
+    "personalfoul": 24,
+    "twopointmiss": 47,
+    "rebound": 103,
+    "twopointmade": 54,
+    "threepointmiss": 50,
+    "turnover": 26,
+    "stoppage": 10,
+    "threepointmade": 25,
+    "teamtimeout": 9,
+    "shootingfoul": 19,
+    "freethrowmade": 46,
+    "freethrowmiss": 5,
+    "offensivefoul": 5,
+    "endperiod": 4,
+    "technicalfoulnonunsportsmanlike": 1,
+    "defensivegoaltending": 2,
+    "review": 5,
+    "challengetimeout": 1,
+    "heave": 1,
+    "doublelane": 2,
+    "flagrantone": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.34
+  },
+  {
+   "event": "KXNBAGAME-25NOV03MIALAC",
+   "milestone_id": "9f7c1f8e-7de8-474e-b661-a1b8914ccfaa",
+   "provider": null,
+   "status": "final",
+   "n_plays": 448,
+   "periods_feed": [
+    [
+     30,
+     32
+    ],
+    [
+     41,
+     34
+    ],
+    [
+     24,
+     37
+    ],
+    [
+     24,
+     17
+    ]
+   ],
+   "periods_ref": [
+    [
+     30,
+     32
+    ],
+    [
+     41,
+     34
+    ],
+    [
+     24,
+     37
+    ],
+    [
+     24,
+     17
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 478,
+   "missing": 0,
+   "types": {
+    "lineupchange": 31,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmade": 60,
+    "turnover": 37,
+    "twopointmiss": 45,
+    "rebound": 93,
+    "threepointmade": 29,
+    "threepointmiss": 37,
+    "teamtimeout": 11,
+    "shootingfoul": 21,
+    "freethrowmade": 32,
+    "freethrowmiss": 11,
+    "personalfoul": 16,
+    "stoppage": 9,
+    "endperiod": 4,
+    "kickball": 2,
+    "offensivefoul": 2,
+    "jumpball": 3
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.21
+  },
+  {
+   "event": "KXNBAGAME-25NOV05OKCPOR",
+   "milestone_id": "0a91dfc8-c060-4aca-9ebf-d98ace0dc67b",
+   "provider": null,
+   "status": "final",
+   "n_plays": 541,
+   "periods_feed": [
+    [
+     21,
+     41
+    ],
+    [
+     36,
+     24
+    ],
+    [
+     24,
+     21
+    ],
+    [
+     40,
+     33
+    ]
+   ],
+   "periods_ref": [
+    [
+     21,
+     41
+    ],
+    [
+     36,
+     24
+    ],
+    [
+     24,
+     21
+    ],
+    [
+     40,
+     33
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 566,
+   "missing": 0,
+   "types": {
+    "lineupchange": 62,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmiss": 58,
+    "rebound": 111,
+    "turnover": 33,
+    "shootingfoul": 23,
+    "freethrowmade": 58,
+    "freethrowmiss": 5,
+    "stoppage": 9,
+    "threepointmiss": 47,
+    "twopointmade": 40,
+    "threepointmade": 34,
+    "teamtimeout": 11,
+    "personalfoul": 21,
+    "challengetimeout": 2,
+    "review": 5,
+    "jumpball": 4,
+    "endperiod": 4,
+    "technicalfoulnonunsportsmanlike": 1,
+    "offensivefoul": 7,
+    "heave": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.59
+  },
+  {
+   "event": "KXNBAGAME-25NOV08DALWAS",
+   "milestone_id": "3536f3ad-20e7-4607-b714-efb30d65a1c6",
+   "provider": null,
+   "status": "final",
+   "n_plays": 513,
+   "periods_feed": [
+    [
+     24,
+     35
+    ],
+    [
+     29,
+     22
+    ],
+    [
+     33,
+     25
+    ],
+    [
+     19,
+     29
+    ]
+   ],
+   "periods_ref": [
+    [
+     24,
+     35
+    ],
+    [
+     29,
+     22
+    ],
+    [
+     33,
+     25
+    ],
+    [
+     19,
+     29
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 544,
+   "missing": 0,
+   "types": {
+    "lineupchange": 52,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmiss": 61,
+    "rebound": 115,
+    "twopointmade": 62,
+    "stoppage": 15,
+    "threepointmiss": 42,
+    "threepointmade": 17,
+    "turnover": 31,
+    "shootingfoul": 22,
+    "freethrowmade": 41,
+    "freethrowmiss": 12,
+    "teamtimeout": 13,
+    "personalfoul": 16,
+    "endperiod": 4,
+    "review": 2,
+    "defensivegoaltending": 2,
+    "technicalfoul": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.29
+  },
+  {
+   "event": "KXNBAGAME-25NOV09MINSAC",
+   "milestone_id": "e6559901-19c6-467a-bb2e-e01c5f0c6ec8",
+   "provider": null,
+   "status": "final",
+   "n_plays": 485,
+   "periods_feed": [
+    [
+     25,
+     31
+    ],
+    [
+     29,
+     40
+    ],
+    [
+     30,
+     40
+    ],
+    [
+     33,
+     33
+    ]
+   ],
+   "periods_ref": [
+    [
+     25,
+     31
+    ],
+    [
+     29,
+     40
+    ],
+    [
+     30,
+     40
+    ],
+    [
+     33,
+     33
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 519,
+   "missing": 0,
+   "types": {
+    "lineupchange": 38,
+    "startperiod": 4,
+    "opentip": 1,
+    "threepointmiss": 44,
+    "rebound": 104,
+    "twopointmiss": 51,
+    "twopointmade": 61,
+    "threepointmade": 31,
+    "flagrantone": 2,
+    "review": 5,
+    "freethrowmade": 46,
+    "turnover": 29,
+    "shootingfoul": 20,
+    "personalfoul": 20,
+    "teamtimeout": 9,
+    "endperiod": 4,
+    "delay": 1,
+    "kickball": 1,
+    "offensivefoul": 1,
+    "freethrowmiss": 9,
+    "stoppage": 4
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.22
+  },
+  {
+   "event": "KXNBAGAME-25NOV11DENSAC",
+   "milestone_id": "fec6844d-8af0-4e4c-b011-4784b9034ea1",
+   "provider": null,
+   "status": "final",
+   "n_plays": 457,
+   "periods_feed": [
+    [
+     34,
+     33
+    ],
+    [
+     22,
+     27
+    ],
+    [
+     26,
+     25
+    ],
+    [
+     26,
+     37
+    ]
+   ],
+   "periods_ref": [
+    [
+     34,
+     33
+    ],
+    [
+     22,
+     27
+    ],
+    [
+     26,
+     25
+    ],
+    [
+     26,
+     37
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 470,
+   "missing": 0,
+   "types": {
+    "lineupchange": 38,
+    "startperiod": 4,
+    "opentip": 1,
+    "jumpballviolation": 1,
+    "twopointmade": 62,
+    "threepointmiss": 43,
+    "rebound": 100,
+    "personalfoul": 16,
+    "twopointmiss": 43,
+    "threepointmade": 23,
+    "teamtimeout": 11,
+    "offensivefoul": 5,
+    "turnover": 23,
+    "stoppage": 7,
+    "shootingfoul": 21,
+    "freethrowmiss": 13,
+    "freethrowmade": 37,
+    "delay": 1,
+    "endperiod": 4,
+    "kickball": 2,
+    "heave": 1,
+    "technicalfoul": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.37
+  },
+  {
+   "event": "KXNBAGAME-25NOV13ATLUTA",
+   "milestone_id": "8e03d865-575d-4bc5-950f-5d3cfc129058",
+   "provider": null,
+   "status": "final",
+   "n_plays": 486,
+   "periods_feed": [
+    [
+     33,
+     42
+    ],
+    [
+     34,
+     38
+    ],
+    [
+     36,
+     23
+    ],
+    [
+     19,
+     29
+    ]
+   ],
+   "periods_ref": [
+    [
+     33,
+     42
+    ],
+    [
+     34,
+     38
+    ],
+    [
+     36,
+     23
+    ],
+    [
+     19,
+     29
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 530,
+   "missing": 0,
+   "types": {
+    "lineupchange": 41,
+    "startperiod": 4,
+    "opentip": 1,
+    "threepointmiss": 48,
+    "rebound": 105,
+    "turnover": 42,
+    "twopointmiss": 43,
+    "twopointmade": 48,
+    "shootingfoul": 20,
+    "freethrowmiss": 14,
+    "freethrowmade": 29,
+    "threepointmade": 43,
+    "teamtimeout": 12,
+    "stoppage": 7,
+    "personalfoul": 14,
+    "endperiod": 4,
+    "offensivefoul": 3,
+    "review": 5,
+    "technicalfoulnonunsportsmanlike": 1,
+    "jumpball": 1,
+    "challengetimeout": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.24
+  },
+  {
+   "event": "KXNBAGAME-25NOV15DENMIN",
+   "milestone_id": "c359eca2-d7aa-439f-9a5c-b463a1310834",
+   "provider": null,
+   "status": "final",
+   "n_plays": 493,
+   "periods_feed": [
+    [
+     31,
+     29
+    ],
+    [
+     29,
+     26
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     26,
+     36
+    ]
+   ],
+   "periods_ref": [
+    [
+     31,
+     29
+    ],
+    [
+     29,
+     26
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     26,
+     36
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 511,
+   "missing": 0,
+   "types": {
+    "lineupchange": 47,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmade": 56,
+    "threepointmiss": 39,
+    "rebound": 101,
+    "twopointmiss": 52,
+    "shootingfoul": 24,
+    "freethrowmade": 51,
+    "threepointmade": 24,
+    "turnover": 26,
+    "personalfoul": 19,
+    "offensivefoul": 2,
+    "teamtimeout": 12,
+    "stoppage": 10,
+    "technicalfoul": 2,
+    "freethrowmiss": 10,
+    "endperiod": 4,
+    "technicalfoulnonunsportsmanlike": 3,
+    "kickball": 1,
+    "flagrantone": 1,
+    "review": 2,
+    "challengetimeout": 1,
+    "defensivegoaltending": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 26.44
+  },
+  {
+   "event": "KXNBAGAME-25NOV17OKCNOP",
+   "milestone_id": "695ef2de-aca1-40b6-a147-ce2cae1e6fce",
+   "provider": null,
+   "status": "final",
+   "n_plays": 493,
+   "periods_feed": [
+    [
+     24,
+     49
+    ],
+    [
+     32,
+     20
+    ],
+    [
+     24,
+     36
+    ],
+    [
+     29,
+     21
+    ]
+   ],
+   "periods_ref": [
+    [
+     24,
+     49
+    ],
+    [
+     32,
+     20
+    ],
+    [
+     24,
+     36
+    ],
+    [
+     29,
+     21
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 508,
+   "missing": 0,
+   "types": {
+    "lineupchange": 50,
+    "startperiod": 4,
+    "opentip": 1,
+    "threepointmiss": 41,
+    "rebound": 95,
+    "stoppage": 19,
+    "threepointmade": 29,
+    "turnover": 40,
+    "twopointmade": 56,
+    "personalfoul": 17,
+    "shootingfoul": 22,
+    "freethrowmade": 36,
+    "twopointmiss": 47,
+    "freethrowmiss": 7,
+    "teamtimeout": 9,
+    "offensivefoul": 7,
+    "endperiod": 4,
+    "technicalfoul": 1,
+    "review": 5,
+    "kickball": 1,
+    "challengetimeout": 1,
+    "jumpball": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 2.33
+  },
+  {
+   "event": "KXNBAGAME-25NOV19NYKDAL",
+   "milestone_id": "186ce995-2413-4959-a589-b848d70f1e0d",
+   "provider": null,
+   "status": "final",
+   "n_plays": 543,
+   "periods_feed": [
+    [
+     25,
+     24
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     35,
+     35
+    ],
+    [
+     26,
+     26
+    ]
+   ],
+   "periods_ref": [
+    [
+     25,
+     24
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     35,
+     35
+    ],
+    [
+     26,
+     26
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 579,
+   "missing": 0,
+   "types": {
+    "lineupchange": 60,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmade": 48,
+    "shootingfoul": 31,
+    "freethrowmade": 44,
+    "twopointmiss": 44,
+    "rebound": 125,
+    "threepointmiss": 58,
+    "personalfoul": 12,
+    "kickball": 6,
+    "offensivefoul": 5,
+    "turnover": 27,
+    "review": 1,
+    "threepointmade": 28,
+    "freethrowmiss": 21,
+    "teamtimeout": 14,
+    "heave": 2,
+    "endperiod": 4,
+    "delay": 1,
+    "stoppage": 7
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.66
+  },
+  {
+   "event": "KXNBAGAME-25NOV21PORGSW",
+   "milestone_id": "dfd4e206-7ae6-4653-8ca4-5f5877f42c24",
+   "provider": null,
+   "status": "final",
+   "n_plays": 497,
+   "periods_feed": [
+    [
+     28,
+     35
+    ],
+    [
+     44,
+     30
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     26,
+     33
+    ]
+   ],
+   "periods_ref": [
+    [
+     28,
+     35
+    ],
+    [
+     44,
+     30
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     26,
+     33
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 533,
+   "missing": 0,
+   "types": {
+    "lineupchange": 45,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmade": 49,
+    "threepointmiss": 55,
+    "rebound": 100,
+    "threepointmade": 33,
+    "turnover": 35,
+    "stoppage": 6,
+    "shootingfoul": 28,
+    "freethrowmiss": 9,
+    "freethrowmade": 53,
+    "jumpball": 1,
+    "personalfoul": 17,
+    "teamtimeout": 11,
+    "offensivefoul": 5,
+    "twopointmiss": 34,
+    "endperiod": 4,
+    "kickball": 1,
+    "heave": 2,
+    "challengetimeout": 1,
+    "review": 2,
+    "technicalfoulnonunsportsmanlike": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.41
+  },
+  {
+   "event": "KXNBAGAME-25NOV23SASPHX",
+   "milestone_id": "db65bb26-eade-4c00-8423-946cd7094af3",
+   "provider": null,
+   "status": "final",
+   "n_plays": 481,
+   "periods_feed": [
+    [
+     25,
+     30
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     37,
+     24
+    ],
+    [
+     25,
+     22
+    ]
+   ],
+   "periods_ref": [
+    [
+     25,
+     30
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     37,
+     24
+    ],
+    [
+     25,
+     22
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 506,
+   "missing": 0,
+   "types": {
+    "lineupchange": 44,
+    "startperiod": 4,
+    "opentip": 1,
+    "threepointmiss": 48,
+    "rebound": 111,
+    "twopointmade": 51,
+    "twopointmiss": 51,
+    "shootingfoul": 18,
+    "freethrowmade": 39,
+    "turnover": 25,
+    "personalfoul": 19,
+    "threepointmade": 24,
+    "freethrowmiss": 11,
+    "offensivefoul": 3,
+    "teamtimeout": 12,
+    "stoppage": 8,
+    "kickball": 2,
+    "heave": 1,
+    "endperiod": 4,
+    "review": 2,
+    "technicalfoul": 3
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.26
+  },
+  {
+   "event": "KXNBAGAME-25NOV26NYKCHA",
+   "milestone_id": "e70657a8-5eec-4ff7-a454-69ea8a67d246",
+   "provider": null,
+   "status": "final",
+   "n_plays": 484,
+   "periods_feed": [
+    [
+     31,
+     37
+    ],
+    [
+     16,
+     35
+    ],
+    [
+     28,
+     26
+    ],
+    [
+     26,
+     31
+    ]
+   ],
+   "periods_ref": [
+    [
+     31,
+     37
+    ],
+    [
+     16,
+     35
+    ],
+    [
+     28,
+     26
+    ],
+    [
+     26,
+     31
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 495,
+   "missing": 0,
+   "types": {
+    "lineupchange": 48,
+    "startperiod": 4,
+    "opentip": 1,
+    "threepointmade": 26,
+    "threepointmiss": 42,
+    "rebound": 98,
+    "stoppage": 22,
+    "twopointmade": 59,
+    "shootingfoul": 22,
+    "freethrowmade": 34,
+    "twopointmiss": 46,
+    "delay": 2,
+    "teamtimeout": 9,
+    "review": 2,
+    "turnover": 32,
+    "personalfoul": 12,
+    "freethrowmiss": 8,
+    "endperiod": 4,
+    "offensivefoul": 4,
+    "heave": 2,
+    "jumpball": 3,
+    "technicalfoul": 2,
+    "kickball": 1,
+    "technicalfoulnonunsportsmanlike": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.26
+  },
+  {
+   "event": "KXNBAGAME-25NOV28PHXOKC",
+   "milestone_id": "a044d4e6-2d47-4ed9-9c23-cb7f44c29757",
+   "provider": null,
+   "status": "final",
+   "n_plays": 505,
+   "periods_feed": [
+    [
+     25,
+     25
+    ],
+    [
+     31,
+     27
+    ],
+    [
+     38,
+     30
+    ],
+    [
+     29,
+     37
+    ]
+   ],
+   "periods_ref": [
+    [
+     25,
+     25
+    ],
+    [
+     31,
+     27
+    ],
+    [
+     38,
+     30
+    ],
+    [
+     29,
+     37
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 520,
+   "missing": 0,
+   "types": {
+    "lineupchange": 53,
+    "startperiod": 4,
+    "opentip": 1,
+    "threepointmade": 30,
+    "turnover": 30,
+    "twopointmade": 54,
+    "twopointmiss": 49,
+    "rebound": 105,
+    "threepointmiss": 46,
+    "shootingfoul": 23,
+    "freethrowmade": 44,
+    "personalfoul": 18,
+    "kickball": 2,
+    "teamtimeout": 13,
+    "stoppage": 11,
+    "review": 3,
+    "freethrowmiss": 8,
+    "heave": 2,
+    "endperiod": 4,
+    "offensivefoul": 5
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.29
+  },
+  {
+   "event": "KXNBAGAME-25NOV30TORNYK",
+   "milestone_id": "89ccaa2d-e2ca-4000-b426-4b20aa83dd71",
+   "provider": null,
+   "status": "final",
+   "n_plays": 476,
+   "periods_feed": [
+    [
+     41,
+     22
+    ],
+    [
+     18,
+     30
+    ],
+    [
+     34,
+     25
+    ],
+    [
+     23,
+     17
+    ]
+   ],
+   "periods_ref": [
+    [
+     41,
+     22
+    ],
+    [
+     18,
+     30
+    ],
+    [
+     34,
+     25
+    ],
+    [
+     23,
+     17
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 501,
+   "missing": 0,
+   "types": {
+    "lineupchange": 42,
+    "startperiod": 4,
+    "opentip": 1,
+    "threepointmiss": 55,
+    "rebound": 115,
+    "twopointmade": 54,
+    "turnover": 36,
+    "twopointmiss": 48,
+    "threepointmade": 27,
+    "shootingfoul": 17,
+    "freethrowmiss": 12,
+    "freethrowmade": 21,
+    "personalfoul": 9,
+    "stoppage": 11,
+    "teamtimeout": 11,
+    "endperiod": 4,
+    "offensivefoul": 4,
+    "jumpball": 1,
+    "review": 1,
+    "kickball": 2,
+    "technicalfoulnonunsportsmanlike": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 2.18
+  },
+  {
+   "event": "KXNBAGAME-25DEC02WASPHI",
+   "milestone_id": "c098e942-3a55-4a58-8aaf-6f602d1c1b57",
+   "provider": null,
+   "status": "final",
+   "n_plays": 494,
+   "periods_feed": [
+    [
+     34,
+     31
+    ],
+    [
+     32,
+     23
+    ],
+    [
+     35,
+     23
+    ],
+    [
+     20,
+     25
+    ]
+   ],
+   "periods_ref": [
+    [
+     34,
+     31
+    ],
+    [
+     32,
+     23
+    ],
+    [
+     35,
+     23
+    ],
+    [
+     20,
+     25
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 525,
+   "missing": 0,
+   "types": {
+    "lineupchange": 41,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmiss": 59,
+    "rebound": 123,
+    "twopointmade": 55,
+    "defensivegoaltending": 2,
+    "threepointmade": 26,
+    "threepointmiss": 50,
+    "personalfoul": 11,
+    "turnover": 26,
+    "shootingfoul": 24,
+    "freethrowmade": 35,
+    "teamtimeout": 9,
+    "offensivefoul": 1,
+    "stoppage": 8,
+    "endperiod": 4,
+    "freethrowmiss": 14,
+    "kickball": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.1
+  },
+  {
+   "event": "KXNBAGAME-26MAR01PORATL",
+   "milestone_id": "fd6fa95b-9178-41a2-80f1-08a267303457",
+   "provider": null,
+   "status": "final",
+   "n_plays": 492,
+   "periods_feed": [
+    [
+     44,
+     25
+    ],
+    [
+     31,
+     33
+    ],
+    [
+     28,
+     27
+    ],
+    [
+     32,
+     16
+    ]
+   ],
+   "periods_ref": [
+    [
+     44,
+     25
+    ],
+    [
+     31,
+     33
+    ],
+    [
+     28,
+     27
+    ],
+    [
+     32,
+     16
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 512,
+   "missing": 0,
+   "types": {
+    "lineupchange": 47,
+    "startperiod": 4,
+    "opentip": 1,
+    "shootingfoul": 18,
+    "freethrowmade": 36,
+    "twopointmade": 58,
+    "threepointmiss": 49,
+    "rebound": 107,
+    "twopointmiss": 44,
+    "stoppage": 13,
+    "threepointmade": 28,
+    "offensivefoul": 7,
+    "turnover": 32,
+    "teamtimeout": 11,
+    "freethrowmiss": 13,
+    "personalfoul": 15,
+    "endperiod": 4,
+    "delay": 2,
+    "heave": 1,
+    "review": 1,
+    "kickball": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.23
+  },
+  {
+   "event": "KXNBAGAME-26MAR03SASPHI",
+   "milestone_id": "84e3eee2-2218-4834-a630-670519071e8e",
+   "provider": null,
+   "status": "final",
+   "n_plays": 470,
+   "periods_feed": [
+    [
+     25,
+     32
+    ],
+    [
+     28,
+     46
+    ],
+    [
+     11,
+     35
+    ],
+    [
+     27,
+     18
+    ]
+   ],
+   "periods_ref": [
+    [
+     25,
+     32
+    ],
+    [
+     28,
+     46
+    ],
+    [
+     11,
+     35
+    ],
+    [
+     27,
+     18
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 494,
+   "missing": 0,
+   "types": {
+    "lineupchange": 30,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmiss": 43,
+    "rebound": 111,
+    "twopointmade": 54,
+    "threepointmiss": 59,
+    "stoppage": 14,
+    "personalfoul": 16,
+    "shootingfoul": 16,
+    "freethrowmade": 30,
+    "threepointmade": 28,
+    "turnover": 31,
+    "teamtimeout": 8,
+    "freethrowmiss": 7,
+    "delay": 1,
+    "heave": 2,
+    "endperiod": 4,
+    "review": 3,
+    "flagrantone": 2,
+    "kickball": 1,
+    "offensivefoul": 2,
+    "challengetimeout": 1,
+    "defensivegoaltending": 1,
+    "jumpball": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.31
+  },
+  {
+   "event": "KXNBAGAME-26MAR05DETSAS",
+   "milestone_id": "e52da90d-9748-4ad0-a085-2f562577e3d6",
+   "provider": null,
+   "status": "final",
+   "n_plays": 503,
+   "periods_feed": [
+    [
+     38,
+     23
+    ],
+    [
+     33,
+     32
+    ],
+    [
+     22,
+     30
+    ],
+    [
+     28,
+     21
+    ]
+   ],
+   "periods_ref": [
+    [
+     38,
+     23
+    ],
+    [
+     33,
+     32
+    ],
+    [
+     22,
+     30
+    ],
+    [
+     28,
+     21
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 527,
+   "missing": 0,
+   "types": {
+    "lineupchange": 60,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmiss": 54,
+    "rebound": 106,
+    "stoppage": 14,
+    "threepointmade": 25,
+    "threepointmiss": 40,
+    "twopointmade": 52,
+    "turnover": 19,
+    "teamtimeout": 11,
+    "shootingfoul": 26,
+    "freethrowmade": 48,
+    "defensivegoaltending": 2,
+    "personalfoul": 16,
+    "freethrowmiss": 12,
+    "endperiod": 4,
+    "review": 3,
+    "kickball": 2,
+    "jumpball": 2,
+    "technicalfoulnonunsportsmanlike": 1,
+    "offensivefoul": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.43
+  },
+  {
+   "event": "KXNBAGAME-26MAR07LACMEM",
+   "milestone_id": "0639457b-e86b-4647-81f2-89d47a5a2a3f",
+   "provider": null,
+   "status": "final",
+   "n_plays": 509,
+   "periods_feed": [
+    [
+     41,
+     23
+    ],
+    [
+     18,
+     35
+    ],
+    [
+     31,
+     31
+    ],
+    [
+     30,
+     34
+    ]
+   ],
+   "periods_ref": [
+    [
+     41,
+     23
+    ],
+    [
+     18,
+     35
+    ],
+    [
+     31,
+     31
+    ],
+    [
+     30,
+     34
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 522,
+   "missing": 0,
+   "types": {
+    "lineupchange": 52,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmiss": 46,
+    "rebound": 99,
+    "twopointmade": 63,
+    "threepointmiss": 40,
+    "turnover": 31,
+    "threepointmade": 20,
+    "stoppage": 16,
+    "shootingfoul": 30,
+    "freethrowmade": 57,
+    "personalfoul": 17,
+    "teamtimeout": 10,
+    "freethrowmiss": 12,
+    "endperiod": 4,
+    "jumpball": 2,
+    "heave": 1,
+    "review": 2,
+    "offensivefoul": 2
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.46
+  },
+  {
+   "event": "KXNBAGAME-26MAR09MEMBKN",
+   "milestone_id": "d5688f10-301f-43ee-b09d-55ec9342c3c9",
+   "provider": null,
+   "status": "final",
+   "n_plays": 474,
+   "periods_feed": [
+    [
+     33,
+     31
+    ],
+    [
+     32,
+     26
+    ],
+    [
+     26,
+     29
+    ],
+    [
+     35,
+     29
+    ]
+   ],
+   "periods_ref": [
+    [
+     33,
+     31
+    ],
+    [
+     32,
+     26
+    ],
+    [
+     26,
+     29
+    ],
+    [
+     35,
+     29
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 497,
+   "missing": 0,
+   "types": {
+    "lineupchange": 42,
+    "startperiod": 4,
+    "opentip": 1,
+    "twopointmiss": 53,
+    "rebound": 98,
+    "stoppage": 19,
+    "twopointmade": 56,
+    "threepointmade": 31,
+    "threepointmiss": 37,
+    "turnover": 35,
+    "shootingfoul": 24,
+    "freethrowmade": 36,
+    "teamtimeout": 9,
+    "personalfoul": 8,
+    "offensivefoul": 4,
+    "endperiod": 4,
+    "review": 3,
+    "freethrowmiss": 8,
+    "kickball": 1,
+    "defensivegoaltending": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.18
+  },
+  {
+   "event": "KXNBAGAME-26MAR11TORNOP",
+   "milestone_id": "d01dc261-f7dd-4cb3-befe-c98106be9657",
+   "provider": null,
+   "status": "final",
+   "n_plays": 477,
+   "periods_feed": [
+    [
+     29,
+     30
+    ],
+    [
+     31,
+     28
+    ],
+    [
+     33,
+     25
+    ],
+    [
+     29,
+     28
+    ]
+   ],
+   "periods_ref": [
+    [
+     29,
+     30
+    ],
+    [
+     31,
+     28
+    ],
+    [
+     33,
+     25
+    ],
+    [
+     29,
+     28
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 515,
+   "missing": 0,
+   "types": {
+    "lineupchange": 41,
+    "startperiod": 4,
+    "opentip": 1,
+    "turnover": 27,
+    "twopointmade": 56,
+    "twopointmiss": 53,
+    "rebound": 110,
+    "personalfoul": 11,
+    "threepointmade": 28,
+    "threepointmiss": 45,
+    "shootingfoul": 21,
+    "freethrowmade": 37,
+    "teamtimeout": 11,
+    "freethrowmiss": 12,
+    "offensivefoul": 1,
+    "endperiod": 4,
+    "jumpball": 2,
+    "stoppage": 8,
+    "technicalfoul": 2,
+    "kickball": 2,
+    "review": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.21
+  },
+  {
+   "event": "KXNBAGAME-26MAR13MEMDET",
+   "milestone_id": "53dde224-110b-4e6b-99f5-9add6ad881e1",
+   "provider": null,
+   "status": "final",
+   "n_plays": 480,
+   "periods_feed": [
+    [
+     37,
+     35
+    ],
+    [
+     31,
+     26
+    ],
+    [
+     30,
+     23
+    ],
+    [
+     28,
+     26
+    ]
+   ],
+   "periods_ref": [
+    [
+     37,
+     35
+    ],
+    [
+     31,
+     26
+    ],
+    [
+     30,
+     23
+    ],
+    [
+     28,
+     26
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 499,
+   "missing": 0,
+   "types": {
+    "lineupchange": 39,
+    "startperiod": 4,
+    "delay": 1,
+    "opentip": 1,
+    "personalfoul": 17,
+    "offensivefoul": 2,
+    "turnover": 36,
+    "teamtimeout": 8,
+    "review": 2,
+    "twopointmade": 61,
+    "threepointmade": 27,
+    "twopointmiss": 44,
+    "rebound": 102,
+    "threepointmiss": 49,
+    "stoppage": 19,
+    "shootingfoul": 20,
+    "freethrowmade": 33,
+    "endperiod": 4,
+    "freethrowmiss": 9,
+    "technicalfoul": 2
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": true,
+   "span_h": 2.17
+  },
+  {
+   "event": "KXNBAGAME-26MAR15MINOKC",
+   "milestone_id": "0744ca06-9bec-45ff-8a34-1292632e51b3",
+   "provider": null,
+   "status": "final",
+   "n_plays": 465,
+   "periods_feed": [
+    [
+     23,
+     22
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     33,
+     23
+    ],
+    [
+     36,
+     27
+    ]
+   ],
+   "periods_ref": [
+    [
+     23,
+     22
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     33,
+     23
+    ],
+    [
+     36,
+     27
+    ]
+   ],
+   "periods_match": true,
+   "final_match": true,
+   "ref_events": 498,
+   "missing": 0,
+   "types": {
+    "lineupchange": 37,
+    "startperiod": 4,
+    "opentip": 1,
+    "threepointmiss": 43,
+    "rebound": 109,
+    "twopointmiss": 57,
+    "threepointmade": 30,
+    "twopointmade": 48,
+    "turnover": 32,
+    "shootingfoul": 21,
+    "freethrowmade": 33,
+    "personalfoul": 11,
+    "freethrowmiss": 8,
+    "teamtimeout": 10,
+    "heave": 1,
+    "endperiod": 4,
+    "offensivefoul": 3,
+    "stoppage": 9,
+    "jumpball": 2,
+    "delay": 1,
+    "technicalfoulnonunsportsmanlike": 1
+   },
+   "wall_clock_source": [],
+   "plays_without_stamp": 0,
+   "clock_usable": false,
+   "span_h": 2.25
+  }
+ ],
+ "NFL_summary": {
+  "games": 30,
+  "errors": 0,
+  "periods_match": 30,
+  "final_match": 30,
+  "ref_events": 4469,
+  "missing": 19,
+  "clock_usable": 10,
+  "providers": {
+   "null": 10,
+   "statsperform": 20
+  },
+  "types": {
+   "kickoff": 279,
+   "rush": 1539,
+   "pass": 2051,
+   "penalty": 370,
+   "punt": 210,
+   "": 126,
+   "extra_point": 134,
+   "field_goal": 121,
+   "conversion": 5,
+   "offense_time_out": 65,
+   "defensive_time_out": 96,
+   "fumble": 44,
+   "two_minute_warning": 41,
+   "sack": 91,
+   "two_point_conversion": 8,
+   "missed_two_point_conversion": 5,
+   "blocked_field_goal": 1,
+   "lateral": 3,
+   "onside_kickoff": 2
+  }
+ },
+ "NBA_summary": {
+  "games": 30,
+  "errors": 0,
+  "periods_match": 30,
+  "final_match": 30,
+  "ref_events": 15657,
+  "missing": 0,
+  "clock_usable": 4,
+  "providers": {
+   "null": 30
+  },
+  "types": {
+   "lineupchange": 1401,
+   "startperiod": 124,
+   "opentip": 34,
+   "stoppage": 348,
+   "threepointmiss": 1427,
+   "rebound": 3230,
+   "twopointmade": 1665,
+   "shootingfoul": 678,
+   "freethrowmade": 1227,
+   "kickball": 35,
+   "twopointmiss": 1466,
+   "turnover": 911,
+   "threepointmade": 827,
+   "teamtimeout": 329,
+   "review": 74,
+   "personalfoul": 489,
+   "challengetimeout": 13,
+   "freethrowmiss": 315,
+   "offensivefoul": 106,
+   "endperiod": 124,
+   "heave": 22,
+   "jumpball": 26,
+   "technicalfoul": 17,
+   "defensivegoaltending": 12,
+   "technicalfoulnonunsportsmanlike": 13,
+   "delay": 12,
+   "doublelane": 2,
+   "flagrantone": 6,
+   "jumpballviolation": 1
+  }
+ }
+}

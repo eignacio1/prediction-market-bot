@@ -1,0 +1,16 @@
+diff --git a/src/prediction_market_bot/c5_execution/market_type_registry.py b/src/prediction_market_bot/c5_execution/market_type_registry.py
+index 214b8a0..d822315 100644
+--- a/src/prediction_market_bot/c5_execution/market_type_registry.py
++++ b/src/prediction_market_bot/c5_execution/market_type_registry.py
+@@ -972,6 +972,11 @@ for _market_type in _NBA_GAME_FAMILIES:
+         _cells.append(MarketTypeCell(_market_type, _band, CellStatus.NOT_IMPLEMENTED))
+ 
+ 
++# --- W176.1: NBA game-family in-game sub-band cells. NOT_IMPLEMENTED: run_nba_inplay_shadow.py records rows, no cell reads them yet. ---
++for _market_type in _NBA_GAME_FAMILIES:
++    for _band in (ExecutionBand.T4_FLOW, ExecutionBand.T4_LINEUP, ExecutionBand.T4_BOUNDARY):
++        _cells.append(MarketTypeCell(_market_type, _band, CellStatus.NOT_IMPLEMENTED))
++
+ # --- NBA engine-priced player props (W109.3, B-070, EXP-047): T1/T2/T3 seeded NOT_IMPLEMENTED, flipped to SHADOW below ---
+ _NBA_ENGINE_PROP_TYPES = (MarketType.NBA_PLAYER_REBOUNDS, MarketType.NBA_PLAYER_ASSISTS, MarketType.NBA_PLAYER_THREES)
+ for _mt in _NBA_ENGINE_PROP_TYPES:

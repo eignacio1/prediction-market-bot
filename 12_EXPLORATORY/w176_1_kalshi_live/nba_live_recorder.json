@@ -1,0 +1,15 @@
+{
+ "passes": 23,
+ "first": "2026-12-23T22:46:16.227577+00:00",
+ "last": "2026-12-24T01:26:48.031221+00:00",
+ "games": 11,
+ "rows": 11835,
+ "rows_five_on_floor_both": 10571,
+ "rows_without_price_no_total_variance": 5201,
+ "peak_rss_mb_mac": 44.9,
+ "skips": {
+  "one_sided_book": 1625,
+  "rung_decided": 666,
+  "stale_newest_play_old": 2
+ }
+}

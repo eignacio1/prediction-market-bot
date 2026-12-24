@@ -1,0 +1,20 @@
+{
+ "live_data": {
+  "details": {
+   "away_points": 4,
+   "home_points": 3,
+   "last_play": "End of Game",
+   "period": 4,
+   "period_remaining_time": "00:00",
+   "play_side": null,
+   "play_strength": "",
+   "provider": "statsperform",
+   "result_pending": false,
+   "status": "closed",
+   "widget_status": "finished",
+   "winner": "away"
+  },
+  "milestone_id": "da7e69e2-844e-592e-8ead-8d463ad03412",
+  "type": "hockey_match"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "live_data": {
+  "details": {
+   "away_points": 26,
+   "away_timeouts_remaining": 1,
+   "clock": "00:00",
+   "home_points": 14,
+   "home_timeouts_remaining": 0,
+   "last_play": {
+    "description": "End Game",
+    "occurence_ts": 1789945829
+   },
+   "last_updated_ts": 1789948225,
+   "quarter": 4,
+   "situation": {
+    "down": 4,
+    "goal_to_go": false,
+    "possession_team_id": "8b1ce23e-7d64-4213-85e9-7d12bc8c4d85",
+    "side_team_id": "611e3786-3bfe-4919-bbd5-bc70fc13d827",
+    "yardline": 45,
+    "yfd": 13
+   },
+   "status": "closed",
+   "widget_status": "finished",
+   "winner": "8b1ce23e-7d64-4213-85e9-7d12bc8c4d85"
+  },
+  "milestone_id": "529168e3-8255-4329-ac8a-2809cc3e8eec",
+  "type": "football_game"
+ }
+}

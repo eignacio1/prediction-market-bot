@@ -19,6 +19,9 @@ W149.4 (EXP-NFLINPLAY-003): PM_NFL_INPLAY_ARITH_SOURCE=apisports (default OFF; o
 T4NFL-ARITH cells from the same one `live=all` call, Q1-Q4 (Q4 rows tagged, reported apart from T5), drive term off, and polls every
 6 minutes across [kickoff, kickoff + 4.25 h]. HT and OT write no row (counted). FLOW is not written on this path. No new feed-lag gate.
 
+W176.1 (EXP-NFLINPLAY-004, draft): PM_NFL_INPLAY_SOURCE=kalshi reads state from Kalshi's own live data (c1 ``kalshi_live``):
+ARITH and FLOW in Q1-Q4 with the drive term ON, T5 rows in Q4, pre-game line = Kalshi's last pre-kickoff mids. See run_pass_kalshi.
+
   --health   one line OK|IDLE|BLIND|FAIL for logs/health.log: FAIL = a live game with a priceable market and no row for 10 minutes;
              BLIND = the latest pass could not read the scoreboard, so it does not know whether a game is live (W140.1).
 """
@@ -32,6 +35,7 @@ import sys
 import time
 import uuid
 from datetime import datetime, timedelta, timezone
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, Callable, Optional
 
@@ -41,6 +45,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from prediction_market_bot.c1_signal_ingestion import nfl_live_feed as feed  # noqa: E402
 from prediction_market_bot.quant import inplay_nfl as q  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion import nfl_apisports as ap  # noqa: E402
+from prediction_market_bot.c1_signal_ingestion import kalshi_live as kx  # noqa: E402
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary"
@@ -565,6 +570,221 @@ def run_pass_apisports(root: Path, io: Io, run_id: Optional[str] = None, env=os.
     return summary
 
 
+# ---------------------------------------------------------------- W176.1: Kalshi live-data path (EXP-NFLINPLAY-004)
+KX_STATE_FILE = "_kalshi_state.json"
+KX_EXP = "EXP-NFLINPLAY-004"
+KX_REFRESH_LINE_S = 1800        # inside this many seconds of the start the pre-game mids are re-read every pass
+KX_REREAD_S = 10.0              # a state older than this is read again (one batch call) before its game is priced
+KX_GAME_S = 5 * 3600            # a game is "possibly being played" for this long after its start
+
+
+class KalshiIo(Io):
+    """Network for the Kalshi path. Everything the pass needs from outside goes through here; tests swap it."""
+
+    def __init__(self, client: Optional[kx.KalshiLive] = None) -> None:
+        self.kl = client or kx.KalshiLive()
+
+    def games(self, now: datetime) -> list:
+        return self.kl.games("NFL", now, back_h=8, ahead_h=PREGAME_AHEAD_H)
+
+    def live_states(self, games: list) -> tuple[dict, dict]:
+        return self.kl.live(games)
+
+    def markets(self, event_ticker: str) -> list[dict]:
+        return self.kl.markets(event_ticker)
+
+    def stats(self, milestone_id: str) -> dict:
+        return self.kl.game_stats(milestone_id)
+
+
+class KalshiState:
+    """Duck-types the PlayState fields price_market and make_rows read, from one kalshi_live.LiveState."""
+
+    def __init__(self, s: "kx.LiveState"):
+        self.home_score, self.away_score = s.home_score, s.away_score
+        self.period, self.secs_left_reg = s.period, s.secs_left_reg
+        self.down, self.distance = s.down, s.distance or None
+        self.yards_to_endzone, self.possession, self.play_id = s.yards_to_endzone, s.possession, None
+
+        def iso(t: float) -> str:
+            return datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+        self.fetch_time_utc = iso(s.fetch_time)
+        self.wallclock_utc = None if s.provider_time is None else iso(s.provider_time)
+        self.feed_lag_s = None if s.provider_time is None else round(s.fetch_time - s.provider_time, 1)
+
+
+def run_pass_kalshi(root: Path, io: Io, run_id: Optional[str] = None) -> dict:
+    """One cron tick on Kalshi live data. Every tracked game is a row or a counted reason; an unreadable feed is BLIND, never IDLE."""
+    now = io.now()
+    run_id = run_id or f"NFLKX-{now:%Y%m%dT%H%M}-{uuid.uuid4().hex[:4]}"
+    root.mkdir(parents=True, exist_ok=True)
+    stp = root / KX_STATE_FILE
+    try:
+        st = json.loads(stp.read_text()) if stp.exists() else {}   # ledger-read-ok: one small JSON state document, not a ledger
+    except Exception:
+        st = {}
+    summary: dict = {"run_id": run_id, "ts_utc": now.isoformat(), "source": "kalshi", "live_games": None, "rows": 0, "skips": {}}
+    lines: dict = dict(st.get("_lines", {}))
+    codes: dict = dict(st.get("_codes", {}))
+
+    def skip(k: str) -> None:
+        summary["skips"][k] = summary["skips"].get(k, 0) + 1
+
+    def finish(status: str, detail: str, priceable: int = 0) -> dict:
+        summary.update(recency=status, recency_detail=detail, priceable_markets=priceable)
+        if status == "BLIND":
+            summary["scoreboard_error"] = detail
+        ap.store_json(stp, {**st, "_lines": lines, "_codes": codes})
+        with (root / PASS_LOG).open("a") as f:
+            f.write(json.dumps(summary, sort_keys=True) + "\n")
+        return summary
+
+    try:
+        found = io.games(now)
+    except kx.LiveError as e:
+        return finish("BLIND", f"milestones: {e}")
+    games = []
+    for g in found:
+        hc = codes.get(g.milestone_id)
+        if hc is None:
+            try:
+                coded = kx.with_codes(g, [m["ticker"] for m in io.markets(g.event_ticker)])
+            except kx.LiveError as e:
+                skip(f"markets_{e.kind}")
+                continue
+            if coded is None:
+                skip("no_open_winner_market")
+                continue
+            hc = codes[g.milestone_id] = [coded.home, coded.away]
+        games.append(replace(g, home=hc[0], away=hc[1]))
+
+    def body(g: Any) -> str:
+        return g.event_ticker.split("-", 1)[1]
+
+    def due(g: Any) -> bool:
+        return g.start - timedelta(hours=PREGAME_AHEAD_H) <= now <= g.start + timedelta(seconds=KX_GAME_S)
+
+    games = [g for g in games if due(g)]
+    states, blind = io.live_states(games) if games else ({}, {})
+
+    # the pre-game line: the LAST mids seen before kickoff, never an in-game quote
+    for g in games:
+        s = states.get(g.milestone_id)
+        if s is None or s.status != "pre" or now >= g.start:
+            continue
+        if g.milestone_id in lines and (g.start - now).total_seconds() > KX_REFRESH_LINE_S:
+            continue
+        try:
+            M = kx.implied_margin(io.markets(f"KXNFLSPREAD-{body(g)}"), g.home, g.away)
+            T = kx.implied_total(io.markets(f"KXNFLTOTAL-{body(g)}"))
+        except kx.LiveError as e:
+            skip(f"line_{e.kind}")
+            continue
+        if M is None or T is None:
+            skip("line_ladder_incomplete")
+            continue
+        first = lines.get(g.milestone_id, {}).get("first_seen_utc", now.isoformat())
+        lines[g.milestone_id] = {"margin": round(M, 3), "total": round(T, 3), "first_seen_utc": first,
+                                 "last_seen_utc": now.isoformat(), "pre_kickoff": True}
+
+    live = [g for g in games if (s := states.get(g.milestone_id)) is not None and s.status in ("live", "break")]
+    for g in games:
+        if g.milestone_id in blind:
+            skip(f"blind_{blind[g.milestone_id]}")
+    summary["live_games"] = len(live)
+    sha, rows, priceable, stale = _git_sha(), [], 0, 0
+    for i, g in enumerate(live):
+        s = states[g.milestone_id]
+        if io.now().timestamp() - s.fetch_time > KX_REREAD_S:
+            again, lost = io.live_states(live[i:])
+            states.update(again)
+            if g.milestone_id in lost:
+                skip(f"blind_{lost[g.milestone_id]}")
+                continue
+            s = states[g.milestone_id]
+        with (root / "kalshi_capture.jsonl").open("a") as f:      # every live state, priced or not: delay is read from this
+            f.write(json.dumps({"ts_utc": io.now().isoformat(), "run_id": run_id, **s.as_dict()}, sort_keys=True) + "\n")
+        why = kx.stale_reason(s, io.now().timestamp())
+        if why:
+            stale += 1
+            skip(f"stale_{why}")
+            continue
+        if s.period > 4:
+            skip("overtime_abstain")
+            continue
+        if s.status != "live":
+            skip("break_abstain")
+            continue
+        if s.secs_left_reg <= 0:
+            skip("regulation_over")
+            continue
+        ln = lines.get(g.milestone_id)
+        if ln is None:
+            skip("no_pregame_line")
+            continue
+        M, T = ln["margin"], ln["total"]
+        flow = None
+        try:
+            flow = kx.flow_input(kx.parse_plays(io.stats(g.milestone_id), "NFL"), s.period, s.secs_left_period,
+                                 g.home_team_id, g.away_team_id)
+        except kx.LiveError as e:
+            skip(f"flow_no_plays_{e.kind}")
+        ev = {"id": f"kalshi:{g.milestone_id}", "home": g.home, "away": g.away}
+        state = KalshiState(s)
+        quarter = f"Q{s.period}"
+        line_info = {"line_first_seen_utc": ln["first_seen_utc"], "line_last_seen_utc": ln["last_seen_utc"],
+                     "line_pre_kickoff": ln["pre_kickoff"]}
+        extra = {"source": "kalshi", "experiment": KX_EXP, "line_source": "kalshi_mid", "quarter": quarter, "provider": s.provider,
+                 "wall_clock_source": s.wall_clock_source, "clock_resolution_s": 1,
+                 "drive_term": "on" if s.possession and s.down >= 1 and s.yards_to_endzone is not None else "no_live_down"}
+        n_mk = 0
+        for series in SERIES:
+            try:
+                mks = io.markets(f"{series}-{body(g)}")
+            except kx.LiveError as e:
+                skip(f"markets_{e.kind}")
+                continue
+            quote_ts = io.now()
+            for m in mks:
+                info = parse_market(m)
+                if info:     # price_market compares through kcode: give it the market's code mapped the same way
+                    info = {**info, "team": kcode(info["team"])}
+                priced = price_market(series, info, state, ev, M, T) if info else None
+                if priced is None:
+                    skip("not_priced")
+                    continue
+                n_mk += 1
+                priceable += 1
+                args = (priced[0], priced[1], state, ev, M, T, line_info, run_id, quote_ts, now, sha)
+                made = make_rows(m, series, *args, bands=(ARITH_BAND,), extra=extra)
+                if flow is not None:
+                    more = make_rows(m, series, *args, bands=("T4NFL-FLOW",), extra={**extra, **flow})
+                    for r in more:
+                        r["mode"] = "flow_input_logged" if priced[1] == "arith" else priced[1]
+                    made += more
+                if quarter == "Q4":
+                    made += make_rows(m, series, *args, bands=(T5_BAND,), extra=extra)
+                if not made:
+                    skip("one_sided_book")
+                    continue
+                rows.extend(made)
+        if n_mk == 0:
+            skip("no_open_market_for_game")
+    summary["rows"] = append_rows(rows, root)
+    last_row = datetime.fromisoformat(st["_last_row_utc"]) if st.get("_last_row_utc") else None
+    if summary["rows"]:
+        last_row = now
+        st["_last_row_utc"] = now.isoformat()
+    started = [g for g in games if g.start <= now and g.milestone_id in blind]
+    if blind and (started or len(blind) == len(games)) and not live:
+        return finish("BLIND", f"live data unreadable for {len(blind)} of {len(games)} game(s): {sorted(set(blind.values()))}")
+    if stale and not priceable:
+        return finish("STALE", f"{stale} live game(s), newest play or fetch too old: no price made")
+    status, detail = write_recency([g.milestone_id for g in live] if priceable else [], last_row, now)
+    return finish(status, detail, priceable)
+
+
 def health(root: Path, now: datetime) -> tuple[str, str]:
     p = root / PASS_LOG
     if not p.exists():
@@ -583,6 +803,8 @@ def health(root: Path, now: datetime) -> tuple[str, str]:
     blind = [x for x in recent if x.get("recency") == "BLIND"]
     if recent and recent[-1].get("recency") == "CLOCK_UNVERIFIED":   # W142.6: a Q4 game was seen, no price made (timer unit not declared)
         return "BLIND", f"latest poll {recent[-1]['ts_utc']} saw a Q4 game but {ap.TIMER_ENV} is unset: clock unit unverified, no T5 row"
+    if recent and recent[-1].get("recency") == "STALE":     # W176.1: the feed answers but the newest play is old
+        return "BLIND", f"latest pass {recent[-1]['ts_utc']}: STALE feed ({recent[-1]['recency_detail']})"
     if recent and recent[-1].get("recency") == "BLIND":     # W140.1: the latest pass could not see the scoreboard at all
         return "BLIND", (f"{len(blind)} of {len(recent)} passes in 24h could not read the scoreboard; "
                          f"last {recent[-1]['ts_utc']} ({recent[-1].get('scoreboard_error')})")
@@ -609,10 +831,12 @@ def main(argv=None) -> int:
     src = source()
     if src == "apisports":
         print(json.dumps(run_pass_apisports(root, ApiSportsIo()), sort_keys=True))
+    elif src == "kalshi":
+        print(json.dumps(run_pass_kalshi(root, KalshiIo()), sort_keys=True))
     elif src == "espn":
         print(json.dumps(run_pass(root, Io()), sort_keys=True))
     else:
-        print(f"{SOURCE_ENV}={src!r} is not a known source (espn | apisports): nothing fetched, nothing written")
+        print(f"{SOURCE_ENV}={src!r} is not a known source (espn | apisports | kalshi): nothing fetched, nothing written")
     return 0
 
 

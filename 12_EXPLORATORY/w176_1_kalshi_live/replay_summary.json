@@ -1,0 +1,39 @@
+{
+ "NFL": {
+  "sport": "NFL",
+  "event": "KXNFLGAME-26SEP13BUFHOU",
+  "plays": 183,
+  "live_minutes": 194,
+  "minutes_with_rows": 173,
+  "minutes_without_rows": 21,
+  "minutes_silent": 0,
+  "reasons_in_empty_minutes": {
+   "break_abstain": 20,
+   "one_sided_book": 1
+  },
+  "rows": 14205,
+  "all_skips": {
+   "one_sided_book": 2101,
+   "break_abstain": 20
+  },
+  "peak_rss_mb_mac": 59.3,
+  "delay": "not measurable on replay"
+ },
+ "NBA": {
+  "sport": "NBA",
+  "event": "KXNBAGAME-26MAR13MEMDET",
+  "plays": 480,
+  "live_minutes": 130,
+  "minutes_with_rows": 130,
+  "minutes_without_rows": 0,
+  "minutes_silent": 0,
+  "reasons_in_empty_minutes": {},
+  "rows": 2834,
+  "all_skips": {
+   "one_sided_book": 346,
+   "rung_decided": 70
+  },
+  "peak_rss_mb_mac": 37.4,
+  "delay": "not measurable on replay"
+ }
+}

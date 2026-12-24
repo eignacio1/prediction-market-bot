@@ -18,7 +18,7 @@
 id = "kalshi_prod"
 hosts = ["api.elections.kalshi.com", "external-api.kalshi.com"]
 role = "venue"
-feeds = "Every market price, ladder and order book the bot reads (price archive, dense capture, ride board, router inputs, in-play pricers) and the settlement result of every market. Read-only calls today: Kalshi is the only venue and no real order is placed (Hard Rule 2)."
+feeds = "Every market price, ladder and order book the bot reads (price archive, dense capture, ride board, router inputs, in-play pricers) and the settlement result of every market. Read-only calls today: Kalshi is the only venue and no real order is placed (Hard Rule 2). W176.1: also LIVE GAME STATE for NFL, NBA and NHL (kalshi_live.py: /milestones, /live_data/batch, /live_data/milestone/{id}/game_stats), used only when PM_NFL_INPLAY_SOURCE=kalshi or PM_NBA_INPLAY=1 (both off). The reader spaces calls after a 429 at about 2.5 calls a second (window, 12-23). Upstream is named per game (statsperform, txodds) or not at all. Delay measured from the Mac only (12_EXPLORATORY/w176_1_kalshi_live); finished-game `first_seen` play stamps are not game time (20 of 30 NFL games unusable)."
 terms = "read 2026-11-25 for the RFQ endpoints per the header of src/prediction_market_bot/c5_execution/kalshi_rfq.py (docs.kalshi.com); the account terms of use are not read"
 calls_per_run = "not read"
 budget = "Basic read tier 200 tokens/s = ~20 default requests/s, DERIVED from docs.kalshi.com (scripts/archive_dense_install.py); GET /account/limits is the authority. The dense-capture install refuses above half of it (10 req/s)."
