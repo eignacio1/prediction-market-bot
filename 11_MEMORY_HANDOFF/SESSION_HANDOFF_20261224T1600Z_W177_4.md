@@ -47,3 +47,5 @@ Nothing. No install, no box key; the switch stays OFF.
 - Shadow ledger rows do not carry the fields. NBA history leaf ids differ from serving ids (saved slate reads all measuring).
 - Decay status of the best leaf. Simulated night density against demo volume.
 - `test_prepush_selects_data_tests.py::test_a_broken_data_file_or_a_leftover_marker_is_refused` fails on origin/main too (PRE-EXISTING).
+- `test_generate_project_state.py::TestProjectRoute::test_project_served_with_back_link_and_cached` also fails on origin/main (PRE-EXISTING).
+- Prepush cut 91 tests of modules that read a changed file; those did not run.
