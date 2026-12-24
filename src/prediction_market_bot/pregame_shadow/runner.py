@@ -17,6 +17,7 @@ from prediction_market_bot.pregame_shadow.reasons import NO_REASONS_NOTE
 from prediction_market_bot.pregame_shadow.bands import band_for_horizon
 from prediction_market_bot.pregame_shadow.fees import e_net, fee_kmult, fee_k007
 from prediction_market_bot.pregame_shadow.ledger import CellLedger
+from prediction_market_bot.decision_trees import props_move  # GG-2175
 from prediction_market_bot.decision_trees.shadow_route import router_fields  # W110.3: logging only
 from prediction_market_bot.decision_trees.filter_supply import default_supply  # W112.1: PIT filters for the router, logging only
 
@@ -130,7 +131,8 @@ def run_once(*, forecaster, cells: list[tuple[str, str]],
             why = ({"reasons": list(fc.reasons)} if getattr(fc, "reasons", None)
                    else {"reasons": None, "reasons_note": NO_REASONS_NOTE})
             _props = props_for(row) if props_for is not None else None
-            rf = router_fields(row, series, filters=flt, filters_note=flt_note, depth=_depth, props=_props)
+            rf = router_fields(row, series, filters=flt, filters_note=flt_note, depth=_depth, props=_props,
+                               **({"props_prev_mid": props_move.prev_mid(row, led.path.parent)} if props_for is not None else {}))
             if led.append(row, {**quote_fields(m, now_utc), **book_fields(m), **why, **(row_extra_for(tkr) if row_extra_for else {}), **rf}):
                 written[f"{mt_name}:{band}"] += 1
                 if on_row is not None:  # post-persist observer; gets a copy, cannot alter the row
