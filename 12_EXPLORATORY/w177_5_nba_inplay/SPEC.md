@@ -28,3 +28,20 @@ Checkpoints end Q1, half, end Q3, 6:00, 2:00; winner, spread at round(m)+0.5, to
 **Pass (W176.2's rule):** floor minus no-floor, three markets averaged by game, interval below zero at 2 or more checkpoints and above zero at none.
 **Pass:** the price written to rows is the floor price. **Fail:** the price is score-and-clock; the floor price is logged beside it.
 Also shown: games where an opening-five player had left by half time (played none of the second half; a cut made after the fact, for reporting only), calibration gap by market, names unknown.
+
+## Amendments, 2026-12-24 (after the lineup table, before any score)
+
+1. **Books.** The daily 2025-26 books already cached (`exp_output/NBA_FLOOR/books_2026.pkl`, each fit from earlier days only) replace
+   the monthly books: more current, same point-in-time rule.
+2. **Who never appeared.** From the end of Q1 (720 s played) a player not yet seen on the floor is treated like a pre-game out:
+   removed from the usual rotation and from the available one. Pre-game outs are removed from both at all times.
+3. **rho has two forms**, measured separately: `live` (the side has a lineup entry in the current period) and `break` (the five that
+   ended a period, used at a break). Mid-Q1 with no entry takes the opening five from the lineup rows. Mid-period in Q2-Q4 with no
+   entry this period, the five is unknown: the five-now part is zero and the row says `five_stale`. The five at a time t is the sample
+   that ended at t (never the one that starts at t).
+4. **The usual rotation on a live night.** There is no 2026-27 event store and the lineup rows list only five and the outs. The
+   recorder therefore learns each team's usual shares from the games it has itself seen finish (last 10). A team with fewer than 3
+   has no usual rotation: its floor part is zero, so the price is the score-and-clock price, and the row says so. Last season's
+   rotations are not used: a stale rotation is the thing this block must not show.
+5. **Fouls.** The factor for five fouls is 0.77 of usual, for a long absence the measured one; a player with both takes the smaller.
+   Ejections cannot be seen in the judging grid and are not judged.
