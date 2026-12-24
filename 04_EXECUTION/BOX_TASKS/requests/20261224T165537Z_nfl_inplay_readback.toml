@@ -1,0 +1,2 @@
+task = "nfl_inplay_readback"
+note = "SW-12: first passes on the Kalshi feed"
