@@ -1943,3 +1943,4 @@
 | 2026-12-23T22:22:56Z | TBD | W176.5 scorer resting bid: give-up vs gap, pull rules. PURPOSE: EXECUTION E2/E3 + pot-of-gold arm |
 | 2026-12-24T01:25:09Z | W176.6 | MERGED: NO — PR #902, branch `session/20261223T222132Z-w176-6-order-permit` (HEAD 224554e) awaiting merge — one permit per demo order behind PM_ORDER_PERMIT (default off), props in exposure model, box replay |
 | 2026-12-24T01:33:54Z | W176.5 | MERGED: NO — branch `session/20261223T222143Z-w176-5-scorer-pull` awaiting merge (PR #903, HEAD 32f9577) — W176.5: scorer resting bid: give-up -0.33c, gap +2.1c (new games -2.7c); no pull rule beat none; stream stays OFF |
+| 2026-12-24T01:56:52Z | W176.2 | MERGED: NO — PR #904, branch `session/20261223T222111Z-w176-2-nba-rest` (HEAD 3ac2bbd) — W176.2: NBA rest-of-game draws beat the walk at 5 of 5 checkpoints, not the price; PM_NBA_PERIODS default OFF. |
