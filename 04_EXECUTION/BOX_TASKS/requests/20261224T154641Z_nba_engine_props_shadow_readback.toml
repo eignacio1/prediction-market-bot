@@ -1,0 +1,2 @@
+task = "nba_engine_props_shadow_readback"
+note = "SW-12: does the pick reach the rows after GG-2175"

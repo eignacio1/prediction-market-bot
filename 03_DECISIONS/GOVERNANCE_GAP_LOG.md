@@ -41,6 +41,14 @@ Session-start scans caught `decisions_logged: false`. They did not catch "this v
 > signal — no severity was invented. See DECISION_LOG.md 2026-08-05 for the full
 > rationale and the pre/post OPEN-count assertion that gated this merge.
 
+### GG-2175 — the NBA props demo orders never placed one: the engine's rows are labelled NBAENG and the pick accepts only NBA
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-24 · SW-12 · **Pillar:** EXECUTION (E1)
+**What:** `props_arm_orders_counts_read` 2026-12-24T15:09Z: 0 orders since the 12-04 install, 97,679 skips, all `no_props_candidate`. `candidate_fields` filtered on the row's sport; the props engine writes `NBAENG`. Second fault behind it: the last-move input read `exp_output/PREGAME_SHADOW` (the props rows are in `PREGAME_SHADOW_EXP047`), so every move was "na" and 7 of the 14 kept leaves could not fire; the frozen rule's move is the latest quote 6 to 18 hours earlier. The unit fixture used sport `NBA`, so the tests passed.
+**Fixed in code (12-24):** `decision_trees/props_move.py`, `shadow_route.py`, `runner.py`; `tests/test_props_candidate_end_to_end.py` writes the row through the real runner with the real label. EXP-NBAPROPS-002's rules, stake and caps are unchanged; no order existed.
+**Still open:** (1) orders run at :47, so a tip on the hour is 13 minutes away and the frozen band stops at 15: every on-the-hour T3 game is skipped (needs the cron moved to :42 and `props_arm_orders_install` approved again). (2) `filter_supply` has no adapter for `NBAENG`: matchup, referee and PAM filters never reach a props row. (3) older `NBA_PLAYER_*` rows in `PREGAME_SHADOW` use the previous-row move, not the 6 to 18 hour one: do not pool them with EXP-NBAPROPS-001.
+**Close when:** a counts read shows orders placed and `no_props_candidate` at 0 for rows after the fix, and (1) and (2) are done.
+
 ### GG-2174 — NBA injury and box sources leave the props context thin: official reports refused for Jan-Apr 2026, API-NBA box rows have no free throws or turnovers
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-23 · W176.4 · **Pillar:** DEPTH (D6)

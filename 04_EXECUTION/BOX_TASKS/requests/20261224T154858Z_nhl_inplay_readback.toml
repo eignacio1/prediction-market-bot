@@ -1,0 +1,2 @@
+task = "nhl_inplay_readback"
+note = "SW-12: is anything else silently blind"
