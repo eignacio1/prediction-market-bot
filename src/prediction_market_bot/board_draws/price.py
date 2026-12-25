@@ -137,7 +137,7 @@ def refused_together(legs: Sequence[Leg], model_id: str = "") -> Optional[str]:
 def price_joint(g: GameDraws, legs: Sequence[Leg], w=None) -> dict:
     """Joint of ``legs`` of ONE game from its draws; bookkeeping mirrors ``nba_engine.combo_price.price_kalshi_combo``."""
     arrays, priced, unpriced, flags = [], [], [], []
-    measured = ((g.inputs_stamp or {}).get("player_layer") or {}).get("source") == NHL_LINK_LAYER
+    measured = ((getattr(g, "inputs_stamp", None) or {}).get("player_layer") or {}).get("source") == NHL_LINK_LAYER
     refused = refused_together(legs, getattr(g, "model_id", "") if measured else "")
     for l in legs:
         a, why = (None, refused) if refused else leg_array(g, l)
