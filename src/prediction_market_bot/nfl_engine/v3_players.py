@@ -84,7 +84,18 @@ def eligible(roster: "PL.Roster", nfl_team: str) -> list:
     return out
 
 
-def team_slots(roster: "PL.Roster", nfl_team: str) -> TeamSlots:
+def volume_factor(volume: Optional[dict], margin: float, total: float) -> float:
+    """W180.3: how many more (or fewer) catches this team makes than the game gives an average team at this spread and total. 1.0 when
+    either side of the ratio is missing. The receiver shares are scaled by it; "everyone else" takes the difference."""
+    from prediction_market_bot.nfl_engine import board_v3 as B3
+    c = B3.sim_completions() if B3.nfl_sim_v4_on() else None      # part of the W180.3 switch: off leaves the shares alone
+    if not volume or c is None:
+        return 1.0
+    sim = c[0] + c[1] * margin + c[2] * total
+    return float(min(max(PU.expected_catches(volume, margin, total) / sim, 0.8), 1.2)) if sim > 0 else 1.0
+
+
+def team_slots(roster: "PL.Roster", nfl_team: str, game: Optional[tuple] = None) -> TeamSlots:
     """Starting QB = highest pass-attempt rate; tracked players = top K_REC by reception rate union top K_RUSH by carry rate; a player's
     share is his shrunk rate over the league team-game mean (TEAM_GAME_MEAN); "other" is what is left. Shares above 0.97 in total are
     scaled to 0.97."""
@@ -105,6 +116,10 @@ def team_slots(roster: "PL.Roster", nfl_team: str) -> TeamSlots:
                 chosen[x["pid"]] = x
     ts.players = [dict(pid=x["pid"], code=x["code"], rec=max(x["rates"]["REC"], 0.0) / TEAM_GAME_MEAN["REC"],
                        rush=max(x["rates"]["RSHATT"], 0.0) / TEAM_GAME_MEAN["RSHATT"]) for x in chosen.values()]
+    if info and game is not None:          # game = (this team's spread, home-favoured positive for the home side; the total)
+        k = volume_factor(info.get("volume"), *game)
+        for p in ts.players:
+            p["rec"] *= k
     for kind in ("rec", "rush"):
         tracked = sum(p[kind] for p in ts.players)
         if tracked > 0.97:

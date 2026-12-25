@@ -26,6 +26,7 @@ from prediction_market_bot.nfl_engine import v3_players as VP
 from prediction_market_bot.nfl_engine.board_v2 import _tilt
 
 MODEL_ID = "nfl_board_v3_players_v1"
+CORRECTED_SUFFIX = "_mc1"          # W180.3: appended to the model id when the margin correction and team catch volume are on
 
 
 class ContractMissing(RuntimeError):
@@ -40,14 +41,22 @@ def _contract():
     return GameDraws
 
 
-def anchor_weights(hn: np.ndarray, an: np.ndarray, hc: np.ndarray, ac: np.ndarray, line: float, total: float) -> tuple:
+def anchor_weights(hn: np.ndarray, an: np.ndarray, hc: np.ndarray, ac: np.ndarray, line: float, total: float,
+                   factors=None) -> tuple:
     """price_board_v3's anchoring, returned per draw: weights w (sum 1) on the draw index, plus (a, b). The tilt is solved on the
-    neutral draws and applied to the conditioned draws of the same index (common random numbers keep the weather / matchup shift)."""
+    neutral draws and applied to the conditioned draws of the same index (common random numbers keep the weather / matchup shift).
+    ``factors`` (W180.3) re-weights winning margins: solved with the tilt on the neutral draws, applied to each draw's own margin."""
     mn, tn = (hn - an).astype(int), (hn + an).astype(int)
     uniq, cnt = np.unique(np.stack([mn, tn], axis=1), axis=0, return_counts=True)
-    _, a, b = _tilt(cnt / cnt.sum(), uniq[:, 0].astype(float), uniq[:, 1].astype(float), line, total)
+    base = cnt / cnt.sum()
+    if factors is not None:
+        base = base * B3.margin_factor(uniq[:, 0], factors)
+        base = base / base.sum()
+    _, a, b = _tilt(base, uniq[:, 0].astype(float), uniq[:, 1].astype(float), line, total)
     x = a * mn + b * tn
     w = np.exp(x - x.max())
+    if factors is not None:
+        w = w * B3.margin_factor((hc - ac).astype(int), factors)
     return w / w.sum(), float(a), float(b)
 
 
@@ -74,10 +83,12 @@ def nfl_game_draws(cond: "B3.GameConditions", line: float, total: float, home: s
         raise ValueError("as_of must be timezone-aware UTC")
     cls = contract_cls or _contract()
     # W175.1: with no player rates (roster None) the game still gets team draws; before this the whole game, game lines included, raised.
-    sl = slots or tuple(VP.TeamSlots(team=t) if roster is None else VP.team_slots(roster, t) for t in (home, away))
+    sl = slots or tuple(VP.TeamSlots(team=t) if roster is None else VP.team_slots(roster, t, (m, total))
+                        for t, m in ((home, line), (away, -line)))
     hn, an = B3.simulate(cond, n, seed, neutral=True)
     hc, ac, tap = VP.simulate_with_players(cond, sl, n, seed)
-    w, a, b = anchor_weights(hn, an, hc, ac, line, total)
+    factors = B3.v4_tables()["margin_factor"] if B3.nfl_sim_v4_on() else None
+    w, a, b = anchor_weights(hn, an, hc, ac, line, total, factors)
     src = systematic_resample(w, n, seed)
     players = {k: v[src] for k, v in VP.player_arrays(tap, sl).items()}
     ess = float(1.0 / (w ** 2).sum())
@@ -90,8 +101,12 @@ def nfl_game_draws(cond: "B3.GameConditions", line: float, total: float, home: s
         player_flags=",".join(VP.PLAYER_FLAGS),
         player_codes=";".join(f"{s}:{p}={c}" for (s, p), c in sorted(VP.player_codes(sl).items())),
     )
+    model_id = PU.MODEL_ID if any(s.rec_yards for s in sl) else MODEL_ID
+    if factors is not None:
+        model_id += CORRECTED_SUFFIX
+        stamp["margin_correction"] = f"{B3.V4_PATH.name}@{_sha(B3.V4_PATH)}"
     return cls(home=hc[src].astype(np.int16), away=ac[src].astype(np.int16), periods=None, players=players, n=n, seed=seed,
-               model_id=PU.MODEL_ID if any(s.rec_yards for s in sl) else MODEL_ID, sport="nfl", game_id=game_id, as_of=as_of.astimezone(timezone.utc), inputs_stamp=stamp)
+               model_id=model_id, sport="nfl", game_id=game_id, as_of=as_of.astimezone(timezone.utc), inputs_stamp=stamp)
 
 
 ROSTER_CHUNKS = 16
