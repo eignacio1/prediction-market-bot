@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
 import run_board_engines as E  # noqa: E402  (stdlib only)
+from prediction_market_bot import io_jsonl as J  # noqa: E402  (stdlib only)
 from prediction_market_bot.atomic_io import atomic_write_text  # noqa: E402  (stdlib only)
 from prediction_market_bot.board_draws import legs as L  # noqa: E402  (stdlib only)
 
@@ -280,8 +281,8 @@ def slate_quotes(path: str, events: set, into: Path) -> dict:
     markets: dict = {e: {} for e in events}
     into.mkdir(parents=True, exist_ok=True)
     num = lambda v: float(v) if v not in (None, "") else None  # noqa: E731
-    for f in sorted(glob.glob(str(Path(path) / "prices_*.jsonl"))):
-        with open(f) as src, open(into / Path(f).name, "a") as dst:  # ledger-read-ok: this pass's own file, streamed
+    for f in J.glob_files(str(Path(path) / "prices_*.jsonl")):
+        with J.open_jsonl(f) as src, open(into / Path(f).name, "a") as dst:  # ledger-read-ok: this pass's own file, streamed
             for line in src:
                 try:
                     r = json.loads(line)

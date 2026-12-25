@@ -21,7 +21,7 @@ surface_delta: 0 running (+1 registry entry, PAUSED)
 (136.5-137.1 on 12-24).
 - Replay of 12-23 (15 NBA games, real quotes, synthetic draws): 76 firings, 8,039 rows, 0 errors, nothing left in temp. Every game has a
   T2 row; 11 have T3 rows, 4 a written reason (3 full machine, 1 missing file, both thrown in).
-- One-game challenge: 145 MB on the Mac against 211 MB reading the whole day's quotes; rows byte-identical (`measure.py`). Under 100 MB was
+- One-game challenge: 145 MB on the Mac against 211 MB reading the whole day's quotes; rows byte-identical (`scripts/w181_5_near_start_measure.py`). Under 100 MB was
   not reached. Runner itself 18 MB.
 - NBA with a changed report re-simulates: 232-252 MB expected (box produce steps), over the 200 MB bar.
 
@@ -46,3 +46,4 @@ LIBRARY: M9 - a new job on a `flock -n` lock can starve the job it shares it wit
 ## NOT VERIFIED
 Nothing ran on the box. No live Kalshi pass (0 of 60 calls). NFL and NHL not replayed. Late reprice not run as a real child. Box news feeds
 not read. Prepush ran with its test time limit raised: this Mac's load average was 70-128 and the stock 1200 s ran out.
+Replay and measure tools moved to `scripts/` after their runs (folder rule); not re-run since, nor after main's new switches.

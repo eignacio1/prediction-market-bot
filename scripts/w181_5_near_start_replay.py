@@ -4,7 +4,7 @@ Real: the archived quotes of the night (read only), the real start times, the ru
 Synthetic: the saved draws (none are archived on this machine), and the quote pass, which is answered from the archive instead of Kalshi.
 Two failures are thrown in: one game's draws file goes missing through its T3 window, and the machine is full for 40 minutes across the first T3 windows.
 
-    python3 12_EXPLORATORY/near_start_181/replay.py --archive <PRICE_ARCHIVE> --out <scratch dir>
+    python3 scripts/w181_5_near_start_replay.py --archive <PRICE_ARCHIVE> --out <scratch dir>
 """
 from __future__ import annotations
 
@@ -20,10 +20,11 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
 import run_board_near_start as N  # noqa: E402
+from prediction_market_bot import io_jsonl as J  # noqa: E402
 from prediction_market_bot.board_draws import legs as L  # noqa: E402
 from prediction_market_bot.board_draws import store  # noqa: E402
 from prediction_market_bot.board_draws.contract import GameDraws  # noqa: E402
@@ -40,7 +41,7 @@ def games(archive: str) -> dict:
     """{event: tip_utc}: event names as the archive lists them, start times from the schedule file (no score columns in it)."""
     tag = datetime.strptime(DAY, "%Y-%m-%d").strftime("%y%b%d").upper()
     events = set()
-    with open(f"{archive}/prices_{DAY}.jsonl") as fh:  # ledger-read-ok: replay on a Mac
+    with J.open_jsonl(f"{archive}/prices_{DAY}.jsonl") as fh:  # ledger-read-ok: replay on a Mac
         for line in fh:
             if "KXNBAGAME" in line and tag in line:
                 events.add(json.loads(line)["event_ticker"].split("-")[1])
@@ -59,8 +60,8 @@ def make_draws(root: Path, tips: dict) -> None:
 
 def load_archive(path: str, events: set) -> list:
     rows = []
-    for f in sorted(glob.glob(f"{path}/prices_{DAY}.jsonl*") + glob.glob(f"{path}/prices_2026-12-24.jsonl*")):
-        with open(f) as fh:  # ledger-read-ok: replay on a Mac
+    for f in J.glob_files(f"{path}/prices_{DAY}.jsonl") + J.glob_files(f"{path}/prices_2026-12-24.jsonl"):
+        with J.open_jsonl(f) as fh:  # ledger-read-ok: replay on a Mac
             for line in fh:
                 if "KXNBA" not in line:
                     continue

@@ -1,7 +1,7 @@
-"""W181.5 step 5: what the challenger's memory is, and whether a one-game quote file changes a row. Run after ``replay.py`` (it reuses its
+"""W181.5 step 5: what the challenger's memory is, and whether a one-game quote file changes a row. Run after ``w181_5_near_start_replay.py`` (it reuses its
 draws folder for the game list). Real archived quotes, synthetic draws with a realistic count of player arrays.
 
-    python3 12_EXPLORATORY/near_start_181/measure.py --archive <PRICE_ARCHIVE> --out <scratch dir>
+    python3 scripts/w181_5_near_start_measure.py --archive <PRICE_ARCHIVE> --out <scratch dir>
 """
 from __future__ import annotations
 
@@ -15,11 +15,10 @@ from pathlib import Path
 
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-sys.path[:0] = [str(HERE), str(ROOT / "src"), str(ROOT / "scripts")]
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
-import replay as R  # noqa: E402
+import w181_5_near_start_replay as R  # noqa: E402
 import run_board_near_start as N  # noqa: E402
 from prediction_market_bot.board_draws import store  # noqa: E402
 from prediction_market_bot.board_draws.contract import GameDraws  # noqa: E402

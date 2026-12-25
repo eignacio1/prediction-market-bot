@@ -210,7 +210,7 @@ def test_the_morning_run_writes_quote_files_only_with_the_switch_on(tmp_path, mo
 def test_install_refuses_on_a_red_memory_gate(tmp_path, capsys):
     import importlib.util
 
-    spec = importlib.util.spec_from_file_location("near_install", ROOT / "12_EXPLORATORY" / "near_start_181" / "install.py")
+    spec = importlib.util.spec_from_file_location("near_install", ROOT / "scripts" / "w181_5_near_start_install.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     log = tmp_path / "mem.log"
