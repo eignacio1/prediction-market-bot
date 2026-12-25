@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 177.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 178.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -89,6 +89,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here:** with one rung per player, tilting to the contract's own mid only hands the market's price back: score against the mid unanchored (W175.1). "Dressed in
   the team's latest game" lists who plays far better than "3 of the last 10"; a stale list dilutes every player's price (W175.2).
 - **Learned here (W177):** who is playing closed 40% of the NBA engine's gap to Kalshi; the five on the floor in-game did not (the difference from the usual rotation is gone within 5 minutes). Cut the gap by month and by team before choosing what to build next.
+- **Learned here (W178):** pieces aimed at the same leftover error are fitted together and the sum judged; alone, two of three missed. A moving team rating did not beat the last 25 games until three-point luck was trusted less. Price an absence net of what the ratings hold; in low-scoring sports read the goals likelihood beside the winner.
 
 ## M3 Market microstructure and execution
 - **Discipline:** market microstructure. **Evidence standard:** net per filled contract after fee and spread, plus markouts.
@@ -235,6 +236,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - two engines giving two numbers and only one shown.
 - **Learned here:** report a map's claimed net beside what it made on games it never saw: +3.2c claimed, -1.8c made (W173.6).
 - **Learned here (W177):** check which players a study's as-of table contained: a missing row filled with zero is look-ahead. Check the baseline's mean against actuals before reading a difference. A test fixture copies a real server row, label included (GG-2175: props orders placed none for three weeks).
+- **Learned here (W178):** a summed-minutes term fitted without an intercept soaks up each season's bias; centre it. Commit the files your tests read: `*.jsonl` is ignored by git.
 
 ## M11 Model risk and governance (folders 03, 08)
 - **Discipline:** model risk management. **Evidence standard:** effective challenge: someone able to say no has tried to break it, in writing.
@@ -260,6 +262,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Reference class:** one 1 GB server with no on-call person: simple beats clever.
 - **Failure modes:** a runbook never executed; an alarm nobody reads; a fix that lives only on the box.
 - **Learned here:** a `big_lock` waiter that times out runs anyway, so a shared lock alone does not keep two big jobs apart: count BIG_LOCK_TIMEOUT first (W175.3).
+- **Learned here (W178):** squared and absolute error rank usage forecasts differently; name the one the price needs. Kalshi's strike suffix N pays at N+1 in 2025-26 and at N in 2026-27.
 
 ## M13 Security, privacy and compliance (folder 09 security)
 - **Discipline:** application and supply-chain security. **Evidence standard:** the control was tested, not only documented.

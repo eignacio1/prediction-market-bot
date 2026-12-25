@@ -1985,3 +1985,9 @@
 | 2026-12-25T01:27:31Z | W178.3 | MERGED: NO — PR #920, branch `session/20261225T001651Z-w178-3-player-value` awaiting merge (HEAD c60d39b) — player-value shift failed the pass rule (+0.24 [-0.31, +0.79]); roster rule built, OFF |
 | 2026-12-25T01:28:14Z | W178.5 | MERGED: NO — PR #921, branch `session/20261225T001715Z-w178-5-nhl-who-plays` awaiting merge (HEAD 9e3fdf5) — NHL skater absences failed the winner rule (-0.00092 [-0.00212, +0.00022]); total improves; built OFF |
 | 2026-12-25T02:01:58Z | W178.4 | MERGED: NO — branch `session/20261225T001704Z-w178-4-nba-shifts` awaiting merge (HEAD 4679d36 not on origin/main) — W178.4 NBA season-shift join, lighter late pass, nightly Kalshi score built, OFF (PR #922); Linux memory not verified |
+| 2026-12-25T02:46:59Z | W178.1 | CLOSED — W178.1: moving NBA team rating passes (-2.11 vs l25 -1.37 squared error); team_form.py ships OFF. (commit `880b3ed`) |
+| 2026-12-25T02:47:00Z | W178.2 | CLOSED — W178.2: season-stakes shift failed by a hair (margin -2.23 [-4.67, +0.007]); built, adds nothing, parked (commit `068ff1b`) |
+| 2026-12-25T02:47:01Z | W178.6 | CLOSED — W178.6 NFL Week 17/18 stakes states and snap share: rule passed (Week 18); built OFF, hook and Monday rerun needed (commit `eed2870`) |
+| 2026-12-25T02:47:02Z | W178.3 | CLOSED — W178.3: player value x absence FAILS the pass rule (+0.24 [-0.31,+0.79]); roster rule built, OFF (commit `4e5bf2c`) |
+| 2026-12-25T02:47:03Z | W178.5 | CLOSED — W178.5: NHL skater absences fail the winner rule (-0.00092, CI crosses zero); total improves; switch stays OFF (commit `b37bc53`) |
+| 2026-12-25T02:47:04Z | W178.4 | CLOSED — W178.4 NBA season-shift join, lighter late pass, nightly Kalshi score built, OFF; Linux memory not verified (commit `42092a0`) |

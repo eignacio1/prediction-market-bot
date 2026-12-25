@@ -884,3 +884,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** 15 passes of HOU at PHI read BLIND `unknown_provider`: Kalshi names no provider on live NFL games and the reader (176.1) refused any that did not. I had told Earl "it can see again" on a "no live games" reading, which proves nothing about a live one.
 - **Found:** the 5:45 PM PT check. **Fixed:** unnamed live NFL accepted when quarter, clock and situation are present; the whole recorder run against the live game from here before the push (4 rows).
 - **Rule:** none new. A source is proved by a live row. NBA and NHL live games have not been seen through this reader yet.
+
+## W159 - 2026-12-25 03:00Z (SW-12) - Wave 178 split one subject over four terminals; 178.4 to 178.6 landed red; the 179 draft repeated a finished football test
+- **Pattern:** SHAPE, UNVERIFIED. 178.1, .2 and .3 aimed at the same leftover NBA error in separate terminals; none could see the others and the win only appeared in the window's joint fit (operator 18:02 PT: "bad tactical deployment"). My own session-start change also broke a test on main that I did not run, and I sent web-page permission requests to Earl's screen while researching ("a million read requests").
+- **Cost:** four terminals for one subject; one extra 20-minute CI round; Earl interrupted.
+- **Fix, now in force:** one terminal owns one subject from data to switch (Wave 179 is cut that way). The window opens no web page that needs his approval while he waits. The auditor caught 179.4 repeating W77.2 and W85: grep `12_EXPLORATORY` for the question, not only for the wave, before drafting.
