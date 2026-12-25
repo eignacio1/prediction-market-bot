@@ -182,7 +182,7 @@ END OF GAP BURNER
 - **179.3** Hockey: the whole price, and why it fades.
 - **179.4** Football: Week 18, the playoffs, and the shape around the line.
 - **179.5** Baseball: ready for March, with the recipe that worked.
-- **179.6** Buddy off his phone: be the one he bets against.
+- **179.6** PULLED before sending: it tested bets on a price that is not good enough yet.
 
 **Whole-project view, rows moved:** DEPTH engines (179.1, 179.3, 179.4, 179.5), DEPTH PAM and filters (179.2), EXECUTION (179.2, 179.6), RUNNING (179.1 and 179.2 end switch-ready), MLB (179.5, first work since 173.3).
 
@@ -399,39 +399,28 @@ Handoff (/session-end): the cause of the lean, how much of the gap to Kalshi the
 END OF BLOCK
 ```
 
-### W179.6 — BUDDY OFF HIS PHONE
+### W179.6 — PULLED before it was sent (operator 12-24 18:58 PT)
+
+> Operator: "6 is confusing, do we even have enough research on our pricing models to justify testing it on the market (individual investors)? I feel like you keep strategically designing things backwards"
+
+He is right: the block used our price to decide when to offer, and that price is not good enough yet. Text kept in ACTIVE_QUEUE_ARCHIVE.md; EL-09 stays open. It returns when a sport's price sits as close to the result as Kalshi's does.
+
+### W179 ADD-IN — for terminals 179.1, 179.3 and 179.5 (logged 12-24; pasted by Earl)
 
 ```
-W179.6 - EXECUTION - MODEL: Sonnet - ~2.5 h
-START: scripts/new_session_worktree.sh "w179-6-house-side", cd into it, then: python3 scripts/session_start.py W179.6
-PURPOSE: EXECUTION E2, EL-09: "beating buddy off his phone placing parlays, that's the first step". We know who overpays (small bettors on hockey overs and longshots, most of all in the hours before the game), and that offering a price costs about 2c less than taking one. We have never put them together with our own price deciding when not to offer. Do that, for the one bet he likes on game lines and for his same-game parlay.
-EXPERT: the person who runs the retail book at a market maker; would reject counting every offer as filled, a quote with no reason to refuse, and an average that hides the one night that loses everything.
-IF IT WORKS: the bot gets a new arm, "be the house": before the game it offers the side the crowd overpays for, only where our price agrees it is overpriced, and steps away when news breaks. A demo test of it goes to Earl. If our price does not improve the offers: the house arm is parked with its number, and the result says which retail bet, if any, still pays a plain offer.
-METHODS: M3 (fills, queue bounds, being picked off), M6 (parlay pricing), M7 (who overpays and why), M4 (few cells, one primary). Work as the leading expert in making markets for small bettors.
-Power: 1,000 games, two strikes, three offer times: W172.2's worst-place fill rate of 7.5% gives about 450 fills, half of them in the judge games. Expect an unguarded offer near 0c (W172.2 lost 6.8c on hockey totals in its judge half). 80% power sees about 8c on guarded offers alone, so the primary is guarded minus unguarded on the same games, where the game's luck cancels. The +13.8c in W172.1 is what small bettors lost to everyone; an offer cannot choose them.
-Inputs:
-- `12_EXPLORATORY/who_pays/` (`RESULT_W172_1.md`, `cells.csv`, `score.py`), `12_EXPLORATORY/posted_price/` (`RESULT_W172_2.md`, `score.py`: the fill model with first and last in line; its saved posts are in git), `12_EXPLORATORY/nhl_overs_maker/` (`RESULT_W174_4.md`), `12_EXPLORATORY/scorer_rest/` (`RESULT_W175_4.md`). In git.
-- `12_EXPLORATORY/nhl_who_plays/yardstick.csv.gz`: our price for past hockey games, the guard. In git.
-- Kalshi public trades and quotes for finished games before 2026-11-01, hockey 2025-26 only, not used by the four studies above (1,094 games are free): at most 6,000 calls at 5 per second (about 20 minutes). Pull once, in the background, one writer.
-- `12_EXPLORATORY/sgp_correlation/`, `12_EXPLORATORY/props_parlays/`, `src/prediction_market_bot/nba_engine/sgp_price.py`, `combo_price.py`, `scripts/nba_combo_shadow.py`, `scripts/combo_rfq_demo.py`. Repo read.
+ADD-IN for W179.1, W179.3 and W179.5 (Earl, 12-24). Same block, two changes.
 
-Known limits: already closed or undecided, do not repeat: live hockey overs (174.4), scorer bids (175.4), offers with no price behind them (172.2), taking No on overs (173.2), selling long combos (171.2: under a tenth of a cent). An offer cannot choose who takes it. Prints do not show our place in line: give the first-in-line and last-in-line number for everything, and judge on last. Strike suffixes mean different things by season (GG-2084): N paid at N+1 in 2025-26. The combo log has no memory bound (GG-2081), its fee multiplier is unverified, and the older simulator leaves some draws tied (GG-2083): use `sgp_price.py` for prices, the log only as a list of what was asked. Hockey totals carry no maker fee; check the fee for each family used.
+1. NO BETTING TESTS. Skip any step that asks whether a bet, tree or arm pays (W179.1: skip step 5). The price is not good enough to test yet. Put that time into building the price.
 
-READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M3, M4, M6, M7; the four results above.
+2. A SHARPER RULER. A game's result is mostly luck, so real improvements look marginal. Kalshi's last pre-game price has far less luck in it. Keep your block's pass rule against results and report it as written. Beside it, grade every change on how far our price sits from Kalshi's, in points, runs or goals:
+   - Prices you have: NBA `season_table.csv.gz` (kalshi_margin, 896 games), NHL `priced_games_2025_26.csv.gz`, MLB `tree_refit_mlb/quotes.csv.gz`. Games before 2026-11-01 only.
+   - Fit on earlier dates, grade on later ones. Never feed Kalshi's price into our model. It is the ruler, not an input.
+   - Worked example: `12_EXPLORATORY/nba_joined_run/PRICE_AS_RULER.md` (run `git fetch`, then `git show origin/main:12_EXPLORATORY/nba_joined_run/PRICE_AS_RULER.md`).
+   - After your fixes, take what is still left between our price and Kalshi's and rank what explains it: same team missing again and again, who is out, starter or goalie, rest, time of season, size of favourite. Give each its size and its t.
+   - Then build the biggest one you can finish and grade it both ways.
 
-1. Expert sheet and SPEC (~25 min), committed before the pull. Fix: hockey totals only, the two strikes nearest the main line, three offer times between 6 hours and 10 minutes before the game, the guard (offer only when our fair price is at least X below the offer, X from old games), the step-away rule on a price jump, $5 at risk a game.
-2. Pull (~20 min, in the background) while step 3 runs.
-3. His parlay (~35 min). From what the repo holds: how is a same-game parlay priced to him against our correlated price? Rank the leg pairs retail bettors like (star scores and team wins, over and over) by the difference between the price he gets and the price with the true correlation. State the sample. Say what the running shadow log would have to show to settle it, and write one box task that reads that number for the window.
-4. The gate (~20 min). On the first half of the games: do guarded offers fill, and is what fills better than unguarded? If the guard changes nothing (difference inside plus or minus 1c and its interval spans zero), stop the game-line half, write it down, and give the rest of the time to step 3.
-5. Judge (~30 min). Second half of the games, once: guarded minus unguarded, last in line, cents per contract and dollars a night, 90% by game; then guarded alone. Then the worst night, and the result without the best three games.
-6. Build only what passed (~20 min). `house_quote.py`: inputs, offer or refusal, reason in words. Pure, tested, OFF, called by nothing. If it passed, a DRAFT pre-registration for a demo test with its power.
-
-The bar: one judged number for the guard with both queue bounds; one ranked table of parlay pairs with the sample stated.
-
-Output: RESULT_W179_6.md, SPEC, the pull, the parlay table, `house_quote.py` if earned, the box task, the DRAFT if earned.
-
-Handoff (/session-end): does our price make a better house, dollars a night and the worst night, which parlay pair overpays most, what was not verified, the LIBRARY: line.
-END OF BLOCK
+Handoff adds two lines: "Distance to Kalshi before and after: __ to __" and "The five biggest things our price still misses, in order, with sizes".
+Matching Kalshi is the floor, not a win. Do not call it an edge.
 ```
 
 ---
