@@ -51,7 +51,7 @@ def num(d, k):
 
 
 def pull(d, store, seed):
-    sch, _, = (S.R.load(store)[2],)
+    sch = S.R.load(store)[2]
     info = sch.set_index("game_id")
     rd = lambda t: pd.concat([pd.read_parquet(f) for f in sorted((store / t).glob("*.parquet"))], ignore_index=True)
     s = rd("schedule")
