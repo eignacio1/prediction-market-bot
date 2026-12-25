@@ -1,0 +1,20 @@
+{
+ "nba": {
+  "price": 0.397657,
+  "singles": 0.396724,
+  "combos": 0.396585,
+  "quotes": 294544,
+  "combos_gain_over_singles": 0.000139,
+  "lo": 5.7e-05,
+  "hi": 0.000216
+ },
+ "nfl": {
+  "price": 0.319016,
+  "singles": 0.318784,
+  "combos": 0.318611,
+  "quotes": 93890,
+  "combos_gain_over_singles": 0.000173,
+  "lo": -1.3e-05,
+  "hi": 0.000347
+ }
+}
