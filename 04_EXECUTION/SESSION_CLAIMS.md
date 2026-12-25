@@ -2009,3 +2009,4 @@
 | 2026-12-25T07:21:23Z | W179.3 | CLOSED — W179.3: NHL price faded as teams evened out; form plus absences passes, gap to Kalshi 0.388 to 0.354 goals (off) (commit `9b21f3e`) |
 | 2026-12-25T07:21:24Z | W179.6 | CLOSED — W179.6: NFL player usage model built, switch OFF; model passes 3 of 4, simulated game only 2 of 4 (commit `3316a52`) |
 | 2026-12-25T07:21:25Z | W179.2 | CLOSED — W179.2: NBA prop filters fed again, minutes logged (OFF), order job :42 (install pending); minutes and opponent earn (commit `9aca4fc`) |
+| 2026-12-25T10:49:18Z | W180.1 | W180.1 — NBA: TONIGHT'S TEAM AND TONIGHT'S PLAYERS. FOR D4 |
