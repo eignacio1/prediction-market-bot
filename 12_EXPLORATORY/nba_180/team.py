@@ -12,6 +12,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(HERE.parent / "nba_price_179"))
 import gap as G  # noqa: E402
@@ -98,7 +100,7 @@ def rms(x) -> float:
 
 def main() -> None:
     d = table()
-    minutes = pickle.loads((ROOT / "exp_output" / "NBA_180" / "minutes.pkl").read_bytes())
+    minutes = pickle.loads((HERE / "cache" / "minutes.pkl").read_bytes())
     worths, missing = walk(d, minutes)
     out = dict(games=len(d), games_without_box=missing)
     base = loso(d, BASE)
@@ -132,12 +134,12 @@ def main() -> None:
                                       ci95=[round(float(v), 3) for v in np.quantile(by_date(d.date[x.index], x), [.025, .975])])
     d["shipped_179_1"] = shipped
     d[["key", "season", "date", "home", "away", "margin", "eng_margin", "kalshi_margin", "shipped_179_1",
-       "worth_players", "worth_teams", "new_players", "new_teams"]].to_csv(HERE / "team_games.csv.gz", index=False)
+       "worth_players", "worth_teams", "new_players", "new_teams"]].to_csv(safe_out(HERE / "team_games.csv.gz"), index=False)
     pl = worths["players"]
     beta = pl.beta()
     order = np.argsort(beta)
     out["top_players"] = [[pl.keys[i], round(float(beta[i]), 2)] for i in order[::-1][:10]]
-    (HERE / "TEAM.json").write_text(json.dumps(out, indent=1))
+    safe_out(HERE / "TEAM.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 

@@ -1,6 +1,6 @@
 """W180.1 step 7: write what the live v2 prop price reads from 2025-26 and from the fits (PROPS.json, 179.2 FIT.json).
 Previous-season player totals and each team's defence counters (score.build's, over 2025-26), so live needs only box.json.
-Run from the repo root after props.py: export_props.py <NBA_EVENTS>."""
+Run from the repo root after props.py: export_props.py <NBA_EVENTS>. Writes to cache/; copy to data/reference/."""
 from __future__ import annotations
 
 import collections
@@ -10,6 +10,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(HERE))
 import props as PR  # noqa: E402  (puts src, 179.2 and 176.4 on the path)
 from prediction_market_bot.c1_signal_ingestion.nba_ingest import ESPN_TO_KALSHI  # noqa: E402
@@ -17,7 +19,7 @@ from prediction_market_bot.c1_signal_ingestion.nba_ingest import ESPN_TO_KALSHI 
 SC, V, R, norm_name = PR.SC, PR.V, PR.R, PR.norm_name
 
 
-def main(store: Path, last: int = PR.JUDGE, path: Path = ROOT / "data" / "reference" / "nba_props_v2_2025_26.json") -> None:
+def main(store: Path, last: int = PR.JUDGE, path: Path = HERE / "cache" / "nba_props_v2_2025_26.json") -> None:
     shots, box, sch, _codes = R.load(store)
     home, away = dict(zip(sch.game_id, sch.home_team_id)), dict(zip(sch.game_id, sch.away_team_id))
     cur = PR.read_box(store)
@@ -60,7 +62,7 @@ def main(store: Path, last: int = PR.JUDGE, path: Path = ROOT / "data" / "refere
                r={s: fit["r"][s]["v2"] for s in V.STATS}, b_b={s: b[s]["b_b"] for s in V.STATS},
                lines={s: list(SC.LINES[s]) for s in V.STATS}, shot_k=SC.SHOT_K, team_k=SC.TEAM_K,
                prev=prev, defence={t: dict(c) for t, c in defence.items()}, family=family)
-    path.write_text(json.dumps(out, sort_keys=True) + "\n")
+    safe_out(path).write_text(json.dumps(out, sort_keys=True) + "\n")
     print("\nplayers", len(prev), "teams", len(out["defence"]), "families",
           dict(collections.Counter(family.values())), "bytes", path.stat().st_size)
 

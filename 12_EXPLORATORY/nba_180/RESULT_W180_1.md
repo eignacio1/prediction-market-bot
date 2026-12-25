@@ -102,7 +102,8 @@ who-plays factors but not the credit term. Old prop prices are unchanged (their 
 - Fit seasons for width: no 2022-23 rows are built by `score.py`, so r and the minutes spread use 2023-24 and 2024-25 only
   (the SPEC said three seasons). PAM families are "unknown" for the fit rows of 2023-24.
 - Timing differs: team side reads the report at tip-60, props at tip-240. Play rates in `prior_2026.json` come from 2025-26.
-- `export.py` / `export_props.py` were given season arguments after the committed files were written and not rerun.
+- All seven scripts write inside `nba_180/` only (caches in the untracked `cache/`); the export files are copied by hand to
+  `data/reference/`. A full rerun after that change reproduced the three reference files byte for byte.
 - No test of a bet: the block asked for none.
 
 ## Edits outside the listed files

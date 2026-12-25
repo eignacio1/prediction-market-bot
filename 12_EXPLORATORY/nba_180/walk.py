@@ -1,5 +1,5 @@
 """W180.1: walk the box history and ask ``player_credit.tonight_minutes`` for every team-game, with only what was known
-before tip. Writes exp_output/NBA_180/minutes.pkl. Run: walk.py <NBA_EVENTS>."""
+before tip. Writes nba_180/cache/minutes.pkl. Run: walk.py <NBA_EVENTS>."""
 from __future__ import annotations
 
 import collections
@@ -12,6 +12,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(HERE.parent / "nba_availability"))
 import run_w93_1 as W  # noqa: E402
@@ -22,7 +24,7 @@ from prediction_market_bot.nba_engine import player_credit as PC  # noqa: E402
 
 SEASONS = (2023, 2024, 2025, 2026)
 LEADS = (60, 240)          # minutes before tip: the team side reads the late report, the props the 179.2 hour
-OUT = ROOT / "exp_output" / "NBA_180" / "minutes.pkl"
+OUT = HERE / "cache" / "minutes.pkl"
 
 
 def read_box(store: Path) -> pd.DataFrame:
@@ -100,8 +102,7 @@ def main(store: Path) -> None:
             roles[r.name][r.position] += 1
         for (gid, team), mins in tonight.items():
             done.append((s, date, str(gid).lstrip("0"), team, mins))
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUT, "wb") as f:
+    with open(safe_out(OUT), "wb") as f:
         pickle.dump(dict(who=who, played=done, reports=rep), f)
     print("\nteam-games", len(who) // len(LEADS), "with a report at 60", sum(v["report"] for k, v in who.items() if k[2] == 60))
 

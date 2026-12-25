@@ -16,6 +16,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(HERE))
 import export as EX  # noqa: E402
 import export_props as EP  # noqa: E402
@@ -26,7 +28,7 @@ from prediction_market_bot.nba_engine import player_credit as PC  # noqa: E402
 from prediction_market_bot.pregame_shadow import nba_engine_props_v2_forecaster as V2  # noqa: E402
 
 SEASON, GAMES, SEED = 2026, 50, 20261225
-OUT = ROOT / "exp_output" / "NBA_180"
+OUT = HERE / "cache"
 
 
 def espn_box(store: Path) -> tuple:
@@ -68,7 +70,7 @@ def main(store: Path) -> None:
     consts = PC.load_consts(OUT / "parity_credit.json")
     pj = json.loads((OUT / "parity_props.json").read_text())
     pj["family"] = json.loads((ROOT / "data/reference/nba_props_v2_2025_26.json").read_text())["family"]   # the judged season's
-    (OUT / "parity_props.json").write_text(json.dumps(pj))
+    safe_out(OUT / "parity_props.json").write_text(json.dumps(pj))
 
     rd = lambda k: pd.concat([pd.read_parquet(f) for f in sorted((store / k).glob("*.parquet"))], ignore_index=True)
     sched = rd("schedule")
@@ -147,7 +149,7 @@ def main(store: Path) -> None:
                             **{k: pct(v) for k, v in diff.items()}),
                teams=dict(games=len(term), dark=dark, abs_diff=pct(np.abs(t[:, 0] - t[:, 1])),
                           corr=round(float(np.corrcoef(t[:, 0], t[:, 1])[0, 1]), 4)))
-    (HERE / "PARITY.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(HERE / "PARITY.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

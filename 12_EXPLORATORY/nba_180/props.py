@@ -16,6 +16,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(HERE.parent / "nba_props_179"))
 sys.path.insert(0, str(HERE.parent / "nba_props_path"))
@@ -32,7 +34,7 @@ from prediction_market_bot.quant.multiplicity import holm  # noqa: E402
 R = SC.R
 STATS, LINES, FIT, JUDGE = V.STATS, SC.LINES, (2024, 2025), 2026
 ARMS = ("plain", "C2", "S", "v2")
-OUT = ROOT / "exp_output" / "NBA_180"
+OUT = HERE / "cache"
 W = {"points": "points", "rebounds": "rebounds", "assists": "assists", "threes": "tpa"}   # W176.4 moves threes on attempts
 
 
@@ -193,13 +195,12 @@ def probs(mu, r, lines) -> np.ndarray:
 
 
 def main(store: Path) -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
     cache = OUT / "rows179.pkl"
     if cache.exists():
         rows = pd.read_pickle(cache)
     else:
         rows = SC.build(store)
-        rows.to_pickle(cache)
+        rows.to_pickle(safe_out(cache))
     walked = OUT / "walked.pkl"
     if walked.exists():
         d = pd.read_pickle(walked)
@@ -209,7 +210,7 @@ def main(store: Path) -> None:
         d = walk(read_box(store), rbox, sch, R.pretip_outs(store), minutes["who"], families(store), rows)
         if d.columns.duplicated().any():
             raise SystemExit(f"duplicate columns {list(d.columns[d.columns.duplicated()])}")
-        d.to_pickle(walked)
+        d.to_pickle(safe_out(walked))
     coefs = json.loads((HERE.parent / "nba_props_179" / "FIT.json").read_text())
     fit, judge = d.season.isin(FIT).to_numpy(), (d.season == JUDGE).to_numpy()
 
@@ -279,8 +280,8 @@ def main(store: Path) -> None:
                      "rms": {a: round(float(np.sqrt(np.mean(v))), 4) for a, v in gaps.items()},
                      "rms_by_stat": {s: {a: round(float(np.sqrt(np.mean(v))), 4) for a, v in per[s].items()} for s in STATS},
                      "five_biggest_misses": sorted(miss_rows, key=lambda m: -abs(m["v2"] - m["kalshi"]))[:5]}
-    d.to_pickle(OUT / "rows180.pkl")
-    (HERE / "PROPS.json").write_text(json.dumps(out, indent=1) + "\n")
+    d.to_pickle(safe_out(OUT / "rows180.pkl"))
+    safe_out(HERE / "PROPS.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

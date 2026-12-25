@@ -3,10 +3,13 @@ from __future__ import annotations
 
 import collections
 import pickle
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-W = pickle.load(open(HERE.parents[1] / "exp_output" / "NBA_180" / "minutes.pkl", "rb"))
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
+W = pickle.load(open(HERE / "cache" / "minutes.pkl", "rb"))
 by_team = collections.defaultdict(list)            # (season, team) -> [(date, game, minutes)]
 mine = collections.defaultdict(list)               # (season, name) -> [(date, team, minutes)]
 for s, date, gid, team, mins in W["played"]:
@@ -67,5 +70,5 @@ for k, s, team, n, a, b in absences:
         tot += 1
         zero += r is None or r["p"] < 0.1
 lines += ["", f"All {len(absences)} long absences: {zero} of {tot} missed games had the player at play probability under 0.1."]
-(HERE / "MINUTES_CHECKS.md").write_text("# Tonight's minutes: the two checks (report 60 minutes before tip)\n\n" + "\n".join(lines) + "\n")
+safe_out(HERE / "MINUTES_CHECKS.md").write_text("# Tonight's minutes: the two checks (report 60 minutes before tip)\n\n" + "\n".join(lines) + "\n")
 print("\n".join(lines))
