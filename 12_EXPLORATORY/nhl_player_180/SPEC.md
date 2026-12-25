@@ -38,3 +38,22 @@ Written 2026-12-25, before any code or score of this block. PURPOSE: DEPTH D4 (N
 - **Pass:** u1 below base on at least 3 of the 4 log losses, Holm-adjusted one-sided p < 0.05, in the simulated output.
 - **Ruler:** mean |ours - Kalshi mid| and mean (ours - mid), goals and points, base and u1, on the 451 games. Outcomes joined only before 2026-11-01.
 - **Not here:** two legs of one game (GG-2155), saves, shots markets.
+
+## Amendment 1 (2026-12-25 ~11:30Z, before any judge run)
+
+The yardstick on 2022-23 to 2024-25 shows the layer expects 0.142 goals a game from a defenceman against 0.075 scored, and 0.189 from a forward
+against 0.225: every skater's rates are shrunk toward one league mean. The declared version u1 gains (6): shooting, shot volume and assist rates are
+shrunk toward the forwards' or the defence's mean, measured on earlier seasons. "Position alone" is added to the reported, not-judged versions.
+Seen before this line: the yardstick also printed season rows for 2025-26 and October 2026 and role rows pooled over all seasons; the gap above is
+from the fit seasons only. No candidate version has been scored on a judged season.
+
+## Amendment 2 (2026-12-25, after the judge run)
+
+- **Linemates are left out of what ships** (the block's own fallback). Against position + role + split, adding who-with changed assist log loss by
+  +0.082x1000 [-0.225, +0.420] and point by -0.331 [-0.563, -0.073], Holm p 0.073; in October 2026 assists were worse (+1.221). The shipped version is
+  therefore not u1: it is u1 without item 3 and its g. It was listed above as reported, not judged, so choosing it is a choice made after seeing the judge.
+- The unit rule is not literally "last game's unit": it is recent games' power-play time with a half-life of 4 games (chosen on fit seasons).
+- The opponent split between power play and even strength was tried on the fit seasons only and left out (sum of four log losses x1000: league split
+  1795.75, opponent 1796.00 to 1796.17).
+- The judge's team-goal model is a simple point-in-time team rate (goals for and against, last 40 games, shrunk 10 games toward 3.05, home 1.04,
+  x0.975), identical for both arms. The ruler uses the real producer.

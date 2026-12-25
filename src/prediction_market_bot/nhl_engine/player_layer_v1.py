@@ -98,6 +98,7 @@ class Skater:
     shots: float = 0.0
     assists: float = 0.0
     toi_min: float = 0.0
+    prior: Optional[tuple] = None   # W180.5: (shooting_pct, shots_per_min, assists_per_min) to shrink toward instead of the league's
 
 
 @dataclass(frozen=True)
@@ -125,9 +126,10 @@ def _shrunk(num: float, den: float, m: float, league: float) -> float:
 
 def multipliers(sk: Skater, lg: LeagueRates) -> tuple:
     """(scoring multiplier, assist multiplier), each relative to the league (1.0 for a player with no history)."""
-    vol = _shrunk(sk.shots, sk.toi_min, lg.m_volume, lg.shots_per_min) / lg.shots_per_min if lg.m_volume else 1.0
-    sh = _shrunk(sk.goals, sk.shots, lg.m_shooting, lg.shooting_pct) / lg.shooting_pct
-    ast = _shrunk(sk.assists, sk.toi_min, lg.m_assist, lg.assists_per_min) / lg.assists_per_min
+    p_sh, p_vol, p_ast = sk.prior or (lg.shooting_pct, lg.shots_per_min, lg.assists_per_min)
+    vol = _shrunk(sk.shots, sk.toi_min, lg.m_volume, p_vol) / lg.shots_per_min if lg.m_volume else 1.0
+    sh = _shrunk(sk.goals, sk.shots, lg.m_shooting, p_sh) / lg.shooting_pct
+    ast = _shrunk(sk.assists, sk.toi_min, lg.m_assist, p_ast) / lg.assists_per_min
     return vol * sh, ast
 
 
@@ -141,8 +143,10 @@ def _pick(rng, w: np.ndarray) -> np.ndarray:
     return np.where(tot > 0, idx, -1)
 
 
-def allocate_side(goals: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates, pp_goal_share: float, rng, s_share: float = 0.0) -> dict:
-    """{pid: {'goals': (n,), 'assists': (n,)}} for one side. ``goals`` = regulation goals per draw. ``s_share`` > 0: see ``LAYER_VERSIONS``."""
+def allocate_side(goals: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates, pp_goal_share: float, rng, s_share: float = 0.0,
+                  affinity: Optional[tuple] = None) -> dict:
+    """{pid: {'goals': (n,), 'assists': (n,)}} for one side. ``goals`` = regulation goals per draw. ``s_share`` > 0: see ``LAYER_VERSIONS``.
+    ``affinity`` = (even-strength, power-play) (K, K) multipliers on the assist weights, row = scorer (W180.5, ``player_usage_nhl``)."""
     n, K = len(goals), len(skaters)
     if K < 3:
         raise ValueError("a side needs at least 3 skaters to carry two assists")
@@ -177,6 +181,8 @@ def allocate_side(goals: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates,
         A = np.where(is_pp[:, None], a_pp[None, :], a_ev[None, :]) * live[:, None]
         if na is not None:
             A = A * na
+        if affinity is not None:
+            A = A * np.where(is_pp[:, None], affinity[1][sc], affinity[0][sc])
         A[np.arange(n)[live], sc[live]] = 0.0
         first = _pick(rng, A)
         ok1 = (n_ast >= 1) & (first >= 0)
@@ -189,7 +195,7 @@ def allocate_side(goals: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates,
     return {s.pid: {"goals": g_out[:, i], "assists": a_out[:, i]} for i, s in enumerate(skaters)}
 
 
-def allocate_ot(ot_goal: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates, rng) -> dict:
+def allocate_ot(ot_goal: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates, rng, affinity: Optional[tuple] = None) -> dict:
     """{pid: {'goals': (n,), 'assists': (n,)}} for one side's overtime goal. ``ot_goal``: (n,) 0/1, the draws in which this side scores in OT."""
     n, K = len(ot_goal), len(skaters)
     mult = np.array([multipliers(s, lg) for s in skaters])
@@ -202,6 +208,8 @@ def allocate_ot(ot_goal: np.ndarray, skaters: Sequence[Skater], lg: LeagueRates,
         sc = _pick(rng, np.tile(share ** OT_GAMMA_GOAL * mult[:, 0], (m, 1)))
         g_out[rows, sc] = 1
         A = np.tile(share ** OT_GAMMA_ASSIST * mult[:, 1], (m, 1))
+        if affinity is not None:
+            A = A * affinity[0][sc]
         A[np.arange(m), sc] = 0.0
         p0, p1, _p2 = OT_ASSIST_SPLIT
         u = rng.random(m)
@@ -252,7 +260,7 @@ def goalie_draws(lam_opp: float, goalies: Sequence[Goalie], snap_side: Optional[
 
 def add_player_layer(d: GameDraws, *, skaters: Mapping[str, Sequence[Skater]], goalies: Mapping[str, Sequence[Goalie]], league: LeagueRates,
                      lam: Mapping[str, float], pp_goal_share: Optional[Mapping[str, float]] = None, seed: int = 0,
-                     joint_version: str = DEFAULT_VERSION) -> GameDraws:
+                     joint_version: str = DEFAULT_VERSION, affinity: Optional[Mapping[str, tuple]] = None) -> GameDraws:
     """``d`` with ``players`` filled. ``skaters`` / ``goalies``: {'home': [...], 'away': [...]}; ``lam``: the regulation-goal rates {'home': lam_h, 'away': lam_a}
     (``d.inputs_stamp['rates']`` carries them). Team goals, periods and every other field of ``d`` are unchanged."""
     if d.periods is None or "OT" not in d.periods:
@@ -268,9 +276,9 @@ def add_player_layer(d: GameDraws, *, skaters: Mapping[str, Sequence[Skater]], g
         team = np.asarray(d.home if idx == 0 else d.away)
         reg = team - np.asarray(d.periods["OT"][idx])
         ppg = (pp_goal_share or {}).get(side, league.pp_goal_share)
-        alloc = allocate_side(reg, skaters[side], league, float(ppg), rng, layer_params(joint_version)["s_share"])
+        alloc = allocate_side(reg, skaters[side], league, float(ppg), rng, layer_params(joint_version)["s_share"], (affinity or {}).get(side))
         if went_ot is not None:
-            ot = allocate_ot(np.asarray(d.periods["OT"][idx]) * went_ot, skaters[side], league, ot_rng)
+            ot = allocate_ot(np.asarray(d.periods["OT"][idx]) * went_ot, skaters[side], league, ot_rng, (affinity or {}).get(side))
             alloc = {pid: {k: a[k] + ot[pid][k] for k in a} for pid, a in alloc.items()}
         for pid, a in alloc.items():
             players[(side, pid, "goals")] = a["goals"]
@@ -430,19 +438,24 @@ def box_player_layer(store_root, seasons, *, season: int, team_ids: Mapping[str,
         return None
     as_of = as_of if as_of.tzinfo else as_of.replace(tzinfo=timezone.utc)
 
+    from prediction_market_bot.nhl_engine import player_usage_nhl
+
     def layer(d: GameDraws, joint_version: str = DEFAULT_VERSION) -> GameDraws:
         layer_params(joint_version)                             # unknown id: KeyError, the producer's counted skip
         try:
             box, names = read_store(store_root, seasons, as_of)
             league = dataclasses.replace(league_rates(box, season), p_shootout=shootout_share(store_root, seasons, season))
             sides = {s: team_inputs(box, names, int(t)) for s, t in team_ids.items()}
+            affinity = usage_stamp = None
+            if (env if env is not None else os.environ).get(player_usage_nhl.USAGE_FLAG, "0") == "1":      # W180.5: position and role
+                sides, league, affinity, usage_stamp = player_usage_nhl.apply(store_root, seasons, box, sides, league, season)
             seed = int(hashlib.sha256(f"nhl_players|{d.game_id}|{as_of.isoformat()}".encode()).hexdigest()[:8], 16)
             rates = d.inputs_stamp["rates"]
             lam = {"home": float(rates["lam_h"]), "away": float(rates["lam_a"])}
             r = row.iloc[0] if hasattr(row, "iloc") else row
             out = add_player_layer(d, skaters={s: v[0] for s, v in sides.items()}, goalies={s: v[1] for s, v in sides.items()}, league=league, lam=lam,
                                    pp_goal_share={"home": pp_share_from_row(r, "h"), "away": pp_share_from_row(r, "a")}, seed=seed,
-                                   joint_version=joint_version)
+                                   joint_version=joint_version, affinity=affinity)
         except (FileNotFoundError, LookupError, ValueError) as e:
             stamp = dict(d.inputs_stamp)
             stamp["player_layer"] = {"source": MODEL_ID, "skipped": f"{type(e).__name__}: {e}"[:200]}
@@ -458,6 +471,8 @@ def box_player_layer(store_root, seasons, *, season: int, team_ids: Mapping[str,
         through = box["start"].max()
         stamp["player_layer"] = dict(stamp["player_layer"], timestamp=through.strftime("%Y-%m-%dT%H:%M:%SZ"), priced="each prop alone (GG-2155)",
                                      lineup={s: v[2] for s, v in sides.items()}, players_without_a_unique_code=unkeyed)
+        if usage_stamp is not None:
+            stamp["player_layer"]["usage"] = usage_stamp
         return dataclasses.replace(out, players=players, inputs_stamp=stamp)
 
     return layer
