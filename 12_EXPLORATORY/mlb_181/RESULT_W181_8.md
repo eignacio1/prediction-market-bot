@@ -5,7 +5,7 @@
 |---|---|
 | Expected lineup beats "same nine as last time" | **Met.** 7.41 of 9 starters named right against 6.82 |
 | New rates beat the level shift on hit 1+ and strikeout 1+ (2026, interval clear) | **Missed.** Both point the right way; neither interval is clear after correction |
-| A slate prices using nothing from that day | **Met.** `slate_2026-06-28.json`, identical with every later row deleted |
+| A slate prices using nothing from that day | **Met.** `slate_2026-06-28.json`, identical with that day's rows removed and its starters and scores blanked |
 
 As the SPEC set in advance, the price ships **180.4's rates plus one fitted level shift per line**. The lineup part ships.
 Every 2026 number here is a **third look** at 2026. Nothing is installed, scheduled, ordered or switched on.
