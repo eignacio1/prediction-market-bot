@@ -168,3 +168,15 @@ def test_a_wave_must_move_a_row_of_earls_list():
     assert earls_list_finding("**Earl's list:** EL-01 (rank them)", t) is None
     real = earls_list_status(EARLS_LIST.read_text())
     assert len(real) >= 15 and all(v.startswith(("UNTOUCHED", "SHRUNK", "BUILT, NOT USED", "MOVING", "DONE", "OPEN GOAL")) for v in real.values())
+
+
+def test_one_subject_one_terminal_and_no_bet_test_on_a_worse_price():
+    from scripts.wave_preflight_check import shape_findings
+    b = lambda n, subj, bet: f"### W180.{n} - x\nSUBJECT: {subj}\nBET TEST: {bet}\nEND OF BLOCK\n"
+    ok = b(1, "NBA game price", "none") + b(2, "NHL game price", "ours 2.31 kalshi 2.33 `a.md`")
+    assert shape_findings(ok) == []
+    assert any("same SUBJECT as W180.1" in f for f in shape_findings(b(1, "NBA game price", "none") + b(2, "nba  Game-Price", "none")))
+    assert any("fix the model first" in f for f in shape_findings(b(1, "NBA game price", "ours 14.62 kalshi 14.22 `a.md`")))
+    assert any("without showing both misses" in f for f in shape_findings(b(1, "NBA game price", "yes, the tree")))
+    assert len(shape_findings("### W180.1 - x\nEND OF BLOCK\n")) == 2
+    assert shape_findings("### W179.1 - x\nEND OF BLOCK\n") == []

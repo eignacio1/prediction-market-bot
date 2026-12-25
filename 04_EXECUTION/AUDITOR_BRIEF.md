@@ -1,12 +1,13 @@
 # Wave auditor: standing brief
 
-**Last reviewed:** 2026-12-23 (SW-12; back on by the operator, 12-23 09:41 PT: "So turn it back on")
+**Last reviewed:** 2026-12-24 (SW-12: question 1 is now the wave's shape, W162) · 2026-12-23 (SW-12; back on by the operator, 12-23 09:41 PT: "So turn it back on")
 
 One read-only agent reads every wave draft before it is sent. It runs while the window lands the previous wave. It writes nothing, pushes nothing, and starts no other agent.
 Limit: 10 minutes. Its target is the wave's DESIGN; format is already checked by `scripts/wave_preflight_check.py`.
 
 ## Seven questions, in this order
-1. **Does it DO something?** For each block: if it works, what does the bot do differently the next night (an order, a price, a size, a leaf turned off)? If it fails, what gets routed differently? A block whose only
+1. **Is the wave cut and ordered right, and does each block DO something?** Before opening any file, read only the SUBJECT, PURPOSE and IF IT WORKS lines side by side. Would two blocks teach each other something in one terminal? REJECT the
+   split and say how to merge. Does a block test a bet on a price that is still worse than Kalshi's? REJECT it. Is there a weaker model than the ones chosen that nobody is fixing? Name it. (Operator 12-24: he found both faults himself by reading every block.) Then, for each block: if it works, what does the bot do differently the next night (an order, a price, a size, a leaf turned off)? If it fails, what gets routed differently? A block whose only
    output is another "does not beat the market" is a REJECT unless a named decision is waiting on that answer.
 2. **Have we already answered it?** Search HYPOTHESIS_DOCTRINE.md, 12_EXPLORATORY and the last three waves' handoffs. Name the file.
 3. **Can the sample answer it?** Recompute the detectable effect from the block's own n and spread (cents: 248.6 x sqrt(p(1-p) / games), one independent bet a game).
