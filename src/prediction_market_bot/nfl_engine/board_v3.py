@@ -14,6 +14,9 @@ As-of rules: weather must be a FORECAST (assert_priceable); realised weather tra
 by kappa (realised-on-forecast slope) before use. Matchup crosses are supplied by the caller from MatchupBook, which sees earlier games only.
 Limitations (stated, not hidden): overtime is a coin plus a 3 or 7 (not played out), penalties are no-plays that move the ball only, no end-of-half timeout / two-minute logic, no 2-point attempts, no coach-specific fourth-down or late-game clock management, no
 down-and-distance-specific yardage, kick returns folded into the start-of-drive bank. $0 data only; numpy only; chunked for memory.
+W180.3 (12_EXPLORATORY/nfl_sim_180/RESULT_W180_3.md): the list above still describes the default simulation. A played-out ending
+(class V4: late clock, fourth downs, two-point tries, overtime) is in this file for research and runs only when ``v4=`` is passed; it
+missed its bar. What PM_NFL_SIM_V4 turns on is a fitted correction on the winning margin (shape_v4.py) plus the team catch volume.
 """
 from __future__ import annotations
 
