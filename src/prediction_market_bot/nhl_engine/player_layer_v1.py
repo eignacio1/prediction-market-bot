@@ -472,7 +472,7 @@ def box_player_layer(store_root, seasons, *, season: int, team_ids: Mapping[str,
         stamp["player_layer"] = dict(stamp["player_layer"], timestamp=through.strftime("%Y-%m-%dT%H:%M:%SZ"), priced="each prop alone (GG-2155)",
                                      lineup={s: v[2] for s, v in sides.items()}, players_without_a_unique_code=unkeyed)
         if usage_stamp is not None:
-            stamp["player_layer"]["usage"] = usage_stamp
+            stamp["player_layer"].update(source=usage_stamp["model_id"], usage=usage_stamp)
         return dataclasses.replace(out, players=players, inputs_stamp=stamp)
 
     return layer

@@ -10,6 +10,7 @@ Nothing here reads the game being priced. Tonight's lines are not in the store, 
 from __future__ import annotations
 
 import dataclasses
+import json
 from pathlib import Path
 from typing import Mapping, Optional, Sequence
 
@@ -123,16 +124,48 @@ def skaters_with_usage(skaters, u: dict, priors: Optional[Mapping[int, tuple]] =
                                 prior=(priors or {}).get(int(s.pid))) for i, s in enumerate(skaters)]
 
 
+# ------------------------------------------------------------------------------------------------ young players (W181.3)
+MODEL_ID = "nhl_engine_player_layer_usage_v2"           # role (W180.5) plus a draft prior for young players with little history
+NEW_GAMES, NEW_AGE = 40, 25
+BIO = Path(__file__).with_name("young_skaters.json")    # {player id: [birth date, draft band]}, public NHL API 2026-12-25, born after mid 1999
+# (shooting_pct, shots_per_min, assists_per_min) of each group's first NEW_GAMES games, seasons before 2025-26 (12_EXPLORATORY/nhl_181/players.py)
+NEW_PRIORS = {("defense", "top10"): (0.0564, 0.07305, 0.01632), ("defense", "round1"): (0.0696, 0.0555, 0.0124),
+              ("defense", "rounds23"): (0.05211, 0.06269, 0.01159), ("defense", "later"): (0.04775, 0.06098, 0.00922),
+              ("forwards", "top10"): (0.10672, 0.12235, 0.01959), ("forwards", "round1"): (0.09618, 0.10698, 0.0138),
+              ("forwards", "rounds23"): (0.11845, 0.09814, 0.01334), ("forwards", "later"): (0.10294, 0.09846, 0.012)}
+
+
+def new_player_priors(box, season: int, group: Mapping[int, str]) -> dict:
+    """{pid: prior} of skaters 25 or under with under 40 games in this season and the one before, aged at the store's latest game. A player with no
+    birth date on file keeps the position prior."""
+    held = box[box["season"] >= season - 1].groupby("player_id").size().to_dict()
+    today = np.datetime64(box["start"].max().strftime("%Y-%m-%d"))
+    out = {}
+    for pid, (born, draft) in json.loads(BIO.read_text()).items():
+        p = int(pid)
+        if p in group and held.get(p, 0) < NEW_GAMES and (today - np.datetime64(born)) / np.timedelta64(365, "D") <= NEW_AGE:
+            prior = NEW_PRIORS.get((group[p], draft))
+            if prior:
+                out[p] = prior
+    return out
+
+
 def read_games(root, seasons, game_ids, goalies: set) -> dict:
     """``one_game`` of each id that has shifts in the store."""
-    import pandas as pd
+    import pyarrow as pa
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
     want, out = sorted(int(x) for x in game_ids), {}
     for s in seasons:
         f = Path(root) / f"shifts_{s}.parquet"
         if not f.exists():
             continue
-        sh = pd.read_parquet(f, columns=["game_id", "player_id", "team_id", "period", "start_s", "end_s"],  # ledger-read-ok: named games only
-                             filters=[("game_id", "in", want)])
+        ids, keep = pa.array(want), []          # a batch at a time: read whole, the season's shifts cost ~90 MB of the server's 300
+        for b in pq.ParquetFile(f).iter_batches(batch_size=65536, columns=["game_id", "player_id", "team_id", "period", "start_s", "end_s"]):
+            keep.append(b.filter(pc.is_in(b.column("game_id"), value_set=ids.cast(b.column("game_id").type))))
+        if not keep:
+            continue
+        sh = pa.Table.from_batches(keep).to_pandas()
         sh = sh.dropna().drop_duplicates(["game_id", "player_id", "period", "start_s"])
         sh = sh[(sh.end_s > sh.start_s) & (sh.period <= 11)]
         for gid, g in sh.groupby("game_id", sort=False):
@@ -157,6 +190,8 @@ def apply(root, seasons, box, sides: Mapping[str, tuple], league, season: int) -
     by_group = position_priors(box, season)
     group = dict(zip(skate.player_id.astype(int), skate["group"]))          # latest last
     priors = {p: by_group[g] for p, g in group.items() if g in by_group}
+    young = new_player_priors(box, season, group)
+    priors.update(young)
     out, stamp = {}, {}
     for side, (sk, gl, counts) in sides.items():
         have = sum(gid in games for v in history[side].values() for gid, _t in v)
@@ -165,5 +200,6 @@ def apply(root, seasons, box, sides: Mapping[str, tuple], league, season: int) -
             raise LookupError(f"usage_shifts_missing:{side}:{have}_of_{total}")
         u = usage([int(s.pid) for s in sk], history[side], games, half_life=PARAMS["half_life"], g=PARAMS["g"])
         out[side] = (skaters_with_usage(sk, u, priors), gl, counts)
-        stamp[side] = {"player_games_with_shifts": have, "of": total, "pp_from_shifts": u["pp"] is not None}
-    return out, league_with_usage(league), None, {"params": dict(PARAMS), "unit_rule": "recent games' unit", "linemates": False, "sides": stamp}
+        stamp[side] = {"player_games_with_shifts": have, "of": total, "pp_from_shifts": u["pp"] is not None,
+                       "new_player_priors": sum(int(x.pid) in young for x in sk)}
+    return out, league_with_usage(league), None, {"model_id": MODEL_ID, "params": dict(PARAMS), "unit_rule": "recent games' unit", "linemates": False, "sides": stamp}
