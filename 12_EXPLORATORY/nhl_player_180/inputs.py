@@ -12,6 +12,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from prediction_market_bot.nhl_engine import player_layer_v1 as PL  # noqa: E402
 from prediction_market_bot.nhl_engine.player_usage_nhl import WINDOW  # noqa: E402
@@ -73,7 +75,7 @@ def main(store: str, cache: str, season: int) -> None:
         rec["league"] = lg
         rec["p_so"] = lg_so
         out.append(rec)
-    with open(Path(cache) / f"inputs_{season}.pkl", "wb") as fh:
+    with open(safe_out((Path(cache) / f"inputs_{season}.pkl").resolve()), "wb") as fh:
         pickle.dump(out, fh)
     print(season, len(out), "games;", skipped, "skipped; league", round(lg.shooting_pct, 4), [round(x, 3) for x in lg.assist_split], "so", lg_so)
 

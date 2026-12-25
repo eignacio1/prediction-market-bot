@@ -1,8 +1,12 @@
 """W180.5 step 2: today's layer against what happened, skater by game. python3 yardstick.py CACHE OUT.md"""
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 
 def frame(cache):
@@ -54,6 +58,7 @@ def table(d, by):
 if __name__ == "__main__":
     d = frame(sys.argv[1])
     d["all"] = "all"
-    open(sys.argv[2], "w").write("# Yardstick: today's layer, skater by game (dressed and listed)\n\n" + "\n\n".join(
+    out = safe_out(Path(sys.argv[2]).resolve())
+    out.write_text("# Yardstick: today's layer, skater by game (dressed and listed)\n\n" + "\n\n".join(
         table(d, b) for b in ("season", "all", "role", "line", "pp_unit", "star_c")) + "\n")
-    print(open(sys.argv[2]).read())
+    print(out.read_text())

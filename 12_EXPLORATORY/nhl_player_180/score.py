@@ -9,6 +9,8 @@ from statistics import NormalDist
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from prediction_market_bot.quant.inference import cluster_bootstrap  # noqa: E402
 from prediction_market_bot.quant.multiplicity import holm  # noqa: E402
@@ -62,5 +64,5 @@ if __name__ == "__main__":
             for r in compare(b, o):
                 lines.append(f"| {r['event']} | {r['base']:.5f} | {r['new']:.5f} | {r['diff']:+.3f} | [{r['lo']:+.3f}, {r['hi']:+.3f}] | {r['p_holm']:.4f} | "
                              f"{r['got']:.4f} | {r['exp_base']:.4f} | {r['exp_new']:.4f} |")
-    Path(out).write_text("\n".join(lines) + "\n")
+    safe_out(Path(out).resolve()).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

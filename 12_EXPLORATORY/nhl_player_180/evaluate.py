@@ -6,6 +6,7 @@ version allocates the same goals. One output file per call.
 import dataclasses
 import glob
 import json
+import os
 import pickle
 import sys
 from pathlib import Path
@@ -13,12 +14,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from prediction_market_bot.nhl_engine import player_layer_v1 as PL  # noqa: E402
 from prediction_market_bot.nhl_engine.player_usage_nhl import league_with_usage, position_priors, usage  # noqa: E402
 
 
-STORE = "/Users/earlignacio/Documents/Claude/Projects/Prediction Markets/exp_output/NHL_EVENTS"
+STORE = os.environ.get("NHL_EVENTS_DIR", str(Path(__file__).resolve().parents[2] / "exp_output/NHL_EVENTS"))
 
 
 U = {}
@@ -108,4 +111,4 @@ def frame(cache, v, n, step, seasons, games, box):
 
 if __name__ == "__main__":
     cache, out, spec, n, step = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
-    frame(cache, json.loads(spec), n, step, [int(x) for x in sys.argv[6:]], *load(cache)).to_pickle(out)
+    frame(cache, json.loads(spec), n, step, [int(x) for x in sys.argv[6:]], *load(cache)).to_pickle(safe_out(Path(out).resolve()))

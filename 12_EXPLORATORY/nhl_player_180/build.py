@@ -11,6 +11,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from prediction_market_bot.nhl_engine.player_usage_nhl import one_game  # noqa: E402
 
@@ -38,7 +40,7 @@ def main(store: str, out: str, season: int) -> None:
                 cnt[sum(k in x for k in ("assist1PlayerId", "assist2PlayerId"))] += 1
         assists[int(gid)] = cnt
     Path(out).mkdir(parents=True, exist_ok=True)
-    with open(Path(out) / f"role_{season}.pkl", "wb") as fh:
+    with open(safe_out((Path(out) / f"role_{season}.pkl").resolve()), "wb") as fh:
         pickle.dump({"games": games, "assists": assists}, fh)
     tot = np.array(list(assists.values())).sum(axis=0)
     print(season, len(games), "games; regulation goals by assists 0/1/2:", tot.tolist(), (tot / tot.sum()).round(4).tolist(),

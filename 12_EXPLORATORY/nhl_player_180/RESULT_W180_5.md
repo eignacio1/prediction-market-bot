@@ -187,6 +187,11 @@ B. Nelson -8.2c, Broberg -7.9c, Hoglander -7.9c, Makar -7.8c. Too high: Ovechkin
 - If a side's recent games mostly lack shifts, the producer keeps the team draws and says why.
 - One game, every skater: `GAME_SHEET.md`.
 
+## Re-running the scripts
+
+Cache and output folders must sit inside `12_EXPLORATORY/` (use `nhl_player_180/out/`, not in git). Set `NHL_EVENTS_DIR` to the event store. The
+numbers here were made with a cache outside the folder, before this rule was applied to the scripts; the arithmetic is unchanged.
+
 ## Not verified
 
 - The store has no shifts for 74 regular-season games, 2026-10-13 to 10-22. Not fetched again.
