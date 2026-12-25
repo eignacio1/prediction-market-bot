@@ -158,7 +158,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2172 — OPEN · HIGH _(auto)_: the live NBA engine asks "who is out?" about last season's rosters
 - GG-2181 — OPEN · MEDIUM _(auto)_: the NBA props roster keeps traded and long-gone players on a team
 - GG-2176 — OPEN · MEDIUM _(auto)_: the NBA lineup reader drops every row of Muse's current file
-- GG-2188 — OPEN · MEDIUM _(auto)_: the NBA prop arms that match on initial and surname never price players with accented names
+- GG-2190 — OPEN · MEDIUM _(auto)_: the NBA prop arms that match on initial and surname never price players with accented names
 
 ## NHL (13)
 

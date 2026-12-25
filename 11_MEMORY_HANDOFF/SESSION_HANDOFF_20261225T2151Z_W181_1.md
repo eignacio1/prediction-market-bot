@@ -6,13 +6,13 @@ tier: STANDARD
 timestamp: 2026-12-25T21:51:13Z
 commit: a2fb006
 one_line_summary: W181.1: NBA morning price built (OFF); prop quotes priced 403->543 of 546; late-season minutes add nothing
-gg_touched: GG-2188
+gg_touched: GG-2190
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: DEPTH
 gap_measure: D4 (NBA)
 gap_delta: replay quotes priced 403 -> 543 of 546 (12_EXPLORATORY/nba_181/REPLAY.json); gap to Kalshi 2025-26 offline refit 2.92 -> 2.67 points, not applied live (AFTER.json)
-pattern_sweep: accented-name matching; grep _norm_surname src/ -> main NBA prop arm and its readers share it (frozen, GG-2188, not changed); V2 matcher fixed
+pattern_sweep: accented-name matching; grep _norm_surname src/ -> main NBA prop arm and its readers share it (frozen, GG-2190, not changed); V2 matcher fixed
 surface_delta: 0 running components; one new switch PM_NBA_NO_REPORT_PRICE, OFF
 -->
 
@@ -33,7 +33,7 @@ No box keys. Nothing installed. Switching `PM_NBA_NO_REPORT_PRICE` on needs the 
 
 ## OPEN FOR THE WINDOW
 - Weights: form 0.586, stakes 0.781, home b2b -2.334, away b2b 1.996, worth 0.584 for `season_shift_weights.json`. Apply with player worth or not at all.
-- GG-2188: frozen prop arm drops accented names.
+- GG-2190: frozen prop arm drops accented names.
 - Follow-ups: this season's positions live; traded players on the team side; why the morning price beats the with-report price.
 
 ## NOT VERIFIED

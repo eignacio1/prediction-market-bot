@@ -99,4 +99,4 @@ With the report's later outs as well: 4. Those outs are not known four hours out
 - 2025-26 has been read many times; no line here rests on it alone.
 
 ## Also found
-GG-2188: the main NBA engine prop arm (frozen) cannot match accented names. Not changed.
+GG-2190: the main NBA engine prop arm (frozen) cannot match accented names. Not changed.
