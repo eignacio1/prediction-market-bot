@@ -11,7 +11,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "12_EXPLORATORY")]
+from _fence import safe_out  # noqa: E402
 from run_board_challenger import KALSHI  # noqa: E402
 
 GAME = ("GAME", "SPREAD", "TOTAL", "TEAMTOTAL")
@@ -34,6 +35,6 @@ for ser in SERIES:
     out += [{"ticker": m["ticker"], "event_ticker": m["event_ticker"], "series_ticker": ser, "yes_bid_dollars": m.get("yes_bid_dollars"),
              "yes_ask_dollars": m.get("yes_ask_dollars")} for m in ms]
     time.sleep(1)
-json.dump({"saved_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "calls": calls, "counts": counts, "markets": out},
-          open(Path(__file__).with_name("slate_nba_nhl.json"), "w"), separators=(",", ":"))
+safe_out("whole_board_180/slate_nba_nhl.json").write_text(json.dumps({"saved_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "calls": calls, "counts": counts, "markets": out},
+                                                              separators=(",", ":")))
 print(calls, counts)
