@@ -29,8 +29,8 @@ Spread and total are the game's closing line from nflverse, public before kickof
 
 ## Models (per sport; every model is fit per stat, with the same 12 facts)
 - M0: a level shift per stat (in every model).
-- M1, single facts: ridge on each fact's bins (up to 5), penalty from {10, 30, 100, 300, 1000}; then boosted one-split trees on what is left (learning rate 0.02, minimum leaf {200, 500}, rounds {0..600 by 50}).
-- M2: M1 + boosted trees of depth {2,3,4} on M1's residual (learning rate 0.02, minimum leaf {200, 500}, rounds {50..600 by 50}). At least 50 rounds, so the judge always has a correction to read.
+- M1, single facts: ridge on each fact's bins (up to 5), penalty from {10, 30, 100, 300, 1000}; then boosted one-split trees on what is left (learning rate 0.05, minimum leaf {200, 500}, rounds {0..250 by 25}).
+- M2: M1 + boosted trees of depth {2,3,4} on M1's residual (learning rate 0.05, minimum leaf {200, 500}, rounds {25..250 by 25}). At least 50 rounds, so the judge always has a correction to read.
 - Settings are picked on the choose season, one set per sport over its stats; then M1 and M2 are refit on fit + choose.
 - Correction d = M2 - M1.
 
@@ -41,7 +41,9 @@ beta in z - M1 = a_stat + beta*d, on the judge rows, 95% interval clustered by g
 Worth having: 1c on the quotes it touches (0.025 sd at a line near the mean). Before the judge outcomes are read, `power.py` prints for each sport's own rows the chance of finding a planted three-fact pattern, learned by the whole pipeline, at 0.5c, 1c, 2c and 3c. A "no" closes only effects at or above the size found 80% of the time.
 
 ## Shuffle check
-Changes made before any model was fit (same day): per-stat fitting and the one-split step in M1, so a single fact cut finer or differing by stat is not counted as a combination; a constant in the NFL sd. The planted pattern is on fact-shuffled rows (game clustering kept), rms size over all rows as in `power_compound.py`, 20 runs a size.
+Changes made before any model was fit (same day): per-stat fitting and the one-split step in M1, so a single fact cut finer or differing by stat is not counted as a combination; a constant in the NFL sd. The planted pattern is on fact-shuffled rows (game clustering kept), rms size over all rows as in `power_compound.py`, 10 runs a size.
+
+Speed change, also before any judge run: one timing run per sport on fact-shuffled, planted rows took 5 minutes together, so learning rate went from 0.02 to 0.05, rounds to at most 250, and power runs from 20 to 10 a size.
 
 20 runs: fact vectors permuted among players of the same date and stat in all seasons, whole pipeline refit, judged the same way. Expect about 1 in 40 above zero.
 

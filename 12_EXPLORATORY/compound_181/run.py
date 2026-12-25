@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from prediction_market_bot.quant.multiplicity import holm  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-LAMS, LEAVES, ROUNDS, DEPTHS = (10, 30, 100, 300, 1000), (200, 500), tuple(range(50, 601, 50)), (2, 3, 4)
+LAMS, LEAVES, ROUNDS, DEPTHS = (10, 30, 100, 300, 1000), (200, 500), tuple(range(25, 251, 25)), (2, 3, 4)
 SPORTS = ("nba", "nfl")
 
 
@@ -57,7 +57,7 @@ def ridge(O, z, fit, lam):
 
 def boost(X, r, fit, depth, leaf):
     """Staged predictions on every row at each round count in ROUNDS."""
-    m = HGB(max_depth=depth, max_leaf_nodes=None, learning_rate=0.02, min_samples_leaf=leaf, max_iter=ROUNDS[-1],
+    m = HGB(max_depth=depth, max_leaf_nodes=None, learning_rate=0.05, min_samples_leaf=leaf, max_bins=63, max_iter=ROUNDS[-1],
             early_stopping=False, random_state=0).fit(X[fit], r[fit])
     keep = set(ROUNDS)
     return {i + 1: p for i, p in enumerate(m.staged_predict(X)) if i + 1 in keep}, m
@@ -160,7 +160,7 @@ def one_run(job):
 def main():
     mode, tdir = sys.argv[1], sys.argv[2]
     if mode == "power":
-        jobs = [(tdir, sp, seed, c) for c in (0.5, 1.0, 2.0, 3.0) for sp in SPORTS for seed in range(20)]
+        jobs = [(tdir, sp, seed, c) for c in (0.5, 1.0, 2.0, 3.0) for sp in SPORTS for seed in range(10)]
         with Pool(7) as pool:
             res = pool.map(one_run, jobs, chunksize=1)
         out = {sp: {str(c): round(float(np.mean([lo > 0 for s, cc, _, lo in res if s == sp and cc == c])), 2)
