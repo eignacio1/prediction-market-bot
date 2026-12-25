@@ -10,7 +10,7 @@
 
 **Purpose:** The authoritative, actionable delivery plan. Maps work to phases, owners, and milestones. Updated at each gate and weekly during active phases.  
 **Owner (role):** Execution Lead (EL)  
-**Last reviewed:** 2026-12-23T06:09:28Z (W173.4 — W173.4 entry schedule: post-then-take beats take-at-6h in 5 of 8 cells, pooled +0.50c worst bound (exploratory)) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261223T0609Z_W173_4.md` for full session detail.
+**Last reviewed:** 2026-12-24T17:45:00Z (W177.2 — W177.2: one score from 13 reasons failed held out (-3.97c, placebo p 0.97); built OFF, no route changes) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261224T1745Z_W177_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `04_EXECUTION/PLAN_ARCHIVE.md` § Last Reviewed Chain Archive.

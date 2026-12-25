@@ -1,6 +1,6 @@
 # Window rules: what the strategic window obeys
 
-**Last reviewed:** 2026-12-21 (SW-11 rules cleanup; operator 12-21 15:58 PT: "proceed with rules cleanup. Don't fuck it up"). DOCTRINE.md wins
+**Last reviewed:** 2026-12-24 (SW-12: rule 2, whose words) · 2026-12-21 (SW-11 rules cleanup; operator 12-21 15:58 PT: "proceed with rules cleanup. Don't fuck it up"). DOCTRINE.md wins
 over everything here.
 
 **Why the list is short** (operator 12-18 22:46 PT): "The biggest issue is the more the rules list grows -- the higher likelihood you guys just
@@ -21,6 +21,8 @@ don't apply any of them. It's the same as almost having no rules." So:
 2. **Own the window's mistakes.** Log each one in `WINDOW_ERROR_LOG.md` the moment you learn it, then fix it in this window (operator
    12-21 15:54 PT: "I need YOU to fix the mistakes that you made in your window, not leave it for another SW to pick up for you"). If he has
    to raise the same thing a third time, that is a logged error.
+   **His words are his; your proposals are yours.** When he answers a list with one yes, record each item as "the window proposed, he approved", in the log, in doctrine and when you speak to him. Doctrine never
+   carries a proposal as his ruling (W157).
 
 3. **Results first.** Every block moves the end state and ends in rows or a number. The end state:
    - one engine per sport pricing the whole board;

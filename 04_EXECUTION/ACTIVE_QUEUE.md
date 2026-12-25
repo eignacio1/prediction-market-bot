@@ -186,7 +186,7 @@ END OF GAP BURNER
 
 **Whole-project view, rows moved:** DEPTH engines (178.1, 178.2, 178.3, 178.5, 178.6), DEPTH Muse and qualitative (178.5: hockey injuries), RUNNING (178.4), PROOF (178.4: the nightly score). SW-12 goal 3 (one NBA path end to end), and its copy to two sports.
 
-**Pushback:** (1) DOCTRINE §7 pauses engine work aimed only at beating the mid to Wave 180. This wave improves the engine, so say plainly why it is allowed: the engine is an input to every tree, every prop, parlay and in-game price is drawn from it, and from February to April it sits 5 to 12 points from Kalshi on four to nine teams a month. It leans on §7's exemption for engines that are tree inputs; Earl can object. No block is judged on profit and none may claim it. (2) The lead came from 2025-26, so 2025-26 cannot prove it. The three earlier seasons judge; 2025-26 is
+**Pushback:** (1) This wave improves the engine because every tree, prop, parlay and in-game price is drawn from it, and from February to April it sits 5 to 12 points from Kalshi on four to nine teams a month. No block is judged on profit and none may claim it. (2) The lead came from 2025-26, so 2025-26 cannot prove it. The three earlier seasons judge; 2025-26 is
 shown beside them and labelled; February to April 2027 is the real test and 178.4 builds what will score it. (3) A better engine is still behind Kalshi in every month after January even with the pilot's fix (14.7 points of error against 14.0). Expect a smaller gap, not a winning bet. (4) Left out: MLB (sizing, Wave 179), the Syndicate32 teardown (EL-08, longest wait on Earl's list; first candidate for 179), bets that act on this (177.2's
 score failed; there is nothing honest to route yet).
 **Connector:** 178.4: one module adds 178.1, 178.2 and 178.3 to the board's means, so every line and prop moves together.
@@ -485,7 +485,7 @@ END OF BLOCK
 
 **Nothing open.** Ruled 2026-12-22 14:25 PT (operator: "Proceed with recommendations for those tactical matters that require operating decisions"), as recommended:
 
-1. **Main-line engine depth paused for Waves 171-180**, only for work whose sole goal is to beat the mid. Engines keep running, frozen tests keep running, PAM and factor splits continue. DOCTRINE §7.
+1. **WITHDRAWN 2026-12-24 (the window's proposal, never his words):** main-line engine depth paused for Waves 171-180, only for work whose sole goal is to beat the mid. Engines keep running, frozen tests keep running, PAM and factor splits continue. DOCTRINE §7.
 2. **Combo work before trade tape** for box memory and disk.
 3. **`archive_dense_install` shelved.** Both approvals below stand unused; it is not run.
 4. **Earned NFL spread leaf's closing line** is the last archived mid before kickoff (`12_EXPLORATORY/earned_leaf/AMENDMENT_2026-12-22_CLV_CLOSE.md`).

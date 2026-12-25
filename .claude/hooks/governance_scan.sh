@@ -23,4 +23,7 @@ if [ "$age" -lt 0 ]; then echo "GOVERNANCE SCAN — first run in progress (backg
 label="as of $(( age / 60 ))min ago"
 [ "$age" -gt "$STALE_S" ] && label="STALE — $(( age / 3600 ))h old; do not treat as current"
 [ "$refreshing" -eq 1 ] && label="$label; refresh running in background"
-echo "[cached governance scan — $label]"; cat "$OUT"; exit 0
+echo "[governance scan, alarms only — $label; full text: $OUT]"
+# SW-12 2026-12-24: the full 43 KB was printed on every prompt and its first 90 lines were bare status lines. Full scan unchanged on disk.
+python3 scripts/scan_brief.py "$OUT" 2>/dev/null || head -c 6000 "$OUT"
+exit 0

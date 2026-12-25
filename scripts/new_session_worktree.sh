@@ -51,9 +51,8 @@ cat <<EOF
 
 Then, inside it:
   • You are on your own branch  $BRANCH  — a physically separate checkout.
-  • Run the CLAUDE.md session-start protocol (Step 0 first):
-        scripts/claim_session.sh "<one-line focus>" "<T-/GG-/ADR- range or TBD>"
-        bash .claude/hooks/session_guard.sh --session-start
+  • Check the ground, get the brief and claim, in one command:
+        python3 scripts/session_start.py W<block>      # or: task "<deliverable> FOR <measure>"
   • Commit early and often — do not accumulate large uncommitted state.
   • When done:
         git push -u origin "$BRANCH"     # then fast-forward-merge / PR into main
