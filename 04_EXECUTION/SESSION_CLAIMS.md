@@ -1963,3 +1963,22 @@
 | 2026-12-24T17:56:59Z | W177.2 | MERGED: NO — PR #915, branch `session/20261224T150253Z-w177-2-reason-score` (HEAD 6b37bd0) awaiting the window. CORRECTS the 17:56:38Z "CLOSED" row, which is false (written from a main checkout) — score from 13 reasons failed held out; built OFF, no route changes. |
 | 2026-12-25T00:16:54Z | W178.2 | W178.2 NBA season-stakes states (playing/shut down/safe/desperate) + margin/total shift. PURPOSE: DEPTH D5(b) new factor class |
 | 2026-12-25T00:17:22Z | TBD | W178.4 season shifts join + NBA nightly Kalshi score. PURPOSE: PROOF P1, RUNNING R1 |
+| 2026-12-25T00:17:39Z | W178.5 | STANDARD — W178.5 NHL who-plays: skater value and a goals shift, behind PM_NHL_WHO_PLAYS (OFF) — FOR D4 — one deliverable: RESULT_W178_5.md |
+| 2026-12-25T00:17:56Z | W178.1 | STANDARD: W178.1 NBA team strength that moves with the season — one deliverable: RESULT_W178_1.md. PURPOSE: DEPTH D4 |
+| 2026-12-25T00:18:10Z | GG-2181, GG-2180 | W178.3 NBA player value x absence on margin/total; moved-player roster switch. PURPOSE: DEPTH D4 |
+| 2026-12-25T00:19:15Z | W178.6 | STANDARD — W178.6 NFL Week 17/18 stakes states + starters' snap share — FOR D5(b) — one deliverable: RESULT_W178_6.md + season_stakes_nfl.py |
+| 2026-12-25T01:03:58Z | W178.2 | MERGED: NO — PR #917, branch `session/20261225T001637Z-w178-2-season-stakes` awaiting merge (HEAD 5748bbe) — season-stakes shift failed by a hair (margin -2.23 [-4.67, +0.007]); built, adds nothing, parked |
+| 2026-12-25T01:04:43Z | W178.1 | CLOSED — merge confirmed, HEAD (0ca0e39) is ancestor of origin/main — W178.1: moving NBA team rating passes its rule (-2.11 vs l25 -1.37 sq err); ships OFF; PR #918 OPEN, not merged. |
+| 2026-12-25T01:11:38Z | W176.6 | CLOSED — W176.6: one permit per demo order behind PM_ORDER_PERMIT (default off), props in exposure model, box replay (commit `67c58ca`) |
+| 2026-12-25T01:11:38Z | W176.5 | CLOSED — W176.5: scorer resting bid: give-up -0.33c, gap +2.1c (new games -2.7c); no pull rule beat none; stream stays OFF (commit `4961a38`) |
+| 2026-12-25T01:11:39Z | W176.3 | CLOSED — W176.3 floor table built; in-game floor leaf closed (mid move toward the gap 0.00c [-0.37,+0.37]); no bet (commit `f1008a5`) |
+| 2026-12-25T01:11:40Z | W176.4 | CLOSED — W176.4: NBA prop rows carry type, role, who is out; teammate price test not cleared, so NO_BET logged. (commit `3187839`) |
+| 2026-12-25T01:11:41Z | W176.2 | CLOSED — W176.2: NBA rest-of-game draws beat the walk at 5 of 5 checkpoints, not the price; PM_NBA_PERIODS default OFF. (commit `61085c7`) |
+| 2026-12-25T01:11:42Z | W176.1 | CLOSED — W176.1: Kalshi live reader, NFL source and NBA in-game recorder built OFF; scores match 60/60; feed speed not shown (commit `361a127`) |
+| 2026-12-25T01:11:42Z | W177.4 | CLOSED — W177.4 paper stake by evidence built, default OFF; passes its rule but loses in every planted world (floor) (commit `55654d3`) |
+| 2026-12-25T01:11:43Z | W177.1 | CLOSED — W177.1: NBA who-plays built OFF; recovers 83% spread, 88% team-total of the study gain on 2025-26 (commit `see PR head`) |
+| 2026-12-25T01:11:44Z | W177.3 | CLOSED — W177.3: no exit rule beat betting less (550 NBA games); HOLD per kind; exit manager built OFF, close_position added. (commit `c8d55a9`) |
+| 2026-12-25T01:11:45Z | W177.5 | CLOSED — W177.5: NBA in-play price and recorder ready, not installed; floor added nothing on 1,321 games, logged beside it (commit `837d98b`) |
+| 2026-12-25T01:11:46Z | W177.6 | CLOSED — W177.6 shot matchup: points and threes do not move (fitted weight 0); rebounds gain 0.2%; switch ships OFF (commit `d3e1eb4`) |
+| 2026-12-25T01:11:46Z | W177.2 | CLOSED — W177.2: one score from 13 reasons failed held out (-3.97c, placebo p 0.97); built OFF, no route changes (commit `491aa24`) |
+| 2026-12-25T01:15:06Z | W178.6 | MERGED: NO — PR #919, branch `session/20261225T001823Z-w178-6-nfl-stakes` awaiting merge (HEAD 33a6915) — NFL Week 17/18 stakes states and snap share: rule passed (Week 18); built OFF, hook and Monday rerun needed |

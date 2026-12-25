@@ -49,7 +49,15 @@ BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 HEAD_SHORT="$(git rev-parse --short HEAD)"
 NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
-if git merge-base --is-ancestor HEAD origin/main 2>/dev/null; then
+# SW-12 2026-12-24: this row is written from a clean checkout of main, where HEAD is always an ancestor, so W177.2, W177.5 and W178.1 were
+# recorded "CLOSED - merge confirmed" with their PRs open. If a pushed session branch named for the task is not on main, that is the answer.
+SLUG="$(printf '%s' "$TASK_ID" | tr '[:upper:].' '[:lower:]-' | tr -cd '[:alnum:]-')"
+git fetch --quiet origin '+refs/heads/session/*:refs/remotes/origin/session/*' 2>/dev/null || true
+OPEN_BRANCH="$(git for-each-ref --no-merged origin/main --sort=-committerdate --format='%(refname:short)' 'refs/remotes/origin/session/*' 2>/dev/null | grep -E -- "-${SLUG}(-|$)" | head -1 || true)"
+if [ -n "$OPEN_BRANCH" ]; then
+  STATE="MERGED: NO — branch \`${OPEN_BRANCH#origin/}\` awaiting merge (HEAD $(git rev-parse --short "$OPEN_BRANCH") not on origin/main)"
+  echo "MERGE_CHECK: NO — ${OPEN_BRANCH#origin/} is not on main; writing a 'MERGED: NO' row."
+elif git merge-base --is-ancestor HEAD origin/main 2>/dev/null; then
   STATE="CLOSED — merge confirmed, HEAD (${HEAD_SHORT}) is ancestor of origin/main"
   echo "MERGE_CHECK: YES — writing CLOSED row."
 else

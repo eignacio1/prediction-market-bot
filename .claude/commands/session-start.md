@@ -1,53 +1,47 @@
-# /session-start — concurrent-safe session bootstrap (GG-082 / GG-101 / Step 0)
+# /session-start: open a session
 
-Run this at the very start of every session, BEFORE any other work.
+**Rewritten 2026-12-24** (SW-12; operator 17:09 PT: "its outdated, and just like our newly updated /session-end protocol, it needs to get caught up to the current state and scale of our project"). The July to December text is archived verbatim in `00_ADMIN/RULES_ARCHIVE_2026-12-21/session-start_until_2026-12-24.md`.
 
-## What it does
-1. **Guard** — reports whether you are isolated (own worktree/branch) or in the shared `main` tree, HEAD-vs-`origin/main` drift, other sessions' recent claims, and any foreign uncommitted state you could sweep into a commit.
-2. **Claim** — atomically appends your row to `04_EXECUTION/SESSION_CLAIMS.md` and pushes it (rebase-retry) so your T-/GG-/ADR- range is reserved through `origin` before you touch anything.
+**What it is for.** Six terminals start at once from one wave. Each needs to know, in two minutes: am I on safe ground, what is my block, who else is running, where is the data. Everything else is the window's job.
 
-## Steps
+**Budget:** 5 minutes and about 3% of context. The old start printed 140 KB of history first.
+
+## A terminal with a block (the normal case)
 ```bash
-# 0a — if another session may be active, isolate first (recommended):
-scripts/new_session_worktree.sh "<short-focus-slug>"
-#      then cd into the printed worktree path.
-
-# 0b — guard + atomic claim (run from your session's tree):
-bash .claude/hooks/session_guard.sh --session-start   # refuses a checkout >200 commits behind origin/main (GG-2054); warns, does not refuse, if the fetch fails
-scripts/claim_session.sh "<TIER: MICRO|STANDARD> — <the ONE deliverable> — FOR <measure, e.g. D3 or E1, or PLUMBING> — <one-line focus>" "<T-/GG-/ADR- range or TBD>"
+scripts/new_session_worktree.sh "w178-1-team-form"     # block id first, then two words; cd into the path it prints
+python3 scripts/session_start.py W178.1                # checks, one-page brief, claim
 ```
-**Purpose before work (Hard Rule 12, 2026-10-09).** The claim names the distance-to-optimum measure the session is FOR
-(CLAUDE.md § "What winning looks like" → "Distance to optimum"; current values in the RUNNING SITREP of `04_EXECUTION/ACTIVE_QUEUE.md`). If you cannot say which
-measure your task moves, or that it is PLUMBING, stop and ask before doing anything.
-**Declare the tier and the single deliverable in the claim string itself (Hard Rule 11, T-434).**
-One session = one deliverable = one merge. If you find a defect outside that deliverable's
-scope, register a GG-/T-NNN and STOP — do not fix it in-session. If the task as written reads
-as more than one session, say so now and propose the split before doing any work.
-Hand off at ~60% context (Hard Rule 8), not 80% — session-end is itself expensive and starting
-it late produces a compaction loop.
+The branch name must start with the block id (`w178-1-...`): the close-out finds your branch by it.
 
-## Then — Tier 1 state retrieval (ADR-0041)
+**If it says STOP, stop.** It refuses only what loses work: the shared main folder, a base more than 200 commits old, a block that is not on main, or one another terminal has claimed or finished. `--again` is for a terminal that died, not for a warning you disagree with.
 
-Before CLAUDE.md Step 1, load current project state via the delta-first path, not a blind full read:
+**Then read, in this order, and nothing else first:**
+1. Your block and the wave header, at the line numbers the brief prints. The header holds the pass rule, the Seals, Dependencies and who owns which file.
+2. `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md` (one page) and the METHODS sections your block names.
+3. The files under the block's `Inputs` and `READ FIRST`.
 
+CLAUDE.md is already loaded. Do not read `DECISION_LOG.md`, `TODO_NEXT.md`, `MEMORY_BANK.md` or the full queue: search them for a name when you need one (Hard Rule 10 still holds: re-read a shared file fresh before you write to it).
+
+**Before any code, two minutes of doubt:**
+- Does every input exist and say what the block says it says? Open it. A block can be wrong; tell the window in your handoff and take the nearest honest path.
+- Has this been done? `git grep` the idea in `12_EXPLORATORY/` and `HYPOTHESIS_DOCTRINE.md`. If yes, start from it.
+- Can the live system feed what I am about to build? If the server never stores an input, say so now.
+
+**Then** commit the Expert sheet, and build. One session, one deliverable (Hard Rule 11). A defect outside it gets a gap if it matters now, or a backlog line. If the block is bigger than one session, say so at the start and name the part you will finish. At the end, or at about 60% context: `/session-end`.
+
+## A session without a block
 ```bash
-if [ -s 04_EXECUTION/.last_session_checkpoint ]; then
-  # GG-103 (2026-07-15): file is now an append-only log (checkpoint<TAB>timestamp<TAB>slug
-  # rows, merge=union in .gitattributes) — read only the LAST row's first field, not the
-  # whole-file content, since concurrent sessions may each have appended their own row.
-  scripts/session_delta.sh "$(tail -n 1 04_EXECUTION/.last_session_checkpoint | cut -f1)"
-else
-  echo "No checkpoint on file — falling back to full reads."
-fi
+python3 scripts/session_start.py task "<the one deliverable> FOR <measure, e.g. D4 or E1, or PLUMBING>"
 ```
+No measure, no claim (Hard Rule 12).
 
-- **If the checkpoint file exists and `session_delta.sh` runs clean:** read its output (Tier 1 diff since checkpoint + dense state artifact — both ledgers' bankroll, open GGs, last 3 EXP-0xx deltas, GG-004 gate progress). This replaces a full read of `MEMORY_BANK.md` / `TODO_NEXT.md` / `DECISION_LOG.md` for routine session starts.
-- **If the checkpoint is missing, stale (script errors), or this is the first session after a long gap:** fall back to full reads of `11_MEMORY_HANDOFF/MEMORY_BANK.md`, `04_EXECUTION/TODO_NEXT.md`, and `03_DECISIONS/DECISION_LOG/DECISION_LOG.md` as before — the delta path is an optimization, not a replacement of ground truth when it can't run.
-- **Hard Rule 10 applies unconditionally regardless of which path you took**: before *writing* to any shared nav file, diff it against live `HEAD` or re-read it fresh — a delta computed at session-start is not a substitute for a pre-write re-read later in the session.
+## The strategic window
+```bash
+python3 scripts/session_start.py window
+```
+Prints what landed and was decided since the last landing, terminals running, open PRs and the window's last four mistakes. Then CLAUDE.md § "Window start".
 
-Proceed to CLAUDE.md Step 1–4 and the ARE-WE-COMPROMISED checks.
-
-Reminders while working:
-- Commit early and often. In the shared `main` tree, commit ONLY your own files, path-scoped (`git commit <file> …`). Never `git add -A` / `git commit -a` / unscoped `git stash` / `reset --hard` / `checkout -- <foreign>` / `clean -fd`.
-- Re-read (or `git diff HEAD`) any shared nav file before writing to it (Hard Rule 10).
-- macOS has no `timeout` binary (GG-352): a snippet that uses it exits 127, which reads as "check found nothing". Use `gtimeout` (`brew install coreutils`) or `python3 -c` with `subprocess.run(..., timeout=N)`.
+## While you work
+- Commit your own files by path, early. Never `git add -A`, `commit -a`, `stash`, `reset --hard`, `clean`, or a force-push.
+- Downloads go in the main folder's `exp_output/`, which survives your worktree. Two waves lost raw files that lived in a deleted one.
+- macOS has no `timeout`: use `gtimeout` or `subprocess.run(..., timeout=N)` (GG-352).
