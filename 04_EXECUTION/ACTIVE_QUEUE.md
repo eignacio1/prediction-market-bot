@@ -399,7 +399,7 @@ Handoff (/session-end): the cause of the lean, how much of the gap to Kalshi the
 END OF BLOCK
 ```
 
-### W179.6 — PULLED before it was sent (operator 12-24 18:58 PT)
+### Block 179.6: PULLED before it was sent (operator 12-24 18:58 PT)
 
 > Operator: "6 is confusing, do we even have enough research on our pricing models to justify testing it on the market (individual investors)? I feel like you keep strategically designing things backwards"
 

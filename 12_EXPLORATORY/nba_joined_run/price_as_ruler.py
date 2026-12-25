@@ -1,5 +1,13 @@
-import re,numpy as np,pandas as pd
-src=open('12_EXPLORATORY/nba_season_shifts/joint_fit.py').read().split("rng=")[0]; exec(src)
+"""EXPLORATORY. Our NBA price graded against Kalshi price instead of the result (window, 2026-12-24). Prints only. See PRICE_AS_RULER.md."""
+import re
+import numpy as np
+import pandas as pd
+D='12_EXPLORATORY/'
+t=pd.read_csv(D+'nba_joined_run/season_table.csv.gz',dtype={'game_id':str}).sort_values(['date','game_id'])
+for k,f in dict(form='nba_team_form',stakes='nba_season_stakes',value='nba_player_value').items():
+    s=pd.read_csv(D+f+'/shift.csv.gz',dtype={'game_id':str}); s['game_id']=s.game_id.str.lstrip('0').str.replace('.0','',regex=False); t['game_id']=t.game_id.str.lstrip('0'); t=t.merge(s.rename(columns={'shift_margin':k,'shift_total':k+'_t'}),on='game_id',how='left')
+t=t.fillna({c:0 for c in t if c.split('_')[0] in('form','stakes','value')})
+t['res']=t.margin-t.eng_margin; t['rt']=t.total-t.eng_total
 k=t[t.kalshi_margin.notna()].copy(); k['tgt']=k.kalshi_margin-k.eng_margin
 print(len(k),'sd result-eng',k.res.std().round(2),'sd kalshi-eng',k.tgt.std().round(2),'info ratio',round((k.res.std()/k.tgt.std())**2,1))
 def ols(y,X):
