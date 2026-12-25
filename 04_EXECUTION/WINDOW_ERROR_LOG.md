@@ -894,3 +894,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Pattern:** SHAPE. 179.6 used our price as the guard for market offers, and 179.1 step 5 re-ran the betting tree, while our NBA price still sits 3.8 points from Kalshi's after the join. Operator 18:58 PT: "you keep strategically designing things backwards". Waves 171 to 176 had the same order.
 - **Second cause, found on his question:** every model change was graded on game results, the noisiest ruler we have. On the same 896 games form reads t 4.3 against results and 13.7 against Kalshi's price. Real gains kept coming back "marginal".
 - **Fix, now in force:** model first. No betting test in a sport until its price is as close to results as Kalshi's. Model changes are graded against the pre-game price as well as the result. The next wave is built from the ranked list of what our prices still miss.
+
+## W161 - 2026-12-25 03:25Z (SW-12) - Told Earl the football player model ignores injuries and was never graded
+- **Pattern:** UNVERIFIED. I read one docstring. W168.4 built the injured-teammate step (OFF), and the v1 layer was graded on 2025 and failed four yardage stats. Corrected to him the same evening; the auditor caught it.
+- **Fix:** before calling something missing, grep for its switch and its result file, not the module's notes.

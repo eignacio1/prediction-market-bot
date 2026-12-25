@@ -182,18 +182,18 @@ END OF GAP BURNER
 - **179.3** Hockey: the whole price, and why it fades.
 - **179.4** Football: Week 18, the playoffs, and the shape around the line.
 - **179.5** Baseball: ready for March, with the recipe that worked.
-- **179.6** PULLED before sending: it tested bets on a price that is not good enough yet.
+- **179.6** The football player model, built properly (replaces the pulled house-side block).
 
-**Whole-project view, rows moved:** DEPTH engines (179.1, 179.3, 179.4, 179.5), DEPTH PAM and filters (179.2), EXECUTION (179.2, 179.6), RUNNING (179.1 and 179.2 end switch-ready), MLB (179.5, first work since 173.3).
+**Whole-project view, rows moved:** DEPTH engines (179.1, 179.3, 179.4, 179.5, 179.6), DEPTH PAM and filters (179.2), EXECUTION (179.2), RUNNING (179.1 and 179.2 end switch-ready), MLB (179.5, first work since 173.3).
 
-**Pushback:** (1) The better NBA price is still behind Kalshi. 179.1 is allowed to find that no bet opens; that is a routing answer, not a reason to stop. (2) 179.6 follows three earlier house-side tests that were undecided or lost. It earns a block because none of them used our own price to decide when NOT to quote, and it stops at its first gate if that adds nothing. (3) Baseball in December is for the calendar: 173.3 showed the engine adds nothing to Kalshi's price today, and March is too late to find out why. (4) Left out: the Syndicate32 teardown (EL-08), still UNTOUCHED; it needs public pages read, not a terminal, and the window does it.
+**Pushback:** (1) The better NBA price is still behind Kalshi. 179.1 is allowed to find that no bet opens; that is a routing answer, not a reason to stop. (2) 179.6 improves a model with three weeks of season and the playoffs left; most of its use is next season, and the method carries to basketball and hockey players. (3) Baseball in December is for the calendar: 173.3 showed the engine adds nothing to Kalshi's price today, and March is too late to find out why. (4) Left out: the Syndicate32 teardown (EL-08), still UNTOUCHED; it needs public pages read, not a terminal, and the window does it.
 **Connector:** none needed. Each block ends in its own sport's path, so no landing step has to add pieces together.
 **Directives:** D-01, D-04, D-06, D-07, D-08, D-09, D-11, D-28, D-34 to D-37.
-**Earl's list:** EL-09 ("buddy off his phone", 179.6), EL-10 (SHRUNK: pipes feeding each other; 179.2 runs PAM and matchup filters into a props row for the first time), EL-06 (PAM, 179.2), EL-11 (179.1, 179.3, 179.4). Not moved: EL-08 (UNTOUCHED, with the window), EL-04, EL-05 (his timing).
-**Audit:** read-only audit agent, 12-24 19:00 PT, before sending: shape right, five FIX and one step REJECTED; every fix is in. The ones that mattered: the football block's largest step repeated two finished tests (our line against the closing line, W77.2 and W85) and is now a test of the shape around the line; the football board cannot price a playoff game today; the props fix sits in a file the block did not own and could have changed a frozen test's picks; 86 of the 421 basketball judge games have no joined price; the house-side block counted on twice the fills it will get.
+**Earl's list:** EL-10 (SHRUNK: pipes feeding each other; 179.2 runs PAM and matchup filters into a props row for the first time), EL-06 (PAM, 179.2), EL-11 (179.1, 179.3, 179.4). Not moved: EL-09 (waits for a better price), EL-08 (UNTOUCHED, with the window), EL-04; 179.6 lays the ground for EL-05 (the deep player tier).
+**Audit:** read-only audit agent, 12-24 19:00 PT, before sending: shape right, five FIX and one step REJECTED; every fix is in. The ones that mattered: the football block's largest step repeated two finished tests (our line against the closing line, W77.2 and W85) and is now a test of the shape around the line; the football board cannot price a playoff game today; the props fix sits in a file the block did not own and could have changed a frozen test's picks; 86 of the 421 basketball judge games have no joined price; the house-side block counted on twice the fills it will get. Replacement 179.6 audited 19:20 PT: six FIX, all in (the price collection would have taken hours as written; an injured-teammate step already existed; 2021 lines and the player id map were missing).
 **Already ours:** used: `season_table.csv.gz`, the W178 modules (`team_form.py`, `season_stakes.py`, `player_value.py`, `season_shifts.py`, `who_plays_nhl.py`, `season_stakes_nfl.py`), the NBA tree refit's saved quotes, the hockey yardstick and priced games, `nfl_schedule.csv`, the baseball store and 2026 quotes, the who-pays and posted-price replays. Not used, on purpose: `leaf_map.json` (173.7), the reason score (177.2), live NHL overs (174.4).
 
-**Pillars:** DEPTH (179.1, 179.3, 179.4, 179.5) · EXECUTION (179.2, 179.6). No PLUMBING block.
+**Pillars:** DEPTH (179.1, 179.3, 179.4, 179.5, 179.6) · EXECUTION (179.2). No PLUMBING block.
 
 **Dependencies:** none. Every block starts now and needs nothing from another. If Muse's past betting lines arrive in `backfill/`, nobody waits for them; the window uses them later.
 
@@ -214,7 +214,7 @@ END OF GAP BURNER
 | 179.3 | `src/prediction_market_bot/nhl_engine/who_plays_nhl.py`, `board_draws_v1.py`, new `src/prediction_market_bot/nhl_engine/team_form_nhl.py`, the NHL part of `box_sources.py` and `producers.py`, new `12_EXPLORATORY/nhl_price_179/` |
 | 179.4 | `src/prediction_market_bot/nfl_engine/season_stakes_nfl.py`, new `src/prediction_market_bot/nfl_engine/shape_v4.py`, `src/prediction_market_bot/nfl_engine/providers.py`, `forward_test.py` (season filter only), `scripts/nfl_build_snapshots.py`, `scripts/nfl_combo_shadow.py` (season filter only), `src/prediction_market_bot/decision_trees/filter_data/nfl_schedule.csv`, the NFL part of `box_sources.py` and `producers.py`, new `12_EXPLORATORY/nfl_price_179/` |
 | 179.5 | new `src/prediction_market_bot/mlb_engine/team_form_mlb.py`, new `12_EXPLORATORY/mlb_price_179/` |
-| 179.6 | new `src/prediction_market_bot/decision_trees/house_quote.py`, new `12_EXPLORATORY/house_side_179/` |
+| 179.6 | `src/prediction_market_bot/nfl_engine/v3_players.py`, new `src/prediction_market_bot/nfl_engine/player_usage.py`, new `12_EXPLORATORY/nfl_player_179/` |
 
 ---
 
@@ -399,11 +399,43 @@ Handoff (/session-end): the cause of the lean, how much of the gap to Kalshi the
 END OF BLOCK
 ```
 
-### Block 179.6: PULLED before it was sent (operator 12-24 18:58 PT)
+### W179.6 — THE FOOTBALL PLAYER MODEL, BUILT PROPERLY
 
-> Operator: "6 is confusing, do we even have enough research on our pricing models to justify testing it on the market (individual investors)? I feel like you keep strategically designing things backwards"
+```
+W179.6 - DEPTH - MODEL: Sonnet - ~2.5 h
+START: scripts/new_session_worktree.sh "w179-6-nfl-players", cd into it, then: python3 scripts/session_start.py W179.6
+PURPOSE: DEPTH D4, D1 (NFL). Our football player model is a sketch. By its own notes every receiver gets the same yards per catch and the defence does not matter. A first fix for injured teammates is built and switched off. An older version failed on passing, rushing and receiving yards, and the current one's player averages have never been graded against what players did. On touchdowns it is clearly worse than Kalshi's price. Build the real one: who is on the field, who gets the ball, how far he goes with it.
+EXPERT: the lead of NFL player projections at a sportsbook; would reject one catch length for a deep threat and a slot man, a backup's share that stays small when the starter is out, and a model graded only against its own older version.
+IF IT WORKS: receptions, receiving, rushing and passing yards and touchdowns are all priced from one player model that knows injuries, role and opponent, inside the same simulated game as the spread and total, ready for the playoffs. If a layer does not help: it is left out, the simpler version ships, and the result ranks what the model still misses.
+METHODS: M2 (volume before efficiency, shrink small samples), M1 (score the whole distribution), M10 (known before kickoff or it does not count), M9 (light enough for the server). Work as the leading expert in NFL usage projection.
+Inputs:
+- `src/prediction_market_bot/nfl_engine/v3_players.py` (read its docstring first: it lists every gap) and `src/prediction_market_bot/nfl_engine/player_layer.py` (`HALFLIFE`, `SHRINK_K`, `STATS`), and `roster_asof`, `nfl_game_draws` in `src/prediction_market_bot/nfl_engine/draws_adapter.py`. Repo read.
+- nflverse public files, seasons 2021 to 2026, from github.com/nflverse/nflverse-data/releases/download/: `stats_player/stats_player_week_<year>.csv`, `snap_counts/snap_counts_<year>.csv`, `injuries/injuries_<year>.csv`, `pbp/play_by_play_<year>.csv.gz` (target depth), `players/players.csv` (snap counts use `pfr_player_id`; this maps it to `gsis_id`), `schedules/games.csv` (closing spread and total; ours starts in 2022). About 25 downloads, 200 MB, 5 minutes. All answered on 12-24 for 2026. Save outside git.
+- `12_EXPLORATORY/scorer_props/rows.csv` and `12_EXPLORATORY/nfl_props_live/td_score.py`: 846 Kalshi touchdown prices for 2025 with outcomes, 544 of them priced by the old model. In git.
+- `12_EXPLORATORY/nfl_props_shape/` (`RESULT_W163_2.md`, `collect.py`, `score.py`): how Kalshi's 2025 player ladders were collected and scored. The prices were never committed: look first for `out/nfl_*of*.jsonl` on this Mac (main project and other worktrees). If they are gone, copy `collect.py` into your folder, add a filter for weeks 15 to 17, fix its hard-coded cache path, and run it as six shards, one file each, in the background: about 1.2 games per minute in all, stop at 30 games or 45 minutes. If the prices are not in by step 5, report that ruler as TO RUN and go on.
+- `12_EXPLORATORY/nfl_season_stakes/RESULT_W178_6.md`, and the share finding in `12_EXPLORATORY/nba_props_path/RESULT_W176_4.md` (when a star sits, measured shares by role beat proportional ones). In git.
 
-He is right: the block used our price to decide when to offer, and that price is not good enough yet. Text kept in ACTIVE_QUEUE_ARCHIVE.md; EL-09 stays open. It returns when a sport's price sits as close to the result as Kalshi's does.
+Known limits: W175.1 already tried anchoring and recalibrating the old model on touchdowns; neither helped, so do not tune the old one, replace what feeds it. W163.2: our shapes are good once the level is right; the level is the problem, so work on the mean first. Week 17 and 18 rest is another block's (179.4: `season_stakes_nfl.py`): do not model it, and leave its hook working. The 2025 and 2026 injury files carry no time stamp: use the week's final status, never who played, and write that its timing is unproven. The 2025 season has been looked at before; 2026 is the cleaner judge. Live logging rows use `v3_players`, so OFF is byte-identical and ON carries a new MODEL_ID. Route counts by player are not free in this set; use snaps and targets and say so. `box_sources.py` and `producers.py` belong to 179.4: write your hook in the result, do not edit them. The producer already peaks near 290 MB of 300 on the server: the live part must be a small table built off the box.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2, M9, M10; the docstring of `v3_players.py`; RESULT_W175_1.md and RESULT_W163_2.md.
+
+1. Expert sheet and SPEC (~15 min). Start the downloads and the price collection first, then write.
+2. Grade today's model for the first time (~25 min). One table, player by game, 2022 to October 2026: what `player_layer`'s rate expects from prior games only, and what happened, for targets, receptions, receiving yards, carries, rushing yards, passing attempts and yards, touchdowns. Error and lean by position, role, and whether a teammate was out. This table is the yardstick and a deliverable.
+3. Who gets the ball (~45 min). Three layers, each added only if it lowers error on seasons it was not fitted on: (a) role now: snap share and target or carry share with faster updating when a role changes; (b) who is out: start from W168.4's `SHARE_LAMBDA` and `apply_inactives` in `player_layer.py` (built, OFF; 2025 squared error, targets 4.373 to 4.290, carries 6.893 to 6.166). Its numbers were fitted through 2026, so refit on 2021 to 2024, then beat it with shares by role. Never move the same targets twice; (c) game script: carries and passes given the closing spread and total.
+4. What he does with it (~25 min). Catch rate and yards per catch by target depth and player, shrunk to his type. If that is done with time left: the opponent's allowance by depth, then touchdowns from where on the field his chances come. Whatever is not reached goes on the list of misses.
+5. Grade it (~25 min). Fit on 2021 to 2024; judge once on 2025 and on 2026 before November 1: squared error of the mean for the four main stats (receptions, receiving yards, rushing yards, passing yards), clustered by game, corrected together, against today's model. Pass: at least three of four below zero with the interval clear. Then the sharper ruler, reported beside it: how far our expected number sits from the one Kalshi's ladder implies, old model and new, on the 30 games, and touchdowns on the same 274 judge rows W175.1 used (`td_score.py`'s split; old model .5389, Kalshi .5085), with newly priced players shown apart. No bet, arm or profit is tested.
+6. Wire it (~20 min). `player_usage.py` gives a slot table (shares, depth, catch rate, status) that `v3_players` reads behind one switch, `PM_NFL_PLAYER_USAGE` (new), OFF and byte-identical when off. Team yards still equal the sum of players. `apply_weekly` (179.4's hook) and the availability step both change the roster's RATES, so the table changes rates before `team_slots`, never final shares; test it with `PM_NFL_SEASON_STAKES` and `PM_NFL_AVAILABILITY` both on. Print one real Week 17 game: every player, old number, new number, and why in words. Then rank the five biggest things still missed.
+
+The bar: step 5's pass rule, and a football fan reads step 6's game and nods.
+If time runs short: ship steps 2, 3 and 5 for receptions and carries; leave step 4 as a list with sizes.
+
+Output: RESULT_W179_6.md, SPEC, the yardstick table, `player_usage.py` with tests, the game sheet, the hook text for the window.
+
+Handoff (/session-end): error before and after for each stat, distance to Kalshi before and after, the five biggest misses in order, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+> **What this replaced:** the first 179.6 ("Buddy off his phone") was pulled before sending, operator 12-24 18:58 PT: "I feel like you keep strategically designing things backwards". It tested bets on a price that is not good enough yet. Text in ACTIVE_QUEUE_ARCHIVE.md; EL-09 stays open. Replacement asked for 19:07 PT: "Alright give me another block to replace 6 then".
 
 ### W179 ADD-IN — for terminals 179.1, 179.3 and 179.5 (logged 12-24; pasted by Earl)
 
