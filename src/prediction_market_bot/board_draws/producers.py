@@ -223,6 +223,20 @@ def _key_by_code(g):
     return replace(g, players={(side, codes.get((side, pid), pid), stat): v for (side, pid, stat), v in g.players.items()})
 
 
+def _no_tie(g):
+    """W179.4: a playoff game is played until someone wins; ``board_v3._overtime`` leaves some draws tied (a regular-season rule). Each tied
+    draw gets a coin winner by 3 or 7 (the board's own overtime split). Player draws are untouched. Seeded by the game's own seed."""
+    import numpy as np
+    from prediction_market_bot.nfl_engine.board_v3 import OT_FG
+    h, a = np.asarray(g.home).copy(), np.asarray(g.away).copy()
+    r = np.random.default_rng(int(g.seed or 0) + 19)
+    side, pts = r.random(len(h)), np.where(r.random(len(h)) < OT_FG, 3, 7).astype(h.dtype)
+    tied = h == a
+    h[tied & (side < 0.5)] += pts[tied & (side < 0.5)]
+    a[tied & (side >= 0.5)] += pts[tied & (side >= 0.5)]
+    return replace(g, home=h, away=a, inputs_stamp={**g.inputs_stamp, "playoff": f"no_tie;resolved={int(tied.sum())}"}, n=None)
+
+
 def produce_nfl(game: Game, as_of, *, joint_version: str = "base", source=None, n_draws: Optional[int] = None) -> GameDraws:
     from prediction_market_bot.nfl_engine import draws_adapter as A
     as_of = utc(as_of)
@@ -232,6 +246,10 @@ def produce_nfl(game: Game, as_of, *, joint_version: str = "base", source=None, 
         raise UnsupportedJointVersion("nfl", joint_version)  # nfl_game_draws takes no joint_version yet (161.4 owns player_layer)
     g = A.nfl_game_draws(spec["cond"], spec["line"], spec["total"], spec["home"], spec["away"], spec.get("roster"), game.game_key, as_of,
                          n=n_draws or N_DRAWS["nfl"], seed=derive_seed(game.game_key, as_of, "nfl"), stamps=spec.get("stamps"))
+    from prediction_market_bot.nfl_engine.season_stakes_nfl import scale_passing   # W178.6 / W179.4: no-op unless apply_weekly stamped a passer
+    g = scale_passing(g)
+    if spec.get("playoff"):
+        g = _no_tie(g)
     return finalize(_key_by_code(g), game, as_of, joint_version=joint_version)
 
 
