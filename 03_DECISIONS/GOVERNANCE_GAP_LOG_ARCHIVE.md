@@ -10226,3 +10226,20 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Fix:** map the combo series prefixes to `KXMVE`, with a test; first confirm the multiplier against a real combo maker fill or the fee schedule.
 **Close when:** `fee_rate` on a full combo ticker equals `fee_rate("KXMVE", ...)` or the schedule shows combos are free for makers.
 
+### GG-2175 — the NBA props demo orders never placed one: the engine's rows are labelled NBAENG and the pick accepts only NBA
+**Status:** RESOLVED (SW-12, 2026-12-25) · **Severity:** HIGH
+**Opened:** 2026-12-24 · SW-12 · **Pillar:** EXECUTION (E1)
+**What:** `props_arm_orders_counts_read` 2026-12-24T15:09Z: 0 orders since the 12-04 install, 97,679 skips, all `no_props_candidate`. `candidate_fields` filtered on the row's sport; the props engine writes `NBAENG`. Second fault behind it: the last-move input read `exp_output/PREGAME_SHADOW` (the props rows are in `PREGAME_SHADOW_EXP047`), so every move was "na" and 7 of the 14 kept leaves could not fire; the frozen rule's move is the latest quote 6 to 18 hours earlier. The unit fixture used sport `NBA`, so the tests passed.
+**Fixed in code (12-24):** `decision_trees/props_move.py`, `shadow_route.py`, `runner.py`; `tests/test_props_candidate_end_to_end.py` writes the row through the real runner with the real label. EXP-NBAPROPS-002's rules, stake and caps are unchanged; no order existed.
+**Still open:** (1) orders run at :47, so a tip on the hour is 13 minutes away and the frozen band stops at 15: every on-the-hour T3 game is skipped (needs the cron moved to :42 and `props_arm_orders_install` approved again). (2) `filter_supply` has no adapter for `NBAENG`: matchup, referee and PAM filters never reach a props row. (3) older `NBA_PLAYER_*` rows in `PREGAME_SHADOW` use the previous-row move, not the 6 to 18 hour one: do not pool them with EXP-NBAPROPS-001.
+**Update 12-24 (W179.2):** (1) the cron is :42 in the repo (install still needs approval by name); (2) closed: `filter_supply` maps `NBAENG` to NBA, tested on a saved slate. Still to do: the install and the counts read.
+**Close when:** a counts read shows orders placed and `no_props_candidate` at 0 for rows after the fix, and (1) and (2) are done.
+**Closed 12-25 (SW-12):** box read 18:41Z: 5 orders placed (4 points, 1 rebounds, all T3), 0 filled, all 5 cancelled on time; every skip on today's rows has a real reason, `no_props_candidate` 0. Cron at :42 since 13:58Z. Still true: item (3), do not pool the older rows.
+
+### GG-2187 — the NFL passing-yards pre-kickoff snapshot crashed on every run from 2026-12-23 to 12-25
+**Status:** RESOLVED · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · SW-12 · **Pillar:** BREADTH
+**What:** W172.7 (a7c1e43d) gave `thin_market_depth_capture._list_open` a required `keep` and trimmed the fields it returns. `passyds_prekickoff_snapshot.py` was its other caller: TypeError on every run, so the 12-24 game has no row, and the 24-hour rows for the 12-25 games are lost. The rows would also have lost the player and the strike. Every test mocked the listing, so none failed (GG-072: enumerate the consumers).
+**Fix:** the call passes `keep` and names its fields (`extra`); a test runs the real listing against a fake network. Found because the surface budget was RED and refused an install.
+**Evidence:** `tests/test_passyds_prekickoff.py::test_the_real_listing_call_works_and_keeps_every_field_the_row_reads`; the box row is still to be seen.
+

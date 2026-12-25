@@ -2,7 +2,7 @@
 
 Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 150 of 160 are auto and unreviewed.
 
-**Counts:** Core=107 (71 OPEN), MLB=18 (4 OPEN), NBA=21 (10 OPEN), NHL=14 (8 OPEN) — 160 live gaps.
+**Counts:** Core=107 (72 OPEN), MLB=18 (4 OPEN), NBA=21 (11 OPEN), NHL=14 (8 OPEN) — 160 live gaps.
 
 ## Core (107)
 
@@ -111,8 +111,8 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2183 — OPEN · LOW _(auto)_: prepush calls pre-existing failures new when the branch also has a failing new test
 - GG-2184 — OPEN · MEDIUM _(auto)_: Football code that keeps only "REG" games will not see the playoffs
 - GG-2185 — OPEN · MEDIUM _(auto)_: board_v3 puts too little weight on winning margins of 3 and 6, and too much on 10
-- GG-2187 — RESOLVED · MEDIUM _(auto)_: the NFL passing-yards pre-kickoff snapshot crashed on every run from 2026-12-23 to 12-25
 - GG-2186 — OPEN · LOW _(auto)_: a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING)
+- GG-2189 — OPEN · MEDIUM _(auto)_: the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold
 
 ## MLB (18)
 
@@ -137,7 +137,6 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 
 ## NBA (21)
 
-- GG-2175 — RESOLVED · HIGH _(auto)_: the NBA props demo orders never placed one: the engine's rows are labelled NBAENG and the pick accepts only NB
 - GG-2174 — OPEN · MEDIUM _(auto)_: NBA injury and box sources leave the props context thin: official reports refused for Jan-Apr 2026, API-NBA bo
 - GG-056 — PLAN ACCEPTED · MEDIUM: NBA Main Pool Dormant at 24.9% Drawdown; No Reactivation Plan Before October Resume
 - GG-910 — ACCEPTED UNCERTAINTY · MEDIUM _(auto)_: NBA engine: no point-in-time injury history before 2026-09-08
@@ -158,6 +157,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2172 — OPEN · HIGH _(auto)_: the live NBA engine asks "who is out?" about last season's rosters
 - GG-2181 — OPEN · MEDIUM _(auto)_: the NBA props roster keeps traded and long-gone players on a team
 - GG-2176 — OPEN · MEDIUM _(auto)_: the NBA lineup reader drops every row of Muse's current file
+- GG-2190 — OPEN · MEDIUM _(auto)_: the NBA prop arms that match on initial and surname never price players with accented names
 
 ## NHL (14)
 
