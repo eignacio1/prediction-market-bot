@@ -1,0 +1,2 @@
+task = "board_nba_late_reprice_run"
+note = "SW-12: memory and effect of one late re-price pass before the install (approved 12-25 11:13 PT)"
