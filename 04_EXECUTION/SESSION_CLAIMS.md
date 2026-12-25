@@ -1962,3 +1962,8 @@
 | 2026-12-24T17:56:38Z | W177.2 | CLOSED — merge confirmed, HEAD (af0731d) is ancestor of origin/main — W177.2: one score from 13 reasons failed held out (-3.97c, placebo p 0.97); built OFF, no route changes (PR #915) |
 | 2026-12-24T17:56:59Z | W177.2 | MERGED: NO — PR #915, branch `session/20261224T150253Z-w177-2-reason-score` (HEAD 6b37bd0) awaiting the window. CORRECTS the 17:56:38Z "CLOSED" row, which is false (written from a main checkout) — score from 13 reasons failed held out; built OFF, no route changes. |
 | 2026-12-25T00:16:54Z | W178.2 | W178.2 NBA season-stakes states (playing/shut down/safe/desperate) + margin/total shift. PURPOSE: DEPTH D5(b) new factor class |
+| 2026-12-25T00:17:22Z | TBD | W178.4 season shifts join + NBA nightly Kalshi score. PURPOSE: PROOF P1, RUNNING R1 |
+| 2026-12-25T00:17:39Z | W178.5 | STANDARD — W178.5 NHL who-plays: skater value and a goals shift, behind PM_NHL_WHO_PLAYS (OFF) — FOR D4 — one deliverable: RESULT_W178_5.md |
+| 2026-12-25T00:17:56Z | W178.1 | STANDARD: W178.1 NBA team strength that moves with the season — one deliverable: RESULT_W178_1.md. PURPOSE: DEPTH D4 |
+| 2026-12-25T00:18:10Z | GG-2181, GG-2180 | W178.3 NBA player value x absence on margin/total; moved-player roster switch. PURPOSE: DEPTH D4 |
+| 2026-12-25T00:19:15Z | W178.6 | STANDARD — W178.6 NFL Week 17/18 stakes states + starters' snap share — FOR D5(b) — one deliverable: RESULT_W178_6.md + season_stakes_nfl.py |
