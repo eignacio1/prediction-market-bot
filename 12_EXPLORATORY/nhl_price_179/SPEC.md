@@ -74,3 +74,8 @@ our model or any fit of its weights. Total: no Kalshi quotes, so the sportsbook 
 favourite. Each gets its size (goals per 1 sd of the factor), the share of gap variance and t. Ranked by share. Then the largest one
 that can be built from our own data is built, weights from 2022-23..2024-25 results, and graded both ways on 2025-26 (and by the pass
 rule over four seasons, reported as a second declared version, not a replacement for the first).
+
+## Amendment 2 (after step 2, before step 4 ran)
+Step 2 put the slide on suspect (a), a more even league: ceiling fall +0.0314 [+0.0138, +0.0490] against a slide of +0.0239.
+Coefficient aging (-0.0033), inputs (-0.0042) and the flat yardstick (-0.0001) do not add to it (SLIDE.md). No model change
+follows from a more even league, so **no step-2 fix joins**: the joined version is form v2 and the capped absences only.
