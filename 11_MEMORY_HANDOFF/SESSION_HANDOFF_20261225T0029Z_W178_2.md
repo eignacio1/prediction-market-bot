@@ -42,3 +42,4 @@ No box keys. Nothing to install.
 - `residuals` (178.4) does not exist yet.
 - Two-way status and draft-pick protections: no free dated source, left out.
 - Step-3 list was read by eye; Dallas resting in April 2023 is not caught.
+- Failing on origin/main too (re-run there 12-24): `test_project_served_with_back_link_and_cached`, `test_a_broken_data_file_or_a_leftover_marker_is_refused`.

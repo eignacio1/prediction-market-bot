@@ -8,6 +8,8 @@ import pandas as pd
 from prediction_market_bot.nba_engine import season_stakes as SS
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 RAW = Path("exp_output/NBA_EVENTS/raw")
 TABLE = HERE.parent / "nba_joined_run" / "season_table.csv.gz"
 
@@ -98,7 +100,7 @@ def entries(ss, cache):
 
 if __name__ == "__main__":
     df, ss, cache = states()
-    df.to_csv(HERE / "states.csv.gz", index=False)
+    df.to_csv(safe_out("nba_season_stakes/states.csv.gz"), index=False)
     text = "\n".join(entries(ss, cache))
     print(text)
     for y, g in df.groupby("season"):
@@ -107,4 +109,4 @@ if __name__ == "__main__":
         print(y, both.value_counts().to_dict(), "games with a state:", int(((g.home_state != SS.PLAYING) | (g.away_state != SS.PLAYING)).sum()),
               "late games:", len(late))
     if "--write-list" in sys.argv:
-        (HERE / "entries.txt").write_text(text + "\n")
+        safe_out("nba_season_stakes/entries.txt").write_text(text + "\n")

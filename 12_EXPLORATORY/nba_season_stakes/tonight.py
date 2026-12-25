@@ -9,6 +9,8 @@ from prediction_market_bot.c1_signal_ingestion.nba_ingest import kalshi_code
 from prediction_market_bot.nba_engine import season_stakes as SS
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 
 
 def main(day):
@@ -25,7 +27,7 @@ def main(day):
         lines.append(f"{t} {x['w']}-{x['l']} {x['left']} {x['state']}")
     text = "\n".join(lines)
     print(text)
-    (HERE / "teams_today.txt").write_text(text + "\n")
+    safe_out("nba_season_stakes/teams_today.txt").write_text(text + "\n")
 
 
 if __name__ == "__main__":

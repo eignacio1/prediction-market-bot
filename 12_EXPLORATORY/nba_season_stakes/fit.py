@@ -1,6 +1,7 @@
 """Fit one shrunk points shift per state and judge it by the wave's pass rule. Reads ``states.csv.gz`` (build.py) and season_table.
 Writes ``shift.csv.gz``, ``weights.json`` and ``fit_output.json``. Run from the repo root with PYTHONPATH=src."""
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +11,8 @@ from prediction_market_bot.nba_engine import season_stakes as SS
 from prediction_market_bot.quant.inference import cluster_bootstrap
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 TABLE = HERE.parent / "nba_joined_run" / "season_table.csv.gz"
 STATES = (SS.SHUT, SS.SAFE, SS.DESPERATE)
 K, SEED, DRAWS = 42.0, 20261224, 4000
@@ -59,9 +62,9 @@ def main():
         for i in d.index[d.season == y]:
             m, t = SS.shift_from_states(d.home_state[i], d.away_state[i], wm, wt)
             d.loc[i, ["shift_margin", "shift_total"]] = round(m, 4), round(t, 4)
-    d[["game_id", "shift_margin", "shift_total"]].to_csv(HERE / "shift.csv.gz", index=False)
+    d[["game_id", "shift_margin", "shift_total"]].to_csv(safe_out("nba_season_stakes/shift.csv.gz"), index=False)
     live_m, live_t = folds[2026]
-    (HERE / "weights.json").write_text(json.dumps({"margin": live_m, "total": live_t, "k": K, "fit_on": list(JUDGED),
+    safe_out("nba_season_stakes/weights.json").write_text(json.dumps({"margin": live_m, "total": live_t, "k": K, "fit_on": list(JUDGED),
                                                    "folds": {str(y): {"margin": a, "total": b} for y, (a, b) in folds.items()}},
                                                   indent=1) + "\n")
     out = {"folds": {str(y): v for y, v in folds.items()}}
@@ -103,7 +106,7 @@ def main():
                                "kalshi": rms(k.margin - k.kalshi_margin), "change": boot(k, "dm_margin")}
     n_neg = sum(v < 0 for v in out["margin_late"]["by_season"].values())
     out["pass"] = bool(out["margin_late"]["hi"] < 0 and n_neg >= 2)
-    (HERE / "fit_output.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out("nba_season_stakes/fit_output.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 
