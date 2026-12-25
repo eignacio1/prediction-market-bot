@@ -30,9 +30,11 @@ WAVE179_KEYS = ("PM_PROPS_TONIGHT",)
 WAVE177_KEYS = ("PM_NBA_SHOT_MATCHUP",)
 # W178.3 (GG-2181): the props roster drops moved and long-absent players. Changes EXP-047 probabilities, so turning it on is a dated call.
 WAVE178_KEYS = ("PM_NBA_ROSTER_MOVED",)
+# W180.1: the v2 prop price (nba_engine/props_v2) logged beside the old ones. Logged only.
+WAVE180_KEYS = ("PM_NBA_PROPS_V2",)
 # W174.6: DEAD names. No code reads them; turning one on does nothing. Kept so nothing is deleted. A build that wires one removes it from here.
 DEAD_KEYS = ("PM_SLATE_COVERAGE", "PM_LEAF_MAP_NEXT")
-LOGGING_KEYS = SPLIT_KEYS + (BOX_SOURCE_KEY,) + WAVE144_KEYS + WAVE145_KEYS + WAVE146_KEYS + WAVE148_KEYS + WAVE176_KEYS + WAVE177_KEYS + WAVE178_KEYS + WAVE179_KEYS
+LOGGING_KEYS = SPLIT_KEYS + (BOX_SOURCE_KEY,) + WAVE144_KEYS + WAVE145_KEYS + WAVE146_KEYS + WAVE148_KEYS + WAVE176_KEYS + WAVE177_KEYS + WAVE178_KEYS + WAVE179_KEYS + WAVE180_KEYS
 DEFAULT_PATH = Path(__file__).resolve().parents[3] / "deploy" / "demo_fill.env"
 _LINE = re.compile(r"^([A-Z0-9_]+)=(\S+)\s*$")
 

@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[3]
 SWITCH = "PM_NBA_SEASON_SHIFTS"
 PROVIDERS = (("form", "prediction_market_bot.nba_engine.team_form"), ("stakes", "prediction_market_bot.nba_engine.season_stakes"),
              ("value", "prediction_market_bot.nba_engine.player_value"),
+             ("credit", "prediction_market_bot.nba_engine.player_credit"),   # W180.1: player worth on tonight's minutes, weight 0
              ("rest", "prediction_market_bot.nba_engine.season_shifts"))      # W179.1: ``shift`` below
 WEIGHTS_PATH = ROOT / "data" / "reference" / "season_shift_weights.json"
 RESIDUALS_PATH = ROOT / "data/reference/nba_residuals_2026_27_w179.csv"
