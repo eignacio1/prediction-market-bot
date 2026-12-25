@@ -2022,3 +2022,4 @@
 | 2026-12-25T13:17:36Z | W180.5 | MERGED: NO — branch `session/20261225T104928Z-w180-5-nhl-players` awaiting merge (HEAD d911044 not on origin/main) — NHL player role layer beats old 4/4; Kalshi distance goals 3.59c->1.70c, points 5.05c->3.37c; OFF, PR 935 |
 | 2026-12-25T13:49:51Z | W180.3 | MERGED: NO — branch `session/20261225T104913Z-w180-3-nfl-sim` awaiting merge (HEAD e8fd3d3 not on origin/main) — PR #936 open, not merged: NFL margin correction (3: 9.5% to 14.0% vs 14.8% real) + team catch volume, PM_NFL_SIM_V4 OFF |
 | 2026-12-25T19:08:55Z | W181.2 | W181.2 — FOOTBALL: THE QUARTERBACK, EVERYWHERE HE MATTERS. FOR D4 |
+| 2026-12-25T19:08:57Z | W181.3 | W181.3 — HOCKEY: FINISH THE SPORT WE ARE CLOSEST ON. FOR D4 |
