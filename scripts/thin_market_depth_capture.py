@@ -139,12 +139,13 @@ TOP_KEYS = ("yes_bid", "yes_ask", "no_bid", "no_ask", "last_price", "volume", "v
 KEEP_KEYS = ("ticker", "event_ticker", "close_time", "open_time", "occurrence_datetime", "expected_expiration_time", *TOP_KEYS)
 
 
-def _list_open(client: bs.Client, series: str, keep, **flt) -> list[dict]:
-    """W172.7 (GG-2030): each page is filtered and cut to KEEP_KEYS as it arrives, so the run never holds every listed market."""
+def _list_open(client: bs.Client, series: str, keep, extra: tuple = (), **flt) -> list[dict]:
+    """W172.7 (GG-2030): each page is filtered and cut to KEEP_KEYS as it arrives, so the run never holds every listed market.
+    ``extra`` = further fields a caller reads (GG-2187: the passing-yards job needs the player and the strike)."""
     out, cursor = [], None
     while True:
         j, _ = client.get("/markets", series_ticker=series, status="open", limit=1000, cursor=cursor, **flt)
-        out += [{k: m[k] for k in KEEP_KEYS if k in m} for m in j.get("markets") or [] if keep(m)]
+        out += [{k: m[k] for k in (*KEEP_KEYS, *extra) if k in m} for m in j.get("markets") or [] if keep(m)]
         cursor = j.get("cursor") or None
         if not cursor or not j.get("markets"):
             break

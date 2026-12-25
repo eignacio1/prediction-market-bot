@@ -82,7 +82,7 @@ class Sched:
 def _run(tmp_path, monkeypatch, markets, ko_min=20, **kw):
     # hermetic: the live model hook downloads nflverse data; its own behaviour is covered in test_passyds_model.py
     monkeypatch.setattr(snap, "model_fields", lambda m, now: {"model_p": None, "model_id": None, "model_sha256": None, "factor_inputs": None, "factor_as_of": None})
-    monkeypatch.setattr(snap.tc, "_list_open", lambda client, series, **f: markets)
+    monkeypatch.setattr(snap.tc, "_list_open", lambda client, series, keep, extra=(), **f: markets)
     cl = FakeClient(markets, {m["ticker"]: book([(0.20, 50)], [(0.76, 50)]) for m in markets})
     out = snap.run(cl, tmp_path, now=NOW.timestamp(), sha="abc", sched=Sched(NOW + timedelta(minutes=ko_min)), **kw)
     return out, cl
@@ -109,7 +109,7 @@ def test_out_of_slot_game_writes_nothing_and_fetches_no_book(tmp_path, monkeypat
 
 
 def test_missing_schedule_falls_back_flagged(tmp_path, monkeypatch):
-    monkeypatch.setattr(snap.tc, "_list_open", lambda client, series, **f: [_mk("T-1", 224.5)])
+    monkeypatch.setattr(snap.tc, "_list_open", lambda client, series, keep, extra=(), **f: [_mk("T-1", 224.5)])
     cl = FakeClient([], {"T-1": book([(0.2, 50)], [(0.76, 50)])})
     out = snap.run(cl, tmp_path, now=NOW.timestamp(), sha="abc", sched=None)
     assert out["written"] == 1 and out["est_kickoff"] == 1
@@ -200,3 +200,23 @@ def test_install_gate_blocks_name_matching_silent_arm_and_empty_red():
         st["t"] = "x\n"
         pi.install(lambda ev=ev: ev, rd, wr)
         assert st["t"] == "x\n", ev
+
+
+def test_the_real_listing_call_works_and_keeps_every_field_the_row_reads(tmp_path):
+    """GG-2187: W172.7 gave _list_open a required ``keep``; this job was its other caller and crashed every run 12-23 to 12-25.
+    The listing itself was mocked in every test above, so nothing failed. Here only the network is fake."""
+    now = 1_798_160_000.0
+    from datetime import datetime, timezone
+    occ = datetime.fromtimestamp(now + 20 * 60 + snap.KICKOFF_LEAD_S, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    mk = {"ticker": "KXNFLPASSYDS-26DEC24HOUPHI-HOUCSTROUD7-250", "event_ticker": "KXNFLPASSYDS-26DEC24HOUPHI", "occurrence_datetime": occ,
+          "close_time": occ, "no_sub_title": "C.J. Stroud: 250+", "yes_sub_title": "C.J. Stroud: 250+", "floor_strike": 249.5}
+
+    class C:
+        def get(self, path, **kw):
+            return ({"markets": [mk]}, "u") if path == "/markets" else ({"orderbook_fp": {"yes_dollars": [["0.40", "50"]], "no_dollars": [["0.57", "50"]]}}, "u")
+
+    c = snap.run(C(), tmp_path, now=now, sha="x", sched=None)
+    assert c["listed"] == 1 and c["written"] == 1
+    import json
+    row = json.loads(next(tmp_path.glob("snap_*.jsonl")).read_text().splitlines()[0])
+    assert row["qb"] == "C.J. Stroud" and row["strike"] == 249.5 and row["slot"] == "pre30"

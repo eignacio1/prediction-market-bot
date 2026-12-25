@@ -2103,6 +2103,13 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Fix:** a key-number correction on the v3 weights, pre-declared and scored leave-one-season-out. W179.4's SPEC allowed one fix and it went to the low-total failure.
 **Close when:** v3 is within sampling error on 3 and 6, or alternate spreads are priced from a board that is.
 
+### GG-2187 — the NFL passing-yards pre-kickoff snapshot crashed on every run from 2026-12-23 to 12-25
+**Status:** RESOLVED · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · SW-12 · **Pillar:** BREADTH
+**What:** W172.7 (a7c1e43d) gave `thin_market_depth_capture._list_open` a required `keep` and trimmed the fields it returns. `passyds_prekickoff_snapshot.py` was its other caller: TypeError on every run, so the 12-24 game has no row, and the 24-hour rows for the 12-25 games are lost. The rows would also have lost the player and the strike. Every test mocked the listing, so none failed (GG-072: enumerate the consumers).
+**Fix:** the call passes `keep` and names its fields (`extra`); a test runs the real listing against a fake network. Found because the surface budget was RED and refused an install.
+**Evidence:** `tests/test_passyds_prekickoff.py::test_the_real_listing_call_works_and_keeps_every_field_the_row_reads`; the box row is still to be seen.
+
 ### GG-2186 — a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING)
 **Status:** OPEN · **Severity:** LOW
 **Opened:** 2026-12-24 · W179.2 · **Pillar:** PLUMBING

@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT / "exp_output" / "PREGAME_SHADOW_PASSYDS"
 SCHEDULE = ROOT / "exp_output" / "NFL" / "cache_w47" / "schedule_extended.parquet"
 SERIES = "KXNFLPASSYDS"
+MARKET_FIELDS = ("no_sub_title", "yes_sub_title", "floor_strike", "cap_strike", "strike_type", "title", "status")   # what this job and its model read
 WRITER = "passyds_prekickoff_snapshot/1"
 # minutes before kickoff, inclusive upper bound. pre24h (W122.3) sits inside the T1 band (12-48 h, pregame_shadow/bands.py) so the
 # cell NFL_PLAYER_PASS_YDS x T1 gets model-p rows at its own horizon; pre30 / pre2h are not T1 and are never credited to it.
@@ -191,7 +192,7 @@ def run(client, store: Path, now: Optional[float] = None, sha: Optional[str] = N
     seen = _recent_keys(store, day, now)
     c = {"listed": 0, "in_slot": 0, "written": 0, "dup": 0, "errors": 0, "est_kickoff": 0, "floor_met": 0, "cap": "none"}
     try:
-        markets = tc._list_open(client, SERIES)
+        markets = tc._list_open(client, SERIES, lambda m: True, extra=MARKET_FIELDS)
     except bs.FetchFailed as e:
         print(f"PASSYDS_SNAP ALARM list failed: {e}", flush=True)
         c["errors"] += 1
