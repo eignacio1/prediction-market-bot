@@ -47,6 +47,7 @@ Session-start scans caught `decisions_logged: false`. They did not catch "this v
 **What:** `props_arm_orders_counts_read` 2026-12-24T15:09Z: 0 orders since the 12-04 install, 97,679 skips, all `no_props_candidate`. `candidate_fields` filtered on the row's sport; the props engine writes `NBAENG`. Second fault behind it: the last-move input read `exp_output/PREGAME_SHADOW` (the props rows are in `PREGAME_SHADOW_EXP047`), so every move was "na" and 7 of the 14 kept leaves could not fire; the frozen rule's move is the latest quote 6 to 18 hours earlier. The unit fixture used sport `NBA`, so the tests passed.
 **Fixed in code (12-24):** `decision_trees/props_move.py`, `shadow_route.py`, `runner.py`; `tests/test_props_candidate_end_to_end.py` writes the row through the real runner with the real label. EXP-NBAPROPS-002's rules, stake and caps are unchanged; no order existed.
 **Still open:** (1) orders run at :47, so a tip on the hour is 13 minutes away and the frozen band stops at 15: every on-the-hour T3 game is skipped (needs the cron moved to :42 and `props_arm_orders_install` approved again). (2) `filter_supply` has no adapter for `NBAENG`: matchup, referee and PAM filters never reach a props row. (3) older `NBA_PLAYER_*` rows in `PREGAME_SHADOW` use the previous-row move, not the 6 to 18 hour one: do not pool them with EXP-NBAPROPS-001.
+**Update 12-24 (W179.2):** (1) the cron is :42 in the repo (install still needs approval by name); (2) closed: `filter_supply` maps `NBAENG` to NBA, tested on a saved slate. Still to do: the install and the counts read.
 **Close when:** a counts read shows orders placed and `no_props_candidate` at 0 for rows after the fix, and (1) and (2) are done.
 
 ### GG-2174 — NBA injury and box sources leave the props context thin: official reports refused for Jan-Apr 2026, API-NBA box rows have no free throws or turnovers
@@ -2101,3 +2102,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** 2,869 games 2016 to October 2026, closing line as centre (`12_EXPLORATORY/nfl_price_179/SHAPE.md`). Margin exactly 3: board 9.5%, seen 14.8%. Exactly 6: 4.7% against 6.9%. Exactly 10: 6.2% against 4.7%. `board_v2` has 14.7%, 6.0%, 5.5%. `board_draws` (the NFL box board) draws from v3; the forward test and combo shadow use v2. Separately, not judged: across all games the v3 total is narrower than what happened (D 1.15).
 **Fix:** a key-number correction on the v3 weights, pre-declared and scored leave-one-season-out. W179.4's SPEC allowed one fix and it went to the low-total failure.
 **Close when:** v3 is within sampling error on 3 and 6, or alternate spreads are priced from a board that is.
+
+### GG-2186 — a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING)
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-24 · W179.2 · **Pillar:** PLUMBING
+**What:** `tests/test_generate_project_state.py::TestProjectRoute::test_project_served_with_back_link_and_cached` raises TimeoutError at its 30 s request limit, also on an unchanged origin/main checkout.
+**Fix:** not applied (outside the block).
+**Close when:** the test passes on that machine.
