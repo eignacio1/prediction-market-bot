@@ -903,3 +903,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Pattern:** SHAPE. Operator 19:22 PT: "We've spent what, a week talking about good strategic design and how to operationalize that and I still had to catch those things?" One subject split over terminals (178), blocks of little use (178, 179.6 and 179.1 step 5).
 - **Why nothing caught it:** every check in `wave_preflight_check.py` and all seven auditor questions tested whether a block's details were right. None asked whether the wave was cut or ordered right. I drafted each wave from the last wave's leftovers, and passing the checks read as being ready. The auditor passed the first 179.6 the same way.
 - **Fix, now in force:** `shape_findings` (fails two blocks on one subject, and a bet test on a price worse than Kalshi's); auditor question 1 is the shape; rule 3 puts subjects before text. No new rule was added.
+
+## W163 - 2026-12-25 07:20Z (SW-12, caught by the audit before sending) - Wave 180's draft said the hockey rating forgets last season
+- **Pattern:** UNVERIFIED. I read a result line ("last season's goal margin explains .13 of the gap") as a missing input. `nhl_engine/inputs.py` decays by team and never resets. The block was rejected and replaced. The same audit caught "no price uses tonight's absences" (C2 does).
+- **Fix:** a sentence saying a model lacks something names the function that was opened to check it.
+- **Rot check due at Wave 180:** Waves 171 to 175 logged about 5 mistakes a wave; 176 to 179 about 4. Not better enough. The repeats are the same one: stating what a model does from its notes or results, not its code.

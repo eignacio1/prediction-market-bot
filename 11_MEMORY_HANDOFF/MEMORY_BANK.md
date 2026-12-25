@@ -31,7 +31,7 @@
 
 **Purpose:** The canonical navigation index for this project. The definitive source of truth for what exists, where it lives, and what its current status is. Designed to be the first file read in any new context window to restore full situational awareness.  
 **Owner (role):** Director/Sponsor (DS) — the operator is responsible for keeping this current  
-**Last reviewed:** 2026-12-25T01:43:00Z (W178.4 — W178.4 NBA season-shift join, lighter late pass, nightly Kalshi score built, OFF; Linux memory not verified) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261225T0143Z_W178_4.md` for full session detail.
+**Last reviewed:** 2026-12-25T06:28:00Z (W179.2 — W179.2: NBA prop filters fed again, minutes logged (OFF), order job :42 (install pending); minutes and opponent earn) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261225T0628Z_W179_2.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.
 **Also reviewed (concurrent session):** 2026-11-24T00:29:00Z (W124.4 — W124.4 dense capture built and tested (props, 5-min games, trade prints); budget gate refuses on box disk; install not run, PR #556 unmerged) — See `11_MEMORY_HANDOFF/SESSION_HANDOFF_20261124T0029Z_W124_4.md` for full session detail.
 **Earlier history:** entries prior to this review are archived verbatim in `11_MEMORY_HANDOFF/MEMORY_BANK_ARCHIVE.md` § Last Reviewed Chain Archive.

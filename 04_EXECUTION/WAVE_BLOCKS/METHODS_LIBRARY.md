@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 178.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 179.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -66,6 +66,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   invents value (NBA assists) (W171.4). A leaf where every favourite happened to win needs a floor on its standard error (W173.1).
   An engine run on as-played lineups looks clever before lineups post: read it at 2 h, not 6 h (W173.3).
 - **Learned here (W177):** report in-sample beside held-out: one reason score read +4.7c in sample and -4.0c held out.
+- **Learned here (W179):** a distribution can pass a width test and still miss single integers badly (NFL margin 3); score key values beside the width. Grade the simulated output as well as the model feeding it: here the model passed and the draws did not.
 
 ## M2 Sports modelling (engines, player layers, availability)
 - **Discipline:** sports analytics and statistics. **Evidence standard:** out-of-sample log loss against the market, game-clustered.
@@ -113,6 +114,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here:** score a resting bid on filled and unfilled rows side by side: in W175.4 the whole all-bids gain sat in the unfilled ones. A later mid is a sharper judge
   than settlement, but it deletes any gap between the mid and the truth: report both parts (Wave 176 audit). Take the gap and the move from different quotes.
 - **Learned here (W176):** size the detectable effect from the fit half's per-game sd before the look (0.6c here, not the 2c guessed); score a pull rule per bid PLACED, not per fill: both rules that improved the fills lost value through the fills they removed.
+- **Learned here (W179):** grade a model change on its distance to the market's price beside results: about a tenth of the games are needed. A gain measured against a flat guess moves with league evenness; check it against a per-season ceiling before blaming the model.
 
 ## M4 Multiple testing and sequential evidence
 - **Discipline:** statistical inference. **Evidence standard:** error control stated before the data.
@@ -237,6 +239,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here:** report a map's claimed net beside what it made on games it never saw: +3.2c claimed, -1.8c made (W173.6).
 - **Learned here (W177):** check which players a study's as-of table contained: a missing row filled with zero is look-ahead. Check the baseline's mean against actuals before reading a difference. A test fixture copies a real server row, label included (GG-2175: props orders placed none for three weeks).
 - **Learned here (W178):** a summed-minutes term fitted without an intercept soaks up each season's bias; centre it. Commit the files your tests read: `*.jsonl` is ignored by git.
+- **Learned here (W179):** a frozen model file and the backtest table can come from different training years: compare coefficient vintage before code. In baseball, check run conversion (same plate appearances, measured base-running) before adding factors.
 
 ## M11 Model risk and governance (folders 03, 08)
 - **Discipline:** model risk management. **Evidence standard:** effective challenge: someone able to say no has tried to break it, in writing.
@@ -263,6 +266,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Failure modes:** a runbook never executed; an alarm nobody reads; a fix that lives only on the box.
 - **Learned here:** a `big_lock` waiter that times out runs anyway, so a shared lock alone does not keep two big jobs apart: count BIG_LOCK_TIMEOUT first (W175.3).
 - **Learned here (W178):** squared and absolute error rank usage forecasts differently; name the one the price needs. Kalshi's strike suffix N pays at N+1 in 2025-26 and at N in 2026-27.
+- **Learned here (W179):** a row label written by one engine (NBAENG) can silently empty every filter that compares the sport; assert real values on a saved slate.
 
 ## M13 Security, privacy and compliance (folder 09 security)
 - **Discipline:** application and supply-chain security. **Evidence standard:** the control was tested, not only documented.
