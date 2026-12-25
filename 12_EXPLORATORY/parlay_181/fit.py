@@ -17,6 +17,9 @@ from scipy.stats import norm
 
 from prediction_market_bot.board_draws import pairs as P
 from prediction_market_bot.quant.variance import partial_pool
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 GLX, GLW = np.polynomial.legendre.leggauss(24)
@@ -144,7 +147,7 @@ def links(path) -> None:
                  cents_se=float(100 * phi2(a, b, sh[k]) * se))
         print(f"{'|'.join(k):32s} n={v['games']:5d} rho={v['rho']:+.3f} ({se:.3f}) raw={r:+.3f} p={v['pa']:.2f},{v['pb']:.2f} "
               f"cents={v['cents']:+.2f} ({v['cents_se']:.2f}) both={v['both_happened']:.3f} product={v['product_of_two']:.3f}")
-    (HERE / "links.json").write_text(json.dumps({"|".join(k): v for k, v in row.items()}, indent=1) + "\n")
+    safe_out(HERE / "links.json").write_text(json.dumps({"|".join(k): v for k, v in row.items()}, indent=1) + "\n")
 
 
 def judge(path) -> None:
@@ -185,7 +188,7 @@ def judge(path) -> None:
         out[name] = {"diff": m, "lo": lo, "hi": hi, "games": G}
         print(name, f"{m:+.5f} [{lo:+.5f}, {hi:+.5f}] games={G}")
     out["multi"] = judge_multi(z, keys, coarse, fold_rho, {k for k, v in out["pairs"].items() if v["status"] == "accepted"})
-    (HERE / "judge.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(HERE / "judge.json").write_text(json.dumps(out, indent=1) + "\n")
 
 
 def judge_multi(z, keys, coarse, fold_rho, accepted) -> dict:

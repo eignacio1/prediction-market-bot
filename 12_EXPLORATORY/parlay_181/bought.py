@@ -8,6 +8,9 @@ from collections import Counter
 from pathlib import Path
 
 from prediction_market_bot.board_draws import pairs as P
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE.parent / "pot_of_gold" / "w169_1_public_combos.jsonl.gz"
@@ -49,7 +52,7 @@ def main() -> None:
     top = [[k, v] for k, v in keys.most_common() if not k.startswith("nhl")][:20]
     out = {"n_2_4": n, "n_same_game": n_same, "by_sport": by_sport, "series_pairs": dict(raw.most_common()),
            "pair_types": dict(keys.most_common()), "top20": top, "lines": {k: dict(sorted(v.items())) for k, v in sorted(lines.items())}}
-    (HERE / "bought.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(HERE / "bought.json").write_text(json.dumps(out, indent=1) + "\n")
     print(n, n_same, dict(by_sport))
     for k, v in top:
         print(v, k)

@@ -37,5 +37,7 @@ None now. The runner is paused and needs a draws store before `PM_POG_PAIR_PRICE
 - GG-2188: `w166_2_nfl_a` puts teammate receivers +6.1c over multiplying; history -0.5c. No pricer reads it.
 - 181.5 owns the row fields: the price sits inside `rule.pair_price`.
 
+`RUNNING_INVENTORY.json` is not regenerated (shared generated file): run `scripts/running_inventory.py --write` at wave close to list PM_POG_PAIR_PRICE.
+
 ## NOT VERIFIED
-Runner never run live or on the box. PROT prices approximate and unreachable in the runner. Leg prices are mids, not fillable asks. Draws are on a proxy board. The accepted-pairs pooled figure is optimistic (selected on it).
+Runner never run live or on the box. PROT prices approximate and unreachable in the runner. Leg prices are mids, not fillable asks. Draws are on a proxy board. The accepted-pairs pooled figure is optimistic (selected on it). `test_project_served_with_back_link_and_cached` also fails on origin/main (10 s web timeout, loaded machine). Prepush's time limits were raised (load above 50); checks unchanged.

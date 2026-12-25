@@ -23,6 +23,9 @@ import history as H
 from fit import both
 from prediction_market_bot.board_draws import pairs as P
 from prediction_market_bot.nfl_engine import player_layer as PLY
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -145,7 +148,7 @@ def main() -> None:
         else:
             row["note"] = "draws not measured"
         out[key] = row
-    (HERE / "draws.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(HERE / "draws.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

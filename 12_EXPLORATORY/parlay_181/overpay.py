@@ -20,6 +20,8 @@ import pull  # noqa: E402
 
 from prediction_market_bot.board_draws import pairs as P  # noqa: E402
 from prediction_market_bot.quant.money import fee_rate  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 WIDEST = 0.10
 
@@ -74,7 +76,7 @@ def main() -> None:
             table[f"{kind}: {name}"] = {"vs_product": block(g, "product"), "vs_ours": block(g, "ours"),
                                         "product_on_priced": block([r for r in g if r["ours"] is not None], "product")}
         res["tables"][prot] = table
-    (HERE / "overpay.json").write_text(json.dumps(res, indent=1) + "\n")
+    safe_out(HERE / "overpay.json").write_text(json.dumps(res, indent=1) + "\n")
     print(res["parlays"], res["dropped"], res["status"])
     for prot, table in res["tables"].items():
         print("==", prot)
