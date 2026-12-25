@@ -1969,3 +1969,4 @@
 | 2026-12-25T00:19:15Z | W178.6 | STANDARD — W178.6 NFL Week 17/18 stakes states + starters' snap share — FOR D5(b) — one deliverable: RESULT_W178_6.md + season_stakes_nfl.py |
 | 2026-12-25T01:03:58Z | W178.2 | MERGED: NO — PR #917, branch `session/20261225T001637Z-w178-2-season-stakes` awaiting merge (HEAD 5748bbe) — season-stakes shift failed by a hair (margin -2.23 [-4.67, +0.007]); built, adds nothing, parked |
 | 2026-12-25T01:04:43Z | W178.1 | CLOSED — merge confirmed, HEAD (0ca0e39) is ancestor of origin/main — W178.1: moving NBA team rating passes its rule (-2.11 vs l25 -1.37 sq err); ships OFF; PR #918 OPEN, not merged. |
+| 2026-12-25T01:15:06Z | W178.6 | MERGED: NO — PR #919, branch `session/20261225T001823Z-w178-6-nfl-stakes` awaiting merge (HEAD 33a6915) — NFL Week 17/18 stakes states and snap share: rule passed (Week 18); built OFF, hook and Monday rerun needed |
