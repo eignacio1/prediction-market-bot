@@ -45,7 +45,7 @@ def row_fn(forecaster, root: Path, now, parse, initial, surname):
     from .who_plays import match
     snaps = InjurySnapshots(root / "data" / "raw" / "nba_injury")
     try:
-        table = json.loads((root / ROLE_TABLE).read_text())["players"]
+        table = json.loads((root / ROLE_TABLE).read_text())["players"]  # ledger-read-ok: a small tracked role table, not a ledger
     except (OSError, ValueError, KeyError):
         table = {}
 

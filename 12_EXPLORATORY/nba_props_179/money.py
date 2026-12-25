@@ -16,6 +16,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import score as S  # noqa: E402
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.quant.money import fee  # noqa: E402
 
 API = "https://api.elections.kalshi.com/trade-api/v2/"
@@ -148,9 +149,9 @@ if __name__ == "__main__":
         q = json.load(gzip.open(qp, "rt"))
     else:
         q = pull(d, Path(a.store), a.seed)
-        with gzip.open(qp, "wt") as f:
+        with gzip.open(safe_out(qp), "wt") as f:
             json.dump(q, f)
     res = {"calls": q["calls"], "games_without_markets": q["games_without_markets"], "seed": q["seed"],
            **look(d, json.loads((HERE / "FIT.json").read_text()), q["quotes"])}
-    (HERE / "MONEY.json").write_text(json.dumps(res, indent=1) + "\n")
+    safe_out(HERE / "MONEY.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1))

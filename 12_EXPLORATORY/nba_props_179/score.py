@@ -15,6 +15,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "nba_shot_matchup"))
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 import run as R  # noqa: E402  (W177.6: loader, 4 h injury report, roles, priced points)
 from prediction_market_bot.quant.multiplicity import holm  # noqa: E402
 from prediction_market_bot.quant.variance import clustered_mean  # noqa: E402
@@ -281,14 +283,17 @@ def main() -> None:
         d = pd.read_pickle(cache)
     else:
         d = build(Path(a.store))
-        d.to_pickle(cache)
+        try:
+            d.to_pickle(safe_out(cache))
+        except PermissionError:  # outside 12_EXPLORATORY: rebuild next run, write nothing there
+            pass
     stamp = {"command": f"score.py {a.step}", "commit": a.commit,
              "rows_sha256": hashlib.sha256(pd.util.hash_pandas_object(d, index=False).values.tobytes()).hexdigest()[:16]}
     if a.step == "fit":
         out, path = do_fit(d), HERE / "FIT.json"
     else:
         out, path = do_judge(d, json.loads((HERE / "FIT.json").read_text())), HERE / "JUDGE.json"
-    path.write_text(json.dumps({**stamp, **out}, indent=1) + "\n")
+    safe_out(path).write_text(json.dumps({**stamp, **out}, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

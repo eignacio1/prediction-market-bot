@@ -2082,3 +2082,10 @@ exactly miss the cut ones. Whether the box's own reader has the same fault was n
 **What:** `scripts/prepush_check.py` re-runs every failed test id on the base in one pytest call. An id that does not exist on the base (a parametrised case for a new file) makes pytest stop before running anything, so nothing is marked PRE-EXISTING. Seen 12-24: two machine failures (a `/project` page build over its 30 s timeout; a TOML case on Python 3.9) printed as FAIL until this branch's own failures were fixed.
 **Fix:** not applied (outside W177.2).
 **Close when:** the base comparison drops ids the base does not have, or runs them one file at a time.
+
+### GG-2184 — a /project web test times out on the operator Mac, so prepush cannot say CLEAN there
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-24 · W179.2 · **Pillar:** PLUMBING
+**What:** `tests/test_generate_project_state.py::TestProjectRoute::test_project_served_with_back_link_and_cached` raises TimeoutError at its 30 s request limit, also on an unchanged origin/main checkout.
+**Fix:** not applied (outside the block).
+**Close when:** the test passes on that machine or prepush reports it as an environment skip.

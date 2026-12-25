@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 145 of 155 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 146 of 156 are auto and unreviewed.
 
-**Counts:** Core=103 (68 OPEN), MLB=18 (4 OPEN), NBA=21 (11 OPEN), NHL=13 (7 OPEN) — 155 live gaps.
+**Counts:** Core=104 (69 OPEN), MLB=18 (4 OPEN), NBA=21 (11 OPEN), NHL=13 (7 OPEN) — 156 live gaps.
 
-## Core (103)
+## Core (104)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -109,6 +109,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2180 — OPEN · MEDIUM _(auto)_: the v3 lineup rating was fitted knowing who did not play
 - GG-2182 — OPEN · LOW _(auto)_: the study injury-report parser cuts some surnames
 - GG-2183 — OPEN · LOW _(auto)_: prepush calls pre-existing failures new when the branch also has a failing new test
+- GG-2184 — OPEN · LOW _(auto)_: a /project web test times out on the operator Mac, so prepush cannot say CLEAN there
 
 ## MLB (18)
 

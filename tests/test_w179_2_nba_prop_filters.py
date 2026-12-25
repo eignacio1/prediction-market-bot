@@ -1,6 +1,6 @@
 """W179.2: on a saved slate written the way the box writes it (label NBAENG) every filter returns a value or its unknown count has
 a written reason; tonight's minutes reach a demo order; the frozen props candidate's picks do not move when the filters load.
-The slate is 2026-01-14's games replayed a year later (12_EXPLORATORY/nba_props_179/slate.py)."""
+The slate is 2026-01-14's games replayed a year later (scripts/nba_prop_slate.py)."""
 import collections
 import json
 from datetime import date, timedelta

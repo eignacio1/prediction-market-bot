@@ -1,7 +1,7 @@
 # W179.2 step 2: one prop, end to end
 
 Slate: 2026-01-14 games replayed one year later (the live filters refuse a row from the season their profile was built on), by
-`slate.py`, through the box's own forecaster, shadow runner and filter supply. 220 rows. Player: Scottie Barnes, points,
+`scripts/nba_prop_slate.py`, through the box's own forecaster, shadow runner and filter supply. 220 rows. Player: Scottie Barnes, points,
 `KXNBAPTS-27JAN14TORIND-TORSBARNES7-19`, row written 23:20Z, 40 minutes before tip. Quotes are made up (bid .48, ask .50).
 
 | Step | Value | Where | State |

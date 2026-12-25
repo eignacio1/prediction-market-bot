@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from prediction_market_bot.pregame_shadow import nba_engine_props_forecaster as F  # noqa: E402
@@ -38,7 +38,7 @@ def minutes(s) -> float:
 
 
 def read(store: Path, name: str) -> pd.DataFrame:
-    return pd.concat([pd.read_parquet(f) for f in sorted((store / "raw" / name).glob("*.parquet"))], ignore_index=True)
+    return pd.concat([pd.read_parquet(f) for f in sorted((store / "raw" / name).glob("*.parquet"))], ignore_index=True)  # ledger-read-ok: small replay inputs, not a ledger
 
 
 def build(store: Path, date: str, out: Path) -> None:
@@ -89,7 +89,7 @@ def run(out: Path, date: str, home_of: dict) -> list:
     from prediction_market_bot.pregame_shadow.runner import run_once
     import run_nba_engine_props_shadow as S
     os.environ["NBA_PLAYER_STORE"] = str(out)
-    games, pl = F.parse_box(json.loads((out / "box.json").read_text()))
+    games, pl = F.parse_box(json.loads((out / "box.json").read_text()))  # ledger-read-ok: small replay inputs, not a ledger
     tips = S.load_tips(out / "tips.json")
     fc = F.NBAEngineProps(games, pl, tips)
     now = min(tips.values()) - timedelta(minutes=40)
