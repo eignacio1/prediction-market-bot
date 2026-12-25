@@ -57,13 +57,16 @@ def skater_parts(v: Optional[dict], toi_s: float) -> tuple:
     return float(off), float(dfn)
 
 
-def missing_value(players, values: dict) -> tuple:
-    """Sum of (offence, defence) over the out skaters with positive total value. ``players`` = {player_id: recent toi seconds}."""
+def missing_value(players, values: dict, cap_skater: float = None) -> tuple:
+    """Sum of (offence, defence) over the out skaters with positive total value. ``players`` = {player_id: recent toi seconds}.
+    ``cap_skater`` (W179.3): the most one skater can be worth in goals per game; offence and defence are scaled together."""
     o = d = 0.0
     who = []
     for pid, toi in players.items():
         po, pd_ = skater_parts(values.get(pid), toi)
         if po + pd_ > 0:
+            if cap_skater is not None and po + pd_ > cap_skater:
+                po, pd_ = po * cap_skater / (po + pd_), pd_ * cap_skater / (po + pd_)
             o, d = o + po, d + pd_
             who.append((pid, round(po + pd_, 3)))
     return o, d, who
@@ -104,7 +107,7 @@ class TeamState:
             self.toi[p] = (self.toi.get(p, []) + [float(t)])[-RECENT:]
 
 
-def walk(games, values: dict):
+def walk(games, values: dict, cap_skater: float = None):
     """``games`` = (game_id, team, {player: toi_s}) in date order for one season. Returns ({(game_id, team): row}, {team: TeamState}, last_team);
     every row is read before its own game is folded in."""
     teams: dict = {}
@@ -113,7 +116,7 @@ def walk(games, values: dict):
     for gid, team, dressed in games:
         st = teams.setdefault(team, TeamState())
         # a skater who has since dressed elsewhere is no longer known here; dressing tonight for this team is known tonight
-        o, d, who = missing_value(st.clean_out(dressed, last, team), values)
+        o, d, who = missing_value(st.clean_out(dressed, last, team), values, cap_skater)
         base = st.base()
         rows[(gid, team)] = dict(miss_off=o, miss_def=d, x_off=o - base[0] if base else 0.0, x_def=d - base[1] if base else 0.0, out=who)
         st.fold(dressed, last, team, (o, d))
