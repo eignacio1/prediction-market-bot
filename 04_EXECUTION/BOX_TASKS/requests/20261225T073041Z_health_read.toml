@@ -1,0 +1,2 @@
+task = "health_read"
+note = "SW-12: after wave 179 landed, read-only"
