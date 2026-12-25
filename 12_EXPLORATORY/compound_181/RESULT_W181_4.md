@@ -84,4 +84,6 @@ The block asks for a doctrine draft only if nothing holds up. By the declared ru
 - Rebuilding needs local caches that are not in git (w180-1 rows180.pkl, NBA event store, nflverse files).
 
 ## Re-run
+`<out>` is a folder inside `12_EXPLORATORY/` (the pre-push fence refused writes elsewhere; the judged run wrote its tables to a scratch folder, and only the output path changed after it).
+
 `build.py <out> <rows180.pkl> <NBA_EVENTS/raw> <nflverse>`, then `run.py power <out>`, `run.py judge <out>`, `lines.py <out>`, `diag.py <out>`, `name.py <out>`.

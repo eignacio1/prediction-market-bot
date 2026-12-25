@@ -9,6 +9,9 @@ import pickle
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402  (writes stay inside 12_EXPLORATORY)
+
 import numpy as np
 import pandas as pd
 
@@ -43,7 +46,7 @@ def main():
         out[sport] = {k: round(float(u[k].mean()), 6) for k in ("price", "singles", "combos")}
         out[sport].update(quotes=len(u), combos_gain_over_singles=round(float(g[:, 0].sum() / g[:, 1].sum()), 6),
                           lo=round(float(np.quantile(draws, 0.025)), 6), hi=round(float(np.quantile(draws, 0.975)), 6))
-    (Path(__file__).resolve().parent / "LINES.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(Path(__file__).resolve().parent / "LINES.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

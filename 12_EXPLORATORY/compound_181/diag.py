@@ -10,6 +10,9 @@ import sys
 from multiprocessing import Pool
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402  (writes stay inside 12_EXPLORATORY)
+
 import numpy as np
 import pandas as pd
 
@@ -66,7 +69,7 @@ def main():
             m1[ix], m2[ix] = b, b + run.boost(X, z - b, fit, depth, leaf)[0][rounds]
         ch = np.isin(u.season, split["choose"])
         out[sp]["season_before"] = dict(season=str(split["choose"][0]), **run.slope(u, m1, m2 - m1, ch))
-    (run.HERE / "DIAG.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(run.HERE / "DIAG.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

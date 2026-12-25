@@ -11,6 +11,9 @@ import pickle
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402  (writes stay inside 12_EXPLORATORY)
+
 import numpy as np
 import pandas as pd
 from scipy.optimize import nnls
@@ -152,7 +155,7 @@ if __name__ == "__main__":
     for sport, (t, split) in (("nfl", nfl(data)), ("nba", nba(rows_pkl, raw))):
         assert (t.date < CUT).all()
         t = t[np.isfinite(t.sd) & (t.sd > 0)]
-        pickle.dump((t, split), open(out / f"{sport}.pkl", "wb"))
+        pickle.dump((t, split), open(safe_out(out / f"{sport}.pkl"), "wb"))
         per = t.groupby("season").size().to_dict()
         print(sport, "rows by season", per, "player games", len(t[["game", "player"]].drop_duplicates()), "games", t.game.nunique())
         print("  missing share by fact", {c[2:]: round(float(t[c].isna().mean()), 3) for c in t if c.startswith("f_")})

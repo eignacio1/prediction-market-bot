@@ -11,6 +11,9 @@ import sys
 from multiprocessing import Pool
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402  (writes stay inside 12_EXPLORATORY)
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor as HGB
@@ -165,7 +168,7 @@ def main():
             res = pool.map(one_run, jobs, chunksize=1)
         out = {sp: {str(c): round(float(np.mean([lo > 0 for s, cc, _, lo in res if s == sp and cc == c])), 2)
                     for c in (0.5, 1.0, 2.0, 3.0)} for sp in SPORTS}
-        (HERE / "POWER.json").write_text(json.dumps(out, indent=1) + "\n")
+        safe_out(HERE / "POWER.json").write_text(json.dumps(out, indent=1) + "\n")
         print(out)
         return
     with Pool(7) as pool:
@@ -190,8 +193,8 @@ def main():
     for sp, adj in zip(SPORTS, holm([out[sp]["p"] for sp in SPORTS])):
         out[sp]["p_holm"] = adj["p_adj"]
         out[sp]["passes"] = bool(adj["reject"] and out[sp]["beta"] > 0 and out[sp]["shuffle"]["above_zero"] <= 2)
-    (HERE / "JUDGE.json").write_text(json.dumps(out, indent=1) + "\n")
-    pickle.dump(keep, open(Path(tdir) / "fitted.pkl", "wb"))
+    safe_out(HERE / "JUDGE.json").write_text(json.dumps(out, indent=1) + "\n")
+    pickle.dump(keep, open(safe_out(Path(tdir).resolve() / "fitted.pkl"), "wb"))
     print(json.dumps(out, indent=1))
 
 

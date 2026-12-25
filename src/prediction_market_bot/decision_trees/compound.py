@@ -18,7 +18,7 @@ MODEL = Path(__file__).resolve().parents[3] / "12_EXPLORATORY" / "compound_181" 
 
 @lru_cache(maxsize=1)
 def _model() -> dict:
-    return json.loads(MODEL.read_text())
+    return json.loads(MODEL.read_text())  # ledger-read-ok: one fixed, committed model file, read once
 
 
 def correction(stat: str, facts: dict) -> tuple[float, list[str]]:

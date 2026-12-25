@@ -10,6 +10,9 @@ import pickle
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402  (writes stay inside 12_EXPLORATORY)
+
 import numpy as np
 import pandas as pd
 
@@ -42,7 +45,7 @@ def main():
     picked = json.loads((HERE / "JUDGE.json").read_text())["nfl"]["picked"]
     facts, rounds = picked["facts"], picked["combo_trees"][2]
     model = export(models, facts, rounds)
-    (HERE / "compound_nfl.json").write_text(json.dumps(model, separators=(",", ":")) + "\n")
+    safe_out(HERE / "compound_nfl.json").write_text(json.dumps(model, separators=(",", ":")) + "\n")
     d = m2 - m1
     again = np.array([compound.correction(s, dict(zip(facts, v)))[0] for s, v in zip(t.stat, t[facts].to_numpy(float))])
     print("export differs from the judged correction by at most", float(np.abs(again - d).max()))
@@ -76,7 +79,7 @@ def main():
                 row["seen_" + name] = round(float(miss[k].mean()), 3) if k.sum() else None
             rows.append(row)
     table = pd.DataFrame(rows)
-    table.to_csv(HERE / "COMBOS.csv", index=False)
+    table.to_csv(safe_out(HERE / "COMBOS.csv"), index=False)
     print(table.to_string(index=False))
 
 
