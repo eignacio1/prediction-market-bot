@@ -215,6 +215,8 @@ def window(root: Path) -> int:
         print("== OPEN PRS\n  could not read GitHub")
     err = (root / "04_EXECUTION/WINDOW_ERROR_LOG.md").read_text(encoding="utf-8")  # ledger-read-ok: a repo text file on a developer machine, never on the server
     print("== THE WINDOW'S LAST MISTAKES\n" + "\n".join("  " + x[3:170] for x in re.findall(r"^## W\d+ .*$", err, re.M)[-4:]))
+    _, bl = sh(sys.executable, "scripts/rolling_backlog.py", "--draw", "6", cwd=root)
+    print("== BACKLOG: WHAT THE NEXT WAVE IS DRAWN FROM\n" + "\n".join("  " + x[:170] for x in bl.splitlines()))
     print("== NEXT\n  health: bash .claude/hooks/governance_scan_full.sh | python3 scripts/scan_brief.py · server: box tasks health_read, mem_sample_read"
           "\n  then CLAUDE.md 'Window start': the seven questions, before the first word to Earl")
     return 0
