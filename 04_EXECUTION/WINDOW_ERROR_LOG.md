@@ -924,3 +924,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W166 - 2026-12-25 14:10Z (SW-12, caught by block 180.3) - Told a terminal the football draws do not link a quarterback to his receivers
 - **What:** the block said .03 against .36 in life. In the draws it had to fix, the link is .41 to .50: too strong. The .03 was measured on another layer (W161.4's parlay layer).
 - **Pattern:** UNVERIFIED, the same as W161, W163 and W165. **Fix:** from Wave 181 every number about our own system in a block names the path it was measured on, and the auditor re-measures it on that path.
+
+## W167 - 2026-12-25 14:50Z (SW-12, caught by its own read) - Told Earl the better NBA price was on; no game used it
+- **What:** two switches turned on after a memory test that reported "5 games built, no errors". The test never said whether the new price was applied. On the server it was applied to 0 of 5 games: both daily runs come before the first injury report and the code then falls back, form and stakes included.
+- **Pattern:** MERGED IS NOT RUNNING, one step further: ON is not USED. **Fix:** `scripts/board_draws_stamps_read.py` (box task `board_draws_stamps_read`) names what each saved game was built with; a switch is reported as on only after that read shows it on a game.

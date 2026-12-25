@@ -174,14 +174,14 @@ END OF GAP BURNER
 
 | Sport | Game price | Player price |
 |---|---|---|
-| NBA | EXP-038 (a plain team model) and the engine v1 to v3 (frozen tests); the board engine with who plays, form and stakes (on since 14:30Z). 3.78 points from Kalshi, 3.47 with player worth (weight 0), both measured with the injury report an hour before tip; the morning board is not measured | EXP-047 and three versions of it (frozen); the new price is built and off: 12.4c to 10.0c from Kalshi |
+| NBA | EXP-038 (a plain team model) and the engine v1 to v3 (frozen tests); the board engine. Its better price (who plays, form, stakes) is switched on since 12-25, **but no game has used it yet: both daily runs come before the first injury report, and without one the code falls back to the old price** (server read 14:46Z, 5 of 5 games). When it is used: 3.78 points from Kalshi, 3.47 with player worth (weight 0), both measured with the injury report an hour before tip; the morning board is not measured | EXP-047 and three versions of it (frozen); the new price is built and off: 12.4c to 10.0c from Kalshi |
 | NFL | EXP-037 and its quarterback version: margin misses by 13.07. The board copies the market's line. New rating 12.73, off; the closing line 12.41 | the board simulation; better usage model and margins built and off |
 | NHL | EXP-036 (frozen, T1 to T3) and the board engine: .354 goals from Kalshi, winners level | goals level with Kalshi, points 3.4c away; no player row is written yet |
 | MLB | frozen for the 2027 test; a second price is built. Idle until March | same simulation; hitters about 1 point too high |
 
 | Block | Subject | The miss or the hole, measured | What the bot can do after |
 |---|---|---|---|
-| 181.1 | NBA, February to April | the gap to Kalshi is 2.6 points in December and 4.9 in April; four hours before tip 176 of 579 prop quotes got no price in a replay | price the second half of the season, and every prop it is shown |
+| 181.1 | NBA, February to April | the better price is on and never used (0 of 5 games today); the gap to Kalshi is 2.6 points in December and 4.9 in April; four hours before tip 176 of 579 prop quotes got no price in a replay | price the second half of the season, and every prop it is shown |
 | 181.2 | NFL quarterbacks | in games where another passer started we miss by 14.84 and the close by 13.90; otherwise level; passing yards never improved | move the line, the game and the props together when the passer changes |
 | 181.3 | NHL players and shape | stars too low (McDavid 9c on average over his points quotes), rookies unknown, two legs cannot be priced together | the sport closest to Kalshi is priced for players and pairs |
 | 181.4 | Compound splits | Earl's vision since day one; the combination was never tested against its own single facts | the tree gets its second layer from facts that held up, or we know they do not |
@@ -228,7 +228,7 @@ W181.1 - DEPTH - MODEL: Sonnet - ~2.5 h
 START: scripts/new_session_worktree.sh "w181-1-nba", cd into it, then: python3 scripts/session_start.py W181.1
 SUBJECT: NBA price, second half of the season
 BET TEST: none
-PURPOSE: DEPTH D4 (NBA). Our NBA game price is 2.6 points from Kalshi's in December and 4.9 in April. From February teams rest starters, shut players down and stop trying, and that is five weeks away. The new player price is our best model, and in a replay of 50 games four hours before tip the live code could not price 176 of 579 quotes. Fix both before February.
+PURPOSE: DEPTH D4 (NBA). Our NBA game price is 2.6 points from Kalshi's in December and 4.9 in April. From February teams rest starters, shut players down and stop trying, and that is five weeks away. And on the server the better price is switched on but has not priced one game: with no injury report yet, `box_sources.py` (`_who_plays` returns None) drops form and stakes too. The new player price is our best model, and in a replay of 50 games four hours before tip the live code could not price 176 of 579 quotes. Fix both before February.
 EXPERT: the person who prices NBA games in March at a professional betting group; would reject a model that treats a March game like a November one, and a price that is missing whenever the report is late.
 IF IT WORKS: the game price holds its December accuracy through April, and every prop quote gets a price or a written reason. If the late-season piece does not help results: it stays out, the table of what Kalshi moves on is the result, and the live fixes still ship.
 METHODS: M2 (minutes, player worth, late-season behaviour), M3 (gap to the market), M10 (walk forward), M12 (live equals offline). Work as the leading expert in NBA ratings.
@@ -244,6 +244,7 @@ Known limits: form, stakes and back-to-back already pass (179.1) and are on; pla
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M2, M3, M10, M12; RESULT_W180_1.md; `nba_joined_run/README.md`.
 
 1. Expert sheet and SPEC (~15 min). Reproduce the gap by month from `team_games.csv.gz`.
+1b. A price before the report (~25 min, first code of the block). In `box_sources.py` and `who_plays.py`: with no report, price from the season's rotation with nobody ruled out, form, stakes and back-to-back applied, and the row says NO_REPORT_YET. New switch `PM_NBA_NO_REPORT_PRICE` (new), OFF, byte-identical when off. Judge that morning price on 2022-23 to 2024-25 against the old one: if it is worse, say so and keep the fallback. A test with an empty report folder must fail on today's code.
 2. What does Kalshi know in March? (~30 min). For the 300 biggest gaps: who sat, who came back, minutes against his season average, days since the team was eliminated or locked in, trades. Rank the causes by how many of the points each one carries. Is it known before the game, and where?
 3. Late-season minutes (~40 min). One piece in the shared minutes function: starters' minutes and chance of sitting by month, standing, lead and back-to-back, learned from earlier seasons and shrunk hard. It moves the team price through player worth and the props through minutes.
 4. Judge once (~25 min). Leave one season out over 2022-23 to 2025-26, all games and games from February on: squared margin error with form, stakes, back-to-back, player worth and the new piece refitted together, against what runs today, 95% by date. Print the smallest gain you can see first. Then distance to Kalshi by month. Report what the new late-season piece adds on its own: most of the detectable gain is player worth's (the window's estimate: 0.75 squared points is the smallest visible on all games, 1.25 on those from February).
@@ -252,7 +253,7 @@ READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M2, M3, M10, M12; RESULT_W
 7. Wire (~10 min). `PM_NBA_SEASON_SHIFTS` is ON on the server: the new minutes piece gets its own switch `PM_NBA_LATE_SEASON` (new), OFF, and the refitted weights are printed in the result for the window to apply. Props stay behind `PM_NBA_PROPS_V2`.
 
 The bar: the refitted price beats today's on results with the interval clear, or games from February on do; at least 95% of the 546 quotes in today's ticker format get a price in the replay; live within 2c of offline on 95% of them.
-If time runs short: cut step 5.
+If time runs short: cut step 5, then step 3's refit; never step 1b.
 
 Output: RESULT_W181_1.md, SPEC, the table of causes, the refitted weights, the live fixes with tests.
 
@@ -540,6 +541,7 @@ END OF BLOCK
 ## Needs your decision
 
 > **Open 2026-12-25 (after Wave 180), one yes covers all. Logging only: no orders, Kelly 0. The window measures memory first and turns them on one at a time.**
+> 0. `nba_late_reprice_install` (an install, so by name): prices each NBA game again when its injury report changes, 9 AM to 7 PM Pacific. Without it the better NBA price you approved is not used at all, because both daily runs come before the first report. The window reads memory first (Mac 46 MB for the pricing step; server not measured).
 > 1. `PM_NBA_PROPS_V2`: the better NBA player price, logged beside today's.
 > 2. `PM_NHL_PLAYER_DRAWS` with `PM_NHL_PLAYER_USAGE`: hockey player props start logging, on the better price.
 > 3. `PM_NFL_PLAYER_USAGE` with `PM_NFL_SIM_V4`: better football players and the right winning margins.
@@ -548,7 +550,7 @@ END OF BLOCK
 
 > **Ruled 2026-12-25 02:06 PT: "And yes -- proceed with recommendations."** The window proposed, he approved. All fake money or logging only.
 > 1. `props_arm_orders_install` (:47 to :42): approved. INSTALLED 13:58Z (first try 10:09Z refused by Hard Rule 14, GG-2187, fixed since).
-> 2. **Better NBA price** (`PM_NBA_WHO_PLAYS`, `PM_NBA_SEASON_SHIFTS`): ON from the 14:30Z run. Memory peak 238 MB of 300. No orders follow it.
+> 2. **Better NBA price** (`PM_NBA_WHO_PLAYS`, `PM_NBA_SEASON_SHIFTS`): ON from the 14:30Z run, **but not used yet**: no injury report existed at either run (181.1 step 1b, and item 0 above). Memory peak 238 MB of 300. No orders follow it.
 > 3. **Better hockey price** (`PM_NHL_TEAM_FORM`): ON from the 14:30Z run. Memory peak 172 MB. No orders follow it.
 
 > **Ruled 2026-12-23 09:12 PT: "Yes count hockey."** H-POOLED-1 Amendment 1, written before any look (GG-2169). Look 1 READ 2026-12-23 (due since 12-22 10:00Z once hockey counted, Amendment 1): -0.0435 net per contract [-0.0866, -0.0014], 118 games, z -1.70 against 4.23, not crossed, UNDECIDED, the test continues; Look 2 at 235 games (`looks/LOOK_1.json`).
