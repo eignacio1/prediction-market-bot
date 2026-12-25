@@ -158,6 +158,44 @@ def earls_list_finding(body: str, text: str | None = None) -> str | None:
     return None
 
 
+SUBJECT_RE = re.compile(r"^SUBJECT:\s*(\S.*)$", re.M)
+BETTEST_RE = re.compile(r"^BET TEST:\s*(\S.*)$", re.M)
+BETGAP_RE = re.compile(r"ours\s+([\d.]+).*?kalshi\s+([\d.]+).*?`[^`]+`", re.I)
+
+
+def shape_findings(body: str) -> list[str]:
+    """Is the wave cut and ordered right? (W162, from Wave 180; operator 12-24: "segmented for different terminals unnecessarily".)
+
+    One subject, one terminal; and nothing that relies on our price is tested as a bet before that price misses results by no more than Kalshi's.
+    """
+    heads = [h for h in BLOCK_RE.finditer(body)]
+    out: list[str] = []
+    seen: dict[str, str] = {}
+    for i, h in enumerate(heads):
+        if int(h.group(1)) < 180:
+            continue
+        blk = body[h.start(): heads[i + 1].start() if i + 1 < len(heads) else len(body)]
+        name = f"W{h.group(1)}.{h.group(2)}"
+        sm = SUBJECT_RE.search(blk)
+        if not sm:
+            out.append(f"BLOCK {name} has no 'SUBJECT:' line: the one model or number it owns, e.g. 'NBA game price' (W162)")
+        else:
+            key = re.sub(r"[^a-z0-9]+", " ", sm.group(1).lower()).strip()
+            if key in seen:
+                out.append(f"BLOCK {name} has the same SUBJECT as {seen[key]}: one subject, one terminal; merge them (W162)")
+            seen.setdefault(key, name)
+        bm = BETTEST_RE.search(blk)
+        if not bm:
+            out.append(f"BLOCK {name} has no 'BET TEST:' line: 'none', 'without our price - why', or 'ours <miss> kalshi <miss> `file`' (W162)")
+        elif not re.match(r"(none|without our price)\b", bm.group(1), re.I):
+            gm = BETGAP_RE.search(bm.group(1))
+            if not gm:
+                out.append(f"BLOCK {name} tests a bet on our price without showing both misses and the file they come from (W162)")
+            elif float(gm.group(1)) > float(gm.group(2)):
+                out.append(f"BLOCK {name} tests a bet on a price that misses by {gm.group(1)} against Kalshi's {gm.group(2)}: fix the model first (W162)")
+    return out
+
+
 def structure_findings(body: str) -> list[str]:
     """WINDOW_RULES 3 / 5 / 6, Hard Rules 12 and 17, D-34. Empty list when the text has no blocks."""
     heads = list(BLOCK_RE.finditer(body))
@@ -216,6 +254,7 @@ def structure_findings(body: str) -> list[str]:
                 out.append(f"BLOCK {name} Inputs entry mentions a pull without calls and rate, or minutes: {e[:120]}")
         if "END OF BLOCK" not in blk:
             out.append(f"BLOCK {name} has no 'END OF BLOCK' line")
+    out += shape_findings(body)
     if len(fix_blocks) > 1:
         out.append(f"WAVE has {len(fix_blocks)} PLUMBING blocks (fixes, landings, infrastructure) ({', '.join(fix_blocks)}); at most one (WINDOW_RULES 3, W114)")
     for ln in body.splitlines():
