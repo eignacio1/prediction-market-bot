@@ -1966,3 +1966,4 @@
 | 2026-12-25T00:17:39Z | W178.5 | STANDARD — W178.5 NHL who-plays: skater value and a goals shift, behind PM_NHL_WHO_PLAYS (OFF) — FOR D4 — one deliverable: RESULT_W178_5.md |
 | 2026-12-25T00:17:56Z | W178.1 | STANDARD: W178.1 NBA team strength that moves with the season — one deliverable: RESULT_W178_1.md. PURPOSE: DEPTH D4 |
 | 2026-12-25T00:18:10Z | GG-2181, GG-2180 | W178.3 NBA player value x absence on margin/total; moved-player roster switch. PURPOSE: DEPTH D4 |
+| 2026-12-25T00:19:15Z | W178.6 | STANDARD — W178.6 NFL Week 17/18 stakes states + starters' snap share — FOR D5(b) — one deliverable: RESULT_W178_6.md + season_stakes_nfl.py |
