@@ -192,6 +192,7 @@ EVIDENCE_PATHS: dict[str, dict] = {
     "install:workflow|mlb_games_cache_sync.yml": {"type": "file", "path": "exp_output/MLB_GAME/cache_w47/games_current.meta.json", "sport": "MLB", "max_age_h": 36, "why": "the workflow scp's it to the box (REMOTE in the workflow file)"},
     "install:workflow|mlb_features_sync.yml": {"type": "file", "path": "exp_output/MLB/mlb_feature_matrix.meta.json", "sport": "MLB", "max_age_h": 36, "why": "the workflow scp's it to the box after the gate; an off-season clean skip writes nothing, so MLB follows the season"},
     "install:systemd|t4-mlb.service": {"type": "file", "path": "logs/t4_mlb_cycle_log.jsonl", "sport": "MLB", "max_age_h": 36, "why": "run_t4_mlb_live.CYCLE_LOG_PATH; one row per 45 s cycle in season"},
+    "switch:PM_BOARD_CHALLENGER": {"type": "ledger", "dir": "exp_output/BOARD_CHALLENGER", "glob": "BOARD_CHALLENGER.jsonl", "why": "challenger.py LEDGER: one row per shadow row x engine; written only while the switch is on"},
 }
 # No evidence path exists. Listed in R2 as "no evidence path - cannot count as running" (gate no_path), one gap for all of them (NO_PATH_GG).
 NO_PATH_GG = "GG-2074"
@@ -206,6 +207,12 @@ NO_PATH: dict[str, str] = {
     "asset:pam_nba_mass_tier": "static, pre-PIT, no consumer",
     "asset:pam_nba_pit_archetypes": "data files; every consumer is behind a default-OFF key (PM_PAM_SPLITS / PM_NBA_V4_PAM / props shadow); no row field names the archetype",
     "asset:pam_nfl_pit_archetypes": "data files; read only behind PM_PAM_NFL_LOG / PM_PAM_SPLITS (OFF)",
+    "switch:PM_NBA_SEASON_SHIFTS": "the challenger row exists either way; use is in the draws stamps, read by the box task board_draws_stamps_read, not by this probe (12-25: 0 of 5 used)",
+    "switch:PM_NBA_WHO_PLAYS": "same as PM_NBA_SEASON_SHIFTS: draws stamps, box task board_draws_stamps_read (12-25: 0 of 5 used)",
+    "switch:PM_BOARD_PROP_SHAPES": "changes how a prop row is priced; no row field this probe checks names it",
+    "asset:reason_weights": "weights file read by the reason score; no row field this probe checks names it",
+    "switch:PM_MUSE_SNAPSHOT_FAMILIES": "opens snapshot families to readers; no row field names it",
+    "switch:PM_MUSE_SNAPSHOT_VENDOR": "opens the vendored snapshot folder to readers; no row field names it",
     "asset:pam_nfl_wr_mass_tier": "data files; read only by nfl_pam_wr_splits behind PM_NFL_PAM_WR_SPLITS (OFF)",
     "asset:pam_nhl_pit_archetypes": "data files; read only by pam_splits behind PM_PAM_SPLITS (OFF)",
     "asset:filter_data": "point-in-time snapshots read by the filters; no row field names them",

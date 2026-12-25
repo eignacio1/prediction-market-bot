@@ -116,6 +116,20 @@ def test_box_source_skips_are_named_never_blocked():
     assert e.value.reason == "no_team_history"
 
 
+def test_goalies_come_from_the_refreshed_folder_not_the_frozen_test_folder(tmp_path, monkeypatch):
+    """GG-2188: the box's NHL_MUSE_DIR points at a frozen test's files; the board must not read them while a refreshed folder exists."""
+    from prediction_market_bot.archive_intake import snapshots as S
+    live, frozen = tmp_path / "live", tmp_path / "frozen"
+    for d, name in ((live, "new"), (frozen, "old")):
+        d.mkdir()
+        (d / "goalies-2026-12-26.jsonl").write_text(json.dumps({"home_goalie": name}) + "\n")
+    monkeypatch.setenv("NHL_MUSE_DIR", str(frozen))
+    monkeypatch.setattr(S, "vendored_dir", lambda sport, root=None, kind=None: live)
+    assert [r["home_goalie"] for r in BS.NhlBoxSource()._muse_rows("2026-12-26")] == ["new"]
+    monkeypatch.setattr(S, "vendored_dir", lambda sport, root=None, kind=None: None)
+    assert [r["home_goalie"] for r in BS.NhlBoxSource()._muse_rows("2026-12-26")] == ["old"]
+
+
 def test_muse_rows_come_from_the_game_date_file_and_late_ones_are_dropped(tmp_path):
     (tmp_path / "goalies-2026-12-19.jsonl").write_text(json.dumps({"game_id": "NJD-TBL-2026-12-19", "home_goalie": "A", "home_confirmed": True,
                                                                      "away_goalie": "B", "away_confirmed": False, "snapshot_at_utc": "2026-12-19T22:00:00Z"}) + "\n")

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T22:25:03Z",
+ "generated": "2026-12-25T22:40:10Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -4167,7 +4167,11 @@
    "kind": "engine_model",
    "phase": "preparation",
    "sport": "NBA",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "the challenger row exists either way; use is in the draws stamps, read by the box task board_draws_stamps_read, not by this probe (12-25: 0 of 5 used)",
+    "gg": "GG-2074"
+   },
    "built_on": "2026-12-24",
    "cfg": "on",
    "source": "src/prediction_market_bot/nba_engine/season_shifts.py",
@@ -4226,7 +4230,11 @@
    "kind": "engine_model",
    "phase": "preparation",
    "sport": "NBA",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "same as PM_NBA_SEASON_SHIFTS: draws stamps, box task board_draws_stamps_read (12-25: 0 of 5 used)",
+    "gg": "GG-2074"
+   },
    "built_on": "2026-12-24",
    "cfg": "on",
    "source": "src/prediction_market_bot/nba_engine/who_plays.py",
@@ -4406,7 +4414,12 @@
    "kind": "logging_key",
    "phase": "incident",
    "sport": null,
-   "evidence": null,
+   "evidence": {
+    "type": "ledger",
+    "dir": "exp_output/BOARD_CHALLENGER",
+    "glob": "BOARD_CHALLENGER.jsonl",
+    "why": "challenger.py LEDGER: one row per shadow row x engine; written only while the switch is on"
+   },
    "built_on": "2026-12-16",
    "cfg": "on",
    "source": "src/prediction_market_bot/board_draws/challenger.py",
@@ -4460,7 +4473,11 @@
    "kind": "logging_key",
    "phase": "incident",
    "sport": null,
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "changes how a prop row is priced; no row field this probe checks names it",
+    "gg": "GG-2074"
+   },
    "built_on": "2026-12-21",
    "cfg": "on",
    "source": "src/prediction_market_bot/board_draws/prop_shapes.py",
@@ -5700,7 +5717,11 @@
    "sport": "NBA",
    "built_on": "2026-12-24",
    "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "weights file read by the reason score; no row field this probe checks names it",
+    "gg": "GG-2074"
+   },
    "cfg": "on",
    "registry_status": "shadow",
    "reaches_tree": true
@@ -5729,7 +5750,11 @@
    "kind": "tree_split",
    "phase": "preparation",
    "sport": "NBA",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "opens snapshot families to readers; no row field names it",
+    "gg": "GG-2074"
+   },
    "built_on": "2026-12-08",
    "cfg": "on",
    "source": "src/prediction_market_bot/archive_intake/snapshots.py",
@@ -5744,7 +5769,11 @@
    "kind": "tree_split",
    "phase": "preparation",
    "sport": "NHL",
-   "evidence": null,
+   "evidence": {
+    "type": "none",
+    "why": "opens the vendored snapshot folder to readers; no row field names it",
+    "gg": "GG-2074"
+   },
    "built_on": "2026-12-08",
    "cfg": "on",
    "source": "src/prediction_market_bot/archive_intake/snapshots.py",

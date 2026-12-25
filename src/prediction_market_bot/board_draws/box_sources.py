@@ -459,9 +459,10 @@ class NhlBoxSource:
     def _muse_rows(self, date: str) -> list:
         import glob
         d = self.muse_dir
-        if not d:
+        if not d:   # GG-2188: the refreshed folder first; NHL_MUSE_DIR is pinned to H-DEPTH-NHL-1's frozen files and must stay there
+            from prediction_market_bot.archive_intake.snapshots import vendored_dir
             from prediction_market_bot.decision_trees.filters.nhl_depth import muse_dir
-            d = muse_dir() or ""
+            d = str(vendored_dir("nhl", kind="goalies") or "") or muse_dir() or ""
         if not d or not Path(d).is_dir():
             return []
         out = []
