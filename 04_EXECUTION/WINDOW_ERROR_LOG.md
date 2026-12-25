@@ -944,3 +944,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W171 - 2026-12-25 22:40Z (SW-12) - 181.4 was told its odds were 64% to 94%; on its own data they were near zero for football
 - **What:** the window's power check assumed the pattern's shape was known. Asked to find one, the method caught a planted 1c pattern in 0 of 10 football runs. The re-grade of 19:10Z was better and still could not answer. The block cost a terminal for a non-answer.
 - **Fix:** rule 4's power check plants a pattern the method must find itself, on the block's own rows. **Also:** main sat red from midday: a test read the live NBA report and turned when one was published; the window pushed on after prepush without reading main's check runs. Read them after every push to main.
+
+## W172 - 2026-12-25 23:55Z (SW-12) - draft Wave 182 had two design faults, caught before sending
+- **What:** 182.3 would have written a second football row into the file two demo order jobs read by ticker; 182.1's power held only if its tree bet two thirds of all quotes.
+- **Fix:** own file with a test; 182.1 now judges a question the sample can settle, with a planted check run by the window. Caught by the auditor and the first-hour rule.
