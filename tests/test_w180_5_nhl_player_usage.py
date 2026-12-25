@@ -125,3 +125,21 @@ def test_no_shifts_keeps_the_team_draws_and_says_why(tmp_path, monkeypatch):
     _store(tmp_path)
     out = _layer(tmp_path, {**ON, U.USAGE_FLAG: "1"})(_draws())
     assert out.players == {} and out.inputs_stamp["player_layer"]["skipped"].startswith("LookupError")
+
+
+def test_young_player_prior_only_for_the_young_with_little_history(tmp_path, monkeypatch):
+    bio = tmp_path / "young.json"
+    bio.write_text('{"1": ["2006-01-01", "top10"], "2": ["2006-01-01", "later"], "3": ["1995-01-01", "top10"]}')
+    monkeypatch.setattr(U, "BIO", bio)
+    box = pd.DataFrame({"season": [2026] * 40 + [2026], "player_id": [2] * 40 + [1], "start": pd.to_datetime(["2026-11-01"] * 41, utc=True)})
+    got = U.new_player_priors(box, 2026, {1: "forwards", 2: "forwards", 3: "forwards", 4: "defense"})
+    assert got == {1: U.NEW_PRIORS[("forwards", "top10")]}          # 2 has 40 games, 3 is too old, 4 has no birth date on file
+
+
+def test_usage_has_its_own_model_id(tmp_path, monkeypatch):
+    from test_w174_5_nhl_player_box import ON, _draws, _layer
+
+    monkeypatch.setattr(PL, "pp_share_from_row", lambda row, side: 0.2)
+    _with_shifts(tmp_path)
+    assert _layer(tmp_path, ON)(_draws()).inputs_stamp["player_layer"]["source"] == PL.MODEL_ID
+    assert _layer(tmp_path, {**ON, U.USAGE_FLAG: "1"})(_draws()).inputs_stamp["player_layer"]["source"] == U.MODEL_ID

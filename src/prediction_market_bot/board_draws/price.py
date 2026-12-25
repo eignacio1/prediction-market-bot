@@ -102,18 +102,43 @@ def price_leg(g: GameDraws, leg: Leg, w=None) -> dict:
 NHL_PLAYER_COMBO = "nhl_player_combo_gg2155"
 
 
-def refused_together(legs: Sequence[Leg]) -> Optional[str]:
-    """Why these legs of ONE game may not be priced together, or None. NHL: the team draws' home / away goal correlation has the wrong sign (GG-2155)
-    and goalie saves are drawn apart from the goals, so two or more legs with a player leg among them are refused. Remove only with GG-2155."""
-    if len(legs) > 1 and any(l.sport == "nhl" and l.kind == "player" for l in legs):
-        return NHL_PLAYER_COMBO
-    return None
+NHL_SHAPE_MODEL_IDS = frozenset({"nhl_engine_board_draws_shape_v2"})   # board_draws_v1.SHAPE_MODEL_ID
+NHL_PASSED_PAIRS = frozenset({"teammates", "opponents", "skater_team"})   # W181.3: links inside their 2025-26 range (RESULT_W181_3.md)
+NHL_LINK_LAYER = "nhl_engine_player_layer_usage_v2"   # the player layer those links were measured with; on any other, legs stay refused
+
+
+def _nhl_pair_kind(x: Leg, y: Leg) -> Optional[str]:
+    """Which measured link a pair with a player leg rests on; None for a pair nothing measured (assists, saves, periods, one player twice)."""
+    if x.kind != "player":
+        x, y = y, x
+    if y.kind == "player":
+        if x.stat != "points" or y.stat != "points" or (x.side, x.player) == (y.side, y.player):
+            return None
+        return "teammates" if x.side == y.side else "opponents"
+    if y.period is not None:
+        return None
+    measured = {"total": ("goals", "points"), "team_total": ("goals", "points"), "ml": ("points",), "spread": ("points",)}
+    return "skater_team" if x.stat in measured.get(y.kind, ()) else None
+
+
+def refused_together(legs: Sequence[Leg], model_id: str = "") -> Optional[str]:
+    """Why these legs of ONE game may not be priced together, or None. NHL legs with a player leg among them price together only on shape draws
+    (``PM_NHL_SHAPE_V2``, with the measured player layer) and only when every pair holding a player is a passed kind (GG-2155). Goalie saves are drawn apart from the goals: never."""
+    nhl = [l for l in legs if l.sport == "nhl"]
+    if len(legs) < 2 or not any(l.kind == "player" for l in nhl):
+        return None
+    if model_id in NHL_SHAPE_MODEL_IDS:
+        pairs = [(x, y) for i, x in enumerate(legs) for y in legs[i + 1:] if "player" in (x.kind, y.kind)]
+        if all(_nhl_pair_kind(x, y) in NHL_PASSED_PAIRS for x, y in pairs):
+            return None
+    return NHL_PLAYER_COMBO
 
 
 def price_joint(g: GameDraws, legs: Sequence[Leg], w=None) -> dict:
     """Joint of ``legs`` of ONE game from its draws; bookkeeping mirrors ``nba_engine.combo_price.price_kalshi_combo``."""
     arrays, priced, unpriced, flags = [], [], [], []
-    refused = refused_together(legs)
+    measured = ((getattr(g, "inputs_stamp", None) or {}).get("player_layer") or {}).get("source") == NHL_LINK_LAYER
+    refused = refused_together(legs, getattr(g, "model_id", "") if measured else "")
     for l in legs:
         a, why = (None, refused) if refused else leg_array(g, l)
         if a is None:
