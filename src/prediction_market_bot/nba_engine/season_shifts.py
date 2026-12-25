@@ -22,7 +22,7 @@ SWITCH = "PM_NBA_SEASON_SHIFTS"
 PROVIDERS = (("form", "prediction_market_bot.nba_engine.team_form"), ("stakes", "prediction_market_bot.nba_engine.season_stakes"),
              ("value", "prediction_market_bot.nba_engine.player_value"))
 WEIGHTS_PATH = ROOT / "data" / "reference" / "season_shift_weights.json"
-RESIDUALS_PATH = ROOT / "data" / "reference" / "nba_residuals_2026_27.csv"    # OPEN (W179.1): priced with the FROZEN coefficients, not COEFFS_PATH's
+RESIDUALS_PATH = ROOT / "data/reference/nba_residuals_2026_27_w179.csv"
 COEFFS_PATH = ROOT / "data" / "reference" / "nba_coeffs_2027.json"
 MORNING_NAME = "eng_morning.jsonl"                 # written beside the props box store (data/raw/nba_props on the server), never tracked
 
