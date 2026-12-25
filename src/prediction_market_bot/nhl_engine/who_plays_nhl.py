@@ -135,7 +135,7 @@ def load_values(season: int, path: Path = VALUES) -> dict:
     return {int(r["player_id"]): r for r in v.to_dict("records")}
 
 
-def state_from_store(root, season: int, as_of: datetime, values: dict):
+def state_from_store(root, season: int, as_of: datetime, values: dict, cap_skater: float = None):
     """This season's TeamStates from the event store: finished games only (start + 4 h <= as_of). Box scores are read as inputs, never scores."""
     root = Path(root)
     g = pd.read_parquet(root / f"games_{season}.parquet",  # ledger-read-ok: one season's schedule
@@ -147,7 +147,7 @@ def state_from_store(root, season: int, as_of: datetime, values: dict):
     by = {k: dict(zip(d["player_id"].astype(int), d["toi_s"])) for k, d in bx.groupby(["game_id", "is_home"])}
     games = [(r.game_id, code, by[(r.game_id, is_home)]) for r in g.sort_values(["start_time_utc", "game_id"]).itertuples()
              for is_home, code in ((True, r.home), (False, r.away)) if (r.game_id, is_home) in by]
-    _, teams, last = walk(games, values)
+    _, teams, last = walk(games, values, cap_skater)
     return teams, last
 
 
@@ -192,7 +192,7 @@ def _utc(s) -> Optional[datetime]:
 
 
 def who_plays(home: str, away: str, *, as_of: datetime, rows: list, teams: dict, last_team: dict, names: dict, values: dict,
-              lam: tuple = None, b: float = None) -> dict:
+              lam: tuple = None, b: float = None, cap_skater: float = None) -> dict:
     """The live shift for one game. ``rows`` = injury rows of the day; only rows snapshotted by ``as_of`` count. Returns
     {"home": goals, "away": goals, "out": {team: [[name, value]]}, "counts": {...}, "why": str}. Never raises for a missing input."""
     b = B if b is None else b
@@ -242,13 +242,13 @@ def who_plays(home: str, away: str, *, as_of: datetime, rows: list, teams: dict,
             x[code] = (0.0, 0.0)
             unknown.append(code)
             continue
-        o, d, who = missing_value(listed[code], values)
+        o, d, who = missing_value(listed[code], values, cap_skater)
         x[code] = (o - base[0], d - base[1])
         out[code] = [[names.get(p, (str(p),))[0], v] for p, v in who]
     lam = lam or (3.0, 3.0)
     why = ("unknown: " + ",".join(unknown)) if unknown else "ok"
     return {"home": side_shift(lam[0], b, x[home][0], x[away][1]), "away": side_shift(lam[1], b, x[away][0], x[home][1]),
-            "out": out, "counts": counts, "why": why, "b": b}
+            "out": out, "counts": counts, "why": why, "b": b, "x": x}
 
 
 def for_game(store_root, season: int, home: str, away: str, date_et: str, as_of: datetime, lam: tuple = None) -> Optional[dict]:

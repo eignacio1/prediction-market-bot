@@ -470,7 +470,19 @@ class NhlBoxSource:
                                  row=row, as_of=as_of)
         return {"fit": frozen.fit, "row": row, "features_as_of": feat_as_of, "snapshot_rows": self._muse_rows(date),
                 "snapshot_key": f"{home}-{away}-{date}", "gsax_by_goalie": rows.goalie_gsax(as_of), "period_shares": frozen.period_shares,
-                "period_shares_source": f"frozen_fit:{frozen.fit_id}", "fit_id": frozen.fit_id, "player_layer": layer}
+                "period_shares_source": f"frozen_fit:{frozen.fit_id}", "fit_id": frozen.fit_id, "player_layer": layer,
+                **self._team_form(rows, int(m["season"]), home, away, str(m["game_date_et"])[:10], as_of)}
+
+    @staticmethod
+    def _team_form(rows, season: int, home: str, away: str, date_et: str, as_of: datetime) -> dict:
+        """{} unless a hockey challenger switch is on. ``PM_NHL_TEAM_FORM`` (W179.3): the form-and-absences shift; else
+        ``PM_NHL_WHO_PLAYS`` (W178.5, failed its pass rule): who is out. ``emit_game_draws`` applies whichever it is handed."""
+        from prediction_market_bot.nhl_engine import team_form_nhl, who_plays_nhl
+        form = team_form_nhl.for_game(rows, season, home, away, date_et, as_of)
+        if form is not None:
+            return {"team_form": form}
+        who = who_plays_nhl.for_game(rows.root, season, home, away, date_et, as_of) if who_plays_nhl.enabled() else None
+        return {} if who is None else {"who_out": who}
 
 
 def build_source(sport: str, *, raw: str = "", props_raw: str = "", archive_dir: str = "", tips: Optional[dict] = None, next_slate: bool = False):
