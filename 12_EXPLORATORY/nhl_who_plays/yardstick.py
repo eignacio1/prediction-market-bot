@@ -8,6 +8,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.nhl_engine import frozen as F, inputs as I, model
 
 HERE = Path(__file__).resolve().parent
@@ -80,7 +82,7 @@ def main(store):
                              tie_odds=round(o.tie_odds, 5), reg_h=int(r["reg_h"]), reg_a=int(r["reg_a"]),
                              final_h=int(r["home_score"]), final_a=int(r["away_score"])))
     y = pd.DataFrame(rows).sort_values(["date", "game_id"])
-    y.to_csv(HERE / "yardstick.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+    y.to_csv(safe_out(HERE / "yardstick.csv.gz"), index=False, compression={"method": "gzip", "mtime": 0})
     months(y)
 
 
@@ -108,7 +110,7 @@ def months(y):
     for s, d in y.groupby("season"):
         out.append(line(f"season {s}-{(s + 1) % 100}", d))
     out.append(line("all", y))
-    (HERE / "MONTHS.md").write_text("\n".join(out) + "\n")
+    safe_out(HERE / "MONTHS.md").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 
 
