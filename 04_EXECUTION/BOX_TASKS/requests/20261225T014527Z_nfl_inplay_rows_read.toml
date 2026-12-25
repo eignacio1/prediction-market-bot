@@ -1,0 +1,2 @@
+task = "nfl_inplay_rows_read"
+note = "SW-12: tonight's NFL game, are Kalshi rows landing"
