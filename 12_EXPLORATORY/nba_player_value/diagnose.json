@@ -1,0 +1,68 @@
+{
+ "total_residual_mean": {
+  "2023": 2.563,
+  "2024": -0.99,
+  "2025": -0.719,
+  "2026": -1.298
+ },
+ "total_centred_after_the_fact": {
+  "pooled": {
+   "n": 3642,
+   "delta_mse": 2.8906,
+   "lo": 1.3791,
+   "hi": 4.5451,
+   "se": 0.817
+  },
+  "2023": {
+   "n": 1214,
+   "delta_mse": 6.7965,
+   "lo": 2.9457,
+   "hi": 11.024,
+   "se": 2.0892
+  },
+  "2024": {
+   "n": 1215,
+   "delta_mse": 0.1118,
+   "lo": -1.0624,
+   "hi": 1.3482,
+   "se": 0.6111
+  },
+  "2025": {
+   "n": 1213,
+   "delta_mse": 1.7648,
+   "lo": -0.1653,
+   "hi": 3.6975,
+   "se": 1.0198
+  },
+  "2026": {
+   "n": 1213,
+   "delta_mse": -1.4498,
+   "lo": -2.8368,
+   "hi": -0.1655,
+   "se": 0.6951
+  }
+ },
+ "result_minus_engine_on_value": {
+  "n": 3642,
+  "slope": 0.418,
+  "lo": 0.069,
+  "hi": 0.749
+ },
+ "kalshi_minus_engine_on_value_2026": {
+  "n": 896,
+  "slope": -0.026,
+  "lo": -0.308,
+  "hi": 0.19
+ },
+ "kalshi_minus_engine_on_value_2026_top40": {
+  "n": 203,
+  "slope": 0.122,
+  "lo": -0.182,
+  "hi": 0.364
+ },
+ "value_gap_2pts_or_more": {
+  "n": 372,
+  "mean_value_gap": 3.062,
+  "mean_residual_toward_it": 0.584
+ }
+}
