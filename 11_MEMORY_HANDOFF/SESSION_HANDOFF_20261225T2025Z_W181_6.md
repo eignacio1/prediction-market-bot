@@ -6,7 +6,7 @@ tier: STANDARD
 timestamp: 2026-12-25T20:25:00Z
 commit: 1805f5c
 one_line_summary: W181.6: two-leg parlay price, 12 of 20 pairs beat multiplying held out, 8 refused; 3-4 legs unproven; OFF
-gg_touched: GG-2188
+gg_touched: GG-2189
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: BREADTH
@@ -34,7 +34,7 @@ LIBRARY: M6 - check simulated pair links against history pair by pair; one share
 None now. The runner is paused and needs a draws store before `PM_POG_PAIR_PRICE=on` writes anything.
 
 ## OPEN FOR THE WINDOW
-- GG-2188: `w166_2_nfl_a` puts teammate receivers +6.1c over multiplying; history -0.5c. No pricer reads it.
+- GG-2189: `w166_2_nfl_a` puts teammate receivers +6.1c over multiplying; history -0.5c. No pricer reads it.
 - 181.5 owns the row fields: the price sits inside `rule.pair_price`.
 
 `RUNNING_INVENTORY.json` is not regenerated (shared generated file): run `scripts/running_inventory.py --write` at wave close to list PM_POG_PAIR_PRICE.

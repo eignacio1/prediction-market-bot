@@ -2118,7 +2118,7 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Fix:** not applied (outside the block).
 **Close when:** the test passes on that machine.
 
-### GG-2188 — the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold
+### GG-2189 — the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-25 · W181.6 · **Pillar:** DEPTH (D4)
 **What:** NFL 2021 to 2025, against the product of two legs (`12_EXPLORATORY/parlay_181/RESULT_W181_6.md`). Two teammates' receiving yards: corrected draws +6.1c, history -0.5c. Opponents: +3.8c against +0.5c. Also short on running back rushing yards x own touchdown (+1.0c against +6.5c). W166.2 did not measure receiver x receiver. The layer is wired to no pricer, so no price is affected today.

@@ -7,7 +7,7 @@
 - **Three and four legs are not shown to beat multiplying.** 3 legs −0.00003 [−0.00021, +0.00014] (31,908 sets); 4 legs +0.00003 [−0.00010, +0.00015] (30,642 sets). `pairs.py` returns `unproven` for them, with our number attached. The sets were drawn at random from accepted pairs, so most carried near-zero links; this does not show the strong-link triples are no better.
 - **The most bought pair is refused.** Two touchdown scorers on opposite teams: history says +0.33c over multiplying, and held out it does not beat multiplying (−0.00009 [−0.00020, +0.00002]).
 - **Where we priced it, buyers paid about our joint price before the fee.** They paid about 1.1c over the product, plus about 0.9c fee.
-- **The simulation's links are often wrong.** The corrected NFL layer puts two teammates' receiving yards about 6c above multiplying; history says 0.5c below. Registered as GG-2188.
+- **The simulation's links are often wrong.** The corrected NFL layer puts two teammates' receiving yards about 6c above multiplying; history says 0.5c below. Registered as GG-2189.
 
 ## The count (reproduced)
 4,341 real parlays of two to four legs; 1,606 sit in one game (NFL 1,137, NBA 397, NHL 72). Touchdown x touchdown 471, its PROT version 228, receiving yards x touchdown 151, NBA points x points 126. All match the block.

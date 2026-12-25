@@ -113,7 +113,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2185 — OPEN · MEDIUM _(auto)_: board_v3 puts too little weight on winning margins of 3 and 6, and too much on 10
 - GG-2187 — RESOLVED · MEDIUM _(auto)_: the NFL passing-yards pre-kickoff snapshot crashed on every run from 2026-12-23 to 12-25
 - GG-2186 — OPEN · LOW _(auto)_: a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING)
-- GG-2188 — OPEN · MEDIUM _(auto)_: the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold
+- GG-2189 — OPEN · MEDIUM _(auto)_: the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold
 
 ## MLB (18)
 
