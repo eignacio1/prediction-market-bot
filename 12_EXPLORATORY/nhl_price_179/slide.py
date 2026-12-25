@@ -1,7 +1,5 @@
 """W179.3 step 2: why the gain over a flat guess fell. ``python3 slide.py <store>`` writes SLIDE.md (SPEC.md, step 2)."""
-import os
 import sys
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -123,13 +121,7 @@ def decomposition(y, cols):
 
 
 def main(store):
-    cache = Path(os.environ.get("W179_CACHE", "")) / "frame.pkl"
-    if os.environ.get("W179_CACHE") and cache.exists():
-        fr = pd.read_pickle(cache)  # ledger-read-ok: this script's own scratch copy of the training frame
-    else:
-        fr = frame(store)
-        if os.environ.get("W179_CACHE"):
-            fr.to_pickle(cache)
+    fr = frame(store)
     fr["date"] = fr.game_date_et.astype(str).str[:10]
     y = yardstick()
     fr = fr.set_index("game_id").loc[y.game_id].reset_index()          # one row order everywhere

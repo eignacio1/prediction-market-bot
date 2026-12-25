@@ -1,7 +1,5 @@
 """W179.3 step 3: does a team's recent miss on the margin price its next game? ``python3 form.py <store>`` writes FORM.md (SPEC.md, step 3)."""
-import os
 import sys
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -16,17 +14,11 @@ LAST, SHRINK = 25, 25
 
 def luck_by_game(store):
     """Regulation (goals - xG) on shots at a goalie, home minus away, per game."""
-    cache = Path(os.environ.get("W179_CACHE", "")) / "luck.pkl"
-    if os.environ.get("W179_CACHE") and cache.exists():
-        return pd.read_pickle(cache)  # ledger-read-ok: this script's own scratch copy
     _, ev, _ = F.read_tables(store, [2021] + SEASONS)
     sx = I.xg_by_season(I.shots(ev), F.XG_FIRST)
     sx = sx[sx.period_type == "REG"]
     v = (sx.goal - sx.xg) * np.where(sx.owner_is_home.astype(bool), 1.0, -1.0)
-    out = v.groupby(sx.game_id.astype("int64")).sum()
-    if os.environ.get("W179_CACHE"):
-        out.to_pickle(cache)
-    return out
+    return v.groupby(sx.game_id.astype("int64")).sum()
 
 
 def last_form(y, value):
