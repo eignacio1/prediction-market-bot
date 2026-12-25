@@ -368,6 +368,7 @@ class NflBoxSource:
         return out
 
     def nfl(self, game: Game, as_of: datetime):
+        from prediction_market_bot.nfl_engine import game_rating
         from prediction_market_bot.nfl_engine.matchup_book_v3 import v3_providers
         from prediction_market_bot.pregame_shadow import nfl_v3_challenger as V
         ctx = self._ctx
@@ -407,7 +408,8 @@ class NflBoxSource:
         week = int(prov.game({"event_ticker": f"KXNFLSPREAD-{game.event}", "ts_utc": as_of.isoformat()})["week"])     # W179.4: 19+ is a playoff week
         stamps = {"ladder_quotes": f"price_archive @ {newest.strftime('%Y-%m-%dT%H:%M:%SZ')}", "ladder_age_s": str(int((as_of - newest).total_seconds())), "ladder_line_total": f"{inp['main_spread_home']:.3f} / {inp['main_total']:.3f}",
                   "weather": f"{inp['weather']['source']} issued {inp['weather']['issued_utc']}", "matchup_book": f"{inp['matchup']['book_id']} through {inp['matchup']['data_through_utc']}",
-                  "library": f"{lib_id} before_season {inp['library']['before_season']}", **avail}
+                  "library": f"{lib_id} before_season {inp['library']['before_season']}", **avail,
+                  **game_rating.stamp(key[2], key[1], as_of)}   # W180.2: PM_NFL_GAME_RATING, OFF; logged beside the market's, moves nothing
         return {"cond": gs.cond, "line": inp["main_spread_home"], "total": inp["main_total"], "home": key[2], "away": key[1], "roster": roster, "stamps": stamps, "playoff": week >= 19}
 
 
