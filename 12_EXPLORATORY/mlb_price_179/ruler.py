@@ -86,7 +86,6 @@ def clustered_t(x, y, keys):
 def candidates(te, margin, total):
     """Each candidate explanation of (Kalshi - ours), one at a time. Size = runs per 1 standard deviation."""
     d = te
-    park = d.groupby("park")          # for the label only
     m = {"size of our favourite": margin,
          "our team rating, again": (d.r_off_h + d.r_def_a) - (d.r_off_a + d.r_def_h),
          "starter rest (home minus away)": d.sp_rest_h - d.sp_rest_a,
@@ -102,7 +101,6 @@ def candidates(te, margin, total):
          "relief arms out": d.arms_out_h + d.arms_out_a, "relief pitches last 3 days": d.pen_3d_h + d.pen_3d_a,
          "regulars missing": d.regulars_out_h + d.regulars_out_a,
          "time of season": pd.Series(np.arange(len(d)), index=d.index)}
-    del park
     return {"margin": m, "total": t}
 
 
@@ -142,6 +140,23 @@ def rank(te, margin, total):
     return r.sort_values("size", ascending=False), offsets
 
 
+def priced(tab, z, preds):
+    """Winner and total Brier of a fitted version: the engine's own score shape per game, tilted to the fitted mean."""
+    pk = {int(p): i for i, p in enumerate(z["game_pk"])}
+    mv, tv = np.arange(-30, 31).astype(float), np.arange(41).astype(float)
+    m, t = preds["new+rating+starter_k"]
+    hm, ht = z["new_margin"].astype(float).copy(), z["new_total"].astype(float).copy()
+    for idx in m.index:
+        g = int(tab.game_pk[idx])
+        for hist, values, want in ((hm, mv, m[idx]), (ht, tv, t[idx])):
+            prob, mean = tilts(hist[pk[g]], values)
+            hist[pk[g]] = prob[min(np.searchsorted(mean, want), len(mean) - 1)]
+    sub = tab.loc[m.index].copy()
+    sub["new_p_home_ml"] = [hm[pk[int(g)], 31:].sum() / hm[pk[int(g)]].sum() for g in sub.game_pk]
+    q = an.quotes(sub, ht, hm, pk)
+    return {f: r for f, r in an.brier_table(q).items() if f in ("winner", "total")}
+
+
 def main(sim_dir: Path):
     tab = pd.read_csv(HERE / "season_table_mlb.csv.gz")
     tab = tab[tab.game_date < "2026-11-01"].reset_index(drop=True)
@@ -149,16 +164,20 @@ def main(sim_dir: Path):
     tab["kal_margin"], tab["kal_total"] = kalshi_runs(tab, z)
     te, preds = predictions(tab)
     dist = distance(te, preds)
-    ranks, offsets = rank(te, *preds["new+rating"])
+    ref, dec = preds["old_level_refit"], preds["new+rating+starter_k"]
+    vs_level = {label: an.ci(((dec[k] - te[col]) ** 2 - (ref[k] - te[col]) ** 2)[te[col].notna()], te.game_date[te[col].notna()])
+                for k, (label, col) in enumerate((("margin", "kal_margin"), ("total", "kal_total")))}
+    ranks, offsets = rank(te, *preds["new+rating+starter_k"])     # what is left after the declared version
     ranks.to_csv(safe_out(HERE / "leftover_rank.csv"), index=False, float_format="%.4f")
     seen = te.kal_total.notna()
     res = {"check_kalshi_total_vs_real": [round(float(te.kal_total[seen].mean()), 3),
                                          round(float((te.home_runs + te.away_runs)[seen].mean()), 3)],
-           "distance": dist, "offsets": offsets}
+           "distance": dist, "offsets": offsets, "declared_vs_level_refit_sq_distance_ci": vs_level,
+           "declared_brier_SECOND_USE": priced(tab, z, preds)}
     safe_out(HERE / "ruler.json").write_text(json.dumps(res, indent=1))
     for name, row in dist.items():
         print(f"{name:28s}", " ".join(f"{k} {v['rms']:.3f}({v['mean_gap']:+.2f}) n={v['games']}" for k, v in row.items()))
-    print(res["check_kalshi_total_vs_real"])
+    print(res["check_kalshi_total_vs_real"], vs_level, res["declared_brier_SECOND_USE"])
     print(ranks.to_string(index=False, float_format="%.3f"))
     print({k: (dict(list(v.items())[:4]), dict(list(v.items())[-4:])) for k, v in offsets.items()})
 
