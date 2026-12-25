@@ -128,3 +128,18 @@ def test_residuals_join_the_committed_file_and_later_lines(tmp_path):
     rows = SS.residuals("2026-12-30", finals, tmp_path / "r.csv", tmp_path / "m.jsonl")
     assert [(r["date"], r["eng_margin"], r["margin"]) for r in rows] == [("2026-12-01", 1.0, 5.0), ("2026-12-24", 3.0, -4.0)]
     assert SS.residuals("2026-12-24", finals, tmp_path / "r.csv", tmp_path / "m.jsonl") == rows[:1]
+
+
+def test_the_nightly_score_reads_the_saved_inputs_back(build, tmp_path, monkeypatch):
+    """The record the producer saves is what the score prices from: plain, who plays, each piece at its weight, and ours."""
+    import engine_vs_kalshi_nightly as N
+    monkeypatch.setattr(SS, "_provider", lambda module: _piece(3.0, 4.0))
+    (tmp_path / "w.json").write_text(json.dumps({"weights": {"form": 0.5, "stakes": 0, "value": 0}}))
+    _inp, means, rec = build("on")
+    (tmp_path / "nba").mkdir()
+    (tmp_path / "nba" / "26DEC21LALDEN.inputs.json").write_text(json.dumps(rec))
+    _p, got, meta = N.Saved(tmp_path, tmp_path)("2026-12-21", "LAL", "DEN", AS_OF)
+    assert meta["who_plays"] and got["ours"] == pytest.approx(means)
+    assert got["ours"] == pytest.approx((got["who"][0] + 1.5, got["who"][1] + 2.0))
+    assert got["+form"] == pytest.approx(got["ours"])
+    assert got["+stakes"] == pytest.approx(got["who"]) and got["plain"] == pytest.approx(got["who"])  # nobody in the rotation is out

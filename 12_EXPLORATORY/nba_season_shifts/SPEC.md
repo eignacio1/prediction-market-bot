@@ -47,7 +47,7 @@ is written). Every scheduled game gets a game line or a `missing` reason. The ni
 `NBA <date>: <n> of <N> games scored. Winner/spread/total Brier x100, us <a> vs Kalshi <b> (plain engine <c>, +who plays <d>, +shifts <e>).
 Margin error <f> pts (plain <g>), total error <h>. Missing: <game reason, ...>.`
 
-Price time: the last Kalshi quote at or before tip minus 60 minutes, at most 30 minutes older; our price uses the news known at that minute.
+Price time: the last Kalshi quote at or before tip minus 60 minutes, at most 65 minutes older (the archive runs every 20 minutes from 17Z but hourly 12-16Z; each line records its quote time); our price uses the news known at that minute.
 
 ## Bar
 Off identical; both jobs under 90 MB peak on Linux; ten 2025-26 nights match `engine_vs_kalshi.py` to 0.001; one readable nightly line.
