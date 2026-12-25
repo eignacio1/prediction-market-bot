@@ -207,7 +207,8 @@ def main(argv=None) -> int:
         raise SystemExit(f"no box-score store at {store} -- run without --no-refresh once")
     raw_box = json.loads(store.read_text())      # read ONCE per run: every challenger below prices from this same parse (GG-2035)
     games, pl = F.parse_box(raw_box)
-    fc = F.NBAEngineProps(games, pl, load_tips(tips_path))
+    from prediction_market_bot.nba_engine.who_plays import roster_rule   # W178.3 (GG-2181), PM_NBA_ROSTER_MOVED, default OFF
+    fc = roster_rule(F.NBAEngineProps(games, pl, load_tips(tips_path)))
     ledger_dir = Path(a.ledger_dir)
     if a.dry_run:
         import tempfile
@@ -229,7 +230,7 @@ def main(argv=None) -> int:
         if not (a.c1 or os.environ.get("PM_PROPS_C1", "off").lower() == "on"):
             return
         from prediction_market_bot.pregame_shadow import nba_engine_props_c1_forecaster as C1
-        fc1 = C1.NBAEnginePropsC1(games, pl, load_tips(tips_path), None)
+        fc1 = roster_rule(C1.NBAEnginePropsC1(games, pl, load_tips(tips_path), None))
         fc1.out_lookup = _c1_out_lookup(fc1)
         c1_dir = ledger_dir.parent / "PREGAME_SHADOW_EXP047_C1" if not a.dry_run else ledger_dir / "c1"
         r1 = run_once(forecaster=fc1, cells=CELLS, list_markets=ad.list_series_markets_raw,
@@ -243,7 +244,7 @@ def main(argv=None) -> int:
         if not (a.c2 or os.environ.get("PM_PROPS_C2", "on").lower() != "off"):
             return
         from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2
-        fc2 = C2.NBAEnginePropsC2(games, pl, load_tips(tips_path), None, C2.parse_attempts(raw_box))
+        fc2 = roster_rule(C2.NBAEnginePropsC2(games, pl, load_tips(tips_path), None, C2.parse_attempts(raw_box)))
         fc2.out_lookup = _c1_out_lookup(fc2)
         c2_dir = ledger_dir.parent / "PREGAME_SHADOW_EXP047_C2" if not a.dry_run else ledger_dir / "c2"
         r2 = run_once(forecaster=fc2, cells=CELLS, list_markets=ad.list_series_markets_raw,
@@ -261,8 +262,8 @@ def main(argv=None) -> int:
         from prediction_market_bot.pregame_shadow import nba_engine_props_shrunk_forecaster as SH
         prev_path = ROOT / "data" / "reference" / "nba_prev_season_2025_26.json"       # frozen 2025-26 totals by norm_name
         prev = json.loads(prev_path.read_text())["players"]
-        fcs = SH.NBAEnginePropsShrunk(games, pl, load_tips(tips_path), None, C2.parse_attempts(raw_box),
-                                      prev=prev, league=SM.league_band_rates(prev))
+        fcs = roster_rule(SH.NBAEnginePropsShrunk(games, pl, load_tips(tips_path), None, C2.parse_attempts(raw_box),
+                                                  prev=prev, league=SM.league_band_rates(prev)))
         fcs.out_lookup = _c1_out_lookup(fcs)
         s_dir = ledger_dir.parent / "PREGAME_SHADOW_EXP047_S" if not a.dry_run else ledger_dir / "shrunk"
         rs = run_once(forecaster=fcs, cells=CELLS, list_markets=ad.list_series_markets_raw,
@@ -284,8 +285,8 @@ def main(argv=None) -> int:
         name_map = json.loads((pit_root / "nba" / "name_map.json").read_text()) if (pit_root / "nba" / "name_map.json").exists() else {}  # ledger-read-ok: PAM name map, a small reference file
         pit_counts: dict = {}
         pit_lookup = AR.make_pit_lookup(pit_root, name_map, norm_name, pit_counts)   # W132.3: point in time, counted
-        fca = AR.NBAEnginePropsArchetype(games, pl, load_tips(tips_path), None, C2.parse_attempts(raw_box),
-                                         prev=prev, league=SM.league_band_rates(prev), lookup=pit_lookup)
+        fca = roster_rule(AR.NBAEnginePropsArchetype(games, pl, load_tips(tips_path), None, C2.parse_attempts(raw_box),
+                                                     prev=prev, league=SM.league_band_rates(prev), lookup=pit_lookup))
         fca.out_lookup = _c1_out_lookup(fca)
         a_dir = ledger_dir.parent / "PREGAME_SHADOW_EXP047_PAM5" if not a.dry_run else ledger_dir / "pam5"
         ra = run_once(forecaster=fca, cells=CELLS, list_markets=ad.list_series_markets_raw,

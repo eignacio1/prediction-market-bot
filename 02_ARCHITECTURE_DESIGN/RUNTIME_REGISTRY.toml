@@ -1932,6 +1932,21 @@ mirrors = ["deploy/cron.nba_late_reprice"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_nba_late_reprice.py >> logs/nba_late_reprice.log 2>&1 ) 9>/tmp/board_engines.lock"
 
 [[component]]
+key = "cron|50 15 * * *|scripts/engine_vs_kalshi_nightly.py"
+kind = "cron"
+source = "deploy/cron.engine_vs_kalshi_nightly"
+status = "paused"
+reviewed = true
+purpose = "W178.4: after an NBA night settles, one line per game and per night: our price and Kalshi's mid an hour before tip, Brier and points of error, plain engine, plus who plays, plus each season shift. Read-only on everything but its own store. PAUSED: not installed."
+pillar = "PROOF"
+writes = ["logs/engine_vs_kalshi_nightly.log", "exp_output/ENGINE_VS_KALSHI/games.jsonl", "exp_output/ENGINE_VS_KALSHI/nights.jsonl"]
+alarm = "staleness: SURFACE BUDGET goes RED if logs/engine_vs_kalshi_nightly.log is older than 26h once installed; a game it cannot score is listed missing with the reason"
+max_age_h = "26"
+schedule = "50 15 * * *"
+mirrors = ["deploy/cron.engine_vs_kalshi_nightly"]
+command = "( flock -w 900 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/engine_vs_kalshi_nightly.py >> logs/engine_vs_kalshi_nightly.log 2>&1 ) 9>/tmp/board_engines.lock"
+
+[[component]]
 key = "cron|*/5 * * * *|scripts/run_exit_manager.py"
 kind = "cron"
 source = "deploy/cron.exit_manager"

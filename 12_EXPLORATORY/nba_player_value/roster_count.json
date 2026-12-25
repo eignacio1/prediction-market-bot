@@ -1,0 +1,130 @@
+{
+ "box_through": "2026-12-23",
+ "slates": [
+  {
+   "probabilities_changed": 104,
+   "mean_abs_change": 0.0259,
+   "max_abs_change": 0.1697,
+   "dropped_because_moved": {},
+   "game_date": "2026-12-22",
+   "markets": 370,
+   "markets_priced_today": 370,
+   "markets_removed": 0,
+   "removed_players": {},
+   "teams": 6,
+   "teams_whose_roster_changes": 2,
+   "dropped_from_rosters": {
+    "DET": [
+     "Cade Cunningham"
+    ],
+    "WAS": [
+     "Justin Champagnie"
+    ]
+   }
+  },
+  {
+   "probabilities_changed": 1142,
+   "mean_abs_change": 0.0209,
+   "max_abs_change": 0.2219,
+   "dropped_because_moved": {
+    "BKN": [
+     "Michael Porter Jr."
+    ],
+    "DEN": [
+     "Aaron Gordon"
+    ],
+    "LAC": [
+     "Derrick Jones Jr.",
+     "Kris Dunn",
+     "Rui Hachimura"
+    ],
+    "NOP": [
+     "Dejounte Murray",
+     "Jordan Poole",
+     "Trey Murphy III"
+    ],
+    "PHX": [
+     "Jalen Green"
+    ]
+   },
+   "game_date": "2026-12-23",
+   "markets": 2759,
+   "markets_priced_today": 2759,
+   "markets_removed": 0,
+   "removed_players": {},
+   "teams": 30,
+   "teams_whose_roster_changes": 13,
+   "dropped_from_rosters": {
+    "ATL": [
+     "CJ McCollum"
+    ],
+    "BKN": [
+     "Michael Porter Jr.",
+     "Nolan Traore"
+    ],
+    "CHA": [
+     "Royce O'Neale"
+    ],
+    "CHI": [
+     "Caleb Wilson"
+    ],
+    "DEN": [
+     "Aaron Gordon"
+    ],
+    "DET": [
+     "Cade Cunningham"
+    ],
+    "LAC": [
+     "Derrick Jones Jr.",
+     "Kris Dunn",
+     "Rui Hachimura"
+    ],
+    "MIL": [
+     "Myles Turner"
+    ],
+    "MIN": [
+     "Anthony Edwards"
+    ],
+    "NOP": [
+     "Dejounte Murray",
+     "Jordan Poole",
+     "Trey Murphy III"
+    ],
+    "PHX": [
+     "Jalen Green"
+    ],
+    "POR": [
+     "Damian Lillard"
+    ],
+    "WAS": [
+     "Justin Champagnie"
+    ]
+   }
+  },
+  {
+   "probabilities_changed": 162,
+   "mean_abs_change": 0.0251,
+   "max_abs_change": 0.2062,
+   "dropped_because_moved": {
+    "DEN": [
+     "Aaron Gordon"
+    ]
+   },
+   "game_date": "2026-12-25",
+   "markets": 819,
+   "markets_priced_today": 819,
+   "markets_removed": 0,
+   "removed_players": {},
+   "teams": 10,
+   "teams_whose_roster_changes": 2,
+   "dropped_from_rosters": {
+    "DEN": [
+     "Aaron Gordon"
+    ],
+    "MIN": [
+     "Anthony Edwards"
+    ]
+   }
+  }
+ ]
+}

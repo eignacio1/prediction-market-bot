@@ -232,6 +232,14 @@ TASKS: dict[str, str] = {
     "board_engines_install_readback": f"{PY} scripts/board_engines_install.py readback",
     # W177.1: one by-hand late pass with the switch on. Needs draws built with PM_NBA_WHO_PLAYS=on (else it prints no_inputs_file). No orders.
     "board_nba_late_reprice_run": f"systemd-run --scope -q -p MemoryMax=150M -p MemorySwapMax=0 env PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on {PY} scripts/run_nba_late_reprice.py",
+    # W178.4: the late re-price (its own install, W177.1 shipped none) and the nightly score vs Kalshi. Both NOT RUN until the operator approves the *_install task by name.
+    "nba_late_reprice_install": f"{PY} scripts/w178_4_cron_install.py late install",
+    "nba_late_reprice_install_readback": f"{PY} scripts/w178_4_cron_install.py late readback",
+    "nba_late_reprice_uninstall": f"{PY} scripts/w178_4_cron_install.py late uninstall",
+    "engine_vs_kalshi_nightly_install": f"{PY} scripts/w178_4_cron_install.py score install",
+    "engine_vs_kalshi_nightly_install_readback": f"{PY} scripts/w178_4_cron_install.py score readback",
+    "engine_vs_kalshi_nightly_uninstall": f"{PY} scripts/w178_4_cron_install.py score uninstall",
+    "engine_vs_kalshi_nightly_run": f"systemd-run --scope -q -p MemoryMax=120M -p MemorySwapMax=0 env PM_NBA_WHO_PLAYS=on {PY} scripts/engine_vs_kalshi_nightly.py",  # one by-hand pass; reads settled box scores, writes only its own two files
     "board_engines_read": f"{PY} scripts/run_board_engines.py --read",  # rows per sport per slate per step from the run log; reads no outcome
     "nba_combo_shadow_install": f"{PY} scripts/nba_combo_shadow_install.py install",
     "nba_combo_shadow_readback": f"{PY} scripts/nba_combo_shadow_install.py readback",

@@ -143,7 +143,8 @@ def means(p: V.V2Params, cen: V3.Centers, row: Mapping, art: Optional[Mapping] =
     if art is not None:
         dm, dt = shift_means(art, x_pam or {})
         m, t = m + dm, t + dt
-    return m, t
+    # W178.4: the season pieces' weighted sum travels on the row when PM_NBA_SEASON_SHIFTS is on; absent adds nothing.
+    return m + row.get("season_margin", 0.0), t + row.get("season_total", 0.0)
 
 
 def p_home(p: V.V2Params, m: float, t: float) -> float:

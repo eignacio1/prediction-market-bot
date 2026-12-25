@@ -95,5 +95,5 @@ def test_wrapper_returns_fast_and_prints_cached_scan(tmp_path):
     r = subprocess.run(["bash", str(proj / ".claude" / "hooks" / "governance_scan.sh")], capture_output=True, text=True, timeout=30)
     elapsed = time.monotonic() - t0
     assert r.returncode == 0
-    assert "[cached governance scan" in r.stdout and "CACHED-SCAN-SENTINEL" in r.stdout
+    assert "[governance scan, alarms only" in r.stdout and "CACHED-SCAN-SENTINEL" in r.stdout
     assert elapsed < 2.0, elapsed

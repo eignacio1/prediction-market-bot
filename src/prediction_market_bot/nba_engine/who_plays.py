@@ -11,6 +11,7 @@ says why.
 """
 from __future__ import annotations
 
+import copy
 import json
 import os
 from dataclasses import replace
@@ -164,6 +165,37 @@ def moved_on(player_rows: Mapping, team: str, before: str) -> set:
             if d < before and (n not in last or d > last[n][0]):
                 last[n] = (d, tm)
     return {n for n, (_d, tm) in last.items() if tm != team}
+
+
+ROSTER_SWITCH = "PM_NBA_ROSTER_MOVED"   # W178.3 (GG-2181), default OFF: the roster rule on the older props path
+
+
+def off_roster(player_rows: Mapping, team: str, before: str) -> set:
+    """Names a props roster should not list for ``team``: ``moved_on``, plus anyone absent from the team's last N_ROT games
+    this season (only once it has played that many). A player coming back after that long is left out until he plays once."""
+    games = season_games(player_rows, team, before)
+    gone = moved_on(player_rows, team, before)
+    if len(games) >= N_ROT:
+        recent = {n for _d, g in games[-N_ROT:] for n in g}
+        gone |= {n for _d, g in games for n in g if n not in recent}
+    return gone
+
+
+def roster_rule(forecaster):
+    """Wrap ``forecaster.roster`` so the dropped names leave before the top-ROTATION cut and the next man moves up.
+    Returns the same forecaster; unchanged unless the switch is on."""
+    if os.environ.get(ROSTER_SWITCH, "off").lower() != "on":
+        return forecaster
+    plain = type(forecaster).roster
+
+    def roster(team: str, before: str) -> list:
+        gone = off_roster(forecaster.pl, team, before)
+        view = copy.copy(forecaster)
+        view.pl = {k: v for k, v in forecaster.pl.items() if not (k[0] == team and norm_name(k[1]) in gone)}
+        return plain(view, team, before)
+
+    forecaster.roster = roster
+    return forecaster
 
 
 def side_rotation(team: str, game_date: str, player_rows: Mapping, prior: Mapping, season_start: date) -> tuple:
