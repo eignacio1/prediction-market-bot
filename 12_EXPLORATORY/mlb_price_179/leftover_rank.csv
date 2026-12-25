@@ -1,0 +1,23 @@
+target,factor,fit_runs_per_sd,fit_t,fit_games,later_runs_per_sd,later_t,later_games,size
+total,same park,0.5868,9.0716,246,0.3992,15.0273,784,0.3992
+total,time of season,0.1796,3.1073,246,-0.1516,-4.2474,784,0.1516
+total,starter recent velo change,0.0601,1.1408,246,-0.0833,-2.2264,784,0.0833
+margin,same team,0.2233,10.8742,246,0.0761,5.3727,783,0.0761
+total,starter rest,0.0865,1.3776,246,0.0748,2.2173,784,0.0748
+total,regulars missing,0.0011,0.0175,246,0.0734,2.4456,784,0.0734
+margin,size of our favourite,-0.1481,-5.5975,246,0.0733,5.2056,783,0.0733
+total,team rest,0.0288,0.3215,246,-0.0512,-0.7665,784,0.0512
+margin,regulars missing,0.0080,0.3335,246,-0.0443,-3.0075,783,0.0443
+total,relief arms out,0.0090,0.1044,246,0.0433,1.5145,784,0.0433
+margin,"our team rating, again",-0.1540,-5.4823,246,0.0424,2.6995,783,0.0424
+total,size of our total,0.0666,0.9957,246,0.0321,0.8740,784,0.0321
+total,"our team rating, again",0.0168,0.3241,246,0.0308,0.8151,784,0.0308
+total,starter recent K change,0.0532,1.0370,246,-0.0306,-0.8850,784,0.0306
+margin,starter recent velo change,0.0726,2.8413,246,0.0280,2.0657,783,0.0280
+margin,starter rest (home minus away),-0.0834,-3.0908,246,-0.0264,-1.4685,783,0.0264
+margin,relief pitches last 3 days,-0.0365,-1.5951,246,-0.0172,-1.0610,783,0.0172
+margin,team rest (home minus away),0.0430,1.8215,246,0.0074,0.3809,783,0.0074
+margin,time of season,-0.0002,-0.0096,246,0.0067,0.4638,783,0.0067
+total,relief pitches last 3 days,0.0534,0.7876,246,-0.0020,-0.0475,784,0.0020
+margin,starter recent K change,-0.0155,-0.5150,246,0.0016,0.1044,783,0.0016
+margin,relief arms out,0.0078,0.3060,246,-0.0014,-0.0898,783,0.0014
