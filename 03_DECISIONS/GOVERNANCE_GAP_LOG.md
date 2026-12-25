@@ -2125,3 +2125,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** the box `.env` names the old Muse folder (`NHL_MUSE_DIR`), which resolves to the pinned H-DEPTH-NHL-1 files (newest goalie file 12-08), so today's goalie reads never reach the board price. Inferred from the code, DECISION_LOG W153.5 / W160.6 and the `.env` key list of 12-23; not read on the box.
 **Fix:** the board source reads `vendored_dir("nhl", kind="goalies")`; do not move `NHL_MUSE_DIR` (the frozen test reads it). `box_sources.py` was not W181.7's file.
 **Close when:** a box row shows an NHL board price using a same-day goalie file.
+
+### GG-2189 — the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · W181.6 · **Pillar:** DEPTH (D4)
+**What:** NFL 2021 to 2025, against the product of two legs (`12_EXPLORATORY/parlay_181/RESULT_W181_6.md`). Two teammates' receiving yards: corrected draws +6.1c, history -0.5c. Opponents: +3.8c against +0.5c. Also short on running back rushing yards x own touchdown (+1.0c against +6.5c). W166.2 did not measure receiver x receiver. The layer is wired to no pricer, so no price is affected today.
+**Fix:** not applied (outside the block). Test the team passing factor and the total loading on receiving yards against receiver pairs before any pricer uses this version.
+**Close when:** a version is within sampling error on both receiver pairs, or `pairs.py`'s measured links are the only source of NFL pair links.
