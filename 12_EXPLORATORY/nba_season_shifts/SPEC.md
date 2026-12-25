@@ -35,7 +35,8 @@ The late pass re-uses the morning's shifts (they are on the saved row); only who
   points on average. A form shift computed from the morning column counts absences that who-plays also prices. **The window picks the column
   the weights are fitted on**; the reader uses the morning column, as the block asks.
 
-After December 23 the morning producer writes one `eng` line per game on the box, and the reader joins the final score from the box store.
+After December 23 the morning producer, with `PM_NBA_WHO_PLAYS` on, writes one `eng` line per game to
+`data/raw/nba_props/eng_morning.jsonl` on the box, and the reader joins the final score from the box store.
 No tracked file is written on the box and no new cron is needed for the append. Games between December 23 and the day the box runs this
 code have no line until `build_residuals.py` is run again.
 

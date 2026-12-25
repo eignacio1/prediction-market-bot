@@ -68,8 +68,7 @@ def main(player_box: str, raw: str, current: str, work: str, out: str) -> None:
     (wd / "box.json").write_text(json.dumps(box))
     tips = NS.tips_for(datetime.now(timezone.utc), START, last)
     (wd / "tips.json").write_text(json.dumps(tips))
-    SS.MORNING_PATH = wd / "eng_morning.jsonl"
-    SS.MORNING_PATH.unlink(missing_ok=True)
+    (wd / SS.MORNING_NAME).unlink(missing_ok=True)                  # the source writes its morning lines beside its box store
     src = BS.NbaBoxSource(raw, str(wd), current)
     rows, why = [], {}
     for gid, g in sorted(box.items(), key=lambda kv: (kv[1]["date"], kv[0])):

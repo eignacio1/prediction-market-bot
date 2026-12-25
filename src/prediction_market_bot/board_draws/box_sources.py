@@ -163,17 +163,21 @@ class NbaBoxSource:
             self._season = dict(games=games, attempts=C2.parse_attempts(self._box), prev_season=prev, finals=finals)
         s = self._season
         inputs = dict(games=s["games"], player_rows=fc.pl, attempts=s["attempts"], prev_season=s["prev_season"],
-                      residuals=SS.residuals(date, s["finals"]))
+                      residuals=SS.residuals(date, s["finals"], morning=self.props_raw / SS.MORNING_NAME))
         return SS.apply(game.home, game.away, date, as_of, inputs)
 
     def _record_morning(self, game: Game, date: str, as_of: datetime, inp, model, who_plays: bool) -> None:
-        """W178.4: the engine's means before any season piece, one line, for this season's residuals. Never stops a build."""
-        from prediction_market_bot.nba_engine import board_draws_nba as B, season_shifts as SS
+        """W178.4: the engine's means before any season piece, one line, for this season's residuals. Only with who-plays on (the season
+        switch needs it), so a switch-off board writes nothing. Never stops a build."""
+        from prediction_market_bot.nba_engine import board_draws_nba as B, season_shifts as SS, who_plays as WP
+        if not WP.enabled():
+            return
         try:
             row = {k: v for k, v in inp.means.row.items() if k not in ("season_margin", "season_total")}
             m, t = B.team_means(model, B.MeansInput(row, inp.means.x_pam, inp.means.pam_missing))[:2]
             SS.record_morning(dict(game_id=game.game_key, date=date, home=game.home, away=game.away, eng_margin=round(float(m), 3),
-                                   eng_total=round(float(t), 3), who_plays=who_plays, as_of=as_of.isoformat()))
+                                   eng_total=round(float(t), 3), who_plays=who_plays, as_of=as_of.isoformat()),
+                              self.props_raw / SS.MORNING_NAME)
         except Exception as e:  # noqa: BLE001 - a side record, not the board
             print(f"NBA_RESIDUAL_NOT_RECORDED {game.game_key} {type(e).__name__}: {e}")
 
@@ -223,7 +227,10 @@ class NbaBoxSource:
                          "rosters": ["props C2 forecaster over box.json", min(box_ts, as_of).isoformat()]}
         from prediction_market_bot.nba_engine import season_shifts as SS
         if SS.enabled():
-            got = self._season_shift(game, date, as_of, fc)
+            try:
+                got = self._season_shift(game, date, as_of, fc)
+            except Exception as e:  # noqa: BLE001 - building the providers' inputs may not stop the board either
+                got = {"margin": 0.0, "total": 0.0, "pieces": {}, "why": f"inputs not built, adds 0 ({type(e).__name__}: {e})"}
             rec["row"].update(season_margin=got["margin"], season_total=got["total"])
             rec["season"] = {"pieces": got["pieces"], "why": got["why"]}
             rec["stamps"]["season_shifts"] = [f"margin {got['margin']:+.2f} total {got['total']:+.2f}; {got['why']}", as_of.isoformat()]
