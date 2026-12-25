@@ -2016,3 +2016,4 @@
 | 2026-12-25T10:49:40Z | W180.5 | W180.5 — HOCKEY PLAYER PRICE. FOR D4 |
 | 2026-12-25T10:49:49Z | W180.6 | W180.6 — THE WHOLE BOARD: EVERY PRICED MARKET ON ONE ROAD. FOR D6 |
 | 2026-12-25T12:32:36Z | W180.6 | MERGED: NO — branch `session/20261225T104936Z-w180-6-whole-board` awaiting merge (HEAD d259ce0 not on origin/main) — W180.6: one no-bet decision path for NFL, NBA, NHL; 10 board cells SHADOW; none yet proven writing on the box (PR #931) |
+| 2026-12-25T12:35:28Z | W180.2 | MERGED: NO — branch `session/20261225T104906Z-w180-2-nfl-rating` awaiting merge (HEAD ff58b69 not on origin/main) — W180.2 NFL rating: margin beats plain lead (13.13->12.73 RMSE, close 12.41); total not proven; logged only, OFF (PR #933) |
