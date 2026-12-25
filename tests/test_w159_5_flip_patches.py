@@ -104,12 +104,27 @@ def _to_stage1(tree: Path) -> None:
         _apply(tree, _need("flip_1_capture.patch"))
 
 
+PIN = "tests/test_pregame_shadow_framework.py"
+
+
+def _restore_chain_pin(tree: Path) -> None:
+    """W180.6: the shadow-count pin moved for cells that have nothing to do with this chain. Put the temp copy's pin line back to the one the
+    patch chain was cut against (flip_k_kalshi's added line), so the chain is still tested against every other file as it is today."""
+    k = PATCHES / "flip_k_kalshi.patch"
+    if not KALSHI_LANDED or not k.exists() or not (tree / PIN).exists():
+        return
+    was = next(l[1:] for l in k.read_text().splitlines() if l.startswith("+    assert len(cells_by_status(CellStatus.SHADOW))"))
+    lines = (tree / PIN).read_text().split("\n")
+    (tree / PIN).write_text("\n".join(was if l.startswith("    assert len(cells_by_status(CellStatus.SHADOW))") else l for l in lines))
+
+
 @pytest.fixture()
 def tree(tmp_path):
     for rel in _touched():
         dst = tmp_path / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / rel, dst)
+    _restore_chain_pin(tmp_path)
     if KALSHI_LANDED:
         r = subprocess.run(["git", "apply", "-R", "--whitespace=nowarn", str(PATCHES / "flip_k_kalshi.patch")], cwd=tmp_path,
                            capture_output=True, text=True)

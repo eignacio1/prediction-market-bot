@@ -462,7 +462,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
 [[cell]]
 market = "nba_player_pra"
 band = "T1"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
 factors = []
 evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"

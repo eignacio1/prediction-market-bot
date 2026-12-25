@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from collections import Counter
@@ -31,7 +32,9 @@ sys.path.append(str(ROOT / "12_EXPLORATORY" / "exec_backfill"))
 import sealed  # noqa: E402
 from prediction_market_bot import io_jsonl  # noqa: E402
 from prediction_market_bot.board_draws import challenger as C  # noqa: E402
+from prediction_market_bot.c5_execution import market_type_registry as REG  # noqa: E402
 from prediction_market_bot.pregame_shadow import kalshi_results as K  # noqa: E402
+from prediction_market_bot.quant.variance import games_needed  # noqa: E402
 
 SOURCE = "kalshi_result"
 VALUE_SOURCE = "kalshi_settlement_value"
@@ -203,20 +206,82 @@ def counts(ledger: Path) -> dict:
             "total": {k: sum(c[k] for c in fam.values()) for k in keys}}
 
 
+# W180.6: the per-cell count. Games needed uses the W141.1 convention (sd 0.5 ceiling, 3c, one-sided 5%, 80% power) on this ledger's own
+# rows per game, ICC 0.5 (an assumption, not measured). It is computed from quotes and row counts only; no result and no score is read.
+NEED_SD, NEED_EFFECT, NEED_ICC = 0.5, 0.03, 0.5
+
+
+def fact_leaves(block) -> tuple:
+    """(filled, total) over the leaves of a ``context`` / ``game_facts`` block. None, "unknown..." and error blocks are not filled."""
+    if not isinstance(block, dict) or "error" in block:
+        return 0, 1
+    if "filters" in block and "note" in block:
+        block = block["filters"]
+        if not block:
+            return 0, 1
+    ok = n = 0
+    for k, v in block.items():
+        if k == "why":
+            continue
+        if isinstance(v, dict) and "value" not in v:
+            a, b = fact_leaves(v)
+        else:
+            x = v.get("value") if isinstance(v, dict) else v
+            a, b = int(x is not None and x != "" and not str(x).startswith("unknown")), 1
+        ok, n = ok + a, n + b
+    return ok, n
+
+
+def cell_counts(ledger: Path, registered=()) -> dict:
+    """{market_type|band: rows, games, settled, facts filled, games needed}. A registered cell with no row is listed with 0."""
+    done = {key_of(r) for r in rows_of(settled_path(ledger))}
+    cells: dict = {f"{m}|{b}": {"rows": 0, "games": set(), "settled": 0, "sealed": 0, "facts": Counter()} for m, b in registered}
+    for row in rows_of(ledger):
+        c = cells.setdefault(f"{row.get('market_type')}|{row.get('band') or 'no_band'}",
+                             {"rows": 0, "games": set(), "settled": 0, "sealed": 0, "facts": Counter()})
+        c["rows"] += 1
+        c["games"].add(row.get("game_key"))
+        if is_sealed(row):
+            c["sealed"] += 1
+        elif key_of(row) in done:
+            c["settled"] += 1
+        for name, block in (("game", row.get("game_facts")), ("player", row.get("context"))):
+            if name == "game" or is_player(row):
+                ok, n = fact_leaves(block)
+                c["facts"][name + "_ok"] += ok
+                c["facts"][name + "_n"] += n
+    out = {}
+    for key, c in sorted(cells.items()):
+        games, f = len(c["games"]), c["facts"]
+        need = games_needed(NEED_SD, c["rows"] / games, NEED_ICC, NEED_EFFECT) if games else None
+        out[key] = {"rows": c["rows"], "games": games, "settled": c["settled"], "sealed": c["sealed"],
+                    "game_facts_filled": round(f["game_ok"] / f["game_n"], 3) if f["game_n"] else None,
+                    "player_facts_filled": round(f["player_ok"] / f["player_n"], 3) if f["player_n"] else None,
+                    "games_needed_before_a_score": math.ceil(need) if need else None}
+    return {"cells": out, "assumed": {"sd": NEED_SD, "effect": NEED_EFFECT, "icc": NEED_ICC}}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger", default=str(ROOT / C.LEDGER))
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--run", action="store_true", help="append settled copies (network: Kalshi public market results)")
     g.add_argument("--counts", action="store_true", help="counts only (default)")
+    g.add_argument("--cells", action="store_true", help="per cell: rows, games, settled, facts filled, games needed (no score)")
     ap.add_argument("--max-calls", type=int, default=3000)
     a = ap.parse_args(argv)
     ledger = Path(a.ledger)
     if not ledger.exists() and not io_jsonl.has_segments(ledger):
         print(json.dumps({"error": "ledger_missing", "ledger": str(ledger)}))
         return 0
-    res = run(ledger, ValueCache(max_calls=a.max_calls)) if a.run else counts(ledger)
-    print(json.dumps({"event": "BOARD_LEDGER_SETTLE" if a.run else "BOARD_LEDGER_SETTLE_COUNTS", "ledger": str(ledger), **res}, indent=1))
+    if a.cells:
+        reg = sorted((m.name, b.value) for m, b in REG.W180_6_BOARD_CELLS)
+        res, event = cell_counts(ledger, reg), "BOARD_LEDGER_SETTLE_CELLS"
+    elif a.run:
+        res, event = run(ledger, ValueCache(max_calls=a.max_calls)), "BOARD_LEDGER_SETTLE"
+    else:
+        res, event = counts(ledger), "BOARD_LEDGER_SETTLE_COUNTS"
+    print(json.dumps({"event": event, "ledger": str(ledger), **res}, indent=1))
     return 0
 
 

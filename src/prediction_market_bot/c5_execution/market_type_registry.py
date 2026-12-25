@@ -1020,6 +1020,15 @@ for _market_type in (MarketType.NHL_PLAYER_POINTS, MarketType.NHL_PLAYER_GOALS, 
                    "never shootout; YES iff >= N; a player who never enters resolves at last fair price.")))
 
 
+# --- W180.6 (with W175.1's NFL four): cells logging on the board chain (board_draws.challenger writes the row, arm NO_BET; no order, kelly_fraction untouched) ---
+# T1 where a real slate showed the row with a price; T2 only where the 07:05Z / 14:30Z runs reach it (NFL late starts). T3 is never reached.
+_W175_1_NFL_PROPS = (MarketType.NFL_PLAYER_ANYTIME_TD, MarketType.NFL_PLAYER_REC_YDS, MarketType.NFL_PLAYER_RECEPTIONS,
+                     MarketType.NFL_PLAYER_RUSH_YDS)
+W180_6_BOARD_CELLS = tuple((m, b) for m in _W175_1_NFL_PROPS for b in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY)) + (
+    (MarketType.NBA_PLAYER_PRA, ExecutionBand.T1_MULTI_DAY), (MarketType.NHL_TEAM_TOTAL, ExecutionBand.T1_MULTI_DAY))
+_cells = [MarketTypeCell(c.market_type, c.band, CellStatus.SHADOW, notes="W180.6: board chain logs rows, arm NO_BET (no tested rule).")
+          if (c.market_type, c.band) in W180_6_BOARD_CELLS else c for c in _cells]
+
 MARKET_TYPE_REGISTRY: dict[CellKey, MarketTypeCell] = {
     (cell.market_type, cell.band): cell for cell in _cells
 }
