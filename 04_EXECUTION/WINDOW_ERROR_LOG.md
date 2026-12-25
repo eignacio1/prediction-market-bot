@@ -889,3 +889,17 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Pattern:** SHAPE, UNVERIFIED. 178.1, .2 and .3 aimed at the same leftover NBA error in separate terminals; none could see the others and the win only appeared in the window's joint fit (operator 18:02 PT: "bad tactical deployment"). My own session-start change also broke a test on main that I did not run, and I sent web-page permission requests to Earl's screen while researching ("a million read requests").
 - **Cost:** four terminals for one subject; one extra 20-minute CI round; Earl interrupted.
 - **Fix, now in force:** one terminal owns one subject from data to switch (Wave 179 is cut that way). The window opens no web page that needs his approval while he waits. The auditor caught 179.4 repeating W77.2 and W85: grep `12_EXPLORATORY` for the question, not only for the wave, before drafting.
+
+## W160 - 2026-12-25 03:05Z (SW-12) - Betting tests designed ahead of the price they depend on
+- **Pattern:** SHAPE. 179.6 used our price as the guard for market offers, and 179.1 step 5 re-ran the betting tree, while our NBA price still sits 3.8 points from Kalshi's after the join. Operator 18:58 PT: "you keep strategically designing things backwards". Waves 171 to 176 had the same order.
+- **Second cause, found on his question:** every model change was graded on game results, the noisiest ruler we have. On the same 896 games form reads t 4.3 against results and 13.7 against Kalshi's price. Real gains kept coming back "marginal".
+- **Fix, now in force:** model first. No betting test in a sport until its price is as close to results as Kalshi's. Model changes are graded against the pre-game price as well as the result. The next wave is built from the ranked list of what our prices still miss.
+
+## W161 - 2026-12-25 03:25Z (SW-12) - Told Earl the football player model ignores injuries and was never graded
+- **Pattern:** UNVERIFIED. I read one docstring. W168.4 built the injured-teammate step (OFF), and the v1 layer was graded on 2025 and failed four yardage stats. Corrected to him the same evening; the auditor caught it.
+- **Fix:** before calling something missing, grep for its switch and its result file, not the module's notes.
+
+## W162 - 2026-12-25 03:35Z (SW-12) - Earl found the shape faults in Waves 178 and 179 by reading every block himself
+- **Pattern:** SHAPE. Operator 19:22 PT: "We've spent what, a week talking about good strategic design and how to operationalize that and I still had to catch those things?" One subject split over terminals (178), blocks of little use (178, 179.6 and 179.1 step 5).
+- **Why nothing caught it:** every check in `wave_preflight_check.py` and all seven auditor questions tested whether a block's details were right. None asked whether the wave was cut or ordered right. I drafted each wave from the last wave's leftovers, and passing the checks read as being ready. The auditor passed the first 179.6 the same way.
+- **Fix, now in force:** `shape_findings` (fails two blocks on one subject, and a bet test on a price worse than Kalshi's); auditor question 1 is the shape; rule 3 puts subjects before text. No new rule was added.
