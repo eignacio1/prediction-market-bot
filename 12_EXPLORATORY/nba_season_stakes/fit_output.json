@@ -1,0 +1,234 @@
+{
+ "folds": {
+  "2023": [
+   {
+    "SHUT DOWN": -3.4182,
+    "SAFE": -2.7003,
+    "DESPERATE": 2.1938
+   },
+   {
+    "SHUT DOWN": -4.0505,
+    "SAFE": 0.4185,
+    "DESPERATE": -3.0648
+   }
+  ],
+  "2024": [
+   {
+    "SHUT DOWN": -2.928,
+    "SAFE": -3.2042,
+    "DESPERATE": 0.3573
+   },
+   {
+    "SHUT DOWN": -1.2433,
+    "SAFE": -0.2211,
+    "DESPERATE": -0.2639
+   }
+  ],
+  "2025": [
+   {
+    "SHUT DOWN": -1.5093,
+    "SAFE": -4.6694,
+    "DESPERATE": 1.1283
+   },
+   {
+    "SHUT DOWN": -4.0035,
+    "SAFE": -1.0522,
+    "DESPERATE": -3.5019
+   }
+  ],
+  "2026": [
+   {
+    "SHUT DOWN": -2.8771,
+    "SAFE": -4.0933,
+    "DESPERATE": 1.1458
+   },
+   {
+    "SHUT DOWN": -3.494,
+    "SAFE": -0.2118,
+    "DESPERATE": -2.2128
+   }
+  ]
+ },
+ "margin_late": {
+  "n": 1429,
+  "change": -2.226,
+  "lo": -4.668,
+  "hi": 0.007,
+  "se": 1.193,
+  "by_season": {
+   "2023": 2.472,
+   "2024": -5.29,
+   "2025": -3.84
+  }
+ },
+ "margin_either": {
+  "n": 1466,
+  "change": -2.17,
+  "lo": -4.459,
+  "hi": 0.089,
+  "se": 1.16,
+  "by_season": {
+   "2023": 2.392,
+   "2024": -5.192,
+   "2025": -3.746
+  }
+ },
+ "total_late": {
+  "n": 1429,
+  "change": 5.745,
+  "lo": 0.045,
+  "hi": 11.791,
+  "se": 2.996,
+  "by_season": {
+   "2023": 16.979,
+   "2024": -8.041,
+   "2025": 8.344
+  }
+ },
+ "total_either": {
+  "n": 1466,
+  "change": 5.6,
+  "lo": 0.32,
+  "hi": 11.298,
+  "se": 2.801,
+  "by_season": {
+   "2023": 16.425,
+   "2024": -7.892,
+   "2025": 8.139
+  }
+ },
+ "miss_where_applied": {
+  "2023": {
+   "n": 308,
+   "mae_before": 10.29,
+   "mae_after": 10.44,
+   "rmse_before": 13.13,
+   "rmse_after": 13.27
+  },
+  "2024": {
+   "n": 290,
+   "mae_before": 11.08,
+   "mae_after": 10.82,
+   "rmse_before": 14.08,
+   "rmse_after": 13.77
+  },
+  "2025": {
+   "n": 241,
+   "mae_before": 11.6,
+   "mae_after": 11.41,
+   "rmse_before": 14.69,
+   "rmse_after": 14.43
+  },
+  "2026": {
+   "n": 266,
+   "mae_before": 12.36,
+   "mae_after": 12.21,
+   "rmse_before": 15.68,
+   "rmse_after": 15.36
+  }
+ },
+ "state_team_view": {
+  "SHUT DOWN 2023": {
+   "n": 66,
+   "margin": 0.27,
+   "se": 1.73,
+   "total": 1.63
+  },
+  "SHUT DOWN 2024": {
+   "n": 123,
+   "margin": -3.05,
+   "se": 1.21,
+   "total": -6.06
+  },
+  "SHUT DOWN 2025": {
+   "n": 88,
+   "margin": -6.35,
+   "se": 1.49,
+   "total": -3.06
+  },
+  "SHUT DOWN 2026": {
+   "n": 131,
+   "margin": -5.77,
+   "se": 1.23,
+   "total": 4.11
+  },
+  "SAFE 2023": {
+   "n": 30,
+   "margin": -8.22,
+   "se": 2.83,
+   "total": 0.56
+  },
+  "SAFE 2024": {
+   "n": 19,
+   "margin": -8.9,
+   "se": 3.61,
+   "total": -5.51
+  },
+  "SAFE 2025": {
+   "n": 36,
+   "margin": -1.69,
+   "se": 2.51,
+   "total": -0.41
+  },
+  "SAFE 2026": {
+   "n": 29,
+   "margin": 3.25,
+   "se": 2.54,
+   "total": 2.78
+  },
+  "DESPERATE 2023": {
+   "n": 189,
+   "margin": 0.02,
+   "se": 0.95,
+   "total": 0.81
+  },
+  "DESPERATE 2024": {
+   "n": 154,
+   "margin": 3.84,
+   "se": 1.07,
+   "total": -7.56
+  },
+  "DESPERATE 2025": {
+   "n": 128,
+   "margin": 2.71,
+   "se": 1.25,
+   "total": 0.6
+  },
+  "DESPERATE 2026": {
+   "n": 129,
+   "margin": 3.35,
+   "se": 1.33,
+   "total": 0.53
+  }
+ },
+ "late_games_with_state": {
+  "2023": [
+   236,
+   475
+  ],
+  "2024": [
+   248,
+   477
+  ],
+  "2025": [
+   211,
+   477
+  ],
+  "2026": [
+   235,
+   476
+  ]
+ },
+ "seen_before_2026": {
+  "n": 472,
+  "engine": 15.14,
+  "shifted": 14.96,
+  "kalshi": 13.94,
+  "change": [
+   -5.476,
+   -11.471,
+   -0.047
+  ]
+ },
+ "pass": false
+}

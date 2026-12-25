@@ -1,0 +1,68 @@
+{
+ "margin": {
+  "SHUT DOWN": -2.8771,
+  "SAFE": -4.0933,
+  "DESPERATE": 1.1458
+ },
+ "total": {
+  "SHUT DOWN": -3.494,
+  "SAFE": -0.2118,
+  "DESPERATE": -2.2128
+ },
+ "k": 42.0,
+ "fit_on": [
+  2023,
+  2024,
+  2025
+ ],
+ "folds": {
+  "2023": {
+   "margin": {
+    "SHUT DOWN": -3.4182,
+    "SAFE": -2.7003,
+    "DESPERATE": 2.1938
+   },
+   "total": {
+    "SHUT DOWN": -4.0505,
+    "SAFE": 0.4185,
+    "DESPERATE": -3.0648
+   }
+  },
+  "2024": {
+   "margin": {
+    "SHUT DOWN": -2.928,
+    "SAFE": -3.2042,
+    "DESPERATE": 0.3573
+   },
+   "total": {
+    "SHUT DOWN": -1.2433,
+    "SAFE": -0.2211,
+    "DESPERATE": -0.2639
+   }
+  },
+  "2025": {
+   "margin": {
+    "SHUT DOWN": -1.5093,
+    "SAFE": -4.6694,
+    "DESPERATE": 1.1283
+   },
+   "total": {
+    "SHUT DOWN": -4.0035,
+    "SAFE": -1.0522,
+    "DESPERATE": -3.5019
+   }
+  },
+  "2026": {
+   "margin": {
+    "SHUT DOWN": -2.8771,
+    "SAFE": -4.0933,
+    "DESPERATE": 1.1458
+   },
+   "total": {
+    "SHUT DOWN": -3.494,
+    "SAFE": -0.2118,
+    "DESPERATE": -2.2128
+   }
+  }
+ }
+}
