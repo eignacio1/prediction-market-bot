@@ -109,7 +109,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2180 — OPEN · MEDIUM _(auto)_: the v3 lineup rating was fitted knowing who did not play
 - GG-2182 — OPEN · LOW _(auto)_: the study injury-report parser cuts some surnames
 - GG-2183 — OPEN · LOW _(auto)_: prepush calls pre-existing failures new when the branch also has a failing new test
-- GG-2184 — OPEN · LOW _(auto)_: a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING)
+- GG-2186 — OPEN · LOW _(auto)_: a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING)
 
 ## MLB (18)
 

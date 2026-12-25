@@ -2083,7 +2083,7 @@ exactly miss the cut ones. Whether the box's own reader has the same fault was n
 **Fix:** not applied (outside W177.2).
 **Close when:** the base comparison drops ids the base does not have, or runs them one file at a time.
 
-### GG-2184 — a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING)
+### GG-2186 — a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING)
 **Status:** OPEN · **Severity:** LOW
 **Opened:** 2026-12-24 · W179.2 · **Pillar:** PLUMBING
 **What:** `tests/test_generate_project_state.py::TestProjectRoute::test_project_served_with_back_link_and_cached` raises TimeoutError at its 30 s request limit, also on an unchanged origin/main checkout.

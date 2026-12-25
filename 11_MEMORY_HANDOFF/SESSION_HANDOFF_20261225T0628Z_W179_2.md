@@ -6,7 +6,7 @@ tier: STANDARD
 timestamp: 2026-12-25T06:28:00Z
 commit: 9aca4fc
 one_line_summary: W179.2: NBA prop filters fed again, minutes logged (OFF), order job :42 (install pending); minutes and opponent earn
-gg_touched: GG-2175, GG-2184
+gg_touched: GG-2175, GG-2186
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: EXECUTION, DEPTH
@@ -40,5 +40,5 @@ LIBRARY: M12 - a row label written by one engine (NBAENG) can silently empty eve
 
 ## NOT VERIFIED
 - Run time of the :39 job; the box fetching the injury report; no order seen since the label fix.
-- tests/test_generate_project_state.py /project route times out here and on origin/main (GG-2184).
+- tests/test_generate_project_state.py /project route times out here and on origin/main (GG-2186).
 - Two test files cannot collect on this Python (CI covers); prepush cut 173 tests of modules that read a changed file.
