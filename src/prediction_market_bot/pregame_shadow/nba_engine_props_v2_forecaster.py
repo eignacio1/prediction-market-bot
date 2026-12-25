@@ -2,6 +2,10 @@
 last season and the fits from ``data/reference/nba_props_v2_2025_26.json``, this season from box.json. It mirrors
 12_EXPLORATORY/nba_180/props.py ``walk``. Logs beside C2 and S; sends nothing. PM_NBA_PROPS_V2, default OFF.
 
+W181.1: with no report or lineup it prices from the season's rotation with nobody ruled out and the row says NO_REPORT_YET;
+names are folded to ASCII before matching; a player the market lists for a team he has no box row for yet is read from his
+other team's rows; every quote left unpriced has a reason in ``skips``.
+
 Two places live differs from the offline judge: positions are last season's, and a game whose box row has no free throws or
 turnovers (the API-NBA fallback) is left out of the usage that decides who is a star."""
 from __future__ import annotations
@@ -10,6 +14,7 @@ import collections
 import hashlib
 import json
 import math
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Mapping, Optional
@@ -23,12 +28,19 @@ from ..nba_engine import props_v2 as V
 from ..nba_engine import shrunk_means as S
 from .contract import PregameForecast
 from .nba_engine_props_forecaster import SPORT, parse_box, parse_market_ticker
-from .nba_player_points_forecaster import _initial, _norm_surname
+from .nba_player_points_forecaster import _norm_surname
 
 MODEL_ID = "nba_props_v2"
 CONSTS_PATH = PC.REFERENCE / "nba_props_v2_2025_26.json"
 W = {"points": "points", "rebounds": "rebounds", "assists": "assists", "threes": "tpa"}   # W176.4 moves threes on attempts
 ROTATION, ROS_GAMES, ROS_MPG, TRAIL_GAMES = 10, 4, 10.0, 5
+NO_REPORT = "NO_REPORT_YET: season rotation, nobody ruled out"
+
+
+def _named(shown: str, p: Mapping) -> bool:
+    """The market's initial and surname against a box name, accents folded first (the shared helpers drop accented letters)."""
+    n = unicodedata.normalize("NFKD", shown).encode("ascii", "ignore").decode().upper()   # not norm_name: it splits - ' .
+    return n[:1] == p["initial"] and _norm_surname(n) == p["surname"]
 
 
 def _pair(v) -> tuple:
@@ -130,11 +142,25 @@ class NBAEnginePropsV2:
         _g, self.pl = parse_box(raw_box)
         self.tips, self.feeds = tips, feeds
         self._team: dict = {}
+        self.skips: dict = {}               # ticker -> why it has no price
+        self.blind: set = set()             # tickers priced with no report or lineup
 
-    def context(self, p: Mapping, as_of: datetime) -> Optional[dict]:
-        """One team tonight: rotation, minutes, stars and the opponent's terms. None without a report or a lineup."""
+    def joined(self, p: Mapping) -> tuple:
+        """The market's player, when he has no box row for its team this season and exactly one man of that name has one elsewhere."""
         date, team = p["game_date"], p["team"]
-        key = (date, p["home"], p["away"], team, as_of)
+        here: set = set()
+        other: set = set()
+        for x in self.games:
+            if x["date"] < date:
+                for r in x["rows"]:
+                    if _named(r["name"], p):
+                        (here if x["team"] == team else other).add(norm_name(r["name"]))
+        return tuple(other) if not here and len(other) == 1 else ()
+
+    def context(self, p: Mapping, as_of: datetime, joined: tuple = ()) -> Optional[dict]:
+        """One team tonight: rotation, minutes, stars and the opponent's terms. None without a tip."""
+        date, team = p["game_date"], p["team"]
+        key = (date, p["home"], p["away"], team, as_of, joined)
         if key in self._team:
             return self._team[key]
         self._team[key] = None
@@ -143,9 +169,11 @@ class NBAEnginePropsV2:
             return None
         official, lineup = self.feeds({"date": date, "home": p["home"], "away": p["away"], "tip": tip.isoformat()}, as_of)
         side = "home" if team == p["home"] else "away"
-        if official is None and not (lineup or {}).get(side):
-            return None
-        players, _n = PC.team_tonight(team, date, self.pl, self.credit, official, (lineup or {}).get(side), self.rates)
+        blind = official is None and not (lineup or {}).get(side)
+        if blind:
+            official = {}
+        players, _n = PC.team_tonight(team, date, self.pl, self.credit, official, (lineup or {}).get(side), self.rates,
+                                      joined=joined)
         mine = [x for x in self.games if x["team"] == team and x["date"] < date]
         hist: dict = collections.defaultdict(list)
         shown: dict = {}
@@ -154,6 +182,13 @@ class NBAEnginePropsV2:
                 n = norm_name(r["name"])
                 hist[n].append(r)
                 shown[n] = r["name"]
+        for x in self.games:                # a new man's games so far are on his old team
+            if x["date"] < date and x["team"] != team:
+                for r in x["rows"]:
+                    n = norm_name(r["name"])
+                    if n in joined:
+                        hist[n].append(r)
+                        shown[n] = r["name"]
         mean = lambda n, c: float(np.mean([r[c] for r in hist[n]]))
         ros = [(mean(n, "min"), n) for n, v in hist.items() if len(v) >= ROS_GAMES and mean(n, "min") >= ROS_MPG]
         ros = [n for _m, n in sorted(ros, key=lambda x: (-x[0], x[1]))[:ROTATION]]
@@ -168,7 +203,7 @@ class NBAEnginePropsV2:
         star_ids = [n for n in stars if n in trail]
         opp = p["away"] if side == "home" else p["home"]
         self._team[key] = dict(
-            players=players, hist=hist, shown=shown, ros=ros, min_if=min_if, trail=trail, star_ids=star_ids,
+            blind=blind, players=players, hist=hist, shown=shown, ros=ros, min_if=min_if, trail=trail, star_ids=star_ids,
             kept=[n for n in ros if n in trail and n not in star_ids and players.get(n, {}).get("p") != 0.0],
             xopp=opponent_terms(self.consts["defence"], defence_counters(self.games, date), opp,
                                 self.consts["shot_k"], self.consts["team_k"]))
@@ -178,17 +213,23 @@ class NBAEnginePropsV2:
         """The price and what it is made of, else None (no game, no report, not in the rotation, or listed out)."""
         p = parse_market_ticker(market_ticker)
         if p is None:
-            return None
-        c = self.context(p, as_of)
+            return self._skip(market_ticker, "ticker not in today's format")
+        new = self.joined(p)
+        c = self.context(p, as_of, new)
         if c is None:
-            return None
-        hits = [n for n in c["ros"] if _initial(c["shown"][n]) == p["initial"] and _norm_surname(c["shown"][n]) == p["surname"]]
-        if len(hits) != 1:
-            return None
+            return self._skip(market_ticker, "no tip time for the game")
+        hits = [n for n in c["ros"] if _named(c["shown"][n], p)]
+        if len(hits) > 1:
+            return self._skip(market_ticker, "two rotation players fit the name")
+        if not hits:
+            seen = [n for n in c["hist"] if _named(c["shown"][n], p)]
+            return self._skip(market_ticker, "outside the rotation (under 4 games, under 10 minutes a game, or past the top 10)"
+                              if seen else "no box row under this name this season")
         n, s = hits[0], p["stat"]
         r = c["players"].get(n)
         if r is not None and r["p"] == 0.0:
-            return None
+            return self._skip(market_ticker, f"not expected to play ({r['status']})")
+        self.skips.pop(market_ticker, None)
         rows, M = c["hist"][n], float(sum(x["min"] for x in c["hist"][n]))
         if r is not None:
             min_if, last5, season, vacated = c["min_if"][n], r["last5"], r["season"], r["vacated"]
@@ -210,10 +251,21 @@ class NBAEnginePropsV2:
         return dict(parsed=p, player=c["shown"][n], p_yes=float(V.at_least(mu, size, p["n"])), mean=float(mu),
                     minutes=float(min_if), minutes_sd=float(sd), season_minutes=float(season), rate=float(rate),
                     opponent=float(math.exp(self.consts["b_b"][s] * c["xopp"][s])), stars_out=[c["shown"][q] for q in c["star_ids"]],
-                    star_add=float(inc), games=len(rows))
+                    star_add=float(inc), games=len(rows), no_report=c["blind"], new_to_team=n in new)
+
+    def row_note(self, ticker: str) -> dict:
+        """The row's own column for a price made before the report; not `reasons`, which readers take as factor dicts."""
+        return {"report_state": NO_REPORT} if ticker in self.blind else {}
+
+    def _skip(self, ticker: str, why: str) -> None:
+        self.skips[ticker] = why
+        return None
 
     def forecast(self, market_ticker: str, as_of_utc: datetime) -> Optional[PregameForecast]:
         x = self.explain(market_ticker, as_of_utc)
+        self.blind.discard(market_ticker)
+        if x is not None and x["no_report"]:
+            self.blind.add(market_ticker)
         if x is None:
             return None
         p = x["parsed"]

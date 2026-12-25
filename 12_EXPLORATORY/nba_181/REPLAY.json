@@ -1,0 +1,238 @@
+{
+ "before": {
+  "compared": 403,
+  "unpriced": 176,
+  "why": {
+   "ticker not parsed": 33,
+   "listed out": 3,
+   "not one rotation name": 20,
+   "no report or lineup, or no tip": 120
+  },
+  "p": {
+   "median": 0.0,
+   "p95": 0.0207,
+   "max": 0.0839,
+   "within_001": 0.913
+  }
+ },
+ "after": {
+  "quotes": 579,
+  "old_format": 33,
+  "priced": 543,
+  "priced_share": 0.9945,
+  "within_2c": 0.9576,
+  "p95": 0.016,
+  "max": 0.0839
+ },
+ "no_report_priced": 120,
+ "new_to_team_priced": 0,
+ "within_2c_no_report": 1.0,
+ "within_2c_report": 0.9456,
+ "unpriced": {
+  "not expected to play (Out)": 3
+ },
+ "unpriced_tickers": [
+  "KXNBA3PT-26JAN05GSWLAC-GSWSCURRY30-5",
+  "KXNBAREB-26JAN05GSWLAC-GSWSCURRY30-4",
+  "KXNBAPTS-26JAN05GSWLAC-GSWSCURRY30-27"
+ ],
+ "drift": {
+  "wider_than_2c": 23,
+  "mean_gap": 0.0365,
+  "no_report_among_them": 0,
+  "no_report_among_all": 120,
+  "swapped": {
+   "expected minutes": {
+    "back_within_2c": 16,
+    "mean_gap": 0.0158
+   },
+   "spread of minutes": {
+    "back_within_2c": 0,
+    "mean_gap": 0.0365
+   },
+   "per-minute rate": {
+    "back_within_2c": 0,
+    "mean_gap": 0.0365
+   },
+   "missing-star add": {
+    "back_within_2c": 7,
+    "mean_gap": 0.0207
+   },
+   "everything in the mean": {
+    "back_within_2c": 23,
+    "mean_gap": 0.0013
+   }
+  },
+  "worst": [
+   {
+    "ticker": "KXNBAAST-26FEB11SACUTA-SACDDEROZAN10-4",
+    "dp": 0.0839,
+    "minutes": [
+     29.0,
+     29.0
+    ],
+    "rate": [
+     0.118,
+     0.118
+    ],
+    "star_add": [
+     0.46,
+     1.01
+    ],
+    "games": 55,
+    "stars_out": [
+     "Domantas Sabonis",
+     "Zach LaVine"
+    ],
+    "new_to_team": false,
+    "no_report": false
+   },
+   {
+    "ticker": "KXNBAPTS-26JAN05GSWLAC-GSWDGREEN23-10",
+    "dp": 0.0838,
+    "minutes": [
+     26.2,
+     26.2
+    ],
+    "rate": [
+     0.321,
+     0.321
+    ],
+    "star_add": [
+     1.83,
+     0.8
+    ],
+    "games": 29,
+    "stars_out": [
+     "Stephen Curry"
+    ],
+    "new_to_team": false,
+    "no_report": false
+   },
+   {
+    "ticker": "KXNBAREB-26JAN05GSWLAC-GSWDGREEN23-6",
+    "dp": 0.0548,
+    "minutes": [
+     26.2,
+     26.2
+    ],
+    "rate": [
+     0.22,
+     0.22
+    ],
+    "star_add": [
+     0.36,
+     -0.03
+    ],
+    "games": 29,
+    "stars_out": [
+     "Stephen Curry"
+    ],
+    "new_to_team": false,
+    "no_report": false
+   },
+   {
+    "ticker": "KXNBAPTS-26MAR11NYKUTA-UTAABAILEY19-10",
+    "dp": 0.0532,
+    "minutes": [
+     31.4,
+     29.2
+    ],
+    "rate": [
+     0.458,
+     0.458
+    ],
+    "star_add": [
+     0.0,
+     0.0
+    ],
+    "games": 57,
+    "stars_out": [],
+    "new_to_team": false,
+    "no_report": false
+   },
+   {
+    "ticker": "KXNBAPTS-26MAR17SASSAC-SACPACHIUWA9-10",
+    "dp": 0.0448,
+    "minutes": [
+     27.9,
+     29.5
+    ],
+    "rate": [
+     0.402,
+     0.402
+    ],
+    "star_add": [
+     0.0,
+     0.0
+    ],
+    "games": 61,
+    "stars_out": [],
+    "new_to_team": false,
+    "no_report": false
+   },
+   {
+    "ticker": "KXNBAPTS-26MAR10WASMIA-WASTJOHNSON12-10",
+    "dp": 0.0428,
+    "minutes": [
+     24.7,
+     23.4
+    ],
+    "rate": [
+     0.517,
+     0.517
+    ],
+    "star_add": [
+     0.0,
+     0.0
+    ],
+    "games": 50,
+    "stars_out": [],
+    "new_to_team": false,
+    "no_report": false
+   },
+   {
+    "ticker": "KXNBAAST-26JAN05GSWLAC-GSWDGREEN23-6",
+    "dp": 0.0425,
+    "minutes": [
+     26.2,
+     26.2
+    ],
+    "rate": [
+     0.192,
+     0.192
+    ],
+    "star_add": [
+     0.62,
+     0.32
+    ],
+    "games": 29,
+    "stars_out": [
+     "Stephen Curry"
+    ],
+    "new_to_team": false,
+    "no_report": false
+   },
+   {
+    "ticker": "KXNBAREB-26MAR17SASSAC-SACPACHIUWA9-6",
+    "dp": 0.0418,
+    "minutes": [
+     27.9,
+     29.5
+    ],
+    "rate": [
+     0.278,
+     0.278
+    ],
+    "star_add": [
+     0.0,
+     0.0
+    ],
+    "games": 61,
+    "stars_out": [],
+    "new_to_team": false,
+    "no_report": false
+   }
+  ]
+ }
+}
