@@ -42,3 +42,4 @@ No box keys, no installs.
 
 ## NOT VERIFIED
 Nothing ran on the box. Last-quarter rows and playoff tickers not exercised. Playoff props tested on synthetic ladders only. monday_table.sh: fetch ran, the tables.py step did not (it rewrites stakes_2026.json).
+PRE-EXISTING: tests/test_generate_project_state.py::TestProjectRoute::test_project_served_with_back_link_and_cached also fails on origin/main.
