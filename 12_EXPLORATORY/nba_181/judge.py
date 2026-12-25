@@ -102,7 +102,7 @@ def main() -> None:
     out["weights_all_seasons"] = {c: round(float(v), 3) for c, v in zip(NEW, solve(d, NEW))}
     out["weights_by_held_out_season"] = {int(s): {c: round(float(v), 3) for c, v in zip(NEW, solve(d[d.season != s], NEW))} for s in SEASONS}
     out["late_table"] = {c: round(v, 3) for c, v in sorted(fit_on(SEASONS).items())}
-    (HERE / "JUDGE.json").write_text(json.dumps(out, indent=1) + "\n")
+    T.safe_out(HERE / "JUDGE.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

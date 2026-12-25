@@ -77,7 +77,7 @@ def main(root: str) -> None:
             row[f"{a} - {b}"] = [round(float(v), 3) for v in (x.mean(), *np.quantile(dist, [0.025, 0.975]))]   # squared points, 95% by date
         out[label] = row
         print(label, json.dumps(row))
-    (HERE / "MORNING.json").write_text(json.dumps(out, indent=1) + "\n")
+    T.safe_out(HERE / "MORNING.json").write_text(json.dumps(out, indent=1) + "\n")
 
 
 if __name__ == "__main__":

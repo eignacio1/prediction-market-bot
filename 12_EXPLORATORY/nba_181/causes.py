@@ -130,7 +130,7 @@ def main() -> None:
     for name, f in (("top", top), ("all", x)):
         e_us, e_k = (f.ours - f.margin) ** 2, (f.kalshi - f.margin) ** 2
         out[f"rmse_{name}"] = dict(ours=round(float(np.sqrt(e_us.mean())), 2), kalshi=round(float(np.sqrt(e_k.mean())), 2))
-    (HERE / "CAUSES.json").write_text(json.dumps(out, indent=1) + "\n")
+    T.safe_out(HERE / "CAUSES.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

@@ -37,7 +37,7 @@ def main() -> None:
     out["gap_to_kalshi"] = {str(i): {c: round(float(v), 2) for c, v in r.items()} for i, r in gap.groupby("month").mean().iterrows()}
     out["gap_to_kalshi"]["all"] = {c: round(float(gap[c].mean()), 2) for c in ("engine", "today", "ship")}
     out["games_with_kalshi"] = {str(i): int(v) for i, v in gap.month.value_counts().sort_index().items()}
-    (HERE / "AFTER.json").write_text(json.dumps(out, indent=1) + "\n")
+    T.safe_out(HERE / "AFTER.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 
