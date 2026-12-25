@@ -250,7 +250,8 @@ def test_workflow_fails_red_without_the_secret_never_writes_outside_live_and_nam
     assert all(s.get("if", "").startswith("steps.gate.outputs.active == 'true'") for s in steps[1:])
     assert wf["permissions"] == {"contents": "write"}
     assert "git add -A \"$LIVE_DIR\"" in text and "refusing: staged paths outside live/" in text
-    assert text.count("secrets.ARCHIVE_READ_TOKEN") == 2 and "ghp_" not in text and "github_pat_" not in text
+    # W181.7: the third use is the poll step (OFF), which reads the archive the same way
+    assert text.count("secrets.ARCHIVE_READ_TOKEN") == 3 and "ghp_" not in text and "github_pat_" not in text
 
 
 def test_workflow_gate_script_really_fails_with_an_empty_secret():
@@ -282,3 +283,83 @@ def test_snapshot_jsonl_is_not_gitignored_so_the_workflows_plain_git_add_takes_i
 def test_every_workflow_this_block_touched_parses_as_yaml():
     for name in ("docs_guard", "tests", "muse_live_refresh"):
         assert yaml.safe_load((ROOT / f".github/workflows/{name}.yml").read_text())["jobs"], name
+
+
+# ------------------------------------------------------------------ W181.7: news by game day, and the NHL scratches reader
+def _sched(url):
+    return {"gameWeek": [{"date": "2026-12-23", "games": [{"startTimeUTC": "2026-12-24T00:00:00Z"}]}]}
+
+
+def _news(tmp_path, now):
+    got = mf.news_check(datetime.fromisoformat(now), live_root=tmp_path / "live", day="2026-12-23", fetch=_sched,
+                        draws_root=tmp_path / "draws", scratch_dir=tmp_path / "scratch")
+    return {msg.split()[0]: (lv, msg) for lv, msg in got}
+
+
+def test_news_alarm_on_an_empty_folder_is_red(tmp_path):
+    got = _news(tmp_path, "2026-12-23T23:00:00+00:00")
+    assert {s: lv for s, (lv, _) in got.items()} == {"nba": "RED", "nfl": "OK", "nhl": "RED"}
+    assert "NO NEWS" in got["nhl"][1]
+
+
+def test_news_alarm_waits_until_two_hours_out_and_counts_only_news_known_before_the_start(tmp_path):
+    d = tmp_path / "live" / "nhl"
+    d.mkdir(parents=True)
+    assert _news(tmp_path, "2026-12-23T15:00:00+00:00")["nhl"][0] == "AMBER"
+    (d / "goalies-2026-12-23.jsonl").write_bytes(jl(goalie("2026-12-24T01:00:00Z", "OTT-ANA-2026-12-23")))
+    late = _news(tmp_path, "2026-12-24T02:00:00+00:00")["nhl"]
+    assert late[0] == "RED" and "late" in late[1]
+    (d / "goalies-2026-12-23.jsonl").write_bytes(jl(goalie("2026-12-23T22:00:00Z", "OTT-ANA-2026-12-23")))
+    ok = _news(tmp_path, "2026-12-24T02:00:00+00:00")["nhl"]
+    assert ok[0] == "OK" and "2.0 h before first start, on 1/1 games" in ok[1] and "never delivered" in ok[1]
+
+
+def test_news_alarm_says_so_when_a_schedule_cannot_be_read(tmp_path):
+    def down(url):
+        raise OSError("down")
+    got = mf.news_check(datetime(2026, 12, 23, 23, tzinfo=timezone.utc), live_root=tmp_path, day="2026-12-23", fetch=down,
+                        draws_root=tmp_path, scratch_dir=tmp_path)
+    assert [lv for lv, msg in got if msg.startswith("nhl")] == ["AMBER"]
+
+
+def _nhl_api(url):
+    if "/score/" in url:
+        return {"games": [{"id": 1, "gameState": "FUT", "homeTeam": {"abbrev": "OTT"}, "awayTeam": {"abbrev": "ANA"}}]}
+    man = {"id": 7, "firstName": {"default": "Test"}, "lastName": {"default": "Skater"}}
+    return {"gameInfo": {"homeTeam": {"scratches": [man]}, "awayTeam": {"scratches": []}}}
+
+
+def test_nhl_scratches_off_reads_nothing_and_on_keeps_the_first_time_seen(tmp_path, monkeypatch):
+    from prediction_market_bot.nhl_engine import who_plays_nhl as W
+    first = datetime(2026, 12, 23, 22, 0, tzinfo=timezone.utc)
+    assert W.collect_scratches("2026-12-23", first, directory=tmp_path, fetch=_nhl_api) == 1
+    assert W.collect_scratches("2026-12-23", first.replace(hour=23), directory=tmp_path, fetch=_nhl_api) == 0
+    muse = tmp_path / "muse"
+    muse.mkdir()
+    monkeypatch.delenv("PM_NHL_SCRATCHES", raising=False)
+    off = W.injury_rows("2026-12-23", directory=muse, scratch_dir=tmp_path)
+    assert off == W.injury_rows("2026-12-23", directory=muse, scratch_dir=tmp_path / "absent") == []
+    monkeypatch.setenv("PM_NHL_SCRATCHES", "on")
+    on = W.injury_rows("2026-12-23", directory=muse, scratch_dir=tmp_path)
+    assert [(r["player"], r["status"], r["snapshot_at_utc"]) for r in on] == [("Test Skater", "scratch", "2026-12-23T22:00:00Z")]
+
+
+def test_the_poller_ships_off():
+    import yaml
+    text = (ROOT / ".github" / "workflows" / "muse_live_refresh.yml").read_text()
+    wf = yaml.safe_load(text)
+    on = wf.get("on") or wf.get(True)
+    assert [c["cron"] for c in on["schedule"]] == ["52 23 * * *", "37 4 * * *"]
+    assert wf["permissions"] == {"contents": "write"} and wf["env"]["SCHEDULE_POLL"] == "0"
+    assert on["workflow_dispatch"]["inputs"]["poll_minutes"]["default"] == "0"
+    assert wf["jobs"]["refresh"]["timeout-minutes"] == 15 and text.count("POLLER ON (") == 4
+
+
+def test_nba_lineup_rows_reads_full_team_names():
+    """GG-2176: Muse's player rows name the team in full; the shared reader dropped every row."""
+    from prediction_market_bot.nba_engine import availability as AV
+    base = {"snapshot_at_utc": "2026-12-25T18:58:00Z", "away_team": "Miami Heat", "home_team": "Boston Celtics", "game_id": "2026-12-25_x"}
+    rows = [{**base, "team": "Miami Heat", "player": "A B", "status": "out"},
+            {**base, "team": "Boston Celtics", "player": "C D", "status": "projected"}]
+    [g] = AV.games_from_player_rows(rows, "2026-12-25")
+    assert (g["out_list"]["away"], g["home_starters"]) == (["A B"], ["C D"])

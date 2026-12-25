@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -25,6 +26,11 @@ B = 1.80                        # goals fit, 2022-23..2025-26 (RUN.md). The pass
 CAP, FLOOR = 0.35, 0.3          # goals per side: largest shift, smallest expected goals
 LOOKBACK, RECENT, HALF_LIFE = 40, 10, 40.0
 INJURY_KIND = "injuries"
+# W181.7: the NHL public API's own scratch lists, collected to a file and read beside the Muse rows. Default OFF. NOT judged: injured
+# reserve is mostly not on these lists, so a team read from scratches alone can look healthier than usual (12_EXPLORATORY/news_181).
+SCRATCH_SWITCH = "PM_NHL_SCRATCHES"
+SCRATCH_DIR = Path(__file__).resolve().parents[3] / "data" / "raw" / "nhl_scratches"
+NHL_API = "https://api-web.nhle.com/v1"
 OUT_RE = re.compile(r"\b(out|ir|ltir|injured reserve|suspended|suspension|scratch|scratched)\b")
 NOT_OUT_RE = re.compile(r"\b(day to day|questionable|doubtful|probable|game time decision|expected|available|returns?)\b")
 
@@ -162,18 +168,10 @@ def roster_names(root, season: int) -> dict:
     return out
 
 
-def injury_rows(date_et: str, directory: Optional[Path] = None) -> list:
-    """Muse ``nhl:injuries`` rows of one day (latest version of the file); [] while the family is off or nothing is there."""
-    if directory is None:
-        from prediction_market_bot.archive_intake.snapshots import vendored_dir
-        directory = vendored_dir("nhl", kind=INJURY_KIND)
-    if not directory:
-        return []
-    files = sorted(Path(directory).glob(f"{INJURY_KIND}-{date_et}*.jsonl"), key=lambda p: (len(p.name), p.name))
-    if not files:
-        return []
+def _json_rows(path: Path) -> list:
+    """The player rows of one jsonl file; a line that does not parse is skipped."""
     rows = []
-    for line in files[-1].read_text().splitlines():  # ledger-read-ok: one day's injury file
+    for line in path.read_text().splitlines():  # ledger-read-ok: one day's injury or scratch file
         try:
             r = json.loads(line)
         except ValueError:
@@ -181,6 +179,60 @@ def injury_rows(date_et: str, directory: Optional[Path] = None) -> list:
         if isinstance(r, dict) and r.get("player"):
             rows.append(r)
     return rows
+
+
+def scratches_enabled() -> bool:
+    return os.environ.get(SCRATCH_SWITCH, "off").strip().lower() == "on"
+
+
+def _get(url: str) -> dict:
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "pmbot-nhl-shadow/1"}), timeout=10) as r:
+        return json.load(r)
+
+
+def scratch_rows(date_et: str, now: datetime, fetch=_get) -> list:
+    """One row per scratched player of the day's games. ``snapshot_at_utc`` is OUR read time: the source gives no publication time."""
+    stamp = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rows = []
+    for g in fetch(f"{NHL_API}/score/{date_et}").get("games", []):
+        try:
+            info = fetch(f"{NHL_API}/gamecenter/{g['id']}/right-rail").get("gameInfo") or {}
+        except (OSError, ValueError, KeyError):
+            continue
+        for side in ("home", "away"):
+            for p in (info.get(f"{side}Team") or {}).get("scratches") or []:
+                name = f"{(p.get('firstName') or {}).get('default', '')} {(p.get('lastName') or {}).get('default', '')}".strip()
+                if name:
+                    rows.append({"snapshot_at_utc": stamp, "publication_time": "unknown", "game_id": g["id"], "game_date": date_et,
+                                 "team": g[f"{side}Team"]["abbrev"], "player": name, "player_id": p.get("id"), "status": "scratch",
+                                 "game_state": g.get("gameState"), "source_url": f"{NHL_API}/gamecenter/{g['id']}/right-rail"})
+    return rows
+
+
+def collect_scratches(date_et: str, now: datetime, directory: Path = SCRATCH_DIR, fetch=_get) -> int:
+    """Append players not seen before to ``scratches-<date>.jsonl``, so each row keeps the FIRST time we read it. Returns rows added."""
+    path = Path(directory) / f"scratches-{date_et}.jsonl"
+    seen = {(r.get("game_id"), r.get("player_id")) for r in (_json_rows(path) if path.is_file() else [])}
+    new = [r for r in scratch_rows(date_et, now, fetch) if (r["game_id"], r["player_id"]) not in seen]
+    if new:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "a") as fh:
+            fh.writelines(json.dumps(r, sort_keys=True) + "\n" for r in new)
+    return len(new)
+
+
+def injury_rows(date_et: str, directory: Optional[Path] = None, scratch_dir: Optional[Path] = None) -> list:
+    """Muse ``nhl:injuries`` rows of one day (latest version of the file); [] while the family is off or nothing is there.
+    With ``PM_NHL_SCRATCHES=on`` the day's collected scratch rows are added."""
+    extra = []
+    if scratches_enabled():
+        path = Path(scratch_dir or SCRATCH_DIR) / f"scratches-{date_et}.jsonl"
+        extra = _json_rows(path) if path.is_file() else []
+    if directory is None:
+        from prediction_market_bot.archive_intake.snapshots import vendored_dir
+        directory = vendored_dir("nhl", kind=INJURY_KIND)
+    files = sorted(Path(directory).glob(f"{INJURY_KIND}-{date_et}*.jsonl"), key=lambda p: (len(p.name), p.name)) if directory else []
+    return (_json_rows(files[-1]) if files else []) + extra
 
 
 def _utc(s) -> Optional[datetime]:
@@ -262,3 +314,10 @@ def for_game(store_root, season: int, home: str, away: str, date_et: str, as_of:
                          names=roster_names(store_root, season), values=values, lam=lam)
     except (OSError, KeyError, ValueError) as e:
         return {"home": 0.0, "away": 0.0, "out": {}, "counts": {}, "why": f"input missing: {type(e).__name__}: {e}"[:200], "b": B}
+
+
+if __name__ == "__main__":          # by hand: python -m ...who_plays_nhl 2026-12-26   (writes the first-seen file; prices nothing)
+    import sys
+
+    day, at = sys.argv[1], datetime.now(timezone.utc)
+    print(f"{at:%Y-%m-%dT%H:%M:%SZ} {day}: {collect_scratches(day, at)} new scratch rows")

@@ -137,7 +137,8 @@ def games_from_player_rows(rows: Sequence[Mapping], date: str) -> list:
             out.append(r)
             continue
         try:
-            code = NI.kalshi_code(CS.ESPN_TO_NBA_ABBR.get(r["team"], r["team"]))
+            team = TEAM_CODE.get(r["team"], r["team"])  # GG-2176: Muse writes full names; codes pass through
+            code = NI.kalshi_code(CS.ESPN_TO_NBA_ABBR.get(team, team))
         except NI.UnknownTeam:
             continue
         side = {away: "away", home: "home"}.get(code)
