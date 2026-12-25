@@ -48,7 +48,18 @@ PLAYER_SECTION
 
 ## Our own game
 
-OWN_SECTION
+`own_game.md`: 29 games of weeks 16-17, the shipped simulation (switches off) centred on the market and on our margin and total, chances
+read at the market's own spread and total.
+
+| Market | Average gap | Games 5+ points apart | Largest |
+|---|---|---|---|
+| Winner | 5.3 pts | 14 of 29 | 16 |
+| Spread cover | 5.8 pts | 18 of 29 | 16 |
+| Over | 5.3 pts | 13 of 29 | 20 |
+
+Passing yards barely move with the centre (average 4 yards, largest 12). Widest: LA at SEA total (ours 44.2, market 37.5), CIN at IND
+(ours -3.3, market -8.5), LAC at MIA (ours +0.5, market -4.5), NYG at DAL (ours -2.3, market +2.5). Where we differ this much the close has
+been the better number (12.41 against 12.73), so this is a list to watch, not a list to bet.
 
 ## Built
 
