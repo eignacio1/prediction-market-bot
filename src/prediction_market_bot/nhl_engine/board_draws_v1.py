@@ -21,6 +21,9 @@ with ``snapshot_at_utc <= as_of`` (rows after ``as_of`` are never read). The nam
 supplies his goals-saved-above-expected per shot (``gsax_by_goalie``, normalized name -> value, PIT); otherwise the model keeps its
 previous-starter proxy (``inputs.GOALIE_STARTER_NOTE``) and ``inputs_stamp["goalie"]`` says which. The name->GSAx table is NOT built here.
 
+Who is playing (W178.5, ``who_plays_nhl``): a per-side goals shift for missing skater value, applied to the rates only with
+``PM_NHL_WHO_PLAYS=on`` (default OFF: the draws are identical to before). Its test FAILED the pass rule (RESULT_W178_5.md).
+
 Applies to regular-season games (regulation + one-goal tie-break). Does not apply to playoff overtime (sudden-death periods): a playoff
 ``game_type`` raises. Does not apply to in-play (``late_game`` serves remaining-time pricing).
 """
@@ -32,7 +35,7 @@ from typing import Mapping, Optional, Sequence
 import numpy as np
 import pandas as pd
 
-from . import goals
+from . import goals, who_plays_nhl
 from .model import Fitted
 
 MODEL_ID = "nhl_engine_board_draws_v1"
@@ -144,12 +147,12 @@ def emit_game_draws(m: Fitted, row: pd.DataFrame, *, game_id: str, as_of, featur
                     snapshot_rows: Optional[Sequence[dict]] = None, snapshot_key: Optional[str] = None,
                     gsax_by_goalie: Optional[Mapping[str, float]] = None, period_shares: Optional[Sequence[float]] = None,
                     period_shares_source: Optional[str] = None, rates: Optional[tuple] = None, game_type: str = "regular",
-                    fit_id: str = "unnamed_fit") -> GameDraws:
+                    fit_id: str = "unnamed_fit", who_out: Optional[dict] = None) -> GameDraws:
     """One ``GameDraws`` for the single game in ``row`` (a one-row ``inputs.game_features`` frame).
 
     ``features_as_of`` is the UTC time the last result folded into ``row`` was final; it must not be after ``as_of`` (the PIT assertion).
     ``rates=(lam_h, lam_a)`` overrides the fitted rates (e.g. ``decision_tree.route`` output at a horizon depth, or ``level_adjust``).
-    Same ``seed`` and inputs give the same draws."""
+    ``who_out`` is ``who_plays_nhl.who_plays``'s result; it is used only while ``PM_NHL_WHO_PLAYS`` is on. Same ``seed`` and inputs give the same draws."""
     if len(row) != 1:
         raise ValueError("emit_game_draws prices one game: pass a one-row frame")
     if str(game_type).lower() not in ("regular", "regular_season", "r", "2"):
@@ -167,6 +170,11 @@ def emit_game_draws(m: Fitted, row: pd.DataFrame, *, game_id: str, as_of, featur
         lam_h, lam_a = float(lh[0]), float(la[0])
     else:
         lam_h, lam_a = float(rates[0]), float(rates[1])
+
+    who = who_out if who_plays_nhl.enabled() else None
+    if who:
+        lam_h = max(lam_h + float(who["home"]), min(lam_h, who_plays_nhl.FLOOR))
+        lam_a = max(lam_a + float(who["away"]), min(lam_a, who_plays_nhl.FLOOR))
 
     s = goals.simulate(lam_h, lam_a, m.k, m.p_home_ot, n, seed, m.tie_odds)
     tie = s.reg_home == s.reg_away
@@ -188,6 +196,9 @@ def emit_game_draws(m: Fitted, row: pd.DataFrame, *, game_id: str, as_of, featur
         "period_shares": {"source": psrc, "shares": [round(x, 6) for x in shares]},
         "settlement": {"source": "goals.py / Kalshi KXNHLGAME rules read 2026-10-30", "tie_break": "one credited goal"},
     }
+    if who:
+        stamp["who_plays"] = {"source": "who_plays_nhl (Muse nhl:injuries)", "shift_h": round(float(who["home"]), 4), "shift_a": round(float(who["away"]), 4),
+                              "out": who.get("out", {}), "counts": who.get("counts", {}), "why": who.get("why", "")}
     return GameDraws(home=s.home, away=s.away, periods=periods, players={}, n=int(n), seed=int(seed), model_id=MODEL_ID,
                      sport=SPORT, game_id=str(game_id), as_of=_utc(as_of), inputs_stamp=stamp)
 
