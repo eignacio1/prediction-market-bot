@@ -1993,3 +1993,10 @@
 | 2026-12-25T02:47:04Z | W178.4 | CLOSED — W178.4 NBA season-shift join, lighter late pass, nightly Kalshi score built, OFF; Linux memory not verified (commit `42092a0`) |
 | 2026-12-25T02:55:36Z | W179.1 | W179.1 — THE NBA GAME PRICE, FINISHED. FOR D4 |
 | 2026-12-25T02:55:37Z | W179.2 | W179.2 — NBA PLAYERS: FROM MINUTES TO A PLACED ORDER. FOR E1 |
+| 2026-12-25T02:55:46Z | W179.3 | W179.3 — HOCKEY: THE WHOLE PRICE, AND WHY IT FADES. FOR D4 |
+| 2026-12-25T02:55:55Z | W179.4 | W179.4 — FOOTBALL: WEEK 18, THE PLAYOFFS, AND THE SHAPE AROUND THE LINE. FOR D4 |
+| 2026-12-25T02:56:02Z | W179.5 | W179.5 — BASEBALL: READY FOR MARCH. FOR D4 |
+| 2026-12-25T03:22:06Z | W179.6 | W179.6 — THE FOOTBALL PLAYER MODEL, BUILT PROPERLY. FOR D4 |
+| 2026-12-25T05:57:30Z | W179.5 | MERGED: NO — branch `session/20261225T025545Z-w179-5-mlb-price` awaiting merge (HEAD 906d568 not on origin/main) — W179.5: MLB under-lean was base-running; distance to Kalshi total 1.295 to .957 runs; park is the top miss left (PR #925) |
+| 2026-12-25T06:10:01Z | W179.1 | MERGED: NO — branch `session/20261225T025522Z-w179-1-nba-price` awaiting merge (HEAD b58bfd4 not on origin/main) — NBA price joined: distance to Kalshi 4.60 to 3.78 pts on 896 games; all OFF; PR #924 |
+| 2026-12-25T06:19:52Z | W179.3 | MERGED: NO — branch `session/20261225T025533Z-w179-3-nhl-price` awaiting merge (HEAD a7adaaf not on origin/main) — W179.3: NHL price faded as teams evened out; form plus absences passes, gap to Kalshi 0.388 to 0.354 goals (off) |

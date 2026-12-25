@@ -1,6 +1,6 @@
 # Window rules: what the strategic window obeys
 
-**Last reviewed:** 2026-12-24 (SW-12: rule 2, whose words) · 2026-12-21 (SW-11 rules cleanup; operator 12-21 15:58 PT: "proceed with rules cleanup. Don't fuck it up"). DOCTRINE.md wins
+**Last reviewed:** 2026-12-24 (SW-12: rule 3, one subject per terminal, model before bets; rule 2, whose words) · 2026-12-21 (SW-11 rules cleanup; operator 12-21 15:58 PT: "proceed with rules cleanup. Don't fuck it up"). DOCTRINE.md wins
 over everything here.
 
 **Why the list is short** (operator 12-18 22:46 PT): "The biggest issue is the more the rules list grows -- the higher likelihood you guys just
@@ -30,6 +30,7 @@ don't apply any of them. It's the same as almost having no rules." So:
    - trees routing on engine prices;
    - execution measured.
 
+   **Shape before text** (W162): pick the weakest model or number first, give the whole of it to one terminal, and test no bet on our price until it misses results by no more than Kalshi's does. Write the subjects in one line each and cut or merge there, before writing a block.
    The test for a block: will the finished system still contain it as built? A fix goes inside the block that needs it. A wave has at most
    one PLUMBING block (fixes, landings, infrastructure) (W114). Every block's `PURPOSE:` opens with its kind: BREADTH / DEPTH / EXECUTION /
    PROOF / PLUMBING. The operator: "small fixes that end up needing to be 'fixed' or 'reworked' again later because we lacked vision or
@@ -92,6 +93,7 @@ don't apply any of them. It's the same as almost having no rules." So:
 | What | Check |
 |---|---|
 | Terminals never wait on CI; one clean push; landed = merged or handed off | `.claude/hooks/no_ci_wait.sh`, `scripts/prepush_check.py`, `scripts/session_landed_check.sh` |
+| One subject per terminal; no bet tested on a price worse than Kalshi's (W162, from Wave 180) | `scripts/wave_preflight_check.py` (`shape_findings`) |
 | Every name a wave cites exists: files, scripts, switches, gap / hypothesis ids, box keys | `scripts/wave_preflight_check.py` |
 | Wave structure: a Dependencies line, Hard Rule 17 cited, `PURPOSE:` opening with its kind, END OF BLOCK, at most one PLUMBING block, no line that waits on CI or future time, no Opus / Fable for terminals | `scripts/wave_preflight_check.py` (`structure_findings`) |
 | A block's inputs are sound: a code or data file that warns about itself, or that an OPEN gap names, is answered in the block's `Known limits:` (W129) | `scripts/wave_preflight_check.py` (`input_warnings`) |
