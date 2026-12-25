@@ -1,0 +1,2 @@
+task = "board_ledger_settle_read"
+note = "W180.6: which sports/stats/bands the board ledger writes, counts only"
