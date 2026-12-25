@@ -2081,3 +2081,16 @@ exactly miss the cut ones. Whether the box's own reader has the same fault was n
 **What:** `scripts/prepush_check.py` re-runs every failed test id on the base in one pytest call. An id that does not exist on the base (a parametrised case for a new file) makes pytest stop before running anything, so nothing is marked PRE-EXISTING. Seen 12-24: two machine failures (a `/project` page build over its 30 s timeout; a TOML case on Python 3.9) printed as FAIL until this branch's own failures were fixed.
 **Fix:** not applied (outside W177.2).
 **Close when:** the base comparison drops ids the base does not have, or runs them one file at a time.
+
+### GG-2184 — Football code that keeps only "REG" games will not see the playoffs
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-24 · W179.4 · **Pillar:** DEPTH (D4)
+**What:** W179.4 fixed the filters in its own files (schedule file, forward test, combo shadow, board_draws). Outside them these still keep regular-season games only:
+- `nfl_engine/player_layer.py:103` — playoff games never enter player rates, so from the second playoff round the rates are a game (then two) out of date.
+- `nfl_engine/matchup_cross.py:33` and `nfl_engine/matchup_book_v3.py:58` — the same for matchup terms.
+- `scripts/nfl_prekickoff_capture.py:80,99,113` — raises "no upcoming REG week" after Week 18 (its cron line is a draft in `deploy/cron.drafts.conf`).
+- `pregame_shadow/calibration_engine.py:339` — counts scheduled dates from REG games only (a reporting count, not a price).
+- `decision_trees/nfl_pam_wr_build.py:56`, `pam/nfl_wr_mass.py:33`, `pam/nfl_pit_archetype.py:62`, `c1_signal_ingestion/nfl_play_callers.py:172` — player-attribute builds.
+The offline fit scripts also train on REG only; that is a training choice and is not counted here.
+**Fix:** per file, include WC/DIV/CON/SB where the output is a live input; leave training filters alone.
+**Close when:** the player-rate and matchup filters are settled before the Divisional round, and each other line is fixed or written down as intended.
