@@ -1963,3 +1963,4 @@
 | 2026-12-24T17:56:59Z | W177.2 | MERGED: NO — PR #915, branch `session/20261224T150253Z-w177-2-reason-score` (HEAD 6b37bd0) awaiting the window. CORRECTS the 17:56:38Z "CLOSED" row, which is false (written from a main checkout) — score from 13 reasons failed held out; built OFF, no route changes. |
 | 2026-12-25T00:16:54Z | W178.2 | W178.2 NBA season-stakes states (playing/shut down/safe/desperate) + margin/total shift. PURPOSE: DEPTH D5(b) new factor class |
 | 2026-12-25T00:17:22Z | TBD | W178.4 season shifts join + NBA nightly Kalshi score. PURPOSE: PROOF P1, RUNNING R1 |
+| 2026-12-25T00:17:39Z | W178.5 | STANDARD — W178.5 NHL who-plays: skater value and a goals shift, behind PM_NHL_WHO_PLAYS (OFF) — FOR D4 — one deliverable: RESULT_W178_5.md |
