@@ -30,7 +30,7 @@ Spread and total are the game's closing line from nflverse, public before kickof
 ## Models (per sport; every model is fit per stat, with the same 12 facts)
 - M0: a level shift per stat (in every model).
 - M1, single facts: ridge on each fact's bins (up to 5), penalty from {10, 30, 100, 300, 1000}; then boosted one-split trees on what is left (learning rate 0.05, minimum leaf {200, 500}, rounds {0..250 by 25}).
-- M2: M1 + boosted trees of depth {2,3,4} on M1's residual (learning rate 0.05, minimum leaf {200, 500}, rounds {25..250 by 25}). At least 50 rounds, so the judge always has a correction to read.
+- M2: M1 + boosted trees of depth {2,3,4} on M1's residual (learning rate 0.05, minimum leaf {200, 500}, rounds {25..250 by 25}). At least 25 rounds, so the judge always has a correction to read.
 - Settings are picked on the choose season, one set per sport over its stats; then M1 and M2 are refit on fit + choose.
 - Correction d = M2 - M1.
 
