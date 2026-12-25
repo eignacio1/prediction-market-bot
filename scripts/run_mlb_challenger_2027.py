@@ -179,14 +179,14 @@ def _logit_shift(p: float, shift: float) -> float:
 
 def freeze_v2(v1: Path, v1_sha: str, results: Path, out: Path) -> str:
     old = ch.load_frozen(v1, v1_sha)
-    chosen = json.loads((results / "rate_params.json").read_text())
-    judged = json.loads((results / "results.json").read_text())
+    chosen = json.loads((results / "rate_params.json").read_text())  # ledger-read-ok: small committed JSON, read once at freeze
+    judged = json.loads((results / "results.json").read_text())  # ledger-read-ok: small committed JSON, read once at freeze
     tests = {(t["line"], t["against"]): t for t in judged["tests"]}
     passed = all(tests[(line, "level_shift")]["adjusted_interval"][1] < 0 for line in ("h1", "k1"))
     pa, games, _, _ = tables()
     past = pa[pa.game_date.dt.year.isin(range(2024, old["season"]))]
     frozen = {k: v for k, v in old.items() if k != "sha256"}
-    frozen.update(version=V2, v1_sha256=v1_sha, n_scenarios=N_SCN, lineup=json.loads((results / "lineup_models.json").read_text()))
+    frozen.update(version=V2, v1_sha256=v1_sha, n_scenarios=N_SCN, lineup=json.loads((results / "lineup_models.json").read_text()))  # ledger-read-ok: small committed JSON, read once at freeze
     if passed:
         frozen["rates"] = v2.season_params(v2.RateHistory(pa, games), past, games, chosen["k_bat"], chosen["k_pit"])
         frozen["shift"] = {}
@@ -229,7 +229,7 @@ def morning(date: str, path: Path, sha: str, daynight: Path, log: Path = MORNING
         slate = slate[slate.game_pk.isin(known)]
     pa, games = pa[pa.game_date < day], games[games.game_date < day]
     lineups = lineups[lineups.game_pk.isin(games.game_pk)]
-    dn = pd.read_csv(daynight)
+    dn = pd.read_csv(daynight)  # ledger-read-ok: one day/night row per game, a few thousand rows, run by hand
     night = dict(zip(dn.game_pk.astype(int), dn.day_night))
     history, rates = el.History(games, lineups, pa, night), v2.RateHistory(pa, games)
     cum, factor = np.asarray(frozen["transition_cum"]), np.asarray(frozen["home_factor"])
