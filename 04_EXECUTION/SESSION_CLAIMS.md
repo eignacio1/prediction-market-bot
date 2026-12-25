@@ -1982,3 +1982,4 @@
 | 2026-12-25T01:11:46Z | W177.6 | CLOSED — W177.6 shot matchup: points and threes do not move (fitted weight 0); rebounds gain 0.2%; switch ships OFF (commit `d3e1eb4`) |
 | 2026-12-25T01:11:46Z | W177.2 | CLOSED — W177.2: one score from 13 reasons failed held out (-3.97c, placebo p 0.97); built OFF, no route changes (commit `491aa24`) |
 | 2026-12-25T01:15:06Z | W178.6 | MERGED: NO — PR #919, branch `session/20261225T001823Z-w178-6-nfl-stakes` awaiting merge (HEAD 33a6915) — NFL Week 17/18 stakes states and snap share: rule passed (Week 18); built OFF, hook and Monday rerun needed |
+| 2026-12-25T01:27:31Z | W178.3 | MERGED: NO — PR #920, branch `session/20261225T001651Z-w178-3-player-value` awaiting merge (HEAD c60d39b) — player-value shift failed the pass rule (+0.24 [-0.31, +0.79]); roster rule built, OFF |
