@@ -1,6 +1,6 @@
 # Active queue — the only prompt file to read
 
-> **Wave 180 is landed (#937, 2026-12-25). Waiting on Earl: the switch list in "Needs your decision".**
+> **Wave 181 is out (SW-12, 2026-12-25): six blocks below, 181.1-181.6. Wave 180 is landed (#937). Waiting on Earl: the switch list in "Needs your decision".**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
 > **What Earl asked for and where it stands: `04_EXECUTION/EARLS_LIST.md`** · Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
@@ -161,6 +161,293 @@ END OF GAP BURNER
 | E03, E04 (NFL cells) | Scored by the box, never read. Read today, above. |
 | E07, E08 (NBA engines) | Never missed. The registry carried a superseded date; the frozen pre-registrations say 01-31 and 04-20. Corrected. |
 | H-INPLAY-NFL-1 | **Dead recorder.** Blind since ESPN blocked the box on 12-04 (GG-2037). It cannot reach 40 games this season. |
+
+---
+
+## ▶ NOW — WAVE 181 · SW-12 · six blocks, 181.1-181.6
+
+> Operator, 12-25 02:51 PT: "hopefully you actually make a perfect wave next."
+
+**What this wave is.** Three sports in season get their biggest known miss fixed, and three things that sit between a better price and a bet get built. Half models, half the machine around them.
+
+**Where our prices come from today (every running path opened, 12-25), and how far off they are.**
+
+| Sport | Game price | Player price |
+|---|---|---|
+| NBA | EXP-038 (a plain team model) and the engine v1 to v3 (frozen tests); the board engine with who plays, form and stakes (on since 14:30Z). 3.78 points from Kalshi, 3.47 with player worth (weight 0), both measured with the injury report an hour before tip; the morning board is not measured | EXP-047 and three versions of it (frozen); the new price is built and off: 12.4c to 10.0c from Kalshi |
+| NFL | EXP-037 and its quarterback version: margin misses by 13.07. The board copies the market's line. New rating 12.73, off; the closing line 12.41 | the board simulation; better usage model and margins built and off |
+| NHL | EXP-036 (frozen, T1 to T3) and the board engine: .354 goals from Kalshi, winners level | goals level with Kalshi, points 3.4c away; no player row is written yet |
+| MLB | frozen for the 2027 test; a second price is built. Idle until March | same simulation; hitters about 1 point too high |
+
+| Block | Subject | The miss or the hole, measured | What the bot can do after |
+|---|---|---|---|
+| 181.1 | NBA, February to April | the gap to Kalshi is 2.6 points in December and 4.9 in April; four hours before tip 176 of 579 prop quotes got no price in a replay | price the second half of the season, and every prop it is shown |
+| 181.2 | NFL quarterbacks | in games where another passer started we miss by 14.84 and the close by 13.90; otherwise level; passing yards never improved | move the line, the game and the props together when the passer changes |
+| 181.3 | NHL players and shape | stars too low (McDavid 9c on average over his points quotes), rookies unknown, two legs cannot be priced together | the sport closest to Kalshi is priced for players and pairs |
+| 181.4 | Compound splits | Earl's vision since day one; the combination was never tested against its own single facts | the tree gets its second layer from facts that held up, or we know they do not |
+| 181.5 | The last hour before the start | the new board never looks after 6:30 AM; 17 of its cells cannot log | every market is priced again 4 to 8 hours out and in the last hour, on the memory we have |
+| 181.6 | Parlays, two to four legs | 1,606 same-game parlays in our sample; the top pair (two touchdown scorers) has no measured price | one price for the parlays people buy |
+
+**What it moves:** DEPTH engines (181.1 to 181.3), DEPTH factors and the tree (181.4), BREADTH and RUNNING (181.5), pot of gold (181.6). **What it leaves out, on purpose:** baseball (its March list is written and dated 03-18; it goes in by Wave 184), new order paths (no leaf has earned one), in-game bets (EL-07; the server has no memory for them in game hours yet), any test of betting our price against Kalshi: on 896 NBA games our disagreements were worth 7 cents on the dollar, not different from nothing (t 0.45).
+**Pushback:** (1) 181.4 is the riskiest: earlier matchup ideas failed. Those tested one fact family at a time (16,762 and 18,409 player games) or cut small samples of bets. This one asks whether facts TOGETHER say more than the same facts one by one. A clean no stops us building branches; it closes only effects as large as the block can see. (2) If a terminal is short, skip 181.6: the props under those parlays are still improving. (3) 181.5 adds nothing to the server by itself; it hands the window a tested runner and its memory cost.
+**Connector:** the window: the switch list, 181.2's number into the server's weekly file, 181.5's run times after the memory read.
+**Directives:** D-01, D-04, D-06, D-07, D-08, D-09, D-11, D-28, D-34 to D-37.
+**Earl's list:** EL-04 (compound splits, SHRUNK, 181.4), EL-06 (PAM in every sport, SHRUNK, 181.4), EL-09 (parlays, SHRUNK, 181.6), EL-10 (pipes feeding each other, SHRUNK, 181.4, 181.5), EL-11 (181.1 to 181.3). Not moved: EL-03, EL-05, EL-07, EL-08 (the Syndicate32 teardown is mine and not started).
+**Audit:** read-only audit agent, 12-25, all six blocks and the main numbers, two passes. Found and fixed: three blocks could have moved live prices on merge (new rule above, new switches); the reason given for 181.4 was false (earlier tries were not small) and its rebuild was larger than written; 181.2's bar could not be reached on 147 games; a replay number was called live; the last-hour claim ignored the old models; parlay files belonged to a running job. Reproduced: the NBA gap by month, 3.78 and 3.47, t 0.45, .6796 and .6819, 12.4c to 10.0c, the main parlay counts. Not checked: the caches on the Mac, the server, build times.
+**Already ours:** used: Wave 180's models and tables, the board's saved draws and its one decision path, `run_nba_late_reprice.py`, the W161 and W166 parlay work, 13,877 public parlays, the PAM files, October's quarterback features. Not used, on purpose: `leaf_map.json` as proof of anything (173.7), the reason score (177.2), selling long parlays (171.2), demo quotes as prices (169.1).
+
+**Pillars:** DEPTH (181.1, 181.2, 181.3, 181.4) · BREADTH (181.5, 181.6). No PLUMBING block.
+
+**Dependencies:** none. Every block starts now and needs nothing from another.
+
+**Rules for all six.** Hard Rule 17, `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`, `/session-end`. Start with the START line. Expert sheet before code. One declared version is judged; every other version tried is listed with its number. Everything ships OFF or logging only: no install, no order, Kelly 0. A pre-registration is a DRAFT.
+**Nothing live moves when you merge.** A file that a running job reads (code, weights or data) changes only behind a new switch, default OFF, with a test that OFF is byte-identical. Four blocks touch such files: 181.1, 181.2, 181.3, 181.5.
+**A number about our own system names the path it was measured on.** Re-measure the block's lead number first. If it does not reproduce, say so in the first line of the result and work from what you found.
+**Two rulers for a price.** (1) Results: the pass rule. (2) Kalshi's last pre-game price: reported beside it, before and after, never the verdict and never an input. Fit on earlier dates, grade on later ones.
+**Work fast without cutting corners:** SPEC first, then independent pulls and fits as parallel processes, one process writing each file; 50 games before 5,000; saved files before any pull. Wave 180's worktrees may still be on this Mac with their caches: read them, never write in them.
+
+**Seals.** No final score, settled result or market outcome of a game on or after 2026-11-01 is used to fit, choose or judge anything. Prices from after that date may be used as the sharp ruler. This season's box scores may be read as INPUTS to a live function. Frozen tests, their order logs, EXP-037, EXP-044c, EXP-045, EXP-047 and its versions, EXP-NBAPROPS-002, H-DEPTH-PAM-5's table, EXP-MLBENGINE-SPLIT-2027, `live_v3.py`, `v3_params.json` and `leaf_map.json` are not edited.
+
+**Shared files, by section.** `RUNTIME_REGISTRY.toml`, `running_inventory.py`, `box_tasks.py`, `HYPOTHESIS_DOCTRINE.md`: your own rows only, beside the closest existing row. `box_sources.py` and `producers.py`: 181.1 the NBA part, 181.2 the NFL part, 181.3 the NHL part. Commit every file your tests read (`git check-ignore -v <file>`). If you change a shared function, run its other callers, not their mocks. A gap number is taken live from the log at the moment you write it. `tests/test_generate_project_state.py` may time out on this Mac (GG-2186): not yours.
+
+| Block | Owns |
+|---|---|
+| 181.1 | `src/prediction_market_bot/nba_engine/player_credit.py`, `props_v2.py`, `prop_minutes.py`, `season_shifts.py`, `season_stakes.py`, `team_form.py`, `src/prediction_market_bot/pregame_shadow/nba_engine_props_v2_forecaster.py`, `scripts/run_nba_engine_props_shadow.py` (the v2 section), `data/reference/nba_player_credit_2025_26.json`, `nba_props_v2_2025_26.json`, `src/prediction_market_bot/nba_engine/who_plays.py` (add only), `src/prediction_market_bot/decision_trees/logging_switches.py` (one key) and the key list in `tests/test_w142_2_nba_pam_inputs.py`, new `12_EXPLORATORY/nba_181/`. Not `season_shift_weights.json`: it is live, the window edits it |
+| 181.2 | `src/prediction_market_bot/nfl_engine/game_rating.py`, `draws_adapter.py`, `v3_players.py`, `player_usage.py`, `data/reference/nfl_game_ratings.json`, new `src/prediction_market_bot/nfl_engine/passer.py`, new `12_EXPLORATORY/nfl_passer_181/` |
+| 181.3 | `src/prediction_market_bot/nhl_engine/player_usage_nhl.py`, `player_layer_v1.py`, `board_draws_v1.py`, `goals.py`, `src/prediction_market_bot/board_draws/price.py` (`refused_together` and its one call in `price_joint`), `tests/test_w175_2_nhl_player_combo_guard.py`, new `12_EXPLORATORY/nhl_181/` |
+| 181.4 | new `src/prediction_market_bot/decision_trees/compound.py`, new `12_EXPLORATORY/compound_181/` |
+| 181.5 | `scripts/run_board_engines.py`, `scripts/run_board_challenger.py`, `scripts/run_nba_late_reprice.py`, `src/prediction_market_bot/board_draws/challenger.py`, new `scripts/run_board_near_start.py`, new `12_EXPLORATORY/near_start_181/` |
+| 181.6 | `scripts/run_pot_of_gold.py`, new `src/prediction_market_bot/board_draws/pairs.py`, new `12_EXPLORATORY/parlay_181/` |
+
+---
+
+### W181.1 — NBA: FEBRUARY TO APRIL, AND EVERY PROP WE ARE SHOWN
+
+```
+W181.1 - DEPTH - MODEL: Sonnet - ~2.5 h
+START: scripts/new_session_worktree.sh "w181-1-nba", cd into it, then: python3 scripts/session_start.py W181.1
+SUBJECT: NBA price, second half of the season
+BET TEST: none
+PURPOSE: DEPTH D4 (NBA). Our NBA game price is 2.6 points from Kalshi's in December and 4.9 in April. From February teams rest starters, shut players down and stop trying, and that is five weeks away. The new player price is our best model, and in a replay of 50 games four hours before tip the live code could not price 176 of 579 quotes. Fix both before February.
+EXPERT: the person who prices NBA games in March at a professional betting group; would reject a model that treats a March game like a November one, and a price that is missing whenever the report is late.
+IF IT WORKS: the game price holds its December accuracy through April, and every prop quote gets a price or a written reason. If the late-season piece does not help results: it stays out, the table of what Kalshi moves on is the result, and the live fixes still ship.
+METHODS: M2 (minutes, player worth, late-season behaviour), M3 (gap to the market), M10 (walk forward), M12 (live equals offline). Work as the leading expert in NBA ratings.
+Inputs:
+- `12_EXPLORATORY/nba_180/` (`RESULT_W180_1.md`, `team_games.csv.gz`: 4,855 games with our price and Kalshi's for 896, `team.py`, `props.py`, `parity.py`, `PARITY.json`). In git.
+- `12_EXPLORATORY/wave181_leads/LEADS.md` (gap by month, size of disagreement). In git.
+- `12_EXPLORATORY/nba_joined_run/README.md` (from February the engine stops recognising the teams), `12_EXPLORATORY/nba_season_shifts/JOINT_FIT.md`. In git.
+- `12_EXPLORATORY/nba_props_179/quotes.json.gz` (1,464 Kalshi prop quotes, 2025-26). In git.
+- NBA event store: `python -m prediction_market_bot.c1_signal_ingestion.nba_event_store --root exp_output/NBA_EVENTS --min-season 2021` (about 10 minutes); look for a copy in the main project or the w180-1 worktree first. Start it in minute one.
+
+Known limits: form, stakes and back-to-back already pass (179.1) and are on; player worth pointed the right way in all four seasons and is not proven (-0.54 [-1.13, +0.04]). A crude "bottom eight" flag was real lately and did not hold (JOINT_FIT.md). 2025-26 has been read many times: it cannot prove anything alone. Betting our disagreements is closed for now (t 0.45 on 896 games): do not test a bet. The frozen props streams are not touched.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M2, M3, M10, M12; RESULT_W180_1.md; `nba_joined_run/README.md`.
+
+1. Expert sheet and SPEC (~15 min). Reproduce the gap by month from `team_games.csv.gz`.
+2. What does Kalshi know in March? (~30 min). For the 300 biggest gaps: who sat, who came back, minutes against his season average, days since the team was eliminated or locked in, trades. Rank the causes by how many of the points each one carries. Is it known before the game, and where?
+3. Late-season minutes (~40 min). One piece in the shared minutes function: starters' minutes and chance of sitting by month, standing, lead and back-to-back, learned from earlier seasons and shrunk hard. It moves the team price through player worth and the props through minutes.
+4. Judge once (~25 min). Leave one season out over 2022-23 to 2025-26, all games and games from February on: squared margin error with form, stakes, back-to-back, player worth and the new piece refitted together, against what runs today, 95% by date. Print the smallest gain you can see first. Then distance to Kalshi by month. Report what the new late-season piece adds on its own: most of the detectable gain is player worth's (the window's estimate: 0.75 squared points is the smallest visible on all games, 1.25 on those from February).
+5. Threes (~15 min). The one stat that failed: attempts from minutes and role, then a make rate shrunk to the player's own career. Same judge as 180.1.
+6. Every quote gets a price (~35 min). The 176 in `PARITY.json`: 120 had no report, lineup or tip yet (use the season rotation and say so on the row), 20 were names that did not match, 3 were listed out; 33 are an old ticker format that ended in January and stay out of the count. Name matching, trades and play probability live in `who_plays.py`, which is live: add beside it, change nothing it returns today. Players traded are not listed for the new team until a box shows them: fix that too. Then isolate why the live player side drifts from the offline one (up to 8c).
+7. Wire (~10 min). `PM_NBA_SEASON_SHIFTS` is ON on the server: the new minutes piece gets its own switch `PM_NBA_LATE_SEASON` (new), OFF, and the refitted weights are printed in the result for the window to apply. Props stay behind `PM_NBA_PROPS_V2`.
+
+The bar: the refitted price beats today's on results with the interval clear, or games from February on do; at least 95% of the 546 quotes in today's ticker format get a price in the replay; live within 2c of offline on 95% of them.
+If time runs short: cut step 5.
+
+Output: RESULT_W181_1.md, SPEC, the table of causes, the refitted weights, the live fixes with tests.
+
+Handoff (/session-end): gap to Kalshi by month before and after, quotes priced before and after, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W181.2 — FOOTBALL: THE QUARTERBACK, EVERYWHERE HE MATTERS
+
+```
+W181.2 - DEPTH - MODEL: Sonnet - ~2.5 h
+START: scripts/new_session_worktree.sh "w181-2-nfl-passer", cd into it, then: python3 scripts/session_start.py W181.2
+SUBJECT: NFL quarterback
+BET TEST: none
+PURPOSE: DEPTH D4 (NFL). With the same quarterbacks as last week our football rating is level with the closing line (12.07 against 11.96). In the 147 games where either team started a different passer than in its last game, we miss by 14.84 and the close by 13.90. We name the wrong starter 12% of the time. Passing yards are the one player number Waves 179 and 180 did not improve. It is one man in three places: who starts, what he is worth, what he throws. The playoffs are about three weeks away.
+EXPERT: the person who sets quarterback adjustments at a sharp bookmaker; would reject a backup priced as an average passer, a returning starter missed because he sat last week, and a passer who moves the spread and not his receivers.
+IF IT WORKS: a quarterback change moves our spread, the simulated game, his yards and his receivers together, before the playoffs. If a piece does not help results: it stays out, and the ten changes we got most wrong are written up with what the market saw.
+METHODS: M2 (shrinkage with the right prior; volume, then rate), M1, M6 (one simulation), M10. Work as the leading expert in quarterback valuation.
+Inputs:
+- `12_EXPLORATORY/nfl_rating_180/` (`RESULT_W180_2.md`, `judge_games.csv`: 678 games, `qb_table.md`, `close_knows.md`, `build.py`, `analyze.py`). In git.
+- `12_EXPLORATORY/nfl_sim_180/` (`RESULT_W180_3.md`: what the quarterback rebuild needs; `judge_players.py`, `build_table.py`) and `12_EXPLORATORY/nfl_player_179/` (`study.py`, `yardstick_rows.csv.gz`). In git.
+- `src/prediction_market_bot/c1_signal_ingestion/nfl_qb_features.py` (EXP-037's projected starter; import only). Repo read.
+- nflverse, github.com/nflverse/nflverse-data/releases/download/: `pbp/play_by_play_<year>.csv.gz` 2016 to 2026, `injuries/injuries_<year>.csv`, `snap_counts/snap_counts_<year>.csv`, `depth_charts/`, `players/`. About 250 MB. Save outside git.
+
+Known limits: the 147 games are marked by who really started, after the fact; only some were known the day before: split them and report the known ones on their own. 147 games can only show a very large gain (the whole gap to the close is 27 squared points; the smallest visible is of that order). 2024 to October 2026 was already judged once in 180.2: say so. The market's line is never an input to the rating. W85 closed adding our factors on top of the market's price. In the board's draws a quarterback and his receiver move together too much (.41 to .50, against .36 in life; measured in 180.3 on `draws_adapter`'s draws). Passer changes are partly a news race: count how many were known the day before. EXP-037, EXP-045 and EXP-NFLINPLAY-004 are frozen.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2, M6, M10; RESULT_W180_2.md; RESULT_W180_3.md.
+
+1. Expert sheet and SPEC (~15 min). Reproduce 14.84 against 13.90 and 12.07 against 11.96 from `judge_games.csv`.
+2. Who starts (~30 min). Chance of starting for each passer: report status, practice days, last week, depth chart, a starter coming back, a team with nothing to play for. Graded on 2024 to October 2026 against today's rule (12.2% wrong).
+3. What he is worth (~35 min). Own value by dropback, with a prior by draft round, age and experience; a backup's prior is what backups really did. The team without its starter also changes how it plays: runs, sacks, tempo.
+4. What he throws (~40 min). Attempts from the game's shape, his yards an attempt, sacks and scrambles, opponent, shared out to his receivers so the link comes out near .36.
+5. Judge once (~25 min). Fit to 2021, choose on 2022 and 2023, judge 2024 to October 2026. Margin on games with a change, and on all games, against 180.2's rating, 95% by week. Passing yards, attempts and receiving yards against today's simulated game. Distance to the close beside it.
+6. Our own game (~20 min). Price the simulated game twice: centred on the market as now, and centred on OUR margin and total. Print both per market for the coming slate, so we can see where we truly differ. Written to the block's own sheet: no ledger field (`challenger.py` belongs to 181.5), no centre changes.
+7. Wire (~10 min). `passer.py`, behind `PM_NFL_GAME_RATING` and `PM_NFL_PLAYER_USAGE`. Rebuild the ratings file for the next week. One command does the weekly rebuild. Print the coming slate.
+
+The bar, two halves reported separately. Rating: the starter named wrong clearly less often than 12.2%, and margin error over all games no worse; the 147 are reported, not a pass. Player: passing yards clearly better in the simulated game with receiving yards no worse.
+If time runs short: cut step 6.
+
+Output: RESULT_W181_2.md, SPEC, the starter table, the passer sheet, `passer.py` with tests, the slate.
+
+Handoff (/session-end): the miss with and without a change before and after, starters named right before and after, passing yards before and after, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W181.3 — HOCKEY: FINISH THE SPORT WE ARE CLOSEST ON
+
+```
+W181.3 - DEPTH - MODEL: Sonnet - ~2.5 h
+START: scripts/new_session_worktree.sh "w181-3-nhl", cd into it, then: python3 scripts/session_start.py W181.3
+SUBJECT: NHL players and the shape of the game
+BET TEST: none
+PURPOSE: DEPTH D4 (NHL). Hockey is where we stand level with Kalshi: winners (.6796 against .6819) and goalscorers. Points are still 3.4c away, and the misses are of a few kinds: the biggest stars are too low (McDavid 9c low on average over his points quotes), rookies and call-ups are priced as nobody, and a new power-play role takes games to show. And two hockey legs cannot be priced together because goals and teammates move the wrong way in our draws (GG-2155).
+EXPERT: the head of hockey pricing at a professional betting group; would reject McDavid shrunk to the average centre, a rookie with no prior, and home and away goals that rise together.
+IF IT WORKS: hockey points come level with Kalshi like goals did, and pairs of hockey legs can be priced: `price.py`'s `refused_together` refuses them today, and you lift it only for the pairs that pass, and only when the draws carry the new shape's model id. If stars or rookies do not improve results: they stay as they are, and the shape fix ships alone.
+METHODS: M2 (shrinkage that lets the best stand out; priors for new players), M6 (joint shape), M1, M10. Work as the leading expert in hockey projection.
+Inputs:
+- `12_EXPLORATORY/nhl_player_180/` (`RESULT_W180_5.md`, `YARDSTICK.md`, `build.py`, `inputs.py`, `fit.py`, `evaluate.py`, `ruler.py`, `score.py`). In git; its header says how to re-run it.
+- `12_EXPLORATORY/joint_structure/atlas_nhl.py`, `fit_nhl.py`, `result_atlas_nhl_all_base.json` and GG-2155 in the gap log. In git.
+- `src/prediction_market_bot/nhl_engine/` (`goals.py`, `board_draws_v1.py`, `player_usage_nhl.py`, `player_layer_v1.py`). Repo read.
+- The NHL store and shift files 180.5 used (its worktree or `build.py`'s header); draft position, birth date and position from the public NHL API, 0.5 s between calls.
+
+Known limits: linemates added nothing (180.5): do not repeat. 2025-26 has been read twice. No free source of tonight's lines is held: use the last games' shifts, and say how stale that is. The store on the Mac has about five games after 11-01: count what the server's live inputs hold before blaming the model for November. Results before 11-01 only. The game model itself (form, absences) is on since 12-25 and is not refitted here; `goals.py` changes keep every team's goal average exactly.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2, M6, M10; RESULT_W180_5.md; GG-2155.
+
+1. Expert sheet and SPEC (~15 min). Reproduce the star shortfall (first line forwards .771 expected against .871 in `YARDSTICK.md`; that is the layer BEFORE 180.5, so measure it first on what ships, `role_alone`) and the points lean.
+2. Stars (~30 min). Shrink by how much a player has proven, several seasons weighted by age, not one strength for everyone. Check the top 30, the middle and the bottom each on their own.
+3. New players (~25 min). A prior from draft position, age and position for anyone under 40 games; a call-up's likely minutes. How many quotes does this touch?
+4. Role changes (~20 min). How fast should a new power-play or first-line role count? Fit it on shifts: one game, two, five.
+5. The shape (~40 min). Home and away goals slightly against each other, periods linked the way they are, teammates' points together: match the measured links on a season held out, every single price unchanged. This closes GG-2155 or says why not.
+6. Judge once (~20 min). Goals, assists, points, two or more points: log loss on 2025-26 and October 2026 against 180.5's version, 90% by game, corrected together. Then distance to Kalshi, and the five biggest misses.
+7. Wire (~10 min). Players behind `PM_NHL_PLAYER_USAGE`. The shape behind its own switch `PM_NHL_SHAPE_V2` (new), OFF: the live board calls `goals.simulate` every day. New model id for each. Peak memory of a full slate: the server allows 300 MB, and the facts step may use 200.
+
+The bar: points and two or more points clearly better, goals no worse; or the links inside their measured range on the held-out season with every single price unchanged. Report the two separately.
+If time runs short: cut step 4.
+
+Output: RESULT_W181_3.md, SPEC, the star and rookie tables, the shape fix with tests, one slate sheet.
+
+Handoff (/session-end): points gap to Kalshi before and after, stars before and after, which pairs can now be priced, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W181.4 — COMPOUND SPLITS: DOES THE COMBINATION TELL US SOMETHING?
+
+```
+W181.4 - DEPTH - MODEL: Sonnet - ~2.5 h
+START: scripts/new_session_worktree.sh "w181-4-compound", cd into it, then: python3 scripts/session_start.py W181.4
+SUBJECT: Compound splits, all sports
+BET TEST: routing - it decides which facts may become branches of the tree; no price is bet
+PURPOSE: DEPTH D5 (applied) and EL-04. Earl has asked since November for branches that feed each other: this kind of player, against this kind of defence, with that teammate out, on this much rest. Earlier tries tested one fact family at a time, or cut small samples of bets into leaves. Nobody has asked whether the combination says more than its own single facts. Ask it where there is the most data: what our new player prices got wrong, player game by player game.
+EXPERT: the head of quantitative research at a multi-sport syndicate, who has tested thousands of interactions; would reject a leaf read without its neighbours, an interaction claimed when the two facts alone explain it, and a pattern found and judged on the same season.
+IF IT WORKS: a short list of combinations that held up in a season kept out of the fit, as a correction to the player price and as splits the tree may use. If nothing holds up: matchup facts stay inside the price as single facts, no more branches are built from them, and that is written into the doctrine draft for Earl to rule on.
+METHODS: M4 (many combinations, honest correction), M2 (residuals of a projection), M1, M10 (held-out season). Work as the leading expert in interaction effects and hierarchical models.
+Inputs:
+- NBA: 54,949 player-game rows: `12_EXPLORATORY/nba_180/props.py` and `walk.py` (needs the NBA event store: `python -m prediction_market_bot.c1_signal_ingestion.nba_event_store --root exp_output/NBA_EVENTS --min-season 2021`, about 10 minutes, or the w180-1 worktree's copy).
+- NHL: 51,697 skater-game rows, all from the judged seasons: `12_EXPLORATORY/nhl_player_180/evaluate.py` and `score.py`. Its fitting seasons would have to be simulated first.
+- MLB: 43,718 hitter rows for 2026, more for 2024 and 2025: `12_EXPLORATORY/mlb_180/run_players.py` and `score.py` (the w180-4 output folder first).
+- NFL: `12_EXPLORATORY/nfl_player_179/yardstick_rows.csv.gz`, 24,882 rows. In git. Order: NFL first, then NBA, then hockey or baseball if their saved output is still on this Mac. Two sports are enough.
+- Player types: `src/prediction_market_bot/decision_trees/pam_splits.py`, `props_context_data.py` and the files they read. Repo read.
+
+Known limits: shot zones against tonight's defence added nothing to points (177.6, 16,762 player games); player type and referees earned nothing on props (179.2); type against defensive anchor is a frozen test (H-DEPTH-PAM-5): do not read its rows. The most likely answer is small or nothing: say so in the SPEC. Every last season here was read by an earlier wave: held out of the fit, not unseen. One sport cannot show 1c: the window's estimate is about 1.2c to 2.1c, and 3.2c for NFL. A type label must be the one known before that game. Muse's file for compound splits is empty in our registry (`MUSE_CONSUMERS.toml`): the facts come from our own stores.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2, M4, M10; the H-DEPTH-PAM rows of `HYPOTHESIS_DOCTRINE.md`; RESULT_W179_2.md.
+
+1. Expert sheet and SPEC (~20 min). Fix the fact list (at most 12 a sport, all known before the start), the seasons for fitting, choosing and judging, and the size of effect worth having in cents.
+2. The table (~40 min). One row a player game: our newest price's expected value, what happened, the facts. Start with NFL.
+3. Three models on what is left over (~40 min). Nothing; the facts one at a time; the facts in combination (small trees of depth 2 to 4, strongly shrunk). The question is only the third against the second.
+4. Judge once, on the last season (~20 min; NFL: 2025 and 2026 before November). Error and log loss at real line heights, 95% by game, corrected over the sports. Shuffle the facts among players of the same night as the check that the method finds nothing when nothing is there.
+5. Name them (~20 min). For what passed: the combinations, their size in cents, how many quotes a night they touch, and whether they hold in each earlier season. Write each as a sentence Earl can read.
+6. Wire (~15 min). `compound.py`: facts in, correction and its reason out, for what passed only, OFF. If nothing passed, no module: the result is the deliverable.
+
+The bar: combinations beat single facts in the held-out season with the interval clear in at least one sport, and the shuffled check finds nothing. A clean "no" also closes the block, for effects as large as the smallest one you printed before judging, and for nothing smaller.
+If a sport's rows take more than 30 minutes to rebuild: leave it out and say so.
+
+Output: RESULT_W181_4.md, SPEC, the table of combinations, the shuffle check, `compound.py` if earned.
+
+Handoff (/session-end): rows by sport, single facts against combinations, what passed in plain words, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W181.5 — THE LAST HOURS BEFORE THE START
+
+```
+W181.5 - BREADTH - MODEL: Sonnet - ~2.5 h
+START: scripts/new_session_worktree.sh "w181-5-near-start", cd into it, then: python3 scripts/session_start.py W181.5
+SUBJECT: Board pricing at T2 and T3
+BET TEST: routing - every row stays NO_BET; it only makes the later bands and the momentum arm visible
+PURPOSE: BREADTH B1H and B3, RUNNING. The board is priced twice a day, at 11 PM and 6:30 AM Pacific. The old frozen models look every ten minutes up to the start; the new board, the one with the better prices, never looks after the morning. 17 of its cells can never log and evening games never get T2. A full run is too heavy for game hours. But the games are already simulated and saved: a later look needs new quotes and the saved file, not a new simulation.
+EXPERT: the person who runs live operations for a trading desk on small machines; would reject a second copy of the pricing path, a job that starts when the machine is full, and a late price that ignores the news it was run for.
+IF IT WORKS: every priced market gets a second and third look (4 to 8 hours out, then the last hour) with the move since the morning on the row, inside the server's memory. If it does not fit: the result is the exact memory it needs, and which sport and band do fit.
+METHODS: M9 (a 1 GB server), M12 (one row end to end; what happens when it fails), M3 (what changes near the start). Work as the leading expert in small-footprint trading operations.
+Inputs:
+- `scripts/run_board_engines.py`, `scripts/run_board_challenger.py`, `src/prediction_market_bot/board_draws/` (`store.py`: saved draws; `challenger.py`; `quotes.py`; `anchor.py`), `src/prediction_market_bot/pregame_shadow/bands.py` (T2 is 4 to 8 hours, T3 is 15 to 60 minutes). Repo read.
+- `scripts/run_nba_late_reprice.py` (re-simulates one NBA game on news; built, off) and `12_EXPLORATORY/whole_board_180/RESULT_W180_6.md` (run times, memory). In git.
+- `deploy/cron.conf` and `02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml`: what already runs from 16Z to 04Z. Repo read.
+- Kalshi public listings for one slate: at most 60 calls.
+
+Known limits: measured on the server 12-24: quotes 42 MB peak, a produce step 165 to 239 MB, the challenge step about 135 MB. The memory gate is 280 MB free, and game hours are the tight ones. No new heavy process; nothing is installed in this block. One pricing path: call the existing challenger, do not copy it. The challenger can already read an earlier price (`previous_mids`, 180.6), but it keeps no time and reads only the last 12,000 rows, so a busy Sunday can lose the morning price. The quote reader pulls a whole series, not one game. Saved draws are kept 3 days. The parts of `run_board_engines.py` that turn on approved prices (`PM_NBA_WHO_PLAYS`, `PM_NBA_SEASON_SHIFTS`, `PM_NHL_TEAM_FORM`) stay on.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M3, M9, M12; RESULT_W180_6.md; the docstrings of the three scripts above.
+
+1. Expert sheet and SPEC (~15 min). For one real week of starts in each sport: which games would get T2 and T3 at which minutes, and what else runs then.
+2. The light look (~50 min). `run_board_near_start.py`: every so many minutes a tiny check (standard library, under 30 MB) asks "does a game enter a band now that has no row in it?". Only then: one quote pass for the sport, shared by all its games starting together, then the existing challenger on their saved draws, one game at a time. It exits when memory is short and says so in the log.
+3. News since the simulation (~25 min). A row says how old its draws are and what changed since (report, inactives, goalie, lineup). NBA with news goes to the existing late reprice (built, paused): the new runner calls it. The new runner is the one schedule line you propose; it holds `/tmp/board_engines.lock`, and that script's own paused lines stay paused; other sports mark the row STALE_NEWS. A stale price is never shown as fresh.
+4. Momentum (~20 min). On every T2 and T3 row: the move since the earlier quote, over what time and at what spread. Write each game's latest quotes and their time to one small file per game and read that, never the whole ledger.
+5. Smaller (~25 min). Where do the challenger's 135 MB go? Try loading one game's draws and one sport's rules only. Target under 100 MB. Rows must be identical before and after.
+6. Replay a night (~20 min). On saved draws and saved quotes: run the whole evening in order, with two failures thrown in (a missing file, a full machine). Count rows by cell and band.
+7. Hand over (~10 min). The exact schedule line, its memory and time per firing, the registry entry as PAUSED, the cells it would turn on, and an install task that refuses when the memory gate is red.
+
+The bar: in the replay every game gets a T2 row and a T3 row or a written reason; peak under 200 MB in all and nothing left behind on failure; identical rows from the shared path.
+If the challenger cannot be made smaller in its time: keep it, and limit the light look to one sport at a time.
+
+Output: RESULT_W181_5.md, SPEC, the runner with tests, the replay table, the schedule proposal, the install task (not run).
+
+Handoff (/session-end): cells reachable before and after, peak memory by step, what it does when memory is short, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W181.6 — PARLAYS: THE PRICE OF LEGS THAT MOVE TOGETHER
+
+```
+W181.6 - BREADTH - MODEL: Sonnet - ~2.5 h
+START: scripts/new_session_worktree.sh "w181-6-parlays", cd into it, then: python3 scripts/session_start.py W181.6
+SUBJECT: Parlay price, two to four legs
+BET TEST: none
+PURPOSE: BREADTH B4 and EL-09 ("beating buddy off his phone placing parlays, that's the first step"). In our sample of 4,341 real parlays of two to four legs, 1,606 sit in one game, where legs move together and multiplying is wrong. The pair people buy most is two touchdown scorers, and we have no measured link for it. Corrections for other pairs were built in Waves 161 and 166 and nothing reads them.
+EXPERT: the head of same-game parlay pricing at a retail sportsbook; would reject multiplying legs that share a game, and a fancy link on top of legs whose own prices are wrong.
+IF IT WORKS: the bot has one tested price for the pairs people really buy, says "refused" for the rest, and we know how much extra a buyer pays by type of parlay. If our link is no better than multiplying for a pair: that pair is refused, not guessed.
+METHODS: M6 (joint pricing), M1 (scoring a joint), M7 (what retail buys), M12. Work as the leading expert in correlated-outcome pricing.
+Inputs:
+- `12_EXPLORATORY/pot_of_gold/w169_1_public_combos.jsonl.gz`: 13,877 real parlays with legs and traded price, 11-07 to 12-20. Prices only: their results (field `y`) are after the seal, do not read them. `w171_2_pull.py` (`candles`): Kalshi's own leg prices at the minute of the trade. In git.
+- `12_EXPLORATORY/joint_structure/` (`RESULT_W161_4.md`, `atlas_nba.py`, `atlas_nfl.py`), `12_EXPLORATORY/nfl_joint_structure/` (`RESULT_W166_2.md`, `atlas.py`). In git.
+- `scripts/run_pot_of_gold.py` (the one runner; paused), `src/prediction_market_bot/board_draws/price.py`, `legs.py`, `src/prediction_market_bot/nba_engine/joint.py`. Import only: a running parlay log uses them.
+- nflverse play-by-play 2021 to 2025 (touchdowns, yards by player) from github.com/nflverse/nflverse-data/releases/download/pbp/. NBA box scores from the NBA event store (command in 181.1's Inputs).
+
+Known limits: closed: selling parlays of 8 or more legs (171.2); demo quotes as prices (169.1: always 0.45). `scripts/nba_combo_shadow.py`, `nfl_combo_shadow.py` and `nfl_multigame_combo_shadow.py` write frozen tests: read only. Judging: the links in life, leave one season out, NBA 2022-23 to 2024-25 and NFL 2021 to 2025. Our own draws: the NFL player layer was fitted on 2019 to 2024, so show 2025 on its own and say Wave 166 chose its correction on it. PROT contracts (`legs.py`, line 158): a player who plays the first half but not the second settles at the fair price from before the game, unless he already has it; use Kalshi's own PROT leg price with the plain pair's link, marked approximate. Yardage legs failed their gate in the old NFL parlay layer: use Kalshi's own leg prices as the singles, so only the link is ours. Hockey pairs wait for GG-2155 (181.3): refuse them. Separate games are close to independent (161.4: about 0.7c on NBA totals): use its number, do not re-measure.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M6, M7, M12; RESULT_W161_4.md; RESULT_W166_2.md; the docstring of `run_pot_of_gold.py`.
+
+1. Expert sheet and SPEC (~15 min). Reproduce the count of pairs: touchdown with touchdown 471, its PROT version 228, receiving yards with touchdown 151, NBA points with points 126.
+2. The links in life (~40 min). For the twenty most bought pairs, by same team or opponents: how often both happened against the product of the two, at the line heights people buy, shrunk toward the pair's family, with its error in cents. Touchdown pairs first.
+3. Our draws against life (~25 min). The same pairs in our simulated games, base and corrected version. One table: base, corrected, measured link, or refused, with the number that decides it. NBA draws: use W161.4's saved 2025-26 results, no rebuild; pairs it did not measure are marked "draws not measured".
+4. Judge once (~30 min). Held-out seasons: two-leg parlays from the twenty pairs, then three and four legs built from accepted pairs. "Ours" is the link table from step 2, against multiplying, 90% by game. Use each leg's real frequency, so a wrong single does not hide in it.
+5. What the buyer pays (~30 min). Pull Kalshi's leg prices for the same-game parlays whose legs all parse, without hockey (1,125; about 10 minutes; keep 0.33 s between calls): price paid against our joint price and against the product, by legs, sport and type. Net of Kalshi's fee. Description, not a bet, and no result is read. PROT parlays are a second table, only if time remains; `pairs.py` strips the PROT suffix itself, `legs.py` is not edited.
+6. Wire (~20 min). `pairs.py`: one table, one function, read by `run_pot_of_gold.py`. That runner anchors on game lines only today: read each leg's own quote from the archive, and refuse the parlay when a leg has none. Product, ours, price asked and pair status go inside the row's existing `rule` block (the row's fields are pinned by a test and belong to 181.5). Which of the 11 unbuilt parlay cells are ready, and what each lacks.
+
+The bar: on accepted pairs ours has lower error than multiplying, pooled, with the interval clear; each of the twenty pairs has a status and a number.
+If the NBA store takes too long: do the NFL pairs first, they are 1,137 of the 1,606.
+
+Output: RESULT_W181_6.md, SPEC, the pair table, what buyers overpay, `pairs.py` with tests, the cell list.
+
+Handoff (/session-end): pairs priced before and after, error against multiplying, what buyers overpay by type, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
 
 ---
 
