@@ -179,3 +179,10 @@ def test_the_nightly_score_reads_the_saved_inputs_back(build, tmp_path, monkeypa
     assert got["ours"] == pytest.approx((got["who"][0] + 1.5, got["who"][1] + 2.0))
     assert got["+form"] == pytest.approx(got["ours"])
     assert got["+stakes"] == pytest.approx(got["who"]) and got["plain"] == pytest.approx(got["who"])  # nobody in the rotation is out
+
+
+def test_the_shipped_residual_file_is_there_and_reads_the_news_columns():
+    """W179.1: a path that names no file reads as no form at all, silently."""
+    rows = SS.residuals("2099-01-01", {})
+    assert SS.RESIDUALS_PATH.is_file() and len(rows) > 300
+    assert any(abs(r["eng_margin"] - float(r["eng_margin_news"])) < 1e-9 for r in rows if r.get("eng_margin_news"))

@@ -1,0 +1,68 @@
+{
+ "bar": 0.05,
+ "coeffs_sha": "1a971e568639352d634750a155f78429a933a973113fd685755acf77706c6444",
+ "games": 50,
+ "parts": {
+  "form_m": {
+   "max_abs": 0.0001,
+   "mean": -0.0,
+   "mean_abs": 0.0
+  },
+  "form_t": {
+   "max_abs": 0.0003,
+   "mean": -0.0,
+   "mean_abs": 0.0001
+  },
+  "gap_m": {
+   "max_abs": 0.0006,
+   "mean": -0.0,
+   "mean_abs": 0.0003
+  },
+  "gap_t": {
+   "max_abs": 0.0006,
+   "mean": 0.0,
+   "mean_abs": 0.0003
+  },
+  "morning_m": {
+   "max_abs": 8.2034,
+   "mean": -0.2214,
+   "mean_abs": 2.4744
+  },
+  "morning_t": {
+   "max_abs": 0.8693,
+   "mean": 0.057,
+   "mean_abs": 0.2922
+  },
+  "news_m": {
+   "max_abs": 0.0005,
+   "mean": -0.0,
+   "mean_abs": 0.0002
+  },
+  "news_t": {
+   "max_abs": 0.0005,
+   "mean": 0.0,
+   "mean_abs": 0.0002
+  },
+  "stakes_m": {
+   "max_abs": 0.0002,
+   "mean": -0.0,
+   "mean_abs": 0.0
+  },
+  "stakes_t": {
+   "max_abs": 0.0,
+   "mean": 0.0,
+   "mean_abs": 0.0
+  },
+  "value_m": {
+   "max_abs": 0.0,
+   "mean": 0.0,
+   "mean_abs": 0.0
+  },
+  "value_t": {
+   "max_abs": 0.0,
+   "mean": 0.0,
+   "mean_abs": 0.0
+  }
+ },
+ "within": 50
+}
