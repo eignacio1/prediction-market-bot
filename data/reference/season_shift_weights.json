@@ -1,4 +1,15 @@
 {
- "note": "W178.4. One weight per season piece, applied to its margin and total shift. All 0 until the window fits them together (W178 Dependencies).",
- "weights": {"form": 0.0, "stakes": 0.0, "value": 0.0}
+ "note": "W179.1. One weight per season piece on the margin and one on the total, fitted together on season_table's leftover, 2022-23 to 2024-25 judged leave-one-season-out (12_EXPLORATORY/nba_price_179/weights.py). 0 = the joint 90% interval holds 0. Read only with PM_NBA_SEASON_SHIFTS=on.",
+ "weights": {
+  "margin": {
+   "form": 0.85,
+   "stakes": 0.851,
+   "value": 0.0
+  },
+  "total": {
+   "form": 1.005,
+   "stakes": 0.0,
+   "value": 0.0
+  }
+ }
 }

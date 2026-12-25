@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import replace
 from datetime import datetime, timezone
 
@@ -25,6 +26,11 @@ class _Fc:
 
     def out_lookup(self, *_a):
         return ()
+
+
+def _weights(form=(0, 0), stakes=(0, 0), value=(0, 0)):
+    got = {"form": form, "stakes": stakes, "value": value}
+    return json.dumps({"weights": {side: {n: w[i] for n, w in got.items()} for i, side in enumerate(("margin", "total"))}})
 
 
 def _piece(margin, total):
@@ -66,7 +72,7 @@ def build(tmp_path, monkeypatch):
 
 def test_off_and_zero_weights_price_the_same_and_only_on_says_why(build, tmp_path, monkeypatch):
     monkeypatch.setattr(SS, "_provider", lambda module: _piece(3.0, 4.0))
-    (tmp_path / "w.json").write_text(json.dumps({"weights": {"form": 0, "stakes": 0, "value": 0}}))
+    (tmp_path / "w.json").write_text(_weights())
     off, m_off, rec_off = build("")
     on, m_on, rec_on = build("on")
     assert m_on == m_off and (on.home_roster, on.away_roster, on.home_names) == (off.home_roster, off.away_roster, off.home_names)
@@ -77,10 +83,10 @@ def test_off_and_zero_weights_price_the_same_and_only_on_says_why(build, tmp_pat
 
 def test_a_weight_moves_the_price_and_the_residual_line_stays_the_plain_engine(build, tmp_path, monkeypatch):
     monkeypatch.setattr(SS, "_provider", lambda module: _piece(3.0, 4.0))
-    (tmp_path / "w.json").write_text(json.dumps({"weights": {"form": 0.5, "stakes": 0, "value": 0}}))
+    (tmp_path / "w.json").write_text(_weights(form=(0.5, 1.5)))
     _, m_off, _ = build("")
     _, m_on, rec = build("on")
-    assert m_on[0] - m_off[0] == pytest.approx(1.5) and m_on[1] - m_off[1] == pytest.approx(2.0)
+    assert m_on[0] - m_off[0] == pytest.approx(1.5) and m_on[1] - m_off[1] == pytest.approx(6.0)   # margin and total weigh apart
     assert rec["row"]["season_margin"] == pytest.approx(1.5)            # carried on the row the late pass re-prices from
     lines = [json.loads(x) for x in (tmp_path / SS.MORNING_NAME).read_text().splitlines()]
     assert lines[-1]["eng_margin"] == pytest.approx(m_off[0], abs=1e-3)
@@ -96,7 +102,7 @@ def test_inputs_that_cannot_be_built_add_zero_and_say_so(build, tmp_path, monkey
 
 
 def test_a_missing_raising_or_non_number_piece_adds_zero_and_is_named(tmp_path, monkeypatch):
-    (tmp_path / "w.json").write_text(json.dumps({"weights": {"form": 1, "stakes": 1, "value": 1}}))
+    (tmp_path / "w.json").write_text(_weights((1, 1), (1, 1), (1, 1)))
 
     def provider(module):
         if module.endswith("team_form"):
@@ -115,9 +121,35 @@ def test_unreadable_weights_are_all_zero_and_said(tmp_path, monkeypatch):
     assert (got["margin"], got["total"]) == (0.0, 0.0) and "weights unreadable" in got["why"]
 
 
-def test_committed_weights_are_zero():
-    weights, why = SS.load_weights()
-    assert not why and set(weights.values()) == {0.0}
+def test_committed_weights_are_the_joint_fit():
+    weights, why = SS.load_weights()                                    # 12_EXPLORATORY/nba_price_179/weights.py
+    assert not why and weights == {"form": (0.85, 1.005), "stakes": (0.851, 0.0), "value": (0.0, 0.0)}
+
+
+def test_the_season_coefficients_load_only_when_switched_on(build, tmp_path, monkeypatch):
+    params, centers, sha = SS.load_coeffs()
+    assert all(math.isfinite(v) for v in (params["hca"], params["tbias"], *centers.values()))
+    monkeypatch.setattr(SS, "_provider", lambda module: _piece(0.0, 0.0))
+    (tmp_path / "w.json").write_text(_weights())
+    _, _, rec_off = build("")
+    _, _, rec_on = build("on")
+    assert rec_on["params"] == params and rec_on["centers"] == centers and rec_off["params"] != params
+    assert sha[:12] in rec_on["stamps"]["v3_v4_frozen"][0]
+    bad = json.loads(SS.COEFFS_PATH.read_text())
+    bad["params"]["hca"] += 0.1
+    (tmp_path / "bad.json").write_text(json.dumps(bad))
+    with pytest.raises(ValueError):
+        SS.load_coeffs(tmp_path / "bad.json")
+    monkeypatch.setattr(SS, "COEFFS_PATH", tmp_path / "bad.json")
+    _, _, rec = build("on")
+    assert rec["params"] == rec_off["params"] and "season coefficients not loaded" in rec["season"]["why"]
+
+
+def test_form_reads_the_news_column_where_the_file_has_one(tmp_path):
+    (tmp_path / "r.csv").write_text("game_id,date,home,away,eng_margin,eng_total,margin,total,eng_margin_news,eng_total_news\n"
+                                    "g1,2026-12-01,LAL,DEN,1,220,5,230,3,218\ng2,2026-12-02,BOS,NYK,1,220,5,230,,\n")
+    rows = SS.residuals("2026-12-30", None, tmp_path / "r.csv", tmp_path / "none.jsonl")
+    assert [(r["eng_margin"], r["eng_total"]) for r in rows] == [(3.0, 218.0), (1.0, 220.0)]
 
 
 def test_residuals_join_the_committed_file_and_later_lines(tmp_path):
@@ -134,7 +166,7 @@ def test_the_nightly_score_reads_the_saved_inputs_back(build, tmp_path, monkeypa
     """The record the producer saves is what the score prices from: plain, who plays, each piece at its weight, and ours."""
     import engine_vs_kalshi_nightly as N
     monkeypatch.setattr(SS, "_provider", lambda module: _piece(3.0, 4.0))
-    (tmp_path / "w.json").write_text(json.dumps({"weights": {"form": 0.5, "stakes": 0, "value": 0}}))
+    (tmp_path / "w.json").write_text(_weights(form=(0.5, 0.5)))
     _inp, means, rec = build("on")
     (tmp_path / "nba").mkdir()
     (tmp_path / "nba" / "26DEC21LALDEN.inputs.json").write_text(json.dumps(rec))
