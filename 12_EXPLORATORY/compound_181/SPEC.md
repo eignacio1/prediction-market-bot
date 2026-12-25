@@ -49,3 +49,11 @@ Speed change, also before any judge run: one timing run per sport on fact-shuffl
 
 ## Naming and wiring
 Only for a sport that passes: the tree leaves as sentences, size in cents, share of quotes touched, sign in each earlier season, Kalshi's last pre-game price beside it, and `decision_trees/compound.py` (OFF). If nothing passes: no module; the result carries a doctrine-draft paragraph for Earl to rule on. Versions tried are listed in the result with their number.
+
+## Power, read before judging (POWER.json, 10 runs a size)
+| Planted size | 0.5c | 1c | 2c | 3c |
+|---|---|---|---|---|
+| NBA found | 0.6 | 0.6 | 0.9 | 1.0 |
+| NFL found | 0.0 | 0.0 | 0.1 | 0.5 |
+
+A "no" on NBA closes only three-fact patterns of 2c or more. A "no" on NFL closes nothing up to 3c. Ten runs a size is coarse.
