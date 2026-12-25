@@ -66,7 +66,7 @@ def draw(d: dict) -> tuple:
 def last_closed_wave(root: pathlib.Path = ROOT):
     """The newest wave the queue calls closed, or None when the queue is not there."""
     p = root / QUEUE
-    got = [int(n) for n in re.findall(r"^## ✅ Wave (\d+)", p.read_text(encoding="utf-8"), re.M)] if p.is_file() else []
+    got = [int(n) for n in re.findall(r"^## ✅ Wave (\d+)", p.read_text(encoding="utf-8"), re.M)] if p.is_file() else []  # ledger-read-ok: a repo text file on a developer machine, never on the server
     return max(got) if got else None
 
 
