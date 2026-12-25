@@ -166,7 +166,8 @@ BETGAP_RE = re.compile(r"ours\s+([\d.]+).*?kalshi\s+([\d.]+).*?`[^`]+`", re.I)
 def shape_findings(body: str) -> list[str]:
     """Is the wave cut and ordered right? (W162, from Wave 180; operator 12-24: "segmented for different terminals unnecessarily".)
 
-    One subject, one terminal; and nothing that relies on our price is tested as a bet before that price misses results by no more than Kalshi's.
+    One subject, one terminal; and a FADE bet that rests on our price alone is not tested before that price misses results by no more than Kalshi's.
+    Routing, the other arms and breadth never wait for the price (ADR-0077, DOCTRINE 7; W164): they write 'routing - why'.
     """
     heads = [h for h in BLOCK_RE.finditer(body)]
     out: list[str] = []
@@ -186,8 +187,8 @@ def shape_findings(body: str) -> list[str]:
             seen.setdefault(key, name)
         bm = BETTEST_RE.search(blk)
         if not bm:
-            out.append(f"BLOCK {name} has no 'BET TEST:' line: 'none', 'without our price - why', or 'ours <miss> kalshi <miss> `file`' (W162)")
-        elif not re.match(r"(none|without our price)\b", bm.group(1), re.I):
+            out.append(f"BLOCK {name} has no 'BET TEST:' line: 'none', 'routing - why', 'without our price - why', or 'ours <miss> kalshi <miss> `file`' (W162)")
+        elif not re.match(r"(none|routing|without our price)\b", bm.group(1), re.I):
             gm = BETGAP_RE.search(bm.group(1))
             if not gm:
                 out.append(f"BLOCK {name} tests a bet on our price without showing both misses and the file they come from (W162)")

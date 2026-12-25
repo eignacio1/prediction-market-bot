@@ -908,3 +908,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Pattern:** UNVERIFIED. I read a result line ("last season's goal margin explains .13 of the gap") as a missing input. `nhl_engine/inputs.py` decays by team and never resets. The block was rejected and replaced. The same audit caught "no price uses tonight's absences" (C2 does).
 - **Fix:** a sentence saying a model lacks something names the function that was opened to check it.
 - **Rot check due at Wave 180:** Waves 171 to 175 logged about 5 mistakes a wave; 176 to 179 about 4. Not better enough. The repeats are the same one: stating what a model does from its notes or results, not its code.
+
+## W164 - 2026-12-25 10:30Z (SW-12, caught by Earl) - Wave 180 served the last conversation, not the project
+- **What:** six price models, three of them main game lines, graded on distance to Kalshi. Earl 02:06 PT: "You're getting too tunnel visioned again lol only focusing on the last initiatives that I brought up." No tree, no unbuilt market, no parlay, although DOCTRINE 6 puts props and parlays before headline lines and 113 cells have no layer.
+- **Worse:** W162's fix wrote "test no bet until our price matches Kalshi's" into rule 3 and the checker. That contradicts ADR-0077 (the price is one input to the tree). A correction to his last remark became a rule against his first principle.
+- **Same day:** W172.7 changed a shared function and ran only the caller it was working on; the football passing-yards recorder died for three days (GG-2187).
+- **Fix:** rule 3 starts from the four pillars, Earl's list and DOCTRINE 6; the gate covers only a fade bet on our price alone; the audit agent answers "does this wave serve the whole project?" first; every wave header says what it leaves out. A block that changes a shared function runs its other callers.

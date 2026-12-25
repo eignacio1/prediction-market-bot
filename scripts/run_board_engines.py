@@ -220,6 +220,10 @@ def main(argv=None, runner=subprocess.run) -> int:
         ap.error(f"--sports takes {','.join(SPORTS)}")
     run_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     env = dict(os.environ, PM_BOARD_CHALLENGER="on", PM_BOARD_PROP_SHAPES="on")   # this runner IS their schedule; installing it is the switch
+    # ON 2026-12-25, operator 02:06 PT "yes -- proceed with recommendations" (items 2 and 3): the W179.1 NBA price and the W179.3 NHL price. Challenger rows
+    # only, no orders. Peaks measured on the box first: NBA 238 MB, NHL 172 MB of 300 (box 20261225T1026Z / 1027Z). TURN OFF = delete the key; .env wins.
+    for k in ("PM_NBA_WHO_PLAYS", "PM_NBA_SEASON_SHIFTS", "PM_NHL_TEAM_FORM"):
+        env.setdefault(k, "on")
     env["PYTHONPATH"] = os.pathsep.join(p for p in (str(ROOT / "src"), str(ROOT), env.get("PYTHONPATH")) if p)
 
     def emit(rec):

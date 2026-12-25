@@ -512,10 +512,10 @@ END OF BLOCK
 
 ## Needs your decision
 
-> **Open 2026-12-25, one yes or no each. All fake money or logging only.**
-> 1. `props_arm_orders_install`: moves the NBA props order job from :47 to :42. At :47 it misses 561 of the 778 games left. The window checks first that the row job before it finishes in time.
-> 2. **Turn on the better NBA price** (`PM_NBA_WHO_PLAYS`, then `PM_NBA_SEASON_SHIFTS`): after the window measures memory on the server. No orders follow it: NBA map orders are stopped.
-> 3. **Turn on the better hockey price** (`PM_NHL_TEAM_FORM`), so its forward record can start. It is the first price level with Kalshi's on winners. No orders follow it.
+> **Ruled 2026-12-25 02:06 PT: "And yes -- proceed with recommendations."** The window proposed, he approved. All fake money or logging only.
+> 1. `props_arm_orders_install` (:47 to :42): approved. First try 10:09Z REFUSED by Hard Rule 14 (a football recorder was silent, GG-2187, fixed since). The window re-runs it when that alarm clears; it does not go around the guard.
+> 2. **Better NBA price** (`PM_NBA_WHO_PLAYS`, `PM_NBA_SEASON_SHIFTS`): ON from the 14:30Z run. Memory peak 238 MB of 300. No orders follow it.
+> 3. **Better hockey price** (`PM_NHL_TEAM_FORM`): ON from the 14:30Z run. Memory peak 172 MB. No orders follow it.
 
 > **Ruled 2026-12-23 09:12 PT: "Yes count hockey."** H-POOLED-1 Amendment 1, written before any look (GG-2169). Look 1 READ 2026-12-23 (due since 12-22 10:00Z once hockey counted, Amendment 1): -0.0435 net per contract [-0.0866, -0.0014], 118 games, z -1.70 against 4.23, not crossed, UNDECIDED, the test continues; Look 2 at 235 games (`looks/LOOK_1.json`).
 

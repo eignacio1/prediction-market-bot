@@ -178,5 +178,6 @@ def test_one_subject_one_terminal_and_no_bet_test_on_a_worse_price():
     assert any("same SUBJECT as W180.1" in f for f in shape_findings(b(1, "NBA game price", "none") + b(2, "nba  Game-Price", "none")))
     assert any("fix the model first" in f for f in shape_findings(b(1, "NBA game price", "ours 14.62 kalshi 14.22 `a.md`")))
     assert any("without showing both misses" in f for f in shape_findings(b(1, "NBA game price", "yes, the tree")))
+    assert shape_findings(b(1, "Whole board", "routing - every cell ships NO_BET")) == []  # W164: the tree never waits for the price
     assert len(shape_findings("### W180.1 - x\nEND OF BLOCK\n")) == 2
     assert shape_findings("### W179.1 - x\nEND OF BLOCK\n") == []
