@@ -82,3 +82,36 @@ def test_markdown_render_greys_done_and_keeps_order(tmp_path):
 def test_committed_markdown_matches_the_json():
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "rolling_backlog.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
+
+
+# ---- subjects (operator 12-25 11:45 PT: "XXX is done, confirm receipt and set up next wave ... the running backlog so far has been mute")
+def _s(id_, status, order, needs=(), **kw):
+    return dict(id=id_, status=status, order=order, area="NBA", pillar="DEPTH", subject=f"subject {id_}", today="1", exit="e", needs=list(needs), then="t", **kw)
+
+
+def _with(tmp_path, subs, closed=5, queue="## ✅ Wave 5, closed\n"):
+    d = _doc([_t("A", "LATER", 1)])
+    d.update(subjects=subs, closed_wave=closed)
+    _write(tmp_path, d)
+    (tmp_path / rb.QUEUE).write_text(queue, encoding="utf-8")
+    return rb.load(tmp_path)
+
+
+def test_draw_gives_what_can_start_and_names_what_blocks_the_rest(tmp_path):
+    d = _with(tmp_path, [_s("S-1", "DONE", 1, result="r"), _s("S-2", "NEXT", 3, ["S-1"]), _s("S-3", "NEXT", 2, ["S-2"]), _s("S-4", "NOW", 4)])
+    ready, waiting = rb.draw(d)
+    assert [x["id"] for x in ready] == ["S-2"] and [(x["id"], m) for x, m in waiting] == [("S-3", ["S-2"])]
+
+
+def test_backlog_behind_the_queue_or_thin_is_said(tmp_path):
+    many = [_s(f"S-{i}", "NEXT", i) for i in range(1, 8)]
+    assert rb.behind(_with(tmp_path, many), tmp_path) == []
+    assert "stopped at Wave 4" in rb.behind(_with(tmp_path, many, closed=4), tmp_path)[0]
+    assert "still marked running" in rb.behind(_with(tmp_path, many + [_s("S-5.1", "NOW", 9)]), tmp_path)[0]
+    assert "only 2 subjects" in rb.behind(_with(tmp_path, many[:2]), tmp_path)[0]
+
+
+def test_a_subject_needs_a_number_a_known_dependency_and_a_result_when_done(tmp_path):
+    assert _with(tmp_path, [_s("S-1", "NEXT", 1, ["S-9"])])["ok"] is False
+    assert _with(tmp_path, [_s("S-1", "DONE", 1)])["ok"] is False
+    assert _with(tmp_path, [dict(_s("S-1", "NEXT", 1), today="")])["ok"] is False
