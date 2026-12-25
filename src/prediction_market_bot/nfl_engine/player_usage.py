@@ -222,4 +222,14 @@ def adjust_rates(players: list, team: str, roster_idx: int, roster_out: set, mea
                 x["rates"]["PASSATT"] = max(x["rates"]["PASSATT"], 30.0)
             elif x["rates"]["PASSATT"] >= 5.0:
                 x["rates"]["PASSATT"] = 0.0
-    return res, dict(week=table["week"], yards=P["yards"])
+    info = dict(week=table["week"], yards=P["yards"])
+    pre = table.get("pre_targets", {}).get(team)
+    if pre is not None and "volume_targets" in P:      # W180.3: this team's own throwing volume
+        info["volume"] = dict(coefs=P["volume_targets"], pre=pre, catch_all=P["catch_all"])
+    return res, info
+
+
+def expected_catches(volume: dict, margin: float, total: float) -> float:
+    """Receptions the table model expects of a team (W180.3): its targets regression on (1, spread, total, recent targets) x catch rate."""
+    c = volume["coefs"]
+    return (c[0] + c[1] * margin + c[2] * total + c[3] * volume["pre"]) * volume["catch_all"]
