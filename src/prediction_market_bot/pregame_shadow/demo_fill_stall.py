@@ -54,6 +54,16 @@ def _override_reason(override: Path) -> str:
     return f"{override.name} present ({', '.join(off) or 'no switch off'}): {head}"
 
 
+def _sports_off(repo: Path) -> set:
+    """Sports whose judged-map demo orders the operator stopped (``PM_MAP_ORDERS_OFF`` in the tracked env file): zero orders there is his ruling, not a stall."""
+    try:
+        lines = (repo / "deploy" / "demo_fill.env").read_text().splitlines()
+    except OSError:
+        return set()
+    v = [x.split("=", 1)[1] for x in lines if x.startswith("PM_MAP_ORDERS_OFF=")]
+    return {s.strip().upper() for s in v[-1].split(",") if s.strip()} if v else set()
+
+
 def stall(repo: Path, now: Optional[datetime] = None) -> dict:
     repo = Path(repo)
     now = _aware(now or datetime.now(timezone.utc))
@@ -61,10 +71,15 @@ def stall(repo: Path, now: Optional[datetime] = None) -> dict:
     shadow = _orders_since(repo / "logs" / "demo_fill_policy.jsonl", since)
     arm = _orders_since(repo / "logs" / "arm_orders" / "orders.jsonl", since, "arm_order", require_ok=True)
     orders = None if shadow is None and arm is None else (shadow or 0) + (arm or 0)
-    paths = "shadow_order %s, arm_order %s" % ("?" if shadow is None else shadow, "?" if arm is None else arm)
+    # The NBA props book has its own log (EXP-NBAPROPS-002). It is shown, never added: five props orders must not hide a silent game book.
+    props = _orders_since(repo / "logs" / "props_arm_orders" / "orders.jsonl", since, "arm_order", require_ok=True)
+    paths = "shadow_order %s, arm_order %s, NBA props book %s" % tuple("?" if x is None else x for x in (shadow, arm, props))
+    off = _sports_off(repo)
     led = repo / "exp_output" / "PREGAME_SHADOW"
     logging = []
     for sport in GAME_CELLS:
+        if sport in off:
+            continue
         # Real ledger names are {SPORT}_{CELL}_{band}.jsonl (silent_arms passes the same prefix); NHL lives
         # under data/shadow/nhl with no prefix. The first cut omitted the prefix and read 0 files on the box.
         files = (cell_files(repo / "data" / "shadow" / "nhl", sport) if sport == "NHL"

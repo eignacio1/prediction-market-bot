@@ -79,3 +79,24 @@ def test_arm_log_missing_or_policy_log_missing_still_reads_the_other(tmp_path):
     (root / "logs" / "demo_fill_policy.jsonl").unlink()
     _arm_log(root, _arm(1))                             # arm log alone, no policy log
     assert ds.stall(root, NOW)["status"] == "ok"
+
+
+# 12-25: the props book is shown on its own and never hides a silent game book; a sport whose orders the operator stopped is not a stall.
+def _props_log(root, *events):
+    d = root / "logs" / "props_arm_orders"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "orders.jsonl").write_text("\n".join(json.dumps(e) for e in events))
+
+
+def test_props_orders_are_shown_but_do_not_clear_the_alarm(tmp_path):
+    from prediction_market_bot.decision_trees.props_arm_orders import ORDER_EVENT
+    root = _rig(tmp_path, arm_age_h=2)
+    _props_log(root, _arm(1, event=ORDER_EVENT))
+    r = ds.stall(root, NOW)
+    assert r["status"] == "stalled" and "NBA props book 1" in r["text"]
+
+
+def test_a_sport_with_its_orders_stopped_is_not_a_stall(tmp_path):
+    root = _rig(tmp_path, arm_age_h=2)
+    (root / "deploy" / "demo_fill.env").write_text("PM_MAP_ORDERS_OFF=nhl,nba\n")
+    assert ds.stall(root, NOW)["status"] == "ok"
