@@ -153,8 +153,11 @@ def parse_live(payload: dict, game: Game, fetch_time: float) -> LiveState:
     if status is None:
         raise LiveError("unknown_status", str(d.get("status")))
     # A game not yet started may name no provider. Some finished games of early September 2026 name none either: accepted for replay
-    # only (same shape). A LIVE game must name a provider we have seen.
-    if provider not in spec["providers"] and not (provider == "" and status in ("pre", "final")):
+    # only (same shape). Live NFL games name none (seen live 2026-12-25 01:46Z, HOU at PHI): accepted when quarter, clock and situation are
+    # there. Any other sport's LIVE game, and any NAMED provider we have not seen, is still refused.
+    unnamed_live_nfl = (provider == "" and game.sport == "NFL" and status in ("live", "break") and _int(d.get("quarter")) is not None
+                        and "clock" in d and isinstance(d.get("situation"), dict))
+    if provider not in spec["providers"] and not (provider == "" and status in ("pre", "final")) and not unnamed_live_nfl:
         raise LiveError("unknown_provider", provider)
     home_score, away_score = _int(d.get("home_points")), _int(d.get("away_points"))
     if home_score is None or away_score is None:

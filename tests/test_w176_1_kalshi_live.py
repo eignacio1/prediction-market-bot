@@ -43,7 +43,7 @@ def test_blind_is_typed_never_guessed():
             state("live_NBA", "NBA", **details)
         assert e.value.kind == kind
     with pytest.raises(kl.LiveError) as e:
-        state("live_NFL_unnamed", "NFL", status="inprogress")          # a LIVE game must name its provider
+        state("live_NBA", "NBA", provider="", status="live")           # outside the NFL a LIVE game must name its provider (NFL: 12-25, unnamed)
     assert e.value.kind == "unknown_provider"
     with pytest.raises(kl.LiveError):
         kl.parse_live(page("live_NFL")["live_data"], game("NBA", page("live_NFL")["live_data"]), 0.0)

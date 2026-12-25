@@ -880,3 +880,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fixed:** pause withdrawn everywhere it was live; the other five items of that day re-read and kept, as the window's proposals he approved.
 - **Rule:** window rule 2 amended (whose words).
 
+## W158 - 2026-12-25 01:46Z (SW-12) - NFL in-play was still blind for the first quarter after I said it could see again
+- **What:** 15 passes of HOU at PHI read BLIND `unknown_provider`: Kalshi names no provider on live NFL games and the reader (176.1) refused any that did not. I had told Earl "it can see again" on a "no live games" reading, which proves nothing about a live one.
+- **Found:** the 5:45 PM PT check. **Fixed:** unnamed live NFL accepted when quarter, clock and situation are present; the whole recorder run against the live game from here before the push (4 rows).
+- **Rule:** none new. A source is proved by a live row. NBA and NHL live games have not been seen through this reader yet.
