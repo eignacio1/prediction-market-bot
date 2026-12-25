@@ -233,6 +233,11 @@ class NbaBoxSource:
                 got = {"margin": 0.0, "total": 0.0, "pieces": {}, "why": f"inputs not built, adds 0 ({type(e).__name__}: {e})"}
             rec["row"].update(season_margin=got["margin"], season_total=got["total"])
             rec["season"] = {"pieces": got["pieces"], "why": got["why"]}
+            try:                                  # W179.1: the pieces' weights were fitted against this engine, not the frozen one
+                rec["params"], rec["centers"], sha = SS.load_coeffs()
+                rec["stamps"]["v3_v4_frozen"] = [f"season coefficients {sha[:12]}", FROZEN_THROUGH.isoformat()]
+            except Exception as e:  # noqa: BLE001 - said, and the frozen coefficients stay
+                rec["season"]["why"] += f"; season coefficients not loaded, frozen used ({type(e).__name__})"
             rec["stamps"]["season_shifts"] = [f"margin {got['margin']:+.2f} total {got['total']:+.2f}; {got['why']}", as_of.isoformat()]
         tonight = tonight_news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
         inp, model, meta = WP.compose(rec, prior, tonight, as_of, table)

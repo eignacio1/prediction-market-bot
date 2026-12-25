@@ -34,7 +34,7 @@ LEAD = timedelta(minutes=60)          # the price is read an hour before tip
 MAX_AGE = timedelta(minutes=65)       # the archive runs every 20 minutes from 17Z and hourly from 12Z
 GRACE_DAYS = 3                        # a game with no final score is waited for this long, then listed missing
 SERIES = {"winner": "KXNBAGAME", "spread": "KXNBASPREAD", "total": "KXNBATOTAL"}
-PIECES = ("form", "stakes", "value")
+PIECES = ("form", "stakes", "value", "rest")
 
 
 def ts(text: str) -> datetime:
@@ -168,8 +168,9 @@ class Saved:
             return p, {"plain": plain, **{n: plain for n in names}}, meta
         who = EP.means(p, cen, {**row0, **WP.pair(sides["home"], sides["away"])})
         variants = {"plain": plain, "who": who}
-        for name, (m, t, w) in meta["pieces"].items():
-            variants["+" + name] = (who[0] + w * m, who[1] + w * t)
+        for name, v in meta["pieces"].items():
+            m, t, wm, wt = v if len(v) == 4 else (*v, v[2])      # a record saved before W179.1 had one weight
+            variants["+" + name] = (who[0] + wm * m, who[1] + wt * t)
         sm, st = float(rec["row"].get("season_margin") or 0.0), float(rec["row"].get("season_total") or 0.0)
         variants["ours"] = (who[0] + sm, who[1] + st)
         return p, variants, meta
@@ -225,7 +226,7 @@ def night_record(day: str, games: list) -> dict:
         if done:
             err[key] = {n: _mean(abs(g["means"][n][i] - g[result]) for g in done) for n in ("plain", "who", "ours")}
     return dict(date=day, scheduled=len(games), scored=len(done), brier=brier, error=err,
-                weights={n: v[2] for g in done for n, v in g.get("pieces", {}).items()},
+                weights={n: max(v[2:], key=abs) for g in done for n, v in g.get("pieces", {}).items()},
                 missing=[f"{g['away']}@{g['home']}: {g['missing']}" for g in games if "missing" in g],
                 no_market=[f"{g['away']}@{g['home']} {f}" for g in done for f in SERIES if f not in g["markets"]],
                 plain_only=[f"{g['away']}@{g['home']}" for g in done if not g.get("who_plays", True)])

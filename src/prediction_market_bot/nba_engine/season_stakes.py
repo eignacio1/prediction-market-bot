@@ -1,4 +1,4 @@
-"""W178.2: what a team is playing for. SPEC: ``12_EXPLORATORY/nba_season_stakes/SPEC.md``. Ships OFF: ``APPLY`` is False and nothing calls it. No pandas.
+"""W178.2: what a team is playing for. SPEC: ``12_EXPLORATORY/nba_season_stakes/SPEC.md``. Ships OFF: only ``season_shifts`` calls it, behind PM_NBA_SEASON_SHIFTS. No pandas.
 
 Four states, each computable the morning of the game from results and box rows dated BEFORE it:
 
@@ -48,9 +48,9 @@ NICK = dict(ATL="Atlanta", BKN="Brooklyn", BOS="Boston", CHA="Charlotte", CHI="C
 # seasons 2022-23..2024-25 (``12_EXPLORATORY/nba_season_stakes/fit.py``; a test holds these equal to ``weights.json``).
 W_MARGIN: Dict[str, float] = {SHUT: -2.8771, SAFE: -4.0933, DESPERATE: 1.1458}
 W_TOTAL: Dict[str, float] = {SHUT: -3.494, SAFE: -0.2118, DESPERATE: -2.2128}
-# The margin shift failed the wave's pass rule (pooled change -2.23, 95% interval [-4.67, +0.007], 12-24) and the total shift made
-# totals worse, so ``shift`` names the states and adds nothing. ``RESULT_W178_2.md``. Changing this needs a passing test.
-APPLY = False
+# Alone the margin shift failed W178's rule; fitted jointly with form it holds (W179.1, weight .851, interval [.578, 1.162]). The total
+# shift made totals worse and keeps weight 0 in ``season_shift_weights.json``. Behind PM_NBA_SEASON_SHIFTS, which is off.
+APPLY = True
 
 
 def season_of(day: str) -> int:

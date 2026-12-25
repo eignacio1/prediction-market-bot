@@ -44,14 +44,15 @@ def test_nothing_on_or_after_the_game_date_is_read():
     assert SS.from_inputs(full, day).state("WAS", day) == SS.from_inputs(cut, day).state("WAS", day)
 
 
-def test_not_applied_until_it_passes():
+def test_apply_off_names_the_states_and_adds_nothing(monkeypatch):
+    monkeypatch.setattr(SS, "APPLY", False)
     out = SS.shift("WAS", "BOS", "2027-02-26", None, inputs(benched_after="2027-02-12"))
     assert (out["margin"], out["total"]) == (0.0, 0.0)
     assert "shut down" in out["why"] and "has not passed" in out["why"]
 
 
-def test_applied_value_is_the_offline_formula(monkeypatch):
-    monkeypatch.setattr(SS, "APPLY", True)
+def test_applied_value_is_the_offline_formula():
+    assert SS.APPLY
     out = SS.shift("BOS", "WAS", "2027-02-26", None, inputs(benched_after="2027-02-12"))
     m, t = SS.shift_from_states("PLAYING", "SHUT DOWN")
     assert (out["margin"], out["total"]) == (round(m, 3), round(t, 3))
