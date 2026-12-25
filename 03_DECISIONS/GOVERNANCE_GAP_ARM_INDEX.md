@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 147 of 157 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 148 of 158 are auto and unreviewed.
 
-**Counts:** Core=105 (70 OPEN), MLB=18 (4 OPEN), NBA=21 (11 OPEN), NHL=13 (7 OPEN) — 157 live gaps.
+**Counts:** Core=106 (71 OPEN), MLB=18 (4 OPEN), NBA=21 (11 OPEN), NHL=13 (7 OPEN) — 158 live gaps.
 
-## Core (105)
+## Core (106)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -111,6 +111,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2183 — OPEN · LOW _(auto)_: prepush calls pre-existing failures new when the branch also has a failing new test
 - GG-2184 — OPEN · MEDIUM _(auto)_: Football code that keeps only "REG" games will not see the playoffs
 - GG-2185 — OPEN · MEDIUM _(auto)_: board_v3 puts too little weight on winning margins of 3 and 6, and too much on 10
+- GG-2186 — OPEN · LOW _(auto)_: a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING)
 
 ## MLB (18)
 
