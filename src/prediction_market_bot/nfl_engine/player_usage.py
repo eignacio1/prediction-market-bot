@@ -12,6 +12,7 @@ recent games did not yet contain is moved (``fresh``), by a measured absent-posi
 from __future__ import annotations
 
 import json
+import math
 import os
 from pathlib import Path
 
@@ -132,6 +133,35 @@ def team_estimate(players: list, out_ids: set, P: dict, variant: str = "role", s
     return present
 
 
+# ---------------------------------------------------------------- yards: who gets which of the simulated gains
+def yard_tilts(share: list, ypg: list, mids: list, probs: list, iters: int = 200) -> list:
+    """P(slot | gain bin) for the tap, one row per bin. ``share`` = each slot's share of completions / carries (last slot = everyone
+    else), ``ypg`` = the yards per catch / carry wanted (None = no preference). Every play still goes to exactly one slot, so team yards
+    stay the sum of the players; the slot shares stay put and a deep threat takes more of the long gains."""
+    n = len(share)
+    total = sum(share) or 1.0
+    s = [x / total for x in share]
+    base = sum(m * p for m, p in zip(mids, probs))
+    var = sum((m - base) ** 2 * p for m, p in zip(mids, probs))
+    want = [None if y is None else min(max(y, 0.6 * base), 1.6 * base) for y in ypg]
+    a, t = list(s), [0.0] * n
+    cond = [list(s) for _ in mids]
+    for _ in range(iters):
+        for b, m in enumerate(mids):
+            raw = [a[j] * math.exp(t[j] * (m - base)) for j in range(n)]
+            tot = sum(raw) or 1.0
+            cond[b] = [x / tot for x in raw]
+        for j in range(n):
+            got = sum(cond[b][j] * probs[b] for b in range(len(mids)))
+            if got <= 0:
+                continue
+            a[j] *= s[j] / got
+            if want[j] is not None:
+                mean = sum(cond[b][j] * probs[b] * mids[b] for b in range(len(mids))) / got
+                t[j] = min(max(t[j] + 0.5 * (want[j] - mean) / var, -0.15), 0.15)
+    return cond
+
+
 # ---------------------------------------------------------------- the weekly table the runtime reads
 def load_table(season: int, folder: Path | None = None) -> dict | None:
     p = Path(folder or TABLE_DIR) / f"usage_{season}.json"
@@ -148,9 +178,10 @@ def adjust_rates(players: list, team: str, roster_idx: int, roster_out: set, mea
     table's target / carry share (times the league team-game mean, so team_slots reproduces the share) plus ``catch`` / ``ypr`` /
     ``ypc``. Rates other steps already scaled (season stakes, availability) keep their ratio to the table's base rate, so those steps
     still act. An absent player is moved ONCE: by the availability step if it listed him (``roster_out``), else here.
-    ``info`` is None when the table is missing, not built for the week after the roster's, or has no such team."""
-    table = table if table is not None else load_table(roster_idx // 18)
-    if not table or idx(table["season"], table["week"]) != roster_idx + 1 or team not in table["teams"]:
+    ``info`` is None when the table is missing, not built for one of the two weeks after the roster's last stats (two: a price made
+    before the week in between has been played), or has no such team."""
+    table = table if table is not None else load_table((roster_idx - 1) // 18)
+    if not table or not 1 <= idx(table["season"], table["week"]) - roster_idx <= 2 or team not in table["teams"]:
         return players, None
     P, rows = table["params"], [dict(p) for p in table["teams"][team]]
     have = {p["pid"] for p in players}
@@ -180,7 +211,9 @@ def adjust_rates(players: list, team: str, roster_idx: int, roster_out: set, mea
         for stat, key in (("REC", "tshare"), ("RSHATT", "cshare")):
             base = r["base_rate"][stat]
             ratio = min(max(p["rates"][stat] / base, 0.0), 3.0) if base > 0 else 1.0
-            rates[stat] = r["sh"][key] * means[stat] * ratio
+            # the tap shares out COMPLETIONS: a reception share is the target share times his catch rate over the league's
+            mult = r["catch"] / P["catch_all"] if stat == "REC" else 1.0
+            rates[stat] = r["sh"][key] * mult * means[stat] * ratio
         res.append(dict(p, rates=rates, catch=r["catch"], ypr=r["ypr"], ypc=r["ypc"]))
     starter = next((r["pid"] for r in present if r.get("starter")), None)
     if starter in have:
@@ -189,4 +222,4 @@ def adjust_rates(players: list, team: str, roster_idx: int, roster_out: set, mea
                 x["rates"]["PASSATT"] = max(x["rates"]["PASSATT"], 30.0)
             elif x["rates"]["PASSATT"] >= 5.0:
                 x["rates"]["PASSATT"] = 0.0
-    return res, dict(gains=P["gains"], week=table["week"])
+    return res, dict(week=table["week"], yards=P["yards"])
