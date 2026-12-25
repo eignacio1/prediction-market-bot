@@ -45,7 +45,7 @@ def games(archive: str) -> dict:
         for line in fh:
             if "KXNBAGAME" in line and tag in line:
                 events.add(json.loads(line)["event_ticker"].split("-")[1])
-    rows = json.loads((ROOT / "data/reference/nba_schedule_2026_27.json").read_text())["games"]
+    rows = json.loads((ROOT / "data/reference/nba_schedule_2026_27.json").read_text())["games"]  # ledger-read-ok: the season's start times, one committed file
     tips = {frozenset((ALIAS.get(x, x), ALIAS.get(y, y))): tip[:-1] + ":00Z" for d, x, y, tip in rows if d == DAY}
     return {e: tips[k] for e in sorted(events) if (k := frozenset((e[7:10], e[10:]))) in tips}
 
@@ -131,8 +131,8 @@ def main() -> int:
         firings += 1
         worked += (out / "runs.jsonl").exists() and (out / "runs.jsonl").stat().st_size > before
         now += timedelta(minutes=10)
-    rows = [json.loads(x) for x in (out / "ledger.jsonl").read_text().splitlines()]
-    for x in (out / "runs.jsonl").read_text().splitlines():
+    rows = [json.loads(x) for x in (out / "ledger.jsonl").read_text().splitlines()]  # ledger-read-ok: this replay's own output, one evening on a Mac
+    for x in (out / "runs.jsonl").read_text().splitlines():  # ledger-read-ok: this replay's own output, one evening on a Mac
         r = json.loads(x)
         if r.get("peak_mb"):
             peaks[r["step"]] = max(peaks[r["step"]], r["peak_mb"])

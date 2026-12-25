@@ -52,7 +52,7 @@ def main() -> int:
                             "--quote-root", str(out / root), "--markets", str(out / "markets.json"), "--out", str(out / f"{name}.jsonl"), "--now", NOW],
                            capture_output=True, text=True, env=env, cwd=ROOT, check=True)
         s = json.loads(p.stdout.strip().splitlines()[-1])
-        got[name] = (out / f"{name}.jsonl").read_bytes()
+        got[name] = (out / f"{name}.jsonl").read_bytes()  # ledger-read-ok: one game's rows, this run's own output
         print(name, "quote_file_mb", round(sum(f.stat().st_size for f in (out / root).iterdir()) / 1e6, 1), "rows", s["rows"], "anchored", s["anchored"],
               "peak_rss_mb", s["peak_rss_mb"])
     print("rows byte-identical:", got["whole_day_quotes"] == got["one_game_quotes"])
