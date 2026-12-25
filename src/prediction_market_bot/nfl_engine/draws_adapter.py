@@ -21,6 +21,7 @@ import pandas as pd
 
 from prediction_market_bot.nfl_engine import board_v3 as B3
 from prediction_market_bot.nfl_engine import player_layer as PL
+from prediction_market_bot.nfl_engine import player_usage as PU
 from prediction_market_bot.nfl_engine import v3_players as VP
 from prediction_market_bot.nfl_engine.board_v2 import _tilt
 
@@ -90,7 +91,7 @@ def nfl_game_draws(cond: "B3.GameConditions", line: float, total: float, home: s
         player_codes=";".join(f"{s}:{p}={c}" for (s, p), c in sorted(VP.player_codes(sl).items())),
     )
     return cls(home=hc[src].astype(np.int16), away=ac[src].astype(np.int16), periods=None, players=players, n=n, seed=seed,
-               model_id=MODEL_ID, sport="nfl", game_id=game_id, as_of=as_of.astimezone(timezone.utc), inputs_stamp=stamp)
+               model_id=PU.MODEL_ID if any(s.rec_yards for s in sl) else MODEL_ID, sport="nfl", game_id=game_id, as_of=as_of.astimezone(timezone.utc), inputs_stamp=stamp)
 
 
 ROSTER_CHUNKS = 16

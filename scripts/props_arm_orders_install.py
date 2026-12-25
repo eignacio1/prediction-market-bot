@@ -26,7 +26,7 @@ CRON_CONF = ROOT / "deploy" / "cron.props_arm_orders"
 BEGIN = "# BEGIN W130.2 PROPS ARM ORDERS LINE"
 END = "# END W130.2 PROPS ARM ORDERS LINE"
 MARKERS = ("scripts/run_props_arm_orders.py",)
-OWN_KEY = "cron|47 * * * *|scripts/run_props_arm_orders.py"
+OWN_KEY = "cron|42 * * * *|scripts/run_props_arm_orders.py"
 LOG = ROOT / "logs" / "props_arm_orders.log"
 LEDGERS = ROOT / "logs" / "props_arm_orders"
 

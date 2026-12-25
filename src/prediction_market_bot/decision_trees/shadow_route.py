@@ -192,7 +192,7 @@ def candidate_fields(row: dict, series: str, prev_mid: Optional[float], filters:
                           tier=tier_for_hours(row.get("horizon_hours_to_start")), yes_bid=row["yes_bid"],
                           yes_ask=row["yes_ask"], half_spread=row.get("half_spread"), model_p=row.get("p_yes"),
                           market_type=row.get("market_type"), band=row.get("band"), prev_mid=c_prev,
-                          filters=filters or None, depth=(depth or {}).get("leaves") or None,
+                          filters=(None if name == "nba_props" else filters or None), depth=(depth or {}).get("leaves") or None,  # nba_props: EXP-NBAPROPS-002 is frozen, no live filter split reaches it
                           props=(props if name == "nba_props" else None) or None)
             r = route(s, ev)
             d = r.leaf

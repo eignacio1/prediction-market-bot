@@ -42,12 +42,16 @@ _MON = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 _ALIAS = {"LA": "LAR"}
 
 
+# W179.4: every game that counts. nflverse names the playoff rounds; it has no preseason rows.
+GAME_TYPES = ("REG", "WC", "DIV", "CON", "SB")
+
+
 def games_from_schedule(sched, season: int = 2026) -> dict:
-    """{Kalshi event suffix: {home, away, ko, hp, ap}} for one regular season of an nflverse schedule frame.
+    """{Kalshi event suffix: {home, away, ko, hp, ap}} for one season (regular season and playoffs) of an nflverse schedule frame.
     ko is ISO UTC (gametime is US/Eastern in nflverse); hp/ap are None until the schedule carries a score."""
     import pandas as pd
     out = {}
-    for r in sched[(sched.season == season) & (sched.game_type == "REG")].itertuples():
+    for r in sched[(sched.season == season) & sched.game_type.isin(GAME_TYPES)].itertuples():
         d = pd.Timestamp(r.gameday)
         h, a = _ALIAS.get(r.home_team, r.home_team), _ALIAS.get(r.away_team, r.away_team)
         ko = pd.Timestamp(f"{r.gameday} {r.gametime}", tz="America/New_York").tz_convert("UTC")

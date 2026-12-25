@@ -1,0 +1,34 @@
+{
+ "engine": {
+  "to_kalshi": 4.595,
+  "results_896": 14.86
+ },
+ "form": {
+  "to_kalshi": 4.15,
+  "results_896": 14.698
+ },
+ "stakes": {
+  "to_kalshi": 4.234,
+  "results_896": 14.768
+ },
+ "rest": {
+  "to_kalshi": 4.556,
+  "results_896": 14.856
+ },
+ "form+stakes": {
+  "to_kalshi": 3.829,
+  "results_896": 14.627
+ },
+ "shipped": {
+  "to_kalshi": 3.784,
+  "results_896": 14.624
+ },
+ "without form": {
+  "to_kalshi": 4.177,
+  "results_896": 14.761
+ },
+ "without stakes": {
+  "to_kalshi": 4.123,
+  "results_896": 14.699
+ }
+}

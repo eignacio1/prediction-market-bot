@@ -167,6 +167,16 @@ def _context_extra(now):
     return None if fn is None else (lambda ticker: {"context": fn(ticker, now)})
 
 
+def _row_extra(now, fc):
+    """The logged-only row columns: props context (W176.4) and tonight's minutes (W179.2). None when both switches are OFF."""
+    from prediction_market_bot.nba_engine import prop_minutes
+    context = _context_extra(now)
+    minutes = prop_minutes.row_fn(fc, ROOT, now, F.parse_market_ticker, F._initial, F._norm_surname)
+    if minutes is None:
+        return context
+    return lambda ticker: {**(context(ticker) if context else {}), "tonight": minutes(ticker)}
+
+
 def _c1_out_lookup(fc):
     """W125.4: names listed Out at the latest pre-tip report slot (<= min(now, tip - 4h)); empty when no report is readable."""
     from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import InjurySnapshots
@@ -215,7 +225,7 @@ def main(argv=None) -> int:
         ledger_dir = Path(tempfile.mkdtemp(prefix="nba_engprops_dry_"))
     ad = make_adapter()
     run_id = now.strftime("%Y%m%dT%H%M%SZ")
-    row_extra = _context_extra(now)
+    row_extra = _row_extra(now, fc)
 
     res = run_once(forecaster=fc, cells=CELLS, list_markets=ad.list_series_markets_raw,
                    kickoff_for=lambda ev: fc.kickoff_for_event(ev), ledger_dir=ledger_dir, run_id=run_id,

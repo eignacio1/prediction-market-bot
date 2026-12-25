@@ -24,6 +24,9 @@ previous-starter proxy (``inputs.GOALIE_STARTER_NOTE``) and ``inputs_stamp["goal
 Who is playing (W178.5, ``who_plays_nhl``): a per-side goals shift for missing skater value, applied to the rates only with
 ``PM_NHL_WHO_PLAYS=on`` (default OFF: the draws are identical to before). Its test FAILED the pass rule (RESULT_W178_5.md).
 
+Form and who is out (W179.3, ``team_form_nhl``): one margin and total shift, applied only with ``PM_NHL_TEAM_FORM=on`` (default OFF); it
+replaces the W178.5 shift when on. Passed its held-out test on results (RESULT_W179_3.md).
+
 Applies to regular-season games (regulation + one-goal tie-break). Does not apply to playoff overtime (sudden-death periods): a playoff
 ``game_type`` raises. Does not apply to in-play (``late_game`` serves remaining-time pricing).
 """
@@ -35,7 +38,7 @@ from typing import Mapping, Optional, Sequence
 import numpy as np
 import pandas as pd
 
-from . import goals, who_plays_nhl
+from . import goals, team_form_nhl, who_plays_nhl
 from .model import Fitted
 
 MODEL_ID = "nhl_engine_board_draws_v1"
@@ -147,7 +150,8 @@ def emit_game_draws(m: Fitted, row: pd.DataFrame, *, game_id: str, as_of, featur
                     snapshot_rows: Optional[Sequence[dict]] = None, snapshot_key: Optional[str] = None,
                     gsax_by_goalie: Optional[Mapping[str, float]] = None, period_shares: Optional[Sequence[float]] = None,
                     period_shares_source: Optional[str] = None, rates: Optional[tuple] = None, game_type: str = "regular",
-                    fit_id: str = "unnamed_fit", who_out: Optional[dict] = None) -> GameDraws:
+                    fit_id: str = "unnamed_fit", who_out: Optional[dict] = None,
+                    team_form: Optional[dict] = None) -> GameDraws:
     """One ``GameDraws`` for the single game in ``row`` (a one-row ``inputs.game_features`` frame).
 
     ``features_as_of`` is the UTC time the last result folded into ``row`` was final; it must not be after ``as_of`` (the PIT assertion).
@@ -171,7 +175,13 @@ def emit_game_draws(m: Fitted, row: pd.DataFrame, *, game_id: str, as_of, featur
     else:
         lam_h, lam_a = float(rates[0]), float(rates[1])
 
-    who = who_out if who_plays_nhl.enabled() else None
+    form = team_form if team_form_nhl.enabled() else None
+    if form:                                    # W179.3: form and who is out, one shift; it replaces the older who-is-out shift
+        m_, t_ = float(form["margin"]), float(form["total"])
+        lam_h = max(lam_h + (m_ + t_) / 2, min(lam_h, who_plays_nhl.FLOOR))
+        lam_a = max(lam_a + (t_ - m_) / 2, min(lam_a, who_plays_nhl.FLOOR))
+
+    who = who_out if who_plays_nhl.enabled() and not team_form_nhl.enabled() else None
     if who:
         lam_h = max(lam_h + float(who["home"]), min(lam_h, who_plays_nhl.FLOOR))
         lam_a = max(lam_a + float(who["away"]), min(lam_a, who_plays_nhl.FLOOR))
@@ -199,6 +209,9 @@ def emit_game_draws(m: Fitted, row: pd.DataFrame, *, game_id: str, as_of, featur
     if who:
         stamp["who_plays"] = {"source": "who_plays_nhl (Muse nhl:injuries)", "shift_h": round(float(who["home"]), 4), "shift_a": round(float(who["away"]), 4),
                               "out": who.get("out", {}), "counts": who.get("counts", {}), "why": who.get("why", "")}
+    if form:
+        stamp["team_form"] = {"source": "team_form_nhl (event store + Muse nhl:injuries)", "margin": round(float(form["margin"]), 4),
+                              "total": round(float(form["total"]), 4), "why": form.get("why", ""), "parts": form.get("parts", {})}
     return GameDraws(home=s.home, away=s.away, periods=periods, players={}, n=int(n), seed=int(seed), model_id=MODEL_ID,
                      sport=SPORT, game_id=str(game_id), as_of=_utc(as_of), inputs_stamp=stamp)
 

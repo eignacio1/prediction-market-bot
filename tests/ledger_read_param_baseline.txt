@@ -101,7 +101,6 @@ scripts/nba_points_calibration.py::<module>::json.load = 1 one-off
 scripts/nba_totals_applied.py::fetch_candles::read_text = 1 one-off
 scripts/nba_totals_applied.py::main::read_text = 1 one-off
 scripts/nfl_backfill_weather.py::<module>::pd.read_csv = 1 one-off
-scripts/nfl_build_snapshots.py::main::pd.read_csv = 1 one-off
 scripts/nfl_build_snapshots.py::main::pd.read_parquet = 2 one-off
 scripts/nfl_combo_shadow.py::load_schedule::pd.read_csv = 1 recurring
 scripts/nfl_combo_shadow.py::load_schedule::pd.read_parquet = 1 recurring

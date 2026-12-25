@@ -233,6 +233,11 @@ class NbaBoxSource:
                 got = {"margin": 0.0, "total": 0.0, "pieces": {}, "why": f"inputs not built, adds 0 ({type(e).__name__}: {e})"}
             rec["row"].update(season_margin=got["margin"], season_total=got["total"])
             rec["season"] = {"pieces": got["pieces"], "why": got["why"]}
+            try:                                  # W179.1: the pieces' weights were fitted against this engine, not the frozen one
+                rec["params"], rec["centers"], sha = SS.load_coeffs()
+                rec["stamps"]["v3_v4_frozen"] = [f"season coefficients {sha[:12]}", FROZEN_THROUGH.isoformat()]
+            except Exception as e:  # noqa: BLE001 - said, and the frozen coefficients stay
+                rec["season"]["why"] += f"; season coefficients not loaded, frozen used ({type(e).__name__})"
             rec["stamps"]["season_shifts"] = [f"margin {got['margin']:+.2f} total {got['total']:+.2f}; {got['why']}", as_of.isoformat()]
         tonight = tonight_news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
         inp, model, meta = WP.compose(rec, prior, tonight, as_of, table)
@@ -319,7 +324,7 @@ class NflBoxSource:
             sys.path.insert(0, str(ROOT / "scripts"))
             import nfl_combo_shadow as N
             from prediction_market_bot.nfl_engine.forward_test import games_from_schedule
-            sched = N.load_schedule(None).assign(game_type="REG")      # W175.1: games_from_schedule keeps REG only; a playoff game was ``no_tip``
+            sched = N.load_schedule(None)
             sched = sched.replace({"home_team": {"JAX": "JAC"}, "away_team": {"JAX": "JAC"}})     # W175.1: Kalshi says JAC; every Jacksonville game was ``no_tip``
             self.tips = {k: utc(g["ko"]) for k, g in games_from_schedule(sched, N.SEASON).items()}
         return self.tips.get(game.event)
@@ -396,10 +401,14 @@ class NflBoxSource:
         except Exception:  # noqa: BLE001  (no player rates = team-level draws; the player legs come back player_not_in_draws, said in the stamp)
             roster = None
         roster, avail = nfl_availability(roster, as_of, key[2], key[1])
+        from prediction_market_bot.nfl_engine.season_stakes_nfl import apply_weekly   # W178.6 / W179.4: PM_NFL_SEASON_STAKES, OFF
+        roster, season = apply_weekly(roster, as_of, key[2], key[1])
+        avail = {**avail, **season}
+        week = int(prov.game({"event_ticker": f"KXNFLSPREAD-{game.event}", "ts_utc": as_of.isoformat()})["week"])     # W179.4: 19+ is a playoff week
         stamps = {"ladder_quotes": f"price_archive @ {newest.strftime('%Y-%m-%dT%H:%M:%SZ')}", "ladder_age_s": str(int((as_of - newest).total_seconds())), "ladder_line_total": f"{inp['main_spread_home']:.3f} / {inp['main_total']:.3f}",
                   "weather": f"{inp['weather']['source']} issued {inp['weather']['issued_utc']}", "matchup_book": f"{inp['matchup']['book_id']} through {inp['matchup']['data_through_utc']}",
                   "library": f"{lib_id} before_season {inp['library']['before_season']}", **avail}
-        return {"cond": gs.cond, "line": inp["main_spread_home"], "total": inp["main_total"], "home": key[2], "away": key[1], "roster": roster, "stamps": stamps}
+        return {"cond": gs.cond, "line": inp["main_spread_home"], "total": inp["main_total"], "home": key[2], "away": key[1], "roster": roster, "stamps": stamps, "playoff": week >= 19}
 
 
 class NhlBoxSource:
@@ -470,7 +479,19 @@ class NhlBoxSource:
                                  row=row, as_of=as_of)
         return {"fit": frozen.fit, "row": row, "features_as_of": feat_as_of, "snapshot_rows": self._muse_rows(date),
                 "snapshot_key": f"{home}-{away}-{date}", "gsax_by_goalie": rows.goalie_gsax(as_of), "period_shares": frozen.period_shares,
-                "period_shares_source": f"frozen_fit:{frozen.fit_id}", "fit_id": frozen.fit_id, "player_layer": layer}
+                "period_shares_source": f"frozen_fit:{frozen.fit_id}", "fit_id": frozen.fit_id, "player_layer": layer,
+                **self._team_form(rows, int(m["season"]), home, away, str(m["game_date_et"])[:10], as_of)}
+
+    @staticmethod
+    def _team_form(rows, season: int, home: str, away: str, date_et: str, as_of: datetime) -> dict:
+        """{} unless a hockey challenger switch is on. ``PM_NHL_TEAM_FORM`` (W179.3): the form-and-absences shift; else
+        ``PM_NHL_WHO_PLAYS`` (W178.5, failed its pass rule): who is out. ``emit_game_draws`` applies whichever it is handed."""
+        from prediction_market_bot.nhl_engine import team_form_nhl, who_plays_nhl
+        form = team_form_nhl.for_game(rows, season, home, away, date_et, as_of)
+        if form is not None:
+            return {"team_form": form}
+        who = who_plays_nhl.for_game(rows.root, season, home, away, date_et, as_of) if who_plays_nhl.enabled() else None
+        return {} if who is None else {"who_out": who}
 
 
 def build_source(sport: str, *, raw: str = "", props_raw: str = "", archive_dir: str = "", tips: Optional[dict] = None, next_slate: bool = False):
