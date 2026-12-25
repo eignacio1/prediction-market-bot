@@ -1,0 +1,2 @@
+task = "engine_vs_kalshi_nightly_run"
+note = "SW-12: after wave 179 landed, read-only"
