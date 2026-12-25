@@ -2,7 +2,7 @@
  "equality": {
   "games": 50,
   "max_gap": 0.00029,
-  "seconds_full_season": 0.161,
+  "seconds_full_season": 0.222,
   "peak_mb_in_call": 6.8,
   "player_rows": 661
  },

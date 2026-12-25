@@ -19,6 +19,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "src"))
 import run as R                                                  # noqa: E402
+from _fence import safe_out                                      # noqa: E402  (run put its folder on the path)
 from prediction_market_bot.nba_engine import team_form as T      # noqa: E402
 
 SEVEN = ("MIL", "MEM", "WAS", "SAC", "DAL", "BKN", "UTA")
@@ -165,7 +166,7 @@ def main(raw, box=None):
                total=total_level(d, seasons), jumps_2026={k: v for k, v in sorted(seasons[2026]["jumps"].items())})
     if box:
         out["espn_smoke"] = espn_smoke(box)
-    (HERE / "checks.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out("nba_team_form/checks.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

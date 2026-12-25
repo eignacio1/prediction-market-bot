@@ -16,6 +16,8 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out                                                    # noqa: E402
 from prediction_market_bot.nba_engine import team_form as T                      # noqa: E402
 from prediction_market_bot.nba_engine.temporal_evolution import asof_ew          # noqa: E402
 
@@ -213,12 +215,12 @@ def main(raw):
 
     sh = stacked[ships]
     pd.DataFrame(dict(game_id=d.game_id, shift_margin=sh[:, 0].round(4), shift_total=sh[:, 1].round(4))).to_csv(
-        HERE / "shift.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+        safe_out("nba_team_form/shift.csv.gz"), index=False, compression={"method": "gzip", "mtime": 0})
     out["live"] = dict(ships=ships, obs_var=chosen["F-all"][2026]["obs_var"],
                        settings={n: chosen["F-all"][2026][n] for n in names},
                        beta_margin=chosen["F-all"][2026]["beta_margin"], beta_total=chosen["F-all"][2026]["beta_total"],
                        beta_l25=chosen["l25"][2026]["beta_margin"])
-    (HERE / "results.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out("nba_team_form/results.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out["pass_rule"]))
     for v, r in out["versions"].items():
         print(v, {k_: (x["change"], x["lo"], x["hi"], x["by_season"]) for k_, x in r.items()})
