@@ -539,7 +539,7 @@ END OF BLOCK
 
 ## Needs your decision
 
-> **Open 2026-12-25 (after Wave 180), one yes covers all. Logging only: no orders, Kelly 0. The window measures memory first and turns them on one at a time.**
+> **Ruled 2026-12-25 11:13 PT: "Yes to both"** (the window proposed item 0 as one question and items 1 to 5 as the other; he approved). Logging only: no orders, Kelly 0. Memory first, one at a time; a switch counts as on only when a server read shows it used on a row.
 > 0. `nba_late_reprice_install` (an install, so by name): prices each NBA game again when its injury report changes, 9 AM to 7 PM Pacific. Without it the better NBA price you approved is not used at all, because both daily runs come before the first report. The window reads memory first (Mac 46 MB for the pricing step; server not measured).
 > 1. `PM_NBA_PROPS_V2`: the better NBA player price, logged beside today's.
 > 2. `PM_NHL_PLAYER_DRAWS` with `PM_NHL_PLAYER_USAGE`: hockey player props start logging, on the better price.

@@ -237,7 +237,7 @@ TASKS: dict[str, str] = {
     "board_engines_install": f"{PY} scripts/board_engines_install.py install",
     "board_engines_install_readback": f"{PY} scripts/board_engines_install.py readback",
     # W177.1: one by-hand late pass with the switch on. Needs draws built with PM_NBA_WHO_PLAYS=on (else it prints no_inputs_file). No orders.
-    "board_nba_late_reprice_run": f"systemd-run --scope -q -p MemoryMax=150M -p MemorySwapMax=0 env PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on {PY} scripts/run_nba_late_reprice.py",
+    "board_nba_late_reprice_run": f"systemd-run --scope -q -p MemoryMax=150M -p MemorySwapMax=0 env PM_NBA_WHO_PLAYS=on PM_NBA_SEASON_SHIFTS=on PM_MUSE_SNAPSHOT_VENDOR=on PM_MUSE_SNAPSHOT_FAMILIES=nba:lineups PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on {PY} scripts/run_nba_late_reprice.py",
     # W178.4: the late re-price (its own install, W177.1 shipped none) and the nightly score vs Kalshi. Both NOT RUN until the operator approves the *_install task by name.
     "nba_late_reprice_install": f"{PY} scripts/w178_4_cron_install.py late install",
     "nba_late_reprice_install_readback": f"{PY} scripts/w178_4_cron_install.py late readback",

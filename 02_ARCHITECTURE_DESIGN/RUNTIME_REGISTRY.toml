@@ -1914,7 +1914,7 @@ alarm = "staleness: SURFACE BUDGET goes RED if logs/nba_late_reprice.log is olde
 max_age_h = "26"
 schedule = "*/15 17-23 * * *"
 mirrors = ["deploy/cron.nba_late_reprice"]
-command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_nba_late_reprice.py >> logs/nba_late_reprice.log 2>&1 ) 9>/tmp/board_engines.lock"
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PM_NBA_SEASON_SHIFTS=on PM_MUSE_SNAPSHOT_VENDOR=on PM_MUSE_SNAPSHOT_FAMILIES=nba:lineups PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_nba_late_reprice.py >> logs/nba_late_reprice.log 2>&1 ) 9>/tmp/board_engines.lock"
 
 [[component]]
 key = "cron|*/15 0-3 * * *|scripts/run_nba_late_reprice.py"
@@ -1929,7 +1929,7 @@ alarm = "staleness: SURFACE BUDGET goes RED if logs/nba_late_reprice.log is olde
 max_age_h = "26"
 schedule = "*/15 0-3 * * *"
 mirrors = ["deploy/cron.nba_late_reprice"]
-command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_nba_late_reprice.py >> logs/nba_late_reprice.log 2>&1 ) 9>/tmp/board_engines.lock"
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PM_NBA_SEASON_SHIFTS=on PM_MUSE_SNAPSHOT_VENDOR=on PM_MUSE_SNAPSHOT_FAMILIES=nba:lineups PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_nba_late_reprice.py >> logs/nba_late_reprice.log 2>&1 ) 9>/tmp/board_engines.lock"
 
 [[component]]
 key = "cron|50 15 * * *|scripts/engine_vs_kalshi_nightly.py"
