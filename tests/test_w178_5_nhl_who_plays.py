@@ -31,8 +31,10 @@ def _who(rows, **kw):
 
 
 def _rows():
-    return [
-        json.loads(x) for x in (SAMPLE / "sample_injuries-2026-12-27.jsonl").read_text().splitlines()]
+    """Made-up rows in Muse's nhl:injuries format (the terminal's sample file was gitignored and never reached the repo)."""
+    rows = [("Colorado Avalanche", "Nathan MacKinnon", "Out"), ("Colorado Avalanche", "Cale Makar", "Day-to-day"),
+            ("Vegas Golden Knights", "Jack Eichel", "Out"), ("Vegas Golden Knights", "Nobody Known", "Out"), ("Springfield Isotopes", "Homer Simpson", "Out")]
+    return [dict(team=t, player=n, status=s, snapshot_at_utc="2026-12-27T18:30:00Z") for t, n, s in rows]
 
 
 def test_sample_file_becomes_a_shift_and_unmatched_names_are_counted():
