@@ -15,6 +15,8 @@ import os
 from datetime import datetime, timezone
 from typing import Callable, Optional, Tuple
 
+from prediction_market_bot.decision_trees.props_move import sport_of
+
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "filter_data")
 
 
@@ -491,6 +493,12 @@ def candidate_leaves(filters: Optional[dict]) -> dict:
             out[str(k)] = "unknown" if v in (None, "") else str(v)
     return out
 
+def _labelled(row: dict) -> dict:
+    """GG-2175 (W179.2): an engine stream writes its engine's name as the sport (``NBAENG``), and every adapter and roster provider
+    below compares with the league. Returns a copy under the league name (``props_move.sport_of``); the logged row is not changed."""
+    return {**row, "sport": sport_of(str(row.get("sport", "")).upper())}
+
+
 
 class FilterSupply:
     def __init__(self, nba_table_: Optional[dict] = None, nfl_providers=None,
@@ -508,7 +516,8 @@ class FilterSupply:
     def depth_for_row(self, row: dict) -> Optional[dict]:
         """W119.2: NBA depth block for the row, or None (other sports, unparsed ticker, PIT problem). Never raises; a PIT
         violation or load failure yields None so the row is logged without depth rather than with a later season's profile."""
-        if str(row.get("sport", "")).upper() != "NBA":
+        row = _labelled(row)
+        if row["sport"] != "NBA":
             return None
         try:
             d, _ = nba_depth_adapter(row, self.depth_profiles, **(self.depth_inputs(row) if self.depth_inputs else {}))
@@ -581,7 +590,8 @@ class FilterSupply:
             return out
 
     def for_row(self, row: dict) -> Tuple[Optional[dict], Optional[str]]:
-        sport = str(row.get("sport", "")).upper()
+        row = _labelled(row)
+        sport = row["sport"]
         try:
             if sport == "NBA":
                 out = nba_adapter(row, self.nba_table)
