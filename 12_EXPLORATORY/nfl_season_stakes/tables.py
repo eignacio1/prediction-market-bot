@@ -10,7 +10,7 @@ from collections import Counter
 
 import pandas as pd
 
-from fit import HERE, SS, STORE, schedule, season_games
+from fit import HERE, SS, STORE, schedule, safe_out, season_games
 
 OUTER, INNER = 400, 600
 SHORT = {"LOCKED_BYE": "bye locked", "LOCKED": "seed locked", "BYE": "bye in play", "ALIVE": "playing for place/seed", "OUT": "eliminated", "UNKNOWN": "unknown"}
@@ -78,8 +78,8 @@ def main() -> None:
             md.append(f"| {team} ({qb}) | {shown} | {clinch[team]:.0%} | " + " | ".join(cells) + " |")
         doc["weeks"][str(week)] = {"first_day": days[0], "last_day": days[-1], "teams": teams}
         md.append("")
-    (HERE / f"stakes_{season}.json").write_text(json.dumps(doc, separators=(",", ":")))
-    (HERE / f"TABLES_{season}.md").write_text("\n".join(md))
+    safe_out(HERE / f"stakes_{season}.json").write_text(json.dumps(doc, separators=(",", ":")))
+    safe_out(HERE / f"TABLES_{season}.md").write_text("\n".join(md))
     print("\n".join(md))
 
 

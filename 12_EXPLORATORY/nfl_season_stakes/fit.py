@@ -14,6 +14,14 @@ from prediction_market_bot.nfl_engine.player_layer import _name_key
 from prediction_market_bot.quant.inference import cluster_bootstrap
 
 HERE = Path(__file__).parent
+
+
+def safe_out(path):  # local copy of 12_EXPLORATORY/_fence.safe_out; writes only inside this folder
+    p, root = Path(path).resolve(), Path(__file__).resolve().parent
+    if root != p and root not in p.parents:
+        raise PermissionError(f"refusing to write outside {root}: {p}")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
 STORE = Path("exp_output/NFL_EVENTS/raw")
 SEASONS = range(2016, 2026)
 K, B, SEED = 20.0, 4000, 20261224
@@ -98,7 +106,7 @@ def interval(d: pd.DataFrame, col: str) -> tuple:
 
 def main() -> None:
     d, ts = rows_and_states()
-    ts.to_csv(HERE / "team_states.csv", index=False)
+    ts.to_csv(safe_out(HERE / "team_states.csv"), index=False)
     d = d[d.state != "UNKNOWN"].reset_index(drop=True)
     for season in SEASONS:
         t = cells(d[d.season != season])
@@ -110,7 +118,7 @@ def main() -> None:
         d[f"ae_{name}"] = (d[name] - d.share).abs()
     d["vs_usual"] = d.se_ours - d.se_usual
     d["vs_flat"] = d.se_ours - d.se_flat
-    d.to_csv(HERE / "snap_rows.csv.gz", index=False)
+    d.to_csv(safe_out(HERE / "snap_rows.csv.gz"), index=False)
     res = {}
     subsets = {"both_weeks": d, "last": d[d.slot == "last"], "penultimate": d[d.slot == "penultimate"]}
     subsets.update({f"last_{s}": g for s, g in d[d.slot == "last"].groupby("state")})
@@ -121,8 +129,8 @@ def main() -> None:
                      "ours_minus_usual": interval(s, "vs_usual"), "ours_minus_flat": interval(s, "vs_flat")}
     res["pass"] = bool(res["both_weeks"]["ours_minus_usual"][2] < 0 and res["both_weeks"]["ours_minus_flat"][2] < 0)
     res["seasons_better_than_flat"] = int(sum(g.vs_flat.mean() < 0 for _, g in d.groupby("season")))
-    (HERE / "score.json").write_text(json.dumps(res, indent=1))
-    (HERE / "snap_table.json").write_text(json.dumps({"fit_seasons": [2016, 2025], "shrink_k": K, "rows": len(d), "cells": cells(d)}, indent=1))
+    safe_out(HERE / "score.json").write_text(json.dumps(res, indent=1))
+    safe_out(HERE / "snap_table.json").write_text(json.dumps({"fit_seasons": [2016, 2025], "shrink_k": K, "rows": len(d), "cells": cells(d)}, indent=1))
     print(json.dumps(res, indent=1))
 
 

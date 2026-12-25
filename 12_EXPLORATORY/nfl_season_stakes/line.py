@@ -3,7 +3,7 @@ Run after fit.py: PYTHONPATH=src:12_EXPLORATORY/nfl_season_stakes python3 12_EXP
 import numpy as np
 import pandas as pd
 
-from fit import B, HERE, SEASONS, SEED, SS, cluster_bootstrap, schedule
+from fit import B, HERE, SEASONS, SEED, SS, cluster_bootstrap, safe_out, schedule
 
 RIDGE = 1.0
 
@@ -50,7 +50,7 @@ def main() -> None:
             m, lo, hi = cluster_bootstrap({k: list(v) for k, v in g.groupby("game_id")[col]}, b=B, seed=SEED)
             cells.append(f"{col} {m:+.1f} [{lo:+.1f}, {hi:+.1f}]")
         out.append(f"{slot:12s} {state:11s} n={len(g):3d}  " + "  ".join(cells))
-    (HERE / "LINE.txt").write_text("\n".join(out) + "\n")
+    safe_out(HERE / "LINE.txt").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 
 

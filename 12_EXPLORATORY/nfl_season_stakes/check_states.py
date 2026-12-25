@@ -1,7 +1,7 @@
 """W178.6: states against what happened. Run after fit.py: PYTHONPATH=src python3 12_EXPLORATORY/nfl_season_stakes/check_states.py"""
 import pandas as pd
 
-from fit import HERE, SEASONS, SS, schedule, season_games
+from fit import HERE, SEASONS, SS, schedule, safe_out, season_games
 
 sched, ts = schedule(), pd.read_csv(HERE / "team_states.csv")
 lines, bad = [], 0
@@ -29,5 +29,5 @@ for season in SEASONS:
             lines.append(f"{season} week {week}: " + " | ".join(
                 f"{st}: " + " ".join(f"{t}({final[t] or '-'})" for t in sorted(x.team)) for st, x in g.groupby("state")))
 lines.append(f"contradictions with what happened: {bad}")
-(HERE / "STATES_CHECK.txt").write_text("\n".join(lines) + "\n")
+safe_out(HERE / "STATES_CHECK.txt").write_text("\n".join(lines) + "\n")
 print("\n".join(lines))
