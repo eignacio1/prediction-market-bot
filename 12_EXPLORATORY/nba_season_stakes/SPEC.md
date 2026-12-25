@@ -25,3 +25,8 @@ Conference standings; games back = ((W10 - W) + (L - L10)) / 2 against the curre
 Shift: margin residual (`margin - eng_margin`) on home-minus-away state indicators, total residual on home-plus-away indicators (with an intercept that is
 not applied). Ridge toward zero, k = 42 (prior sd 2 points, game sd 13). Weights from the other seasons of 2023-2025; 2025-26 from all three.
 Deadlines: 2023-02-09, 2024-02-08, 2025-02-06, 2026-02-05, 2027-02-11 (NBA key dates, checked 12-24).
+
+## Step 3, read before any score (12-24)
+`entries.txt` lists every SHUT DOWN and SAFE entry. 2023-24 and 2024-25 read as an NBA fan would expect, so the definition is unchanged. Seen: Dallas 2022-23 (sat
+players in the last two games while about one game out) is not caught; teams that sold at the deadline count as shut down through the trade itself ("sold, sat
+or cut back"); several shut-downs are injury-driven, which `eng_margin` already knows.
