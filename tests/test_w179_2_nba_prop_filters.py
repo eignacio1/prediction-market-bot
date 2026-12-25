@@ -89,3 +89,26 @@ def test_minutes_to_a_placed_demo_order(tmp_path, monkeypatch, env):  # noqa: F8
     assert placed["event"] == pao.ORDER_EVENT and placed["kelly_fraction"] == 0 and len(env.client.calls) == 1
     after = pao.act({**row, "run_id": "late"}, env.client, now=TIP + timedelta(minutes=1), log=env.log)
     assert after["reason"] == "tip_passed" and len(env.client.calls) == 1
+
+
+def test_tonights_minutes_match_the_judged_rule():
+    from prediction_market_bot.nba_engine import prop_minutes as PM
+    fit = json.loads((Path(__file__).parents[1] / "12_EXPLORATORY/nba_props_179/FIT.json").read_text())
+    assert list(PM.COEF) == fit["minutes"]
+    rot = [("Star Guard", [34] * 6), ("Back Guard", [18] * 6), ("Big Man", [28] * 6)]
+    roles = {"Star Guard": "G", "Back Guard": "G", "Big Man": "C"}
+    full, short = PM.expected(rot, set(), roles, "Back Guard"), PM.expected(rot, {"Star Guard"}, roles, "Back Guard")
+    assert short["exp_min"] > full["exp_min"] and short["vacated_min"] == 34
+    assert PM.expected(rot, {"Back Guard"}, roles, "Back Guard") == {"listed_out": True, "season_min": 18.0}
+
+
+def test_no_injury_report_is_an_error_not_nobody_out(monkeypatch, tmp_path):
+    from prediction_market_bot.nba_engine import prop_minutes as PM
+    from prediction_market_bot.pregame_shadow import nba_engine_props_forecaster as F
+    assert PM.row_fn(None, tmp_path, None, None, None, None) is None  # default OFF
+    monkeypatch.setenv(PM.SWITCH, "on")
+    pl = {("BOS", "Jay Star"): [(f"2026-12-0{i}", {"min": 30.0}) for i in range(1, 6)]}
+    fc = SimpleNamespace(pl=pl, tip_for=lambda p: TIP, roster=lambda t, d: [(30.0, "Jay Star", {})])
+    parse = lambda t: {"team": "BOS", "game_date": "2026-12-20", "initial": "J", "surname": "STAR"}
+    fn = PM.row_fn(fc, tmp_path, TIP - timedelta(hours=2), parse, F._initial, F._norm_surname)
+    assert fn("x") == {"error": "no_injury_report"}
