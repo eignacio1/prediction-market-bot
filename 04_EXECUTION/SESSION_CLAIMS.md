@@ -2015,3 +2015,4 @@
 | 2026-12-25T10:49:32Z | W180.4 | W180.4 — BASEBALL: ONE SIMULATION, READY FOR MARCH. FOR D4 |
 | 2026-12-25T10:49:40Z | W180.5 | W180.5 — HOCKEY PLAYER PRICE. FOR D4 |
 | 2026-12-25T10:49:49Z | W180.6 | W180.6 — THE WHOLE BOARD: EVERY PRICED MARKET ON ONE ROAD. FOR D6 |
+| 2026-12-25T12:32:36Z | W180.6 | MERGED: NO — branch `session/20261225T104936Z-w180-6-whole-board` awaiting merge (HEAD d259ce0 not on origin/main) — W180.6: one no-bet decision path for NFL, NBA, NHL; 10 board cells SHADOW; none yet proven writing on the box (PR #931) |
