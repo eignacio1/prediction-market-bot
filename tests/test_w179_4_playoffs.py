@@ -1,5 +1,6 @@
 """W179.4: the football paths price a playoff slate. Every playoff game of the 2025 season (January and February 2026), committed schedule,
 synthetic Kalshi ladders, no network. Player rates are not in git, so the draws are team-level here."""
+import importlib.util
 import json
 from datetime import datetime, timedelta, timezone
 from math import erf, sqrt
@@ -81,3 +82,33 @@ def test_no_tie_only_moves_tied_draws(seed):
     assert not (out.home == out.away).any()
     assert list(out.home[[1, 3]]) == [17, 3] and list(out.away[[1, 3]]) == [10, 9]
     assert set(np.abs(out.home[[0, 2]].astype(int) - out.away[[0, 2]])) <= {3, 7}
+
+
+def test_regular_season_board_is_byte_identical_with_the_stakes_switch_off(monkeypatch):
+    """Off and not a playoff: the two hooks ``produce_nfl`` gained add nothing to the adapter's own draws."""
+    from prediction_market_bot.nfl_engine import draws_adapter as A
+    from prediction_market_bot.nfl_engine import season_stakes_nfl as SS
+    spec = importlib.util.spec_from_file_location("nfl_fx_179", ROOT / "tests" / "test_nfl_v3_players.py")
+    fx = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fx)
+    monkeypatch.delenv("PM_NFL_SEASON_STAKES", raising=False)
+    roster = fx.roster()
+    as_of = datetime(2027, 1, 10, 15, tzinfo=timezone.utc)
+    same, stamps = SS.apply_weekly(roster, as_of, "MIN", "ATL")
+    assert same is roster and stamps == {}
+    game = P.Game("nfl", "27JAN10ATLMIN", "ATL", "MIN", as_of + timedelta(hours=3))
+    cond = fx.cond(wind_mph=5, temp_f=60, precip_mm=0)
+
+    class Source:
+        def nfl(self, g, at):
+            return {"cond": cond, "line": 3.0, "total": 45.0, "home": "MIN", "away": "ATL", "roster": roster, "stamps": {}, "playoff": False}
+
+    got = P.produce(game, as_of, source=Source(), n_draws=2000)
+    raw = A.nfl_game_draws(cond, 3.0, 45.0, "MIN", "ATL", roster, game.game_key, as_of, n=2000,
+                           seed=P.derive_seed(game.game_key, as_of, "nfl"), stamps={})
+    assert SS.scale_passing(raw) is raw
+    want = P.finalize(P._key_by_code(raw), game, as_of)
+    assert got.home.tobytes() == want.home.tobytes() and got.away.tobytes() == want.away.tobytes()
+    assert set(got.players) == set(want.players) and got.players
+    assert all(got.players[k].tobytes() == want.players[k].tobytes() for k in got.players)
+    assert "playoff" not in got.inputs_stamp
