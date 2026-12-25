@@ -2037,3 +2037,4 @@
 | 2026-12-25T21:55:23Z | W181.5 | MERGED: NO — branch `session/20261225T190856Z-w181-5-near-start` awaiting merge (HEAD 1825bd1 not on origin/main) — W181.5: near-start runner for T2 and T3 built and replayed on NBA (challenger only, not installed); box unmeasured |
 | 2026-12-25T22:02:52Z | W181.3 | MERGED: NO — branch `session/20261225T190844Z-w181-3-nhl` awaiting merge (HEAD fd4cfcc not on origin/main) — NHL young-player prior passes (OFF); hockey pairs price on new shape (OFF); points still 3.4c from Kalshi; PR #944 |
 | 2026-12-25T22:05:22Z | W181.1 | MERGED: NO — branch `session/20261225T190837Z-w181-1-nba` awaiting merge (HEAD 8a4c0e1 not on origin/main) — NBA morning price built (OFF); prop quotes priced 403->543 of 546; late-season minutes add nothing (PR #945) |
+| 2026-12-25T23:57:20Z | W182.2 | W182.2 — NBA GAME: GOOD TEAMS, LATE SCRATCHES, TOTALS. FOR D4 |
