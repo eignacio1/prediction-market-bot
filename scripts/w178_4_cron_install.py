@@ -46,7 +46,7 @@ def wanted_lines(t: dict, conf_text: str, reg: list) -> list[tuple[str, str]]:
 def install(t: dict, live_fn=None, read=aci._crontab_read, write=aci._crontab_write, backup=aci._backup, conf_text=None, reg=None) -> int:
     begin, end = markers(t)
     reg = aci._rr().load() if reg is None else reg
-    conf_text = (ROOT / "deploy" / t["conf"]).read_text() if conf_text is None else conf_text
+    conf_text = (ROOT / "deploy" / t["conf"]).read_text() if conf_text is None else conf_text  # ledger-read-ok: tiny committed cron conf
     ev = aci._budget(live_fn)
     if ev.get("error"):
         print("REFUSED: SURFACE BUDGET could not be read (%s); nothing installed" % ev["error"])

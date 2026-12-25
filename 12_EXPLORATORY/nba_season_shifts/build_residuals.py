@@ -10,7 +10,10 @@ Where who-plays cannot build a game (opening week: no rotation yet) the line is 
 The final score is the INPUT the pieces condition on (a later game's feature). Nothing is fitted or judged here.
 
 Usage (repo root): PYTHONPATH=src:scripts python3 12_EXPLORATORY/nba_season_shifts/build_residuals.py \
-    <player_box_2027.parquet> <NBA_EVENTS/raw> <current-season dir> <work dir> <out csv>"""
+    <player_box_2027.parquet> <NBA_EVENTS/raw> <current-season dir> <work dir> <out csv>
+
+The exploratory fence refuses writes outside 12_EXPLORATORY: give a work dir and an out csv under this folder (delete the work dir after),
+then copy the csv to ``data/reference/``."""
 import json
 import os
 import sys
@@ -23,6 +26,9 @@ from prediction_market_bot.board_draws import box_sources as BS, producers as P
 from prediction_market_bot.c1_signal_ingestion import nba_static_schedule as NS
 from prediction_market_bot.c1_signal_ingestion.nba_ingest import kalshi_code
 from prediction_market_bot.nba_engine import board_draws_nba as B, season_shifts as SS
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 START = "2026-10-20"
 MADE_ATT = (("threePointFieldGoalsMade-threePointFieldGoalsAttempted", "three_point_field_goals"),
@@ -61,14 +67,13 @@ def sides(g: dict) -> tuple:
 def main(player_box: str, raw: str, current: str, work: str, out: str) -> None:
     os.environ["PM_NBA_WHO_PLAYS"] = "on"
     os.environ.pop(SS.SWITCH, None)
-    wd = Path(work)
-    wd.mkdir(parents=True, exist_ok=True)
+    wd = safe_out(Path(work).resolve() / "box.json").parent          # the fence: work dir and output stay under 12_EXPLORATORY
     box = to_box(pd.read_parquet(player_box))
     last = max(g["date"] for g in box.values())
-    (wd / "box.json").write_text(json.dumps(box))
+    safe_out(wd / "box.json").write_text(json.dumps(box))
     tips = NS.tips_for(datetime.now(timezone.utc), START, last)
-    (wd / "tips.json").write_text(json.dumps(tips))
-    (wd / SS.MORNING_NAME).unlink(missing_ok=True)                  # the source writes its morning lines beside its box store
+    safe_out(wd / "tips.json").write_text(json.dumps(tips))
+    safe_out(wd / SS.MORNING_NAME).unlink(missing_ok=True)                  # the source writes its morning lines beside its box store
     src = BS.NbaBoxSource(raw, str(wd), current)
     rows, why = [], {}
     for gid, g in sorted(box.items(), key=lambda kv: (kv[1]["date"], kv[0])):
@@ -83,7 +88,7 @@ def main(player_box: str, raw: str, current: str, work: str, out: str) -> None:
                          margin=margin, total=total, who_plays=int(used), eng_margin_news=round(float(mn), 3),
                          eng_total_news=round(float(tn), 3), who_plays_news=int(used_news)))
     d = pd.DataFrame(rows).sort_values(["date", "game_id"])
-    d.to_csv(out, index=False, lineterminator="\n")
+    d.to_csv(safe_out(Path(out).resolve()), index=False, lineterminator="\n")
     print(f"games {len(d)} {d.date.min()}..{d.date.max()}, who_plays morning {int(d.who_plays.sum())}, hour before tip "
           f"{int(d.who_plays_news.sum())}, plain after skip {why}")
     gap = (d.eng_margin_news - d.eng_margin).abs()                  # engine against engine: no settled result is summarised

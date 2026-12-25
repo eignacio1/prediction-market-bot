@@ -27,6 +27,7 @@ EXP = HERE.parent
 sys.path[:0] = [str(EXP / "nba_joined_run"), str(EXP)]
 import engine_vs_kalshi as E  # noqa: E402
 import engine_vs_kalshi_nightly as N  # noqa: E402
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.board_draws.challenger import registry_names  # noqa: E402
 from prediction_market_bot.board_draws.legs import parse_ticker  # noqa: E402
 from prediction_market_bot.decision_trees.leaf_map import LeafMap  # noqa: E402
@@ -78,7 +79,7 @@ def main(root: str, cache: str) -> None:
     print("nights", " ".join(days))
 
     # ---- the nightly job over these nights
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(dir=safe_out("nba_season_shifts/_tmp/x").parent) as tmp:
         tmp = Path(tmp)
         sched, results, archive = {}, {}, {}
         for r in night_games.itertuples():
@@ -91,7 +92,7 @@ def main(root: str, cache: str) -> None:
                 if q.family in N.SERIES:
                     archive.setdefault(r.date, []).append(json.dumps(dict(run_ts=seen, ticker=this_season(q), yes_bid=q.bid, yes_ask=q.ask)))
         for day, lines in archive.items():
-            (tmp / f"prices_{day}.jsonl").write_text("\n".join(lines) + "\n")
+            safe_out(tmp / f"prices_{day}.jsonl").write_text("\n".join(lines) + "\n")
 
         def variants(day, away, home, at):
             g = games[N.suffix(day, away, home)]
