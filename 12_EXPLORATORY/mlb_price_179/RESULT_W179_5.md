@@ -118,5 +118,5 @@ The add-in's "build the biggest one": the biggest allowed and finishable was the
 | 9 | `mlb_board_install` or its successor, only on the operator's approval by name, after box memory is green | cron | not measured |
 
 ## Reproduce
-The store is `~/mlb_store` (outside git). `run_sim.py OUT` (about 40 minutes on a loaded machine), then `build_table.py OUT`, `analyze.py OUT`,
+The store is `~/mlb_store` (outside git). `run_sim.py OUT` (OUT a directory inside `12_EXPLORATORY/`, for example `mlb_price_179/sim`; about 40 minutes on a loaded machine), then `build_table.py OUT`, `analyze.py OUT`,
 `ruler.py OUT`. This run's sim output is kept at `~/mlb_store/w179_5_sim`. Tests: `tests/test_team_form_mlb.py`.

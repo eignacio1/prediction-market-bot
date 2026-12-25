@@ -2,6 +2,7 @@
 
 usage: PYTHONPATH=src python 12_EXPLORATORY/mlb_price_179/run_sim.py OUT_DIR [limit]
 League rates and the transition table for season Y come from seasons before Y (2024: itself, warm-up, never judged).
+OUT_DIR is inside 12_EXPLORATORY (the fence refuses anything else).
 Writes OUT_DIR/sim_games.parquet (means per game) and OUT_DIR/sim_hist.npz (total and margin histograms)."""
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -10,6 +11,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out
 from prediction_market_bot.mlb_engine import pa_model as pm
 from prediction_market_bot.mlb_engine import team_form_mlb as tf
 from prediction_market_bot.mlb_engine.sim import simulate
@@ -46,9 +49,10 @@ def main(out: Path, limit: int = 0):
         jobs += [(inp["P"][i], inp["bf_mean"][i], inp["game_pk"][i], cum) for i in range(len(inp["game_pk"]))]
     with ProcessPoolExecutor(7) as ex:
         res = list(ex.map(job, jobs, chunksize=8))
-    out.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame([r for r, _ in res]).to_parquet(out / "sim_games.parquet", index=False)
-    np.savez_compressed(out / "sim_hist.npz", game_pk=np.array([r["game_pk"] for r, _ in res]),
+    games_out = safe_out(out / "sim_games.parquet")
+    hist_out = safe_out(out / "sim_hist.npz")
+    pd.DataFrame([r for r, _ in res]).to_parquet(games_out, index=False)
+    np.savez_compressed(hist_out, game_pk=np.array([r["game_pk"] for r, _ in res]),
                         **{k: np.stack([h[k] for _, h in res]) for k in res[0][1]})
     print(len(res), "games")
 
