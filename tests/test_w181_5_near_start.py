@@ -227,3 +227,13 @@ def test_install_refuses_on_a_red_memory_gate(tmp_path, capsys):
     log.write_text("")
     assert "only 0 memory samples" in mod.memory_red(log, NOW)
     assert mod.base.wanted_lines(mod.TARGET, (ROOT / "deploy" / "cron.board_near_start").read_text(), mod.base.aci._rr().load()) != []
+
+
+def test_nba_reprice_child_reads_muse_lineups_as_the_installed_line_does(tmp_path, monkeypatch):
+    import run_board_near_start as N
+    (tmp_path / "nba").mkdir()
+    (tmp_path / "nba" / "x.inputs.json").write_text("{}")
+    seen = {}
+    monkeypatch.setattr(N.E, "run_step", lambda *a: seen.update(a[4]) or {"status": "ok", "out": {"games": []}})
+    N.nba_news({"x": {}}, type("A", (), {"draws_root": str(tmp_path)}), {"PM_NBA_WHO_PLAYS": "on"}, lambda r: None, None)
+    assert seen["PM_MUSE_SNAPSHOT_VENDOR"] == "on" and seen["PM_MUSE_SNAPSHOT_FAMILIES"] == "nba:lineups"

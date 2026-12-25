@@ -92,3 +92,8 @@ minute of the last 24 hours had 280 MB or more. The box had a 185 MB low on 12-2
 - A live Kalshi quote pass (0 of the 60 allowed calls used).
 - NFL and NHL end to end; the late reprice as a real child process.
 - Whether the box's news feeds are on; with them off NFL and NHL rows read `NEWS_UNKNOWN`, never "none".
+
+## Main moved while this was built (merged 12-25)
+- The NBA late re-price lines are installed (19:30Z) and read Muse's lineups. The near-start run gives its re-price call the same two keys.
+- Three football switches are now on in the morning run (operator 11:13 PT). The near-start run shares that environment. Box dry run for them:
+  240 MB of 300. The NFL near-start peak is not measured.

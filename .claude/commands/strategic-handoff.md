@@ -21,6 +21,7 @@ A window hands off only after its last wave is **verified**, never when the wave
    (DOCTRINE §7): tactics are made perfect by the window and by `scripts/wave_preflight_check.py`. Wave size is his ask; at most one
    PLUMBING block per wave unless it is marked "(OPERATOR-REQUESTED)".
 
+0a. **Bring the backlog to the last closed wave first** (`python3 scripts/rolling_backlog.py --check` must pass, `--draw 6` must list real work). The next window draws its first wave from it, not from your prose.
 0b. **Read `04_EXECUTION/ROLLING_BACKLOG.json`** (operator 2026-10-30: the rolling backlog, every piece of work in scope in one
    ordered list, shown on the Visual Dashboard). The window owns it: at every wave close it moves tickets (NOW / NEXT / LATER /
    PARKED / DONE), re-orders on the operator's mandates, adds what the wave found, and draws the next wave's blocks from the top

@@ -253,7 +253,10 @@ def nba_news(due: dict, a, env: dict, emit, runner) -> dict:
         return {e: ("NEWS_UNKNOWN", "late_reprice_off") for e in due}
     if not any(Path(a.draws_root, "nba").glob("*.inputs.json")):
         return {e: ("NEWS_UNKNOWN", "no_inputs_record") for e in due}
-    rec = E.run_step("nba", "produce", str(ROOT / "scripts" / "run_nba_late_reprice.py"), ["--reprice", "--draws-root", a.draws_root], env, runner)
+    # The installed late re-price line reads Muse's lineup rows (the NBA's site refuses the server). Set on this child only: on our whole line it
+    # would narrow the NFL and NHL news folders.
+    child = dict(env, PM_MUSE_SNAPSHOT_VENDOR="on", PM_MUSE_SNAPSHOT_FAMILIES="nba:lineups")
+    rec = E.run_step("nba", "produce", str(ROOT / "scripts" / "run_nba_late_reprice.py"), ["--reprice", "--draws-root", a.draws_root], child, runner)
     emit(dict(rec, step="reprice"))
     by = {str(g.get("game", "")).partition(":")[2]: g for g in ((rec.get("out") or {}).get("games") or [])}
     out = {}

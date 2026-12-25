@@ -66,11 +66,15 @@ def board_series(sport: str) -> list:
 
 def step_env(environ) -> dict:
     """The environment every board step runs in (the morning run and the near-start run price with the same switches)."""
-    env = dict(environ, PM_BOARD_CHALLENGER="on", PM_BOARD_PROP_SHAPES="on")   # the runner IS their schedule; installing it is the switch
+    env = dict(environ, PM_BOARD_CHALLENGER="on", PM_BOARD_PROP_SHAPES="on")   # this runner IS their schedule; installing it is the switch
     # ON 2026-12-25, operator 02:06 PT "yes -- proceed with recommendations" (items 2 and 3): the W179.1 NBA price and the W179.3 NHL price. Challenger rows
     # only, no orders. Peaks measured on the box first: NBA 238 MB, NHL 172 MB of 300 (box 20261225T1026Z / 1027Z). TURN OFF = delete the key; .env wins.
     for k in ("PM_NBA_WHO_PLAYS", "PM_NBA_SEASON_SHIFTS", "PM_NHL_TEAM_FORM"):
         env.setdefault(k, "on")
+    # ON 2026-12-25, operator 11:13 PT "Yes to both": Wave 180's football players, winning margins and our own number (a stamp). Box dry run 240 MB of 300.
+    # Approved but NOT on, no room yet (backlog S-01): PM_NHL_PLAYER_DRAWS + PM_NHL_PLAYER_USAGE (290 of 300), PM_BOARD_FACTS + PM_PROPS_CONTEXT (196 to 250 of 200).
+    for k, v in (("PM_NFL_PLAYER_USAGE", "on"), ("PM_NFL_SIM_V4", "on"), ("PM_NFL_GAME_RATING", "1")):
+        env.setdefault(k, v)
     env["PYTHONPATH"] = os.pathsep.join(p for p in (str(ROOT / "src"), str(ROOT), env.get("PYTHONPATH")) if p)
     return env
 

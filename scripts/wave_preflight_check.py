@@ -12,6 +12,7 @@ Exit 1 when anything is unresolved; every finding names the reference and what w
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -163,6 +164,13 @@ BETTEST_RE = re.compile(r"^BET TEST:\s*(\S.*)$", re.M)
 BETGAP_RE = re.compile(r"ours\s+([\d.]+).*?kalshi\s+([\d.]+).*?`[^`]+`", re.I)
 
 
+def _backlog_ids() -> set:
+    try:
+        return {x["id"] for x in json.loads((ROOT / "04_EXECUTION/ROLLING_BACKLOG.json").read_text(encoding="utf-8")).get("subjects", [])}  # ledger-read-ok: a repo text file on a developer machine
+    except (OSError, ValueError):
+        return set()
+
+
 def shape_findings(body: str) -> list[str]:
     """Is the wave cut and ordered right? (W162, from Wave 180; operator 12-24: "segmented for different terminals unnecessarily".)
 
@@ -177,6 +185,12 @@ def shape_findings(body: str) -> list[str]:
             continue
         blk = body[h.start(): heads[i + 1].start() if i + 1 < len(heads) else len(body)]
         name = f"W{h.group(1)}.{h.group(2)}"
+        if int(h.group(1)) >= 182:                 # from Wave 182 a block is drawn from the backlog, never invented in the wave text (operator 12-25 11:45 PT)
+            bl = re.search(r"^BACKLOG:\s*(S-[\w.]+)", blk, re.M)
+            if not bl:
+                out.append(f"BLOCK {name} has no 'BACKLOG: S-..' line: the subject it was drawn from (scripts/rolling_backlog.py --draw 6)")
+            elif bl.group(1) not in _backlog_ids():
+                out.append(f"BLOCK {name} names {bl.group(1)}, which is not a subject in ROLLING_BACKLOG.json")
         sm = SUBJECT_RE.search(blk)
         if not sm:
             out.append(f"BLOCK {name} has no 'SUBJECT:' line: the one model or number it owns, e.g. 'NBA game price' (W162)")
