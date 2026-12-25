@@ -61,3 +61,16 @@ are saved, so the sportsbook closing line stands in and is labelled as such. "Cl
 `team_form_nhl.py` with the NBA live signature `shift(home, away, game_date, as_of, inputs)`, the absence hook in the NHL part of
 `box_sources.py`, one switch `PM_NHL_TEAM_FORM` (OFF, byte-identical when off), a test that the live numbers match the study, and a box
 task that reads what the server must hold.
+
+## Amendment 1 (operator add-in, 2026-12-24; written before any distance to Kalshi was computed)
+No betting test: nothing here asks whether a bet or arm pays (step 5 compares prices only; no cost, no side, no return).
+**Second ruler, beside the pass rule, never instead of it:** distance from our price to Kalshi's, in goals of margin. Kalshi's margin
+for a game = the expected margin of our own score model after moving `lh + d/2, la - d/2` until P(home) equals Kalshi's mid at start.
+Gap = Kalshi margin - ours. Every version is graded on the rms gap and on the slope (t, clustered by date) of the gap on what it added.
+2025-26 only (all before 2026-11-01). Weights used on a 2025-26 game come from earlier seasons' results. Kalshi's price never enters
+our model or any fit of its weights. Total: no Kalshi quotes, so the sportsbook close stands in, labelled.
+**What is still missed:** after the joined version, the gap is split across: same team missed again (that team's mean gap over its last
+5 games), who is out, starter or goalie (tonight's starter against the previous-starter proxy), rest, time of season, size of
+favourite. Each gets its size (goals per 1 sd of the factor), the share of gap variance and t. Ranked by share. Then the largest one
+that can be built from our own data is built, weights from 2022-23..2024-25 results, and graded both ways on 2025-26 (and by the pass
+rule over four seasons, reported as a second declared version, not a replacement for the first).
