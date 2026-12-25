@@ -475,6 +475,40 @@ def judge(d: Path) -> None:
     print(json.dumps(res, indent=1))
 
 
+RATING_WEEKS = (4, 5, 6, 7, 8, 16)   # 4-8: judged weeks, for the live-equals-offline test; 16: the current week
+
+
+def ratings(d: Path) -> None:
+    """The dated ratings file game_rating reads. Week 16 takes the live forecast wind and the injury report as it stands."""
+    from prediction_market_bot.nfl_engine import weather_forecast as WF
+    data = Data(d)
+    c = chosen()
+    prm, coef, p_q = c["params"], c["coef"], c["p_questionable_missed"]
+    now = datetime.now(timezone.utc)
+    weeks = []
+    for week in RATING_WEEKS:
+        wk = data.games[(data.games.season == 2026) & (data.games.week == week)]
+        day = wk.day.min()
+        qbv = data.passer_values(day, prm["prior_n"], prm["hl_q"])
+        st = data.state(2026, day, prm, coef, qbv)
+        games = []
+        for r in wk.itertuples():
+            g = data.inputs(r, p_q)
+            g["gameday"] = str(r.gameday)[:10]
+            if week == RATING_WEEKS[-1] and str(r.roof) not in ("dome", "closed"):
+                fc = WF.fetch_forecast(r.stadium_id, r.kick)
+                g["wind"] = float(fc["wind_mph"]) if fc and fc.get("wind_mph") is not None else 0.0
+                g["wind_source"] = f"forecast issued {fc['issued_utc']}" if fc else "no forecast: 0"
+            games.append(g)
+        used = {g[k] for g in games for k in ("home_qb", "away_qb")}
+        st["qb"] = {p: round(float(v), 4) for p, v in st["qb"].items() if p in used}
+        st["as_of_utc"] = str(np.datetime64(day, "D")) + "T00:00:00Z"
+        weeks.append({"season": 2026, "week": week, "state": st, "games": games})
+    GR.RATINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    GR.RATINGS_PATH.write_text(json.dumps({"built_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "params": prm, "weeks": weeks}, indent=1, default=float) + "\n")
+    print("wrote", GR.RATINGS_PATH, GR.RATINGS_PATH.stat().st_size, "bytes")
+
+
 if __name__ == "__main__":
     d, step = Path(sys.argv[1]), sys.argv[2]
     if step == "prep":
@@ -483,3 +517,5 @@ if __name__ == "__main__":
         choose(d)
     elif step == "judge":
         judge(d)
+    elif step == "ratings":
+        ratings(d)

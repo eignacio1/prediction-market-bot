@@ -20,6 +20,7 @@ MAX_STATE_AGE_DAYS = 9          # one week plus two days: older ratings are not 
 UNITS_OWN, UNITS_OPP = ("OL", "SK"), ("DL", "BK", "CB")   # own units lower own points; opponent units raise them
 SHORT_REST, BYE_REST, WIND_KNEE = 6, 13, 10.0
 DEAD = ("OUT", "LOCKED", "LOCKED_BYE")
+ALIAS = {"JAC": "JAX"}          # Kalshi's code -> nflverse's
 
 
 # ---------------------------------------------------------------- the fit
@@ -94,6 +95,7 @@ def rating_for(home: str, away: str, as_of: datetime, doc: Optional[dict] = None
     ``wind`` overrides the file's forecast."""
     doc = doc or load()
     as_of = as_of.astimezone(timezone.utc)
+    home, away = ALIAS.get(home, home), ALIAS.get(away, away)
     for wk in doc["weeks"]:
         built = datetime.fromisoformat(wk["state"]["as_of_utc"].replace("Z", "+00:00"))
         if not 0 <= (as_of - built).total_seconds() <= MAX_STATE_AGE_DAYS * 86400:
