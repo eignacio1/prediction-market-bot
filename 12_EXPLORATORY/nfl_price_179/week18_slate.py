@@ -15,10 +15,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from prediction_market_bot.nfl_engine import board_v3 as B3
-from prediction_market_bot.nfl_engine import draws_adapter as A
-from prediction_market_bot.nfl_engine import player_layer as PL
-from prediction_market_bot.nfl_engine import season_stakes_nfl as SS
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
+
+from prediction_market_bot.nfl_engine import board_v3 as B3  # noqa: E402
+from prediction_market_bot.nfl_engine import draws_adapter as A  # noqa: E402
+from prediction_market_bot.nfl_engine import player_layer as PL  # noqa: E402
+from prediction_market_bot.nfl_engine import season_stakes_nfl as SS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 LINE, TOTAL = 0.0, 44.5            # placeholders: no Week 18 line is posted
@@ -41,8 +44,9 @@ def main() -> None:
     week = sched[(sched.season == 2026) & (sched.week == 18)]
     doc = json.loads((SS.FOLDER / "stakes_2026.json").read_text())
     states = {t: max(v["state_probs"].items(), key=lambda kv: kv[1])[0] for t, v in doc["weeks"]["18"]["teams"].items()}
-    tmp = Path(tempfile.mkdtemp())
-    (tmp / "stakes_2026.json").write_text(json.dumps({**doc, "results_before": WEEK18_RUN}))
+    scratch = tempfile.TemporaryDirectory(dir=safe_out(Path(__file__).resolve().parent))  # removed when the run ends
+    tmp = Path(scratch.name)
+    safe_out(tmp / "stakes_2026.json").write_text(json.dumps({**doc, "results_before": WEEK18_RUN}))
 
     layer = PL.load_frozen(ROOT / "models")
     wk = PL.load_week_stats(cache, range(2018, 2027), columns=PL.RUNTIME_COLS)
@@ -86,7 +90,7 @@ def main() -> None:
         out.append(f"| {name} | {team} | {state} | {stat} {strike}+ | {p0:.1%} | {p1:.1%} | {m0:.1f} | {m1:.1f} |")
     text = "\n".join(out) + "\n"
     if len(sys.argv) > 2:
-        Path(sys.argv[2]).write_text(text)
+        safe_out(Path(sys.argv[2]).resolve()).write_text(text)
     print(text)
 
 

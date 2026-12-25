@@ -4,7 +4,6 @@ Writes SHAPE.md and shape_scores.json beside itself. Reads no final score of a g
 from __future__ import annotations
 
 import json
-import os
 import sys
 from collections import Counter
 from math import erfc, sqrt
@@ -13,7 +12,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from prediction_market_bot.nfl_engine import board_v2 as B2
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
+
+from prediction_market_bot.nfl_engine import board_v2 as B2  # noqa: E402
 from prediction_market_bot.nfl_engine import board_v3 as B3
 from prediction_market_bot.quant.multiplicity import holm
 
@@ -142,23 +144,11 @@ def shape_table(f: pd.DataFrame) -> dict:
     return out
 
 
-def cached(name: str, make) -> pd.DataFrame:
-    """SHAPE_CACHE=<dir> keeps the per-game scores, so a rerun of the tables does not price every game again."""
-    d = os.environ.get("SHAPE_CACHE")
-    path = Path(d) / f"shape_{name}.parquet" if d else None
-    if path and path.exists():
-        return pd.read_parquet(path)  # ledger-read-ok: this script's own per-game scores (<3k rows)
-    f = make()
-    if path:
-        f.to_parquet(path)
-    return f
-
-
 def main() -> None:
     every = load(sys.argv[1])
     every["backup"] = backup_flags(every)
     g = every[every.season >= FIRST].reset_index(drop=True)
-    f = cached("v3", lambda: price_all(g))
+    f = price_all(g)
     table = shape_table(f)
     adj = holm([v["p"] for v in table.values()])
     for v, h in zip(table.values(), adj):
@@ -167,14 +157,14 @@ def main() -> None:
     keys = [key_test(f, k) for k in KEYS]
     for x, h in zip(keys, holm([x["p"] for x in keys])):
         x["p_holm"] = h["p_adj"]
-    v2 = cached("v2", lambda: price_v2(g, every))
+    v2 = price_v2(g, every)
     v2t = shape_table(v2)
     fresh = shape_table(f[f.season == 2026])
     old_po = every[every.game_type != "REG"].reset_index(drop=True)
-    po = dispersion(cached("po", lambda: price_all(old_po)).z2m)
+    po = dispersion(price_all(old_po).z2m)
     res = {"games": len(f), "tables": table, "keys": keys, "board_v2": v2t, "season_2026": fresh, "playoffs_1999": po,
            "key_v2": [key_test(v2, k) for k in KEYS]}
-    (HERE / "shape_scores.json").write_text(json.dumps(res, indent=1))
+    safe_out(HERE / "shape_scores.json").write_text(json.dumps(res, indent=1))
     lines = [f"# The shape test: {len(f)} games, {FIRST} to {SEAL} (closing line as centre)", "",
              "D = actual squared miss / the board's variance. 1.00 is right; above 1 the board is too narrow.", "",
              "| test | scored on | games | D | sd off | p | p Holm | verdict | D other | D fav pts | D dog pts | corr board / seen | 17+ board / seen | v2 D |",
@@ -188,7 +178,7 @@ def main() -> None:
               for x, y in zip(keys, res["key_v2"])]
     lines += ["", "2026 only (not in the simulator's fit): " + "; ".join(f"{k} D {v['D']:.3f} (n {v['n']})" for k, v in fresh.items()),
               "", f"Playoffs 1999 to January 2026, margin: n {po['n']}, D {po['D']:.3f}, sd off {po['sd_off']:+.1%}, p {po['p']:.3f}."]
-    (HERE / "SHAPE.md").write_text("\n".join(lines) + "\n")
+    safe_out(HERE / "SHAPE.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 

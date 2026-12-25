@@ -12,6 +12,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shape_test as ST  # noqa: E402
+from _fence import safe_out  # noqa: E402
 
 from prediction_market_bot.nfl_engine import board_v2 as B2  # noqa: E402
 from prediction_market_bot.nfl_engine import shape_v4 as V4  # noqa: E402
@@ -81,7 +82,7 @@ def main() -> None:
         shape_lines.append(f"- {game}: total sd {a['sd_total']:.1f} to {b['sd_total']:.1f}, margin sd {a['sd_margin']:.1f} to "
                            f"{b['sd_margin']:.1f}, correlation of the two teams' points {a['corr']:+.2f} to {b['corr']:+.2f}.")
     lines += [""] + shape_lines
-    (HERE / "S2_FIT.md").write_text("\n".join(lines) + "\n")
+    safe_out(HERE / "S2_FIT.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 
