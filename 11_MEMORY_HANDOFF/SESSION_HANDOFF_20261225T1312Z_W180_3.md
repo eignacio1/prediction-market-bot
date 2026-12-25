@@ -4,7 +4,7 @@
 task_id: W180.3
 tier: STANDARD
 timestamp: 2026-12-25T13:12:00Z
-commit: 62162fd
+commit: 2ca29cd
 one_line_summary: W180.3: NFL margin correction fixes 3/6/10 and catch volume helps receptions; behind PM_NFL_SIM_V4, OFF.
 gg_touched: GG-2185
 adr_touched: none
@@ -37,10 +37,10 @@ No box keys. Before any switch-on: build the weekly usage table with `12_EXPLORA
 
 ## OPEN FOR THE WINDOW
 - Switch `PM_NFL_SIM_V4` for playoffs: your call, with `PM_NFL_PLAYER_USAGE`.
-- `shape_v4` widening still needed under total 40.
+- `shape_v4` widening still needed under total 40; it is still called by nothing (the margin correction sits in `board_v3.py`).
 - The challenger and `price_board_v3` stay v3.
 - Untested next idea: tied or trailing-by-2 teams playing for the field goal.
 - Quarterback rebuild needs listed in the result.
 
 ## NOT VERIFIED
-Box run; any result from November 2026 on; the player comparison used a correction fitted on all seasons; play-rule table not re-measured after the last overtime-clock edit; 2024 rule changes not separated out.
+Box run; any result from November 2026 on; the player comparison used a correction fitted on all seasons; play-rule table not re-measured after the last overtime-clock edit; 2024 rule changes not separated out; 141 reader tests cut by prepush. Pre-existing fail: the `/project` web test (GG-2186).
