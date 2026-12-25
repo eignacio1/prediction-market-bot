@@ -4,6 +4,7 @@ Writes SHAPE.md and shape_scores.json beside itself. Reads no final score of a g
 from __future__ import annotations
 
 import json
+import os
 import sys
 from collections import Counter
 from math import erfc, sqrt
@@ -107,7 +108,10 @@ def price_v2(g: pd.DataFrame, everything: pd.DataFrame) -> pd.DataFrame:
 
 
 def dispersion(z2: pd.Series) -> dict:
-    n, d = len(z2), float(z2.mean())
+    n = len(z2)
+    if n < 2:                                                  # a thin situation in one season: nothing can be said
+        return {"n": n, "D": float("nan"), "sd_off": float("nan"), "p": 1.0}
+    d = float(z2.mean())
     se = float(z2.std(ddof=1) / sqrt(n))
     return {"n": n, "D": d, "sd_off": sqrt(d) - 1, "p": erfc(abs(d - 1) / se / sqrt(2))}
 
@@ -132,17 +136,29 @@ def shape_table(f: pd.DataFrame) -> dict:
                      "D_other": float(s["z2t" if col == "z2m" else "z2m"].mean()),
                      "D_fav": float(s.z2fav.mean()), "D_dog": float(s.z2dog.mean()),
                      "corr_board": float(s.cfd.mean() / sqrt(s.vf.mean() * s.vd.mean())),
-                     "corr_seen": float(np.corrcoef(s.rf, s.rd)[0, 1]),
+                     "corr_seen": float(np.corrcoef(s.rf, s.rd)[0, 1]) if len(s) > 2 else float("nan"),
                      "blow_p": float(s.blow_p.mean()), "blow_y": float(s.blow_y.mean()),
                      "rps_m": float(s.rps_m.mean()), "rps_t": float(s.rps_t.mean())}
     return out
+
+
+def cached(name: str, make) -> pd.DataFrame:
+    """SHAPE_CACHE=<dir> keeps the per-game scores, so a rerun of the tables does not price every game again."""
+    d = os.environ.get("SHAPE_CACHE")
+    path = Path(d) / f"shape_{name}.parquet" if d else None
+    if path and path.exists():
+        return pd.read_parquet(path)  # ledger-read-ok: this script's own per-game scores (<3k rows)
+    f = make()
+    if path:
+        f.to_parquet(path)
+    return f
 
 
 def main() -> None:
     every = load(sys.argv[1])
     every["backup"] = backup_flags(every)
     g = every[every.season >= FIRST].reset_index(drop=True)
-    f = price_all(g)
+    f = cached("v3", lambda: price_all(g))
     table = shape_table(f)
     adj = holm([v["p"] for v in table.values()])
     for v, h in zip(table.values(), adj):
@@ -151,11 +167,11 @@ def main() -> None:
     keys = [key_test(f, k) for k in KEYS]
     for x, h in zip(keys, holm([x["p"] for x in keys])):
         x["p_holm"] = h["p_adj"]
-    v2 = price_v2(g, every)
+    v2 = cached("v2", lambda: price_v2(g, every))
     v2t = shape_table(v2)
     fresh = shape_table(f[f.season == 2026])
     old_po = every[every.game_type != "REG"].reset_index(drop=True)
-    po = dispersion(price_all(old_po).z2m)
+    po = dispersion(cached("po", lambda: price_all(old_po)).z2m)
     res = {"games": len(f), "tables": table, "keys": keys, "board_v2": v2t, "season_2026": fresh, "playoffs_1999": po,
            "key_v2": [key_test(v2, k) for k in KEYS]}
     (HERE / "shape_scores.json").write_text(json.dumps(res, indent=1))

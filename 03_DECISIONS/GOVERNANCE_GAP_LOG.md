@@ -2094,3 +2094,10 @@ exactly miss the cut ones. Whether the box's own reader has the same fault was n
 The offline fit scripts also train on REG only; that is a training choice and is not counted here.
 **Fix:** per file, include WC/DIV/CON/SB where the output is a live input; leave training filters alone.
 **Close when:** the player-rate and matchup filters are settled before the Divisional round, and each other line is fixed or written down as intended.
+
+### GG-2185 — board_v3 puts too little weight on winning margins of 3 and 6, and too much on 10
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-24 · W179.4 · **Pillar:** DEPTH (D4)
+**What:** 2,869 games 2016 to October 2026, closing line as centre (`12_EXPLORATORY/nfl_price_179/SHAPE.md`). Margin exactly 3: board 9.5%, seen 14.8%. Exactly 6: 4.7% against 6.9%. Exactly 10: 6.2% against 4.7%. `board_v2` has 14.7%, 6.0%, 5.5%. `board_draws` (the NFL box board) draws from v3; the forward test and combo shadow use v2. Separately, not judged: across all games the v3 total is narrower than what happened (D 1.15).
+**Fix:** a key-number correction on the v3 weights, pre-declared and scored leave-one-season-out. W179.4's SPEC allowed one fix and it went to the low-total failure.
+**Close when:** v3 is within sampling error on 3 and 6, or alternate spreads are priced from a board that is.
