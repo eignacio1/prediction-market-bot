@@ -8,6 +8,9 @@ import numpy as np
 import pandas as pd
 
 import gap as G
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 JUDGE = (2023, 2024, 2025)
 FIT = (2023, 2024, 2025)
@@ -82,7 +85,7 @@ def main(cache: str) -> None:
         w = interval(d, "joined", "margin", [col])
         v = d.joined.to_numpy() + w[col][0] * d[col].to_numpy()
         out[name] = dict(weights=w, judge=loso(d, "joined", "margin", [col]), ruler_after=ruler(d, v))
-    (G.HERE / "rest.json").write_text(json.dumps(out, indent=1))
+    safe_out(G.HERE / "rest.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out))
 
 

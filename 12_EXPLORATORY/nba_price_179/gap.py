@@ -16,6 +16,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 JOIN = HERE.parent
@@ -154,7 +156,7 @@ def main(cache: str) -> None:
     k = d[(d.season == 2026) & d.kalshi_margin.notna() & (d.date < "2026-11-01")].copy()
     res = dict(games=len(k), rms_engine=round(float(np.sqrt(np.mean((k.kalshi_margin - k.eng_margin) ** 2))), 3),
                rms_joined=round(float(np.sqrt(np.mean((k.kalshi_margin - k.joined) ** 2))), 3), ranked=rank(k), splits=splits(k))
-    (HERE / "gap.json").write_text(json.dumps(res, indent=1))
+    safe_out(HERE / "gap.json").write_text(json.dumps(res, indent=1))
     print(res["games"], res["rms_engine"], res["rms_joined"])
     print(pd.DataFrame(res["ranked"]).to_string(index=False))
     print(json.dumps(res["splits"]))

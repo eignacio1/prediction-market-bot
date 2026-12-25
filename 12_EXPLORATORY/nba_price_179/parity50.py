@@ -29,6 +29,8 @@ from prediction_market_bot.pregame_shadow import nba_engine_props_forecaster as 
 L, V4, L3, B = P.L, P.V4, P.L3, P.B
 from prediction_market_bot.nba_engine.engine_v2 import V2Params  # noqa: E402
 from prediction_market_bot.nba_engine.engine_v3 import Centers  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 N, SEED, BAR = 50, 20261224, 0.05
 
@@ -142,7 +144,7 @@ def main(root: str, cache: str, box_parquet: str) -> None:
     print(f"games {len(d)}; within {BAR} on both: {len(d) - len(bad)}; coefficients {sha[:12]}")
     if len(bad):
         print(bad[["date", "home", "away", "gap_m", "gap_t", "form_m", "form_t", "stakes_m", "news_m", "news_t"]].head(12).to_string(index=False))
-    (HERE / ("parity50_same_feed.json" if box_parquet == "nba" else "parity50.json")).write_text(json.dumps(dict(games=len(d), within=len(d) - len(bad), bar=BAR, coeffs_sha=sha,
+    safe_out(HERE / ("parity50_same_feed.json" if box_parquet == "nba" else "parity50.json")).write_text(json.dumps(dict(games=len(d), within=len(d) - len(bad), bar=BAR, coeffs_sha=sha,
                                                         parts=summary), indent=1, sort_keys=True))
 
 

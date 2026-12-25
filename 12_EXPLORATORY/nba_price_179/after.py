@@ -6,6 +6,9 @@ import numpy as np
 import pandas as pd
 
 import gap as G
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 w = json.loads((G.HERE.parents[1] / "data/reference/season_shift_weights.json").read_text())
 d = G.context(G.load(sys.argv[1]))
@@ -19,7 +22,7 @@ out = dict(games=len(k), to_kalshi_engine=rms(k.kalshi_margin - k.eng_margin), t
            result_rmse_2025_26_printed=dict(engine=rms(s26.margin - s26.eng_margin), shipped=rms(s26.margin - s26.joined),
                                             kalshi_on_896=rms(k.margin - k.kalshi_margin), shipped_on_896=rms(k.margin - k.joined)),
            left=G.rank(k), splits=G.splits(k))
-(G.HERE / "after.json").write_text(json.dumps(out, indent=1))
+safe_out(G.HERE / "after.json").write_text(json.dumps(out, indent=1))
 print({x: out[x] for x in ("games", "to_kalshi_engine", "to_kalshi_shipped", "result_rmse_2025_26_printed")})
 print(pd.DataFrame(out["left"]).to_string(index=False))
 print(json.dumps(out["splits"]["month"]), json.dumps(out["splits"]["b2b"]), out["splits"]["same_team_last5_corr"])
