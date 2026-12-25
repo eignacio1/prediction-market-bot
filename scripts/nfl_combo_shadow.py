@@ -167,7 +167,7 @@ class Slate:
 
     def __init__(self, sched, season: int = SEASON, lines_override: dict | None = None, library_frame=None):
         from prediction_market_bot.nfl_engine.board_v2 import build_library
-        from prediction_market_bot.nfl_engine.forward_test import games_from_schedule
+        from prediction_market_bot.nfl_engine.forward_test import GAME_TYPES, games_from_schedule
         import pandas as pd
         self.games = games_from_schedule(sched, season)
         has_lines = "spread_line" in sched.columns and "total_line" in sched.columns
@@ -180,7 +180,7 @@ class Slate:
             self.lib = build_library(library_frame, before_season=season)
         self.lines, self.line_source = {}, {}
         if has_lines:
-            rows = sched[(sched.season == season) & (sched.game_type == "REG")]
+            rows = sched[(sched.season == season) & sched.game_type.isin(GAME_TYPES)]
             _a = {"LA": "LAR"}
             for r in rows.itertuples():
                 if pd.notna(r.spread_line) and pd.notna(r.total_line):

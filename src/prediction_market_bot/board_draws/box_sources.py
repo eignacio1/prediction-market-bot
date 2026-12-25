@@ -324,7 +324,7 @@ class NflBoxSource:
             sys.path.insert(0, str(ROOT / "scripts"))
             import nfl_combo_shadow as N
             from prediction_market_bot.nfl_engine.forward_test import games_from_schedule
-            sched = N.load_schedule(None).assign(game_type="REG")      # W175.1: games_from_schedule keeps REG only; a playoff game was ``no_tip``
+            sched = N.load_schedule(None)
             sched = sched.replace({"home_team": {"JAX": "JAC"}, "away_team": {"JAX": "JAC"}})     # W175.1: Kalshi says JAC; every Jacksonville game was ``no_tip``
             self.tips = {k: utc(g["ko"]) for k, g in games_from_schedule(sched, N.SEASON).items()}
         return self.tips.get(game.event)
@@ -401,10 +401,14 @@ class NflBoxSource:
         except Exception:  # noqa: BLE001  (no player rates = team-level draws; the player legs come back player_not_in_draws, said in the stamp)
             roster = None
         roster, avail = nfl_availability(roster, as_of, key[2], key[1])
+        from prediction_market_bot.nfl_engine.season_stakes_nfl import apply_weekly   # W178.6 / W179.4: PM_NFL_SEASON_STAKES, OFF
+        roster, season = apply_weekly(roster, as_of, key[2], key[1])
+        avail = {**avail, **season}
+        week = int(prov.game({"event_ticker": f"KXNFLSPREAD-{game.event}", "ts_utc": as_of.isoformat()})["week"])     # W179.4: 19+ is a playoff week
         stamps = {"ladder_quotes": f"price_archive @ {newest.strftime('%Y-%m-%dT%H:%M:%SZ')}", "ladder_age_s": str(int((as_of - newest).total_seconds())), "ladder_line_total": f"{inp['main_spread_home']:.3f} / {inp['main_total']:.3f}",
                   "weather": f"{inp['weather']['source']} issued {inp['weather']['issued_utc']}", "matchup_book": f"{inp['matchup']['book_id']} through {inp['matchup']['data_through_utc']}",
                   "library": f"{lib_id} before_season {inp['library']['before_season']}", **avail}
-        return {"cond": gs.cond, "line": inp["main_spread_home"], "total": inp["main_total"], "home": key[2], "away": key[1], "roster": roster, "stamps": stamps}
+        return {"cond": gs.cond, "line": inp["main_spread_home"], "total": inp["main_total"], "home": key[2], "away": key[1], "roster": roster, "stamps": stamps, "playoff": week >= 19}
 
 
 class NhlBoxSource:
