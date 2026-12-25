@@ -30,6 +30,7 @@ from typing import Optional
 import numpy as np
 
 from prediction_market_bot.nfl_engine import player_layer as PL
+from prediction_market_bot.nfl_engine import player_usage as PU
 
 K_REC = 5            # top receivers tracked per team
 K_RUSH = 3           # top rushers tracked per team (union with the receivers: at most K_SLOTS players, plus an "other" bucket)
@@ -59,6 +60,9 @@ class TeamSlots:
     players: list = field(default_factory=list)   # {pid, code, rec, rush}: shares of team receptions / carries
     rec_other: float = 1.0
     rush_other: float = 1.0
+    # W179.6, only with PM_NFL_PLAYER_USAGE on: (gain bin edges, cumulative slot shares per bin). None = one share for every gain.
+    rec_yards: Optional[tuple] = None
+    rush_yards: Optional[tuple] = None
 
     def cdf(self, kind: str) -> np.ndarray:
         """Cumulative shares over [slot 0 .. K_SLOTS-1, other] (padded slots have share 0), ending at exactly 1.0."""
@@ -85,6 +89,9 @@ def team_slots(roster: "PL.Roster", nfl_team: str) -> TeamSlots:
     share is his shrunk rate over the league team-game mean (TEAM_GAME_MEAN); "other" is what is left. Shares above 0.97 in total are
     scaled to 0.97."""
     el = eligible(roster, nfl_team)
+    info = None
+    if PU.enabled():          # W179.6: the weekly usage table changes the RATES, before any share is computed
+        el, info = PU.adjust_rates(el, nfl_team, roster.now_idx, getattr(roster, "out", set()), TEAM_GAME_MEAN)
     ts = TeamSlots(team=nfl_team)
     if not el:
         return ts
@@ -108,7 +115,19 @@ def team_slots(roster: "PL.Roster", nfl_team: str) -> TeamSlots:
             ts.rec_other = other
         else:
             ts.rush_other = other
+    if info:
+        by_pid = {x["pid"]: x for x in el}
+        ts.rec_yards = _yard_cdfs(ts, "rec", "ypr", by_pid, info["yards"]["rec"])
+        ts.rush_yards = _yard_cdfs(ts, "rush", "ypc", by_pid, info["yards"]["rush"])
     return ts
+
+
+def _yard_cdfs(ts: TeamSlots, kind: str, field_: str, by_pid: dict, dist: dict) -> tuple:
+    pad = K_SLOTS - len(ts.players)
+    share = [p[kind] for p in ts.players] + [0.0] * pad + [ts.rec_other if kind == "rec" else ts.rush_other]
+    want = [by_pid[p["pid"]].get(field_) for p in ts.players] + [None] * (pad + 1)
+    rows = np.cumsum(np.array(PU.yard_tilts(share, want, dist["mids"], dist["probs"])), axis=1)
+    return np.array(dist["edges"]), rows / rows[:, -1:]
 
 
 # ---------------------------------------------------------------- the tap
@@ -120,6 +139,7 @@ class PlayerTap:
     def __init__(self, n: int, slots: tuple, seed: int, offset: int):
         self.n = n
         self.cdf = [(s.cdf("rec"), s.cdf("rush")) for s in slots]
+        self.by_yards = [(s.rec_yards, s.rush_yards) for s in slots]
         # one rng per chunk, keyed on (seed, first draw index): a chunk's stream does not depend on chunk size elsewhere
         self.rng = np.random.default_rng([seed + TAP_SEED_OFFSET, offset])
         self.idx = np.arange(n)
@@ -133,6 +153,19 @@ class PlayerTap:
         k1 = np.searchsorted(self.cdf[1][which], u)
         return np.where(poss == 0, k0, k1)
 
+    def _slot_by_yards(self, poss: np.ndarray, which: int, u: np.ndarray, gain: np.ndarray, out: np.ndarray) -> np.ndarray:
+        """The same uniform read against the slot shares for this play's gain; a side without them keeps ``out``."""
+        for side in (0, 1):
+            tilt = self.by_yards[side][which]
+            if tilt is None:
+                continue
+            edges, rows = tilt
+            b = np.searchsorted(edges, gain)
+            for k in range(len(rows)):
+                m = (poss == side) & (b == k)
+                out[m] = np.searchsorted(rows[k], u[m])
+        return out
+
     def __call__(self, *, poss, scr, is_pass, sack, cmp_, intc, td, yds, yl):
         n, i = self.n, self.idx
         ut, ur = self.rng.random(n), self.rng.random(n)         # drawn every step: the stream never depends on the play outcomes
@@ -143,6 +176,9 @@ class PlayerTap:
         pos = poss.astype(np.intp)
         tgt = np.minimum(self._slot(pos, 0, ut), K_SLOTS)
         rsh = np.minimum(self._slot(pos, 1, ur), K_SLOTS)
+        if any(x is not None for pair in self.by_yards for x in pair):
+            tgt = np.minimum(self._slot_by_yards(pos, 0, ut, gain, tgt), K_SLOTS)
+            rsh = np.minimum(self._slot_by_yards(pos, 1, ur, gain, rsh), K_SLOTS)
         t = self.team
         a = att; t["att"][pos[a], i[a]] += 1
         a = comp; t["cmp"][pos[a], i[a]] += 1; t["pyds"][pos[a], i[a]] += gain[a]
