@@ -1997,3 +1997,5 @@
 | 2026-12-25T02:55:55Z | W179.4 | W179.4 — FOOTBALL: WEEK 18, THE PLAYOFFS, AND THE SHAPE AROUND THE LINE. FOR D4 |
 | 2026-12-25T02:56:02Z | W179.5 | W179.5 — BASEBALL: READY FOR MARCH. FOR D4 |
 | 2026-12-25T03:22:06Z | W179.6 | W179.6 — THE FOOTBALL PLAYER MODEL, BUILT PROPERLY. FOR D4 |
+| 2026-12-25T05:57:30Z | W179.5 | MERGED: NO — branch `session/20261225T025545Z-w179-5-mlb-price` awaiting merge (HEAD 906d568 not on origin/main) — W179.5: MLB under-lean was base-running; distance to Kalshi total 1.295 to .957 runs; park is the top miss left (PR #925) |
+| 2026-12-25T06:10:01Z | W179.1 | MERGED: NO — branch `session/20261225T025522Z-w179-1-nba-price` awaiting merge (HEAD b58bfd4 not on origin/main) — NBA price joined: distance to Kalshi 4.60 to 3.78 pts on 896 games; all OFF; PR #924 |
