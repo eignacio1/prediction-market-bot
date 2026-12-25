@@ -1,7 +1,9 @@
 # W181.2 — the NFL quarterback: who starts, what he is worth, what he throws
 
 2026-12-25. Code and numbers in this folder. Fit to 2021, chosen on 2022-23, judged 2024 to October 2026.
-**2024 to October 2026 was already judged once in 180.2**, so it is not a fresh test. All switches stay OFF. No orders, no centre moved.
+**2024 to October 2026 was already judged once in 180.2**, so it is not a fresh test.
+
+**The bar:** the rating half passes (starter wrong 6.9% against 12.2%, margin no worse). The player half fails (passing yards not clearly better). All switches stay OFF. No orders, no centre moved.
 
 ## Who starts — clearly better
 
@@ -40,11 +42,28 @@ decisions, announced benchings and returns). The missing piece is a dated feed o
 
 ## Backup without the starter
 
-In the passing model a backup gets +0.02 on dropbacks' coefficient scale and −0.17 yards an attempt. Run rate and tempo effects were tiny.
+In the passing model a backup's flag adds 0.02 to the dropbacks term and −0.17 yards an attempt. Run rate and tempo effects were tiny.
 
 ## What he throws
 
-PLAYER_SECTION
+**Passing yards: not clearly better, so the player piece is NOT wired.** 2025 and 2026 before November, 380 games, kappa 2.0 chosen on
+2023 weeks 5, 9, 13 and 17. "Today" is the shipped simulation; "usage" has PM_NFL_PLAYER_USAGE on; "new" adds the passer on top of usage.
+Passing rows are starters all three versions priced (604), so the gain from naming the right man is not in them.
+
+| Miss (root mean square) | Rows | Today | Usage | New | New minus today, squared (95%) |
+|---|---|---|---|---|---|
+| Passing yards | 604 | 73.4 | 73.4 | 72.2 | −175 [−402, +59] |
+| Passing yards, passer changed | 19 | 71.6 | 71.6 | 63.4 | −1102 [−2116, −282] |
+| Attempts | 604 | 9.0 | 9.0 | 8.4 | −10.9 [−14.4, −7.4] |
+| Receiving yards | 3790 | 29.2 | 27.6 | 27.6 | −91 [−117, −65] |
+| Receiving yards against usage | 3790 | | | | −3.1 [−10.9, +4.4] |
+
+- Passing yards lean high more than before (+6.7 against +5.2 yards).
+- The change-game gain is 19 rows in 18 games: a pointer for the next test, not a result.
+- Attempts are clearly better. The bar was yards, so attempts alone do not wire.
+- Receiving yards are no worse with the passer on; their gain over today comes from the usage table, not from this block.
+- Passer / top-receiver link: today .41, usage .50, new **.36** (life .36), held out of the weeks that chose it. Ready for whoever prices pairs.
+- Starting passer priced on 760 team games: today 614, usage 701, start model 719.
 
 ## Our own game
 
@@ -72,6 +91,8 @@ weeks 16 and 17 with start-model picks, `weekly.sh <data_dir>` (one command), `p
 - Week 16 report status was blank in the injuries file when built; week 17 reports are not out.
 - `weekly.sh` downloads the current year only; it assumes the data directory already holds the history.
 - Depth-chart timing was spot-checked for leakage, not proved for every row.
+- The player test covers 2025-26, not 2024, and drew 2,000 games each.
+- `passer.apply_passing` is tested but has no runtime caller.
 
 LIBRARY: M2 — a sharper prior on a rare case (backups) can leave the margin flat and damage the total; judge both before wiring. A large gain
 in naming who plays need not move the margin: measure the two separately.
