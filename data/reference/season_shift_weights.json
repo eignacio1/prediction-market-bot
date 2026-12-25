@@ -1,15 +1,21 @@
 {
- "note": "W179.1. One weight per season piece on the margin and one on the total, fitted together on season_table's leftover, 2022-23 to 2024-25 judged leave-one-season-out (12_EXPLORATORY/nba_price_179/weights.py). 0 = the joint 90% interval holds 0. Read only with PM_NBA_SEASON_SHIFTS=on.",
+ "note": "W179.1. One weight per season piece on the margin and one on the total. Margin: form, stakes and the two back-to-back points fitted together on season_table's leftover, 2022-23 to 2024-25 (12_EXPLORATORY/nba_price_179/rest.py); value written 0 (weights.py: its interval holds 0). Total: weights.py. Read only with PM_NBA_SEASON_SHIFTS=on.",
  "weights": {
   "margin": {
-   "form": 0.85,
-   "stakes": 0.851,
-   "value": 0.0
+   "form": 0.842,
+   "stakes": 0.831,
+   "value": 0.0,
+   "rest": 1.0
   },
   "total": {
    "form": 1.005,
    "stakes": 0.0,
-   "value": 0.0
+   "value": 0.0,
+   "rest": 0.0
   }
+ },
+ "rest_points": {
+  "home_b2b": -2.293,
+  "away_b2b": 2.473
  }
 }

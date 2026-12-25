@@ -1,0 +1,180 @@
+{
+ "games": 896,
+ "rms_engine": 4.595,
+ "rms_joined": 3.825,
+ "ranked": [
+  {
+   "name": "which team it is (one constant per team)",
+   "size": 2.07,
+   "later_rms_before": 4.47,
+   "later_rms_after": 4.215,
+   "later_drop": 0.255,
+   "t": 9.1
+  },
+  {
+   "name": "back to back (each side)",
+   "size": 0.74,
+   "later_rms_before": 4.47,
+   "later_rms_after": 4.413,
+   "later_drop": 0.056,
+   "t": 4.6
+  },
+  {
+   "name": "our margin's scale (size of favourite, signed)",
+   "size": 0.67,
+   "later_rms_before": 4.47,
+   "later_rms_after": 4.45,
+   "later_drop": 0.019,
+   "coef": 0.085,
+   "t": 4.4
+  },
+  {
+   "name": "home court (one constant)",
+   "size": 0.07,
+   "later_rms_before": 4.47,
+   "later_rms_after": 4.475,
+   "later_drop": -0.005,
+   "coef": -0.072,
+   "t": -0.5
+  },
+  {
+   "name": "who is out (expected minutes missing, lineup net)",
+   "size": 0.67,
+   "later_rms_before": 4.47,
+   "later_rms_after": 4.479,
+   "later_drop": -0.01,
+   "t": 3.9
+  },
+  {
+   "name": "team strength from this season's margins, minus our margin",
+   "size": 0.7,
+   "later_rms_before": 4.47,
+   "later_rms_after": 4.482,
+   "later_drop": -0.012,
+   "coef": 0.203,
+   "t": 4.0
+  },
+  {
+   "name": "time of season x our margin",
+   "size": 0.84,
+   "later_rms_before": 4.47,
+   "later_rms_after": 4.987,
+   "later_drop": -0.517,
+   "coef": 0.181,
+   "t": 5.5
+  }
+ ],
+ "splits": {
+  "month": {
+   "2025-12": {
+    "n": 197,
+    "rms_before": 3.07,
+    "rms_after": 2.89,
+    "mean": 0.09
+   },
+   "2026-01": {
+    "n": 204,
+    "rms_before": 3.16,
+    "rms_after": 2.85,
+    "mean": 0.1
+   },
+   "2026-02": {
+    "n": 161,
+    "rms_before": 4.97,
+    "rms_after": 4.34,
+    "mean": -0.48
+   },
+   "2026-03": {
+    "n": 238,
+    "rms_before": 5.19,
+    "rms_after": 3.99,
+    "mean": -0.05
+   },
+   "2026-04": {
+    "n": 96,
+    "rms_before": 6.96,
+    "rms_after": 5.57,
+    "mean": -0.13
+   }
+  },
+  "who_out": {
+   "away missing more": {
+    "n": 216,
+    "rms_before": 4.71,
+    "rms_after": 3.96,
+    "mean": 0.44
+   },
+   "even": {
+    "n": 479,
+    "rms_before": 4.47,
+    "rms_after": 3.77,
+    "mean": -0.2
+   },
+   "home missing more": {
+    "n": 201,
+    "rms_before": 4.76,
+    "rms_after": 3.82,
+    "mean": -0.31
+   }
+  },
+  "b2b": {
+   "away only": {
+    "n": 114,
+    "rms_before": 5.03,
+    "rms_after": 4.21,
+    "mean": 1.43
+   },
+   "both": {
+    "n": 56,
+    "rms_before": 4.9,
+    "rms_after": 3.81,
+    "mean": -0.46
+   },
+   "home only": {
+    "n": 102,
+    "rms_before": 4.91,
+    "rms_after": 3.91,
+    "mean": -1.59
+   },
+   "neither": {
+    "n": 624,
+    "rms_before": 4.43,
+    "rms_after": 3.74,
+    "mean": -0.07
+   }
+  },
+  "team": {
+   "WAS": -3.26,
+   "SAC": -2.86,
+   "MEM": -2.03,
+   "BKN": -2.02,
+   "MIL": -2.0,
+   "DAL": -1.58,
+   "UTA": -1.31,
+   "LAC": -1.29,
+   "GSW": -0.94,
+   "OKC": -0.71,
+   "PHX": -0.56,
+   "ATL": -0.18,
+   "POR": -0.01,
+   "BOS": 0.03,
+   "TOR": 0.13,
+   "MIA": 0.15,
+   "NYK": 0.65,
+   "PHI": 0.71,
+   "CHI": 0.76,
+   "MIN": 1.01,
+   "CHA": 1.09,
+   "DET": 1.09,
+   "HOU": 1.2,
+   "NOP": 1.28,
+   "ORL": 1.28,
+   "SAS": 1.37,
+   "LAL": 1.69,
+   "IND": 1.82,
+   "CLE": 2.05,
+   "DEN": 2.2
+  },
+  "same_team_last5_corr": 0.543
+ }
+}

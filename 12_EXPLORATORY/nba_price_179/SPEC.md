@@ -39,3 +39,9 @@ Nothing from a game on or after 2026-11-01 fits, chooses or judges anything. Eve
 The server gets a coefficient file made by the **tested recipe** one season forward (every earlier season, W177.1 no-look-ahead factors,
 v3 `v3_all` + v4 ridge), loaded only under `PM_NBA_SEASON_SHIFTS=on`. The frozen v3 / v4 artifacts are not edited. Parity is a committed
 test: the server's own functions, fed the 2025-26 fold's coefficients and pinned inputs, give the table's number within 0.05.
+
+## Amendment 2 (step 4 build, written after the gap table and before this fit)
+Seen on the 896 games: `which team` 2.07 pts (t 9.1), `back to back` 0.74 pts (home-only −1.59, away-only +1.43 against Kalshi). The team margin
+has no rest input. **Declared version:** two flags, home on a back-to-back and away on a back-to-back (played the calendar day before),
+fitted by least squares on results jointly with form and stakes, on margin and on total separately. Same keep and pass rule as step 3.
+Also run and listed, not shipped on this read: (a) stretch of our joined margin, (b) team rating from this season's margins.

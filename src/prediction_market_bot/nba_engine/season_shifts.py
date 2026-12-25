@@ -12,6 +12,7 @@ import importlib
 import json
 import math
 import os
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Mapping, Optional
 
@@ -20,7 +21,8 @@ from prediction_market_bot.io_jsonl import iter_lines
 ROOT = Path(__file__).resolve().parents[3]
 SWITCH = "PM_NBA_SEASON_SHIFTS"
 PROVIDERS = (("form", "prediction_market_bot.nba_engine.team_form"), ("stakes", "prediction_market_bot.nba_engine.season_stakes"),
-             ("value", "prediction_market_bot.nba_engine.player_value"))
+             ("value", "prediction_market_bot.nba_engine.player_value"),
+             ("rest", "prediction_market_bot.nba_engine.season_shifts"))      # W179.1: ``shift`` below
 WEIGHTS_PATH = ROOT / "data" / "reference" / "season_shift_weights.json"
 RESIDUALS_PATH = ROOT / "data/reference/nba_residuals_2026_27_w179.csv"
 COEFFS_PATH = ROOT / "data" / "reference" / "nba_coeffs_2027.json"
@@ -52,6 +54,21 @@ def load_coeffs(path: Optional[Path] = None) -> tuple[dict, dict, str]:
     if hashlib.sha256(json.dumps(art, sort_keys=True, indent=1).encode()).hexdigest() != sha:
         raise ValueError("season coefficient file does not match its sha256")
     return art["params"], art["centers"], sha
+
+
+def shift(home: str, away: str, game_date: str, as_of, inputs: Mapping) -> dict:
+    """W179.1, the ``rest`` piece: margin points for a side that played the calendar day before, read off the box store's game dates.
+    The two sizes are ``rest_points`` in the weights file. No total term (it did not pass). A day the box has not reached reads as rested."""
+    pts = json.loads(Path(WEIGHTS_PATH).read_text())["rest_points"]  # ledger-read-ok: a small committed file
+    before = (date.fromisoformat(str(game_date)[:10]) - timedelta(days=1)).isoformat()
+    games = (inputs.get("games") or {}).values()
+    if not games:
+        return {"margin": 0.0, "total": 0.0, "why": "no rest term: no box games"}
+    played = {t for g in games if str(g["date"])[:10] == before for t in (g["home"], g["away"])}
+    margin = float(pts["home_b2b"]) * (home in played) + float(pts["away_b2b"]) * (away in played)
+    tired = [t for t in (home, away) if t in played]
+    said = f"{' and '.join(tired)} played the night before" if tired else f"neither played on {before}"
+    return {"margin": margin, "total": 0.0, "why": f"{said} (box through {max(str(g['date'])[:10] for g in games)})."}
 
 
 def _provider(module: str):

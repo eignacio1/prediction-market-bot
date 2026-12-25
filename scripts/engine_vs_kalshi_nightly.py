@@ -34,7 +34,7 @@ LEAD = timedelta(minutes=60)          # the price is read an hour before tip
 MAX_AGE = timedelta(minutes=65)       # the archive runs every 20 minutes from 17Z and hourly from 12Z
 GRACE_DAYS = 3                        # a game with no final score is waited for this long, then listed missing
 SERIES = {"winner": "KXNBAGAME", "spread": "KXNBASPREAD", "total": "KXNBATOTAL"}
-PIECES = ("form", "stakes", "value")
+PIECES = ("form", "stakes", "value", "rest")
 
 
 def ts(text: str) -> datetime:

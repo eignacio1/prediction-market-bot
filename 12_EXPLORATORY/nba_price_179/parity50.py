@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 import pickle
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -103,6 +103,8 @@ def main(root: str, cache: str, box_parquet: str) -> None:
         shifts[name] = s.assign(key=s.game_id.str.lstrip("0")).set_index("key")
     weights = SS.load_weights()[0]
 
+    played = {(str(r.date)[:10], t) for r in now.itertuples() for t in (r.home, r.away)}
+    points = json.loads(SS.WEIGHTS_PATH.read_text())["rest_points"]
     out = []
     for r in now.sample(N, random_state=SEED).sort_values(["date", "game_id"]).itertuples():
         day = str(r.date)[:10]
@@ -125,7 +127,10 @@ def main(root: str, cache: str, box_parquet: str) -> None:
             om, ot = (shifts[name].loc[r.key][c] if r.key in shifts[name].index else 0.0 for c in ("shift_margin", "shift_total"))
             wm, wt = weights[name]
             rec[name + "_m"], rec[name + "_t"] = wm * (m - om), wt * (t - ot)
-        rec["gap_m"] = rec["news_m"] + sum(rec[n + "_m"] for n in shifts)
+        y = str(date.fromisoformat(day) - timedelta(days=1))
+        offline = points["home_b2b"] * ((y, r.home) in played) + points["away_b2b"] * ((y, r.away) in played)
+        rec["rest_m"], rec["rest_t"] = got["pieces"]["rest"][0] - offline, got["pieces"]["rest"][1]
+        rec["gap_m"] = rec["news_m"] + rec["rest_m"] + sum(rec[n + "_m"] for n in shifts)
         rec["gap_t"] = rec["news_t"] + sum(rec[n + "_t"] for n in shifts)
         out.append(rec)
     d = pd.DataFrame(out)

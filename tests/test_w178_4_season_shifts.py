@@ -28,8 +28,8 @@ class _Fc:
         return ()
 
 
-def _weights(form=(0, 0), stakes=(0, 0), value=(0, 0)):
-    got = {"form": form, "stakes": stakes, "value": value}
+def _weights(form=(0, 0), stakes=(0, 0), value=(0, 0), rest=(0, 0)):
+    got = {"form": form, "stakes": stakes, "value": value, "rest": rest}
     return json.dumps({"weights": {side: {n: w[i] for n, w in got.items()} for i, side in enumerate(("margin", "total"))}})
 
 
@@ -126,7 +126,8 @@ def test_unreadable_weights_are_all_zero_and_said(tmp_path, monkeypatch):
 
 def test_committed_weights_are_the_joint_fit():
     weights, why = SS.load_weights()                                    # 12_EXPLORATORY/nba_price_179/weights.py
-    assert not why and weights == {"form": (0.85, 1.005), "stakes": (0.851, 0.0), "value": (0.0, 0.0)}
+    assert not why and weights == {"form": (0.842, 1.005), "stakes": (0.831, 0.0), "value": (0.0, 0.0),
+                               "rest": (1.0, 0.0)}
 
 
 def test_the_season_coefficients_load_only_when_switched_on(build, tmp_path, monkeypatch):
@@ -186,3 +187,11 @@ def test_the_shipped_residual_file_is_there_and_reads_the_news_columns():
     rows = SS.residuals("2099-01-01", {})
     assert SS.RESIDUALS_PATH.is_file() and len(rows) > 300
     assert any(abs(r["eng_margin"] - float(r["eng_margin_news"])) < 1e-9 for r in rows if r.get("eng_margin_news"))
+
+
+def test_the_rest_term_reads_the_night_before_and_nothing_else():
+    games = {"1": dict(date="2027-01-05", home="BOS", away="NYK"), "2": dict(date="2027-01-04", home="MIA", away="DEN")}
+    at = lambda h, a, d="2027-01-06": SS.shift(h, a, d, None, dict(games=games))["margin"]
+    assert at("BOS", "DEN") == -2.293 and at("DEN", "NYK") == 2.473           # home tired, then away tired
+    assert at("BOS", "NYK") == pytest.approx(0.18) and at("MIA", "DEN") == 0.0
+    assert SS.shift("BOS", "NYK", "2027-01-06", None, {})["margin"] == 0.0

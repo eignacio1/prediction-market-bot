@@ -4,9 +4,9 @@
  "games": 50,
  "parts": {
   "form_m": {
-   "max_abs": 0.0326,
+   "max_abs": 0.0323,
    "mean": 0.0003,
-   "mean_abs": 0.0022
+   "mean_abs": 0.0021
   },
   "form_t": {
    "max_abs": 0.0538,
@@ -14,9 +14,9 @@
    "mean_abs": 0.005
   },
   "gap_m": {
-   "max_abs": 0.0324,
+   "max_abs": 0.0321,
    "mean": 0.0003,
-   "mean_abs": 0.0023
+   "mean_abs": 0.0022
   },
   "gap_t": {
    "max_abs": 0.0536,
@@ -42,6 +42,16 @@
    "max_abs": 0.0005,
    "mean": 0.0,
    "mean_abs": 0.0002
+  },
+  "rest_m": {
+   "max_abs": 0.0,
+   "mean": 0.0,
+   "mean_abs": 0.0
+  },
+  "rest_t": {
+   "max_abs": 0.0,
+   "mean": 0.0,
+   "mean_abs": 0.0
   },
   "stakes_m": {
    "max_abs": 0.0002,
