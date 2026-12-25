@@ -148,6 +148,12 @@ B1H_SPECIAL_LEDGERS = {
     "NBA_SAME_GAME_COMBO": ("exp_output/COMBO_SHADOW", "NBA_SAME_GAME_COMBO.jsonl"),
     "NFL_PLAYER_PASS_YDS": ("exp_output/PREGAME_SHADOW_PASSYDS", "snap_*.jsonl"),
 }
+# W180.6: cells whose only writer is the board chain. One file holds every cell, so rows are filtered on (market_type, band). Kept equal to
+# market_type_registry.W180_6_BOARD_CELLS by tests/test_w180_6_whole_board.py.
+B1H_BOARD_LEDGER = ("exp_output/BOARD_CHALLENGER", "BOARD_CHALLENGER.jsonl")
+B1H_BOARD_CELLS = frozenset({(f"NFL_PLAYER_{s}", b) for s in ("ANYTIME_TD", "REC_YDS", "RECEPTIONS", "RUSH_YDS") for b in ("T1", "T2")}
+                            | {("NBA_PLAYER_PRA", "T1"), ("NHL_TEAM_TOTAL", "T1")})
+BOARD_TAIL_BYTES = 16 * 1024 * 1024      # a cell's rows are interleaved with every other board row
 PASSYDS_SLOT_BAND = {"pre24h": "T1"}     # passyds_prekickoff_snapshot.SLOTS: only pre24h sits inside a band a registered cell has
 PASSYDS_FILES = 3
 B1H_UNMAPPED_FAMILIES = frozenset({"MLB_PLAYER_PROP_HITS"})
@@ -190,6 +196,10 @@ def cell_ledger(repo: Path, mt_name: str, band: str) -> Optional[list]:
             return None
         files = ledger_files(d, pat)
         return files[-PASSYDS_FILES:] if mt_name == "NFL_PLAYER_PASS_YDS" else files
+    if (mt_name, band) in B1H_BOARD_CELLS:
+        root, pat = B1H_BOARD_LEDGER
+        d = repo / root
+        return ledger_files(d, pat) if d.exists() else None
     sp, found, mapped = _sport_of(mt_name), [], False
     for root, prefix in B1H_LEDGER_ROOTS:
         if prefix.startswith("NBAENG"):
@@ -220,6 +230,8 @@ def cell_row_filter(mt_name: str, band: str):
         return lambda r: row_band(r) == band
     if mt_name == "NFL_PLAYER_PASS_YDS":
         return lambda r: PASSYDS_SLOT_BAND.get(r.get("slot")) == band
+    if (mt_name, band) in B1H_BOARD_CELLS:
+        return lambda r: r.get("market_type") == mt_name and r.get("band") == band and not r.get("error")
     return None
 
 
@@ -299,7 +311,8 @@ def breadth_honest(repo: Path, now: Optional[datetime] = None) -> list[dict]:
             if files is None:
                 return "unmapped"
             ok = cell_row_filter(mt, band)
-            return _last_row(files, now, ok, 4 * 1024 * 1024 if ok else 262144)
+            tail = BOARD_TAIL_BYTES if (mt, band) in B1H_BOARD_CELLS else (4 * 1024 * 1024 if ok else 262144)
+            return _last_row(files, now, ok, tail)
         c = classify_cells(logging, starts, last_row, now=now)
     except Exception as e:
         return [m_err("B1H", f"{type(e).__name__}: {e}", src)]

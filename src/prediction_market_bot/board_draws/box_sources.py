@@ -163,7 +163,8 @@ class NbaBoxSource:
             self._season = dict(games=games, attempts=C2.parse_attempts(self._box), prev_season=prev, finals=finals)
         s = self._season
         inputs = dict(games=s["games"], player_rows=fc.pl, attempts=s["attempts"], prev_season=s["prev_season"],
-                      residuals=SS.residuals(date, s["finals"], morning=self.props_raw / SS.MORNING_NAME))
+                      residuals=SS.residuals(date, s["finals"], morning=self.props_raw / SS.MORNING_NAME),
+                      official=self._tonight["official"], lineup=self._tonight["lineup"])
         return SS.apply(game.home, game.away, date, as_of, inputs)
 
     def _record_morning(self, game: Game, date: str, as_of: datetime, inp, model, who_plays: bool) -> None:
@@ -226,7 +227,9 @@ class NbaBoxSource:
                          "v3_v4_frozen": [f"v3 {c['art']['sha256'][:12]} / v4 {c['art4']['sha256'][:12]}", FROZEN_THROUGH.isoformat()],
                          "rosters": ["props C2 forecaster over box.json", min(box_ts, as_of).isoformat()]}
         from prediction_market_bot.nba_engine import season_shifts as SS
+        tonight = tonight_news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
         if SS.enabled():
+            self._tonight = tonight                                  # W180.1: the ``credit`` piece reads the same two feeds
             try:
                 got = self._season_shift(game, date, as_of, fc)
             except Exception as e:  # noqa: BLE001 - building the providers' inputs may not stop the board either
@@ -239,7 +242,6 @@ class NbaBoxSource:
             except Exception as e:  # noqa: BLE001 - said, and the frozen coefficients stay
                 rec["season"]["why"] += f"; season coefficients not loaded, frozen used ({type(e).__name__})"
             rec["stamps"]["season_shifts"] = [f"margin {got['margin']:+.2f} total {got['total']:+.2f}; {got['why']}", as_of.isoformat()]
-        tonight = tonight_news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
         inp, model, meta = WP.compose(rec, prior, tonight, as_of, table)
         rec["p"] = meta.get("p")                                       # None: no report yet, so any report re-prices the game
         self.late[game.game_key] = rec
@@ -368,6 +370,7 @@ class NflBoxSource:
         return out
 
     def nfl(self, game: Game, as_of: datetime):
+        from prediction_market_bot.nfl_engine import game_rating
         from prediction_market_bot.nfl_engine.matchup_book_v3 import v3_providers
         from prediction_market_bot.pregame_shadow import nfl_v3_challenger as V
         ctx = self._ctx
@@ -407,7 +410,8 @@ class NflBoxSource:
         week = int(prov.game({"event_ticker": f"KXNFLSPREAD-{game.event}", "ts_utc": as_of.isoformat()})["week"])     # W179.4: 19+ is a playoff week
         stamps = {"ladder_quotes": f"price_archive @ {newest.strftime('%Y-%m-%dT%H:%M:%SZ')}", "ladder_age_s": str(int((as_of - newest).total_seconds())), "ladder_line_total": f"{inp['main_spread_home']:.3f} / {inp['main_total']:.3f}",
                   "weather": f"{inp['weather']['source']} issued {inp['weather']['issued_utc']}", "matchup_book": f"{inp['matchup']['book_id']} through {inp['matchup']['data_through_utc']}",
-                  "library": f"{lib_id} before_season {inp['library']['before_season']}", **avail}
+                  "library": f"{lib_id} before_season {inp['library']['before_season']}", **avail,
+                  **game_rating.stamp(key[2], key[1], as_of)}   # W180.2: PM_NFL_GAME_RATING, OFF; logged beside the market's, moves nothing
         return {"cond": gs.cond, "line": inp["main_spread_home"], "total": inp["main_total"], "home": key[2], "away": key[1], "roster": roster, "stamps": stamps, "playoff": week >= 19}
 
 

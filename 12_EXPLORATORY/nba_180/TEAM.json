@@ -1,0 +1,104 @@
+{
+ "games": 4855,
+ "games_without_box": 0,
+ "mde_players": 0.834,
+ "mde_teams": 0.642,
+ "ruler_games": 896,
+ "ruler_179_1": 3.784,
+ "result_rmse_2026_179_1": 14.298,
+ "players": {
+  "dmse": -0.539,
+  "ci95": [
+   -1.127,
+   0.04
+  ],
+  "p": 0.07,
+  "p_holm": 0.14,
+  "by_season": {
+   "2023": -0.197,
+   "2024": -0.54,
+   "2025": -0.88
+  },
+  "weights": {
+   "form": 0.573,
+   "stakes": 0.767,
+   "home_b2b": -2.299,
+   "away_b2b": 2.497,
+   "worth_players": 0.502
+  },
+  "ruler": 3.471,
+  "result_rmse_2026": 14.256
+ },
+ "teams": {
+  "dmse": 0.089,
+  "ci95": [
+   -0.353,
+   0.54
+  ],
+  "p": 0.699,
+  "p_holm": 0.699,
+  "by_season": {
+   "2023": 0.73,
+   "2024": -0.281,
+   "2025": -0.181
+  },
+  "weights": {
+   "form": 0.716,
+   "stakes": 0.82,
+   "home_b2b": -2.287,
+   "away_b2b": 2.489,
+   "worth_teams": 0.167
+  },
+  "ruler": 3.674,
+  "result_rmse_2026": 14.283
+ },
+ "players_minus_teams": {
+  "dmse": -0.628,
+  "ci95": [
+   -1.061,
+   -0.195
+  ]
+ },
+ "top_players": [
+  [
+   "brandon miller",
+   1.89
+  ],
+  [
+   "trey murphy",
+   1.55
+  ],
+  [
+   "rj barrett",
+   1.45
+  ],
+  [
+   "vj edgecombe",
+   1.34
+  ],
+  [
+   "lauri markkanen",
+   1.29
+  ],
+  [
+   "kon knueppel",
+   1.21
+  ],
+  [
+   "kawhi leonard",
+   1.2
+  ],
+  [
+   "kevin huerter",
+   1.19
+  ],
+  [
+   "josh hart",
+   1.17
+  ],
+  [
+   "moussa diabate",
+   1.15
+  ]
+ ]
+}

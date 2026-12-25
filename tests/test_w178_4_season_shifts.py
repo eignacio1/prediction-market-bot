@@ -28,8 +28,8 @@ class _Fc:
         return ()
 
 
-def _weights(form=(0, 0), stakes=(0, 0), value=(0, 0), rest=(0, 0)):
-    got = {"form": form, "stakes": stakes, "value": value, "rest": rest}
+def _weights(form=(0, 0), stakes=(0, 0), value=(0, 0), rest=(0, 0), credit=(0, 0)):
+    got = {"form": form, "stakes": stakes, "value": value, "credit": credit, "rest": rest}
     return json.dumps({"weights": {side: {n: w[i] for n, w in got.items()} for i, side in enumerate(("margin", "total"))}})
 
 
@@ -126,7 +126,7 @@ def test_unreadable_weights_are_all_zero_and_said(tmp_path, monkeypatch):
 
 def test_committed_weights_are_the_joint_fit():
     weights, why = SS.load_weights()                                    # 12_EXPLORATORY/nba_price_179/weights.py
-    assert not why and weights == {"form": (0.842, 1.005), "stakes": (0.831, 0.0), "value": (0.0, 0.0),
+    assert not why and weights == {"form": (0.842, 1.005), "stakes": (0.831, 0.0), "value": (0.0, 0.0), "credit": (0.0, 0.0),
                                "rest": (1.0, 0.0)}
 
 

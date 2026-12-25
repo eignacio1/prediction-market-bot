@@ -1,0 +1,64 @@
+{
+ "players": {
+  "games": 50,
+  "compared": 403,
+  "unpriced": 176,
+  "why_unpriced": {
+   "ticker not parsed": 33,
+   "listed out": 3,
+   "not one rotation name": 20,
+   "no report or lineup, or no tip": 120
+  },
+  "unpriced_first": {
+   "ticker not parsed": [
+    "KXNBAREB-25NOV21OKCUTA-UTALMARKKANENPF-6",
+    "KXNBAPTS-25NOV21OKCUTA-UTALMARKKANENPF-30",
+    "KXNBAAST-25NOV21OKCUTA-OKCSGILGEOUSALEXANDERPG-6"
+   ],
+   "listed out": [
+    "KXNBA3PT-26JAN05GSWLAC-GSWSCURRY30-5",
+    "KXNBAREB-26JAN05GSWLAC-GSWSCURRY30-4",
+    "KXNBAPTS-26JAN05GSWLAC-GSWSCURRY30-27"
+   ],
+   "not one rotation name": [
+    "KXNBA3PT-26JAN13CHIHOU-CHINVUCEVIC9-2",
+    "KXNBAREB-26JAN13CHIHOU-CHINVUCEVIC9-10",
+    "KXNBAPTS-26JAN13CHIHOU-CHINVUCEVIC9-15"
+   ],
+   "no report or lineup, or no tip": [
+    "KXNBAREB-26JAN18ORLMEM-MEMJJACKSON8-6",
+    "KXNBAPTS-26JAN18ORLMEM-ORLFWAGNER22-20",
+    "KXNBAAST-26JAN18ORLMEM-ORLPBANCHERO5-4"
+   ]
+  },
+  "p": {
+   "median": 0.0,
+   "p95": 0.0207,
+   "max": 0.0839,
+   "within_001": 0.913
+  },
+  "minutes": {
+   "median": 0.0,
+   "p95": 0.6165,
+   "max": 2.2488,
+   "within_001": 0.933
+  },
+  "mean": {
+   "median": 0.0,
+   "p95": 0.159,
+   "max": 1.0277,
+   "within_001": 0.878
+  }
+ },
+ "teams": {
+  "games": 50,
+  "dark": 0,
+  "abs_diff": {
+   "median": 0.0,
+   "p95": 0.0128,
+   "max": 0.0293,
+   "within_001": 0.9
+  },
+  "corr": 1.0
+ }
+}

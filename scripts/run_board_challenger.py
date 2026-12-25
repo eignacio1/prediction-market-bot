@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import resource
 import sys
 import time
@@ -38,6 +39,25 @@ from prediction_market_bot.decision_trees.shadow_route import tier_for_hours  # 
 
 
 GAME_FAMILIES = ("GAME", "SPREAD", "TOTAL", "TEAMTOTAL")
+MARGIN_SPORTS = ("nfl", "nba")                 # W180.6: win margin parses and prices for these two (legs.WINMARGIN_SETTLED)
+PREV_TAIL = 3 * C.MAX_BOARD_ROWS              # last rows of our own ledger read for the previous mid (momentum)
+
+
+def previous_mids(ledger: str, tickers: set) -> dict:
+    """ticker -> the mid of its newest earlier row in our own ledger (W180.6, momentum's side). A missing ledger = no previous quote."""
+    out: dict = {}
+    if not os.path.exists(ledger):
+        return out
+    for line in io_jsonl.ledger_tail_lines(ledger, PREV_TAIL):
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if r.get("ticker") in tickers and r.get("mid") is not None:
+            out[r["ticker"]] = r["mid"]
+    return out
+
+
 PERIODS = {"nba": ("1H", "2H", "1Q", "2Q", "3Q", "4Q"), "nfl": ("1H", "2H", "1Q", "2Q", "3Q", "4Q"), "nhl": ("1P", "2P", "3P"), "mlb": ("F3", "F5", "F7")}
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 
@@ -49,6 +69,7 @@ def board_series(sport: str) -> list:
     out = [pre + f for f in GAME_FAMILIES]
     out += [pre + p + f for p in PERIODS.get(sport, ()) for f in GAME_FAMILIES[1:]]
     out += [pre + s for s in L.PLAYER_SERIES.get(sport, {})]
+    out += [pre + "WINMARGIN"] if sport in MARGIN_SPORTS else []
     return out
 
 
@@ -221,8 +242,9 @@ def main(argv=None) -> int:
     prop_shape_fn = None
     if PS.enabled():
         prop_shape_fn = PS.prop_shape_fn_from(make_quotes_for(anchor_fn, a.quote_root))
+    prev = previous_mids(a.out, {r.get("market_ticker") for r in rows})
     out = C.run(rows, draws_for, ev, tier_for=tier_for, now_iso=now_iso, append=C.append_jsonl(a.out), anchor_fn=anchor_fn, row_source=source,
-                prop_shape_fn=prop_shape_fn)
+                prop_shape_fn=prop_shape_fn, quote_prev_for=lambda r: prev.get(r["market_ticker"]))
     ok = [r for r in out if not r.get("error")]
     print(json.dumps({"event": "BOARD_CHALLENGER_RUN", "mode": source, "sport": a.sport, "rows": len(out), "errors": len(out) - len(ok), "out": a.out,
                       "engine_priced": sum(1 for r in ok if r.get("engine_p") is not None),

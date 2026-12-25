@@ -154,4 +154,5 @@ def test_registry_matches_priceable_now_and_is_not_logging():
         assert R.market_type_for_series_ticker(R.series_ticker_for(mt)) is mt
         assert R.sport_for(mt) == L.SPORT_PREFIX[R.series_ticker_for(mt)[:5]]
         for b in (ExecutionBand.T1_MULTI_DAY, ExecutionBand.T2_SAME_DAY, ExecutionBand.T3_PRE_TIP):
-            assert R.get_cell(mt, b).status is R.CellStatus.NOT_IMPLEMENTED
+            lit = (mt, b) in R.W180_6_BOARD_CELLS  # W180.6: logging on the board chain
+            assert R.get_cell(mt, b).status is (R.CellStatus.SHADOW if lit else R.CellStatus.NOT_IMPLEMENTED)

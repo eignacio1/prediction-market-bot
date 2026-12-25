@@ -1,0 +1,216 @@
+{
+ "rows_fit": 36540,
+ "rows_judge": 18409,
+ "games_judge": 1265,
+ "rows_name_not_in_minutes": 111,
+ "rows_with_a_missing_star": 2235,
+ "sd_coef": [
+  4.18975,
+  0.16168,
+  0.00404,
+  0.17674
+ ],
+ "no_star_minutes_differ_max": 0.0,
+ "minutes_mae_judge": {
+  "season_mean": 4.91,
+  "v2": 4.624
+ },
+ "r": {
+  "points": {
+   "plain": 5.116,
+   "C2": 7.09,
+   "S": 7.127,
+   "v2": 11.264
+  },
+  "rebounds": {
+   "plain": 13.39,
+   "C2": 15.657,
+   "S": 15.946,
+   "v2": 56.353
+  },
+  "assists": {
+   "plain": 12.574,
+   "C2": 16.441,
+   "S": 16.874,
+   "v2": 38.291
+  },
+  "threes": {
+   "plain": 9.004,
+   "C2": 11.727,
+   "S": 12.141,
+   "v2": 23.238
+  }
+ },
+ "stats": {
+  "points": {
+   "logloss": {
+    "plain": 0.42918,
+    "C2": 0.40959,
+    "S": 0.40782,
+    "v2": 0.39463
+   },
+   "best_other": "S",
+   "v2_minus_best": {
+    "mean": -0.013193,
+    "se": 0.001504,
+    "lo90": -0.015667,
+    "hi90": -0.010719,
+    "p": 0.0,
+    "mde": 0.00421
+   },
+   "p_holm": 0.0,
+   "passes": true
+  },
+  "rebounds": {
+   "logloss": {
+    "plain": 0.40108,
+    "C2": 0.40173,
+    "S": 0.40027,
+    "v2": 0.39434
+   },
+   "best_other": "S",
+   "v2_minus_best": {
+    "mean": -0.005932,
+    "se": 0.000742,
+    "lo90": -0.007153,
+    "hi90": -0.004711,
+    "p": 0.0,
+    "mde": 0.002079
+   },
+   "p_holm": 0.0,
+   "passes": true
+  },
+  "assists": {
+   "logloss": {
+    "plain": 0.36171,
+    "C2": 0.36113,
+    "S": 0.35937,
+    "v2": 0.35387
+   },
+   "best_other": "S",
+   "v2_minus_best": {
+    "mean": -0.005508,
+    "se": 0.000614,
+    "lo90": -0.006517,
+    "hi90": -0.004498,
+    "p": 0.0,
+    "mde": 0.001718
+   },
+   "p_holm": 0.0,
+   "passes": true
+  },
+  "threes": {
+   "logloss": {
+    "plain": 0.44721,
+    "C2": 0.44756,
+    "S": 0.44475,
+    "v2": 0.44382
+   },
+   "best_other": "S",
+   "v2_minus_best": {
+    "mean": -0.000927,
+    "se": 0.000702,
+    "lo90": -0.002083,
+    "hi90": 0.000228,
+    "p": 0.186755,
+    "mde": 0.001967
+   },
+   "p_holm": 0.186755,
+   "passes": false
+  }
+ },
+ "stats_passed": 3,
+ "kalshi": {
+  "quotes": 1464,
+  "quotes_not_matched": 0,
+  "rms": {
+   "plain": 0.14,
+   "C2": 0.1242,
+   "S": 0.124,
+   "v2": 0.1003
+  },
+  "rms_by_stat": {
+   "points": {
+    "plain": 0.191,
+    "C2": 0.1421,
+    "S": 0.1419,
+    "v2": 0.1004
+   },
+   "rebounds": {
+    "plain": 0.0994,
+    "C2": 0.1116,
+    "S": 0.1112,
+    "v2": 0.0885
+   },
+   "assists": {
+    "plain": 0.1099,
+    "C2": 0.1157,
+    "S": 0.1156,
+    "v2": 0.1054
+   },
+   "threes": {
+    "plain": 0.1075,
+    "C2": 0.1152,
+    "S": 0.1156,
+    "v2": 0.1102
+   }
+  },
+  "five_biggest_misses": [
+   {
+    "player": "Deandre Ayton",
+    "date": "2026-02-20",
+    "stat": "points",
+    "line": 10,
+    "v2": 0.686,
+    "kalshi": 0.32,
+    "happened": true,
+    "minutes_said": 27.4,
+    "minutes_played": 27.5
+   },
+   {
+    "player": "Chet Holmgren",
+    "date": "2026-01-11",
+    "stat": "threes",
+    "line": 1,
+    "v2": 0.755,
+    "kalshi": 0.405,
+    "happened": true,
+    "minutes_said": 29.9,
+    "minutes_played": 31.7
+   },
+   {
+    "player": "LeBron James",
+    "date": "2026-04-21",
+    "stat": "assists",
+    "line": 8,
+    "v2": 0.356,
+    "kalshi": 0.69,
+    "happened": false,
+    "minutes_said": 32.1,
+    "minutes_played": 39.2
+   },
+   {
+    "player": "DeMar DeRozan",
+    "date": "2026-01-18",
+    "stat": "assists",
+    "line": 4,
+    "v2": 0.575,
+    "kalshi": 0.245,
+    "happened": true,
+    "minutes_said": 35.8,
+    "minutes_played": 34.9
+   },
+   {
+    "player": "Donte DiVincenzo",
+    "date": "2026-03-01",
+    "stat": "points",
+    "line": 10,
+    "v2": 0.668,
+    "kalshi": 0.34,
+    "happened": true,
+    "minutes_said": 30.1,
+    "minutes_played": 35.7
+   }
+  ]
+ }
+}

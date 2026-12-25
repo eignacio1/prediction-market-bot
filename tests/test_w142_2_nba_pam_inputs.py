@@ -302,7 +302,7 @@ def test_logging_switches_load_only_the_three_keys_and_never_override(tmp_path):
     assert "PM_PAM_SPLITS" not in env                                            # commented = OFF
     assert not {k for k in env if k.startswith(("ARM_", "PROPS_ARM", "PM_NFL"))}
     assert load_logging_switches(tmp_path / "missing.env", {}) == {}             # a missing file sets nothing and raises nothing
-    assert LOGGING_KEYS == FLAGS + ("PM_NBA_BOX_SOURCE", "PM_NFL_COVERAGE_SPLITS", "PM_SLATE_COVERAGE", "PM_MULTIGAME_COMBO", "PM_NFL_PAM_WR_SPLITS", "PM_NHL_INPLAY_FLOW", "PM_LEAF_MAP_NEXT", "PM_NBA_SETTLE_KALSHI_FALLBACK", "PM_NFL_V3_SPLITS", "PM_PROPS_CONTEXT", "PM_NBA_SHOT_MATCHUP", "PM_NBA_ROSTER_MOVED", "PM_PROPS_TONIGHT")   # W143.4 / W148.3: the box-score source rides the same loader
+    assert LOGGING_KEYS == FLAGS + ("PM_NBA_BOX_SOURCE", "PM_NFL_COVERAGE_SPLITS", "PM_SLATE_COVERAGE", "PM_MULTIGAME_COMBO", "PM_NFL_PAM_WR_SPLITS", "PM_NHL_INPLAY_FLOW", "PM_LEAF_MAP_NEXT", "PM_NBA_SETTLE_KALSHI_FALLBACK", "PM_NFL_V3_SPLITS", "PM_PROPS_CONTEXT", "PM_NBA_SHOT_MATCHUP", "PM_NBA_ROSTER_MOVED", "PM_PROPS_TONIGHT", "PM_NBA_PROPS_V2")   # W143.4 / W148.3: the box-score source rides the same loader
 
 
 def test_shipped_demo_fill_env_parses_and_the_loader_never_returns_an_order_key():
@@ -315,7 +315,7 @@ def test_props_runner_has_no_order_path_and_calls_the_loader():
     src = (REPO / "scripts" / "run_nba_engine_props_shadow.py").read_text()
     tree = ast.parse(src)
     calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and getattr(n.func, "id", getattr(n.func, "attr", "")) == "run_once"]
-    assert len(calls) == 5                                                        # EXP-047 main + C1 + C2 + S + PAM5
+    assert len(calls) == 6                                                        # EXP-047 main + C1 + C2 + S + PAM5 + V2 (W180.1)
     for c in calls:
         kw = {k.arg: k.value for k in c.keywords}
         assert isinstance(kw.get("on_row"), ast.Constant) and kw["on_row"].value is None     # the order path stays None in every run

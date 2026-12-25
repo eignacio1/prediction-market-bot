@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 179.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 180.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -91,6 +91,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   the team's latest game" lists who plays far better than "3 of the last 10"; a stale list dilutes every player's price (W175.2).
 - **Learned here (W177):** who is playing closed 40% of the NBA engine's gap to Kalshi; the five on the floor in-game did not (the difference from the usual rotation is gone within 5 minutes). Cut the gap by month and by team before choosing what to build next.
 - **Learned here (W178):** pieces aimed at the same leftover error are fitted together and the sum judged; alone, two of three missed. A moving team rating did not beat the last 25 games until three-point luck was trusted less. Price an absence net of what the ratings hold; in low-scoring sports read the goals likelihood beside the winner.
+- **Learned here (W180):** shrink a player's rate to his position, not the league: most of the hockey points lean was that. Fix trips or minutes before rates. Always run a plain level shift as a comparator: baseball's better hitter model only tied it. Test player worth against the same fit on team names.
 
 ## M3 Market microstructure and execution
 - **Discipline:** market microstructure. **Evidence standard:** net per filled contract after fee and spread, plus markouts.
@@ -171,6 +172,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   - mistaking a market maker's margin for a mispricing that can be taken.
 - **Learned here:** first-scorer boards are not exclusive in settlement: sum the settlement values, not the yes results (W174.3).
 - **Learned here:** a check for inconsistent prices fires falsely when the quotes come from different moments; use one snapshot (W170.2).
+- **Learned here (W180):** football's key margins did not come out of fitted play rules; a fitted correction on the winning margin did. Apply it to the draws, so team, player and parlay legs stay on one game.
 
 ## M7 Market efficiency and behaviour
 - **Discipline:** behavioural finance applied to betting markets. **Evidence standard:** the effect survives costs and held-out time.
@@ -240,6 +242,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here (W177):** check which players a study's as-of table contained: a missing row filled with zero is look-ahead. Check the baseline's mean against actuals before reading a difference. A test fixture copies a real server row, label included (GG-2175: props orders placed none for three weeks).
 - **Learned here (W178):** a summed-minutes term fitted without an intercept soaks up each season's bias; centre it. Commit the files your tests read: `*.jsonl` is ignored by git.
 - **Learned here (W179):** a frozen model file and the backtest table can come from different training years: compare coefficient vintage before code. In baseball, check run conversion (same plate appearances, measured base-running) before adding factors.
+- **Learned here (W180):** hand a feature builder the game day at noon, not the kickoff time: a night game can leak into its own inputs and flatter the comparator.
 
 ## M11 Model risk and governance (folders 03, 08)
 - **Discipline:** model risk management. **Evidence standard:** effective challenge: someone able to say no has tried to break it, in writing.
@@ -267,6 +270,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here:** a `big_lock` waiter that times out runs anyway, so a shared lock alone does not keep two big jobs apart: count BIG_LOCK_TIMEOUT first (W175.3).
 - **Learned here (W178):** squared and absolute error rank usage forecasts differently; name the one the price needs. Kalshi's strike suffix N pays at N+1 in 2025-26 and at N in 2026-27.
 - **Learned here (W179):** a row label written by one engine (NBAENG) can silently empty every filter that compares the sport; assert real values on a saved slate.
+- **Learned here (W180):** a saved-slate test proves the path, not the cell; a cell is live only with its own row on the server.
 
 ## M13 Security, privacy and compliance (folder 09 security)
 - **Discipline:** application and supply-chain security. **Evidence standard:** the control was tested, not only documented.
