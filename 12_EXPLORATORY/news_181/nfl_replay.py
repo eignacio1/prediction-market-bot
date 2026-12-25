@@ -26,7 +26,9 @@ def main(cache: Path, games_csv: Path) -> None:
     layer = PL.load_frozen(B.ROOT / "models")
     wk = PL.load_week_stats(cache, range(2018, 2027), columns=PL.RUNTIME_COLS)
     games = pd.read_csv(games_csv, usecols=["season", "week", "gameday", "gametime", "home_team", "away_team"])  # no score column is read
-    games = games[games["season"] == 2026].replace({"home_team": {"JAX": "JAC"}, "away_team": {"JAX": "JAC"}})
+    games = games[games["season"] == 2026].copy()
+    games.loc[games.home_team == "JAX", "home_team"] = "JAC"  # player_layer's code for Jacksonville
+    games.loc[games.away_team == "JAX", "away_team"] = "JAC"
     rosters: dict = {}  # per week: roster_asof is slow
     for day in DAYS:
         rows = [json.loads(x) for x in (B.NFL_SNAPSHOTS / f"inactives-{day}.jsonl").read_text().splitlines() if x.strip()]  # ledger-read-ok: one day's file

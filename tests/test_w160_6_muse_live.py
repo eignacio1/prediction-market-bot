@@ -353,3 +353,13 @@ def test_the_poller_ships_off():
     assert wf["permissions"] == {"contents": "write"} and wf["env"]["SCHEDULE_POLL"] == "0"
     assert on["workflow_dispatch"]["inputs"]["poll_minutes"]["default"] == "0"
     assert wf["jobs"]["refresh"]["timeout-minutes"] == 15 and text.count("POLLER ON (") == 4
+
+
+def test_nba_lineup_rows_reads_full_team_names():
+    """GG-2176: Muse's player rows name the team in full; the shared reader dropped every row."""
+    from prediction_market_bot.nba_engine import availability as AV
+    base = {"snapshot_at_utc": "2026-12-25T18:58:00Z", "away_team": "Miami Heat", "home_team": "Boston Celtics", "game_id": "2026-12-25_x"}
+    rows = [{**base, "team": "Miami Heat", "player": "A B", "status": "out"},
+            {**base, "team": "Boston Celtics", "player": "C D", "status": "projected"}]
+    [g] = AV.games_from_player_rows(rows, "2026-12-25")
+    assert (g["out_list"]["away"], g["home_starters"]) == (["A B"], ["C D"])
