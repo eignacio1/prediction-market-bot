@@ -1992,3 +1992,4 @@
 | 2026-12-25T02:47:03Z | W178.5 | CLOSED — W178.5: NHL skater absences fail the winner rule (-0.00092, CI crosses zero); total improves; switch stays OFF (commit `b37bc53`) |
 | 2026-12-25T02:47:04Z | W178.4 | CLOSED — W178.4 NBA season-shift join, lighter late pass, nightly Kalshi score built, OFF; Linux memory not verified (commit `42092a0`) |
 | 2026-12-25T02:55:36Z | W179.1 | W179.1 — THE NBA GAME PRICE, FINISHED. FOR D4 |
+| 2026-12-25T02:55:37Z | W179.2 | W179.2 — NBA PLAYERS: FROM MINUTES TO A PLACED ORDER. FOR E1 |
