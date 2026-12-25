@@ -37,6 +37,8 @@ class Runner:
         self.events, self.mid, self.fail_quotes, self.now, self.steps = events, mid, fail_quotes, NOW, []
 
     def __call__(self, cmd, **kw):
+        if cmd[0] == "systemd-run":                       # the server's memory cap; CI and this container have the program but no systemd behind it
+            cmd = cmd[cmd.index("MemorySwapMax=0") + 1:]
         script = next((c for c in cmd if str(c).endswith(".py") and "run_board_engines" not in str(c)), "")
         self.steps.append(Path(script).name)
         if not script.endswith("archive_market_prices.py"):

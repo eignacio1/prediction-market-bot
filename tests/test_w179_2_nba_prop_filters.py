@@ -107,6 +107,9 @@ def test_no_injury_report_is_an_error_not_nobody_out(monkeypatch, tmp_path):
     from prediction_market_bot.pregame_shadow import nba_engine_props_forecaster as F
     assert PM.row_fn(None, tmp_path, None, None, None, None) is None  # default OFF
     monkeypatch.setenv(PM.SWITCH, "on")
+    # No network: this used to ask the league's site, and went red by itself on 12-25, two hours after the fixture's day had a real report.
+    from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import InjurySnapshots
+    monkeypatch.setattr(InjurySnapshots, "_slot", lambda self, d, h, ap: None)
     pl = {("BOS", "Jay Star"): [(f"2026-12-0{i}", {"min": 30.0}) for i in range(1, 6)]}
     fc = SimpleNamespace(pl=pl, tip_for=lambda p: TIP, roster=lambda t, d: [(30.0, "Jay Star", {})])
     parse = lambda t: {"team": "BOS", "game_date": "2026-12-20", "initial": "J", "surname": "STAR"}
