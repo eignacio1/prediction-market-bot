@@ -15,6 +15,8 @@ sys.path[:0] = [str(HERE), str(EXP / "nfl_props_shape"), str(EXP.parent / "src")
 import numpy as np
 import pandas as pd
 
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 import base_run as BR
 import study as S
 from prediction_market_bot.board_draws import legs as L
@@ -140,7 +142,7 @@ def main():
         p, y, m = map(np.array, zip(*extra))
         res["new_only"] = dict(rows=len(extra), logloss_new=float(ll(p, y).mean()), logloss_kalshi=float(ll(m, y).mean()))
     out["touchdown"] = res
-    (HERE / "kalshi.json").write_text(json.dumps(out, indent=1))
+    safe_out(HERE / "kalshi.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 

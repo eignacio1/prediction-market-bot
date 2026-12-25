@@ -13,7 +13,7 @@ vision_pillar: DEPTH
 gap_measure: D4, D1 (NFL)
 gap_delta: player model sq error receptions 3.09 -> 2.78, simulated game 4.17 -> 4.08 (not clear); RESULT_W179_6.md
 pattern_sweep: n/a (no defect on main fixed)
-surface_delta: 0 (one new switch, default OFF, listed in running_inventory)
+surface_delta: 0 (one new switch, default OFF, classified in running_inventory.py)
 -->
 
 ## RESULT
@@ -43,7 +43,8 @@ No box key. Weekly, off the box, only if the window wants the table current (hoo
 
 ## OPEN FOR THE WINDOW
 - `draws_adapter.py` (3 lines, model id) is outside this block's ownership row.
-- `RUNNING_INVENTORY.json` was regenerated; it also picks up entries main had not regenerated. On conflict, rerun `--write`.
+- `RUNNING_INVENTORY.json` is stale on main and left as is. A `--write` today fails two tests: `asset:reason_weights` has no evidence
+  path, and new switches (this one included) lack rows in `scripts/job_memory_fit.py`.
 - The season-stakes table is too old for week 17 until rebuilt; 179.4's file, noted only.
 
 ## NOT VERIFIED

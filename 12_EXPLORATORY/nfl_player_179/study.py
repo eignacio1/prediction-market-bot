@@ -16,6 +16,8 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import nnls
 
+sys.path.insert(0, str(ROOT / "12_EXPLORATORY"))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.nfl_engine import player_layer as PL
 from prediction_market_bot.nfl_engine import player_usage as PU
 
@@ -391,8 +393,7 @@ def build_table(F, stats, season, week):
     if not any(r["starter"] for rows in teams.values() for r in rows):
         print("note: games.csv names no starting QB for this week; the old highest-attempts rule picks the passer")
     table = dict(season=season, week=week, params={k: P[k] for k in ("variant", "scale", "lam", "other", "catch_all", "yards")}, teams=teams)
-    PU.TABLE_DIR.mkdir(exist_ok=True)
-    (PU.TABLE_DIR / f"usage_{season}.json").write_text(json.dumps(table, separators=(",", ":")))
+    safe_out(PU.TABLE_DIR / f"usage_{season}.json").write_text(json.dumps(table, separators=(",", ":")))
     print("table", season, week, len(teams), "teams", (PU.TABLE_DIR / f"usage_{season}.json").stat().st_size, "bytes")
     return names
 
@@ -460,7 +461,7 @@ def sheet(F, stats, season, week, away, home):
                     why.append("gains from " + ", ".join(gone) + " out")
             lines.append(f"| {info['name']} | {r['role']} | " + " | ".join(cells) + " | " + "; ".join(why) + " |")
         lines.append("")
-    (HERE / "GAME_SHEET.md").write_text("\n".join(lines))
+    safe_out(HERE / "GAME_SHEET.md").write_text("\n".join(lines))
     print("\n".join(lines))
 
 
@@ -531,7 +532,7 @@ def fit(F):
         print(k, v)
     P = dict(F.parts(H, TRAIN), **H)
     P["volume"] = fit_volume(F.T, TRAIN)
-    (HERE / "params.json").write_text(json.dumps(dict(params=P, tried=tried, layers=layers, grid={k: [str(x) for x in v] for k, v in GRID.items()}), indent=1))
+    safe_out(HERE / "params.json").write_text(json.dumps(dict(params=P, tried=tried, layers=layers, grid={k: [str(x) for x in v] for k, v in GRID.items()}), indent=1))
 
 
 # ---------------------------------------------------------------- grade
@@ -575,10 +576,10 @@ def grade(F, stats, T, g, report, TW, A, base):
     d = base.merge(new, on=["season", "week", "team", "pid"], how="left")
     print("rows priced by today's model", len(d), "also by the new one", int(d.new_tgt.notna().sum()))
     y = yardstick(d[d.season >= 2022])
-    y.round(3).to_csv(HERE / "yardstick_summary.csv", index=False)
+    y.round(3).to_csv(safe_out(HERE / "yardstick_summary.csv"), index=False)
     cols = ["season", "week", "team", "pid", "name", "pos", "role", "mate_out"] + [a + s for s in ALL_STATS for a in ("act_", "old_", "new_")
                                                                                      if a + s in d.columns]
-    d[d.season >= 2022][cols].round(2).to_csv(HERE / "yardstick_rows.csv.gz", index=False)
+    d[d.season >= 2022][cols].round(2).to_csv(safe_out(HERE / "yardstick_rows.csv.gz"), index=False)
     d = d.dropna(subset=["new_tgt"])
     out = {}
     for label, seasons in (("2025", (2025,)), ("2026", (2026,)), ("pooled", (2025, 2026))):
@@ -600,7 +601,7 @@ def grade(F, stats, T, g, report, TW, A, base):
             passed.append(s)
     out["holm_pass"] = passed
     out["PASS"] = len(passed) >= 3
-    (HERE / "grade.json").write_text(json.dumps(out, indent=1))
+    safe_out(HERE / "grade.json").write_text(json.dumps(out, indent=1))
     for label in ("2025", "2026", "pooled"):
         for s, v in out[label].items():
             print(label, s, {k: round(a, 3) if isinstance(a, float) else a for k, a in v.items()})

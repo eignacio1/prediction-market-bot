@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T06:20:30Z",
+ "generated": "2026-12-23T22:43:05Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 79,
+ "pm_keys_found": 65,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
@@ -16,10 +16,9 @@
   "PM_CANDIDATE_ARMS": "default-ON kill switch (shadow_route.py: on unless 'off')",
   "PM_LEAF_MAP_VERSION": "version selector (v1 default)",
   "PM_NBA_BOX_SOURCE": "data-source selector (espn / apisports), not on/off; set to apisports 12-04",
-  "PM_NBA_INPLAY": "gates the NBA in-game recorder cron (W176.1, default OFF); counted as box_install once installed, it has no cells",
   "PM_NFL_INPLAY": "gates the NFL in-play cron; that cron's cells are counted as cell_runner and its install as box_install",
   "PM_NFL_INPLAY_ARITH_SOURCE": "source selector for the ARITH cells (W149.4)",
-  "PM_NFL_INPLAY_SOURCE": "source selector (espn / apisports / kalshi)",
+  "PM_NFL_INPLAY_SOURCE": "source selector (espn / apisports)",
   "PM_NFL_INPLAY_TIMER": "clock-direction selector (remaining / elapsed)",
   "PM_NFL_MATCHUP_BOOK_V3_DIR": "path selector",
   "PM_NHL_DEPTH": "default-ON kill switch (nhl_depth.py: on unless 'off')",
@@ -67,66 +66,6 @@
     "max_age_h": "1"
    },
    "cfg": "on"
-  },
-  {
-   "id": "install:cron|* 0-7,17-23 * * *|scripts/run_nba_inplay_shadow.py",
-   "kind": "box_install",
-   "phase": "incident",
-   "pillar": "BREADTH",
-   "phase_basis": "pillar default (the phase is not stated in the registry)",
-   "sport": null,
-   "registry_status": "paused",
-   "schedule": "* 0-7,17-23 * * *",
-   "built_on": "2026-12-23",
-   "source": "deploy/cron.nba_inplay",
-   "evidence": {
-    "type": "log",
-    "path": "logs/nba_inplay.log",
-    "max_age_h": "30"
-   },
-   "cfg": "off",
-   "gate": "approval",
-   "text": "install task nba_inplay_install approved by name (from deploy/cron.nba_inplay)"
-  },
-  {
-   "id": "install:cron|*/15 0-3 * * *|scripts/run_nba_late_reprice.py",
-   "kind": "box_install",
-   "phase": "preparation",
-   "pillar": "DEPTH",
-   "phase_basis": "pillar default (the phase is not stated in the registry)",
-   "sport": null,
-   "registry_status": "paused",
-   "schedule": "*/15 0-3 * * *",
-   "built_on": "2026-12-24",
-   "source": "deploy/cron.nba_late_reprice",
-   "evidence": {
-    "type": "log",
-    "path": "logs/nba_late_reprice.log",
-    "max_age_h": "26"
-   },
-   "cfg": "off",
-   "gate": "switch",
-   "text": "W177.1: every 15 minutes from 17Z to 03Z, re-price an NBA game whose report changed (PM_NBA_WHO_PLAYS). Shares the board engines lock. Challenger only: no order"
-  },
-  {
-   "id": "install:cron|*/15 17-23 * * *|scripts/run_nba_late_reprice.py",
-   "kind": "box_install",
-   "phase": "preparation",
-   "pillar": "DEPTH",
-   "phase_basis": "pillar default (the phase is not stated in the registry)",
-   "sport": null,
-   "registry_status": "paused",
-   "schedule": "*/15 17-23 * * *",
-   "built_on": "2026-12-24",
-   "source": "deploy/cron.nba_late_reprice",
-   "evidence": {
-    "type": "log",
-    "path": "logs/nba_late_reprice.log",
-    "max_age_h": "26"
-   },
-   "cfg": "off",
-   "gate": "switch",
-   "text": "W177.1: every 15 minutes from 17Z to 03Z, re-price an NBA game whose report changed (PM_NBA_WHO_PLAYS). Shares the board engines lock. Challenger only: no order"
   },
   {
    "id": "install:cron|*/2 17-23,0-6 * * *|scripts/nhl_inplay_shadow.py",
@@ -199,26 +138,6 @@
     "max_age_h": "18"
    },
    "cfg": "on"
-  },
-  {
-   "id": "install:cron|*/5 * * * *|scripts/run_exit_manager.py",
-   "kind": "box_install",
-   "phase": "incident",
-   "pillar": "EXECUTION",
-   "phase_basis": "pillar default (the phase is not stated in the registry)",
-   "sport": null,
-   "registry_status": "paused",
-   "schedule": "*/5 * * * *",
-   "built_on": "2026-12-24",
-   "source": "deploy/cron.exit_manager",
-   "evidence": {
-    "type": "log",
-    "path": "logs/exit_manager.log",
-    "max_age_h": "1"
-   },
-   "cfg": "off",
-   "gate": "switch",
-   "text": "W177.3 / EL-02: one recorded decision (hold, trim, out, pull) per open demo bet of the streams named in PM_EXIT_STREAMS; in PM_EXIT_MODE=on it cancels dead rest"
   },
   {
    "id": "install:cron|*/5 * * * *|scripts/run_scorer_rest_orders.py",
@@ -1843,26 +1762,6 @@
    "cfg": "on"
   },
   {
-   "id": "install:cron|50 15 * * *|scripts/engine_vs_kalshi_nightly.py",
-   "kind": "box_install",
-   "phase": "post_incident",
-   "pillar": "PROOF",
-   "phase_basis": "pillar default (the phase is not stated in the registry)",
-   "sport": null,
-   "registry_status": "paused",
-   "schedule": "50 15 * * *",
-   "built_on": "2026-12-24",
-   "source": "deploy/cron.engine_vs_kalshi_nightly",
-   "evidence": {
-    "type": "log",
-    "path": "logs/engine_vs_kalshi_nightly.log",
-    "max_age_h": "26"
-   },
-   "cfg": "off",
-   "gate": "approval",
-   "text": "install task engine_vs_kalshi_nightly_install approved by name (from deploy/cron.engine_vs_kalshi_nightly)"
-  },
-  {
    "id": "install:cron|51 * * * *|scripts/thin_market_depth_capture.py",
    "kind": "box_install",
    "phase": "incident",
@@ -3180,21 +3079,6 @@
    "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
   },
   {
-   "id": "cell:NFL_GAME_TOTAL/T5",
-   "kind": "cell_runner",
-   "phase": "incident",
-   "sport": "NFL",
-   "registry_status": "shadow",
-   "evidence": {
-    "type": "b1h",
-    "market_type": "NFL_GAME_TOTAL",
-    "band": "T5"
-   },
-   "built_on": null,
-   "cfg": "on",
-   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
-  },
-  {
    "id": "cell:NFL_MONEYLINE/T1",
    "kind": "cell_runner",
    "phase": "incident",
@@ -3264,21 +3148,6 @@
     "type": "b1h",
     "market_type": "NFL_MONEYLINE",
     "band": "T4NFL-FLOW"
-   },
-   "built_on": null,
-   "cfg": "on",
-   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
-  },
-  {
-   "id": "cell:NFL_MONEYLINE/T5",
-   "kind": "cell_runner",
-   "phase": "incident",
-   "sport": "NFL",
-   "registry_status": "shadow",
-   "evidence": {
-    "type": "b1h",
-    "market_type": "NFL_MONEYLINE",
-    "band": "T5"
    },
    "built_on": null,
    "cfg": "on",
@@ -3375,21 +3244,6 @@
    "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
   },
   {
-   "id": "cell:NFL_SPREAD/T5",
-   "kind": "cell_runner",
-   "phase": "incident",
-   "sport": "NFL",
-   "registry_status": "shadow",
-   "evidence": {
-    "type": "b1h",
-    "market_type": "NFL_SPREAD",
-    "band": "T5"
-   },
-   "built_on": null,
-   "cfg": "on",
-   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
-  },
-  {
    "id": "cell:NFL_TEAM_TOTAL/T1",
    "kind": "cell_runner",
    "phase": "incident",
@@ -3459,21 +3313,6 @@
     "type": "b1h",
     "market_type": "NFL_TEAM_TOTAL",
     "band": "T4NFL-FLOW"
-   },
-   "built_on": null,
-   "cfg": "on",
-   "source": "src/prediction_market_bot/c5_execution/market_type_registry.py"
-  },
-  {
-   "id": "cell:NFL_TEAM_TOTAL/T5",
-   "kind": "cell_runner",
-   "phase": "incident",
-   "sport": "NFL",
-   "registry_status": "shadow",
-   "evidence": {
-    "type": "b1h",
-    "market_type": "NFL_TEAM_TOTAL",
-    "band": "T5"
    },
    "built_on": null,
    "cfg": "on",
@@ -3958,58 +3797,6 @@
    "text": "W169.3 default OFF: lineup-snapshot playing probability inside the NBA board draws; also needs the vendored read (PM_MUSE_SNAPSHOT_VENDOR, family nba:lineups); Muse's lineup source is gone (GG-2070)"
   },
   {
-   "id": "switch:PM_NBA_PERIODS",
-   "kind": "engine_model",
-   "phase": "preparation",
-   "sport": "NBA",
-   "evidence": null,
-   "built_on": "2026-12-16",
-   "cfg": "off",
-   "source": "src/prediction_market_bot/nba_engine/board_draws_nba.py",
-   "config_line": "PM_NBA_PERIODS unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W176.2 default OFF: half / quarter period draws in the NBA board draws (rest_of_game.py)"
-  },
-  {
-   "id": "switch:PM_NBA_ROSTER_MOVED",
-   "kind": "engine_model",
-   "phase": "preparation",
-   "sport": "NBA",
-   "evidence": null,
-   "built_on": "2026-12-24",
-   "cfg": "off",
-   "source": "src/prediction_market_bot/nba_engine/who_plays.py",
-   "config_line": "PM_NBA_ROSTER_MOVED unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W178.3 default OFF (GG-2181): the NBA props roster drops players who moved teams or missed the team's last 10 games; changes EXP-047 probabilities, which run_props_arm_orders.py reads for demo orders; Kelly 0"
-  },
-  {
-   "id": "switch:PM_NBA_SEASON_SHIFTS",
-   "kind": "engine_model",
-   "phase": "preparation",
-   "sport": "NBA",
-   "evidence": null,
-   "built_on": "2026-12-24",
-   "cfg": "off",
-   "source": "src/prediction_market_bot/nba_engine/season_shifts.py",
-   "config_line": "PM_NBA_SEASON_SHIFTS unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W178.4 default OFF (challenger only): form, stakes and player value added to the NBA engine means at committed weights (all 0 until the window fits them); needs PM_NBA_WHO_PLAYS; Kelly 0, no orders"
-  },
-  {
-   "id": "switch:PM_NBA_SHOT_MATCHUP",
-   "kind": "engine_model",
-   "phase": "preparation",
-   "sport": "NBA",
-   "evidence": null,
-   "built_on": "2026-12-24",
-   "cfg": "off",
-   "source": "src/prediction_market_bot/nba_engine/shot_matchup.py",
-   "config_line": "PM_NBA_SHOT_MATCHUP unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W177.6 default OFF: NBA player means move with where the player shoots and how the opponent guards those spots (logged C2 props rows, board rosters); no demo order reads it; Kelly 0"
-  },
-  {
    "id": "switch:PM_NBA_V4",
    "kind": "engine_model",
    "phase": "preparation",
@@ -4039,19 +3826,6 @@
    "config_line": "PM_NBA_V4_PAM unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "memory",
    "text": "W151.5: BUILT OFF; PAM rotation archetypes inside the v4 game means (engine_v4_pam.py)"
-  },
-  {
-   "id": "switch:PM_NBA_WHO_PLAYS",
-   "kind": "engine_model",
-   "phase": "preparation",
-   "sport": "NBA",
-   "evidence": null,
-   "built_on": "2026-12-24",
-   "cfg": "off",
-   "source": "src/prediction_market_bot/nba_engine/who_plays.py",
-   "config_line": "PM_NBA_WHO_PLAYS unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W177.1 default OFF (challenger only): tonight's report and this season's rotation feed the v4 lineup factors and the player layer in the NBA board draws; the late pass re-prices a game on news; Kelly 0, no orders"
   },
   {
    "id": "switch:PM_NFL_COMBO_SHADOW",
@@ -4121,19 +3895,6 @@
    "config_line": "PM_NHL_INPLAY_FLOW unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W145.4 pre-committed (T4NHL-FLOW); OFF until the window turns it on"
-  },
-  {
-   "id": "switch:PM_NHL_WHO_PLAYS",
-   "kind": "engine_model",
-   "phase": "incident",
-   "sport": "NHL",
-   "evidence": null,
-   "built_on": "2026-12-24",
-   "cfg": "off",
-   "source": "src/prediction_market_bot/nhl_engine/who_plays_nhl.py",
-   "config_line": "PM_NHL_WHO_PLAYS unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W178.5 default OFF: NHL board draws shift goals for missing skater value (Muse nhl:injuries); failed its pass rule (RESULT_W178_5.md); box hook not wired; Kelly 0, no orders"
   },
   {
    "id": "switch:PM_POT_OF_GOLD",
@@ -4290,32 +4051,6 @@
    "text": "W169.4 default OFF (challenger only): listed-inactive NFL players' usage moves to teammates by the W168.4 measured shares in the board draws; Kelly 0, no orders"
   },
   {
-   "id": "switch:PM_NFL_PLAYER_USAGE",
-   "kind": "logging_key",
-   "phase": "incident",
-   "sport": "NFL",
-   "evidence": null,
-   "built_on": "2026-12-24",
-   "cfg": "off",
-   "source": "src/prediction_market_bot/nfl_engine/player_usage.py",
-   "config_line": "PM_NFL_PLAYER_USAGE unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W179.6 default OFF (challenger only): NFL board draws take player shares, catch rates and yards per touch from the weekly usage table built off the box; needs a weekly table build; Kelly 0, no orders"
-  },
-  {
-   "id": "switch:PM_NFL_SEASON_STAKES",
-   "kind": "logging_key",
-   "phase": "incident",
-   "sport": "NFL",
-   "evidence": null,
-   "built_on": "2026-12-24",
-   "cfg": "off",
-   "source": "src/prediction_market_bot/nfl_engine/season_stakes_nfl.py",
-   "config_line": "PM_NFL_SEASON_STAKES unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W178.6 default OFF (challenger only): late-season starters' usage in the NFL board draws is scaled by the measured share-if-he-plays for what the team is playing for; needs the window's hooks in box_sources.py and producers.py and a Monday rerun; Kelly 0, no orders"
-  },
-  {
    "id": "switch:PM_NHL_PLAYER_DRAWS",
    "kind": "logging_key",
    "phase": "incident",
@@ -4342,19 +4077,6 @@
    "text": "W133.3 logged field, default OFF; never touches model_p (passyds_model.py)"
   },
   {
-   "id": "switch:PM_PAPER_STAKE",
-   "kind": "logging_key",
-   "phase": "post_incident",
-   "sport": null,
-   "evidence": null,
-   "built_on": "2026-12-24",
-   "cfg": "off",
-   "source": "src/prediction_market_bot/c4_risk_engine/paper_stake.py",
-   "config_line": "PM_PAPER_STAKE unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W177.4 default OFF: paper_stake_usd / why / evidence step on arm-order log rows, sized by forward-look evidence; no order reads it, placed stake unchanged, Kelly 0"
-  },
-  {
    "id": "switch:PM_PROPS_C1",
    "kind": "logging_key",
    "phase": "preparation",
@@ -4366,19 +4088,6 @@
    "config_line": "PM_PROPS_C1 unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "NBA props shadow candidate C1; OFF unless --c1 or the key (run_nba_engine_props_shadow.py)"
-  },
-  {
-   "id": "switch:PM_PROPS_CONTEXT",
-   "kind": "logging_key",
-   "phase": "post_incident",
-   "sport": null,
-   "evidence": null,
-   "built_on": "2026-12-23",
-   "cfg": "off",
-   "source": "src/prediction_market_bot/decision_trees/props_context_data.py",
-   "config_line": "PM_PROPS_CONTEXT unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W176.4 default OFF: player type, role and who is out on NBA / NFL / NHL prop rows; logged only, no tree / side / size / order change; NBA reads the ESPN box store and Muse lineups / injuries"
   },
   {
    "id": "switch:PM_SLATE_COVERAGE",
@@ -5079,32 +4788,6 @@
    }
   },
   {
-   "id": "switch:PM_EXIT_MODE",
-   "kind": "order_path",
-   "phase": "incident",
-   "sport": null,
-   "evidence": null,
-   "built_on": "2026-12-24",
-   "cfg": "off",
-   "source": "scripts/run_exit_manager.py",
-   "config_line": "PM_EXIT_MODE unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W177.3: off (default) | log | on; on cancels dead resting orders and sends reduce-only closes on the demo host"
-  },
-  {
-   "id": "switch:PM_EXIT_STREAMS",
-   "kind": "order_path",
-   "phase": "incident",
-   "sport": null,
-   "evidence": null,
-   "built_on": "2026-12-24",
-   "cfg": "off",
-   "source": "scripts/run_exit_manager.py",
-   "config_line": "PM_EXIT_STREAMS unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W177.3: order logs the exit manager reads; empty (default) means it does nothing; the arm-order stream cannot be named"
-  },
-  {
    "id": "switch:PM_MAP_ORDERS_OFF",
    "kind": "order_path",
    "phase": "incident",
@@ -5148,7 +4831,7 @@
    "phase": "incident",
    "sport": null,
    "evidence": null,
-   "built_on": "2026-12-23",
+   "built_on": null,
    "cfg": "off",
    "source": "src/prediction_market_bot/decision_trees/order_permit_io.py",
    "config_line": "PM_ORDER_PERMIT unset / commented in deploy/demo_fill.env and in every live cron line",
@@ -5364,18 +5047,6 @@
    "reaches_tree": true
   },
   {
-   "id": "asset:reason_weights",
-   "kind": "tree_split",
-   "phase": "incident",
-   "sport": "NBA",
-   "built_on": "2026-12-24",
-   "source": "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml",
-   "evidence": null,
-   "cfg": "on",
-   "registry_status": "shadow",
-   "reaches_tree": true
-  },
-  {
    "id": "switch:PM_ARCHIVE_SPLITS",
    "kind": "tree_split",
    "phase": "incident",
@@ -5529,19 +5200,6 @@
    "config_line": "PM_PAM_SPLITS unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "memory",
    "text": "OFF until the window turns it on after a GREEN box memory read (deploy/demo_fill.env comment)"
-  },
-  {
-   "id": "switch:PM_REASON_SCORE",
-   "kind": "tree_split",
-   "phase": "incident",
-   "sport": null,
-   "evidence": null,
-   "built_on": "2026-12-24",
-   "cfg": "off",
-   "source": "src/prediction_market_bot/decision_trees/reasons.py",
-   "config_line": "PM_REASON_SCORE unset / commented in deploy/demo_fill.env and in every live cron line",
-   "gate": "switch",
-   "text": "W177.2 default OFF: record one score from all reasons on NBA game rows; failed its held-out test, changes no route"
   }
  ]
 }

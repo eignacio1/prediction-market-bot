@@ -11,6 +11,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 ARGS = sys.argv[1:]
 sys.argv = ["study", ARGS[0]]
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 import study as S  # noqa: E402
 from prediction_market_bot.nfl_engine import board_v3 as B3  # noqa: E402
 from prediction_market_bot.nfl_engine import draws_adapter as DA  # noqa: E402
@@ -60,7 +62,7 @@ def main():
                          sq_new=float(((b.new - b.actual) ** 2).mean()), diff=est, lo=lo, hi=hi, p=p,
                          lean_old=float((b.old - b.actual).mean()), lean_new=float((b.new - b.actual).mean()),
                          only_old=int(v.new.isna().sum()), only_new=int(v.old.isna().sum()))
-    (S.HERE / "sim_grade.json").write_text(json.dumps(res, indent=1))
+    safe_out(S.HERE / "sim_grade.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
 
 
