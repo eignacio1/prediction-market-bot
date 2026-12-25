@@ -898,3 +898,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W161 - 2026-12-25 03:25Z (SW-12) - Told Earl the football player model ignores injuries and was never graded
 - **Pattern:** UNVERIFIED. I read one docstring. W168.4 built the injured-teammate step (OFF), and the v1 layer was graded on 2025 and failed four yardage stats. Corrected to him the same evening; the auditor caught it.
 - **Fix:** before calling something missing, grep for its switch and its result file, not the module's notes.
+
+## W162 - 2026-12-25 03:35Z (SW-12) - Earl found the shape faults in Waves 178 and 179 by reading every block himself
+- **Pattern:** SHAPE. Operator 19:22 PT: "We've spent what, a week talking about good strategic design and how to operationalize that and I still had to catch those things?" One subject split over terminals (178), blocks of little use (178, 179.6 and 179.1 step 5).
+- **Why nothing caught it:** every check in `wave_preflight_check.py` and all seven auditor questions tested whether a block's details were right. None asked whether the wave was cut or ordered right. I drafted each wave from the last wave's leftovers, and passing the checks read as being ready. The auditor passed the first 179.6 the same way.
+- **Fix, now in force:** `shape_findings` (fails two blocks on one subject, and a bet test on a price worse than Kalshi's); auditor question 1 is the shape; rule 3 puts subjects before text. No new rule was added.
