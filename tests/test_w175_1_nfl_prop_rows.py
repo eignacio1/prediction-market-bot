@@ -52,8 +52,9 @@ def test_band_reason_and_nfl_kickoff_windows():
         assert C.prop_decision(_row(band=None, h=h), _leg(), None)["band_reason"] == why
 
 
-def test_only_nfl_player_rows_carry_a_decision():
-    assert set(C.prop_decision(_row(), _leg("KXNFLTOTAL-26DEC27BUFMIA-44"), 0.5).values()) == {None}
+def test_every_live_sport_market_carries_a_decision_and_no_other():
+    assert C.prop_decision(_row(), _leg("KXNFLTOTAL-26DEC27BUFMIA-44"), 0.5)["arm"] == "NO_BET"           # W180.6: game lines take the same path
+    assert set(C.prop_decision(_row(), _leg("KXMLBGAME-26JUL04NYYBOS-NYY"), 0.5).values()) == {None}
     assert set(C.DECISION_KEYS) <= set(C.FIELDS) and set(C.DECISION_KEYS) <= set(C.V2_ONLY)
 
 

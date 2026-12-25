@@ -648,7 +648,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
 [[cell]]
 market = "nfl_player_rec_yds"
 band = "T1"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
 factors = []
 evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
@@ -656,7 +656,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
 [[cell]]
 market = "nfl_player_rec_yds"
 band = "T2"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
 factors = []
 evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
@@ -672,7 +672,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
 [[cell]]
 market = "nfl_player_receptions"
 band = "T1"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
 factors = []
 evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
@@ -680,7 +680,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
 [[cell]]
 market = "nfl_player_receptions"
 band = "T2"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
 factors = []
 evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
@@ -696,7 +696,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
 [[cell]]
 market = "nfl_player_rush_yds"
 band = "T1"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
 factors = []
 evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
@@ -704,7 +704,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
 [[cell]]
 market = "nfl_player_rush_yds"
 band = "T2"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
 factors = []
 evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
@@ -768,7 +768,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
 [[cell]]
 market = "nfl_player_anytime_td"
 band = "T1"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
 factors = []
 evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
@@ -776,7 +776,7 @@ evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
 [[cell]]
 market = "nfl_player_anytime_td"
 band = "T2"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
 factors = []
 evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"

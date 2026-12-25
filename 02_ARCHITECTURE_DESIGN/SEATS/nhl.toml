@@ -287,7 +287,7 @@ evidence = "src/prediction_market_bot/c5_execution/market_type_registry.py"
 [[cell]]
 market = "nhl_team_total"
 band = "T1"
-status = "not_implemented"
+status = "shadow"
 serving_model = "none (anchored draws, raw-engine fallback flagged; no runner yet)"
 factors = []
 evidence = "12_EXPLORATORY/anchored_delta/RESULT_W161_5.md"
