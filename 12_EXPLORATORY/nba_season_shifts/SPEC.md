@@ -28,9 +28,16 @@ in `data/reference/season_shift_weights.json` (all 0) and sums. Order does not c
 The late pass re-uses the morning's shifts (they are on the saved row); only who-plays is re-read.
 
 ## Residuals
-`data/reference/nba_residuals_2026_27.csv`: October 20 to December 23, `eng_*` = server's frozen engine with who-plays factors from the
-morning's injury report. After that the morning producer writes one `eng` line per game on the box, and the reader joins the final score
-from the box store. No tracked file is written on the box and no new cron is needed for the append.
+`data/reference/nba_residuals_2026_27.csv`: October 20 to December 23, server's frozen engine, two prices per game.
+- `eng_margin` / `eng_total`: as of 14:30Z (the server's later morning build), the block's "as of each morning". The league's first report
+  slot is 11:30 ET (16:30Z), so no official report exists then and no lineup snapshot is stored off the box: these are the plain engine.
+- `eng_margin_news` / `eng_total_news`: as of an hour before tip, with who-plays from the official report. The two margins differ by 1.88
+  points on average. A form shift computed from the morning column counts absences that who-plays also prices. **The window picks the column
+  the weights are fitted on**; the reader uses the morning column, as the block asks.
+
+After December 23 the morning producer writes one `eng` line per game on the box, and the reader joins the final score from the box store.
+No tracked file is written on the box and no new cron is needed for the append. Games between December 23 and the day the box runs this
+code have no line until `build_residuals.py` is run again.
 
 ## The nightly score's exact line
 One per game in `exp_output/ENGINE_VS_KALSHI/games.jsonl`, one per night in `nights.jsonl`, both append-only and keyed (a rerun skips what
