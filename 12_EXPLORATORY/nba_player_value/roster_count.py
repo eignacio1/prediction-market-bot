@@ -1,12 +1,16 @@
 """Rows the roster rule (PM_NBA_ROSTER_MOVED) would remove from the latest saved EXP-047 slate (GG-2181).
 
-Usage: PYTHONPATH=src python3 roster_count.py <box.json> <rows.jsonl (recent EXP047 rows)> <out.json>
+Usage: PYTHONPATH=src python3 roster_count.py <box.json> <rows.jsonl (recent EXP047 rows)> <out.json, under 12_EXPLORATORY/>
 """
 import json
 import os
 import sys
 from collections import Counter
 from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 from prediction_market_bot.nba_engine import who_plays as WP
 from prediction_market_bot.pregame_shadow import nba_engine_props_forecaster as F
@@ -48,5 +52,5 @@ for day in slates[-3:]:
                           "removed_players": dict(Counter(gone.values()).most_common()),
                           "teams": len(teams), "teams_whose_roster_changes": sum(1 for v in dropped.values() if v),
                           "dropped_from_rosters": {k: v for k, v in dropped.items() if v}})
-json.dump(out, open(sys.argv[3], "w"), indent=1)
+safe_out(sys.argv[3]).write_text(json.dumps(out, indent=1))
 print(json.dumps(out, indent=1))
