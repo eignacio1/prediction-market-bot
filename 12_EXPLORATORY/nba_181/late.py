@@ -11,7 +11,8 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "nba_180"))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
-from prediction_market_bot.nba_engine import late_season as LS  # noqa: E402
+sys.path.insert(0, str(HERE))
+import late_season as LS  # noqa: E402
 
 SEASONS = (2023, 2024, 2025, 2026)
 
