@@ -1,0 +1,97 @@
+{
+ "games": 896,
+ "top": 300,
+ "mean_abs_gap_top": 5.63,
+ "months": {
+  "03": 110,
+  "02": 66,
+  "12": 46,
+  "04": 41,
+  "01": 37
+ },
+ "all_known_together": 0.301,
+ "causes": [
+  {
+   "cause": "sat without being listed (after)",
+   "alone": 0.237,
+   "unique": null,
+   "weights": {
+    "sat_unlisted": 0.053
+   }
+  },
+  {
+   "cause": "team record",
+   "alone": 0.203,
+   "unique": 0.063,
+   "weights": {
+    "win_share": -10.987
+   }
+  },
+  {
+   "cause": "eliminated, days since",
+   "alone": 0.174,
+   "unique": 0.043,
+   "weights": {
+    "eliminated": 3.135,
+    "out_days": 0.256
+   }
+  },
+  {
+   "cause": "shut it down / locked in",
+   "alone": 0.119,
+   "unique": 0.003,
+   "weights": {
+    "shut": 3.809,
+    "safe": -4.014
+   }
+  },
+  {
+   "cause": "starters played short tonight (after)",
+   "alone": 0.09,
+   "unique": null,
+   "weights": {
+    "after_starters_short": 0.09
+   }
+  },
+  {
+   "cause": "came back after missing the last game",
+   "alone": 0.071,
+   "unique": 0.01,
+   "weights": {
+    "back": 0.03
+   }
+  },
+  {
+   "cause": "listed out (minutes, season average)",
+   "alone": 0.033,
+   "unique": 0.021,
+   "weights": {
+    "sat_listed": 0.028
+   }
+  },
+  {
+   "cause": "starters' last five under their season",
+   "alone": 0.011,
+   "unique": 0.004,
+   "weights": {
+    "starters_down": 0.051
+   }
+  },
+  {
+   "cause": "newly traded players",
+   "alone": 0.008,
+   "unique": 0.002,
+   "weights": {
+    "new_player": 0.019
+   }
+  }
+ ],
+ "rmse_top": {
+  "ours": 13.97,
+  "kalshi": 13.03
+ },
+ "rmse_all": {
+  "ours": 14.62,
+  "kalshi": 14.22
+ }
+}

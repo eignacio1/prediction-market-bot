@@ -940,3 +940,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W170 - 2026-12-25 19:55Z (SW-12, caught by Earl) - The backlog stopped at Wave 171 and ten waves were designed without it
 - **What:** the window owns `ROLLING_BACKLOG.json`. Its last edit was 12-22; 12 tickets said NOW from weeks ago, nothing from Waves 172 to 181 was in it, and every wave was rebuilt from the last conversation. That is the root of W164 and W165.
 - **Why nothing caught it:** no check read it. **Fix:** see the DECISION_LOG row of 12-25 11:45 PT; the check is in CI.
+
+## W171 - 2026-12-25 22:40Z (SW-12) - 181.4 was told its odds were 64% to 94%; on its own data they were near zero for football
+- **What:** the window's power check assumed the pattern's shape was known. Asked to find one, the method caught a planted 1c pattern in 0 of 10 football runs. The re-grade of 19:10Z was better and still could not answer. The block cost a terminal for a non-answer.
+- **Fix:** rule 4's power check plants a pattern the method must find itself, on the block's own rows. **Also:** main sat red from midday: a test read the live NBA report and turned when one was published; the window pushed on after prepush without reading main's check runs. Read them after every push to main.

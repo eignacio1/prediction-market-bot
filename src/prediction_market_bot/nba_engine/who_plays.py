@@ -289,6 +289,19 @@ def idle(names: Sequence[str], weights: Mapping[str, float], official: Optional[
     return {n for n in names if norm_name(n) not in weights and norm_name(n) not in named}
 
 
+NO_REPORT_SWITCH = "PM_NBA_NO_REPORT_PRICE"   # W181.1, default OFF
+NO_REPORT = "NO_REPORT_YET"
+
+
+def without_report(tonight: Mapping) -> tuple:
+    """(tonight, blind). Switch on and a side with neither an official report nor a lineup: the report is read as empty, so
+    every rotation player is "Unreported" at its fitted rate and nobody is ruled out. Otherwise ``tonight`` comes back as it is."""
+    on = os.environ.get(NO_REPORT_SWITCH, "").strip().lower() in ("on", "1", "true", "yes")
+    if not on or tonight["official"] is not None or all(tonight["lineup"].get(s) for s in ("home", "away")):
+        return tonight, False
+    return {**tonight, "official": {}}, True
+
+
 def compose(game: Mapping, prior: Mapping, tonight: Mapping, as_of: datetime, table: Mapping) -> tuple:
     """(GameInputs, MeansModel, meta) for one saved game under ``tonight``'s news, or (None, None, meta) when a side cannot be read.
     ``game`` is the JSON-able record the producer saves beside the draws; the morning build and the late pass both price through here,

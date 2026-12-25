@@ -41,16 +41,6 @@ Session-start scans caught `decisions_logged: false`. They did not catch "this v
 > signal — no severity was invented. See DECISION_LOG.md 2026-08-05 for the full
 > rationale and the pre/post OPEN-count assertion that gated this merge.
 
-### GG-2175 — the NBA props demo orders never placed one: the engine's rows are labelled NBAENG and the pick accepts only NBA
-**Status:** RESOLVED (SW-12, 2026-12-25) · **Severity:** HIGH
-**Opened:** 2026-12-24 · SW-12 · **Pillar:** EXECUTION (E1)
-**What:** `props_arm_orders_counts_read` 2026-12-24T15:09Z: 0 orders since the 12-04 install, 97,679 skips, all `no_props_candidate`. `candidate_fields` filtered on the row's sport; the props engine writes `NBAENG`. Second fault behind it: the last-move input read `exp_output/PREGAME_SHADOW` (the props rows are in `PREGAME_SHADOW_EXP047`), so every move was "na" and 7 of the 14 kept leaves could not fire; the frozen rule's move is the latest quote 6 to 18 hours earlier. The unit fixture used sport `NBA`, so the tests passed.
-**Fixed in code (12-24):** `decision_trees/props_move.py`, `shadow_route.py`, `runner.py`; `tests/test_props_candidate_end_to_end.py` writes the row through the real runner with the real label. EXP-NBAPROPS-002's rules, stake and caps are unchanged; no order existed.
-**Still open:** (1) orders run at :47, so a tip on the hour is 13 minutes away and the frozen band stops at 15: every on-the-hour T3 game is skipped (needs the cron moved to :42 and `props_arm_orders_install` approved again). (2) `filter_supply` has no adapter for `NBAENG`: matchup, referee and PAM filters never reach a props row. (3) older `NBA_PLAYER_*` rows in `PREGAME_SHADOW` use the previous-row move, not the 6 to 18 hour one: do not pool them with EXP-NBAPROPS-001.
-**Update 12-24 (W179.2):** (1) the cron is :42 in the repo (install still needs approval by name); (2) closed: `filter_supply` maps `NBAENG` to NBA, tested on a saved slate. Still to do: the install and the counts read.
-**Close when:** a counts read shows orders placed and `no_props_candidate` at 0 for rows after the fix, and (1) and (2) are done.
-**Closed 12-25 (SW-12):** box read 18:41Z: 5 orders placed (4 points, 1 rebounds, all T3), 0 filled, all 5 cancelled on time; every skip on today's rows has a real reason, `no_props_candidate` 0. Cron at :42 since 13:58Z. Still true: item (3), do not pool the older rows.
-
 ### GG-2174 — NBA injury and box sources leave the props context thin: official reports refused for Jan-Apr 2026, API-NBA box rows have no free throws or turnovers
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-23 · W176.4 · **Pillar:** DEPTH (D6)
@@ -2067,6 +2057,7 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Reach:** every caller of `lineup_rows`: `board_draws/box_sources.py` (the board engine's lineup) and, on the box, whatever else reads it. Not checked on the box.
 **Fix:** not applied to the shared reader (not W177.5's file; fixing it changes what the board engine prices). The in-play recorder translates the names itself (`run_nba_inplay_shadow.read_lineups`), with a test.
 **Close when:** `lineup_rows` returns the games of a real vendored file, with a test built from that file's format, and a box row shows it.
+**Update 2026-12-25 (W181.7):** reader fixed and tested (`nba_engine/availability.py`, `test_nba_lineup_rows_reads_full_team_names`); 4 of 4 games read from the 12-25 file. The box row is still owed.
 
 ### GG-2182 — the study injury-report parser cuts some surnames
 **Status:** OPEN · **Severity:** LOW
@@ -2104,16 +2095,30 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Fix:** a key-number correction on the v3 weights, pre-declared and scored leave-one-season-out. W179.4's SPEC allowed one fix and it went to the low-total failure.
 **Close when:** v3 is within sampling error on 3 and 6, or alternate spreads are priced from a board that is.
 
-### GG-2187 — the NFL passing-yards pre-kickoff snapshot crashed on every run from 2026-12-23 to 12-25
-**Status:** RESOLVED · **Severity:** MEDIUM
-**Opened:** 2026-12-25 · SW-12 · **Pillar:** BREADTH
-**What:** W172.7 (a7c1e43d) gave `thin_market_depth_capture._list_open` a required `keep` and trimmed the fields it returns. `passyds_prekickoff_snapshot.py` was its other caller: TypeError on every run, so the 12-24 game has no row, and the 24-hour rows for the 12-25 games are lost. The rows would also have lost the player and the strike. Every test mocked the listing, so none failed (GG-072: enumerate the consumers).
-**Fix:** the call passes `keep` and names its fields (`extra`); a test runs the real listing against a fake network. Found because the surface budget was RED and refused an install.
-**Evidence:** `tests/test_passyds_prekickoff.py::test_the_real_listing_call_works_and_keeps_every_field_the_row_reads`; the box row is still to be seen.
-
 ### GG-2186 — a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING)
 **Status:** OPEN · **Severity:** LOW
 **Opened:** 2026-12-24 · W179.2 · **Pillar:** PLUMBING
 **What:** `tests/test_generate_project_state.py::TestProjectRoute::test_project_served_with_back_link_and_cached` raises TimeoutError at its 30 s request limit, also on an unchanged origin/main checkout.
 **Fix:** not applied (outside the block).
 **Close when:** the test passes on that machine.
+
+### GG-2188 — the server's NHL board goalie input resolves to a frozen test folder
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · W181.7 · **Pillar:** DEPTH (D1)
+**What:** the box `.env` names the old Muse folder (`NHL_MUSE_DIR`), which resolves to the pinned H-DEPTH-NHL-1 files (newest goalie file 12-08), so today's goalie reads never reach the board price. Inferred from the code, DECISION_LOG W153.5 / W160.6 and the `.env` key list of 12-23; not read on the box.
+**Fix:** the board source reads `vendored_dir("nhl", kind="goalies")`; do not move `NHL_MUSE_DIR` (the frozen test reads it). `box_sources.py` was not W181.7's file.
+**Close when:** a box row shows an NHL board price using a same-day goalie file.
+
+### GG-2189 — the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · W181.6 · **Pillar:** DEPTH (D4)
+**What:** NFL 2021 to 2025, against the product of two legs (`12_EXPLORATORY/parlay_181/RESULT_W181_6.md`). Two teammates' receiving yards: corrected draws +6.1c, history -0.5c. Opponents: +3.8c against +0.5c. Also short on running back rushing yards x own touchdown (+1.0c against +6.5c). W166.2 did not measure receiver x receiver. The layer is wired to no pricer, so no price is affected today.
+**Fix:** not applied (outside the block). Test the team passing factor and the total loading on receiving yards against receiver pairs before any pricer uses this version.
+**Close when:** a version is within sampling error on both receiver pairs, or `pairs.py`'s measured links are the only source of NFL pair links.
+
+### GG-2190 — the NBA prop arms that match on initial and surname never price players with accented names
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · W181.1 · **Pillar:** BREADTH
+**What:** `_norm_surname` and `_initial` (`pregame_shadow/nba_player_points_forecaster.py`) drop every non-ASCII letter, so a box name like Nikola Jokić folds to JOKI and never matches the market's JOKIC. The main engine props arm (`nba_engine_props_forecaster.py`, the `hits` line) uses them. Read from the code; not measured on that arm's rows. In the W181.1 replay of the v2 price the same fault left 20 of 546 quotes unpriced (fixed there only, by folding accents first).
+**Fix:** not applied: the main arm is a frozen stream (EXP-047). The fix changes which quotes it prices, so it is the window's call.
+**Close when:** the window rules on the frozen arm and the other callers are folded or written down.

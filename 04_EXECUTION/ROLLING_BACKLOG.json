@@ -1,7 +1,7 @@
 {
  "about": "The rolling backlog: every piece of work in scope, in one ordered list (operator 2026-10-30 08:26 PT: \"a rolling backlog of tickets ... so you (as well as any future windows) have a birds eye view of what needs to be addressed and we can move tickets up or back accordingly dependent on my mandates or what the project needs ... it puts all blocks in scope at once\"). Maintained ONLY by the strategic window, at every wave close and whenever the operator moves a ticket. Terminals never edit it; they report in their handoff and the window moves the ticket. Since 2026-12-25 it has two parts. SUBJECTS are whole-terminal pieces of work in order, each with today's number, when it is done, what it needs first and what happens next either way: a wave is drawn from these. TICKETS are small items that ride along inside a subject.",
  "as_of": "2026-12-25",
- "closed_wave": 180,
+ "closed_wave": 181,
  "ranking": [
   "1 market-anchored pricing (10-21)",
   "2 one engine per sport (10-13)",
@@ -37,7 +37,7 @@
  "subjects": [
   {
    "id": "S-181.1",
-   "status": "NOW",
+   "status": "DONE",
    "area": "NBA",
    "pillar": "DEPTH",
    "subject": "NBA price, second half of the season",
@@ -46,11 +46,12 @@
    "needs": [],
    "then": "works: S-02 may start. Fails: the table of causes orders the next NBA block",
    "el": "EL-11",
-   "order": 1
+   "order": 1,
+   "result": "Morning price without a report beats today's fallback by 8.8 squared points [-11.7, -6.1]; 543 of 546 quotes priced; from February -1.17 [-2.23, -0.06] with player worth in; late-season minutes add nothing (12_EXPLORATORY/nba_181/RESULT_W181_1.md)"
   },
   {
    "id": "S-181.2",
-   "status": "NOW",
+   "status": "DONE",
    "area": "NFL",
    "pillar": "DEPTH",
    "subject": "NFL quarterback",
@@ -59,11 +60,12 @@
    "needs": [],
    "then": "works: S-03 may start. Fails: keep the 180.2 rating, S-03 still starts",
    "el": "EL-11",
-   "order": 2
+   "order": 2,
+   "result": "Starter named wrong 6.8% v 12.2%; margin 12.73 to 12.68, not clear; most of the change-game gap is not the name; passing yards not clear (12_EXPLORATORY/nfl_passer_181/RESULT_W181_2.md)"
   },
   {
    "id": "S-181.3",
-   "status": "NOW",
+   "status": "DONE",
    "area": "NHL",
    "pillar": "DEPTH",
    "subject": "NHL players and the shape of the game",
@@ -72,11 +74,12 @@
    "needs": [],
    "then": "shape works: S-06 takes hockey pairs. Fails: hockey pairs stay refused",
    "el": "EL-11",
-   "order": 3
+   "order": 3,
+   "result": "Young-player prior passes narrowly; points still 3.4c from Kalshi; nine player links in range, one period link out; stars short in assists (12_EXPLORATORY/nhl_181/RESULT_W181_3.md)"
   },
   {
    "id": "S-181.4",
-   "status": "NOW",
+   "status": "DONE",
    "area": "ALL",
    "pillar": "DEPTH",
    "subject": "Compound splits, all sports",
@@ -85,11 +88,12 @@
    "needs": [],
    "then": "works: they become branches in S-02. Fails: S-02 uses single facts only",
    "el": "EL-04, EL-06",
-   "order": 4
+   "order": 4,
+   "result": "No branches: NBA unanswered (shuffle check failed 7 of 20), NFL a weak pass that fails its side checks (12_EXPLORATORY/compound_181/RESULT_W181_4.md)"
   },
   {
    "id": "S-181.5",
-   "status": "NOW",
+   "status": "DONE",
    "area": "ALL",
    "pillar": "BREADTH",
    "subject": "Board pricing at T2 and T3",
@@ -98,11 +102,12 @@
    "needs": [],
    "then": "works: the window installs it, then S-02 has rows near the start. Fails: S-01 first",
    "el": "",
-   "order": 5
+   "order": 5,
+   "result": "Runner built and replayed for NBA only (76 firings, 0 errors); one-game quote filter 211 to 145 MB; install waits on Earl (12_EXPLORATORY/near_start_181/RESULT_W181_5.md)"
   },
   {
    "id": "S-181.6",
-   "status": "NOW",
+   "status": "DONE",
    "area": "ALL",
    "pillar": "BREADTH",
    "subject": "Parlay price, two to four legs",
@@ -111,11 +116,12 @@
    "needs": [],
    "then": "works: S-06. Fails: the refused pairs are the result",
    "el": "EL-09",
-   "order": 6
+   "order": 6,
+   "result": "12 of the 20 most bought pairs priced; three and four legs unproven; our simulated links are often wrong, GG-2189 (12_EXPLORATORY/parlay_181/RESULT_W181_6.md)"
   },
   {
    "id": "S-181.7",
-   "status": "NOW",
+   "status": "DONE",
    "area": "ALL",
    "pillar": "DEPTH",
    "subject": "Who plays tonight, delivered to the price",
@@ -124,11 +130,12 @@
    "needs": [],
    "then": "works: S-08 may start. A sport with no permitted source: one choice for Earl",
    "el": "EL-10",
-   "order": 7
+   "order": 7,
+   "result": "Four broken links found; copy job, alarm and hockey scratches built (12_EXPLORATORY/news_181/RESULT_W181_7.md)"
   },
   {
    "id": "S-181.8",
-   "status": "NOW",
+   "status": "DONE",
    "area": "MLB",
    "pillar": "DEPTH",
    "subject": "MLB price before the lineup is posted",
@@ -137,7 +144,8 @@
    "needs": [],
    "then": "works: S-12. Fails: ship the level shift, S-12 still starts",
    "el": "EL-11",
-   "order": 8
+   "order": 8,
+   "result": "Expected lineup 7.41 of 9 v 6.82; morning price ships with a level shift; new rates missed the bar (12_EXPLORATORY/mlb_181/RESULT_W181_8.md)"
   },
   {
    "id": "S-01",
@@ -145,7 +153,7 @@
    "area": "SERVER",
    "pillar": "PLUMBING",
    "subject": "Room on the server for what is already built",
-   "today": "measured 12-25: hockey players 290 MB of 300; board facts 250 (NBA), 205 (NFL), 196 (NHL) against a 200 cap; three approved upgrades wait on it (box 20261225T1942Z to 1949Z)",
+   "today": "hockey players 290 MB of 300; board facts 250 (NBA), 205 (NFL), 196 (NHL) against 200 (box 12-25). 181.5 found the lever: loading one game's quotes takes the challenge step from 211 to 145 MB, rows identical; not applied to the morning run",
    "exit": "hockey players and facts on every sport run inside their caps with 60 MB to spare, rows identical",
    "needs": [
     "S-181.5"
@@ -159,8 +167,8 @@
    "status": "NEXT",
    "area": "NBA",
    "pillar": "PROOF",
-   "subject": "The tree on the new prices, NBA first",
-   "today": "the serving map cannot be told from luck (W173.7) and was fitted on the old prices",
+   "subject": "The tree on the new prices, NBA first, single facts",
+   "today": "the serving map cannot be told from luck (W173.7) and was fitted on the old prices; compound branches did not hold (181.4), so single facts only",
    "exit": "one declared tree chooses an arm per market from price, move, facts and our number; judged on held-out seasons against no bet, with a shuffled check",
    "needs": [
     "S-181.1",
@@ -176,7 +184,7 @@
    "area": "NFL",
    "pillar": "DEPTH",
    "subject": "NFL: our own number drives the simulated game",
-   "today": "the board copies the market's spread and total; ours is only logged. Total misses by 13.17 against the close's 12.91",
+   "today": "the board copies the market's spread and total; ours is only printed beside it (181.2 own_game.md: 14 of 29 winners 5 points of chance or more apart). Ours misses margins by 12.68, the close 12.41; totals 13.17 v 12.91",
    "exit": "one game priced at our centre: sides, totals, alternates, players; totals better than today's",
    "needs": [
     "S-181.2"
@@ -190,8 +198,8 @@
    "status": "NEXT",
    "area": "NHL",
    "pillar": "DEPTH",
-   "subject": "NHL game price: goalie, rest, special teams",
-   "today": "winner level with Kalshi (.6796 v .6819); total .354 goals away (12_EXPLORATORY/nhl_price_179/RESULT_W179_3.md)",
+   "subject": "NHL game price and star assists: goalie, rest, the spread of totals",
+   "today": "winner level with Kalshi; total .354 goals away; one of three period links out of range because the total's spread is wrong; top-30 assists .617 expected v .729 real (12_EXPLORATORY/nhl_181/RESULT_W181_3.md)",
    "exit": "totals clearly better on results; the five biggest causes of the gap named",
    "needs": [],
    "then": "works: hockey is the first sport level with Kalshi on the whole board. Fails: the cause list says what data we lack",
@@ -216,8 +224,8 @@
    "status": "NEXT",
    "area": "ALL",
    "pillar": "BREADTH",
-   "subject": "Parlays second step: hockey pairs, three sports together, the 11 cells",
-   "today": "0 of 11 multi-game and cross cells log (registry)",
+   "subject": "Parlays second step: fix the simulated links, hockey pairs, three legs, the 11 cells",
+   "today": "12 pairs priced from history; our simulation puts two teammates' receiving yards 6.1c above multiplying, history says 0.5c below (GG-2189); 0 of 11 multi-game and cross cells log",
    "exit": "the ready parlay cells log every night with a pair status on each row",
    "needs": [
     "S-181.6"
@@ -231,8 +239,8 @@
    "status": "NEXT",
    "area": "NBA",
    "pillar": "DEPTH",
-   "subject": "NBA totals and threes",
-   "today": "totals have no Kalshi ruler yet (179.1); threes were the one prop that failed 180.1",
+   "subject": "NBA: why the morning price beats the report price, team record, totals and threes",
+   "today": "a price with nobody ruled out (13.575) beats the one that reads the report (13.674), unexplained; we underrate good teams in March (20% of the squared gap); totals have no Kalshi ruler; threes fail",
    "exit": "totals clearly better on results, with a ruler; threes pass",
    "needs": [
     "S-181.1"
@@ -309,7 +317,7 @@
    "area": "MLB",
    "pillar": "DEPTH",
    "subject": "MLB ready for Opening Day",
-   "today": "9 items on the March list, due 03-18; Opening Day 03-25 (unverified)",
+   "today": "9 items on the March list, due 03-18; expected lineup and starter built (181.8); batting spot worse than 'last nine against the same hand'; Opening Day 03-25 (unverified)",
    "exit": "the challenger prices a spring game from that morning's data on the server, inside memory; Earl rules on the test",
    "needs": [
     "S-181.8"
@@ -375,6 +383,21 @@
    "then": "the window's own, not a terminal's",
    "el": "EL-08",
    "order": 24
+  },
+  {
+   "id": "S-17",
+   "status": "LATER",
+   "area": "NFL",
+   "pillar": "DEPTH",
+   "subject": "What a quarterback change is worth, with the day it was announced",
+   "today": "games with a change miss by 14.72 v 13.90; naming the starter right moved it 0.12 (12_EXPLORATORY/nfl_passer_181/RESULT_W181_2.md)",
+   "exit": "change games clearly closer to results; announcements dated for 2022 to 2026",
+   "needs": [
+    "a dated, permitted source of starter announcements (ask Muse)"
+   ],
+   "then": "off-season work if the source is found; otherwise it stays a known miss",
+   "el": "EL-11",
+   "order": 25
   }
  ],
  "tickets": [

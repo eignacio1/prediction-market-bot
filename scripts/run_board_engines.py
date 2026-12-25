@@ -46,6 +46,37 @@ QUOTE_SERIES = {"nfl": ("KXNFLGAME", "KXNFLSPREAD", "KXNFLTOTAL", "KXNFLTEAMTOTA
                         "KXNBABLK", "KXNBAPRA", "KXNBAWINMARGIN"),
                 "nhl": ("KXNHLGAME", "KXNHLSPREAD", "KXNHLTOTAL", "KXNHLTEAMTOTAL", "KXNHLPTS", "KXNHLGOAL", "KXNHLAST", "KXNHLSAVES")}
 EXIT_NO_ROOM = 75
+# every series ``board_draws/legs.py`` can price (W181.5: here, not in the challenger, so a numpy-free parent can name them)
+GAME_FAMILIES = ("GAME", "SPREAD", "TOTAL", "TEAMTOTAL")
+MARGIN_SPORTS = ("nfl", "nba")                 # W180.6: win margin parses and prices for these two (legs.WINMARGIN_SETTLED)
+PERIODS = {"nba": ("1H", "2H", "1Q", "2Q", "3Q", "4Q"), "nfl": ("1H", "2H", "1Q", "2Q", "3Q", "4Q"), "nhl": ("1P", "2P", "3P"), "mlb": ("F3", "F5", "F7")}
+GAME_QUOTES_SWITCH = "PM_BOARD_GAME_QUOTES"    # W181.5: "on" = write each game's latest quotes to a small file the near-start run reads. Default OFF
+
+
+def board_series(sport: str) -> list:
+    """Every series ``legs.py`` can price for ``sport``: game families, their period variants, and the player stat series."""
+    from prediction_market_bot.board_draws import legs as L
+    pre = "KX" + sport.upper()
+    out = [pre + f for f in GAME_FAMILIES]
+    out += [pre + p + f for p in PERIODS.get(sport, ()) for f in GAME_FAMILIES[1:]]
+    out += [pre + s for s in L.PLAYER_SERIES.get(sport, {})]
+    out += [pre + "WINMARGIN"] if sport in MARGIN_SPORTS else []
+    return out
+
+
+def step_env(environ) -> dict:
+    """The environment every board step runs in (the morning run and the near-start run price with the same switches)."""
+    env = dict(environ, PM_BOARD_CHALLENGER="on", PM_BOARD_PROP_SHAPES="on")   # this runner IS their schedule; installing it is the switch
+    # ON 2026-12-25, operator 02:06 PT "yes -- proceed with recommendations" (items 2 and 3): the W179.1 NBA price and the W179.3 NHL price. Challenger rows
+    # only, no orders. Peaks measured on the box first: NBA 238 MB, NHL 172 MB of 300 (box 20261225T1026Z / 1027Z). TURN OFF = delete the key; .env wins.
+    for k in ("PM_NBA_WHO_PLAYS", "PM_NBA_SEASON_SHIFTS", "PM_NHL_TEAM_FORM"):
+        env.setdefault(k, "on")
+    # ON 2026-12-25, operator 11:13 PT "Yes to both": Wave 180's football players, winning margins and our own number (a stamp). Box dry run 240 MB of 300.
+    # Approved but NOT on, no room yet (backlog S-01): PM_NHL_PLAYER_DRAWS + PM_NHL_PLAYER_USAGE (290 of 300), PM_BOARD_FACTS + PM_PROPS_CONTEXT (196 to 250 of 200).
+    for k, v in (("PM_NFL_PLAYER_USAGE", "on"), ("PM_NFL_SIM_V4", "on"), ("PM_NFL_GAME_RATING", "1")):
+        env.setdefault(k, v)
+    env["PYTHONPATH"] = os.pathsep.join(p for p in (str(ROOT / "src"), str(ROOT), env.get("PYTHONPATH")) if p)
+    return env
 
 
 def _peak_mb() -> float:
@@ -170,6 +201,7 @@ def run_sport(sport: str, a, env: dict, emit, runner=subprocess.run) -> str:
         return "no_slate"
     with tempfile.TemporaryDirectory(prefix="board_engines_") as view:
         slate_view(a.draws_root, sport, dates, view)
+        before = os.path.getsize(a.ledger) if os.path.exists(a.ledger) else 0
         rec = run_step(sport, "challenge", str(ROOT / "scripts" / "run_board_challenger.py"),
                        ["--board", "--sport", sport, "--draws-root", view, "--quote-root", a.quote_root, "--out", a.ledger], env, runner)
     out = rec.get("out") or {}
@@ -177,6 +209,12 @@ def run_sport(sport: str, a, env: dict, emit, runner=subprocess.run) -> str:
                prop_status=out.get("prop_status"), errors=out.get("errors"))
     if rec["status"] == "ok" and not rec["rows"]:
         rec["status"] = "failed:no_rows"
+    if rec["status"] == "ok" and env.get(GAME_QUOTES_SWITCH, "").strip().lower() == "on":
+        try:
+            import run_board_near_start as N
+            rec["game_quote_files"] = N.save_quotes(a.ledger, before, a.state_root)
+        except Exception as e:  # noqa: BLE001  (the rows are written; a missing quote file only costs the later move)
+            rec["game_quote_files"] = f"failed:{type(e).__name__}"
     emit(rec)
     return "ok" if rec["status"] == "ok" else "failed"
 
@@ -206,6 +244,7 @@ def main(argv=None, runner=subprocess.run) -> int:
     ap.add_argument("--quote-root", default=str(ROOT / "exp_output" / "PRICE_ARCHIVE"))
     ap.add_argument("--ledger", default=str(ROOT / "exp_output" / "BOARD_CHALLENGER" / "BOARD_CHALLENGER.jsonl"))
     ap.add_argument("--log", default=str(ROOT / LOG))
+    ap.add_argument("--state-root", default=str(ROOT / "exp_output" / "BOARD_NEAR"))
     ap.add_argument("--read", action="store_true", help="print rows per sport per slate from the run log; runs nothing")
     ap.add_argument("--days", type=float, default=3.0)
     a = ap.parse_args(argv)
@@ -219,16 +258,7 @@ def main(argv=None, runner=subprocess.run) -> int:
     if set(sports) - set(SPORTS):
         ap.error(f"--sports takes {','.join(SPORTS)}")
     run_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    env = dict(os.environ, PM_BOARD_CHALLENGER="on", PM_BOARD_PROP_SHAPES="on")   # this runner IS their schedule; installing it is the switch
-    # ON 2026-12-25, operator 02:06 PT "yes -- proceed with recommendations" (items 2 and 3): the W179.1 NBA price and the W179.3 NHL price. Challenger rows
-    # only, no orders. Peaks measured on the box first: NBA 238 MB, NHL 172 MB of 300 (box 20261225T1026Z / 1027Z). TURN OFF = delete the key; .env wins.
-    for k in ("PM_NBA_WHO_PLAYS", "PM_NBA_SEASON_SHIFTS", "PM_NHL_TEAM_FORM"):
-        env.setdefault(k, "on")
-    # ON 2026-12-25, operator 11:13 PT "Yes to both": Wave 180's football players, winning margins and our own number (a stamp). Box dry run 240 MB of 300.
-    # Approved but NOT on, no room yet (backlog S-01): PM_NHL_PLAYER_DRAWS + PM_NHL_PLAYER_USAGE (290 of 300), PM_BOARD_FACTS + PM_PROPS_CONTEXT (196 to 250 of 200).
-    for k, v in (("PM_NFL_PLAYER_USAGE", "on"), ("PM_NFL_SIM_V4", "on"), ("PM_NFL_GAME_RATING", "1")):
-        env.setdefault(k, v)
-    env["PYTHONPATH"] = os.pathsep.join(p for p in (str(ROOT / "src"), str(ROOT), env.get("PYTHONPATH")) if p)
+    env = step_env(os.environ)
 
     def emit(rec):
         line = json.dumps(dict(rec, event="BOARD_ENGINES_STEP", run_at=run_at), sort_keys=True, default=str)

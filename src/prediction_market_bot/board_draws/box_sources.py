@@ -228,6 +228,7 @@ class NbaBoxSource:
                          "rosters": ["props C2 forecaster over box.json", min(box_ts, as_of).isoformat()]}
         from prediction_market_bot.nba_engine import season_shifts as SS
         tonight = tonight_news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
+        tonight, blind = WP.without_report(tonight)                  # W181.1, PM_NBA_NO_REPORT_PRICE: a price before the report
         if SS.enabled():
             self._tonight = tonight                                  # W180.1: the ``credit`` piece reads the same two feeds
             try:
@@ -243,7 +244,9 @@ class NbaBoxSource:
                 rec["season"]["why"] += f"; season coefficients not loaded, frozen used ({type(e).__name__})"
             rec["stamps"]["season_shifts"] = [f"margin {got['margin']:+.2f} total {got['total']:+.2f}; {got['why']}", as_of.isoformat()]
         inp, model, meta = WP.compose(rec, prior, tonight, as_of, table)
-        rec["p"] = meta.get("p")                                       # None: no report yet, so any report re-prices the game
+        rec["p"] = None if blind else meta.get("p")                    # None: no report yet, so any report re-prices the game
+        if blind and inp is not None:                                   # the row says so; the late pass rebuilds stamps without it
+            inp.stamps["report_state"] = (WP.NO_REPORT, as_of)
         self.late[game.game_key] = rec
         if inp is None:
             return None
@@ -456,9 +459,10 @@ class NhlBoxSource:
     def _muse_rows(self, date: str) -> list:
         import glob
         d = self.muse_dir
-        if not d:
+        if not d:   # GG-2188: the refreshed folder first; NHL_MUSE_DIR is pinned to H-DEPTH-NHL-1's frozen files and must stay there
+            from prediction_market_bot.archive_intake.snapshots import vendored_dir
             from prediction_market_bot.decision_trees.filters.nhl_depth import muse_dir
-            d = muse_dir() or ""
+            d = str(vendored_dir("nhl", kind="goalies") or "") or muse_dir() or ""
         if not d or not Path(d).is_dir():
             return []
         out = []

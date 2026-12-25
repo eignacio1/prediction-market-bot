@@ -1,0 +1,178 @@
+{
+ "nba": {
+  "beta": 1.351,
+  "se": 0.213,
+  "lo": 0.916,
+  "hi": 1.74,
+  "p": 2.2681943391116522e-10,
+  "rows": 73636,
+  "games": 1265,
+  "rms_d": 0.0225,
+  "picked": {
+   "ridge": 1000,
+   "singles_trees": null,
+   "combo_trees": [
+    3,
+    200,
+    25
+   ],
+   "choose_gain_sq": 6.978,
+   "facts": [
+    "f_role",
+    "f_diet",
+    "f_minutes",
+    "f_minutes_trend",
+    "f_mates_out_min",
+    "f_same_role_out_min",
+    "f_stars_out",
+    "f_opp",
+    "f_home",
+    "f_rest",
+    "f_opp_rest",
+    "f_games_played"
+   ]
+  },
+  "by_stat": {
+   "assists": {
+    "beta": 0.845,
+    "se": 0.292,
+    "lo": 0.267,
+    "hi": 1.392,
+    "p": 0.003815295522125741,
+    "rows": 18409,
+    "games": 1265,
+    "rms_d": 0.0268
+   },
+   "points": {
+    "beta": 1.79,
+    "se": 0.339,
+    "lo": 1.103,
+    "hi": 2.425,
+    "p": 1.3163781045605665e-07,
+    "rows": 18409,
+    "games": 1265,
+    "rms_d": 0.0262
+   },
+   "rebounds": {
+    "beta": 1.181,
+    "se": 0.412,
+    "lo": 0.369,
+    "hi": 1.98,
+    "p": 0.00417366455186914,
+    "rows": 18409,
+    "games": 1265,
+    "rms_d": 0.0177
+   },
+   "threes": {
+    "beta": 1.724,
+    "se": 0.398,
+    "lo": 0.955,
+    "hi": 2.514,
+    "p": 1.4772812068183648e-05,
+    "rows": 18409,
+    "games": 1265,
+    "rms_d": 0.0175
+   }
+  },
+  "sq_error": {
+   "m0": 1.06526,
+   "m1": 1.05995,
+   "m2": 1.05906
+  },
+  "shuffle": {
+   "runs": 20,
+   "above_zero": 7,
+   "median_beta": 0.602
+  },
+  "p_holm": 4.5363886782233043e-10,
+  "passes": false
+ },
+ "nfl": {
+  "beta": 0.724,
+  "se": 0.341,
+  "lo": 0.053,
+  "hi": 1.384,
+  "p": 0.034069255446634576,
+  "rows": 18916,
+  "games": 380,
+  "rms_d": 0.0242,
+  "picked": {
+   "ridge": 1000,
+   "singles_trees": null,
+   "combo_trees": [
+    2,
+    200,
+    25
+   ],
+   "choose_gain_sq": -10.138,
+   "facts": [
+    "f_position",
+    "f_depth",
+    "f_adot",
+    "f_rush_share",
+    "f_mate_out",
+    "f_opp",
+    "f_spread",
+    "f_total",
+    "f_home",
+    "f_rest",
+    "f_roofed",
+    "f_backup_qb"
+   ]
+  },
+  "by_stat": {
+   "passyd": {
+    "beta": 1.235,
+    "se": 0.482,
+    "lo": 0.355,
+    "hi": 2.199,
+    "p": 0.010428309895691426,
+    "rows": 690,
+    "games": 374,
+    "rms_d": 0.0743
+   },
+   "rec": {
+    "beta": 0.075,
+    "se": 0.644,
+    "lo": -1.138,
+    "hi": 1.313,
+    "p": 0.9067000744877309,
+    "rows": 6948,
+    "games": 380,
+    "rms_d": 0.0197
+   },
+   "recyd": {
+    "beta": 0.42,
+    "se": 0.548,
+    "lo": -0.631,
+    "hi": 1.452,
+    "p": 0.4438757726019889,
+    "rows": 6948,
+    "games": 380,
+    "rms_d": 0.0214
+   },
+   "rushyd": {
+    "beta": 1.273,
+    "se": 0.748,
+    "lo": -0.2,
+    "hi": 2.718,
+    "p": 0.08879124723806572,
+    "rows": 4330,
+    "games": 380,
+    "rms_d": 0.018
+   }
+  },
+  "sq_error": {
+   "m0": 0.91798,
+   "m1": 0.91735,
+   "m2": 0.91714
+  },
+  "shuffle": {
+   "runs": 20,
+   "above_zero": 0,
+   "median_beta": 0.009
+  },
+  "p_holm": 0.034069255446634576,
+  "passes": true
+ }
+}

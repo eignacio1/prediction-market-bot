@@ -1,0 +1,208 @@
+{
+ "games": {
+  "all": 4855,
+  "from 1 Feb": 2001
+ },
+ "smallest_visible_gain_squared_points": {
+  "all": {
+   "new - today": 0.93,
+   "new - no_late": 0.15
+  },
+  "from 1 Feb": {
+   "new - today": 1.6,
+   "new - no_late": 0.37
+  }
+ },
+ "results": {
+  "all": {
+   "rmse": {
+    "today": 13.708,
+    "new": 13.696,
+    "no_late": 13.697,
+    "new_past": 13.697,
+    "no_worth": 13.723
+   },
+   "new - today": [
+    -0.327,
+    -0.978,
+    0.327
+   ],
+   "new - no_late": [
+    -0.013,
+    -0.121,
+    0.094
+   ],
+   "new_past - no_late": [
+    0.004,
+    -0.084,
+    0.092
+   ],
+   "no_late - no_worth": [
+    -0.711,
+    -1.304,
+    -0.104
+   ],
+   "no_worth - today": [
+    0.397,
+    0.115,
+    0.676
+   ]
+  },
+  "from 1 Feb": {
+   "rmse": {
+    "today": 13.88,
+    "new": 13.836,
+    "no_late": 13.837,
+    "new_past": 13.837,
+    "no_worth": 13.905
+   },
+   "new - today": [
+    -1.205,
+    -2.286,
+    -0.052
+   ],
+   "new - no_late": [
+    -0.032,
+    -0.29,
+    0.229
+   ],
+   "new_past - no_late": [
+    -0.005,
+    -0.221,
+    0.209
+   ],
+   "no_late - no_worth": [
+    -1.867,
+    -2.873,
+    -0.848
+   ],
+   "no_worth - today": [
+    0.694,
+    0.195,
+    1.195
+   ]
+  }
+ },
+ "looks_p": {
+  "new vs today, all": 0.3224,
+  "new vs today, from Feb": 0.0392,
+  "late piece own, from Feb": 0.8342
+ },
+ "looks_holm": {
+  "new vs today, all": {
+   "p": 0.3224,
+   "p_adj": 0.6448,
+   "reject": false
+  },
+  "new vs today, from Feb": {
+   "p": 0.0392,
+   "p_adj": 0.1176,
+   "reject": false
+  },
+  "late piece own, from Feb": {
+   "p": 0.8342,
+   "p_adj": 0.8342,
+   "reject": false
+  }
+ },
+ "by_season": {
+  "2023": {
+   "new": 1.171,
+   "no_late": 1.097
+  },
+  "2024": {
+   "new": -0.235,
+   "no_late": -0.175
+  },
+  "2025": {
+   "new": -1.044,
+   "no_late": -0.964
+  },
+  "2026": {
+   "new": -1.202,
+   "no_late": -1.216
+  }
+ },
+ "gap_to_kalshi": {
+  "1": {
+   "today": 2.15,
+   "new": 2.09
+  },
+  "2": {
+   "today": 3.36,
+   "new": 3.2
+  },
+  "3": {
+   "today": 3.31,
+   "new": 2.95
+  },
+  "4": {
+   "today": 4.11,
+   "new": 3.62
+  },
+  "12": {
+   "today": 2.28,
+   "new": 2.09
+  },
+  "all": {
+   "today": 2.92,
+   "new": 2.68
+  }
+ },
+ "weights_all_seasons": {
+  "form": 0.595,
+  "stakes": 0.77,
+  "home_b2b": -2.317,
+  "away_b2b": 1.993,
+  "worth": 0.586,
+  "late": 14.751
+ },
+ "weights_by_held_out_season": {
+  "2023": {
+   "form": 0.612,
+   "stakes": 1.001,
+   "home_b2b": -2.735,
+   "away_b2b": 1.842,
+   "worth": 0.634,
+   "late": 17.913
+  },
+  "2024": {
+   "form": 0.581,
+   "stakes": 0.678,
+   "home_b2b": -2.212,
+   "away_b2b": 1.785,
+   "worth": 0.646,
+   "late": 13.489
+  },
+  "2025": {
+   "form": 0.602,
+   "stakes": 0.691,
+   "home_b2b": -2.006,
+   "away_b2b": 1.84,
+   "worth": 0.546,
+   "late": 11.004
+  },
+  "2026": {
+   "form": 0.588,
+   "stakes": 0.755,
+   "home_b2b": -2.276,
+   "away_b2b": 2.498,
+   "worth": 0.499,
+   "late": 16.929
+  }
+ },
+ "late_table": {
+  "april|high|b2b": 0.925,
+  "april|high|rested": 0.99,
+  "april|low|b2b": 0.952,
+  "april|low|rested": 0.86,
+  "april|middle|b2b": 0.981,
+  "april|middle|rested": 0.986,
+  "feb-mar|high|b2b": 0.964,
+  "feb-mar|high|rested": 0.989,
+  "feb-mar|low|b2b": 0.897,
+  "feb-mar|low|rested": 0.935,
+  "feb-mar|middle|b2b": 0.983,
+  "feb-mar|middle|rested": 0.993
+ }
+}

@@ -35,10 +35,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from prediction_market_bot.board_draws import challenger as C  # noqa: E402
 from prediction_market_bot.board_draws import legs as L  # noqa: E402
+from prediction_market_bot.board_draws import pairs as PAIRS  # noqa: E402
 from prediction_market_bot.board_draws import price as P  # noqa: E402
 from prediction_market_bot.board_draws import store  # noqa: E402
 
 SWITCH = "PM_POT_OF_GOLD"
+PAIR_SWITCH = "PM_POG_PAIR_PRICE"   # W181.6, default OFF: add the tested pair price (board_draws/pairs.py) to the row's ``rule`` block
+MAX_LEG_SPREAD = 0.10              # a leg's own book wider than this is no quote
 MODEL_ID = "pot_of_gold_w163_1"
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 PAGE_SIZE = 250                  # same page size the old writers settled on (W134.1, GG-2014: peak RSS)
@@ -52,6 +55,20 @@ SHAPES = ("engine", "standin")
 
 def enabled() -> bool:
     return os.environ.get(SWITCH, "off").strip().lower() in ("on", "1", "true")
+
+
+def pair_enabled() -> bool:
+    return os.environ.get(PAIR_SWITCH, "off").strip().lower() in ("on", "1", "true")
+
+
+def archive_mids(quote_root: str):
+    """``mids_for(tickers, ts) -> {ticker: mid}`` from the price archive: each leg's own two-sided book, at most ANCHOR_MAX_AGE_S old."""
+    from prediction_market_bot.board_draws import quotes as Q
+
+    def fn(tickers, ts):
+        return {q.ticker: (q.yes_bid + q.yes_ask) / 2 for q in Q.quotes_at(tickers, ts, max_age_s=ANCHOR_MAX_AGE_S, root=quote_root)
+                if q.yes_bid is not None and q.yes_ask is not None and q.yes_bid > 0 and q.yes_ask < 1 and q.yes_ask - q.yes_bid <= MAX_LEG_SPREAD + 1e-9}
+    return fn
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ pricing
@@ -221,7 +238,7 @@ class GameCache:
         return self.d[gk]
 
 
-def price_combo_row(m: dict, cache: GameCache, *, shape: str, joint_version: str, ts: str, tip_for, window, skipped: Counter):
+def price_combo_row(m: dict, cache: GameCache, *, shape: str, joint_version: str, ts: str, tip_for, window, skipped: Counter, mids_for=None):
     """-> (row, adapter) or None (counted in ``skipped``). ``adapter`` is the combo_rfq_demo row shape, built from the routed (anchored) p."""
     combo = L.parse_combo(m)
     if combo.n_unparsed or not combo.games:
@@ -258,6 +275,10 @@ def price_combo_row(m: dict, cache: GameCache, *, shape: str, joint_version: str
     routed = (a_eng if shape == "engine" else a_std)
     q = quote_of(m)
     rule = entry_rule(routed["p_all"], q["yes_bid"], q["yes_ask"])
+    if mids_for is not None:
+        legs = row_legs(m)
+        pp = PAIRS.price(legs, mids_for([t for t, _ in legs], ts))
+        rule = {**rule, "pair_price": {**pp, "price_asked": q["yes_ask"]}}
     series = combo.collection
     row = C.build_combo_row(
         ticker=combo.ticker, collection=series, game_keys=list(combo.games), legs=[(l.ticker, "yes" if l.yes else "no") for l in combo.legs],
@@ -320,7 +341,7 @@ def ask_rfqs(client, pairs: list, combos: dict, now: datetime, out_dir: Path, **
 
 
 def run(combos: list, draws_for, anchor_fn, tip_for, now: datetime, *, shape: str = "engine", joint_version: str = "base", window=None, client=None,
-        out_dir: Path | None = None, rfq_kw: dict | None = None) -> tuple:
+        out_dir: Path | None = None, rfq_kw: dict | None = None, mids_for=None) -> tuple:
     """Pure-ish core (tested). -> (rows, summary). ``client`` None = no RFQ asked (status not_requested / rfq_off)."""
     if shape not in SHAPES:
         raise ValueError(f"shape must be one of {SHAPES}")
@@ -340,7 +361,7 @@ def run(combos: list, draws_for, anchor_fn, tip_for, now: datetime, *, shape: st
         if len(pairs) >= MAX_ROWS:
             skipped["capped"] += 1
             continue
-        r = price_combo_row(m, cache, shape=shape, joint_version=joint_version, ts=ts, tip_for=tip_for, window=window, skipped=skipped)
+        r = price_combo_row(m, cache, shape=shape, joint_version=joint_version, ts=ts, tip_for=tip_for, window=window, skipped=skipped, mids_for=mids_for)
         if r:
             pairs.append(r)
             byt[m["ticker"]] = m
@@ -353,6 +374,8 @@ def run(combos: list, draws_for, anchor_fn, tip_for, now: datetime, *, shape: st
         for r, _ in pairs:
             r["rfq"] = _rfq("not_requested", "rfq_off")
     summary["rfq_status"] = dict(Counter(r["rfq"]["status"] for r, _ in pairs))
+    if mids_for is not None:
+        summary["pair_price"] = dict(Counter(r["rule"]["pair_price"]["reason"] or r["rule"]["pair_price"]["status"] for r, _ in pairs))
     return [r for r, _ in pairs], summary
 
 
@@ -408,7 +431,8 @@ def main(argv=None) -> int:
     def tip_for(gk):
         t = tips.get(gk)
         return None if t is None else datetime.fromisoformat(t.replace("Z", "+00:00"))
-    rows, summary = run(combos, lambda gk: store.load(a.draws_root, gk), anchor_fn, tip_for, now, shape=a.shape, joint_version=a.joint_version, client=client)
+    rows, summary = run(combos, lambda gk: store.load(a.draws_root, gk), anchor_fn, tip_for, now, shape=a.shape, joint_version=a.joint_version, client=client,
+                        mids_for=archive_mids(a.quote_root) if pair_enabled() else None)
     if not a.dry_run:
         w = C.append_jsonl(a.out)
         for r in rows:

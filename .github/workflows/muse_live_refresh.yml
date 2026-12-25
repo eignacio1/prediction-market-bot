@@ -7,18 +7,32 @@ name: Muse Live Refresh
 # From 2026-12-23 Muse's goalies land about 23:30Z and NBA lineups about 23:45Z; this fires at 23:52Z (off :00/:30, GG-477; it was 22:37Z,
 # before both) and again at 04:37Z for the late files. GitHub starts these late (1 to 8 h seen 12-21 / 12-22), so do not rely on it pre-game.
 # No secret -> one line saying so, exit 0. Nothing reads live/ on the box until its family is in PM_MUSE_SNAPSHOT_FAMILIES.
+# W181.7: GitHub's schedule cannot deliver news on time (nba_ir_relay.yml asks for ~76 starts a day and got 2 to 6, median gap 6 h, last 100
+# scheduled runs to 12-25), and a workflow_dispatch starts in seconds. So the poller below is ONE run that looks every SCHEDULE_POLL minutes
+# for 5.5 h and then starts its successor; the schedule only revives a broken chain. It is OFF. To turn it on, apply the four lines marked
+# "POLLER ON" together (leaving the old crons in would let a one-shot run displace the waiting successor and end the chain). Cost: public
+# repo, no charge; it holds one runner all day, which GitHub may dislike (untested). It commits only when a .jsonl changed or the copied
+# heartbeat is 12 h old. The server is not involved and holds nothing new.
 # Registry: RUNTIME_REGISTRY.toml "workflow|muse_live_refresh.yml". Alarm: scripts/muse_freshness.py (governance scan).
 
 on:
   schedule:
     - cron: '52 23 * * *'
     - cron: '37 4 * * *'
+    # POLLER ON (1 of 4): delete the two crons above and use these, which only revive the chain
+    # - cron: '7 8 * * *'
+    # - cron: '7 14 * * *'
   workflow_dispatch:
     inputs:
       families:
         description: 'sport:kind list (blank = every registered family)'
         required: false
         default: ''
+        type: string
+      poll_minutes:
+        description: 'look again every N minutes and chain (0 = one copy and stop)'
+        required: false
+        default: '0'
         type: string
 
 concurrency:
@@ -27,14 +41,17 @@ concurrency:
 
 permissions:
   contents: write
+  # POLLER ON (2 of 4): lets a run start its successor
+  # actions: write
 
 env:
+  SCHEDULE_POLL: '0'   # POLLER ON (3 of 4): '10'
   LIVE_DIR: qualitative_data/archive_vendor/snapshots/live
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 15   # POLLER ON (4 of 4): 360
     steps:
       - name: Token present?
         id: gate
@@ -92,6 +109,45 @@ jobs:
             sleep $((i * 5))
           done
           echo "push failed after 4 attempts"; exit 1
+
+      - name: Keep looking, then start the successor
+        if: steps.gate.outputs.active == 'true'
+        env:
+          INPUT_POLL: ${{ inputs.poll_minutes }}
+          GH_TOKEN: ${{ secrets.ARCHIVE_READ_TOKEN }}
+          DISPATCH_TOKEN: ${{ github.token }}
+          FAMILIES: ${{ inputs.families }}
+        run: |
+          POLL="$INPUT_POLL"
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then POLL="$SCHEDULE_POLL"; fi
+          case "$POLL" in ''|0|*[!0-9]*) echo "poller off"; exit 0 ;; esac
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ARGS=(--live)
+          [ -n "$FAMILIES" ] && ARGS+=(--families "$FAMILIES")
+          refused=0
+          end=$(( SECONDS + 19800 ))
+          while [ "$SECONDS" -lt "$end" ]; do
+            sleep $(( POLL * 60 ))
+            git reset -q && git checkout -q -- "$LIVE_DIR" && git clean -fdq "$LIVE_DIR"
+            git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; continue; }
+            rc=0; python3 scripts/muse_snapshot_vendor.py "${ARGS[@]}" || rc=$?
+            [ "$rc" = "3" ] && refused=1
+            [ "$rc" = "0" ] || [ "$rc" = "3" ] || continue
+            python3 scripts/muse_snapshot_vendor.py --verify || continue
+            [ "$(du -sk "$LIVE_DIR" | cut -f1)" -le 12000 ] || { echo "live/ is over 12 MB"; refused=1; continue; }
+            git add -A "$LIVE_DIR"
+            if ! git diff --cached --name-only | grep -q '\.jsonl$'; then
+              old=$(git show "HEAD:$LIVE_DIR/HEARTBEAT.json" | python3 -c 'import datetime as d,json,sys; t=d.datetime.fromisoformat(json.load(sys.stdin)["fetched_at_utc"].replace("Z","+00:00")); print(int((d.datetime.now(d.timezone.utc)-t).total_seconds()>43200))')
+              [ "$old" = "1" ] || continue
+            fi
+            git diff --cached --quiet && continue
+            git commit -q -m "Muse live: poll $(date -u +%Y-%m-%dT%H:%MZ) (data-only)"
+            git pull -q --rebase origin main && git push -q origin HEAD:main || echo "push failed; next look retries"
+            git reset -q --hard origin/main
+          done
+          GH_TOKEN="$DISPATCH_TOKEN" gh workflow run muse_live_refresh.yml -f poll_minutes="$POLL" -f families="$FAMILIES"
+          [ "$refused" = "0" ]
 
       - name: Fail the run if anything was refused or broke
         if: steps.gate.outputs.active == 'true' && steps.refresh.outputs.rc != '0'

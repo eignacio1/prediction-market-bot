@@ -331,8 +331,13 @@ def main(argv=None) -> int:
                       now_utc=now, code_sha=code_sha(),
                       raw_filter=lambda m: F.parse_market_ticker(m.get("ticker", "")) is not None,
                       only_bands=({b.strip() for b in a.bands.split(",") if b.strip()} or None), on_row=None,
-                      props_for=_props_supply(games, pl), row_extra_for=row_extra)
+                      props_for=_props_supply(games, pl),
+                      row_extra_for=lambda t: {**(row_extra(t) if row_extra else {}), **fcv.row_note(t)})
         print(f"V2 ledger_dir={v_dir} written:", dict(rv["written"]))
+        why: dict = {}
+        for reason in fcv.skips.values():
+            why[reason] = why.get(reason, 0) + 1
+        print("V2 unpriced by reason:", why)
     failures = []
     for name, fn in (("C1", _run_c1), ("C2", _run_c2), ("S", _run_s), ("PAM5", _run_pam5), ("V2", _run_v2)):
         try:        # W139.1 / GG-2035: one challenger raising must not silence the ones after it (C2 took S and PAM5 down with it)
