@@ -164,7 +164,7 @@ END OF GAP BURNER
 
 ---
 
-## ▶ NOW — WAVE 181 · SW-12 · six blocks, 181.1-181.6
+## ▶ NOW — WAVE 181 · SW-12 · eight blocks, 181.1-181.8 (181.7 and 181.8 added 12-25 on Earl's 11:14 PT ask)
 
 > Operator, 12-25 02:51 PT: "hopefully you actually make a perfect wave next."
 
@@ -187,21 +187,23 @@ END OF GAP BURNER
 | 181.4 | Compound splits | Earl's vision since day one; the combination was never tested against its own single facts | the tree gets its second layer from facts that held up, or we know they do not |
 | 181.5 | The last hour before the start | the new board never looks after 6:30 AM; 17 of its cells cannot log | every market is priced again 4 to 8 hours out and in the last hour, on the memory we have |
 | 181.6 | Parlays, two to four legs | 1,606 same-game parlays in our sample; the top pair (two touchdown scorers) has no measured price | one price for the parlays people buy |
+| 181.7 | The news, every sport | 0 of 5 NBA and 0 of 11 hockey games had any injury news on the server on 12-25; with lineups wired in by hand, 4 of 4 NBA games moved, one by 4.9 points | every price knows who plays, with a time on it and an alarm |
+| 181.8 | MLB before the lineup is posted | the price reads the lineup that was played, so it cannot price a future game; hitters about 1 point too high | a morning baseball price, ready for March |
 
-**What it moves:** DEPTH engines (181.1 to 181.3), DEPTH factors and the tree (181.4), BREADTH and RUNNING (181.5), pot of gold (181.6). **What it leaves out, on purpose:** baseball (its March list is written and dated 03-18; it goes in by Wave 184), new order paths (no leaf has earned one), in-game bets (EL-07; the server has no memory for them in game hours yet), any test of betting our price against Kalshi: on 896 NBA games our disagreements were worth 7 cents on the dollar, not different from nothing (t 0.45).
+**What it moves:** DEPTH engines (181.1 to 181.3), DEPTH factors and the tree (181.4), BREADTH and RUNNING (181.5), pot of gold (181.6). **What it leaves out, on purpose:** new order paths (no leaf has earned one), in-game bets (EL-07; the server has no memory for them in game hours yet), any test of betting our price against Kalshi: on 896 NBA games our disagreements were worth 7 cents on the dollar, not different from nothing (t 0.45).
 **Pushback:** (1) 181.4 is the riskiest: earlier matchup ideas failed. Those tested one fact family at a time (16,762 and 18,409 player games) or cut small samples of bets. This one asks whether facts TOGETHER say more than the same facts one by one. A clean no stops us building branches; it closes only effects as large as the block can see. (2) If a terminal is short, skip 181.6: the props under those parlays are still improving. (3) 181.5 adds nothing to the server by itself; it hands the window a tested runner and its memory cost.
 **Connector:** the window: the switch list, 181.2's number into the server's weekly file, 181.5's run times after the memory read.
 **Directives:** D-01, D-04, D-06, D-07, D-08, D-09, D-11, D-28, D-34 to D-37.
 **Earl's list:** EL-04 (compound splits, SHRUNK, 181.4), EL-06 (PAM in every sport, SHRUNK, 181.4), EL-09 (parlays, SHRUNK, 181.6), EL-10 (pipes feeding each other, SHRUNK, 181.4, 181.5), EL-11 (181.1 to 181.3). Not moved: EL-03, EL-05, EL-07, EL-08 (the Syndicate32 teardown is mine and not started).
-**Audit:** read-only audit agent, 12-25, all six blocks and the main numbers, two passes. Found and fixed: three blocks could have moved live prices on merge (new rule above, new switches); the reason given for 181.4 was false (earlier tries were not small) and its rebuild was larger than written; 181.2's bar could not be reached on 147 games; a replay number was called live; the last-hour claim ignored the old models; parlay files belonged to a running job. Reproduced: the NBA gap by month, 3.78 and 3.47, t 0.45, .6796 and .6819, 12.4c to 10.0c, the main parlay counts. Not checked: the caches on the Mac, the server, build times.
+**Audit:** read-only audit agent, 12-25, all six blocks and the main numbers, two passes. Found and fixed: three blocks could have moved live prices on merge (new rule above, new switches); the reason given for 181.4 was false (earlier tries were not small) and its rebuild was larger than written; 181.2's bar could not be reached on 147 games; a replay number was called live; the last-hour claim ignored the old models; parlay files belonged to a running job. Reproduced: the NBA gap by month, 3.78 and 3.47, t 0.45, .6796 and .6819, 12.4c to 10.0c, the main parlay counts. 181.7 and 181.8 (added 12-25 11:14 PT): one pass, a dozen corrections: football's reader and the goalie probe already existed, the alarm could not have fired in time, the schedule would have gone live on merge, Kalshi's rule for a hitter who sits was wrong. Not checked: the caches on the Mac, the server, build times.
 **Already ours:** used: Wave 180's models and tables, the board's saved draws and its one decision path, `run_nba_late_reprice.py`, the W161 and W166 parlay work, 13,877 public parlays, the PAM files, October's quarterback features. Not used, on purpose: `leaf_map.json` as proof of anything (173.7), the reason score (177.2), selling long parlays (171.2), demo quotes as prices (169.1).
 
 **Pillars:** DEPTH (181.1, 181.2, 181.3, 181.4) · BREADTH (181.5, 181.6). No PLUMBING block.
 
 **Dependencies:** none. Every block starts now and needs nothing from another.
 
-**Rules for all six.** Hard Rule 17, `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`, `/session-end`. Start with the START line. Expert sheet before code. One declared version is judged; every other version tried is listed with its number. Everything ships OFF or logging only: no install, no order, Kelly 0. A pre-registration is a DRAFT.
-**Nothing live moves when you merge.** A file that a running job reads (code, weights or data) changes only behind a new switch, default OFF, with a test that OFF is byte-identical. Four blocks touch such files: 181.1, 181.2, 181.3, 181.5.
+**Rules for all eight.** Hard Rule 17, `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`, `/session-end`. Start with the START line. Expert sheet before code. One declared version is judged; every other version tried is listed with its number. Everything ships OFF or logging only: no install, no order, Kelly 0. A pre-registration is a DRAFT.
+**Nothing live moves when you merge.** A file that a running job reads (code, weights or data) changes only behind a new switch, default OFF, with a test that OFF is byte-identical. Five blocks touch such files: 181.1, 181.2, 181.3, 181.5, 181.7.
 **A number about our own system names the path it was measured on.** Re-measure the block's lead number first. If it does not reproduce, say so in the first line of the result and work from what you found.
 **Two rulers for a price.** (1) Results: the pass rule. (2) Kalshi's last pre-game price: reported beside it, before and after, never the verdict and never an input. Fit on earlier dates, grade on later ones.
 **Work fast without cutting corners:** SPEC first, then independent pulls and fits as parallel processes, one process writing each file; 50 games before 5,000; saved files before any pull. Wave 180's worktrees may still be on this Mac with their caches: read them, never write in them.
@@ -218,6 +220,8 @@ END OF GAP BURNER
 | 181.4 | new `src/prediction_market_bot/decision_trees/compound.py`, new `12_EXPLORATORY/compound_181/` |
 | 181.5 | `scripts/run_board_engines.py`, `scripts/run_board_challenger.py`, `scripts/run_nba_late_reprice.py`, `src/prediction_market_bot/board_draws/challenger.py`, new `scripts/run_board_near_start.py`, new `12_EXPLORATORY/near_start_181/` |
 | 181.6 | `scripts/run_pot_of_gold.py`, new `src/prediction_market_bot/board_draws/pairs.py`, new `12_EXPLORATORY/parlay_181/` |
+| 181.7 | `src/prediction_market_bot/archive_intake/snapshots.py`, `src/prediction_market_bot/nhl_engine/who_plays_nhl.py`, `src/prediction_market_bot/nba_engine/availability.py`, `.github/workflows/muse_live_refresh.yml`, `scripts/muse_check.py`, `scripts/muse_freshness.py`, `scripts/muse_snapshot_vendor.py`, `tests/test_w160_6_muse_live.py`, new `12_EXPLORATORY/news_181/` |
+| 181.8 | new `src/prediction_market_bot/mlb_engine/expected_lineup.py`, new `src/prediction_market_bot/mlb_engine/pa_rates_v2.py`, `scripts/run_mlb_challenger_2027.py`, new `12_EXPLORATORY/mlb_181/` |
 
 ---
 
@@ -446,6 +450,83 @@ If the NBA store takes too long: do the NFL pairs first, they are 1,137 of the 1
 Output: RESULT_W181_6.md, SPEC, the pair table, what buyers overpay, `pairs.py` with tests, the cell list.
 
 Handoff (/session-end): pairs priced before and after, error against multiplying, what buyers overpay by type, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W181.7 — THE NEWS: FROM ANNOUNCED TO PRICED, IN EVERY SPORT
+
+```
+W181.7 - DEPTH - MODEL: Sonnet - ~2.5 h
+START: scripts/new_session_worktree.sh "w181-7-news", cd into it, then: python3 scripts/session_start.py W181.7
+SUBJECT: Who plays tonight, delivered to the price
+BET TEST: none
+PURPOSE: DEPTH D1 (personnel) and RUNNING R1. Waves 177 to 180 built prices that move when a player is out. On 12-25 the window read what the server really used: no NBA game had an injury report (0 of 5; the league's site refuses our server), and no hockey game had an injury row (0 of 11). Muse saved NBA lineups at 16:32Z and again at 18:59Z (commit times in its archive); our copy job is set for 23:52Z and often runs hours late, after the games. The window copied them by hand at 19:15Z and wired them to the late NBA price: 4 of 4 games moved, Oklahoma City at Minnesota by 4.9 points. That reader now runs every 15 minutes; only the copy still depends on a hand. Do it properly, for every sport, so it never depends on a hand.
+EXPERT: the person who runs the injury desk at a sharp bookmaker; would reject a price with no time stamp on its news, a feed called live because a file exists, and one source with no alarm behind it.
+IF IT WORKS: for every game we can say what was announced, when it reached the server and which price used it, and a silent feed raises an alarm the same day. If a sport has no source we are allowed to use: the table says so, its price is marked "no news source", and Earl gets one plain choice.
+METHODS: M12 (follow one item end to end), M10 (known at the time), M9 (light on the server). Work as the leading expert in sports news operations.
+Inputs:
+- `src/prediction_market_bot/archive_intake/snapshots.py` (every feed, its readers and switches), `.github/workflows/muse_live_refresh.yml`, `scripts/muse_check.py`, `scripts/muse_freshness.py`. Repo read.
+- `qualitative_data/archive_vendor/snapshots/live/` (NBA lineups and referees, NFL inactives, practice and roles, NHL goalies), 11-11 to 12-25. In git.
+- Readers: `src/prediction_market_bot/nba_engine/availability.py`, `src/prediction_market_bot/nhl_engine/who_plays_nhl.py` (`injury_rows`), `src/prediction_market_bot/nfl_engine/player_layer.py` (`inactives_as_of`), `scripts/run_nba_late_reprice.py`. Repo read.
+- `02_ARCHITECTURE_DESIGN/DATA_SOURCES.toml` and DOCTRINE 8: what we may read and what refuses us. GG-1030 and GG-2174 in the gap logs. In git.
+- The free public NHL API (`api-web.nhle.com`, already used by the hockey store) and nflverse injuries (already captured on the server by `scripts/nfl_injury_snapshot.py`).
+
+Known limits: **a site that refuses the server is never routed around.** The league's injury PDFs come through a GitHub relay for a timing study only: no model may read them. Never clone or write to the private archive `eignacio1/sports-intel-archive`; the workflow reads it with its own secret. GitHub starts scheduled jobs late, by one to eight hours on the days we looked. Muse has a weekly budget and Earl sends its orders: you may list what to ask for, not ask. `who_plays.py` and the NBA part of `box_sources.py` are 181.1's; `run_board_engines.py` and the last-hour runner are 181.5's; the starting quarterback is 181.2's. Do not repeat what news is worth to a price (177.1 measured it). No install.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M9, M10, M12; the family table in `snapshots.py`; DOCTRINE 8.
+
+1. Expert sheet and SPEC (~15 min).
+2. The chain, measured (~35 min). One table, a row per sport and kind of news (injuries, lineups, goalie, inactives, quarterback, scratches): announced when, at the source when, in our repo when, on the server when, read by which price, switch on or off. Times from file stamps and commit times for the last 14 days. Mark the first broken link in each row.
+3. Hockey (~30 min). `injury_rows` in `who_plays_nhl.py` has never had a row: Muse has never delivered an `injuries` file (put it first on the Muse list). The public NHL API lists `scratches` in each game's `right-rail`: filled on a finished game, empty the day before. No games until 12-26 23:00Z, so you cannot see when it fills: build the rows from it on ten finished games, marked "publication time unknown", behind a new switch `PM_NHL_SCRATCHES` (new), OFF, because that file is live through team form. The window measures the timing on 12-26. Goalies are already covered by `scripts/nhl_goalie_source_probe.py`: use it, do not rebuild it.
+4. Football (~20 min). Already built: `nfl_availability` in `box_sources.py`, behind `PM_NFL_AVAILABILITY`, OFF. Inactives come out about 90 minutes before kickoff, after both daily runs. Replay two game days with the switch on, count matched and unmatched names, and say what reads the practice report (nothing does today). `box_sources.py` is 181.2's: read only.
+5. Getting it there in time (~35 min). The copy job must land a file within 30 minutes of Muse writing it, on game days, without a hand. Compare: more frequent schedule, a chain where each run starts the next, or the server asking. Choose by measured lateness and cost, and keep it at no cost. The server never reads the private archive and never holds a secret. Leave the new schedule commented out in the file: a workflow goes live on merge, and the window turns it on.
+6. The alarm (~20 min). Extend `scripts/muse_freshness.py` (today it alarms at 36 hours): one line per sport and day with the newest news item, its age against the first start, and the prices that used it. RED when a game day has games and no news two hours before the first start. The daily health check runs once, at 17Z, so propose an hourly line for this one, PAUSED. A test with an empty folder must go RED.
+7. Hand over (~10 min). The list of switches with their readers, what to ask Muse for (at most five lines), and the one choice for Earl if a sport has no permitted source.
+
+The bar: the table is complete with a measured time in every cell or "no source"; one real or replayed game day per sport goes from announcement to a stamped price through the normal path; the alarm fires on an empty day.
+If time runs short: cut step 4.
+
+Output: RESULT_W181_7.md in new `12_EXPLORATORY/news_181/`, SPEC, the chain table, the hockey reader, the copy job change, the alarm with tests, the Muse list.
+
+Handoff (/session-end): feeds that reach a price before and after, minutes from announced to priced by sport, what has no source, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W181.8 — BASEBALL: TOMORROW'S LINEUP, AND HOW OFTEN HE HITS
+
+```
+W181.8 - DEPTH - MODEL: Sonnet - ~2.5 h
+START: scripts/new_session_worktree.sh "w181-8-mlb", cd into it, then: python3 scripts/session_start.py W181.8
+SUBJECT: MLB price before the lineup is posted
+BET TEST: none
+PURPOSE: DEPTH D4 (MLB). The baseball price is built and frozen, and it cannot price a single future game: it reads the lineup that was played. Morning is when most baseball markets are open and no lineup exists. And after Wave 180 fixed the trips to the plate, hitters are still about 1 point of chance too high, no better than a plain level shift, because the chance of a hit or a strikeout each time up is off. Both are needed before March and neither needs a live game.
+EXPERT: the head of baseball projection at a professional betting group; would reject last night's lineup used as tomorrow's, a left-handed platoon bat priced as a full-time player, and a strikeout rate that ignores the pitcher in front of him.
+IF IT WORKS: in the morning the bot has a likely lineup and starter for each game, a price that knows how unsure that is, and hitters priced better than a level shift; when the real lineup comes, the same code re-prices. If the rates do not beat the level shift: the shift ships in the price, simply and openly, and the lineup part still goes in.
+METHODS: M2 (volume before rate; shrinkage), M1 (calibration by line), M6 (hitters add up to the team), M10 (nothing from the day itself). Work as the leading expert in baseball projection.
+Inputs:
+- `12_EXPLORATORY/mlb_180/` (`RESULT_W180_4.md`, `SPEC.md`, `run_players.py`, `score.py`, `judge.py`, `trips_2026.csv`, `frozen/`). In git.
+- `src/prediction_market_bot/mlb_engine/` (`challenger_2027.py`, `player_trips.py`, `pa_model.py`, `sim.py`, `lineup_aware.py`, `store.py`). Repo read. `scripts/run_mlb_challenger_2027.py`. Repo read.
+- The event store on this Mac at `~/mlb_store`, and 180.4's simulated games if its folder is still there. A full re-simulation is estimated at about 40 minutes in the background: start it early.
+- `12_EXPLORATORY/mlb_engine/RESULT_W160_3.md` (the first hitter calibration). In git.
+
+Known limits: EXP-MLBENGINE-SPLIT-2027 pins the engine files: import, never edit. The challenger's 2027 file is frozen by hash but its test is only a DRAFT: a better version is a NEW file and version beside it. 2026 has been judged twice: fit on 2024 and 2025, judge 2026 once, and say it is a third look. The league's Stats API refused the server on date ranges and answered single dates: the routes for March exist (`fetch_lineups` in `mlb_ingestion.py` and `fetch_game_starters`): name them in the March list, do not test them from the server. `challenger_2027.py` is import only. The live hits cell (T4M-PROJ) is not touched. Ballparks, home field and trips are done: do not refit them.
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2, M6, M10; RESULT_W180_4.md.
+
+1. Expert sheet and SPEC (~15 min). Reproduce the 2026 table: hit 1+ .011 too high, strikeout 1+ .016 too high, equal to a level shift.
+2. Tomorrow's pitcher (~20 min). Who starts, from the rotation and days of rest, with a chance attached; how long he goes. Graded against who did.
+3. Tomorrow's lineup (~40 min). From earlier games only: each player's chance to start and his likely spot, by the hand of tomorrow's starter, rest, day game after a night game, and recent use. Graded on 2026: starters named right, spots within one, against "same nine as last time".
+4. The rates (~45 min). `pa_model.py` already shrinks hitter and pitcher and splits by hand. What is new: the second and third time through the order, the league's level this month (earlier days only) instead of last year's, and refitted shrinkage. One declared version.
+5. Judge once (~25 min). 2026: the five hitter lines against 180.4's version AND against the level shift, corrected together, by game. Then the morning price (likely lineup) against the final price (real lineup): how much accuracy does waiting buy, on games and on hitters?
+6. Price it as unsure (~15 min). The morning price averages over likely lineups; a hitter is priced given that he starts and bats, because Kalshi settles the hits contract at fair market price when he does not (its KXMLBHIT notice; the other series were not checked: read them).
+7. Wire (~10 min). New `src/prediction_market_bot/mlb_engine/expected_lineup.py` and `pa_rates_v2.py`, a new challenger version beside the frozen one, one 2026 slate priced as of that morning, and the March list brought up to date.
+
+The bar, reported separately: the expected lineup beats "same nine as last time"; the rates beat the level shift on hits and strikeouts in 2026 with the interval clear; a slate prices using nothing from that day.
+If time runs short: cut step 6.
+
+Output: RESULT_W181_8.md in new `12_EXPLORATORY/mlb_181/`, SPEC, the lineup and starter tables, the rate table, both modules with tests, the slate.
+
+Handoff (/session-end): starters named right, hitter bias before and after against the level shift, what a morning price loses, what is left for March, what was not verified, the LIBRARY: line.
 END OF BLOCK
 ```
 
