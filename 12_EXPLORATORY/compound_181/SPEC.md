@@ -16,7 +16,7 @@ Does the third model (combinations) beat the second (single facts) on the held-o
 | Sport | Rows | Price mean | Price sd | Fit | Choose | Judge (once) |
 |---|---|---|---|---|---|---|
 | NBA | rows180.pkl (w180-1 cache, read only) | v2_{points, rebounds, assists, threes} | negative binomial with `size(r, sd_min, min_if)` | 2023-24 | 2024-25 | 2025-26 |
-| NFL | nfl_player_179/yardstick_rows.csv.gz | new_{rec, recyd, rushyd, passyd}, in-scope positions only | sd^2 = a*mu + b*mu^2 per stat, fit on fit seasons | 2022-23 | 2024 | 2025 and 2026 before 2026-11-01 |
+| NFL | nfl_player_179/yardstick_rows.csv.gz | new_{rec, recyd, rushyd, passyd}, in-scope positions only | sd^2 = c + a*mu + b*mu^2 per stat (all >= 0), fit on fit seasons | 2022-23 | 2024 | 2025 and 2026 before 2026-11-01 |
 
 The price was fit on NBA 2023-25 and NFL 2021-24, so fit and choose rows are in-sample for the price and judge rows are not. Judge seasons were read by earlier waves: held out of this fit, not unseen. No game on or after 2026-11-01. NHL and MLB are left out: no saved player rows on this Mac.
 
@@ -27,11 +27,11 @@ NFL: position; depth rank by earlier usage; depth of target (earlier games); sha
 
 Spread and total are the game's closing line from nflverse, public before kickoff. No Kalshi price is an input. No opponent defensive-anchor type is used and H-DEPTH-PAM-5's table is not read.
 
-## Models (per sport; stats stacked, facts shared, stat is a column)
+## Models (per sport; every model is fit per stat, with the same 12 facts)
 - M0: a level shift per stat (in every model).
-- M1: M0 + ridge on each fact's bins (up to 5), per stat. Penalty from {10, 30, 100, 300, 1000} on the choose season.
-- M2: M1 + boosted trees on M1's residual, stat allowed as a split: depth {2,3,4}, learning rate 0.02, minimum leaf {200, 500}, rounds {50..600}. Picked on the choose season; at least 50 rounds, so the judge always has a correction to read.
-- Then M1 and M2 are refit on fit + choose with the picked settings.
+- M1, single facts: ridge on each fact's bins (up to 5), penalty from {10, 30, 100, 300, 1000}; then boosted one-split trees on what is left (learning rate 0.02, minimum leaf {200, 500}, rounds {0..600 by 50}).
+- M2: M1 + boosted trees of depth {2,3,4} on M1's residual (learning rate 0.02, minimum leaf {200, 500}, rounds {50..600 by 50}). At least 50 rounds, so the judge always has a correction to read.
+- Settings are picked on the choose season, one set per sport over its stats; then M1 and M2 are refit on fit + choose.
 - Correction d = M2 - M1.
 
 ## Judge
@@ -41,6 +41,8 @@ beta in z - M1 = a_stat + beta*d, on the judge rows, 95% interval clustered by g
 Worth having: 1c on the quotes it touches (0.025 sd at a line near the mean). Before the judge outcomes are read, `power.py` prints for each sport's own rows the chance of finding a planted three-fact pattern, learned by the whole pipeline, at 0.5c, 1c, 2c and 3c. A "no" closes only effects at or above the size found 80% of the time.
 
 ## Shuffle check
+Changes made before any model was fit (same day): per-stat fitting and the one-split step in M1, so a single fact cut finer or differing by stat is not counted as a combination; a constant in the NFL sd. The planted pattern is on fact-shuffled rows (game clustering kept), rms size over all rows as in `power_compound.py`, 20 runs a size.
+
 20 runs: fact vectors permuted among players of the same date and stat in all seasons, whole pipeline refit, judged the same way. Expect about 1 in 40 above zero.
 
 ## Naming and wiring
