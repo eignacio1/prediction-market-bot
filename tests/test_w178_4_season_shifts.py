@@ -42,6 +42,8 @@ def build(tmp_path, monkeypatch):
     """One NBA game through ``_who_plays`` with stubbed inputs; returns (GameInputs, means, the late record)."""
     (tmp_path / "box.json").write_text("{}")
     monkeypatch.setattr(SS, "WEIGHTS_PATH", tmp_path / "w.json")
+    real = SS.COEFFS_PATH
+    monkeypatch.setattr(SS, "COEFFS_PATH", tmp_path / "no_coeffs.json")    # the join on one engine; the season file has its own test
     monkeypatch.setattr(WP, "load_prior", lambda: {"rotation": {}, "ratings": {}, "rates": {"Unreported": 1.0, "Out": 0.0}, "family": {}})
     monkeypatch.setattr(WP, "load_share_table", lambda: {"star_usg": 99.0, "star_min": 99.0,
                         "stats": {s: {"drift": 0.0, "k": 0.5, "cells": {}} for s in ("points", "rebounds", "assists", "threes")}})
@@ -67,6 +69,7 @@ def build(tmp_path, monkeypatch):
         from prediction_market_bot.nba_engine import board_draws_nba as B
         return inp, B.team_means(model, inp.means)[:2], src.late[game.game_key]
 
+    run.coeffs = real
     return run
 
 
@@ -127,6 +130,7 @@ def test_committed_weights_are_the_joint_fit():
 
 
 def test_the_season_coefficients_load_only_when_switched_on(build, tmp_path, monkeypatch):
+    monkeypatch.setattr(SS, "COEFFS_PATH", build.coeffs)
     params, centers, sha = SS.load_coeffs()
     assert all(math.isfinite(v) for v in (params["hca"], params["tbias"], *centers.values()))
     monkeypatch.setattr(SS, "_provider", lambda module: _piece(0.0, 0.0))
