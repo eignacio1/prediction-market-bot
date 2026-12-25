@@ -31,6 +31,7 @@ FEATURES = ("r_off_h", "r_off_a", "r_def_h", "r_def_a", "d_k_h", "d_k_a")
 
 
 def tables():
+    # ledger-read-ok: columnar season tables, manual offline runner, never a ledger
     return [pd.read_parquet(STORE / f"{n}.parquet") for n in ("pa", "games", "lineups", "pitches")]
 
 
@@ -70,6 +71,7 @@ def freeze(season: int, sims: Path, out: Path) -> str:
     final = sched.drop_duplicates("game_pk").set_index("game_pk")
     rows = []
     for y in range(2025, season):
+        # ledger-read-ok: one season's simulation arrays, manual offline freeze step
         f = np.load(sims / f"full_{y}.npz")
         d = feats.loc[f["game_pk"]].reset_index()
         d["exp_home"], d["exp_away"] = f["exp_home"], f["exp_away"]

@@ -7,10 +7,14 @@ import csv
 import gzip
 import io
 import json
+import sys
 import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 URL = "https://statsapi.mlb.com/api/v1/schedule"
 OUT = Path(__file__).with_name("schedule_2015_2026.csv.gz")
@@ -46,7 +50,7 @@ def main():
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(FIELDS)
     w.writerows(sorted(seen.values(), key=lambda r: (r[2], r[0])))
-    with open(OUT, "wb") as f, gzip.GzipFile(fileobj=f, mode="wb", mtime=0) as z:
+    with open(safe_out(OUT), "wb") as f, gzip.GzipFile(fileobj=f, mode="wb", mtime=0) as z:
         z.write(buf.getvalue().encode())
     print(len(seen), "rows")
 

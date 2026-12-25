@@ -3,12 +3,15 @@
 usage: PYTHONPATH=src:12_EXPLORATORY/mlb_180 python3 12_EXPLORATORY/mlb_180/trips_table.py
 300 games of 2026 (seed 180). Writes trips_2026.csv beside this file. Margin is the batting side's FINAL lead, of the
 real game for real rows and of each draw for simulated rows."""
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import score
+from _fence import safe_out
 from prediction_market_bot.mlb_engine import player_trips as pt
 from run_players import load
 
@@ -49,7 +52,7 @@ def main():
             total, weight = acc[v][s, slot, mb]
             rec["sim_no_removal" if v == "run" else "sim_removal"] = round(total / weight, 3)
         out.append(rec)
-    pd.DataFrame(out).to_csv(Path(__file__).with_name("trips_2026.csv"), index=False)
+    pd.DataFrame(out).to_csv(safe_out(Path(__file__).with_name("trips_2026.csv")), index=False)
     t = pd.DataFrame(out)
     for by in (["side", "margin"], ["spot"]):
         w = t.assign(a=t.real_pa * t.real_games, b=t.sim_no_removal * t.real_games, c=t.sim_removal * t.real_games)

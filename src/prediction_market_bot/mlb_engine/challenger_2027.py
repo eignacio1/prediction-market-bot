@@ -149,11 +149,13 @@ def write_frozen(path: Path, frozen: dict) -> str:
     body = json.dumps(frozen, sort_keys=True, separators=(",", ":")).encode()
     with open(path, "wb") as f, gzip.GzipFile(filename="", fileobj=f, mode="wb", mtime=0) as z:
         z.write(body)
+    # ledger-read-ok: frozen coefficient file, fixed size, never a ledger
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def load_frozen(path: Path, expect_sha: str = "") -> dict:
     """Refuses a file whose hash is not the one asked for."""
+    # ledger-read-ok: frozen coefficient file, fixed size, never a ledger
     raw = Path(path).read_bytes()
     sha = hashlib.sha256(raw).hexdigest()
     if expect_sha and sha != expect_sha:
