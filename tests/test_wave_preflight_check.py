@@ -181,3 +181,11 @@ def test_one_subject_one_terminal_and_no_bet_test_on_a_worse_price():
     assert shape_findings(b(1, "Whole board", "routing - every cell ships NO_BET")) == []  # W164: the tree never waits for the price
     assert len(shape_findings("### W180.1 - x\nEND OF BLOCK\n")) == 2
     assert shape_findings("### W179.1 - x\nEND OF BLOCK\n") == []
+
+
+def test_from_wave_182_a_block_is_drawn_from_the_backlog():
+    from scripts.wave_preflight_check import shape_findings
+    b = "### W182.1 - x\n```\nW182.1 - DEPTH - MODEL: Sonnet\n{}SUBJECT: X\nBET TEST: none\nEND OF BLOCK\n```\n"
+    assert any("BACKLOG" in f for f in shape_findings(b.format("")))
+    assert any("not a subject" in f for f in shape_findings(b.format("BACKLOG: S-999\n")))
+    assert not any("BACKLOG" in f for f in shape_findings(b.format("BACKLOG: S-01\n")))
