@@ -617,6 +617,9 @@ def main():
         if cmd.startswith("sheet:"):
             season, week, away, home = cmd.split(":")[1:]
             sheet(F, stats, int(season), int(week), away, home)
+        elif cmd.startswith("table:"):          # the weekly build, off the box
+            season, week = cmd.split(":")[1:]
+            build_table(F, stats, int(season), int(week))
         elif cmd == "fit":
             fit(F)
         elif cmd == "grade":

@@ -23,7 +23,7 @@ Injury status: that week's report, or the latest one on file when the week's is 
 | player | role | pass yds | catches | rec yds | carries | rush yds | TD chance | why |
 |---|---|---|---|---|---|---|---|---|
 | Caleb Williams | QB1 | 246.8 → 246.8 | - | - | - → 3.8 | - → 17.5 | - → 18% | 100% of snaps last game (100% recent); 15% of carries at 4.6 |
-| D'Andre Swift | RB1 | - | 2.4 → 2.7 | 26.0 → 21.2 | 11.0 → 12.4 | 47.4 → 49.6 | 54% → 58% | 62% of snaps last game (59% recent); 10% of targets, -0 yds downfield, catches 79% for 7.8; 49% of carries at 4.1 |
+| D'Andre Swift | RB1 | - | 2.4 → 2.7 | 26.0 → 21.2 | 11.0 → 12.4 | 47.4 → 49.6 | 54% → 58% | 62% of snaps last game (59% recent); 10% of targets, 0 yds downfield, catches 79% for 7.8; 49% of carries at 4.1 |
 | Kyle Monangai | RB2 | - | 1.2 → 1.2 | 13.5 → 9.8 | 9.9 → 9.2 | 42.6 → 40.0 | 46% → 44% | 38% of snaps last game (45% recent); 36% of carries at 4.4 |
 | Luther Burden III | WR2 | - | 4.1 → 4.9 | 44.9 → 58.5 | 0.4 → 0.4 | 1.7 → 2.2 | 31% → 37% | 63% of snaps last game (62% recent); 21% of targets, 7 yds downfield, catches 70% for 12.0 |
 | Rome Odunze | WR1 | - | 3.8 → 4.5 | 41.2 → 64.8 | - | - | 28% → 35% | 96% of snaps last game (89% recent); 22% of targets, 15 yds downfield, catches 62% for 14.8 |
