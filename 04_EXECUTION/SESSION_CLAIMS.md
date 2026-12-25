@@ -2014,3 +2014,7 @@
 | 2026-12-25T10:49:25Z | W180.3 | W180.3 — THE FOOTBALL SIMULATION: SCORES AND PLAYERS TOGETHER. FOR D4 |
 | 2026-12-25T10:49:32Z | W180.4 | W180.4 — BASEBALL: ONE SIMULATION, READY FOR MARCH. FOR D4 |
 | 2026-12-25T10:49:40Z | W180.5 | W180.5 — HOCKEY PLAYER PRICE. FOR D4 |
+| 2026-12-25T10:49:49Z | W180.6 | W180.6 — THE WHOLE BOARD: EVERY PRICED MARKET ON ONE ROAD. FOR D6 |
+| 2026-12-25T12:32:36Z | W180.6 | MERGED: NO — branch `session/20261225T104936Z-w180-6-whole-board` awaiting merge (HEAD d259ce0 not on origin/main) — W180.6: one no-bet decision path for NFL, NBA, NHL; 10 board cells SHADOW; none yet proven writing on the box (PR #931) |
+| 2026-12-25T12:35:28Z | W180.2 | MERGED: NO — branch `session/20261225T104906Z-w180-2-nfl-rating` awaiting merge (HEAD ff58b69 not on origin/main) — W180.2 NFL rating: margin beats plain lead (13.13->12.73 RMSE, close 12.41); total not proven; logged only, OFF (PR #933) |
+| 2026-12-25T12:48:24Z | W180.4 | MERGED: NO — branch `session/20261225T104920Z-w180-4-mlb` awaiting merge (HEAD b1b0ca5 not on origin/main) — W180.4: MLB challenger frozen (DRAFT); hit 1+ bias +3.3 to +1.1 pts, bar missed; games 41.44 to 40.47 SE; PR 932 |
