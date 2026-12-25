@@ -2117,3 +2117,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `tests/test_generate_project_state.py::TestProjectRoute::test_project_served_with_back_link_and_cached` raises TimeoutError at its 30 s request limit, also on an unchanged origin/main checkout.
 **Fix:** not applied (outside the block).
 **Close when:** the test passes on that machine.
+
+### GG-2188 — the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · W181.6 · **Pillar:** DEPTH (D4)
+**What:** NFL 2021 to 2025, against the product of two legs (`12_EXPLORATORY/parlay_181/RESULT_W181_6.md`). Two teammates' receiving yards: corrected draws +6.1c, history -0.5c. Opponents: +3.8c against +0.5c. Also short on running back rushing yards x own touchdown (+1.0c against +6.5c). W166.2 did not measure receiver x receiver. The layer is wired to no pricer, so no price is affected today.
+**Fix:** not applied (outside the block). Test the team passing factor and the total loading on receiving yards against receiver pairs before any pricer uses this version.
+**Close when:** a version is within sampling error on both receiver pairs, or `pairs.py`'s measured links are the only source of NFL pair links.
