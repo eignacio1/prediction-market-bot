@@ -57,6 +57,7 @@ def summary(d) -> dict:
 def reprice(draws_root: str, now: datetime, snaps=None) -> list:
     """Re-simulate every saved game whose news changed. -> one record per game looked at."""
     from prediction_market_bot.board_draws import producers as PR, store
+    from prediction_market_bot.board_draws.box_sources import tonight_news
     from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import InjurySnapshots
     from prediction_market_bot.nba_engine import board_draws_nba as B, who_plays as WP
     snaps = snaps or InjurySnapshots(ROOT / "data" / "raw" / "nba_injury")
@@ -75,7 +76,7 @@ def reprice(draws_root: str, now: datetime, snaps=None) -> list:
             out.append({"game": key, "status": "no_draws"})
             continue
         try:
-            inp, model, meta = WP.compose(rec, prior, WP.news(rec, snaps, now), now, table)
+            inp, model, meta = WP.compose(rec, prior, tonight_news(rec, snaps, now), now, table)
             if inp is None:
                 out.append({"game": key, "status": "cannot_price", "reason": meta["reason"]})
                 continue

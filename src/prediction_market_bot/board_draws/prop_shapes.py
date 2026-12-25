@@ -28,8 +28,8 @@ import math
 from typing import Callable, Dict, Iterable, Mapping, Optional, Sequence
 
 import numpy as np
-from scipy import stats
 from scipy.optimize import brentq
+from scipy.special import betainc, gammaincc, gammainccinv, ndtr, ndtri, pdtrc  # W178.4: scipy.stats cost 16 MB on the box
 
 from prediction_market_bot.board_draws import legs as L
 from prediction_market_bot.board_draws import quotes as Q
@@ -160,33 +160,45 @@ def _q(p: float, pi0: float) -> float:
     return min(max(p / (1 - pi0), 1e-6), 1 - 1e-6)
 
 
+def _poisson_sf(j: float, mu: float) -> float:
+    """P(X > j), as ``scipy.stats.poisson.sf``."""
+    j = math.floor(j)
+    return 1.0 if j < 0 else float(pdtrc(j, mu))
+
+
+def _nbinom_sf(j: float, n: float, p: float) -> float:
+    """P(X > j), as ``scipy.stats.nbinom.sf`` (``n`` need not be whole)."""
+    j = math.floor(j)
+    return 1.0 if j < 0 else float(betainc(j + 1, n, 1 - p))
+
+
 def p_hurdle_lognormal(line_main: float, p_main: float, line: float, *, pi0: float, sigma: float) -> Optional[float]:
     q = _q(_clip(p_main), pi0)
     xm = max(line_main - 0.5, 0.5)
-    m = math.log(xm) - sigma * stats.norm.isf(q)
-    return float((1 - pi0) * stats.norm.sf((math.log(max(line - 0.5, 1e-9)) - m) / sigma))
+    m = math.log(xm) + sigma * ndtri(q)
+    return float((1 - pi0) * ndtr((m - math.log(max(line - 0.5, 1e-9))) / sigma))
 
 
 def p_hurdle_gamma(line_main: float, p_main: float, line: float, *, pi0: float, k: float) -> Optional[float]:
     q = _q(_clip(p_main), pi0)
     xm = max(line_main - 0.5, 0.5)
-    scale = xm / stats.gamma.isf(q, k)
-    return float((1 - pi0) * stats.gamma.sf(max(line - 0.5, 1e-9), k, scale=scale))
+    scale = xm / gammainccinv(k, q)
+    return float((1 - pi0) * gammaincc(k, max(line - 0.5, 1e-9) / scale))
 
 
 def _nb_sf_alpha(k: float, mu: float, alpha: float) -> float:
     if alpha <= 1e-9:
-        return float(stats.poisson.sf(k - 1, mu))
+        return _poisson_sf(k - 1, mu)
     r = 1 / alpha
-    return float(stats.nbinom.sf(k - 1, r, r / (r + mu)))
+    return _nbinom_sf(k - 1, r, r / (r + mu))
 
 
 def _nb_sf_cv(k: float, mu: float, cv: float) -> float:
     var = max(mu, (cv * mu) ** 2)                       # 162.2's stand-in
     if var <= mu * (1 + 1e-9):
-        return float(stats.poisson.sf(k - 1, mu))
+        return _poisson_sf(k - 1, mu)
     n = mu * mu / (var - mu)
-    return float(stats.nbinom.sf(k - 1, n, mu / var))
+    return _nbinom_sf(k - 1, n, mu / var)
 
 
 def p_count(line_main: float, p_main: float, line: float, *, pi0: float = 0.0, alpha: float = 0.0, cv: Optional[float] = None) -> Optional[float]:
@@ -204,8 +216,8 @@ def p_normal(line_main: float, p_main: float, line: float, *, cv: float) -> Opti
     """162.2's yards stand-in: normal truncated at 0 on the integer lattice, sd = cv x mean."""
     def sf(k, mu):
         sd = max(cv * mu, 1e-6)
-        z0 = stats.norm.cdf((-0.5 - mu) / sd)
-        return float(max(stats.norm.sf((k - 0.5 - mu) / sd) / max(1 - z0, 1e-12), 0.0)) if k > 0 else 1.0
+        z0 = ndtr((-0.5 - mu) / sd)
+        return float(max(ndtr((mu - k + 0.5) / sd) / max(1 - z0, 1e-12), 0.0)) if k > 0 else 1.0
     p0 = _clip(p_main)
     try:
         mu = brentq(lambda m: sf(line_main, m) - p0, 1e-3, 5000.0, xtol=1e-6)

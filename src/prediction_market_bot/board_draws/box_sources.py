@@ -46,6 +46,30 @@ def suffix_date(event: str) -> str:
     return f"20{event[:2]}-{MON.index(event[2:5]) + 1:02d}-{event[5:7]}"
 
 
+def tonight_news(rec: dict, snaps, now: datetime) -> dict:
+    """``who_plays.news``, and when it reads no lineup, the same read with Muse's full team names turned into codes first (GG-2176, the
+    W177.5 workaround: the shared reader looks the team up as an abbreviation and drops every row). Codes pass through, so a fix there changes nothing."""
+    from prediction_market_bot.nba_engine import who_plays as WP
+    tonight = WP.news(rec, snaps, now)
+    if tonight.get("lineup_at") is not None:
+        return tonight
+    from prediction_market_bot.archive_intake import snapshots as S
+    from prediction_market_bot.archive_intake.nba_refs import TEAM_CODE
+    from prediction_market_bot.nba_engine import availability as AV
+    d = S.vendored_dir("nba", kind="lineups")
+    f = None if d is None else d / f"lineups-{rec['date']}.jsonl"
+    if f is None or not f.is_file():
+        return tonight
+    with open(f) as fh:  # ledger-read-ok: one date's lineup rows
+        rows = [json.loads(x) for x in fh if x.strip()]
+    rows = [{**r, "team": TEAM_CODE[r["team"]]} if r.get("team") in TEAM_CODE else r for r in rows]
+    snap = AV.game_snapshot(AV.games_from_player_rows(rows, rec["date"]), rec["away"], rec["home"], rec["date"], now)
+    if snap is None:
+        return tonight
+    return {**tonight, "lineup": {s: AV.statuses(snap, s, now) or None for s in ("home", "away")},
+            "lineup_at": datetime.fromisoformat(str(snap["snapshot_at_utc"]).replace("Z", "+00:00"))}
+
+
 class NbaBoxSource:
     """``raw`` = the NBA event store root (schedule / team_box), ``props_raw`` = the dir holding box.json / tips.json (the props runner's)."""
 
@@ -112,10 +136,46 @@ class NbaBoxSource:
                   "rosters": ("props C2 forecaster over box.json", min(box_ts, as_of))}
         if avail:
             stamps["availability"] = avail
+        from prediction_market_bot.nba_engine import season_shifts as SS
+        if SS.enabled():
+            stamps["season_shifts"] = ("not applied: who-plays did not build this game", as_of)
         inp = B.GameInputs(game.game_key, game.tip_utc or self.tip_for(game), as_of, B.MeansInput(row, {}, "no_pam_artifact"), rosters["home"], rosters["away"],
                            names["home"], names["away"], stamps)
         model = B.MeansModel(c["p"], c["centers"], None)
+        self._record_morning(game, date, as_of, inp, model, who_plays=False)
         return inp, model
+
+    def _season_shift(self, game: Game, date: str, as_of: datetime, fc) -> dict:
+        """W178.4: the weighted season pieces for one game, from the inputs the W178 Dependencies fix."""
+        from prediction_market_bot.nba_engine import season_shifts as SS
+        from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2
+        from prediction_market_bot.pregame_shadow import nba_engine_props_forecaster as F
+        if not hasattr(self, "_season"):
+            games, _ = F.parse_box(self._box)
+            finals = {}
+            for g in games.values():
+                h, a = g["pts"][g["home"]], g["pts"][g["away"]]
+                finals[(g["date"], g["away"], g["home"])] = (h - a, h + a)
+            try:
+                prev = json.loads((ROOT / "data" / "reference" / "nba_prev_season_2025_26.json").read_text())  # ledger-read-ok: committed reference file
+            except (OSError, ValueError):
+                prev = None
+            self._season = dict(games=games, attempts=C2.parse_attempts(self._box), prev_season=prev, finals=finals)
+        s = self._season
+        inputs = dict(games=s["games"], player_rows=fc.pl, attempts=s["attempts"], prev_season=s["prev_season"],
+                      residuals=SS.residuals(date, s["finals"]))
+        return SS.apply(game.home, game.away, date, as_of, inputs)
+
+    def _record_morning(self, game: Game, date: str, as_of: datetime, inp, model, who_plays: bool) -> None:
+        """W178.4: the engine's means before any season piece, one line, for this season's residuals. Never stops a build."""
+        from prediction_market_bot.nba_engine import board_draws_nba as B, season_shifts as SS
+        try:
+            row = {k: v for k, v in inp.means.row.items() if k not in ("season_margin", "season_total")}
+            m, t = B.team_means(model, B.MeansInput(row, inp.means.x_pam, inp.means.pam_missing))[:2]
+            SS.record_morning(dict(game_id=game.game_key, date=date, home=game.home, away=game.away, eng_margin=round(float(m), 3),
+                                   eng_total=round(float(t), 3), who_plays=who_plays, as_of=as_of.isoformat()))
+        except Exception as e:  # noqa: BLE001 - a side record, not the board
+            print(f"NBA_RESIDUAL_NOT_RECORDED {game.game_key} {type(e).__name__}: {e}")
 
     def _who_plays(self, game: Game, as_of: datetime, date: str, fc, c: dict, row: dict):
         """W177.1, PM_NBA_WHO_PLAYS. (GameInputs, MeansModel) with tonight's absences in both the team means and the player layer, or
@@ -161,11 +221,20 @@ class NbaBoxSource:
         rec["stamps"] = {"team_game_store": [f"{c['stamp_through'].name} + history", min(through, as_of).isoformat()],
                          "v3_v4_frozen": [f"v3 {c['art']['sha256'][:12]} / v4 {c['art4']['sha256'][:12]}", FROZEN_THROUGH.isoformat()],
                          "rosters": ["props C2 forecaster over box.json", min(box_ts, as_of).isoformat()]}
-        tonight = WP.news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
+        from prediction_market_bot.nba_engine import season_shifts as SS
+        if SS.enabled():
+            got = self._season_shift(game, date, as_of, fc)
+            rec["row"].update(season_margin=got["margin"], season_total=got["total"])
+            rec["season"] = {"pieces": got["pieces"], "why": got["why"]}
+            rec["stamps"]["season_shifts"] = [f"margin {got['margin']:+.2f} total {got['total']:+.2f}; {got['why']}", as_of.isoformat()]
+        tonight = tonight_news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
         inp, model, meta = WP.compose(rec, prior, tonight, as_of, table)
         rec["p"] = meta.get("p")                                       # None: no report yet, so any report re-prices the game
         self.late[game.game_key] = rec
-        return None if inp is None else (inp, model)
+        if inp is None:
+            return None
+        self._record_morning(game, date, as_of, inp, model, who_plays=True)
+        return inp, model
 
     def save_late(self, draws_path, draws) -> None:
         """Write the inputs file the late pass reads beside a game's draws (only games built with the switch on)."""
