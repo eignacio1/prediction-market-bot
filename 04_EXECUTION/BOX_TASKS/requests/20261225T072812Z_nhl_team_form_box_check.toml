@@ -1,0 +1,2 @@
+task = "nhl_team_form_box_check"
+note = "SW-12: after wave 179 landed, read-only"
