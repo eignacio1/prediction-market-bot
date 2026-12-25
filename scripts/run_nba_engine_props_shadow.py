@@ -312,8 +312,29 @@ def main(argv=None) -> int:
               f"rows_classified={pc['player_classified']} rows_unclassified={pc['player_unclassified']} "
               f"classified_share={(pc['player_classified'] / n_rows if n_rows else float('nan')):.3f} "
               f"lookups={dict(pit_counts)}")
+    def _run_v2():      # W180.1: the v2 price on tonight's minutes, logged beside the others. PM_NBA_PROPS_V2, default OFF
+        from prediction_market_bot.nba_engine import props_v2
+        if not props_v2.enabled():
+            return
+        from prediction_market_bot.board_draws.box_sources import tonight_news
+        from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import InjurySnapshots
+        from prediction_market_bot.pregame_shadow import nba_engine_props_v2_forecaster as V2
+        snaps = InjurySnapshots(ROOT / "data" / "raw" / "nba_injury")
+
+        def feeds(rec, as_of):
+            t = tonight_news(rec, snaps, as_of)
+            return t["official"], t["lineup"]
+        fcv = V2.NBAEnginePropsV2(raw_box, load_tips(tips_path), feeds)
+        v_dir = ledger_dir.parent / "PREGAME_SHADOW_EXP047_V2" if not a.dry_run else ledger_dir / "v2"
+        rv = run_once(forecaster=fcv, cells=CELLS, list_markets=ad.list_series_markets_raw,
+                      kickoff_for=lambda ev: fc.kickoff_for_event(ev), ledger_dir=v_dir, run_id=run_id,
+                      now_utc=now, code_sha=code_sha(),
+                      raw_filter=lambda m: F.parse_market_ticker(m.get("ticker", "")) is not None,
+                      only_bands=({b.strip() for b in a.bands.split(",") if b.strip()} or None), on_row=None,
+                      props_for=_props_supply(games, pl), row_extra_for=row_extra)
+        print(f"V2 ledger_dir={v_dir} written:", dict(rv["written"]))
     failures = []
-    for name, fn in (("C1", _run_c1), ("C2", _run_c2), ("S", _run_s), ("PAM5", _run_pam5)):
+    for name, fn in (("C1", _run_c1), ("C2", _run_c2), ("S", _run_s), ("PAM5", _run_pam5), ("V2", _run_v2)):
         try:        # W139.1 / GG-2035: one challenger raising must not silence the ones after it (C2 took S and PAM5 down with it)
             fn()
         except Exception:  # noqa: BLE001
