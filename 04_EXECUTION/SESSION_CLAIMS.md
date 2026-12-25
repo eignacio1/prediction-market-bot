@@ -1981,3 +1981,4 @@
 | 2026-12-25T01:11:45Z | W177.5 | CLOSED — W177.5: NBA in-play price and recorder ready, not installed; floor added nothing on 1,321 games, logged beside it (commit `837d98b`) |
 | 2026-12-25T01:11:46Z | W177.6 | CLOSED — W177.6 shot matchup: points and threes do not move (fitted weight 0); rebounds gain 0.2%; switch ships OFF (commit `d3e1eb4`) |
 | 2026-12-25T01:11:46Z | W177.2 | CLOSED — W177.2: one score from 13 reasons failed held out (-3.97c, placebo p 0.97); built OFF, no route changes (commit `491aa24`) |
+| 2026-12-25T01:15:06Z | W178.6 | MERGED: NO — PR #919, branch `session/20261225T001823Z-w178-6-nfl-stakes` awaiting merge (HEAD 33a6915) — NFL Week 17/18 stakes states and snap share: rule passed (Week 18); built OFF, hook and Monday rerun needed |
