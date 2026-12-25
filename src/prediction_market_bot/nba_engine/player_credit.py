@@ -200,8 +200,10 @@ def load_consts(path: Path = CONSTS_PATH) -> dict:
 
 
 def team_tonight(team: str, before: str, player_rows: Mapping, consts: Mapping, official: Optional[Mapping[str, str]],
-                 lineup: Optional[Mapping[str, str]], rates: Mapping[str, float], absent: Iterable[str] = ()) -> tuple:
-    """(``tonight_minutes`` for ``team`` from the props box store's ``player_rows``, the team's games so far this season)."""
+                 lineup: Optional[Mapping[str, str]], rates: Mapping[str, float], absent: Iterable[str] = (),
+                 joined: Iterable[str] = ()) -> tuple:
+    """(``tonight_minutes`` for ``team`` from the props box store's ``player_rows``, the team's games so far this season).
+    ``joined``: players known to be on the team tonight with no box row for it yet (W181.1; empty by default)."""
     have = [g for _d, g in season_games(player_rows, team, before)]
     last_mpg = consts["last_mpg"].get(team, {})
     gone = moved_on(player_rows, team, before)
@@ -218,6 +220,9 @@ def team_tonight(team: str, before: str, player_rows: Mapping, consts: Mapping, 
         other = [m for _d, tm, m in hist if tm != team]
         if other and hist[-1][1] == team:
             arrived[n] = other
+    for n in joined:
+        if n not in here and mine.get(n):
+            arrived[n] = [m for _d, _tm, m in sorted(mine[n])]
     got = tonight_minutes(have, last_mpg, official, lineup, rates, gone - set(arrived), arrived, consts.get("role"), absent)
     return got, len(have)
 

@@ -2132,3 +2132,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** NFL 2021 to 2025, against the product of two legs (`12_EXPLORATORY/parlay_181/RESULT_W181_6.md`). Two teammates' receiving yards: corrected draws +6.1c, history -0.5c. Opponents: +3.8c against +0.5c. Also short on running back rushing yards x own touchdown (+1.0c against +6.5c). W166.2 did not measure receiver x receiver. The layer is wired to no pricer, so no price is affected today.
 **Fix:** not applied (outside the block). Test the team passing factor and the total loading on receiving yards against receiver pairs before any pricer uses this version.
 **Close when:** a version is within sampling error on both receiver pairs, or `pairs.py`'s measured links are the only source of NFL pair links.
+
+### GG-2190 — the NBA prop arms that match on initial and surname never price players with accented names
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · W181.1 · **Pillar:** BREADTH
+**What:** `_norm_surname` and `_initial` (`pregame_shadow/nba_player_points_forecaster.py`) drop every non-ASCII letter, so a box name like Nikola Jokić folds to JOKI and never matches the market's JOKIC. The main engine props arm (`nba_engine_props_forecaster.py`, the `hits` line) uses them. Read from the code; not measured on that arm's rows. In the W181.1 replay of the v2 price the same fault left 20 of 546 quotes unpriced (fixed there only, by folding accents first).
+**Fix:** not applied: the main arm is a frozen stream (EXP-047). The fix changes which quotes it prices, so it is the window's call.
+**Close when:** the window rules on the frozen arm and the other callers are folded or written down.

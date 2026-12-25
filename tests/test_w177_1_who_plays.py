@@ -271,3 +271,22 @@ def test_a_game_priced_before_any_report_is_repriced_by_a_clean_one(tmp_path, mo
     got = late.reprice(str(root), EVENING, snaps=object())[0]
     assert got["status"] == "repriced" and got["moved"] == []
     assert "who_out" in store.load(root, GAME.game_key).inputs_stamp
+
+
+@pytest.mark.parametrize("switch", ["on", ""])
+def test_w181_1_an_empty_report_folder_is_still_priced_when_the_switch_is_on(tmp_path, monkeypatch, switch):
+    real_news = WP.news
+    monkeypatch.setenv("PM_NBA_WHO_PLAYS", "on")
+    monkeypatch.setenv(WP.NO_REPORT_SWITCH, switch)
+    monkeypatch.delenv(AV.SWITCH, raising=False)
+    src = _source(tmp_path, monkeypatch, {})
+    monkeypatch.setattr(WP, "news", real_news)
+    monkeypatch.setattr(BS, "ROOT", tmp_path)                    # data/raw/nba_injury under here holds nothing
+    from prediction_market_bot.c1_signal_ingestion import nba_injury_reports as IR
+    monkeypatch.setattr(IR.InjurySnapshots, "_slot", lambda self, d, h, ap: None)   # and nothing is published
+    g = _produce(src, tmp_path / "draws", MORNING)
+    if switch:
+        assert g.inputs_stamp["report_state"].startswith(WP.NO_REPORT) and "who_out" in g.inputs_stamp
+        assert _late().reprice(str(tmp_path / "draws"), EVENING)[0]["status"] == "cannot_price"   # no news yet: draws kept
+    else:
+        assert "report_state" not in g.inputs_stamp and "who_out" not in g.inputs_stamp
