@@ -1,4 +1,4 @@
-"""W178.2: what a team is playing for. SPEC: ``12_EXPLORATORY/nba_season_stakes/SPEC.md``. Ships OFF (nothing calls it). No pandas.
+"""W178.2: what a team is playing for. SPEC: ``12_EXPLORATORY/nba_season_stakes/SPEC.md``. Ships OFF: ``APPLY`` is False and nothing calls it. No pandas.
 
 Four states, each computable the morning of the game from results and box rows dated BEFORE it:
 
@@ -46,8 +46,11 @@ NICK = dict(ATL="Atlanta", BKN="Brooklyn", BOS="Boston", CHA="Charlotte", CHI="C
 
 # Points added to the home margin (home-minus-away indicators) and to the total (home-plus-away), ridge k=42, fitted on
 # seasons 2022-23..2024-25 (``12_EXPLORATORY/nba_season_stakes/fit.py``; a test holds these equal to ``weights.json``).
-W_MARGIN: Dict[str, float] = {SHUT: 0.0, SAFE: 0.0, DESPERATE: 0.0}
-W_TOTAL: Dict[str, float] = {SHUT: 0.0, SAFE: 0.0, DESPERATE: 0.0}
+W_MARGIN: Dict[str, float] = {SHUT: -2.8771, SAFE: -4.0933, DESPERATE: 1.1458}
+W_TOTAL: Dict[str, float] = {SHUT: -3.494, SAFE: -0.2118, DESPERATE: -2.2128}
+# The margin shift failed the wave's pass rule (pooled change -2.23, 95% interval [-4.67, +0.007], 12-24) and the total shift made
+# totals worse, so ``shift`` names the states and adds nothing. ``RESULT_W178_2.md``. Changing this needs a passing test.
+APPLY = False
 
 
 def season_of(day: str) -> int:
@@ -240,6 +243,9 @@ def shift(home: str, away: str, game_date: str, as_of: object, inputs: Mapping[s
         margin, total = shift_from_states(hs["state"], as_["state"])
         notes = [x for x in (sentence(hs), sentence(as_)) if x]
         why = "; ".join(notes) if notes else "both teams are playing it out as usual"
+        if notes and not APPLY:
+            why += "; no points added, this shift has not passed its test"
+            margin, total = 0.0, 0.0
         return {"margin": round(margin, 3), "total": round(total, 3), "why": why + "."}
     except Exception as exc:  # the contract: a broken input is a zero with a reason, never a dead pricing pass
         return zero(f"no season stakes: {type(exc).__name__}: {exc}")

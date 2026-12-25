@@ -68,6 +68,18 @@ def states():
     return pd.DataFrame(rows), ss, cache
 
 
+def rookie_share(season, team, day):
+    """(last ten games, before the deadline): share of floor time to players with no minutes the season before (includes players who
+    missed that whole season). Descriptive only; no state reads it. Two-way status has no free dated source."""
+    games = [(d, g) for d, g in season.floor[team] if d < day]
+
+    def share(gs):
+        total = sum(sum(g.values()) for g in gs)
+        return sum(m for g in gs for n, m in g.items() if n not in season.prev) / total
+
+    return share([g for _, g in games[-SS.LAST_N:]]), share([g for d, g in games if d < season.deadline])
+
+
 def entries(ss, cache):
     """First date each team entered SHUT DOWN or SAFE, with what the definition saw."""
     seen = {}
@@ -78,6 +90,7 @@ def entries(ss, cache):
     for (y, st, team), (day, s) in sorted(seen.items(), key=lambda kv: (kv[0][0], kv[0][1], kv[1][0])):
         n = sum(1 for (t, d), v in cache.items() if t == team and SS.season_of(d) == y and v["state"] == st)
         extra = (f"five {100 * s['share']:.0f}% from {100 * s['base']:.0f}% [{', '.join(s['five'])}] back {s['back']:g}"
+                 f" rookies {100 * rookie_share(ss[y], team, day)[0]:.0f}% from {100 * rookie_share(ss[y], team, day)[1]:.0f}%"
                  if st == SS.SHUT else f"seed {s['seed']}")
         lines.append(f"{y} {st:9s} {team} {day} {s['w']}-{s['l']} games_in_state={n} {extra}")
     return lines
