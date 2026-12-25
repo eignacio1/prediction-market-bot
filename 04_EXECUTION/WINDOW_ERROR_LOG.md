@@ -936,3 +936,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W169 - 2026-12-25 19:35Z (SW-12) - The missing injury feed was in our own registry, and the corrected 181 reached Earl after the terminals had started
 - **What (1):** turned on a price that needs the NBA injury report without asking whether the server can read one. GG-1030 and DATA_SOURCES said since October that it cannot (403). Same shape as W167. **Fix:** before a switch goes on, open every input it reads and name the last time the server held it; 181.7 does this for all sports.
 - **What (2):** told Earl "no terminal had started" at 11:12 PT; six had claimed at 11:09 PT. The claims file was read before the fix, not after. **Fix:** read the claims in the same command that sends a corrected wave.
+
+## W170 - 2026-12-25 19:55Z (SW-12, caught by Earl) - The backlog stopped at Wave 171 and ten waves were designed without it
+- **What:** the window owns `ROLLING_BACKLOG.json`. Its last edit was 12-22; 12 tickets said NOW from weeks ago, nothing from Waves 172 to 181 was in it, and every wave was rebuilt from the last conversation. That is the root of W164 and W165.
+- **Why nothing caught it:** no check read it. **Fix:** see the DECISION_LOG row of 12-25 11:45 PT; the check is in CI.
