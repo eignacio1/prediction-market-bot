@@ -16,7 +16,7 @@ Limitations (stated, not hidden): overtime is a coin plus a 3 or 7 (not played o
 down-and-distance-specific yardage, kick returns folded into the start-of-drive bank. $0 data only; numpy only; chunked for memory.
 W180.3 (12_EXPLORATORY/nfl_sim_180/RESULT_W180_3.md): the list above still describes the default simulation. A played-out ending
 (class V4: late clock, fourth downs, two-point tries, overtime) is in this file for research and runs only when ``v4=`` is passed; it
-missed its bar. What PM_NFL_SIM_V4 turns on is a fitted correction on the winning margin (shape_v4.py) plus the team catch volume.
+missed its bar. What PM_NFL_SIM_V4 turns on is a fitted correction on the winning margin (correct_margins) plus the team catch volume.
 """
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ OT_S, OT_PLAYOFF_S = 600.0, 900.0
 
 
 def nfl_sim_v4_on() -> bool:
-    """W180.3 switch, default OFF: the fitted winning-margin correction (shape_v4.py) and the team catch volume (v3_players.py).
+    """W180.3 switch, default OFF: the fitted winning-margin correction (correct_margins) and the team catch volume (v3_players.py).
     It does NOT turn on the played-out ending (class V4): those play rules missed the bar and run only when ``v4=`` is passed."""
     return os.environ.get("PM_NFL_SIM_V4", "off").strip().lower() in ("1", "true", "on", "yes")
 
@@ -73,6 +73,18 @@ _V4: Optional[dict] = None
 def sim_completions() -> Optional[list]:
     """[a, b, c]: completions a team gets in the simulated game = a + b x its spread + c x total (W180.3, fit_sim_volume.py)."""
     return (v4_tables().get("sim_completions") or {}).get("v3")
+
+
+def margin_factor(m: np.ndarray, factors) -> np.ndarray:
+    """The correction multiplier for each draw's final margin: ``factors[k]`` for |margin| k, the last entry for everything bigger."""
+    f = np.asarray(factors, float)
+    return f[np.minimum(np.abs(m), len(f) - 1).astype(int)]
+
+
+def correct_margins(w: np.ndarray, m: np.ndarray, t: np.ndarray, line: float, total: float, factors) -> np.ndarray:
+    """Weights with each winning margin re-weighted to how often it happens in life, then re-centred on (line, total)."""
+    q = w * margin_factor(m, factors)
+    return _tilt(q / q.sum(), m, t, line, total)[0]
 
 
 def v4_tables() -> dict:

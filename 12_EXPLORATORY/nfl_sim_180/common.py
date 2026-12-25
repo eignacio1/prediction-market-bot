@@ -1,11 +1,18 @@
 """Shared loading and board support for W180.3. Reads no result of a game on or after SEAL."""
 from __future__ import annotations
 
+import json
+import sys
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
 from prediction_market_bot.nfl_engine import board_v2 as B2
 from prediction_market_bot.nfl_engine import board_v3 as B3
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 SEAL, FIRST, DRAWS, SEED = "2026-11-01", 2016, 200_000, 20261201
 
@@ -35,3 +42,14 @@ def draw_weights(h: np.ndarray, a: np.ndarray, g: pd.DataFrame) -> np.ndarray:
         w = np.exp(x - x.max())
         total += k * w / w.sum()
     return total / total.sum()
+
+
+def research_params() -> Path:
+    """Where the fit scripts write. The fence keeps them out of src/, so the file is copied to nfl_engine/v4_params.json by hand."""
+    return safe_out("nfl_sim_180/v4_params.json")
+
+
+def read_params() -> dict:
+    """The research copy when a fit has written one, else the committed file."""
+    p = research_params()
+    return json.loads((p if p.exists() else B3.V4_PATH).read_text())

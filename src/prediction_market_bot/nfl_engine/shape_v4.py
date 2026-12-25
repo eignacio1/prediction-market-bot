@@ -1,8 +1,4 @@
-"""W179.4 step 5 + W180.3: the shape of the final score around the line.
-
-W180.3 adds the fitted winning-margin correction (``correct_margins``), used by draws_adapter behind ``PM_NFL_SIM_V4`` (default OFF).
-The W179.4 total widening below is still called by nothing.
-
+"""W179.4 step 5: the shape around the line, by situation. OFF: called by nothing.
 
 One situation failed the shape test (12_EXPLORATORY/nfl_price_179/SHAPE.md): games with a closing total under 40 land further from
 the total than board_v3 says (D 1.35, 287 games 2016 to October 2026). The fix widens total points only and leaves the centre where the
@@ -38,18 +34,6 @@ def moments(w: np.ndarray, m: np.ndarray, t: np.ndarray) -> dict:
     sd = lambda v: float(np.sqrt(w @ (v - w @ v) ** 2))
     cov = float(w @ ((h - w @ h) * (a - w @ a)))
     return {"sd_margin": sd(m), "sd_total": sd(t), "corr": cov / (sd(h) * sd(a))}
-
-
-def margin_factor(m: np.ndarray, factors) -> np.ndarray:
-    """The correction multiplier for each draw's final margin: ``factors[k]`` for |margin| k, the last entry for everything bigger."""
-    f = np.asarray(factors, float)
-    return f[np.minimum(np.abs(m), len(f) - 1).astype(int)]
-
-
-def correct_margins(w: np.ndarray, m: np.ndarray, t: np.ndarray, line: float, total: float, factors) -> np.ndarray:
-    """Weights with each winning margin re-weighted to how often it happens in life, then re-centred on (line, total)."""
-    q = w * margin_factor(m, factors)
-    return _tilt(q / q.sum(), m, t, line, total)[0]
 
 
 def widen_total(w: np.ndarray, m: np.ndarray, t: np.ndarray, line: float, total: float, mult: float) -> np.ndarray:

@@ -1,4 +1,4 @@
-"""W180.3: the shipped winning-margin factors, fitted on every graded game, and written into v4_params.json. judge_games.py fits the
+"""W180.3: the shipped winning-margin factors, fitted on every graded game, and written into the research v4_params.json (common.research_params). judge_games.py fits the
 same thing leaving one season out, to grade it. Same board (v3, neutral, tilted to each game's closing spread and total), same prior.
   PYTHONPATH=src python3 12_EXPLORATORY/nfl_sim_180/fit_margin_factor.py <games.csv>"""
 from __future__ import annotations
@@ -13,6 +13,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import common as C  # noqa: E402
+from common import safe_out  # noqa: E402
 import judge_games as J  # noqa: E402
 from prediction_market_bot.nfl_engine import board_v2 as B2  # noqa: E402
 from prediction_market_bot.nfl_engine import board_v3 as B3  # noqa: E402
@@ -30,9 +31,10 @@ def main(games_path: str) -> None:
         for r in games.itertuples():
             seen[min(int(abs(r.home_score - r.away_score)), J.TOP)] += 1
     factor = [round(float(x), 4) for x in (seen + J.PRIOR) / (expected + J.PRIOR)]
-    d = json.loads(B3.V4_PATH.read_text())  # ledger-read-ok: the frozen params file committed to git
+    d = C.read_params()
     d["margin_factor"] = factor
-    B3.V4_PATH.write_text(json.dumps(d, separators=(",", ":")))
+    out = safe_out(C.research_params())
+    out.write_text(json.dumps(d, separators=(",", ":")))
     print(len(g), "games", factor)
 
 

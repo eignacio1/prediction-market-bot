@@ -1,5 +1,5 @@
 """W180.3 step 3: fit the ending tables from play-by-play (SPEC.md).
-  PYTHONPATH=src python3 12_EXPLORATORY/nfl_sim_180/fit_v4.py <pbp.pkl>      writes src/.../nfl_engine/v4_params.json
+  PYTHONPATH=src python3 12_EXPLORATORY/nfl_sim_180/fit_v4.py <pbp.pkl>      writes v4_params.json here; copy it to src/.../nfl_engine/ by hand
 ``tables(plays, exclude=season)`` is the leave-one-season-out fit the judge uses."""
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import common as C
+from common import safe_out
 from prediction_market_bot.nfl_engine import board_v3 as B3
 
 NQ = 40                       # quantile points of the seconds-per-play banks
@@ -133,8 +135,9 @@ def main(path: str) -> None:
     T = tables(p)
     T["fit"] = {"seasons": sorted(int(x) for x in p.season.unique()), "last_game": str(p.game_date.max()), "plays": int(len(p)),
                 "source": "nflverse-data play_by_play", "sha_game_ids": hashlib.sha256("".join(sorted(p.game_id.unique())).encode()).hexdigest()[:16]}
-    B3.V4_PATH.write_text(json.dumps(T, separators=(",", ":")) + "\n")
-    print(B3.V4_PATH, B3.V4_PATH.stat().st_size, T["fit"])
+    out = safe_out(C.research_params())
+    out.write_text(json.dumps(T, separators=(",", ":")) + "\n")
+    print(out, out.stat().st_size, T["fit"])
 
 
 if __name__ == "__main__":

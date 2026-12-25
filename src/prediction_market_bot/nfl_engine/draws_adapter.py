@@ -22,7 +22,6 @@ import pandas as pd
 from prediction_market_bot.nfl_engine import board_v3 as B3
 from prediction_market_bot.nfl_engine import player_layer as PL
 from prediction_market_bot.nfl_engine import player_usage as PU
-from prediction_market_bot.nfl_engine import shape_v4 as S4
 from prediction_market_bot.nfl_engine import v3_players as VP
 from prediction_market_bot.nfl_engine.board_v2 import _tilt
 
@@ -51,13 +50,13 @@ def anchor_weights(hn: np.ndarray, an: np.ndarray, hc: np.ndarray, ac: np.ndarra
     uniq, cnt = np.unique(np.stack([mn, tn], axis=1), axis=0, return_counts=True)
     base = cnt / cnt.sum()
     if factors is not None:
-        base = base * S4.margin_factor(uniq[:, 0], factors)
+        base = base * B3.margin_factor(uniq[:, 0], factors)
         base = base / base.sum()
     _, a, b = _tilt(base, uniq[:, 0].astype(float), uniq[:, 1].astype(float), line, total)
     x = a * mn + b * tn
     w = np.exp(x - x.max())
     if factors is not None:
-        w = w * S4.margin_factor((hc - ac).astype(int), factors)
+        w = w * B3.margin_factor((hc - ac).astype(int), factors)
     return w / w.sum(), float(a), float(b)
 
 

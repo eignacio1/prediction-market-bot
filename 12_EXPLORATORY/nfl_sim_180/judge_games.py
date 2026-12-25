@@ -109,7 +109,7 @@ def main(games_path: str, pbp_path: str, parts: str) -> None:
         for (m, t, p), r in zip(dist[base], rows):
             k = (int(r.season), r.game_type != "REG", float(r.spread_line), float(r.total_line))
             if k not in done:
-                done[k] = S4.correct_margins(p, m, t, k[2], k[3], fac[r.season])
+                done[k] = B3.correct_margins(p, m, t, k[2], k[3], fac[r.season])
             res[name].append(score(m, t, done[k], r))
     # shape_v4 (total widening under 40) on top of each
     low = [i for i, r in enumerate(rows) if r.total_line < S4.LOW_TOTAL]
@@ -120,7 +120,7 @@ def main(games_path: str, pbp_path: str, parts: str) -> None:
             m, t, p = dist[base.split("+")[0]][i]
             r = rows[i]
             if base.endswith("+corr"):
-                p = S4.correct_margins(p, m, t, float(r.spread_line), float(r.total_line),
+                p = B3.correct_margins(p, m, t, float(r.spread_line), float(r.total_line),
                                        facs[base.split("+")[0]][r.season])
             q = S4.widen_total(p, m, t, float(r.spread_line), float(r.total_line), S4.LOW_TOTAL_MULT)
             sc.append(score(m, t, q, r))

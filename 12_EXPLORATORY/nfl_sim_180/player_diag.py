@@ -18,6 +18,7 @@ sys.argv = ["study", ARGS[0]]
 import study as S  # noqa: E402
 sys.path.insert(0, str(HERE))
 import build_table as BT  # noqa: E402
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.nfl_engine import board_v3 as B3  # noqa: E402
 from prediction_market_bot.nfl_engine import draws_adapter as DA  # noqa: E402
 from prediction_market_bot.nfl_engine.weather_factor import WeatherContext  # noqa: E402
@@ -63,4 +64,4 @@ t, r = pd.DataFrame(teams), pd.DataFrame(rows)
 print("team receptions a game: table %.2f actual %.2f sum of priced players %.2f" % (t.table.mean(), t.actual.mean(), t.priced.mean()))
 for col in ("table", "game"):
     print("%s: squared error %.4f lean %+.3f" % (col, ((r[col] - r.actual) ** 2).mean(), (r[col] - r.actual).mean()))
-r.to_csv(Path(ARGS[1]) / "player_diag_rows.csv", index=False)
+r.to_csv(safe_out(Path(ARGS[1]).resolve() / "player_diag_rows.csv"), index=False)

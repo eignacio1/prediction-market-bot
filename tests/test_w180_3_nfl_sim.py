@@ -8,7 +8,6 @@ import pytest
 
 from prediction_market_bot.nfl_engine import board_v3 as B3
 from prediction_market_bot.nfl_engine import draws_adapter as DA
-from prediction_market_bot.nfl_engine import shape_v4 as S4
 from prediction_market_bot.nfl_engine import v3_players as VP
 from prediction_market_bot.nfl_engine.weather_factor import WeatherContext
 
@@ -56,9 +55,9 @@ def test_research_ending_runs_and_a_playoff_game_has_a_winner():
 
 
 def test_margin_factor_pools_the_tail_and_correct_margins_sums_to_one():
-    assert S4.margin_factor(np.array([0, -1, 1, 9]), [2.0, 3.0]).tolist() == [2.0, 3.0, 3.0, 3.0]
+    assert B3.margin_factor(np.array([0, -1, 1, 9]), [2.0, 3.0]).tolist() == [2.0, 3.0, 3.0, 3.0]
     m, t = np.array([-7.0, -3.0, 3.0, 7.0]), np.array([40.0, 44.0, 44.0, 48.0])
-    w = S4.correct_margins(np.full(4, 0.25), m, t, 0.0, 44.0, [1.0] * 8)
+    w = B3.correct_margins(np.full(4, 0.25), m, t, 0.0, 44.0, [1.0] * 8)
     assert w.sum() == pytest.approx(1.0)
 
 
