@@ -57,7 +57,7 @@ def _override_reason(override: Path) -> str:
 def _sports_off(repo: Path) -> set:
     """Sports whose judged-map demo orders the operator stopped (``PM_MAP_ORDERS_OFF`` in the tracked env file): zero orders there is his ruling, not a stall."""
     try:
-        lines = (repo / "deploy" / "demo_fill.env").read_text().splitlines()
+        lines = (repo / "deploy" / "demo_fill.env").read_text().splitlines()  # ledger-read-ok: a tracked settings file, a few kB
     except OSError:
         return set()
     v = [x.split("=", 1)[1] for x in lines if x.startswith("PM_MAP_ORDERS_OFF=")]
