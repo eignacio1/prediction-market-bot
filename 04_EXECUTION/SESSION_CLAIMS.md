@@ -2029,3 +2029,5 @@
 | 2026-12-25T19:08:57Z | W181.1 | W181.1 — NBA: FEBRUARY TO APRIL, AND EVERY PROP WE ARE SHOWN. FOR D4 |
 | 2026-12-25T19:41:06Z | W181.8 | W181.8 — BASEBALL: TOMORROW'S LINEUP, AND HOW OFTEN HE HITS. FOR D4 |
 | 2026-12-25T19:41:06Z | W181.7 | W181.7 — THE NEWS: FROM ANNOUNCED TO PRICED, IN EVERY SPORT. FOR D1 |
+| 2026-12-25T21:21:29Z | W181.4 | MERGED: NO — branch `session/20261225T190850Z-w181-4-compound` awaiting merge (HEAD ed0fa86 not on origin/main) — W181.4 compound splits: NFL passes narrowly, NBA shuffle check failed; nothing to build branches on; module OFF |
+| 2026-12-25T21:28:28Z | W181.7 | MERGED: NO — branch `session/20261225T194019Z-w181-7-news` awaiting merge (HEAD 754efd8 not on origin/main) — W181.7 news: chain measured, alarm on, chained copy job and NHL scratches built OFF; NBA lineup reader fixed (PR #939) |
