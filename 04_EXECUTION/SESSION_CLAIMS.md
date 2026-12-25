@@ -1961,3 +1961,4 @@
 | 2026-12-24T17:39:06Z | W177.6 | MERGED: NO — PR #914, branch `session/20261224T150423Z-w177-6-shot-matchup` (HEAD 0366a22) awaiting the window — points and threes do not move (fitted weight 0); rebounds gain 0.2%; switch ships OFF. |
 | 2026-12-24T17:56:38Z | W177.2 | CLOSED — merge confirmed, HEAD (af0731d) is ancestor of origin/main — W177.2: one score from 13 reasons failed held out (-3.97c, placebo p 0.97); built OFF, no route changes (PR #915) |
 | 2026-12-24T17:56:59Z | W177.2 | MERGED: NO — PR #915, branch `session/20261224T150253Z-w177-2-reason-score` (HEAD 6b37bd0) awaiting the window. CORRECTS the 17:56:38Z "CLOSED" row, which is false (written from a main checkout) — score from 13 reasons failed held out; built OFF, no route changes. |
+| 2026-12-25T00:16:54Z | W178.2 | W178.2 NBA season-stakes states (playing/shut down/safe/desperate) + margin/total shift. PURPOSE: DEPTH D5(b) new factor class |
