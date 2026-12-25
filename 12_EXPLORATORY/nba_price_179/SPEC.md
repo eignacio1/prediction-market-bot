@@ -24,3 +24,18 @@ W173.1's rows, grid, costs, dates, arms and shrinkage. One added split `price_ga
 
 ## Seals
 Nothing from a game on or after 2026-11-01 fits, chooses or judges anything. Everything ships OFF.
+
+## Amendment 1 (Earl's add-in, 2026-12-24; written before the code it governs)
+
+1. **No betting test.** Step 5 above is removed. No bet, arm or tree is asked about. "Bets the new price opens" is reported as not tested.
+2. **Second ruler.** RMS of (our margin − `kalshi_margin`) over the 896 games of 2025-26 that carry it (all before 2026-11-01; margin only,
+   the table has no Kalshi total). Kalshi's price is never a feature and never a fitting target for any weight we ship. The pass rule stays
+   the one against results; the ruler is reported beside it for every version.
+3. **What is left.** (our joined margin − Kalshi's) is ranked against: the same team again and again (its earlier leftovers), who is out,
+   rest / back-to-back, time of season, size of the favourite. Each gets a size in points and a date-clustered t. Anything built from that
+   ranking is fitted against **results** on 2022-23..2024-25 and graded on 2025-26 both ways (results, ruler).
+
+## Step 2 (declared): the server's number
+The server gets a coefficient file made by the **tested recipe** one season forward (every earlier season, W177.1 no-look-ahead factors,
+v3 `v3_all` + v4 ridge), loaded only under `PM_NBA_SEASON_SHIFTS=on`. The frozen v3 / v4 artifacts are not edited. Parity is a committed
+test: the server's own functions, fed the 2025-26 fold's coefficients and pinned inputs, give the table's number within 0.05.
