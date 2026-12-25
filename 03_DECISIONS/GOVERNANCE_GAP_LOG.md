@@ -2067,6 +2067,7 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Reach:** every caller of `lineup_rows`: `board_draws/box_sources.py` (the board engine's lineup) and, on the box, whatever else reads it. Not checked on the box.
 **Fix:** not applied to the shared reader (not W177.5's file; fixing it changes what the board engine prices). The in-play recorder translates the names itself (`run_nba_inplay_shadow.read_lineups`), with a test.
 **Close when:** `lineup_rows` returns the games of a real vendored file, with a test built from that file's format, and a box row shows it.
+**Update 2026-12-25 (W181.7):** reader fixed and tested (`nba_engine/availability.py`, `test_nba_lineup_rows_reads_full_team_names`); 4 of 4 games read from the 12-25 file. The box row is still owed.
 
 ### GG-2182 — the study injury-report parser cuts some surnames
 **Status:** OPEN · **Severity:** LOW
@@ -2117,3 +2118,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `tests/test_generate_project_state.py::TestProjectRoute::test_project_served_with_back_link_and_cached` raises TimeoutError at its 30 s request limit, also on an unchanged origin/main checkout.
 **Fix:** not applied (outside the block).
 **Close when:** the test passes on that machine.
+
+### GG-2188 — the server's NHL board goalie input resolves to a frozen test folder
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · W181.7 · **Pillar:** DEPTH (D1)
+**What:** the box `.env` names the old Muse folder (`NHL_MUSE_DIR`), which resolves to the pinned H-DEPTH-NHL-1 files (newest goalie file 12-08), so today's goalie reads never reach the board price. Inferred from the code, DECISION_LOG W153.5 / W160.6 and the `.env` key list of 12-23; not read on the box.
+**Fix:** the board source reads `vendored_dir("nhl", kind="goalies")`; do not move `NHL_MUSE_DIR` (the frozen test reads it). `box_sources.py` was not W181.7's file.
+**Close when:** a box row shows an NHL board price using a same-day goalie file.
