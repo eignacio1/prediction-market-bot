@@ -246,6 +246,10 @@ TASKS: dict[str, str] = {
     "engine_vs_kalshi_nightly_uninstall": f"{PY} scripts/w178_4_cron_install.py score uninstall",
     "engine_vs_kalshi_nightly_run": f"systemd-run --scope -q -p MemoryMax=120M -p MemorySwapMax=0 env PM_NBA_WHO_PLAYS=on {PY} scripts/engine_vs_kalshi_nightly.py",  # one by-hand pass; reads settled box scores, writes only its own two files
     "board_engines_read": f"{PY} scripts/run_board_engines.py --read",  # rows per sport per slate per step from the run log; reads no outcome
+    # W181.5: the near-start board line. NOT RUN until the operator approves board_near_start_install by name; it also refuses on a red memory gate.
+    "board_near_start_install": f"{PY} 12_EXPLORATORY/near_start_181/install.py install",
+    "board_near_start_install_readback": f"{PY} 12_EXPLORATORY/near_start_181/install.py readback",
+    "board_near_start_uninstall": f"{PY} 12_EXPLORATORY/near_start_181/install.py uninstall",
     "nba_combo_shadow_install": f"{PY} scripts/nba_combo_shadow_install.py install",
     "nba_combo_shadow_readback": f"{PY} scripts/nba_combo_shadow_install.py readback",
     "nba_combo_shadow_uninstall": f"{PY} scripts/nba_combo_shadow_install.py uninstall",

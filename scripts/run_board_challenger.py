@@ -27,6 +27,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.append(str(ROOT / "scripts"))
+
+from run_board_engines import GAME_FAMILIES, MARGIN_SPORTS, PERIODS, board_series  # noqa: E402,F401  (stdlib only)
 
 from prediction_market_bot import io_jsonl  # noqa: E402
 from prediction_market_bot.board_draws import challenger as C  # noqa: E402
@@ -38,8 +41,6 @@ from prediction_market_bot.decision_trees.router import Evidence  # noqa: E402
 from prediction_market_bot.decision_trees.shadow_route import tier_for_hours  # noqa: E402
 
 
-GAME_FAMILIES = ("GAME", "SPREAD", "TOTAL", "TEAMTOTAL")
-MARGIN_SPORTS = ("nfl", "nba")                 # W180.6: win margin parses and prices for these two (legs.WINMARGIN_SETTLED)
 PREV_TAIL = 3 * C.MAX_BOARD_ROWS              # last rows of our own ledger read for the previous mid (momentum)
 
 
@@ -58,19 +59,7 @@ def previous_mids(ledger: str, tickers: set) -> dict:
     return out
 
 
-PERIODS = {"nba": ("1H", "2H", "1Q", "2Q", "3Q", "4Q"), "nfl": ("1H", "2H", "1Q", "2Q", "3Q", "4Q"), "nhl": ("1P", "2P", "3P"), "mlb": ("F3", "F5", "F7")}
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
-
-
-def board_series(sport: str) -> list:
-    """Every series ``legs.py`` can price for ``sport``: game families, their period variants, and the player stat series."""
-    from prediction_market_bot.board_draws import legs as L
-    pre = "KX" + sport.upper()
-    out = [pre + f for f in GAME_FAMILIES]
-    out += [pre + p + f for p in PERIODS.get(sport, ()) for f in GAME_FAMILIES[1:]]
-    out += [pre + s for s in L.PLAYER_SERIES.get(sport, {})]
-    out += [pre + "WINMARGIN"] if sport in MARGIN_SPORTS else []
-    return out
 
 
 def fetch_board_markets(sport: str, game_keys: set, http_get=None) -> list:
@@ -182,13 +171,15 @@ def main(argv=None) -> int:
     ap.add_argument("--markets", help="board mode: JSON list of open markets (ticker, event_ticker, yes_bid, yes_ask); default fetches Kalshi public")
     ap.add_argument("--max-rows", type=int, default=C.MAX_BOARD_ROWS)
     ap.add_argument("--no-anchor", action="store_true")
+    ap.add_argument("--now", help="replay only: ISO UTC time the rows are built as (default: the clock)")
     ap.add_argument("--quote-root", default=str(ROOT / "exp_output" / "PRICE_ARCHIVE"))
     a = ap.parse_args(argv)
     if not C.enabled():
         print(f"{C.SWITCH} is not 'on': nothing read, nothing written.")
         return 0
     t0 = time.time()
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    clock = datetime.fromisoformat(a.now.replace("Z", "+00:00")) if a.now else datetime.now(timezone.utc)
+    now_iso = clock.strftime("%Y-%m-%dT%H:%M:%SZ")
     cache: dict = {}
 
     def draws_for(gk):
@@ -215,7 +206,7 @@ def main(argv=None) -> int:
                 no_draws[str(gk)] = no_draws.get(str(gk), 0) + 1
         mk = kept
         hz = {}                                              # W166.5: horizon from the tip the producer stamped in the draws (None when a sport does not stamp one)
-        now_dt = datetime.now(timezone.utc)
+        now_dt = clock
         for gk in sorted(keys):
             d = store.load(a.draws_root, gk)
             tip = (d.inputs_stamp or {}).get("tip_utc") if d is not None else None

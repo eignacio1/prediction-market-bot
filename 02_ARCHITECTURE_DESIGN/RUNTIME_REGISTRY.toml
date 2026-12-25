@@ -1769,6 +1769,21 @@ mirrors = ["deploy/cron.mem_sample"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python scripts/mem_sample.py >> logs/mem_sample.err 2>&1 ) 9>/tmp/mem_sample.lock"
 
 [[component]]
+key = "cron|9-59/10 * * * *|scripts/run_board_near_start.py"
+kind = "cron"
+source = "deploy/cron.board_near_start"
+status = "paused"
+reviewed = true
+purpose = "W181.5: the second and third look at the board (T2, T3) on the morning's saved draws: one quote pass per sport when a game enters a band with no row, then the existing challenger one game at a time; nothing starts under 280 MB free. Challenger only: no order, sizing or kelly. PAUSED until board_near_start_install runs (not approved)."
+pillar = "BREADTH"
+writes = ["logs/board_near_start.log", "exp_output/BOARD_NEAR/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl"]
+alarm = "staleness: SURFACE BUDGET goes RED if logs/board_near_start.log is older than 26h once installed; a missed band is written to exp_output/BOARD_NEAR/<sport>/<game>.json with its reason"
+max_age_h = "26"
+schedule = "9-59/10 * * * *"
+mirrors = ["deploy/cron.board_near_start"]
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_board_near_start.py >> logs/board_near_start.log 2>&1 ) 9>/tmp/board_engines.lock"
+
+[[component]]
 key = "cron|0 11 * * *|scripts/run_board_engines.py"
 kind = "cron"
 source = "deploy/cron.board_engines"

@@ -1,0 +1,8 @@
+# BEGIN W181.5 BOARD NEAR START
+# W181.5 -- the second and third look at the board (T2 4-8h, T3 15-45 min before a start), on the morning's saved draws. Orders nothing,
+# sizes nothing (Kelly 0). NOT INSTALLED: PAUSED in the registry until board_near_start_install runs (operator approves it by name).
+# Checks every 10 minutes (standard library only) and starts work only when a game enters a band with no row. No step starts under 280 MB
+# free. It holds the morning run's lock, so it starts nothing in the 15 minutes before 07:05Z and 14:30Z. PM_NBA_WHO_PLAYS=on lets an NBA
+# game with news go to the existing late re-price; that script's own paused lines (cron.nba_late_reprice) stay paused.
+9-59/10 * * * * ( flock -n 9 || exit 0; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && BOT_ENV=paper PM_NBA_WHO_PLAYS=on PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_board_near_start.py >> logs/board_near_start.log 2>&1 ) 9>/tmp/board_engines.lock
+# END W181.5 BOARD NEAR START
