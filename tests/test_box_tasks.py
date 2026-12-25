@@ -40,7 +40,8 @@ def test_only_capture_install_can_change_the_box():
                                                                      "git pull", "git checkout", "t4_mlb_stop"))}
     own = {"props_shape_orders_install", "props_shape_orders_uninstall", "board_engines_install",     # W167.2, W168.1; kept off the set below, which the W159.5 patches use as context
            "scorer_rest_install", "scorer_rest_uninstall",
-           "nba_inplay_install", "nba_inplay_lineups_install", "nba_inplay_uninstall"}                                           # W175.4
+           "nba_inplay_install", "nba_inplay_lineups_install", "nba_inplay_uninstall",                                             # W175.4
+           "nba_late_reprice_install", "nba_late_reprice_uninstall", "engine_vs_kalshi_nightly_install", "engine_vs_kalshi_nightly_uninstall"}   # W178.4
     assert own <= writers
     writers -= own
     assert writers == {"t4_mlb_stop", "capture_install", "capture_uninstall", "source_capture_install", "source_capture_uninstall",
