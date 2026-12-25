@@ -63,8 +63,8 @@ estimate, and are not carried here.
 ## 3. Pot of gold and market classes
 
 DOCTRINE §6: the pot of gold (big hitters, longshots, parlays) is an **arm of the same tree now, not a later phase**: "we should have the
-pot of gold decision trees routed in too" (operator 11-05). Retail-priced flow (props, parlays, thin markets) comes before
-institutionally priced headline lines: "beating buddy off his phone placing parlays, that's the first step" (10-16).
+pot of gold decision trees routed in too" (operator 11-05). No market class goes first; a weak price means
+the model gets fixed (operator 12-25). The pot of gold hunt starts in retail flow: "beating buddy off his phone placing parlays, that's the first step" (10-16).
 
 As built: router v2 carries a POT_OF_GOLD arm judged by a betting-martingale e-process made for a bounded, heavily skewed payoff
 (W138.3, EXP-POTEVID-001), behind `PM_POT_OF_GOLD_ARM` (`DECISION_ROUTING.md` §3 has its status). Combos (same-game, multi-game) are

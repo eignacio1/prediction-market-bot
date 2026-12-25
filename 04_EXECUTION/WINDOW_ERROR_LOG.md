@@ -914,3 +914,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Worse:** W162's fix wrote "test no bet until our price matches Kalshi's" into rule 3 and the checker. That contradicts ADR-0077 (the price is one input to the tree). A correction to his last remark became a rule against his first principle.
 - **Same day:** W172.7 changed a shared function and ran only the caller it was working on; the football passing-yards recorder died for three days (GG-2187).
 - **Fix:** rule 3 starts from the four pillars, Earl's list and DOCTRINE 6; the gate covers only a fade bet on our price alone; the audit agent answers "does this wave serve the whole project?" first; every wave header says what it leaves out. A block that changes a shared function runs its other callers.
+
+## W165 - 2026-12-25 10:40Z (SW-12, caught by Earl) - Swung from "only models" to "props and parlays before main lines"
+- **What:** one hour after W164 the second Wave 180 draft put parlays ahead of game lines, quoting DOCTRINE 6. Earl 02:36 PT: "main game lines are valid betting structures we just have dog shit models trying to work with them". The 10-16 quote is about where the pot of gold hunt starts, not an order for the board.
+- **Missed by every draft:** football's simulated board tilts to the market's spread and total. Then told Earl "our football game price has no opinion of its own" and that no rating runs: FALSE, EXP-037 runs a simple one on all four game families (caught by the audit, corrected to him the same hour). Same repeat as W161 and W163: one file read, the whole system claimed.
+- **Pattern:** OVERCORRECTION. A new remark flips the plan instead of being weighed against the whole. Second time tonight.
+- **Fix:** DOCTRINE 6 and CLAUDE.md corrected. Before each wave the window prints one line per sport: where our game price and player price come from, and how far each misses by. A sport with "copies the market" in that line is named to Earl.

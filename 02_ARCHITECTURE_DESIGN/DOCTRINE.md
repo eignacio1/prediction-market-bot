@@ -1,6 +1,6 @@
 # DOCTRINE — the binding strategy, in one place
 
-**Last reviewed:** 2026-12-24 (SW-12: §7 engine pause withdrawn) · 2026-12-23 (SW-12: §7 auditor back on, a test must change what the bot does, operator 09:41 PT) · 2026-12-22 (SW-12: §7 main-line engine pause, operator 14:25 PT) · 2026-12-21 (SW-11 rules cleanup: §7 auditor retired 12-16, results first, few rules) · 2026-12-09 (SW-11: §1 unit of testing, operator 12-08 19:44 PT; §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+**Last reviewed:** 2026-12-25 (SW-12: §6 no market class goes first, operator 02:36 PT) · 2026-12-24 (SW-12: §7 engine pause withdrawn) · 2026-12-23 (SW-12: §7 auditor back on, a test must change what the bot does, operator 09:41 PT) · 2026-12-22 (SW-12: §7 main-line engine pause, operator 14:25 PT) · 2026-12-21 (SW-11 rules cleanup: §7 auditor retired 12-16, results first, few rules) · 2026-12-09 (SW-11: §1 unit of testing, operator 12-08 19:44 PT; §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
 Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
 
 *Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
@@ -99,8 +99,9 @@ Pre-game first, then carry the granularity inward.
 ## 6. Market classes (operator 09-25, 10-16, 11-05)
 The pot of gold (big hitters, longshots, parlays) is an ARM of the same tree now, not a phase after the standard board: "we should have
 the pot of gold decision trees routed in too" (11-05). It is built alongside the standard board (W110.4 built the same-game correlation
-it needs). Retail-priced flow (props, parlays, thin markets) before institutionally priced headline lines: "beating buddy off his phone
-placing parlays, that's the first step" (10-16). Accumulation across every arm, "every damn cent", with the pot of gold one of the arms.
+it needs). **No market class goes first. Game lines, props and parlays are all valid; when a price is weak, the model is what gets fixed**
+(operator 2026-12-25 02:36 PT: "main game lines are valid betting structures we just have dog shit models trying to work with them").
+"Beating buddy off his phone placing parlays, that's the first step" (10-16) is where the pot of gold hunt starts, not an order for the board. Accumulation across every arm, "every damn cent", with the pot of gold one of the arms.
 *(Superseded 2026-11-11: "Standard board first" / pot of gold "after the standard board is built", operator 09-25 - stale since 11-05.)*
 
 ## 7. How work is chosen

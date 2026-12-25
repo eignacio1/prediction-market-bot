@@ -30,7 +30,7 @@ don't apply any of them. It's the same as almost having no rules." So:
    - trees routing on engine prices;
    - execution measured.
 
-   **Shape before text** (W162): **start from the whole project (W164): the four pillars, Earl's list and DOCTRINE §6's order; say what each block moves and what the wave leaves out.** Give a whole subject to one terminal. A fade bet that rests on our price ALONE waits until that price misses results by no more than Kalshi's does; the tree, the other arms and breadth never wait for it (ADR-0077). Write the subjects in one line each and cut or merge there, before writing a block.
+   **Shape before text** (W162): **start from the whole project (W164): the four pillars, Earl's list and the weakest model in each sport; say what each block moves and what the wave leaves out.** Give a whole subject to one terminal. A fade bet that rests on our price ALONE waits until that price misses results by no more than Kalshi's does; the tree, the other arms and breadth never wait for it (ADR-0077). No market class goes first (DOCTRINE §6, 12-25). Write the subjects in one line each and cut or merge there, before writing a block.
    The test for a block: will the finished system still contain it as built? A fix goes inside the block that needs it. A wave has at most
    one PLUMBING block (fixes, landings, infrastructure) (W114). Every block's `PURPOSE:` opens with its kind: BREADTH / DEPTH / EXECUTION /
    PROOF / PLUMBING. The operator: "small fixes that end up needing to be 'fixed' or 'reworked' again later because we lacked vision or
