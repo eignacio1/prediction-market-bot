@@ -920,3 +920,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Missed by every draft:** football's simulated board tilts to the market's spread and total. Then told Earl "our football game price has no opinion of its own" and that no rating runs: FALSE, EXP-037 runs a simple one on all four game families (caught by the audit, corrected to him the same hour). Same repeat as W161 and W163: one file read, the whole system claimed.
 - **Pattern:** OVERCORRECTION. A new remark flips the plan instead of being weighed against the whole. Second time tonight.
 - **Fix:** DOCTRINE 6 and CLAUDE.md corrected. Before each wave the window prints one line per sport: where our game price and player price come from, and how far each misses by. A sport with "copies the market" in that line is named to Earl.
+
+## W166 - 2026-12-25 14:10Z (SW-12, caught by block 180.3) - Told a terminal the football draws do not link a quarterback to his receivers
+- **What:** the block said .03 against .36 in life. In the draws it had to fix, the link is .41 to .50: too strong. The .03 was measured on another layer (W161.4's parlay layer).
+- **Pattern:** UNVERIFIED, the same as W161, W163 and W165. **Fix:** from Wave 181 every number about our own system in a block names the path it was measured on, and the auditor re-measures it on that path.
