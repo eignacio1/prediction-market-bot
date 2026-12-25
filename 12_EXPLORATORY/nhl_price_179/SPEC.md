@@ -79,3 +79,20 @@ rule over four seasons, reported as a second declared version, not a replacement
 Step 2 put the slide on suspect (a), a more even league: ceiling fall +0.0314 [+0.0138, +0.0490] against a slide of +0.0239.
 Coefficient aging (-0.0033), inputs (-0.0042) and the flat yardstick (-0.0001) do not add to it (SLIDE.md). No model change
 follows from a more even league, so **no step-2 fix joins**: the joined version is form v2 and the capped absences only.
+
+## Amendment 3 (before any gap was ranked): step 5, the gap ranking and the one build from it
+
+**Step 5.** 2025-26 priced games, today's engine and the judged version. Winner: log loss against Kalshi's mid, by month, and margin rms
+gap to Kalshi by month. Totals and puck line have no Kalshi price in the file, so the sportsbook close stands in and is labelled so.
+"Closest family" = smallest (our log loss minus the market's) after the judged version. No profit claim.
+
+**Gap ranking.** Gap = Kalshi's margin minus the judged version's margin, goals. Candidates, each home minus away: the team's mean gap over
+its last 5 priced games (diagnosis only: it is Kalshi's price and can never go into the model); the absence margin left over; tonight's
+starter's goalie rating minus the previous starter's (the engine uses the previous one); days of rest; last season's goal margin per game;
+this season's goal margin per game so far; the size of our favourite (our own expected margin); that margin times the share of the season
+played. Each gets its size (goals per one sd), share of the gap's variance, and t clustered by date, one at a time.
+
+**The one build.** The biggest candidate that our own data can produce before a game (not the Kalshi-gap one). One weight, on top of the
+judged version's margin, fitted to results of the other three seasons. Judged on margin squared error against the judged version by the
+same pass rule, and graded on Kalshi's distance. Choosing it by the 2025-26 gap makes that season's Kalshi grade optimistic; the four-season
+results test is what it has to pass.
