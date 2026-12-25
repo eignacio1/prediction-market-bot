@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 import build as B
+from _fence import safe_out
 
 HERE = Path(__file__).resolve().parent
 
@@ -96,7 +97,7 @@ def main(d: Path) -> None:
         ch.close_raw.corr(ch.our_raw), ch.close_raw.abs().mean(), ch.our_raw.abs().mean()))
     top = ch.reindex(ch.passer_diff.abs().sort_values(ascending=False).index).head(10)
     recs = [{**r, **{k: f"{r[k]:+.1f}" for k in ("passer_diff", "our_move", "close_move", "our_raw", "close_raw")}} for r in top.to_dict("records")]
-    (HERE / "qb_table.md").write_text(
+    safe_out(HERE / "qb_table.md").write_text(
         "# Ten quarterback changes (2024 to 2026 before November)\n\nThe ten with the largest gap between the two passers' values, among all "
         f"{len(ch)} changes the expected-starter rule saw before kickoff (last starter ruled out, and the named man started).\n"
         "`passer_diff` = new passer's value minus old, points a game. `our_move` / `close_move` = how far our margin / the closing margin "
@@ -114,7 +115,7 @@ def main(d: Path) -> None:
                     "why": "; ".join(why) or "home edge", "wrong passer": "; ".join(note) or "-"})
     near = sum(b["nearer"] == "us" for b in big)
     print("== twenty biggest margin differences: we were nearer the result in", near)
-    (HERE / "differences.md").write_text(
+    safe_out(HERE / "differences.md").write_text(
         f"# Twenty games where our margin differs most from the close (home minus away)\n\nWe were nearer the result in {near} of 20. "
         "`why` = our terms of a point or more. `wrong passer` = the man we expected, who did not start.\n\n" + table(big, ["game", "ours", "close", "result", "nearer", "why", "wrong passer"]))
 
@@ -146,7 +147,7 @@ def main(d: Path) -> None:
     teams = t.assign(d=t.close - t.ours).groupby("team").d.agg(["mean", "count"]).sort_values("mean")
     tr = [{"team": k, "games": int(v["count"]), "close minus ours, pts": f"{v['mean']:+.2f}"} for k, v in pd.concat([teams.head(6), teams.tail(6)]).iterrows()]
     tot = (x.total - x.close_total)
-    (HERE / "close_knows.md").write_text(
+    safe_out(HERE / "close_knows.md").write_text(
         "# What the closing line still knows (margin, 2024 to 2026 before November)\n\n" + table([r for r in groups if r], cols)
         + "\n## Teams the close rates most differently from us (negative: we rate them higher)\n\n" + table(tr, ["team", "games", "close minus ours, pts"])
         + f"\nTotals: ours minus close averages {tot.mean():+.2f} points, average size {tot.abs().mean():.2f}.\n")

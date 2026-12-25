@@ -47,4 +47,5 @@ None. The switch is off and nothing is installed. Weekly rebuild is manual and u
 ## NOT VERIFIED
 Backtest wind is recorded, not forecast. 2025/26 injury reports carry no time stamp. Some chosen settings sit on the grid edge.
 Judge run twice (comparator only). Slate market is nflverse, not Kalshi. NE and NO returning passers not detected. Stamp not run on
-the box; Kalshi team codes checked for JAC only. Test files needing tomllib do not load on this Mac's Python 3.9.
+the box; Kalshi team codes checked for JAC only. Test files needing tomllib do not load on this Mac's Python 3.9. One /project web test
+times out here and on origin/main (GG-2186).

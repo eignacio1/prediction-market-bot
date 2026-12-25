@@ -62,7 +62,8 @@ differences, not bets.
 - `nfl_engine/game_rating.py` turns a dated state into margin, total and terms; the judged run and the live call use the same
   function. `data/reference/nfl_game_ratings.json` holds weeks 4-8 (test) and 16. Test: live equals offline on 2026 weeks 4-8.
 - Weekly rebuild off the box: download the nflverse files, `build.py <dir> prep`, then `build.py <dir> ratings` (change
-  `RATING_WEEKS`). Nothing schedules this. A file older than 9 days stamps "no rating".
+  `RATING_WEEKS`), then copy `12_EXPLORATORY/nfl_rating_180/nfl_game_ratings.json` over
+  `data/reference/nfl_game_ratings.json`. Nothing schedules this. A file older than 9 days stamps "no rating".
 - Stamp: `board_draws/box_sources.py`, NFL draw stamps, key `game_rating`, only when the switch is `1`.
 
 ## Not verified / limits

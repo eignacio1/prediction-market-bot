@@ -2,6 +2,8 @@ import json, sys
 from datetime import datetime, timezone
 import pandas as pd
 sys.path.insert(0, "src")
+sys.path.insert(0, "12_EXPLORATORY")
+from _fence import safe_out
 from prediction_market_bot.nfl_engine import game_rating as GR
 d = sys.argv[1]
 doc = GR.load(); wk = doc["weeks"][-1]
@@ -25,5 +27,5 @@ Sunday injury reports were not final when this was built: rebuild after Friday's
 body = "".join(f"| {x['day']} | {x['game']}{' (already played)' if x['done'] else ''} | {x['ours']:+.1f} | {x['mkt']:+.1f} | {x['gap']:+.1f} | {x['t']:.1f} | {x['mt']:.1f} | {x['qb']} | {x['why']} | {x['note']} |\n" for x in rows)
 top = sorted([x for x in rows if not x["done"]], key=lambda x: -abs(x["gap"]))[:5]
 tail = "\n## Five biggest margin differences (games not yet played)\n\n" + "".join(f"{i}. {x['game']}: ours {x['ours']:+.1f}, market {x['mkt']:+.1f} ({x['why']}; {x['note']})\n" for i, x in enumerate(top, 1))
-open("12_EXPLORATORY/nfl_rating_180/slate_week16.md", "w").write(head + body + tail)
+open(safe_out("12_EXPLORATORY/nfl_rating_180/slate_week16.md"), "w").write(head + body + tail)
 print(head + body + tail)

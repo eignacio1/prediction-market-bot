@@ -18,8 +18,11 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
+PREP = "nfl_rating_180/_cache/prep.pkl"  # regenerable, gitignored (*.pkl)
 from prediction_market_bot.nfl_engine import game_rating as GR  # noqa: E402
 from prediction_market_bot.nfl_engine import season_stakes_nfl as SS  # noqa: E402
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 
 YEARS = range(2016, 2027)
 SEAL = "2026-11-01"   # no result on or after this date fits, chooses or judges anything
@@ -61,14 +64,14 @@ def prep(d: Path) -> None:
         q["pid"] = q.passer_player_id.fillna(q.id)
         qb.append(q[q.pid.notna()].groupby(["game_id", "posteam", "pid"]).qb_epa.agg(["size", "sum"]).reset_index())
         print(y, len(p))
-    pickle.dump((pd.concat(tg), pd.concat(qb)), open(d / "prep.pkl", "wb"))
+    pickle.dump((pd.concat(tg), pd.concat(qb)), open(safe_out(PREP), "wb"))
 
 
 class Data:
     def __init__(self, d: Path):
         self.d = d
         self.games = games_table(d)
-        tg, qb = pickle.load(open(d / "prep.pkl", "rb"))
+        tg, qb = pickle.load(open(safe_out(PREP), "rb"))
         meta = self.games.set_index("game_id")[["day", "season"]]
         done = self.games.dropna(subset=["home_score"])
         rows = []
@@ -293,7 +296,7 @@ def choose(d: Path) -> None:
             for rec in pool.imap(_score, prms, chunksize=3):
                 tried.append(rec)
                 if len(tried) % 30 == 0:
-                    pd.DataFrame(tried).to_csv(HERE / "tried_settings.csv", index=False)
+                    pd.DataFrame(tried).to_csv(safe_out(HERE / "tried_settings.csv"), index=False)
                     print("settings done", len(tried), flush=True)
             best = min(tried, key=lambda r: r["margin_mse"] + r["total_mse"])
             return {k: v for k, v in best.items() if not k.endswith("_mse")}
@@ -302,10 +305,10 @@ def choose(d: Path) -> None:
         prm = run([{**best, **dict(zip(QB_GRID, c))} for c in itertools.product(*QB_GRID.values())])
         # the first best sat on the grid's edge in most directions: widen those edges, still on 2022-2023 only
         prm = run([{**prm, **dict(zip(EDGE_GRID, c))} for c in itertools.product(*EDGE_GRID.values())])
-    pd.DataFrame(tried).to_csv(HERE / "tried_settings.csv", index=False)
+    pd.DataFrame(tried).to_csv(safe_out(HERE / "tried_settings.csv"), index=False)
     coef, raw = fit_terms(data, prm, p_q)
     json.dump({"params": prm, "coef": coef, "coef_before_sign_rule": raw, "p_questionable_missed": p_q, "qb_priors": {"first_round": data.priors[True], "other": data.priors[False]},
-               "settings_tried": len(tried)}, open(HERE / "chosen.json", "w"), indent=1)
+               "settings_tried": len(tried)}, open(safe_out(HERE / "chosen.json"), "w"), indent=1)
     print(open(HERE / "chosen.json").read())
 
 
@@ -362,28 +365,43 @@ def fit_terms(data: Data, prm: dict, p_q: float) -> tuple:
 
 
 def lead_rows(data: Data) -> pd.DataFrame:
-    """The plain lead (teams only, 240 days, ridge 5), lead.py run unchanged except the years and a date column."""
-    src = (HERE.parent / "nfl_rating_lead" / "lead.py").read_text()
-    src = src.replace("range(2021,2026)", "range(2021,2027)").replace("rows.append((s,w,ph-pa", "rows.append((d0,r.home_team,r.away_team,s,w,ph-pa")
-    src = src.replace("'s w om ot cm ct m t'", "'d0 home away s w om ot cm ct m t'").split("f=lambda")[0]
-    import contextlib, os
-    (data.d / "pbp").mkdir(exist_ok=True)
+    """The plain lead (teams only, 240 days, ridge 5): nfl_rating_lead/lead.py with the quarterback off, 2022 to 2026."""
+    cols = ["game_id", "season", "week", "game_date", "home_team", "away_team", "home_score", "away_score", "location", "posteam", "epa", "rush", "pass"]
+    games, epa = [], []
     for y in range(2021, 2027):
-        link = data.d / "pbp" / f"{y}.csv.gz"
-        if not link.exists():
-            link.symlink_to(data.d / f"pbp_{y}.csv.gz")
-    ns: dict = {}
-    cwd, argv = os.getcwd(), sys.argv
-    try:
-        os.chdir(data.d)
-        sys.argv = ["lead.py", "240", "5", "0"]
-        exec(compile(src, "lead.py", "exec"), ns)
-    finally:
-        os.chdir(cwd)
-        sys.argv = argv
-    r = ns["R"].rename(columns={"om": "lead_margin", "ot": "lead_total"})
-    r["home"], r["away"] = r.home.map(SS.code), r.away.map(SS.code)
-    return r[["s", "w", "home", "away", "lead_margin", "lead_total"]].rename(columns={"s": "season", "w": "week"})
+        d = pd.read_csv(data.d / f"pbp_{y}.csv.gz", usecols=cols, low_memory=False)
+        games.append(d.groupby("game_id").first().reset_index()[["game_id", "season", "week", "game_date", "home_team", "away_team", "home_score", "away_score", "location"]])
+        p = d[((d["pass"] == 1) | (d["rush"] == 1)) & d.epa.notna() & d.posteam.notna()].copy()
+        p["epa"] = p.epa.clip(-4, 4)
+        epa.append(p.groupby(["game_id", "posteam"]).epa.sum().reset_index())
+    g = pd.concat(games).sort_values(["game_date", "game_id"]).reset_index(drop=True)
+    off = {(a, b): v for a, b, v in pd.concat(epa).itertuples(index=False)}
+    teams = sorted(set(g.home_team))
+    ix, n = {t: i for i, t in enumerate(teams)}, len(teams)
+    g["d"] = pd.to_datetime(g.game_date)
+    rows, seen = [], []
+    for (season, week), block in g.groupby(["season", "week"], sort=False):
+        d0 = block.d.min()
+        past = [x for x in seen if x[0] < d0]
+        if season >= 2022:
+            A = np.zeros((len(past), 2 * n + 2))
+            y, wt = np.zeros(len(past)), np.zeros(len(past))
+            for i, (day, team, opp, home, value) in enumerate(past):
+                A[i, ix[team]] = A[i, n + ix[opp]] = A[i, -1] = 1
+                A[i, 2 * n] = home
+                y[i], wt[i] = value, 0.5 ** ((d0 - day).days / 240)
+            pen = np.eye(2 * n + 2) * 5
+            pen[2 * n, 2 * n] = pen[-1, -1] = 1e-6
+            be = np.linalg.solve(A.T @ (A * wt[:, None]) + pen, A.T @ (wt * y))
+            for r in block.dropna(subset=["home_score"]).itertuples():
+                edge = 0 if r.location == "Neutral" else 1
+                ph = be[ix[r.home_team]] + be[n + ix[r.away_team]] + be[-2] * edge + be[-1]
+                pa = be[ix[r.away_team]] + be[n + ix[r.home_team]] + be[-1]
+                rows.append((season, week, SS.code(r.home_team), SS.code(r.away_team), ph - pa, ph + pa))
+        for r in block.itertuples():
+            for team, opp, pts, home in ((r.home_team, r.away_team, r.home_score, 1), (r.away_team, r.home_team, r.away_score, 0)):
+                seen.append((r.d, team, opp, home if r.location != "Neutral" else 0, 0.5 * pts + 0.5 * (22.5 + off.get((r.game_id, team), 0))))
+    return pd.DataFrame(rows, columns=["season", "week", "home", "away", "lead_margin", "lead_total"])
 
 
 def exp037_rows(data: Data, ids: list) -> pd.DataFrame:
@@ -470,8 +488,8 @@ def judge(d: Path) -> None:
                                     for k, col in (("ours", what), ("lead", f"lead_{what}"), ("exp037", f"exp037_{what}")) if col in x}
         rec["by_season"] = {int(s): paired(g, what, f"lead_{what}", truth)["mse_diff"] for s, g in x.groupby("season")}
         res[what] = rec
-    x.to_csv(HERE / "judge_games.csv", index=False)
-    json.dump(res, open(HERE / "results.json", "w"), indent=1)
+    x.to_csv(safe_out(HERE / "judge_games.csv"), index=False)
+    json.dump(res, open(safe_out(HERE / "results.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))
 
 
@@ -504,8 +522,8 @@ def ratings(d: Path) -> None:
         st["qb"] = {p: round(float(v), 4) for p, v in st["qb"].items() if p in used}
         st["as_of_utc"] = str(np.datetime64(day, "D")) + "T00:00:00Z"
         weeks.append({"season": 2026, "week": week, "state": st, "games": games})
-    GR.RATINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    GR.RATINGS_PATH.write_text(json.dumps({"built_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "params": prm, "weeks": weeks}, indent=1, default=float) + "\n")
+    out = safe_out(HERE / "nfl_game_ratings.json")  # promote by copying over data/reference/nfl_game_ratings.json
+    out.write_text(json.dumps({"built_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "params": prm, "weeks": weeks}, indent=1, default=float) + "\n")
     print("wrote", GR.RATINGS_PATH, GR.RATINGS_PATH.stat().st_size, "bytes")
 
 
