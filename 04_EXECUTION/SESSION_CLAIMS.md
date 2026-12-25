@@ -1964,3 +1964,4 @@
 | 2026-12-25T00:16:54Z | W178.2 | W178.2 NBA season-stakes states (playing/shut down/safe/desperate) + margin/total shift. PURPOSE: DEPTH D5(b) new factor class |
 | 2026-12-25T00:17:22Z | TBD | W178.4 season shifts join + NBA nightly Kalshi score. PURPOSE: PROOF P1, RUNNING R1 |
 | 2026-12-25T00:17:39Z | W178.5 | STANDARD — W178.5 NHL who-plays: skater value and a goals shift, behind PM_NHL_WHO_PLAYS (OFF) — FOR D4 — one deliverable: RESULT_W178_5.md |
+| 2026-12-25T00:17:56Z | W178.1 | STANDARD: W178.1 NBA team strength that moves with the season — one deliverable: RESULT_W178_1.md. PURPOSE: DEPTH D4 |
