@@ -1,0 +1,66 @@
+# W181.2 — the NFL quarterback: who starts, what he is worth, what he throws
+
+2026-12-25. Code and numbers in this folder. Fit to 2021, chosen on 2022-23, judged 2024 to October 2026.
+**2024 to October 2026 was already judged once in 180.2**, so it is not a fresh test. All switches stay OFF. No orders, no centre moved.
+
+## Who starts — clearly better
+
+1356 team games. Starter named wrong **6.9%** against today's rule 12.2% (−5.3 points, 95% by week [−8.6, −2.4]); plain "last starter" 12.8%.
+By season, ours / today: 2024 9.3 / 12.6, 2025 5.1 / 11.8, 2026 5.1 / 12.0.
+
+| Team games | n | Ours wrong | Today wrong |
+|---|---|---|---|
+| Week 1 | 96 | 1.0% | 39.6% |
+| Later weeks | 1260 | 7.3% | 10.1% |
+| Starter changed | 173 | 37.0% | 93.1% |
+| Starter unchanged | 1183 | 2.45% | 0.34% |
+
+The cost: on unchanged games we are wrong more often (29 games against 4). Inputs: report status, practice days, last start, depth chart,
+a starter coming back, nothing to play for. Table: `starter_table.csv`.
+
+## What he is worth, and the margin — no clear gain
+
+A new backup prior (draft round, experience, age) was the declared version. It did not improve the margin and made the total clearly worse
+(squared error +3.63, 95% [0.53, 6.72]), so it is **not wired**. Wired: the start model with 180.2's own values. Dropping the prior was
+chosen after seeing the results.
+
+Margin miss, points (678 games):
+
+| Games | n | 180.2 | Declared (start + prior) | Wired (start only) | Close |
+|---|---|---|---|---|---|
+| All | 678 | 12.726 | 12.709 | 12.679 | 12.407 |
+| A passer changed | 147 | 14.84 | 14.84 | 14.72 | 13.90 |
+| — known the day before | 108 | 15.20 | 15.16 | 15.02 | 14.17 |
+| — surprise | 39 | 13.81 | 13.89 | 13.86 | 13.13 |
+| No change | 531 | 12.07 | 12.06 | 12.05 | 11.96 |
+
+None of the margin differences from 180.2 is outside its 95% range. Naming the starter far better moved the 147 by 0.12 points: **most of the
+gap on change games is not the name.** The ten changes we got most wrong, with what the market saw: `worst_changes.md` (week-18 rest
+decisions, announced benchings and returns). The missing piece is a dated feed of starter announcements.
+
+## Backup without the starter
+
+In the passing model a backup gets +0.02 on dropbacks' coefficient scale and −0.17 yards an attempt. Run rate and tempo effects were tiny.
+
+## What he throws
+
+PLAYER_SECTION
+
+## Our own game
+
+OWN_SECTION
+
+## Built
+
+`src/prediction_market_bot/nfl_engine/passer.py` (tests `tests/test_w181_2_passer.py`), `data/reference/nfl_game_ratings.json` rebuilt for
+weeks 16 and 17 with start-model picks, `weekly.sh <data_dir>` (one command), `passer_sheet.md`, `slate.md`.
+
+## Not verified
+
+- Injury rows are not filtered by their change time against kickoff; a row edited late would flatter the start model.
+- Week 16 report status was blank in the injuries file when built; week 17 reports are not out.
+- `weekly.sh` downloads the current year only; it assumes the data directory already holds the history.
+- Depth-chart timing was spot-checked for leakage, not proved for every row.
+
+LIBRARY: M2 — a sharper prior on a rare case (backups) can leave the margin flat and damage the total; judge both before wiring. A large gain
+in naming who plays need not move the margin: measure the two separately.
