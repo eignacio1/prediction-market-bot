@@ -1,0 +1,576 @@
+{
+ "games": 4855,
+ "scratch_model": {
+  "coefficients": {
+   "one": -2.037,
+   "b2b": 0.387,
+   "load": -2.359,
+   "out": 0.587,
+   "locked": 0.104,
+   "back": 1.442,
+   "late": 0.172
+  },
+  "candidates": 73705,
+  "sat_rate": 0.079,
+  "sat_rate_b2b": [
+   0.0938,
+   13278
+  ],
+  "sat_rate_out": [
+   0.1726,
+   4414
+  ],
+  "sat_rate_locked": [
+   0.1097,
+   948
+  ],
+  "sat_rate_back": [
+   0.1856,
+   22926
+  ],
+  "sat_rate_late": [
+   0.0987,
+   30994
+  ],
+  "calibration_by_fifth": [
+   [
+    0.0096,
+    0.024
+   ],
+   [
+    0.0194,
+    0.0255
+   ],
+   [
+    0.034,
+    0.0336
+   ],
+   [
+    0.0746,
+    0.0668
+   ],
+   [
+    0.2403,
+    0.2451
+   ]
+  ]
+ },
+ "ruler_total_games": 952,
+ "ruler_total_sigma": 17.92,
+ "miss_by_rating": {
+  "(0, 2]": [
+   -0.452,
+   779
+  ],
+  "(2, 4]": [
+   -0.374,
+   700
+  ],
+  "(4, 6]": [
+   -0.759,
+   581
+  ],
+  "(6, 9]": [
+   -0.128,
+   690
+  ],
+  "(9, 40]": [
+   -0.898,
+   892
+  ]
+ },
+ "miss_by_record_gap": {
+  "(0.0, 0.1]": [
+   0.07,
+   1603
+  ],
+  "(0.1, 0.2]": [
+   -0.519,
+   1053
+  ],
+  "(0.2, 0.3]": [
+   -0.392,
+   521
+  ],
+  "(0.3, 1.0]": [
+   0.715,
+   313
+  ]
+ },
+ "margin_variants": {
+  "declared_strength_and_unlisted": {
+   "games": 3642,
+   "dmse": 0.531,
+   "ci95": [
+    -0.0,
+    1.067
+   ],
+   "mde": 0.758,
+   "p": 0.0502,
+   "rmse_base": 13.506,
+   "rmse_new": 13.526
+  },
+  "strength_alone": {
+   "games": 3642,
+   "dmse": -0.149,
+   "ci95": [
+    -0.527,
+    0.217
+   ],
+   "mde": 0.53,
+   "p": 0.4264,
+   "rmse_base": 13.506,
+   "rmse_new": 13.5
+  },
+  "unlisted_alone": {
+   "games": 3642,
+   "dmse": 0.676,
+   "ci95": [
+    0.305,
+    1.046
+   ],
+   "mde": 0.529,
+   "p": 0.0002,
+   "rmse_base": 13.506,
+   "rmse_new": 13.531
+  },
+  "level_shift": {
+   "games": 3642,
+   "dmse": 0.235,
+   "ci95": [
+    0.036,
+    0.427
+   ],
+   "mde": 0.282,
+   "p": 0.0222,
+   "rmse_base": 13.506,
+   "rmse_new": 13.515
+  },
+  "record_gap": {
+   "games": 3642,
+   "dmse": 0.347,
+   "ci95": [
+    0.113,
+    0.578
+   ],
+   "mde": 0.337,
+   "p": 0.0036,
+   "rmse_base": 13.506,
+   "rmse_new": 13.519
+  },
+  "strength_prior_10": {
+   "games": 3642,
+   "dmse": -0.131,
+   "ci95": [
+    -0.494,
+    0.224
+   ],
+   "mde": 0.513,
+   "p": 0.4658,
+   "rmse_base": 13.506,
+   "rmse_new": 13.501
+  },
+  "strength_prior_40": {
+   "games": 3642,
+   "dmse": -0.165,
+   "ci95": [
+    -0.557,
+    0.211
+   ],
+   "mde": 0.547,
+   "p": 0.3958,
+   "rmse_base": 13.506,
+   "rmse_new": 13.5
+  },
+  "stretch_grows_with_games": {
+   "games": 3642,
+   "dmse": 0.252,
+   "ci95": [
+    -0.189,
+    0.702
+   ],
+   "mde": 0.64,
+   "p": 0.2672,
+   "rmse_base": 13.506,
+   "rmse_new": 13.515
+  },
+  "unlisted_month_average": {
+   "games": 3642,
+   "dmse": -0.09,
+   "ci95": [
+    -0.473,
+    0.292
+   ],
+   "mde": 0.545,
+   "p": 0.6412,
+   "rmse_base": 13.506,
+   "rmse_new": 13.503
+  }
+ },
+ "total_variants": {
+  "declared": {
+   "games": 3642,
+   "dmse": 2.801,
+   "ci95": [
+    1.372,
+    4.269
+   ],
+   "mde": 2.071,
+   "p": 0.0,
+   "rmse_base": 18.479,
+   "rmse_new": 18.554
+  },
+  "level_shift": {
+   "games": 3642,
+   "dmse": 0.325,
+   "ci95": [
+    0.002,
+    0.648
+   ],
+   "mde": 0.46,
+   "p": 0.048,
+   "rmse_base": 18.479,
+   "rmse_new": 18.487
+  },
+  "shift_and_pace": {
+   "games": 3642,
+   "dmse": 0.423,
+   "ci95": [
+    -0.364,
+    1.212
+   ],
+   "mde": 1.128,
+   "p": 0.3008,
+   "rmse_base": 18.479,
+   "rmse_new": 18.49
+  },
+  "shift_and_missing": {
+   "games": 3642,
+   "dmse": 0.807,
+   "ci95": [
+    -0.145,
+    1.783
+   ],
+   "mde": 1.364,
+   "p": 0.097,
+   "rmse_base": 18.479,
+   "rmse_new": 18.5
+  },
+  "shift_and_b2b": {
+   "games": 3642,
+   "dmse": 0.702,
+   "ci95": [
+    0.19,
+    1.22
+   ],
+   "mde": 0.732,
+   "p": 0.0054,
+   "rmse_base": 18.479,
+   "rmse_new": 18.498
+  },
+  "shift_and_late": {
+   "games": 3642,
+   "dmse": 1.709,
+   "ci95": [
+    0.84,
+    2.617
+   ],
+   "mde": 1.272,
+   "p": 0.0002,
+   "rmse_base": 18.479,
+   "rmse_new": 18.525
+  },
+  "shift_and_blowout": {
+   "games": 3642,
+   "dmse": 0.348,
+   "ci95": [
+    -0.018,
+    0.709
+   ],
+   "mde": 0.522,
+   "p": 0.0642,
+   "rmse_base": 18.479,
+   "rmse_new": 18.488
+  }
+ },
+ "judged": {
+  "margin": {
+   "games": 3642,
+   "dmse": 0.531,
+   "ci95": [
+    -0.0,
+    1.067
+   ],
+   "mde": 0.758,
+   "p": 0.0502,
+   "rmse_base": 13.506,
+   "rmse_new": 13.526,
+   "p_holm": 0.0502
+  },
+  "total": {
+   "games": 3642,
+   "dmse": 2.801,
+   "ci95": [
+    1.372,
+    4.269
+   ],
+   "mde": 2.071,
+   "p": 0.0,
+   "rmse_base": 18.479,
+   "rmse_new": 18.554,
+   "p_holm": 0.0
+  }
+ },
+ "total_over_level_shift": {
+  "games": 3642,
+  "dmse": 2.475,
+  "ci95": [
+   1.066,
+   3.894
+  ],
+  "mde": 2.01,
+  "p": 0.0006,
+  "rmse_base": 18.487,
+  "rmse_new": 18.554
+ },
+ "margin_from_feb": {
+  "games": 1500,
+  "dmse": 0.564,
+  "ci95": [
+   -0.418,
+   1.567
+  ],
+  "mde": 1.406,
+  "p": 0.2556,
+  "rmse_base": 13.52,
+  "rmse_new": 13.54
+ },
+ "margin_2025_26_beside": {
+  "games": 1213,
+  "dmse": -0.727,
+  "ci95": [
+   -1.491,
+   0.054
+  ],
+  "mde": 1.107,
+  "p": 0.0666,
+  "rmse_base": 14.298,
+  "rmse_new": 14.273
+ },
+ "margin_by_season": {
+  "2023": 0.908,
+  "2024": -0.06,
+  "2025": 0.745
+ },
+ "total_from_feb": {
+  "games": 1500,
+  "dmse": 5.3,
+  "ci95": [
+   2.78,
+   7.875
+  ],
+  "mde": 3.65,
+  "p": 0.0,
+  "rmse_base": 18.534,
+  "rmse_new": 18.676
+ },
+ "total_2025_26_beside": {
+  "games": 1213,
+  "dmse": 1.652,
+  "ci95": [
+   -0.644,
+   4.025
+  ],
+  "mde": 3.36,
+  "p": 0.168,
+  "rmse_base": 18.837,
+  "rmse_new": 18.881
+ },
+ "total_by_season": {
+  "2023": 3.786,
+  "2024": 0.813,
+  "2025": 3.805
+ },
+ "margin_new_players_rmse": [
+  13.487,
+  14.256
+ ],
+ "margin_vs_kalshi_by_month": {
+  "2025-12": {
+   "games": 197,
+   "ours": 14.144,
+   "new": 14.263,
+   "kalshi": 14.645,
+   "dist": 2.785,
+   "dist_new": 2.703,
+   "lean": -0.034
+  },
+  "2026-01": {
+   "games": 204,
+   "ours": 14.313,
+   "new": 14.29,
+   "kalshi": 13.938,
+   "dist": 2.818,
+   "dist_new": 2.791,
+   "lean": -0.008
+  },
+  "2026-02": {
+   "games": 161,
+   "ours": 15.813,
+   "new": 15.728,
+   "kalshi": 14.952,
+   "dist": 4.237,
+   "dist_new": 4.021,
+   "lean": 0.572
+  },
+  "2026-03": {
+   "games": 238,
+   "ours": 14.267,
+   "new": 14.181,
+   "kalshi": 13.73,
+   "dist": 4.033,
+   "dist_new": 3.774,
+   "lean": 0.103
+  },
+  "2026-04": {
+   "games": 96,
+   "ours": 15.038,
+   "new": 14.889,
+   "kalshi": 13.899,
+   "dist": 5.516,
+   "dist_new": 5.167,
+   "lean": 0.144
+  },
+  "all": {
+   "games": 896,
+   "ours": 14.624,
+   "new": 14.589,
+   "kalshi": 14.224,
+   "dist": 3.784,
+   "dist_new": 3.596,
+   "lean": 0.136
+  }
+ },
+ "total_vs_kalshi_by_month": {
+  "2025-10": {
+   "games": 49,
+   "ours": 20.98,
+   "new": 20.986,
+   "kalshi": 20.149,
+   "dist": 3.753,
+   "dist_new": 3.822,
+   "lean": -0.665
+  },
+  "2025-11": {
+   "games": 84,
+   "ours": 19.369,
+   "new": 19.333,
+   "kalshi": 18.11,
+   "dist": 4.065,
+   "dist_new": 4.0,
+   "lean": 0.517
+  },
+  "2025-12": {
+   "games": 114,
+   "ours": 21.65,
+   "new": 21.711,
+   "kalshi": 20.894,
+   "dist": 4.041,
+   "dist_new": 4.22,
+   "lean": 0.556
+  },
+  "2026-01": {
+   "games": 123,
+   "ours": 18.969,
+   "new": 19.041,
+   "kalshi": 17.869,
+   "dist": 4.822,
+   "dist_new": 5.029,
+   "lean": 2.225
+  },
+  "2026-02": {
+   "games": 158,
+   "ours": 19.023,
+   "new": 19.014,
+   "kalshi": 18.793,
+   "dist": 4.809,
+   "dist_new": 4.479,
+   "lean": 2.223
+  },
+  "2026-03": {
+   "games": 239,
+   "ours": 17.509,
+   "new": 17.544,
+   "kalshi": 17.706,
+   "dist": 4.43,
+   "dist_new": 4.2,
+   "lean": 1.615
+  },
+  "2026-04": {
+   "games": 96,
+   "ours": 19.663,
+   "new": 19.912,
+   "kalshi": 19.428,
+   "dist": 4.117,
+   "dist_new": 3.876,
+   "lean": 1.388
+  },
+  "all": {
+   "games": 863,
+   "ours": 19.206,
+   "new": 19.258,
+   "kalshi": 18.752,
+   "dist": 4.408,
+   "dist_new": 4.31,
+   "lean": 1.412
+  }
+ },
+ "total_furthest_tenth": {
+  "furthest": {
+   "games": 87,
+   "lean": 6.44,
+   "pace": 0.66,
+   "missing": 0.338,
+   "b2b": 0.448,
+   "late": 0.644,
+   "blowout": 5.962
+  },
+  "rest": {
+   "games": 776,
+   "lean": 0.85,
+   "pace": 0.444,
+   "missing": 0.249,
+   "b2b": 0.357,
+   "late": 0.563,
+   "blowout": 6.793
+  }
+ },
+ "weights": {
+  "note": "W182.2 CHALLENGER, NOT FOR USE: neither side beat the shipped price held out. Fit 2022-23 to 2024-25.",
+  "margin": {
+   "strength": 0.2594,
+   "unlisted": -2.1498
+  },
+  "total": {
+   "one": 1.0445,
+   "pace": 0.259,
+   "missing": -2.7112,
+   "b2b": -0.221,
+   "late": -1.0157,
+   "blowout": -0.017
+  },
+  "strength": {
+   "prior_games": 20,
+   "last_season_games": 10
+  },
+  "sit": {
+   "one": -2.0374,
+   "b2b": 0.3871,
+   "load": -2.3589,
+   "out": 0.5865,
+   "locked": 0.1044,
+   "back": 1.4423,
+   "late": 0.1725
+  }
+ }
+}
