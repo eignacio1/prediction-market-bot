@@ -43,3 +43,9 @@ Decompose on W171.2 tickets (leg mids and results): leg error (leg hit - mid), l
 
 ## Also tried
 Listed in RESULT_W183_3.md, whatever they show.
+
+## Amendment 1 (after the first run, 2026-12-26)
+
+The first run armed one leaf, NBA rebounds T2 above 85c, on 4 fit games that all won: its game-clustered standard error was far below what
+4 games can show. Change: every standard error is floored at sqrt(p(1-p)/quotes) at the mean price paid. It can only remove arming, never add
+it. Both runs are listed in RESULT_W183_3.md.

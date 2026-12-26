@@ -1789,3 +1789,17 @@ files = ["scripts/run_board_engines.py", "scripts/run_board_challenger.py", "scr
 readers = []
 result = "12_EXPLORATORY/server_room_182/RESULT_W182_6.md"
 next = ["in-game jobs that hit the same memory wall"]
+
+[[built]]
+id = "player_parlay_choices_183"
+sport = "ALL"
+does = "Choices (all five arms after fees) for 24 prop, parlay and hockey team-total cells; with the switch on a parlay is priced from its legs' market prices"
+better = "no arm proven on 24 cells; parlay gap +11.1c (our joint, 125 quotes) against +0.26c (market legs, 1,635 public tickets, different tickets)"
+verdict = "not proven"
+skills = []
+switch = ["PM_ONE_MACHINE_PLAYERS"]
+modules = []
+files = ["scripts/build_player_choices.py", "src/prediction_market_bot/decision_trees/choices/nba_players.json"]
+readers = ["src/prediction_market_bot/board_draws/challenger.py", "scripts/run_pot_of_gold.py", "scripts/run_parlay_log.py"]
+result = "12_EXPLORATORY/player_choices_183/RESULT_W183_3.md"
+next = ["football prop quotes as they settle", "accepted links refit on pairs from before November"]

@@ -1,0 +1,9085 @@
+{
+ "night": "2026-04-12",
+ "counts": {
+  "rows": 251,
+  "got_choice": 251,
+  "arm_changed": 0,
+  "reason_changed": 251
+ },
+ "rows": [
+  {
+   "ticker": "KXNBAPTS-26APR12ORLBOS-ORLWCARTER34-10",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.55,
+   "ask": 0.75,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 178
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 178
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 178
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ORLBOS-ORLWCARTER34-10",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.55,
+   "ask": 0.64,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ORLBOS-ORLJSUGGS4-15",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.01,
+   "ask": 0.41,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1421,
+     "se": 0.0257,
+     "games": 253
+    },
+    "FADE": {
+     "net": -0.0583,
+     "se": 0.0175,
+     "games": 253
+    },
+    "MODEL_FADE": {
+     "net": -0.0427,
+     "se": 0.0176,
+     "games": 253
+    },
+    "MOMENTUM": {
+     "net": -0.1418,
+     "se": 0.0279,
+     "games": 199
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ORLBOS-ORLPBANCHERO5-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.54,
+   "ask": 0.58,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ORLBOS-ORLPBANCHERO5-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.55,
+   "ask": 0.59,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ORLBOS-ORLFWAGNER22-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.38,
+   "ask": 0.42,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ORLBOS-ORLFWAGNER22-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.42,
+   "ask": 0.43,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ORLBOS-ORLDBANE3-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.41,
+   "ask": 0.44,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ORLBOS-ORLDBANE3-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.43,
+   "ask": 0.44,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ORLBOS-ORLWCARTER34-8",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.39,
+   "ask": 0.45,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ORLBOS-ORLWCARTER34-8",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.43,
+   "ask": 0.51,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ORLBOS-ORLJSUGGS4-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.45,
+   "ask": 0.56,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ORLBOS-ORLJSUGGS4-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.44,
+   "ask": 0.58,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ORLBOS-ORLPBANCHERO5-8",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.55,
+   "ask": 0.58,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ORLBOS-ORLPBANCHERO5-8",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.54,
+   "ask": 0.58,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ORLBOS-ORLFWAGNER22-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.2,
+   "ask": 0.32,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.3399,
+     "se": 0.0363,
+     "games": 141
+    },
+    "FADE": {
+     "net": -0.0583,
+     "se": 0.0175,
+     "games": 141
+    },
+    "MODEL_FADE": {
+     "net": -0.0427,
+     "se": 0.0176,
+     "games": 141
+    },
+    "MOMENTUM": {
+     "net": -0.2754,
+     "se": 0.0406,
+     "games": 102
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ORLBOS-ORLJSUGGS4-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.52,
+   "ask": 0.55,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ORLBOS-ORLJSUGGS4-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.52,
+   "ask": 0.56,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ORLBOS-ORLPBANCHERO5-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.43,
+   "ask": 0.46,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ORLBOS-ORLPBANCHERO5-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.43,
+   "ask": 0.45,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ORLBOS-ORLJSUGGS4-2",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.56,
+   "ask": 0.64,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ORLBOS-ORLJSUGGS4-2",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.56,
+   "ask": 0.64,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ORLBOS-ORLPBANCHERO5-1",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.65,
+   "ask": 0.71,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0686,
+     "se": 0.0199,
+     "games": 189
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 189
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 189
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 133
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ORLBOS-ORLFWAGNER22-1",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.65,
+   "ask": 0.7,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 149
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 149
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 149
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ORLBOS-ORLFWAGNER22-1",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.67,
+   "ask": 0.69,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0686,
+     "se": 0.0199,
+     "games": 189
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 189
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 189
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 133
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ORLBOS-ORLDBANE3-2",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.6,
+   "ask": 0.64,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ORLBOS-ORLDBANE3-2",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.61,
+   "ask": 0.63,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12WASCLE-WASBCARRINGTON7-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.01,
+   "ask": 0.84,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12DETIND-DETATHOMPSON9-10",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.43,
+   "ask": 0.59,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12DETIND-DETATHOMPSON9-10",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.43,
+   "ask": 0.48,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12DETIND-DETTHARRIS12-15",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.12,
+   "ask": 0.4,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1779,
+     "se": 0.0282,
+     "games": 235
+    },
+    "FADE": {
+     "net": -0.0537,
+     "se": 0.0216,
+     "games": 235
+    },
+    "MODEL_FADE": {
+     "net": -0.0438,
+     "se": 0.0234,
+     "games": 235
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12DETIND-DETTHARRIS12-15",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.13,
+   "ask": 0.31,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1421,
+     "se": 0.0257,
+     "games": 253
+    },
+    "FADE": {
+     "net": -0.0583,
+     "se": 0.0175,
+     "games": 253
+    },
+    "MODEL_FADE": {
+     "net": -0.0427,
+     "se": 0.0176,
+     "games": 253
+    },
+    "MOMENTUM": {
+     "net": -0.1418,
+     "se": 0.0279,
+     "games": 199
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12DETIND-DETCCUNNINGHAM2-25",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.17,
+   "ask": 0.37,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1779,
+     "se": 0.0282,
+     "games": 235
+    },
+    "FADE": {
+     "net": -0.0537,
+     "se": 0.0216,
+     "games": 235
+    },
+    "MODEL_FADE": {
+     "net": -0.0438,
+     "se": 0.0234,
+     "games": 235
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12DETIND-DETCCUNNINGHAM2-25",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.17,
+   "ask": 0.31,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1421,
+     "se": 0.0257,
+     "games": 253
+    },
+    "FADE": {
+     "net": -0.0583,
+     "se": 0.0175,
+     "games": 253
+    },
+    "MODEL_FADE": {
+     "net": -0.0427,
+     "se": 0.0176,
+     "games": 253
+    },
+    "MOMENTUM": {
+     "net": -0.1418,
+     "se": 0.0279,
+     "games": 199
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12DETIND-INDJWALKER5-10",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.76,
+   "ask": 0.96,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1094,
+     "se": 0.0964,
+     "games": 7
+    },
+    "FADE": {
+     "net": 0.0387,
+     "se": 0.0986,
+     "games": 7
+    },
+    "MODEL_FADE": {
+     "net": 0.0387,
+     "se": 0.0986,
+     "games": 7
+    },
+    "MOMENTUM": {
+     "net": 0.1231,
+     "se": 0.2149,
+     "games": 3
+    },
+    "POT_OF_GOLD": {
+     "net": 0.0387,
+     "se": 0.0986,
+     "games": 7
+    }
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12DETIND-INDJWALKER5-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.45,
+   "ask": 0.56,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12DETIND-INDJWALKER5-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.4,
+   "ask": 0.57,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12DETIND-DETTHARRIS12-5",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.42,
+   "ask": 0.61,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12DETIND-DETTHARRIS12-5",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.39,
+   "ask": 0.51,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12DETIND-DETCCUNNINGHAM2-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.18,
+   "ask": 0.43,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.3459,
+     "se": 0.0468,
+     "games": 96
+    },
+    "FADE": {
+     "net": -0.0415,
+     "se": 0.0263,
+     "games": 96
+    },
+    "MODEL_FADE": {
+     "net": -0.0199,
+     "se": 0.0314,
+     "games": 96
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12DETIND-DETCCUNNINGHAM2-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.18,
+   "ask": 0.34,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.3399,
+     "se": 0.0363,
+     "games": 141
+    },
+    "FADE": {
+     "net": -0.0583,
+     "se": 0.0175,
+     "games": 141
+    },
+    "MODEL_FADE": {
+     "net": -0.0427,
+     "se": 0.0176,
+     "games": 141
+    },
+    "MOMENTUM": {
+     "net": -0.2754,
+     "se": 0.0406,
+     "games": 102
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12DETIND-DETATHOMPSON9-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.41,
+   "ask": 0.43,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12DETIND-DETATHOMPSON9-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.41,
+   "ask": 0.45,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12DETIND-DETTHARRIS12-3",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.43,
+   "ask": 0.62,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12DETIND-DETCCUNNINGHAM2-10",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.16,
+   "ask": 0.31,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.2301,
+     "se": 0.0492,
+     "games": 71
+    },
+    "FADE": {
+     "net": -0.0582,
+     "se": 0.0272,
+     "games": 71
+    },
+    "MODEL_FADE": {
+     "net": -0.0527,
+     "se": 0.0335,
+     "games": 71
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12DETIND-DETCCUNNINGHAM2-10",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.16,
+   "ask": 0.31,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.3249,
+     "se": 0.0461,
+     "games": 94
+    },
+    "FADE": {
+     "net": -0.0583,
+     "se": 0.0175,
+     "games": 94
+    },
+    "MODEL_FADE": {
+     "net": -0.0427,
+     "se": 0.0176,
+     "games": 94
+    },
+    "MOMENTUM": {
+     "net": -0.3253,
+     "se": 0.0488,
+     "games": 68
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12DETIND-DETATHOMPSON9-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.22,
+   "ask": 0.41,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.2301,
+     "se": 0.0492,
+     "games": 71
+    },
+    "FADE": {
+     "net": -0.0582,
+     "se": 0.0272,
+     "games": 71
+    },
+    "MODEL_FADE": {
+     "net": -0.0527,
+     "se": 0.0335,
+     "games": 71
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12DETIND-DETATHOMPSON9-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.26,
+   "ask": 0.42,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.3249,
+     "se": 0.0461,
+     "games": 94
+    },
+    "FADE": {
+     "net": -0.0583,
+     "se": 0.0175,
+     "games": 94
+    },
+    "MODEL_FADE": {
+     "net": -0.0427,
+     "se": 0.0176,
+     "games": 94
+    },
+    "MOMENTUM": {
+     "net": -0.3253,
+     "se": 0.0488,
+     "games": 68
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12DETIND-DETCCUNNINGHAM2-2",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.43,
+   "ask": 0.52,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12DETIND-DETCCUNNINGHAM2-2",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.44,
+   "ask": 0.55,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ATLMIA-MIAAWIGGINS22-15",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.52,
+   "ask": 0.58,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ATLMIA-MIAAWIGGINS22-15",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.52,
+   "ask": 0.6,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ATLMIA-MIATHERRO14-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.5,
+   "ask": 0.68,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ATLMIA-MIATHERRO14-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.52,
+   "ask": 0.66,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ATLMIA-MIABADEBAYO13-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.49,
+   "ask": 0.65,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ATLMIA-MIABADEBAYO13-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.53,
+   "ask": 0.67,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ATLMIA-ATLNALEXANDERWALKER7-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.51,
+   "ask": 0.74,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ATLMIA-ATLNALEXANDERWALKER7-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.51,
+   "ask": 0.74,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ATLMIA-ATLJJOHNSON1-25",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.2,
+   "ask": 0.44,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1779,
+     "se": 0.0282,
+     "games": 235
+    },
+    "FADE": {
+     "net": -0.0537,
+     "se": 0.0216,
+     "games": 235
+    },
+    "MODEL_FADE": {
+     "net": -0.0438,
+     "se": 0.0234,
+     "games": 235
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ATLMIA-ATLJJOHNSON1-25",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.2,
+   "ask": 0.44,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1421,
+     "se": 0.0257,
+     "games": 253
+    },
+    "FADE": {
+     "net": -0.0583,
+     "se": 0.0175,
+     "games": 253
+    },
+    "MODEL_FADE": {
+     "net": -0.0427,
+     "se": 0.0176,
+     "games": 253
+    },
+    "MOMENTUM": {
+     "net": -0.1418,
+     "se": 0.0279,
+     "games": 199
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ATLMIA-ATLCMCCOLLUM3-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.48,
+   "ask": 0.55,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ATLMIA-ATLCMCCOLLUM3-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.48,
+   "ask": 0.53,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ATLMIA-MIAAWIGGINS22-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.43,
+   "ask": 0.54,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ATLMIA-MIAAWIGGINS22-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.43,
+   "ask": 0.53,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ATLMIA-MIATHERRO14-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.7,
+   "ask": 0.82,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 129
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 129
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 129
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ATLMIA-MIATHERRO14-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.64,
+   "ask": 0.76,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.056,
+     "se": 0.0202,
+     "games": 146
+    },
+    "FADE": {
+     "net": -0.0317,
+     "se": 0.0165,
+     "games": 146
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 146
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 97
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ATLMIA-MIABADEBAYO13-10",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.56,
+   "ask": 0.79,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 129
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 129
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 129
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ATLMIA-MIABADEBAYO13-10",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.62,
+   "ask": 0.68,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.056,
+     "se": 0.0202,
+     "games": 146
+    },
+    "FADE": {
+     "net": -0.0317,
+     "se": 0.0165,
+     "games": 146
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 146
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 97
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ATLMIA-ATLNALEXANDERWALKER7-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.45,
+   "ask": 0.53,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ATLMIA-ATLNALEXANDERWALKER7-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.36,
+   "ask": 0.6,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ATLMIA-ATLJJOHNSON1-10",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.46,
+   "ask": 0.64,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ATLMIA-ATLJJOHNSON1-10",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.46,
+   "ask": 0.61,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ATLMIA-MIATHERRO14-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.57,
+   "ask": 0.71,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ATLMIA-MIATHERRO14-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.61,
+   "ask": 0.67,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ATLMIA-MIABADEBAYO13-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.48,
+   "ask": 0.57,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ATLMIA-MIABADEBAYO13-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.49,
+   "ask": 0.54,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ATLMIA-ATLNALEXANDERWALKER7-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.46,
+   "ask": 0.66,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ATLMIA-ATLNALEXANDERWALKER7-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.46,
+   "ask": 0.66,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ATLMIA-ATLJJOHNSON1-8",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.46,
+   "ask": 0.61,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ATLMIA-ATLJJOHNSON1-8",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.42,
+   "ask": 0.61,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ATLMIA-ATLCMCCOLLUM3-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.54,
+   "ask": 0.73,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ATLMIA-ATLCMCCOLLUM3-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.54,
+   "ask": 0.73,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ATLMIA-MIATHERRO14-3",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.48,
+   "ask": 0.63,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ATLMIA-MIATHERRO14-3",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.48,
+   "ask": 0.62,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ATLMIA-ATLNALEXANDERWALKER7-3",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.58,
+   "ask": 0.8,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 149
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 149
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 149
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ATLMIA-ATLNALEXANDERWALKER7-3",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.58,
+   "ask": 0.8,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0686,
+     "se": 0.0199,
+     "games": 189
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 189
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 189
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 133
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ATLMIA-ATLJJOHNSON1-2",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.54,
+   "ask": 0.56,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ATLMIA-ATLJJOHNSON1-2",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.49,
+   "ask": 0.61,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ATLMIA-ATLCMCCOLLUM3-3",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.41,
+   "ask": 0.6,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12ATLMIA-ATLCMCCOLLUM3-3",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.4,
+   "ask": 0.61,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12CHANYK-CHAMDIABATE14-10",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.22,
+   "ask": 0.55,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12CHANYK-CHAMDIABATE14-10",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.25,
+   "ask": 0.41,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1421,
+     "se": 0.0257,
+     "games": 253
+    },
+    "FADE": {
+     "net": -0.0583,
+     "se": 0.0175,
+     "games": 253
+    },
+    "MODEL_FADE": {
+     "net": -0.0427,
+     "se": 0.0176,
+     "games": 253
+    },
+    "MOMENTUM": {
+     "net": -0.1418,
+     "se": 0.0279,
+     "games": 199
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12CHANYK-CHAMBRIDGES0-15",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.45,
+   "ask": 0.5,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12CHANYK-CHAMBRIDGES0-15",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.48,
+   "ask": 0.53,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12CHANYK-CHALBALL1-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.62,
+   "ask": 0.67,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12CHANYK-CHALBALL1-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.62,
+   "ask": 0.66,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12CHANYK-CHAKKNUEPPEL7-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.38,
+   "ask": 0.4,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12CHANYK-CHAKKNUEPPEL7-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.4,
+   "ask": 0.42,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12CHANYK-CHABMILLER24-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.49,
+   "ask": 0.54,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12CHANYK-CHABMILLER24-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.49,
+   "ask": 0.53,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12CHANYK-CHAMDIABATE14-8",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.62,
+   "ask": 0.7,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 129
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 129
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 129
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12CHANYK-CHAMDIABATE14-8",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.61,
+   "ask": 0.67,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12CHANYK-CHAMBRIDGES0-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.47,
+   "ask": 0.52,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12CHANYK-CHAMBRIDGES0-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.46,
+   "ask": 0.51,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12CHANYK-CHALBALL1-5",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.52,
+   "ask": 0.58,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12CHANYK-CHALBALL1-5",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.52,
+   "ask": 0.55,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12CHANYK-CHAKKNUEPPEL7-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.4,
+   "ask": 0.43,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12CHANYK-CHAKKNUEPPEL7-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.38,
+   "ask": 0.43,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12CHANYK-CHABMILLER24-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.7,
+   "ask": 0.78,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 129
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 129
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 129
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12CHANYK-CHABMILLER24-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.7,
+   "ask": 0.76,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.056,
+     "se": 0.0202,
+     "games": 146
+    },
+    "FADE": {
+     "net": -0.0317,
+     "se": 0.0165,
+     "games": 146
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 146
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 97
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12CHANYK-CHAMBRIDGES0-3",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.49,
+   "ask": 0.57,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12CHANYK-CHAMBRIDGES0-3",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.48,
+   "ask": 0.54,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12CHANYK-CHALBALL1-8",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.47,
+   "ask": 0.51,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12CHANYK-CHALBALL1-8",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.47,
+   "ask": 0.51,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12CHANYK-CHAKKNUEPPEL7-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.38,
+   "ask": 0.42,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12CHANYK-CHAKKNUEPPEL7-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.39,
+   "ask": 0.41,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12CHANYK-CHABMILLER24-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.47,
+   "ask": 0.52,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12CHANYK-CHABMILLER24-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.47,
+   "ask": 0.52,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12CHANYK-CHAMBRIDGES0-2",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.44,
+   "ask": 0.49,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12CHANYK-CHAMBRIDGES0-2",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.46,
+   "ask": 0.48,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12CHANYK-CHALBALL1-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.63,
+   "ask": 0.66,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12CHANYK-CHALBALL1-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.65,
+   "ask": 0.67,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0686,
+     "se": 0.0199,
+     "games": 189
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 189
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 189
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 133
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12CHANYK-CHAKKNUEPPEL7-3",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.61,
+   "ask": 0.65,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12CHANYK-CHAKKNUEPPEL7-3",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.63,
+   "ask": 0.66,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12MILPHI-PHIVEDGECOMBE77-15",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.65,
+   "ask": 0.7,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 178
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 178
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 178
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12MILPHI-PHIVEDGECOMBE77-15",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.67,
+   "ask": 0.69,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0656,
+     "se": 0.0191,
+     "games": 225
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 225
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 225
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 164
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12MILPHI-PHITMAXEY0-30",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.4,
+   "ask": 0.44,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12MILPHI-PHITMAXEY0-30",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.43,
+   "ask": 0.47,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12MILPHI-PHIPGEORGE8-15",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.71,
+   "ask": 0.77,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 178
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 178
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 178
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12MILPHI-PHIPGEORGE8-15",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.7,
+   "ask": 0.77,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0656,
+     "se": 0.0191,
+     "games": 225
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 225
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 225
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 164
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12MILPHI-PHIVEDGECOMBE77-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.54,
+   "ask": 0.56,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12MILPHI-PHIVEDGECOMBE77-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.53,
+   "ask": 0.54,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12MILPHI-PHIPGEORGE8-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.44,
+   "ask": 0.49,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12MILPHI-PHIPGEORGE8-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.45,
+   "ask": 0.48,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12MILPHI-PHIVEDGECOMBE77-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.72,
+   "ask": 0.79,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 136
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 136
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 136
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12MILPHI-PHIVEDGECOMBE77-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.72,
+   "ask": 0.78,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0693,
+     "se": 0.0202,
+     "games": 161
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 161
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 161
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 116
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12MILPHI-PHITMAXEY0-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.67,
+   "ask": 0.74,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 136
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 136
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 136
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12MILPHI-PHITMAXEY0-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.67,
+   "ask": 0.74,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0693,
+     "se": 0.0202,
+     "games": 161
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 161
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 161
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 116
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12MILPHI-PHIPGEORGE8-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.58,
+   "ask": 0.63,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12MILPHI-PHIPGEORGE8-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.61,
+   "ask": 0.63,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12MILPHI-PHIVEDGECOMBE77-2",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.6,
+   "ask": 0.65,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12MILPHI-PHIVEDGECOMBE77-2",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.6,
+   "ask": 0.63,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12MILPHI-PHITMAXEY0-3",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.61,
+   "ask": 0.63,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12MILPHI-PHITMAXEY0-3",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.58,
+   "ask": 0.61,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12BKNTOR-TORSBARNES4-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.36,
+   "ask": 0.45,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12BKNTOR-TORSBARNES4-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.35,
+   "ask": 0.39,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12BKNTOR-TORIQUICKLEY5-15",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.42,
+   "ask": 0.52,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12BKNTOR-TORIQUICKLEY5-15",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.4,
+   "ask": 0.49,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12BKNTOR-TORSBARNES4-8",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.42,
+   "ask": 0.54,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12BKNTOR-TORSBARNES4-8",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.42,
+   "ask": 0.5,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12BKNTOR-TORIQUICKLEY5-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.38,
+   "ask": 0.45,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12BKNTOR-TORIQUICKLEY5-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.36,
+   "ask": 0.44,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12BKNTOR-TORSBARNES4-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.58,
+   "ask": 0.82,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 136
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 136
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 136
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12BKNTOR-TORSBARNES4-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.57,
+   "ask": 0.69,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12BKNTOR-TORIQUICKLEY5-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.37,
+   "ask": 0.48,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12BKNTOR-TORIQUICKLEY5-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.37,
+   "ask": 0.48,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12CHIDAL-DALCFLAGG32-25",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.68,
+   "ask": 0.92,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 178
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 178
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 178
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12CHIDAL-DALCFLAGG32-25",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.83,
+   "ask": 0.9,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1094,
+     "se": 0.0964,
+     "games": 7
+    },
+    "FADE": {
+     "net": 0.0387,
+     "se": 0.0986,
+     "games": 7
+    },
+    "MODEL_FADE": {
+     "net": 0.0387,
+     "se": 0.0986,
+     "games": 7
+    },
+    "MOMENTUM": {
+     "net": 0.1231,
+     "se": 0.2149,
+     "games": 3
+    },
+    "POT_OF_GOLD": {
+     "net": 0.0387,
+     "se": 0.0986,
+     "games": 7
+    }
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12CHIDAL-DALCFLAGG32-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.68,
+   "ask": 0.82,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 129
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 129
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 129
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12CHIDAL-DALCFLAGG32-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.69,
+   "ask": 0.82,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.056,
+     "se": 0.0202,
+     "games": 146
+    },
+    "FADE": {
+     "net": -0.0317,
+     "se": 0.0165,
+     "games": 146
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 146
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 97
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12CHIDAL-DALCFLAGG32-1",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.72,
+   "ask": 0.84,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 149
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 149
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 149
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12CHIDAL-DALCFLAGG32-1",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.7,
+   "ask": 0.81,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0686,
+     "se": 0.0199,
+     "games": 189
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 189
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 189
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 133
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12MEMHOU-HOUTEASON17-10",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.69,
+   "ask": 0.8,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 178
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 178
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 178
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12MEMHOU-HOUTEASON17-10",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.69,
+   "ask": 0.8,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0656,
+     "se": 0.0191,
+     "games": 225
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 225
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 225
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 164
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12MEMHOU-HOURSHEPPARD15-15",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.6,
+   "ask": 0.69,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12MEMHOU-HOURSHEPPARD15-15",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.62,
+   "ask": 0.74,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0656,
+     "se": 0.0191,
+     "games": 225
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 225
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 225
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 164
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12MEMHOU-HOUTEASON17-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.57,
+   "ask": 0.71,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12MEMHOU-HOUTEASON17-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.57,
+   "ask": 0.7,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12MEMHOU-HOURSHEPPARD15-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.58,
+   "ask": 0.75,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 136
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 136
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 136
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12MEMHOU-HOURSHEPPARD15-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.58,
+   "ask": 0.8,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0693,
+     "se": 0.0202,
+     "games": 161
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 161
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 161
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 116
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12MEMHOU-HOUTEASON17-2",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.39,
+   "ask": 0.54,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12MEMHOU-HOUTEASON17-2",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.43,
+   "ask": 0.56,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12MEMHOU-HOURSHEPPARD15-3",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.53,
+   "ask": 0.7,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12MEMHOU-HOURSHEPPARD15-3",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.55,
+   "ask": 0.67,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12NOPMIN-NOPDQUEEN22-10",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.79,
+   "ask": 0.96,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": 0.0492,
+     "se": 0.1391,
+     "games": 2
+    },
+    "FADE": {
+     "net": -0.1125,
+     "se": 0.1735,
+     "games": 2
+    },
+    "MODEL_FADE": {
+     "net": -0.1125,
+     "se": 0.1735,
+     "games": 2
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": {
+     "net": -0.1125,
+     "se": 0.1735,
+     "games": 2
+    }
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12NOPMIN-NOPDQUEEN22-10",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.79,
+   "ask": 0.93,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1094,
+     "se": 0.0964,
+     "games": 7
+    },
+    "FADE": {
+     "net": 0.0387,
+     "se": 0.0986,
+     "games": 7
+    },
+    "MODEL_FADE": {
+     "net": 0.0387,
+     "se": 0.0986,
+     "games": 7
+    },
+    "MOMENTUM": {
+     "net": 0.1231,
+     "se": 0.2149,
+     "games": 3
+    },
+    "POT_OF_GOLD": {
+     "net": 0.0387,
+     "se": 0.0986,
+     "games": 7
+    }
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12NOPMIN-NOPDQUEEN22-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.79,
+   "ask": 0.98,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": 0.0492,
+     "se": 0.1391,
+     "games": 4
+    },
+    "FADE": {
+     "net": -0.1125,
+     "se": 0.1735,
+     "games": 4
+    },
+    "MODEL_FADE": {
+     "net": -0.1125,
+     "se": 0.1735,
+     "games": 4
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": {
+     "net": -0.1125,
+     "se": 0.1735,
+     "games": 4
+    }
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12NOPMIN-NOPDQUEEN22-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.82,
+   "ask": 0.88,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1094,
+     "se": 0.0964,
+     "games": 9
+    },
+    "FADE": {
+     "net": 0.0387,
+     "se": 0.0986,
+     "games": 9
+    },
+    "MODEL_FADE": {
+     "net": 0.0387,
+     "se": 0.0986,
+     "games": 9
+    },
+    "MOMENTUM": {
+     "net": -0.1141,
+     "se": 0.2249,
+     "games": 3
+    },
+    "POT_OF_GOLD": {
+     "net": 0.0387,
+     "se": 0.0986,
+     "games": 9
+    }
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12NOPMIN-NOPDQUEEN22-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.74,
+   "ask": 0.91,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 136
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 136
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 136
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12NOPMIN-NOPDQUEEN22-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.79,
+   "ask": 0.88,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0693,
+     "se": 0.0202,
+     "games": 161
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 161
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 161
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 116
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12PHXOKC-OKCLDORT5-10",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.2,
+   "ask": 0.38,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1779,
+     "se": 0.0282,
+     "games": 235
+    },
+    "FADE": {
+     "net": -0.0537,
+     "se": 0.0216,
+     "games": 235
+    },
+    "MODEL_FADE": {
+     "net": -0.0438,
+     "se": 0.0234,
+     "games": 235
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12PHXOKC-OKCLDORT5-10",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.23,
+   "ask": 0.35,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.1421,
+     "se": 0.0257,
+     "games": 253
+    },
+    "FADE": {
+     "net": -0.0583,
+     "se": 0.0175,
+     "games": 253
+    },
+    "MODEL_FADE": {
+     "net": -0.0427,
+     "se": 0.0176,
+     "games": 253
+    },
+    "MOMENTUM": {
+     "net": -0.1418,
+     "se": 0.0279,
+     "games": 199
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12DENSAS-SASDFOX4-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.33,
+   "ask": 0.5,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12DENSAS-SASDFOX4-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.31,
+   "ask": 0.5,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12DENSAS-SASVWEMBANYAMA1-25",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.47,
+   "ask": 0.64,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12DENSAS-SASVWEMBANYAMA1-25",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.43,
+   "ask": 0.64,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12DENSAS-SASDFOX4-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.46,
+   "ask": 0.59,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12DENSAS-SASDFOX4-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.47,
+   "ask": 0.55,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12DENSAS-SASVWEMBANYAMA1-12",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.29,
+   "ask": 0.49,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12DENSAS-SASVWEMBANYAMA1-12",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.3,
+   "ask": 0.49,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12DENSAS-SASDFOX4-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.55,
+   "ask": 0.68,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12DENSAS-SASDFOX4-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.52,
+   "ask": 0.62,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12DENSAS-SASVWEMBANYAMA1-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.39,
+   "ask": 0.49,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12DENSAS-SASVWEMBANYAMA1-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.35,
+   "ask": 0.51,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12DENSAS-SASDFOX4-2",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.45,
+   "ask": 0.59,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12DENSAS-SASDFOX4-2",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.43,
+   "ask": 0.59,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12DENSAS-SASVWEMBANYAMA1-2",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.54,
+   "ask": 0.63,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12DENSAS-SASVWEMBANYAMA1-2",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.03,
+   "ask": 0.65,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.3758,
+     "se": 0.0472,
+     "games": 98
+    },
+    "FADE": {
+     "net": -0.0583,
+     "se": 0.0175,
+     "games": 98
+    },
+    "MODEL_FADE": {
+     "net": -0.0427,
+     "se": 0.0176,
+     "games": 98
+    },
+    "MOMENTUM": {
+     "net": -0.2737,
+     "se": 0.0567,
+     "games": 64
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12UTALAL-UTAABAILEY19-15",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.62,
+   "ask": 0.8,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 178
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 178
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 178
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12UTALAL-UTAABAILEY19-15",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.65,
+   "ask": 0.76,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0656,
+     "se": 0.0191,
+     "games": 225
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 225
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 225
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 164
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12UTALAL-UTAABAILEY19-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.64,
+   "ask": 0.74,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 129
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 129
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 129
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12UTALAL-UTAABAILEY19-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.62,
+   "ask": 0.73,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.056,
+     "se": 0.0202,
+     "games": 146
+    },
+    "FADE": {
+     "net": -0.0317,
+     "se": 0.0165,
+     "games": 146
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 146
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 97
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12UTALAL-LALLJAMES23-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.59,
+   "ask": 0.74,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 129
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 129
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 129
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12UTALAL-LALLJAMES23-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.63,
+   "ask": 0.69,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.056,
+     "se": 0.0202,
+     "games": 146
+    },
+    "FADE": {
+     "net": -0.0317,
+     "se": 0.0165,
+     "games": 146
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 146
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 97
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12UTALAL-UTAABAILEY19-2",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.57,
+   "ask": 0.75,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 136
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 136
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 136
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12UTALAL-UTAABAILEY19-2",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.57,
+   "ask": 0.77,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0693,
+     "se": 0.0202,
+     "games": 161
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 161
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 161
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 116
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12UTALAL-LALLJAMES23-8",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.61,
+   "ask": 0.74,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 136
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 136
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 136
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12UTALAL-LALLJAMES23-8",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.63,
+   "ask": 0.69,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0693,
+     "se": 0.0202,
+     "games": 161
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 161
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 161
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 116
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12GSWLAC-GSWSCURRY30-25",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.4,
+   "ask": 0.56,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12GSWLAC-GSWSCURRY30-25",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.41,
+   "ask": 0.56,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12GSWLAC-LACKLEONARD2-30",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.36,
+   "ask": 0.51,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12GSWLAC-LACKLEONARD2-30",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.35,
+   "ask": 0.59,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12GSWLAC-LACDGARLAND10-20",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.56,
+   "ask": 0.59,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12GSWLAC-LACDGARLAND10-20",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.45,
+   "ask": 0.64,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12GSWLAC-LACKLEONARD2-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.64,
+   "ask": 0.76,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.056,
+     "se": 0.0202,
+     "games": 146
+    },
+    "FADE": {
+     "net": -0.0317,
+     "se": 0.0165,
+     "games": 146
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 146
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 97
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12GSWLAC-GSWSCURRY30-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.56,
+   "ask": 0.75,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 136
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 136
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 136
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12GSWLAC-GSWSCURRY30-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.68,
+   "ask": 0.74,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0693,
+     "se": 0.0202,
+     "games": 161
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 161
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 161
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 116
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12GSWLAC-LACDGARLAND10-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.73,
+   "ask": 0.77,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 136
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 136
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 136
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12GSWLAC-LACDGARLAND10-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.68,
+   "ask": 0.76,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0693,
+     "se": 0.0202,
+     "games": 161
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 161
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 161
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 116
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12GSWLAC-GSWSCURRY30-4",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.45,
+   "ask": 0.64,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12GSWLAC-GSWSCURRY30-4",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.58,
+   "ask": 0.63,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12GSWLAC-LACKLEONARD2-3",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.33,
+   "ask": 0.47,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12GSWLAC-LACKLEONARD2-3",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.37,
+   "ask": 0.53,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12GSWLAC-LACDGARLAND10-3",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.5,
+   "ask": 0.64,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12GSWLAC-LACDGARLAND10-3",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.58,
+   "ask": 0.65,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12SACPOR-SACPACHIUWA9-10",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.58,
+   "ask": 0.75,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 178
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 178
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 178
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12SACPOR-SACPACHIUWA9-10",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.65,
+   "ask": 0.75,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0656,
+     "se": 0.0191,
+     "games": 225
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 225
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 225
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 164
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12SACPOR-PORTCAMARA33-15",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.46,
+   "ask": 0.51,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12SACPOR-PORTCAMARA33-15",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.48,
+   "ask": 0.52,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12SACPOR-PORDCLINGAN23-10",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.6,
+   "ask": 0.72,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 178
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 178
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 178
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12SACPOR-PORDCLINGAN23-10",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.6,
+   "ask": 0.74,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0656,
+     "se": 0.0191,
+     "games": 225
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 225
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 225
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 164
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12SACPOR-PORJHOLIDAY5-15",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.57,
+   "ask": 0.58,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12SACPOR-PORJHOLIDAY5-15",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.59,
+   "ask": 0.64,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12SACPOR-PORDAVDIJA8-30",
+   "band": "T2",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.33,
+   "ask": 0.38,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0684,
+     "se": 0.0081,
+     "games": 616
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 616
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 621
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12SACPOR-PORDAVDIJA8-30",
+   "band": "T3",
+   "cell": "NBA_PLAYER_POINTS",
+   "bid": 0.36,
+   "ask": 0.39,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 653
+    },
+    "FADE": {
+     "net": -0.039,
+     "se": 0.0088,
+     "games": 653
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 661
+    },
+    "MOMENTUM": {
+     "net": -0.0581,
+     "se": 0.0076,
+     "games": 592
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12SACPOR-SACPACHIUWA9-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.58,
+   "ask": 0.63,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12SACPOR-SACPACHIUWA9-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.03,
+   "ask": 0.61,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.3399,
+     "se": 0.0363,
+     "games": 141
+    },
+    "FADE": {
+     "net": -0.0583,
+     "se": 0.0175,
+     "games": 141
+    },
+    "MODEL_FADE": {
+     "net": -0.0427,
+     "se": 0.0176,
+     "games": 141
+    },
+    "MOMENTUM": {
+     "net": -0.2754,
+     "se": 0.0406,
+     "games": 102
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12SACPOR-PORDCLINGAN23-12",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.54,
+   "ask": 0.6,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12SACPOR-PORDCLINGAN23-12",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.55,
+   "ask": 0.6,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12SACPOR-PORJHOLIDAY5-5",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.5,
+   "ask": 0.55,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12SACPOR-PORJHOLIDAY5-5",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.5,
+   "ask": 0.55,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12SACPOR-PORDAVDIJA8-8",
+   "band": "T2",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.42,
+   "ask": 0.45,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0652,
+     "se": 0.0082,
+     "games": 580
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 580
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 584
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26APR12SACPOR-PORDAVDIJA8-8",
+   "band": "T3",
+   "cell": "NBA_PLAYER_REBOUNDS",
+   "bid": 0.43,
+   "ask": 0.45,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 613
+    },
+    "FADE": {
+     "net": -0.0481,
+     "se": 0.009,
+     "games": 613
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 616
+    },
+    "MOMENTUM": {
+     "net": -0.0573,
+     "se": 0.0077,
+     "games": 536
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12SACPOR-PORDCLINGAN23-2",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.56,
+   "ask": 0.75,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 136
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 136
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 136
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12SACPOR-PORDCLINGAN23-2",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.56,
+   "ask": 0.72,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12SACPOR-PORJHOLIDAY5-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.54,
+   "ask": 0.6,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0696,
+     "se": 0.0087,
+     "games": 541
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 541
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 549
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12SACPOR-PORJHOLIDAY5-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.56,
+   "ask": 0.58,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 575
+    },
+    "FADE": {
+     "net": -0.0456,
+     "se": 0.0097,
+     "games": 575
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 583
+    },
+    "MOMENTUM": {
+     "net": -0.0585,
+     "se": 0.0078,
+     "games": 490
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12SACPOR-PORDAVDIJA8-6",
+   "band": "T2",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.67,
+   "ask": 0.73,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0914,
+     "se": 0.0182,
+     "games": 136
+    },
+    "FADE": {
+     "net": -0.0153,
+     "se": 0.0182,
+     "games": 136
+    },
+    "MODEL_FADE": {
+     "net": -0.0167,
+     "se": 0.0186,
+     "games": 136
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBAAST-26APR12SACPOR-PORDAVDIJA8-6",
+   "band": "T3",
+   "cell": "NBA_PLAYER_ASSISTS",
+   "bid": 0.68,
+   "ask": 0.74,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0693,
+     "se": 0.0202,
+     "games": 161
+    },
+    "FADE": {
+     "net": -0.0312,
+     "se": 0.0165,
+     "games": 161
+    },
+    "MODEL_FADE": {
+     "net": -0.0341,
+     "se": 0.0167,
+     "games": 161
+    },
+    "MOMENTUM": {
+     "net": -0.052,
+     "se": 0.0204,
+     "games": 116
+    },
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12SACPOR-PORDAVDIJA8-2",
+   "band": "T2",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.57,
+   "ask": 0.63,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0723,
+     "se": 0.009,
+     "games": 470
+    },
+    "FADE": {
+     "net": -0.0458,
+     "se": 0.0066,
+     "games": 470
+    },
+    "MODEL_FADE": {
+     "net": -0.0493,
+     "se": 0.0065,
+     "games": 477
+    },
+    "MOMENTUM": null,
+    "POT_OF_GOLD": null
+   }
+  },
+  {
+   "ticker": "KXNBA3PT-26APR12SACPOR-PORDAVDIJA8-2",
+   "band": "T3",
+   "cell": "NBA_PLAYER_THREES",
+   "bid": 0.57,
+   "ask": 0.62,
+   "before": [
+    "NO_BET",
+    "no_tested_rule"
+   ],
+   "after": [
+    "NO_BET",
+    "choices_no_leaf_proven"
+   ],
+   "scored_arms": {
+    "RIDE": {
+     "net": -0.0569,
+     "se": 0.0064,
+     "games": 512
+    },
+    "FADE": {
+     "net": -0.054,
+     "se": 0.0101,
+     "games": 512
+    },
+    "MODEL_FADE": {
+     "net": -0.0492,
+     "se": 0.0063,
+     "games": 521
+    },
+    "MOMENTUM": {
+     "net": -0.0587,
+     "se": 0.0078,
+     "games": 417
+    },
+    "POT_OF_GOLD": null
+   }
+  }
+ ]
+}

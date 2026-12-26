@@ -107,6 +107,7 @@ ITEMS = [
     ("switch:PM_NHL_TEAM_FORM", "inside", None, "ON since 12-25; ran inside its cap", BOARD),
     ("switch:PM_NHL_WHO_PLAYS", "inside", None, "board engine; never measured", BOARD),
     ("switch:PM_REASON_SCORE", "inside", None, "tree reason score; never measured", ALL),
+    ("switch:PM_ONE_MACHINE_PLAYERS", "inside", None, "reads small choices files; never measured", ALL),
     ("switch:PM_POG_PAIR_PRICE", "inside", None, "pot of gold pair price; never measured", ALL),
     ("switch:PM_PROPS_TONIGHT", "inside", None, "props runner; never measured", ALL),
     ("install:cron|*/5 * * * *|scripts/run_exit_manager.py", "new", None, "W177.3; never measured on the box", ALL),
