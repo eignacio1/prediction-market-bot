@@ -1,23 +1,26 @@
 """W183.6 build: taking cost, resting cost and fill chance by kind of bet, as execution lessons.
-Run from the repo root: python3 12_EXPLORATORY/fills_back_183/build.py   (needs pandas + pyarrow; no network, seeded inputs).
+Run from the repo root: python3 scripts/fills_back_build.py   (needs pandas + pyarrow; no network, seeded inputs).
 No outcome column is loaded: every read names its columns."""
 import gzip
 import hashlib
 import json
 import re
-import re
+import sys
 from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "src"))
 
 from prediction_market_bot.decision_trees.arm_costs.choice_cost import price_range
 from prediction_market_bot.decision_trees.one_machine import check_lesson
 from prediction_market_bot.quant.money import fee_rate
 from prediction_market_bot.quant.variance import clustered_mean, partial_pool
 
-HERE = Path(__file__).resolve().parent
-EXP = HERE.parent
+EXP = REPO / "12_EXPLORATORY"
+HERE = EXP / "fills_back_183"
 OUT = HERE.parents[1] / "src/prediction_market_bot/decision_trees/lessons/execution.jsonl"
 MAX_SPREAD, MIN_GAMES, SE_FLOOR = 0.20, 20, 1e-4
 FAMILY = {"spread": "SPREAD", "total": "GAME_TOTAL", "teamtotal": "TEAM_TOTAL", "winner": "MONEYLINE"}
@@ -39,7 +42,7 @@ def half_life_band(lead_h):
     return "T2" if lead_h >= 4 else "T3"
 
 
-DEMO = Path(__file__).resolve().parents[2] / "04_EXECUTION/BOX_TASKS/results/20261209T053826Z_fill_cause_read.md"
+DEMO = REPO / "04_EXECUTION/BOX_TASKS/results/20261209T053826Z_fill_cause_read.md"
 
 
 def quote_rows():

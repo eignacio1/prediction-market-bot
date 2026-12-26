@@ -2,7 +2,7 @@
 
 2026-12-26. Demo/shadow only, Kelly 0, no order, no switch, nothing installed. SPEC committed first (`4285b0a`).
 Numbers: `results.json`, `picks.json`. One-page table: `COSTS_ONE_PAGE.md`. Rerun from the repo root:
-`PYTHONPATH=src python3 12_EXPLORATORY/fills_back_183/build.py && PYTHONPATH=src python3 12_EXPLORATORY/fills_back_183/picks.py`
+`PYTHONPATH=src python3 scripts/fills_back_build.py && PYTHONPATH=src python3 12_EXPLORATORY/fills_back_183/picks.py`
 (input hashes are in `results.json`; no random step).
 
 ## Cost and fill by kind of bet (all hours and prices)
@@ -64,6 +64,12 @@ column loaded (`usecols` / `columns` named; `net` and `take_net` never read); pr
 - Queue position is not observed; fill is a worst/best range. A 30-min rest only; post-then-take is not scored.
 - MLB quotes are thin (134 rows a kind). NHL puck line take comes from 906 intents' spreads, not a season of quotes.
 - Old map nets were computed with W92 fees. The nightly job's memory is not measured on the box.
+
+## For the merge
+
+`lessons/execution.jsonl` is force-added: `.gitignore` ignores every `*.jsonl`, so a new lessons file written by a later job
+would silently stay uncommitted. `tests/test_box_tasks.py` has two names added to its own-write list (not a file in this
+block's ownership). The builder is `scripts/fills_back_build.py` because exploratory scripts may not write into `src/`.
 
 ## OPEN FOR THE WINDOW
 

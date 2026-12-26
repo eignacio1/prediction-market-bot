@@ -3,7 +3,7 @@
 
 Writes lesson rows named ``demo_rest_fill`` to logs/fills_back/execution_demo.jsonl. No choice reads them (demo is not the real
 market) and nothing here reads an outcome, a price paid or a profit. The real-market fill and cost lessons come from
-12_EXPLORATORY/fills_back_183/build.py and are not refreshed by this line.
+scripts/fills_back_build.py and are not refreshed by this line.
 
 Usage: run_fills_back_nightly.py            (writes)    |    --print (prints, writes nothing)
 """

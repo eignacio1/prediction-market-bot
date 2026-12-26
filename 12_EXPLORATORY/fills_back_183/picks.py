@@ -2,10 +2,14 @@
 Run from the repo root: python3 12_EXPLORATORY/fills_back_183/picks.py. Reads the map's fit-window nets; no outcome."""
 import collections
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from _fence import safe_out
 from prediction_market_bot.decision_trees.arm_costs.choice_cost import choose_with_costs, costs_for, reprice
 from prediction_market_bot.decision_trees.one_machine import load_lessons
 from prediction_market_bot.quant import retro_route as rr
@@ -76,7 +80,7 @@ def main():
                      "bets_before": sum(s["was"] != "NO_BET" for s in slate),
                      "bets_after": sum(s["pick"] != "NO_BET" for s in slate),
                      "one_game": [s for s in slate if game and s["game"] == game[0][0]][:12]}}
-    (HERE / "picks.json").write_text(json.dumps(res, indent=1) + "\n")
+    safe_out(HERE / "picks.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1))
 
 
