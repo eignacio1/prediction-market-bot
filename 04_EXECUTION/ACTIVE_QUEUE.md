@@ -174,17 +174,17 @@ END OF GAP BURNER
 |---|---|---|---|
 | 183.1 | **Down:** every gain in the game reaches every player and line | the new NBA total and its pace (182.7) reach no player; a football back's yards follow his team too little | one nudge at the bottom moves every price that should move, all four sports, and a test says so |
 | 183.2 | **Across:** game-line cells ask the game and start from their neighbours | 5.3% of choices change when our price does; a cell learning alone misses by 4.28c, worse than knowing nothing (3.96c); sharing, 3.24c | 33 cells in three sports choose with the game in view and with what the others learned |
-| 183.3 | **Across:** props, parlays, hockey team totals get choices, pot of gold among them | 28 cells have no choices at all; pot of gold was never scored as one | every one of them scores all five arms |
+| 183.3 | **Across:** props, parlays, hockey team totals get choices, pot of gold among them | 24 live cells (and 4 idle baseball ones) have no choices at all; pot of gold was never scored as one | every one of them scores all five arms |
 | 183.4 | **Back up:** every result names what caused it | 7,653 shared-game rows, 0 settled; reports nobody reads | each settled row becomes a lesson the game and the trees read |
 | 183.5 | **One line, many structures, one budget** | five order streams with separate caps; about 33 bets a game act like a handful | one view of a game becomes its best few structures, sized together |
 | 183.6 | **Back up:** fills and costs change what a choice is worth | 0 of 5 order streams teach a tree | each kind of bet carries its real cost and its chance to fill |
 
 **What it moves:** DEPTH (183.1, 183.2), BREADTH (183.3), PROOF (183.4), EXECUTION (183.5, 183.6). **What it leaves out, on purpose:** the supporting half (alarms, backup, December's items, results off the board), which is 184; baseball, idle, whose trees take the same format before March; in-game bets.
 **Pushback:** (1) Better joined is not the same as winning: most cells will still answer "no bet" at the asking price, and that is a choice made with the game in view, not a failure. What we judge is whether the choice listens. (2) The window said on 12-25 that football's players are cut off from their team's scoring. Its own pilot says that was overstated: catches barely follow a team's expected points (b .20, no gain), yards on the ground do (b .35). 183.1 fixes what is real and leaves the rest alone.
-**Connector:** all six. The window joins them at landing: runs one real game through all six, shows Earl which decisions changed, then switches the new choices on beside the old ones.
+**Connector:** all six. The window joins them at landing: runs one real game through all six, shows Earl which decisions changed, then switches the new choices on beside the old ones. Until that switch the count "0 of 91 cells decide on the shared game" does not move, and S-21 and S-22 stay open.
 **Directives:** D-01, D-04, D-08, D-28, D-34 to D-40.
 **Earl's list:** EL-09 (parlays, 183.3, 183.5), EL-10 (pipes feeding each other, all six), EL-12 (profit by kind of bet, 183.2, 183.6), EL-13 (size to the reason, 183.5).
-**Audit:** AUDITLINE
+**Audit:** read-only audit agent, 12-26, all six blocks: no reject, 183.1 sent as drafted, 16 corrections to the rest. The one that mattered: 183.2 would have asked each cell's old separate model instead of the shared game, so 33 cells would have passed their test and joined nothing. Also: costs would have been charged twice between 183.2 and 183.6; football alone does not gain from sharing, so the bar is now to beat assuming nothing; 24 live cells, not 28; 183.5's bar was already met by a switch we own; 183.4 would have read a frozen test. **Run by the window:** both pilots, 2,754 football outcomes against final scores, 182.7's 18.312 (exact), the shared format and its tests.
 **Already ours:** used: 182.7's total, `follow_game`, `partial_pool`, the reasons, `retro_route`'s arm nets, `slate_exposure`, `order_permit`, `exec_backfill`, `board_ledger_settle`. Not used, on purpose: `leaf_map.json` as proof (173.7: cannot be told from luck; it keeps logging for the frozen tests), compound branches (181.4), the reason score (failed 177.2; the reasons themselves are used as questions).
 **If it works / if it fails:** one line in each block.
 
@@ -193,20 +193,20 @@ END OF GAP BURNER
 **Dependencies:** none. Every block starts now. Where a block would read another's output it reads the shared file if it is there and says "none yet" if not; tests use a made-up file in the shared format. Nobody waits.
 
 **Rules for all six.** Hard Rule 17, `04_EXECUTION/WAVE_BLOCKS/COMMON_RULES.md`, `/session-end`. Start with the START line. Expert sheet before code. One declared version is judged; every other version tried is listed. Shadow and demo only: no install, no real order, Kelly 0.
-**The shared format is fixed.** Nobody edits `one_machine.py`. If it cannot hold what you need, write one line under OPEN FOR THE WINDOW and store it beside your file.
+**The shared format is fixed.** Nobody edits `one_machine.py`. If it cannot hold what you need, write one line under OPEN FOR THE WINDOW and store it beside your file. An arm's `net` is always bought at the ask and after the taker fee: nobody takes a cost off it again. What a lesson has no field for goes in its `name`: `take_cost:p00-15:h06-24`, `price_error:<price version>`.
 **Nothing live moves when you merge.** A file a running job reads changes only behind a new switch, default OFF, with a test that OFF is byte-identical. No test touches the network.
 **Finished = decisions change.** Your handoff has a `travelled:` line and one real game showing before and after. "Better but nothing changed" is reported as not finished.
 **Last season's lines.** Through 2025-26, NBA and NFL suffix N means over N.5; this season over N-0.5 (GG-2199). Use the `strike` column or `legs.parse_ticker`, never the digits in the ticker. Hockey's old numbering has not been read: check it before you use last season's hockey lines.
-**Seals.** No outcome of a frozen test's own population is read: H-POOLED-1 (`12_EXPLORATORY/exec_backfill/sealed.py`), H-EXEC-4's fill outcomes, router-v2 / LEAF-MAP-FWD arms. Nothing is fitted on games from 2026-11-01 on, except 183.4's lessons, which leave the sealed rows out. EXP-037, 038, 039, 047, `live_v3.py`, `v3_params.json` and `leaf_map.json` are not edited.
-**Shared files, by section.** `RUNTIME_REGISTRY.toml`, `running_inventory.py`, `job_memory_fit.py`, `box_tasks.py`, `HYPOTHESIS_DOCTRINE.md`, `ASSET_REGISTRY.toml`: your own rows only. A new switch needs a row in `running_inventory.py` and `job_memory_fit.py`. Older waves' worktrees may still be on this Mac with their caches: read, never write.
+**Seals.** No outcome of a frozen test's own population is read: H-POOLED-1 (`12_EXPLORATORY/exec_backfill/sealed.py`), H-EXEC-4's fill outcomes, router-v2 / LEAF-MAP-FWD arms. Nothing is fitted on games from 2026-11-01 on, except 183.4's lessons, which leave the sealed rows out. 183.6 may use whether and when an order filled after 11-01, never `net` or `take_net`. EXP-037, 038, 039, 047, `live_v3.py`, `v3_params.json` and `leaf_map.json` are not edited.
+**Shared files, by section.** `RUNTIME_REGISTRY.toml`, `running_inventory.py`, `job_memory_fit.py`, `box_tasks.py`, `HYPOTHESIS_DOCTRINE.md`, `ASSET_REGISTRY.toml`: your own rows only. A new switch needs a row in `running_inventory.py` and `job_memory_fit.py`. Older waves' worktrees may still be on this Mac with their caches: read, never write. `CONNECTION_MAP.*` and `ASSET_BOARD.md` are generated: regenerate them in your PR, never hand-merge.
 
 | Block | Owns |
 |---|---|
 | 183.1 | `src/prediction_market_bot/nba_engine/follow_game.py`, `total_v2.py`, `rest_of_game.py`, `props_v2.py`, `src/prediction_market_bot/nfl_engine/draws_adapter.py`, `src/prediction_market_bot/nfl_engine/player_layer.py`, `src/prediction_market_bot/board_draws/box_sources.py`, `producers.py`, new `12_EXPLORATORY/one_game_183/` |
 | 183.2 | `src/prediction_market_bot/decision_trees/shadow_route.py`, new `src/prediction_market_bot/decision_trees/choices/` files ending `_lines.json`, new `12_EXPLORATORY/line_choices_183/` |
-| 183.3 | `prop_decision` in `src/prediction_market_bot/board_draws/challenger.py`, `scripts/run_parlay_log.py`, `scripts/run_pot_of_gold.py`, new `choices/` files ending `_players.json` and `_parlays.json`, new `12_EXPLORATORY/player_choices_183/` |
+| 183.3 | `prop_decision` in `src/prediction_market_bot/board_draws/challenger.py`, `src/prediction_market_bot/board_draws/pairs.py` (183.5 reads it as it is today), `scripts/run_parlay_log.py`, `scripts/run_pot_of_gold.py`, new `choices/` files: a player part and a parlay part per sport, new `12_EXPLORATORY/player_choices_183/` |
 | 183.4 | `scripts/board_ledger_settle.py`, `src/prediction_market_bot/decision_trees/evidence/weekly.py`, new `src/prediction_market_bot/decision_trees/lessons/` files `game.jsonl` and `information.jsonl`, new `12_EXPLORATORY/results_back_183/` |
-| 183.5 | `src/prediction_market_bot/c4_risk_engine/slate_exposure.py`, `src/prediction_market_bot/decision_trees/order_permit.py`, `order_permit_io.py`, `row_sizing.py`, new `src/prediction_market_bot/decision_trees/structures.py`, new `12_EXPLORATORY/structures_183/` |
+| 183.5 | new `src/prediction_market_bot/decision_trees/structures.py`, `src/prediction_market_bot/c4_risk_engine/slate_exposure.py`, `src/prediction_market_bot/decision_trees/order_permit.py`, `order_permit_io.py`, `row_sizing.py`, new `12_EXPLORATORY/structures_183/` |
 | 183.6 | `src/prediction_market_bot/decision_trees/arm_costs/`, `src/prediction_market_bot/quant/fills.py`, `fill_decomposition.py`, new `lessons/execution.jsonl`, new `12_EXPLORATORY/fills_back_183/` |
 
 ---
@@ -262,9 +262,9 @@ START: scripts/new_session_worktree.sh "w183-2-lines", cd into it, then: python3
 SUBJECT: The choices of every game-line cell
 BACKLOG: S-21
 BET TEST: routing - the tree scores every arm; a bet that rests on our price alone is only one of the five
-PURPOSE: DEPTH D6 (NBA, NFL, NHL). 345 of 365 choices look only at the market, and each cell learned alone from too few games, so W169.4 could add our price and change nothing. The window's pilot on 36,765 rows says why: a cell's own estimate misses by 4.28c, worse than assuming nothing (3.96c); starting from its neighbours, 3.24c, better in 40 of 40 random halves. Give every game-line cell choices that ask about the game, learned together, still its own.
+PURPOSE: DEPTH D6 (NBA, NFL, NHL). 345 of 365 choices look only at the market, and each cell learned alone from too few games, so W169.4 could add our price and change nothing. The window's pilot on 36,765 rows says why: a cell's own estimate misses by 4.28c, worse than assuming nothing (3.96c); starting from its neighbours, 3.24c, better in 40 of 40 random halves (all sports together; football alone, sharing 2.89 does not beat assuming nothing, 2.66). Give every game-line cell choices that ask about the game, learned together, still its own.
 EXPERT: a quant who builds hierarchical models for many thin markets; would reject one rule for all cells dressed up as sharing, a leaf chosen for its best-looking arm, and any arm left out of the table.
-IF IT WORKS: 33 cells choose with our price, its certainty, the other lines and the reason in view, beside the old map from the next slate. If sharing does not hold for a sport, that sport's cells keep their own estimates and the file says so.
+IF IT WORKS: 33 cells choose with our price, its certainty, the other lines and the reason in view, beside the old map from the next slate. If sharing does not hold for a sport, its cells start from no bet and the file says so.
 DECIDES DIFFERENTLY: moneyline, spread, total and team total in the NBA and NFL, and moneyline, puck line and total in the NHL, T1 to T3; shown on one game a sport, old choice and new choice for every line.
 TRAVELS: down from the shared game into 33 cells · across lines, bands, markets and sports through the shared estimate, each cell keeping what its own games earn · back up: the file names the cells with too few games so 183.4's lessons fill them first
 ASSETS: nba_game_price, nba_morning_price, nfl_game_rating, nhl_game_price
@@ -275,7 +275,7 @@ METHODS: M4 (many cells at once), M1 (our price's certainty), M5 (scoring arms n
 Inputs:
 - `12_EXPLORATORY/one_tree/pooled.csv.gz` (36,765 rows, 2,725 games; NBA, NFL, MLB) and `12_EXPLORATORY/one_tree/run.py`. In git.
 - `12_EXPLORATORY/tree_refit_nba/rows_w173_1.csv.gz`, `12_EXPLORATORY/tree_refit_nfl/nfl_rows.csv.gz` (both carry `strike`, bid, ask, move, result). In git. Hockey: `12_EXPLORATORY/tree_refit_nhl/pull.py` and its caches in Wave 173's worktree if still there; else 764 games from Kalshi's public history, about 25 minutes at 5 calls a second, in the background.
-- Our price for past games: `12_EXPLORATORY/nba_total_182/pred.csv.gz`, `12_EXPLORATORY/nba_price_179/`, `12_EXPLORATORY/nfl_rating_180/judge_games.csv`, `12_EXPLORATORY/nhl_price_179/joined_shift.npz`. In git, each game priced without itself.
+- Our price for past games: NBA total `12_EXPLORATORY/nba_total_182/pred.csv.gz`; NBA margin `eng_margin` in `12_EXPLORATORY/nba_props_tree_182/team_games.csv` (1,172 games, no playoffs; confirm it was priced without the game); NFL `12_EXPLORATORY/nfl_rating_180/judge_games.csv`; NHL base rates `12_EXPLORATORY/nhl_who_plays/yardstick.csv.gz` plus the shifts in `12_EXPLORATORY/nhl_price_179/joined_shift.npz`. In git.
 - `src/prediction_market_bot/quant/retro_route.py` (`arm_nets`, `extra_nets` for pot of gold), `src/prediction_market_bot/quant/variance.py` (`partial_pool`), `src/prediction_market_bot/quant/coherence.py`, `src/prediction_market_bot/decision_trees/reasons.py`. Repo read.
 
 Known limits: `one_tree` (W174.1) already showed that price and time alone pay nothing at the ask on any wide leaf: do not redo it, the new part is the game and the sharing. `partial_pool` assumes cells are alike and their errors independent; cells share games, so cluster by game and learn a level per sport and market, not one for all. The spread cells' fade arm is H-POOLED-1's: last season only, never this season's rows. An arm that does not apply at a price (pot of gold outside its price range) is null, not zero.
@@ -287,9 +287,9 @@ READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M4, M5; RESULT_W174_1.md; 
 3. Learn together (~50 min). Each cell's leaves with every arm's net, starting from the level above and moving with its own games. Declared before scoring: how leaves are cut (few and wide), how much a cell may move.
 4. Judge once (~25 min). Hold out whole games. Miss of the estimates: alone, sharing, zero, by sport. Then what the chosen arm returned after costs against the old map and against no bet, by arm: reported, not the verdict.
 5. Write the files (~15 min). New `choices/nba_lines.json`, `nfl_lines.json`, `nhl_lines.json`; `check_choices` clean. A cell too thin says so and still carries the shared estimate.
-6. Wire it (~25 min). `shadow_route.py` answers the questions from the live row and logs the new choice beside the old one, new switch `PM_ONE_MACHINE`, OFF. Then the nudge: move our price three points on 200 real rows and count the choices that change, by sport and market.
+6. Wire it (~25 min), new switch `PM_ONE_MACHINE`, OFF. `shadow_route.py` answers the questions from the live row, except our price and its certainty: those come from the shared game (`src/prediction_market_bot/board_draws/store.py` `load`, `price.py` `price_leg`), NEVER from the row's own `p_yes`, which is each cell's old separate model. No saved game means the question is unanswered. In its own try, so a bad choices file cannot break the old router's answer. It logs the new choice beside the old one. Then the nudge: move the shared game's price three points on 200 real rows and count the choices that change, by sport and market.
 
-The bar: all 33 cells covered with all five arms scored; sharing beats alone on held-out games in each sport kept; and choices that answer to our price rise from 5.3% to at least 15%. If time runs short: cut hockey to the moneyline and total.
+The bar: all 33 cells carry choices with all five arms listed (the 6 football moneyline and team-total cells have no past rows and are marked borrowed); sharing beats both learning alone and assuming nothing on held-out games in each sport kept, and a sport where it does not starts from no bet; and choices that answer to our price rise from 5.3% to at least 15%. If time runs short: cut hockey to the moneyline and total.
 
 Output: RESULT_W183_2.md, SPEC, three choices files, the wiring with tests, the nudge count, one game a sport old and new.
 
@@ -305,11 +305,11 @@ START: scripts/new_session_worktree.sh "w183-3-players", cd into it, then: pytho
 SUBJECT: The choices of every prop, parlay and team-total cell without a tree
 BACKLOG: S-25
 BET TEST: routing - these cells get choices with all five arms scored; none is a verdict on our price
-PURPOSE: BREADTH B4 (NBA, NFL, NHL). 28 logging cells have no choices, so they are fixed at no bet or run on their own model: every player prop, the NBA parlay, the hockey team total. That is where pot of gold lives, and it was never scored as an option when the trees were set. On 125 settled parlay quotes our price said 26% and 37% hit, and 112 of the 125 were the demo's fixed 45/55 price: the price is off and the quote was not a market. Give these cells real choices and fix the price under the parlays.
+PURPOSE: BREADTH B4 (NBA, NFL, NHL). 24 logging cells have no choices, so they are fixed at no bet or run on their own model: 13 NBA props, 9 football player cells, the NBA parlay, the hockey team total (4 more are baseball hits, idle until March). 182.1's props tree armed nothing with or without our price: what is new here is sharing across cells and pot of gold. That is where pot of gold lives, and it was never scored as an option when the trees were set. On 125 settled parlay quotes our price said 26% and 37% hit, and 112 of the 125 were the demo's fixed 45/55 price: the price is off and the quote was not a market. Give these cells real choices and fix the price under the parlays.
 EXPERT: the head of props and parlays at a retail sportsbook; would reject a longshot rule read off last week's winners, a parlay priced by multiplying its legs, and a cell that skips an arm because it looks unlikely.
 IF IT WORKS: every prop and parlay row carries a choice made on the shared game, with pot of gold weighed beside the others. If a cell has too few games, it starts from its neighbours and says how many it needs.
-DECIDES DIFFERENTLY: 28 cells that can only say no bet today: NBA points, rebounds, assists, threes and PRA, the football and hockey player cells, the NBA parlay and the NHL team total; shown on one slate, every row's choice before and after.
-TRAVELS: down from the shared game to 28 cells and the 12 priced parlay pairs · across: a stat, a price range or a sport with few games starts from its neighbours · back up: parlay misses name the leg or the link that was wrong
+DECIDES DIFFERENTLY: 24 cells with no choices today: NBA points, rebounds, assists, threes and PRA, the football player cells, the NBA parlay and the NHL team total; shown on one slate, every row's choice before and after.
+TRAVELS: down from the shared game to 24 cells and the 12 priced parlay pairs · across: a stat, a price range or a sport with few games starts from its neighbours · back up: parlay misses name the leg or the link that was wrong
 ASSETS: nba_player_price, nba_star_out_shares, nfl_player_price, nhl_player_price, parlay_pairs, facts_on_rows
 TRUTH: none - prop quotes carry Kalshi's settlement and no second source was read by the window: step 1 checks 200 of them against box scores before anything is fitted
 METHODS: M6 (parlays and the pot of gold), M4 (thin cells), M7 (what retail overpays for), M5, M10. Work as the leading expert in props and parlays.
@@ -317,23 +317,24 @@ Inputs:
 - `12_EXPLORATORY/nba_props_tree_182/` (`quotes.json.gz`: 13,665 judged quotes, 1,021 games; `price.py`, `RESULT_W182_1.md`). In git.
 - `12_EXPLORATORY/parlay_182/RESULT_W182_5.md`, `scripts/run_parlay_log.py`, `src/prediction_market_bot/board_draws/pairs.py`. In git: pairs that beat multiplying, NFL 8, NBA 4, NHL 4.
 - `12_EXPLORATORY/pot_of_gold/` (`w171_2_quotes.jsonl.gz`, `w171_2_legs.jsonl.gz`, `w169_1_public_combos.jsonl.gz`, `ROUTER_TREE.md`, `POT_OF_GOLD_DEFINITION.md`). In git.
+- `04_EXECUTION/BOX_TASKS/results/20261223T071354Z_combo_rfq_settle_read.md`: the 125 tickets, legs counted, our price, result. In git. No leg list, so legs against links is answered on W171.2's tickets.
 - `src/prediction_market_bot/decision_trees/longshot_cells_w122.toml`, `src/prediction_market_bot/quant/longshot_bias.py`, `src/prediction_market_bot/quant/retro_route.py` (`extra_nets`), `src/prediction_market_bot/quant/variance.py` (`partial_pool`). Repo read.
-- Which 28 cells: `02_ARCHITECTURE_DESIGN/CONNECTION_MAP.md` against the market types in `leaf_map.json`. Repo read.
+- Which 24 cells: `02_ARCHITECTURE_DESIGN/CONNECTION_MAP.md` against the market types in `leaf_map.json`. Repo read.
 
-Known limits: football and hockey props have no season of quotes with results: their cells start from the NBA's estimates by price range and are marked borrowed. The longshot table has 485 price cells, 202 failed and none passed, each learned alone: that is the problem 183.2's pilot measured, so pool before you judge. The 125 parlay quotes are 23 nights and mostly a fixed demo price: use them for our price's error, never for what a buyer pays. H-COMBO tests are drafts, not frozen; EXP-047's rows are frozen and stay as they are. `w166_2_nfl_a` overshoots receiver links (GG-2189) and no pricer reads it: keep it that way. Injury reports for January to April 2026 are thin (GG-2174): "star out" is unknown there, not no. The parlay log's fee rate is marked not verified: check it against `money.py`.
+Known limits: football props have no season of quotes with results: their cells start from the NBA's estimates by price range and are marked borrowed. The longshot table has 485 price cells, 202 failed and none passed, each learned alone: that is the problem 183.2's pilot measured, so pool before you judge. The 125 parlay quotes are 23 nights and mostly a fixed demo price: use them for our price's error, never for what a buyer pays. H-COMBO tests are drafts, not frozen; EXP-047's rows are frozen and stay as they are. `w166_2_nfl_a` overshoots receiver links (GG-2189) and no pricer reads it: keep it that way. Injury reports for January to April 2026 are thin (GG-2174): "star out" is unknown there, not no. `run_parlay_log.py`'s fee rate is marked NOT verified: check it against `money.py`.
 
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M4, M6; RESULT_W182_1.md; RESULT_W182_5.md; `ROUTER_TREE.md`; `one_machine.py` top to bottom.
 
-1. Expert sheet and SPEC (~20 min). List the 28 cells. For each: how many games with a price and a result, and which neighbour it starts from. Check 200 quotes against box scores.
+1. Expert sheet and SPEC (~20 min). List the 24 cells. For each: how many games with a price and a result, and which neighbour it starts from. Check 200 quotes against box scores.
 2. Why the parlay price is low (~30 min). 26% said, 37% hit: by leg count and by kind, is it the legs (each leg's own price) or the links (how they move together)? Fix the one it is in our combo price path; re-read on the public tickets of W171.2.
 3. NBA player choices (~50 min). Points, rebounds, assists, threes, PRA: all five arms after fees on last season's quotes, by price range, spread, our gap, why (star out, minutes moving). Pooled across stats and ranges. Hold out whole games.
 4. Pot of gold as an arm (~25 min). Longshots of 15c and under in props, game lines and parlays, pooled by family, both sides: buying them and selling them.
-5. Football, hockey, team totals and parlays (~30 min). Same format, borrowed where thin, with the number of games each needs before it stands alone.
-6. Wire it (~25 min). `prop_decision` and the parlay log read `choices/*_players.json` and `*_parlays.json`, new switch `PM_ONE_MACHINE_PLAYERS`, OFF. Count the rows on one replayed slate whose choice changed.
+5. Football props, hockey team totals and parlays (~30 min). Same format, borrowed where thin, with the number of games each needs before it stands alone.
+6. Wire it (~25 min). `prop_decision` and the parlay log read their parts of `choices/`, new switch `PM_ONE_MACHINE_PLAYERS`, OFF. Only player, parlay and hockey team-total rows change: a game-line row stays byte-identical with the switch on. Count the rows on one replayed slate whose choice changed.
 
-The bar: all 28 cells have choices with all five arms listed, borrowed ones marked; the parlay price's gap is explained and smaller on tickets it was not fitted on; and one slate shows the choices. If time runs short: hockey team totals borrow, do not fit.
+The bar: all 24 cells have choices with all five arms listed, borrowed ones marked; the parlay price's gap is explained and smaller on tickets it was not fitted on; and one slate shows the choices. If time runs short: hockey team totals borrow, do not fit.
 
-Output: RESULT_W183_3.md, SPEC, choices files per sport, the parlay fix with before and after, the wiring with tests, one slate.
+Output: RESULT_W183_3.md, SPEC, new `tests/test_every_cell_has_choices.py`, choices files per sport, the parlay fix with before and after, the wiring with tests, one slate.
 
 Handoff (/session-end): cells covered and borrowed, arm counts with pot of gold named, parlay gap before and after, `travelled:`, what was not verified, the LIBRARY: line.
 END OF BLOCK
@@ -347,8 +348,8 @@ START: scripts/new_session_worktree.sh "w183-4-results", cd into it, then: pytho
 SUBJECT: What settled results teach the shared layers
 BACKLOG: S-24
 BET TEST: none
-PURPOSE: PROOF P1 (NBA, NFL, NHL). The shared game has logged 7,653 rows beside the cells since mid-December and not one has a result, because the job that settles them is run by hand and nobody runs it. The weekly look runs and nothing reads its answer. Settle every row that may be settled, say for each miss which link caused it (what we knew, the game, the choice, the fill), and write that where the game and the trees read it.
-Power: about 330 games a cent-level read detects 6.0c a contract, expected 3.0c. UNDERPOWERED ON PURPOSE: this block builds the return path and its first lessons; each lesson carries its own error and nothing is switched on one night's word.
+PURPOSE: PROOF P1 (NBA, NFL, NHL). The shared game has logged 7,653 rows beside the cells since mid-December and not one has a result (5,590 may be settled; 2,063 are H-POOLED-1's), because the job that settles them is run by hand and nobody runs it. The weekly look runs and nothing reads its answer. Settle every row that may be settled, say for each miss which link caused it (what we knew, the game, the choice, the fill), and write that where the game and the trees read it.
+Power: at most about 76 games so far, which detects 14.3c a contract at even prices, expected 3.0c. UNDERPOWERED ON PURPOSE: this block builds the return path and its first lessons; each lesson carries its own error and nothing is switched on one night's word.
 EXPERT: the head of post-trade analysis at a systematic fund; would reject a result blamed on luck or skill without splitting it by link, and a lesson with no error bar.
 IF IT WORKS: each morning the last slate's results are lessons in the shared file, and a cell with none of its own starts from the nearest one. If a link cannot be told apart from another, they are written as one and named so.
 DECIDES DIFFERENTLY: every cell that reads the shared game, through lessons on our price's error by sport, market and band; shown on last week's slate: which cells' estimates move, and by how much.
@@ -362,20 +363,20 @@ Inputs:
 - `src/prediction_market_bot/decision_trees/evidence/` (`weekly.py`, `pipeline.py`, `profit_bands.py`), `src/prediction_market_bot/board_draws/challenger.py` (`SETTLEMENT_FIELDS`, `build_row`). Repo read.
 - `scripts/engine_vs_kalshi_nightly.py` and `scripts/board_draws_stamps_read.py` (which switches built each price). Repo read.
 
-Known limits: the rows live on the server, 961 MB of memory: 250 MB a job, one request a push, outside 16Z-04Z, not during 07:05Z or 14:30Z. Copying them to the Mac is not possible through the bridge: summaries only. Spread and puck line rows from 12-14 are H-POOLED-1's and stay sealed; the settle script already refuses them. Prices changed on 12-24, 12-25 and 12-26 as switches went on: a lesson says which price version it is about, never pools across them. A nightly run is an install: prepare it, do not run it. The weekly look's saved state is not repeatable run to run (GG-2029): sort before summing. `outcome` stays absent on a row until its market is settled; never infer it.
+Known limits: the rows live on the server, 961 MB of memory: 250 MB a job, one request a push, outside 16Z-04Z, not during 07:05Z or 14:30Z. Copying them to the Mac is not possible through the bridge: summaries only. Spread and puck line rows from 12-14 are H-POOLED-1's and stay sealed; the settle script already refuses them. Prices changed on 12-24, 12-25 and 12-26 as switches went on: a lesson says which price version it is about, never pools across them. A nightly run is an install: prepare it, do not run it. The weekly look's saved state is not repeatable run to run (GG-2029): sort before summing. In `challenger.py`, `outcome` stays absent on a row until its market is settled, never inferred.
 
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M10, M12; `one_machine.py` top to bottom; `board_ledger_settle.py` docstring; H-ANCHOR-CMP-1 in HYPOTHESIS_DOCTRINE.md.
 
 1. Expert sheet and SPEC (~15 min). The links a miss can come from, the field in the row that shows each, and what cannot be separated.
 2. Settle (~30 min, mostly waiting on the server while you do step 3). Run the existing key until the counts stop moving. Check 50 results against final scores.
-3. The splitter (~45 min). For each settled row: the information we had against what happened (who played, who started), the game's miss, the price's miss given the game, the choice given the price. Pure function, tests on made-up rows.
+3. The splitter (~45 min). For each settled row: the information we had against what happened (who played, who started), the game's miss, the price's miss given the game, the choice given the price. Pure function, tests on made-up rows. The choice link is never scored for the old map's arm (`dual`, serving route): those are LEAF-MAP-FWD's rows from 11-12. Until new choices are logged, that link says "not read".
 4. Lessons (~30 min), new files. Error of our price by sport, market, band and price version, shrunk toward the level above, in `lessons/game.jsonl` and `information.jsonl`; `check_lesson` clean. State how many games each rests on.
-5. The weekly look gets a reader (~15 min). `evidence/weekly.py` writes its answer as lessons too, and says in one line what changed since last week.
+5. The weekly look gets a reader (~15 min). `evidence/weekly.py` writes its answer as lessons too, and says in one line what changed since last week: row counts and evidence state only, no net for the old map or router-v2.
 6. Every morning (~20 min). A box task that settles, splits and writes, with its memory measured, an alarm when it wrote nothing, and a new `results_back_install` prepared and NOT run.
 
 The bar: every row that may be settled is settled, the count of rows left is explained, and at least ten lessons with errors stand in the shared file and are read by a test cell. If time runs short: cut step 5.
 
-Output: RESULT_W183_4.md, SPEC, the splitter with tests, the two lessons files, the box task and its installer, last week's slate by link.
+Output: RESULT_W183_4.md, SPEC, new `tests/test_results_go_back.py`, the splitter with tests, the two lessons files, the box task and its installer, last week's slate by link.
 
 Handoff (/session-end): rows settled, sealed and left, the largest link by sport, the lessons, `travelled:`, TO RUN keys, what was not verified, the LIBRARY: line.
 END OF BLOCK
@@ -401,6 +402,7 @@ Inputs:
 - `src/prediction_market_bot/c4_risk_engine/slate_exposure.py` (`win_matrix`, `game_worst_usd`, `report`), `src/prediction_market_bot/c4_risk_engine/paper_stake.py`, `src/prediction_market_bot/decision_trees/order_permit.py`, `order_permit_tests.toml`, `src/prediction_market_bot/decision_trees/row_sizing.py`. Repo read.
 - `12_EXPLORATORY/slate_risk/` (nights and ladders), `12_EXPLORATORY/order_permit/SPEC.md`, `12_EXPLORATORY/paper_stake/`, `12_EXPLORATORY/conviction_board/`. In git.
 - `src/prediction_market_bot/board_draws/` (`contract.py`, `price.py`, `pairs.py`, `store.py`): one game's simulated results price any line and any pair. Repo read.
+- `12_EXPLORATORY/market_calibration/rows.parquet`: prices for game lines and props, NBA, NFL, NHL; the 46 nights are rebuilt from it. In git. Never load its `y` column.
 - `src/prediction_market_bot/quant/tails.py`, `src/prediction_market_bot/quant/bayes_skill.py`: owned, read by nothing. Repo read.
 
 Known limits: some links are unmeasured (three NBA legs, player legs on the hockey end game): refuse, do not guess. The football correction `w166_2_nfl_a` overshoots receiver links (GG-2189): use `pairs.py`, not it. Injury reports for January to April 2026 are thin (GG-2174). `slate_exposure` treats a leg it does not know as fully linked against us, which is safe and coarse. No limit is raised: hard limits need Earl and an ADR, ADR-0081 is only proposed. Five order streams keep their own caps until the window joins them: this block logs what one budget would have allowed. Our price is not good enough to size on alone: stakes stay flat, Kelly 0, and the budget only cuts.
@@ -410,13 +412,13 @@ READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M6, M8; RESULT_W173_5.md; 
 1. Expert sheet and SPEC (~15 min). What a view is (from the game's simulated results: a side, a number, a player, a script), and the structures that express it: main line, another line, team total, prop, two or three legs, a pair that offsets, nothing.
 2. The structure list (~45 min). `structures.py`: from one game's simulated results and its open prices, every structure with its price, our chance, the cost to enter, and how it wins and loses with the others.
 3. Pick the few (~35 min). The set that keeps most of the view for the least shared risk; the same opinion twice counts once. Use `tails.py` for the bad night. Declared rule, no fitting on results.
-4. One budget (~30 min). `order_permit` answers for a whole game across all five streams: props, lines, parlays and resting bids together. Log-only new switch `PM_ONE_BUDGET`, OFF.
+4. One budget (~30 min), new log-only switch `PM_ONE_BUDGET`, OFF. `order_permit` answers for a whole game across all five streams: props, lines, parlays and resting bids together.
 5. Read the choices (~10 min). Structures start from the picks in `choices/` when the files exist, and from the old map when they do not.
-6. Three real games (~20 min): one per sport from this week's saved boards: today's bets, the structures, the chosen few, the worst night of each.
+6. Three real games (~20 min): one per sport from `12_EXPLORATORY/market_calibration/rows.parquet`, joint results from `slate_exposure.win_matrix`: today's bets, the structures, the chosen few, the worst night of each.
 
-The bar: on 46 replayed nights the chosen set's 1-in-100 night is no worse than sizing assumes (today 1.68 times), and three real games show many structures considered and few chosen, with a reason for each refusal. If time runs short: cut resting bids from step 4.
+The bar: on W173.5's 46 nights (NBA and NHL game lines only) the chosen set's 1-in-100 loss per unit staked beats both the same stake spread evenly and the existing `PM_SAME_GAME_DRAWS` cut (72 units on 235 staked; fewer bets alone does not count), and three real games show many structures considered and few chosen, with a reason for each refusal. If time runs short: cut resting bids from step 4.
 
-Output: RESULT_W183_5.md, SPEC, `structures.py` with tests, the one-budget log, the 46 nights before and after, three games.
+Output: RESULT_W183_5.md, SPEC, new `tests/test_one_line_many_structures.py`, `structures.py` with tests, the one-budget log, the 46 nights before and after, three games.
 
 Handoff (/session-end): structures per view, bets a game before and after, worst night before and after, refusals by reason, `travelled:`, what was not verified, the LIBRARY: line.
 END OF BLOCK
@@ -444,18 +446,18 @@ Inputs:
 - `12_EXPLORATORY/tree_refit_nba/rows_w173_1.csv.gz`, `12_EXPLORATORY/tree_refit_nfl/nfl_rows.csv.gz`, `12_EXPLORATORY/nba_props_tree_182/quotes.json.gz`: bid and ask by market, price and hours for last season. In git.
 - Box keys `fill_cause_read`, `placement_fill_read`, `props_arm_orders_counts_read`, `pot_of_gold_rfq_answers_read` (counts only). Repo read.
 
-Known limits: H-EXEC-4 is parked but its fill outcomes are still sealed: read whether, when and at what price an order filled, never whether it won. The demo market is not the real one: 112 of 125 parlay quotes were a fixed 45/55, so demo fill rates are written as demo and never mixed with last season's real trades. Waves 106, 164, 172, 173 and 174 each measured a piece: start by putting them in one table, not by measuring again. Fees come from `money.py` `fee_rate`; `kalshi_fees_w92.json` is dated and `costs.py`'s k007 overstates: neither is a source.
+Known limits: H-EXEC-4 is parked but its fill outcomes are still sealed: read whether, when and at what price an order filled, never whether it won. The demo market is not the real one: 112 of 125 parlay quotes were a fixed 45/55, so demo fill rates are written as demo and never mixed with the real trades. Waves 106, 164, 172, 173 and 174 each measured a piece: start by putting them in one table, not by measuring again. Fees come from `money.py` `fee_rate`; `kalshi_fees_w92.json` is dated and `costs.py`'s k007 overstates: neither is a source.
 
 READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M3, M5; RESULT_W164_5.md; RESULT_W172_6.md; RESULT_W173_4.md; RESULT_W174_1.md; `one_machine.py` top to bottom.
 
 1. Expert sheet and SPEC (~15 min). Every cost and fill number we own, by wave, on one page: what it measured, on which market, real or demo, and where two disagree.
 2. What it costs to take (~35 min). Half the spread plus the fee, by sport, market, price range and hours, from last season's quotes, with thin ranges starting from their neighbours.
-3. What it costs to wait (~40 min). Chance a resting bid fills, and what the market does after it fills, from last season's real trades; demo beside it, labelled.
+3. What it costs to wait (~40 min). Chance a resting bid fills, and what the market does after it fills, from this season's real trades already scored in `12_EXPLORATORY/posted_price/posts.parquet` (6,938 posts) and `12_EXPLORATORY/entry_policy/intents_scored.csv` (best and worst place in line; spreads only in the second); demo beside it, labelled. Start from W172.2: posting beat taking by about 2c, and last in line gets picked off.
 4. Lessons (~20 min), a new file. `lessons/execution.jsonl`: `take_cost`, `rest_fill`, `rest_cost`, by sport, market and band; `check_lesson` clean.
-5. Into the choice (~25 min). A pure function that turns an arm's net at the mid into its net after its own cost and fill chance, for taking and for resting. Test it on a made-up choices file; run it on the old map's arms and count the picks that change.
+5. Into the choice (~25 min). A pure function that takes an arm's `net` (already at the ask, after fee), adds back the taking cost to reach the mid, then gives its net for resting after `rest_cost` and `rest_fill`. Test it on a made-up choices file; run it on the old map's arms and count the picks that change.
 6. Every night (~15 min). The nightly update from the order logs as a box task, memory measured, a new `fills_back_install` prepared and NOT run.
 
-The bar: every sport, market and band with choices has a taking cost and a resting cost with errors, one slate shows the picks that change, and the one-page table settles which older number stands. If time runs short: cut step 6.
+The bar: every sport, market and band with choices has a taking cost and a resting cost with errors (a kind of bet with no quotes borrows and is marked), one slate shows the picks that change, and the one-page table settles which older number stands. If time runs short: cut step 6.
 
 Output: RESULT_W183_6.md, SPEC, the one-page cost table, `lessons/execution.jsonl`, the function with tests, the box task.
 
@@ -475,7 +477,7 @@ END OF BLOCK
 | 182.4 NHL | The last five minutes by score makes goal spreads better. Star assists not clearly | file read only |
 | 182.5 Parlays | Pairs beat multiplying in all three sports (NFL 8, NBA 4, NHL 4). Nightly log built, not installed | file read only |
 | 182.6 Server room | A low-memory way to run the board, built and off. Not measured on the server | file read only |
-| 182.7 NBA total | **Our first total to pass: misses by 18.31 points against 18.48 on 3,642 games.** Finished on the Mac at 21:51 PT; the terminal closed before it pushed, the window pushed it (#953) | REDO |
+| 182.7 NBA total | **Our first total to pass: misses by 18.31 points against 18.48 on 3,642 games.** Finished on the Mac at 21:51 PT; the terminal closed before it pushed, the window pushed it (#953) | yes, exact (18.312 v 18.479) |
 
 **What it means:** the parts got better and none of them reaches a decision. That is Wave 183.
 
