@@ -47,8 +47,8 @@ def block_of(queue: str, task: str) -> dict | None:
     first = next((i for i in range(head, len(lines)) if lines[i].startswith("### W")), at)
     text = "\n".join(lines[at:end + 1])
     wave = "\n".join(lines[head:first])
-    at = wave.find("| Block | Owns |")      # a wave has a subject table too, with the same ids (12-25: every brief printed the subject as the files owned)
-    own = re.search(rf"^\| {re.escape(n)} \|(.*)\|\s*$", wave[at:] if at >= 0 else wave, re.M)
+    tbl = wave.find("| Block | Owns |")      # a wave has a subject table too, with the same ids (12-25: every brief printed the subject as the files owned)
+    own = re.search(rf"^\| {re.escape(n)} \|(.*)\|\s*$", wave[tbl:] if tbl >= 0 else wave, re.M)
     purpose = re.search(r"^PURPOSE:\s*(.*)$", text, re.M)
     return dict(id="W" + n, title=lines[at].lstrip("# "), text=text, wave=wave, lines=(at + 1, end + 1), wave_lines=(head + 1, first),
                 owns=own.group(1).strip() if own else "", purpose=purpose.group(1) if purpose else "")
