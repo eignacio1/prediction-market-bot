@@ -1848,3 +1848,17 @@ readers = ["src/prediction_market_bot/board_draws/producers.py", "src/prediction
 result = "12_EXPLORATORY/one_game_183/RESULT_W183_1.md"
 next = ["a box run", "the trees of the player cells it moves"]
 
+[[built]]
+id = "results_back"
+sport = "ALL"
+does = "Settles the shared game's logged rows, splits each miss by link and writes lessons on our price's error by sport, market, band and price version"
+better = "no lesson from real rows yet: the box job has not run"
+verdict = "not proven"
+skills = []
+switch = []
+modules = []
+files = ["12_EXPLORATORY/results_back_183/attribution.py", "scripts/results_back.py"]
+readers = ["deploy/cron.results_back"]
+result = "12_EXPLORATORY/results_back_183/RESULT_W183_4.md"
+next = ["run results_back_run on the box and commit its lessons", "cells read the price-error lesson"]
+

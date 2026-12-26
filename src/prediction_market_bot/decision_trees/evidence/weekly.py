@@ -429,6 +429,52 @@ def run(shadow_dir: str, nhl_dir: str, out_dir: str, now: Optional[datetime] = N
     return report
 
 
+def week_lessons(rep: dict, source: str) -> List[dict]:
+    """W183.4: the look's answer as lessons (one_machine shape): per series, the leaves holding an arm and the games behind
+    them. Counts only, never a net. se is 0 because a count is read, not estimated."""
+    out = []
+    for name, r in sorted(rep["series"].items()):
+        sport, series = name.split("|", 1)
+        if not r["games_total"]:
+            continue
+        out.append({"layer": "quant", "name": f"evidence_leaves_with_arm:{series}", "sport": sport, "market": "*", "band": "*",
+                    "value": r["leaves_with_arm"], "se": 0.0, "games": r["games_total"], "through": rep["cut_utc"][:10],
+                    "source": source})
+    return out
+
+
+def _counts(rep: dict) -> dict:
+    return {"rows": rep["rows_loaded"], "games": sum(r["games_total"] for n, r in rep["series"].items() if n.endswith("|" + BOARD)),
+            "armed": sum(r["leaves_with_arm"] for r in rep["series"].values())}
+
+
+def changed_line(rep: dict, before: Optional[dict]) -> str:
+    """One line: what moved since the last look taken (`before` = its report). Row counts and evidence state only."""
+    now = _counts(rep)
+    if not before:
+        return (f"First look on file: {now['rows']} rows loaded, {now['games']} games, {now['armed']} leaves with an arm; "
+                "nothing earlier to compare.")
+    old = _counts(before)
+    return (f"Since last look: rows loaded {now['rows']} ({now['rows'] - old['rows']:+d}), games {now['games']} "
+            f"({now['games'] - old['games']:+d}), leaves with an arm {now['armed']} ({now['armed'] - old['armed']:+d}); "
+            f"earned {len(rep['earned'])}, back to no bet {len(rep['lost'])}.")
+
+
+def read_back(rep: dict, out_dir: str) -> str:
+    """The look's reader: appends its count lessons to <out_dir>/lessons.jsonl and returns the changed-since line."""
+    stamp = rep["cut_utc"][:10]
+    before = None
+    for p in sorted(glob.glob(os.path.join(out_dir, "????-??-??.json")), reverse=True):
+        if os.path.basename(p)[:10] < stamp:
+            with open(p, "r", encoding="utf-8") as fh:
+                before = json.load(fh)  # ledger-read-ok: one dated report of per-series summaries, not ledger rows
+            break
+    with open(os.path.join(out_dir, "lessons.jsonl"), "a", encoding="utf-8") as fh:  # append-only; newest `through` wins on read
+        for row in week_lessons(rep, os.path.join(out_dir, f"{stamp}.json")):
+            fh.write(json.dumps(row, sort_keys=True) + "\n")
+    return changed_line(rep, before)
+
+
 def summary(rep: dict) -> str:
     L = [f"# Weekly look, cut {rep['cut_utc']}", ""]
     if rep.get("skipped"):
@@ -463,6 +509,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     now = P.parse_ts(a.now) if a.now else None
     rep = run(a.shadow_dir, a.nhl_dir, a.out_dir, now)
     print(summary(rep))
+    if not rep.get("skipped"):
+        print(read_back(rep, a.out_dir))
     return 0
 
 

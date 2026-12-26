@@ -2005,3 +2005,20 @@ max_age_h = "1"
 schedule = "*/5 * * * *"
 mirrors = ["deploy/cron.exit_manager"]
 command = "( flock -n 9 || { printf '{\"ts\":\"\\%s\",\"runner\":\"exit_manager\",\"event\":\"SKIP_LOCKED\",\"reason\":\"previous run still holding /tmp/exit_manager.lock\"}\\n' \"$(date -u +\\%FT\\%TZ)\" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && export $(grep -v '^#' .env | xargs) && export $(grep -sv '^#' deploy/demo_fill.env | xargs) && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/run_exit_manager.py >> logs/exit_manager.log 2>&1 ) 9>/tmp/exit_manager.lock"
+
+[[component]]
+key = "cron|20 11 * * *|scripts/results_back.py --scope"
+kind = "cron"
+source = "deploy/cron.results_back"
+status = "paused"
+reviewed = true
+purpose = "W183.4: each morning settle the board ledger, check Kalshi's results against final scores, split each miss by link and write lessons on our price's error. PAUSED until the operator approves `results_back_install` by name. No order."
+pillar = "PROOF"
+writes = ["logs/results_back.log", "exp_output/LESSONS/"]
+alarm = "the job exits 1 and logs ALARM when it wrote no lesson; SURFACE BUDGET goes RED if logs/results_back.log is older than 36h once installed"
+max_age_h = "36"
+schedule = "20 11 * * *"
+mirrors = ["deploy/cron.results_back"]
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && systemd-run --scope -q -p MemoryMax=250M ... scripts/results_back.py )"
+peak_mb = "180"
+peak_source = "Mac 12-26: 76 MB on 8000 made-up rows, doubled and rounded up; NOT measured on the box (results_back_run prints peak_mb)"
