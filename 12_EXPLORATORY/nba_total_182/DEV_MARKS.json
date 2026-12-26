@@ -1,0 +1,24 @@
+{
+ "no who plays": {
+  "rmse_all": 18.741,
+  "rmse_2022": 18.166
+ },
+ "as judged (marks never landed)": {
+  "coefficients": {
+   "points_for": 0.35,
+   "points_against": 0.639,
+   "pace": -8.49
+  },
+  "rmse_all": 18.715,
+  "rmse_2022": 18.133
+ },
+ "Out marks applied": {
+  "coefficients": {
+   "points_for": 0.829,
+   "points_against": 0.904,
+   "pace": -14.6
+  },
+  "rmse_all": 18.559,
+  "rmse_2022": 17.966
+ }
+}

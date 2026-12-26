@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 157 of 167 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 159 of 169 are auto and unreviewed.
 
-**Counts:** Core=111 (76 OPEN), MLB=18 (4 OPEN), NBA=24 (14 OPEN), NHL=14 (8 OPEN) — 167 live gaps.
+**Counts:** Core=113 (78 OPEN), MLB=18 (4 OPEN), NBA=24 (14 OPEN), NHL=14 (8 OPEN) — 169 live gaps.
 
-## Core (111)
+## Core (113)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -117,6 +117,8 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2196 — OPEN · HIGH _(auto)_: the weekly football store build failed three weeks running, so the football engine priced weeks 14-16 on match
 - GG-2197 — OPEN · HIGH _(auto)_: the server's results, order books and frozen-test rows exist on one disk with no copy
 - GG-2198 — OPEN · HIGH _(auto)_: Kalshi renumbered game lines between seasons, so a replay of 2025-26 that reads the ticker is one point off
+- GG-2193 — OPEN · MEDIUM _(auto)_: the paused baseball in-game loop still holds memory on the server
+- GG-2198 — OPEN · LOW _(auto)_: the main checkout's git store has 78,979 loose objects and the project page takes 38 s to build on the operato
 
 ## MLB (18)
 

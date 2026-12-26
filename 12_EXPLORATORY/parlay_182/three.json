@@ -1,0 +1,88 @@
+{
+ "nfl": {
+  "all": {
+   "sets": 13308,
+   "games": 1359,
+   "vs_product": [
+    -0.002269641693717502,
+    -0.0035691173479942538,
+    -0.0010495188899371732
+   ],
+   "vs_strong_pair_times_third": [
+    -0.0006938292086277173,
+    -0.0013188669794723805,
+    -0.0001495999028726981
+   ],
+   "status": "proven"
+  },
+  "kinds": {
+   "TD|TD|mates + TD|ml|own + TD|ml|own": {
+    "sets": 4351,
+    "games": 1323,
+    "vs_product": [
+     -0.0002844514641442043,
+     -0.0015449719345008463,
+     0.0009088956309447091
+    ],
+    "vs_strong_pair_times_third": [
+     0.00013400759758255926,
+     -0.0004278455869123626,
+     0.0006475854275791834
+    ],
+    "status": "unproven"
+   },
+   "PASSYDS|TD|mates + PASSYDS|TD|mates + TD|TD|mates": {
+    "sets": 3538,
+    "games": 1278,
+    "vs_product": [
+     -0.0009581612818125482,
+     -0.0020645673825712856,
+     9.900053134397451e-05
+    ],
+    "vs_strong_pair_times_third": [
+     -0.00031121493930460006,
+     -0.0007511276272330184,
+     0.00011733578332069183
+    ],
+    "status": "unproven"
+   },
+   "PASSYDS|RECYDS|mates + PASSYDS|RECYDS|mates + RECYDS|RECYDS|mates": {
+    "sets": 3118,
+    "games": 1268,
+    "vs_product": [
+     -0.004357769871980606,
+     -0.008160829104030173,
+     -0.0008657021474851676
+    ],
+    "vs_strong_pair_times_third": [
+     -0.0014010623349887102,
+     -0.0031421731452229338,
+     0.00022583651143556023
+    ],
+    "status": "proven"
+   },
+   "PASSYDS|TD|mates + PASSYDS|ml|own + TD|ml|own": {
+    "sets": 2301,
+    "games": 1161,
+    "vs_product": [
+     -0.005210448615216323,
+     -0.008666355120323538,
+     -0.00211106663639758
+    ],
+    "vs_strong_pair_times_third": [
+     -0.001889159213274621,
+     -0.003700429383872176,
+     -0.0003263409189144361
+    ],
+    "status": "proven"
+   }
+  }
+ },
+ "nba": {
+  "sets": 0,
+  "games": 0,
+  "vs_product": null,
+  "vs_strong_pair_times_third": null,
+  "status": "unproven"
+ }
+}

@@ -1,0 +1,368 @@
+{
+ "weights": {
+  "pilot 2023": 0.588,
+  "pilot 2024": 0.547,
+  "pilot 2025": 0.416,
+  "pilot 2026": 0.517,
+  "full 2023": 0.778,
+  "full 2024": 0.78,
+  "full 2025": 0.71,
+  "full 2026": 0.757
+ },
+ "share_of_minutes_unmatched": 0.0551,
+ "looks": {
+  "judged: full_blend vs pilot_blend": [
+   -3.41,
+   -5.31,
+   -1.46
+  ],
+  "judged: full_blend vs ship": [
+   -6.49,
+   -9.4,
+   -3.5
+  ],
+  "judged: full vs ship": [
+   -5.88,
+   -9.64,
+   -1.91
+  ],
+  "judged: full vs pilot": [
+   -5.45,
+   -8.12,
+   -2.75
+  ],
+  "judged: level vs pilot": [
+   -4.83,
+   -7.17,
+   -2.49
+  ],
+  "judged: full vs level": [
+   -0.61,
+   -1.95,
+   0.76
+  ],
+  "beside_2026: full_blend vs pilot_blend": [
+   -2.38,
+   -5.55,
+   0.83
+  ],
+  "beside_2026: full_blend vs ship": [
+   -5.76,
+   -11.68,
+   -0.2
+  ],
+  "beside_2026: full vs ship": [
+   -4.61,
+   -12.15,
+   2.75
+  ],
+  "beside_2026: full vs pilot": [
+   -3.05,
+   -7.51,
+   1.44
+  ],
+  "beside_2026: level vs pilot": [
+   -0.41,
+   -4.21,
+   3.33
+  ],
+  "beside_2026: full vs level": [
+   -2.64,
+   -5.0,
+   -0.18
+  ],
+  "judged_from_feb: full_blend vs pilot_blend": [
+   -2.03,
+   -4.91,
+   0.89
+  ],
+  "judged_from_feb: full_blend vs ship": [
+   -4.21,
+   -8.78,
+   0.22
+  ],
+  "judged_from_feb: full vs ship": [
+   -3.07,
+   -9.09,
+   2.78
+  ],
+  "judged_from_feb: full vs pilot": [
+   -3.99,
+   -7.89,
+   0.06
+  ],
+  "judged_from_feb: level vs pilot": [
+   -3.77,
+   -7.15,
+   -0.22
+  ],
+  "judged_from_feb: full vs level": [
+   -0.22,
+   -2.41,
+   2.04
+  ]
+ },
+ "rmse": {
+  "judged": {
+   "n": 3642,
+   "ship": 18.479,
+   "pilot": 18.467,
+   "pilot_blend": 18.395,
+   "level": 18.336,
+   "full": 18.319,
+   "full_blend": 18.302
+  },
+  "beside_2026": {
+   "n": 1213,
+   "ship": 18.837,
+   "pilot": 18.796,
+   "pilot_blend": 18.747,
+   "level": 18.785,
+   "full": 18.714,
+   "full_blend": 18.683
+  },
+  "judged_from_feb": {
+   "n": 1500,
+   "ship": 18.534,
+   "pilot": 18.559,
+   "pilot_blend": 18.475,
+   "level": 18.457,
+   "full": 18.451,
+   "full_blend": 18.42
+  }
+ },
+ "lean_pred_minus_actual": {
+  "2023": {
+   "ship": -0.61,
+   "pilot": -2.84,
+   "pilot_blend": -1.92,
+   "level": -0.64,
+   "full": -0.81,
+   "full_blend": -0.76
+  },
+  "2024": {
+   "ship": 0.61,
+   "pilot": -0.55,
+   "pilot_blend": -0.02,
+   "level": 0.43,
+   "full": 0.31,
+   "full_blend": 0.37
+  },
+  "2025": {
+   "ship": 0.32,
+   "pilot": -1.62,
+   "pilot_blend": -0.49,
+   "level": -0.13,
+   "full": -0.26,
+   "full_blend": -0.09
+  },
+  "2026": {
+   "ship": 0.91,
+   "pilot": -0.69,
+   "pilot_blend": 0.08,
+   "level": 0.32,
+   "full": 0.25,
+   "full_blend": 0.41
+  }
+ },
+ "split": {
+  "before": {
+   "rmse": 18.467,
+   "lean_actual_minus_pred": 1.67,
+   "possessions": 0.334,
+   "efficiency": 0.849,
+   "cross": -0.183,
+   "overtime_lean": 22.45,
+   "overtime_games": 196,
+   "lean_by_month": {
+    "1": 1.91,
+    "2": 0.62,
+    "3": 0.31,
+    "4": 1.25,
+    "10": 1.91,
+    "11": 2.13,
+    "12": 3.43
+   }
+  },
+  "after": {
+   "rmse": 18.319,
+   "lean_actual_minus_pred": 0.25,
+   "possessions": 0.338,
+   "efficiency": 0.856,
+   "cross": -0.194,
+   "overtime_lean": 21.05,
+   "overtime_games": 196,
+   "lean_by_month": {
+    "1": -0.03,
+    "2": -0.96,
+    "3": -0.21,
+    "4": 0.96,
+    "10": 0.93,
+    "11": 0.6,
+    "12": 1.2
+   }
+  }
+ },
+ "kalshi": {
+  "all": {
+   "n": 863,
+   "points_from_kalshi": {
+    "ship": 3.46,
+    "pilot": 3.29,
+    "pilot_blend": 3.11,
+    "level": 3.35,
+    "full": 3.33,
+    "full_blend": 3.18
+   },
+   "rmse": {
+    "ship": 19.206,
+    "pilot": 19.16,
+    "pilot_blend": 19.111,
+    "level": 19.12,
+    "full": 19.068,
+    "full_blend": 19.041,
+    "kalshi_total": 18.752
+   }
+  },
+  "2025-10": {
+   "n": 49,
+   "points_from_kalshi": {
+    "ship": 2.99,
+    "pilot": 3.54,
+    "pilot_blend": 2.65,
+    "level": 6.15,
+    "full": 6.18,
+    "full_blend": 4.7
+   },
+   "rmse": {
+    "ship": 20.98,
+    "pilot": 20.049,
+    "pilot_blend": 20.337,
+    "level": 20.724,
+    "full": 20.798,
+    "full_blend": 20.548,
+    "kalshi_total": 20.148
+   }
+  },
+  "2025-11": {
+   "n": 84,
+   "points_from_kalshi": {
+    "ship": 3.18,
+    "pilot": 3.07,
+    "pilot_blend": 3.02,
+    "level": 3.1,
+    "full": 3.11,
+    "full_blend": 3.05
+   },
+   "rmse": {
+    "ship": 19.369,
+    "pilot": 19.611,
+    "pilot_blend": 19.447,
+    "level": 19.666,
+    "full": 19.521,
+    "full_blend": 19.451,
+    "kalshi_total": 18.11
+   }
+  },
+  "2025-12": {
+   "n": 114,
+   "points_from_kalshi": {
+    "ship": 3.19,
+    "pilot": 3.2,
+    "pilot_blend": 2.99,
+    "level": 3.14,
+    "full": 3.18,
+    "full_blend": 3.09
+   },
+   "rmse": {
+    "ship": 21.65,
+    "pilot": 21.86,
+    "pilot_blend": 21.718,
+    "level": 21.825,
+    "full": 21.746,
+    "full_blend": 21.7,
+    "kalshi_total": 20.894
+   }
+  },
+  "2026-01": {
+   "n": 123,
+   "points_from_kalshi": {
+    "ship": 3.98,
+    "pilot": 3.09,
+    "pilot_blend": 3.42,
+    "level": 2.88,
+    "full": 3.08,
+    "full_blend": 3.08
+   },
+   "rmse": {
+    "ship": 18.969,
+    "pilot": 18.546,
+    "pilot_blend": 18.707,
+    "level": 18.515,
+    "full": 18.495,
+    "full_blend": 18.551,
+    "kalshi_total": 17.869
+   }
+  },
+  "2026-02": {
+   "n": 158,
+   "points_from_kalshi": {
+    "ship": 3.8,
+    "pilot": 3.37,
+    "pilot_blend": 3.43,
+    "level": 3.26,
+    "full": 2.93,
+    "full_blend": 3.03
+   },
+   "rmse": {
+    "ship": 19.023,
+    "pilot": 18.538,
+    "pilot_blend": 18.735,
+    "level": 18.624,
+    "full": 18.511,
+    "full_blend": 18.593,
+    "kalshi_total": 18.793
+   }
+  },
+  "2026-03": {
+   "n": 239,
+   "points_from_kalshi": {
+    "ship": 3.49,
+    "pilot": 3.42,
+    "pilot_blend": 3.06,
+    "level": 3.28,
+    "full": 3.24,
+    "full_blend": 3.13
+   },
+   "rmse": {
+    "ship": 17.509,
+    "pilot": 17.793,
+    "pilot_blend": 17.544,
+    "level": 17.653,
+    "full": 17.638,
+    "full_blend": 17.547,
+    "kalshi_total": 17.706
+   }
+  },
+  "2026-04": {
+   "n": 96,
+   "points_from_kalshi": {
+    "ship": 2.98,
+    "pilot": 3.23,
+    "pilot_blend": 2.8,
+    "level": 3.29,
+    "full": 3.4,
+    "full_blend": 3.1
+   },
+   "rmse": {
+    "ship": 19.663,
+    "pilot": 19.911,
+    "pilot_blend": 19.719,
+    "level": 19.427,
+    "full": 19.391,
+    "full_blend": 19.415,
+    "kalshi_total": 19.428
+   }
+  }
+ }
+}

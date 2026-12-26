@@ -21,6 +21,7 @@ import json
 import os
 import resource
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -29,7 +30,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.append(str(ROOT / "scripts"))
 
-from run_board_engines import GAME_FAMILIES, MARGIN_SPORTS, PERIODS, board_series  # noqa: E402,F401  (stdlib only)
+from run_board_engines import GAME_FAMILIES, MARGIN_SPORTS, PERIODS, board_series, low_mem  # noqa: E402,F401  (stdlib only)
+
+low_mem()                                                  # W182.6: before any pyarrow import
 
 from prediction_market_bot import io_jsonl  # noqa: E402
 from prediction_market_bot.board_draws import challenger as C  # noqa: E402
@@ -100,9 +103,9 @@ def make_anchor_fn(quote_root: str):
 
     def fn(draws, game_key, decision_ts):
         tickers = fn.tickers_by_game.get(game_key, [])
-        quotes = Q.quotes_at(tickers, decision_ts, max_age_s=2700, root=quote_root)
+        quotes = Q.quotes_at(tickers, decision_ts, max_age_s=2700, root=fn.root)
         return A.anchor(draws, quotes, decision_ts=decision_ts, ess_floor=0.1 * draws.n, max_age_s=2700)
-    fn.tickers_by_game = {}
+    fn.tickers_by_game, fn.root = {}, quote_root      # main() may point root at the slate's own copy (W182.6)
     return fn
 
 
@@ -121,6 +124,30 @@ def make_quotes_for(anchor_fn, quote_root: str):
             memo[k] = Q.quotes_at(anchor_fn.tickers_by_game.get(game_key, []), decision_ts, max_age_s=2700, root=quote_root)
         return memo[k]
     return fn
+
+
+def slate_price_root(quote_root: str, decision_ts: str, tickers: set, into: str) -> str:
+    """W182.6 (PM_BOARD_LOW_MEM): copy the rows of ``tickers`` from the price-archive day files the anchor can read into ``into``, one line at a time,
+    and return it. ``quotes._load_day`` holds every sport's rows of a whole day; a run only ever asks for its own slate's tickers."""
+    from prediction_market_bot.board_draws import quotes as Q
+    t = Q.parse_ts(decision_ts)
+    for day in Q._days(t - 2700, t):
+        name = f"prices_{day}.jsonl"
+        try:
+            src = io_jsonl.open_jsonl(os.path.join(quote_root, name))
+        except FileNotFoundError:
+            continue
+        with src, open(os.path.join(into, name), "w") as dst:  # ledger-read-ok: streamed line by line
+            for line in src:
+                if not Q._SPORTS_SERIES.search(line[:140]):
+                    continue
+                try:
+                    keep = json.loads(line).get("ticker") in tickers
+                except (ValueError, AttributeError):
+                    continue
+                if keep:
+                    dst.write(line)
+    return into
 
 
 def prop_report(out: list) -> dict:
@@ -193,7 +220,6 @@ def main(argv=None) -> int:
     if a.board:
         if not a.sport:
             ap.error("--board needs --sport")
-        import os
         sdir = os.path.join(a.draws_root, a.sport)
         keys = {f"{a.sport}:{f[:-4]}" for f in (os.listdir(sdir) if os.path.isdir(sdir) else []) if f.endswith(".npz") and not f.endswith(".tmp.npz")}
         mk = json.load(open(a.markets)) if a.markets else fetch_board_markets(a.sport, keys)  # ledger-read-ok: saved open-market list (a few thousand compact dicts), not a ledger
@@ -230,12 +256,19 @@ def main(argv=None) -> int:
         tier_for, source = (lambda r: tier_for_hours(r.get("horizon_hours_to_start"))), "shadow"
     rows.sort(key=lambda r: str(r.get("event_ticker")))      # same game together, so the one-game cache hits
     ev = Evidence(ride=ride.load(), leaf_map=lm.default_map())
+    slate_dir = None
+    if a.board and anchor_fn is not None and low_mem():     # W182.6: this slate's quotes only, not every sport's whole day
+        slate_dir = tempfile.TemporaryDirectory(prefix="board_quotes_")
+        a.quote_root = slate_price_root(a.quote_root, now_iso, {r["market_ticker"] for r in rows}, slate_dir.name)
+        anchor_fn.root = a.quote_root
     prop_shape_fn = None
     if PS.enabled():
         prop_shape_fn = PS.prop_shape_fn_from(make_quotes_for(anchor_fn, a.quote_root))
     prev = previous_mids(a.out, {r.get("market_ticker") for r in rows})
     out = C.run(rows, draws_for, ev, tier_for=tier_for, now_iso=now_iso, append=C.append_jsonl(a.out), anchor_fn=anchor_fn, row_source=source,
                 prop_shape_fn=prop_shape_fn, quote_prev_for=lambda r: prev.get(r["market_ticker"]))
+    if slate_dir is not None:
+        slate_dir.cleanup()
     ok = [r for r in out if not r.get("error")]
     print(json.dumps({"event": "BOARD_CHALLENGER_RUN", "mode": source, "sport": a.sport, "rows": len(out), "errors": len(out) - len(ok), "out": a.out,
                       "engine_priced": sum(1 for r in ok if r.get("engine_p") is not None),

@@ -30,6 +30,7 @@ from typing import Callable, Iterable, Mapping, Optional
 
 from prediction_market_bot.board_draws import game_routes as GR
 from prediction_market_bot.board_draws import legs as L
+from prediction_market_bot.board_draws import own_centre as OC
 from prediction_market_bot.board_draws import price as P
 from prediction_market_bot.decision_trees import reasons as R
 from prediction_market_bot.decision_trees.leaf_map import DeltaSplits
@@ -480,6 +481,7 @@ def run(rows: Iterable[Mapping], draws_for: Callable[[str], object], ev: Evidenc
                         "row_source": row_source, "orders": False, "kelly_fraction": 0})
     for x in out:
         append(x)
+    OC.side_log(out, draws_for, now_iso)          # W182.3: NFL at our margin, its own file, PM_NFL_OWN_CENTRE OFF
     return out
 
 

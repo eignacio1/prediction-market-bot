@@ -31,6 +31,11 @@ Shape (W181.3, GG-2155): with ``PM_NHL_SHAPE_V2=on`` (default OFF: the draws are
 move slightly against each other (``goals.reshape_away``) and each side's three periods are linked (``goals.split_periods_linked``). Team-goal
 and period-goal distributions and the moneyline are held; totals and margins move. The draws then carry ``SHAPE_MODEL_ID``.
 
+End of game (W182.4): with ``PM_NHL_ENDGAME=on`` (default OFF: the draws are identical to before) the regulation score comes from the three-piece
+model (``late_game.simulate_endgame``: the last five minutes scored by the current score, empty nets included) with the same expected goals and winner
+price, and the periods are linked as above. It replaces the V2 re-pairing when both are on. The draws then carry ``ENDGAME_MODEL_ID``; NHL player
+legs are refused in pairs on them (their links were not measured on these draws).
+
 Applies to regular-season games (regulation + one-goal tie-break). Does not apply to playoff overtime (sudden-death periods): a playoff
 ``game_type`` raises. Does not apply to in-play (``late_game`` serves remaining-time pricing).
 """
@@ -43,7 +48,7 @@ from typing import Mapping, Optional, Sequence
 import numpy as np
 import pandas as pd
 
-from . import goals, team_form_nhl, who_plays_nhl
+from . import goals, late_game, team_form_nhl, who_plays_nhl
 from .model import Fitted
 
 MODEL_ID = "nhl_engine_board_draws_v1"
@@ -51,6 +56,8 @@ SHAPE_FLAG = "PM_NHL_SHAPE_V2"                    # W181.3, default OFF
 SHAPE_MODEL_ID = "nhl_engine_board_draws_shape_v2"
 SHAPE_LINK = -0.06397                  # fit 2022-23..2024-25 (12_EXPLORATORY/nhl_181/shape_fit.json)
 SHAPE_PERIOD_TILT = (-0.02331, 0.00596, 0.01486)
+ENDGAME_FLAG = "PM_NHL_ENDGAME"                   # W182.4, default OFF
+ENDGAME_MODEL_ID = "nhl_engine_board_draws_endgame_v1"
 SPORT = "nhl"
 UNIFORM_SHARES = (1 / 3, 1 / 3, 1 / 3)
 PERIOD_KEYS = (1, 2, 3, "OT")
@@ -196,13 +203,18 @@ def emit_game_draws(m: Fitted, row: pd.DataFrame, *, game_id: str, as_of, featur
         lam_a = max(lam_a + float(who["away"]), min(lam_a, who_plays_nhl.FLOOR))
 
     shape = os.environ.get(SHAPE_FLAG) == "on"
-    s = goals.simulate(lam_h, lam_a, m.k, m.p_home_ot, n, seed, m.tie_odds, link=SHAPE_LINK if shape else 0.0)
+    endgame = os.environ.get(ENDGAME_FLAG) == "on"
+    if endgame:
+        s = late_game.simulate_endgame(lam_h, lam_a, m.k, m.p_home_ot, n, seed, m.tie_odds)
+    else:
+        s = goals.simulate(lam_h, lam_a, m.k, m.p_home_ot, n, seed, m.tie_odds, link=SHAPE_LINK if shape else 0.0)
+    model_id = ENDGAME_MODEL_ID if endgame else SHAPE_MODEL_ID if shape else MODEL_ID
     tie = s.reg_home == s.reg_away
     tie_h = (tie & (s.home > s.reg_home)).astype(np.int64)      # the credited tie-break goal
     tie_a = (tie & (s.away > s.reg_away)).astype(np.int64)
     shares = tuple(period_shares) if period_shares is not None else UNIFORM_SHARES
     psrc = period_shares_source or ("uniform_unmeasured" if period_shares is None else "supplied_unlabelled")
-    if shape:
+    if shape or endgame:
         h = goals.split_periods_linked(s.reg_home, shares, SHAPE_PERIOD_TILT, seed + 1_000_003)
         a = goals.split_periods_linked(s.reg_away, shares, SHAPE_PERIOD_TILT, seed + 1_000_004)
         periods = {**{i + 1: (h[:, i], a[:, i]) for i in range(3)}, "OT": (tie_h, tie_a)}
@@ -227,9 +239,11 @@ def emit_game_draws(m: Fitted, row: pd.DataFrame, *, game_id: str, as_of, featur
     if form:
         stamp["team_form"] = {"source": "team_form_nhl (event store + Muse nhl:injuries)", "margin": round(float(form["margin"]), 4),
                               "total": round(float(form["total"]), 4), "why": form.get("why", ""), "parts": form.get("parts", {})}
-    if shape:
+    if shape and not endgame:
         stamp["shape"] = {"source": SHAPE_MODEL_ID, "link": SHAPE_LINK, "period_tilt": list(SHAPE_PERIOD_TILT)}
-    return GameDraws(home=s.home, away=s.away, periods=periods, players={}, n=int(n), seed=int(seed), model_id=SHAPE_MODEL_ID if shape else MODEL_ID,
+    if endgame:
+        stamp["endgame"] = {"source": "late_game.simulate_endgame (W182.4)", "params": "late_game.ENDGAME_PARAMS", "period_tilt": list(SHAPE_PERIOD_TILT)}
+    return GameDraws(home=s.home, away=s.away, periods=periods, players={}, n=int(n), seed=int(seed), model_id=model_id,
                      sport=SPORT, game_id=str(game_id), as_of=_utc(as_of), inputs_stamp=stamp)
 
 

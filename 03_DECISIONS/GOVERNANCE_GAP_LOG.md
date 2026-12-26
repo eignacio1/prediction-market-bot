@@ -1957,6 +1957,7 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix:** none made. Fit `k` (or a negative score-effect term) on the atlas target with a held-out check, and give the period split a game-state dependence; `12_EXPLORATORY/joint_structure/atlas_nhl.py` is the measurement.
 **Close when:** home x away and the period pairs read inside their realised intervals on a held-out season with team-goal marginals unchanged.
 **Measure:** DEPTH D4 (NHL joint structure of team and period goals).
+**2026-12-25 (W182.4):** behind `PM_NHL_ENDGAME` (OFF) with the 181.3 period tilt, home x away and all three period pairs read inside their 90% ranges on 2025-26 (`12_EXPLORATORY/nhl_182/RESULT_W182_4.md`). Stays OPEN: goal margins change on purpose and nothing is switched on.
 
 ### GG-2091 — NBA player points over-link to the team total and teammates' points are too negative; the latent-scale route that closes it breaks marginals (found by W161.4)
 **Status:** OPEN · **Severity:** LOW
@@ -2174,3 +2175,17 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Fix (2026-12-26):** `legs.parse_ticker` reads NBA and NFL game lines before 2026-08-01 one higher (`tests/test_gg2198_old_strikes.py`). The main rulers (`tree_refit_nba`, `tree_refit_nfl`) use `strike` and stand.
 **Not checked:** hockey's last season; and the last-season studies that read tickers without `floor_strike`: `nba_board_draws/calibrate_w160_2a.py`, `nhl_engine/part_b.py`, `nhl_engine/run_w97_4_kalshi.py`, `market_history/score_vs_market.py`, `props_anchor/replay_nfl.py`, `props_parlays/run.py`, `nba_season_shifts/replay_ten_nights.py`.
 **Close when:** those are re-read and each says affected or not, and hockey's rule is read from `floor_strike`.
+
+### GG-2193 — the paused baseball in-game loop still holds memory on the server
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · W182.6 · **Pillar:** PLUMBING (RUNNING R1)
+**What:** `t4-mlb.service` is `paused` in the registry since 2026-12-09 (operator-approved 12-08 22:14 PT), but the `t4_mlb_stop` box task has no request and no result file, and `run_t4_mlb_live.py` is in the 12-24 memory sample at 46 to 114 MB. The pause changes what the deploy scripts print; it does not stop the process. Box not inspected directly.
+**Fix:** the window files `t4_mlb_stop` (outside 16Z-04Z) and reads the result.
+**Close when:** the box readback shows the service inactive and disabled.
+
+### GG-2198 — the main checkout's git store has 78,979 loose objects and the project page takes 38 s to build on the operator's Mac
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-25 · W182.7 · **Pillar:** PLUMBING
+**What:** `git count-objects -v` shows 78,979 loose objects (2.87 GiB) and 238 leftover `tmp_*` files; the data volume is 98% full (26 GiB free). `generate_project_state.py` spends 29 s of 38 s in 44 `git` calls, so `test_project_served_with_back_link_and_cached` (30 s client limit) failed here on a branch that does not touch it.
+**Fix:** test limit raised to 120 s (W182.7). The git store is not repacked: it is shared by every worktree and a session was not the place to rewrite it.
+**Close when:** the store is repacked with no other session running and the generator builds in under 10 s.
