@@ -1615,16 +1615,29 @@ next = ["the server, before Opening Day (S-12)"]
 
 [[built]]
 id = "parlay_pairs"
-sport = "NBA, NFL"
-does = "What two legs together are worth"
-better = "beats multiplying on 12 of the 20 most bought pairs; three and four legs unproven"
+sport = "NBA, NFL, NHL"
+does = "What two, and in NFL and NHL three, same-game legs together are worth"
+better = "beats multiplying: NFL 8 pairs, NBA 4, NHL 4; three legs with a strong pair beat it in NFL and NHL (3 of 7 kinds do not alone); NBA three legs untestable"
 verdict = "passed"
 skills = ["links"]
 switch = ["PM_POG_PAIR_PRICE"]
 modules = ["board_draws/pairs"]
-readers = ["scripts/run_pot_of_gold.py"]
-result = "12_EXPLORATORY/parlay_181/RESULT_W181_6.md"
-next = ["a nightly log (182.5)", "NHL", "MLB"]
+readers = ["scripts/run_pot_of_gold.py", "scripts/run_parlay_log.py"]
+result = "12_EXPLORATORY/parlay_182/RESULT_W182_5.md"
+next = ["MLB", "NBA three legs once its sets can be tested"]
+
+[[built]]
+id = "parlay_log"
+sport = "NBA, NFL, NHL"
+does = "Logs every two to four leg ticket people bought that night: price paid, our price, independent price, ask and a status"
+better = "one past night a sport replayed (NFL 223, NBA 67, NHL 33 rows; peak 60 MB); nothing yet on what buyers overpay"
+verdict = "tool"
+skills = ["links"]
+switch = []
+modules = []
+readers = ["scripts/run_parlay_log.py"]
+result = "12_EXPLORATORY/parlay_182/RESULT_W182_5.md"
+next = ["install parlay_log_install once the disk gate allows (GG-2049)", "overpay by ticket kind after a month"]
 
 [[built]]
 id = "near_start_look"
