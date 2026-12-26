@@ -1862,3 +1862,17 @@ readers = ["deploy/cron.results_back"]
 result = "12_EXPLORATORY/results_back_183/RESULT_W183_4.md"
 next = ["run results_back_run on the box and commit its lessons", "cells read the price-error lesson"]
 
+[[built]]
+id = "line_choices_shared"
+sport = "ALL"
+does = "Game-line choices for 33 NBA, NFL and NHL cells that ask about the game and learn from their neighbours, logged beside the old map"
+better = "misses by less than a cell learning alone in all three sports, but not less than assuming nothing, so every choice is no bet"
+verdict = "not proven"
+skills = []
+switch = ["PM_ONE_MACHINE"]
+modules = []
+files = ["src/prediction_market_bot/decision_trees/line_answers.py", "src/prediction_market_bot/decision_trees/choices/nba_lines.json", "src/prediction_market_bot/decision_trees/choices/nfl_lines.json", "src/prediction_market_bot/decision_trees/choices/nhl_lines.json"]
+readers = ["src/prediction_market_bot/decision_trees/shadow_route.py"]
+result = "12_EXPLORATORY/line_choices_183/RESULT_W183_2.md"
+next = ["more games in the thin cells, from the back-up lessons (183.4)"]
+

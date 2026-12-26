@@ -94,9 +94,10 @@ def router_fields(row: dict, series: str, prev_mid: Optional[float] = None, filt
     each tested filter condition that was kept (changed or agreed with the arm), logged only, or untested."""
     try:
         cand_prev = None
+        one = _one_machine(row, prev_mid, ledger_path)  # W183.2 (OFF: nothing is read); before route_row, which updates _SEEN
         if candidate_arms_on():  # v1's route_row updates _SEEN with this row's mid, so resolve the previous mid first
             cand_prev = prev_mid if prev_mid is not None else previous_mid(row, ledger_path)[0]
-        out = {"router": route_row(row, series, prev_mid, filters, filters_note, ledger_path, depth)}
+        out = {"router": route_row(row, series, prev_mid, filters, filters_note, ledger_path, depth), **one}
         if candidate_arms_on():  # W120.2: shadow only; the v1 block above is what orders read and is never altered
             out["router_candidates"] = candidate_fields(row, series, cand_prev, filters, ledger_path, depth, props, props_prev_mid)
         return out
@@ -104,6 +105,21 @@ def router_fields(row: dict, series: str, prev_mid: Optional[float] = None, filt
         # W115.3 (GG-1939): the type name alone hid the cause of 5,390 ERROR rows on the box; the message rides along.
         return {"router": {"branch": "ERROR", "side": None, "depth": None, "tier": None,
                            "reason": (type(e).__name__ + ":" + str(e))[:160], "orders": "off"}}
+
+
+def _one_machine(row: dict, prev_mid: Optional[float], ledger_path: Optional[str]) -> dict:
+    """W183.2: the choice that asks about the game, logged beside the old one. {} with PM_ONE_MACHINE off (the row is unchanged) or
+    with no choices cell for it. Its own try: a bad choices file or saved game never costs the row its router block."""
+    from prediction_market_bot.decision_trees import line_answers as LA
+
+    if not LA.enabled():
+        return {}
+    try:
+        prev = prev_mid if prev_mid is not None else previous_mid(row, ledger_path)[0]
+        got = LA.live(row, prev, ledger_path)
+        return {} if got is None else {"router_one_machine": got}
+    except Exception as e:  # noqa: BLE001
+        return {"router_one_machine": {"pick": None, "error": (type(e).__name__ + ":" + str(e))[:160], "orders": "off"}}
 
 
 def _nfl_splits_on() -> bool:
