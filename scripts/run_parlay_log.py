@@ -239,7 +239,7 @@ def write(path: Path, rows: list, summary: dict, cap: int = MAX_BYTES) -> int:
 
 def mem_free_mb(path: str = "/proc/meminfo"):
     try:
-        for line in Path(path).read_text().splitlines():
+        for line in Path(path).read_text().splitlines():  # ledger-read-ok: /proc/meminfo, a few KB
             if line.startswith("MemAvailable:"):
                 return int(line.split()[1]) // 1024
     except OSError:
@@ -266,10 +266,10 @@ def main(argv=None) -> int:
         return 0
     state = a.out / "state.json"
     if a.inputs:
-        inputs = json.loads(gzip.decompress(a.inputs.read_bytes()))
+        inputs = json.loads(gzip.decompress(a.inputs.read_bytes()))  # ledger-read-ok: saved replay inputs, hand-run only, a few KB a night
     else:
         now = int(time.time())
-        since = json.loads(state.read_text())["now"] if state.exists() else now - 86400
+        since = json.loads(state.read_text())["now"] if state.exists() else now - 86400  # ledger-read-ok: state.json, one timestamp
         inputs = gather(Calls(), since, now)
     if a.save_inputs:
         a.save_inputs.write_bytes(gzip.compress(json.dumps(inputs, separators=(",", ":")).encode(), mtime=0))
