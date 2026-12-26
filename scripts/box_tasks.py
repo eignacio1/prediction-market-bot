@@ -257,6 +257,10 @@ TASKS: dict[str, str] = {
     "board_near_start_install": f"{PY} scripts/w181_5_near_start_install.py install",
     "board_near_start_install_readback": f"{PY} scripts/w181_5_near_start_install.py readback",
     "board_near_start_uninstall": f"{PY} scripts/w181_5_near_start_install.py uninstall",
+    # W182.5: the nightly parlay log. NOT RUN until the operator approves parlay_log_install by name; it also refuses on a red memory gate.
+    "parlay_log_install": f"{PY} scripts/parlay_log_install.py install",
+    "parlay_log_install_readback": f"{PY} scripts/parlay_log_install.py readback",
+    "parlay_log_uninstall": f"{PY} scripts/parlay_log_install.py uninstall",
     "nba_combo_shadow_install": f"{PY} scripts/nba_combo_shadow_install.py install",
     "nba_combo_shadow_readback": f"{PY} scripts/nba_combo_shadow_install.py readback",
     "nba_combo_shadow_uninstall": f"{PY} scripts/nba_combo_shadow_install.py uninstall",

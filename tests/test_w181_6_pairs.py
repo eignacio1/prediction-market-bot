@@ -18,6 +18,8 @@ MIDS = {PY[0]: 0.5, RY[0]: 0.4}
 def test_table_is_the_judged_table():
     links = json.loads((HERE / "links.json").read_text())
     judge = json.loads((HERE / "judge.json").read_text())
+    hockey = json.loads((HERE.parent / "parlay_182" / "hockey.json").read_text())["pairs"]       # W182.5
+    links, judge["pairs"] = {**links, **hockey}, {**judge["pairs"], **hockey}
     assert {"|".join(k) for k in P.LINKS} == set(links)
     for k, (rho, status, cents) in P.LINKS.items():
         key = "|".join(k)
@@ -47,13 +49,35 @@ def test_refusals():
     assert P.price([(f"KXNHLGOAL-{G}-BOSDPASTRNAK88-1", "yes"), PY], MIDS)["status"] == "refused"
 
 
-def test_three_legs_are_computed_but_not_called_priced():
+def test_hockey_pairs_price_on_measured_links():          # W182.5
+    ml = (f"KXNHLGAME-26DEC03MTLTOR-TOR", "yes")
+    pts = ("KXNHLPTS-26DEC03MTLTOR-TORAMATTHEWS34-1", "yes")
+    ast = ("KXNHLAST-26DEC03MTLTOR-TORAMATTHEWS34-1", "yes")
+    r = P.price([ml, pts], {ml[0]: 0.5, pts[0]: 0.6})
+    assert r["status"] == "priced" and r["pairs"] == {"nhl|ml|points|own": "accepted"} and r["ours"] > r["product"]
+    assert P.price([ml, ast], {ml[0]: 0.5, ast[0]: 0.6})["status"] == "refused"             # assists were never tested
+
+
+def test_three_legs_price_only_where_judged():            # W182.5
     ml = (f"KXNFLGAME-{G}-KC", "yes")
     td = (f"KXNFLTD-{G}-KCIPACHECO10-1", "yes")
     r = P.price([PY, RY, (f"KXNFLTD-{G}-BUFJCOOK4-1", "yes")], {**MIDS, f"KXNFLTD-{G}-BUFJCOOK4-1": 0.5})
     assert r["status"] == "refused"                                          # QB yards x opponent TD was never tested
     r = P.price([PY, td, ml], {PY[0]: 0.5, td[0]: 0.5, ml[0]: 0.6})
-    assert r["status"] == "unproven" and r["ours"] > r["product"]
+    assert r["status"] == "priced" and r["ours"] > r["product"]             # NFL, one game, all pairs accepted, a link of 1c or more
+    four = [PY, RY, td, ml]
+    assert P.price(four, {PY[0]: 0.5, RY[0]: 0.4, td[0]: 0.5, ml[0]: 0.6})["status"] != "priced"
+    n = [(f"KXNBAPTS-26NOV25LALPHX-LALLJAMES23-{k}", "yes") for k in ("20",)]
+    n += [("KXNBAPTS-26NOV25LALPHX-LALLDONCIC77-30", "yes"), ("KXNBAPTS-26NOV25LALPHX-LALAREAVES15-15", "yes")]
+    r = P.price(n, {t: 0.5 for t, _ in n})
+    assert r["status"] == "unproven" and r["reason"].startswith("three_or_four")          # NBA: no set met the rule
+
+
+def test_proven_three_matches_the_judged_files():
+    nfl_nba = json.loads((HERE.parent / "parlay_182" / "three.json").read_text())
+    nhl = json.loads((HERE.parent / "parlay_182" / "hockey.json").read_text())["three"]
+    got = {s: v["all"] if "all" in v else v for s, v in {**nfl_nba, "nhl": nhl}.items()}
+    assert set(P.PROVEN_THREE) == {s for s, v in got.items() if v["status"] == "proven"}
 
 
 def test_prot_reads_as_the_plain_pair_and_says_so():

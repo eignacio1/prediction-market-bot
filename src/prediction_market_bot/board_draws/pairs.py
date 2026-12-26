@@ -13,7 +13,7 @@ from prediction_market_bot.board_draws import legs as L
 _N = NormalDist()
 
 # (sport, type, type, relation): (link rho, status, cents added over the product at the median line). Built from 12_EXPLORATORY/parlay_181/
-# links.json and judge.json (a test holds the two together). A pair missing here was never tested and is refused like a "refused" one.
+# links.json and judge.json, hockey from parlay_182/hockey.json (a test holds them together). A pair missing here was never tested and is refused like a "refused" one.
 LINKS = {
     ("nba", "assists", "rebounds", "same"): (+0.2265, "accepted", +3.25),
     ("nba", "points", "points", "mates"): (-0.0136, "accepted", -0.18),
@@ -35,11 +35,20 @@ LINKS = {
     ("nfl", "TD", "ml", "own"): (+0.1933, "accepted", +2.43),
     ("nfl", "ml", "total", "game"): (+0.0001, "refused", +0.00),
     ("nfl", "spread", "total", "game"): (+0.0001, "refused", +0.00),
+    # W182.5 hockey, measured links (not draws): fit 2022-23..2024-25, judged 2025-26. 12_EXPLORATORY/parlay_182/hockey.json.
+    ("nhl", "goals", "total", "game"): (+0.2352, "accepted", +2.35),
+    ("nhl", "ml", "points", "own"): (+0.3410, "accepted", +4.90),
+    ("nhl", "points", "points", "mates"): (+0.1444, "accepted", +1.84),
+    ("nhl", "points", "total", "game"): (+0.2914, "accepted", +4.15),
 }
 # Legs of different games: independent (W161.4), except two NBA game totals on one night, W161.4's measured correlation.
 NBA_TOTALS_SAME_NIGHT = 0.045
 MAX_LEGS = 4
-PROVEN_LEGS = 2          # held out, ours beat the product on two legs only; three and four legs did not (RESULT_W181_6)
+PROVEN_LEGS = 2          # two legs beat the product held out (RESULT_W181_6)
+# W182.5: three legs of one game with a link of STRONG_CENTS or more also beat it, per sport (parlay_182/three.json, hockey.json). NBA had no
+# such set; four legs were not tested.
+PROVEN_THREE = ("nfl", "nhl")
+STRONG_CENTS = 1.0
 
 
 def parse(ticker: str, side: str = "yes"):
@@ -101,7 +110,7 @@ def _normals(n: int) -> np.ndarray:
 
 def price(legs, mids: dict) -> dict:
     """``legs``: [(ticker, "yes"|"no")]; ``mids``: {ticker: the market's own YES mid}. The singles are the market's; only the link is ours.
-    Returns status "priced" | "unproven" (3-4 legs: ``ours`` is computed but has not beaten the product held out) | "refused" (with ``reason``), ``ours`` (None when refused), ``product`` (None when a leg has no quote), ``pairs``
+    Returns status "priced" | "unproven" (four legs, or three outside PROVEN_THREE's declared sets: ``ours`` is computed, not shown better) | "refused" (with ``reason``), ``ours`` (None when refused), ``product`` (None when a leg has no quote), ``pairs``
     {"sport|type|type|relation": status} for legs of one game, ``approx`` (a PROT leg: its own price with the plain pair's link)."""
     out = {"status": "refused", "reason": None, "ours": None, "product": None, "pairs": {}, "approx": False}
     if not 2 <= len(legs) <= MAX_LEGS:
@@ -111,15 +120,13 @@ def price(legs, mids: dict) -> dict:
     ll = [leg for leg, _ in parsed]
     if any(not l.kind or l.period for l in ll):
         return {**out, "reason": "leg_not_parsed_or_period"}
-    if any(l.sport == "nhl" for l in ll):
-        return {**out, "reason": "hockey_waits_for_gg_2155"}
     if len({(t, s) for t, s in legs}) != len(legs) or len({t for t, _ in legs}) != len(legs):
         return {**out, "reason": "same_market_twice"}
     if any(not 0 < (mids.get(t) or 0) < 1 for t, _ in legs):
         return {**out, "reason": "leg_has_no_quote"}
     ps = [mids[t] if l.yes else 1 - mids[t] for (t, _), l in zip(legs, ll)]
     out["product"] = float(np.prod(ps))
-    rho, untested = [], False
+    rho, untested, strong = [], False, False
     for i in range(1, len(ll)):
         for j in range(i):
             a, b = ll[i], ll[j]
@@ -129,13 +136,15 @@ def price(legs, mids: dict) -> dict:
                 rho.append(sign * NBA_TOTALS_SAME_NIGHT if same_night else 0.0)
                 continue
             key = pair_key(a, b)
-            r, status, _ = LINKS.get(key, (0.0, "untested", 0.0))
+            r, status, cents = LINKS.get(key, (0.0, "untested", 0.0))
+            strong = strong or abs(cents) >= STRONG_CENTS
             out["pairs"]["|".join(key) if key else "no_key"] = status
             untested = untested or status != "accepted"
             rho.append(sign * r)
     if untested:
         return {**out, "reason": "a_pair_is_refused_or_untested"}
     ours = joint_all(ps, matrix(len(ps), rho))
-    if len(ps) > PROVEN_LEGS:
+    three = len(ps) == 3 and len({l.game_key for l in ll}) == 1 and ll[0].sport in PROVEN_THREE and strong
+    if len(ps) > PROVEN_LEGS and not three:
         return {**out, "status": "unproven", "reason": "three_or_four_legs_not_shown_better_than_product", "ours": ours}
     return {**out, "status": "priced", "ours": ours}
