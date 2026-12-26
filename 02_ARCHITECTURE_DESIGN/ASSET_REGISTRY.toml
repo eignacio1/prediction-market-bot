@@ -1555,10 +1555,23 @@ better = "nine player links in range; one of three period links is not"
 verdict = "narrow"
 skills = ["shape", "links"]
 switch = ["PM_NHL_SHAPE_V2"]
-modules = ["nhl_engine/spread_shrink", "nhl_engine/late_game"]
+modules = ["nhl_engine/spread_shrink"]
 readers = ["src/prediction_market_bot/nhl_engine/board_draws_v1.py"]
 result = "12_EXPLORATORY/nhl_181/RESULT_W181_3.md"
 next = ["totals (182.4)", "parlays (182.5)"]
+
+[[built]]
+id = "nhl_endgame"
+sport = "NHL"
+does = "The last five minutes by score: the empty net"
+better = "home by two or more: real 32.7%, ours today 27.5%, this 31.4%"
+verdict = "passed"
+skills = ["shape"]
+switch = []
+modules = ["nhl_engine/late_game"]
+readers = []
+result = "12_EXPLORATORY/nhl_endgame_182/pilot.json"
+next = ["the hockey board: proven in Wave 98, never wired (182.4)"]
 
 [[built]]
 id = "mlb_game_price"

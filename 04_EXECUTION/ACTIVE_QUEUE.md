@@ -204,7 +204,7 @@ END OF GAP BURNER
 | 182.1 | new `12_EXPLORATORY/nba_props_tree_182/` only |
 | 182.2 | `src/prediction_market_bot/nba_engine/season_shifts.py`, `season_stakes.py`, `team_form.py`, `who_plays.py`, new `12_EXPLORATORY/nba_182/`. Not `data/reference/season_shift_weights.json`: it is live, the window edits it |
 | 182.3 | `src/prediction_market_bot/nfl_engine/draws_adapter.py`, `v3_players.py`, `player_layer.py`, `passer.py`, new `src/prediction_market_bot/board_draws/own_centre.py` and its one call in `run()` of `challenger.py`, `nfl_engine/game_rating.py` (numeric fields beside the text, text unchanged), new `12_EXPLORATORY/nfl_182/` |
-| 182.4 | `src/prediction_market_bot/nhl_engine/goals.py`, `board_draws_v1.py`, `player_usage_nhl.py`, `player_layer_v1.py`, new `12_EXPLORATORY/nhl_182/` |
+| 182.4 | `src/prediction_market_bot/nhl_engine/goals.py`, `board_draws_v1.py`, `player_usage_nhl.py`, `player_layer_v1.py`, `late_game.py`, new `12_EXPLORATORY/nhl_182/` |
 | 182.5 | `scripts/run_pot_of_gold.py`, `src/prediction_market_bot/board_draws/pairs.py`, `price.py` (`refused_together`), new `12_EXPLORATORY/parlay_182/` |
 | 182.6 | `scripts/run_board_engines.py`, `scripts/run_board_challenger.py`, `scripts/run_board_near_start.py`, `src/prediction_market_bot/board_draws/challenger.py` (all but 182.3's one call), `scripts/board_draws_produce.py`, `src/prediction_market_bot/decision_trees/filter_supply.py` (loading only), `read_games` in `player_usage_nhl.py` (182.4 does not touch that function), new `12_EXPLORATORY/server_room_182/`. Not `box_sources.py` or `producers.py` |
 | 182.7 | new `src/prediction_market_bot/nba_engine/total_v2.py`, the NBA part of `src/prediction_market_bot/board_draws/box_sources.py`, new `12_EXPLORATORY/nba_total_182/` (add beside the pilot) |
@@ -398,6 +398,23 @@ END OF BLOCK
 
 ```
 ADD-ON to W182.4, from the window: for step 4, take who was in goal from the NHL's own box scores (your event store). Do NOT use the archive's 2025-26 goalie history (`backfill/nhl/goalies/`): 23 of 119 confirmed starters in it are wrong, because the source shows last season's games with today's rosters. The 2026-27 files are good (159 of 159). So "was he announced in time" can only be asked for this season; for 2022-23 to 2025-26 judge the goalie who really played, and say so in the result.
+END OF ADD-ON
+```
+
+### ADD-ON 2 to W182.4 — paste into that terminal now (12-25 17:35 PT)
+
+```
+ADD-ON 2 to W182.4, from the window. My block pointed you at a correction on top of the old score table. That was my mistake: we already own the model that causes the shape, and I did not tell you.
+WHAT WE FOUND: our live price says the home team wins by two or more 27.5% of the time; it happens 32.7% (5,248 games, 2022-23 to 2025-26). Away: 22.5% against 27.2%. The cause is the empty net. `src/prediction_market_bot/nhl_engine/late_game.py` (Wave 98) plays the last five minutes by score. It was proven on goal spreads then and never wired.
+The window re-ran it on today's rates: goal spreads -0.0082 log loss a line [-0.0095, -0.0069], better in 4 of 4 seasons; winner unchanged; totals a hair worse (+0.0003). Home by two or more goes to 31.4%. Code and table: `12_EXPLORATORY/nhl_endgame_182/pilot.py`, `pilot.json` (merge main in). Late goals from the event store match the results file on 5,248 of 5,248 games.
+DO THIS, in this order, before anything still open:
+1. Keep what you have finished. If your spread correction (S2) is not judged yet, stop it: it becomes the comparator only.
+2. Build the game in three pieces: 55 minutes, 55 to 58, 58 to 60, each side's rate set by the score, as in the pilot. You may edit `late_game.py`; it is yours now.
+3. What is still wrong after it, and is yours to find: wins by three or more (real 22.4%, pilot 19.3% at home) and the totals' level (over 4.5 real 79.1%, pilot 76.3%). Diagnose first: is it goals by season, a team's night being good or bad all at once, or the goalie? Then build that piece. One failed version sends you back to the diagnosis, not to the write-up.
+4. Choose everything on 2022-23 to 2024-25. Open 2025-26 once, at the end: winner, goal spreads, totals, team totals, periods.
+5. Assists: build arm L (who is on the ice for the goal) properly first. The exponent (arm C) is the comparator.
+6. Wire behind `PM_NHL_ENDGAME` (new), OFF, byte-identical when off; players and period links must still add up to the same game. Board row in `ASSET_REGISTRY.toml`, then `python3 scripts/asset_board.py --write`.
+New bar: goal spreads clearly better with the winner unchanged and totals no worse. Totals clearly better is the second half. If time runs short: cut rest days and the goalie, not step 3.
 END OF ADD-ON
 ```
 

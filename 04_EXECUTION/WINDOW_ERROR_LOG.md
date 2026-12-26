@@ -967,3 +967,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Proof it was the design:** the window built possessions times efficiency in one pass: 18.403, -2.80 [-4.88, -0.79], same games (`12_EXPLORATORY/nba_total_182/`).
 - **Why the expert rule did not catch it:** it checked that a sheet exists before code, not that the expert's method was the one built. Operator: "even after I asked you incessantly to deploy proper skill chains and expert loading".
 - **Fix:** 182.7 replaces it. `PILOT:` and `CHAIN:` lines enforced from Wave 183; COMMON_RULES 7: the expert builds, he does not patch; the judged seasons are opened once.
+
+## W177 - 2026-12-26 01:35Z (SW-12) - 182.4 was a patch too, and the model that fixes hockey was already ours
+- **What:** the window told Earl it had not checked the other five blocks, and left it there. Checked after his 17:11 PT message: 182.1 (with his add-on), 182.3, 182.5 and 182.6 are built on the right method; 182.4 planned one correction on the score table and had rejected a simulator. `nhl_engine/late_game.py` was proven on goal spreads in Wave 98 (-.00247 Brier [-.0031, -.0018]) and never wired. On today's rates: -.0082 log loss a line [-.0095, -.0069], 4 of 4 seasons. Our price has home by two or more at 27.5%, it happens 32.7%.
+- **Operator:** "60-70% of all terminal work that WE'VE EVER DONE have given them a race with only one leg in ... dismissing the exhaustive and detailed architecture at our disposal".
+- **Fix:** add-on 2 to 182.4; the endgame model is on the board; S-15 is now the window's own job before Wave 183: 40 modules nothing running reads, each with its proof re-run. A new standard is applied to blocks already running the same hour, never "not checked".

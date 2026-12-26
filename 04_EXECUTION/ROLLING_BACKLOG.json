@@ -201,7 +201,7 @@
    "area": "NHL",
    "pillar": "DEPTH",
    "subject": "NHL game price and star assists: goalie, rest, the spread of totals",
-   "today": "winner level with Kalshi; total .354 goals away; one of three period links out of range because the total's spread is wrong; top-30 assists .617 expected v .729 real (12_EXPLORATORY/nhl_181/RESULT_W181_3.md)",
+   "today": "home by two or more: real 32.7%, ours 27.5%, with the endgame model 31.4% (12_EXPLORATORY/nhl_endgame_182/pilot.json); over 4.5: real 79.1%, ours 76.6%; top-30 assists .617 expected v .729",
    "exit": "totals clearly better on results; the five biggest causes of the gap named",
    "needs": [],
    "then": "works: hockey is the first sport level with Kalshi on the whole board. Fails: the cause list says what data we lack",
@@ -361,17 +361,15 @@
   {
    "id": "S-15",
    "status": "NEXT",
-   "area": "ALL",
+   "area": "WINDOW",
    "pillar": "PLUMBING",
-   "subject": "Built and never used: switch on, merge or put to Earl",
-   "today": "about 150 components off or not writing (box 12-23)",
-   "exit": "every one has a verdict with its reason; nothing retired without Earl's words",
-   "needs": [
-    "S-01"
-   ],
-   "then": "feeds R1; at most one plumbing block a wave",
+   "subject": "Built and never used: every one read, its proof checked, then wired, merged or put to Earl",
+   "today": "40 modules in src that nothing running reads (counted 12-25: play callers, travel, referees, lineups on and off, situation splits, the hockey endgame) and about 150 components off (12-23). The hockey endgame was proven in Wave 98 and sat unused: our goal spreads were 5 points of chance too low",
+   "exit": "a verdict for each with its number re-run on today's price; the proven ones handed to the sport's next block by name",
+   "needs": [],
+   "then": "works: Wave 183's blocks start from what we own. Nothing is retired without Earl's words",
    "el": "EL-10",
-   "order": 23
+   "order": 8.5
   },
   {
    "id": "S-16",
