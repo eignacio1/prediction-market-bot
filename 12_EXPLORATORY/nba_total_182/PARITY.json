@@ -1,0 +1,154 @@
+{
+ "as_judged_no_injury_news": {
+  "games": [
+   {
+    "date": "2025-10-29",
+    "game": "ATL@BKN",
+    "live": 241.441,
+    "offline": 241.44,
+    "seconds": 0.03
+   },
+   {
+    "date": "2025-11-15",
+    "game": "LAL@MIL",
+    "live": 234.849,
+    "offline": 234.852,
+    "seconds": 0.08
+   },
+   {
+    "date": "2025-12-03",
+    "game": "BKN@CHI",
+    "live": 236.961,
+    "offline": 236.961,
+    "seconds": 0.12
+   },
+   {
+    "date": "2025-12-26",
+    "game": "CHA@ORL",
+    "live": 230.106,
+    "offline": 230.1,
+    "seconds": 0.17
+   },
+   {
+    "date": "2026-01-11",
+    "game": "WAS@PHX",
+    "live": 230.363,
+    "offline": 230.364,
+    "seconds": 0.2
+   },
+   {
+    "date": "2026-01-29",
+    "game": "HOU@ATL",
+    "live": 228.299,
+    "offline": 228.302,
+    "seconds": 0.25
+   },
+   {
+    "date": "2026-02-21",
+    "game": "PHI@NOP",
+    "live": 231.954,
+    "offline": 231.955,
+    "seconds": 0.29
+   },
+   {
+    "date": "2026-03-10",
+    "game": "BOS@SAS",
+    "live": 219.192,
+    "offline": 219.192,
+    "seconds": 0.36
+   },
+   {
+    "date": "2026-03-27",
+    "game": "NOP@TOR",
+    "live": 234.402,
+    "offline": 234.401,
+    "seconds": 0.4
+   },
+   {
+    "date": "2026-04-12",
+    "game": "SAC@POR",
+    "live": 232.456,
+    "offline": 232.461,
+    "seconds": 0.41
+   }
+  ],
+  "largest_gap": 0.006,
+  "mean_gap": 0.002
+ },
+ "out_marks_applied": {
+  "games": [
+   {
+    "date": "2025-10-29",
+    "game": "ATL@BKN",
+    "live": 242.1,
+    "offline": 242.1,
+    "seconds": 0.03
+   },
+   {
+    "date": "2025-11-15",
+    "game": "LAL@MIL",
+    "live": 236.467,
+    "offline": 236.467,
+    "seconds": 0.07
+   },
+   {
+    "date": "2025-12-03",
+    "game": "BKN@CHI",
+    "live": 234.108,
+    "offline": 234.112,
+    "seconds": 0.12
+   },
+   {
+    "date": "2025-12-26",
+    "game": "CHA@ORL",
+    "live": 231.358,
+    "offline": 231.351,
+    "seconds": 0.2
+   },
+   {
+    "date": "2026-01-11",
+    "game": "WAS@PHX",
+    "live": 227.989,
+    "offline": 227.992,
+    "seconds": 0.24
+   },
+   {
+    "date": "2026-01-29",
+    "game": "HOU@ATL",
+    "live": 227.927,
+    "offline": 227.93,
+    "seconds": 0.29
+   },
+   {
+    "date": "2026-02-21",
+    "game": "PHI@NOP",
+    "live": 236.164,
+    "offline": 236.16,
+    "seconds": 0.35
+   },
+   {
+    "date": "2026-03-10",
+    "game": "BOS@SAS",
+    "live": 218.242,
+    "offline": 218.243,
+    "seconds": 0.44
+   },
+   {
+    "date": "2026-03-27",
+    "game": "NOP@TOR",
+    "live": 234.919,
+    "offline": 234.917,
+    "seconds": 0.51
+   },
+   {
+    "date": "2026-04-12",
+    "game": "SAC@POR",
+    "live": 229.945,
+    "offline": 229.951,
+    "seconds": 0.53
+   }
+  ],
+  "largest_gap": 0.007,
+  "mean_gap": 0.003
+ }
+}

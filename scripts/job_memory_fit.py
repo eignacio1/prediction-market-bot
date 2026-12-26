@@ -90,6 +90,7 @@ ITEMS = [
     ("switch:PM_BOARD_LOW_MEM", "inside", None, "lowers the board run's own steps; Mac 12-25 only, box dry runs board_lowmem_{nba,nfl,nhl}_dry not run", BOARD),
     ("switch:PM_BOARD_GAME_QUOTES", "inside", None, "writes each game's quotes after the run; saves no memory itself; never measured", BOARD),
     ("switch:PM_NBA_NO_REPORT_PRICE", "inside", None, "board engine; never measured", BOARD),
+    ("switch:PM_NBA_TOTAL_V2", "inside", None, "board engine; 25 MB over the load and 1.6 s a game on a Mac, not measured on the box", BOARD),
     ("switch:PM_NBA_PERIODS", "inside", None, "board engine; never measured", BOARD),
     ("switch:PM_NBA_PROPS_V2", "inside", None, "board engine; never measured", BOARD),
     ("switch:PM_NBA_ROSTER_MOVED", "inside", None, "board engine; never measured", BOARD),

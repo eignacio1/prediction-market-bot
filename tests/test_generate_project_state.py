@@ -117,7 +117,7 @@ class TestProjectRoute:
         srv.shutdown()
 
     def _get(self, srv, path):
-        with urllib.request.urlopen(f"http://127.0.0.1:{srv.server_address[1]}{path}", timeout=30) as r:
+        with urllib.request.urlopen(f"http://127.0.0.1:{srv.server_address[1]}{path}", timeout=120) as r:
             return r.status, r.read().decode()
 
     def test_project_served_with_back_link_and_cached(self, server, monkeypatch):

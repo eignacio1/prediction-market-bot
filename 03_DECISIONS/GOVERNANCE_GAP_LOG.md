@@ -2174,3 +2174,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `t4-mlb.service` is `paused` in the registry since 2026-12-09 (operator-approved 12-08 22:14 PT), but the `t4_mlb_stop` box task has no request and no result file, and `run_t4_mlb_live.py` is in the 12-24 memory sample at 46 to 114 MB. The pause changes what the deploy scripts print; it does not stop the process. Box not inspected directly.
 **Fix:** the window files `t4_mlb_stop` (outside 16Z-04Z) and reads the result.
 **Close when:** the box readback shows the service inactive and disabled.
+
+### GG-2198 — the main checkout's git store has 78,979 loose objects and the project page takes 38 s to build on the operator's Mac
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-25 · W182.7 · **Pillar:** PLUMBING
+**What:** `git count-objects -v` shows 78,979 loose objects (2.87 GiB) and 238 leftover `tmp_*` files; the data volume is 98% full (26 GiB free). `generate_project_state.py` spends 29 s of 38 s in 44 `git` calls, so `test_project_served_with_back_link_and_cached` (30 s client limit) failed here on a branch that does not touch it.
+**Fix:** test limit raised to 120 s (W182.7). The git store is not repacked: it is shared by every worktree and a session was not the place to rewrite it.
+**Close when:** the store is repacked with no other session running and the generator builds in under 10 s.

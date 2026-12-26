@@ -988,7 +988,7 @@
   ],
   "wins": [
    7,
-   16
+   17
   ]
  },
  "quant_idle": [
@@ -1017,6 +1017,7 @@
  ],
  "reads_but_no_bet": 10,
  "wins_off": [
+  "nba_total",
   "nba_morning_price",
   "nba_player_price",
   "nba_star_out_shares",
