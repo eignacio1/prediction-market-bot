@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 import learn as L
+from _fence import safe_out  # noqa: E402 - learn puts 12_EXPLORATORY on the path
 
 
 def main():
@@ -23,7 +24,7 @@ def main():
             wins[s]["beats_zero"] += int(m[s, "sharing"] < m[s, "zero"])
             wins[s]["beats_alone"] += int(m[s, "sharing"] < m[s, "alone"])
     out = dict(halves=L.HALVES, wins=wins)
-    (L.HERE / "halves.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(L.HERE / "halves.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out))
     n = d[(d.market == "nhl_game_total") & d.gap.isna()]
     print(len(n), n.ticker.str.rsplit("-", n=1).str[1].value_counts().to_dict(), n.game.nunique())

@@ -2,6 +2,7 @@
 
 Run from this folder: ``PYTHONPATH=../../src python3 report.py`` -> report.json and printed tables."""
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -12,6 +13,8 @@ from prediction_market_bot.decision_trees import one_machine as OM
 from prediction_market_bot.decision_trees import shadow_route as SR
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 CHOICES = {s: json.loads((SR_DIR / f"{s.lower()}_lines.json").read_text()) for SR_DIR in [Path(OM.__file__).resolve().parent / "choices"] for s in ("NBA", "NFL", "NHL")}
 
 
@@ -77,7 +80,7 @@ def main():
                          lines_gap=None if pd.isna(x.ladder_gap) else round(x.ladder_gap, 3), old=x.old, new=x.new, leaf=new(x)["leaf"], y=int(x.y))
                     for x in g[g.game == gid].sort_values("ticker").itertuples()]
     out["one_game"] = games
-    (HERE / "report.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    safe_out(HERE / "report.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k != "one_game"}, sort_keys=True))
     for s, rows in games.items():
         print(s, len(rows), "lines")

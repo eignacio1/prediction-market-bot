@@ -1,7 +1,9 @@
 """W183.2: learn the game-line cells together, judge once on held-out whole games, write the three choices files (SPEC.md).
 
-``PYTHONPATH=../../src python3 learn.py`` after table.py -> judge.json and ../../src/.../decision_trees/choices/{nba,nfl,nhl}_lines.json."""
+``PYTHONPATH=../../src python3 learn.py`` after table.py -> judge.json and cache/choices/{nba,nfl,nhl}_lines.json; copy those into
+``src/prediction_market_bot/decision_trees/choices/`` (the exploratory fence bars writing there)."""
 import json
+import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -9,13 +11,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.decision_trees import one_machine as OM
 from prediction_market_bot.decision_trees import shadow_route as SR
 from prediction_market_bot.quant import retro_route as R
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT = ROOT / "src/prediction_market_bot/decision_trees/choices"
+OUT = HERE / "cache" / "choices"   # the fence: copied by hand into decision_trees/choices/
 ARMS = ("RIDE", "FADE", "MODEL_FADE", "MOMENTUM", "POT_OF_GOLD")
 MARKETS = {"NBA": ("nba_moneyline", "nba_spread", "nba_game_total", "nba_team_total"),
            "NFL": ("nfl_moneyline", "nfl_spread", "nfl_game_total", "nfl_team_total"),
@@ -228,7 +232,6 @@ def main():
 
     fit = Fit(long)
     as_of = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    OUT.mkdir(exist_ok=True)
     seen = {k: int(v) for k, v in d.groupby(["market", "band"]).sport_game.nunique().items() for k in [k]}
     judge["cells"], judge["picks"] = {}, Counter()
     for s, markets in MARKETS.items():
@@ -253,11 +256,10 @@ def main():
         doc = dict(schema=1, as_of=as_of, source="12_EXPLORATORY/line_choices_183 (SPEC.md)", cells=cells)
         bad = OM.check_choices(doc)
         assert not bad, bad[:5]
-        (OUT / f"{s.lower()}_lines.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        safe_out(OUT / f"{s.lower()}_lines.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     judge["tau2"] = {a: {"top": next((v["tau2"] for (arm, k), v in fit.node.items() if arm == a and k[0] == "*"), None),
                          "cell_b_median": round(float(np.median([v["b"] for (arm, k), v in fit.node.items() if arm == a and k[1] is not None])), 3)} for a in ARMS}
-    safe = HERE / "judge.json"
-    safe.write_text(json.dumps(judge, indent=1) + "\n", encoding="utf-8")
+    safe_out(HERE / "judge.json").write_text(json.dumps(judge, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(judge, indent=1))
 
 
