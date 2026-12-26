@@ -1,10 +1,10 @@
 """Eight pair classes, the simulated game against history on the same games.
-  PYTHONPATH=src python links.py <nflverse> <passyds_cache> <seasons, e.g. 2021,2022,2023> <kappa_rec:kappa_rush | off> [...]"""
+  PYTHONPATH=src python links.py <nflverse> <passyds_cache> <seasons, e.g. 2021,2022,2023>
+The shipped layer only. The other versions tried (PM_NFL_LINKS, not kept) are commit 06a2733 and links_versions.patch."""
 from __future__ import annotations
 
 import itertools
 import json
-import os
 import pickle
 import sys
 from collections import defaultdict
@@ -15,11 +15,14 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / "parlay_181"))
+sys.path.append(str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 from common import ASOF, CACHE, COND, S  # noqa: E402
 
 N, SEED = 2000, 20261201
 CLASSES = ("rec_rec_mates", "rec_rec_opps", "pass_rec_mates", "pass_td_mates", "rush_td_same", "td_td_mates", "td_td_opps",
            "rec_td_opps")
+ACCEPTED = ("rec_rec_mates", "pass_rec_mates", "pass_td_mates", "rush_td_same", "td_td_mates", "rec_td_opps")   # 181.6 judge.json
 
 
 def classify(a, b):
@@ -58,20 +61,17 @@ def entities(nflverse: Path, cache: Path) -> dict:
         bought = json.loads((HERE.parent / "parlay_181" / "bought.json").read_text())
         out = Collect()
         H.nfl(cache, nflverse, H.Lines(bought["lines"]), out)
-        f.write_bytes(pickle.dumps(out.games))
+        safe_out(f).write_bytes(pickle.dumps(out.games))
     return pickle.loads(f.read_bytes())
 
 
 def one_game(job) -> list:
-    gm, ents, kappa = job
+    gm, ents = job
     d = CACHE / f"wk_{gm['season']}_{gm['week']}"
     if not (d / "roster.pkl").exists():
         return []
     S.PU.TABLE_DIR = d
     roster = pickle.loads((d / "roster.pkl").read_bytes())
-    os.environ["PM_NFL_LINKS"] = "0" if kappa is None else "1"
-    if kappa is not None:
-        S.DA.VP.LINK_KAPPA = kappa
     g = S.DA.nfl_game_draws(COND, gm["spread_line"], gm["total_line"], gm["home_team"], gm["away_team"], roster, gm["game_id"], ASOF,
                             n=N, seed=SEED, contract_cls=dict)
     hits, who = {}, []
@@ -126,10 +126,32 @@ def measure(rows: list) -> dict:
     return out
 
 
-def rows_for(ents: dict, seasons: list, kappa, pool) -> list:
+def log_loss(rows: list) -> dict:
+    """"Both legs hit": the games' own joint price against multiplying the same games' two single prices. Negative = the games win.
+    Intervals are 95%, clustered by game."""
+    def ll(p, y):
+        p = np.clip(p, 0.5 / N, 1 - 0.5 / N)
+        return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+    y = np.array([r[4] * r[5] for r in rows], float)
+    d = ll(np.array([r[8] for r in rows]), y) - ll(np.array([r[6] * r[7] for r in rows]), y)
+    cls = np.array([r[0] for r in rows])
+    gid = np.unique([r[1] for r in rows], return_inverse=True)[1]
+    out = {}
+    for name, keep in [(c, cls == c) for c in CLASSES] + [("pooled_accepted", np.isin(cls, ACCEPTED)), ("pooled_all_eight", np.isin(cls, CLASSES))]:
+        if not keep.any():
+            continue
+        v, g = d[keep], np.unique(gid[keep], return_inverse=True)[1]
+        m = float(v.mean())
+        se = float(np.sqrt((np.bincount(g, weights=v - m) ** 2).sum()) / len(v))
+        out[name] = {"diff": m, "lo": m - 1.96 * se, "hi": m + 1.96 * se, "n": len(v), "games": int(g.max() + 1)}
+    return out
+
+
+def rows_for(ents: dict, seasons: list, pool) -> list:
     gm = S.games[S.games.season.isin(seasons)]
     jobs = [({k: getattr(r, k) for k in ("game_id", "season", "week", "spread_line", "total_line", "home_team", "away_team")},
-             ents[r.game_id], kappa) for r in gm.itertuples() if r.game_id in ents]
+             ents[r.game_id]) for r in gm.itertuples() if r.game_id in ents]
     return [x for part in pool.map(one_game, jobs, chunksize=4) for x in part]
 
 
@@ -137,8 +159,10 @@ if __name__ == "__main__":
     ents = entities(Path(sys.argv[1]), Path(sys.argv[2]))
     seasons = [int(s) for s in sys.argv[3].split(",")]
     with get_context("spawn").Pool(6) as pool:
-        for spec in sys.argv[4:]:
-            kappa = None if spec == "off" else tuple(float(x) for x in spec.split(":"))
-            res = measure(rows_for(ents, seasons, kappa, pool))
-            (CACHE / f"links_{sys.argv[3].replace(',', '-')}_{spec.replace(':', '-')}.json").write_text(json.dumps(res, indent=1))
-            print(spec, {c: (round(v["sim"], 2), round(v["hist"], 2), round(v["hist_se"], 2)) for c, v in res.items()}, flush=True)
+        rows = rows_for(ents, seasons, pool)
+    res = {"links": measure(rows), "log_loss": log_loss(rows)}
+    tag = sys.argv[3].replace(",", "-")
+    safe_out(CACHE / f"links_{tag}.json").write_text(json.dumps(res, indent=1))
+    safe_out(HERE / f"links_{tag}.json").write_text(json.dumps(res, indent=1))
+    print({c: (round(v["sim"], 2), round(v["hist"], 2), round(v["hist_se"], 2), v["n"], v["games"]) for c, v in res["links"].items()})
+    print({c: (round(v["diff"], 5), round(v["lo"], 5), round(v["hi"], 5)) for c, v in res["log_loss"].items()})

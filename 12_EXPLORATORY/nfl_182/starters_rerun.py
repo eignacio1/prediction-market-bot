@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import os
-import shutil
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(HERE.parent / "nfl_passer_181"))   # its common.py, not this folder's
 import rating_study as RS  # noqa: E402
 from common import B  # noqa: E402
@@ -21,7 +22,7 @@ OUT = HERE / "_cache" / f"rating_{mode}"
 OUT.mkdir(parents=True, exist_ok=True)
 B.PREP = HERE / "_cache" / "prep.pkl"
 if not B.PREP.exists() and (data_dir / "prep.pkl").exists():
-    shutil.copy(data_dir / "prep.pkl", B.PREP)
+    safe_out(B.PREP).write_bytes((data_dir / "prep.pkl").read_bytes())
 load = RS.load
 
 

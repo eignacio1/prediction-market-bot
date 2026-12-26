@@ -4,8 +4,12 @@ from __future__ import annotations
 import pickle
 import shutil
 import sys
+from pathlib import Path
 
-from common import CACHE, S, fit_objects
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
+
+from common import CACHE, S, fit_objects  # noqa: E402
 
 
 def main(season: int) -> None:
@@ -21,9 +25,9 @@ def main(season: int) -> None:
         S.build_table(F, stats, season, week)
         S.BT.add_volume(F, season, week, d / f"usage_{season}.json")
         r = S.DA.roster_asof(layer, stats, season, week)
-        (d / "roster.pkl").write_bytes(pickle.dumps(r))
+        safe_out(d / "roster.pkl").write_bytes(pickle.dumps(r))
         print(season, week, flush=True)
-    shutil.rmtree(CACHE / "tmp", ignore_errors=True)
+    shutil.rmtree(safe_out(CACHE / "tmp"), ignore_errors=True)
 
 
 if __name__ == "__main__":

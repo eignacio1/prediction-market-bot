@@ -8,6 +8,8 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 CODE = {"OAK": "LV", "SD": "LAC", "STL": "LA"}
 
 
@@ -31,7 +33,7 @@ def main(d: Path) -> None:
             if first == most and first != q:
                 rows.append((gid, raw, q, first, season))
     out = pd.DataFrame(rows, columns=["game_id", "team", "listed_id", "true_id", "season"])
-    out.drop(columns="season").to_csv(HERE / "starter_corrections_derived.csv", index=False)
+    out.drop(columns="season").to_csv(safe_out(HERE / "starter_corrections_derived.csv"), index=False)
     print(len(out), "team-games;", int((out.season >= 2024).sum()), "in 2024-26")
     print(out.season.value_counts().sort_index().to_dict())
 
