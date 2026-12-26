@@ -1,7 +1,7 @@
 {
  "about": "The rolling backlog: every piece of work in scope, in one ordered list (operator 2026-10-30 08:26 PT: \"a rolling backlog of tickets ... so you (as well as any future windows) have a birds eye view of what needs to be addressed and we can move tickets up or back accordingly dependent on my mandates or what the project needs ... it puts all blocks in scope at once\"). Maintained ONLY by the strategic window, at every wave close and whenever the operator moves a ticket. Terminals never edit it; they report in their handoff and the window moves the ticket. Since 2026-12-25 it has two parts. SUBJECTS are whole-terminal pieces of work in order, each with today's number, when it is done, what it needs first and what happens next either way: a wave is drawn from these. TICKETS are small items that ride along inside a subject.",
  "as_of": "2026-12-26",
- "closed_wave": 181,
+ "closed_wave": 182,
  "ranking": [
   "1 market-anchored pricing (10-21)",
   "2 one engine per sport (10-13)",
@@ -157,11 +157,11 @@
   },
   {
    "id": "S-01",
-   "status": "NOW",
+   "status": "NEXT",
    "area": "SERVER",
    "pillar": "PLUMBING",
    "subject": "Room on the server for what is already built",
-   "today": "hockey players 290 MB of 300; board facts 250 (NBA), 205 (NFL), 196 (NHL) against 200 (box 12-25). 181.5 found the lever: loading one game's quotes takes the challenge step from 211 to 145 MB, rows identical; not applied to the morning run",
+   "today": "182.6: a low-memory switch for the board run, built and off; the saving is not measured on the server yet",
    "exit": "hockey players and facts on every sport run inside their caps with 60 MB to spare, rows identical",
    "needs": [
     "S-181.5"
@@ -172,7 +172,7 @@
   },
   {
    "id": "S-02",
-   "status": "NOW",
+   "status": "DONE",
    "area": "NBA",
    "pillar": "PROOF",
    "subject": "NBA props: does our price add to Kalshi's, then the tree, single facts",
@@ -184,11 +184,12 @@
    ],
    "then": "either way the quotes become the ruler for later props models and nothing in the build stops or turns (Earl 12-25 16:05 PT: too early for this kind of block). No second market test of an NBA price before S-18 is done",
    "el": "EL-10, EL-12",
-   "order": 10
+   "order": 10,
+   "result": "182.1: 13,665 quotes; Kalshi is 24.1 ahead of our price, 80% of the miss is per-minute rate; the choices go to S-25"
   },
   {
    "id": "S-03",
-   "status": "NOW",
+   "status": "DONE",
    "area": "NFL",
    "pillar": "DEPTH",
    "subject": "NFL: our own number drives the simulated game",
@@ -199,11 +200,12 @@
    ],
    "then": "works: football has a real fade input. Fails: our centre stays logged only",
    "el": "EL-11",
-   "order": 11
+   "order": 11,
+   "result": "182.3: links pass 8 of 8, our own centre prices the board beside the market's (switch off)"
   },
   {
    "id": "S-04",
-   "status": "NOW",
+   "status": "DONE",
    "area": "NHL",
    "pillar": "DEPTH",
    "subject": "NHL game price and star assists: goalie, rest, the spread of totals",
@@ -212,7 +214,8 @@
    "needs": [],
    "then": "works: hockey is the first sport level with Kalshi on the whole board. Fails: the cause list says what data we lack",
    "el": "EL-11",
-   "order": 12
+   "order": 12,
+   "result": "182.4: hockey's last five minutes by score improve goal spreads by .0046 (switch off); assists not clearly better"
   },
   {
    "id": "S-05",
@@ -229,7 +232,7 @@
   },
   {
    "id": "S-06",
-   "status": "NOW",
+   "status": "DONE",
    "area": "ALL",
    "pillar": "BREADTH",
    "subject": "Parlays second step: fix the simulated links, hockey pairs, three legs, the 11 cells",
@@ -240,11 +243,12 @@
    ],
    "then": "works: description of what buyers overpay becomes a forward log. Fails: refused pairs listed",
    "el": "EL-09",
-   "order": 14
+   "order": 14,
+   "result": "182.5: pairs beat multiplying in NFL 8, NBA 4, NHL 4; a nightly log built, install not run"
   },
   {
    "id": "S-07",
-   "status": "NOW",
+   "status": "DONE",
    "area": "NBA",
    "pillar": "DEPTH",
    "subject": "NBA: good teams, late scratches, totals (threes still open)",
@@ -255,7 +259,8 @@
    ],
    "then": "works: joins S-02. Fails: both stay on the old price",
    "el": "EL-11",
-   "order": 15
+   "order": 15,
+   "result": "182.2 failed; 182.7 passed: NBA total misses by 18.31 against 18.48 (switch off, never run on the server)"
   },
   {
    "id": "S-08",
@@ -436,14 +441,14 @@
    "joins": true
   },
   {
-   "status": "NEXT",
+   "status": "NOW",
    "area": "ALL",
    "pillar": "DEPTH",
    "el": "EL-10, EL-11",
    "id": "S-20",
    "order": 8.1,
    "subject": "The foundation passes its own gains on: players follow the game",
-   "today": "NBA fixed by the window 12-25: the star's points move +1.5c on pace +3 (were -0.7c), all four stats hold on 2024-26; waits for its first live game. Hockey and baseball pass a better team price to their players; football passes 10 to 26% on receptions and yards, all of it on touchdowns (nudge_other_sports.py; football's own rate on real games not measured yet)",
+   "today": "NBA players follow their game since 12-25; 182.7's possessions reach no player; football yards on the ground follow too little",
    "exit": "one nudge at the bottom moves every price that should move, in all four sports, and a check fails when one does not",
    "needs": [],
    "then": "works: S-21 may start. Fails: cells are not joined to a game that is wrong inside",
@@ -451,7 +456,7 @@
    "moves": "test tests/test_the_game_reaches_every_price.py"
   },
   {
-   "status": "NEXT",
+   "status": "NOW",
    "area": "ALL",
    "pillar": "DEPTH",
    "el": "EL-10, EL-11",
@@ -460,15 +465,13 @@
    "subject": "Every cell's tree asks the sport's one game, and learns from every other cell",
    "today": "0 of 91 cells decide on it. The challenger already logs our price beside today's choice, and it changes almost nothing: only 20 of 365 tree choices read our price, 28 cells have no choices in the serving tree, and a replay of 13,203 football and hockey rows changed 0 routes (W169.4) because each cell learned alone on too few games",
    "exit": "nudge the game and choices change in every sport and market; cells share what they learn; the field the frozen tests read is untouched; which one leads is Earl's call",
-   "needs": [
-    "S-20"
-   ],
+   "needs": [],
    "then": "works: one improvement reaches every cell the same night. Fails: the cells that got worse are named and stay on the old model",
    "joins": true,
    "moves": "cells 91"
   },
   {
-   "status": "NEXT",
+   "status": "NOW",
    "area": "ALL",
    "pillar": "EXECUTION",
    "el": "EL-10, EL-11",
@@ -477,9 +480,7 @@
    "subject": "Fills and costs change what the trees read",
    "today": "0 of 5 order streams feed back; the one cost table is a frozen backfill, switched off, and changes no tree",
    "exit": "each night's fills and misses update the cost every tree sees",
-   "needs": [
-    "S-21"
-   ],
+   "needs": [],
    "then": "works: a leaf that fills badly loses its arm by itself. Fails: say how many fills it needs",
    "joins": true,
    "moves": "fills 5"
@@ -504,7 +505,7 @@
   {
    "id": "S-24",
    "order": 8.15,
-   "status": "NEXT",
+   "status": "NOW",
    "area": "ALL",
    "pillar": "PROOF",
    "el": "EL-10, EL-11",
@@ -520,16 +521,14 @@
   {
    "id": "S-25",
    "order": 8.25,
-   "status": "NEXT",
+   "status": "NOW",
    "area": "ALL",
    "pillar": "BREADTH",
    "el": "EL-10, EL-11",
    "subject": "The 28 cells with no choices get trees: props, parlays, hockey team totals; pot of gold is scored as an arm at every cell",
    "today": "365 choices were fitted without pot of gold; props and parlays have none; on 125 parlay tickets our price said 26% and 37% hit",
    "exit": "every logging cell has choices, with all five arms scored",
-   "needs": [
-    "S-20"
-   ],
+   "needs": [],
    "then": "works: props and parlays stop being fixed at no bet. Fails: say which cells are short of games",
    "joins": true,
    "moves": "test tests/test_every_cell_has_choices.py",
@@ -538,16 +537,14 @@
   {
    "id": "S-26",
    "order": 8.35,
-   "status": "NEXT",
+   "status": "NOW",
    "area": "ALL",
    "pillar": "EXECUTION",
    "el": "EL-10, EL-11",
    "subject": "One line, many structures, one budget: the side, another line, a prop, a parlay or nothing, picked and sized together",
    "today": "five order streams keep separate caps; same-game bets count as unrelated (a 1-in-100 night 1.68 times worse, W173.5); the shared permit is built and off",
    "exit": "one view of a game becomes its best few structures under one budget",
-   "needs": [
-    "S-23"
-   ],
+   "needs": [],
    "then": "works: the stake goes to the best structure, not the first job. Fails: keep the caps, publish the overlap",
    "joins": true,
    "moves": "test tests/test_one_line_many_structures.py",
