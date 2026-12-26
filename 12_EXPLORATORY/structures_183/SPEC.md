@@ -25,13 +25,18 @@
 
 ## The declared rule (version 1; the only one judged; anything else run is listed in the RESULT)
 1. Candidates: singles with cost in [0.10, 0.90] and positive correlation with V; the 40 highest.
-2. Sets of 1 to 3 candidates, $1 each. A set may not hold two legs with phi >= 0.8 (same opinion once: at 0.8 the pair already has 90% of
+2. Sets of 1 to 3 candidates, $1 each. A set may not hold two legs with |phi| >= 0.8 (same opinion once: at 0.8 the pair already has 90% of
    the variance of the same bet twice, (1 + phi) / 2).
 3. kept(set) = corr(set profit, V). best = the highest kept. best < 0.5: choose nothing.
 4. Among sets with kept >= 0.8 x best, take the least worst-1% mean loss per dollar (`quant/tails.py` is not fitted per game: three binaries
    give eight outcomes, no tail to fit; it is read on the night distribution as a second number). Ties: fewer legs.
 5. Selection uses 4,000 draws on its own seed; scoring uses 20,000 other draws.
 No constant above is fitted on results. None is moved after the first run.
+
+Added while writing the code, before the first run (all make the set of choices smaller):
+- A set never holds both sides of one market. A near-certain pair (phi <= -0.8, a "middle") is excluded with the same-bet rule: it parks
+  stake where it cannot lose and would lower loss per unit staked without lowering the view's risk.
+- A set holds at most one player leg (two player legs need a joint draw of the two; singles are drawn one prop at a time).
 
 ## One budget (`PM_ONE_BUDGET`, default OFF, log only)
 For an order from any of the five streams (resting bids included): the open legs of its game across all streams; refused if phi >= 0.8 with
