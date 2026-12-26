@@ -191,6 +191,11 @@ def shape_findings(body: str) -> list[str]:
                 out.append(f"BLOCK {name} has no 'BACKLOG: S-..' line: the subject it was drawn from (scripts/rolling_backlog.py --draw 6)")
             elif bl.group(1) not in _backlog_ids():
                 out.append(f"BLOCK {name} names {bl.group(1)}, which is not a subject in ROLLING_BACKLOG.json")
+        if int(h.group(1)) >= 183:                 # W175: 181.2 was "re-run, exact" on a list that named the wrong starter in 51 graded team-games
+            tr = re.search(r"^TRUTH:\s*(.+)$", blk, re.M)
+            if not tr or not (re.match(r"none\b", tr.group(1)) or re.search(r"checked against .+?\d+ (of|differ|wrong)", tr.group(1))):
+                out.append(f"BLOCK {name} has no 'TRUTH: <what it is graded on> checked against <a second source>: N of M differ' line (or 'TRUTH: none - why'):"
+                           " the window checks the answer key before the wave is sent (W175)")
         sm = SUBJECT_RE.search(blk)
         if not sm:
             out.append(f"BLOCK {name} has no 'SUBJECT:' line: the one model or number it owns, e.g. 'NBA game price' (W162)")
