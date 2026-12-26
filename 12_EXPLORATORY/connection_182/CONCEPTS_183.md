@@ -66,4 +66,31 @@ One question for every area: **what reads this, and what does the bot do differe
 
 ---
 
-**The full review is done (12-26):** `REVIEW_2026-12-26.md` replaces the "First look" table above. Two changes to the concepts: concept 8 starts with settling the 7,653 shared-game rows, because without them nobody can say whether the new tree chooses better; and concept 2 must make pot of gold reachable, since the live tree cannot pick it today.
+**The full review is done (12-26):** `REVIEW_2026-12-26.md` replaces the "First look" table above. Two changes to the concepts: concept 8 starts with settling the 7,653 shared-game rows, because without them nobody can say whether the new tree chooses better; and concept 2 scores pot of gold beside the other arms at every cell.
+
+---
+
+# The bridge: how growth compounds (12-25 23:15 PT, Earl)
+
+> "OUR GROWTH COMPOUNDS. The information we gather compounds, the assets we build compounds, the calculations we learn compounds." His third way to win a bet: "operationalize all quantifiable, non-quantifiable, logistic, conceptual, external and auxiliary assets together to formulate an educated guess".
+
+The review listed cracks. It did not say what holds the project together. This does, and concepts 1 to 9 hang off it.
+
+**One working copy of the whole bot, per sport.** It plays past games from start to finish with everything we own in it: what we know, the game, every market's price, the choice, the size, the fill, the result. Call it the best bot so far.
+1. **A terminal starts from it**, not from its own older comparison. Today each result is measured against a different starting point, so wins do not add up: 7 of 16 are on.
+2. **A terminal puts its piece in and the whole thing is replayed.** The question is what the bot chose differently and whether that was better, not whether the piece looks good alone.
+3. **Better: it becomes the new best bot** the same day, and the next terminal starts there. **Not better: it stays in the parts bin, marked with what it was tried with**, and is tried again when a partner arrives.
+4. **Each night's real games go back in**: information, prices, fills, results.
+
+**Why pieces are tried together.** In 178, season stakes and player worth each failed alone and passed with form: together they cut the NBA margin error by 2.22 [0.69, 3.84] (squared points). Under "one block, one verdict", two of the three were losses.
+
+| What compounds | Where it lands | What the next terminal gets |
+|---|---|---|
+| Information (Muse, injuries, coaches, matchups) | a dated fact on a game, team or player, read by the game | every earlier fact, already in the game |
+| Assets (engines, pricers, trees) | a slot in the best bot | the best version of everything else around its piece |
+| Calculations (weights, shrinkage, links, costs) | one shared number with its source, used everywhere it applies | the number, not a file to find |
+| Losses | the parts bin: what, with what, why | what not to repeat, and what to retry with |
+
+**Limits.** Pieces that say the same thing must not be counted twice: the replay with everything in is what catches it. Replaying the same games many times flatters us, so the last stretch of games stays sealed and each new best bot also has to hold up on new nights. A past game does not show whether our order would have filled; only live demo orders do.
+
+**What this changes in the plan.** The best-bot replay comes first in 183, before the tree work, and is assembled from parts we own (event stores, the simulated game, the board pricers, the challenger, `retro_route`, costs, settling). Every later block, 184 included, plugs into it.

@@ -1004,3 +1004,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W184 - 2026-12-26 07:05Z (SW-12) - the short scan built to surface alarms hid a job that had failed three weeks running
 - **What:** `scan_brief.py` (12-24) kept only lines that start with an alarm word. "NFL Event Store: last=failure" was in the full scan every day and never in the brief, and checks that could not run from the cloud printed as nothing. Football priced on matchups through week 12. The same week the window read "NBA idle, no games" on Christmas and did not question it.
 - **Fix:** failed scheduled jobs and unrun checks print in the brief (`tests/test_scan_brief.py`); an arm whose schedule ends while a sibling has games is SILENT.
+
+## W185 - 2026-12-26 07:20Z (SW-12) - "pot of gold can't be picked" was wrong, and the review stopped at a list of cracks
+- **What:** told Earl the arm cannot be picked. The arm exists; the fit never offered it, no price cell has passed, and it runs on parlays outside the tree. The parlay record (125 tickets, our 26% against 37% that hit; 112 quotes at a fixed demo price) says model and execution, as he said. The review also answered "bridge the project" with defects and two small questions.
+- **Fix:** review corrected; "The bridge" written into `CONCEPTS_183.md`.
