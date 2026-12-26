@@ -1,0 +1,34 @@
+# Box task `board_draws_stamps_read` — 20261226T073532Z_board_draws_stamps_read
+
+- request: `04_EXECUTION/BOX_TASKS/requests/20261226T073532Z_board_draws_stamps_read.toml`
+- note: GG-2192: did the 07:05Z run make players follow the game; football switches
+- ran: 2026-12-26T07:36:02Z on root@157.230.91.33:/opt/prediction-market-bot
+- exit code: 0
+- command (allowlisted, scripts/box_tasks.py): `systemd-run --scope -q -p MemoryMax=100M -p MemorySwapMax=0 env PYTHONPATH=src:. venv/bin/python scripts/board_draws_stamps_read.py`
+
+```
+[mem-wait] waited 0s; MemAvailable=533MB floor=250MB max_wait=40s
+{"sport": "nba", "game": "26DEC26CHAATL", "model_id": "nba_board_v4_pam_w160_2a", "as_of": "2026-12-26T07:07:03Z", "stamps": {"season_shifts": "not applied: who-plays did not build this game @ 2026-12-26T07:07:03+00:00", "players_follow_game": "follow_game_v1 0.979 / 1.024 @ 2026-12-26T07:07:03+00:00"}}
+{"sport": "nba", "game": "26DEC26DETCHI", "model_id": "nba_board_v4_pam_w160_2a", "as_of": "2026-12-26T07:07:03Z", "stamps": {"season_shifts": "not applied: who-plays did not build this game @ 2026-12-26T07:07:03+00:00", "players_follow_game": "follow_game_v1 0.961 / 1.024 @ 2026-12-26T07:07:03+00:00"}}
+{"sport": "nba", "game": "26DEC26INDUTA", "model_id": "nba_board_v4_pam_w160_2a", "as_of": "2026-12-26T07:07:03Z", "stamps": {"season_shifts": "not applied: who-plays did not build this game @ 2026-12-26T07:07:03+00:00", "players_follow_game": "follow_game_v1 1.030 / 1.016 @ 2026-12-26T07:07:03+00:00"}}
+{"sport": "nba", "game": "26DEC26MEMLAC", "model_id": "nba_board_v4_pam_w160_2a", "as_of": "2026-12-26T07:07:03Z", "stamps": {"season_shifts": "not applied: who-plays did not build this game @ 2026-12-26T07:07:03+00:00", "players_follow_game": "follow_game_v1 1.011 / 0.987 @ 2026-12-26T07:07:03+00:00"}}
+{"sport": "nba", "game": "26DEC26NOPBKN", "model_id": "nba_board_v4_pam_w160_2a", "as_of": "2026-12-26T07:07:03Z", "stamps": {"season_shifts": "not applied: who-plays did not build this game @ 2026-12-26T07:07:03+00:00", "players_follow_game": "follow_game_v1 1.043 / 0.982 @ 2026-12-26T07:07:03+00:00"}}
+{"sport": "nba", "game": "26DEC26PHXDAL", "model_id": "nba_board_v4_pam_w160_2a", "as_of": "2026-12-26T07:07:03Z", "stamps": {"season_shifts": "not applied: who-plays did not build this game @ 2026-12-26T07:07:03+00:00", "players_follow_game": "follow_game_v1 1.005 / 0.998 @ 2026-12-26T07:07:03+00:00"}}
+{"sport": "nba", "game": "26DEC26PORWAS", "model_id": "nba_board_v4_pam_w160_2a", "as_of": "2026-12-26T07:07:03Z", "stamps": {"season_shifts": "not applied: who-plays did not build this game @ 2026-12-26T07:07:03+00:00", "players_follow_game": "follow_game_v1 0.997 / 1.009 @ 2026-12-26T07:07:03+00:00"}}
+{"sport": "nba", "game": "26DEC26TORORL", "model_id": "nba_board_v4_pam_w160_2a", "as_of": "2026-12-26T07:07:03Z", "stamps": {"season_shifts": "not applied: who-plays did not build this game @ 2026-12-26T07:07:03+00:00", "players_follow_game": "follow_game_v1 1.031 / 0.975 @ 2026-12-26T07:07:03+00:00"}}
+{"sport": "nfl", "game": "26DEC26CININD", "model_id": "nfl_board_v3_players_usage_v1_mc1", "as_of": "2026-12-26T07:05:23Z", "stamps": {"game_rating": "margin -3.28 total 52.04 (home IND; qb Anthony Richardson / Joe Burrow; built 2026-12-24T00:00:00Z)"}}
+{"sport": "nfl", "game": "26DEC26WASMIN", "model_id": "nfl_board_v3_players_usage_v1_mc1", "as_of": "2026-12-26T07:05:23Z", "stamps": {"game_rating": "margin +6.49 total 41.73 (home MIN; qb Kirk Cousins / Jayden Daniels; built 2026-12-24T00:00:00Z)"}}
+{"sport": "nhl", "game": "26DEC26CBJWSH", "model_id": "nhl_engine_board_draws_v1", "as_of": "2026-12-26T07:07:23Z", "stamps": {"team_form": "{'source': 'team_form_nhl (event store + Muse nhl:injuries)', 'margin': 0.1464, 'total': 0.0, 'why': 'absences: no injury rows or no team state', 'parts': {'for"}}
+{"sport": "nhl", "game": "26DEC26DETNSH", "model_id": "nhl_engine_board_draws_v1", "as_of": "2026-12-26T07:07:23Z", "stamps": {"team_form": "{'source': 'team_form_nhl (event store + Muse nhl:injuries)', 'margin': 0.3394, 'total': 0.0, 'why': 'absences: no injury rows or no team state', 'parts': {'for"}}
+{"sport": "nhl", "game": "26DEC26NJBUF", "model_id": "nhl_engine_board_draws_v1", "as_of": "2026-12-26T07:07:23Z", "stamps": {"team_form": "{'source': 'team_form_nhl (event store + Muse nhl:injuries)', 'margin': -0.3787, 'total': 0.0, 'why': 'absences: no injury rows or no team state', 'parts': {'fo"}}
+{"sport": "nhl", "game": "26DEC26NYIBOS", "model_id": "nhl_engine_board_draws_v1", "as_of": "2026-12-26T07:07:23Z", "stamps": {"team_form": "{'source': 'team_form_nhl (event store + Muse nhl:injuries)', 'margin': -0.1236, 'total': 0.0, 'why': 'absences: no injury rows or no team state', 'parts': {'fo"}}
+{"sport": "nhl", "game": "26DEC26PITCAR", "model_id": "nhl_engine_board_draws_v1", "as_of": "2026-12-26T07:07:23Z", "stamps": {"team_form": "{'source': 'team_form_nhl (event store + Muse nhl:injuries)', 'margin': 0.3862, 'total': 0.0, 'why': 'absences: no injury rows or no team state', 'parts': {'for"}}
+{"sport": "nhl", "game": "26DEC26TBFLA", "model_id": "nhl_engine_board_draws_v1", "as_of": "2026-12-26T07:07:23Z", "stamps": {"team_form": "{'source': 'team_form_nhl (event store + Muse nhl:injuries)', 'margin': 0.3004, 'total': 0.0, 'why': 'absences: no injury rows or no team state', 'parts': {'for"}}
+{"sport": "nhl", "game": "26DEC26TORMTL", "model_id": "nhl_engine_board_draws_v1", "as_of": "2026-12-26T07:07:23Z", "stamps": {"team_form": "{'source': 'team_form_nhl (event store + Muse nhl:injuries)', 'margin': -0.0267, 'total': 0.0, 'why': 'absences: no injury rows or no team state', 'parts': {'fo"}}
+{"sport": "nhl", "game": "26DEC26UTALA", "model_id": "nhl_engine_board_draws_v1", "as_of": "2026-12-26T07:07:23Z", "stamps": {"team_form": "{'source': 'team_form_nhl (event store + Muse nhl:injuries)', 'margin': 0.0848, 'total': 0.0, 'why': 'absences: no injury rows or no team state', 'parts': {'for"}}
+{"sport": "nhl", "game": "26DEC26VANCGY", "model_id": "nhl_engine_board_draws_v1", "as_of": "2026-12-26T07:07:23Z", "stamps": {"team_form": "{'source': 'team_form_nhl (event store + Muse nhl:injuries)', 'margin': -0.1594, 'total': 0.0, 'why': 'absences: no injury rows or no team state', 'parts': {'fo"}}
+{"sport": "nhl", "game": "26DEC26VGKSJ", "model_id": "nhl_engine_board_draws_v1", "as_of": "2026-12-26T07:07:23Z", "stamps": {"team_form": "{'source': 'team_form_nhl (event store + Muse nhl:injuries)', 'margin': 0.083, 'total': 0.0, 'why': 'absences: no injury rows or no team state', 'parts': {'form"}}
+{"sport": "nhl", "game": "26DEC26WPGMIN", "model_id": "nhl_engine_board_draws_v1", "as_of": "2026-12-26T07:07:23Z", "stamps": {"team_form": "{'source': 'team_form_nhl (event store + Muse nhl:injuries)', 'margin': -0.0191, 'total': 0.0, 'why': 'absences: no injury rows or no team state', 'parts': {'fo"}}
+{"games": 21}
+
+```
