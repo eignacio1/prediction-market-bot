@@ -38,9 +38,11 @@ from prediction_market_bot.board_draws import legs as L  # noqa: E402
 from prediction_market_bot.board_draws import pairs as PAIRS  # noqa: E402
 from prediction_market_bot.board_draws import price as P  # noqa: E402
 from prediction_market_bot.board_draws import store  # noqa: E402
+from prediction_market_bot.decision_trees import one_machine as OM  # noqa: E402
 
 SWITCH = "PM_POT_OF_GOLD"
 PAIR_SWITCH = "PM_POG_PAIR_PRICE"   # W181.6, default OFF: add the tested pair price (board_draws/pairs.py) to the row's ``rule`` block
+PLAYERS_SWITCH = "PM_ONE_MACHINE_PLAYERS"   # W183.3, default OFF: a parlay is judged on the market's legs and tested links, not the engine joint
 MAX_LEG_SPREAD = 0.10              # a leg's own book wider than this is no quote
 MODEL_ID = "pot_of_gold_w163_1"
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
@@ -59,6 +61,24 @@ def enabled() -> bool:
 
 def pair_enabled() -> bool:
     return os.environ.get(PAIR_SWITCH, "off").strip().lower() in ("on", "1", "true")
+
+
+def players_enabled() -> bool:
+    return os.environ.get(PLAYERS_SWITCH, "off").strip().lower() == "on"
+
+
+def market_price(legs: list, mids: dict) -> tuple:
+    """(price of the combo, where it came from): the market's own leg mids, joined by the tested pair links when ``pairs.price`` prices the
+    ticket, else multiplied (any number of legs). (None, "no_leg_quote") when a leg has no quote."""
+    r = PAIRS.price(legs, mids)
+    if r["status"] == "priced":
+        return r["ours"], "market_links"
+    if any(not 0 < (mids.get(t) or 0) < 1 for t, _ in legs):
+        return None, "no_leg_quote"
+    p = 1.0
+    for t, side in legs:
+        p *= mids[t] if side == "yes" else 1 - mids[t]
+    return p, "market_product"
 
 
 def archive_mids(quote_root: str):
@@ -275,17 +295,25 @@ def price_combo_row(m: dict, cache: GameCache, *, shape: str, joint_version: str
     routed = (a_eng if shape == "engine" else a_std)
     q = quote_of(m)
     rule = entry_rule(routed["p_all"], q["yes_bid"], q["yes_ask"])
+    mids = None
     if mids_for is not None:
         legs = row_legs(m)
-        pp = PAIRS.price(legs, mids_for([t for t, _ in legs], ts))
-        rule = {**rule, "pair_price": {**pp, "price_asked": q["yes_ask"]}}
+        mids = mids_for([t for t, _ in legs], ts)
+        if pair_enabled() or not players_enabled():
+            rule = {**rule, "pair_price": {**PAIRS.price(legs, mids), "price_asked": q["yes_ask"]}}
+    ours, ours_is = routed["p_all"], None
+    if players_enabled():
+        ours, ours_is = market_price(row_legs(m), mids or {})
+        rule = {**rule, **entry_rule(ours, q["yes_bid"], q["yes_ask"]), "market_p": ours, "price_source": ours_is, "engine_joint_p": routed["p_all"]}
+        if combo.same_game and all(str(g).startswith("nba:") for g in combo.games) and _band(mins) == "T3" and ours is not None:
+            rule["choice"] = OM.choose(OM.load_choices("nba"), "NBA_SAME_GAME_COMBO", "T3", {"price": ours})
     series = combo.collection
     row = C.build_combo_row(
         ticker=combo.ticker, collection=series, game_keys=list(combo.games), legs=[(l.ticker, "yes" if l.yes else "no") for l in combo.legs],
         same_game=combo.same_game, ts=ts, minutes_to_tip=round(mins, 1), band=_band(mins), shape=shape, joint_version=joint_version, draws=prov,
         anchor=anch, engine=raw, anchored_engine=a_eng, anchored_standin=a_std, quote=q, fee_at_ask=fee(series, q["yes_ask"]), rule=rule,
         rfq=_rfq("not_requested", "not_asked"))
-    adapter = dict(market_ticker=combo.ticker, engine_p=routed["p_all"], p_product_of_legs=a_eng["p_naive"], n_legs=len(combo.legs),
+    adapter = dict(market_ticker=combo.ticker, engine_p=ours, p_product_of_legs=a_eng["p_naive"], n_legs=len(combo.legs),
                    minutes_to_tip=round(mins, 1), quote_state=q["quote_state"], resolved=routed["resolved"], mc_se=routed["mc_se"],
                    flags=[f for f in routed["flags"] if f not in ("standin_players_independent", "games_independent")],   # independence across games is declared, not a defect
                    legs_unpriced=routed["legs_unpriced"], legs=[{"ticker": t, "side": s} for t, s in row_legs(m)])
@@ -374,7 +402,7 @@ def run(combos: list, draws_for, anchor_fn, tip_for, now: datetime, *, shape: st
         for r, _ in pairs:
             r["rfq"] = _rfq("not_requested", "rfq_off")
     summary["rfq_status"] = dict(Counter(r["rfq"]["status"] for r, _ in pairs))
-    if mids_for is not None:
+    if mids_for is not None and all("pair_price" in r["rule"] for r, _ in pairs):
         summary["pair_price"] = dict(Counter(r["rule"]["pair_price"]["reason"] or r["rule"]["pair_price"]["status"] for r, _ in pairs))
     return [r for r, _ in pairs], summary
 
@@ -432,7 +460,7 @@ def main(argv=None) -> int:
         t = tips.get(gk)
         return None if t is None else datetime.fromisoformat(t.replace("Z", "+00:00"))
     rows, summary = run(combos, lambda gk: store.load(a.draws_root, gk), anchor_fn, tip_for, now, shape=a.shape, joint_version=a.joint_version, client=client,
-                        mids_for=archive_mids(a.quote_root) if pair_enabled() else None)
+                        mids_for=archive_mids(a.quote_root) if pair_enabled() or players_enabled() else None)
     if not a.dry_run:
         w = C.append_jsonl(a.out)
         for r in rows:

@@ -13,6 +13,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import os
 import resource
 import shutil
 import sys
@@ -28,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from prediction_market_bot.board_draws import pairs as P  # noqa: E402
+from prediction_market_bot.decision_trees import one_machine as OM  # noqa: E402
 from prediction_market_bot.quant.money import fee_k007  # noqa: E402
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
@@ -206,6 +208,10 @@ def row_of(t: dict, cache: dict) -> dict:
         cache[key] = P.price(legs, mids)
     r = cache[key]
     status = "no_quote" if r["reason"] == "leg_has_no_quote" else r["status"]
+    market = r["ours"] if r["ours"] is not None else r["product"]
+    if os.environ.get("PM_ONE_MACHINE_PLAYERS", "").strip().lower() == "on" and market is not None and row["sports"] == "nba" and games == 1:
+        # the cell's choice for this price; a ticker carries no tip time, so the band is the cell's own (T3), not measured here
+        row["choice"] = OM.choose(OM.load_choices("nba"), "NBA_SAME_GAME_COMBO", "T3", {"price": market})
     return {**row, "status": status, "why": r["reason"], "approx": r["approx"],
             "ours": None if r["ours"] is None else round(r["ours"], 4), "indep": None if r["product"] is None else round(r["product"], 4)}
 
