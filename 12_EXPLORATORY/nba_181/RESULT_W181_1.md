@@ -18,7 +18,7 @@ Margin, shipped weights, squared-error change, 95% by date. "Old" is the fallbac
 | 2025-26, beside | 1,213 | 14.830 / 14.491 / 14.502 | -9.95 [-16.36, -4.00] |
 
 The season weights were fitted on 2022-25, which leans toward "new". The lineup part alone (no season pieces) is out of season and still clear: -3.03 [-5.19, -0.87].
-The morning price also beats the with-report price plus pieces (13.715 on 2022-25). Not explained; worth a wave.
+Corrected 12-25 (W182.2): the 13.715 written here as "with-report price plus pieces" is the NO-report price plus pieces. The with-report price plus pieces is 13.506 (`shipped_179_1`, the same 3,642 games), so the injury report does help and there is nothing to explain.
 
 ## 2. What Kalshi knows in March
 The 300 games of 2025-26 where we differ most from Kalshi (110 March, 66 February). Mean gap 5.63 points. RMSE: ours 13.97, Kalshi 13.03.
