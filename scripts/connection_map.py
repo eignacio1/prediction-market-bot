@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""What every cell stands on, and how far an improvement travels (operator 2026-12-25 17:35 PT: "our quant mechanics need to compound/build on each other,
+otherwise that calculations are segmented and don't matter because theres no context").
+
+    python3 scripts/connection_map.py             # the four numbers
+    python3 scripts/connection_map.py --write     # 02_ARCHITECTURE_DESIGN/CONNECTION_MAP.md and .json
+    python3 scripts/connection_map.py --check     # current, and no number is lower than the committed one
+
+ADR-0073 (accepted 2026-10-13): one engine per sport prices the whole board; thin per-cell models are "interim scaffolding". This counts how much of that is true.
+All four are read from the code:
+  cells    logging cells whose tree decides on the sport's one simulated game / logging cells
+  quant    quant modules that something which prices or logs live reaches by import / quant modules
+  fills    order streams whose fills change a file the router reads / order streams (declared below; no path exists today)
+  wins     built assets on the board that are switched on / built assets that passed"""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+OUT, DATA = "02_ARCHITECTURE_DESIGN/CONNECTION_MAP.md", "02_ARCHITECTURE_DESIGN/CONNECTION_MAP.json"
+PKG = "src/prediction_market_bot/"
+BANDS = ("T1", "T2", "T3", "T4", "T5")
+BOARD_NOTE = "board chain logs rows, arm NO_BET"       # W180.6: reads the shared game, tree fixed at no bet
+GROUP = "tree decides on the shared game"               # a cell says this in its registry note when it is switched over
+STREAMS = ("ARM_ORDERS", "ENGINE_ARM_ORDERS", "PROPS_ARM_ORDERS", "PROPS_SHAPE_ORDERS", "COMBO_RFQ_DEMO")
+STREAMS_FED_BACK: tuple = ()                            # add a stream only with the file and the reader that carries its fills back
+
+
+def cells() -> dict:
+    from prediction_market_bot.c5_execution.market_type_registry import MARKET_TYPE_REGISTRY
+    out: dict = {}
+    for (m, b), x in MARKET_TYPE_REGISTRY.items():
+        note = str(x.notes or "")
+        st = x.status.value
+        if st in ("shadow", "active"):
+            s = "game" if GROUP in note else "read" if BOARD_NOTE in note else "own"
+            text = f"{x.citing_decision} {x.reason} {x.closed_hypotheses}"
+            what = "shared game" if s != "own" else (re.findall(r"EXP-?[A-Z]*-?\d+", text) or ["its own model"])[0]
+        else:
+            s, what = "none", ""
+        band = b.value if b.value in BANDS else "T4"
+        old = out.setdefault(m.value, {}).get(band)
+        if old is None or old[0] == "none":
+            out[m.value][band] = [s, what]
+        out[m.value].setdefault("_n", []).append(s)
+    return out
+
+
+def quant() -> tuple:
+    files = {f: open(f, errors="ignore").read() for f in glob.glob(str(ROOT / PKG / "**/*.py"), recursive=True) + glob.glob(str(ROOT / "scripts/*.py"))}  # ledger-read-ok: source files
+    stem = {f: os.path.basename(f)[:-3] for f in files}
+    mods = {(os.path.basename(os.path.dirname(f)), stem[f]): f for f in files if PKG in f and stem[f] != "__init__"}
+
+    def deps(f):
+        t = files[f]
+        got = {mods[k] for k in re.findall(r"\b(\w+)(?=\.(\w+)\b)", t) if k in mods}       # lookahead: a.b.c is both a.b and b.c
+        for pkg, names in re.findall(r"from [\w.]*?(\w+) import (\([^)]*\)|[^\n]+)", t):
+            got |= {mods[(pkg, n)] for n in re.findall(r"\w+", names) if (pkg, n) in mods}
+        return got
+    seen: set = set()
+    reg = (ROOT / "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml").read_text(encoding="utf-8") + (ROOT / "scripts/run_board_engines.py").read_text(encoding="utf-8")  # ledger-read-ok: repo files
+    live = set(re.findall(r"(\w+)\.py", reg))                    # every script a cron, a service or the board run starts
+    todo = [f for f in files if stem[f] in live and PKG + "quant/" not in f]
+    while todo:
+        f = todo.pop()
+        if f not in seen:
+            seen.add(f)
+            todo += deps(f)
+    q = [f for (pkg, _s), f in mods.items() if pkg == "quant"]
+    return sorted(stem[f] for f in q if f in seen), sorted(stem[f] for f in q if f not in seen)
+
+
+def wins() -> tuple:
+    import asset_board as ab
+    d = ab.load(ROOT)
+    on = ab.switched_on(ROOT)
+    p = [b for b in d["built"] if b["verdict"] == "passed"]
+    return [b["id"] for b in p if ab.state(b, on).startswith("ON")], [b["id"] for b in p if not ab.state(b, on).startswith("ON")]
+
+
+def measure() -> dict:
+    c = cells()
+    flat = [s for v in c.values() for s in v["_n"] if s != "none"]
+    used, idle = quant()
+    lit, dark = wins()
+    return dict(cells=c, numbers=dict(cells=[flat.count("game"), len(flat)], quant=[len(used), len(used) + len(idle)], fills=[len(STREAMS_FED_BACK), len(STREAMS)],
+                                      wins=[len(lit), len(lit) + len(dark)]), reads_but_no_bet=flat.count("read"), quant_idle=idle, wins_off=dark)
+
+
+SAY = {"cells": "cells whose tree decides on the sport's one game", "quant": "quant modules reached by anything that runs", "fills": "order streams whose fills change what a tree reads",
+       "wins": "proven gains switched on"}
+
+
+def render(m: dict) -> str:
+    n = m["numbers"]
+    L = ["# The connection map: what everything stands on, and how far an improvement travels", "",
+         "Generated by `scripts/connection_map.py --write` from the code. Do not edit. `tests/test_connection_map.py` (CI and prepush) refuses a change that lowers any of these four.", "",
+         "| How connected are we | Today |", "|---|---|"] + [f"| {SAY[k]} | **{a} of {b}** |" for k, (a, b) in n.items()]
+    L += ["", f"{m['reads_but_no_bet']} more cells read the shared game but are fixed at no bet.", "",
+          "## Every market, by band", "", "**game** = its tree decides on the shared game · **reads** = reads it, fixed at no bet · **own** = decides on a separate older model · blank = not built", "",
+          "| Market | " + " | ".join(BANDS) + " | Stands on |", "|---|" + "---|" * (len(BANDS) + 1)]
+    name = {"game": "**game**", "read": "reads", "own": "own", "none": ""}
+    for k, v in sorted(m["cells"].items()):
+        on = sorted({v[b][1] for b in BANDS if b in v and v[b][1]})
+        L.append(f"| {k.replace('_', ' ')} | " + " | ".join(name[v[b][0]] if b in v else "" for b in BANDS) + f" | {', '.join(on)} |")
+    L += ["", "## Quant that nothing running uses", "", ", ".join(m["quant_idle"]), "", "## Proven gains still off", "", ", ".join(m["wins_off"]), ""]
+    return "\n".join(L)
+
+
+def main() -> int:
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("--write", action="store_true")
+    a.add_argument("--check", action="store_true")
+    o = a.parse_args()
+    m = measure()
+    old = json.loads((ROOT / DATA).read_text(encoding="utf-8")) if (ROOT / DATA).exists() else None  # ledger-read-ok: a small repo file
+    bad = [f"{SAY[k]} fell from {old['numbers'][k][0]} to {v[0]}: something was disconnected" for k, v in m["numbers"].items() if old and v[0] < old["numbers"].get(k, [0])[0]]
+    if o.write and not bad:
+        (ROOT / DATA).write_text(json.dumps(m, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        (ROOT / OUT).write_text(render(m), encoding="utf-8")
+    elif o.check and not bad and (old != m or (ROOT / OUT).read_text(encoding="utf-8") != render(m)):  # ledger-read-ok: a small repo file
+        bad = [f"{OUT} is behind the code: python3 scripts/connection_map.py --write"]
+    for k, (x, y) in m["numbers"].items():
+        print(f"{x:3} of {y:3}  {SAY[k]}")
+    print("\n".join(bad))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

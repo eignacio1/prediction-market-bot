@@ -977,3 +977,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** Earl raised how the project compounds as a whole. The window proposed "one best price per sport, one number". One line feeds many cells, bands, trees and structures; a single number hides exactly the part that is broken.
 - **What is broken (traced after):** the shared simulated game (ADR-0073) prices beside the cells, not into them. 80 of 90 logging cells still route on about a dozen older models. For one NBA game: game lines on EXP-038, points on EXP-039, rebounds / assists / threes on EXP-047, parlays on their own.
 - **Fix:** open. The design is brought to Earl as a map of the whole before any wave is written from it.
+
+## W179 - 2026-12-26 02:10Z (SW-12) - told Earl 80 of 90 cells were cut off; it is all of them
+- **What:** the 10 cells added in W180.6 read the shared game but their arm is fixed at no bet, so 0 of 91 decide on it. The window had counted "reads" as "uses".
+- **Also:** the window approved pace work on the NBA total (182.2, 182.7) without checking that a better total reaches the players. It does not (GG-2192).
+- **Fix:** `scripts/connection_map.py` counts decisions, not readers; the test refuses a drop; every terminal's brief prints the four numbers.

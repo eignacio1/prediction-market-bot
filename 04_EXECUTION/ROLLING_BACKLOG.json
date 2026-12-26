@@ -424,6 +424,64 @@
    "needs": [],
    "then": "works: the sport's next block starts from the shared version. Fails: the board says why this sport is different",
    "el": "EL-10, EL-11"
+  },
+  {
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "DEPTH",
+   "el": "EL-10, EL-11",
+   "id": "S-20",
+   "order": 8.1,
+   "subject": "The foundation passes its own gains on: players follow the game",
+   "today": "one NBA game, pace +3 a team: the total moves 11 to 14c, the star's points do not rise (-0.7c). On 5,831 real games points follow the team's expected points at 0.80, rebounds .47, assists .92; our shared game uses 0 (GG-2192, 12_EXPLORATORY/connection_182/)",
+   "exit": "one nudge at the bottom moves every price that should move, in all four sports, and a check fails when one does not",
+   "needs": [],
+   "then": "works: S-21 may start. Fails: cells are not joined to a game that is wrong inside"
+  },
+  {
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "DEPTH",
+   "el": "EL-10, EL-11",
+   "id": "S-21",
+   "order": 8.2,
+   "subject": "Every cell's tree decides on the sport's one game",
+   "today": "0 of 91 logging cells do; 81 decide on about a dozen older models, 10 read the game but are fixed at no bet (02_ARCHITECTURE_DESIGN/CONNECTION_MAP.md)",
+   "exit": "each cell logs a second decision made on the shared game beside today's; the field the frozen tests read is untouched; which one leads is Earl's call",
+   "needs": [
+    "S-20"
+   ],
+   "then": "works: one improvement reaches every cell the same night. Fails: the cells that got worse are named and stay on the old model"
+  },
+  {
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "EXECUTION",
+   "el": "EL-10, EL-11",
+   "id": "S-22",
+   "order": 8.3,
+   "subject": "Fills and costs change what the trees read",
+   "today": "0 of 5 order streams feed back; the one cost table is a frozen backfill, switched off, and changes no tree",
+   "exit": "each night's fills and misses update the cost every tree sees",
+   "needs": [
+    "S-21"
+   ],
+   "then": "works: a leaf that fills badly loses its arm by itself. Fails: say how many fills it needs"
+  },
+  {
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "DEPTH",
+   "el": "EL-10, EL-11",
+   "id": "S-23",
+   "order": 8.4,
+   "subject": "Quant as one chain: the game's spread of results, to conviction, to tree, to size",
+   "today": "14 of 36 quant modules reach anything that runs; each was added for one block",
+   "exit": "each step reads the step before it; every idle module is joined or has a written reason",
+   "needs": [
+    "S-20"
+   ],
+   "then": "works: better maths lands once and is used everywhere. Fails: the step that did not help is named"
   }
  ],
  "tickets": [
