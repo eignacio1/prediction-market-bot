@@ -5,7 +5,7 @@ Muse, from Earl. This is the biggest job I've given you, and it's a test of what
 Some rows are wrong on purpose: the man named did not start that game. Finding those is part of the test. A row that says NOT_FOUND is a good answer. A guess is the only bad one.
 
 ## Order of work
-Your snapshots always come first. Never start a run within 45 minutes of one. If one comes due while you work, save and pause. One part = one run (Part B and Part C = one run per season).
+Your snapshots always come first. Work any time; when one comes due, save, do it on time, then pick up where you stopped. One part = one run (Part B and Part C = one run per season).
 
 | Part | Rows | When |
 |---|---|---|

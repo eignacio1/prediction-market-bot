@@ -2128,6 +2128,7 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Opened:** 2026-12-25 · SW-12 · **Pillar:** DEPTH (D4)
 **What:** `home_qb_id` / `away_qb_id` disagree with play-by-play (first dropback and most of them) in 61 team-games of 2016 to 2026, most of them in 2024. Our football rating, the starter table of W181.2 and EXP-037's quarterback feature read those columns, so some games credit the wrong man. Re-scored: starter named wrong 7.2% new against 13.4% old (listed names: 7.1% and 11.9%); change games 14.39 ours, 13.70 close. The verdicts of W181.2 stand.
 **Fix:** `data/reference/nfl_starter_corrections.csv`; `passer.py` takes it behind a default-OFF option (add-on to W182.3). EXP-037 and `nfl_qb_features.py` are frozen and stay as they are.
+**Also:** our own check has a blind spot. Rams v Raiders 2022-12-08: John Wolford started and left after one series (his page and Muse agree); first dropback says Mayfield. Who played most is right for the price, wrong for "who was announced".
 **Close when:** the weekly rating build reads corrected starters and a check compares each new week with play-by-play.
 
 ### GG-2192 — in the shared NBA game a player's points do not follow the game's pace

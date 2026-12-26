@@ -457,9 +457,9 @@
    "el": "EL-10, EL-11",
    "id": "S-21",
    "order": 8.2,
-   "subject": "Every cell's tree decides on the sport's one game",
-   "today": "0 of 91 logging cells do; 81 decide on about a dozen older models, 10 read the game but are fixed at no bet (02_ARCHITECTURE_DESIGN/CONNECTION_MAP.md)",
-   "exit": "each cell logs a second decision made on the shared game beside today's; the field the frozen tests read is untouched; which one leads is Earl's call",
+   "subject": "Every cell's tree asks the sport's one game, and learns from every other cell",
+   "today": "0 of 91 cells decide on it. The challenger already logs our price beside today's choice, and it changes almost nothing: only 20 of 365 tree choices read our price, 28 cells have no choices in the serving tree, and a replay of 13,203 football and hockey rows changed 0 routes (W169.4) because each cell learned alone on too few games",
+   "exit": "nudge the game and choices change in every sport and market; cells share what they learn; the field the frozen tests read is untouched; which one leads is Earl's call",
    "needs": [
     "S-20"
    ],
