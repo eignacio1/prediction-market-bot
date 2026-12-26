@@ -1,0 +1,383 @@
+{
+ "arms_new": {
+  "NBA": {
+   "NO_BET": 16229
+  },
+  "NFL": {
+   "NO_BET": 6172
+  },
+  "NHL": {
+   "NO_BET": 22176,
+   "RIDE": 969
+  }
+ },
+ "arms_old": {
+  "NBA": {
+   "FADE": 1422,
+   "MOMENTUM": 1830,
+   "NO_SIDE": 12052,
+   "RIDE": 925
+  },
+  "NFL": {
+   "FADE": 1089,
+   "MOMENTUM": 372,
+   "NO_SIDE": 2968,
+   "RIDE": 1743
+  },
+  "NHL": {
+   "FADE": 1097,
+   "MOMENTUM": 3685,
+   "NO_SIDE": 16071,
+   "RIDE": 2292
+  }
+ },
+ "cells": 33,
+ "cells_borrowed": [
+  "nfl_moneyline|T1",
+  "nfl_moneyline|T2",
+  "nfl_moneyline|T3",
+  "nfl_team_total|T1",
+  "nfl_team_total|T2",
+  "nfl_team_total|T3"
+ ],
+ "cells_whose_pick_answers_to_our_price": 3,
+ "leaves": 330,
+ "leaves_asking_our_price": 297,
+ "nudge": {
+  "NBA nba_game_total": {
+   "choice_changed_down": 0,
+   "choice_changed_up": 0,
+   "leaf_changed_down": 6,
+   "leaf_changed_up": 9,
+   "rows": 23
+  },
+  "NBA nba_moneyline": {
+   "choice_changed_down": 0,
+   "choice_changed_up": 0,
+   "leaf_changed_down": 4,
+   "leaf_changed_up": 8,
+   "rows": 20
+  },
+  "NBA nba_spread": {
+   "choice_changed_down": 0,
+   "choice_changed_up": 0,
+   "leaf_changed_down": 8,
+   "leaf_changed_up": 5,
+   "rows": 23
+  },
+  "NBA nba_team_total": {
+   "choice_changed_down": 0,
+   "choice_changed_up": 0,
+   "leaf_changed_down": 5,
+   "leaf_changed_up": 4,
+   "rows": 23
+  },
+  "NFL nfl_game_total": {
+   "choice_changed_down": 0,
+   "choice_changed_up": 0,
+   "leaf_changed_down": 8,
+   "leaf_changed_up": 3,
+   "rows": 22
+  },
+  "NFL nfl_spread": {
+   "choice_changed_down": 0,
+   "choice_changed_up": 0,
+   "leaf_changed_down": 4,
+   "leaf_changed_up": 9,
+   "rows": 20
+  },
+  "NHL nhl_game_total": {
+   "choice_changed_down": 0,
+   "choice_changed_up": 0,
+   "leaf_changed_down": 10,
+   "leaf_changed_up": 10,
+   "rows": 23
+  },
+  "NHL nhl_moneyline": {
+   "choice_changed_down": 0,
+   "choice_changed_up": 0,
+   "leaf_changed_down": 9,
+   "leaf_changed_up": 9,
+   "rows": 23
+  },
+  "NHL nhl_puck_line": {
+   "choice_changed_down": 0,
+   "choice_changed_up": 0,
+   "leaf_changed_down": 4,
+   "leaf_changed_up": 8,
+   "rows": 23
+  }
+ },
+ "one_game": {
+  "NBA": [
+   {
+    "leaf": 2,
+    "lines_gap": -0.016,
+    "mid": 0.525,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": 0.029,
+    "ticker": "KXNBAGAME-26APR10LACPOR-POR",
+    "y": 1
+   },
+   {
+    "leaf": 2,
+    "lines_gap": 0.009,
+    "mid": 0.215,
+    "new": "NO_BET",
+    "old": "MOMENTUM:yes",
+    "our_gap": 0.026,
+    "ticker": "KXNBASPREAD-26APR10LACPOR-POR11",
+    "y": 1
+   },
+   {
+    "leaf": 2,
+    "lines_gap": 0.006,
+    "mid": 0.465,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": 0.017,
+    "ticker": "KXNBASPREAD-26APR10LACPOR-POR2",
+    "y": 1
+   },
+   {
+    "leaf": 2,
+    "lines_gap": -0.004,
+    "mid": 0.37,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": 0.025,
+    "ticker": "KXNBASPREAD-26APR10LACPOR-POR5",
+    "y": 1
+   },
+   {
+    "leaf": 8,
+    "lines_gap": null,
+    "mid": 0.77,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": 0.063,
+    "ticker": "KXNBATEAMTOTAL-26APR10LACPOR-LAC103",
+    "y": 0
+   },
+   {
+    "leaf": 8,
+    "lines_gap": null,
+    "mid": 0.23,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": 0.053,
+    "ticker": "KXNBATEAMTOTAL-26APR10LACPOR-LAC121",
+    "y": 0
+   },
+   {
+    "leaf": 8,
+    "lines_gap": null,
+    "mid": 0.735,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": 0.073,
+    "ticker": "KXNBATEAMTOTAL-26APR10LACPOR-POR106",
+    "y": 1
+   },
+   {
+    "leaf": 8,
+    "lines_gap": null,
+    "mid": 0.18,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": 0.071,
+    "ticker": "KXNBATEAMTOTAL-26APR10LACPOR-POR124",
+    "y": 0
+   },
+   {
+    "leaf": 4,
+    "lines_gap": 0.001,
+    "mid": 0.765,
+    "new": "NO_BET",
+    "old": "RIDE:yes",
+    "our_gap": 0.064,
+    "ticker": "KXNBATOTAL-26APR10LACPOR-213",
+    "y": 0
+   },
+   {
+    "leaf": 4,
+    "lines_gap": -0.001,
+    "mid": 0.46,
+    "new": "NO_BET",
+    "old": "MOMENTUM:no",
+    "our_gap": 0.102,
+    "ticker": "KXNBATOTAL-26APR10LACPOR-228",
+    "y": 0
+   },
+   {
+    "leaf": 4,
+    "lines_gap": 0.001,
+    "mid": 0.225,
+    "new": "NO_BET",
+    "old": "FADE:yes",
+    "our_gap": 0.091,
+    "ticker": "KXNBATOTAL-26APR10LACPOR-240",
+    "y": 0
+   }
+  ],
+  "NFL": [
+   {
+    "leaf": 3,
+    "lines_gap": 0.14,
+    "mid": 0.16,
+    "new": "NO_BET",
+    "old": "RIDE:no",
+    "our_gap": -0.022,
+    "ticker": "KXNFLSPREAD-25SEP05KCLAC-KC14",
+    "y": 0
+   },
+   {
+    "leaf": 1,
+    "lines_gap": 0.082,
+    "mid": 0.57,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": -0.13,
+    "ticker": "KXNFLSPREAD-25SEP05KCLAC-KC2",
+    "y": 0
+   },
+   {
+    "leaf": 1,
+    "lines_gap": -0.046,
+    "mid": 0.455,
+    "new": "NO_BET",
+    "old": "RIDE:no",
+    "our_gap": -0.046,
+    "ticker": "KXNFLSPREAD-25SEP05KCLAC-KC3",
+    "y": 0
+   },
+   {
+    "leaf": 1,
+    "lines_gap": -0.035,
+    "mid": 0.425,
+    "new": "NO_BET",
+    "old": "RIDE:no",
+    "our_gap": -0.046,
+    "ticker": "KXNFLSPREAD-25SEP05KCLAC-KC4",
+    "y": 0
+   },
+   {
+    "leaf": 3,
+    "lines_gap": -0.022,
+    "mid": 0.825,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": -0.0,
+    "ticker": "KXNFLTOTAL-25SEP05KCLAC-35",
+    "y": 1
+   },
+   {
+    "leaf": 2,
+    "lines_gap": 0.002,
+    "mid": 0.555,
+    "new": "NO_BET",
+    "old": "MOMENTUM:yes",
+    "our_gap": 0.005,
+    "ticker": "KXNFLTOTAL-25SEP05KCLAC-45",
+    "y": 1
+   },
+   {
+    "leaf": 2,
+    "lines_gap": 0.005,
+    "mid": 0.525,
+    "new": "NO_BET",
+    "old": "MOMENTUM:yes",
+    "our_gap": 0.004,
+    "ticker": "KXNFLTOTAL-25SEP05KCLAC-46",
+    "y": 1
+   },
+   {
+    "leaf": 2,
+    "lines_gap": -0.008,
+    "mid": 0.485,
+    "new": "NO_BET",
+    "old": "MOMENTUM:yes",
+    "our_gap": 0.013,
+    "ticker": "KXNFLTOTAL-25SEP05KCLAC-47",
+    "y": 1
+   }
+  ],
+  "NHL": [
+   {
+    "leaf": 3,
+    "lines_gap": 0.024,
+    "mid": 0.605,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": -0.009,
+    "ticker": "KXNHLGAME-26MAR09LACBJ-CBJ",
+    "y": 0
+   },
+   {
+    "leaf": 6,
+    "lines_gap": null,
+    "mid": 0.365,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": -0.038,
+    "ticker": "KXNHLSPREAD-26MAR09LACBJ-CBJ1",
+    "y": 0
+   },
+   {
+    "leaf": 6,
+    "lines_gap": null,
+    "mid": 0.225,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": -0.047,
+    "ticker": "KXNHLSPREAD-26MAR09LACBJ-LA1",
+    "y": 0
+   },
+   {
+    "leaf": 2,
+    "lines_gap": 0.01,
+    "mid": 0.565,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": -0.02,
+    "ticker": "KXNHLTOTAL-26MAR09LACBJ-5",
+    "y": 1
+   },
+   {
+    "leaf": 2,
+    "lines_gap": 0.009,
+    "mid": 0.415,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": 0.025,
+    "ticker": "KXNHLTOTAL-26MAR09LACBJ-6",
+    "y": 1
+   },
+   {
+    "leaf": 3,
+    "lines_gap": -0.026,
+    "mid": 0.25,
+    "new": "NO_BET",
+    "old": "MOMENTUM:yes",
+    "our_gap": -0.002,
+    "ticker": "KXNHLTOTAL-26MAR09LACBJ-7",
+    "y": 1
+   },
+   {
+    "leaf": 3,
+    "lines_gap": 0.025,
+    "mid": 0.165,
+    "new": "NO_BET",
+    "old": "NO_BET:none",
+    "our_gap": 0.013,
+    "ticker": "KXNHLTOTAL-26MAR09LACBJ-8",
+    "y": 1
+   }
+  ]
+ },
+ "picks": {
+  "NO_BET": 327,
+  "RIDE": 3
+ }
+}

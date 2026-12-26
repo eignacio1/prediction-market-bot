@@ -69,6 +69,7 @@ ITEMS = [
     ("switch:PM_ARM_COST_TABLE", "inside", None, "shadow runners", ALL),
     ("switch:PM_PLACEMENT_BRANCH", "inside", None, "shadow runners", ALL),
     ("switch:PM_SAME_GAME_DRAWS", "inside", None, "shadow runners", ALL),
+    ("switch:PM_ONE_MACHINE", "inside", None, "shadow runners", ALL),
     ("switch:PM_SPLIT_NET", "inside", None, "shadow runners", ALL),
     ("switch:PM_PAPER_STAKE", "inside", None, "shadow runners", ALL),
     ("switch:PM_SPLIT_POOLING", "inside", None, "weekly evidence run", (10,)),

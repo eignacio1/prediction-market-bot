@@ -1,0 +1,3571 @@
+{
+ "schema": 1,
+ "as_of": "2026-12-26T09:44:51Z",
+ "source": "12_EXPLORATORY/line_choices_183 (SPEC.md)",
+ "cells": {
+  "nhl_moneyline|T1": {
+   "asks": [
+    "gap",
+    "ladder_gap"
+   ],
+   "games": 1269,
+   "borrowed": false,
+   "note": "",
+   "leaves": [
+    {
+     "id": "under/agree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.06161,
+       "se": 0.01851,
+       "games": 234
+      },
+      "FADE": {
+       "net": 0.01382,
+       "se": 0.01851,
+       "games": 234
+      },
+      "MODEL_FADE": {
+       "net": -0.01948,
+       "se": 0.01015,
+       "games": 234
+      },
+      "MOMENTUM": {
+       "net": -0.02258,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01602,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/disagree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01612,
+       "se": 0.01809,
+       "games": 31
+      },
+      "FADE": {
+       "net": -0.03106,
+       "se": 0.01809,
+       "games": 31
+      },
+      "MODEL_FADE": {
+       "net": -0.02165,
+       "se": 0.0105,
+       "games": 31
+      },
+      "MOMENTUM": {
+       "net": -0.02244,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01959,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/agree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02999,
+       "se": 0.01599,
+       "games": 361
+      },
+      "FADE": {
+       "net": -0.01837,
+       "se": 0.01599,
+       "games": 361
+      },
+      "MODEL_FADE": {
+       "net": -0.01553,
+       "se": 0.01288,
+       "games": 58
+      },
+      "MOMENTUM": {
+       "net": -0.02268,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03559,
+       "se": 0.02484,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/disagree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02337,
+       "se": 0.01789,
+       "games": 35
+      },
+      "FADE": {
+       "net": -0.02236,
+       "se": 0.01789,
+       "games": 35
+      },
+      "MODEL_FADE": {
+       "net": -0.01498,
+       "se": 0.01289,
+       "games": 6
+      },
+      "MOMENTUM": {
+       "net": -0.02232,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01791,
+       "se": 0.02578,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/agree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0318,
+       "se": 0.01772,
+       "games": 255
+      },
+      "FADE": {
+       "net": -0.01726,
+       "se": 0.01772,
+       "games": 255
+      },
+      "MODEL_FADE": {
+       "net": -0.01201,
+       "se": 0.01018,
+       "games": 255
+      },
+      "MOMENTUM": {
+       "net": -0.02277,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02206,
+       "se": 0.02575,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/disagree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.04315,
+       "se": 0.02004,
+       "games": 20
+      },
+      "FADE": {
+       "net": -0.00553,
+       "se": 0.02004,
+       "games": 20
+      },
+      "MODEL_FADE": {
+       "net": -0.0183,
+       "se": 0.01119,
+       "games": 20
+      },
+      "MOMENTUM": {
+       "net": -0.02221,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02516,
+       "se": 0.02573,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/lines_unknown",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0117,
+       "se": 0.01752,
+       "games": 80
+      },
+      "FADE": {
+       "net": -0.03678,
+       "se": 0.01752,
+       "games": 80
+      },
+      "MODEL_FADE": {
+       "net": -0.00488,
+       "se": 0.00837,
+       "games": 79
+      },
+      "MOMENTUM": {
+       "net": -0.02266,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.06476,
+       "se": 0.02369,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/lines_unknown",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01816,
+       "se": 0.01826,
+       "games": 101
+      },
+      "FADE": {
+       "net": -0.03038,
+       "se": 0.01826,
+       "games": 101
+      },
+      "MODEL_FADE": {
+       "net": -0.02645,
+       "se": 0.01461,
+       "games": 13
+      },
+      "MOMENTUM": {
+       "net": -0.02339,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02499,
+       "se": 0.02543,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/lines_unknown",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03592,
+       "se": 0.0213,
+       "games": 74
+      },
+      "FADE": {
+       "net": -0.01448,
+       "se": 0.0213,
+       "games": 74
+      },
+      "MODEL_FADE": {
+       "net": 0.00115,
+       "se": 0.01273,
+       "games": 74
+      },
+      "MOMENTUM": {
+       "net": -0.02243,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03396,
+       "se": 0.02591,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "gap_unknown",
+     "when": {},
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.00461,
+       "se": 0.0194,
+       "games": 78
+      },
+      "FADE": {
+       "net": -0.04131,
+       "se": 0.0194,
+       "games": 78
+      },
+      "MODEL_FADE": null,
+      "MOMENTUM": {
+       "net": -0.02193,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.0224,
+       "se": 0.025,
+       "games": 0
+      }
+     }
+    }
+   ]
+  },
+  "nhl_moneyline|T2": {
+   "asks": [
+    "gap",
+    "ladder_gap"
+   ],
+   "games": 1281,
+   "borrowed": false,
+   "note": "",
+   "leaves": [
+    {
+     "id": "under/agree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.05772,
+       "se": 0.01824,
+       "games": 257
+      },
+      "FADE": {
+       "net": 0.01279,
+       "se": 0.01824,
+       "games": 257
+      },
+      "MODEL_FADE": {
+       "net": -0.01804,
+       "se": 0.01015,
+       "games": 257
+      },
+      "MOMENTUM": {
+       "net": -0.02252,
+       "se": 0.0,
+       "games": 207
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01602,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/disagree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01367,
+       "se": 0.01801,
+       "games": 39
+      },
+      "FADE": {
+       "net": -0.03127,
+       "se": 0.01801,
+       "games": 39
+      },
+      "MODEL_FADE": {
+       "net": -0.02056,
+       "se": 0.0105,
+       "games": 39
+      },
+      "MOMENTUM": {
+       "net": -0.02258,
+       "se": 0.0,
+       "games": 30
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01959,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/agree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01994,
+       "se": 0.01532,
+       "games": 458
+      },
+      "FADE": {
+       "net": -0.02531,
+       "se": 0.01532,
+       "games": 458
+      },
+      "MODEL_FADE": {
+       "net": -0.01507,
+       "se": 0.01288,
+       "games": 92
+      },
+      "MOMENTUM": {
+       "net": -0.02266,
+       "se": 0.0,
+       "games": 373
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03559,
+       "se": 0.02484,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/disagree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0268,
+       "se": 0.01763,
+       "games": 60
+      },
+      "FADE": {
+       "net": -0.01744,
+       "se": 0.01763,
+       "games": 60
+      },
+      "MODEL_FADE": {
+       "net": -0.01498,
+       "se": 0.01289,
+       "games": 15
+      },
+      "MOMENTUM": {
+       "net": -0.02207,
+       "se": 0.0,
+       "games": 52
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01791,
+       "se": 0.02578,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/agree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03363,
+       "se": 0.01716,
+       "games": 328
+      },
+      "FADE": {
+       "net": -0.01187,
+       "se": 0.01716,
+       "games": 328
+      },
+      "MODEL_FADE": {
+       "net": -0.01023,
+       "se": 0.01018,
+       "games": 328
+      },
+      "MOMENTUM": {
+       "net": -0.02271,
+       "se": 0.0,
+       "games": 283
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02206,
+       "se": 0.02575,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/disagree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03892,
+       "se": 0.0199,
+       "games": 32
+      },
+      "FADE": {
+       "net": -0.00559,
+       "se": 0.0199,
+       "games": 32
+      },
+      "MODEL_FADE": {
+       "net": -0.01621,
+       "se": 0.01119,
+       "games": 32
+      },
+      "MOMENTUM": {
+       "net": -0.02222,
+       "se": 0.0,
+       "games": 29
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02516,
+       "se": 0.02573,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/lines_unknown",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.00811,
+       "se": 0.01833,
+       "games": 8
+      },
+      "FADE": {
+       "net": -0.03996,
+       "se": 0.01833,
+       "games": 8
+      },
+      "MODEL_FADE": {
+       "net": -0.0047,
+       "se": 0.00837,
+       "games": 8
+      },
+      "MOMENTUM": {
+       "net": -0.02266,
+       "se": 0.0,
+       "games": 6
+      },
+      "POT_OF_GOLD": {
+       "net": -0.06476,
+       "se": 0.02369,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/lines_unknown",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01751,
+       "se": 0.01938,
+       "games": 12
+      },
+      "FADE": {
+       "net": -0.03067,
+       "se": 0.01938,
+       "games": 12
+      },
+      "MODEL_FADE": {
+       "net": -0.02645,
+       "se": 0.01461,
+       "games": 3
+      },
+      "MOMENTUM": {
+       "net": -0.02339,
+       "se": 0.0,
+       "games": 8
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02499,
+       "se": 0.02543,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/lines_unknown",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03714,
+       "se": 0.0223,
+       "games": 7
+      },
+      "FADE": {
+       "net": -0.01215,
+       "se": 0.0223,
+       "games": 7
+      },
+      "MODEL_FADE": {
+       "net": 0.0017,
+       "se": 0.01273,
+       "games": 7
+      },
+      "MOMENTUM": {
+       "net": -0.02243,
+       "se": 0.0,
+       "games": 6
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03396,
+       "se": 0.02591,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "gap_unknown",
+     "when": {},
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.00302,
+       "se": 0.01937,
+       "games": 80
+      },
+      "FADE": {
+       "net": -0.04084,
+       "se": 0.01937,
+       "games": 80
+      },
+      "MODEL_FADE": null,
+      "MOMENTUM": {
+       "net": -0.02195,
+       "se": 0.0,
+       "games": 50
+      },
+      "POT_OF_GOLD": {
+       "net": -0.0224,
+       "se": 0.025,
+       "games": 0
+      }
+     }
+    }
+   ]
+  },
+  "nhl_moneyline|T3": {
+   "asks": [
+    "gap",
+    "ladder_gap"
+   ],
+   "games": 1281,
+   "borrowed": false,
+   "note": "",
+   "leaves": [
+    {
+     "id": "under/agree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.05813,
+       "se": 0.01829,
+       "games": 250
+      },
+      "FADE": {
+       "net": 0.01355,
+       "se": 0.01829,
+       "games": 250
+      },
+      "MODEL_FADE": {
+       "net": -0.01786,
+       "se": 0.01015,
+       "games": 250
+      },
+      "MOMENTUM": {
+       "net": -0.02268,
+       "se": 0.0,
+       "games": 135
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01602,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/disagree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01344,
+       "se": 0.01803,
+       "games": 35
+      },
+      "FADE": {
+       "net": -0.03,
+       "se": 0.01803,
+       "games": 35
+      },
+      "MODEL_FADE": {
+       "net": -0.01981,
+       "se": 0.0105,
+       "games": 35
+      },
+      "MOMENTUM": {
+       "net": -0.02244,
+       "se": 0.0,
+       "games": 19
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01959,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/agree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02137,
+       "se": 0.01533,
+       "games": 463
+      },
+      "FADE": {
+       "net": -0.02355,
+       "se": 0.01533,
+       "games": 463
+      },
+      "MODEL_FADE": {
+       "net": -0.01509,
+       "se": 0.01288,
+       "games": 108
+      },
+      "MOMENTUM": {
+       "net": -0.02271,
+       "se": 0.0,
+       "games": 277
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03559,
+       "se": 0.02484,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/disagree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02757,
+       "se": 0.01767,
+       "games": 57
+      },
+      "FADE": {
+       "net": -0.0178,
+       "se": 0.01767,
+       "games": 57
+      },
+      "MODEL_FADE": {
+       "net": -0.01498,
+       "se": 0.01289,
+       "games": 13
+      },
+      "MOMENTUM": {
+       "net": -0.02261,
+       "se": 0.0,
+       "games": 44
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01791,
+       "se": 0.02578,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/agree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0359,
+       "se": 0.01718,
+       "games": 324
+      },
+      "FADE": {
+       "net": -0.00929,
+       "se": 0.01718,
+       "games": 324
+      },
+      "MODEL_FADE": {
+       "net": -0.01008,
+       "se": 0.01018,
+       "games": 324
+      },
+      "MOMENTUM": {
+       "net": -0.02285,
+       "se": 0.0,
+       "games": 180
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02206,
+       "se": 0.02575,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/disagree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03461,
+       "se": 0.01985,
+       "games": 35
+      },
+      "FADE": {
+       "net": -0.00966,
+       "se": 0.01985,
+       "games": 35
+      },
+      "MODEL_FADE": {
+       "net": -0.01608,
+       "se": 0.01119,
+       "games": 35
+      },
+      "MOMENTUM": {
+       "net": -0.02221,
+       "se": 0.0,
+       "games": 25
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02516,
+       "se": 0.02573,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/lines_unknown",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.00811,
+       "se": 0.01833,
+       "games": 7
+      },
+      "FADE": {
+       "net": -0.03996,
+       "se": 0.01833,
+       "games": 7
+      },
+      "MODEL_FADE": {
+       "net": -0.0047,
+       "se": 0.00837,
+       "games": 7
+      },
+      "MOMENTUM": {
+       "net": -0.02266,
+       "se": 0.0,
+       "games": 6
+      },
+      "POT_OF_GOLD": {
+       "net": -0.06476,
+       "se": 0.02369,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/lines_unknown",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01751,
+       "se": 0.01938,
+       "games": 17
+      },
+      "FADE": {
+       "net": -0.03067,
+       "se": 0.01938,
+       "games": 17
+      },
+      "MODEL_FADE": {
+       "net": -0.02645,
+       "se": 0.01461,
+       "games": 4
+      },
+      "MOMENTUM": {
+       "net": -0.02339,
+       "se": 0.0,
+       "games": 12
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02499,
+       "se": 0.02543,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/lines_unknown",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03714,
+       "se": 0.0223,
+       "games": 13
+      },
+      "FADE": {
+       "net": -0.01215,
+       "se": 0.0223,
+       "games": 13
+      },
+      "MODEL_FADE": {
+       "net": 0.0017,
+       "se": 0.01273,
+       "games": 13
+      },
+      "MOMENTUM": {
+       "net": -0.02243,
+       "se": 0.0,
+       "games": 9
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03396,
+       "se": 0.02591,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "gap_unknown",
+     "when": {},
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.00482,
+       "se": 0.01936,
+       "games": 80
+      },
+      "FADE": {
+       "net": -0.039,
+       "se": 0.01936,
+       "games": 80
+      },
+      "MODEL_FADE": null,
+      "MOMENTUM": {
+       "net": -0.02191,
+       "se": 0.0,
+       "games": 31
+      },
+      "POT_OF_GOLD": {
+       "net": -0.0224,
+       "se": 0.025,
+       "games": 0
+      }
+     }
+    }
+   ]
+  },
+  "nhl_puck_line|T1": {
+   "asks": [
+    "gap",
+    "ladder_gap"
+   ],
+   "games": 1186,
+   "borrowed": false,
+   "note": "",
+   "leaves": [
+    {
+     "id": "under/agree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0449,
+       "se": 0.02282,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.00165,
+       "se": 0.02282,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.01858,
+       "se": 0.01015,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02281,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01602,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/disagree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01949,
+       "se": 0.01962,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.03889,
+       "se": 0.01962,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.02579,
+       "se": 0.0105,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02649,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01959,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/agree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02464,
+       "se": 0.02154,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.02202,
+       "se": 0.02154,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.01427,
+       "se": 0.01288,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02252,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03559,
+       "se": 0.02484,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/disagree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02867,
+       "se": 0.01951,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.03072,
+       "se": 0.01951,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.01532,
+       "se": 0.01289,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.0257,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01791,
+       "se": 0.02578,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/agree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03257,
+       "se": 0.02239,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.01425,
+       "se": 0.02239,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.01069,
+       "se": 0.01018,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02249,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02206,
+       "se": 0.02575,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/disagree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.04329,
+       "se": 0.02143,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.01534,
+       "se": 0.02143,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.02147,
+       "se": 0.01119,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02543,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02516,
+       "se": 0.02573,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/lines_unknown",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.00902,
+       "se": 0.00943,
+       "games": 1068
+      },
+      "FADE": {
+       "net": -0.06458,
+       "se": 0.00943,
+       "games": 1068
+      },
+      "MODEL_FADE": {
+       "net": -0.01511,
+       "se": 0.00837,
+       "games": 1050
+      },
+      "MOMENTUM": {
+       "net": -0.02743,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.06476,
+       "se": 0.01497,
+       "games": 13
+      }
+     }
+    },
+    {
+     "id": "near/lines_unknown",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02995,
+       "se": 0.01315,
+       "games": 595
+      },
+      "FADE": {
+       "net": -0.04358,
+       "se": 0.01315,
+       "games": 595
+      },
+      "MODEL_FADE": {
+       "net": -0.02697,
+       "se": 0.01461,
+       "games": 28
+      },
+      "MOMENTUM": {
+       "net": -0.02755,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03289,
+       "se": 0.01759,
+       "games": 26
+      }
+     }
+    },
+    {
+     "id": "over/lines_unknown",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.05309,
+       "se": 0.02036,
+       "games": 124
+      },
+      "FADE": {
+       "net": -0.01628,
+       "se": 0.02036,
+       "games": 124
+      },
+      "MODEL_FADE": {
+       "net": -0.00536,
+       "se": 0.01273,
+       "games": 92
+      },
+      "MOMENTUM": {
+       "net": -0.02625,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03396,
+       "se": 0.01829,
+       "games": 5
+      }
+     }
+    },
+    {
+     "id": "gap_unknown",
+     "when": {},
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.00658,
+       "se": 0.01676,
+       "games": 79
+      },
+      "FADE": {
+       "net": -0.03916,
+       "se": 0.01676,
+       "games": 79
+      },
+      "MODEL_FADE": null,
+      "MOMENTUM": {
+       "net": -0.02092,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02179,
+       "se": 0.01696,
+       "games": 4
+      }
+     }
+    }
+   ]
+  },
+  "nhl_puck_line|T2": {
+   "asks": [
+    "gap",
+    "ladder_gap"
+   ],
+   "games": 1279,
+   "borrowed": false,
+   "note": "",
+   "leaves": [
+    {
+     "id": "under/agree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0449,
+       "se": 0.02282,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.00165,
+       "se": 0.02282,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.01858,
+       "se": 0.01015,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02281,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01602,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/disagree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01949,
+       "se": 0.01962,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.03889,
+       "se": 0.01962,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.02579,
+       "se": 0.0105,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02649,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01959,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/agree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02464,
+       "se": 0.02154,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.02202,
+       "se": 0.02154,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.01427,
+       "se": 0.01288,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02252,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03559,
+       "se": 0.02484,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/disagree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02867,
+       "se": 0.01951,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.03072,
+       "se": 0.01951,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.01532,
+       "se": 0.01289,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.0257,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01791,
+       "se": 0.02578,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/agree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03257,
+       "se": 0.02239,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.01425,
+       "se": 0.02239,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.01069,
+       "se": 0.01018,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02249,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02206,
+       "se": 0.02575,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/disagree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.04329,
+       "se": 0.02143,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.01534,
+       "se": 0.02143,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.02147,
+       "se": 0.01119,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02543,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02516,
+       "se": 0.02573,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/lines_unknown",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.00701,
+       "se": 0.00892,
+       "games": 1190
+      },
+      "FADE": {
+       "net": -0.05124,
+       "se": 0.00892,
+       "games": 1190
+      },
+      "MODEL_FADE": {
+       "net": -0.0087,
+       "se": 0.00837,
+       "games": 1187
+      },
+      "MOMENTUM": {
+       "net": -0.0277,
+       "se": 0.0,
+       "games": 924
+      },
+      "POT_OF_GOLD": {
+       "net": -0.06476,
+       "se": 0.01497,
+       "games": 12
+      }
+     }
+    },
+    {
+     "id": "near/lines_unknown",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01731,
+       "se": 0.01247,
+       "games": 716
+      },
+      "FADE": {
+       "net": -0.03822,
+       "se": 0.01247,
+       "games": 716
+      },
+      "MODEL_FADE": {
+       "net": -0.02521,
+       "se": 0.01461,
+       "games": 116
+      },
+      "MOMENTUM": {
+       "net": -0.02643,
+       "se": 0.0,
+       "games": 522
+      },
+      "POT_OF_GOLD": {
+       "net": -0.0214,
+       "se": 0.01759,
+       "games": 35
+      }
+     }
+    },
+    {
+     "id": "over/lines_unknown",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.04398,
+       "se": 0.02041,
+       "games": 114
+      },
+      "FADE": {
+       "net": -0.00784,
+       "se": 0.02041,
+       "games": 114
+      },
+      "MODEL_FADE": {
+       "net": 0.00119,
+       "se": 0.01273,
+       "games": 107
+      },
+      "MOMENTUM": {
+       "net": -0.02528,
+       "se": 0.0,
+       "games": 87
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03396,
+       "se": 0.01829,
+       "games": 2
+      }
+     }
+    },
+    {
+     "id": "gap_unknown",
+     "when": {},
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.00334,
+       "se": 0.01665,
+       "games": 82
+      },
+      "FADE": {
+       "net": -0.03806,
+       "se": 0.01665,
+       "games": 82
+      },
+      "MODEL_FADE": null,
+      "MOMENTUM": {
+       "net": -0.02092,
+       "se": 0.0,
+       "games": 72
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02179,
+       "se": 0.01696,
+       "games": 3
+      }
+     }
+    }
+   ]
+  },
+  "nhl_puck_line|T3": {
+   "asks": [
+    "gap",
+    "ladder_gap"
+   ],
+   "games": 1280,
+   "borrowed": false,
+   "note": "",
+   "leaves": [
+    {
+     "id": "under/agree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0449,
+       "se": 0.02282,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.00165,
+       "se": 0.02282,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.01858,
+       "se": 0.01015,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02281,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01602,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/disagree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01949,
+       "se": 0.01962,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.03889,
+       "se": 0.01962,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.02579,
+       "se": 0.0105,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02649,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01959,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/agree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02464,
+       "se": 0.02154,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.02202,
+       "se": 0.02154,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.01427,
+       "se": 0.01288,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02252,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03559,
+       "se": 0.02484,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/disagree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02867,
+       "se": 0.01951,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.03072,
+       "se": 0.01951,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.01532,
+       "se": 0.01289,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.0257,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01791,
+       "se": 0.02578,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/agree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03257,
+       "se": 0.02239,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.01425,
+       "se": 0.02239,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.01069,
+       "se": 0.01018,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02249,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02206,
+       "se": 0.02575,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/disagree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.04329,
+       "se": 0.02143,
+       "games": 0
+      },
+      "FADE": {
+       "net": -0.01534,
+       "se": 0.02143,
+       "games": 0
+      },
+      "MODEL_FADE": {
+       "net": -0.02147,
+       "se": 0.01119,
+       "games": 0
+      },
+      "MOMENTUM": {
+       "net": -0.02543,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02516,
+       "se": 0.02573,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/lines_unknown",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.00484,
+       "se": 0.009,
+       "games": 1189
+      },
+      "FADE": {
+       "net": -0.04855,
+       "se": 0.009,
+       "games": 1189
+      },
+      "MODEL_FADE": {
+       "net": -0.00659,
+       "se": 0.00837,
+       "games": 1186
+      },
+      "MOMENTUM": {
+       "net": -0.02714,
+       "se": 0.0,
+       "games": 876
+      },
+      "POT_OF_GOLD": {
+       "net": -0.06476,
+       "se": 0.01497,
+       "games": 15
+      }
+     }
+    },
+    {
+     "id": "near/lines_unknown",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01613,
+       "se": 0.01226,
+       "games": 742
+      },
+      "FADE": {
+       "net": -0.03967,
+       "se": 0.01226,
+       "games": 742
+      },
+      "MODEL_FADE": {
+       "net": -0.02482,
+       "se": 0.01461,
+       "games": 116
+      },
+      "MOMENTUM": {
+       "net": -0.0287,
+       "se": 0.0,
+       "games": 509
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02295,
+       "se": 0.01759,
+       "games": 39
+      }
+     }
+    },
+    {
+     "id": "over/lines_unknown",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.04568,
+       "se": 0.02056,
+       "games": 103
+      },
+      "FADE": {
+       "net": -0.00784,
+       "se": 0.02056,
+       "games": 103
+      },
+      "MODEL_FADE": {
+       "net": 0.00075,
+       "se": 0.01273,
+       "games": 97
+      },
+      "MOMENTUM": {
+       "net": -0.02752,
+       "se": 0.0,
+       "games": 66
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03396,
+       "se": 0.01829,
+       "games": 6
+      }
+     }
+    },
+    {
+     "id": "gap_unknown",
+     "when": {},
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0027,
+       "se": 0.01666,
+       "games": 82
+      },
+      "FADE": {
+       "net": -0.0384,
+       "se": 0.01666,
+       "games": 82
+      },
+      "MODEL_FADE": null,
+      "MOMENTUM": {
+       "net": -0.02093,
+       "se": 0.0,
+       "games": 62
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02179,
+       "se": 0.01696,
+       "games": 3
+      }
+     }
+    }
+   ]
+  },
+  "nhl_game_total|T1": {
+   "asks": [
+    "gap",
+    "ladder_gap"
+   ],
+   "games": 1168,
+   "borrowed": false,
+   "note": "",
+   "leaves": [
+    {
+     "id": "under/agree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.04561,
+       "se": 0.02165,
+       "games": 17
+      },
+      "FADE": {
+       "net": -0.00709,
+       "se": 0.02165,
+       "games": 17
+      },
+      "MODEL_FADE": {
+       "net": -0.01972,
+       "se": 0.01015,
+       "games": 14
+      },
+      "MOMENTUM": {
+       "net": -0.02412,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01602,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/disagree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03393,
+       "se": 0.01094,
+       "games": 287
+      },
+      "FADE": {
+       "net": -0.04019,
+       "se": 0.01094,
+       "games": 287
+      },
+      "MODEL_FADE": {
+       "net": -0.03236,
+       "se": 0.0105,
+       "games": 256
+      },
+      "MOMENTUM": {
+       "net": -0.0266,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01959,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/agree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0358,
+       "se": 0.0187,
+       "games": 75
+      },
+      "FADE": {
+       "net": -0.03102,
+       "se": 0.0187,
+       "games": 75
+      },
+      "MODEL_FADE": {
+       "net": -0.01112,
+       "se": 0.01288,
+       "games": 8
+      },
+      "MOMENTUM": {
+       "net": -0.02182,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03559,
+       "se": 0.01673,
+       "games": 6
+      }
+     }
+    },
+    {
+     "id": "near/disagree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03116,
+       "se": 0.00911,
+       "games": 585
+      },
+      "FADE": {
+       "net": -0.04507,
+       "se": 0.00911,
+       "games": 585
+      },
+      "MODEL_FADE": {
+       "net": -0.01661,
+       "se": 0.01289,
+       "games": 58
+      },
+      "MOMENTUM": {
+       "net": -0.02583,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01791,
+       "se": 0.0181,
+       "games": 12
+      }
+     }
+    },
+    {
+     "id": "over/agree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.05151,
+       "se": 0.02048,
+       "games": 49
+      },
+      "FADE": {
+       "net": -0.01743,
+       "se": 0.02048,
+       "games": 49
+      },
+      "MODEL_FADE": {
+       "net": -0.01904,
+       "se": 0.01018,
+       "games": 39
+      },
+      "MOMENTUM": {
+       "net": -0.02063,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02206,
+       "se": 0.01804,
+       "games": 14
+      }
+     }
+    },
+    {
+     "id": "over/disagree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.05482,
+       "se": 0.01379,
+       "games": 228
+      },
+      "FADE": {
+       "net": -0.02052,
+       "se": 0.01379,
+       "games": 228
+      },
+      "MODEL_FADE": {
+       "net": -0.02862,
+       "se": 0.01119,
+       "games": 183
+      },
+      "MOMENTUM": {
+       "net": -0.02563,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02516,
+       "se": 0.01803,
+       "games": 7
+      }
+     }
+    },
+    {
+     "id": "under/lines_unknown",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03418,
+       "se": 0.01558,
+       "games": 98
+      },
+      "FADE": {
+       "net": -0.05068,
+       "se": 0.01558,
+       "games": 98
+      },
+      "MODEL_FADE": {
+       "net": -0.01609,
+       "se": 0.00837,
+       "games": 72
+      },
+      "MOMENTUM": {
+       "net": -0.02817,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.06476,
+       "se": 0.02369,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/lines_unknown",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03239,
+       "se": 0.0164,
+       "games": 109
+      },
+      "FADE": {
+       "net": -0.04931,
+       "se": 0.0164,
+       "games": 109
+      },
+      "MODEL_FADE": {
+       "net": -0.028,
+       "se": 0.01461,
+       "games": 6
+      },
+      "MOMENTUM": {
+       "net": -0.02879,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02499,
+       "se": 0.02543,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/lines_unknown",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.05175,
+       "se": 0.02236,
+       "games": 17
+      },
+      "FADE": {
+       "net": -0.02742,
+       "se": 0.02236,
+       "games": 17
+      },
+      "MODEL_FADE": {
+       "net": -0.0033,
+       "se": 0.01273,
+       "games": 14
+      },
+      "MOMENTUM": {
+       "net": -0.0286,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03396,
+       "se": 0.02591,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "gap_unknown",
+     "when": {},
+     "pick": "RIDE",
+     "arms": {
+      "RIDE": {
+       "net": 0.01775,
+       "se": 0.01569,
+       "games": 79
+      },
+      "FADE": {
+       "net": -0.06367,
+       "se": 0.01569,
+       "games": 79
+      },
+      "MODEL_FADE": null,
+      "MOMENTUM": {
+       "net": -0.02086,
+       "se": 0.0,
+       "games": 0
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02595,
+       "se": 0.01696,
+       "games": 21
+      }
+     }
+    }
+   ]
+  },
+  "nhl_game_total|T2": {
+   "asks": [
+    "gap",
+    "ladder_gap"
+   ],
+   "games": 1279,
+   "borrowed": false,
+   "note": "",
+   "leaves": [
+    {
+     "id": "under/agree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.04672,
+       "se": 0.02123,
+       "games": 26
+      },
+      "FADE": {
+       "net": -0.01074,
+       "se": 0.02123,
+       "games": 26
+      },
+      "MODEL_FADE": {
+       "net": -0.0195,
+       "se": 0.01015,
+       "games": 24
+      },
+      "MOMENTUM": {
+       "net": -0.02386,
+       "se": 0.0,
+       "games": 20
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01602,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/disagree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01081,
+       "se": 0.00928,
+       "games": 510
+      },
+      "FADE": {
+       "net": -0.04388,
+       "se": 0.00928,
+       "games": 510
+      },
+      "MODEL_FADE": {
+       "net": -0.02458,
+       "se": 0.0105,
+       "games": 503
+      },
+      "MOMENTUM": {
+       "net": -0.02584,
+       "se": 0.0,
+       "games": 440
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01959,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/agree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02567,
+       "se": 0.01824,
+       "games": 103
+      },
+      "FADE": {
+       "net": -0.01508,
+       "se": 0.01824,
+       "games": 103
+      },
+      "MODEL_FADE": {
+       "net": -0.01032,
+       "se": 0.01288,
+       "games": 33
+      },
+      "MOMENTUM": {
+       "net": -0.02019,
+       "se": 0.0,
+       "games": 72
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03559,
+       "se": 0.01673,
+       "games": 12
+      }
+     }
+    },
+    {
+     "id": "near/disagree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02618,
+       "se": 0.00905,
+       "games": 702
+      },
+      "FADE": {
+       "net": -0.02661,
+       "se": 0.00905,
+       "games": 702
+      },
+      "MODEL_FADE": {
+       "net": -0.01555,
+       "se": 0.01289,
+       "games": 222
+      },
+      "MOMENTUM": {
+       "net": -0.02546,
+       "se": 0.0,
+       "games": 619
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01791,
+       "se": 0.0181,
+       "games": 9
+      }
+     }
+    },
+    {
+     "id": "over/agree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.03262,
+       "se": 0.02026,
+       "games": 50
+      },
+      "FADE": {
+       "net": -0.00776,
+       "se": 0.02026,
+       "games": 50
+      },
+      "MODEL_FADE": {
+       "net": -0.0077,
+       "se": 0.01018,
+       "games": 49
+      },
+      "MOMENTUM": {
+       "net": -0.02027,
+       "se": 0.0,
+       "games": 35
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02206,
+       "se": 0.01804,
+       "games": 8
+      }
+     }
+    },
+    {
+     "id": "over/disagree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0458,
+       "se": 0.01457,
+       "games": 232
+      },
+      "FADE": {
+       "net": -0.0056,
+       "se": 0.01457,
+       "games": 232
+      },
+      "MODEL_FADE": {
+       "net": -0.01914,
+       "se": 0.01119,
+       "games": 223
+      },
+      "MOMENTUM": {
+       "net": -0.02523,
+       "se": 0.0,
+       "games": 208
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02516,
+       "se": 0.01803,
+       "games": 8
+      }
+     }
+    },
+    {
+     "id": "under/lines_unknown",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02427,
+       "se": 0.01573,
+       "games": 40
+      },
+      "FADE": {
+       "net": -0.03943,
+       "se": 0.01573,
+       "games": 40
+      },
+      "MODEL_FADE": {
+       "net": -0.01199,
+       "se": 0.00837,
+       "games": 37
+      },
+      "MOMENTUM": {
+       "net": -0.02817,
+       "se": 0.0,
+       "games": 18
+      },
+      "POT_OF_GOLD": {
+       "net": -0.06476,
+       "se": 0.02369,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/lines_unknown",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0269,
+       "se": 0.01736,
+       "games": 42
+      },
+      "FADE": {
+       "net": -0.04046,
+       "se": 0.01736,
+       "games": 42
+      },
+      "MODEL_FADE": {
+       "net": -0.028,
+       "se": 0.01461,
+       "games": 4
+      },
+      "MOMENTUM": {
+       "net": -0.02716,
+       "se": 0.0,
+       "games": 25
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02499,
+       "se": 0.02543,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/lines_unknown",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.05175,
+       "se": 0.02236,
+       "games": 3
+      },
+      "FADE": {
+       "net": -0.02742,
+       "se": 0.02236,
+       "games": 3
+      },
+      "MODEL_FADE": {
+       "net": -0.0033,
+       "se": 0.01273,
+       "games": 3
+      },
+      "MOMENTUM": {
+       "net": -0.0286,
+       "se": 0.0,
+       "games": 2
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03396,
+       "se": 0.02591,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "gap_unknown",
+     "when": {},
+     "pick": "RIDE",
+     "arms": {
+      "RIDE": {
+       "net": 0.01768,
+       "se": 0.01566,
+       "games": 82
+      },
+      "FADE": {
+       "net": -0.05828,
+       "se": 0.01566,
+       "games": 82
+      },
+      "MODEL_FADE": null,
+      "MOMENTUM": {
+       "net": -0.0206,
+       "se": 0.0,
+       "games": 79
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02135,
+       "se": 0.01696,
+       "games": 31
+      }
+     }
+    }
+   ]
+  },
+  "nhl_game_total|T3": {
+   "asks": [
+    "gap",
+    "ladder_gap"
+   ],
+   "games": 1280,
+   "borrowed": false,
+   "note": "",
+   "leaves": [
+    {
+     "id": "under/agree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0403,
+       "se": 0.02085,
+       "games": 55
+      },
+      "FADE": {
+       "net": -0.0073,
+       "se": 0.02085,
+       "games": 55
+      },
+      "MODEL_FADE": {
+       "net": -0.01895,
+       "se": 0.01015,
+       "games": 54
+      },
+      "MOMENTUM": {
+       "net": -0.02426,
+       "se": 0.0,
+       "games": 40
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01602,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "under/disagree",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.0121,
+       "se": 0.00926,
+       "games": 556
+      },
+      "FADE": {
+       "net": -0.04253,
+       "se": 0.00926,
+       "games": 556
+      },
+      "MODEL_FADE": {
+       "net": -0.02449,
+       "se": 0.0105,
+       "games": 549
+      },
+      "MOMENTUM": {
+       "net": -0.02729,
+       "se": 0.0,
+       "games": 501
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01959,
+       "se": 0.0,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/agree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02687,
+       "se": 0.01806,
+       "games": 121
+      },
+      "FADE": {
+       "net": -0.01916,
+       "se": 0.01806,
+       "games": 121
+      },
+      "MODEL_FADE": {
+       "net": -0.01151,
+       "se": 0.01288,
+       "games": 34
+      },
+      "MOMENTUM": {
+       "net": -0.02344,
+       "se": 0.0,
+       "games": 74
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03559,
+       "se": 0.01673,
+       "games": 7
+      }
+     }
+    },
+    {
+     "id": "near/disagree",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02491,
+       "se": 0.00956,
+       "games": 695
+      },
+      "FADE": {
+       "net": -0.02695,
+       "se": 0.00956,
+       "games": 695
+      },
+      "MODEL_FADE": {
+       "net": -0.01488,
+       "se": 0.01289,
+       "games": 254
+      },
+      "MOMENTUM": {
+       "net": -0.02626,
+       "se": 0.0,
+       "games": 595
+      },
+      "POT_OF_GOLD": {
+       "net": -0.01791,
+       "se": 0.0181,
+       "games": 15
+      }
+     }
+    },
+    {
+     "id": "over/agree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -0.02,
+       0.02
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.032,
+       "se": 0.02012,
+       "games": 52
+      },
+      "FADE": {
+       "net": -0.00724,
+       "se": 0.02012,
+       "games": 52
+      },
+      "MODEL_FADE": {
+       "net": -0.00741,
+       "se": 0.01018,
+       "games": 52
+      },
+      "MOMENTUM": {
+       "net": -0.02102,
+       "se": 0.0,
+       "games": 31
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02206,
+       "se": 0.01804,
+       "games": 8
+      }
+     }
+    },
+    {
+     "id": "over/disagree",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ],
+      "ladder_gap": [
+       -1.01,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.04573,
+       "se": 0.0143,
+       "games": 243
+      },
+      "FADE": {
+       "net": -0.00511,
+       "se": 0.0143,
+       "games": 243
+      },
+      "MODEL_FADE": {
+       "net": -0.01892,
+       "se": 0.01119,
+       "games": 237
+      },
+      "MOMENTUM": {
+       "net": -0.02606,
+       "se": 0.0,
+       "games": 217
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02516,
+       "se": 0.01803,
+       "games": 8
+      }
+     }
+    },
+    {
+     "id": "under/lines_unknown",
+     "when": {
+      "gap": [
+       -1.01,
+       -0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.02929,
+       "se": 0.01694,
+       "games": 27
+      },
+      "FADE": {
+       "net": -0.03231,
+       "se": 0.01694,
+       "games": 27
+      },
+      "MODEL_FADE": {
+       "net": -0.01014,
+       "se": 0.00837,
+       "games": 25
+      },
+      "MOMENTUM": {
+       "net": -0.02817,
+       "se": 0.0,
+       "games": 19
+      },
+      "POT_OF_GOLD": {
+       "net": -0.06476,
+       "se": 0.02369,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "near/lines_unknown",
+     "when": {
+      "gap": [
+       -0.03,
+       0.03
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.01954,
+       "se": 0.01801,
+       "games": 31
+      },
+      "FADE": {
+       "net": -0.04073,
+       "se": 0.01801,
+       "games": 31
+      },
+      "MODEL_FADE": {
+       "net": -0.028,
+       "se": 0.01461,
+       "games": 4
+      },
+      "MOMENTUM": {
+       "net": -0.03047,
+       "se": 0.0,
+       "games": 25
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02499,
+       "se": 0.02543,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "over/lines_unknown",
+     "when": {
+      "gap": [
+       0.03,
+       1.01
+      ]
+     },
+     "pick": "NO_BET",
+     "arms": {
+      "RIDE": {
+       "net": -0.05175,
+       "se": 0.02236,
+       "games": 6
+      },
+      "FADE": {
+       "net": -0.02742,
+       "se": 0.02236,
+       "games": 6
+      },
+      "MODEL_FADE": {
+       "net": -0.0033,
+       "se": 0.01273,
+       "games": 4
+      },
+      "MOMENTUM": {
+       "net": -0.0286,
+       "se": 0.0,
+       "games": 4
+      },
+      "POT_OF_GOLD": {
+       "net": -0.03396,
+       "se": 0.02591,
+       "games": 0
+      }
+     }
+    },
+    {
+     "id": "gap_unknown",
+     "when": {},
+     "pick": "RIDE",
+     "arms": {
+      "RIDE": {
+       "net": 0.01761,
+       "se": 0.01565,
+       "games": 82
+      },
+      "FADE": {
+       "net": -0.05854,
+       "se": 0.01565,
+       "games": 82
+      },
+      "MODEL_FADE": null,
+      "MOMENTUM": {
+       "net": -0.02115,
+       "se": 0.0,
+       "games": 79
+      },
+      "POT_OF_GOLD": {
+       "net": -0.02122,
+       "se": 0.01696,
+       "games": 28
+      }
+     }
+    }
+   ]
+  }
+ }
+}

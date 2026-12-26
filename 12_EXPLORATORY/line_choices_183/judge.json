@@ -1,0 +1,211 @@
+{
+ "miss_c": {
+  "NBA": {
+   "sharing": 5.171,
+   "alone": 7.352,
+   "zero": 4.982
+  },
+  "NFL": {
+   "sharing": 6.214,
+   "alone": 8.212,
+   "zero": 6.133
+  },
+  "NHL": {
+   "sharing": 4.12,
+   "alone": 5.474,
+   "zero": 4.168
+  }
+ },
+ "kept": {
+  "NBA": false,
+  "NFL": false,
+  "NHL": true
+ },
+ "why_miss_c": {
+  "NBA": {
+   "with": 6.497,
+   "without": 6.488
+  },
+  "NFL": {
+   "with": 7.87,
+   "without": 7.858
+  }
+ },
+ "chosen": {
+  "NBA": {
+   "new": {
+    "bets_per_half": 51.8,
+    "net_c_per_bet": 0.09,
+    "net_usd_per_half": 0.05
+   },
+   "old": {
+    "bets_per_half": 2091.4,
+    "net_c_per_bet": -1.88,
+    "net_usd_per_half": -39.33
+   },
+   "RIDE": {
+    "bets_per_half": 7.5,
+    "net_c_per_bet": -5.1,
+    "net_usd_per_half": -0.38
+   },
+   "FADE": {
+    "bets_per_half": 18.3,
+    "net_c_per_bet": -0.07,
+    "net_usd_per_half": -0.01
+   },
+   "MODEL_FADE": {
+    "bets_per_half": 26.0,
+    "net_c_per_bet": 1.71,
+    "net_usd_per_half": 0.44
+   },
+   "MOMENTUM": {
+    "bets_per_half": 0.0,
+    "net_c_per_bet": null,
+    "net_usd_per_half": 0.0
+   },
+   "POT_OF_GOLD": {
+    "bets_per_half": 0.0,
+    "net_c_per_bet": null,
+    "net_usd_per_half": 0.0
+   },
+   "held_rows_per_half": 8137.9
+  },
+  "NFL": {
+   "new": {
+    "bets_per_half": 38.4,
+    "net_c_per_bet": -5.57,
+    "net_usd_per_half": -2.14
+   },
+   "old": {
+    "bets_per_half": 1617.2,
+    "net_c_per_bet": -1.82,
+    "net_usd_per_half": -29.43
+   },
+   "RIDE": {
+    "bets_per_half": 32.4,
+    "net_c_per_bet": -6.0,
+    "net_usd_per_half": -1.94
+   },
+   "FADE": {
+    "bets_per_half": 5.9,
+    "net_c_per_bet": -2.61,
+    "net_usd_per_half": -0.15
+   },
+   "MODEL_FADE": {
+    "bets_per_half": 0.1,
+    "net_c_per_bet": -52.08,
+    "net_usd_per_half": -0.04
+   },
+   "MOMENTUM": {
+    "bets_per_half": 0.0,
+    "net_c_per_bet": null,
+    "net_usd_per_half": 0.0
+   },
+   "POT_OF_GOLD": {
+    "bets_per_half": 0.0,
+    "net_c_per_bet": null,
+    "net_usd_per_half": 0.0
+   },
+   "held_rows_per_half": 3120.9
+  },
+  "NHL": {
+   "new": {
+    "bets_per_half": 183.2,
+    "net_c_per_bet": 0.34,
+    "net_usd_per_half": 0.63
+   },
+   "old": {
+    "bets_per_half": 3514.4,
+    "net_c_per_bet": -1.57,
+    "net_usd_per_half": -55.2
+   },
+   "RIDE": {
+    "bets_per_half": 76.0,
+    "net_c_per_bet": 2.56,
+    "net_usd_per_half": 1.94
+   },
+   "FADE": {
+    "bets_per_half": 42.5,
+    "net_c_per_bet": 0.52,
+    "net_usd_per_half": 0.22
+   },
+   "MODEL_FADE": {
+    "bets_per_half": 64.3,
+    "net_c_per_bet": -2.28,
+    "net_usd_per_half": -1.47
+   },
+   "MOMENTUM": {
+    "bets_per_half": 0.0,
+    "net_c_per_bet": null,
+    "net_usd_per_half": 0.0
+   },
+   "POT_OF_GOLD": {
+    "bets_per_half": 0.5,
+    "net_c_per_bet": -15.37,
+    "net_usd_per_half": -0.07
+   },
+   "held_rows_per_half": 11513.5
+  }
+ },
+ "cells": {
+  "nba_moneyline|T1": 254,
+  "nba_moneyline|T2": 1276,
+  "nba_moneyline|T3": 1276,
+  "nba_spread|T1": 137,
+  "nba_spread|T2": 1016,
+  "nba_spread|T3": 1039,
+  "nba_game_total|T1": 109,
+  "nba_game_total|T2": 1008,
+  "nba_game_total|T3": 1026,
+  "nba_team_total|T1": 29,
+  "nba_team_total|T2": 217,
+  "nba_team_total|T3": 313,
+  "nfl_moneyline|T1": 0,
+  "nfl_moneyline|T2": 0,
+  "nfl_moneyline|T3": 0,
+  "nfl_spread|T1": 280,
+  "nfl_spread|T2": 280,
+  "nfl_spread|T3": 280,
+  "nfl_game_total|T1": 284,
+  "nfl_game_total|T2": 284,
+  "nfl_game_total|T3": 284,
+  "nfl_team_total|T1": 0,
+  "nfl_team_total|T2": 0,
+  "nfl_team_total|T3": 0,
+  "nhl_moneyline|T1": 1269,
+  "nhl_moneyline|T2": 1281,
+  "nhl_moneyline|T3": 1281,
+  "nhl_puck_line|T1": 1186,
+  "nhl_puck_line|T2": 1279,
+  "nhl_puck_line|T3": 1280,
+  "nhl_game_total|T1": 1168,
+  "nhl_game_total|T2": 1279,
+  "nhl_game_total|T3": 1280
+ },
+ "picks": {
+  "NO_BET": 327,
+  "RIDE": 3
+ },
+ "tau2": {
+  "RIDE": {
+   "top": 0.0,
+   "cell_b_median": 0.088
+  },
+  "FADE": {
+   "top": 0.0,
+   "cell_b_median": 0.088
+  },
+  "MODEL_FADE": {
+   "top": 0.0002935863945002028,
+   "cell_b_median": 0.0
+  },
+  "MOMENTUM": {
+   "top": 0.0,
+   "cell_b_median": 0.0
+  },
+  "POT_OF_GOLD": {
+   "top": 0.0,
+   "cell_b_median": 0.0
+  }
+ }
+}
