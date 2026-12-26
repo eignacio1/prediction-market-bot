@@ -126,3 +126,13 @@ def test_weekly_look_is_read_back_as_lessons_and_one_line(tmp_path):
     rows = [json.loads(x) for x in (tmp_path / "lessons.jsonl").read_text().splitlines()]
     assert [(r["sport"], r["name"], r["value"]) for r in rows] == [("NBA", "evidence_leaves_with_arm:board", 2)]
     assert not check_lesson(rows[0])
+
+
+def test_the_job_reads_the_row_counts_in_the_shape_the_settler_returns(tmp_path):
+    from scripts import board_ledger_settle as S
+    ledger = tmp_path / "BOARD.jsonl"
+    ledger.write_text("")
+    total = S.counts(ledger)["total"]
+    assert all(isinstance(v, int) for v in total.values())
+    src = open("scripts/results_back.py", encoding="utf-8").read()
+    assert 'S.counts(ledger)["total"]' in src

@@ -131,10 +131,7 @@ def main(argv=None) -> int:
     ledger = ROOT / S.C.LEDGER
     settled = {"skipped": True} if a.no_settle else S.run(ledger, S.ValueCache(max_calls=a.max_calls))
     res = analyse(S.rows_of(S.settled_path(ledger)), {**nba_finals(Path(a.box)), **nhl_finals(Path(a.nhl))}, S.is_sealed)
-    total = {}
-    for c in S.counts(ledger).values() if ledger.exists() else []:
-        for k, v in c.items():
-            total[k] = total.get(k, 0) + v
+    total = S.counts(ledger)["total"] if ledger.exists() else {}      # the shape counts() returns; summing it crashed the first box run
     n = write(res["lessons"], Path(a.out))
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     head = {"ts": now, "settle": settled, "ledger": total, "lessons": n, "judged": res["counts"], "peak_mb": peak_rss_mb()}
