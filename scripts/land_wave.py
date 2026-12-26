@@ -39,6 +39,10 @@ NAV = {"04_EXECUTION/PLAN.md", "04_EXECUTION/TODO_NEXT.md", "11_MEMORY_HANDOFF/M
 BOX_TASKS = "scripts/box_tasks.py"
 REGISTRY = "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml"
 ENV_RE = re.compile(r"^deploy/(?:[^/]+\.env|env\.template)$")
+ASSETS = "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml"
+# Written from the code: either side is taken at a clash and the scripts below rewrite them at the end.
+GENERATED = {"02_ARCHITECTURE_DESIGN/ASSET_BOARD.md": ("scripts/asset_board.py", "--write"), "02_ARCHITECTURE_DESIGN/CONNECTION_MAP.md": ("scripts/connection_map.py", "--write"),
+             "02_ARCHITECTURE_DESIGN/CONNECTION_MAP.json": ("scripts/connection_map.py", "--write"), "02_ARCHITECTURE_DESIGN/RUNNING_INVENTORY.json": None}
 MARKER = 41  # longer than any marker-like text a document quotes
 
 
@@ -165,6 +169,18 @@ def split_registry(text: str) -> tuple[str, str, dict[str, str]]:
     return parts[0], "", chunks
 
 
+def split_assets(text: str) -> tuple[str, str, dict[str, str]]:
+    """The board's [[built]] rows, keyed by id (Wave 183: two blocks each added one). Everything before them is the head."""
+    parts = re.split(r"(?m)^(?=\[\[built\]\])", text)
+    chunks = {}
+    for p in parts[1:]:
+        m = re.search(r'(?m)^id\s*=\s*(.+)$', p)
+        if not m or m.group(1) in chunks or re.search(r"(?m)^\[(?!\[built\]\])", p):
+            raise Stop(f"{ASSETS}: a built row without a unique id, or another table between rows")
+        chunks[m.group(1)] = p.rstrip("\n") + "\n\n"
+    return parts[0], "", chunks
+
+
 def split_theses(text: str) -> tuple[str, str, dict[str, str]]:
     """The research desk's theses, keyed by id (SW-12: five blocks each added one and every pair conflicted)."""
     parts = re.split(r"(?m)^(?=\[\[thesis\]\])", text)
@@ -221,6 +237,8 @@ def splitter_for(path: str):
         return split_registry
     if path == THESES:
         return split_theses
+    if path == ASSETS:
+        return split_assets
     return split_env if ENV_RE.match(path) else None
 
 
@@ -372,7 +390,7 @@ class Landing:
         unmerged = set(filter(None, git(wt, "diff", "--name-only", "--diff-filter=U").split("\n")))
         if r.returncode and not unmerged:
             stops.append(f"git merge failed: {(r.stderr or r.stdout).strip()}")
-        handled = set(merged_files) | gap_files | {ARM_INDEX}
+        handled = set(merged_files) | gap_files | {ARM_INDEX} | set(GENERATED)
         stops += [f"{p}: conflict in a file with no safe merge rule" for p in sorted(unmerged - handled)]
         if stops:
             raise Stop(f"{label}:\n  " + "\n  ".join(stops))
@@ -384,6 +402,9 @@ class Landing:
         if ARM_INDEX in unmerged:  # regenerated at the end
             git(wt, "checkout", "--ours", "--", ARM_INDEX)
             git(wt, "add", "--", ARM_INDEX)
+        for path in sorted(unmerged & set(GENERATED)):
+            git(wt, "checkout", "--ours", "--", path)
+            git(wt, "add", "--", path)
         leftover = git(wt, "diff", "--name-only", "--diff-filter=U").strip()
         if leftover:
             raise Stop(f"{label}: still unmerged: {leftover}")
@@ -405,7 +426,9 @@ class Landing:
             raise Stop("gap id uniqueness check failed:\n" + r.stdout)
         opened = len(re.findall(r"(?m)^\*\*Status:\*\* OPEN\b", Path(wt, GAP_LOG).read_text()))  # ledger-read-ok: the committed markdown gap log, not a ledger
         self.resolutions.append(f"arm index regenerated; ids unique; OPEN gaps: {opened}")
-        git(wt, "add", "--", GAP_LOG, GAP_ARCHIVE, ARM_INDEX)
+        for cmd in sorted({c for c in GENERATED.values() if c and Path(wt, c[0]).is_file()}):
+            run(wt, sys.executable, *cmd)
+        git(wt, "add", "--", GAP_LOG, GAP_ARCHIVE, ARM_INDEX, *(p for p in GENERATED if Path(wt, p).is_file()))
         if git(wt, "diff", "--cached", "--name-only").strip():
             git(wt, "commit", "-m", "land_wave: retire resolved gaps once, regenerate arm index")
 
