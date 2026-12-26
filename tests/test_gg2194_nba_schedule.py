@@ -22,6 +22,11 @@ def test_christmas_games_are_found_and_stored_games_are_untouched():
     assert len([g for g in games if g["start_time_utc"][:7] == "2027-03"]) > 150
 
 
+def test_a_stored_row_without_teams_does_not_break_the_loader():
+    torn = [{"game_id": "x", "start_time_utc": "2026-12-09T20:45Z", "season_type": 2}, {"game_id": "y"}]
+    assert NS.fill_missing(torn, NOW, 2027, extra=[])[:2] == torn
+
+
 def test_a_schedule_that_ends_mid_season_is_an_alarm():
     mine = ArmInput(SPECS["nba_shadow"], [NOW - timedelta(days=2)], NOW - timedelta(days=2))
     sib = ArmInput(SPECS["nba_engine_v3"], [NOW - timedelta(hours=1)], NOW - timedelta(hours=1))

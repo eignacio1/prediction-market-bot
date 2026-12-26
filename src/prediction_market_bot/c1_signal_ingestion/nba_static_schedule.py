@@ -229,7 +229,8 @@ def fill_missing(games: list, now: datetime, season: int, path: Optional[Path] =
     ESPN has refused the box since 12-02. The store kept the 21 days it had fetched ahead, so the 15 cells that read it went silent after the
     12-24 slate, and the alarm, reading the same store, called it "no games". A game already in the store (same ET day and pair) is never
     touched, so rows up to 12-24 read exactly as before; an added row is a scheduled game with no score and never enters a feature's history."""
-    have = {game_key_kalshi(et_date_of(_utc(g["start_time_utc"])), g["home"], g["away"]) for g in games}
+    have = {game_key_kalshi(et_date_of(_utc(g["start_time_utc"])), g["home"], g["away"])
+            for g in games if g.get("start_time_utc") and g.get("home") and g.get("away")}      # a torn row must not blind the alarms that load this
     try:
         view = _view(now if now.tzinfo else now.replace(tzinfo=timezone.utc), load(path), load_runtime_amendments() if extra is None else extra)
     except (OSError, ValueError):
