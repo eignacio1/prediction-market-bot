@@ -2050,3 +2050,4 @@
 | 2026-12-26T05:04:48Z | W182.6 | MERGED: NO — branch `session/20261225T235728Z-w182-6-room` awaiting merge (HEAD 3decfc6 not on origin/main) — PM_BOARD_LOW_MEM built (OFF), Mac-only peaks inside bars, server unmeasured, PR 950 handed off |
 | 2026-12-26T05:16:31Z | W182.1 | MERGED: NO — branch `session/20261225T235702Z-w182-1-props` awaiting merge (HEAD b2c3500 not on origin/main) — W182.1: NBA prop ruler built, PR #951 open; no simple fix clear of zero; our price's weight is mostly from wide-spread quotes |
 | 2026-12-26T05:35:43Z | W182.3 | MERGED: NO — branch `session/20261225T235710Z-w182-3-nfl` awaiting merge (HEAD 76ea806 not on origin/main) — W182.3: shipped NFL layer passes 8/8 links, nothing changed; own-centre second price built, switch OFF, 3,757 rows replayed; PR #952 |
+| 2026-12-26T08:19:15Z | W183.1 | W183.1 — DOWN: EVERY GAIN IN THE GAME REACHES EVERY PLAYER AND LINE, ALL FOUR SP. FOR D4 |
