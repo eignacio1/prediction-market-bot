@@ -991,3 +991,12 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W181 - 2026-12-26 02:10Z (SW-12) - pushed a test CI could not load
 - **What:** `tests/test_follow_game.py` imported a sibling by bare name. The window's shell had `tests` on PYTHONPATH, so prepush said CLEAN and the full suite failed on main (605464ff6). The fix it tests was sound.
 - **Fix:** the import, and `prepush_check.py` now runs everything on CI's path whatever the shell holds.
+
+## W182 - 2026-12-26 02:27Z (SW-12) - a rule that kept Muse idle for the evening
+- **What:** the quarterback job told Muse never to start within 45 minutes of a snapshot, and also to save and pause when one comes due. The second covers the risk; the first blocked every gap between tonight's snapshots until 7:50 PM PT. Same line was in the 12-24 message.
+- **Fix:** removed; a paste sent to Earl. Later Muse messages use save, snapshot, resume, never a dead zone.
+
+## W183 - 2026-12-26 03:00Z (SW-12) - proposed a join that already exists and moves nothing
+- **What:** told Earl each cell would log a second decision on the shared game beside its own. The challenger has done that since W160.1. Only 20 of 365 tree choices read our price, so it changes almost nothing (W169.4: 0 of 13,203 rows). The approved fix is right; the mechanism the window gave for it was not.
+- **Also:** marked Muse wrong on Rams v Raiders 2022 from our own key; the key was wrong. And opened pages that put an approval card on Earl's screen, which he had asked not to get.
+- **Fix:** S-21 rewritten; `connection_map.py` counts tree choices that read our price; concepts in `12_EXPLORATORY/connection_182/CONCEPTS_183.md`. Grading uses pages that need no approval.
