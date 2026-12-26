@@ -36,6 +36,12 @@
   "4b. An asset that just passed on results is first finished, joined to its sport's one game and run nightly. A market test comes after that, never as the next step (Earl 12-25 16:05 PT).",
   "5. Earl's word moves a subject the same turn."
  ],
+ "build_freeze": {
+  "on": true,
+  "from_wave": 183,
+  "by": "Earl 12-25 17:49 PT: \"Yes I approve BC THAT SHOULD'VE BEEN HAPPENING\"",
+  "rule": "nothing new is built until what we own is joined. Only subjects with joins: true are drawn. A subject with moves: is DONE only when the code shows it. Earl alone lifts it"
+ },
  "subjects": [
   {
    "id": "S-181.1",
@@ -369,7 +375,8 @@
    "needs": [],
    "then": "works: Wave 183's blocks start from what we own. Nothing is retired without Earl's words",
    "el": "EL-10",
-   "order": 8.5
+   "order": 8.5,
+   "joins": true
   },
   {
    "id": "S-16",
@@ -410,7 +417,9 @@
    "exit": "all four stats pass; one set of minutes and one simulated game feed the game price, props, two-leg links and the rest-of-game price; it writes every night",
    "needs": [],
    "then": "only then is it put to the market again, as one input of the tree",
-   "el": "EL-10, EL-11"
+   "el": "EL-10, EL-11",
+   "joins": true,
+   "moves": "wins 7"
   },
   {
    "id": "S-19",
@@ -423,7 +432,8 @@
    "exit": "each hole is filled or closed with the reason written on the board; no new method invented where one of ours already works",
    "needs": [],
    "then": "works: the sport's next block starts from the shared version. Fails: the board says why this sport is different",
-   "el": "EL-10, EL-11"
+   "el": "EL-10, EL-11",
+   "joins": true
   },
   {
    "status": "NEXT",
@@ -433,10 +443,12 @@
    "id": "S-20",
    "order": 8.1,
    "subject": "The foundation passes its own gains on: players follow the game",
-   "today": "one NBA game, pace +3 a team: the total moves 11 to 14c, the star's points do not rise (-0.7c). On 5,831 real games points follow the team's expected points at 0.80, rebounds .47, assists .92; our shared game uses 0 (GG-2192, 12_EXPLORATORY/connection_182/)",
+   "today": "one NBA game, pace +3 a team: the total moves 11 to 14c, the star's points do not rise (-0.7c). On 5,831 real games points follow the team's expected points at 0.80, rebounds .47, assists .92; our shared game uses 0 (GG-2192, 12_EXPLORATORY/connection_182/). Hockey and baseball pass a better team price to their players; football passes 10 to 26% on receptions and yards, all of it on touchdowns (nudge_other_sports.py; football's own rate on real games not measured yet)",
    "exit": "one nudge at the bottom moves every price that should move, in all four sports, and a check fails when one does not",
    "needs": [],
-   "then": "works: S-21 may start. Fails: cells are not joined to a game that is wrong inside"
+   "then": "works: S-21 may start. Fails: cells are not joined to a game that is wrong inside",
+   "joins": true,
+   "moves": "test tests/test_the_game_reaches_every_price.py"
   },
   {
    "status": "NEXT",
@@ -451,7 +463,9 @@
    "needs": [
     "S-20"
    ],
-   "then": "works: one improvement reaches every cell the same night. Fails: the cells that got worse are named and stay on the old model"
+   "then": "works: one improvement reaches every cell the same night. Fails: the cells that got worse are named and stay on the old model",
+   "joins": true,
+   "moves": "cells 91"
   },
   {
    "status": "NEXT",
@@ -466,7 +480,9 @@
    "needs": [
     "S-21"
    ],
-   "then": "works: a leaf that fills badly loses its arm by itself. Fails: say how many fills it needs"
+   "then": "works: a leaf that fills badly loses its arm by itself. Fails: say how many fills it needs",
+   "joins": true,
+   "moves": "fills 5"
   },
   {
    "status": "NEXT",
@@ -481,7 +497,9 @@
    "needs": [
     "S-20"
    ],
-   "then": "works: better maths lands once and is used everywhere. Fails: the step that did not help is named"
+   "then": "works: better maths lands once and is used everywhere. Fails: the step that did not help is named",
+   "joins": true,
+   "moves": "quant 36"
   }
  ],
  "tickets": [
