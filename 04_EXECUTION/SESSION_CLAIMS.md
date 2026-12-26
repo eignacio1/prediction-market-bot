@@ -2056,3 +2056,4 @@
 | 2026-12-26T08:19:15Z | W183.2 | W183.2 — ACROSS: GAME-LINE CELLS ASK THE GAME AND START FROM THEIR NEIGHBOURS. FOR D6 |
 | 2026-12-26T08:19:36Z | W183.6 | W183.6 — BACK UP: FILLS AND COSTS CHANGE WHAT A CHOICE IS WORTH. FOR E1 |
 | 2026-12-26T08:19:32Z | W183.5 | W183.5 — ONE LINE, MANY STRUCTURES, ONE BUDGET. FOR E2 |
+| 2026-12-26T10:04:54Z | W183.3 | MERGED: NO — branch `session/20261226T081900Z-w183-3-players` awaiting merge (HEAD cd99151 not on origin/main) — 24 prop, parlay and team-total cells have choices; none armed; parlay gap traced to engine joint; switch OFF; PR #955 |
