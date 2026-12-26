@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shlex
 import subprocess
@@ -42,7 +43,8 @@ INVARIANT_TESTS = [
 
 
 def sh(cmd: str, timeout: int = 600) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+    return subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True, timeout=timeout,
+                          env={**os.environ, "PYTHONPATH": "src:."})   # CI's path: a shell with tests/ on it hid a bad import (W181)
 
 
 def guard_steps() -> list[str]:

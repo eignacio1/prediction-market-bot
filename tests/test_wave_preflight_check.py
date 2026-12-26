@@ -213,3 +213,16 @@ def test_from_wave_183_a_model_block_carries_the_windows_pilot_and_the_skill_cha
     assert not any("PILOT" in x or "CHAIN" in x for x in shape_findings(b.format(good)))
     assert any("CHAIN" in x for x in shape_findings(b.format(good.replace("diagnose M3 > ", ""))))
     assert not any("PILOT" in x for x in shape_findings(b.replace("PURPOSE: DEPTH D4 (NBA)", "PURPOSE: BREADTH B4").format("")))
+
+
+def test_from_wave_183_nothing_new_is_built_and_every_block_changes_a_decision():
+    """Operator 12-25 17:49 PT. The 11-30 cohesion rule died as a line that accepted "none"."""
+    from scripts.wave_preflight_check import shape_findings, structure_findings
+    b = "### W183.1 - x\n```\nW183.1 - DEPTH\nBACKLOG: {}\n{}SUBJECT: X\nBET TEST: none\nEND OF BLOCK\n```\n"
+    good = "DECIDES DIFFERENTLY: the NBA points cells at T1 and T2; shown on one game of the slate\n"
+    assert any("frozen" in f for f in shape_findings(b.format("S-13", good)))
+    f = shape_findings(b.format("S-20", good))
+    assert not any("frozen" in x or "DECIDES" in x for x in f)
+    assert any("DECIDES" in x for x in shape_findings(b.format("S-20", "")))
+    none = GOOD_HEADER.replace("block 1 wires the rows into the tree.", "none this wave, nothing was ready.")
+    assert any("connects nothing" in x for x in structure_findings(none + b.format("S-20", good)))

@@ -982,3 +982,12 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** the 10 cells added in W180.6 read the shared game but their arm is fixed at no bet, so 0 of 91 decide on it. The window had counted "reads" as "uses".
 - **Also:** the window approved pace work on the NBA total (182.2, 182.7) without checking that a better total reaches the players. It does not (GG-2192).
 - **Fix:** `scripts/connection_map.py` counts decisions, not readers; the test refuses a drop; every terminal's brief prints the four numbers.
+
+## W180 - 2026-12-26 02:00Z (SW-12) - answered the cohesion directive with another report, and built over SW-11's advice
+- **What:** W74 (SW-10) says cohesion is wired, not reported. Tonight the window's first answer was a map. SW-11's written advice to this window was "switch on what's already built before building more"; Waves 171 to 182 mostly built more, OFF.
+- **Cause:** a block may finish at "passed, off", and a new window inherits documents instead of one running thing to change.
+- **Fix:** open, with Earl: a block is finished only when the running decision has changed.
+
+## W181 - 2026-12-26 02:10Z (SW-12) - pushed a test CI could not load
+- **What:** `tests/test_follow_game.py` imported a sibling by bare name. The window's shell had `tests` on PYTHONPATH, so prepush said CLEAN and the full suite failed on main (605464ff6). The fix it tests was sound.
+- **Fix:** the import, and `prepush_check.py` now runs everything on CI's path whatever the shell holds.
