@@ -118,4 +118,5 @@ def stamp(home: str, away: str, as_of: datetime, doc: Optional[dict] = None) -> 
         return {"game_rating": f"not computed: {type(e).__name__}"}
     if got is None:
         return {"game_rating": "no rating for this game at this time"}
-    return {"game_rating": f"margin {got['margin']:+.2f} total {got['total']:.2f} (home {home}; qb {got['home_qb']} / {got['away_qb']}; built {got['built']})"}
+    return {"game_rating": f"margin {got['margin']:+.2f} total {got['total']:.2f} (home {home}; qb {got['home_qb']} / {got['away_qb']}; built {got['built']})",
+            "game_rating_margin": f"{got['margin']:.3f}"}                       # W182.3: the number own_centre.py reads

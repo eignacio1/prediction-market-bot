@@ -44,7 +44,8 @@ def test_only_capture_install_can_change_the_box():
            "nba_late_reprice_install", "nba_late_reprice_uninstall", "engine_vs_kalshi_nightly_install", "engine_vs_kalshi_nightly_uninstall"}   # W178.4
     assert own <= writers
     writers -= own
-    assert writers == {"board_near_start_install", "board_near_start_uninstall",   # W181.5, not run
+    assert writers == {"parlay_log_install", "parlay_log_uninstall",   # W182.5, not run
+                       "board_near_start_install", "board_near_start_uninstall",   # W181.5, not run
                        "t4_mlb_stop", "capture_install", "capture_uninstall", "source_capture_install", "source_capture_uninstall",
                        "archive_cron_install", "archive_cron_uninstall", "engine_arm_orders_install", "engine_arm_orders_uninstall",
                        "nba_engine_cron_install", "nba_engine_cron_uninstall",

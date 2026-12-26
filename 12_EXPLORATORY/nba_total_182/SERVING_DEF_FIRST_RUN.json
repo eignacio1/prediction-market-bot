@@ -1,0 +1,18 @@
+{
+ "refit_14d, level_on_adjusted": {
+  "all": 18.715,
+  "s2022": 18.133
+ },
+ "refit_14d, level_on_plain": {
+  "all": 18.715,
+  "s2022": 18.126
+ },
+ "frozen_at_start, level_on_adjusted": {
+  "all": 18.734,
+  "s2022": 18.153
+ },
+ "frozen_at_start, level_on_plain": {
+  "all": 18.735,
+  "s2022": 18.155
+ }
+}

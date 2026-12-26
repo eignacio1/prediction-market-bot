@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import math
+import os
 from bisect import bisect_right
 from datetime import date
 from pathlib import Path
@@ -20,6 +21,24 @@ FEATURES = ("last", "rank1", "rank2", "out", "doubtful", "questionable", "dnp", 
             "off_chart", "wk1_last", "wk1_rank1", "dead_last", "dead_rank2")
 PRACTICE = {"Did Not Participate In Practice": "dnp", "Limited Participation in Practice": "limited"}
 PRIOR_FEATURES = ("const", "round1", "round23", "round47", "experience", "age")
+
+
+STARTER_SWITCH = "PM_NFL_STARTER_FIX"     # GG-2191: nflverse games.csv names the wrong starting passer in some team-games
+CORRECTIONS = Path(__file__).resolve().parents[3] / "data" / "reference" / "nfl_starter_corrections.csv"
+
+
+def corrected_starters(games, code, path: Path | None = None):
+    """``games`` with ``home_qb_id`` / ``away_qb_id`` put right from the corrections file (game_id, team, listed_id, true_id), only where
+    the table still names ``listed_id``. Switch off (default): the same object back. Switch on with no file: raises."""
+    if str(os.environ.get(STARTER_SWITCH, "")).lower() not in ("1", "true", "on", "yes"):
+        return games
+    fix = {(r["game_id"], code(r["team"])): (r["listed_id"], r["true_id"]) for r in _rows(path or CORRECTIONS)}
+    out = games.copy()
+    for side in ("home", "away"):
+        col = f"{side}_qb_id"
+        out[col] = [fix[(g, code(t))][1] if fix.get((g, code(t)), ("",))[0] == q else q
+                    for g, t, q in zip(out.game_id, out[f"{side}_team"], out[col])]
+    return out
 
 
 def features(*, last: bool, rank: int | None, status: str, practice: str, returning: bool, share: float, week: int, dead: bool) -> dict:
@@ -73,6 +92,7 @@ class Sources:
     def __init__(self, d: Path, games, code):
         self.code = code
         self.starts: dict = {}          # team -> [(day, season, passer)] completed games
+        games = corrected_starters(games, code)
         for r in games[games.home_score.notna()].sort_values("day").itertuples():
             for team, q in ((r.home_team, r.home_qb_id), (r.away_team, r.away_qb_id)):
                 if isinstance(q, str):

@@ -1,0 +1,7 @@
+# BEGIN W182.5 PARLAY LOG
+# W182.5 -- one pass a night over the parlay tickets people bought or are offered: price paid, leg quotes, our price, the independent price.
+# Public reads only (<= 600 calls at 5 a second); no order, stake or kelly. NOT INSTALLED: PAUSED in the registry until parlay_log_install
+# runs (operator approves it by name). 09:50Z: after the night's games, clear of the board runs at 07:05Z and 14:30Z. Skips itself under
+# 280 MB free or 1 GB disk; under 1 MB of rows a night.
+50 9 * * * ( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 15 timeout 1800 /opt/prediction-market-bot/venv/bin/python scripts/run_parlay_log.py >> logs/parlay_log.log 2>&1 ) 9>/tmp/parlay_log.lock
+# END W182.5 PARLAY LOG

@@ -1769,6 +1769,21 @@ mirrors = ["deploy/cron.mem_sample"]
 command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot /opt/prediction-market-bot/venv/bin/python scripts/mem_sample.py >> logs/mem_sample.err 2>&1 ) 9>/tmp/mem_sample.lock"
 
 [[component]]
+key = "cron|50 9 * * *|scripts/run_parlay_log.py"
+kind = "cron"
+source = "deploy/cron.parlay_log"
+status = "paused"
+reviewed = true
+purpose = "W182.5: one nightly log of the parlay tickets of two to four legs that traded or show an ask: price paid, each leg's quote, our price from the tested pair links, the independent price, fee, a status per pair and per ticket. Public reads only: no order, position, stake or kelly. PAUSED until parlay_log_install runs (not approved)."
+pillar = "BREADTH"
+writes = ["logs/parlay_log.log", "exp_output/PARLAY_LOG/"]
+alarm = "staleness: SURFACE BUDGET goes RED if logs/parlay_log.log is older than 30h once installed; a run that skips for memory or disk prints why on that line"
+max_age_h = "30"
+schedule = "50 9 * * *"
+mirrors = ["deploy/cron.parlay_log"]
+command = "( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 15 timeout 1800 /opt/prediction-market-bot/venv/bin/python scripts/run_parlay_log.py >> logs/parlay_log.log 2>&1 ) 9>/tmp/parlay_log.lock"
+
+[[component]]
 key = "cron|9-59/10 * * * *|scripts/run_board_near_start.py"
 kind = "cron"
 source = "deploy/cron.board_near_start"
@@ -1791,7 +1806,7 @@ status = "paused"
 reviewed = true
 purpose = "W168.1: the schedule for scripts/board_draws_produce.py and scripts/run_board_challenger.py (NFL, NBA, NHL next slate), one step per process under big_lock, a memory floor and its own MemoryMax. Sets PM_BOARD_CHALLENGER=on and PM_BOARD_PROP_SHAPES=on for its own steps. Each sport gets one price-archive pass first (venue key from .env). Challenger only: no order, sizing or kelly. HELD 12-23: not installed with the other two lines (memory clash at 11:25Z), waits for W175.3. PAUSED until board_engines_install runs (operator approved by name 12-21 18:36 PT)."
 pillar = "BREADTH"
-writes = ["logs/board_engines.log", "exp_output/BOARD_ENGINES/RUNS.jsonl", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl", "exp_output/PRICE_ARCHIVE/"]
+writes = ["logs/board_engines.log", "exp_output/BOARD_ENGINES/RUNS.jsonl", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl", "exp_output/BOARD_OWN_CENTRE/", "exp_output/PRICE_ARCHIVE/"]
 alarm = "staleness: SURFACE BUDGET goes RED if logs/board_engines.log is older than 26h once installed; a failed sport is a status=failed:* line in RUNS.jsonl, read with board_engines_read"
 max_age_h = "26"
 schedule = "0 11 * * *"
@@ -1806,7 +1821,7 @@ status = "live"
 reviewed = true
 purpose = "W169.4: added pass of run_board_engines.py at 5 7 * * * so tips before 15Z and 19-23Z get a pre-game band (see the 0 11 entry). Challenger only: no order, sizing or kelly. INSTALLED 2026-12-23T20:19Z."
 pillar = "BREADTH"
-writes = ["logs/board_engines.log", "exp_output/BOARD_ENGINES/RUNS.jsonl", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl", "exp_output/PRICE_ARCHIVE/"]
+writes = ["logs/board_engines.log", "exp_output/BOARD_ENGINES/RUNS.jsonl", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl", "exp_output/BOARD_OWN_CENTRE/", "exp_output/PRICE_ARCHIVE/"]
 alarm = "staleness: SURFACE BUDGET goes RED if logs/board_engines.log is older than 26h once installed; a failed sport is a status=failed:* line in RUNS.jsonl, read with board_engines_read"
 max_age_h = "26"
 schedule = "5 7 * * *"
@@ -1821,7 +1836,7 @@ status = "live"
 reviewed = true
 purpose = "W169.4: added pass of run_board_engines.py at 30 14 * * * so tips before 15Z and 19-23Z get a pre-game band (see the 0 11 entry). Challenger only: no order, sizing or kelly. INSTALLED 2026-12-23T20:19Z."
 pillar = "BREADTH"
-writes = ["logs/board_engines.log", "exp_output/BOARD_ENGINES/RUNS.jsonl", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl", "exp_output/PRICE_ARCHIVE/"]
+writes = ["logs/board_engines.log", "exp_output/BOARD_ENGINES/RUNS.jsonl", "exp_output/BOARD_DRAWS/", "exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl", "exp_output/BOARD_OWN_CENTRE/", "exp_output/PRICE_ARCHIVE/"]
 alarm = "staleness: SURFACE BUDGET goes RED if logs/board_engines.log is older than 26h once installed; a failed sport is a status=failed:* line in RUNS.jsonl, read with board_engines_read"
 max_age_h = "26"
 schedule = "30 14 * * *"
@@ -1836,7 +1851,7 @@ status = "paused"
 reviewed = true
 purpose = "W160.1: the ONE engine-price challenger runner. Reads shadow rows + each sport's GameDraws store, records the router's arm on the serving p beside the engine p (Kelly 0, no orders). Default OFF (PM_BOARD_CHALLENGER); the window switches it on, one sport at a time."
 pillar = "DEPTH"
-writes = ["exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl"]
+writes = ["exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl", "exp_output/BOARD_OWN_CENTRE/"]
 alarm = "none here: its schedule, alarm and max_age_h are on the run_board_engines.py entry (W168.1); this entry is the hand-run form"
 schedule = "manual"
 mirrors = []
@@ -1880,7 +1895,7 @@ status = "paused"
 reviewed = true
 purpose = "W161.3: the board-mode run of the one challenger runner: a row for every open ticker of the slate that the ticker grammar prices, serving_p None, engine route only (the fast lane for families with no serving price). Default OFF (PM_BOARD_CHALLENGER)."
 pillar = "DEPTH"
-writes = ["exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl"]
+writes = ["exp_output/BOARD_CHALLENGER/BOARD_CHALLENGER.jsonl", "exp_output/BOARD_OWN_CENTRE/"]
 alarm = "none until installed. Proposed: alarm when the run summary reports errors > 5% of rows; max_age_h 26"
 max_age_h = "26"
 schedule = "manual; proposed daily 21:50Z, 30 min after the producer"

@@ -1957,6 +1957,7 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix:** none made. Fit `k` (or a negative score-effect term) on the atlas target with a held-out check, and give the period split a game-state dependence; `12_EXPLORATORY/joint_structure/atlas_nhl.py` is the measurement.
 **Close when:** home x away and the period pairs read inside their realised intervals on a held-out season with team-goal marginals unchanged.
 **Measure:** DEPTH D4 (NHL joint structure of team and period goals).
+**2026-12-25 (W182.4):** behind `PM_NHL_ENDGAME` (OFF) with the 181.3 period tilt, home x away and all three period pairs read inside their 90% ranges on 2025-26 (`12_EXPLORATORY/nhl_182/RESULT_W182_4.md`). Stays OPEN: goal margins change on purpose and nothing is switched on.
 
 ### GG-2091 — NBA player points over-link to the team total and teammates' points are too negative; the latent-scale route that closes it breaks marginals (found by W161.4)
 **Status:** OPEN · **Severity:** LOW
@@ -2166,3 +2167,17 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** 7.0 GB `exp_output/` and 3.2 GB `logs/` on the box (disk_read 12-26 06:59Z). No backup in `deploy/`, `scripts/ops/`, the runtime registry or the ops documents; OBSERVABILITY.md puts one in "Phase 8". GG-206 raised it in August for one file. Rows logged before a game cannot be made again. Whether the provider keeps a snapshot is not visible from here.
 **Next:** a weekly compressed pull to the operator's Mac ($0), checked by restoring one file; first copy as its own small block.
 **Close when:** a dated copy exists off the box, one ledger has been restored from it and matched, and a missed copy is an alarm.
+
+### GG-2193 — the paused baseball in-game loop still holds memory on the server
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · W182.6 · **Pillar:** PLUMBING (RUNNING R1)
+**What:** `t4-mlb.service` is `paused` in the registry since 2026-12-09 (operator-approved 12-08 22:14 PT), but the `t4_mlb_stop` box task has no request and no result file, and `run_t4_mlb_live.py` is in the 12-24 memory sample at 46 to 114 MB. The pause changes what the deploy scripts print; it does not stop the process. Box not inspected directly.
+**Fix:** the window files `t4_mlb_stop` (outside 16Z-04Z) and reads the result.
+**Close when:** the box readback shows the service inactive and disabled.
+
+### GG-2198 — the main checkout's git store has 78,979 loose objects and the project page takes 38 s to build on the operator's Mac
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-25 · W182.7 · **Pillar:** PLUMBING
+**What:** `git count-objects -v` shows 78,979 loose objects (2.87 GiB) and 238 leftover `tmp_*` files; the data volume is 98% full (26 GiB free). `generate_project_state.py` spends 29 s of 38 s in 44 `git` calls, so `test_project_served_with_back_link_and_cached` (30 s client limit) failed here on a branch that does not touch it.
+**Fix:** test limit raised to 120 s (W182.7). The git store is not repacked: it is shared by every worktree and a session was not the place to rewrite it.
+**Close when:** the store is repacked with no other session running and the generator builds in under 10 s.

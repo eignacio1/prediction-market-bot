@@ -1323,6 +1323,20 @@ seen = "late re-price 12-25, 4 of 4 games; morning run 0 of 5"
 next = ["rest-of-game price", "parlay legs", "the tree"]
 
 [[built]]
+id = "nba_total"
+sport = "NBA"
+does = "Game total from possessions, points per possession and tonight's players"
+better = "misses by 18.31 points; today's total 18.48 (3,642 games, seasons opened twice)"
+verdict = "passed"
+skills = ["who plays"]
+switch = ["PM_NBA_TOTAL_V2"]
+modules = ["nba_engine/total_v2"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py"]
+result = "12_EXPLORATORY/nba_total_182/RESULT_W182_7.md"
+seen = "never run on the box"
+next = ["player price", "rest-of-game price"]
+
+[[built]]
 id = "nba_morning_price"
 sport = "NBA"
 does = "The same price before the injury report is out"
@@ -1469,6 +1483,19 @@ result = "12_EXPLORATORY/nfl_passer_181/RESULT_W181_2.md"
 next = ["a scheduled weekly build (the file is built by hand, weeks 16 and 17 so far)", "player prices", "corrected starters (GG-2191, 182.3)"]
 
 [[built]]
+id = "nfl_own_centre"
+sport = "NFL"
+does = "A second price for every market, from our own margin and the market's total"
+better = "not shown: our margin misses by 12.73, the close by 12.41; logging is how we learn"
+verdict = "not proven"
+skills = ["form"]
+switch = ["PM_NFL_OWN_CENTRE"]
+modules = ["board_draws/own_centre"]
+readers = ["src/prediction_market_bot/board_draws/challenger.py"]
+result = "12_EXPLORATORY/nfl_182/RESULT_W182_3.md"
+next = ["switch it on", "score it against the market's price through the playoffs"]
+
+[[built]]
 id = "nfl_player_price"
 sport = "NFL"
 does = "Targets, catches and yards from usage, then rate"
@@ -1572,20 +1599,20 @@ switch = ["PM_NHL_SHAPE_V2"]
 modules = ["nhl_engine/spread_shrink"]
 readers = ["src/prediction_market_bot/nhl_engine/board_draws_v1.py"]
 result = "12_EXPLORATORY/nhl_181/RESULT_W181_3.md"
-next = ["totals (182.4)", "parlays (182.5)"]
+next = ["totals: done by the last-five-minutes model (nhl_endgame)", "parlays (182.5)"]
 
 [[built]]
 id = "nhl_endgame"
 sport = "NHL"
 does = "The last five minutes by score: the empty net"
-better = "home by two or more: real 32.7%, ours today 27.5%, this 31.4%"
+better = "home by two or more: real 32.7%, shipped 27.5%, this 31.4% (pilot); 2025-26 goal-spread log loss -0.0046 a line, totals -0.0009, winner unchanged"
 verdict = "passed"
 skills = ["shape"]
-switch = []
+switch = ["PM_NHL_ENDGAME"]
 modules = ["nhl_engine/late_game"]
-readers = []
-result = "12_EXPLORATORY/nhl_endgame_182/pilot.json"
-next = ["the hockey board: proven in Wave 98, never wired (182.4)"]
+readers = ["src/prediction_market_bot/nhl_engine/board_draws_v1.py"]
+result = "12_EXPLORATORY/nhl_182/RESULT_W182_4.md"
+next = ["switch on: needs the player-leg links measured on these draws (pairs are refused until then)"]
 
 [[built]]
 id = "mlb_game_price"
@@ -1615,16 +1642,29 @@ next = ["the server, before Opening Day (S-12)"]
 
 [[built]]
 id = "parlay_pairs"
-sport = "NBA, NFL"
-does = "What two legs together are worth"
-better = "beats multiplying on 12 of the 20 most bought pairs; three and four legs unproven"
+sport = "NBA, NFL, NHL"
+does = "What two, and in NFL and NHL three, same-game legs together are worth"
+better = "beats multiplying: NFL 8 pairs, NBA 4, NHL 4; three legs with a strong pair beat it in NFL and NHL (3 of 7 kinds do not alone); NBA three legs untestable"
 verdict = "passed"
 skills = ["links"]
 switch = ["PM_POG_PAIR_PRICE"]
 modules = ["board_draws/pairs"]
-readers = ["scripts/run_pot_of_gold.py"]
-result = "12_EXPLORATORY/parlay_181/RESULT_W181_6.md"
-next = ["a nightly log (182.5)", "NHL", "MLB"]
+readers = ["scripts/run_pot_of_gold.py", "scripts/run_parlay_log.py"]
+result = "12_EXPLORATORY/parlay_182/RESULT_W182_5.md"
+next = ["MLB", "NBA three legs once its sets can be tested"]
+
+[[built]]
+id = "parlay_log"
+sport = "NBA, NFL, NHL"
+does = "Logs every two to four leg ticket people bought that night: price paid, our price, independent price, ask and a status"
+better = "one past night a sport replayed (NFL 223, NBA 67, NHL 33 rows; peak 60 MB); nothing yet on what buyers overpay"
+verdict = "tool"
+skills = ["links"]
+switch = []
+modules = []
+readers = ["scripts/run_parlay_log.py"]
+result = "12_EXPLORATORY/parlay_182/RESULT_W182_5.md"
+next = ["install parlay_log_install once the disk gate allows (GG-2049)", "overpay by ticket kind after a month"]
 
 [[built]]
 id = "near_start_look"
@@ -1734,3 +1774,17 @@ files = ["src/prediction_market_bot/run_t4_mlb_live.py"]
 readers = ["deploy/t4-mlb.service"]
 result = "02_ARCHITECTURE_DESIGN/EXECUTION_BANDS.md"
 next = ["the new baseball price as its start"]
+
+[[built]]
+id = "board_low_mem"
+sport = "ALL"
+does = "Switch that lets the board run (draws and facts) keep less in memory, same rows"
+better = "Mac only: hockey players 298.5 to 147.3 MB, facts 161/191/182 to 102/110/139 MB (NBA/NHL/NFL); server not measured"
+verdict = "not proven"
+skills = []
+switch = ["PM_BOARD_LOW_MEM"]
+modules = []
+files = ["scripts/run_board_engines.py", "scripts/run_board_challenger.py", "scripts/board_draws_produce.py"]
+readers = []
+result = "12_EXPLORATORY/server_room_182/RESULT_W182_6.md"
+next = ["in-game jobs that hit the same memory wall"]

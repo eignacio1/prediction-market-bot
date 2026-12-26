@@ -1,0 +1,10 @@
+26DEC26CININD: ties before 58, after 0; our margin -5.02 (home edge 1.74 removed); home wins 0.234 on the games, 0.343 at our margin; ESS 8785
+26DEC26WASMIN: ties before 55, after 0; our margin +4.75 (home edge 1.74 removed); home wins 0.734 on the games, 0.659 at our margin; ESS 12600
+26DEC27ARINO: ties before 52, after 0; our margin +4.12 (home edge 1.74 removed); home wins 0.711 on the games, 0.643 at our margin; ESS 13646
+26DEC27CARPIT: ties before 57, after 0; our margin -3.81 (home edge 1.74 removed); home wins 0.407 on the games, 0.358 at our margin; ESS 14016
+26DEC27CLEBAL: ties before 75, after 0; our margin -0.10 (home edge 1.74 removed); home wins 0.594 on the games, 0.500 at our margin; ESS 14465
+26DEC27JACDAL: ties before 83, after 0; our margin -5.20 (home edge 1.74 removed); home wins 0.375 on the games, 0.336 at our margin; ESS 6755
+26DEC27LACMIA: ties before 68, after 0; our margin -1.29 (home edge 1.74 removed); home wins 0.343 on the games, 0.481 at our margin; ESS 13721
+26DEC27NENYJ: ties before 76, after 0; our margin -0.79 (home edge 1.74 removed); home wins 0.590 on the games, 0.493 at our margin; ESS 14313
+26DEC27SFKC: ties before 80, after 0; our margin -3.08 (home edge 1.74 removed); home wins 0.408 on the games, 0.404 at our margin; ESS 14707
+26DEC27TBATL: ties before 68, after 0; our margin -3.29 (home edge 1.74 removed); home wins 0.414 on the games, 0.389 at our margin; ESS 14366

@@ -32,6 +32,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from run_board_engines import low_mem  # noqa: E402  (stdlib only)
+
+low_mem()                                                  # W182.6: before any pyarrow import
+
 from prediction_market_bot.board_draws import producers as PR  # noqa: E402
 from prediction_market_bot.board_draws import store  # noqa: E402
 from prediction_market_bot.board_draws.store import iso_z  # noqa: E402
