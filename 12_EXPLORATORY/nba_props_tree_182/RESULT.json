@@ -1,0 +1,380 @@
+{
+ "counts": {
+  "rows": 16844,
+  "games": 1095,
+  "quoted_240": 14169,
+  "quoted_60": 15199,
+  "quoted_30": 15314,
+  "settle_missing": 0,
+  "settle_fraction": 664,
+  "quoted_by_block": {
+   "0": 621,
+   "1": 1472,
+   "2": 2210,
+   "3": 2642,
+   "4": 3303,
+   "5": 3921
+  }
+ },
+ "strike_distance_from_50c": {
+  "0.5": 0.075,
+  "0.75": 0.135,
+  "0.9": 0.21
+ },
+ "weight": {
+  "judged": {
+   "w": 0.3619,
+   "lo": 0.2362,
+   "hi": 0.4907,
+   "se": 0.065,
+   "p": 2.596780457967577e-08,
+   "b_mid": 1.0175,
+   "quotes": 13667,
+   "games": 1021
+  },
+  "without_179_games": {
+   "w": 0.3169,
+   "lo": 0.1828,
+   "hi": 0.452,
+   "se": 0.0694,
+   "p": 4.903215921305039e-06,
+   "b_mid": 0.9804,
+   "quotes": 12074,
+   "games": 894
+  },
+  "games_179_only": {
+   "w": 0.688,
+   "lo": 0.3602,
+   "hi": 1.0141,
+   "se": 0.1672,
+   "p": 3.88009058694871e-05,
+   "b_mid": 1.3087,
+   "quotes": 1593,
+   "games": 127
+  },
+  "regular": {
+   "w": 0.4219,
+   "lo": 0.2856,
+   "hi": 0.5598,
+   "se": 0.0707,
+   "p": 2.461835638319247e-09,
+   "b_mid": 0.9887,
+   "quotes": 11270,
+   "games": 936
+  },
+  "playoffs": {
+   "w": 0.1532,
+   "lo": -0.1324,
+   "hi": 0.4482,
+   "se": 0.1463,
+   "p": 0.2949441892565371,
+   "b_mid": 1.067,
+   "quotes": 2397,
+   "games": 85
+  },
+  "mid_at_60": {
+   "w": 0.2877,
+   "lo": 0.1678,
+   "hi": 0.4006,
+   "se": 0.0593,
+   "p": 1.2245204231882473e-06,
+   "b_mid": 0.9934,
+   "quotes": 14661,
+   "games": 1046
+  },
+  "mid_at_30": {
+   "w": 0.2497,
+   "lo": 0.131,
+   "hi": 0.3693,
+   "se": 0.0607,
+   "p": 3.89720686059493e-05,
+   "b_mid": 0.9993,
+   "quotes": 14777,
+   "games": 1055
+  },
+  "by_stat": {
+   "points": {
+    "w": 0.3208,
+    "lo": 0.1287,
+    "hi": 0.5083,
+    "se": 0.0968,
+    "p": 0.0009231766361085012,
+    "b_mid": 1.0767,
+    "quotes": 4710,
+    "games": 979,
+    "p_holm": 0.00277
+   },
+   "rebounds": {
+    "w": 0.3218,
+    "lo": 0.0716,
+    "hi": 0.5653,
+    "se": 0.1271,
+    "p": 0.011361288003246697,
+    "b_mid": 0.8826,
+    "quotes": 3652,
+    "games": 947,
+    "p_holm": 0.02272
+   },
+   "assists": {
+    "w": -0.0825,
+    "lo": -0.3324,
+    "hi": 0.1634,
+    "se": 0.1291,
+    "p": 0.522756215031398,
+    "b_mid": 0.8221,
+    "quotes": 2857,
+    "games": 912,
+    "p_holm": 0.52276
+   },
+   "threes": {
+    "w": 0.9778,
+    "lo": 0.6962,
+    "hi": 1.2546,
+    "se": 0.1416,
+    "p": 5.088856016040057e-12,
+    "b_mid": 1.1411,
+    "quotes": 2448,
+    "games": 820,
+    "p_holm": 0.0
+   }
+  }
+ },
+ "blend": {
+  "weights_by_block": {
+   "0": 0.2837,
+   "1": 0.2981,
+   "2": 0.3152,
+   "3": 0.3698,
+   "4": 0.3899,
+   "5": 0.4287
+  },
+  "logloss_mid": 0.67154,
+  "logloss_blend": 0.67005,
+  "logloss_v2_alone": 0.67684,
+  "blend_minus_mid": {
+   "mean": -0.00149,
+   "lo": -0.0028,
+   "hi": -0.00019,
+   "rows": 13667,
+   "games": 1021
+  },
+  "weight_for_logging": 0.3443
+ },
+ "by_spread": {
+  "2c_or_less": {
+   "weight": {
+    "w": 0.0893,
+    "lo": -0.1366,
+    "hi": 0.3163,
+    "se": 0.1142,
+    "p": 0.4342262264816109,
+    "b_mid": 1.0173,
+    "quotes": 4488,
+    "games": 681
+   },
+   "blend_minus_mid": {
+    "mean": 0.0,
+    "lo": -0.0006,
+    "hi": 0.00059,
+    "rows": 4488,
+    "games": 681
+   }
+  },
+  "4c_or_less": {
+   "weight": {
+    "w": 0.1328,
+    "lo": -0.0411,
+    "hi": 0.3103,
+    "se": 0.0898,
+    "p": 0.13909864366863883,
+    "b_mid": 1.0276,
+    "quotes": 7826,
+    "games": 826
+   },
+   "blend_minus_mid": {
+    "mean": -5e-05,
+    "lo": -0.00082,
+    "hi": 0.00069,
+    "rows": 7826,
+    "games": 826
+   },
+   "by_stat": {
+    "points": {
+     "w": 0.0493,
+     "lo": -0.1872,
+     "hi": 0.2981,
+     "se": 0.1245,
+     "p": 0.6920843656812814,
+     "b_mid": 1.0447,
+     "quotes": 2776,
+     "games": 716
+    },
+    "rebounds": {
+     "w": 0.2828,
+     "lo": -0.0746,
+     "hi": 0.637,
+     "se": 0.1813,
+     "p": 0.11883955911363794,
+     "b_mid": 0.8994,
+     "quotes": 2093,
+     "games": 638
+    },
+    "assists": {
+     "w": -0.1883,
+     "lo": -0.5432,
+     "hi": 0.1832,
+     "se": 0.1848,
+     "p": 0.30832634302933254,
+     "b_mid": 0.9232,
+     "quotes": 1630,
+     "games": 611
+    },
+    "threes": {
+     "w": 0.5587,
+     "lo": 0.1082,
+     "hi": 0.9997,
+     "se": 0.2301,
+     "p": 0.015173430047232693,
+     "b_mid": 1.159,
+     "quotes": 1327,
+     "games": 485
+    }
+   }
+  },
+  "6c_or_less": {
+   "weight": {
+    "w": 0.0969,
+    "lo": -0.056,
+    "hi": 0.2472,
+    "se": 0.0778,
+    "p": 0.21323939310742354,
+    "b_mid": 0.9887,
+    "quotes": 10158,
+    "games": 908
+   },
+   "blend_minus_mid": {
+    "mean": -0.00026,
+    "lo": -0.00083,
+    "hi": 0.00031,
+    "rows": 10158,
+    "games": 908
+   }
+  },
+  "7c_or_more": {
+   "weight": {
+    "w": 0.7014,
+    "lo": 0.4897,
+    "hi": 0.914,
+    "se": 0.1079,
+    "p": 7.940054775442975e-11,
+    "b_mid": 1.0945,
+    "quotes": 3509,
+    "games": 824
+   },
+   "blend_minus_mid": {
+    "mean": -0.00893,
+    "lo": -0.01445,
+    "hi": -0.00354,
+    "rows": 3509,
+    "games": 824
+   }
+  }
+ },
+ "bar_met": true,
+ "tree": {
+  "rows": 27910,
+  "quotes": 13955,
+  "declared": {
+   "leaves_armed_by_block": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bets": 0
+  },
+  "without_our_price": {
+   "leaves_armed_by_block": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bets": 0
+  },
+  "always_over": {
+   "mean": -0.05533,
+   "lo": -0.06307,
+   "hi": -0.04744,
+   "rows": 13955,
+   "games": 1018
+  },
+  "always_under": {
+   "mean": -0.04608,
+   "lo": -0.05514,
+   "hi": -0.03742,
+   "rows": 13955,
+   "games": 1018
+  },
+  "shuffled": {
+   "runs": 20,
+   "leaf_count_mean": 0.0,
+   "runs_with_no_leaf": 20,
+   "bets_mean": 0.0,
+   "graded_net_mean": null
+  },
+  "planted_3c": {
+   "slice_quotes": 3277,
+   "net_before": -0.1173,
+   "results_flipped": 483,
+   "seeds": 50,
+   "seeds_that_bet_inside": 50,
+   "bets_inside_mean": 186.8,
+   "net_inside_when_bet": 0.073
+  },
+  "leaves_with_20_games": 346,
+  "leaves_armed_on_all_rows": 0
+ },
+ "resting": {
+  "both": {
+   "orders": 23020,
+   "fill_rate": 0.1938,
+   "net_on_fills": {
+    "mean": 0.01587,
+    "lo": 0.00147,
+    "hi": 0.03085,
+    "rows": 4462,
+    "games": 862
+   },
+   "net_on_unfilled_had_they_filled": 0.0389
+  },
+  "over": {
+   "orders": 11510,
+   "fill_rate": 0.0604,
+   "net_on_fills": {
+    "mean": -0.02987,
+    "lo": -0.06554,
+    "hi": 0.00779,
+    "rows": 695,
+    "games": 390
+   },
+   "net_on_unfilled_had_they_filled": 0.0358
+  },
+  "under": {
+   "orders": 11510,
+   "fill_rate": 0.3273,
+   "net_on_fills": {
+    "mean": 0.02431,
+    "lo": 0.00755,
+    "hi": 0.04139,
+    "rows": 3767,
+    "games": 843
+   },
+   "net_on_unfilled_had_they_filled": 0.0432
+  }
+ }
+}
