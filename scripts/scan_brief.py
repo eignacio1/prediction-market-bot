@@ -14,16 +14,20 @@ COUNT = re.compile(r"^\s*\d+ open / \d+ total")
 
 
 def brief(text: str) -> list:
-    out, head = [], ""
+    out, head, blind = [], "", {}
     for line in text.splitlines():
         if HEAD.match(line):
             head = line.split("(")[0].split(":")[0].strip()[:40]
         if COUNT.match(line):
             out.append("gaps: " + line.strip())
-        elif ALARM.search(line) and "GG-199-CLASS" not in line and not (HEAD.match(line) and not re.search(r"[1-9]\d* RED|: RED|violations", line)):
+        elif (ALARM.search(line) or ("***" in line and re.search(r"ALARM|ALERT|REFUSED", line))) and "GG-199-CLASS" not in line and not (HEAD.match(line) and not re.search(r"[1-9]\d* RED|: RED|violations", line)):
             s = line.strip()
             out.append(s[:200] if HEAD.match(line) else f"[{head}] {s[:180]}")
+        if re.search(r"UNREACHABLE|SOURCE_UNAVAILABLE|UNAVAILABLE --", line):
+            blind[head] = blind.get(head, 0) + 1
     out = list(dict.fromkeys(out))
+    if blind:        # GG-2196: a check that could not run read the same as a check that passed
+        out.insert(0, "NOT CHECKED FROM THIS MACHINE (no answer is not a pass): " + ", ".join(blind))
     return out[:LIMIT] + ([f"... {len(out) - LIMIT} more alarm lines in the full scan"] if len(out) > LIMIT else [])
 
 
