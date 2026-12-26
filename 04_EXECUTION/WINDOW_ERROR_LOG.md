@@ -1018,3 +1018,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Also:** opened a Kalshi page that put an approval card on his screen, again (W183).
 - **Fix:** 183.2 step 6 names the shared game's functions and forbids `p_yes`; every TRUTH line re-read against something actually run.
 - **And:** the pre-audit draft sat on main for a few minutes: a helper named `/tmp/queue.py` was run whenever any script in `/tmp` imported Python's own `queue`. Replaced before Earl was told the wave was ready; the queue is now compared with the audited file after every push.
+
+## W188 - 2026-12-26 21:50Z (SW-12) - told Earl parlays priced from their legs miss by under a cent against our 11, on tickets that cannot be compared
+- **What:** the .26c is on 1,635 tickets of 8+ legs that hit 2.6% (interval -1.1 to +1.9c); the 11.1c is on 125 tickets that hit 37%. The file said "different tickets"; the window repeated the pair as a finding and ranked a block on it.
+- **Also:** ranked player rate as "80% of our miss" without saying about half of that is shots going in.
+- **Fix:** 184.5 prices the same tickets both ways; 184.4 leads with the ceiling; lesson added to METHODS_LIBRARY M4; Earl told.

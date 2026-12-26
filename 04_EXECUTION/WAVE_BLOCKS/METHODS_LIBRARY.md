@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 182.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 183.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -93,6 +93,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here (W178):** pieces aimed at the same leftover error are fitted together and the sum judged; alone, two of three missed. A moving team rating did not beat the last 25 games until three-point luck was trusted less. Price an absence net of what the ratings hold; in low-scoring sports read the goals likelihood beside the winner.
 - **Learned here (W180):** shrink a player's rate to his position, not the league: most of the hockey points lean was that. Fix trips or minutes before rates. Always run a plain level shift as a comparator: baseball's better hitter model only tied it. Test player worth against the same fit on team names.
 - **Learned here (W181):** naming who plays and moving the margin are separate measures: the starter was right twice as often and the margin moved .05. When who plays is unknown, price across the likely lineups and report the loss.
+- (183.1) Push one team, not both, when measuring how much players follow the game, or blowout minutes contaminate the size.
 
 ## M3 Market microstructure and execution
 - **Discipline:** market microstructure. **Evidence standard:** net per filled contract after fee and spread, plus markouts.
@@ -138,6 +139,9 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   tested alone needs about 1,100 games to show a true 2c, 4,700 inside a big tree (W173.7).
 - **Learned here (W181):** shuffling facts within a night is not a null when some facts are the same all night and the price drifts over the season: level by night first and check the shuffled median is near zero. Plant a pattern the method must FIND, not one whose shape it is told.
 - (183 pilot) A cell learning alone from half its games predicted the other half worse than zero did (4.28c, 3.96c); starting from its neighbours, 3.24c, better in 40 of 40 halves. Never judge a thin cell alone.
+- (183.2) Score shared estimates against assuming nothing as well as against learning alone: sharing always beat alone and mostly lost to nothing.
+- (183.3) A game-clustered error on a handful of games that all won is near zero; floor it at sqrt(p(1-p)/quotes).
+- (184 prep) Two misses in cents are comparable only on the same tickets: .26c on 2.6% hitters is not better than 11c on 37% hitters.
 
 ## M5 Off-policy evaluation (Program DESK)
 - **Discipline:** causal inference and contextual bandits. **Evidence standard:** paired comparison on the same logged opportunities,
@@ -159,6 +163,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   pre-game information (W173.1-3). Games quoted 24 h out are a selected set (W172.4). A route replay with the mid as the model price
   cannot test the engine's own arm (W172.5). A tree that bets nowhere has no detectable effect: also pre-state one arm on
   every row as the yardstick (W173.1).
+- (183.6) A resting order only scales value by its fill chance, so a poor fill rate never removes a positive take; report cents added, not picks changed.
 
 ## M6 Correlated outcomes, parlays and the pot of gold
 - **Discipline:** probability (dependence modelling) and betting-market economics. **Evidence standard:** combo calibration on settled
@@ -213,6 +218,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   amount (W173.5).
 - **Learned here (W176):** a ticket-count limit misses same-game links; cap the game's simulated worst 1%.
 - **Learned here (W177):** judge a risk-cutting rule (stop, exit) against a smaller stake with the same worst night: rules that looked protective lost to it. A $1 floor on unproven picks can swamp a sizing rule; report its cost apart.
+- (183.5) Fewer legs that lean the same way raise the bad night per unit staked; the variance cut beat picking structures.
 
 ## M9 Data engineering on a 1 GB box
 - **Discipline:** systems engineering. **Evidence standard:** measured peak memory and time, on the box, per step.
@@ -257,6 +263,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - (182.1) Playoffs fall in one date block, so a playoff-only fix cannot be tested held out.
 - (182.7) A parity check between research and live code found that no official "Out" mark ever matched; run it before the judged seasons are opened.
 - (183 prep) Kalshi renumbered NBA and NFL lines between seasons (GG-2199): check outcomes against final scores before scoring anything.
+- (183.4) `weekly.run()` outputs are pinned by golden files: add readers in `main()`; a job that writes lives in `scripts/`, not `12_EXPLORATORY`.
 
 ## M11 Model risk and governance (folders 03, 08)
 - **Discipline:** model risk management. **Evidence standard:** effective challenge: someone able to say no has tried to break it, in writing.
