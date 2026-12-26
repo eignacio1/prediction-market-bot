@@ -1469,6 +1469,19 @@ result = "12_EXPLORATORY/nfl_passer_181/RESULT_W181_2.md"
 next = ["a scheduled weekly build (the file is built by hand, weeks 16 and 17 so far)", "player prices", "corrected starters (GG-2191, 182.3)"]
 
 [[built]]
+id = "nfl_own_centre"
+sport = "NFL"
+does = "A second price for every market, from our own margin and the market's total"
+better = "not shown: our margin misses by 12.73, the close by 12.41; logging is how we learn"
+verdict = "not proven"
+skills = ["form"]
+switch = ["PM_NFL_OWN_CENTRE"]
+modules = ["board_draws/own_centre"]
+readers = ["src/prediction_market_bot/board_draws/challenger.py"]
+result = "12_EXPLORATORY/nfl_182/RESULT_W182_3.md"
+next = ["switch it on", "score it against the market's price through the playoffs"]
+
+[[built]]
 id = "nfl_player_price"
 sport = "NFL"
 does = "Targets, catches and yards from usage, then rate"
