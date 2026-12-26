@@ -36,6 +36,7 @@ DUP_CEILING = {
     "injuries": (0.0005, "two duplicated injury lines in 2024"),
     "rosters": (0.07, "weekly rosters list a player twice in one week (5.9% max measured, 2002-2015)"),
     "depth_charts": (0.05, "2001-2024 weekly depth charts repeat a player in a slot (4.5% max measured)"),
+    "officials": (0.0002, "GG-2196: one official listed in two jobs in 4 games, 2005-2016 (4 of 55,303); these stopped the weekly build for 3 weeks"),
 }
 
 # Minimum rows for a completed season, per source (about 60-90% of the smallest measured season).

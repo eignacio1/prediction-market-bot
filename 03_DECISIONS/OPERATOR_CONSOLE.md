@@ -1,19 +1,20 @@
 # Operator Console
 
-> **GENERATED FILE — do not hand-patch.** Produced by `scripts/generate_operator_console.py` from `GOVERNANCE_GAP_LOG.md`'s live entries on every governance scan. Regenerated 160 open/in-progress entries into three sections, ranked by **blocks operator**, not severity. To change what appears here, fix the entry in GOVERNANCE_GAP_LOG.md or the classification regex in the generator script — never this file directly.
+> **GENERATED FILE — do not hand-patch.** Produced by `scripts/generate_operator_console.py` from `GOVERNANCE_GAP_LOG.md`'s live entries on every governance scan. Regenerated 170 open/in-progress entries into three sections, ranked by **blocks operator**, not severity. To change what appears here, fix the entry in GOVERNANCE_GAP_LOG.md or the classification regex in the generator script — never this file directly.
 
-> **Severity debt:** 11/160 live entries have no explicit severity (`UNSPECIFIED`) — sort order below is unreliable wherever it relies on severity for entries not in this backfill's scope. See GG-165.
+> **Severity debt:** 11/170 live entries have no explicit severity (`UNSPECIFIED`) — sort order below is unreliable wherever it relies on severity for entries not in this backfill's scope. See GG-165.
 
 ---
 
-## 0. Overdue for retirement (339)
+## 0. Overdue for retirement (360)
 
 Artifact CREATION (session claims, gap registration) is mechanical and enforced. Artifact RETIREMENT (archiving resolved gaps, deleting merged branches, closing register rows) is manual and gets forgotten -- it does not scale across a growing gap log and, per direct enumeration (`ls -d [0-9][0-9]_*`), **13** top-level department directories -- not the 12 this rollup's originating task assumed; `09_INTEGRATION_PATCHES` and `09_SECURITY_PRIVACY_COMPLIANCE` share the `09_` prefix. This section is filing, never adjudication: everything below is something already marked done elsewhere that hasn't been filed away yet. Nothing here is deleted or archived by generating this file (T-570, 2026-09-23).
 
 **Unarchived resolved gaps (0)** -- RESOLVED/CLOSED-AS-ARTIFACT entries still in the live GOVERNANCE_GAP_LOG.md instead of the archive (`scripts/retire_resolved_gaps.py`):
 _None currently detected._
 
-**Merged-but-undeleted local branches (33)** -- ancestors of origin/main, safe to `git branch -d` (`scripts/sweep_stray_branches.sh --execute`):
+**Merged-but-undeleted local branches (55)** -- ancestors of origin/main, safe to `git branch -d` (`scripts/sweep_stray_branches.sh --execute`):
+- `nfl-live-fix`
 - `p864`
 - `p864b`
 - `p865`
@@ -26,6 +27,7 @@ _None currently detected._
 - `pr867`
 - `pr868`
 - `session/nfl-inplay-kalshi-switch`
+- `sw12-doctrine-start`
 - `w171-land-all`
 - `w172-land-all`
 - `w173-cantfail`
@@ -39,6 +41,26 @@ _None currently detected._
 - `w177-draft`
 - `w177-land-all`
 - `w178-draft`
+- `w178-land-all`
+- `w179-add`
+- `w179-land-all`
+- `w179-muse`
+- `w179-out`
+- `w179-shape`
+- `w179-six`
+- `w180-land-all`
+- `w180-out`
+- `w180-prep`
+- `w180-review`
+- `w181-backlog`
+- `w181-fix`
+- `w181-land-all`
+- `w181-queue`
+- `w181-review`
+- `w181-rule4`
+- `w181-stall`
+- `w181-switch`
+- `w181-two`
 - `w870`
 - `w871`
 - `w872`
@@ -361,8 +383,8 @@ _None currently detected._
 - `T-1750`
 - `T-1752`
 
-**Shared main tree behind origin/main (1)** -- a session that skips the launch-isolated default (Step 0a) and works directly in the shared checkout can drift behind origin unnoticed (T-574):
-- `/home/claude/prediction-market-bot` on `main` is 80 commit(s) behind `origin/main`
+**Shared main tree behind origin/main (0)** -- a session that skips the launch-isolated default (Step 0a) and works directly in the shared checkout can drift behind origin unnoticed (T-574):
+_None currently detected._
 
 **Closed-wave fences still in ACTIVE_QUEUE.md (0)** -- pasteable code fences left under a header for a wave the Sequencing track already marks CLOSED, in violation of this file's own stated rule (T-574, found by hand during Wave 33 recovery):
 _None currently detected._
@@ -386,7 +408,7 @@ Something is silently wrong right now — a HALT, an undetected blind spot, a co
 
 ---
 
-## 3. What is accruing and its clock (157)
+## 3. What is accruing and its clock (167)
 
 Open, tracked, not currently blocking Earl and not flagged as actively broken — but still open, and the clock (epoch resets, n* thresholds, re-check triggers) keeps running. Default bucket: absence of blocked/broken signal, not absence of importance.
 
@@ -396,7 +418,9 @@ Open, tracked, not currently blocking Earl and not flagged as actively broken �
 - **[GG-2049]** Box disk 74% and growing 0.5 %/day: the install budget gate now refuses every new install (projected 89-93% in 30 days vs 80%) — `OPEN` · severity `HIGH`
 - **[GG-2169]** readers that look only in `PREGAME_SHADOW` never see NHL, and the frozen H-POOLED-1 scorer is one of them — `OPEN` · severity `HIGH`
 - **[GG-2172]** the live NBA engine asks "who is out?" about last season's rosters — `OPEN` · severity `HIGH`
-- **[GG-2175]** the NBA props demo orders never placed one: the engine's rows are labelled NBAENG and the pick accepts only NBA — `OPEN` · severity `HIGH`
+- **[GG-2192]** in the shared NBA game a player's points do not follow the game's pace — `OPEN` · severity `HIGH`
+- **[GG-2194]** 15 NBA cells stopped after the 12-24 slate because their schedule ran out, and the alarm read the same schedule — `OPEN` · severity `HIGH`
+- **[GG-2196]** the weekly football store build failed three weeks running, so the football engine priced weeks 14-16 on matchups through week 12 — `OPEN` · severity `HIGH`
 - **[GG-253]** No NFL C1 ingestion module exists; the only generic `team_stats_store.py` is NBA-shaped (`plus_minus`-derived) and not usable as an NFL feature source — `PARTIALLY RESOLVED` · severity `HIGH`
 - **[GG-254]** No moneyline/categorical-outcome settlement logic exists anywhere in `src/`, for any sport; `paper_trader.py::settle_position()`'s threshold-crossing model cannot express a game-winner outcome — `PARTIALLY RESOLVED` · severity `HIGH`
 - **[GG-255]** `measurement_stake.py` defines all nine ADR-0058 T1 game-market cells but has exactly one real importer codebase-wide (an audit tool); no run script or cron entry exists for any T1 game-market cell, NFL or MLB — `LIKELY RESOLVED` · severity `HIGH`
@@ -450,6 +474,13 @@ Open, tracked, not currently blocking Earl and not flagged as actively broken �
 - **[GG-2176]** the NBA lineup reader drops every row of Muse's current file — `OPEN` · severity `MEDIUM`
 - **[GG-2180]** the v3 lineup rating was fitted knowing who did not play — `OPEN` · severity `MEDIUM`
 - **[GG-2181]** the NBA props roster keeps traded and long-gone players on a team — `OPEN` · severity `MEDIUM`
+- **[GG-2184]** Football code that keeps only "REG" games will not see the playoffs — `OPEN` · severity `MEDIUM`
+- **[GG-2185]** board_v3 puts too little weight on winning margins of 3 and 6, and too much on 10 — `OPEN` · severity `MEDIUM`
+- **[GG-2188]** the server's NHL board goalie input resolves to a frozen test folder — `OPEN` · severity `MEDIUM`
+- **[GG-2189]** the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold — `OPEN` · severity `MEDIUM`
+- **[GG-2190]** the NBA prop arms that match on initial and surname never price players with accented names — `OPEN` · severity `MEDIUM`
+- **[GG-2191]** nflverse's games list names the wrong starting quarterback in 61 team-games, 51 of them in our judged seasons — `OPEN` · severity `MEDIUM`
+- **[GG-2195]** since 12-03 finished NBA games counted twice in the rest features of the 15 pre-game cells — `OPEN` · severity `MEDIUM`
 - **[GG-232]** ADR-0054(a) staffing gap: three named-not-staffed follow-ons (replay-harness `market_type=`, cell-unaware ledger/monitor tooling) sat unstaffed from sign-off to this entry — `IN PROGRESS` · severity `MEDIUM`
 - **[GG-275]** `lib_chain_archive.py` silently discards the prior "Last reviewed" line on every single-entry chain collapse (regression in the GG-176 fix) — `OPEN` · severity `MEDIUM`
 - **[GG-282]** Investigation: do the two new T1 game-market run scripts inherit the live $10 `min_bet_usd` floor instead of the paper $1.00 floor their sibling runners pass, and is T4 MLB's `kalshi_client=None` demo-order path (GG-203) load-bearing or optional? — `PARTIALLY RESOLVED (2026-09-15, T-551) — Floor A fixed and verified; Floor B investigated, decision requested via APR-0034, not decided` · severity `MEDIUM`
@@ -514,6 +545,7 @@ Open, tracked, not currently blocking Earl and not flagged as actively broken �
 - **[GG-2173]** the ESPN and API-Sports in-play paths can never price a Rams or Jaguars market — `OPEN` · severity `LOW`
 - **[GG-2182]** the study injury-report parser cuts some surnames — `OPEN` · severity `LOW`
 - **[GG-2183]** prepush calls pre-existing failures new when the branch also has a failing new test — `OPEN` · severity `LOW`
+- **[GG-2186]** a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING) — `OPEN` · severity `LOW`
 - **[GG-299]** ADR-0046's ECE baseline (0.0680, n=261) drifts +22% relative (to 0.0832) when its own exact methodology is re-applied to a later live pull of its own source file (n=468); Brier holds steady (0.2190→0.2200) over the same re-pull — `OPEN` · severity `LOW`
 - **[GG-327]** EXP-032 clock sanity gate range [2.0, 4.5]h is mis-sized for partial-game families; F3/F5/F5SPREAD/F5TOTAL could not be re-priced by hours-to-start — `OPEN` · severity `LOW`
 - **[GG-328]** Archive books are exactly complementary (no_ask = 1 - yes_bid); YES/NO cost asymmetry exists only in availability, contradicting the "separate side costs" premise — `WATCH ITEM` · severity `LOW`

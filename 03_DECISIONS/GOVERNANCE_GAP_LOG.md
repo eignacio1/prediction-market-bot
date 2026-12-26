@@ -2152,3 +2152,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** after ESPN refused the box, API-NBA added each finished game as a new record beside ESPN's row that never completed. `NBAFeatureBuilder` reads both as games played, so "third game in four nights" was set when a team had played once. Rebuilt from the real schedule: 96 of 123 games 12-05 to 12-23 had a wrong input. Size from the model's weights: up to 0.9 points on the margin and 1.1 on the total. Scores and averages were not double counted (the ESPN row has no score).
 **Fix (2026-12-26):** `nba_static_schedule.fill_missing` keeps the finished record only. The frozen model and H-POOLED-1's rules are unchanged; its NBA rows from 12-05 to 12-23 carry the wrong flag and are left as logged.
 **Close when:** the box shows forecasts from the repaired input (same proof as GG-2194), and the operator has been told the H-POOLED-1 rows are affected.
+
+### GG-2196 — the weekly football store build failed three weeks running, so the football engine priced weeks 14-16 on matchups through week 12
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-26 · SW-12 whole-project review · **Pillar:** DEPTH
+**What:** `nfl_event_store.yml` failed 12-08, 12-16 and 12-22 on "officials: 4 duplicate keys": one official listed in two jobs in four games from 2005 to 2016. The check runs before the matchup book is built, so `data/nfl/matchup_book_v3` stopped at week 12 while the v3 challenger and the board engine kept reading it. No alarm covers a failed GitHub job. `mlb_games_cache_sync.yml` has also failed twice a day since the season ended.
+**Fix (2026-12-26):** officials get a measured ceiling (0.02%); the MLB job runs in season months only. Build re-run by hand.
+**Close when:** the book holds every finished week and the session scan prints any scheduled GitHub job whose last run failed.

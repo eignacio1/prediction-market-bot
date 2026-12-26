@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 154 of 164 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 155 of 165 are auto and unreviewed.
 
-**Counts:** Core=108 (73 OPEN), MLB=18 (4 OPEN), NBA=24 (14 OPEN), NHL=14 (8 OPEN) — 164 live gaps.
+**Counts:** Core=109 (74 OPEN), MLB=18 (4 OPEN), NBA=24 (14 OPEN), NHL=14 (8 OPEN) — 165 live gaps.
 
-## Core (108)
+## Core (109)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -114,6 +114,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2186 — OPEN · LOW _(auto)_: a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING)
 - GG-2189 — OPEN · MEDIUM _(auto)_: the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold
 - GG-2191 — OPEN · MEDIUM _(auto)_: nflverse's games list names the wrong starting quarterback in 61 team-games, 51 of them in our judged seasons
+- GG-2196 — OPEN · HIGH _(auto)_: the weekly football store build failed three weeks running, so the football engine priced weeks 14-16 on match
 
 ## MLB (18)
 

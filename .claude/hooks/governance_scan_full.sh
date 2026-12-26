@@ -542,7 +542,7 @@ for w in sorted(wfs, key=lambda x: x["name"]):
         if not jobs or any(not j.get("steps") for j in jobs):
             flag = "  *** REFUSED/never started a step (billing or runner-capacity) ***"
         else:
-            flag = "  (ran and failed)"
+            flag = "  *** ALARM: scheduled job ran and FAILED; whatever it feeds is stale (GG-2196) ***" if last["event"] == "schedule" else "  (ran and failed)"
     print(f"  {w['name']}: last={last['conclusion'] or last['status']} ({last['event']}, {age_h:.1f}h ago){flag}")
 PYEOF
 

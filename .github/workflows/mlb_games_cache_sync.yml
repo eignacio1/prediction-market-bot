@@ -13,8 +13,10 @@ name: MLB Games Cache Sync
 
 on:
   schedule:
-    - cron: '43 12 * * *'   # 12:43 UTC: before the afternoon slate
-    - cron: '43 0 * * *'    # 00:43 UTC: picks up the evening's finals
+    # GG-2196: season months only. From November it failed twice a day on "last Final >21d behind", and a red nobody needs hides one that matters.
+    - cron: '43 12 * 3-10 *'   # 12:43 UTC: before the afternoon slate
+    - cron: '43 0 * 3-10 *'    # 00:43 UTC: picks up the evening's finals
+    - cron: '43 0 1-7 11 *'    # a World Series that ends in November
   workflow_dispatch:
 
 concurrency:
