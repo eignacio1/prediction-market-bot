@@ -2044,3 +2044,4 @@
 | 2026-12-25T23:57:33Z | W182.5 | W182.5 — PARLAYS THAT LOG EVERY NIGHT. FOR B4 |
 | 2026-12-25T23:57:40Z | W182.6 | W182.6 — ROOM ON THE SERVER FOR WHAT EARL ALREADY APPROVED. FOR PLUMBING |
 | 2026-12-26T00:48:10Z | W182.2 | MERGED: NO — branch `session/20261225T235705Z-w182-2-nba` awaiting merge (HEAD 3e9930e not on origin/main) — NBA margin and total terms both fail held out; Kalshi totals ruler built; nothing wired (PR #947) |
+| 2026-12-26T02:22:47Z | W182.7 | W182.7 — THE NBA TOTAL, REBUILT AS A MODEL (replaces 182.2; its terminal is free. FOR D4 |

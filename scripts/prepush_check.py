@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shlex
 import subprocess
@@ -27,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GUARD_WF = ROOT / ".github" / "workflows" / "docs_guard.yml"
 INVARIANT_TESTS = [
     "tests/test_exploratory_isolation.py", "tests/test_no_param_ledger_reads.py", "tests/test_no_whole_file_ledger_reads.py",
-    "tests/test_runtime_registry.py", "tests/test_asset_registry.py", "tests/test_asset_board.py", "tests/test_hypothesis_registry_check.py",
+    "tests/test_runtime_registry.py", "tests/test_asset_registry.py", "tests/test_asset_board.py", "tests/test_connection_map.py", "tests/test_hypothesis_registry_check.py",
     "tests/test_doc_registry.py", "tests/test_kalshi_host_guard.py", "tests/test_approval_path_invariants.py",
     "tests/test_market_type_registry.py",
     "tests/test_running_inventory.py",   # every new PM_* switch must be classified (missed 3x in Waves 163-165)
@@ -42,7 +43,8 @@ INVARIANT_TESTS = [
 
 
 def sh(cmd: str, timeout: int = 600) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+    return subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True, timeout=timeout,
+                          env={**os.environ, "PYTHONPATH": "src:."})   # CI's path: a shell with tests/ on it hid a bad import (W181)
 
 
 def guard_steps() -> list[str]:

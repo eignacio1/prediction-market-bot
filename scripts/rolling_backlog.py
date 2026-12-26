@@ -47,6 +47,25 @@ def validate_subjects(subs: list) -> None:
             raise ValueError(f"subject {x['id']} is DONE without a 'result' (what came back, and where)")
 
 
+def not_moved(d: dict, root: pathlib.Path = ROOT) -> list:
+    """Joining work marked DONE that the code does not show (operator 12-25 17:49 PT). ``moves`` is 'cells 91' (a count in CONNECTION_MAP.json) or 'test <path>'."""
+    out = []
+    for x in d.get("subjects", []):
+        if x["status"] != "DONE" or not x.get("joins"):
+            continue
+        kind, _, want = str(x.get("moves", "")).partition(" ")
+        if not want:
+            out.append(f"{x['id']} is DONE with no 'moves': what the bot decides differently, as a count or a test")
+        elif kind == "test":
+            if not (root / want).is_file():
+                out.append(f"{x['id']} is DONE but {want} does not exist")
+        else:
+            now = json.loads((root / "02_ARCHITECTURE_DESIGN/CONNECTION_MAP.json").read_text(encoding="utf-8"))["numbers"][kind][0]  # ledger-read-ok: a small repo file
+            if now < int(want):
+                out.append(f"{x['id']} is DONE but the code shows {kind} {now}, not {want}: passed and off is not finished")
+    return out
+
+
 def draw(d: dict) -> tuple:
     """(ready, waiting): subjects not running and not done, in order. Ready = everything it needs is DONE. waiting = [(subject, [open needs])]."""
     subs = sorted(d.get("subjects", []), key=lambda x: x["order"])
@@ -56,6 +75,8 @@ def draw(d: dict) -> tuple:
         if x["status"] in ("NOW", "DONE", "PARKED"):
             continue
         miss = [n for n in x["needs"] if n not in done]
+        if (d.get("build_freeze") or {}).get("on") and not x.get("joins"):
+            miss = ["what we own being joined (Earl 12-25)"] + miss
         if miss:
             waiting.append((x, miss))
         else:
@@ -148,6 +169,8 @@ def render_md(d: dict) -> str:
     subs = sorted(d.get("subjects", []), key=lambda x: x["order"])
     if subs:
         lines += ["## Subjects: what the next waves are drawn from", ""]
+        if (d.get("build_freeze") or {}).get("on"):
+            lines += [f"**Building is frozen from Wave {d['build_freeze']['from_wave']}.** {d['build_freeze']['rule']}. {d['build_freeze']['by']}", ""]
         lines += ([f"{x}" for x in d.get("how_a_wave_is_drawn", [])] + [""])
         for g in GROUPS:
             rows = [x for x in subs if x["status"] == g]
@@ -198,6 +221,9 @@ def main(argv: list) -> int:
         return 0
     text = render_md(d)
     out = ROOT / OUT
+    if "--check" in argv and not_moved(d):
+        print("ROLLING_BACKLOG.json: " + "; ".join(not_moved(d)), file=sys.stderr)
+        return 1
     if "--check" in argv and behind(d):
         print("ROLLING_BACKLOG.json is behind: " + "; ".join(behind(d)), file=sys.stderr)
         return 1

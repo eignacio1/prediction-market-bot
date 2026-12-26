@@ -972,3 +972,31 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** the window told Earl it had not checked the other five blocks, and left it there. Checked after his 17:11 PT message: 182.1 (with his add-on), 182.3, 182.5 and 182.6 are built on the right method; 182.4 planned one correction on the score table and had rejected a simulator. `nhl_engine/late_game.py` was proven on goal spreads in Wave 98 (-.00247 Brier [-.0031, -.0018]) and never wired. On today's rates: -.0082 log loss a line [-.0095, -.0069], 4 of 4 seasons. Our price has home by two or more at 27.5%, it happens 32.7%.
 - **Operator:** "60-70% of all terminal work that WE'VE EVER DONE have given them a race with only one leg in ... dismissing the exhaustive and detailed architecture at our disposal".
 - **Fix:** add-on 2 to 182.4; the endgame model is on the board; S-15 is now the window's own job before Wave 183: 40 modules nothing running reads, each with its proof re-run. A new standard is applied to blocks already running the same hour, never "not checked".
+
+## W178 - 2026-12-26 01:35Z (SW-12) - asked about the whole project, the window answered with one number a sport
+- **What:** Earl raised how the project compounds as a whole. The window proposed "one best price per sport, one number". One line feeds many cells, bands, trees and structures; a single number hides exactly the part that is broken.
+- **What is broken (traced after):** the shared simulated game (ADR-0073) prices beside the cells, not into them. 80 of 90 logging cells still route on about a dozen older models. For one NBA game: game lines on EXP-038, points on EXP-039, rebounds / assists / threes on EXP-047, parlays on their own.
+- **Fix:** open. The design is brought to Earl as a map of the whole before any wave is written from it.
+
+## W179 - 2026-12-26 02:10Z (SW-12) - told Earl 80 of 90 cells were cut off; it is all of them
+- **What:** the 10 cells added in W180.6 read the shared game but their arm is fixed at no bet, so 0 of 91 decide on it. The window had counted "reads" as "uses".
+- **Also:** the window approved pace work on the NBA total (182.2, 182.7) without checking that a better total reaches the players. It does not (GG-2192).
+- **Fix:** `scripts/connection_map.py` counts decisions, not readers; the test refuses a drop; every terminal's brief prints the four numbers.
+
+## W180 - 2026-12-26 02:00Z (SW-12) - answered the cohesion directive with another report, and built over SW-11's advice
+- **What:** W74 (SW-10) says cohesion is wired, not reported. Tonight the window's first answer was a map. SW-11's written advice to this window was "switch on what's already built before building more"; Waves 171 to 182 mostly built more, OFF.
+- **Cause:** a block may finish at "passed, off", and a new window inherits documents instead of one running thing to change.
+- **Fix:** open, with Earl: a block is finished only when the running decision has changed.
+
+## W181 - 2026-12-26 02:10Z (SW-12) - pushed a test CI could not load
+- **What:** `tests/test_follow_game.py` imported a sibling by bare name. The window's shell had `tests` on PYTHONPATH, so prepush said CLEAN and the full suite failed on main (605464ff6). The fix it tests was sound.
+- **Fix:** the import, and `prepush_check.py` now runs everything on CI's path whatever the shell holds.
+
+## W182 - 2026-12-26 02:27Z (SW-12) - a rule that kept Muse idle for the evening
+- **What:** the quarterback job told Muse never to start within 45 minutes of a snapshot, and also to save and pause when one comes due. The second covers the risk; the first blocked every gap between tonight's snapshots until 7:50 PM PT. Same line was in the 12-24 message.
+- **Fix:** removed; a paste sent to Earl. Later Muse messages use save, snapshot, resume, never a dead zone.
+
+## W183 - 2026-12-26 03:00Z (SW-12) - proposed a join that already exists and moves nothing
+- **What:** told Earl each cell would log a second decision on the shared game beside its own. The challenger has done that since W160.1. Only 20 of 365 tree choices read our price, so it changes almost nothing (W169.4: 0 of 13,203 rows). The approved fix is right; the mechanism the window gave for it was not.
+- **Also:** marked Muse wrong on Rams v Raiders 2022 from our own key; the key was wrong. And opened pages that put an approval card on Earl's screen, which he had asked not to get.
+- **Fix:** S-21 rewritten; `connection_map.py` counts tree choices that read our price; concepts in `12_EXPLORATORY/connection_182/CONCEPTS_183.md`. Grading uses pages that need no approval.
