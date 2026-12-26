@@ -67,6 +67,7 @@ don't apply any of them. It's the same as almost having no rules." So:
    - Never hand him commands. GitHub and token setup is given click by click. Demo, paper and sandbox work is plumbing.
    - His alone (delegation 12-08 22:14 PT): real capital; anything irreversible or with a large blast radius; frozen-test populations or
      measures; installs, approved by exact name; open strategic questions.
+   - **An approval reaches him only when a yes can go live the same day** (operator 12-25 15:54 PT): code landed, memory read, inputs arriving in time, and no running block about to change it. Until then the window holds it under "Needs your decision" with what it waits on.
    - Short, blunt, phone-readable, answer first. His words go into the canonical docs verbatim, the same turn (Hard Rules 7 and 16).
      Doctrine is cited to him only from DOCTRINE.md.
    - Search memory, the project docs and the repo before asking him anything. Push back once with the reason, then do what he decides.
