@@ -64,6 +64,18 @@ def board_series(sport: str) -> list:
     return out
 
 
+LOW_MEM = "PM_BOARD_LOW_MEM"       # W182.6, default OFF: the same rows in less memory (see low_mem and run_board_challenger.slate_price_root)
+
+
+def low_mem(environ=os.environ) -> bool:
+    """True when PM_BOARD_LOW_MEM is 'on'. Then pyarrow is told to use the C allocator, which gives freed memory back to the machine; its default
+    pool keeps it (hockey produce with players: 377 MB against 151 MB, W182.6). Call it before pyarrow or pandas is imported: the pool is chosen once."""
+    if environ.get(LOW_MEM) != "on":
+        return False
+    environ.setdefault("ARROW_DEFAULT_MEMORY_POOL", "system")
+    return True
+
+
 def step_env(environ) -> dict:
     """The environment every board step runs in (the morning run and the near-start run price with the same switches)."""
     env = dict(environ, PM_BOARD_CHALLENGER="on", PM_BOARD_PROP_SHAPES="on")   # this runner IS their schedule; installing it is the switch

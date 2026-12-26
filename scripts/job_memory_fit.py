@@ -87,6 +87,7 @@ ITEMS = [
     ("switch:PM_EXIT_MODE", "inside", None, "exit_manager (W177.3); never measured", ALL),
     ("switch:PM_BOARD_FACTS", "inside", None, "box dry run 12-25: 250 NBA, 205 NFL, 196 NHL against a 200 cap", BOARD),
     ("switch:PM_PROPS_CONTEXT", "inside", None, "runs with PM_BOARD_FACTS; not measured alone", BOARD),
+    ("switch:PM_BOARD_LOW_MEM", "inside", None, "lowers the board run's own steps; Mac 12-25 only, box dry runs board_lowmem_{nba,nfl,nhl}_dry not run", BOARD),
     ("switch:PM_BOARD_GAME_QUOTES", "inside", None, "writes each game's quotes after the run; saves no memory itself; never measured", BOARD),
     ("switch:PM_NBA_NO_REPORT_PRICE", "inside", None, "board engine; never measured", BOARD),
     ("switch:PM_NBA_PERIODS", "inside", None, "board engine; never measured", BOARD),
