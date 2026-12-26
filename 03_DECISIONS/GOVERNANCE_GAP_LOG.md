@@ -2145,3 +2145,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Fix (2026-12-26):** both runners fill the store's missing games from the approved vendored schedule (`nba_static_schedule.fill_missing`); stored games are untouched. An arm whose schedule ends while a sibling has games is SILENT. API-NBA minutes of "-" no longer crash the refresh.
 **Close when:** the box shows rows from both runners for a 12-26 game and `silent_arms_read` says OK.
 **Look for the same clock elsewhere:** any store last filled before a source was lost.
+
+### GG-2195 — since 12-03 finished NBA games counted twice in the rest features of the 15 pre-game cells
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-26 · SW-12 whole-project review · **Pillar:** DEPTH
+**What:** after ESPN refused the box, API-NBA added each finished game as a new record beside ESPN's row that never completed. `NBAFeatureBuilder` reads both as games played, so "third game in four nights" was set when a team had played once. Rebuilt from the real schedule: 96 of 123 games 12-05 to 12-23 had a wrong input. Size from the model's weights: up to 0.9 points on the margin and 1.1 on the total. Scores and averages were not double counted (the ESPN row has no score).
+**Fix (2026-12-26):** `nba_static_schedule.fill_missing` keeps the finished record only. The frozen model and H-POOLED-1's rules are unchanged; its NBA rows from 12-05 to 12-23 carry the wrong flag and are left as logged.
+**Close when:** the box shows forecasts from the repaired input (same proof as GG-2194), and the operator has been told the H-POOLED-1 rows are affected.

@@ -39,3 +39,19 @@ def test_a_schedule_that_ends_mid_season_is_an_alarm():
 
 def test_a_dash_for_minutes_is_zero_not_a_crash():
     assert AP._minutes("-") == 0.0 and AP._minutes("31:30") == 31.5
+
+
+def test_a_finished_game_stored_twice_counts_once():
+    from prediction_market_bot.c1_signal_ingestion.nba_pregame_features import NBAFeatureBuilder
+    def g(i, day, done=True, src="espn"):
+        return dict(game_id=f"{src}{i}", start_time_utc=f"2026-{day}T01:00Z", season_type=2, home="BOS", away="NYK", completed=done,
+                    home_score=100 if done else None, away_score=99 if done else None)
+    past = [g(i, f"11-{i:02d}") for i in range(2, 30, 3)]
+    twice = past + [g(1, "12-10", False), g(1, "12-10", src="api"), g(2, "12-12", False)]
+    tip = datetime(2026, 12, 12, 1, tzinfo=timezone.utc)
+    f = lambda games: NBAFeatureBuilder(games).row("BOS", "NYK", tip, tip)["features"]
+    assert f(twice)["h_3in4"] == 1.0                                                  # the defect
+    kept = NS.fill_missing(twice, NOW, 2027, path="/nonexistent", extra=[])
+    kept2 = NS.fill_missing(twice, NOW, 2027, extra=[])
+    assert len([x for x in kept2 if x["home"] == "BOS" and x["start_time_utc"].startswith("2026-12-10") and x["away"] == "NYK"]) == 1
+    assert f(kept2)["h_3in4"] in (0.0, 1.0) and f(kept)["h_3in4"] == 0.0

@@ -227,10 +227,17 @@ def fill_missing(games: list, now: datetime, season: int, path: Optional[Path] =
     """GG-2194: ``games`` (rows of the ESPN scoreboard store) plus every scheduled game of ``season`` that store lacks.
 
     ESPN has refused the box since 12-02. The store kept the 21 days it had fetched ahead, so the 15 cells that read it went silent after the
-    12-24 slate, and the alarm, reading the same store, called it "no games". A game already in the store (same ET day and pair) is never
-    touched, so rows up to 12-24 read exactly as before; an added row is a scheduled game with no score and never enters a feature's history."""
-    have = {game_key_kalshi(et_date_of(_utc(g["start_time_utc"])), g["home"], g["away"])
-            for g in games if g.get("start_time_utc") and g.get("home") and g.get("away")}      # a torn row must not blind the alarms that load this
+    12-24 slate, and the alarm, reading the same store, called it "no games". A game already in the store (same ET day and pair) is kept
+    as it is; an added row is a scheduled game with no score and never enters a feature's history."""
+    def key(g: dict) -> Optional[str]:                 # a torn row must not blind the alarms that load this
+        ok = g.get("start_time_utc") and g.get("home") and g.get("away")
+        return game_key_kalshi(et_date_of(_utc(g["start_time_utc"])), g["home"], g["away"]) if ok else None
+
+    # GG-2195: since 12-03 a finished game sits in the store twice (ESPN's row that never completed + API-NBA's final), and the features counted
+    # the same game as two, so "third game in four nights" was set for almost every team. The finished row stands for the game.
+    final = {key(g) for g in games if g.get("completed")} - {None}
+    games = [g for g in games if g.get("completed") or key(g) not in final]
+    have = {key(g) for g in games}
     try:
         view = _view(now if now.tzinfo else now.replace(tzinfo=timezone.utc), load(path), load_runtime_amendments() if extra is None else extra)
     except (OSError, ValueError):
