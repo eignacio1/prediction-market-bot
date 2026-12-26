@@ -14,3 +14,9 @@
 **Not chosen, and why.** 183.5's structures: its bad nights were worse than today's; a switch we own (`PM_SAME_GAME_DRAWS`) beat both, so that switch goes in 2. Rules against code (S-29) and December's items (S-28): real, but they change no decision; they go in 185 or a gap-burner session.
 
 **Risks.** 2 needs the server's memory measured with everything on. 3 has fills from the demo market, which is not the real one. 5's before and after come from different tickets. 6 has 5 NBA and 4 football games behind it: too few to act on.
+
+## Drafting notes (12-26 13:25 PT, after Earl called for it: five blocks)
+Read as one wave of five blocks, not five waves (waves are set from the last one's results; Earl told of this reading).
+- 184.1 backup and alarms (concept 1) · 184.2 switch on what passed, one slate a sport (2) · 184.3 a cheaper way in (3) · 184.4 what a player does per minute (4) · 184.5 parlays from the legs (5).
+- Concept 6 needs no terminal: the job works (84.5 MB peak against a 250 MB cap). It waits on Earl approving `results_back_install` by name.
+- Before sending: re-run the headlines of 183.1, 183.3 and 183.5 (not yet re-run by the window); no block waits on another; each is a full session.
