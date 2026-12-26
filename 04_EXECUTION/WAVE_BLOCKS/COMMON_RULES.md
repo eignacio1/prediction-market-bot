@@ -28,3 +28,5 @@ apply as always. Anything a script enforces is not repeated here.
    - Use the library's Toolbox before writing your own bootstrap, fee, shrinkage or replay code.
    - In the handoff, name the method you used, why, and which of the section's failure modes you checked.
      End with one line: `LIBRARY: <section> - <what the next terminal should know>`, or `LIBRARY: nothing new`.
+
+**The board (operator 12-25).** `session_start.py` prints what we already built for your sport. Use it; do not rebuild it. If you build a price, model or tool, add its `[[built]]` row in `ASSET_REGISTRY.toml` (what it does, how much better, who should use it next), run `python3 scripts/asset_board.py --write`, and commit both. CI fails without it.

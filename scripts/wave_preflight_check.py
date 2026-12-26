@@ -171,6 +171,10 @@ def _backlog_ids() -> set:
         return set()
 
 
+def _board_ids() -> set:
+    return set(re.findall(r"^\[\[built\]\]\nid = \"(\w+)\"", (ROOT / "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml").read_text(encoding="utf-8"), re.M))  # ledger-read-ok: a repo text file
+
+
 def shape_findings(body: str) -> list[str]:
     """Is the wave cut and ordered right? (W162, from Wave 180; operator 12-24: "segmented for different terminals unnecessarily".)
 
@@ -192,6 +196,12 @@ def shape_findings(body: str) -> list[str]:
             elif bl.group(1) not in _backlog_ids():
                 out.append(f"BLOCK {name} names {bl.group(1)}, which is not a subject in ROLLING_BACKLOG.json")
         if int(h.group(1)) >= 183:                 # W175: 181.2 was "re-run, exact" on a list that named the wrong starter in 51 graded team-games
+            asm = re.search(r"^ASSETS:\s*(.+)$", blk, re.M)      # operator 12-25 16:35 PT: a built asset nobody uses is the miss
+            named = set(re.findall(r"\b[a-z]+(?:_[a-z]+)+\b", asm.group(1))) if asm else set()
+            if not asm or not (re.match(r"none\b", asm.group(1)) or named & _board_ids()):
+                out.append(f"BLOCK {name} has no 'ASSETS: <ids from ASSET_BOARD.md it uses>' line (or 'ASSETS: none - why')")
+            elif named - _board_ids():
+                out.append(f"BLOCK {name} names assets that are not on the board: {sorted(named - _board_ids())}")
             tr = re.search(r"^TRUTH:\s*(.+)$", blk, re.M)
             if not tr or not (re.match(r"none\b", tr.group(1)) or re.search(r"checked against .+?\d+ (of|differ|wrong)", tr.group(1))):
                 out.append(f"BLOCK {name} has no 'TRUTH: <what it is graded on> checked against <a second source>: N of M differ' line (or 'TRUTH: none - why'):"

@@ -29,6 +29,7 @@
  },
  "how_a_wave_is_drawn": [
   "1. At the close, move each finished subject to DONE with its result and commit, and apply its 'then' line to the subjects that waited on it.",
+  "1b. Open 02_ARCHITECTURE_DESIGN/ASSET_BOARD.md before drawing: what is built and off, and which sport lacks what another has, comes before anything new.",
   "2. Add what the results showed. Re-read every NEXT subject's 'today' number from its file.",
   "3. python3 scripts/rolling_backlog.py --draw 6 lists what is ready, in order, and says why the rest is not.",
   "4. Check the draw against the whole: every sport in season, every pillar, at least one row of Earl's list, one plumbing block at most. Reorder here, with the reason, not in the wave text.",
@@ -411,6 +412,19 @@
    "exit": "all four stats pass; one set of minutes and one simulated game feed the game price, props, two-leg links and the rest-of-game price; it writes every night",
    "needs": [],
    "then": "only then is it put to the market again, as one input of the tree",
+   "el": "EL-10, EL-11"
+  },
+  {
+   "id": "S-19",
+   "status": "NEXT",
+   "order": 11.7,
+   "area": "ALL",
+   "pillar": "DEPTH",
+   "subject": "Carry each skill to the sports that lack it",
+   "today": "the board (02_ARCHITECTURE_DESIGN/ASSET_BOARD.md) shows the holes: stakes in hockey and baseball, a guess for young players in three sports, the spread of results in basketball, a price before the lineup in hockey, one better star-out rule that only basketball has",
+   "exit": "each hole is filled or closed with the reason written on the board; no new method invented where one of ours already works",
+   "needs": [],
+   "then": "works: the sport's next block starts from the shared version. Fails: the board says why this sport is different",
    "el": "EL-10, EL-11"
   }
  ],
