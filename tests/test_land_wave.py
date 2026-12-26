@@ -213,3 +213,11 @@ def test_two_theses_added_on_two_branches_both_survive():
     t = lambda *ids: "# desk\n\n" + "".join(f'[[thesis]]\nid = "{i}"\nzone = "EXPLORE"\n\n' for i in ids)
     text, added = lw.merge_structured(lw.THESES, lw.splitter_for(lw.THESES), t("A"), t("A", "B"), t("A", "C"))
     assert [text.count(f'id = "{i}"') for i in "ABC"] == [1, 1, 1] and added == ['"C"']
+
+
+def test_two_blocks_rewriting_the_last_reviewed_line_is_not_a_clash():
+    import land_wave as lw
+    base = "# T\n\n**Last reviewed:** old\nbody\n| a |\n"
+    ours, theirs = base.replace("old", "W182.2"), base.replace("old", "W182.4") + "| b |\n"
+    got = lw.merge_both("x.md", ours, base, theirs, allow_edits=False)
+    assert got.count("**Last reviewed:**") == 1 and "W182.2" in got and "| b |" in got

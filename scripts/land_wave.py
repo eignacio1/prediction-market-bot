@@ -93,6 +93,9 @@ def merge_both(path: str, ours: str, base: str, theirs: str, allow_edits: bool) 
         elif hunk is not None and line.startswith(">" * MARKER):
             o, b, t = hunk["o"], hunk["b"], hunk["t"]
             if not allow_edits:
+                stamp = "**Last reviewed:**"             # each block rewrites this one line; the first PR's stays (Wave 182)
+                if any(x.startswith(stamp) for x in b) and any(x.startswith(stamp) for x in o):
+                    b, t = [x for x in b if not x.startswith(stamp)], [x for x in t if not x.startswith(stamp)]
                 lost = [x for x in b if x.strip() and (x not in o or x not in t)]
                 if lost:
                     raise Stop(f"{path}: an existing line of an append-only file was edited: {lost[0].strip()[:120]!r}")
