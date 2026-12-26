@@ -202,6 +202,14 @@ def shape_findings(body: str) -> list[str]:
                 out.append(f"BLOCK {name} has no 'ASSETS: <ids from ASSET_BOARD.md it uses>' line (or 'ASSETS: none - why')")
             elif named - _board_ids():
                 out.append(f"BLOCK {name} names assets that are not on the board: {sorted(named - _board_ids())}")
+            if re.search(r"^PURPOSE:\s*DEPTH", blk, re.M):         # W176 (182.2): a correction bolted onto old errors, sent as an expert's model
+                pil = re.search(r"^PILOT:\s*(.+)$", blk, re.M)
+                if not pil or not re.search(r"[\d.]+\D* against [\d.]+.*`[^`]+`", pil.group(1)):
+                    out.append(f"BLOCK {name} has no 'PILOT: <method> <number> against <today's number> `file`' line: the window builds the plainest version"
+                               " of the expert's method first and sends the block only if it moves the number (W176)")
+                ch = re.search(r"^CHAIN:\s*(.+)$", blk, re.M)
+                if not ch or [w.split()[0] for w in ch.group(1).split(">") if w.split()] != ["load", "diagnose", "build", "calibrate", "judge"] or len(re.findall(r"\bM\d+\b", ch.group(1))) < 5:
+                    out.append(f"BLOCK {name} needs 'CHAIN: load Mn > diagnose Mn > build Mn > calibrate Mn > judge Mn': a library section for every step (W176)")
             tr = re.search(r"^TRUTH:\s*(.+)$", blk, re.M)
             if not tr or not (re.match(r"none\b", tr.group(1)) or re.search(r"checked against .+?\d+ (of|differ|wrong)", tr.group(1))):
                 out.append(f"BLOCK {name} has no 'TRUTH: <what it is graded on> checked against <a second source>: N of M differ' line (or 'TRUTH: none - why'):"

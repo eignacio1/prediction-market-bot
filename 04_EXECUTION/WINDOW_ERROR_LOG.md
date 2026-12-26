@@ -961,3 +961,9 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** the window re-ran 181.2 and reported it as verified. The starters it is graded on were wrong in 51 of 1,304 team-games; found only because the Muse audit opened the games. The same list graded 180.2. Operator: "I didn't ask you to grade yourself to give you validation or to tear you down, it was a self assessment that you should use to ensure you don't make the same mistake twice."
 - **The common cause of W166, W168, W169, W171 and this:** the window checks that a number repeats, not what it stands on.
 - **Fix:** `TRUTH:` line, enforced by the preflight from Wave 183. Football scores checked the same day: 0 of 2,986 differ from play-by-play. **Open:** the NBA, NHL and MLB answer keys have not had this check; the window does it before Wave 183 is sent.
+
+## W176 - 2026-12-26 01:10Z (SW-12) - 182.2 was a patch with an expert's name on it
+- **What:** the block named "the person who prices NBA sides and totals" and M2 (possessions times efficiency), then told the terminal to fit "one term" and five totals terms on the leftover error of the old price. Plan committed 16:16 PT, verdict 16:26. Margin 13.506 to 13.526, total 18.479 to 18.554. One of the five terms (a February to April flag) was named as a likely failure in its own plan.
+- **Proof it was the design:** the window built possessions times efficiency in one pass: 18.403, -2.80 [-4.88, -0.79], same games (`12_EXPLORATORY/nba_total_182/`).
+- **Why the expert rule did not catch it:** it checked that a sheet exists before code, not that the expert's method was the one built. Operator: "even after I asked you incessantly to deploy proper skill chains and expert loading".
+- **Fix:** 182.7 replaces it. `PILOT:` and `CHAIN:` lines enforced from Wave 183; COMMON_RULES 7: the expert builds, he does not patch; the judged seasons are opened once.

@@ -45,3 +45,10 @@ def test_from_wave_183_a_block_names_the_assets_it_uses():
     assert any("ASSETS" in f for f in shape_findings(b.format("")))
     assert any("not on the board" in f for f in shape_findings(b.format("ASSETS: made_up_thing, nba_game_price\n")))
     assert not any("ASSETS" in f or "on the board" in f for f in shape_findings(b.format("ASSETS: nba_game_price\n")))
+
+
+def test_the_start_page_prints_the_files_owned_not_the_subject():
+    from scripts.session_start import block_of
+    q = ("## ▶ NOW — WAVE 9\n\n| Block | Subject |\n|---|---|\n| 9.1 | the total |\n\n| Block | Owns |\n|---|---|\n| 9.1 | `src/a/b.py` |\n\n"
+         "### W9.1 — X\n\n```\nW9.1 - DEPTH\nPURPOSE: x\nEND OF BLOCK\n```\n")
+    assert "`src/a/b.py`" in block_of(q, "W9.1")["owns"]

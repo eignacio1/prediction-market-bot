@@ -242,7 +242,7 @@
    "area": "NBA",
    "pillar": "DEPTH",
    "subject": "NBA: good teams, late scratches, totals (threes still open)",
-   "today": "shipped price misses by 14.62, Kalshi by 14.22 (896 games); the 'morning price beats report price' puzzle was a mislabelled line: the real with-report price is 13.506 and it wins; totals have no Kalshi ruler; threes fail",
+   "today": "182.2: corrections on the old price failed (13.526 v 13.506; total 18.554 v 18.479). A real total (possessions x efficiency) already gets 18.403 with no absences in it (12_EXPLORATORY/nba_total_182/); 182.7 builds it. The margin deserves the same rebuild next",
    "exit": "totals clearly better on results, with a ruler; threes pass",
    "needs": [
     "S-181.1"

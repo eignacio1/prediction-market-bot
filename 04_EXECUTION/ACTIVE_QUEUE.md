@@ -177,6 +177,7 @@ END OF GAP BURNER
 | 182.4 | NHL: the spread of totals, star assists, the goalie | total over 4.5 moved 2c and nobody checked which is right; top-30 stars get .617 assists a game expected, .729 real | hockey totals and assists we can trust; pairs with period legs |
 | 182.5 | Parlays that log every night | none of the 11 unbuilt parlay cells logs; the hockey pairs are priced and never judged | one nightly log for the parlays people buy, with a status on every pair |
 | 182.6 | Room on the server | hockey players 290 MB of 300; board facts 196 to 250 of 200; the second look at the board not installed | the upgrades Earl already approved can run |
+| 182.7 | The NBA total, rebuilt (added 12-25 after 182.2) | our total misses by 18.48 points; the plainest proper model already gets 18.40 | an NBA total we built, on the same possessions as the players |
 
 **What it moves:** PROOF and the tree (182.1), DEPTH engines (182.2 to 182.4), pot of gold and BREADTH (182.5), RUNNING (182.6). **What it leaves out, on purpose:** baseball (date-bound, must land by Wave 188), in-game bets (they need 182.6's room first), new orders of any kind. "What a bet costs" (S-05) was next in the backlog and is not a block: Waves 106 and 174 hold the cost of taking a price, Wave 172 left resting bids undecided, Wave 164 built the tool and gave no number. The window writes the page and says which is which. Also left out: NBA threes and an NFL total of our own (it adds nothing to the close, t -0.5 to 0.1).
 **Pushback:** (1) 182.1 is the riskiest. Props cost about 4c between bid and ask, so the tree on top will most likely say no bet when we pay the ask. The judged question is therefore the one the sample can settle: does our price add anything to Kalshi's. (2) Football's season ends soon: what 182.3 builds logs the playoffs, then waits for September.
@@ -206,6 +207,7 @@ END OF GAP BURNER
 | 182.4 | `src/prediction_market_bot/nhl_engine/goals.py`, `board_draws_v1.py`, `player_usage_nhl.py`, `player_layer_v1.py`, new `12_EXPLORATORY/nhl_182/` |
 | 182.5 | `scripts/run_pot_of_gold.py`, `src/prediction_market_bot/board_draws/pairs.py`, `price.py` (`refused_together`), new `12_EXPLORATORY/parlay_182/` |
 | 182.6 | `scripts/run_board_engines.py`, `scripts/run_board_challenger.py`, `scripts/run_board_near_start.py`, `src/prediction_market_bot/board_draws/challenger.py` (all but 182.3's one call), `scripts/board_draws_produce.py`, `src/prediction_market_bot/decision_trees/filter_supply.py` (loading only), `read_games` in `player_usage_nhl.py` (182.4 does not touch that function), new `12_EXPLORATORY/server_room_182/`. Not `box_sources.py` or `producers.py` |
+| 182.7 | new `src/prediction_market_bot/nba_engine/total_v2.py`, the NBA part of `src/prediction_market_bot/board_draws/box_sources.py`, new `12_EXPLORATORY/nba_total_182/` (add beside the pilot) |
 
 ---
 
@@ -471,6 +473,52 @@ The bar: hockey players at 240 MB or less, facts at 160 or less on every sport, 
 Output: RESULT_W182_6.md, the memory table before and after, the switch with its identity test, three dry-run tasks.
 
 Handoff (/session-end): the table, seconds before and after, the switch and task names, step 7's list, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W182.7 — THE NBA TOTAL, REBUILT AS A MODEL (replaces 182.2; its terminal is free)
+
+```
+W182.7 - DEPTH - MODEL: Sonnet - ~2.5 h
+START: scripts/new_session_worktree.sh "w182-7-nba-total", cd into it, then: python3 scripts/session_start.py W182.7
+SUBJECT: The NBA total as its own model: possessions times points per possession
+BACKLOG: S-07
+BET TEST: none
+PURPOSE: DEPTH D4 (NBA). 182.2 bent the leftover error of an old total with five straight lines and made it worse. That was a patch, and the window designed it. A totals desk builds the number: how many possessions tonight, how many points each is worth for these players against that defence. The window built the plainest version of that in 60 lines, with nobody's absence in it, and moving our total half way to it already beats what we ship: 18.403 against 18.479 on 3,642 games, -2.80 [-4.88, -0.79] squared points. Take it from a floor to a real total before February.
+EXPERT: the head of NBA totals at a professional betting group; would reject a correction bolted onto somebody else's number, one scoring level for the whole season, an absence that changes points but not pace, and a total with no spread around it.
+IF IT WORKS: the NBA board prices totals and team totals from this model behind a switch, and the same possessions feed the player price and the rest-of-game price, so one game stands behind all three. If the richer model does not beat the pilot: the pilot's version ships behind the switch, and the table says which piece failed and why.
+METHODS: M2 (possessions, minutes, availability), M1 (shrinkage, the whole distribution), M10 (walk forward), M12 (live equals offline). Work as the leading expert in NBA totals.
+CHAIN: load M2 > diagnose M3 > build M2 > calibrate M1 > judge M10
+PILOT: possessions x efficiency, blended 18.403 against 18.479 shipped `12_EXPLORATORY/nba_total_182/pilot.py`
+TRUTH: final totals checked against ESPN's scores, same day: 0 of 4855 differ
+ASSETS: nba_game_price, nba_player_worth, nba_player_price
+Inputs:
+- `12_EXPLORATORY/nba_total_182/` (`pilot.py`, `README.md`). In git.
+- `12_EXPLORATORY/nba_joined_run/season_table.csv.gz` (our total, four seasons) and `12_EXPLORATORY/nba_team_form/shift.csv.gz`. In git.
+- NBA events with possessions: `python -m prediction_market_bot.c1_signal_ingestion.nba_event_store --root exp_output/NBA_EVENTS --min-season 2021`, 10 minutes; look for a copy in the main project or Wave 181's worktree first.
+- Kalshi's totals, 863 games: `12_EXPLORATORY/nba_182/totals_ruler.csv.gz` on branch `session/20261225T235705Z-w182-2-nba` (PR #947): `git fetch origin` and `git show origin/session/20261225T235705Z-w182-2-nba:12_EXPLORATORY/nba_182/totals_ruler.csv.gz`.
+- `src/prediction_market_bot/nba_engine/who_plays.py`, `player_credit.py`, `prop_minutes.py`: tonight's minutes. Repo read; import, do not change.
+
+Known limits: the judged seasons have been opened twice (182.2 and the pilot), so they are not fresh: every choice is made on 2021-22 and inside the fitting seasons, and the judged seasons are opened ONCE, at the end. The pilot runs 2.9 points high in 2022-23 and 1.7 in 2024-25: its scoring level is wrong. Injury reports start in 2022-23. The smallest gain 3,642 games can show is about 2.1 squared points. Referee crews did not help props (179.2).
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2, M10, M12; the pilot's README.
+
+1. Load and diagnose (~25 min). Expert sheet. Re-run the pilot: 18.403 and 18.479 must come back. Then split its misses: possessions or points per possession? By month, scoring level, absences, back-to-back, blowouts, overtime. The two largest causes decide the order of step 2.
+2. Build, one layer at a time, each kept only if it helps on 2021-22 and inside the fitting seasons (~70 min):
+   a. The scoring level: how fast the league's level moves, and why the pilot runs high.
+   b. Points per possession from parts: rim, middle, three, free throws, second chances, turnovers, for this offence against that defence, luck taken out.
+   c. Who plays: both numbers built from tonight's expected minutes, so a missing big man changes pace and offence and defence.
+   d. Rest and travel, on pace and on points separately.
+3. If a layer fails, say why from the diagnosis, change it once, and move on. One failed version is not the end of the block.
+4. The spread (~20 min): how wide the total is for THIS game, overtime included. Chance of over at every half point from 200 to 250, against results.
+5. Open the judged seasons once (~15 min): the full model, the pilot and today's total; squared error by date, 95%; from 1 February beside. Then distance to Kalshi by month.
+6. Wire (~20 min): new switch `PM_NBA_TOTAL_V2` (new), OFF, byte-identical when off; ten games live against offline; peak memory. Add its row to the board (`ASSET_REGISTRY.toml`), then `python3 scripts/asset_board.py --write`.
+
+The bar: clearly better than today's total on results, and the chance of over right within sampling error across the range. If time runs short: cut 2d, then travel.
+
+Output: RESULT_W182_7.md, SPEC with the expert sheet, the diagnosis table, the model with tests, the board row.
+
+Handoff (/session-end): misses split before and after, what each layer added, the judged number, distance to Kalshi by month, what was not verified, the LIBRARY: line.
 END OF BLOCK
 ```
 
