@@ -261,6 +261,11 @@ TASKS: dict[str, str] = {
     "parlay_log_install": f"{PY} scripts/parlay_log_install.py install",
     "parlay_log_install_readback": f"{PY} scripts/parlay_log_install.py readback",
     "parlay_log_uninstall": f"{PY} scripts/parlay_log_install.py uninstall",
+    # W183.6: the nightly demo fill rate. NOT RUN until the operator approves fills_back_install by name. _run is one bounded pass for the memory number.
+    "fills_back_nightly_run": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 {PY} scripts/run_fills_back_nightly.py --print",
+    "fills_back_install": f"{PY} scripts/fills_back_install.py install",
+    "fills_back_install_readback": f"{PY} scripts/fills_back_install.py readback",
+    "fills_back_uninstall": f"{PY} scripts/fills_back_install.py uninstall",
     "nba_combo_shadow_install": f"{PY} scripts/nba_combo_shadow_install.py install",
     "nba_combo_shadow_readback": f"{PY} scripts/nba_combo_shadow_install.py readback",
     "nba_combo_shadow_uninstall": f"{PY} scripts/nba_combo_shadow_install.py uninstall",

@@ -1,0 +1,6 @@
+# BEGIN W183.6 FILLS BACK
+# W183.6 -- once a night, the DEMO fill rate by sport and market from the order and fill logs, written as lesson rows nothing bets on.
+# Read-only on the venue; no order, stake or kelly. NOT INSTALLED: PAUSED in the registry until fills_back_install runs (operator
+# approves it by name). Skips itself under 280 MB free.
+20 10 * * * ( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 15 timeout 900 /opt/prediction-market-bot/venv/bin/python scripts/run_fills_back_nightly.py >> logs/fills_back.log 2>&1 ) 9>/tmp/fills_back.lock
+# END W183.6 FILLS BACK

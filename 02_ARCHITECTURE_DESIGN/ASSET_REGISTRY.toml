@@ -1789,3 +1789,17 @@ files = ["scripts/run_board_engines.py", "scripts/run_board_challenger.py", "scr
 readers = []
 result = "12_EXPLORATORY/server_room_182/RESULT_W182_6.md"
 next = ["in-game jobs that hit the same memory wall"]
+
+[[built]]
+id = "cost_in_choice"
+sport = "ALL"
+does = "What a bet costs to take and whether a resting bid fills, by sport, market, price and hours, and the choice after them"
+better = "no proven gain: picks change only by adding resting bids worth 0.04 to 0.3c an order (old map, 2025-26 quotes); nothing live reads it"
+verdict = "not proven"
+skills = []
+switch = []
+modules = []
+files = ["src/prediction_market_bot/decision_trees/arm_costs/choice_cost.py", "scripts/run_fills_back_nightly.py"]
+readers = []
+result = "12_EXPLORATORY/fills_back_183/RESULT_W183_6.md"
+next = ["every cell's arms priced after their own cost", "our own fills read back into the choice"]

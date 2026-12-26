@@ -1,0 +1,1048 @@
+{
+ "inputs_sha256": {
+  "tree_refit_nba/rows_w173_1.csv.gz": "9ea06a2f513f80ff",
+  "tree_refit_nfl/nfl_rows.csv.gz": "4ae4f32afd5f0a4e",
+  "nba_props_tree_182/quotes.json.gz": "02c2449f9a45bfce",
+  "posted_price/posts.parquet": "14167481e6578a71",
+  "entry_policy/intents_scored.csv": "c6e24ae83eb626e5"
+ },
+ "dropped_one_sided_or_wide": {
+  "MLB_GAME_TOTAL": [
+   134,
+   0
+  ],
+  "MLB_TEAM_TOTAL": [
+   134,
+   0
+  ],
+  "NBA_GAME_TOTAL": [
+   8948,
+   0
+  ],
+  "NBA_MONEYLINE": [
+   4082,
+   0
+  ],
+  "NBA_PLAYER_ASSISTS": [
+   10416,
+   1793
+  ],
+  "NBA_PLAYER_POINTS": [
+   16950,
+   2615
+  ],
+  "NBA_PLAYER_REBOUNDS": [
+   13353,
+   2169
+  ],
+  "NBA_PLAYER_THREES": [
+   9813,
+   2680
+  ],
+  "NBA_SPREAD": [
+   9180,
+   0
+  ],
+  "NBA_TEAM_TOTAL": [
+   1898,
+   0
+  ],
+  "NFL_GAME_TOTAL": [
+   4302,
+   38
+  ],
+  "NFL_SPREAD": [
+   4402,
+   0
+  ],
+  "NFL_TEAM_TOTAL": [
+   263,
+   0
+  ],
+  "NHL_GAME_TOTAL": [
+   266,
+   6
+  ],
+  "NHL_MONEYLINE": [
+   282,
+   0
+  ],
+  "NHL_PLAYER_POINTS": [
+   263,
+   2
+  ],
+  "NHL_PUCK_LINE": [
+   115,
+   0
+  ],
+  "NHL_TEAM_TOTAL": [
+   267,
+   0
+  ]
+ },
+ "units": "cents per contract, rest_fill in percent; [value, se, games, borrowed]",
+ "by_market": {
+  "MLB_GAME_TOTAL": {
+   "take_cost": [
+    1.81,
+    0.06,
+    45,
+    false
+   ],
+   "rest_fill": [
+    3.91,
+    0.85,
+    45,
+    false
+   ],
+   "rest_cost": [
+    1.0,
+    0.44,
+    9,
+    true
+   ],
+   "rest_fill_best": 45.88,
+   "rest_cost_best": -0.46
+  },
+  "MLB_MONEYLINE": {
+   "take_cost": [
+    1.93,
+    0.04,
+    83,
+    true
+   ],
+   "rest_fill": [
+    4.29,
+    0.85,
+    83,
+    true
+   ],
+   "rest_cost": [
+    1.0,
+    0.44,
+    21,
+    true
+   ],
+   "rest_fill_best": null,
+   "rest_cost_best": null
+  },
+  "MLB_RUN_LINE": {
+   "take_cost": [
+    1.93,
+    0.04,
+    83,
+    true
+   ],
+   "rest_fill": [
+    4.29,
+    0.85,
+    83,
+    true
+   ],
+   "rest_cost": [
+    1.0,
+    0.44,
+    21,
+    true
+   ],
+   "rest_fill_best": null,
+   "rest_cost_best": null
+  },
+  "MLB_TEAM_TOTAL": {
+   "take_cost": [
+    2.06,
+    0.06,
+    45,
+    false
+   ],
+   "rest_fill": [
+    4.19,
+    0.93,
+    45,
+    false
+   ],
+   "rest_cost": [
+    1.0,
+    0.44,
+    12,
+    true
+   ],
+   "rest_fill_best": 22.69,
+   "rest_cost_best": -0.46
+  },
+  "NBA_GAME_TOTAL": {
+   "take_cost": [
+    2.86,
+    0.02,
+    1032,
+    false
+   ],
+   "rest_fill": [
+    5.77,
+    0.99,
+    95,
+    false
+   ],
+   "rest_cost": [
+    0.64,
+    0.14,
+    27,
+    false
+   ],
+   "rest_fill_best": 16.4,
+   "rest_cost_best": -0.1
+  },
+  "NBA_MONEYLINE": {
+   "take_cost": [
+    1.93,
+    0.01,
+    1276,
+    false
+   ],
+   "rest_fill": [
+    22.14,
+    1.71,
+    95,
+    false
+   ],
+   "rest_cost": [
+    1.14,
+    0.13,
+    76,
+    false
+   ],
+   "rest_fill_best": 92.07,
+   "rest_cost_best": -0.06
+  },
+  "NBA_PLAYER_ASSISTS": {
+   "take_cost": [
+    3.78,
+    0.04,
+    942,
+    false
+   ],
+   "rest_fill": [
+    10.09,
+    0.74,
+    280,
+    true
+   ],
+   "rest_cost": [
+    0.85,
+    0.15,
+    137,
+    true
+   ],
+   "rest_fill_best": null,
+   "rest_cost_best": null
+  },
+  "NBA_PLAYER_POINTS": {
+   "take_cost": [
+    3.59,
+    0.04,
+    1013,
+    false
+   ],
+   "rest_fill": [
+    10.14,
+    1.38,
+    94,
+    false
+   ],
+   "rest_cost": [
+    0.64,
+    0.33,
+    39,
+    false
+   ],
+   "rest_fill_best": 24.16,
+   "rest_cost_best": -0.18
+  },
+  "NBA_PLAYER_REBOUNDS": {
+   "take_cost": [
+    3.75,
+    0.04,
+    977,
+    false
+   ],
+   "rest_fill": [
+    10.09,
+    0.74,
+    280,
+    true
+   ],
+   "rest_cost": [
+    0.85,
+    0.15,
+    137,
+    true
+   ],
+   "rest_fill_best": null,
+   "rest_cost_best": null
+  },
+  "NBA_PLAYER_THREES": {
+   "take_cost": [
+    4.0,
+    0.06,
+    861,
+    false
+   ],
+   "rest_fill": [
+    10.09,
+    0.74,
+    280,
+    true
+   ],
+   "rest_cost": [
+    0.85,
+    0.15,
+    137,
+    true
+   ],
+   "rest_fill_best": null,
+   "rest_cost_best": null
+  },
+  "NBA_SPREAD": {
+   "take_cost": [
+    2.72,
+    0.02,
+    1041,
+    false
+   ],
+   "rest_fill": [
+    10.09,
+    0.74,
+    280,
+    true
+   ],
+   "rest_cost": [
+    0.85,
+    0.15,
+    137,
+    true
+   ],
+   "rest_fill_best": null,
+   "rest_cost_best": null
+  },
+  "NBA_TEAM_TOTAL": {
+   "take_cost": [
+    4.7,
+    0.08,
+    374,
+    false
+   ],
+   "rest_fill": [
+    1.47,
+    0.49,
+    94,
+    false
+   ],
+   "rest_cost": [
+    0.85,
+    0.4,
+    8,
+    true
+   ],
+   "rest_fill_best": 6.31,
+   "rest_cost_best": -0.17
+  },
+  "NFL_GAME_TOTAL": {
+   "take_cost": [
+    2.42,
+    0.02,
+    388,
+    false
+   ],
+   "rest_fill": [
+    5.09,
+    0.87,
+    94,
+    false
+   ],
+   "rest_cost": [
+    0.61,
+    0.17,
+    27,
+    false
+   ],
+   "rest_fill_best": 44.87,
+   "rest_cost_best": -0.12
+  },
+  "NFL_MONEYLINE": {
+   "take_cost": [
+    2.39,
+    0.01,
+    482,
+    true
+   ],
+   "rest_fill": [
+    3.65,
+    0.52,
+    138,
+    true
+   ],
+   "rest_cost": [
+    0.59,
+    0.13,
+    37,
+    true
+   ],
+   "rest_fill_best": null,
+   "rest_cost_best": null
+  },
+  "NFL_SPREAD": {
+   "take_cost": [
+    2.4,
+    0.02,
+    385,
+    false
+   ],
+   "rest_fill": [
+    3.65,
+    0.52,
+    138,
+    true
+   ],
+   "rest_cost": [
+    0.59,
+    0.13,
+    37,
+    true
+   ],
+   "rest_fill_best": null,
+   "rest_cost_best": null
+  },
+  "NFL_TEAM_TOTAL": {
+   "take_cost": [
+    1.7,
+    0.05,
+    94,
+    false
+   ],
+   "rest_fill": [
+    1.99,
+    0.56,
+    94,
+    false
+   ],
+   "rest_cost": [
+    0.59,
+    0.13,
+    10,
+    true
+   ],
+   "rest_fill_best": 18.8,
+   "rest_cost_best": -0.41
+  },
+  "NHL_GAME_TOTAL": {
+   "take_cost": [
+    1.86,
+    0.08,
+    93,
+    false
+   ],
+   "rest_fill": [
+    5.59,
+    0.99,
+    94,
+    false
+   ],
+   "rest_cost": [
+    0.19,
+    0.07,
+    25,
+    false
+   ],
+   "rest_fill_best": 29.71,
+   "rest_cost_best": -0.51
+  },
+  "NHL_MONEYLINE": {
+   "take_cost": [
+    2.19,
+    0.03,
+    94,
+    false
+   ],
+   "rest_fill": [
+    8.97,
+    1.04,
+    94,
+    false
+   ],
+   "rest_cost": [
+    0.75,
+    0.11,
+    46,
+    false
+   ],
+   "rest_fill_best": 75.63,
+   "rest_cost_best": -0.08
+  },
+  "NHL_PLAYER_POINTS": {
+   "take_cost": [
+    2.36,
+    0.07,
+    93,
+    false
+   ],
+   "rest_fill": [
+    4.25,
+    0.88,
+    94,
+    false
+   ],
+   "rest_cost": [
+    0.14,
+    0.43,
+    19,
+    true
+   ],
+   "rest_fill_best": 10.11,
+   "rest_cost_best": -0.79
+  },
+  "NHL_PUCK_LINE": {
+   "take_cost": [
+    2.01,
+    0.02,
+    115,
+    false
+   ],
+   "rest_fill": [
+    5.24,
+    0.49,
+    296,
+    true
+   ],
+   "rest_cost": [
+    0.14,
+    0.16,
+    93,
+    true
+   ],
+   "rest_fill_best": null,
+   "rest_cost_best": null
+  },
+  "NHL_TEAM_TOTAL": {
+   "take_cost": [
+    2.07,
+    0.05,
+    94,
+    false
+   ],
+   "rest_fill": [
+    1.61,
+    0.57,
+    94,
+    false
+   ],
+   "rest_cost": [
+    0.14,
+    0.43,
+    7,
+    true
+   ],
+   "rest_fill_best": 8.46,
+   "rest_cost_best": -0.5
+  }
+ },
+ "lessons": 1011,
+ "demo_rest_fill_pct": {
+  "NBA": 5.77,
+  "NHL": 1.26,
+  "NFL": 25.4
+ },
+ "take_cost_by_price_and_band": {
+  "MLB_GAME_TOTAL|p15-35|T2": [
+   1.86,
+   0.03,
+   20
+  ],
+  "MLB_GAME_TOTAL|p15-35|T3": [
+   1.86,
+   0.03,
+   22
+  ],
+  "MLB_TEAM_TOTAL|p15-35|T2": [
+   2.23,
+   0.12,
+   23
+  ],
+  "MLB_TEAM_TOTAL|p15-35|T3": [
+   1.88,
+   0.06,
+   24
+  ],
+  "NBA_GAME_TOTAL|p00-15|T2": [
+   2.24,
+   0.11,
+   40
+  ],
+  "NBA_GAME_TOTAL|p00-15|T3": [
+   2.12,
+   0.08,
+   98
+  ],
+  "NBA_GAME_TOTAL|p15-35|T1": [
+   3.69,
+   0.11,
+   55
+  ],
+  "NBA_GAME_TOTAL|p15-35|T2": [
+   3.09,
+   0.03,
+   951
+  ],
+  "NBA_GAME_TOTAL|p15-35|T3": [
+   2.84,
+   0.03,
+   1002
+  ],
+  "NBA_GAME_TOTAL|p35-50|T1": [
+   3.39,
+   0.11,
+   88
+  ],
+  "NBA_GAME_TOTAL|p35-50|T2": [
+   2.78,
+   0.03,
+   925
+  ],
+  "NBA_GAME_TOTAL|p35-50|T3": [
+   2.71,
+   0.02,
+   976
+  ],
+  "NBA_MONEYLINE|p00-15|T1": [
+   1.26,
+   0.04,
+   47
+  ],
+  "NBA_MONEYLINE|p00-15|T2": [
+   1.19,
+   0.01,
+   185
+  ],
+  "NBA_MONEYLINE|p00-15|T3": [
+   1.18,
+   0.01,
+   186
+  ],
+  "NBA_MONEYLINE|p15-35|T1": [
+   1.97,
+   0.03,
+   112
+  ],
+  "NBA_MONEYLINE|p15-35|T2": [
+   1.85,
+   0.01,
+   568
+  ],
+  "NBA_MONEYLINE|p15-35|T3": [
+   1.84,
+   0.01,
+   594
+  ],
+  "NBA_MONEYLINE|p35-50|T1": [
+   2.38,
+   0.03,
+   95
+  ],
+  "NBA_MONEYLINE|p35-50|T2": [
+   2.27,
+   0.01,
+   523
+  ],
+  "NBA_MONEYLINE|p35-50|T3": [
+   2.25,
+   0.01,
+   533
+  ],
+  "NBA_PLAYER_ASSISTS|p15-35|T2": [
+   4.04,
+   0.09,
+   327
+  ],
+  "NBA_PLAYER_ASSISTS|p15-35|T3": [
+   3.97,
+   0.08,
+   377
+  ],
+  "NBA_PLAYER_ASSISTS|p35-50|T2": [
+   3.94,
+   0.05,
+   832
+  ],
+  "NBA_PLAYER_ASSISTS|p35-50|T3": [
+   3.66,
+   0.04,
+   885
+  ],
+  "NBA_PLAYER_POINTS|p00-15|T2": [
+   2.93,
+   0.19,
+   64
+  ],
+  "NBA_PLAYER_POINTS|p00-15|T3": [
+   2.93,
+   0.19,
+   84
+  ],
+  "NBA_PLAYER_POINTS|p15-35|T2": [
+   3.84,
+   0.08,
+   563
+  ],
+  "NBA_PLAYER_POINTS|p15-35|T3": [
+   3.5,
+   0.06,
+   659
+  ],
+  "NBA_PLAYER_POINTS|p35-50|T2": [
+   3.82,
+   0.04,
+   916
+  ],
+  "NBA_PLAYER_POINTS|p35-50|T3": [
+   3.51,
+   0.03,
+   981
+  ],
+  "NBA_PLAYER_REBOUNDS|p15-35|T2": [
+   3.92,
+   0.06,
+   320
+  ],
+  "NBA_PLAYER_REBOUNDS|p15-35|T3": [
+   3.92,
+   0.06,
+   401
+  ],
+  "NBA_PLAYER_REBOUNDS|p35-50|T2": [
+   3.87,
+   0.04,
+   876
+  ],
+  "NBA_PLAYER_REBOUNDS|p35-50|T3": [
+   3.65,
+   0.04,
+   932
+  ],
+  "NBA_PLAYER_THREES|p15-35|T2": [
+   3.52,
+   0.07,
+   321
+  ],
+  "NBA_PLAYER_THREES|p15-35|T3": [
+   3.52,
+   0.07,
+   397
+  ],
+  "NBA_PLAYER_THREES|p35-50|T2": [
+   4.18,
+   0.05,
+   727
+  ],
+  "NBA_PLAYER_THREES|p35-50|T3": [
+   4.13,
+   0.05,
+   791
+  ],
+  "NBA_SPREAD|p00-15|T2": [
+   2.12,
+   0.06,
+   220
+  ],
+  "NBA_SPREAD|p00-15|T3": [
+   1.88,
+   0.05,
+   243
+  ],
+  "NBA_SPREAD|p15-35|T1": [
+   3.8,
+   0.13,
+   53
+  ],
+  "NBA_SPREAD|p15-35|T2": [
+   3.07,
+   0.03,
+   916
+  ],
+  "NBA_SPREAD|p15-35|T3": [
+   2.83,
+   0.03,
+   979
+  ],
+  "NBA_SPREAD|p35-50|T1": [
+   3.13,
+   0.07,
+   112
+  ],
+  "NBA_SPREAD|p35-50|T2": [
+   2.67,
+   0.02,
+   890
+  ],
+  "NBA_SPREAD|p35-50|T3": [
+   2.6,
+   0.01,
+   927
+  ],
+  "NBA_TEAM_TOTAL|p00-15|T3": [
+   3.22,
+   0.26,
+   29
+  ],
+  "NBA_TEAM_TOTAL|p15-35|T2": [
+   4.74,
+   0.08,
+   167
+  ],
+  "NBA_TEAM_TOTAL|p15-35|T3": [
+   4.74,
+   0.08,
+   289
+  ],
+  "NBA_TEAM_TOTAL|p35-50|T1": [
+   4.82,
+   0.15,
+   21
+  ],
+  "NBA_TEAM_TOTAL|p35-50|T2": [
+   4.97,
+   0.1,
+   127
+  ],
+  "NBA_TEAM_TOTAL|p35-50|T3": [
+   4.84,
+   0.08,
+   202
+  ],
+  "NFL_GAME_TOTAL|p00-15|T1": [
+   1.76,
+   0.09,
+   28
+  ],
+  "NFL_GAME_TOTAL|p00-15|T2": [
+   1.67,
+   0.08,
+   29
+  ],
+  "NFL_GAME_TOTAL|p00-15|T3": [
+   1.69,
+   0.08,
+   42
+  ],
+  "NFL_GAME_TOTAL|p15-35|T1": [
+   2.4,
+   0.07,
+   238
+  ],
+  "NFL_GAME_TOTAL|p15-35|T2": [
+   2.22,
+   0.06,
+   237
+  ],
+  "NFL_GAME_TOTAL|p15-35|T3": [
+   2.01,
+   0.05,
+   228
+  ],
+  "NFL_GAME_TOTAL|p35-50|T1": [
+   2.58,
+   0.02,
+   388
+  ],
+  "NFL_GAME_TOTAL|p35-50|T2": [
+   2.46,
+   0.01,
+   388
+  ],
+  "NFL_GAME_TOTAL|p35-50|T3": [
+   2.4,
+   0.01,
+   388
+  ],
+  "NFL_SPREAD|p00-15|T2": [
+   2.51,
+   0.29,
+   21
+  ],
+  "NFL_SPREAD|p00-15|T3": [
+   2.09,
+   0.26,
+   20
+  ],
+  "NFL_SPREAD|p15-35|T1": [
+   2.47,
+   0.05,
+   302
+  ],
+  "NFL_SPREAD|p15-35|T2": [
+   2.36,
+   0.05,
+   298
+  ],
+  "NFL_SPREAD|p15-35|T3": [
+   2.14,
+   0.05,
+   299
+  ],
+  "NFL_SPREAD|p35-50|T1": [
+   2.5,
+   0.01,
+   385
+  ],
+  "NFL_SPREAD|p35-50|T2": [
+   2.41,
+   0.01,
+   385
+  ],
+  "NFL_SPREAD|p35-50|T3": [
+   2.35,
+   0.01,
+   385
+  ],
+  "NFL_TEAM_TOTAL|p00-15|T2": [
+   1.58,
+   0.1,
+   33
+  ],
+  "NFL_TEAM_TOTAL|p00-15|T3": [
+   1.08,
+   0.04,
+   44
+  ],
+  "NFL_TEAM_TOTAL|p15-35|T2": [
+   2.04,
+   0.08,
+   26
+  ],
+  "NFL_TEAM_TOTAL|p15-35|T3": [
+   1.81,
+   0.04,
+   31
+  ],
+  "NFL_TEAM_TOTAL|p35-50|T3": [
+   2.23,
+   0.02,
+   21
+  ],
+  "NHL_GAME_TOTAL|p00-15|T2": [
+   1.15,
+   0.07,
+   25
+  ],
+  "NHL_GAME_TOTAL|p00-15|T3": [
+   1.15,
+   0.07,
+   31
+  ],
+  "NHL_GAME_TOTAL|p15-35|T2": [
+   1.84,
+   0.08,
+   34
+  ],
+  "NHL_GAME_TOTAL|p15-35|T3": [
+   1.8,
+   0.03,
+   36
+  ],
+  "NHL_GAME_TOTAL|p35-50|T2": [
+   2.26,
+   0.04,
+   24
+  ],
+  "NHL_GAME_TOTAL|p35-50|T3": [
+   2.25,
+   0.03,
+   24
+  ],
+  "NHL_MONEYLINE|p15-35|T2": [
+   1.99,
+   0.02,
+   24
+  ],
+  "NHL_MONEYLINE|p15-35|T3": [
+   1.99,
+   0.02,
+   24
+  ],
+  "NHL_MONEYLINE|p35-50|T2": [
+   2.25,
+   0.02,
+   70
+  ],
+  "NHL_MONEYLINE|p35-50|T3": [
+   2.25,
+   0.02,
+   70
+  ],
+  "NHL_PLAYER_POINTS|p00-15|T2": [
+   2.26,
+   0.29,
+   22
+  ],
+  "NHL_PLAYER_POINTS|p00-15|T3": [
+   1.67,
+   0.12,
+   29
+  ],
+  "NHL_PLAYER_POINTS|p15-35|T2": [
+   2.6,
+   0.1,
+   27
+  ],
+  "NHL_PLAYER_POINTS|p15-35|T3": [
+   2.4,
+   0.1,
+   26
+  ],
+  "NHL_PLAYER_POINTS|p35-50|T2": [
+   3.1,
+   0.13,
+   34
+  ],
+  "NHL_PLAYER_POINTS|p35-50|T3": [
+   2.63,
+   0.06,
+   38
+  ],
+  "NHL_PUCK_LINE|p15-35|T2": [
+   1.93,
+   0.02,
+   79
+  ],
+  "NHL_PUCK_LINE|p35-50|T2": [
+   2.19,
+   0.01,
+   36
+  ],
+  "NHL_TEAM_TOTAL|p00-15|T2": [
+   1.59,
+   0.05,
+   28
+  ],
+  "NHL_TEAM_TOTAL|p00-15|T3": [
+   1.55,
+   0.05,
+   31
+  ],
+  "NHL_TEAM_TOTAL|p15-35|T2": [
+   2.24,
+   0.06,
+   42
+  ],
+  "NHL_TEAM_TOTAL|p15-35|T3": [
+   2.19,
+   0.05,
+   43
+  ],
+  "NHL_TEAM_TOTAL|p35-50|T3": [
+   2.43,
+   0.05,
+   21
+  ]
+ },
+ "lessons_borrowed": 663,
+ "lessons_shared": 0
+}
