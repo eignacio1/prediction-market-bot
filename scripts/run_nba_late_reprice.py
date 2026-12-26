@@ -17,6 +17,7 @@ import json
 import os
 import sys
 import tempfile
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -80,6 +81,7 @@ def reprice(draws_root: str, now: datetime, snaps=None) -> list:
             if inp is None:
                 out.append({"game": key, "status": "cannot_price", "reason": meta["reason"]})
                 continue
+            inp = replace(inp, usual_pts=tuple(rec["usual_pts"]) if rec.get("usual_pts") else None)      # GG-2192: same rule as the morning build
             moved = changed(rec.get("p"), meta["p"])
             fresh = rec.get("p") is None                      # priced with no report: these draws carry no factors at all
             if not (fresh or moved or rec.get("pending")):

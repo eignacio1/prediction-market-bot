@@ -1262,3 +1262,475 @@ reaches_tree = true
 updated = "2026-12-24"
 cadence_days = 0
 notes = "W177.2: ridge weights of the one reason score (13 reasons, price as offset). held_out_passes false: recorded behind PM_REASON_SCORE (default OFF), changes no arm (H-REASON-1 closed, parked for R&D)."
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# THE BOARD (operator 2026-12-25 16:35 PT: "put the developed prices (and any developed assets) on the board so nobody misses it ... These assets
+# need to be translated across the project"). One [[built]] per price, model or tool we made. scripts/asset_board.py draws ASSET_BOARD.md from it,
+# reads ON / OFF from the code (never typed here), proves every reader reads it, and fails CI when a new engine module is not here.
+# verdict: passed | narrow | not proven | failed | tool.  skills: what it knows, so the gap in another sport shows.  next: who should use it and does not.
+[board]
+not_assets = ["__init__", "board", "board_v2", "checks", "store", "fetch", "inputs", "frozen", "model", "sim", "engine", "engine_v2", "engine_v3", "engine_v4", "engine_v4_pam", "live", "live_v2", "live_v3", "live_scoring", "filters", "decision_tree", "granularity_index", "granularity_filter", "temporal_evolution", "forward_test", "forecaster", "providers", "pit", "joint", "joint_board", "market_line", "ratings", "props", "combo_price", "sgp_price", "adapters", "contract", "quotes", "legs", "price", "game_routes", "producers", "box_sources", "challenger", "prop_shapes", "anchor", "why", "catchup", "crew", "crew_archive", "cross_reference", "factors_applied", "factors_w112", "level_correction", "matchup_book_v3", "matchup_cross", "ml_team_total", "model_lineup", "model_pit", "pa_model", "lineup_aware", "bullpen", "player_availability", "player_layer", "player_means", "shrunk_means", "situation_splits", "attempts", "board_draws_v1", "board_draws_nba", "draws_adapter", "goals", "v3_players", "weather_factor", "weather_forecast", "floor_state", "availability"]
+
+[[board.skill]]
+id = "who plays"
+say = "Knows who is in tonight"
+[[board.skill]]
+id = "form"
+say = "Team strength that moves with the season"
+[[board.skill]]
+id = "stakes"
+say = "What a team is playing for"
+[[board.skill]]
+id = "player worth"
+say = "What one missing player costs the team"
+[[board.skill]]
+id = "volume and rate"
+say = "Player price: chances first, then rate"
+[[board.skill]]
+id = "young players"
+say = "A starting guess for players with no record"
+[[board.skill]]
+id = "shape"
+say = "The spread of results, not just the middle"
+[[board.skill]]
+id = "links"
+say = "Legs that move together"
+[[board.skill]]
+id = "before the news"
+say = "A price before the lineup is out"
+[[board.skill]]
+id = "after the news"
+say = "Prices again when news lands"
+[[board.skill]]
+id = "rest of game"
+say = "A price from any score and clock"
+[[board.skill]]
+id = "facts"
+say = "Each row carries its facts"
+
+[[built]]
+id = "nba_game_price"
+sport = "NBA"
+does = "Game price with tonight's players, form, stakes and back-to-back"
+better = "4.60 to 3.78 points from Kalshi (896 games)"
+verdict = "passed"
+skills = ["who plays", "form", "stakes"]
+switch = ["PM_NBA_WHO_PLAYS", "PM_NBA_SEASON_SHIFTS"]
+modules = ["nba_engine/who_plays", "nba_engine/season_shifts", "nba_engine/team_form", "nba_engine/season_stakes"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py", "scripts/run_nba_late_reprice.py"]
+result = "12_EXPLORATORY/nba_price_179/RESULT_W179_1.md"
+seen = "late re-price 12-25, 4 of 4 games; morning run 0 of 5"
+next = ["rest-of-game price", "parlay legs", "the tree"]
+
+[[built]]
+id = "nba_morning_price"
+sport = "NBA"
+does = "The same price before the injury report is out"
+better = "misses by 13.58 points; today's fallback 13.90 (3,642 games)"
+verdict = "passed"
+skills = ["before the news"]
+switch = ["PM_NBA_NO_REPORT_PRICE"]
+modules = []
+readers = ["src/prediction_market_bot/nba_engine/who_plays.py"]
+result = "12_EXPLORATORY/nba_181/RESULT_W181_1.md"
+next = ["the morning board (after 182.2 refits the weights)"]
+
+[[built]]
+id = "nba_player_worth"
+sport = "NBA"
+does = "What each missing player costs his team"
+better = "3.78 to 3.47 points from Kalshi; on results not proven; weight 0"
+verdict = "not proven"
+skills = ["player worth"]
+switch = []
+modules = ["nba_engine/player_credit", "nba_engine/player_value"]
+readers = ["src/prediction_market_bot/nba_engine/season_shifts.py", "src/prediction_market_bot/nba_engine/props_v2.py"]
+result = "12_EXPLORATORY/nba_180/RESULT_W180_1.md"
+next = ["the game price (182.2 decides)"]
+
+[[built]]
+id = "nba_player_price"
+sport = "NBA"
+does = "Points, rebounds and assists from expected minutes, then rate"
+better = "12.4c to 10.0c from Kalshi; threes do not pass"
+verdict = "passed"
+skills = ["volume and rate"]
+switch = ["PM_NBA_PROPS_V2"]
+modules = ["nba_engine/props_v2", "nba_engine/prop_minutes"]
+readers = ["scripts/run_nba_engine_props_shadow.py", "src/prediction_market_bot/pregame_shadow/nba_engine_props_v2_forecaster.py"]
+result = "12_EXPLORATORY/nba_180/RESULT_W180_1.md"
+next = ["the simulated game (one set of minutes)", "parlay legs", "rest-of-game price", "the nightly run"]
+
+[[built]]
+id = "nba_star_out_shares"
+sport = "NBA"
+does = "Who gets a missing star's points"
+better = "squared error 45.8 to 40.4 against sharing by usage"
+verdict = "passed"
+skills = ["who plays"]
+switch = []
+modules = ["nba_engine/usage_redistribution"]
+readers = ["src/prediction_market_bot/nba_engine/player_means.py", "src/prediction_market_bot/pregame_shadow/nba_engine_props_c1_forecaster.py"]
+result = "12_EXPLORATORY/nba_props_path/RESULT_W176_4.md"
+next = ["the new player price", "NHL and NFL players"]
+
+[[built]]
+id = "nba_players_follow_game"
+sport = "NBA"
+does = "A faster or slower game now moves every player's price"
+better = "points 4.9% too low in fast games to 2.2%, assists 6.6% to 3.6%; before, players ignored the game"
+verdict = "passed"
+skills = ["volume and rate"]
+switch = []
+running = "in the shared game's build from the first board run after 2026-12-26 02Z"
+modules = ["nba_engine/follow_game"]
+readers = ["src/prediction_market_bot/nba_engine/board_draws_nba.py", "src/prediction_market_bot/board_draws/producers.py"]
+result = "12_EXPLORATORY/connection_182/README.md"
+next = ["football catches and yards", "every NBA player cell's tree", "the NBA player price (props_v2)"]
+
+[[built]]
+id = "nba_late_reprice"
+sport = "NBA"
+does = "Prices a game again when a lineup or report changes, every 15 minutes"
+better = "4 of 4 games moved on 12-25, one by 4.9 points"
+verdict = "tool"
+skills = ["after the news"]
+switch = []
+running = "installed 2026-12-25 19:30Z"
+seen = "12-25, 4 of 4 games"
+modules = []
+readers = ["scripts/run_nba_late_reprice.py"]
+result = "12_EXPLORATORY/news_181/RESULT_W181_7.md"
+next = ["player prices", "NFL and NHL"]
+
+[[built]]
+id = "nba_rest_of_game"
+sport = "NBA"
+does = "Plays a game out from any score and clock; halves and quarters too"
+better = "beats the plain walk at all five checkpoints; not the market"
+verdict = "passed"
+skills = ["rest of game"]
+switch = ["PM_NBA_PERIODS"]
+modules = ["nba_engine/rest_of_game"]
+readers = ["src/prediction_market_bot/nba_engine/board_draws_nba.py", "scripts/run_nba_inplay_shadow.py"]
+result = "12_EXPLORATORY/nba_rest_of_game/RESULT_W176_2.md"
+next = ["today's game price as its start", "exits"]
+
+[[built]]
+id = "nba_floor_table"
+sport = "NBA"
+does = "How good the ten men on the floor are, per possession"
+better = "better per possession; did not improve the in-game price"
+verdict = "narrow"
+skills = []
+switch = []
+modules = ["nba_engine/floor_live", "nba_engine/floor_path"]
+readers = ["scripts/run_nba_inplay_shadow.py"]
+result = "12_EXPLORATORY/nba_floor/RESULT_W176_3.md"
+next = ["player worth"]
+
+[[built]]
+id = "nba_shot_matchup"
+sport = "NBA"
+does = "Where a player shoots against how the defence guards it"
+better = "moves rebounds a little; points and threes not at all"
+verdict = "failed"
+skills = []
+switch = ["PM_NBA_SHOT_MATCHUP"]
+modules = ["nba_engine/shot_matchup"]
+readers = ["src/prediction_market_bot/pregame_shadow/nba_engine_props_c2_forecaster.py"]
+result = "12_EXPLORATORY/nba_shot_matchup/RESULT_W177_6.md"
+next = ["parked for R&D"]
+
+[[built]]
+id = "nfl_game_rating"
+sport = "NFL"
+does = "Our own margin: teams, passer, starters out, wind, stakes"
+better = "misses by 12.73; the old price 13.07; the close 12.41"
+verdict = "passed"
+skills = ["form", "player worth", "stakes"]
+switch = ["PM_NFL_GAME_RATING"]
+modules = ["nfl_engine/game_rating"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py"]
+result = "12_EXPLORATORY/nfl_rating_180/RESULT_W180_2.md"
+next = ["the simulated game (182.3)", "the tree"]
+
+[[built]]
+id = "nfl_who_starts"
+sport = "NFL"
+does = "The chance each quarterback starts, and what he is worth"
+better = "names the wrong man 7.2% of the time, was 13.4%"
+verdict = "passed"
+skills = ["who plays", "before the news"]
+switch = ["PM_NFL_GAME_RATING"]
+modules = ["nfl_engine/passer"]
+readers = ["12_EXPLORATORY/nfl_passer_181/weekly.py"]
+result = "12_EXPLORATORY/nfl_passer_181/RESULT_W181_2.md"
+next = ["a scheduled weekly build (the file is built by hand, weeks 16 and 17 so far)", "player prices", "corrected starters (GG-2191, 182.3)"]
+
+[[built]]
+id = "nfl_player_price"
+sport = "NFL"
+does = "Targets, catches and yards from usage, then rate"
+better = "clearly better on receiving and rushing yards; passing yards unchanged"
+verdict = "passed"
+skills = ["volume and rate"]
+switch = ["PM_NFL_PLAYER_USAGE"]
+modules = ["nfl_engine/player_usage"]
+readers = ["src/prediction_market_bot/nfl_engine/v3_players.py", "src/prediction_market_bot/nfl_engine/draws_adapter.py"]
+result = "12_EXPLORATORY/nfl_player_179/RESULT_W179_6.md"
+next = ["parlay legs", "injured teammates' shares"]
+
+[[built]]
+id = "nfl_winning_margins"
+sport = "NFL"
+does = "Wins by 3 and 7 as often as real football"
+better = "wins by 3: 14.0% of games, was 9.5%, real 14.8%"
+verdict = "passed"
+skills = ["shape"]
+switch = ["PM_NFL_SIM_V4"]
+modules = ["nfl_engine/board_v3", "nfl_engine/shape_v4"]
+readers = ["src/prediction_market_bot/board_draws/producers.py", "src/prediction_market_bot/nfl_engine/draws_adapter.py"]
+result = "12_EXPLORATORY/nfl_sim_180/RESULT_W180_3.md"
+next = ["alternate spreads in the tree", "totals under 40"]
+
+[[built]]
+id = "nfl_rested_starters"
+sport = "NFL"
+does = "How much starters play in Weeks 17 and 18, by what is at stake"
+better = "snap-share error .0992 to .0805"
+verdict = "passed"
+skills = ["stakes"]
+switch = ["PM_NFL_SEASON_STAKES"]
+modules = ["nfl_engine/season_stakes_nfl"]
+readers = ["src/prediction_market_bot/board_draws/producers.py", "src/prediction_market_bot/board_draws/box_sources.py"]
+result = "12_EXPLORATORY/nfl_season_stakes/RESULT_W178_6.md"
+next = ["Week 18: Monday 12-28 rerun, then ON"]
+
+[[built]]
+id = "nfl_inactives_shares"
+sport = "NFL"
+does = "Moves an inactive player's work to his teammates"
+better = "shares measured in W168.4; waits for inactives before kickoff"
+verdict = "tool"
+skills = ["who plays", "after the news"]
+switch = ["PM_NFL_AVAILABILITY"]
+modules = []
+readers = ["src/prediction_market_bot/board_draws/box_sources.py"]
+result = "12_EXPLORATORY/news_181/RESULT_W181_7.md"
+next = ["the last-hour look"]
+
+[[built]]
+id = "nfl_true_starters"
+sport = "NFL"
+does = "Corrections to 61 wrong starters in the public games list"
+better = "51 were in the seasons we grade on"
+verdict = "tool"
+skills = []
+switch = []
+modules = []
+files = ["data/reference/nfl_starter_corrections.csv"]
+readers = []
+result = "03_DECISIONS/GOVERNANCE_GAP_LOG.md"
+next = ["the passer model (182.3)", "a weekly check"]
+
+[[built]]
+id = "nhl_game_price"
+sport = "NHL"
+does = "Game price with current form and missing skaters"
+better = ".388 to .354 goals from Kalshi; winners level"
+verdict = "passed"
+skills = ["who plays", "form", "player worth"]
+switch = ["PM_NHL_TEAM_FORM"]
+modules = ["nhl_engine/team_form_nhl", "nhl_engine/who_plays_nhl"]
+readers = ["src/prediction_market_bot/nhl_engine/board_draws_v1.py", "src/prediction_market_bot/board_draws/box_sources.py"]
+result = "12_EXPLORATORY/nhl_price_179/RESULT_W179_3.md"
+seen = "12-25, 11 of 11 games"
+next = ["the tree", "today's scratches"]
+
+[[built]]
+id = "nhl_player_price"
+sport = "NHL"
+does = "Goals, assists, points and saves from role and power-play time, with a guess for young players"
+better = "goals 3.6c to 1.7c from Kalshi, points 5.1c to 3.4c"
+verdict = "passed"
+skills = ["volume and rate", "young players"]
+switch = ["PM_NHL_PLAYER_DRAWS", "PM_NHL_PLAYER_USAGE"]
+modules = ["nhl_engine/player_usage_nhl", "nhl_engine/player_layer_v1"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py"]
+result = "12_EXPLORATORY/nhl_player_180/RESULT_W180_5.md"
+next = ["the nightly run (memory, 182.6)", "parlay legs (182.5)"]
+
+[[built]]
+id = "nhl_game_shape"
+sport = "NHL"
+does = "Periods and goals that move together; two legs can be priced"
+better = "nine player links in range; one of three period links is not"
+verdict = "narrow"
+skills = ["shape", "links"]
+switch = ["PM_NHL_SHAPE_V2"]
+modules = ["nhl_engine/spread_shrink"]
+readers = ["src/prediction_market_bot/nhl_engine/board_draws_v1.py"]
+result = "12_EXPLORATORY/nhl_181/RESULT_W181_3.md"
+next = ["totals (182.4)", "parlays (182.5)"]
+
+[[built]]
+id = "nhl_endgame"
+sport = "NHL"
+does = "The last five minutes by score: the empty net"
+better = "home by two or more: real 32.7%, ours today 27.5%, this 31.4%"
+verdict = "passed"
+skills = ["shape"]
+switch = []
+modules = ["nhl_engine/late_game"]
+readers = []
+result = "12_EXPLORATORY/nhl_endgame_182/pilot.json"
+next = ["the hockey board: proven in Wave 98, never wired (182.4)"]
+
+[[built]]
+id = "mlb_game_price"
+sport = "MLB"
+does = "One simulated game with real base-running and team form"
+better = "totals 1.30 to .96 runs from Kalshi; hitters about 1 point too high, was 3"
+verdict = "narrow"
+skills = ["form", "volume and rate", "shape", "player worth", "links"]
+switch = []
+modules = ["mlb_engine/challenger_2027", "mlb_engine/player_trips", "mlb_engine/team_form_mlb", "mlb_engine/pa_rates_v2"]
+readers = ["scripts/run_mlb_challenger_2027.py"]
+result = "12_EXPLORATORY/mlb_180/RESULT_W180_4.md"
+next = ["the server, before Opening Day (S-12)"]
+
+[[built]]
+id = "mlb_expected_lineup"
+sport = "MLB"
+does = "Tonight's nine and the starter, before they are posted"
+better = "7.41 of 9 named right, was 6.82; starter 69%"
+verdict = "passed"
+skills = ["who plays", "before the news"]
+switch = []
+modules = ["mlb_engine/expected_lineup"]
+readers = ["scripts/run_mlb_challenger_2027.py"]
+result = "12_EXPLORATORY/mlb_181/RESULT_W181_8.md"
+next = ["the server, before Opening Day (S-12)"]
+
+[[built]]
+id = "parlay_pairs"
+sport = "NBA, NFL"
+does = "What two legs together are worth"
+better = "beats multiplying on 12 of the 20 most bought pairs; three and four legs unproven"
+verdict = "passed"
+skills = ["links"]
+switch = ["PM_POG_PAIR_PRICE"]
+modules = ["board_draws/pairs"]
+readers = ["scripts/run_pot_of_gold.py"]
+result = "12_EXPLORATORY/parlay_181/RESULT_W181_6.md"
+next = ["a nightly log (182.5)", "NHL", "MLB"]
+
+[[built]]
+id = "near_start_look"
+sport = "ALL"
+does = "Prices the board again 4 to 7 hours out and in the last hour, one game at a time"
+better = "NBA replayed: 76 passes, no errors; football and hockey not replayed"
+verdict = "tool"
+skills = ["after the news"]
+switch = []
+modules = []
+readers = ["scripts/run_board_near_start.py"]
+result = "12_EXPLORATORY/near_start_181/RESULT_W181_5.md"
+next = ["the server (after 182.6)", "NFL and NHL replays"]
+
+[[built]]
+id = "facts_on_rows"
+sport = "ALL"
+does = "Every board and prop row carries the facts around it"
+better = "all four sports; empty on the server until memory allows"
+verdict = "tool"
+skills = ["facts"]
+switch = ["PM_BOARD_FACTS", "PM_PROPS_CONTEXT"]
+modules = []
+readers = ["scripts/box_tasks.py", "scripts/run_board_engines.py", "scripts/run_nba_engine_props_shadow.py"]
+result = "12_EXPLORATORY/whole_board_180/RESULT_W180_6.md"
+next = ["the server (182.6)", "the tree"]
+
+[[built]]
+id = "hold_rule"
+sport = "NBA"
+does = "Exit rules, tested: hold to the end"
+better = "no exit beat holding and betting less (550 games)"
+verdict = "tool"
+skills = []
+switch = ["PM_EXIT_STREAMS"]
+modules = []
+readers = ["scripts/run_exit_manager.py"]
+result = "12_EXPLORATORY/exit_rules/RESULT_W177_3.md"
+next = ["again on the new prices (S-11)"]
+
+[[built]]
+id = "order_permit"
+sport = "ALL"
+does = "One permit per demo order: why it exists and the most a game may lose"
+better = "works on replays; no leaf is proven yet"
+verdict = "tool"
+skills = []
+switch = ["PM_ORDER_PERMIT"]
+modules = []
+readers = ["src/prediction_market_bot/decision_trees/arm_orders.py", "src/prediction_market_bot/decision_trees/engine_arm_orders.py", "src/prediction_market_bot/decision_trees/order_permit_io.py"]
+result = "12_EXPLORATORY/order_permit/RESULT_W176_6.md"
+next = ["every order path"]
+
+[[built]]
+id = "paper_stake"
+sport = "ALL"
+does = "Paper bet size by how strong the evidence is"
+better = "never lost half the bankroll; still loses money with no proven leaf"
+verdict = "tool"
+skills = []
+switch = ["PM_PAPER_STAKE"]
+modules = []
+readers = ["src/prediction_market_bot/c4_risk_engine/paper_stake.py", "src/prediction_market_bot/decision_trees/row_sizing.py"]
+result = "12_EXPLORATORY/paper_stake/RESULT_W177_4.md"
+next = ["S-14, after proven leaves"]
+
+[[built]]
+id = "nfl_in_play"
+sport = "NFL"
+does = "Older in-game price: the closing line moved by score, clock and ball position"
+better = "frozen test running (EXP-NFLINPLAY-004), no read yet"
+verdict = "not proven"
+skills = ["rest of game"]
+switch = []
+running = "recording from Kalshi's feed since 2026-12-24"
+seen = "12-24 16:47Z"
+modules = []
+files = ["src/prediction_market_bot/quant/inplay_nfl.py"]
+readers = ["scripts/run_nfl_inplay_shadow.py"]
+result = "05_RESEARCH_EXPERIMENTS/EXP-NFLINPLAY-004_KALSHI_LIVE_SOURCE_ADDENDUM_PREREGISTRATION_2026-12-24.md"
+next = ["our own game price as its start (S-08)"]
+
+[[built]]
+id = "nhl_in_play"
+sport = "NHL"
+does = "Older in-game price: goals by score, power play and empty net"
+better = "frozen tests running (EXP-NHLINPLAY-002, 003), no read yet"
+verdict = "not proven"
+skills = ["rest of game"]
+switch = []
+modules = []
+files = ["src/prediction_market_bot/quant/inplay_nhl.py"]
+readers = ["scripts/nhl_inplay_shadow.py"]
+result = "05_RESEARCH_EXPERIMENTS/EXP-NHLINPLAY-002_T5_FINAL_5_MIN_PREREGISTRATION_2026-12-04.md"
+next = ["our own game price as its start (S-08)"]
+
+[[built]]
+id = "mlb_in_play"
+sport = "MLB"
+does = "Older in-game hit price, by inning and at-bats left"
+better = "no proven gain; paused since 12-09, season over"
+verdict = "not proven"
+skills = ["rest of game"]
+switch = []
+modules = []
+files = ["src/prediction_market_bot/run_t4_mlb_live.py"]
+readers = ["deploy/t4-mlb.service"]
+result = "02_ARCHITECTURE_DESIGN/EXECUTION_BANDS.md"
+next = ["the new baseball price as its start"]

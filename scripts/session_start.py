@@ -47,7 +47,8 @@ def block_of(queue: str, task: str) -> dict | None:
     first = next((i for i in range(head, len(lines)) if lines[i].startswith("### W")), at)
     text = "\n".join(lines[at:end + 1])
     wave = "\n".join(lines[head:first])
-    own = re.search(rf"^\| {re.escape(n)} \|(.*)\|\s*$", wave, re.M)
+    tbl = wave.find("| Block | Owns |")      # a wave has a subject table too, with the same ids (12-25: every brief printed the subject as the files owned)
+    own = re.search(rf"^\| {re.escape(n)} \|(.*)\|\s*$", wave[tbl:] if tbl >= 0 else wave, re.M)
     purpose = re.search(r"^PURPOSE:\s*(.*)$", text, re.M)
     return dict(id="W" + n, title=lines[at].lstrip("# "), text=text, wave=wave, lines=(at + 1, end + 1), wave_lines=(head + 1, first),
                 owns=own.group(1).strip() if own else "", purpose=purpose.group(1) if purpose else "")
@@ -137,6 +138,16 @@ def ground(root: Path) -> tuple:
     return refuse, facts, main
 
 
+def built_assets(root: Path, text: str) -> list:
+    """What we already built for the block's sport, on or off (operator 12-25: "put the developed prices on the board so nobody misses it")."""
+    out = []
+    for sp in [s for s in ("NBA", "NFL", "NHL", "MLB") if re.search(rf"\b{s}\b", text)] or ["ALL"]:
+        out += [x for x in sh(sys.executable, "scripts/asset_board.py", "--brief", sp, cwd=root)[1].splitlines() if x not in out]
+    out.append("HOW CONNECTED WE ARE (02_ARCHITECTURE_DESIGN/CONNECTION_MAP.md). Work that raises none of these is not finished: say so in the handoff.")
+    out += ["  " + x.strip() for x in sh(sys.executable, "scripts/connection_map.py", cwd=root)[1].splitlines() if " of " in x]
+    return out
+
+
 def terminal(root: Path, task: str, again: bool, claim: bool) -> int:
     refuse, facts, main = ground(root)
     queue = (root / QUEUE).read_text(encoding="utf-8")  # ledger-read-ok: a repo text file on a developer machine, never on the server
@@ -165,6 +176,9 @@ def terminal(root: Path, task: str, again: bool, claim: bool) -> int:
         print("== DATA NOT IN GIT (use the copy. What you download goes in the main folder's exp_output/, so it survives your worktree; write nowhere else outside your own tree)")
         for p, at in data:
             print(f"  {p}: {at or 'not on this machine, build or fetch it'}")
+    subj = re.search(r"^SUBJECT:.*$", b["text"], re.M)
+    print("== ALREADY BUILT: use these, do not rebuild them (02_ARCHITECTURE_DESIGN/ASSET_BOARD.md)\n"
+          + "\n".join("  " + x for x in built_assets(root, b["title"] + " " + (subj.group(0) if subj else ""))))
     gaps = gap_lines((root / GAPS).read_text(encoding="utf-8"), b["text"])  # ledger-read-ok: a repo text file on a developer machine, never on the server
     if gaps:
         print("== GAPS YOUR BLOCK NAMES\n" + "\n".join("  " + g for g in gaps))
@@ -215,6 +229,7 @@ def window(root: Path) -> int:
         print("== OPEN PRS\n  could not read GitHub")
     err = (root / "04_EXECUTION/WINDOW_ERROR_LOG.md").read_text(encoding="utf-8")  # ledger-read-ok: a repo text file on a developer machine, never on the server
     print("== THE WINDOW'S LAST MISTAKES\n" + "\n".join("  " + x[3:170] for x in re.findall(r"^## W\d+ .*$", err, re.M)[-4:]))
+    print("== THE BOARD: EVERYTHING BUILT, ON OR OFF\n" + "\n".join("  " + x[:200] for x in built_assets(root, "")))
     _, bl = sh(sys.executable, "scripts/rolling_backlog.py", "--draw", "6", cwd=root)
     print("== BACKLOG: WHAT THE NEXT WAVE IS DRAWN FROM\n" + "\n".join("  " + x[:170] for x in bl.splitlines()))
     print("== NEXT\n  health: bash .claude/hooks/governance_scan_full.sh | python3 scripts/scan_brief.py · server: box tasks health_read, mem_sample_read"

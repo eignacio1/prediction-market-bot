@@ -29,12 +29,19 @@
  },
  "how_a_wave_is_drawn": [
   "1. At the close, move each finished subject to DONE with its result and commit, and apply its 'then' line to the subjects that waited on it.",
+  "1b. Open 02_ARCHITECTURE_DESIGN/ASSET_BOARD.md before drawing: what is built and off, and which sport lacks what another has, comes before anything new.",
   "2. Add what the results showed. Re-read every NEXT subject's 'today' number from its file.",
   "3. python3 scripts/rolling_backlog.py --draw 6 lists what is ready, in order, and says why the rest is not.",
   "4. Check the draw against the whole: every sport in season, every pillar, at least one row of Earl's list, one plumbing block at most. Reorder here, with the reason, not in the wave text.",
   "4b. An asset that just passed on results is first finished, joined to its sport's one game and run nightly. A market test comes after that, never as the next step (Earl 12-25 16:05 PT).",
   "5. Earl's word moves a subject the same turn."
  ],
+ "build_freeze": {
+  "on": true,
+  "from_wave": 183,
+  "by": "Earl 12-25 17:49 PT: \"Yes I approve BC THAT SHOULD'VE BEEN HAPPENING\"",
+  "rule": "nothing new is built until what we own is joined. Only subjects with joins: true are drawn. A subject with moves: is DONE only when the code shows it. Earl alone lifts it"
+ },
  "subjects": [
   {
    "id": "S-181.1",
@@ -200,7 +207,7 @@
    "area": "NHL",
    "pillar": "DEPTH",
    "subject": "NHL game price and star assists: goalie, rest, the spread of totals",
-   "today": "winner level with Kalshi; total .354 goals away; one of three period links out of range because the total's spread is wrong; top-30 assists .617 expected v .729 real (12_EXPLORATORY/nhl_181/RESULT_W181_3.md)",
+   "today": "home by two or more: real 32.7%, ours 27.5%, with the endgame model 31.4% (12_EXPLORATORY/nhl_endgame_182/pilot.json); over 4.5: real 79.1%, ours 76.6%; top-30 assists .617 expected v .729",
    "exit": "totals clearly better on results; the five biggest causes of the gap named",
    "needs": [],
    "then": "works: hockey is the first sport level with Kalshi on the whole board. Fails: the cause list says what data we lack",
@@ -241,7 +248,7 @@
    "area": "NBA",
    "pillar": "DEPTH",
    "subject": "NBA: good teams, late scratches, totals (threes still open)",
-   "today": "shipped price misses by 14.62, Kalshi by 14.22 (896 games); the 'morning price beats report price' puzzle was a mislabelled line: the real with-report price is 13.506 and it wins; totals have no Kalshi ruler; threes fail",
+   "today": "182.2: corrections on the old price failed (13.526 v 13.506; total 18.554 v 18.479). A real total (possessions x efficiency) already gets 18.403 with no absences in it (12_EXPLORATORY/nba_total_182/); 182.7 builds it. The margin deserves the same rebuild next",
    "exit": "totals clearly better on results, with a ruler; threes pass",
    "needs": [
     "S-181.1"
@@ -360,17 +367,16 @@
   {
    "id": "S-15",
    "status": "NEXT",
-   "area": "ALL",
+   "area": "WINDOW",
    "pillar": "PLUMBING",
-   "subject": "Built and never used: switch on, merge or put to Earl",
-   "today": "about 150 components off or not writing (box 12-23)",
-   "exit": "every one has a verdict with its reason; nothing retired without Earl's words",
-   "needs": [
-    "S-01"
-   ],
-   "then": "feeds R1; at most one plumbing block a wave",
+   "subject": "Built and never used: every one read, its proof checked, then wired, merged or put to Earl",
+   "today": "40 modules in src that nothing running reads (counted 12-25: play callers, travel, referees, lineups on and off, situation splits, the hockey endgame) and about 150 components off (12-23). The hockey endgame was proven in Wave 98 and sat unused: our goal spreads were 5 points of chance too low",
+   "exit": "a verdict for each with its number re-run on today's price; the proven ones handed to the sport's next block by name",
+   "needs": [],
+   "then": "works: Wave 183's blocks start from what we own. Nothing is retired without Earl's words",
    "el": "EL-10",
-   "order": 23
+   "order": 8.5,
+   "joins": true
   },
   {
    "id": "S-16",
@@ -411,7 +417,89 @@
    "exit": "all four stats pass; one set of minutes and one simulated game feed the game price, props, two-leg links and the rest-of-game price; it writes every night",
    "needs": [],
    "then": "only then is it put to the market again, as one input of the tree",
-   "el": "EL-10, EL-11"
+   "el": "EL-10, EL-11",
+   "joins": true,
+   "moves": "wins 7"
+  },
+  {
+   "id": "S-19",
+   "status": "NEXT",
+   "order": 11.7,
+   "area": "ALL",
+   "pillar": "DEPTH",
+   "subject": "Carry each skill to the sports that lack it",
+   "today": "the board (02_ARCHITECTURE_DESIGN/ASSET_BOARD.md) shows the holes: stakes in hockey and baseball, a guess for young players in three sports, the spread of results in basketball, a price before the lineup in hockey, one better star-out rule that only basketball has",
+   "exit": "each hole is filled or closed with the reason written on the board; no new method invented where one of ours already works",
+   "needs": [],
+   "then": "works: the sport's next block starts from the shared version. Fails: the board says why this sport is different",
+   "el": "EL-10, EL-11",
+   "joins": true
+  },
+  {
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "DEPTH",
+   "el": "EL-10, EL-11",
+   "id": "S-20",
+   "order": 8.1,
+   "subject": "The foundation passes its own gains on: players follow the game",
+   "today": "NBA fixed by the window 12-25: the star's points move +1.5c on pace +3 (were -0.7c), all four stats hold on 2024-26; waits for its first live game. Hockey and baseball pass a better team price to their players; football passes 10 to 26% on receptions and yards, all of it on touchdowns (nudge_other_sports.py; football's own rate on real games not measured yet)",
+   "exit": "one nudge at the bottom moves every price that should move, in all four sports, and a check fails when one does not",
+   "needs": [],
+   "then": "works: S-21 may start. Fails: cells are not joined to a game that is wrong inside",
+   "joins": true,
+   "moves": "test tests/test_the_game_reaches_every_price.py"
+  },
+  {
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "DEPTH",
+   "el": "EL-10, EL-11",
+   "id": "S-21",
+   "order": 8.2,
+   "subject": "Every cell's tree asks the sport's one game, and learns from every other cell",
+   "today": "0 of 91 cells decide on it. The challenger already logs our price beside today's choice, and it changes almost nothing: only 20 of 365 tree choices read our price, 28 cells have no choices in the serving tree, and a replay of 13,203 football and hockey rows changed 0 routes (W169.4) because each cell learned alone on too few games",
+   "exit": "nudge the game and choices change in every sport and market; cells share what they learn; the field the frozen tests read is untouched; which one leads is Earl's call",
+   "needs": [
+    "S-20"
+   ],
+   "then": "works: one improvement reaches every cell the same night. Fails: the cells that got worse are named and stay on the old model",
+   "joins": true,
+   "moves": "cells 91"
+  },
+  {
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "EXECUTION",
+   "el": "EL-10, EL-11",
+   "id": "S-22",
+   "order": 8.3,
+   "subject": "Fills and costs change what the trees read",
+   "today": "0 of 5 order streams feed back; the one cost table is a frozen backfill, switched off, and changes no tree",
+   "exit": "each night's fills and misses update the cost every tree sees",
+   "needs": [
+    "S-21"
+   ],
+   "then": "works: a leaf that fills badly loses its arm by itself. Fails: say how many fills it needs",
+   "joins": true,
+   "moves": "fills 5"
+  },
+  {
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "DEPTH",
+   "el": "EL-10, EL-11",
+   "id": "S-23",
+   "order": 8.4,
+   "subject": "Quant as one chain: the game's spread of results, to conviction, to tree, to size",
+   "today": "14 of 36 quant modules reach anything that runs; each was added for one block",
+   "exit": "each step reads the step before it; every idle module is joined or has a written reason",
+   "needs": [
+    "S-20"
+   ],
+   "then": "works: better maths lands once and is used everywhere. Fails: the step that did not help is named",
+   "joins": true,
+   "moves": "quant 36"
   }
  ],
  "tickets": [

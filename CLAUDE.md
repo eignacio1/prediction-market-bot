@@ -28,7 +28,7 @@ Generated 2026-12-26 by `scripts/claude_md_now.py --write` from the code at that
   - NHL: 16 shadow · 17 not built
 - Not shadow, not unbuilt: mlb_player_prop_hits / T4M-ARITH - blocked; mlb_player_prop_hits / T4M-FLOW - blocked; mlb_player_prop_hits / T4M-PROJ - active; nba_player_points / T4 - dark.
 - Kelly (execution_bands.py): 0.0 on T1, T2, T3, T4-CORR, T4-EXIT, T4M-PROJ, T4NFL-ARITH, T4NFL-FLOW, T4NHL-ARITH, T4NHL-FLOW. Non-zero on a band with an ACTIVE cell: none. Provisional non-zero values on 12 bands with no ACTIVE cell; no real capital anywhere (Hard Rule 2).
-- Open governance gaps: 99 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
+- Open governance gaps: 100 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
 **Window-maintained (as of 2026-12-25 22:45Z, SW-12; RED in the session scan after 7 days):**
@@ -138,6 +138,7 @@ When the operator asks for the vision, the scale or the bar, read it back in his
 | Pipeline C1–C8 | C1 ingestion and C2 features are the only sport-specific layers; C3 forecasting (per-sport engines + per-cell models); C4 risk (Kelly, exposure cap, drawdown kill switch); C5 execution via `VenueAdapter`; C6 append-only audit; C7 monitoring + kill switch (≤60s); C8 dashboards. |
 | Cells | `src/prediction_market_bot/c5_execution/market_type_registry.py` — keyed (MarketType, ExecutionBand); a new market type arrives as a set of cells, one per band. |
 | Bands and Kelly | `src/prediction_market_bot/execution_bands.py` (`kelly_fraction` per band is the live sizing constant; `risk.py`'s `DEFAULT_KELLY_FRACTION` is inert). Band status: `02_ARCHITECTURE_DESIGN/EXECUTION_BANDS.md` § Live Registry. |
+| **What we already built** | `02_ARCHITECTURE_DESIGN/ASSET_BOARD.md` (generated): every price, model and tool, on or off, how much better it is, who should use it, and which sport lacks a skill another has. Read it before building anything. A new engine module fails CI until it is on it. |
 | Router / trees | `src/prediction_market_bot/decision_trees/`; per-sport factor seats `02_ARCHITECTURE_DESIGN/SEATS/<sport>.toml`. |
 | What runs on the box | `02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml` → `RUNTIME_MAP.md` (generated). Box actions from a cloud window: `04_EXECUTION/BOX_TASKS/` (allowlist `scripts/box_tasks.py`). |
 | Gates | G6 (live capital) per (book, sport) under ADR-0076; commercial validation per APR-0024 (`clean_n ≥ n*`, variance-derived, re-derived every scan). No book qualifies today. |

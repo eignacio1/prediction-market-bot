@@ -363,13 +363,35 @@ def wave_chip() -> str:
     return (f"Wave {closed.group(1)} closed · " if closed else "") + (f"{now.group(1)} in flight" if now else "")
 
 
+def asset_board() -> str:
+    """The board of built prices and tools as HTML, from scripts/asset_board.py (operator 2026-12-25)."""
+    import html as h
+    import re
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import asset_board as ab
+    d = ab.load(ROOT)
+    on = ab.switched_on(ROOT)
+    colour = {"on": "var(--good,#2f9e6e)", "part on": "var(--good,#2f9e6e)", "built, off": "var(--warn,#c98a1b)"}
+
+    def cell(x: str) -> str:
+        t = re.sub(r"\*", "", x)
+        return f'<td style="color:{colour.get(t, "var(--bad,#c94f4f)")};font-weight:600">{h.escape(t.lower())}</td>'
+    top = "".join(f"<tr><td>{h.escape(s)}</td>{''.join(cell(x) for x in c)}</tr>" for s, c in ab.matrix(d, on))
+    rows = "".join(f"<tr><td>{h.escape(b['sport'])}</td><td>{h.escape(b['does'])}</td><td>{h.escape(b['better'])}</td><td>{h.escape(b['verdict'])}</td>"
+                   f"<td>{h.escape(ab.state(b, on))}</td><td>{h.escape('; '.join(b['next']))}</td></tr>" for b in d["built"])
+    wrap = '<div style="overflow-x:auto"><table class="tbl" style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.5" cellpadding="7">'
+    return (wrap + "<thead><tr><th align=left>What it knows</th>" + "".join(f"<th align=left>{s}</th>" for s in ab.SPORTS) + f"</tr></thead><tbody>{top}</tbody></table></div><br>"
+            + wrap + "<thead><tr><th align=left>Sport</th><th align=left>What it does</th><th align=left>How much better</th><th align=left>Verdict</th><th align=left>State</th>"
+            f"<th align=left>Should feed next</th></tr></thead><tbody>{rows}</tbody></table></div>")
+
+
 def render() -> tuple[str, str]:
     """The whole page as one HTML string, and the commit it was built at."""
     sha = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short=7", "HEAD"],
                          capture_output=True, text=True).stdout.strip() or "unknown"
     date = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     body = (SRC / "body.html").read_text().replace("__SHA__", sha).replace("__DATE__", date).replace(
-        "__WAVECHIP__", wave_chip())
+        "__WAVECHIP__", wave_chip()).replace("__ASSETBOARD__", asset_board())
 
     def js(obj) -> str:
         return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
