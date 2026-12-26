@@ -1,0 +1,21 @@
+0022500701 DAL at HOU 2026-01-31: engine margin +7.6, total today 226.3, new total 226.7, possessions 100.6
+periods keys: ['1Q', '2Q', '3Q', '4Q', '1H', '2H']
+                                                today  new total  new total + pace
+total points                                   226.27     226.64            226.64
+home team total                                116.95     117.13            117.13
+away team total                                109.32     109.51            109.51
+home win %                                      70.20      70.23             70.23
+home points (all players)                      112.51     112.68            112.75
+home rebounds (all players)                     45.60      45.61             46.73
+home assists (all players)                      22.96      22.97             22.98
+home threes (all players)                       11.09      11.12             10.92
+home top player points                          16.77      16.79             16.81
+home top player rebounds                         7.03       7.03              7.17
+away points (all players)                      104.67     104.72            102.73
+away rebounds (all players)                     40.23      40.23             39.34
+away assists (all players)                      23.45      23.46             23.45
+away threes (all players)                        9.53       9.53              9.49
+away top player points                          18.06      18.06             17.72
+away top player rebounds                         5.74       5.73              5.60
+parlay % (over 225.5 and home star over 16.5)   27.89      28.34             28.53
+first half total                               114.03     114.22            114.22

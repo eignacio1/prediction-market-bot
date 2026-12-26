@@ -13,6 +13,8 @@ the call raises ``ContractMissing`` rather than inventing a parallel type (W160 
 from __future__ import annotations
 
 import hashlib
+import os
+from dataclasses import replace
 from datetime import datetime, timezone
 from typing import Optional
 
@@ -107,6 +109,59 @@ def nfl_game_draws(cond: "B3.GameConditions", line: float, total: float, home: s
         stamp["margin_correction"] = f"{B3.V4_PATH.name}@{_sha(B3.V4_PATH)}"
     return cls(home=hc[src].astype(np.int16), away=ac[src].astype(np.int16), periods=None, players=players, n=n, seed=seed,
                model_id=model_id, sport="nfl", game_id=game_id, as_of=as_of.astimezone(timezone.utc), inputs_stamp=stamp)
+
+
+# W183.1 - a stat follows his team's expected points against that team's USUAL, at its measured size. Default OFF.
+# Measured 2018-22, read 2023-25 with playoffs (12_EXPLORATORY/one_game_183/fit_nfl.py). The board's own follow is against the LEAGUE level
+# (player shares are over the league team-game mean), so it is taken out first. Only the three stats whose held-out error fell against it.
+TEAM_FOLLOW_SWITCH, TEAM_FOLLOW_VERSION = "PM_NFL_TEAM_FOLLOW", "nfl_team_follow_v1"
+TEAM_FOLLOW = {"RSHYDS": (0.35, 0.53), "PASSYDS": (0.35, 0.25), "PASSTDS": (0.65, 1.08)}       # stat: (measured, what the board does)
+LEAGUE_POINTS = 23.07                                                                           # mean implied team points, 2018-22
+USUAL_MIN_GAMES = 4
+
+
+def team_follow_on() -> bool:
+    return os.environ.get(TEAM_FOLLOW_SWITCH, "").strip().lower() in ("1", "true", "on", "yes")
+
+
+def usual_points(games, home: str, away: str, season: int, week: int) -> Optional[tuple]:
+    """(home, away) mean closing implied points this season before ``week`` from the nflverse schedule frame; None under four games."""
+    d = games[(games["season"] == season) & (games["week"] < week)].dropna(subset=["spread_line", "total_line", "home_score"])
+    out = []
+    for team in (home, away):
+        h, a = d[d["home_team"] == team], d[d["away_team"] == team]
+        pts = list(h["total_line"] / 2 + h["spread_line"] / 2) + list(a["total_line"] / 2 - a["spread_line"] / 2)
+        if len(pts) < USUAL_MIN_GAMES:
+            return None
+        out.append(float(np.mean(pts)))
+    return tuple(out)
+
+
+def team_follow(draws, line: float, total: float, usual: Optional[tuple]):
+    """``draws`` with RSHYDS / PASSYDS / PASSTDS (and RRYDS through the rushing part) moved to the measured follow. Off or no usual = as is.
+    Receivers and touchdown scorers are not touched: no held-out gain."""
+    if not team_follow_on() or usual is None:
+        return draws
+    rng = np.random.default_rng(draws.seed)
+    exp = {"home": total / 2 + line / 2, "away": total / 2 - line / 2}
+    was = {"home": usual[0], "away": usual[1]}
+    k = {(s, st): float(np.clip(exp[s] / was[s], 0.6, 1.6) ** b / np.clip(exp[s] / LEAGUE_POINTS, 0.5, 1.8) ** e)
+         for s in exp for st, (b, e) in TEAM_FOLLOW.items()}
+    players = dict(draws.players)
+    for (side, pid, stat), x in draws.players.items():
+        if stat not in TEAM_FOLLOW:
+            continue
+        f = k[(side, stat)]
+        if stat == "PASSTDS":
+            y = rng.binomial(x, f) if f < 1 else x + rng.poisson(x * (f - 1))
+        else:
+            y = np.rint(x * f)
+        players[(side, pid, stat)] = y.astype(x.dtype)
+        if stat == "RSHYDS" and (side, pid, "RRYDS") in players:
+            rr = draws.players[(side, pid, "RRYDS")]
+            players[(side, pid, "RRYDS")] = (rr - x + y).astype(rr.dtype)
+    said = ";".join(f"{s}:{st}={v:.3f}" for (s, st), v in sorted(k.items()))
+    return replace(draws, players=players, inputs_stamp={**draws.inputs_stamp, "team_follow": f"{TEAM_FOLLOW_VERSION};{said}"})
 
 
 ROSTER_CHUNKS = 16

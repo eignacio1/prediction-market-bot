@@ -271,6 +271,8 @@ class NbaBoxSource:
             if not abs(delta) < float("inf"):
                 raise ValueError("correction is not a number")
             rec["row"]["season_total"] = rec["row"].get("season_total", 0.0) + delta
+            if all(got.get("usual_pace") or [None]):                  # W183.1: what the players' pace follow reads
+                rec["follow_pace"] = [got["pa"], *got["usual_pace"]]
             why = (f"total {delta:+.2f} from {today:.2f} toward {got['total']:.2f} (who {got['who_points']:+.2f}, level "
                    f"{got['offset']:+.2f} on {got['offset_games']} games, rows through {got['rows_through']})")
         except Exception as e:  # noqa: BLE001 - a second total may not stop the board
@@ -435,11 +437,22 @@ class NflBoxSource:
         roster, season = apply_weekly(roster, as_of, key[2], key[1])
         avail = {**avail, **season}
         week = int(prov.game({"event_ticker": f"KXNFLSPREAD-{game.event}", "ts_utc": as_of.isoformat()})["week"])     # W179.4: 19+ is a playoff week
+        usual = None
+        from prediction_market_bot.nfl_engine import draws_adapter as DA   # W183.1: PM_NFL_TEAM_FOLLOW, OFF; nothing read when off
+        if DA.team_follow_on():
+            try:
+                import pandas as pd
+                sched = pd.read_parquet(ROOT / "exp_output" / "NFL" / "passyds_cache" / "games.parquet",
+                                        columns=["season", "week", "home_team", "away_team", "home_score", "spread_line", "total_line"])
+                usual = DA.usual_points(sched, key[2], key[1], int(g["season"]), int(g["week"]))
+            except Exception:  # noqa: BLE001  (no schedule = the board as it is, said in the stamp)
+                usual = None
+            avail = {**avail, "team_follow_usual": "none" if usual is None else f"{usual[0]:.2f}/{usual[1]:.2f}"}
         stamps = {"ladder_quotes": f"price_archive @ {newest.strftime('%Y-%m-%dT%H:%M:%SZ')}", "ladder_age_s": str(int((as_of - newest).total_seconds())), "ladder_line_total": f"{inp['main_spread_home']:.3f} / {inp['main_total']:.3f}",
                   "weather": f"{inp['weather']['source']} issued {inp['weather']['issued_utc']}", "matchup_book": f"{inp['matchup']['book_id']} through {inp['matchup']['data_through_utc']}",
                   "library": f"{lib_id} before_season {inp['library']['before_season']}", **avail,
                   **game_rating.stamp(key[2], key[1], as_of)}   # W180.2: PM_NFL_GAME_RATING, OFF; logged beside the market's, moves nothing
-        return {"cond": gs.cond, "line": inp["main_spread_home"], "total": inp["main_total"], "home": key[2], "away": key[1], "roster": roster, "stamps": stamps, "playoff": week >= 19}
+        return {"cond": gs.cond, "line": inp["main_spread_home"], "total": inp["main_total"], "home": key[2], "away": key[1], "roster": roster, "stamps": stamps, "playoff": week >= 19, "usual_pts": usual}
 
 
 class NhlBoxSource:

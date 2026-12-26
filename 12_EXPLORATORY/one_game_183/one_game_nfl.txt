@@ -1,0 +1,29 @@
+2026 week 13 KC at LA: line +1.5 total 43.5; expected points 22.50/21.00, usual (25.89, 24.61)
+                                                                off       on
+total points                                                 43.775   43.775
+home team total                                              22.352   22.352
+away team total                                              21.423   21.423
+home win %                                                   52.645   52.645
+home lead PASSATT                                            34.011   34.011
+away lead PASSATT                                            34.164   34.164
+home lead PASSCOMP                                           21.960   21.960
+away lead PASSCOMP                                           21.933   21.933
+home lead PASSINT                                             0.776    0.776
+away lead PASSINT                                             0.816    0.816
+home lead PASSTDS                                             1.474    1.383
+away lead PASSTDS                                             1.416    1.413
+home lead PASSYDS                                           230.599  220.933
+away lead PASSYDS                                           229.008  221.777
+home lead REC                                                 7.271    7.271
+away lead REC                                                 4.527    4.527
+home lead RECYDS                                             76.427   76.427
+away lead RECYDS                                             47.355   47.355
+home lead RRYDS                                              79.056   79.014
+away lead RRYDS                                              75.489   75.397
+home lead RSHATT                                             10.602   10.602
+away lead RSHATT                                             11.924   11.924
+home lead RSHYDS                                             43.954   42.412
+away lead RSHYDS                                             49.244   49.151
+home lead TD                                                  0.605    0.605
+away lead TD                                                  0.618    0.618
+parlay % (over total and home lead rusher over his median)   25.767   24.920

@@ -162,7 +162,7 @@ def produce_nba(game: Game, as_of, *, joint_version: str = "base", source=None, 
     _check_pre_game(game, as_of)
     inp, model = source.nba(game, as_of)                    # (GameInputs, MeansModel), every input stamped
     from prediction_market_bot.nba_engine import follow_game as FG
-    inp = replace(inp, usual_pts=FG.usual_from(source, game, as_of))         # GG-2192
+    inp = replace(inp, usual_pts=FG.usual_from(source, game, as_of), pace=FG.pace_from(source, game))         # GG-2192, W183.1
     if n_draws:
         model = replace(model, n_draws=n_draws)
     kw = {}
@@ -250,6 +250,7 @@ def produce_nfl(game: Game, as_of, *, joint_version: str = "base", source=None, 
                          n=n_draws or N_DRAWS["nfl"], seed=derive_seed(game.game_key, as_of, "nfl"), stamps=spec.get("stamps"))
     from prediction_market_bot.nfl_engine.season_stakes_nfl import scale_passing   # W178.6 / W179.4: no-op unless apply_weekly stamped a passer
     g = scale_passing(g)
+    g = A.team_follow(g, spec["line"], spec["total"], spec.get("usual_pts"))   # W183.1: PM_NFL_TEAM_FOLLOW, OFF
     if spec.get("playoff"):
         g = _no_tie(g)
     return finalize(_key_by_code(g), game, as_of, joint_version=joint_version)

@@ -1818,3 +1818,33 @@ readers = []
 result = "12_EXPLORATORY/fills_back_183/RESULT_W183_6.md"
 next = ["every cell's arms priced after their own cost", "our own fills read back into the choice"]
 
+[[built]]
+id = "nba_players_follow_pace"
+sport = "NBA"
+does = "NBA points and rebounds follow possessions and points per possession separately"
+better = "fast-game points miss 2.6% to 0.9%, slow-game rebounds 4.0% to 0.9%"
+verdict = "passed"
+skills = ["volume and rate"]
+switch = ["PM_NBA_PACE_FOLLOW"]
+running = "built OFF"
+seen = "not run on the server"
+modules = ["nba_engine/follow_game"]
+readers = ["src/prediction_market_bot/nba_engine/board_draws_nba.py", "src/prediction_market_bot/board_draws/producers.py"]
+result = "12_EXPLORATORY/one_game_183/RESULT_W183_1.md"
+next = ["a box run", "the trees of the player cells it moves"]
+
+[[built]]
+id = "nfl_players_follow_team"
+sport = "NFL"
+does = "NFL rushing yards, passing yards and passing touchdowns follow the team's expected points at their measured sizes"
+better = "squared error down on all three, 2023-25; small"
+verdict = "passed"
+skills = ["volume and rate"]
+switch = ["PM_NFL_TEAM_FOLLOW"]
+running = "built OFF"
+seen = "not run on the server"
+modules = ["nfl_engine/draws_adapter"]
+readers = ["src/prediction_market_bot/board_draws/producers.py", "src/prediction_market_bot/board_draws/box_sources.py"]
+result = "12_EXPLORATORY/one_game_183/RESULT_W183_1.md"
+next = ["a box run", "the trees of the player cells it moves"]
+

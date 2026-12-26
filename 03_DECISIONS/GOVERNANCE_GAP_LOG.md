@@ -2190,3 +2190,31 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `git count-objects -v` shows 78,979 loose objects (2.87 GiB) and 238 leftover `tmp_*` files; the data volume is 98% full (26 GiB free). `generate_project_state.py` spends 29 s of 38 s in 44 `git` calls, so `test_project_served_with_back_link_and_cached` (30 s client limit) failed here on a branch that does not touch it.
 **Fix:** test limit raised to 120 s (W182.7). The git store is not repacked: it is shared by every worktree and a session was not the place to rewrite it.
 **Close when:** the store is repacked with no other session running and the generator builds in under 10 s.
+
+### GG-2200 — in the served NBA joint version a better shooting night barely reaches the home players
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-26 · W183.1 · **Pillar:** DEPTH (D4)
+**What:** `joint.simulate_team` (`base`) gives the bench bucket the starters' share in blowout draws: an efficiency push moved home player points 99.53 to 99.67 while their expected mean moved 101.17 to 102.76. Player sums also sit 1.6 to 3% under the expected mean. `w167_5_nba_a` passes 1.4% of 1.57%, and is not served.
+**Fix:** the owner of `joint.py`; `12_EXPLORATORY/one_game_183/`.
+**Close when:** the served version passes the push through and `tests/test_the_game_reaches_every_price.py` home points band is raised.
+
+### GG-2201 — NHL and MLB players follow the game more than real players do
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-26 · W183.1 · **Pillar:** DEPTH (D4)
+**What:** Real games against the pre-game expected score: NHL goals / assists / points .70 against our 1.07, shots .25 against 0; MLB hits .30 against .58, RBI .45 against .89. The pre-game expectation is a noisy proxy, so the real sizes read low. `12_EXPLORATORY/one_game_183/fit_nhl_mlb.py`.
+**Fix:** a measured follow size per stat, kept only if held-out error falls.
+**Close when:** each stat is re-sized or left with a result.
+
+### GG-2202 — NFL carries follow expected points more than real carries do
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-26 · W183.1 · **Pillar:** DEPTH (D4)
+**What:** Real carries follow at .15, ours at .37 (5.379 against 5.339 error, -0.47 [-0.66, -0.27] for the measured size). Not changed in W183.1: rushing yards were the block's family.
+**Fix:** apply the measured size in `draws_adapter.team_follow`.
+**Close when:** shipped or closed with a result.
+
+### GG-2203 — the NBA game and the NBA prop price use different minutes, and the game roster misses players
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-26 · W183.1 · **Pillar:** DEPTH (D4)
+**What:** Since 2026-11-01 the prop price's tonight minutes are nearer the minutes played than the game roster's season averages (4.504 against 4.638, -0.134 [-0.160, -0.107], 5,763 player games). In ten games 36 players the prop price expects 10+ minutes from are not in the game roster. `12_EXPLORATORY/one_game_183/minutes_ten.py`.
+**Fix:** test the prop price's player line inside the game draws as one declared version.
+**Close when:** one set of minutes, or a result that says why two.
