@@ -1789,3 +1789,17 @@ files = ["scripts/run_board_engines.py", "scripts/run_board_challenger.py", "scr
 readers = []
 result = "12_EXPLORATORY/server_room_182/RESULT_W182_6.md"
 next = ["in-game jobs that hit the same memory wall"]
+
+[[built]]
+id = "results_back"
+sport = "ALL"
+does = "Settles the shared game's logged rows, splits each miss by link and writes lessons on our price's error by sport, market, band and price version"
+better = "no lesson from real rows yet: the box job has not run"
+verdict = "not proven"
+skills = []
+switch = []
+modules = []
+files = ["12_EXPLORATORY/results_back_183/attribution.py", "12_EXPLORATORY/results_back_183/lessons_from_results.py"]
+readers = ["scripts/results_back.py"]
+result = "12_EXPLORATORY/results_back_183/RESULT_W183_4.md"
+next = ["run results_back_run on the box and commit its lessons", "cells read the price-error lesson"]

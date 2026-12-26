@@ -110,3 +110,15 @@ def test_the_installer_adds_one_line_refuses_without_memory_and_undoes_itself():
     assert I.install(live_fn=ev(600.0), read=rd, write=wr, backup=lambda c: "b", reg=reg) == 0
     assert I.wanted_line() in cron["t"].splitlines() and "MemoryMax=250M" in I.wanted_line()
     assert I.uninstall(read=rd, write=wr, backup=lambda c: "b") == 0 and cron["t"] == "0 1 * * * echo a\n"
+
+
+def test_weekly_look_is_read_back_as_lessons_and_one_line():
+    from prediction_market_bot.decision_trees.evidence import weekly as W
+    from prediction_market_bot.decision_trees.one_machine import check_lesson
+    rep = {"cut_utc": "2026-12-22T10:00:00Z", "earned": [], "lost": [],
+           "series": {"NBA|board": {"leaves_with_arm": 2, "games_total": 30}, "NHL|v1": {"leaves_with_arm": 0, "games_total": 0}}}
+    rows = W.week_lessons(rep, "r.json")
+    assert [(r["sport"], r["name"], r["value"]) for r in rows] == [("NBA", "evidence_leaves_with_arm:board", 2)]
+    assert not check_lesson(rows[0])
+    line = W.changed_line(rep, {"rows": 10, "games": 25, "armed": 3}, {"rows": 14, "games": 30, "armed": 2})
+    assert "rows loaded 14 (+4)" in line and "arm 2 (-1)" in line and "net" not in line

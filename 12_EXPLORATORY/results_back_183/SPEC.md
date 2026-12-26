@@ -20,6 +20,8 @@
 | choice | `arm` and `candidate_arms` (W180.6 decision path) | row has `arm` | `not read`; `dual` is never read |
 | fill | no order stands behind a board row | never | `not read` (lane 183.6, `lessons/execution.jsonl`) |
 
+The row judged is the FIRST pre-start row per (ticker, price version): what we said before the late news, so the later rows show the news.
+
 ## Cannot be separated
 - Information and game on game lines: no row says who started or played.
 - Bias and luck on one row or one night: only the average over games, with its error.
@@ -27,4 +29,4 @@
 - Band and horizon within a night: T1 and T2 rows of one game share one result.
 
 ## Built here
-`attribution.py` (pure), `lessons_from_results.py`, `decision_trees/lessons/{game,information}.jsonl`, `tests/test_results_go_back.py`, a box job and its installer (not run).
+`attribution.py` (pure), `lessons_from_results.py`, `decision_trees/lessons/{game,information}.jsonl`, `tests/test_results_go_back.py`, a box job and its installer (not run), and `evidence/weekly.py` writing its look as count lessons plus one changed-since line.
