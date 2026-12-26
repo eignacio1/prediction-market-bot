@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 import model as M
-from data import load, rd
+from data import load, rd, safe_out, CACHE
 from lineup import BASE_HL, CARRY, Effects, deltas
 from minutes import oracle, players
 from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name
@@ -78,8 +78,10 @@ def build(root, g, last, eff=None, played=None, who=None):
                 weight=round(blend_weight(), 4), teams=sorted(set(q.team_tricode)), rows=rows, effects=effects, prev_shares=prev)
 
 
-def main(root, last=2026, out=V.REFERENCE):
+def main(root, last=2026, out=None):
+    """Writes into ``cache/``; copy the file to ``data/reference/`` by hand (the fence keeps this folder's writes inside it)."""
     ref = build(root, load(root), int(last))
+    out = safe_out(out or CACHE / Path(V.REFERENCE).name)
     with open(out, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, filename="") as fh:   # same bytes on a re-run
         fh.write(json.dumps(ref, sort_keys=True, separators=(",", ":")).encode())
     print(out, len(ref["rows"]["team"]), "rows", len(ref["effects"]), "players", "weight", ref["weight"], "who", ref["who"])

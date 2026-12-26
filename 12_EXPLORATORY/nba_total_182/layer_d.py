@@ -5,12 +5,12 @@ import numpy as np
 from scipy.stats import norm
 
 import model as M
-from data import ROOT, load
+from data import ROOT, load, safe_out, CACHE
 from walk import rmse, run
 
-OUT = "/Users/earlignacio/.claude/tmp/claude-501/s/805688875439/scratchpad/"
+OUT = CACHE
 g = load(ROOT)
-share, D = pickle.load(open(OUT + "dev_c.pkl", "rb"))
+share, D = pickle.load(open(OUT / "dev_c.pkl", "rb"))
 m = M.features(g, D)
 r = run(g, M.DEV, **M.BASE)
 rp = run(g, M.DEV, **M.BASE, parts=True, lam_make=15)
@@ -35,4 +35,4 @@ score("who+rest", r, ("who", "rest"))
 score("who+half parts", half, ("who",))
 score("who+rest+half parts", half, ("who", "rest"))
 print("rest coefficients by held-out season:", {s: (c["rest"][0].round(2).tolist(), c["rest"][1].round(2).tolist()) for s, c in coef.items()})
-pickle.dump((r, rp, coef), open(OUT + "dev_d.pkl", "wb"))
+pickle.dump((r, rp, coef), open(safe_out(OUT / "dev_d.pkl"), "wb"))

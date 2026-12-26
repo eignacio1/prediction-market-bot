@@ -2137,3 +2137,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `joint.simulate_team` hands every extra expected team point to the bench bucket (`uncovered = team_mean_pts - named`), and `box_sources.py` / `who_plays.py` pass each player's own average whatever the game. Pace +3 a team moves the game total 11 to 14c and the star's points -0.7c. On 5,831 real games points follow the team's expected points at 0.80 [0.71, 0.89], rebounds 0.47 [0.36, 0.58], assists 0.92 [0.79, 1.04] (in-sample, seasons already opened: a diagnosis, not a verdict). A better team price cannot reach a player price or a same-game parlay. Hockey (1.07) and baseball (0.5 to 0.9) pass a better team price on; football passes 0.09 to 0.26 on receptions and yards and about 1.2 on touchdowns (code check, `nudge_other_sports.py`; what football should pass on is not measured yet).
 **Fix:** NBA fixed in code 2026-12-26 (`nba_engine/follow_game.py`, fitted 2022-24, holds on 2024-26 for all four stats); proven live when a saved game carries the `players_follow_game` stamp. Football remains (S-20). `12_EXPLORATORY/connection_182/`.
 **Close when:** a nudge test covers every sport's game and passes.
+
+### GG-2194 — the main checkout's git store has 78,979 loose objects and the project page takes 38 s to build on the operator's Mac
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-25 · W182.7 · **Pillar:** PLUMBING
+**What:** `git count-objects -v` shows 78,979 loose objects (2.87 GiB) and 238 leftover `tmp_*` files; the data volume is 98% full (26 GiB free). `generate_project_state.py` spends 29 s of 38 s in 44 `git` calls, so `test_project_served_with_back_link_and_cached` (30 s client limit) failed here on a branch that does not touch it.
+**Fix:** test limit raised to 120 s (W182.7). The git store is not repacked: it is shared by every worktree and a session was not the place to rewrite it.
+**Close when:** the store is repacked with no other session running and the generator builds in under 10 s.

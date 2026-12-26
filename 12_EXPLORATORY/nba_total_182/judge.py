@@ -12,7 +12,7 @@ import pandas as pd
 from scipy.stats import norm
 
 import model as M
-from data import ROOT, load, rd
+from data import ROOT, load, rd, safe_out
 from lineup import Effects, deltas
 from minutes import oracle, players
 from prediction_market_bot.nba_engine.crew_archive import norm_name
@@ -124,7 +124,7 @@ def main(root, cache, ruler):
                           overtime_lean=round(float(miss[q.ot > 0].mean()), 2), overtime_games=int((q.ot > 0).sum()),
                           lean_by_month={int(k): round(float(a), 2) for k, a in miss.groupby(q.date.dt.month).mean().items()})
     out["split"] = split
-    x.to_csv(HERE / "pred.csv.gz", index=False, float_format="%.4f")
+    x.to_csv(safe_out(HERE / "pred.csv.gz"), index=False, float_format="%.4f")
     r = pd.read_csv(ruler, dtype={"key": str})
     r["game_id"] = r.key.str.zfill(10)
     r = r.merge(x[["game_id"] + cols], on="game_id")
@@ -133,7 +133,7 @@ def main(root, cache, ruler):
     for lab, q in [("all", r)] + list(r.groupby("month")):
         out["kalshi"][lab] = dict(n=len(q), points_from_kalshi={c: round(float((q[c] - q.kalshi_total).abs().mean()), 2) for c in cols},
                                   rmse={c: round(rmse(q.total - q[c]), 3) for c in cols + ["kalshi_total"]})
-    (HERE / "JUDGE.json").write_text(json.dumps(out, indent=1, default=float))
+    safe_out(HERE / "JUDGE.json").write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps(out, default=float))
 
 

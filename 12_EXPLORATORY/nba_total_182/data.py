@@ -8,6 +8,16 @@ import pandas as pd
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "exp_output/NBA_EVENTS"
 RIM_FT = 4
+HERE = Path(__file__).resolve().parent
+CACHE = HERE / "cache"                       # development pickles and the export's output; not in git
+
+
+def safe_out(path):   # local copy of 12_EXPLORATORY/_fence.safe_out; writes only inside this folder
+    p = Path(path).resolve()
+    if HERE != p and HERE not in p.parents:
+        raise PermissionError(f"refusing to write outside {HERE}: {p}")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
 
 
 def rd(root, table, cols=None):

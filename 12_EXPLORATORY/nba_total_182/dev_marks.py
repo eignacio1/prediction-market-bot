@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 import model as M
-from data import load
+from data import load, safe_out
 from lineup import Effects, deltas
 from minutes import oracle, players
 from walk import rmse, run
@@ -31,7 +31,7 @@ def main(root):
         reg = y.st.astype(str) == "2"
         res.update(rmse_all=round(rmse((y.y - y["T"])[reg]), 3), rmse_2022=round(rmse((y.y - y["T"])[reg & (y.season == 2022)]), 3))
         out[lab] = res
-    (Path(__file__).parent / "DEV_MARKS.json").write_text(json.dumps(out, indent=1))
+    safe_out(Path(__file__).parent / "DEV_MARKS.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out))
 
 

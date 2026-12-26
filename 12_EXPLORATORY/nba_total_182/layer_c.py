@@ -2,18 +2,18 @@ import pickle
 
 import numpy as np
 
-from data import ROOT, load
+from data import ROOT, load, safe_out, CACHE
 from lineup import Effects, deltas
 from minutes import oracle, players
 from walk import level, rmse, run, totals
 
 DEV = [2018, 2019, 2020, 2021, 2022]
-OUT = "/Users/earlignacio/.claude/tmp/claude-501/s/805688875439/scratchpad/"
+OUT = CACHE
 g = load(ROOT)
 played = players(ROOT)
 share, _ = oracle(g, played)
 D = deltas(g, Effects(ROOT, g), share, played)
-pickle.dump((share, D), open(OUT + "dev_c.pkl", "wb"))
+pickle.dump((share, D), open(safe_out(OUT / "dev_c.pkl"), "wb"))
 gd = g[["game_id", "side", "points", "ps", "season"]].copy()
 gd["do"], gd["dd"], gd["dp"] = D.T
 opp = gd[["game_id", "side", "dd", "dp"]].copy()
@@ -51,4 +51,4 @@ for name, which in (("no players", (0, 0)), ("points only", (1, 0)), ("pace only
         y = y[y.st.astype(str) == "2"]
         e, d = y.y - y["T"], y.season == 2022
         print(name, lab, "all %.3f 2021-22 %.3f" % (rmse(e), rmse(e[d])), flush=True)
-pickle.dump(coef, open(OUT + "coef_c.pkl", "wb"))
+pickle.dump(coef, open(safe_out(OUT / "coef_c.pkl"), "wb"))

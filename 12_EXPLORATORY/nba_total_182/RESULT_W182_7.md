@@ -78,7 +78,7 @@ Miss: today 19.206, pilot blend 19.111, new blend 19.031, Kalshi 18.752. Mean po
 | 2026-04 | 96 | 2.98 / 2.99 | 19.66 / 19.45 / 19.43 |
 
 ## Wiring
-`nba_engine/total_v2.py`, called from `board_draws/box_sources.py` only when both `PM_NBA_WHO_PLAYS` and `PM_NBA_TOTAL_V2` are on. It moves the total .659 of the way from today's to its own; the margin is untouched. Anything missing leaves the total as it was and the row's stamp says why. Off: nothing is loaded. Reference file: `data/reference/nba_total_v2_2026_27.json.gz`.
+`nba_engine/total_v2.py`, called from `board_draws/box_sources.py` only when both `PM_NBA_WHO_PLAYS` and `PM_NBA_TOTAL_V2` are on. It moves the total .659 of the way from today's to its own; the margin is untouched. Anything missing leaves the total as it was and the row's stamp says why. Off: nothing is loaded. Reference file: `data/reference/nba_total_v2_2026_27.json.gz` (`export.py` writes it into this folder's `cache/`; copy it to `data/reference/`).
 
 Ten games, live code against offline (`PARITY.json`): largest gap 0.007 points. On a Mac with a made-up 2,400-row season table: 1.6 s a game, about 25 MB over the load for a 15-game night. Not measured on the box.
 

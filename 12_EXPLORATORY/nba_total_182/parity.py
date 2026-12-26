@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 import model as M
-from data import load, rd
+from data import load, rd, safe_out
 from export import build, coefficients, names
 from lineup import Effects, deltas
 from minutes import N_ROT, oracle, players
@@ -75,5 +75,5 @@ def main(root, marks):
 
 if __name__ == "__main__":
     res = {"as_judged_no_injury_news": main(sys.argv[1], False), "out_marks_applied": main(sys.argv[1], True)}
-    (Path(__file__).parent / "PARITY.json").write_text(json.dumps(res, indent=1))
+    safe_out(Path(__file__).parent / "PARITY.json").write_text(json.dumps(res, indent=1))
     print(json.dumps({k: (v["largest_gap"], v["mean_gap"]) for k, v in res.items()}))

@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 import model as M
-from data import load
+from data import load, safe_out
 from lineup import Effects, deltas
 from minutes import oracle, players
 from walk import level, rmse, run, totals
@@ -43,7 +43,7 @@ def main(root):
             out[f"{eff_name}, {lv_name}"] = dict(
                 all=round(rmse((x.y - x["T"])[x.st.astype(str) == "2"]), 3),
                 s2022=round(rmse((x.y - x["T"])[x.season.isin([2022]) & (x.st.astype(str) == "2")]), 3))
-    (Path(__file__).parent / "SERVING_DEF.json").write_text(json.dumps(out, indent=1))
+    safe_out(Path(__file__).parent / "SERVING_DEF.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 

@@ -5,14 +5,14 @@ import pandas as pd
 from scipy.stats import norm
 
 import model as M
-from data import ROOT, load
+from data import ROOT, load, safe_out, CACHE
 from walk import rmse
 
-OUT = "/Users/earlignacio/.claude/tmp/claude-501/s/805688875439/scratchpad/"
+OUT = CACHE
 g = load(ROOT)
-share, D = pickle.load(open(OUT + "dev_c.pkl", "rb"))
+share, D = pickle.load(open(OUT / "dev_c.pkl", "rb"))
 m = M.features(g, D)
-r, rp, coef = pickle.load(open(OUT + "dev_d.pkl", "rb"))
+r, rp, coef = pickle.load(open(OUT / "dev_d.pkl", "rb"))
 pace_only = {s: {"who": c["who"], "rest": (c["rest"][0] * 0, c["rest"][1])} for s, c in coef.items()}
 x = M.predict(g, M.adjust(r, m, pace_only, ("who", "rest")))
 y = x[x.st.astype(str) == "2"]

@@ -12,7 +12,7 @@ from scipy.optimize import minimize
 from scipy.stats import norm
 
 import model as M
-from data import load
+from data import load, safe_out
 from lineup import Effects, deltas
 from minutes import oracle, players
 from walk import run
@@ -81,7 +81,7 @@ def main(root):
     for lab, q in (("judged_2023_25", x[x.season.isin([2023, 2024, 2025])]), ("beside_2025_26", x[x.season == 2026])):
         for col in ("full", "full_blend"):
             out[f"{lab} {col}"] = dict(n=len(q), **table(q, col, q.pa_.values, c))
-    (HERE / "SPREAD.json").write_text(json.dumps(out, indent=1))
+    safe_out(HERE / "SPREAD.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out))
 
 
