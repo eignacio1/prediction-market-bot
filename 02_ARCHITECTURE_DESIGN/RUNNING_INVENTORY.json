@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T08:50:48Z",
+ "generated": "2026-12-26T12:47:40Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 97,
+ "pm_keys_found": 101,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
@@ -911,6 +911,46 @@
    "cfg": "off",
    "gate": "approval",
    "text": "install task archive_dense_install approved by name (from deploy/cron.archive_dense)"
+  },
+  {
+   "id": "install:cron|20 10 * * *|scripts/run_fills_back_nightly.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "20 10 * * *",
+   "built_on": "2026-12-26",
+   "source": "deploy/cron.fills_back",
+   "evidence": {
+    "type": "log",
+    "path": "logs/fills_back.log",
+    "max_age_h": "30"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task fills_back_install approved by name (from deploy/cron.fills_back)"
+  },
+  {
+   "id": "install:cron|20 11 * * *|scripts/results_back.py --scope",
+   "kind": "box_install",
+   "phase": "post_incident",
+   "pillar": "PROOF",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "20 11 * * *",
+   "built_on": "2026-12-26",
+   "source": "deploy/cron.results_back",
+   "evidence": {
+    "type": "log",
+    "path": "logs/results_back.log",
+    "max_age_h": "36"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task results_back_install approved by name (from deploy/cron.results_back)"
   },
   {
    "id": "install:cron|20 14 * * 1|scripts/run_band_monitor.py --portfolio logs/paper_portfolio_mlb_t4.json",
@@ -4157,6 +4197,19 @@
    "text": "W181.1 default OFF: with PM_NBA_WHO_PLAYS on and no injury report or lineup yet, the NBA board price keeps form and stakes (nobody ruled out, row says NO_REPORT_YET); challenger only, no order"
   },
   {
+   "id": "switch:PM_NBA_PACE_FOLLOW",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "evidence": null,
+   "built_on": "2026-12-25",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/nba_engine/follow_game.py",
+   "config_line": "PM_NBA_PACE_FOLLOW unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W183.1 default OFF: NBA players' points and rebounds follow possessions and points per possession separately instead of the points ratio; needs PM_NBA_TOTAL_V2 and PM_NBA_WHO_PLAYS on, else nothing changes; challenger only, no order"
+  },
+  {
    "id": "switch:PM_NBA_PERIODS",
    "kind": "engine_model",
    "phase": "preparation",
@@ -4345,6 +4398,19 @@
    "config_line": "PM_NFL_SIM_V4 unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W180.3 ON 2026-12-25 in run_board_engines.py (operator 11:13 PT) (challenger only): NFL board draws re-weight winning margins to how often they happen and give each team its own number of catches; Kelly 0, no orders"
+  },
+  {
+   "id": "switch:PM_NFL_TEAM_FOLLOW",
+   "kind": "engine_model",
+   "phase": "incident",
+   "sport": "NFL",
+   "evidence": null,
+   "built_on": "2026-12-15",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/nfl_engine/draws_adapter.py",
+   "config_line": "PM_NFL_TEAM_FOLLOW unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W183.1 default OFF (challenger only): NFL rushing yards, passing yards and passing touchdowns follow the team's expected points at their measured sizes; receivers, team lines and totals unchanged; Kelly 0, no orders"
   },
   {
    "id": "switch:PM_NHL_ENDGAME",
@@ -4733,6 +4799,32 @@
    "config_line": "PM_NHL_PLAYER_USAGE unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W180.5 default OFF (challenger only): NHL player draws take position-specific rates, role and power-play share from recent shifts, and who assists whom; needs PM_NHL_PLAYER_DRAWS and shifts in the store; Kelly 0, no orders"
+  },
+  {
+   "id": "switch:PM_ONE_MACHINE",
+   "kind": "logging_key",
+   "phase": "post_incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-26",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/line_answers.py",
+   "config_line": "PM_ONE_MACHINE unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "logs the game-line choice that asks about our price, the other lines and the move, beside the old router (W183.2)"
+  },
+  {
+   "id": "switch:PM_ONE_MACHINE_PLAYERS",
+   "kind": "logging_key",
+   "phase": "preparation",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-16",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/board_draws/challenger.py",
+   "config_line": "PM_ONE_MACHINE_PLAYERS unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W183.3 default OFF: player, parlay and NHL team-total rows carry their cell's five scored arms from decision_trees/choices; parlays judged on market legs and tested links; no order"
   },
   {
    "id": "switch:PM_PAM_NFL_LOG",
