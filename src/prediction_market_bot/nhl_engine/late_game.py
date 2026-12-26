@@ -87,3 +87,110 @@ def early_scale(tab: pd.DataFrame) -> float:
     their measured share instead of the flat 5/60). From training games only."""
     tot = float((tab.h_all + tab.a_all).mean()); late = float((tab.h_w1 + tab.a_w1 + tab.h_w2 + tab.a_w2).mean())
     return (tot - late) / (tot * 55.0 / 60.0)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# v3 (W182.4): the same three pieces (0-55, 55-58, 58-60) as exact score tables. The late rates follow the score goal by goal instead of the score at the
+# start of the window, down or up three is its own state, and each side's 55-minute count is Binomial(n, mean / n): real counts are narrower than Poisson
+# (variance 0.92 of the mean, 2022-23..2024-25). The two rates are re-solved per game so expected regulation goals and the winner price do not move.
+# ---------------------------------------------------------------------------------------------------------------------
+SIDE = 20                                          # regulation goals per side 0..19
+STEP_S = 6                                         # seconds per step of the late chain
+
+
+def _binomial(mean: np.ndarray, n: int) -> np.ndarray:
+    """(games, SIDE) pmf: Binomial(n, mean / n), or Poisson when n is 0."""
+    from math import lgamma
+    k = np.arange(SIDE)
+    mean = np.asarray(mean, float)[:, None]
+    lf = np.array([lgamma(x + 1) for x in k])
+    if not n:
+        p = np.exp(k * np.log(mean) - mean - lf)
+    else:
+        q = mean / n
+        ln = np.array([lgamma(n + 1) - lgamma(n - x + 1) if x <= n else -np.inf for x in k])
+        p = np.exp(ln - lf + k * np.log(q) + np.maximum(n - k, 0) * np.log1p(-q))
+    return p / p.sum(axis=1, keepdims=True)
+
+
+def piece_tables(lh: np.ndarray, la: np.ndarray, params: dict) -> np.ndarray:
+    """(games, SIDE, SIDE) regulation scores for rates (lh, la). ``params``: rates (2 windows x score states, goals over the side's expected goals for the
+    time), share55 (share of regulation goals before 55:00), n (binomial size, 0 = Poisson), tie (weight on a tied regulation score)."""
+    lh, la = np.atleast_1d(np.asarray(lh, float)), np.atleast_1d(np.asarray(la, float))
+    base = np.asarray(params["rates"], float)
+    clip = (base.shape[1] - 1) // 2
+    i, j = np.indices((SIDE, SIDE))
+    sh, sa = np.clip(i - j, -clip, clip) + clip, np.clip(j - i, -clip, clip) + clip
+    # first piece: share55 of each side's expected goals
+    t = _binomial(lh * params["share55"], params["n"])[:, :, None] * _binomial(la * params["share55"], params["n"])[:, None, :]
+    for w, minutes in enumerate(WIN_MIN):
+        ph = np.minimum(base[w][sh][None] * (lh[:, None, None] * STEP_S / 3600), 1.0)
+        pa = np.minimum(base[w][sa][None] * (la[:, None, None] * STEP_S / 3600), 1.0)
+        ph[:, -1, :] = 0.0
+        pa[:, :, -1] = 0.0
+        both, only_h, only_a = ph * pa, ph * (1 - pa), pa * (1 - ph)
+        for _ in range(int(minutes * 60 / STEP_S)):
+            x, y, z = t * only_h, t * only_a, t * both
+            t = t - x - y - z
+            t[:, 1:, :] += x[:, :-1, :]
+            t[:, :, 1:] += y[:, :, :-1]
+            t[:, 1:, 1:] += z[:, :-1, :-1]
+    t[:, i == j] *= params["tie"]
+    return t / t.sum(axis=(1, 2), keepdims=True)
+
+
+def endgame_tables(lh: np.ndarray, la: np.ndarray, win: np.ndarray, p_home_ot: float, params: dict, iters: int = 4) -> np.ndarray:
+    """``piece_tables`` with the two rates re-solved so each game's expected regulation goals are lh + la and its home win price is ``win``."""
+    lh, la, win = (np.atleast_1d(np.asarray(v, float)) for v in (lh, la, win))
+    i, j = np.indices((SIDE, SIDE))
+    target = np.column_stack([lh + la, win])
+    x = np.column_stack([np.log(lh + la), np.log(lh / la)])
+
+    def run(x):
+        total, share = np.exp(x[:, 0]), 1 / (1 + np.exp(-x[:, 1]))
+        t = piece_tables(total * share, total * (1 - share), params)
+        return t, np.column_stack([(t * (i + j)).sum(axis=(1, 2)), t[:, i > j].sum(axis=1) + p_home_ot * t[:, i == j].sum(axis=1)])
+
+    jac = None
+    for _ in range(iters):
+        t, y = run(x)
+        if jac is None:                             # one Jacobian is enough: the map is close to linear
+            jac = np.stack([(run(x + 1e-3 * np.eye(2)[n])[1] - y) / 1e-3 for n in range(2)], axis=2)
+        x = x - np.linalg.solve(jac, (y - target)[:, :, None])[:, :, 0]
+    t, y = run(x)
+    if np.abs(y - target).max() > 2e-3:
+        raise ValueError(f"endgame_tables did not converge: {np.abs(y - target).max()}")
+    return t
+
+
+# Fit on 2022-23..2024-25 and judged once on 2025-26 (12_EXPLORATORY/nhl_182/endgame.py, endgame_fit.json). Rows: 55-58, 58-60; columns: down 3+ .. up 3+.
+ENDGAME_PARAMS = dict(rates=((0.9920421149369176, 1.2735510871735696, 0.9740184781225899, 0.7523549887785377, 0.9152950062918409, 2.3895194907468738, 1.2520059150271068),
+                             (0.8096830786215918, 1.6830968280762004, 1.8702094525787267, 0.6301286287404531, 5.630968900992103, 5.789030808422491, 0.9285898348934022)),
+                      share55=0.8723143292167146, n=0, tie=1.098804)
+
+
+def base_win(lam_h: float, lam_a: float, k: float, p_home_ot: float, tie_odds: float) -> float:
+    """The home win price of the unmodified score model (``goals.simulate`` without sampling): shared-gamma counts with ``tie_odds`` on the tie."""
+    from math import lgamma
+    i, j = np.indices((SIDE, SIDE))
+    lf = np.array([lgamma(x + 1) for x in range(SIDE)])
+    if np.isfinite(k):
+        lg = np.array([lgamma(k + x) for x in range(2 * SIDE)])
+        logp = lg[i + j] - lgamma(k) - lf[i] - lf[j] + k * np.log(k / (k + lam_h + lam_a)) + i * np.log(lam_h / (k + lam_h + lam_a)) + j * np.log(lam_a / (k + lam_h + lam_a))
+    else:
+        logp = i * np.log(lam_h) - lam_h - lf[i] + j * np.log(lam_a) - lam_a - lf[j]
+    t = np.exp(logp)
+    t[i == j] *= tie_odds
+    t /= t.sum()
+    return float(t[i > j].sum() + p_home_ot * t[i == j].sum())
+
+
+def simulate_endgame(lam_h: float, lam_a: float, k: float, p_home_ot: float, n: int, seed: int, tie_odds: float = 1.0):
+    """``goals.simulate`` with the regulation score from the three-piece model (W182.4): the same expected regulation goals and winner price."""
+    from prediction_market_bot.nhl_engine.goals import GoalSample
+    t = endgame_tables(lam_h, lam_a, base_win(lam_h, lam_a, k, p_home_ot, tie_odds), p_home_ot, ENDGAME_PARAMS)[0]
+    rng = np.random.default_rng(seed)
+    h, a = np.divmod(rng.choice(SIDE * SIDE, size=n, p=t.ravel()), SIDE)
+    tie = h == a
+    hw = rng.random(n) < p_home_ot
+    return GoalSample(h + (tie & hw), a + (tie & ~hw), h, a)

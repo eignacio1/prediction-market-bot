@@ -1572,20 +1572,20 @@ switch = ["PM_NHL_SHAPE_V2"]
 modules = ["nhl_engine/spread_shrink"]
 readers = ["src/prediction_market_bot/nhl_engine/board_draws_v1.py"]
 result = "12_EXPLORATORY/nhl_181/RESULT_W181_3.md"
-next = ["totals (182.4)", "parlays (182.5)"]
+next = ["totals: done by the last-five-minutes model (nhl_endgame)", "parlays (182.5)"]
 
 [[built]]
 id = "nhl_endgame"
 sport = "NHL"
 does = "The last five minutes by score: the empty net"
-better = "home by two or more: real 32.7%, ours today 27.5%, this 31.4%"
+better = "home by two or more: real 32.7%, shipped 27.5%, this 31.4% (pilot); 2025-26 goal-spread log loss -0.0046 a line, totals -0.0009, winner unchanged"
 verdict = "passed"
 skills = ["shape"]
-switch = []
+switch = ["PM_NHL_ENDGAME"]
 modules = ["nhl_engine/late_game"]
-readers = []
-result = "12_EXPLORATORY/nhl_endgame_182/pilot.json"
-next = ["the hockey board: proven in Wave 98, never wired (182.4)"]
+readers = ["src/prediction_market_bot/nhl_engine/board_draws_v1.py"]
+result = "12_EXPLORATORY/nhl_182/RESULT_W182_4.md"
+next = ["switch on: needs the player-leg links measured on these draws (pairs are refused until then)"]
 
 [[built]]
 id = "mlb_game_price"

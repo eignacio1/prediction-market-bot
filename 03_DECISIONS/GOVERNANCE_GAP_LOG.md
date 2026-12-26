@@ -1957,6 +1957,7 @@ only). Not fixed in W143.3 (Hard Rule 11: outside scope; a probe change on the n
 **Fix:** none made. Fit `k` (or a negative score-effect term) on the atlas target with a held-out check, and give the period split a game-state dependence; `12_EXPLORATORY/joint_structure/atlas_nhl.py` is the measurement.
 **Close when:** home x away and the period pairs read inside their realised intervals on a held-out season with team-goal marginals unchanged.
 **Measure:** DEPTH D4 (NHL joint structure of team and period goals).
+**2026-12-25 (W182.4):** behind `PM_NHL_ENDGAME` (OFF) with the 181.3 period tilt, home x away and all three period pairs read inside their 90% ranges on 2025-26 (`12_EXPLORATORY/nhl_182/RESULT_W182_4.md`). Stays OPEN: goal margins change on purpose and nothing is switched on.
 
 ### GG-2091 — NBA player points over-link to the team total and teammates' points are too negative; the latent-scale route that closes it breaks marginals (found by W161.4)
 **Status:** OPEN · **Severity:** LOW
