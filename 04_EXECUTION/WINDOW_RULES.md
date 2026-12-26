@@ -41,7 +41,7 @@ don't apply any of them. It's the same as almost having no rules." So:
 4. **Tactics are perfect before a wave is sent** (operator 12-18 13:28 PT: "if you're not going to do the strategic design well you have to
    at least be perfect with tactical design").
    - Every file, function, switch, box key, test, ruling and number in a block traces to a fresh read.
-   - **The window runs the block's first hour itself before sending it** (operator 12-25 12:15 PT: "blocks were essentially wasted a few times"): reproduce the lead number on the path the block names, open every input, show the test can see an effect worth having (a power number, not a warning), and search for what already exists. What fails is fixed or the block is dropped. The queue's `**Audit:**` line says what was run.
+   - **The window runs the block's first hour itself before sending it** (operator 12-25 12:15 PT: "blocks were essentially wasted a few times"): reproduce the lead number on the path the block names, open every input, show the test can see an effect worth having (a power number, not a warning), and search for what already exists. What fails is fixed or the block is dropped. **Repeating a number proves the arithmetic, not the answer key:** what a block is graded on (starters, scores, lineups, prices) is checked against a second source first, and the block's `TRUTH:` line says how many differ (W175; preflight, from Wave 183). The queue's `**Audit:**` line says what was run.
    - Each block is sized at about 3 hours.
    - Every data pull is costed: 60 minutes at most in-session, longer as a resumable box key (W112).
    - Every block names the best methods its domain offers: a `METHODS:` line pointing at `METHODS_LIBRARY.md` (operator 12-21 21:50 PT).

@@ -189,3 +189,14 @@ def test_from_wave_182_a_block_is_drawn_from_the_backlog():
     assert any("BACKLOG" in f for f in shape_findings(b.format("")))
     assert any("not a subject" in f for f in shape_findings(b.format("BACKLOG: S-999\n")))
     assert not any("BACKLOG" in f for f in shape_findings(b.format("BACKLOG: S-01\n")))
+
+
+def test_from_wave_183_a_block_names_its_answer_key_and_the_check_on_it():
+    """W175: repeating a number proves the arithmetic, not the list it was graded on."""
+    b = "### W183.1 - x\n```\nW183.1 - DEPTH\nSUBJECT: NFL margin\nBACKLOG: S-01\nBET TEST: none\n{}IF IT WORKS: a. If not: b.\n```\n"
+    missing = lambda t: any("TRUTH" in f for f in shape_findings(b.format(t)))  # noqa: E731
+    assert missing("")
+    assert missing("TRUTH: nflverse games list\n")
+    assert not missing("TRUTH: starters in games.csv checked against play-by-play: 61 of 5726 differ, corrected\n")
+    assert not missing("TRUTH: none - memory only, nothing is graded\n")
+    assert not any("TRUTH" in f for f in shape_findings(b.replace("183", "182").format("")))
