@@ -2045,3 +2045,4 @@
 | 2026-12-25T23:57:40Z | W182.6 | W182.6 — ROOM ON THE SERVER FOR WHAT EARL ALREADY APPROVED. FOR PLUMBING |
 | 2026-12-26T00:48:10Z | W182.2 | MERGED: NO — branch `session/20261225T235705Z-w182-2-nba` awaiting merge (HEAD 3e9930e not on origin/main) — NBA margin and total terms both fail held out; Kalshi totals ruler built; nothing wired (PR #947) |
 | 2026-12-26T02:22:47Z | W182.7 | W182.7 — THE NBA TOTAL, REBUILT AS A MODEL (replaces 182.2; its terminal is free. FOR D4 |
+| 2026-12-26T05:01:40Z | W182.4 | MERGED: NO — branch `session/20261225T235714Z-w182-4-nhl` awaiting merge (HEAD fe547a0 not on origin/main) — W182.4 NHL end game: goal spreads and totals clearly better on 2025-26, wired OFF; star assists closed |
