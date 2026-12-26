@@ -2122,3 +2122,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `_norm_surname` and `_initial` (`pregame_shadow/nba_player_points_forecaster.py`) drop every non-ASCII letter, so a box name like Nikola Jokić folds to JOKI and never matches the market's JOKIC. The main engine props arm (`nba_engine_props_forecaster.py`, the `hits` line) uses them. Read from the code; not measured on that arm's rows. In the W181.1 replay of the v2 price the same fault left 20 of 546 quotes unpriced (fixed there only, by folding accents first).
 **Fix:** not applied: the main arm is a frozen stream (EXP-047). The fix changes which quotes it prices, so it is the window's call.
 **Close when:** the window rules on the frozen arm and the other callers are folded or written down.
+
+### GG-2191 — nflverse's games list names the wrong starting quarterback in 61 team-games, 51 of them in our judged seasons
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · SW-12 · **Pillar:** DEPTH (D4)
+**What:** `home_qb_id` / `away_qb_id` disagree with play-by-play (first dropback and most of them) in 61 team-games of 2016 to 2026, most of them in 2024. Our football rating, the starter table of W181.2 and EXP-037's quarterback feature read those columns, so some games credit the wrong man. Re-scored: starter named wrong 7.2% new against 13.4% old (listed names: 7.1% and 11.9%); change games 14.39 ours, 13.70 close. The verdicts of W181.2 stand.
+**Fix:** `data/reference/nfl_starter_corrections.csv`; `passer.py` takes it behind a default-OFF option (add-on to W182.3). EXP-037 and `nfl_qb_features.py` are frozen and stay as they are.
+**Close when:** the weekly rating build reads corrected starters and a check compares each new week with play-by-play.

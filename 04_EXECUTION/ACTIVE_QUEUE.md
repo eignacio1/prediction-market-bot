@@ -247,6 +247,22 @@ Handoff (/session-end): games and quotes pulled, the shuffled and planted checks
 END OF BLOCK
 ```
 
+### ADD-ON to W182.1 — paste into that terminal (12-25 16:30 PT)
+
+```
+ADD-ON to W182.1, from the operator (12-25 16:05 and 16:07 PT): this price is too new to be judged against the market. Keep everything you have. Change what the block is for.
+Keep: step 2 (the pull) and step 3 (pricing every player game). Finish them as written.
+Change: the weight and the tree become description. Compute the weight if it is quick. Do steps 5 and 7 only if time is left. No verdict on our price is written, and nothing in the build stops or turns on either number.
+Spend the time on these four, in this order:
+A. THE RULER. One row per player-stat: Kalshi's bid, ask and middle at the three times, our price, the strike, the result, minutes expected and played, rate expected and real, role, a star teammate out, back-to-back, Kalshi's spread. One file under 10 MB, one reader function, a README that says what each column is and where it came from.
+B. WHERE WE ARE WRONG AND WHY. Split each miss into minutes and rate. Then by stat, role, minutes band, star out, back-to-back, month and size of the spread: how far we sit from Kalshi, and which of the two sits nearer the results. Rank the ten causes that carry most of the gap; beside each, the change to the model it points to.
+C. ONE GAME OR SEVERAL. Add up our players' expected points by team and compare with our own team price (`12_EXPLORATORY/nba_joined_run/season_table.csv.gz`: eng_total and eng_margin). How often are they 3 points or more apart, in which games, and which is nearer the results?
+D. THREES. They are the one stat that did not pass. Is it attempts or makes, for whom, and what does Kalshi's price seem to know?
+New bar: A and B delivered, C answered. If time runs short: cut D, then steps 5 and 7.
+In RESULT_W182_1.md the first section is the build list from B, C and D, in order of points gained. The next NBA block is written from it.
+END OF ADD-ON
+```
+
 ### W182.2 — NBA GAME: GOOD TEAMS, LATE SCRATCHES, TOTALS
 
 ```
@@ -324,6 +340,19 @@ Handoff (/session-end): links before and after, rows written, peak memory, the s
 END OF BLOCK
 ```
 
+### ADD-ON to W182.3 — paste into that terminal (12-25 16:30 PT)
+
+```
+ADD-ON to W182.3, from the window: the public games list names the wrong starting quarterback in 61 team-games, 51 of them inside our judged seasons (2024 to 2026). Checked against play-by-play: the man who threw first and most. GG-2191.
+1. Merge main in. The fixes are in `data/reference/nfl_starter_corrections.csv` (game_id, team, listed_id, true_id).
+2. In `passer.py` only (`home_qb_id` and `away_qb_id` are read there): let the loader take the corrected starters, default OFF, OFF identical to today. Do not touch `nfl_qb_features.py` or EXP-037: frozen.
+3. Re-run 181.2's margin once with the corrected starters (`12_EXPLORATORY/nfl_passer_181/rating_study.py`). It was 12.679 against 12.726. Say what changes. The window already re-scored the starter's name: wrong 7.2% now against 13.4% before (it was 7.1% and 11.9% on the listed names).
+4. Before step 6: our own margin should come from the corrected build if step 3 is no worse. Say which one you used.
+5. Your links come from box scores, not from this list. Check that once and write one line.
+About 25 minutes. If time runs short, do 1 and 3 and hand 2 back.
+END OF ADD-ON
+```
+
 ### W182.4 — HOCKEY: THE SPREAD OF TOTALS, STAR ASSISTS, THE GOALIE
 
 ```
@@ -360,6 +389,13 @@ Output: RESULT_W182_4.md, SPEC, the calibration table by line, the star table, t
 
 Handoff (/session-end): totals by line before and after, star assists before and after, points distance to Kalshi, period links, what was not verified, the LIBRARY: line.
 END OF BLOCK
+```
+
+### ADD-ON to W182.4 — paste into that terminal (12-25 16:30 PT)
+
+```
+ADD-ON to W182.4, from the window: for step 4, take who was in goal from the NHL's own box scores (your event store). Do NOT use the archive's 2025-26 goalie history (`backfill/nhl/goalies/`): 23 of 119 confirmed starters in it are wrong, because the source shows last season's games with today's rosters. The 2026-27 files are good (159 of 159). So "was he announced in time" can only be asked for this season; for 2022-23 to 2025-26 judge the goalie who really played, and say so in the result.
+END OF ADD-ON
 ```
 
 ### W182.5 — PARLAYS THAT LOG EVERY NIGHT

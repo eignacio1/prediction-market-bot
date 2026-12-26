@@ -48,7 +48,7 @@ The rolling backlog: every piece of work in scope, in one ordered list (operator
 | S-13 | **The deep football tier: backs, tight ends, line, defenders** | NFL | DEPTH | 247 records, all wide receivers | each position group has point-in-time records and one tested use | Earl's word: he said not soon (10-15) | off-season work: football ends in February | EL-05 |
 | S-14 | **Size to the reason, on paper** | ALL | EXECUTION | every demo order is one flat stake | paper size follows evidence and is compared with flat on the same bets | S-18 | never real money before G6 | EL-13 |
 | S-16 | **Syndicate32 turned inside out** | WINDOW | PROOF | quoted as the bar, never taken apart | what it measures, what we have, what we lack, in one table | nothing | the window's own, not a terminal's | EL-08 |
-| S-17 | **What a quarterback change is worth, with the day it was announced** | NFL | DEPTH | games with a change miss by 14.72 v 13.90; naming the starter right moved it 0.12 (12_EXPLORATORY/nfl_passer_181/RESULT_W181_2.md) | change games clearly closer to results; announcements dated for 2022 to 2026 | a dated, permitted source of starter announcements (ask Muse) | off-season work if the source is found; otherwise it stays a known miss | EL-11 |
+| S-17 | **What a quarterback change is worth, with the day it was announced** | NFL | DEPTH | change games miss by 14.39, the close 13.70 (true starters); 61 starts were mislabelled (GG-2191); Muse is collecting the day each of 537 changes became public (12_EXPLORATORY/muse_qb_182/) | change games clearly closer to results; announcements dated for 2022 to 2026 | a dated, permitted source of starter announcements (ask Muse) | off-season work if the source is found; otherwise it stays a known miss | EL-11 |
 
 ### DONE
 

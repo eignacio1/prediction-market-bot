@@ -1,7 +1,9 @@
 """Muse's big job (12-25): every NFL start by a different quarterback than the team's last game, 2016 to 2026, plus a few rows that are false.
 
 Input: nflverse games.csv (public). Output: MUSE_QB_ROWS.csv, the list Earl attaches. The answer is never in the list: grade.py works it out from games.csv.
-Usage: python build_rows.py games.csv"""
+The public list names the wrong starter in about 60 games (GG-2191), so every start is checked on play-by-play first: the man who took the first
+dropback and most of them. Games where that is unclear are left out, and so is the game after them.
+Usage: python build_rows.py games.csv true_starters.csv"""
 import random
 import sys
 from pathlib import Path
@@ -12,24 +14,32 @@ HERE = Path(__file__).resolve().parent
 LAST_DAY = "2026-12-21"
 
 
-def starts(path) -> pd.DataFrame:
+ALIAS = {"Mitch Trubisky": "Mitchell Trubisky", "Phillip Walker": "P. J. Walker", "Gardner Minshew II": "Gardner Minshew", "Robert Griffin": "Robert Griffin III",
+         "Taysom Kyler Murray": "Kyler Murray", "Justin Herbery": "Justin Herbert"}
+
+
+def starts(path, true) -> pd.DataFrame:
     g = pd.read_csv(path, low_memory=False)
     g = g[g.season.between(2016, 2026) & (g.game_type == "REG") & (g.gameday <= LAST_DAY)]
     a = pd.concat([g.assign(team=g[s + "_team"], opponent=g[o + "_team"], qb=g[s + "_qb_name"], qid=g[s + "_qb_id"], coach=g[s + "_coach"])
-                   for s, o in (("home", "away"), ("away", "home"))]).dropna(subset=["qid"]).sort_values(["season", "team", "week"])
+                   for s, o in (("home", "away"), ("away", "home"))]).dropna(subset=["qid"])
+    t = pd.read_csv(true)[["game_id", "team", "id_true", "name_true"]]
+    a = a.merge(t, on=["game_id", "team"], how="left").sort_values(["season", "team", "week"])
+    a["qid"], a["qb"] = a.id_true, a.name_true.replace(ALIAS)
     k = a.groupby(["season", "team"])
     return a.assign(before=k.qb.shift(), before_id=k.qid.shift(), last_day=k.gameday.shift(), coach_before=k.coach.shift()).reset_index(drop=True)
 
 
-def main(path):
-    a = starts(path)
-    real = a[a.before_id.notna() & (a.qid != a.before_id)].copy()
+def main(path, true):
+    a = starts(path, true)
+    a = a[a.season.notna()]
+    real = a[a.before_id.notna() & a.qid.notna() & (a.qid != a.before_id) & (a.qb != a.before)].copy()
     real["claimed"] = real.qb
     rng, false = random.Random(182), []
     for s, x in a[a.before_id.notna() & (a.qid == a.before_id)].groupby("season"):
         cand = []
         for i, r in x.iterrows():                                   # the claimed man really did start for that team in another week
-            others = sorted(set(a[(a.season == s) & (a.team == r.team)].qb) - {r.qb})
+            others = sorted(set(a[(a.season == s) & (a.team == r.team)].qb.dropna()) - {r.qb})
             if others:
                 cand.append((i, others))
         for i, others in rng.sample(cand, max(4, round(.1 * (real.season == s).sum()))):
@@ -48,4 +58,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2])

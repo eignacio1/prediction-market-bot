@@ -391,7 +391,7 @@
    "area": "NFL",
    "pillar": "DEPTH",
    "subject": "What a quarterback change is worth, with the day it was announced",
-   "today": "games with a change miss by 14.72 v 13.90; naming the starter right moved it 0.12 (12_EXPLORATORY/nfl_passer_181/RESULT_W181_2.md)",
+   "today": "change games miss by 14.39, the close 13.70 (true starters); 61 starts were mislabelled (GG-2191); Muse is collecting the day each of 537 changes became public (12_EXPLORATORY/muse_qb_182/)",
    "exit": "change games clearly closer to results; announcements dated for 2022 to 2026",
    "needs": [
     "a dated, permitted source of starter announcements (ask Muse)"
