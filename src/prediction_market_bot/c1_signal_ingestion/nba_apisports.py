@@ -196,7 +196,7 @@ def et_date(start_utc: str) -> str:
 
 
 def _minutes(v: Any) -> float:
-    if v in (None, "", "--"):
+    if v in (None, "", "-", "--"):     # "-" killed two refreshes on the box (GG-2194)
         return 0.0
     s = str(v)
     if ":" in s:

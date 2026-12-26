@@ -78,7 +78,7 @@ class NBAScheduleIndex:
     def kickoff_for_event(self, event_ticker: str):
         ev = parse_event_ticker(event_ticker)
         g = self.game(ev[1], ev[2], ev[3]) if ev else None
-        return (g["tip_utc"], "espn_scoreboard_start_time") if g else None
+        return (g["tip_utc"], g.get("source") if g.get("source") == "static_schedule_snapshot" else "espn_scoreboard_start_time") if g else None
 
 
 class NBAForecaster:

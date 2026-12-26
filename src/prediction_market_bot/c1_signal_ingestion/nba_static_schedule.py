@@ -221,3 +221,25 @@ def window(now: datetime, days_ahead: int = 2) -> tuple[str, str]:
     """(today ET, today ET + days_ahead) as ET date strings; the same window ``refresh`` writes tips for."""
     t = (now - timedelta(hours=5)).date()          # ``refresh``'s own "today" (UTC-5), kept identical on purpose
     return t.isoformat(), (t + timedelta(days=days_ahead)).isoformat()
+
+
+def fill_missing(games: list, now: datetime, season: int, path: Optional[Path] = None, extra: Optional[list] = None) -> list:
+    """GG-2194: ``games`` (rows of the ESPN scoreboard store) plus every scheduled game of ``season`` that store lacks.
+
+    ESPN has refused the box since 12-02. The store kept the 21 days it had fetched ahead, so the 15 cells that read it went silent after the
+    12-24 slate, and the alarm, reading the same store, called it "no games". A game already in the store (same ET day and pair) is never
+    touched, so rows up to 12-24 read exactly as before; an added row is a scheduled game with no score and never enters a feature's history."""
+    have = {game_key_kalshi(et_date_of(_utc(g["start_time_utc"])), g["home"], g["away"]) for g in games}
+    try:
+        view = _view(now if now.tzinfo else now.replace(tzinfo=timezone.utc), load(path), load_runtime_amendments() if extra is None else extra)
+    except (OSError, ValueError):
+        return games
+    add = [{"game_id": f"{SOURCE_LABEL}:{k}", "start_time_utc": tip, "season": season, "season_type": 2, "state": "STATUS_SCHEDULED", "completed": False,
+            "neutral_site": False, "home": kalshi_code(h), "away": kalshi_code(a), "home_score": None, "away_score": None, "source": SOURCE_LABEL}
+           for k, (_d, h, a, _t, tip) in sorted(view.items()) if k not in have]
+    return list(games) + add
+
+
+def game_key_kalshi(date_et: str, home: str, away: str) -> str:
+    """``game_key`` for teams already in Kalshi codes (the scoreboard store's own)."""
+    return date_et + "|" + "|".join(sorted((home, away)))

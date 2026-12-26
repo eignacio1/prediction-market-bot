@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from prediction_market_bot.c1_signal_ingestion import nba_ingest as N  # noqa: E402
+from prediction_market_bot.c1_signal_ingestion import nba_static_schedule as NS  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion import nba_player_ingest as P  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion.nba_player_features import PlayerFeatureBuilder  # noqa: E402
 from prediction_market_bot.pregame_shadow.nba_forecaster import NBAScheduleIndex  # noqa: E402
@@ -92,6 +93,7 @@ def main(argv=None) -> int:
     games = [g for s in SEASONS for g in N.load_season(s, raw)["games"].values()]
     if not games:
         raise SystemExit(f"no NBA games under {a.raw} -- run scripts/nba_backfill.py first")
+    games = NS.fill_missing(games, now, SEASONS[-1])          # GG-2194: the store has had no new schedule since ESPN refused the box
     stores = [P.load_players(s, raw) for s in SEASONS]
     model = NBAPlayerPointsModel.load(a.model)       # sha256 verified on load
     index = NBAScheduleIndex(games, season_types=(1,) if a.preseason else (2,))

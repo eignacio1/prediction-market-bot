@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from prediction_market_bot.c1_signal_ingestion import nba_ingest as N  # noqa: E402
+from prediction_market_bot.c1_signal_ingestion import nba_static_schedule as NS  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion.nba_pregame_features import NBAFeatureBuilder  # noqa: E402
 from prediction_market_bot.pregame_shadow.nba_forecaster import (  # noqa: E402
     NBAForecaster, NBAScheduleIndex, parse_market_ticker)
@@ -44,11 +45,11 @@ def code_sha() -> str:
         return "unknown"
 
 
-def load_games(root: Path) -> list[dict]:
+def load_games(root: Path, now: datetime | None = None) -> list[dict]:
     games: list[dict] = []
     for s in SEASONS:
         games.extend(N.load_season(s, root)["games"].values())
-    return games
+    return NS.fill_missing(games, now or datetime.now(timezone.utc), SEASONS[-1]) if games else games     # GG-2194
 
 
 def make_adapter():
@@ -87,7 +88,7 @@ def main(argv=None) -> int:
     now = datetime.fromisoformat(a.now) if a.now else datetime.now(timezone.utc)
     if now.tzinfo is None:
         now = now.replace(tzinfo=timezone.utc)
-    games = load_games(Path(a.raw))
+    games = load_games(Path(a.raw), now)
     if not games:
         raise SystemExit(f"no NBA games under {a.raw} -- run scripts/nba_backfill.py first")
     model = NBAPregameModel.load(a.model)           # sha256 verified on load

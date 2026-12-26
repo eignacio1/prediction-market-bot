@@ -271,6 +271,21 @@ def _idle_reason(inp: ArmInput, now: datetime) -> str:
     return "no games on the schedule (offseason or no slate)"
 
 
+def schedule_ran_out(inputs: list, arms: list, now: datetime) -> list:
+    """GG-2194: an arm whose own schedule ends while another arm of the same sport has games is SILENT, not idle. 15 NBA cells stopped after the
+    12-24 slate because their schedule store ran out; this alarm read the same store and said "none scheduled after"."""
+    now = _aware(now)
+    busy = {i.spec.key.split("_")[0]: a["name"] for i, a in zip(inputs, arms) if a.get("games_in_window")}
+    out = []
+    for i, a in zip(inputs, arms):
+        starts = [_aware(x) for x in (i.game_starts or [])]
+        sib = busy.get(i.spec.key.split("_")[0])
+        if a["status"] == "idle" and sib and starts and max(starts) <= now and "preseason" not in i.spec.key:
+            a = {**a, "status": "silent", "text": f"{a['name']} is SILENT: its schedule ends {max(starts):%Y-%m-%d} while {sib} has games now (its schedule source stopped)"}
+        out.append(a)
+    return out
+
+
 def evaluate_arm(inp: ArmInput, now: datetime) -> dict:
     """Pure. status: silent | ok | idle | unknown."""
     now = _aware(now)
@@ -366,7 +381,7 @@ def _evaluate_t1_only(inp: ArmInput, games: list, last: Optional[datetime], now:
 
 
 def silent_arms(inputs: list[ArmInput], now: datetime) -> dict:
-    arms = [evaluate_arm(i, now) for i in inputs]
+    arms = schedule_ran_out(inputs, [evaluate_arm(i, now) for i in inputs], now)
     return {"as_of": _aware(now).strftime("%Y-%m-%dT%H:%M:%SZ"), "arms": arms,
             "silent": [a for a in arms if a["status"] == "silent"],
             "unknown": [a for a in arms if a["status"] == "unknown"]}
