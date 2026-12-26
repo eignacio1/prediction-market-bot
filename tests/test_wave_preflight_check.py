@@ -193,6 +193,7 @@ def test_from_wave_182_a_block_is_drawn_from_the_backlog():
 
 def test_from_wave_183_a_block_names_its_answer_key_and_the_check_on_it():
     """W175: repeating a number proves the arithmetic, not the list it was graded on."""
+    from scripts.wave_preflight_check import shape_findings
     b = "### W183.1 - x\n```\nW183.1 - DEPTH\nSUBJECT: NFL margin\nBACKLOG: S-01\nBET TEST: none\n{}IF IT WORKS: a. If not: b.\n```\n"
     missing = lambda t: any("TRUTH" in f for f in shape_findings(b.format(t)))  # noqa: E731
     assert missing("")
