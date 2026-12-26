@@ -41,6 +41,9 @@ K_SLOTS = K_REC + K_RUSH
 # layer in 12_EXPLORATORY/nfl_player_v3/COMPARE_V2.md. Dividing by the league mean keeps a player's mean at his own rate in an average game.)
 TEAM_GAME_MEAN = {"REC": 21.967, "RSHATT": 26.809}
 TAP_SEED_OFFSET = 7919   # the tap's rng stream is seed + this: independent of v3's own uniforms and of its overtime stream (seed + 1)
+LINK_SEED_OFFSET = 1823
+LINKS_SWITCH = "PM_NFL_LINKS"
+LINK_KAPPA = (20.0, 10.0)              # (targets, carries); chosen on 2021-23, see 12_EXPLORATORY/nfl_182
 
 PLAYER_FLAGS = ("receiver_depth_unmodelled", "target_share_not_matchup_specific", "qb_only_passer", "availability_unchecked",
                 "overtime_player_stats_unmodelled", "kicking_and_returns_unmodelled", "not_gated_against_actuals")
@@ -151,12 +154,22 @@ class PlayerTap:
 
     TEAM = ("att", "cmp", "pyds", "ptd", "int", "ratt", "ryds", "rtd")
 
-    def __init__(self, n: int, slots: tuple, seed: int, offset: int):
+    def __init__(self, n: int, slots: tuple, seed: int, offset: int, kappa: Optional[tuple] = None):
         self.n = n
         self.cdf = [(s.cdf("rec"), s.cdf("rush")) for s in slots]
         self.by_yards = [(s.rec_yards, s.rush_yards) for s in slots]
         # one rng per chunk, keyed on (seed, first draw index): a chunk's stream does not depend on chunk size elsewhere
         self.rng = np.random.default_rng([seed + TAP_SEED_OFFSET, offset])
+        # W182.3: per-draw share multipliers, a game's own split of the targets / carries (Dirichlet around the slot shares).
+        # Its own stream, so the uniforms above are the same with and without it. None = today's fixed shares.
+        self.mult = None
+        if kappa is not None:
+            g = np.random.default_rng([seed + LINK_SEED_OFFSET, offset])
+            self.mult, self.pmf = [], []
+            for c in self.cdf:
+                pm = [np.clip(np.diff(x, prepend=0.0), 1e-9, None) for x in c]
+                self.pmf.append(pm)
+                self.mult.append([g.gamma(k * q, 1.0 / (k * q), size=(n, len(q))) for k, q in zip(kappa, pm)])
         self.idx = np.arange(n)
         self.team = {k: np.zeros((2, n), np.int32) for k in self.TEAM}
         self.rec = {k: np.zeros((2, K_SLOTS + 1, n), np.int32) for k in ("n", "yds", "td")}
@@ -181,6 +194,21 @@ class PlayerTap:
                 out[m] = np.searchsorted(rows[k], u[m])
         return out
 
+    def _slot_shared(self, poss: np.ndarray, which: int, u: np.ndarray, gain: np.ndarray) -> np.ndarray:
+        """As ``_slot`` / ``_slot_by_yards``, with each draw's own shares."""
+        out = np.zeros(self.n, dtype=np.intp)
+        for side in (0, 1):
+            tilt = self.by_yards[side][which]
+            w = self.pmf[side][which][None, :]
+            if tilt is not None:
+                edges, rows = tilt
+                pm = np.stack([np.clip(np.diff(r, prepend=0.0), 0.0, None) for r in rows])
+                w = pm[np.minimum(np.searchsorted(edges, gain), len(rows) - 1)]
+            c = np.cumsum(w * self.mult[side][which], axis=1)
+            k = (c < (u * c[:, -1])[:, None]).sum(axis=1)
+            out = np.where(poss == side, k, out)
+        return out
+
     def __call__(self, *, poss, scr, is_pass, sack, cmp_, intc, td, yds, yl):
         n, i = self.n, self.idx
         ut, ur = self.rng.random(n), self.rng.random(n)         # drawn every step: the stream never depends on the play outcomes
@@ -191,7 +219,10 @@ class PlayerTap:
         pos = poss.astype(np.intp)
         tgt = np.minimum(self._slot(pos, 0, ut), K_SLOTS)
         rsh = np.minimum(self._slot(pos, 1, ur), K_SLOTS)
-        if any(x is not None for pair in self.by_yards for x in pair):
+        if self.mult is not None:
+            tgt = np.minimum(self._slot_shared(pos, 0, ut, gain), K_SLOTS)
+            rsh = np.minimum(self._slot_shared(pos, 1, ur, gain), K_SLOTS)
+        elif any(x is not None for pair in self.by_yards for x in pair):
             tgt = np.minimum(self._slot_by_yards(pos, 0, ut, gain, tgt), K_SLOTS)
             rsh = np.minimum(self._slot_by_yards(pos, 1, ur, gain, rsh), K_SLOTS)
         t = self.team
@@ -213,16 +244,64 @@ def _cat(taps: list, getter) -> np.ndarray:
     return np.concatenate([getter(t) for t in taps], axis=-1)
 
 
-def simulate_with_players(cond, slots: tuple, n: int = 20000, seed: int = 20261201, P: Optional[dict] = None):
+class _Both:
+    """Today's tap and the shared-split tap observing the same plays (one simulation)."""
+
+    def __init__(self, a: PlayerTap, b: PlayerTap):
+        self.a, self.b = a, b
+        self.team, self.rec, self.rush = a.team, a.rec, a.rush
+
+    def __call__(self, **kw):
+        self.a(**kw)
+        self.b(**kw)
+
+
+REORDER_BINS = (4, 7)     # margin and total widths: values change hands only between games with nearly the same score
+
+
+def score_groups(home, away) -> np.ndarray:
+    h, a = np.asarray(home, int), np.asarray(away, int)
+    return (h - a) // REORDER_BINS[0] * 1000 + (h + a) // REORDER_BINS[1]
+
+
+def reorder(base: dict, moved: dict, groups: Optional[np.ndarray] = None) -> dict:
+    """Each array keeps today's exact values (so no single price moves) and takes the order of the shared-split run, ties broken by the
+    player's rush-plus-receive yards there, so a touchdown stays with the big day. ``groups`` (``score_groups`` of the same draws): values
+    move only inside a group, so a price re-weighted by the score moves almost nothing either. A player's RRYDS is reordered on its own, so
+    it is no longer rush plus receive yards draw by draw."""
+    out = {}
+    for key, v in base.items():
+        m = moved.get(key)
+        if m is None or len(m) != len(v):
+            out[key] = v
+            continue
+        g = np.zeros(len(v), int) if groups is None else groups
+        r = np.empty_like(v)
+        r[np.lexsort((moved.get((key[0], key[1], "RRYDS"), m), m, g))] = v[np.lexsort((v, g))]
+        out[key] = r
+    return out
+
+
+def simulate_with_players(cond, slots: tuple, n: int = 20000, seed: int = 20261201, P: Optional[dict] = None,
+                          kappa: Optional[tuple] = None, moved: Optional[list] = None):
     """CONDITIONED run of board_v3 with the tap. Returns (home, away, tap_arrays) where scores are exactly ``board_v3.simulate(cond, n, seed)``
     and every array of ``tap_arrays`` shares its draw axis. ``slots`` = (home TeamSlots, away TeamSlots)."""
     from prediction_market_bot.nfl_engine import board_v3 as B3
     taps: list = []
-    h, a = B3.simulate(cond, n, seed, neutral=False, P=P, tap_factory=lambda k, done: PlayerTap(k, slots, seed, done), taps=taps)
-    out = dict(team={k: _cat(taps, lambda t, k=k: t.team[k]) for k in PlayerTap.TEAM},
-               rec={k: _cat(taps, lambda t, k=k: t.rec[k]) for k in ("n", "yds", "td")},
-               rush={k: _cat(taps, lambda t, k=k: t.rush[k]) for k in ("n", "yds", "td")})
-    return h, a, out
+    def make(k, done):
+        t = PlayerTap(k, slots, seed, done)
+        return t if kappa is None else _Both(t, PlayerTap(k, slots, seed, done, kappa))
+
+    h, a = B3.simulate(cond, n, seed, neutral=False, P=P, tap_factory=make, taps=taps)
+
+    def arrays(ts):
+        return dict(team={k: _cat(ts, lambda t, k=k: t.team[k]) for k in PlayerTap.TEAM},
+                    rec={k: _cat(ts, lambda t, k=k: t.rec[k]) for k in ("n", "yds", "td")},
+                    rush={k: _cat(ts, lambda t, k=k: t.rush[k]) for k in ("n", "yds", "td")})
+
+    if kappa is not None and moved is not None:
+        moved.append(arrays([t.b for t in taps]))
+    return h, a, arrays([t if kappa is None else t.a for t in taps])
 
 
 # ---------------------------------------------------------------- tap arrays -> {(side, player_id, stat): (n,) array}

@@ -13,6 +13,7 @@ the call raises ``ContractMissing`` rather than inventing a parallel type (W160 
 from __future__ import annotations
 
 import hashlib
+import os
 from datetime import datetime, timezone
 from typing import Optional
 
@@ -86,11 +87,16 @@ def nfl_game_draws(cond: "B3.GameConditions", line: float, total: float, home: s
     sl = slots or tuple(VP.TeamSlots(team=t) if roster is None else VP.team_slots(roster, t, (m, total))
                         for t, m in ((home, line), (away, -line)))
     hn, an = B3.simulate(cond, n, seed, neutral=True)
-    hc, ac, tap = VP.simulate_with_players(cond, sl, n, seed)
+    moved: list = []
+    kappa = VP.LINK_KAPPA if str(os.environ.get(VP.LINKS_SWITCH, "")).lower() in ("1", "true", "on", "yes") else None
+    hc, ac, tap = VP.simulate_with_players(cond, sl, n, seed, kappa=kappa, moved=moved)
     factors = B3.v4_tables()["margin_factor"] if B3.nfl_sim_v4_on() else None
     w, a, b = anchor_weights(hn, an, hc, ac, line, total, factors)
     src = systematic_resample(w, n, seed)
-    players = {k: v[src] for k, v in VP.player_arrays(tap, sl).items()}
+    arrays = VP.player_arrays(tap, sl)
+    players = {k: v[src] for k, v in arrays.items()}
+    if moved:                                   # after the resample: repeating draws would move singles if the order changed first
+        players = VP.reorder(players, {k: v[src] for k, v in VP.player_arrays(moved[0], sl).items()}, VP.score_groups(hc[src], ac[src]))
     ess = float(1.0 / (w ** 2).sum())
     stamp = dict(stamps or {})
     stamp.update(
@@ -105,6 +111,9 @@ def nfl_game_draws(cond: "B3.GameConditions", line: float, total: float, home: s
     if factors is not None:
         model_id += CORRECTED_SUFFIX
         stamp["margin_correction"] = f"{B3.V4_PATH.name}@{_sha(B3.V4_PATH)}"
+    if moved:
+        model_id += "_links1"
+        stamp["links"] = f"v3_players shared split kappa {VP.LINK_KAPPA}, singles reordered"
     return cls(home=hc[src].astype(np.int16), away=ac[src].astype(np.int16), periods=None, players=players, n=n, seed=seed,
                model_id=model_id, sport="nfl", game_id=game_id, as_of=as_of.astimezone(timezone.utc), inputs_stamp=stamp)
 
