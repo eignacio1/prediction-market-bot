@@ -70,27 +70,32 @@ One question for every area: **what reads this, and what does the bot do differe
 
 ---
 
-# The bridge: how growth compounds (12-25 23:15 PT, Earl)
+# The bridge: one machine, every cell and tree kept, everything shared (rewritten 12-25 23:20 PT)
 
-> "OUR GROWTH COMPOUNDS. The information we gather compounds, the assets we build compounds, the calculations we learn compounds." His third way to win a bet: "operationalize all quantifiable, non-quantifiable, logistic, conceptual, external and auxiliary assets together to formulate an educated guess".
+**Withdrawn:** "one best bot per sport". Earl rejected it: "THE SEGMENTED BOTS WOULD LITERALLY DO THE OPPOSITE OF WHAT I'M ASKING WHICH IS ALIGNMENT BETWEEN ASSETS TO COMPOUND ON OUR WORK". It repeated "one price, one number", which he rejected at 17:31 (D-40).
 
-The review listed cracks. It did not say what holds the project together. This does, and concepts 1 to 9 hang off it.
+**The shape.** 90+ cells stay 90+ cells. Each keeps its own market, time band, trees and betting structures. What changes is that none of them stands alone: they read from the same shared layers and write back to them. The specialists multiply; the knowledge under them is one.
 
-**One working copy of the whole bot, per sport.** It plays past games from start to finish with everything we own in it: what we know, the game, every market's price, the choice, the size, the fill, the result. Call it the best bot so far.
-1. **A terminal starts from it**, not from its own older comparison. Today each result is measured against a different starting point, so wins do not add up: 7 of 16 are on.
-2. **A terminal puts its piece in and the whole thing is replayed.** The question is what the bot chose differently and whether that was better, not whether the piece looks good alone.
-3. **Better: it becomes the new best bot** the same day, and the next terminal starts there. **Not better: it stays in the parts bin, marked with what it was tried with**, and is tried again when a partner arrives.
-4. **Each night's real games go back in**: information, prices, fills, results.
+**Shared layers:** information (Muse, injuries, coaches, matchups, PAM) · the games · the quant (weights, uncertainty, links between bets, costs) · execution (fills, timing, book) · the record of every result.
 
-**Why pieces are tried together.** In 178, season stakes and player worth each failed alone and passed with form: together they cut the NBA margin error by 2.22 [0.69, 3.84] (squared points). Under "one block, one verdict", two of the three were losses.
-
-| What compounds | Where it lands | What the next terminal gets |
+**Growth travels three ways**
+| Way | What moves | Example |
 |---|---|---|
-| Information (Muse, injuries, coaches, matchups) | a dated fact on a game, team or player, read by the game | every earlier fact, already in the game |
-| Assets (engines, pricers, trees) | a slot in the best bot | the best version of everything else around its piece |
-| Calculations (weights, shrinkage, links, costs) | one shared number with its source, used everywhere it applies | the number, not a file to find |
-| Losses | the parts bin: what, with what, why | what not to repeat, and what to retry with |
+| **Down** | a better fact, game or calculation reaches every cell that touches it, then every tree and structure under those cells | a better minutes read moves the total, both team totals, the spread, the player lines and every parlay using them, in every band |
+| **Across** | what one cell learns becomes the starting point for its neighbours: next line, next band, next market, next sport. Each still checks it on its own games | how fast prices react to a star sitting, learned on NBA points, is where NFL and NHL player cells start |
+| **Back up** | every bet's result, fill and miss corrects the layer that caused it, so all cells get the correction | "right view, never filled" goes to execution for every cell; "wrong minutes" goes to the game for every cell |
 
-**Limits.** Pieces that say the same thing must not be counted twice: the replay with everything in is what catches it. Replaying the same games many times flatters us, so the last stretch of games stays sealed and each new best bot also has to hold up on new nights. A past game does not show whether our order would have filled; only live demo orders do.
+**One line, walked through (illustration): over/under 245.5, Minnesota v Oklahoma City, a star ruled out**
+1. The fact enters once. The game changes: pace, minutes, who shoots.
+2. Every cell on that game hears it: total, team totals, spread, winner, teammates' points, assists and threes, in each time band.
+3. Each cell's own trees decide: ride, fade, momentum, pot of gold, no bet. They can disagree across bands, and should.
+4. Those decisions open many structures from one view: the under, another line, a team total, a teammate's over, a parlay of them, a hedge, nothing. Sizing sees they win and lose together.
+5. Results go back up. Tomorrow every cell, in every sport, starts from what was learned.
 
-**What this changes in the plan.** The best-bot replay comes first in 183, before the tree work, and is assembled from parts we own (event stores, the simulated game, the board pricers, the challenger, `retro_route`, costs, settling). Every later block, 184 included, plugs into it.
+**What a terminal's work becomes.** Its result lands in a shared layer or a cell, and the block shows how far it travelled: which cells, trees and structures decide differently, across all sports it applies to. A result that reaches one cell when it could reach thirty is not finished. A loss is kept with what it was tried with: in 178 season stakes and player worth failed alone and passed with form.
+
+**Where we are:** 0 of 91 cells decide on the shared game, 14 of 36 quant modules reach anything that runs, 0 of 5 order streams feed back.
+
+**How the concepts fit.** Down: 1, 2, 4, 5. Across: 3. Back up: 6, 7, 8. Every asset, result and handoff with a home in a shared layer: 9.
+
+**Limits.** Sharing spreads mistakes as fast as wins, so a shared change is checked at every cell it reaches, and a cell can keep its own answer when its own games say so. Two facts saying the same thing are counted once. Frozen tests keep reading what they read.

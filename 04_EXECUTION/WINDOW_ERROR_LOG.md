@@ -1008,3 +1008,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W185 - 2026-12-26 07:20Z (SW-12) - "pot of gold can't be picked" was wrong, and the review stopped at a list of cracks
 - **What:** told Earl the arm cannot be picked. The arm exists; the fit never offered it, no price cell has passed, and it runs on parlays outside the tree. The parlay record (125 tickets, our 26% against 37% that hit; 112 quotes at a fixed demo price) says model and execution, as he said. The review also answered "bridge the project" with defects and two small questions.
 - **Fix:** review corrected; "The bridge" written into `CONCEPTS_183.md`.
+
+## W186 - 2026-12-26 07:22Z (SW-12) - proposed "one best bot per sport" six hours after Earl rejected "one price, one number"
+- **What:** answered his latest message without the rest of the window. D-40, on file since 17:31 PT, says never reduce it to one per sport. Same mistake twice in one evening.
+- **Fix:** withdrawn; the bridge rewritten around every cell, tree and structure sharing layers. Before any proposal on structure the window rereads D-38 to D-40 and the day's operator lines, not only the last message.
