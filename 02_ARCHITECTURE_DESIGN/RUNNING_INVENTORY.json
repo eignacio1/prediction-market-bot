@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T22:40:10Z",
+ "generated": "2026-12-26T08:50:48Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 91,
+ "pm_keys_found": 97,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
@@ -1857,6 +1857,26 @@
    "cfg": "off",
    "gate": "approval",
    "text": "install task engine_vs_kalshi_nightly_install approved by name (from deploy/cron.engine_vs_kalshi_nightly)"
+  },
+  {
+   "id": "install:cron|50 9 * * *|scripts/run_parlay_log.py",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "BREADTH",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "50 9 * * *",
+   "built_on": "2026-12-25",
+   "source": "deploy/cron.parlay_log",
+   "evidence": {
+    "type": "log",
+    "path": "logs/parlay_log.log",
+    "max_age_h": "30"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task parlay_log_install approved by name (from deploy/cron.parlay_log)"
   },
   {
    "id": "install:cron|51 * * * *|scripts/thin_market_depth_capture.py",
@@ -4195,6 +4215,19 @@
    "text": "W177.6 default OFF: NBA player means move with where the player shoots and how the opponent guards those spots (logged C2 props rows, board rosters); no demo order reads it; Kelly 0"
   },
   {
+   "id": "switch:PM_NBA_TOTAL_V2",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "evidence": null,
+   "built_on": "2026-12-25",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/nba_engine/total_v2.py",
+   "config_line": "PM_NBA_TOTAL_V2 unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W182.7 default OFF: with PM_NBA_WHO_PLAYS on, the NBA board total is moved toward one built from possessions, points per possession and tonight's players; the margin is not touched; challenger only, no order"
+  },
+  {
    "id": "switch:PM_NBA_V4",
    "kind": "engine_model",
    "phase": "preparation",
@@ -4312,6 +4345,19 @@
    "config_line": "PM_NFL_SIM_V4 unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W180.3 ON 2026-12-25 in run_board_engines.py (operator 11:13 PT) (challenger only): NFL board draws re-weight winning margins to how often they happen and give each team its own number of catches; Kelly 0, no orders"
+  },
+  {
+   "id": "switch:PM_NHL_ENDGAME",
+   "kind": "engine_model",
+   "phase": "incident",
+   "sport": "NHL",
+   "evidence": null,
+   "built_on": "2026-12-15",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/nhl_engine/board_draws_v1.py",
+   "config_line": "PM_NHL_ENDGAME unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W182.4 default OFF: the NHL regulation score is built in three pieces with the last five minutes scored by the current score (new draws model id); same expected goals and winner price; OFF is byte-identical"
   },
   {
    "id": "switch:PM_NHL_INPLAY_FLOW",
@@ -4456,6 +4502,19 @@
    "text": "W181.5 default OFF: the morning board run also writes each game's quotes to exp_output/BOARD_NEAR so the near-start look can state the move since the morning; no price, row, tree or order change"
   },
   {
+   "id": "switch:PM_BOARD_LOW_MEM",
+   "kind": "logging_key",
+   "phase": "post_incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-21",
+   "cfg": "off",
+   "source": "scripts/run_board_engines.py",
+   "config_line": "PM_BOARD_LOW_MEM unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W182.6 default OFF: the morning board run holds less memory (C allocator; only the slate's own quotes are loaded); same rows and draws; no price, tree or order change"
+  },
+  {
    "id": "switch:PM_BOARD_PLAYER_RUNGS",
    "kind": "logging_key",
    "phase": "incident",
@@ -4598,6 +4657,19 @@
    "text": "W180.2 ON 2026-12-25 in run_board_engines.py (operator 11:13 PT): our NFL margin and total (teams, expected passer, starters out, wind, stakes) is stamped beside the market's in the NFL draw stamps; moves no price, centre or order; needs a weekly ratings file built off the box; Kelly 0"
   },
   {
+   "id": "switch:PM_NFL_OWN_CENTRE",
+   "kind": "logging_key",
+   "phase": "incident",
+   "sport": "NFL",
+   "evidence": null,
+   "built_on": "2026-12-25",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/board_draws/own_centre.py",
+   "config_line": "PM_NFL_OWN_CENTRE unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W182.3 default OFF: every NFL market gets a second price from the same simulated games reweighted to our margin and the market total, written only to exp_output/BOARD_OWN_CENTRE/; needs PM_BOARD_CHALLENGER and PM_NFL_GAME_RATING; no order or settle job reads it; Kelly 0"
+  },
+  {
    "id": "switch:PM_NFL_PLAYER_USAGE",
    "kind": "logging_key",
    "phase": "incident",
@@ -4622,6 +4694,19 @@
    "config_line": "PM_NFL_SEASON_STAKES unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W178.6 default OFF (challenger only): late-season starters' usage in the NFL board draws is scaled by the measured share-if-he-plays for what the team is playing for; needs the window's hooks in box_sources.py and producers.py and a Monday rerun; Kelly 0, no orders"
+  },
+  {
+   "id": "switch:PM_NFL_STARTER_FIX",
+   "kind": "logging_key",
+   "phase": "incident",
+   "sport": "NFL",
+   "evidence": null,
+   "built_on": "2026-12-25",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/nfl_engine/passer.py",
+   "config_line": "PM_NFL_STARTER_FIX unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W182.3 default OFF: the passer loader takes GG-2191's corrected starting quarterbacks from data/reference/nfl_starter_corrections.csv; used by off-box rating builds only; Kelly 0"
   },
   {
    "id": "switch:PM_NHL_PLAYER_DRAWS",
@@ -5488,6 +5573,19 @@
     "class": "look",
     "text": "W149.2: how far the NFL per-leaf withholding lifts; value earned_leaf counts as ON; before Look 2 (2026-12-08T10:00Z) behaves as withhold_all"
    }
+  },
+  {
+   "id": "switch:PM_ONE_BUDGET",
+   "kind": "order_path",
+   "phase": "incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-23",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/order_permit_io.py",
+   "config_line": "PM_ONE_BUDGET unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "one budget per game across the five streams, logged only (W183.5)"
   },
   {
    "id": "switch:PM_ORDER_PERMIT",

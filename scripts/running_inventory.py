@@ -138,6 +138,8 @@ SWITCHES: dict[str, dict] = {
     "PM_POT_OF_GOLD_ARM": dict(kind="order_path", phase="incident", gate="approval", text="W138.3c: pot-of-gold arm; ON only inside the evidence_weekly cron line, which needs evidence_weekly_install approved by name", defined_in="src/prediction_market_bot/decision_trees/evidence/pipeline.py", evidence=None),
     "PM_EARNED_LEAF_TAKER": dict(kind="order_path", phase="incident", gate="look", text="W148.1: taker orders for the earned leaf; code refuses before 2026-12-08T10:00Z (Look 2); ON in demo_fill.env but places nothing until PM_NFL_PER_LEAF_SCOPE lifts the withholding", defined_in="src/prediction_market_bot/decision_trees/earned_leaf_taker.py", evidence=None, sport="NFL"),
     "PM_ORDER_PERMIT": dict(kind="order_path", phase="incident", gate="switch", text="W176.6: one pre-trade permit per demo order (PROVEN / MEASURING(test) / NONE) and a per-game worst-case dollar limit; off | log | on; log first; on withholds unnamed and unproven orders", defined_in="src/prediction_market_bot/decision_trees/order_permit_io.py", evidence=None),
+    "PM_ONE_BUDGET": dict(kind="order_path", phase="incident", gate="switch", text="one budget per game across the five streams, logged only (W183.5)",
+                          defined_in="src/prediction_market_bot/decision_trees/order_permit_io.py", evidence=None),
     "PM_PLACEMENT_BRANCH": dict(kind="order_path", phase="incident", gate="switch", text="W135.3: placement branch (D6 layer 7) is LOGGED on every row; the switch makes it ORDER-bearing (placement_branch.py)", defined_in="src/prediction_market_bot/decision_trees/placement_branch.py", evidence=None),
     "PM_COMBO_SHADOW": dict(kind="engine_model", phase="incident", gate="approval", text="NBA same-game combo shadow: OFF unless the cron line sets it; install named nba_combo_shadow_install", defined_in="scripts/nba_combo_shadow.py", evidence={"type": "ledger", "dir": "exp_output/COMBO_SHADOW", "glob": "NBA_SAME_GAME_COMBO.jsonl", "sport": "NBA"}, sport="NBA"),
     "PM_NFL_MULTIGAME_COMBO": dict(kind="engine_model", phase="incident", gate="approval", text="W156.4: NFL multigame combo shadow OFF until the window approves PREREG_DRAFT_MULTIGAME_POOLED.md by name and installs the cron line after the box is GREEN", defined_in="scripts/nfl_multigame_combo_shadow.py", evidence={"type": "ledger", "dir": "exp_output/COMBO_SHADOW", "glob": "NFL_MULTIGAME_COMBO.jsonl", "sport": "NFL"}, sport="NFL"),
@@ -238,6 +240,7 @@ NO_PATH: dict[str, str] = {
     "asset:muse_nba_referees": "profiles loaded by filter_supply; the S5 ref_crew leaf is logged only and unknown in production (GG-2070); no row field names it",
     "switch:PM_NFL_PER_LEAF_SCOPE": "scope switch; the order row names no scope, only the orders it lets through",
     "switch:PM_ORDER_PERMIT": "its evidence is order_permit/permits.jsonl, written only under log or on",
+    "switch:PM_ONE_BUDGET": "its evidence is order_permit/one_budget.jsonl, written only under log",
     "switch:PM_MAP_ORDERS_OFF": "stops orders; its evidence is the skip reason in the order log, not a new row",
     "switch:PM_POT_OF_GOLD_ARM": "arm in the evidence pipeline; its state is written only inside the evidence_weekly cron (not installed)",
 }

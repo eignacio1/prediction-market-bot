@@ -178,6 +178,19 @@ def _prop_line(prop: tuple, line: tuple) -> Optional[float]:
     return None
 
 
+def link_missing(a: Any, b: Any) -> Optional[str]:
+    """Why the joint of two tickers of one game is not measured, or None. Two game lines share the game's margin and total."""
+    pa, pb = parse_prop(a), parse_prop(b)
+    if not pa and not pb:
+        return None if parse(a) and parse(b) else f"unmodelled_market:{str(a if not parse(a) else b).split('-', 1)[0]}"
+    if pa and pb:
+        return None if _prop_prop(pa, pb) is not None else f"prop_prop_unmeasured:{pa[0]}|{pa[1]}|{pb[1]}|{'mates' if pa[2] == pb[2] else 'opps'}"
+    prop, line = (pa, parse(b)) if pa else (pb, parse(a))
+    if line is None:
+        return f"unmodelled_market:{str(b if pa else a).split('-', 1)[0]}"
+    return None if _prop_line(prop, line) is not None else f"prop_line_unmeasured:{prop[0]}|{prop[1]}|{line[1]}"
+
+
 def _prop_latents(sport: str, game: str, props: List[tuple], factors, n: int, seed: int) -> Dict[str, np.ndarray]:
     """One latent normal per player-stat ticker stem, with the measured correlations to each other and to the game's M and T."""
     sd_m, sd_t, r = GAME_SD[sport]
