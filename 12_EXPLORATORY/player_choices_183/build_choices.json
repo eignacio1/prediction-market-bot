@@ -1,0 +1,528 @@
+{
+ "armed": [],
+ "held_out": {
+  "NBA_PLAYER_ASSISTS|T2|p00-15|FADE": -0.2631,
+  "NBA_PLAYER_ASSISTS|T2|p00-15|MODEL_FADE": -0.2631,
+  "NBA_PLAYER_ASSISTS|T2|p00-15|POT_OF_GOLD": -0.2631,
+  "NBA_PLAYER_ASSISTS|T2|p00-15|RIDE": 0.0327,
+  "NBA_PLAYER_ASSISTS|T2|p15-35|FADE": -0.1137,
+  "NBA_PLAYER_ASSISTS|T2|p15-35|MODEL_FADE": -0.1418,
+  "NBA_PLAYER_ASSISTS|T2|p15-35|RIDE": 0.0183,
+  "NBA_PLAYER_ASSISTS|T2|p35-65|FADE": -0.0285,
+  "NBA_PLAYER_ASSISTS|T2|p35-65|MODEL_FADE": -0.0466,
+  "NBA_PLAYER_ASSISTS|T2|p35-65|RIDE": -0.0427,
+  "NBA_PLAYER_ASSISTS|T2|p65-85|FADE": -0.0009,
+  "NBA_PLAYER_ASSISTS|T2|p65-85|MODEL_FADE": -0.0281,
+  "NBA_PLAYER_ASSISTS|T2|p65-85|RIDE": -0.0787,
+  "NBA_PLAYER_ASSISTS|T2|p85-100|FADE": 0.0938,
+  "NBA_PLAYER_ASSISTS|T2|p85-100|MODEL_FADE": 0.0938,
+  "NBA_PLAYER_ASSISTS|T2|p85-100|POT_OF_GOLD": 0.0938,
+  "NBA_PLAYER_ASSISTS|T2|p85-100|RIDE": -0.1468,
+  "NBA_PLAYER_ASSISTS|T3|p15-35|FADE": -0.1706,
+  "NBA_PLAYER_ASSISTS|T3|p15-35|MODEL_FADE": -0.1798,
+  "NBA_PLAYER_ASSISTS|T3|p15-35|MOMENTUM": -0.0389,
+  "NBA_PLAYER_ASSISTS|T3|p15-35|RIDE": 0.0685,
+  "NBA_PLAYER_ASSISTS|T3|p35-65|FADE": -0.0201,
+  "NBA_PLAYER_ASSISTS|T3|p35-65|MODEL_FADE": -0.0568,
+  "NBA_PLAYER_ASSISTS|T3|p35-65|MOMENTUM": -0.0117,
+  "NBA_PLAYER_ASSISTS|T3|p35-65|RIDE": -0.0478,
+  "NBA_PLAYER_ASSISTS|T3|p65-85|FADE": -0.0317,
+  "NBA_PLAYER_ASSISTS|T3|p65-85|MODEL_FADE": -0.0594,
+  "NBA_PLAYER_ASSISTS|T3|p65-85|MOMENTUM": -0.071,
+  "NBA_PLAYER_ASSISTS|T3|p65-85|RIDE": -0.0449,
+  "NBA_PLAYER_ASSISTS|T3|p85-100|FADE": 0.0148,
+  "NBA_PLAYER_ASSISTS|T3|p85-100|MODEL_FADE": 0.0148,
+  "NBA_PLAYER_ASSISTS|T3|p85-100|MOMENTUM": 0.2141,
+  "NBA_PLAYER_ASSISTS|T3|p85-100|POT_OF_GOLD": 0.0148,
+  "NBA_PLAYER_ASSISTS|T3|p85-100|RIDE": -0.065,
+  "NBA_PLAYER_POINTS|T2|p00-15|FADE": -0.0447,
+  "NBA_PLAYER_POINTS|T2|p00-15|MODEL_FADE": -0.0444,
+  "NBA_PLAYER_POINTS|T2|p00-15|POT_OF_GOLD": -0.0447,
+  "NBA_PLAYER_POINTS|T2|p00-15|RIDE": -0.0018,
+  "NBA_PLAYER_POINTS|T2|p15-35|FADE": -0.0475,
+  "NBA_PLAYER_POINTS|T2|p15-35|MODEL_FADE": -0.0461,
+  "NBA_PLAYER_POINTS|T2|p15-35|RIDE": -0.0341,
+  "NBA_PLAYER_POINTS|T2|p35-65|FADE": -0.042,
+  "NBA_PLAYER_POINTS|T2|p35-65|MODEL_FADE": -0.0219,
+  "NBA_PLAYER_POINTS|T2|p35-65|RIDE": -0.0282,
+  "NBA_PLAYER_POINTS|T2|p65-85|FADE": -0.0667,
+  "NBA_PLAYER_POINTS|T2|p65-85|MODEL_FADE": -0.0516,
+  "NBA_PLAYER_POINTS|T2|p65-85|RIDE": -0.0096,
+  "NBA_PLAYER_POINTS|T2|p85-100|FADE": 0.1395,
+  "NBA_PLAYER_POINTS|T2|p85-100|MODEL_FADE": 0.1395,
+  "NBA_PLAYER_POINTS|T2|p85-100|POT_OF_GOLD": 0.1395,
+  "NBA_PLAYER_POINTS|T2|p85-100|RIDE": -0.2395,
+  "NBA_PLAYER_POINTS|T3|p00-15|FADE": -0.0836,
+  "NBA_PLAYER_POINTS|T3|p00-15|MODEL_FADE": -0.0601,
+  "NBA_PLAYER_POINTS|T3|p00-15|MOMENTUM": 0.0112,
+  "NBA_PLAYER_POINTS|T3|p00-15|POT_OF_GOLD": -0.0836,
+  "NBA_PLAYER_POINTS|T3|p00-15|RIDE": 0.0377,
+  "NBA_PLAYER_POINTS|T3|p15-35|FADE": -0.0477,
+  "NBA_PLAYER_POINTS|T3|p15-35|MODEL_FADE": -0.045,
+  "NBA_PLAYER_POINTS|T3|p15-35|MOMENTUM": -0.0602,
+  "NBA_PLAYER_POINTS|T3|p15-35|RIDE": -0.0146,
+  "NBA_PLAYER_POINTS|T3|p35-65|FADE": -0.0376,
+  "NBA_PLAYER_POINTS|T3|p35-65|MODEL_FADE": -0.0337,
+  "NBA_PLAYER_POINTS|T3|p35-65|MOMENTUM": -0.0183,
+  "NBA_PLAYER_POINTS|T3|p35-65|RIDE": -0.023,
+  "NBA_PLAYER_POINTS|T3|p65-85|FADE": -0.0654,
+  "NBA_PLAYER_POINTS|T3|p65-85|MODEL_FADE": -0.0533,
+  "NBA_PLAYER_POINTS|T3|p65-85|MOMENTUM": -0.0181,
+  "NBA_PLAYER_POINTS|T3|p65-85|RIDE": 0.0005,
+  "NBA_PLAYER_POINTS|T3|p85-100|FADE": 0.0482,
+  "NBA_PLAYER_POINTS|T3|p85-100|MODEL_FADE": 0.0482,
+  "NBA_PLAYER_POINTS|T3|p85-100|MOMENTUM": 0.0174,
+  "NBA_PLAYER_POINTS|T3|p85-100|POT_OF_GOLD": 0.0482,
+  "NBA_PLAYER_POINTS|T3|p85-100|RIDE": -0.1148,
+  "NBA_PLAYER_REBOUNDS|T2|p00-15|FADE": 0.0077,
+  "NBA_PLAYER_REBOUNDS|T2|p00-15|MODEL_FADE": 0.0077,
+  "NBA_PLAYER_REBOUNDS|T2|p00-15|POT_OF_GOLD": 0.0077,
+  "NBA_PLAYER_REBOUNDS|T2|p00-15|RIDE": -0.1306,
+  "NBA_PLAYER_REBOUNDS|T2|p15-35|FADE": -0.0131,
+  "NBA_PLAYER_REBOUNDS|T2|p15-35|MODEL_FADE": -0.0224,
+  "NBA_PLAYER_REBOUNDS|T2|p15-35|RIDE": -0.077,
+  "NBA_PLAYER_REBOUNDS|T2|p35-65|FADE": -0.0108,
+  "NBA_PLAYER_REBOUNDS|T2|p35-65|MODEL_FADE": -0.0229,
+  "NBA_PLAYER_REBOUNDS|T2|p35-65|RIDE": -0.0578,
+  "NBA_PLAYER_REBOUNDS|T2|p65-85|FADE": 0.0492,
+  "NBA_PLAYER_REBOUNDS|T2|p65-85|MODEL_FADE": 0.0693,
+  "NBA_PLAYER_REBOUNDS|T2|p65-85|RIDE": -0.1232,
+  "NBA_PLAYER_REBOUNDS|T2|p85-100|FADE": -0.1955,
+  "NBA_PLAYER_REBOUNDS|T2|p85-100|MODEL_FADE": -0.1955,
+  "NBA_PLAYER_REBOUNDS|T2|p85-100|POT_OF_GOLD": -0.1955,
+  "NBA_PLAYER_REBOUNDS|T2|p85-100|RIDE": 0.0562,
+  "NBA_PLAYER_REBOUNDS|T3|p00-15|FADE": 0.0964,
+  "NBA_PLAYER_REBOUNDS|T3|p00-15|MODEL_FADE": 0.0964,
+  "NBA_PLAYER_REBOUNDS|T3|p00-15|MOMENTUM": 0.1639,
+  "NBA_PLAYER_REBOUNDS|T3|p00-15|POT_OF_GOLD": 0.0964,
+  "NBA_PLAYER_REBOUNDS|T3|p00-15|RIDE": -0.1445,
+  "NBA_PLAYER_REBOUNDS|T3|p15-35|FADE": 0.0315,
+  "NBA_PLAYER_REBOUNDS|T3|p15-35|MODEL_FADE": 0.0311,
+  "NBA_PLAYER_REBOUNDS|T3|p15-35|MOMENTUM": -0.1162,
+  "NBA_PLAYER_REBOUNDS|T3|p15-35|RIDE": -0.128,
+  "NBA_PLAYER_REBOUNDS|T3|p35-65|FADE": -0.0185,
+  "NBA_PLAYER_REBOUNDS|T3|p35-65|MODEL_FADE": -0.0221,
+  "NBA_PLAYER_REBOUNDS|T3|p35-65|MOMENTUM": -0.058,
+  "NBA_PLAYER_REBOUNDS|T3|p35-65|RIDE": -0.0426,
+  "NBA_PLAYER_REBOUNDS|T3|p65-85|FADE": 0.0544,
+  "NBA_PLAYER_REBOUNDS|T3|p65-85|MODEL_FADE": 0.0517,
+  "NBA_PLAYER_REBOUNDS|T3|p65-85|MOMENTUM": -0.0318,
+  "NBA_PLAYER_REBOUNDS|T3|p65-85|RIDE": -0.1192,
+  "NBA_PLAYER_REBOUNDS|T3|p85-100|FADE": -0.1764,
+  "NBA_PLAYER_REBOUNDS|T3|p85-100|MODEL_FADE": -0.1764,
+  "NBA_PLAYER_REBOUNDS|T3|p85-100|MOMENTUM": 0.0053,
+  "NBA_PLAYER_REBOUNDS|T3|p85-100|POT_OF_GOLD": -0.1764,
+  "NBA_PLAYER_REBOUNDS|T3|p85-100|RIDE": 0.1063,
+  "NBA_PLAYER_THREES|T2|p00-15|FADE": -0.2424,
+  "NBA_PLAYER_THREES|T2|p00-15|MODEL_FADE": -0.2424,
+  "NBA_PLAYER_THREES|T2|p00-15|POT_OF_GOLD": -0.2424,
+  "NBA_PLAYER_THREES|T2|p00-15|RIDE": 0.0233,
+  "NBA_PLAYER_THREES|T2|p15-35|FADE": -0.1524,
+  "NBA_PLAYER_THREES|T2|p15-35|MODEL_FADE": -0.0783,
+  "NBA_PLAYER_THREES|T2|p15-35|RIDE": 0.0605,
+  "NBA_PLAYER_THREES|T2|p35-65|FADE": -0.0096,
+  "NBA_PLAYER_THREES|T2|p35-65|MODEL_FADE": 0.0073,
+  "NBA_PLAYER_THREES|T2|p35-65|RIDE": -0.0599,
+  "NBA_PLAYER_THREES|T2|p65-85|FADE": -0.0117,
+  "NBA_PLAYER_THREES|T2|p65-85|MODEL_FADE": -0.0416,
+  "NBA_PLAYER_THREES|T2|p65-85|RIDE": -0.0494,
+  "NBA_PLAYER_THREES|T2|p85-100|FADE": 0.1639,
+  "NBA_PLAYER_THREES|T2|p85-100|MODEL_FADE": 0.1639,
+  "NBA_PLAYER_THREES|T2|p85-100|POT_OF_GOLD": 0.1639,
+  "NBA_PLAYER_THREES|T2|p85-100|RIDE": -0.1923,
+  "NBA_PLAYER_THREES|T3|p00-15|FADE": -0.2008,
+  "NBA_PLAYER_THREES|T3|p00-15|MODEL_FADE": -0.2008,
+  "NBA_PLAYER_THREES|T3|p00-15|MOMENTUM": -0.2008,
+  "NBA_PLAYER_THREES|T3|p00-15|POT_OF_GOLD": -0.2008,
+  "NBA_PLAYER_THREES|T3|p00-15|RIDE": 0.1031,
+  "NBA_PLAYER_THREES|T3|p15-35|FADE": -0.1179,
+  "NBA_PLAYER_THREES|T3|p15-35|MODEL_FADE": -0.064,
+  "NBA_PLAYER_THREES|T3|p15-35|MOMENTUM": -0.2204,
+  "NBA_PLAYER_THREES|T3|p15-35|RIDE": 0.0316,
+  "NBA_PLAYER_THREES|T3|p35-65|FADE": -0.0057,
+  "NBA_PLAYER_THREES|T3|p35-65|MODEL_FADE": -0.0056,
+  "NBA_PLAYER_THREES|T3|p35-65|MOMENTUM": -0.0292,
+  "NBA_PLAYER_THREES|T3|p35-65|RIDE": -0.0674,
+  "NBA_PLAYER_THREES|T3|p65-85|FADE": -0.0047,
+  "NBA_PLAYER_THREES|T3|p65-85|MODEL_FADE": -0.0353,
+  "NBA_PLAYER_THREES|T3|p65-85|MOMENTUM": -0.0219,
+  "NBA_PLAYER_THREES|T3|p65-85|RIDE": -0.0531,
+  "NBA_PLAYER_THREES|T3|p85-100|FADE": 0.3411,
+  "NBA_PLAYER_THREES|T3|p85-100|MODEL_FADE": 0.3411,
+  "NBA_PLAYER_THREES|T3|p85-100|MOMENTUM": -0.3684,
+  "NBA_PLAYER_THREES|T3|p85-100|POT_OF_GOLD": 0.3411,
+  "NBA_PLAYER_THREES|T3|p85-100|RIDE": -0.3684
+ },
+ "pooled": {
+  "T2": {
+   "p00-15|FADE": {
+    "from_games": 17,
+    "games": 0,
+    "need_games": 1071,
+    "net": -0.0117,
+    "se": 0.1048
+   },
+   "p00-15|MODEL_FADE": {
+    "from_games": 17,
+    "games": 0,
+    "need_games": 1478,
+    "net": -0.1443,
+    "se": 0.1122
+   },
+   "p00-15|POT_OF_GOLD": {
+    "from_games": 17,
+    "games": 0,
+    "need_games": 1071,
+    "net": -0.0117,
+    "se": 0.1048
+   },
+   "p00-15|RIDE": {
+    "from_games": 17,
+    "games": 0,
+    "need_games": 937,
+    "net": -0.0834,
+    "se": 0.0903
+   },
+   "p15-35|FADE": {
+    "from_games": 326,
+    "games": 0,
+    "need_games": 931,
+    "net": -0.0509,
+    "se": 0.0297
+   },
+   "p15-35|MODEL_FADE": {
+    "from_games": 326,
+    "games": 0,
+    "need_games": 905,
+    "net": -0.0344,
+    "se": 0.0403
+   },
+   "p15-35|RIDE": {
+    "from_games": 326,
+    "games": 0,
+    "need_games": 1396,
+    "net": -0.2805,
+    "se": 0.1201
+   },
+   "p35-65|FADE": {
+    "from_games": 675,
+    "games": 0,
+    "need_games": 199,
+    "net": -0.0458,
+    "se": 0.0066
+   },
+   "p35-65|MODEL_FADE": {
+    "from_games": 677,
+    "games": 0,
+    "need_games": 204,
+    "net": -0.0493,
+    "se": 0.0065
+   },
+   "p35-65|RIDE": {
+    "from_games": 675,
+    "games": 0,
+    "need_games": 213,
+    "net": -0.0689,
+    "se": 0.0101
+   },
+   "p65-85|FADE": {
+    "from_games": 372,
+    "games": 0,
+    "need_games": 891,
+    "net": -0.0153,
+    "se": 0.0182
+   },
+   "p65-85|MODEL_FADE": {
+    "from_games": 372,
+    "games": 0,
+    "need_games": 899,
+    "net": -0.0167,
+    "se": 0.0186
+   },
+   "p65-85|RIDE": {
+    "from_games": 372,
+    "games": 0,
+    "need_games": 918,
+    "net": -0.0914,
+    "se": 0.0182
+   },
+   "p85-100|FADE": {
+    "from_games": 7,
+    "games": 0,
+    "need_games": 929,
+    "net": -0.1125,
+    "se": 0.1735
+   },
+   "p85-100|MODEL_FADE": {
+    "from_games": 7,
+    "games": 0,
+    "need_games": 929,
+    "net": -0.1125,
+    "se": 0.1735
+   },
+   "p85-100|POT_OF_GOLD": {
+    "from_games": 7,
+    "games": 0,
+    "need_games": 929,
+    "net": -0.1125,
+    "se": 0.1735
+   },
+   "p85-100|RIDE": {
+    "from_games": 7,
+    "games": 0,
+    "need_games": 945,
+    "net": 0.0492,
+    "se": 0.1391
+   }
+  },
+  "T3": {
+   "p00-15|FADE": {
+    "from_games": 26,
+    "games": 0,
+    "need_games": 1313,
+    "net": 0.0101,
+    "se": 0.0877
+   },
+   "p00-15|MODEL_FADE": {
+    "from_games": 26,
+    "games": 0,
+    "need_games": 1522,
+    "net": -0.0904,
+    "se": 0.0967
+   },
+   "p00-15|MOMENTUM": {
+    "from_games": 17,
+    "games": 0,
+    "need_games": 1861,
+    "net": -0.1765,
+    "se": 0.2472
+   },
+   "p00-15|POT_OF_GOLD": {
+    "from_games": 26,
+    "games": 0,
+    "need_games": 1313,
+    "net": 0.0101,
+    "se": 0.0877
+   },
+   "p00-15|RIDE": {
+    "from_games": 26,
+    "games": 0,
+    "need_games": 1395,
+    "net": -0.1196,
+    "se": 0.1129
+   },
+   "p15-35|FADE": {
+    "from_games": 378,
+    "games": 0,
+    "need_games": 789,
+    "net": -0.0583,
+    "se": 0.0175
+   },
+   "p15-35|MODEL_FADE": {
+    "from_games": 378,
+    "games": 0,
+    "need_games": 798,
+    "net": -0.0427,
+    "se": 0.0176
+   },
+   "p15-35|MOMENTUM": {
+    "from_games": 303,
+    "games": 0,
+    "need_games": 1030,
+    "net": -0.254,
+    "se": 0.1127
+   },
+   "p15-35|RIDE": {
+    "from_games": 378,
+    "games": 0,
+    "need_games": 1161,
+    "net": -0.2957,
+    "se": 0.1442
+   },
+   "p35-65|FADE": {
+    "from_games": 706,
+    "games": 0,
+    "need_games": 194,
+    "net": -0.0467,
+    "se": 0.013
+   },
+   "p35-65|MODEL_FADE": {
+    "from_games": 708,
+    "games": 0,
+    "need_games": 203,
+    "net": -0.0492,
+    "se": 0.0063
+   },
+   "p35-65|MOMENTUM": {
+    "from_games": 661,
+    "games": 0,
+    "need_games": 234,
+    "net": -0.0582,
+    "se": 0.0081
+   },
+   "p35-65|RIDE": {
+    "from_games": 706,
+    "games": 0,
+    "need_games": 210,
+    "net": -0.0569,
+    "se": 0.0064
+   },
+   "p65-85|FADE": {
+    "from_games": 441,
+    "games": 0,
+    "need_games": 822,
+    "net": -0.0313,
+    "se": 0.0167
+   },
+   "p65-85|MODEL_FADE": {
+    "from_games": 441,
+    "games": 0,
+    "need_games": 835,
+    "net": -0.0341,
+    "se": 0.0167
+   },
+   "p65-85|MOMENTUM": {
+    "from_games": 341,
+    "games": 0,
+    "need_games": 963,
+    "net": -0.052,
+    "se": 0.0204
+   },
+   "p65-85|RIDE": {
+    "from_games": 441,
+    "games": 0,
+    "need_games": 829,
+    "net": -0.0649,
+    "se": 0.0232
+   },
+   "p85-100|FADE": {
+    "from_games": 17,
+    "games": 0,
+    "need_games": 1102,
+    "net": 0.0387,
+    "se": 0.0986
+   },
+   "p85-100|MODEL_FADE": {
+    "from_games": 17,
+    "games": 0,
+    "need_games": 1102,
+    "net": 0.0387,
+    "se": 0.0986
+   },
+   "p85-100|MOMENTUM": {
+    "from_games": 8,
+    "games": 0,
+    "need_games": 1583,
+    "net": -0.0016,
+    "se": 0.2987
+   },
+   "p85-100|POT_OF_GOLD": {
+    "from_games": 17,
+    "games": 0,
+    "need_games": 1102,
+    "net": 0.0387,
+    "se": 0.0986
+   },
+   "p85-100|RIDE": {
+    "from_games": 17,
+    "games": 0,
+    "need_games": 1224,
+    "net": -0.1094,
+    "se": 0.0964
+   }
+  }
+ },
+ "split_date": "2026-03-13",
+ "star_out": {
+  "T2|no_star_out|FADE": {
+   "games": 976,
+   "net": -0.0342,
+   "se": 0.0045
+  },
+  "T2|no_star_out|MODEL_FADE": {
+   "games": 977,
+   "net": -0.0363,
+   "se": 0.0047
+  },
+  "T2|no_star_out|POT_OF_GOLD": {
+   "games": 78,
+   "net": -0.0178,
+   "se": 0.0366
+  },
+  "T2|no_star_out|RIDE": {
+   "games": 976,
+   "net": -0.066,
+   "se": 0.0048
+  },
+  "T2|star_out|FADE": {
+   "games": 206,
+   "net": -0.0465,
+   "se": 0.0151
+  },
+  "T2|star_out|MODEL_FADE": {
+   "games": 206,
+   "net": -0.0349,
+   "se": 0.0162
+  },
+  "T2|star_out|POT_OF_GOLD": {
+   "games": 7,
+   "net": -0.0561,
+   "se": 0.1332
+  },
+  "T2|star_out|RIDE": {
+   "games": 206,
+   "net": -0.0763,
+   "se": 0.0158
+  },
+  "T3|no_star_out|FADE": {
+   "games": 1010,
+   "net": -0.0358,
+   "se": 0.0043
+  },
+  "T3|no_star_out|MODEL_FADE": {
+   "games": 1010,
+   "net": -0.0404,
+   "se": 0.0045
+  },
+  "T3|no_star_out|MOMENTUM": {
+   "games": 962,
+   "net": -0.0536,
+   "se": 0.0052
+  },
+  "T3|no_star_out|POT_OF_GOLD": {
+   "games": 98,
+   "net": -0.0218,
+   "se": 0.0328
+  },
+  "T3|no_star_out|RIDE": {
+   "games": 1010,
+   "net": -0.0595,
+   "se": 0.0046
+  },
+  "T3|star_out|FADE": {
+   "games": 214,
+   "net": -0.0387,
+   "se": 0.0148
+  },
+  "T3|star_out|MODEL_FADE": {
+   "games": 214,
+   "net": -0.0387,
+   "se": 0.0149
+  },
+  "T3|star_out|MOMENTUM": {
+   "games": 199,
+   "net": -0.0709,
+   "se": 0.0161
+  },
+  "T3|star_out|POT_OF_GOLD": {
+   "games": 14,
+   "net": 0.0419,
+   "se": 0.0973
+  },
+  "T3|star_out|RIDE": {
+   "games": 214,
+   "net": -0.0737,
+   "se": 0.0157
+  }
+ }
+}

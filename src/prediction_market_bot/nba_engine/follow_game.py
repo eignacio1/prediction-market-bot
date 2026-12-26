@@ -10,6 +10,7 @@ Those newer seasons want a larger b (points 0.80, assists 1.10); the fitted ones
 Applies to: the shared NBA game (shadow and challenger rows). A side with fewer than MIN_GAMES this season is left alone."""
 from __future__ import annotations
 
+import os
 from dataclasses import replace
 from typing import Mapping, Optional
 
@@ -25,10 +26,36 @@ def ratio(expected: float, usual: Optional[float]) -> float:
     return min(max(float(expected) / float(usual), CAP[0]), CAP[1])
 
 
-def follow(roster, expected: float, usual: Optional[float]):
+# W183.1, PM_NBA_PACE_FOLLOW (default OFF): points and rebounds follow the game's possessions and its points per possession apart, in
+# place of the one points ratio (never on top of it). (b on possessions, b on points per possession), fitted on 2022-24, read on 2024-26
+# (12_EXPLORATORY/one_game_183/fit_nba.py). Assists and threes got no better that way and keep B. Needs PM_NBA_TOTAL_V2 for possessions.
+PACE_SWITCH = "PM_NBA_PACE_FOLLOW"
+PACE_VERSION = "follow_game_pace_v2"
+B_PACE = {"points": (1.10, 0.20), "rebounds": (1.10, -0.10)}
+
+
+def pace_on() -> bool:
+    return os.environ.get(PACE_SWITCH, "").strip().lower() in ("on", "1", "true", "yes")
+
+
+def pace_from(source, game) -> Optional[tuple]:
+    """(game possessions per 48, home usual, away usual) saved by the box source with the new total; None with the switch off."""
+    if not pace_on():
+        return None
+    got = (getattr(source, "late", {}).get(game.game_key) or {}).get("follow_pace")
+    return tuple(got) if got else None
+
+
+def follow(roster, expected: float, usual: Optional[float], pace: Optional[tuple] = None):
     """The roster with each player's mean moved to the game's level. Unchanged when the team's usual scoring is unknown."""
     r = ratio(expected, usual)
-    return roster if r == 1.0 else replace(roster, mu={s: [float(x) * r ** B.get(s, 0.0) for x in v] for s, v in roster.mu.items()})
+    k = {s: r ** B.get(s, 0.0) for s in roster.mu}
+    if pace is not None and usual and pace[1]:                       # pace = (tonight's possessions, this team's usual)
+        rp, re_ = ratio(pace[0], pace[1]), ratio(expected / pace[0], usual / pace[1])
+        k.update({s: rp ** a * re_ ** b for s, (a, b) in B_PACE.items() if s in k})
+    if all(v == 1.0 for v in k.values()):
+        return roster
+    return replace(roster, mu={s: [float(x) * k[s] for x in v] for s, v in roster.mu.items()})
 
 
 def usual_points(tg, team_id, season: int, cut) -> Optional[float]:

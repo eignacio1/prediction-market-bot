@@ -1,0 +1,106 @@
+{
+ "nba_props": {
+  "T2": {
+   "POT_OF_GOLD": {
+    "from_games": 17,
+    "games": 0,
+    "need_games": 1071,
+    "net": -0.0117,
+    "se": 0.1048
+   },
+   "RIDE": {
+    "from_games": 17,
+    "games": 0,
+    "need_games": 937,
+    "net": -0.0834,
+    "se": 0.0903
+   }
+  },
+  "T3": {
+   "POT_OF_GOLD": {
+    "from_games": 26,
+    "games": 0,
+    "need_games": 1313,
+    "net": 0.0101,
+    "se": 0.0877
+   },
+   "RIDE": {
+    "from_games": 26,
+    "games": 0,
+    "need_games": 1395,
+    "net": -0.1196,
+    "se": 0.1129
+   }
+  }
+ },
+ "game_lines_BUY_LONGSHOT": {
+  "MLB": {
+   "cells": 49,
+   "n": 13639,
+   "net": -0.0396,
+   "cells_above_zero": 6
+  },
+  "NBA": {
+   "cells": 11,
+   "n": 5165,
+   "net": -0.0791,
+   "cells_above_zero": 1
+  },
+  "NFL": {
+   "cells": 27,
+   "n": 7831,
+   "net": -0.0565,
+   "cells_above_zero": 2
+  },
+  "NHL": {
+   "cells": 10,
+   "n": 1367,
+   "net": -0.0345,
+   "cells_above_zero": 3
+  }
+ },
+ "game_lines_FADE_LONGSHOT": {
+  "MLB": {
+   "cells": 20,
+   "n": 4727,
+   "net": -0.0303,
+   "cells_above_zero": 6
+  },
+  "NBA": {
+   "cells": 7,
+   "n": 3693,
+   "net": -0.1051,
+   "cells_above_zero": 1
+  },
+  "NFL": {
+   "cells": 15,
+   "n": 4971,
+   "net": -0.0293,
+   "cells_above_zero": 7
+  },
+  "NHL": {
+   "cells": 6,
+   "n": 760,
+   "net": -0.0914,
+   "cells_above_zero": 0
+  }
+ },
+ "parlays_buy": {
+  "tickets": 1589,
+  "nights": 44,
+  "net": 0.0012,
+  "ci90": [
+   -0.0107,
+   0.0149
+  ]
+ },
+ "parlays_sell": {
+  "tickets": 1589,
+  "nights": 44,
+  "net": -0.0037,
+  "ci90": [
+   -0.0175,
+   0.0082
+  ]
+ }
+}

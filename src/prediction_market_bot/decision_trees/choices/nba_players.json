@@ -1,0 +1,2228 @@
+{
+ "schema": 1,
+ "as_of": "2026-12-26T00:00:00Z",
+ "price_is": "YES mid (parlay cells: the market-leg price of the combo)",
+ "cells": {
+  "NBA_PLAYER_POINTS|T2": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0834,
+       "se": 0.0903,
+       "games": 13
+      },
+      "FADE": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 13
+      },
+      "MODEL_FADE": {
+       "net": -0.1443,
+       "se": 0.1122,
+       "games": 13
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 13
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.1779,
+       "se": 0.0282,
+       "games": 235
+      },
+      "FADE": {
+       "net": -0.0537,
+       "se": 0.0216,
+       "games": 235
+      },
+      "MODEL_FADE": {
+       "net": -0.0438,
+       "se": 0.0234,
+       "games": 235
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0684,
+       "se": 0.0081,
+       "games": 616
+      },
+      "FADE": {
+       "net": -0.0458,
+       "se": 0.0066,
+       "games": 616
+      },
+      "MODEL_FADE": {
+       "net": -0.0493,
+       "se": 0.0065,
+       "games": 621
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0914,
+       "se": 0.0182,
+       "games": 178
+      },
+      "FADE": {
+       "net": -0.0153,
+       "se": 0.0182,
+       "games": 178
+      },
+      "MODEL_FADE": {
+       "net": -0.0167,
+       "se": 0.0186,
+       "games": 178
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": 0.0492,
+       "se": 0.1391,
+       "games": 2
+      },
+      "FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 2
+      },
+      "MODEL_FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 2
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 2
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "quoted_games": 979
+  },
+  "NBA_PLAYER_REBOUNDS|T2": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0834,
+       "se": 0.0903,
+       "games": 2
+      },
+      "FADE": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 2
+      },
+      "MODEL_FADE": {
+       "net": -0.1443,
+       "se": 0.1122,
+       "games": 2
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 2
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.3459,
+       "se": 0.0468,
+       "games": 96
+      },
+      "FADE": {
+       "net": -0.0415,
+       "se": 0.0263,
+       "games": 96
+      },
+      "MODEL_FADE": {
+       "net": -0.0199,
+       "se": 0.0314,
+       "games": 96
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0652,
+       "se": 0.0082,
+       "games": 580
+      },
+      "FADE": {
+       "net": -0.0458,
+       "se": 0.0066,
+       "games": 580
+      },
+      "MODEL_FADE": {
+       "net": -0.0493,
+       "se": 0.0065,
+       "games": 584
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0914,
+       "se": 0.0182,
+       "games": 129
+      },
+      "FADE": {
+       "net": -0.0153,
+       "se": 0.0182,
+       "games": 129
+      },
+      "MODEL_FADE": {
+       "net": -0.0167,
+       "se": 0.0186,
+       "games": 129
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": 0.0492,
+       "se": 0.1391,
+       "games": 4
+      },
+      "FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 4
+      },
+      "MODEL_FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 4
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 4
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "quoted_games": 947
+  },
+  "NBA_PLAYER_ASSISTS|T2": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0834,
+       "se": 0.0903,
+       "games": 3
+      },
+      "FADE": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 3
+      },
+      "MODEL_FADE": {
+       "net": -0.1443,
+       "se": 0.1122,
+       "games": 3
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 3
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.2301,
+       "se": 0.0492,
+       "games": 71
+      },
+      "FADE": {
+       "net": -0.0582,
+       "se": 0.0272,
+       "games": 71
+      },
+      "MODEL_FADE": {
+       "net": -0.0527,
+       "se": 0.0335,
+       "games": 71
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0696,
+       "se": 0.0087,
+       "games": 541
+      },
+      "FADE": {
+       "net": -0.0458,
+       "se": 0.0066,
+       "games": 541
+      },
+      "MODEL_FADE": {
+       "net": -0.0493,
+       "se": 0.0065,
+       "games": 549
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0914,
+       "se": 0.0182,
+       "games": 136
+      },
+      "FADE": {
+       "net": -0.0153,
+       "se": 0.0182,
+       "games": 136
+      },
+      "MODEL_FADE": {
+       "net": -0.0167,
+       "se": 0.0186,
+       "games": 136
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": 0.0492,
+       "se": 0.1391,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 945
+      },
+      "FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      },
+      "MODEL_FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "quoted_games": 912
+  },
+  "NBA_PLAYER_THREES|T2": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0834,
+       "se": 0.0903,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 937
+      },
+      "FADE": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1071
+      },
+      "MODEL_FADE": {
+       "net": -0.1443,
+       "se": 0.1122,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1478
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1071
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.3679,
+       "se": 0.0523,
+       "games": 69
+      },
+      "FADE": {
+       "net": -0.0501,
+       "se": 0.0271,
+       "games": 69
+      },
+      "MODEL_FADE": {
+       "net": -0.021,
+       "se": 0.0331,
+       "games": 69
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0723,
+       "se": 0.009,
+       "games": 470
+      },
+      "FADE": {
+       "net": -0.0458,
+       "se": 0.0066,
+       "games": 470
+      },
+      "MODEL_FADE": {
+       "net": -0.0493,
+       "se": 0.0065,
+       "games": 477
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0914,
+       "se": 0.0182,
+       "games": 149
+      },
+      "FADE": {
+       "net": -0.0153,
+       "se": 0.0182,
+       "games": 149
+      },
+      "MODEL_FADE": {
+       "net": -0.0167,
+       "se": 0.0186,
+       "games": 149
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": 0.0492,
+       "se": 0.1391,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 945
+      },
+      "FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      },
+      "MODEL_FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "quoted_games": 820
+  },
+  "NBA_PLAYER_POINTS|T3": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.1303,
+       "se": 0.0831,
+       "games": 18
+      },
+      "FADE": {
+       "net": 0.0101,
+       "se": 0.0877,
+       "games": 18
+      },
+      "MODEL_FADE": {
+       "net": -0.0904,
+       "se": 0.0967,
+       "games": 18
+      },
+      "MOMENTUM": {
+       "net": -0.1975,
+       "se": 0.1344,
+       "games": 11
+      },
+      "POT_OF_GOLD": {
+       "net": 0.0101,
+       "se": 0.0877,
+       "games": 18
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.1421,
+       "se": 0.0257,
+       "games": 253
+      },
+      "FADE": {
+       "net": -0.0583,
+       "se": 0.0175,
+       "games": 253
+      },
+      "MODEL_FADE": {
+       "net": -0.0427,
+       "se": 0.0176,
+       "games": 253
+      },
+      "MOMENTUM": {
+       "net": -0.1418,
+       "se": 0.0279,
+       "games": 199
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0569,
+       "se": 0.0064,
+       "games": 653
+      },
+      "FADE": {
+       "net": -0.039,
+       "se": 0.0088,
+       "games": 653
+      },
+      "MODEL_FADE": {
+       "net": -0.0492,
+       "se": 0.0063,
+       "games": 661
+      },
+      "MOMENTUM": {
+       "net": -0.0581,
+       "se": 0.0076,
+       "games": 592
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0656,
+       "se": 0.0191,
+       "games": 225
+      },
+      "FADE": {
+       "net": -0.0312,
+       "se": 0.0165,
+       "games": 225
+      },
+      "MODEL_FADE": {
+       "net": -0.0341,
+       "se": 0.0167,
+       "games": 225
+      },
+      "MOMENTUM": {
+       "net": -0.052,
+       "se": 0.0204,
+       "games": 164
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.1094,
+       "se": 0.0964,
+       "games": 7
+      },
+      "FADE": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 7
+      },
+      "MODEL_FADE": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 7
+      },
+      "MOMENTUM": {
+       "net": 0.1231,
+       "se": 0.2149,
+       "games": 3
+      },
+      "POT_OF_GOLD": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 7
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "quoted_games": 1025
+  },
+  "NBA_PLAYER_REBOUNDS|T3": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.1376,
+       "se": 0.1064,
+       "games": 5
+      },
+      "FADE": {
+       "net": 0.0101,
+       "se": 0.0877,
+       "games": 5
+      },
+      "MODEL_FADE": {
+       "net": -0.0904,
+       "se": 0.0967,
+       "games": 5
+      },
+      "MOMENTUM": {
+       "net": -0.2932,
+       "se": 0.2035,
+       "games": 3
+      },
+      "POT_OF_GOLD": {
+       "net": 0.0101,
+       "se": 0.0877,
+       "games": 5
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.3399,
+       "se": 0.0363,
+       "games": 141
+      },
+      "FADE": {
+       "net": -0.0583,
+       "se": 0.0175,
+       "games": 141
+      },
+      "MODEL_FADE": {
+       "net": -0.0427,
+       "se": 0.0176,
+       "games": 141
+      },
+      "MOMENTUM": {
+       "net": -0.2754,
+       "se": 0.0406,
+       "games": 102
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0569,
+       "se": 0.0064,
+       "games": 613
+      },
+      "FADE": {
+       "net": -0.0481,
+       "se": 0.009,
+       "games": 613
+      },
+      "MODEL_FADE": {
+       "net": -0.0492,
+       "se": 0.0063,
+       "games": 616
+      },
+      "MOMENTUM": {
+       "net": -0.0573,
+       "se": 0.0077,
+       "games": 536
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.056,
+       "se": 0.0202,
+       "games": 146
+      },
+      "FADE": {
+       "net": -0.0317,
+       "se": 0.0165,
+       "games": 146
+      },
+      "MODEL_FADE": {
+       "net": -0.0341,
+       "se": 0.0167,
+       "games": 146
+      },
+      "MOMENTUM": {
+       "net": -0.052,
+       "se": 0.0204,
+       "games": 97
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.1094,
+       "se": 0.0964,
+       "games": 9
+      },
+      "FADE": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 9
+      },
+      "MODEL_FADE": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 9
+      },
+      "MOMENTUM": {
+       "net": -0.1141,
+       "se": 0.2249,
+       "games": 3
+      },
+      "POT_OF_GOLD": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 9
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "quoted_games": 996
+  },
+  "NBA_PLAYER_ASSISTS|T3": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.091,
+       "se": 0.0965,
+       "games": 2
+      },
+      "FADE": {
+       "net": 0.0101,
+       "se": 0.0877,
+       "games": 2
+      },
+      "MODEL_FADE": {
+       "net": -0.0904,
+       "se": 0.0967,
+       "games": 2
+      },
+      "MOMENTUM": {
+       "net": -0.0389,
+       "se": 0.13,
+       "games": 2
+      },
+      "POT_OF_GOLD": {
+       "net": 0.0101,
+       "se": 0.0877,
+       "games": 2
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.3249,
+       "se": 0.0461,
+       "games": 94
+      },
+      "FADE": {
+       "net": -0.0583,
+       "se": 0.0175,
+       "games": 94
+      },
+      "MODEL_FADE": {
+       "net": -0.0427,
+       "se": 0.0176,
+       "games": 94
+      },
+      "MOMENTUM": {
+       "net": -0.3253,
+       "se": 0.0488,
+       "games": 68
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0569,
+       "se": 0.0064,
+       "games": 575
+      },
+      "FADE": {
+       "net": -0.0456,
+       "se": 0.0097,
+       "games": 575
+      },
+      "MODEL_FADE": {
+       "net": -0.0492,
+       "se": 0.0063,
+       "games": 583
+      },
+      "MOMENTUM": {
+       "net": -0.0585,
+       "se": 0.0078,
+       "games": 490
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0693,
+       "se": 0.0202,
+       "games": 161
+      },
+      "FADE": {
+       "net": -0.0312,
+       "se": 0.0165,
+       "games": 161
+      },
+      "MODEL_FADE": {
+       "net": -0.0341,
+       "se": 0.0167,
+       "games": 161
+      },
+      "MOMENTUM": {
+       "net": -0.052,
+       "se": 0.0204,
+       "games": 116
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.1094,
+       "se": 0.0964,
+       "games": 3
+      },
+      "FADE": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 3
+      },
+      "MODEL_FADE": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 3
+      },
+      "MOMENTUM": {
+       "net": -0.0138,
+       "se": 0.2395,
+       "games": 2
+      },
+      "POT_OF_GOLD": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 3
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "quoted_games": 969
+  },
+  "NBA_PLAYER_THREES|T3": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.1196,
+       "se": 0.1129,
+       "games": 0,
+       "from_games": 26,
+       "need_games": 1395
+      },
+      "FADE": {
+       "net": 0.0101,
+       "se": 0.0877,
+       "games": 0,
+       "from_games": 26,
+       "need_games": 1313
+      },
+      "MODEL_FADE": {
+       "net": -0.0904,
+       "se": 0.0967,
+       "games": 0,
+       "from_games": 26,
+       "need_games": 1522
+      },
+      "MOMENTUM": {
+       "net": -0.1765,
+       "se": 0.2472,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1861
+      },
+      "POT_OF_GOLD": {
+       "net": 0.0101,
+       "se": 0.0877,
+       "games": 0,
+       "from_games": 26,
+       "need_games": 1313
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.3758,
+       "se": 0.0472,
+       "games": 98
+      },
+      "FADE": {
+       "net": -0.0583,
+       "se": 0.0175,
+       "games": 98
+      },
+      "MODEL_FADE": {
+       "net": -0.0427,
+       "se": 0.0176,
+       "games": 98
+      },
+      "MOMENTUM": {
+       "net": -0.2737,
+       "se": 0.0567,
+       "games": 64
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0569,
+       "se": 0.0064,
+       "games": 512
+      },
+      "FADE": {
+       "net": -0.054,
+       "se": 0.0101,
+       "games": 512
+      },
+      "MODEL_FADE": {
+       "net": -0.0492,
+       "se": 0.0063,
+       "games": 521
+      },
+      "MOMENTUM": {
+       "net": -0.0587,
+       "se": 0.0078,
+       "games": 417
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0686,
+       "se": 0.0199,
+       "games": 189
+      },
+      "FADE": {
+       "net": -0.0312,
+       "se": 0.0165,
+       "games": 189
+      },
+      "MODEL_FADE": {
+       "net": -0.0341,
+       "se": 0.0167,
+       "games": 189
+      },
+      "MOMENTUM": {
+       "net": -0.052,
+       "se": 0.0204,
+       "games": 133
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.1094,
+       "se": 0.0964,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1224
+      },
+      "FADE": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1102
+      },
+      "MODEL_FADE": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1102
+      },
+      "MOMENTUM": {
+       "net": -0.0016,
+       "se": 0.2987,
+       "games": 0,
+       "from_games": 8,
+       "need_games": 1583
+      },
+      "POT_OF_GOLD": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1102
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "quoted_games": 885
+  },
+  "NBA_PLAYER_POINTS|T1": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0834,
+       "se": 0.0903,
+       "games": 13
+      },
+      "FADE": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 13
+      },
+      "MODEL_FADE": {
+       "net": -0.1443,
+       "se": 0.1122,
+       "games": 13
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 13
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.1779,
+       "se": 0.0282,
+       "games": 235
+      },
+      "FADE": {
+       "net": -0.0537,
+       "se": 0.0216,
+       "games": 235
+      },
+      "MODEL_FADE": {
+       "net": -0.0438,
+       "se": 0.0234,
+       "games": 235
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0684,
+       "se": 0.0081,
+       "games": 616
+      },
+      "FADE": {
+       "net": -0.0458,
+       "se": 0.0066,
+       "games": 616
+      },
+      "MODEL_FADE": {
+       "net": -0.0493,
+       "se": 0.0065,
+       "games": 621
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0914,
+       "se": 0.0182,
+       "games": 178
+      },
+      "FADE": {
+       "net": -0.0153,
+       "se": 0.0182,
+       "games": 178
+      },
+      "MODEL_FADE": {
+       "net": -0.0167,
+       "se": 0.0186,
+       "games": 178
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": 0.0492,
+       "se": 0.1391,
+       "games": 2
+      },
+      "FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 2
+      },
+      "MODEL_FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 2
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 2
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "quoted_games": 0,
+   "borrowed": true,
+   "borrowed_from": "the same stat at T2 (no quotes 12-48h out)"
+  },
+  "NBA_PLAYER_REBOUNDS|T1": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0834,
+       "se": 0.0903,
+       "games": 2
+      },
+      "FADE": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 2
+      },
+      "MODEL_FADE": {
+       "net": -0.1443,
+       "se": 0.1122,
+       "games": 2
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 2
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.3459,
+       "se": 0.0468,
+       "games": 96
+      },
+      "FADE": {
+       "net": -0.0415,
+       "se": 0.0263,
+       "games": 96
+      },
+      "MODEL_FADE": {
+       "net": -0.0199,
+       "se": 0.0314,
+       "games": 96
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0652,
+       "se": 0.0082,
+       "games": 580
+      },
+      "FADE": {
+       "net": -0.0458,
+       "se": 0.0066,
+       "games": 580
+      },
+      "MODEL_FADE": {
+       "net": -0.0493,
+       "se": 0.0065,
+       "games": 584
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0914,
+       "se": 0.0182,
+       "games": 129
+      },
+      "FADE": {
+       "net": -0.0153,
+       "se": 0.0182,
+       "games": 129
+      },
+      "MODEL_FADE": {
+       "net": -0.0167,
+       "se": 0.0186,
+       "games": 129
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": 0.0492,
+       "se": 0.1391,
+       "games": 4
+      },
+      "FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 4
+      },
+      "MODEL_FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 4
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 4
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "quoted_games": 0,
+   "borrowed": true,
+   "borrowed_from": "the same stat at T2 (no quotes 12-48h out)"
+  },
+  "NBA_PLAYER_ASSISTS|T1": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0834,
+       "se": 0.0903,
+       "games": 3
+      },
+      "FADE": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 3
+      },
+      "MODEL_FADE": {
+       "net": -0.1443,
+       "se": 0.1122,
+       "games": 3
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 3
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.2301,
+       "se": 0.0492,
+       "games": 71
+      },
+      "FADE": {
+       "net": -0.0582,
+       "se": 0.0272,
+       "games": 71
+      },
+      "MODEL_FADE": {
+       "net": -0.0527,
+       "se": 0.0335,
+       "games": 71
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0696,
+       "se": 0.0087,
+       "games": 541
+      },
+      "FADE": {
+       "net": -0.0458,
+       "se": 0.0066,
+       "games": 541
+      },
+      "MODEL_FADE": {
+       "net": -0.0493,
+       "se": 0.0065,
+       "games": 549
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0914,
+       "se": 0.0182,
+       "games": 136
+      },
+      "FADE": {
+       "net": -0.0153,
+       "se": 0.0182,
+       "games": 136
+      },
+      "MODEL_FADE": {
+       "net": -0.0167,
+       "se": 0.0186,
+       "games": 136
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": 0.0492,
+       "se": 0.1391,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 945
+      },
+      "FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      },
+      "MODEL_FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "quoted_games": 0,
+   "borrowed": true,
+   "borrowed_from": "the same stat at T2 (no quotes 12-48h out)"
+  },
+  "NBA_PLAYER_THREES|T1": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0834,
+       "se": 0.0903,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 937
+      },
+      "FADE": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1071
+      },
+      "MODEL_FADE": {
+       "net": -0.1443,
+       "se": 0.1122,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1478
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1071
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.3679,
+       "se": 0.0523,
+       "games": 69
+      },
+      "FADE": {
+       "net": -0.0501,
+       "se": 0.0271,
+       "games": 69
+      },
+      "MODEL_FADE": {
+       "net": -0.021,
+       "se": 0.0331,
+       "games": 69
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0723,
+       "se": 0.009,
+       "games": 470
+      },
+      "FADE": {
+       "net": -0.0458,
+       "se": 0.0066,
+       "games": 470
+      },
+      "MODEL_FADE": {
+       "net": -0.0493,
+       "se": 0.0065,
+       "games": 477
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0914,
+       "se": 0.0182,
+       "games": 149
+      },
+      "FADE": {
+       "net": -0.0153,
+       "se": 0.0182,
+       "games": 149
+      },
+      "MODEL_FADE": {
+       "net": -0.0167,
+       "se": 0.0186,
+       "games": 149
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": 0.0492,
+       "se": 0.1391,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 945
+      },
+      "FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      },
+      "MODEL_FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "quoted_games": 0,
+   "borrowed": true,
+   "borrowed_from": "the same stat at T2 (no quotes 12-48h out)"
+  },
+  "NBA_PLAYER_PRA|T1": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0834,
+       "se": 0.0903,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 937
+      },
+      "FADE": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1071
+      },
+      "MODEL_FADE": {
+       "net": -0.1443,
+       "se": 0.1122,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1478
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.0117,
+       "se": 0.1048,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1071
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.2805,
+       "se": 0.1201,
+       "games": 0,
+       "from_games": 326,
+       "need_games": 1396
+      },
+      "FADE": {
+       "net": -0.0509,
+       "se": 0.0297,
+       "games": 0,
+       "from_games": 326,
+       "need_games": 931
+      },
+      "MODEL_FADE": {
+       "net": -0.0344,
+       "se": 0.0403,
+       "games": 0,
+       "from_games": 326,
+       "need_games": 905
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0689,
+       "se": 0.0101,
+       "games": 0,
+       "from_games": 675,
+       "need_games": 213
+      },
+      "FADE": {
+       "net": -0.0458,
+       "se": 0.0066,
+       "games": 0,
+       "from_games": 675,
+       "need_games": 199
+      },
+      "MODEL_FADE": {
+       "net": -0.0493,
+       "se": 0.0065,
+       "games": 0,
+       "from_games": 677,
+       "need_games": 204
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0914,
+       "se": 0.0182,
+       "games": 0,
+       "from_games": 372,
+       "need_games": 918
+      },
+      "FADE": {
+       "net": -0.0153,
+       "se": 0.0182,
+       "games": 0,
+       "from_games": 372,
+       "need_games": 891
+      },
+      "MODEL_FADE": {
+       "net": -0.0167,
+       "se": 0.0186,
+       "games": 0,
+       "from_games": 372,
+       "need_games": 899
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": 0.0492,
+       "se": 0.1391,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 945
+      },
+      "FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      },
+      "MODEL_FADE": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      },
+      "MOMENTUM": null,
+      "POT_OF_GOLD": {
+       "net": -0.1125,
+       "se": 0.1735,
+       "games": 0,
+       "from_games": 7,
+       "need_games": 929
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "borrowed": true,
+   "borrowed_from": "the four NBA stats pooled, T2",
+   "quoted_games": 0,
+   "need_games": 213
+  }
+ }
+}

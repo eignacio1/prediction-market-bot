@@ -261,6 +261,11 @@ TASKS: dict[str, str] = {
     "parlay_log_install": f"{PY} scripts/parlay_log_install.py install",
     "parlay_log_install_readback": f"{PY} scripts/parlay_log_install.py readback",
     "parlay_log_uninstall": f"{PY} scripts/parlay_log_install.py uninstall",
+    # W183.6: the nightly demo fill rate. NOT RUN until the operator approves fills_back_install by name. _run is one bounded pass for the memory number.
+    "fills_back_nightly_run": f"systemd-run --scope -q -p MemoryMax=200M -p MemorySwapMax=0 {PY} scripts/run_fills_back_nightly.py --print",
+    "fills_back_install": f"{PY} scripts/fills_back_install.py install",
+    "fills_back_install_readback": f"{PY} scripts/fills_back_install.py readback",
+    "fills_back_uninstall": f"{PY} scripts/fills_back_install.py uninstall",
     "nba_combo_shadow_install": f"{PY} scripts/nba_combo_shadow_install.py install",
     "nba_combo_shadow_readback": f"{PY} scripts/nba_combo_shadow_install.py readback",
     "nba_combo_shadow_uninstall": f"{PY} scripts/nba_combo_shadow_install.py uninstall",
@@ -469,6 +474,10 @@ TASKS: dict[str, str] = {
     "board_lowmem_nba_dry": f"systemd-run --scope -q -p MemoryMax=300M -p MemorySwapMax=0 env PM_BOARD_LOW_MEM=on PM_NBA_WHO_PLAYS=on PM_NBA_SEASON_SHIFTS=on {PY} scripts/board_draws_produce.py --sport nba --dry-run --next-slate; systemd-run --scope -q -p MemoryMax=300M -p MemorySwapMax=0 env PM_BOARD_LOW_MEM=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PM_BOARD_FACTS=on PM_PROPS_CONTEXT=on PM_NBA_WHO_PLAYS=on PM_NBA_SEASON_SHIFTS=on {PY} scripts/run_board_challenger.py --board --sport nba --draws-root exp_output/BOARD_DRAWS --out /tmp/board_lowmem_dry_nba.jsonl",  # W182.6: NBA draws (scratch dir, no store) then facts (rows to /tmp) with PM_BOARD_LOW_MEM=on; no order; two JSON lines with peak RSS. TO RUN outside 16Z-04Z
     "board_lowmem_nfl_dry": f"systemd-run --scope -q -p MemoryMax=300M -p MemorySwapMax=0 env PM_BOARD_LOW_MEM=on PM_NFL_PLAYER_USAGE=on PM_NFL_SIM_V4=on PM_NFL_GAME_RATING=1 {PY} scripts/board_draws_produce.py --sport nfl --dry-run --next-slate; systemd-run --scope -q -p MemoryMax=300M -p MemorySwapMax=0 env PM_BOARD_LOW_MEM=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PM_BOARD_FACTS=on PM_PROPS_CONTEXT=on PM_NFL_PLAYER_USAGE=on PM_NFL_SIM_V4=on PM_NFL_GAME_RATING=1 {PY} scripts/run_board_challenger.py --board --sport nfl --draws-root exp_output/BOARD_DRAWS --out /tmp/board_lowmem_dry_nfl.jsonl",  # W182.6: NFL draws (scratch dir, no store) then facts (rows to /tmp) with PM_BOARD_LOW_MEM=on; no order; two JSON lines with peak RSS. TO RUN outside 16Z-04Z
     "board_lowmem_nhl_dry": f"systemd-run --scope -q -p MemoryMax=300M -p MemorySwapMax=0 env PM_BOARD_LOW_MEM=on PM_NHL_TEAM_FORM=on PM_NHL_PLAYER_DRAWS=1 PM_NHL_PLAYER_USAGE=1 {PY} scripts/board_draws_produce.py --sport nhl --dry-run --next-slate; systemd-run --scope -q -p MemoryMax=300M -p MemorySwapMax=0 env PM_BOARD_LOW_MEM=on PM_BOARD_CHALLENGER=on PM_BOARD_PROP_SHAPES=on PM_BOARD_FACTS=on PM_PROPS_CONTEXT=on PM_NHL_TEAM_FORM=on PM_NHL_PLAYER_DRAWS=1 PM_NHL_PLAYER_USAGE=1 {PY} scripts/run_board_challenger.py --board --sport nhl --draws-root exp_output/BOARD_DRAWS --out /tmp/board_lowmem_dry_nhl.jsonl",  # W182.6: NHL draws (scratch dir, no store) then facts (rows to /tmp) with PM_BOARD_LOW_MEM=on; no order; two JSON lines with peak RSS. TO RUN outside 16Z-04Z
+    "results_back_run": f"systemd-run --scope -q -p MemoryMax=250M -p MemorySwapMax=0 env {PY} scripts/results_back.py",  # W183.4: settles the board ledger (sealed rows not requested), checks Kalshi vs final scores, writes exp_output/LESSONS/ and prints the lessons; exit 1 + ALARM when none; no order
+    "results_back_install": f"{PY} scripts/results_back_install.py install",  # W183.4: PREPARED, NOT RUN -- operator approves by name
+    "results_back_readback": f"{PY} scripts/results_back_install.py readback",
+    "results_back_uninstall": f"{PY} scripts/results_back_install.py uninstall",
 }
 
 _REDACT = [

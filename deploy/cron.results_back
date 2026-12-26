@@ -1,0 +1,6 @@
+# BEGIN W183.4 RESULTS BACK
+# W183.4 -- every morning: settle the board ledger (Kalshi public results; sealed H-POOLED-1 rows are not requested), check them against final scores, write exp_output/LESSONS/.
+# PAUSED in the registry until the operator approves the named install task `results_back_install`.
+# 11:20 UTC daily: after the last west-coast final, outside 07:05Z and 14:30Z. No order, stake or kelly.
+20 11 * * * ( flock -n 9 || exit 0; cd /opt/prediction-market-bot && PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot systemd-run --scope -q -p MemoryMax=250M -p MemorySwapMax=0 nice -n 15 /opt/prediction-market-bot/venv/bin/python scripts/results_back.py >> logs/results_back.log 2>&1 ) 9>/tmp/results_back.lock
+# END W183.4 RESULTS BACK

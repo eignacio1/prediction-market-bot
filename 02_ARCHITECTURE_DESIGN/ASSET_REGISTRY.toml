@@ -1789,3 +1789,118 @@ files = ["scripts/run_board_engines.py", "scripts/run_board_challenger.py", "scr
 readers = []
 result = "12_EXPLORATORY/server_room_182/RESULT_W182_6.md"
 next = ["in-game jobs that hit the same memory wall"]
+
+[[built]]
+id = "player_parlay_choices_183"
+sport = "ALL"
+does = "Choices (all five arms after fees) for 24 prop, parlay and hockey team-total cells; with the switch on a parlay is priced from its legs' market prices"
+better = "no arm proven on 24 cells; parlay gap +11.1c (our joint, 125 quotes) against +0.26c (market legs, 1,635 public tickets, different tickets)"
+verdict = "not proven"
+skills = []
+switch = ["PM_ONE_MACHINE_PLAYERS"]
+modules = []
+files = ["scripts/build_player_choices.py", "src/prediction_market_bot/decision_trees/choices/nba_players.json"]
+readers = ["src/prediction_market_bot/board_draws/challenger.py", "scripts/run_pot_of_gold.py", "scripts/run_parlay_log.py"]
+result = "12_EXPLORATORY/player_choices_183/RESULT_W183_3.md"
+next = ["football prop quotes as they settle", "accepted links refit on pairs from before November"]
+
+[[built]]
+id = "cost_in_choice"
+sport = "ALL"
+does = "What a bet costs to take and whether a resting bid fills, by sport, market, price and hours, and the choice after them"
+better = "no proven gain: picks change only by adding resting bids worth 0.04 to 0.3c an order (old map, 2025-26 quotes); nothing live reads it"
+verdict = "not proven"
+skills = []
+switch = []
+modules = []
+files = ["src/prediction_market_bot/decision_trees/arm_costs/choice_cost.py", "scripts/run_fills_back_nightly.py"]
+readers = []
+result = "12_EXPLORATORY/fills_back_183/RESULT_W183_6.md"
+next = ["every cell's arms priced after their own cost", "our own fills read back into the choice"]
+
+[[built]]
+id = "nba_players_follow_pace"
+sport = "NBA"
+does = "NBA points and rebounds follow possessions and points per possession separately"
+better = "fast-game points miss 2.6% to 0.9%, slow-game rebounds 4.0% to 0.9%"
+verdict = "passed"
+skills = ["volume and rate"]
+switch = ["PM_NBA_PACE_FOLLOW"]
+running = "built OFF"
+seen = "not run on the server"
+modules = ["nba_engine/follow_game"]
+readers = ["src/prediction_market_bot/nba_engine/board_draws_nba.py", "src/prediction_market_bot/board_draws/producers.py"]
+result = "12_EXPLORATORY/one_game_183/RESULT_W183_1.md"
+next = ["a box run", "the trees of the player cells it moves"]
+
+[[built]]
+id = "nfl_players_follow_team"
+sport = "NFL"
+does = "NFL rushing yards, passing yards and passing touchdowns follow the team's expected points at their measured sizes"
+better = "squared error down on all three, 2023-25; small"
+verdict = "passed"
+skills = ["volume and rate"]
+switch = ["PM_NFL_TEAM_FOLLOW"]
+running = "built OFF"
+seen = "not run on the server"
+modules = ["nfl_engine/draws_adapter"]
+readers = ["src/prediction_market_bot/board_draws/producers.py", "src/prediction_market_bot/board_draws/box_sources.py"]
+result = "12_EXPLORATORY/one_game_183/RESULT_W183_1.md"
+next = ["a box run", "the trees of the player cells it moves"]
+
+[[built]]
+id = "results_back"
+sport = "ALL"
+does = "Settles the shared game's logged rows, splits each miss by link and writes lessons on our price's error by sport, market, band and price version"
+better = "no lesson from real rows yet: the box job has not run"
+verdict = "not proven"
+skills = []
+switch = []
+modules = []
+files = ["12_EXPLORATORY/results_back_183/attribution.py", "scripts/results_back.py"]
+readers = ["deploy/cron.results_back"]
+result = "12_EXPLORATORY/results_back_183/RESULT_W183_4.md"
+next = ["run results_back_run on the box and commit its lessons", "cells read the price-error lesson"]
+
+[[built]]
+id = "line_choices_shared"
+sport = "ALL"
+does = "Game-line choices for 33 NBA, NFL and NHL cells that ask about the game and learn from their neighbours, logged beside the old map"
+better = "misses by less than a cell learning alone in all three sports, but not less than assuming nothing, so every choice is no bet"
+verdict = "not proven"
+skills = []
+switch = ["PM_ONE_MACHINE"]
+modules = []
+files = ["src/prediction_market_bot/decision_trees/line_answers.py", "src/prediction_market_bot/decision_trees/choices/nba_lines.json", "src/prediction_market_bot/decision_trees/choices/nfl_lines.json", "src/prediction_market_bot/decision_trees/choices/nhl_lines.json"]
+readers = ["src/prediction_market_bot/decision_trees/shadow_route.py"]
+result = "12_EXPLORATORY/line_choices_183/RESULT_W183_2.md"
+next = ["more games in the thin cells, from the back-up lessons (183.4)"]
+
+[[built]]
+id = "game_structures"
+sport = "ALL"
+does = "Lays one view of a game out as every bet that could express it and picks up to three; refused ones carry the reason"
+better = "bets a game 32.5 to 1.8 on replay; bad night per unit staked 0.44 against 0.31 for the existing same-game cut: bar not met"
+verdict = "failed"
+skills = ["links"]
+switch = []
+modules = []
+files = ["src/prediction_market_bot/decision_trees/structures.py"]
+readers = []
+result = "12_EXPLORATORY/structures_183/RESULT_W183_5.md"
+next = ["a combo quote, so multi-leg structures can be bought", "the tree, as one choice per game"]
+
+[[built]]
+id = "one_budget"
+sport = "ALL"
+does = "Logs what one budget a game across all order streams would have allowed"
+better = "not measured on live orders; off"
+verdict = "tool"
+skills = []
+switch = ["PM_ONE_BUDGET"]
+modules = []
+files = ["src/prediction_market_bot/decision_trees/order_permit.py", "src/prediction_market_bot/decision_trees/order_permit_io.py"]
+readers = ["src/prediction_market_bot/decision_trees/order_permit_io.py"]
+result = "12_EXPLORATORY/structures_183/RESULT_W183_5.md"
+next = ["join the five stream caps (window)"]
+

@@ -32,6 +32,7 @@ from prediction_market_bot.board_draws import game_routes as GR
 from prediction_market_bot.board_draws import legs as L
 from prediction_market_bot.board_draws import own_centre as OC
 from prediction_market_bot.board_draws import price as P
+from prediction_market_bot.decision_trees import one_machine as OM
 from prediction_market_bot.decision_trees import reasons as R
 from prediction_market_bot.decision_trees.leaf_map import DeltaSplits
 from prediction_market_bot.decision_trees.router import Evidence, Situation, route, route_dual, route_record
@@ -139,6 +140,25 @@ def quote_mid(bid, ask) -> Optional[float]:
     return round((bid + ask) / 2, 4)
 
 
+PLAYERS_SWITCH = "PM_ONE_MACHINE_PLAYERS"   # W183.3, default OFF: player and hockey team-total rows read choices/<sport>_*.json
+
+
+def players_enabled() -> bool:
+    return os.environ.get(PLAYERS_SWITCH, "").strip().lower() == "on"
+
+
+@lru_cache(maxsize=4)
+def _choices(sport: str):
+    return OM.load_choices(sport)
+
+
+def cell_choice(row: Mapping, leg, mid: Optional[float]) -> Optional[dict]:
+    """The cell's own choice for a player or hockey team-total row; None for every other row (game lines are 183.2's)."""
+    if mid is None or not (leg.kind == "player" or row.get("market_type") == "NHL_TEAM_TOTAL"):
+        return None
+    return OM.choose(_choices(leg.sport), str(row.get("market_type")), str(row.get("band")), {"price": mid})
+
+
 def prop_decision(row: Mapping, leg, p: Optional[float], prev_mid: Optional[float] = None) -> dict:
     """The decision fields of any live-sport row, game line or player prop (W175.1 SPEC, W180.6). The arm is NO_BET: no leaf has earned one, and no prop
     borrows a game leaf. The candidate arms are logged
@@ -175,6 +195,10 @@ def prop_decision(row: Mapping, leg, p: Optional[float], prev_mid: Optional[floa
                  "momentum": take(mom) if mom else none(why_mom),
                  "model": take(model) if model else none(why), "rest": rest(model) if model else none(why)}
     out.update(mid=mid, arm="NO_BET", arm_reason="no_tested_rule", candidate_arms=cands, band_reason=band_reason)
+    c = cell_choice(row, leg, mid) if players_enabled() else None
+    if c:
+        out.update(arm=c["pick"], arm_reason="choices_no_leaf_proven" if c["pick"] == "NO_BET" else "choices_leaf",
+                   choice={"leaf": c["leaf"], "arms": c["arms"]})
     return out
 
 

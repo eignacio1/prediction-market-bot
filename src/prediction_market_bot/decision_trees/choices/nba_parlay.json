@@ -1,0 +1,230 @@
+{
+ "schema": 1,
+ "as_of": "2026-12-26T00:00:00Z",
+ "price_is": "YES mid (parlay cells: the market-leg price of the combo)",
+ "cells": {
+  "NBA_SAME_GAME_COMBO|T3": {
+   "asks": [
+    "price"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "price": [
+       0.0,
+       0.155
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.1196,
+       "se": 0.1129,
+       "games": 0,
+       "from_games": 26,
+       "need_games": 1395
+      },
+      "FADE": {
+       "net": 0.0101,
+       "se": 0.0877,
+       "games": 0,
+       "from_games": 26,
+       "need_games": 1313
+      },
+      "MODEL_FADE": {
+       "net": -0.0904,
+       "se": 0.0967,
+       "games": 0,
+       "from_games": 26,
+       "need_games": 1522
+      },
+      "MOMENTUM": {
+       "net": -0.1765,
+       "se": 0.2472,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1861
+      },
+      "POT_OF_GOLD": {
+       "net": 0.0101,
+       "se": 0.0877,
+       "games": 0,
+       "from_games": 26,
+       "need_games": 1313
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.155,
+       0.35
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.2957,
+       "se": 0.1442,
+       "games": 0,
+       "from_games": 378,
+       "need_games": 1161
+      },
+      "FADE": {
+       "net": -0.0583,
+       "se": 0.0175,
+       "games": 0,
+       "from_games": 378,
+       "need_games": 789
+      },
+      "MODEL_FADE": {
+       "net": -0.0427,
+       "se": 0.0176,
+       "games": 0,
+       "from_games": 378,
+       "need_games": 798
+      },
+      "MOMENTUM": {
+       "net": -0.254,
+       "se": 0.1127,
+       "games": 0,
+       "from_games": 303,
+       "need_games": 1030
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.35,
+       0.65
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0569,
+       "se": 0.0064,
+       "games": 0,
+       "from_games": 706,
+       "need_games": 210
+      },
+      "FADE": {
+       "net": -0.0467,
+       "se": 0.013,
+       "games": 0,
+       "from_games": 706,
+       "need_games": 194
+      },
+      "MODEL_FADE": {
+       "net": -0.0492,
+       "se": 0.0063,
+       "games": 0,
+       "from_games": 708,
+       "need_games": 203
+      },
+      "MOMENTUM": {
+       "net": -0.0582,
+       "se": 0.0081,
+       "games": 0,
+       "from_games": 661,
+       "need_games": 234
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.65,
+       0.845
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.0649,
+       "se": 0.0232,
+       "games": 0,
+       "from_games": 441,
+       "need_games": 829
+      },
+      "FADE": {
+       "net": -0.0313,
+       "se": 0.0167,
+       "games": 0,
+       "from_games": 441,
+       "need_games": 822
+      },
+      "MODEL_FADE": {
+       "net": -0.0341,
+       "se": 0.0167,
+       "games": 0,
+       "from_games": 441,
+       "need_games": 835
+      },
+      "MOMENTUM": {
+       "net": -0.052,
+       "se": 0.0204,
+       "games": 0,
+       "from_games": 341,
+       "need_games": 963
+      },
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {
+      "price": [
+       0.845,
+       1.01
+      ]
+     },
+     "arms": {
+      "RIDE": {
+       "net": -0.1094,
+       "se": 0.0964,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1224
+      },
+      "FADE": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1102
+      },
+      "MODEL_FADE": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1102
+      },
+      "MOMENTUM": {
+       "net": -0.0016,
+       "se": 0.2987,
+       "games": 0,
+       "from_games": 8,
+       "need_games": 1583
+      },
+      "POT_OF_GOLD": {
+       "net": 0.0387,
+       "se": 0.0986,
+       "games": 0,
+       "from_games": 17,
+       "need_games": 1102
+      }
+     },
+     "pick": "NO_BET"
+    }
+   ],
+   "borrowed": true,
+   "borrowed_from": "NBA props pooled by price range, T3 (parlay results on file are post-2026-11-01: not fitted)",
+   "quoted_games": 0,
+   "need_games": 210
+  }
+ }
+}

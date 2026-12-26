@@ -1,0 +1,17 @@
+{
+ "halves": 40,
+ "wins": {
+  "NBA": {
+   "beats_zero": 2,
+   "beats_alone": 40
+  },
+  "NFL": {
+   "beats_zero": 14,
+   "beats_alone": 40
+  },
+  "NHL": {
+   "beats_zero": 30,
+   "beats_alone": 40
+  }
+ }
+}
