@@ -4,9 +4,13 @@ family's mean is read again. Each entry is the band its ELASTICITY must fall in:
 A family with a band above zero that stands still, or moves the other way, has stopped listening to the game. A family that does not move on
 purpose is banded around zero and the reason is written beside it. Sizes: 12_EXPLORATORY/one_game_183/ (measured) and RESULT_W183_1.md.
 No network, no data files: each sport runs on its own test fixtures through the real player code."""
+import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import test_nfl_v3_players as NFL
 import test_w160_2a_nba_board_draws as NBA
 import test_w160_4a_nhl_player_layer as NHL

@@ -1,11 +1,16 @@
 """One real NBA game through the game's own player code, three ways: today, the new total (182.7) alone, the new total plus PM_NBA_PACE_FOLLOW.
 The game is the last one on or before 2026-01-31 in the 182.7 file (a rule, not a pick: April rosters are not a normal night). The spread is the engine's margin, which none of this moves.
 Run: PYTHONPATH=src python 12_EXPLORATORY/one_game_183/one_game_nba.py <player_box dir> <team_box dir>"""
+import sys
+
 import numpy as np
 import pandas as pd
 
-exec(open("12_EXPLORATORY/one_game_183/fit_nba.py").read().split("p = p.drop(columns")[0])   # the same real tables the fit used
-from prediction_market_bot.nba_engine import engine_v2 as V, engine_v4 as V4, joint as J, live_v3 as L3, rest_of_game as R  # noqa: E402
+from prediction_market_bot.nba_engine import engine_v2 as V, engine_v4 as V4, joint as J, live_v3 as L3, rest_of_game as R
+from prediction_market_bot.nba_engine import follow_game as FG
+from tables import S, load
+
+p, s, e = load(sys.argv[1], sys.argv[2])
 
 p = p.drop(columns=["season"], errors="ignore").merge(e[["game_id", "team", "season", "date"]], on=["game_id", "team"])
 art = L3.load_frozen(L3.FROZEN)

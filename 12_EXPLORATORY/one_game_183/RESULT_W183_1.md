@@ -56,7 +56,7 @@ home rebounds 45.61 to 46.73, away points 104.72 to 102.73, away top scorer 18.0
 The pace version does not move the total, team totals or win chance. The new total alone moves the total 226.27 to 226.64.
 
 `one_game_nfl.py` / `.txt` (KC at LA, last completed game in the local games file): home passing yards 230.6 to 220.7,
-home passing touchdowns 1.474 to 1.378, home rushing yards 43.95 to 42.33, the over-and-lead-rusher parlay 25.77% to 24.11%.
+home passing touchdowns 1.474 to 1.383, home rushing yards 43.95 to 42.41, the over-and-lead-rusher parlay 25.77% to 24.92%.
 Totals and win chance unchanged.
 
 NHL and MLB: no change in this block, so before and after are the same; the test shows their players already move with the game.

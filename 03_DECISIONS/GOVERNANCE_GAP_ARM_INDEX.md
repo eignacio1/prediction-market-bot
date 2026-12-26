@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 159 of 169 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 163 of 173 are auto and unreviewed.
 
-**Counts:** Core=113 (78 OPEN), MLB=18 (4 OPEN), NBA=24 (14 OPEN), NHL=14 (8 OPEN) — 169 live gaps.
+**Counts:** Core=114 (79 OPEN), MLB=19 (5 OPEN), NBA=26 (16 OPEN), NHL=14 (8 OPEN) — 173 live gaps.
 
-## Core (113)
+## Core (114)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -119,8 +119,9 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2199 — OPEN · HIGH _(auto)_: Kalshi renumbered game lines between seasons, so a replay of 2025-26 that reads the ticker is one point off
 - GG-2193 — OPEN · MEDIUM _(auto)_: the paused baseball in-game loop still holds memory on the server
 - GG-2198 — OPEN · LOW _(auto)_: the main checkout's git store has 78,979 loose objects and the project page takes 38 s to build on the operato
+- GG-2202 — OPEN · LOW _(auto)_: NFL carries follow expected points more than real carries do
 
-## MLB (18)
+## MLB (19)
 
 - GG-060 — IN PROGRESS · MEDIUM: Silent Success Indistinguishability: Zero Bets from "No Edge" Looks Identical to Zero Bets from Pipeline Failu
 - GG-064 — LIKELY RESOLVED · UNSPECIFIED: Kalshi DEMO Market `open_time` Lags LIVE for Same Ticker (Discovered During GG-063 Verification, Unconfirmed a
@@ -140,8 +141,9 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2053 — OPEN · LOW _(auto)_: `MLB Games Cache Sync` fails every scheduled run in the offseason (`cache last Final 2026-10-28 is >21d behind
 - GG-2075 — OPEN · MEDIUM _(auto)_: COMMON_RULES_W154 rule 3 and block 154.4 disagree on NBA / NHL rows before 2026-11-12, so the family CLV reade
 - GG-2085 — OPEN · MEDIUM _(auto)_: The MLB engine is mis-calibrated on 2026: runs under-priced 4 to 7 points, batter hits / total bases / strikeo
+- GG-2201 — OPEN · LOW _(auto)_: NHL and MLB players follow the game more than real players do
 
-## NBA (24)
+## NBA (26)
 
 - GG-2174 — OPEN · MEDIUM _(auto)_: NBA injury and box sources leave the props context thin: official reports refused for Jan-Apr 2026, API-NBA bo
 - GG-056 — PLAN ACCEPTED · MEDIUM: NBA Main Pool Dormant at 24.9% Drawdown; No Reactivation Plan Before October Resume
@@ -167,6 +169,8 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2192 — OPEN · HIGH _(auto)_: in the shared NBA game a player's points do not follow the game's pace
 - GG-2194 — OPEN · HIGH _(auto)_: 15 NBA cells stopped after the 12-24 slate because their schedule ran out, and the alarm read the same schedul
 - GG-2195 — OPEN · MEDIUM _(auto)_: since 12-03 finished NBA games counted twice in the rest features of the 15 pre-game cells
+- GG-2200 — OPEN · MEDIUM _(auto)_: in the served NBA joint version a better shooting night barely reaches the home players
+- GG-2203 — OPEN · MEDIUM _(auto)_: the NBA game and the NBA prop price use different minutes, and the game roster misses players
 
 ## NHL (14)
 
