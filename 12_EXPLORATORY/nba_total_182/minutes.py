@@ -22,8 +22,16 @@ def players(root):
     return out
 
 
-def oracle(g, played):
-    """{(game_id, tricode): {person_id: expected share of floor time}} and the rotation minutes marked out."""
+def letters(pid):
+    """A person id as a word ``norm_name`` leaves alone (it strips digits, so a bare id matches no status)."""
+    return "p" + "".join("abcdefghij"[int(c)] for c in pid)
+
+
+def oracle(g, played, marks=True):
+    """{(game_id, tricode): {person_id: expected share of floor time}} and the rotation minutes marked out.
+
+    ``marks=False`` reproduces W182.7's first run: the Out marks were keyed by bare ids, which ``match`` cannot see, so the
+    shares carried no injury news. It is kept only so that run can be rebuilt."""
     share, gone = {}, {}
     for (season, team), rows in g.groupby(["season", "team_tricode"], sort=False):
         games, last = [], {}
@@ -35,7 +43,13 @@ def oracle(g, played):
                 recent = games[-N_ROT:]
                 rot = {p for gm in recent for p in gm}
                 official = {p: "Out" for p in rot if p not in tonight}
-                t = tonight_minutes(games, last, official, None, {"Unreported": .9})
+                if marks:
+                    back = {letters(p): p for gm in games for p in gm}
+                    named = [{letters(p): m for p, m in gm.items()} for gm in games]
+                    t = tonight_minutes(named, last, {letters(p): v for p, v in official.items()}, None, {"Unreported": .9, "Out": 0.})
+                    t = {back[k]: v for k, v in t.items()}
+                else:
+                    t = tonight_minutes(games, last, official, None, {"Unreported": .9})
                 s = sum(v["exp_min"] for v in t.values())
                 if s > 0:
                     share[(r.game_id, team)] = {p: v["exp_min"] / s for p, v in t.items() if v["exp_min"] > 0}

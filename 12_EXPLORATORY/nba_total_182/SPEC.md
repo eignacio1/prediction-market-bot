@@ -22,3 +22,6 @@ Judged seasons 2022-23 to 2024-25 (3,642 games), opened once at the end: full mo
 - Development seasons 2017-18 to 2021-22 (never judged); 2021-22 is the named check. No injury report exists there, so "who plays" is fitted on who actually played (an upper bound). Judged seasons use the report four hours before the tip.
 - Model judged: team pace and points per possession (ridge), league level over 30 days, overtime allowance, who plays (five-man player effects), the model's own recent miss on the level. Dropped by the layer rule: building from parts (4 versions and a half-and-half blend), rest (both, then pace only).
 - Spread: a normal plus an overtime component; width varies with expected possessions.
+
+## After the judge (12-25)
+The plan said the judged seasons are opened once. They were opened twice: a name-matching bug in the research minutes (numeric ids stripped to nothing, so no "Out" mark matched in the fitting seasons) was found by the offline-against-live check after the first opening. Both runs are in `JUDGE_FIRST_RUN.json` and `JUDGE.json`; the second is the result. Model and diagnosis table: `RESULT_W182_7.md`.

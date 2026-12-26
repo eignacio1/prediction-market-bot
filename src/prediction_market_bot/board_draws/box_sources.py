@@ -244,6 +244,10 @@ class NbaBoxSource:
                 rec["season"]["why"] += f"; season coefficients not loaded, frozen used ({type(e).__name__})"
             rec["stamps"]["season_shifts"] = [f"margin {got['margin']:+.2f} total {got['total']:+.2f}; {got['why']}", as_of.isoformat()]
         inp, model, meta = WP.compose(rec, prior, tonight, as_of, table)
+        from prediction_market_bot.nba_engine import total_v2 as TV
+        if TV.enabled() and inp is not None:                          # W182.7, PM_NBA_TOTAL_V2: the total from its own model
+            self._total_v2(game, date, as_of, fc, c, rec, tonight, prior, inp, model)
+            inp, model, meta = WP.compose(rec, prior, tonight, as_of, table)
         rec["p"] = None if blind else meta.get("p")                    # None: no report yet, so any report re-prices the game
         if blind and inp is not None:                                   # the row says so; the late pass rebuilds stamps without it
             inp.stamps["report_state"] = (WP.NO_REPORT, as_of)
@@ -252,6 +256,26 @@ class NbaBoxSource:
             return None
         self._record_morning(game, date, as_of, inp, model, who_plays=True)
         return inp, model
+
+    def _total_v2(self, game: Game, date: str, as_of: datetime, fc, c: dict, rec: dict, tonight: dict, prior: dict, inp, model) -> None:
+        """W182.7: move ``rec``'s total part of the way to ``total_v2``'s; the margin is not touched. Anything missing leaves the total
+        as it was and the stamp says why. The late pass prices from the saved row, so it keeps the morning's correction."""
+        import pandas as pd
+        from prediction_market_bot.c1_signal_ingestion.nba_ingest import kalshi_code
+        from prediction_market_bot.nba_engine import board_draws_nba as B, total_v2 as TV
+        try:
+            today = float(B.team_means(model, inp.means)[1])
+            frame = pd.read_parquet(c["stamp_through"])  # ledger-read-ok: the current-season team-game table (~2.5k rows at season end)
+            delta, got = TV.correction(TV.load_reference(), frame, c["ids"], self._box, kalshi_code, fc.pl, tonight, prior["rates"],
+                                       date, game.home, game.away, today)
+            if not abs(delta) < float("inf"):
+                raise ValueError("correction is not a number")
+            rec["row"]["season_total"] = rec["row"].get("season_total", 0.0) + delta
+            why = (f"total {delta:+.2f} from {today:.2f} toward {got['total']:.2f} (who {got['who_points']:+.2f}, level "
+                   f"{got['offset']:+.2f} on {got['offset_games']} games, rows through {got['rows_through']})")
+        except Exception as e:  # noqa: BLE001 - a second total may not stop the board
+            why = f"not applied, total unchanged ({type(e).__name__}: {e})"
+        rec["stamps"]["nba_total_v2"] = [why, as_of.isoformat()]
 
     def save_late(self, draws_path, draws) -> None:
         """Write the inputs file the late pass reads beside a game's draws (only games built with the switch on)."""

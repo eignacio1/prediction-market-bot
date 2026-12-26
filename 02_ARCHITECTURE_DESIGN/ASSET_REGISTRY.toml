@@ -1323,6 +1323,20 @@ seen = "late re-price 12-25, 4 of 4 games; morning run 0 of 5"
 next = ["rest-of-game price", "parlay legs", "the tree"]
 
 [[built]]
+id = "nba_total"
+sport = "NBA"
+does = "Game total from possessions, points per possession and tonight's players"
+better = "misses by 18.31 points; today's total 18.48 (3,642 games, seasons opened twice)"
+verdict = "passed"
+skills = ["who plays"]
+switch = ["PM_NBA_TOTAL_V2"]
+modules = ["nba_engine/total_v2"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py"]
+result = "12_EXPLORATORY/nba_total_182/RESULT_W182_7.md"
+seen = "never run on the box"
+next = ["player price", "rest-of-game price"]
+
+[[built]]
 id = "nba_morning_price"
 sport = "NBA"
 does = "The same price before the injury report is out"
