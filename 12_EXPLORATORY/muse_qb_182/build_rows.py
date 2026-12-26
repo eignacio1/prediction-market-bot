@@ -28,7 +28,7 @@ def starts(path, true) -> pd.DataFrame:
                    for s, o in (("home", "away"), ("away", "home"))]).dropna(subset=["qid"])
     t = pd.read_csv(true)[["game_id", "team", "id_true", "name_true"]]
     a = a.merge(t, on=["game_id", "team"], how="left").sort_values(["season", "team", "week"])
-    a["qid"], a["qb"] = a.id_true, a.name_true.replace(ALIAS)
+    a["qid"], a["qb"] = a.id_true, a.name_true.map(lambda x: ALIAS.get(x, x))
     k = a.groupby(["season", "team"])
     return a.assign(before=k.qb.shift(), before_id=k.qid.shift(), last_day=k.gameday.shift(), coach_before=k.coach.shift()).reset_index(drop=True)
 
