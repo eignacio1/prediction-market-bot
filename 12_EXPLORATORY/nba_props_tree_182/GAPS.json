@@ -1,0 +1,594 @@
+{
+ "coverage": {
+  "rows": 16844,
+  "games": 1095,
+  "two_sided_at_240": 14169,
+  "judged_rows": 13665,
+  "judged_games": 1021,
+  "did_not_play": 666,
+  "did_not_play_two_sided": 504,
+  "did_not_play_ours_minus_mid": 0.010893690476190472,
+  "settle_disagrees_with_box": 3,
+  "strike_from_50c": {
+   "p50": 0.07499999999999996,
+   "p90": 0.21000000000000002
+  }
+ },
+ "overall": {
+  "rms_to_mid": 0.08883469286188447,
+  "brier_ours": 0.24198854073855838,
+  "brier_mid240": 0.23957547383827296,
+  "ours_minus_mid_brier": [
+   0.0024130669002854002,
+   0.0007940999075070137,
+   0.003990775879709822
+  ],
+  "over_rate": 0.5052323454079766,
+  "ours": 0.5074813347969265,
+  "mid": 0.5122246615440907
+ },
+ "miss_split": {
+  "all": {
+   "n": 13665,
+   "rms_miss": 4.659241685097278,
+   "rms_minutes_part": 2.0510274171454212,
+   "rms_rate_part": 4.172853316258838,
+   "share_minutes": 0.1958340924194762,
+   "share_rate": 0.804165907580524,
+   "bias_minutes": 0.10141904268862055,
+   "bias_rate": -0.27602474556165385,
+   "rms_kalshi_mean_miss": 4.626295080470676,
+   "kalshi_sees_of_our_minutes_miss": 0.11102722260183738,
+   "kalshi_sees_of_our_rate_miss": 0.034836930368242924
+  },
+  "assists": {
+   "n": 2856,
+   "rms_miss": 2.521340165482734,
+   "rms_minutes_part": 0.9126707501415465,
+   "rms_rate_part": 2.4277413189741845,
+   "share_minutes": 0.10194780256095133,
+   "share_rate": 0.8980521974390486,
+   "bias_minutes": 0.06777698219537816,
+   "bias_rate": -0.11933916971288518,
+   "rms_kalshi_mean_miss": 2.4683681989412687,
+   "kalshi_sees_of_our_minutes_miss": 0.09145145016649187,
+   "kalshi_sees_of_our_rate_miss": 0.0478458349118904
+  },
+  "points": {
+   "n": 4710,
+   "rms_miss": 7.150958731866166,
+   "rms_minutes_part": 3.2253524504152398,
+   "rms_rate_part": 6.333789971076576,
+   "share_minutes": 0.20946227230907585,
+   "share_rate": 0.7905377276909241,
+   "bias_minutes": 0.18732308804246284,
+   "bias_rate": -0.5621915965180467,
+   "rms_kalshi_mean_miss": 7.101651743151895,
+   "kalshi_sees_of_our_minutes_miss": 0.11371497841480348,
+   "kalshi_sees_of_our_rate_miss": 0.03863253155448912
+  },
+  "rebounds": {
+   "n": 3652,
+   "rms_miss": 2.9419609090412058,
+   "rms_minutes_part": 1.2557324018423843,
+   "rms_rate_part": 2.692250875771747,
+   "share_minutes": 0.17237070394314521,
+   "share_rate": 0.8276292960568549,
+   "bias_minutes": 0.07086944161007667,
+   "bias_rate": -0.1350545679901424,
+   "rms_kalshi_mean_miss": 2.929152952637309,
+   "kalshi_sees_of_our_minutes_miss": 0.07010040889350506,
+   "kalshi_sees_of_our_rate_miss": 0.02419151136640642
+  },
+  "threes": {
+   "n": 2447,
+   "rms_miss": 1.5699159116574812,
+   "rms_minutes_part": 0.37788517214304507,
+   "rms_rate_part": 1.5249585829736938,
+   "share_minutes": 0.05719597065949678,
+   "share_rate": 0.942804029340503,
+   "bias_minutes": 0.020928979055986924,
+   "bias_rate": -0.11847314160196161,
+   "rms_kalshi_mean_miss": 1.5904731558492504,
+   "kalshi_sees_of_our_minutes_miss": 0.08486540955766195,
+   "kalshi_sees_of_our_rate_miss": 0.004404051616242253
+  }
+ },
+ "ceilings": {
+  "minutes known": {
+   "gain": 206.9653631495139,
+   "distance_cut": -1.7624301106569984
+  },
+  "rate known": {
+   "gain": 1368.9278032113994,
+   "distance_cut": -9.738594058278075
+  },
+  "Kalshi mean": {
+   "gain": 24.13066900270678,
+   "distance_cut": 1.0
+  }
+ },
+ "shape_logit": {
+  "points": [
+   0.04158376333837594,
+   1.0408360301629649
+  ],
+  "rebounds": [
+   0.042108532708042205,
+   0.7410665394578965
+  ],
+  "assists": [
+   -0.02842400117441699,
+   0.6456762871780976
+  ],
+  "threes": [
+   -0.1344984929700758,
+   1.123246642617022
+  ]
+ },
+ "team": {
+  "all": {
+   "team_games": 2338,
+   "mae_ours": 19.15192733105218,
+   "mae_ours_240": 12.196222134121921,
+   "mae_team_price": 9.522067579127459,
+   "mean_actual": 115.47476475620188,
+   "mean_ours": 104.527951710864,
+   "mean_team_price": 116.22425149700598,
+   "points_by_players_we_left_out": 21.42044482463644,
+   "counted_players_really_scored": 94.05431993156544,
+   "counted_players_who_did_not_play": 0.8306244653550042,
+   "minutes_we_gave_them": 19.798224123182205
+  },
+  "apart_3plus": {
+   "team_games": 2029,
+   "mae_ours": 20.652349975357318,
+   "mae_ours_240": 12.419034591445666,
+   "mae_team_price": 9.561461064563824,
+   "mean_actual": 115.30901922129128,
+   "mean_ours": 102.68850581567274,
+   "mean_team_price": 116.14737432232627,
+   "points_by_players_we_left_out": 22.768358797437163,
+   "counted_players_really_scored": 92.54066042385412,
+   "counted_players_who_did_not_play": 0.8373583045835387,
+   "minutes_we_gave_them": 20.178937407589945
+  },
+  "share_apart_3plus": 0.867835757057314,
+  "share_240_apart_3plus": 0.7172797262617622,
+  "share_game_total_apart_3plus": 0.9223549488054608,
+  "mean_gap": -11.696299786142001,
+  "sd_gap": 19.954602268071692,
+  "mean_minutes_summed": 208.52162617621897,
+  "nearer_ours_when_apart": 0.26909807787087237,
+  "by": {
+   "month": {
+    "2025-10": {
+     "team_games": 40,
+     "mae_ours": 19.131225,
+     "mae_ours_240": 10.54011612055118,
+     "mae_team_price": 8.539499999999999,
+     "mean_actual": 114.7,
+     "mean_ours": 99.59087500000001,
+     "mean_team_price": 116.014725,
+     "points_by_players_we_left_out": 18.05,
+     "counted_players_really_scored": 96.65,
+     "counted_players_who_did_not_play": 0.275,
+     "minutes_we_gave_them": 6.14075,
+     "share_apart": 0.875,
+     "mean_gap": -16.423849999999998
+    },
+    "2025-11": {
+     "team_games": 438,
+     "mae_ours": 14.802417579908674,
+     "mae_ours_240": 10.326824541698226,
+     "mae_team_price": 8.929723744292236,
+     "mean_actual": 116.5296803652968,
+     "mean_ours": 108.47811621004566,
+     "mean_team_price": 116.16641780821918,
+     "points_by_players_we_left_out": 14.883561643835616,
+     "counted_players_really_scored": 101.64611872146119,
+     "counted_players_who_did_not_play": 0.6073059360730594,
+     "minutes_we_gave_them": 14.414470319634704,
+     "share_apart": 0.8493150684931506,
+     "mean_gap": -7.688301598173516
+    },
+    "2025-12": {
+     "team_games": 394,
+     "mae_ours": 16.256677918781726,
+     "mae_ours_240": 11.70236399912196,
+     "mae_team_price": 10.046807106598985,
+     "mean_actual": 116.81218274111676,
+     "mean_ours": 110.80214441624366,
+     "mean_team_price": 116.58002030456852,
+     "points_by_players_we_left_out": 15.586294416243655,
+     "counted_players_really_scored": 101.2258883248731,
+     "counted_players_who_did_not_play": 0.7411167512690355,
+     "minutes_we_gave_them": 17.24138578680203,
+     "share_apart": 0.8426395939086294,
+     "mean_gap": -5.777875888324873
+    },
+    "2026-01": {
+     "team_games": 464,
+     "mae_ours": 14.82102047413793,
+     "mae_ours_240": 12.489987973398843,
+     "mae_team_price": 9.488019396551726,
+     "mean_actual": 113.28232758620689,
+     "mean_ours": 110.52135064655172,
+     "mean_team_price": 116.46466594827585,
+     "points_by_players_we_left_out": 15.89655172413793,
+     "counted_players_really_scored": 97.38577586206897,
+     "counted_players_who_did_not_play": 0.9137931034482759,
+     "minutes_we_gave_them": 20.794484913793102,
+     "share_apart": 0.8491379310344828,
+     "mean_gap": -5.943315301724139
+    },
+    "2026-02": {
+     "team_games": 332,
+     "mae_ours": 21.083264759036147,
+     "mae_ours_240": 12.202898510239448,
+     "mae_team_price": 9.604222891566264,
+     "mean_actual": 114.3855421686747,
+     "mean_ours": 100.41501295180723,
+     "mean_team_price": 115.91297590361445,
+     "points_by_players_we_left_out": 27.012048192771083,
+     "counted_players_really_scored": 87.37349397590361,
+     "counted_players_who_did_not_play": 0.9879518072289156,
+     "minutes_we_gave_them": 23.03039156626506,
+     "share_apart": 0.8825301204819277,
+     "mean_gap": -15.497962951807231
+    },
+    "2026-03": {
+     "team_games": 478,
+     "mae_ours": 23.62454288702929,
+     "mae_ours_240": 12.784176028582905,
+     "mae_team_price": 9.410138075313808,
+     "mean_actual": 115.3765690376569,
+     "mean_ours": 98.17772866108785,
+     "mean_team_price": 115.95826150627614,
+     "points_by_players_we_left_out": 27.4581589958159,
+     "counted_players_really_scored": 87.918410041841,
+     "counted_players_who_did_not_play": 0.9037656903765691,
+     "minutes_we_gave_them": 22.393451882845188,
+     "share_apart": 0.9058577405857741,
+     "mean_gap": -17.780532845188283
+    },
+    "2026-04": {
+     "team_games": 192,
+     "mae_ours": 31.011657291666666,
+     "mae_ours_240": 15.634006630822592,
+     "mae_team_price": 10.220125000000001,
+     "mean_actual": 117.91145833333333,
+     "mean_ours": 92.10734895833333,
+     "mean_team_price": 116.28921874999999,
+     "points_by_players_we_left_out": 37.65625,
+     "counted_players_really_scored": 80.25520833333333,
+     "counted_players_who_did_not_play": 0.984375,
+     "minutes_we_gave_them": 25.714442708333337,
+     "share_apart": 0.8854166666666666,
+     "mean_gap": -24.181869791666667
+    }
+   },
+   "minutes_summed": {
+    "(0, 220]": {
+     "team_games": 1354,
+     "mae_ours": 24.13806831610044,
+     "mae_ours_240": 12.775492579492441,
+     "mae_team_price": 9.35372378138848,
+     "mean_actual": 114.96971935007386,
+     "mean_ours": 92.61125989660266,
+     "mean_team_price": 115.78189143279174,
+     "points_by_players_we_left_out": 28.849335302806498,
+     "counted_players_really_scored": 86.12038404726735,
+     "counted_players_who_did_not_play": 0.6986706056129985,
+     "minutes_we_gave_them": 17.304784342688333,
+     "share_apart": 0.9593796159527327,
+     "mean_gap": -23.17063153618907
+    },
+    "(220, 240]": {
+     "team_games": 566,
+     "mae_ours": 10.777902296819788,
+     "mae_ours_240": 11.726471767843217,
+     "mae_team_price": 9.781991166077738,
+     "mean_actual": 115.3321554770318,
+     "mean_ours": 115.84479240282685,
+     "mean_team_price": 116.74505477031802,
+     "points_by_players_we_left_out": 12.445229681978798,
+     "counted_players_really_scored": 102.886925795053,
+     "counted_players_who_did_not_play": 0.8250883392226148,
+     "minutes_we_gave_them": 19.04050883392226,
+     "share_apart": 0.6219081272084805,
+     "mean_gap": -0.9002623674911661
+    },
+    "(240, 260]": {
+     "team_games": 337,
+     "mae_ours": 12.916235905044509,
+     "mae_ours_240": 10.881663484689453,
+     "mae_team_price": 9.602,
+     "mean_actual": 117.13649851632047,
+     "mean_ours": 125.681840652819,
+     "mean_team_price": 117.02767359050445,
+     "points_by_players_we_left_out": 9.29080118694362,
+     "counted_players_really_scored": 107.84569732937686,
+     "counted_players_who_did_not_play": 1.2106824925816024,
+     "minutes_we_gave_them": 26.692676557863503,
+     "share_apart": 0.8813056379821959,
+     "mean_gap": 8.65416706231454
+    },
+    "(260, 280]": {
+     "team_games": 76,
+     "mae_ours": 20.076228947368417,
+     "mae_ours_240": 11.395494374977435,
+     "mae_team_price": 10.250118421052628,
+     "mean_actual": 117.6842105263158,
+     "mean_ours": 136.0311631578947,
+     "mean_team_price": 116.66072368421052,
+     "points_by_players_we_left_out": 10.68421052631579,
+     "counted_players_really_scored": 107.0,
+     "counted_players_who_did_not_play": 1.5263157894736843,
+     "minutes_we_gave_them": 38.95960526315789,
+     "share_apart": 1.0,
+     "mean_gap": 19.370439473684208
+    },
+    "(280, 999]": {
+     "team_games": 5,
+     "mae_ours": 23.0808,
+     "mae_ours_240": 9.27784190127809,
+     "mae_team_price": 9.232399999999998,
+     "mean_actual": 122.8,
+     "mean_ours": 145.8808,
+     "mean_team_price": 116.27539999999999,
+     "points_by_players_we_left_out": 6.4,
+     "counted_players_really_scored": 116.4,
+     "counted_players_who_did_not_play": 1.0,
+     "minutes_we_gave_them": 24.856,
+     "share_apart": 1.0,
+     "mean_gap": 29.605399999999996
+    }
+   },
+   "season_type": {
+    "regular-season": {
+     "team_games": 2338,
+     "mae_ours": 19.15192733105218,
+     "mae_ours_240": 12.196222134121921,
+     "mae_team_price": 9.522067579127459,
+     "mean_actual": 115.47476475620188,
+     "mean_ours": 104.527951710864,
+     "mean_team_price": 116.22425149700598,
+     "points_by_players_we_left_out": 21.42044482463644,
+     "counted_players_really_scored": 94.05431993156544,
+     "counted_players_who_did_not_play": 0.8306244653550042,
+     "minutes_we_gave_them": 19.798224123182205,
+     "share_apart": 0.867835757057314,
+     "mean_gap": -11.696299786142001
+    }
+   },
+   "players_counted": {
+    "(0, 9]": {
+     "team_games": 1966,
+     "mae_ours": 20.100645015259406,
+     "mae_ours_240": 12.398194034017079,
+     "mae_team_price": 9.45201602238047,
+     "mean_actual": 115.11139369277721,
+     "mean_ours": 100.3164610885046,
+     "mean_team_price": 116.05548092573754,
+     "points_by_players_we_left_out": 23.675991861648015,
+     "counted_players_really_scored": 91.4354018311292,
+     "counted_players_who_did_not_play": 0.7441505595116988,
+     "minutes_we_gave_them": 18.281310274669377,
+     "share_apart": 0.8697863682604272,
+     "mean_gap": -15.73901983723296
+    },
+    "(9, 10]": {
+     "team_games": 372,
+     "mae_ours": 14.138005376344084,
+     "mae_ours_240": 11.128811501880307,
+     "mae_team_price": 9.892286290322582,
+     "mean_actual": 117.39516129032258,
+     "mean_ours": 126.78545322580645,
+     "mean_team_price": 117.1161948924731,
+     "points_by_players_we_left_out": 9.5,
+     "counted_players_really_scored": 107.89516129032258,
+     "counted_players_who_did_not_play": 1.2876344086021505,
+     "minutes_we_gave_them": 27.815032258064512,
+     "share_apart": 0.8575268817204301,
+     "mean_gap": 9.669258333333332
+    }
+   },
+   "lopsided": {
+    "False": {
+     "team_games": 1879,
+     "mae_ours": 18.82830654603513,
+     "mae_ours_240": 12.271823894542953,
+     "mae_team_price": 9.536382118147952,
+     "mean_actual": 115.30973922299096,
+     "mean_ours": 105.21546822778075,
+     "mean_team_price": 116.271404470463,
+     "points_by_players_we_left_out": 20.67323044172432,
+     "counted_players_really_scored": 94.63650878126663,
+     "counted_players_who_did_not_play": 0.8414050026609899,
+     "minutes_we_gave_them": 19.95512666311868,
+     "share_apart": 0.8616285258116019,
+     "mean_gap": -11.055936242682277
+    },
+    "True": {
+     "team_games": 459,
+     "mae_ours": 20.47672788671024,
+     "mae_ours_240": 11.886732574576996,
+     "mae_team_price": 9.463468409586056,
+     "mean_actual": 116.15032679738562,
+     "mean_ours": 101.71347777777778,
+     "mean_team_price": 116.03122222222224,
+     "points_by_players_we_left_out": 24.47930283224401,
+     "counted_players_really_scored": 91.67102396514161,
+     "counted_players_who_did_not_play": 0.7864923747276689,
+     "minutes_we_gave_them": 19.15591503267974,
+     "share_apart": 0.8932461873638344,
+     "mean_gap": -14.317744444444443
+    }
+   }
+  },
+  "corr_margin_eng_margin": 0.4737925217005557
+ },
+ "threes": {
+  "split": {
+   "all": {
+    "rows": 2447,
+    "bias": -0.09754822231303636,
+    "rms_miss": 1.569910249089469,
+    "rms_kalshi": 1.5904731558492504,
+    "share": {
+     "minutes": 0.05719631809379586,
+     "attempts_per_minute": 0.36248539703774135,
+     "accuracy": 0.580318477542218
+    },
+    "rms_to_mid": 0.08290718465975049,
+    "ours_minus_mid_brier": -0.005033729340702901,
+    "over_rate": 0.5292194523906825,
+    "ours": 0.5547099754801798,
+    "mid": 0.5493440948099715
+   },
+   "3 to 6": {
+    "rows": 1201,
+    "bias": -0.07890191507077436,
+    "rms_miss": 1.3942190427442553,
+    "rms_kalshi": 1.4049912480082107,
+    "share": {
+     "minutes": 0.05329089809400517,
+     "attempts_per_minute": 0.3671371479916547,
+     "accuracy": 0.5795724906927138
+    },
+    "rms_to_mid": 0.08197850714651793,
+    "ours_minus_mid_brier": -0.0023546826507910078,
+    "over_rate": 0.5345545378850958,
+    "ours": 0.571049641965029,
+    "mid": 0.567826810990841
+   },
+   "6 or more": {
+    "rows": 1095,
+    "bias": -0.11947433789954337,
+    "rms_miss": 1.8050411442103578,
+    "rms_kalshi": 1.8351063573574846,
+    "share": {
+     "minutes": 0.06122838904071782,
+     "attempts_per_minute": 0.3613119573633584,
+     "accuracy": 0.5774596157717451
+    },
+    "rms_to_mid": 0.08075377298224264,
+    "ours_minus_mid_brier": -0.007746538377442921,
+    "over_rate": 0.5515981735159817,
+    "ours": 0.5557885388127853,
+    "mid": 0.5428127853881278
+   },
+   "under 3 tries": {
+    "rows": 151,
+    "bias": -0.08685364238410595,
+    "rms_miss": 0.9230698847428647,
+    "rms_kalshi": 0.933659757562511,
+    "share": {
+     "minutes": 0.016253123444187882,
+     "attempts_per_minute": 0.310617907212452,
+     "accuracy": 0.6731293098059781
+    },
+    "rms_to_mid": 0.10318529241544518,
+    "ours_minus_mid_brier": -0.0066695517205298035,
+    "over_rate": 0.32450331125827814,
+    "ours": 0.4169287417218543,
+    "mid": 0.4497019867549669
+   }
+  },
+  "att_exp_mean": 5.976111756691175,
+  "att_real_mean": 5.769922353902738,
+  "features": {
+   "kalshi_mean_minus_ours": {
+    "r2": 0.10464333767415879,
+    "per_sd": {
+     "recent tries per minute minus season": [
+      0.051409452556740697,
+      0.006352487677223245
+     ],
+     "season accuracy minus our shrunk": [
+      -0.03618698514297556,
+      0.008276145437682552
+     ],
+     "last five accuracy minus our shrunk": [
+      0.00959567558598094,
+      0.006554857319478161
+     ],
+     "last season accuracy": [
+      -0.012105391726201292,
+      0.006752521177914306
+     ],
+     "threes the opponent allows": [
+      -0.03886514733876089,
+      0.008291716045852347
+     ],
+     "recent minutes minus season": [
+      -0.02917636039248214,
+      0.007546761474514758
+     ],
+     "games missed": [
+      -0.011803519568305519,
+      0.005746331988348716
+     ],
+     "star teammate out": [
+      -0.05924979561559567,
+      0.008622294815900886
+     ],
+     "our expected tries": [
+      -0.022770705942789703,
+      0.010503649051116297
+     ],
+     "our expected minutes": [
+      -0.008916377478727842,
+      0.008793050860475516
+     ]
+    }
+   },
+   "result_minus_ours": {
+    "r2": 0.013925252797652554,
+    "per_sd": {
+     "recent tries per minute minus season": [
+      0.0961758311137827,
+      0.034831860444234176
+     ],
+     "season accuracy minus our shrunk": [
+      -0.10219811802328416,
+      0.027923573862659527
+     ],
+     "last five accuracy minus our shrunk": [
+      0.011341254439100938,
+      0.028336200340947616
+     ],
+     "last season accuracy": [
+      -0.015293909712042093,
+      0.03356143934897727
+     ],
+     "threes the opponent allows": [
+      -0.0011963595092612971,
+      0.03375438344718869
+     ],
+     "recent minutes minus season": [
+      -0.03398265715419189,
+      0.03537205106163
+     ],
+     "games missed": [
+      0.010029397956608293,
+      0.030771921475976963
+     ],
+     "star teammate out": [
+      -0.12608422588096288,
+      0.029025763872190007
+     ],
+     "our expected tries": [
+      0.02030107282575423,
+      0.039501938803332186
+     ],
+     "our expected minutes": [
+      -0.014315722780537663,
+      0.03879167183833848
+     ]
+    }
+   }
+  }
+ }
+}

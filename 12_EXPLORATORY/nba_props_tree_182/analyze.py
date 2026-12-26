@@ -278,6 +278,14 @@ def main() -> None:
     for s, adj in zip(STATS, holm([res["weight"]["by_stat"][s]["p"] for s in STATS])):
         res["weight"]["by_stat"][s]["p_holm"] = round(float(adj["p_adj"]), 5)
     res["blend"] = blend(d)
+    # cut added after the first look: does the weight live where Kalshi's middle is a price you can get
+    sp = (d.ask240 - d.bid240).round(4)
+    res["by_spread"] = {}
+    for name, m in (("2c_or_less", sp <= .025), ("4c_or_less", sp <= .045), ("6c_or_less", sp <= .065), ("7c_or_more", sp > .065)):
+        cell = {"weight": weight(d[m]), "blend_minus_mid": blend(d[m])["blend_minus_mid"]}
+        if name == "4c_or_less":
+            cell["by_stat"] = {s: weight(d[m & (d.stat == s)]) for s in STATS}
+        res["by_spread"][name] = cell
     j = res["weight"]["judged"]
     res["bar_met"] = bool(j["lo"] > 0 and res["blend"]["logloss_blend"] < res["blend"]["logloss_mid"])
 
