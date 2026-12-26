@@ -1,11 +1,11 @@
 {
- "build_as_of": "2026-12-02T07:17:37Z",
+ "build_as_of": "2026-12-26T06:58:05Z",
  "builder": "prediction_market_bot.c1_signal_ingestion.nfl_event_store",
  "current_season": 2026,
  "failures": [],
  "files": [
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -24,7 +24,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_1999.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -43,7 +43,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2000.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -53,16 +53,16 @@
    "rows": 44969,
    "season": 2001,
    "source": "pbp",
-   "source_bytes": 15607986,
-   "source_etag": "\"0x8DF4D82C5FD0896\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:06:57 GMT",
-   "source_sha256": "59744592891e1725c7a273614be24fbd4366d6a56862bfbf52024b35a9510879",
+   "source_bytes": 15608039,
+   "source_etag": "\"0x8DF5C3CBE6EE7A7\"",
+   "source_last_modified": "Thu, 17 Dec 2026 12:53:27 GMT",
+   "source_sha256": "e20b8daec5284495c3a81c933ae9efa1843ecbd6a1bea6a16239cb3814276c9b",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2001.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2001.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -72,16 +72,16 @@
    "rows": 47355,
    "season": 2002,
    "source": "pbp",
-   "source_bytes": 16439384,
-   "source_etag": "\"0x8DF4D82C97DAC6A\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:07:03 GMT",
-   "source_sha256": "7cfad162c45427842240620921ea426da4bd5a32d18a7f3406b7f739a7242914",
+   "source_bytes": 16439764,
+   "source_etag": "\"0x8DF5C3CCA657D58\"",
+   "source_last_modified": "Thu, 17 Dec 2026 12:53:47 GMT",
+   "source_sha256": "eb60a9dc72948ecae720392455147d147d3753f51419bd2219f181b0c5e8f67c",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2002.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2002.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -100,7 +100,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2003.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -119,7 +119,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2004.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -138,7 +138,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2005.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -148,16 +148,16 @@
    "rows": 46299,
    "season": 2006,
    "source": "pbp",
-   "source_bytes": 20305146,
-   "source_etag": "\"0x8DF4D82C74DF467\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:06:59 GMT",
-   "source_sha256": "362337403148a1c572bf514e6d40e493a74b31141e94982b7f1a95e1b073022f",
+   "source_bytes": 20305132,
+   "source_etag": "\"0x8DF51E70E6983ED\"",
+   "source_last_modified": "Fri, 04 Dec 2026 09:14:53 GMT",
+   "source_sha256": "78a1f320575b8a8f5678f50a4d57e2fc847ac2bdcc180202b4ebb2dc92202928",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2006.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2006.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -167,16 +167,16 @@
    "rows": 46266,
    "season": 2007,
    "source": "pbp",
-   "source_bytes": 20509238,
-   "source_etag": "\"0x8DF4D82F4A357CD\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:08:15 GMT",
-   "source_sha256": "3d9c577060c5cb444c7325e0002417f9a3906043afc9be7f73e47fc6b5dec93d",
+   "source_bytes": 20509228,
+   "source_etag": "\"0x8DF51E711796869\"",
+   "source_last_modified": "Fri, 04 Dec 2026 09:14:58 GMT",
+   "source_sha256": "44b1ae45868d6e86ee41abcebc60c4a2574817a60e2b6f1a84065c18d9f98cfb",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2007.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2007.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -186,16 +186,16 @@
    "rows": 45917,
    "season": 2008,
    "source": "pbp",
-   "source_bytes": 20320449,
-   "source_etag": "\"0x8DF4D82F0F9DE3D\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:08:09 GMT",
-   "source_sha256": "52533ee2d92f3cc3cb89b5ef9b091d584f338c16a0527681df5787d296fc917a",
+   "source_bytes": 20320520,
+   "source_etag": "\"0x8DF51E712654E86\"",
+   "source_last_modified": "Fri, 04 Dec 2026 09:14:59 GMT",
+   "source_sha256": "ec3bf1fd5d7ba77be313635568c55981dd7ce68cdfce3ae3fbc59cdf7a73d547",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2008.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2008.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -205,16 +205,16 @@
    "rows": 46519,
    "season": 2009,
    "source": "pbp",
-   "source_bytes": 20722943,
-   "source_etag": "\"0x8DF4D82FEE9E25C\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:08:32 GMT",
-   "source_sha256": "85545c8bb5f636f362a15ec0569dcec6194b4ef3527949772140ae3ae4869758",
+   "source_bytes": 20722973,
+   "source_etag": "\"0x8DF51E7186665AB\"",
+   "source_last_modified": "Fri, 04 Dec 2026 09:15:09 GMT",
+   "source_sha256": "2cd62a5e629219fad7fdcec125126051e370b08894792250fa3612f38f51bac0",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2009.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2009.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -224,16 +224,16 @@
    "rows": 46892,
    "season": 2010,
    "source": "pbp",
-   "source_bytes": 20897017,
-   "source_etag": "\"0x8DF4D82F86467B2\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:08:21 GMT",
-   "source_sha256": "3a1da7777f977004aed57e5411923a8acc4faca2a8ca128e62ccf62d0532362a",
+   "source_bytes": 20897015,
+   "source_etag": "\"0x8DF51E71C0689DE\"",
+   "source_last_modified": "Fri, 04 Dec 2026 09:15:15 GMT",
+   "source_sha256": "3cde8e856a5b26652cd8419e35476f9e68139f0bca65e2f05c1087f778366ea0",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2010.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2010.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -243,16 +243,16 @@
    "rows": 47434,
    "season": 2011,
    "source": "pbp",
-   "source_bytes": 21042618,
-   "source_etag": "\"0x8DF4D82FABF2E5B\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:08:25 GMT",
-   "source_sha256": "16d5d0e11149d584ddb06c335f9fba33c1d64d7e677176ae910c5ae32d6ed962",
+   "source_bytes": 21042692,
+   "source_etag": "\"0x8DF51E712EA4007\"",
+   "source_last_modified": "Fri, 04 Dec 2026 09:15:00 GMT",
+   "source_sha256": "cf8385a1c160b5b4148a73adb4b1898300119b1fdec5346d874c55801364df6d",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2011.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2011.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -262,16 +262,16 @@
    "rows": 47834,
    "season": 2012,
    "source": "pbp",
-   "source_bytes": 21269375,
-   "source_etag": "\"0x8DF4D830592EF4A\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:08:43 GMT",
-   "source_sha256": "e6f2018c4bd53e0dae2a685c13ed858a3aa730b190cf0668fed1f04db4a1b33c",
+   "source_bytes": 21269408,
+   "source_etag": "\"0x8DF51E73E43DFA2\"",
+   "source_last_modified": "Fri, 04 Dec 2026 09:16:13 GMT",
+   "source_sha256": "5ef7dfde98d5f14131d42ee8d161bd69616694952f93c577ed074d5974684988",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2012.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2012.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -281,16 +281,16 @@
    "rows": 48158,
    "season": 2013,
    "source": "pbp",
-   "source_bytes": 21487689,
-   "source_etag": "\"0x8DF4D8323D88F25\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:09:34 GMT",
-   "source_sha256": "6f3a05653e679c57aa08b24389ea1d8bb6a435d8de0651d3d39d9e86125eac49",
+   "source_bytes": 21487743,
+   "source_etag": "\"0x8DF51E73FA8ED70\"",
+   "source_last_modified": "Fri, 04 Dec 2026 09:16:15 GMT",
+   "source_sha256": "4fb81b357bc309385fd816139f3c60c1d98fd689a57684430bd02c3beac5a7dc",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2013.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2013.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -300,16 +300,16 @@
    "rows": 47629,
    "season": 2014,
    "source": "pbp",
-   "source_bytes": 21318242,
-   "source_etag": "\"0x8DF4D832C5BF2BE\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:09:49 GMT",
-   "source_sha256": "c328019809a5b28c473c1c2cd7b5822a9cf0eb7d0548f2adfa8c6c5c2abc259f",
+   "source_bytes": 21318207,
+   "source_etag": "\"0x8DF51E73C676071\"",
+   "source_last_modified": "Fri, 04 Dec 2026 09:16:10 GMT",
+   "source_sha256": "27f73b65f29256b9ba030035407fa9b7b9539d7656f257ab13417288fb800f1f",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2014.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2014.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -328,7 +328,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2015.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -347,7 +347,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2016.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -366,7 +366,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2017.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -385,7 +385,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2018.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -404,7 +404,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2019.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -423,7 +423,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2020.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -433,16 +433,16 @@
    "rows": 49922,
    "season": 2021,
    "source": "pbp",
-   "source_bytes": 22101641,
-   "source_etag": "\"0x8DF4D835F2A8C1A\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:11:14 GMT",
-   "source_sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+   "source_bytes": 22101570,
+   "source_etag": "\"0x8DF5C5FA4658D2C\"",
+   "source_last_modified": "Thu, 17 Dec 2026 17:03:15 GMT",
+   "source_sha256": "4fa691f7e5db3c4ddb61b244f221e993779380166ed6cd20da7673a5bf3cc176",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2021.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2021.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -452,16 +452,16 @@
    "rows": 49434,
    "season": 2022,
    "source": "pbp",
-   "source_bytes": 22234819,
-   "source_etag": "\"0x8DF4D836AE05602\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:11:33 GMT",
-   "source_sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+   "source_bytes": 22234869,
+   "source_etag": "\"0x8DF5C5FA4271CC4\"",
+   "source_last_modified": "Thu, 17 Dec 2026 17:03:15 GMT",
+   "source_sha256": "0016adff5a7aa07463042cabea026fd2e002d2fa013f54ee7a4650b90181e59f",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2022.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2022.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -471,16 +471,16 @@
    "rows": 49665,
    "season": 2023,
    "source": "pbp",
-   "source_bytes": 22380522,
-   "source_etag": "\"0x8DF4D83679B1CF2\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:11:28 GMT",
-   "source_sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+   "source_bytes": 22380539,
+   "source_etag": "\"0x8DF5C5FAA6C89FF\"",
+   "source_last_modified": "Thu, 17 Dec 2026 17:03:26 GMT",
+   "source_sha256": "9e829a9dc15d240de5254e4c1dc965507a980bc30db59ec80293505c09c0005f",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2023.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -490,16 +490,16 @@
    "rows": 49492,
    "season": 2024,
    "source": "pbp",
-   "source_bytes": 22221617,
-   "source_etag": "\"0x8DF4D836E97CCCF\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:11:40 GMT",
-   "source_sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+   "source_bytes": 22221637,
+   "source_etag": "\"0x8DF5C5FB701F5CD\"",
+   "source_last_modified": "Thu, 17 Dec 2026 17:03:47 GMT",
+   "source_sha256": "21965d501d33380e2f20a0b3330be18317c0111eb22e0b58e06f58c8dbc628d9",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2024.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2024.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
@@ -509,35 +509,35 @@
    "rows": 48771,
    "season": 2025,
    "source": "pbp",
-   "source_bytes": 22156333,
-   "source_etag": "\"0x8DF4D8383D77E2E\"",
-   "source_last_modified": "Sat, 28 Nov 2026 19:12:15 GMT",
-   "source_sha256": "4137176d4fd558c95a9d857509452ac22c1b3d043a963471aff5fb66c666c7ce",
+   "source_bytes": 22156343,
+   "source_etag": "\"0x8DF5C5FA5898479\"",
+   "source_last_modified": "Thu, 17 Dec 2026 17:03:17 GMT",
+   "source_sha256": "2630195f81ef6ddbcc163fd9167eff2ea7a6a0a2bfc38fefbaaa59e7f5897321",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2025.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2025.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 372,
    "key_missing_cols": [],
    "key_nulls": {
     "game_id": 0,
     "play_id": 0
    },
-   "rows": 31236,
+   "rows": 39177,
    "season": 2026,
    "source": "pbp",
-   "source_bytes": 14310876,
-   "source_etag": "\"0x8DF50403DEF15D3\"",
-   "source_last_modified": "Wed, 02 Dec 2026 06:48:15 GMT",
-   "source_sha256": "96e891f3af7f2bca560806f933af6492d8db914a06729707ed4eed1792298ada",
+   "source_bytes": 17857451,
+   "source_etag": "\"0x8DF626E09A98B72\"",
+   "source_last_modified": "Fri, 25 Dec 2026 10:01:25 GMT",
+   "source_sha256": "99e8a1cf2198d717b1da318e28d215a08ef68453b50d51190de4ab1472f6bba1",
    "status": "ok",
    "store_file": "raw/pbp/pbp_2026.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 20,
    "key_missing_cols": [],
    "key_nulls": {
@@ -556,7 +556,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2016.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 20,
    "key_missing_cols": [],
    "key_nulls": {
@@ -575,7 +575,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2017.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 20,
    "key_missing_cols": [],
    "key_nulls": {
@@ -594,7 +594,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2018.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 20,
    "key_missing_cols": [],
    "key_nulls": {
@@ -613,7 +613,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2019.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 20,
    "key_missing_cols": [],
    "key_nulls": {
@@ -632,7 +632,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2020.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 20,
    "key_missing_cols": [],
    "key_nulls": {
@@ -651,7 +651,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2021.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 20,
    "key_missing_cols": [],
    "key_nulls": {
@@ -670,7 +670,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2022.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 26,
    "key_missing_cols": [],
    "key_nulls": {
@@ -689,7 +689,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2023.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 26,
    "key_missing_cols": [],
    "key_nulls": {
@@ -708,7 +708,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2024.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 26,
    "key_missing_cols": [],
    "key_nulls": {
@@ -733,7 +733,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2026.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -743,16 +743,16 @@
    "rows": 41643,
    "season": 2022,
    "source": "ftn",
-   "source_bytes": 501910,
-   "source_etag": "\"0x8DCE8C8C999D768\"",
-   "source_last_modified": "Thu, 10 Oct 2024 01:13:45 GMT",
-   "source_sha256": "2846ef9bcc5f7298a5c783fb9a5edc85b3820c0b4943bf60a1217398e412985b",
+   "source_bytes": 503176,
+   "source_etag": "\"0x8DF5C4CF54D6C94\"",
+   "source_last_modified": "Thu, 17 Dec 2026 14:49:31 GMT",
+   "source_sha256": "0263c7fcd6ba29c000f4807e87734e9444c9afa62ff0de8dd5ce8fc3d37d2217",
    "status": "ok",
    "store_file": "raw/ftn/ftn_2022.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2022.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -762,16 +762,16 @@
    "rows": 48225,
    "season": 2023,
    "source": "ftn",
-   "source_bytes": 567781,
-   "source_etag": "\"0x8DCCECEABAB9026\"",
-   "source_last_modified": "Fri, 06 Sep 2024 23:50:21 GMT",
-   "source_sha256": "162f0f48a8fca23f86a334c78e27f8daa7443e6b383beada0416b65c593b2c0e",
+   "source_bytes": 573286,
+   "source_etag": "\"0x8DF5C4CF6A9A96F\"",
+   "source_last_modified": "Thu, 17 Dec 2026 14:49:33 GMT",
+   "source_sha256": "0c569b9014ad2a513a48c9b25b19f0b12f61ac6d456c9f33b5d9bb4195704aeb",
    "status": "ok",
    "store_file": "raw/ftn/ftn_2023.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2023.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -781,16 +781,16 @@
    "rows": 48031,
    "season": 2024,
    "source": "ftn",
-   "source_bytes": 563180,
-   "source_etag": "\"0x8DDE8F70365E8AF\"",
-   "source_last_modified": "Mon, 01 Sep 2025 01:29:36 GMT",
-   "source_sha256": "9396c95effac1a81cc30efcf9c4c87ab89855548ae605404318ae949d4356119",
+   "source_bytes": 569644,
+   "source_etag": "\"0x8DF5C4CF7F59AC4\"",
+   "source_last_modified": "Thu, 17 Dec 2026 14:49:35 GMT",
+   "source_sha256": "490dee660a9c14e5d44d45a0d2cf6baeedd4322cb76a4a6a025c2ce28cbe4946",
    "status": "ok",
    "store_file": "raw/ftn/ftn_2024.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2024.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -800,35 +800,35 @@
    "rows": 47316,
    "season": 2025,
    "source": "ftn",
-   "source_bytes": 556492,
-   "source_etag": "\"0x8DF1920C8B6BB6D\"",
-   "source_last_modified": "Wed, 23 Sep 2026 03:14:30 GMT",
-   "source_sha256": "2ee4b11962f4c91d426e0edeca5bbded078616ce0efab0710aa2b40b4cfad898",
+   "source_bytes": 560966,
+   "source_etag": "\"0x8DF5C4CF9625E8E\"",
+   "source_last_modified": "Thu, 17 Dec 2026 14:49:38 GMT",
+   "source_sha256": "aa94296bbe096e0fdf445d12f8c9b9d62a7bf129699aaa40b40c1c6afab802d7",
    "status": "ok",
    "store_file": "raw/ftn/ftn_2025.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2025.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
     "game_id": 0,
     "play_id": 0
    },
-   "rows": 30324,
+   "rows": 37857,
    "season": 2026,
    "source": "ftn",
-   "source_bytes": 366589,
-   "source_etag": "\"0x8DF50399F11E63E\"",
-   "source_last_modified": "Wed, 02 Dec 2026 06:00:52 GMT",
-   "source_sha256": "f44b71f97812d6ce2a593364285a59057aa50fda18c32ec35d74cf297930aaf6",
+   "source_bytes": 454478,
+   "source_etag": "\"0x8DF61595E6232CD\"",
+   "source_last_modified": "Thu, 24 Dec 2026 01:00:57 GMT",
+   "source_sha256": "5ba27add8d1fb2182825cfaf1d03eb9d856c57ced685a419527baa94cffb07ec",
    "status": "ok",
    "store_file": "raw/ftn/ftn_2026.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -848,7 +848,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2012.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -868,7 +868,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2013.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -888,7 +888,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2014.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -908,7 +908,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2015.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -928,7 +928,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2016.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -948,7 +948,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2017.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -968,7 +968,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2018.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -988,7 +988,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2019.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1008,7 +1008,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2020.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1028,7 +1028,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2021.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1048,7 +1048,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2022.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1068,7 +1068,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2023.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1088,7 +1088,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2024.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1108,7 +1108,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2025.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1116,19 +1116,19 @@
     "pfr_player_id": 0,
     "team": 0
    },
-   "rows": 16709,
+   "rows": 21010,
    "season": 2026,
    "source": "snaps",
-   "source_bytes": 167293,
-   "source_etag": "\"0x8DF4FA2D6673780\"",
-   "source_last_modified": "Tue, 01 Dec 2026 12:01:31 GMT",
-   "source_sha256": "9947fca8b7f5b8cc3b990a3cbc884f5474b5395843c82deeaacf0fbf0d14b455",
+   "source_bytes": 200240,
+   "source_etag": "\"0x8DF627EC1ADC07C\"",
+   "source_last_modified": "Fri, 25 Dec 2026 12:01:06 GMT",
+   "source_sha256": "e3d16117605612cb9d4a9b3b0e8e3a5b35f18a76049d4d015b3bf9a7c609c491",
    "status": "ok",
    "store_file": "raw/snaps/snaps_2026.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1149,7 +1149,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2009.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1170,7 +1170,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2010.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1191,7 +1191,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2011.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1212,7 +1212,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2012.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1233,7 +1233,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2013.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1254,7 +1254,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2014.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1275,7 +1275,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2015.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1296,7 +1296,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2016.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1317,7 +1317,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2017.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1338,7 +1338,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2018.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1359,7 +1359,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2019.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1380,7 +1380,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2020.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1401,7 +1401,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2021.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1422,7 +1422,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2022.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1443,7 +1443,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2023.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1464,7 +1464,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2024.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1485,7 +1485,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2025.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1494,19 +1494,19 @@
     "team": 0,
     "week": 0
    },
-   "rows": 3857,
+   "rows": 5204,
    "season": 2026,
    "source": "injuries",
-   "source_bytes": 74063,
-   "source_etag": "\"0x8DF5042071725B6\"",
-   "source_last_modified": "Wed, 02 Dec 2026 07:01:02 GMT",
-   "source_sha256": "ffcf930e13bb0d62bbb7de78ee143c6a6a60c792ae95f9989cb46a863211fc26",
+   "source_bytes": 88397,
+   "source_etag": "\"0x8DF62A8B5298254\"",
+   "source_last_modified": "Fri, 25 Dec 2026 17:01:24 GMT",
+   "source_sha256": "a1301d694d239b69eec441aaf6e8365ba211e5ba8a03e4078cdc09a88d99df0e",
    "status": "ok",
    "store_file": "raw/injuries/injuries_2026.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1528,7 +1528,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2001.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1550,7 +1550,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2002.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1572,7 +1572,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2003.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1594,7 +1594,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2004.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1616,7 +1616,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2005.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1638,7 +1638,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2006.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1660,7 +1660,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2007.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1682,7 +1682,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2008.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1704,7 +1704,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2009.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1726,7 +1726,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2010.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1748,7 +1748,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2011.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1770,7 +1770,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2012.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1792,7 +1792,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2013.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1814,7 +1814,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2014.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1836,7 +1836,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2015.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1858,7 +1858,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2016.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1880,7 +1880,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2017.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1902,7 +1902,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2018.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1924,7 +1924,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2019.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1946,7 +1946,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2020.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1968,7 +1968,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2021.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -1990,7 +1990,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2022.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2012,7 +2012,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2023.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 15,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2034,7 +2034,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2024.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 12,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2056,29 +2056,29 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2025.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 12,
    "key_missing_cols": [],
    "key_nulls": {
     "depth_slot": 0,
-    "player_id": 7597,
+    "player_id": 7676,
     "season": 0,
     "snapshot": 0,
     "team": 0
    },
-   "rows": 867369,
+   "rows": 957472,
    "season": 2026,
    "source": "depth_charts",
-   "source_bytes": 3796578,
-   "source_etag": "\"0x8DF5042125F6B48\"",
-   "source_last_modified": "Wed, 02 Dec 2026 07:01:21 GMT",
-   "source_sha256": "91fa148cee69a4ff842f161c753721e2d92677b102bc6e6895a8ed8451a0eddc",
+   "source_bytes": 4122630,
+   "source_etag": "\"0x8DF62A8B0B28155\"",
+   "source_last_modified": "Fri, 25 Dec 2026 17:01:16 GMT",
+   "source_sha256": "3d620ab031c9353204adcc5e3668b7596a63c05f1f2df4d84a6281294738dc00",
    "status": "ok",
    "store_file": "raw/depth_charts/depth_charts_2026.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2090,16 +2090,16 @@
    "rows": 31086,
    "season": 2002,
    "source": "rosters",
-   "source_bytes": 344387,
-   "source_etag": "\"0x8DBAEFBEE9B2D8E\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:08:46 GMT",
-   "source_sha256": "a2d5dc5940810def44d4ef0f09ea8cd1be957f668eb0b886d39106f2f5d3c6be",
+   "source_bytes": 392674,
+   "source_etag": "\"0x8DF5778B8AC41BC\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:20:11 GMT",
+   "source_sha256": "3a9a3ca71b97e701fd4dc843a806490b9c978593f540aa5291b54b89d7daf1ff",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2002.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2002.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2111,16 +2111,16 @@
    "rows": 30938,
    "season": 2003,
    "source": "rosters",
-   "source_bytes": 347848,
-   "source_etag": "\"0x8DBAEFC70FC176D\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:12:25 GMT",
-   "source_sha256": "cd067170b4d0f2d6a0e2f7186acba811c30572abac6bf12d5460977fc716d53f",
+   "source_bytes": 398109,
+   "source_etag": "\"0x8DF5778BCE9617E\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:20:18 GMT",
+   "source_sha256": "d1ed8a05e8551a6ae40ab1e76a3f701dd78b3562f1623a8f56f1121b57686f7c",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2003.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2003.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2132,16 +2132,16 @@
    "rows": 31009,
    "season": 2004,
    "source": "rosters",
-   "source_bytes": 355485,
-   "source_etag": "\"0x8DBAEFCEDF4FB8E\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:15:55 GMT",
-   "source_sha256": "9be1b1030da8aff6297286d6d75fd17fe6cc4765aca159ab70814e675c1eee72",
+   "source_bytes": 408816,
+   "source_etag": "\"0x8DF5778C0C29745\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:20:25 GMT",
+   "source_sha256": "84d82e1c58b635e9fbbb4746c105a99d4db2a011188c8d1831d9a274671ab99e",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2004.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2004.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2153,16 +2153,16 @@
    "rows": 30751,
    "season": 2005,
    "source": "rosters",
-   "source_bytes": 359701,
-   "source_etag": "\"0x8DBAEFD717B964F\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:19:35 GMT",
-   "source_sha256": "c893ca0cdec925c2275212ebd26de810c3cfa97270ed80a503d6d68e10010c99",
+   "source_bytes": 414645,
+   "source_etag": "\"0x8DF5778C4821B57\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:20:31 GMT",
+   "source_sha256": "e0b355908dae9ec771ae8cd879dd5b8c5365e713873e7650c8ff7cb2b9a2ec78",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2005.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2005.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2174,16 +2174,16 @@
    "rows": 31323,
    "season": 2006,
    "source": "rosters",
-   "source_bytes": 363219,
-   "source_etag": "\"0x8DBAEFDF449306C\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:23:15 GMT",
-   "source_sha256": "b57ba8675abd7d7b19081955376fb4518b60e998f1121fe739766939d3634810",
+   "source_bytes": 416012,
+   "source_etag": "\"0x8DF5778C8B1FA33\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:20:38 GMT",
+   "source_sha256": "5d7d48d0d2576addfde8cf7503ce8f63677438d72a9563ae93726a7665161c97",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2006.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2006.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2195,16 +2195,16 @@
    "rows": 31337,
    "season": 2007,
    "source": "rosters",
-   "source_bytes": 370981,
-   "source_etag": "\"0x8DBAEFE7342EE51\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:26:48 GMT",
-   "source_sha256": "1aa703d394ddee75047a10b33cf23afc7cf681e1d1a60b6463939e53be5e4242",
+   "source_bytes": 423563,
+   "source_etag": "\"0x8DF5778CC6A4D58\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:20:44 GMT",
+   "source_sha256": "dad4d6c5a729e88d53334d2848cca092c16363e98eccced631ed1d1d05257ce0",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2007.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2007.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2216,16 +2216,16 @@
    "rows": 31361,
    "season": 2008,
    "source": "rosters",
-   "source_bytes": 382299,
-   "source_etag": "\"0x8DBAEFEEF28E2E2\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:30:16 GMT",
-   "source_sha256": "bd48ad0b26d27c58d6b09c971cad8f1f86fa5f511a6b12767a8b5cf515a9518b",
+   "source_bytes": 432213,
+   "source_etag": "\"0x8DF5778D02860AE\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:20:50 GMT",
+   "source_sha256": "4c27314b0d1ce374bfef53ebb40b7555d1984f3d89cd3291946a45a346f081dc",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2008.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2008.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2237,16 +2237,16 @@
    "rows": 31632,
    "season": 2009,
    "source": "rosters",
-   "source_bytes": 393823,
-   "source_etag": "\"0x8DBAEFF6C5CB0BF\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:33:46 GMT",
-   "source_sha256": "6142235c4b51796e7a164ff6de6daf08e37ac54764765991960fd030af3e9543",
+   "source_bytes": 441841,
+   "source_etag": "\"0x8DF5778D423F61E\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:20:57 GMT",
+   "source_sha256": "1eb4d8a73eae1793184a9aa45a59f705939449239d692ad6356201a9289c1e90",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2009.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2009.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2258,16 +2258,16 @@
    "rows": 31926,
    "season": 2010,
    "source": "rosters",
-   "source_bytes": 413377,
-   "source_etag": "\"0x8DBAEFFE8A7D3EF\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:37:14 GMT",
-   "source_sha256": "b41f681e977b3d4128e8c897f1f1b50dbe55616a51a619588e3c122b025769e6",
+   "source_bytes": 460820,
+   "source_etag": "\"0x8DF5778D8135838\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:21:04 GMT",
+   "source_sha256": "7069972cc2f0f3b5fabe143bd2ecfd50c1f2057ca1f1ad27572a4cf859a8f8cd",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2010.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2010.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2279,16 +2279,16 @@
    "rows": 31338,
    "season": 2011,
    "source": "rosters",
-   "source_bytes": 423532,
-   "source_etag": "\"0x8DBAF0064D31BCF\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:40:42 GMT",
-   "source_sha256": "1764068c995dbb842baa936bff4abcc399f4738f0b4bb321fc437ed8eadbc426",
+   "source_bytes": 466776,
+   "source_etag": "\"0x8DF5778DB945F9C\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:21:10 GMT",
+   "source_sha256": "5d39a97743b84ec15ea42bb186ae9c33f13d73c90b1131caa672217df4d21224",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2011.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2011.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2300,16 +2300,16 @@
    "rows": 31431,
    "season": 2012,
    "source": "rosters",
-   "source_bytes": 443790,
-   "source_etag": "\"0x8DBAF00E3E448C7\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:44:16 GMT",
-   "source_sha256": "32a218e187e553abdeacd107ae9c76c321e258809d18578f1b1267882f1c0b29",
+   "source_bytes": 484945,
+   "source_etag": "\"0x8DF5778DFA53EEF\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:21:16 GMT",
+   "source_sha256": "4f33689496da65d064790c5beda8be4e7fdc5d4de42abb6d36d26b289ddfd0b2",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2012.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2012.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2321,16 +2321,16 @@
    "rows": 31901,
    "season": 2013,
    "source": "rosters",
-   "source_bytes": 461709,
-   "source_etag": "\"0x8DBAF015E0472FD\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:47:41 GMT",
-   "source_sha256": "bb68c0e5dba854c4d0b7dda4331456df701c06a66160b96decdfdc1b71147663",
+   "source_bytes": 497787,
+   "source_etag": "\"0x8DF5778E397C6C0\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:21:23 GMT",
+   "source_sha256": "c93ccc4fa56a964cd06d588be9ec24b28d0a87863d9e78e926dd811cafa4e99a",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2013.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2013.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2342,16 +2342,16 @@
    "rows": 31964,
    "season": 2014,
    "source": "rosters",
-   "source_bytes": 489433,
-   "source_etag": "\"0x8DBAF01D8C10190\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:51:06 GMT",
-   "source_sha256": "51ae5047bb95297e039ba3d6560cee1ed16407f2e91897f6c9c79aafecdef397",
+   "source_bytes": 520459,
+   "source_etag": "\"0x8DF5778E7D4C924\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:21:30 GMT",
+   "source_sha256": "24a827d47d07deb70564016d040ba0ccdd32c5d76f843f2986db9a8e1a9ad135",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2014.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2014.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2363,16 +2363,16 @@
    "rows": 32098,
    "season": 2015,
    "source": "rosters",
-   "source_bytes": 511974,
-   "source_etag": "\"0x8DBAF02574511B8\"",
-   "source_last_modified": "Wed, 06 Sep 2023 17:54:39 GMT",
-   "source_sha256": "61a57f4484a556d4cad1cf50030a8a8822a345eace783e013f8ba8ae2f721243",
+   "source_bytes": 536310,
+   "source_etag": "\"0x8DF5778EB994E08\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:21:37 GMT",
+   "source_sha256": "87a55d988a5650b8cc821724b717df89914390a4ca99e8f7163f9f65b810ef24",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2015.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2015.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2384,16 +2384,16 @@
    "rows": 35020,
    "season": 2016,
    "source": "rosters",
-   "source_bytes": 754038,
-   "source_etag": "\"0x8DBB3F26C6165C6\"",
-   "source_last_modified": "Wed, 13 Sep 2023 00:43:18 GMT",
-   "source_sha256": "70d0ceab697860e946a2acdafcae48809015dcdaf06bd21d26777473cff7db8f",
+   "source_bytes": 798623,
+   "source_etag": "\"0x8DF5778F014DA4D\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:21:44 GMT",
+   "source_sha256": "5ab52627ed8b596031a75aee272972c465f71b4d05535f82e1c64d506abe9f74",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2016.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2016.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2405,16 +2405,16 @@
    "rows": 51321,
    "season": 2017,
    "source": "rosters",
-   "source_bytes": 734927,
-   "source_etag": "\"0x8DBB3F32DAFB773\"",
-   "source_last_modified": "Wed, 13 Sep 2023 00:48:42 GMT",
-   "source_sha256": "2f633cf331f561ea5346238a1808e8a68811eb280084e75f0dd09880535c5012",
+   "source_bytes": 769248,
+   "source_etag": "\"0x8DF5778F4F1F9E3\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:21:52 GMT",
+   "source_sha256": "fee0bea521e264f7aa98ad7e8afcf42eb0fd2117392cb2719bec95963a3812c1",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2017.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2017.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2426,16 +2426,16 @@
    "rows": 52238,
    "season": 2018,
    "source": "rosters",
-   "source_bytes": 762634,
-   "source_etag": "\"0x8DBB3F3E8EA3A6C\"",
-   "source_last_modified": "Wed, 13 Sep 2023 00:53:56 GMT",
-   "source_sha256": "0fcd3c3f098dbb5350be2095959acf38202602c6b3c71475e883fabda23077a8",
+   "source_bytes": 791491,
+   "source_etag": "\"0x8DF57869D89419E\"",
+   "source_last_modified": "Fri, 11 Dec 2026 12:59:39 GMT",
+   "source_sha256": "3ee24a6f0ebd241c74eac6c9bfb4de159848d1410cd412bcf1b60cf9941c87a7",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2018.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2018.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2444,19 +2444,19 @@
     "team": 0,
     "week": 0
    },
-   "rows": 51632,
+   "rows": 51619,
    "season": 2019,
    "source": "rosters",
-   "source_bytes": 778811,
-   "source_etag": "\"0x8DBB3F4A8CF47BD\"",
-   "source_last_modified": "Wed, 13 Sep 2023 00:59:18 GMT",
-   "source_sha256": "08ef64996cecdff2f4631ca26b21ed9a39bf5fba0b3379d902e531facf81e5c4",
+   "source_bytes": 804240,
+   "source_etag": "\"0x8DF57877FAD070F\"",
+   "source_last_modified": "Fri, 11 Dec 2026 13:05:58 GMT",
+   "source_sha256": "4018ccbf1529061cee93f5f03bf80a901ac40072c0d9ac61fceeeebfbe6f9527",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2019.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2019.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2468,16 +2468,16 @@
    "rows": 44130,
    "season": 2020,
    "source": "rosters",
-   "source_bytes": 843938,
-   "source_etag": "\"0x8DBB3F56478B105\"",
-   "source_last_modified": "Wed, 13 Sep 2023 01:04:33 GMT",
-   "source_sha256": "8d601bf5c5d669465481421ad5cd1a1470d51792054e84bdc04f3620785f7530",
+   "source_bytes": 882309,
+   "source_etag": "\"0x8DF578784541BB3\"",
+   "source_last_modified": "Fri, 11 Dec 2026 13:06:06 GMT",
+   "source_sha256": "f71d188dd949686d23cdbf1a72decd8aec28afeaa7e2c40708a566c6d4d31dff",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2020.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2020.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2489,16 +2489,16 @@
    "rows": 46696,
    "season": 2021,
    "source": "rosters",
-   "source_bytes": 817361,
-   "source_etag": "\"0x8DBB3F62E3555AE\"",
-   "source_last_modified": "Wed, 13 Sep 2023 01:10:12 GMT",
-   "source_sha256": "3e9f67569e940b54b3778ef2c9150850920b5bf93143bad3bd158e649825cf6b",
+   "source_bytes": 838075,
+   "source_etag": "\"0x8DF578788DD455B\"",
+   "source_last_modified": "Fri, 11 Dec 2026 13:06:13 GMT",
+   "source_sha256": "2f11d7b908a256f85ce97ac3fd3b8b6cc3c07d27eec0b0b6f2f874445d62fe7b",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2021.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2021.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2510,16 +2510,16 @@
    "rows": 46163,
    "season": 2022,
    "source": "rosters",
-   "source_bytes": 803573,
-   "source_etag": "\"0x8DBB3F6F5D4B0AE\"",
-   "source_last_modified": "Wed, 13 Sep 2023 01:15:47 GMT",
-   "source_sha256": "063c0da93f612811e1c4a4c12727a56fd2716197864795f15aa2f10a591b00c0",
+   "source_bytes": 839725,
+   "source_etag": "\"0x8DF57878D4B3671\"",
+   "source_last_modified": "Fri, 11 Dec 2026 13:06:21 GMT",
+   "source_sha256": "bdea77bda1cd12292d520f0b1c64f2cc7455cc0e0ee44109710fa13cc5912f31",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2022.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2022.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2531,16 +2531,16 @@
    "rows": 45655,
    "season": 2023,
    "source": "rosters",
-   "source_bytes": 794392,
-   "source_etag": "\"0x8DC43F6DC3A6065\"",
-   "source_last_modified": "Thu, 14 Mar 2024 07:17:51 GMT",
-   "source_sha256": "0fa5abf9b462a087ecb17f3268ed7233ce9935e95d77be94ad6bac66adf8e281",
+   "source_bytes": 832424,
+   "source_etag": "\"0x8DF577910012FAE\"",
+   "source_last_modified": "Fri, 11 Dec 2026 11:22:38 GMT",
+   "source_sha256": "67733b61db030b59d312c27bab6704a170fcd81506949dca4a6d026c3924bd05",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2023.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2023.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2552,20 +2552,20 @@
    "rows": 46579,
    "season": 2024,
    "source": "rosters",
-   "source_bytes": 829272,
-   "source_etag": "\"0x8DD62C816A4A019\"",
-   "source_last_modified": "Fri, 14 Mar 2025 07:16:06 GMT",
-   "source_sha256": "4b144e8eda5a159f36037b02e8b7d5a7861acb65b0816b0a063244992038dcf8",
+   "source_bytes": 871209,
+   "source_etag": "\"0x8DF578792B17F2C\"",
+   "source_last_modified": "Fri, 11 Dec 2026 13:06:30 GMT",
+   "source_sha256": "407fb943428c8937639d2b5a1ead6ed7764b1143d629b152f5b00548ef255f29",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2024.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2024.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
-    "player_id": 18,
+    "player_id": 4,
     "season": 0,
     "team": 0,
     "week": 0
@@ -2573,37 +2573,37 @@
    "rows": 46849,
    "season": 2025,
    "source": "rosters",
-   "source_bytes": 850871,
-   "source_etag": "\"0x8DE819BEEC326EE\"",
-   "source_last_modified": "Sat, 14 Mar 2026 07:33:05 GMT",
-   "source_sha256": "a8764c947bfe6a9d8f122a194e3f026973c8efcc8a3456c67cbfac4371c20342",
+   "source_bytes": 881037,
+   "source_etag": "\"0x8DF57860F6190E6\"",
+   "source_last_modified": "Fri, 11 Dec 2026 12:55:40 GMT",
+   "source_sha256": "2666b24c7f1a6e5c1d2e2a0e18a4938ea7704c9f3a5ff04803ae35b67a1454ba",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2025.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2025.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 36,
    "key_missing_cols": [],
    "key_nulls": {
-    "player_id": 13,
+    "player_id": 16,
     "season": 0,
     "team": 0,
     "week": 0
    },
-   "rows": 31543,
+   "rows": 39250,
    "season": 2026,
    "source": "rosters",
-   "source_bytes": 828093,
-   "source_etag": "\"0x8DF504278A84E29\"",
-   "source_last_modified": "Wed, 02 Dec 2026 07:04:13 GMT",
-   "source_sha256": "83463e8791ea80ea34177bb3cf7256d6800c156ecaf453508e6c11910cc945e1",
+   "source_bytes": 854183,
+   "source_etag": "\"0x8DF62A8D830C3E9\"",
+   "source_last_modified": "Fri, 25 Dec 2026 17:02:23 GMT",
+   "source_sha256": "e3cb2629f25de8763e85cc1dd1f87f026914b46329d17b87eae407ef7e8c00be",
    "status": "ok",
    "store_file": "raw/rosters/rosters_2026.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 24,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2623,7 +2623,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_pass_2018.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 24,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2643,7 +2643,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_pass_2019.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 24,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2663,7 +2663,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_pass_2020.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 24,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2683,7 +2683,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_pass_2021.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 24,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2703,7 +2703,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_pass_2022.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 24,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2723,7 +2723,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_pass_2023.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 24,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2743,7 +2743,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_pass_2024.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 24,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2763,7 +2763,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_pass_2025.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 24,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2771,19 +2771,19 @@
     "pfr_player_id": 0,
     "team": 0
    },
-   "rows": 392,
+   "rows": 531,
    "season": 2026,
    "source": "pfr_pass",
-   "source_bytes": 22564,
-   "source_etag": "\"0x8DF4ED9F0D32BF4\"",
-   "source_last_modified": "Mon, 30 Nov 2026 12:03:26 GMT",
-   "source_sha256": "35c828785764ed3847cad134ce73708c41071da22135990e7eaa666bc15d4737",
+   "source_bytes": 25493,
+   "source_etag": "\"0x8DF61B599A7F451\"",
+   "source_last_modified": "Thu, 24 Dec 2026 12:01:10 GMT",
+   "source_sha256": "2c44a005f946e6d83510bca350a9e0df5e5109e4950ba791f28040f10bc43f15",
    "status": "ok",
    "store_file": "raw/pfr_pass/pfr_pass_2026.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_pass_2026.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2803,7 +2803,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2018.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2823,7 +2823,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2019.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2843,7 +2843,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2020.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2863,7 +2863,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2021.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2883,7 +2883,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2022.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2903,7 +2903,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2023.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2923,7 +2923,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2024.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2943,7 +2943,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2025.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 16,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2951,19 +2951,19 @@
     "pfr_player_id": 0,
     "team": 0
    },
-   "rows": 1348,
+   "rows": 1794,
    "season": 2026,
    "source": "pfr_rush",
-   "source_bytes": 30430,
-   "source_etag": "\"0x8DF4ED9F2360CF3\"",
-   "source_last_modified": "Mon, 30 Nov 2026 12:03:28 GMT",
-   "source_sha256": "9fdaab92a6e9a0edfc0aa621446c4867b3f19884f9d672e7f82a2c42391e1b95",
+   "source_bytes": 36415,
+   "source_etag": "\"0x8DF61B59C77F3BA\"",
+   "source_last_modified": "Thu, 24 Dec 2026 12:01:15 GMT",
+   "source_sha256": "708991c7e02f26bc7fa575967822d369723febcff79508d2b1de23690028064f",
    "status": "ok",
    "store_file": "raw/pfr_rush/pfr_rush_2026.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 17,
    "key_missing_cols": [],
    "key_nulls": {
@@ -2983,7 +2983,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2018.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 17,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3003,7 +3003,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2019.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 17,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3023,7 +3023,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2020.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 17,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3043,7 +3043,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2021.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 17,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3063,7 +3063,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2022.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 17,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3083,7 +3083,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2023.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 17,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3103,7 +3103,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2024.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 17,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3123,7 +3123,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2025.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 17,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3131,19 +3131,19 @@
     "pfr_player_id": 0,
     "team": 0
    },
-   "rows": 2692,
+   "rows": 3580,
    "season": 2026,
    "source": "pfr_rec",
-   "source_bytes": 37976,
-   "source_etag": "\"0x8DF4ED9F3D00FBE\"",
-   "source_last_modified": "Mon, 30 Nov 2026 12:03:31 GMT",
-   "source_sha256": "2e7005defe41854aaf0ad5106a24e01fa887b95eb12c3b087843970c220f0dbf",
+   "source_bytes": 44388,
+   "source_etag": "\"0x8DF61B59E32D1D4\"",
+   "source_last_modified": "Thu, 24 Dec 2026 12:01:18 GMT",
+   "source_sha256": "6cdb3e601840697bcceaab6abe7242f056b6b1128f2efda4d71d49bee2edd931",
    "status": "ok",
    "store_file": "raw/pfr_rec/pfr_rec_2026.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3163,7 +3163,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2018.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3183,7 +3183,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2019.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3203,7 +3203,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2020.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3223,7 +3223,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2021.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3243,7 +3243,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2022.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3263,7 +3263,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2023.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3283,7 +3283,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2024.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3303,7 +3303,7 @@
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2025.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 29,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3311,38 +3311,38 @@
     "pfr_player_id": 0,
     "team": 0
    },
-   "rows": 4730,
+   "rows": 6337,
    "season": 2026,
    "source": "pfr_def",
-   "source_bytes": 106254,
-   "source_etag": "\"0x8DF4ED9F57B278C\"",
-   "source_last_modified": "Mon, 30 Nov 2026 12:03:34 GMT",
-   "source_sha256": "6323c7c36270c3306ab4637d2209c82deb1010b438cfdff12882194413698049",
+   "source_bytes": 132172,
+   "source_etag": "\"0x8DF61B5A0505845\"",
+   "source_last_modified": "Thu, 24 Dec 2026 12:01:21 GMT",
+   "source_sha256": "6ecfcb8495e5b52dbbb606f895cdf0f6a6954b636a291633f505de34af5cd405",
    "status": "ok",
    "store_file": "raw/pfr_def/pfr_def_2026.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
-   "columns": 9,
+   "as_of": "2026-12-26T06:58:05Z",
+   "columns": 8,
    "key_missing_cols": [],
    "key_nulls": {
     "game_id": 0,
     "official_id": 0
    },
-   "rows": 22012,
+   "rows": 55303,
    "season": null,
    "source": "officials",
-   "source_bytes": 150096,
-   "source_etag": "\"0x8DF08E81B6F3C35\"",
-   "source_last_modified": "Wed, 02 Sep 2026 11:48:29 GMT",
-   "source_sha256": "fec0532a78c81027c2e2e73a077bc332147f473b8377ae39e8302e2bfe42e7c9",
+   "source_bytes": 238302,
+   "source_etag": "\"0x8DF62A8B8315C14\"",
+   "source_last_modified": "Fri, 25 Dec 2026 17:01:29 GMT",
+   "source_sha256": "ffb3168a31b3c3dd527eb4ac3519fe8f72b89f4c48d7246798da04e5c896304c",
    "status": "ok",
-   "store_file": "raw/officials/officials_20261202T071737Z.parquet",
+   "store_file": "raw/officials/officials_20261226T065805Z.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/officials/officials.parquet"
   },
   {
-   "as_of": "2026-12-02T07:17:37Z",
+   "as_of": "2026-12-26T06:58:05Z",
    "columns": 46,
    "key_missing_cols": [],
    "key_nulls": {
@@ -3351,12 +3351,12 @@
    "rows": 7548,
    "season": null,
    "source": "schedules",
-   "source_bytes": 524793,
-   "source_etag": "\"0x8DF5044205835AB\"",
-   "source_last_modified": "Wed, 02 Dec 2026 07:16:04 GMT",
-   "source_sha256": "1ed72304393a9019cf3310d769513d70f8a662d38bab85e2b6eaa329c0de8e48",
+   "source_bytes": 524902,
+   "source_etag": "\"0x8DF631BE85266A2\"",
+   "source_last_modified": "Sat, 26 Dec 2026 06:46:02 GMT",
+   "source_sha256": "3e76e7620dd06a621336ef2ea2a11e71e33720be5f8fa7360c63dc842274094a",
    "status": "ok",
-   "store_file": "raw/schedules/schedules_20261202T071737Z.parquet",
+   "store_file": "raw/schedules/schedules_20261226T065805Z.parquet",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet"
   }
  ],
