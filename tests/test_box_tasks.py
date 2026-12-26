@@ -41,7 +41,8 @@ def test_only_capture_install_can_change_the_box():
     own = {"props_shape_orders_install", "props_shape_orders_uninstall", "board_engines_install",     # W167.2, W168.1; kept off the set below, which the W159.5 patches use as context
            "scorer_rest_install", "scorer_rest_uninstall",
            "nba_inplay_install", "nba_inplay_lineups_install", "nba_inplay_uninstall",                                             # W175.4
-           "nba_late_reprice_install", "nba_late_reprice_uninstall", "engine_vs_kalshi_nightly_install", "engine_vs_kalshi_nightly_uninstall"}   # W178.4
+           "nba_late_reprice_install", "nba_late_reprice_uninstall", "engine_vs_kalshi_nightly_install", "engine_vs_kalshi_nightly_uninstall",   # W178.4
+           "fills_back_install", "fills_back_uninstall"}   # W183.6, not run
     assert own <= writers
     writers -= own
     assert writers == {"parlay_log_install", "parlay_log_uninstall",   # W182.5, not run

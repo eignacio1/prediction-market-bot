@@ -1803,3 +1803,18 @@ files = ["scripts/build_player_choices.py", "src/prediction_market_bot/decision_
 readers = ["src/prediction_market_bot/board_draws/challenger.py", "scripts/run_pot_of_gold.py", "scripts/run_parlay_log.py"]
 result = "12_EXPLORATORY/player_choices_183/RESULT_W183_3.md"
 next = ["football prop quotes as they settle", "accepted links refit on pairs from before November"]
+
+[[built]]
+id = "cost_in_choice"
+sport = "ALL"
+does = "What a bet costs to take and whether a resting bid fills, by sport, market, price and hours, and the choice after them"
+better = "no proven gain: picks change only by adding resting bids worth 0.04 to 0.3c an order (old map, 2025-26 quotes); nothing live reads it"
+verdict = "not proven"
+skills = []
+switch = []
+modules = []
+files = ["src/prediction_market_bot/decision_trees/arm_costs/choice_cost.py", "scripts/run_fills_back_nightly.py"]
+readers = []
+result = "12_EXPLORATORY/fills_back_183/RESULT_W183_6.md"
+next = ["every cell's arms priced after their own cost", "our own fills read back into the choice"]
+

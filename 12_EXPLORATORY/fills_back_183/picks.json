@@ -1,0 +1,134 @@
+{
+ "leaves_scored": {
+  "MLB": {
+   "unchanged": 7
+  },
+  "NBA": {
+   "unchanged": 48,
+   "no bet -> rest": 12
+  },
+  "NFL": {
+   "no bet -> rest": 10,
+   "unchanged": 51,
+   "same pick, rest instead of take": 2
+  },
+  "NHL": {
+   "unchanged": 31,
+   "no bet -> rest": 12,
+   "same pick, rest instead of take": 1,
+   "another arm -> take": 2
+  }
+ },
+ "differ_from_map_with_no_cost_at_all": {
+  "MLB": 0,
+  "NBA": 0,
+  "NFL": 0,
+  "NHL": 2
+ },
+ "new_resting_picks_cents_per_order": {
+  "NBA": [
+   12,
+   0.056,
+   0.162
+  ],
+  "NFL": [
+   10,
+   0.036,
+   0.066
+  ],
+  "NHL": [
+   14,
+   0.309,
+   2.453
+  ]
+ },
+ "slate": {
+  "date": "2026-04-10",
+  "markets": 108,
+  "changed": 25,
+  "bets_before": 74,
+  "bets_after": 99,
+  "one_game": [
+   {
+    "game": "26APR10BKNMIL",
+    "ticker": "KXNBASPREAD-26APR10BKNMIL-MIL1",
+    "band": "T3",
+    "mid": 0.785,
+    "was": "NO_BET",
+    "pick": "RIDE",
+    "how": "rest",
+    "cents_per_order": 0.035
+   },
+   {
+    "game": "26APR10BKNMIL",
+    "ticker": "KXNBASPREAD-26APR10BKNMIL-MIL10",
+    "band": "T3",
+    "mid": 0.485,
+    "was": "MODEL_FADE",
+    "pick": "MODEL_FADE",
+    "how": "take",
+    "cents_per_order": 0.977
+   },
+   {
+    "game": "26APR10BKNMIL",
+    "ticker": "KXNBASPREAD-26APR10BKNMIL-MIL4",
+    "band": "T3",
+    "mid": 0.705,
+    "was": "NO_BET",
+    "pick": "RIDE",
+    "how": "rest",
+    "cents_per_order": 0.035
+   },
+   {
+    "game": "26APR10BKNMIL",
+    "ticker": "KXNBATEAMTOTAL-26APR10BKNMIL-BKN103",
+    "band": "T3",
+    "mid": 0.475,
+    "was": "MOMENTUM",
+    "pick": "MOMENTUM",
+    "how": "take",
+    "cents_per_order": 0.712
+   },
+   {
+    "game": "26APR10BKNMIL",
+    "ticker": "KXNBATEAMTOTAL-26APR10BKNMIL-MIL121",
+    "band": "T3",
+    "mid": 0.255,
+    "was": "NO_BET",
+    "pick": "RIDE",
+    "how": "rest",
+    "cents_per_order": 0.027
+   },
+   {
+    "game": "26APR10BKNMIL",
+    "ticker": "KXNBATOTAL-26APR10BKNMIL-209",
+    "band": "T3",
+    "mid": 0.66,
+    "was": "MOMENTUM",
+    "pick": "MOMENTUM",
+    "how": "take",
+    "cents_per_order": 4.251
+   },
+   {
+    "game": "26APR10BKNMIL",
+    "ticker": "KXNBATOTAL-26APR10BKNMIL-224",
+    "band": "T3",
+    "mid": 0.345,
+    "was": "MOMENTUM",
+    "pick": "MOMENTUM",
+    "how": "take",
+    "cents_per_order": 4.251
+   },
+   {
+    "game": "26APR10BKNMIL",
+    "ticker": "KXNBATOTAL-26APR10BKNMIL-233",
+    "band": "T3",
+    "mid": 0.185,
+    "was": "MOMENTUM",
+    "pick": "MOMENTUM",
+    "how": "take",
+    "cents_per_order": 3.451
+   }
+  ]
+ }
+}
