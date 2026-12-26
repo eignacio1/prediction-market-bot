@@ -74,19 +74,20 @@ def one_game(job) -> list:
         S.DA.VP.LINK_KAPPA = kappa
     g = S.DA.nfl_game_draws(COND, gm["spread_line"], gm["total_line"], gm["home_team"], gm["away_team"], roster, gm["game_id"], ASOF,
                             n=N, seed=SEED, contract_cls=dict)
-    hits = {}
-    for e, legs in ents:
+    hits, who = {}, []
+    for i, (e, legs) in enumerate(ents):
+        who.append(e)
         v = g["players"].get((e.side, e.player, e.stat))
         if v is None:
             continue
         for line, p, y in legs:
-            hits[(e, line, p, y)] = np.asarray(v) >= line
+            hits[(i, line, p, y)] = np.asarray(v) >= line
     ek = defaultdict(list)
     for k in hits:
-        ek[(k[0].side, k[0].player, k[0].stat)].append(k)
+        ek[(who[k[0]].side, who[k[0]].player, who[k[0]].stat)].append(k)
     rows = []
     for ka, kb in itertools.combinations(list(ek), 2):
-        ea, eb = ek[ka][0][0], ek[kb][0][0]
+        ea, eb = who[ek[ka][0][0]], who[ek[kb][0][0]]
         c = classify(ea, eb)
         if c is None:
             continue
