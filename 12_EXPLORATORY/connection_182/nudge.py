@@ -26,7 +26,7 @@ JOINTS = {"over + star points": ("game total 230.5", "star points"), "winner + o
 
 
 def book(row):
-    g = B.build_game_draws(T._inp(row=row, seed=7), T._model(n=40000))
+    g = B.build_game_draws(T._inp(row=row, seed=7, usual_pts=(114.0, 114.0)), T._model(n=40000))
     out = {k: PR.price_leg(g, v)["p"] for k, v in LEGS.items()}
     for k, names in JOINTS.items():
         r = PR.price_joint(g, [LEGS[n] for n in names])
