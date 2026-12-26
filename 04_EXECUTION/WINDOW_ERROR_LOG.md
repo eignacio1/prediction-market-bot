@@ -1000,3 +1000,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** told Earl each cell would log a second decision on the shared game beside its own. The challenger has done that since W160.1. Only 20 of 365 tree choices read our price, so it changes almost nothing (W169.4: 0 of 13,203 rows). The approved fix is right; the mechanism the window gave for it was not.
 - **Also:** marked Muse wrong on Rams v Raiders 2022 from our own key; the key was wrong. And opened pages that put an approval card on Earl's screen, which he had asked not to get.
 - **Fix:** S-21 rewritten; `connection_map.py` counts tree choices that read our price; concepts in `12_EXPLORATORY/connection_182/CONCEPTS_183.md`. Grading uses pages that need no approval.
+
+## W184 - 2026-12-26 07:05Z (SW-12) - the short scan built to surface alarms hid a job that had failed three weeks running
+- **What:** `scan_brief.py` (12-24) kept only lines that start with an alarm word. "NFL Event Store: last=failure" was in the full scan every day and never in the brief, and checks that could not run from the cloud printed as nothing. Football priced on matchups through week 12. The same week the window read "NBA idle, no games" on Christmas and did not question it.
+- **Fix:** failed scheduled jobs and unrun checks print in the brief (`tests/test_scan_brief.py`); an arm whose schedule ends while a sibling has games is SILENT.

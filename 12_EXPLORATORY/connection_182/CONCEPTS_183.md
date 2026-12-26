@@ -63,3 +63,7 @@ One question for every area: **what reads this, and what does the bot do differe
 | 9 | **A result lands as a change, not a file.** Research, handoffs and memory end as a line the trees, board or brief read | a new window or terminal starts from the last win |
 
 **Proposed order:** the review is the window's job and comes first. Wave 183 joins the money path (1 to 8). Wave 184 joins what supports it (9, hygiene, and whatever the review turns up).
+
+---
+
+**The full review is done (12-26):** `REVIEW_2026-12-26.md` replaces the "First look" table above. Two changes to the concepts: concept 8 starts with settling the 7,653 shared-game rows, because without them nobody can say whether the new tree chooses better; and concept 2 must make pot of gold reachable, since the live tree cannot pick it today.

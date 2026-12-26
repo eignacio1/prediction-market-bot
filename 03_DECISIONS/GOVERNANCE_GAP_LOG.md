@@ -2159,3 +2159,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `nfl_event_store.yml` failed 12-08, 12-16 and 12-22 on "officials: 4 duplicate keys": one official listed in two jobs in four games from 2005 to 2016. The check runs before the matchup book is built, so `data/nfl/matchup_book_v3` stopped at week 12 while the v3 challenger and the board engine kept reading it. No alarm covers a failed GitHub job. `mlb_games_cache_sync.yml` has also failed twice a day since the season ended.
 **Fix (2026-12-26):** officials get a measured ceiling (0.02%); the MLB job runs in season months only. Build re-run by hand.
 **Close when:** the book holds every finished week and the session scan prints any scheduled GitHub job whose last run failed.
+
+### GG-2197 — the server's results, order books and frozen-test rows exist on one disk with no copy
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-26 · SW-12 whole-project review · **Pillar:** PROOF
+**What:** 7.0 GB `exp_output/` and 3.2 GB `logs/` on the box (disk_read 12-26 06:59Z). No backup in `deploy/`, `scripts/ops/`, the runtime registry or the ops documents; OBSERVABILITY.md puts one in "Phase 8". GG-206 raised it in August for one file. Rows logged before a game cannot be made again. Whether the provider keeps a snapshot is not visible from here.
+**Next:** a weekly compressed pull to the operator's Mac ($0), checked by restoring one file; first copy as its own small block.
+**Close when:** a dated copy exists off the box, one ledger has been restored from it and matched, and a missed copy is an alarm.
