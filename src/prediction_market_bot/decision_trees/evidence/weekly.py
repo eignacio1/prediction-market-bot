@@ -467,7 +467,7 @@ def read_back(rep: dict, out_dir: str) -> str:
     for p in sorted(glob.glob(os.path.join(out_dir, "????-??-??.json")), reverse=True):
         if os.path.basename(p)[:10] < stamp:
             with open(p, "r", encoding="utf-8") as fh:
-                before = json.load(fh)
+                before = json.load(fh)  # ledger-read-ok: one dated report of per-series summaries, not ledger rows
             break
     with open(os.path.join(out_dir, "lessons.jsonl"), "a", encoding="utf-8") as fh:  # append-only; newest `through` wins on read
         for row in week_lessons(rep, os.path.join(out_dir, f"{stamp}.json")):

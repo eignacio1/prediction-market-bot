@@ -123,7 +123,7 @@ def main(argv=None) -> int:
     ap.add_argument("--nhl", default=str(ROOT / "data" / "raw" / "nhl"))
     a = ap.parse_args(argv)
     if a.from_result:
-        n = write(from_result(Path(a.from_result).read_text(encoding="utf-8")), COMMITTED)
+        n = write(from_result(Path(a.from_result).read_text(encoding="utf-8")), COMMITTED)  # ledger-read-ok: one box task result file, summary lines only
         print(f"wrote {n} lessons to {COMMITTED}")
         return 0 if n else 1
 
