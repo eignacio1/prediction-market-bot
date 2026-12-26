@@ -542,11 +542,11 @@ END OF BLOCK
 
 ## Needs your decision
 
-> **Open 2026-12-25 (after Wave 181). Logging only: no orders, Kelly 0.**
-> 1. `PM_NBA_NO_REPORT_PRICE` with the refitted weights: the better NBA morning price.
-> 2. `board_near_start_install`: the second and third look at the board, every 10 minutes, one game at a time. Memory read first; NBA replayed, football and hockey not.
-> 3. NBA injury news = the "out" rows in Muse's lineups, marked "lineup source only" (the league's site refuses the server). The window recommends yes.
-> 4. `PM_NFL_AVAILABILITY`: football inactives into the player price.
+> **Nothing open.** Four switches from Wave 181 were put to Earl too early on 12-25 and withdrawn (15:54 PT: "Stop bringing me shit for approvals if the sequencing doesn't make sense for the deployment of them"). The window holds each until it can go live the same day:
+> - `board_near_start_install`: after 182.6 lands (it rewrites that runner's memory) and the server read clears; football and hockey replayed first.
+> - `PM_NBA_NO_REPORT_PRICE`: after 182.2 lands (it refits the same weights). One change, not two.
+> - Muse "out" rows as NBA injury news: after the news copy job is on and seen working, and the reader is built.
+> - `PM_NFL_AVAILABILITY`: after inactives reach the server before kickoff (181.7: today they usually arrive after it) and 182.6 makes room.
 
 > **Ruled 2026-12-25 11:13 PT: "Yes to both"** (the window proposed item 0 as one question and items 1 to 5 as the other; he approved). Logging only: no orders, Kelly 0. Memory first, one at a time; a switch counts as on only when a server read shows it used on a row.
 > 0. `nba_late_reprice_install` (an install, so by name): prices each NBA game again when its injury report changes, 9 AM to 7 PM Pacific. Without it the better NBA price you approved is not used at all, because both daily runs come before the first report. The window reads memory first (Mac 46 MB for the pricing step; server not measured).

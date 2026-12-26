@@ -948,3 +948,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W172 - 2026-12-25 23:55Z (SW-12) - draft Wave 182 had two design faults, caught before sending
 - **What:** 182.3 would have written a second football row into the file two demo order jobs read by ticker; 182.1's power held only if its tree bet two thirds of all quotes.
 - **Fix:** own file with a test; 182.1 now judges a question the sample can settle, with a planted check run by the window. Caught by the auditor and the first-hour rule.
+
+## W173 - 2026-12-25 23:55Z (SW-12) - four approvals put to Earl that could not be deployed
+- **What:** two were about to be changed by blocks sent in the same message (182.2, 182.6), one had no reader, one gets its input after kickoff. The earlier three approved on 12-25 11:13 PT are still off for memory: same fault.
+- **Fix:** rule 8: an approval reaches him only when a yes can go live the same day. The four are withdrawn and held with their conditions.
