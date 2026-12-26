@@ -254,6 +254,12 @@ def rows_through(rows: Mapping) -> str:
     return Date.fromordinal(int(rows["day"].max())).isoformat()
 
 
+def usual_pace(now: Mapping, team: str, day: int, min_games: int = 10) -> Optional[float]:
+    """The team's mean possessions per 48 this season before ``day``, or None under ``min_games``."""
+    v = [p for t, d, p in zip(now["team"], now["day"], now["pace"]) if t == team and d < day]
+    return sum(v) / len(v) if len(v) >= min_games else None
+
+
 def correction(ref: Mapping, frame, ids: Mapping, box: Mapping, code, player_rows: Mapping, tonight: Mapping, rates: Mapping,
                game_date: str, home: str, away: str, today: float) -> tuple:
     """(points to add to today's total, the game's pieces). ``frame``: the current-season team-game table; ``ids``: {abbr: team id};
@@ -268,4 +274,5 @@ def correction(ref: Mapping, frame, ids: Mapping, box: Mapping, code, player_row
     if got is None:
         raise ValueError("too little history, or a team the history does not know")
     got["rows_through"] = rows_through(rows)
+    got["usual_pace"] = [usual_pace(now, t, day_of(game_date)) for t in (home, away)]     # W183.1
     return ref["weight"] * (got["total"] - today), got

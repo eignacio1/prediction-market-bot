@@ -88,6 +88,7 @@ class GameInputs:
     stamps: Mapping[str, tuple]           # input name -> (source, datetime the input was observed through)
     seed: Optional[int] = None            # W177.1: the late re-price keeps the first build's seed, so only the news moves the price
     usual_pts: Optional[tuple] = None     # GG-2192: (home, away) mean points so far this season; None = players keep their own means
+    pace: Optional[tuple] = None          # W183.1: (game possessions, home usual, away usual), only with PM_NBA_PACE_FOLLOW on
 
 
 def team_means(model: MeansModel, inp: MeansInput):
@@ -168,7 +169,9 @@ def build_game_draws(inp: GameInputs, model: MeansModel, joint_version: str = J.
     ros_h = replace(inp.home_roster, team_mean_pts=(t + m) / 2.0)        # pace is T / the engine's own mean, not a trailing average
     ros_a = replace(inp.away_roster, team_mean_pts=(t - m) / 2.0)
     if inp.usual_pts is not None:                                        # GG-2192: the game's level reaches the players
-        ros_h, ros_a = FG.follow(ros_h, ros_h.team_mean_pts, inp.usual_pts[0]), FG.follow(ros_a, ros_a.team_mean_pts, inp.usual_pts[1])
+        ph, pa = (None, None) if inp.pace is None else ((inp.pace[0], inp.pace[1]), (inp.pace[0], inp.pace[2]))
+        ros_h = FG.follow(ros_h, ros_h.team_mean_pts, inp.usual_pts[0], ph)
+        ros_a = FG.follow(ros_a, ros_a.team_mean_pts, inp.usual_pts[1], pa)
     jd = {}
     for side, ros, pts, opp, opp_ros in (("home", ros_h, h, a, ros_a), ("away", ros_a, a, h, ros_h)):
         d = J.simulate_team(pts, margin_abs, ros, rng, model.joint, opp_pts=opp, opp_mean_pts=opp_ros.team_mean_pts)
@@ -181,6 +184,8 @@ def build_game_draws(inp: GameInputs, model: MeansModel, joint_version: str = J.
     stamp["mean_margin_total"] = f"{m:.4f} / {t:.4f}"
     if inp.usual_pts is not None:
         stamp["players_follow_game"] = f"{FG.VERSION} {FG.ratio(ros_h.team_mean_pts, inp.usual_pts[0]):.3f} / {FG.ratio(ros_a.team_mean_pts, inp.usual_pts[1]):.3f} @ {inp.as_of.isoformat()}"
+        if inp.pace is not None:
+            stamp["players_follow_game"] = f"{FG.PACE_VERSION} poss {inp.pace[0]:.1f} (usual {inp.pace[1]} / {inp.pace[2]}) + {stamp['players_follow_game']}"
     if periods is not None:
         stamp["periods"] = f"{R.MODEL_ID} table {R.table_id(R.load_table())}"
     return from_nba(h, a, {"home": (inp.home_names, jd["home"]), "away": (inp.away_names, jd["away"])}, seed=seed, model_id=MODEL_ID,
