@@ -53,7 +53,7 @@ The bar was 150 MB and under 1 MB a night: met on replay.
 **Read "priced" and "unproven" with the number of games.** Most tickets on these nights take each leg from a different game, where our price
 is just the product:
 - Of the priced rows, only 6 of 55 NFL, 2 of 8 NBA and 0 of 12 NHL are same-game pairs, so only those use a link.
-- Three- and four-leg rows from different games say "unproven" (NFL 44 + 36, NBA 22 + 12, NHL 13 + 5). Our number on them is the product.
+- Three- and four-leg rows from different games say "unproven" (NFL 45 + 36, NBA 22 + 13, NHL 13 + 5). Our number on them is the product.
 - No three-leg set in these nights met the new same-game rule. It is covered by tests, not by the replay.
 
 So nothing here says what buyers overpay. That needs a month of rows.
@@ -65,7 +65,8 @@ not tag a row with a band: the row has the time, and banding is left to the read
 
 ## Install
 `parlay_log_install` (with `parlay_log_install_readback`, `parlay_log_uninstall`), 09:50Z daily, registry row paused. **The disk gate
-would refuse it today:** the server is at 77% disk and growing about 0.5 points a day, against an 80% gate projected over 30 days (GG-2049).
+would refuse it today:** at the last read (12-22) the server was at 77% disk, growing 0.5 points a day: about 92% in 30 days against the 80%
+gate (GG-2049).
 The runner itself adds under 30 MB a month.
 
 ## Not verified
