@@ -28,3 +28,38 @@ So joining a better game to these trees would move nothing. The trees have to as
 **For Earl**
 1. Who leads. Proposed: the new tree runs beside the old one for one full slate in each sport, then leads the demo orders. The old one keeps logging untouched for the frozen tests.
 2. Anything here that isn't what he meant by fitting the pieces together.
+
+---
+
+# Scope widened by Earl, 12-25 22:01 PT: every area, "holistic in scope, specific in function, intentional in design"
+
+One question for every area: **what reads this, and what does the bot do differently because of it?** Verdicts: KEEP (already builds), JOIN (good work, not connected), FIX (the link itself is wrong). First look only; the full review confirms or changes each one. Nothing is retired without Earl's words.
+
+| Area | First look | Evidence |
+|---|---|---|
+| Infrastructure, operations | KEEP | every job is registered and CI refuses one that is not |
+| Tests, code reproducibility | KEEP | 10 of 11 files in folder 06 are read by code or tests; the pre-push check and CI run on every change |
+| Risk limits, kill switch | KEEP | one risk module sits under the order paths |
+| Settling bets, audit log | KEEP as records | settled; nothing learns from them (see post-bet) |
+| Foundation | FIX, started | NBA players fixed 12-25; football next |
+| Strategic routing | FIX | the files the trees decide from last changed 11-05 to 11-18; 20 of 365 choices read our price; football's choices failed their test, were held from orders 11-17 (Earl approved) and were never replaced: 35,188 rows skipped; NBA and NHL held since 12-23 |
+| Quant, calculation | JOIN | 14 of 36 modules reach anything that runs; the module that lets cells share what they learn is used only by the fill model |
+| Execution | JOIN | orders and fills are recorded; 0 of 5 order streams change a tree |
+| Sizing | JOIN | 34,671 rows sized to zero by caps since 11-06 (most on one game's cap); game orders and prop orders keep separate caps |
+| Post-bet assessment | JOIN | attribution and fill reports write reports; none writes a file the trees read |
+| Research, experiments | JOIN | 7 of the board's 16 proven gains are switched on; the rest live in result files |
+| Memory, handoff | JOIN | 1,175 files; 7 are read by any script |
+| Admin, spec, governance, decisions | REVIEW | decisions and gaps are enforced by checks; many older files are read by nobody |
+| Security, integration, codebase hygiene | REVIEW | not looked at yet beyond file counts |
+
+"Read by" counts are by file name: a rough first pass that undercounts files read by pattern.
+
+**Added to the concepts**
+
+| # | Concept | What the bot does differently |
+|---|---|---|
+| 7 | **One book for risk.** Game orders, props and parlays on the same game share one budget, sized by how sure the game is | the best structure gets the stake, not whichever job ran first |
+| 8 | **Every settled bet teaches** (joins 6). Was it the price, the choice, the fill or the size? The answer goes back to that link | the next night starts from the last one |
+| 9 | **A result lands as a change, not a file.** Research, handoffs and memory end as a line the trees, board or brief read | a new window or terminal starts from the last win |
+
+**Proposed order:** the review is the window's job and comes first. Wave 183 joins the money path (1 to 8). Wave 184 joins what supports it (9, hygiene, and whatever the review turns up).
