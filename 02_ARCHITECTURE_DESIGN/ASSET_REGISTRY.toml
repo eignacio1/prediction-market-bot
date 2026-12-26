@@ -1720,3 +1720,17 @@ files = ["src/prediction_market_bot/run_t4_mlb_live.py"]
 readers = ["deploy/t4-mlb.service"]
 result = "02_ARCHITECTURE_DESIGN/EXECUTION_BANDS.md"
 next = ["the new baseball price as its start"]
+
+[[built]]
+id = "board_low_mem"
+sport = "ALL"
+does = "Switch that lets the board run (draws and facts) keep less in memory, same rows"
+better = "Mac only: hockey players 298.5 to 147.3 MB, facts 161/191/182 to 102/110/139 MB (NBA/NHL/NFL); server not measured"
+verdict = "not proven"
+skills = []
+switch = ["PM_BOARD_LOW_MEM"]
+modules = []
+files = ["scripts/run_board_engines.py", "scripts/run_board_challenger.py", "scripts/board_draws_produce.py"]
+readers = []
+result = "12_EXPLORATORY/server_room_182/RESULT_W182_6.md"
+next = ["in-game jobs that hit the same memory wall"]

@@ -2136,3 +2136,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `joint.simulate_team` hands every extra expected team point to the bench bucket (`uncovered = team_mean_pts - named`), and `box_sources.py` / `who_plays.py` pass each player's own average whatever the game. Pace +3 a team moves the game total 11 to 14c and the star's points -0.7c. On 5,831 real games points follow the team's expected points at 0.80 [0.71, 0.89], rebounds 0.47 [0.36, 0.58], assists 0.92 [0.79, 1.04] (in-sample, seasons already opened: a diagnosis, not a verdict). A better team price cannot reach a player price or a same-game parlay. Football, hockey and baseball not checked yet.
 **Fix:** S-20. `12_EXPLORATORY/connection_182/`.
 **Close when:** a nudge test covers every sport's game and passes.
+
+### GG-2193 — the paused baseball in-game loop still holds memory on the server
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · W182.6 · **Pillar:** PLUMBING (RUNNING R1)
+**What:** `t4-mlb.service` is `paused` in the registry since 2026-12-09 (operator-approved 12-08 22:14 PT), but the `t4_mlb_stop` box task has no request and no result file, and `run_t4_mlb_live.py` is in the 12-24 memory sample at 46 to 114 MB. The pause changes what the deploy scripts print; it does not stop the process. Box not inspected directly.
+**Fix:** the window files `t4_mlb_stop` (outside 16Z-04Z) and reads the result.
+**Close when:** the box readback shows the service inactive and disabled.
