@@ -42,6 +42,8 @@ Added while writing the code, before the first run (all make the set of choices 
 For an order from any of the five streams (resting bids included): the open legs of its game across all streams; refused if phi >= 0.8 with
 one of them (same opinion), or if the game's worst-1% loss after it passes `game_limit_usd` ($5, order_permit_tests.toml, unchanged) and
 rises. It logs what one budget would have allowed. It never changes what is sent. Stakes only cut, Kelly 0.
+Added when coded (nothing had been logged): an order the budget itself refused is not counted as open for the next one. Parlays have no
+order stream among the five; a ticker that cannot be priced is logged `not_priced`.
 
 ## The bar, and how it is read
 W173.5's nights (NBA and NHL game lines; NFL reported apart). Judged number: mean over nights of (1-in-100 loss / staked), night correlation

@@ -11,6 +11,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
+import numpy as np
+
 from prediction_market_bot.c4_risk_engine import slate_exposure as se
 from prediction_market_bot.decision_trees import evidence_gate as eg
 
@@ -137,3 +139,35 @@ def decide(stream: str, order: Dict[str, Any], config: Dict[str, Any], family: S
     if after > config["game_limit_usd"] + 1e-9 and after > before + 1e-9:
         return Permit(NONE, f"game limit: worst 1% {after:.2f} over {config['game_limit_usd']:.2f}", test_id, names, game, round(after, 2))
     return Permit(kind, reason, test_id, names, game, round(after, 2))
+
+
+SAME_BET_PHI = 0.8  # structures_183/SPEC.md: (1 + phi) / 2 = 90% of the variance of the same bet twice
+
+
+def one_budget(order: Dict[str, Any], open_legs: Sequence[dict], limit_usd: float, n: int = 20000) -> Dict[str, Any]:
+    """W183.5: would ONE budget for the whole game, all streams together, take this order? Pure; it only cuts, and is only logged.
+
+    Refused: the order is an opinion an open leg already holds, or the game's worst 1% passes ``limit_usd`` and rises. A pair whose link
+    is not measured is never called the same bet; ``slate_exposure`` prices it as fully linked against us inside the worst case."""
+    leg = make_leg(order.get("ticker"), order.get("side"), order.get("price_yes"), order.get("stake_usd"))
+    if leg is None:
+        return {"allow": False, "reason": "not_priced:ticker_side_price_or_stake"}
+    game = se.game_key(leg["ticker"])
+    raw = [o for o in open_legs if se.game_key(o.get("ticker")) == game]
+    same = [x for x in (make_leg(o.get("ticker"), o.get("side"), o.get("price_yes"), o.get("stake_usd")) for o in raw) if x]
+    out: Dict[str, Any] = {"game": game, "open_legs": len(raw)}
+    if len(same) != len(raw):
+        return {**out, "allow": False, "reason": "not_priced:an_open_order_on_this_game"}
+    before = se.game_worst_usd(same, n) if same else 0.0
+    after = se.game_worst_usd(same + [leg], n)
+    out.update(game_worst_before_usd=round(before, 2), game_worst_after_usd=round(after, 2))
+    if same:
+        w = se.win_matrix(same + [leg], n, 0.0).astype(float)
+        for i, o in enumerate(same):
+            if se.link_missing(o["ticker"], leg["ticker"]) or not (w[i].std() > 0 and w[-1].std() > 0):
+                continue
+            if np.corrcoef(w[i], w[-1])[0, 1] >= SAME_BET_PHI:
+                return {**out, "allow": False, "reason": "same_bet_twice", "same_as": o["ticker"] + " " + o["side"]}
+    if after > limit_usd + 1e-9 and after > before + 1e-9:
+        return {**out, "allow": False, "reason": "game_budget"}
+    return {**out, "allow": True, "reason": "inside_the_game_budget"}

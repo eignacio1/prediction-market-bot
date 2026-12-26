@@ -23,6 +23,7 @@ from prediction_market_bot.decision_trees import order_permit as op
 
 SWITCH_ENV = "PM_ORDER_PERMIT"
 OFF, LOG, ON = "off", "log", "on"
+BUDGET_ENV = "PM_ONE_BUDGET"  # W183.5: log (anything else is off). There is no "on": it never changes what is sent.
 HERE = Path(__file__).parent
 CONFIG_PATH = HERE / "order_permit_tests.toml"
 EVIDENCE_PATH = HERE / "order_permit_evidence.json"  # absent today: no leaf is proven (W173.7)
@@ -40,6 +41,36 @@ def mode() -> str:
 
 def permit_log_path() -> Path:
     return pol.log_path().parent / "order_permit" / "permits.jsonl"
+
+
+def budget_log_path() -> Path:
+    return pol.log_path().parent / "order_permit" / "one_budget.jsonl"
+
+
+def log_one_budget(stream: str, order: Dict[str, Any], now: datetime) -> None:
+    """W183.5: write what one budget a game would have said. Returns nothing and never raises: no caller can act on it."""
+    try:
+        if str(pol.switch_value(BUDGET_ENV) or "").strip().lower() != LOG:
+            return
+        entry = {"ts": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "stream": stream, **{k: order[k] for k in CARRIED if k in order},
+                 **{k: order.get(k) for k in ("side", "price_yes", "stake_usd")}}
+        try:
+            with CONFIG_PATH.open("rb") as fh:
+                limit = op.load_config(tomllib.load(fh))["game_limit_usd"]
+            game = se.game_key(order.get("ticker"))
+            # "open" is what the budget itself let through: an order it refused is not held against the next one
+            cut = {(r.get("stream"), r.get("ticker"), r.get("side"))
+                   for r in _rows(budget_log_path(), game.split("|", 1)[1] if game else "") if r.get("allow") is False}
+            legs = [o for o in (open_legs(game) if game else []) if (o["stream"], o["ticker"], o["side"]) not in cut]
+            entry.update(op.one_budget(order, legs, limit))
+        except Exception as e:  # noqa: BLE001
+            entry.update(allow=None, reason="budget_error:" + type(e).__name__)
+        path = budget_log_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a") as fh:
+            fh.write(json.dumps(entry, default=str) + "\n")
+    except Exception:  # noqa: BLE001 - a log-only reading must never touch an order
+        return
 
 
 def order_logs() -> Dict[str, Path]:
@@ -109,6 +140,7 @@ def _write(entry: dict) -> None:
 
 def check(stream: str, order: Dict[str, Any], now: datetime) -> Tuple[bool, str]:
     """The one call before a submit: (send the order?, why). Never raises."""
+    log_one_budget(stream, order, now)
     try:
         m = mode()
     except Exception as e:  # noqa: BLE001 - an unreadable switch cannot be assumed off

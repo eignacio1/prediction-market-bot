@@ -1789,3 +1789,31 @@ files = ["scripts/run_board_engines.py", "scripts/run_board_challenger.py", "scr
 readers = []
 result = "12_EXPLORATORY/server_room_182/RESULT_W182_6.md"
 next = ["in-game jobs that hit the same memory wall"]
+
+[[built]]
+id = "game_structures"
+sport = "ALL"
+does = "Lays one view of a game out as every bet that could express it and picks up to three; refused ones carry the reason"
+better = "bets a game 32.5 to 1.8 on replay; bad night per unit staked 0.44 against 0.31 for the existing same-game cut: bar not met"
+verdict = "failed"
+skills = ["links"]
+switch = []
+modules = []
+files = ["src/prediction_market_bot/decision_trees/structures.py"]
+readers = []
+result = "12_EXPLORATORY/structures_183/RESULT_W183_5.md"
+next = ["a combo quote, so multi-leg structures can be bought", "the tree, as one choice per game"]
+
+[[built]]
+id = "one_budget"
+sport = "ALL"
+does = "Logs what one budget a game across all order streams would have allowed"
+better = "not measured on live orders; off"
+verdict = "tool"
+skills = []
+switch = ["PM_ONE_BUDGET"]
+modules = []
+files = ["src/prediction_market_bot/decision_trees/order_permit.py", "src/prediction_market_bot/decision_trees/order_permit_io.py"]
+readers = ["src/prediction_market_bot/decision_trees/order_permit_io.py"]
+result = "12_EXPLORATORY/structures_183/RESULT_W183_5.md"
+next = ["join the five stream caps (window)"]
