@@ -59,3 +59,4 @@ Frozen tests and their logs, `live_v3.py`, `v3_params.json`, `leaf_map.json`, an
 ## Amendments
 
 - **2026-12-25, before any price or result join.** Shuffle check: the block says "within a stat and price tier by night"; the line above dropped "by night". Settlement is permuted within (date, stat, price tier).
+- **2026-12-25 16:14 PT, operator add-on (16:05 and 16:07 PT), before any price or result join.** "this price is too new to be judged against the market." The weight and the tree become description; steps 5 and 7 only if time is left. **No verdict on our price is written and nothing in the build stops or turns on either number**; the "Bar" above is withdrawn. New bar: A (the ruler file) and B (where we are wrong and why) delivered, C (team sums against our team price) answered. If time runs short: cut D, then steps 5 and 7. The result opens with the build list from B, C and D in order of points gained.
