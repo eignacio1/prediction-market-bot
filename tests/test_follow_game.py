@@ -3,7 +3,7 @@ from datetime import timedelta
 
 import pandas as pd
 
-import test_w160_2a_nba_board_draws as T
+from tests import test_w160_2a_nba_board_draws as T
 from prediction_market_bot.nba_engine import board_draws_nba as B, follow_game as FG
 
 

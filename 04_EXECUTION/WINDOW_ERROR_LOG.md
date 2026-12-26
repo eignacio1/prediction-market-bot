@@ -987,3 +987,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** W74 (SW-10) says cohesion is wired, not reported. Tonight the window's first answer was a map. SW-11's written advice to this window was "switch on what's already built before building more"; Waves 171 to 182 mostly built more, OFF.
 - **Cause:** a block may finish at "passed, off", and a new window inherits documents instead of one running thing to change.
 - **Fix:** open, with Earl: a block is finished only when the running decision has changed.
+
+## W181 - 2026-12-26 02:10Z (SW-12) - pushed a test CI could not load
+- **What:** `tests/test_follow_game.py` imported a sibling by bare name. The window's shell had `tests` on PYTHONPATH, so prepush said CLEAN and the full suite failed on main (605464ff6). The fix it tests was sound.
+- **Fix:** the import, and `prepush_check.py` now runs everything on CI's path whatever the shell holds.
