@@ -216,7 +216,11 @@ def test_two_theses_added_on_two_branches_both_survive():
 
 
 def test_two_blocks_rewriting_the_last_reviewed_line_is_not_a_clash():
-    import land_wave as lw
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("land_wave", SCRIPT)
+    lw = importlib.util.module_from_spec(sp)
+    sys.modules["land_wave"] = lw
+    sp.loader.exec_module(lw)
     base = "# T\n\n**Last reviewed:** old\nbody\n| a |\n"
     ours, theirs = base.replace("old", "W182.2"), base.replace("old", "W182.4") + "| b |\n"
     got = lw.merge_both("x.md", ours, base, theirs, allow_edits=False)
