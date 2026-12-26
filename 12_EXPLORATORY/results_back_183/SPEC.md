@@ -29,4 +29,4 @@ The row judged is the FIRST pre-start row per (ticker, price version): what we s
 - Band and horizon within a night: T1 and T2 rows of one game share one result.
 
 ## Built here
-`attribution.py` (pure), `lessons_from_results.py`, `decision_trees/lessons/{game,information}.jsonl`, `tests/test_results_go_back.py`, a box job and its installer (not run), and `evidence/weekly.py` writing its look as count lessons plus one changed-since line.
+`attribution.py` (pure), `scripts/results_back.py`, `decision_trees/lessons/{game,information}.jsonl`, `tests/test_results_go_back.py`, a box job and its installer (not run), and `evidence/weekly.py` writing its look as count lessons plus one changed-since line.

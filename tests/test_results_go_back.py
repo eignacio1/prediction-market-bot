@@ -5,9 +5,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "12_EXPLORATORY" / "results_back_183"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import attribution as A  # noqa: E402
-import lessons_from_results as J  # noqa: E402
+import results_back as J  # noqa: E402
 from prediction_market_bot.decision_trees.one_machine import check_lesson, load_lessons  # noqa: E402
 
 TEAMS = ("BOSWAS", "LALGSW", "NYKMIA", "DENPHX")
@@ -112,13 +113,16 @@ def test_the_installer_adds_one_line_refuses_without_memory_and_undoes_itself():
     assert I.uninstall(read=rd, write=wr, backup=lambda c: "b") == 0 and cron["t"] == "0 1 * * * echo a\n"
 
 
-def test_weekly_look_is_read_back_as_lessons_and_one_line():
+def test_weekly_look_is_read_back_as_lessons_and_one_line(tmp_path):
+    import json
     from prediction_market_bot.decision_trees.evidence import weekly as W
     from prediction_market_bot.decision_trees.one_machine import check_lesson
-    rep = {"cut_utc": "2026-12-22T10:00:00Z", "earned": [], "lost": [],
-           "series": {"NBA|board": {"leaves_with_arm": 2, "games_total": 30}, "NHL|v1": {"leaves_with_arm": 0, "games_total": 0}}}
-    rows = W.week_lessons(rep, "r.json")
+    def rep(cut, rows, armed):
+        return {"cut_utc": cut, "rows_loaded": rows, "earned": [], "lost": [],
+                "series": {"NBA|board": {"leaves_with_arm": armed, "games_total": 30}, "NHL|v1": {"leaves_with_arm": 0, "games_total": 0}}}
+    (tmp_path / "2026-12-15.json").write_text(json.dumps(rep("2026-12-15T10:00:00Z", 10, 3)))
+    line = W.read_back(rep("2026-12-22T10:00:00Z", 14, 2), str(tmp_path))
+    assert "rows loaded 14 (+4)" in line and "arm 2 (-1)" in line and "net" not in line
+    rows = [json.loads(x) for x in (tmp_path / "lessons.jsonl").read_text().splitlines()]
     assert [(r["sport"], r["name"], r["value"]) for r in rows] == [("NBA", "evidence_leaves_with_arm:board", 2)]
     assert not check_lesson(rows[0])
-    line = W.changed_line(rep, {"rows": 10, "games": 25, "armed": 3}, {"rows": 14, "games": 30, "armed": 2})
-    assert "rows loaded 14 (+4)" in line and "arm 2 (-1)" in line and "net" not in line

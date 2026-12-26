@@ -24,7 +24,7 @@ Before the run: 7,653 logged, 0 settled (06:26Z read). The ledger grew in betwee
 - Job `scripts/results_back.py` (daily 11:20Z once installed): settle, split, write, `ALARM` and exit 1 if it wrote no lesson. Installer prepared, **not run**.
 
 ## Not there
-- The two committed files `decision_trees/lessons/{game,information}.jsonl`: the box run prints the rows, `lessons_from_results.py --from-result <result.md>` writes them.
+- The two committed files `decision_trees/lessons/{game,information}.jsonl`: the box run prints the rows, `scripts/results_back.py --from-result <result.md>` writes them.
 - Largest link by sport, last week's slate by link, which cells move and by how much: all printed by that run.
 - Ten lessons with errors: shown only on made-up rows.
 - Box memory: not measured (76 MB peak on a Mac, 8,000 made-up rows; cap 250 MB; the run prints `peak_mb`).

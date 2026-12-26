@@ -415,10 +415,6 @@ def run(shadow_dir: str, nhl_dir: str, out_dir: str, now: Optional[datetime] = N
     report["missed_looks"] = [k for k in expected if k not in looks_present]  # a week with no settled rows: reported, never filled
     if EXCLUDED_OWN_ARM:  # W149.3: only when non-empty, so a corpus with no excluded legacy rows reports byte-identically to before
         report["candidate_rows_excluded_own_arm_unknown"] = dict(sorted(EXCLUDED_OWN_ARM.items()))
-    now_counts = {"rows": report["rows_loaded"], "games": sum(r["games_total"] for n, r in report["series"].items() if n.endswith("|" + BOARD)),
-                  "armed": sum(r["leaves_with_arm"] for r in report["series"].values())}
-    report["changed"] = changed_line(report, top.get("last_counts") or {}, now_counts)
-    top["last_counts"] = now_counts
     top["routes"] = prev_routes
     top["last_look"] = upto - 1  # every complete week up to the cut was taken (a week with no rows is reported in missed_looks)
     report["leaders"] = sorted((dict(e, series=n) for n, r in report["series"].items() for e in r["e_leaders"]),
@@ -429,9 +425,6 @@ def run(shadow_dir: str, nhl_dir: str, out_dir: str, now: Optional[datetime] = N
         json.dump(report, fh, indent=1, sort_keys=True)
     with open(os.path.join(out_dir, f"{stamp}.md"), "w", encoding="utf-8") as fh:
         fh.write(summary(report))
-    with open(os.path.join(out_dir, "lessons.jsonl"), "a", encoding="utf-8") as fh:  # append-only; newest `through` wins on read
-        for row in week_lessons(report, os.path.join(out_dir, f"{stamp}.json")):
-            fh.write(json.dumps(row, sort_keys=True) + "\n")
     save_state(state_path, top)  # last: a crash before this leaves the previous state, so the look reruns, never half-applies
     return report
 
@@ -450,14 +443,36 @@ def week_lessons(rep: dict, source: str) -> List[dict]:
     return out
 
 
-def changed_line(rep: dict, before: dict, now: dict) -> str:
-    """One line: what moved since the last look taken. Row counts and evidence state only."""
+def _counts(rep: dict) -> dict:
+    return {"rows": rep["rows_loaded"], "games": sum(r["games_total"] for n, r in rep["series"].items() if n.endswith("|" + BOARD)),
+            "armed": sum(r["leaves_with_arm"] for r in rep["series"].values())}
+
+
+def changed_line(rep: dict, before: Optional[dict]) -> str:
+    """One line: what moved since the last look taken (`before` = its report). Row counts and evidence state only."""
+    now = _counts(rep)
     if not before:
-        return (f"First counted look: {now['rows']} rows loaded, {now['games']} games, {now['armed']} leaves with an arm; "
+        return (f"First look on file: {now['rows']} rows loaded, {now['games']} games, {now['armed']} leaves with an arm; "
                 "nothing earlier to compare.")
-    return (f"Since last look: rows loaded {now['rows']} ({now['rows'] - before['rows']:+d}), games {now['games']} "
-            f"({now['games'] - before['games']:+d}), leaves with an arm {now['armed']} ({now['armed'] - before['armed']:+d}); "
+    old = _counts(before)
+    return (f"Since last look: rows loaded {now['rows']} ({now['rows'] - old['rows']:+d}), games {now['games']} "
+            f"({now['games'] - old['games']:+d}), leaves with an arm {now['armed']} ({now['armed'] - old['armed']:+d}); "
             f"earned {len(rep['earned'])}, back to no bet {len(rep['lost'])}.")
+
+
+def read_back(rep: dict, out_dir: str) -> str:
+    """The look's reader: appends its count lessons to <out_dir>/lessons.jsonl and returns the changed-since line."""
+    stamp = rep["cut_utc"][:10]
+    before = None
+    for p in sorted(glob.glob(os.path.join(out_dir, "????-??-??.json")), reverse=True):
+        if os.path.basename(p)[:10] < stamp:
+            with open(p, "r", encoding="utf-8") as fh:
+                before = json.load(fh)
+            break
+    with open(os.path.join(out_dir, "lessons.jsonl"), "a", encoding="utf-8") as fh:  # append-only; newest `through` wins on read
+        for row in week_lessons(rep, os.path.join(out_dir, f"{stamp}.json")):
+            fh.write(json.dumps(row, sort_keys=True) + "\n")
+    return changed_line(rep, before)
 
 
 def summary(rep: dict) -> str:
@@ -467,8 +482,6 @@ def summary(rep: dict) -> str:
     L.append(f"Looks scored: {rep['looks_scored'] or 'none (no new settled rows)'}"
              + (f" · missed (no settled rows): {rep['missed_looks']}" if rep["missed_looks"] else "")
              + (" · CATCH-UP: more than one week since the last look" if rep["catch_up"] else ""))
-    if rep.get("changed"):
-        L.append(rep["changed"])
     L += [f"Rows loaded: {rep['rows_loaded']}. Prior: {rep['prior']}.", "",
           "| series | games | leaves | with an arm | late rows | soonest to arm (weeks) |", "|---|---|---|---|---|---|"]
     for n, r in rep["series"].items():
@@ -496,6 +509,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     now = P.parse_ts(a.now) if a.now else None
     rep = run(a.shadow_dir, a.nhl_dir, a.out_dir, now)
     print(summary(rep))
+    if not rep.get("skipped"):
+        print(read_back(rep, a.out_dir))
     return 0
 
 
