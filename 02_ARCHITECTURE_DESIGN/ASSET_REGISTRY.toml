@@ -1397,10 +1397,11 @@ verdict = "passed"
 skills = ["volume and rate"]
 switch = []
 running = "in the shared game's build from the first board run after 2026-12-26 02Z"
+seen = "12-26 07:07Z, 8 of 8 games, sizes 0.961 to 1.043"
 modules = ["nba_engine/follow_game"]
 readers = ["src/prediction_market_bot/nba_engine/board_draws_nba.py", "src/prediction_market_bot/board_draws/producers.py"]
 result = "12_EXPLORATORY/connection_182/README.md"
-next = ["football catches and yards", "every NBA player cell's tree", "the NBA player price (props_v2)"]
+next = ["football yards on the ground (183.1)", "every NBA player cell's tree", "the NBA player price (props_v2)"]
 
 [[built]]
 id = "nba_late_reprice"
