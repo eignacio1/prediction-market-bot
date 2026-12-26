@@ -26,7 +26,7 @@ codes (``TEAM_CODES``), else with the tail's team code; if that is still ambiguo
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Iterable, Mapping, Optional, Sequence
 
 SPORT_PREFIX = {"KXNBA": "nba", "KXNFL": "nfl", "KXNHL": "nhl", "KXMLB": "mlb"}
@@ -108,7 +108,7 @@ TEAM_CODES = {
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 # Strike rule (GG-2084, W161.5). ONE convention, settled from settled markets: a strike suffix N settles YES iff the realised value >= N.
 # Series whose EQUALITY rows (realised value == N) settled YES with no contradicting row, and how many equality rows decided it.
-STRIKE_RULE = "gte"
+STRIKE_RULE = "gte"          # this season; last season: GG-2198 below
 STRIKE_RULE_SETTLED = {
     "KXMLBHIT": 159, "KXMLBTOTAL": 68, "KXNBA1HSPREAD": 36, "KXNBA1HTOTAL": 41, "KXNBA1QTOTAL": 59, "KXNBA3PT": 273,
     "KXNBAAST": 214, "KXNBABLK": 245, "KXNBAPRA": 84, "KXNBAPTS": 72, "KXNBAREB": 199, "KXNBASPREAD": 38, "KXNBASTL": 513,
@@ -206,8 +206,25 @@ def _bad(ticker: str, yes: bool, reason: str, **kw) -> Leg:
     return Leg(ticker, yes, reason=reason, **kw)
 
 
+# GG-2198: Kalshi renumbered between seasons. Through the 2025-26 NBA and NFL seasons a game line's suffix N meant "over N.5" (value >= N + 1); from
+# August 2026 it means "over N-0.5" (value >= N). Read from ``floor_strike`` on 17,000 NBA rows (10-2025 to 06-2026) and 8,700 NFL rows of both seasons.
+OLD_SUFFIX_UNTIL = "2026-08-01"
+_MON = {m: i + 1 for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split())}
+
+
+def old_suffix(leg: Leg) -> bool:
+    m = re.match(r"\w+:(\d\d)([A-Z]{3})(\d\d)", leg.game_key or "")
+    return bool(m) and leg.sport in ("nba", "nfl") and leg.period is None and leg.kind in ("spread", "total", "team_total") and m[2] in _MON \
+        and f"20{m[1]}-{_MON[m[2]]:02d}-{m[3]}" < OLD_SUFFIX_UNTIL
+
+
 def parse_ticker(ticker: str, side: str = "yes") -> Leg:
-    """One market ticker (+ the side a combo selected) -> Leg. Never raises."""
+    """One market ticker (+ the side a combo selected) -> Leg, its line the inclusive threshold under the numbering of that season. Never raises."""
+    leg = _parse_ticker(ticker, side)
+    return replace(leg, line=leg.line + 1.0) if old_suffix(leg) else leg
+
+
+def _parse_ticker(ticker: str, side: str = "yes") -> Leg:
     yes = str(side).lower() != "no"
     parts = ticker.split("-")
     if len(parts) < 3:

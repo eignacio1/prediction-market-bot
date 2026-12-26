@@ -37,7 +37,7 @@ def _stamps(through=None):
     return {"team_ratings": ("NBA_EVENTS team_box", t), "rotation": ("NBA_EVENTS player_box", t), "pam": ("pam_pit/nba", t)}
 
 
-def _inp(game="nba:26FEB19NYKBOS", row=ROW, x=XPAM, why="", **kw):
+def _inp(game="nba:27FEB19NYKBOS", row=ROW, x=XPAM, why="", **kw):
     d = dict(game_id=game, tip_utc=TIP, as_of=AS_OF, means=B.MeansInput(row, x, why), home_roster=_roster(), away_roster=_roster(0.95),
              home_names=H_NAMES, away_names=A_NAMES, stamps=_stamps())
     d.update(kw)
@@ -77,7 +77,7 @@ def test_missing_v4_inputs_raise_no_guess():
 
 def test_output_is_the_160_1_contract_not_a_parallel_type():
     g = B.build_game_draws(_inp(), _model(n=500))
-    assert type(g) is GameDraws and g.sport == "nba" and g.model_id == B.MODEL_ID and g.game_id == "nba:26FEB19NYKBOS"
+    assert type(g) is GameDraws and g.sport == "nba" and g.model_id == B.MODEL_ID and g.game_id == "nba:27FEB19NYKBOS"
     assert g.as_of == AS_OF.isoformat() and g.n == 500 and isinstance(g.seed, int)
     assert all(isinstance(v, str) and " @ " in v or k in ("means", "engine_params", "mean_margin_total") for k, v in g.inputs_stamp.items())
     assert ("home", "JTATUM", "points") in g.players and ("away", "KTOWNS", "threes") in g.players
@@ -85,15 +85,15 @@ def test_output_is_the_160_1_contract_not_a_parallel_type():
 
 
 def test_game_lines_from_draws_match_the_closed_form_at_the_v4_pam_means():
-    g = B.build_game_draws(_inp(game="nba:26FEB19NYKBOS"), _model())
+    g = B.build_game_draws(_inp(game="nba:27FEB19NYKBOS"), _model())
     m, t = float(g.inputs_stamp["mean_margin_total"].split(" / ")[0]), float(g.inputs_stamp["mean_margin_total"].split(" / ")[1])
     assert (m, t) == pytest.approx(VP.means(PARAMS, CEN, ROW, ART, XPAM), abs=1e-3)
-    cases = {"KXNBAGAME-26FEB19NYKBOS-BOS": V.raw_prob(PARAMS, "ml", m, t, 1),
-             "KXNBASPREAD-26FEB19NYKBOS-BOS4": V.raw_prob(PARAMS, "spread", m, t, 4),
-             "KXNBASPREAD-26FEB19NYKBOS-NYK2": V.raw_prob(PARAMS, "spread", -m, t, 2),
-             f"KXNBATOTAL-26FEB19NYKBOS-{round(t)}": V.raw_prob(PARAMS, "total", m, t, round(t)),
-             "KXNBATEAMTOTAL-26FEB19NYKBOS-BOS115": V.raw_prob(PARAMS, "team_total", m, t, 115),
-             "KXNBATEAMTOTAL-26FEB19NYKBOS-NYK108": V.raw_prob(PARAMS, "team_total", -m, t, 108)}
+    cases = {"KXNBAGAME-27FEB19NYKBOS-BOS": V.raw_prob(PARAMS, "ml", m, t, 1),
+             "KXNBASPREAD-27FEB19NYKBOS-BOS4": V.raw_prob(PARAMS, "spread", m, t, 4),
+             "KXNBASPREAD-27FEB19NYKBOS-NYK2": V.raw_prob(PARAMS, "spread", -m, t, 2),
+             f"KXNBATOTAL-27FEB19NYKBOS-{round(t)}": V.raw_prob(PARAMS, "total", m, t, round(t)),
+             "KXNBATEAMTOTAL-27FEB19NYKBOS-BOS115": V.raw_prob(PARAMS, "team_total", m, t, 115),
+             "KXNBATEAMTOTAL-27FEB19NYKBOS-NYK108": V.raw_prob(PARAMS, "team_total", -m, t, 108)}
     for tk, closed in cases.items():
         assert abs(PR.price_leg(g, _leg(tk))["p"] - closed) < 0.012, tk
 
@@ -103,9 +103,9 @@ def test_ties_are_broken_and_ml_sides_sum_to_one_known_answer_symmetric():
     row = dict(ROW, ppp_h=114 / 0.99, ppp_a=114 / 0.99, d_mix=0, d_perim=0, s_pace=0, s_int=0, s_mix=0, s_perim=0)
     g = B.build_game_draws(_inp(row=row, x={}, why="t"), B.MeansModel(p0, CEN, None, n_draws=40000))
     assert (g.home != g.away).all()
-    ph, pa = (PR.price_leg(g, _leg(f"KXNBAGAME-26FEB19NYKBOS-{c}"))["p"] for c in ("BOS", "NYK"))
+    ph, pa = (PR.price_leg(g, _leg(f"KXNBAGAME-27FEB19NYKBOS-{c}"))["p"] for c in ("BOS", "NYK"))
     assert abs(ph + pa - 1.0) < 1e-9 and abs(ph - 0.5) < 0.012
-    assert abs(PR.price_leg(g, _leg("KXNBATEAMTOTAL-26FEB19NYKBOS-BOS115"))["p"] - 0.5) < 0.02    # >= 115 rounds to the mean's median
+    assert abs(PR.price_leg(g, _leg("KXNBATEAMTOTAL-27FEB19NYKBOS-BOS115"))["p"] - 0.5) < 0.02    # >= 115 rounds to the mean's median
 
 
 def test_player_layer_is_the_w113_3_joint_on_the_same_team_draws():
@@ -135,7 +135,7 @@ def test_same_player_covariance_matches_the_w110_4_corrected_structure():
     assert c("points", "threes") > 0.45 and c("points", "threes") > c_old + 0.3
     assert c("points", "rebounds") > 0.0 and c("points", "assists") > -0.05
     assert (g.players[("home", "JTATUM", "threes")] * 3 <= g.players[("home", "JTATUM", "points")]).all()
-    r = PR.price_joint(g, [_leg("KXNBAPTS-26FEB19NYKBOS-BOSJTATUM0-25"), _leg("KXNBA3PT-26FEB19NYKBOS-BOSJTATUM0-3")])
+    r = PR.price_joint(g, [_leg("KXNBAPTS-27FEB19NYKBOS-BOSJTATUM0-25"), _leg("KXNBA3PT-27FEB19NYKBOS-BOSJTATUM0-3")])
     assert r["lift"] > 1.3 and r["resolved"] and "same_player_cross_stat" in r["flags"]
 
 
@@ -174,8 +174,8 @@ def test_coverage_lists_every_family_priced_or_names_the_missing_stat():
 
 def test_same_game_combo_prices_from_the_one_draw():
     g = B.build_game_draws(_inp(), _model(n=40000))
-    r = PR.price_joint(g, [_leg("KXNBAGAME-26FEB19NYKBOS-BOS"), _leg("KXNBAPTS-26FEB19NYKBOS-BOSJTATUM0-25"),
-                           _leg("KXNBAPRA-26FEB19NYKBOS-BOSJTATUM0-35")])
+    r = PR.price_joint(g, [_leg("KXNBAGAME-27FEB19NYKBOS-BOS"), _leg("KXNBAPTS-27FEB19NYKBOS-BOSJTATUM0-25"),
+                           _leg("KXNBAPRA-27FEB19NYKBOS-BOSJTATUM0-35")])
     assert r["p_all"] is not None and r["lift"] > 1.0 and not r["legs_unpriced"]
 
 
@@ -184,7 +184,7 @@ def test_memory_and_runtime_for_a_slate_on_fixtures():
     tracemalloc.start()
     t0 = time.perf_counter()
     for i in range(12):
-        cache.get(_inp(game=f"nba:26FEB19A{i:02d}H{i:02d}"[:17] + f"{i:01d}"[:0]))
+        cache.get(_inp(game=f"nba:27FEB19A{i:02d}H{i:02d}"[:17] + f"{i:01d}"[:0]))
     dt = time.perf_counter() - t0
     cur, peak = tracemalloc.get_traced_memory()
     tracemalloc.stop()
