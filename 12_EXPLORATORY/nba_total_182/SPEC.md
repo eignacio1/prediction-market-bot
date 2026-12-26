@@ -17,3 +17,8 @@ Web search 12-25 (two queries): nothing better than the above. Public descriptio
 
 ## Judging
 Judged seasons 2022-23 to 2024-25 (3,642 games), opened once at the end: full model (blend with shipped, share fitted on the other judged seasons, the pilot's way) against the pilot blend and the shipped total. 2025-26 and from 1 February beside. They have been opened twice before; they are not fresh.
+
+## Fixed before the judged seasons were opened
+- Development seasons 2017-18 to 2021-22 (never judged); 2021-22 is the named check. No injury report exists there, so "who plays" is fitted on who actually played (an upper bound). Judged seasons use the report four hours before the tip.
+- Model judged: team pace and points per possession (ridge), league level over 30 days, overtime allowance, who plays (five-man player effects), the model's own recent miss on the level. Dropped by the layer rule: building from parts (4 versions and a half-and-half blend), rest (both, then pace only).
+- Spread: a normal plus an overtime component; width varies with expected possessions.
