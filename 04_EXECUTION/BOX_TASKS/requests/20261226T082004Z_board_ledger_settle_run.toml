@@ -1,0 +1,2 @@
+task = "board_ledger_settle_run"
+note = "W183.4: settle every unsealed shared-game row"

@@ -1,0 +1,2 @@
+task = "board_ledger_settle_read"
+note = "W183.4: per-sport counts after the settle run"
