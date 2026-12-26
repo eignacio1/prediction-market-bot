@@ -32,6 +32,7 @@
   "2. Add what the results showed. Re-read every NEXT subject's 'today' number from its file.",
   "3. python3 scripts/rolling_backlog.py --draw 6 lists what is ready, in order, and says why the rest is not.",
   "4. Check the draw against the whole: every sport in season, every pillar, at least one row of Earl's list, one plumbing block at most. Reorder here, with the reason, not in the wave text.",
+  "4b. An asset that just passed on results is first finished, joined to its sport's one game and run nightly. A market test comes after that, never as the next step (Earl 12-25 16:05 PT).",
   "5. Earl's word moves a subject the same turn."
  ],
  "subjects": [
@@ -174,7 +175,7 @@
     "S-181.1",
     "S-181.4"
    ],
-   "then": "works: pre-register it and run it forward. Fails: the arms that lose are named and stay no bet; S-05 decides what to try next",
+   "then": "either way the quotes become the ruler for later props models and nothing in the build stops or turns (Earl 12-25 16:05 PT: too early for this kind of block). No second market test of an NBA price before S-18 is done",
    "el": "EL-10, EL-12",
    "order": 10
   },
@@ -289,7 +290,7 @@
    "today": "ranking built, no list is graded forward",
    "exit": "a dated list per day with the reason, graded on results without a bet",
    "needs": [
-    "S-02"
+    "S-18"
    ],
    "then": "a measuring tool, not a bet (Earl 12-23)",
    "el": "EL-01",
@@ -304,7 +305,7 @@
    "today": "exits: hold beat selling (177.3), on the old prices",
    "exit": "re-judged once with the S-02 tree and the last-hour quotes",
    "needs": [
-    "S-02",
+    "S-18",
     "S-181.5"
    ],
    "then": "works: the exit manager goes on for demo. Fails: hold stays",
@@ -350,7 +351,7 @@
    "today": "every demo order is one flat stake",
    "exit": "paper size follows evidence and is compared with flat on the same bets",
    "needs": [
-    "S-02"
+    "S-18"
    ],
    "then": "never real money before G6",
    "el": "EL-13",
@@ -398,6 +399,19 @@
    "then": "off-season work if the source is found; otherwise it stays a known miss",
    "el": "EL-11",
    "order": 25
+  },
+  {
+   "id": "S-18",
+   "status": "NEXT",
+   "order": 11.5,
+   "area": "NBA",
+   "pillar": "DEPTH",
+   "subject": "NBA player price finished, and used by everything that needs it",
+   "today": "points, rebounds and assists pass on results; threes fail; the game price, the parlay legs and the rest-of-game price each keep their own minutes; not running nightly (PM_NBA_PROPS_V2 off, memory unmeasured)",
+   "exit": "all four stats pass; one set of minutes and one simulated game feed the game price, props, two-leg links and the rest-of-game price; it writes every night",
+   "needs": [],
+   "then": "only then is it put to the market again, as one input of the tree",
+   "el": "EL-10, EL-11"
   }
  ],
  "tickets": [

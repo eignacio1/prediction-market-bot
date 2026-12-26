@@ -952,3 +952,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W173 - 2026-12-25 23:55Z (SW-12) - four approvals put to Earl that could not be deployed
 - **What:** two were about to be changed by blocks sent in the same message (182.2, 182.6), one had no reader, one gets its input after kickoff. The earlier three approved on 12-25 11:13 PT are still off for memory: same fault.
 - **Fix:** rule 8: an approval reaches him only when a yes can go live the same day. The four are withdrawn and held with their conditions.
+
+## W174 - 2026-12-26 00:05Z (SW-12) - 182.1 sends a new asset to the market before it is finished
+- **What:** Earl: "182.1 is still too early for this kind of block". Said before on 12-24 ("pricing models come before market tests"). The NBA player price passed on three stats and the next step chosen was a market test; it is not joined to the game price, parlay legs or in-game price, fails threes and does not run nightly.
+- **Fix:** rule 3 line, backlog step 4b, new subject S-18, S-10 / S-11 / S-14 wait on it. 182.1 runs on (his call); its quotes are the ruler, its verdict steers nothing.
