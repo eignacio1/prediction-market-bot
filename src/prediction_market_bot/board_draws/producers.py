@@ -161,6 +161,8 @@ def produce_nba(game: Game, as_of, *, joint_version: str = "base", source=None, 
     as_of = utc(as_of)
     _check_pre_game(game, as_of)
     inp, model = source.nba(game, as_of)                    # (GameInputs, MeansModel), every input stamped
+    from prediction_market_bot.nba_engine import follow_game as FG
+    inp = replace(inp, usual_pts=FG.usual_from(source, game, as_of))         # GG-2192
     if n_draws:
         model = replace(model, n_draws=n_draws)
     kw = {}

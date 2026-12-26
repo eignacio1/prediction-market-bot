@@ -171,6 +171,16 @@ def _backlog_ids() -> set:
         return set()
 
 
+def _frozen_out(sid: str) -> bool:
+    """Operator 12-25 17:49 PT: nothing new until what we own is joined. True when the subject does not join anything while the freeze is on."""
+    d = json.loads((ROOT / "04_EXECUTION/ROLLING_BACKLOG.json").read_text(encoding="utf-8"))  # ledger-read-ok: a repo text file on a developer machine
+    return bool((d.get("build_freeze") or {}).get("on")) and not any(x["id"] == sid and x.get("joins") for x in d.get("subjects", []))
+
+
+def _board_ids() -> set:
+    return set(re.findall(r"^\[\[built\]\]\nid = \"(\w+)\"", (ROOT / "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml").read_text(encoding="utf-8"), re.M))  # ledger-read-ok: a repo text file
+
+
 def shape_findings(body: str) -> list[str]:
     """Is the wave cut and ordered right? (W162, from Wave 180; operator 12-24: "segmented for different terminals unnecessarily".)
 
@@ -191,6 +201,30 @@ def shape_findings(body: str) -> list[str]:
                 out.append(f"BLOCK {name} has no 'BACKLOG: S-..' line: the subject it was drawn from (scripts/rolling_backlog.py --draw 6)")
             elif bl.group(1) not in _backlog_ids():
                 out.append(f"BLOCK {name} names {bl.group(1)}, which is not a subject in ROLLING_BACKLOG.json")
+            elif int(h.group(1)) >= 183 and _frozen_out(bl.group(1)):
+                out.append(f"BLOCK {name} builds something new ({bl.group(1)}): building is frozen until what we own is joined (operator 12-25 17:49 PT); only he lifts it")
+        if int(h.group(1)) >= 183:                 # W175: 181.2 was "re-run, exact" on a list that named the wrong starter in 51 graded team-games
+            chg = re.search(r"^DECIDES DIFFERENTLY:\s*(\S.{30,})$", blk, re.M)
+            if not chg or re.match(r"(none|nothing|n/a)\b", chg.group(1), re.I):
+                out.append(f"BLOCK {name} has no 'DECIDES DIFFERENTLY: <which cells or structures, and the game that will show it>' line: passed and off is not finished (operator 12-25)")
+            asm = re.search(r"^ASSETS:\s*(.+)$", blk, re.M)      # operator 12-25 16:35 PT: a built asset nobody uses is the miss
+            named = set(re.findall(r"\b[a-z]+(?:_[a-z]+)+\b", asm.group(1))) if asm else set()
+            if not asm or not (re.match(r"none\b", asm.group(1)) or named & _board_ids()):
+                out.append(f"BLOCK {name} has no 'ASSETS: <ids from ASSET_BOARD.md it uses>' line (or 'ASSETS: none - why')")
+            elif named - _board_ids():
+                out.append(f"BLOCK {name} names assets that are not on the board: {sorted(named - _board_ids())}")
+            if re.search(r"^PURPOSE:\s*DEPTH", blk, re.M):         # W176 (182.2): a correction bolted onto old errors, sent as an expert's model
+                pil = re.search(r"^PILOT:\s*(.+)$", blk, re.M)
+                if not pil or not re.search(r"[\d.]+\D* against [\d.]+.*`[^`]+`", pil.group(1)):
+                    out.append(f"BLOCK {name} has no 'PILOT: <method> <number> against <today's number> `file`' line: the window builds the plainest version"
+                               " of the expert's method first and sends the block only if it moves the number (W176)")
+                ch = re.search(r"^CHAIN:\s*(.+)$", blk, re.M)
+                if not ch or [w.split()[0] for w in ch.group(1).split(">") if w.split()] != ["load", "diagnose", "build", "calibrate", "judge"] or len(re.findall(r"\bM\d+\b", ch.group(1))) < 5:
+                    out.append(f"BLOCK {name} needs 'CHAIN: load Mn > diagnose Mn > build Mn > calibrate Mn > judge Mn': a library section for every step (W176)")
+            tr = re.search(r"^TRUTH:\s*(.+)$", blk, re.M)
+            if not tr or not (re.match(r"none\b", tr.group(1)) or re.search(r"checked against .+?\d+ (of|differ|wrong)", tr.group(1))):
+                out.append(f"BLOCK {name} has no 'TRUTH: <what it is graded on> checked against <a second source>: N of M differ' line (or 'TRUTH: none - why'):"
+                           " the window checks the answer key before the wave is sent (W175)")
         sm = SUBJECT_RE.search(blk)
         if not sm:
             out.append(f"BLOCK {name} has no 'SUBJECT:' line: the one model or number it owns, e.g. 'NBA game price' (W162)")
@@ -229,6 +263,9 @@ def structure_findings(body: str) -> list[str]:
                        ("Directives", "the OPERATOR_DIRECTIVES.md ids this wave was checked against")):
         if not re.search(r"^\*\*%s:\*\*\s*\S.{15,}" % label, body, re.M):
             out.append(f"WAVE has no '**{label}:**' line: {why} (W142)")
+    con = re.search(r"^\*\*Connector:\*\*\s*(.+)$", body, re.M)
+    if int(heads[0].group(1)) >= 183 and con and re.match(r"(none|no block|nothing)\b", con.group(1), re.I):
+        out.append("WAVE says it connects nothing: that is no longer accepted (WINDOW_RULES 25 of 11-30 was cut to this line on 12-21; operator 12-25 17:46 PT)")
     lf = earls_list_finding(body)
     if lf:
         out.append(lf)

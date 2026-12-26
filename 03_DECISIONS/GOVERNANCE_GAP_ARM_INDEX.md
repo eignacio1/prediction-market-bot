@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 150 of 160 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 152 of 162 are auto and unreviewed.
 
-**Counts:** Core=107 (72 OPEN), MLB=18 (4 OPEN), NBA=21 (11 OPEN), NHL=14 (8 OPEN) — 160 live gaps.
+**Counts:** Core=108 (73 OPEN), MLB=18 (4 OPEN), NBA=22 (12 OPEN), NHL=14 (8 OPEN) — 162 live gaps.
 
-## Core (107)
+## Core (108)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -113,6 +113,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2185 — OPEN · MEDIUM _(auto)_: board_v3 puts too little weight on winning margins of 3 and 6, and too much on 10
 - GG-2186 — OPEN · LOW _(auto)_: a /project web test times out on the operator Mac (prepush reports it PRE-EXISTING)
 - GG-2189 — OPEN · MEDIUM _(auto)_: the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold
+- GG-2191 — OPEN · MEDIUM _(auto)_: nflverse's games list names the wrong starting quarterback in 61 team-games, 51 of them in our judged seasons
 
 ## MLB (18)
 
@@ -135,7 +136,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2075 — OPEN · MEDIUM _(auto)_: COMMON_RULES_W154 rule 3 and block 154.4 disagree on NBA / NHL rows before 2026-11-12, so the family CLV reade
 - GG-2085 — OPEN · MEDIUM _(auto)_: The MLB engine is mis-calibrated on 2026: runs under-priced 4 to 7 points, batter hits / total bases / strikeo
 
-## NBA (21)
+## NBA (22)
 
 - GG-2174 — OPEN · MEDIUM _(auto)_: NBA injury and box sources leave the props context thin: official reports refused for Jan-Apr 2026, API-NBA bo
 - GG-056 — PLAN ACCEPTED · MEDIUM: NBA Main Pool Dormant at 24.9% Drawdown; No Reactivation Plan Before October Resume
@@ -158,6 +159,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2181 — OPEN · MEDIUM _(auto)_: the NBA props roster keeps traded and long-gone players on a team
 - GG-2176 — OPEN · MEDIUM _(auto)_: the NBA lineup reader drops every row of Muse's current file
 - GG-2190 — OPEN · MEDIUM _(auto)_: the NBA prop arms that match on initial and surname never price players with accented names
+- GG-2192 — OPEN · HIGH _(auto)_: in the shared NBA game a player's points do not follow the game's pace
 
 ## NHL (14)
 

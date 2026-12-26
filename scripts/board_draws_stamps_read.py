@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-WANT = ("season_shift", "who", "avail", "form", "rating", "usage", "sim")
+WANT = ("players_follow", "season_shift", "who", "avail", "form", "rating", "usage", "sim")
 
 
 def read(root: Path, hours: float, now: float | None = None) -> list[dict]:

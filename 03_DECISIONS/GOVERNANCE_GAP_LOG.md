@@ -2122,3 +2122,18 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `_norm_surname` and `_initial` (`pregame_shadow/nba_player_points_forecaster.py`) drop every non-ASCII letter, so a box name like Nikola Jokić folds to JOKI and never matches the market's JOKIC. The main engine props arm (`nba_engine_props_forecaster.py`, the `hits` line) uses them. Read from the code; not measured on that arm's rows. In the W181.1 replay of the v2 price the same fault left 20 of 546 quotes unpriced (fixed there only, by folding accents first).
 **Fix:** not applied: the main arm is a frozen stream (EXP-047). The fix changes which quotes it prices, so it is the window's call.
 **Close when:** the window rules on the frozen arm and the other callers are folded or written down.
+
+### GG-2191 — nflverse's games list names the wrong starting quarterback in 61 team-games, 51 of them in our judged seasons
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-25 · SW-12 · **Pillar:** DEPTH (D4)
+**What:** `home_qb_id` / `away_qb_id` disagree with play-by-play (first dropback and most of them) in 61 team-games of 2016 to 2026, most of them in 2024. Our football rating, the starter table of W181.2 and EXP-037's quarterback feature read those columns, so some games credit the wrong man. Re-scored: starter named wrong 7.2% new against 13.4% old (listed names: 7.1% and 11.9%); change games 14.39 ours, 13.70 close. The verdicts of W181.2 stand.
+**Fix:** `data/reference/nfl_starter_corrections.csv`; `passer.py` takes it behind a default-OFF option (add-on to W182.3). EXP-037 and `nfl_qb_features.py` are frozen and stay as they are.
+**Also:** our own check has a blind spot. Rams v Raiders 2022-12-08: John Wolford started and left after one series (his page and Muse agree); first dropback says Mayfield. Who played most is right for the price, wrong for "who was announced".
+**Close when:** the weekly rating build reads corrected starters and a check compares each new week with play-by-play.
+
+### GG-2192 — in the shared NBA game a player's points do not follow the game's pace
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-25 · SW-12 · **Pillar:** DEPTH (D4)
+**What:** `joint.simulate_team` hands every extra expected team point to the bench bucket (`uncovered = team_mean_pts - named`), and `box_sources.py` / `who_plays.py` pass each player's own average whatever the game. Pace +3 a team moves the game total 11 to 14c and the star's points -0.7c. On 5,831 real games points follow the team's expected points at 0.80 [0.71, 0.89], rebounds 0.47 [0.36, 0.58], assists 0.92 [0.79, 1.04] (in-sample, seasons already opened: a diagnosis, not a verdict). A better team price cannot reach a player price or a same-game parlay. Hockey (1.07) and baseball (0.5 to 0.9) pass a better team price on; football passes 0.09 to 0.26 on receptions and yards and about 1.2 on touchdowns (code check, `nudge_other_sports.py`; what football should pass on is not measured yet).
+**Fix:** NBA fixed in code 2026-12-26 (`nba_engine/follow_game.py`, fitted 2022-24, holds on 2024-26 for all four stats); proven live when a saved game carries the `players_follow_game` stamp. Football remains (S-20). `12_EXPLORATORY/connection_182/`.
+**Close when:** a nudge test covers every sport's game and passes.

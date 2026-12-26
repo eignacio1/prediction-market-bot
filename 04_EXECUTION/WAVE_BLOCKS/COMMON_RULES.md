@@ -21,10 +21,17 @@ apply as always. Anything a script enforces is not repeated here.
    INTO your branch before the push. Never force-push, `git add -A` or `stash`.
 6. **Unchanged:** challenger only; Kelly 0; no real capital; the window installs; a new `PM_*` switch is classified in
    `scripts/running_inventory.py` (prepush_check fails otherwise).
+   **From Wave 183, finished means the bot decides differently** (operator 12-25): your handoff names the shadow or demo decisions that changed and one game that shows it. "Passed, off" is reported as not finished.
 7. **Methods.** Every block's `METHODS:` line names sections of `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md`. It is light: not a PDTP run.
    - **Load the expert first.** Commit a `## Expert sheet` (what goes in it: the library's "How a block uses it") before any code, pull or
      score. `prepush_check` refuses a handoff without one, or with one committed after the code.
+   - **The expert builds, he does not patch** (182.2, 12-25). The sheet names the model this specialist would start from, and you build that. A straight line fitted to the leftover error of
+     an older price is a patch: only as a comparator, never as the block.
+   - **Work the chain in order: load, diagnose, build, calibrate, judge.** Diagnose where the misses are before choosing what to build. A version that fails on the fitting seasons sends you back to the
+     diagnosis with a reason, not to the write-up. The judged seasons are opened once, at the end. One failed version in half an hour is not a finished block.
    - Search the web for current best practice on your specific question, 10 minutes at most.
    - Use the library's Toolbox before writing your own bootstrap, fee, shrinkage or replay code.
    - In the handoff, name the method you used, why, and which of the section's failure modes you checked.
      End with one line: `LIBRARY: <section> - <what the next terminal should know>`, or `LIBRARY: nothing new`.
+
+**The board (operator 12-25).** `session_start.py` prints what we already built for your sport. Use it; do not rebuild it. If you build a price, model or tool, add its `[[built]]` row in `ASSET_REGISTRY.toml` (what it does, how much better, who should use it next), run `python3 scripts/asset_board.py --write`, and commit both. CI fails without it.

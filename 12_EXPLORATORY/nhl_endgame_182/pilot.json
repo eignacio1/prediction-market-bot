@@ -1,0 +1,66 @@
+{
+ "families": {
+  "goal spread": [
+   -0.00817,
+   -0.00945,
+   -0.00687
+  ],
+  "total": [
+   0.00032,
+   0.00021,
+   0.00044
+  ],
+  "winner": [
+   -1e-05,
+   -2e-05,
+   -1e-05
+  ]
+ },
+ "lines": {
+  "away by 1.5+": {
+   "real": 27.23,
+   "shipped": 22.46,
+   "endgame": 25.99
+  },
+  "away by 2.5+": {
+   "real": 18.12,
+   "shipped": 12.49,
+   "endgame": 15.17
+  },
+  "home by 1.5+": {
+   "real": 32.74,
+   "shipped": 27.47,
+   "endgame": 31.43
+  },
+  "home by 2.5+": {
+   "real": 22.39,
+   "shipped": 16.11,
+   "endgame": 19.31
+  },
+  "home wins": {
+   "real": 53.73,
+   "shipped": 53.49,
+   "endgame": 53.49
+  },
+  "over 4.5": {
+   "real": 79.08,
+   "shipped": 76.62,
+   "endgame": 76.26
+  },
+  "over 5.5": {
+   "real": 57.03,
+   "shipped": 55.06,
+   "endgame": 55.73
+  },
+  "over 6.5": {
+   "real": 45.9,
+   "shipped": 44.84,
+   "endgame": 44.26
+  },
+  "over 7.5": {
+   "real": 25.44,
+   "shipped": 25.63,
+   "endgame": 26.13
+  }
+ }
+}
