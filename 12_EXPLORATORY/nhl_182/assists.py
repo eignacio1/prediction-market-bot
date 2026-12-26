@@ -2,11 +2,12 @@
 
     python assists.py run CACHE N_DRAWS SEASON      # one season, every arm; CACHE = 181.3's inputs_/role_ pickles
     python assists.py score CACHE                    # choose on 2022-23..2024-25, judge 2025-26; writes assists_score.json and STARS.md
-Env NHL_EVENTS_DIR.
+Env NHL_EVENTS_DIR. A fifth argument L or LG runs only those arms (the pickles assists_L_*, assists_LG_*).
 
 Arms: base = the player layer as shipped with PM_NHL_PLAYER_USAGE=1. c* = the assist multiplier raised to c. onice / onice3 = assist weight is tonight's ice
 share x how often goals are scored while he is on (even strength and power play apart) x his assists per on-ice goal that was not his own, shrunk (3 = three times
-the prior sizes). flat = base with each probability multiplied by one number fitted on the fit seasons.
+the prior sizes); neither knows who scored. L / L3 = who is on the ice for THIS scorer's goal: ice share x time with the scorer over chance (player_usage_nhl's
+pair matrix, even strength and power play apart) x assists per on-ice goal not his own. LG / LG3 = L x his on-ice scoring rate (added after L failed). flat = base with each probability multiplied by one number fitted on the fit seasons.
 """
 import dataclasses
 import json
@@ -32,8 +33,10 @@ from prediction_market_bot.nhl_engine.player_usage_nhl import one_game, position
 
 POWERS = (1.15, 1.3, 1.5, 1.7)
 SIZES = {"onice": 1.0, "onice3": 3.0}
+LINE = {"L": 1.0, "L3": 3.0}
+LINEGOAL = {"LG": 1.0, "LG3": 3.0}                      # L x how often goals are scored while he is on
 M_EV_S, M_PP_S, M_IPP = 400 * 60.0, 60 * 60.0, 40.0        # prior sizes: even-strength seconds, power-play seconds, on-ice goals
-ARMS = ("base",) + tuple(f"c{c}" for c in POWERS) + tuple(SIZES)
+ARMS = ("base",) + tuple(f"c{c}" for c in POWERS) + tuple(SIZES) + tuple(LINE) + tuple(LINEGOAL)
 FIT = (2022, 2023, 2024)
 STATS = ("assist1", "point1", "point2")
 GROUPS = ("top30", "31-300", "rest")
@@ -95,9 +98,9 @@ def league_on_ice(table, season: int, groups: dict):
 
 
 def on_ice_weights(sk, pos, table, means, cut, season: int, size: float):
-    """(even-strength, power-play) assist weights of one side, per skater."""
+    """(even-strength, power-play) assist weights of one side, per skater, and his assists per on-ice goal not his own."""
     ev_rate, pp_rate, ipp = means
-    q_ev, q_pp = np.zeros(len(sk)), np.zeros(len(sk))
+    q_ev, q_pp, owns = np.zeros(len(sk)), np.zeros(len(sk)), np.zeros(len(sk))
     for i, s in enumerate(sk):
         pid = int(s.pid)
         tot = np.zeros(6)
@@ -106,13 +109,13 @@ def on_ice_weights(sk, pos, table, means, cut, season: int, size: float):
             n = int(np.searchsorted(starts, cut, side="right"))
             tot = vals[:n][season - seas[:n] < 2].sum(axis=0)
         mine = ipp["defense" if pos[pid] == "D" else "forwards"]
-        own = (tot[5] + M_IPP * size * mine) / (tot[4] + M_IPP * size)
+        owns[i] = own = (tot[5] + M_IPP * size * mine) / (tot[4] + M_IPP * size)
         q_ev[i] = (tot[0] + M_EV_S * size * ev_rate) / (tot[1] + M_EV_S * size) / ev_rate * own
         q_pp[i] = (tot[2] + M_PP_S * size * pp_rate) / (tot[3] + M_PP_S * size) / pp_rate * own
-    return q_ev, q_pp
+    return q_ev, q_pp, owns
 
 
-def run(cache: str, n: int, season: int):
+def run(cache: str, n: int, season: int, only: tuple = ARMS, tag: str = ""):
     games, box = E.load(cache)
     tables, start = P.history_tables()
     bios = P.bio()
@@ -148,16 +151,22 @@ def run(cache: str, n: int, season: int):
             mult = np.array([PL.multipliers(s, lg) for s in sk])[:, 1]
             K = len(sk)
             aff = {"base": None}
+            for name, size in LINE.items():
+                own = on_ice_weights(sk, sd["pos"], on, means, cut, season, size)[2]
+                aff[name] = (u["aff_ev"] * (own / mult), u["aff_pp"] * (own / mult))
             for c in POWERS:
                 a = np.tile(mult ** (c - 1.0), (K, 1))
                 aff[f"c{c}"] = (a, a)
             for name, size in SIZES.items():
-                q = on_ice_weights(sk, sd["pos"], on, means, cut, season, size)
+                q = on_ice_weights(sk, sd["pos"], on, means, cut, season, size)[:2]
                 aff[name] = tuple(np.tile(x / mult, (K, 1)) for x in q)
+            for name, size in LINEGOAL.items():
+                q_ev, q_pp, _o = on_ice_weights(sk, sd["pos"], on, means, cut, season, size)
+                aff[name] = (u["aff_ev"] * (q_ev / mult), u["aff_pp"] * (q_pp / mult))
             reg, ot = goals[side]
             seed = [rec["gid"], side == "home"]
             out = {}
-            for name in ARMS:
+            for name in only:
                 a = PL.allocate_side(reg, sk, lg, lg.pp_goal_share, np.random.default_rng(seed), 0.0, aff[name])
                 o = PL.allocate_ot(ot, sk, lg, np.random.default_rng(seed + [175]), aff[name])
                 out[name] = {s.pid: (a[s.pid]["goals"] + o[s.pid]["goals"], a[s.pid]["assists"] + o[s.pid]["assists"]) for s in sk}
@@ -167,7 +176,7 @@ def run(cache: str, n: int, season: int):
                 if got is None:
                     continue
                 r = dict(season=season, gid=rec["gid"], pid=pid, goals=got["goals"], assists=got["assists"])
-                for name in ARMS:
+                for name in only:
                     gd, ad = out[name][s.pid]
                     pts = gd + ad
                     r.update({f"assist1_{name}": (ad >= 1).mean(), f"point1_{name}": (pts >= 1).mean(), f"point2_{name}": (pts >= 2).mean(),
@@ -175,7 +184,7 @@ def run(cache: str, n: int, season: int):
                 rows.append(r)
         if i_rec % 200 == 0:
             print(season, i_rec, flush=True)
-    path = safe_out(HERE / "out" / f"assists_{season}.pkl")
+    path = safe_out(HERE / "out" / f"assists{tag}_{season}.pkl")
     path.parent.mkdir(exist_ok=True)
     pd.DataFrame(rows).to_pickle(path)
 
@@ -190,7 +199,12 @@ def row_loss(d, p, stat):
 
 
 def score():
-    d = pd.concat([pd.read_pickle(HERE / "out" / f"assists_{y}.pkl") for y in FIT + (2025,)], ignore_index=True)
+    key = ["season", "gid", "pid"]
+    d, *extra = (pd.concat([pd.read_pickle(HERE / "out" / f"assists{t}_{y}.pkl") for y in FIT + (2025,)], ignore_index=True) for t in ("", "_L", "_LG"))
+    for more in extra:
+        new = [c for c in more.columns if c not in d.columns]
+        assert len(d) == len(more) and np.allclose(d.sort_values(key).point1_base, more.sort_values(key).point1_base)    # same draws
+        d = d.merge(more[key + new], on=key, how="left", validate="1:1")
     d = d.merge(TB.prior_ppg(), on=["pid", "season"], how="left")
     d["grp"] = np.where(d["rank"] <= 30, "top30", np.where(d["rank"] <= 300, "31-300", "rest"))
     fit = d.season.isin(FIT).to_numpy()
@@ -243,6 +257,8 @@ def score():
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":
-        run(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
+        which = sys.argv[5] if len(sys.argv) > 5 else ""
+        only = {"L": ("base",) + tuple(LINE), "LG": ("base",) + tuple(LINEGOAL)}.get(which, ARMS)
+        run(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), only, f"_{which}" if which else "")
     else:
         score()
