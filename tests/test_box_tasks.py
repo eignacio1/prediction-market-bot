@@ -45,6 +45,7 @@ def test_only_capture_install_can_change_the_box():
     assert own <= writers
     writers -= own
     assert writers == {"parlay_log_install", "parlay_log_uninstall",   # W182.5, not run
+                       "results_back_install", "results_back_uninstall",   # W183.4, not run
                        "board_near_start_install", "board_near_start_uninstall",   # W181.5, not run
                        "t4_mlb_stop", "capture_install", "capture_uninstall", "source_capture_install", "source_capture_uninstall",
                        "archive_cron_install", "archive_cron_uninstall", "engine_arm_orders_install", "engine_arm_orders_uninstall",

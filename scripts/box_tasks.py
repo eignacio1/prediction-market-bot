@@ -160,6 +160,10 @@ TASKS: dict[str, str] = {
     "board_ledger_settle_run": f"systemd-run --scope -q -p MemoryMax=250M -p MemorySwapMax=0 env {PY} scripts/board_ledger_settle.py --run",  # W168.2: appends settled copies of board challenger rows (Kalshi public results) beside the ledger; never edits the logged ledger; sealed H-POOLED-1 spread / puck line results are not requested; prints counts only
     "board_ledger_settle_read": f"systemd-run --scope -q -p MemoryMax=100M -p MemorySwapMax=0 env {PY} scripts/board_ledger_settle.py --counts",  # W168.2: COUNTS ONLY logged / settled / unsettled / sealed per sport and series; no outcome printed
     "board_forward_score_read": f"systemd-run --scope -q -p MemoryMax=300M -p MemorySwapMax=0 env {PY} 12_EXPLORATORY/board_forward/forward_score.py",  # W168.2, read-only, REPORT ONLY: engine vs generic vs mid on settled logged rows; sealed rows dropped; needs board_ledger_settle_run first
+    "results_back_run": f"systemd-run --scope -q -p MemoryMax=250M -p MemorySwapMax=0 env {PY} scripts/results_back.py",  # W183.4: settles the board ledger (sealed rows not requested), checks Kalshi vs final scores, writes exp_output/LESSONS/ and prints the lessons; exit 1 + ALARM when none; no order
+    "results_back_install": f"{PY} scripts/results_back_install.py install",  # W183.4: PREPARED, NOT RUN -- operator approves by name
+    "results_back_readback": f"{PY} scripts/results_back_install.py readback",
+    "results_back_uninstall": f"{PY} scripts/results_back_install.py uninstall",
     "d6_read": f"{PY} scripts/d6_read.py",  # W114.2 B-090, read-only: D6 counted against the box's real logs
     "map_arm_contamination_read": f"{PY} scripts/map_arm_contamination_read.py",  # W147.2, read-only, writes nothing: candidate rows whose logged arm differs from the frozen map arm, per candidate
     "map_leaf_cause_read": f"{PY} scripts/map_leaf_cause_read.py",  # W149.3, read-only, counts only (no score, no LOOKS.json): WHY each candidate leaf id is not in its frozen map artifact, by cause; streams the shadow rows once, run outside 16Z-04Z
