@@ -143,6 +143,8 @@ def built_assets(root: Path, text: str) -> list:
     out = []
     for sp in [s for s in ("NBA", "NFL", "NHL", "MLB") if re.search(rf"\b{s}\b", text)] or ["ALL"]:
         out += [x for x in sh(sys.executable, "scripts/asset_board.py", "--brief", sp, cwd=root)[1].splitlines() if x not in out]
+    out.append("HOW CONNECTED WE ARE (02_ARCHITECTURE_DESIGN/CONNECTION_MAP.md). Work that raises none of these is not finished: say so in the handoff.")
+    out += ["  " + x.strip() for x in sh(sys.executable, "scripts/connection_map.py", cwd=root)[1].splitlines() if " of " in x]
     return out
 
 

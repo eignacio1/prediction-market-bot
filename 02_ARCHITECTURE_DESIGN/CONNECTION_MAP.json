@@ -1,0 +1,1026 @@
+{
+ "cells": {
+  "cross_category_combo": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "mlb_game_total": {
+   "T1": [
+    "own",
+    "EXP-037"
+   ],
+   "T2": [
+    "own",
+    "EXP-037"
+   ],
+   "T3": [
+    "own",
+    "EXP-037"
+   ],
+   "T4": [
+    "none",
+    ""
+   ],
+   "T5": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "mlb_moneyline": {
+   "T1": [
+    "own",
+    "EXP-037"
+   ],
+   "T2": [
+    "own",
+    "EXP-037"
+   ],
+   "T3": [
+    "own",
+    "EXP-037"
+   ],
+   "T4": [
+    "none",
+    ""
+   ],
+   "T5": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "mlb_partial_game": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "T4": [
+    "none",
+    ""
+   ],
+   "T5": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "mlb_player_prop_hits": {
+   "T1": [
+    "own",
+    "its own model"
+   ],
+   "T2": [
+    "own",
+    "its own model"
+   ],
+   "T3": [
+    "own",
+    "its own model"
+   ],
+   "T4": [
+    "own",
+    "its own model"
+   ],
+   "T5": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own",
+    "own",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "mlb_run_line": {
+   "T1": [
+    "own",
+    "EXP-037"
+   ],
+   "T2": [
+    "own",
+    "EXP-037"
+   ],
+   "T3": [
+    "own",
+    "EXP-037"
+   ],
+   "T4": [
+    "none",
+    ""
+   ],
+   "T5": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "mlb_team_total": {
+   "T1": [
+    "own",
+    "EXP-037"
+   ],
+   "T2": [
+    "own",
+    "EXP-037"
+   ],
+   "T3": [
+    "own",
+    "EXP-037"
+   ],
+   "T4": [
+    "none",
+    ""
+   ],
+   "T5": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "multigame_combo": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nba_game_total": {
+   "T1": [
+    "own",
+    "EXP-038"
+   ],
+   "T2": [
+    "own",
+    "EXP-038"
+   ],
+   "T3": [
+    "own",
+    "EXP-038"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own"
+   ]
+  },
+  "nba_moneyline": {
+   "T1": [
+    "own",
+    "EXP-038"
+   ],
+   "T2": [
+    "own",
+    "EXP-038"
+   ],
+   "T3": [
+    "own",
+    "EXP-038"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own"
+   ]
+  },
+  "nba_player_assists": {
+   "T1": [
+    "own",
+    "EXP-047"
+   ],
+   "T2": [
+    "own",
+    "EXP-047"
+   ],
+   "T3": [
+    "own",
+    "EXP-047"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own"
+   ]
+  },
+  "nba_player_points": {
+   "T1": [
+    "own",
+    "EXP-039"
+   ],
+   "T2": [
+    "own",
+    "EXP-039"
+   ],
+   "T3": [
+    "own",
+    "EXP-039"
+   ],
+   "T4": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "own",
+    "own",
+    "own"
+   ]
+  },
+  "nba_player_pra": {
+   "T1": [
+    "read",
+    "shared game"
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "read",
+    "none",
+    "none"
+   ]
+  },
+  "nba_player_rebounds": {
+   "T1": [
+    "own",
+    "EXP-047"
+   ],
+   "T2": [
+    "own",
+    "EXP-047"
+   ],
+   "T3": [
+    "own",
+    "EXP-047"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own"
+   ]
+  },
+  "nba_player_threes": {
+   "T1": [
+    "own",
+    "EXP-047"
+   ],
+   "T2": [
+    "own",
+    "EXP-047"
+   ],
+   "T3": [
+    "own",
+    "EXP-047"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own"
+   ]
+  },
+  "nba_same_game_combo": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "own",
+    "EXP-NBACOMBO-002"
+   ],
+   "_n": [
+    "none",
+    "none",
+    "own"
+   ]
+  },
+  "nba_spread": {
+   "T1": [
+    "own",
+    "EXP-038"
+   ],
+   "T2": [
+    "own",
+    "EXP-038"
+   ],
+   "T3": [
+    "own",
+    "EXP-038"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own"
+   ]
+  },
+  "nba_team_total": {
+   "T1": [
+    "own",
+    "EXP-038"
+   ],
+   "T2": [
+    "own",
+    "EXP-038"
+   ],
+   "T3": [
+    "own",
+    "EXP-038"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own"
+   ]
+  },
+  "nba_win_margin": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nfl_game_total": {
+   "T1": [
+    "own",
+    "EXP-037"
+   ],
+   "T2": [
+    "own",
+    "EXP-037"
+   ],
+   "T3": [
+    "own",
+    "EXP-037"
+   ],
+   "T4": [
+    "own",
+    "EXP-NFLINPLAY-001"
+   ],
+   "T5": [
+    "own",
+    "EXP-NFLINPLAY-004"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own",
+    "none",
+    "own",
+    "own",
+    "own"
+   ]
+  },
+  "nfl_moneyline": {
+   "T1": [
+    "own",
+    "EXP-037"
+   ],
+   "T2": [
+    "own",
+    "EXP-037"
+   ],
+   "T3": [
+    "own",
+    "EXP-037"
+   ],
+   "T4": [
+    "own",
+    "EXP-NFLINPLAY-001"
+   ],
+   "T5": [
+    "own",
+    "EXP-NFLINPLAY-004"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own",
+    "none",
+    "own",
+    "own",
+    "own"
+   ]
+  },
+  "nfl_player_anytime_td": {
+   "T1": [
+    "read",
+    "shared game"
+   ],
+   "T2": [
+    "read",
+    "shared game"
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "read",
+    "read",
+    "none"
+   ]
+  },
+  "nfl_player_pass_att": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nfl_player_pass_comp": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nfl_player_pass_int": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nfl_player_pass_tds": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nfl_player_pass_yds": {
+   "T1": [
+    "own",
+    "its own model"
+   ],
+   "_n": [
+    "own"
+   ]
+  },
+  "nfl_player_rec_yds": {
+   "T1": [
+    "read",
+    "shared game"
+   ],
+   "T2": [
+    "read",
+    "shared game"
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "read",
+    "read",
+    "none"
+   ]
+  },
+  "nfl_player_receptions": {
+   "T1": [
+    "read",
+    "shared game"
+   ],
+   "T2": [
+    "read",
+    "shared game"
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "read",
+    "read",
+    "none"
+   ]
+  },
+  "nfl_player_rush_att": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nfl_player_rush_rec_yds": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nfl_player_rush_yds": {
+   "T1": [
+    "read",
+    "shared game"
+   ],
+   "T2": [
+    "read",
+    "shared game"
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "read",
+    "read",
+    "none"
+   ]
+  },
+  "nfl_same_game_combo": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nfl_spread": {
+   "T1": [
+    "own",
+    "EXP-037"
+   ],
+   "T2": [
+    "own",
+    "EXP-037"
+   ],
+   "T3": [
+    "own",
+    "EXP-037"
+   ],
+   "T4": [
+    "own",
+    "EXP-NFLINPLAY-001"
+   ],
+   "T5": [
+    "own",
+    "EXP-NFLINPLAY-004"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own",
+    "none",
+    "own",
+    "own",
+    "own"
+   ]
+  },
+  "nfl_team_total": {
+   "T1": [
+    "own",
+    "EXP-037"
+   ],
+   "T2": [
+    "own",
+    "EXP-037"
+   ],
+   "T3": [
+    "own",
+    "EXP-037"
+   ],
+   "T4": [
+    "own",
+    "EXP-NFLINPLAY-001"
+   ],
+   "T5": [
+    "own",
+    "EXP-NFLINPLAY-004"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own",
+    "none",
+    "own",
+    "own",
+    "own"
+   ]
+  },
+  "nfl_win_margin": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nhl_game_total": {
+   "T1": [
+    "own",
+    "EXP-036"
+   ],
+   "T2": [
+    "own",
+    "EXP-036"
+   ],
+   "T3": [
+    "own",
+    "EXP-036"
+   ],
+   "T4": [
+    "own",
+    "EXP-NHLINPLAY-001"
+   ],
+   "T5": [
+    "own",
+    "EXP-NHLINPLAY-002"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own",
+    "none",
+    "own",
+    "own",
+    "none"
+   ]
+  },
+  "nhl_moneyline": {
+   "T1": [
+    "own",
+    "EXP-036"
+   ],
+   "T2": [
+    "own",
+    "EXP-036"
+   ],
+   "T3": [
+    "own",
+    "EXP-036"
+   ],
+   "T4": [
+    "own",
+    "EXP-NHLINPLAY-001"
+   ],
+   "T5": [
+    "own",
+    "EXP-NHLINPLAY-002"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own",
+    "none",
+    "own",
+    "own",
+    "none"
+   ]
+  },
+  "nhl_player_assists": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nhl_player_goals": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nhl_player_points": {
+   "T1": [
+    "none",
+    ""
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "nhl_puck_line": {
+   "T1": [
+    "own",
+    "EXP-036"
+   ],
+   "T2": [
+    "own",
+    "EXP-036"
+   ],
+   "T3": [
+    "own",
+    "EXP-036"
+   ],
+   "T4": [
+    "own",
+    "EXP-NHLINPLAY-001"
+   ],
+   "T5": [
+    "own",
+    "EXP-NHLINPLAY-002"
+   ],
+   "_n": [
+    "own",
+    "own",
+    "own",
+    "none",
+    "own",
+    "own",
+    "none"
+   ]
+  },
+  "nhl_team_total": {
+   "T1": [
+    "read",
+    "shared game"
+   ],
+   "T2": [
+    "none",
+    ""
+   ],
+   "T3": [
+    "none",
+    ""
+   ],
+   "_n": [
+    "read",
+    "none",
+    "none"
+   ]
+  }
+ },
+ "numbers": {
+  "cells": [
+   0,
+   91
+  ],
+  "fills": [
+   0,
+   5
+  ],
+  "quant": [
+   14,
+   36
+  ],
+  "wins": [
+   7,
+   16
+  ]
+ },
+ "quant_idle": [
+  "absorbing",
+  "bayes_skill",
+  "blend",
+  "blend_power",
+  "calibration",
+  "coherence",
+  "costs",
+  "dtmc",
+  "fill_decomposition",
+  "fills",
+  "ladder_loo",
+  "leaf_key_fav",
+  "leaf_map_v2_forward",
+  "multiplicity",
+  "news_lag",
+  "placement",
+  "price_dynamics",
+  "props_calib",
+  "ride_net",
+  "scoring",
+  "tails",
+  "weather_calib"
+ ],
+ "reads_but_no_bet": 10,
+ "wins_off": [
+  "nba_morning_price",
+  "nba_player_price",
+  "nba_star_out_shares",
+  "nba_rest_of_game",
+  "nfl_rested_starters",
+  "nhl_player_price",
+  "nhl_endgame",
+  "mlb_expected_lineup",
+  "parlay_pairs"
+ ]
+}

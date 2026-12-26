@@ -1,0 +1,2 @@
+task = "deploy_truth_read"
+note = "W181: is the server on the fixed commit before the 07:05Z board run"

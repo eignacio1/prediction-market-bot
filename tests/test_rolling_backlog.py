@@ -115,3 +115,18 @@ def test_a_subject_needs_a_number_a_known_dependency_and_a_result_when_done(tmp_
     assert _with(tmp_path, [_s("S-1", "NEXT", 1, ["S-9"])])["ok"] is False
     assert _with(tmp_path, [_s("S-1", "DONE", 1)])["ok"] is False
     assert _with(tmp_path, [dict(_s("S-1", "NEXT", 1), today="")])["ok"] is False
+
+
+def test_joining_work_is_done_only_when_the_code_shows_it():
+    from scripts import rolling_backlog as rb
+    x = dict(id="S-21", status="DONE", joins=True, moves="cells 9999")
+    assert "not finished" in rb.not_moved({"subjects": [x]})[0]
+    assert "does not exist" in rb.not_moved({"subjects": [dict(x, moves="test tests/nope.py")]})[0]
+    assert rb.not_moved({"subjects": [dict(x, moves="cells 0")]}) == []
+
+
+def test_the_freeze_draws_only_joining_work():
+    from scripts import rolling_backlog as rb
+    a = dict(id="S-1", status="NEXT", order=1, needs=[])
+    ready, waiting = rb.draw({"build_freeze": {"on": True}, "subjects": [a, dict(a, id="S-2", order=2, joins=True)]})
+    assert [x["id"] for x in ready] == ["S-2"] and waiting[0][0]["id"] == "S-1"
