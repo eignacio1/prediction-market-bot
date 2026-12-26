@@ -2,6 +2,7 @@
 
 > **Wave 182 is out (2026-12-25): six blocks, below. Wave 181 is landed (#946).**
 > Everything through Wave 130 (SW-9) is archived verbatim at the end of `04_EXECUTION/ACTIVE_QUEUE_ARCHIVE.md` ("SW-9 FINAL QUEUE, 2026-11-26").
+> **What we have already built, on or off, and which sport lacks what: `02_ARCHITECTURE_DESIGN/ASSET_BOARD.md`** (also "The board" on the Visual Dashboard).
 > **What Earl asked for and where it stands: `04_EXECUTION/EARLS_LIST.md`** · Standing operator directives: `04_EXECUTION/OPERATOR_DIRECTIVES.md` · doctrine: `02_ARCHITECTURE_DESIGN/DOCTRINE.md`.
 
 ## SW-12 goals (set 12-22; the window finishes at about Wave 190, operator 18:03 PT)
@@ -176,6 +177,7 @@ END OF GAP BURNER
 | 182.4 | NHL: the spread of totals, star assists, the goalie | total over 4.5 moved 2c and nobody checked which is right; top-30 stars get .617 assists a game expected, .729 real | hockey totals and assists we can trust; pairs with period legs |
 | 182.5 | Parlays that log every night | none of the 11 unbuilt parlay cells logs; the hockey pairs are priced and never judged | one nightly log for the parlays people buy, with a status on every pair |
 | 182.6 | Room on the server | hockey players 290 MB of 300; board facts 196 to 250 of 200; the second look at the board not installed | the upgrades Earl already approved can run |
+| 182.7 | The NBA total, rebuilt (added 12-25 after 182.2) | our total misses by 18.48 points; the plainest proper model already gets 18.40 | an NBA total we built, on the same possessions as the players |
 
 **What it moves:** PROOF and the tree (182.1), DEPTH engines (182.2 to 182.4), pot of gold and BREADTH (182.5), RUNNING (182.6). **What it leaves out, on purpose:** baseball (date-bound, must land by Wave 188), in-game bets (they need 182.6's room first), new orders of any kind. "What a bet costs" (S-05) was next in the backlog and is not a block: Waves 106 and 174 hold the cost of taking a price, Wave 172 left resting bids undecided, Wave 164 built the tool and gave no number. The window writes the page and says which is which. Also left out: NBA threes and an NFL total of our own (it adds nothing to the close, t -0.5 to 0.1).
 **Pushback:** (1) 182.1 is the riskiest. Props cost about 4c between bid and ask, so the tree on top will most likely say no bet when we pay the ask. The judged question is therefore the one the sample can settle: does our price add anything to Kalshi's. (2) Football's season ends soon: what 182.3 builds logs the playoffs, then waits for September.
@@ -202,9 +204,10 @@ END OF GAP BURNER
 | 182.1 | new `12_EXPLORATORY/nba_props_tree_182/` only |
 | 182.2 | `src/prediction_market_bot/nba_engine/season_shifts.py`, `season_stakes.py`, `team_form.py`, `who_plays.py`, new `12_EXPLORATORY/nba_182/`. Not `data/reference/season_shift_weights.json`: it is live, the window edits it |
 | 182.3 | `src/prediction_market_bot/nfl_engine/draws_adapter.py`, `v3_players.py`, `player_layer.py`, `passer.py`, new `src/prediction_market_bot/board_draws/own_centre.py` and its one call in `run()` of `challenger.py`, `nfl_engine/game_rating.py` (numeric fields beside the text, text unchanged), new `12_EXPLORATORY/nfl_182/` |
-| 182.4 | `src/prediction_market_bot/nhl_engine/goals.py`, `board_draws_v1.py`, `player_usage_nhl.py`, `player_layer_v1.py`, new `12_EXPLORATORY/nhl_182/` |
+| 182.4 | `src/prediction_market_bot/nhl_engine/goals.py`, `board_draws_v1.py`, `player_usage_nhl.py`, `player_layer_v1.py`, `late_game.py`, new `12_EXPLORATORY/nhl_182/` |
 | 182.5 | `scripts/run_pot_of_gold.py`, `src/prediction_market_bot/board_draws/pairs.py`, `price.py` (`refused_together`), new `12_EXPLORATORY/parlay_182/` |
 | 182.6 | `scripts/run_board_engines.py`, `scripts/run_board_challenger.py`, `scripts/run_board_near_start.py`, `src/prediction_market_bot/board_draws/challenger.py` (all but 182.3's one call), `scripts/board_draws_produce.py`, `src/prediction_market_bot/decision_trees/filter_supply.py` (loading only), `read_games` in `player_usage_nhl.py` (182.4 does not touch that function), new `12_EXPLORATORY/server_room_182/`. Not `box_sources.py` or `producers.py` |
+| 182.7 | new `src/prediction_market_bot/nba_engine/total_v2.py`, the NBA part of `src/prediction_market_bot/board_draws/box_sources.py`, new `12_EXPLORATORY/nba_total_182/` (add beside the pilot) |
 
 ---
 
@@ -245,6 +248,22 @@ Output: RESULT_W182_1.md, SPEC, the quotes file (compressed, under 10 MB) with i
 
 Handoff (/session-end): games and quotes pulled, the shuffled and planted checks, the weight with its interval, the tree's net and upper limit, distance to Kalshi by stat, what was not verified, the LIBRARY: line.
 END OF BLOCK
+```
+
+### ADD-ON to W182.1 — paste into that terminal (12-25 16:30 PT)
+
+```
+ADD-ON to W182.1, from the operator (12-25 16:05 and 16:07 PT): this price is too new to be judged against the market. Keep everything you have. Change what the block is for.
+Keep: step 2 (the pull) and step 3 (pricing every player game). Finish them as written.
+Change: the weight and the tree become description. Compute the weight if it is quick. Do steps 5 and 7 only if time is left. No verdict on our price is written, and nothing in the build stops or turns on either number.
+Spend the time on these four, in this order:
+A. THE RULER. One row per player-stat: Kalshi's bid, ask and middle at the three times, our price, the strike, the result, minutes expected and played, rate expected and real, role, a star teammate out, back-to-back, Kalshi's spread. One file under 10 MB, one reader function, a README that says what each column is and where it came from.
+B. WHERE WE ARE WRONG AND WHY. Split each miss into minutes and rate. Then by stat, role, minutes band, star out, back-to-back, month and size of the spread: how far we sit from Kalshi, and which of the two sits nearer the results. Rank the ten causes that carry most of the gap; beside each, the change to the model it points to.
+C. ONE GAME OR SEVERAL. Add up our players' expected points by team and compare with our own team price (`12_EXPLORATORY/nba_joined_run/season_table.csv.gz`: eng_total and eng_margin). How often are they 3 points or more apart, in which games, and which is nearer the results?
+D. THREES. They are the one stat that did not pass. Is it attempts or makes, for whom, and what does Kalshi's price seem to know?
+New bar: A and B delivered, C answered. If time runs short: cut D, then steps 5 and 7.
+In RESULT_W182_1.md the first section is the build list from B, C and D, in order of points gained. The next NBA block is written from it.
+END OF ADD-ON
 ```
 
 ### W182.2 — NBA GAME: GOOD TEAMS, LATE SCRATCHES, TOTALS
@@ -324,6 +343,19 @@ Handoff (/session-end): links before and after, rows written, peak memory, the s
 END OF BLOCK
 ```
 
+### ADD-ON to W182.3 — paste into that terminal (12-25 16:30 PT)
+
+```
+ADD-ON to W182.3, from the window: the public games list names the wrong starting quarterback in 61 team-games, 51 of them inside our judged seasons (2024 to 2026). Checked against play-by-play: the man who threw first and most. GG-2191.
+1. Merge main in. The fixes are in `data/reference/nfl_starter_corrections.csv` (game_id, team, listed_id, true_id).
+2. In `passer.py` only (`home_qb_id` and `away_qb_id` are read there): let the loader take the corrected starters, default OFF, OFF identical to today. Do not touch `nfl_qb_features.py` or EXP-037: frozen.
+3. Re-run 181.2's margin once with the corrected starters (`12_EXPLORATORY/nfl_passer_181/rating_study.py`). It was 12.679 against 12.726. Say what changes. The window already re-scored the starter's name: wrong 7.2% now against 13.4% before (it was 7.1% and 11.9% on the listed names).
+4. Before step 6: our own margin should come from the corrected build if step 3 is no worse. Say which one you used.
+5. Your links come from box scores, not from this list. Check that once and write one line.
+About 25 minutes. If time runs short, do 1 and 3 and hand 2 back.
+END OF ADD-ON
+```
+
 ### W182.4 — HOCKEY: THE SPREAD OF TOTALS, STAR ASSISTS, THE GOALIE
 
 ```
@@ -360,6 +392,30 @@ Output: RESULT_W182_4.md, SPEC, the calibration table by line, the star table, t
 
 Handoff (/session-end): totals by line before and after, star assists before and after, points distance to Kalshi, period links, what was not verified, the LIBRARY: line.
 END OF BLOCK
+```
+
+### ADD-ON to W182.4 — paste into that terminal (12-25 16:30 PT)
+
+```
+ADD-ON to W182.4, from the window: for step 4, take who was in goal from the NHL's own box scores (your event store). Do NOT use the archive's 2025-26 goalie history (`backfill/nhl/goalies/`): 23 of 119 confirmed starters in it are wrong, because the source shows last season's games with today's rosters. The 2026-27 files are good (159 of 159). So "was he announced in time" can only be asked for this season; for 2022-23 to 2025-26 judge the goalie who really played, and say so in the result.
+END OF ADD-ON
+```
+
+### ADD-ON 2 to W182.4 — paste into that terminal now (12-25 17:35 PT)
+
+```
+ADD-ON 2 to W182.4, from the window. My block pointed you at a correction on top of the old score table. That was my mistake: we already own the model that causes the shape, and I did not tell you.
+WHAT WE FOUND: our live price says the home team wins by two or more 27.5% of the time; it happens 32.7% (5,248 games, 2022-23 to 2025-26). Away: 22.5% against 27.2%. The cause is the empty net. `src/prediction_market_bot/nhl_engine/late_game.py` (Wave 98) plays the last five minutes by score. It was proven on goal spreads then and never wired.
+The window re-ran it on today's rates: goal spreads -0.0082 log loss a line [-0.0095, -0.0069], better in 4 of 4 seasons; winner unchanged; totals a hair worse (+0.0003). Home by two or more goes to 31.4%. Code and table: `12_EXPLORATORY/nhl_endgame_182/pilot.py`, `pilot.json` (merge main in). Late goals from the event store match the results file on 5,248 of 5,248 games.
+DO THIS, in this order, before anything still open:
+1. Keep what you have finished. If your spread correction (S2) is not judged yet, stop it: it becomes the comparator only.
+2. Build the game in three pieces: 55 minutes, 55 to 58, 58 to 60, each side's rate set by the score, as in the pilot. You may edit `late_game.py`; it is yours now.
+3. What is still wrong after it, and is yours to find: wins by three or more (real 22.4%, pilot 19.3% at home) and the totals' level (over 4.5 real 79.1%, pilot 76.3%). Diagnose first: is it goals by season, a team's night being good or bad all at once, or the goalie? Then build that piece. One failed version sends you back to the diagnosis, not to the write-up.
+4. Choose everything on 2022-23 to 2024-25. Open 2025-26 once, at the end: winner, goal spreads, totals, team totals, periods.
+5. Assists: build arm L (who is on the ice for the goal) properly first. The exponent (arm C) is the comparator.
+6. Wire behind `PM_NHL_ENDGAME` (new), OFF, byte-identical when off; players and period links must still add up to the same game. Board row in `ASSET_REGISTRY.toml`, then `python3 scripts/asset_board.py --write`.
+New bar: goal spreads clearly better with the winner unchanged and totals no worse. Totals clearly better is the second half. If time runs short: cut rest days and the goalie, not step 3.
+END OF ADD-ON
 ```
 
 ### W182.5 — PARLAYS THAT LOG EVERY NIGHT
@@ -434,6 +490,52 @@ The bar: hockey players at 240 MB or less, facts at 160 or less on every sport, 
 Output: RESULT_W182_6.md, the memory table before and after, the switch with its identity test, three dry-run tasks.
 
 Handoff (/session-end): the table, seconds before and after, the switch and task names, step 7's list, what was not verified, the LIBRARY: line.
+END OF BLOCK
+```
+
+### W182.7 — THE NBA TOTAL, REBUILT AS A MODEL (replaces 182.2; its terminal is free)
+
+```
+W182.7 - DEPTH - MODEL: Sonnet - ~2.5 h
+START: scripts/new_session_worktree.sh "w182-7-nba-total", cd into it, then: python3 scripts/session_start.py W182.7
+SUBJECT: The NBA total as its own model: possessions times points per possession
+BACKLOG: S-07
+BET TEST: none
+PURPOSE: DEPTH D4 (NBA). 182.2 bent the leftover error of an old total with five straight lines and made it worse. That was a patch, and the window designed it. A totals desk builds the number: how many possessions tonight, how many points each is worth for these players against that defence. The window built the plainest version of that in 60 lines, with nobody's absence in it, and moving our total half way to it already beats what we ship: 18.403 against 18.479 on 3,642 games, -2.80 [-4.88, -0.79] squared points. Take it from a floor to a real total before February.
+EXPERT: the head of NBA totals at a professional betting group; would reject a correction bolted onto somebody else's number, one scoring level for the whole season, an absence that changes points but not pace, and a total with no spread around it.
+IF IT WORKS: the NBA board prices totals and team totals from this model behind a switch, and the same possessions feed the player price and the rest-of-game price, so one game stands behind all three. If the richer model does not beat the pilot: the pilot's version ships behind the switch, and the table says which piece failed and why.
+METHODS: M2 (possessions, minutes, availability), M1 (shrinkage, the whole distribution), M10 (walk forward), M12 (live equals offline). Work as the leading expert in NBA totals.
+CHAIN: load M2 > diagnose M3 > build M2 > calibrate M1 > judge M10
+PILOT: possessions x efficiency, blended 18.403 against 18.479 shipped `12_EXPLORATORY/nba_total_182/pilot.py`
+TRUTH: final totals checked against ESPN's scores, same day: 0 of 4855 differ
+ASSETS: nba_game_price, nba_player_worth, nba_player_price
+Inputs:
+- `12_EXPLORATORY/nba_total_182/` (`pilot.py`, `README.md`). In git.
+- `12_EXPLORATORY/nba_joined_run/season_table.csv.gz` (our total, four seasons) and `12_EXPLORATORY/nba_team_form/shift.csv.gz`. In git.
+- NBA events with possessions: `python -m prediction_market_bot.c1_signal_ingestion.nba_event_store --root exp_output/NBA_EVENTS --min-season 2021`, 10 minutes; look for a copy in the main project or Wave 181's worktree first.
+- Kalshi's totals, 863 games: `12_EXPLORATORY/nba_182/totals_ruler.csv.gz` on branch `session/20261225T235705Z-w182-2-nba` (PR #947): `git fetch origin` and `git show origin/session/20261225T235705Z-w182-2-nba:12_EXPLORATORY/nba_182/totals_ruler.csv.gz`.
+- `src/prediction_market_bot/nba_engine/who_plays.py`, `player_credit.py`, `prop_minutes.py`: tonight's minutes. Repo read; import, do not change.
+
+Known limits: the judged seasons have been opened twice (182.2 and the pilot), so they are not fresh: every choice is made on 2021-22 and inside the fitting seasons, and the judged seasons are opened ONCE, at the end. The pilot runs 2.9 points high in 2022-23 and 1.7 in 2024-25: its scoring level is wrong. Injury reports start in 2022-23. The smallest gain 3,642 games can show is about 2.1 squared points. Referee crews did not help props (179.2).
+
+READ FIRST: COMMON_RULES.md; METHODS_LIBRARY Toolbox, M1, M2, M10, M12; the pilot's README.
+
+1. Load and diagnose (~25 min). Expert sheet. Re-run the pilot: 18.403 and 18.479 must come back. Then split its misses: possessions or points per possession? By month, scoring level, absences, back-to-back, blowouts, overtime. The two largest causes decide the order of step 2.
+2. Build, one layer at a time, each kept only if it helps on 2021-22 and inside the fitting seasons (~70 min):
+   a. The scoring level: how fast the league's level moves, and why the pilot runs high.
+   b. Points per possession from parts: rim, middle, three, free throws, second chances, turnovers, for this offence against that defence, luck taken out.
+   c. Who plays: both numbers built from tonight's expected minutes, so a missing big man changes pace and offence and defence.
+   d. Rest and travel, on pace and on points separately.
+3. If a layer fails, say why from the diagnosis, change it once, and move on. One failed version is not the end of the block.
+4. The spread (~20 min): how wide the total is for THIS game, overtime included. Chance of over at every half point from 200 to 250, against results.
+5. Open the judged seasons once (~15 min): the full model, the pilot and today's total; squared error by date, 95%; from 1 February beside. Then distance to Kalshi by month.
+6. Wire (~20 min): new switch `PM_NBA_TOTAL_V2` (new), OFF, byte-identical when off; ten games live against offline; peak memory. Add its row to the board (`ASSET_REGISTRY.toml`), then `python3 scripts/asset_board.py --write`.
+
+The bar: clearly better than today's total on results, and the chance of over right within sampling error across the range. If time runs short: cut 2d, then travel.
+
+Output: RESULT_W182_7.md, SPEC with the expert sheet, the diagnosis table, the model with tests, the board row.
+
+Handoff (/session-end): misses split before and after, what each layer added, the judged number, distance to Kalshi by month, what was not verified, the LIBRARY: line.
 END OF BLOCK
 ```
 
@@ -542,11 +644,11 @@ END OF BLOCK
 
 ## Needs your decision
 
-> **Open 2026-12-25 (after Wave 181). Logging only: no orders, Kelly 0.**
-> 1. `PM_NBA_NO_REPORT_PRICE` with the refitted weights: the better NBA morning price.
-> 2. `board_near_start_install`: the second and third look at the board, every 10 minutes, one game at a time. Memory read first; NBA replayed, football and hockey not.
-> 3. NBA injury news = the "out" rows in Muse's lineups, marked "lineup source only" (the league's site refuses the server). The window recommends yes.
-> 4. `PM_NFL_AVAILABILITY`: football inactives into the player price.
+> **Nothing open.** Four switches from Wave 181 were put to Earl too early on 12-25 and withdrawn (15:54 PT: "Stop bringing me shit for approvals if the sequencing doesn't make sense for the deployment of them"). The window holds each until it can go live the same day:
+> - `board_near_start_install`: after 182.6 lands (it rewrites that runner's memory) and the server read clears; football and hockey replayed first.
+> - `PM_NBA_NO_REPORT_PRICE`: after 182.2 lands (it refits the same weights). One change, not two.
+> - Muse "out" rows as NBA injury news: after the news copy job is on and seen working, and the reader is built.
+> - `PM_NFL_AVAILABILITY`: after inactives reach the server before kickoff (181.7: today they usually arrive after it) and 182.6 makes room.
 
 > **Ruled 2026-12-25 11:13 PT: "Yes to both"** (the window proposed item 0 as one question and items 1 to 5 as the other; he approved). Logging only: no orders, Kelly 0. Memory first, one at a time; a switch counts as on only when a server read shows it used on a row.
 > 0. `nba_late_reprice_install` (an install, so by name): prices each NBA game again when its injury report changes, 9 AM to 7 PM Pacific. Without it the better NBA price you approved is not used at all, because both daily runs come before the first report. The window reads memory first (Mac 46 MB for the pricing step; server not measured).

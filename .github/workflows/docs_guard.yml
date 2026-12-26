@@ -29,6 +29,9 @@ jobs:
       - name: Rolling backlog matches its JSON
         run: python3 scripts/rolling_backlog.py --check
 
+      - name: The board of built assets is complete and current
+        run: python3 scripts/asset_board.py --check
+
       - name: Governance gap ids are unique (live log + archive)
         run: python3 scripts/lib/gg_id_uniqueness_check.py 03_DECISIONS/GOVERNANCE_GAP_LOG.md 03_DECISIONS/GOVERNANCE_GAP_LOG_ARCHIVE.md
 
