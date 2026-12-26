@@ -2047,3 +2047,4 @@
 | 2026-12-26T02:22:47Z | W182.7 | W182.7 — THE NBA TOTAL, REBUILT AS A MODEL (replaces 182.2; its terminal is free. FOR D4 |
 | 2026-12-26T05:01:40Z | W182.4 | MERGED: NO — branch `session/20261225T235714Z-w182-4-nhl` awaiting merge (HEAD fe547a0 not on origin/main) — W182.4 NHL end game: goal spreads and totals clearly better on 2025-26, wired OFF; star assists closed |
 | 2026-12-26T05:03:56Z | W182.5 | MERGED: NO — branch `session/20261225T235720Z-w182-5-parlay` awaiting merge (HEAD f5fa2f9 not on origin/main) — Parlay hockey pairs judged, three legs priced NFL and NHL, nightly log built and not installed; PR #949 open |
+| 2026-12-26T05:04:48Z | W182.6 | MERGED: NO — branch `session/20261225T235728Z-w182-6-room` awaiting merge (HEAD 3decfc6 not on origin/main) — PM_BOARD_LOW_MEM built (OFF), Mac-only peaks inside bars, server unmeasured, PR 950 handed off |
