@@ -1012,3 +1012,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W186 - 2026-12-26 07:22Z (SW-12) - proposed "one best bot per sport" six hours after Earl rejected "one price, one number"
 - **What:** answered his latest message without the rest of the window. D-40, on file since 17:31 PT, says never reduce it to one per sport. Same mistake twice in one evening.
 - **Fix:** withdrawn; the bridge rewritten around every cell, tree and structure sharing layers. Before any proposal on structure the window rereads D-38 to D-40 and the day's operator lines, not only the last message.
+
+## W187 - 2026-12-26 08:20Z (SW-12) - the draft of 183.2 would have joined nothing, and two claims were wrong
+- **What:** 183.2 was going to read each cell's own older price, not the shared game: 33 cells would have passed their test and stayed separate. Found by the auditor. The window's draft also stated a check of 125 parlay tickets that was never run (removed before the audit), and on 12-25 told Earl football's players are cut off from their team's scoring: its own pilot shows catches barely follow it.
+- **Also:** opened a Kalshi page that put an approval card on his screen, again (W183).
+- **Fix:** 183.2 step 6 names the shared game's functions and forbids `p_yes`; every TRUTH line re-read against something actually run.

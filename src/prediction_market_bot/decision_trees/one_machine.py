@@ -2,9 +2,12 @@
 
 CHOICES (what a cell's tree says), in ``choices/<sport>_<part>.json`` (each block its own part, no cell in two files):
   {"schema": 1, "as_of": iso, "cells": {"<market_type>|<band>": {"asks": [question, ...], "leaves": [{"when": {question: [lo, hi] | value}, "arms": {arm: {"net", "se", "games"}}, "pick": arm}]}}}
+  ``net`` is dollars a contract, bought at the ask, after the taker fee, held to settlement (``retro_route.side_net``). Nobody subtracts a taking cost from it again.
+  ``gap`` and ``gap_se`` come from the shared game (``board_draws``), never from a cell's own older model.
   A leaf applies when every ``when`` holds (lo <= x < hi). First match wins. A question the row cannot answer never matches, so the answer is None and the cell keeps the tree it has.
 LESSONS (what results send back up), append-only, one file a layer, ``lessons/<layer>.jsonl``:
   {"layer": "information|game|quant|execution", "name": str, "sport": "NBA"|"*", "market": market_type|"*", "band": "T1"|"*", "value": x, "se": x, "games": n, "through": "YYYY-MM-DD", "source": path}
+  A price range, hours or a price version goes in the name: ``take_cost:p00-15:h06-24``, ``price_error:<version>``.
   ``lesson`` returns the newest row at the narrowest scope that exists: the cell, then the market, then the sport, then everything. So a cell with nothing of its own starts from its neighbours."""
 from __future__ import annotations
 

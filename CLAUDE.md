@@ -31,11 +31,11 @@ Generated 2026-12-26 by `scripts/claude_md_now.py --write` from the code at that
 - Open governance gaps: 107 (03_DECISIONS/GOVERNANCE_GAP_LOG.md).
 <!-- NOW:END -->
 
-**Window-maintained (as of 2026-12-25 22:45Z, SW-12; RED in the session scan after 7 days):**
+**Window-maintained (as of 2026-12-26 08:20Z, SW-12; RED in the session scan after 7 days):**
 - **In season:** NFL, NBA, NHL. Game families log as SHADOW arms and place ADR-0072 demo arm orders (flat stakes, `kelly_fraction` 0).
   NBA props demo orders run at :42 since 12-25 13:58Z (first 5 placed 12-25, 0 filled, all cancelled on time; GG-2175 closed). **MLB is idle** until 2027 (t4-mlb paused since 12-09). NFL in-play records from Kalshi's feed since 12-24 16:47Z. Box memory was 400 MB or more every
   hour 00Z-07Z on 12-24 (185 on 12-23; the gate is 280 every hour); disk 77%.
-- **Last wave closed:** 181 (12-25). No durable edge is demonstrated (`12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md`). Of its three
+- **Last wave closed:** 182 (12-26, #954, all OFF): NBA total passes (18.31 v 18.48, `PM_NBA_TOTAL_V2`), NFL links 8 of 8 and our own centre, NHL last five minutes, parlay pairs and a nightly log (not installed), a season of NBA prop quotes (Kalshi ahead by 24.1). **Wave 183 is out:** six blocks that join the money path (DOCTRINE 1c); shared format `decision_trees/one_machine.py`. The 15 NBA pre-game cells missed 12-25 (GG-2194, fixed, first rows due 12-26 12:11Z). No durable edge is demonstrated (`12_EXPLORATORY/edge_question/PDTP_EDGE_ASSESSMENT.md`). Of its three
   theses: T1 (sell long combos) parked, T3 (thin-market fair value) hypothesis closed, T2 (late entry) in forward test, first look **01-05**. PAM + rest
   pooled: hypothesis closed, parked for R&D. The serving routes are still moved by market state, not by the engines (171.5, W169.4). `distance_to_optimum.py`
   R2: **150 built components off or not writing** (35 are Muse files with no reader; switch order `04_EXECUTION/SWITCH_ORDER_W171_3.md`).
