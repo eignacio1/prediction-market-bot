@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 181.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 182.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -117,6 +117,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   than settlement, but it deletes any gap between the mid and the truth: report both parts (Wave 176 audit). Take the gap and the move from different quotes.
 - **Learned here (W176):** size the detectable effect from the fit half's per-game sd before the look (0.6c here, not the 2c guessed); score a pull rule per bid PLACED, not per fill: both rules that improved the fills lost value through the fills they removed.
 - **Learned here (W179):** grade a model change on its distance to the market's price beside results: about a tenth of the games are needed. A gain measured against a flat guess moves with league evenness; check it against a per-season ceiling before blaming the model.
+- (182.1) Cut any weight on a mid by the width of the book before reading it.
 
 ## M4 Multiple testing and sequential evidence
 - **Discipline:** statistical inference. **Evidence standard:** error control stated before the data.
@@ -136,6 +137,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   Simulate the map builder on a fair market before trusting a count of armed leaves: "mean above zero" arms about 124 of 365 by luck. A leaf
   tested alone needs about 1,100 games to show a true 2c, 4,700 inside a big tree (W173.7).
 - **Learned here (W181):** shuffling facts within a night is not a null when some facts are the same all night and the price drifts over the season: level by night first and check the shuffled median is near zero. Plant a pattern the method must FIND, not one whose shape it is told.
+- (183 pilot) A cell learning alone from half its games predicted the other half worse than zero did (4.28c, 3.96c); starting from its neighbours, 3.24c, better in 40 of 40 halves. Never judge a thin cell alone.
 
 ## M5 Off-policy evaluation (Program DESK)
 - **Discipline:** causal inference and contextual bandits. **Evidence standard:** paired comparison on the same logged opportunities,
@@ -176,6 +178,9 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here:** a check for inconsistent prices fires falsely when the quotes come from different moments; use one snapshot (W170.2).
 - **Learned here (W180):** football's key margins did not come out of fitted play rules; a fitted correction on the winning margin did. Apply it to the draws, so team, player and parlay legs stay on one game.
 - **Learned here (W181):** check simulated links against history pair by pair: one shared team factor made two receivers rise together when they do not. Re-weighting games cannot fix period links; the spread of the total does.
+- (182.5) A per-sport pass can hide kinds that do not pass alone; report every kind beside it.
+- (182.4) Build the late-game state into the simulation (rates by score); re-weighting the final table fixes totals and leaves margins short.
+- (182.3) Measure the joint on the layer that ships before building a fix.
 
 ## M7 Market efficiency and behaviour
 - **Discipline:** behavioural finance applied to betting markets. **Evidence standard:** the effect survives costs and held-out time.
@@ -226,6 +231,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   memory figure as not the box (W171.3, W172.7). Start times come from the sport's own store, never expected expiration minus 3 h
   (W130). Kalshi history: one call a market, one request a second.
 - **Learned here (W181):** a new job on a shared lock can starve the old one: lay out the start minutes first. Load one game's quotes, not the day's file (211 to 145 MB).
+- (182.6) pyarrow's default pool keeps freed memory; set ARROW_DEFAULT_MEMORY_POOL=system before import and filter day files to the slate.
 
 ## M10 Backtest validity, testing and reproducibility (folders 05, 06, 07)
 - **Discipline:** quantitative research validation and software verification. **Evidence standard:** a second person gets the same number from a
@@ -247,6 +253,10 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here (W178):** a summed-minutes term fitted without an intercept soaks up each season's bias; centre it. Commit the files your tests read: `*.jsonl` is ignored by git.
 - **Learned here (W179):** a frozen model file and the backtest table can come from different training years: compare coefficient vintage before code. In baseball, check run conversion (same plate appearances, measured base-running) before adding factors.
 - **Learned here (W180):** hand a feature builder the game day at noon, not the kickoff time: a night game can leak into its own inputs and flatter the comparator.
+- (182.2) A late-season totals flag changes sign between NBA seasons and fails held out; pricing the average of unlisted sitters made the margin worse.
+- (182.1) Playoffs fall in one date block, so a playoff-only fix cannot be tested held out.
+- (182.7) A parity check between research and live code found that no official "Out" mark ever matched; run it before the judged seasons are opened.
+- (183 prep) Kalshi renumbered NBA and NFL lines between seasons (GG-2199): check outcomes against final scores before scoring anything.
 
 ## M11 Model risk and governance (folders 03, 08)
 - **Discipline:** model risk management. **Evidence standard:** effective challenge: someone able to say no has tried to break it, in writing.

@@ -1,4 +1,4 @@
-"""GG-2198: last season's game-line suffix N was "over N.5", this season's is "over N-0.5". A replay that reads both the same way is a point off."""
+"""GG-2199: last season's game-line suffix N was "over N.5", this season's is "over N-0.5". A replay that reads both the same way is a point off."""
 from prediction_market_bot.board_draws import legs as L
 
 

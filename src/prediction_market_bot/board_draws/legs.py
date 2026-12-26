@@ -108,7 +108,7 @@ TEAM_CODES = {
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 # Strike rule (GG-2084, W161.5). ONE convention, settled from settled markets: a strike suffix N settles YES iff the realised value >= N.
 # Series whose EQUALITY rows (realised value == N) settled YES with no contradicting row, and how many equality rows decided it.
-STRIKE_RULE = "gte"          # this season; last season: GG-2198 below
+STRIKE_RULE = "gte"          # this season; last season: GG-2199 below
 STRIKE_RULE_SETTLED = {
     "KXMLBHIT": 159, "KXMLBTOTAL": 68, "KXNBA1HSPREAD": 36, "KXNBA1HTOTAL": 41, "KXNBA1QTOTAL": 59, "KXNBA3PT": 273,
     "KXNBAAST": 214, "KXNBABLK": 245, "KXNBAPRA": 84, "KXNBAPTS": 72, "KXNBAREB": 199, "KXNBASPREAD": 38, "KXNBASTL": 513,
@@ -206,7 +206,7 @@ def _bad(ticker: str, yes: bool, reason: str, **kw) -> Leg:
     return Leg(ticker, yes, reason=reason, **kw)
 
 
-# GG-2198: Kalshi renumbered between seasons. Through the 2025-26 NBA and NFL seasons a game line's suffix N meant "over N.5" (value >= N + 1); from
+# GG-2199: Kalshi renumbered between seasons. Through the 2025-26 NBA and NFL seasons a game line's suffix N meant "over N.5" (value >= N + 1); from
 # August 2026 it means "over N-0.5" (value >= N). Read from ``floor_strike`` on 17,000 NBA rows (10-2025 to 06-2026) and 8,700 NFL rows of both seasons.
 OLD_SUFFIX_UNTIL = "2026-08-01"
 _MON = {m: i + 1 for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split())}

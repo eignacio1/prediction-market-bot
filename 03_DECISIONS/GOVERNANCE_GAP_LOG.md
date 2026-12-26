@@ -2168,11 +2168,11 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Next:** a weekly compressed pull to the operator's Mac ($0), checked by restoring one file; first copy as its own small block.
 **Close when:** a dated copy exists off the box, one ledger has been restored from it and matched, and a missed copy is an alarm.
 
-### GG-2198 — Kalshi renumbered game lines between seasons, so a replay of 2025-26 that reads the ticker is one point off
+### GG-2199 — Kalshi renumbered game lines between seasons, so a replay of 2025-26 that reads the ticker is one point off
 **Status:** OPEN · **Severity:** HIGH
 **Opened:** 2026-12-26 · SW-12, checking 183's answer keys · **Pillar:** PROOF
 **What:** through the 2025-26 NBA and NFL seasons suffix N meant "over N.5"; from August 2026 it means "over N-0.5" (`floor_strike` minus suffix is +0.5 on every one of about 17,000 NBA and 6,172 NFL rows of last season, -0.5 on all 2,532 NFL rows of this one). `legs.py` read both as "N or more". Live prices, orders and forward tests are this season's and are right. Found because 74 of 2,754 NFL outcomes disagreed with the final score, every one exactly on the number.
-**Fix (2026-12-26):** `legs.parse_ticker` reads NBA and NFL game lines before 2026-08-01 one higher (`tests/test_gg2198_old_strikes.py`). The main rulers (`tree_refit_nba`, `tree_refit_nfl`) use `strike` and stand.
+**Fix (2026-12-26):** `legs.parse_ticker` reads NBA and NFL game lines before 2026-08-01 one higher (`tests/test_gg2199_old_strikes.py`). The main rulers (`tree_refit_nba`, `tree_refit_nfl`) use `strike` and stand.
 **Not checked:** hockey's last season; and the last-season studies that read tickers without `floor_strike`: `nba_board_draws/calibrate_w160_2a.py`, `nhl_engine/part_b.py`, `nhl_engine/run_w97_4_kalshi.py`, `market_history/score_vs_market.py`, `props_anchor/replay_nfl.py`, `props_parlays/run.py`, `nba_season_shifts/replay_ten_nights.py`.
 **Close when:** those are re-read and each says affected or not, and hockey's rule is read from `floor_strike`.
 
