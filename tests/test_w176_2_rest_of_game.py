@@ -82,7 +82,7 @@ def test_switch_on_adds_periods_and_moves_no_full_game_or_player_draw(monkeypatc
     assert all(np.array_equal(on.players[k], off.players[k]) for k in off.players)
     cov = B.coverage(on)
     assert all(cov[f] == "priced" for f in ("1H_spread", "1H_total", "1Q_total")), cov
-    half = PR.price_leg(on, L.parse_ticker("KXNBA1HTOTAL-26FEB19NYKBOS-113"))["p"]
+    half = PR.price_leg(on, L.parse_ticker("KXNBA1HTOTAL-27FEB19NYKBOS-113"))["p"]
     assert 0.3 < half < 0.7
-    r = PR.price_joint(on, [L.parse_ticker("KXNBAGAME-26FEB19NYKBOS-BOS"), L.parse_ticker("KXNBA1HSPREAD-26FEB19NYKBOS-BOS2")])
+    r = PR.price_joint(on, [L.parse_ticker("KXNBAGAME-27FEB19NYKBOS-BOS"), L.parse_ticker("KXNBA1HSPREAD-27FEB19NYKBOS-BOS2")])
     assert r["lift"] > 1.2                                                     # one draw: a first half and the game move together
