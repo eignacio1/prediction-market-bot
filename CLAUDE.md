@@ -76,6 +76,15 @@ asset.** Kalshi is the venue; MLB, NFL, NBA and NHL are the sports. Operator: **
   cell closing shouldn't mean anything is being closed but a test" (11-11 16:51 PT). No cell, market or arm closes; text says
   "hypothesis closed (EXP-id, parked for R&D)".
 
+### One machine: everything we own builds on everything else (DOCTRINE §1c, operator 2026-12-25)
+
+> "OUR GROWTH COMPOUNDS. The information we gather compounds, the assets we build compounds, the calculations we learn compounds."
+
+- 90+ cells stay 90+ specialists, each with its own trees and structures; none stands alone. Growth travels **down** (a better fact or game reaches every cell it touches), **across** (what one cell learns is
+  where the next line, band, market and sport starts) and **back up** (every result and fill corrects what caused it).
+- Never reduce it to one price, one number or one bot per sport. A result that could reach thirty cells and reached one is not finished.
+- What is not joined yet: the review rows in `04_EXECUTION/ROLLING_BACKLOG.json`, printed at every window start. No new building until they are joined (DOCTRINE §7; only Earl lifts it).
+
 ### What winning looks like — the operator's north star (four pillars)
 
 *The single canonical statement; other files cite this heading. Operator 2026-10-08: "We're trying to fucking win."*

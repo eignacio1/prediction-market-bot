@@ -207,6 +207,9 @@ def shape_findings(body: str) -> list[str]:
             chg = re.search(r"^DECIDES DIFFERENTLY:\s*(\S.{30,})$", blk, re.M)
             if not chg or re.match(r"(none|nothing|n/a)\b", chg.group(1), re.I):
                 out.append(f"BLOCK {name} has no 'DECIDES DIFFERENTLY: <which cells or structures, and the game that will show it>' line: passed and off is not finished (operator 12-25)")
+            trv = re.search(r"^TRAVELS:\s*(.+)$", blk, re.M)     # operator 12-25 23:20 PT: 90+ cells, one machine; a gain that stops at one cell does not compound
+            if not trv or not all(re.search(rf"\b{w}\b", trv.group(1), re.I) for w in ("down", "across", "back up")):
+                out.append(f"BLOCK {name} has no 'TRAVELS: down <cells, trees, structures> · across <other cells and sports, or why not> · back up <what its results correct>' line (DOCTRINE 1c)")
             asm = re.search(r"^ASSETS:\s*(.+)$", blk, re.M)      # operator 12-25 16:35 PT: a built asset nobody uses is the miss
             named = set(re.findall(r"\b[a-z]+(?:_[a-z]+)+\b", asm.group(1))) if asm else set()
             if not asm or not (re.match(r"none\b", asm.group(1)) or named & _board_ids()):

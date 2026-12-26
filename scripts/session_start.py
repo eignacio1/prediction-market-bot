@@ -208,6 +208,32 @@ def loose(root: Path, what: str, claim: bool) -> int:
     return 0
 
 
+def review_lines(root: Path) -> list:
+    sys.path.insert(0, str(root / "scripts"))
+    import rolling_backlog as rb
+    d = rb.load(root)
+    if not d.get("ok") or not d.get("review"):
+        return ["the review is missing from ROLLING_BACKLOG.json: restore it before anything else"]
+    opened, rows, bad = rb.review_state(d, root)
+    return [f"{len(rows) - len(opened)} of {len(rows)} areas closed. Full text: {d['review']['full']}"] + bad + [f"{r['area']}: {r['found']} -> {', '.join(h)}" for r, h in opened]
+
+
+def left_for_window(root: Path) -> list:
+    """Every line a terminal wrote under OPEN FOR THE WINDOW since the last closed wave. December's 230 had no reader."""
+    sys.path.insert(0, str(root / "scripts"))
+    import rolling_backlog as rb
+    last, out = rb.last_closed_wave(root) or 0, []
+    for f in sorted((root / "11_MEMORY_HANDOFF").glob("SESSION_HANDOFF_*_W*.md")):
+        w = re.search(r"_W(\d+)_(\w+)\.md$", f.name)
+        if not w or int(w.group(1)) < last:
+            continue
+        m = re.search(r"(?im)^\W*OPEN FOR THE WINDOW(.*)$", t := f.read_text(encoding="utf-8", errors="replace"))  # ledger-read-ok: a repo text file on a developer machine
+        if m:
+            body = re.split(r"\n#+ |\n---", t[m.end():])[0]
+            out += [f"W{w.group(1)}.{w.group(2)}: " + re.sub(r"\s+", " ", x).strip(" -*")[:200] for x in re.split(r"\n(?=[-*\d])", m.group(1) + "\n" + body) if len(x.strip()) > 15]
+    return out or ["none"]
+
+
 def window(root: Path) -> int:
     _, facts, _ = ground(root)
     print("\n".join(["== GROUND"] + ["  " + f for f in facts]))
@@ -232,6 +258,8 @@ def window(root: Path) -> int:
     print("== THE BOARD: EVERYTHING BUILT, ON OR OFF\n" + "\n".join("  " + x[:200] for x in built_assets(root, "")))
     _, bl = sh(sys.executable, "scripts/rolling_backlog.py", "--draw", "6", cwd=root)
     print("== BACKLOG: WHAT THE NEXT WAVE IS DRAWN FROM\n" + "\n".join("  " + x[:170] for x in bl.splitlines()))
+    print("\n".join(["== THE WHOLE-PROJECT REVIEW: WHAT IS STILL NOT JOINED (DOCTRINE 1c)"] + ["  " + x for x in review_lines(root)]))
+    print("\n".join(["== LEFT FOR THE WINDOW BY THE TERMINALS SINCE THE LAST CLOSED WAVE: each one gets a home or a reason"] + ["  " + x for x in left_for_window(root)]))
     print("== NEXT\n  health: bash .claude/hooks/governance_scan_full.sh | python3 scripts/scan_brief.py · server: box tasks health_read, mem_sample_read"
           "\n  then CLAUDE.md 'Window start': the seven questions, before the first word to Earl")
     return 0

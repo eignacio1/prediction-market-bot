@@ -1,6 +1,6 @@
 # DOCTRINE — the binding strategy, in one place
 
-**Last reviewed:** 2026-12-25 (SW-12: §7 building frozen until what we own is joined, operator 17:49 PT) · 2026-12-25 (SW-12: §6 no market class goes first, operator 02:36 PT) · 2026-12-24 (SW-12: §7 engine pause withdrawn) · 2026-12-23 (SW-12: §7 auditor back on, a test must change what the bot does, operator 09:41 PT) · 2026-12-22 (SW-12: §7 main-line engine pause, operator 14:25 PT) · 2026-12-21 (SW-11 rules cleanup: §7 auditor retired 12-16, results first, few rules) · 2026-12-09 (SW-11: §1 unit of testing, operator 12-08 19:44 PT; §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
+**Last reviewed:** 2026-12-26 (SW-12: §1c one machine, how everything compounds, operator 12-25 23:26 PT) · 2026-12-25 (SW-12: §7 building frozen until what we own is joined, operator 17:49 PT) · 2026-12-25 (SW-12: §6 no market class goes first, operator 02:36 PT) · 2026-12-24 (SW-12: §7 engine pause withdrawn) · 2026-12-23 (SW-12: §7 auditor back on, a test must change what the bot does, operator 09:41 PT) · 2026-12-22 (SW-12: §7 main-line engine pause, operator 14:25 PT) · 2026-12-21 (SW-11 rules cleanup: §7 auditor retired 12-16, results first, few rules) · 2026-12-09 (SW-11: §1 unit of testing, operator 12-08 19:44 PT; §1a three phases, operator 12-08 16:13 / 16:16 PT; audited) · earlier 2026-12-04 (SW-10 doctrine review, operator 12-04 15:03 PT "Update the doctrine files for me - run the auditor on your update": §7 wave cadence, audit, drift cap, root cause, sources before "no source", D6 as built; §8 data sources, disk ceiling; stack table re-dated from each file; audited, DECISION_LOG SW-10 12-04 doctrine review) · **Owner:** the strategic window · **Review rule:** every wave close; a file in the
 Doctrine stack below whose "Last reviewed" is older than 14 days is RED in the session-start scan (`scripts/doctrine_freshness.py`).
 
 *Operator 2026-11-10 21:45 PT: "This CANNOT keep fucking happening. I don't want to keep building blocks that I'll need to fix eventually
@@ -55,6 +55,20 @@ Every component belongs to exactly one phase, and each phase is built, run and m
   preparation is the deepest phase and post-incident the thinnest (the forward fill sample stalled for five days: flagged 12-06 but not verified, then confirmed at H-EXEC-4 Look 2 on 2026-12-08).
 - This is not a betting bot that backs a pick ("I think the 9ers will win, $200 on the moneyline"). The tree routes; the phases make sure
   what it routes on is prepared, executed and then learned from.
+
+## 1c. One machine: how everything we own compounds (operator 2026-12-25 17:31 to 23:26 PT)
+> "OUR GROWTH COMPOUNDS. The information we gather compounds, the assets we build compounds, the calculations we learn compounds."
+> "A single bet ... could route into multiple cells at one time, and could result in MULTIPLE DIFFERENT BETTING STRUCTURES at one time"
+
+Every cell stays its own specialist: its market, its band, its trees, its betting structures. None stands alone. All read from the same shared layers (information, the games, quant, execution, results) and
+write back to them. **Never reduce this to one price, one number or one bot per sport** (he rejected each on 12-25: "THE SEGMENTED BOTS WOULD LITERALLY DO THE OPPOSITE"). ADR-0073's one engine per sport is a shared layer under the cells, not a replacement for them.
+- **Down:** a better fact, game or calculation reaches every cell it touches, then every tree and structure under those cells.
+- **Across:** what one cell learns is the starting point for the next line, band, market and sport, which check it on their own games.
+- **Back up:** every result, fill and miss corrects the layer that caused it, so every cell gets the correction.
+- **A result that could reach thirty cells and reached one is not finished.** A loss is kept with what it was tried with.
+- Shared changes are checked at every cell they reach, facts that say the same thing count once, and frozen tests keep their own inputs.
+- **What is not joined yet** is the review of 2026-12-26: 19 areas, each with a home, in `04_EXECUTION/ROLLING_BACKLOG.json` (`review`). Its rows are never deleted.
+- Enforced: `session_start.py` prints the open rows and what terminals left for the window; the preflight refuses a block with no `TRAVELS:` line; `prepush_check.py` refuses a handoff with no `travelled:` line; CI refuses a lost row or a disconnection.
 
 ## 1b. Where we are, and the words we use (operator 2026-11-10 21:56 PT)
 > "I literally do not want a single fucking chance of you or any window coming up to me talking about "no edge" bc we can't beat the

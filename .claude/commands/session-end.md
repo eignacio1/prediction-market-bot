@@ -45,6 +45,7 @@ Create `11_MEMORY_HANDOFF/SESSION_HANDOFF_<YYYYMMDD>T<HHMM>Z_W<wave>_<n>.md` fro
 - `commit`, `one_line_summary` (120 characters at most).
 - `gg_touched`, `adr_touched`, `vision_pillar`, `gap_measure`.
 - `gap_delta`: the measured change with its source, or "none".
+- `travelled:` which cells, trees, structures and sports now decide differently, and where else this should go (DOCTRINE 1c; `prepush_check` refuses a handoff without it from Wave 183).
 - `pattern_sweep` (Hard Rule 13) and `surface_delta` (Hard Rule 14).
 
 **The body has these five sections, 350 words at most, numbers over prose:**

@@ -106,6 +106,7 @@ don't apply any of them. It's the same as almost having no rules." So:
 | What the last wave learned is in the methods library before the next wave goes out (W134) | `scripts/wave_preflight_check.py` (`library_finding`) |
 | Every block names its expert and what they would reject; the expert sheet is committed before code (operator 12-22 22:04 PT) | `scripts/wave_preflight_check.py`, `scripts/prepush_check.py` (`expert_findings`) |
 | Every wave lists what we already own, what it uses and what it leaves out and why (W136) | `scripts/wave_preflight_check.py` (`structure_findings`) |
+| The whole-project review never loses a row; every block says where its gain travels and every handoff where it went (DOCTRINE 1c, operator 12-25) | `tests/test_review_is_kept.py`, `scripts/wave_preflight_check.py` (`TRAVELS:`), `scripts/prepush_check.py` (`travelled:`), `scripts/session_start.py` |
 | Every new `PM_*` switch is classified | `tests/test_running_inventory.py` (inside `prepush_check`) |
 | Everything running is registered | `scripts/runtime_registry.py check` (Docs Guard, inside `prepush_check`) |
 | Box requests are argument-free and allowlisted | `scripts/box_tasks.py` + `tests/test_box_tasks.py` |

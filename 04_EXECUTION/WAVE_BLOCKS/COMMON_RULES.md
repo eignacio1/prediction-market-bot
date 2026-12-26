@@ -21,7 +21,7 @@ apply as always. Anything a script enforces is not repeated here.
    INTO your branch before the push. Never force-push, `git add -A` or `stash`.
 6. **Unchanged:** challenger only; Kelly 0; no real capital; the window installs; a new `PM_*` switch is classified in
    `scripts/running_inventory.py` (prepush_check fails otherwise).
-   **From Wave 183, finished means the bot decides differently** (operator 12-25): your handoff names the shadow or demo decisions that changed and one game that shows it. "Passed, off" is reported as not finished.
+   **From Wave 183, finished means the bot decides differently** (operator 12-25): your handoff names the shadow or demo decisions that changed and one game that shows it. "Passed, off" is reported as not finished. Your block's `TRAVELS:` line says where else the gain goes; the handoff's `travelled:` line says where it went (DOCTRINE 1c).
 7. **Methods.** Every block's `METHODS:` line names sections of `04_EXECUTION/WAVE_BLOCKS/METHODS_LIBRARY.md`. It is light: not a PDTP run.
    - **Load the expert first.** Commit a `## Expert sheet` (what goes in it: the library's "How a block uses it") before any code, pull or
      score. `prepush_check` refuses a handoff without one, or with one committed after the code.

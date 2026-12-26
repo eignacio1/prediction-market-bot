@@ -17,10 +17,12 @@ A window hands off only after its last wave is **verified**, never when the wave
 
 0a. **Read `04_EXECUTION/WINDOW_RULES.md`** — what the window obeys (one list merged from the error log and the protocol files). In
    It has ten rules and an "Enforced by a check" table (rewritten 2026-12-21; old text in `00_ADMIN/RULES_ARCHIVE_2026-12-21/`).
-   The next wave is drafted only when the operator asks, after the current wave has landed. The wave auditor was retired 2026-12-16
-   (DOCTRINE §7): tactics are made perfect by the window and by `scripts/wave_preflight_check.py`. Wave size is his ask; at most one
+   The next wave is drafted only when the operator asks, after the current wave has landed. One read-only
+   audit agent reads every wave draft before it is sent (operator 12-23: "turn it back on"; `04_EXECUTION/AUDITOR_BRIEF.md`), after `scripts/wave_preflight_check.py` is clean. Wave size is his ask; at most one
    PLUMBING block per wave unless it is marked "(OPERATOR-REQUESTED)".
 
+0a. **The review carries over** (operator 12-25 23:26 PT: "so it doesn't get lost in 2 days ... or in 2 months when SW17 is working on 305"): the carry-forward names every open row of `review` in `ROLLING_BACKLOG.json`, what this window
+   closed, and what the next one joins first. DOCTRINE §1c is read before the first wave.
 0a. **Bring the backlog to the last closed wave first** (`python3 scripts/rolling_backlog.py --check` must pass, `--draw 6` must list real work). The next window draws its first wave from it, not from your prose.
 0b. **Read `04_EXECUTION/ROLLING_BACKLOG.json`** (operator 2026-10-30: the rolling backlog, every piece of work in scope in one
    ordered list, shown on the Visual Dashboard). The window owns it: at every wave close it moves tickets (NOW / NEXT / LATER /
@@ -60,8 +62,8 @@ A window hands off only after its last wave is **verified**, never when the wave
    after the expansion directive). Fix each in place; note it in the DECISION_LOG entry.
 5b. **Tension-register review** (ADR-0075): read `02_ARCHITECTURE_DESIGN/TENSIONS/{nfl,nba}.toml` (rules in `TENSIONS/README.md`). Add tensions this wave exposed, mark relieved ones with evidence, flag any relief deferred across two waves. A tension that needs an ADR-0075 definition changed goes to the operator.
 6. **DECISION_LOG** entry for the handoff; docs-only commit; push to main.
-6b. **Review the window and check the handoff.** The independent auditor was retired 2026-12-16 (DOCTRINE §7; SW-11's handoff,
-   12-22, is the first without one; run one only if Earl asks). Instead: §7 of the carry-forward is the window's frank review, cross-
+6b. **Review the window and check the handoff.** One read-only audit agent checks the handoff (operator 12-07; the auditor is back on since 12-23).
+   §7 of the carry-forward is the window's frank review, cross-
    referenced to its WINDOW_ERROR_LOG rows. Every §4 figure is re-derived by command at write time, and every path the paste-in names
    is checked to exist on main. The carry-forward carries a dedicated **Muse block** (§10) for the incoming window. Give Earl a
    plain-English review in the chat.

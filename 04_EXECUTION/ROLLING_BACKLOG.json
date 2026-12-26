@@ -1,6 +1,6 @@
 {
  "about": "The rolling backlog: every piece of work in scope, in one ordered list (operator 2026-10-30 08:26 PT: \"a rolling backlog of tickets ... so you (as well as any future windows) have a birds eye view of what needs to be addressed and we can move tickets up or back accordingly dependent on my mandates or what the project needs ... it puts all blocks in scope at once\"). Maintained ONLY by the strategic window, at every wave close and whenever the operator moves a ticket. Terminals never edit it; they report in their handoff and the window moves the ticket. Since 2026-12-25 it has two parts. SUBJECTS are whole-terminal pieces of work in order, each with today's number, when it is done, what it needs first and what happens next either way: a wave is drawn from these. TICKETS are small items that ride along inside a subject.",
- "as_of": "2026-12-25",
+ "as_of": "2026-12-26",
  "closed_wave": 181,
  "ranking": [
   "1 market-anchored pricing (10-21)",
@@ -500,6 +500,108 @@
    "then": "works: better maths lands once and is used everywhere. Fails: the step that did not help is named",
    "joins": true,
    "moves": "quant 36"
+  },
+  {
+   "id": "S-24",
+   "order": 8.15,
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "PROOF",
+   "el": "EL-10, EL-11",
+   "subject": "Every result goes back to what caused it: settle the shared-game rows nightly, then name the link (price, choice, fill or size)",
+   "today": "7,653 shared-game rows, 0 settled; reports are written and no tree reads them; the weekly look has no reader",
+   "exit": "each morning the rows are settled and the shared layers read what they say",
+   "needs": [],
+   "then": "works: every later join can be judged. Fails: nobody can say whether joining helped",
+   "joins": true,
+   "moves": "test tests/test_results_go_back.py",
+   "for_wave": 183
+  },
+  {
+   "id": "S-25",
+   "order": 8.25,
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "BREADTH",
+   "el": "EL-10, EL-11",
+   "subject": "The 28 cells with no choices get trees: props, parlays, hockey team totals; pot of gold is scored as an arm at every cell",
+   "today": "365 choices were fitted without pot of gold; props and parlays have none; on 125 parlay tickets our price said 26% and 37% hit",
+   "exit": "every logging cell has choices, with all five arms scored",
+   "needs": [
+    "S-20"
+   ],
+   "then": "works: props and parlays stop being fixed at no bet. Fails: say which cells are short of games",
+   "joins": true,
+   "moves": "test tests/test_every_cell_has_choices.py",
+   "for_wave": 183
+  },
+  {
+   "id": "S-26",
+   "order": 8.35,
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "EXECUTION",
+   "el": "EL-10, EL-11",
+   "subject": "One line, many structures, one budget: the side, another line, a prop, a parlay or nothing, picked and sized together",
+   "today": "five order streams keep separate caps; same-game bets count as unrelated (a 1-in-100 night 1.68 times worse, W173.5); the shared permit is built and off",
+   "exit": "one view of a game becomes its best few structures under one budget",
+   "needs": [
+    "S-23"
+   ],
+   "then": "works: the stake goes to the best structure, not the first job. Fails: keep the caps, publish the overlap",
+   "joins": true,
+   "moves": "test tests/test_one_line_many_structures.py",
+   "for_wave": 183
+  },
+  {
+   "id": "S-27",
+   "order": 8.6,
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "PLUMBING",
+   "el": "EL-10, EL-11",
+   "subject": "Checks that cannot go blind, and a second copy of the records",
+   "today": "an NBA alarm read the schedule it was checking; the integrity check covers only the old MLB books; 10 GB on one disk with no copy",
+   "exit": "alarms use a source their subject does not; the live books are checked; one ledger is restored from a copy off the server",
+   "needs": [],
+   "then": "works: a dead part is seen in a day. Fails: name the part still blind",
+   "joins": true,
+   "moves": "test tests/test_alarms_do_not_share_a_source.py",
+   "for_wave": 184
+  },
+  {
+   "id": "S-28",
+   "order": 8.7,
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "PROOF",
+   "el": "EL-10, EL-11",
+   "subject": "Research, Muse and handoffs land as changes, not files",
+   "today": "18 passing results are off the board; about 30 tests name no decision date; 230 December handoff items had no reader; about 35 Muse files have none",
+   "exit": "each has a home a tree, the game or the board reads, or a written reason",
+   "needs": [
+    "S-15"
+   ],
+   "then": "works: a new window starts from the last win. Fails: list what has no home",
+   "joins": true,
+   "moves": "test tests/test_results_have_a_reader.py",
+   "for_wave": 184
+  },
+  {
+   "id": "S-29",
+   "order": 8.8,
+   "status": "NEXT",
+   "area": "ALL",
+   "pillar": "PLUMBING",
+   "el": "EL-10, EL-11",
+   "subject": "Rules that match the machine",
+   "today": "about 13 decision records are followed but still marked proposed; ADR-0073 is accepted and not true in code; four specs are from July; main is unprotected",
+   "exit": "every binding rule is accepted and true in the code, or says it is not yet",
+   "needs": [],
+   "then": "works: a window can trust what it reads. Fails: mark each rule that is not true",
+   "joins": true,
+   "moves": "test tests/test_rules_match_the_code.py",
+   "for_wave": 184
   }
  ],
  "tickets": [
@@ -1441,5 +1543,170 @@
    "why": "Operator rule 12-21 21:35 PT: a note or design idea is not an open gap",
    "source": "W169.7 / GG-1012"
   }
- ]
+ ],
+ "review": {
+  "date": "2026-12-26",
+  "asked": "Earl 12-25 22:01, 22:20, 23:26 PT",
+  "full": "12_EXPLORATORY/connection_182/REVIEW_2026-12-26.md",
+  "rule": "a row closes only when every home closes. Rows are never deleted; a new crack is a new row with a home",
+  "rows": [
+   {
+    "area": "Foundation",
+    "verdict": "FIX",
+    "found": "players follow their game in the NBA only",
+    "home": [
+     "S-20"
+    ]
+   },
+   {
+    "area": "Strategic routing",
+    "verdict": "FIX",
+    "found": "trees decide from one frozen table; 0 of 91 cells on the shared game",
+    "home": [
+     "S-21"
+    ]
+   },
+   {
+    "area": "Trees for props, parlays, pot of gold",
+    "verdict": "FIX",
+    "found": "28 cells have no choices; pot of gold was never scored as one",
+    "home": [
+     "S-25"
+    ]
+   },
+   {
+    "area": "Learning across cells",
+    "verdict": "JOIN",
+    "found": "what a cell learns stays in the cell",
+    "home": [
+     "S-21"
+    ]
+   },
+   {
+    "area": "Quant, calculation",
+    "verdict": "JOIN",
+    "found": "14 of 36 modules reach anything that runs",
+    "home": [
+     "S-23"
+    ]
+   },
+   {
+    "area": "Sizing, risk",
+    "verdict": "JOIN",
+    "found": "separate caps; same-game bets count as unrelated",
+    "home": [
+     "S-26"
+    ]
+   },
+   {
+    "area": "Execution",
+    "verdict": "JOIN",
+    "found": "0 of 5 order streams change a tree",
+    "home": [
+     "S-22"
+    ]
+   },
+   {
+    "area": "Settling, post-bet",
+    "verdict": "JOIN",
+    "found": "results are written and read by nobody",
+    "home": [
+     "S-24"
+    ]
+   },
+   {
+    "area": "Built and off",
+    "verdict": "JOIN",
+    "found": "133 parts off, oldest 200 days",
+    "home": [
+     "S-15",
+     "S-18",
+     "S-19"
+    ]
+   },
+   {
+    "area": "Research, experiments",
+    "verdict": "JOIN",
+    "found": "passing results off the board; tests with no date",
+    "home": [
+     "S-28"
+    ]
+   },
+   {
+    "area": "Memory, handoff",
+    "verdict": "JOIN",
+    "found": "December items had no reader (the window start now prints new ones)",
+    "home": [
+     "S-28"
+    ]
+   },
+   {
+    "area": "Data feeds, Muse",
+    "verdict": "JOIN",
+    "found": "about 35 Muse files with no reader",
+    "home": [
+     "S-28"
+    ]
+   },
+   {
+    "area": "NBA schedule and rest inputs",
+    "verdict": "FIX",
+    "found": "15 cells silent from 12-24; finished games counted twice",
+    "home": [
+     "GG-2194",
+     "GG-2195"
+    ]
+   },
+   {
+    "area": "Football weekly build",
+    "verdict": "FIX",
+    "found": "failed three weeks running, unseen",
+    "home": [
+     "GG-2196"
+    ]
+   },
+   {
+    "area": "Alarms, integrity",
+    "verdict": "FIX",
+    "found": "an alarm can share its source with what it checks; live books unchecked",
+    "home": [
+     "S-27"
+    ]
+   },
+   {
+    "area": "Infrastructure, backup",
+    "verdict": "FIX",
+    "found": "no copy of the server records",
+    "home": [
+     "GG-2197",
+     "S-27"
+    ]
+   },
+   {
+    "area": "Capture",
+    "verdict": "FIX",
+    "found": "football prices are archived on fixed weekdays, so Friday games are missed",
+    "home": [
+     "S-27"
+    ]
+   },
+   {
+    "area": "Governance, specs, security",
+    "verdict": "FIX",
+    "found": "rules followed but not accepted, or accepted and not true",
+    "home": [
+     "S-29"
+    ]
+   },
+   {
+    "area": "Codebase hygiene",
+    "verdict": "JOIN",
+    "found": "about 126 modules and 255 scripts reached by nothing found",
+    "home": [
+     "S-15",
+     "S-29"
+    ]
+   }
+  ]
+ }
 }

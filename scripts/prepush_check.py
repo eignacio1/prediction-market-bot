@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GUARD_WF = ROOT / ".github" / "workflows" / "docs_guard.yml"
 INVARIANT_TESTS = [
     "tests/test_exploratory_isolation.py", "tests/test_no_param_ledger_reads.py", "tests/test_no_whole_file_ledger_reads.py",
-    "tests/test_runtime_registry.py", "tests/test_asset_registry.py", "tests/test_asset_board.py", "tests/test_connection_map.py", "tests/test_hypothesis_registry_check.py",
+    "tests/test_runtime_registry.py", "tests/test_asset_registry.py", "tests/test_asset_board.py", "tests/test_connection_map.py", "tests/test_review_is_kept.py", "tests/test_hypothesis_registry_check.py",
     "tests/test_doc_registry.py", "tests/test_kalshi_host_guard.py", "tests/test_approval_path_invariants.py",
     "tests/test_market_type_registry.py",
     "tests/test_running_inventory.py",   # every new PM_* switch must be classified (missed 3x in Waves 163-165)
@@ -123,6 +123,8 @@ def expert_findings(names: list[str], read, first_commit) -> list[str]:
     out = []
     if not re.search(r"\bLIBRARY:", read(hand[0])):
         out.append("handoff METHODS has no 'LIBRARY:' line")
+    if int(re.search(r"_W(\d+)_", hand[0]).group(1)) >= 183 and not re.search(r"\btravelled:\W*\S.{15,}", read(hand[0])):
+        out.append("handoff has no 'travelled:' line: which cells, trees and sports decide differently, and where else it should go (DOCTRINE 1c)")
     sheets = [f for f in names if f.endswith(".md") and f != hand[0] and "## Expert sheet" in read(f)
               and "METHODS_LIBRARY" not in f and "COMMON_RULES" not in f]
     if not sheets:

@@ -66,6 +66,29 @@ def not_moved(d: dict, root: pathlib.Path = ROOT) -> list:
     return out
 
 
+def review_state(d: dict, root: pathlib.Path = ROOT) -> tuple:
+    """The whole-project review as live rows (operator 12-25 23:26 PT: "mapped across the project so it doesn't get lost"): (open rows, all rows, defects).
+
+    A row is closed only when every home is: a subject DONE, a gap no longer OPEN. A row with no home, or a home that does not exist, is a defect."""
+    rows = (d.get("review") or {}).get("rows", [])
+    subs = {x["id"]: x["status"] == "DONE" for x in d.get("subjects", [])}
+    text = "\n".join((root / f"03_DECISIONS/{n}.md").read_text(encoding="utf-8") for n in ("GOVERNANCE_GAP_LOG", "GOVERNANCE_GAP_LOG_ARCHIVE") if (root / f"03_DECISIONS/{n}.md").is_file())  # ledger-read-ok: repo text files
+    opened, bad = [], []
+    for r in rows:
+        left = []
+        for h in r.get("home") or []:
+            m = re.search(rf"^#+ {h}\b.*?\*\*Status:\*\* *(\w+)", text, re.M | re.S) if h.startswith("GG-") else None
+            if h not in subs and not m:
+                bad.append(f"review row '{r['area']}' points at {h}, which does not exist")
+            elif not (subs.get(h) if h in subs else m.group(1) != "OPEN"):
+                left.append(h)
+        if not r.get("home"):
+            bad.append(f"review row '{r['area']}' has no home: a finding nobody owns is lost")
+        if left:
+            opened.append((r, left))
+    return opened, rows, bad
+
+
 def draw(d: dict) -> tuple:
     """(ready, waiting): subjects not running and not done, in order. Ready = everything it needs is DONE. waiting = [(subject, [open needs])]."""
     subs = sorted(d.get("subjects", []), key=lambda x: x["order"])
@@ -172,6 +195,13 @@ def render_md(d: dict) -> str:
         if (d.get("build_freeze") or {}).get("on"):
             lines += [f"**Building is frozen from Wave {d['build_freeze']['from_wave']}.** {d['build_freeze']['rule']}. {d['build_freeze']['by']}", ""]
         lines += ([f"{x}" for x in d.get("how_a_wave_is_drawn", [])] + [""])
+        rv = d.get("review")
+        if rv:
+            opened, rows, _ = review_state(d)
+            left = {r["area"]: h for r, h in opened}
+            lines += [f"## The whole-project review ({rv['date']}): {len(rows) - len(opened)} of {len(rows)} rows closed", "",
+                      f"{rv['asked']}. Full text: `{rv['full']}`. Rule: {rv['rule']}.", "", "| Area | Verdict | What was found | Still open at |", "|---|---|---|---|"]
+            lines += [f"| {r['area']} | {r['verdict']} | {r['found']} | {', '.join(left.get(r['area'], [])) or 'closed'} |" for r in rows] + [""]
         for g in GROUPS:
             rows = [x for x in subs if x["status"] == g]
             if not rows:
