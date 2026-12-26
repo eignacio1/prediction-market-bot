@@ -55,3 +55,7 @@ A bid one cent above the best yes bid at 240 (and the same on the no side), only
 ## Not touched
 
 Frozen tests and their logs, `live_v3.py`, `v3_params.json`, `leaf_map.json`, anything outside this folder (raw downloads go to the main folder's `exp_output/`). No orders, Kelly 0, no switch.
+
+## Amendments
+
+- **2026-12-25, before any price or result join.** Shuffle check: the block says "within a stat and price tier by night"; the line above dropped "by night". Settlement is permuted within (date, stat, price tier).
