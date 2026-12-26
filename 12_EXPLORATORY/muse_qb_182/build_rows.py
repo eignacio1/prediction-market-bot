@@ -10,6 +10,9 @@ from pathlib import Path
 
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 LAST_DAY = "2026-12-21"
 
@@ -50,7 +53,7 @@ def main(path, true):
     out.columns = ["id", "season", "week", "game_date", "kickoff_et", "team", "opponent", "team_last_game_date", "qb_before", "qb_claimed"]
     proof = pd.concat([out[out.season == s].sample(5, random_state=5) for s in (2025, 2022, 2019, 2016)])
     out.insert(1, "part", ["A" if i in set(proof.id) else "B" if s >= 2022 else "C" for i, s in zip(out.id, out.season)])
-    out.to_csv(HERE / "MUSE_QB_ROWS.csv", index=False)
+    out.to_csv(safe_out(HERE / "MUSE_QB_ROWS.csv"), index=False)
     print(len(real), "real,", len(false), "false;", out.groupby("part").size().to_dict(), "players", len(set(out.qb_before) | set(out.qb_claimed)))
     print("by season", out.groupby("season").size().to_dict(), "players in B", len(set(out[out.part != "C"].qb_claimed) | set(out[out.part != "C"].qb_before)))
     f = {(x["season"], x["team"], x["week"]) for x in false}
