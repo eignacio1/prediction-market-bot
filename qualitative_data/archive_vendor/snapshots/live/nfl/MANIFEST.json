@@ -1,11 +1,11 @@
 {
   "archive_newest_day": {
-    "inactives": "2026-12-25",
-    "practice": "2026-12-25",
+    "inactives": "2026-12-26",
+    "practice": "2026-12-26",
     "roles": "2026-12-23"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "34134716bb1ac30a1c00d2fa817ac40152408ff8",
+  "archive_sha": "cf639748ee1c95df7cf8e59620ddb9d20ee8f413",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nfl:inactives",
@@ -110,6 +110,14 @@
       "snapshot_last": "2026-12-26T00:02:00Z"
     },
     {
+      "bytes": 3268,
+      "path": "inactives-2026-12-26.jsonl",
+      "rows": 2,
+      "sha256": "d0ceed4d4ee5acd233971ab01b71dd7934cd41d1e3abdf604436cf7dcd1db081",
+      "snapshot_first": "2026-12-26T20:07:00Z",
+      "snapshot_last": "2026-12-26T23:42:00Z"
+    },
+    {
       "bytes": 61573,
       "path": "practice-2026-12-23.jsonl",
       "rows": 150,
@@ -134,6 +142,14 @@
       "snapshot_last": "2026-12-26T01:28:00Z"
     },
     {
+      "bytes": 7545,
+      "path": "practice-2026-12-26.jsonl",
+      "rows": 18,
+      "sha256": "cc0303ba0b5915196b55d80b0c2d5c10d91f78025884881e7b38544ec6786279",
+      "snapshot_first": "2026-12-27T01:28:00Z",
+      "snapshot_last": "2026-12-27T01:28:00Z"
+    },
+    {
       "bytes": 157278,
       "path": "roles-2026-12-23.jsonl",
       "rows": 449,
@@ -144,9 +160,9 @@
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-26T11:15:09Z",
+  "refreshed_at_utc": "2026-12-27T02:54:01Z",
   "refused": [],
-  "total_bytes": 525131,
+  "total_bytes": 535944,
   "w": "W160.6",
   "window_days": 45
 }
