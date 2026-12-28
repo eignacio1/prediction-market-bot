@@ -7,9 +7,10 @@ the last step the new ones; both counts are printed in each game file. No result
 
 Usage: PYTHONPATH=src python3 attribute.py <dry dir holding nba/ nfl/ nhl/ and quotes/> [sport ...]
 """
+import contextlib
+import io
 import json
 import os
-import subprocess
 import sys
 import tempfile
 from collections import Counter
@@ -18,8 +19,18 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "src")]
+import board_draws_produce as P  # noqa: E402
+import run_board_challenger as C  # noqa: E402
 import run_board_engines as R  # noqa: E402
 from prediction_market_bot.board_draws import store  # noqa: E402
+
+
+def safe_out(path):   # local copy of 12_EXPLORATORY/_fence.safe_out; writes only inside this folder
+    p = Path(path).resolve()
+    if HERE != p and HERE not in p.parents:
+        raise PermissionError(f"refusing to write outside {HERE}: {p}")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
 
 BASE = {"PM_BOARD_LOW_MEM": "on", "PM_ONE_MACHINE": "on", "PM_ONE_MACHINE_PLAYERS": "on"}
 
@@ -39,17 +50,29 @@ def key(r) -> tuple:
 
 
 def price(sport: str, env: dict, as_of: str, ts: str, markets: str, quotes: str) -> dict:
+    def run(script, *argv):   # in this process: both runners read their switches from os.environ when called
+        saved = dict(os.environ)
+        os.environ.clear()
+        os.environ.update(env)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                code = script.main(list(argv))
+        finally:
+            os.environ.clear()
+            os.environ.update(saved)
+        if code:
+            raise RuntimeError(f"{script.__name__} returned {code}: {out.getvalue()[-2000:]}")
+
     with tempfile.TemporaryDirectory(prefix="attr_") as d:
-        run = lambda *c: subprocess.run([sys.executable, *c], env=env, cwd=ROOT, check=True, capture_output=True)  # noqa: E731
-        run("scripts/board_draws_produce.py", "--sport", sport, "--next-slate", "--part-slate", "--root", f"{d}/draws",
-            "--archive-dir", quotes, "--as-of", as_of)
-        run("scripts/run_board_challenger.py", "--board", "--sport", sport, "--draws-root", f"{d}/draws", "--quote-root", quotes,
-            "--markets", markets, "--out", f"{d}/out.jsonl", "--now", ts)
+        run(P, "--sport", sport, "--next-slate", "--part-slate", "--root", f"{d}/draws", "--archive-dir", quotes, "--as-of", as_of)
+        run(C, "--board", "--sport", sport, "--draws-root", f"{d}/draws", "--quote-root", quotes,
+            "--markets", str(markets), "--out", f"{d}/out.jsonl", "--now", ts)
         return rows(f"{d}/out.jsonl")
 
 
 def main() -> int:
-    dry = Path(sys.argv[1])
+    dry = Path(sys.argv[1]).resolve()
+    os.chdir(ROOT)
     lines = R.switch_lines()
     for sport in sys.argv[2:] or ["nba", "nfl", "nhl"]:
         old, new = rows(dry / sport / "old.jsonl"), rows(dry / sport / "new.jsonl")
@@ -59,8 +82,8 @@ def main() -> int:
         mine = [k for k in lines if k.startswith(f"PM_{sport.upper()}_")]
         base = R.step_env(dict(os.environ, **BASE))
         steps = []
-        with tempfile.TemporaryDirectory() as t:
-            mk = f"{t}/markets.json"
+        with tempfile.TemporaryDirectory(dir=HERE, prefix=".attr_") as t:
+            mk = safe_out(f"{t}/markets.json")
             json.dump([{"ticker": k, "event_ticker": r.get("event"), "yes_bid": r.get("yes_bid"), "yes_ask": r.get("yes_ask")}
                        for k, r in old.items()], open(mk, "w"))
             env = dict(base)
@@ -88,7 +111,7 @@ def main() -> int:
                "Switches that moved none of them: " + (", ".join(f"`{n}`" for n in mine if not moved[n]) or "none"), "",
                "| market | mid | old p | new p | old choice | new choice | moved by |", "|---|---|---|---|---|---|---|"]
         out += [f"| {k} | {fmt(m)} | {fmt(p)} | {fmt(q)} | {c} | {d} | {by} |" for k, m, p, q, c, d, by in table]
-        (HERE / f"GAME_{sport.upper()}.md").write_text("\n".join(out) + "\n")
+        safe_out(HERE / f"GAME_{sport.upper()}.md").write_text("\n".join(out) + "\n")
         print("\n".join(out[:8]))
     return 0
 

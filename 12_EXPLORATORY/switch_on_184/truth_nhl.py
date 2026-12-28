@@ -10,6 +10,15 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+
+
+def safe_out(path):   # local copy of 12_EXPLORATORY/_fence.safe_out; writes only inside this folder
+    p = Path(path).resolve()
+    if HERE != p and HERE not in p.parents:
+        raise PermissionError(f"refusing to write outside {HERE}: {p}")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
+
 out, sides, bad = {}, 0, 0
 for y in range(2021, 2026):
     g = pd.read_parquet(Path(sys.argv[1]) / f"games_{y}.parquet")
@@ -25,5 +34,5 @@ for y in range(2021, 2026):
     out[str(y)] = {"team sides": n, "differ": int(miss)}
     sides, bad = sides + n, bad + int(miss)
 out["all"] = {"team sides": sides, "differ": bad}
-(HERE / "TRUTH_NHL.json").write_text(json.dumps(out, indent=1) + "\n")
+safe_out(HERE / "TRUTH_NHL.json").write_text(json.dumps(out, indent=1) + "\n")
 print(json.dumps(out))

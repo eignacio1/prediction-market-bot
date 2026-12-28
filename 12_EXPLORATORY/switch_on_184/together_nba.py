@@ -22,6 +22,14 @@ from prediction_market_bot.quant.inference import cluster_bootstrap  # noqa: E40
 W_TOTAL_V2 = 0.659
 
 
+def safe_out(path):   # local copy of 12_EXPLORATORY/_fence.safe_out; writes only inside this folder
+    p = Path(path).resolve()
+    if HERE != p and HERE not in p.parents:
+        raise PermissionError(f"refusing to write outside {HERE}: {p}")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
+
+
 def prices(root: Path, cache: Path) -> pd.DataFrame:
     """nba_181/morning.py's build, keeping the total as well as the margin."""
     M.CACHE = cache
@@ -107,7 +115,7 @@ def main(root: str, cache: str) -> None:
             out["players"].setdefault(lab, {})[c] = {"n": int(k.sum()), "mse none": round(float(se["none"].mean()), 4),
                                                      "all - none": look(se["all"] - se["none"], q.date[k]),
                                                      "all - alone": look(se["all"] - se["alone"], q.date[k])}
-    (HERE / "TOGETHER_NBA.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(HERE / "TOGETHER_NBA.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

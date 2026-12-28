@@ -100,7 +100,7 @@ def step_env(environ) -> dict:
 def switch_lines(path=SWITCH_FILE) -> dict:
     """KEY=VALUE lines of the bundle file; blank lines and comments skipped."""
     out = {}
-    for line in Path(path).read_text().splitlines():
+    for line in Path(path).read_text().splitlines():  # ledger-read-ok: the bounded switch file, a dozen lines
         line = line.split("#", 1)[0].strip()
         if "=" in line:
             k, v = line.split("=", 1)
