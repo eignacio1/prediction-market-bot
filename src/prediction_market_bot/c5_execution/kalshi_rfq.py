@@ -62,7 +62,7 @@ class DemoRfqClient:
         self._host_ok()
         headers = KC._auth_headers(self._key_id, self._pk, method, f"/trade-api/v2{path}")
         try:
-            r = self._s.request(method, DEMO_BASE + path, json=body, params=params, headers=headers, timeout=REQUEST_TIMEOUT_S)
+            r = self._s.request(method, (KC._read_base(DEMO_BASE) if method == "GET" else DEMO_BASE) + path, json=body, params=params, headers=headers, timeout=REQUEST_TIMEOUT_S)
             try:
                 data = r.json() if r.content else {}
             except ValueError:

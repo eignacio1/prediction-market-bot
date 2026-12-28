@@ -24,6 +24,7 @@ from prediction_market_bot.c5_execution.kalshi_client import (
     KalshiMarketClient,
     _auth_headers,
     _kalshi_base_url,
+    _read_base,
 )
 import requests
 
@@ -41,7 +42,7 @@ session.headers.update({"Accept": "application/json", "Content-Type": "applicati
 
 
 def _get(path: str, params: dict | None = None):
-    url = f"{BASE_URL}{path}"
+    url = f"{_read_base(BASE_URL)}{path}"
     full_path = f"{API_PATH_PREFIX}{path}"
     headers = _auth_headers(client._key_id, client._private_key, "GET", full_path)
     r = session.get(url, params=params, headers=headers, timeout=10)

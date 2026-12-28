@@ -28,7 +28,7 @@ from prediction_market_bot.quant.inference import cluster_bootstrap  # noqa: E40
 RFQ_LEDGER = ROOT / "exp_output" / "COMBO_RFQ_DEMO" / "COMBO_RFQ_DEMO.jsonl"
 CACHE = ROOT / "exp_output" / "COMBO_RFQ_SETTLE" / "settled.jsonl"
 SHADOW = (("exp_output/PREGAME_SHADOW", "*.jsonl"), ("exp_output/PREGAME_SHADOW_EXP047", "NBAENG_*.jsonl"), ("data/shadow/nhl", "*.jsonl"))
-DEMO = "https://external-api.demo.kalshi.co/trade-api/v2"
+DEMO = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 LEG_LEDGERS = ((ROOT / "exp_output" / "COMBO_SHADOW", "*.jsonl"), (ROOT / "exp_output" / "POT_OF_GOLD", "*.jsonl"))
 COMBO_RE = re.compile(r'"(?:market_)?ticker":\s*"(KXMVE[^"]+)"')
 STUB = (0.45, 0.55)          # (yes_bid, no_bid) the demo maker posts on most RFQs, whatever the combo

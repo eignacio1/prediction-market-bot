@@ -1,0 +1,2 @@
+task = "health_read"
+note = "is the demo exchange back; are we rate limited"
