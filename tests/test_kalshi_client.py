@@ -138,7 +138,7 @@ class TestGetUrlRouting:
         client._get("/portfolio/balance", authenticated=True)
 
         assert len(captured_urls) == 1
-        assert captured_urls[0].startswith(_KALSHI_DEMO_BASE_URL), (
+        assert captured_urls[0].startswith("https://external-api-read.demo.kalshi.co/"), (
             f"Authenticated endpoint should use demo URL in paper mode, got: {captured_urls[0]}"
         )
 
