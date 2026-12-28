@@ -1661,11 +1661,11 @@ does = "Logs every two to four leg ticket people bought that night: price paid, 
 better = "one past night a sport replayed (NFL 223, NBA 67, NHL 33 rows; peak 60 MB); nothing yet on what buyers overpay"
 verdict = "tool"
 skills = ["links"]
-switch = []
+switch = ["PM_PARLAY_LINKS_V2"]
 modules = []
 readers = ["scripts/run_parlay_log.py"]
-result = "12_EXPLORATORY/parlay_182/RESULT_W182_5.md"
-next = ["install parlay_log_install once the disk gate allows (GG-2049)", "overpay by ticket kind after a month"]
+result = "12_EXPLORATORY/parlay_legs_184/RESULT_W184_5.md"
+next = ["install parlay_log_install once the disk gate allows (GG-2049)", "judge legs against links on its settled tickets after a month", "the demo quote path (combo_rfq_demo.py) does not save legs yet"]
 
 [[built]]
 id = "near_start_look"
