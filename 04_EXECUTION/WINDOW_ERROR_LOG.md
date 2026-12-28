@@ -1023,3 +1023,8 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **What:** the .26c is on 1,635 tickets of 8+ legs that hit 2.6% (interval -1.1 to +1.9c); the 11.1c is on 125 tickets that hit 37%. The file said "different tickets"; the window repeated the pair as a finding and ranked a block on it.
 - **Also:** ranked player rate as "80% of our miss" without saying about half of that is shots going in.
 - **Fix:** 184.5 prices the same tickets both ways; 184.4 leads with the ceiling; lesson added to METHODS_LIBRARY M4; Earl told.
+
+## W189 - 2026-12-28 23:13Z (SW-12) - Muse finishes its week with 39% of its usage unused
+- **What:** Earl asked for a gargantuan job. The window held the older half (Part C, 283 rows) until after the reset "to be safe", so Muse had only snapshots from 12-26 on: 47% used 12-25 15:55 PT, 61% on 12-28 14:22 PT. About 350 quarterback rows and most of the week's snapshots cost at most 14 points; the job was sized without measuring that.
+- **Fix:** Part C released before the reset; next week's jobs sized from the measured cost and started the same night; a usage reading on Thursday decides the rest. A job is never held for a reset while usage is spare.
+- **Nearly repeated:** the first idea (NBA star absences) would have been busywork; we hold the official reports for about 96% of those games. Checked before sending.

@@ -4198,3 +4198,4 @@ nhl_inplay_install, data_offload_install (this also accepts MoneyPuck's terms), 
 | 2026-12-26 | Operator | 13:24 PT: "Yes sorry 5 blocks" (confirms one wave, five blocks). |
 | 2026-12-28 | Operator | 15:00 PT: "You were cut off cus of usage -- finish up in full". Wave 184 audited, corrected and put in the queue. |
 | 2026-12-28 | SW-12 | Correction: proven gains running are 7 of 19, not 9 (two rows said running = "built OFF" and were read as ON). Baseline in CONNECTION_MAP.json lowered by hand for that reason only; a test now refuses that wording. |
+| 2026-12-28 | Operator | 15:13 PT, on Muse: "you clearly didn't give it shit to do cus its gonna finish with 40% left of open usage remaining ... I asked you for a "gargantuan" task and you stretched it for 10-20%". Part C released before the reset; Jobs G and H added (`04_EXECUTION/MUSE_MONDAY_2026-12-28_MESSAGE.md`). |
