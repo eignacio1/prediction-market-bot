@@ -2062,3 +2062,4 @@
 | 2026-12-26T10:22:39Z | W183.1 | MERGED: NO — branch `session/20261226T081853Z-w183-1-down` awaiting merge (HEAD 34b16de not on origin/main) — W183.1: NBA pace split and NFL team follow built and read better, both OFF; 4-sport reach test; PR #957 |
 | 2026-12-26T10:27:29Z | W183.5 | MERGED: NO — branch `session/20261226T081910Z-w183-5-structures` awaiting merge (HEAD ff5ad75 not on origin/main) — W183.5: one view to many structures built; rule missed the bad-night bar (0.436 v cut 0.315 per unit); budget log OFF (PR #960) |
 | 2026-12-26T10:32:06Z | W183.2 | MERGED: NO — branch `session/20261226T081854Z-w183-2-lines` awaiting merge (HEAD 6f57656 not on origin/main) — W183.2: 33 game-line cells learn together, logged OFF; bar not met, sharing beats no-bet prior in NHL only |
+| 2026-12-28T10:08:47Z | W184.1 | W184.1 — BACK UP: A SECOND COPY OF THE RECORDS, AND ALARMS THAT CANNOT GO BLIND. FOR PLUMBING |
