@@ -33,3 +33,7 @@ Refit only if (1) differs from the table's link with a 95% interval excluding it
 - 8+ legs, real prices and results: the tickets 183.3 already read, read again here and said so.
 
 Amended before any code or score: the first draft kept only tickets `pairs.price` does not refuse, which would have dropped every game line without saying so.
+
+## Power, from prices alone (`power.json`, committed before any score)
+
+If our market links are the truth: **2 legs, priceable** (26,995 tickets, 173 nights): against multiplying the expected log-loss gap is 0.00044 and the smallest gap seen 0.00055, so this comparison is **under-powered** (prices differ 0.66c on average); against the simulated game 0.0101 expected, 0.0040 seen, powered. **3 legs, priceable** (18,280, 168 nights): against multiplying 0.00001 expected, 0.00017 seen, **cannot be told apart**; against the game 0.0110 / 0.0058. Wide set 2 legs against multiplying: 0.00004 / 0.00013, cannot be told apart.
