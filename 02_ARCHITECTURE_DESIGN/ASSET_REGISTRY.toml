@@ -1904,3 +1904,16 @@ readers = ["src/prediction_market_bot/decision_trees/order_permit_io.py"]
 result = "12_EXPLORATORY/structures_183/RESULT_W183_5.md"
 next = ["join the five stream caps (window)"]
 
+[[built]]
+id = "resting_choice"
+sport = "NBA"
+does = "When resting a bid on a player prop beats paying the ask: which side, what price, how long before the game"
+better = "on 2025-26 (seen data) a NO bid 1c inside, 4h to 30 min before, was worth +2.0c an order on points unders and +2.5c on threes unders; at the ask -6.0c and -5.2c"
+verdict = "passed"
+skills = []
+switch = ["PM_RESTING_ARM"]
+modules = []
+files = ["src/prediction_market_bot/decision_trees/arm_costs/resting.py"]
+readers = []
+result = "12_EXPLORATORY/resting_184/RESULT_W184_3.md"
+next = ["new games confirm it (shadow)", "the board runner logs the answer"]

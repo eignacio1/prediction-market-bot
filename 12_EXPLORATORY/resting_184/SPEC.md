@@ -40,3 +40,9 @@ Written 2026-12-28, before any code, pull or score of this block. Changes after 
 - **Against:** taking the same side at the ask at the same minute (taker fee); no bet (0). Reported beside: what unfilled orders would have made; taking the ask at the end of the wait if unfilled, next to "wait and take" (M3); mid 5 minutes after a fill.
 - **Old numbers:** 182.1 is rerun first, then moved to 183.6's setting one ingredient at a time (offer, wait, start, unit).
 - A pass goes to shadow only, Kelly 0; the season was already read, so only new games confirm it.
+
+## Amendment, 2026-12-28 (after the first run; the judge rule is unchanged)
+
+- The fee is `quant.money.fee_rate` (rate per contract), not `money.fee` at 100 contracts: the block names `fee_rate`.
+- Added and reported, never judged: worth counting a fill only where 100 or more contracts traded from the first trade through our price to the end of the wait (there is no depth or queue data).
+- Population: the player-stats of 182.1's quotes file that have a settlement, matched on game and ticker.
