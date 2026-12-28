@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T12:47:40Z",
+ "generated": "2026-12-28T10:36:54Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,12 +7,13 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 101,
+ "pm_keys_found": 103,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
   "PM_BIG_LOCK_PATH": "path selector for the shared memory lock file (big_lock.py, default /tmp/pm_big.lock; W163.4)",
   "PM_BIG_LOCK_ROOM_MB": "threshold parameter for the memory-aware lock wait (MemAvailable MB a big job needs before it starts; W165.4), not on/off",
+  "PM_BOARD_": "a name prefix (run_board_engines.second_env reads the board's lines by it), not a key",
   "PM_CANDIDATE_ARMS": "default-ON kill switch (shadow_route.py: on unless 'off')",
   "PM_LEAF_MAP_VERSION": "version selector (v1 default)",
   "PM_NBA_BOX_SOURCE": "data-source selector (espn / apisports), not on/off; set to apisports 12-04",
@@ -4611,6 +4612,19 @@
     "class": "switch",
     "text": "W165.5 / W166.1 default OFF (challenger only): prices each player-prop row by its measured (sport, stat) shape and fills the prop_shape* columns; Kelly 0, no orders"
    }
+  },
+  {
+   "id": "switch:PM_BOARD_SECOND_PRICE",
+   "kind": "logging_key",
+   "phase": "post_incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-21",
+   "cfg": "off",
+   "source": "scripts/run_board_engines.py",
+   "config_line": "PM_BOARD_SECOND_PRICE unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W184.2 default OFF: after the morning board run, a second price with deploy/board_switches_184.env goes to its own draws root and ledger; the choices read it while ON; the first pass is unchanged; Kelly 0, no orders"
   },
   {
    "id": "switch:PM_ENGINE_ORDER_FAMILIES",

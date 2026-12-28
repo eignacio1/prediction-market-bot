@@ -1904,3 +1904,17 @@ readers = ["src/prediction_market_bot/decision_trees/order_permit_io.py"]
 result = "12_EXPLORATORY/structures_183/RESULT_W183_5.md"
 next = ["join the five stream caps (window)"]
 
+
+[[built]]
+id = "board_second_price"
+sport = "ALL"
+does = "Prices the board a second time with a declared bundle of switches a sport, beside today's price from the same seeds, each row naming its switches"
+better = "no price of its own: it shows what each switch moves on a real game before it replaces anything"
+verdict = "tool"
+skills = []
+switch = ["PM_BOARD_SECOND_PRICE"]
+modules = []
+files = ["scripts/run_board_engines.py", "deploy/board_switches_184.env", "12_EXPLORATORY/switch_on_184/attribute.py"]
+readers = ["src/prediction_market_bot/decision_trees/line_answers.py"]
+result = "12_EXPLORATORY/switch_on_184/RESULT_W184_2.md"
+next = ["server dry runs bundle_nba_dry, bundle_nfl_dry, bundle_nhl_dry"]

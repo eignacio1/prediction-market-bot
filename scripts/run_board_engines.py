@@ -11,6 +11,9 @@ it those rows carry no anchor. A failed pass is counted and the sport goes on wi
 
 The challenger runs with PM_BOARD_PROP_SHAPES=on (W166.1 logging key: fills the prop_shape* columns; Kelly 0, no orders).
 
+W184.2, PM_BOARD_SECOND_PRICE (default OFF): after every sport's first pass, a second produce + challenge with the switches of
+deploy/board_switches_184.env, into its own draws root and ledger, at the first pass's decision time. Old beside new; the first pass is not touched.
+
 Usage: python3 scripts/run_board_engines.py [--sports nfl,nba,nhl] [--draws-root DIR] [--quote-root DIR] [--ledger PATH] [--log PATH]
        python3 scripts/run_board_engines.py --read [--log PATH] [--days 3]     # rows per sport per slate, from the run log
 """
@@ -37,6 +40,9 @@ from prediction_market_bot import big_lock, io_jsonl  # noqa: E402  (both stdlib
 SPORTS = ("nfl", "nba", "nhl")
 LOG = "exp_output/BOARD_ENGINES/RUNS.jsonl"
 MEMORY_MAX_MB = {"quotes": 150, "produce": 300, "challenge": 200}   # measured peaks 47 / 226 / 84 MB (W168.1, macOS); produce has headroom for Linux
+MEMORY_MAX_MB.update(produce2=300, challenge2=200)   # W184.2 second pass, same caps
+SECOND_SWITCH = "PM_BOARD_SECOND_PRICE"   # W184.2, default OFF
+SWITCH_FILE = ROOT / "deploy" / "board_switches_184.env"
 MEM_FLOOR_MB = 250             # box_tasks.MEM_FLOOR_MB (the W134.6 slate-peak figure): a step does not start into less than this
 MEM_WAIT_S = 600
 STEP_TIMEOUT_S = 900
@@ -89,6 +95,67 @@ def step_env(environ) -> dict:
         env.setdefault(k, v)
     env["PYTHONPATH"] = os.pathsep.join(p for p in (str(ROOT / "src"), str(ROOT), env.get("PYTHONPATH")) if p)
     return env
+
+
+def switch_lines(path=SWITCH_FILE) -> dict:
+    """KEY=VALUE lines of the bundle file; blank lines and comments skipped."""
+    out = {}
+    for line in Path(path).read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if "=" in line:
+            k, v = line.split("=", 1)
+            out[k.strip()] = v.strip()
+    return out
+
+
+def second_env(env: dict, sport: str, path=SWITCH_FILE) -> tuple:
+    """(environment of the second pass, the switches its prices are stamped with). Only this sport's and the board's lines; .env wins."""
+    mine = (f"PM_{sport.upper()}_", "PM_BOARD_")
+    env2 = dict(env)
+    for k, v in switch_lines(path).items():
+        if k.startswith(mine):
+            env2.setdefault(k, v)
+    on = [k for k in sorted(env2) if k.startswith(mine) and k != SECOND_SWITCH and str(env2[k]).strip().lower() in ("1", "on", "true", "yes")]
+    return env2, ";".join(f"{k}={env2[k]}" for k in on)
+
+
+def _first_ts(ledger: str, offset: int):
+    """``ts`` of the first row the first challenge pass wrote, so the second pass reads quotes at the same moment."""
+    try:
+        with open(ledger, "rb") as f:  # ledger-read-ok: one line at a known offset
+            f.seek(offset)
+            return json.loads(f.readline()).get("ts")
+    except (OSError, ValueError):
+        return None
+
+
+def run_second(sport: str, a, env: dict, first: dict, emit, runner=subprocess.run) -> str:
+    """"ok" | "failed". New price beside old: own draws root, own ledger. A failure here never changes the first pass or its result."""
+    env2, named = second_env(env, sport)
+    rec = run_step(sport, "produce2", str(ROOT / "scripts" / "board_draws_produce.py"),
+                   ["--sport", sport, "--next-slate", "--part-slate", "--prune", "--root", a.second_root, "--archive-dir", a.quote_root,
+                    "--as-of", first["as_of"], "--switches", named], env2, runner)
+    out = rec.get("out") or {}
+    rows, dates = out.get("written") or 0, out.get("slate_dates") or []
+    if rec["status"] == "ok" and not rows:
+        rec["status"] = "failed:nothing_written"
+    rec.update(rows=rows, slate_dates=dates, skipped=out.get("skipped"), first_errors=out.get("first_errors"), switches=named)
+    emit(rec)
+    if rec["status"] != "ok":
+        return "failed"
+    with tempfile.TemporaryDirectory(prefix="board_engines2_") as view:
+        slate_view(a.second_root, sport, dates, view)
+        args = ["--board", "--sport", sport, "--draws-root", view, "--quote-root", a.quote_root, "--out", a.second_ledger, "--switches", named]
+        args += ["--now", first["ts"]] if first.get("ts") else []
+        args += ["--markets", first["markets"]]
+        rec = run_step(sport, "challenge2", str(ROOT / "scripts" / "run_board_challenger.py"), args, env2, runner)
+    out = rec.get("out") or {}
+    rec.update(rows=out.get("rows") or 0, slate_dates=dates, engine_priced=out.get("engine_priced"), anchored=out.get("anchored"),
+               errors=out.get("errors"), switches=named)
+    if rec["status"] == "ok" and not rec["rows"]:
+        rec["status"] = "failed:no_rows"
+    emit(rec)
+    return "ok" if rec["status"] == "ok" else "failed"
 
 
 def _peak_mb() -> float:
@@ -191,8 +258,8 @@ def slate_view(draws_root: str, sport: str, dates: list, into: str) -> int:
     return n
 
 
-def run_sport(sport: str, a, env: dict, emit, runner=subprocess.run) -> str:
-    """"ok" | "no_slate" | "failed". The first failed step ends the sport for this run."""
+def run_sport(sport: str, a, env: dict, emit, runner=subprocess.run, first=None) -> str:
+    """"ok" | "no_slate" | "failed". The first failed step ends the sport for this run. ``first`` collects what the second pass needs."""
     if sport in QUOTE_SERIES:
         rec = run_step(sport, "quotes", str(ROOT / "scripts" / "archive_market_prices.py"),
                        ["--series", *QUOTE_SERIES[sport], "--out", a.quote_root], env, runner)
@@ -203,6 +270,8 @@ def run_sport(sport: str, a, env: dict, emit, runner=subprocess.run) -> str:
     if rec["status"] == "ok" and not out:
         rec["status"] = "failed:no_summary_line"
     rows, dates = out.get("written") or 0, out.get("slate_dates") or []
+    if first is not None:
+        first["as_of"] = out.get("as_of")
     rec.update(rows=rows, slate_dates=dates, games=out.get("games"), skipped=out.get("skipped"), first_errors=out.get("first_errors"))
     if rec["status"] == "ok" and not rows and (out.get("games") or any(k.startswith("error") or k == "no_tip" for k in (out.get("skipped") or {}))):
         rec["status"] = "failed:nothing_written"      # games on the slate (or a feed with no tips) and no draws: not the same as no slate
@@ -214,9 +283,12 @@ def run_sport(sport: str, a, env: dict, emit, runner=subprocess.run) -> str:
     with tempfile.TemporaryDirectory(prefix="board_engines_") as view:
         slate_view(a.draws_root, sport, dates, view)
         before = os.path.getsize(a.ledger) if os.path.exists(a.ledger) else 0
-        rec = run_step(sport, "challenge", str(ROOT / "scripts" / "run_board_challenger.py"),
-                       ["--board", "--sport", sport, "--draws-root", view, "--quote-root", a.quote_root, "--out", a.ledger], env, runner)
+        args = ["--board", "--sport", sport, "--draws-root", view, "--quote-root", a.quote_root, "--out", a.ledger]
+        args += ["--save-markets", first["markets"]] if first and first.get("markets") else []
+        rec = run_step(sport, "challenge", str(ROOT / "scripts" / "run_board_challenger.py"), args, env, runner)
     out = rec.get("out") or {}
+    if first is not None:
+        first["ts"] = _first_ts(a.ledger, before)
     rec.update(rows=out.get("rows") or 0, slate_dates=dates, engine_priced=out.get("engine_priced"), anchored=out.get("anchored"),
                prop_status=out.get("prop_status"), errors=out.get("errors"))
     if rec["status"] == "ok" and not rec["rows"]:
@@ -239,7 +311,7 @@ def read(log: str, days: float = 3.0) -> list:
     keep: dict = {}
     for line in io_jsonl.ledger_tail_lines(log, 2000):
         for d in _json_lines(line):
-            if d.get("run_at", "") >= since and d.get("step") in ("produce", "challenge"):
+            if d.get("run_at", "") >= since and d.get("step") in ("produce", "challenge", "produce2", "challenge2"):
                 keep[(d["run_at"][:10], d.get("sport"), ",".join(d.get("slate_dates") or []), d["step"])] = d
     return [{"run_day": k[0], "sport": k[1], "slate": k[2], "step": k[3], "status": v.get("status"), "rows": v.get("rows"),
              "engine_priced": v.get("engine_priced"), "anchored": v.get("anchored"), "peak_mb": v.get("peak_mb"), "seconds": v.get("seconds"),
@@ -256,6 +328,8 @@ def main(argv=None, runner=subprocess.run) -> int:
     ap.add_argument("--quote-root", default=str(ROOT / "exp_output" / "PRICE_ARCHIVE"))
     ap.add_argument("--ledger", default=str(ROOT / "exp_output" / "BOARD_CHALLENGER" / "BOARD_CHALLENGER.jsonl"))
     ap.add_argument("--log", default=str(ROOT / LOG))
+    ap.add_argument("--second-root", default=str(ROOT / "exp_output" / "BOARD_DRAWS_SECOND"))
+    ap.add_argument("--second-ledger", default=str(ROOT / "exp_output" / "BOARD_CHALLENGER" / "BOARD_CHALLENGER_SECOND.jsonl"))
     ap.add_argument("--state-root", default=str(ROOT / "exp_output" / "BOARD_NEAR"))
     ap.add_argument("--read", action="store_true", help="print rows per sport per slate from the run log; runs nothing")
     ap.add_argument("--days", type=float, default=3.0)
@@ -280,15 +354,31 @@ def main(argv=None, runner=subprocess.run) -> int:
             f.write(line + "\n")
 
     t0 = time.time()
-    results = {}
+    results, firsts = {}, {}
+    both = env.get(SECOND_SWITCH, "").strip().lower() == "on"
+    lists = tempfile.TemporaryDirectory(prefix="board_markets_") if both else None     # W184.2: each sport's priced markets, for the second price
     for sport in sports:
+        if both:
+            firsts[sport] = {"markets": os.path.join(lists.name, f"{sport}.json")}
         try:
-            results[sport] = run_sport(sport, a, env, emit, runner)
+            results[sport] = run_sport(sport, a, env, emit, runner, first=firsts.get(sport))
         except Exception as e:  # noqa: BLE001  (one sport never stops the next)
             emit({"sport": sport, "step": "runner", "status": f"failed:{type(e).__name__}", "stderr_tail": str(e)[:400]})
             results[sport] = "failed"
-    print(json.dumps({"event": "BOARD_ENGINES_RUN", "run_at": run_at, "sports": results, "failed": sum(v == "failed" for v in results.values()),
-                      "seconds": round(time.time() - t0, 1)}, sort_keys=True))
+    summary = {"event": "BOARD_ENGINES_RUN", "run_at": run_at, "sports": results, "failed": sum(v == "failed" for v in results.values())}
+    if both:     # after every first pass, so the old rows are never later for it
+        second = {}
+        for sport in sports:
+            if results[sport] != "ok" or not firsts[sport].get("as_of"):
+                continue
+            try:
+                second[sport] = run_second(sport, a, env, firsts[sport], emit, runner)
+            except Exception as e:  # noqa: BLE001  (one sport never stops the next)
+                emit({"sport": sport, "step": "runner2", "status": f"failed:{type(e).__name__}", "stderr_tail": str(e)[:400]})
+                second[sport] = "failed"
+        summary["second"] = second
+        lists.cleanup()
+    print(json.dumps(dict(summary, seconds=round(time.time() - t0, 1)), sort_keys=True))
     return 0
 
 

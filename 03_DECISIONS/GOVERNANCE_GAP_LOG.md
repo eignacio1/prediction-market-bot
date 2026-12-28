@@ -2234,3 +2234,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** CBS terms section 10 bar scraping and automated collection (Muse's terms check, 12-28 23:33Z). Our daily NHL injuries read used cbssports.com since 12-26. The live hockey price (`PM_NHL_TEAM_FORM`) reads those files for missing skaters. The window chose the page without reading its terms.
 **Fix (2026-12-28):** the read is stopped in Earl's message to Muse (needs his paste). Terms of the other daily pages are being checked, reported to Earl, not acted on.
 **Close when:** a source whose terms allow it feeds the hockey price, or the price says "absences unknown" on every row; and every daily Muse page has a terms line.
+
+### GG-2208 — the board's market read drops a whole series, silently, on any error
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-28 · W184.2 · **Pillar:** BREADTH
+**What:** `run_board_challenger.fetch_board_markets` breaks out of a series on any exception and says nothing. From a Mac on 12-28, 16 of 34 NFL reads got HTTP 429 and those series were not priced. Not checked whether the server gets 429s.
+**Fix:** retry with backoff and count failed series on the run row.
+**Close when:** a run row reports series listed and failed, and a slate shows 0 failed.

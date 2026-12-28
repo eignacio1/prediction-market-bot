@@ -19,6 +19,8 @@ SWITCH = "PM_ONE_MACHINE"
 ROOT = Path(__file__).resolve().parents[3]
 CHOICES = Path(__file__).resolve().parent / "choices"
 DRAWS = ROOT / "exp_output" / "BOARD_DRAWS"  # the challenger's saved games
+SECOND_SWITCH = "PM_BOARD_SECOND_PRICE"      # W184.2, default OFF: read the bundle's saved games where they are as new
+SECOND_DRAWS = ROOT / "exp_output" / "BOARD_DRAWS_SECOND"
 MAX_LINE_AGE_S = 90 * 60          # another line's mid older than this is not "now"
 TAIL_BYTES = 400_000
 _GAMES: dict = {}                 # (path, mtime) -> (draws, weights or None, why no price); one game at a time is held
@@ -95,6 +97,19 @@ def _game(game_key: str, root: Path):
     return _GAMES[key]
 
 
+def _default_root(game_key: str) -> Path:
+    """The second price's saved game only with the switch on and never older than the first pass's."""
+    if os.environ.get(SECOND_SWITCH, "").strip().lower() != "on":
+        return DRAWS
+    from prediction_market_bot.board_draws import store
+
+    try:
+        first, second = (Path(store.path_for(str(r), *game_key.split(":", 1))) for r in (DRAWS, SECOND_DRAWS))
+        return SECOND_DRAWS if second.stat().st_mtime >= (first.stat().st_mtime if first.exists() else 0) else DRAWS
+    except OSError:
+        return DRAWS
+
+
 def our_price(ticker: str, draws_root: Optional[Path] = None) -> tuple:
     """(p of YES, model id, as_of, why none)."""
     from prediction_market_bot.board_draws import legs as L
@@ -103,7 +118,7 @@ def our_price(ticker: str, draws_root: Optional[Path] = None) -> tuple:
     leg = L.parse_ticker(ticker)
     if leg.kind is None:
         return None, None, None, f"leg: {leg.reason}"
-    d, w, why = _game(leg.game_key, Path(draws_root) if draws_root else DRAWS)
+    d, w, why = _game(leg.game_key, Path(draws_root) if draws_root else _default_root(leg.game_key))
     if why:
         return None, getattr(d, "model_id", None), None, why
     if w is not None and leg.kind in ("total", "team_total"):
