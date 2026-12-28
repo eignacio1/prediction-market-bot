@@ -988,7 +988,7 @@
   ],
   "wins": [
    7,
-   19
+   20
   ]
  },
  "quant_idle": [
@@ -1028,6 +1028,7 @@
   "mlb_expected_lineup",
   "parlay_pairs",
   "nba_players_follow_pace",
-  "nfl_players_follow_team"
+  "nfl_players_follow_team",
+  "resting_choice"
  ]
 }

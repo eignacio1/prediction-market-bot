@@ -82,6 +82,6 @@ def build_rows(result: Mapping) -> list:
 
 
 if __name__ == "__main__":
-    made = build_rows(json.loads(Path(sys.argv[1]).read_text()))
+    made = build_rows(json.loads(Path(sys.argv[1]).read_text()))  # ledger-read-ok: one small result file
     (LESSONS / "resting.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in made))
     print(len(made), "rows")
