@@ -1,10 +1,10 @@
 # Gaps by Arm — GENERATED (do not hand-edit)
 
-Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 164 of 174 are auto and unreviewed.
+Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 165 of 175 are auto and unreviewed.
 
-**Counts:** Core=114 (79 OPEN), MLB=19 (5 OPEN), NBA=27 (15 OPEN), NHL=14 (8 OPEN) — 174 live gaps.
+**Counts:** Core=115 (80 OPEN), MLB=19 (5 OPEN), NBA=27 (15 OPEN), NHL=14 (8 OPEN) — 175 live gaps.
 
-## Core (114)
+## Core (115)
 
 - GG-014 — PARTIALLY RESOLVED · UNSPECIFIED: Kalshi API HTTP 429: ~50% of Order Placements Rate-Limited in Paper Mode
 - GG-020 — ACCEPTED UNCERTAINTY · UNSPECIFIED: Kalshi Taker Fee Rate (0.07) Never Verified Against Actual Transaction Receipts
@@ -120,6 +120,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2193 — OPEN · MEDIUM _(auto)_: the paused baseball in-game loop still holds memory on the server
 - GG-2198 — OPEN · LOW _(auto)_: the main checkout's git store has 78,979 loose objects and the project page takes 38 s to build on the operato
 - GG-2202 — OPEN · LOW _(auto)_: NFL carries follow expected points more than real carries do
+- GG-2205 — OPEN · HIGH _(auto)_: the daily hockey injury feed came from a page whose terms forbid automated copying
 
 ## MLB (19)
 

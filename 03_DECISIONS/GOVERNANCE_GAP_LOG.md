@@ -2227,3 +2227,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `props_arm_orders._read` loaded every line of `orders.jsonl` for each eligible row: about 139,000 lines on 12-28, 69 of them orders. Peak 508 to 516 MB on a 1 GB box; free memory 208 MB at 00Z and 157 MB at 01Z on 12-28 (gate: 280 MB, 00Z-07Z), 143 MB at 19Z. It grew about 10,000 lines a day since the switch-on of 12-25; the window did not read the memory samples after it.
 **Fix (2026-12-28):** only orders and would-orders are kept; ledger lines are dropped as they are parsed. Same decisions (test).
 **Close when:** `mem_sample_read` shows a slate evening (00Z-07Z) at 280 MB or more every hour with the job running.
+
+### GG-2205 — the daily hockey injury feed came from a page whose terms forbid automated copying
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-28 · SW-12, found by Muse · **Pillar:** DEPTH
+**What:** CBS terms section 10 bar scraping and automated collection (Muse's terms check, 12-28 23:33Z). Our daily NHL injuries read used cbssports.com since 12-26. The live hockey price (`PM_NHL_TEAM_FORM`) reads those files for missing skaters. The window chose the page without reading its terms.
+**Fix (2026-12-28):** the read is stopped in Earl's message to Muse (needs his paste). Terms of the other daily pages are being checked, reported to Earl, not acted on.
+**Close when:** a source whose terms allow it feeds the hockey price, or the price says "absences unknown" on every row; and every daily Muse page has a terms line.

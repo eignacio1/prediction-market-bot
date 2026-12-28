@@ -1033,3 +1033,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W190 - 2026-12-28 23:40Z (SW-12) - switched the props orders on and never read the memory after it
 - **What:** the job went live 12-25; free memory fell below the gate on the evenings that followed (157 MB at its worst inside the gate hours). The window asked Earl to approve `results_back_install` on that job's own 84.5 MB and did not check the gate first. GG-2204.
 - **Fix:** the job repaired the same hour; an approval request quotes the latest gate reading beside the job's own memory.
+
+## W191 - 2026-12-28 23:50Z (SW-12) - sent Muse a big job on a site whose terms forbid it, already in daily use
+- **What:** Job H (and M) rested on CBS pages. The window told Muse to read the terms first but had not asked that of the same page when it became a daily job (12-26). Muse stopped in minutes; the daily feed is stopped too (GG-2205).
+- **Fix:** Job N uses Wikipedia, proven on the quarterback job. No new Muse source, daily or bulk, without a terms line first.
