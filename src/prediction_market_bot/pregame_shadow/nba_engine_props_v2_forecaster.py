@@ -6,6 +6,10 @@ W181.1: with no report or lineup it prices from the season's rotation with nobod
 names are folded to ASCII before matching; a player the market lists for a team he has no box row for yet is read from his
 other team's rows; every quote left unpriced has a reason in ``skips``.
 
+W184.4, PM_NBA_TRIES (default OFF): ``nba_engine.shot_volume`` multiplies each mean by what he has tried lately, what
+tonight's opponent allows his position, tonight's non-star absences and rest. ``base_means`` gives the board's shared game
+the same means with nobody ruled out.
+
 Two places live differs from the offline judge: positions are last season's, and a game whose box row has no free throws or
 turnovers (the API-NBA fallback) is left out of the usage that decides who is a star."""
 from __future__ import annotations
@@ -25,6 +29,7 @@ from ..c1_signal_ingestion.nba_ingest import kalshi_code
 from ..c1_signal_ingestion.nba_injury_reports import norm_name
 from ..nba_engine import player_credit as PC
 from ..nba_engine import props_v2 as V
+from ..nba_engine import shot_volume as SHOTS
 from ..nba_engine import shrunk_means as S
 from .contract import PregameForecast
 from .nba_engine_props_forecaster import SPORT, parse_box, parse_market_ticker
@@ -76,7 +81,9 @@ def season_rows(raw: Mapping[str, Any]) -> list:
                     use = None
                 rows.append(dict(name=a["athlete"]["displayName"], min=mins, points=float(v[ix["points"]]),
                                  rebounds=float(v[ix["rebounds"]]), assists=float(v[ix["assists"]]), threes=tpm, tpa=tpa,
-                                 fgm=fgm, fga=fga, use=use))
+                                 fgm=fgm, fga=fga, use=use,
+                                 fta=None if use is None else _pair(v[ix["freeThrowsMade-freeThrowsAttempted"]])[1],
+                                 pos=(a["athlete"].get("position") or {}).get("abbreviation"), started=bool(a.get("starter"))))
             sides.append((kalshi_code(t["team"]["abbreviation"]), rows))
         if len(sides) != 2 or not all(r for _c, r in sides):
             continue
@@ -144,6 +151,48 @@ class NBAEnginePropsV2:
         self._team: dict = {}
         self.skips: dict = {}               # ticker -> why it has no price
         self.blind: set = set()             # tickers priced with no report or lineup
+        self._seasons: dict = {}
+        if SHOTS.enabled():                 # the logged sha says which price made the row
+            self.sha = hashlib.sha256(self.sha.encode() + json.dumps(SHOTS.COEF, sort_keys=True).encode()).hexdigest()
+
+    def season(self, date: str) -> "SHOTS.Season":
+        if date not in self._seasons:
+            self._seasons[date] = SHOTS.Season([x for x in self.games if x["date"] < date], norm_name)
+        return self._seasons[date]
+
+    def _rate(self, n: str, rows: list, s: str) -> float:
+        M = float(sum(x["min"] for x in rows))
+        pv = self.consts["prev"].get(n)
+        band = S.band(pv["min"] / pv["games"]) if pv and pv["games"] else S.band(M / len(rows))
+        lg = self.league.get(band) or {k: float(np.mean([v[k] for v in self.league.values()])) for k in V.STATS}
+        return V.rate(M, sum(x[s] for x in rows), s, pv, lg[s])
+
+    def base_means(self, team: str, defence: str, date: str, names: list) -> dict:
+        """{folded name: (minutes, {stat: mean})} for ``team``'s players in ``names`` with NOBODY ruled out and no star
+        increment (the board applies absences itself)."""
+        hist: dict = collections.defaultdict(list)
+        for x in self.games:
+            if x["team"] == team and x["date"] < date:
+                for r in x["rows"]:
+                    hist[norm_name(r["name"])].append(r)
+        players, _n = PC.team_tonight(team, date, self.pl, self.credit, {}, None, self.rates)
+        season = self.season(date)
+        xopp = opponent_terms(self.consts["defence"], defence_counters(self.games, date), defence,
+                              self.consts["shot_k"], self.consts["team_k"])
+        have = {}
+        for name in names:
+            n = norm_name(name)
+            if not hist.get(n):
+                continue
+            r = players.get(n)
+            mins = float(r["min_if"]) if r else float(np.mean([x["min"] for x in hist[n]]))
+            have[n] = (mins, {s: self._rate(n, hist[n], s) for s in V.STATS})
+        out = {n: (m, {}) for n, (m, _r) in have.items()}
+        for s in V.STATS:
+            for n, (m, rates) in have.items():
+                f = season.factor(n, s, team, defence, date)
+                out[n][1][s] = V.mean(rates[s], m, self.consts["b_b"][s], xopp[s], 0.0) * f
+        return out
 
     def joined(self, p: Mapping) -> tuple:
         """The market's player, when he has no box row for its team this season and exactly one man of that name has one elsewhere."""
@@ -203,7 +252,7 @@ class NBAEnginePropsV2:
         star_ids = [n for n in stars if n in trail]
         opp = p["away"] if side == "home" else p["home"]
         self._team[key] = dict(
-            blind=blind, players=players, hist=hist, shown=shown, ros=ros, min_if=min_if, trail=trail, star_ids=star_ids,
+            blind=blind, opp=opp, players=players, hist=hist, shown=shown, ros=ros, min_if=min_if, trail=trail, star_ids=star_ids,
             kept=[n for n in ros if n in trail and n not in star_ids and players.get(n, {}).get("p") != 0.0],
             xopp=opponent_terms(self.consts["defence"], defence_counters(self.games, date), opp,
                                 self.consts["shot_k"], self.consts["team_k"]))
@@ -236,22 +285,25 @@ class NBAEnginePropsV2:
         else:
             min_if = season = M / len(rows)
             last5, vacated = float(np.mean([x["min"] for x in rows[-5:]])), 0.0
-        pv = self.consts["prev"].get(n)
-        band = S.band(pv["min"] / pv["games"]) if pv and pv["games"] else S.band(M / len(rows))
-        lg = self.league.get(band) or {k: float(np.mean([v[k] for v in self.league.values()])) for k in V.STATS}
-        rate = V.rate(M, sum(x[s] for x in rows), s, pv, lg[s])
+        rate = self._rate(n, rows, s)
         inc = 0.0
         if c["star_ids"] and n in c["kept"]:
             w, trail = W[s], c["trail"]
             inc = V.star_increment(self.shares, s, self.consts["family"].get(n, "unknown"), trail[n]["min"], trail[n][w],
                                    sum(trail[q][w] for q in c["kept"]), sum(trail[q][w] for q in c["star_ids"]))
         mu = V.mean(rate, min_if, self.consts["b_b"][s], c["xopp"][s], inc)
+        tries = None
+        if SHOTS.enabled():
+            absent = {q for q, v in c["players"].items() if v["p"] == 0.0}
+            tries = self.season(p["game_date"]).factor(n, s, p["team"], c["opp"], p["game_date"], absent)
+            mu = max(mu * tries, V.MU_FLOOR)
         sd = V.sd_minutes(self.consts["sd_coef"], season, last5, vacated, len(rows))
         size = V.size(self.consts["r"][s], sd, min_if)
         return dict(parsed=p, player=c["shown"][n], p_yes=float(V.at_least(mu, size, p["n"])), mean=float(mu),
                     minutes=float(min_if), minutes_sd=float(sd), season_minutes=float(season), rate=float(rate),
                     opponent=float(math.exp(self.consts["b_b"][s] * c["xopp"][s])), stars_out=[c["shown"][q] for q in c["star_ids"]],
-                    star_add=float(inc), games=len(rows), no_report=c["blind"], new_to_team=n in new)
+                    star_add=float(inc), games=len(rows), no_report=c["blind"], new_to_team=n in new,
+                    **({} if tries is None else {"tries": float(tries)}))
 
     def row_note(self, ticker: str) -> dict:
         """The row's own column for a price made before the report; not `reasons`, which readers take as factor dicts."""

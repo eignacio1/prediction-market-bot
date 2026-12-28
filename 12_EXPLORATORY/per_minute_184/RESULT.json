@@ -1,0 +1,611 @@
+{
+ "rows": 36236,
+ "games": 2528,
+ "stats": {
+  "points": {
+   "expected_minutes": {
+    "miss_sq": {
+     "v2": 41.3598,
+     "v2_level": 41.3762,
+     "v2_form": 41.1833,
+     "judged": 41.1173,
+     "shared": 47.8782,
+     "season_mean": 45.6219
+    },
+    "form_minus_v2": {
+     "mean": -0.1765,
+     "lo": -0.2449,
+     "hi": -0.1081,
+     "n": 36236,
+     "games": 2528
+    },
+    "level_minus_v2": {
+     "mean": 0.0163,
+     "lo": 0.0091,
+     "hi": 0.0236,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_form": {
+     "mean": -0.066,
+     "lo": -0.1133,
+     "hi": -0.0187,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_v2": {
+     "mean": -0.2425,
+     "lo": -0.3274,
+     "hi": -0.1576,
+     "n": 36236,
+     "games": 2528
+    }
+   },
+   "BAR_judged_minus_shared": {
+    "mean": -6.7609,
+    "lo": -7.8832,
+    "hi": -5.6386,
+    "n": 36236,
+    "games": 2528
+   },
+   "v2_minus_shared": {
+    "mean": -6.5184,
+    "lo": -7.6424,
+    "hi": -5.3944,
+    "n": 36236,
+    "games": 2528
+   },
+   "by_season_judged_minus_shared": {
+    "2025": {
+     "mean": -6.7349,
+     "lo": -7.6959,
+     "hi": -5.7739,
+     "n": 17827,
+     "games": 1263
+    },
+    "2026": {
+     "mean": -6.786,
+     "lo": -8.7896,
+     "hi": -4.7824,
+     "n": 18409,
+     "games": 1265
+    }
+   },
+   "by_season_judged_minus_v2": {
+    "2025": {
+     "mean": -0.2024,
+     "lo": -0.3264,
+     "hi": -0.0784,
+     "n": 17827,
+     "games": 1263
+    },
+    "2026": {
+     "mean": -0.2813,
+     "lo": -0.3975,
+     "hi": -0.1651,
+     "n": 18409,
+     "games": 1265
+    }
+   },
+   "v2_rebuild_max_gap": 0.0,
+   "real_minutes": {
+    "miss_sq": {
+     "v2": 30.475,
+     "v2_level": 30.4878,
+     "v2_form": 30.2941,
+     "judged": 30.1956
+    },
+    "form_minus_v2": {
+     "mean": -0.1809,
+     "lo": -0.2439,
+     "hi": -0.118,
+     "n": 36236,
+     "games": 2528
+    },
+    "level_minus_v2": {
+     "mean": 0.0128,
+     "lo": 0.0065,
+     "hi": 0.019,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_form": {
+     "mean": -0.0984,
+     "lo": -0.1418,
+     "hi": -0.0551,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_v2": {
+     "mean": -0.2794,
+     "lo": -0.3568,
+     "hi": -0.202,
+     "n": 36236,
+     "games": 2528
+    }
+   }
+  },
+  "rebounds": {
+   "expected_minutes": {
+    "miss_sq": {
+     "v2": 6.7524,
+     "v2_level": 6.7468,
+     "v2_form": 6.7528,
+     "judged": 6.7592,
+     "shared": 7.0097,
+     "season_mean": 6.9392
+    },
+    "form_minus_v2": {
+     "mean": 0.0004,
+     "lo": -0.0017,
+     "hi": 0.0025,
+     "n": 36236,
+     "games": 2528
+    },
+    "level_minus_v2": {
+     "mean": -0.0056,
+     "lo": -0.0095,
+     "hi": -0.0017,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_form": {
+     "mean": 0.0064,
+     "lo": 0.0007,
+     "hi": 0.0122,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_v2": {
+     "mean": 0.0069,
+     "lo": 0.0009,
+     "hi": 0.0128,
+     "n": 36236,
+     "games": 2528
+    }
+   },
+   "BAR_judged_minus_shared": {
+    "mean": -0.2505,
+    "lo": -0.2904,
+    "hi": -0.2106,
+    "n": 36236,
+    "games": 2528
+   },
+   "v2_minus_shared": {
+    "mean": -0.2573,
+    "lo": -0.2956,
+    "hi": -0.2191,
+    "n": 36236,
+    "games": 2528
+   },
+   "by_season_judged_minus_shared": {
+    "2025": {
+     "mean": -0.2751,
+     "lo": -0.3302,
+     "hi": -0.2199,
+     "n": 17827,
+     "games": 1263
+    },
+    "2026": {
+     "mean": -0.2267,
+     "lo": -0.2843,
+     "hi": -0.1691,
+     "n": 18409,
+     "games": 1265
+    }
+   },
+   "by_season_judged_minus_v2": {
+    "2025": {
+     "mean": 0.0117,
+     "lo": 0.0028,
+     "hi": 0.0206,
+     "n": 17827,
+     "games": 1263
+    },
+    "2026": {
+     "mean": 0.0022,
+     "lo": -0.0058,
+     "hi": 0.0102,
+     "n": 18409,
+     "games": 1265
+    }
+   },
+   "v2_rebuild_max_gap": 0.0,
+   "real_minutes": {
+    "miss_sq": {
+     "v2": 5.3227,
+     "v2_level": 5.315,
+     "v2_form": 5.3226,
+     "judged": 5.3164
+    },
+    "form_minus_v2": {
+     "mean": -0.0001,
+     "lo": -0.0021,
+     "hi": 0.0018,
+     "n": 36236,
+     "games": 2528
+    },
+    "level_minus_v2": {
+     "mean": -0.0077,
+     "lo": -0.0113,
+     "hi": -0.0042,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_form": {
+     "mean": -0.0062,
+     "lo": -0.0114,
+     "hi": -0.0009,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_v2": {
+     "mean": -0.0063,
+     "lo": -0.0117,
+     "hi": -0.0009,
+     "n": 36236,
+     "games": 2528
+    }
+   }
+  },
+  "assists": {
+   "expected_minutes": {
+    "miss_sq": {
+     "v2": 3.8783,
+     "v2_level": 3.8911,
+     "v2_form": 3.8811,
+     "judged": 3.8735,
+     "shared": 4.019,
+     "season_mean": 3.985
+    },
+    "form_minus_v2": {
+     "mean": 0.0029,
+     "lo": 0.0009,
+     "hi": 0.0049,
+     "n": 36236,
+     "games": 2528
+    },
+    "level_minus_v2": {
+     "mean": 0.0128,
+     "lo": 0.0088,
+     "hi": 0.0169,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_form": {
+     "mean": -0.0076,
+     "lo": -0.0122,
+     "hi": -0.003,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_v2": {
+     "mean": -0.0047,
+     "lo": -0.0096,
+     "hi": 0.0002,
+     "n": 36236,
+     "games": 2528
+    }
+   },
+   "BAR_judged_minus_shared": {
+    "mean": -0.1454,
+    "lo": -0.1679,
+    "hi": -0.1229,
+    "n": 36236,
+    "games": 2528
+   },
+   "v2_minus_shared": {
+    "mean": -0.1407,
+    "lo": -0.1629,
+    "hi": -0.1185,
+    "n": 36236,
+    "games": 2528
+   },
+   "by_season_judged_minus_shared": {
+    "2025": {
+     "mean": -0.1337,
+     "lo": -0.1643,
+     "hi": -0.1031,
+     "n": 17827,
+     "games": 1263
+    },
+    "2026": {
+     "mean": -0.1567,
+     "lo": -0.1897,
+     "hi": -0.1238,
+     "n": 18409,
+     "games": 1265
+    }
+   },
+   "by_season_judged_minus_v2": {
+    "2025": {
+     "mean": -0.0057,
+     "lo": -0.013,
+     "hi": 0.0017,
+     "n": 17827,
+     "games": 1263
+    },
+    "2026": {
+     "mean": -0.0038,
+     "lo": -0.0103,
+     "hi": 0.0027,
+     "n": 18409,
+     "games": 1265
+    }
+   },
+   "v2_rebuild_max_gap": 0.0,
+   "real_minutes": {
+    "miss_sq": {
+     "v2": 3.4114,
+     "v2_level": 3.4273,
+     "v2_form": 3.4155,
+     "judged": 3.4047
+    },
+    "form_minus_v2": {
+     "mean": 0.0041,
+     "lo": 0.0021,
+     "hi": 0.0062,
+     "n": 36236,
+     "games": 2528
+    },
+    "level_minus_v2": {
+     "mean": 0.016,
+     "lo": 0.0118,
+     "hi": 0.0201,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_form": {
+     "mean": -0.0108,
+     "lo": -0.0153,
+     "hi": -0.0062,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_v2": {
+     "mean": -0.0066,
+     "lo": -0.0114,
+     "hi": -0.0018,
+     "n": 36236,
+     "games": 2528
+    }
+   }
+  },
+  "threes": {
+   "expected_minutes": {
+    "miss_sq": {
+     "v2": 1.853,
+     "v2_level": 1.8526,
+     "v2_form": 1.8523,
+     "judged": 1.8532,
+     "shared": 1.8703,
+     "season_mean": 1.8592
+    },
+    "form_minus_v2": {
+     "mean": -0.0007,
+     "lo": -0.0026,
+     "hi": 0.0013,
+     "n": 36236,
+     "games": 2528
+    },
+    "level_minus_v2": {
+     "mean": -0.0004,
+     "lo": -0.0004,
+     "hi": -0.0003,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_form": {
+     "mean": 0.0009,
+     "lo": -0.0015,
+     "hi": 0.0033,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_v2": {
+     "mean": 0.0002,
+     "lo": -0.0028,
+     "hi": 0.0033,
+     "n": 36236,
+     "games": 2528
+    }
+   },
+   "BAR_judged_minus_shared": {
+    "mean": -0.0171,
+    "lo": -0.0276,
+    "hi": -0.0065,
+    "n": 36236,
+    "games": 2528
+   },
+   "v2_minus_shared": {
+    "mean": -0.0173,
+    "lo": -0.0271,
+    "hi": -0.0075,
+    "n": 36236,
+    "games": 2528
+   },
+   "by_season_judged_minus_shared": {
+    "2025": {
+     "mean": -0.0219,
+     "lo": -0.0368,
+     "hi": -0.007,
+     "n": 17827,
+     "games": 1263
+    },
+    "2026": {
+     "mean": -0.0124,
+     "lo": -0.0274,
+     "hi": 0.0026,
+     "n": 18409,
+     "games": 1265
+    }
+   },
+   "by_season_judged_minus_v2": {
+    "2025": {
+     "mean": -0.0021,
+     "lo": -0.0063,
+     "hi": 0.0021,
+     "n": 17827,
+     "games": 1263
+    },
+    "2026": {
+     "mean": 0.0025,
+     "lo": -0.002,
+     "hi": 0.007,
+     "n": 18409,
+     "games": 1265
+    }
+   },
+   "v2_rebuild_max_gap": 0.0,
+   "real_minutes": {
+    "miss_sq": {
+     "v2": 1.6587,
+     "v2_level": 1.6584,
+     "v2_form": 1.658,
+     "judged": 1.6587
+    },
+    "form_minus_v2": {
+     "mean": -0.0007,
+     "lo": -0.0027,
+     "hi": 0.0013,
+     "n": 36236,
+     "games": 2528
+    },
+    "level_minus_v2": {
+     "mean": -0.0003,
+     "lo": -0.0004,
+     "hi": -0.0002,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_form": {
+     "mean": 0.0007,
+     "lo": -0.0018,
+     "hi": 0.0031,
+     "n": 36236,
+     "games": 2528
+    },
+    "judged_minus_v2": {
+     "mean": -0.0001,
+     "lo": -0.0032,
+     "hi": 0.0031,
+     "n": 36236,
+     "games": 2528
+    }
+   }
+  }
+ },
+ "coef": {
+  "points": {
+   "a": 0.6617,
+   "b": 0.3059,
+   "opp": 0.6114,
+   "k": 400
+  },
+  "rebounds": {
+   "a": 0.0926,
+   "b": 0.078,
+   "opp": 0.6375,
+   "vac": -0.0381,
+   "rest": -0.0123,
+   "k": 100
+  },
+  "assists": {
+   "a": -0.0522,
+   "b": -0.6813,
+   "opp": 0.8369,
+   "rest": 0.032,
+   "k": 400
+  },
+  "threes": {
+   "a": 0.1697,
+   "b": 0.1319,
+   "opp": 0.5968,
+   "vac": 0.064,
+   "k": 50
+  }
+ },
+ "kalshi_2025_26": {
+  "all": {
+   "quotes": 13550,
+   "games": 1020,
+   "v2": {
+    "rms_to_mid240": 0.08879,
+    "brier": 0.24213
+   },
+   "new": {
+    "rms_to_mid240": 0.08836,
+    "brier": 0.24172
+   },
+   "kalshi_brier_mid240": 0.23957,
+   "brier_new_minus_v2": {
+    "mean": -0.4034,
+    "lo": -0.8635,
+    "hi": 0.0567,
+    "n": 13550,
+    "games": 1020
+   },
+   "sq_to_mid_new_minus_v2_x1000": {
+    "mean": -0.0769,
+    "lo": -0.1846,
+    "hi": 0.0307,
+    "n": 13550,
+    "games": 1020
+   }
+  },
+  "tight_under_6c": {
+   "quotes": 9102,
+   "games": 861,
+   "v2": {
+    "rms_to_mid240": 0.07986,
+    "brier": 0.24312
+   },
+   "new": {
+    "rms_to_mid240": 0.07918,
+    "brier": 0.24269
+   },
+   "kalshi_brier_mid240": 0.23843,
+   "brier_new_minus_v2": {
+    "mean": -0.4364,
+    "lo": -1.0018,
+    "hi": 0.1291,
+    "n": 9102,
+    "games": 861
+   },
+   "sq_to_mid_new_minus_v2_x1000": {
+    "mean": -0.1077,
+    "lo": -0.2382,
+    "hi": 0.0228,
+    "n": 9102,
+    "games": 861
+   }
+  },
+  "wide_6c_plus": {
+   "quotes": 4448,
+   "games": 880,
+   "v2": {
+    "rms_to_mid240": 0.10472,
+    "brier": 0.24008
+   },
+   "new": {
+    "rms_to_mid240": 0.10465,
+    "brier": 0.23975
+   },
+   "kalshi_brier_mid240": 0.24189,
+   "brier_new_minus_v2": {
+    "mean": -0.3359,
+    "lo": -1.0773,
+    "hi": 0.4054,
+    "n": 4448,
+    "games": 880
+   },
+   "sq_to_mid_new_minus_v2_x1000": {
+    "mean": -0.0139,
+    "lo": -0.1903,
+    "hi": 0.1624,
+    "n": 4448,
+    "games": 880
+   }
+  }
+ }
+}
