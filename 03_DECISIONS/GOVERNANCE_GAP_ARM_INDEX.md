@@ -2,7 +2,7 @@
 
 Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 163 of 173 are auto and unreviewed.
 
-**Counts:** Core=114 (79 OPEN), MLB=19 (5 OPEN), NBA=26 (16 OPEN), NHL=14 (8 OPEN) — 173 live gaps.
+**Counts:** Core=114 (79 OPEN), MLB=19 (5 OPEN), NBA=26 (14 OPEN), NHL=14 (8 OPEN) — 173 live gaps.
 
 ## Core (114)
 
@@ -167,8 +167,8 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2176 — OPEN · MEDIUM _(auto)_: the NBA lineup reader drops every row of Muse's current file
 - GG-2190 — OPEN · MEDIUM _(auto)_: the NBA prop arms that match on initial and surname never price players with accented names
 - GG-2192 — OPEN · HIGH _(auto)_: in the shared NBA game a player's points do not follow the game's pace
-- GG-2194 — OPEN · HIGH _(auto)_: 15 NBA cells stopped after the 12-24 slate because their schedule ran out, and the alarm read the same schedul
-- GG-2195 — OPEN · MEDIUM _(auto)_: since 12-03 finished NBA games counted twice in the rest features of the 15 pre-game cells
+- GG-2194 — RESOLVED · HIGH _(auto)_: 15 NBA cells stopped after the 12-24 slate because their schedule ran out, and the alarm read the same schedul
+- GG-2195 — RESOLVED · MEDIUM _(auto)_: since 12-03 finished NBA games counted twice in the rest features of the 15 pre-game cells
 - GG-2200 — OPEN · MEDIUM _(auto)_: in the served NBA joint version a better shooting night barely reaches the home players
 - GG-2203 — OPEN · MEDIUM _(auto)_: the NBA game and the NBA prop price use different minutes, and the game roster misses players
 

@@ -987,7 +987,7 @@
    36
   ],
   "wins": [
-   9,
+   7,
    19
   ]
  },
@@ -1026,6 +1026,8 @@
   "nhl_player_price",
   "nhl_endgame",
   "mlb_expected_lineup",
-  "parlay_pairs"
+  "parlay_pairs",
+  "nba_players_follow_pace",
+  "nfl_players_follow_team"
  ]
 }

@@ -371,7 +371,7 @@
   },
   {
    "id": "S-15",
-   "status": "NEXT",
+   "status": "NOW",
    "area": "WINDOW",
    "pillar": "PLUMBING",
    "subject": "Built and never used: every one read, its proof checked, then wired, merged or put to Earl",
@@ -413,7 +413,7 @@
   },
   {
    "id": "S-18",
-   "status": "NEXT",
+   "status": "NOW",
    "order": 11.5,
    "area": "NBA",
    "pillar": "DEPTH",
@@ -428,7 +428,7 @@
   },
   {
    "id": "S-19",
-   "status": "NEXT",
+   "status": "NOW",
    "order": 11.7,
    "area": "ALL",
    "pillar": "DEPTH",
@@ -471,7 +471,7 @@
    "moves": "cells 91"
   },
   {
-   "status": "NEXT",
+   "status": "NOW",
    "area": "ALL",
    "pillar": "EXECUTION",
    "el": "EL-10, EL-11",
@@ -521,12 +521,12 @@
   {
    "id": "S-25",
    "order": 8.25,
-   "status": "NEXT",
+   "status": "NOW",
    "area": "ALL",
    "pillar": "BREADTH",
    "el": "EL-10, EL-11",
    "subject": "The 28 cells with no choices get trees: props, parlays, hockey team totals; pot of gold is scored as an arm at every cell",
-   "today": "183.3: 24 cells have choices with all five arms, none picks a bet; parlays priced from the legs' market prices miss by .26c against 11.1c on other tickets",
+   "today": "183.3: 24 cells have choices with all five arms, none picks a bet; no ticket has been priced both ways (the .26c and 11.1c were different kinds of ticket, W188)",
    "exit": "every logging cell has choices, with all five arms scored",
    "needs": [],
    "then": "works: props and parlays stop being fixed at no bet. Fails: say which cells are short of games",
@@ -553,7 +553,7 @@
   {
    "id": "S-27",
    "order": 8.6,
-   "status": "NEXT",
+   "status": "NOW",
    "area": "ALL",
    "pillar": "PLUMBING",
    "el": "EL-10, EL-11",
@@ -569,7 +569,7 @@
   {
    "id": "S-28",
    "order": 8.7,
-   "status": "NEXT",
+   "status": "NOW",
    "area": "ALL",
    "pillar": "PROOF",
    "el": "EL-10, EL-11",

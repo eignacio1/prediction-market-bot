@@ -10,3 +10,6 @@
 - What the same tickets do say (`player_choices_183/parlay_gap.json`, `pairs`): 2,277 same-game pairs with an accepted link hit 4.7c [2.1, 7.4] more than multiplying, and still 4.2c [1.5, 6.9] more than our linked price. Our links recover about half a cent of it. NBA two teammates' points: 7.1c, and the link recovers none.
 
 **184.3, a cheaper way in.** Two of our own results disagree: a bid one cent inside, four hours out, one hour to fill, NBA props (182.1): 19% filled, +1.6c a fill [0.2, 3.1] over 862 games, unfilled ones would have made 3.9c; not pre-registered. 183.6: a 30-minute bid at the best price fills 2-10% at worst place in line and adds .04-.06c. The time in the book and the place in line differ; nobody has compared them.
+
+**184.4 again, against our own rate** (`pilot_rate_ours.py`, 12-28): 5,260 player games, 1,054 games, 2025-26, weight .30 fixed from earlier seasons. Real minutes 40.399 to 40.121, -0.278 (se 0.132). Our expected minutes 51.126 to 50.953, -0.173 (se 0.139): not clear of zero.
+**183.5 re-run:** .436 / .399 / .315 again; single nights move by up to 2% (number library), no verdict changes.

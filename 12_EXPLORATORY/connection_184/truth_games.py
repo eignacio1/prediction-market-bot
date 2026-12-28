@@ -18,4 +18,3 @@ print('184.2 NBA season_table margin/total v box:',int(((a.hp-a.ap)!=a.margin).s
 print(q['meta'] if len(str(q['meta']))<900 else str(q['meta'])[:900]); print(q['columns'])
 d=pd.DataFrame(q['rows'],columns=q['columns']) if isinstance(q['rows'],list) else pd.DataFrame(q['rows'])
 print(d.iloc[0].to_dict())
-d.to_pickle('/tmp/q182.pkl')

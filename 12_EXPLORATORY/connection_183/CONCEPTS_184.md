@@ -5,7 +5,7 @@
 | # | Concept | What we already own | What would decide differently | Rows |
 |---|---|---|---|---|
 | 1 | **A second copy of the server, and alarms that cannot go blind** | disk list, health scan, runtime registry | nothing bets differently; ten months of records stop being one disk away from gone. First, and small | S-27 |
-| 2 | **Switch on what has passed, together, for one slate a sport** | 182.7 total, 183.1 pace and football follow, football links, hockey's last five minutes, the low-memory run | every NBA, NFL and NHL price on that slate, old beside new. 9 of 19 proven gains are on today | S-18, S-15 |
+| 2 | **Switch on what has passed, together, for one slate a sport** | 182.7 total, 183.1 pace and football follow, football links, hockey's last five minutes, the low-memory run | every NBA, NFL and NHL price on that slate, old beside new. 7 of 19 proven gains are on today (9 was a misread, corrected 12-28) | S-18, S-15 |
 | 3 | **A cheaper way in** | 1,011 cost and fill lessons, the posting results (about 2 cents better than taking), the resting-bid code | "no bet at the ask" becomes "rest a bid at this price" where the numbers allow | S-22 |
 | 4 | **What a player does per minute** (80% of our NBA prop miss) | PAM, matchup files, roles, star-out shares, Muse's tracking files nobody reads | 13 NBA prop cells and every parlay with a player in it | S-19, S-28 |
 | 5 | **Parlays from the legs' market prices** | 183.3's finding (miss about 11 cents to under 1, on different tickets), 16 pair links, the ticket logs | the parlay price, both ways: when to sell a ticket and when a longshot is worth buying | S-25 |

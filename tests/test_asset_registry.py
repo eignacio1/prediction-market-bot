@@ -94,3 +94,13 @@ def test_table_prints_every_core_asset():
     for a in reg()["asset"]:
         if a["kind"] != "muse_group":
             assert a["id"] in t
+
+
+def test_off_is_written_as_false():
+    """184 audit: two rows said running = "built OFF", which the board read as ON (9 of 19 proven gains running, really 7)."""
+    import tomllib
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    built = tomllib.loads((root / "02_ARCHITECTURE_DESIGN/ASSET_REGISTRY.toml").read_text())["built"]
+    bad = [b["id"] for b in built if isinstance(b.get("running"), str) and any(w in b["running"].lower() for w in ("off", "not run", "not installed"))]
+    assert not bad, f"write running = false: {bad}"
