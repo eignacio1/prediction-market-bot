@@ -2067,3 +2067,4 @@
 | 2026-12-28T10:08:47Z | W184.3 | W184.3 — ACROSS: A CHEAPER WAY IN. FOR E2 |
 | 2026-12-28T10:08:57Z | W184.5 | W184.5 — ACROSS: PARLAYS, PRICED FROM THEIR LEGS, BOTH SIDES. FOR B4 |
 | 2026-12-28T10:09:05Z | W184.2 | W184.2 — DOWN: SWITCH ON WHAT PASSED, TOGETHER, OLD BESIDE NEW. FOR D4 |
+| 2026-12-28T11:06:32Z | W184.1 | MERGED: NO — branch `session/20261228T100815Z-w184-1-copy` awaiting merge (HEAD 7ff24d0e not on origin/main) — second-copy tool built and drilled on made-up data; NBA/NFL/NHL silent arms got a second schedule source (PR #963, open) |
