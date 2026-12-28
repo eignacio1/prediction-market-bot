@@ -7,7 +7,7 @@ p['points']=pd.to_numeric(p.points,errors='coerce').fillna(0); t['points']=pd.to
 j=p.groupby(['g','team_tricode']).points.sum().rename('ps').reset_index().merge(t[['g','team_tricode','points']],on=['g','team_tricode'])
 print('184.4 player points summed v team score:',int((j.ps!=j.points).sum()),'of',len(j))
 s=pd.read_csv('12_EXPLORATORY/nba_joined_run/season_table.csv.gz',dtype={'game_id':str}); print(list(s.columns)[:30])
-q=json.loads(gzip.open('12_EXPLORATORY/nba_props_tree_182/quotes.json.gz','rt').read()); print(type(q), list(q)[:8] if isinstance(q,dict) else q[0])
+q=json.loads(gzip.decompress(__import__('pathlib').Path('12_EXPLORATORY/nba_props_tree_182/quotes.json.gz').read_bytes())); print(type(q), list(q)[:8] if isinstance(q,dict) else q[0])
 r=q['quotes'] if isinstance(q,dict) and 'quotes' in q else (q if isinstance(q,list) else None)
 if r: print(len(r), r[0])
 m=pd.read_parquet('12_EXPLORATORY/market_calibration/rows.parquet'); print(len(m)); print(m.iloc[0].to_dict())
