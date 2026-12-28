@@ -15,7 +15,7 @@
 
 ## Tickets (fixed rule, no result used)
 - Legs: NBA 2025-26. Player points/rebounds/assists/threes at 60 min before (`nba_props_tree_182/quotes.json.gz`, bid>0, ask<1, spread <= 10c, player played: a sit-out voids the leg). Game lines from `line_choices_183/rows.csv.gz` band T3 (1 h before), same width rule.
-- Per game, seed = 1845 + the game code: draw 2-leg and 3-leg same-game tickets, each leg's side YES or NO by coin; keep those whose mid product is 0.15 to 0.60, that `pairs.price` does not refuse, and that hold no two strikes of one player's one stat; 40 of each size per game. Per night: 40 cross-game tickets of each size, one leg per game.
+- Two sets, both drawn per game (seed = 1845 + the game code), each leg's side YES or NO by coin, kept at a mid product of 0.15 to 0.60, 40 of each size per game. **Priceable** (primary for the bar): every pair has an accepted link, so `pairs.price` would not refuse it (in NBA that is points, rebounds, assists only). **Wide** (beside): any legs; a pair with no accepted link is multiplied. Never on one ticket: two strikes of one player's stat, two of moneyline and spread, two totals, two totals of one team. Per night: 40 cross-game tickets of each size, one leg per game.
 - Outcomes checked: prop settle against `actual > strike`; mismatches counted and dropped.
 
 ## Three prices, plus one that splits leg from link
@@ -31,3 +31,5 @@ Refit only if (1) differs from the table's link with a 95% interval excluding it
 - Rule: buy when B minus (price + fee) >= 1c; sell the other side when (price - B) - fee >= 1c; else pass. Fee 0.07 p (1-p) (`run_parlay_log.py`'s own; NOT verified for combos). Longshots (price under 10c) reported apart.
 - 2-3 legs: last season's tickets at product plus the markup real 2-4 leg tickets paid (W181.6 `overpay.json`; no result read). That price is modelled, not traded. Real traded returns for 2-4 legs: W169.1's published table, cited, not re-read.
 - 8+ legs, real prices and results: the tickets 183.3 already read, read again here and said so.
+
+Amended before any code or score: the first draft kept only tickets `pairs.price` does not refuse, which would have dropped every game line without saying so.
