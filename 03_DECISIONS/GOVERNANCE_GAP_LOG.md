@@ -2234,3 +2234,11 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** CBS terms section 10 bar scraping and automated collection (Muse's terms check, 12-28 23:33Z). Our daily NHL injuries read used cbssports.com since 12-26. The live hockey price (`PM_NHL_TEAM_FORM`) reads those files for missing skaters. The window chose the page without reading its terms.
 **Fix (2026-12-28):** the read is stopped in Earl's message to Muse (needs his paste). Terms of the other daily pages are being checked, reported to Earl, not acted on.
 **Close when:** a source whose terms allow it feeds the hockey price, or the price says "absences unknown" on every row; and every daily Muse page has a terms line.
+
+### GG-2206 — Kalshi moved every read to a new address; demo reads stopped 12-28 and our real-market client stops on 01-14
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-28 · SW-12, after Earl asked whether we had been rate limited (we had not) · **Pillar:** EXECUTION
+**What:** Kalshi split reads (GET) from trading (docs.kalshi.com/getting_started/api_environments). The demo trading address answers a GET with 410 `read_endpoint_moved` since 12-28: no demo balance, book, order or fill could be read, so demo orders stopped. The production trading address stops answering GETs on 2027-01-14 at 03:00 ET; `kalshi_client.py` reads all its market data there. The shared address `api.elections.kalshi.com`, used by about 30 scripts, is listed as still supported.
+**Fix (2026-12-28):** `kalshi_client._read_base` sends every GET to the read address; orders and cancels stay on the trading address (test). Demo first, production after a server probe (`kalshi_hosts_read`).
+**Close when:** the probe answers 200 from every address we read, a demo order is placed after 12-29 00:30Z, and production reads are moved with new archive rows seen.
+**Also:** nobody reads Kalshi's changelog. It announced this at least three days before (search listing, 12-28).
