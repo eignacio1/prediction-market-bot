@@ -170,6 +170,7 @@ TASKS: dict[str, str] = {
     # SW-12 12-23: the leftover .env copy that keeps the health check RED. check prints names only; remove deletes that one file, only if .env holds all of it.
     "env_bak_check": f"{PY} scripts/ops/env_bak.py check",
     "env_bak_remove": f"{PY} scripts/ops/env_bak.py remove",
+    "kalshi_hosts_read": f"{PY} scripts/kalshi_hosts_read.py",  # GG-2206, read-only public GETs: each Kalshi address, old and new, its answer and whether the same market reads the same
     "health_read": "awk '/^=== VPS Health Check/{buf=\"\"} {buf=buf $0 \"\\n\"} END{printf \"%s\", buf}' logs/health.log | grep -E '^(=== |\\[FAIL\\]|\\[WARN\\])'",
     # W117.3: run the healthcheck exactly as its cron line does (same env export, appends to logs/health.log), then print the run's lines.
     # Not read-only in the strict sense: it appends one run to logs/health.log, which is what the cron does every day.

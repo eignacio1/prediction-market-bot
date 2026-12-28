@@ -39,19 +39,19 @@ class TestPriceDiscoveryUrl:
 
     def test_returns_live_url_when_bot_env_paper(self, monkeypatch):
         monkeypatch.setenv("BOT_ENV", "paper")
-        assert _price_discovery_url() == _KALSHI_LIVE_BASE_URL
+        assert _price_discovery_url() == "https://external-api-read.kalshi.com/trade-api/v2"
 
     def test_returns_live_url_when_bot_env_live(self, monkeypatch):
         monkeypatch.setenv("BOT_ENV", "live")
-        assert _price_discovery_url() == _KALSHI_LIVE_BASE_URL
+        assert _price_discovery_url() == "https://external-api-read.kalshi.com/trade-api/v2"
 
     def test_returns_live_url_when_bot_env_missing(self, monkeypatch):
         monkeypatch.delenv("BOT_ENV", raising=False)
-        assert _price_discovery_url() == _KALSHI_LIVE_BASE_URL
+        assert _price_discovery_url() == "https://external-api-read.kalshi.com/trade-api/v2"
 
     def test_returns_live_url_when_bot_env_test(self, monkeypatch):
         monkeypatch.setenv("BOT_ENV", "test")
-        assert _price_discovery_url() == _KALSHI_LIVE_BASE_URL
+        assert _price_discovery_url() == "https://external-api-read.kalshi.com/trade-api/v2"
 
     def test_is_not_demo_url(self, monkeypatch):
         monkeypatch.setenv("BOT_ENV", "paper")
@@ -110,7 +110,7 @@ class TestGetUrlRouting:
         client._get("/markets", params={"series_ticker": "KXNBAPTS"}, authenticated=False)
 
         assert len(captured_urls) == 1
-        assert captured_urls[0].startswith(_KALSHI_LIVE_BASE_URL), (
+        assert captured_urls[0].startswith("https://external-api-read.kalshi.com/"), (
             f"Market data should use production URL, got: {captured_urls[0]}"
         )
         assert _KALSHI_DEMO_BASE_URL not in captured_urls[0]
@@ -138,7 +138,7 @@ class TestGetUrlRouting:
         client._get("/portfolio/balance", authenticated=True)
 
         assert len(captured_urls) == 1
-        assert captured_urls[0].startswith(_KALSHI_DEMO_BASE_URL), (
+        assert captured_urls[0].startswith("https://external-api-read.demo.kalshi.co/"), (
             f"Authenticated endpoint should use demo URL in paper mode, got: {captured_urls[0]}"
         )
 
@@ -159,7 +159,7 @@ class TestGetUrlRouting:
         client._session.get = fake_get
         client._get("/markets", authenticated=False)
 
-        assert captured_urls[0].startswith(_KALSHI_LIVE_BASE_URL)
+        assert captured_urls[0].startswith("https://external-api-read.kalshi.com/")
 
 
 # ---------------------------------------------------------------------------

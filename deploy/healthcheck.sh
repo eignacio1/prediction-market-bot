@@ -170,7 +170,7 @@ else
     for _ in 1 2; do
         if "$PYTHON" -c "
 import urllib.request
-urllib.request.urlopen('https://external-api.demo.kalshi.co/trade-api/v2/exchange/status', timeout=10).read()" 2>/dev/null; then NETOK=yes; break; fi
+urllib.request.urlopen('https://external-api-read.demo.kalshi.co/trade-api/v2/exchange/status', timeout=10).read()" 2>/dev/null; then NETOK=yes; break; fi
         sleep 3
     done
     if [ "$NETOK" = yes ]; then pass "Kalshi DEMO API reachable"; else fail "Kalshi DEMO API unreachable (2 tries)"; fi
