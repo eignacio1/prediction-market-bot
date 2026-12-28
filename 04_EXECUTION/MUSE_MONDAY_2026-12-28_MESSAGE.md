@@ -1,4 +1,4 @@
-Muse, from Earl. The plan for Tuesday Dec 29 through Monday Jan 4 (next reset 8:50 PM PT Jan 4). It replaces last week's schedule. Tonight's snapshots stay as they are. All times PT. Good work last week: every quarterback false start I planted was caught.
+Muse, from Earl. This adds to my message from this afternoon. The plan for Tuesday Dec 29 through Monday Jan 4 (next reset 8:50 PM PT Jan 4). It replaces last week's schedule. Tonight's snapshots stay as they are. All times PT. Good work last week: every quarterback false start I planted was caught.
 
 SNAPSHOTS COME FIRST. Same pages, same row formats, same folders as last week.
 
@@ -23,13 +23,9 @@ Each read is the next version of that day's file (-v2, -v3). Only games that hav
 
 STOP: NFL roles runs, NHL lines, and ticket or QUEUE claims. The queue stays off until I say so.
 
-THE BIG JOBS. Start all of this TONIGHT. Do not wait for the reset, and carry straight on through it. Jobs C, G and H use different sites, so run them side by side.
+THE BIG JOBS. Start Job H TONIGHT. Do not wait for the reset, and carry straight on through it. Job C and Job H use different sites, so run them side by side. Jobs H, G and M share the Internet Archive, so run those one after another.
 
-JOB C: quarterback changes, seasons 2021 back to 2016, same rules as Part B. Then a second read of every Part C row whose id divides by 8, without opening your first files (second-read-c.jsonl). Then Part T: try 5 rows, and if the API works do them all.
-
-JOB G: PAST STARTING GOALIES. You did 2025-26 (backfill/nhl/goalies/). Do the same for 2024-25, then 2023-24, then 2022-23. Same Daily Faceoff date pages, same row format, one file per date with games, regular season and playoffs.
-- Proof first: 5 dates in November 2024. Every game that day must be there, with both goalies, the status word and the time it was posted. If the old pages show no status or no time, stop, tell me what they do show, and skip to Job H.
-- About 200 dates a season. After each season: dates done, dates failed, games, share Confirmed, share with a posted time.
+JOB C: the quarterback job I sent you this afternoon. Keep going exactly as told. Do not restart it.
 
 JOB H: PAST HOCKEY INJURY REPORTS. This is the big one. We have no record of who was listed out before any past game.
 - Source: the Internet Archive's saved copies of the page you read every morning, https://www.cbssports.com/nhl/injuries/. Read the Archive's and CBS's terms first. If either forbids this, stop Job H and write the sentence you found.
@@ -41,12 +37,22 @@ JOB H: PAST HOCKEY INJURY REPORTS. This is the big one. We have no record of who
 - One request at a time with a pause. If the Archive says slow down, wait as long as it says. Fails twice: skip that day and list it.
 - After each season: days done, days with no copy, rows, players per day.
 
-HOW FAR TO GO. Finish Job C first if you must choose, then H, then G. Read up to 900 pages for C, G and H together by Thursday Dec 31, 6:00 PM. Then send me your page count and stop those three until I answer with my usage number. I expect to say keep going.
+JOB G: PAST STARTING GOALIES, FROM SAVED COPIES ONLY. Never open Daily Faceoff's own old date pages for this: they show today's rosters, which is why last season's files are marked "do not use". Leave those files alone.
+- Source: the Internet Archive's saved copies of https://www.dailyfaceoff.com/starting-goalies. Read Daily Faceoff's terms first. If they forbid this, stop Job G and write the sentence you found.
+- Step 1, the count: same as Job H, for the same four seasons. If every season is under 60 days, stop and tell me.
+- Step 2, proof: 5 days in January 2026. The games on the page must be that day's games. If the saved page is empty or shows other games, stop and tell me.
+- Step 3, bulk: newest season first, the last copy saved before 3:00 PM PT each day.
+- One row per game, same columns as your daily goalies job, plus capture_utc and archive_url.
+- Path: backfill/nhl/goalies-saved/goalies-2025-26.jsonl, one file per season.
+
+JOB M: PAST BASEBALL INJURY REPORTS. Only if H's count works. Same as Job H with https://www.cbssports.com/mlb/injuries/, seasons 2026, 2025, 2024, April 1 to September 30. Path: backfill/mlb/injuries/.
+
+HOW FAR TO GO. Finish Job C first if you must choose, then H, then G, then M. Read up to 900 pages for all of them together by Thursday Dec 31, 6:00 PM. Then send me your page count and stop them until I answer with my usage number. I expect to say keep going.
 
 RULES
-- New run cap: 65 for the week. Jobs C, G and H do not count toward it.
+- New run cap: 65 for the week. Jobs C, H, G and M do not count toward it.
 - A snapshot always goes first: save, do it on time, then carry straight on. The 45-minute gap is gone. If a snapshot is skipped or late, stop the big jobs and tell me.
-- None of C, G or H goes in L3-snapshots. Never fill in or guess a value.
+- None of C, H, G or M goes in L3-snapshots. Never fill in or guess a value.
 - A page that blocks you or fails twice: write BLOCKED in STATUS.md and move on. No workarounds.
 - If two jobs land at the same time, the one whose game starts first goes first.
 
