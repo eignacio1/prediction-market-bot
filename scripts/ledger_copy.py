@@ -194,7 +194,7 @@ def check(root: Path, rel: str) -> dict:
 
 def load_manifest(dest: Path) -> dict:
     p = dest / MANIFEST
-    return json.loads(p.read_text()) if p.exists() else {"files": {}, "last_complete_utc": None}
+    return json.loads(p.read_text()) if p.exists() else {"files": {}, "last_complete_utc": None}  # ledger-read-ok: our own manifest, one short entry per copied file, not a ledger
 
 
 def save_manifest(dest: Path, man: dict) -> None:
