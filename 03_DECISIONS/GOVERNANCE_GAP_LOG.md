@@ -2220,3 +2220,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** Since 2026-11-01 the prop price's tonight minutes are nearer the minutes played than the game roster's season averages (4.504 against 4.638, -0.134 [-0.160, -0.107], 5,763 player games). In ten games 36 players the prop price expects 10+ minutes from are not in the game roster. `12_EXPLORATORY/one_game_183/minutes_ten.py`.
 **Fix:** test the prop price's player line inside the game draws as one declared version.
 **Close when:** one set of minutes, or a result that says why two.
+
+### GG-2204 — the NBA props order job held its whole skip log in memory, and pushed the server under the memory gate
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-28 · SW-12 · **Pillar:** EXECUTION
+**What:** `props_arm_orders._read` loaded every line of `orders.jsonl` for each eligible row: about 139,000 lines on 12-28, 69 of them orders. Peak 508 to 516 MB on a 1 GB box; free memory 208 MB at 00Z and 157 MB at 01Z on 12-28 (gate: 280 MB, 00Z-07Z), 143 MB at 19Z. It grew about 10,000 lines a day since the switch-on of 12-25; the window did not read the memory samples after it.
+**Fix (2026-12-28):** only orders and would-orders are kept; ledger lines are dropped as they are parsed. Same decisions (test).
+**Close when:** `mem_sample_read` shows a slate evening (00Z-07Z) at 280 MB or more every hour with the job running.

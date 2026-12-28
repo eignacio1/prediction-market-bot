@@ -1029,3 +1029,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 - **Fix:** Part C released before the reset; next week's jobs sized from the measured cost and started the same night; a usage reading on Thursday decides the rest. A job is never held for a reset while usage is spare.
 - **Nearly repeated:** the first idea (NBA star absences) would have been busywork; we hold the official reports for about 96% of those games. Checked before sending.
 - **Caught in its own draft:** Job G first told Muse to copy Daily Faceoff's old date pages for three more seasons. The window had ruled those unusable on 12-23 (they show today's rosters, `MUSE_2026-12-23_COST_TEST.md` line 79). Rebuilt on saved copies before Earl saw it. The check that would have caught it at once: search our own Muse files for the path before reusing it.
+
+## W190 - 2026-12-28 23:40Z (SW-12) - switched the props orders on and never read the memory after it
+- **What:** the job went live 12-25; free memory fell below the gate on the evenings that followed (157 MB at its worst inside the gate hours). The window asked Earl to approve `results_back_install` on that job's own 84.5 MB and did not check the gate first. GG-2204.
+- **Fix:** the job repaired the same hour; an approval request quotes the latest gate reading beside the job's own memory.

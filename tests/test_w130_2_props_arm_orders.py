@@ -334,3 +334,16 @@ def test_counts_task_is_allowlisted_read_only():
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     cmd = next(v for k, v in vars(m).items() if isinstance(v, dict) and "props_arm_orders_counts_read" in v)["props_arm_orders_counts_read"]
     assert "props_arm_orders_read.py --counts" in cmd and "MemoryMax" in cmd
+
+
+def test_skips_in_the_log_change_no_decision_and_are_not_held(env):
+    """12-28: 139,000 skips were loaded for every eligible row, about 500 MB on a 1 GB box. Only orders decide; only orders are kept."""
+    first = go(env, row())
+    assert first["event"] == pao.ORDER_EVENT
+    with env.log.open("a") as fh:
+        for i in range(2000):
+            fh.write(json.dumps({"event": pao.SKIP_EVENT, "reason": "no_split_applied", "order_key": first["order_key"], "stake_usd": 999,
+                                 "event_ticker": first["event_ticker"], "ok": True, "ts": "2026-12-01T23:31:00Z"}) + "\n")
+    assert [e["event"] for e in pao._read(env.log)] == [pao.ORDER_EVENT]
+    assert go(env, row())["reason"] == "already_ordered"                                   # the same market is still refused
+    assert go(env, row(ticker="KXNBAPTS-26DEC01AAABBB-P2-20"))["event"] == pao.ORDER_EVENT  # skips never count toward a cap

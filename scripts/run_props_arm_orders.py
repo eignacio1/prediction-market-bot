@@ -33,7 +33,9 @@ def recent_rows(ledger_dir: Path, now: datetime, window_min: float) -> list:
             lines = ledger_tail_lines(p, 4000)   # W138.5 / W144.5: streamed; the last 4000 lines of segments + live file
         except OSError:
             continue
-        for line in lines:
+        lines.reverse()
+        while lines:                      # each line is dropped as it is parsed: the text and the rows are never held together
+            line = lines.pop()
             try:
                 r = json.loads(line)
                 t = datetime.fromisoformat(str(r["ts_utc"]).replace("Z", "+00:00"))

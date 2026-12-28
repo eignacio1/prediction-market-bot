@@ -145,7 +145,9 @@ def _stream(path: Path):
 
 
 def _read(path: Path) -> list:
-    return list(_stream(path))
+    """Orders and would-orders only: nothing downstream reads a skip, and the log is one skip per row per hour. Reading them all held about
+    500 MB on the 1 GB box (12-28: 143 to 208 MB free in the hours it ran)."""
+    return [e for e in _stream(path) if e.get("event") in (ORDER_EVENT, WOULD_EVENT)]
 
 
 def order_key(leaf_id: str, ticker: str, day: str) -> str:
