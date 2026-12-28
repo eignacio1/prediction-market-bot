@@ -13,6 +13,8 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "12_EXPLORATORY"))
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.nba_engine import shot_volume as SV  # noqa: E402
 from prediction_market_bot.nba_engine import shrunk_means as S  # noqa: E402
 
@@ -176,7 +178,7 @@ def main(raw: Path, rows_path: Path) -> None:
         out["form"][s] = {"held_2023_24_by_k": tried, "k": k, "kept": tried[k]["mean"] < 0}
         if tried[k]["mean"] < 0:
             out["coef"][s] = {"k": k, "a": round(float(ab[0]), 4), "b": round(float(ab[1]), 4)}
-    (HERE / "FIT.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(HERE / "FIT.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 import fit as F
+from _fence import safe_out
 import read as R
 import tonight as T
 from prediction_market_bot.nba_engine import follow_game as FG
@@ -71,7 +72,7 @@ def main(raw: Path, rows_path: Path) -> None:
                             "centred_minus_v2": F.clustered(err["centred"] - err["v2"], j.g),
                             "centred_minus_full": F.clustered(err["centred"] - err["full"], j.g),
                             "v2_without_follow": round(float(np.mean((y - v2) ** 2)), 4)}
-    (F.HERE / "FOLLOW_CHECK.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(F.HERE / "FOLLOW_CHECK.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out))
 
 

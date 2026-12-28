@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 import fit as F
+from _fence import safe_out
 import tonight as T
 from prediction_market_bot.nba_engine import props_v2 as V
 from prediction_market_bot.pregame_shadow import nba_engine_props_v2_forecaster as V2
@@ -103,9 +104,9 @@ def main(raw: Path, rows_path: Path) -> None:
             (((part.new - part.mid240) ** 2) - ((part.v2 - part.mid240) ** 2)).to_numpy() * 1000, part.g)
         k[name] = row
     out["kalshi_2025_26"] = k
-    (F.HERE / "RESULT.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(F.HERE / "RESULT.json").write_text(json.dumps(out, indent=1) + "\n")
     c = pd.DataFrame(fitted["ceiling_2023_24"]).drop(columns="rows").T
-    c.to_csv(F.HERE / "ceiling.csv", index_label="stat")
+    c.to_csv(safe_out(F.HERE / "ceiling.csv"), index_label="stat")
     print(json.dumps(out))
 
 

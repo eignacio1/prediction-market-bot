@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 import fit as F
+from _fence import safe_out
 
 SV = F.SV
 STATS = SV.STATS
@@ -126,7 +127,7 @@ def main(raw: Path) -> None:
         _e, _g, c = score(d, s, k, kept, fit_on=F.FIT)
         out[s] = {"one_at_a_time_vs_form": res, "kept": kept, "together_vs_form": together,
                   "final_coef": {n: round(float(v), 4) for n, v in zip(["a", "b"] + kept, c)}}
-    (F.HERE / "TONIGHT.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(F.HERE / "TONIGHT.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

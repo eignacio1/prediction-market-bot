@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 import fit as F
+from _fence import safe_out
 import read as R
 import tonight as T
 from prediction_market_bot.c1_signal_ingestion.nba_ingest import kalshi_code
@@ -67,7 +68,7 @@ def main(raw: Path, rows_path: Path) -> None:
         out["stats"][st] = {"miss_sq": {n: round(float(x.mean()), 4) for n, x in err.items()},
                             "new_minus_shared": F.clustered(err["new"] - err["shared"], j.g),
                             "new_minus_price_v2": F.clustered(err["new"] - err["price_v2"], j.g)}
-    (F.HERE / "JOINT_CHECK.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(F.HERE / "JOINT_CHECK.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out))
 
 

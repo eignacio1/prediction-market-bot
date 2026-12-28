@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 import fit as F
+from _fence import safe_out
 import tonight as T
 from prediction_market_bot.pregame_shadow import nba_engine_props_v2_forecaster as V2
 
@@ -38,7 +39,7 @@ def main(raw: Path, rows_path: Path) -> None:
             err[name] = (y - base * own * np.clip(1 + T.design(t, s, k, extra) @ c, SV.LO, SV.HI)) ** 2
         out[s] = dict(F.clustered(err["form_opp"] - err["form"], t.game_id),
                       corr_with_own=round(float(np.corrcoef(t[f"opp_{s}"], t[f"xopp_{s}"])[0, 1]), 3))
-    (F.HERE / "OVERLAP.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(F.HERE / "OVERLAP.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out))
 
 
