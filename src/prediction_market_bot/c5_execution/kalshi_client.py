@@ -106,6 +106,7 @@ _KALSHI_LIVE_BASE_URL = "https://external-api.kalshi.com/trade-api/v2"
 # 410 read_endpoint_moved: demo from 2026-12-28, production from 2027-01-14 03:00 ET. Same path, same signature; POST and DELETE stay put.
 _READ_BASE = {
     _KALSHI_DEMO_BASE_URL: "https://external-api-read.demo.kalshi.co/trade-api/v2",
+    _KALSHI_LIVE_BASE_URL: "https://external-api-read.kalshi.com/trade-api/v2",
 }
 
 
@@ -165,7 +166,7 @@ def _price_discovery_url() -> str:
     T-114: paper mode suppresses order submission only. Using demo prices for edge
     calculations produces edge = model_p - fake_price which is meaningless.
     """
-    return _KALSHI_LIVE_BASE_URL
+    return _read_base(_KALSHI_LIVE_BASE_URL)   # GG-2206: only ever read from, by this client, run_resolve_mlb and venue_adapter
 
 
 # Box 1.3 (Market Expansion Phase 1): these resolve through market_type_registry.py
