@@ -2153,6 +2153,7 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** 7.0 GB `exp_output/` and 3.2 GB `logs/` on the box (disk_read 12-26 06:59Z). No backup in `deploy/`, `scripts/ops/`, the runtime registry or the ops documents; OBSERVABILITY.md puts one in "Phase 8". GG-206 raised it in August for one file. Rows logged before a game cannot be made again. Whether the provider keeps a snapshot is not visible from here.
 **Next:** a weekly compressed pull to the operator's Mac ($0), checked by restoring one file; first copy as its own small block.
 **Close when:** a dated copy exists off the box, one ledger has been restored from it and matched, and a missed copy is an alarm.
+**Correction 2026-12-28 (SW-12):** "no copy anywhere" was wrong. `scripts/ops/evidence_pull.sh` copied the server's evidence to `~/PredictionMarketEvidence` weekly; its last good run was 2026-11-19 (5,827 files). Six launches have failed since: the job was installed from a worktree that is gone, and macOS refuses it access to Documents. So the server's rows since 11-19 have one copy. The other half: the Mac holds 6.7 GB of `PRICE_ARCHIVE` (567 files) against 1.6 GB on the server and 220 files in the evidence copy, untracked by git, so older days may exist only on the Mac. Repair: run the script from a permanent place outside Documents, then prove a good `LAST_RUN.json`.
 
 ### GG-2199 — Kalshi renumbered game lines between seasons, so a replay of 2025-26 that reads the ticker is one point off
 **Status:** OPEN · **Severity:** HIGH
