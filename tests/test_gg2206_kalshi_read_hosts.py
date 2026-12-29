@@ -56,3 +56,8 @@ def test_parlay_quotes_follow_the_same_rule(paper):
 def test_a_read_host_is_never_a_trading_host():
     assert not set(kc._READ_BASE) & set(kc._READ_BASE.values())
     assert all("-read." in v for v in kc._READ_BASE.values())
+
+
+def test_market_prices_leave_the_production_trading_host_before_it_stops_answering(paper):
+    paper._get("/markets/T")
+    assert paper._session.calls == [("GET", "https://external-api-read.kalshi.com/trade-api/v2/markets/T")]

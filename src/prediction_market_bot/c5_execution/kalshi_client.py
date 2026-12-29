@@ -106,6 +106,7 @@ _KALSHI_LIVE_BASE_URL = "https://external-api.kalshi.com/trade-api/v2"
 # 410 read_endpoint_moved: demo from 2026-12-28, production from 2027-01-14 03:00 ET. Same path, same signature; POST and DELETE stay put.
 _READ_BASE = {
     _KALSHI_DEMO_BASE_URL: "https://external-api-read.demo.kalshi.co/trade-api/v2",
+    _KALSHI_LIVE_BASE_URL: "https://external-api-read.kalshi.com/trade-api/v2",
 }
 
 

@@ -110,7 +110,7 @@ class TestGetUrlRouting:
         client._get("/markets", params={"series_ticker": "KXNBAPTS"}, authenticated=False)
 
         assert len(captured_urls) == 1
-        assert captured_urls[0].startswith(_KALSHI_LIVE_BASE_URL), (
+        assert captured_urls[0].startswith("https://external-api-read.kalshi.com/"), (
             f"Market data should use production URL, got: {captured_urls[0]}"
         )
         assert _KALSHI_DEMO_BASE_URL not in captured_urls[0]
@@ -159,7 +159,7 @@ class TestGetUrlRouting:
         client._session.get = fake_get
         client._get("/markets", authenticated=False)
 
-        assert captured_urls[0].startswith(_KALSHI_LIVE_BASE_URL)
+        assert captured_urls[0].startswith("https://external-api-read.kalshi.com/")
 
 
 # ---------------------------------------------------------------------------

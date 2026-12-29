@@ -118,7 +118,7 @@ def test_venue_lookup_uses_historical_then_live_and_fails_closed(monkeypatch):
     monkeypatch.setattr(rm.requests, "get", fake_get)
     assert rm._venue_market_state(TICKER)[0] == rm.VENUE_CANCELLED
     assert "/historical/markets/" in calls[0] and "/markets/" in calls[1]
-    assert all(u.startswith("https://external-api.kalshi.com/") for u in calls)
+    assert all(u.startswith("https://external-api-read.kalshi.com/") for u in calls)
 
     def boom(url, timeout):
         raise OSError("blocked")
