@@ -76,3 +76,15 @@ def test_the_runner_alarms_on_a_lost_series(tmp_path, capsys):
     assert "ALARM BOARD_SERIES_LOST sport=nba got 8 of 9" in capsys.readouterr().out
     rec = [json.loads(x) for x in log.read_text().splitlines() if '"challenge"' in x][0]
     assert (rec["series_asked"], rec["series_got"], rec["series_lost"]) == (9, 8, {"KXNBAPTS": "429"})
+
+
+def test_a_pass_whose_rows_are_all_errors_is_failed(tmp_path):
+    from test_w168_1_board_engines import FakeRunner
+
+    made = {"event": "BOARD_DRAWS_PRODUCE", "written": 2, "games": 2, "slate_dates": ["26DEC29"], "skipped": {}}
+    for errors, want in ((40, "failed:all_rows_errored"), (39, "ok")):
+        priced = {"event": "BOARD_CHALLENGER_RUN", "rows": 40, "errors": errors}
+        fake = FakeRunner({("nba", "quotes"): (0, None), ("nba", "produce"): (0, made), ("nba", "challenge"): (0, priced)})
+        log = tmp_path / f"RUNS{errors}.jsonl"
+        R.main(["--sports", "nba", "--log", str(log), "--draws-root", str(tmp_path / "d"), "--ledger", str(tmp_path / "l.jsonl")], runner=fake)
+        assert [json.loads(x) for x in log.read_text().splitlines() if '"challenge"' in x][0]["status"] == want

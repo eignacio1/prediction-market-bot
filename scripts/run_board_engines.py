@@ -156,6 +156,8 @@ def run_second(sport: str, a, env: dict, first: dict, emit, runner=subprocess.ru
                series_lost=series.get("lost"))
     if rec["status"] == "ok" and not rec["rows"]:
         rec["status"] = "failed:no_rows"
+    if rec["status"] == "ok" and rec.get("errors") == rec["rows"]:
+        rec["status"] = "failed:all_rows_errored"
     emit(rec)
     return "ok" if rec["status"] == "ok" else "failed"
 
@@ -301,6 +303,8 @@ def run_sport(sport: str, a, env: dict, emit, runner=subprocess.run, first=None)
         print(f"ALARM BOARD_SERIES_LOST sport={sport} got {series.get('got')} of {series.get('asked')} series: {series['lost']}", flush=True)
     if rec["status"] == "ok" and not rec["rows"]:
         rec["status"] = "failed:no_rows"
+    if rec["status"] == "ok" and rec.get("errors") == rec["rows"]:     # W185.4: rows that are all errors priced nothing
+        rec["status"] = "failed:all_rows_errored"
     if rec["status"] == "ok" and env.get(GAME_QUOTES_SWITCH, "").strip().lower() == "on":
         try:
             import run_board_near_start as N
