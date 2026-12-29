@@ -2,7 +2,8 @@
 
 One pass logs the tickets of two to four legs that traded since the last pass or show an ask: the price paid, each leg's quote at that minute,
 our price (market singles joined by the tested pair links, ``board_draws/pairs.py``), the independent price, the fee, and a status for every
-pair and for the ticket. A ticket with no trade and no ask is counted, not logged.
+pair and for the ticket. A ticket with no trade and no ask is counted, not logged. Each live pass then writes the results of earlier
+nights' tickets and their legs (``settle``).
 
     python3 scripts/run_parlay_log.py                                  # live pass, writes exp_output/PARLAY_LOG/night-<date>.jsonl.gz
     python3 scripts/run_parlay_log.py --inputs <file.json.gz>          # replay saved inputs, no network
@@ -40,6 +41,8 @@ ASK_PAGES = 100
 WIDEST = 0.10                                # a leg quote counts when bid > 0, ask < 1 and the spread is at most this (181.6)
 MAX_BYTES = 1_000_000                        # gzipped rows a night
 MIN_FREE_MB, MIN_DISK_MB = 280, 1024
+SETTLE_NIGHTS = 7                            # a night is asked for its results for this many passes, then left as it is
+LINKS_SWITCH = "PM_PARLAY_LINKS_V2"          # W184.5, default OFF: "on" adds buy | sell | pass to each row from the market-leg linked price
 
 
 class Calls:
@@ -195,6 +198,9 @@ def row_of(t: dict, cache: dict) -> dict:
            "games": games, "legs": [[a, s, *(q.get(a) or [None, None, None])] for a, s in legs], "pairs": pair_statuses(parsed),
            "paid": t.get("paid"), "taker": t.get("taker"), "ask": t.get("ask"), "trades": t.get("trades", 0), "contracts": t.get("contracts", 0),
            "ours": None, "indep": None, "fee": None, "fee_verified": False, "cross_game_independent": games > 1, "approx": False}
+    links_on = os.environ.get(LINKS_SWITCH, "").strip().lower() == "on"
+    if links_on:
+        row["decision"] = "pass"                                           # until the ticket is priced
     price = t.get("paid") or t.get("ask")
     if price:
         row["fee"] = round(fee_k007(price), 4)
@@ -212,8 +218,58 @@ def row_of(t: dict, cache: dict) -> dict:
     if os.environ.get("PM_ONE_MACHINE_PLAYERS", "").strip().lower() == "on" and market is not None and row["sports"] == "nba" and games == 1:
         # the cell's choice for this price; a ticker carries no tip time, so the band is the cell's own (T3), not measured here
         row["choice"] = OM.choose(OM.load_choices("nba"), "NBA_SAME_GAME_COMBO", "T3", {"price": market})
+    if links_on:
+        row["decision"] = P.verdict({**r, "status": status}, yes_price(t))
     return {**row, "status": status, "why": r["reason"], "approx": r["approx"],
             "ours": None if r["ours"] is None else round(r["ours"], 4), "indep": None if r["product"] is None else round(r["product"], 4)}
+
+
+def yes_price(t: dict):
+    """The ticket's YES price: the ask when one was seen, else the traded price turned to the YES side."""
+    if t.get("ask"):
+        return t["ask"]
+    paid = t.get("paid")
+    return paid if paid is None or t.get("taker") != "no" else round(1 - paid, 4)
+
+
+def read_rows(path: Path) -> list:
+    if not path.exists():
+        return []
+    return [json.loads(x) for x in gzip.decompress(path.read_bytes()).decode().splitlines()]  # ledger-read-ok: one night, under MAX_BYTES gzipped
+
+
+def results_of(get, tickers: list) -> dict:
+    """{ticker: "yes" | "no" | ...} for the markets that have a result."""
+    out = {}
+    for i in range(0, len(tickers), 100):
+        for m in get("/markets", tickers=",".join(tickers[i:i + 100]), limit=1000).get("markets", []):
+            if m.get("result"):
+                out[m["ticker"]] = m["result"]
+    return out
+
+
+def settle(get, out: Path) -> dict:
+    """Beside each recent ``night-<date>`` file, ``settled-<date>.jsonl.gz``: each settled ticket's result and each leg's (in the order of its
+    legs), so a ticket says whether its legs or its links were wrong. The logged rows are never rewritten."""
+    counts: Counter = Counter()
+    for night in sorted(out.glob("night-*.jsonl.gz"))[-SETTLE_NIGHTS:]:
+        path = out / night.name.replace("night-", "settled-")
+        done = {r["t"]: r for r in read_rows(path)}
+        waiting = [r for r in read_rows(night) if r["t"] not in done]
+        if not waiting:
+            continue
+        try:
+            results = results_of(get, sorted(r["t"] for r in waiting))
+            settled = [r for r in waiting if r["t"] in results]
+            legs = results_of(get, sorted({leg[0] for r in settled for leg in r["legs"]}))
+        except OutOfCalls:
+            counts["stopped_at_call_budget"] = 1
+            break
+        done.update({r["t"]: {"t": r["t"], "result": results[r["t"]], "legs": [legs.get(leg[0]) for leg in r["legs"]]} for r in settled})
+        counts["settled"] += len(settled)
+        counts["not_settled_yet"] += len(waiting) - len(settled)
+        path.write_bytes(gzip.compress("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in done.values()).encode(), mtime=0))
+    return dict(counts)
 
 
 def build(inputs: dict) -> tuple:
@@ -276,12 +332,15 @@ def main(argv=None) -> int:
     else:
         now = int(time.time())
         since = json.loads(state.read_text())["now"] if state.exists() else now - 86400  # ledger-read-ok: state.json, one timestamp
-        inputs = gather(Calls(), since, now)
+        get = Calls()
+        inputs = gather(get, since, now)
     if a.save_inputs:
         a.save_inputs.write_bytes(gzip.compress(json.dumps(inputs, separators=(",", ":")).encode(), mtime=0))
     rows, summary = build(inputs)
     day = datetime.fromtimestamp(inputs.get("now") or time.time(), timezone.utc).strftime("%Y%m%d")
     write(a.out / f"night-{day}.jsonl.gz", rows, summary)
+    if not a.inputs:
+        summary["settle"] = settle(get, a.out)                             # with what is left of the call budget
     summary.update(seconds=round(time.time() - started, 1), peak_mb=peak_mb(), mem_free_mb=free, disk_free_mb=disk)
     (a.out / f"night-{day}.summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     if not a.inputs:

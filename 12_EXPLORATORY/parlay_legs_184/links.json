@@ -1,0 +1,233 @@
+{
+ "table_link": -0.0136,
+ "1_season_60min": {
+  "n": 6117,
+  "nights": 170,
+  "both_minus_product": [
+   -0.01966,
+   -0.03423,
+   -0.00531
+  ],
+  "both_minus_linked": [
+   -0.01779,
+   -0.03236,
+   -0.00341
+  ]
+ },
+ "2_same_pairs_4h": {
+  "at_4h": {
+   "n": 5157,
+   "nights": 167,
+   "both_minus_product": [
+    -0.01797,
+    -0.03413,
+    -0.0015
+   ],
+   "both_minus_linked": [
+    -0.01609,
+    -0.03225,
+    0.0004
+   ]
+  },
+  "at_60min": {
+   "n": 5157,
+   "nights": 167,
+   "both_minus_product": [
+    -0.01872,
+    -0.03469,
+    -0.00229
+   ],
+   "both_minus_linked": [
+    -0.01685,
+    -0.03281,
+    -0.00041
+   ]
+  }
+ },
+ "3_by_price": {
+  "both_50_up": {
+   "n": 1530,
+   "nights": 165,
+   "both_minus_product": [
+    -0.00944,
+    -0.04379,
+    0.02528
+   ],
+   "both_minus_linked": [
+    -0.0075,
+    -0.04184,
+    0.02722
+   ]
+  },
+  "one_each": {
+   "n": 2890,
+   "nights": 164,
+   "both_minus_product": [
+    -0.02318,
+    -0.04128,
+    -0.00628
+   ],
+   "both_minus_linked": [
+    -0.02127,
+    -0.03939,
+    -0.00437
+   ]
+  },
+  "both_under_50": {
+   "n": 1697,
+   "nights": 158,
+   "both_minus_product": [
+    -0.0229,
+    -0.0411,
+    -0.00458
+   ],
+   "both_minus_linked": [
+    -0.02113,
+    -0.03933,
+    -0.00285
+   ]
+  }
+ },
+ "3_by_stars_out": {
+  "a_star_out": {
+   "n": 266,
+   "nights": 67,
+   "both_minus_product": [
+    -0.09217,
+    -0.14766,
+    -0.03795
+   ],
+   "both_minus_linked": [
+    -0.09024,
+    -0.14576,
+    -0.036
+   ]
+  },
+  "none_out": {
+   "n": 5851,
+   "nights": 170,
+   "both_minus_product": [
+    -0.01637,
+    -0.03196,
+    -0.00121
+   ],
+   "both_minus_linked": [
+    -0.01449,
+    -0.03011,
+    0.00066
+   ]
+  }
+ },
+ "4_public_by_side": {
+  "all": {
+   "n": 537,
+   "nights": 32,
+   "both_minus_linked": [
+    0.07172,
+    0.01995,
+    0.12389
+   ]
+  },
+  "no|no": {
+   "n": 79,
+   "nights": 8,
+   "both_minus_linked": [
+    0.12789,
+    0.02225,
+    0.22567
+   ]
+  },
+  "no|yes": {
+   "n": 60,
+   "nights": 12,
+   "both_minus_linked": [
+    0.10877,
+    -0.04449,
+    0.18026
+   ]
+  },
+  "yes|yes": {
+   "n": 398,
+   "nights": 31,
+   "both_minus_linked": [
+    0.05499,
+    0.00847,
+    0.11104
+   ]
+  }
+ },
+ "5_public_once_per": {
+  "player_pair": {
+   "n": 272,
+   "both_minus_linked": [
+    0.06138,
+    -0.03419,
+    0.13812
+   ]
+  },
+  "game": {
+   "n": 129,
+   "both_minus_linked": [
+    0.05123,
+    0.00246,
+    0.10705
+   ]
+  }
+ },
+ "6_leg_error_added_after_1": {
+  "teammate_points": {
+   "gap_from_legs": [
+    0.0259,
+    0.0162,
+    0.03636
+   ],
+   "gap_left": [
+    0.04582,
+    -0.00269,
+    0.09641
+   ],
+   "leg_a_hit_minus_mid": [
+    0.02916,
+    -0.02409,
+    0.07928
+   ],
+   "leg_b_hit_minus_mid": [
+    0.0619,
+    0.02806,
+    0.09665
+   ]
+  },
+  "all_accepted": {
+   "gap_from_legs": [
+    0.02008,
+    0.01509,
+    0.0255
+   ],
+   "gap_left": [
+    0.02221,
+    -0.01086,
+    0.05449
+   ],
+   "leg_a_hit_minus_mid": [
+    0.03301,
+    -0.00384,
+    0.06552
+   ],
+   "leg_b_hit_minus_mid": [
+    0.02296,
+    0.00413,
+    0.04418
+   ]
+  },
+  "all_accepted_gap": {
+   "n": 2277,
+   "nights": 37,
+   "both_minus_linked": [
+    0.04229,
+    0.01019,
+    0.07401
+   ]
+  }
+ },
+ "refit": true
+}

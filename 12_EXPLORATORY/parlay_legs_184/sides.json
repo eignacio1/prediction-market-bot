@@ -1,0 +1,692 @@
+{
+ "markup": {
+  "2": 0.0123,
+  "3": 0.0105
+ },
+ "modelled_price": {
+  "cross|2": {
+   "tickets": 7480,
+   "nights": 187,
+   "price": 0.3015,
+   "ours": 0.2892,
+   "hit": 0.2865,
+   "pass": 7480,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.02904,
+    -0.03984,
+    -0.01843
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    0.0009,
+    -0.00968,
+    0.01161
+   ]
+  },
+  "cross|3": {
+   "tickets": 6760,
+   "nights": 169,
+   "price": 0.2312,
+   "ours": 0.2207,
+   "hit": 0.2189,
+   "pass": 6760,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.02438,
+    -0.03494,
+    -0.01271
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    0.00013,
+    -0.01157,
+    0.01077
+   ]
+  },
+  "priceable|2": {
+   "tickets": 26995,
+   "nights": 173,
+   "price": 0.281,
+   "ours": 0.2684,
+   "hit": 0.2688,
+   "pass": 24417,
+   "buy": {
+    "n": 694,
+    "nights": 145,
+    "return": [
+     -0.00466,
+     -0.03577,
+     0.02661
+    ]
+   },
+   "buy_every": [
+    -0.02592,
+    -0.02976,
+    -0.02228
+   ],
+   "sell": {
+    "n": 1884,
+    "nights": 161,
+    "return": [
+     0.0196,
+     0.00292,
+     0.0367
+    ]
+   },
+   "sell_every": [
+    -0.00151,
+    -0.00512,
+    0.00235
+   ]
+  },
+  "priceable|3": {
+   "tickets": 18280,
+   "nights": 168,
+   "price": 0.2081,
+   "ours": 0.1976,
+   "hit": 0.1955,
+   "pass": 18280,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.024,
+    -0.0329,
+    -0.01409
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    0.00123,
+    -0.00874,
+    0.01016
+   ]
+  },
+  "wide|2": {
+   "tickets": 43619,
+   "nights": 209,
+   "price": 0.3006,
+   "ours": 0.2883,
+   "hit": 0.2886,
+   "pass": 43174,
+   "buy": {
+    "n": 125,
+    "nights": 77,
+    "return": [
+     -0.02813,
+     -0.10319,
+     0.05341
+    ]
+   },
+   "buy_every": [
+    -0.0261,
+    -0.02942,
+    -0.02242
+   ],
+   "sell": {
+    "n": 320,
+    "nights": 132,
+    "return": [
+     -0.00578,
+     -0.05172,
+     0.03538
+    ]
+   },
+   "sell_every": [
+    -0.00201,
+    -0.00569,
+    0.00131
+   ]
+  },
+  "wide|3": {
+   "tickets": 37653,
+   "nights": 182,
+   "price": 0.2194,
+   "ours": 0.2089,
+   "hit": 0.2113,
+   "pass": 36872,
+   "buy": {
+    "n": 4,
+    "nights": 4,
+    "return": [
+     0.04405,
+     -0.23436,
+     0.56002
+    ]
+   },
+   "buy_every": [
+    -0.01988,
+    -0.02579,
+    -0.01391
+   ],
+   "sell": {
+    "n": 777,
+    "nights": 156,
+    "return": [
+     -0.00366,
+     -0.03425,
+     0.02833
+    ]
+   },
+   "sell_every": [
+    -0.00367,
+    -0.00964,
+    0.00229
+   ]
+  }
+ },
+ "by_pair": {
+  "assists|rebounds|same|no+no": {
+   "tickets": 833,
+   "nights": 148,
+   "price": 0.2545,
+   "ours": 0.277,
+   "hit": 0.2845,
+   "pass": 398,
+   "buy": {
+    "n": 435,
+    "nights": 133,
+    "return": [
+     0.00372,
+     -0.03084,
+     0.03822
+    ]
+   },
+   "buy_every": [
+    0.01698,
+    -0.01039,
+    0.04612
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    -0.043,
+    -0.07212,
+    -0.01568
+   ]
+  },
+  "assists|rebounds|same|no+yes": {
+   "tickets": 1884,
+   "nights": 161,
+   "price": 0.2672,
+   "ours": 0.2205,
+   "hit": 0.2341,
+   "pass": 0,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.04658,
+    -0.06369,
+    -0.02994
+   ],
+   "sell": {
+    "n": 1884,
+    "nights": 161,
+    "return": [
+     0.0196,
+     0.00292,
+     0.0367
+    ]
+   },
+   "sell_every": [
+    0.0196,
+    0.00292,
+    0.0367
+   ]
+  },
+  "assists|rebounds|same|yes+yes": {
+   "tickets": 894,
+   "nights": 155,
+   "price": 0.3033,
+   "ours": 0.3251,
+   "hit": 0.302,
+   "pass": 635,
+   "buy": {
+    "n": 259,
+    "nights": 120,
+    "return": [
+     -0.01873,
+     -0.07707,
+     0.03753
+    ]
+   },
+   "buy_every": [
+    -0.01567,
+    -0.0466,
+    0.01441
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    -0.01306,
+    -0.04296,
+    0.01788
+   ]
+  },
+  "points|points|mates|no+no": {
+   "tickets": 1569,
+   "nights": 168,
+   "price": 0.2879,
+   "ours": 0.2736,
+   "hit": 0.2836,
+   "pass": 1569,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.01806,
+    -0.04266,
+    0.00906
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    -0.00952,
+    -0.03667,
+    0.01521
+   ]
+  },
+  "points|points|mates|no+yes": {
+   "tickets": 3229,
+   "nights": 170,
+   "price": 0.2776,
+   "ours": 0.2672,
+   "hit": 0.2663,
+   "pass": 3229,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.02485,
+    -0.04037,
+    -0.00961
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    -0.0024,
+    -0.01762,
+    0.01305
+   ]
+  },
+  "points|points|mates|yes+yes": {
+   "tickets": 1507,
+   "nights": 163,
+   "price": 0.2944,
+   "ours": 0.2801,
+   "hit": 0.278,
+   "pass": 1507,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.03036,
+    -0.05511,
+    -0.00373
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    0.00233,
+    -0.0242,
+    0.0272
+   ]
+  },
+  "points|points|opps|no+no": {
+   "tickets": 1631,
+   "nights": 167,
+   "price": 0.2835,
+   "ours": 0.274,
+   "hit": 0.2826,
+   "pass": 1631,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.01456,
+    -0.04266,
+    0.01332
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    -0.01288,
+    -0.0409,
+    0.01541
+   ]
+  },
+  "points|points|opps|no+yes": {
+   "tickets": 3355,
+   "nights": 167,
+   "price": 0.2863,
+   "ours": 0.2712,
+   "hit": 0.2739,
+   "pass": 3355,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.02619,
+    -0.03861,
+    -0.01332
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    -0.00141,
+    -0.01431,
+    0.01095
+   ]
+  },
+  "points|points|opps|yes+yes": {
+   "tickets": 1683,
+   "nights": 163,
+   "price": 0.292,
+   "ours": 0.2825,
+   "hit": 0.2739,
+   "pass": 1683,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.03208,
+    -0.05708,
+    -0.00664
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    0.00416,
+    -0.02127,
+    0.02925
+   ]
+  },
+  "points|rebounds|mates|no+no": {
+   "tickets": 2482,
+   "nights": 168,
+   "price": 0.2702,
+   "ours": 0.2602,
+   "hit": 0.2667,
+   "pass": 2482,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.01694,
+    -0.03648,
+    0.0035
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    -0.00996,
+    -0.03051,
+    0.0095
+   ]
+  },
+  "points|rebounds|mates|no+yes": {
+   "tickets": 5333,
+   "nights": 171,
+   "price": 0.2765,
+   "ours": 0.2619,
+   "hit": 0.2599,
+   "pass": 5333,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.03029,
+    -0.04274,
+    -0.01774
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    0.00301,
+    -0.00952,
+    0.01542
+   ]
+  },
+  "points|rebounds|mates|yes+yes": {
+   "tickets": 2595,
+   "nights": 170,
+   "price": 0.2876,
+   "ours": 0.2777,
+   "hit": 0.2674,
+   "pass": 2595,
+   "buy": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "buy_every": [
+    -0.03413,
+    -0.05217,
+    -0.0155
+   ],
+   "sell": {
+    "n": 0,
+    "nights": 0,
+    "return": null
+   },
+   "sell_every": [
+    0.00627,
+    -0.01221,
+    0.02427
+   ]
+  }
+ },
+ "traded_8_plus": {
+  "all": {
+   "tickets": 1635,
+   "nights": 44,
+   "price": 0.0267,
+   "ours": 0.0237,
+   "hit": 0.0263,
+   "pass": 1562,
+   "buy": {
+    "n": 3,
+    "nights": 3,
+    "return": [
+     -0.28858,
+     -0.44716,
+     -0.06289
+    ]
+   },
+   "buy_every": [
+    -0.002,
+    -0.01741,
+    0.01781
+   ],
+   "sell": {
+    "n": 70,
+    "nights": 31,
+    "return": [
+     -0.00344,
+     -0.07285,
+     0.06416
+    ]
+   },
+   "sell_every": [
+    -0.00116,
+    -0.02099,
+    0.01412
+   ]
+  },
+  "multiplied_instead": {
+   "tickets": 1635,
+   "nights": 44,
+   "price": 0.0267,
+   "ours": 0.0236,
+   "hit": 0.0263,
+   "pass": 1561,
+   "buy": {
+    "n": 3,
+    "nights": 3,
+    "return": [
+     -0.28858,
+     -0.44716,
+     -0.06289
+    ]
+   },
+   "buy_every": [
+    -0.002,
+    -0.01741,
+    0.01781
+   ],
+   "sell": {
+    "n": 71,
+    "nights": 31,
+    "return": [
+     -0.01724,
+     -0.09952,
+     0.0594
+    ]
+   },
+   "sell_every": [
+    -0.00116,
+    -0.02099,
+    0.01412
+   ]
+  },
+  "longshot_under_10c": {
+   "tickets": 1542,
+   "nights": 44,
+   "price": 0.0157,
+   "ours": 0.0137,
+   "hit": 0.0182,
+   "pass": 1498,
+   "buy": {
+    "n": 1,
+    "nights": 1,
+    "return": null
+   },
+   "buy_every": [
+    0.00136,
+    -0.01044,
+    0.01754
+   ],
+   "sell": {
+    "n": 43,
+    "nights": 23,
+    "return": [
+     -0.01861,
+     -0.08053,
+     0.04583
+    ]
+   },
+   "sell_every": [
+    -0.00347,
+    -0.01962,
+    0.00828
+   ]
+  },
+  "10c_up": {
+   "tickets": 93,
+   "nights": 33,
+   "price": 0.2087,
+   "ours": 0.19,
+   "hit": 0.1613,
+   "pass": 64,
+   "buy": {
+    "n": 2,
+    "nights": 2,
+    "return": [
+     -0.40143,
+     -0.44716,
+     -0.35571
+    ]
+   },
+   "buy_every": [
+    -0.0577,
+    -0.14447,
+    0.04923
+   ],
+   "sell": {
+    "n": 27,
+    "nights": 20,
+    "return": [
+     0.02072,
+     -0.12014,
+     0.1453
+    ]
+   },
+   "sell_every": [
+    0.03708,
+    -0.06903,
+    0.12443
+   ]
+  }
+ }
+}
