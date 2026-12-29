@@ -1,0 +1,5187 @@
+{
+ "inputs_sha256": "61752fabc008535ea0f7b00363d87f1b18494018cb51f5c1182052fd8ec2a0f3",
+ "orders": 575066,
+ "games": 1058,
+ "through": "2026-06-13",
+ "settings": 21,
+ "chosen": [
+  {
+   "side": "over",
+   "block": 0,
+   "offer": "inside1",
+   "start": 60,
+   "wait": 30,
+   "fit_worth": 0.00119
+  },
+  {
+   "side": "over",
+   "block": 1,
+   "offer": "inside1",
+   "start": 60,
+   "wait": 30,
+   "fit_worth": 0.00139
+  },
+  {
+   "side": "over",
+   "block": 2,
+   "offer": "inside1",
+   "start": 60,
+   "wait": 30,
+   "fit_worth": 0.00155
+  },
+  {
+   "side": "over",
+   "block": 3,
+   "offer": "inside1",
+   "start": 120,
+   "wait": 30,
+   "fit_worth": 0.00072
+  },
+  {
+   "side": "over",
+   "block": 4,
+   "offer": "join",
+   "start": 240,
+   "wait": 60,
+   "fit_worth": 9e-05
+  },
+  {
+   "side": "over",
+   "block": 5,
+   "offer": "inside1",
+   "start": 60,
+   "wait": 30,
+   "fit_worth": 0.00163
+  },
+  {
+   "side": "under",
+   "block": 0,
+   "offer": "inside1",
+   "start": 240,
+   "wait": 210,
+   "fit_worth": 0.0167
+  },
+  {
+   "side": "under",
+   "block": 1,
+   "offer": "inside1",
+   "start": 240,
+   "wait": 210,
+   "fit_worth": 0.01634
+  },
+  {
+   "side": "under",
+   "block": 2,
+   "offer": "inside1",
+   "start": 240,
+   "wait": 210,
+   "fit_worth": 0.01146
+  },
+  {
+   "side": "under",
+   "block": 3,
+   "offer": "inside1",
+   "start": 240,
+   "wait": 210,
+   "fit_worth": 0.01667
+  },
+  {
+   "side": "under",
+   "block": 4,
+   "offer": "inside1",
+   "start": 240,
+   "wait": 210,
+   "fit_worth": 0.01925
+  },
+  {
+   "side": "under",
+   "block": 5,
+   "offer": "inside1",
+   "start": 240,
+   "wait": 210,
+   "fit_worth": 0.01351
+  }
+ ],
+ "kinds": {
+  "assists:over": {
+   "orders": 2690,
+   "games": 941,
+   "price": 0.4897,
+   "fill_worst": 0.0435,
+   "fill_best": 0.0684,
+   "worth_worst": {
+    "mean": -0.00181,
+    "lo": -0.0043,
+    "hi": 0.00069,
+    "rows": 2690,
+    "games": 941
+   },
+   "worth_best": {
+    "mean": -0.00072,
+    "lo": -0.00379,
+    "hi": 0.00239,
+    "rows": 2690,
+    "games": 941
+   },
+   "net_per_fill_worst": {
+    "mean": -0.04154,
+    "lo": -0.09865,
+    "hi": 0.01314,
+    "rows": 117,
+    "games": 105
+   },
+   "net_per_fill_best": {
+    "mean": -0.0106,
+    "lo": -0.05656,
+    "hi": 0.03432,
+    "rows": 184,
+    "games": 157
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.03224,
+    "lo": 0.01921,
+    "hi": 0.0456,
+    "rows": 2573,
+    "games": 931
+   },
+   "contracts_after_fill_median": 43.0,
+   "fill_100_contracts": 0.0141,
+   "worth_100_contracts": {
+    "mean": -0.00226,
+    "lo": -0.0037,
+    "hi": -0.00081,
+    "rows": 2690,
+    "games": 941
+   },
+   "take_now": {
+    "mean": -0.06333,
+    "lo": -0.07481,
+    "hi": -0.05095,
+    "rows": 2690,
+    "games": 941
+   },
+   "rest_minus_take_now": {
+    "mean": 0.06153,
+    "lo": 0.04931,
+    "hi": 0.07315,
+    "rows": 2690,
+    "games": 941
+   },
+   "wait_and_take": {
+    "mean": -0.06095,
+    "lo": -0.07246,
+    "hi": -0.04879,
+    "rows": 2690,
+    "games": 941
+   },
+   "rest_then_take": {
+    "mean": -0.05927,
+    "lo": -0.07076,
+    "hi": -0.04711,
+    "rows": 2690,
+    "games": 941
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.06007,
+    "lo": -0.07276,
+    "hi": -0.0473,
+    "rows": 2573,
+    "games": 931
+   },
+   "move5_worst": {
+    "mean": -0.00714,
+    "lo": -0.01375,
+    "hi": -0.00087,
+    "rows": 117,
+    "games": 105
+   },
+   "move5_best": {
+    "mean": -0.00484,
+    "lo": -0.0093,
+    "hi": -0.00073,
+    "rows": 184,
+    "games": 157
+   },
+   "p_one_sided": 0.8325425200534003,
+   "halves": [
+    -0.00303,
+    -0.00118
+   ],
+   "games_needed_for_2c": 38,
+   "p_holm": 1.0,
+   "pass": false
+  },
+  "assists:under": {
+   "orders": 2434,
+   "games": 903,
+   "price": 0.4404,
+   "fill_worst": 0.491,
+   "fill_best": 0.5904,
+   "worth_worst": {
+    "mean": 0.01101,
+    "lo": 0.00251,
+    "hi": 0.01913,
+    "rows": 2434,
+    "games": 903
+   },
+   "worth_best": {
+    "mean": 0.01738,
+    "lo": 0.00771,
+    "hi": 0.02686,
+    "rows": 2434,
+    "games": 903
+   },
+   "net_per_fill_worst": {
+    "mean": 0.02243,
+    "lo": 0.00491,
+    "hi": 0.04056,
+    "rows": 1195,
+    "games": 661
+   },
+   "net_per_fill_best": {
+    "mean": 0.02944,
+    "lo": 0.01325,
+    "hi": 0.04593,
+    "rows": 1437,
+    "games": 717
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.05983,
+    "lo": 0.04197,
+    "hi": 0.07678,
+    "rows": 1239,
+    "games": 688
+   },
+   "contracts_after_fill_median": 124.0,
+   "fill_100_contracts": 0.2749,
+   "worth_100_contracts": {
+    "mean": 0.00461,
+    "lo": -0.00179,
+    "hi": 0.01062,
+    "rows": 2434,
+    "games": 903
+   },
+   "take_now": {
+    "mean": -0.05057,
+    "lo": -0.06388,
+    "hi": -0.03853,
+    "rows": 2434,
+    "games": 903
+   },
+   "rest_minus_take_now": {
+    "mean": 0.06158,
+    "lo": 0.05278,
+    "hi": 0.07111,
+    "rows": 2434,
+    "games": 903
+   },
+   "wait_and_take": {
+    "mean": -0.04166,
+    "lo": -0.05472,
+    "hi": -0.02958,
+    "rows": 2434,
+    "games": 903
+   },
+   "rest_then_take": {
+    "mean": -0.01441,
+    "lo": -0.02758,
+    "hi": -0.00223,
+    "rows": 2434,
+    "games": 903
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.04995,
+    "lo": -0.06825,
+    "hi": -0.03209,
+    "rows": 1239,
+    "games": 688
+   },
+   "move5_worst": {
+    "mean": 0.01335,
+    "lo": 0.01173,
+    "hi": 0.01511,
+    "rows": 1194,
+    "games": 661
+   },
+   "move5_best": {
+    "mean": 0.01635,
+    "lo": 0.01487,
+    "hi": 0.01793,
+    "rows": 1434,
+    "games": 715
+   },
+   "p_one_sided": 0.05242592242417343,
+   "halves": [
+    0.00646,
+    0.01354
+   ],
+   "games_needed_for_2c": 470,
+   "p_holm": 0.31456,
+   "pass": false
+  },
+  "points:over": {
+   "orders": 4188,
+   "games": 1002,
+   "price": 0.4574,
+   "fill_worst": 0.0678,
+   "fill_best": 0.1215,
+   "worth_worst": {
+    "mean": -0.00237,
+    "lo": -0.00468,
+    "hi": -0.00011,
+    "rows": 4188,
+    "games": 1002
+   },
+   "worth_best": {
+    "mean": -0.00284,
+    "lo": -0.00625,
+    "hi": 0.00038,
+    "rows": 4188,
+    "games": 1002
+   },
+   "net_per_fill_worst": {
+    "mean": -0.03493,
+    "lo": -0.06793,
+    "hi": -0.00147,
+    "rows": 284,
+    "games": 220
+   },
+   "net_per_fill_best": {
+    "mean": -0.02334,
+    "lo": -0.04955,
+    "hi": 0.00311,
+    "rows": 509,
+    "games": 350
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.03926,
+    "lo": 0.02942,
+    "hi": 0.04982,
+    "rows": 3904,
+    "games": 990
+   },
+   "contracts_after_fill_median": 88.5,
+   "fill_100_contracts": 0.0332,
+   "worth_100_contracts": {
+    "mean": -0.00281,
+    "lo": -0.00436,
+    "hi": -0.00127,
+    "rows": 4188,
+    "games": 1002
+   },
+   "take_now": {
+    "mean": -0.05314,
+    "lo": -0.06239,
+    "hi": -0.04371,
+    "rows": 4188,
+    "games": 1002
+   },
+   "rest_minus_take_now": {
+    "mean": 0.05077,
+    "lo": 0.04136,
+    "hi": 0.05983,
+    "rows": 4188,
+    "games": 1002
+   },
+   "wait_and_take": {
+    "mean": -0.05251,
+    "lo": -0.06167,
+    "hi": -0.04308,
+    "rows": 4188,
+    "games": 1002
+   },
+   "rest_then_take": {
+    "mean": -0.04968,
+    "lo": -0.0589,
+    "hi": -0.04031,
+    "rows": 4188,
+    "games": 1002
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.05076,
+    "lo": -0.06007,
+    "hi": -0.04032,
+    "rows": 3904,
+    "games": 990
+   },
+   "move5_worst": {
+    "mean": -0.00144,
+    "lo": -0.00536,
+    "hi": 0.00226,
+    "rows": 284,
+    "games": 220
+   },
+   "move5_best": {
+    "mean": -0.00093,
+    "lo": -0.00322,
+    "hi": 0.00145,
+    "rows": 509,
+    "games": 350
+   },
+   "p_one_sided": 0.9085579708306012,
+   "halves": [
+    4e-05,
+    -0.00355
+   ],
+   "games_needed_for_2c": 36,
+   "p_holm": 1.0,
+   "pass": false
+  },
+  "points:under": {
+   "orders": 3885,
+   "games": 977,
+   "price": 0.4776,
+   "fill_worst": 0.7362,
+   "fill_best": 0.8203,
+   "worth_worst": {
+    "mean": 0.01998,
+    "lo": 0.01162,
+    "hi": 0.02859,
+    "rows": 3885,
+    "games": 977
+   },
+   "worth_best": {
+    "mean": 0.02461,
+    "lo": 0.01579,
+    "hi": 0.03351,
+    "rows": 3885,
+    "games": 977
+   },
+   "net_per_fill_worst": {
+    "mean": 0.02714,
+    "lo": 0.01546,
+    "hi": 0.03848,
+    "rows": 2860,
+    "games": 888
+   },
+   "net_per_fill_best": {
+    "mean": 0.03,
+    "lo": 0.01873,
+    "hi": 0.04108,
+    "rows": 3187,
+    "games": 911
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.0498,
+    "lo": 0.03041,
+    "hi": 0.06872,
+    "rows": 1025,
+    "games": 601
+   },
+   "contracts_after_fill_median": 360.0,
+   "fill_100_contracts": 0.5526,
+   "worth_100_contracts": {
+    "mean": 0.01254,
+    "lo": 0.00535,
+    "hi": 0.01987,
+    "rows": 3885,
+    "games": 977
+   },
+   "take_now": {
+    "mean": -0.06038,
+    "lo": -0.07099,
+    "hi": -0.04981,
+    "rows": 3885,
+    "games": 977
+   },
+   "rest_minus_take_now": {
+    "mean": 0.08036,
+    "lo": 0.07459,
+    "hi": 0.0864,
+    "rows": 3885,
+    "games": 977
+   },
+   "wait_and_take": {
+    "mean": -0.04197,
+    "lo": -0.05219,
+    "hi": -0.03212,
+    "rows": 3885,
+    "games": 977
+   },
+   "rest_then_take": {
+    "mean": 0.00105,
+    "lo": -0.00918,
+    "hi": 0.01093,
+    "rows": 3885,
+    "games": 977
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.07175,
+    "lo": -0.09151,
+    "hi": -0.05194,
+    "rows": 1025,
+    "games": 601
+   },
+   "move5_worst": {
+    "mean": 0.0186,
+    "lo": 0.01727,
+    "hi": 0.01987,
+    "rows": 2846,
+    "games": 887
+   },
+   "move5_best": {
+    "mean": 0.02065,
+    "lo": 0.01941,
+    "hi": 0.022,
+    "rows": 3170,
+    "games": 910
+   },
+   "p_one_sided": 0.0015572876318210582,
+   "halves": [
+    0.04141,
+    0.00914
+   ],
+   "games_needed_for_2c": 503,
+   "p_holm": 0.01246,
+   "pass": true
+  },
+  "rebounds:over": {
+   "orders": 3439,
+   "games": 978,
+   "price": 0.4741,
+   "fill_worst": 0.0314,
+   "fill_best": 0.0555,
+   "worth_worst": {
+    "mean": -0.00044,
+    "lo": -0.00231,
+    "hi": 0.00148,
+    "rows": 3439,
+    "games": 978
+   },
+   "worth_best": {
+    "mean": -0.00123,
+    "lo": -0.00381,
+    "hi": 0.00137,
+    "rows": 3439,
+    "games": 978
+   },
+   "net_per_fill_worst": {
+    "mean": -0.01398,
+    "lo": -0.075,
+    "hi": 0.04911,
+    "rows": 108,
+    "games": 96
+   },
+   "net_per_fill_best": {
+    "mean": -0.02209,
+    "lo": -0.07003,
+    "hi": 0.02452,
+    "rows": 191,
+    "games": 152
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.04835,
+    "lo": 0.03718,
+    "hi": 0.0601,
+    "rows": 3331,
+    "games": 972
+   },
+   "contracts_after_fill_median": 34.0,
+   "fill_100_contracts": 0.0102,
+   "worth_100_contracts": {
+    "mean": 0.0009,
+    "lo": -0.00011,
+    "hi": 0.00195,
+    "rows": 3439,
+    "games": 978
+   },
+   "take_now": {
+    "mean": -0.04195,
+    "lo": -0.05286,
+    "hi": -0.03049,
+    "rows": 3439,
+    "games": 978
+   },
+   "rest_minus_take_now": {
+    "mean": 0.04151,
+    "lo": 0.03016,
+    "hi": 0.05244,
+    "rows": 3439,
+    "games": 978
+   },
+   "wait_and_take": {
+    "mean": -0.04015,
+    "lo": -0.05123,
+    "hi": -0.0288,
+    "rows": 3439,
+    "games": 978
+   },
+   "rest_then_take": {
+    "mean": -0.03906,
+    "lo": -0.05015,
+    "hi": -0.0277,
+    "rows": 3439,
+    "games": 978
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.03987,
+    "lo": -0.05088,
+    "hi": -0.02853,
+    "rows": 3331,
+    "games": 972
+   },
+   "move5_worst": {
+    "mean": -0.01379,
+    "lo": -0.02124,
+    "hi": -0.00675,
+    "rows": 107,
+    "games": 96
+   },
+   "move5_best": {
+    "mean": -0.00587,
+    "lo": -0.0092,
+    "hi": -0.00258,
+    "rows": 190,
+    "games": 152
+   },
+   "p_one_sided": 0.6161309095224708,
+   "halves": [
+    0.00083,
+    -0.00115
+   ],
+   "games_needed_for_2c": 25,
+   "p_holm": 1.0,
+   "pass": false
+  },
+  "rebounds:under": {
+   "orders": 3092,
+   "games": 933,
+   "price": 0.4609,
+   "fill_worst": 0.5155,
+   "fill_best": 0.6122,
+   "worth_worst": {
+    "mean": 0.00717,
+    "lo": -0.0012,
+    "hi": 0.01485,
+    "rows": 3092,
+    "games": 933
+   },
+   "worth_best": {
+    "mean": 0.00626,
+    "lo": -0.00295,
+    "hi": 0.01486,
+    "rows": 3092,
+    "games": 933
+   },
+   "net_per_fill_worst": {
+    "mean": 0.01391,
+    "lo": -0.00163,
+    "hi": 0.02954,
+    "rows": 1594,
+    "games": 728
+   },
+   "net_per_fill_best": {
+    "mean": 0.01022,
+    "lo": -0.00424,
+    "hi": 0.02489,
+    "rows": 1893,
+    "games": 788
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.03071,
+    "lo": 0.01451,
+    "hi": 0.04626,
+    "rows": 1498,
+    "games": 755
+   },
+   "contracts_after_fill_median": 119.0,
+   "fill_100_contracts": 0.2807,
+   "worth_100_contracts": {
+    "mean": 0.00452,
+    "lo": -0.00174,
+    "hi": 0.01041,
+    "rows": 3092,
+    "games": 933
+   },
+   "take_now": {
+    "mean": -0.06381,
+    "lo": -0.07555,
+    "hi": -0.05205,
+    "rows": 3092,
+    "games": 933
+   },
+   "rest_minus_take_now": {
+    "mean": 0.07098,
+    "lo": 0.06238,
+    "hi": 0.07935,
+    "rows": 3092,
+    "games": 933
+   },
+   "wait_and_take": {
+    "mean": -0.05994,
+    "lo": -0.07194,
+    "hi": -0.04844,
+    "rows": 3092,
+    "games": 933
+   },
+   "rest_then_take": {
+    "mean": -0.0294,
+    "lo": -0.04132,
+    "hi": -0.01794,
+    "rows": 3092,
+    "games": 933
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.0755,
+    "lo": -0.09284,
+    "hi": -0.05893,
+    "rows": 1498,
+    "games": 755
+   },
+   "move5_worst": {
+    "mean": 0.01155,
+    "lo": 0.01008,
+    "hi": 0.01299,
+    "rows": 1588,
+    "games": 727
+   },
+   "move5_best": {
+    "mean": 0.01459,
+    "lo": 0.0132,
+    "hi": 0.01595,
+    "rows": 1884,
+    "games": 785
+   },
+   "p_one_sided": 0.12880901807740175,
+   "halves": [
+    0.00241,
+    0.01002
+   ],
+   "games_needed_for_2c": 422,
+   "p_holm": 0.64405,
+   "pass": false
+  },
+  "threes:over": {
+   "orders": 2304,
+   "games": 868,
+   "price": 0.4878,
+   "fill_worst": 0.0321,
+   "fill_best": 0.0647,
+   "worth_worst": {
+    "mean": -0.0012,
+    "lo": -0.00331,
+    "hi": 0.00089,
+    "rows": 2304,
+    "games": 868
+   },
+   "worth_best": {
+    "mean": -0.00475,
+    "lo": -0.00755,
+    "hi": -0.0017,
+    "rows": 2304,
+    "games": 868
+   },
+   "net_per_fill_worst": {
+    "mean": -0.03743,
+    "lo": -0.10344,
+    "hi": 0.02686,
+    "rows": 74,
+    "games": 65
+   },
+   "net_per_fill_best": {
+    "mean": -0.07342,
+    "lo": -0.12007,
+    "hi": -0.02758,
+    "rows": 149,
+    "games": 124
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.03926,
+    "lo": 0.02512,
+    "hi": 0.05397,
+    "rows": 2230,
+    "games": 861
+   },
+   "contracts_after_fill_median": 49.0,
+   "fill_100_contracts": 0.0122,
+   "worth_100_contracts": {
+    "mean": 0.00063,
+    "lo": -0.00049,
+    "hi": 0.00175,
+    "rows": 2304,
+    "games": 868
+   },
+   "take_now": {
+    "mean": -0.08636,
+    "lo": -0.10005,
+    "hi": -0.07301,
+    "rows": 2304,
+    "games": 868
+   },
+   "rest_minus_take_now": {
+    "mean": 0.08515,
+    "lo": 0.0716,
+    "hi": 0.09868,
+    "rows": 2304,
+    "games": 868
+   },
+   "wait_and_take": {
+    "mean": -0.08433,
+    "lo": -0.09791,
+    "hi": -0.07118,
+    "rows": 2304,
+    "games": 868
+   },
+   "rest_then_take": {
+    "mean": -0.08278,
+    "lo": -0.09645,
+    "hi": -0.06958,
+    "rows": 2304,
+    "games": 868
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.08429,
+    "lo": -0.09765,
+    "hi": -0.07096,
+    "rows": 2230,
+    "games": 861
+   },
+   "move5_worst": {
+    "mean": -0.00676,
+    "lo": -0.01493,
+    "hi": 0.00128,
+    "rows": 74,
+    "games": 65
+   },
+   "move5_best": {
+    "mean": -0.00216,
+    "lo": -0.00631,
+    "hi": 0.00209,
+    "rows": 148,
+    "games": 123
+   },
+   "p_one_sided": 0.7723015914917638,
+   "halves": [
+    -0.00324,
+    0.00023
+   ],
+   "games_needed_for_2c": 26,
+   "p_holm": 1.0,
+   "pass": false
+  },
+  "threes:under": {
+   "orders": 2099,
+   "games": 819,
+   "price": 0.4158,
+   "fill_worst": 0.6313,
+   "fill_best": 0.7099,
+   "worth_worst": {
+    "mean": 0.02544,
+    "lo": 0.01419,
+    "hi": 0.03647,
+    "rows": 2099,
+    "games": 819
+   },
+   "worth_best": {
+    "mean": 0.03292,
+    "lo": 0.0211,
+    "hi": 0.04453,
+    "rows": 2099,
+    "games": 819
+   },
+   "net_per_fill_worst": {
+    "mean": 0.0403,
+    "lo": 0.02213,
+    "hi": 0.05753,
+    "rows": 1325,
+    "games": 643
+   },
+   "net_per_fill_best": {
+    "mean": 0.04638,
+    "lo": 0.03062,
+    "hi": 0.063,
+    "rows": 1490,
+    "games": 680
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.09656,
+    "lo": 0.07633,
+    "hi": 0.11876,
+    "rows": 774,
+    "games": 485
+   },
+   "contracts_after_fill_median": 173.0,
+   "fill_100_contracts": 0.3883,
+   "worth_100_contracts": {
+    "mean": 0.02107,
+    "lo": 0.01189,
+    "hi": 0.02944,
+    "rows": 2099,
+    "games": 819
+   },
+   "take_now": {
+    "mean": -0.05188,
+    "lo": -0.06672,
+    "hi": -0.03727,
+    "rows": 2099,
+    "games": 819
+   },
+   "rest_minus_take_now": {
+    "mean": 0.07732,
+    "lo": 0.06802,
+    "hi": 0.08685,
+    "rows": 2099,
+    "games": 819
+   },
+   "wait_and_take": {
+    "mean": -0.04866,
+    "lo": -0.06293,
+    "hi": -0.03477,
+    "rows": 2099,
+    "games": 819
+   },
+   "rest_then_take": {
+    "mean": -0.00074,
+    "lo": -0.01487,
+    "hi": 0.01305,
+    "rows": 2099,
+    "games": 819
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.07099,
+    "lo": -0.09273,
+    "hi": -0.0469,
+    "rows": 774,
+    "games": 485
+   },
+   "move5_worst": {
+    "mean": 0.02329,
+    "lo": 0.02101,
+    "hi": 0.02564,
+    "rows": 1310,
+    "games": 638
+   },
+   "move5_best": {
+    "mean": 0.02497,
+    "lo": 0.02273,
+    "hi": 0.02709,
+    "rows": 1473,
+    "games": 675
+   },
+   "p_one_sided": 0.0016599870152397278,
+   "halves": [
+    0.02902,
+    0.0229
+   ],
+   "games_needed_for_2c": 693,
+   "p_holm": 0.01246,
+   "pass": true
+  }
+ },
+ "sides": {
+  "over": {
+   "orders": 12621,
+   "games": 1049,
+   "price": 0.4744,
+   "fill_worst": 0.0462,
+   "fill_best": 0.0818,
+   "worth_worst": {
+    "mean": -0.00151,
+    "lo": -0.00252,
+    "hi": -0.00045,
+    "rows": 12621,
+    "games": 1049
+   },
+   "worth_best": {
+    "mean": -0.0023,
+    "lo": -0.00384,
+    "hi": -0.00075,
+    "rows": 12621,
+    "games": 1049
+   },
+   "net_per_fill_worst": {
+    "mean": -0.03269,
+    "lo": -0.05654,
+    "hi": -0.00928,
+    "rows": 583,
+    "games": 357
+   },
+   "net_per_fill_best": {
+    "mean": -0.02806,
+    "lo": -0.04714,
+    "hi": -0.00979,
+    "rows": 1033,
+    "games": 488
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.04027,
+    "lo": 0.03303,
+    "hi": 0.04766,
+    "rows": 12038,
+    "games": 1049
+   },
+   "contracts_after_fill_median": 54.0,
+   "fill_100_contracts": 0.019,
+   "worth_100_contracts": {
+    "mean": -0.00106,
+    "lo": -0.00174,
+    "hi": -0.00035,
+    "rows": 12621,
+    "games": 1049
+   },
+   "take_now": {
+    "mean": -0.05833,
+    "lo": -0.06511,
+    "hi": -0.05185,
+    "rows": 12621,
+    "games": 1049
+   },
+   "rest_minus_take_now": {
+    "mean": 0.05682,
+    "lo": 0.05053,
+    "hi": 0.06358,
+    "rows": 12621,
+    "games": 1049
+   },
+   "wait_and_take": {
+    "mean": -0.05675,
+    "lo": -0.06351,
+    "hi": -0.05029,
+    "rows": 12621,
+    "games": 1049
+   },
+   "rest_then_take": {
+    "mean": -0.05487,
+    "lo": -0.06162,
+    "hi": -0.04843,
+    "rows": 12621,
+    "games": 1049
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.05595,
+    "lo": -0.06301,
+    "hi": -0.04929,
+    "rows": 12038,
+    "games": 1049
+   },
+   "move5_worst": {
+    "mean": -0.00553,
+    "lo": -0.00863,
+    "hi": -0.00263,
+    "rows": 582,
+    "games": 357
+   },
+   "move5_best": {
+    "mean": -0.00272,
+    "lo": -0.00448,
+    "hi": -0.00098,
+    "rows": 1031,
+    "games": 487
+   }
+  },
+  "under": {
+   "orders": 11510,
+   "games": 1027,
+   "price": 0.454,
+   "fill_worst": 0.6059,
+   "fill_best": 0.6957,
+   "worth_worst": {
+    "mean": 0.01564,
+    "lo": 0.01057,
+    "hi": 0.02064,
+    "rows": 11510,
+    "games": 1027
+   },
+   "worth_best": {
+    "mean": 0.01967,
+    "lo": 0.01394,
+    "hi": 0.02522,
+    "rows": 11510,
+    "games": 1027
+   },
+   "net_per_fill_worst": {
+    "mean": 0.02581,
+    "lo": 0.01761,
+    "hi": 0.03412,
+    "rows": 6974,
+    "games": 948
+   },
+   "net_per_fill_best": {
+    "mean": 0.02827,
+    "lo": 0.02009,
+    "hi": 0.03615,
+    "rows": 8007,
+    "games": 964
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.05422,
+    "lo": 0.04459,
+    "hi": 0.06421,
+    "rows": 4536,
+    "games": 955
+   },
+   "contracts_after_fill_median": 201.0,
+   "fill_100_contracts": 0.3909,
+   "worth_100_contracts": {
+    "mean": 0.01027,
+    "lo": 0.00639,
+    "hi": 0.01415,
+    "rows": 11510,
+    "games": 1027
+   },
+   "take_now": {
+    "mean": -0.05768,
+    "lo": -0.06533,
+    "hi": -0.05016,
+    "rows": 11510,
+    "games": 1027
+   },
+   "rest_minus_take_now": {
+    "mean": 0.07332,
+    "lo": 0.06849,
+    "hi": 0.078,
+    "rows": 11510,
+    "games": 1027
+   },
+   "wait_and_take": {
+    "mean": -0.04795,
+    "lo": -0.05508,
+    "hi": -0.0408,
+    "rows": 11510,
+    "games": 1027
+   },
+   "rest_then_take": {
+    "mean": -0.01073,
+    "lo": -0.0179,
+    "hi": -0.00378,
+    "rows": 11510,
+    "games": 1027
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.0669,
+    "lo": -0.07755,
+    "hi": -0.05634,
+    "rows": 4536,
+    "games": 955
+   },
+   "move5_worst": {
+    "mean": 0.01697,
+    "lo": 0.0159,
+    "hi": 0.01796,
+    "rows": 6938,
+    "games": 946
+   },
+   "move5_best": {
+    "mean": 0.01924,
+    "lo": 0.01826,
+    "hi": 0.02031,
+    "rows": 7961,
+    "games": 963
+   }
+  }
+ },
+ "all": {
+  "orders": 24131,
+  "games": 1056,
+  "price": 0.4647,
+  "fill_worst": 0.3132,
+  "fill_best": 0.3746,
+  "worth_worst": {
+   "mean": 0.00667,
+   "lo": 0.00426,
+   "hi": 0.00914,
+   "rows": 24131,
+   "games": 1056
+  },
+  "worth_best": {
+   "mean": 0.00818,
+   "lo": 0.00554,
+   "hi": 0.01081,
+   "rows": 24131,
+   "games": 1056
+  },
+  "net_per_fill_worst": {
+   "mean": 0.0213,
+   "lo": 0.01353,
+   "hi": 0.02896,
+   "rows": 7557,
+   "games": 953
+  },
+  "net_per_fill_best": {
+   "mean": 0.02184,
+   "lo": 0.01521,
+   "hi": 0.02843,
+   "rows": 9040,
+   "games": 970
+  },
+  "unfilled_would_have_made": {
+   "mean": 0.04409,
+   "lo": 0.03957,
+   "hi": 0.04861,
+   "rows": 16574,
+   "games": 1054
+  },
+  "contracts_after_fill_median": 186.0,
+  "fill_100_contracts": 0.1964,
+  "worth_100_contracts": {
+   "mean": 0.00434,
+   "lo": 0.00251,
+   "hi": 0.00623,
+   "rows": 24131,
+   "games": 1056
+  },
+  "take_now": {
+   "mean": -0.05802,
+   "lo": -0.06018,
+   "hi": -0.05579,
+   "rows": 24131,
+   "games": 1056
+  },
+  "rest_minus_take_now": {
+   "mean": 0.06469,
+   "lo": 0.06154,
+   "hi": 0.06775,
+   "rows": 24131,
+   "games": 1056
+  },
+  "wait_and_take": {
+   "mean": -0.05255,
+   "lo": -0.05462,
+   "hi": -0.05046,
+   "rows": 24131,
+   "games": 1056
+  },
+  "rest_then_take": {
+   "mean": -0.03382,
+   "lo": -0.03573,
+   "hi": -0.03178,
+   "rows": 24131,
+   "games": 1056
+  },
+  "late_take_on_unfilled": {
+   "mean": -0.05895,
+   "lo": -0.06308,
+   "hi": -0.05491,
+   "rows": 16574,
+   "games": 1054
+  },
+  "move5_worst": {
+   "mean": 0.01523,
+   "lo": 0.01425,
+   "hi": 0.01624,
+   "rows": 7520,
+   "games": 951
+  },
+  "move5_best": {
+   "mean": 0.01673,
+   "lo": 0.0158,
+   "hi": 0.01769,
+   "rows": 8992,
+   "games": 969
+  }
+ },
+ "ladder": {
+  "inside1-240-60": {
+   "both": {
+    "orders": 23020,
+    "games": 1027,
+    "price": 0.4656,
+    "fill_worst": 0.1938,
+    "fill_best": 0.2299,
+    "worth_worst": {
+     "mean": 0.00308,
+     "lo": 0.00129,
+     "hi": 0.00488,
+     "rows": 23020,
+     "games": 1027
+    },
+    "worth_best": {
+     "mean": 0.00367,
+     "lo": 0.0018,
+     "hi": 0.0056,
+     "rows": 23020,
+     "games": 1027
+    },
+    "net_per_fill_worst": {
+     "mean": 0.01587,
+     "lo": 0.00645,
+     "hi": 0.02506,
+     "rows": 4462,
+     "games": 862
+    },
+    "net_per_fill_best": {
+     "mean": 0.01594,
+     "lo": 0.00851,
+     "hi": 0.02417,
+     "rows": 5293,
+     "games": 883
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.0389,
+     "lo": 0.03579,
+     "hi": 0.042,
+     "rows": 18558,
+     "games": 1027
+    },
+    "contracts_after_fill_median": 45.0,
+    "fill_100_contracts": 0.0668,
+    "worth_100_contracts": {
+     "mean": 0.00153,
+     "lo": 0.00048,
+     "hi": 0.00257,
+     "rows": 23020,
+     "games": 1027
+    },
+    "take_now": {
+     "mean": -0.06043,
+     "lo": -0.06217,
+     "hi": -0.0587,
+     "rows": 23020,
+     "games": 1027
+    },
+    "rest_minus_take_now": {
+     "mean": 0.0635,
+     "lo": 0.06103,
+     "hi": 0.06601,
+     "rows": 23020,
+     "games": 1027
+    },
+    "wait_and_take": {
+     "mean": -0.05601,
+     "lo": -0.05768,
+     "hi": -0.0544,
+     "rows": 23020,
+     "games": 1027
+    },
+    "rest_then_take": {
+     "mean": -0.04473,
+     "lo": -0.04637,
+     "hi": -0.04319,
+     "rows": 23020,
+     "games": 1027
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.0593,
+     "lo": -0.06221,
+     "hi": -0.05648,
+     "rows": 18558,
+     "games": 1027
+    },
+    "move5_worst": {
+     "mean": 0.014,
+     "lo": 0.01296,
+     "hi": 0.01505,
+     "rows": 4453,
+     "games": 861
+    },
+    "move5_best": {
+     "mean": 0.01454,
+     "lo": 0.01356,
+     "hi": 0.01557,
+     "rows": 5280,
+     "games": 881
+    }
+   },
+   "over": {
+    "orders": 11510,
+    "games": 1027,
+    "price": 0.4771,
+    "fill_worst": 0.0604,
+    "fill_best": 0.0893,
+    "worth_worst": {
+     "mean": -0.0018,
+     "lo": -0.00328,
+     "hi": -0.00036,
+     "rows": 11510,
+     "games": 1027
+    },
+    "worth_best": {
+     "mean": -0.00178,
+     "lo": -0.00353,
+     "hi": 1e-05,
+     "rows": 11510,
+     "games": 1027
+    },
+    "net_per_fill_worst": {
+     "mean": -0.02987,
+     "lo": -0.05526,
+     "hi": -0.00487,
+     "rows": 695,
+     "games": 390
+    },
+    "net_per_fill_best": {
+     "mean": -0.01996,
+     "lo": -0.04028,
+     "hi": 0.00052,
+     "rows": 1028,
+     "games": 489
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.03584,
+     "lo": 0.02819,
+     "hi": 0.0435,
+     "rows": 10815,
+     "games": 1027
+    },
+    "contracts_after_fill_median": 32.0,
+    "fill_100_contracts": 0.0199,
+    "worth_100_contracts": {
+     "mean": -0.00031,
+     "lo": -0.00112,
+     "hi": 0.00049,
+     "rows": 11510,
+     "games": 1027
+    },
+    "take_now": {
+     "mean": -0.06317,
+     "lo": -0.06989,
+     "hi": -0.05647,
+     "rows": 11510,
+     "games": 1027
+    },
+    "rest_minus_take_now": {
+     "mean": 0.06137,
+     "lo": 0.05485,
+     "hi": 0.0679,
+     "rows": 11510,
+     "games": 1027
+    },
+    "wait_and_take": {
+     "mean": -0.0594,
+     "lo": -0.06608,
+     "hi": -0.05264,
+     "rows": 11510,
+     "games": 1027
+    },
+    "rest_then_take": {
+     "mean": -0.05696,
+     "lo": -0.06364,
+     "hi": -0.05018,
+     "rows": 11510,
+     "games": 1027
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.0587,
+     "lo": -0.06543,
+     "hi": -0.0518,
+     "rows": 10815,
+     "games": 1027
+    },
+    "move5_worst": {
+     "mean": 6e-05,
+     "lo": -0.00177,
+     "hi": 0.00203,
+     "rows": 695,
+     "games": 390
+    },
+    "move5_best": {
+     "mean": 0.00148,
+     "lo": 0.00014,
+     "hi": 0.0029,
+     "rows": 1027,
+     "games": 489
+    }
+   },
+   "under": {
+    "orders": 11510,
+    "games": 1027,
+    "price": 0.454,
+    "fill_worst": 0.3273,
+    "fill_best": 0.3705,
+    "worth_worst": {
+     "mean": 0.00796,
+     "lo": 0.00439,
+     "hi": 0.01177,
+     "rows": 11510,
+     "games": 1027
+    },
+    "worth_best": {
+     "mean": 0.00911,
+     "lo": 0.00527,
+     "hi": 0.01329,
+     "rows": 11510,
+     "games": 1027
+    },
+    "net_per_fill_worst": {
+     "mean": 0.02431,
+     "lo": 0.01261,
+     "hi": 0.03591,
+     "rows": 3767,
+     "games": 843
+    },
+    "net_per_fill_best": {
+     "mean": 0.0246,
+     "lo": 0.01376,
+     "hi": 0.03491,
+     "rows": 4265,
+     "games": 868
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.04318,
+     "lo": 0.03507,
+     "hi": 0.05098,
+     "rows": 7743,
+     "games": 1010
+    },
+    "contracts_after_fill_median": 47.0,
+    "fill_100_contracts": 0.1137,
+    "worth_100_contracts": {
+     "mean": 0.00336,
+     "lo": 0.00115,
+     "hi": 0.00563,
+     "rows": 11510,
+     "games": 1027
+    },
+    "take_now": {
+     "mean": -0.05768,
+     "lo": -0.06533,
+     "hi": -0.05016,
+     "rows": 11510,
+     "games": 1027
+    },
+    "rest_minus_take_now": {
+     "mean": 0.06563,
+     "lo": 0.05952,
+     "hi": 0.07167,
+     "rows": 11510,
+     "games": 1027
+    },
+    "wait_and_take": {
+     "mean": -0.05263,
+     "lo": -0.06006,
+     "hi": -0.0454,
+     "rows": 11510,
+     "games": 1027
+    },
+    "rest_then_take": {
+     "mean": -0.0325,
+     "lo": -0.03986,
+     "hi": -0.02537,
+     "rows": 11510,
+     "games": 1027
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.06014,
+     "lo": -0.0689,
+     "hi": -0.05197,
+     "rows": 7743,
+     "games": 1010
+    },
+    "move5_worst": {
+     "mean": 0.01658,
+     "lo": 0.01538,
+     "hi": 0.01785,
+     "rows": 3758,
+     "games": 842
+    },
+    "move5_best": {
+     "mean": 0.01769,
+     "lo": 0.01657,
+     "hi": 0.01887,
+     "rows": 4253,
+     "games": 866
+    }
+   }
+  },
+  "join-240-60": {
+   "both": {
+    "orders": 28338,
+    "games": 1028,
+    "price": 0.463,
+    "fill_worst": 0.0664,
+    "fill_best": 0.2359,
+    "worth_worst": {
+     "mean": 0.00095,
+     "lo": -4e-05,
+     "hi": 0.00189,
+     "rows": 28338,
+     "games": 1028
+    },
+    "worth_best": {
+     "mean": 0.0043,
+     "lo": 0.00257,
+     "hi": 0.00606,
+     "rows": 28338,
+     "games": 1028
+    },
+    "net_per_fill_worst": {
+     "mean": 0.01424,
+     "lo": -0.00086,
+     "hi": 0.02921,
+     "rows": 1881,
+     "games": 631
+    },
+    "net_per_fill_best": {
+     "mean": 0.01822,
+     "lo": 0.01117,
+     "hi": 0.02575,
+     "rows": 6686,
+     "games": 879
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.03866,
+     "lo": 0.03669,
+     "hi": 0.0407,
+     "rows": 26457,
+     "games": 1028
+    },
+    "contracts_after_fill_median": 110.0,
+    "fill_100_contracts": 0.0346,
+    "worth_100_contracts": {
+     "mean": 0.00072,
+     "lo": 2e-05,
+     "hi": 0.00138,
+     "rows": 28338,
+     "games": 1028
+    },
+    "take_now": {
+     "mean": -0.0531,
+     "lo": -0.05469,
+     "hi": -0.05154,
+     "rows": 28338,
+     "games": 1028
+    },
+    "rest_minus_take_now": {
+     "mean": 0.05404,
+     "lo": 0.05225,
+     "hi": 0.05583,
+     "rows": 28338,
+     "games": 1028
+    },
+    "wait_and_take": {
+     "mean": -0.05024,
+     "lo": -0.05169,
+     "hi": -0.04881,
+     "rows": 28338,
+     "games": 1028
+    },
+    "rest_then_take": {
+     "mean": -0.04677,
+     "lo": -0.04823,
+     "hi": -0.04538,
+     "rows": 28338,
+     "games": 1028
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.05111,
+     "lo": -0.05283,
+     "hi": -0.04935,
+     "rows": 26457,
+     "games": 1028
+    },
+    "move5_worst": {
+     "mean": 0.00953,
+     "lo": 0.00813,
+     "hi": 0.01103,
+     "rows": 1877,
+     "games": 630
+    },
+    "move5_best": {
+     "mean": 0.0166,
+     "lo": 0.01572,
+     "hi": 0.01754,
+     "rows": 6677,
+     "games": 878
+    }
+   },
+   "over": {
+    "orders": 14169,
+    "games": 1028,
+    "price": 0.4745,
+    "fill_worst": 0.0242,
+    "fill_best": 0.091,
+    "worth_worst": {
+     "mean": -0.00016,
+     "lo": -0.00096,
+     "hi": 0.00065,
+     "rows": 14169,
+     "games": 1028
+    },
+    "worth_best": {
+     "mean": -0.00295,
+     "lo": -0.00454,
+     "hi": -0.0013,
+     "rows": 14169,
+     "games": 1028
+    },
+    "net_per_fill_worst": {
+     "mean": -0.0065,
+     "lo": -0.03973,
+     "hi": 0.02611,
+     "rows": 343,
+     "games": 234
+    },
+    "net_per_fill_best": {
+     "mean": -0.0324,
+     "lo": -0.049,
+     "hi": -0.01398,
+     "rows": 1289,
+     "games": 490
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.03282,
+     "lo": 0.0261,
+     "hi": 0.0396,
+     "rows": 13826,
+     "games": 1028
+    },
+    "contracts_after_fill_median": 89.0,
+    "fill_100_contracts": 0.0116,
+    "worth_100_contracts": {
+     "mean": 0.0001,
+     "lo": -0.00043,
+     "hi": 0.00064,
+     "rows": 14169,
+     "games": 1028
+    },
+    "take_now": {
+     "mean": -0.05841,
+     "lo": -0.06452,
+     "hi": -0.05217,
+     "rows": 14169,
+     "games": 1028
+    },
+    "rest_minus_take_now": {
+     "mean": 0.05825,
+     "lo": 0.05216,
+     "hi": 0.06442,
+     "rows": 14169,
+     "games": 1028
+    },
+    "wait_and_take": {
+     "mean": -0.05592,
+     "lo": -0.06189,
+     "hi": -0.04982,
+     "rows": 14169,
+     "games": 1028
+    },
+    "rest_then_take": {
+     "mean": -0.0551,
+     "lo": -0.06103,
+     "hi": -0.04895,
+     "rows": 14169,
+     "games": 1028
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.05631,
+     "lo": -0.06247,
+     "hi": -0.05015,
+     "rows": 13826,
+     "games": 1028
+    },
+    "move5_worst": {
+     "mean": -0.00713,
+     "lo": -0.00967,
+     "hi": -0.00447,
+     "rows": 343,
+     "games": 234
+    },
+    "move5_best": {
+     "mean": 0.00387,
+     "lo": 0.0026,
+     "hi": 0.00509,
+     "rows": 1289,
+     "games": 490
+    }
+   },
+   "under": {
+    "orders": 14169,
+    "games": 1028,
+    "price": 0.4514,
+    "fill_worst": 0.1085,
+    "fill_best": 0.3809,
+    "worth_worst": {
+     "mean": 0.00205,
+     "lo": 0.0002,
+     "hi": 0.00374,
+     "rows": 14169,
+     "games": 1028
+    },
+    "worth_best": {
+     "mean": 0.01154,
+     "lo": 0.0081,
+     "hi": 0.01496,
+     "rows": 14169,
+     "games": 1028
+    },
+    "net_per_fill_worst": {
+     "mean": 0.01887,
+     "lo": 0.00163,
+     "hi": 0.03587,
+     "rows": 1538,
+     "games": 598
+    },
+    "net_per_fill_best": {
+     "mean": 0.03031,
+     "lo": 0.02103,
+     "hi": 0.03912,
+     "rows": 5397,
+     "games": 858
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.04504,
+     "lo": 0.03888,
+     "hi": 0.05147,
+     "rows": 12631,
+     "games": 1027
+    },
+    "contracts_after_fill_median": 114.0,
+    "fill_100_contracts": 0.0575,
+    "worth_100_contracts": {
+     "mean": 0.00134,
+     "lo": -1e-05,
+     "hi": 0.00259,
+     "rows": 14169,
+     "games": 1028
+    },
+    "take_now": {
+     "mean": -0.04779,
+     "lo": -0.05456,
+     "hi": -0.04114,
+     "rows": 14169,
+     "games": 1028
+    },
+    "rest_minus_take_now": {
+     "mean": 0.04983,
+     "lo": 0.04357,
+     "hi": 0.056,
+     "rows": 14169,
+     "games": 1028
+    },
+    "wait_and_take": {
+     "mean": -0.04457,
+     "lo": -0.05121,
+     "hi": -0.0381,
+     "rows": 14169,
+     "games": 1028
+    },
+    "rest_then_take": {
+     "mean": -0.03844,
+     "lo": -0.04509,
+     "hi": -0.03195,
+     "rows": 14169,
+     "games": 1028
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.04542,
+     "lo": -0.05217,
+     "hi": -0.03838,
+     "rows": 12631,
+     "games": 1027
+    },
+    "move5_worst": {
+     "mean": 0.01325,
+     "lo": 0.01169,
+     "hi": 0.01493,
+     "rows": 1534,
+     "games": 597
+    },
+    "move5_best": {
+     "mean": 0.01965,
+     "lo": 0.01866,
+     "hi": 0.0207,
+     "rows": 5388,
+     "games": 857
+    }
+   }
+  },
+  "join-240-30": {
+   "both": {
+    "orders": 28338,
+    "games": 1028,
+    "price": 0.463,
+    "fill_worst": 0.034,
+    "fill_best": 0.1569,
+    "worth_worst": {
+     "mean": 0.00095,
+     "lo": 0.00025,
+     "hi": 0.0016,
+     "rows": 28338,
+     "games": 1028
+    },
+    "worth_best": {
+     "mean": 0.00383,
+     "lo": 0.00239,
+     "hi": 0.00534,
+     "rows": 28338,
+     "games": 1028
+    },
+    "net_per_fill_worst": {
+     "mean": 0.02783,
+     "lo": 0.00799,
+     "hi": 0.04814,
+     "rows": 963,
+     "games": 475
+    },
+    "net_per_fill_best": {
+     "mean": 0.02444,
+     "lo": 0.01518,
+     "hi": 0.03352,
+     "rows": 4446,
+     "games": 813
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.03736,
+     "lo": 0.03554,
+     "hi": 0.03919,
+     "rows": 27375,
+     "games": 1028
+    },
+    "contracts_after_fill_median": 79.6,
+    "fill_100_contracts": 0.0157,
+    "worth_100_contracts": {
+     "mean": 0.00056,
+     "lo": 0.00012,
+     "hi": 0.001,
+     "rows": 28338,
+     "games": 1028
+    },
+    "take_now": {
+     "mean": -0.0531,
+     "lo": -0.05469,
+     "hi": -0.05154,
+     "rows": 28338,
+     "games": 1028
+    },
+    "rest_minus_take_now": {
+     "mean": 0.05404,
+     "lo": 0.0524,
+     "hi": 0.05575,
+     "rows": 28338,
+     "games": 1028
+    },
+    "wait_and_take": {
+     "mean": -0.05119,
+     "lo": -0.05266,
+     "hi": -0.04974,
+     "rows": 28338,
+     "games": 1028
+    },
+    "rest_then_take": {
+     "mean": -0.04941,
+     "lo": -0.05091,
+     "hi": -0.04797,
+     "rows": 28338,
+     "games": 1028
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.05213,
+     "lo": -0.05373,
+     "hi": -0.05053,
+     "rows": 27375,
+     "games": 1028
+    },
+    "move5_worst": {
+     "mean": 0.01033,
+     "lo": 0.00849,
+     "hi": 0.01218,
+     "rows": 960,
+     "games": 474
+    },
+    "move5_best": {
+     "mean": 0.01657,
+     "lo": 0.01566,
+     "hi": 0.01755,
+     "rows": 4442,
+     "games": 811
+    }
+   },
+   "over": {
+    "orders": 14169,
+    "games": 1028,
+    "price": 0.4745,
+    "fill_worst": 0.0112,
+    "fill_best": 0.0522,
+    "worth_worst": {
+     "mean": -0.00023,
+     "lo": -0.00077,
+     "hi": 0.00031,
+     "rows": 14169,
+     "games": 1028
+    },
+    "worth_best": {
+     "mean": -0.00154,
+     "lo": -0.0027,
+     "hi": -0.00031,
+     "rows": 14169,
+     "games": 1028
+    },
+    "net_per_fill_worst": {
+     "mean": -0.02025,
+     "lo": -0.06939,
+     "hi": 0.02579,
+     "rows": 159,
+     "games": 128
+    },
+    "net_per_fill_best": {
+     "mean": -0.02961,
+     "lo": -0.05316,
+     "hi": -0.00711,
+     "rows": 739,
+     "games": 354
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.03246,
+     "lo": 0.02579,
+     "hi": 0.03919,
+     "rows": 14010,
+     "games": 1028
+    },
+    "contracts_after_fill_median": 48.0,
+    "fill_100_contracts": 0.0043,
+    "worth_100_contracts": {
+     "mean": -3e-05,
+     "lo": -0.00037,
+     "hi": 0.00029,
+     "rows": 14169,
+     "games": 1028
+    },
+    "take_now": {
+     "mean": -0.05841,
+     "lo": -0.06452,
+     "hi": -0.05217,
+     "rows": 14169,
+     "games": 1028
+    },
+    "rest_minus_take_now": {
+     "mean": 0.05818,
+     "lo": 0.0521,
+     "hi": 0.06424,
+     "rows": 14169,
+     "games": 1028
+    },
+    "wait_and_take": {
+     "mean": -0.05687,
+     "lo": -0.06286,
+     "hi": -0.05075,
+     "rows": 14169,
+     "games": 1028
+    },
+    "rest_then_take": {
+     "mean": -0.05642,
+     "lo": -0.06242,
+     "hi": -0.05029,
+     "rows": 14169,
+     "games": 1028
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.05683,
+     "lo": -0.06281,
+     "hi": -0.05074,
+     "rows": 14010,
+     "games": 1028
+    },
+    "move5_worst": {
+     "mean": -0.00223,
+     "lo": -0.00632,
+     "hi": 0.00162,
+     "rows": 159,
+     "games": 128
+    },
+    "move5_best": {
+     "mean": 0.0057,
+     "lo": 0.00414,
+     "hi": 0.0072,
+     "rows": 739,
+     "games": 354
+    }
+   },
+   "under": {
+    "orders": 14169,
+    "games": 1028,
+    "price": 0.4514,
+    "fill_worst": 0.0567,
+    "fill_best": 0.2616,
+    "worth_worst": {
+     "mean": 0.00212,
+     "lo": 0.00081,
+     "hi": 0.00331,
+     "rows": 14169,
+     "games": 1028
+    },
+    "worth_best": {
+     "mean": 0.00921,
+     "lo": 0.00641,
+     "hi": 0.01216,
+     "rows": 14169,
+     "games": 1028
+    },
+    "net_per_fill_worst": {
+     "mean": 0.03734,
+     "lo": 0.01475,
+     "hi": 0.05951,
+     "rows": 804,
+     "games": 442
+    },
+    "net_per_fill_best": {
+     "mean": 0.03521,
+     "lo": 0.02352,
+     "hi": 0.04607,
+     "rows": 3707,
+     "games": 788
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.04249,
+     "lo": 0.03631,
+     "hi": 0.04869,
+     "rows": 13365,
+     "games": 1028
+    },
+    "contracts_after_fill_median": 88.5,
+    "fill_100_contracts": 0.0272,
+    "worth_100_contracts": {
+     "mean": 0.00114,
+     "lo": 0.00029,
+     "hi": 0.00204,
+     "rows": 14169,
+     "games": 1028
+    },
+    "take_now": {
+     "mean": -0.04779,
+     "lo": -0.05456,
+     "hi": -0.04114,
+     "rows": 14169,
+     "games": 1028
+    },
+    "rest_minus_take_now": {
+     "mean": 0.0499,
+     "lo": 0.04344,
+     "hi": 0.05632,
+     "rows": 14169,
+     "games": 1028
+    },
+    "wait_and_take": {
+     "mean": -0.04551,
+     "lo": -0.05214,
+     "hi": -0.03905,
+     "rows": 14169,
+     "games": 1028
+    },
+    "rest_then_take": {
+     "mean": -0.04241,
+     "lo": -0.04909,
+     "hi": -0.03591,
+     "rows": 14169,
+     "games": 1028
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.0472,
+     "lo": -0.0538,
+     "hi": -0.04065,
+     "rows": 13365,
+     "games": 1028
+    },
+    "move5_worst": {
+     "mean": 0.01282,
+     "lo": 0.01075,
+     "hi": 0.01486,
+     "rows": 801,
+     "games": 441
+    },
+    "move5_best": {
+     "mean": 0.01874,
+     "lo": 0.01769,
+     "hi": 0.01978,
+     "rows": 3703,
+     "games": 786
+    }
+   }
+  },
+  "join-120-30": {
+   "both": {
+    "orders": 29902,
+    "games": 1045,
+    "price": 0.4652,
+    "fill_worst": 0.0558,
+    "fill_best": 0.2157,
+    "worth_worst": {
+     "mean": 0.00091,
+     "lo": 9e-05,
+     "hi": 0.00175,
+     "rows": 29902,
+     "games": 1045
+    },
+    "worth_best": {
+     "mean": 0.00428,
+     "lo": 0.00266,
+     "hi": 0.00596,
+     "rows": 29902,
+     "games": 1045
+    },
+    "net_per_fill_worst": {
+     "mean": 0.01627,
+     "lo": 0.00085,
+     "hi": 0.03165,
+     "rows": 1668,
+     "games": 617
+    },
+    "net_per_fill_best": {
+     "mean": 0.01983,
+     "lo": 0.01251,
+     "hi": 0.02744,
+     "rows": 6450,
+     "games": 898
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.03589,
+     "lo": 0.03404,
+     "hi": 0.03759,
+     "rows": 28234,
+     "games": 1045
+    },
+    "contracts_after_fill_median": 109.0,
+    "fill_100_contracts": 0.0295,
+    "worth_100_contracts": {
+     "mean": 0.00061,
+     "lo": 4e-05,
+     "hi": 0.00125,
+     "rows": 29902,
+     "games": 1045
+    },
+    "take_now": {
+     "mean": -0.05087,
+     "lo": -0.05232,
+     "hi": -0.04948,
+     "rows": 29902,
+     "games": 1045
+    },
+    "rest_minus_take_now": {
+     "mean": 0.05178,
+     "lo": 0.05016,
+     "hi": 0.05346,
+     "rows": 29902,
+     "games": 1045
+    },
+    "wait_and_take": {
+     "mean": -0.0505,
+     "lo": -0.05193,
+     "hi": -0.04906,
+     "rows": 29902,
+     "games": 1045
+    },
+    "rest_then_take": {
+     "mean": -0.04774,
+     "lo": -0.04914,
+     "hi": -0.04633,
+     "rows": 29902,
+     "games": 1045
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.05152,
+     "lo": -0.05331,
+     "hi": -0.04981,
+     "rows": 28234,
+     "games": 1045
+    },
+    "move5_worst": {
+     "mean": 0.00732,
+     "lo": 0.00554,
+     "hi": 0.00908,
+     "rows": 1660,
+     "games": 614
+    },
+    "move5_best": {
+     "mean": 0.0149,
+     "lo": 0.01404,
+     "hi": 0.01574,
+     "rows": 6436,
+     "games": 896
+    }
+   },
+   "over": {
+    "orders": 14951,
+    "games": 1045,
+    "price": 0.4768,
+    "fill_worst": 0.018,
+    "fill_best": 0.0752,
+    "worth_worst": {
+     "mean": -0.00032,
+     "lo": -0.00097,
+     "hi": 0.00036,
+     "rows": 14951,
+     "games": 1045
+    },
+    "worth_best": {
+     "mean": -0.00243,
+     "lo": -0.00382,
+     "hi": -0.00105,
+     "rows": 14951,
+     "games": 1045
+    },
+    "net_per_fill_worst": {
+     "mean": -0.01803,
+     "lo": -0.05319,
+     "hi": 0.01864,
+     "rows": 269,
+     "games": 181
+    },
+    "net_per_fill_best": {
+     "mean": -0.03226,
+     "lo": -0.05096,
+     "hi": -0.01365,
+     "rows": 1124,
+     "games": 453
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.03068,
+     "lo": 0.02432,
+     "hi": 0.03711,
+     "rows": 14682,
+     "games": 1045
+    },
+    "contracts_after_fill_median": 97.0,
+    "fill_100_contracts": 0.0088,
+    "worth_100_contracts": {
+     "mean": -3e-05,
+     "lo": -0.00049,
+     "hi": 0.00041,
+     "rows": 14951,
+     "games": 1045
+    },
+    "take_now": {
+     "mean": -0.05603,
+     "lo": -0.06173,
+     "hi": -0.05018,
+     "rows": 14951,
+     "games": 1045
+    },
+    "rest_minus_take_now": {
+     "mean": 0.0557,
+     "lo": 0.04998,
+     "hi": 0.06135,
+     "rows": 14951,
+     "games": 1045
+    },
+    "wait_and_take": {
+     "mean": -0.05568,
+     "lo": -0.06136,
+     "hi": -0.04988,
+     "rows": 14951,
+     "games": 1045
+    },
+    "rest_then_take": {
+     "mean": -0.05518,
+     "lo": -0.06085,
+     "hi": -0.04936,
+     "rows": 14951,
+     "games": 1045
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.05586,
+     "lo": -0.0616,
+     "hi": -0.04994,
+     "rows": 14682,
+     "games": 1045
+    },
+    "move5_worst": {
+     "mean": -0.01346,
+     "lo": -0.01804,
+     "hi": -0.00923,
+     "rows": 269,
+     "games": 181
+    },
+    "move5_best": {
+     "mean": 0.00073,
+     "lo": -0.00076,
+     "hi": 0.00223,
+     "rows": 1124,
+     "games": 453
+    }
+   },
+   "under": {
+    "orders": 14951,
+    "games": 1045,
+    "price": 0.4536,
+    "fill_worst": 0.0936,
+    "fill_best": 0.3562,
+    "worth_worst": {
+     "mean": 0.00214,
+     "lo": 0.00062,
+     "hi": 0.00375,
+     "rows": 14951,
+     "games": 1045
+    },
+    "worth_best": {
+     "mean": 0.01098,
+     "lo": 0.00773,
+     "hi": 0.01439,
+     "rows": 14951,
+     "games": 1045
+    },
+    "net_per_fill_worst": {
+     "mean": 0.02287,
+     "lo": 0.005,
+     "hi": 0.03999,
+     "rows": 1399,
+     "games": 580
+    },
+    "net_per_fill_best": {
+     "mean": 0.03083,
+     "lo": 0.02168,
+     "hi": 0.04019,
+     "rows": 5326,
+     "games": 878
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.04153,
+     "lo": 0.03563,
+     "hi": 0.04762,
+     "rows": 13552,
+     "games": 1041
+    },
+    "contracts_after_fill_median": 117.5,
+    "fill_100_contracts": 0.0502,
+    "worth_100_contracts": {
+     "mean": 0.00125,
+     "lo": 0.00017,
+     "hi": 0.00245,
+     "rows": 14951,
+     "games": 1045
+    },
+    "take_now": {
+     "mean": -0.04571,
+     "lo": -0.05214,
+     "hi": -0.03948,
+     "rows": 14951,
+     "games": 1045
+    },
+    "rest_minus_take_now": {
+     "mean": 0.04785,
+     "lo": 0.04203,
+     "hi": 0.05418,
+     "rows": 14951,
+     "games": 1045
+    },
+    "wait_and_take": {
+     "mean": -0.04532,
+     "lo": -0.05171,
+     "hi": -0.0391,
+     "rows": 14951,
+     "games": 1045
+    },
+    "rest_then_take": {
+     "mean": -0.0403,
+     "lo": -0.04672,
+     "hi": -0.03411,
+     "rows": 14951,
+     "games": 1045
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.04683,
+     "lo": -0.0531,
+     "hi": -0.04032,
+     "rows": 13552,
+     "games": 1041
+    },
+    "move5_worst": {
+     "mean": 0.01134,
+     "lo": 0.0094,
+     "hi": 0.01328,
+     "rows": 1391,
+     "games": 577
+    },
+    "move5_best": {
+     "mean": 0.0179,
+     "lo": 0.01705,
+     "hi": 0.01883,
+     "rows": 5312,
+     "games": 876
+    }
+   }
+  },
+  "join-60-30": {
+   "both": {
+    "orders": 30398,
+    "games": 1050,
+    "price": 0.4618,
+    "fill_worst": 0.0772,
+    "fill_best": 0.2696,
+    "worth_worst": {
+     "mean": 0.00017,
+     "lo": -0.0008,
+     "hi": 0.00116,
+     "rows": 30398,
+     "games": 1050
+    },
+    "worth_best": {
+     "mean": 0.00657,
+     "lo": 0.00476,
+     "hi": 0.00833,
+     "rows": 30398,
+     "games": 1050
+    },
+    "net_per_fill_worst": {
+     "mean": 0.00214,
+     "lo": -0.01146,
+     "hi": 0.01508,
+     "rows": 2347,
+     "games": 714
+    },
+    "net_per_fill_best": {
+     "mean": 0.02438,
+     "lo": 0.01775,
+     "hi": 0.031,
+     "rows": 8194,
+     "games": 934
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.04123,
+     "lo": 0.03912,
+     "hi": 0.04333,
+     "rows": 28051,
+     "games": 1050
+    },
+    "contracts_after_fill_median": 156.0,
+    "fill_100_contracts": 0.0455,
+    "worth_100_contracts": {
+     "mean": 0.00011,
+     "lo": -0.00064,
+     "hi": 0.00084,
+     "rows": 30398,
+     "games": 1050
+    },
+    "take_now": {
+     "mean": -0.05416,
+     "lo": -0.05578,
+     "hi": -0.05257,
+     "rows": 30398,
+     "games": 1050
+    },
+    "rest_minus_take_now": {
+     "mean": 0.05433,
+     "lo": 0.05252,
+     "hi": 0.05623,
+     "rows": 30398,
+     "games": 1050
+    },
+    "wait_and_take": {
+     "mean": -0.05132,
+     "lo": -0.05275,
+     "hi": -0.04987,
+     "rows": 30398,
+     "games": 1050
+    },
+    "rest_then_take": {
+     "mean": -0.04739,
+     "lo": -0.04876,
+     "hi": -0.04602,
+     "rows": 30398,
+     "games": 1050
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.05154,
+     "lo": -0.0533,
+     "hi": -0.04982,
+     "rows": 28051,
+     "games": 1050
+    },
+    "move5_worst": {
+     "mean": 0.0089,
+     "lo": 0.00743,
+     "hi": 0.01039,
+     "rows": 2340,
+     "games": 712
+    },
+    "move5_best": {
+     "mean": 0.01667,
+     "lo": 0.01584,
+     "hi": 0.01761,
+     "rows": 8180,
+     "games": 931
+    }
+   },
+   "over": {
+    "orders": 15199,
+    "games": 1050,
+    "price": 0.4708,
+    "fill_worst": 0.023,
+    "fill_best": 0.0917,
+    "worth_worst": {
+     "mean": -0.00081,
+     "lo": -0.00153,
+     "hi": -6e-05,
+     "rows": 15199,
+     "games": 1050
+    },
+    "worth_best": {
+     "mean": -0.00137,
+     "lo": -0.00292,
+     "hi": 0.00018,
+     "rows": 15199,
+     "games": 1050
+    },
+    "net_per_fill_worst": {
+     "mean": -0.03519,
+     "lo": -0.06559,
+     "hi": -0.00454,
+     "rows": 349,
+     "games": 222
+    },
+    "net_per_fill_best": {
+     "mean": -0.01492,
+     "lo": -0.03086,
+     "hi": 0.00171,
+     "rows": 1393,
+     "games": 499
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.03888,
+     "lo": 0.03205,
+     "hi": 0.04554,
+     "rows": 14850,
+     "games": 1050
+    },
+    "contracts_after_fill_median": 124.0,
+    "fill_100_contracts": 0.0129,
+    "worth_100_contracts": {
+     "mean": -0.00035,
+     "lo": -0.00088,
+     "hi": 0.00021,
+     "rows": 15199,
+     "games": 1050
+    },
+    "take_now": {
+     "mean": -0.05544,
+     "lo": -0.06146,
+     "hi": -0.04943,
+     "rows": 15199,
+     "games": 1050
+    },
+    "rest_minus_take_now": {
+     "mean": 0.05464,
+     "lo": 0.04868,
+     "hi": 0.06047,
+     "rows": 15199,
+     "games": 1050
+    },
+    "wait_and_take": {
+     "mean": -0.05482,
+     "lo": -0.06083,
+     "hi": -0.0489,
+     "rows": 15199,
+     "games": 1050
+    },
+    "rest_then_take": {
+     "mean": -0.05416,
+     "lo": -0.06013,
+     "hi": -0.04827,
+     "rows": 15199,
+     "games": 1050
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.0546,
+     "lo": -0.06059,
+     "hi": -0.04867,
+     "rows": 14850,
+     "games": 1050
+    },
+    "move5_worst": {
+     "mean": -0.01654,
+     "lo": -0.02002,
+     "hi": -0.01323,
+     "rows": 348,
+     "games": 221
+    },
+    "move5_best": {
+     "mean": -0.00015,
+     "lo": -0.00162,
+     "hi": 0.00135,
+     "rows": 1392,
+     "games": 499
+    }
+   },
+   "under": {
+    "orders": 15199,
+    "games": 1050,
+    "price": 0.4527,
+    "fill_worst": 0.1315,
+    "fill_best": 0.4475,
+    "worth_worst": {
+     "mean": 0.00114,
+     "lo": -0.00082,
+     "hi": 0.00303,
+     "rows": 15199,
+     "games": 1050
+    },
+    "worth_best": {
+     "mean": 0.01451,
+     "lo": 0.01064,
+     "hi": 0.01822,
+     "rows": 15199,
+     "games": 1050
+    },
+    "net_per_fill_worst": {
+     "mean": 0.00866,
+     "lo": -0.00678,
+     "hi": 0.02428,
+     "rows": 1998,
+     "games": 692
+    },
+    "net_per_fill_best": {
+     "mean": 0.03243,
+     "lo": 0.02419,
+     "hi": 0.04094,
+     "rows": 6801,
+     "games": 925
+    },
+    "unfilled_would_have_made": {
+     "mean": 0.04388,
+     "lo": 0.03788,
+     "hi": 0.04994,
+     "rows": 13201,
+     "games": 1048
+    },
+    "contracts_after_fill_median": 157.0,
+    "fill_100_contracts": 0.0781,
+    "worth_100_contracts": {
+     "mean": 0.00056,
+     "lo": -0.00088,
+     "hi": 0.00198,
+     "rows": 15199,
+     "games": 1050
+    },
+    "take_now": {
+     "mean": -0.05288,
+     "lo": -0.05945,
+     "hi": -0.04618,
+     "rows": 15199,
+     "games": 1050
+    },
+    "rest_minus_take_now": {
+     "mean": 0.05402,
+     "lo": 0.04787,
+     "hi": 0.05995,
+     "rows": 15199,
+     "games": 1050
+    },
+    "wait_and_take": {
+     "mean": -0.04783,
+     "lo": -0.05428,
+     "hi": -0.04122,
+     "rows": 15199,
+     "games": 1050
+    },
+    "rest_then_take": {
+     "mean": -0.04063,
+     "lo": -0.04707,
+     "hi": -0.03421,
+     "rows": 15199,
+     "games": 1050
+    },
+    "late_take_on_unfilled": {
+     "mean": -0.04809,
+     "lo": -0.05497,
+     "hi": -0.04133,
+     "rows": 13201,
+     "games": 1048
+    },
+    "move5_worst": {
+     "mean": 0.01335,
+     "lo": 0.0118,
+     "hi": 0.01494,
+     "rows": 1992,
+     "games": 690
+    },
+    "move5_best": {
+     "mean": 0.02012,
+     "lo": 0.01915,
+     "hi": 0.02114,
+     "rows": 6788,
+     "games": 922
+    }
+   }
+  }
+ },
+ "ranges": {
+  "assists:over:p00-15": {
+   "orders": 11,
+   "games": 11,
+   "price": 0.6382,
+   "fill_worst": 0.0909,
+   "fill_best": 0.0909,
+   "worth_worst": {
+    "mean": 0.01545,
+    "lo": 0.0,
+    "hi": 0.03091,
+    "rows": 11,
+    "games": 11
+   },
+   "worth_best": {
+    "mean": 0.01545,
+    "lo": 0.0,
+    "hi": 0.03091,
+    "rows": 11,
+    "games": 11
+   },
+   "net_per_fill_worst": {
+    "mean": 0.17,
+    "lo": 0.17,
+    "hi": 0.17,
+    "rows": 1,
+    "games": 1
+   },
+   "net_per_fill_best": {
+    "mean": 0.17,
+    "lo": 0.17,
+    "hi": 0.17,
+    "rows": 1,
+    "games": 1
+   },
+   "unfilled_would_have_made": {
+    "mean": -0.119,
+    "lo": -0.2861,
+    "hi": 0.023,
+    "rows": 10,
+    "games": 10
+   },
+   "contracts_after_fill_median": 120.0,
+   "fill_100_contracts": 0.0909,
+   "worth_100_contracts": {
+    "mean": 0.01545,
+    "lo": 0.0,
+    "hi": 0.03091,
+    "rows": 11,
+    "games": 11
+   },
+   "take_now": {
+    "mean": -0.16671,
+    "lo": -0.3207,
+    "hi": -0.02724,
+    "rows": 11,
+    "games": 11
+   },
+   "rest_minus_take_now": {
+    "mean": 0.18217,
+    "lo": 0.04412,
+    "hi": 0.33177,
+    "rows": 11,
+    "games": 11
+   },
+   "wait_and_take": {
+    "mean": -0.17443,
+    "lo": -0.32924,
+    "hi": -0.03618,
+    "rows": 11,
+    "games": 11
+   },
+   "rest_then_take": {
+    "mean": -0.16835,
+    "lo": -0.32442,
+    "hi": -0.02793,
+    "rows": 11,
+    "games": 11
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.20219,
+    "lo": -0.36667,
+    "hi": -0.05345,
+    "rows": 10,
+    "games": 10
+   },
+   "move5_worst": {
+    "mean": 0.025,
+    "lo": 0.025,
+    "hi": 0.025,
+    "rows": 1,
+    "games": 1
+   },
+   "move5_best": {
+    "mean": 0.025,
+    "lo": 0.025,
+    "hi": 0.025,
+    "rows": 1,
+    "games": 1
+   }
+  },
+  "assists:over:p15-35": {
+   "orders": 485,
+   "games": 386,
+   "price": 0.5115,
+   "fill_worst": 0.0309,
+   "fill_best": 0.0433,
+   "worth_worst": {
+    "mean": 0.00227,
+    "lo": -0.00171,
+    "hi": 0.00604,
+    "rows": 485,
+    "games": 386
+   },
+   "worth_best": {
+    "mean": 0.00322,
+    "lo": -0.0015,
+    "hi": 0.0077,
+    "rows": 485,
+    "games": 386
+   },
+   "net_per_fill_worst": {
+    "mean": 0.07333,
+    "lo": -0.05267,
+    "hi": 0.196,
+    "rows": 15,
+    "games": 15
+   },
+   "net_per_fill_best": {
+    "mean": 0.07429,
+    "lo": -0.03152,
+    "hi": 0.17481,
+    "rows": 21,
+    "games": 21
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.08264,
+    "lo": 0.05422,
+    "hi": 0.11142,
+    "rows": 470,
+    "games": 376
+   },
+   "contracts_after_fill_median": 50.0,
+   "fill_100_contracts": 0.0062,
+   "worth_100_contracts": {
+    "mean": -0.00025,
+    "lo": -0.00234,
+    "hi": 0.00155,
+    "rows": 485,
+    "games": 386
+   },
+   "take_now": {
+    "mean": -0.06072,
+    "lo": -0.08562,
+    "hi": -0.03376,
+    "rows": 485,
+    "games": 386
+   },
+   "rest_minus_take_now": {
+    "mean": 0.06299,
+    "lo": 0.03659,
+    "hi": 0.08731,
+    "rows": 485,
+    "games": 386
+   },
+   "wait_and_take": {
+    "mean": -0.06174,
+    "lo": -0.08607,
+    "hi": -0.03471,
+    "rows": 485,
+    "games": 386
+   },
+   "rest_then_take": {
+    "mean": -0.06,
+    "lo": -0.08446,
+    "hi": -0.03308,
+    "rows": 485,
+    "games": 386
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.06426,
+    "lo": -0.09095,
+    "hi": -0.03719,
+    "rows": 470,
+    "games": 376
+   },
+   "move5_worst": {
+    "mean": 0.00933,
+    "lo": -0.008,
+    "hi": 0.02967,
+    "rows": 15,
+    "games": 15
+   },
+   "move5_best": {
+    "mean": 0.01143,
+    "lo": -0.00071,
+    "hi": 0.02405,
+    "rows": 21,
+    "games": 21
+   }
+  },
+  "assists:over:p35-50": {
+   "orders": 2194,
+   "games": 866,
+   "price": 0.4841,
+   "fill_worst": 0.046,
+   "fill_best": 0.0738,
+   "worth_worst": {
+    "mean": -0.00279,
+    "lo": -0.00548,
+    "hi": 0.00027,
+    "rows": 2194,
+    "games": 866
+   },
+   "worth_best": {
+    "mean": -0.00168,
+    "lo": -0.00524,
+    "hi": 0.00209,
+    "rows": 2194,
+    "games": 866
+   },
+   "net_per_fill_worst": {
+    "mean": -0.06069,
+    "lo": -0.12454,
+    "hi": 0.00208,
+    "rows": 101,
+    "games": 92
+   },
+   "net_per_fill_best": {
+    "mean": -0.02272,
+    "lo": -0.07363,
+    "hi": 0.02688,
+    "rows": 162,
+    "games": 142
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.02165,
+    "lo": 0.00731,
+    "hi": 0.03592,
+    "rows": 2093,
+    "games": 851
+   },
+   "contracts_after_fill_median": 41.0,
+   "fill_100_contracts": 0.0155,
+   "worth_100_contracts": {
+    "mean": -0.0028,
+    "lo": -0.00445,
+    "hi": -0.00104,
+    "rows": 2194,
+    "games": 866
+   },
+   "take_now": {
+    "mean": -0.06339,
+    "lo": -0.07705,
+    "hi": -0.04892,
+    "rows": 2194,
+    "games": 866
+   },
+   "rest_minus_take_now": {
+    "mean": 0.0606,
+    "lo": 0.04625,
+    "hi": 0.0741,
+    "rows": 2194,
+    "games": 866
+   },
+   "wait_and_take": {
+    "mean": -0.0602,
+    "lo": -0.07393,
+    "hi": -0.04588,
+    "rows": 2194,
+    "games": 866
+   },
+   "rest_then_take": {
+    "mean": -0.05856,
+    "lo": -0.07224,
+    "hi": -0.04403,
+    "rows": 2194,
+    "games": 866
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.05846,
+    "lo": -0.0723,
+    "hi": -0.04447,
+    "rows": 2093,
+    "games": 851
+   },
+   "move5_worst": {
+    "mean": -0.0099,
+    "lo": -0.01694,
+    "hi": -0.00379,
+    "rows": 101,
+    "games": 92
+   },
+   "move5_best": {
+    "mean": -0.00713,
+    "lo": -0.01176,
+    "hi": -0.00281,
+    "rows": 162,
+    "games": 142
+   }
+  },
+  "assists:under:p00-15": {
+   "orders": 9,
+   "games": 9,
+   "price": 0.3322,
+   "fill_worst": 0.2222,
+   "fill_best": 0.3333,
+   "worth_worst": {
+    "mean": 0.11111,
+    "lo": 0.01333,
+    "hi": 0.22222,
+    "rows": 9,
+    "games": 9
+   },
+   "worth_best": {
+    "mean": 0.10222,
+    "lo": -0.00444,
+    "hi": 0.20889,
+    "rows": 9,
+    "games": 9
+   },
+   "net_per_fill_worst": {
+    "mean": 0.5,
+    "lo": 0.12,
+    "hi": 0.88,
+    "rows": 2,
+    "games": 2
+   },
+   "net_per_fill_best": {
+    "mean": 0.30667,
+    "lo": -0.01333,
+    "hi": 0.62667,
+    "rows": 3,
+    "games": 3
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.14429,
+    "lo": -0.00286,
+    "hi": 0.32286,
+    "rows": 7,
+    "games": 7
+   },
+   "contracts_after_fill_median": 24.0,
+   "fill_100_contracts": 0.0,
+   "worth_100_contracts": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "rows": 9,
+    "games": 9
+   },
+   "take_now": {
+    "mean": 0.13799,
+    "lo": -0.01531,
+    "hi": 0.31112,
+    "rows": 9,
+    "games": 9
+   },
+   "rest_minus_take_now": {
+    "mean": -0.02688,
+    "lo": -0.14591,
+    "hi": 0.08396,
+    "rows": 9,
+    "games": 9
+   },
+   "wait_and_take": {
+    "mean": 0.13835,
+    "lo": -0.00529,
+    "hi": 0.29668,
+    "rows": 9,
+    "games": 9
+   },
+   "rest_then_take": {
+    "mean": 0.16386,
+    "lo": 0.00428,
+    "hi": 0.33767,
+    "rows": 9,
+    "games": 9
+   },
+   "late_take_on_unfilled": {
+    "mean": 0.06782,
+    "lo": -0.08856,
+    "hi": 0.24342,
+    "rows": 7,
+    "games": 7
+   },
+   "move5_worst": {
+    "mean": 0.03,
+    "lo": 0.015,
+    "hi": 0.045,
+    "rows": 2,
+    "games": 2
+   },
+   "move5_best": {
+    "mean": 0.02333,
+    "lo": 0.01167,
+    "hi": 0.035,
+    "rows": 3,
+    "games": 3
+   }
+  },
+  "assists:under:p15-35": {
+   "orders": 424,
+   "games": 354,
+   "price": 0.3518,
+   "fill_worst": 0.3656,
+   "fill_best": 0.4458,
+   "worth_worst": {
+    "mean": 0.0083,
+    "lo": -0.00846,
+    "hi": 0.02445,
+    "rows": 424,
+    "games": 354
+   },
+   "worth_best": {
+    "mean": 0.0196,
+    "lo": 0.00106,
+    "hi": 0.03801,
+    "rows": 424,
+    "games": 354
+   },
+   "net_per_fill_worst": {
+    "mean": 0.02271,
+    "lo": -0.02351,
+    "hi": 0.06947,
+    "rows": 155,
+    "games": 140
+   },
+   "net_per_fill_best": {
+    "mean": 0.04397,
+    "lo": 0.00351,
+    "hi": 0.08723,
+    "rows": 189,
+    "games": 171
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.11086,
+    "lo": 0.07545,
+    "hi": 0.14736,
+    "rows": 269,
+    "games": 236
+   },
+   "contracts_after_fill_median": 87.0,
+   "fill_100_contracts": 0.1769,
+   "worth_100_contracts": {
+    "mean": 0.0062,
+    "lo": -0.00612,
+    "hi": 0.01784,
+    "rows": 424,
+    "games": 354
+   },
+   "take_now": {
+    "mean": -0.05915,
+    "lo": -0.08807,
+    "hi": -0.02879,
+    "rows": 424,
+    "games": 354
+   },
+   "rest_minus_take_now": {
+    "mean": 0.06746,
+    "lo": 0.0411,
+    "hi": 0.09167,
+    "rows": 424,
+    "games": 354
+   },
+   "wait_and_take": {
+    "mean": -0.03605,
+    "lo": -0.06313,
+    "hi": -0.00698,
+    "rows": 424,
+    "games": 354
+   },
+   "rest_then_take": {
+    "mean": -0.00701,
+    "lo": -0.03449,
+    "hi": 0.02145,
+    "rows": 424,
+    "games": 354
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.02413,
+    "lo": -0.05948,
+    "hi": 0.01239,
+    "rows": 269,
+    "games": 236
+   },
+   "move5_worst": {
+    "mean": 0.03129,
+    "lo": 0.02487,
+    "hi": 0.03844,
+    "rows": 155,
+    "games": 140
+   },
+   "move5_best": {
+    "mean": 0.03356,
+    "lo": 0.0277,
+    "hi": 0.03966,
+    "rows": 188,
+    "games": 170
+   }
+  },
+  "assists:under:p35-50": {
+   "orders": 2001,
+   "games": 834,
+   "price": 0.4597,
+   "fill_worst": 0.5187,
+   "fill_best": 0.6222,
+   "worth_worst": {
+    "mean": 0.01113,
+    "lo": 0.00099,
+    "hi": 0.02109,
+    "rows": 2001,
+    "games": 834
+   },
+   "worth_best": {
+    "mean": 0.01653,
+    "lo": 0.00525,
+    "hi": 0.0269,
+    "rows": 2001,
+    "games": 834
+   },
+   "net_per_fill_worst": {
+    "mean": 0.02146,
+    "lo": 0.00135,
+    "hi": 0.04165,
+    "rows": 1038,
+    "games": 615
+   },
+   "net_per_fill_best": {
+    "mean": 0.02657,
+    "lo": 0.00876,
+    "hi": 0.04507,
+    "rows": 1245,
+    "games": 665
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.04496,
+    "lo": 0.02599,
+    "hi": 0.06604,
+    "rows": 963,
+    "games": 578
+   },
+   "contracts_after_fill_median": 133.0,
+   "fill_100_contracts": 0.2969,
+   "worth_100_contracts": {
+    "mean": 0.0043,
+    "lo": -0.00358,
+    "hi": 0.01172,
+    "rows": 2001,
+    "games": 834
+   },
+   "take_now": {
+    "mean": -0.04959,
+    "lo": -0.06389,
+    "hi": -0.03569,
+    "rows": 2001,
+    "games": 834
+   },
+   "rest_minus_take_now": {
+    "mean": 0.06073,
+    "lo": 0.05085,
+    "hi": 0.07109,
+    "rows": 2001,
+    "games": 834
+   },
+   "wait_and_take": {
+    "mean": -0.04366,
+    "lo": -0.05811,
+    "hi": -0.0297,
+    "rows": 2001,
+    "games": 834
+   },
+   "rest_then_take": {
+    "mean": -0.01679,
+    "lo": -0.03106,
+    "hi": -0.0028,
+    "rows": 2001,
+    "games": 834
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.05802,
+    "lo": -0.0782,
+    "hi": -0.03577,
+    "rows": 963,
+    "games": 578
+   },
+   "move5_worst": {
+    "mean": 0.01063,
+    "lo": 0.00905,
+    "hi": 0.01227,
+    "rows": 1037,
+    "games": 614
+   },
+   "move5_best": {
+    "mean": 0.01373,
+    "lo": 0.01223,
+    "hi": 0.01527,
+    "rows": 1243,
+    "games": 664
+   }
+  },
+  "points:over:p00-15": {
+   "orders": 61,
+   "games": 56,
+   "price": 0.1421,
+   "fill_worst": 0.0,
+   "fill_best": 0.0492,
+   "worth_worst": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "rows": 61,
+    "games": 56
+   },
+   "worth_best": {
+    "mean": -0.00311,
+    "lo": -0.00644,
+    "hi": 0.00048,
+    "rows": 61,
+    "games": 56
+   },
+   "net_per_fill_worst": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "rows": 0,
+    "games": 0
+   },
+   "net_per_fill_best": {
+    "mean": -0.06333,
+    "lo": -0.12,
+    "hi": -0.00667,
+    "rows": 3,
+    "games": 3
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.00787,
+    "lo": -0.0407,
+    "hi": 0.0625,
+    "rows": 61,
+    "games": 56
+   },
+   "contracts_after_fill_median": null,
+   "fill_100_contracts": 0.0,
+   "worth_100_contracts": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "rows": 61,
+    "games": 56
+   },
+   "take_now": {
+    "mean": -0.06437,
+    "lo": -0.11423,
+    "hi": -0.0096,
+    "rows": 61,
+    "games": 56
+   },
+   "rest_minus_take_now": {
+    "mean": 0.06437,
+    "lo": 0.0096,
+    "hi": 0.11423,
+    "rows": 61,
+    "games": 56
+   },
+   "wait_and_take": {
+    "mean": -0.06966,
+    "lo": -0.11898,
+    "hi": -0.01622,
+    "rows": 61,
+    "games": 56
+   },
+   "rest_then_take": {
+    "mean": -0.06966,
+    "lo": -0.11898,
+    "hi": -0.01622,
+    "rows": 61,
+    "games": 56
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.06966,
+    "lo": -0.11898,
+    "hi": -0.01622,
+    "rows": 61,
+    "games": 56
+   },
+   "move5_worst": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "rows": 0,
+    "games": 0
+   },
+   "move5_best": {
+    "mean": 0.00833,
+    "lo": 0.0,
+    "hi": 0.01667,
+    "rows": 3,
+    "games": 3
+   }
+  },
+  "points:over:p15-35": {
+   "orders": 1092,
+   "games": 649,
+   "price": 0.4189,
+   "fill_worst": 0.0458,
+   "fill_best": 0.0833,
+   "worth_worst": {
+    "mean": -0.00062,
+    "lo": -0.00424,
+    "hi": 0.00286,
+    "rows": 1092,
+    "games": 649
+   },
+   "worth_best": {
+    "mean": -0.00191,
+    "lo": -0.00718,
+    "hi": 0.00305,
+    "rows": 1092,
+    "games": 649
+   },
+   "net_per_fill_worst": {
+    "mean": -0.0136,
+    "lo": -0.09002,
+    "hi": 0.06492,
+    "rows": 50,
+    "games": 45
+   },
+   "net_per_fill_best": {
+    "mean": -0.02297,
+    "lo": -0.08418,
+    "hi": 0.0384,
+    "rows": 91,
+    "games": 80
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.07897,
+    "lo": 0.06056,
+    "hi": 0.0968,
+    "rows": 1042,
+    "games": 638
+   },
+   "contracts_after_fill_median": 64.9,
+   "fill_100_contracts": 0.0183,
+   "worth_100_contracts": {
+    "mean": -0.00118,
+    "lo": -0.0037,
+    "hi": 0.00123,
+    "rows": 1092,
+    "games": 649
+   },
+   "take_now": {
+    "mean": -0.04546,
+    "lo": -0.0621,
+    "hi": -0.02918,
+    "rows": 1092,
+    "games": 649
+   },
+   "rest_minus_take_now": {
+    "mean": 0.04483,
+    "lo": 0.02873,
+    "hi": 0.06145,
+    "rows": 1092,
+    "games": 649
+   },
+   "wait_and_take": {
+    "mean": -0.04438,
+    "lo": -0.06097,
+    "hi": -0.02816,
+    "rows": 1092,
+    "games": 649
+   },
+   "rest_then_take": {
+    "mean": -0.04261,
+    "lo": -0.0591,
+    "hi": -0.02638,
+    "rows": 1092,
+    "games": 649
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.044,
+    "lo": -0.06093,
+    "hi": -0.02832,
+    "rows": 1042,
+    "games": 638
+   },
+   "move5_worst": {
+    "mean": -0.0024,
+    "lo": -0.00991,
+    "hi": 0.00427,
+    "rows": 50,
+    "games": 45
+   },
+   "move5_best": {
+    "mean": -0.00313,
+    "lo": -0.0081,
+    "hi": 0.00152,
+    "rows": 91,
+    "games": 80
+   }
+  },
+  "points:over:p35-50": {
+   "orders": 3035,
+   "games": 944,
+   "price": 0.4777,
+   "fill_worst": 0.0771,
+   "fill_best": 0.1367,
+   "worth_worst": {
+    "mean": -0.00304,
+    "lo": -0.00593,
+    "hi": -0.00023,
+    "rows": 3035,
+    "games": 944
+   },
+   "worth_best": {
+    "mean": -0.00316,
+    "lo": -0.0073,
+    "hi": 0.00074,
+    "rows": 3035,
+    "games": 944
+   },
+   "net_per_fill_worst": {
+    "mean": -0.03949,
+    "lo": -0.07639,
+    "hi": -0.00138,
+    "rows": 234,
+    "games": 190
+   },
+   "net_per_fill_best": {
+    "mean": -0.02313,
+    "lo": -0.05311,
+    "hi": 0.00497,
+    "rows": 415,
+    "games": 306
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.02517,
+    "lo": 0.01331,
+    "hi": 0.03669,
+    "rows": 2801,
+    "games": 924
+   },
+   "contracts_after_fill_median": 112.0,
+   "fill_100_contracts": 0.0392,
+   "worth_100_contracts": {
+    "mean": -0.00345,
+    "lo": -0.0055,
+    "hi": -0.00146,
+    "rows": 3035,
+    "games": 944
+   },
+   "take_now": {
+    "mean": -0.05568,
+    "lo": -0.06682,
+    "hi": -0.04444,
+    "rows": 3035,
+    "games": 944
+   },
+   "rest_minus_take_now": {
+    "mean": 0.05264,
+    "lo": 0.04184,
+    "hi": 0.06355,
+    "rows": 3035,
+    "games": 944
+   },
+   "wait_and_take": {
+    "mean": -0.05508,
+    "lo": -0.06621,
+    "hi": -0.04407,
+    "rows": 3035,
+    "games": 944
+   },
+   "rest_then_take": {
+    "mean": -0.05183,
+    "lo": -0.06281,
+    "hi": -0.0408,
+    "rows": 3035,
+    "games": 944
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.05286,
+    "lo": -0.06454,
+    "hi": -0.04135,
+    "rows": 2801,
+    "games": 924
+   },
+   "move5_worst": {
+    "mean": -0.00124,
+    "lo": -0.00578,
+    "hi": 0.00308,
+    "rows": 234,
+    "games": 190
+   },
+   "move5_best": {
+    "mean": -0.00052,
+    "lo": -0.00326,
+    "hi": 0.00212,
+    "rows": 415,
+    "games": 306
+   }
+  },
+  "points:under:p00-15": {
+   "orders": 53,
+   "games": 50,
+   "price": 0.8111,
+   "fill_worst": 0.7925,
+   "fill_best": 0.8868,
+   "worth_worst": {
+    "mean": 0.0283,
+    "lo": -0.01346,
+    "hi": 0.06597,
+    "rows": 53,
+    "games": 50
+   },
+   "worth_best": {
+    "mean": 0.02283,
+    "lo": -0.02491,
+    "hi": 0.06741,
+    "rows": 53,
+    "games": 50
+   },
+   "net_per_fill_worst": {
+    "mean": 0.03571,
+    "lo": -0.01792,
+    "hi": 0.08551,
+    "rows": 42,
+    "games": 41
+   },
+   "net_per_fill_best": {
+    "mean": 0.02574,
+    "lo": -0.02754,
+    "hi": 0.07645,
+    "rows": 47,
+    "games": 44
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.17636,
+    "lo": 0.00636,
+    "hi": 0.33545,
+    "rows": 11,
+    "games": 11
+   },
+   "contracts_after_fill_median": 847.5,
+   "fill_100_contracts": 0.6792,
+   "worth_100_contracts": {
+    "mean": 0.01245,
+    "lo": -0.02853,
+    "hi": 0.05018,
+    "rows": 53,
+    "games": 50
+   },
+   "take_now": {
+    "mean": -0.00069,
+    "lo": -0.056,
+    "hi": 0.05302,
+    "rows": 53,
+    "games": 50
+   },
+   "rest_minus_take_now": {
+    "mean": 0.02899,
+    "lo": -0.00692,
+    "hi": 0.0657,
+    "rows": 53,
+    "games": 50
+   },
+   "wait_and_take": {
+    "mean": 0.01021,
+    "lo": -0.04887,
+    "hi": 0.06732,
+    "rows": 53,
+    "games": 50
+   },
+   "rest_then_take": {
+    "mean": 0.04566,
+    "lo": -0.01003,
+    "hi": 0.0994,
+    "rows": 53,
+    "games": 50
+   },
+   "late_take_on_unfilled": {
+    "mean": 0.08363,
+    "lo": -0.08473,
+    "hi": 0.24893,
+    "rows": 11,
+    "games": 11
+   },
+   "move5_worst": {
+    "mean": 0.01963,
+    "lo": 0.00785,
+    "hi": 0.03326,
+    "rows": 41,
+    "games": 40
+   },
+   "move5_best": {
+    "mean": 0.02174,
+    "lo": 0.01073,
+    "hi": 0.03446,
+    "rows": 46,
+    "games": 43
+   }
+  },
+  "points:under:p15-35": {
+   "orders": 1004,
+   "games": 621,
+   "price": 0.4888,
+   "fill_worst": 0.7012,
+   "fill_best": 0.7739,
+   "worth_worst": {
+    "mean": 0.01313,
+    "lo": -0.00298,
+    "hi": 0.02899,
+    "rows": 1004,
+    "games": 621
+   },
+   "worth_best": {
+    "mean": 0.0193,
+    "lo": 0.00298,
+    "hi": 0.03578,
+    "rows": 1004,
+    "games": 621
+   },
+   "net_per_fill_worst": {
+    "mean": 0.01872,
+    "lo": -0.00427,
+    "hi": 0.04062,
+    "rows": 704,
+    "games": 473
+   },
+   "net_per_fill_best": {
+    "mean": 0.02494,
+    "lo": 0.00444,
+    "hi": 0.04585,
+    "rows": 777,
+    "games": 507
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.06687,
+    "lo": 0.03373,
+    "hi": 0.09899,
+    "rows": 300,
+    "games": 248
+   },
+   "contracts_after_fill_median": 255.0,
+   "fill_100_contracts": 0.4821,
+   "worth_100_contracts": {
+    "mean": 0.00968,
+    "lo": -0.00319,
+    "hi": 0.02268,
+    "rows": 1004,
+    "games": 621
+   },
+   "take_now": {
+    "mean": -0.09325,
+    "lo": -0.11344,
+    "hi": -0.07367,
+    "rows": 1004,
+    "games": 621
+   },
+   "rest_minus_take_now": {
+    "mean": 0.10638,
+    "lo": 0.09527,
+    "hi": 0.11817,
+    "rows": 1004,
+    "games": 621
+   },
+   "wait_and_take": {
+    "mean": -0.05229,
+    "lo": -0.07135,
+    "hi": -0.03306,
+    "rows": 1004,
+    "games": 621
+   },
+   "rest_then_take": {
+    "mean": -0.00739,
+    "lo": -0.02711,
+    "hi": 0.01208,
+    "rows": 1004,
+    "games": 621
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.06868,
+    "lo": -0.10301,
+    "hi": -0.03671,
+    "rows": 300,
+    "games": 248
+   },
+   "move5_worst": {
+    "mean": 0.02963,
+    "lo": 0.02664,
+    "hi": 0.03275,
+    "rows": 695,
+    "games": 469
+   },
+   "move5_best": {
+    "mean": 0.0323,
+    "lo": 0.02912,
+    "hi": 0.03539,
+    "rows": 766,
+    "games": 501
+   }
+  },
+  "points:under:p35-50": {
+   "orders": 2828,
+   "games": 924,
+   "price": 0.4674,
+   "fill_worst": 0.7475,
+   "fill_best": 0.8356,
+   "worth_worst": {
+    "mean": 0.02226,
+    "lo": 0.01217,
+    "hi": 0.0325,
+    "rows": 2828,
+    "games": 924
+   },
+   "worth_best": {
+    "mean": 0.02653,
+    "lo": 0.01566,
+    "hi": 0.03767,
+    "rows": 2828,
+    "games": 924
+   },
+   "net_per_fill_worst": {
+    "mean": 0.02978,
+    "lo": 0.01566,
+    "hi": 0.04342,
+    "rows": 2114,
+    "games": 833
+   },
+   "net_per_fill_best": {
+    "mean": 0.03175,
+    "lo": 0.01919,
+    "hi": 0.04458,
+    "rows": 2363,
+    "games": 858
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.04067,
+    "lo": 0.01546,
+    "hi": 0.06497,
+    "rows": 714,
+    "games": 474
+   },
+   "contracts_after_fill_median": 408.5,
+   "fill_100_contracts": 0.5753,
+   "worth_100_contracts": {
+    "mean": 0.01356,
+    "lo": 0.00492,
+    "hi": 0.02234,
+    "rows": 2828,
+    "games": 924
+   },
+   "take_now": {
+    "mean": -0.04983,
+    "lo": -0.0617,
+    "hi": -0.03774,
+    "rows": 2828,
+    "games": 924
+   },
+   "rest_minus_take_now": {
+    "mean": 0.07209,
+    "lo": 0.0655,
+    "hi": 0.07829,
+    "rows": 2828,
+    "games": 924
+   },
+   "wait_and_take": {
+    "mean": -0.03928,
+    "lo": -0.05132,
+    "hi": -0.02731,
+    "rows": 2828,
+    "games": 924
+   },
+   "rest_then_take": {
+    "mean": 0.00321,
+    "lo": -0.00873,
+    "hi": 0.01527,
+    "rows": 2828,
+    "games": 924
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.07544,
+    "lo": -0.10168,
+    "hi": -0.0502,
+    "rows": 714,
+    "games": 474
+   },
+   "move5_worst": {
+    "mean": 0.01495,
+    "lo": 0.0136,
+    "hi": 0.01618,
+    "rows": 2110,
+    "games": 832
+   },
+   "move5_best": {
+    "mean": 0.01685,
+    "lo": 0.01569,
+    "hi": 0.01809,
+    "rows": 2358,
+    "games": 857
+   }
+  },
+  "rebounds:over:p00-15": {
+   "orders": 18,
+   "games": 17,
+   "price": 0.3983,
+   "fill_worst": 0.0556,
+   "fill_best": 0.0556,
+   "worth_worst": {
+    "mean": -0.00556,
+    "lo": -0.01176,
+    "hi": 0.0,
+    "rows": 18,
+    "games": 17
+   },
+   "worth_best": {
+    "mean": -0.00556,
+    "lo": -0.01176,
+    "hi": 0.0,
+    "rows": 18,
+    "games": 17
+   },
+   "net_per_fill_worst": {
+    "mean": -0.1,
+    "lo": -0.1,
+    "hi": -0.1,
+    "rows": 1,
+    "games": 1
+   },
+   "net_per_fill_best": {
+    "mean": -0.1,
+    "lo": -0.1,
+    "hi": -0.1,
+    "rows": 1,
+    "games": 1
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.17235,
+    "lo": 0.08058,
+    "hi": 0.27,
+    "rows": 17,
+    "games": 16
+   },
+   "contracts_after_fill_median": 176.0,
+   "fill_100_contracts": 0.0556,
+   "worth_100_contracts": {
+    "mean": -0.00556,
+    "lo": -0.01176,
+    "hi": 0.0,
+    "rows": 18,
+    "games": 17
+   },
+   "take_now": {
+    "mean": 0.023,
+    "lo": -0.06306,
+    "hi": 0.11189,
+    "rows": 18,
+    "games": 17
+   },
+   "rest_minus_take_now": {
+    "mean": -0.02856,
+    "lo": -0.1172,
+    "hi": 0.05621,
+    "rows": 18,
+    "games": 17
+   },
+   "wait_and_take": {
+    "mean": -0.01399,
+    "lo": -0.07819,
+    "hi": 0.05417,
+    "rows": 18,
+    "games": 17
+   },
+   "rest_then_take": {
+    "mean": -0.01364,
+    "lo": -0.07761,
+    "hi": 0.0543,
+    "rows": 18,
+    "games": 17
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.00856,
+    "lo": -0.07862,
+    "hi": 0.06692,
+    "rows": 17,
+    "games": 16
+   },
+   "move5_worst": {
+    "mean": -0.005,
+    "lo": -0.005,
+    "hi": -0.005,
+    "rows": 1,
+    "games": 1
+   },
+   "move5_best": {
+    "mean": -0.005,
+    "lo": -0.005,
+    "hi": -0.005,
+    "rows": 1,
+    "games": 1
+   }
+  },
+  "rebounds:over:p15-35": {
+   "orders": 549,
+   "games": 423,
+   "price": 0.4378,
+   "fill_worst": 0.0128,
+   "fill_best": 0.0291,
+   "worth_worst": {
+    "mean": -0.0008,
+    "lo": -0.00394,
+    "hi": 0.00233,
+    "rows": 549,
+    "games": 423
+   },
+   "worth_best": {
+    "mean": 0.00339,
+    "lo": -0.00121,
+    "hi": 0.00821,
+    "rows": 549,
+    "games": 423
+   },
+   "net_per_fill_worst": {
+    "mean": -0.06286,
+    "lo": -0.29586,
+    "hi": 0.17714,
+    "rows": 7,
+    "games": 7
+   },
+   "net_per_fill_best": {
+    "mean": 0.11625,
+    "lo": -0.04062,
+    "hi": 0.26589,
+    "rows": 16,
+    "games": 15
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.13729,
+    "lo": 0.10812,
+    "hi": 0.16456,
+    "rows": 542,
+    "games": 418
+   },
+   "contracts_after_fill_median": 86.0,
+   "fill_100_contracts": 0.0036,
+   "worth_100_contracts": {
+    "mean": -2e-05,
+    "lo": -0.00105,
+    "hi": 0.00101,
+    "rows": 549,
+    "games": 423
+   },
+   "take_now": {
+    "mean": -0.03517,
+    "lo": -0.06007,
+    "hi": -0.01057,
+    "rows": 549,
+    "games": 423
+   },
+   "rest_minus_take_now": {
+    "mean": 0.03437,
+    "lo": 0.01001,
+    "hi": 0.05937,
+    "rows": 549,
+    "games": 423
+   },
+   "wait_and_take": {
+    "mean": -0.03135,
+    "lo": -0.05592,
+    "hi": -0.00647,
+    "rows": 549,
+    "games": 423
+   },
+   "rest_then_take": {
+    "mean": -0.03109,
+    "lo": -0.05569,
+    "hi": -0.00612,
+    "rows": 549,
+    "games": 423
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.03068,
+    "lo": -0.05672,
+    "hi": -0.00623,
+    "rows": 542,
+    "games": 418
+   },
+   "move5_worst": {
+    "mean": -0.03571,
+    "lo": -0.065,
+    "hi": -0.00571,
+    "rows": 7,
+    "games": 7
+   },
+   "move5_best": {
+    "mean": 0.01688,
+    "lo": -0.00875,
+    "hi": 0.04533,
+    "rows": 16,
+    "games": 15
+   }
+  },
+  "rebounds:over:p35-50": {
+   "orders": 2872,
+   "games": 908,
+   "price": 0.4815,
+   "fill_worst": 0.0348,
+   "fill_best": 0.0606,
+   "worth_worst": {
+    "mean": -0.00034,
+    "lo": -0.00253,
+    "hi": 0.00186,
+    "rows": 2872,
+    "games": 908
+   },
+   "worth_best": {
+    "mean": -0.00208,
+    "lo": -0.00504,
+    "hi": 0.00101,
+    "rows": 2872,
+    "games": 908
+   },
+   "net_per_fill_worst": {
+    "mean": -0.0097,
+    "lo": -0.07379,
+    "hi": 0.0509,
+    "rows": 100,
+    "games": 91
+   },
+   "net_per_fill_best": {
+    "mean": -0.03437,
+    "lo": -0.08609,
+    "hi": 0.0167,
+    "rows": 174,
+    "games": 141
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.0302,
+    "lo": 0.0182,
+    "hi": 0.04268,
+    "rows": 2772,
+    "games": 902
+   },
+   "contracts_after_fill_median": 28.7,
+   "fill_100_contracts": 0.0111,
+   "worth_100_contracts": {
+    "mean": 0.00111,
+    "lo": -5e-05,
+    "hi": 0.0023,
+    "rows": 2872,
+    "games": 908
+   },
+   "take_now": {
+    "mean": -0.04366,
+    "lo": -0.0556,
+    "hi": -0.03163,
+    "rows": 2872,
+    "games": 908
+   },
+   "rest_minus_take_now": {
+    "mean": 0.04332,
+    "lo": 0.03161,
+    "hi": 0.0549,
+    "rows": 2872,
+    "games": 908
+   },
+   "wait_and_take": {
+    "mean": -0.04199,
+    "lo": -0.05378,
+    "hi": -0.02981,
+    "rows": 2872,
+    "games": 908
+   },
+   "rest_then_take": {
+    "mean": -0.04074,
+    "lo": -0.05263,
+    "hi": -0.02853,
+    "rows": 2872,
+    "games": 908
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.04186,
+    "lo": -0.05391,
+    "hi": -0.02935,
+    "rows": 2772,
+    "games": 902
+   },
+   "move5_worst": {
+    "mean": -0.01232,
+    "lo": -0.01965,
+    "hi": -0.00589,
+    "rows": 99,
+    "games": 91
+   },
+   "move5_best": {
+    "mean": -0.00798,
+    "lo": -0.01215,
+    "hi": -0.00409,
+    "rows": 173,
+    "games": 141
+   }
+  },
+  "rebounds:under:p00-15": {
+   "orders": 12,
+   "games": 12,
+   "price": 0.4575,
+   "fill_worst": 0.25,
+   "fill_best": 0.25,
+   "worth_worst": {
+    "mean": 0.005,
+    "lo": -0.01833,
+    "hi": 0.03417,
+    "rows": 12,
+    "games": 12
+   },
+   "worth_best": {
+    "mean": 0.005,
+    "lo": -0.01833,
+    "hi": 0.03417,
+    "rows": 12,
+    "games": 12
+   },
+   "net_per_fill_worst": {
+    "mean": 0.02,
+    "lo": -0.08667,
+    "hi": 0.12667,
+    "rows": 3,
+    "games": 3
+   },
+   "net_per_fill_best": {
+    "mean": 0.02,
+    "lo": -0.08667,
+    "hi": 0.12667,
+    "rows": 3,
+    "games": 3
+   },
+   "unfilled_would_have_made": {
+    "mean": -0.07778,
+    "lo": -0.19333,
+    "hi": 0.03889,
+    "rows": 9,
+    "games": 9
+   },
+   "contracts_after_fill_median": 316.0,
+   "fill_100_contracts": 0.1667,
+   "worth_100_contracts": {
+    "mean": 0.01417,
+    "lo": -0.00333,
+    "hi": 0.035,
+    "rows": 12,
+    "games": 12
+   },
+   "take_now": {
+    "mean": -0.16245,
+    "lo": -0.2671,
+    "hi": -0.06816,
+    "rows": 12,
+    "games": 12
+   },
+   "rest_minus_take_now": {
+    "mean": 0.16745,
+    "lo": 0.07425,
+    "hi": 0.26763,
+    "rows": 12,
+    "games": 12
+   },
+   "wait_and_take": {
+    "mean": -0.05313,
+    "lo": -0.10307,
+    "hi": 0.0007,
+    "rows": 12,
+    "games": 12
+   },
+   "rest_then_take": {
+    "mean": -0.04107,
+    "lo": -0.09427,
+    "hi": 0.01648,
+    "rows": 12,
+    "games": 12
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.06143,
+    "lo": -0.12122,
+    "hi": 0.00065,
+    "rows": 9,
+    "games": 9
+   },
+   "move5_worst": {
+    "mean": 0.03333,
+    "lo": 0.01667,
+    "hi": 0.05,
+    "rows": 3,
+    "games": 3
+   },
+   "move5_best": {
+    "mean": 0.03333,
+    "lo": 0.01667,
+    "hi": 0.05,
+    "rows": 3,
+    "games": 3
+   }
+  },
+  "rebounds:under:p15-35": {
+   "orders": 443,
+   "games": 352,
+   "price": 0.4041,
+   "fill_worst": 0.386,
+   "fill_best": 0.4628,
+   "worth_worst": {
+    "mean": -0.00427,
+    "lo": -0.02203,
+    "hi": 0.01409,
+    "rows": 443,
+    "games": 352
+   },
+   "worth_best": {
+    "mean": -0.00729,
+    "lo": -0.02651,
+    "hi": 0.01226,
+    "rows": 443,
+    "games": 352
+   },
+   "net_per_fill_worst": {
+    "mean": -0.01105,
+    "lo": -0.05769,
+    "hi": 0.03736,
+    "rows": 171,
+    "games": 159
+   },
+   "net_per_fill_best": {
+    "mean": -0.01576,
+    "lo": -0.05725,
+    "hi": 0.02659,
+    "rows": 205,
+    "games": 188
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.03687,
+    "lo": 0.00132,
+    "hi": 0.07256,
+    "rows": 272,
+    "games": 227
+   },
+   "contracts_after_fill_median": 84.1,
+   "fill_100_contracts": 0.1828,
+   "worth_100_contracts": {
+    "mean": -0.00571,
+    "lo": -0.01836,
+    "hi": 0.00697,
+    "rows": 443,
+    "games": 352
+   },
+   "take_now": {
+    "mean": -0.13224,
+    "lo": -0.16257,
+    "hi": -0.10056,
+    "rows": 443,
+    "games": 352
+   },
+   "rest_minus_take_now": {
+    "mean": 0.12798,
+    "lo": 0.10374,
+    "hi": 0.15247,
+    "rows": 443,
+    "games": 352
+   },
+   "wait_and_take": {
+    "mean": -0.11379,
+    "lo": -0.14407,
+    "hi": -0.08267,
+    "rows": 443,
+    "games": 352
+   },
+   "rest_then_take": {
+    "mean": -0.07784,
+    "lo": -0.108,
+    "hi": -0.04733,
+    "rows": 443,
+    "games": 352
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.11984,
+    "lo": -0.15835,
+    "hi": -0.08095,
+    "rows": 272,
+    "games": 227
+   },
+   "move5_worst": {
+    "mean": 0.02444,
+    "lo": 0.01857,
+    "hi": 0.03075,
+    "rows": 170,
+    "games": 158
+   },
+   "move5_best": {
+    "mean": 0.02845,
+    "lo": 0.02277,
+    "hi": 0.03439,
+    "rows": 203,
+    "games": 186
+   }
+  },
+  "rebounds:under:p35-50": {
+   "orders": 2637,
+   "games": 873,
+   "price": 0.4705,
+   "fill_worst": 0.5385,
+   "fill_best": 0.639,
+   "worth_worst": {
+    "mean": 0.00911,
+    "lo": 0.00032,
+    "hi": 0.01823,
+    "rows": 2637,
+    "games": 873
+   },
+   "worth_best": {
+    "mean": 0.00854,
+    "lo": -0.00111,
+    "hi": 0.0185,
+    "rows": 2637,
+    "games": 873
+   },
+   "net_per_fill_worst": {
+    "mean": 0.01691,
+    "lo": 0.00093,
+    "hi": 0.03457,
+    "rows": 1420,
+    "games": 670
+   },
+   "net_per_fill_best": {
+    "mean": 0.01336,
+    "lo": -0.00264,
+    "hi": 0.02903,
+    "rows": 1685,
+    "games": 732
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.03014,
+    "lo": 0.01217,
+    "hi": 0.04836,
+    "rows": 1217,
+    "games": 657
+   },
+   "contracts_after_fill_median": 126.0,
+   "fill_100_contracts": 0.2977,
+   "worth_100_contracts": {
+    "mean": 0.0062,
+    "lo": -0.00088,
+    "hi": 0.01304,
+    "rows": 2637,
+    "games": 873
+   },
+   "take_now": {
+    "mean": -0.05186,
+    "lo": -0.065,
+    "hi": -0.03946,
+    "rows": 2637,
+    "games": 873
+   },
+   "rest_minus_take_now": {
+    "mean": 0.06097,
+    "lo": 0.05248,
+    "hi": 0.06954,
+    "rows": 2637,
+    "games": 873
+   },
+   "wait_and_take": {
+    "mean": -0.05092,
+    "lo": -0.06383,
+    "hi": -0.0386,
+    "rows": 2637,
+    "games": 873
+   },
+   "rest_then_take": {
+    "mean": -0.02121,
+    "lo": -0.03407,
+    "hi": -0.00904,
+    "rows": 2637,
+    "games": 873
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.06569,
+    "lo": -0.08366,
+    "hi": -0.04754,
+    "rows": 1217,
+    "games": 657
+   },
+   "move5_worst": {
+    "mean": 0.00995,
+    "lo": 0.0086,
+    "hi": 0.01132,
+    "rows": 1415,
+    "games": 669
+   },
+   "move5_best": {
+    "mean": 0.01288,
+    "lo": 0.01168,
+    "hi": 0.0141,
+    "rows": 1678,
+    "games": 729
+   }
+  },
+  "threes:over:p00-15": {
+   "orders": 2,
+   "games": 2,
+   "price": 0.025,
+   "fill_worst": 0.0,
+   "fill_best": 0.0,
+   "worth_worst": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "rows": 2,
+    "games": 2
+   },
+   "worth_best": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "rows": 2,
+    "games": 2
+   },
+   "net_per_fill_worst": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "rows": 0,
+    "games": 0
+   },
+   "net_per_fill_best": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "rows": 0,
+    "games": 0
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.24,
+    "lo": -0.02,
+    "hi": 0.5,
+    "rows": 2,
+    "games": 2
+   },
+   "contracts_after_fill_median": null,
+   "fill_100_contracts": 0.0,
+   "worth_100_contracts": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "rows": 2,
+    "games": 2
+   },
+   "take_now": {
+    "mean": -0.01879,
+    "lo": -0.29411,
+    "hi": 0.25653,
+    "rows": 2,
+    "games": 2
+   },
+   "rest_minus_take_now": {
+    "mean": 0.01879,
+    "lo": -0.25653,
+    "hi": 0.29411,
+    "rows": 2,
+    "games": 2
+   },
+   "wait_and_take": {
+    "mean": 0.12827,
+    "lo": 0.0,
+    "hi": 0.25653,
+    "rows": 2,
+    "games": 2
+   },
+   "rest_then_take": {
+    "mean": 0.12827,
+    "lo": 0.0,
+    "hi": 0.25653,
+    "rows": 2,
+    "games": 2
+   },
+   "late_take_on_unfilled": {
+    "mean": 0.12827,
+    "lo": 0.0,
+    "hi": 0.25653,
+    "rows": 2,
+    "games": 2
+   },
+   "move5_worst": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "rows": 0,
+    "games": 0
+   },
+   "move5_best": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "rows": 0,
+    "games": 0
+   }
+  },
+  "threes:over:p15-35": {
+   "orders": 528,
+   "games": 396,
+   "price": 0.5043,
+   "fill_worst": 0.0284,
+   "fill_best": 0.0606,
+   "worth_worst": {
+    "mean": 0.00441,
+    "lo": 0.00109,
+    "hi": 0.0076,
+    "rows": 528,
+    "games": 396
+   },
+   "worth_best": {
+    "mean": 0.00636,
+    "lo": 0.00076,
+    "hi": 0.01236,
+    "rows": 528,
+    "games": 396
+   },
+   "net_per_fill_worst": {
+    "mean": 0.15533,
+    "lo": 0.05727,
+    "hi": 0.25147,
+    "rows": 15,
+    "games": 14
+   },
+   "net_per_fill_best": {
+    "mean": 0.105,
+    "lo": 0.0075,
+    "hi": 0.18914,
+    "rows": 32,
+    "games": 31
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.09791,
+    "lo": 0.0682,
+    "hi": 0.12651,
+    "rows": 513,
+    "games": 386
+   },
+   "contracts_after_fill_median": 49.0,
+   "fill_100_contracts": 0.0095,
+   "worth_100_contracts": {
+    "mean": 0.00032,
+    "lo": -0.00224,
+    "hi": 0.00252,
+    "rows": 528,
+    "games": 396
+   },
+   "take_now": {
+    "mean": -0.06311,
+    "lo": -0.08736,
+    "hi": -0.03796,
+    "rows": 528,
+    "games": 396
+   },
+   "rest_minus_take_now": {
+    "mean": 0.06753,
+    "lo": 0.0426,
+    "hi": 0.09153,
+    "rows": 528,
+    "games": 396
+   },
+   "wait_and_take": {
+    "mean": -0.0653,
+    "lo": -0.08847,
+    "hi": -0.04083,
+    "rows": 528,
+    "games": 396
+   },
+   "rest_then_take": {
+    "mean": -0.06387,
+    "lo": -0.08733,
+    "hi": -0.03942,
+    "rows": 528,
+    "games": 396
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.07028,
+    "lo": -0.09687,
+    "hi": -0.04621,
+    "rows": 513,
+    "games": 386
+   },
+   "move5_worst": {
+    "mean": -0.01067,
+    "lo": -0.03907,
+    "hi": 0.01929,
+    "rows": 15,
+    "games": 14
+   },
+   "move5_best": {
+    "mean": -0.00194,
+    "lo": -0.01562,
+    "hi": 0.012,
+    "rows": 31,
+    "games": 30
+   }
+  },
+  "threes:over:p35-50": {
+   "orders": 1774,
+   "games": 779,
+   "price": 0.4834,
+   "fill_worst": 0.0333,
+   "fill_best": 0.066,
+   "worth_worst": {
+    "mean": -0.00287,
+    "lo": -0.00548,
+    "hi": -0.00038,
+    "rows": 1774,
+    "games": 779
+   },
+   "worth_best": {
+    "mean": -0.00806,
+    "lo": -0.0117,
+    "hi": -0.00456,
+    "rows": 1774,
+    "games": 779
+   },
+   "net_per_fill_worst": {
+    "mean": -0.08644,
+    "lo": -0.16174,
+    "hi": -0.0138,
+    "rows": 59,
+    "games": 55
+   },
+   "net_per_fill_best": {
+    "mean": -0.12222,
+    "lo": -0.17844,
+    "hi": -0.06962,
+    "rows": 117,
+    "games": 102
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.02148,
+    "lo": 0.00594,
+    "hi": 0.03772,
+    "rows": 1715,
+    "games": 770
+   },
+   "contracts_after_fill_median": 49.0,
+   "fill_100_contracts": 0.013,
+   "worth_100_contracts": {
+    "mean": 0.00072,
+    "lo": -0.00064,
+    "hi": 0.0021,
+    "rows": 1774,
+    "games": 779
+   },
+   "take_now": {
+    "mean": -0.09335,
+    "lo": -0.10841,
+    "hi": -0.07745,
+    "rows": 1774,
+    "games": 779
+   },
+   "rest_minus_take_now": {
+    "mean": 0.09048,
+    "lo": 0.07455,
+    "hi": 0.10513,
+    "rows": 1774,
+    "games": 779
+   },
+   "wait_and_take": {
+    "mean": -0.09023,
+    "lo": -0.10495,
+    "hi": -0.07443,
+    "rows": 1774,
+    "games": 779
+   },
+   "rest_then_take": {
+    "mean": -0.08865,
+    "lo": -0.10345,
+    "hi": -0.07278,
+    "rows": 1774,
+    "games": 779
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.08872,
+    "lo": -0.10333,
+    "hi": -0.07323,
+    "rows": 1715,
+    "games": 770
+   },
+   "move5_worst": {
+    "mean": -0.00576,
+    "lo": -0.01293,
+    "hi": 0.00121,
+    "rows": 59,
+    "games": 55
+   },
+   "move5_best": {
+    "mean": -0.00222,
+    "lo": -0.00618,
+    "hi": 0.0015,
+    "rows": 117,
+    "games": 102
+   }
+  },
+  "threes:under:p00-15": {
+   "orders": 3,
+   "games": 3,
+   "price": 0.5267,
+   "fill_worst": 0.3333,
+   "fill_best": 0.3333,
+   "worth_worst": {
+    "mean": 0.07667,
+    "lo": 0.0,
+    "hi": 0.15333,
+    "rows": 3,
+    "games": 3
+   },
+   "worth_best": {
+    "mean": 0.07667,
+    "lo": 0.0,
+    "hi": 0.15333,
+    "rows": 3,
+    "games": 3
+   },
+   "net_per_fill_worst": {
+    "mean": 0.23,
+    "lo": 0.23,
+    "hi": 0.23,
+    "rows": 1,
+    "games": 1
+   },
+   "net_per_fill_best": {
+    "mean": 0.23,
+    "lo": 0.23,
+    "hi": 0.23,
+    "rows": 1,
+    "games": 1
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.32,
+    "lo": 0.21,
+    "hi": 0.43,
+    "rows": 2,
+    "games": 2
+   },
+   "contracts_after_fill_median": 11.9,
+   "fill_100_contracts": 0.0,
+   "worth_100_contracts": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "rows": 3,
+    "games": 3
+   },
+   "take_now": {
+    "mean": 0.07782,
+    "lo": 0.02174,
+    "hi": 0.1339,
+    "rows": 3,
+    "games": 3
+   },
+   "rest_minus_take_now": {
+    "mean": -0.00116,
+    "lo": -0.13079,
+    "hi": 0.12848,
+    "rows": 3,
+    "games": 3
+   },
+   "wait_and_take": {
+    "mean": 0.07508,
+    "lo": 0.03438,
+    "hi": 0.11577,
+    "rows": 3,
+    "games": 3
+   },
+   "rest_then_take": {
+    "mean": 0.11105,
+    "lo": 0.03438,
+    "hi": 0.18772,
+    "rows": 3,
+    "games": 3
+   },
+   "late_take_on_unfilled": {
+    "mean": 0.05157,
+    "lo": 0.0,
+    "hi": 0.10315,
+    "rows": 2,
+    "games": 2
+   },
+   "move5_worst": {
+    "mean": 0.05,
+    "lo": 0.05,
+    "hi": 0.05,
+    "rows": 1,
+    "games": 1
+   },
+   "move5_best": {
+    "mean": 0.08,
+    "lo": 0.08,
+    "hi": 0.08,
+    "rows": 1,
+    "games": 1
+   }
+  },
+  "threes:under:p15-35": {
+   "orders": 429,
+   "games": 324,
+   "price": 0.3434,
+   "fill_worst": 0.5291,
+   "fill_best": 0.6037,
+   "worth_worst": {
+    "mean": 0.00371,
+    "lo": -0.01694,
+    "hi": 0.02376,
+    "rows": 429,
+    "games": 324
+   },
+   "worth_best": {
+    "mean": 0.01212,
+    "lo": -0.0097,
+    "hi": 0.0342,
+    "rows": 429,
+    "games": 324
+   },
+   "net_per_fill_worst": {
+    "mean": 0.007,
+    "lo": -0.03189,
+    "hi": 0.04393,
+    "rows": 227,
+    "games": 183
+   },
+   "net_per_fill_best": {
+    "mean": 0.02008,
+    "lo": -0.01791,
+    "hi": 0.05657,
+    "rows": 259,
+    "games": 208
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.06129,
+    "lo": 0.02303,
+    "hi": 0.10394,
+    "rows": 202,
+    "games": 170
+   },
+   "contracts_after_fill_median": 112.0,
+   "fill_100_contracts": 0.2797,
+   "worth_100_contracts": {
+    "mean": 0.00434,
+    "lo": -0.0098,
+    "hi": 0.01836,
+    "rows": 429,
+    "games": 324
+   },
+   "take_now": {
+    "mean": -0.11573,
+    "lo": -0.14682,
+    "hi": -0.0844,
+    "rows": 429,
+    "games": 324
+   },
+   "rest_minus_take_now": {
+    "mean": 0.11944,
+    "lo": 0.09632,
+    "hi": 0.14173,
+    "rows": 429,
+    "games": 324
+   },
+   "wait_and_take": {
+    "mean": -0.11441,
+    "lo": -0.14372,
+    "hi": -0.08331,
+    "rows": 429,
+    "games": 324
+   },
+   "rest_then_take": {
+    "mean": -0.06267,
+    "lo": -0.09152,
+    "hi": -0.03329,
+    "rows": 429,
+    "games": 324
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.14096,
+    "lo": -0.18312,
+    "hi": -0.09591,
+    "rows": 202,
+    "games": 170
+   },
+   "move5_worst": {
+    "mean": 0.034,
+    "lo": 0.02695,
+    "hi": 0.04122,
+    "rows": 220,
+    "games": 177
+   },
+   "move5_best": {
+    "mean": 0.03404,
+    "lo": 0.02811,
+    "hi": 0.04048,
+    "rows": 251,
+    "games": 202
+   }
+  },
+  "threes:under:p35-50": {
+   "orders": 1667,
+   "games": 754,
+   "price": 0.4342,
+   "fill_worst": 0.6581,
+   "fill_best": 0.7379,
+   "worth_worst": {
+    "mean": 0.03094,
+    "lo": 0.01777,
+    "hi": 0.04335,
+    "rows": 1667,
+    "games": 754
+   },
+   "worth_best": {
+    "mean": 0.03819,
+    "lo": 0.02434,
+    "hi": 0.05148,
+    "rows": 1667,
+    "games": 754
+   },
+   "net_per_fill_worst": {
+    "mean": 0.04702,
+    "lo": 0.0275,
+    "hi": 0.0659,
+    "rows": 1097,
+    "games": 580
+   },
+   "net_per_fill_best": {
+    "mean": 0.05176,
+    "lo": 0.03275,
+    "hi": 0.07047,
+    "rows": 1230,
+    "games": 622
+   },
+   "unfilled_would_have_made": {
+    "mean": 0.10828,
+    "lo": 0.0828,
+    "hi": 0.13419,
+    "rows": 570,
+    "games": 407
+   },
+   "contracts_after_fill_median": 180.0,
+   "fill_100_contracts": 0.4169,
+   "worth_100_contracts": {
+    "mean": 0.02542,
+    "lo": 0.01482,
+    "hi": 0.03565,
+    "rows": 1667,
+    "games": 754
+   },
+   "take_now": {
+    "mean": -0.03568,
+    "lo": -0.0531,
+    "hi": -0.0195,
+    "rows": 1667,
+    "games": 754
+   },
+   "rest_minus_take_now": {
+    "mean": 0.06662,
+    "lo": 0.05627,
+    "hi": 0.07752,
+    "rows": 1667,
+    "games": 754
+   },
+   "wait_and_take": {
+    "mean": -0.03197,
+    "lo": -0.0484,
+    "hi": -0.01603,
+    "rows": 1667,
+    "games": 754
+   },
+   "rest_then_take": {
+    "mean": 0.015,
+    "lo": -0.00139,
+    "hi": 0.03088,
+    "rows": 1667,
+    "games": 754
+   },
+   "late_take_on_unfilled": {
+    "mean": -0.04663,
+    "lo": -0.07475,
+    "hi": -0.01942,
+    "rows": 570,
+    "games": 407
+   },
+   "move5_worst": {
+    "mean": 0.02111,
+    "lo": 0.0189,
+    "hi": 0.02334,
+    "rows": 1089,
+    "games": 577
+   },
+   "move5_best": {
+    "mean": 0.02306,
+    "lo": 0.02089,
+    "hi": 0.02519,
+    "rows": 1221,
+    "games": 620
+   }
+  }
+ }
+}
