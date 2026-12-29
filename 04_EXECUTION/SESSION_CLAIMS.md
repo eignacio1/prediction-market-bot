@@ -2072,3 +2072,4 @@
 | 2026-12-28T11:19:51Z | W184.4 | MERGED: NO — branch `session/20261228T100828Z-w184-4-per-minute` awaiting merge (HEAD 57d5f985 not on origin/main) — W184.4 NBA shot volume reaches the shared game, passed but OFF: points miss 47.20 to 40.81 (PM_NBA_TRIES) |
 | 2026-12-28T11:22:10Z | W184.5 | MERGED: NO — branch `session/20261228T100835Z-w184-5-parlays` awaiting merge (HEAD 4322281f not on origin/main) — W184.5: market legs beat the sim on 2-3 leg NBA tickets, links add nothing measurable; log settles; switch OFF (PR #965) |
 | 2026-12-28T11:39:16Z | W184.2 | MERGED: NO — branch `session/20261228T100844Z-w184-2-switch-on` awaiting merge (HEAD a9ce1047 not on origin/main) — one switch bundle a sport, old price beside new; all OFF; PR #966; TO RUN bundle_{nba,nfl,nhl}_dry |
+| 2026-12-29T02:43:32Z | W185.2 | W185.2 — DOWN: OUR PRICE DECIDES WHICH WAITS. FOR D6 |
