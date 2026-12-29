@@ -34,6 +34,7 @@ from prediction_market_bot.board_draws import own_centre as OC
 from prediction_market_bot.board_draws import price as P
 from prediction_market_bot.decision_trees import one_machine as OM
 from prediction_market_bot.decision_trees import reasons as R
+from prediction_market_bot.decision_trees.arm_costs import resting
 from prediction_market_bot.decision_trees.leaf_map import DeltaSplits
 from prediction_market_bot.decision_trees.router import Evidence, Situation, route, route_dual, route_record
 
@@ -199,6 +200,10 @@ def prop_decision(row: Mapping, leg, p: Optional[float], prev_mid: Optional[floa
     if c:
         out.update(arm=c["pick"], arm_reason="choices_no_leaf_proven" if c["pick"] == "NO_BET" else "choices_leaf",
                    choice={"leaf": c["leaf"], "arms": c["arms"]})
+    if leg.kind == "player" and resting.enabled():      # W185.1: the key exists only when PM_RESTING_ARM is on, so OFF is byte-identical
+        a = resting.rest_answer(leg.sport.upper(), row.get("market_type"), row.get("band"), bid, ask)
+        if a:
+            out["resting"] = {**a, "judged_order": False, "note": "cell answer; only the strike declared in PREGAME_SHADOW_NBAREST is tested"}
     return out
 
 

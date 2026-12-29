@@ -1,4 +1,4 @@
-"""W184.3: when resting a bid beats paying the ask. Shadow only, no order, Kelly 0; off unless ``PM_RESTING_ARM=on``.
+"""W184.3 (and W185.1, the declared forward rule EXP-NBAREST-001): when resting a bid beats paying the ask. Shadow only, no order, Kelly 0; off unless ``PM_RESTING_ARM=on``.
 
 The number is the worth of an ORDER at the worst place in line (filled only when a print goes through the price, unfilled = 0),
 from ``12_EXPLORATORY/resting_184`` (NBA 2025-26, seen data). One setting passed: a NO bid one cent inside, 240 minutes before
@@ -10,9 +10,11 @@ answer), more than the size that trades through the price, and any live order.
 Rebuild the lessons:  python3.11 -m prediction_market_bot.decision_trees.arm_costs.resting <RESULT.json>"""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Mapping, Optional
 
@@ -29,6 +31,34 @@ Z90 = 1.2815515655
 
 def enabled() -> bool:
     return os.environ.get(SWITCH, "").strip().lower() == "on"
+
+
+# ── EXP-NBAREST-001 (W185.1): the one declared rule. A change to any constant here changes rule_version and is a new experiment. ──
+JUDGED, LOGGED = ("points", "threes"), ("rebounds", "assists")
+MIN_GAMES, RUN_MINUTE, PLACE_MIN_S, PLACE_MAX_S = 3, 39, 4 * 3600, 5 * 3600
+
+
+def rule_version() -> str:
+    spec = [JUDGED, LOGGED, MIN_GAMES, RUN_MINUTE, PLACE_MIN_S, PLACE_MAX_S, CANCEL_MINUTES, STEP, MIN_SPREAD, "nearest_mean_tie_lower", "one_per_player_stat_game"]
+    return "nbarest-" + hashlib.sha1(json.dumps(spec).encode()).hexdigest()[:8]
+
+
+def due(tip: datetime, now: datetime) -> bool:
+    """This run's minute (its hour's :39) is at least 4h and less than 5h before tip. No catch-up."""
+    return PLACE_MIN_S <= (tip - now.replace(minute=RUN_MINUTE, second=0, microsecond=0)).total_seconds() < PLACE_MAX_S and now < tip - timedelta(minutes=CANCEL_MINUTES)
+
+
+def pick_strike(markets: list, mean: float) -> Optional[dict]:
+    """The listed market whose strike (floor_strike + 0.5) is nearest ``mean``; a tie takes the lower. Read before the book."""
+    have = [m for m in markets if isinstance(m.get("floor_strike"), (int, float))]
+    return min(have, key=lambda m: (round(abs(m["floor_strike"] + 0.5 - mean), 6), m["floor_strike"])) if have else None
+
+
+def offer(bid: Optional[float], ask: Optional[float]) -> Optional[float]:
+    """The NO price for a YES book, or None where the book fails the test."""
+    if bid is None or ask is None or not 0 < bid < ask < 1 or round(ask - bid, 4) < MIN_SPREAD:
+        return None
+    return round(1 - ask + STEP, 4)
 
 
 def rest_answer(sport: str, market: str, band: str, bid: Optional[float], ask: Optional[float], rows=None) -> Optional[dict]:
