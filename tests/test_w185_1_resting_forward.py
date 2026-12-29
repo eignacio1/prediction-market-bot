@@ -4,6 +4,8 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pytest
+
 from prediction_market_bot.board_draws import challenger as C
 from prediction_market_bot.decision_trees import logging_switches as LS
 from prediction_market_bot.decision_trees.arm_costs import resting as R
@@ -299,3 +301,16 @@ def test_command_line_runs_and_reads(tmp_path, capsys):
     assert SCORE.main(args, fetch=_fetch({o["ticker"]: [_candle(PLACED + timedelta(hours=1), .9)]}), now=MORNING) == 0
     text = capsys.readouterr().out
     assert "'scored': 1" in text and "peak_mb=" in text and "declared 1 scored 1 waiting 0" in text
+
+
+def test_the_box_store_is_read_in_pieces_and_a_cut_file_raises(tmp_path):
+    store = {"1": {"date": "2027-01-05", "x": "a}b\""}, "2": {"date": "2027-01-06", "n": [1, {"k": 2.5}]}}
+    p = tmp_path / "box.json"
+    p.write_text(json.dumps(store))
+    for chunk in (1, 7, 1 << 16):
+        assert dict(SCORE.store_games(p, chunk)) == store
+    p.write_text("{}")
+    assert list(SCORE.store_games(p)) == []
+    p.write_text(json.dumps(store)[:-1])
+    with pytest.raises(ValueError):
+        list(SCORE.store_games(p, 5))

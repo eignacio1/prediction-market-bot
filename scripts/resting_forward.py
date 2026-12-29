@@ -89,17 +89,45 @@ def settlement(fetch, ticker: str):
     return {"yes": 1.0, "no": 0.0}.get(m.get("result"))
 
 
-def store_games(text: str):
-    """(game id, game) one at a time from the box store, so the whole parsed season is never in memory at once."""
+def store_games(path: Path, chunk: int = 1 << 16):
+    """(game id, game) one at a time from the box store: neither the file's text nor the parsed season is ever whole in memory."""
     dec, ws = json.JSONDecoder(), re.compile(r"[\s,:]*")
-    i = text.index("{") + 1
-    while True:
-        i = ws.match(text, i).end()
-        if text[i] == "}":
-            return
-        gid, i = dec.raw_decode(text, i)
-        game, i = dec.raw_decode(text, ws.match(text, i).end())
-        yield gid, game
+    with path.open() as fh:
+        buf, i = fh.read(chunk), 0
+
+        def more():
+            nonlocal buf, i
+            got = fh.read(chunk)
+            buf, i = buf[i:] + got, 0
+            return bool(got)
+
+        def skip():
+            nonlocal i
+            while True:
+                i = ws.match(buf, i).end()
+                if i < len(buf) or not more():
+                    return
+
+        def value():
+            nonlocal i
+            while True:
+                skip()
+                try:
+                    out, i = dec.raw_decode(buf, i)
+                    return out
+                except ValueError:
+                    if not more():
+                        raise
+
+        skip()
+        i += 1                                          # the opening brace
+        while True:
+            skip()
+            if buf[i:i + 1] != '"':
+                if buf[i:i + 1] != "}":
+                    raise ValueError("box store ends early")
+                return
+            yield value(), value()
 
 
 class Box:
@@ -110,7 +138,7 @@ class Box:
         self.parse = parse_market_ticker
         store = raw / "box.json"
         self.played, self.team_names, self.lines = set(), defaultdict(set), {}
-        for gid, g in store_games(store.read_text()) if store.exists() else ():
+        for gid, g in store_games(store) if store.exists() else ():
             games, pl = parse_box({gid: g})
             for one in games.values():
                 self.played.add((one["date"][:10], frozenset((one["home"], one["away"]))))

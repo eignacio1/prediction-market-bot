@@ -111,6 +111,7 @@ def main(raw: Path, events: Path, night: str) -> int:
 
     live = {r["ticker"]: r for r in scorer.rows(ledger / "fills.jsonl")}
     replay = {o["ticker"]: o for o in power.orders(raw) if o["date"] == night}
+    print("ledger kept in", ledger)
     print("declare:", dict(totals))
     print("score:", counts)
     both = sorted(set(live) & set(replay))
