@@ -1,0 +1,2 @@
+task = "health_rerun"
+note = "GG-2206: fresh health after the fix"
