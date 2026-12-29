@@ -4,6 +4,8 @@ CHOICES (what a cell's tree says), in ``choices/<sport>_<part>.json`` (each bloc
   {"schema": 1, "as_of": iso, "cells": {"<market_type>|<band>": {"asks": [question, ...], "leaves": [{"when": {question: [lo, hi] | value}, "arms": {arm: {"net", "se", "games"}}, "pick": arm}]}}}
   ``net`` is dollars a contract, bought at the ask, after the taker fee, held to settlement (``retro_route.side_net``). Nobody subtracts a taking cost from it again.
   ``gap`` and ``gap_se`` come from the shared game (``board_draws``), never from a cell's own older model.
+  REST (Wave 185, optional): a bid left inside the spread instead of paying the ask. Its ``net`` is dollars per ORDER SENT (an unfilled order is 0, maker fee off), so it
+  compares with the others; it also says ``side``, ``offer``, ``start`` and ``cancel`` (minutes before the start) and ``fill``. A file without it is still whole.
   A leaf applies when every ``when`` holds (lo <= x < hi). First match wins. A question the row cannot answer never matches, so the answer is None and the cell keeps the tree it has.
 LESSONS (what results send back up), append-only, one file a layer, ``lessons/<layer>.jsonl``:
   {"layer": "information|game|quant|execution", "name": str, "sport": "NBA"|"*", "market": market_type|"*", "band": "T1"|"*", "value": x, "se": x, "games": n, "through": "YYYY-MM-DD", "source": path}
@@ -16,6 +18,7 @@ from pathlib import Path
 from typing import Any, Mapping, Optional
 
 ARMS = ("RIDE", "FADE", "MODEL_FADE", "MOMENTUM", "POT_OF_GOLD", "NO_BET")
+REST, REST_FIELDS = "REST", {"side", "offer", "start", "cancel", "fill"}
 QUESTIONS = ("price", "spread", "move", "hours", "gap", "gap_se", "ladder_gap", "why", "book_gap")
 LAYERS = ("information", "game", "quant", "execution")
 HERE = Path(__file__).resolve().parent
@@ -31,10 +34,12 @@ def check_choices(d: Mapping) -> list:
             bad.append(f"{cell}: needs '<market_type>|<band>', leaves, and questions from QUESTIONS")
         for i, leaf in enumerate(c.get("leaves") or ()):
             arms = leaf.get("arms") or {}
-            if leaf.get("pick") not in ARMS or not set(leaf.get("when") or {}) <= asks:
+            if leaf.get("pick") not in (*ARMS, REST) or not set(leaf.get("when") or {}) <= asks:
                 bad.append(f"{cell} leaf {i}: pick or question unknown")
-            if set(arms) != set(ARMS) - {"NO_BET"} or any(a is not None and not {"net", "se", "games"} <= set(a) for a in arms.values()):
+            if set(arms) - {REST} != set(ARMS) - {"NO_BET"} or any(a is not None and not {"net", "se", "games"} <= set(a) for a in arms.values()):
                 bad.append(f"{cell} leaf {i}: all five arms are listed, each with net, se, games, or null with the arm not applicable")
+            if (leaf.get("pick") == REST and not arms.get(REST)) or (arms.get(REST) and not REST_FIELDS <= set(arms[REST])):
+                bad.append(f"{cell} leaf {i}: REST says side, offer, start, cancel and fill, and is only picked when it is there")
     return bad
 
 

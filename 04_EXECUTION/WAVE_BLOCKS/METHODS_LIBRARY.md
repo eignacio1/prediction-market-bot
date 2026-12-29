@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 183.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 184.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -94,6 +94,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here (W180):** shrink a player's rate to his position, not the league: most of the hockey points lean was that. Fix trips or minutes before rates. Always run a plain level shift as a comparator: baseball's better hitter model only tied it. Test player worth against the same fit on team names.
 - **Learned here (W181):** naming who plays and moving the margin are separate measures: the starter was right twice as often and the margin moved .05. When who plays is unknown, price across the likely lineups and report the loss.
 - (183.1) Push one team, not both, when measuring how much players follow the game, or blowout minutes contaminate the size.
+- (184.4) Run a level shift beside every recent-form term, and compare on the reader's own path (following the game, held to the team's points), not on the bare mean.
 
 ## M3 Market microstructure and execution
 - **Discipline:** market microstructure. **Evidence standard:** net per filled contract after fee and spread, plus markouts.
@@ -119,6 +120,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here (W176):** size the detectable effect from the fit half's per-game sd before the look (0.6c here, not the 2c guessed); score a pull rule per bid PLACED, not per fill: both rules that improved the fills lost value through the fills they removed.
 - **Learned here (W179):** grade a model change on its distance to the market's price beside results: about a tenth of the games are needed. A gain measured against a flat guess moves with league evenness; check it against a per-season ceiling before blaming the model.
 - (182.1) Cut any weight on a mid by the width of the book before reading it.
+- (184.3) Score a resting order per order sent, unfilled = 0: a per-fill number can be five times the per-order one. Hold the setting out by date, not by market.
 
 ## M4 Multiple testing and sequential evidence
 - **Discipline:** statistical inference. **Evidence standard:** error control stated before the data.
@@ -186,6 +188,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - (182.5) A per-sport pass can hide kinds that do not pass alone; report every kind beside it.
 - (182.4) Build the late-game state into the simulation (rates by score); re-weighting the final table fixes totals and leaves margins short.
 - (182.3) Measure the joint on the layer that ships before building a fix.
+- (184.5) On short NBA tickets the legs' market prices beat our simulated game and links add nothing visible; tickets people bought hold legs that were cheap, so never fit links on them.
 
 ## M7 Market efficiency and behaviour
 - **Discipline:** behavioural finance applied to betting markets. **Evidence standard:** the effect survives costs and held-out time.
@@ -264,6 +267,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - (182.7) A parity check between research and live code found that no official "Out" mark ever matched; run it before the judged seasons are opened.
 - (183 prep) Kalshi renumbered NBA and NFL lines between seasons (GG-2199): check outcomes against final scores before scoring anything.
 - (183.4) `weekly.run()` outputs are pinned by golden files: add readers in `main()`; a job that writes lives in `scripts/`, not `12_EXPLORATORY`.
+- (184.2) To compare two prices, seed both from one `as_of` and price both off one saved market list, or the difference is noise and coverage.
 
 ## M11 Model risk and governance (folders 03, 08)
 - **Discipline:** model risk management. **Evidence standard:** effective challenge: someone able to say no has tried to break it, in writing.
@@ -293,6 +297,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here (W179):** a row label written by one engine (NBAENG) can silently empty every filter that compares the sport; assert real values on a saved slate.
 - **Learned here (W180):** a saved-slate test proves the path, not the cell; a cell is live only with its own row on the server.
 - **Learned here (W181):** follow the item into the reader's rows: a reader returned nothing from a full file while its test passed. No test may touch the network: one went red by itself when the real report came out.
+- (184.1) An alarm's own source test: make every loader the job uses fail; does the alarm still know what was due?
 
 ## M13 Security, privacy and compliance (folder 09 security)
 - **Discipline:** application and supply-chain security. **Evidence standard:** the control was tested, not only documented.

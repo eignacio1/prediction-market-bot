@@ -38,3 +38,12 @@ def test_a_cell_with_nothing_of_its_own_starts_from_its_neighbours():
     assert not any(om.check_lesson(x) for x in rows)
     assert [om.lesson(rows, "execution", "cost", *a)["value"] for a in (("NBA", "NBA_SPREAD", "T2"), ("NBA", "NBA_GAME_TOTAL", "T1"), ("NFL",))] == [1.5, 1.9, 2.5]
     assert om.lesson(rows, "game", "cost", "NBA") is None
+
+
+def test_rest_is_an_arm_a_leaf_may_carry():
+    five = {a: None for a in om.ARMS if a != "NO_BET"}
+    rest = {"net": .02, "se": .007, "games": 977, "side": "NO", "offer": "inside1", "start": 240, "cancel": 30, "fill": .74}
+    doc = lambda arms, pick: {"schema": 1, "as_of": "2026-12-28", "cells": {"NBA_PLAYER_POINTS|T3": {"asks": ["price"], "leaves": [{"when": {"price": [0, 1]}, "arms": arms, "pick": pick}]}}}
+    assert om.check_choices(doc({**five, "REST": rest}, "REST")) == [] and om.check_choices(doc(five, "NO_BET")) == []
+    assert om.check_choices(doc(five, "REST")) and om.check_choices(doc({**five, "REST": {"net": .02, "se": .007, "games": 9}}, "NO_BET"))
+    assert om.choose(doc({**five, "REST": rest}, "REST"), "NBA_PLAYER_POINTS", "T3", {"price": .48})["pick"] == "REST"
