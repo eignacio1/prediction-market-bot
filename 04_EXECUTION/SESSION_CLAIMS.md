@@ -2067,3 +2067,7 @@
 | 2026-12-28T10:08:47Z | W184.3 | W184.3 — ACROSS: A CHEAPER WAY IN. FOR E2 |
 | 2026-12-28T10:08:57Z | W184.5 | W184.5 — ACROSS: PARLAYS, PRICED FROM THEIR LEGS, BOTH SIDES. FOR B4 |
 | 2026-12-28T10:09:05Z | W184.2 | W184.2 — DOWN: SWITCH ON WHAT PASSED, TOGETHER, OLD BESIDE NEW. FOR D4 |
+| 2026-12-28T11:06:32Z | W184.1 | MERGED: NO — branch `session/20261228T100815Z-w184-1-copy` awaiting merge (HEAD 7ff24d0e not on origin/main) — second-copy tool built and drilled on made-up data; NBA/NFL/NHL silent arms got a second schedule source (PR #963, open) |
+| 2026-12-28T11:06:49Z | W184.3 | MERGED: NO — branch `session/20261228T100822Z-w184-3-resting` awaiting merge (HEAD 750c803c not on origin/main) — W184.3: resting a NO bid 4h out pays on NBA points and threes unders (+2.0c, +2.5c an order); switch OFF |
+| 2026-12-28T11:19:51Z | W184.4 | MERGED: NO — branch `session/20261228T100828Z-w184-4-per-minute` awaiting merge (HEAD 57d5f985 not on origin/main) — W184.4 NBA shot volume reaches the shared game, passed but OFF: points miss 47.20 to 40.81 (PM_NBA_TRIES) |
+| 2026-12-28T11:22:10Z | W184.5 | MERGED: NO — branch `session/20261228T100835Z-w184-5-parlays` awaiting merge (HEAD 4322281f not on origin/main) — W184.5: market legs beat the sim on 2-3 leg NBA tickets, links add nothing measurable; log settles; switch OFF (PR #965) |
