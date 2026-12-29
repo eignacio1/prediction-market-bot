@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T10:36:54Z",
+ "generated": "2026-12-29T02:38:19Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 103,
+ "pm_keys_found": 106,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
@@ -4282,6 +4282,19 @@
    "text": "W182.7 default OFF: with PM_NBA_WHO_PLAYS on, the NBA board total is moved toward one built from possessions, points per possession and tonight's players; the margin is not touched; challenger only, no order"
   },
   {
+   "id": "switch:PM_NBA_TRIES",
+   "kind": "engine_model",
+   "phase": "preparation",
+   "sport": "NBA",
+   "evidence": null,
+   "built_on": "2026-12-28",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/nba_engine/shot_volume.py",
+   "config_line": "PM_NBA_TRIES unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W184.4 default OFF: shots and touches a player should get tonight (recent form in tries, never makes) move the NBA player means in the board's shared game and the v2 prop price; game margin and total untouched; challenger only, no order"
+  },
+  {
    "id": "switch:PM_NBA_V4",
    "kind": "engine_model",
    "phase": "preparation",
@@ -4867,6 +4880,19 @@
    "text": "W177.4 default OFF: paper_stake_usd / why / evidence step on arm-order log rows, sized by forward-look evidence; no order reads it, placed stake unchanged, Kelly 0"
   },
   {
+   "id": "switch:PM_PARLAY_LINKS_V2",
+   "kind": "logging_key",
+   "phase": "preparation",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-25",
+   "cfg": "off",
+   "source": "scripts/run_parlay_log.py",
+   "config_line": "PM_PARLAY_LINKS_V2 unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W184.5 default OFF: each logged parlay row carries buy, sell or pass from its market legs and tested links; no order"
+  },
+  {
    "id": "switch:PM_POG_PAIR_PRICE",
    "kind": "logging_key",
    "phase": "incident",
@@ -4917,6 +4943,19 @@
    "config_line": "PM_PROPS_TONIGHT unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W179.2 default OFF: tonight's expected minutes given who is listed out, on NBA player-prop rows; logged only, no tree / side / size / order change"
+  },
+  {
+   "id": "switch:PM_RESTING_ARM",
+   "kind": "logging_key",
+   "phase": "preparation",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-28",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/arm_costs/resting.py",
+   "config_line": "PM_RESTING_ARM unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W184.3 default OFF: a NBA points or threes unders row may carry a rest-a-NO-bid answer beside its choice; no order; no runner calls it yet"
   },
   {
    "id": "switch:PM_SLATE_COVERAGE",

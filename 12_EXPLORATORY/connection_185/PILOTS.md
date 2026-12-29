@@ -16,3 +16,18 @@ Same as the terminal's on every stat. By month, points and threes: Nov -1.37 (47
 **Our price** (`v2`, chance of the over, minus the market's middle). Points and threes unders: ours 8+ points below +2.61c, 3 to 8 below +2.47, within 3 +1.96, 3 to 8 above +3.04, 8+ above +0.79 (1.29). Rebounds: below the middle +2.16c (0.82, 1,676 orders), above it -1.00c (0.96, 1,416). Assists: +1.20 and +0.98, no difference. Leaving out points and threes 8+ above, and taking rebounds only below: 6,836 orders at +2.35c, against 5,984 at +2.19c for the simple rule. **Same season that found the arm; several cuts looked at; not held out.**
 
 **Nights a new test needs:** error 0.55c on 183 nights. To see 2.19c at 80% power, one-sided 10%: about 50 nights. To see half of it: about 200.
+
+## At the minute the server can act (added after the audit)
+The hourly props run is at :39, so its last look at 4 hours or more is 243 to 291 minutes out. Same rule, order declared then, pulled at 30 minutes:
+
+| | Orders | Filled | Worth | Error | First / second half |
+|---|---|---|---|---|---|
+| points | 3,540 | 74% | +1.94c | 0.72 | +3.62 / +0.66 |
+| threes | 1,863 | 63% | +1.77c | 0.90 | +1.89 / +1.64 |
+| both | 5,403 | 70% | **+1.88c** | 0.60 | +2.93 / +1.00 |
+| both, regular season | 4,775 | 68% | +1.91c | 0.62 | +2.87 / +1.44 |
+| assists | 2,108 | 52% | +1.29c | 0.76 | +0.69 / +1.82 |
+| rebounds | 2,666 | 52% | +1.17c | 0.68 | +0.63 / +1.66 |
+
+**Our price on rebounds mostly fades:** under the middle +1.82c (0.94), over it +0.41c (0.98). At exactly 240 it was +2.16 against -1.00. Not clear; told to Earl as such.
+**Nights a new test needs, from these:** about 80 for the full size, about 310 for half of it.
