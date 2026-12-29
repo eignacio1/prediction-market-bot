@@ -1,0 +1,218 @@
+{
+ "cut": "2026-02-01",
+ "links": {
+  "nba|points|points|opps": {
+   "table": 0.0194,
+   "raw": -0.0553403159380241,
+   "se": 0.05744031564199365,
+   "n": 766,
+   "games": 225,
+   "link": -0.0553,
+   "leg_corrected": -0.06,
+   "leg_corrected_se": 0.056935131366266385
+  },
+  "nba|points|points|mates": {
+   "table": -0.0136,
+   "raw": 0.009928740589101004,
+   "se": 0.06083706838171589,
+   "n": 649,
+   "games": 258,
+   "link": 0.0114,
+   "leg_corrected": 0.0117,
+   "leg_corrected_se": 0.06073962268911424
+  },
+  "nba|points|rebounds|mates": {
+   "table": 0.0156,
+   "raw": 0.012274390075293786,
+   "se": 0.04763309049427863,
+   "n": 1120,
+   "games": 258,
+   "link": 0.0114,
+   "leg_corrected": 0.0117,
+   "leg_corrected_se": 0.047659883486931634
+  },
+  "nba|assists|rebounds|same": {
+   "table": 0.2265,
+   "raw": 0.14130726318126374,
+   "se": 0.0681736713368496,
+   "n": 519,
+   "games": 289,
+   "link": 0.1413,
+   "leg_corrected": 0.1405,
+   "leg_corrected_se": 0.06798174162390719
+  }
+ },
+ "leg_miss_by_stat_fit_games": {
+  "points": -0.02090290381125227,
+  "rebounds": 0.019041755888650973,
+  "assists": -0.009428152492668618,
+  "threes": -0.020709745762711868
+ },
+ "pairs_judged": {
+  "nba|points|points|opps": {
+   "n": 5967,
+   "new_minus_table": [
+    0.0013,
+    0.0004,
+    0.00218
+   ],
+   "both_minus_table": [
+    -0.01024,
+    -0.02686,
+    0.00726
+   ],
+   "both_minus_new": [
+    -6e-05,
+    -0.01671,
+    0.01747
+   ]
+  },
+  "nba|points|points|mates": {
+   "n": 5468,
+   "new_minus_table": [
+    0.00046,
+    0.0001,
+    0.00082
+   ],
+   "both_minus_table": [
+    -0.01652,
+    -0.0322,
+    -0.00189
+   ],
+   "both_minus_new": [
+    -0.01994,
+    -0.03562,
+    -0.00535
+   ]
+  },
+  "nba|points|rebounds|mates": {
+   "n": 8391,
+   "new_minus_table": [
+    -3e-05,
+    -7e-05,
+    1e-05
+   ],
+   "both_minus_table": [
+    -0.00725,
+    -0.02173,
+    0.00755
+   ],
+   "both_minus_new": [
+    -0.00665,
+    -0.02113,
+    0.00816
+   ]
+  },
+  "nba|assists|rebounds|same": {
+   "n": 1646,
+   "new_minus_table": [
+    -0.00311,
+    -0.00583,
+    -0.00024
+   ],
+   "both_minus_table": [
+    -0.03932,
+    -0.0615,
+    -0.01833
+   ],
+   "both_minus_new": [
+    -0.02646,
+    -0.04861,
+    -0.00549
+   ]
+  }
+ },
+ "tickets_judged": {
+  "cross|2": {
+   "tickets": 3640,
+   "nights": 91,
+   "new_minus_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "new_minus_multiplied": [
+    1e-05,
+    -2e-05,
+    5e-05
+   ],
+   "mean_move_cents": 0.0
+  },
+  "cross|3": {
+   "tickets": 3080,
+   "nights": 77,
+   "new_minus_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "new_minus_multiplied": [
+    1e-05,
+    -6e-05,
+    8e-05
+   ],
+   "mean_move_cents": 0.0
+  },
+  "priceable|2": {
+   "tickets": 18901,
+   "nights": 111,
+   "new_minus_table": [
+    0.0,
+    -0.0003,
+    0.00028
+   ],
+   "new_minus_multiplied": [
+    -7e-05,
+    -0.00036,
+    0.0002
+   ],
+   "mean_move_cents": 0.518
+  },
+  "priceable|3": {
+   "tickets": 15649,
+   "nights": 110,
+   "new_minus_table": [
+    0.00025,
+    -0.00016,
+    0.00065
+   ],
+   "new_minus_multiplied": [
+    0.00025,
+    -4e-05,
+    0.00054
+   ],
+   "mean_move_cents": 0.513
+  },
+  "wide|2": {
+   "tickets": 23461,
+   "nights": 111,
+   "new_minus_table": [
+    4e-05,
+    -4e-05,
+    0.00013
+   ],
+   "new_minus_multiplied": [
+    4e-05,
+    -5e-05,
+    0.00012
+   ],
+   "mean_move_cents": 0.056
+  },
+  "wide|3": {
+   "tickets": 22954,
+   "nights": 111,
+   "new_minus_table": [
+    3e-05,
+    -7e-05,
+    0.00012
+   ],
+   "new_minus_multiplied": [
+    -3e-05,
+    -0.00012,
+    6e-05
+   ],
+   "mean_move_cents": 0.098
+  }
+ },
+ "accepted": false
+}

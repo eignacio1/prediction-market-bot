@@ -1661,11 +1661,11 @@ does = "Logs every two to four leg ticket people bought that night: price paid, 
 better = "one past night a sport replayed (NFL 223, NBA 67, NHL 33 rows; peak 60 MB); nothing yet on what buyers overpay"
 verdict = "tool"
 skills = ["links"]
-switch = []
+switch = ["PM_PARLAY_LINKS_V2"]
 modules = []
 readers = ["scripts/run_parlay_log.py"]
-result = "12_EXPLORATORY/parlay_182/RESULT_W182_5.md"
-next = ["install parlay_log_install once the disk gate allows (GG-2049)", "overpay by ticket kind after a month"]
+result = "12_EXPLORATORY/parlay_legs_184/RESULT_W184_5.md"
+next = ["install parlay_log_install once the disk gate allows (GG-2049)", "judge legs against links on its settled tickets after a month", "the demo quote path (combo_rfq_demo.py) does not save legs yet"]
 
 [[built]]
 id = "near_start_look"
@@ -1903,4 +1903,59 @@ files = ["src/prediction_market_bot/decision_trees/order_permit.py", "src/predic
 readers = ["src/prediction_market_bot/decision_trees/order_permit_io.py"]
 result = "12_EXPLORATORY/structures_183/RESULT_W183_5.md"
 next = ["join the five stream caps (window)"]
+
+[[built]]
+id = "resting_choice"
+sport = "NBA"
+does = "When resting a bid on a player prop beats paying the ask: which side, what price, how long before the game"
+better = "on 2025-26 (seen data) a NO bid 1c inside, 4h to 30 min before, was worth +2.0c an order on points unders and +2.5c on threes unders; at the ask -6.0c and -5.2c"
+verdict = "passed"
+skills = []
+switch = ["PM_RESTING_ARM"]
+modules = []
+files = ["src/prediction_market_bot/decision_trees/arm_costs/resting.py"]
+readers = []
+result = "12_EXPLORATORY/resting_184/RESULT_W184_3.md"
+next = ["new games confirm it (shadow)", "the board runner logs the answer"]
+
+[[built]]
+id = "ledger_copy"
+sport = "ALL"
+does = "Pulls a verified second copy of the records that cannot be made again to the operator's Mac, and restores one"
+better = "made-up 961 MB folder: restore matches in rows and checksum, peak 18 MB on a Mac; no real record copied yet"
+verdict = "tool"
+skills = []
+switch = []
+modules = []
+files = ["scripts/ledger_copy.py"]
+readers = ["scripts/assert_ledger_invariants.py"]
+result = "12_EXPLORATORY/second_copy_184/RESULT_W184_1.md"
+next = ["first real pull and restore (window)", "a second off-site copy"]
+
+[[built]]
+id = "nba_shot_volume"
+sport = "NBA"
+does = "How many shots and touches a player should get tonight, not whether they go in"
+better = "shared game's player points miss 47.20 to 40.81 after the team split; 40.81 from the v2 price's 41.01 (small); rebounds, assists, threes add nothing over the v2 price"
+verdict = "passed"
+skills = ["volume and rate"]
+switch = ["PM_NBA_TRIES"]
+modules = ["nba_engine/shot_volume"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py", "src/prediction_market_bot/pregame_shadow/nba_engine_props_v2_forecaster.py"]
+result = "12_EXPLORATORY/per_minute_184/RESULT_W184_4.md"
+next = ["football targets", "hockey shots", "play-by-play rebound and assist chances"]
+
+[[built]]
+id = "board_second_price"
+sport = "ALL"
+does = "Prices the board a second time with a declared bundle of switches a sport, beside today's price from the same seeds, each row naming its switches"
+better = "no price of its own: it shows what each switch moves on a real game before it replaces anything"
+verdict = "tool"
+skills = []
+switch = ["PM_BOARD_SECOND_PRICE"]
+modules = []
+files = ["scripts/run_board_engines.py", "deploy/board_switches_184.env", "12_EXPLORATORY/switch_on_184/attribute.py"]
+readers = ["src/prediction_market_bot/decision_trees/line_answers.py"]
+result = "12_EXPLORATORY/switch_on_184/RESULT_W184_2.md"
+next = ["server dry runs bundle_nba_dry, bundle_nfl_dry, bundle_nhl_dry"]
 

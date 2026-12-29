@@ -50,7 +50,7 @@ import re
 import statistics
 import sys
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -1180,6 +1180,66 @@ def run(
     return 0
 
 
+# ── W184.1: the live books (NBA / NFL / NHL shadow ledgers). Forecast rows only: no settled/ folder and no outcome is read, so no frozen
+# test's seal is touched. The newest SHADOW_TAIL_BYTES of each file (a live regression is at the end; the box has gigabytes).
+SHADOW_BOOKS = {"NBA": "exp_output/PREGAME_SHADOW", "NFL": "exp_output/PREGAME_SHADOW", "NHL": "data/shadow/nhl"}
+SHADOW_TAIL_BYTES = 2_000_000
+
+
+def _shadow_row_faults(r: dict) -> list[str]:
+    faults = []
+    if any(r.get(k) in (None, "") for k in ("run_id", "ts_utc", "market_ticker", "p_yes")):
+        faults.append("missing_field")
+    p, bid, ask, mid = (r.get(k) for k in ("p_yes", "yes_bid", "yes_ask", "mid"))
+    try:
+        if p is not None and not 0 <= p <= 1:
+            faults.append("p_out_of_range")
+        if bid is not None and ask is not None:
+            if not 0 <= bid <= ask <= 1:
+                faults.append("bad_quote")
+            elif mid is not None and abs(mid - (bid + ask) / 2) > 1e-6:
+                faults.append("mid_not_between")
+        at, start = r.get("ts_utc"), r.get("start_time_utc")
+        if at and start and datetime.fromisoformat(at.replace("Z", "+00:00")) > datetime.fromisoformat(start.replace("Z", "+00:00")):
+            faults.append("logged_after_start")
+    except (TypeError, ValueError, AttributeError):
+        faults.append("wrong_type")
+    return faults
+
+
+def check_shadow_ledgers(root: Path = _REPO_ROOT) -> list[str]:
+    """One line a sport: rows checked and faults by kind, with the newest faulty row's time (old residue or live). Alarm only."""
+    out = []
+    for sport, rel in SHADOW_BOOKS.items():
+        files = sorted((Path(root) / rel).glob(f"{sport}_*.jsonl"))
+        if not files:
+            out.append(f"  {sport} shadow books: none on this machine, NOT checked")
+            continue
+        rows, faults, newest = 0, {}, ""
+        for f in files:
+            with f.open("rb") as fh:
+                size = fh.seek(0, 2)
+                fh.seek(max(0, size - SHADOW_TAIL_BYTES))
+                if size > SHADOW_TAIL_BYTES:
+                    fh.readline()
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    rows += 1
+                    try:
+                        r = json.loads(line)
+                        bad = _shadow_row_faults(r)
+                    except (ValueError, AttributeError):
+                        r, bad = {}, ["unreadable_line"]
+                    for k in bad:
+                        faults[k] = faults.get(k, 0) + 1
+                    if bad:
+                        newest = max(newest, str(r.get("ts_utc") or ""))
+        tail = "clean" if not faults else "VIOLATIONS " + ", ".join(f"{k}={n}" for k, n in sorted(faults.items())) + f" (newest {newest or '?'})"
+        out.append(f"  {sport} shadow books: {rows} newest rows in {len(files)} files, {tail}")
+    return out
+
+
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--t1-portfolio", type=Path, default=DEFAULT_T1_PORTFOLIO)
@@ -1191,16 +1251,32 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Reserved for future promotion. OFF by default, wired to nothing. "
         "When passed, exits 1 if any violation was found; otherwise exit is always 0.",
     )
+    p.add_argument("--shadow-only", action="store_true", help="only the NBA / NFL / NHL shadow-book check (the server read)")
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
+    code = 0
     try:
-        return run(args.t1_portfolio, args.t4_portfolio, args.outcome_store, args.report_path, args.strict)
+        if not args.shadow_only:
+            code = run(args.t1_portfolio, args.t4_portfolio, args.outcome_store, args.report_path, args.strict)
     except Exception as e:  # noqa: BLE001 — alarm-only: a crash in this suite must never propagate as a gate failure
         print(f"[ASSERT_LEDGER_INVARIANTS ERROR] {type(e).__name__}: {e}", file=sys.stderr)
-        return 0 if not args.strict else 1
+        code = 0 if not args.strict else 1
+    try:
+        print("\n".join(check_shadow_ledgers()))
+        if not args.shadow_only:
+            print(_copy_line())
+    except Exception as e:  # noqa: BLE001
+        print(f"[ASSERT_LEDGER_INVARIANTS ERROR] shadow books: {type(e).__name__}: {e}", file=sys.stderr)
+    return code
+
+
+def _copy_line() -> str:
+    """The second copy's age (W184.1, GG-2197), printed where the window already looks. Default destination: ~/PMBackup."""
+    import ledger_copy
+    return "  " + ledger_copy.status(Path.home() / "PMBackup")[1]
 
 
 if __name__ == "__main__":

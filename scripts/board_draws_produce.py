@@ -25,6 +25,7 @@ import time
 import urllib.parse
 import urllib.request
 from collections import Counter
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -122,7 +123,8 @@ def _next_slate(sport: str, events: list, source, as_of: datetime, skipped: Coun
 
 
 def run(sport: str, as_of: datetime, events: list, source, root: str, *, dry_run: bool = False, horizon_h: float = 30.0,
-        n_draws=None, joint_version: str = "base", prune: bool = False, clock=time.time, next_slate: bool = False, part_slate: bool = False) -> dict:
+        n_draws=None, joint_version: str = "base", prune: bool = False, clock=time.time, next_slate: bool = False, part_slate: bool = False,
+        switches: str = "") -> dict:
     t0 = clock()
     skipped: Counter = Counter()
     errors: list = []
@@ -134,6 +136,8 @@ def run(sport: str, as_of: datetime, events: list, source, root: str, *, dry_run
         for game in games:
             try:
                 g = PR.produce(game, as_of, joint_version=joint_version, source=source, n_draws=n_draws)
+                if switches:                               # W184.2: the second pass names its switches in every saved game
+                    g = replace(g, inputs_stamp={**g.inputs_stamp, "bundle_switches": switches}, n=None)
                 p = store.save(target, g)
                 if hasattr(source, "save_late"):           # W177.1: NBA only, and only with PM_NBA_WHO_PLAYS on
                     source.save_late(p, g)
@@ -179,6 +183,7 @@ def main(argv=None) -> int:
     ap.add_argument("--props-raw", default=str(ROOT / "data" / "raw" / "nba_props"),
                     help="the props runner's store (box.json / tips.json): data/raw/nba_props, the dir run_nba_engine_props_shadow and nba_combo_shadow write")
     ap.add_argument("--archive-dir", default=str(ROOT / "exp_output" / "PRICE_ARCHIVE"))
+    ap.add_argument("--switches", default="", help="W184.2 second pass only: stamped into every saved game; this season's NBA morning record is not written")
     a = ap.parse_args(argv)
     as_of = datetime.now(timezone.utc).replace(microsecond=0) if a.as_of == "now" else PR.utc(a.as_of)
     if a.sport == "mlb":
@@ -187,9 +192,11 @@ def main(argv=None) -> int:
         return 0
     from prediction_market_bot.board_draws import box_sources as BS
     source = BS.build_source(a.sport, raw=a.nba_raw, props_raw=a.props_raw, archive_dir=a.archive_dir, next_slate=a.next_slate)
+    if a.switches and hasattr(source, "_record_morning"):
+        source._record_morning = lambda *args, **kw: None     # one morning record a game, the first pass's; a second price must not feed its residuals
     events = [e.strip() for e in a.games.split(",") if e.strip()] if a.games else open_events(a.sport)
     print(json.dumps(run(a.sport, as_of, events, source, a.root, dry_run=a.dry_run, horizon_h=a.horizon_h, n_draws=a.draws,
-                         joint_version=a.joint_version, prune=a.prune, next_slate=a.next_slate), sort_keys=True))
+                         joint_version=a.joint_version, prune=a.prune, next_slate=a.next_slate, switches=a.switches), sort_keys=True))
     return 0
 
 

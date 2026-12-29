@@ -95,3 +95,43 @@ def test_install_refuses_on_red_memory_and_the_line_has_a_registry_entry(tmp_pat
     assert I.main(["install"], now=now, sample_log=log, write=wrote.append) == 0
     assert "REFUSED: memory gate" in capsys.readouterr().out and not wrote
     assert I.base.wanted_lines(I.TARGET, (ROOT / "deploy" / "cron.parlay_log").read_text(), I.base.aci._rr().load())
+
+
+def test_links_switch_off_leaves_rows_byte_identical_and_on_adds_only_the_decision(monkeypatch):
+    t = ticket([[PY, "yes"], [REC, "yes"]], paid=0.20, taker="yes")
+    monkeypatch.delenv(R.LINKS_SWITCH, raising=False)
+    off = R.row_of(t, {})
+    for value in ("", "off", "0"):
+        monkeypatch.setenv(R.LINKS_SWITCH, value)
+        assert json.dumps(R.row_of(t, {})) == json.dumps(off)
+    monkeypatch.setenv(R.LINKS_SWITCH, "on")
+    on = R.row_of(t, {})
+    assert on.pop("decision") == "buy" and on == off
+
+
+def test_verdict_pays_the_fee_and_only_trades_a_priced_ticket():
+    priced = {"status": "priced", "ours": 0.30}
+    assert R.P.verdict(priced, 0.27) == "buy" and R.P.verdict(priced, 0.33) == "sell" and R.P.verdict(priced, 0.29) == "pass"
+    assert R.P.verdict({"status": "unproven", "ours": 0.9}, 0.2) == "pass" and R.P.verdict(priced, None) == "pass"
+    assert R.yes_price({"paid": 0.7, "taker": "no"}) == 0.3 and R.yes_price({"paid": 0.7, "taker": "no", "ask": 0.4}) == 0.4
+
+
+def test_settle_writes_ticket_and_leg_results_beside_the_night_and_asks_once(tmp_path):
+    rows = [R.row_of(ticket([[PY, "yes"], [REC, "no"]], paid=0.3), {}), R.row_of(ticket([[REC, "yes"], [OPP, "yes"]], paid=0.2), {})]
+    R.write(tmp_path / "night-20261220.jsonl.gz", rows, {})
+    before = (tmp_path / "night-20261220.jsonl.gz").read_bytes()
+    known = {rows[0]["t"]: "no", PY: "yes", REC: "yes"}                      # the second ticket has no result yet
+
+    def get(path, **q):
+        return {"markets": [{"ticker": t, "result": known.get(t, "")} for t in q["tickers"].split(",")]}
+
+    assert R.settle(get, tmp_path) == {"settled": 1, "not_settled_yet": 1}
+    assert R.read_rows(tmp_path / "settled-20261220.jsonl.gz") == [{"t": rows[0]["t"], "result": "no", "legs": ["yes", "yes"]}]
+    known[rows[1]["t"]] = "yes"
+    assert R.settle(get, tmp_path) == {"settled": 1, "not_settled_yet": 0}
+    assert R.settle(get, tmp_path) == {} and (tmp_path / "night-20261220.jsonl.gz").read_bytes() == before
+
+    def none_left(path, **q):
+        raise R.OutOfCalls
+    (tmp_path / "settled-20261220.jsonl.gz").unlink()
+    assert R.settle(none_left, tmp_path) == {"stopped_at_call_budget": 1}

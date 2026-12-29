@@ -1,0 +1,1549 @@
+{
+ "legs": {
+  "prop_rows": 16844,
+  "prop_no_quote": 3668,
+  "prop_sat_out": 186,
+  "prop_settle_disagrees": 2,
+  "prop": 12988,
+  "line": 7072
+ },
+ "engine_links": {
+  "ML x TOT": -0.0003,
+  "ML x TT": 0.5652,
+  "PTS x 3PM (same player)": 0.5972,
+  "PTS x AST (same player)": 0.0649,
+  "PTS x AST (teammates)": 0.0259,
+  "PTS x PTS (opponents)": 0.0338,
+  "PTS x PTS (teammates)": -0.1092,
+  "PTS x REB (same player)": 0.0909,
+  "REB x REB (teammates)": 0.031,
+  "SPR x TOT": -0.001,
+  "TOT x 3PM": 0.0985,
+  "TOT x PTS": 0.2159,
+  "TT x PTS (own)": 0.2611,
+  "WIN x PTS": 0.1446,
+  "WIN x REB": -0.0429
+ },
+ "tickets": [
+  {
+   "set": "cross",
+   "legs": 2,
+   "tickets": 7480,
+   "nights": 187,
+   "hit": 0.2865,
+   "A": {
+    "price": 0.2892,
+    "log_loss": 0.57592,
+    "brier": 0.19464,
+    "hit_minus_price": [
+     -0.00267,
+     -0.01343,
+     0.00792
+    ]
+   },
+   "B": {
+    "price": 0.2892,
+    "log_loss": 0.57597,
+    "brier": 0.19466,
+    "hit_minus_price": [
+     -0.00267,
+     -0.01343,
+     0.00794
+    ]
+   },
+   "C": {
+    "price": 0.2802,
+    "log_loss": 0.58879,
+    "brier": 0.19974,
+    "hit_minus_price": [
+     0.00629,
+     -0.00489,
+     0.01736
+    ]
+   },
+   "D": {
+    "price": 0.2892,
+    "log_loss": 0.57592,
+    "brier": 0.19464,
+    "hit_minus_price": [
+     -0.00267,
+     -0.01343,
+     0.00792
+    ]
+   },
+   "B-A": [
+    5e-05,
+    0.0,
+    9e-05
+   ],
+   "B-C": [
+    -0.01283,
+    -0.01881,
+    -0.0071
+   ],
+   "B-D": [
+    5e-05,
+    0.0,
+    9e-05
+   ],
+   "D-A": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "set": "cross",
+   "legs": 3,
+   "tickets": 6760,
+   "nights": 169,
+   "hit": 0.2189,
+   "A": {
+    "price": 0.2207,
+    "log_loss": 0.51391,
+    "brier": 0.16673,
+    "hit_minus_price": [
+     -0.00176,
+     -0.01231,
+     0.00995
+    ]
+   },
+   "B": {
+    "price": 0.2207,
+    "log_loss": 0.51388,
+    "brier": 0.16672,
+    "hit_minus_price": [
+     -0.00175,
+     -0.01231,
+     0.00996
+    ]
+   },
+   "C": {
+    "price": 0.1959,
+    "log_loss": 0.52225,
+    "brier": 0.16921,
+    "hit_minus_price": [
+     0.02308,
+     0.01215,
+     0.03483
+    ]
+   },
+   "D": {
+    "price": 0.2207,
+    "log_loss": 0.51391,
+    "brier": 0.16673,
+    "hit_minus_price": [
+     -0.00176,
+     -0.01231,
+     0.00995
+    ]
+   },
+   "B-A": [
+    -2e-05,
+    -8e-05,
+    3e-05
+   ],
+   "B-C": [
+    -0.00837,
+    -0.0143,
+    -0.00265
+   ],
+   "B-D": [
+    -2e-05,
+    -8e-05,
+    3e-05
+   ],
+   "D-A": [
+    0.0,
+    -0.0,
+    0.0
+   ]
+  },
+  {
+   "set": "priceable",
+   "legs": 2,
+   "tickets": 26995,
+   "nights": 173,
+   "hit": 0.2688,
+   "A": {
+    "price": 0.2687,
+    "log_loss": 0.56807,
+    "brier": 0.1909,
+    "hit_minus_price": [
+     0.0001,
+     -0.00377,
+     0.00372
+    ]
+   },
+   "B": {
+    "price": 0.2684,
+    "log_loss": 0.56797,
+    "brier": 0.19084,
+    "hit_minus_price": [
+     0.00031,
+     -0.00354,
+     0.00394
+    ]
+   },
+   "C": {
+    "price": 0.2616,
+    "log_loss": 0.57717,
+    "brier": 0.19441,
+    "hit_minus_price": [
+     0.00717,
+     0.00313,
+     0.01093
+    ]
+   },
+   "D": {
+    "price": 0.2687,
+    "log_loss": 0.56826,
+    "brier": 0.19097,
+    "hit_minus_price": [
+     3e-05,
+     -0.00381,
+     0.00365
+    ]
+   },
+   "B-A": [
+    -0.0001,
+    -0.00048,
+    0.00031
+   ],
+   "B-C": [
+    -0.0092,
+    -0.01249,
+    -0.00596
+   ],
+   "B-D": [
+    -0.00029,
+    -0.0007,
+    0.00016
+   ],
+   "D-A": [
+    0.00019,
+    -7e-05,
+    0.00044
+   ]
+  },
+  {
+   "set": "priceable",
+   "legs": 3,
+   "tickets": 18280,
+   "nights": 168,
+   "hit": 0.1955,
+   "A": {
+    "price": 0.1976,
+    "log_loss": 0.48759,
+    "brier": 0.15505,
+    "hit_minus_price": [
+     -0.00212,
+     -0.01106,
+     0.00784
+    ]
+   },
+   "B": {
+    "price": 0.1976,
+    "log_loss": 0.48758,
+    "brier": 0.15505,
+    "hit_minus_price": [
+     -0.00209,
+     -0.01103,
+     0.00785
+    ]
+   },
+   "C": {
+    "price": 0.1684,
+    "log_loss": 0.49616,
+    "brier": 0.15739,
+    "hit_minus_price": [
+     0.02716,
+     0.01776,
+     0.03741
+    ]
+   },
+   "D": {
+    "price": 0.1974,
+    "log_loss": 0.48787,
+    "brier": 0.15512,
+    "hit_minus_price": [
+     -0.0019,
+     -0.01079,
+     0.00803
+    ]
+   },
+   "B-A": [
+    -1e-05,
+    -0.00014,
+    0.00012
+   ],
+   "B-C": [
+    -0.00858,
+    -0.01305,
+    -0.00446
+   ],
+   "B-D": [
+    -0.00029,
+    -0.00088,
+    0.00027
+   ],
+   "D-A": [
+    0.00028,
+    -0.00036,
+    0.00095
+   ]
+  },
+  {
+   "set": "wide",
+   "legs": 2,
+   "tickets": 43619,
+   "nights": 209,
+   "hit": 0.2886,
+   "A": {
+    "price": 0.2883,
+    "log_loss": 0.57942,
+    "brier": 0.19631,
+    "hit_minus_price": [
+     0.00026,
+     -0.00307,
+     0.00392
+    ]
+   },
+   "B": {
+    "price": 0.2883,
+    "log_loss": 0.57947,
+    "brier": 0.19632,
+    "hit_minus_price": [
+     0.00028,
+     -0.00305,
+     0.00394
+    ]
+   },
+   "C": {
+    "price": 0.28,
+    "log_loss": 0.59039,
+    "brier": 0.20056,
+    "hit_minus_price": [
+     0.00852,
+     0.00496,
+     0.01231
+    ]
+   },
+   "D": {
+    "price": 0.2882,
+    "log_loss": 0.57868,
+    "brier": 0.19602,
+    "hit_minus_price": [
+     0.00036,
+     -0.00298,
+     0.00405
+    ]
+   },
+   "B-A": [
+    4e-05,
+    -6e-05,
+    0.00014
+   ],
+   "B-C": [
+    -0.01092,
+    -0.01392,
+    -0.00799
+   ],
+   "B-D": [
+    0.00078,
+    0.00043,
+    0.00115
+   ],
+   "D-A": [
+    -0.00074,
+    -0.00108,
+    -0.00039
+   ]
+  },
+  {
+   "set": "wide",
+   "legs": 3,
+   "tickets": 37653,
+   "nights": 182,
+   "hit": 0.2113,
+   "A": {
+    "price": 0.2089,
+    "log_loss": 0.50759,
+    "brier": 0.16378,
+    "hit_minus_price": [
+     0.0024,
+     -0.00354,
+     0.00838
+    ]
+   },
+   "B": {
+    "price": 0.2089,
+    "log_loss": 0.50758,
+    "brier": 0.16377,
+    "hit_minus_price": [
+     0.00239,
+     -0.00355,
+     0.00834
+    ]
+   },
+   "C": {
+    "price": 0.1843,
+    "log_loss": 0.51635,
+    "brier": 0.16629,
+    "hit_minus_price": [
+     0.02699,
+     0.02097,
+     0.03301
+    ]
+   },
+   "D": {
+    "price": 0.2091,
+    "log_loss": 0.50678,
+    "brier": 0.16352,
+    "hit_minus_price": [
+     0.00223,
+     -0.0037,
+     0.00818
+    ]
+   },
+   "B-A": [
+    -1e-05,
+    -0.00014,
+    0.00013
+   ],
+   "B-C": [
+    -0.00877,
+    -0.01159,
+    -0.00605
+   ],
+   "B-D": [
+    0.0008,
+    0.00023,
+    0.00139
+   ],
+   "D-A": [
+    -0.00081,
+    -0.00137,
+    -0.00028
+   ]
+  }
+ ],
+ "pairs": {
+  "nba|assists|assists|mates": {
+   "n": 2033,
+   "nights": 164,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.0437,
+     -0.06524,
+     -0.02096
+    ],
+    "B": [
+     -0.0437,
+     -0.06524,
+     -0.02096
+    ]
+   }
+  },
+  "nba|assists|assists|opps": {
+   "n": 2356,
+   "nights": 163,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.04886,
+     -0.07035,
+     -0.02702
+    ],
+    "B": [
+     -0.04886,
+     -0.07035,
+     -0.02702
+    ]
+   }
+  },
+  "nba|assists|ml|opp": {
+   "n": 1051,
+   "nights": 123,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.02225,
+     -0.048,
+     0.00407
+    ],
+    "B": [
+     -0.02225,
+     -0.048,
+     0.00407
+    ]
+   }
+  },
+  "nba|assists|ml|own": {
+   "n": 1086,
+   "nights": 122,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.00058,
+     -0.02934,
+     0.02603
+    ],
+    "B": [
+     -0.00058,
+     -0.02934,
+     0.02603
+    ]
+   }
+  },
+  "nba|assists|points|mates": {
+   "n": 7097,
+   "nights": 167,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.0159,
+     -0.03106,
+     -0.0014
+    ],
+    "B": [
+     -0.0159,
+     -0.03106,
+     -0.0014
+    ]
+   }
+  },
+  "nba|assists|points|opps": {
+   "n": 7974,
+   "nights": 171,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.03209,
+     -0.0451,
+     -0.01824
+    ],
+    "B": [
+     -0.03209,
+     -0.0451,
+     -0.01824
+    ]
+   }
+  },
+  "nba|assists|points|same": {
+   "n": 2528,
+   "nights": 170,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.01667,
+     -0.03266,
+     -0.00065
+    ],
+    "B": [
+     -0.01667,
+     -0.03266,
+     -0.00065
+    ]
+   }
+  },
+  "nba|assists|rebounds|mates": {
+   "n": 5548,
+   "nights": 170,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.02514,
+     -0.0418,
+     -0.00841
+    ],
+    "B": [
+     -0.02514,
+     -0.0418,
+     -0.00841
+    ]
+   }
+  },
+  "nba|assists|rebounds|opps": {
+   "n": 6161,
+   "nights": 170,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.03161,
+     -0.04572,
+     -0.01653
+    ],
+    "B": [
+     -0.03161,
+     -0.04572,
+     -0.01653
+    ]
+   }
+  },
+  "nba|assists|rebounds|same": {
+   "n": 2165,
+   "nights": 170,
+   "status": "accepted",
+   "table_link": 0.2265,
+   "both_minus": {
+    "A": [
+     0.00077,
+     -0.01754,
+     0.01948
+    ],
+    "B": [
+     -0.03321,
+     -0.05155,
+     -0.01439
+    ]
+   }
+  },
+  "nba|assists|spread|opp": {
+   "n": 2293,
+   "nights": 118,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.02899,
+     -0.05532,
+     -0.00295
+    ],
+    "B": [
+     -0.02899,
+     -0.05532,
+     -0.00295
+    ]
+   }
+  },
+  "nba|assists|spread|own": {
+   "n": 3308,
+   "nights": 119,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.02909,
+     0.00579,
+     0.05247
+    ],
+    "B": [
+     0.02909,
+     0.00579,
+     0.05247
+    ]
+   }
+  },
+  "nba|assists|team_total|opp": {
+   "n": 886,
+   "nights": 51,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.01466,
+     -0.04834,
+     0.02099
+    ],
+    "B": [
+     -0.01466,
+     -0.04834,
+     0.02099
+    ]
+   }
+  },
+  "nba|assists|team_total|own": {
+   "n": 893,
+   "nights": 51,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.02032,
+     -0.01998,
+     0.06213
+    ],
+    "B": [
+     0.02032,
+     -0.01998,
+     0.06213
+    ]
+   }
+  },
+  "nba|assists|threes|mates": {
+   "n": 3522,
+   "nights": 158,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.02999,
+     -0.04928,
+     -0.01218
+    ],
+    "B": [
+     -0.02999,
+     -0.04928,
+     -0.01218
+    ]
+   }
+  },
+  "nba|assists|threes|opps": {
+   "n": 3955,
+   "nights": 157,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.04663,
+     -0.06672,
+     -0.02788
+    ],
+    "B": [
+     -0.04663,
+     -0.06672,
+     -0.02788
+    ]
+   }
+  },
+  "nba|assists|threes|same": {
+   "n": 1526,
+   "nights": 165,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.03197,
+     -0.05326,
+     -0.0102
+    ],
+    "B": [
+     -0.03197,
+     -0.05326,
+     -0.0102
+    ]
+   }
+  },
+  "nba|assists|total|game": {
+   "n": 5655,
+   "nights": 123,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.011,
+     -0.01122,
+     0.03324
+    ],
+    "B": [
+     0.011,
+     -0.01122,
+     0.03324
+    ]
+   }
+  },
+  "nba|ml|points|opp": {
+   "n": 1722,
+   "nights": 129,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.00049,
+     -0.02394,
+     0.02465
+    ],
+    "B": [
+     0.00049,
+     -0.02394,
+     0.02465
+    ]
+   }
+  },
+  "nba|ml|points|own": {
+   "n": 1780,
+   "nights": 132,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.0025,
+     -0.02952,
+     0.02329
+    ],
+    "B": [
+     -0.0025,
+     -0.02952,
+     0.02329
+    ]
+   }
+  },
+  "nba|ml|rebounds|opp": {
+   "n": 1405,
+   "nights": 126,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.01041,
+     -0.01877,
+     0.039
+    ],
+    "B": [
+     0.01041,
+     -0.01877,
+     0.039
+    ]
+   }
+  },
+  "nba|ml|rebounds|own": {
+   "n": 1398,
+   "nights": 127,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.00602,
+     -0.03371,
+     0.02287
+    ],
+    "B": [
+     -0.00602,
+     -0.03371,
+     0.02287
+    ]
+   }
+  },
+  "nba|ml|team_total|opp": {
+   "n": 243,
+   "nights": 51,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.02097,
+     -0.06989,
+     0.0286
+    ],
+    "B": [
+     -0.02097,
+     -0.06989,
+     0.0286
+    ]
+   }
+  },
+  "nba|ml|team_total|own": {
+   "n": 245,
+   "nights": 50,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.04835,
+     -0.00877,
+     0.10251
+    ],
+    "B": [
+     0.04835,
+     -0.00877,
+     0.10251
+    ]
+   }
+  },
+  "nba|ml|threes|opp": {
+   "n": 809,
+   "nights": 114,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.02328,
+     -0.05572,
+     0.01066
+    ],
+    "B": [
+     -0.02328,
+     -0.05572,
+     0.01066
+    ]
+   }
+  },
+  "nba|ml|threes|own": {
+   "n": 792,
+   "nights": 115,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.00135,
+     -0.03379,
+     0.03379
+    ],
+    "B": [
+     0.00135,
+     -0.03379,
+     0.03379
+    ]
+   }
+  },
+  "nba|ml|total|game": {
+   "n": 2613,
+   "nights": 161,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.00803,
+     -0.01612,
+     0.03247
+    ],
+    "B": [
+     0.00803,
+     -0.01612,
+     0.03247
+    ]
+   }
+  },
+  "nba|points|points|mates": {
+   "n": 6117,
+   "nights": 170,
+   "status": "accepted",
+   "table_link": -0.0136,
+   "both_minus": {
+    "A": [
+     -0.01966,
+     -0.03423,
+     -0.00531
+    ],
+    "B": [
+     -0.01779,
+     -0.03236,
+     -0.00341
+    ]
+   }
+  },
+  "nba|points|points|opps": {
+   "n": 6733,
+   "nights": 167,
+   "status": "accepted",
+   "table_link": 0.0194,
+   "both_minus": {
+    "A": [
+     -0.01008,
+     -0.02627,
+     0.00644
+    ],
+    "B": [
+     -0.01275,
+     -0.02894,
+     0.00378
+    ]
+   }
+  },
+  "nba|points|rebounds|mates": {
+   "n": 9511,
+   "nights": 171,
+   "status": "accepted",
+   "table_link": 0.0156,
+   "both_minus": {
+    "A": [
+     -0.00636,
+     -0.01925,
+     0.00724
+    ],
+    "B": [
+     -0.0086,
+     -0.02149,
+     0.00501
+    ]
+   }
+  },
+  "nba|points|rebounds|opps": {
+   "n": 10291,
+   "nights": 173,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.00718,
+     -0.02075,
+     0.00687
+    ],
+    "B": [
+     -0.00718,
+     -0.02075,
+     0.00687
+    ]
+   }
+  },
+  "nba|points|rebounds|same": {
+   "n": 3293,
+   "nights": 172,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.02385,
+     0.01021,
+     0.03843
+    ],
+    "B": [
+     0.02385,
+     0.01021,
+     0.03843
+    ]
+   }
+  },
+  "nba|points|spread|opp": {
+   "n": 3891,
+   "nights": 123,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.03816,
+     -0.05909,
+     -0.01702
+    ],
+    "B": [
+     -0.03816,
+     -0.05909,
+     -0.01702
+    ]
+   }
+  },
+  "nba|points|spread|own": {
+   "n": 5362,
+   "nights": 131,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.03188,
+     0.00736,
+     0.05478
+    ],
+    "B": [
+     0.03188,
+     0.00736,
+     0.05478
+    ]
+   }
+  },
+  "nba|points|team_total|opp": {
+   "n": 1480,
+   "nights": 51,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.01037,
+     -0.02979,
+     0.05344
+    ],
+    "B": [
+     0.01037,
+     -0.02979,
+     0.05344
+    ]
+   }
+  },
+  "nba|points|team_total|own": {
+   "n": 1482,
+   "nights": 51,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.03074,
+     -0.00749,
+     0.06913
+    ],
+    "B": [
+     0.03074,
+     -0.00749,
+     0.06913
+    ]
+   }
+  },
+  "nba|points|threes|mates": {
+   "n": 6450,
+   "nights": 160,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.02715,
+     -0.04293,
+     -0.01228
+    ],
+    "B": [
+     -0.02715,
+     -0.04293,
+     -0.01228
+    ]
+   }
+  },
+  "nba|points|threes|opps": {
+   "n": 6619,
+   "nights": 162,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.02635,
+     -0.04333,
+     -0.00845
+    ],
+    "B": [
+     -0.02635,
+     -0.04333,
+     -0.00845
+    ]
+   }
+  },
+  "nba|points|threes|same": {
+   "n": 2038,
+   "nights": 166,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.06442,
+     0.04545,
+     0.08237
+    ],
+    "B": [
+     0.06442,
+     0.04545,
+     0.08237
+    ]
+   }
+  },
+  "nba|points|total|game": {
+   "n": 9332,
+   "nights": 133,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.02321,
+     -0.0,
+     0.04745
+    ],
+    "B": [
+     0.02321,
+     -0.0,
+     0.04745
+    ]
+   }
+  },
+  "nba|rebounds|rebounds|mates": {
+   "n": 3705,
+   "nights": 168,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.00839,
+     -0.02908,
+     0.01461
+    ],
+    "B": [
+     -0.00839,
+     -0.02908,
+     0.01461
+    ]
+   }
+  },
+  "nba|rebounds|rebounds|opps": {
+   "n": 3979,
+   "nights": 169,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.00498,
+     -0.01545,
+     0.02607
+    ],
+    "B": [
+     0.00498,
+     -0.01545,
+     0.02607
+    ]
+   }
+  },
+  "nba|rebounds|spread|opp": {
+   "n": 3069,
+   "nights": 123,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.01402,
+     -0.03796,
+     0.01023
+    ],
+    "B": [
+     -0.01402,
+     -0.03796,
+     0.01023
+    ]
+   }
+  },
+  "nba|rebounds|spread|own": {
+   "n": 4284,
+   "nights": 124,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.01943,
+     -0.00492,
+     0.04229
+    ],
+    "B": [
+     0.01943,
+     -0.00492,
+     0.04229
+    ]
+   }
+  },
+  "nba|rebounds|team_total|opp": {
+   "n": 1152,
+   "nights": 51,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.00511,
+     -0.04103,
+     0.03524
+    ],
+    "B": [
+     -0.00511,
+     -0.04103,
+     0.03524
+    ]
+   }
+  },
+  "nba|rebounds|team_total|own": {
+   "n": 1168,
+   "nights": 51,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.01268,
+     -0.01684,
+     0.04375
+    ],
+    "B": [
+     0.01268,
+     -0.01684,
+     0.04375
+    ]
+   }
+  },
+  "nba|rebounds|threes|mates": {
+   "n": 5077,
+   "nights": 157,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.01463,
+     -0.03171,
+     0.00348
+    ],
+    "B": [
+     -0.01463,
+     -0.03171,
+     0.00348
+    ]
+   }
+  },
+  "nba|rebounds|threes|opps": {
+   "n": 5110,
+   "nights": 160,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.01586,
+     -0.0338,
+     0.00224
+    ],
+    "B": [
+     -0.01586,
+     -0.0338,
+     0.00224
+    ]
+   }
+  },
+  "nba|rebounds|threes|same": {
+   "n": 1661,
+   "nights": 159,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.00565,
+     -0.01526,
+     0.02487
+    ],
+    "B": [
+     0.00565,
+     -0.01526,
+     0.02487
+    ]
+   }
+  },
+  "nba|rebounds|total|game": {
+   "n": 7428,
+   "nights": 126,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.0139,
+     -0.0336,
+     0.00623
+    ],
+    "B": [
+     -0.0139,
+     -0.0336,
+     0.00623
+    ]
+   }
+  },
+  "nba|spread|team_total|opp": {
+   "n": 730,
+   "nights": 51,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.03563,
+     -0.08072,
+     0.01172
+    ],
+    "B": [
+     -0.03563,
+     -0.08072,
+     0.01172
+    ]
+   }
+  },
+  "nba|spread|team_total|own": {
+   "n": 729,
+   "nights": 51,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.10254,
+     0.04223,
+     0.16483
+    ],
+    "B": [
+     0.10254,
+     0.04223,
+     0.16483
+    ]
+   }
+  },
+  "nba|spread|threes|opp": {
+   "n": 1536,
+   "nights": 108,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.03805,
+     -0.06966,
+     -0.00342
+    ],
+    "B": [
+     -0.03805,
+     -0.06966,
+     -0.00342
+    ]
+   }
+  },
+  "nba|spread|threes|own": {
+   "n": 2707,
+   "nights": 106,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.0151,
+     -0.01544,
+     0.04539
+    ],
+    "B": [
+     0.0151,
+     -0.01544,
+     0.04539
+    ]
+   }
+  },
+  "nba|spread|total|game": {
+   "n": 7819,
+   "nights": 161,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.01423,
+     -0.00722,
+     0.03734
+    ],
+    "B": [
+     0.01423,
+     -0.00722,
+     0.03734
+    ]
+   }
+  },
+  "nba|team_total|team_total|opp": {
+   "n": 264,
+   "nights": 50,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.01935,
+     -0.05352,
+     0.0935
+    ],
+    "B": [
+     0.01935,
+     -0.05352,
+     0.0935
+    ]
+   }
+  },
+  "nba|team_total|threes|opp": {
+   "n": 691,
+   "nights": 50,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.03369,
+     -0.08246,
+     0.01622
+    ],
+    "B": [
+     -0.03369,
+     -0.08246,
+     0.01622
+    ]
+   }
+  },
+  "nba|team_total|threes|own": {
+   "n": 701,
+   "nights": 51,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.01423,
+     -0.03336,
+     0.06291
+    ],
+    "B": [
+     0.01423,
+     -0.03336,
+     0.06291
+    ]
+   }
+  },
+  "nba|team_total|total|game": {
+   "n": 1473,
+   "nights": 51,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     0.09872,
+     0.04625,
+     0.14906
+    ],
+    "B": [
+     0.09872,
+     0.04625,
+     0.14906
+    ]
+   }
+  },
+  "nba|threes|threes|mates": {
+   "n": 1824,
+   "nights": 149,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.03328,
+     -0.06013,
+     -0.00715
+    ],
+    "B": [
+     -0.03328,
+     -0.06013,
+     -0.00715
+    ]
+   }
+  },
+  "nba|threes|threes|opps": {
+   "n": 1696,
+   "nights": 149,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.02389,
+     -0.05355,
+     0.00599
+    ],
+    "B": [
+     -0.02389,
+     -0.05355,
+     0.00599
+    ]
+   }
+  },
+  "nba|threes|total|game": {
+   "n": 4280,
+   "nights": 114,
+   "status": "untested",
+   "table_link": 0.0,
+   "both_minus": {
+    "A": [
+     -0.00987,
+     -0.03614,
+     0.01792
+    ],
+    "B": [
+     -0.00987,
+     -0.03614,
+     0.01792
+    ]
+   }
+  }
+ }
+}

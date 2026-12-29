@@ -196,9 +196,11 @@ def main(argv=None) -> int:
     ap.add_argument("--board", action="store_true", help="board mode: a row for every priced open ticker of the slate, serving_p None")
     ap.add_argument("--sport", choices=("nba", "nhl", "nfl", "mlb"), help="board mode: the sport whose stored draws define the slate")
     ap.add_argument("--markets", help="board mode: JSON list of open markets (ticker, event_ticker, yes_bid, yes_ask); default fetches Kalshi public")
+    ap.add_argument("--save-markets", help="write the open-market list this run priced (W184.2)")
     ap.add_argument("--max-rows", type=int, default=C.MAX_BOARD_ROWS)
     ap.add_argument("--no-anchor", action="store_true")
     ap.add_argument("--now", help="replay only: ISO UTC time the rows are built as (default: the clock)")
+    ap.add_argument("--switches", default="", help="W184.2 second pass only: written into every row as bundle_switches")
     ap.add_argument("--quote-root", default=str(ROOT / "exp_output" / "PRICE_ARCHIVE"))
     a = ap.parse_args(argv)
     if not C.enabled():
@@ -223,6 +225,9 @@ def main(argv=None) -> int:
         sdir = os.path.join(a.draws_root, a.sport)
         keys = {f"{a.sport}:{f[:-4]}" for f in (os.listdir(sdir) if os.path.isdir(sdir) else []) if f.endswith(".npz") and not f.endswith(".tmp.npz")}
         mk = json.load(open(a.markets)) if a.markets else fetch_board_markets(a.sport, keys)  # ledger-read-ok: saved open-market list (a few thousand compact dicts), not a ledger
+        if a.save_markets:                          # W184.2: the second price reads this list, so both price the same markets
+            with open(a.save_markets, "w") as f:
+                json.dump(mk, f)
         seen, kept, no_draws = len(mk), [], {}              # W175.1: a market of a game with no draws is a counted reason, not a silent drop
         for m in mk:
             gk = C.L.parse_ticker(m.get("ticker") or m.get("market_ticker")).game_key
@@ -265,7 +270,10 @@ def main(argv=None) -> int:
     if PS.enabled():
         prop_shape_fn = PS.prop_shape_fn_from(make_quotes_for(anchor_fn, a.quote_root))
     prev = previous_mids(a.out, {r.get("market_ticker") for r in rows})
-    out = C.run(rows, draws_for, ev, tier_for=tier_for, now_iso=now_iso, append=C.append_jsonl(a.out), anchor_fn=anchor_fn, row_source=source,
+    append = C.append_jsonl(a.out)
+    if a.switches:                                  # W184.2: every saved price of the second pass names its switches
+        write, append = append, lambda row: write(dict(row, bundle_switches=a.switches))
+    out = C.run(rows, draws_for, ev, tier_for=tier_for, now_iso=now_iso, append=append, anchor_fn=anchor_fn, row_source=source,
                 prop_shape_fn=prop_shape_fn, quote_prev_for=lambda r: prev.get(r["market_ticker"]))
     if slate_dir is not None:
         slate_dir.cleanup()

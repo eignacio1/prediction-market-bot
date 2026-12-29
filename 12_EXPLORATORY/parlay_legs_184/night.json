@@ -1,0 +1,47 @@
+{
+ "night": "2026-02-01",
+ "tickets": 183,
+ "before": {
+  "kinds": {
+   "sell": 74,
+   "buy": 37,
+   "pass": 72
+  },
+  "net_cents_all_picks": -412.6,
+  "cell_choice": {
+   "NO_BET": 183
+  }
+ },
+ "after": {
+  "kinds": {
+   "sell": 21,
+   "pass": 156,
+   "buy": 6
+  },
+  "net_cents_all_picks": 103.0,
+  "cell_choice": {
+   "NO_BET": 183
+  }
+ },
+ "changed": 109,
+ "example": {
+  "legs": [
+   [
+    "KXNBAREB-26FEB01BKNDET-BKNNCLAXTON33-8",
+    "no",
+    0.575
+   ],
+   [
+    "KXNBAAST-26FEB01BKNDET-BKNNCLAXTON33-4",
+    "yes",
+    0.335
+   ]
+  ],
+  "price": 0.2049,
+  "simulated_game": 0.2859,
+  "market_links": 0.1598,
+  "before": "buy",
+  "after": "sell",
+  "hit": 0
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "2021": {
+  "team sides": 2802,
+  "differ": 0
+ },
+ "2022": {
+  "team sides": 2800,
+  "differ": 1
+ },
+ "2023": {
+  "team sides": 2800,
+  "differ": 1
+ },
+ "2024": {
+  "team sides": 2796,
+  "differ": 3
+ },
+ "2025": {
+  "team sides": 2788,
+  "differ": 0
+ },
+ "all": {
+  "team sides": 13986,
+  "differ": 5
+ }
+}
