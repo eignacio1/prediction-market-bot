@@ -89,6 +89,7 @@ SWITCHES: dict[str, dict] = {
     "PM_NHL_SCRATCHES": dict(kind="engine_model", phase="incident", gate="switch", text="W181.7 default OFF: who_plays_nhl adds the public NHL API right-rail scratches (publication time unknown; injured reserve mostly absent) to its injury rows, which the live team-form shift reads; NOT judged; Kelly 0, no orders", defined_in="src/prediction_market_bot/nhl_engine/who_plays_nhl.py", evidence=None, sport="NHL"),
     "PM_NHL_TEAM_FORM": dict(kind="engine_model", phase="incident", gate="switch", text="W179.3 ON 2026-12-25 in run_board_engines.py (operator 02:06 PT): NHL board draws shift goals for current form and missing skaters (passed its held-out test on results, 12_EXPLORATORY/nhl_price_179/RESULT_W179_3.md); replaces PM_NHL_WHO_PLAYS when on; Kelly 0, no orders", defined_in="src/prediction_market_bot/nhl_engine/team_form_nhl.py", evidence=None, sport="NHL"),
     "PM_BOARD_FACTS": dict(kind="logging_key", phase="post_incident", gate="switch", text="W180.6 default OFF (challenger only): game facts from filter_supply on every board row, under the game's own event name; logged only, no tree / side / size / order change", defined_in="src/prediction_market_bot/board_draws/challenger.py", evidence=None),
+    "PM_BOARD_SECOND_PRICE": dict(kind="logging_key", phase="post_incident", gate="switch", text="W184.2 default OFF: after the morning board run, a second price with deploy/board_switches_184.env goes to its own draws root and ledger; the choices read it while ON; the first pass is unchanged; Kelly 0, no orders", defined_in="scripts/run_board_engines.py", evidence=None),
     "PM_BOARD_LOW_MEM": dict(kind="logging_key", phase="post_incident", gate="switch", text="W182.6 default OFF: the morning board run holds less memory (C allocator; only the slate's own quotes are loaded); same rows and draws; no price, tree or order change", defined_in="scripts/run_board_engines.py", evidence=None),
     "PM_BOARD_GAME_QUOTES": dict(kind="logging_key", phase="incident", gate="switch", text="W181.5 default OFF: the morning board run also writes each game's quotes to exp_output/BOARD_NEAR so the near-start look can state the move since the morning; no price, row, tree or order change", defined_in="scripts/run_board_engines.py", evidence=None),
     "PM_BOARD_PLAYER_RUNGS": dict(kind="logging_key", phase="incident", gate="switch", text="W164.2 default OFF (challenger only): anchors each quoted player's main rung too; OFF is the game-lines-only anchor byte for byte; Kelly 0, no orders", defined_in="src/prediction_market_bot/board_draws/challenger.py", evidence=None),
@@ -166,6 +167,7 @@ ENV_SWITCHES: dict[str, dict] = {
 }
 # Keys found in the code that are NOT default-OFF on/off switches: why each is not an inventory item.
 EXCLUDED: dict[str, str] = {
+    "PM_BOARD_": "a name prefix (run_board_engines.second_env reads the board's lines by it), not a key",
     "PM_SHADOW_DIR": "path selector (where the shadow ledgers live)",
     "PM_PRICE_ARCHIVE_DIR": "path selector",
     "PM_NFL_MATCHUP_BOOK_V3_DIR": "path selector",
@@ -231,6 +233,7 @@ NO_PATH: dict[str, str] = {
     "asset:pam_nfl_pit_archetypes": "data files; read only behind PM_PAM_NFL_LOG / PM_PAM_SPLITS (OFF)",
     "switch:PM_NBA_SEASON_SHIFTS": "the challenger row exists either way; use is in the draws stamps, read by the box task board_draws_stamps_read, not by this probe (12-25: 0 of 5 used)",
     "switch:PM_NBA_WHO_PLAYS": "same as PM_NBA_SEASON_SHIFTS: draws stamps, box task board_draws_stamps_read (12-25: 0 of 5 used)",
+    "switch:PM_BOARD_SECOND_PRICE": "writes its own ledger (BOARD_CHALLENGER_SECOND.jsonl); no probe reads it yet",
     "switch:PM_BOARD_PROP_SHAPES": "changes how a prop row is priced; no row field this probe checks names it",
     "asset:reason_weights": "weights file read by the reason score; no row field this probe checks names it",
     "switch:PM_MUSE_SNAPSHOT_FAMILIES": "opens snapshot families to readers; no row field names it",

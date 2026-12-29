@@ -2256,3 +2256,10 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Opened:** 2026-12-28 · W184.1, alarm table · **Pillar:** PLUMBING
 **What:** `scripts/distance_to_optimum.py` (B1H row check) and `scripts/forward_look_ledger.py` call `silent_arms._nfl_starts` / `_nba_engine_starts` / `_nhl_starts` directly, so a schedule fault like GG-2194 makes them read "nothing due". W184.1 gave the silent-arm entries a second source; these two files were outside its block.
 **Close when:** both read starts through `silent_arms._with_second`, and a replay of the broken schedule shows the gap.
+
+### GG-2208 — the board's market read drops a whole series, silently, on any error
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-28 · W184.2 · **Pillar:** BREADTH
+**What:** `run_board_challenger.fetch_board_markets` breaks out of a series on any exception and says nothing. From a Mac on 12-28, 16 of 34 NFL reads got HTTP 429 and those series were not priced. Not checked whether the server gets 429s.
+**Fix:** retry with backoff and count failed series on the run row.
+**Close when:** a run row reports series listed and failed, and a slate shows 0 failed.

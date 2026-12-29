@@ -482,6 +482,11 @@ TASKS: dict[str, str] = {
     "ledger_copy_dry": f"systemd-run --scope -q -p MemoryMax=150M -p MemorySwapMax=0 env {PY} scripts/ledger_copy.py list",  # W184.1 GG-2197, read-only: files and bytes by class and folder (what the second copy would hold); run outside 16Z-04Z
     "ledger_copy_one": f"systemd-run --scope -q -p MemoryMax=150M -p MemorySwapMax=0 env {PY} scripts/ledger_copy.py check logs/arm_orders/orders.jsonl",  # W184.1, read-only: the biggest order log through compress + decompress in memory: rows, sha256, compressed bytes, peak MB; writes nothing, sends nothing
     "shadow_ledger_check": f"{PY} scripts/assert_ledger_invariants.py --shadow-only",  # W184.1, read-only: newest NBA/NFL/NHL shadow rows: prices, quotes, logged before the start; reads no outcome
+    # W184.2: the server's own runner, one sport, both prices, everything written under /tmp. Each step keeps the runner's cap (300 MB producers).
+    # No order. NBA also appends its one morning-record line a game (the next scheduled run supersedes it). TO RUN outside 16Z-04Z.
+    "bundle_nba_dry": "export $(grep -v '^#' .env | xargs) && d=$(mktemp -d /tmp/bundle_dry_nba.XXXXXX) && PM_BOARD_SECOND_PRICE=on " + f"{PY} scripts/run_board_engines.py --sports nba" + " --quote-root $d/quotes --draws-root $d/draws --second-root $d/draws2 --ledger $d/old.jsonl --second-ledger $d/new.jsonl --log $d/runs.jsonl",
+    "bundle_nfl_dry": "export $(grep -v '^#' .env | xargs) && d=$(mktemp -d /tmp/bundle_dry_nfl.XXXXXX) && PM_BOARD_SECOND_PRICE=on " + f"{PY} scripts/run_board_engines.py --sports nfl" + " --quote-root $d/quotes --draws-root $d/draws --second-root $d/draws2 --ledger $d/old.jsonl --second-ledger $d/new.jsonl --log $d/runs.jsonl",
+    "bundle_nhl_dry": "export $(grep -v '^#' .env | xargs) && d=$(mktemp -d /tmp/bundle_dry_nhl.XXXXXX) && PM_BOARD_SECOND_PRICE=on " + f"{PY} scripts/run_board_engines.py --sports nhl" + " --quote-root $d/quotes --draws-root $d/draws --second-root $d/draws2 --ledger $d/old.jsonl --second-ledger $d/new.jsonl --log $d/runs.jsonl",
 }
 
 _REDACT = [
