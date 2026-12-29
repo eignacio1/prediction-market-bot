@@ -35,7 +35,7 @@ def orders(raw: Path):
                 continue
             price = round(1 - ask + .01, 4)
             filled = any(c[4] is not None and c[4] > 1 - price + 1e-9 for c in m["candles"] if t < c[0] <= tip - 1800)
-            yield {"date": g["date"][:10], "stat": m["stat"], "filled": filled, "worth": (1 - float(m["settle"]) - price) if filled else 0.0}
+            yield {"date": g["date"][:10], "stat": m["stat"], "ticker": m["ticker"], "price": price, "filled": filled, "worth": (1 - float(m["settle"]) - price) if filled else 0.0}
 
 
 def summary(x: list) -> tuple:
