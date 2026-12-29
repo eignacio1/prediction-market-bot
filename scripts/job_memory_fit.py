@@ -116,6 +116,7 @@ ITEMS = [
     ("switch:PM_NHL_WHO_PLAYS", "inside", None, "board engine; never measured", BOARD),
     ("switch:PM_REASON_SCORE", "inside", None, "tree reason score; never measured", ALL),
     ("switch:PM_ONE_MACHINE_PLAYERS", "inside", None, "reads small choices files; never measured", ALL),
+    ("switch:PM_FRESH_WORTH", "inside", None, "reads one small night-rows file into the choices; never measured", ALL),
     ("switch:PM_PARLAY_LINKS_V2", "inside", None, "parlay log (W184.5); Mac replay with settle peak 63.7 MB; not measured on the box", ALL),
     ("switch:PM_POG_PAIR_PRICE", "inside", None, "pot of gold pair price; never measured", ALL),
     ("switch:PM_PROPS_TONIGHT", "inside", None, "props runner; never measured", ALL),

@@ -1,6 +1,8 @@
 """W185.5: today's worth = the frozen choices file plus the nights since (12_EXPLORATORY/learn_nightly_185/SPEC.md)."""
 import copy
+import json
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
 from prediction_market_bot.decision_trees import one_machine as OM
 from prediction_market_bot.decision_trees.arm_costs import fresh as F
@@ -87,3 +89,39 @@ def test_neighbours_share_the_surprise():
     nights = {_day(i): {KEY: (-0.1, 6), other: (0.02, 6)} for i in range(5)}
     pooled, alone = F.walk(priors, copy.deepcopy(nights)), F.walk(priors, nights, pool=False)
     assert alone[KEY]["net"] <= pooled[KEY]["net"] <= pooled[other]["net"] <= alone[other]["net"]
+
+
+def test_switch_off_is_byte_identical_and_on_reads_the_nights(tmp_path, monkeypatch):
+    from prediction_market_bot.board_draws import challenger as C
+    from prediction_market_bot.board_draws import legs as L
+    doc = C._choices("nba")
+    cell = sorted(doc["cells"])[0]
+    market, band = cell.split("|")
+    row = {"market_type": market, "band": band, "yes_bid": .39, "yes_ask": .41}
+    leg = L.parse_ticker("KXNBAPTS-26DEC28BOSNYK-BOSJBROWN7-20")
+    monkeypatch.setenv(C.PLAYERS_SWITCH, "on")
+    monkeypatch.delenv(F.SWITCH, raising=False)
+    before = C.prop_decision(row, leg, .5)
+    nights = [{"layer": "execution", "name": f"night:RIDE:{F.label(doc['cells'][cell]['leaves'][C.cell_choice(row, leg, .4)['leaf']]['when'])}",
+               "sport": "NBA", "market": market, "band": band, "value": -.3, "se": .2, "games": 6, "through": f"2027-01-{i:02d}",
+               "source": "t"} for i in range(1, 29)]
+    (tmp_path / "night.jsonl").write_text("".join(json.dumps(r) + "\n" for r in nights))
+    monkeypatch.setattr(F.today, "__defaults__", (tmp_path,))
+    C._fresh_choices.cache_clear()
+    assert json.dumps(C.prop_decision(row, leg, .5)) == json.dumps(before)
+    monkeypatch.setenv(F.SWITCH, "on")
+    after = C.prop_decision(row, leg, .5)
+    C._fresh_choices.cache_clear()
+    ride = after["choice"]["arms"]["RIDE"]
+    assert ride["fresh"]["nights"] == 28 and ride["net"] < before["choice"]["arms"]["RIDE"]["net"]
+    assert after["arm"] == "NO_BET" and after["candidate_arms"] == before["candidate_arms"]
+
+
+def test_nightly_job_writes_night_rows(tmp_path):
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import results_back as J
+    assert J.write_nights([], tmp_path) == 0 and not (tmp_path / "night.jsonl").exists()
+    r = {"layer": "execution", "name": "night:RIDE:x", "sport": "NBA", "market": "m", "band": "T2", "value": 0.0, "se": .4, "games": 1,
+         "through": "2027-01-01", "source": "t"}
+    assert J.write_nights([r], tmp_path) == 1 and F.OM.load_lessons(tmp_path) == [r]
