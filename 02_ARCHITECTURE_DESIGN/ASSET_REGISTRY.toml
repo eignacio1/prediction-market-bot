@@ -1371,7 +1371,7 @@ verdict = "passed"
 skills = ["volume and rate"]
 switch = ["PM_NBA_PROPS_V2"]
 modules = ["nba_engine/props_v2", "nba_engine/prop_minutes"]
-readers = ["scripts/run_nba_engine_props_shadow.py", "src/prediction_market_bot/pregame_shadow/nba_engine_props_v2_forecaster.py"]
+readers = ["scripts/run_nba_engine_props_shadow.py", "src/prediction_market_bot/pregame_shadow/nba_engine_props_v2_forecaster.py", "src/prediction_market_bot/board_draws/box_sources.py"]
 result = "12_EXPLORATORY/nba_180/RESULT_W180_1.md"
 next = ["the simulated game (one set of minutes)", "parlay legs", "rest-of-game price", "the nightly run"]
 

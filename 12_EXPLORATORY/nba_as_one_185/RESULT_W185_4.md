@@ -16,7 +16,7 @@ Players against their team (points): share of rows cut to fit .319 (three) to .2
 
 Margin / total squared-error roots are W184.2's: margin none 13.896, all 13.575; total none 18.895, all 18.321.
 
-**Clash (named):** `PM_NBA_PACE_FOLLOW` on top of `PM_NBA_TRIES` costs rebounds +.0092 [.0009, .0175] against TRIES alone. Small; not fixed.
+**Clash (named):** `PM_NBA_PACE_FOLLOW` on top of `PM_NBA_TRIES` costs rebounds +.0092 [.0009, .0175] against TRIES alone, and still helps assists (-.0031 [-.0055, -.0008]) and threes (-.0014 [-.0025, -.0003]). So it stays on, a judgment call; `PM_NBA_PACE_FOLLOW=off` in `.env` turns it off.
 
 ## End to end (server runner, dry, this Mac)
 `replay.py`: the 12-28 slate (4 games) as of 23:55Z on saved pre-game quotes, both passes, real runner. Log: `END_TO_END_26DEC28.log`.
