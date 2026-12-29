@@ -7,6 +7,10 @@ so they are never alarms. Computed on read; reads files only, writes nothing, to
 Why this exists: the MLB postseason shadow wrote nothing for ~29h (GG-532) and was found by hand. Every other
 freshness chip is mtime-based and goes quiet-green on an off-day; none asks "was there anything to write?".
 
+W184.1 (GG-2194): "was there anything to write?" is not answered by the runner's own schedule alone. NBA, NFL and NHL have a SECOND SOURCE,
+a schedule file committed to the repo, that fills every ET day the runner's store does not have (``SECOND_SOURCES``). An arm with none is
+named in ``BLIND`` with the reason; ``tests/test_alarms_do_not_share_a_source.py`` fails on an arm that is in neither.
+
 N per arm is stated on its ``ArmSpec.why``. Rows count if written up to ``lead_h`` BEFORE the window opens: the
 pregame arms write T3 rows up to 60 minutes before a start, so a game at the window's left edge was
 legitimately served by a row just before it.
@@ -553,6 +557,60 @@ def _nba_engine_starts(repo: Path) -> list[datetime]:
     return [t.to_pydatetime() for t in tips]
 
 
+# ── W184.1: the alarm's own eyes. Each file is in git, so a broken or stopped fetch on the box cannot shorten it. These parsers are this
+# module's own on purpose: nothing a runner's loader does to its schedule can reach them.
+SECOND_SOURCES = {
+    "NBA": "data/reference/nba_schedule_2026_27.json",     # regular season; the NBA pre-game runner also fills from it (since 12-26)
+    "NFL": "data/schedules/nfl_2026.json",                 # regular season; a committed snapshot of the runner's nflverse schedule
+    "NHL": "data/reference/nhl_schedule_2026_27.json",     # regular season; NHL API, fetched 12-28; no runner reads it
+}
+# arm key -> why the alarm still cannot see it from outside its own inputs
+BLIND = {
+    "mlb_shadow": "no second MLB schedule in the repo (season over until 2027)",
+    "t1_mlb": "no second MLB schedule in the repo (season over until 2027)",
+    "t4_mlb": "no second MLB schedule in the repo (season over until 2027)",
+    "nba_preseason_shadow": "the second NBA file holds the regular season only",
+}
+_ET = ZoneInfo("America/New_York")
+
+
+def _second_starts(repo: Path, sport: str) -> list[datetime]:
+    """Starts in the sport's second source; [] when the file is absent or unreadable (the alarm then judges as it did before)."""
+    try:
+        d = json.loads((Path(repo) / SECOND_SOURCES[sport]).read_text())  # ledger-read-ok: committed schedule file, not a ledger
+        if sport == "NBA":
+            games = {(day, h, a): tip for day, h, a, tip in d["games"]}
+            for m in d.get("amendments", []):
+                games.pop((m.get("old_date_et") or m["date_et"], m["home"], m["away"]), None)
+                if m.get("tip_utc"):
+                    games[(m["date_et"], m["home"], m["away"])] = m["tip_utc"]
+            return [t for t in map(_parse, games.values()) if t]
+        if sport == "NFL":
+            return [datetime.fromisoformat(f"{g['gameday']}T{g['gametime']}").replace(tzinfo=_ET).astimezone(timezone.utc)
+                    for g in d["games"] if g.get("gametime")]
+        return [t for t in (_parse(g.get("start_time_utc")) for g in d["games"] if g.get("schedule_state", "OK") == "OK") if t]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+
+
+def _with_second(repo: Path, sport: str, store: Callable) -> list[datetime]:
+    """The runner's store, plus the second source's starts on every ET day the store has no game. Day level: a day the store knows about
+    keeps the store's own times, so a retimed game is not counted twice. An unreadable store is judged from the second source alone."""
+    err = None
+    try:
+        own = list(store())
+    except Exception as e:
+        own, err = [], e
+    other = _second_starts(repo, sport)
+    if not other:
+        if err:
+            raise err
+        return own
+    have = {t.astimezone(_ET).date() for t in own}
+    extra = [t for t in other if t.astimezone(_ET).date() not in have]
+    return sorted(own + extra) if extra else own
+
+
 def _all_sport_starts(repo: Path, now: datetime, fns: Optional[tuple] = None) -> list[datetime]:
     """NBA + NFL + NHL starts (the sports the board and the arm orders run in). Unreadable sports are skipped; all unreadable raises."""
     out: list = []
@@ -678,12 +736,13 @@ def load_inputs(repo: Path, logs: Optional[Path] = None, now: Optional[datetime]
             raise v
         return call
 
-    nfl_s = once("nfl", lambda: _nfl_starts(repo))
-    nba_eng_s = once("nba_eng", lambda: _nba_engine_starts(repo))
-    nhl_s = once("nhl", lambda: _nhl_starts(repo, now))
+    nfl_s = once("nfl", lambda: _with_second(repo, "NFL", lambda: _nfl_starts(repo)))
+    nba_eng_s = once("nba_eng", lambda: _with_second(repo, "NBA", lambda: _nba_engine_starts(repo)))
+    nhl_s = once("nhl", lambda: _with_second(repo, "NHL", lambda: _nhl_starts(repo, now)))
     nba_games = once("nba_games", lambda: _nba_games(repo))
     nba_s = lambda st: once(("nba", st), lambda: _nba_starts(repo, st, nba_games()))   # noqa: E731
-    nba_s1, nba_s2 = nba_s(1), nba_s(2)
+    nba_s1 = nba_s(1)
+    nba_s2 = once("nba_s2", lambda: _with_second(repo, "NBA", nba_s(2)))
     all_s = once("all", lambda: _all_sport_starts(repo, now, (nba_eng_s, nfl_s, nhl_s)))
 
     def qb_files():

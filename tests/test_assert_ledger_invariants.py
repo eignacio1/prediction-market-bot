@@ -455,3 +455,21 @@ def test_L_accepts_cancelled_with_zero_pnl_and_flags_nonzero():
     assert ok.n_violations == 0
     assert bad.n_violations == 1
     assert unknown.n_violations == 1
+
+
+# ---------------------------------------------------------------- W184.1: the live shadow books
+def test_shadow_books_are_checked_without_reading_outcomes(tmp_path):
+    import json
+    import assert_ledger_invariants as ali
+    good = {"run_id": "r", "ts_utc": "2026-12-27T17:00:00Z", "market_ticker": "T", "p_yes": 0.4, "yes_bid": 0.39, "yes_ask": 0.41,
+            "mid": 0.40, "start_time_utc": "2026-12-27T18:00:00Z"}
+    d = tmp_path / "exp_output" / "PREGAME_SHADOW"
+    (d / "settled").mkdir(parents=True)
+    (d / "NBA_NBA_SPREAD_T3.jsonl").write_text(json.dumps(good) + "\n" + json.dumps(
+        {**good, "p_yes": 1.4, "yes_bid": 0.5, "ts_utc": "2026-12-27T19:00:00Z"}) + "\n{torn\n")
+    (d / "settled" / "NBA_NBA_SPREAD_T3.jsonl").write_text("{never read\n")
+    lines = "\n".join(ali.check_shadow_ledgers(tmp_path))
+    assert "NBA shadow books: 3 newest rows" in lines
+    for kind in ("p_out_of_range=1", "bad_quote=1", "logged_after_start=1", "unreadable_line=1"):
+        assert kind in lines
+    assert "NFL shadow books: none on this machine, NOT checked" in lines

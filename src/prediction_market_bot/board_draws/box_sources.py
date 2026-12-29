@@ -127,6 +127,10 @@ class NbaBoxSource:
                 raise ProducerSkip("no_roster", team)
             rosters[side] = J.JointRoster(tuple(n for _, n, _ in ros), [m for m, _, _ in ros], {s: list(mu[s]) for s in J.STATS}, 0.0)
             names[side] = tuple(n for _, n, _ in ros)
+        tries = self._tries(game, date, as_of, fc, {s: (names[s], rosters[s].mpg, rosters[s].mu) for s in ("home", "away")})
+        if tries is not None:
+            for s, (mpg, mu) in tries[0].items():
+                rosters[s] = J.JointRoster(names[s], mpg, mu, 0.0)
         avail = self._availability(game, as_of, date, fc, rosters)
         done = c["tg"][c["tg"]["tip_latest"] + COMPLETION_BUFFER <= cut]
         through = utc(pd.Timestamp(done["tip_latest"].max()).to_pydatetime()) if len(done) else as_of    # the last game folded into the ratings
@@ -136,6 +140,8 @@ class NbaBoxSource:
                   "rosters": ("props C2 forecaster over box.json", min(box_ts, as_of))}
         if avail:
             stamps["availability"] = avail
+        if tries is not None:
+            stamps["nba_tries"] = (tries[1], as_of)
         from prediction_market_bot.nba_engine import season_shifts as SS
         if SS.enabled():
             stamps["season_shifts"] = ("not applied: who-plays did not build this game", as_of)
@@ -144,6 +150,50 @@ class NbaBoxSource:
         model = B.MeansModel(c["p"], c["centers"], None)
         self._record_morning(game, date, as_of, inp, model, who_plays=False)
         return inp, model
+
+    def _tries(self, game: Game, date: str, as_of: datetime, fc, sides: dict) -> Optional[tuple]:
+        """W184.4, PM_NBA_TRIES (default OFF: None, nothing read). On: ``({side: (mpg, mu)}, stamp)`` for ``sides`` =
+        {side: (names, mpg, mu)}. Each mean is moved by the ratio of the player price's (``base_means``: its rate, its minutes and
+        the shot-volume terms) to this roster's, both with nobody ruled out, so a redistribution already made is kept. A player
+        neither knows stays as he was. Anything failing leaves every mean and the stamp says why."""
+        from prediction_market_bot.nba_engine import joint as J, shot_volume as SHOTS
+        if not SHOTS.enabled():
+            return None
+        try:
+            from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name
+            from prediction_market_bot.pregame_shadow import nba_engine_props_v2_forecaster as V2
+            if not hasattr(self, "_v2"):
+                if not hasattr(self, "_box"):
+                    self._box = json.loads((self.props_raw / "box.json").read_text())  # ledger-read-ok: the props box store, loaded whole by _forecaster too
+                self._v2 = V2.NBAEnginePropsV2(self._box, {}, lambda *_a: (None, {}))
+            parsed = {"game_date": date, "home": game.home, "away": game.away}
+            look, fc.out_lookup = fc.out_lookup, lambda *_a: ()
+            try:
+                old = {s: fc.team_means(getattr(game, s), date, parsed, as_of) for s in sides}
+            finally:
+                fc.out_lookup = look
+            out, moved, total = {}, 0, 0
+            for side, (names, mpg, mu) in sides.items():
+                team, other = (game.home, game.away) if side == "home" else (game.away, game.home)
+                ros, base = old[side]
+                new = self._v2.base_means(team, other, date, list(names))
+                at = {n: i for i, (_m, n, _r) in enumerate(ros)}
+                mins, means = [float(x) for x in mpg], {k: [float(x) for x in v] for k, v in mu.items()}
+                for j, name in enumerate(names):
+                    got, i = new.get(norm_name(name)), at.get(name)
+                    total += 1
+                    if got is None or i is None:
+                        continue
+                    moved += 1
+                    if ros[i][0] > 0:
+                        mins[j] = min(mins[j] * got[0] / float(ros[i][0]), J.JointParams.max_min)
+                    for k in J.STATS:
+                        if base[k][i] > 0:
+                            means[k][j] *= got[1][k] / float(base[k][i])
+                out[side] = (mins, means)
+            return out, f"{SHOTS.VERSION} {moved} of {total} players, sha {self._v2.sha[:12]}"
+        except Exception as e:  # noqa: BLE001 - a second set of player means may not stop the board
+            return {}, f"not applied, means unchanged ({type(e).__name__}: {e})"
 
     def _season_shift(self, game: Game, date: str, as_of: datetime, fc) -> dict:
         """W178.4: the weighted season pieces for one game, from the inputs the W178 Dependencies fix."""
@@ -226,6 +276,12 @@ class NbaBoxSource:
         rec["stamps"] = {"team_game_store": [f"{c['stamp_through'].name} + history", min(through, as_of).isoformat()],
                          "v3_v4_frozen": [f"v3 {c['art']['sha256'][:12]} / v4 {c['art4']['sha256'][:12]}", FROZEN_THROUGH.isoformat()],
                          "rosters": ["props C2 forecaster over box.json", min(box_ts, as_of).isoformat()]}
+        tries = self._tries(game, date, as_of, fc, {s: (rec["base"][s]["players"], rec["base"][s]["mpg"], rec["base"][s]["mu"])
+                                                    for s in ("home", "away")})
+        if tries is not None:
+            for s, (mpg, mu) in tries[0].items():
+                rec["base"][s].update(mpg=mpg, mu=mu)
+            rec["stamps"]["nba_tries"] = [tries[1], as_of.isoformat()]
         from prediction_market_bot.nba_engine import season_shifts as SS
         tonight = tonight_news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
         tonight, blind = WP.without_report(tonight)                  # W181.1, PM_NBA_NO_REPORT_PRICE: a price before the report

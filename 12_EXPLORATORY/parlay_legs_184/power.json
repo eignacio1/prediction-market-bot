@@ -1,0 +1,211 @@
+{
+ "draws": 300,
+ "legs": {
+  "prop_rows": 16844,
+  "prop_no_quote": 3668,
+  "prop_sat_out": 186,
+  "prop_settle_disagrees": 2,
+  "prop": 12988,
+  "line": 7072
+ },
+ "rows": [
+  {
+   "set": "cross",
+   "legs": 2,
+   "against": "A",
+   "tickets": 7480,
+   "nights": 187,
+   "expected_if_B_true": 4.224462911898034e-07,
+   "se": 2.126041540799651e-05,
+   "smallest_seen": 5.952916314239023e-05,
+   "mean_price_gap_cents": 0.012588600349456252
+  },
+  {
+   "set": "cross",
+   "legs": 2,
+   "against": "C",
+   "tickets": 7480,
+   "nights": 187,
+   "expected_if_B_true": -0.013653430021561348,
+   "se": 0.002577445361876798,
+   "smallest_seen": 0.0072168470132550335,
+   "mean_price_gap_cents": 5.563829206927683
+  },
+  {
+   "set": "cross",
+   "legs": 2,
+   "against": "D",
+   "tickets": 7480,
+   "nights": 187,
+   "expected_if_B_true": 4.224462911898034e-07,
+   "se": 2.126041540799651e-05,
+   "smallest_seen": 5.952916314239023e-05,
+   "mean_price_gap_cents": 0.012588600349456252
+  },
+  {
+   "set": "cross",
+   "legs": 3,
+   "against": "A",
+   "tickets": 6760,
+   "nights": 169,
+   "expected_if_B_true": 5.124255623045205e-06,
+   "se": 2.8240319828724035e-05,
+   "smallest_seen": 7.90728955204273e-05,
+   "mean_price_gap_cents": 0.02540493291589295
+  },
+  {
+   "set": "cross",
+   "legs": 3,
+   "against": "C",
+   "tickets": 6760,
+   "nights": 169,
+   "expected_if_B_true": -0.012844914049857553,
+   "se": 0.0028942544183056963,
+   "smallest_seen": 0.00810391237125595,
+   "mean_price_gap_cents": 4.910028723476263
+  },
+  {
+   "set": "cross",
+   "legs": 3,
+   "against": "D",
+   "tickets": 6760,
+   "nights": 169,
+   "expected_if_B_true": 5.1242556230485315e-06,
+   "se": 2.8240319828724005e-05,
+   "smallest_seen": 7.907289552042721e-05,
+   "mean_price_gap_cents": 0.025404932915890157
+  },
+  {
+   "set": "priceable",
+   "legs": 2,
+   "against": "A",
+   "tickets": 26995,
+   "nights": 173,
+   "expected_if_B_true": -0.0004418141585185021,
+   "se": 0.00019531712010704717,
+   "smallest_seen": 0.000546887936299732,
+   "mean_price_gap_cents": 0.6637403708177124
+  },
+  {
+   "set": "priceable",
+   "legs": 2,
+   "against": "C",
+   "tickets": 26995,
+   "nights": 173,
+   "expected_if_B_true": -0.01010709038246617,
+   "se": 0.0014120365224220646,
+   "smallest_seen": 0.003953702262781781,
+   "mean_price_gap_cents": 4.804653234788617
+  },
+  {
+   "set": "priceable",
+   "legs": 2,
+   "against": "D",
+   "tickets": 26995,
+   "nights": 173,
+   "expected_if_B_true": -0.0005663563881908783,
+   "se": 0.00022499503187879723,
+   "smallest_seen": 0.0006299860892606322,
+   "mean_price_gap_cents": 0.9230277381553212
+  },
+  {
+   "set": "priceable",
+   "legs": 3,
+   "against": "A",
+   "tickets": 18280,
+   "nights": 168,
+   "expected_if_B_true": -1.4978847313453688e-05,
+   "se": 6.229195262097866e-05,
+   "smallest_seen": 0.00017441746733874022,
+   "mean_price_gap_cents": 0.20790763765790593
+  },
+  {
+   "set": "priceable",
+   "legs": 3,
+   "against": "C",
+   "tickets": 18280,
+   "nights": 168,
+   "expected_if_B_true": -0.010963252231816038,
+   "se": 0.00208431176805414,
+   "smallest_seen": 0.005836072950551592,
+   "mean_price_gap_cents": 4.200093940313752
+  },
+  {
+   "set": "priceable",
+   "legs": 3,
+   "against": "D",
+   "tickets": 18280,
+   "nights": 168,
+   "expected_if_B_true": -0.0003075009926708267,
+   "se": 0.0002945658754514022,
+   "smallest_seen": 0.000824784451263926,
+   "mean_price_gap_cents": 0.8454485529637257
+  },
+  {
+   "set": "wide",
+   "legs": 2,
+   "against": "A",
+   "tickets": 43619,
+   "nights": 209,
+   "expected_if_B_true": -4.3620617289015706e-05,
+   "se": 4.691589881081641e-05,
+   "smallest_seen": 0.00013136451667028595,
+   "mean_price_gap_cents": 0.06748564536176632
+  },
+  {
+   "set": "wide",
+   "legs": 2,
+   "against": "C",
+   "tickets": 43619,
+   "nights": 209,
+   "expected_if_B_true": -0.01388648849864981,
+   "se": 0.0013759749770303044,
+   "smallest_seen": 0.003852729935684852,
+   "mean_price_gap_cents": 5.5769654212701
+  },
+  {
+   "set": "wide",
+   "legs": 2,
+   "against": "D",
+   "tickets": 43619,
+   "nights": 209,
+   "expected_if_B_true": -0.0006956012346718797,
+   "se": 0.00019693835902634583,
+   "smallest_seen": 0.0005514274052737683,
+   "mean_price_gap_cents": 0.6549344286455127
+  },
+  {
+   "set": "wide",
+   "legs": 3,
+   "against": "A",
+   "tickets": 37653,
+   "nights": 182,
+   "expected_if_B_true": -6.88431031959594e-05,
+   "se": 7.217522641316897e-05,
+   "smallest_seen": 0.0002020906339568731,
+   "mean_price_gap_cents": 0.1271752776488522
+  },
+  {
+   "set": "wide",
+   "legs": 3,
+   "against": "C",
+   "tickets": 37653,
+   "nights": 182,
+   "expected_if_B_true": -0.01237992677184495,
+   "se": 0.0013155656197032537,
+   "smallest_seen": 0.00368358373516911,
+   "mean_price_gap_cents": 4.606793744670537
+  },
+  {
+   "set": "wide",
+   "legs": 3,
+   "against": "D",
+   "tickets": 37653,
+   "nights": 182,
+   "expected_if_B_true": -0.0010475704514078474,
+   "se": 0.0002737936387816989,
+   "smallest_seen": 0.0007666221885887569,
+   "mean_price_gap_cents": 1.0481817305928405
+  }
+ ]
+}

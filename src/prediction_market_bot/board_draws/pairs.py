@@ -9,6 +9,7 @@ from typing import Optional
 import numpy as np
 
 from prediction_market_bot.board_draws import legs as L
+from prediction_market_bot.quant.money import fee_k007
 
 _N = NormalDist()
 
@@ -148,3 +149,16 @@ def price(legs, mids: dict) -> dict:
     if len(ps) > PROVEN_LEGS and not three:
         return {**out, "status": "unproven", "reason": "three_or_four_legs_not_shown_better_than_product", "ours": ours}
     return {**out, "status": "priced", "ours": ours}
+
+
+EDGE = 0.01            # W184.5: what must be left after the fee before a ticket is bought or its other side sold
+
+
+def verdict(r: dict, yes_price) -> str:
+    """"buy" | "sell" (the other side) | "pass" for one ticket: ``r`` is ``price``'s answer, ``yes_price`` the ticket's YES price.
+    Only a "priced" ticket is bought or sold. The fee is 0.07 p (1-p), not verified for combos."""
+    if r.get("status") != "priced" or r.get("ours") is None or not yes_price or not 0 < yes_price < 1:
+        return "pass"
+    if abs(r["ours"] - yes_price) - fee_k007(yes_price) < EDGE:
+        return "pass"
+    return "buy" if r["ours"] > yes_price else "sell"
