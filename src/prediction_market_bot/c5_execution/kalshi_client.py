@@ -102,6 +102,17 @@ COMPONENT = "C5"
 _KALSHI_DEMO_BASE_URL = "https://external-api.demo.kalshi.co/trade-api/v2"
 _KALSHI_LIVE_BASE_URL = "https://external-api.kalshi.com/trade-api/v2"
 
+# GG-2206: Kalshi split reads from trading (docs.kalshi.com/getting_started/api_environments, read 2026-12-28). A trading host answers a GET with
+# 410 read_endpoint_moved: demo from 2026-12-28, production from 2027-01-14 03:00 ET. Same path, same signature; POST and DELETE stay put.
+_READ_BASE = {
+    _KALSHI_DEMO_BASE_URL: "https://external-api-read.demo.kalshi.co/trade-api/v2",
+}
+
+
+def _read_base(trading_base: str) -> str:
+    """The host a GET goes to, for the trading host of the same environment. Never use the result for an order or a cancel."""
+    return _READ_BASE.get(trading_base, trading_base)
+
 
 def _kalshi_base_url() -> str:
     """Authenticated endpoints (portfolio balance, order submission) — follow BOT_ENV.
@@ -533,7 +544,7 @@ class KalshiMarketClient:
         Unauthenticated (market data) → _price_discovery_url() always production.
         Authenticated (portfolio) → _kalshi_base_url() follows BOT_ENV.
         """
-        base = _kalshi_base_url() if authenticated else _price_discovery_url()
+        base = _read_base(_kalshi_base_url() if authenticated else _price_discovery_url())
         url = f"{base}{path}"
         full_path = f"/trade-api/v2{path}"
 
