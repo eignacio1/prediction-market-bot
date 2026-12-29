@@ -1,0 +1,29 @@
+WAS at TOR 2026-12-23. box.json to 2026-12-22. stamp: tries_v1 20 of 20 players, sha 5f376d79b31e
+team margin +3.0 and total 223.2 (stand-in); game draws identical off and on: True
+
+WAS: player, expected points / rebounds / assists / threes, off -> on; then chance of his points line
+  Anthony Davis            poi  21.5-> 20.6  reb  10.3->  9.5  ass   2.3->  2.1  thr   0.5->  0.5   21+ pts 51.4%->46.8%
+  AJ Dybantsa              poi  15.2-> 15.3  reb   6.7->  6.3  ass   2.9->  2.8  thr   1.0->  1.0   15+ pts 50.4%->51.4%
+  Trae Young               poi  15.3-> 15.6  reb   2.4->  2.3  ass   8.3->  7.8  thr   2.1->  1.9   15+ pts 51.6%->53.2%
+  Kyshawn George           poi  15.4-> 14.8  reb   4.4->  4.1  ass   3.9->  3.6  thr   2.1->  1.9   15+ pts 52.0%->47.9%
+  Alex Sarr                poi   9.8-> 10.7  reb   5.9->  5.5  ass   1.5->  1.5  thr   1.1->  1.2   10+ pts 48.2%->56.5%
+  Bilal Coulibaly          poi   6.1->  5.8  reb   3.5->  3.0  ass   0.7->  0.7  thr   0.6->  0.5   6+ pts 52.5%->49.5%
+  Tre Johnson              poi   7.9->  7.4  reb   1.7->  1.5  ass   0.8->  0.8  thr   1.3->  1.2   8+ pts 49.3%->43.6%
+  Justin Champagnie        poi   7.2->  7.9  reb   7.6->  6.6  ass   1.3->  1.3  thr   0.5->  0.6   7+ pts 53.6%->60.6%
+  Bub Carrington           poi   4.4->  4.3  reb   1.4->  1.3  ass   1.5->  1.4  thr   0.9->  0.9   4+ pts 58.8%->57.7%
+  Khris Middleton          poi   3.5->  3.7  reb   1.9->  1.7  ass   1.1->  1.0  thr   0.5->  0.4   4+ pts 44.6%->47.7%
+
+TOR: player, expected points / rebounds / assists / threes, off -> on; then chance of his points line
+  Scottie Barnes           poi  23.1-> 22.8  reb   6.2->  6.2  ass   5.1->  5.6  thr   0.8->  0.7   23+ pts 49.6%->48.0%
+  RJ Barrett               poi  16.1-> 15.7  reb   5.5->  5.5  ass   3.8->  4.1  thr   1.2->  1.2   16+ pts 49.5%->47.0%
+  Immanuel Quickley        poi  15.0-> 14.4  reb   3.4->  3.4  ass   6.5->  7.1  thr   2.1->  1.9   15+ pts 49.1%->45.1%
+  Ja'Kobe Walter           poi   9.5->  8.7  reb   3.6->  3.6  ass   1.9->  2.1  thr   1.7->  1.5   9+ pts 54.7%->47.4%
+  Jakob Poeltl             poi   9.3->  9.8  reb   6.9->  6.9  ass   1.7->  1.8  thr   0.0->  0.0   9+ pts 52.8%->57.2%
+  Collin Murray-Boyles     poi  10.0-> 10.7  reb   5.3->  5.5  ass   2.0->  2.2  thr   0.4->  0.4   10+ pts 49.7%->56.3%
+  Jamal Shead              poi   7.0->  6.5  reb   1.8->  1.9  ass   5.8->  6.5  thr   0.7->  0.7   7+ pts 50.7%->45.3%
+  Jamison Battle           poi   9.0->  9.5  reb   3.1->  3.3  ass   0.5->  0.6  thr   1.9->  1.9   9+ pts 50.2%->54.8%
+  Allen Graves             poi   5.7->  6.5  reb   4.1->  4.6  ass   0.7->  1.0  thr   0.7->  0.7   6+ pts 47.9%->58.2%
+  Alijah Martin            poi   4.8->  5.1  reb   2.3->  2.5  ass   0.8->  1.0  thr   0.6->  0.6   5+ pts 49.7%->53.2%
+
+parlay off: total 223+ AND Scottie Barnes 23+ points AND Immanuel Quickley 7+ assists: 13.38%
+parlay on: total 223+ AND Scottie Barnes 23+ points AND Immanuel Quickley 7+ assists: 14.70%

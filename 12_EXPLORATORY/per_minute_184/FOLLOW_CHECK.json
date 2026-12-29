@@ -1,0 +1,130 @@
+{
+ "rows": 18713,
+ "rows_with_a_game_level": 15884,
+ "stats": {
+  "points": {
+   "miss_sq": {
+    "v2": 40.9343,
+    "form": 40.7752,
+    "full": 40.6783,
+    "centred": 40.7314,
+    "shared_followed": 44.8338
+   },
+   "full_minus_v2": {
+    "mean": -0.256,
+    "lo": -0.3701,
+    "hi": -0.142,
+    "n": 18713,
+    "games": 1263
+   },
+   "centred_minus_v2": {
+    "mean": -0.2029,
+    "lo": -0.3111,
+    "hi": -0.0947,
+    "n": 18713,
+    "games": 1263
+   },
+   "centred_minus_full": {
+    "mean": 0.0531,
+    "lo": 0.0196,
+    "hi": 0.0866,
+    "n": 18713,
+    "games": 1263
+   },
+   "v2_without_follow": 40.9561
+  },
+  "rebounds": {
+   "miss_sq": {
+    "v2": 6.6839,
+    "form": 6.6842,
+    "full": 6.6874,
+    "centred": 6.6867,
+    "shared_followed": 6.8745
+   },
+   "full_minus_v2": {
+    "mean": 0.0035,
+    "lo": -0.0037,
+    "hi": 0.0107,
+    "n": 18713,
+    "games": 1263
+   },
+   "centred_minus_v2": {
+    "mean": 0.0027,
+    "lo": -0.0027,
+    "hi": 0.0082,
+    "n": 18713,
+    "games": 1263
+   },
+   "centred_minus_full": {
+    "mean": -0.0008,
+    "lo": -0.0057,
+    "hi": 0.0041,
+    "n": 18713,
+    "games": 1263
+   },
+   "v2_without_follow": 6.688
+  },
+  "assists": {
+   "miss_sq": {
+    "v2": 3.9318,
+    "form": 3.9291,
+    "full": 3.9175,
+    "centred": 3.9294,
+    "shared_followed": 3.9936
+   },
+   "full_minus_v2": {
+    "mean": -0.0144,
+    "lo": -0.0207,
+    "hi": -0.008,
+    "n": 18713,
+    "games": 1263
+   },
+   "centred_minus_v2": {
+    "mean": -0.0024,
+    "lo": -0.0073,
+    "hi": 0.0025,
+    "n": 18713,
+    "games": 1263
+   },
+   "centred_minus_full": {
+    "mean": 0.012,
+    "lo": 0.0079,
+    "hi": 0.0161,
+    "n": 18713,
+    "games": 1263
+   },
+   "v2_without_follow": 3.9422
+  },
+  "threes": {
+   "miss_sq": {
+    "v2": 1.7638,
+    "form": 1.7637,
+    "full": 1.7629,
+    "centred": 1.7642,
+    "shared_followed": 1.7833
+   },
+   "full_minus_v2": {
+    "mean": -0.0009,
+    "lo": -0.0054,
+    "hi": 0.0036,
+    "n": 18713,
+    "games": 1263
+   },
+   "centred_minus_v2": {
+    "mean": 0.0004,
+    "lo": -0.0034,
+    "hi": 0.0041,
+    "n": 18713,
+    "games": 1263
+   },
+   "centred_minus_full": {
+    "mean": 0.0013,
+    "lo": -0.0014,
+    "hi": 0.0039,
+    "n": 18713,
+    "games": 1263
+   },
+   "v2_without_follow": 1.7671
+  }
+ }
+}

@@ -1932,3 +1932,16 @@ readers = ["scripts/assert_ledger_invariants.py"]
 result = "12_EXPLORATORY/second_copy_184/RESULT_W184_1.md"
 next = ["first real pull and restore (window)", "a second off-site copy"]
 
+[[built]]
+id = "nba_shot_volume"
+sport = "NBA"
+does = "How many shots and touches a player should get tonight, not whether they go in"
+better = "shared game's player points miss 47.20 to 40.81 after the team split; 40.81 from the v2 price's 41.01 (small); rebounds, assists, threes add nothing over the v2 price"
+verdict = "passed"
+skills = ["volume and rate"]
+switch = ["PM_NBA_TRIES"]
+modules = ["nba_engine/shot_volume"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py", "src/prediction_market_bot/pregame_shadow/nba_engine_props_v2_forecaster.py"]
+result = "12_EXPLORATORY/per_minute_184/RESULT_W184_4.md"
+next = ["football targets", "hockey shots", "play-by-play rebound and assist chances"]
+

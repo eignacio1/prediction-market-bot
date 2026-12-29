@@ -1,0 +1,100 @@
+{
+ "rows": 36236,
+ "rows_with_a_game_level": 30314,
+ "stats": {
+  "points": {
+   "miss_sq": {
+    "shared": 47.2004,
+    "price_v2": 41.0095,
+    "new": 40.8103
+   },
+   "new_minus_shared": {
+    "mean": -6.3901,
+    "lo": -7.4625,
+    "hi": -5.3178,
+    "n": 36236,
+    "games": 2528
+   },
+   "new_minus_price_v2": {
+    "mean": -0.1992,
+    "lo": -0.2815,
+    "hi": -0.1169,
+    "n": 36236,
+    "games": 2528
+   }
+  },
+  "rebounds": {
+   "miss_sq": {
+    "shared": 7.0099,
+    "price_v2": 6.7506,
+    "new": 6.7576
+   },
+   "new_minus_shared": {
+    "mean": -0.2524,
+    "lo": -0.2923,
+    "hi": -0.2125,
+    "n": 36236,
+    "games": 2528
+   },
+   "new_minus_price_v2": {
+    "mean": 0.007,
+    "lo": 0.001,
+    "hi": 0.0129,
+    "n": 36236,
+    "games": 2528
+   }
+  },
+  "assists": {
+   "miss_sq": {
+    "shared": 4.0081,
+    "price_v2": 3.8698,
+    "new": 3.869
+   },
+   "new_minus_shared": {
+    "mean": -0.1391,
+    "lo": -0.1614,
+    "hi": -0.1167,
+    "n": 36236,
+    "games": 2528
+   },
+   "new_minus_price_v2": {
+    "mean": -0.0008,
+    "lo": -0.0057,
+    "hi": 0.0041,
+    "n": 36236,
+    "games": 2528
+   }
+  },
+  "threes": {
+   "miss_sq": {
+    "shared": 1.8685,
+    "price_v2": 1.8518,
+    "new": 1.8531
+   },
+   "new_minus_shared": {
+    "mean": -0.0154,
+    "lo": -0.026,
+    "hi": -0.0048,
+    "n": 36236,
+    "games": 2528
+   },
+   "new_minus_price_v2": {
+    "mean": 0.0013,
+    "lo": -0.0018,
+    "hi": 0.0044,
+    "n": 36236,
+    "games": 2528
+   }
+  }
+ },
+ "share_of_rows_cut": {
+  "shared": 0.323,
+  "price_v2": 0.2126,
+  "new": 0.2114
+ },
+ "mean_points_error": {
+  "shared": 0.594,
+  "price_v2": -0.06,
+  "new": -0.055
+ }
+}
