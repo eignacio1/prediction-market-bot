@@ -54,3 +54,16 @@ Written 2026-12-28, before any code, pull or score of this block. Changes after 
 
 200 markets a sport drawn with the same seed: box score stat against strike, compared with Kalshi's settlement. Any mismatch is explained
 before anything is scored.
+
+## Amendment 2026-12-28, before any score
+
+- Player-name aliases are listed in `pull.py` (NAMES). Markets with no strike (anytime goal and touchdown) are read as over 0.5.
+  Defense and "no touchdown" markets have no player and are left out.
+
+## State at stop (2026-12-28, usage limit)
+
+- Pull running; resume with: `python -u pull.py --raw <main>/exp_output/RESTING_EVERYWHERE_185/raw --stores <main>/exp_output
+  --nba <w167-4 worktree>/exp_output/NBA_EVENTS/raw` (skips games already saved).
+- Then: `check.py` (not yet run), then `score.py <raw>` once (not yet run). Then lesson rows in `lessons/resting_other.jsonl`,
+  `RESULT_W185_3.md`, power by kind stated before scoring, prepush, one push, PR, handoff.
+- No score, settlement check or candle has been looked at.
