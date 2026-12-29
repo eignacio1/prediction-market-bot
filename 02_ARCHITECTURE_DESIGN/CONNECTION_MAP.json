@@ -988,7 +988,7 @@
   ],
   "wins": [
    7,
-   20
+   21
   ]
  },
  "quant_idle": [
@@ -1020,7 +1020,6 @@
   "nba_total",
   "nba_morning_price",
   "nba_player_price",
-  "nba_shot_volume",
   "nba_star_out_shares",
   "nba_rest_of_game",
   "nfl_rested_starters",
@@ -1030,6 +1029,7 @@
   "parlay_pairs",
   "nba_players_follow_pace",
   "nfl_players_follow_team",
-  "resting_choice"
+  "resting_choice",
+  "nba_shot_volume"
  ]
 }
