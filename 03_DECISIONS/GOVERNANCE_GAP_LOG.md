@@ -2243,7 +2243,7 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Close when:** the probe answers 200 from every address we read, a demo order is placed after 12-29 00:30Z, and production reads are moved with new archive rows seen.
 **Also:** nobody reads Kalshi's changelog. It announced this at least three days before (search listing, 12-28).
 
-### GG-2207 — the row check behind B1H and the forward-look lines still learns the schedule from the runner it judges
+### GG-2209 — the row check behind B1H and the forward-look lines still learns the schedule from the runner it judges
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-28 · W184.1, alarm table · **Pillar:** PLUMBING
 **What:** `scripts/distance_to_optimum.py` (B1H row check) and `scripts/forward_look_ledger.py` call `silent_arms._nfl_starts` / `_nba_engine_starts` / `_nhl_starts` directly, so a schedule fault like GG-2194 makes them read "nothing due". W184.1 gave the silent-arm entries a second source; these two files were outside its block.

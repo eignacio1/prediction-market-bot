@@ -6,14 +6,14 @@ tier: STANDARD
 timestamp: 2026-12-28T10:50:00Z
 commit: 94071f2b
 one_line_summary: W184.1: second-copy tool built and drilled on made-up data; NBA/NFL/NHL silent arms got a second schedule source
-gg_touched: GG-2197 (open), GG-2194, GG-2207 (opened)
+gg_touched: GG-2197 (open), GG-2194, GG-2209 (opened)
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: PLUMBING
 gap_measure: PLUMBING (S-27)
 gap_delta: none
 travelled: second schedule source reaches the NBA, NFL and NHL silent-arm entries; the row check reaches their shadow books; not MLB, not order streams, not other alarm scripts; no cell decides differently
-pattern_sweep: grep "_nfl_starts|_nba_engine_starts|_nhl_starts" scripts/ -> distance_to_optimum.py and forward_look_ledger.py share the source, registered GG-2207, not fixed (not this block's files)
+pattern_sweep: grep "_nfl_starts|_nba_engine_starts|_nhl_starts" scripts/ -> distance_to_optimum.py and forward_look_ledger.py share the source, registered GG-2209, not fixed (not this block's files)
 surface_delta: 0 (nothing installed; three read-only box keys)
 -->
 
@@ -22,7 +22,7 @@ S-27 is **not closed**: no real record has a second copy yet. Detail and the ala
 - Cannot be made again: **at most about 9.1 GB** (estimate from box result `20261226T065855Z_disk_read`).
 - Recommended home: **Earl's Mac, `~/PMBackup`, weekly pull**: no new server key, no archive on its disk. It showed 12 GiB free (99% full).
 - Made-up 961 MB folder: restore matched 12,275,000 rows and sha256; **peak 17-18 MB on this Mac**, not the box.
-- Alarms that shared a source: silent arms for NBA, NFL, NHL (fixed; NFL and NHL only partly, same upstream). Still blind: MLB, NBA preseason, playoffs, a missing install folder. Still shared: GG-2207.
+- Alarms that shared a source: silent arms for NBA, NFL, NHL (fixed; NFL and NHL only partly, same upstream). Still blind: MLB, NBA preseason, playoffs, a missing install folder. Still shared: GG-2209.
 - Broken December NBA schedule replayed: `nba_shadow` reads silent (`tests/test_alarms_do_not_share_a_source.py`).
 
 ## METHODS

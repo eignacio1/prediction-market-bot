@@ -122,7 +122,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2202 — OPEN · LOW _(auto)_: NFL carries follow expected points more than real carries do
 - GG-2205 — OPEN · HIGH _(auto)_: the daily hockey injury feed came from a page whose terms forbid automated copying
 - GG-2206 — OPEN · HIGH _(auto)_: Kalshi moved every read to a new address; demo reads stopped 12-28 and our real-market client stops on 01-14
-- GG-2207 — OPEN · MEDIUM _(auto)_: the row check behind B1H and the forward-look lines still learns the schedule from the runner it judges
+- GG-2209 — OPEN · MEDIUM _(auto)_: the row check behind B1H and the forward-look lines still learns the schedule from the runner it judges
 
 ## MLB (19)
 
