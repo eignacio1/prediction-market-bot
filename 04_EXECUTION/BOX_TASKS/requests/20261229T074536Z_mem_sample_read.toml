@@ -1,0 +1,2 @@
+task = "mem_sample_read"
+note = "Memory by hour 00Z-07Z 12-29, before results_back_install"
