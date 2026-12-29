@@ -39,19 +39,19 @@ class TestPriceDiscoveryUrl:
 
     def test_returns_live_url_when_bot_env_paper(self, monkeypatch):
         monkeypatch.setenv("BOT_ENV", "paper")
-        assert _price_discovery_url() == _KALSHI_LIVE_BASE_URL
+        assert _price_discovery_url() == "https://external-api-read.kalshi.com/trade-api/v2"
 
     def test_returns_live_url_when_bot_env_live(self, monkeypatch):
         monkeypatch.setenv("BOT_ENV", "live")
-        assert _price_discovery_url() == _KALSHI_LIVE_BASE_URL
+        assert _price_discovery_url() == "https://external-api-read.kalshi.com/trade-api/v2"
 
     def test_returns_live_url_when_bot_env_missing(self, monkeypatch):
         monkeypatch.delenv("BOT_ENV", raising=False)
-        assert _price_discovery_url() == _KALSHI_LIVE_BASE_URL
+        assert _price_discovery_url() == "https://external-api-read.kalshi.com/trade-api/v2"
 
     def test_returns_live_url_when_bot_env_test(self, monkeypatch):
         monkeypatch.setenv("BOT_ENV", "test")
-        assert _price_discovery_url() == _KALSHI_LIVE_BASE_URL
+        assert _price_discovery_url() == "https://external-api-read.kalshi.com/trade-api/v2"
 
     def test_is_not_demo_url(self, monkeypatch):
         monkeypatch.setenv("BOT_ENV", "paper")

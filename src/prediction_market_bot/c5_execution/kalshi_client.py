@@ -166,7 +166,7 @@ def _price_discovery_url() -> str:
     T-114: paper mode suppresses order submission only. Using demo prices for edge
     calculations produces edge = model_p - fake_price which is meaningless.
     """
-    return _KALSHI_LIVE_BASE_URL
+    return _read_base(_KALSHI_LIVE_BASE_URL)   # GG-2206: only ever read from, by this client, run_resolve_mlb and venue_adapter
 
 
 # Box 1.3 (Market Expansion Phase 1): these resolve through market_type_registry.py

@@ -61,3 +61,12 @@ def test_a_read_host_is_never_a_trading_host():
 def test_market_prices_leave_the_production_trading_host_before_it_stops_answering(paper):
     paper._get("/markets/T")
     assert paper._session.calls == [("GET", "https://external-api-read.kalshi.com/trade-api/v2/markets/T")]
+
+
+def test_the_trading_hosts_are_written_down_once():
+    """A script that spells out a trading host can only be reading from it by mistake: orders go through the client."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    hit = [str(f.relative_to(root)) for d in ("src", "scripts", "deploy") for f in (root / d).rglob("*") if f.suffix in (".py", ".sh", ".env") and f.name != "kalshi_client.py"
+           and any(("//external-api.kalshi.com" in ln or "//external-api.demo.kalshi.co" in ln) and not ln.lstrip().startswith("#") for ln in f.read_text(encoding="utf-8", errors="replace").splitlines())]
+    assert not hit, f"use kalshi_client._read_base: {hit}"
