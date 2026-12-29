@@ -1,0 +1,270 @@
+{
+ "inputs_sha256": "61752fabc008535ea0f7b00363d87f1b18494018cb51f5c1182052fd8ec2a0f3",
+ "prior_before": "2026-01-01",
+ "nights": 142,
+ "first": "2026-01-01",
+ "last": "2026-06-13",
+ "frozen": {
+  "orders": 10967,
+  "games": 804,
+  "per_order": 0.01151,
+  "total": 126.21,
+  "fills": 5965
+ },
+ "moving": {
+  "orders": 7712,
+  "games": 804,
+  "per_order": 0.01873,
+  "total": 144.43,
+  "fills": 5039
+ },
+ "arms": {
+  "assists:over": {
+   "prior": -0.00564,
+   "prior_se": 0.00796,
+   "prior_games": 145,
+   "after": -0.00162,
+   "orders_after": 2175,
+   "moving_end": -0.00489,
+   "on_end": false,
+   "nights_sent": 0,
+   "nights": 142
+  },
+  "assists:under": {
+   "prior": 0.00278,
+   "prior_se": 0.01655,
+   "prior_games": 145,
+   "after": 0.01199,
+   "orders_after": 2175,
+   "moving_end": 0.01139,
+   "on_end": true,
+   "nights_sent": 142,
+   "nights": 142
+  },
+  "points:over": {
+   "prior": 0.00365,
+   "prior_se": 0.00758,
+   "prior_games": 182,
+   "after": -0.00602,
+   "orders_after": 3447,
+   "moving_end": 0.0044,
+   "on_end": false,
+   "nights_sent": 10,
+   "nights": 142
+  },
+  "points:under": {
+   "prior": 0.02226,
+   "prior_se": 0.01748,
+   "prior_games": 182,
+   "after": 0.01969,
+   "orders_after": 3447,
+   "moving_end": 0.02739,
+   "on_end": true,
+   "nights_sent": 142,
+   "nights": 142
+  },
+  "rebounds:over": {
+   "prior": -0.00447,
+   "prior_se": 0.00496,
+   "prior_games": 172,
+   "after": 0.00016,
+   "orders_after": 2732,
+   "moving_end": -0.00372,
+   "on_end": false,
+   "nights_sent": 0,
+   "nights": 142
+  },
+  "rebounds:under": {
+   "prior": -0.00797,
+   "prior_se": 0.01467,
+   "prior_games": 172,
+   "after": 0.00917,
+   "orders_after": 2732,
+   "moving_end": 0.00316,
+   "on_end": false,
+   "nights_sent": 0,
+   "nights": 142
+  },
+  "threes:over": {
+   "prior": -0.00527,
+   "prior_se": 0.00838,
+   "prior_games": 109,
+   "after": -0.00319,
+   "orders_after": 1898,
+   "moving_end": -0.00453,
+   "on_end": false,
+   "nights_sent": 0,
+   "nights": 142
+  },
+  "threes:under": {
+   "prior": 0.00194,
+   "prior_se": 0.02289,
+   "prior_games": 109,
+   "after": 0.02793,
+   "orders_after": 1898,
+   "moving_end": 0.01308,
+   "on_end": true,
+   "nights_sent": 141,
+   "nights": 142
+  }
+ },
+ "moving_minus_frozen_per_order": 0.00722,
+ "interval_90": [
+  0.00364,
+  0.01106
+ ],
+ "fortnight": {
+  "from": "2026-01-01",
+  "changes_all_season": 3,
+  "changes": [
+   {
+    "morning": "2026-01-03",
+    "arm": "NBA_PLAYER_THREES|T2 under",
+    "was": true,
+    "now": false,
+    "worth": -0.00014,
+    "on": true,
+    "prior": 0.00194,
+    "last_nights": [
+     {
+      "night": "2026-01-01",
+      "mean": -0.0803,
+      "games": 5,
+      "tickers": 9,
+      "first_tickers": [
+       "KXNBA3PT-26JAN01BOSSAC-BOSDWHITE9-3",
+       "KXNBA3PT-26JAN01BOSSAC-BOSJBROWN7-2",
+       "KXNBA3PT-26JAN01HOUBKN-HOUATHOMPSON1-1"
+      ]
+     },
+     {
+      "night": "2026-01-02",
+      "mean": -0.1039,
+      "games": 9,
+      "tickers": 16,
+      "first_tickers": [
+       "KXNBA3PT-26JAN02BKNWAS-WASCMCCOLLUM3-3",
+       "KXNBA3PT-26JAN02CHAMIL-CHALBALL1-3",
+       "KXNBA3PT-26JAN02DENCLE-CLEDMITCHELL45-4"
+      ]
+     }
+    ]
+   },
+   {
+    "morning": "2026-01-04",
+    "arm": "NBA_PLAYER_THREES|T2 under",
+    "was": false,
+    "now": true,
+    "worth": 0.00134,
+    "on": true,
+    "prior": 0.00194,
+    "last_nights": [
+     {
+      "night": "2026-01-01",
+      "mean": -0.0803,
+      "games": 5,
+      "tickers": 9,
+      "first_tickers": [
+       "KXNBA3PT-26JAN01BOSSAC-BOSDWHITE9-3",
+       "KXNBA3PT-26JAN01BOSSAC-BOSJBROWN7-2",
+       "KXNBA3PT-26JAN01HOUBKN-HOUATHOMPSON1-1"
+      ]
+     },
+     {
+      "night": "2026-01-02",
+      "mean": -0.1039,
+      "games": 9,
+      "tickers": 16,
+      "first_tickers": [
+       "KXNBA3PT-26JAN02BKNWAS-WASCMCCOLLUM3-3",
+       "KXNBA3PT-26JAN02CHAMIL-CHALBALL1-3",
+       "KXNBA3PT-26JAN02DENCLE-CLEDMITCHELL45-4"
+      ]
+     },
+     {
+      "night": "2026-01-03",
+      "mean": -0.0847,
+      "games": 6,
+      "tickers": 11,
+      "first_tickers": [
+       "KXNBA3PT-26JAN03ATLTOR-ATLJJOHNSON1-2",
+       "KXNBA3PT-26JAN03ATLTOR-TORSBARNES4-1",
+       "KXNBA3PT-26JAN03BOSLAC-BOSDWHITE9-3"
+      ]
+     }
+    ]
+   },
+   {
+    "morning": "2026-01-11",
+    "arm": "NBA_PLAYER_POINTS|T2 over",
+    "was": true,
+    "now": false,
+    "worth": 0.00157,
+    "on": false,
+    "prior": 0.00365,
+    "last_nights": [
+     {
+      "night": "2026-01-08",
+      "mean": -0.0053,
+      "games": 3,
+      "tickers": 10,
+      "first_tickers": [
+       "KXNBAPTS-26JAN08CLEMIN-CLEDGARLAND10-17",
+       "KXNBAPTS-26JAN08CLEMIN-CLEDMITCHELL45-30",
+       "KXNBAPTS-26JAN08CLEMIN-CLEEMOBLEY4-18"
+      ]
+     },
+     {
+      "night": "2026-01-09",
+      "mean": -0.0639,
+      "games": 10,
+      "tickers": 32,
+      "first_tickers": [
+       "KXNBAPTS-26JAN09ATLDEN-ATLDDANIELS5-10",
+       "KXNBAPTS-26JAN09ATLDEN-ATLJJOHNSON1-25",
+       "KXNBAPTS-26JAN09ATLDEN-ATLNALEXANDERWALKER7-20"
+      ]
+     },
+     {
+      "night": "2026-01-10",
+      "mean": -0.1442,
+      "games": 6,
+      "tickers": 20,
+      "first_tickers": [
+       "KXNBAPTS-26JAN10CHAUTA-CHAKKNUEPPEL7-20",
+       "KXNBAPTS-26JAN10CHAUTA-CHALBALL1-20",
+       "KXNBAPTS-26JAN10CHAUTA-CHAMBRIDGES0-20"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "planted": {
+  "falls_to_-2c": {
+   "off_within_30": 70,
+   "off_median": 22.0,
+   "off_90th": 48.60000000000005,
+   "never_in_200": 0,
+   "not_sent_within_30": 70,
+   "not_sent_median": 22.0,
+   "already_off_before": 5,
+   "runs": 100
+  },
+  "falls_to_0c": {
+   "off_within_30": 21,
+   "off_median": 63.0,
+   "off_90th": 193.80000000000007,
+   "never_in_200": 10,
+   "not_sent_within_30": 21,
+   "not_sent_median": 63.0,
+   "already_off_before": 3,
+   "runs": 100
+  },
+  "unlucky_+2c_170_nights": {
+   "never_off": 94,
+   "never_unsent": 94,
+   "runs": 100
+  }
+ }
+}

@@ -51,3 +51,7 @@ Per cell, price range and arm. Prior = the file's `net`, `se`, `games`. Unit noi
 ## Bars
 
 -2c off within 30 nights (nights reported, with the share of runs inside 30); 0c reported; unlucky stays on in at least 90 of 100; moving no worse per order; every answer lists its nights and each night its tickers.
+
+## Amendments
+
+- **A1 (2026-12-28, before the first replay).** Only nights AFTER the date a choices file was written count; earlier nights are in its prior. Switches are tested on H = 4.8 (`calibrate.py`).
