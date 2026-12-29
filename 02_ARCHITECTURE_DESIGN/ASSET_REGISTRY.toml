@@ -1917,3 +1917,18 @@ files = ["src/prediction_market_bot/decision_trees/arm_costs/resting.py"]
 readers = []
 result = "12_EXPLORATORY/resting_184/RESULT_W184_3.md"
 next = ["new games confirm it (shadow)", "the board runner logs the answer"]
+
+[[built]]
+id = "ledger_copy"
+sport = "ALL"
+does = "Pulls a verified second copy of the records that cannot be made again to the operator's Mac, and restores one"
+better = "made-up 961 MB folder: restore matches in rows and checksum, peak 18 MB on a Mac; no real record copied yet"
+verdict = "tool"
+skills = []
+switch = []
+modules = []
+files = ["scripts/ledger_copy.py"]
+readers = ["scripts/assert_ledger_invariants.py"]
+result = "12_EXPLORATORY/second_copy_184/RESULT_W184_1.md"
+next = ["first real pull and restore (window)", "a second off-site copy"]
+

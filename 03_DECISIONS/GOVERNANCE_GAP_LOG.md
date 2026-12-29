@@ -2250,3 +2250,9 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** Kalshi announced the 12-28 cutoff ahead of time and we learned of it from failing reads. `deploy/healthcheck.sh` runs once a day at 17Z, and `health_read` prints that run without its time, so the window read one morning's failure three times as if it were live.
 **Next:** a weekly read of the changelog by the window (or a Muse run, once its terms are read), and `health_read` prints the time of the run it shows.
 **Close when:** both exist.
+
+### GG-2209 — the row check behind B1H and the forward-look lines still learns the schedule from the runner it judges
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-28 · W184.1, alarm table · **Pillar:** PLUMBING
+**What:** `scripts/distance_to_optimum.py` (B1H row check) and `scripts/forward_look_ledger.py` call `silent_arms._nfl_starts` / `_nba_engine_starts` / `_nhl_starts` directly, so a schedule fault like GG-2194 makes them read "nothing due". W184.1 gave the silent-arm entries a second source; these two files were outside its block.
+**Close when:** both read starts through `silent_arms._with_second`, and a replay of the broken schedule shows the gap.
