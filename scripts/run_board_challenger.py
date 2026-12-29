@@ -63,10 +63,13 @@ def previous_mids(ledger: str, tickers: set) -> dict:
 
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
+RETRY_WAITS_S = (1.0, 2.0, 4.0, 8.0)     # W185.4, per request
+RETRY_BUDGET_S = 300.0                   # per run, waits and hung requests together; past it each series is asked once (step timeout 900 s)
 
 
-def fetch_board_markets(sport: str, game_keys: set, http_get=None) -> list:
-    """Open markets of the priced series whose game is in ``game_keys`` -> compact dicts (ticker, event_ticker, yes_bid, yes_ask), paged, only the slate's games kept."""
+def fetch_board_markets(sport: str, game_keys: set, http_get=None, stats: dict = None, sleep=time.sleep) -> list:
+    """Open markets of the priced series whose game is in ``game_keys`` -> compact dicts (ticker, event_ticker, yes_bid, yes_ask), paged, only the slate's games kept.
+    W185.4 (GG-2208): a 429 or a server error is waited out and asked again; ``stats`` gets the series asked for, listed and lost."""
     import urllib.parse
     import urllib.request
     from prediction_market_bot.board_draws import legs as L
@@ -75,14 +78,39 @@ def fetch_board_markets(sport: str, game_keys: set, http_get=None) -> list:
         req = urllib.request.Request(url, headers={"User-Agent": "research-client"})
         return json.load(urllib.request.urlopen(req, timeout=60))
     http_get = http_get or get
-    out = []
-    for ser in board_series(sport):
+    waited = [0.0]
+    down = []                                # set when the budget is spent on a dead connection: the rest is lost unasked, so the count still gets written
+
+    def ask(url):
+        for n in range(len(RETRY_WAITS_S) + 1):
+            began = time.monotonic()
+            try:
+                return http_get(url)
+            except Exception as e:  # noqa: BLE001
+                waited[0] += time.monotonic() - began
+                code = getattr(e, "code", None)
+                passing = code == 429 or code is None or code >= 500      # no code: a dropped or timed-out connection
+                if not passing or n == len(RETRY_WAITS_S) or waited[0] >= RETRY_BUDGET_S:
+                    if code is None and waited[0] >= RETRY_BUDGET_S:
+                        down.append(url)
+                    raise
+                after = str((getattr(e, "headers", None) or {}).get("Retry-After") or "")
+                pause = max(RETRY_WAITS_S[n], min(float(after), 30.0) if after.isdigit() else 0.0)
+                sleep(pause)
+                waited[0] += pause
+
+    out, series, lost = [], board_series(sport), {}
+    for ser in series:
+        if down:
+            lost[ser] = "not_asked_outage"
+            continue
         cur = ""
         for _ in range(30):
             q = {"status": "open", "series_ticker": ser, "limit": 1000, **({"cursor": cur} if cur else {})}
             try:
-                d = http_get(KALSHI + "/markets?" + urllib.parse.urlencode(q))
-            except Exception:  # noqa: BLE001  (a series that fails to list is a gap in the board, counted by the row total, never a stop)
+                d = ask(KALSHI + "/markets?" + urllib.parse.urlencode(q))
+            except Exception as e:  # noqa: BLE001  (a lost series is counted and alarmed below, never a stop)
+                lost[ser] = str(getattr(e, "code", None) or type(e).__name__)
                 break
             for m in d.get("markets", []):
                 if L.parse_ticker(m["ticker"]).game_key in game_keys:
@@ -91,6 +119,8 @@ def fetch_board_markets(sport: str, game_keys: set, http_get=None) -> list:
             cur = d.get("cursor") or ""
             if not cur:
                 break
+    if stats is not None:
+        stats.update(asked=len(series), got=len(series) - len(lost), lost=lost)
     return out
 
 
@@ -219,12 +249,13 @@ def main(argv=None) -> int:
 
     anchor_fn = None if a.no_anchor else make_anchor_fn(a.quote_root)
     stats: dict = {}
+    series = {}
     if a.board:
         if not a.sport:
             ap.error("--board needs --sport")
         sdir = os.path.join(a.draws_root, a.sport)
         keys = {f"{a.sport}:{f[:-4]}" for f in (os.listdir(sdir) if os.path.isdir(sdir) else []) if f.endswith(".npz") and not f.endswith(".tmp.npz")}
-        mk = json.load(open(a.markets)) if a.markets else fetch_board_markets(a.sport, keys)  # ledger-read-ok: saved open-market list (a few thousand compact dicts), not a ledger
+        mk = json.load(open(a.markets)) if a.markets else fetch_board_markets(a.sport, keys, stats=series)  # ledger-read-ok: saved open-market list (a few thousand compact dicts), not a ledger
         if a.save_markets:                          # W184.2: the second price reads this list, so both price the same markets
             with open(a.save_markets, "w") as f:
                 json.dump(mk, f)
@@ -282,6 +313,7 @@ def main(argv=None) -> int:
                       "engine_priced": sum(1 for r in ok if r.get("engine_p") is not None),
                       "anchored": sum(1 for r in ok if r.get("anchored_p") is not None), "raw_engine_route": sum(1 for r in ok if r.get("engine_route_basis") == "raw_engine"),
                       "anchor": "none" if anchor_fn is None else "board_draws.anchor", "board": stats,
+                      "series": series,
                       "prop_shapes": "on" if prop_shape_fn is not None else "off", **prop_report(out), **player_report(out), "seconds": round(time.time() - t0, 1),
                       "peak_rss_mb": _rss_mb()}, sort_keys=True, default=str))
     return 0
