@@ -1,0 +1,184 @@
+matched player-games 54760: {2024: 18661, 2025: 17767, 2026: 18332}
+judge (2023-24 + 2024-25): 36428 rows, settled 7724, settled cold 710
+
+== JUDGE, prop price: squared miss, rule against tries (beside: season average, level shift)
+  group       stat           n       tries        rule     diff          90% interval        savg       shift
+  all         points     36428      41.213      41.255   +0.041   [  -0.009,   +0.092]      42.941      41.369
+  all         rebounds   36428       6.779       6.772   -0.006   [  -0.011,   -0.002]       6.990       6.780
+  all         assists    36428       3.900       3.899   -0.002   [  -0.005,   +0.002]       4.047       3.904
+  all         threes     36428       1.826       1.829   +0.003   [  +0.002,   +0.004]       1.842       1.827
+  stars       points      7724      64.202      64.397   +0.195   [  -0.043,   +0.432]      65.888      64.619
+  stars       rebounds    7724       7.418       7.387   -0.031   [  -0.050,   -0.012]       7.407       7.414
+  stars       assists     7724       6.303       6.295   -0.008   [  -0.024,   +0.009]       6.445       6.303
+  stars       threes      7724       2.487       2.502   +0.015   [  +0.009,   +0.021]       2.478       2.486
+  stars cold  points       710      68.556      70.133   +1.577   [  -0.100,   +3.254]      72.607      70.303
+  stars cold  rebounds     710       7.266       7.147   -0.119   [  -0.244,   +0.006]       7.097       7.234
+  stars cold  assists      710       6.963       6.997   +0.034   [  -0.099,   +0.167]       7.069       7.048
+  stars cold  threes       710       2.511       2.569   +0.059   [  +0.020,   +0.097]       2.529       2.527
+  stars hot   points      1255      65.992      66.033   +0.040   [  -0.109,   +0.189]      70.135      67.143
+  stars hot   rebounds    1255       7.197       7.194   -0.002   [  -0.019,   +0.014]       7.299       7.196
+  stars hot   assists     1255       6.351       6.349   -0.002   [  -0.016,   +0.012]       6.758       6.363
+  stars hot   threes      1255       2.551       2.565   +0.013   [  +0.007,   +0.020]       2.540       2.540
+  stars level points      5759      63.275      63.333   +0.058   [  -0.170,   +0.286]      64.134      63.369
+  stars level rebounds    5759       7.485       7.459   -0.026   [  -0.046,   -0.006]       7.469       7.484
+  stars level assists     5759       6.211       6.197   -0.014   [  -0.029,   +0.001]       6.300       6.198
+  stars level threes      5759       2.470       2.480   +0.010   [  +0.004,   +0.016]       2.458       2.469
+
+== JUDGE, board: tries with the trim against the rule with the trim centred
+  group       stat           n tries_board  rule_board     diff          90% interval
+  all         points     36428      41.956      41.255   -0.701   [  -0.862,   -0.541]
+  all         rebounds   36428       6.860       6.772   -0.087   [  -0.108,   -0.067]
+  all         assists    36428       3.954       3.899   -0.055   [  -0.068,   -0.042]
+  all         threes     36428       1.823       1.829   +0.005   [  +0.001,   +0.009]
+  stars       points      7724      66.353      64.397   -1.957   [  -2.640,   -1.273]
+  stars       rebounds    7724       7.605       7.387   -0.217   [  -0.285,   -0.149]
+  stars       assists     7724       6.470       6.295   -0.175   [  -0.227,   -0.123]
+  stars       threes      7724       2.479       2.502   +0.023   [  +0.008,   +0.039]
+  stars cold  points       710      71.658      70.133   -1.525   [  -4.670,   +1.619]
+  stars cold  rebounds     710       7.648       7.147   -0.501   [  -0.795,   -0.206]
+  stars cold  assists      710       7.025       6.997   -0.028   [  -0.275,   +0.218]
+  stars cold  threes       710       2.493       2.569   +0.076   [  +0.006,   +0.146]
+  stars hot   points      1255      65.629      66.033   +0.403   [  -0.908,   +1.715]
+  stars hot   rebounds    1255       7.222       7.194   -0.028   [  -0.162,   +0.107]
+  stars hot   assists     1255       6.477       6.349   -0.128   [  -0.233,   -0.022]
+  stars hot   threes      1255       2.503       2.565   +0.062   [  +0.029,   +0.095]
+  stars level points      5759      65.857      63.333   -2.524   [  -3.277,   -1.771]
+  stars level rebounds    5759       7.683       7.459   -0.223   [  -0.302,   -0.145]
+  stars level assists     5759       6.400       6.197   -0.203   [  -0.261,   -0.145]
+  stars level threes      5759       2.472       2.480   +0.008   [  -0.009,   +0.026]
+
+== step 4, one set of minutes: the rule with the trim against without (diff below zero favours one set)
+  group       stat           n   rule_trim  rule_board     diff          90% interval
+  all         points     36428      41.706      41.255   -0.451   [  -0.582,   -0.320]
+  all         rebounds   36428       6.840       6.772   -0.067   [  -0.086,   -0.049]
+  all         assists    36428       3.941       3.899   -0.042   [  -0.053,   -0.031]
+  all         threes     36428       1.823       1.829   +0.006   [  +0.003,   +0.009]
+  stars       points      7724      65.173      64.397   -0.777   [  -1.302,   -0.251]
+  stars       rebounds    7724       7.511       7.387   -0.124   [  -0.181,   -0.067]
+  stars       assists     7724       6.410       6.295   -0.115   [  -0.157,   -0.072]
+  stars       threes      7724       2.475       2.502   +0.027   [  +0.015,   +0.039]
+  stars cold  points       710      69.194      70.133   +0.939   [  -0.848,   +2.725]
+  stars cold  rebounds     710       7.398       7.147   -0.251   [  -0.454,   -0.048]
+  stars cold  assists      710       6.899       6.997   +0.098   [  -0.059,   +0.256]
+  stars cold  threes       710       2.503       2.569   +0.066   [  +0.024,   +0.108]
+  stars hot   points      1255      65.393      66.033   +0.640   [  -0.607,   +1.887]
+  stars hot   rebounds    1255       7.195       7.194   -0.001   [  -0.127,   +0.125]
+  stars hot   assists     1255       6.460       6.349   -0.111   [  -0.211,   -0.011]
+  stars hot   threes      1255       2.508       2.565   +0.057   [  +0.028,   +0.087]
+  stars level points      5759      64.630      63.333   -1.297   [  -1.892,   -0.702]
+  stars level rebounds    5759       7.594       7.459   -0.135   [  -0.201,   -0.069]
+  stars level assists     5759       6.338       6.197   -0.142   [  -0.190,   -0.093]
+  stars level threes      5759       2.465       2.480   +0.016   [  +0.002,   +0.029]
+
+== season ending 2024: prop price
+  group       stat           n       tries        rule     diff          90% interval
+  all         points     18661      40.692      40.705   +0.013   [  -0.062,   +0.088]
+  all         rebounds   18661       6.693       6.682   -0.011   [  -0.017,   -0.005]
+  all         assists    18661       3.923       3.921   -0.002   [  -0.007,   +0.003]
+  all         threes     18661       1.767       1.769   +0.002   [  +0.001,   +0.004]
+  stars       points      4033      64.796      64.857   +0.061   [  -0.285,   +0.408]
+  stars       rebounds    4033       7.451       7.400   -0.051   [  -0.077,   -0.025]
+  stars       assists     4033       6.245       6.235   -0.010   [  -0.034,   +0.014]
+  stars       threes      4033       2.447       2.457   +0.010   [  +0.003,   +0.018]
+  stars cold  points       376      62.385      63.634   +1.249   [  -1.047,   +3.544]
+  stars cold  rebounds     376       6.347       6.299   -0.049   [  -0.186,   +0.088]
+  stars cold  assists      376       6.089       6.238   +0.149   [  -0.059,   +0.357]
+  stars cold  threes       376       2.638       2.698   +0.060   [  +0.012,   +0.108]
+  stars hot   points       621      66.612      66.653   +0.041   [  -0.195,   +0.277]
+  stars hot   rebounds     621       6.955       6.950   -0.005   [  -0.031,   +0.022]
+  stars hot   assists      621       6.400       6.396   -0.003   [  -0.022,   +0.015]
+  stars hot   threes       621       2.555       2.560   +0.005   [  -0.003,   +0.013]
+  stars level points      3036      64.723      64.641   -0.082   [  -0.414,   +0.250]
+  stars level rebounds    3036       7.689       7.628   -0.061   [  -0.089,   -0.032]
+  stars level assists     3036       6.232       6.202   -0.031   [  -0.049,   -0.012]
+  stars level threes      3036       2.401       2.406   +0.005   [  -0.003,   +0.013]
+
+== season ending 2025: prop price
+  group       stat           n       tries        rule     diff          90% interval
+  all         points     17767      41.761      41.832   +0.071   [  +0.004,   +0.138]
+  all         rebounds   17767       6.869       6.867   -0.002   [  -0.008,   +0.004]
+  all         assists    17767       3.876       3.875   -0.001   [  -0.006,   +0.004]
+  all         threes     17767       1.887       1.892   +0.004   [  +0.002,   +0.006]
+  stars       points      3691      63.553      63.893   +0.341   [  +0.019,   +0.663]
+  stars       rebounds    3691       7.382       7.374   -0.008   [  -0.036,   +0.020]
+  stars       assists     3691       6.366       6.361   -0.005   [  -0.028,   +0.018]
+  stars       threes      3691       2.531       2.551   +0.020   [  +0.012,   +0.029]
+  stars cold  points       334      75.503      77.449   +1.946   [  -0.513,   +4.405]
+  stars cold  rebounds     334       8.301       8.103   -0.198   [  -0.414,   +0.017]
+  stars cold  assists      334       7.947       7.852   -0.095   [  -0.252,   +0.062]
+  stars cold  threes       334       2.368       2.425   +0.057   [  -0.003,   +0.118]
+  stars hot   points       634      65.385      65.425   +0.040   [  -0.144,   +0.224]
+  stars hot   rebounds     634       7.434       7.434   -0.000   [  -0.020,   +0.020]
+  stars hot   assists      634       6.304       6.302   -0.001   [  -0.022,   +0.019]
+  stars hot   threes       634       2.548       2.570   +0.022   [  +0.011,   +0.032]
+  stars level points      2723      61.660      61.874   +0.214   [  -0.095,   +0.523]
+  stars level rebounds    2723       7.257       7.271   +0.013   [  -0.014,   +0.041]
+  stars level assists     2723       6.186       6.191   +0.005   [  -0.019,   +0.029]
+  stars level threes      2723       2.547       2.562   +0.015   [  +0.007,   +0.024]
+
+== season ending 2026 (already seen): prop price
+  group       stat           n       tries        rule     diff          90% interval
+  all         points     18332      40.503      40.664   +0.161   [  +0.084,   +0.237]
+  all         rebounds   18332       6.652       6.652   +0.001   [  -0.007,   +0.008]
+  all         assists    18332       3.864       3.869   +0.005   [  -0.001,   +0.010]
+  all         threes     18332       1.821       1.825   +0.004   [  +0.003,   +0.006]
+  stars       points      3673      61.344      62.145   +0.801   [  +0.419,   +1.184]
+  stars       rebounds    3673       7.296       7.300   +0.004   [  -0.033,   +0.041]
+  stars       assists     3673       6.089       6.112   +0.023   [  -0.005,   +0.051]
+  stars       threes      3673       2.471       2.493   +0.022   [  +0.014,   +0.030]
+  stars cold  points       402      62.978      65.268   +2.290   [  -0.229,   +4.810]
+  stars cold  rebounds     402       8.808       9.020   +0.212   [  -0.036,   +0.460]
+  stars cold  assists      402       6.608       6.719   +0.111   [  -0.063,   +0.286]
+  stars cold  threes       402       2.522       2.589   +0.068   [  +0.018,   +0.117]
+  stars hot   points       470      74.830      75.013   +0.183   [  -0.098,   +0.464]
+  stars hot   rebounds     470       7.211       7.224   +0.013   [  -0.022,   +0.047]
+  stars hot   assists      470       5.620       5.631   +0.010   [  -0.007,   +0.028]
+  stars hot   threes       470       2.544       2.549   +0.006   [  -0.003,   +0.015]
+  stars level points      2801      58.846      59.537   +0.691   [  +0.342,   +1.041]
+  stars level rebounds    2801       7.093       7.065   -0.027   [  -0.060,   +0.005]
+  stars level assists     2801       6.093       6.106   +0.013   [  -0.014,   +0.039]
+  stars level threes      2801       2.451       2.469   +0.018   [  +0.010,   +0.026]
+
+== beside: no-report minutes, 2023-24 + 2024-25, prop price
+  group       stat           n       tries        rule     diff          90% interval
+  all         points     36428      41.239      41.273   +0.034   [  -0.018,   +0.085]
+  all         rebounds   36428       6.782       6.775   -0.007   [  -0.011,   -0.002]
+  all         assists    36428       3.902       3.900   -0.002   [  -0.005,   +0.002]
+  all         threes     36428       1.825       1.828   +0.003   [  +0.002,   +0.004]
+  stars       points      7724      64.199      64.358   +0.159   [  -0.085,   +0.403]
+  stars       rebounds    7724       7.417       7.387   -0.031   [  -0.050,   -0.011]
+  stars       assists     7724       6.302       6.294   -0.008   [  -0.024,   +0.009]
+  stars       threes      7724       2.484       2.499   +0.015   [  +0.009,   +0.021]
+  stars cold  points       710      68.467      70.064   +1.597   [  -0.112,   +3.306]
+  stars cold  rebounds     710       7.264       7.145   -0.119   [  -0.246,   +0.007]
+  stars cold  assists      710       6.961       6.997   +0.036   [  -0.098,   +0.171]
+  stars cold  threes       710       2.512       2.570   +0.058   [  +0.019,   +0.098]
+  stars hot   points      1255      65.885      65.970   +0.084   [  -0.080,   +0.248]
+  stars hot   rebounds    1255       7.191       7.193   +0.002   [  -0.016,   +0.020]
+  stars hot   assists     1255       6.349       6.347   -0.002   [  -0.017,   +0.012]
+  stars hot   threes      1255       2.543       2.557   +0.014   [  +0.007,   +0.021]
+  stars level points      5759      63.305      63.303   -0.002   [  -0.238,   +0.233]
+  stars level rebounds    5759       7.486       7.459   -0.027   [  -0.048,   -0.006]
+  stars level assists     5759       6.210       6.196   -0.014   [  -0.030,   +0.002]
+  stars level threes      5759       2.468       2.478   +0.010   [  +0.004,   +0.016]
+
+== settled players: chance of N+ points, mean said against how often it happened (percent)
+  group        mark      n  happened     v2 price        tries         rule  tries board   rule board
+  stars         20+   7724      61.4         55.3         55.7         57.5         49.9         57.5
+  stars         25+   7724      38.8         36.1         36.3         38.1         30.6         38.1
+  stars         30+   7724      21.4         21.5         21.7         23.2         17.1         23.2
+  stars cold    20+    710      61.8         57.8         55.4         60.7         49.6         60.7
+  stars cold    25+    710      41.0         38.4         35.9         41.0         30.2         41.0
+  stars cold    30+    710      23.0         23.3         21.2         25.3         16.7         25.3
+  stars hot     20+   1255      60.1         53.3         56.0         56.4         50.3         56.4
+  stars hot     25+   1255      36.4         34.4         37.0         37.3         31.2         37.3
+  stars hot     30+   1255      20.0         20.4         22.5         22.8         17.8         22.8
+  stars level   20+   5759      61.6         55.5         55.7         57.4         49.8         57.4
+  stars level   25+   5759      39.0         36.2         36.2         37.9         30.4         37.9
+  stars level   30+   5759      21.6         21.6         21.6         23.0         17.0         23.0
+
+== 2025-26 quotes 60 minutes before tip (already seen): 14507 matched of 14661
+  group             n   mean |ours - Kalshi mid| in cents (squared miss against the result x1000)   Kalshi's own
+  all           14507   v2 price: 6.90 (242.5)  tries: 6.85 (242.0)  rule: 6.76 (242.0)  tries board: 8.70 (245.0)  rule board: 6.76 (242.0)  | 238.6
+  stars          7523   v2 price: 7.08 (243.8)  tries: 7.05 (243.6)  rule: 6.88 (243.5)  tries board: 9.25 (247.1)  rule board: 6.88 (243.5)  | 240.7
+  stars cold     1038   v2 price: 7.63 (250.7)  tries: 7.67 (251.0)  rule: 7.38 (250.1)  tries board: 9.99 (257.1)  rule board: 7.38 (250.1)  | 243.6
