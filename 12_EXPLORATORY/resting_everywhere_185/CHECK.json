@@ -1,0 +1,32 @@
+{
+ "NFL": {
+  "markets": 8432,
+  "drawn": 200,
+  "no_settlement": 0,
+  "part_paid_all_markets": 129,
+  "no_box_row": 6,
+  "no_box_row_paid_yes": 0,
+  "compared": 194,
+  "differ": []
+ },
+ "NHL": {
+  "markets": 14234,
+  "drawn": 200,
+  "no_settlement": 0,
+  "part_paid_all_markets": 260,
+  "no_box_row": 2,
+  "no_box_row_paid_yes": 0,
+  "compared": 198,
+  "differ": []
+ },
+ "NBA": {
+  "markets": 2326,
+  "drawn": 200,
+  "no_settlement": 0,
+  "part_paid_all_markets": 0,
+  "no_box_row": 0,
+  "no_box_row_paid_yes": 0,
+  "compared": 200,
+  "differ": []
+ }
+}

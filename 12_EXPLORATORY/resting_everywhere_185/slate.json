@@ -1,0 +1,470 @@
+{
+ "NFL": {
+  "game": {
+   "sport": "NFL",
+   "gid": "2025_22_SEA_NE",
+   "date": "2026-02-08",
+   "start": 1770593400,
+   "home": "NE",
+   "away": "SEA"
+  },
+  "quoted": 56,
+  "would_rest": 0,
+  "markets": [
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-SEAABARNER88-30",
+    "bid": 0.42,
+    "ask": 0.45,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-NEAHOOPER81-20",
+    "bid": 0.25,
+    "ask": 0.28,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-SEACKUPP10-40",
+    "bid": 0.41,
+    "ask": 0.42,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-NEDDOUGLAS3-30",
+    "bid": 0.17,
+    "ask": 0.22,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-SEAGHOLANI36-10",
+    "bid": 0.53,
+    "ask": 0.55,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-NEHHENRY85-40",
+    "bid": 0.49,
+    "ask": 0.5,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-SEAJBOBO19-10",
+    "bid": 0.19,
+    "ask": 0.21,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-SEAJSMITHNJIGBA11-100",
+    "bid": 0.42,
+    "ask": 0.44,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-NEKBOUTTE9-40",
+    "bid": 0.38,
+    "ask": 0.41,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-SEAKWALKER9-20",
+    "bid": 0.53,
+    "ask": 0.55,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-NEKWILLIAMS18-10",
+    "bid": 0.15,
+    "ask": 0.22,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-NEMHOLLINS13-40",
+    "bid": 0.29,
+    "ask": 0.32,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-SEARSHAHEED22-40",
+    "bid": 0.29,
+    "ask": 0.32,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-NERSTEVENSON38-30",
+    "bid": 0.38,
+    "ask": 0.39,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-NESDIGGS8-50",
+    "bid": 0.42,
+    "ask": 0.45,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRECYDS-26FEB08SEANE-NETHENDERSON32-10",
+    "bid": 0.31,
+    "ask": 0.35,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26FEB08SEANE-NEDMAYE10-30",
+    "bid": 0.59,
+    "ask": 0.6,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26FEB08SEANE-SEAGHOLANI36-10",
+    "bid": 0.53,
+    "ask": 0.56,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26FEB08SEANE-SEAKWALKER9-60",
+    "bid": 0.64,
+    "ask": 0.66,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26FEB08SEANE-SEASDARNOLD14-10",
+    "bid": 0.37,
+    "ask": 0.38,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26FEB08SEANE-NETHENDERSON32-50",
+    "bid": 0.13,
+    "ask": 0.15,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLPASSYDS-26FEB08SEANE-NEDMAYE10-250",
+    "bid": 0.34,
+    "ask": 0.37,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLPASSYDS-26FEB08SEANE-SEASDARNOLD14-229",
+    "bid": 0.54,
+    "ask": 0.55,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-SEAABARNER88-3",
+    "bid": 0.56,
+    "ask": 0.58,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-NEAHOOPER81-1",
+    "bid": 0.56,
+    "ask": 0.64,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-SEACKUPP10-3",
+    "bid": 0.62,
+    "ask": 0.64,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-NEDDOUGLAS3-2",
+    "bid": 0.34,
+    "ask": 0.35,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-SEAGHOLANI36-1",
+    "bid": 0.01,
+    "ask": 0.85,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-NEHHENRY85-3",
+    "bid": 0.7,
+    "ask": 0.72,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-SEAJSMITHNJIGBA11-7",
+    "bid": 0.56,
+    "ask": 0.57,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-NEKBOUTTE9-2",
+    "bid": 0.67,
+    "ask": 0.7,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-SEAKWALKER9-2",
+    "bid": 0.72,
+    "ask": 0.77,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-NEMHOLLINS13-3",
+    "bid": 0.4,
+    "ask": 0.42,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-SEARSHAHEED22-3",
+    "bid": 0.29,
+    "ask": 0.33,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-NERSTEVENSON38-2",
+    "bid": 0.78,
+    "ask": 0.8,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-NESDIGGS8-5",
+    "bid": 0.5,
+    "ask": 0.51,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLREC-26FEB08SEANE-NETHENDERSON32-2",
+    "bid": 0.34,
+    "ask": 0.35,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-SEAABARNER88",
+    "bid": 0.28,
+    "ask": 0.29,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-NEAHOOPER81",
+    "bid": 0.1,
+    "ask": 0.12,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-SEACKUPP10",
+    "bid": 0.26,
+    "ask": 0.27,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-NEDDOUGLAS3",
+    "bid": 0.12,
+    "ask": 0.13,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-NEDMAYE10",
+    "bid": 0.24,
+    "ask": 0.25,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-SEAESAUBERT81",
+    "bid": 0.07,
+    "ask": 0.09,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-SEAGHOLANI36",
+    "bid": 0.15,
+    "ask": 0.16,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-NEHHENRY85",
+    "bid": 0.29,
+    "ask": 0.3,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-SEAJBOBO19",
+    "bid": 0.09,
+    "ask": 0.11,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-SEAJSMITHNJIGBA11",
+    "bid": 0.52,
+    "ask": 0.53,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-NEKBOUTTE9",
+    "bid": 0.22,
+    "ask": 0.23,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-SEAKWALKER9",
+    "bid": 0.62,
+    "ask": 0.63,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-NEKWILLIAMS18",
+    "bid": 0.06,
+    "ask": 0.08,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-NEMHOLLINS13",
+    "bid": 0.17,
+    "ask": 0.18,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-SEARSHAHEED22",
+    "bid": 0.2,
+    "ask": 0.21,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-NERSTEVENSON38",
+    "bid": 0.39,
+    "ask": 0.41,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-SEASDARNOLD14",
+    "bid": 0.1,
+    "ask": 0.13,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-NESDIGGS8",
+    "bid": 0.28,
+    "ask": 0.29,
+    "rest": null
+   },
+   {
+    "ticker": "KXNFLANYTD-26FEB08SEANE-NETHENDERSON32",
+    "bid": 0.16,
+    "ask": 0.17,
+    "rest": null
+   }
+  ]
+ },
+ "NHL": {
+  "game": {
+   "sport": "NHL",
+   "gid": "2025030416",
+   "date": "2026-06-14",
+   "start": 1781481600,
+   "home": "VGK",
+   "away": "CAR",
+   "hid": 54,
+   "aid": 12
+  },
+  "quoted": 17,
+  "would_rest": 0,
+  "markets": [
+   {
+    "ticker": "KXNHLPTS-26JUN14CARVGK-VGKNHANIFIN15-1",
+    "bid": 0.26,
+    "ask": 0.29,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLPTS-26JUN14CARVGK-VGKMMARNER93-1",
+    "bid": 0.67,
+    "ask": 0.68,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLPTS-26JUN14CARVGK-VGKSTHEODORE27-1",
+    "bid": 0.47,
+    "ask": 0.48,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLPTS-26JUN14CARVGK-CARJBLAKE53-1",
+    "bid": 0.48,
+    "ask": 0.52,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLPTS-26JUN14CARVGK-CARSJARVIS24-1",
+    "bid": 0.52,
+    "ask": 0.55,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLPTS-26JUN14CARVGK-VGKJEICHEL9-1",
+    "bid": 0.67,
+    "ask": 0.69,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLGOAL-26JUN14CARVGK-VGKDCOGHLAN52-1",
+    "bid": 0.01,
+    "ask": 0.06,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLGOAL-26JUN14CARVGK-CARKMILLER19-1",
+    "bid": 0.06,
+    "ask": 0.08,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLGOAL-26JUN14CARVGK-VGKPDOROFEYEV16-1",
+    "bid": 0.27,
+    "ask": 0.29,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLGOAL-26JUN14CARVGK-VGKTHERTL48-1",
+    "bid": 0.18,
+    "ask": 0.19,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLGOAL-26JUN14CARVGK-CARSGOSTISBEHERE4-1",
+    "bid": 0.11,
+    "ask": 0.13,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLAST-26JUN14CARVGK-CARASVECHNIKOV37-1",
+    "bid": 0.35,
+    "ask": 0.38,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLAST-26JUN14CARVGK-CARKMILLER19-1",
+    "bid": 0.27,
+    "ask": 0.31,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLAST-26JUN14CARVGK-CARSAHO20-1",
+    "bid": 0.39,
+    "ask": 0.41,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLAST-26JUN14CARVGK-VGKMMARNER93-1",
+    "bid": 0.54,
+    "ask": 0.55,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLAST-26JUN14CARVGK-VGKJEICHEL9-1",
+    "bid": 0.52,
+    "ask": 0.53,
+    "rest": null
+   },
+   {
+    "ticker": "KXNHLAST-26JUN14CARVGK-CARJMARTINOOK48-1",
+    "bid": 0.17,
+    "ask": 0.26,
+    "rest": null
+   }
+  ]
+ }
+}
