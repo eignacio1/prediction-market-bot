@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 import replay_2025 as R
+from _fence import safe_out  # on the path through replay_2025
 from prediction_market_bot.board_draws import own_centre as OC
 
 HERE = R.HERE
@@ -22,7 +23,7 @@ K_2025 = 0.430
 def draws_for(src, scratch, season_week, home, away, event, ko, spread, total):
     as_of = ko - timedelta(hours=3)
     ts = (as_of - timedelta(minutes=5)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    with open(scratch / f"prices_{ts[:10]}.jsonl", "a") as f:
+    with open(safe_out(scratch / f"prices_{ts[:10]}.jsonl"), "a") as f:
         R._ladder(f, event, home, away, spread, total, ts)
     return R.P.produce(R.P.Game("nfl", event, away, home, ko), as_of, source=src, n_draws=8000)
 
@@ -32,10 +33,10 @@ def source(switch, pbp, season):
     prov = R.MB.V3Providers()
     prov.forecaster = None
     tg = R.MC.build_team_games(pbp)
-    prov.tg = tg.merge(pbp.groupby("game_id").game_date.max().rename("game_date").reset_index(), on="game_id", how="left")
+    prov.tg = tg.merge(pbp.groupby("game_id").game_date.max().reset_index(), on="game_id", how="left")
     prov.book, prov.book_id = R.MC.MatchupBook(prov.tg), "two_games"
     R.MB._V3 = prov
-    scratch = HERE / "_raw" / "two_games" / f"{switch}_{season}"
+    scratch = safe_out(HERE / "_raw" / "two_games" / f"{switch}_{season}")
     shutil.rmtree(scratch, ignore_errors=True)
     scratch.mkdir(parents=True)
     return R.B.NflBoxSource(str(scratch)), scratch
@@ -111,7 +112,7 @@ def main(pbp_dir):
                    "start near 50 and cross easily.", "side of 50%")
     lines += out
     counts.append(c)
-    (HERE / "TWO_GAMES.md").write_text("\n".join(lines) + "\n")
+    safe_out(HERE / "TWO_GAMES.md").write_text("\n".join(lines) + "\n")
     print(counts)
     print("\n".join(lines))
 

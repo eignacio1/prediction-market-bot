@@ -2147,7 +2147,7 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `nfl_event_store.yml` failed 12-08, 12-16 and 12-22 on "officials: 4 duplicate keys": one official listed in two jobs in four games from 2005 to 2016. The check runs before the matchup book is built, so `data/nfl/matchup_book_v3` stopped at week 12 while the v3 challenger and the board engine kept reading it. No alarm covers a failed GitHub job. `mlb_games_cache_sync.yml` has also failed twice a day since the season ended.
 **Fix (2026-12-26):** officials get a measured ceiling (0.02%); the MLB job runs in season months only. Build re-run by hand.
 **Close when:** the book holds every finished week and the session scan prints any scheduled GitHub job whose last run failed.
-**W186.1 (2026-12-29):** the session scan now runs `scripts/nfl_store_staleness.py` (RED when the book or player store is over a week behind). Stays OPEN: failed scheduled GitHub jobs in general are still not printed by this.
+**W186.1 (2026-12-29):** the session scan now runs `scripts/nfl_store_staleness.py` (RED when the book or player store is over a week behind). The scan already prints failed scheduled GitHub jobs; whether that and a current book close this gap is the window's call.
 
 ### GG-2197 — the server's results, order books and frozen-test rows exist on one disk with no copy
 **Status:** OPEN · **Severity:** HIGH
@@ -2255,3 +2255,15 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Opened:** 2026-12-28 · W185.4 · **Pillar:** BREADTH
 **What:** the NBA draws carry points, assists, rebounds and threes only; every STL and BLK row (109 and 40 on the 12-28 slate) reads `engine_unpriced_reason` `player_not_in_draws`.
 **Close when:** the reason names the stat, or the draws carry it.
+
+### GG-2212 — a quarterback change moves the football game price and does not re-cast who throws
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-30 · W186.1 · **Pillar:** DEPTH
+**What:** `PM_NFL_QB_KNOWN` moves the game margin from the day a change is public. The player pools come from past usage, so in the replay of 2025 week 16 CIN at MIA the benched man is still priced as MIA's passer. The server's player list (Kalshi listings) was not checked.
+**Close when:** a replayed change game prices the named starter's passing lines and not the replaced man's.
+
+### GG-2213 — pre-push check cannot tell an old failure from a new one, and `tests/test_copies.py` fails on a clean main on the Mac
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-30 · W186.1 · **Pillar:** PLUMBING
+**What:** (1) `scripts/prepush_check.py` re-runs the failing test ids on the base in one pytest call. An id that does not exist on the base (a new parametrized case) stops that whole run, so nothing is marked PRE-EXISTING. (2) 15 tests in `tests/test_copies.py` fail on origin/main on Earl's Mac (load was high on one of the runs).
+**Close when:** the base re-run skips ids the base lacks, and `test_copies.py` passes on the Mac or says why it cannot.

@@ -6,7 +6,8 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path.append(str(HERE.parents[1] / "src"))
+sys.path += [str(HERE.parents[1] / "src"), str(HERE.parents[0])]
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.quant.inference import cluster_bootstrap  # noqa: E402
 
 g = pd.read_csv(HERE / "_cache" / "games.csv")
@@ -54,4 +55,4 @@ for name, s in sets.items():
         m, r = diff(s, k)
         print(f"  {k:7s} - today, squared: {m:+.3f}  90% {r}")
 if "--save" in sys.argv:
-    g.to_csv(HERE / "_cache" / "scored.csv", index=False, float_format="%.4f")
+    g.to_csv(safe_out(HERE / "_cache" / "scored.csv"), index=False, float_format="%.4f")

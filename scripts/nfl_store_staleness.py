@@ -86,7 +86,7 @@ def _tracked(path: str) -> Optional[str]:
     if r.returncode == 0:
         return r.stdout
     p = ROOT / path
-    return p.read_text() if p.exists() else None
+    return p.read_text() if p.exists() else None  # ledger-read-ok: a small tracked manifest or schedule
 
 
 def player_cache_line(cache: Path, season: int, ends: dict, now: datetime) -> str:
@@ -96,7 +96,7 @@ def player_cache_line(cache: Path, season: int, ends: dict, now: datetime) -> st
         return "  player-week cache: no live copy on this machine, not checked (run this on the server)"
     try:
         import pyarrow.parquet as pq
-        held = {int(w) for w in pq.read_table(p, columns=["week"]).column("week").to_pylist() if w is not None}
+        held = {int(w) for w in pq.read_table(p, columns=["week"]).column("week").to_pylist() if w is not None}  # ledger-read-ok: one column of one season
     except Exception as exc:  # noqa: BLE001 - an unreadable store is the thing to report
         return f"  RED player-week cache unreadable: {type(exc).__name__}"
     return verdict("player-week cache", held, ends, now)
@@ -128,7 +128,7 @@ def main(argv: Optional[list] = None) -> int:
     a = ap.parse_args(argv)
     now = _utc(a.as_of) if a.as_of else datetime.now(timezone.utc)
     try:
-        book = json.loads(a.book_manifest.read_text() if a.book_manifest else _tracked(BOOK_MANIFEST))
+        book = json.loads(a.book_manifest.read_text() if a.book_manifest else _tracked(BOOK_MANIFEST))  # ledger-read-ok: a small manifest
         # --as-of does not replay the store manifest: its line always reads today's build
         store = json.loads(_tracked(STORE_MANIFEST))
         lines = report(now, _tracked(SCHEDULE), book, store, a.player_cache)

@@ -14,7 +14,9 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests"), str(ROOT / "scripts")]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests"), str(ROOT / "scripts"), str(ROOT / "12_EXPLORATORY")]
+
+from _fence import safe_out  # noqa: E402
 
 from prediction_market_bot.board_draws import box_sources as B          # noqa: E402
 from prediction_market_bot.board_draws import producers as P            # noqa: E402
@@ -36,12 +38,12 @@ def main(pbp_dir: str) -> None:
         prov = MB.V3Providers()
         prov.forecaster = None
         tg = MC.build_team_games(pbp)
-        prov.tg = tg.merge(pbp.groupby("game_id").game_date.max().rename("game_date").reset_index(), on="game_id", how="left")
+        prov.tg = tg.merge(pbp.groupby("game_id").game_date.max().reset_index(), on="game_id", how="left")
         prov.book = MC.MatchupBook(prov.tg)
         prov.book_id = "replay_2025"
         MB._V3 = prov
         stats = PL.load_week_stats(ROOT / "exp_output" / "NFL" / "passyds_cache", range(2018, 2026), columns=PL.RUNTIME_COLS)
-        scratch = HERE / "_raw" / "replay" / switch
+        scratch = safe_out(HERE / "_raw" / "replay" / switch)
         shutil.rmtree(scratch, ignore_errors=True)
         scratch.mkdir(parents=True)
         src = B.NflBoxSource(str(scratch))
@@ -50,7 +52,7 @@ def main(pbp_dir: str) -> None:
             as_of = ko - timedelta(hours=3)
             home, away, event = CODE.get(r.home, r.home), CODE.get(r.away, r.away), _suffix(r)
             ts = (as_of - timedelta(minutes=5)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            with open(scratch / f"prices_{ts[:10]}.jsonl", "a") as f:
+            with open(safe_out(scratch / f"prices_{ts[:10]}.jsonl"), "a") as f:
                 _ladder(f, event, home, away, float(r.spread_line), float(r.total_line), ts)
             g = P.produce(P.Game("nfl", event, away, home, ko), as_of, source=src, n_draws=8000)
             book = prov.tg[(prov.tg.season == 2025) & (prov.tg.week < r.week) & (prov.tg.week >= 19) & prov.tg.team.isin([r.home, r.away])]
@@ -78,7 +80,7 @@ def main(pbp_dir: str) -> None:
     ok = all(on_b > 0 and on_p > 0 for w, on_b, on_p, *_ in checks if w >= 20) and all(x == 0 and y == 0 for *_, x, y in checks)
     lines += ["", f"Games priced: {len(events)} of 13, both ways. Every game from the Divisional round on uses the round before when the "
               f"switch is on, and none does when it is off: **{'yes' if ok else 'NO'}**."]
-    (HERE / "PLAYOFF_REPLAY.md").write_text("\n".join(lines) + "\n")
+    safe_out(HERE / "PLAYOFF_REPLAY.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 
