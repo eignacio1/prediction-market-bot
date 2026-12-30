@@ -1976,16 +1976,16 @@ next = ["server dry runs bundle_nba_dry, bundle_nfl_dry, bundle_nhl_dry"]
 [[built]]
 id = "fresh_worth"
 sport = "ALL"
-does = "Each night's settled shadow rows move the worth of each arm in the player and NHL team-total choices; results can switch an arm off"
-better = "replayed NBA season: +1.9c against +1.2c per order, nearly all from one switch-off; not proven; OFF"
+does = "Each night's settled shadow rows move the worth of each arm in the player, game-line and NHL team-total choices; results can switch an arm off"
+better = "replayed NBA season: +1.9c against +1.2c per order, nearly all from one switch-off; game lines: too few changed bets to test; not proven; OFF"
 verdict = "not proven"
 skills = []
 switch = ["PM_FRESH_WORTH"]
 modules = []
-files = ["src/prediction_market_bot/decision_trees/arm_costs/fresh.py", "scripts/results_back.py"]
+files = ["src/prediction_market_bot/decision_trees/arm_costs/fresh.py", "scripts/results_back.py", "src/prediction_market_bot/decision_trees/line_answers.py"]
 readers = []
 result = "12_EXPLORATORY/learn_nightly_185/RESULT_W185_5.md"
-next = ["game lines read today's worth", "our own fill chance moves the worth"]
+next = ["our own fill chance moves the worth"]
 
 [[built]]
 id = "nba_settled_form"

@@ -1,0 +1,187 @@
+{
+ "cut": "2026-01-01",
+ "kept_on_games_before_the_cut": {
+  "NBA": false,
+  "NFL": false,
+  "NHL": true
+ },
+ "rows_before": 18335,
+ "sports": {
+  "NBA": {
+   "rows": 7366,
+   "games": 809,
+   "nights": 138,
+   "start_bets": 0,
+   "start_usd": 0.0,
+   "moving_bets": 10,
+   "moving_usd": 0.4,
+   "changed_bets": 10,
+   "changed_games": 8,
+   "changed_answers": 2,
+   "start_c_per_bet": null,
+   "moving_c_per_bet": 4.0,
+   "added_bets": 10,
+   "added_c_per_bet": 4.03,
+   "dropped_bets": 0,
+   "dropped_c_per_bet": null,
+   "moving_minus_start_usd": 0.4,
+   "ci90": [
+    -1.942,
+    2.806
+   ],
+   "verdict": "not tested",
+   "start_leaves_betting": 0,
+   "end_leaves_betting": 0,
+   "by_price": {
+    "under_15c": {
+     "rows": 89,
+     "games": 65,
+     "nights": 54,
+     "start_bets": 0,
+     "start_usd": 0.0,
+     "moving_bets": 0,
+     "moving_usd": 0.0,
+     "changed_bets": 0,
+     "changed_games": 0,
+     "changed_answers": 0,
+     "start_c_per_bet": null,
+     "moving_c_per_bet": null,
+     "added_bets": 0,
+     "added_c_per_bet": null,
+     "dropped_bets": 0,
+     "dropped_c_per_bet": null,
+     "moving_minus_start_usd": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "not tested"
+    },
+    "15c_to_84c": {
+     "rows": 6781,
+     "games": 802,
+     "nights": 138,
+     "start_bets": 0,
+     "start_usd": 0.0,
+     "moving_bets": 10,
+     "moving_usd": 0.4,
+     "changed_bets": 10,
+     "changed_games": 8,
+     "changed_answers": 2,
+     "start_c_per_bet": null,
+     "moving_c_per_bet": 4.0,
+     "added_bets": 10,
+     "added_c_per_bet": 4.03,
+     "dropped_bets": 0,
+     "dropped_c_per_bet": null,
+     "moving_minus_start_usd": 0.4,
+     "ci90": [
+      -1.981,
+      2.748
+     ],
+     "verdict": "not tested"
+    },
+    "84c_and_over": {
+     "rows": 496,
+     "games": 230,
+     "nights": 93,
+     "start_bets": 0,
+     "start_usd": 0.0,
+     "moving_bets": 0,
+     "moving_usd": 0.0,
+     "changed_bets": 0,
+     "changed_games": 0,
+     "changed_answers": 0,
+     "start_c_per_bet": null,
+     "moving_c_per_bet": null,
+     "added_bets": 0,
+     "added_c_per_bet": null,
+     "dropped_bets": 0,
+     "dropped_c_per_bet": null,
+     "moving_minus_start_usd": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "not tested"
+    }
+   }
+  },
+  "NHL": {
+   "rows": 10368,
+   "games": 763,
+   "nights": 130,
+   "start_bets": 0,
+   "start_usd": 0.0,
+   "moving_bets": 184,
+   "moving_usd": 11.86,
+   "changed_bets": 184,
+   "changed_games": 108,
+   "changed_answers": 5,
+   "start_c_per_bet": null,
+   "moving_c_per_bet": 6.45,
+   "added_bets": 184,
+   "added_c_per_bet": 6.45,
+   "dropped_bets": 0,
+   "dropped_c_per_bet": null,
+   "moving_minus_start_usd": 11.86,
+   "ci90": [
+    -2.549,
+    27.265
+   ],
+   "verdict": "no worse",
+   "start_leaves_betting": 0,
+   "end_leaves_betting": 2,
+   "by_price": {
+    "under_15c": {
+     "rows": 267,
+     "games": 134,
+     "nights": 70,
+     "start_bets": 0,
+     "start_usd": 0.0,
+     "moving_bets": 2,
+     "moving_usd": 0.24,
+     "changed_bets": 2,
+     "changed_games": 2,
+     "changed_answers": 1,
+     "start_c_per_bet": null,
+     "moving_c_per_bet": 12.0,
+     "added_bets": 2,
+     "added_c_per_bet": 12.21,
+     "dropped_bets": 0,
+     "dropped_c_per_bet": null,
+     "moving_minus_start_usd": 0.24,
+     "ci90": [
+      0.0,
+      0.528
+     ],
+     "verdict": "not tested"
+    },
+    "15c_to_84c": {
+     "rows": 10101,
+     "games": 763,
+     "nights": 130,
+     "start_bets": 0,
+     "start_usd": 0.0,
+     "moving_bets": 182,
+     "moving_usd": 11.62,
+     "changed_bets": 182,
+     "changed_games": 107,
+     "changed_answers": 5,
+     "start_c_per_bet": null,
+     "moving_c_per_bet": 6.38,
+     "added_bets": 182,
+     "added_c_per_bet": 6.38,
+     "dropped_bets": 0,
+     "dropped_c_per_bet": null,
+     "moving_minus_start_usd": 11.62,
+     "ci90": [
+      -2.856,
+      27.024
+     ],
+     "verdict": "no worse"
+    }
+   }
+  }
+ }
+}

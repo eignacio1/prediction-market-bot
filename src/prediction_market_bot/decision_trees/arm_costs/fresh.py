@@ -104,10 +104,11 @@ def apply(doc: Optional[Mapping], rows: Iterable[Mapping], since: Mapping = {}) 
         return doc
     priors, picked, nights = {}, {}, {}
     for cell, c in doc["cells"].items():
+        line = c.get("asks") == LINE_ASKS      # W187.4 A1: a line file's se is pooled, not the games' noise: UNIT_NOISE
         for leaf in c["leaves"]:
             for arm, a in leaf["arms"].items():
                 if a:
-                    priors[(cell, label(leaf["when"]), arm)] = (a["net"], a.get("se"), a.get("games") or 0)
+                    priors[(cell, label(leaf["when"]), arm)] = (a["net"], None if line else a.get("se"), a.get("games") or 0)
     for r in rows:
         cell = f"{r['market']}|{r['band']}"
         if not r["name"].startswith(_P) or cell not in doc["cells"] or r["through"] <= str(since.get(cell, ""))[:10]:
@@ -155,47 +156,106 @@ def today(doc: Optional[Mapping], sport: str, nights_dir: Path = NIGHTS_DIR) -> 
     return apply(doc, rows, since_of(sport)) if rows else doc
 
 
-def evidence(rows: Iterable[Mapping], doc: Mapping, sealed, tip_of, day_of) -> list:
-    """Settled board-ledger rows -> one night row per cell, price range and arm. ``doc``: the choices whose leaves ask only price
-    (the rows ``challenger.cell_choice`` answers). First pre-start row per ticker and band; sealed, combo and unsettled rows never."""
+LINE_ASKS = ["gap", "ladder_gap"]
+PRICES = ((0.155, "under_15c"), (0.845, "15c_to_84c"), (2.0, "84c_and_over"))
+
+
+def _cell_of(r: Mapping, cells: Mapping) -> tuple:
+    """(cell key, is a game line). Player cells are written in the enum's case, line cells in lower case."""
+    mt, band = str(r.get("market_type")), r.get("band")
+    cell = f"{mt}|{band}"
+    if (cells.get(cell) or {}).get("asks") == ["price"]:
+        return cell, False
+    cell = f"{mt.lower()}|{band}"
+    if (cells.get(cell) or {}).get("asks") == LINE_ASKS and not mt.upper().endswith(("SPREAD", "PUCK_LINE")):
+        return cell, True
+    return None, False
+
+
+def _ours(side_of: Mapping, series: str, p: float, bid: float, ask: float) -> Mapping:
+    """MODEL_FADE as the line choices define it: the side OUR price likes, only when it pays after costs."""
+    ey, en = p - ask - fee_rate(series, round(ask, 4), "taker"), (1 - p) - (1 - bid) - fee_rate(series, round(1 - bid, 4), "taker")
+    out = {k: v for k, v in side_of.items() if k != "MODEL_FADE"}
+    if max(ey, en) > 0:
+        out["MODEL_FADE"] = ("YES", ask) if ey >= en else ("NO", 1 - bid)
+    return out
+
+
+def evidence(rows: Iterable[Mapping], doc: Mapping, sealed, tip_of, day_of, lines=None, skipped: Optional[dict] = None) -> list:
+    """Settled board-ledger rows -> one night row per cell, leaf and arm. ``doc``: the choices whose leaves ask only price
+    (the rows ``challenger.cell_choice`` answers) or, with ``lines``, the game-line cells. ``lines(needed)`` answers each line row
+    as of its own time: {(ticker, cell): (our p or None, ladder gap or None, why no p)}; without it line cells teach nothing.
+    ``skipped`` collects line rows with no answer, by reason. First pre-start row per ticker and band; sealed, combo and
+    unsettled rows never."""
+    cells = doc.get("cells") or {}
     first: dict = {}
+    no_tip: dict = {}
     for r in rows:
-        cell = f"{r.get('market_type')}|{r.get('band')}"
-        c = (doc.get("cells") or {}).get(cell)
-        if not c or c.get("asks") != ["price"] or r.get("row_source") == "combo" or sealed(r):
+        cell, line = _cell_of(r, cells)
+        if cell is None or (line and lines is None) or r.get("row_source") == "combo" or sealed(r):
             continue
         tip, ts = tip_of(r), str(r.get("ts") or "")
         try:
             y, bid, ask = float(r["outcome"]), float(r["yes_bid"]), float(r["yes_ask"])
         except (KeyError, TypeError, ValueError):
             continue
+        if tip is None and line:
+            no_tip[(r.get("ticker"), cell)] = str(r.get("sport")).upper()
         if tip is None or not 0 < bid <= ask < 1 or ts[:19] >= tip.strftime("%Y-%m-%dT%H:%M:%S"):
             continue
         key = (r["ticker"], cell)
         if key not in first or ts < first[key][0]:
-            first[key] = (ts, day_of(tip), str(r.get("sport")).upper(), y, bid, ask, r.get("candidate_arms") or {}, r.get("game_key") or r["ticker"])
+            d = r.get("draws") or {}
+            seen = (r.get("engine_p"), d.get("model_id"), str(d.get("as_of")), "market_anchor" in (d.get("inputs_stamp") or {})) if line else None
+            first[key] = (ts, day_of(tip), str(r.get("sport")).upper(), y, bid, ask, r.get("candidate_arms") or {},
+                          r.get("game_key") or r["ticker"], seen)
+    for key, sport in no_tip.items():
+        if key not in first and skipped is not None:
+            skipped[f"{sport}: no game start on the row"] = skipped.get(f"{sport}: no game start on the row", 0) + 1
+    needed = [{"ticker": t, "cell": c, "band": c.split("|")[1], "game_key": v[7], "sport": v[2], "ts": v[0], "mid": (v[4] + v[5]) / 2,
+               "engine_p": v[8][0], "model_id": v[8][1], "as_of": v[8][2], "anchored": v[8][3]}
+              for (t, c), v in first.items() if v[8] is not None]
+    answers = lines(needed) if needed else {}
     got: dict = {}
-    for (ticker, cell), (_, day, sport, y, bid, ask, cands, game) in first.items():
+    for (ticker, cell), (_, day, sport, y, bid, ask, cands, game, seen) in first.items():
         mid = (bid + ask) / 2
-        leaf = OM.choose(doc, *cell.split("|"), {"price": mid})
+        series = ticker.split("-")[0]
+        asked = {"price": mid}
+        p = None
+        if seen is not None:
+            p, lg, why_none = answers.get((ticker, cell)) or (None, None, "no answer")
+            if p is None:
+                if skipped is not None:
+                    skipped[f"{sport}: {why_none}"] = skipped.get(f"{sport}: {why_none}", 0) + 1
+                continue
+            asked = {"gap": p - mid, "ladder_gap": lg}
+        leaf = OM.choose(doc, *cell.split("|"), asked)
         if leaf is None:
             continue
-        when = label(doc["cells"][cell]["leaves"][leaf["leaf"]]["when"])
+        when = label(cells[cell]["leaves"][leaf["leaf"]]["when"])
         bets = {ARM_OF[a]: (c.get("side"), c.get("price")) for a, c in cands.items() if a in ARM_OF and c}
         if mid < .155 or mid >= .845:       # POT_OF_GOLD as the choices builder defines it
             bets["POT_OF_GOLD"] = ("YES", ask) if mid < .155 else ("NO", 1 - bid)
+        if seen is not None:
+            bets = _ours(bets, series, p, bid, ask)
+        band_of_price = next(n for top, n in PRICES if mid < top)
         for arm, (side, price) in bets.items():
             if side not in ("YES", "NO") or price is None or not 0 < price < 1:
                 continue
-            net = (y if side == "YES" else 1 - y) - price - fee_rate(ticker.split("-")[0], round(price, 4), "taker")
-            got.setdefault((day, sport, cell, arm, when), {}).setdefault(game, []).append((net, ticker))
+            net = (y if side == "YES" else 1 - y) - price - fee_rate(series, round(price, 4), "taker")
+            got.setdefault((day, sport, cell, arm, when), {}).setdefault(game, []).append((net, ticker, band_of_price, seen is not None))
     out = []
     for (day, sport, cell, arm, when), games in sorted(got.items()):
-        means = [sum(n for n, _ in v) / len(v) for v in games.values()]
+        means = [sum(x[0] for x in v) / len(v) for v in games.values()]
         m = sum(means) / len(means)
         se = math.sqrt(sum((a - m) ** 2 for a in means) / (len(means) - 1) / len(means)) if len(means) > 1 else UNIT_NOISE
         market, band = cell.split("|")
-        out.append({"layer": "execution", "name": f"{_P}{arm}:{when}", "sport": sport, "market": market, "band": band, "value": round(m, 5),
-                    "se": round(se, 5), "games": len(means), "through": day, "source": "exp_output/BOARD_CHALLENGER settled rows",
-                    "tickers": sorted(t for v in games.values() for _, t in v)})
+        row = {"layer": "execution", "name": f"{_P}{arm}:{when}", "sport": sport, "market": market, "band": band, "value": round(m, 5),
+               "se": round(se, 5), "games": len(means), "through": day, "source": "exp_output/BOARD_CHALLENGER settled rows",
+               "tickers": sorted(x[1] for v in games.values() for x in v)}
+        flat = [x for v in games.values() for x in v]
+        if flat[0][3]:                      # a game line: which price range made the night
+            row["by_price"] = {n: [round(sum(a[0] for a in flat if a[2] == n) / k, 5), k]
+                               for _, n in PRICES for k in [sum(1 for a in flat if a[2] == n)] if k}
+        out.append(row)
     return out

@@ -1,0 +1,187 @@
+{
+ "cut": "2026-01-01",
+ "kept_on_games_before_the_cut": {
+  "NBA": false,
+  "NFL": false,
+  "NHL": true
+ },
+ "rows_before": 18335,
+ "sports": {
+  "NBA": {
+   "rows": 7366,
+   "games": 809,
+   "nights": 138,
+   "start_bets": 0,
+   "start_usd": 0.0,
+   "moving_bets": 0,
+   "moving_usd": 0.0,
+   "changed_bets": 0,
+   "changed_games": 0,
+   "changed_answers": 0,
+   "start_c_per_bet": null,
+   "moving_c_per_bet": null,
+   "added_bets": 0,
+   "added_c_per_bet": null,
+   "dropped_bets": 0,
+   "dropped_c_per_bet": null,
+   "moving_minus_start_usd": 0.0,
+   "ci90": [
+    0.0,
+    0.0
+   ],
+   "verdict": "not tested",
+   "start_leaves_betting": 0,
+   "end_leaves_betting": 0,
+   "by_price": {
+    "under_15c": {
+     "rows": 89,
+     "games": 65,
+     "nights": 54,
+     "start_bets": 0,
+     "start_usd": 0.0,
+     "moving_bets": 0,
+     "moving_usd": 0.0,
+     "changed_bets": 0,
+     "changed_games": 0,
+     "changed_answers": 0,
+     "start_c_per_bet": null,
+     "moving_c_per_bet": null,
+     "added_bets": 0,
+     "added_c_per_bet": null,
+     "dropped_bets": 0,
+     "dropped_c_per_bet": null,
+     "moving_minus_start_usd": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "not tested"
+    },
+    "15c_to_84c": {
+     "rows": 6781,
+     "games": 802,
+     "nights": 138,
+     "start_bets": 0,
+     "start_usd": 0.0,
+     "moving_bets": 0,
+     "moving_usd": 0.0,
+     "changed_bets": 0,
+     "changed_games": 0,
+     "changed_answers": 0,
+     "start_c_per_bet": null,
+     "moving_c_per_bet": null,
+     "added_bets": 0,
+     "added_c_per_bet": null,
+     "dropped_bets": 0,
+     "dropped_c_per_bet": null,
+     "moving_minus_start_usd": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "not tested"
+    },
+    "84c_and_over": {
+     "rows": 496,
+     "games": 230,
+     "nights": 93,
+     "start_bets": 0,
+     "start_usd": 0.0,
+     "moving_bets": 0,
+     "moving_usd": 0.0,
+     "changed_bets": 0,
+     "changed_games": 0,
+     "changed_answers": 0,
+     "start_c_per_bet": null,
+     "moving_c_per_bet": null,
+     "added_bets": 0,
+     "added_c_per_bet": null,
+     "dropped_bets": 0,
+     "dropped_c_per_bet": null,
+     "moving_minus_start_usd": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "not tested"
+    }
+   }
+  },
+  "NHL": {
+   "rows": 10368,
+   "games": 763,
+   "nights": 130,
+   "start_bets": 0,
+   "start_usd": 0.0,
+   "moving_bets": 12,
+   "moving_usd": -0.82,
+   "changed_bets": 12,
+   "changed_games": 12,
+   "changed_answers": 1,
+   "start_c_per_bet": null,
+   "moving_c_per_bet": -6.83,
+   "added_bets": 12,
+   "added_c_per_bet": -6.8,
+   "dropped_bets": 0,
+   "dropped_c_per_bet": null,
+   "moving_minus_start_usd": -0.82,
+   "ci90": [
+    -3.211,
+    1.753
+   ],
+   "verdict": "not tested",
+   "start_leaves_betting": 0,
+   "end_leaves_betting": 0,
+   "by_price": {
+    "under_15c": {
+     "rows": 267,
+     "games": 134,
+     "nights": 70,
+     "start_bets": 0,
+     "start_usd": 0.0,
+     "moving_bets": 0,
+     "moving_usd": 0.0,
+     "changed_bets": 0,
+     "changed_games": 0,
+     "changed_answers": 0,
+     "start_c_per_bet": null,
+     "moving_c_per_bet": null,
+     "added_bets": 0,
+     "added_c_per_bet": null,
+     "dropped_bets": 0,
+     "dropped_c_per_bet": null,
+     "moving_minus_start_usd": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "not tested"
+    },
+    "15c_to_84c": {
+     "rows": 10101,
+     "games": 763,
+     "nights": 130,
+     "start_bets": 0,
+     "start_usd": 0.0,
+     "moving_bets": 12,
+     "moving_usd": -0.82,
+     "changed_bets": 12,
+     "changed_games": 12,
+     "changed_answers": 1,
+     "start_c_per_bet": null,
+     "moving_c_per_bet": -6.83,
+     "added_bets": 12,
+     "added_c_per_bet": -6.8,
+     "dropped_bets": 0,
+     "dropped_c_per_bet": null,
+     "moving_minus_start_usd": -0.82,
+     "ci90": [
+      -3.211,
+      1.753
+     ],
+     "verdict": "not tested"
+    }
+   }
+  }
+ }
+}
