@@ -2101,3 +2101,8 @@
 | 2026-12-30T18:15:40Z | W187.2 | MERGED: NO — branch `session/20261230T164928Z-w187-2-nfl-out` awaiting merge (HEAD 9e7504d2 not on origin/main) — W187.2: football's missing-starter list filled and read by margin and player lines; new passer takes the lines; OFF; PR 984 |
 | 2026-12-30T18:32:27Z | W187.1 | MERGED: NO — branch `session/20261230T164907Z-w187-1-nba-live` awaiting merge (HEAD 68390119 not on origin/main) — NBA second price fits (217 MB, 12 games, Mac); centred trim fails stars' 25+ bar, stays OFF |
 | 2026-12-30T18:46:47Z | W187.3 | MERGED: NO — branch `session/20261230T164948Z-w187-3-news-goalie` awaiting merge (HEAD e82537bc not on origin/main) — news on time and hockey late goalie pass, all OFF, PR #986; full prepush not re-run |
+| 2026-12-30T23:04:36Z | W188.1 | W188.1 — BACK UP: OLD PRICE AGAINST NEW, EVERY NIGHT. FOR see PURPOSE |
+| 2026-12-30T23:04:43Z | W188.2 | W188.2 — ACROSS: WAITING, THE SECOND LOOK. FOR see PURPOSE |
+| 2026-12-30T23:04:50Z | W188.5 | W188.5 — DOWN: BASEBALL, THE DRESS REHEARSAL. FOR D4 |
+| 2026-12-30T23:04:58Z | W188.4 | W188.4 — UP: NBA, THE STARS' REAL SHARE. FOR D4 |
+| 2026-12-30T23:05:05Z | W188.3 | W188.3 — DOWN: FOOTBALL THROUGH THE PLAYOFFS. FOR D4 |
