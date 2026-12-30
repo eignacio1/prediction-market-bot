@@ -109,3 +109,11 @@ def test_a_leaf_with_no_price_never_bets(tmp_path, monkeypatch):
     row = {"sport": "NBA", "market_type": "NBA_MONEYLINE", "band": "T2", "market_ticker": TICKER, "mid": 0.45, "yes_bid": 0.44, "yes_ask": 0.46}
     got = LA.live(row, ledger_path=str(tmp_path / "none"), choices_root=tmp_path)
     assert got["leaf"] == 1 and got["pick"] == "NO_BET"
+
+
+def test_a_line_leafs_pooled_error_is_not_read_as_its_games_noise():
+    arm = {"RIDE": {"net": 0.02, "se": 0.005, "games": 4}}     # se*sqrt(games) = 1c a game: real games move 45c
+    doc = {"cells": {"nba_moneyline|T1": {"asks": F.LINE_ASKS, "leaves": [{"when": {"gap": [-1.01, 1.01]}, "pick": "RIDE", "arms": arm}]}}}
+    night = [{"market": "nba_moneyline", "band": "T1", "name": "night:RIDE:gap=-1.01-1.01", "value": -0.40, "games": 1, "through": "2026-11-01"}]
+    got = F.apply(doc, night)["cells"]["nba_moneyline|T1"]["leaves"][0]
+    assert got["arms"]["RIDE"]["fresh"]["on"]                   # one lost game is not evidence against an arm

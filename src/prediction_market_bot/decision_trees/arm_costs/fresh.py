@@ -104,10 +104,11 @@ def apply(doc: Optional[Mapping], rows: Iterable[Mapping], since: Mapping = {}) 
         return doc
     priors, picked, nights = {}, {}, {}
     for cell, c in doc["cells"].items():
+        line = c.get("asks") == LINE_ASKS      # W187.4 A1: a line file's se is pooled, not the games' noise: UNIT_NOISE
         for leaf in c["leaves"]:
             for arm, a in leaf["arms"].items():
                 if a:
-                    priors[(cell, label(leaf["when"]), arm)] = (a["net"], a.get("se"), a.get("games") or 0)
+                    priors[(cell, label(leaf["when"]), arm)] = (a["net"], None if line else a.get("se"), a.get("games") or 0)
     for r in rows:
         cell = f"{r['market']}|{r['band']}"
         if not r["name"].startswith(_P) or cell not in doc["cells"] or r["through"] <= str(since.get(cell, ""))[:10]:

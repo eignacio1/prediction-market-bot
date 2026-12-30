@@ -32,3 +32,7 @@ NBA and NHL. Starting worths refitted with `learn.py`'s `Fit` on games before 20
 
 ## Server
 The job stays under 250 MB on the board ledger's size. Readers are behind `PM_FRESH_WORTH` (and `PM_ONE_MACHINE`); off is byte-identical.
+
+## Amendments
+
+- **A1 (2026-12-30, after the noise test, before any replay or worth on past nights).** A line cell's unit noise is `UNIT_NOISE` 0.45 a game, not the file's `se * sqrt(games)`. Reason: the line files' `se` is the pooled (shrunk) error of a leaf, not the noise of its games. It implies 0.08 to 0.18 a game where the rows show 0.29 to 0.47 (`noise_as_built.json`), so the off switch read ordinary luck as evidence: an honest +2c arm stayed on in 0% to 13% of seasons (MOMENTUM, which has no file error and already used 0.45: 100%). 0.45 is 185.5's own declared number for "the file has none of its own"; no new constant, H not touched. Player cells unchanged.
