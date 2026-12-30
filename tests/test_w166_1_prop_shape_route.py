@@ -11,6 +11,8 @@ import pytest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(ROOT, "src"))
+sys.path.append(os.path.join(ROOT, "scripts"))
+import data_store  # noqa: E402
 from prediction_market_bot.board_draws import anchor as A, challenger as C, legs as L, price as P, prop_shapes as PS, quotes as Q, store  # noqa: E402
 from prediction_market_bot.board_draws.contract import GameDraws  # noqa: E402
 
@@ -130,8 +132,7 @@ def test_the_runner_reports_prop_rows_by_sport_stat_shape_and_route(tmp_path, mo
 # ---------------------------------------------------------------------------------------------------------------- reproduction of 165.4 (NBA)
 def _nba_cache():
     for p in (os.environ.get("PM_W165_4_CACHE"), os.path.join(ROOT, "12_EXPLORATORY", "nba_props_shape", "out"),
-              os.path.join(ROOT, "..", "PM-worktrees", "20261219T045247Z-w165-4-big-lock", "12_EXPLORATORY", "nba_props_shape", "out"),
-              "/Users/earlignacio/Documents/Claude/Projects/PM-worktrees/20261219T045247Z-w165-4-big-lock/12_EXPLORATORY/nba_props_shape/out"):
+              str(data_store.path("12_EXPLORATORY/nba_props_shape/out/inputs.pkl").parent)):
         if p and glob.glob(os.path.join(p, "nba_*of*.jsonl")) and os.path.exists(os.path.join(p, "inputs.pkl")):
             return p
     return None

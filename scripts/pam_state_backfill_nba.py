@@ -13,12 +13,13 @@ from pathlib import Path
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "src"))
+sys.path[:0] = [str(REPO / "src"), str(REPO / "scripts")]
+import data_store  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion.nba_point_in_time import tip_table  # noqa: E402
 from prediction_market_bot.pam import nba_state_backfill as B  # noqa: E402
 
 INJ_DIRS = [REPO / "12_EXPLORATORY/20261012_nba_points_minutes/inj", REPO / "12_EXPLORATORY/20261013_nba_games_availability/inj2026"]
-DEFAULT_ROOT = Path("/Users/earlignacio/PredictionMarketEvidence/data/exp_output/NBA_EVENTS")
+DEFAULT_ROOT = data_store.path("exp_output/NBA_EVENTS", evidence_first=True)
 
 
 def load_inj() -> dict:

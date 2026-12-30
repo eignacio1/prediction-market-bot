@@ -1,7 +1,8 @@
 import sys, json, pandas as pd
-sys.path.insert(0, "src")
+sys.path[:0] = ["src", "scripts"]
+import data_store
 from prediction_market_bot.pam import nba_pit_profile as P, nba_pit_archetype as A
-D = "/Users/earlignacio/PredictionMarketEvidence/data/exp_output/NBA_EVENTS/raw/"
+D = f"{data_store.path('exp_output/NBA_EVENTS/raw', evidence_first=True)}/"
 TRAIN, EVAL = [2022, 2023, 2024, 2025], 2026
 def load(s):
     r = lambda t: pd.read_parquet(f"{D}{t}/{t}_{s}.parquet")
