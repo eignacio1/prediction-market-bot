@@ -44,3 +44,11 @@ Where the fault was, on 2021-22 and 2022-23 (46,874 player-games; `diag.py`, `DI
 **Other versions tried** (`fit.py`, `FIT.txt`): w in {0, .25, .5, .75, 1} crossed with form weight in {0, .25, .5, .75, 1}; the best all-star setting was w=.5, weight .75 (flat). No other family was tried after this.
 
 **Note, added before the judge:** settled also needs eight games played this season (`player_form.GAMES`). The fit already had it (`diag.labels` filters games >= 8); the rule above did not say so.
+
+**Judge construction, added before the judge runs:**
+
+- The means are the prop price's own: 180.1's saved rows (real injury reports; `v2` reproduces exactly from `props_v2.mean`), with the season minutes, usage, form and opponent terms joined from `walk.py`. The fit used no-report minutes; the judge uses reported ones because the 13 cells are priced that way. The no-report version runs beside it.
+- Two comparisons, both against `PM_NBA_TRIES` alone. **Prop price:** no trim on either side. **Board:** TRIES with the draw's trim against the rule with the trim centred. The trim is approximated as `1 - 0.19502 * 0.37 * clip((minutes-20)/12, -1, 1)`; 0.37 is one game's mean blowout share (12-28).
+- The `vac` and `rest` terms of the tries factor are left out of both sides (the rule does not touch them).
+- Minutes verdict (step 4): the rule with the trim against the rule without, all players, each stat.
+- 2023-24 was inside the fit of the tries coefficients (and of the price's constants), so each season is printed too; 2024-25 is the cleaner one for those.

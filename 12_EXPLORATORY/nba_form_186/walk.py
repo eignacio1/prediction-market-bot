@@ -13,7 +13,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(HERE), str(ROOT / "src"), str(ROOT / "12_EXPLORATORY"), str(ROOT / "12_EXPLORATORY" / "per_minute_184")]
+sys.path[:0] = [str(ROOT / "12_EXPLORATORY" / "per_minute_184"), str(HERE), str(ROOT / "src"), str(ROOT / "12_EXPLORATORY")]
 import fit as F  # noqa: E402
 import tonight as T  # noqa: E402
 from _fence import safe_out  # noqa: E402
