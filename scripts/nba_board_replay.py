@@ -4,7 +4,7 @@ usage: replay.py MARKETS.json QUOTE_DIR OUT_DIR AS_OF GAMES   (writes only under
 import json, os, subprocess, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "src")]
 import run_board_engines as R
 

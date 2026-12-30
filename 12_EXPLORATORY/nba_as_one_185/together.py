@@ -20,6 +20,7 @@ EXP = HERE.parent
 for p in (EXP, EXP / "switch_on_184", EXP / "per_minute_184"):
     sys.path.insert(0, str(p))
 import together_nba as TN  # noqa: E402
+from _fence import safe_out  # noqa: E402
 import fit as F  # noqa: E402
 import read as R  # noqa: E402
 import tonight as T  # noqa: E402
@@ -132,7 +133,7 @@ def main(root: str, cache: str, rows_path: str) -> None:
                             "three - none": look(err["three"] - err["none"], date),
                             "by_season all - three": {int(s): look((err["all"] - err["three"])[j.season == s], date[j.season == s])
                                                       for s in SEASONS}}
-    (HERE / "TOGETHER.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(HERE / "TOGETHER.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out))
 
 

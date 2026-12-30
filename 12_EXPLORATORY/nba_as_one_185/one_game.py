@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""W185.4: one game out of a replay.py run: every market, the price after each switch, which switch moved it, the choice.
+"""W185.4: one game out of a scripts/nba_board_replay.py run: every market, the price after each switch, which switch moved it, the choice.
 usage: one_game.py REPLAY_OUT GAME OUT.csv"""
 import csv, json, sys
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 B, game, dest = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 STEPS = [("today", "first.jsonl"), ("no_report", "steps/1_no_report/rows.jsonl"), ("total_v2", "steps/2_total_v2/rows.jsonl"),
@@ -19,7 +22,7 @@ V = {n: load(p) for n, p in STEPS}
 side = lambda r: ((r.get("candidate_arms") or {}).get("model") or {}).get("side")  # noqa: E731
 num = lambda x: "" if x is None else round(x, 4)  # noqa: E731
 moved, flips = Counter(), Counter()
-with open(dest, "w", newline="") as f:
+with open(safe_out(Path(dest).resolve()), "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["ticker", "yes_bid", "yes_ask"] + [f"p_{n}" for n, _ in STEPS] + ["moved_by", "model_side_before", "model_side_after",
                                                                                    "choice_before", "choice_after", "unpriced_reason"])

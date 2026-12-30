@@ -19,7 +19,7 @@ Margin / total squared-error roots are W184.2's: margin none 13.896, all 13.575;
 **Clash (named):** `PM_NBA_PACE_FOLLOW` on top of `PM_NBA_TRIES` costs rebounds +.0092 [.0009, .0175] against TRIES alone, and still helps assists (-.0031 [-.0055, -.0008]) and threes (-.0014 [-.0025, -.0003]). So it stays on, a judgment call; `PM_NBA_PACE_FOLLOW=off` in `.env` turns it off.
 
 ## End to end (server runner, dry, this Mac)
-`replay.py`: the 12-28 slate (4 games) as of 23:55Z on saved pre-game quotes, both passes, real runner. Log: `END_TO_END_26DEC28.log`.
+`scripts/nba_board_replay.py`: the 12-28 slate (4 games) as of 23:55Z on saved pre-game quotes, both passes, real runner. Log: `END_TO_END_26DEC28.log`.
 - 1,556 rows each pass, 1,328 engine-priced and anchored, 0 errors. 65 markets unmodelled (double-double 51, triple-double 14).
 - Peak memory: produce 253.6 MB, challenge 173.9, produce2 **283.5**, challenge2 135.2 (cap 300). Cumulative switches: 246.0 / 252.1 / 251.9 / 283.4, so TRIES adds about 31 MB. Under the cap, not by much.
 - An earlier run on the 12-29 slate (9 games, props not yet listed): 35 of 35 series, 0 lost, produce2 286.6 MB.
