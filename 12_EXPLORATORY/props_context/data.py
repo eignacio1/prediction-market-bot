@@ -8,15 +8,16 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(REPO / "src"), str(REPO / "12_EXPLORATORY")]
+sys.path[:0] = [str(REPO / "src"), str(REPO / "12_EXPLORATORY"), str(REPO / "scripts")]
+import data_store  # noqa: E402
 from prediction_market_bot.decision_trees import props_context as PC  # noqa: E402
 from prediction_market_bot.pam import nfl_pit_archetype as NFLA, nhl_pit_archetype as NHLA  # noqa: E402
 from prediction_market_bot.pam.schema import ArchetypeWeight, Classifier, PamRecord  # noqa: E402
 from prediction_market_bot.pam.store import PamStore  # noqa: E402
 
 MAIN = Path("/Users/earlignacio/Documents/Claude/Projects/Prediction Markets")
-PBP = MAIN.parent / "PM-worktrees/20261125T055606Z-w128-3-nfl-playlevel/exp_output/NFL_EVENTS/raw/pbp"
-NFL_RAW = Path("/Users/earlignacio/PredictionMarketEvidence/data/exp_output/NFL_EVENTS/raw")
+PBP = data_store.path("exp_output/NFL_EVENTS/raw/pbp")
+NFL_RAW = data_store.path("exp_output/NFL_EVENTS/raw/rosters", evidence_first=True).parent
 SCHEDULES = PBP.parent / "schedules/schedules_20261125T055732Z.parquet"
 NHL_STORE = MAIN / "exp_output/NHL_EVENTS"
 LIVE = REPO / "qualitative_data/archive_vendor/snapshots/live"

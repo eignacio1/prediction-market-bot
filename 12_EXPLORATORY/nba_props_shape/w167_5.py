@@ -13,12 +13,14 @@ import numpy as np
 import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import ppl, base_run as BR, shape as SH  # noqa: E402
+sys.path.append(os.path.join(HERE, "..", "..", "scripts"))
+import data_store  # noqa: E402
 from prediction_market_bot.board_draws import anchor as A, quotes as Q  # noqa: E402
 from prediction_market_bot.nba_engine import board_draws_nba as B, joint as J  # noqa: E402
 from prediction_market_bot.pregame_shadow.nba_player_points_forecaster import _initial, _norm_surname  # noqa: E402
 
 DATA = os.environ.get("W167_DATA") or os.path.join(HERE, "out", "w166")
-RAW = os.environ.get("NBA_RAW") or os.path.expanduser("~/PredictionMarketEvidence/data/exp_output/NBA_EVENTS/raw")
+RAW = os.environ.get("NBA_RAW") or str(data_store.path("exp_output/NBA_EVENTS/raw", evidence_first=True))
 STATS = ["points", "rebounds", "assists", "threes"]
 SERIES_STAT = {"KXNBAPTS": "points", "KXNBAREB": "rebounds", "KXNBAAST": "assists", "KXNBA3PT": "threes"}
 CUT, FIT_END, VERSION = "2026-04-02T00:00:00Z", "2026-03-20", "w167_5_nba_a"

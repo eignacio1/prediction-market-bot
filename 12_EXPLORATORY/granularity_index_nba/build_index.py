@@ -1,7 +1,7 @@
 """W111.4 Part B -- build the NBA granularity index (parts 1-4 per entry; part 5 is Part C).
 
 Run: python3 12_EXPLORATORY/granularity_index_nba/build_index.py [--season 2025]
-Reads the NBA event store (NBA_EVENTS_ROOT, default the W78.4 data-layer worktree), builds one ``Situation`` row per
+Reads the NBA event store (NBA_EVENTS_ROOT, default wherever scripts/data_store.py finds it), builds one ``Situation`` row per
 question, and writes entries/<name>.json plus INDEX.md. Every entry is point-in-time: rank and stability read only games
 played so far. Lineup types are derived from the PRIOR season's player_box (3PA per 36 and steals+blocks per 36, top third
 of players with 500+ minutes), because player_box.position is blank on ~56% of rows (GG-1895).
@@ -21,10 +21,11 @@ import sys
 from pathlib import Path as _P
 sys.path.insert(0, str(_P(__file__).resolve().parent.parent))
 from _fence import safe_out  # noqa: E402
+sys.path.append(str(_P(__file__).resolve().parents[2] / "scripts"))
+import data_store  # noqa: E402
 from prediction_market_bot.nba_engine import situation_splits as ss
 
-ROOT = Path(os.environ.get("NBA_EVENTS_ROOT", "/Users/earlignacio/Documents/Claude/Projects/PM-worktrees/"
-                                               "20261016T054636Z-w78-4-nba-data-layer/exp_output/NBA_EVENTS/raw"))
+ROOT = Path(os.environ.get("NBA_EVENTS_ROOT") or data_store.path("exp_output/NBA_EVENTS/raw"))
 OUT = Path(__file__).parent
 YEARS = list(range(2017, 2027))
 SAMPLE_POINTS = (20, 40, 82)

@@ -2087,3 +2087,6 @@
 | 2026-12-30T04:37:04Z | W185.1 | CLOSED — W185.1: forward record for the resting NO on NBA points and threes built, OFF; rehearsal matches 124 of 124 (commit `e439e6d0`) |
 | 2026-12-30T04:37:04Z | W185.3 | CLOSED — W185.3: resting arm in NFL/NHL props and NBA totals - 0 of 20 kind-sides pass; lesson rows added, all passed false (commit `c7d17a48`) |
 | 2026-12-30T05:19:56Z | W186.1 | W186.1 — DOWN: FOOTBALL, READY FOR THE PLAYOFFS. FOR D4 |
+| 2026-12-30T05:20:01Z | W186.3 | W186.3 — DOWN: NBA PLAYERS, FORM WEIGHED RIGHT AND ONE SET OF MINUTES. FOR D4 |
+| 2026-12-30T05:19:56Z | W186.2 | W186.2 — DOWN: HOCKEY, ONE PRICE WITHOUT AN INJURY PAGE. FOR D4 |
+| 2026-12-30T05:20:02Z | W186.4 | W186.4 — ACROSS: DOES WAITING PAY IN BASEBALL, AND IN THIS SEASON'S FOOTBALL. FOR E2 |
