@@ -6,7 +6,7 @@
     "refs": "2026-12-16"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "5987c99d74d01c1d2404a9196cad40c2a0e55450",
+  "archive_sha": "1ef89fb3fe05cc50588905d95a554c5bdc187bc3",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nhl:closes",
@@ -240,6 +240,14 @@
       "snapshot_last": "2026-12-28T22:59:00Z"
     },
     {
+      "bytes": 5140,
+      "path": "goalies-2026-12-29.jsonl",
+      "rows": 11,
+      "sha256": "e56103f6847bac8fb829e089a16f83e735a4525d2c598ac2d6dc37a1c11b180f",
+      "snapshot_first": "2026-12-29T23:00:00Z",
+      "snapshot_last": "2026-12-29T23:00:00Z"
+    },
+    {
       "bytes": 27832,
       "path": "injuries-2026-12-26.jsonl",
       "rows": 78,
@@ -394,11 +402,9 @@
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-30T12:15:14Z",
-  "refused": [
-    "nhl/goalies-2026-12-29.jsonl: line 1: missing home_confirmed,away_confirmed; line 2: missing home_confirmed,away_confirmed; line 3: missing home_confirmed,away_confirmed"
-  ],
-  "total_bytes": 531123,
+  "refreshed_at_utc": "2026-12-30T19:33:27Z",
+  "refused": [],
+  "total_bytes": 536263,
   "w": "W160.6",
   "window_days": 45
 }
