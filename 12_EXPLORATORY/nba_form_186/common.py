@@ -8,11 +8,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "12_EXPLORATORY")]
-TREES = ROOT.parent
-RAW = TREES / "20261016T054636Z-w78-4-nba-data-layer" / "exp_output" / "NBA_EVENTS" / "raw"
-REPLAY = TREES / "20261229T024320Z-w185-4-nba-one"
+import data_store as _ds  # noqa: E402  finds data in the data folder, the main folder or the evidence copy, never in an old copy
+RAW = _ds.path("exp_output/NBA_EVENTS/raw")
 PROPS = Path(os.environ.get("W186_PROPS_RAW") or HERE / "_raw" / "props")
-CURRENT = REPLAY / "exp_output" / "NBA_EVENTS" / "current"
+CURRENT = _ds.path("exp_output/NBA_EVENTS/current")     # 185.4's exact table is in the private repo (copy-leftovers); this one may be newer
 AS_OF = datetime.fromisoformat("2026-12-28T23:55:00+00:00")
 SLATE = (("CLE", "BOS"), ("GSW", "PHX"), ("MIN", "DEN"), ("NOP", "TOR"))     # (away, home), 185.4's four games
 SWITCHES = ("PM_NBA_WHO_PLAYS", "PM_NBA_SEASON_SHIFTS", "PM_NBA_NO_REPORT_PRICE", "PM_NBA_TOTAL_V2", "PM_NBA_PACE_FOLLOW",

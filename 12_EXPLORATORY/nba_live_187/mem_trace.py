@@ -7,9 +7,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "src")]
-PM = Path("/Users/earlignacio/Documents/Claude/Projects/PM-worktrees")
-RAW = PM / "20261016T054636Z-w78-4-nba-data-layer/exp_output/NBA_EVENTS/raw"
-CURRENT = PM / "20261229T024320Z-w185-4-nba-one/exp_output/NBA_EVENTS/current"
+import data_store as _ds  # noqa: E402  never an old copy
+RAW = _ds.path("exp_output/NBA_EVENTS/raw")
+CURRENT = _ds.path("exp_output/NBA_EVENTS/current")
 AS_OF = "2026-12-28T23:55:00Z"
 GAMES = os.environ.get("TRACE_GAMES", "26DEC28CLEBOS,26DEC28GSWPHX,26DEC28MINDEN,26DEC28NOPTOR")
 QUIET = "quiet" in sys.argv
