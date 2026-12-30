@@ -35,5 +35,5 @@ def turn_on(text: str) -> str:
 
 if __name__ == "__main__":
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else WORKFLOW
-    path.write_text(turn_on(path.read_text()))
+    path.write_text(turn_on(path.read_text()))  # ledger-read-ok: one short workflow file
     print(f"poller on: {path}")
