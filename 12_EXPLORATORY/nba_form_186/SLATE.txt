@@ -1,0 +1,28 @@
+rows 1556; moved 0.1c or more 862; arm changed 0; model side of the market changed 63
+  KXNBA3PT               rows  213 moved  180 side changed   0 arms {'NO_BET>NO_BET': 213}
+  KXNBAAST               rows  169 moved  150 side changed   0 arms {'NO_BET>NO_BET': 169}
+  KXNBABLK               rows   40 moved    0 side changed   0 arms {'NO_BET>NO_BET': 40}
+  KXNBAGAME              rows    8 moved    0 side changed   0 arms {'NO_BET>NO_BET': 8}
+  KXNBAPRA               rows  157 moved  144 side changed   0 arms {'NO_BET>NO_BET': 157}
+  KXNBAPTS               rows  201 moved  181 side changed   0 arms {'NO_BET>NO_BET': 201}
+  KXNBAREB               rows  227 moved  207 side changed  63 arms {'NO_BET>NO_BET': 227}
+  KXNBASPREAD            rows  132 moved    0 side changed   0 arms {'NO_BET>NO_BET': 132}
+  KXNBASTL               rows  109 moved    0 side changed   0 arms {'NO_BET>NO_BET': 109}
+  KXNBATEAMTOTAL         rows  152 moved    0 side changed   0 arms {'NO_BET>NO_BET': 152}
+  KXNBATOTAL             rows  116 moved    0 side changed   0 arms {'NO_BET>NO_BET': 116}
+  KXNBAWINMARGIN         rows   32 moved    0 side changed   0 arms {'NO_BET>NO_BET': 32}
+routed prop price (prop_shape_p) moved: {'KXNBAREB:engine_rung': 160}; side changes with a moved price {'KXNBAREB': 31}; side changes with an unchanged price (price equals mid to float noise) {'KXNBAREB': 32}; engine route changed 0
+Jokic points, routed price before -> after: 15+ 0.878>0.878  20+ 0.737>0.737  25+ 0.530>0.530  30+ 0.338>0.338  35+ 0.199>0.199
+
+engine price (engine_p), points rungs before -> after (ten biggest movers by mean change, Jokic first)
+  DENNJOKIC15      mean change 10.9c  15+ 0.715>0.836  20+ 0.390>0.575  25+ 0.170>0.305  30+ 0.057>0.127  35+ 0.017>0.051
+  DENJMURRAY27     mean change 10.3c  20+ 0.727>0.817  25+ 0.471>0.599  30+ 0.256>0.368  35+ 0.110>0.194
+  GSWBPODZIEMSKI2  mean change  8.4c  10+ 0.925>0.951  15+ 0.691>0.784  20+ 0.388>0.521  25+ 0.190>0.275
+  GSWYLENDEBORG1   mean change  8.4c  10+ 0.926>0.961  15+ 0.700>0.796  20+ 0.397>0.522  25+ 0.179>0.280  30+ 0.066>0.126
+  PHXDBOOKER15     mean change  8.0c  20+ 0.858>0.907  25+ 0.653>0.749  30+ 0.432>0.536  35+ 0.235>0.329  40+ 0.113>0.173
+  BOSJTATUM0       mean change  6.4c  20+ 0.723>0.791  25+ 0.479>0.556  30+ 0.261>0.334  35+ 0.125>0.163
+  CLEDMITCHELL45   mean change  5.6c  15+ 0.809>0.857  20+ 0.540>0.608  25+ 0.283>0.351  30+ 0.121>0.162
+  NOPZWILLIAMSON1  mean change  5.5c  15+ 0.798>0.838  20+ 0.514>0.589  25+ 0.275>0.343  30+ 0.123>0.161
+  TORRBARRETT9     mean change  5.4c  15+ 0.739>0.797  20+ 0.444>0.520  25+ 0.202>0.251  30+ 0.072>0.103
+  PHXMBRIDGES22    mean change  5.0c  10+ 0.896>0.928  15+ 0.620>0.682  20+ 0.315>0.381  25+ 0.129>0.169
+  NOPMPORTER17     mean change  4.9c  10+ 0.883>0.920  15+ 0.599>0.662  20+ 0.291>0.356  25+ 0.117>0.146

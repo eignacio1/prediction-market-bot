@@ -1987,3 +1987,15 @@ readers = []
 result = "12_EXPLORATORY/learn_nightly_185/RESULT_W185_5.md"
 next = ["game lines read today's worth", "our own fill chance moves the worth"]
 
+[[built]]
+id = "nba_settled_form"
+sport = "NBA"
+does = "for settled NBA players (usage and minutes 24 or more), drops a downward form move, raises short expected minutes back toward the season, and centres the draw's blowout trim"
+better = "against tries with the trim, all-player points squared error 41.956 to 41.255; against tries alone, cold stars worse (68.556 to 70.133), so the declared bar failed"
+verdict = "failed"
+skills = ["form", "volume and rate"]
+switch = ["PM_NBA_SETTLED_FORM"]
+modules = ["nba_engine/player_form"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py", "src/prediction_market_bot/pregame_shadow/nba_engine_props_v2_forecaster.py"]
+result = "12_EXPLORATORY/nba_form_186/RESULT_W186_3.md"
+next = ["judge the centred blowout trim on its own, after the threes high bias", "a prop row routes on the shape price, so an engine mean does not move its side"]
