@@ -47,6 +47,8 @@ permissions:
 env:
   SCHEDULE_POLL: '0'   # POLLER ON (3 of 4): '10'
   LIVE_DIR: qualitative_data/archive_vendor/snapshots/live
+  # W187.3 STATUS ROWS ON: 'on'. Muse's 12-29 goalie file says home_status, not home_confirmed, and is refused while this is off.
+  PM_MUSE_STATUS_ROWS: 'off'
 
 jobs:
   refresh:
@@ -126,8 +128,12 @@ jobs:
           ARGS=(--live)
           [ -n "$FAMILIES" ] && ARGS+=(--families "$FAMILIES")
           refused=0
+          unfed=0
           end=$(( SECONDS + 19800 ))
           while [ "$SECONDS" -lt "$end" ]; do
+            # W187.3: a game that started with no goalie / lineup file from today turns this run red (exit 4), once it ends
+            a=0; python3 scripts/run_nhl_late_reprice.py --alarm || a=$?
+            [ "$a" = "4" ] && unfed=1
             sleep $(( POLL * 60 ))
             git reset -q && git checkout -q -- "$LIVE_DIR" && git clean -fdq "$LIVE_DIR"
             git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; continue; }
@@ -138,7 +144,7 @@ jobs:
             [ "$(du -sk "$LIVE_DIR" | cut -f1)" -le 12000 ] || { echo "live/ is over 12 MB"; refused=1; continue; }
             git add -A "$LIVE_DIR"
             if ! git diff --cached --name-only | grep -q '\.jsonl$'; then
-              old=$(git show "HEAD:$LIVE_DIR/HEARTBEAT.json" | python3 -c 'import datetime as d,json,sys; t=d.datetime.fromisoformat(json.load(sys.stdin)["fetched_at_utc"].replace("Z","+00:00")); print(int((d.datetime.now(d.timezone.utc)-t).total_seconds()>43200))')
+              old=$(git show "HEAD:$LIVE_DIR/HEARTBEAT.json" | python3 -c 'import datetime as d,json,sys; t=d.datetime.fromisoformat(json.load(sys.stdin)["fetched_at_utc"].replace("Z","+00:00")); print(int((d.datetime.now(d.timezone.utc)-t).total_seconds()>43200))') || old=1
               [ "$old" = "1" ] || continue
             fi
             git diff --cached --quiet && continue
@@ -147,7 +153,7 @@ jobs:
             git reset -q --hard origin/main
           done
           GH_TOKEN="$DISPATCH_TOKEN" gh workflow run muse_live_refresh.yml -f poll_minutes="$POLL" -f families="$FAMILIES"
-          [ "$refused" = "0" ]
+          [ "$refused$unfed" = "00" ]
 
       - name: Fail the run if anything was refused or broke
         if: steps.gate.outputs.active == 'true' && steps.refresh.outputs.rc != '0'

@@ -1,0 +1,128 @@
+{
+ "starts_again": {
+  "2022 all": {
+   "pct": 47.3,
+   "team_games": 2768
+  },
+  "2022 back_to_back": {
+   "pct": 11.2,
+   "team_games": 410
+  },
+  "2022 rested": {
+   "pct": 53.6,
+   "team_games": 2358
+  },
+  "2023 all": {
+   "pct": 44.8,
+   "team_games": 2768
+  },
+  "2023 back_to_back": {
+   "pct": 4.5,
+   "team_games": 359
+  },
+  "2023 rested": {
+   "pct": 50.8,
+   "team_games": 2409
+  },
+  "2024 all": {
+   "pct": 45.1,
+   "team_games": 2764
+  },
+  "2024 back_to_back": {
+   "pct": 7.0,
+   "team_games": 398
+  },
+  "2024 rested": {
+   "pct": 51.5,
+   "team_games": 2366
+  },
+  "2025 all": {
+   "pct": 43.3,
+   "team_games": 2756
+  },
+  "2025 back_to_back": {
+   "pct": 8.1,
+   "team_games": 430
+  },
+  "2025 rested": {
+   "pct": 49.8,
+   "team_games": 2326
+  }
+ },
+ "2022": {
+  "games": 1312,
+  "sides_real_differs_pct": 54.8,
+  "winner_move_c_mean": 1.924,
+  "winner_move_c_max": 11.89,
+  "winner": {
+   "assumed": 0.6598246578146217,
+   "started": 0.6598300066815687,
+   "diff": 5.348866946889359e-06
+  },
+  "totals": {
+   "assumed": 0.5452139471935681,
+   "started": 0.5450619820203764,
+   "diff": -0.0001519651731917181
+  }
+ },
+ "2023": {
+  "games": 1312,
+  "sides_real_differs_pct": 58.0,
+  "winner_move_c_mean": 1.596,
+  "winner_move_c_max": 11.52,
+  "winner": {
+   "assumed": 0.6662415558635308,
+   "started": 0.6682712376355544,
+   "diff": 0.002029681772023636
+  },
+  "totals": {
+   "assumed": 0.5504563628916123,
+   "started": 0.5503678068956379,
+   "diff": -8.855599597436636e-05
+  }
+ },
+ "2024": {
+  "games": 1312,
+  "sides_real_differs_pct": 57.8,
+  "winner_move_c_mean": 1.431,
+  "winner_move_c_max": 6.16,
+  "winner": {
+   "assumed": 0.6681008916455153,
+   "started": 0.6683526802183596,
+   "diff": 0.0002517885728440831
+  },
+  "totals": {
+   "assumed": 0.5610315877830545,
+   "started": 0.561044490966907,
+   "diff": 1.290318385232399e-05
+  }
+ },
+ "2025": {
+  "games": 1312,
+  "sides_real_differs_pct": 59.3,
+  "winner_move_c_mean": 2.465,
+  "winner_move_c_max": 12.76,
+  "winner": {
+   "assumed": 0.6838643823608159,
+   "started": 0.6841584283629794,
+   "diff": 0.0002940460021633926
+  },
+  "totals": {
+   "assumed": 0.5476261313729599,
+   "started": 0.5462595659370032,
+   "diff": -0.0013665654359567882
+  }
+ },
+ "pooled_winner": {
+  "diff": 0.0006452163034945011,
+  "lo90": -0.0005913205322005594,
+  "hi90": 0.0018700927342833384,
+  "games": 5248
+ },
+ "pooled_totals": {
+  "diff": -0.0003985458553176365,
+  "lo90": -0.0009395910179326284,
+  "hi90": 0.00013368597936473615,
+  "games": 5248
+ }
+}

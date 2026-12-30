@@ -2281,3 +2281,7 @@ candidate arms only; the arm is NO_BET.
 **Opened:** 2026-12-30 · W187.1 · **Pillar:** DEPTH
 **What:** with the blowout trim centred (drawn minutes 0.10 under priced), stars' drawn points are still 1.20 under what happened while the price is 0.01 over (2026-27 to 12-27, 1,376 star games). Stars' 25+: 29.0 said, 36.5 happened. Affects pairs and `engine_p` when the second price is on. Cause not found. `12_EXPLORATORY/nba_live_187/JUDGE.txt`.
 **Close when:** the cause is found and the draw's star mean matches the price, or the difference is shown to be harmless.
+
+### GG-2218 — Muse's status-only goalie file is refused and turns Muse Live Refresh red (OPEN, 2026-12-30, W187.3)
+**What:** a goalie file that carries `{side}_status` in place of `{side}_confirmed` is refused by `archive_intake/snapshots.py`; the workflow failed on it on 12-30. The fix is built behind `PM_MUSE_STATUS_ROWS`, set `'off'` in `.github/workflows/muse_live_refresh.yml`.
+**Close when:** the switch is on and a Muse Live Refresh run with a status-only file succeeds.

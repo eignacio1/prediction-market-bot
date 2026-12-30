@@ -46,6 +46,7 @@ def test_only_capture_install_can_change_the_box():
     assert own <= writers
     writers -= own
     assert writers == {"parlay_log_install", "parlay_log_uninstall",   # W182.5, not run
+                       "nhl_late_reprice_install", "nhl_late_reprice_uninstall",   # W187.3, not run
                        "resting_forward_install", "resting_forward_uninstall",   # W185.1, not run
                        "results_back_install", "results_back_uninstall",   # W183.4, not run
                        "board_near_start_install", "board_near_start_uninstall",   # W181.5, not run

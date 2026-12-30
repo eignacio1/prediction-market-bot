@@ -111,6 +111,8 @@ SWITCHES: dict[str, dict] = {
     "PM_NHL_SHAPE_V2": dict(kind="engine_model", phase="incident", gate="switch", text="W181.3 default OFF: home/away goals move slightly against each other and periods are linked (new draws model id); OFF is byte-identical; passed legs may then price together (price.refused_together)", defined_in="src/prediction_market_bot/nhl_engine/board_draws_v1.py", evidence=None, sport="NHL"),
     "PM_NHL_ENDGAME": dict(kind="engine_model", phase="incident", gate="switch", text="W182.4 default OFF: the NHL regulation score is built in three pieces with the last five minutes scored by the current score (new draws model id); same expected goals and winner price; OFF is byte-identical", defined_in="src/prediction_market_bot/nhl_engine/board_draws_v1.py", evidence=None, sport="NHL"),
     "PM_NHL_SOURCE_STAMP": dict(kind="logging_key", phase="incident", gate="switch", text="W186.2 default OFF: every NHL board-draws row names the goalie file it read and its age, and says whether absences came from an injury file or are unknown (GG-2205); labels only, no price moves; Kelly 0, no orders", defined_in="src/prediction_market_bot/nhl_engine/board_draws_v1.py", evidence=None, sport="NHL"),
+    "PM_NHL_LATE_REPRICE": dict(kind="engine_model", phase="preparation", gate="switch", text="W187.3 default OFF: the board run saves each NHL game's priced inputs and a late pass re-prices a game when its goalie is named or changes, before the start; needs PM_MUSE_SNAPSHOT_VENDOR; challenger only, Kelly 0, no orders", defined_in="src/prediction_market_bot/board_draws/box_sources.py", evidence=None, sport="NHL"),
+    "PM_MUSE_STATUS_ROWS": dict(kind="logging_key", phase="incident", gate="switch", text="W187.3 default OFF: a Muse goalie file that carries a *_status column in place of *_confirmed is accepted and read; off, it is refused as before", defined_in="src/prediction_market_bot/archive_intake/snapshots.py", evidence=None, sport="NHL"),
     "PM_NHL_INPLAY_FLOW": dict(kind="engine_model", phase="incident", gate="switch", text="W145.4 pre-committed (T4NHL-FLOW); OFF until the window turns it on", defined_in="src/prediction_market_bot/c3_forecasting/nhl_inplay_flow.py", evidence=None, sport="NHL"),
     "PM_LEAF_MAP_NEXT": dict(kind="logging_key", phase="post_incident", gate="switch", text="DEAD (W174.6): nothing reads it (logging_switches.DEAD_KEYS); W146.2 wired no next map to it", defined_in="src/prediction_market_bot/decision_trees/logging_switches.py", evidence=None),
     "PM_NBA_SETTLE_KALSHI_FALLBACK": dict(kind="logging_key", phase="post_incident", gate="look", text="W146.5: OFF until step 1 shows 0 disagreements and a DECISION_LOG line accepts it (demo_fill.env)", defined_in="scripts/run_nba_pregame_shadow_settle.py", evidence=None, sport="NBA"),
@@ -182,6 +184,7 @@ ENV_SWITCHES: dict[str, dict] = {
 }
 # Keys found in the code that are NOT default-OFF on/off switches: why each is not an inventory item.
 EXCLUDED: dict[str, str] = {
+    "PM_NHL_": "a name prefix (run_nhl_late_reprice restores the saved hockey switches by it), not a key",
     "PM_BOARD_": "a name prefix (run_board_engines.second_env reads the board's lines by it), not a key",
     "PM_SHADOW_DIR": "path selector (where the shadow ledgers live)",
     "PM_PRICE_ARCHIVE_DIR": "path selector",
