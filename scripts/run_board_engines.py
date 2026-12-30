@@ -150,10 +150,14 @@ def run_second(sport: str, a, env: dict, first: dict, emit, runner=subprocess.ru
         args += ["--markets", first["markets"]]
         rec = run_step(sport, "challenge2", str(ROOT / "scripts" / "run_board_challenger.py"), args, env2, runner)
     out = rec.get("out") or {}
+    series = first.get("series") or {}      # the second price reads the first's list, so it lost the same series
     rec.update(rows=out.get("rows") or 0, slate_dates=dates, engine_priced=out.get("engine_priced"), anchored=out.get("anchored"),
-               errors=out.get("errors"), switches=named)
+               errors=out.get("errors"), switches=named, series_asked=series.get("asked"), series_got=series.get("got"),
+               series_lost=series.get("lost"))
     if rec["status"] == "ok" and not rec["rows"]:
         rec["status"] = "failed:no_rows"
+    if rec["status"] == "ok" and rec.get("errors") == rec["rows"]:
+        rec["status"] = "failed:all_rows_errored"
     emit(rec)
     return "ok" if rec["status"] == "ok" else "failed"
 
@@ -291,8 +295,16 @@ def run_sport(sport: str, a, env: dict, emit, runner=subprocess.run, first=None)
         first["ts"] = _first_ts(a.ledger, before)
     rec.update(rows=out.get("rows") or 0, slate_dates=dates, engine_priced=out.get("engine_priced"), anchored=out.get("anchored"),
                prop_status=out.get("prop_status"), errors=out.get("errors"))
+    series = out.get("series") or {}
+    rec.update(series_asked=series.get("asked"), series_got=series.get("got"), series_lost=series.get("lost"))
+    if first is not None:
+        first["series"] = series
+    if series.get("lost"):                  # W185.4 (GG-2208): a lost series is said out loud, not a shorter list
+        print(f"ALARM BOARD_SERIES_LOST sport={sport} got {series.get('got')} of {series.get('asked')} series: {series['lost']}", flush=True)
     if rec["status"] == "ok" and not rec["rows"]:
         rec["status"] = "failed:no_rows"
+    if rec["status"] == "ok" and rec.get("errors") == rec["rows"]:     # W185.4: rows that are all errors priced nothing
+        rec["status"] = "failed:all_rows_errored"
     if rec["status"] == "ok" and env.get(GAME_QUOTES_SWITCH, "").strip().lower() == "on":
         try:
             import run_board_near_start as N
