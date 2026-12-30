@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -208,6 +209,18 @@ def write_nights(rows: list, root: Path) -> int:
     return len(rows)
 
 
+def race_prices(a, ledger: Path) -> None:
+    """W188.1: old price against new, after the lessons. Nothing at all until a second price has been asked for or written; never fails the job."""
+    if not (ledger.with_name("BOARD_CHALLENGER_SECOND.jsonl").exists() or os.environ.get("PM_BOARD_SECOND_PRICE")):
+        return
+    try:
+        import price_race as PR
+        PR.morning(ledger=ledger, box=Path(a.box), nhl=Path(a.nhl), nfl=ROOT / "data" / "raw" / "nfl" / "games.csv",
+                   out=Path(a.out).parent / "PRICE_RACE", days=PR.recent_days(datetime.now(timezone.utc)), fetch=not a.no_settle)
+    except Exception as e:  # noqa: BLE001 - the lessons are already written
+        print(f"ALARM: price race failed {type(e).__name__}: {e}")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--from-result", default="")
@@ -245,6 +258,7 @@ def main(argv=None) -> int:
     for k, v in sorted(res["moves"].items()):
         print(f"MOVE {k} {v}")
     print("\n".join(compact(res["lessons"])))
+    race_prices(a, ledger)
     if not n:
         print("ALARM: wrote no lesson")
         return 1
