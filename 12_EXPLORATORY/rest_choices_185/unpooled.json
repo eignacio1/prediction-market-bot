@@ -1,0 +1,94 @@
+{
+ "steps": {
+  "S0": {
+   "orders": 5403,
+   "per_order_c": 1.879,
+   "per_listed_c": 0.6028,
+   "halves_per_listed_c": [
+    1.1398,
+    0.3112
+   ],
+   "fill": 0.701
+  },
+  "S1": {
+   "orders": 6845,
+   "per_order_c": 1.203,
+   "per_listed_c": 0.4887,
+   "halves_per_listed_c": [
+    0.8706,
+    0.2813
+   ],
+   "fill": 0.615
+  },
+  "S2": {
+   "orders": 5296,
+   "per_order_c": 0.325,
+   "per_listed_c": 0.1021,
+   "halves_per_listed_c": [
+    0.309,
+    -0.0103
+   ],
+   "fill": 0.631
+  },
+  "S3": {
+   "orders": 5200,
+   "per_order_c": 0.121,
+   "per_listed_c": 0.0373,
+   "halves_per_listed_c": [
+    0.125,
+    -0.0103
+   ],
+   "fill": 0.63
+  }
+ },
+ "paired": {
+  "S1-S0": {
+   "per_listed_c": -0.11411,
+   "lo80": -0.30309,
+   "hi80": 0.07126,
+   "orders_differ": 4238,
+   "added": 2840,
+   "dropped": 1398,
+   "halves_c": [
+    -0.2692,
+    -0.0299
+   ]
+  },
+  "S2-S1": {
+   "per_listed_c": -0.38661,
+   "lo80": -0.48798,
+   "hi80": -0.2805,
+   "orders_differ": 1549,
+   "added": 0,
+   "dropped": 1549,
+   "halves_c": [
+    -0.5616,
+    -0.2916
+   ]
+  },
+  "S3-S2": {
+   "per_listed_c": -0.06477,
+   "lo80": -0.09704,
+   "hi80": -0.03259,
+   "orders_differ": 96,
+   "added": 0,
+   "dropped": 96,
+   "halves_c": [
+    -0.184,
+    0.0
+   ]
+  },
+  "S3-S0": {
+   "per_listed_c": -0.56548,
+   "lo80": -0.7462,
+   "hi80": -0.38075,
+   "orders_differ": 3861,
+   "added": 1829,
+   "dropped": 2032,
+   "halves_c": [
+    -1.0148,
+    -0.3215
+   ]
+  }
+ }
+}

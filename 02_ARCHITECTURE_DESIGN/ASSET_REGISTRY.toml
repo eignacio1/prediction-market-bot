@@ -1919,6 +1919,20 @@ result = "12_EXPLORATORY/resting_184/RESULT_W184_3.md"
 next = ["new games confirm it (shadow)", "the board runner logs the answer"]
 
 [[built]]
+id = "rest_choices"
+sport = "NBA"
+does = "The simple resting rule written as a choice for each of the four player-prop cells, so a row can be answered from a file"
+better = "same orders as the simple rule; our price added 0c held out, so the file does not ask it"
+verdict = "not proven"
+skills = []
+switch = ["PM_REST_TREE"]
+modules = []
+files = ["src/prediction_market_bot/decision_trees/rest_answers.py", "src/prediction_market_bot/decision_trees/rest_choices/nba.json"]
+readers = []
+result = "12_EXPLORATORY/rest_choices_185/RESULT_W185_2.md"
+next = ["185.5 updates each leaf's worth", "rest all four stats on games after this season (window)"]
+
+[[built]]
 id = "ledger_copy"
 sport = "ALL"
 does = "Pulls a verified second copy of the records that cannot be made again to the operator's Mac, and restores one"

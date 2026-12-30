@@ -68,6 +68,7 @@ ITEMS = [
     ("switch:PM_BOARD_PLAYER_RUNGS", "inside", None, "board challenger", BOARD),
     ("switch:PM_ARM_COST_TABLE", "inside", None, "shadow runners", ALL),
     ("switch:PM_RESTING_ARM", "inside", None, "reads small lessons files; no runner calls it yet; never measured", ALL),
+    ("switch:PM_REST_TREE", "inside", None, "reads one small choices file; no runner calls it yet; never measured", ALL),
     ("switch:PM_PLACEMENT_BRANCH", "inside", None, "shadow runners", ALL),
     ("switch:PM_SAME_GAME_DRAWS", "inside", None, "shadow runners", ALL),
     ("switch:PM_ONE_MACHINE", "inside", None, "shadow runners", ALL),
