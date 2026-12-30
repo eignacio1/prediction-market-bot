@@ -185,6 +185,8 @@ class NbaBoxSource:
             model = replace(model, joint=replace(model.joint, blow_center=True))
         if J.three_floor_on():                        # W187.1
             model = replace(model, joint=replace(model.joint, three_floor=True))
+        if J.solve_points_on():                       # W188.4
+            model = replace(model, joint=replace(model.joint, solve_points=True))
         self._record_morning(game, date, as_of, inp, model, who_plays=False)
         return inp, model
 
@@ -323,6 +325,8 @@ class NbaBoxSource:
             rec["one_minutes"] = True                             # W186.3 / W187.1: compose centres the blowout trim, late pass included
         if J.three_floor_on():
             rec["three_floor"] = True                             # W187.1: compose keeps the three-point rate, late pass included
+        if J.solve_points_on():
+            rec["solve_points"] = True                            # W188.4: compose solves the points weights, late pass included
         from prediction_market_bot.nba_engine import season_shifts as SS
         tonight = tonight_news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
         tonight, blind = WP.without_report(tonight)                  # W181.1, PM_NBA_NO_REPORT_PRICE: a price before the report

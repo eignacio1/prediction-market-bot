@@ -1,0 +1,25 @@
+
+== season ending 2025: 25769 player-games, 1263 games, stars 3855
+  group  stat         today      new   change         90% by game   said - happened: today / new / price
+  all    points      36.922   36.874   -0.048  [ -0.063,  -0.033]   -0.87 / -0.86 / -0.33
+  all    rebounds     6.490    6.487   -0.002  [ -0.005,  -0.000]   -0.07 / -0.07 / -0.07
+  all    assists      3.362    3.364   +0.001  [ -0.000,  +0.002]   -0.08 / -0.08 / -0.07
+  all    threes       1.584    1.584   +0.000  [ -0.000,  +0.001]   -0.04 / -0.04 / -0.04
+  stars  points      64.427   64.065   -0.361  [ -0.451,  -0.272]   -1.70 / -1.61 / -0.27
+  stars  rebounds     7.312    7.313   +0.002  [ -0.004,  +0.007]   -0.02 / -0.02 / -0.00
+  stars  assists      6.399    6.402   +0.003  [ -0.002,  +0.008]   -0.10 / -0.10 / -0.08
+  stars  threes       2.479    2.480   +0.001  [ -0.001,  +0.004]   +0.01 / +0.02 / +0.04
+  stars' minutes drawn - priced: today -0.14, new -0.14; priced - played -0.45
+  stars 20+ points (percent): happened 60.2, today 49.9, new 50.3
+  stars 25+ points (percent): happened 37.0, today 27.9, new 28.3
+  stars 30+ points (percent): happened 20.3, today 13.5, new 13.8
+  team-games solved 1248, left as today (full) 1274
+  stars, games with room: 1520 star games; drawn - priced points today -0.21, new -0.00; price - happened -1.83
+    20+ points (percent): happened 63.8, today 52.4, new 53.3
+    25+ points (percent): happened 41.2, today 30.1, new 31.1
+    30+ points (percent): happened 23.8, today 14.9, new 15.7
+  stars, full games: 2335 star games; drawn - priced points today -2.22, new -2.22; price - happened +0.75
+    20+ points (percent): happened 57.8, today 48.3, new 48.3
+    25+ points (percent): happened 34.3, today 26.5, new 26.5
+    30+ points (percent): happened 18.0, today 12.5, new 12.5
+  everyone else in games with room: drawn - priced today +0.012, new +0.000; largest gap for any man, new 0.38
