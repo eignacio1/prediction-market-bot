@@ -3,7 +3,7 @@
 Played = the player has a line in his game log for that game. Skater absence: 3+ straight team games without one (this season's top 225 by points
 per game, 10+ games). Goalie absence: 5+ straight team games without an appearance, for goalies with 15+ appearances that season (8+ this season).
 A goalie may be healthy and benched: the job asks for the reason and does not assume injury.
-Usage: python build_rows_api.py <cache dir>   writes MUSE_NHL_NOW_ROWS.csv, MUSE_GOALIE_ROWS.csv (both read by Muse) and key_api.csv (never committed)."""
+Usage: python build_rows_api.py <today, YYYY-MM-DD>   writes MUSE_NHL_NOW_ROWS.csv, MUSE_GOALIE_ROWS.csv (both read by Muse) and key_api.csv (never committed)."""
 import json
 import random
 import sys
@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from _fence import safe_out  # noqa: E402
 API = "https://api-web.nhle.com/v1/"
-C = Path(sys.argv[1])
+C = HERE / "_cache"
 TEAMS = "ANA ARI BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LAK MIN MTL NJD NSH NYI NYR OTT PHI PIT SEA SJS STL TBL TOR UTA VAN VGK WPG WSH".split()
 
 
@@ -27,7 +27,7 @@ def get(path):
         for i in range(5):
             try:
                 with urllib.request.urlopen(urllib.request.Request(API + path, headers={"User-Agent": "pmbot-nhl-shadow/1"}), timeout=30) as r:
-                    f.write_bytes(r.read())
+                    safe_out(f).write_bytes(r.read())
                 break
             except urllib.error.HTTPError as e:
                 if e.code == 404:
@@ -83,7 +83,7 @@ def season(s, today):
     return out
 
 
-today = sys.argv[2]
+today = sys.argv[1]
 rows = [r for s in (2026, 2025, 2024, 2023, 2022) for r in season(s, today)]
 k = pd.DataFrame(rows, columns="kind season team player pos last_played game_claimed_missed opponent missed back truth".split())
 k = k.sample(frac=1, random_state=185).sort_values(["season", "player"], ascending=[False, True], kind="stable")

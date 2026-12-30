@@ -44,8 +44,7 @@ every id where verdict or first_date differs.
 ---
 
 ## JOB T: terms check (about 10 pages, do it first)
-Read the terms of the pages you use every day: RotoWire (NBA lineups), Daily Faceoff (goalies), wiseguyteam.com (NBA referees), and two NFL team sites.
-Write one line each in STATUS.md: ALLOWED, FORBIDDEN (with the exact sentence) or NOT STATED. Do not stop those daily jobs yourself. Earl decides.
+DONE 2026-12-29: five of five forbid it. Do not repeat it. Earl decides about the daily jobs.
 
 ## JOB F: find pages we are ALLOWED to read (lane 2, first)
 We lost our daily hockey injury page because its terms forbid it. For each need below, check up to 8 free public pages that need no login. For each page read the
