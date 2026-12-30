@@ -2099,3 +2099,4 @@
 | 2026-12-30T16:50:30Z | W187.4 | W187.4 — BACK UP: GAME LINES LEARN FROM LAST NIGHT. FOR P1 |
 | 2026-12-30T18:15:14Z | W187.4 | MERGED: NO — branch `session/20261230T165006Z-w187-4-lines-learn` awaiting merge (HEAD 888229b4 not on origin/main) — 24 game-line cells can learn nightly (OFF, PR #982); replay not tested; 2c-loser noise bar fails |
 | 2026-12-30T18:15:40Z | W187.2 | MERGED: NO — branch `session/20261230T164928Z-w187-2-nfl-out` awaiting merge (HEAD 9e7504d2 not on origin/main) — W187.2: football's missing-starter list filled and read by margin and player lines; new passer takes the lines; OFF; PR 984 |
+| 2026-12-30T18:32:27Z | W187.1 | MERGED: NO — branch `session/20261230T164907Z-w187-1-nba-live` awaiting merge (HEAD 68390119 not on origin/main) — NBA second price fits (217 MB, 12 games, Mac); centred trim fails stars' 25+ bar, stays OFF |
