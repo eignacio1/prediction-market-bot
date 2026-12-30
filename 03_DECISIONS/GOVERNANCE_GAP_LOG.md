@@ -2088,6 +2088,7 @@ exactly miss the cut ones. Whether the box's own reader has the same fault was n
 The offline fit scripts also train on REG only; that is a training choice and is not counted here.
 **Fix:** per file, include WC/DIV/CON/SB where the output is a live input; leave training filters alone.
 **Close when:** the player-rate and matchup filters are settled before the Divisional round, and each other line is fixed or written down as intended.
+**W186.1 (2026-12-29):** the live inputs take playoff games behind `PM_NFL_PLAYOFF_INPUTS` (OFF); training and attribute builds left REG-only on purpose (`12_EXPLORATORY/nfl_playoffs_186/RESULT_W186_1.md`). Stays OPEN until the switch is on, here and as a GitHub variable, before the Divisional round.
 
 ### GG-2185 — board_v3 puts too little weight on winning margins of 3 and 6, and too much on 10
 **Status:** OPEN · **Severity:** MEDIUM
@@ -2147,6 +2148,7 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `nfl_event_store.yml` failed 12-08, 12-16 and 12-22 on "officials: 4 duplicate keys": one official listed in two jobs in four games from 2005 to 2016. The check runs before the matchup book is built, so `data/nfl/matchup_book_v3` stopped at week 12 while the v3 challenger and the board engine kept reading it. No alarm covers a failed GitHub job. `mlb_games_cache_sync.yml` has also failed twice a day since the season ended.
 **Fix (2026-12-26):** officials get a measured ceiling (0.02%); the MLB job runs in season months only. Build re-run by hand.
 **Close when:** the book holds every finished week and the session scan prints any scheduled GitHub job whose last run failed.
+**W186.1 (2026-12-29):** the session scan now runs `scripts/nfl_store_staleness.py` (RED when the book or player store is over a week behind). The scan already prints failed scheduled GitHub jobs; whether that and a current book close this gap is the window's call.
 
 ### GG-2197 — the server's results, order books and frozen-test rows exist on one disk with no copy
 **Status:** OPEN · **Severity:** HIGH
@@ -2268,3 +2270,15 @@ candidate arms only; the arm is NO_BET.
 **Opened:** 2026-12-30 · W186.4 · **Pillar:** PLUMBING
 **What:** `quant/money.py` `_epoch` reads `2026-08-07T04:56:38.69+00:00` with `datetime.fromisoformat`, which on Python 3.9 takes only 3 or 6 decimals of a second. `fee_rate('KXMLBHIT', 0.5, side='maker', at='2026-09-01T00:00:00Z')` raises `ValueError` on 3.9.6 and returns on 3.11. This Mac's `python3` is 3.9.6; the server's version was not checked.
 **Close when:** the lookup returns the same fee on both.
+
+### GG-2214 — a quarterback change moves the football game price and does not re-cast who throws
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-30 · W186.1 · **Pillar:** DEPTH
+**What:** `PM_NFL_QB_KNOWN` moves the game margin from the day a change is public. The player pools come from past usage, so in the replay of 2025 week 16 CIN at MIA the benched man is still priced as MIA's passer. The server's player list (Kalshi listings) was not checked.
+**Close when:** a replayed change game prices the named starter's passing lines and not the replaced man's.
+
+### GG-2215 — pre-push check cannot tell an old failure from a new one, and `tests/test_copies.py` fails on a clean main on the Mac
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-30 · W186.1 · **Pillar:** PLUMBING
+**What:** (1) `scripts/prepush_check.py` re-runs the failing test ids on the base in one pytest call. An id that does not exist on the base (a new parametrized case) stops that whole run, so nothing is marked PRE-EXISTING. (2) 15 tests in `tests/test_copies.py` fail on origin/main on Earl's Mac (load was high on one of the runs).
+**Close when:** the base re-run skips ids the base lacks, and `test_copies.py` passes on the Mac or says why it cannot.

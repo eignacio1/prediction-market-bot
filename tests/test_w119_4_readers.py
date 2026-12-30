@@ -143,6 +143,7 @@ ALLOW = {
     "12_EXPLORATORY/mlb_engine/run_w122_4.py",  # same: only passes the glob to market_line.last_pregame (converted)
     "12_EXPLORATORY/mlb_engine/run_w126_3.py",  # same: only passes the glob to market_line.last_pregame (converted)
     "scripts/run_nfl_slate.py",  # W175.1: writer only (rewrites a saved slate as a temp day file)
+    "12_EXPLORATORY/nfl_playoffs_186/replay_2025.py", "12_EXPLORATORY/nfl_playoffs_186/two_games.py",  # W186.1: writers only (made-up ladders under _raw/)
     "src/prediction_market_bot/disk_retention.py", "src/prediction_market_bot/io_jsonl.py",
 }
 

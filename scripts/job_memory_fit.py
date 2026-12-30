@@ -107,6 +107,8 @@ ITEMS = [
     ("switch:PM_NFL_GAME_RATING", "inside", None, "ON from 12-26; box dry run 12-25 with all three NFL keys: 239.9 MB peak", BOARD),
     ("switch:PM_NFL_PLAYER_USAGE", "inside", None, "as PM_NFL_GAME_RATING", BOARD),
     ("switch:PM_NFL_SIM_V4", "inside", None, "as PM_NFL_GAME_RATING", BOARD),
+    ("switch:PM_NFL_PLAYOFF_INPUTS", "inside", None, "board engine and game store; a few more weeks of rows, not measured", BOARD),
+    ("switch:PM_NFL_QB_KNOWN", "inside", None, "as PM_NFL_GAME_RATING; reads one small committed file", BOARD),
     ("switch:PM_NFL_OWN_CENTRE", "inside", None, "board challenger job; measured off the box only, W182.3", BOARD),
     ("switch:PM_NFL_STARTER_FIX", "inside", None, "off-box builds only; no box job reads it, W182.3", BOARD),
     ("switch:PM_NFL_SEASON_STAKES", "inside", None, "board engine; never measured", BOARD),

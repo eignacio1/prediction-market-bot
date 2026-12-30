@@ -37,6 +37,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from prediction_market_bot.nfl_engine import playoffs  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion.nfl_ingestion import (  # noqa: E402
     NFLIngestionClient, _NFL_SCHEDULE_EXTENDED_FIELDS, _NFL_TEAM_STATS_EXTENDED_FIELDS,
 )
@@ -77,15 +78,15 @@ def frame_hash(df: pd.DataFrame) -> str:
 
 
 def pick_week(sched: pd.DataFrame, season: int, now: datetime, week: int | None) -> int:
-    reg = sched[(sched["season"] == season) & (sched["game_type"] == "REG")]
+    reg = sched[(sched["season"] == season) & playoffs.schedule_rows(sched)]
     if week is not None:
         if reg[reg["week"] == week].empty:
-            raise PartialCapture(f"no REG games for season {season} week {week}")
+            raise PartialCapture(f"no games for season {season} week {week}")
         return week
     upcoming = [int(w) for w, g in reg.groupby("week")
                 if any(kickoff_utc(a, b) > now for a, b in zip(g["gameday"], g["gametime"]))]
     if not upcoming:
-        raise PartialCapture(f"no upcoming REG week in season {season}")
+        raise PartialCapture(f"no upcoming week in season {season}")
     return min(upcoming)
 
 
@@ -96,7 +97,7 @@ def validate(sched: pd.DataFrame, stats: pd.DataFrame, season: int, week: int):
     if missing:
         raise PartialCapture(f"extended columns absent: {missing}")
     wk = sched[(sched["season"] == season) & (sched["week"] == week)
-               & (sched["game_type"] == "REG")]
+               & playoffs.schedule_rows(sched)]
     if wk.empty:
         raise PartialCapture(f"schedule has no rows for week {week}")
     for col in ["home_team", "away_team", "gameday", "gametime"]:
@@ -110,7 +111,7 @@ def validate(sched: pd.DataFrame, stats: pd.DataFrame, season: int, week: int):
             gaps.append(f"{len(bad)}/{len(wk)} week-{week} games have null {col}: {bad}")
     if week > 1:
         prev_teams = set(sched[(sched["season"] == season) & (sched["week"] == week - 1)
-                               & (sched["game_type"] == "REG")][["home_team", "away_team"]]
+                               & playoffs.schedule_rows(sched)][["home_team", "away_team"]]
                          .to_numpy().ravel())
         st = stats[(stats["season"] == season) & (stats["week"] == week - 1)]
         got = set(st["team"])
