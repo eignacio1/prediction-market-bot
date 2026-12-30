@@ -1046,3 +1046,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W193 - 2026-12-29 01:15 PT (SW-12) - called the bot repo private; it has been public since 2026-10-11
 - **What:** told Earl his repo was private while planning to put the data there. A visibility read before any upload showed `public` (his 10-11 decision, W4).
 - **Fix:** the data goes to its own private repo; the job re-reads visibility before every upload.
+
+## W194 - 2026-12-29 18:06 PT (SW-12) - every terminal made a full copy of the project and nothing ever removed one
+- **What:** operator: "Why the fuck do we have fully bloated copies anyway". Terminals need separate folders (GG-101), but each copy carried 100 MB of old survey data, and `end_session_worktree.sh` existed with no step that ran it: a terminal ends before its work lands, and the window that lands it cannot reach the Mac. 304 copies since August.
+- **Fix:** new copies skip the two survey folders; the removal script now also refuses when a copy holds ignored files or an unpushed commit. Still to do: who runs it after a landing (moot once terminals run off the Mac).
