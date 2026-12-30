@@ -1,8 +1,8 @@
 """W187.4: peak memory of the nightly job's night rows, with the line reader, on a made-up ledger of a given size.
 
-    PYTHONPATH=src python3 12_EXPLORATORY/lines_learn_187/memory.py ROWS DIR
+    PYTHONPATH=src python3 12_EXPLORATORY/lines_learn_187/memory.py ROWS
 
-Every row is a priced game line of one of 4 bands, so the line reader holds as much as it can. DIR is a scratch folder."""
+Every row is a priced game line of one of 4 bands, so the line reader holds as much as it can. The ledger is written under _raw/ and removed at the end."""
 from __future__ import annotations
 
 import json
@@ -11,9 +11,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "12_EXPLORATORY")]
 
 import results_back as J  # noqa: E402
+from _fence import safe_out  # noqa: E402
 from prediction_market_bot.memory_guard import peak_rss_mb  # noqa: E402
 
 BANDS = ("T1", "T2", "T3", "T4")
@@ -23,7 +24,7 @@ LINES = [("GAME", "NBA_MONEYLINE", "ml", "NYK"), ("GAME", "NBA_MONEYLINE", "ml",
 
 def make(n: int, out: Path) -> None:
     start = datetime(2026, 12, 1, 0, 0, tzinfo=timezone.utc)
-    with out.open("w") as fh:
+    with safe_out(out).open("w") as fh:
         i = 0
         game = 0
         while i < n:
@@ -44,13 +45,14 @@ def make(n: int, out: Path) -> None:
 
 
 if __name__ == "__main__":
-    n, folder = int(sys.argv[1]), Path(sys.argv[2])
-    folder.mkdir(parents=True, exist_ok=True)
-    ledger = folder / f"ledger_{n}.jsonl"
+    n = int(sys.argv[1])
+    folder = Path(__file__).resolve().parent / "_raw"
+    safe_out(folder / f"ledger_{n}.jsonl").parent.mkdir(parents=True, exist_ok=True)
+    ledger = safe_out(folder / f"ledger_{n}.jsonl")
     make(n, ledger)
     skipped: dict = {}
     base = peak_rss_mb()
     rows = J.night_rows(J._rows(ledger), (), lambda r: False, J.line_reader(ledger, folder / "shadow"), skipped)
     print(json.dumps({"ledger_rows": sum(1 for _ in ledger.open()), "bytes": ledger.stat().st_size, "night_rows": len(rows), "unanswered": skipped,
                       "peak_mb_before": base, "peak_mb_after": peak_rss_mb()}))
-    ledger.unlink()
+    safe_out(ledger).unlink()
