@@ -1090,3 +1090,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W204 - 2026-12-30 (SW-12) - a pilot run on a question already answered (caught by the audit, before sending)
 - **What:** the window piloted a football total of our own and drafted 188.3 around it, saying nobody had scored ours. Wave 180 had (13.17 against 12.91 for the close), and the wind was already in the rating. Same root as W199. The draft of 188.2 also named the wrong file for the games already used.
 - **Fix:** the total is out of 188.3; 188.2 has a gate that rebuilds and checks the used games. Before a pilot is written, the window searches `12_EXPLORATORY/*/RESULT*` and the docstring of the file it would change for the same number, and cites what it found in the block.
+
+## W205 - 2026-12-30 (SW-12) - the last waves were planned around tests while 0 of 91 cells read the shared game; then the window asked Earl to approve its own wave design
+- **What:** 189 and 190 were sketched as costs, in-game and parlays. The connection map in the repo already said the work does not reach a decision; the window opened it only after Earl named the problem (D-38 again). It then ended two replies asking him whether to adopt the fix.
+- **Fix:** every wave draft starts from the connection map's numbers and says which one it moves. Wave design is decided by the window and reported; Earl is asked only for real capital, irreversible steps, frozen tests and installs.
