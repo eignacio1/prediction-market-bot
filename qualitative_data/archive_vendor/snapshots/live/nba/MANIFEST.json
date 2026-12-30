@@ -1,10 +1,10 @@
 {
   "archive_newest_day": {
-    "lineups": "2026-12-28",
-    "refs": "2026-12-28"
+    "lineups": "2026-12-29",
+    "refs": "2026-12-29"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "070159b97ca52ccce2c14c74da5147adfebe960d",
+  "archive_sha": "5969004fc299cec374b389bcc297306e06f32d53",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nba:injuries",
@@ -12,14 +12,6 @@
     "nba:refs"
   ],
   "files": [
-    {
-      "bytes": 106932,
-      "path": "lineups-2026-11-14.jsonl",
-      "rows": 55,
-      "sha256": "0da05873b5238cd214e5ffdad39d05637f7b2514c1faa3f6db55fbb2cbf1dc52",
-      "snapshot_first": "2026-11-14T20:30:00Z",
-      "snapshot_last": "2026-11-15T03:02:00Z"
-    },
     {
       "bytes": 180526,
       "path": "lineups-2026-11-15.jsonl",
@@ -181,12 +173,12 @@
       "snapshot_last": "2026-12-29T01:28:00Z"
     },
     {
-      "bytes": 3200,
-      "path": "refs-2026-11-14.jsonl",
-      "rows": 10,
-      "sha256": "5c9432b027f62f1d313e074f023f4e8f47cf378fe052aa6016df819b0482ac38",
-      "snapshot_first": "2026-11-14T14:55:49Z",
-      "snapshot_last": "2026-11-14T17:58:40Z"
+      "bytes": 13506,
+      "path": "lineups-2026-12-29.jsonl",
+      "rows": 37,
+      "sha256": "69c358d63dc9e0418bfbdef7d446ddb342c61a254e7d09f00e7975823d319535",
+      "snapshot_first": "2026-12-30T01:45:00Z",
+      "snapshot_last": "2026-12-30T01:45:00Z"
     },
     {
       "bytes": 5714,
@@ -355,13 +347,21 @@
       "sha256": "92ac403c0310a5330394f3c4b2a035500dabff4b5d865ec8b9f63805559eceb3",
       "snapshot_first": "2026-12-28T17:31:00Z",
       "snapshot_last": "2026-12-28T17:31:00Z"
+    },
+    {
+      "bytes": 3104,
+      "path": "refs-2026-12-29.jsonl",
+      "rows": 9,
+      "sha256": "95a358d384ee1aefe5fabd8cf8564a8a36be0c353fe9e5adaf03e741b4f6880a",
+      "snapshot_first": "2026-12-29T17:28:00Z",
+      "snapshot_last": "2026-12-29T17:28:00Z"
     }
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-29T13:02:09Z",
+  "refreshed_at_utc": "2026-12-30T03:47:15Z",
   "refused": [],
-  "total_bytes": 1856303,
+  "total_bytes": 1762781,
   "w": "W160.6",
   "window_days": 45
 }

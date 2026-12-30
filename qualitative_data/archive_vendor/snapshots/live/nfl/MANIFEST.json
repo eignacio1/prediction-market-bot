@@ -1,11 +1,11 @@
 {
   "archive_newest_day": {
     "inactives": "2026-12-28",
-    "practice": "2026-12-26",
+    "practice": "2026-12-29",
     "roles": "2026-12-23"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "070159b97ca52ccce2c14c74da5147adfebe960d",
+  "archive_sha": "5969004fc299cec374b389bcc297306e06f32d53",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nfl:inactives",
@@ -158,6 +158,14 @@
       "snapshot_last": "2026-12-27T01:28:00Z"
     },
     {
+      "bytes": 10730,
+      "path": "practice-2026-12-29.jsonl",
+      "rows": 24,
+      "sha256": "e57dd42f6b021ff58124c90180d41ed98f6a08a567a09b1aecbb1cb5ddb6d9a2",
+      "snapshot_first": "2026-12-29T23:57:00Z",
+      "snapshot_last": "2026-12-29T23:57:00Z"
+    },
+    {
       "bytes": 157278,
       "path": "roles-2026-12-23.jsonl",
       "rows": 449,
@@ -168,9 +176,9 @@
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-29T13:02:09Z",
+  "refreshed_at_utc": "2026-12-30T03:47:15Z",
   "refused": [],
-  "total_bytes": 549612,
+  "total_bytes": 560342,
   "w": "W160.6",
   "window_days": 45
 }
