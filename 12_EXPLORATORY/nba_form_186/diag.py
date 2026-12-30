@@ -6,6 +6,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 STATS = ("points", "rebounds", "assists", "threes")
@@ -69,5 +73,5 @@ if __name__ == "__main__":
     minutes(d, out)
     for s in STATS:
         table(d, s, out)
-    (HERE / "DIAG.txt").write_text("\n".join(out) + "\n")
+    safe_out(HERE / "DIAG.txt").write_text("\n".join(out) + "\n")
     print("\n".join(out))

@@ -9,6 +9,10 @@ import numpy as np
 import pandas as pd
 
 import diag
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 S = diag.STATS
@@ -43,5 +47,5 @@ if __name__ == "__main__":
         for w, lam in ((0, 1), (0, 0), (.5, 0), (1, 0)):
             out.append(f"{yr} cold stars n={k.sum()} w={w} lam={lam}: points miss " +
                        f"{((mean(d, 'points', w, lam, star) - d.y_points) ** 2)[k].mean():.2f}")
-    (HERE / "FIT.txt").write_text("\n".join(out) + "\n")
+    safe_out(HERE / "FIT.txt").write_text("\n".join(out) + "\n")
     print("\n".join(out))
