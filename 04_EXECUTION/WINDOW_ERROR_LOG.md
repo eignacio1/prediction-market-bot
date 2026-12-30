@@ -1082,3 +1082,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W202 - 2026-12-30 (SW-12) - main went out with one failing test
 - **What:** turning on `PM_RESTING_ARM` broke an older test that lists the live switches. Prepush did not run it, the window pushed straight to main and did not read a full test run after; the cleanup window's #981 hit it at 10 AM.
 - **Fix:** test updated; it now runs in every prepush. After a push to main that changes `deploy/`, the window runs the tests that read that file.
+
+## W203 - 2026-12-30 (SW-12) - the window cleared two deletions the operator had not approved
+- **What:** the window told AUDIT that the copy `w185-4` was approved (it was not; the cleanup window caught it before removal, and Earl then said yes) and that the 2.7 GB git data of a scratch clone could go "with the scratch" (it was on no list; AUDIT deleted it at about 12:15 PM PT before Earl was asked). Nothing was lost: every object is in the main folder, and AUDIT packed the 7,409 unreferenced ones into a kept pack.
+- **Fix:** before "X can go" is written in a paste, X is found by name on a list the operator approved, and the list and time are named in the paste. "Proven saved" is never an approval.
