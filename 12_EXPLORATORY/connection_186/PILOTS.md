@@ -1,0 +1,11 @@
+# Window checks and pilots for Wave 186 (2026-12-29, SW-12)
+
+**NBA, a star's cold week** (`nba_form.py`; ESPN box files of the public sportsdataverse release, 2025-26 and 2026-27 to 12-28, regular season, 15+ games played). Stars = 22+ points a game so far. When his last five sit 4 or more under his season average (289 player-games) he then scored 23.24; season average 26.33, last five 19.43. Best weights: season .91, last five -.15, last ten .21. After a hot week (161): actual 26.29, season 26.25, last five 32.15. Squared miss of the plain season average 96.9 against 110.4 for the last five. On all players with 8+ points (12,859) the last ten do help: season .47, last five .13, last ten .27. So form is worth something for the many and almost nothing for a star in a cold week. Our price with `PM_NBA_TRIES` put Jokic at 18.4 for 12-28 (22.6 without; season 23.5); he scored 32. One game proves nothing; the 289 do.
+
+**Hockey, who is out without an injury page** (`nhl_out.py`; NHL game logs, top 225 skaters of 2026-27 by points a game, one team only, to 12-28). A regular who played the last game plays tonight 98.2% of the time (6,851). One who missed only the last game: 27.2% (125). One who missed the last two or more: 15.4% (487). Of all 627 missed games, 80.2% were by a man who had already missed the game before. The other 20% are news of the day and need a source.
+
+**Football, quarterback changes** (`nfl_qb.py`; 591 rows, 513 confirmed changes 2016 to 2026, Muse's dates). 467 have a date; 410 were public at least a day before the game (half of them 3 days or more). Closing line on the 513: miss 13.35 (all games 12.65), lean against the new man -0.39 points (error 0.59): the close is fair on them. On the 2024 to 2026 changes only, our own margin misses by 14.39 and the close by 13.70 (Wave 182, GG-2191): compare those two, not 14.39 with 13.35. The dates are in `data/reference/nfl_qb_change_dates.csv`.
+
+**Baseball and football props on Kalshi** (`historical/markets`, 12-30 04:50Z). `KXMLBHIT`, `KXMLBHR`, `KXMLBTB`, `KXMLBKS`, `KXMLBHRR`: listed through 10-28, 97 to 99% of the last 1,000 of each traded. `KXNFLREC` September and October 2026: 108 games, 9,259 markets, 8,955 traded. **No result, price path or fill of these was read.**
+
+Nothing here was looked at for a bet.

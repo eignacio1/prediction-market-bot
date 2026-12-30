@@ -1058,3 +1058,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W196 - 2026-12-29 19:20 PT (SW-12) - three hockey jobs (1,117 rows) written for Muse without trying one row
 - **What:** jobs N, P and Q asked Wikipedia about short absences; Muse found 1 of 20 and 3 of 20 and stopped at its own checks. Five daily pages had also been set up without reading their terms (all forbid copying).
 - **Fix:** the window tries a job's source on real rows before it goes on the board; every job carries an early check; terms are read first. Table jobs work (R: 4,432 rows, all dated, 443 re-read with 0 differences).
+
+## W197 - 2026-12-29 20:55 PT (SW-12) - the Wave 186 draft repeated a failed idea and set bars its samples could not meet
+- **What (caught by the audit, before sending):** 186.1 asked for a quarterback prior 181.2 had already failed, against a bar needing a move bigger than closing the whole gap; it compared 14.39 and 13.35 from different games. 186.2's bar would have thrown away a useful rule. 186.3 judged on the season that suggested the fault. 186.4 counted twice the football games its strike rule allows.
+- **Fix:** all four rewritten. Before a bar is written: the number of games the rule really yields, the effect they can show, and which seasons the pilot touched.

@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 184.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 185.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -95,6 +95,8 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here (W181):** naming who plays and moving the margin are separate measures: the starter was right twice as often and the margin moved .05. When who plays is unknown, price across the likely lineups and report the loss.
 - (183.1) Push one team, not both, when measuring how much players follow the game, or blowout minutes contaminate the size.
 - (184.4) Run a level shift beside every recent-form term, and compare on the reader's own path (following the game, held to the team's points), not on the bare mean.
+- (185.4, window) A form weight fitted on every player misprices the settled ones: after a cold week a star lands near his season average (23.24 against 26.33 season, 19.43 last five). Check a mean by group and by stretch, and look at one named star before shipping.
+
 
 ## M3 Market microstructure and execution
 - **Discipline:** market microstructure. **Evidence standard:** net per filled contract after fee and spread, plus markouts.
@@ -121,6 +123,8 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here (W179):** grade a model change on its distance to the market's price beside results: about a tenth of the games are needed. A gain measured against a flat guess moves with league evenness; check it against a per-season ceiling before blaming the model.
 - (182.1) Cut any weight on a mid by the width of the book before reading it.
 - (184.3) Score a resting order per order sent, unfilled = 0: a per-fill number can be five times the per-order one. Hold the setting out by date, not by market.
+- (185.3) State power from games that have a two-sided book at the decision minute, not from games listed: in hockey props that is about a third.
+
 
 ## M4 Multiple testing and sequential evidence
 - **Discipline:** statistical inference. **Evidence standard:** error control stated before the data.
@@ -144,6 +148,8 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - (183.2) Score shared estimates against assuming nothing as well as against learning alone: sharing always beat alone and mostly lost to nothing.
 - (183.3) A game-clustered error on a handful of games that all won is near zero; floor it at sqrt(p(1-p)/quotes).
 - (184 prep) Two misses in cents are comparable only on the same tickets: .26c on 2.6% hitters is not better than 11c on 37% hitters.
+- (185.5) An arm needs its own running count of losses to be switched off; a capped, blended worth can stay above zero while the arm is losing.
+
 
 ## M5 Off-policy evaluation (Program DESK)
 - **Discipline:** causal inference and contextual bandits. **Evidence standard:** paired comparison on the same logged opportunities,
@@ -298,6 +304,8 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here (W180):** a saved-slate test proves the path, not the cell; a cell is live only with its own row on the server.
 - **Learned here (W181):** follow the item into the reader's rows: a reader returned nothing from a full file while its test passed. No test may touch the network: one went red by itself when the real report came out.
 - (184.1) An alarm's own source test: make every loader the job uses fail; does the alarm still know what was due?
+- (185, landing) Exploratory code writes only through `safe_out`, temporary folders included; a full check run needs a Mac that is not at load 100.
+
 
 ## M13 Security, privacy and compliance (folder 09 security)
 - **Discipline:** application and supply-chain security. **Evidence standard:** the control was tested, not only documented.

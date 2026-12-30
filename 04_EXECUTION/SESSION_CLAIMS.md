@@ -2081,3 +2081,8 @@
 | 2026-12-29T04:22:14Z | W185.5 | MERGED: NO — branch `session/20261229T024326Z-w185-5-learn` awaiting merge (HEAD 250922ac not on origin/main) — W185.5: arm worth can now move with nightly results, inside fixed bounds; built OFF, PR #969 |
 | 2026-12-30T03:32:22Z | W185.4 | MERGED: NO — branch `session/20261229T024320Z-w185-4-nba-one` awaiting merge (HEAD 25fa853e not on origin/main) — PR #970; NBA game and player gains run as one, bar met on a Mac; prepush NOT CLEAN (timeout), pushed on operator go |
 | 2026-12-30T04:06:45Z | W185.3 | MERGED: NO — branch `session/20261229T024314Z-w185-3-everywhere` awaiting merge (HEAD 83a05870 not on origin/main) — resting arm in NFL/NHL props and NBA totals: 0 of 20 pass; PR #972 |
+| 2026-12-30T04:37:01Z | W185.2 | CLOSED — W185.2: our NBA prop price adds 0.00c to where we wait; simple rule shipped as a choices file, PM_REST_TREE OFF (commit `649142f7`) |
+| 2026-12-30T04:37:02Z | W185.5 | CLOSED — W185.5: arm worth can now move with nightly results, inside fixed bounds; built OFF, PR #969 (commit `a9e2b676`) |
+| 2026-12-30T04:37:03Z | W185.4 | CLOSED — W185.4: NBA game and player gains run as one, bar met on a Mac; Kalshi errors no longer drop a series silently (commit `e5e797ce`) |
+| 2026-12-30T04:37:04Z | W185.1 | CLOSED — W185.1: forward record for the resting NO on NBA points and threes built, OFF; rehearsal matches 124 of 124 (commit `e439e6d0`) |
+| 2026-12-30T04:37:04Z | W185.3 | CLOSED — W185.3: resting arm in NFL/NHL props and NBA totals - 0 of 20 kind-sides pass; lesson rows added, all passed false (commit `c7d17a48`) |
