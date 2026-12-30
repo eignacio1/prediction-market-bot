@@ -1484,6 +1484,19 @@ result = "12_EXPLORATORY/nfl_passer_181/RESULT_W181_2.md"
 next = ["a scheduled weekly build (the file is built by hand, weeks 16 and 17 so far)", "player prices", "corrected starters (GG-2191, 182.3)"]
 
 [[built]]
+id = "nfl_weekly_rebuild"
+sport = "NFL"
+does = "Rebuilds the ratings, passers, who-is-out list and quarterback dates twice a week"
+better = "one week 18 game: the hand-built file prices nothing from our margin, the rebuilt one prices it"
+verdict = "not proven"
+skills = ["before the news"]
+switch = ["PM_NFL_WEEKLY_REBUILD"]
+modules = ["nfl_engine/who_is_out"]
+readers = ["12_EXPLORATORY/nfl_weekly_188/rebuild.py"]
+result = "12_EXPLORATORY/nfl_weekly_188/RESULT_W188_3.md"
+next = ["the window switches it on", "a standing Muse ask for quarterback change dates"]
+
+[[built]]
 id = "nfl_own_centre"
 sport = "NFL"
 does = "A second price for every market, from our own margin and the market's total"

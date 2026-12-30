@@ -6,7 +6,7 @@ Second price only: no order or served choice reads it. A choice = which side of 
 - git file (12-25): our margin None; game_rating: no rating for this game at this time
 - weekly file (01-08): our margin 0.721; game_rating: margin +0.72 total 46.65 (home GB; qb Jordan Love / Jared Goff; built 2027-01-08T00:00:00Z); game_rating_qb: home Jordan Love (start model, built 2027-01-08); away Jared Goff (start model, built 2027-01-08)
 
-89 prices; 58 moved by half a cent or more; 3 choices changed; 0 player rows priced by one file only.
+89 prices; 58 moved by half a cent or more; 6 game lines gained a side and 3 player choices flipped; 0 player rows priced by one file only.
 
 | price | market-anchored | git file | weekly file |
 |---|---|---|---|

@@ -53,14 +53,15 @@ def main(stats: Path) -> None:
             rows.append((f"{k[0]} {k[1]} {k[2]} over {x:.1f}", float(mw[v > x].sum()), float(w0[v > x].sum()), float(w1[g1.players[k] > x].sum()), 0.5))
     assert not g0.players == {}, "no player rows: check the parquet reader"
     moved = [r for r in rows if abs(r[3] - r[2]) >= 0.005]
-    flips = [r for r in moved if (r[2] > r[4]) != (r[3] > r[4])]
+    gained = [r for r in moved if r[4] != 0.5]                  # game lines: no side before (the market stood), a side now
+    flips = [r for r in moved if r[4] == 0.5 and (r[2] > 0.5) != (r[3] > 0.5)]
     f = lambda v: "" if v is None else f"{100 * v:.1f}"
     said = [f"- {n}: our margin {m}; " + "; ".join(f"{k}: {g.inputs_stamp[k]}" for k in ("game_rating", "game_rating_qb", "named_passer") if k in g.inputs_stamp)
             for n, (g, _, m, _) in got.items()]
     lines = [f"# One week 18 game: {GID} priced at 01-10 10:00 ET (W188.3 step 5)", "",
              f"Stand-ins: market centre home {LINE:+.1f}, total {TOTAL} (no line posted yet); the weekly file is today's rebuild stamped 01-08.",
              "Second price only: no order or served choice reads it. A choice = which side of the market price (players: of 50%) the second price is on.", "",
-             *said, "", f"{len(rows)} prices; {len(moved)} moved by half a cent or more; {len(flips)} choices changed; "
+             *said, "", f"{len(rows)} prices; {len(moved)} moved by half a cent or more; {len(gained)} game lines gained a side and {len(flips)} player choices flipped; "
              f"{len(set(g0.players) ^ set(g1.players))} player rows priced by one file only.", "",
              "| price | market-anchored | git file | weekly file |", "|---|---|---|---|"]
     lines += [f"| {k} | {f(m)} | {f(x)} | {f(y)} |" for k, m, x, y, _ in rows]

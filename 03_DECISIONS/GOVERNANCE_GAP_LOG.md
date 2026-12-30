@@ -2278,3 +2278,7 @@ candidate arms only; the arm is NO_BET.
 ### GG-2218 — Muse's status-only goalie file is refused and turns Muse Live Refresh red (OPEN, 2026-12-30, W187.3)
 **What:** a goalie file that carries `{side}_status` in place of `{side}_confirmed` is refused by `archive_intake/snapshots.py`; the workflow failed on it on 12-30. The fix is built behind `PM_MUSE_STATUS_ROWS`, set `'off'` in `.github/workflows/muse_live_refresh.yml`.
 **Close when:** the switch is on and a Muse Live Refresh run with a status-only file succeeds.
+
+### GG-2219 — The two-game football readout compares on unweighted draws (OPEN, 2026-12-30, W188.3)
+**What:** `12_EXPLORATORY/nfl_out_187/two_games.py` computes its closing-anchored column, and its "before" without a margin, on draws that do not carry the market weights, so a total at the line can read far from 50%.
+**Close when:** both columns use the draws reweighted to the market line, and the W187.2 readout is rerun or marked.
