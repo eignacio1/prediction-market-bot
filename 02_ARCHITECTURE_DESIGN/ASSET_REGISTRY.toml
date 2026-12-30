@@ -1269,7 +1269,7 @@ notes = "W177.2: ridge weights of the one reason score (13 reasons, price as off
 # reads ON / OFF from the code (never typed here), proves every reader reads it, and fails CI when a new engine module is not here.
 # verdict: passed | narrow | not proven | failed | tool.  skills: what it knows, so the gap in another sport shows.  next: who should use it and does not.
 [board]
-not_assets = ["__init__", "board", "board_v2", "checks", "store", "fetch", "inputs", "frozen", "model", "sim", "engine", "engine_v2", "engine_v3", "engine_v4", "engine_v4_pam", "live", "live_v2", "live_v3", "live_scoring", "filters", "decision_tree", "granularity_index", "granularity_filter", "temporal_evolution", "forward_test", "forecaster", "providers", "pit", "joint", "joint_board", "market_line", "ratings", "props", "combo_price", "sgp_price", "adapters", "contract", "quotes", "legs", "price", "game_routes", "producers", "box_sources", "challenger", "prop_shapes", "anchor", "why", "catchup", "crew", "crew_archive", "cross_reference", "factors_applied", "factors_w112", "level_correction", "matchup_book_v3", "matchup_cross", "ml_team_total", "model_lineup", "model_pit", "pa_model", "lineup_aware", "bullpen", "player_availability", "player_layer", "player_means", "shrunk_means", "situation_splits", "attempts", "board_draws_v1", "board_draws_nba", "draws_adapter", "goals", "v3_players", "weather_factor", "weather_forecast", "floor_state", "availability"]
+not_assets = ["__init__", "board", "board_v2", "checks", "store", "fetch", "inputs", "frozen", "model", "sim", "engine", "engine_v2", "engine_v3", "engine_v4", "engine_v4_pam", "live", "live_v2", "live_v3", "live_scoring", "filters", "decision_tree", "granularity_index", "granularity_filter", "temporal_evolution", "forward_test", "forecaster", "providers", "pit", "joint", "joint_board", "market_line", "ratings", "props", "combo_price", "sgp_price", "adapters", "contract", "quotes", "legs", "price", "game_routes", "producers", "box_sources", "challenger", "prop_shapes", "anchor", "why", "catchup", "crew", "crew_archive", "cross_reference", "factors_applied", "factors_w112", "level_correction", "matchup_book_v3", "matchup_cross", "ml_team_total", "model_lineup", "model_pit", "pa_model", "lineup_aware", "bullpen", "player_availability", "player_layer", "player_means", "shrunk_means", "situation_splits", "attempts", "board_draws_v1", "board_draws_nba", "draws_adapter", "goals", "v3_players", "weather_factor", "weather_forecast", "floor_state", "availability", "playoffs"]
 
 [[board.skill]]
 id = "who plays"
@@ -1613,7 +1613,7 @@ switch = ["PM_NHL_ENDGAME"]
 modules = ["nhl_engine/late_game"]
 readers = ["src/prediction_market_bot/nhl_engine/board_draws_v1.py"]
 result = "12_EXPLORATORY/nhl_182/RESULT_W182_4.md"
-next = ["switch on: needs the player-leg links measured on these draws (pairs are refused until then)"]
+next = ["switch on: nine player links measured in range (W186.2), pairs allowed on these draws", "12_EXPLORATORY/nhl_whole_186/RESULT_W186_2.md"]
 
 [[built]]
 id = "mlb_game_price"
@@ -1986,4 +1986,17 @@ files = ["src/prediction_market_bot/decision_trees/arm_costs/fresh.py", "scripts
 readers = []
 result = "12_EXPLORATORY/learn_nightly_185/RESULT_W185_5.md"
 next = ["game lines read today's worth", "our own fill chance moves the worth"]
+
+[[built]]
+id = "nba_settled_form"
+sport = "NBA"
+does = "for settled NBA players (usage and minutes 24 or more), drops a downward form move, raises short expected minutes back toward the season, and centres the draw's blowout trim"
+better = "against tries with the trim, all-player points squared error 41.956 to 41.255; against tries alone, cold stars worse (68.556 to 70.133), so the declared bar failed"
+verdict = "failed"
+skills = ["form", "volume and rate"]
+switch = ["PM_NBA_SETTLED_FORM"]
+modules = ["nba_engine/player_form"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py", "src/prediction_market_bot/pregame_shadow/nba_engine_props_v2_forecaster.py"]
+result = "12_EXPLORATORY/nba_form_186/RESULT_W186_3.md"
+next = ["judge the centred blowout trim on its own, after the threes high bias", "a prop row routes on the shape price, so an engine mean does not move its side"]
 

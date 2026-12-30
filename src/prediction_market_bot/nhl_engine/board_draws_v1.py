@@ -34,7 +34,10 @@ and period-goal distributions and the moneyline are held; totals and margins mov
 End of game (W182.4): with ``PM_NHL_ENDGAME=on`` (default OFF: the draws are identical to before) the regulation score comes from the three-piece
 model (``late_game.simulate_endgame``: the last five minutes scored by the current score, empty nets included) with the same expected goals and winner
 price, and the periods are linked as above. It replaces the V2 re-pairing when both are on. The draws then carry ``ENDGAME_MODEL_ID``; NHL player
-legs are refused in pairs on them (their links were not measured on these draws).
+legs price in pairs on them for the measured kinds only (W186.2, ``board_draws.price.refused_together``).
+
+Source stamp (W186.2): with ``PM_NHL_SOURCE_STAMP=on`` (default OFF) each row also names the goalie file it read and its age, and says whether absences
+came from an injury file or are unknown. Labels only.
 
 Applies to regular-season games (regulation + one-goal tie-break). Does not apply to playoff overtime (sudden-death periods): a playoff
 ``game_type`` raises. Does not apply to in-play (``late_game`` serves remaining-time pricing).
@@ -58,6 +61,7 @@ SHAPE_LINK = -0.06397                  # fit 2022-23..2024-25 (12_EXPLORATORY/nh
 SHAPE_PERIOD_TILT = (-0.02331, 0.00596, 0.01486)
 ENDGAME_FLAG = "PM_NHL_ENDGAME"                   # W182.4, default OFF
 ENDGAME_MODEL_ID = "nhl_engine_board_draws_endgame_v1"
+SOURCE_FLAG = "PM_NHL_SOURCE_STAMP"              # W186.2, default OFF: every row says which goalie file it read, how old, and where absences came from
 SPORT = "nhl"
 UNIFORM_SHARES = (1 / 3, 1 / 3, 1 / 3)
 PERIOD_KEYS = (1, 2, 3, "OT")
@@ -135,6 +139,23 @@ def goalie_gs_override(snap: dict, gsax_by_goalie: Optional[Mapping[str, float]]
         else:
             src[key] = "named_but_no_gsax:previous_starter_proxy_kept"
     return over, src
+
+
+# ------------------------------------------------------------------ where the goalie and the absences came from (W186.2)
+def source_stamp(snap: dict, snapshot_key: str, as_of, form: Optional[dict], who: Optional[dict]) -> dict:
+    """{"goalie": extra keys for the goalie stamp, "absences": {...}}. Labels only: nothing here moves a price.
+    Absences are "unknown" unless a day's injury file actually moved the rate (GG-2205)."""
+    if snap["present"]:
+        goalie = {"file": f"goalies-{str(snapshot_key)[-10:]}.jsonl", "age_hours": round((_utc(as_of) - _utc(snap["snapshot_at_utc"])).total_seconds() / 3600, 1)}
+    else:
+        goalie = {"file": None, "age_hours": None, "say": "no goalie file row for this game: the previous starter stands in"}
+    if form and "absence_margin" in (form.get("parts") or {}):
+        absences = {"status": "from_injury_file", "say": form.get("why", "")}
+    elif who and who.get("counts"):
+        absences = {"status": "from_injury_file", "say": who.get("why", "")}
+    else:
+        absences = {"status": "unknown", "say": "absences unknown: no permitted injury file for the day (GG-2205)"}
+    return {"goalie": goalie, "absences": absences}
 
 
 # ------------------------------------------------------------------ periods
@@ -243,6 +264,12 @@ def emit_game_draws(m: Fitted, row: pd.DataFrame, *, game_id: str, as_of, featur
         stamp["shape"] = {"source": SHAPE_MODEL_ID, "link": SHAPE_LINK, "period_tilt": list(SHAPE_PERIOD_TILT)}
     if endgame:
         stamp["endgame"] = {"source": "late_game.simulate_endgame (W182.4)", "params": "late_game.ENDGAME_PARAMS", "period_tilt": list(SHAPE_PERIOD_TILT)}
+    if os.environ.get(SOURCE_FLAG) == "on":
+        src = source_stamp(snap, snapshot_key or str(game_id), as_of, form, who)
+        stamp["goalie"].update(src["goalie"])
+        stamp["absences"] = src["absences"]
+        if form:
+            stamp["team_form"]["source"] = "team_form_nhl (event store; absences: " + src["absences"]["status"] + ")"
     return GameDraws(home=s.home, away=s.away, periods=periods, players={}, n=int(n), seed=int(seed), model_id=model_id,
                      sport=SPORT, game_id=str(game_id), as_of=_utc(as_of), inputs_stamp=stamp)
 

@@ -25,6 +25,7 @@ from typing import Optional
 
 import pandas as pd
 
+from prediction_market_bot.nfl_engine import playoffs
 from prediction_market_bot.nfl_engine.matchup_cross import MatchupBook, build_team_games
 from prediction_market_bot.nfl_engine.providers import NflProviders
 
@@ -51,11 +52,11 @@ def _known_utc(game_dates: pd.Series) -> str:
 
 
 def complete_weeks(pbp_games: pd.DataFrame, schedule: pd.DataFrame, now: datetime) -> tuple[set, dict]:
-    """Which (season, week) have every scheduled REG game in the pbp and finished. -> (set, {(season, week): reason it is not})
+    """Which (season, week) have every scheduled game (REG; playoffs too under PM_NFL_PLAYOFF_INPUTS) in the pbp and finished. -> (set, {(season, week): reason it is not})
 
     ``pbp_games``: one row per pbp game_id with season, week, game_date. ``schedule``: nflverse games (game_id, season, week, game_type, result).
     A game with no result counts as finished only if its last play is more than two days old (the cancelled CIN-BUF game of 2022 week 17)."""
-    s = schedule[(schedule.game_type == "REG") & (schedule.season >= FIRST_SEASON)]
+    s = schedule[playoffs.schedule_rows(schedule) & (schedule.season >= FIRST_SEASON)]
     have = pbp_games.set_index("game_id").game_date.to_dict()
     cutoff = pd.Timestamp(now).tz_convert("UTC").tz_localize(None).normalize() - pd.Timedelta(days=2)
     ok, why = set(), {}

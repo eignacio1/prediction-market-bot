@@ -1,0 +1,2 @@
+task = "bundle_nhl_dry"
+note = "SW-12: second hockey price, dry, memory"

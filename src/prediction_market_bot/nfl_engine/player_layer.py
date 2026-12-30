@@ -30,6 +30,8 @@ import numpy as np
 import pandas as pd
 from scipy.special import betainc
 
+from prediction_market_bot.nfl_engine import playoffs
+
 MODEL_ID = "nfl_player_layer_v1"
 HALFLIFE = 6.0       # games, exponential weighting (same as passyds_model)
 SHRINK_K = 4.0       # pseudo-games toward the position prior
@@ -100,7 +102,7 @@ def load_week_stats(cache: Path, seasons: range, columns: Optional[tuple] = None
                 have = set(pq.read_schema(p).names)
                 cols = [c for c in cols if c in have or c not in ("player_display_name", "targets")]
             d = pd.read_parquet(p, columns=cols)
-            d = d[d["season_type"] == "REG"]
+            d = d[playoffs.season_type_rows(d)]
             parts.append(d)
     if not parts:
         return pd.DataFrame()

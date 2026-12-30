@@ -93,6 +93,7 @@ class Season:
             by_game.setdefault((x["date"], x["gid"]), []).append(x)
         self.hist: dict = {}          # player -> [{min, fga, fta, tpa, team_fga, game_miss}], any team, oldest first
         self.team: dict = {}          # team -> player -> [row], that team only
+        self.rows: dict = {}          # player -> [row], any team, oldest first
         self.recent: dict = {}        # team -> the last five games' player sets
         self.last_day: dict = {}
         self.games_of: dict = {}      # team -> games played
@@ -112,6 +113,7 @@ class Season:
                     opps = [opportunity(s, g) for s in STATS]
                     self.hist.setdefault(p, []).append(g)
                     self.team.setdefault(team, {}).setdefault(p, []).append(dict(r, opps=opps))
+                    self.rows.setdefault(p, []).append(r)
                     starts = started.get(p)
                     if starts and None not in opps:
                         pos = max(starts, key=starts.get)
@@ -162,14 +164,25 @@ class Season:
         last = self.last_day.get(team)
         return 1.0 if last and (date.fromisoformat(tonight[:10]) - date.fromisoformat(last[:10])).days == 1 else 0.0
 
+    def _devs(self, player: str, stat: str, k: float) -> tuple[float, float]:
+        pairs = [(g["min"], opportunity(stat, g)) for g in self.hist.get(player, [])]
+        return deviations([(m, o) for m, o in pairs if o is not None], k)
+
+    def form(self, player: str, stat: str, coef: Mapping = COEF) -> float:
+        """What his recent tries add to the multiplier."""
+        c = coef[stat]
+        d5, d10 = self._devs(player, stat, c["k"])
+        return c["a"] * d5 + c["b"] * d10
+
     def factor(self, player: str, stat: str, team: str, defence: str, tonight: str, absent: set = frozenset(),
-               coef: Mapping = COEF) -> float:
+               coef: Mapping = COEF, up_only: bool = False) -> float:
         """The multiplier on this player's per-minute mean tonight. The opponent term is not centred on the team: on 2023-24,
         on top of follow_game, centring it lost accuracy on points and assists (FOLLOW_CHECK.json)."""
         c = coef[stat]
-        pairs = [(g["min"], opportunity(stat, g)) for g in self.hist.get(player, [])]
-        d5, d10 = deviations([(m, o) for m, o in pairs if o is not None], c["k"])
+        d5, d10 = self._devs(player, stat, c["k"])
         f = 1.0 + c["a"] * d5 + c["b"] * d10 + c.get("opp", 0.0) * self.opp(player, defence, stat)
+        if up_only:                               # W186.3: a settled player's downward form counts for nothing
+            f -= min(c["a"] * d5 + c["b"] * d10, 0.0)
         if c.get("vac") and absent:
             f += c["vac"] * self.vacated(team, set(absent), stat)
         if c.get("rest"):

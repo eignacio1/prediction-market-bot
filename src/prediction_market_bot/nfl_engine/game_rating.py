@@ -7,7 +7,9 @@ and the live call go through the same ``rate``. LOGGED ONLY: nothing here moves 
 """
 from __future__ import annotations
 
+import csv
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -21,6 +23,12 @@ UNITS_OWN, UNITS_OPP = ("OL", "SK"), ("DL", "BK", "CB")   # own units lower own 
 SHORT_REST, BYE_REST, WIND_KNEE = 6, 13, 10.0
 DEAD = ("OUT", "LOCKED", "LOCKED_BYE")
 ALIAS = {"JAC": "JAX"}          # Kalshi's code -> nflverse's
+# W186.1: a starter change counts from the day it is public, not from the next weekly build. OFF unless PM_NFL_QB_KNOWN=on.
+QB_KNOWN_FLAG = "PM_NFL_QB_KNOWN"
+QB_DATES_PATH = Path(__file__).resolve().parents[3] / "data" / "reference" / "nfl_qb_change_dates.csv"
+# Extra multiple of (old man's worth - new man's worth). Least squares on the dated change games of seasons before 2026
+# (12_EXPLORATORY/nfl_playoffs_186/score.py); refit before the 2027 season. Its own gain was NOT shown: the date does the work.
+QB_DROP_K = 0.591
 
 
 # ---------------------------------------------------------------- the fit
@@ -90,6 +98,45 @@ def load(path: Optional[Path] = None) -> dict:
     return json.loads(Path(path or RATINGS_PATH).read_text())  # ledger-read-ok: reference file committed to git, changes only through a PR
 
 
+def qb_known_on() -> bool:
+    return os.environ.get(QB_KNOWN_FLAG, "").strip().lower() in ("1", "on", "true", "yes")
+
+
+def load_changes(path: Optional[Path] = None) -> list:
+    try:
+        with open(path or QB_DATES_PATH, newline="") as f:  # ledger-read-ok: reference file committed to git
+            return [r for r in csv.DictReader(f) if r.get("verdict") == "CONFIRMED" and r.get("first_date")]
+    except OSError:
+        return []
+
+
+def known_starter(wk: dict, game: dict, as_of: datetime, rows: list) -> tuple:
+    """(game, qb values, points to add to the home margin, {side: what was assumed and since when}).
+    A dated row applies when it was public on or before ``as_of`` and before game day."""
+    state, names = wk["state"], wk["state"].get("qb_names") or {}
+    game, qb, extra, said = dict(game), dict(state["qb"]), 0.0, {}
+    for side, sign in (("home", 1.0), ("away", -1.0)):
+        named = f"{game.get(side + '_qb_name')} ({game.get(side + '_qb_why') or 'weekly build'}, built {state['as_of_utc'][:10]})"
+        hit = [r for r in rows if int(r["season"]) == wk["season"] and int(r["week"]) == wk["week"]
+               and ALIAS.get(r["team"], r["team"]) == game[side]
+               and r["first_date"] <= as_of.date().isoformat() and r["first_date"] < str(game.get("gameday") or "")]
+        if not hit:
+            said[side] = named
+            continue
+        r = max(hit, key=lambda x: x["first_date"])
+        new, old = names.get(r["qb_claimed"]), names.get(r["qb_before"])
+        if old is None:      # no worth for the old man: the drop cannot be sized, so the change is not applied, and said
+            said[side] = f"{named}; change to {r['qb_claimed']} dated {r['first_date']} NOT applied: no value for {r['qb_before']}"
+            continue
+        unknown = state.get("qb_unknown", 0.0)
+        pid = new or f"new:{r['qb_claimed']}"
+        qb.setdefault(pid, unknown)
+        game[side + "_qb"], game[side + "_qb_name"] = pid, r["qb_claimed"]
+        extra -= sign * QB_DROP_K * (qb.get(old, unknown) - qb[pid])
+        said[side] = f"{r['qb_claimed']} (public {r['first_date']}, replaces {r['qb_before']}{'' if new else ', no passing history'})"
+    return game, qb, extra, said
+
+
 def rating_for(home: str, away: str, as_of: datetime, doc: Optional[dict] = None, wind: Optional[float] = None) -> Optional[dict]:
     """Our number for ``away`` at ``home`` as of ``as_of``; None when the file holds no state for it (old, or not this game).
     ``wind`` overrides the file's forecast."""
@@ -102,14 +149,22 @@ def rating_for(home: str, away: str, as_of: datetime, doc: Optional[dict] = None
             continue
         for g in wk["games"]:
             if g["home"] == home and g["away"] == away:
-                out = rate(wk["state"], g if wind is None else {**g, "wind": wind})
-                return {**out, "home_qb": g.get("home_qb_name"), "away_qb": g.get("away_qb_name"), "built": wk["state"]["as_of_utc"]}
+                state, extra, said = wk["state"], 0.0, None
+                if qb_known_on():
+                    g, qb, extra, said = known_starter(wk, g, as_of, load_changes())
+                    state = {**state, "qb": qb}
+                out = rate(state, g if wind is None else {**g, "wind": wind})
+                got = {**out, "home_qb": g.get("home_qb_name"), "away_qb": g.get("away_qb_name"), "built": wk["state"]["as_of_utc"]}
+                if said is not None:
+                    got["terms"]["quarterback_drop"] = {"margin": extra, "total": 0.0}
+                    got["margin"] = float(got["margin"] + extra)
+                    got["qb_since"] = f"home {said['home']}; away {said['away']}"
+                return got
     return None
 
 
 def stamp(home: str, away: str, as_of: datetime, doc: Optional[dict] = None) -> dict:
     """The one draw stamp. {} unless PM_NFL_GAME_RATING is set. Never raises: a missing number is said, not guessed."""
-    import os
     if os.environ.get(FLAG, "") != "1":
         return {}
     try:
@@ -118,5 +173,6 @@ def stamp(home: str, away: str, as_of: datetime, doc: Optional[dict] = None) -> 
         return {"game_rating": f"not computed: {type(e).__name__}"}
     if got is None:
         return {"game_rating": "no rating for this game at this time"}
-    return {"game_rating": f"margin {got['margin']:+.2f} total {got['total']:.2f} (home {home}; qb {got['home_qb']} / {got['away_qb']}; built {got['built']})",
+    since = {"game_rating_qb": got["qb_since"]} if "qb_since" in got else {}
+    return {**since, "game_rating": f"margin {got['margin']:+.2f} total {got['total']:.2f} (home {home}; qb {got['home_qb']} / {got['away_qb']}; built {got['built']})",
             "game_rating_margin": f"{got['margin']:.3f}"}                       # W182.3: the number own_centre.py reads

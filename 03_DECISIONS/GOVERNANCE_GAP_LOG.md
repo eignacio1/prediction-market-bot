@@ -2088,6 +2088,7 @@ exactly miss the cut ones. Whether the box's own reader has the same fault was n
 The offline fit scripts also train on REG only; that is a training choice and is not counted here.
 **Fix:** per file, include WC/DIV/CON/SB where the output is a live input; leave training filters alone.
 **Close when:** the player-rate and matchup filters are settled before the Divisional round, and each other line is fixed or written down as intended.
+**W186.1 (2026-12-29):** the live inputs take playoff games behind `PM_NFL_PLAYOFF_INPUTS` (OFF); training and attribute builds left REG-only on purpose (`12_EXPLORATORY/nfl_playoffs_186/RESULT_W186_1.md`). Stays OPEN until the switch is on, here and as a GitHub variable, before the Divisional round.
 
 ### GG-2185 — board_v3 puts too little weight on winning margins of 3 and 6, and too much on 10
 **Status:** OPEN · **Severity:** MEDIUM
@@ -2109,6 +2110,7 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** the box `.env` names the old Muse folder (`NHL_MUSE_DIR`), which resolves to the pinned H-DEPTH-NHL-1 files (newest goalie file 12-08), so today's goalie reads never reach the board price. Inferred from the code, DECISION_LOG W153.5 / W160.6 and the `.env` key list of 12-23; not read on the box.
 **Fix:** the board source reads `vendored_dir("nhl", kind="goalies")`; do not move `NHL_MUSE_DIR` (the frozen test reads it). `box_sources.py` was not W181.7's file.
 **Close when:** a box row shows an NHL board price using a same-day goalie file.
+**W186.2, 12-29:** the board code reads the file; the schedule does not let it arrive (passes 07:05Z and 14:30Z, first file slot 16:00Z). Dry on the 12-19 slate: 0 of 9 games named at 14:30Z, 6 of 6 open at 22:30Z. Stays OPEN until a pass runs after the file lands. `12_EXPLORATORY/nhl_whole_186/RESULT_W186_2.md`.
 
 ### GG-2189 — the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold
 **Status:** OPEN · **Severity:** MEDIUM
@@ -2146,6 +2148,7 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `nfl_event_store.yml` failed 12-08, 12-16 and 12-22 on "officials: 4 duplicate keys": one official listed in two jobs in four games from 2005 to 2016. The check runs before the matchup book is built, so `data/nfl/matchup_book_v3` stopped at week 12 while the v3 challenger and the board engine kept reading it. No alarm covers a failed GitHub job. `mlb_games_cache_sync.yml` has also failed twice a day since the season ended.
 **Fix (2026-12-26):** officials get a measured ceiling (0.02%); the MLB job runs in season months only. Build re-run by hand.
 **Close when:** the book holds every finished week and the session scan prints any scheduled GitHub job whose last run failed.
+**W186.1 (2026-12-29):** the session scan now runs `scripts/nfl_store_staleness.py` (RED when the book or player store is over a week behind). The scan already prints failed scheduled GitHub jobs; whether that and a current book close this gap is the window's call.
 
 ### GG-2197 — the server's results, order books and frozen-test rows exist on one disk with no copy
 **Status:** OPEN · **Severity:** HIGH
@@ -2206,14 +2209,6 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Fix:** test the prop price's player line inside the game draws as one declared version.
 **Close when:** one set of minutes, or a result that says why two.
 
-### GG-2204 — the NBA props order job held its whole skip log in memory, and pushed the server under the memory gate
-**Status:** RESOLVED (2026-12-29) · **Severity:** HIGH
-**Opened:** 2026-12-28 · SW-12 · **Pillar:** EXECUTION
-**What:** `props_arm_orders._read` loaded every line of `orders.jsonl` for each eligible row: about 139,000 lines on 12-28, 69 of them orders. Peak 508 to 516 MB on a 1 GB box; free memory 208 MB at 00Z and 157 MB at 01Z on 12-28 (gate: 280 MB, 00Z-07Z), 143 MB at 19Z. It grew about 10,000 lines a day since the switch-on of 12-25; the window did not read the memory samples after it.
-**Fix (2026-12-28):** only orders and would-orders are kept; ledger lines are dropped as they are parsed. Same decisions (test).
-**Close when:** `mem_sample_read` shows a slate evening (00Z-07Z) at 280 MB or more every hour with the job running.
-**Closed 2026-12-29 (SW-12):** `mem_sample_read` 07:46Z: every hour 00Z-07Z on 12-29 at 380 MB or more (208 and 157 at 00Z and 01Z the night before); demo prop orders placed in the 01:42Z run.
-
 ### GG-2205 — the daily hockey injury feed came from a page whose terms forbid automated copying
 **Status:** OPEN · **Severity:** HIGH
 **Opened:** 2026-12-28 · SW-12, found by Muse · **Pillar:** DEPTH
@@ -2253,3 +2248,29 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Opened:** 2026-12-28 · W185.4 · **Pillar:** BREADTH
 **What:** the NBA draws carry points, assists, rebounds and threes only; every STL and BLK row (109 and 40 on the 12-28 slate) reads `engine_unpriced_reason` `player_not_in_draws`.
 **Close when:** the reason names the stat, or the draws carry it.
+
+### GG-2212 — A player-prop row's candidate side can come from float noise
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-29 · W186.3 · **Pillar:** PROOF
+**What:** `board_draws/challenger.py` `prop_decision` takes the model side with an exact compare (`p == mid`, then `p > mid`). When the shape price
+equals the mid to 1e-9 the side is YES or NO by rounding. On the 12-28 replay 32 rebounds rows changed side with no price change. Shadow
+candidate arms only; the arm is NO_BET.
+**Close when:** the compare has a tolerance, with a test.
+
+### GG-2216 — A dated fee lookup fails on Python 3.9
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-30 · W186.4 · **Pillar:** PLUMBING
+**What:** `quant/money.py` `_epoch` reads `2026-08-07T04:56:38.69+00:00` with `datetime.fromisoformat`, which on Python 3.9 takes only 3 or 6 decimals of a second. `fee_rate('KXMLBHIT', 0.5, side='maker', at='2026-09-01T00:00:00Z')` raises `ValueError` on 3.9.6 and returns on 3.11. This Mac's `python3` is 3.9.6; the server's version was not checked.
+**Close when:** the lookup returns the same fee on both.
+
+### GG-2214 — a quarterback change moves the football game price and does not re-cast who throws
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-30 · W186.1 · **Pillar:** DEPTH
+**What:** `PM_NFL_QB_KNOWN` moves the game margin from the day a change is public. The player pools come from past usage, so in the replay of 2025 week 16 CIN at MIA the benched man is still priced as MIA's passer. The server's player list (Kalshi listings) was not checked.
+**Close when:** a replayed change game prices the named starter's passing lines and not the replaced man's.
+
+### GG-2215 — pre-push check cannot tell an old failure from a new one, and `tests/test_copies.py` fails on a clean main on the Mac
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-30 · W186.1 · **Pillar:** PLUMBING
+**What:** (1) `scripts/prepush_check.py` re-runs the failing test ids on the base in one pytest call. An id that does not exist on the base (a new parametrized case) stops that whole run, so nothing is marked PRE-EXISTING. (2) 15 tests in `tests/test_copies.py` fail on origin/main on Earl's Mac (load was high on one of the runs).
+**Close when:** the base re-run skips ids the base lacks, and `test_copies.py` passes on the Mac or says why it cannot.
