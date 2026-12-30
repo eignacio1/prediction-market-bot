@@ -1106,6 +1106,20 @@ mirrors = []
 command = "nfl_event_store.yml"
 
 [[component]]
+key = "workflow|nfl_ratings_weekly.yml"
+kind = "workflow"
+source = ".github/workflows/nfl_ratings_weekly.yml"
+status = "paused"
+reviewed = true
+purpose = "W188.3: Tuesday and Friday rebuild of the NFL ratings, passers, who-is-out list and quarterback change dates from free nflverse releases; checked before anything replaces a live file; OFF until repository variable PM_NFL_WEEKLY_REBUILD=on"
+pillar = "DEPTH"
+writes = ["data/reference/nfl_game_ratings.json", "data/reference/nfl_who_is_out.csv", "data/reference/nfl_qb_change_dates.csv", "data/reference/nfl_qb_needs_date.csv"]
+alarm = "Actions run status (a refused build commits nothing); scripts/nfl_store_staleness.py is RED in season when the newest ratings are over 5 days old"
+schedule = "23 15 * * 2"
+mirrors = []
+command = "nfl_ratings_weekly.yml"
+
+[[component]]
 key = "workflow|muse_live_refresh.yml"
 kind = "workflow"
 source = ".github/workflows/muse_live_refresh.yml"
