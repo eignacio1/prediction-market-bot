@@ -18,3 +18,7 @@ Before each one: nobody inside, nothing changed in the last 24 h, proof still tr
 9. The unpacked price files that have a .gz twin: unpack the twin to a stream, match sha256, then remove that one unpacked file. Keep every .gz, every file without a twin, and the last 3 days. 5.0 GB.
 10. The 27 row 3 copies, ONLY after OFFLOAD has reported its last upload as proven. 8.3 GB.
 11. Report: removed, skipped and why, free space before and after.
+
+# Part 3: approved by Earl 2026-12-30 09:12 PT. For the AUDIT terminal.
+12. The 26 copies in `04_EXECUTION/MAC_STORAGE/remove_26.txt` (7.6 GB; short names, each must match exactly ONE registered copy, else skip it). Their unsaved commits and edits are uploaded and
+    proven (cleanup window). Before each: not held open, unchanged for 24 h, no script on main reads it (`git grep`). Leftovers moved aside, plain `git worktree remove`, never --force.
