@@ -355,10 +355,13 @@ if [ -f "$PA_STAMP" ]; then
     [ "$pa_age" -lt "$PA_MAX_AGE" ] && pa_fetch_needed=0
 fi
 if [ "$pa_fetch_needed" -eq 1 ]; then
-    if rsync -az -e "ssh -o ConnectTimeout=5 -o BatchMode=yes" \
+    # GG-2198: with PM-data/price_keep_on (the operator's yes) old days are kept as .gz only; without it these two lines change nothing.
+    PA_KEEP=(); while IFS= read -r x; do [ -n "$x" ] && PA_KEEP+=("$x"); done < <(python3 "$PROJECT/scripts/price_keep.py" args 2>/dev/null)
+    if rsync -az ${PA_KEEP[@]+"${PA_KEEP[@]}"} -e "ssh -o ConnectTimeout=5 -o BatchMode=yes" \
          prediction-market-vps:/opt/prediction-market-bot/exp_output/PRICE_ARCHIVE/ \
          exp_output/PRICE_ARCHIVE/ 2>/dev/null; then
         touch "$PA_STAMP"
+        [ "${#PA_KEEP[@]}" -gt 0 ] && python3 "$PROJECT/scripts/price_keep.py" trim 2>&1 | sed 's/^/  /'
         echo "  synced ($(ls exp_output/PRICE_ARCHIVE/*.jsonl 2>/dev/null | wc -l | tr -d ' ') files, $(du -sh exp_output/PRICE_ARCHIVE 2>/dev/null | cut -f1) local)"
     else
         echo "  SYNC FAILED — rsync/ssh unreachable; local backup may be stale (see $PA_STAMP mtime)"
@@ -366,6 +369,11 @@ if [ "$pa_fetch_needed" -eq 1 ]; then
 else
     echo "  skipped (last sync $(( pa_age / 60 ))min ago, under ${PA_MAX_AGE}s TTL)"
 fi
+
+# --- GG-2197: the server's second copy, judged on verified uploads and a tested restore; reads GitHub only.
+echo ""
+echo "SERVER BACKUP (GG-2197):"
+python3 "$PROJECT/scripts/server_backup.py" alarm 2>&1 | sed 's/^/  /' || true
 
 # --- GG-2198 / W198: how much room the project leaves on this Mac. Reads only. Copies = registered worktrees (new ones are capped at 20).
 if [ "$(uname -s)" = "Darwin" ]; then
