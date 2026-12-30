@@ -119,11 +119,14 @@ def main(argv=None, runner=E.subprocess.run) -> int:
     ap.add_argument("--quote-root", default=str(ROOT / "exp_output" / "PRICE_ARCHIVE"))
     ap.add_argument("--ledger", default=str(ROOT / "exp_output" / "BOARD_CHALLENGER" / "BOARD_CHALLENGER.jsonl"))
     ap.add_argument("--reprice", action="store_true", help="the pricing child: re-simulate and print, nothing else")
+    ap.add_argument("--now", default="", help="the news cut, ISO UTC (default: the clock); both prices of one pass share it")
+    ap.add_argument("--second-root", default=str(ROOT / "exp_output" / "BOARD_DRAWS_SECOND"))
+    ap.add_argument("--second-ledger", default=str(ROOT / "exp_output" / "BOARD_CHALLENGER" / "BOARD_CHALLENGER_SECOND.jsonl"))
     a = ap.parse_args(argv)
     if os.environ.get(SWITCH, "").strip().lower() != "on":
         print(f"{SWITCH} is not 'on': nothing read, nothing written.")
         return 0
-    now = datetime.now(timezone.utc)
+    now = datetime.fromisoformat(a.now.replace("Z", "+00:00")) if a.now else datetime.now(timezone.utc)
     if a.reprice:
         games = reprice(a.draws_root, now)
         print(json.dumps({"event": "BOARD_NBA_LATE_PRICE", "games": games}))
@@ -133,7 +136,9 @@ def main(argv=None, runner=E.subprocess.run) -> int:
         return 0
     env = dict(os.environ, PM_BOARD_CHALLENGER="on", PM_BOARD_PROP_SHAPES="on")
     env["PYTHONPATH"] = os.pathsep.join(p for p in (str(ROOT / "src"), str(ROOT), env.get("PYTHONPATH")) if p)
-    rec = E.run_step("nba", "produce", str(Path(__file__).resolve()), ["--reprice", "--draws-root", a.draws_root], env, runner)
+    second = bool(E.second_sports(os.environ, ["nba"]))      # W188.1: off, every step and argument is as before
+    cut = ["--now", now.isoformat()] if second else []
+    rec = E.run_step("nba", "produce", str(Path(__file__).resolve()), ["--reprice", "--draws-root", a.draws_root, *cut], env, runner)
     games = (rec.get("out") or {}).get("games") or []
     keys = [g["game"] for g in games if g["status"] == "repriced"]
     log = {"event": "NBA_LATE_REPRICE", "run_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "status": rec["status"], "games": games,
@@ -150,8 +155,19 @@ def main(argv=None, runner=E.subprocess.run) -> int:
         for key in keys:
             name = key.split(":", 1)[1] + ".npz"
             os.symlink(Path(a.draws_root, "nba", name).resolve(), Path(view, "nba", name))
+        markets = str(Path(view) / "markets.json")
+        before = os.path.getsize(a.ledger) if os.path.exists(a.ledger) else 0
         ch = E.run_step("nba", "challenge", str(ROOT / "scripts" / "run_board_challenger.py"),
-                        ["--board", "--sport", "nba", "--draws-root", view, "--quote-root", a.quote_root, "--out", a.ledger], env, runner)
+                        ["--board", "--sport", "nba", "--draws-root", view, "--quote-root", a.quote_root, "--out", a.ledger,
+                         *(["--save-markets", markets] if second else [])], env, runner)
+        n2 = None
+        if second and ch["status"] == "ok" and (ch.get("out") or {}).get("rows"):
+            try:
+                n2 = E.late_second("nba", str(Path(__file__).resolve()), cut, keys, a, E._first_ts(a.ledger, before), markets, rows_written, runner)
+            except Exception as e:  # noqa: BLE001  (the first price is already written; the second never takes it down)
+                n2 = {"status": f"failed:{type(e).__name__}"}
+    if n2 is not None:
+        log["second"] = n2
     n = (ch.get("out") or {}).get("rows") or 0
     if ch["status"] == "ok" and n:
         rows_written(a.draws_root, keys)

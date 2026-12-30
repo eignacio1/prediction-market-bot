@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 109,
+ "pm_keys_found": 110,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
@@ -4168,6 +4168,19 @@
    "cfg": "on",
    "registry_status": "shadow",
    "consumers": 1
+  },
+  {
+   "id": "switch:PM_BOARD_SECOND_LEADS",
+   "kind": "logging_key",
+   "phase": "post_incident",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-26",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/line_answers.py",
+   "config_line": "PM_BOARD_SECOND_LEADS unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W188.1 default OFF ('on' or a list, 'nhl,nfl'): the choices read the second price's saved games for the named sports; changed by the rule in 12_EXPLORATORY/price_race_188/SPEC.md; no orders, Kelly 0"
   },
   {
    "id": "switch:PM_COMBO_SHADOW",

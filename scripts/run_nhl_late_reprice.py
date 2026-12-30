@@ -215,6 +215,9 @@ def main(argv=None, runner=E.subprocess.run) -> int:
     ap.add_argument("--quote-root", default=str(ROOT / "exp_output" / "PRICE_ARCHIVE"))
     ap.add_argument("--ledger", default=str(ROOT / "exp_output" / "BOARD_CHALLENGER" / "BOARD_CHALLENGER.jsonl"))
     ap.add_argument("--muse-dir", default="", help="replay only: the goalie files' folder")
+    ap.add_argument("--now", default="", help="the news cut, ISO UTC (default: the clock); both prices of one pass share it")
+    ap.add_argument("--second-root", default=str(ROOT / "exp_output" / "BOARD_DRAWS_SECOND"))
+    ap.add_argument("--second-ledger", default=str(ROOT / "exp_output" / "BOARD_CHALLENGER" / "BOARD_CHALLENGER_SECOND.jsonl"))
     ap.add_argument("--reprice", action="store_true", help="the pricing child: re-simulate and print, nothing else")
     ap.add_argument("--alarm", action="store_true", help="the poller's check: exit 4 when a game started without the day's news file")
     ap.add_argument("--cron", choices=("install", "uninstall", "readback"), help="the box tasks: this job's own cron block, nothing else")
@@ -222,7 +225,7 @@ def main(argv=None, runner=E.subprocess.run) -> int:
     if a.cron:
         import w178_4_cron_install as CI                 # same budget probe, crontab backup and one BEGIN/END block
         return getattr(CI, a.cron)(CRON_TARGET)
-    now = datetime.now(timezone.utc)
+    now = _t(a.now) if a.now else datetime.now(timezone.utc)
     if a.alarm:
         lines = alarm(now)
         for line in lines:
@@ -242,7 +245,9 @@ def main(argv=None, runner=E.subprocess.run) -> int:
         return 0
     env = E.step_env(os.environ)
     env.setdefault("ARROW_DEFAULT_MEMORY_POOL", "system")
-    child = ["--reprice", "--draws-root", a.draws_root] + (["--muse-dir", a.muse_dir] if a.muse_dir else [])
+    second = bool(E.second_sports(os.environ, ["nhl"]))      # W188.1: off, every step and argument is as before
+    extra = (["--muse-dir", a.muse_dir] if a.muse_dir else []) + (["--now", now.isoformat()] if second else [])
+    child = ["--reprice", "--draws-root", a.draws_root] + extra
     rec = E.run_step("nhl", "produce", str(Path(__file__).resolve()), child, env, runner)
     games = (rec.get("out") or {}).get("games") or []
     keys = [g["game"] for g in games if g["status"] == "repriced"]
@@ -260,8 +265,20 @@ def main(argv=None, runner=E.subprocess.run) -> int:
         for key in keys:
             name = key.split(":", 1)[1] + ".npz"
             os.symlink(Path(a.draws_root, "nhl", name).resolve(), Path(view, "nhl", name))
+        markets = str(Path(view) / "markets.json")
+        before = os.path.getsize(a.ledger) if os.path.exists(a.ledger) else 0
         ch = E.run_step("nhl", "challenge", str(ROOT / "scripts" / "run_board_challenger.py"),
-                        ["--board", "--sport", "nhl", "--draws-root", view, "--quote-root", a.quote_root, "--out", a.ledger], env, runner)
+                        ["--board", "--sport", "nhl", "--draws-root", view, "--quote-root", a.quote_root, "--out", a.ledger,
+                         *(["--save-markets", markets] if second else [])], env, runner)
+        n2 = None
+        if second and ch["status"] == "ok" and (ch.get("out") or {}).get("rows"):
+            try:
+                n2 = E.late_second("nhl", str(Path(__file__).resolve()), extra, keys, a, E._first_ts(a.ledger, before), markets, rows_written,
+                                   runner)
+            except Exception as e:  # noqa: BLE001  (the first price is already written; the second never takes it down)
+                n2 = {"status": f"failed:{type(e).__name__}"}
+    if n2 is not None:
+        log["second"] = n2
     n = (ch.get("out") or {}).get("rows") or 0
     if ch["status"] == "ok" and n:
         rows_written(a.draws_root, keys)

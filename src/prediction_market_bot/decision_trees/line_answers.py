@@ -19,7 +19,7 @@ SWITCH = "PM_ONE_MACHINE"
 ROOT = Path(__file__).resolve().parents[3]
 CHOICES = Path(__file__).resolve().parent / "choices"
 DRAWS = ROOT / "exp_output" / "BOARD_DRAWS"  # the challenger's saved games
-SECOND_SWITCH = "PM_BOARD_SECOND_PRICE"      # W184.2, default OFF: read the bundle's saved games where they are as new
+LEAD_SWITCH = "PM_BOARD_SECOND_LEADS"        # W188.1, default OFF: which sports' choices read the second price; running it is PM_BOARD_SECOND_PRICE
 SECOND_DRAWS = ROOT / "exp_output" / "BOARD_DRAWS_SECOND"
 MAX_LINE_AGE_S = 90 * 60          # another line's mid older than this is not "now"
 TAIL_BYTES = 400_000
@@ -98,8 +98,8 @@ def _game(game_key: str, root: Path):
 
 
 def _default_root(game_key: str) -> Path:
-    """The second price's saved game only with the switch on and never older than the first pass's."""
-    want = os.environ.get(SECOND_SWITCH, "").strip().lower()          # "on" = every sport, or a list: "nhl,nfl"
+    """The second price's saved game only with the LEAD switch naming the sport and never older than the first pass's."""
+    want = os.environ.get(LEAD_SWITCH, "").strip().lower()          # "on" = every sport, or a list: "nhl,nfl"
     if want != "on" and game_key.split(":", 1)[0] not in {w.strip() for w in want.split(",")}:
         return DRAWS
     from prediction_market_bot.board_draws import store
