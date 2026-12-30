@@ -10277,3 +10277,10 @@ W148.5, 2026-12-05. `silent_arms.py` ~714 judges the `nfl_inplay_shadow` arm by 
 **Close when:** `mem_sample_read` shows a slate evening (00Z-07Z) at 280 MB or more every hour with the job running.
 **Closed 2026-12-29 (SW-12):** `mem_sample_read` 07:46Z: every hour 00Z-07Z on 12-29 at 380 MB or more (208 and 157 at 00Z and 01Z the night before); demo prop orders placed in the 01:42Z run.
 
+### GG-2214 — a quarterback change moves the football game price and does not re-cast who throws
+**Status:** RESOLVED (2026-12-30, W187.2: tests/test_w187_2_who_is_out.py, 12_EXPLORATORY/nfl_out_187/TWO_GAMES.md) · **Severity:** MEDIUM
+**Opened:** 2026-12-30 · W186.1 · **Pillar:** DEPTH
+**What:** `PM_NFL_QB_KNOWN` moves the game margin from the day a change is public. The player pools come from past usage, so in the replay of 2025 week 16 CIN at MIA the benched man is still priced as MIA's passer. The server's player list (Kalshi listings) was not checked.
+**Close when:** a replayed change game prices the named starter's passing lines and not the replaced man's.
+**Closed:** 2026-12-30 · W187.2: replayed 2026 weeks 15 and 16, Willis carries Miami's passing lines and McCord none (`12_EXPLORATORY/nfl_out_187/TWO_GAMES.md`). Behind `PM_NFL_NAMED_PASSER`, default OFF; not run on the server.
+
