@@ -1,10 +1,12 @@
 """W186.2 step 6: one December slate on the server's producer (scripts/board_draws_produce.run), dry, low memory on: every line, player and pair
-before and after this block. usage: slate.py STORE_ROOT DATE SCRATCH_DIR [HH:MM [NAME.md]]  (writes only to SCRATCH_DIR and NAME beside this file)."""
+before and after this block. One process per arm, so each peak is its own:
+  slate.py before STORE_ROOT DATE SCRATCH_DIR HH:MM > SCRATCH_DIR/before.json
+  slate.py after  STORE_ROOT DATE SCRATCH_DIR HH:MM > SCRATCH_DIR/after.json
+  slate.py compare DATE SCRATCH_DIR HH:MM NAME.md          (NAME is written beside this file)"""
 from __future__ import annotations
 
 import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -18,7 +20,7 @@ ARMS = {"before": {}, "after": {"PM_NHL_SOURCE_STAMP": "on"}}
 
 
 def produce(store_root, date, out, hhmm):
-    """Child process: one arm, its switches already in the environment."""
+    """One arm, its switches already in the environment."""
     import pandas as pd
     import board_draws_produce as P
     from prediction_market_bot.board_draws import box_sources as BS
@@ -73,14 +75,9 @@ def pairs_for(g, lines, players):
     return out
 
 
-def main(store_root, date, scratch, hhmm="14:30", name="SLATE.md"):
+def main(date, scratch, hhmm, name):
     scratch = Path(scratch)
-    runs = {}
-    for arm, extra in ARMS.items():
-        out = scratch / arm
-        env = dict(os.environ, **BASE, **extra)
-        p = subprocess.run([sys.executable, __file__, "--child", store_root, date, str(out), hhmm], env=env, capture_output=True, text=True, check=True)
-        runs[arm] = json.loads(p.stdout.strip().splitlines()[-1])
+    runs = {arm: json.loads((scratch / f"{arm}.json").read_text().strip().splitlines()[-1]) for arm in ARMS}
     import numpy as np
     from prediction_market_bot.board_draws import price as PR, store
     now_ids = PR.NHL_SHAPE_MODEL_IDS
@@ -127,7 +124,9 @@ def main(store_root, date, scratch, hhmm="14:30", name="SLATE.md"):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "--child":
-        produce(*sys.argv[2:6])
+    if sys.argv[1] == "compare":
+        main(*sys.argv[2:6])
     else:
-        main(*sys.argv[1:6])
+        arm, store_root, date, scratch, hhmm = sys.argv[1:6]
+        os.environ.update({**BASE, **ARMS[arm]})
+        produce(store_root, date, Path(scratch) / arm, hhmm)
