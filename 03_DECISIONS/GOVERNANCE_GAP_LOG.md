@@ -2253,3 +2253,11 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **Opened:** 2026-12-28 · W185.4 · **Pillar:** BREADTH
 **What:** the NBA draws carry points, assists, rebounds and threes only; every STL and BLK row (109 and 40 on the 12-28 slate) reads `engine_unpriced_reason` `player_not_in_draws`.
 **Close when:** the reason names the stat, or the draws carry it.
+
+### GG-2212 — A player-prop row's candidate side can come from float noise
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-29 · W186.3 · **Pillar:** PROOF
+**What:** `board_draws/challenger.py` `prop_decision` takes the model side with an exact compare (`p == mid`, then `p > mid`). When the shape price
+equals the mid to 1e-9 the side is YES or NO by rounding. On the 12-28 replay 32 rebounds rows changed side with no price change. Shadow
+candidate arms only; the arm is NO_BET.
+**Close when:** the compare has a tolerance, with a test.

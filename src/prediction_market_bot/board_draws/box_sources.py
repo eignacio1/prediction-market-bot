@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
@@ -148,6 +148,9 @@ class NbaBoxSource:
         inp = B.GameInputs(game.game_key, game.tip_utc or self.tip_for(game), as_of, B.MeansInput(row, {}, "no_pam_artifact"), rosters["home"], rosters["away"],
                            names["home"], names["away"], stamps)
         model = B.MeansModel(c["p"], c["centers"], None)
+        from prediction_market_bot.nba_engine import player_form as PF
+        if PF.enabled():                              # W186.3: the game's draw uses the minutes the prop is priced on
+            model = replace(model, joint=replace(model.joint, blow_center=True))
         self._record_morning(game, date, as_of, inp, model, who_plays=False)
         return inp, model
 
@@ -282,6 +285,9 @@ class NbaBoxSource:
             for s, (mpg, mu) in tries[0].items():
                 rec["base"][s].update(mpg=mpg, mu=mu)
             rec["stamps"]["nba_tries"] = [tries[1], as_of.isoformat()]
+        from prediction_market_bot.nba_engine import player_form as PF
+        if PF.enabled():
+            rec["one_minutes"] = True                             # W186.3: compose centres the blowout trim, late pass included
         from prediction_market_bot.nba_engine import season_shifts as SS
         tonight = tonight_news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
         tonight, blind = WP.without_report(tonight)                  # W181.1, PM_NBA_NO_REPORT_PRICE: a price before the report

@@ -100,6 +100,7 @@ ITEMS = [
     ("switch:PM_NFL_TEAM_FOLLOW", "inside", None, "board engine; reads the games table once, not measured on the box", BOARD),
     ("switch:PM_NBA_PERIODS", "inside", None, "board engine; never measured", BOARD),
     ("switch:PM_NBA_TRIES", "inside", None, "board engine; reads box.json once, not measured on the box", BOARD),
+    ("switch:PM_NBA_SETTLED_FORM", "inside", None, "board engine; reuses the rows PM_NBA_TRIES already holds, one extra list of references; not measured on the box", BOARD),
     ("switch:PM_NBA_PROPS_V2", "inside", None, "board engine; never measured", BOARD),
     ("switch:PM_NBA_ROSTER_MOVED", "inside", None, "board engine; never measured", BOARD),
     ("switch:PM_NBA_SHOT_MATCHUP", "inside", None, "board engine; never measured", BOARD),
