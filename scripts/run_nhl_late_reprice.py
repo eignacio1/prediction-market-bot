@@ -10,6 +10,8 @@ The parent imports only the standard library and starts no process when no goali
 
 ``--alarm``: exit 4 when a game has started today with no goalie (NHL) or lineup (NBA) file row from today (the poller's check).
 
+``--cron``: install (only when the operator approves it by name), uninstall or read back this job's cron block.
+
 Usage: PM_NHL_LATE_REPRICE=on python3 scripts/run_nhl_late_reprice.py [--draws-root DIR] [--quote-root DIR] [--ledger PATH] [--muse-dir DIR]
 """
 from __future__ import annotations
@@ -34,6 +36,8 @@ KEEP_DAYS = 3                       # inputs files of games older than this are 
 ALARM_EXIT = 4
 ALARM_KINDS = (("nhl", "goalies"), ("nba", "lineups"))
 NAMED_KEYS = ("PM_NHL_", "PM_BOARD_LOW_MEM")     # the switches the first price ran under; the late price runs under the same
+CRON_TARGET = {"conf": "cron.nhl_late_reprice", "script": "scripts/run_nhl_late_reprice.py", "tag": "W187.3 NHL LATE REPRICE LINES",
+               "log": "logs/nhl_late_reprice.log", "stores": ("exp_output/BOARD_DRAWS/nhl",)}
 
 
 def _t(s) -> datetime:
@@ -213,7 +217,11 @@ def main(argv=None, runner=E.subprocess.run) -> int:
     ap.add_argument("--muse-dir", default="", help="replay only: the goalie files' folder")
     ap.add_argument("--reprice", action="store_true", help="the pricing child: re-simulate and print, nothing else")
     ap.add_argument("--alarm", action="store_true", help="the poller's check: exit 4 when a game started without the day's news file")
+    ap.add_argument("--cron", choices=("install", "uninstall", "readback"), help="the box tasks: this job's own cron block, nothing else")
     a = ap.parse_args(argv)
+    if a.cron:
+        import w178_4_cron_install as CI                 # same budget probe, crontab backup and one BEGIN/END block
+        return getattr(CI, a.cron)(CRON_TARGET)
     now = datetime.now(timezone.utc)
     if a.alarm:
         lines = alarm(now)

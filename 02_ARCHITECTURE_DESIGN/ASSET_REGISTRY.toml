@@ -1404,6 +1404,21 @@ result = "12_EXPLORATORY/connection_182/README.md"
 next = ["football yards on the ground (183.1)", "every NBA player cell's tree", "the NBA player price (props_v2)"]
 
 [[built]]
+id = "nhl_late_reprice"
+sport = "NHL"
+does = "Prices a hockey game again when its goalie is named or changes, before it starts"
+better = "goalie news on time 62 of 70 team-games with the poller against 2 of 70 today (12-19 to 12-29)"
+verdict = "tool"
+skills = ["after the news"]
+switch = ["PM_NHL_LATE_REPRICE"]
+running = false
+seen = "replays of 12-19 and 12-28 on a Mac; no box run"
+modules = []
+readers = ["scripts/run_nhl_late_reprice.py"]
+result = "12_EXPLORATORY/nhl_goalie_187/RESULT_W187_3.md"
+next = ["install by name", "readback"]
+
+[[built]]
 id = "nba_late_reprice"
 sport = "NBA"
 does = "Prices a game again when a lineup or report changes, every 15 minutes"
