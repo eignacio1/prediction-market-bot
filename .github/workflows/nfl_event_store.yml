@@ -61,6 +61,8 @@ jobs:
           gh release upload nfl-games-snapshots "$SNAP" --clobber
 
       - name: Build the dated matchup book for the v3 challenger (W142.3, GG-2044)
+        env:
+          PM_NFL_PLAYOFF_INPUTS: ${{ vars.PM_NFL_PLAYOFF_INPUTS }}   # W186.1, unset = off
         run: python3 scripts/nfl_build_matchup_book_v3.py --store exp_output/NFL_EVENTS --out data/nfl/matchup_book_v3
 
       - name: Commit manifest if changed

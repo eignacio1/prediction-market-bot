@@ -20,6 +20,8 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
+from prediction_market_bot.nfl_engine import playoffs
+
 MIN_ATT = 15          # a QB-game counts as a start/primary-passer game at >= 15 attempts
 HALFLIFE = 6.0        # games, exponential weighting
 SHRINK_K = 4.0        # pseudo-games toward the league prior
@@ -219,8 +221,9 @@ class Runtime:
             # all-player weekly stats (~115 columns), then kept QB rows and 11 columns. Only what qb_games / defense_games read is loaded:
             # the same rows in the same order (both functions start from the QB rows; the REG filter was applied after the concat).
             frames.append(pd.read_parquet(p, columns=list(_WEEK_COLS),
-                                          filters=[("position", "==", "QB"), ("season_type", "==", "REG")]))
+                                          filters=[("position", "==", "QB"), ("season_type", "in", ["REG", "POST"] if playoffs.on() else ["REG"])]))
         ws = pd.concat(frames, ignore_index=True)
+        ws = ws[playoffs.season_type_rows(ws)]   # W186.1: playoff rows only from the season the switch covers
         sp = _fetch(f"{_BASE}/schedules/games.parquet", cache / "games.parquet", 21600.0)
         self.sched = pd.read_parquet(sp, columns=["game_id", "gameday", "home_team"])   # the three columns qb_games / defense_games use
         self.qg, self.dg = qb_games(ws, self.sched), defense_games(ws, self.sched)

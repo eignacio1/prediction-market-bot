@@ -28,6 +28,7 @@ import numpy as np
 from ..c1_signal_ingestion.nba_ingest import kalshi_code
 from ..c1_signal_ingestion.nba_injury_reports import norm_name
 from ..nba_engine import player_credit as PC
+from ..nba_engine import player_form as FORM
 from ..nba_engine import props_v2 as V
 from ..nba_engine import shot_volume as SHOTS
 from ..nba_engine import shrunk_means as S
@@ -151,9 +152,12 @@ class NBAEnginePropsV2:
         self._team: dict = {}
         self.skips: dict = {}               # ticker -> why it has no price
         self.blind: set = set()             # tickers priced with no report or lineup
+        self.parts: dict = {}               # ticker -> season part, form part and minutes (PM_NBA_SETTLED_FORM only)
         self._seasons: dict = {}
         if SHOTS.enabled():                 # the logged sha says which price made the row
             self.sha = hashlib.sha256(self.sha.encode() + json.dumps(SHOTS.COEF, sort_keys=True).encode()).hexdigest()
+        if FORM.enabled():
+            self.sha = hashlib.sha256(f"{self.sha} {FORM.VERSION}".encode()).hexdigest()
 
     def season(self, date: str) -> "SHOTS.Season":
         if date not in self._seasons:
@@ -179,18 +183,21 @@ class NBAEnginePropsV2:
         season = self.season(date)
         xopp = opponent_terms(self.consts["defence"], defence_counters(self.games, date), defence,
                               self.consts["shot_k"], self.consts["team_k"])
-        have = {}
+        have, keep = {}, set()
         for name in names:
             n = norm_name(name)
             if not hist.get(n):
                 continue
             r = players.get(n)
             mins = float(r["min_if"]) if r else float(np.mean([x["min"] for x in hist[n]]))
+            if FORM.enabled() and FORM.settled(season, n):
+                mins = FORM.minutes(season, n, mins)
+                keep.add(n)
             have[n] = (mins, {s: self._rate(n, hist[n], s) for s in V.STATS})
         out = {n: (m, {}) for n, (m, _r) in have.items()}
         for s in V.STATS:
             for n, (m, rates) in have.items():
-                f = season.factor(n, s, team, defence, date)
+                f = season.factor(n, s, team, defence, date, up_only=n in keep)
                 out[n][1][s] = V.mean(rates[s], m, self.consts["b_b"][s], xopp[s], 0.0) * f
         return out
 
@@ -260,6 +267,7 @@ class NBAEnginePropsV2:
 
     def explain(self, market_ticker: str, as_of: datetime) -> Optional[dict]:
         """The price and what it is made of, else None (no game, no report, not in the rotation, or listed out)."""
+        self.parts.pop(market_ticker, None)
         p = parse_market_ticker(market_ticker)
         if p is None:
             return self._skip(market_ticker, "ticker not in today's format")
@@ -286,16 +294,24 @@ class NBAEnginePropsV2:
             min_if = season = M / len(rows)
             last5, vacated = float(np.mean([x["min"] for x in rows[-5:]])), 0.0
         rate = self._rate(n, rows, s)
+        asked, held = min_if, False
+        if FORM.enabled() and FORM.settled(self.season(p["game_date"]), n):
+            min_if, held = FORM.minutes(self.season(p["game_date"]), n, min_if), True
         inc = 0.0
         if c["star_ids"] and n in c["kept"]:
             w, trail = W[s], c["trail"]
             inc = V.star_increment(self.shares, s, self.consts["family"].get(n, "unknown"), trail[n]["min"], trail[n][w],
                                    sum(trail[q][w] for q in c["kept"]), sum(trail[q][w] for q in c["star_ids"]))
         mu = V.mean(rate, min_if, self.consts["b_b"][s], c["xopp"][s], inc)
-        tries = None
+        tries, parts = None, None
         if SHOTS.enabled():
             absent = {q for q, v in c["players"].items() if v["p"] == 0.0}
-            tries = self.season(p["game_date"]).factor(n, s, p["team"], c["opp"], p["game_date"], absent)
+            tries = self.season(p["game_date"]).factor(n, s, p["team"], c["opp"], p["game_date"], absent, up_only=held)
+            if FORM.enabled():
+                form = self.season(p["game_date"]).form(n, s)
+                parts = dict(season_part=round(float(mu), 3), form_part=round(float(max(form, 0.0) if held else form), 4),
+                             minutes=round(float(min_if), 2), minutes_asked=round(float(asked), 2), settled=held)
+                self.parts[market_ticker] = parts
             mu = max(mu * tries, V.MU_FLOOR)
         sd = V.sd_minutes(self.consts["sd_coef"], season, last5, vacated, len(rows))
         size = V.size(self.consts["r"][s], sd, min_if)
@@ -303,11 +319,14 @@ class NBAEnginePropsV2:
                     minutes=float(min_if), minutes_sd=float(sd), season_minutes=float(season), rate=float(rate),
                     opponent=float(math.exp(self.consts["b_b"][s] * c["xopp"][s])), stars_out=[c["shown"][q] for q in c["star_ids"]],
                     star_add=float(inc), games=len(rows), no_report=c["blind"], new_to_team=n in new,
-                    **({} if tries is None else {"tries": float(tries)}))
+                    **({} if tries is None else {"tries": float(tries)}), **({} if parts is None else {"form_parts": parts}))
 
     def row_note(self, ticker: str) -> dict:
         """The row's own column for a price made before the report; not `reasons`, which readers take as factor dicts."""
-        return {"report_state": NO_REPORT} if ticker in self.blind else {}
+        note = {"report_state": NO_REPORT} if ticker in self.blind else {}
+        if ticker in self.parts:
+            note["form_parts"] = self.parts[ticker]
+        return note
 
     def _skip(self, ticker: str, why: str) -> None:
         self.skips[ticker] = why

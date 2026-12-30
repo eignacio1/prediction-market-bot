@@ -1,0 +1,93 @@
+{
+ "KXMLBHIT": {
+  "markets": 4083,
+  "with_candles": 4020,
+  "quoted_at_240": 881,
+  "quoted_2c": 522,
+  "settled": 4083,
+  "games": 1027,
+  "quoted_games": 367,
+  "first": "2026-03-29",
+  "last": "2026-10-28",
+  "median_spread": 0.02,
+  "median_contracts_240_to_30": 12.6
+ },
+ "KXMLBHR": {
+  "markets": 4080,
+  "with_candles": 4020,
+  "quoted_at_240": 927,
+  "quoted_2c": 293,
+  "settled": 4080,
+  "games": 1026,
+  "quoted_games": 226,
+  "first": "2026-03-29",
+  "last": "2026-10-28",
+  "median_spread": 0.01,
+  "median_contracts_240_to_30": 934.6
+ },
+ "KXMLBTB": {
+  "markets": 4083,
+  "with_candles": 4023,
+  "quoted_at_240": 892,
+  "quoted_2c": 539,
+  "settled": 4083,
+  "games": 1027,
+  "quoted_games": 384,
+  "first": "2026-03-29",
+  "last": "2026-10-28",
+  "median_spread": 0.02,
+  "median_contracts_240_to_30": 2.5
+ },
+ "KXMLBKS": {
+  "markets": 1621,
+  "with_candles": 1618,
+  "quoted_at_240": 1565,
+  "quoted_2c": 568,
+  "settled": 1621,
+  "games": 920,
+  "quoted_games": 449,
+  "first": "2026-04-11",
+  "last": "2026-10-28",
+  "median_spread": 0.01,
+  "median_contracts_240_to_30": 1551.3
+ },
+ "KXMLBHRR": {
+  "markets": 4078,
+  "with_candles": 4000,
+  "quoted_at_240": 866,
+  "quoted_2c": 553,
+  "settled": 4078,
+  "games": 1027,
+  "quoted_games": 397,
+  "first": "2026-03-29",
+  "last": "2026-10-28",
+  "median_spread": 0.02,
+  "median_contracts_240_to_30": 2.2
+ },
+ "KXNFLREC": {
+  "markets": 1184,
+  "with_candles": 1040,
+  "quoted_at_240": 974,
+  "quoted_2c": 264,
+  "settled": 1184,
+  "games": 108,
+  "quoted_games": 93,
+  "first": "2026-09-09",
+  "last": "2026-10-29",
+  "median_spread": 0.01,
+  "median_contracts_240_to_30": 198.1
+ },
+ "KXNFLPASSYDS": {
+  "markets": 199,
+  "with_candles": 188,
+  "quoted_at_240": 187,
+  "quoted_2c": 32,
+  "settled": 199,
+  "games": 107,
+  "quoted_games": 25,
+  "first": "2026-09-09",
+  "last": "2026-10-29",
+  "median_spread": 0.01,
+  "median_contracts_240_to_30": 2082.7
+ }
+}

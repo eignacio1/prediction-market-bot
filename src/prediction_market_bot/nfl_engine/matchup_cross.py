@@ -16,6 +16,8 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
+from prediction_market_bot.nfl_engine import playoffs
+
 PRIOR_DECAY = 0.5      # weight of one season back; two back = 0.25; older ignored
 MAX_AGE = 2
 # metric -> (numerator col, denominator col, shrink strength k in plays)
@@ -29,8 +31,8 @@ PLAYS = {"pass": 36.0, "rush": 25.0, "pressure": 36.0}   # typical per-team-game
 
 def build_team_games(plays: pd.DataFrame) -> pd.DataFrame:
     """pbp -> one OFFENSE row per (season, week, game, team). Needs: season, week, game_id, posteam, defteam, play_type,
-    epa, success, sack, qb_hit, season_type. Regular season only."""
-    p = plays[(plays.season_type == "REG") & plays.play_type.isin(["pass", "run"]) & plays.epa.notna() & plays.posteam.notna()].copy()
+    epa, success, sack, qb_hit, season_type. Regular season only, plus playoffs under PM_NFL_PLAYOFF_INPUTS."""
+    p = plays[playoffs.season_type_rows(plays) & plays.play_type.isin(["pass", "run"]) & plays.epa.notna() & plays.posteam.notna()].copy()
     p["is_pass"] = (p.play_type == "pass").astype(float)
     p["pass_epa"] = np.where(p.is_pass == 1, p.epa, 0.0)
     p["rush_succ"] = np.where(p.is_pass == 0, p.success.fillna(0), 0.0)
