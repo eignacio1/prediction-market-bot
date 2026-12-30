@@ -14,6 +14,8 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 API = "https://api-web.nhle.com/v1/"
 C = Path(sys.argv[1])
 TEAMS = "ANA ARI BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LAK MIN MTL NJD NSH NYI NYR OTT PHI PIT SEA SJS STL TBL TOR UTA VAN VGK WPG WSH".split()
@@ -89,9 +91,9 @@ parts = []
 for kind, pre, name in (("SKATER", "P", "MUSE_NHL_NOW_ROWS.csv"), ("GOALIE", "Q", "MUSE_GOALIE_ROWS.csv")):
     x = k[k.kind == kind].reset_index(drop=True)
     x.insert(0, "id", [f"{pre}{i + 1:04d}" for i in range(len(x))])
-    x.drop(columns=["kind", "missed", "back", "truth"]).to_csv(HERE / name, index=False)
+    x.drop(columns=["kind", "missed", "back", "truth"]).to_csv(safe_out(HERE / name), index=False)
     parts.append(x)
 k = pd.concat(parts)
-k.to_csv(HERE / "key_api.csv", index=False)
+k.to_csv(safe_out(HERE / "key_api.csv"), index=False)
 print(k.groupby(["kind", "season", "truth"]).size().to_string(), "\nplayers", k.groupby("kind").player.nunique().to_dict())
 print(k[k.kind == "GOALIE"].sort_values("missed", ascending=False).head(6).to_string())
