@@ -1,0 +1,141 @@
+{
+ "moves_on_200": {
+  "S2": {
+   "up": 0,
+   "down": 0
+  },
+  "S3": {
+   "up": 0,
+   "down": 0
+  },
+  "S2 no pooling": {
+   "up": 14,
+   "down": 10
+  },
+  "the file": {
+   "up": 0,
+   "down": 0,
+   "why": "asks only the spread"
+  }
+ },
+ "night": "2026-04-12",
+ "games": 15,
+ "listed": 133,
+ "file_differs_from_simple": 0,
+ "by_stat": {
+  "assists": {
+   "simple": {
+    "orders": 0,
+    "filled": 0,
+    "cents": 0.0
+   },
+   "file": {
+    "orders": 0,
+    "filled": 0,
+    "cents": 0.0
+   },
+   "stat_spread_tree": {
+    "orders": 18,
+    "filled": 2,
+    "cents": 105.0
+   }
+  },
+  "points": {
+   "simple": {
+    "orders": 32,
+    "filled": 20,
+    "cents": 360.0
+   },
+   "file": {
+    "orders": 32,
+    "filled": 20,
+    "cents": 360.0
+   },
+   "stat_spread_tree": {
+    "orders": 28,
+    "filled": 16,
+    "cents": 196.0
+   }
+  },
+  "rebounds": {
+   "simple": {
+    "orders": 0,
+    "filled": 0,
+    "cents": 0.0
+   },
+   "file": {
+    "orders": 0,
+    "filled": 0,
+    "cents": 0.0
+   },
+   "stat_spread_tree": {
+    "orders": 19,
+    "filled": 3,
+    "cents": 87.0
+   }
+  },
+  "threes": {
+   "simple": {
+    "orders": 18,
+    "filled": 9,
+    "cents": 39.0
+   },
+   "file": {
+    "orders": 18,
+    "filled": 9,
+    "cents": 39.0
+   },
+   "stat_spread_tree": {
+    "orders": 18,
+    "filled": 9,
+    "cents": 39.0
+   }
+  }
+ },
+ "rows": [
+  {
+   "ticker": "KXNBA3PT-26APR12ORLBOS-ORLDBANE3-2",
+   "bid": 0.6,
+   "ask": 0.63,
+   "our_over": 0.545,
+   "simple": true,
+   "file": true,
+   "no_price": 0.38,
+   "filled": true,
+   "cents": 62.0
+  },
+  {
+   "ticker": "KXNBAAST-26APR12ORLBOS-ORLJSUGGS4-6",
+   "bid": 0.53,
+   "ask": 0.56,
+   "our_over": 0.443,
+   "simple": false,
+   "file": false,
+   "no_price": 0.45,
+   "filled": true,
+   "cents": 55.0
+  },
+  {
+   "ticker": "KXNBAPTS-26APR12ORLBOS-ORLDBANE3-20",
+   "bid": 0.41,
+   "ask": 0.44,
+   "our_over": 0.352,
+   "simple": true,
+   "file": true,
+   "no_price": 0.57,
+   "filled": true,
+   "cents": 43.0
+  },
+  {
+   "ticker": "KXNBAREB-26APR12ORLBOS-ORLJSUGGS4-4",
+   "bid": 0.44,
+   "ask": 0.56,
+   "our_over": 0.535,
+   "simple": false,
+   "file": false,
+   "no_price": 0.45,
+   "filled": false,
+   "cents": 0.0
+  }
+ ]
+}

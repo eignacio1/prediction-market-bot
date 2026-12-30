@@ -2239,3 +2239,16 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `run_board_challenger.fetch_board_markets` breaks out of a series on any exception and says nothing. From a Mac on 12-28, 16 of 34 NFL reads got HTTP 429 and those series were not priced. Not checked whether the server gets 429s.
 **Fix:** retry with backoff and count failed series on the run row.
 **Close when:** a run row reports series listed and failed, and a slate shows 0 failed.
+**Update 2026-12-28 (W185.4):** the first pass retries and writes asked / got / lost, with `ALARM BOARD_SERIES_LOST`. An NBA slate from a Mac showed 35 of 35. Stays OPEN until a server run shows the same (`bundle_nba_dry`).
+
+### GG-2210 — the NBA box file can hold one game twice under two feed ids
+**Status:** OPEN · **Severity:** MEDIUM
+**Opened:** 2026-12-28 · W185.4 · **Pillar:** DEPTH (D4)
+**What:** a `box.json` refreshed by `run_nba_engine_props_shadow.refresh` on a Mac (591 games) holds 17 early-December games twice, once as `apisports:NNN` and once under the ESPN id, so those player games count double in averages. An older copy (424 games) has none. The server's file was not checked.
+**Close when:** the refresh keys a game on date and teams, and the server's file shows 0 duplicates.
+
+### GG-2211 — NBA steals and blocks rows say the player is missing when the stat is
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-28 · W185.4 · **Pillar:** BREADTH
+**What:** the NBA draws carry points, assists, rebounds and threes only; every STL and BLK row (109 and 40 on the 12-28 slate) reads `engine_unpriced_reason` `player_not_in_draws`.
+**Close when:** the reason names the stat, or the draws carry it.

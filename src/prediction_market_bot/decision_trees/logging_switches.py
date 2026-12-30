@@ -36,7 +36,9 @@ WAVE180_KEYS = ("PM_NBA_PROPS_V2",)
 WAVE181_KEYS = ("PM_NBA_NO_REPORT_PRICE",)
 # W174.6: DEAD names. No code reads them; turning one on does nothing. Kept so nothing is deleted. A build that wires one removes it from here.
 DEAD_KEYS = ("PM_SLATE_COVERAGE", "PM_LEAF_MAP_NEXT")
-LOGGING_KEYS = SPLIT_KEYS + (BOX_SOURCE_KEY,) + WAVE144_KEYS + WAVE145_KEYS + WAVE146_KEYS + WAVE148_KEYS + WAVE176_KEYS + WAVE177_KEYS + WAVE178_KEYS + WAVE179_KEYS + WAVE180_KEYS + WAVE181_KEYS
+# W185.1: the resting-order record (EXP-NBAREST-001) and the board rows' `resting` answer. No order path.
+WAVE185_KEYS = ("PM_RESTING_ARM",)
+LOGGING_KEYS = SPLIT_KEYS + (BOX_SOURCE_KEY,) + WAVE144_KEYS + WAVE145_KEYS + WAVE146_KEYS + WAVE148_KEYS + WAVE176_KEYS + WAVE177_KEYS + WAVE178_KEYS + WAVE179_KEYS + WAVE180_KEYS + WAVE181_KEYS + WAVE185_KEYS
 DEFAULT_PATH = Path(__file__).resolve().parents[3] / "deploy" / "demo_fill.env"
 _LINE = re.compile(r"^([A-Z0-9_]+)=(\S+)\s*$")
 

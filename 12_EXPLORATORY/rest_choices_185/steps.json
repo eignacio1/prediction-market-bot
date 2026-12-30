@@ -1,0 +1,643 @@
+{
+ "listed": 16844,
+ "orders": 10177,
+ "games": 1095,
+ "through": "2026-06-13",
+ "orders_by_stat": {
+  "points": 3540,
+  "rebounds": 2666,
+  "assists": 2108,
+  "threes": 1863
+ },
+ "steps": {
+  "S0": {
+   "orders": 5403,
+   "per_order_c": 1.879,
+   "per_listed_c": 0.6028,
+   "halves_per_listed_c": [
+    1.1398,
+    0.3112
+   ],
+   "fill": 0.701
+  },
+  "S1": {
+   "orders": 9482,
+   "per_order_c": 1.422,
+   "per_listed_c": 0.8006,
+   "halves_per_listed_c": [
+    1.3495,
+    0.5026
+   ],
+   "fill": 0.601
+  },
+  "S2": {
+   "orders": 9482,
+   "per_order_c": 1.422,
+   "per_listed_c": 0.8006,
+   "halves_per_listed_c": [
+    1.3495,
+    0.5026
+   ],
+   "fill": 0.601
+  },
+  "S3": {
+   "orders": 9386,
+   "per_order_c": 1.321,
+   "per_listed_c": 0.7359,
+   "halves_per_listed_c": [
+    1.1655,
+    0.5026
+   ],
+   "fill": 0.6
+  },
+  "price": {
+   "orders": 9482,
+   "per_order_c": 1.422,
+   "per_listed_c": 0.8006,
+   "halves_per_listed_c": [
+    1.3495,
+    0.5026
+   ],
+   "fill": 0.601
+  },
+  "star": {
+   "orders": 9482,
+   "per_order_c": 1.422,
+   "per_listed_c": 0.8006,
+   "halves_per_listed_c": [
+    1.3495,
+    0.5026
+   ],
+   "fill": 0.601
+  }
+ },
+ "paired": {
+  "S1-S0": {
+   "per_listed_c": 0.19782,
+   "lo80": 0.01323,
+   "hi80": 0.38888,
+   "orders_differ": 4939,
+   "added": 4509,
+   "dropped": 430,
+   "halves_c": [
+    0.2097,
+    0.1914
+   ]
+  },
+  "S2-S1": {
+   "per_listed_c": 0.0,
+   "lo80": 0.0,
+   "hi80": 0.0,
+   "orders_differ": 0,
+   "added": 0,
+   "dropped": 0,
+   "halves_c": [
+    0.0,
+    0.0
+   ]
+  },
+  "S3-S2": {
+   "per_listed_c": -0.06477,
+   "lo80": -0.09704,
+   "hi80": -0.03259,
+   "orders_differ": 96,
+   "added": 0,
+   "dropped": 96,
+   "halves_c": [
+    -0.184,
+    0.0
+   ]
+  },
+  "S3-S0": {
+   "per_listed_c": 0.13304,
+   "lo80": -0.0539,
+   "hi80": 0.32805,
+   "orders_differ": 5035,
+   "added": 4509,
+   "dropped": 526,
+   "halves_c": [
+    0.0256,
+    0.1914
+   ]
+  },
+  "S2-S0": {
+   "per_listed_c": 0.19782,
+   "lo80": 0.01323,
+   "hi80": 0.38888,
+   "orders_differ": 4939,
+   "added": 4509,
+   "dropped": 430,
+   "halves_c": [
+    0.2097,
+    0.1914
+   ]
+  },
+  "price-S1": {
+   "per_listed_c": 0.0,
+   "lo80": 0.0,
+   "hi80": 0.0,
+   "orders_differ": 0,
+   "added": 0,
+   "dropped": 0,
+   "halves_c": [
+    0.0,
+    0.0
+   ]
+  },
+  "star-S1": {
+   "per_listed_c": 0.0,
+   "lo80": 0.0,
+   "hi80": 0.0,
+   "orders_differ": 0,
+   "added": 0,
+   "dropped": 0,
+   "halves_c": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "in_sample": {
+  "S1": {
+   "orders": 10177,
+   "per_order_c": 1.572,
+   "per_listed_c": 0.95,
+   "halves_per_listed_c": [
+    1.3495,
+    0.733
+   ],
+   "fill": 0.616
+  },
+  "S2": {
+   "orders": 10177,
+   "per_order_c": 1.572,
+   "per_listed_c": 0.95,
+   "halves_per_listed_c": [
+    1.3495,
+    0.733
+   ],
+   "fill": 0.616
+  },
+  "S3": {
+   "orders": 10177,
+   "per_order_c": 1.572,
+   "per_listed_c": 0.95,
+   "halves_per_listed_c": [
+    1.3495,
+    0.733
+   ],
+   "fill": 0.616
+  },
+  "price": {
+   "orders": 10177,
+   "per_order_c": 1.572,
+   "per_listed_c": 0.95,
+   "halves_per_listed_c": [
+    1.3495,
+    0.733
+   ],
+   "fill": 0.616
+  },
+  "star": {
+   "orders": 10177,
+   "per_order_c": 1.572,
+   "per_listed_c": 0.95,
+   "halves_per_listed_c": [
+    1.3495,
+    0.733
+   ],
+   "fill": 0.616
+  }
+ },
+ "shuffle_gap": {
+  "runs": 200,
+  "median_c": 0.0,
+  "p90_c": 0.0,
+  "share_at_or_above_real": 0.545
+ },
+ "shuffle_v2": {
+  "runs": 200,
+  "median_c": 0.0,
+  "p90_c": 0.0,
+  "share_at_or_above_real": 1.0
+ },
+ "leaves_S2": [
+  {
+   "path": [
+    "assists",
+    "<4c"
+   ],
+   "value": 1.527,
+   "se": 0.675,
+   "orders": 646,
+   "games": 398,
+   "leaf": true,
+   "raw": 2.796
+  },
+  {
+   "path": [
+    "points",
+    "<4c"
+   ],
+   "value": 1.527,
+   "se": 0.675,
+   "orders": 1179,
+   "games": 526,
+   "leaf": true,
+   "raw": 0.896
+  },
+  {
+   "path": [
+    "rebounds",
+    "<4c"
+   ],
+   "value": 1.527,
+   "se": 0.675,
+   "orders": 762,
+   "games": 433,
+   "leaf": true,
+   "raw": 0.19
+  },
+  {
+   "path": [
+    "threes",
+    "<4c"
+   ],
+   "value": 1.527,
+   "se": 0.675,
+   "orders": 501,
+   "games": 317,
+   "leaf": true,
+   "raw": 1.918
+  },
+  {
+   "path": [
+    "threes",
+    ">=4c"
+   ],
+   "value": 1.527,
+   "se": 0.675,
+   "orders": 1362,
+   "games": 655,
+   "leaf": true,
+   "raw": 1.719
+  },
+  {
+   "path": [
+    "assists",
+    ">=4c",
+    "over"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 430,
+   "games": 325,
+   "leaf": true,
+   "raw": -0.493
+  },
+  {
+   "path": [
+    "assists",
+    ">=4c",
+    "under"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 564,
+   "games": 394,
+   "leaf": true,
+   "raw": 0.422
+  },
+  {
+   "path": [
+    "assists",
+    ">=4c",
+    "within"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 468,
+   "games": 353,
+   "leaf": true,
+   "raw": 1.906
+  },
+  {
+   "path": [
+    "points",
+    ">=4c",
+    "over"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 710,
+   "games": 427,
+   "leaf": true,
+   "raw": 1.448
+  },
+  {
+   "path": [
+    "points",
+    ">=4c",
+    "under"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 999,
+   "games": 586,
+   "leaf": true,
+   "raw": 3.286
+  },
+  {
+   "path": [
+    "points",
+    ">=4c",
+    "within"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 652,
+   "games": 430,
+   "leaf": true,
+   "raw": 2.278
+  },
+  {
+   "path": [
+    "rebounds",
+    ">=4c",
+    "over"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 616,
+   "games": 409,
+   "leaf": true,
+   "raw": 1.523
+  },
+  {
+   "path": [
+    "rebounds",
+    ">=4c",
+    "under"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 694,
+   "games": 467,
+   "leaf": true,
+   "raw": 1.615
+  },
+  {
+   "path": [
+    "rebounds",
+    ">=4c",
+    "within"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 594,
+   "games": 415,
+   "leaf": true,
+   "raw": 1.547
+  }
+ ],
+ "leaves_S3": [
+  {
+   "path": [
+    "assists",
+    "<4c"
+   ],
+   "value": 1.527,
+   "se": 0.675,
+   "orders": 646,
+   "games": 398,
+   "leaf": true,
+   "raw": 2.796
+  },
+  {
+   "path": [
+    "points",
+    "<4c"
+   ],
+   "value": 1.527,
+   "se": 0.675,
+   "orders": 1179,
+   "games": 526,
+   "leaf": true,
+   "raw": 0.896
+  },
+  {
+   "path": [
+    "rebounds",
+    "<4c"
+   ],
+   "value": 1.527,
+   "se": 0.675,
+   "orders": 762,
+   "games": 433,
+   "leaf": true,
+   "raw": 0.19
+  },
+  {
+   "path": [
+    "threes",
+    "<4c"
+   ],
+   "value": 1.527,
+   "se": 0.675,
+   "orders": 501,
+   "games": 317,
+   "leaf": true,
+   "raw": 1.918
+  },
+  {
+   "path": [
+    "threes",
+    ">=4c"
+   ],
+   "value": 1.527,
+   "se": 0.675,
+   "orders": 1362,
+   "games": 655,
+   "leaf": true,
+   "raw": 1.719
+  },
+  {
+   "path": [
+    "assists",
+    ">=4c",
+    "over"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 430,
+   "games": 325,
+   "leaf": true,
+   "raw": -0.493
+  },
+  {
+   "path": [
+    "assists",
+    ">=4c",
+    "under"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 564,
+   "games": 394,
+   "leaf": true,
+   "raw": 0.422
+  },
+  {
+   "path": [
+    "assists",
+    ">=4c",
+    "within"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 468,
+   "games": 353,
+   "leaf": true,
+   "raw": 1.906
+  },
+  {
+   "path": [
+    "points",
+    ">=4c",
+    "over"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 710,
+   "games": 427,
+   "leaf": true,
+   "raw": 1.448
+  },
+  {
+   "path": [
+    "points",
+    ">=4c",
+    "within"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 652,
+   "games": 430,
+   "leaf": true,
+   "raw": 2.278
+  },
+  {
+   "path": [
+    "rebounds",
+    ">=4c",
+    "over"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 616,
+   "games": 409,
+   "leaf": true,
+   "raw": 1.523
+  },
+  {
+   "path": [
+    "rebounds",
+    ">=4c",
+    "under"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 694,
+   "games": 467,
+   "leaf": true,
+   "raw": 1.615
+  },
+  {
+   "path": [
+    "rebounds",
+    ">=4c",
+    "within"
+   ],
+   "value": 1.588,
+   "se": 0.818,
+   "orders": 594,
+   "games": 415,
+   "leaf": true,
+   "raw": 1.547
+  },
+  {
+   "path": [
+    "points",
+    ">=4c",
+    "under",
+    "sure"
+   ],
+   "value": 3.315,
+   "se": 1.477,
+   "orders": 481,
+   "games": 350,
+   "leaf": true,
+   "raw": 2.335
+  },
+  {
+   "path": [
+    "points",
+    ">=4c",
+    "under",
+    "unsure"
+   ],
+   "value": 3.315,
+   "se": 1.477,
+   "orders": 518,
+   "games": 370,
+   "leaf": true,
+   "raw": 4.17
+  }
+ ],
+ "overs": {
+  "all": {
+   "orders": 10177,
+   "fill": 0.214,
+   "per_order_c": -0.18159,
+   "lo80": -0.44667,
+   "hi80": 0.10664,
+   "halves_c": [
+    -0.462,
+    -0.024
+   ]
+  },
+  "gap>=3c": {
+   "orders": 3033,
+   "fill": 0.136,
+   "per_order_c": 0.07418,
+   "lo80": -0.31978,
+   "hi80": 0.48768,
+   "halves_c": [
+    -0.016,
+    0.126
+   ]
+  },
+  "gap>=8c": {
+   "orders": 1380,
+   "fill": 0.1,
+   "per_order_c": -0.01957,
+   "lo80": -0.52581,
+   "hi80": 0.48077,
+   "halves_c": [
+    -0.256,
+    0.157
+   ]
+  },
+  "gap<3c": {
+   "orders": 7144,
+   "fill": 0.247,
+   "per_order_c": -0.29017,
+   "lo80": -0.64391,
+   "hi80": 0.06324,
+   "halves_c": [
+    -0.655,
+    -0.087
+   ]
+  }
+ }
+}

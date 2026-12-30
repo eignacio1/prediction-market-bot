@@ -4,7 +4,8 @@
     PYTHONPATH=src python3 scripts/results_back.py --from-result FILE   # its printed lessons -> the committed files
 
 The job writes ``exp_output/LESSONS/{game,information}.jsonl`` (rebuilt from the whole settled ledger, so a rerun is the same) and one line in
-``runs.jsonl``. A reader takes ``load_lessons(<that dir>)`` as well as the committed files. Exit 1 and an ALARM line when it wrote no lesson.
+``runs.jsonl``; and
+``night.jsonl`` (W185.5: what each arm made on each night, read only behind PM_FRESH_WORTH). A reader takes ``load_lessons(<that dir>)`` as well as the committed files. Exit 1 and an ALARM line when it wrote no lesson.
 A sport whose settlements differ from the final scores on more than 2% of the checked contracts gets no lesson. No order, no size."""
 from __future__ import annotations
 
@@ -18,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "12_EXPLORATORY" / "results_back_183"), str(ROOT / "12_EXPLORATORY" / "exec_backfill")]
 
 import attribution as A  # noqa: E402
+from prediction_market_bot.decision_trees import one_machine as OM  # noqa: E402
+from prediction_market_bot.decision_trees.arm_costs import fresh as FRESH  # noqa: E402
 from prediction_market_bot.memory_guard import peak_rss_mb  # noqa: E402
 
 OUT = ROOT / "exp_output" / "LESSONS"
@@ -113,6 +116,22 @@ def write(lessons: dict, root: Path) -> int:
     return n
 
 
+def night_rows(rows, refused=(), sealed=lambda r: False) -> list:
+    """W185.5: one row per cell, price range, arm and night, for ``fresh.today``. A refused sport gets none."""
+    cells = {k: v for s in ("nba", "nfl", "nhl") for k, v in ((OM.load_choices(s) or {}).get("cells") or {}).items()}
+    got = FRESH.evidence(rows, {"cells": cells}, sealed, A.tip_of, slate_day)
+    return [r for r in got if r["sport"].lower() not in refused]
+
+
+def write_nights(rows: list, root: Path) -> int:
+    if rows:  # an empty answer never wipes what stands
+        root.mkdir(parents=True, exist_ok=True)
+        tmp = root / "night.jsonl.tmp"
+        tmp.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows), encoding="utf-8")
+        tmp.replace(root / "night.jsonl")
+    return len(rows)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--from-result", default="")
@@ -133,8 +152,9 @@ def main(argv=None) -> int:
     res = analyse(S.rows_of(S.settled_path(ledger)), {**nba_finals(Path(a.box)), **nhl_finals(Path(a.nhl))}, S.is_sealed)
     total = S.counts(ledger)["total"] if ledger.exists() else {}      # the shape counts() returns; summing it crashed the first box run
     n = write(res["lessons"], Path(a.out))
+    nights = write_nights(night_rows(S.rows_of(S.settled_path(ledger)), res["sports_refused"], S.is_sealed), Path(a.out))
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    head = {"ts": now, "settle": settled, "ledger": total, "lessons": n, "judged": res["counts"], "peak_mb": peak_rss_mb()}
+    head = {"ts": now, "settle": settled, "ledger": total, "lessons": n, "night_rows": nights, "judged": res["counts"], "peak_mb": peak_rss_mb()}
     Path(a.out).mkdir(parents=True, exist_ok=True)
     with (Path(a.out) / "runs.jsonl").open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(head, sort_keys=True) + "\n")

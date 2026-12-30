@@ -1,0 +1,184 @@
+{
+ "schema": 1,
+ "as_of": "2026-12-28T00:00:00Z",
+ "source": "12_EXPLORATORY/rest_choices_185",
+ "through": "2026-06-13",
+ "cells": {
+  "NBA_PLAYER_POINTS|T2": {
+   "asks": [
+    "spread"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "spread": [
+       0.02,
+       1.0
+      ]
+     },
+     "arms": {
+      "RIDE": null,
+      "FADE": null,
+      "MODEL_FADE": null,
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null,
+      "REST": {
+       "net": 0.01936,
+       "se": 0.00718,
+       "games": 944,
+       "side": "NO",
+       "offer": "inside1",
+       "start": 240,
+       "cancel": 30,
+       "fill": 0.7379
+      }
+     },
+     "pick": "REST"
+    },
+    {
+     "when": {},
+     "arms": {
+      "RIDE": null,
+      "FADE": null,
+      "MODEL_FADE": null,
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    }
+   ]
+  },
+  "NBA_PLAYER_REBOUNDS|T2": {
+   "asks": [
+    "spread"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "spread": [
+       0.02,
+       1.0
+      ]
+     },
+     "arms": {
+      "RIDE": null,
+      "FADE": null,
+      "MODEL_FADE": null,
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null,
+      "REST": {
+       "net": 0.01171,
+       "se": 0.00681,
+       "games": 884,
+       "side": "NO",
+       "offer": "inside1",
+       "start": 240,
+       "cancel": 30,
+       "fill": 0.5236
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {},
+     "arms": {
+      "RIDE": null,
+      "FADE": null,
+      "MODEL_FADE": null,
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    }
+   ]
+  },
+  "NBA_PLAYER_ASSISTS|T2": {
+   "asks": [
+    "spread"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "spread": [
+       0.02,
+       1.0
+      ]
+     },
+     "arms": {
+      "RIDE": null,
+      "FADE": null,
+      "MODEL_FADE": null,
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null,
+      "REST": {
+       "net": 0.01292,
+       "se": 0.00763,
+       "games": 842,
+       "side": "NO",
+       "offer": "inside1",
+       "start": 240,
+       "cancel": 30,
+       "fill": 0.5176
+      }
+     },
+     "pick": "NO_BET"
+    },
+    {
+     "when": {},
+     "arms": {
+      "RIDE": null,
+      "FADE": null,
+      "MODEL_FADE": null,
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    }
+   ]
+  },
+  "NBA_PLAYER_THREES|T2": {
+   "asks": [
+    "spread"
+   ],
+   "leaves": [
+    {
+     "when": {
+      "spread": [
+       0.02,
+       1.0
+      ]
+     },
+     "arms": {
+      "RIDE": null,
+      "FADE": null,
+      "MODEL_FADE": null,
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null,
+      "REST": {
+       "net": 0.01772,
+       "se": 0.00896,
+       "games": 772,
+       "side": "NO",
+       "offer": "inside1",
+       "start": 240,
+       "cancel": 30,
+       "fill": 0.6302
+      }
+     },
+     "pick": "REST"
+    },
+    {
+     "when": {},
+     "arms": {
+      "RIDE": null,
+      "FADE": null,
+      "MODEL_FADE": null,
+      "MOMENTUM": null,
+      "POT_OF_GOLD": null
+     },
+     "pick": "NO_BET"
+    }
+   ]
+  }
+ }
+}
