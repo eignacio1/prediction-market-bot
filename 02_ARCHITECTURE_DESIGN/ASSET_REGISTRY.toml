@@ -1913,10 +1913,10 @@ verdict = "passed"
 skills = []
 switch = ["PM_RESTING_ARM"]
 modules = []
-files = ["src/prediction_market_bot/decision_trees/arm_costs/resting.py"]
-readers = []
-result = "12_EXPLORATORY/resting_184/RESULT_W184_3.md"
-next = ["new games confirm it (shadow)", "the board runner logs the answer"]
+files = ["src/prediction_market_bot/decision_trees/arm_costs/resting.py", "scripts/resting_forward.py"]
+readers = ["scripts/run_nba_engine_props_shadow.py"]
+result = "12_EXPLORATORY/resting_forward_185/RESULT_W185_1.md"
+next = ["switch on and install the scorer (window)", "new games confirm it (EXP-NBAREST-001)"]
 
 [[built]]
 id = "rest_choices"

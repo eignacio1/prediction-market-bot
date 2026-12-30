@@ -1,0 +1,6 @@
+# BEGIN W185.1 NBA RESTING RECORD
+# EXP-NBAREST-001 (W185.1): the morning-after scorer of yesterday's declared resting NO orders. Public Kalshi reads and local files
+# only; appends exp_output/PREGAME_SHADOW_NBAREST/{fills,nights}.jsonl. No order. PAUSED in the registry until the operator approves
+# the named install task `resting_forward_install`. Once a day at 15:32 UTC, after the night's markets settle.
+32 15 * * * ( flock -n 9 || { printf '{"ts":"\%s","runner":"resting_forward","event":"SKIP_LOCKED","reason":"previous run still holding /tmp/resting_forward.lock"}\n' "$(date -u +\%FT\%TZ)" | tee -a /opt/prediction-market-bot/logs/t3_skips.jsonl > /dev/null; exit 0; }; cd /opt/prediction-market-bot && BOT_ENV=paper PYTHONPATH=/opt/prediction-market-bot/src:/opt/prediction-market-bot nice -n 10 /opt/prediction-market-bot/venv/bin/python scripts/resting_forward.py --run >> logs/resting_forward.log 2>&1 ) 9>/tmp/resting_forward.lock
+# END W185.1 NBA RESTING RECORD

@@ -189,6 +189,102 @@ def _c1_out_lookup(fc):
     return look
 
 
+def declare_resting(*, fc, pl, list_markets, ledger_dir: Path, run_id: str, now: datetime, sha: str, clock=None) -> dict:
+    """W185.1 / EXP-NBAREST-001: write tonight's declared resting NO orders, one per player, stat and game. No order is sent.
+    One :39 run (4h <= tip - minute < 5h). Returns counts; lists nothing when no scheduled game is due."""
+    from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name
+    from prediction_market_bot.decision_trees.arm_costs import resting as R
+    from prediction_market_bot.pregame_shadow.runner import book_fields, quote_fields
+    counts: dict = {}
+
+    def count(k):
+        counts[k] = counts.get(k, 0) + 1
+
+    if not any(R.due(t, now) for t in getattr(fc, "tips", {}).values()):
+        return {"no_game_due": 1}
+    games_of: dict = {}                                    # norm name -> {team code: [(date, box row)]}
+    for (team, name), rows in pl.items():
+        games_of.setdefault(norm_name(name), {}).setdefault(team, []).extend(rows)
+
+    def history(name, team, before):
+        by = games_of.get(name, {})
+        dates = [d for rows in by.values() for d, _ in rows]
+        if len(dates) != len(set(dates)):                  # two people share the name: the ticker's team only
+            by = {team: by.get(team, [])}
+        return [r for rows in by.values() for d, r in rows if d < before]
+
+    path = ledger_dir / "orders.jsonl"
+    seen = set()
+    if path.exists():
+        for line in path.read_text().splitlines():  # ledger-read-ok: one line per order, about 30 a night
+            o = json.loads(line)
+            seen.add((o["event_ticker"], norm_name(o["player"]), o["stat"]))
+    made = []
+    for _, series in CELLS:
+        ok, markets = list_markets(series)
+        if not ok:
+            count("list_failed")
+        groups: dict = {}
+        for m in markets:
+            t = F.parse_market_ticker(m.get("ticker", ""))
+            name = str(m.get("yes_sub_title") or "").split(":")[0].strip()
+            if t and name:
+                groups.setdefault((t["event_ticker"], t["stat"], name), []).append((m, t))
+        for (event, stat, player), pairs in groups.items():
+            kick = fc.kickoff_for_event(event)
+            if not kick or not R.due(kick[0], now):
+                continue
+            t = pairs[0][1]
+            if (event, norm_name(player), stat) in seen:
+                count("already_declared")
+                continue
+            past = history(norm_name(player), t["team"], t["game_date"])
+            if len(past) < R.MIN_GAMES:
+                count("fewer_than_3_games")
+                continue
+            mean = sum(r[stat] for r in past) / len(past)
+            m = R.pick_strike([m for m, _ in pairs], mean)
+            if m is None:
+                count("no_strike")
+                continue
+            q = quote_fields(m, now)
+            placed = datetime.fromisoformat(q["quote_ts_utc"]) if q["quote_ts_utc"] else (clock() if clock else datetime.now(timezone.utc))
+            cancel = kick[0] - timedelta(minutes=R.CANCEL_MINUTES)
+            if placed >= cancel:
+                count("too_late")
+                continue
+            try:
+                bid, ask = float(m.get("yes_bid_dollars")), float(m.get("yes_ask_dollars"))
+            except (TypeError, ValueError):
+                count("no_book")
+                continue
+            price = R.offer(bid, ask)
+            if price is None:
+                count("book_test_failed")
+                continue
+            try:                                           # kept for W185.2; the rule never reads it
+                f = fc.forecast(m["ticker"], now)
+                ours = f.p_yes if f is not None else None
+            except Exception:  # noqa: BLE001
+                ours = None
+                count("our_price_failed")
+            seen.add((event, norm_name(player), stat))
+            made.append({"run_id": run_id, "ts_utc": now.isoformat(), "quote_ts_utc": q["quote_ts_utc"], "ticker": m["ticker"],
+                         "event_ticker": event, "game_date": t["game_date"], "player": player, "stat": stat,
+                         "strike": m["floor_strike"] + 0.5, "mean_before": round(mean, 3), "games_before": len(past),
+                         "judged": stat in R.JUDGED, "side": "NO", "price": price, "yes_bid": bid, "yes_ask": ask,
+                         "spread": round(ask - bid, 4), **book_fields(m), "our_p_yes": ours, "tip_utc": kick[0].isoformat(),
+                         "tip_source": kick[1], "place_ts": placed.isoformat(), "cancel_ts": cancel.isoformat(),
+                         "rule_version": R.rule_version(), "code_sha": sha, "orders": False, "kelly_fraction": 0})
+    if made:
+        ledger_dir.mkdir(parents=True, exist_ok=True)
+        with path.open("a") as fh:
+            fh.write("".join(json.dumps(o, sort_keys=True) + "\n" for o in made))
+    counts["declared"] = len(made)
+    counts["declared_judged"] = sum(o["judged"] for o in made)
+    return counts
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default=str(ROOT / "data" / "raw" / "nba_props"))
@@ -338,8 +434,16 @@ def main(argv=None) -> int:
         for reason in fcv.skips.values():
             why[reason] = why.get(reason, 0) + 1
         print("V2 unpriced by reason:", why)
+    def _run_rest():      # W185.1 EXP-NBAREST-001 declared orders. PM_RESTING_ARM, default OFF. No order is sent
+        from prediction_market_bot.decision_trees.arm_costs import resting as R
+        if not R.enabled():
+            return
+        r_dir = ledger_dir.parent / "PREGAME_SHADOW_NBAREST" if not a.dry_run else ledger_dir / "nbarest"
+        print(f"REST ledger_dir={r_dir}", declare_resting(fc=fc, pl=pl, list_markets=ad.list_series_markets_raw,
+                                                          ledger_dir=r_dir, run_id=run_id, now=now, sha=code_sha(),
+                                                          clock=(lambda: now) if a.now else None))
     failures = []
-    for name, fn in (("C1", _run_c1), ("C2", _run_c2), ("S", _run_s), ("PAM5", _run_pam5), ("V2", _run_v2)):
+    for name, fn in (("REST", _run_rest), ("C1", _run_c1), ("C2", _run_c2), ("S", _run_s), ("PAM5", _run_pam5), ("V2", _run_v2)):
         try:        # W139.1 / GG-2035: one challenger raising must not silence the ones after it (C2 took S and PAM5 down with it)
             fn()
         except Exception:  # noqa: BLE001

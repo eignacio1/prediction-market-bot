@@ -219,6 +219,12 @@ TASKS: dict[str, str] = {
     "nba_engine_props_shadow_install": f"{PY} scripts/nba_engine_props_shadow_install.py install",
     "nba_engine_props_shadow_readback": f"{PY} scripts/nba_engine_props_shadow_install.py readback",
     "nba_engine_props_shadow_uninstall": f"{PY} scripts/nba_engine_props_shadow_install.py uninstall",
+    # W185.1 EXP-NBAREST-001: declared resting NO orders scored on real trades. No order. install needs the operator's approval by name
+    "resting_forward_run": f"systemd-run --scope -q -p MemoryMax=100M -p MemorySwapMax=0 env {PY} scripts/resting_forward.py --run",
+    "resting_forward_read": f"systemd-run --scope -q -p MemoryMax=100M -p MemorySwapMax=0 env {PY} scripts/resting_forward.py --read",
+    "resting_forward_install": f"{PY} scripts/resting_forward_install.py install",
+    "resting_forward_readback": f"{PY} scripts/resting_forward_install.py readback",
+    "resting_forward_uninstall": f"{PY} scripts/resting_forward_install.py uninstall",
     "props_arm_orders_install": f"{PY} scripts/props_arm_orders_install.py install",
     "engine_orders_replay_read": f"systemd-run --scope -q -p MemoryMax=250M -p MemorySwapMax=0 env {PY} scripts/engine_orders_replay.py",  # W167.1, read-only, COUNTS ONLY (no outcome field): re-routes logged board challenger rows per sport x family x arm
     "engine_arm_orders_install": f"{PY} scripts/engine_arm_orders_install.py install",  # W167.1, operator approved by name (DECISION_LOG 2026-12-22); the window runs it

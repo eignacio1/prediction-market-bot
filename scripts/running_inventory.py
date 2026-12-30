@@ -73,7 +73,7 @@ SWITCHES: dict[str, dict] = {
     "PM_PAPER_STAKE": dict(kind="logging_key", phase="post_incident", gate="switch", text="W177.4 default OFF: paper_stake_usd / why / evidence step on arm-order log rows, sized by forward-look evidence; no order reads it, placed stake unchanged, Kelly 0", defined_in="src/prediction_market_bot/c4_risk_engine/paper_stake.py", evidence=None),
     "PM_ARM_COST_TABLE": dict(kind="logging_key", phase="post_incident", gate="switch", text="W166.3 default OFF: attaches the frozen arm-cost row (backfilled taker cost, fill share, evidence id) to the Route; annotation only, no tree / side / size change; table is empty until exec_backfill_net_read has run", defined_in="src/prediction_market_bot/decision_trees/arm_costs/__init__.py", evidence=None),
     "PM_RESTING_ARM": dict(kind="logging_key", phase="preparation", gate="switch",
-                           text="W184.3 default OFF: a NBA points or threes unders row may carry a rest-a-NO-bid answer beside its choice; no order; no runner calls it yet",
+                           text="W185.1 default OFF: the hourly NBA props run writes declared resting NO orders (EXP-NBAREST-001) and board player rows carry a resting answer; no order",
                            defined_in="src/prediction_market_bot/decision_trees/arm_costs/resting.py", evidence=None),
     "PM_REST_TREE": dict(kind="logging_key", phase="preparation", gate="switch",
                          text="W185.2 default OFF: a NBA player-prop row may carry the rest choices file's pick beside the simple rule's; no order; no runner calls it yet",
