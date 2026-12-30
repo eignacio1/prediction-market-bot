@@ -1,0 +1,16 @@
+
+season ending 2025: 2522 team-games, 51% with load > 0.97; rows cover 0.981 of the team's real points
+        load  teams  players  sum exp min  sum real min  sum price  real pts  stand-in  price/real  price at real min
+      <=0.90    777      9.4        201.2         231.4       87.9     106.5     113.0       0.826               99.8
+   0.90-0.97    471      9.9        228.3         237.3      106.0     110.6     113.2       0.959              110.2
+   0.97-1.05    622     10.3        239.5         238.1      114.4     113.2     113.3       1.010              114.4
+       >1.05    652     11.3        260.3         238.8      127.2     116.0     113.7       1.096              118.6
+  all: sum of expected minutes 231.0 against 236.1 played (a team plays 240); sum price 108.0, real 111.4, price at real minutes 110.2
+
+season ending 2027: 1062 team-games, 49% with load > 0.97; rows cover 0.972 of the team's real points
+        load  teams  players  sum exp min  sum real min  sum price  real pts  stand-in  price/real  price at real min
+      <=0.90    311      9.3        201.5         225.9       90.5     105.0     113.2       0.862              100.5
+   0.90-0.97    235     10.0        226.3         233.1      106.4     109.0     113.5       0.976              109.7
+   0.97-1.05    283     10.5        238.1         236.6      113.4     110.0     112.5       1.031              113.5
+       >1.05    233     11.2        255.7         237.4      125.6     113.6     113.1       1.106              118.1
+  all: sum of expected minutes 228.6 against 232.9 played (a team plays 240); sum price 107.8, real 109.1, price at real minutes 109.9
