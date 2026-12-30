@@ -287,3 +287,43 @@ def test_index_is_pushed_after_every_proven_upload(w, tmp_path):
     assert w.pull(commit=True) == 0
     shown = subprocess.run(["git", "-C", str(origin), "show", "main:server_backup/last_good.json"], capture_output=True, text=True).stdout
     assert json.loads(shown)["last_complete_utc"]
+
+
+# --------------------------------------------------------------------------------------------------------------- sealed, held back out loud
+SEALED = ("data/shadow/nhl_settled/a.jsonl", "exp_output/X/settled/b.jsonl", "exp_output/Sealed_x/c.json", "exp_output/X/x_settled.jsonl")
+
+
+def put_sealed(box):
+    for rel in SEALED:
+        (box / rel).parent.mkdir(parents=True, exist_ok=True)
+        (box / rel).write_text("SECRET-RESULT\n")
+
+
+def test_sealed_names_are_held_back_and_counted_and_the_order_log_is_still_copied(w, capsys):
+    put_sealed(w.box)
+    assert w.pull() == 0
+    state, out = sb.State(w.d), capsys.readouterr().out
+    assert LOG in state.files and w.back(LOG)[0] == (w.box / LOG).read_bytes()
+    assert not [r for r in state.files if sb.lc.is_sealed(r)]
+    assert "HELD BACK, sealed: 6 files in 6 folder(s)" in out                         # these four and the two the made-up server always has
+    for rel in SEALED:
+        assert f"     1  {os.path.dirname(rel)}/\n" in out
+    assert "SECRET-RESULT" not in out and "x_settled.jsonl" not in out
+    assert "compute_again 1, secret 2, symlink 1" in out                               # nothing is left out without a number
+    assert state.good["held_back"]["held"] == {"sealed": 6, "compute_again": 1, "secret": 2, "symlink": 1}
+
+
+def test_a_sealed_file_is_refused_even_when_asked_for_by_name(w):
+    put_sealed(w.box)
+    for rel in SEALED:
+        with pytest.raises(SystemExit, match="REFUSED"):
+            sb.lc.resolve(w.box, rel)
+
+
+def test_an_older_reader_on_the_server_cannot_get_a_sealed_file_past_us(w, monkeypatch, capsys):
+    rows_ = [{"rel": r, "size": 1, "mtime_ns": 1} for r in (*SEALED, LOG)]
+    old = "import sys, json; [print(json.dumps(x)) for x in %r]" % (rows_ + [{"end": len(rows_)}])
+    got, held = sb.listing([sys.executable, "-c", old])
+    sb.say_held(held)
+    out = capsys.readouterr().out
+    assert [x["rel"] for x in got] == [LOG] and "sealed: 4 files" in out and "older" in out

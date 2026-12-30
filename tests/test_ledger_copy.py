@@ -115,6 +115,23 @@ def test_outcomes_and_sealed_tables_never_leave(tmp_path):
     assert list(lc.load_manifest(dest)["files"]) == ["exp_output/SOMETHING_NEW/rows.jsonl"]     # unknown folder = copied
 
 
+@pytest.mark.parametrize("rel,sealed", [
+    ("data/shadow/nhl_settled/a.jsonl", True), ("exp_output/X/settled/a.jsonl", True), ("exp_output/Sealed_x/a.json", True),
+    ("exp_output/X/x_settled.jsonl", True), ("exp_output/X/SETTLED.JSONL", True),
+    ("logs/arm_orders/orders.jsonl", False), ("exp_output/PREGAME_SHADOW/NFL.jsonl", False), ("logs/settle_run.jsonl", False)])
+def test_one_sealed_rule(rel, sealed):
+    assert lc.is_sealed(rel) is sealed
+    assert lc.classify(rel) == ("sealed" if sealed else "copy")
+
+
+def test_the_rule_is_written_once():
+    import ast
+    d = Path(__file__).resolve().parents[1] / "scripts"
+    made = {n: [f.name for f in ast.walk(ast.parse((d / n).read_text())) if isinstance(f, ast.FunctionDef) and f.name == "is_sealed"]
+            for n in ("ledger_copy.py", "data_store.py", "server_backup.py", "copies.py", "price_keep.py")}
+    assert {n for n, f in made.items() if f} == {"ledger_copy.py"}
+
+
 def test_a_missed_copy_is_an_alarm(tmp_path):
     root, dest = tmp_path / "box", tmp_path / "copy"
     assert lc.status(dest)[0] is False

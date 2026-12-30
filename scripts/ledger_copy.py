@@ -9,7 +9,7 @@
   status  --dest DIR                         age of the last complete pull; exit 1 when a copy is missed
 
 Nothing is deleted: a changed source replaces the copy only when the new content begins with the old; otherwise the old copy is renamed and kept.
-Never copied: secrets (by name and by content), symlinks, settled outcomes, exp_output/sealed. See 12_EXPLORATORY/second_copy_184/SPEC.md.
+Never copied: secrets (by name and by content), symlinks, anything sealed (is_sealed, below). See 12_EXPLORATORY/second_copy_184/SPEC.md.
 Stdlib only; the box runs it as it is.
 """
 from __future__ import annotations
@@ -40,18 +40,27 @@ SECRET_DIRS = {"secrets", "vault", "credentials", ".ssh"}
 SECRET_NAMES = (".env", ".env.*", "*.env", "*.pem", "*.key", "*.p12", "*.pfx", "id_rsa*", "id_ed25519*", "*secret*", "*credential*",
                 "*token*", "*apikey*", "*api_key*", "*private_key*")
 FETCH_AGAIN = ("exp_output/KALSHI_HISTORY/", "exp_output/NBA_EVENTS/", "exp_output/NHL_EVENTS/", "exp_output/NFL_EVENTS/")
-NOT_COPIED = ("secret", "fetch_again", "compute_again", "symlink")
+NOT_COPIED = ("secret", "sealed", "fetch_again", "compute_again", "symlink")
+SEALED_WORDS = ("settled", "sealed")
+
+
+def is_sealed(rel: str) -> bool:
+    """The one rule for results nobody may open early: any folder or file with "settled" or "sealed" anywhere in its name, upper or lower case.
+    The server backup holds these back; the Mac data tool (data_store.py) puts them in its SEALED pack. Never write a second copy of it."""
+    return any(w in rel.lower() for w in SEALED_WORDS)
 
 
 def classify(rel: str) -> str:
-    """'copy' | 'fetch_again' | 'compute_again' | 'secret'. Unknown paths are copied."""
+    """'copy' | 'sealed' | 'fetch_again' | 'compute_again' | 'secret'. Unknown paths are copied."""
     parts = rel.split("/")
     name = parts[-1].lower()
     if SECRET_DIRS & {p.lower() for p in parts[:-1]} or any(fnmatch.fnmatch(name, g) for g in SECRET_NAMES):
         return "secret"
+    if is_sealed(rel):
+        return "sealed"
     if rel.startswith(FETCH_AGAIN):
         return "fetch_again"
-    if "settled" in parts[:-1] or rel.startswith("exp_output/sealed/") or (rel.startswith("logs/") and name.endswith(".log")):
+    if rel.startswith("logs/") and name.endswith(".log"):
         return "compute_again"
     return "copy"
 

@@ -374,6 +374,21 @@ def test_secrets_are_held_and_sealed_rows_go_in_their_own_pack(w):
     assert sorted(p.name.startswith(ds.SEALED) for p in (w.t / "r").iterdir()) == [False, True]
 
 
+def test_sealed_by_name_goes_in_the_sealed_pack(w):
+    d = w.data / "blocks/b/files"
+    hidden = ("nhl_settled/a.jsonl", "settled/a.jsonl", "Sealed_x/a.json", "x_settled.jsonl")
+    for rel in (*hidden, "logs/arm_orders/orders.jsonl"):
+        (d / rel).parent.mkdir(parents=True, exist_ok=True)
+        (d / rel).write_text(rel)
+    (w.data / "upload_on").touch()
+    assert ds.upload(w.data, Remote(w.t / "r"))["proven"] == 5
+    packs = {}
+    for p in (w.t / "r").iterdir():
+        with tarfile.open(p) as t:
+            packs[p.name.startswith(ds.SEALED)] = {n.split("/files/")[1] for n in t.getnames()}
+    assert packs == {True: set(hidden), False: {"logs/arm_orders/orders.jsonl"}}
+
+
 def test_launcher_output_is_what_wave_186_reads(w):
     out = w.launch("w186-1-nfl-playoffs").stdout
     c = out.split("path   : ")[1].splitlines()[0]
