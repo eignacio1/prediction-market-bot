@@ -12,7 +12,8 @@
 6. **Alarm:** the health scan reads `last_good.json`. It is red when the last complete backup is over 48 hours old, the last good restore is over 9 days old, or a file was skipped. A failed job also emails the repo owner.
 
 The server is read only from 8 PM to 8 AM Pacific. Both ends check the clock; near 8 AM the job stops and goes on the next night.
-What is copied is `ledger_copy.py`'s rule: never secrets, settled results or sealed tables. Event feeds and `KALSHI_HISTORY` are not copied (they can be fetched again).
+What is copied is `ledger_copy.py`'s rule: never secrets, and never anything sealed: any folder or file with "settled" or "sealed" anywhere in its
+name (`is_sealed`, the one rule, also used by the Mac data tool). Every run prints how many files it held back and the sealed folders' names. Event feeds and `KALSHI_HISTORY` are not copied (they can be fetched again).
 
 ## Tested (nothing touched the real server or GitHub)
 - 23 tests on made-up files: growing, rewritten, shortened, half-written and removed files; damaged upload; lost upload; broken connection; key inside a record; 8 AM stop.

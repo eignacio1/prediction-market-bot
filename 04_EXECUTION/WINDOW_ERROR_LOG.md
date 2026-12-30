@@ -1078,3 +1078,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W201 - 2026-12-30 (SW-12) - the Mac cleanup was merged without a run on the Mac's git
 - **What:** 15 tests of `test_copies.py` failed on Earl's Mac at 1 AM. The window guessed at the open-file check and let the switch-on go ahead; the cause was an older git refusing one option. No copy could be cleaned up, and nothing was lost.
 - **Fix:** one line, plus a test. A failure on the machine the tool is for is read (its error text) before the tool is switched on.
+
+## W202 - 2026-12-30 (SW-12) - main went out with one failing test
+- **What:** turning on `PM_RESTING_ARM` broke an older test that lists the live switches. Prepush did not run it, the window pushed straight to main and did not read a full test run after; the cleanup window's #981 hit it at 10 AM.
+- **Fix:** test updated; it now runs in every prepush. After a push to main that changes `deploy/`, the window runs the tests that read that file.
