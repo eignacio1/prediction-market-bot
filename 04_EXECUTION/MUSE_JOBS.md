@@ -1,7 +1,7 @@
 # Muse job board
 
 From Earl. This page is the one list of Muse's big jobs. 
-Board version: 4 (2026-12-29)
+Board version: 5 (2026-12-29)
 
 ## STANDING ORDERS (these replace anything earlier, also in chat)
 A. STOP these daily jobs now, because the sites' terms forbid them (your job T): NBA lineups (RotoWire), NHL goalies (Daily Faceoff), NBA referees
@@ -28,10 +28,10 @@ D. At the end of every run add one line to STATUS.md: `BOARD <version> | job | r
 - THERE IS NO PAGE LIMIT AND NO STOP ON THURSDAY. This replaces every earlier limit. Earl wants your usage spent: work until the usage runs out.
   Never slow down, shorten a job or skip rows to save usage. When it runs out mid-job, the next run continues from the last saved row.
 - Work in lanes. If you can run jobs side by side, run one job from each lane at once, in the order shown. If you cannot, take them in the order on this page.
-  LANE 1 (hockey players): P, Q, N. LANE 2 (all sports): F, S, K. LANE 3 (hockey teams): R.
+  LANE 1: F, then S. LANE 2: R. LANE 3: K, then W and L when they appear on this page.
 - Save at least every 25 rows, so that nothing is lost when the usage runs out.
 
-## The questions used by jobs P, Q and N
+## The questions used by player-absence jobs
 Each row says a player did not play from `game_claimed_missed` on, and that his last game before it was `last_played`. Some rows are wrong on purpose:
 he played that night. For every row: what is the EARLIEST day you can show the public knew he would be out?
 1. Sort by player and open each player's page once. One page answers all his rows. If the name opens the wrong person, use the hockey player's page.
@@ -63,26 +63,12 @@ One row per page: need, site, page_url, terms_url, terms_say (ALLOWED, FORBIDDEN
 updates_how_often, shows_time_posted (true or false), fields_shown, old_days_reachable (true or false), checked_at_utc.
 File: sources/allowed-pages-2026-12.jsonl. Do not collect any data from these pages. Then write in STATUS.md, for each need, the best page whose terms do not forbid it.
 
-## JOB P: hockey skaters out THIS season (87 rows, about 75 players)
-Rows: https://raw.githubusercontent.com/eignacio1/prediction-market-bot/main/12_EXPLORATORY/muse_nhl_184/MUSE_NHL_NOW_ROWS.csv
-Folder: backfill/nhl/absences/. File: job-p-2026-27.jsonl.
-Check after the first 20 ids: if fewer than 6 are CONFIRMED with a first_date, stop job P, say what was missing, and go to job Q.
-
-
-## JOB Q: hockey GOALIES out, this season and the last four (454 rows, about 99 goalies)
-Rows: https://raw.githubusercontent.com/eignacio1/prediction-market-bot/main/12_EXPLORATORY/muse_nhl_184/MUSE_GOALIE_ROWS.csv
-A goalie can be healthy and on the bench. Then the page usually says nothing: that is NOT_FOUND, not CLAIM_WRONG.
-Folder: backfill/nhl/goalie-absences/. One file per season, newest first: job-q-2026-27.jsonl, job-q-2025-26.jsonl, job-q-2024-25.jsonl, job-q-2023-24.jsonl,
-job-q-2022-23.jsonl.
-Check after 2026-27 and 2025-26: if fewer than 25 percent of their rows are CONFIRMED, stop job Q and go to job N.
-
-## JOB N: hockey skaters out, the last four seasons (576 rows)
-Rows: https://raw.githubusercontent.com/eignacio1/prediction-market-bot/main/12_EXPLORATORY/muse_nhl_184/MUSE_NHL_ROWS.csv
-Do the 20 rows with part = A first: part-a.jsonl. If 8 or more are CONFIRMED with a first_date, go on to part B. If fewer, stop job N and say what was missing.
-Folder: backfill/nhl/absences/. Files, newest season first: part-b-2025-26.jsonl, part-b-2024-25.jsonl, part-b-2023-24.jsonl, part-b-2022-23.jsonl.
-Reuse the pages you already read in job P.
+## JOBS P, Q AND N: CANCELLED (2026-12-29)
+Do not start or continue them. Your test of job N was right: the pages do not mention short absences. Keep part-a.jsonl. A better list of long absences only is
+being tested and comes back as jobs W (football) and L (hockey).
 
 ## JOB K: every coach who changed during a season (about 60 pages)
+We checked the season pages: the tables are there.
 For NFL, NBA, NHL and MLB, seasons 2016 to now: every head coach or manager who left while the season was being played.
 Start from each season's own Wikipedia page (section "Coaching changes" or "Managerial changes"); use the coach's page only for a missing date.
 One row each: sport, season, team, outgoing_coach, last_game_coached, announced_date, how (fired, resigned, health, other), incoming_coach, interim (true or
