@@ -12,6 +12,9 @@
 # from a freshly-fetched origin/main. Two sessions launched this way have
 # physically separate checkouts — one cannot clobber the other's files.
 #
+# 2026-12-29 (operator, Mac storage): one named copy per block, at most 20. scripts/copies.py makes it under a lock, after it has saved and
+# removed finished copies (PR merged or closed, idle 6 h). Data goes in the data folder (scripts/data_store.py), never only in a copy.
+#
 # USAGE:  scripts/new_session_worktree.sh "short-focus-slug"
 # EXAMPLE: scripts/new_session_worktree.sh gg095-brier-ladder
 # ============================================================================
@@ -24,12 +27,6 @@ cd "$REPO_ROOT"
 SLUG="${1:-session}"
 SLUG="$(printf '%s' "$SLUG" | tr '[:upper:] ' '[:lower:]-' | tr -cd '[:alnum:]-' | cut -c1-40)"
 [ -n "$SLUG" ] || SLUG="session"
-STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
-BRANCH="session/${STAMP}-${SLUG}"
-
-WT_PARENT="$(dirname "$REPO_ROOT")/PM-worktrees"
-WT_PATH="${WT_PARENT}/${STAMP}-${SLUG}"
-
 echo "==> Fetching origin/main + sibling session branches (isolation always starts from a fresh base) ..."
 # GG-199: a single-branch `fetch origin main` left this worktree's ref namespace
 # blind to sibling session/* branches pushed by concurrent sessions (T-478 lost a
@@ -37,15 +34,11 @@ echo "==> Fetching origin/main + sibling session branches (isolation always star
 # worktree can resolve a sibling branch without a manual wide fetch.
 git fetch --quiet origin main '+refs/heads/*:refs/remotes/origin/*'
 
-mkdir -p "$WT_PARENT"
-echo "==> Creating isolated worktree"
-echo "    path   : $WT_PATH"
-echo "    branch : $BRANCH  (from origin/main)"
-# 2026-12-29 (operator, Mac 98% full): a copy leaves out two old survey folders (about 100 MB) that no test or running job reads.
-# A block that needs them:  git sparse-checkout disable
-git worktree add --no-checkout -b "$BRANCH" "$WT_PATH" origin/main >/dev/null
-git -C "$WT_PATH" sparse-checkout set --no-cone '/*' '!/exp_output/PHASE0_SURVEY/' '!/exp_output/EXP-031-MKT-EFF-SURVEY/'
-git -C "$WT_PATH" checkout -q "$BRANCH"
+# A copy leaves out two old survey folders (about 100 MB) that no test or running job reads. A block that needs them:  git sparse-checkout disable
+RESULT="$(mktemp)"; trap 'rm -f "$RESULT"' EXIT
+python3 "$SCRIPT_DIR/copies.py" launch "$SLUG" --result "$RESULT"
+WT_PATH="$(sed -n 1p "$RESULT")"
+BRANCH="$(sed -n 2p "$RESULT")"
 
 cat <<EOF
 

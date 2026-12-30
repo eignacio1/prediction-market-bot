@@ -18,6 +18,8 @@ apply as always. Anything a script enforces is not repeated here.
 
    Verify these in `HYPOTHESIS_DOCTRINE.md`. A frozen test is never changed.
 4. **Data pulls:** 60 minutes at most in-session. Anything longer runs as a resumable box key.
+   Data git does not hold goes in the data folder, never only in your copy: `python3 scripts/data_store.py path <rel>` says where. A finished copy is
+   removed 6 idle hours after its PR closes; what it still holds is saved to `PM-data/blocks/<copy>` first (`scripts/copies.py`).
 5. **Files:** edit only the files your block owns (the wave header's table). On a shared file, keep the other blocks' parts. Merge main
    INTO your branch before the push. Never force-push, `git add -A` or `stash`.
 6. **Unchanged:** challenger only; Kelly 0; no real capital; the window installs; a new `PM_*` switch is classified in

@@ -19,12 +19,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(HERE.parent))
+sys.path.append(str(ROOT / "scripts"))
+import data_store  # noqa: E402
 from _fence import safe_out  # noqa: E402
 from prediction_market_bot.quant import money, retro_route as rr  # noqa: E402
 from prediction_market_bot.quant.inference import benjamini_hochberg  # noqa: E402
 
-ENGINE = Path("/Users/earlignacio/Documents/Claude/Projects/PM-worktrees/w800-mlb-board-draws/"
-              "12_EXPLORATORY/mlb_engine/w160_3/_cache/w160_3_base_2000.parquet")
+ENGINE = data_store.path("12_EXPLORATORY/mlb_engine/w160_3/_cache/w160_3_base_2000.parquet")
 STORE = Path.home() / "mlb_store/tables/games.parquet"
 SPLIT, NOW = "2026-07-15", datetime(2026, 12, 23, tzinfo=timezone.utc)
 RNG = np.random.default_rng(1733)
