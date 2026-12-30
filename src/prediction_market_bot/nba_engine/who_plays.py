@@ -345,8 +345,10 @@ def compose(game: Mapping, prior: Mapping, tonight: Mapping, as_of: datetime, ta
     model = B.MeansModel(V2Params(**game["params"]), Centers(game["centers"]), None)
     if game.get("n"):
         model = replace(model, n_draws=game["n"])
-    if game.get("one_minutes"):                        # W186.3, PM_NBA_SETTLED_FORM
+    if game.get("one_minutes"):                        # W186.3 PM_NBA_SETTLED_FORM, W187.1 PM_NBA_TRIM_CENTRE
         model = replace(model, joint=replace(model.joint, blow_center=True))
+    if game.get("three_floor"):                        # W187.1 PM_NBA_THREE_FLOOR
+        model = replace(model, joint=replace(model.joint, three_floor=True))
     return inp, model, meta
 
 

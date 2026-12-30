@@ -182,6 +182,8 @@ def build_game_draws(inp: GameInputs, model: MeansModel, joint_version: str = J.
     if joint_version != J.DEFAULT_VERSION:
         stamp["joint_version"] = joint_version
     stamp["mean_margin_total"] = f"{m:.4f} / {t:.4f}"
+    if J.trim_centred():                  # W187.1: minutes each price used, and the mean the game drew (no " @ ": not a point-in-time input)
+        stamp[J.MINUTES_STAMP] = J.minutes_stamp({"home": (inp.home_names, ros_h, jd["home"]), "away": (inp.away_names, ros_a, jd["away"])})
     if inp.usual_pts is not None:
         stamp["players_follow_game"] = f"{FG.VERSION} {FG.ratio(ros_h.team_mean_pts, inp.usual_pts[0]):.3f} / {FG.ratio(ros_a.team_mean_pts, inp.usual_pts[1]):.3f} @ {inp.as_of.isoformat()}"
         if inp.pace is not None:

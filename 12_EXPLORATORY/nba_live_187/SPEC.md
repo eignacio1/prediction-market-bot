@@ -34,3 +34,15 @@ Measure the peak and what is loaded before game one; load less. Every written ro
 
 ## Truth check
 100 matched quotes re-checked by hand: box stat against the listing's `floor_strike` and settlement.
+
+## Threes: the correction (added 2026-12-30, fit seasons only, before the judge)
+
+- `threes_diag.py`: the price's own threes are not high on 2021-22 to 2024-25 (said - happened -0.025). The "0.03 to 0.06 high" in the
+  184 rows comes from the star-out increment in that judge, which the live price does not carry. No correction to the price.
+- `draw_diag.py`: the shared game's threes run LOW (-0.137 centred, -0.154 trimmed; price -0.025), because threes are drawn from
+  whole threes of points (points // 3).
+- Correction: the existing `three_floor` (keeps each player's three-point rate through the round-down), on its own switch
+  `PM_NBA_THREE_FLOOR`. `floor_diag.py`, 102,403 player-games: threes squared miss 1.5440 to 1.5239, change -0.0201 [-0.0220, -0.0183];
+  stars -0.0104 [-0.0158, -0.0050]; every fit season better; said - happened -0.137 to -0.023. Chosen.
+- The judge's "new" arm is therefore centred trim + three_floor. Turning it on shifts the draw's random stream, so rebounds and assists
+  differ by draw noise only.
