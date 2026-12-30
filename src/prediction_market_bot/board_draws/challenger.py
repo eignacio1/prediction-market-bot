@@ -34,6 +34,7 @@ from prediction_market_bot.board_draws import own_centre as OC
 from prediction_market_bot.board_draws import price as P
 from prediction_market_bot.decision_trees import one_machine as OM
 from prediction_market_bot.decision_trees import reasons as R
+from prediction_market_bot.decision_trees.arm_costs import fresh as FRESH
 from prediction_market_bot.decision_trees.leaf_map import DeltaSplits
 from prediction_market_bot.decision_trees.router import Evidence, Situation, route, route_dual, route_record
 
@@ -152,11 +153,18 @@ def _choices(sport: str):
     return OM.load_choices(sport)
 
 
+@lru_cache(maxsize=4)
+def _fresh_choices(sport: str):
+    """W185.5, behind PM_FRESH_WORTH (default OFF): the same file with each arm's worth moved by its own settled nights."""
+    return FRESH.today(_choices(sport), sport)
+
+
 def cell_choice(row: Mapping, leg, mid: Optional[float]) -> Optional[dict]:
     """The cell's own choice for a player or hockey team-total row; None for every other row (game lines are 183.2's)."""
     if mid is None or not (leg.kind == "player" or row.get("market_type") == "NHL_TEAM_TOTAL"):
         return None
-    return OM.choose(_choices(leg.sport), str(row.get("market_type")), str(row.get("band")), {"price": mid})
+    doc = _fresh_choices(leg.sport) if FRESH.enabled() else _choices(leg.sport)
+    return OM.choose(doc, str(row.get("market_type")), str(row.get("band")), {"price": mid})
 
 
 def prop_decision(row: Mapping, leg, p: Optional[float], prev_mid: Optional[float] = None) -> dict:
