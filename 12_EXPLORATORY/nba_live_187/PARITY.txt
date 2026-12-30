@@ -1,0 +1,6 @@
+placeholder 12-28: walk's expected minutes and price (mean), points and threes
+nikola jokic         games 37  season 23.24 in 35.62  min_if 33.27  price points 19.86  threes 1.16
+jamal murray         games 36  season 26.50 in 35.67  min_if 34.11  price points 26.33  threes 3.10
+donovan mitchell     games 39  season 25.36 in 34.28  min_if 34.94  price points 22.68  threes 3.11
+devin booker         games 39  season 27.46 in 35.31  min_if 35.43  price points 29.90  threes 2.27
+stephen curry        games 25  season 28.96 in 29.20  min_if 29.84  price points 28.93  threes 4.74
