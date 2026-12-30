@@ -9,3 +9,12 @@ Removes only: the two throwaway `-storage-proof` copies, and the approved copies
 5. The approved copies that were skipped as "a process is inside": for each print the process (`lsof -a -d cwd -Fpcn`). Do not stop any process. Where nobody is inside, remove as before: leftovers
    moved aside, last commit checked against GitHub or a saved branch, then plain `git worktree remove`. Skip anything in doubt.
 6. Report: free space before and after, what grew, how many copies are left, what fills the scratch, what was skipped and why.
+
+# Part 2: approved by Earl 2026-12-30 08:10 PT ("Yes I approve"). Only after steps 1 to 6. For the AUDIT terminal.
+Names and proof: `claude/MAC_STORAGE_STATUS_2026-12-29.md` in Earl's project (the cleanup window's page) and `04_EXECUTION/MAC_STORAGE/` here. Cannot see the exact names? Stop and ask; never guess.
+Before each one: nobody inside, nothing changed in the last 24 h, proof still true. Copies: leftovers moved aside, then plain `git worktree remove`. Never --force. Skip anything in doubt.
+7. `merged2` (scratch) and `PM-scratch`. 0.7 GB.
+8. The 6 copies whose data is in the data folder: compare each file's sha256 with the data folder once more, and grep main for any script that still reads the copy. 2.7 GB.
+9. The unpacked price files that have a .gz twin: unpack the twin to a stream, match sha256, then remove that one unpacked file. Keep every .gz, every file without a twin, and the last 3 days. 5.0 GB.
+10. The 27 row 3 copies, ONLY after OFFLOAD has reported its last upload as proven. 8.3 GB.
+11. Report: removed, skipped and why, free space before and after.
