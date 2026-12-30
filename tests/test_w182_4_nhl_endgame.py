@@ -34,8 +34,14 @@ def test_same_seed_same_draws():
     assert np.array_equal(a.home, b.home) and np.array_equal(a.away, b.away)
 
 
-def test_player_pairs_stay_refused_on_these_draws():
-    assert BD.ENDGAME_MODEL_ID not in PR.NHL_SHAPE_MODEL_IDS
+def test_player_pairs_price_on_these_draws_only_for_the_measured_kinds():
+    """W186.2 measured the links on the end-game draws (RESULT_W186_2.md): the three kinds hold; saves, periods and assists stay refused."""
+    from tests.test_w181_3_nhl_shape import _skater
+
+    assert PR.refused_together([_skater("home", "A"), _skater("home", "B")], BD.ENDGAME_MODEL_ID) is None
+    for other in (_skater("away", "G", "saves"), _skater("home", "B", "assists"), _skater("home", "A", "goals")):
+        assert PR.refused_together([_skater("home", "A"), other], BD.ENDGAME_MODEL_ID) == PR.NHL_PLAYER_COMBO
+    assert PR.refused_together([_skater("home", "A"), _skater("home", "B")], BD.MODEL_ID) == PR.NHL_PLAYER_COMBO
 
 
 def test_the_switch_changes_the_draws_and_off_is_the_old_path(monkeypatch):

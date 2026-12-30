@@ -102,7 +102,8 @@ def price_leg(g: GameDraws, leg: Leg, w=None) -> dict:
 NHL_PLAYER_COMBO = "nhl_player_combo_gg2155"
 
 
-NHL_SHAPE_MODEL_IDS = frozenset({"nhl_engine_board_draws_shape_v2"})   # board_draws_v1.SHAPE_MODEL_ID
+# draws whose links were measured: board_draws_v1.SHAPE_MODEL_ID (W181.3) and ENDGAME_MODEL_ID (W186.2, RESULT_W186_2.md); each exists only with its default-OFF switch on
+NHL_SHAPE_MODEL_IDS = frozenset({"nhl_engine_board_draws_shape_v2", "nhl_engine_board_draws_endgame_v1"})
 NHL_PASSED_PAIRS = frozenset({"teammates", "opponents", "skater_team"})   # W181.3: links inside their 2025-26 range (RESULT_W181_3.md)
 NHL_LINK_LAYER = "nhl_engine_player_layer_usage_v2"   # the player layer those links were measured with; on any other, legs stay refused
 
@@ -122,8 +123,8 @@ def _nhl_pair_kind(x: Leg, y: Leg) -> Optional[str]:
 
 
 def refused_together(legs: Sequence[Leg], model_id: str = "") -> Optional[str]:
-    """Why these legs of ONE game may not be priced together, or None. NHL legs with a player leg among them price together only on shape draws
-    (``PM_NHL_SHAPE_V2``, with the measured player layer) and only when every pair holding a player is a passed kind (GG-2155). Goalie saves are drawn apart from the goals: never."""
+    """Why these legs of ONE game may not be priced together, or None. NHL legs with a player leg among them price together only on measured draws
+    (``PM_NHL_SHAPE_V2`` or ``PM_NHL_ENDGAME``, with the measured player layer) and only when every pair holding a player is a passed kind (GG-2155). Goalie saves are drawn apart from the goals: never."""
     nhl = [l for l in legs if l.sport == "nhl"]
     if len(legs) < 2 or not any(l.kind == "player" for l in nhl):
         return None

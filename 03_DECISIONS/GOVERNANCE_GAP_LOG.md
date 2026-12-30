@@ -2109,6 +2109,7 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** the box `.env` names the old Muse folder (`NHL_MUSE_DIR`), which resolves to the pinned H-DEPTH-NHL-1 files (newest goalie file 12-08), so today's goalie reads never reach the board price. Inferred from the code, DECISION_LOG W153.5 / W160.6 and the `.env` key list of 12-23; not read on the box.
 **Fix:** the board source reads `vendored_dir("nhl", kind="goalies")`; do not move `NHL_MUSE_DIR` (the frozen test reads it). `box_sources.py` was not W181.7's file.
 **Close when:** a box row shows an NHL board price using a same-day goalie file.
+**W186.2, 12-29:** the board code reads the file; the schedule does not let it arrive (passes 07:05Z and 14:30Z, first file slot 16:00Z). Dry on the 12-19 slate: 0 of 9 games named at 14:30Z, 6 of 6 open at 22:30Z. Stays OPEN until a pass runs after the file lands. `12_EXPLORATORY/nhl_whole_186/RESULT_W186_2.md`.
 
 ### GG-2189 — the NFL correction `w166_2_nfl_a` overshoots receiver-pair links about tenfold
 **Status:** OPEN · **Severity:** MEDIUM

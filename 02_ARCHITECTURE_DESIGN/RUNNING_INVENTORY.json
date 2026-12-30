@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T04:13:17Z",
+ "generated": "2026-12-30T07:42:26Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 108,
+ "pm_keys_found": 109,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
@@ -4857,6 +4857,19 @@
    "config_line": "PM_NHL_PLAYER_USAGE unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
    "text": "W180.5 default OFF (challenger only): NHL player draws take position-specific rates, role and power-play share from recent shifts, and who assists whom; needs PM_NHL_PLAYER_DRAWS and shifts in the store; Kelly 0, no orders"
+  },
+  {
+   "id": "switch:PM_NHL_SOURCE_STAMP",
+   "kind": "logging_key",
+   "phase": "incident",
+   "sport": "NHL",
+   "evidence": null,
+   "built_on": "2026-12-15",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/nhl_engine/board_draws_v1.py",
+   "config_line": "PM_NHL_SOURCE_STAMP unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W186.2 default OFF: every NHL board-draws row names the goalie file it read and its age, and says whether absences came from an injury file or are unknown (GG-2205); labels only, no price moves; Kelly 0, no orders"
   },
   {
    "id": "switch:PM_ONE_MACHINE",

@@ -1613,7 +1613,7 @@ switch = ["PM_NHL_ENDGAME"]
 modules = ["nhl_engine/late_game"]
 readers = ["src/prediction_market_bot/nhl_engine/board_draws_v1.py"]
 result = "12_EXPLORATORY/nhl_182/RESULT_W182_4.md"
-next = ["switch on: needs the player-leg links measured on these draws (pairs are refused until then)"]
+next = ["switch on: nine player links measured in range (W186.2), pairs allowed on these draws", "12_EXPLORATORY/nhl_whole_186/RESULT_W186_2.md"]
 
 [[built]]
 id = "mlb_game_price"
