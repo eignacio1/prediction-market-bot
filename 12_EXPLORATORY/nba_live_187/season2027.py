@@ -9,6 +9,8 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _fence import safe_out  # noqa: E402
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 from prediction_market_bot.c1_signal_ingestion.nba_ingest import kalshi_code as code  # noqa: E402
 from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name  # noqa: E402
@@ -58,11 +60,10 @@ def tables(raw: Path, games: dict) -> tuple:
 def write(raw: Path, games: dict, out: Path = OUT) -> Path:
     b, s = tables(raw, games)
     for sub, name, new in (("player_box", "player_box", b), ("schedule", "schedule", s)):
-        (out / sub).mkdir(parents=True, exist_ok=True)
-        link = out / sub / f"{name}_2026.parquet"
+        link = safe_out(out / sub / f"{name}_2026.parquet")
         if not link.exists():
             link.symlink_to(raw / sub / f"{name}_2026.parquet")
-        new.to_parquet(out / sub / f"{name}_2027.parquet")
+        new.to_parquet(safe_out(out / sub / f"{name}_2027.parquet"))
     return out
 
 

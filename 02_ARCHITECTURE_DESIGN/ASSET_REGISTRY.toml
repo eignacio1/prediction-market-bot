@@ -2000,3 +2000,41 @@ readers = ["src/prediction_market_bot/board_draws/box_sources.py", "src/predicti
 result = "12_EXPLORATORY/nba_form_186/RESULT_W186_3.md"
 next = ["judge the centred blowout trim on its own, after the threes high bias", "a prop row routes on the shape price, so an engine mean does not move its side"]
 
+[[built]]
+id = "nba_trim_centre"
+sport = "NBA"
+does = "moves blowout minutes to the bench while each player's average stays the priced one"
+better = "2026-27 points squared miss 35.181 to 34.107, stars 64.051 to 60.044; stars 25+ 29.0 said v 36.5 happened, so the declared bar failed"
+verdict = "failed"
+skills = ["volume and rate"]
+switch = ["PM_NBA_TRIM_CENTRE"]
+modules = ["nba_engine/joint"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py", "src/prediction_market_bot/nba_engine/who_plays.py"]
+result = "12_EXPLORATORY/nba_live_187/RESULT_W187_1.md"
+next = ["find why the draw's stars score 1.2 under the price"]
+
+[[built]]
+id = "nba_three_floor"
+sport = "NBA"
+does = "keeps each player's three-point rate through the round-down in the shared game"
+better = "fit seasons, threes squared miss 1.5440 to 1.5239"
+verdict = "passed"
+skills = ["volume and rate"]
+switch = ["PM_NBA_THREE_FLOOR"]
+modules = ["nba_engine/joint"]
+readers = ["src/prediction_market_bot/board_draws/box_sources.py", "src/prediction_market_bot/nba_engine/who_plays.py"]
+result = "12_EXPLORATORY/nba_live_187/RESULT_W187_1.md"
+next = ["add to the NBA bundle"]
+
+[[built]]
+id = "prop_tie_tolerance"
+sport = "NBA"
+does = "stops a prop's side coming from float rounding"
+better = "12-28: 232 sides had come from rounding"
+verdict = "tool"
+skills = ["before the news"]
+switch = ["PM_PROP_TIE_TOL"]
+modules = ["board_draws/challenger"]
+readers = ["src/prediction_market_bot/board_draws/challenger.py"]
+result = "12_EXPLORATORY/nba_live_187/RESULT_W187_1.md"
+next = ["every sport's prop rows"]

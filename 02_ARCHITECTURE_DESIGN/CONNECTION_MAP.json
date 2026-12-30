@@ -988,7 +988,7 @@
   ],
   "wins": [
    7,
-   21
+   22
   ]
  },
  "quant_idle": [
@@ -1030,6 +1030,7 @@
   "nba_players_follow_pace",
   "nfl_players_follow_team",
   "resting_choice",
-  "nba_shot_volume"
+  "nba_shot_volume",
+  "nba_three_floor"
  ]
 }

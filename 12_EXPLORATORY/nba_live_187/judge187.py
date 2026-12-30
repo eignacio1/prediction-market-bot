@@ -33,7 +33,7 @@ def sides(raw: Path, season: int) -> pd.DataFrame:
     s = pd.read_parquet(raw / "schedule" / f"schedule_{season}.parquet", columns=["game_id", "game_date", "home_team_id"])
     b["game_id"], s["game_id"] = b.game_id.astype(str), s.game_id.astype(str)
     b["points"] = pd.to_numeric(b.points, errors="coerce").fillna(0.0)
-    t = b.groupby(["game_id", "team_id"]).points.sum().rename("team_pts").reset_index().merge(s, on="game_id")
+    t = b.groupby(["game_id", "team_id"]).points.sum().reset_index(name="team_pts").merge(s, on="game_id")
     t["total"] = t.groupby("game_id").team_pts.transform("sum")
     t["margin"] = 2 * t.team_pts - t.total
     t["date"] = t.game_date.astype(str).str[:10]

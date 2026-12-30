@@ -4,7 +4,7 @@
 
 ## Verdict
 - **Trim: bar NOT passed.** Every squared miss is better, stars' 20+ is nearer, but stars' 25+ is 29.0 said against 36.5 happened (bar: within 3). `PM_NBA_TRIM_CENTRE` stays OFF for points.
-- **Memory cut: done.** Peak 216.3 MB on a 12-game night (Mac), identical rows. Under the existing `PM_BOARD_LOW_MEM`.
+- **Memory cut: done.** Peak 217.3 MB on a 12-game night (Mac), identical rows. Under the existing `PM_BOARD_LOW_MEM`.
 - **Threes:** the price was never high; the draw was low (round-down of points // 3). `PM_NBA_THREE_FLOOR` passed on fit seasons.
 - **Rounding:** `PM_PROP_TIE_TOL` built (GG-2212).
 
@@ -38,8 +38,10 @@ Fit seasons agree: points -1.357 (2023-24), -1.431 (2024-25); stars' 25+ 29.9 sa
 | Slate | produce off > on (MB) | challenge off > on | rows, identical |
 |---|---|---|---|
 | 4 games | 269.2 > 211.2 | 177.1 > 142.3 | 1,556 |
-| 6 games | 286.0 > 214.8 | 191.0 > 142.5 | 2,354 |
-| 12 games (cloned) | 275.0 > 216.3 | 220.2 > 176.2 | 3,900 |
+| 6 games | 287.1 > 214.7 | 191.4 > 154.3 | 2,354 |
+| 12 games (cloned) | 287.3 > 217.3 | 220.0 > 176.4 | 3,900 |
+
+The 4-game line is from the first pass; 6 and 12 were re-run at close (two passes differed by up to 12 MB).
 
 ## One slate, 12-28, bundle on, three switches off > on (SLATE.txt, BYHAND.txt)
 - 1,556 rows; 888 moved 0.1c or more; **no choice changed** (all no-bet before and after).

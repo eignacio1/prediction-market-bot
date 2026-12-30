@@ -6,6 +6,10 @@ import json, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / "src")]
+from _fence import safe_out  # noqa: E402
+from prediction_market_bot.io_jsonl import iter_lines  # noqa: E402
+
 REAL = ["26DEC28CLEBOS", "26DEC28GSWPHX", "26DEC28MINDEN", "26DEC28NOPTOR"]
 n, out = int(sys.argv[1]), Path(sys.argv[2])
 tips = json.loads((HERE / "_raw/props/tips.json").read_text())
@@ -21,9 +25,9 @@ def rename(text: str, new: str, old: str) -> str:
     return text
 
 
-(out / "quotes").mkdir(parents=True, exist_ok=True)
-with (out / "quotes/prices_2026-12-28.jsonl").open("w") as f:
-    for line in (HERE / "_raw/r1228/quotes/prices_2026-12-28.jsonl").open():
+with safe_out(out / "quotes/prices_2026-12-28.jsonl").open("w") as f:
+    for line in iter_lines(HERE / "_raw/r1228/quotes/prices_2026-12-28.jsonl"):
+        line = line.rstrip("\n") + "\n"
         if "KXNBA" not in line:
             f.write(line)
             continue
@@ -34,5 +38,5 @@ with (out / "quotes/prices_2026-12-28.jsonl").open("w") as f:
 markets = json.loads((HERE / "_raw/r1228/markets.json").read_text())
 for new, old in clones:
     markets += [json.loads(rename(json.dumps(m), new, old)) for m in markets if m["event_ticker"].endswith(old)]
-(out / "markets.json").write_text(json.dumps(markets))
+safe_out(out / "markets.json").write_text(json.dumps(markets))
 print(",".join(REAL + [c[0] for c in clones]))

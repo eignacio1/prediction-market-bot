@@ -1,6 +1,6 @@
 #!/bin/bash
 # W187.1 step 4: one night, memory cut off then on, same switches and the same set order; draws and challenger rows compared.
-# usage: night.sh N SCRATCH_DIR
+# usage: night.sh N SCRATCH_DIR   (SCRATCH_DIR inside 12_EXPLORATORY for N above 4, e.g. $PWD/_raw/night)
 set -e
 cd "$(dirname "$0")"
 N=$1; S=$2/night$N; rm -rf "$S"; mkdir -p "$S"

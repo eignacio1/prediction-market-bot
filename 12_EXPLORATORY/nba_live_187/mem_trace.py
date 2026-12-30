@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """W187.1 step 4: what one NBA board produce step holds, stage by stage, on 12-28's saved quotes. Mac figures, not the server's.
 usage: mem_trace.py OUT_DIR [quiet]   (run with the step environment; writes draws under OUT_DIR, prints one line a stage)."""
-import os, resource, subprocess, sys
+import os, resource, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -15,13 +15,9 @@ GAMES = os.environ.get("TRACE_GAMES", "26DEC28CLEBOS,26DEC28GSWPHX,26DEC28MINDEN
 QUIET = "quiet" in sys.argv
 
 
-def now():
-    return int(subprocess.check_output(["ps", "-o", "rss=", "-p", str(os.getpid())])) / 1024
-
-
 def say(label):
     if not QUIET:
-        print(f"{label:34s} now {now():6.1f}  peak {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1048576:6.1f}", flush=True)
+        print(f"{label:34s} peak {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1048576:6.1f}", flush=True)
 
 
 def wrap(mod, name, label=None):
