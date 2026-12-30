@@ -1,4 +1,5 @@
 """The one-command session start and the short scan (SW-12, 2026-12-24)."""
+import json
 import os
 import subprocess
 import sys
@@ -48,12 +49,20 @@ def test_running_and_finished_blocks():
     assert S.finished(c, "W9.1").endswith("MERGED: NO — PR") and S.finished(c, "W9.2") == ""
 
 
-def test_data_is_looked_for_in_sibling_trees(tmp_path):
-    main, tree, other = tmp_path / "repo", tmp_path / "PM-worktrees/me", tmp_path / "PM-worktrees/other"
-    for d in (main, tree, other / "exp_output/NBA_EVENTS"):
+def test_data_is_looked_for_in_the_data_folder_and_an_old_copy_is_the_last_resort(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("COPIES_GH", "false")
+    monkeypatch.delenv("MAC_DATA_DIR", raising=False)
+    main, tree, other, data = tmp_path / "repo", tmp_path / "PM-worktrees/me", tmp_path / "PM-worktrees/other", tmp_path / "PM-data"
+    for d in (main, tree, other / "exp_output/NBA_EVENTS", other / "exp_output/NHL", data / "store/exp_output/NHL"):
         d.mkdir(parents=True)
-    assert S.data_places("see `exp_output/NBA_EVENTS` and exp_output/NONE.", tree, main) == [
-        ("exp_output/NBA_EVENTS", str(other / "exp_output/NBA_EVENTS")), ("exp_output/NONE", None)]
+    m = {"release": "r1", "asset": "a.tar.gz", "files": [{"path": "exp_output/GONE/x.csv", "size": 1, "sha256": "0"}, {"path": "exp_output/sealed/s.csv", "size": 1, "sha256": "0"}]}
+    (data / ".manifests").mkdir()
+    (data / ".manifests/a.manifest.json").write_text(json.dumps(m))
+    got = dict(S.data_places("see `exp_output/NBA_EVENTS`, exp_output/NHL, exp_output/GONE, exp_output/sealed and exp_output/NONE.", tree, main))
+    assert got["exp_output/NHL"] == str(data / "store/exp_output/NHL")
+    assert "private data repo (r1, 1 files)" in got["exp_output/GONE"] and got["exp_output/sealed"] is None and got["exp_output/NONE"] is None
+    assert got["exp_output/NBA_EVENTS"].startswith(str(other)) and "going away" in got["exp_output/NBA_EVENTS"]
 
 
 def test_scan_brief_keeps_alarms_and_drops_status_lines():

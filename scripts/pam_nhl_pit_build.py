@@ -6,11 +6,13 @@ from __future__ import annotations
 import dataclasses as dc, datetime as dt, json, sys
 from pathlib import Path
 import pandas as pd
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import data_store  # noqa: E402
 from prediction_market_bot.pam import nhl_pit_archetype as A
 from prediction_market_bot.pam.schema import ArchetypeWeight, Basis, Classifier, PamRecord
 from prediction_market_bot.pam.store import PamStore
 
-STORE = Path("/Users/earlignacio/PredictionMarketEvidence/data/exp_output/NHL_EVENTS")
+STORE = data_store.path("exp_output/NHL_EVENTS", evidence_first=True)
 OUT_ROOT = Path(__file__).resolve().parents[1] / "qualitative_data" / "pam_pit"
 TRAIN_DATES = [dt.date(2026, 1, 15), dt.date(2026, 4, 1), dt.date(2026, 6, 1)]   # 2025-26 only; all <= FIT_CUTOFF
 EVAL = 2026
