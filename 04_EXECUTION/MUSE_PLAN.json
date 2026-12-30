@@ -2,16 +2,22 @@
  "_doc": "Muse's current week plan. The single source the daily checker (scripts/muse_check.py) reads; the weekly Muse message is written from it. Change this file, not the checker, when the plan changes.",
  "plan_start_utc": "2026-12-29T04:50:00Z",
  "plan_end_utc": "2027-01-05T04:49:59Z",
- "source": "12-29: big jobs moved to 04_EXECUTION/MUSE_JOBS.md, which Muse reads itself (T, P, Q, N, K); jobs H, G, M cancelled; NHL injuries stopped (CBS terms, GG-2205). 04_EXECUTION/MUSE_MONDAY_2026-12-28_MESSAGE.md (SW-12, written 12-28; sent only when Earl pastes it, unconfirmed until Muse replies). NBA lineups 19 reads from the real tip times, NHL injuries 7, refs 7, goalies 7 to 14, NFL practice 5, inactives 5, rest quotes 2. NFL roles stopped. Outside the cap and starting the night of 12-28, before the reset: Job C quarterback 2021 to 2016 and T; Job H past hockey injury reports, Job G past goalies and Job M past baseball injuries, all from copies saved that day, never from a site's own old pages (closes 'No past injury report exists', RESULT_W179_3). 900 pages by Thu 12-31 18:00 PT, then Earl's usage number decides. Prior week ended at 43 of 60 runs by 23:01Z 12-28. UPDATE 12-28 23:50Z: Job H blocked by CBS terms (Muse, 23:33Z), so H and M cancelled and the daily CBS injuries read stopped; replaced by Job N, `12_EXPLORATORY/muse_nhl_184/MUSE_NHL_JOB.md` (key.csv never goes to Muse). Unconfirmed until Muse replies.",
+ "source": "12-29 19:02 PT: all daily snapshots stopped (terms, job T; Earl: \"proceed as you see fit\"). 12-29: big jobs moved to 04_EXECUTION/MUSE_JOBS.md, which Muse reads itself (T, P, Q, N, K); jobs H, G, M cancelled; NHL injuries stopped (CBS terms, GG-2205). 04_EXECUTION/MUSE_MONDAY_2026-12-28_MESSAGE.md (SW-12, written 12-28; sent only when Earl pastes it, unconfirmed until Muse replies). NBA lineups 19 reads from the real tip times, NHL injuries 7, refs 7, goalies 7 to 14, NFL practice 5, inactives 5, rest quotes 2. NFL roles stopped. Outside the cap and starting the night of 12-28, before the reset: Job C quarterback 2021 to 2016 and T; Job H past hockey injury reports, Job G past goalies and Job M past baseball injuries, all from copies saved that day, never from a site's own old pages (closes 'No past injury report exists', RESULT_W179_3). 900 pages by Thu 12-31 18:00 PT, then Earl's usage number decides. Prior week ended at 43 of 60 runs by 23:01Z 12-28. UPDATE 12-28 23:50Z: Job H blocked by CBS terms (Muse, 23:33Z), so H and M cancelled and the daily CBS injuries read stopped; replaced by Job N, `12_EXPLORATORY/muse_nhl_184/MUSE_NHL_JOB.md` (key.csv never goes to Muse). Unconfirmed until Muse replies.",
  "runs_week": 58,
  "queue_per_day": 0,
  "queue_per_week": 0,
  "nonsnapshot_per_day": 6,
  "retired": [
-  "nhl closes",
-  "nhl refs",
+  "nba lineups",
+  "nba refs",
+  "nfl inactives",
+  "nfl practice",
+  "nfl rest-quotes",
   "nfl roles",
-  "nhl injuries"
+  "nhl closes",
+  "nhl goalies",
+  "nhl injuries",
+  "nhl refs"
  ],
  "alternate_days": [],
  "game_days_only": [

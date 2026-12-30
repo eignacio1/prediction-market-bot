@@ -1,7 +1,15 @@
 # Muse job board
 
-From Earl. This page is the one list of Muse's big jobs. Daily snapshots are not here: they stay on their own schedule and always go first.
-Board version: 3 (2026-12-29)
+From Earl. This page is the one list of Muse's big jobs. 
+Board version: 4 (2026-12-29)
+
+## STANDING ORDERS (these replace anything earlier, also in chat)
+A. STOP these daily jobs now, because the sites' terms forbid them (your job T): NBA lineups (RotoWire), NHL goalies (Daily Faceoff), NBA referees
+   (WiseGuyTeam), NFL practice reports, NFL inactives and NFL starters resting (team sites), NHL injuries (CBS). Turn off their scheduled runs.
+   Leave the old files where they are. Do not replace them with another page yourself. Write `DAILY JOBS STOPPED` in STATUS.md with the list.
+B. With no daily jobs, your whole usage goes to this board. Job F comes first, because it decides which daily jobs can come back.
+C. This page is where new orders appear. Read it at the start of every run and between jobs. Earl does not need to message you.
+D. At the end of every run add one line to STATUS.md: `BOARD <version> | job | rows saved | pages read | next id`.
 
 ## How to use this page
 1. Open it when a big job ends, and at every "job board" run. Work the FIRST job below that STATUS.md does not already show as finished.
@@ -17,7 +25,6 @@ Board version: 3 (2026-12-29)
 - Save each part as you finish it, one file per part. Never change an earlier file. Never fill in or guess a value: `null` and NOT_FOUND are good answers.
 - One request at a time with a pause. A page that fails twice: mark its rows NOT_REACHED and go on.
 - Save the page address and the time you read it on every row.
-- A snapshot that comes due: save, do the snapshot on time, then carry on.
 - THERE IS NO PAGE LIMIT AND NO STOP ON THURSDAY. This replaces every earlier limit. Earl wants your usage spent: work until the usage runs out.
   Never slow down, shorten a job or skip rows to save usage. When it runs out mid-job, the next run continues from the last saved row.
 - Work in lanes. If you can run jobs side by side, run one job from each lane at once, in the order shown. If you cannot, take them in the order on this page.
