@@ -6,6 +6,7 @@ apply as always. Anything a script enforces is not repeated here.
 
 1. **Delivery is Hard Rule 17.** Run `python3 scripts/prepush_check.py` until it says CLEAN. A failure that also fails on origin/main shows
    as PRE-EXISTING. Then push ONCE, open the PR, write the handoff, and END. Never wait on CI. Close-out is `/session-end` (rewritten 12-22).
+   **Run tests yourself, in the foreground** (window rule, SW-12 12-29): only the files you changed while building, prepush once at the end. Never a monitor or background shell for tests (a hook blocks it).
 2. **Box runs are yours.**
    - Commit `04_EXECUTION/BOX_TASKS/requests/<stem>.toml` straight to main (docs-only), one per push, outside 16Z-04Z, and read `results/`.
    - A key you need that is not on main yet goes in your PR; list it as TO RUN.
