@@ -20,6 +20,7 @@ own draws and are returned unchanged: this module only adds the player layer.
 """
 from __future__ import annotations
 
+import copy
 import json
 import os
 from dataclasses import dataclass, replace
@@ -129,7 +130,6 @@ class JointParams:
     # W188.4 (default off = bit-identical): solve the points weights to the players' prices where the team has room. Not applied with
     # ``avail`` or a ``usage`` tilt, whose target is not the roster mean.
     solve_points: bool = False
-    s_use_high: float | None = None   # W188.4 version B (default None = s_use for everyone): form sd of a high-usage man
 
 
 @dataclass(frozen=True)
@@ -189,6 +189,7 @@ def simulate_team(team_pts: np.ndarray, margin_abs: np.ndarray, roster: JointRos
     which gives teammates positive covariance the fixed split alone cannot. Assists load on the teammates' made shots (T less the
     player's own points, ``gamma_ast``); rebounds load on the game's misses, proxied by the opponent scoring below its mean
     (``gamma_reb``, needs ``opp_pts``)."""
+    twin = copy.deepcopy(rng) if p.solve_points else None      # W188.4: the same stream, for the unsolved rebounds and assists
     T = np.asarray(team_pts, np.int64)
     n, k = len(T), len(roster.players)
     mpg, rate = _rates(roster)
@@ -206,11 +207,7 @@ def simulate_team(team_pts: np.ndarray, margin_abs: np.ndarray, roster: JointRos
     minutes = np.clip(mpg[None, :] * np.exp(p.s_min * e - 0.5 * p.s_min ** 2 + p.s_tmin * z_min - 0.5 * p.s_tmin ** 2) * fac,
                       0.0, p.max_min)
     tilt = np.ones(k) if roster.usage is None else np.asarray(roster.usage, float)
-    s_use = p.s_use
-    if p.s_use_high is not None:
-        high = (rate["points"] * mpg >= 0.17 * roster.team_mean_pts) & (mpg >= 24.0)
-        s_use = np.where(high, p.s_use_high, p.s_use)
-    w_pts = (rate["points"] * tilt)[None, :] * minutes * np.exp(s_use * u - 0.5 * s_use ** 2)
+    w_pts = (rate["points"] * tilt)[None, :] * minutes * np.exp(p.s_use * u - 0.5 * p.s_use ** 2)
     pp = None if not p.avail or roster.p_play is None else np.clip(np.asarray(roster.p_play, float), 0.0, 1.0)
     named = rate["points"] * mpg if pp is None else rate["points"] * mpg * pp
     uncovered = max(roster.team_mean_pts - float(named.sum()), p.rest_floor * roster.team_mean_pts)
@@ -249,6 +246,11 @@ def simulate_team(team_pts: np.ndarray, margin_abs: np.ndarray, roster: JointRos
     if p.cop is not None:
         # its own stream (seeded by the draws themselves): the shared ``rng`` is not advanced, so every other draw is identical to the base layer's
         reb, ast = _cross_stat_copula(pts, reb, ast, p.cop, np.random.default_rng([int(T.sum()) & 0xFFFFFFFF, 161]))
+    if solved and p.cop is None:
+        # a different split of points consumes the stream differently: take rebounds and assists, and leave ``rng``, as with the switch off
+        off = simulate_team(team_pts, margin_abs, roster, twin, replace(p, solve_points=False), opp_pts, opp_mean_pts)
+        reb, ast = off.stat["rebounds"], off.stat["assists"]
+        rng.bit_generator.state = twin.bit_generator.state
     return JointDraws(roster.players, {"points": pts, "rebounds": reb, "assists": ast, "threes": threes}, rest, minutes, pace, solved)
 
 

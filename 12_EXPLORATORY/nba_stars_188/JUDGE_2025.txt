@@ -2,12 +2,12 @@
 == season ending 2025: 25769 player-games, 1263 games, stars 3855
   group  stat         today      new   change         90% by game   said - happened: today / new / price
   all    points      36.922   36.874   -0.048  [ -0.063,  -0.033]   -0.87 / -0.86 / -0.33
-  all    rebounds     6.490    6.487   -0.002  [ -0.005,  -0.000]   -0.07 / -0.07 / -0.07
-  all    assists      3.362    3.364   +0.001  [ -0.000,  +0.002]   -0.08 / -0.08 / -0.07
+  all    rebounds     6.490    6.490   +0.000  [ +0.000,  +0.000]   -0.07 / -0.07 / -0.07
+  all    assists      3.362    3.362   +0.000  [ +0.000,  +0.000]   -0.08 / -0.08 / -0.07
   all    threes       1.584    1.584   +0.000  [ -0.000,  +0.001]   -0.04 / -0.04 / -0.04
   stars  points      64.427   64.065   -0.361  [ -0.451,  -0.272]   -1.70 / -1.61 / -0.27
-  stars  rebounds     7.312    7.313   +0.002  [ -0.004,  +0.007]   -0.02 / -0.02 / -0.00
-  stars  assists      6.399    6.402   +0.003  [ -0.002,  +0.008]   -0.10 / -0.10 / -0.08
+  stars  rebounds     7.312    7.312   +0.000  [ +0.000,  +0.000]   -0.02 / -0.02 / -0.00
+  stars  assists      6.399    6.399   +0.000  [ +0.000,  +0.000]   -0.10 / -0.10 / -0.08
   stars  threes       2.479    2.480   +0.001  [ -0.001,  +0.004]   +0.01 / +0.02 / +0.04
   stars' minutes drawn - priced: today -0.14, new -0.14; priced - played -0.45
   stars 20+ points (percent): happened 60.2, today 49.9, new 50.3

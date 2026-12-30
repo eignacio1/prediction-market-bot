@@ -40,6 +40,19 @@ def test_a_team_with_room_draws_each_man_at_his_price():
     assert on.solved and price[0] - off.stat["points"][:, 0].mean() > 0.3
     assert np.abs(on.stat["points"].mean(axis=0) - price).max() < 0.25
     assert (on.stat["points"].sum(axis=1) + on.rest_points == T).all()
+    for s in ("rebounds", "assists"):                            # only points and the threes inside them move
+        assert on.stat[s].tobytes() == off.stat[s].tobytes()
+
+
+def test_the_next_team_draws_from_the_same_stream_with_the_switch():
+    ros = _roster(float((MPG * SHARE).sum()) * 1.05)
+    T = np.full(2000, int(ros.team_mean_pts))
+    after = []
+    for on in (False, True):
+        rng = np.random.default_rng(5)
+        J.simulate_team(T, np.zeros(2000), ros, rng, replace(J.JointParams(), solve_points=on))
+        after.append(rng.random(4))
+    assert (after[0] == after[1]).all()
 
 
 def test_a_full_team_is_left_as_it_was():

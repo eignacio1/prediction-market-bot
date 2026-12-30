@@ -1,4 +1,5 @@
-"""W188.4 step 4: a wider form draw for high-usage men only, on the fit seasons (to 2024-25). Writes WIDTH.txt."""
+"""W188.4 step 4: a wider form draw for high-usage men only, on the fit seasons (to 2024-25). Writes WIDTH.txt.
+Ran at commit 8b334f99, which carried JointParams.s_use_high; no value was kept, so the parameter was removed."""
 from __future__ import annotations
 
 import common188 as C
