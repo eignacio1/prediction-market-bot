@@ -1037,3 +1037,12 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W191 - 2026-12-28 23:50Z (SW-12) - sent Muse a big job on a site whose terms forbid it, already in daily use
 - **What:** Job H (and M) rested on CBS pages. The window told Muse to read the terms first but had not asked that of the same page when it became a daily job (12-26). Muse stopped in minutes; the daily feed is stopped too (GG-2205).
 - **Fix:** Job N uses Wikipedia, proven on the quarterback job. No new Muse source, daily or bulk, without a terms line first.
+
+## W192 - 2026-12-28 20:15 PT (SW-12) - "no copy of our records anywhere", when a weekly copy existed and had been failing for five weeks
+- **What:** the window wrote GG-2197, told Earl twice, and sent 184.1 to build a copier, without searching the repo for one. `scripts/ops/evidence_pull.sh` was there; its job had failed six times since 11-19. Found by Earl's separate Mac sweep.
+- **Also:** 304 copies of the project had piled up on his Mac (about 74 GB, estimate) and no close-out step ever removed one. The window learned it from free space, not from looking.
+- **Fix:** repair the existing job first and keep one copier; removing a landed copy becomes part of closing a wave; before any "we have no X", search for X.
+
+## W193 - 2026-12-29 01:15 PT (SW-12) - called the bot repo private; it has been public since 2026-10-11
+- **What:** told Earl his repo was private while planning to put the data there. A visibility read before any upload showed `public` (his 10-11 decision, W4).
+- **Fix:** the data goes to its own private repo; the job re-reads visibility before every upload.

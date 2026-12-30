@@ -1,0 +1,2 @@
+task = "mem_sample_read"
+note = "Server state after the dropped connection"

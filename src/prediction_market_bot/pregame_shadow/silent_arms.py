@@ -929,6 +929,7 @@ WRITER_COVERAGE: dict = {
     "team_game_2027.parquet": ("exempt", "NBA event store refresh"),
     "pmbot-web-dashboard.service": ("exempt", "dashboard"),
     "workflow|": ("exempt", "CI / relay workflow"),
+    "scripts/results_back.py": ("exempt", "writes lessons from settled rows, not an arm; watched by its own ALARM line and max_age_h 36 on logs/results_back.log"),
     "cmd:": ("exempt", "ad hoc command line; its writes paths are the classification"),
 }
 

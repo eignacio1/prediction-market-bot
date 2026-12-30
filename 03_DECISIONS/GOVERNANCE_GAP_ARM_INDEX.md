@@ -2,7 +2,7 @@
 
 Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in the archive). Regenerate: `python3 scripts/generate_gap_arm_index.py`. Arm = T-374 manual classification where one exists, else title-keyword **(auto)** — 168 of 178 are auto and unreviewed.
 
-**Counts:** Core=118 (83 OPEN), MLB=19 (5 OPEN), NBA=27 (17 OPEN), NHL=14 (8 OPEN) — 178 live gaps.
+**Counts:** Core=118 (83 OPEN), MLB=19 (5 OPEN), NBA=27 (16 OPEN), NHL=14 (8 OPEN) — 178 live gaps.
 
 ## Core (118)
 
@@ -173,7 +173,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2192 — OPEN · HIGH _(auto)_: in the shared NBA game a player's points do not follow the game's pace
 - GG-2200 — OPEN · MEDIUM _(auto)_: in the served NBA joint version a better shooting night barely reaches the home players
 - GG-2203 — OPEN · MEDIUM _(auto)_: the NBA game and the NBA prop price use different minutes, and the game roster misses players
-- GG-2204 — OPEN · HIGH _(auto)_: the NBA props order job held its whole skip log in memory, and pushed the server under the memory gate
+- GG-2204 — RESOLVED · HIGH _(auto)_: the NBA props order job held its whole skip log in memory, and pushed the server under the memory gate
 - GG-2210 — OPEN · MEDIUM _(auto)_: the NBA box file can hold one game twice under two feed ids
 - GG-2211 — OPEN · LOW _(auto)_: NBA steals and blocks rows say the player is missing when the stat is
 
