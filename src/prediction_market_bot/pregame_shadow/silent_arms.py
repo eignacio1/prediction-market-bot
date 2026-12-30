@@ -930,6 +930,7 @@ WRITER_COVERAGE: dict = {
     "pmbot-web-dashboard.service": ("exempt", "dashboard"),
     "workflow|": ("exempt", "CI / relay workflow"),
     "scripts/results_back.py": ("exempt", "writes lessons from settled rows, not an arm; watched by its own ALARM line and max_age_h 36 on logs/results_back.log"),
+    "scripts/resting_forward.py": ("exempt", "scores declared resting orders the morning after (EXP-NBAREST-001), not an arm; watched by max_age_h 26 on logs/resting_forward.log"),
     "cmd:": ("exempt", "ad hoc command line; its writes paths are the classification"),
 }
 
