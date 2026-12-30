@@ -2103,3 +2103,4 @@
 | 2026-12-30T18:46:47Z | W187.3 | MERGED: NO — branch `session/20261230T164948Z-w187-3-news-goalie` awaiting merge (HEAD e82537bc not on origin/main) — news on time and hockey late goalie pass, all OFF, PR #986; full prepush not re-run |
 | 2026-12-30T23:04:36Z | W188.1 | W188.1 — BACK UP: OLD PRICE AGAINST NEW, EVERY NIGHT. FOR see PURPOSE |
 | 2026-12-30T23:04:43Z | W188.2 | W188.2 — ACROSS: WAITING, THE SECOND LOOK. FOR see PURPOSE |
+| 2026-12-30T23:04:50Z | W188.5 | W188.5 — DOWN: BASEBALL, THE DRESS REHEARSAL. FOR D4 |
