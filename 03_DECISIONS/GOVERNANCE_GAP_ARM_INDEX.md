@@ -118,7 +118,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2197 — OPEN · HIGH _(auto)_: the server's results, order books and frozen-test rows exist on one disk with no copy
 - GG-2199 — OPEN · HIGH _(auto)_: Kalshi renumbered game lines between seasons, so a replay of 2025-26 that reads the ticker is one point off
 - GG-2193 — OPEN · MEDIUM _(auto)_: the paused baseball in-game loop still holds memory on the server
-- GG-2198 — OPEN · LOW _(auto)_: the main checkout's git store has 78,979 loose objects and the project page takes 38 s to build on the operato
+- GG-2198 — OPEN · HIGH _(auto)_: the main checkout's git store has 78,979 loose objects and the project page takes 38 s to build on the operato
 - GG-2202 — OPEN · LOW _(auto)_: NFL carries follow expected points more than real carries do
 - GG-2205 — OPEN · HIGH _(auto)_: the daily hockey injury feed came from a page whose terms forbid automated copying
 - GG-2207 — OPEN · MEDIUM _(auto)_: nothing of ours reads Kalshi's changelog, and the health check runs once a day
