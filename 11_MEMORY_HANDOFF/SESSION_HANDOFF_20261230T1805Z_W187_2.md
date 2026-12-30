@@ -19,7 +19,7 @@ surface_delta: no new cron or service; with the switch in the file, the NFL inju
 
 ## RESULT
 - List: before, week 16 had absences for 6 of 16 games and week 17 for 0; now 240 of 240 played games. Week 17 is reserve men only (no designations public on 12-30).
-- Margin, 2,467 games walk forward: no term 12.956, today's sizes 12.907, one plain count 12.947, close 12.669. Declared B-A, squared: -1.01 [-2.18,+0.21], **unproven**. Today's sizes ship.
+- Margin, 2,467 games walk forward: no term 12.956, today's sizes 12.907, one plain count 12.947, close 12.669. Declared B-A, squared: -1.01 [-2.18,+0.21], **unproven**. They ship.
 - Against snaps: 5,380 listed sure-out, 2 played. 2,304 regulars sat, 1,109 on no list (957 had left the team, 152 on it).
 - Choices: MIA at GB wk15 18 of 84, LAC at MIA wk16 16 of 84, all player. LAC at MIA margin +0.45 to -1.79 (close -4.5). GG-2214 resolved in replay.
 Sources: 12_EXPLORATORY/nfl_out_187/ (RESULT_W187_2.md, margins.json, list_check.json, TWO_GAMES.md).
@@ -30,7 +30,7 @@ LIBRARY: M2 - an empty availability input must be checked for age and fill, or i
 
 ## TO RUN
 1. `bundle_nfl_dry` after merge and deploy: the second price runs with the list on the server, writing to a temp folder only; read `game_rating_out` and the who_is_out lines.
-No install, no order.
+No install.
 
 ## OPEN FOR THE WINDOW
 - Weekly ratings build is still by hand; without it a later-week passer change is dropped after 7 days. nfl_qb_change_dates.csv has no scheduled refresh either.
@@ -39,4 +39,4 @@ No install, no order.
 - Edited outside the ownership row: v3_players, box_sources, store_staleness, injury_snapshot, scan hook, switches file, inventory files, one test allow list.
 
 ## NOT VERIFIED
-Server run; server player list; reserve status 2017-2023; who throws does not change pass volume. Pre-existing failures on main: test_off_is_written_as_false, test_python_cache_of_a_retired_copy_goes_and_no_other. 198 tests cut by prepush.
+Server run and player list; reserve status 2017-2023; who throws does not change pass volume. Pre-existing failures on main: test_off_is_written_as_false, test_python_cache_of_a_retired_copy_goes_and_no_other. 198 tests cut by prepush.
