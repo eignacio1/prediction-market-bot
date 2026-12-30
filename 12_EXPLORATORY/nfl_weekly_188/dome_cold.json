@@ -1,0 +1,46 @@
+{
+ "fit_games": 1657,
+ "judge_games": 678,
+ "size_points": {
+  "dome": 2.45,
+  "cold_per_10F": -0.33
+ },
+ "share_of_judge_games": {
+  "dome": 0.329,
+  "cold": 0.105
+ },
+ "blend_weight_on_ours": 0.133,
+ "new_vs_ours": {
+  "rmse": [
+   13.148,
+   13.167
+  ],
+  "mse_diff_90": [
+   -0.51,
+   -2.46,
+   1.28
+  ]
+ },
+ "new_vs_close": {
+  "rmse": [
+   13.148,
+   12.911
+  ],
+  "mse_diff_90": [
+   6.18,
+   2.54,
+   9.91
+  ]
+ },
+ "blend_vs_close": {
+  "rmse": [
+   12.91,
+   12.911
+  ],
+  "mse_diff_90": [
+   -0.01,
+   -0.51,
+   0.51
+  ]
+ }
+}
