@@ -168,6 +168,17 @@ def cell_choice(row: Mapping, leg, mid: Optional[float]) -> Optional[dict]:
     return OM.choose(doc, str(row.get("market_type")), str(row.get("band")), {"price": mid})
 
 
+TIE_SWITCH = "PM_PROP_TIE_TOL"
+TIE_TOL = 1e-9                       # probability units; a quote is whole cents, so anything this close is the same number (GG-2212)
+
+
+def _same(a: float, b: float) -> bool:
+    """``a == b``; with PM_PROP_TIE_TOL on, within TIE_TOL, so a side never comes from float rounding. Default OFF."""
+    if os.environ.get(TIE_SWITCH, "").strip().lower() in ("on", "1", "true", "yes"):
+        return abs(a - b) <= TIE_TOL
+    return a == b
+
+
 def prop_decision(row: Mapping, leg, p: Optional[float], prev_mid: Optional[float] = None) -> dict:
     """The decision fields of any live-sport row, game line or player prop (W175.1 SPEC, W180.6). The arm is NO_BET: no leaf has earned one, and no prop
     borrows a game leaf. The candidate arms are logged
@@ -194,11 +205,11 @@ def prop_decision(row: Mapping, leg, p: Optional[float], prev_mid: Optional[floa
     if mid is None:
         cands = {k: none("no_two_sided_quote") for k in ("ride", "fade", "momentum", "model", "rest")}
     else:
-        fav = None if mid == 0.5 else ("YES" if mid > 0.5 else "NO")
+        fav = None if _same(mid, 0.5) else ("YES" if mid > 0.5 else "NO")
         other = {"YES": "NO", "NO": "YES"}
-        model = None if p is None or p == mid else ("YES" if p > mid else "NO")
+        model = None if p is None or _same(p, mid) else ("YES" if p > mid else "NO")
         why = ("no_shape_price" if leg.kind == "player" else "no_engine_price") if p is None else "price_equals_mid"
-        mom = None if prev_mid is None or prev_mid == mid else ("YES" if mid > prev_mid else "NO")
+        mom = None if prev_mid is None or _same(prev_mid, mid) else ("YES" if mid > prev_mid else "NO")
         why_mom = "no_previous_quote" if prev_mid is None else "no_move"
         cands = {"ride": take(fav) if fav else none("mid_is_half"), "fade": take(other[fav]) if fav else none("mid_is_half"),
                  "momentum": take(mom) if mom else none(why_mom),
@@ -363,6 +374,9 @@ def build_row(row: Mapping, draws, ev: Evidence, *, tier: Optional[str], now_iso
         r = P.price_leg(draws, leg)
         pe, why, se, res = r["p"], r["reason"], r["mc_se"], r["resolved"]
         prov = {"model_id": draws.model_id, "seed": draws.seed, "n": draws.n, "as_of": draws.as_of, "inputs_stamp": dict(draws.inputs_stamp)}
+        every = prov["inputs_stamp"].pop("minutes_priced_drawn", None)     # W187.1: a row keeps only its own player's pair
+        if every and leg.player:
+            prov["minutes_priced_drawn"] = json.loads(every).get(f"{leg.side}:{leg.player}")
         if pe is not None and not leg.yes:                      # a market ticker is the YES side; leg.yes is only False inside combos
             pe = 1.0 - pe
     ap = ase = None

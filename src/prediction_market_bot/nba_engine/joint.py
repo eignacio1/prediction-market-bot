@@ -20,12 +20,42 @@ own draws and are returned unchanged: this module only adds the player layer.
 """
 from __future__ import annotations
 
+import json
+import os
 from dataclasses import dataclass, replace
 from typing import Mapping, Sequence
 
 import numpy as np
 
 STATS = ("points", "rebounds", "assists", "threes")
+
+TRIM_SWITCH = "PM_NBA_TRIM_CENTRE"
+
+
+def trim_centred() -> bool:
+    """W187.1 (default OFF). On: the board's NBA draw keeps each player's average minutes at what his price used, so a blowout still
+    moves minutes from starters to the bench game by game but no longer takes about 1.5 points off every star."""
+    return os.environ.get(TRIM_SWITCH, "").strip().lower() in ("on", "1", "true", "yes")
+
+
+FLOOR_SWITCH = "PM_NBA_THREE_FLOOR"
+
+
+def three_floor_on() -> bool:
+    """W187.1 (default OFF). On: the board's NBA draw keeps each player's made-threes average at his rate. Threes are drawn from
+    whole threes of points scored (points // 3), which ran them about 0.14 a game low on 2021-22 to 2024-25."""
+    return os.environ.get(FLOOR_SWITCH, "").strip().lower() in ("on", "1", "true", "yes")
+
+
+MINUTES_STAMP = "minutes_priced_drawn"
+
+
+def minutes_stamp(sides: Mapping) -> str:
+    """JSON {"side:player code": [minutes the price used, mean minutes drawn]} for ``sides`` = {side: (names, roster, draws)}."""
+    from prediction_market_bot.pregame_shadow.nba_player_points_forecaster import _initial, _norm_surname
+    return json.dumps({f"{side}:{_initial(n)}{_norm_surname(n)}": [round(float(m), 2), round(float(x), 2)]
+                       for side, (names, ros, d) in sides.items() for n, m, x in zip(names, ros.mpg, d.minutes.mean(axis=0))},
+                      sort_keys=True, separators=(",", ":"))
 
 
 @dataclass(frozen=True)

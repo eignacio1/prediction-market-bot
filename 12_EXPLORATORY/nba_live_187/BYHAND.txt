@@ -1,0 +1,12 @@
+Jokic, 26DEC28MINDEN, mean drawn (today -> new)
+  today assists 7.86  points 18.45  rebounds 8.34  threes 1.13
+  new   assists 8.80  points 19.33  rebounds 9.18  threes 1.21
+pairs priced 924; moved 0.1c or more 873; mean move 1.70c; largest 8.0c
+  DENCBRAUN0-20                + DENNJOKIC15-20         0.007 -> 0.006
+  DENCJOHNSON23-20             + DENNJOKIC15-20         0.012 -> 0.015
+  DENDJONES5-20                + DENNJOKIC15-20         0.015 -> 0.018
+  DENJMURRAY27-20              + DENNJOKIC15-20         0.262 -> 0.327
+  DENNJOKIC15-20               + DEN                    0.280 -> 0.318
+  DENNJOKIC15-25               + DEN                    0.126 -> 0.152
+team points today: home 115.055 away 110.217
+team points new: home 115.055 away 110.217

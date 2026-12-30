@@ -1,0 +1,16 @@
+rows 102403; mean - happened (price, draw as is, draw centred); minutes drawn - priced
+all   points    actual  10.920  price -0.280  as is -0.970  centred -0.811
+all   rebounds  actual   4.211  price -0.050  as is -0.198  centred -0.051
+all   assists   actual   2.478  price -0.088  as is -0.198  centred -0.093
+all   threes    actual   1.232  price -0.025  as is -0.154  centred -0.137
+all   minutes   as is -0.86  centred -0.04
+stars points    actual  22.371  price -0.424  as is -2.707  centred -1.845
+stars rebounds  actual   5.965  price -0.037  as is -0.490  centred -0.056
+stars assists   actual   5.062  price -0.168  as is -0.551  centred -0.192
+stars threes    actual   2.146  price +0.007  as is -0.211  centred -0.123
+stars minutes   as is -2.54  centred -0.15
+rest  points    actual   8.852  price -0.253  as is -0.656  centred -0.625
+rest  rebounds  actual   3.895  price -0.052  as is -0.145  centred -0.050
+rest  assists   actual   2.011  price -0.073  as is -0.135  centred -0.075
+rest  threes    actual   1.067  price -0.031  as is -0.144  centred -0.140
+rest  minutes   as is -0.56  centred -0.02

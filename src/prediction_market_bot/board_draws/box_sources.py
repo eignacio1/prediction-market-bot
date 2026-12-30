@@ -70,6 +70,37 @@ def tonight_news(rec: dict, snaps, now: datetime) -> dict:
             "lineup_at": datetime.fromisoformat(str(snap["snapshot_at_utc"]).replace("Z", "+00:00"))}
 
 
+def _low_mem() -> bool:
+    return os.environ.get("PM_BOARD_LOW_MEM") == "on"
+
+
+def slim_box(text: str) -> dict:
+    """W187.1: box.json keeping only what the board's readers touch (parse_box, parse_attempts, season_rows, usage, box_free_throws):
+    per event date, hdr and box.players[team.abbreviation, statistics[0].keys / athletes[name, position, stats, didNotPlay, starter]].
+    Everything else is dropped as the file is read, and repeated strings are held once."""
+    one: dict = {}
+
+    def keep(d: dict) -> dict:
+        if "athlete" in d and isinstance(d["athlete"], dict):
+            a, pos = d["athlete"], d["athlete"].get("position")
+            who = {"displayName": one.setdefault(a.get("displayName"), a.get("displayName"))} if "displayName" in a else {}
+            if pos:
+                who["position"] = {"abbreviation": one.setdefault(pos.get("abbreviation"), pos.get("abbreviation"))}
+            out = {k: d[k] for k in ("didNotPlay", "starter") if k in d}
+            out["athlete"] = who
+            if "stats" in d:
+                out["stats"] = [one.setdefault(v, v) for v in d["stats"] or []]
+            return out
+        st = d.get("statistics")
+        if "team" in d and st and "athletes" in st[0]:
+            return {"team": {"abbreviation": d["team"]["abbreviation"]}, "statistics": [{"keys": st[0]["keys"], "athletes": st[0]["athletes"]}]}
+        if "players" in d and "teams" in d:
+            return {"players": d["players"]}
+        return d
+
+    return json.loads(text, object_hook=keep)
+
+
 class NbaBoxSource:
     """``raw`` = the NBA event store root (schedule / team_box), ``props_raw`` = the dir holding box.json / tips.json (the props runner's)."""
 
@@ -88,7 +119,8 @@ class NbaBoxSource:
             p, centers = V4.build_model(art, art4)
             cur_dir = Path(self.current_dir) if self.current_dir else C.DEFAULT_OUT
             cur = pd.read_parquet(cur_dir / f"team_game_{C.SEASON}.parquet")  # ledger-read-ok: the current-season team-game table (~1.2k rows), the same file live_v3 loads whole
-            tg = pd.concat([L.load_history(str(self.raw)), cur[cur["season_type"] == "regular-season"]], ignore_index=True)
+            since = L.SEASON - 1 if _low_mem() else None     # W187.1: ratings and profiles read this season and last, nothing older
+            tg = pd.concat([L.load_history(str(self.raw), since), cur[cur["season_type"] == "regular-season"]], ignore_index=True)
             tg = V4.game_stats(tg)
             self._ctx = dict(p=p, centers=centers, tg=tg, lg=V4.league_ref(tg, L.SEASON), ids=L.abbr_id_map(str(self.raw)), art=art, art4=art4,
                              stamp_through=cur_dir / f"team_game_{C.SEASON}.parquet")
@@ -149,8 +181,10 @@ class NbaBoxSource:
                            names["home"], names["away"], stamps)
         model = B.MeansModel(c["p"], c["centers"], None)
         from prediction_market_bot.nba_engine import player_form as PF
-        if PF.enabled():                              # W186.3: the game's draw uses the minutes the prop is priced on
+        if PF.enabled() or J.trim_centred():          # W186.3 / W187.1: the game's draw uses the minutes the prop is priced on
             model = replace(model, joint=replace(model.joint, blow_center=True))
+        if J.three_floor_on():                        # W187.1
+            model = replace(model, joint=replace(model.joint, three_floor=True))
         self._record_morning(game, date, as_of, inp, model, who_plays=False)
         return inp, model
 
@@ -166,9 +200,9 @@ class NbaBoxSource:
             from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name
             from prediction_market_bot.pregame_shadow import nba_engine_props_v2_forecaster as V2
             if not hasattr(self, "_v2"):
-                if not hasattr(self, "_box"):
-                    self._box = json.loads((self.props_raw / "box.json").read_text())  # ledger-read-ok: the props box store, loaded whole by _forecaster too
-                self._v2 = V2.NBAEnginePropsV2(self._box, {}, lambda *_a: (None, {}))
+                self._v2 = V2.NBAEnginePropsV2(self._load_box(), {}, lambda *_a: (None, {}))
+                if _low_mem():
+                    self._v2.pl = fc.pl                      # W187.1: the same parse of the same file, held once
             parsed = {"game_date": date, "home": game.home, "away": game.away}
             look, fc.out_lookup = fc.out_lookup, lambda *_a: ()
             try:
@@ -204,7 +238,7 @@ class NbaBoxSource:
         from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2
         from prediction_market_bot.pregame_shadow import nba_engine_props_forecaster as F
         if not hasattr(self, "_season"):
-            games, _ = F.parse_box(self._box)
+            games = self._forecaster(as_of).games if _low_mem() else F.parse_box(self._box)[0]
             finals = {}
             for g in games.values():
                 h, a = g["pts"][g["home"]], g["pts"][g["away"]]
@@ -246,8 +280,7 @@ class NbaBoxSource:
         from prediction_market_bot.nba_engine import joint as J, who_plays as WP
         import pandas as pd
         prior, table = WP.load_prior(), WP.load_share_table()
-        if not hasattr(self, "_box"):
-            self._box = json.loads((self.props_raw / "box.json").read_text())  # ledger-read-ok: the props box store, loaded whole by _forecaster too
+        self._load_box()
         parsed = {"game_date": date, "home": game.home, "away": game.away}
         tip = game.tip_utc or self.tip_for(game)
         if tip is None:                                              # no tip time, no report slot to read: the switch-off draws
@@ -286,8 +319,10 @@ class NbaBoxSource:
                 rec["base"][s].update(mpg=mpg, mu=mu)
             rec["stamps"]["nba_tries"] = [tries[1], as_of.isoformat()]
         from prediction_market_bot.nba_engine import player_form as PF
-        if PF.enabled():
-            rec["one_minutes"] = True                             # W186.3: compose centres the blowout trim, late pass included
+        if PF.enabled() or J.trim_centred():
+            rec["one_minutes"] = True                             # W186.3 / W187.1: compose centres the blowout trim, late pass included
+        if J.three_floor_on():
+            rec["three_floor"] = True                             # W187.1: compose keeps the three-point rate, late pass included
         from prediction_market_bot.nba_engine import season_shifts as SS
         tonight = tonight_news(rec, InjurySnapshots(ROOT / "data" / "raw" / "nba_injury"), as_of)
         tonight, blind = WP.without_report(tonight)                  # W181.1, PM_NBA_NO_REPORT_PRICE: a price before the report
@@ -372,11 +407,17 @@ class NbaBoxSource:
             rosters[side] = AV.adjust(ros, snap, side, as_of, [n for n in ros.players if norm_name(n) in out], frac)
         return (f"muse_lineups {AV.VERSION}", utc(snap["snapshot_at_utc"]))
 
+    def _load_box(self) -> dict:
+        if not hasattr(self, "_box"):
+            path = self.props_raw / "box.json"
+            self._box = slim_box(path.read_text()) if _low_mem() else json.loads(path.read_text())  # ledger-read-ok: the props box store, loaded once for every reader here
+        return self._box
+
     def _forecaster(self, now: datetime):
         if not hasattr(self, "_fc"):
             from prediction_market_bot.pregame_shadow import nba_engine_props_c2_forecaster as C2, nba_engine_props_forecaster as F
             from run_nba_engine_props_shadow import _c1_out_lookup, load_tips
-            box = json.loads((self.props_raw / "box.json").read_text())  # ledger-read-ok: the props box store, loaded whole by run_nba_engine_props_shadow and nba_combo_shadow every run
+            box = self._load_box() if _low_mem() else json.loads((self.props_raw / "box.json").read_text())  # ledger-read-ok: the props box store, loaded whole by run_nba_engine_props_shadow and nba_combo_shadow every run
             games, pl = F.parse_box(box)
             fc = C2.NBAEnginePropsC2(games, pl, load_tips(self.props_raw / "tips.json"), None, C2.parse_attempts(box))
             fc.out_lookup = _c1_out_lookup(fc)

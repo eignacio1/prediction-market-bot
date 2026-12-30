@@ -1,0 +1,34 @@
+{"arm": "today", "step": "produce", "status": "ok", "peak_mb": 212.9, "seconds": 11.1, "err": null}
+{"arm": "today", "step": "challenge", "status": "ok", "peak_mb": 149.9, "seconds": 12.2, "err": null}
+{"arm": "new", "step": "produce", "status": "ok", "peak_mb": 213.0, "seconds": 12.6, "err": null}
+{"arm": "new", "step": "challenge", "status": "ok", "peak_mb": 150.0, "seconds": 13.0, "err": null}
+rows 1556; moved 0.1c or more 888; arm changed 0; model side of the market changed 259
+  KXNBA3PT               rows  213 moved  194 side changed  34 arms {'NO_BET>NO_BET': 213}
+  KXNBAAST               rows  169 moved  154 side changed  39 arms {'NO_BET>NO_BET': 169}
+  KXNBABLK               rows   40 moved    0 side changed   0 arms {'NO_BET>NO_BET': 40}
+  KXNBAGAME              rows    8 moved    0 side changed   0 arms {'NO_BET>NO_BET': 8}
+  KXNBAPRA               rows  157 moved  146 side changed  41 arms {'NO_BET>NO_BET': 157}
+  KXNBAPTS               rows  201 moved  183 side changed  46 arms {'NO_BET>NO_BET': 201}
+  KXNBAREB               rows  227 moved  211 side changed  63 arms {'NO_BET>NO_BET': 227}
+  KXNBASPREAD            rows  132 moved    0 side changed   0 arms {'NO_BET>NO_BET': 132}
+  KXNBASTL               rows  109 moved    0 side changed  36 arms {'NO_BET>NO_BET': 109}
+  KXNBATEAMTOTAL         rows  152 moved    0 side changed   0 arms {'NO_BET>NO_BET': 152}
+  KXNBATOTAL             rows  116 moved    0 side changed   0 arms {'NO_BET>NO_BET': 116}
+  KXNBAWINMARGIN         rows   32 moved    0 side changed   0 arms {'NO_BET>NO_BET': 32}
+routed prop price (prop_shape_p) moved: {'KXNBAREB:engine_rung': 163}; side changes with a moved price {'KXNBAREB': 27}; side changes with an unchanged price (price equals mid to float noise) {'KXNBA3PT': 34, 'KXNBAAST': 39, 'KXNBAPRA': 41, 'KXNBAPTS': 46, 'KXNBAREB': 36, 'KXNBASTL': 36}; engine route changed 0
+Jokic points, routed price before -> after: 15+ 0.878>0.878  20+ 0.737>0.737  25+ 0.530>0.530  30+ 0.338>0.338  35+ 0.199>0.199
+
+engine price (engine_p), points rungs before -> after (ten biggest movers by mean change, Jokic first)
+  DENNJOKIC15      mean change  3.3c  15+ 0.699>0.750  20+ 0.403>0.455  25+ 0.176>0.210  30+ 0.059>0.080  35+ 0.017>0.023
+  NOPZWILLIAMSON1  mean change  6.4c  15+ 0.784>0.836  20+ 0.511>0.593  25+ 0.269>0.350  30+ 0.116>0.157
+  BOSJTATUM0       mean change  5.4c  20+ 0.730>0.781  25+ 0.481>0.548  30+ 0.260>0.319  35+ 0.124>0.164
+  GSWYLENDEBORG1   mean change  4.8c  10+ 0.839>0.883  15+ 0.504>0.582  20+ 0.215>0.284  25+ 0.072>0.105  30+ 0.019>0.032
+  NOPJGREEN4       mean change  4.6c  10+ 0.830>0.865  15+ 0.492>0.557  20+ 0.207>0.259  25+ 0.063>0.094
+  DENJMURRAY27     mean change  4.4c  20+ 0.720>0.770  25+ 0.467>0.524  30+ 0.250>0.290  35+ 0.112>0.139
+  NOPJFEARS0       mean change  4.3c  10+ 0.768>0.818  15+ 0.395>0.464  20+ 0.143>0.186  25+ 0.043>0.054
+  GSWWRICHARD3     mean change  3.8c  5+ 0.544>0.482  10+ 0.070>0.055
+  CLEJHARDEN1      mean change  3.6c  10+ 0.856>0.879  15+ 0.522>0.573  20+ 0.233>0.280  25+ 0.082>0.104
+  GSWBPODZIEMSKI2  mean change  3.6c  10+ 0.850>0.870  15+ 0.527>0.579  20+ 0.228>0.281  25+ 0.081>0.098
+  CLEDMITCHELL45   mean change  3.5c  15+ 0.773>0.808  20+ 0.507>0.550  25+ 0.248>0.291  30+ 0.102>0.123
+Jokic 20+ (today): routed 0.7366276225827145, engine 0.40275, minutes priced/drawn None
+Jokic 20+ (new): routed 0.7366276225827145, engine 0.45525, minutes priced/drawn [33.32, 33.23]
