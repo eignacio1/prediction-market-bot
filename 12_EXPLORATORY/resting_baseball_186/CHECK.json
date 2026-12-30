@@ -1,0 +1,24 @@
+{
+ "MLB": {
+  "markets": 17945,
+  "drawn": 200,
+  "no_settlement": 0,
+  "no_box_row": 1,
+  "compared": 199,
+  "differ": [],
+  "part_paid_all_markets": 317,
+  "no_box_row_paid_yes": 0,
+  "no_box_row_paid_part": 1
+ },
+ "NFL": {
+  "markets": 1383,
+  "drawn": 200,
+  "no_settlement": 0,
+  "no_box_row": 7,
+  "compared": 193,
+  "differ": [],
+  "part_paid_all_markets": 15,
+  "no_box_row_paid_yes": 0,
+  "no_box_row_paid_part": 3
+ }
+}

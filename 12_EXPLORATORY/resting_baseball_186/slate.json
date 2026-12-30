@@ -1,0 +1,194 @@
+{
+ "MLB": {
+  "game": {
+   "sport": "MLB",
+   "gid": "849799",
+   "date": "2026-10-28",
+   "away": "MIL",
+   "home": "TB",
+   "start": 1793232000
+  },
+  "quoted": 9,
+  "would_rest_before": 0,
+  "would_rest_after": 0,
+  "markets": [
+   {
+    "ticker": "KXMLBHIT-26OCT282000MILTB-MILGMITCHELL5-1",
+    "bid": 0.53,
+    "ask": 0.55,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXMLBHIT-26OCT282000MILTB-MILWCONTRERAS24-1",
+    "bid": 0.67,
+    "ask": 0.68,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXMLBHR-26OCT282000MILTB-TBTWALLS6-1",
+    "bid": 0.03,
+    "ask": 0.04,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXMLBHR-26OCT282000MILTB-TBYDIAZ2-1",
+    "bid": 0.09,
+    "ask": 0.1,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXMLBTB-26OCT282000MILTB-MILJCHOURIO11-2",
+    "bid": 0.45,
+    "ask": 0.47,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXMLBTB-26OCT282000MILTB-TBJARANDA8-2",
+    "bid": 0.29,
+    "ask": 0.31,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXMLBKS-26OCT282000MILTB-MILJMISIOROWSKI32-8",
+    "bid": 0.23,
+    "ask": 0.24,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXMLBKS-26OCT282000MILTB-TBDRASMUSSEN57-6",
+    "bid": 0.38,
+    "ask": 0.4,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXMLBHRR-26OCT282000MILTB-MILBTURANG2-2",
+    "bid": 0.44,
+    "ask": 0.46,
+    "before": null,
+    "after": null
+   }
+  ]
+ },
+ "NFL": {
+  "game": {
+   "sport": "NFL",
+   "gid": "2026_08_CAR_GB",
+   "date": "2026-10-29",
+   "week": 8,
+   "home": "GB",
+   "away": "CAR",
+   "start": 1793319300
+  },
+  "quoted": 14,
+  "would_rest_before": 0,
+  "would_rest_after": 0,
+  "markets": [
+   {
+    "ticker": "KXNFLREC-26OCT29CARGB-GBBMELTON16-1",
+    "bid": 0.51,
+    "ask": 0.52,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLREC-26OCT29CARGB-CARBTREMAYNE87-1",
+    "bid": 0.53,
+    "ask": 0.54,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLREC-26OCT29CARGB-GBCWATSON9-5",
+    "bid": 0.52,
+    "ask": 0.53,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLREC-26OCT29CARGB-CARCHUBBARD30-2",
+    "bid": 0.72,
+    "ask": 0.73,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLREC-26OCT29CARGB-CARDWALLER88-2",
+    "bid": 0.63,
+    "ask": 0.64,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLREC-26OCT29CARGB-CARJCOKER18-5",
+    "bid": 0.57,
+    "ask": 0.58,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLREC-26OCT29CARGB-CARJMETCHIE13-2",
+    "bid": 0.55,
+    "ask": 0.56,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLREC-26OCT29CARGB-GBJSMITH18-1",
+    "bid": 0.52,
+    "ask": 0.54,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLREC-26OCT29CARGB-GBMLLOYD32-2",
+    "bid": 0.33,
+    "ask": 0.34,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLREC-26OCT29CARGB-CARTMCMILLAN4-6",
+    "bid": 0.45,
+    "ask": 0.46,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLREC-26OCT29CARGB-CARTTREMBLE82-3",
+    "bid": 0.39,
+    "ask": 0.4,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLREC-26OCT29CARGB-GBTKRAFT85-4",
+    "bid": 0.62,
+    "ask": 0.63,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLPASSYDS-26OCT29CARGB-CARBYOUNG9-275",
+    "bid": 0.38,
+    "ask": 0.39,
+    "before": null,
+    "after": null
+   },
+   {
+    "ticker": "KXNFLPASSYDS-26OCT29CARGB-GBJLOVE10-300",
+    "bid": 0.31,
+    "ask": 0.32,
+    "before": null,
+    "after": null
+   }
+  ]
+ }
+}

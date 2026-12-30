@@ -2262,3 +2262,9 @@ The offline fit scripts also train on REG only; that is a training choice and is
 equals the mid to 1e-9 the side is YES or NO by rounding. On the 12-28 replay 32 rebounds rows changed side with no price change. Shadow
 candidate arms only; the arm is NO_BET.
 **Close when:** the compare has a tolerance, with a test.
+
+### GG-2216 — A dated fee lookup fails on Python 3.9
+**Status:** OPEN · **Severity:** LOW
+**Opened:** 2026-12-30 · W186.4 · **Pillar:** PLUMBING
+**What:** `quant/money.py` `_epoch` reads `2026-08-07T04:56:38.69+00:00` with `datetime.fromisoformat`, which on Python 3.9 takes only 3 or 6 decimals of a second. `fee_rate('KXMLBHIT', 0.5, side='maker', at='2026-09-01T00:00:00Z')` raises `ValueError` on 3.9.6 and returns on 3.11. This Mac's `python3` is 3.9.6; the server's version was not checked.
+**Close when:** the lookup returns the same fee on both.
