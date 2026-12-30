@@ -1,0 +1,9 @@
+team              men  expected minutes  players' points  drawn team  load  solved
+26DEC28CLEBOS home   10             239.6            122.7       116.9  1.05  0
+26DEC28CLEBOS away   10             253.8            108.4       107.8  1.01  0
+26DEC28GSWPHX home    9             234.8            115.0       114.9  1.00  0
+26DEC28GSWPHX away   10             239.5            112.4       109.5  1.03  0
+26DEC28MINDEN home    9             233.8            109.7       114.8  0.96  1
+26DEC28MINDEN away    9             252.4            123.3       111.8  1.10  0
+26DEC28NOPTOR home   10             274.5            140.5       119.6  1.18  0
+26DEC28NOPTOR away    7             192.9             94.8       110.6  0.86  1

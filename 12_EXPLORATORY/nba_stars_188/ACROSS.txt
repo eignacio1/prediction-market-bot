@@ -1,0 +1,4 @@
+NFL 2026 week 17, rec: 32 teams, shares over 0.97 (every tracked man cut by the same factor): 1, worst HOU 0.996
+NFL 2026 week 17, rush: 32 teams, shares over 0.97 (every tracked man cut by the same factor): 16, worst SEA 1.395
+NHL toy team, usual: team goals drawn 3.092, skaters add to 3.092, first man 0.361
+NHL toy team, loaded: team goals drawn 3.092, skaters add to 3.092, first man 0.492

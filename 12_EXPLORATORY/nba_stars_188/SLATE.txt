@@ -1,0 +1,38 @@
+rows 1556; engine price moved 0.1c+ 111, 1c+ 33; arm changed 0; model side changed 0; routed prop price moved 0
+  KXNBA3PT               rows  213 moved   37 1c+    7 arm changed   0 side changed   0
+  KXNBAAST               rows  169 moved    0 1c+    0 arm changed   0 side changed   0
+  KXNBABLK               rows   40 moved    0 1c+    0 arm changed   0 side changed   0
+  KXNBAGAME              rows    8 moved    0 1c+    0 arm changed   0 side changed   0
+  KXNBAPRA               rows  157 moved   34 1c+    9 arm changed   0 side changed   0
+  KXNBAPTS               rows  201 moved   40 1c+   17 arm changed   0 side changed   0
+  KXNBAREB               rows  227 moved    0 1c+    0 arm changed   0 side changed   0
+  KXNBASPREAD            rows  132 moved    0 1c+    0 arm changed   0 side changed   0
+  KXNBASTL               rows  109 moved    0 1c+    0 arm changed   0 side changed   0
+  KXNBATEAMTOTAL         rows  152 moved    0 1c+    0 arm changed   0 side changed   0
+  KXNBATOTAL             rows  116 moved    0 1c+    0 arm changed   0 side changed   0
+  KXNBAWINMARGIN         rows   32 moved    0 1c+    0 arm changed   0 side changed   0
+
+rebounds / assists rows moved (should be none): 0
+
+drawn mean points against the price (52 men with a points market)
+  teams with room, priced 20+:   2 men  drawn - priced today -0.35, new +0.04; largest gap new 0.06
+  teams with room, all men   :  12 men  drawn - priced today -0.02, new +0.00; largest gap new 0.10
+  full teams, priced 20+:   5 men  drawn - priced today -2.27, new -2.27; largest gap new 3.59
+  full teams, all men   :  40 men  drawn - priced today -1.06, new -1.06; largest gap new 3.59
+  priced 22+, one line each (priced / today / new, * = full team):
+    BOSJTATUM0       29.42 / 26.63 / 26.63 *
+    PHXDBOOKER15     29.31 / 27.68 / 27.68 *
+    DENJMURRAY27     26.25 / 25.80 / 26.31
+    CLEDMITCHELL45   22.13 / 21.14 / 21.14 *
+
+two-man points pairs from the game's own joint (both men priced 15+): 36; moved 0.1c+ 14, 1c+ 3; mean change +0.27c, largest 1.72c
+the parlay_pairs price (tested links times market singles) reads no draw: 0 of its pairs move.
+
+Jokic by hand
+  off: priced 19.58, drawn mean 19.37, solved; 20+ 45.3%  25+ 21.6%  30+ 8.7%  35+ 2.8%
+  on : priced 19.58, drawn mean 19.55, solved; 20+ 46.4%  25+ 22.8%  30+ 8.6%  35+ 2.8%
+   15+ engine 0.7435 -> 0.74875; routed 0.8781741361758972 -> 0.8781741361758972
+   20+ engine 0.453 -> 0.464; routed 0.7366276225827145 -> 0.7366276225827145
+   25+ engine 0.2165 -> 0.228; routed 0.5300000000000001 -> 0.5300000000000001
+   30+ engine 0.087 -> 0.0855; routed 0.33801490977818327 -> 0.33801490977818327
+   35+ engine 0.02775 -> 0.02775; routed 0.19864080686251284 -> 0.19864080686251284
