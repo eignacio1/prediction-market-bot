@@ -9,7 +9,8 @@ D = sys.argv[1]
 T = {"OAK": "LV", "SD": "LAC", "STL": "LA", "LAR": "LA", "JAC": "JAX", "ARZ": "ARI", "BLT": "BAL", "CLV": "CLE", "HST": "HOU"}
 g = pd.read_csv(f"{D}/games.csv", low_memory=False)
 g = g[(g.season >= 2013) & (g.game_type == "REG") & g.result.notna()].sort_values(["gameday", "game_id"]).copy()
-g["home_team"], g["away_team"] = g.home_team.replace(T), g.away_team.replace(T)
+fix = lambda c: c.map(lambda t: T.get(t, t))
+g["home_team"], g["away_team"] = fix(g.home_team), fix(g.away_team)
 r, own = {}, []
 for x in g.itertuples():
     f = .6 if x.week == 1 else 1
@@ -21,13 +22,13 @@ for x in g.itertuples():
 g["own"] = own
 s = pd.concat([pd.read_parquet(f"{D}/snap{y}.parquet") for y in range(2013, 2027)])
 s = s[(s.game_type == "REG") & ~s.position.isin(["QB", "K", "P", "LS"])].copy()
-s["team"], s["pct"] = s.team.replace(T), s[["offense_pct", "defense_pct"]].max(axis=1)
+s["team"], s["pct"] = fix(s.team), s[["offense_pct", "defense_pct"]].max(axis=1)
 pl = pd.read_parquet(f"{D}/players.parquet")
 ids = pl.dropna(subset=["pfr_id", "gsis_id"]).drop_duplicates("pfr_id").set_index("pfr_id").gsis_id
 s["gid"] = s.pfr_player_id.map(ids)
 i = pd.concat([pd.read_parquet(f"{D}/inj{y}.parquet") for y in range(2013, 2027)])
 i = i[(i.game_type == "REG") & i.report_status.isin(["Out", "Doubtful"])]
-i = set(zip(i.season, i.week, i.team.replace(T), i.gsis_id))
+i = set(zip(i.season, i.week, fix(i.team), i.gsis_id))
 n = {}
 for (y, t), d in s.groupby(["season", "team"]):
     m = d[d.gid.notna()].pivot_table(index="gid", columns="week", values="pct", aggfunc="max").fillna(0)
