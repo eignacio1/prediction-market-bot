@@ -2280,5 +2280,6 @@ candidate arms only; the arm is NO_BET.
 **Close when:** the switch is on and a Muse Live Refresh run with a status-only file succeeds.
 
 ### GG-2219 — The two-game football readout compares on unweighted draws (OPEN, 2026-12-30, W188.3)
+**Status:** OPEN
 **What:** `12_EXPLORATORY/nfl_out_187/two_games.py` computes its closing-anchored column, and its "before" without a margin, on draws that do not carry the market weights, so a total at the line can read far from 50%.
 **Close when:** both columns use the draws reweighted to the market line, and the W187.2 readout is rerun or marked.
