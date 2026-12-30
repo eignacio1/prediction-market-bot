@@ -2088,6 +2088,7 @@ exactly miss the cut ones. Whether the box's own reader has the same fault was n
 The offline fit scripts also train on REG only; that is a training choice and is not counted here.
 **Fix:** per file, include WC/DIV/CON/SB where the output is a live input; leave training filters alone.
 **Close when:** the player-rate and matchup filters are settled before the Divisional round, and each other line is fixed or written down as intended.
+**W186.1 (2026-12-29):** the live inputs take playoff games behind `PM_NFL_PLAYOFF_INPUTS` (OFF); training and attribute builds left REG-only on purpose (`12_EXPLORATORY/nfl_playoffs_186/RESULT_W186_1.md`). Stays OPEN until the switch is on, here and as a GitHub variable, before the Divisional round.
 
 ### GG-2185 — board_v3 puts too little weight on winning margins of 3 and 6, and too much on 10
 **Status:** OPEN · **Severity:** MEDIUM
@@ -2146,6 +2147,7 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** `nfl_event_store.yml` failed 12-08, 12-16 and 12-22 on "officials: 4 duplicate keys": one official listed in two jobs in four games from 2005 to 2016. The check runs before the matchup book is built, so `data/nfl/matchup_book_v3` stopped at week 12 while the v3 challenger and the board engine kept reading it. No alarm covers a failed GitHub job. `mlb_games_cache_sync.yml` has also failed twice a day since the season ended.
 **Fix (2026-12-26):** officials get a measured ceiling (0.02%); the MLB job runs in season months only. Build re-run by hand.
 **Close when:** the book holds every finished week and the session scan prints any scheduled GitHub job whose last run failed.
+**W186.1 (2026-12-29):** the session scan now runs `scripts/nfl_store_staleness.py` (RED when the book or player store is over a week behind). Stays OPEN: failed scheduled GitHub jobs in general are still not printed by this.
 
 ### GG-2197 — the server's results, order books and frozen-test rows exist on one disk with no copy
 **Status:** OPEN · **Severity:** HIGH
