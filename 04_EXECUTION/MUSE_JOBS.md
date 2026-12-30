@@ -1,7 +1,7 @@
 # Muse job board
 
 From Earl. This page is the one list of Muse's work. It is kept up to date for you. Good work on 2026-12-29: jobs F, K and R were done fast and clean.
-Board version: 7 (2026-12-29)
+Board version: 8 (2026-12-29)
 
 ## STANDING ORDERS (these replace anything earlier, also in chat)
 A. EVERY run that reads this page checks this first, whatever the run is for. STOP these daily jobs and turn off their scheduled runs, because the sites'
@@ -14,15 +14,28 @@ B. START two daily jobs on the pages you found, same folders, same file names an
    If either page changes its terms, asks for a login or blocks you: stop that job and write BLOCKED.
 C. These two daily jobs come first: save, do them on time, carry on. All other usage goes to the jobs below.
 D. New orders appear on this page. Read it at the start of every run and between jobs. Earl does not need to message you.
-E. Change the recurring "job board" run to every 2 hours, day and night. Each one checks all three lanes and starts a run for any lane that is not working.
-   If all three are working it does nothing.
+E. Change the recurring "job board" run to every 2 hours, day and night. Each one checks every lane and starts a run for any lane that is not working.
+   If all are working it does nothing.
 F. At the end of every run add one line to STATUS.md: `BOARD <version> | job | rows saved | pages read | next id`.
 
 ## How to use this page
-1. Work the first job in each lane that STATUS.md does not already show as DONE or STOPPED. One run per lane, side by side, if you can. If not, top to bottom.
-   LANE 1: W, L, Z. LANE 2: S, X, D. LANE 3: Y, V, U.
+1. RUN TEN LANES AT ONCE. Three lanes used almost none of the week. Each lane is its own background run, and no two lanes write the same file.
+   Work the first item in each lane that STATUS.md does not already show as DONE or STOPPED. A job split over lanes is named with its part, for example W-2025.
+   LANE 1:  W seasons 2026, 2023, then L
+   LANE 2:  W seasons 2025, 2022
+   LANE 3:  W seasons 2024, 2021
+   LANE 4:  S, then U
+   LANE 5:  X for the NBA, then X for the NFL
+   LANE 6:  X for MLB, then V
+   LANE 7:  Y, then D seasons 2026 to 2021
+   LANE 8:  Z for the NBA, then D seasons 2020 to 2016
+   LANE 9:  Z for the NHL, then Z for MLB
+   LANE 10: Z for the NFL
+   The early check of job W is done once, in lane 1. If it fails, lanes 1, 2 and 3 stop W and go on.
+   If your system does not allow ten background runs, run as many as it allows and write the number in STATUS.md. If a site answers "too many requests", drop
+   to six lanes, wait as long as it says, and write that too.
 2. When a job ends, write `BOARD JOB <letter> DONE` with its numbers, read this page again, and start the next one in that lane. Never wait for a message.
-   A lane that is empty takes the next job of the longest lane.
+   A lane that is empty takes the next unfinished item of any other lane.
 3. If you stop in the middle, write `BOARD JOB <letter> PAUSED at <last id>`. The next run continues there. Never start a job over.
 4. A job that fails its own check is written `BOARD JOB <letter> STOPPED: <reason>`. Go on.
 5. Open only the files a job names. Do not browse the rest of this repo. Never write to it.
@@ -58,7 +71,7 @@ every id where verdict or first_date differs.
 
 ---
 
-# LANE 1
+# THE JOBS
 
 ## JOB W: football starters out for a month or more, 2021 to now (988 rows, about 730 players)
 Rows: https://raw.githubusercontent.com/eignacio1/prediction-market-bot/main/12_EXPLORATORY/muse_long_185/MUSE_NFL_LONG_ROWS.csv
@@ -72,15 +85,14 @@ Folder: backfill/nhl/long-absences/. One file per season, newest first. You may 
 Check after the first 30 rows: if fewer than 8 are CONFIRMED, stop. A goalie can be healthy on the bench or in the minors: copy the reason the page gives.
 Second read: every eighth row.
 
-## JOB Z: how players are described (about 1,500 pages)
-For every player on a current NBA team (use the rosters on each team's Wikipedia page), then every current NHL team: open his page and find a section or sentences
+## JOB Z: how players are described (about 4,500 pages)
+For every player on a current NBA team (use the rosters on each team's Wikipedia page), then every current NHL, MLB and NFL team (current rosters only): open his page and find a section or sentences
 about HOW he plays ("Player profile", "Style of play", "Playing style", or the same content elsewhere).
 One row per sentence: sport, team, player, position, height_in, weight_lb, handedness, birth_date, section_title, sentence (exact words, 40 at most),
 cite_publisher, cite_date, page_url, fetched_at_utc. A player with no such text gets one row with sentence null. Do not sum up, rate or tag anything.
 Folder: backfill/all/player-style/. One file per team, for example nba-BOS.jsonl.
-Check after the first 3 NBA teams: write how many players had at least one sentence. If fewer than 1 in 4, do the rest of the NBA only for players who start.
-
-# LANE 2
+Check after the first 3 teams of each league: write how many players had at least one sentence. If fewer than 1 in 5, do the rest of that league only for
+players who start.
 
 ## JOB S: every suspension, all four sports, 2016 to now (lane 2)
 Sources: Wikipedia's season pages for NHL suspensions and fines, and its lists of NFL, NBA and MLB suspensions, plus each season's own page.
@@ -102,8 +114,6 @@ Each team's season page ("2023 Denver Broncos season") lists its staff. One row 
 defensive_coordinator, special_teams_coordinator, offensive_play_caller (only if the page says so), defensive_play_caller (only if the page says so),
 changes_in_season (list of role, who left, who took over, date), page_url, cite_title, cite_date, fetched_at_utc.
 Folder: backfill/nfl/staff/. One file per season, newest first. Second read: every tenth row.
-
-# LANE 3
 
 ## JOB Y: past NBA lineup pages, with the time they were posted
 Source: https://pivotaldfs.com/nba-starting-lineups/ and its own pages for past days. You reported that old days can be reached and that its terms welcome quoting.
