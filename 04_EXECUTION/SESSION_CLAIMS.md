@@ -2106,3 +2106,4 @@
 | 2026-12-30T23:04:50Z | W188.5 | W188.5 — DOWN: BASEBALL, THE DRESS REHEARSAL. FOR D4 |
 | 2026-12-30T23:04:58Z | W188.4 | W188.4 — UP: NBA, THE STARS' REAL SHARE. FOR D4 |
 | 2026-12-30T23:05:05Z | W188.3 | W188.3 — DOWN: FOOTBALL THROUGH THE PLAYOFFS. FOR D4 |
+| 2026-12-30T23:54:59Z | W188.5 | MERGED: NO — branch `session/20261230T230438Z-w188-5-mlb-rehearsal` awaiting merge (HEAD 437b38b6 not on origin/main) — W188.5 stopped at the data terms: MLB's appear to bar scripted collection; no rehearsal built; March list rewritten |
