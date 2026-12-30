@@ -24,6 +24,11 @@ if [ -n "$(git -C "$WT" status --porcelain)" ]; then
   exit 1
 fi
 
+# A copy made since 2026-12-29 is saved first (files git does not hold, unpushed commits), then removed: scripts/copies.py.
+if [ -f "$(git -C "$WT" rev-parse --path-format=absolute --git-dir)/pm_copy.json" ]; then
+  exec python3 "$SCRIPT_DIR/copies.py" retire "$WT"
+fi
+
 # git removes ignored files without a word, so data left in a copy must stop the removal here (2026-12-29).
 LEFT="$(git -C "$WT" status --porcelain --ignored | grep '^!!' | grep -vE '(__pycache__|\.pytest_cache|\.ruff_cache|\.mypy_cache|\.DS_Store)/?$' || true)"
 if [ -n "$LEFT" ]; then
