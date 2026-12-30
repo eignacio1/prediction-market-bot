@@ -906,6 +906,7 @@ WRITER_COVERAGE: dict = {
     "nba_player_box_backfill.py": ("exempt", "history backfill"),
     "nfl_injury_snapshot.py": ("exempt", "input capture"),
     "run_nba_late_reprice.py": ("exempt", "re-prices saved NBA games on news; its rows are the board engines' ledger, its silence is the 26h log staleness in RUNTIME_REGISTRY"),
+    "run_nhl_late_reprice.py": ("exempt", "re-prices saved NHL games when the goalie is named; its rows are the board engines' ledger, its silence is the 26h log staleness in RUNTIME_REGISTRY"),
     "nhl_backfill.py": ("exempt", "history backfill"),
     "nhl_shadow_settle.py": ("exempt", "settles existing rows"),
     "run_mlb_calib_monitor.py": ("exempt", "monitor"),

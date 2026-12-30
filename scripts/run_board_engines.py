@@ -93,6 +93,8 @@ def step_env(environ) -> dict:
     # Approved but NOT on, no room yet (backlog S-01): PM_NHL_PLAYER_DRAWS + PM_NHL_PLAYER_USAGE (290 of 300), PM_BOARD_FACTS + PM_PROPS_CONTEXT (196 to 250 of 200).
     for k, v in (("PM_NFL_PLAYER_USAGE", "on"), ("PM_NFL_SIM_V4", "on"), ("PM_NFL_GAME_RATING", "1")):
         env.setdefault(k, v)
+    # ON 2026-12-30, operator 11:48 PT "Yes I approve" (nhl_late_reprice_install): saves each hockey game's inputs file for the late goalie pass. No price changes.
+    env.setdefault("PM_NHL_LATE_REPRICE", "on")
     env["PYTHONPATH"] = os.pathsep.join(p for p in (str(ROOT / "src"), str(ROOT), env.get("PYTHONPATH")) if p)
     return env
 
