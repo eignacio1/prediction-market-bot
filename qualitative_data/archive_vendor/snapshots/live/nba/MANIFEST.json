@@ -4,7 +4,7 @@
     "refs": "2026-12-29"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "d6943296bf268fcf934b84a1f9796d3e9273d64c",
+  "archive_sha": "bda82c06e6cf88aa9aa272d29028d22283673190",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nba:injuries",
@@ -359,7 +359,7 @@
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-30T19:53:36Z",
+  "refreshed_at_utc": "2026-12-30T20:23:45Z",
   "refused": [],
   "total_bytes": 1762781,
   "w": "W160.6",

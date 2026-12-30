@@ -6,7 +6,7 @@
     "refs": "2026-12-16"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "d6943296bf268fcf934b84a1f9796d3e9273d64c",
+  "archive_sha": "bda82c06e6cf88aa9aa272d29028d22283673190",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nhl:closes",
@@ -248,12 +248,12 @@
       "snapshot_last": "2026-12-29T23:00:00Z"
     },
     {
-      "bytes": 2186,
+      "bytes": 2181,
       "path": "goalies-2026-12-30.jsonl",
       "rows": 5,
-      "sha256": "c80c68ebe0e5ae49c8d6de11ddae2e00bb60038ece4d6d8aa7539d6cc544c739",
-      "snapshot_first": "2026-12-30T19:52:00Z",
-      "snapshot_last": "2026-12-30T19:52:00Z"
+      "sha256": "b5c060c1080f1513002a481c3cf235b36769d2ee6b6cc757611a9fa516a0d930",
+      "snapshot_first": "2026-12-30T20:19:00Z",
+      "snapshot_last": "2026-12-30T20:19:00Z"
     },
     {
       "bytes": 27832,
@@ -410,9 +410,9 @@
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-30T19:53:36Z",
+  "refreshed_at_utc": "2026-12-30T20:23:45Z",
   "refused": [],
-  "total_bytes": 538449,
+  "total_bytes": 538444,
   "w": "W160.6",
   "window_days": 45
 }
