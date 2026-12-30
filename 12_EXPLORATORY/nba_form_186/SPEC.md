@@ -21,3 +21,24 @@ Written 2026-12-29, before any code or score of this block.
 - **One rule**, chosen from the diagnosis on the fit seasons only and written here before the judge runs.
 - **Comparator:** `PM_NBA_TRIES` alone; a level shift per group; the season average.
 - **Bar:** stars in a cold week miss by less than with TRIES alone, 90% interval below zero; all players no worse on any stat; P(20+) and P(25+) for stars within 2 points of what happened; game margin and total identical; board under 300 MB.
+
+## Diagnosis and the declared rule (written 2026-12-29, before any 2023-24 / 2024-25 score)
+
+Where the fault was, on 2021-22 and 2022-23 (46,874 player-games; `diag.py`, `DIAG.txt`):
+
+1. **The draw's blowout trim is the biggest fault.** Expected minutes already match minutes played for settled stars; the trim takes about 2.3 points more off them.
+2. For cold stars the expected minutes themselves run 1.4 to 2.2 minutes low.
+3. A downward form move hurts the price of a cold star. An upward move helps a hot player. For everyone else recent games help.
+4. The opponent term applied twice (`opp2` on top of the rate's own) is a code difference from how 184.4 fitted, but it does no harm here. Left as is.
+
+**The one rule** (settled = usage >= 24 and minutes >= 24 over the last ten; no other player is touched):
+
+- a form move below zero counts for nothing (form weight 0); a move above zero is unchanged;
+- expected minutes below the player's season minutes go three quarters of the way back up (w = 0.75); season minutes are the mean of this season's games in the box.
+
+"Minutes changed or only shooting" is carried by the two parts: the minutes weight is the minutes part, the form weight the shooting part.
+
+**For one set of minutes (GG-2203):** the game draw centres its blowout trim (`blow_center`), so a player's mean minutes in the draw are the minutes the prop was priced on.
+
+**How it was chosen:** the smallest squared miss on points for cold stars among settings whose all-star miss is no worse than (w=0, form weight 1).
+**Other versions tried** (`fit.py`, `FIT.txt`): w in {0, .25, .5, .75, 1} crossed with form weight in {0, .25, .5, .75, 1}; the best all-star setting was w=.5, weight .75 (flat). No other family was tried after this.
