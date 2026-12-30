@@ -132,7 +132,7 @@ def test_alarm_says_an_unreadable_schedule_and_stays_quiet(tmp_path, capsys):
 
 # ---- the poller: off as shipped; on, it cannot loop, pile up or commit an empty change --------------------------------------------
 def poller_on():
-    spec = importlib.util.spec_from_file_location("poller_on", ROOT / "12_EXPLORATORY" / "nhl_goalie_187" / "poller_on.py")
+    spec = importlib.util.spec_from_file_location("poller_on", ROOT / "scripts" / "muse_poller_on.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m

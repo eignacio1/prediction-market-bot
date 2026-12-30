@@ -15,7 +15,7 @@ A game counts when its file was on the server 20 minutes before its start. 12-19
 The copy is the whole delay for hockey. For the NBA, 14 games start before Muse has written the file.
 
 ## 2. The poller (`.github/workflows/muse_live_refresh.yml`, OFF)
-- **Turn on:** `python3 12_EXPLORATORY/nhl_goalie_187/poller_on.py`, then commit. It flips the four marked lines together and refuses a second run.
+- **Turn on:** `python3 scripts/muse_poller_on.py`, then commit. It flips the four marked lines together and refuses a second run.
 - **Cost:** one runner all day, about 4.4 chained runs and 2 revivals a day, about 720 API calls a day plus a schedule read at each look. Public repo, no charge.
 - **Cannot pile up or loop:** one concurrency group, a time-bounded loop, one dispatch after it. It commits only when a `.jsonl` changed or the heartbeat is 12 h old, never empty.
 - **If it dies:** two daily crons revive the chain.
@@ -32,8 +32,8 @@ The block named 12-19; 12-28 was added because its real file landed the next day
 
 | evening | file as it really landed | with the poller | pass | peak | lines moved | player prices moved |
 |---|---|---|---|---|---|---|
-| 12-19 | 0 of 9 | 6 of 6 that could be caught (3 had started) | 13.4 s | 149.2 MB | 26 of 144, mean 1.04c, max 2.56c | 211 of 1,024, mean 0.34c, max 1.31c |
-| 12-28 | 0 of 7 | 7 of 7 | 19.4 s | 151.4 MB | 65 of 112, mean 2.22c, max 7.11c | 539 of 802, mean 0.73c, max 3.39c |
+| 12-19 | 0 of 9 | 6 of 6 that could be caught (3 had started) | 10.6 s | 150.0 MB | 26 of 144, mean 1.04c, max 2.56c | 211 of 1,024, mean 0.34c, max 1.31c |
+| 12-28 | 0 of 7 | 7 of 7 | 12.3 s | 147.8 MB | 65 of 112, mean 2.22c, max 7.11c | 539 of 802, mean 0.73c, max 3.39c |
 
 **Choices re-run on the same quotes:**
 

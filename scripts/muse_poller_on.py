@@ -1,11 +1,11 @@
 """W187.3: the four "POLLER ON" lines of muse_live_refresh.yml, flipped together (the window runs this; a test runs it on a copy).
-  python3 12_EXPLORATORY/nhl_goalie_187/poller_on.py [PATH]      PATH defaults to the live workflow. Running it twice refuses."""
+  python3 scripts/muse_poller_on.py [PATH]      PATH defaults to the live workflow. Running it twice refuses."""
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
-WORKFLOW = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "muse_live_refresh.yml"
+WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "muse_live_refresh.yml"
 EDITS = [
     ("""    - cron: '52 23 * * *'
     - cron: '37 4 * * *'
@@ -28,7 +28,7 @@ EDITS = [
 def turn_on(text: str) -> str:
     for old, new in EDITS:
         if text.count(old) != 1:
-            raise SystemExit(f"poller_on: expected exactly one of {old.strip().splitlines()[0]!r}; nothing changed")
+            raise SystemExit(f"muse_poller_on: expected exactly one of {old.strip().splitlines()[0]!r}; nothing changed")
         text = text.replace(old, new)
     return text
 

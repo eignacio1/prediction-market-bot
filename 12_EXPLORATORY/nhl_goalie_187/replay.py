@@ -2,15 +2,18 @@
   real    the goalie file reaches the server when it really landed in the repo (+5 min, the pull)
   poller  it reaches the server 15 minutes after Muse wrote it (poll 10 + pull 5)
 The first price is the server's producer at 14:30Z (dry: no order, no network beyond the store). Run from anywhere:
-  replay.py STORE_ROOT PRICE_ARCHIVE SCRATCH_DIR DATE [DATE ...]     writes EVENING_<DATE>.md beside this file
+  replay.py STORE_ROOT PRICE_ARCHIVE DATE [DATE ...]     writes EVENING_<DATE>.md beside this file; scratch under _raw/
 Quotes are only those already archived on this Mac; a date with none reports fair values and no choices."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
+import multiprocessing
 import os
 import resource
+import runpy
 import shutil
-import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -22,6 +25,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src"), str(ROOT / "scripts"), str(HERE.pa
 from _fence import safe_out  # noqa: E402
 import on_time as OT  # noqa: E402
 import run_nhl_late_reprice as L  # noqa: E402
+from prediction_market_bot import io_jsonl as J  # noqa: E402
 
 SWITCHES = {"PM_BOARD_LOW_MEM": "on", "ARROW_DEFAULT_MEMORY_POOL": "system", "PM_NHL_TEAM_FORM": "on", "PM_NHL_ENDGAME": "on",
             "PM_NHL_PLAYER_DRAWS": "1", "PM_NHL_PLAYER_USAGE": "1", "PM_NHL_SOURCE_STAMP": "on", "PM_MUSE_SNAPSHOT_VENDOR": "on",
@@ -104,11 +108,47 @@ def prices(before: str, after: str) -> None:
 
 
 # ---- the evening ---------------------------------------------------------------------------------------------------------------------
-def child(env: dict, *args) -> object:
-    r = subprocess.run([sys.executable, str(Path(__file__).resolve()), *args], env=env, capture_output=True, text=True, cwd=str(ROOT))
-    if r.returncode:
-        raise SystemExit(f"{args[0]} failed:\n{r.stderr[-3000:]}")
-    return json.loads(r.stdout.strip().splitlines()[-1])
+def _step(conn, name: str, args: tuple) -> None:
+    """In the spawned process: one step, its stdout caught; the last line is the step's answer."""
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        if name == "challenger":
+            sys.argv = [str(ROOT / "scripts" / "run_board_challenger.py"), *args]
+            try:
+                runpy.run_path(sys.argv[0], run_name="__main__")
+            except SystemExit as e:
+                if e.code:
+                    raise
+        else:
+            {"produce": produce, "same": same, "pass": one_pass, "prices": prices}[name](*args)
+    conn.send(buf.getvalue())
+
+
+def run_child(env: dict, name: str, args: tuple) -> str:
+    """A fresh interpreter per step (spawn), with exactly ``env``."""
+    ctx = multiprocessing.get_context("spawn")
+    recv, send = ctx.Pipe(duplex=False)
+    keep = dict(os.environ)
+    os.environ.clear()
+    os.environ.update(env)
+    try:
+        p = ctx.Process(target=_step, args=(send, name, args))
+        p.start()
+    finally:
+        os.environ.clear()
+        os.environ.update(keep)
+    send.close()                                  # so a child that dies ends the read instead of hanging it
+    try:
+        out = recv.recv()
+    except EOFError:
+        p.join()
+        raise SystemExit(f"{name} failed (exit {p.exitcode}); its error is above")
+    p.join()
+    return out
+
+
+def child(env: dict, name: str, *args) -> object:
+    return json.loads(run_child(env, name, args).strip().splitlines()[-1])
 
 
 def file_times(date: str) -> dict:
@@ -134,27 +174,23 @@ def quotes_at(archive: str, date: str, now: datetime) -> list:
     best: dict = {}
     for offset in (0, 1):
         f = Path(archive) / f"prices_{(datetime.fromisoformat(date) + timedelta(days=offset)):%Y-%m-%d}.jsonl"
-        if not f.is_file():
+        if not J.exists(str(f)):
             continue
-        with open(f) as fh:  # ledger-read-ok: one day's local price archive, streamed line by line
-            for line in fh:
-                if "KXNHL" not in line or day not in line:
-                    continue
-                r = json.loads(line)
-                t = L._t(r["run_ts"])
-                if now - timedelta(hours=3) <= t <= now and (r["ticker"] not in best or t > best[r["ticker"]][0]):
-                    best[r["ticker"]] = (t, r)
+        for line in J.iter_lines(str(f)):
+            if "KXNHL" not in line or day not in line:
+                continue
+            r = json.loads(line)
+            t = L._t(r["run_ts"])
+            if now - timedelta(hours=3) <= t <= now and (r["ticker"] not in best or t > best[r["ticker"]][0]):
+                best[r["ticker"]] = (t, r)
     num = lambda v: None if v in (None, "") else float(v)  # noqa: E731    the archive keeps dollars as text; the challenger takes numbers
     return [{"ticker": k, "event_ticker": r["event_ticker"], "yes_bid": num(r.get("yes_bid")), "yes_ask": num(r.get("yes_ask"))}
             for k, (_t, r) in sorted(best.items())]
 
 
 def challenge(env: dict, draws_root: str, markets: str, archive: str, now: str, out: str) -> dict:
-    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "run_board_challenger.py"), "--board", "--sport", "nhl", "--draws-root", draws_root,
-                        "--markets", markets, "--quote-root", archive, "--now", now, "--out", out],
-                       env=env, capture_output=True, text=True, cwd=str(ROOT))
-    if r.returncode:
-        raise SystemExit(f"challenger failed:\n{r.stderr[-3000:]}")
+    run_child(env, "challenger", ("--board", "--sport", "nhl", "--draws-root", draws_root, "--markets", markets,
+                                  "--quote-root", archive, "--now", now, "--out", out))
     with open(out) as fh:  # ledger-read-ok: this replay's own scratch output, one slate
         return {row["ticker"]: row for row in map(json.loads, fh) if not row.get("error")}
 
@@ -163,7 +199,7 @@ def choices(env: dict, archive: str, date: str, before: str, after: str, now: da
     mk = quotes_at(archive, date, now)
     if not mk:
         return {"markets": 0}
-    mf = scratch / "markets.json"
+    mf = safe_out(scratch / "markets.json")
     mf.write_text(json.dumps(mk))
     a = challenge(env, before, str(mf), archive, iso(now), str(scratch / "rows_before.jsonl"))
     b = challenge(env, after, str(mf), archive, iso(now), str(scratch / "rows_after.jsonl"))
@@ -193,9 +229,9 @@ CHOICES = {"arm": lambda r: r.get("arm"),
 def evening(store_root: str, archive: str, scratch: Path, date: str) -> None:
     base = {k: v for k, v in os.environ.items() if not k.startswith("PM_")}
     env = {**base, **SWITCHES}
-    day = scratch / date
+    day = safe_out(scratch / date)
     shutil.rmtree(day, ignore_errors=True)
-    first = day / "first"
+    first = safe_out(day / "first")
     first.mkdir(parents=True)
     built = child(env, "produce", store_root, date, str(first))
     identical = child(env, "same", store_root, date, str(first))
@@ -205,12 +241,13 @@ def evening(store_root: str, archive: str, scratch: Path, date: str) -> None:
     tips = {k: L._t(r["tip"]) for k, r in recs.items()}
     arms = {}
     for arm, landed in times.items():
-        root = day / arm
+        root = safe_out(day / arm)
         shutil.copytree(first, root)
         empty, full = day / f"muse_{arm}_empty", day / f"muse_{arm}"
         empty.mkdir()
         full.mkdir()
-        shutil.copy(src, full / src.name)
+        dst = safe_out(full / src.name)
+        dst.write_bytes(src.read_bytes())
         log, priced = [], {}
         for now in pass_times(date):
             muse = full if now >= landed else empty
@@ -298,16 +335,7 @@ def report(date, built, identical, tips, arms, moved, pick, pick_at, other) -> N
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1]
-    if cmd == "produce":
-        produce(*sys.argv[2:5])
-    elif cmd == "same":
-        same(*sys.argv[2:5])
-    elif cmd == "pass":
-        one_pass(*sys.argv[2:6])
-    elif cmd == "prices":
-        prices(*sys.argv[2:4])
-    else:
-        store_root, archive, scratch = sys.argv[1], sys.argv[2], Path(sys.argv[3])
-        for date in sys.argv[4:]:
-            evening(store_root, archive, scratch, date)
+    store_root, archive = sys.argv[1], sys.argv[2]
+    scratch = safe_out("nhl_goalie_187/_raw/replay")
+    for date in sys.argv[3:]:
+        evening(store_root, archive, scratch, date)

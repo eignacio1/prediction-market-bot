@@ -1,10 +1,11 @@
 """Step 1: was each evening's lineup / goalie file on the server before each game? Times only, no news content.
 
-Usage: on_time.py --latency latency.json --games games_2026.parquet   (latency = muse_snapshot_vendor.py --latency output)
+Usage: on_time.py --latency latency.json --games games_2026.parquet --landed landed.txt
+  latency = muse_snapshot_vendor.py --latency output; landed =
+  git log origin/main --diff-filter=A --format=@%cI --name-only -- qualitative_data/archive_vendor/snapshots/live > landed.txt
 Landing = first commit on origin/main adding the live file; server = landing + PULL_MIN. On time = in hand LEAD_MIN before the start."""
 import argparse
 import json
-import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -23,11 +24,16 @@ def ts(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
 
 
-def landed(sport, kind, day):
+def landed(log, sport, kind, day):
+    """Earliest commit adding the live file, from ``git log --format=@%cI --name-only`` text (command in the module docstring)."""
     path = f"qualitative_data/archive_vendor/snapshots/live/{sport}/{kind}-{day}.jsonl"
-    out = subprocess.run(["git", "-C", str(ROOT), "log", "origin/main", "--diff-filter=A", "--format=%cI", "--", path],
-                         capture_output=True, text=True, check=True).stdout.split()
-    return min(map(ts, out)) if out else None
+    when, found = None, []
+    for line in log.splitlines():
+        if line.startswith("@"):
+            when = ts(line[1:])
+        elif line == path:
+            found.append(when)
+    return min(found) if found else None
 
 
 def starts(sport, games_parquet):
@@ -49,14 +55,14 @@ def on_time(start_list, have):
     return sum(1 for s in start_list if have is not None and have <= s - timedelta(minutes=LEAD_MIN))
 
 
-def table(latency, games_parquet):
+def table(latency, games_parquet, log):
     rows = []
     for sport, kind in KINDS.items():
         for day, ss in sorted(starts(sport, games_parquet).items()):
             muse = [r for r in latency if (r["sport"], r["kind"], r["day"]) == (sport, kind, day)]
             written = min((ts(c) for r in muse for c in r["commits_utc"]), default=None)
             read = min((ts(r["snapshot_first"]) for r in muse if r["snapshot_first"]), default=None)
-            repo = landed(sport, kind, day)
+            repo = landed(log, sport, kind, day)
             poll = written + timedelta(minutes=POLL_MIN + PULL_MIN) if written else None
             z = lambda t: t.strftime("%m-%d %H:%MZ") if t else None
             rows.append({"sport": sport, "day": day, "games": len(ss), "first_start": z(min(ss)), "muse_read": z(read),
@@ -91,8 +97,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--latency", required=True)
     ap.add_argument("--games", required=True)
+    ap.add_argument("--landed", required=True)
     a = ap.parse_args()
-    rows = table(json.loads(Path(a.latency).read_text()), a.games)
+    rows = table(json.loads(Path(a.latency).read_text()), a.games, Path(a.landed).read_text())
     safe_out(HERE / "on_time.json").write_text(json.dumps(rows, indent=1) + "\n")
     safe_out(HERE / "ON_TIME.md").write_text(render(rows))
     print(render(rows))
