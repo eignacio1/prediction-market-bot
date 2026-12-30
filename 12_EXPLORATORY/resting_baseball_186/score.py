@@ -18,8 +18,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "src"), str(HERE.parent), str(HERE.parent / "resting_184"), str(HERE.parent / "nba_props_tree_182")]
 
+import pull as P  # noqa: E402  (first: analyze puts other folders' pull.py on the path)
 import analyze  # noqa: E402
-import pull as P  # noqa: E402
 import resting as R  # noqa: E402  (184.3: quote, limit_price, first_fill, describe, judge)
 from _fence import safe_out  # noqa: E402
 from prediction_market_bot.decision_trees.arm_costs.choice_cost import price_range  # noqa: E402

@@ -199,22 +199,26 @@ def row(series, m, key, mean, n, pid) -> dict:
             "settle": None if v in (None, "") else float(v), "volume_fp": float(m.get("volume_fp") or 0)}
 
 
-def by_player(markets: list) -> dict:
+def by_player(markets: list, key=None) -> dict:
     out: dict = {}
     for m in markets:
-        out.setdefault(R.norm_name(m["yes_sub_title"].split(":")[0]), []).append(m)
+        out.setdefault((key or R.norm_name)(m["yes_sub_title"].split(":")[0]), []).append(m)
     return out
 
 
+def mlb_key(name: str) -> tuple:
+    """(name, club tag). Initials lose their periods ("T.J." and "TJ" are one man); "Max Muncy (LAD)" keeps LAD to tell two apart."""
+    m = re.match(r"(.*?)\s*(?:\(([A-Z]+)\))?$", name)
+    return R.norm_name(m[1].replace(".", "")), MLB_CODES.get(m[2], m[2]) if m[2] else ""
+
+
 def mlb_history() -> dict:
-    """norm name -> that name's box rows of the season, oldest first."""
-    rows = []
-    for g in schedule():
+    """norm name -> {player id: that man's season rows (date, team, box row), oldest first}."""
+    out: dict = {}
+    for g in sorted(schedule(), key=lambda g: (g["start"], g["gid"])):
         for r in load(RAW / "mlb_box" / f"{g['gid']}.json.gz"):
-            rows.append({**r, "date": g["date"], "start": g["start"], "gid": g["gid"]})
-    d = pd.DataFrame(rows).sort_values(["start", "gid"])
-    d["key"] = d.name.map(R.norm_name)
-    return {k: v for k, v in d.groupby("key", sort=False)}
+            out.setdefault(mlb_key(r["name"])[0], {}).setdefault(r["pid"], []).append((g["date"], r["team"], r))
+    return out
 
 
 def mlb_plan(miss: dict) -> list:
@@ -238,26 +242,28 @@ def mlb_plan(miss: dict) -> list:
         g, tails = found[gid]
         teams, rows = {g["away"], g["home"]}, []
         for series, col in MLB.items():
-            players = by_player([m for t in tails for m in ev[series].get(t, [])])
+            players = by_player([m for t in tails for m in ev[series].get(t, [])], mlb_key)
             elig = []
             for key in sorted(players):
-                h = hist.get(key)
-                if h is None:
+                name, club = key
+                men = hist.get(name)
+                if men is None:
                     miss["no_name_" + series] = miss.get("no_name_" + series, 0) + 1
                     continue
-                h = h[h.date < g["date"]]                      # earlier days only: nothing from this day
-                h = h[h.gs == 1] if col == "k" else h[h.pa > 0]
-                h = h[[c for c in ("pid", "team", col)]]
-                on = [p for p, v in h.groupby("pid") if v.team.iloc[-1] in teams]
+                on = []
+                for pid in sorted(men):                        # earlier days only: nothing from this day
+                    h = [x for x in men[pid] if x[0] < g["date"] and (x[2].get("gs") == 1 if col == "k" else x[2].get("pa", 0) > 0)]
+                    if h and h[-1][1] in teams and club in ("", h[-1][1]):
+                        on.append((pid, h))
                 if len(on) != 1:                               # nobody on these clubs, or two men with one name
                     miss["two_men"] = miss.get("two_men", 0) + (len(on) > 1)
                     continue
-                h = h[h.pid == on[0]]
+                pid, h = on[0]
                 if len(h) >= MIN_GAMES:
-                    elig.append((key, int(on[0]), float(h[col].mean()), len(h)))
+                    elig.append((key, int(pid), sum(x[2][col] for x in h) / len(h), len(h)))
             take = PITCHERS if col == "k" else PER_KIND
             for key, pid, mean, n in rng.sample(elig, min(take, len(elig))):
-                rows.append(row(series, nearest(players[key], mean), key, mean, n, pid))
+                rows.append(row(series, nearest(players[key], mean), key[0], mean, n, pid))
         out.append({"game": g, "rows": rows})
     return out
 

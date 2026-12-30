@@ -52,3 +52,29 @@ price, by kind. Pooled with 2025-26 football only after the new games are judged
 
 `who_pays/pull.py` sampled `KXMLBHIT` prints from September 2026 for another question. W109.4 scored a small NFL sample at the ask.
 `scorer_rest/` rested YES bids on scorers (no overlap of kind). 185.3's football used 2025-26 games only.
+
+## Amendment 1 (2026-12-30): written after `score.py exists` and `check.py`, before any result was printed or looked at
+
+**Power, restated from games with an order** (two-sided and 2c or wider at 240 minutes). Error is scaled from the block's reference
+(baseball 0.68c on 977 games, football 1.25c on 97). 80% power, one-sided; "after" is the strictest Holm step.
+
+| series | games listed in the sample | games with an order | expected error | shows before | shows after |
+|---|---|---|---|---|---|
+| KXMLBHIT | 1027 | 367 | 1.11c | 2.4c | 3.5c |
+| KXMLBHR | 1026 | 226 | 1.41c | 3.0c | 4.5c |
+| KXMLBTB | 1027 | 384 | 1.08c | 2.3c | 3.4c |
+| KXMLBKS | 920 | 449 | 1.00c | 2.1c | 3.2c |
+| KXMLBHRR | 1027 | 397 | 1.07c | 2.3c | 3.4c |
+| KXNFLREC | 108 | 93 | 1.28c | 2.7c | 3.2c |
+| KXNFLPASSYDS | 107 | 25 | 2.46c | 5.2c | 6.1c |
+
+So +2c is below what most kinds can show; passing yards is far below. A kind that does not pass is read by the declared verdict (fail / short).
+
+**Settlement:** 199 baseball and 193 football markets compared, 0 differ. 1 and 7 drawn markets had no box row (none paid YES).
+
+**Sample:** 1,043 of 2,447 matched baseball games were pulled before the 20,000-call budget ran out (19,995 used). No kind was cut.
+All 108 football games. 29 baseball events matched no game (the one spot-checked was a rain-out made up a day later).
+
+**Fixes made before any score, rule unchanged:** (1) one team-code table served both sports and dropped 13 Arizona and Washington football
+games; split by sport. (2) Baseball name matching: initials' periods removed ("T.J." = "TJ") and a club tag such as "(LAD)" now picks between
+two men of one name. (3) The score runs on Python 3.11: `money.py` cannot read one fee-history timestamp on 3.9.
