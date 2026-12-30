@@ -42,3 +42,5 @@ Where the fault was, on 2021-22 and 2022-23 (46,874 player-games; `diag.py`, `DI
 
 **How it was chosen:** the smallest squared miss on points for cold stars among settings whose all-star miss is no worse than (w=0, form weight 1).
 **Other versions tried** (`fit.py`, `FIT.txt`): w in {0, .25, .5, .75, 1} crossed with form weight in {0, .25, .5, .75, 1}; the best all-star setting was w=.5, weight .75 (flat). No other family was tried after this.
+
+**Note, added before the judge:** settled also needs eight games played this season (`player_form.GAMES`). The fit already had it (`diag.labels` filters games >= 8); the rule above did not say so.
