@@ -2278,3 +2278,9 @@ candidate arms only; the arm is NO_BET.
 ### GG-2218 — Muse's status-only goalie file is refused and turns Muse Live Refresh red (OPEN, 2026-12-30, W187.3)
 **What:** a goalie file that carries `{side}_status` in place of `{side}_confirmed` is refused by `archive_intake/snapshots.py`; the workflow failed on it on 12-30. The fix is built behind `PM_MUSE_STATUS_ROWS`, set `'off'` in `.github/workflows/muse_live_refresh.yml`.
 **Close when:** the switch is on and a Muse Live Refresh run with a status-only file succeeds.
+
+### GG-2219 — MLB's terms appear to bar the scripted collection our baseball work depends on
+**Status:** OPEN · **Severity:** HIGH
+**Opened:** 2026-12-30 · W188.5 · **Pillar:** PLUMBING
+**What:** search excerpts of MLB's terms (a MiLB.com copy) limit use to personal, non-commercial use and bar automated collection without written permission. The source pages did not load from the Mac (network filter), so this is not confirmed at the source. `mlb_features_sync.yml` (daily) and `mlb_games_cache_sync.yml` (March to October) already collect from statsapi.mlb.com by script; the Baseball Savant row's terms are not read either. W188.5 stopped before building.
+**Close when:** the terms are read at the source and the operator has decided: keep, ask MLB for permission, or replace the source.
