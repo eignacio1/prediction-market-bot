@@ -233,6 +233,9 @@ _GOALIE_ID_RE = re.compile(r"^[A-Z]{2,3}-[A-Z]{2,3}-\d{4}-\d{2}-\d{2}$")  # any 
 _UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$")
 
 
+STATUS_ROWS_KEY = "PM_MUSE_STATUS_ROWS"  # on: a goalie row may say {side}_status instead of {side}_confirmed (Muse's 12-29 shape)
+
+
 def validate_rows(sport: str, kind: str, body: bytes) -> list:
     """Problems with a snapshot file against its family's row contract; empty = clean. An unknown family is a problem, never a guess."""
     if (sport, kind) not in FAMILIES or (sport, kind) not in FAMILY_FIELDS:
@@ -261,6 +264,8 @@ def validate_rows(sport: str, kind: str, body: bytes) -> list:
         if (sport, kind) == ("nba", "lineups") and str(r.get("status")).lower() in NBA_LINEUP_STATUSES:
             continue  # game_id and snapshot_at_utc are already checked
         missing = [f for f in COMMON_FIELDS if r.get(f) in (None, "")] + [f for f in FAMILY_FIELDS[(sport, kind)] if f not in r]
+        if (sport, kind) == ("nhl", "goalies") and os.environ.get(STATUS_ROWS_KEY, "").strip().lower() == "on":
+            missing = [f for f in missing if not (f.endswith("_confirmed") and f.replace("_confirmed", "_status") in r)]
         if missing:
             bad.append(f"line {i}: missing {','.join(missing)}")
         if (sport, kind) == ("nhl", "goalies") and str(r.get("snapshot_at_utc")) >= "2026-12-23" and not _GOALIE_ID_RE.match(str(r["game_id"])):

@@ -117,7 +117,8 @@ def starter_from_snapshot(rows: Optional[Sequence[dict]], snapshot_key: str, as_
     if not ok:
         return {"present": False, "home": None, "away": None, "snapshot_at_utc": None, "excluded_after_as_of": late}
     r = max(ok, key=lambda x: _utc(x["snapshot_at_utc"]))
-    side = lambda s: {"name": r.get(f"{s}_goalie"), "confirmed": bool(r.get(f"{s}_confirmed"))} if r.get(f"{s}_goalie") else None  # noqa: E731
+    said = lambda s: r[f"{s}_confirmed"] if f"{s}_confirmed" in r else str(r.get(f"{s}_status") or "").strip().lower() == "confirmed"  # noqa: E731
+    side = lambda s: {"name": r.get(f"{s}_goalie"), "confirmed": bool(said(s))} if r.get(f"{s}_goalie") else None  # noqa: E731
     return {"present": True, "home": side("home"), "away": side("away"),
             "snapshot_at_utc": _iso(r["snapshot_at_utc"]), "excluded_after_as_of": late}
 

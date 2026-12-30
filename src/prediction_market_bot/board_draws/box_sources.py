@@ -528,6 +528,21 @@ class NhlBoxSource:
         self.store_root = store_root or str(ROOT / "exp_output" / "NHL_EVENTS")
         self.muse_dir, self.artifact = muse_dir, artifact
         self._frozen = self._rows = None
+        self.late: dict = {}          # W187.3: game_key -> the inputs record ``save_late`` writes
+
+    def save_late(self, draws_path, draws) -> None:
+        """W187.3, PM_NHL_LATE_REPRICE (off: nothing is written or removed): the inputs file the late goalie pass reads."""
+        if os.environ.get("PM_NHL_LATE_REPRICE", "").strip().lower() != "on":
+            return
+        rec = self.late.pop(draws.game_id, None)
+        fp = Path(draws_path).with_suffix(".inputs.json")
+        if rec is None:
+            fp.unlink(missing_ok=True)          # never leave an older build's inputs beside newer draws
+            return
+        goalie = draws.inputs_stamp.get("goalie") or {}
+        rec.update(seed=draws.seed, n=len(draws.home), joint_version=draws.inputs_stamp.get("joint_version", "base"),
+                   goalies=[(goalie.get(side) or {}).get("name") for side in ("home", "away")])
+        atomic_write_text(fp, json.dumps(rec, sort_keys=True, default=lambda v: v.item() if hasattr(v, "item") else str(v)))
 
     def _load(self):
         if self._rows is None:
@@ -582,12 +597,22 @@ class NhlBoxSource:
         date = suffix_date(game.event)
         home, away = self._code(game.home), self._code(game.away)
         from prediction_market_bot.nhl_engine.player_layer_v1 import box_player_layer      # W174.5: None unless PM_NHL_PLAYER_DRAWS=1
-        layer = box_player_layer(rows.root, rows.seasons, season=int(m["season"]), team_ids={"home": int(m["home_team_id"]), "away": int(m["away_team_id"])},
-                                 row=row, as_of=as_of)
-        return {"fit": frozen.fit, "row": row, "features_as_of": feat_as_of, "snapshot_rows": self._muse_rows(date),
+        team_ids = {"home": int(m["home_team_id"]), "away": int(m["away_team_id"])}
+        layer = box_player_layer(rows.root, rows.seasons, season=int(m["season"]), team_ids=team_ids, row=row, as_of=as_of)
+        spec = {"fit": frozen.fit, "row": row, "features_as_of": feat_as_of, "snapshot_rows": self._muse_rows(date),
                 "snapshot_key": f"{home}-{away}-{date}", "gsax_by_goalie": rows.goalie_gsax(as_of), "period_shares": frozen.period_shares,
                 "period_shares_source": f"frozen_fit:{frozen.fit_id}", "fit_id": frozen.fit_id, "player_layer": layer,
                 **self._team_form(rows, int(m["season"]), home, away, str(m["game_date_et"])[:10], as_of)}
+        if os.environ.get("PM_NHL_LATE_REPRICE", "").strip().lower() == "on":
+            cell = lambda v: v.isoformat() if hasattr(v, "isoformat") else v.item() if hasattr(v, "item") else v  # noqa: E731
+            self.late[game.game_key] = {
+                "game_key": game.game_key, "away": game.away, "home": game.home, "tip": game.tip_utc.isoformat(), "as_of": as_of.isoformat(),
+                "features_as_of": cell(feat_as_of), "row": {k: cell(v) for k, v in row.iloc[0].items()},
+                "gsax_by_goalie": dict(spec["gsax_by_goalie"] or {}), "period_shares": list(frozen.period_shares),
+                "season": int(m["season"]), "team_ids": team_ids, "store_root": str(rows.root), "seasons": [int(x) for x in rows.seasons],
+                "switches": {k: v for k, v in os.environ.items() if k.startswith(("PM_NHL_", "PM_BOARD_LOW_MEM")) and k != "PM_NHL_LATE_REPRICE"},
+                **{k: spec[k] for k in ("snapshot_key", "period_shares_source", "fit_id", "team_form", "who_out") if k in spec}}
+        return spec
 
     @staticmethod
     def _team_form(rows, season: int, home: str, away: str, date_et: str, as_of: datetime) -> dict:
