@@ -11,7 +11,8 @@ Anywhere with a gh login:
   restore REL --out NEWDIR [--state DIR] one file back
   alarm                                  age of the last complete backup and of the last good restore; exit 1 when either is late
 
-What is copied is decided by scripts/ledger_copy.py: never secrets, symlinks, settled results or sealed tables. A growing file costs only its new bytes:
+What is copied is decided by scripts/ledger_copy.py: never secrets, symlinks or anything sealed (ledger_copy.is_sealed). What is held
+back is counted in every run's log, sealed files with their folder names. A growing file costs only its new bytes:
 the server proves the old part is unchanged (sha256) or sends the whole file again, and the earlier version stays in the uploads. Nothing is ever deleted.
 The server is read only between 8 PM and 8 AM Pacific; both ends check the clock. Stdlib only.
 """
@@ -32,6 +33,7 @@ import tarfile
 import tempfile
 import time
 import zlib
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -77,12 +79,16 @@ def serve(root: Path, inp, out, now: datetime | None = None) -> int:
     except (ValueError, AttributeError):
         op = None
     if op == "list":
-        n = 0
+        n, held, folders = 0, Counter(), Counter()
         for rel, kind, size, mtime_ns in lc.inventory(root):
             if kind == "copy":
                 line({"rel": rel, "size": size, "mtime_ns": mtime_ns})
                 n += 1
-        line({"end": n})
+                continue
+            held[kind] += 1
+            if kind == "sealed":
+                folders[os.path.dirname(rel)] += 1
+        line({"end": n, "held": held, "sealed_folders": folders})
         return 0
     if op != "send":
         line({"error": "only list and send"})
@@ -246,13 +252,30 @@ def exactly(f, n: int) -> bytes:
     return b
 
 
-def listing(cmd: list) -> list:
+def listing(cmd: list) -> tuple:
+    """(files to back up, what the server held back). The sealed rule is applied here again, so an older reader on the server cannot get past it."""
     p = ask_server(cmd, [{"op": "list"}])
     rows = [json.loads(x) for x in p.stdout]
     p.wait()
     if not rows or "error" in rows[-1] or rows[-1].get("end") != len(rows) - 1:
         raise Failed(f"the server's list is not complete: {rows[-1] if rows else 'no answer'}")
-    return rows[:-1]
+    end = rows.pop()
+    held, folders = Counter(end.get("held")), Counter(end.get("sealed_folders"))
+    for x in rows:
+        if lc.is_sealed(x["rel"]):
+            held["sealed"] += 1
+            folders[os.path.dirname(x["rel"])] += 1
+    return [x for x in rows if not lc.is_sealed(x["rel"])], {"reported": "held" in end, "held": dict(held), "sealed_folders": dict(folders)}
+
+
+def say_held(h: dict) -> None:
+    """Counts and folder names only, never a sealed file's name or a byte of it."""
+    print(f"HELD BACK, sealed: {h['held'].get('sealed', 0)} files in {len(h['sealed_folders'])} folder(s)")
+    for d, n in sorted(h["sealed_folders"].items()):
+        print(f"  {n:6d}  {d}/")
+    print("not copied, other reasons: " + (", ".join(f"{k} {n}" for k, n in sorted(h["held"].items()) if k != "sealed") or "none"))
+    if not h["reported"]:
+        print("  the reader on the server is older and did not say what it held back: only the files counted above are known")
 
 
 def receive(p, d: Path, n: int) -> dict:
@@ -354,7 +377,8 @@ def pull(cmd: list, state: State, store: Releases, work: Path, commit: bool = Fa
     if state.files and not listing_ok(state):
         print("REFUSED: the index is damaged")
         return 1
-    rows = listing(cmd)
+    rows, kept_back = listing(cmd)
+    say_held(kept_back)
     asked = {x["rel"]: {**x, "ask": state.ask(x)} for x in rows}
     todo = sorted((x for x in asked.values() if x["ask"]), key=lambda x: (x["rel"] not in FIRST, x["rel"]))
     print(f"{len(rows)} files on the server, {len(todo)} new or changed")
@@ -401,7 +425,7 @@ def pull(cmd: list, state: State, store: Releases, work: Path, commit: bool = Fa
     if late:
         print("STOPPED for the 8 AM line; the rest goes tonight")
     state.good.update({"last_run_utc": now.isoformat(timespec="seconds"), "files": len(state.files), "skipped": [x[0] for x in bad][:50],
-                       "uploaded_bytes_total": state.good.get("uploaded_bytes_total", 0) + up, "gone_from_server": len(gone)})
+                       "uploaded_bytes_total": state.good.get("uploaded_bytes_total", 0) + up, "gone_from_server": len(gone), "held_back": kept_back})
     if not late and not bad:
         state.good["last_complete_utc"] = now.isoformat(timespec="seconds")
     push_state(state, "Server backup: complete" if not late and not bad else "Server backup: NOT complete", commit)

@@ -31,6 +31,9 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ledger_copy import is_sealed  # noqa: E402  the one rule; server_backup.py uses the same
+
 ROOT = Path(__file__).resolve().parents[1]
 CAP_BYTES = 3_000_000_000
 ASSET_MAX = 1_900_000_000            # a GitHub release file must be under 2 GiB
@@ -89,10 +92,6 @@ def files_in(d: Path):
 
 def used(data: Path) -> int:
     return sum(p.lstat().st_size for p in files_in(data)) if data.exists() else 0
-
-
-def is_sealed(rel: str) -> bool:
-    return bool({"sealed", "settled"} & set(rel.split("/")[:-1]))
 
 
 # ---------------------------------------------------------------------------------------------------------------- where is it

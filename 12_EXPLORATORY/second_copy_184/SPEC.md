@@ -25,7 +25,8 @@ Committed before any code. PLUMBING (S-27, GG-2197). No bet changes. Methods M9 
 - `exp_output/KALSHI_HISTORY/` (candles from Kalshi), `exp_output/{NBA,NHL,NFL}_EVENTS/` (public event feeds). Not verified: that each provider will still serve every past day.
 
 **3. Can be computed again, or is not a record: not copied**
-- `settled/` folders: results joined to rows we copy, from public final scores.
+- Any folder or file with "settled" or "sealed" anywhere in its name, upper or lower case (`ledger_copy.is_sealed`, widened 2026-12-30): results joined to rows we copy, from public
+  final scores, and Kalshi result caches that can be fetched again.
 - `exp_output/sealed/`: frozen tests' blind tables, recomputed from the same rows.
 - `logs/*.log`: job console text; the rows it speaks of are in the ledgers.
 
