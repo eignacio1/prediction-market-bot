@@ -1,7 +1,7 @@
 # Muse job board
 
 From Earl. This page is the one list of Muse's work. It is kept up to date for you. Great work overnight: board 9 is done and its football rows were checked against known answers. This board is much bigger on purpose.
-Board version: 10 (2026-12-30, 1 AM PT)
+Board version: 11 (2026-12-30, 2:30 AM PT). Version 11 only ADDS jobs J, M, O and N2 at the end. Everything in version 10 stays as it was.
 
 ## STANDING ORDERS (these replace anything earlier, also in chat)
 A. EVERY run that reads this page checks this first, whatever the run is for. STOP these daily jobs and turn off their scheduled runs, because the sites'
@@ -32,6 +32,8 @@ F. At the end of every run add one line to STATUS.md: `BOARD <version> | job | r
    LANE 9:  E for the NBA, then the NHL
    LANE 10: E for MLB, then the NFL
    When lanes 2 to 5 finish they take I for former players of the same sport, split by first letter of the last name so that no two lanes share a player.
+   A lane with nothing left of its own takes, in this order: M, J for the NHL, J for the NBA, O, N2. One lane per job and sport; split J by first letter if two
+   lanes share it.
    THIS BOARD IS MEANT TO LAST DAYS. Never shorten it. More work will be added before it ends.
    If your system does not allow ten background runs, run as many as it allows and write the number in STATUS.md. If a site answers "too many requests", drop
    to six lanes, wait as long as it says, and write that too.
@@ -105,3 +107,26 @@ sport, season, team, kind (lineup, goalie, quarterback, role, injury, rest, coac
 most), cite_title, cite_publisher, cite_date, page_url, fetched_at_utc.
 Folder: backfill/all/team-seasons/. One file per sport and season, newest first. A page with no such sentence gets one row with kind null.
 Check after the first 15 pages of each sport: if fewer than 5 have a dated row, stop that sport. Second read: every tenth page.
+
+## JOB M: college tables of the NFL players nobody drafted (about 900 pages)
+The same job as K, same columns and folder, for every NFL player in backfill/all/player-style/nfl-*.jsonl and backfill/nfl/moves/ who is in no K file.
+Files: backfill/nfl/college/college-undrafted.jsonl and measurables-undrafted.jsonl, draft_year = his first NFL season, pick null. You may reuse pages you saved for job I.
+Second read: every twentieth player.
+
+## JOB J: career tables of the players job G did not reach (about 2,500 pages)
+Job G took players from the draft pages of 2015 on. Now every other NHL and NBA player in your player-style and moves files: older drafts and undrafted men.
+Copy the whole "Career statistics" table, every row of every league and season, in job G's columns (draft_year and pick as his page says, else null).
+Folder: backfill/all/career-tables/. One file per sport and first letter of the last name, for example nhl-A.jsonl. NHL first. Second read: every twentieth player.
+
+## JOB O: coaches and coordinators, what their own pages say (about 700 pages)
+Every head coach in backfill/all/coach-changes/ and every head coach, coordinator and play caller in backfill/nfl/staff/.
+jobs.jsonl: one row per job he held: sport, coach, team, role, from, to (as written), page_url, fetched_at_utc.
+record.jsonl: one row per row of his "Head coaching record" table, columns and values exactly as shown.
+style.jsonl: every sentence about HOW he coaches: pace, rotation, who calls plays, fourth downs, bullpen or goalie use, resting players (exact words, 40 at most) with
+section_title, cite_title, cite_publisher, cite_date, page_url, fetched_at_utc. Do not sum up or rate.
+Folder: backfill/all/coaches/<sport>/. Second read: every fifteenth coach.
+
+## JOB N2: arenas and officials (about 500 pages)
+arenas.jsonl: every NBA and NHL home building since 2015 in job B's columns, and its changes in changes.jsonl. Folder backfill/all/buildings/nba/ and nhl/.
+officials.jsonl: every referee, umpire or official of the four leagues since 2015 who has a page or a row in a league's list: sport, name, number, role, first_season,
+last_season, finals_or_playoff_games as written, page_url, fetched_at_utc. Folder: backfill/all/officials/. Second read: every tenth row.
