@@ -6,7 +6,7 @@ tier: STANDARD
 timestamp: 2026-12-30T18:45:00Z
 commit: 5920d415
 one_line_summary: W187.3 news on time and hockey's late goalie pass built, all OFF; NHL goalies 2/70 on time today, 62/70 with the poller
-gg_touched: GG-2217
+gg_touched: GG-2218
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: DEPTH
@@ -31,7 +31,7 @@ LIBRARY: nothing new
 
 ## TO RUN
 1. Turn on the poller: `python3 scripts/muse_poller_on.py`, commit. Proves files land within about 15 minutes.
-2. `PM_MUSE_STATUS_ROWS` to `'on'` in the workflow (closes GG-2217).
+2. `PM_MUSE_STATUS_ROWS` to `'on'` in the workflow (closes GG-2218).
 3. `PM_NHL_LATE_REPRICE=on` in box `.env` before the 07:05Z / 14:30Z board runs.
 4. `nhl_late_reprice_install`, then `nhl_late_reprice_install_readback` (approval by name).
 
