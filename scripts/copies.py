@@ -130,7 +130,7 @@ def open_in(folder: Path) -> bool:
     try:
         r = subprocess.run(["lsof", "-a", "-d", "cwd", "-Fn"], capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired):
-        return False
+        return sys.platform == "darwin"                            # on the Mac, not knowing counts as in use
     base = os.path.realpath(folder)
     return any(x[1:] == base or x[1:].startswith(base + "/") for x in r.stdout.splitlines() if x.startswith("n"))
 
