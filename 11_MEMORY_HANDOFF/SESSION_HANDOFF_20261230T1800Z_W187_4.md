@@ -44,4 +44,4 @@ No install. Switching `PM_FRESH_WORTH` on is not asked for here.
 - No server ledger read; answerable share and server memory unmeasured.
 - Six football cells have no past rows.
 - Live momentum follows any price move; the past table needed the flat band.
-- `test_asset_registry::test_off_is_written_as_false` is PRE-EXISTING (Mac's Python 3.9 has no `tomllib`). prepush was run with `PYTHONDONTWRITEBYTECODE=1`: `test_copies` python-cache test fails on this Mac without it.
+- `test_asset_registry::test_off_is_written_as_false` is PRE-EXISTING: prepush says it fails on origin/main on this machine too; cause not checked (it passed when run directly under Python 3.11). prepush was run with `PYTHONDONTWRITEBYTECODE=1`: `test_copies` python-cache test fails on this Mac without it.
