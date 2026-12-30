@@ -1054,3 +1054,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W195 - 2026-12-29 18:37 PT (SW-12) - Muse sat idle a day because its next job never reached it, then the message took 25 minutes
 - **What:** the hockey job written 12-28 was never put in a reply as text to paste, and its row file was gitignored, so it was not on GitHub. Muse did only snapshots on 12-29 and read CBS again, which GG-2205 had stopped. Asked for the message, the window built two more jobs first. Operator: "sit there in the background for hours just to get off a fucking Muse block".
 - **Fix:** `04_EXECUTION/MUSE_JOBS.md` is a public page Muse reads itself; the window adds jobs there without a relay. What he asks for goes out first; extras follow.
+
+## W196 - 2026-12-29 19:20 PT (SW-12) - three hockey jobs (1,117 rows) written for Muse without trying one row
+- **What:** jobs N, P and Q asked Wikipedia about short absences; Muse found 1 of 20 and 3 of 20 and stopped at its own checks. Five daily pages had also been set up without reading their terms (all forbid copying).
+- **Fix:** the window tries a job's source on real rows before it goes on the board; every job carries an early check; terms are read first. Table jobs work (R: 4,432 rows, all dated, 443 re-read with 0 differences).
