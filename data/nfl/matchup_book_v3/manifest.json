@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-26T06:59:38Z",
+ "built_utc": "2026-12-29T17:35:01Z",
  "files": {
   "2022_w01.csv": {
    "known_utc": "2022-09-13T06:00:00Z",
@@ -609,6 +609,13 @@
    "season": 2026,
    "sha256": "40d5fa2ff183c38d23c7802240f4494bf5101cc6bbb79fdc00b96fb965d73672",
    "week": 15
+  },
+  "2026_w16.csv": {
+   "known_utc": "2026-12-29T06:00:00Z",
+   "rows": 32,
+   "season": 2026,
+   "sha256": "d37d51b0c2d11ab545de63a7af5ea1f9db561fb6183da817811c73a7cec243eb",
+   "week": 16
   }
  },
  "known_lag_h": 30,
@@ -621,7 +628,7 @@
    "pbp_2025.parquet",
    "pbp_2026.parquet"
   ],
-  "pbp_last_game_date": "2026-12-24",
-  "schedule_file": "schedules_20261226T065805Z.parquet"
+  "pbp_last_game_date": "2026-12-28",
+  "schedule_file": "schedules_20261229T173325Z.parquet"
  }
 }

@@ -2074,3 +2074,8 @@
 | 2026-12-28T11:39:16Z | W184.2 | MERGED: NO — branch `session/20261228T100844Z-w184-2-switch-on` awaiting merge (HEAD a9ce1047 not on origin/main) — one switch bundle a sport, old price beside new; all OFF; PR #966; TO RUN bundle_{nba,nfl,nhl}_dry |
 | 2026-12-29T02:43:32Z | W185.2 | W185.2 — DOWN: OUR PRICE DECIDES WHICH WAITS. FOR D6 |
 | 2026-12-29T02:43:33Z | W185.3 | W185.3 — ACROSS: DOES WAITING PAY IN FOOTBALL, HOCKEY AND ON GAME LINES. FOR E2 |
+| 2026-12-29T02:43:32Z | W185.1 | W185.1 — ACROSS: WAITING BECOMES AN ARM, TESTED ON NEW GAMES. FOR E2 |
+| 2026-12-29T02:43:42Z | W185.5 | W185.5 — BACK UP: LAST NIGHT CHANGES TONIGHT. FOR E1 |
+| 2026-12-29T02:43:38Z | W185.4 | W185.4 — DOWN: THE BETTER NBA PLAYER AND THE BETTER NBA GAME, RUN AS ONE. FOR D4 |
+| 2026-12-29T04:02:08Z | W185.2 | MERGED: NO — branch `session/20261229T024309Z-w185-2-our-price` awaiting merge (HEAD b6e4bdf3 not on origin/main) — W185.2: our NBA prop price adds 0.00c to where we wait; PR #968, PM_REST_TREE OFF |
+| 2026-12-29T04:22:14Z | W185.5 | MERGED: NO — branch `session/20261229T024326Z-w185-5-learn` awaiting merge (HEAD 250922ac not on origin/main) — W185.5: arm worth can now move with nightly results, inside fixed bounds; built OFF, PR #969 |

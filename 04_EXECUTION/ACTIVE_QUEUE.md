@@ -166,6 +166,80 @@ END OF GAP BURNER
 
 ---
 
+## OFFLOAD - project data and old copies off Earl's Mac (operator 2026-12-29 01:13 PT; runs beside Wave 185, removal waits for his words)
+
+```
+OFFLOAD - GET THE PROJECT'S DATA AND OLD COPIES OFF EARL'S MAC. Repo: eignacio1/prediction-market-bot. Run ON THE MAC. PLUMBING.
+Earl, 2026-12-29 01:13 PT: "we're fucking offloading this shit". No external drive. $0. By pasting this he approves: one new PRIVATE GitHub repo
+named eignacio1/prediction-market-data, and uploads to it. He does NOT approve any deletion yet: Part C waits for his words in this terminal.
+The bot repo is PUBLIC. Nothing in this job is ever uploaded, pushed or attached to it, except the docs-only handoff.
+
+NEVER, IN ANY PART
+- Never rm, never --force, never `git worktree prune`, `git gc`, `git clean`, `git stash`, `git reset --hard`. Never move or change an original file.
+- Never touch a folder with w184 or w185 in its name: terminals are working there. Never touch the main folder's checked-out branch.
+- Every `gh release` command carries `-R eignacio1/prediction-market-data`. Before each upload,
+  `gh repo view eignacio1/prediction-market-data --json visibility -q .visibility` must print PRIVATE. Anything else: STOP.
+- Never upload .env files, keys, tokens, ~/.ssh or anything a secret scan flags. List what you left out.
+- Never open, print, count or score record contents (sealed frozen-test rows are in there). Copy bytes and hash them, nothing else.
+- Server reads only outside 16Z-04Z (8 AM to 8 PM Pacific). Never write to or delete on the server.
+- Keep at least 12 GB free on the Mac at all times. Pack one part, upload it, prove it, then remove ONLY that temporary pack that you made
+  yourself in ~/PMOffloadTmp (the one place you may delete, by exact file name).
+
+PART A - THE DATA GETS A SECOND HOME (start now; safe while Wave 185 runs)
+0. Compare this Mac's UTC clock with GitHub's (`gh api -i /rate_limit`, Date line). More than 5 minutes apart: use GitHub's time and say so.
+1. `gh repo create eignacio1/prediction-market-data --private --add-readme`. If it already exists, is PRIVATE and holds only this job's files, you are
+   resuming: continue. Otherwise STOP.
+2. Pull the server's records first: they have had no good copy since 2026-11-19. From a checkout of current main, not the main folder:
+   `python3 scripts/ledger_copy.py pull --host prediction-market-vps --dest ~/PMBackup`. Check `df` every minute; under 12 GB free, stop it. A rerun
+   resumes. If a file fails, run the same full command once more, then `python3 scripts/ledger_copy.py status --dest ~/PMBackup`. Then `restore` one
+   file into ~/PMOffloadTmp: it must say it matches.
+   Window decision (SW-12, 2026-12-29): the parked H-EXEC-4 demo fills ARE copied. Copying is not looking: nobody opens them.
+3. Pack and upload as release assets, each part under 1.5 GB, gzip tar, grouped by folder. Every part gets a manifest: path, size, sha256 of
+   every file inside, hashed from the ORIGINAL before packing. Before uploading EVERY pack, stream it back out of the tar and match path, size,
+   sha256 and file count to its manifest. Any path with a `sealed` or `settled` folder goes in its own pack named SEALED-DO-NOT-OPEN.
+   Order, most irreplaceable first:
+   a. ~/PMBackup (step 2)                                  release: server-records
+   b. main folder exp_output/PRICE_ARCHIVE                 release: mac-price-archive
+   c. ~/PredictionMarketEvidence                           release: evidence-2026-11-19
+   d. everything else in the main folder that git does not hold: `git ls-files -z --others --exclude-standard`, the same again with --ignored, and
+      every tracked file with unsaved edits (`git diff HEAD --name-only -z`), leaving out
+      .venv*, node_modules, caches, PRICE_ARCHIVE (done in b), .claude/worktrees and secrets               release: mac-untracked
+   e. ~/mlb_store, ~/04_EXECUTION, PM-scratch              release: mac-other
+   f. The full git history, also what was never pushed: `git clone --mirror --shared` the main folder into ~/PMOffloadTmp; in THAT clone add one
+      refs/offload/ name for every commit in the main folder's `git stash list` and for the HEAD of every worktree; `git bundle create --all`; split
+      into 1.4 GB parts and record the sha256 of the whole file                                                    release: git-everything
+   A file that changes while it is being packed: pack it again; if it still changes, record it as live.
+4. Prove it. For every asset: GitHub's sha256 digest for the asset equals the local one. For releases a to e: download one asset, unpack
+   it in ~/PMOffloadTmp and match EVERY file in it to the manifest. For the bundle: download ALL parts, join them, match the
+   whole-file sha256, `git bundle verify`, and a bare clone that holds these commits: 21e0da6e5257 5d0cb3e0b030 885911e2fabe 8a7e716e993d.
+   If space is too short for that, say "uploaded, NOT proven". Never report it as proven.
+5. Put README.md and the manifests in the data repo: what is where, how to get one file back.
+
+PART B - CHECK EVERY OLD COPY (read-only; safe while Wave 185 runs)
+6. Find every scheduled job, script or dashboard on this Mac that points into a copy (launchd, crontab, running processes, symlinks). Known one:
+   com.predictionmarket.evidence-pull points into PM-worktrees/20261120T145656Z-w121-4-dashboards, which is gone. Do not change them; list them.
+7. For every entry in `git worktree list`, and every PM folder beside the project that is not in that list, write one CSV row: folder, size, last
+   commit, commit on GitHub yes/no (`gh api repos/eignacio1/prediction-market-bot/commits/<full sha>` succeeds now; an error is no; never judge from
+   local origin/* refs), in use yes/no (open process, or changed in the last 24 h), leftover files
+   (`git --no-optional-locks status --porcelain --ignored`, caches excepted), verdict. w184/w185 folders: one row, FAIL, run no git command inside.
+   Git does NOT protect ignored files on removal, so this check is the only guard: any `??` or `!!` line that is not a cache is FAIL.
+   PASS = commit on GitHub, no leftovers, not in use, nothing points at it, not w184/w185. Anything else = FAIL with the reason.
+8. For each FAIL with leftover files (never w184/w185): pack those files with a manifest, upload to release `copy-leftovers`, prove them as in step 4. It stays FAIL.
+9. Upload the CSV to the data repo. Report to Earl in plain English, ten lines at most: what is safe and proven, what is not, how many copies PASS
+   and the space they would free, how many FAIL and the three biggest reasons. Then STOP and wait.
+
+PART C - REMOVE THE PASS COPIES (only after Earl types in this terminal that Wave 185 is done AND to remove them)
+10. Run step 7's check again on each PASS copy right before removing it. Then `git worktree remove <folder>`, one at a time, no --force. If git refuses,
+    it becomes FAIL. A folder git does not list is never removed; it goes on Earl's list.
+11. Report the space freed, measured with df before and after, and the FAIL list. The main folder, PRICE_ARCHIVE, ~/PredictionMarketEvidence, ~/PMBackup
+    and ~/mlb_store are NOT removed in this job. That is a separate yes from Earl.
+
+IF IT WORKS: the records have a proven second copy for the first time since 11-19 and the Mac can be emptied. IF IT FAILS: nothing was lost; name the step.
+HANDOFF: 11_MEMORY_HANDOFF/SESSION_HANDOFF_<UTC>_OFFLOAD.md, docs-only, straight to main: no file contents, no secrets. Stop after 3 hours of work or at 60%
+context; uploads resume by checking which assets already exist. Never wait on CI.
+END OF OFFLOAD. If you cannot see this line, the paste was cut off: stop and say so.
+```
+
 ## ▶ NOW — WAVE 185 · SW-12 · five blocks, 185.1-185.5: the first arm that pays goes to work
 
 **What this wave is.** Wave 184 found the first arm that pays after costs on data we could test it on: on NBA points and threes, resting a bid on the under one cent inside the spread, four hours out, instead of paying the ask. +2.00c and +2.54c an order; the window rebuilt the replay from nothing and got the same two numbers. At the minute our server can really act (it looks once an hour, 243 to 291 minutes out) it is +1.88c on the two together, error 0.60. Every tree has said "no bet" since 183 because taking costs more than anything we know. This wave gives waiting to the trees, at the minute our server can really act, lets our own price say where, tries it in every sport and market we already have, prices it with our best NBA player number, and sends each night's fills and results back to it. It joins what we own (DOCTRINE 1c, 7); nothing here is a new model.

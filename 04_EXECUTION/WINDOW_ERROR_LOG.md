@@ -1037,3 +1037,24 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W191 - 2026-12-28 23:50Z (SW-12) - sent Muse a big job on a site whose terms forbid it, already in daily use
 - **What:** Job H (and M) rested on CBS pages. The window told Muse to read the terms first but had not asked that of the same page when it became a daily job (12-26). Muse stopped in minutes; the daily feed is stopped too (GG-2205).
 - **Fix:** Job N uses Wikipedia, proven on the quarterback job. No new Muse source, daily or bulk, without a terms line first.
+
+## W192 - 2026-12-28 20:15 PT (SW-12) - "no copy of our records anywhere", when a weekly copy existed and had been failing for five weeks
+- **What:** the window wrote GG-2197, told Earl twice, and sent 184.1 to build a copier, without searching the repo for one. `scripts/ops/evidence_pull.sh` was there; its job had failed six times since 11-19. Found by Earl's separate Mac sweep.
+- **Also:** 304 copies of the project had piled up on his Mac (about 74 GB, estimate) and no close-out step ever removed one. The window learned it from free space, not from looking.
+- **Fix:** repair the existing job first and keep one copier; removing a landed copy becomes part of closing a wave; before any "we have no X", search for X.
+
+## W193 - 2026-12-29 01:15 PT (SW-12) - called the bot repo private; it has been public since 2026-10-11
+- **What:** told Earl his repo was private while planning to put the data there. A visibility read before any upload showed `public` (his 10-11 decision, W4).
+- **Fix:** the data goes to its own private repo; the job re-reads visibility before every upload.
+
+## W194 - 2026-12-29 18:06 PT (SW-12) - every terminal made a full copy of the project and nothing ever removed one
+- **What:** operator: "Why the fuck do we have fully bloated copies anyway". Terminals need separate folders (GG-101), but each copy carried 100 MB of old survey data, and `end_session_worktree.sh` existed with no step that ran it: a terminal ends before its work lands, and the window that lands it cannot reach the Mac. 304 copies since August.
+- **Fix:** new copies skip the two survey folders; the removal script now also refuses when a copy holds ignored files or an unpushed commit. Still to do: who runs it after a landing (moot once terminals run off the Mac).
+
+## W195 - 2026-12-29 18:37 PT (SW-12) - Muse sat idle a day because its next job never reached it, then the message took 25 minutes
+- **What:** the hockey job written 12-28 was never put in a reply as text to paste, and its row file was gitignored, so it was not on GitHub. Muse did only snapshots on 12-29 and read CBS again, which GG-2205 had stopped. Asked for the message, the window built two more jobs first. Operator: "sit there in the background for hours just to get off a fucking Muse block".
+- **Fix:** `04_EXECUTION/MUSE_JOBS.md` is a public page Muse reads itself; the window adds jobs there without a relay. What he asks for goes out first; extras follow.
+
+## W196 - 2026-12-29 19:20 PT (SW-12) - three hockey jobs (1,117 rows) written for Muse without trying one row
+- **What:** jobs N, P and Q asked Wikipedia about short absences; Muse found 1 of 20 and 3 of 20 and stopped at its own checks. Five daily pages had also been set up without reading their terms (all forbid copying).
+- **Fix:** the window tries a job's source on real rows before it goes on the board; every job carries an early check; terms are read first. Table jobs work (R: 4,432 rows, all dated, 443 re-read with 0 differences).

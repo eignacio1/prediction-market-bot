@@ -1,0 +1,2 @@
+task = "results_back_run"
+note = "Second try: first lost its connection at 07:54Z; settled rows are saved, so this resumes"
