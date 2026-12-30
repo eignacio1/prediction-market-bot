@@ -2079,3 +2079,4 @@
 | 2026-12-29T02:43:38Z | W185.4 | W185.4 — DOWN: THE BETTER NBA PLAYER AND THE BETTER NBA GAME, RUN AS ONE. FOR D4 |
 | 2026-12-29T04:02:08Z | W185.2 | MERGED: NO — branch `session/20261229T024309Z-w185-2-our-price` awaiting merge (HEAD b6e4bdf3 not on origin/main) — W185.2: our NBA prop price adds 0.00c to where we wait; PR #968, PM_REST_TREE OFF |
 | 2026-12-29T04:22:14Z | W185.5 | MERGED: NO — branch `session/20261229T024326Z-w185-5-learn` awaiting merge (HEAD 250922ac not on origin/main) — W185.5: arm worth can now move with nightly results, inside fixed bounds; built OFF, PR #969 |
+| 2026-12-30T03:32:22Z | W185.4 | MERGED: NO — branch `session/20261229T024320Z-w185-4-nba-one` awaiting merge (HEAD 25fa853e not on origin/main) — PR #970; NBA game and player gains run as one, bar met on a Mac; prepush NOT CLEAN (timeout), pushed on operator go |
