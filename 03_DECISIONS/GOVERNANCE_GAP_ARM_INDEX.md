@@ -126,7 +126,7 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2208 — OPEN · MEDIUM _(auto)_: the board's market read drops a whole series, silently, on any error
 - GG-2212 — OPEN · LOW _(auto)_: A player-prop row's candidate side can come from float noise
 - GG-2216 — OPEN · LOW _(auto)_: A dated fee lookup fails on Python 3.9
-- GG-2214 — CLOSED · MEDIUM _(auto)_: a quarterback change moves the football game price and does not re-cast who throws
+- GG-2214 — RESOLVED · MEDIUM _(auto)_: a quarterback change moves the football game price and does not re-cast who throws
 - GG-2215 — OPEN · MEDIUM _(auto)_: pre-push check cannot tell an old failure from a new one, and `tests/test_copies.py` fails on a clean main on 
 
 ## MLB (19)
