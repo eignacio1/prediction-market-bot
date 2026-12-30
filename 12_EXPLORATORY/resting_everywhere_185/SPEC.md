@@ -67,3 +67,17 @@ before anything is scored.
 - Then: `check.py` (not yet run), then `score.py <raw>` once (not yet run). Then lesson rows in `lessons/resting_other.jsonl`,
   `RESULT_W185_3.md`, power by kind stated before scoring, prepush, one push, PR, handoff.
 - No score, settlement check or candle has been looked at.
+
+## Power by kind, stated before any score (2026-12-29)
+
+Pull done: 24,992 markets. Expected error scaled from 184.3's points (0.68c on 977 games) by games; effect seen at 80% power, one-sided 10%,
+before Holm (so optimistic):
+
+| Kind | Games | Markets | Expected error | Effect it can show |
+|---|---|---|---|---|
+| NBA team total / game total | 529 / 1,272 | 1,054 / 1,272 | 0.9c / 0.6c | 2.0c / 1.3c |
+| NFL anytime TD | 236 | 3,597 | 1.4c | 2.9c |
+| NFL pass / receptions / rec yds / rush yds | 202 / 161 / 204 / 199 | 375 / 1,575 / 2,002 / 883 | 1.5-1.7c | 3.2-3.6c |
+| NHL assists / goals / points | 792 / 807 / 788 | 4,707 / 4,841 / 4,686 | 0.75c | 1.6c |
+
+So football can only show a large effect; a football kind that does not pass is expected to read `short`.
