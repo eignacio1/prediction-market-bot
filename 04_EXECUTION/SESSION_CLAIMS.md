@@ -2097,3 +2097,4 @@
 | 2026-12-30T16:49:56Z | W187.2 | W187.2 — DOWN: FOOTBALL, THE MISSING STARTERS. FOR D4 |
 | 2026-12-30T16:50:13Z | W187.3 | W187.3 — ACROSS: NEWS ON TIME, THEN HOCKEY PRICED WITH ITS GOALIE. FOR D4 |
 | 2026-12-30T16:50:30Z | W187.4 | W187.4 — BACK UP: GAME LINES LEARN FROM LAST NIGHT. FOR P1 |
+| 2026-12-30T18:15:14Z | W187.4 | MERGED: NO — branch `session/20261230T165006Z-w187-4-lines-learn` awaiting merge (HEAD 888229b4 not on origin/main) — 24 game-line cells can learn nightly (OFF, PR #982); replay not tested; 2c-loser noise bar fails |
