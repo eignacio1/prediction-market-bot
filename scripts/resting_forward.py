@@ -151,7 +151,7 @@ class Box:
         self.last = max((d for d, _ in self.played), default="")
         self.tips = {}
         tp = raw / "tips.json"
-        for k, v in (json.loads(tp.read_text()) if tp.exists() else {}).items():
+        for k, v in (json.loads(tp.read_text()) if tp.exists() else {}).items():  # ledger-read-ok: tip times, a few hundred short keys
             d, a, b = k.split("|")
             self.tips[(d, frozenset((a, b)))] = ts(v)
 
@@ -192,7 +192,7 @@ def news_time(box: Box, o: dict, inj_dir: Path):
     names = box.names(g[1])
 
     def listing(f):
-        return {n: st for n, st in json.loads(f.read_text()).items() if n in names}
+        return {n: st for n, st in json.loads(f.read_text()).items() if n in names}  # ledger-read-ok: one night of box lines
 
     was = listing(before[-1][1])
     for t, f in after:

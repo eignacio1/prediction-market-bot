@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T02:38:19Z",
+ "generated": "2026-12-30T04:13:17Z",
  "sources": [
   "src/prediction_market_bot/c5_execution/market_type_registry.py",
   "02_ARCHITECTURE_DESIGN/RUNTIME_REGISTRY.toml",
@@ -7,7 +7,7 @@
   "deploy/demo_fill.env",
   "PM_* keys discovered in src/ and scripts/"
  ],
- "pm_keys_found": 106,
+ "pm_keys_found": 108,
  "unclassified_pm_keys": [],
  "excluded_keys": {
   "PM_BIG_LOCK": "default-ON kill switch for the shared evening memory lock (big_lock.py: on unless off / 0 / false; W163.4)",
@@ -940,7 +940,7 @@
    "pillar": "PROOF",
    "phase_basis": "pillar default (the phase is not stated in the registry)",
    "sport": null,
-   "registry_status": "paused",
+   "registry_status": "live",
    "schedule": "20 11 * * *",
    "built_on": "2026-12-26",
    "source": "deploy/cron.results_back",
@@ -949,9 +949,7 @@
     "path": "logs/results_back.log",
     "max_age_h": "36"
    },
-   "cfg": "off",
-   "gate": "approval",
-   "text": "install task results_back_install approved by name (from deploy/cron.results_back)"
+   "cfg": "on"
   },
   {
    "id": "install:cron|20 14 * * 1|scripts/run_band_monitor.py --portfolio logs/paper_portfolio_mlb_t4.json",
@@ -1390,6 +1388,26 @@
     "max_age_h": "30"
    },
    "cfg": "on"
+  },
+  {
+   "id": "install:cron|32 15 * * *|scripts/resting_forward.py --run",
+   "kind": "box_install",
+   "phase": "incident",
+   "pillar": "EXECUTION",
+   "phase_basis": "pillar default (the phase is not stated in the registry)",
+   "sport": null,
+   "registry_status": "paused",
+   "schedule": "32 15 * * *",
+   "built_on": "2026-12-28",
+   "source": "deploy/cron.resting_forward",
+   "evidence": {
+    "type": "log",
+    "path": "logs/resting_forward.log",
+    "max_age_h": "26"
+   },
+   "cfg": "off",
+   "gate": "approval",
+   "text": "install task resting_forward_install approved by name (from deploy/cron.resting_forward)"
   },
   {
    "id": "install:cron|33 12 * * *|cmd:10bda36275",
@@ -4672,6 +4690,19 @@
    "text": "OFF until the window turns it on after a GREEN box memory read (deploy/demo_fill.env comment)"
   },
   {
+   "id": "switch:PM_FRESH_WORTH",
+   "kind": "logging_key",
+   "phase": "preparation",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-28",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/arm_costs/fresh.py",
+   "config_line": "PM_FRESH_WORTH unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W185.5 default OFF: a player or NHL team-total row's choice uses each arm's worth moved by its own settled nights (exp_output/LESSONS/night.jsonl, written by results_back), inside fixed bounds; no model changes, no order"
+  },
+  {
    "id": "switch:PM_LEAF_MAP_NEXT",
    "kind": "logging_key",
    "phase": "post_incident",
@@ -4955,7 +4986,20 @@
    "source": "src/prediction_market_bot/decision_trees/arm_costs/resting.py",
    "config_line": "PM_RESTING_ARM unset / commented in deploy/demo_fill.env and in every live cron line",
    "gate": "switch",
-   "text": "W184.3 default OFF: a NBA points or threes unders row may carry a rest-a-NO-bid answer beside its choice; no order; no runner calls it yet"
+   "text": "W185.1 default OFF: the hourly NBA props run writes declared resting NO orders (EXP-NBAREST-001) and board player rows carry a resting answer; no order"
+  },
+  {
+   "id": "switch:PM_REST_TREE",
+   "kind": "logging_key",
+   "phase": "preparation",
+   "sport": null,
+   "evidence": null,
+   "built_on": "2026-12-28",
+   "cfg": "off",
+   "source": "src/prediction_market_bot/decision_trees/rest_answers.py",
+   "config_line": "PM_REST_TREE unset / commented in deploy/demo_fill.env and in every live cron line",
+   "gate": "switch",
+   "text": "W185.2 default OFF: a NBA player-prop row may carry the rest choices file's pick beside the simple rule's; no order; no runner calls it yet"
   },
   {
    "id": "switch:PM_SLATE_COVERAGE",

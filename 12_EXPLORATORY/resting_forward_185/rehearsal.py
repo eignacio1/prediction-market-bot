@@ -14,6 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(Path(__file__).resolve().parent)]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _fence import safe_out  # noqa: E402
 
 
 def script(name):
@@ -88,10 +90,10 @@ def main(raw: Path, events: Path, night: str) -> int:
             return {"market": {"settlement_value_dollars": m["settle"], "result": m["result"]}}
         return None
 
-    tmp = Path(tempfile.mkdtemp())
+    tmp = Path(tempfile.mkdtemp(dir=safe_out(Path(__file__).resolve().parent / "_tmp" / "x").parent))
     ledger, raw_dir = tmp / "ledger", tmp / "raw"
     raw_dir.mkdir()
-    (raw_dir / "box.json").write_text(json.dumps(before))
+    safe_out(raw_dir / "box.json").write_text(json.dumps(before))
     g0, pl = F.parse_box(before)
     fc = F.NBAEngineProps(g0, pl, tips)
     fc.forecast = lambda ticker, now: None          # the rule never reads our price
@@ -104,8 +106,8 @@ def main(raw: Path, events: Path, night: str) -> int:
         for k, v in got.items():
             totals[k] += v
         now += timedelta(hours=1)
-    (raw_dir / "box.json").write_text(json.dumps(box))             # the morning after: tonight's box scores are in
-    (raw_dir / "tips.json").write_text("{}")
+    safe_out(raw_dir / "box.json").write_text(json.dumps(box))             # the morning after: tonight's box scores are in
+    safe_out(raw_dir / "tips.json").write_text("{}")
     morning = datetime.fromisoformat(night + "T12:00:00+00:00") + timedelta(days=1)
     counts = scorer.score(fetch=fetch, box=scorer.Box(raw_dir), ledger_dir=ledger, inj_dir=tmp / "none", now=morning)
 

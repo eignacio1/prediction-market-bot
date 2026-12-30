@@ -215,3 +215,4 @@ exp_output/PAM_STATE/
 # W164.5: frozen tests' own populations, computed blind on the box; never committed (operator 12-18 15:01 PT)
 exp_output/sealed/
 12_EXPLORATORY/muse_nhl_184/_cache/
+12_EXPLORATORY/resting_forward_185/_tmp/
