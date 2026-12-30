@@ -1,0 +1,2 @@
+task = "bundle_nba_dry"
+note = "Second NBA price with 185.4's bundle, dry: memory under 300 MB, quotes step"
