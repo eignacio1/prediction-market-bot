@@ -1,7 +1,8 @@
 # Muse job board
 
 From Earl. This page is the one list of Muse's work. It is kept up to date for you. Great work overnight: board 9 is done and its football rows were checked against known answers. This board is much bigger on purpose.
-Board version: 12 (2026-12-30, 6 AM PT). Version 11 is finished: well done. Version 12 adds jobs R and S at the end; every lane takes from those two.
+Board version: 13 (2026-12-30, 8:30 AM PT). Version 12 is finished: well done. Your source list showed that almost no site lets us collect past announcement times, so we record them ourselves
+from today: job T. Job S repeats on its own schedule. Nothing else is open, and that is fine: do not fill the time.
 Earlier note: Version 11 only ADDS jobs J, M, O and N2 at the end. Everything in version 10 stays as it was.
 
 ## STANDING ORDERS (these replace anything earlier, also in chat)
@@ -146,3 +147,9 @@ Do not try to get past any block. No bulk collection: we choose from your list.
 Job I read every current player once. Read again, and save ONLY rows that are new or changed, in job I's columns plus "previous" (the old text, or null).
 Order: 1. the NFL teams still able to reach the playoffs. 2. all NBA. 3. all NHL. Skip MLB until February. Compare the page's last-changed date first and skip pages that did not change.
 Files: backfill/all/injury-history/changes-<sport>-<date>.jsonl. NBA and NFL again every three days; NHL weekly. Second read: every twentieth changed page.
+
+## JOB T: record WHEN lineups and goalies become public (daily, both pages already in standing order B; replaces the two read times there)
+On every day with games read each page every 30 minutes from 2:30 PM to 6:30 PM PT, and on days with an earlier first game also every 30 minutes for the two hours before it.
+Nine reads a page a day at most. One lane for each page. Same folders, file names and columns as standing order B. Save a new version (-v2, -v3) ONLY when a row changed.
+The first read (2:30 PM) is always saved. Write every read, also an unchanged one, as one line in backfill/all/sources/read-log-<date>.jsonl: page, read_at_utc, changed (yes, no), games_listed.
+Only games that have not started. If a page asks you to slow down, blocks you or changes its terms: stop that page and write BLOCKED.
