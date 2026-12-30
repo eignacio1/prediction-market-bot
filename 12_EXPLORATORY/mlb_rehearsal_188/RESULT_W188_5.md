@@ -44,3 +44,13 @@ rehearsal and its tests. Read before building: `adapters.from_mlb` needs `starte
 `pa_rates_v2.simulate_scenarios` does not return, and `board_draws_produce.py` still answers idle for baseball.
 
 LIBRARY: M10 - a block that depends on a source's terms reads them before it is written into a wave.
+
+## Expert sheet
+Written at close, not before the term search, which was the only step run.
+- Discipline: getting a model into production (M10); data licensing decides which sources it may use.
+- Terms: source terms, automated collection, commercial use, written permission.
+- Method: read the terms before building. Rejected: build from the stored files first, which spends the block on a source that may be barred.
+- Evidence standard: the terms at their source. Not met; search excerpts only.
+- Reference class: a sportsbook's data desk clears a feed's licence before wiring it in.
+- Failure modes: stating terms from memory; getting around the network block; treating "public" as "allowed".
+- Data: excerpts (have), the source pages (lack).
