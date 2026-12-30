@@ -1,7 +1,7 @@
 # Muse job board
 
 From Earl. This page is the one list of Muse's work. It is kept up to date for you. Good work on 2026-12-29: jobs F, K and R were done fast and clean.
-Board version: 6 (2026-12-29)
+Board version: 7 (2026-12-29)
 
 ## STANDING ORDERS (these replace anything earlier, also in chat)
 A. EVERY run that reads this page checks this first, whatever the run is for. STOP these daily jobs and turn off their scheduled runs, because the sites'
@@ -14,7 +14,9 @@ B. START two daily jobs on the pages you found, same folders, same file names an
    If either page changes its terms, asks for a login or blocks you: stop that job and write BLOCKED.
 C. These two daily jobs come first: save, do them on time, carry on. All other usage goes to the jobs below.
 D. New orders appear on this page. Read it at the start of every run and between jobs. Earl does not need to message you.
-E. At the end of every run add one line to STATUS.md: `BOARD <version> | job | rows saved | pages read | next id`.
+E. Change the recurring "job board" run to every 2 hours, day and night. Each one checks all three lanes and starts a run for any lane that is not working.
+   If all three are working it does nothing.
+F. At the end of every run add one line to STATUS.md: `BOARD <version> | job | rows saved | pages read | next id`.
 
 ## How to use this page
 1. Work the first job in each lane that STATUS.md does not already show as DONE or STOPPED. One run per lane, side by side, if you can. If not, top to bottom.
