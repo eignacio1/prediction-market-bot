@@ -25,3 +25,27 @@
 
 ## Sources read (one search; none gave a walk-forward test of a QB adjustment)
 FiveThirtyEight's method (rolling per-QB rating), ELWAY (starter's rating as an adjustment to the team), ESPN FPI (the starter-backup EPA gap). Nothing better than the above for one fitted size.
+
+## Step 4 findings (diagnosis, before the judged version was scored)
+
+`diagnose.py`, 524 change games 2018 to 2026 week 16, root-mean-square miss on the margin: what runs today 13.98, the same
+rating with the dated man where public 13.72, with the man who really started 13.68, closing line 13.30.
+- Wrong man named is about 0.30 of the 0.68 gap. The rest is worth and the team around him: with the right man we still trail the close by 0.38.
+- On 354 dated public changes the changed team does worse than priced by 1.09 points, and by more where our drop in worth is
+  bigger (slope -0.30, error 0.30). Most of it is new men with under 100 dropbacks.
+
+## The one judged version (declared and committed before scoring)
+
+- **Starter:** where a CONFIRMED row in `nfl_qb_change_dates.csv` has a first public date before game day, the man who
+  started. Otherwise today's rule, the W181.2 start model (this replaces "priced on the previous starter" above: the
+  comparison is against what runs).
+- **Size:** margin = known-starter margin - k x (old man's worth - new man's worth), signed to the home side, over the dated
+  changes only. One number k, least squares with no constant, fitted on the dated change games of seasons before the one
+  priced (2017 on). Nothing else moves. Games with no dated change are priced exactly as today.
+- **Judged:** squared miss minus today's squared miss on all 2018-2026 walk-forward change games, 90% interval from a
+  season-week cluster resample, upper end below zero; and all games no worse. Also reported, not judged: through 2026-10-31
+  only, 2024-26, and the close.
+- **Listed, not judged:** dated starter with no fitted size; a flat number of points against the changed team.
+- **Seen before:** the diagnosis above read every season, so the choice of a multiple over a flat number is not blind
+  (the multiple also moves the right way when a starter returns). 2024-26 has been read by earlier waves. The base rating's
+  settings were chosen on 2022-23 and its weights fitted on 2016-2021, so 2018-2021 is in-sample for the base.
