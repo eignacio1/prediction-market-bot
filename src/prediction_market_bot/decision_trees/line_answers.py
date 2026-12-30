@@ -157,6 +157,33 @@ def _tail(path: str) -> dict:
     return _LINES[(path, size)]
 
 
+def ladder_gap_of(ticker: str, mid: float, others: dict) -> Optional[float]:
+    """``mid`` minus what ``others`` {ticker: mid}, the game's other lines as known at that minute, imply. Pure."""
+    from prediction_market_bot.board_draws import legs as L
+
+    me = L.parse_ticker(ticker)
+    if me.kind not in ("ml", "spread", "total", "team_total"):
+        return None
+    want = "spread" if me.kind == "ml" else me.kind
+    points = []
+    for t, m in others.items():
+        o = L.parse_ticker(t)
+        if t == ticker or o.kind != want or o.game_key != me.game_key or o.period != me.period or (want == "team_total" and o.side != me.side):
+            continue
+        k = o.line - 0.5
+        if want == "spread":  # every spread rung as a point on the HOME margin
+            points.append((k, m) if o.side == "home" else (-k, 1.0 - m))
+        else:
+            points.append((k, m))
+    if me.kind in ("ml", "spread"):
+        x = 0.0 if me.kind == "ml" else (me.line - 0.5 if me.side == "home" else -(me.line - 0.5))
+        q = implied(points, x)
+        q = q if q is None or me.side == "home" else 1.0 - q
+    else:
+        q = implied(points, me.line - 0.5)
+    return None if q is None else float(mid) - q
+
+
 def ladder_gap(row: dict, ledger_path: Optional[str] = None) -> Optional[float]:
     """This line's mid minus what the game's OTHER lines say, from the last rows written for them (this cell's file, and the spread
     or puck-line cell's for a moneyline), none older than MAX_LINE_AGE_S."""
@@ -167,30 +194,26 @@ def ladder_gap(row: dict, ledger_path: Optional[str] = None) -> Optional[float]:
         return None
     base = os.environ.get("PM_SHADOW_DIR", os.path.join("exp_output", "PREGAME_SHADOW"))
     sport, mt, band = str(row.get("sport", "")), str(row.get("market_type", "")), row.get("band")
-    paths = [ledger_path or os.path.join(base, f"{sport}_{mt}_{band}.jsonl")]
+    path = ledger_path or os.path.join(base, f"{sport}_{mt}_{band}.jsonl")
     if me.kind == "ml":
         line_type = "NHL_PUCK_LINE" if sport.upper() == "NHL" else f"{sport.upper()}_SPREAD"
-        paths = [os.path.join(base, f"{sport}_{line_type}_{band}.jsonl")]
-    want = "spread" if me.kind == "ml" else me.kind
-    points = []
-    for path in paths:
-        for ticker, (ts, mid) in _tail(path).items():
-            o = L.parse_ticker(ticker)
-            if (ticker == row["market_ticker"] or o.kind != want or o.game_key != me.game_key or o.period != me.period
-                    or not _age_ok(ts, row.get("ts_utc")) or (want == "team_total" and o.side != me.side)):
-                continue
-            k = o.line - 0.5
-            if want == "spread":  # every spread rung as a point on the HOME margin
-                points.append((k, mid) if o.side == "home" else (-k, 1.0 - mid))
-            else:
-                points.append((k, mid))
-    if me.kind in ("ml", "spread"):
-        x = 0.0 if me.kind == "ml" else (me.line - 0.5 if me.side == "home" else -(me.line - 0.5))
-        q = implied(points, x)
-        q = q if q is None or me.side == "home" else 1.0 - q
-    else:
-        q = implied(points, me.line - 0.5)
-    return None if q is None else float(row["mid"]) - q
+        path = os.path.join(base, f"{sport}_{line_type}_{band}.jsonl")
+    others = {t: mid for t, (ts, mid) in _tail(path).items() if _age_ok(ts, row.get("ts_utc"))}
+    return ladder_gap_of(row["market_ticker"], row["mid"], others)
+
+
+_TODAY: dict = {}                 # (sport, choices as_of, night files) -> today's choices
+
+
+def _today(doc: dict, sport: str, choices_root: Path) -> dict:
+    from prediction_market_bot.decision_trees.arm_costs import fresh as FRESH
+
+    files = tuple((p.name, p.stat().st_mtime_ns) for p in sorted(Path(FRESH.NIGHTS_DIR).glob("*.jsonl")))
+    key = (sport.lower(), str(choices_root), doc.get("as_of"), str(FRESH.NIGHTS_DIR), files)
+    if key not in _TODAY:
+        _TODAY.clear()
+        _TODAY[key] = FRESH.today(doc, sport, FRESH.NIGHTS_DIR)
+    return _TODAY[key]
 
 
 def live(row: dict, prev_mid: Optional[float] = None, ledger_path: Optional[str] = None, *,
@@ -208,7 +231,18 @@ def live(row: dict, prev_mid: Optional[float] = None, ledger_path: Optional[str]
                "ladder_gap": ladder_gap(row, ledger_path)}
     p, model_id, as_of, why = our_price(row["market_ticker"], draws_root)
     answers["gap"], answers["gap_se"] = (None, None) if p is None else (p - mid, gap_se(p))
-    got = OM.choose(doc, market, band, answers)
-    return {"pick": got and got["pick"], "leaf": got and got["leaf"], "answers": {k: None if v is None else round(float(v), 4) for k, v in answers.items()},
+    from prediction_market_bot.decision_trees.arm_costs import fresh as FRESH
+
+    frozen = OM.choose(doc, market, band, answers)
+    got = OM.choose(_today(doc, sport, choices_root), market, band, answers) if FRESH.enabled() else frozen
+    pick = got and got["pick"]
+    if got and not doc["cells"][f"{market}|{band}"]["leaves"][got["leaf"]]["when"]:
+        pick = "NO_BET"                        # W187.4: a leaf with no price of ours never carries a bet
+    out = {"pick": pick, "leaf": got and got["leaf"], "answers": {k: None if v is None else round(float(v), 4) for k, v in answers.items()},
             "our_p": None if p is None else round(p, 4), "price_model": model_id, "price_as_of": as_of, "no_price": why,
             "choices_as_of": doc.get("as_of"), "orders": "off"}
+    if FRESH.enabled() and got:                # the row says the frozen worth, today's worth and the nights behind it
+        out["worth"] = {"frozen_pick": frozen["pick"], "arms": {
+            arm: {"frozen": x["fresh"]["frozen"], "today": x["net"], "nights": x["fresh"]["nights"], "on": x["fresh"]["on"]}
+            for arm, x in got["arms"].items() if x and "fresh" in x}}
+    return out

@@ -14,16 +14,19 @@ import json
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "12_EXPLORATORY" / "results_back_183"), str(ROOT / "12_EXPLORATORY" / "exec_backfill")]
 
 import attribution as A  # noqa: E402
+from prediction_market_bot.decision_trees import line_answers as LA  # noqa: E402
 from prediction_market_bot.decision_trees import one_machine as OM  # noqa: E402
 from prediction_market_bot.decision_trees.arm_costs import fresh as FRESH  # noqa: E402
 from prediction_market_bot.memory_guard import peak_rss_mb  # noqa: E402
 
 OUT = ROOT / "exp_output" / "LESSONS"
+SHADOW = ROOT / "exp_output" / "PREGAME_SHADOW"
 COMMITTED = ROOT / "src" / "prediction_market_bot" / "decision_trees" / "lessons"
 FILES = ("game", "information")
 NHL_TO_KALSHI = {"TBL": "TB", "LAK": "LA", "NJD": "NJ", "SJS": "SJ"}
@@ -116,10 +119,83 @@ def write(lessons: dict, root: Path) -> int:
     return n
 
 
-def night_rows(rows, refused=(), sealed=lambda r: False) -> list:
+def line_reader(ledger: Path, shadow_dir: Path = SHADOW, draws_root: Optional[Path] = None):
+    """``fresh.evidence``'s ``lines``: each game-line row answered as of its own time, never from today's quotes.
+    Our price is the row's own when its saved game was not centred on the market; else the price the shadow run logged for that
+    ticker at that minute, else the same saved game (same model and as_of). The other lines come from the board ledger."""
+    def lines(needed: list) -> dict:
+        want: dict = {}
+        for n in needed:
+            want.setdefault((n["game_key"], n["band"]), set()).add(n["ts"])
+        span = {k: (min(v), max(v)) for k, v in want.items()}
+        quotes: dict = {}                       # (game, band) -> {ticker: [(ts, mid)]}, only as far back as an answer can use
+        for r in _rows(ledger):
+            k = (r.get("game_key"), r.get("band"))
+            if k not in span or (r.get("leg") or {}).get("kind") not in ("ml", "spread", "total", "team_total"):
+                continue
+            ts = str(r.get("ts") or "")
+            if ts <= span[k][1] and (ts >= span[k][0] or LA._age_ok(ts, span[k][0])):
+                try:
+                    quotes.setdefault(k, {}).setdefault(r["ticker"], []).append((ts, (float(r["yes_bid"]) + float(r["yes_ask"])) / 2))
+                except (KeyError, TypeError, ValueError):
+                    continue
+        logged = logged_prices({n["ticker"] for n in needed if n["anchored"]}, shadow_dir)
+        out = {}
+        for n in sorted(needed, key=lambda n: n["game_key"]):      # one saved game is held at a time
+            p, why_none = None, "no price of ours on the row"
+            if not n["anchored"]:
+                p = n["engine_p"]
+            else:
+                at = [x for x in logged.get(n["ticker"], ()) if LA._age_ok(x[0], n["ts"])]
+                if at:
+                    p = max(at)[1]
+                else:
+                    q, model_id, as_of, why_q = LA.our_price(n["ticker"], draws_root)
+                    if q is not None and (model_id, as_of) == (n["model_id"], n["as_of"]):
+                        p = q
+                    else:
+                        why_none = why_q or "the saved game has been rewritten since"
+            others = {}
+            for t, seen in quotes.get((n["game_key"], n["band"]), {}).items():
+                at = [x for x in seen if LA._age_ok(x[0], n["ts"])]
+                if at:
+                    others[t] = max(at)[1]
+            out[n["ticker"], n["cell"]] = (p, LA.ladder_gap_of(n["ticker"], n["mid"], others), None if p is not None else why_none)
+        return out
+
+    return lines
+
+
+def logged_prices(tickers: set, shadow_dir: Path) -> dict:
+    """{ticker: [(ts, our_p)]} from the shadow rows' own ``router_one_machine`` block (there only while PM_ONE_MACHINE is on)."""
+    out: dict = {}
+    if not tickers or not Path(shadow_dir).is_dir():
+        return out
+    sports = {t[2:5] for t in tickers}          # KXNFL..., KXNBA...
+    for path in sorted(p for p in Path(shadow_dir).glob("*.jsonl") if p.name[:3].upper() in sports):
+        with path.open(encoding="utf-8", errors="replace") as fh:  # ledger-read-ok: streamed, only matching lines are parsed
+            for line in fh:
+                if '"router_one_machine"' not in line:
+                    continue
+                try:
+                    r = json.loads(line)
+                    t, p = r["market_ticker"], r["router_one_machine"]["our_p"]
+                except (ValueError, KeyError, TypeError):
+                    continue
+                if t in tickers and p is not None:
+                    out.setdefault(t, []).append((r["ts_utc"], float(p)))
+    return out
+
+
+def _rows(path: Path):
+    import board_ledger_settle as S
+    return S.rows_of(path)
+
+
+def night_rows(rows, refused=(), sealed=lambda r: False, lines=None, skipped=None) -> list:
     """W185.5: one row per cell, price range, arm and night, for ``fresh.today``. A refused sport gets none."""
     cells = {k: v for s in ("nba", "nfl", "nhl") for k, v in ((OM.load_choices(s) or {}).get("cells") or {}).items()}
-    got = FRESH.evidence(rows, {"cells": cells}, sealed, A.tip_of, slate_day)
+    got = FRESH.evidence(rows, {"cells": cells}, sealed, A.tip_of, slate_day, lines, skipped)
     return [r for r in got if r["sport"].lower() not in refused]
 
 
@@ -152,9 +228,10 @@ def main(argv=None) -> int:
     res = analyse(S.rows_of(S.settled_path(ledger)), {**nba_finals(Path(a.box)), **nhl_finals(Path(a.nhl))}, S.is_sealed)
     total = S.counts(ledger)["total"] if ledger.exists() else {}      # the shape counts() returns; summing it crashed the first box run
     n = write(res["lessons"], Path(a.out))
-    nights = write_nights(night_rows(S.rows_of(S.settled_path(ledger)), res["sports_refused"], S.is_sealed), Path(a.out))
+    skipped: dict = {}
+    nights = write_nights(night_rows(S.rows_of(S.settled_path(ledger)), res["sports_refused"], S.is_sealed, line_reader(ledger), skipped), Path(a.out))
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    head = {"ts": now, "settle": settled, "ledger": total, "lessons": n, "night_rows": nights, "judged": res["counts"], "peak_mb": peak_rss_mb()}
+    head = {"ts": now, "settle": settled, "ledger": total, "lessons": n, "night_rows": nights, "line_rows_unanswered": skipped, "judged": res["counts"], "peak_mb": peak_rss_mb()}
     Path(a.out).mkdir(parents=True, exist_ok=True)
     with (Path(a.out) / "runs.jsonl").open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(head, sort_keys=True) + "\n")
