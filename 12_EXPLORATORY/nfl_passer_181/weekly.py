@@ -59,7 +59,10 @@ def main(d: Path) -> None:
                         sheet.append(f"| {week} | {team} | {name(p)} | {pv:.0%} | {vals.get(p, unk):+.1f} | {status or '-'} | {practice or '-'} |")
             games.append(g)
         used = {g[k] for g in games for k in ("home_qb", "away_qb")}
-        st["qb"] = {p: round(float(vals.get(p, unk)), 4) for p in used if p}
+        # W186.1: every passer of this season or last, with his name, so a change dated after this build can still be priced
+        recent = data.qb[(data.qb.season >= SEASON - 1) & (data.qb.day < day)].groupby("pid")["size"].sum().sort_values()
+        st["qb"] = {p: round(float(vals.get(p, unk)), 4) for p in used | set(recent.index) if p}
+        st["qb_names"] = {name(p): p for p in recent.index}     # two men with one name: the one with more dropbacks wins
         st["as_of_utc"] = str(min(np.datetime64(day, "D"), today)) + "T00:00:00Z"
         built.append({"season": SEASON, "week": int(week), "state": st, "games": games, "passer_rule": "start model (W181.2)"})
         for g, r in zip(games, wk.itertuples()):
