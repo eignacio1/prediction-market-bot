@@ -308,7 +308,7 @@ def test_logging_switches_load_only_the_three_keys_and_never_override(tmp_path):
 def test_shipped_demo_fill_env_parses_and_the_loader_never_returns_an_order_key():
     env: dict = {}
     got = load_logging_switches(REPO / "deploy" / "demo_fill.env", env)
-    assert got == env == {"PM_NBA_BOX_SOURCE": "apisports"}                 # split switches commented (OFF); SW-10 12-04 turned the box source on
+    assert got == env == {"PM_NBA_BOX_SOURCE": "apisports", "PM_RESTING_ARM": "on"}   # split switches commented (OFF); box source 12-04; resting arm: operator 12-30
 
 
 def test_props_runner_has_no_order_path_and_calls_the_loader():
