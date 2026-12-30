@@ -13,7 +13,7 @@
 ## Declared version
 One runner, `scripts/run_nhl_late_reprice.py`: games not started, a goalie pair that differs from the one in the saved draws, same seed, one game in memory, at most one pass per change.
 Search (one, 12-30): treat GitHub schedules as best effort, poll off the hour, one concurrency group, commit only on change, alarm on stale data
-(https://dev.to/krissv/monitoring-github-actions-scheduled-workflows-a-practical-guide-31h7, https://hackernoon.com/your-github-actions-cron-job-can-disappear-without-failing).
+(https://dev.to/vincentabolarin/how-to-monitor-github-actions-scheduled-workflows-2l5g, https://hackernoon.com/your-github-actions-cron-job-can-disappear-without-failing).
 
 ## Steps
 1 on-time table · 2 poller ready, alarm, tests · 3 hockey pass · 4 the 2026-12-19 evening replayed twice · 5 worth of the right goalie (reported, not a gate) · 6 cron and keys, paused.
