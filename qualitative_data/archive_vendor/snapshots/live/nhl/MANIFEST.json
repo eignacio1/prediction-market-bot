@@ -1,12 +1,12 @@
 {
   "archive_newest_day": {
     "closes": "2026-12-14",
-    "goalies": "2026-12-27",
-    "injuries": "2026-12-27",
+    "goalies": "2026-12-28",
+    "injuries": "2026-12-28",
     "refs": "2026-12-16"
   },
   "archive_repo": "eignacio1/sports-intel-archive",
-  "archive_sha": "cb09ac5fe1d7ece18eb6f74b32412a656a79fc2a",
+  "archive_sha": "070159b97ca52ccce2c14c74da5147adfebe960d",
   "built_off": "read only when PM_MUSE_SNAPSHOT_VENDOR=on",
   "families": [
     "nhl:closes",
@@ -46,14 +46,6 @@
       "sha256": "4f114c556039bd540afb81a04e83e623d4fafdf573024408f896b8c0ad61416c",
       "snapshot_first": "2026-12-15T17:12:21Z",
       "snapshot_last": "2026-12-15T17:12:21Z"
-    },
-    {
-      "bytes": 7371,
-      "path": "goalies-2026-11-13.jsonl",
-      "rows": 11,
-      "sha256": "5431ddf3504acb0ce6d216e3bf24a776aceb62ed8b7633611a7a64e1973bac58",
-      "snapshot_first": "2026-11-13T15:57:50Z",
-      "snapshot_last": "2026-11-14T01:59:54Z"
     },
     {
       "bytes": 50442,
@@ -248,6 +240,14 @@
       "snapshot_last": "2026-12-27T23:00:00Z"
     },
     {
+      "bytes": 11610,
+      "path": "goalies-2026-12-28.jsonl",
+      "rows": 13,
+      "sha256": "78f67d1b5c06302cc0e79a7615a5aee54c45d1334097e669f7743ad9bbdd70b1",
+      "snapshot_first": "2026-12-28T17:59:00Z",
+      "snapshot_last": "2026-12-28T22:59:00Z"
+    },
+    {
       "bytes": 27832,
       "path": "injuries-2026-12-26.jsonl",
       "rows": 78,
@@ -264,12 +264,12 @@
       "snapshot_last": "2026-12-27T17:45:00Z"
     },
     {
-      "bytes": 1141,
-      "path": "refs-2026-11-13.jsonl",
-      "rows": 2,
-      "sha256": "fbdd66196cb83b6844d1c74216fd007b898dba5a5c09828dee36eebdd654326b",
-      "snapshot_first": "2026-11-13T15:10:21Z",
-      "snapshot_last": "2026-11-13T18:23:35Z"
+      "bytes": 18803,
+      "path": "injuries-2026-12-28.jsonl",
+      "rows": 53,
+      "sha256": "23427688a41784a9e859c9ecae4dcac472d5f40c96434987fe5504e5f62985ff",
+      "snapshot_first": "2026-12-28T16:42:00Z",
+      "snapshot_last": "2026-12-28T16:42:00Z"
     },
     {
       "bytes": 10280,
@@ -402,9 +402,9 @@
   ],
   "mode": "live",
   "point_in_time": "a row is usable only if snapshot_at_utc <= the decision row's ts_utc (nhl_depth.assert_pit)",
-  "refreshed_at_utc": "2026-12-28T13:39:59Z",
+  "refreshed_at_utc": "2026-12-29T13:02:09Z",
   "refused": [],
-  "total_bytes": 541554,
+  "total_bytes": 563455,
   "w": "W160.6",
   "window_days": 45
 }

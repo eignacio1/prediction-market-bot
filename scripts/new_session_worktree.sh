@@ -41,7 +41,11 @@ mkdir -p "$WT_PARENT"
 echo "==> Creating isolated worktree"
 echo "    path   : $WT_PATH"
 echo "    branch : $BRANCH  (from origin/main)"
-git worktree add -b "$BRANCH" "$WT_PATH" origin/main >/dev/null
+# 2026-12-29 (operator, Mac 98% full): a copy leaves out two old survey folders (about 100 MB) that no test or running job reads.
+# A block that needs them:  git sparse-checkout disable
+git worktree add --no-checkout -b "$BRANCH" "$WT_PATH" origin/main >/dev/null
+git -C "$WT_PATH" sparse-checkout set --no-cone '/*' '!/exp_output/PHASE0_SURVEY/' '!/exp_output/EXP-031-MKT-EFF-SURVEY/'
+git -C "$WT_PATH" checkout -q "$BRANCH"
 
 cat <<EOF
 
