@@ -1,7 +1,8 @@
 """W185.3 step 2 (SPEC "Which strike", "Sample"): football, hockey and NBA total markets of 2025-26, one strike chosen from earlier
 games only, and its 1-minute candles from start-5h to start-30m. Raw is saved per game, so a stopped pull resumes. Never reads the
 game's own box row to choose anything.
-    python3.11 pull.py --raw <dir holding listing_<SERIES>.json> --stores <main checkout>/exp_output --nba <NBA_EVENTS/raw>"""
+    python3.11 pull.py --raw <dir inside 12_EXPLORATORY holding listing_<SERIES>.json.gz> --stores <main checkout>/exp_output --nba <NBA_EVENTS/raw>
+The 2026-12-28 pull was saved to <main checkout>/exp_output/RESTING_EVERYWHERE_185/raw (before the write fence was applied here)."""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +20,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "nba_shot_matchup"), str(HERE.parent)]
 import run as R  # noqa: E402  (norm_name, tip_table, TYPES)
+from _fence import safe_out  # noqa: E402
 
 API = "https://api.elections.kalshi.com/trade-api/v2/"
 SEED, BUDGET, MIN_GAMES, NHL_PLAYERS, GAP = 20261228, 25000, 3, 6, 0.27
@@ -291,13 +293,12 @@ def main() -> None:
         if sport == "NHL" and spent + len(p["rows"]) > BUDGET:
             break
         spent += len(p["rows"])
-        f = o.raw / sport / f"{p['tail']}.json.gz"
+        f = safe_out(o.raw / sport / f"{p['tail']}.json.gz")
         if f.exists():
             continue
         for r in p["rows"]:
             r["candles"] = candles(r["ticker"], p["game"]["start"])
-        f.parent.mkdir(parents=True, exist_ok=True)
-        tmp = f.with_suffix(".tmp")
+        tmp = safe_out(f.with_suffix(".tmp"))
         with gzip.open(tmp, "wt") as fh:
             json.dump({"game": p["game"], "rows": p["rows"]}, fh)
         tmp.replace(f)

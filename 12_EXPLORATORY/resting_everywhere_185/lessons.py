@@ -1,6 +1,7 @@
 """W185.3 step 6: RESULT.json -> ``lessons/resting_other.jsonl`` in 184.3's row format (every judged kind and its price ranges, failed and
 short ones marked). No borrowed "*" row: 184.3's stays the only one.
-    python3.11 12_EXPLORATORY/resting_everywhere_185/lessons.py"""
+Prints the rows (this folder's scripts do not write outside 12_EXPLORATORY):
+    python3.11 12_EXPLORATORY/resting_everywhere_185/lessons.py > src/prediction_market_bot/decision_trees/lessons/resting_other.jsonl"""
 from __future__ import annotations
 
 import json
@@ -10,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from prediction_market_bot.decision_trees.one_machine import LESSONS, check_lesson  # noqa: E402
+from prediction_market_bot.decision_trees.one_machine import check_lesson  # noqa: E402
 import score  # noqa: E402
 
 Z90 = 1.2815515655
@@ -36,5 +37,5 @@ def build_rows(res: dict) -> list:
 
 if __name__ == "__main__":
     made = build_rows(json.loads((HERE / "RESULT.json").read_text()))  # ledger-read-ok: one small result file
-    (LESSONS / "resting_other.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in made))
-    print(len(made), "rows")
+    sys.stdout.write("".join(json.dumps(r, sort_keys=True) + "\n" for r in made))
+    print(len(made), "rows", file=sys.stderr)

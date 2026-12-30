@@ -110,7 +110,7 @@ Outside the named cells, NFL passing yards is short both sides (194; 1,122 under
 ## Into the choice
 
 `lessons/resting_other.jsonl`: 76 rows (20 judged kinds and sides, and price ranges with 2 games or more), 184.3's format plus `verdict`,
-all `passed: false`. No borrowed `*` row. Rebuild: `python3.11 12_EXPLORATORY/resting_everywhere_185/lessons.py`.
+all `passed: false`. No borrowed `*` row. Rebuild: `python3.11 12_EXPLORATORY/resting_everywhere_185/lessons.py > src/prediction_market_bot/decision_trees/lessons/resting_other.jsonl`.
 
 ## Not verified
 

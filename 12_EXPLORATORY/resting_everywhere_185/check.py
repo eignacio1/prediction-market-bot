@@ -9,6 +9,7 @@ import random
 from pathlib import Path
 
 import pull as P
+from _fence import safe_out
 
 
 def markets(raw: Path, sport: str):
@@ -65,7 +66,7 @@ def main() -> None:
                 if r["settle"] != float(v > r["strike"]):
                     c["differ"].append([r["ticker"], v, r["strike"], r["settle"]])
         out[sport] = c
-    (Path(__file__).resolve().parent / "CHECK.json").write_text(json.dumps(out, indent=1) + "\n")
+    safe_out(Path(__file__).resolve().parent / "CHECK.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 
