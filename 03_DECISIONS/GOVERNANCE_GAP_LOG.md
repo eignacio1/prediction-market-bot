@@ -2274,3 +2274,7 @@ candidate arms only; the arm is NO_BET.
 **Opened:** 2026-12-30 · W186.1 · **Pillar:** PLUMBING
 **What:** (1) `scripts/prepush_check.py` re-runs the failing test ids on the base in one pytest call. An id that does not exist on the base (a new parametrized case) stops that whole run, so nothing is marked PRE-EXISTING. (2) 15 tests in `tests/test_copies.py` fail on origin/main on Earl's Mac (load was high on one of the runs). Cause of (2) found 2026-12-30: the Mac's git refuses `--not` on `rev-list --stdin`; fixed in `scripts/copies.py` with `^tip` and a test. Still to see: 29 passed on the Mac.
 **Close when:** the base re-run skips ids the base lacks, and `test_copies.py` passes on the Mac or says why it cannot.
+
+### GG-2217 — Muse's status-only goalie file is refused and turns Muse Live Refresh red (OPEN, 2026-12-30, W187.3)
+**What:** a goalie file that carries `{side}_status` in place of `{side}_confirmed` is refused by `archive_intake/snapshots.py`; the workflow failed on it on 12-30. The fix is built behind `PM_MUSE_STATUS_ROWS`, set `'off'` in `.github/workflows/muse_live_refresh.yml`.
+**Close when:** the switch is on and a Muse Live Refresh run with a status-only file succeeds.
