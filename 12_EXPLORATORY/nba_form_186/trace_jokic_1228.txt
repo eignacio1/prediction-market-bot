@@ -1,0 +1,24 @@
+box lines, last five (date, minutes, points): [('2026-12-19', 37.0, 18.0), ('2026-12-21', 29.0, 13.0), ('2026-12-23', 30.0, 14.0), ('2026-12-25', 36.0, 22.0), ('2026-12-27', 30.0, 24.0)]
+games 37, season points 23.24, last five 18.20, last ten 22.70; season minutes 35.62, last five 32.40
+1. today's roster mean (C2): minutes 35.62, points 23.24
+2. player price (v2 base_means): minutes 33.32, points 19.40
+   minutes rule: {'season': 35.733333333333334, 'last5': 32.4, 'vacated': 18.0, 'min_if': 33.315291108006896, 'p': 0.7665, 'status': 'Unreported'}
+   points a minute: this season 0.6525 over 1318 min; last season 0.7810; shrunk (K 60.10269995218529) 0.6567
+   tries a minute, last5 v season (shrunk) -0.040 x 0.6617 = -0.0264; last10 +0.003 x 0.3059 = +0.0009; opponent 0.6114 x -0.092 = -0.0562; factor 0.9183
+   chain: season 23.24 -> shrunk rate x season min 23.39 -> x expected min 21.88 -> x opponent 21.13 -> x tries factor 19.40
+3. into the tries step: minutes 35.62, points 23.24
+4. after the tries step (mean x v2/C2): minutes 33.32, points 19.40  [tries_v1 19 of 19 players, sha 5f376d79b31e]
+5. after absences are shared out (compose): minutes 33.86, points 19.89
+   follow_pace [101.52954615187072, 100.51802515723271, 101.29605488850773] usual_pts None
+6. board draw mean, tries ON mean 18.43; 20+ 0.390, 30+ 0.057
+   board draw mean, tries OFF mean 22.63; 20+ 0.628, 30+ 0.174
+7. draw stamps: {'nba_total_v2': 'total +1.43 from 223.43 toward 225.60 (who -1.18, level -1.03 on 477 games, rows through 2026-12-27) @ 2026-12-28T23:55:00+00:00', 'season_shifts': "margin +1.17 total -3.63; form: recent form beyond the engine moves DEN +1.2 points against MIN; stakes: both teams are playing it out as usual.; value: No out list for this game, so no player value is applied.; credit: DEN -0.29, MIN +1.02 on tonight's minutes (453 games this season); spencer jones (DEN, +0.1) out, cameron johnson (DEN, -0.0) out, joan beringer (MIN, +0.5) out, jaylen clark (MIN, +0.5) out.; rest: DEN and MIN played the night before (box through 2026-12-27). @ 2026-12-28T23:55:00+00:00", 'mean_margin_total': '3.9202 / 224.8608', 'players_follow_game': 'follow_game_pace_v2 poss 101.5 (usual 100.51802515723271 / 101.29605488850773) + follow_game_v1 0.983 / 0.961 @ 2026-12-28T23:55:00+00:00'}
+   team points in the draw 114.5; listed players' sum 89.6; this player 18.43
+   sum of players' means going in 93.6
+8. follow the game: team expected 114.39 against usual 116.40: 19.89 -> 20.00; after the minutes and shot-share draw 18.43
+   usage tilt: None | chance he plays: None | minutes: 33.86
+9. as drawn: 18.37 (sum of named means x chance 94.2)
+9. everyone sure to play: 18.37 (sum of named means x chance 94.2)
+10. no blowout trim: 19.80
+10. blowout trim centred on the average game: 19.79
+    model blow_k 0.19502 thresh 4 centre False | share of draws with a margin over the threshold 0.768
