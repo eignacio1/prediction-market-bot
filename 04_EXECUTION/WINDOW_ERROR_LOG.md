@@ -1094,3 +1094,7 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W205 - 2026-12-30 (SW-12) - the last waves were planned around tests while 0 of 91 cells read the shared game; then the window asked Earl to approve its own wave design
 - **What:** 189 and 190 were sketched as costs, in-game and parlays. The connection map in the repo already said the work does not reach a decision; the window opened it only after Earl named the problem (D-38 again). It then ended two replies asking him whether to adopt the fix.
 - **Fix:** every wave draft starts from the connection map's numbers and says which one it moves. Wave design is decided by the window and reported; Earl is asked only for real capital, irreversible steps, frozen tests and installs.
+
+## W206 - 2026-12-30 (SW-12) - Muse left idle by the window's own board, again
+- **What:** board 13 said "Nothing else is open, and that is fine: do not fill the time". Muse finished board 12 at 7:50 AM PT and did only two small daily reads after that, with 62% of the week unused, until Earl raised it (W200 was the same fault this week). 33 of its 39 file groups had no reader the whole time.
+- **Fix:** board 14: nine jobs that make its files joinable (ids, dates, one sheet a group), taken from the wiring program. An empty board is now checked again every two hours, and the window reads STATUS.md at every scheduled check: under three lanes working with usage left means new jobs the same day.
