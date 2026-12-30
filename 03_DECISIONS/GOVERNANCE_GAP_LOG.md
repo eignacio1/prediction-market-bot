@@ -2256,13 +2256,13 @@ The offline fit scripts also train on REG only; that is a training choice and is
 **What:** the NBA draws carry points, assists, rebounds and threes only; every STL and BLK row (109 and 40 on the 12-28 slate) reads `engine_unpriced_reason` `player_not_in_draws`.
 **Close when:** the reason names the stat, or the draws carry it.
 
-### GG-2212 — a quarterback change moves the football game price and does not re-cast who throws
+### GG-2214 — a quarterback change moves the football game price and does not re-cast who throws
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-30 · W186.1 · **Pillar:** DEPTH
 **What:** `PM_NFL_QB_KNOWN` moves the game margin from the day a change is public. The player pools come from past usage, so in the replay of 2025 week 16 CIN at MIA the benched man is still priced as MIA's passer. The server's player list (Kalshi listings) was not checked.
 **Close when:** a replayed change game prices the named starter's passing lines and not the replaced man's.
 
-### GG-2213 — pre-push check cannot tell an old failure from a new one, and `tests/test_copies.py` fails on a clean main on the Mac
+### GG-2215 — pre-push check cannot tell an old failure from a new one, and `tests/test_copies.py` fails on a clean main on the Mac
 **Status:** OPEN · **Severity:** MEDIUM
 **Opened:** 2026-12-30 · W186.1 · **Pillar:** PLUMBING
 **What:** (1) `scripts/prepush_check.py` re-runs the failing test ids on the base in one pytest call. An id that does not exist on the base (a new parametrized case) stops that whole run, so nothing is marked PRE-EXISTING. (2) 15 tests in `tests/test_copies.py` fail on origin/main on Earl's Mac (load was high on one of the runs).

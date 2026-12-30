@@ -57,7 +57,7 @@ a person found it 12-26. Today: the book is current through week 16; the player-
 - **Super Bowl LX**, playoff inputs off -> on: 78 of 89 prices moved; 11 crossed 50% at a fixed line. Total 46.00 -> 45.30.
 - **Live choices changed: 0.** No order or choice reads the second price's own margin.
 - **Seen in the change game:** the player rows still list the benched passer. The date moves the game margin; it does not re-cast who
-  throws (GG-2212). Whether the server's player list differs was not checked.
+  throws (GG-2214). Whether the server's player list differs was not checked.
 
 ## Travels
 Down: every NFL game line in the second price; player cells through the playoff rows. Across: a public date per change (`first_date`) is the
@@ -74,7 +74,7 @@ shape other sports' news can use. Back up: the draws stamp on each price row say
 - Nothing ran on the server. `bundle_nfl_dry` was not run; only that its switch file parses these keys.
 - **No automatic feed adds rows to `nfl_qb_change_dates.csv`.** New news counts only when someone commits a row.
 - 46 confirmed changes have no date. GG-2189, GG-2202, GG-2185 not touched.
-- `tests/test_copies.py`: 15 tests fail on this Mac, on a clean `origin/main` too (GG-2213). This branch does not touch what they test.
+- `tests/test_copies.py`: 15 tests fail on this Mac, on a clean `origin/main` too (GG-2215). This branch does not touch what they test.
 - The player-week cache check on the server; the playoff switch in the pre-kickoff capture against a real playoff week.
 
 ## Method

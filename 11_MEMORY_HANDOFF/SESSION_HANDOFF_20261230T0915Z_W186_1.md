@@ -6,13 +6,13 @@ tier: STANDARD
 timestamp: 2026-12-30T09:15:00Z
 commit: 9d35fb79
 one_line_summary: W186.1: QB date cuts change-game miss 13.98 to 13.74 (close 13.30); 13/13 playoff games price; both switches OFF
-gg_touched: GG-2184, GG-2196, GG-2212, GG-2213
+gg_touched: GG-2184, GG-2196, GG-2214, GG-2215
 adr_touched: none
 plan_deliverable_moved: no
 vision_pillar: DEPTH
 gap_measure: D4 (NFL)
 gap_delta: change-game miss 13.98 -> 13.74 points, 524 games 2018-26, switch OFF (12_EXPLORATORY/nfl_playoffs_186/RESULT_W186_1.md @ 9d35fb79)
-travelled: down: every NFL game-line second price once on, player cells only through playoff rows (a dated starter does not re-cast who throws, GG-2212); across: a public date per change (first_date / qb_since) is the shape other sports' news can use; back up: game_rating_qb on each price row's inputs_stamp. Live choices changed: 0.
+travelled: down: every NFL game-line second price once on, player cells only through playoff rows (a dated starter does not re-cast who throws, GG-2214); across: a public date per change (first_date / qb_since) is the shape other sports' news can use; back up: game_rating_qb on each price row's inputs_stamp. Live choices changed: 0.
 pattern_sweep: grep for regular-season-only filters (GG-2184): live inputs fixed; training and player-attribute builds left on purpose, listed in RESULT_W186_1.md
 surface_delta: 0 (one check line added to the session scan; no cron, service or workflow)
 -->
@@ -44,4 +44,4 @@ LIBRARY: M2 - score a fitted availability size against the dated fact alone befo
 - Scan ALARMs outside this block: MLB Games Cache Sync and Muse Live Refresh last failed; Muse live feed last refreshed 12-26 03:26Z.
 
 ## NOT VERIFIED
-Nothing ran on the server; `bundle_nfl_dry` not run; player cache on the server; pre-kickoff capture on a real playoff week; 46 changes undated; GG-2185/2189/2202 untouched. 15 `tests/test_copies.py` failures also fail on origin/main (GG-2213).
+Nothing ran on the server; `bundle_nfl_dry` not run; player cache on the server; pre-kickoff capture on a real playoff week; 46 changes undated; GG-2185/2189/2202 untouched. 15 `tests/test_copies.py` failures also fail on origin/main (GG-2215).

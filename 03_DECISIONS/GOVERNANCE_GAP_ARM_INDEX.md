@@ -124,8 +124,8 @@ Source: `GOVERNANCE_GAP_LOG.md` live entries only (resolved-class gaps live in t
 - GG-2207 — OPEN · MEDIUM _(auto)_: nothing of ours reads Kalshi's changelog, and the health check runs once a day
 - GG-2209 — OPEN · MEDIUM _(auto)_: the row check behind B1H and the forward-look lines still learns the schedule from the runner it judges
 - GG-2208 — OPEN · MEDIUM _(auto)_: the board's market read drops a whole series, silently, on any error
-- GG-2212 — OPEN · MEDIUM _(auto)_: a quarterback change moves the football game price and does not re-cast who throws
-- GG-2213 — OPEN · MEDIUM _(auto)_: pre-push check cannot tell an old failure from a new one, and `tests/test_copies.py` fails on a clean main on 
+- GG-2214 — OPEN · MEDIUM _(auto)_: a quarterback change moves the football game price and does not re-cast who throws
+- GG-2215 — OPEN · MEDIUM _(auto)_: pre-push check cannot tell an old failure from a new one, and `tests/test_copies.py` fails on a clean main on 
 
 ## MLB (19)
 
