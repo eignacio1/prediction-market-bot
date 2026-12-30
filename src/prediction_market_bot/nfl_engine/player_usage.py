@@ -173,7 +173,7 @@ def load_table(season: int, folder: Path | None = None) -> dict | None:
         return None
 
 
-def adjust_rates(players: list, team: str, roster_idx: int, roster_out: set, means: dict, table: dict | None = None) -> tuple:
+def adjust_rates(players: list, team: str, roster_idx: int, roster_out: set, means: dict, table: dict | None = None, named: str | None = None) -> tuple:
     """(players, info). ``players`` = v3_players.eligible(): {pid, code, rates}. Returns new dicts whose REC / RSHATT rates carry the
     table's target / carry share (times the league team-game mean, so team_slots reproduces the share) plus ``catch`` / ``ypr`` /
     ``ypc``. Rates other steps already scaled (season stakes, availability) keep their ratio to the table's base rate, so those steps
@@ -215,7 +215,7 @@ def adjust_rates(players: list, team: str, roster_idx: int, roster_out: set, mea
             mult = r["catch"] / P["catch_all"] if stat == "REC" else 1.0
             rates[stat] = r["sh"][key] * mult * means[stat] * ratio
         res.append(dict(p, rates=rates, catch=r["catch"], ypr=r["ypr"], ypc=r["ypc"]))
-    starter = next((r["pid"] for r in present if r.get("starter")), None)
+    starter = named or next((r["pid"] for r in present if r.get("starter")), None)   # W187.2: a dated named passer outranks the weekly table
     if starter in have:
         for x in res:
             if x["pid"] == starter:

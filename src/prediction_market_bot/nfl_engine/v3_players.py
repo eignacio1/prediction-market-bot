@@ -102,7 +102,8 @@ def team_slots(roster: "PL.Roster", nfl_team: str, game: Optional[tuple] = None)
     el = eligible(roster, nfl_team)
     info = None
     if PU.enabled():          # W179.6: the weekly usage table changes the RATES, before any share is computed
-        el, info = PU.adjust_rates(el, nfl_team, roster.now_idx, getattr(roster, "out", set()), TEAM_GAME_MEAN)
+        el, info = PU.adjust_rates(el, nfl_team, roster.now_idx, getattr(roster, "out", set()), TEAM_GAME_MEAN,
+                                   named=getattr(roster, "named", {}).get(nfl_team))
     ts = TeamSlots(team=nfl_team)
     if not el:
         return ts

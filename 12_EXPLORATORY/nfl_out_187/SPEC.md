@@ -24,3 +24,13 @@
 
 ## Sources read (one search)
 Trade write-ups give point values by hand, mostly for quarterbacks; ELWAY keeps the quarterback as an adjustment on top of the team rating. None gave a backtest of a non-quarterback out list. Nothing better than the above.
+
+## Step 1b and one amendment (written before any margin was scored)
+- Reserve status passes: 2024 to 2026, nobody listed RES played that week (16,164 rows, 1 played; first week on reserve 1,914, 0 played). It is in the list.
+- So in B and C "out" means Out, Doubtful or Reserve (C counts starters only). B without the reserve list is shown beside, as a diagnostic that cannot ship.
+- B's sizes are refitted on earlier seasons (from 2017) so the comparison is walk forward; today's shipped sizes (fitted on 2018-2021) are shown beside, since they are what would run.
+
+## Amendment after step 6 (no effect on the margin numbers)
+The two-game run showed Miami week 16 still pricing McCord: Willis had started week 15 and no new date exists for week 16. The player
+lines now take the ratings file's named starter (the man the margin already prices) when he is not the season's attempts leader; a
+dated change for the week still wins.

@@ -200,7 +200,19 @@ def main(argv=None) -> int:
         print(f"REFUSED: source read failed: {type(e).__name__}: {e}", file=sys.stderr)
         return 2
     print(json.dumps(run(a.store, now, sched, inj, meta)))
+    refresh_who_is_out(season, now)
     return 0
+
+
+def refresh_who_is_out(season: int, now: datetime) -> None:
+    """W187.2: keep the who-is-out list the football prices read. Nothing unless its switch is on; never fails the capture."""
+    from prediction_market_bot.nfl_engine import who_is_out as W
+    if not W.wanted():
+        return
+    try:
+        print(f"who_is_out: {W.refresh(season, now=now)}")
+    except Exception as e:  # noqa: BLE001  the old list ages and the scan says so
+        print(f"who_is_out REFUSED: {type(e).__name__}: {e}", file=sys.stderr)
 
 
 if __name__ == "__main__":

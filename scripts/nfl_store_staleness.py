@@ -14,6 +14,7 @@ import argparse
 import csv
 import json
 import subprocess
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
@@ -102,6 +103,14 @@ def player_cache_line(cache: Path, season: int, ends: dict, now: datetime) -> st
     return verdict("player-week cache", held, ends, now)
 
 
+def who_is_out_line(now: datetime, paths=None) -> Optional[str]:
+    """W187.2: an empty or week-old who-is-out list is red; it used to read as a healthy team."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from prediction_market_bot.nfl_engine import who_is_out as W
+    bad = W.verdict(W.load(paths), now)
+    return f"  {bad}" if bad else None
+
+
 def report(now: datetime, schedule_text: str, book: dict, store: dict, cache: Path) -> list:
     season = season_of(now)
     ends = week_ends(schedule_text, season)
@@ -116,6 +125,8 @@ def report(now: datetime, schedule_text: str, book: dict, store: dict, cache: Pa
     else:
         lines.append("  RED event store: manifest has no build date")
     lines.append(player_cache_line(cache, season, ends, now))
+    lines.append(who_is_out_line(now))
+    lines = [x for x in lines if x]
     gap = playoff_rows_missing(ends, now)
     return lines + ([gap] if gap else [])
 
