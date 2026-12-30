@@ -16,6 +16,8 @@ from typing import Optional
 
 import numpy as np
 
+from prediction_market_bot.nfl_engine import who_is_out as W
+
 RATINGS_PATH = Path(__file__).resolve().parents[3] / "data" / "reference" / "nfl_game_ratings.json"
 FLAG = "PM_NFL_GAME_RATING"
 MAX_STATE_AGE_DAYS = 9          # one week plus two days: older ratings are not stamped
@@ -137,6 +139,42 @@ def known_starter(wk: dict, game: dict, as_of: datetime, rows: list) -> tuple:
     return game, qb, extra, said
 
 
+def named_passers(season: int, week: int, teams, gameday: str, as_of: datetime, rows: Optional[list] = None) -> dict:
+    """{team: (named man, benched man)} for dated starter changes public by ``as_of`` and before game day (the rule of ``known_starter``)."""
+    got: dict = {}
+    for r in sorted(load_changes() if rows is None else rows, key=lambda x: x["first_date"]):
+        team = ALIAS.get(r["team"], r["team"])
+        if (int(r["season"]) == season and int(r["week"]) == week and team in teams
+                and r["first_date"] <= as_of.date().isoformat() and r["first_date"] < gameday):
+            got[team] = (r["qb_claimed"], r["qb_before"])
+    return got
+
+
+def file_starters(season: int, week: int, teams, as_of: datetime, doc: Optional[dict] = None) -> dict:
+    """{team: starter} as the ratings file names him for this week, so the player lines and the margin price the same passer.
+    Empty when the file holds no fresh state for the week."""
+    got: dict = {}
+    for wk in (doc or load())["weeks"]:
+        built = datetime.fromisoformat(wk["state"]["as_of_utc"].replace("Z", "+00:00"))
+        if wk["season"] != season or wk["week"] != week or not 0 <= (as_of - built).total_seconds() <= MAX_STATE_AGE_DAYS * 86400:
+            continue
+        for g in wk["games"]:
+            got.update({g[s]: g[s + "_qb_name"] for s in ("home", "away") if g[s] in teams and g.get(s + "_qb_name")})
+    return got
+
+
+def listed_out(wk: dict, game: dict, as_of: datetime, rows: Optional[list] = None) -> tuple:
+    """(game with home_out / away_out from the who-is-out list, what was assumed). A side the list cannot speak for keeps the file's."""
+    rows = W.load() if rows is None else rows
+    game, said = dict(game), []
+    for side in ("home", "away"):
+        men, state = W.for_team(rows, wk["season"], wk["week"], game[side], as_of)
+        if state == "ok" or men:
+            game[side + "_out"] = W.units(men)
+        said.append(f"{side} {W.said(men, state)}")
+    return game, "; ".join(said) + (f" (list built {rows[0]['built_utc'][:10]})" if rows else "")
+
+
 def rating_for(home: str, away: str, as_of: datetime, doc: Optional[dict] = None, wind: Optional[float] = None) -> Optional[dict]:
     """Our number for ``away`` at ``home`` as of ``as_of``; None when the file holds no state for it (old, or not this game).
     ``wind`` overrides the file's forecast."""
@@ -149,12 +187,16 @@ def rating_for(home: str, away: str, as_of: datetime, doc: Optional[dict] = None
             continue
         for g in wk["games"]:
             if g["home"] == home and g["away"] == away:
-                state, extra, said = wk["state"], 0.0, None
+                state, extra, said, out_said = wk["state"], 0.0, None, None
+                if W.on():
+                    g, out_said = listed_out(wk, g, as_of)
                 if qb_known_on():
                     g, qb, extra, said = known_starter(wk, g, as_of, load_changes())
                     state = {**state, "qb": qb}
                 out = rate(state, g if wind is None else {**g, "wind": wind})
                 got = {**out, "home_qb": g.get("home_qb_name"), "away_qb": g.get("away_qb_name"), "built": wk["state"]["as_of_utc"]}
+                if out_said is not None:
+                    got["out_assumed"] = out_said
                 if said is not None:
                     got["terms"]["quarterback_drop"] = {"margin": extra, "total": 0.0}
                     got["margin"] = float(got["margin"] + extra)
@@ -174,5 +216,7 @@ def stamp(home: str, away: str, as_of: datetime, doc: Optional[dict] = None) -> 
     if got is None:
         return {"game_rating": "no rating for this game at this time"}
     since = {"game_rating_qb": got["qb_since"]} if "qb_since" in got else {}
+    if "out_assumed" in got:
+        since["game_rating_out"] = got["out_assumed"]
     return {**since, "game_rating": f"margin {got['margin']:+.2f} total {got['total']:.2f} (home {home}; qb {got['home_qb']} / {got['away_qb']}; built {got['built']})",
             "game_rating_margin": f"{got['margin']:.3f}"}                       # W182.3: the number own_centre.py reads

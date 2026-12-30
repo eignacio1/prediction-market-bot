@@ -16,6 +16,7 @@ same as the game legs: ticker number N means ``>= N``.
 from __future__ import annotations
 
 import copy
+import os
 import hashlib
 import json
 import math
@@ -507,6 +508,70 @@ def apply_inactives(roster: "Roster", inactives: dict, version: str = AVAILABILI
     return new, report
 
 
+# ---------------------------------------------------------------- W187.2 the named passer (GG-2214), OFF
+NAMED_PASSER_FLAG = "PM_NFL_NAMED_PASSER"
+PASS_STATS = tuple(s for s in STATS if s.startswith("PASS"))
+
+
+def named_passer_on() -> bool:
+    return os.environ.get(NAMED_PASSER_FLAG, "").strip().lower() in ("1", "on", "true", "yes")
+
+
+def passer_changes(roster: "Roster", starters: dict) -> dict:
+    """{team: (starter, the man the lines would go to)} where the two differ: a change that started weeks ago has no new date,
+    and the season's attempts still point at the old man."""
+    out: dict = {}
+    for team, name in starters.items():
+        mine = [r for (t, _), v in roster.by_key.items() if t == team for r in v
+                if r["n"] >= MIN_PRIOR and roster.now_idx - (r["last"][0] * 18 + r["last"][1]) <= MAX_WEEKS_STALE]
+        top = max(mine, key=lambda r: r["rates"]["PASSATT"], default=None)
+        if top and top["rates"]["PASSATT"] >= 5.0 and _name_key(top["name"]) != _name_key(name):
+            out[team] = (name, top["name"])
+    return out
+
+
+def name_passer(roster: "Roster", changes: dict) -> tuple:
+    """(new Roster, report). ``changes`` = {nflverse team: (named man, benched man)}. The named man takes the team's passing
+    attempts at his own per-attempt rates (the passers' prior when he has under MIN_PRIOR games); the benched man keeps no
+    passing line. ``new.named`` = {team: player id}; ``new.no_pass`` = {(team, code)}. ``roster`` is not modified."""
+    new = copy.copy(roster)
+    new.by_key = {k: [dict(r, rates=dict(r["rates"])) for r in v] for k, v in roster.by_key.items()}
+    new.named, new.no_pass = dict(getattr(roster, "named", {})), set(getattr(roster, "no_pass", ()))
+    prior = {s: (roster.layer.priors[s].get("QB", roster.layer.priors[s]["_all"])) for s in STATS}
+    season = (roster.now_idx - 1) // 18
+    now = (season, roster.now_idx - season * 18)
+    report: dict = {}
+    for team, (name, benched) in changes.items():
+        mine = [(c, r) for (t, c), v in new.by_key.items() if t == team for r in v]
+        parts = _SUFFIX.sub("", name.strip()).split()
+        short = norm_code(parts[0][0] + "".join(parts[1:]))
+        if (team, short) in roster.out:
+            report[team] = f"{name} is listed out, change not applied"
+            continue
+        old = [(c, r) for c, r in mine if _name_key(r["name"]) == _name_key(benched)]
+        current = [r["rates"]["PASSATT"] for _, r in mine if r["n"] >= MIN_PRIOR and new.now_idx - (r["last"][0] * 18 + r["last"][1]) <= MAX_WEEKS_STALE]
+        volume = max([r["rates"]["PASSATT"] for _, r in old] + current, default=0.0)
+        hit = sorted(((c, r) for c, r in mine if _name_key(r["name"]) == _name_key(name)), key=lambda z: z[1]["last"])
+        if hit:
+            rec = hit[-1][1]
+        else:
+            rec = dict(name=name, pid=f"new:{name}", n=0, last=now, rates=dict(prior))
+            if any("usage" in r for _, r in mine):
+                rec.update(pos="QB", usage={u: 0.0 for u in USAGE}, missed=0)
+            new.by_key.setdefault((team, short), []).append(rec)
+        own = rec["n"] >= MIN_PRIOR and rec["rates"]["PASSATT"] >= 1.0
+        base = rec["rates"] if own else prior
+        volume = volume if volume >= 5.0 else prior["PASSATT"]
+        rec["rates"].update({s: volume * base[s] / base["PASSATT"] for s in PASS_STATS})
+        rec["n"], rec["last"] = max(rec["n"], MIN_PRIOR), now
+        for c, r in old:
+            r["rates"].update({s: 0.0 for s in PASS_STATS})
+            new.no_pass.add((team, c))
+        new.named[team] = rec["pid"]
+        report[team] = f"{name} for {benched}" + ("" if own else " (no passing history: the passers' prior)")
+    return new, report
+
+
 class PlayerPricer:
     """Turns a parsed player leg into P(leg | each board support point), or a reason it cannot (the leg then stays unpriced)."""
 
@@ -535,6 +600,8 @@ class PlayerPricer:
             if getattr(self.roster, "out_unpriced", False):                   # W168.4: it settles at a fair price, so no P(YES) is claimed
                 return None, "player_listed_out_settles_fair"
             return np.zeros(len(board.t)), None
+        if leg.stat.startswith("PASS") and (to_nfl(team), code) in getattr(self.roster, "no_pass", ()):   # W187.2
+            return None, "player_not_the_named_passer"
         rec, why = self.roster.lookup(to_nfl(team), code)
         if rec is None:
             return None, why

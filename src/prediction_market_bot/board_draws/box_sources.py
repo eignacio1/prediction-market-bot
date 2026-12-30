@@ -404,6 +404,37 @@ def nfl_availability(roster, as_of: datetime, home: str, away: str, directory=NF
                  "availability_inactives": f"{name} @ {at}"}
 
 
+def nfl_who_plays(roster, as_of: datetime, home: str, away: str, season: int, week: int, gameday: str) -> tuple:
+    """(roster, stamps). W187.2. PM_NFL_WHO_IS_OUT: receivers, backs and tight ends on the who-is-out list leave and their
+    shares move to the men behind them. PM_NFL_NAMED_PASSER: the starter (a dated change, else the ratings file's) takes
+    the passing lines and the benched man none (GG-2214). Both OFF unless set; nothing is read when off."""
+    from prediction_market_bot.nfl_engine import game_rating as GR, player_layer as PL, who_is_out as W
+    stamps: dict = {}
+    if roster is None or not (W.on() or PL.named_passer_on()):
+        return roster, stamps
+    try:
+        if W.on():
+            rows, gone, said = W.load(), {}, []
+            for team in (home, away):
+                men, state = W.for_team(rows, season, week, team, as_of)
+                if W.names_out(men):
+                    gone[team] = W.names_out(men)
+                said.append(f"{team} {','.join(W.names_out(men)) or 'none'}" + ("" if state == "ok" else f" [{state}]"))
+            stamps["who_is_out"] = "; ".join(said) + (f" (list built {rows[0]['built_utc'][:10]})" if rows else "")
+            if gone:
+                roster, rep = PL.apply_inactives(roster, gone, PL.SHARE_VERSION)
+                stamps["who_is_out_applied"] = f"matched={len(rep['matched'])};nothing_to_vacate={len(rep['nothing_to_vacate'])};unmatched={len(rep['unmatched'])}"
+        if PL.named_passer_on():
+            changes = PL.passer_changes(roster, GR.file_starters(season, week, (home, away), as_of))
+            changes.update(GR.named_passers(season, week, (home, away), gameday, as_of))      # a dated change wins
+            if changes:
+                roster, rep = PL.name_passer(roster, changes)
+                stamps["named_passer"] = "; ".join(f"{t}: {v}" for t, v in sorted(rep.items()))
+    except (OSError, ValueError, KeyError) as e:
+        stamps["who_plays"] = f"not_applied:{type(e).__name__}"
+    return roster, stamps
+
+
 class NflBoxSource:
     """``archive_dir`` = exp_output/PRICE_ARCHIVE; the providers and library are the T1 v3 challenger's own."""
 
@@ -495,6 +526,12 @@ class NflBoxSource:
         except Exception:  # noqa: BLE001  (no player rates = team-level draws; the player legs come back player_not_in_draws, said in the stamp)
             roster = None
         roster, avail = nfl_availability(roster, as_of, key[2], key[1])
+        try:
+            g = prov.game({"event_ticker": f"KXNFLSPREAD-{game.event}", "ts_utc": as_of.isoformat()})
+            roster, who = nfl_who_plays(roster, as_of, key[2], key[1], int(g["season"]), int(g["week"]), str(g["gameday"])[:10])
+        except ValueError:      # the game is not on the schedule: said, nothing applied
+            who = {}
+        avail = {**avail, **who}
         from prediction_market_bot.nfl_engine.season_stakes_nfl import apply_weekly   # W178.6 / W179.4: PM_NFL_SEASON_STAKES, OFF
         roster, season = apply_weekly(roster, as_of, key[2], key[1])
         avail = {**avail, **season}

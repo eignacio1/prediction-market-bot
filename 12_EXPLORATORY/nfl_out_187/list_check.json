@@ -1,0 +1,103 @@
+{
+ "by_week": {
+  "1": {
+   "games": 16,
+   "filled": 16
+  },
+  "2": {
+   "games": 16,
+   "filled": 16
+  },
+  "3": {
+   "games": 16,
+   "filled": 16
+  },
+  "4": {
+   "games": 16,
+   "filled": 16
+  },
+  "5": {
+   "games": 15,
+   "filled": 15
+  },
+  "6": {
+   "games": 14,
+   "filled": 14
+  },
+  "7": {
+   "games": 14,
+   "filled": 14
+  },
+  "8": {
+   "games": 14,
+   "filled": 14
+  },
+  "9": {
+   "games": 15,
+   "filled": 15
+  },
+  "10": {
+   "games": 14,
+   "filled": 14
+  },
+  "11": {
+   "games": 13,
+   "filled": 13
+  },
+  "12": {
+   "games": 16,
+   "filled": 16
+  },
+  "13": {
+   "games": 14,
+   "filled": 14
+  },
+  "14": {
+   "games": 15,
+   "filled": 15
+  },
+  "15": {
+   "games": 16,
+   "filled": 16
+  },
+  "16": {
+   "games": 16,
+   "filled": 16
+  }
+ },
+ "unlisted_roster_status": {
+  "not on this team's roster": 941,
+  "INA": 82,
+  "ACT": 31,
+  "DEV": 31,
+  "CUT": 16,
+  "EXE": 8
+ },
+ "games": 240,
+ "games_filled": 240,
+ "sure_out": 5380,
+ "sure_out_played": 2,
+ "questionable": 1102,
+ "questionable_played": 721,
+ "regulars_sat": 2304,
+ "regulars_sat_unlisted": 1109,
+ "week_listed": {
+  "1": 320,
+  "2": 349,
+  "3": 378,
+  "4": 420,
+  "5": 436,
+  "6": 425,
+  "7": 401,
+  "8": 364,
+  "9": 417,
+  "10": 414,
+  "11": 370,
+  "12": 442,
+  "13": 419,
+  "14": 400,
+  "15": 455,
+  "16": 472,
+  "17": 361
+ }
+}

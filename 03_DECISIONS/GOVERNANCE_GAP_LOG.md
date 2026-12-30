@@ -2264,10 +2264,11 @@ candidate arms only; the arm is NO_BET.
 **Close when:** the lookup returns the same fee on both.
 
 ### GG-2214 — a quarterback change moves the football game price and does not re-cast who throws
-**Status:** OPEN · **Severity:** MEDIUM
+**Status:** RESOLVED (2026-12-30, W187.2: tests/test_w187_2_who_is_out.py, 12_EXPLORATORY/nfl_out_187/TWO_GAMES.md) · **Severity:** MEDIUM
 **Opened:** 2026-12-30 · W186.1 · **Pillar:** DEPTH
 **What:** `PM_NFL_QB_KNOWN` moves the game margin from the day a change is public. The player pools come from past usage, so in the replay of 2025 week 16 CIN at MIA the benched man is still priced as MIA's passer. The server's player list (Kalshi listings) was not checked.
 **Close when:** a replayed change game prices the named starter's passing lines and not the replaced man's.
+**Closed:** 2026-12-30 · W187.2: replayed 2026 weeks 15 and 16, Willis carries Miami's passing lines and McCord none (`12_EXPLORATORY/nfl_out_187/TWO_GAMES.md`). Behind `PM_NFL_NAMED_PASSER`, default OFF; not run on the server.
 
 ### GG-2215 — pre-push check cannot tell an old failure from a new one, and `tests/test_copies.py` fails on a clean main on the Mac
 **Status:** OPEN · **Severity:** MEDIUM

@@ -2000,3 +2000,18 @@ readers = ["src/prediction_market_bot/board_draws/box_sources.py", "src/predicti
 result = "12_EXPLORATORY/nba_form_186/RESULT_W186_3.md"
 next = ["judge the centred blowout trim on its own, after the threes high bias", "a prop row routes on the shape price, so an engine mean does not move its side"]
 
+[[built]]
+id = "nfl_who_is_out"
+sport = "NFL"
+does = "One list of who is listed out before each game, read by the margin and the player lines, and the named starter takes the passing lines"
+better = "240 of 240 played 2026 games filled, was 6 of 16 in week 16; margin gain not proven"
+verdict = "tool"
+skills = ["who plays", "before the news"]
+switch = ["PM_NFL_WHO_IS_OUT", "PM_NFL_NAMED_PASSER"]
+running = false
+seen = "not run on the server"
+modules = ["nfl_engine/who_is_out"]
+readers = ["src/prediction_market_bot/nfl_engine/game_rating.py", "src/prediction_market_bot/board_draws/box_sources.py"]
+result = "12_EXPLORATORY/nfl_out_187/RESULT_W187_2.md"
+next = ["a box run", "a scheduled weekly ratings build"]
+
