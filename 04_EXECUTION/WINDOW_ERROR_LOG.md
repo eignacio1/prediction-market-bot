@@ -1066,3 +1066,11 @@ Rebasing the close-out commit onto a concurrent session's close hit conflicts in
 ## W198 - 2026-12-29 21:00 PT (SW-12) - the Mac was recorded 98% full on 12-25 and the window left it a LOW gap for days
 - **What:** GG-2198 (12-25) said "98% full (26 GiB free)" inside a note about slow git, filed LOW. The window read past it and kept sending waves, each adding copies. Operator, 12-29: "you should've fucking caught it. What were you waiting for - the project to get to 1TB?" The storage review the same night also left the 28 GB scratch folder with no limit; added after it was sent.
 - **Fix:** GG-2198 is HIGH; the health scan on the Mac goes RED under 50 GB free or over 25 copies. The cap and clean-up themselves are the storage window's build.
+
+## W199 - 2026-12-30 (SW-12) - the Wave 187 draft rebuilt something we own
+- **What:** 187.2 asked for a count of missing football starters as if new; Wave 180 fitted that term and its input list has been empty since week 16 (0 of 16 games in week 17), which nobody saw. 187.3 trusted a replay that used when news was published, not when it reached our server. Caught by the audit before sending.
+- **Fix:** both blocks rewritten; 187.2 adds a check that turns red when a factor's input is empty. Before proposing a factor, the window greps the engine for it first.
+
+## W200 - 2026-12-29 (SW-12) - Muse ran out of work twice in one night
+- **What:** boards 8 and 9 were finished in about 2.5 and 1 hours; idle about 95 minutes, then about 80.
+- **Fix:** board 10 is about 14,000 pages; the next jobs go on while a third is left.

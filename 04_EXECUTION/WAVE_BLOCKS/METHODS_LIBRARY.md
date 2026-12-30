@@ -1,6 +1,6 @@
 # Methods library: the best each domain offers, per block
 
-**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 185.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
+**Last reviewed:** 2026-12-23 (SW-12: toolbox and lessons added). **Lessons harvested through: Wave 186.** Operator 12-21 21:50 PT: "it needs to deploy THE BEST that domain has to offer ... you're the most
 influential and knowledgeable [expert] the world has ever known, oh and by the way your brain is a supercomputer and your canvas is the world
 wide web." This file borrows one idea from PDTP's Category 02, Knowledge Loading (`00_ADMIN/Princeton Protocol.txt`): know which methods a
 domain offers, and use the best of them. **It is not a PDTP run.** PDTP is a heavy tool, used only when a question warrants it (operator
@@ -95,8 +95,9 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - **Learned here (W181):** naming who plays and moving the margin are separate measures: the starter was right twice as often and the margin moved .05. When who plays is unknown, price across the likely lineups and report the loss.
 - (183.1) Push one team, not both, when measuring how much players follow the game, or blowout minutes contaminate the size.
 - (184.4) Run a level shift beside every recent-form term, and compare on the reader's own path (following the game, held to the team's points), not on the bare mean.
-- (185.4, window) A form weight fitted on every player misprices the settled ones: after a cold week a star lands near his season average (23.24 against 26.33 season, 19.43 last five). Check a mean by group and by stretch, and look at one named star before shipping.
-
+- (185.4, window) A form weight fitted on every player misprices the settled ones: the pilot said a cold star lands near his season average, and 186.3 disproved it on 710 rows: the recent-games price beats the season average, and the real fault was the blowout trim. Check a mean by group and by stretch, and look at one named star before shipping.
+- (186.1) Score a fitted availability size against the dated fact alone before keeping it: for quarterbacks the date did all the work.
+- (186.2) "Missed the last game" sorts availability by state, not by player value: test calibration inside value groups, and check that the base drops men who left the team.
 
 ## M3 Market microstructure and execution
 - **Discipline:** market microstructure. **Evidence standard:** net per filled contract after fee and spread, plus markouts.
@@ -124,7 +125,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - (182.1) Cut any weight on a mid by the width of the book before reading it.
 - (184.3) Score a resting order per order sent, unfilled = 0: a per-fill number can be five times the per-order one. Hold the setting out by date, not by market.
 - (185.3) State power from games that have a two-sided book at the decision minute, not from games listed: in hockey props that is about a third.
-
+- (186.4) In baseball about one prop market in five has a two-sided book four hours out; count those before stating power.
 
 ## M4 Multiple testing and sequential evidence
 - **Discipline:** statistical inference. **Evidence standard:** error control stated before the data.
@@ -247,6 +248,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
   (W130). Kalshi history: one call a market, one request a second.
 - **Learned here (W181):** a new job on a shared lock can starve the old one: lay out the start minutes first. Load one game's quotes, not the day's file (211 to 145 MB).
 - (182.6) pyarrow's default pool keeps freed memory; set ARROW_DEFAULT_MEMORY_POOL=system before import and filter day files to the slate.
+- (186.2) A daily file only counts if a scheduled run starts after it lands: hockey's goalies came at 16:00Z or later and the board ran at 07:05Z and 14:30Z.
 
 ## M10 Backtest validity, testing and reproducibility (folders 05, 06, 07)
 - **Discipline:** quantitative research validation and software verification. **Evidence standard:** a second person gets the same number from a
@@ -274,6 +276,7 @@ Paths are under `src/prediction_market_bot/` unless they start with another fold
 - (183 prep) Kalshi renumbered NBA and NFL lines between seasons (GG-2199): check outcomes against final scores before scoring anything.
 - (183.4) `weekly.run()` outputs are pinned by golden files: add readers in `main()`; a job that writes lives in `scripts/`, not `12_EXPLORATORY`.
 - (184.2) To compare two prices, seed both from one `as_of` and price both off one saved market list, or the difference is noise and coverage.
+- (186.3) Before judging a price, check which price the row routes on: an engine change moved 862 prop rows and no side.
 
 ## M11 Model risk and governance (folders 03, 08)
 - **Discipline:** model risk management. **Evidence standard:** effective challenge: someone able to say no has tried to break it, in writing.

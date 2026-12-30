@@ -1,7 +1,7 @@
 {
  "about": "The rolling backlog: every piece of work in scope, in one ordered list (operator 2026-10-30 08:26 PT: \"a rolling backlog of tickets ... so you (as well as any future windows) have a birds eye view of what needs to be addressed and we can move tickets up or back accordingly dependent on my mandates or what the project needs ... it puts all blocks in scope at once\"). Maintained ONLY by the strategic window, at every wave close and whenever the operator moves a ticket. Terminals never edit it; they report in their handoff and the window moves the ticket. Since 2026-12-25 it has two parts. SUBJECTS are whole-terminal pieces of work in order, each with today's number, when it is done, what it needs first and what happens next either way: a wave is drawn from these. TICKETS are small items that ride along inside a subject.",
- "as_of": "2026-12-29",
- "closed_wave": 185,
+ "as_of": "2026-12-30",
+ "closed_wave": 186,
  "ranking": [
   "1 market-anchored pricing (10-21)",
   "2 one engine per sport (10-13)",
@@ -161,7 +161,7 @@
    "area": "SERVER",
    "pillar": "PLUMBING",
    "subject": "Room on the server for what is already built",
-   "today": "182.6: a low-memory switch for the board run, built and off; the saving is not measured on the server yet",
+   "today": "Second price on the server, dry: hockey 209 MB (fits), NBA 296.8 of 300 on six games (187.1), football not run yet with 186.1's keys",
    "exit": "hockey players and facts on every sport run inside their caps with 60 MB to spare, rows identical",
    "needs": [
     "S-181.5"
@@ -402,7 +402,7 @@
    "area": "NFL",
    "pillar": "DEPTH",
    "subject": "What a quarterback change is worth, with the day it was announced",
-   "today": "Dates are in (467 of 513 confirmed changes); 186.1 re-fits what a change is worth under S-28",
+   "today": "186.1: 524 change games miss by 13.74 (was 13.98; close 13.30). No automatic feed adds new changes; 46 have no date",
    "exit": "change games clearly closer to results; announcements dated for 2022 to 2026",
    "needs": [
     "a dated, permitted source of starter announcements (ask Muse)"
@@ -418,7 +418,7 @@
    "area": "NBA",
    "pillar": "DEPTH",
    "subject": "NBA player price finished, and used by everything that needs it",
-   "today": "185.4: the better players and the better game run as one price (points 47.77 to 41.18), off. A star in a cold week is dropped far too low (18.4 for Jokic, scored 32); game and prop use different minutes: 186.3",
+   "today": "186.3: the form rule missed its bar; the fault is the blowout trim (about 1.5 points a star). With it centred we stand 6.85c from Kalshi instead of 8.70c. A prop's side never reads our engine, and the window's pilot says it should not. 187.1 fixes the trim, the threes and the memory (296.8 of 300 MB)",
    "exit": "all four stats pass; one set of minutes and one simulated game feed the game price, props, two-leg links and the rest-of-game price; it writes every night",
    "needs": [],
    "then": "only then is it put to the market again, as one input of the tree",
@@ -433,7 +433,7 @@
    "area": "ALL",
    "pillar": "DEPTH",
    "subject": "Carry each skill to the sports that lack it",
-   "today": "185.3 carried the resting arm to football, hockey and NBA totals: none passed. Hockey lost its injury page 12-29 (terms): 186.2 uses the last game instead",
+   "today": "186.2: 'out last game' does not carry to hockey (closed, parked for R&D). The NBA's late pass has not reached hockey: 0 of 9 goalies named at the scheduled runs. 187.3",
    "exit": "each hole is filled or closed with the reason written on the board; no new method invented where one of ours already works",
    "needs": [],
    "then": "works: the sport's next block starts from the shared version. Fails: the board says why this sport is different",
@@ -448,7 +448,7 @@
    "id": "S-20",
    "order": 8.1,
    "subject": "The foundation passes its own gains on: players follow the game",
-   "today": "183.1: NBA pace split and football team follow pass held out (switches off); a test pushes scoring in four sports and fails if a price stands still",
+   "today": "186.1: a quarterback change moves the football game from the day it is public; the benched man is still priced as the passer (GG-2214). 187.2 adds every listed starter and who throws",
    "exit": "one nudge at the bottom moves every price that should move, in all four sports, and a check fails when one does not",
    "needs": [],
    "then": "works: S-21 may start. Fails: cells are not joined to a game that is wrong inside",
@@ -463,7 +463,7 @@
    "id": "S-21",
    "order": 8.2,
    "subject": "Every cell's tree asks the sport's one game, and learns from every other cell",
-   "today": "185.2: our price moves 0 of 200 resting answers; 185.5: 33 game-line cells cannot learn from results until line_answers.py reads the fresh worth",
+   "today": "33 game-line cells cannot learn from results; 327 of 330 line leaves are no bet (183.2). 187.4 joins them to the nightly worth",
    "exit": "nudge the game and choices change in every sport and market; cells share what they learn; the field the frozen tests read is untouched; which one leads is Earl's call",
    "needs": [],
    "then": "works: one improvement reaches every cell the same night. Fails: the cells that got worse are named and stay on the old model",
@@ -478,7 +478,7 @@
    "id": "S-22",
    "order": 8.3,
    "subject": "Fills and costs change what the trees read",
-   "today": "185: waiting on NBA points and threes has a forward record ready (off, install not run); 0 of 10 other kinds passed, 7 short of games; a worth can move with results (off, 23 cells). Baseball and unread football: 186.4",
+   "today": "186.4: waiting on baseball 0 of 10, football's new games 0 of 2. Only NBA points and threes unders have passed; their forward record waits for one install",
    "exit": "each night's fills and misses update the cost every tree sees",
    "needs": [],
    "then": "works: a leaf that fills badly loses its arm by itself. Fails: say how many fills it needs",
@@ -510,7 +510,7 @@
    "pillar": "PROOF",
    "el": "EL-10, EL-11",
    "subject": "Every result goes back to what caused it: settle the shared-game rows nightly, then name the link (price, choice, fill or size)",
-   "today": "The morning results job is live since 12-29 (first run 11:23Z: 16,670 settled, 234 lessons, 0 of 2,526 checked results wrong)",
+   "today": "The morning results job is live since 12-29. 187.4 makes game lines read it",
    "exit": "each morning the rows are settled and the shared layers read what they say",
    "needs": [],
    "then": "works: every later join can be judged. Fails: nobody can say whether joining helped",
@@ -574,7 +574,7 @@
    "pillar": "PROOF",
    "el": "EL-10, EL-11",
    "subject": "Research, Muse and handoffs land as changes, not files",
-   "today": "Muse finished 591 quarterback rows (467 dated), now a file; 186.1 uses them. Its board runs ten lanes since 12-29",
+   "today": "Muse's dated changes are used by 186.1. New and unread: 2,101 football absences (933 dated), 340 coach changes, before-the-league stats for 10 years of NBA and hockey drafts, ballparks. Each needs a reader or a reason",
    "exit": "each has a home a tree, the game or the board reads, or a written reason",
    "needs": [
     "S-15"
