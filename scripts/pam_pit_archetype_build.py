@@ -5,11 +5,13 @@ from __future__ import annotations
 import datetime as dt, json, sys
 from pathlib import Path
 import pandas as pd
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import data_store  # noqa: E402
 from prediction_market_bot.pam import nba_pit_archetype as A, nba_pit_profile as P
 from prediction_market_bot.pam.schema import ArchetypeWeight, Basis, Classifier, PamRecord
 from prediction_market_bot.pam.store import PamStore
 
-RAW = Path("/Users/earlignacio/PredictionMarketEvidence/data/exp_output/NBA_EVENTS/raw")
+RAW = data_store.path("exp_output/NBA_EVENTS/raw", evidence_first=True)
 OUT_ROOT = Path(__file__).resolve().parents[1] / "qualitative_data" / "pam_pit"
 TRAIN, EVAL = [2022, 2023, 2024, 2025], 2026
 SNAPS = ["2025-11-01", "2025-12-01", "2026-01-01", "2026-02-01", "2026-03-01", "2026-04-01", "2026-05-01"]
@@ -51,6 +53,6 @@ if __name__ == "__main__":
     if "--write" in sys.argv:
         print("written", PamStore(OUT_ROOT).append(recs))
         from prediction_market_bot.c1_signal_ingestion.nba_injury_reports import norm_name
-        pb = pd.read_parquet(RAW / "player_box" / f"player_box_{EVAL}.parquet")
+        pb = pd.read_parquet(RAW / "player_box" / f"player_box_{EVAL}.parquet")  # ledger-read-ok: one season file, hand-run on a developer machine, never on the server
         nm = {norm_name(f"{r.first_name} {r.family_name}"): str(int(r.person_id)) for r in pb.drop_duplicates("person_id").itertuples()}
         (OUT_ROOT / "nba" / "name_map.json").write_text(json.dumps(nm, sort_keys=True))

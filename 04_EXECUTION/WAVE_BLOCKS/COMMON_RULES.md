@@ -6,6 +6,7 @@ apply as always. Anything a script enforces is not repeated here.
 
 1. **Delivery is Hard Rule 17.** Run `python3 scripts/prepush_check.py` until it says CLEAN. A failure that also fails on origin/main shows
    as PRE-EXISTING. Then push ONCE, open the PR, write the handoff, and END. Never wait on CI. Close-out is `/session-end` (rewritten 12-22).
+   **Run tests yourself, in the foreground** (window rule, SW-12 12-29): only the files you changed while building, prepush once at the end. Never a monitor or background shell for tests (a hook blocks it).
 2. **Box runs are yours.**
    - Commit `04_EXECUTION/BOX_TASKS/requests/<stem>.toml` straight to main (docs-only), one per push, outside 16Z-04Z, and read `results/`.
    - A key you need that is not on main yet goes in your PR; list it as TO RUN.
@@ -17,6 +18,8 @@ apply as always. Anything a script enforces is not repeated here.
 
    Verify these in `HYPOTHESIS_DOCTRINE.md`. A frozen test is never changed.
 4. **Data pulls:** 60 minutes at most in-session. Anything longer runs as a resumable box key.
+   Data git does not hold goes in the data folder, never only in your copy: `python3 scripts/data_store.py path <rel>` says where. A finished copy is
+   removed 6 idle hours after its PR closes; what it still holds is saved to `PM-data/blocks/<copy>` first (`scripts/copies.py`).
 5. **Files:** edit only the files your block owns (the wave header's table). On a shared file, keep the other blocks' parts. Merge main
    INTO your branch before the push. Never force-push, `git add -A` or `stash`.
 6. **Unchanged:** challenger only; Kelly 0; no real capital; the window installs; a new `PM_*` switch is classified in

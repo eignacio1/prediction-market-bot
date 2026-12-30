@@ -1,5 +1,5 @@
-import json,sys
-sys.path.insert(0,'/Users/earlignacio/Documents/Claude/Projects/PM-worktrees/20261105T060108Z-w102-4-quant/src')
+import json,os,sys
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','src'))  # was the w102-4 copy, gone since; the module is on main
 from prediction_market_bot.quant.fill_decomposition import decompose,cluster_bootstrap
 R=json.load(open('recs.json'))
 f=[r for r in R if r['filled'] and r['settled']]

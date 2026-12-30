@@ -6,12 +6,14 @@ from __future__ import annotations
 import datetime as dt, json, sys
 from pathlib import Path
 import pandas as pd
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import data_store  # noqa: E402
 from prediction_market_bot.pam import nfl_pit_archetype as A
 from prediction_market_bot.pam.schema import ArchetypeWeight, Basis, Classifier, PamRecord
 from prediction_market_bot.pam.store import PamStore
 
-RAW = Path("/Users/earlignacio/PredictionMarketEvidence/data/exp_output/NFL_EVENTS/raw")
-PBP_DIR = Path("/Users/earlignacio/Documents/Claude/Projects/PM-worktrees/20261125T055606Z-w128-3-nfl-playlevel/exp_output/NFL_EVENTS/raw/pbp")
+RAW = data_store.path("exp_output/NFL_EVENTS/raw/rosters", evidence_first=True).parent
+PBP_DIR = data_store.path("exp_output/NFL_EVENTS/raw/pbp")
 OUT_ROOT = Path(__file__).resolve().parents[1] / "qualitative_data" / "pam_pit"
 COLS = ["season", "week", "game_id", "game_date", "season_type", "posteam", "defteam", "pass_attempt", "rush_attempt", "qb_dropback",
         "qb_scramble", "qb_kneel", "sack", "qb_hit", "complete_pass", "air_yards", "yards_after_catch", "xyac_mean_yardage",

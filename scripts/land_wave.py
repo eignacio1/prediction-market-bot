@@ -24,6 +24,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import copies  # noqa: E402
+
 try:
     import tomllib
 except ModuleNotFoundError:  # python < 3.11
@@ -523,6 +526,7 @@ def main(argv=None) -> int:
         if not a.no_push and git(repo, "ls-remote", "--heads", "origin", branch).strip():
             raise Stop(f"origin already has {branch}; pass --branch")
         git(repo, "worktree", "add", "-q", "-b", branch, str(wt), base)
+        copies.mark(wt, branch)                 # a landing copy counts and is retired like any other (scripts/copies.py)
 
         ids = [int(g[3:]) for ref in [base] + [h[1] for h in heads] for g in gap_titles(wt, ref)]
         land = Landing(wt, max(ids, default=0))

@@ -8,10 +8,11 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path[:0] = [str(HERE.parent), str(REPO / "src")]
 from _fence import safe_out  # noqa: E402
+sys.path.append(str(REPO / "scripts"))
+import data_store  # noqa: E402
 
-WT = Path.home() / "Documents/Claude/Projects/PM-worktrees"
-DEPTH = WT / "20261222T224131Z-w171-5-nba-depth-pool/12_EXPLORATORY/nba_depth_pool/data"
-FLB = WT / "20261124T011322Z-w125-3-flb/12_EXPLORATORY/edge_location/h5_flb/data"
+DEPTH = data_store.path("12_EXPLORATORY/nba_depth_pool/data/starts.json").parent
+FLB = data_store.path("12_EXPLORATORY/edge_location/h5_flb/data/candles_KXNBAGAME.jsonl").parent
 RAW = HERE / "data" / "raw"
 CODE = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}
 SERIES = {"winner": "KXNBAGAME", "spread": "KXNBASPREAD", "total": "KXNBATOTAL", "teamtotal": "KXNBATEAMTOTAL"}

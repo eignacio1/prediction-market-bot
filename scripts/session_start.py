@@ -20,6 +20,9 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import data_store  # noqa: E402
+
 QUEUE = "04_EXECUTION/ACTIVE_QUEUE.md"
 CLAIMS = "04_EXECUTION/SESSION_CLAIMS.md"
 GAPS = "03_DECISIONS/GOVERNANCE_GAP_LOG.md"
@@ -92,15 +95,25 @@ def owned_missing(owns: str, root: Path) -> list:
 
 
 def data_places(text: str, root: Path, main: Path) -> list:
-    """Git-ignored stores the block or its wave names, and where a copy already is (this tree, the main folder, a sibling worktree)."""
-    seen, out = set(), []
+    """Git-ignored stores the block or its wave names, and where each is: this copy, the data folder, the main folder, what finished copies
+    left, or the private repo. An old copy is the last resort while they still exist: they are going away (scripts/copies.py)."""
+    data, seen, out = data_store.data_dir(main), set(), []
     for p in re.findall(r"\b((?:exp_output|data/raw)/[A-Za-z0-9_./-]+)", text):
         p = p.rstrip("./")
         if p in seen or "<" in p:
             continue
         seen.add(p)
-        trees = [root, main] + sorted(x for x in (main.parent / "PM-worktrees").glob("*") if x.is_dir())
-        out.append((p, next((str(t / p) for t in trees if (t / p).exists()), None)))
+        at = data_store.find(p, root, main, data)
+        if at is None:
+            hit = data_store.on_github(p, data)
+            if hit:
+                out.append((p, f"in the private data repo ({hit[0][0]}, {len(hit)} files): python3 scripts/data_store.py get {p}"))
+                continue
+            old = next((x / p for x in sorted((main.parent / "PM-worktrees").glob("*")) if (x / p).exists()), None)
+            if old:
+                out.append((p, f"{old} (an old copy, going away: python3 scripts/data_store.py adopt \"{old}\" {p})"))
+                continue
+        out.append((p, str(at) if at else None))
     return out
 
 
@@ -173,7 +186,7 @@ def terminal(root: Path, task: str, again: bool, claim: bool) -> int:
     print("== ALSO RUNNING NOW\n" + ("\n".join(f"  {k}: {v[21:]}" for k, v in sorted(others.items())) or "  nobody"))
     data = data_places(b["text"] + "\n" + b["wave"], root, main)
     if data:
-        print("== DATA NOT IN GIT (use the copy. What you download goes in the main folder's exp_output/, so it survives your worktree; write nowhere else outside your own tree)")
+        print("== DATA NOT IN GIT (use the copy. What you download goes in the data folder's store/, at the same path, so it outlives your copy: python3 scripts/data_store.py path <rel>; write nowhere else outside your own tree)")
         for p, at in data:
             print(f"  {p}: {at or 'not on this machine, build or fetch it'}")
     subj = re.search(r"^SUBJECT:.*$", b["text"], re.M)

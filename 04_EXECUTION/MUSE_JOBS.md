@@ -1,7 +1,7 @@
 # Muse job board
 
-From Earl. This page is the one list of Muse's work. It is kept up to date for you. Good work on 2026-12-29: jobs F, K and R were done fast and clean.
-Board version: 8 (2026-12-29)
+From Earl. This page is the one list of Muse's work. It is kept up to date for you. Great work on 2026-12-29: jobs W, L, S, U, V, X, D and nearly all of Z are done, and W was checked against known answers and is accurate.
+Board version: 9 (2026-12-29, 10 PM PT)
 
 ## STANDING ORDERS (these replace anything earlier, also in chat)
 A. EVERY run that reads this page checks this first, whatever the run is for. STOP these daily jobs and turn off their scheduled runs, because the sites'
@@ -21,17 +21,17 @@ F. At the end of every run add one line to STATUS.md: `BOARD <version> | job | r
 ## How to use this page
 1. RUN TEN LANES AT ONCE. Three lanes used almost none of the week. Each lane is its own background run, and no two lanes write the same file.
    Work the first item in each lane that STATUS.md does not already show as DONE or STOPPED. A job split over lanes is named with its part, for example W-2025.
-   LANE 1:  W seasons 2026, 2023, then L
-   LANE 2:  W seasons 2025, 2022
-   LANE 3:  W seasons 2024, 2021
-   LANE 4:  S, then U
-   LANE 5:  X for the NBA, then X for the NFL
-   LANE 6:  X for MLB, then V
-   LANE 7:  Y, then D seasons 2026 to 2021
-   LANE 8:  Z for the NBA, then D seasons 2020 to 2016
-   LANE 9:  Z for the NHL, then Z for MLB
-   LANE 10: Z for the NFL
-   The early check of job W is done once, in lane 1. If it fails, lanes 1, 2 and 3 stop W and go on.
+   LANE 1:  H seasons 2020, 2016
+   LANE 2:  H seasons 2019, 2015
+   LANE 3:  H seasons 2018, 2014
+   LANE 4:  H seasons 2017, 2013
+   LANE 5:  G for the NHL, drafts 2015 and 2016, then 2017
+   LANE 6:  G for the NHL, drafts 2018 to 2021
+   LANE 7:  G for the NHL, drafts 2022 to 2026
+   LANE 8:  G for the NBA, drafts 2015 to 2026
+   LANE 9:  C for the NBA, then the NHL, then MLB
+   LANE 10: finish Z for the NBA if it is not DONE, then B
+   The early check of job H is done once, in lane 1. If it fails, lanes 1 to 4 stop H and take other work.
    If your system does not allow ten background runs, run as many as it allows and write the number in STATUS.md. If a site answers "too many requests", drop
    to six lanes, wait as long as it says, and write that too.
 2. When a job ends, write `BOARD JOB <letter> DONE` with its numbers, read this page again, and start the next one in that lane. Never wait for a message.
@@ -40,7 +40,7 @@ F. At the end of every run add one line to STATUS.md: `BOARD <version> | job | r
 4. A job that fails its own check is written `BOARD JOB <letter> STOPPED: <reason>`. Go on.
 5. Open only the files a job names. Do not browse the rest of this repo. Never write to it.
 6. If nothing is left, write `BOARD EMPTY` and stop. Do not invent work.
-7. Finished: T, F, K, R. Cancelled: P, Q, N. Do not touch them.
+7. Finished: T, F, K, R, W, L, S, U, V, X, D. Stopped or cancelled: P, Q, N, Y. Do not touch them.
 
 ## Rules for every job
 - Source: Wikipedia only, unless the job names another page. Do not open NHL.com, team sites, ESPN, CBS or any news site, also not through a link.
@@ -73,16 +73,36 @@ every id where verdict or first_date differs.
 
 # THE JOBS
 
-## JOB W: football starters out for a month or more, 2021 to now (988 rows, about 730 players)
-Rows: https://raw.githubusercontent.com/eignacio1/prediction-market-bot/main/12_EXPLORATORY/muse_long_185/MUSE_NFL_LONG_ROWS.csv
-Folder: backfill/nfl/long-absences/. One file per season, newest first: job-w-2026.jsonl down to job-w-2021.jsonl. Weeks are regular-season weeks.
-Most pages say "placed on injured reserve on <date>": that date is the first_date unless an earlier one is shown. Also add one key: injured_reserve_date.
+## JOB H: football starters out for a month or more, 2013 to 2020 (1113 rows)
+The same job as W, for older seasons. Same questions, same keys, same extra key injured_reserve_date.
+Rows: https://raw.githubusercontent.com/eignacio1/prediction-market-bot/main/12_EXPLORATORY/muse_long_186/MUSE_NFL_OLD_ROWS.csv
+Folder: backfill/nfl/long-absences/. One file per season: job-h-2020.jsonl down to job-h-2013.jsonl. Weeks are regular-season weeks.
 Check after the first 40 rows: if fewer than 10 are CONFIRMED with a first_date, stop. Second read: every eighth row.
 
-## JOB L: hockey players and goalies out for 15 games or more, 2022-23 to now (140 rows)
-Rows: https://raw.githubusercontent.com/eignacio1/prediction-market-bot/main/12_EXPLORATORY/muse_long_185/MUSE_NHL_LONG_ROWS.csv
-Folder: backfill/nhl/long-absences/. One file per season, newest first. You may reuse pages and rows you saved for jobs N and P.
-Check after the first 30 rows: if fewer than 8 are CONFIRMED, stop. A goalie can be healthy on the bench or in the minors: copy the reason the page gives.
+## JOB G: what a player did before he reached the league
+For the NHL: open each draft page ("2018 NHL entry draft"), then the page of every drafted player who has played in the NHL. For the NBA: every player on each
+draft page ("2018 NBA draft"), also the undrafted players it lists, if he has played in the NBA.
+Copy his "Career statistics" table: every row of every league (junior, college, AHL, G League, Europe, NHL, NBA) up to and including his first two seasons
+in the NHL or NBA. One row per table row: sport, draft_year, pick (null if undrafted), player, position, birth_date, height_in, weight_lb, season, team,
+league, stage (regular or playoffs), stats (an object with the table's own column names and values, exactly as shown), page_url, fetched_at_utc.
+A traded season shows more than one row: copy them all. A goalie's table has other columns: copy those. A player with no table gets one row with stats null.
+Folder: backfill/all/before-the-league/. One file per sport and draft year, for example nhl-2018.jsonl.
+Check after the first 20 players of each sport: if fewer than 12 have a table with a season before the league, stop that sport. Second read: every tenth player.
+
+## JOB C: every head coaching change, NBA, NHL and MLB, 2015-16 to now
+NBA: the page "List of 2022-23 NBA season transactions" has tables of head coaching changes with dates, off-season and in-season; every season has such a page. NHL and
+MLB: the season page's coaching or managerial changes, then the team's own season page for the exact dates.
+One row per change: sport, season, team, out_coach, left_date, reason (as written), in_coach, start_date, interim (true or false), when (offseason or in_season),
+first_game_date (first game under the new coach, only if a page says so), team_record_at_change (only if shown), page_url, cite_title, cite_date, fetched_at_utc.
+An interim coach who is later kept gets a second row. Folder: backfill/all/coach-changes/. One file per sport and season, newest first.
+A change with no exact date on any page: null, never a month turned into a day. Second read: every eighth row.
+
+## JOB B: every ballpark and football stadium, and what changed in it, 2015 to now
+Every home of an MLB or NFL team since 2015, temporary homes too. Two files per sport in backfill/all/buildings/<sport>/.
+buildings.jsonl, one row per building: sport, team, building, city, opened, closed, capacity, surface, roof (open, fixed, retractable, as the page says),
+elevation_ft if shown, orientation if shown, and for baseball field_size (the page's own text) and wall_heights (the page's own text), page_url, fetched_at_utc.
+changes.jsonl, one row per change since 2015: sport, building, what (fence_distance, wall_height, surface, roof, humidor, capacity, name, other), from, to,
+first_season, announced_date if shown, sentence (exact words, 40 at most), page_url, cite_title, cite_date, fetched_at_utc.
 Second read: every eighth row.
 
 ## JOB Z: how players are described (about 4,500 pages)
@@ -93,44 +113,3 @@ cite_publisher, cite_date, page_url, fetched_at_utc. A player with no such text 
 Folder: backfill/all/player-style/. One file per team, for example nba-BOS.jsonl.
 Check after the first 3 teams of each league: write how many players had at least one sentence. If fewer than 1 in 5, do the rest of that league only for
 players who start.
-
-## JOB S: every suspension, all four sports, 2016 to now (lane 2)
-Sources: Wikipedia's season pages for NHL suspensions and fines, and its lists of NFL, NBA and MLB suspensions, plus each season's own page.
-One row per suspended player or coach: sport, season, player, team, incident_date, announced_date, first_game_missed, games, reason, appealed (true or false),
-games_after_appeal, page_url, cite_title, cite_publisher, cite_date, fetched_at_utc. Fines alone get no row. No date on the page: null.
-Folder: backfill/all/suspensions/. One file per sport and season, newest first. After each file: rows, rows with an announced_date. Second read: every eighth row.
-We checked: each NHL season has its own page ("2023-24 NHL suspensions and fines") with a full table. For baseball start from "List of Major League Baseball
-players suspended for performance-enhancing drugs". For the NFL and NBA there may be no single list: use each season's page, then the list or category it links to.
-A sport whose pages give fewer than 5 dated rows a season: write that and move on to the next sport.
-
-## JOB X: every trade and move, NBA, MLB and NFL, 2018-19 to now
-The same job you did for hockey (job R), same columns. NBA first ("2023-24 NBA transactions"), then MLB, then the NFL (if there is no transactions page for a
-season, use the "Trades" section of that season's page). One extra key: from_team_after_game_days, always null.
-Leave out draft picks and players who never played in that league. Folders: backfill/nba/moves/, backfill/mlb/moves/, backfill/nfl/moves/. One file per season,
-newest first. NBA 2026-27 already exists in backfill/nba/transactions: do it again here in the new columns. Second read: every tenth row.
-
-## JOB D: who coached what in football, every team, 2016 to 2026 (352 pages)
-Each team's season page ("2023 Denver Broncos season") lists its staff. One row per team and season: season, team, head_coach, offensive_coordinator,
-defensive_coordinator, special_teams_coordinator, offensive_play_caller (only if the page says so), defensive_play_caller (only if the page says so),
-changes_in_season (list of role, who left, who took over, date), page_url, cite_title, cite_date, fetched_at_utc.
-Folder: backfill/nfl/staff/. One file per season, newest first. Second read: every tenth row.
-
-## JOB Y: past NBA lineup pages, with the time they were posted
-Source: https://pivotaldfs.com/nba-starting-lineups/ and its own pages for past days. You reported that old days can be reached and that its terms welcome quoting.
-Step 1, count: how far back do the pages go, and on how many game days this season is there one?
-Step 2, proof: 5 past days. The page must show THAT day's games and the lineup as it stood then, with a time. If it shows today's players or no time, stop.
-Step 3, bulk: every past day you can reach, newest first. One row per player, same columns as the daily NBA lineups, plus posted_at (as shown).
-Folder: backfill/nba/lineups-past/. One file per day. Never put these in L3-snapshots.
-
-## JOB V: games that were not played at the home team's own building, 2016 to now
-All four sports: games abroad, outdoor hockey games, neutral-site games, games moved by weather, fire or arena problems, and teams playing a season in a temporary
-home. One row per game: sport, season, date, home_team, away_team, venue, city, country, why (international, outdoor, neutral, moved, temporary_home),
-announced_date if shown, page_url, fetched_at_utc. A temporary home for a season is one row with games = the number.
-Folder: backfill/all/special-venues/. One file per sport. Second read: every eighth row.
-
-## JOB U: rule changes and moved games, season by season, 2016 to now
-From each season's page, all four sports. Two files per sport.
-rules.jsonl: sport, season, rule (exact words, 40 at most), takes_effect, page_url, fetched_at_utc.
-moved.jsonl: every game postponed, moved to another day or cancelled: sport, season, home_team, away_team, first_date, new_date, reason, announced_date, page_url,
-fetched_at_utc.
-Folder: backfill/all/season-notes/<sport>/. Second read: every tenth row.
